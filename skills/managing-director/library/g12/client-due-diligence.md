@@ -48,6 +48,12 @@ sign-off), or decline in writing. A decline note follows
   of the clients it blocks, for a stated term and territory.
 - Trap: a conflict found after the pitch. Check at qualification.
 
+## Quality gate
+
+The file holds the licence copy, the owner list with date, the
+screening record with date, the payment terms chosen and why, the
+conflict log entry, and the decision with the name of who decided.
+
 ## Choosing
 
 - Light check (identity, ownership, quick screen): fits small known

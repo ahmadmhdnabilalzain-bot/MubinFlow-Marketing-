@@ -75,6 +75,12 @@ credit (see [banking](banking-and-credit.md)); last, defer a hire.
 Never delay wages: staged action by the labour ministry starts soon
 after the due date [S6702].
 
+## Quality gate
+
+Every receipt has a named invoice and a pay date; payroll, VAT and
+rent are on their real dates; the floor and the lowest week are stated;
+last week's forecast is compared with its actuals; no pipeline in cash.
+
 ## Choosing
 
 - Weekly 13-week model: fits any agency with payroll and uneven

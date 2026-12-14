@@ -31,6 +31,9 @@ reading it the same way. Paid cloud plans need the owner.
   workflow so one loop cannot flood a client's API.
 - Export workflows to git as JSON on every change; review diffs.
 
+Trap: a workflow that holds a client's live key in a node field and
+is copied to another client's folder. Credentials stay in the store.
+
 ## Choosing
 
 - Workflow tool for glue between apps with human-readable steps; code

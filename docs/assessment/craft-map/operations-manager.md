@@ -87,20 +87,24 @@ Topics: 66. Held: 38. Thin: 25. Missing: 3.
 - HELD: Cost per piece and per message
   (~playbooks/cost-per-piece-and-messages.md)
 - HELD: Cost control (~playbooks/cost-control.md)
-- THIN: Workflow automation tools (n8n, Zapier, Make) (~tools.md,
+- HELD: Workflow automation tools (n8n, Zapier, Make) (~tools.md,
   ~playbooks/automation-management.md). Lacks: vendor-level node and trigger
   settings, error handling, retries
-- THIN: Prompt, model and evaluation operations
+  Filled in G12: `operations-manager/library/g12/workflow-n8n-settings.md`.
+- HELD: Prompt, model and evaluation operations
   (~frameworks/ai-agent-operations.md, ~frameworks/tool-selection.md). Lacks:
   prompt versioning, regression evals, drift watch, rollback
-- THIN: Agent observability: logs, traces, cost dashboards
+  Filled in G12: `operations-manager/library/g12/prompt-and-eval-ops.md`.
+- HELD: Agent observability: logs, traces, cost dashboards
   (~frameworks/ai-agent-operations.md). Lacks: trace schema, dashboards, alert
   thresholds
+  Filled in G12: `operations-manager/library/g12/ai-run-observability.md`.
 - THIN: SaaS inventory, seat and renewal management
   (~playbooks/tool-governance.md). Lacks: a licence register with owners,
   renewal dates and cancel rules
-- MISSING: Data backup, restore tests and retention testing ( ). Lacks: RTO and
+- HELD: Data backup, restore tests and retention testing ( ). Lacks: RTO and
   RPO targets, restore drills
+  Filled in G12: `operations-manager/library/g12/restore-and-recovery-drill.md`.
 
 ## 4 Security, access and continuity
 
@@ -115,17 +119,22 @@ Topics: 66. Held: 38. Thin: 25. Missing: 3.
   compliance/media-access-and-retention.md)
 - HELD: Data protection in operations (compliance/data-protection.md,
   compliance/data-breach-communications.md)
-- THIN: Information-security management (ISO 27001 Annex A style controls)
+- HELD: Information-security management (ISO 27001 Annex A style controls)
   (~frameworks/client-assurance.md). Lacks: a control list the agency can
   truthfully claim, with evidence
-- THIN: Password, secrets and key management (~frameworks/access-management.md).
+  Filled in G12: `operations-manager/library/g12/security-controls.md`.
+- HELD: Password, secrets and key management (~frameworks/access-management.md).
   Lacks: vault set-up, rotation, secret scanning
-- THIN: Endpoint, device and network basics (~frameworks/access-management.md).
+  Filled in G12: `operations-manager/library/g12/secrets-and-devices.md`.
+- HELD: Endpoint, device and network basics (~frameworks/access-management.md).
   Lacks: device rules, patching, remote work
-- THIN: Third-party and sub-processor risk (~playbooks/vendors-freelancers.md).
+  Filled in G12: `operations-manager/library/g12/secrets-and-devices.md`.
+- HELD: Third-party and sub-processor risk (~playbooks/vendors-freelancers.md).
   Lacks: vendor due-diligence scoring and a register
-- THIN: Disaster recovery exercises (~frameworks/business-continuity.md). Lacks:
+  Filled in G12: `operations-manager/library/g12/vendor-risk-register.md`.
+- HELD: Disaster recovery exercises (~frameworks/business-continuity.md). Lacks:
   tabletop scripts and results log
+  Filled in G12: `operations-manager/library/g12/restore-and-recovery-drill.md`.
 
 ## 5 People, vendors and admin (UAE)
 
@@ -136,22 +145,26 @@ Topics: 66. Held: 38. Thin: 25. Missing: 3.
 - HELD: Corporate admin calendar (licence, tax, VAT, insurance dates)
   (~frameworks/corporate-admin-calendar.md)
 - HELD: Agency financials for operations (~frameworks/agency-financials.md)
-- THIN: UAE HR administration: visas, Emirates ID, wage protection (~uae.md,
+- HELD: UAE HR administration: visas, Emirates ID, wage protection (~uae.md,
   ~playbooks/hiring-onboarding.md). Lacks: a step list and timeline per visa and
   labour-card route
+  Filled in G12: `operations-manager/library/g12/uae-hr-admin.md`.
 - THIN: Health insurance and benefits administration
   (~frameworks/corporate-admin-calendar.md). Lacks: mandatory-cover rules by
   emirate and dependants
 - THIN: Economic substance, beneficial-owner and licence filings
   (~frameworks/corporate-admin-calendar.md). Lacks: filing steps, penalties, who
   files
-- THIN: Procurement: purchase orders, approvals and spend limits (~uae.md).
+- HELD: Procurement: purchase orders, approvals and spend limits (~uae.md).
   Lacks: a purchase-approval ladder and vendor onboarding form
-- THIN: Accounts payable and receivable workflow
+  Filled in G12: `operations-manager/library/g12/procure-to-pay.md`.
+- HELD: Accounts payable and receivable workflow
   (~frameworks/agency-financials.md). Lacks: invoice-to-pay steps, three-way
   match, collections log
-- THIN: Month-end close and reporting (~frameworks/agency-financials.md). Lacks:
+  Filled in G12: `operations-manager/library/g12/procure-to-pay.md`.
+- HELD: Month-end close and reporting (~frameworks/agency-financials.md). Lacks:
   a close checklist and accrual rules
+  Filled in G12: `operations-manager/library/g12/month-end-close.md`.
 - MISSING: Facilities, workspace and equipment ( ). Lacks: co-working versus
   lease, equipment, insurance
 - THIN: Contractor and freelancer legal status in the UAE

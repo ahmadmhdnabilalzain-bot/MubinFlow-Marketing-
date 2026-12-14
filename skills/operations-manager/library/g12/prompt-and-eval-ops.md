@@ -43,6 +43,9 @@ folder, and run it in CI before merge. Settings to fix: the model id,
 temperature 0 for checks that need repeatability, a case timeout,
 a cap on cost per run.
 
+Trap: tuning the prompt to pass the test set (overfitting). Keep a
+hold-out third of the cases that nobody tunes against.
+
 ## Error budgets and drift
 
 Set a quality target per task (for example 95% of outputs pass the

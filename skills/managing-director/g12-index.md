@@ -14,6 +14,8 @@ Operations-side files are in the operations manager's pack index
   what to do on a breach. Script: `scripts/cash-13-week.mjs`.
 - [UAE tax practice](library/g12/uae-agency-tax.md): VAT thresholds,
   corporate tax for a services firm, free zone, quarterly routine.
+- [Client profitability](library/g12/client-profitability.md): margin
+  per client after shared cost, concentration, a worked case.
 - [Banking and credit](library/g12/banking-and-credit.md): accounts,
   cards, media float, prepay or credit.
 - [Valuation and exit](library/g12/valuation-and-exit.md): how a buyer

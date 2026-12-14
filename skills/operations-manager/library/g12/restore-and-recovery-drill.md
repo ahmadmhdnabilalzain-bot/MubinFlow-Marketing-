@@ -65,6 +65,10 @@ a second authorised person ([secrets and devices](secrets-and-devices.md)).
 - Retention matches the contract and the law of the day; deletion
   proven by a restore attempt of a removed snapshot.
 
+Trap: a restic repository on the same disk or login as production: one
+mistake or one attacker deletes both. Keep a copy the production
+login cannot delete.
+
 ## Checker and worked log
 
 `node scripts/restore-check.mjs log.json` takes `now`, `backups`,

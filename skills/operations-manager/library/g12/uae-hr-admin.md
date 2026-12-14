@@ -2,8 +2,8 @@
 
 Verified: 2026-12-14
 
-Read when hiring, paying, insuring or filing for the agency. This is
-practice, not law: every rule is checked against the official source of
+Read when hiring, paying, insuring or filing for the agency. It is not
+legal advice. This is practice, not law: every rule is checked against the official source of
 the day, and the agency's adviser or PRO confirms it before the step
 is taken. No claim of compliance is made. Only the wage rules below were
 read from an official page today; the rest is marked [unverified] and
