@@ -222,7 +222,8 @@ File: ads/audio-ads.md
 ### Q67 (expert)
 EBU R 128 target and tolerance.
 
-Expected: -23.0 LUFS, plus or minus 0.5 LU, 1.0 for live.
+Expected: -23.0 LUFS; plus or minus 1.0 LU only where not practical
+(live); 0.2 LU for QC meter error.
 
 File: ads/broadcast-cinema-and-anghami.md
 

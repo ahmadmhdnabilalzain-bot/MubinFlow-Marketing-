@@ -33,7 +33,8 @@ overrides every level here.
 ## Numbers that matter
 
 - Broadcast loudness practice: programme loudness −23.0 LUFS, with
-  ±0.5 LU tolerance, and true peak no higher than −1 dBTP [S7700], measured
+  ±1.0 LU allowed only where that is not practical (live) and ±0.2 LU
+  for meter error in QC, and true peak no higher than −1 dBTP [S7700], measured
   with an algorithm like ITU-R BS.1770 [S7702]. Use it as the method
   for a TV or cinema delivery; the channel's own sheet wins.
 - Streaming normalisation: one large music service sets tracks to

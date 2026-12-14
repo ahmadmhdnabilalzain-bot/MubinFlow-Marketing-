@@ -1499,7 +1499,7 @@
 - published: 2026
 - retrieved: 2026-12-14
 - tier: P
-- supports: -23.0 LUFS target, 0.5 LU tolerance (1.0 for live), 0.2 LU
+- supports: -23.0 LUFS target, 1.0 LU where not practical (live), 0.2 LU
   measurement allowance; UAE rate card 1998 x 1080, Dolby Stereo 82 dB,
   one DCP per location (2023 card); UK sheet Leq(m) 82 dB per ISO 21727
 

@@ -13,10 +13,11 @@ card (2023) still states one DCP for each location, picture 1998 x 1080
 and sound in Dolby Stereo at a maximum of 82 dB, and a raw file as a
 high-resolution .mov at 1998 x 1080. The UK cinema contractor sheet
 (2026) still fails a spot whose Leq(m) exceeds 82 dB measured to ISO
-21727. EBU R 128 (current edition) states Target Level -23.0 LUFS with a
-tolerance of 0.5 LU (1.0 LU for live programmes) and a measurement
-allowance of 0.2 LU. The rate card's age (2023) is unchanged, so confirm
-it with the sales house.
+21727. EBU R 128 (November 2023) states Target Level -23.0 LUFS, a
+deviation of up to 1.0 LU only where the target is not practical (for
+example live programmes), and 0.2 LU for measurement error in QC.
+The rate card's age (2023) is unchanged, so confirm it with the sales
+house.
 
 ## UAE TV: no published channel spec was found
 

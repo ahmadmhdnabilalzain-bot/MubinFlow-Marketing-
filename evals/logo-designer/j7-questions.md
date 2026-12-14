@@ -77,8 +77,8 @@ printed sample (money for a mark that may change). `mockups.md`.
 phone speaker carries little below about 300 Hz [judgment]. `sonic-logo.md`.
 
 ### J18 What integrated loudness is the EBU R 128 target?
--23.0 LUFS, tolerance 0.5 LU (a broadcast convention). `sonic-logo.md`
-[S8308].
+-23.0 LUFS; 1.0 LU where not practical, 0.2 LU QC (a broadcast
+convention). `sonic-logo.md` [S8308].
 
 ### J19 (expert) A sting read -28.6 LUFS, -27.1 dBFS. After `loudnorm`?
 To -23 and to -16: what were the loudness and the peak?

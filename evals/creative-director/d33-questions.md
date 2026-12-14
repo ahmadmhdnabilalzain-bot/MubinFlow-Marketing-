@@ -195,7 +195,8 @@ research says so. `ramadan-sound.md`.
 
 What is the EBU R 128 broadcast loudness target and peak ceiling?
 
--23.0 LUFS with 0.5 LU tolerance; true peak -1 dBTP. `ramadan-sound.md`,
+-23.0 LUFS; 1.0 LU only where not practical (live), 0.2 LU QC meter
+error; true peak -1 dBTP. `ramadan-sound.md`,
 `hero-film-craft.md` [S7700].
 
 ### Q29 (expert)

@@ -2,7 +2,7 @@
 // Five checks a creative director makes before a craft piece is
 // briefed or signed. Run: node craft-checks.mjs <command> ...
 //   shotday <shots> <setups> [--perday 10] [--maxshots 4]
-//   loudness <measuredLufs> <truePeakDb> [--target -23] [--tol 0.5]
+//   loudness <measuredLufs> <truePeakDb> [--target -23] [--tol 0.2]
 //            [--ceiling -1]
 //   flash <flashes> <seconds>
 //   legible <distanceM> [--mode glance|read]
@@ -30,8 +30,10 @@ export function shotday(shots, setups, opt = {}) {
 }
 
 // Gain to reach the target loudness, and whether the peak allows it.
+// EBU R 128 (2023): 0.2 LU for QC meter error; 1.0 LU only where the
+// target is not practical (live), so pass --tol 1 for live.
 export function loudness(lufs, peak, opt = {}) {
-  const { target = -23, tol = 0.5, ceiling = -1 } = opt;
+  const { target = -23, tol = 0.2, ceiling = -1 } = opt;
   const gain = r2(target - lufs);
   const newPeak = r2(peak + gain);
   return { gainDb: gain, withinTolerance: Math.abs(gain) <= tol,
@@ -85,7 +87,7 @@ export function run(argv) {
   if (cmd === 'loudness') {
     return loudness(n(0, 'lufs'), n(1, 'peak'), {
       target: num(o.target ?? -23, 'target'),
-      tol: num(o.tol ?? 0.5, 'tol'),
+      tol: num(o.tol ?? 0.2, 'tol'),
       ceiling: num(o.ceiling ?? -1, 'ceiling') });
   }
   if (cmd === 'flash') return flash(n(0, 'flashes'), n(1, 'seconds'));

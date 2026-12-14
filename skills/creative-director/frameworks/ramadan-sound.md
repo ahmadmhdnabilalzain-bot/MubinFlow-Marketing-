@@ -96,8 +96,9 @@ date read before acting.
 
 ## What the sources add, read 14 Dec 2026
 
-- Loudness: EBU R 128 sets the broadcast target at -23.0 LUFS with a
-  0.5 LU tolerance and a true-peak ceiling of -1 dBTP [S7700];
+- Loudness: EBU R 128 sets the broadcast target at -23.0 LUFS (±1.0 LU
+  only where not practical, such as live; ±0.2 LU for QC meter error)
+  and a true-peak ceiling of -1 dBTP [S7700];
   Spotify normalises playback near -14 LUFS and asks for 1 dB headroom
   for lossy encodes [S7701]; both measure to the ITU BS.1770
   algorithm [S7702]. A quiet reflective film mixed hot to match a

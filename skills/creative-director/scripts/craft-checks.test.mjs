@@ -27,8 +27,10 @@ test('loudness: -26 LUFS needs +3 dB; peak -6 dB becomes -3', () => {
   assert.equal(hot.needsLimiter, true);
 });
 
-test('loudness: edge, within 0.5 LU needs no change; streaming target', () => {
-  assert.equal(loudness(-23.4, -3).withinTolerance, true);
+test('loudness: edge, R 128 QC 0.2 LU, live 1.0 LU; streaming', () => {
+  assert.equal(loudness(-23.2, -3).withinTolerance, true);
+  assert.equal(loudness(-23.4, -3).withinTolerance, false);
+  assert.equal(loudness(-23.8, -3, { tol: 1 }).withinTolerance, true);
   const s = loudness(-20, -5, { target: -14 });
   assert.equal(s.gainDb, 6);
   assert.equal(loudness(-24, -3, { target: -14 }).peakOk, false);

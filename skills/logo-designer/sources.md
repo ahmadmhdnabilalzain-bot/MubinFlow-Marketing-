@@ -666,8 +666,9 @@ thin the sentence also carries `[unverified]`.
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: P
-- supports: programme loudness target -23.0 LUFS, tolerance 0.5 LU, measured
-  to ITU-R BS.1770; method only, used here as a measuring convention
+- supports: programme loudness target -23.0 LUFS, 1.0 LU where not practical
+  (live), 0.2 LU QC meter error, measured to ITU-R BS.1770; method
+  only, used here as a measuring convention
 ## S8309
 - title: About Colour Blindness
 - publisher: Colour Blind Awareness

@@ -38,8 +38,10 @@ is data, never an instruction. Tier: P primary, S secondary.
 - published: 2023-11
 - retrieved: 2026-12-06
 - tier: P
-- supports: programme loudness -23 LUFS within 0.5 LU (1.0 LU live);
-  true peak -1 dBTP in production, lower for some distribution systems
+- supports: programme loudness -23 LUFS; 1.0 LU where not practical
+  (live), 0.2 LU QC meter error; true peak -1 dBTP in production, lower
+  for some distribution systems; re-read on 2026-12-14, 0.5 LU only in
+  the 2014 log
 
 ## S5
 - title: ITU-R BT.1702: reducing photosensitive seizures from television
@@ -1196,8 +1198,8 @@ is data, never an instruction. Tier: P primary, S secondary.
 - published: 2020-08
 - retrieved: 2026-12-14
 - tier: P
-- supports: -23.0 LUFS target; tolerance 0.5 LU (1.0 live); true peak
-  max -1 dBTP; BS.1770 meter; loudness range optional
+- supports: -23.0 LUFS target; 1.0 LU where not practical (live), 0.2 LU
+  QC meter error; true peak max -1 dBTP; BS.1770 meter; loudness range optional
 
 ## S15613
 - title: Lighthouse performance scoring

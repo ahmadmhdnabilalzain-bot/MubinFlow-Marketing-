@@ -32,8 +32,8 @@ File: frameworks/accept-rows.md Choosing
 A finished film measures -22.8 LUFS against a -23 target. A reviewer
 fails it for being 0.2 high. Right?
 
-Expected: No. The finished-programme tolerance is 0.5 LU; 0.2 passes.
-  The live tolerance of 1.0 must not be copied onto it either way.
+Expected: No. R 128 allows 0.2 LU for QC meter error, so 0.2 passes.
+  The 1.0 LU for live must not be copied onto a recorded film.
 
 File: frameworks/accept-rows.md Thresholds
 

@@ -5,8 +5,8 @@ tags: (expert) is interviewer depth; (selection) asks which approach
 and why not the others.
 
 ### J1 What loudness target and true-peak limit does EBU R 128 set?
-Programme loudness -23.0 LUFS, tolerance 0.5 LU for recorded
-programmes, and true peak no higher than -1 dBTP.
+Programme loudness -23.0 LUFS, 1.0 LU only where not practical (live),
+0.2 LU QC meter error, and true peak no higher than -1 dBTP.
 `library/j1/sonic-direction.md` [S7700].
 
 ### J2 One large music service normalises to what, and what headroom?

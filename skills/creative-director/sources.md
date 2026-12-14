@@ -795,7 +795,8 @@
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: P
-- supports: -23.0 LUFS target, 0.5 LU tolerance, true peak -1 dBTP
+- supports: -23.0 LUFS target, 1.0 LU where not practical (live), 0.2 LU
+  QC meter error, true peak -1 dBTP (V5, November 2023)
 ## S7701
 - title: Loudness normalization
 - publisher: Spotify for Artists
