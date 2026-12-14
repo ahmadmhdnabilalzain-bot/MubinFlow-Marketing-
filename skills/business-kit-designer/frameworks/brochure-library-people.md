@@ -190,3 +190,23 @@ says an authority approves the client.
 
 [fig]: https://www.figma.com/resource-library/brochure-examples/
 [bp]: https://brandpacks.com/best-company-profile-templates-for-indesign/
+
+## Choosing
+
+- Health and wellness: follow sector health (no outcome claim, no
+  before and after, consent for any clinician photograph). Not a
+  hospitality pattern with a clinic logo.
+- Education and training: the pattern for course lists and dates; keep
+  every date and fee from the client's sheet.
+- Hospitality and events: lead with the room or the hour. Near
+  alternative: a menu fold; it costs space for the story.
+- A piece for several of these: split into two folds. Not one crowded
+  sheet.
+
+## Traps
+
+- Copying a pattern as a design; the library shows the average.
+- Treating a production figure as a printer's quote; confirm with the
+  printer's own sheet for the stock and quantity.
+- Arabic lines marked pending are not final copy; a native reader
+  settles them.

@@ -63,3 +63,21 @@ was recorded and not worked around (see [sources](../sources.md)) [S12].
 The patterns come from open printers' guides (S13 to S16). Categories
 the gallery may offer beyond these are not covered; add one by reading
 another open gallery and listing it in sources.
+
+## Choosing
+
+- A card after the idea is chosen: open the category group for stock,
+  finish and Arabic handling. Not the library first.
+- A sector not listed: use the nearest group and write the gap.
+- A client who wants foil or emboss: cost it against plain (see print
+  processes); not a finish for its own sake.
+- Near alternative: the studied cards; they hold ideas, these hold
+  production.
+
+## Traps
+
+- Copying a pattern as a design; the library shows the average.
+- Treating a production figure as a printer's quote; confirm with the
+  printer's own sheet for the stock and quantity.
+- Arabic lines marked pending are not final copy; a native reader
+  settles them.
