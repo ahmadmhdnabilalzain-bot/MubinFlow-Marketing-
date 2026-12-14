@@ -33,9 +33,11 @@ significant inflates false wins. Two honest ways: wait for the
 planned size, or use a method built for early looks. GrowthBook
 offers sequential testing in its frequentist engine, which allows
 peeking as often as wanted at the price of wider intervals [S11348].
-PostHog and Statsig offer Bayesian and frequentist engines, CUPED
-(variance reduction from pre-test behaviour) and holdouts
-[S11349][S11350]. Rule: pick the engine before launch and never
+PostHog's page lists Bayesian and frequentist statistics, CUPED
+variance reduction (from pre-test behaviour) and holdouts [S11349];
+Statsig's page lists holdouts and layers, and names no engine or CUPED
+[S11350] [unverified for those two]. Rule: pick the engine before launch and
+never
 switch after seeing the data. Starting point: sequential for tests
 the client wants to stop early; fixed size for a budget decision.
 
@@ -55,8 +57,9 @@ device, emirate and audience until one cell wins.
 
 A long-run holdout (a small share never shown the change) measures
 what a whole programme did over months; PostHog and Statsig both
-support holdouts and Statsig adds layers so two tests do not overlap
-on the same users [S11349][S11350]. For paid media, the ad platform's
+list holdouts, and Statsig lists layers, which keep two tests from
+overlapping on the same users [S11349][S11350]. For paid media, the ad
+platform's
 lift study or a geo split plays this role.
 
 ## Depart when
