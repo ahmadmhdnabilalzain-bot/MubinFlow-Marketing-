@@ -7430,16 +7430,6 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - tier: P
 - supports: ClientRouter, transition:persist, route announcer,
   lifecycle events, reduced-motion handling
-## S39623
-- title: Taxi.js 2.0 package (README and type files)
-- publisher: Unseen Studio
-- url: https://www.npmjs.com/package/@unseenco/taxi
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: Core, Transition and Renderer classes, data-taxi wrapper,
-  enableAccessibility, enableViewTransitions; read from the installed
-  2.0.0 package because the GitHub page refused automated reads
 ## S39624
 - title: template.js file convention
 - publisher: Next.js
@@ -7822,3 +7812,12 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - supports: optimize flags read from the installed CLI help:
   --compress meshopt or draco, --texture-compress ktx2, webp, avif,
   --texture-size; ktx2 needs the toktx binary
+## S39658
+- title: Using the View Transition API
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API/Using
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: document.startViewTransition, update callback, finished
+  promise, view-transition-name, root snapshot pseudo-elements

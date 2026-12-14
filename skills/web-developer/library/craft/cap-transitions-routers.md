@@ -86,36 +86,44 @@ Astro announces the new title and restores scroll on back and forward
 by itself. The same CSS names work (`site-header`, `page`); leave out
 the `@view-transition` rule.
 
-## 3. Taxi.js on a Vite MPA
+## 3. Client routing with startViewTransition on a Vite MPA
 
-Pages stay real HTML. Taxi fetches the next file and swaps only the
-`[data-taxi]` wrapper [S39623]; canvas, audio and header sit outside:
+Pages stay real HTML. A router of about 50 lines (`src/router.js` in
+the starter) intercepts same-origin clicks, fetches the next file,
+parses it with `DOMParser` and swaps only `<main>` inside
+`document.startViewTransition()` [S39658]. Canvas, audio and header
+sit outside, so they persist:
 
 ```html
 <canvas id="scene"></canvas><audio id="bed" src="..."></audio>
 <header class="bar">...</header>
-<div data-taxi><main id="main" tabindex="-1" data-taxi-view>...</main></div>
+<main id="main" tabindex="-1">...</main>
 ```
 
 ```js
-class Words extends Transition {
-  async onLeave({ from, done }) { await leave(from); done(); }
-  onEnter({ to, done }) { enter(to); setTimeout(done, 350); }
-}
-const taxi = new Core({ transitions: { default: Words },
-  enableAccessibility: true, enablePrefetch: 'hover' });
-taxi.on('NAVIGATE_OUT', ({ to }) => {      // fly while words leave
-  offsets.set(here, scrollY);
-  scene.setRoute(routeForPath(new URL(to.finalUrl, location).pathname));
+createRouter({
+  onStart(url) { offsets.set(here, scrollY);   // fly while words leave
+    scene.setRoute(routeForPath(url.pathname)); },
+  onLeave: (from) => leave(from),
+  onEnter: (to) => enter(to),
+  onDone(url, popping) { here = url.href;
+    jump(popping ? (offsets.get(here) ?? 0) : 0); },
 });
 ```
 
-`enableAccessibility: true` adds the live region and moves focus; it
-is off by default. Taxi leaves scroll alone: set
-`history.scrollRestoration = 'manual'`, save `scrollY` on
-`NAVIGATE_OUT` under the page on screen and restore it on
-`NAVIGATE_IN` when `taxi.isPopping` (`taxi/taxi.js`). Do not key the
-save by `location.href`: on a back press it already names the target.
+The router skips modified clicks, `target`, downloads, other origins
+and hash-only links. It calls `pushState`, handles `popstate`, sets the
+title and moves focus to the new `main`. Without
+`startViewTransition`, or under reduced motion, it swaps at once. A
+failed fetch falls back to a normal navigation. Give `main` a
+`view-transition-name` and hide the old `root` snapshot, or the live
+canvas is cross-faded.
+
+The router leaves scroll alone: set `history.scrollRestoration =
+'manual'`, save `scrollY` in `onStart` under the page on screen and
+restore it in `onDone` when `popping`. Do not key the save by
+`location.href`: on a back press it already names the target. Add a
+live region for the new title (`announce` in `a11y.js`).
 
 ## 4. Next.js App Router
 
@@ -163,7 +171,7 @@ agrees. Each app needs its own copy of the `public/` assets.
 
 ## Pitfalls we hit
 
-- The first Taxi scroll fix used `location.href` and saved the wrong
+- The first scroll fix used `location.href` and saved the wrong
   page on a back press (offset came back 0). Track the page on screen.
 - A missing asset made the Sound button silently stay off. Check
   `audio.error` and the 404 in the console.
