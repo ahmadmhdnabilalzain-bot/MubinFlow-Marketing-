@@ -30,28 +30,24 @@ searches, not from every line.
 
 ### Strategy
 **Community design**
-- Community purpose, audience and value exchange: thin
-  (frameworks/building-a-brand-community.md). One short framework; no purpose
-  canvas or member-value model
-- Community models (SPACES, Orbit, CMX maturity): missing. None of the standard
-  models is taught
-- Choosing the platform for an owned community: missing. No Discord, Telegram,
-  Groups, WhatsApp Communities or forum decision rule
-- Member journey, onboarding and first-week actions: thin
-  (playbooks/warm-up-and-follow-through.md). Follow-through only; no new-member
-  onboarding path
-- Roles, ranks and member tiers: missing. No role design or tier rules
-- Gamification, badges and rewards: missing. Nothing beyond promotion-law lines
-  in compliance
-- Moderator and volunteer programme: missing. No recruiting, training or rota
-  method for volunteer mods
+- Community purpose, audience and value exchange: held
+  (library/j4/community-purpose-and-models.md)
+- Community models (SPACES, Orbit, CMX maturity): held
+  (library/j4/community-purpose-and-models.md)
+- Choosing the platform for an owned community: held
+  (library/j4/platform-choice.md)
+- Member journey, onboarding and first-week actions: held
+  (library/j4/onboarding-path.md)
+- Roles, ranks and member tiers: held (library/j4/roles-and-tiers.md)
+- Gamification, badges and rewards: held
+  (library/j4/rewards-and-gamification.md)
+- Moderator and volunteer programme: held (library/j4/volunteer-moderators.md)
 **Growth**
 - Community-led growth and advocacy: held
   (playbooks/run-an-advocate-programme.md, source-and-brief-ugc-creators.md)
-- Events, AMAs and live sessions: missing. No event or AMA run method for
-  communities
-- Brand community versus audience, and when not to build one: thin
-  (frameworks/building-a-brand-community.md). No go or no-go test
+- Events, AMAs and live sessions: held (library/j4/events-and-amas.md)
+- Brand community versus audience, and when not to build one: held
+  (library/j4/community-purpose-and-models.md)
 
 ### Rules
 **Governance**
@@ -125,8 +121,8 @@ searches, not from every line.
 - Rumours and misinformation in comments: thin
   (frameworks/impersonators-and-fraud-accounts.md). No rumour-debunk method or
   correction wording
-- Moderator wellbeing and abuse exposure: missing. No rota, exposure limit or
-  support rule
+- Moderator wellbeing and abuse exposure: held
+  (library/j4/moderator-wellbeing.md)
 
 ### Insight
 **Insight**
@@ -137,8 +133,8 @@ searches, not from every line.
   scheme for comments at volume
 - Sentiment and listening feeds: thin (social-listening pack). No sentiment
   spot-check routine inside community work
-- Community health metrics (activity, retention, contribution): missing. No
-  CMX-style health metrics
+- Community health metrics (activity, retention, contribution): held
+  (library/j4/health-metrics.md)
 - Measuring answers and engagement log: held (frameworks/measuring-answers.md,
   playbooks/log-and-measure.md)
 - Reporting community value to the client: thin (templates/engagement-log.md).
@@ -149,7 +145,8 @@ searches, not from every line.
 - Writing short copy for replies and community posts: thin
   (frameworks/voice-by-brand.md). No post-writing craft (pinned posts, polls,
   prompts, discussion starters)
-- Polls, prompts and conversation starters: missing. Not taught
+- Polls, prompts and conversation starters: held
+  (library/j4/polls-and-prompts.md)
 - Community content formats (UGC showcase, member spotlight): thin
   (playbooks/source-and-brief-ugc-creators.md). Creator side only
 - Comment-section engagement tactics: thin
@@ -157,8 +154,7 @@ searches, not from every line.
 - Handling influencers and ambassadors inside a community: thin
   (playbooks/run-an-advocate-programme.md). No creator conflict or contract
   handling
-- Account safety, roles and recovery: missing. No admin-role, 2FA or hijack
-  runbook
+- Account safety, roles and recovery: held (library/j4/account-safety.md)
 **UAE**
 - UAE law and etiquette in community: held (uae.md,
   compliance/online-content-cybercrime.md)
@@ -180,8 +176,8 @@ searches, not from every line.
 **Quality**
 - Reply before sending checklist: held (checklists/reply-before-sending.md)
 - Engagement log review: held (checklists/engagement-log-review.md)
-- Training new community staff and shift handover: missing. No handover note or
-  training method
+- Training new community staff and shift handover: held
+  (library/j4/shift-handover-and-training.md)
 
 ### Choosing
 **Choosing the approach**
@@ -189,9 +185,8 @@ searches, not from every line.
   (frameworks/intent-classes.md, moderation-ladder.md)
 - Choosing the channel and tool for a community need: missing. No rule for
   picking inbox, WhatsApp, group or forum
-- Choosing whether a community is the right answer: thin
-  (frameworks/building-a-brand-community.md). No go or no-go test with
-  alternatives
+- Choosing whether a community is the right answer: held
+  (library/j4/community-purpose-and-models.md)
 ## Tools a top practitioner uses
 
 Usable: yes means open-source, free, or already in LEDGER.md; owner means paid,

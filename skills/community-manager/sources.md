@@ -485,3 +485,99 @@ bot wall), so the law's articles were not read there.
 - tier: P
 - supports: Page private reply: one message, within 7 days of the post or
   comment, continue only if the person responds, inside the 24-hour window
+
+## S8000
+- title: Understanding Discourse Trust Levels
+- publisher: Discourse
+- url: https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/
+- published: 2018-06
+- retrieved: 2026-12-14
+- tier: P
+- supports: five trust levels 0 to 4; the TL0 limits, the TL1 to TL3
+  thresholds, TL3 lost if the last 100 days fall short, TL4 by staff only;
+  admins can change thresholds in site settings (2018 post: check the
+  live site settings)
+
+## S8001
+- title: SPACES Model: The Framework for Defining Your Community's
+  Business Value
+- publisher: CMX (David Spinks)
+- url: https://cmxhub.com/the-space-model/
+- published: 2021-02-15
+- retrieved: 2026-12-14
+- tier: S
+- supports: the six SPACES objectives (support, product, acquisition and
+  advocacy, content and contribution, engagement, success), most
+  communities drive more than one, and the common metrics per objective
+
+## S8002
+- title: Orbit Model (README)
+- publisher: Orbit, on GitHub
+- url: https://raw.githubusercontent.com/orbit-love/orbit-model/main/README.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: the model is a framework for high gravity communities, first
+  used in 2014, published 2019, no longer in active development; its
+  questions (who to spend time with, what to ask each member). Love, reach
+  and the four levels come from a search excerpt of orbit.love, not read
+  in full
+
+## S8003
+- title: How to Set Up Your Server's Roles for Members, Mods & Admins
+- publisher: Discord
+- url: https://discord.com/blog/how-to-set-up-your-servers-roles-for-members-mods-admins
+- published: 2025-06-20
+- retrieved: 2026-12-14
+- tier: P
+- supports: three role groups (members, moderators, admins); starting
+  moderator permissions such as Manage Messages and Manage Threads;
+  mentions of @everyone as a powerful permission; permissions as of
+  6 June 2025
+
+## S8004
+- title: Moderator Workplace Wellness (Steiger, Bharucha, Venkatagiri,
+  Riedl, Lease), CHI 2021
+- publisher: ACM
+- url: https://ischool.utexas.edu/ml/papers/steiger-chi21.pdf
+- published: 2021
+- retrieved: 2026-12-14
+- tier: S
+- supports: repeated exposure with little support harms moderators;
+  primary, secondary and tertiary interventions; grayscale and blur
+  reduced distress in studies cited there; programmatic and technical
+  help work together and neither replaces the other
+
+## S8005
+- title: Channels FAQ
+- publisher: Telegram
+- url: https://telegram.org/faq_channels
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: channels broadcast to unlimited subscribers; messages are
+  signed with the channel name; per-admin rights; the owner can add the
+  first 200 subscribers only; public and private channels; deleting a
+  message removes it for everyone
+
+## S8006
+- title: The Simple 3-Step Model for Measuring Community
+- publisher: CMX (David Spinks)
+- url: https://cmxhub.com/community-measurement-strategy/
+- published: 2021-07-06
+- retrieved: 2026-12-14
+- tier: S
+- supports: start from the question the numbers must answer; choose the
+  business value with SPACES first; value comes from the programme and
+  not one post or event
+
+## S8007
+- title: Chat admin rights (Telegram API)
+- publisher: Telegram
+- url: https://core.telegram.org/api/rights
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: admin rights are separate flags: change info, post, edit and
+  delete messages, ban users, invite users, pin, add admins, anonymous,
+  manage calls and topics
