@@ -377,3 +377,235 @@ thin the sentence also carries `[unverified]`.
 - tier: P
 - supports: the origin of the Wilson score interval; cited by NIST on
   the page of S40, not opened here [unverified]
+
+## S8300
+- title: Web Content Accessibility Guidelines (WCAG) 2.2
+- publisher: W3C
+- url: https://www.w3.org/TR/WCAG22/
+- published: 2024-12
+- retrieved: 2026-12-14
+- tier: P
+- supports: relative luminance formula (0.04045 threshold), contrast ratio
+  (L1+0.05)/(L2+0.05), 4.5:1 text, 3:1 large text, logotypes exempt
+  from text contrast
+
+## S8301
+- title: Understanding Success Criterion 1.4.11: Non-text Contrast
+- publisher: W3C
+- url: https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 3:1 against adjacent colours for graphical objects needed to
+  understand content
+
+## S8302
+- title: Nice Classification
+- publisher: WIPO
+- url: https://www.wipo.int/en/web/classification-nice
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: the NCL classifies goods and services for marks; new editions and
+  yearly versions; the page shows the edition in force
+
+## S8303
+- title: Frequently asked questions: Nice Classification
+- publisher: WIPO
+- url: https://www.wipo.int/en/web/classification-nice/faq
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: what the Nice Agreement is; offices use one system; the
+  alphabetical list saves translation
+
+## S8304
+- title: Global Brand Database
+- publisher: WIPO
+- url: https://www.wipo.int/reference/en/branddb/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: collections searchable by name, number, goods and services and
+  image similarity; the G&S Terms Explorer
+
+## S8305
+- title: Trade Marks and Copyright 2026, UAE law and practice
+- publisher: Chambers and Partners
+- url: https://chambers.com/practice-guides/guides/trade-marks-copyright-2026/uae/law-and-practice
+- published: 2026
+- retrieved: 2026-12-14
+- tier: S
+- supports: mark types incl. sound, colour and motion; register searchable by
+  class for a fee; searching before filing is normal, not mandatory;
+  refusal grounds; 30-day opposition; examination checks identical
+  or confusingly similar marks
+
+## S8306
+- title: Federal Law No. 36 of 2021 on Trademarks, UAE
+- publisher: WIPO Lex
+- url: https://www.wipo.int/wipolex/en/legislation/details/21302
+- published: 2022
+- retrieved: 2026-12-14
+- tier: P
+- supports: the law's title, publication date and entry into force on 2
+  January 2022; text held in Arabic
+
+## S8307
+- title: Commercial Signage Regulations, version 5.0
+- publisher: Abu Dhabi Department of Municipalities and Transport
+- url: https://www.dmt.gov.ae/-/media/Project/DMT/DMT/E-Library/10-22/Commercial-Signage-Regulations---Version-5.pdf
+- published: 2022
+- retrieved: 2026-12-14
+- tier: P
+- supports: six permitted sign types; sign content (phone and web 10 per cent,
+  second language in Latin letters, logo); no third-party products;
+  lighting inside the sign; fascia from 80 cm; horizontal sign
+  thickness limits
+
+## S8308
+- title: EBU R 128: Loudness normalisation and permitted maximum level of
+  audio signals
+- publisher: European Broadcasting Union
+- url: https://tech.ebu.ch/docs/r/r128.pdf
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: programme loudness target -23.0 LUFS, tolerance 0.5 LU, measured
+  to ITU-R BS.1770; method only, used here as a measuring convention
+
+## S8309
+- title: About Colour Blindness
+- publisher: Colour Blind Awareness
+- url: https://www.colourblindawareness.org/colour-blindness/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: about 1 in 12 men (8 per cent) and 1 in 200 women have colour
+  vision deficiency
+
+## S8310
+- title: FontForge documentation
+- publisher: FontForge project
+- url: https://fontforge.org/docs/
+- published: 2025
+- retrieved: 2026-12-14
+- tier: P
+- supports: FontForge creates and edits PostScript, TrueType and OpenType
+  fonts; the 20251009 documentation
+
+## S8311
+- title: Python scripting
+- publisher: FontForge project
+- url: https://fontforge.org/docs/scripting/python.html
+- published: 2025
+- retrieved: 2026-12-14
+- tier: P
+- supports: the fontforge Python module, open and generate, glyph pen
+
+## S8312
+- title: fontforge module, glyph.validate
+- publisher: FontForge project
+- url: https://fontforge.org/docs/scripting/python/fontforge.html
+- published: 2025
+- retrieved: 2026-12-14
+- tier: P
+- supports: validation flags: 0x2 open contour, 0x4 self-intersection, 0x8
+  wrong direction, 0x20 missing extrema
+
+## S8313
+- title: Unified Font Object (UFO)
+- publisher: UFO project
+- url: https://unifiedfontobject.org/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: UFO as a human-readable, application-independent source format
+  with glyphs as .glif files
+
+## S8314
+- title: SIL Open Font License
+- publisher: SIL International
+- url: https://openfontlicense.org/
+- published: 2007
+- retrieved: 2026-12-14
+- tier: P
+- supports: OFL 1.1 unchanged since 2007; free to use, study, modify and
+  redistribute; the FAQ is the working reference
+
+## S8315
+- title: About Inkscape
+- publisher: Inkscape project
+- url: https://inkscape.org/about/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: free and open source vector editor; SVG as native format; imports
+  and exports AI, EPS, PDF, PNG
+
+## S8316
+- title: Inkscape command line manual
+- publisher: Inkscape project
+- url: https://inkscape.org/doc/inkscape-man.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: --export-type, --export-text-to-path, --export-area-drawing,
+  --export-dpi, --query-all, --actions
+
+## S8317
+- title: Developing OpenType fonts for Arabic script
+- publisher: Microsoft Typography
+- url: https://learn.microsoft.com/en-us/typography/script-development/arabic
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Arabic shaping features isol, init, medi, fina, rlig, calt, curs,
+  mark, mkmk and their order
+
+## S8318
+- title: OpenType feature list
+- publisher: Microsoft Typography
+- url: https://learn.microsoft.com/en-us/typography/opentype/spec/featurelist
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: registered feature tags
+
+## S8319
+- title: Google Fonts guide
+- publisher: Google Fonts
+- url: https://googlefonts.github.io/gf-guide/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: requirements and process for contributing an open font
+
+## S8320
+- title: Sound trademark
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Sound_trademark
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: a sound logo is a sound that identifies commercial origin;
+  background reading, not law
+
+## S8321
+- title: Color symbolism
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Color_symbolism
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: colour meanings differ by culture and context; background reading
+
+## S8322
+- title: Learn: Glyphs tutorials
+- publisher: Glyphs
+- url: https://glyphsapp.com/learn
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Glyphs Mini and Glyphs tutorials incl. an Arabic font
+  introduction; the app is paid, no price read
