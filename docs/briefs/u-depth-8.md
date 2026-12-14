@@ -1,6 +1,6 @@
 ROLE: WORKER
 
-# Brief: depth review, eighth wave (units D42 to D72; 4gt, 4gw, 4gx)
+# Brief: depth review, eighth wave (units D42 to D76; 4gt, 4gw, 4gx)
 
 Your kickoff message names your unit. Lead:
 `session_01CnH9wt6XhAcUhHV3HNiWX3`. Branch `claude/u-depth-<d..>`
@@ -162,6 +162,24 @@ date and `[unverified]`, and your report lists the page.
 - D72 (S19100+): logo-designer and creative-director Wikipedia-only
   sources D54 listed (monogram to Expo 2020): find a primary page
   for each, or mark the claim [judgment] if none exists.
+
+- D73 (S19200+): motion-design kinds 29, 31-34, 44, 46 and 47 still
+  say scroll-driven view() timelines work in Chrome and Edge only;
+  D59 read Baseline 2026 (Chrome 115, Firefox 159, Safari 26) in
+  catalogue/vendor-reads.md. Fix each kind's own wording to point
+  there. Then design-foundations files D59 left at 2 (fonts,
+  interface, phone, space, type files it lists).
+- D74 (S19300+): community-manager files at 2 (D66 did not reach
+  them): Meta, Instagram, WhatsApp and Google Business help pages.
+- D75 (S19400+): social-media-manager 2s D66 did not reach, the X
+  files included (help.x.com refuses; try the render tool and
+  `fetch_content`), and the remaining "needs the owner" lines in
+  library/f3.
+- D76 (S19500+): measurement files D61 left at 2 (consent-and-
+  privacy, funnel-metrics, the three kpi files, naming-conventions,
+  panel-traffic-estimates, reading-method-results,
+  ltv-and-cac-uncertainty, utm-convention, playbooks/gtm-ga4-build,
+  library/examples).
 
 ## One fact, one place
 
