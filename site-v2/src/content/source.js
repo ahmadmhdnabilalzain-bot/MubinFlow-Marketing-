@@ -1,0 +1,162 @@
+// Copied from the mubinflow.ae source (site-mubinflow-ae:
+// src/i18n/en.ts, ar.ts, data/social.ts). Not retyped: produced by
+// script. Client facts: footer company and licence line, the two
+// live product lines, the company plate, the social accounts.
+export const SOURCE = {
+  "en": {
+    "footer": {
+      "tagline": "A family of systems, one for each UAE sector.",
+      "product": "Products",
+      "company": "Company",
+      "legal": "Legal",
+      "about": "About the company",
+      "follow": "QuotesDone Technologies on {n}",
+      "contact": "Contact",
+      "privacy": "Privacy",
+      "terms": "Terms of use",
+      "made": [
+        "MubinFlow is made by QuotesDone Technologies, Dubai,",
+        " United Arab Emirates.",
+      ].join(""),
+      "licence": "DET Dubai Trader Licence No. 1633275",
+      "copyright": "© 2026 QuotesDone Technologies",
+    },
+    "sectors": {
+      "marketing": {
+        "name": "Marketing",
+        "line": [
+          "AI specialists make your social posts, ads, logos, w",
+          "ebsites and SEO and GEO content (being found on Goog",
+          "le and named in AI answers). You approve every piece",
+          " before it is used.",
+        ].join(""),
+        "action": "Start",
+      },
+      "insurance": {
+        "name": "Insurance Brokers",
+        "line": [
+          "Client records, renewal reminders, quotations from s",
+          "everal insurers, premiums, commissions and claims, i",
+          "n one system for UAE insurance brokers.",
+        ].join(""),
+        "action": "Book a demo",
+      },
+      "projects": {
+        "name": "Projects Management",
+      },
+      "legal": {
+        "name": "Legal",
+      },
+      "fnb": {
+        "name": "F&B",
+      },
+      "events": {
+        "name": "Event Management",
+      },
+      "facilities": {
+        "name": "Facilities Management",
+      },
+      "factories": {
+        "name": "Factories",
+      },
+    },
+    "plate": {
+      "label": "The company",
+      "name": "QuotesDone Technologies",
+      "place": "Dubai, United Arab Emirates",
+    },
+    "nav": {
+      "other": "العربية",
+    },
+  },
+  "ar": {
+    "footer": {
+      "tagline": "عائلة من الأنظمة، نظام لكل قطاع في الإمارات.",
+      "product": "المنتجات",
+      "company": "الشركة",
+      "legal": "الشروط والخصوصية",
+      "about": "عن الشركة",
+      "follow": "QuotesDone Technologies على {n}",
+      "contact": "التواصل",
+      "privacy": "الخصوصية",
+      "terms": "شروط الاستخدام",
+      "made": [
+        "MubinFlow من صنع QuotesDone Technologies، دبي، الإما",
+        "رات العربية المتحدة.",
+      ].join(""),
+      "licence": [
+        "رخصة تاجر دبي من دائرة الاقتصاد والسياحة، رقم 163327",
+        "5",
+      ].join(""),
+      "copyright": "© 2026 QuotesDone Technologies",
+    },
+    "sectors": {
+      "marketing": {
+        "name": "التسويق",
+        "line": [
+          "متخصصو الذكاء الاصطناعي يعدّون منشوراتك وإعلاناتك وش",
+          "عاراتك ومواقعك ومحتوى SEO وGEO (الظهور في جوجل وفي إ",
+          "جابات الذكاء الاصطناعي). وأنت تعتمد كل عمل قبل استخد",
+          "امه",
+        ].join(""),
+        "action": "ابدأ",
+      },
+      "insurance": {
+        "name": "وسطاء التأمين",
+        "line": [
+          "سجلات العملاء، وتذكيرات التجديد، وعروض الأسعار من عد",
+          "ة شركات تأمين، والأقساط، والعمولات، والمطالبات، في ن",
+          "ظام واحد لوسطاء التأمين في الإمارات",
+        ].join(""),
+        "action": "طلب عرض توضيحي",
+      },
+      "projects": {
+        "name": "إدارة المشاريع",
+      },
+      "legal": {
+        "name": "القانون",
+      },
+      "fnb": {
+        "name": "الأغذية والمشروبات",
+      },
+      "events": {
+        "name": "إدارة الفعاليات",
+      },
+      "facilities": {
+        "name": "إدارة المرافق",
+      },
+      "factories": {
+        "name": "المصانع",
+      },
+    },
+    "plate": {
+      "label": "الشركة",
+      "name": "QuotesDone Technologies",
+      "place": "دبي، الإمارات العربية المتحدة",
+    },
+    "nav": {
+      "other": "English",
+    },
+  },
+  "social": [{
+      "id": "instagram",
+      "name": "Instagram",
+      "url": "https://www.instagram.com/quotesdone.technologies",
+    }, {
+      "id": "linkedin",
+      "name": "LinkedIn",
+      "url": "https://www.linkedin.com/company/quotesdone/",
+    }, {
+      "id": "tiktok",
+      "name": "TikTok",
+      "url": "https://www.tiktok.com/@quotesdone.technologies",
+    }, {
+      "id": "youtube",
+      "name": "YouTube",
+      "url": "https://youtube.com/@quotesdone.technologies",
+    }, {
+      "id": "facebook",
+      "name": "Facebook",
+      "url": "https://www.facebook.com/share/1Bm84ttJGy/",
+    }],
+};

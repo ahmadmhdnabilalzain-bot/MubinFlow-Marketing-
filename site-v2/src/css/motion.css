@@ -1,0 +1,33 @@
+/* Scroll-driven entrances for the quiet sections (M1, G26). The end
+   state is the default; the animation only enhances where the browser
+   supports view timelines. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: rise linear backwards;
+      animation-timeline: view();
+      animation-range: entry 5% entry 60%;
+    }
+    .reveal-clip {
+      animation: unmask linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+    .closer__mark {
+      animation: drift linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 60%;
+    }
+  }
+}
+/* Start states move the element only: it is never hidden, so a full-page
+   capture, a print or an anchor jump still shows every word. */
+@keyframes rise {
+  from { transform: translateY(2.5rem); }
+}
+@keyframes unmask {
+  from { transform: translateY(3rem); }
+}
+@keyframes drift {
+  from { transform: translateY(4rem); }
+}
