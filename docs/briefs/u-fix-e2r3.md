@@ -123,3 +123,36 @@ social-listening; S39400+)
   keyword search and make the listening playbook step that builds
   a query name it.
 - Files: `skills/platform-specs/**`, `skills/social-listening/**`.
+
+## F1: consistency follow-ups (no new facts; S40400+ if needed)
+
+Make each line below agree with the fact already verified in the
+pack named; cite that pack's source number, do not add new facts.
+
+- Loudness: `skills/video-editing/loudness-standards.md` about line
+  40, `variants-and-sound-off.md` about 89, `sound-finishing.md`
+  about 50, `skills/film-editor/checklists/passes-and-lock-check.md`
+  about 21 say "within 0.5 LU". Check each against the
+  sound-designer pack (R 128 QC ±0.2 LU; ±1.0 LU where the target is
+  not practically achievable; 0.5 LU only in an old revision). Where
+  the line is A/B level matching rather than QC, say so.
+- SPF: `skills/web-developer/playbooks/domains-dns-hosting.md` about
+  line 56, `skills/crm-email-specialist/playbooks/deliverability.md`
+  about 23 and `library/g6/bulk-sender-thresholds.md` about 27: add
+  that SPF is checked, and aligned, on the Return-Path domain (see
+  client-onboarding `setup-domain-email.md` section 3).
+- Instagram Story captions: `skills/social-media-manager/playbooks/
+  stories.md` about line 38 and its Instagram platform file point to
+  `skills/platform-specs/organic/instagram.md` "Stories".
+- Performance lead: `library/l1/conversion-adjustments.md` check 7
+  agrees with `skills/measurement/google-ads-adjustments.md` (API
+  enum names RETRACTION and RESTATEMENT beside the file values; the
+  workaround's limits). `api-versions-and-spend-cap.md` links
+  `skills/platform-specs/ads/meta-delivery-limits.md` and states no
+  overshoot figure the platform does not publish.
+- Marketing analyst: `frameworks/reporting-tool-limits.md` links
+  `skills/measurement/event-limits.md` for report limits.
+- SEO: `skills/seo-specialist/frameworks/search-console-reports.md`
+  about line 33: drop the superseded "earlier reading" paragraph;
+  link `skills/google-data/search-console-api.md` for the dates.
+- Files: only those named. Time limit 60 minutes.
