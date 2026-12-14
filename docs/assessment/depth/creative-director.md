@@ -179,3 +179,7 @@ Before>after, path, what is still missing for a 3.
 
 Not scored (artifact shells, checklists, examples, scripts): templates
 are parsed hand-off shapes and were left as they are.
+
+## D54 (14 Dec 2026)
+
+- 2>2 playbooks/creative-testing.md - Meta A/B page read [S17300]

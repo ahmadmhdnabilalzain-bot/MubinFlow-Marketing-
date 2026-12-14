@@ -117,8 +117,11 @@ impressions before deciding which fails the client most
   complex form needs it; touch target 48 dp around a 24 dp icon
   [S15200].
 - Favicons: SVG favicons work in all modern browsers and can follow
-  light or dark mode [S15210]; keep the six-file set above for the
-  rest [S3].
+  light or dark mode [S15210]. Google Search's own page lists BMP, GIF,
+  ICO, PNG, JPEG, PPM and TIFF, not SVG, wants a square of at least
+  8 px and advises more than 48 px, one icon per hostname, a stable
+  URL, and promises no display [S17300] (read 14 Dec 2026). Keep the
+  six-file set above for the rest [S3].
 - Logomark alone suits avatars; a logotype is its own fixed form
   [S15203].
 

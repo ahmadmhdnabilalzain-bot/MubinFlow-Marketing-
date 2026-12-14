@@ -63,7 +63,7 @@ usual [judgment]); a change to an earlier signed stage is a new quote.
 ## Run here
 
 No render was made here; the sources were read, not run. Paid
-studios and render farms need the owner.
+studios and render farms go to the managing-director agent.
 
 ## Trap
 

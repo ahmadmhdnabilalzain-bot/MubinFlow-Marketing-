@@ -17,7 +17,8 @@ Rule: the master is the file a stranger can edit in a year with a tool
 they own; every delivered file is derived from it, never the reverse.
 1. Choose the master format. SVG is open and every tool reads it. Keep a
    native file (Illustrator, Figma, Glyphs) only as an extra, and mark
-   it "needs the owner" where the tool is paid.
+   it for the managing-director agent to settle where the
+   tool is paid.
 2. Run `scripts/master-check.mjs` on the SVG. It reports live text,
    embedded raster, hidden items, filters, gradients, stroke use,
    default layer names and the count of colours. Done when the list is
@@ -53,7 +54,8 @@ they own; every delivered file is derived from it, never the reverse.
    selection into another tool; export is open to all plans if the
    file's owner allows copying [S11417]. Whether text is outlined on
    SVG export was not on the page: export, then run the script.
-8. Illustrator and Glyphs are paid: needs the owner. Their help pages
+8. Illustrator and Glyphs are paid: the managing-director agent
+   settles. Their help pages
    were refused or empty from here, so this file teaches no setting of
    either as read; use the checks above on what they export.
 

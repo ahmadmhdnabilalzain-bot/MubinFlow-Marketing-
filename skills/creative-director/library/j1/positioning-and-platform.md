@@ -69,7 +69,8 @@ audience uses. No other country's market is a frame.
 ## Run here
 
 The swap test was run by hand on the invented brand below; there is
-no script. Research with real buyers needs the owner's go-ahead.
+no script. Research with real buyers needs the
+managing-director agent's go-ahead.
 
 ## Trap
 

@@ -1187,3 +1187,84 @@ thin the sentence also carries `[unverified]`.
 - supports: kerning adjusts space between two specific characters,
   tracking adjusts a range; a well-kerned font has similar blank area
   between pairs; poor kerning can change a word (morn read as mom)
+## S17300
+- title: Define a favicon to show in search results
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/favicon-in-search
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: one favicon per hostname, not per subdirectory; square 1:1,
+  at least 8x8 px, larger than 48x48 px recommended; formats BMP, GIF,
+  ICO, PNG, JPEG, PPM, TIFF (SVG is not in the list); stable URL;
+  not guaranteed to show
+## S17301
+- title: Kerning
+- publisher: Butterick's Practical Typography
+- url: https://practicaltypography.com/kerning.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: kerning adjusts specific pairs, letterspacing all pairs;
+  fonts ship hundreds or thousands of kerning pairs; manual kerning is
+  a skill for professional typographers; always turn kerning on
+## S17302
+- title: font-kerning
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/font-kerning
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: values auto, normal, none; well-kerned fonts reduce white
+  space between some pairs; available across browsers since January 2020
+## S17303
+- title: Overshoot, Fonts Knowledge glossary
+- publisher: Google Fonts
+- url: https://fonts.google.com/knowledge/glossary/overshoot
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: overshoot extends past x-height, baseline or cap height in
+  round and pointed forms (o, apex of A) to make them look aligned with
+  flat ones; without it the eye reads them as shorter; no numbers given
+## S17304
+- title: Kerning and kerning pairs, Fonts Knowledge glossary
+- publisher: Google Fonts
+- url: https://fonts.google.com/knowledge/glossary/kerning_kerning_pairs
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: kerning is spacing of two glyphs, tracking is spacing of a
+  whole text; modern fonts kern by class; CSS font-kerning none turns
+  it off, on by default in most browsers
+## S17305
+- title: Arabic and Persian layout requirements, section on writing
+  styles (Six Pens, Kufi, Thuluth, Naskh, Diwani, Ruq'ah)
+- publisher: W3C Arabic Layout Task Force (Group Draft Note, 2 Oct 2025)
+- url: https://www.w3.org/TR/alreq/
+- published: 2025-10-02
+- retrieved: 2026-12-14
+- tier: P
+- supports: Naskh is the default Arabic form and the model for most
+  text type, emerged end of the 10th century; Thuluth, one of the
+  first rounded styles (late 10th century), name probably the pen
+  width of a third of the Tumar pen, used for titles, headers and
+  monumental inscriptions; Kufi is an umbrella term, angular,
+  emphasised horizontals, small or closed counters, earliest forms
+  7th century; Diwani, Ottoman court chancery script from the late
+  15th century, complex to prevent forgery; Ruq'ah evolved from
+  Diwani in the 18th century as a fast chancery hand, compact and dark,
+  graphic when enlarged, popular in contemporary lettering and in the
+  Mashriq for everyday writing; not to be confused with Riqa'
+## S17306
+- title: Dirham Currency Symbol Guideline, version 1.0
+- publisher: Central Bank of the UAE
+- url: https://centralbank.ae/media/w3ansspi/dirham_currency_symbol_guidelines_en_21-may.pdf
+- published: 2025
+- retrieved: 2026-12-14
+- tier: P
+- supports: symbol is a letter D with two flag-inspired horizontal bars,
+  pointed terminals from Thuluth and Diwani; clear space one third of
+  its height; minimum 5 pt print, 12 px screen; black or white first,
+  brand colours in marketing only, no gradients or effects; left of the
+  numeral; height equal to the text; never with "AED" together

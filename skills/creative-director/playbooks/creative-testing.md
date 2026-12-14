@@ -167,6 +167,10 @@ Half a day to plan; a short read-out each cycle.
   agreement on how results will be used before the run [S15240].
 - Automated copy tests use a Z-test to decide whether a variant beats
   the baseline [S15240]; check the platform's own significance rule.
+- Meta's own help page: a test splits the audience so nobody sees
+  both versions, starts from a stated hypothesis, and informal
+  on-and-off testing of ad sets is advised against as unreliable
+  [S17300] (read 14 Dec 2026).
 - Creative is the largest single driver of sales lift in the Nielsen
   reading [S13][S41]; testing is worth its cost on big spends.
 

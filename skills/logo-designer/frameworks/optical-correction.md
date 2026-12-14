@@ -21,7 +21,10 @@ of what moved; the functions do not write one.
    flat one looks smaller, so it is drawn a little past the line. In
    type, a round capital often extends about 1 to 3 per cent of the
    height past a flat one; one reference text suggests 3 per cent for
-   O and 5 per cent for A [S18]. For a mark, start at 2 per cent for
+   O and 5 per cent for A [S18]. Google Fonts confirms the purpose,
+   that round and pointed forms pass the line so they look aligned,
+   and gives no number [S17303], so the numbers stay a starting
+   point. For a mark, start at 2 per cent for
    a circle on a flat baseline and 4 per cent for an apex [judgment],
    then judge at 24 px.
 2. Equal does not look equal. The same passage notes that squeezing a
@@ -37,7 +40,8 @@ of what moved; the functions do not write one.
 4. Ink traps. Notches cut into corners where two strokes meet, made so
    that spread ink fills them instead of blurring the edge; they are
    for small sizes on soft paper and are often absent from versions
-   made for screens [S19]. Add traps only to a print-small or
+   made for screens [S19]; Google Fonts places them in type for small
+   sizes [S15205]. Add traps only to a print-small or
    embroidery form, never to the screen master [judgment].
 5. Visual centring. A shape's bounding-box centre is not its visual
    centre: a triangle looks centred higher than its box centre, a
