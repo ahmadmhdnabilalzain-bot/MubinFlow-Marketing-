@@ -121,3 +121,38 @@ A WebGL scene would add weight without carrying the idea.
 - Texture: none; flat, like the platform.
 - Motion: platform motion tokens; one cycle, then rest.
 - Image: drawn interface cards; no photographs, no stock faces.
+
+## Design tokens of the chosen route (for reuse)
+
+Light is the default; dark follows the system. Names match the
+platform's `tokens.css` where one exists.
+
+| Token | Light | Dark |
+|---|---|---|
+| --color-bg | #f4f6f8 | #0e1217 |
+| --color-surface | #ffffff | #171c24 |
+| --color-text | #14181e | #eceef1 |
+| --color-text-muted | #5b6068 | #a5abb3 |
+| --color-divider | #e6e9ed | #232a34 |
+| --color-accent | #0b6b57 | #4fbfa3 |
+| --color-accent-hover | #095446 | #5cc7ab |
+| --color-accent-soft | #e6f3ee | #12302a |
+| --color-on-accent | #ffffff | #06231d |
+| --color-ink (desk band) | #10151c | #10151c |
+| --color-paper (card) | #f4f6f8 | #f4f6f8 |
+
+| Token | Value |
+|---|---|
+| Type, Latin | IBM Plex Sans 400, 600 |
+| Type, Arabic | IBM Plex Sans Arabic 400, 600 |
+| Scale | 15/17 body, 22, 28, clamp(2.2rem,7vw,4.2rem) |
+| Line height | 1.55 Latin, 1.85 Arabic; headings 1.1, 1.4 |
+| Spacing | 4, 8, 12, 16, 24, 32, 48, 64, 96 px |
+| Radius | 8 (control), 16 (card), 999 (pill) |
+| Container | 1200 max; 16 px gutter on phone, 32 above 768 |
+| Motion | 120, 200, 320, 480 ms; ease-out .2,0,0,1 |
+| Motion rules | transform, opacity only; hover only on pointer |
+| Reduced motion | all animation off; end state shown |
+| Accent rule | action and focus only, never body text |
+| Depth | CSS perspective 1200 px; no WebGL |
+| Direction | logical properties; mirror arrows, not wordmark |
