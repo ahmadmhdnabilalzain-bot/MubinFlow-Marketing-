@@ -4736,3 +4736,19 @@ The owner's words are in
   nine shots of five seconds, two and a half takes a shot on average:
   about 120 seconds generated. Pictures: Nano Banana 3 at 4K (USD
   0.113) is dearer than GPT Image 2.6 (0.098), so it is used.
+
+### 4hj. Fixed prices for the two packages (owner, 14 Dec)
+
+- **Owner**: package 1 is AED 5,000 a month; package 2 is AED 8,000
+  a month.
+- **Decided**: these are the quoted prices for the two social-media
+  packages of 4hi. They replace times five (4ch) for these packages;
+  the costing analyst still works out the cost of each client's plan,
+  to show the margin, not to set the price.
+- **Lead's reading (technical)**: on the 4hi cost estimate (AED 2,175
+  and 4,255 a month) the prices are about 2.3 and 1.9 times cost. The
+  costing analyst flags any plan whose cost passes half the price, so
+  the owner sees it before the quote goes out. Cinematic footage is
+  most of the cost, so it is the line to watch.
+- **Open, owner's**: whether the prices include VAT. Until the owner
+  says, they are shown before VAT.
