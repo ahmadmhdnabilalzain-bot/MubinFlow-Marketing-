@@ -58,7 +58,7 @@ decision rule. "Before" is the state at the start of the wave.
 | /frameworks/continuous-improvement.md | 2 | 2 | Choosing |
 | /frameworks/corporate-admin-calendar.md | 2 | 2 | Choosing |
 | /frameworks/flow-metrics.md | 1 | 3 | none |
-| /frameworks/questionnaire-answers-structure.md | 0 | 0 | Choosing, dated source, traps, decision rule |
+| /frameworks/questionnaire-answers-structure.md | 0 | 0 | all four |
 | /frameworks/resource-models.md | 2 | 2 | dated source |
 | /frameworks/theory-of-constraints.md | 1 | 3 | none |
 | /frameworks/tool-selection.md | 0 | 2 | dated source |
