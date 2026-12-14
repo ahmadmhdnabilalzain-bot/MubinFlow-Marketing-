@@ -2652,3 +2652,61 @@ page was opened.
   under 60 seconds, ratios 1:1 4:5 2:3 16:9 9:16, link costs 23
   characters, headline 70, poll option 25 and duration 5 minutes to
   7 days
+
+## S19407
+- title: Start a live video on Instagram
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/292478487812558
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Live needs a public account with 1,000 followers or more;
+  Live Producer on the web gives a URL and a stream key that
+  refreshes each use; custom RTMP; Practice or Public audience; end
+  on Instagram first, or the last frame stays; saved video keeps no
+  comments or likes; removed content or a new account can block Live
+
+## S19408
+- title: Edit the alternative text for a post on Instagram
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/503708446705527
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: automatic alt text exists; Accessibility step before
+  Share, or Options, Edit, Accessibility after posting; read only by
+  screen readers
+
+## S19409
+- title: Edit the alternative text for a photo on Facebook
+- publisher: Facebook Help Center
+- url: https://www.facebook.com/help/214124458607871
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Alternative text, then Custom alt text before posting;
+  Options, Change Alt Text after; Clear returns to automatic text
+
+## S19410
+- title: Add subtitles and captions
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/2734796
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Studio, Subtitles; upload a file with or without timing;
+  auto-sync a transcript (not advised over an hour or poor audio);
+  type manually with sound cues such as [applause]; automatic
+  captions are in the default language only
+
+## S19411
+- title: Understanding SC 2.3.1 Three Flashes or Below Threshold
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: no more than three flashes in any one second, or below
+  the general and red flash thresholds; general flash is a 10 percent
+  luminance swing with the darker state below 0.80; looped GIFs are
+  tested while looping
