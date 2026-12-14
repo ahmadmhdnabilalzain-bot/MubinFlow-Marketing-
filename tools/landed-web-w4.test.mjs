@@ -134,8 +134,3 @@ test('the index links every file and the router has one line', () => {
   assert.match(last, /\(library\/rich\/index\.md\)/);
   assert.ok(last.length <= 80);
 });
-  } catch { return; }          // no base ref in this checkout: skip
-  const touched = out.split('\n').filter((f) =>
-    /^(packages|apps)\//.test(f));
-  assert.deepEqual(touched, []);
-});
