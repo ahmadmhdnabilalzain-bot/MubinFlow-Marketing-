@@ -158,7 +158,7 @@ were added: see "Gulf-made cards" below. What the first round held:
   as an emblem and pressed with no ink on its own side, with the Latin
   name engraved in colour on the other. One script per side, one
   technique per script, equal dignity.
-- `little-italy-amman`: a full identity made for a restaurant in Amman.
+- `little-italy-amman`: a full identity made for a restaurant.
   The craft is high, but the card is English only; for our clients the
   second script must be planned from the first sketch.
 - `full-of-luck-club`: not Arabic, but the best two-script lockup here.

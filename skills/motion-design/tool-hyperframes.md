@@ -6,8 +6,10 @@ clip with graphics over it, rendered to MP4, WebM or MOV.
 
 Verified: 2026-12-06 against hyperframes 0.10.15, rendered here [S52][S65]
 
-Licence: Apache-2.0, no fee. Its examples use GSAP, whose licence is not
-safe for a paid product (below): build with anime.js, MIT.
+Licence: Apache-2.0, no fee. Its examples use GSAP. GSAP's agreement
+allows commercial use (see the licence rule in [tool-motion-libraries.md](
+tool-motion-libraries.md)); the product keeps it out by the owner's
+choice, so build with anime.js, MIT [S8800].
 
 ## What it is
 

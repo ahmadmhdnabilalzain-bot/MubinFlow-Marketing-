@@ -107,13 +107,12 @@ missing is stated.
   `copywriter/library/g2/behavioural-levers.md`
 - Manipulation line and dark patterns: **held**.
   `copywriter/frameworks/persuasion-and-manipulation.md`
-- Emotion, narrative and storytelling: **thin**. Hooks held; no story craft
-  (arc, character, scene, show-do-not-tell) for ads and brand films
-- Rhetoric and figures of speech: **missing**. Figures of speech and rhythm
-  devices are not taught
-- Humour and wordplay: **thin**. Mentioned in
-  `copywriter/frameworks/arabic-craft.md` and sector files; no humour craft or
-  risk rules for English
+- Emotion, narrative and storytelling: **held**.
+  `copywriter/library/l8/story-craft.md`
+- Rhetoric and figures of speech: **held**.
+  `copywriter/library/l8/rhetoric-and-rhythm.md`
+- Humour and wordplay: **held**.
+  `copywriter/library/l8/humour.md`
 ### Formats
 
 **Paid**
@@ -125,9 +124,8 @@ missing is stated.
 - Static ad copy formats and display: **held**.
   `copywriter/frameworks/static-ad-copy-formats.md`
 - Radio copy: **held**. `copywriter/playbooks/radio-copy.md`
-- Outdoor and billboard copy: **thin**. Read-at-a-glance limits in
-  `out-of-home/glance-reading.md`; no billboard copywriting craft in the
-  copywriter pack
+- Outdoor and billboard copy: **held**.
+  `copywriter/library/l8/billboard-and-speech.md`
 - Video and reel scripts: **held**.
   `copywriter/playbooks/video-and-reel-scripts.md`
 - Creator, UGC and founder-led scripts: **held**.
@@ -140,41 +138,37 @@ missing is stated.
 
 - Social captions: **held**. `copywriter/playbooks/social-captions.md`
 - Landing page copy: **held**. `copywriter/playbooks/landing-page-copy.md`
-- Website home, about and service pages: **thin**.
-  `copywriter/playbooks/landing-page-copy.md` is one page; no site-wide copy
-  (home, about, service, pricing, contact) method
-- Email copy, subject lines and sequences: **thin**.
-  `copywriter/playbooks/email-and-whatsapp.md`; subject-line and flow craft sits
-  in the CRM pack, not here
+- Website home, about and service pages: **held**.
+  `copywriter/library/l8/site-copy.md`
+- Email copy, subject lines and sequences: **held**.
+  `copywriter/library/l8/email-craft.md`
 - WhatsApp and SMS copy: **held**. `copywriter/playbooks/email-and-whatsapp.md`,
   `copywriter/examples/rimal-ramadan-whatsapp.md`
-- Push, in-app and chatbot copy: **thin**. Strings in
-  `copywriter/examples/rasid-instalment-strings.md`; no push, in-app message or
-  chatbot-script craft
+- Push, in-app and chatbot copy: **held**.
+  `copywriter/library/l8/push-and-chatbot-copy.md`
 - Microcopy and UX writing: **held**.
   `copywriter/frameworks/ux-writing-and-content-design.md`
 - Product descriptions: **held**. `copywriter/playbooks/product-descriptions.md`
-- App store copy: **thin**. Store limits in `app-marketing/store-listing.md`;
-  the copywriter pack has no store-copy craft
+- App store copy: **held**.
+  `copywriter/library/l8/app-store-copy.md`
 - SEO articles and writing for search: **held**.
   `copywriter/playbooks/seo-article.md`
-- Case studies and whitepapers: **missing**. No case study, white paper or
-  report-writing method
-- Thought leadership and executive ghostwriting: **missing**. No ghostwriting,
-  byline or op-ed method
+- Case studies and whitepapers: **held**.
+  `copywriter/library/l8/case-study-and-white-paper.md`
+- Thought leadership and executive ghostwriting: **held**.
+  `copywriter/library/l8/ghostwriting.md`
 - Press releases and announcements: **held**.
   `copywriter/playbooks/press-and-announcements.md`
 - Crisis, recall and apology statements: **held**.
   `copywriter/playbooks/crisis-and-recall-copy.md`
-- Brochures, decks and proposals: **thin**.
-  `copywriter/playbooks/brand-platform-and-launch-film.md`; no brochure, deck or
-  proposal copy method
-- Packaging and in-store copy: **thin**. `copywriter/frameworks/sector-fmcg.md`;
-  no pack-copy rules (hierarchy, claims panel, bilingual space)
-- Employer brand and job ads: **missing**. No job-ad or employer-brand copy
-- Speeches and event scripts: **thin**. Spoken-word rules in
-  `copywriter/playbooks/long-form-and-podcast-scripts.md`; no speech or
-  event-script craft
+- Brochures, decks and proposals: **held**.
+  `copywriter/library/l8/brochure-deck-packaging.md`
+- Packaging and in-store copy: **held**.
+  `copywriter/library/l8/brochure-deck-packaging.md`
+- Employer brand and job ads: **held**.
+  `copywriter/library/l8/job-ads.md`
+- Speeches and event scripts: **held**.
+  `copywriter/library/l8/billboard-and-speech.md`
 - Marketplace listings (noon, Amazon): **held**.
   `copywriter/library/g2/marketplace-copy.md`
 

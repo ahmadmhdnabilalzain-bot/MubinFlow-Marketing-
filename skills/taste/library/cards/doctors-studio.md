@@ -3,7 +3,7 @@
 - Link: <https://bpando.org/2015/09/07/branding-the-doctors-studio/>
 - Kind: Business card that doubles as an appointment card, part of a clinic
   identity and interior. Seen in a BP&O review.
-- Business and audience: A Melbourne clinic for non-surgical skin and cosmetic
+- Business and audience: A clinic for non-surgical skin and cosmetic
   treatment. Patients who are wary of the hard, clinical look of the trade.
 - Credit: A Friend Of Mine (identity), with Russell and George (architects)
   and Stuart McLachlan (illustration), as the review credits.

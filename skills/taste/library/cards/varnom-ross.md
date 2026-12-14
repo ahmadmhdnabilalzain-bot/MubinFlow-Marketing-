@@ -3,8 +3,8 @@
 - Link: <https://bpando.org/2019/01/10/branding-varnom-ross/>
 - Kind: Business cards within a recruitment agency identity. Seen in a BP&O
   review.
-- Business and audience: A London recruiter that pairs property professionals
-  with employers; the audience is both candidates and hiring firms.
+- Business and audience: A recruiter that pairs property professionals with
+  employers; the audience is both candidates and hiring firms.
 - Credit: Bibliothèque, as named in BP&O's business card collection.
 - Category: Property (recruitment).
 - Date seen: 2026-12-11, from the captured pictures.

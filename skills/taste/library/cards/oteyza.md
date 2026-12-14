@@ -4,8 +4,8 @@
   then
   `oteyza-business-cards.php`
 - Kind: Business card. Seen on FPO.
-- Business and audience: A tailoring house in Madrid; clients who order
-  made-to-measure clothing.
+- Business and audience: A tailoring house in Madrid; clients who order made-
+  to-measure clothing.
 - Credit: Tara Rego, as FPO credits.
 - Category: Retail (tailor).
 - Date seen: 2026-12-11, from the captured pictures.

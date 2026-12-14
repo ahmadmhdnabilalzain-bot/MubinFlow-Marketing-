@@ -2,8 +2,8 @@
 
 - Link: <https://bpando.org/2014/12/18/logo-the-stow-brothers/>
 - Kind: Business cards within an estate agent identity. Seen in a BP&O review.
-- Business and audience: An estate agent in Walthamstow, east London, serving
-  a young, community-minded crowd of buyers and renters.
+- Business and audience: An estate agent serving a young, community-minded
+  crowd of buyers and renters.
 - Credit: Build, as the review credits.
 - Category: Property (estate agent).
 - Date seen: 2026-12-11, from the captured pictures.

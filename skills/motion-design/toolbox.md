@@ -72,9 +72,12 @@ line is not "not proved" for that need.
 
 ## Licence traps that decide a choice (no legal advice)
 
-- **GSAP: not usable in the paid product** without the owner and counsel:
-  free only while end users are not charged, and the agreement lets the
-  owner revoke it [S53][S66]. Use anime.js (MIT); HyperFrames drives it.
+- **GSAP: free, not open source, kept out (LEDGER 4dx).** The
+  agreement permits commercial use on any site or app and bars only
+  no-code animation builders that compete with Webflow; its summary
+  still mentions end-user fees, so counsel confirms where a client
+  pays to use our screens [S8800]. Use anime.js (MIT); HyperFrames
+  drives it.
 - **Remotion: the owner's decision before use in the product.** Free for
   an individual, up to 3 people or a non-profit; else a company licence,
   also for `@remotion/transitions`, `@remotion/lottie`,
@@ -155,8 +158,9 @@ Proof: proved here (rendered, frames looked at), in part, not proved.
 ### anime.js 5.0.0, three 0.187.0, PixiJS 8.23.0, D3 7.9.2, GSAP
 - anime.js: the timeline engine for the product (MIT). three: 3D, with
   shadows, tone mapping and antialiasing settings that matter. PixiJS:
-  filtered 2D (Arabic needs padding). D3: data shapes. GSAP: proved but
-  not usable in the paid product. Proof: all proved in HyperFrames.
+  filtered 2D (Arabic needs padding). D3: data shapes. GSAP: proved, and
+  kept out of the product by the owner's choice. Proof: all proved in
+  HyperFrames.
 
 ### FFmpeg 6.1.1 [S54] and editly 0.14.2 [S57]
 - Best at: cutting, grading, mixing, loudness, compositing, export;

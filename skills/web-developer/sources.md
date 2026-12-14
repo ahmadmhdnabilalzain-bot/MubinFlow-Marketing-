@@ -2917,6 +2917,204 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - tier: P
 - supports: decode an image blob to a bitmap for canvas drawing
 
+## S8600
+- title: Content Security Policy (CSP) guide
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: report-to, report-only header, nonce and hash sources,
+  frame-ancestors
+
+## S8601
+- title: Mitigate cross-site scripting with a strict CSP
+- publisher: web.dev (Google)
+- url: https://web.dev/articles/strict-csp
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: nonce-based and hash-based strict CSP, strict-dynamic, object-src
+  none, base-uri none
+
+## S8602
+- title: Subresource Integrity
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: integrity attribute, hash prefix, CDN supply chain attack defence
+
+## S8603
+- title: Content Security Policy cheat sheet
+- publisher: OWASP Cheat Sheet Series
+- url: https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: strict policy approach, report-only rollout, pitfalls of allowlists
+
+## S8604
+- title: Permissions-Policy header
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: disabling browser features per origin, directive syntax
+
+## S8605
+- title: Cache-Control header
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: max-age, s-maxage, no-store, no-cache, private, immutable,
+  stale-while-revalidate
+
+## S8606
+- title: HTTP caching
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: shared and private caches, validation, versioned URLs, heuristic
+  caching
+
+## S8607
+- title: Default cache behavior
+- publisher: Cloudflare Cache docs
+- url: https://developers.cloudflare.com/cache/concepts/default-cache-behavior/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: what Cloudflare does and does not cache: Set-Cookie, private,
+  no-store, GET only
+
+## S8608
+- title: Cache Rules
+- publisher: Cloudflare Cache docs
+- url: https://developers.cloudflare.com/cache/how-to/cache-rules/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: rule counts per plan (10, 25, 50, 300), custom cache key and purge
+
+## S8609
+- title: Cache-Control directives
+- publisher: Cloudflare Cache docs
+- url: https://developers.cloudflare.com/cache/concepts/cache-control/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: s-maxage for shared caches only, stale-while-revalidate behaviour,
+  Always Online
+
+## S8610
+- title: Screen Reader User Survey 10
+- publisher: WebAIM
+- url: https://webaim.org/projects/screenreadersurvey10/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: JAWS 40.5 percent, NVDA 37.7 percent primary; combinations such as
+  NVDA with Chrome
+
+## S8611
+- title: NVDA user guide
+- publisher: NV Access
+- url: https://download.nvaccess.org/documentation/userGuide.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: browse and focus mode, NVDA+space, elements list, NVDA key commands
+
+## S8612
+- title: VoiceOver User Guide for Mac
+- publisher: Apple Support
+- url: https://support.apple.com/guide/voiceover/welcome/mac
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: VoiceOver is built into macOS; tutorial and gestures
+
+## S8613
+- title: APG read me first
+- publisher: W3C WAI-ARIA Authoring Practices Guide
+- url: https://www.w3.org/WAI/ARIA/apg/practices/read-me-first/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: no ARIA is better than bad ARIA; patterns and keyboard support
+
+## S8614
+- title: Understanding SC 1.4.3 Contrast (Minimum)
+- publisher: W3C WCAG 2.2
+- url: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 4.5:1 text and 3:1 large text ratios
+
+## S8615
+- title: The Twelve-Factor App: Config
+- publisher: 12factor.net
+- url: https://12factor.net/config
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: config in the environment; open-source-at-any-moment test
+
+## S8616
+- title: Secrets Management cheat sheet
+- publisher: OWASP Cheat Sheet Series
+- url: https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: central storage, least privilege, rotation, auditing
+
+## S8617
+- title: Build secrets
+- publisher: Docker Docs
+- url: https://docs.docker.com/build/building/secrets/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: RUN --mount=type=secret, secret mounts as files or variables
+
+## S8618
+- title: About secret scanning
+- publisher: GitHub Docs
+- url: https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: scanning for committed credentials, push protection
+
+## S8619
+- title: npm audit
+- publisher: npm Docs
+- url: https://docs.npmjs.com/cli/v10/commands/npm-audit
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: audit-level exit threshold, signatures subcommand, lockfile
+  requirement
+
+## S8620
+- title: About CSS Winner
+- publisher: CSS Winner
+- url: https://www.csswinner.com/about/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: judges and votes weighting 80 and 20 percent; 75 percent for Site
+  of the Day
+
 ## S5400
 - title: CSS container queries
 - publisher: MDN Web Docs
@@ -4357,3 +4555,22 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - retrieved: 2026-12-13
 - tier: P
 - supports: npm licence field MIT; file not located
+## S8801
+- title: Lenis README, Reduced motion (package lenis 1.3.30)
+- publisher: darkroom.engineering
+- url: https://registry.npmjs.org/lenis/-/lenis-1.3.30.tgz
+- published: 2026-12-01
+- retrieved: 2026-12-14
+- tier: P
+- supports: respectReducedMotion defaults to true; with reduce, smoothing is
+  disabled (lerp forced to 1), programmatic scrolls are instant, Lenis keeps
+  running; prefersReducedMotion getter; MIT licence
+## S8802
+- title: animation-timeline
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/animation-timeline
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: marked Baseline 2026, newly available, working across the latest
+  devices and browsers since October 2026; may fail on older ones

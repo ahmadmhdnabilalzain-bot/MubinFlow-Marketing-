@@ -43,23 +43,30 @@ Topics: 84. Held: 34. Thin: 39. Missing: 11.
 - HELD: Sector choice and advice to clients on sector
   (~frameworks/sector-choice-and-advice.md,
   industry-playbooks/choosing-a-playbook.md)
-- THIN: Strategy kernel (diagnosis, guiding policy, coherent actions)
+- HELD: Strategy kernel (diagnosis, guiding policy, coherent actions)
   (~frameworks/senior-method.md). Lacks: a named Rumelt-style test of the
   agency's own strategy and a worked bad-strategy teardown
-- MISSING: Competitor analysis of rival UAE agencies and freelancers ( ). Lacks:
+  Filled in L5: `managing-director/library/l5/strategy-test.md`
+- HELD: Competitor analysis of rival UAE agencies and freelancers ( ). Lacks:
   a method to read rivals' pricing, claims, team size and case studies; a rival
   watch sheet
-- THIN: Build, partner or buy a capability
+  Filled in L5: `managing-director/library/l5/rival-watch.md`
+- HELD: Build, partner or buy a capability
   (~playbooks/partnerships-and-representation.md). Lacks: a decision rule with
   costs, exit and lock-in; acquisition and acqui-hire logic
-- MISSING: Scenario planning and stress tests for the agency ( ). Lacks:
+  Filled in L5: `managing-director/library/l5/strategy-test.md`
+- HELD: Scenario planning and stress tests for the agency ( ). Lacks:
   downside cases for losing the top client, a platform change or a model price
   rise
-- THIN: Annual and quarterly agency planning
+  Filled in L5: `managing-director/library/l5/scenarios.md`,
+  `managing-director/scripts/scenario-stress.mjs`
+- HELD: Annual and quarterly agency planning
   (~playbooks/monthly-agency-review.md, ~playbooks/portfolio-management.md).
   Lacks: an annual plan template with targets, hiring and investment gates
-- MISSING: Agency brand strategy and own-site, case-study method ( ). Lacks: how
+  Filled in L5: `managing-director/library/l5/annual-plan.md`
+- HELD: Agency brand strategy and own-site, case-study method ( ). Lacks: how
   the agency markets itself: proof, claims rules, case-study consent
+  Filled in L5: `managing-director/library/l5/agency-brand.md`
 - HELD: Awards entry rules and AI-work integrity
   (~frameworks/synthetic-media-and-awards.md)
 
@@ -82,9 +89,10 @@ Topics: 84. Held: 34. Thin: 39. Missing: 11.
   (~frameworks/pipeline-and-cash-flow.md, ~playbooks/win-new-business.md)
 - HELD: Pitch qualification and go / no-go (~frameworks/pitch-qualification.md)
 - HELD: Declining work and walk-away rules (~frameworks/pitch-qualification.md)
-- THIN: Inbound authority: content, speaking, referrals
+- HELD: Inbound authority: content, speaking, referrals
   (~playbooks/win-new-business.md). Lacks: an expertise-led selling plan (Enns)
   and a referral programme
+  Filled in L5: `managing-director/library/l5/agency-brand.md`
 - THIN: Chemistry meetings and credentials decks
   (~frameworks/presenting-and-pitching.md). Lacks: credentials structure,
   reference calls, security packs
@@ -188,13 +196,15 @@ Topics: 84. Held: 34. Thin: 39. Missing: 11.
   ~playbooks/coaching-and-storytelling.md)
 - HELD: Arabic and UAE leadership norms
   (~frameworks/arabic-and-uae-leadership.md)
-- THIN: Performance management, pay bands and incentives
+- HELD: Performance management, pay bands and incentives
   (~playbooks/org-design-and-succession.md). Lacks: pay-band method, bonus
   design, review cycle
+  Filled in L5: `managing-director/library/l5/pay-and-incentives.md`
 - THIN: Freelancer and vendor management (~playbooks/resources-and-capacity.md).
   Lacks: contracts, quality bars, rate cards
-- MISSING: Culture, values and internal communication ( ). Lacks: rhythm,
+- HELD: Culture, values and internal communication ( ). Lacks: rhythm,
   all-hands, recognition
+  Filled in L5: `managing-director/library/l5/culture.md`
 - MISSING: Remote and multi-office working, visas and workspace ( ). Lacks: UAE
   visa types, workspace rules
 

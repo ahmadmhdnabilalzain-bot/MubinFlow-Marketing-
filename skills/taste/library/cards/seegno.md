@@ -5,9 +5,8 @@
   `seegno-business-cards.php`
 - Kind: Business card. Seen on FPO (For Print Only), which lists the
   production details.
-- Business and audience: A studio in Portugal that builds digital products for
-  companies; the audience is founders and product managers choosing a
-  technical partner.
+- Business and audience: A studio that builds digital products for companies;
+  the audience is founders and product managers choosing a technical partner.
 - Credit: Seegno (creative director Luís Oliveira; designers Lisa Oliveira and
   Luís Oliveira); printed by Typoretum, as FPO credits. Letterpress with a
   blind emboss.

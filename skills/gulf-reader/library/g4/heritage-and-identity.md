@@ -10,12 +10,17 @@ culture. The royal and national-symbol rules sit in
 heritage and
 identity read. It describes reading practice; no compliance is claimed.
 
+Decision rule: a heritage reference passes only if it names a real
+thing correctly, is used by someone entitled to it, and could be
+read aloud in a majlis without a wince; otherwise it is a finding,
+and the fix is to name it exactly or drop it.
+
 ## Map
 
-- What the rule says, line 20; The heritage list (read today), 29; Rules for
-  using heritage in a line, 54; Emirati identity and the resident majority,
-  80; Sport and car culture, 96; The majlis, 107; Choosing the depth of a
-  heritage read, 120.
+- What the rule says, line 25; The heritage list (read today), 34; Rules for
+  using heritage in a line, 75; Emirati identity and the resident majority,
+  101; Family, honour and hospitality, 128; Sport and car culture, 145; The
+  majlis, 156; Choosing the depth of a heritage read, 170.
 
 ## What the rule says
 
@@ -50,6 +55,22 @@ The Arabic names are the practice's own (`المجلس`, `القهوة العر�
 `الأفلاج`, `الهريس`, `الحناء`, `البشت`). The list read was in English;
 check each Arabic spelling in the attested-usage check before it runs
 [unverified].
+
+- The Al-Ayyala listing (2014) is a joint inscription [S6600]. Use the
+  listed names; a "tradition" that is not on a list needs a source
+  from the client.
+- Majlis: a sitting place for news, guests, condolences and weddings;
+  open to all ages; women have their own majlis; children learn
+  manners by watching elders [S6601].
+- Arabic coffee: elders and guests are served first, it is poured
+  with the right hand, and a shaken cup says enough [S6602]. A line
+  or picture that breaks the order (the host drinks first, the left
+  hand) is level 3 [judgment].
+- History: dates, rulers' names and founding stories need the
+  client's source; the reader does not rewrite history. Anything
+  naming a ruler follows [sensitivities](../../frameworks/sensitivities.md).
+- Tribe and lineage: never as a joke, a comparison or a product
+  hook; level 1 [judgment].
 
 ## Rules for using heritage in a line
 
@@ -92,6 +113,34 @@ trap, a list of five elements in one slogan.
   addressed.
 - Result: a line that excludes a reader group is a level 2 finding in
   the reader's ladder; a line that merely leans is level 4.
+- The UAE has about 200 nationalities among its residents
+  ([uae.md](../../uae.md)), so an Emirati line is read by many who
+  are not Emirati. Say who speaks: the brand, an Emirati voice, or a
+  resident voice. Use "we" for the brand's own team only; "we
+  Emiratis" belongs to Emiratis.
+- A line that thanks "residents and Emiratis" names both without
+  ranking them; no one is addressed as a guest in their own home.
+- No stereotype of any nationality, in praise or in joke; level 1
+  under the standard that bars strife [S11].
+- Trap: an Emirati-voice line written by a non-Emirati for a brand
+  with no Emirati link; ask the client for the voice sheet.
+
+## Family, honour and hospitality
+
+Starting point: three values the reader expects to hear respected:
+welcome (the guest comes first), family (elders addressed first and
+with title) and modesty (no boasting at the expense of others).
+Evidence of weight: a 2026 Arab Youth Center study gave family
+centrality 81.4 of 100 in major life decisions [S6608]; 46% of young
+Emiratis surveyed named family the strongest career influence
+[S6609]. Read it as direction, not as a rule for every household.
+
+When to depart: a brand that has earned an irreverent voice with the
+audience; still keep elders and the guest out of the joke. Trap:
+"family" used as a discount hook ("bring your whole family for 20%
+off") reads as selling the bond; level 4 unless warm and specific
+[judgment]. Sport and car lines are in [values and
+imagery](values-and-imagery.md).
 
 ## Sport and car culture
 
@@ -107,9 +156,10 @@ trap, a list of five elements in one slogan.
 ## The majlis
 
 - The majlis is a cultural and social space on UNESCO's list [S5921].
-  A brand "majlis" (a lounge, a corner) is natural; a line that sells
-  the majlis as an experience of a custom needs the client's cultural
-  consultant [judgment].
+  A brand "majlis" (a lounge, a corner) as a plain space name is
+  natural; a line that makes the custom itself a lounge brand, a sale
+  room or an experience to buy is level 3 and needs the client's
+  cultural consultant [judgment].
 - Hospitality words in a majlis frame (`قهوة`, `ضيافة`, `حيّاكم الله`):
   see [address](../../frameworks/address-and-honorifics.md). Arabic coffee is "a
   symbol of generosity" in UNESCO's title [S5921]; a line that treats
@@ -124,7 +174,19 @@ trap, a list of five elements in one slogan.
 - Why not skip: a heritage slip is noticed by the reader before any
   other, and is a level 1 or 2 finding.
 
-Record the depth and the why-not.
+- Name-exactly fix: the thing is real and listed. Misfit: a vague
+  "heritage" mood; use a specific item or drop it.
+- Drop-it fix: the use is a joke or a hook. Never repair a sacred or
+  tribal line by rewording.
+- Ask-the-client fix: a history claim has no source.
+- Why not "check with one Emirati colleague": one voice, no panel;
+  use [panel and split
+  verdicts](../../playbooks/mark-findings-and-unsure.md) when the
+  read is contested.
+
+Record the depth and the why-not. Quality check: each heritage item
+has a listed or sourced name, an entitled speaker, a finding level
+and a fix.
 
 ## Worked line
 

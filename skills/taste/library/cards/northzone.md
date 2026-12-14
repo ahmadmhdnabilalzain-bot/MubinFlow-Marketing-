@@ -3,9 +3,8 @@
 - Link: <https://bpando.org/2020/05/22/branding-northzone/>
 - Kind: Business cards within a venture capital identity. Seen in a BP&O
   review.
-- Business and audience: An early-stage venture fund with offices in London,
-  Stockholm and New York. The audience is founders who have heard every
-  investor boast.
+- Business and audience: An early-stage venture fund. The audience is founders
+  who have heard every investor boast.
 - Credit: Ragged Edge, as the review credits.
 - Category: Finance (venture capital).
 - Date seen: 2026-12-11, from the captured pictures.

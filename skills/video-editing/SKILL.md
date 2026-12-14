@@ -150,3 +150,5 @@ LEDGER 4a).
   step must be written for Audition or Pro Tools.
 - [Final check](final-check.md): read before any edit goes to sign-off.
 - [Sources](sources.md): read when a fact needs its source.
+- [Open tools depth](library/h9/index.md): Python audio and image
+  measures, two check playbooks; read to measure by script.

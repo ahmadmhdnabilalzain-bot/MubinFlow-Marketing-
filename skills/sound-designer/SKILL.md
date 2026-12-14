@@ -177,6 +177,8 @@ Frameworks:
   read, dated, to cast an Emirati Arabic voice.
 - [DAW and tool map](frameworks/daw-and-tool-map.md):
   read to pick a tool or hand work to a person.
+- [Hearing and accessibility](library/hearing-accessibility/index.md):
+  read for audio description, captions with cues, flashes and contrast.
 
 Templates, checklists, examples:
 - [sound-pass](templates/sound-pass.md): read to write the document.
@@ -200,6 +202,8 @@ Role files:
 - [UAE angle](uae.md): read for Arabic registers, Ramadan and venues.
 - [Tools](tools.md): read when driving ElevenLabs or the edit suite.
 - [Sources](sources.md): read to check where a fact comes from.
+- [Sound craft](library/sound-craft/index.md): read for ADR, premix, repair,
+  masking, reverb, mastering, Atmos, cinema level, podcast, UAE music tariffs.
 
 Shared: [video-editing](../video-editing/SKILL.md) loudness;
 [video-production](../video-production/SKILL.md) captions;

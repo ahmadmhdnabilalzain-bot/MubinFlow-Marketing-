@@ -56,6 +56,25 @@ step is done (4fo).
 
 ### Progress since hand-over (newest first)
 
+- **14 December, 00:30 UTC (overnight, 4gy).** PR #14 merged to
+  `main` at 00:30 (head `fce730f00`). Merged since 00:00: U-ffmpeg
+  (new shared pack `ffmpeg`), B3 Blender characters, W1 3D sites, W3
+  award-site teardowns, W4 fast rich sites, W6 motion catalogue (87
+  techniques), G3, G4, G6-G12, H1, H3 pending, H4-H9, J1, J3, J4, J5,
+  K1 (Gulf-reader culture files made one set). Checks at
+  `0353591f4`: lines, org, validate 57/0, tools 1321/0, pack scripts
+  413/0, gen up to date, sources well formed.
+  Running (Sonnet, under 20): H2 (moving to `library/sound-craft/`),
+  H3 colour, J2 and J9 (sent back: UK sources, 4fq), J6-J8, J10, K2
+  stale facts (Friday prayer 12.45, 2026 Civil Code numbering, GSAP
+  licence wording under 4dx, Meta Limited Access, Arabic subtitle
+  marks), K3 UAE-only sweep of older files, L1-L8. Briefs:
+  `docs/briefs/u-fill-4.md`, `u-fix-1.md`, `u-fill-5.md` (L1-L10).
+  Remaining, in order: L9, L10; M1-14 open-source tool depth; the
+  cross-agent "choosing / why-not" unit (M1-15); craft-map header
+  counts; then re-key exam 2 and exam 3 materials to 4gg-4gy, sit
+  exam 2 for all 31, mark, fix, re-sit; exam 3 the same; the gate.
+
 - **14 December, 00:00 UTC (overnight, 4gy).** Mastery and fill
   units under the 4gs-4gx bar (rule, starting point, depart-when,
   trap, a "Choosing" part per 4gx; methods run where possible).

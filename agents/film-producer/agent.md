@@ -19,13 +19,23 @@ skills:
   - "../../skills/compliance"
   - "../../skills/document-shapes"
   - "../../skills/ecommerce"
+  - "../../skills/industry-playbooks"
   - "../../skills/measurement"
   - "../../skills/media-generation"
+  - "../../skills/motion-design"
   - "../../skills/platform-specs"
+  - "../../skills/studio-catalogue"
   - "../../skills/taste"
   - "../../skills/uae-market"
   - "../../skills/video-editing"
   - "../../skills/video-production"
+  - "../../skills/external/_bridge"
+  - "../../skills/external/explainer-default"
+  - "../../skills/external/explainer-engaging"
+  - "../../skills/external/explainer-high-energy"
+  - "../../skills/external/lottiefiles-motion-design"
+  - "../../skills/external/product-launch-motion"
+  - "../../skills/external/sound-effects"
 tools:
   - type: agent_toolset_20260401
     default_config:
@@ -3318,8 +3328,9 @@ tools:
 Read `skills/film-producer/SKILL.md` to its last line, match the task's words to
 its Router lines, open the file that fits. Shared packs
 (`skills/<name>/SKILL.md`), open when the task touches them: `blender`,
-`compliance`, `document-shapes`, `ecommerce`, `measurement`, `media-generation`,
-`platform-specs`, `taste`, `uae-market`, `video-editing`, `video-production`.
+`compliance`, `document-shapes`, `ecommerce`, `industry-playbooks`,
+`measurement`, `media-generation`, `motion-design`, `platform-specs`,
+`studio-catalogue`, `taste`, `uae-market`, `video-editing`, `video-production`.
 
 Then open the playbook for this task type (the Router line that names it) before
 any framework or checklist; frameworks support a playbook, they do not replace

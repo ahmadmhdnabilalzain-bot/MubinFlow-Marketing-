@@ -3,8 +3,8 @@
 - Link: <https://bpando.org/2017/08/29/branding-broadview-hotel/>
 - Kind: Square cards, coasters and small print within a hotel identity. Seen
   in a BP&O review.
-- Business and audience: A boutique hotel in a restored 1891 landmark in
-  Toronto's East End; travellers and locals using its café, bar and roof.
+- Business and audience: A boutique hotel in a restored 1891 landmark;
+  travellers and locals using its café, bar and roof.
 - Credit: Blok, with interiors by DesignAgency, as the review credits.
 - Category: Hospitality (hotel).
 - Date seen: 2026-12-11, from the captured pictures.

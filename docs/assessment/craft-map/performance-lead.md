@@ -48,14 +48,17 @@ Topics: 73. Held: 38. Thin: 29. Missing: 6.
 - HELD: Small-account rules (~playbooks/small-account.md)
 - HELD: New-brand split and tests (~frameworks/new-brand-split-and-tests.md)
 - HELD: Scale decision (~playbooks/scale-decision.md)
-- THIN: Profit-based bidding and margin-aware targets
+- HELD: Profit-based bidding and margin-aware targets
   (~frameworks/unit-economics.md). Lacks: margin feeds into bid targets per
   product or service
-- THIN: Currency, VAT and invoicing effects on media cost (~uae.md,
+  Filled by L1: `library/l1/bidding.md`.
+- HELD: Currency, VAT and invoicing effects on media cost (~uae.md,
   uae-media-buying/rates-and-budgets.md). Lacks: multi-currency billing,
   platform invoices and VAT on ad spend
-- MISSING: Platform billing, credit lines and prepayment management ( ). Lacks:
+  Filled by L1: `library/l1/billing.md`.
+- HELD: Platform billing, credit lines and prepayment management ( ). Lacks:
   monthly invoicing, payment thresholds, suspended-account risk
+  Filled by L1: `library/l1/billing.md`.
 
 ## 2 Measurement and causality
 
@@ -105,30 +108,38 @@ Topics: 73. Held: 38. Thin: 29. Missing: 6.
 ## 3 Platform strategy
 
 ### Search and shopping
-- THIN: Google Ads campaign types and when each fits
+- HELD: Google Ads campaign types and when each fits
   (platform-specs/ads/google-ads.md). Lacks: Search, Shopping, Display, Demand
   Gen, App, Performance Max mechanics
-- THIN: Bidding strategies and their data needs
+  Filled by L1: `library/l1/google-ads-mechanics.md`.
+- HELD: Bidding strategies and their data needs
   (~frameworks/automation-governance.md). Lacks: Smart Bidding signals, learning
   periods, target settings, portfolio use
-- THIN: Performance Max and AI-led campaigns
+  Filled by L1: `library/l1/bidding.md`.
+- HELD: Performance Max and AI-led campaigns
   (~frameworks/automation-governance.md,
   ~playbooks/accept-or-constrain-automation.md). Lacks: asset groups, search
   themes, brand exclusions, channel reporting
-- THIN: Search structure, match types, negatives, RSA
+  Filled by L1: `library/l1/pmax.md`.
+- HELD: Search structure, match types, negatives, RSA
   (~checklists/review-paid.md). Lacks: account architecture and query management
-- THIN: Shopping and product feeds (ecommerce/product-feeds.md). Lacks: feed
+  Filled by L1: `library/l1/google-ads-mechanics.md`.
+- HELD: Shopping and product feeds (ecommerce/product-feeds.md). Lacks: feed
   optimisation for performance bidding
-- MISSING: Microsoft Advertising and Apple Search Ads strategy ( ). Lacks:
+  Filled by L1: `library/l1/google-ads-mechanics.md`.
+- HELD: Microsoft Advertising and Apple Search Ads strategy ( ). Lacks:
   platform-specific levers beyond specs
+  Filled by L1: `library/l1/short-video-and-b2b-platforms.md`.
 
 ### Social and video
-- THIN: Meta campaign structure and Advantage+ (platform-specs/ads/meta-ads.md,
+- HELD: Meta campaign structure and Advantage+ (platform-specs/ads/meta-ads.md,
   ~frameworks/automation-governance.md). Lacks: ad-set structure, learning
   phase, creative diversification; Meta pack unit pending
-- THIN: TikTok, Snapchat and LinkedIn strategy
+  Filled by L1: `library/l1/meta-structure.md`.
+- HELD: TikTok, Snapchat and LinkedIn strategy
   (platform-specs/ads/tiktok-snap-ads.md, platform-specs/ads/linkedin-ads.md).
   Lacks: objectives, audiences and bidding per platform
+  Filled by L1: `library/l1/short-video-and-b2b-platforms.md`.
 - THIN: YouTube and connected TV for performance
   (platform-specs/ads/youtube-ctv.md, uae-media-buying/connected-tv.md). Lacks:
   reach and frequency planning, brand-lift reading
@@ -144,11 +155,13 @@ Topics: 73. Held: 38. Thin: 29. Missing: 6.
   (app-marketing/launch-and-audit-playbook.md)
 - HELD: Out-of-home and UAE media buying (uae-media-buying/buying-procedure.md,
   out-of-home/SKILL.md)
-- THIN: Programmatic display and DSP buying (DV360, Trade Desk)
+- HELD: Programmatic display and DSP buying (DV360, Trade Desk)
   (platform-specs/ads/display-banners.md). Lacks: supply paths, deal types,
   private marketplaces, fees, UAE inventory
-- THIN: Brand safety, viewability and invalid traffic (~tools.md). Lacks: MRC
+  Filled by L1: `library/l1/programmatic.md`.
+- HELD: Brand safety, viewability and invalid traffic (~tools.md). Lacks: MRC
   and IAB standards, vendor verification, exclusion lists
+  Filled by L1: `library/l1/verification.md`.
 - THIN: Audio, DOOH and broadcast (platform-specs/ads/audio-ads.md,
   uae-media-buying/audio-radio.md)
 - HELD: Paid in AI answers and search (ai-search/paid-in-answers.md)
@@ -172,12 +185,14 @@ Topics: 73. Held: 38. Thin: 29. Missing: 6.
   ~playbooks/strategy-review.md)
 - HELD: Review of specialists' work (~playbooks/specialist-review-notes.md,
   ~playbooks/planted-flaw-read.md)
-- THIN: Ad-account structure, access and security
+- HELD: Ad-account structure, access and security
   (~checklists/challenge-platform-structure.md). Lacks: manager-account,
   business-manager roles, 2FA, recovery
-- THIN: Ad-policy rejections, appeals and account suspension
+  Filled by L1: `library/l1/billing.md`.
+- HELD: Ad-policy rejections, appeals and account suspension
   (compliance/platform-ad-policies-*.md). Lacks: an appeal playbook by platform
   with evidence
+  Filled by L1: `library/l1/account-recovery.md`.
 - THIN: Regulated advertisers on platforms (health, finance, alcohol)
   (compliance/restricted-categories.md). Lacks: platform certification routes in
   the UAE
@@ -214,9 +229,10 @@ techniques are never defaults.
   misfit with why-not records
 - HELD: Choosing channel roles and rejecting poor practices
   (~frameworks/channel-roles.md, ~frameworks/rejected-practices.md)
-- THIN: Choosing campaign type and bidding for a brief
+- HELD: Choosing campaign type and bidding for a brief
   (~frameworks/automation-governance.md). Lacks: a decision table by goal, data
   volume and sector
+  Filled by L1: `library/l1/bidding.md`.
 
 ## Tools a top performance lead uses
 

@@ -30,6 +30,7 @@ const PACKS = {
     playbooks: ["playbook-read-a-culture-line"],
     examples: ["example-read-nakhla-eid-adha"],
     router: "library/g11/index.md",
+    fwDir: "g4",
     topics: ["Eid and Hajj tone", "Friday, prayer time and sacred day cues",
       "Dress, modesty and imagery with text",
       "Alcohol, pork and gambling cues",
@@ -40,11 +41,14 @@ const PACKS = {
   },
 };
 const lib = (p) => join("skills", p, "library", "g11");
+// Gulf-reader frameworks live in library/g4 (one set of culture files).
+const fwLib = (p, c) => c.fwDir ?
+  join("skills", p, "library", c.fwDir) : lib(p);
 
 test("1 every topic file is at the bar, with sources", () => {
   for (const [p, c] of Object.entries(PACKS)) {
     for (const n of c.frameworks) {
-      const f = join(lib(p), `${n}.md`);
+      const f = join(fwLib(p, c), `${n}.md`);
       assert.ok(existsSync(f), `${n} missing`);
       const t = flat(read(f));
       assert.ok(t.includes("Choosing"), `${n} lacks Choosing`);
@@ -55,7 +59,9 @@ test("1 every topic file is at the bar, with sources", () => {
     const src = read(join("skills", p, "sources.md"));
     const ids = [...src.matchAll(/^## S(66\d\d)$/gm)];
     assert.ok(ids.length >= 8, `${p}: ${ids.length} sources`);
-    const part = src.slice(src.indexOf("## S6600"));
+    const end = src.indexOf("## S87");
+    const part = src.slice(src.indexOf("## S6600"),
+      end < 0 ? undefined : end);
     assert.ok(!/retrieved: (?!2026-12-13)/.test(part));
   }
 });
@@ -117,7 +123,10 @@ test("6 index links every file; one router item at the end", () => {
     for (const f of files) {
       if (f.endsWith(".md")) assert.ok(index.includes(`(${f})`), f);
     }
-    for (const n of [...c.frameworks, ...c.playbooks, ...c.examples]) {
+    for (const n of c.frameworks) {
+      assert.ok(existsSync(join(fwLib(p, c), `${n}.md`)), `${n} missing`);
+    }
+    for (const n of [...c.playbooks, ...c.examples]) {
       assert.ok(files.includes(`${n}.md`), `${n} not in library`);
     }
     const skill = read(join("skills", p, "SKILL.md")).split("\n");

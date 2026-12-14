@@ -1080,3 +1080,18 @@ pages refused automated access; every Adobe fact is tagged
 - retrieved: 2026-12-13
 - tier: P
 - supports: spring config damping, mass and stiffness, frame and fps inputs
+
+## S8800
+- title: Standard "No Charge" GSAP License
+- publisher: GSAP, Webflow
+- url: https://gsap.com/standard-license/
+- published: 2025-05-30
+- retrieved: 2026-12-14
+- tier: P
+- supports: agreement effective 2025-04-30, modified 2025-05-30; permitted
+  use on any website, web app or digital interface; only bar is use in
+  tools that let users build animations without code in competition with
+  Webflow; FAQ says commercial use is covered and AI-written code is not a
+  prohibited use; plain-English summary still mentions end-user fees while
+  the agreement has no fee clause; termination for breach and amendment by
+  posting

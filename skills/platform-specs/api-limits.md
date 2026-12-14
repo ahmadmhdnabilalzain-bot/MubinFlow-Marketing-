@@ -46,9 +46,11 @@ own page. Limits not found are listed at the end so they are tagged
 - Google Ads: 3 enabled responsive search ads per ad group; 10,000
   campaigns per account (active and paused); 100 Performance Max
   campaigns per account [S63].
-- Meta Marketing API rate score: development tier maximum 60, blocked
-  300 seconds at the cap; Full access maximum 9,000, blocked 60
-  seconds; a read costs 1 point and a write 3 [S71].
+- Meta Marketing API rate score: development tier (the Marketing API
+  Access Tier now called Limited access) maximum 60, blocked 300
+  seconds at the cap; Full access maximum 9,000, blocked 60 seconds;
+  a read costs 1 point and a write 3 [S71][S8804]. The permission
+  levels, standard and advanced access, are a separate system [S8804].
 - Sitemap: 50 MB uncompressed or 50,000 URLs per file [S64].
 
 ## Not covered: not read on a platform page

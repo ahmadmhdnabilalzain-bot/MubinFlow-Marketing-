@@ -93,8 +93,8 @@ for this craft.
   approval) come from [compliance](../compliance/SKILL.md).
 - Hosting: Zoho opened UAE data centres in Dubai and Abu Dhabi in
   2026 [S82][S33]; Salesforce offers UAE storage on Hyperforce [S84];
-  HubSpot has no UAE region [S83]; Bitrix24's UAE site is hosted in
-  Europe [S85]. Platform detail in the
+  HubSpot has no UAE region [S8904]; Bitrix24's UAE site is hosted
+  outside the UAE [S8905]. Platform detail in the
   [UAE CRM framework](frameworks/crm-platforms-uae.md).
 
 ## WhatsApp specifics

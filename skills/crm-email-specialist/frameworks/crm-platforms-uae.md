@@ -20,8 +20,8 @@ Bitrix24
   chat and telephony; a flat price per organisation, not per user
   [S87]. Strong where a small team wants one tool for the sales desk.
 - UAE data region: a customer on the UAE site (bitrix24.ae) is stored
-  in AWS Europe, Frankfurt with Dublin for some services; a region
-  move is possible on request [S85]. No UAE-hosted cloud was found;
+  on cloud servers outside the UAE; a region move is possible on
+  request [S8905]. No UAE-hosted cloud was found;
   UAE residency would need a self-hosted or partner-hosted set-up
   [unverified].
 - WhatsApp inside the CRM: the plan lists omnichannel communications
@@ -51,10 +51,10 @@ HubSpot
 - Data model: contacts, companies, deals and tickets, with a
   lifecycle stage and lead status on the contact; marketing and service
   hubs add email, forms and the WhatsApp channel.
-- UAE data region: HubSpot lists data centres in the European Union,
-  Canada, Australia and the United States only; a paid customer is
-  assigned by the location of the sign-up IP address, a free-only
-  customer to the United States [S83]. A UAE client wanting UAE-hosted
+- UAE data region: HubSpot's data-centre list has no UAE location; a
+  paid customer is assigned a region by the location of the sign-up
+  IP address, a free-only customer to a fixed region outside the UAE
+  [S8904]. A UAE client wanting UAE-hosted
   data cannot have it on HubSpot.
 - WhatsApp inside the CRM: connects to the conversations inbox with
   Marketing Hub or Service Hub Professional or Enterprise; up to 25
@@ -136,8 +136,8 @@ mostly by WhatsApp and Instagram forms. Question: Bitrix24 or Zoho?
   a portal connector.
 - Users: 9 advisers and 2 managers, so 11; Bitrix24 flat price fits.
 - Decision: Bitrix24, with a five-lead test of the WhatsApp
-  connection, and the note that data is stored in Europe, told to the
-  client in writing [S85]. Revisit if the client wins a government
+  connection, and the note that data is stored outside the UAE, told to
+  the client in writing [S8905]. Revisit if the client wins a government
   contract.
 - Not done: no message was sent; the test uses internal numbers.
 

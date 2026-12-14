@@ -1924,3 +1924,103 @@ page was opened.
 - supports: excerpt read: vendors cut 30 to 90 second clips with burned-in
   captions and reframe to vertical; the lengths are vendor practice, not a
   platform rule
+
+## S7800
+- title: The Four Dimensions of Tone of Voice
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/tone-of-voice-dimensions/
+- published: 2016-07-17
+- retrieved: 2026-12-14
+- tier: P
+- supports: tone has four dimensions: humor, formality, respectfulness,
+  enthusiasm; page read in full
+
+## S7801
+- title: The Long and the Short of It
+- publisher: IPA
+- url: https://ipa.co.uk/knowledge/publications-reports/the-long-and-the-short-of-it/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: method only: timescales of effect; warns against short-term
+  online metrics as the primary measure; no figure is taken
+
+## S7802
+- title: Influencer measurement made easier
+- publisher: IPA
+- url: https://ipa.co.uk/knowledge/ipa-blog/influencer-measurement-made-easier/
+- published: 2024-09-10
+- retrieved: 2026-12-14
+- tier: S
+- supports: method only: brand goals above social goals; earned media value
+  called a vanity metric; no figure is taken
+
+## S7803
+- title: About Spark Ads
+- publisher: TikTok Business Help Center
+- url: https://ads.tiktok.com/help/article/spark-ads
+- published: 2026-06
+- retrieved: 2026-12-14
+- tier: P
+- supports: Spark Ads use organic posts incl. creators with authorisation; 10
+  minute video maximum; 10,000 Spark Ads per account; authorisation duration
+
+## S7804
+- title: Instagram account-level permissioning
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/ads-commerce/marketing-api/ad-creative/partnership-ads/account-level-permissioning
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: standing permission by request; revocable at any time
+
+## S7805
+- title: Post-level permissioning
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/ads-commerce/marketing-api/ad-creative/partnership-ads/post-level-permissioning
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: per-post permission for partnership ads; page fetched, long
+  navigation, ad-code detail read as search excerpt
+
+## S7806
+- title: Distinctive Brand Assets Framework (Ehrenberg-Bass)
+- publisher: Umbrex
+- url: https://umbrex.com/resources/frameworks/marketing-frameworks/distinctive-brand-assets-framework-ehrenberg-bass/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: method only: fame and uniqueness grid; read as search excerpt,
+  not the book; no study figure is taken
+
+## S7807
+- title: Ehrenberg-Bass Institute for Marketing Science
+- publisher: Ehrenberg-Bass Institute
+- url: https://www.marketingscience.info/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: home page read; the institute publishes brand-growth research; no
+  asset method on the page
+
+## S7808
+- title: Influencers and effectiveness - moving the debate on
+- publisher: IPA
+- url: https://ipa.co.uk/knowledge/ipa-blog/influencer-debate/
+- published: 2025-05-29
+- retrieved: 2026-12-14
+- tier: S
+- supports: calls for influencer measurement to be as rigorous and integrated
+  as other media
+
+## S7809
+- title: Instagram Help: partnership ad codes
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/ipad-app/1168446653551639
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: ad code entered at ad level; turning code off blocks new ads,
+  running ads continue; archiving does not remove access; read as search
+  excerpt

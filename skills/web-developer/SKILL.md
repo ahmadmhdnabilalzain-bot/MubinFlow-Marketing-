@@ -218,16 +218,15 @@ Frameworks:
 - [Consent and data layer](frameworks/consent-and-data-layer.md): read for tags.
 - [Server-side and dedup](frameworks/server-side-and-dedup.md): read for dedup.
 - [Headless and SPA](frameworks/headless-and-spa.md): read for framework apps.
-- [Form spam](frameworks/form-spam-controls.md): read when a form gets junk.
-- [A/B hooks](frameworks/ab-test-hooks.md): read when a page needs tests.
-- [Staging and rollback](frameworks/staging-and-rollback.md): read before live.
+- [Spam](frameworks/form-spam-controls.md), [A/B](frameworks/ab-test-hooks.md)
+- [Staging](frameworks/staging-and-rollback.md), [pipeline](
+  frameworks/delivery-pipeline-policy.md): read before live.
 - [Schema, redirects](frameworks/structured-data-redirects.md): read for them.
 - [UAE commerce](frameworks/gulf-commerce.md): read for payments, COD.
 - [Auto-fix limits](frameworks/auto-fix-limits.md): read for a live change.
 - [Token governance](frameworks/token-governance.md): token owner, drift.
 - [Colour modes](frameworks/colour-modes-and-status.md): dark mode, error red.
 - [Scroll and frames](frameworks/scroll-and-frame-budgets.md): jank, traces.
-- [Pipeline policy](frameworks/delivery-pipeline-policy.md): secrets, deploys.
 
 Templates, examples, checklists, reference:
 - [Build template](templates/landing-page-build.md): write the build.
@@ -247,4 +246,5 @@ Templates, examples, checklists, reference:
 - [Engineering index](library/f4/index.md): read for code, APIs, auth.
 - [Motion](w2-index.md), [files](library/w2/index.md): scroll, transitions.
 - [Real-time 3D](library/w1/index.md); [award teardowns](library/w3/index.md).
+- [Quality depth](library/j10/index.md): read for CSP, caching, readers.
 - [Rich sites](w4-index.md) [files](library/rich/index.md) [repos](repos-w4.md)

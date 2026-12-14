@@ -12,7 +12,7 @@ Held means a file teaches it, not that it meets the bar of LEDGER 4gt.
 
 ## Counts
 
-- Topics: 75. Held: 42. Thin: 26. Missing: 7.
+- Topics: 75. Held: 72. Thin: 3. Missing: 0. (Unit H2 filled 30.)
 - Held = a pack file teaches it to working depth. Thin = a file
   touches it but lacks the named depth. Missing = no file.
 
@@ -41,18 +41,21 @@ Held means a file teaches it, not that it meets the bar of LEDGER 4gt.
 
 **Hearing**
 
-- T01 Psychoacoustics, masking, equal loudness: THIN.
-  video-editing/mixing-and-loudness.md; no masking or equal-loudness method.
+- T01 Psychoacoustics, masking, equal loudness: HELD.
+  sound-designer/frameworks/hearing-masking-and-phase.md.
 - T02 Frequency bands and what each carries: HELD.
   sound-designer/frameworks/levels-ducking-and-bands.md.
-- T03 Phase, polarity and mono compatibility: THIN.
-  video-editing/diagnosis-sound.md (mono collapse), sound-finishing.md; no
-  phase-alignment method.
+- T03 Phase, polarity and mono compatibility: HELD.
+  sound-designer/frameworks/hearing-masking-and-phase.md (alignment run).
 - T04 Listening environments: phone, earbud, car, TV, cinema: HELD.
   sound-designer/frameworks/phone-playback.md, trailer-and-theatrical-sound.md.
-- T05 Hearing accessibility and audio description: THIN.
+- T05 Hearing accessibility and audio description: HELD.
   video-production/accessibility.md; no audio-description writing or mixing
   method.
+  Filled in unit H7:
+  skills/sound-designer/library/hearing-accessibility/audio-description.md
+  (gap fit script run; no real voice or player).
+  Also: sound-designer/library/sound-craft/audio-description.md (unit H2).
 **Signal**
 
 - T06 Gain staging, headroom, true peak: HELD.
@@ -83,23 +86,22 @@ Held means a file teaches it, not that it meets the bar of LEDGER 4gt.
 - T16 Dubbing and lip-sync to picture: HELD. playbooks/dub-an-arabic-film.md,
   elevenlabs/dubbing.md.
 - T17 Native-listener test of Arabic: HELD. playbooks/native-listener-test.md.
-- T18 Speech alignment and forced timing: THIN.
-  elevenlabs/transcription-and-alignment.md; no phoneme-level alignment tool
-  method.
-- T19 Singing, chant and nasheed voice: MISSING. No file; sacred recitation is
-  in film-editor, not voice.
+- T18 Speech alignment and forced timing: HELD.
+  sound-designer/frameworks/stem-separation-and-alignment.md.
+- T19 Singing, chant and nasheed voice: HELD.
+  sound-designer/playbooks/chant-and-singing.md.
 ### Dialogue
 
 **Edit**
 
 - T20 Dialogue cleaning: noise, hum, clicks: HELD.
   video-editing/dialogue-cleanup.md, playbooks/repair-dialogue.md.
-- T21 Spectral repair and de-reverb: THIN. dialogue-cleanup.md; no
-  spectral-editing method; a model has no spectral editor.
-- T22 ADR and replacement lines: THIN. playbooks/foley-and-adr-request.md; no
-  ADR session or cueing method.
-- T23 Dialogue premix, levels and room matching: THIN.
-  video-editing/mixing-and-loudness.md; no premix and reverb-matching method.
+- T21 Spectral repair and de-reverb: HELD.
+  sound-designer/playbooks/spectral-repair-and-restoration.md.
+- T22 ADR and replacement lines: HELD.
+  sound-designer/playbooks/adr-session.md.
+- T23 Dialogue premix, levels and room matching: HELD.
+  sound-designer/playbooks/dialogue-premix.md.
 - T24 Audio isolation and voice changer: HELD.
   elevenlabs/audio-isolation-and-effects.md.
 ### Effects
@@ -117,15 +119,14 @@ Held means a file teaches it, not that it meets the bar of LEDGER 4gt.
 - T29 Whooshes, risers, hits and transitions: HELD.
   frameworks/effects-vocabulary.md, video-editing/sound-design.md.
 - T30 Designing silence and sound-off: HELD. playbooks/sound-off-and-silence.md.
-- T31 Synthesised and procedural sound: THIN.
-  video-editing/music-led-and-synthesised-sound.md; no synthesis method or open
-  synths.
-- T32 Field recording and sample sourcing: MISSING. No file; no open sample
-  sources list.
-- T33 Effects libraries and licences: THIN. external/sound-effects
-  (LICENSES.md); no catalogue of free commercial libraries.
-- T34 Sound design for UI, apps and logos: THIN.
-  playbooks/brand-sound-system.md; no UI-sound method.
+- T31 Synthesised and procedural sound: HELD.
+  sound-designer/frameworks/synthesis-and-sample-sources.md.
+- T32 Field recording and sample sourcing: HELD.
+  sound-designer/playbooks/field-recording.md.
+- T33 Effects libraries and licences: HELD.
+  sound-designer/frameworks/music-sources.md.
+- T34 Sound design for UI, apps and logos: HELD.
+  sound-designer/frameworks/synthesis-and-sample-sources.md (UI sounds).
 ### Music
 
 **Craft**
@@ -138,8 +139,8 @@ Held means a file teaches it, not that it meets the bar of LEDGER 4gt.
   playbooks/work-to-the-beat-grid.md.
 - T38 Generated music and its limits: HELD. elevenlabs/music-craft.md,
   music-api.md, gemini/music-guide.md.
-- T39 Stem separation and remixing: MISSING. No file (open models such as Demucs
-  not named).
+- T39 Stem separation and remixing: HELD.
+  sound-designer/frameworks/stem-separation-and-alignment.md.
 - T40 Brand sound system and sonic logo: HELD. playbooks/brand-sound-system.md.
 - T41 Trending sound requests: HELD. playbooks/trending-sound-request.md.
 - T42 Cinema trailer sound: HELD. playbooks/cinema-trailer-sound.md,
@@ -148,10 +149,10 @@ Held means a file teaches it, not that it meets the bar of LEDGER 4gt.
 
 - T43 Music licensing, sync and master rights: HELD.
   frameworks/music-and-licensing.md, playbooks/music-clearance-request.md.
-- T44 UAE rights bodies and tariffs: THIN.
-  compliance/music-and-broadcast-rights.md; no tariff table.
-- T45 Library music and stock sources: THIN. frameworks/music-and-licensing.md;
-  no source catalogue with terms.
+- T44 UAE rights bodies and tariffs: HELD.
+  sound-designer/frameworks/uae-rights-tariffs.md.
+- T45 Library music and stock sources: HELD.
+  sound-designer/frameworks/music-sources.md.
 ### Mix
 
 **Mix**
@@ -160,33 +161,33 @@ Held means a file teaches it, not that it meets the bar of LEDGER 4gt.
   video-editing/mixing-and-loudness.md.
 - T47 Ducking and side-chain: HELD. frameworks/levels-ducking-and-bands.md,
   video-editing/sound-finishing.md.
-- T48 Reverb, delay and space: THIN. frameworks/effects-vocabulary.md; no
-  space-design method.
-- T49 Automation and bus design: THIN. playbooks/mix-the-piece.md; no bus map or
-  automation rules.
+- T48 Reverb, delay and space: HELD.
+  sound-designer/frameworks/mix-space-and-buses.md.
+- T49 Automation and bus design: HELD.
+  sound-designer/frameworks/mix-space-and-buses.md.
 - T50 Stems, M and E, and hand-off: HELD. playbooks/stems-and-hand-off.md,
   checklists/pre-handoff.md.
 - T51 Final listen and review: HELD. playbooks/final-listen.md,
   checklists/final-listen.md.
 - T52 Fixing a bad sound from client feedback: HELD.
   playbooks/fix-a-bad-sound.md, client-feedback-repair.md.
-- T53 Mastering for streaming and social: THIN.
-  video-editing/loudness-standards.md; no mastering chain method.
+- T53 Mastering for streaming and social: HELD.
+  sound-designer/frameworks/mastering-chain.md.
 ### Delivery
 
 **Formats**
 
-- T54 Stereo, 5.1, Atmos and binaural: THIN.
-  frameworks/spatial-and-delivery-formats.md; no object-bed or renderer detail.
-- T55 Cinema sound spec and loudness: THIN.
-  frameworks/trailer-and-theatrical-sound.md; no DCI level calibration.
+- T54 Stereo, 5.1, Atmos and binaural: HELD.
+  sound-designer/frameworks/atmos-binaural-and-downmix.md.
+- T55 Cinema sound spec and loudness: HELD.
+  sound-designer/frameworks/cinema-calibration.md.
 - T56 Broadcaster audio spec intake: HELD. playbooks/broadcaster-spec-intake.md.
 - T57 Radio and audio spots: HELD. playbooks/radio-and-audio-spot.md,
   platform-specs/ads/audio-ads.md.
-- T58 Podcast and audiobook production: THIN. platform-specs/ads/audio-ads.md;
-  no podcast chain.
-- T59 File metadata: BWF, iXML, loudness tags: THIN.
-  video-editing/export-and-delivery.md; no metadata reference.
+- T58 Podcast and audiobook production: HELD.
+  sound-designer/playbooks/podcast-and-audiobook-chain.md.
+- T59 File metadata: BWF, iXML, loudness tags: HELD.
+  sound-designer/frameworks/file-metadata.md.
 **Process**
 
 - T60 Making the sound pass document: HELD. playbooks/make-the-sound-pass.md,
@@ -199,24 +200,26 @@ Held means a file teaches it, not that it meets the bar of LEDGER 4gt.
 
 **DAW**
 
-- T64 DAW operation (Pro Tools, Reaper, Fairlight, Logic): THIN.
-  frameworks/daw-and-tool-map.md, video-editing/daw-control-names.md [marked
-  unverified]; no DAW reference.
-- T65 Plugin chains: EQ, compressor, limiter, de-esser: THIN.
-  video-editing/sound-finishing.md; plain-terms level.
-- T66 Restoration suites (RX-class tools): MISSING. No file; only hand-over
-  line.
+- T64 DAW operation (Pro Tools, Reaper, Fairlight, Logic): HELD.
+  sound-designer/frameworks/daw-handover-reference.md.
+- T65 Plugin chains: EQ, compressor, limiter, de-esser: HELD.
+  sound-designer/frameworks/plugin-chains.md.
+- T66 Restoration suites (RX-class tools): HELD.
+  sound-designer/playbooks/spectral-repair-and-restoration.md (hand-over).
 **Open**
 
-- T67 FFmpeg audio filters (loudnorm, afftdn, acompressor): THIN.
-  sound-designer/tools.md, video-editing/sources.md; no option-level reference.
-- T68 Open DAWs and editors (Ardour, Audacity, Reaper trial): MISSING. No file.
-- T69 Python audio (librosa, pyloudnorm, soundfile): MISSING. No file.
-- T70 Open synths, samplers and sound libraries: MISSING. No file.
+- T67 FFmpeg audio filters (loudnorm, afftdn, acompressor): HELD.
+  sound-designer/frameworks/audio-open-tools.md.
+- T68 Open DAWs and editors (Ardour, Audacity, Reaper trial): HELD.
+  sound-designer/frameworks/audio-open-tools.md.
+- T69 Python audio (librosa, pyloudnorm, soundfile): HELD.
+  sound-designer/frameworks/audio-open-tools.md.
+- T70 Open synths, samplers and sound libraries: HELD.
+  sound-designer/frameworks/synthesis-and-sample-sources.md.
 - T71 ElevenLabs API: speech, effects, music, dubbing: HELD. elevenlabs/ (26
   files) and sound-designer/tools.md.
-- T72 Whisper and open ASR for transcripts: THIN. film-editor playbook
-  auto-captions (not loaded here); sound pack lacks it.
+- T72 Whisper and open ASR for transcripts: HELD.
+  sound-designer/frameworks/stem-separation-and-alignment.md.
 ### Choosing the approach
 
 **Fit to the brief**

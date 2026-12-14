@@ -788,3 +788,213 @@
 - retrieved: 2026-12-13
 - tier: P
 - supports: 1in = 96px = 72pt; absolute CSS length units
+## S7700
+- title: EBU R 128: Loudness normalisation and maximum audio level
+- publisher: European Broadcasting Union
+- url: https://tech.ebu.ch/docs/r/r128.pdf
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: -23.0 LUFS target, 0.5 LU tolerance, true peak -1 dBTP
+## S7701
+- title: Loudness normalization
+- publisher: Spotify for Artists
+- url: https://support.spotify.com/us/artists/article/loudness-normalization/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: -14 LUFS playback target, 1 dB headroom for lossy encodes, ITU 1770
+## S7702
+- title: BS.1770: algorithms to measure audio programme loudness and true-peak
+- publisher: ITU-R
+- url: https://www.itu.int/rec/R-REC-BS.1770/en
+- published: 2023-11
+- retrieved: 2026-12-14
+- tier: P
+- supports: BS.1770-5 in force; loudness and true-peak measurement algorithms
+## S7703
+- title: Understanding SC 2.3.1: Three Flashes or Below Threshold
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: no more than three flashes in any one-second period
+## S7704
+- title: Understanding SC 2.3.3: Animation from Interactions
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: interaction-triggered motion can be disabled unless essential
+## S7705
+- title: Understanding SC 2.2.2: Pause, Stop, Hide
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: moving content over 5 seconds needs a pause, stop or hide control
+## S7706
+- title: Understanding SC 1.2.5: Audio Description (Prerecorded)
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/audio-description-prerecorded.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: audio description for prerecorded video
+## S7707
+- title: Understanding SC 1.2.2: Captions (Prerecorded)
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/captions-prerecorded.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: captions for prerecorded audio in synchronised media
+## S7708
+- title: Executing UX Animations: Duration and Motion Characteristics
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/animation-duration/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: 100 to 500 ms range, 100 ms feedback, 200 to 300 ms for modals
+## S7709
+- title: Interviewing Users
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/interviewing-users/
+- published: 2010-07-25
+- retrieved: 2026-12-14
+- tier: S
+- supports: what users say and do differ; interviews suit exploration
+## S7710
+- title: Diary Studies: Understanding Long-Term User Behavior and Experiences
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/diary-studies/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: in-context self-reports over days to weeks
+## S7711
+- title: Jobs to Be Done Theory
+- publisher: Christensen Institute
+- url: https://www.christenseninstitute.org/theory/jobs-to-be-done/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: functional, social and emotional dimensions of choice
+## S7712
+- title: Obviously Awesome
+- publisher: April Dunford
+- url: https://www.aprildunford.com/obviously-awesome
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: positioning broken into five component pieces
+## S7713
+- title: Positioning for B2B Tech Companies
+- publisher: April Dunford
+- url: https://www.aprildunford.com/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: positioning defines how a product is different and better
+## S7714
+- title: FEFCO Code
+- publisher: FEFCO
+- url: https://www.fefco.org/technical-information/fefco-code
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: international code system for corrugated box styles
+## S7715
+- title: ACES Documentation: Getting Started
+- publisher: Academy of Motion Picture Arts and Sciences
+- url: https://docs.acescentral.com/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: ACES colour system, encodings, transforms and metadata
+## S7716
+- title: VFX Reference Platform
+- publisher: VFX Reference Platform
+- url: https://vfxplatform.com/
+- published: 2026-11-01
+- retrieved: 2026-12-14
+- tier: S
+- supports: yearly calendar-year platform of exact software versions
+## S7717
+- title: OpenEXR
+- publisher: Academy Software Foundation
+- url: https://openexr.com/en/latest/
+- published: 2026
+- retrieved: 2026-12-14
+- tier: P
+- supports: open image format for VFX, current release notes
+## S7718
+- title: Effie Worldwide
+- publisher: Effie Worldwide
+- url: https://effie.org/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: effectiveness awards, case library and insights
+## S7719
+- title: IPA Effectiveness
+- publisher: Institute of Practitioners in Advertising
+- url: https://ipa.co.uk/effectiveness/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: effectiveness resources and accreditation
+## S8501
+- title: Understanding SC 2.2.2: Pause, Stop, Hide
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: moving content over 5 seconds needs pause, stop or hide
+## S8502
+- title: Understanding SC 2.3.1: Three Flashes or Below Threshold
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: no more than three flashes in any one second
+## S8503
+- title: Little's law
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Little%27s_law
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: average number in a system = arrival rate x time in system
+## S8504
+- title: Can I email: all HTML and CSS features
+- publisher: Can I email
+- url: https://www.caniemail.com/features/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: email client support list for CSS features such as
+  prefers-color-scheme
+## S8505
+- title: Create a responsive display ad
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/7005917?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: image 1.91:1 1200x628 min 600x314; square 1200x1200;
+  logo sizes; 30 and 90 character headlines; 5120 KB
+## S8506
+- title: WebXR Device API
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/API/WebXR_Device_API
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: WebXR needs a secure context; browser support varies

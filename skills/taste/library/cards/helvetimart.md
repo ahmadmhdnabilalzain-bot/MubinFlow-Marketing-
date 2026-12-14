@@ -2,8 +2,8 @@
 
 - Link: <https://bpando.org/2017/02/15/branding-helvetimart/>
 - Kind: Business cards within a supermarket identity. Seen in a BP&O review.
-- Business and audience: A supermarket in Lausanne selling specialities from
-  every Swiss region; locals and visitors who care where food comes from.
+- Business and audience: A supermarket selling regional specialities; locals
+  and visitors who care where food comes from.
 - Credit: Anagrama, as the review credits.
 - Category: Retail (speciality supermarket).
 - Date seen: 2026-12-11, from the captured pictures.

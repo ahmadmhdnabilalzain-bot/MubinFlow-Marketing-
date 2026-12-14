@@ -958,7 +958,7 @@ Every source used in this pack. Tags in the pack are source ids.
 - retrieved: 2026-12-11
 - tier: S
 - supports: one inch of letter height per 30 feet of legibility
-  distance, citing the United States Sign Council
+  distance
 
 ## S115
 - title: Arabic and Persian layout requirements
@@ -1300,3 +1300,191 @@ Every source used in this pack. Tags in the pack are source ids.
 - supports: Inkscape 1.2.2, GIMP 2.10.36, Krita 5.2.2, Scribus 1.6.1,
   FontForge 20230101, ImageMagick 6.9.12 installed and run; results stated in
   the files that cite this
+
+## S8630
+- title: CSS Color Module Level 4
+- publisher: W3C
+- url: https://www.w3.org/TR/css-color-4/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: color(), display-p3, oklch, gamut mapping, out-of-gamut handling
+
+## S8631
+- title: oklch()
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/oklch
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: oklch syntax, lightness chroma hue, gamut clipping
+
+## S8632
+- title: color-gamut media feature
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/@media/color-gamut
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: srgb, p3, rec2020 keywords; baseline since February 2023
+
+## S8633
+- title: dynamic-range media feature
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/@media/dynamic-range
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: standard and high; capability not activation; baseline since May
+  2022
+
+## S8634
+- title: Wide Gamut Color in CSS with Display-P3
+- publisher: WebKit
+- url: https://webkit.org/blog/10042/wide-gamut-color-in-css-with-display-p3/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Display-P3 about 50 percent larger than sRGB; sRGB fallback line
+  before the P3 line
+
+## S8635
+- title: APCA in a Nutshell
+- publisher: APCA (Myndex)
+- url: https://git.apcacontrast.com/documentation/APCA_in_a_Nutshell.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Lc lightness contrast levels, Lc 75 body text minimum, Lc 90 large
+  and bold
+
+## S8636
+- title: ICC profiles CMYK
+- publisher: ECI (European Color Initiative)
+- url: https://www.eci.org/en/colourmanagement/icc_profiles_cmyk
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: where press ICC profiles come from, PSO profiles
+
+## S8637
+- title: Fogra: research, testing, certification
+- publisher: Fogra
+- url: https://fogra.org/en/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: ISO 12647-2 revision announced for training in January 2027
+
+## S8638
+- title: Ghent Workgroup
+- publisher: Ghent Workgroup
+- url: https://gwg.org/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: print and packaging workflow specifications and test suites,
+  founded 2002
+
+## S8639
+- title: PDF/X
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/PDF/X
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: ISO 15930 parts; PDF/X-4 colour managed, transparency, ICC profiles
+
+## S8640
+- title: ISO 7010
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/ISO_7010
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: safety sign colours and shapes; sign families
+
+## S8641
+- title: ISO 7001
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/ISO_7001
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: public information symbols; registered symbol use
+
+## S8642
+- title: Wayfinding
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Wayfinding
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: wayfinding concepts: orientation, route decisions, landmarks, signs
+
+## S8643
+- title: Arabic calligraphy
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Arabic_calligraphy
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: scripts such as Kufic, Naskh, Thuluth, Diwani, Ruq'ah
+
+## S8644
+- title: Public holidays
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/public-holidays-and-religious-affairs/public-holidays
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: list of holidays, moon sighting for Islamic dates, National Day 2
+  and 3 December
+
+## S8645
+- title: Ramadan
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/public-holidays-and-religious-affairs/ramadan
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Ramadan begins on moon sighting; 354 day year; arrives 11 days
+  earlier each year
+
+## S8646
+- title: Consumer protection
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/justice-safety-and-the-law/consumer-protection
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Federal Decree Law 5 of 2023 amending Federal Law 15 of 2020;
+  declared price right
+
+## S8647
+- title: Types of deceptive pattern
+- publisher: Deceptive Patterns (Harry Brignull)
+- url: https://www.deceptive.design/types
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: sneaking, obstruction, forced action, hidden costs, hidden
+  subscription
+
+## S8648
+- title: Color difference (Delta E)
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Delta_E
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: Delta E scale and what a just noticeable difference is
+
+## S8649
+- title: Understanding SC 1.4.3 Contrast (Minimum)
+- publisher: W3C WCAG 2.2
+- url: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 4.5:1 text and 3:1 large text ratios

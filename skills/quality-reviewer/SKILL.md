@@ -229,6 +229,7 @@ Pack files:
   [Tools](tools.md): the viewer, meters and the host's records.
   [Sources](sources.md): read to check a tagged fact.
 - [Measured QC](library/measured-qc/index.md): numbers for film, web, print.
+- [Review method](library/review-method/index.md): plans, tests, claims, files.
 
 Shared packs: [media](../media-generation/SKILL.md),
 [video-editing](../video-editing/SKILL.md), [specs](../platform-specs/SKILL.md),

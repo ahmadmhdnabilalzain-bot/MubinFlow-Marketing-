@@ -31,7 +31,10 @@ agent never asks for a login ([guardrails](guardrails.md)).
   it; an app with full access has 9,000 and a 60-second block. Create
   and edit calls are also capped at 100 requests a second per app and
   ad account; edits to the same object at once are throttled, so wait
-  at least 30 seconds and back off [S112].
+  at least 30 seconds and back off [S112]. Meta's label for the
+  development tier is now Limited access (and Full access stays); the
+  per-permission levels, standard and advanced access, are a separate
+  system and keep their names [S8803].
 - A program can create and edit campaigns, ad sets and ads, read
   insights, manage audiences, and send server events through the
   Conversions API [S8].

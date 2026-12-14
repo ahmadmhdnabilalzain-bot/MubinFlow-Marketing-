@@ -66,9 +66,8 @@ Topics: 77. Held: 46. Thin: 26. Missing: 5.
   uae-market/culture.md). Lacks: segment-level motives for residents and
   visitors
 - HELD: B2B differences and buying committees (~frameworks/b2b-differences.md)
-- THIN: Account-based marketing and sales alignment
-  (~frameworks/b2b-differences.md). Lacks: account tiering, sales hand-off and
-  pipeline meeting rhythm
+- Account-based marketing and sales alignment: held
+  (library/l3/abm.md, library/l3/abm-programme.md)
 
 ## 2 Brand and proposition
 
@@ -111,9 +110,8 @@ Topics: 77. Held: 46. Thin: 26. Missing: 5.
   ~playbooks/content-pillars-campaigns.md)
 - HELD: Journey and channel plan (~playbooks/journey-channel-plan.md)
 - HELD: Lifecycle and CRM strategy (~frameworks/lifecycle-strategy.md)
-- THIN: Loyalty, membership and referral design
-  (~frameworks/lifecycle-strategy.md). Lacks: programme economics, points
-  liability, UAE schemes
+- Loyalty, membership and referral design: held
+  (library/l3/loyalty-design.md, scripts/loyalty-liability.mjs)
 - HELD: Creator programmes (~frameworks/creator-programme.md)
 - HELD: Events and sponsorship (~frameworks/events-and-sponsorship.md)
 - HELD: Offline and earned media (~frameworks/offline-and-earned-media.md,
@@ -123,14 +121,12 @@ Topics: 77. Held: 46. Thin: 26. Missing: 5.
   ai-search/SKILL.md)
 - HELD: App marketing strategy (app-marketing/launch-and-audit-playbook.md)
 - HELD: Social listening to shape strategy (social-listening/SKILL.md)
-- THIN: Retail, trade and shopper marketing
-  (ecommerce/quick-commerce-retail-media.md). Lacks: distributor and retailer
-  terms, listing fees, in-store
-- THIN: Public relations and corporate communications
-  (~frameworks/offline-and-earned-media.md). Lacks: PR plan, press kits,
-  spokesperson, UAE media-law limits
-- THIN: Multi-location, franchise and local-market planning
-  (industry-playbooks/*). Lacks: a store-level plan template
+- Retail, trade and shopper marketing: held
+  (library/l3/trade-marketing.md)
+- Public relations and corporate communications: held
+  (library/l3/pr-and-comms.md, library/l3/pr-plan.md)
+- Multi-location, franchise and local-market planning: held
+  (library/l3/multi-location.md, library/l3/store-plan.md)
 - HELD: Sector playbooks (industry-playbooks/choosing-a-playbook.md)
 
 ## 4 Planning, budget and measurement
@@ -153,8 +149,8 @@ Topics: 77. Held: 46. Thin: 26. Missing: 5.
   (library/g9/budgeting-method.md)
 - HELD: Competitor analysis and watch (~playbooks/competitor-analysis.md,
   ~playbooks/competitor-watch.md)
-- MISSING: Marketing operating model: team, agency roster, martech stack ( ).
-  Lacks: in-house versus agency, tool stack choice, skills map
+- Marketing operating model: team, agency roster, martech stack: held
+  (library/l3/operating-model.md)
 - Agile marketing, OKRs and planning rhythm: held
   (library/g9/okrs.md)
 - HELD: Evidence reading and keeping promises
@@ -165,11 +161,11 @@ Topics: 77. Held: 46. Thin: 26. Missing: 5.
   (~frameworks/crisis-and-complaint-response.md)
 - HELD: Employer brand and recruitment marketing
   (~frameworks/recruitment-and-employer.md)
-- THIN: Regulated-sector strategy (health, finance, education)
-  (compliance/healthcare-advertising.md, compliance/financial-promotion.md).
-  Lacks: a strategy routine per regulator that sets claims space first
-- MISSING: Public-sector and government campaign strategy ( ). Lacks:
-  behaviour-change campaigns, public-awareness method
+- Regulated-sector strategy (health, finance, education): held
+  (library/l3/regulated-sector-routine.md)
+- Public-sector and government campaign strategy: held
+  (library/l3/behaviour-change-campaigns.md,
+  library/l3/public-awareness-campaign.md)
 
 ## Choosing the approach
 

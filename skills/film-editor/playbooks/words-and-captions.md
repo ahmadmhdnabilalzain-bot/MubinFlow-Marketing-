@@ -44,7 +44,10 @@ exists; the platform's safe zone from
    is drawn and looked at in the render, not only checked as text. Where
    a number, a percent sign or a Latin name sits in an Arabic line and
    flips, set that run as one isolate (left-to-right isolate and its
-   terminator, or a left-to-right mark) [S18], and look again.
+   terminator, or a left-to-right mark) [S18], and look again. In an
+   SRT or ASS file for a render, wrap every mixed Arabic and Latin
+   line in U+202B at the start and U+202C at the end; see the ffmpeg
+   pack's `arabic-captions-libass.md` [S8808].
 8. The Arabic is confirmed by the machine Arabic check and the reader panel
   before release: write `automated check` and list each Arabic line in the
    `video-deliverable`'s "Still to confirm".

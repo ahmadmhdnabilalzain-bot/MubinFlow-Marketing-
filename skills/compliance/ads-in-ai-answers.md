@@ -14,7 +14,7 @@ and what to check first. Channel craft is in the ai-search pack.
 ## 1. OpenAI (ChatGPT ads)
 
 Source: OpenAI "Ad policies", updated 9 December 2026, version 1.8
-[S127]. The page is the English (United States) edition [S127].
+[S127]. The page read is the English edition [S127].
 
 Categories barred outright [S127]
 - Adult content, including dating apps and sexual health products.
@@ -32,19 +32,22 @@ Categories barred outright [S127]
   diet pills, detox programmes and health coaching.
 
 Categories that need OpenAI's approval, and the market rule [S127]
-- Healthcare and medicine: restricted. Case-by-case approval is
-  described for named markets only, and the UAE is not named.
-- Financial services: restricted. Approval is described for named
-  markets only; elsewhere they are "currently prohibited unless
-  approved by OpenAI".
-- Legal services: allowed for licensed professionals in named
-  markets; prohibited elsewhere.
-- These categories may also need proof of licensure [S127].
+- Healthcare and medicine: restricted. Approval is described for one
+  named market only, and the UAE is not it; the page calls healthcare
+  ads elsewhere generally prohibited [S8900].
+- Financial services: restricted. Case-by-case approval is described
+  for the same named market only, not the UAE [S8900].
+- Legal services: allowed for licensed professionals in that market
+  only; the page calls them currently prohibited elsewhere [S8900].
+- These categories may also need proof of licence [S8900]. For a
+  UAE client, plan on no ChatGPT ads for them until the page changes.
 
 What the page does not say [unverified]
-- It does not list the countries where ads are sold or shown. Whether
-  a UAE advertiser may buy, or a UAE user sees ads, is unknown from the
-  page. Ask OpenAI's ads team in writing and keep the reply.
+- It does not list the countries where ads are sold or shown. The
+  separate availability page lists the UAE for advertisers (see
+  [paid placements](../ai-search/paid-in-answers.md)); whether a UAE
+  user sees ads is not stated. Ask OpenAI's ads team in writing and
+  keep the reply.
 - It does not state the label shown to users beside an ad. Ask.
 
 Destination and advertiser rules that bite UAE work [S127]
@@ -76,8 +79,9 @@ Destination and advertiser rules that bite UAE work [S127]
 ## 3. Microsoft (Copilot and Bing AI Overviews)
 
 - Ads in AI Overviews on Bing run through existing campaigns, with no
-  separate set-up, and were "available in all markets except China"
-  in the November 2026 update [S128]. Ads in Copilot came earlier
+  separate set-up, and were "available in all markets" bar one named
+  exception  in the November 2026 update [S128]. The UAE is not that
+  exception. Ads in Copilot came earlier
   [S128]. The category and market rules for Copilot ads were not found
   on a Microsoft page I could open [unverified]; ask the rep.
 - Microsoft's own note: the advertiser stays responsible for local law
@@ -94,9 +98,9 @@ Destination and advertiser rules that bite UAE work [S127]
    government or drug-related, stop: OpenAI bars it [S127], and the
    Google and Microsoft rules were not read [unverified].
 2. If it is health, finance, legal or jobs, hold the item and ask
-   the client in writing. OpenAI bars or gates these outside its named markets,
-   and the UAE
-   sector approvals still apply (see the sector files).
+   the client in writing. OpenAI bars these for UAE advertisers
+   today [S8900], and the UAE sector approvals still apply (see the
+   sector files).
 3. Ask the platform rep in writing: is the UAE an eligible market,
    which categories, what label users see. Done when the reply is on
    file with its date.

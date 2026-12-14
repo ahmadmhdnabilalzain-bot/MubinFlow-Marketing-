@@ -20,7 +20,8 @@
         "social-media-manager",
         "compositor",
         "generation-specialist",
-        "film-editor"
+        "film-editor",
+        "film-producer"
       ]
     },
     {
@@ -73,7 +74,8 @@
         "social-media-manager",
         "compositor",
         "generation-specialist",
-        "film-editor"
+        "film-editor",
+        "film-producer"
       ]
     },
     {
@@ -126,7 +128,8 @@
         "social-media-manager",
         "compositor",
         "generation-specialist",
-        "film-editor"
+        "film-editor",
+        "film-producer"
       ]
     },
     {
@@ -179,7 +182,8 @@
         "social-media-manager",
         "compositor",
         "generation-specialist",
-        "film-editor"
+        "film-editor",
+        "film-producer"
       ]
     },
     {
@@ -293,7 +297,8 @@
         "social-media-manager",
         "compositor",
         "generation-specialist",
-        "film-editor"
+        "film-editor",
+        "film-producer"
       ]
     },
     {
@@ -379,7 +384,8 @@
         "social-media-manager",
         "compositor",
         "generation-specialist",
-        "film-editor"
+        "film-editor",
+        "film-producer"
       ]
     },
     {
@@ -550,7 +556,8 @@
         "social-media-manager",
         "compositor",
         "generation-specialist",
-        "film-editor"
+        "film-editor",
+        "film-producer"
       ]
     }
   ]

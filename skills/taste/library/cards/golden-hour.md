@@ -3,8 +3,8 @@
 - Link: <https://bpando.org/2019/04/04/branding-the-golden-hour/>
 - Kind: Business card and comment card within a seasonal bar identity. Seen in
   a BP&O review.
-- Business and audience: An outdoor summer restaurant and bar at The High Line
-  Hotel, New York; after-work and weekend guests.
+- Business and audience: An outdoor summer restaurant and bar at a hotel;
+  after-work and weekend guests.
 - Credit: Triboro, as the review credits.
 - Category: Hospitality (bar).
 - Date seen: 2026-12-11, from the captured pictures.

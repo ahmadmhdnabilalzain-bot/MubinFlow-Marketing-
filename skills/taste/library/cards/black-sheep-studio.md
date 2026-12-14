@@ -4,8 +4,8 @@
   then
   `black-sheep-studio-business-cards-and-promotional-items.php`
 - Kind: Business cards with promotional items for a print studio. Seen on FPO.
-- Business and audience: A printing and design studio in California promoting
-  its own press work to designers and small brands.
+- Business and audience: A printing and design studio promoting its own press
+  work to designers and small brands.
 - Credit: Black Sheep Studio, designed and printed in-house, as FPO credits.
   FPO lists Crane's Lettra Pearl White 220lb.
 - Category: Creative services (printer).

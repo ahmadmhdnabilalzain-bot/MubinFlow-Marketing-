@@ -1179,6 +1179,159 @@ Every source behind a tag in this pack. Retrieved on the date shown.
 - supports: pre-experiment data reduces variance, Netflix about 40 percent on
   some metrics, Microsoft about 20 percent more traffic equivalent
 
+## S8400
+- title: Sequential A/B testing (Evan Miller)
+- publisher: evanmiller.org
+- url: https://www.evanmiller.org/sequential-ab-testing.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: one-sided counting rule: stop when T-C reaches 2 sqrt(N) or T+C
+  reaches N; ignores failures
+
+## S8401
+- title: CUPED + post-stratification
+- publisher: GrowthBook documentation
+- url: https://docs.growthbook.io/statistics/cuped
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: regression adjustment and post-stratification; Netflix about 40
+  percent variance reduction; Microsoft equal to 20 percent more traffic for one
+  team
+
+## S8402
+- title: Sequential testing
+- publisher: GrowthBook documentation
+- url: https://docs.growthbook.io/statistics/sequential
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: frequentist only; look any time; wider intervals than fixed; tuning
+  parameter N-star
+
+## S8403
+- title: Troubleshooting experiments (sample ratio mismatch)
+- publisher: GrowthBook documentation
+- url: https://docs.growthbook.io/kb/experiments/troubleshooting-experiments
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: decoupled assignment and tracking as most common SRM cause; backend
+  exposure event; frontend event as activation metric
+
+## S8404
+- title: Sample ratio mismatch
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Sample_ratio_mismatch
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: definition; chi-squared detection; 600 against 400 of 1000 gives p
+  2.54e-10
+
+## S8405
+- title: Statistics for the internet age: Optimizely's Stats Engine
+- publisher: Optimizely
+- url: https://www.optimizely.com/insights/blog/statistics-for-the-internet-age-the-story-behind-optimizelys-new-stats-engine/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: classical statistics with continuous looks and many goals can raise
+  wrong winners over 5 times; Stats Engine live 21 January 2015
+
+## S8406
+- title: Cart abandonment rate: 50 statistics
+- publisher: Baymard Institute
+- url: https://baymard.com/lists/cart-abandonment-rate
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: average 70.22 percent of 50 studies, range 55 to 84 percent; sample
+  not UAE, method only
+
+## S8407
+- title: Run store listing experiments
+- publisher: Google Play Console Help
+- url: https://support.google.com/googleplay/android-developer/answer/6227309
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: default and custom listing experiments; calculator for time; up to
+  five localised experiments at once; localised graphics excluded from default
+  graphics test
+
+## S8408
+- title: Overview of product page optimization
+- publisher: Apple App Store Connect Help
+- url: https://developer.apple.com/help/app-store-connect/create-product-page-optimization-tests/overview-of-product-page-optimization/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: up to three treatments of icon, screenshots, previews; traffic share
+  set; localisable; estimated lift with confidence; app must be Ready for
+  Distribution
+
+## S8409
+- title: PXL: a better way to prioritize your A/B tests
+- publisher: CXL
+- url: https://cxl.com/blog/better-way-prioritize-ab-tests/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: binary criteria: above the fold, noticeable in 5 seconds, adds or
+  removes, high-traffic page; research-driven ideas score higher
+
+## S8410
+- title: ICE framework
+- publisher: Growth Method
+- url: https://growthmethod.com/ice-framework/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Impact, Confidence, Ease scored 1 to 10; created by Sean Ellis;
+  averaged or multiplied
+
+## S8411
+- title: Statistical details (Bayesian engine)
+- publisher: GrowthBook documentation
+- url: https://docs.growthbook.io/statistics/details
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: prior distribution on effect; default prior improper and without
+  effect; stated prior since version 3.0
+
+## S8412
+- title: B2B vs. B2C websites: key UX differences
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/b2b-vs-b2c/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: five differences: long decisions, integration and regulatory
+  information, choosers and users, complex pricing scenarios, segments and scale
+
+## S8413
+- title: Onboarding tutorials vs. contextual help
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/onboarding-tutorials/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: tutorials interrupt, are often skipped and forgotten; pull
+  revelations as the alternative
+
+## S8414
+- title: Checkout optimization: 5 ways to minimize form fields
+- publisher: Baymard Institute
+- url: https://baymard.com/blog/checkout-flow-average-form-fields
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 2024 average checkout 5.1 steps and 11.3 form fields; 17 percent
+  abandoned for complexity; sample not UAE, method only
+
 ## S5500
 - title: Card Sorting: Uncover Users' Mental Models
 - publisher: Nielsen Norman Group

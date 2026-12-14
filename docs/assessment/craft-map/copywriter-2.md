@@ -14,15 +14,14 @@ Continues copywriter.md.
   `copywriter/frameworks/british-house-style.md`
 - Plain English, readability and scanning: **held**.
   `copywriter/frameworks/readability-scanning-microcopy.md`
-- Rhythm, sound and reading aloud: **thin**. No rhythm and sound-of-prose method
-  for English; spoken-word timing is in video packs
+- Rhythm, sound and reading aloud: **held**.
+  `copywriter/library/l8/rhetoric-and-rhythm.md`
 - Machine-written marks and AI tells: **held**.
   `copywriter/frameworks/machine-text-marks.md`, `taste/ai-tells.md`
-- Giving and taking copy feedback: **thin**.
-  `copywriter/playbooks/mentoring-and-editing-writers.md`; no method for taking
-  client and creative-director feedback
-- Defending and presenting copy to clients: **missing**. No method to present,
-  defend or concede copy to a client
+- Giving and taking copy feedback: **held**.
+  `copywriter/library/l8/defend-and-concede.md`
+- Defending and presenting copy to clients: **held**.
+  `copywriter/library/l8/defend-and-concede.md`
 
 **Testing**
 
@@ -34,18 +33,17 @@ Continues copywriter.md.
 
 **Working practice**
 
-- Working with art director, designer, strategist: **missing**. No method for
-  the writer and designer pair
-- Copy operations (briefs, versions, approvals, DAM): **thin**.
-  `copywriter/templates/copy-deliverable.md`; no version, approval and
-  asset-library rules
-- Mentoring and editing other writers: **thin**.
-  `copywriter/playbooks/mentoring-and-editing-writers.md`; short
+- Working with art director, designer, strategist: **held**.
+  `copywriter/library/l8/writer-designer-pair.md`
+- Copy operations (briefs, versions, approvals, DAM): **held**.
+  `copywriter/library/l8/copy-operations-and-mentoring.md`
+- Mentoring and editing other writers: **held**.
+  `copywriter/library/l8/copy-operations-and-mentoring.md`
 
 **Awards**
 
-- Award criteria (Cannes, D&AD, Effie): **thin**. Sources listed in
-  `taste/award-principles.md`; no jury-criteria checklist for copy
+- Award criteria (Cannes, D&AD, Effie): **held**.
+  `copywriter/library/l8/award-jury-copy.md`
 ### Language
 
 **Arabic**
@@ -58,11 +56,10 @@ Continues copywriter.md.
   `copywriter/frameworks/arabic-craft.md`, `uae-market/languages.md`
 - Address, gender and numerals: **held**.
   `copywriter/frameworks/arabic-address-gender.md`
-- Rhyme, saj and poetic devices in advertising: **missing**. Saj, rhyme and
-  Arabic poetic devices for adverts are not taught (verse handling sits in the
-  editor pack)
-- Bilingual layouts and equivalence: **thin**. Equivalence is in the editor
-  pack; no copy-side rule for paired lockups
+- Rhyme, saj and poetic devices in advertising: **held**.
+  `copywriter/library/l8/arabic-saj-and-wordplay.md`
+- Bilingual layouts and equivalence: **held**.
+  `copywriter/library/l8/arabic-saj-and-wordplay.md`
 - Arabic hashtags, keywords and search words: **held**.
   `copywriter/frameworks/social-search-words.md`
 - Religious, royal and national phrases: **held**.
@@ -85,8 +82,8 @@ Continues copywriter.md.
 - Trademark, copyright and likeness in copy: **held**.
   `compliance/ip-and-likeness.md`
 - Data and consent wording: **held**. `compliance/data-protection.md`
-- Accessibility of language: **thin**. `compliance/digital-accessibility.md`; no
-  plain-language and screen-reader copy rules
+- Accessibility of language: **held**.
+  `copywriter/library/l8/plain-language-access.md`
 ### Sector
 
 **Sector**

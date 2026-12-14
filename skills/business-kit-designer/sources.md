@@ -772,3 +772,269 @@ those opened again for this pack are listed.
 - supports: sublimation allows unlimited colours and gradients, the
   dye infused into the fabric; stock widths 10, 15, 20 and 25 mm; the
   maker publishes artwork instructions per width
+
+## S7900
+- title: Guide for Calorie Declaration in Food Establishments (v30, 22 Nov 2020)
+- publisher: Dubai Municipality, Food Safety Department
+- url: https://dmpmedia.dm.gov.ae/uploads/2021/04/Guide-for-Calorie-Declaration-in-Food-Establishments-v30-22-Nov-2020.pdf
+- published: 2020-11-22
+- retrieved: 2026-12-14
+- tier: P
+- supports: calories shown with "Calories" or "Cal" next to the item name or
+  price, in a font no smaller than the name or price; the statement
+  "2000 calories a day is used for general nutrition advice for youth
+  and adults (ages 13 and older) while 1500 calories for children
+  (ages 4 to 12), but individual needs vary"; the availability line
+  "Additional nutrition information is available upon request"; exempt
+  foods; %DV = kcal / 2000 x 100 (full text read)
+
+## S7901
+- title: Procurement Bylaws (English), 11 Dec 2024
+- publisher: UAE Ministry of Finance
+- url: https://www.mof.gov.ae/wp-content/uploads/2024/12/MoF-English-Procurement-Bylaws-11.12.2024.pdf
+- published: 2024-12-11
+- retrieved: 2026-12-14
+- tier: P
+- supports: the tender documents state the delivery requirements, including the
+  details of the technical and financial offers; the document lists
+  dates, clarification route, evaluation criteria, scope and
+  deliverables (full text read)
+
+## S7902
+- title: Procurement Department: your guide to working with us (vendor guide)
+- publisher: Roads and Transport Authority, Dubai
+- url: https://www.rta.ae/links/tenders/vender-guide-2017-en.pdf
+- published: 2017
+- retrieved: 2026-12-14
+- tier: P
+- supports: one buyer's submission rule: first envelope the financial offer,
+  second the technical proposal with hard and soft copies, third the
+  bid bond and valid trade licence; an example of buyer-specific
+  packing (full text read, dated 2017)
+
+## S7903
+- title: UAE Tender Technical vs Financial Proposal: Keep the Evidence in the
+  Right Place
+- publisher: Labeeb
+- url: https://labeeb.ae/?p=13337
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: technical response covers method, people, timeline, quality controls
+  and evidence; financial response holds the price schedule in the
+  buyer's format; not every buyer uses two envelopes; the live tender
+  governs (page read)
+
+## S7904
+- title: Abu Dhabi Government brand guidelines 2024
+- publisher: Abu Dhabi Government
+- url: https://www.abudhabi.gov.ae/-/media/sites/adgov/brand-pdf/adg-guidelines-2024-final-en-updated.ashx
+- published: 2024
+- retrieved: 2026-12-14
+- tier: P
+- supports: bilingual wordmark with Arabic first; Arabic and English typefaces;
+  crest minimum 15 mm high; clear space 0.5X; stationery checklist,
+  bilingual entity name (text extracted and read)
+
+## S7905
+- title: Understanding SC 1.4.3 Contrast (Minimum)
+- publisher: W3C, WCAG 2.2
+- url: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
+- published: 2023
+- retrieved: 2026-12-14
+- tier: P
+- supports: contrast ratio at least 4.5:1, 3:1 for large-scale text; no
+  requirement for pure decoration or logotypes (page read)
+
+## S7906
+- title: Understanding SC 1.4.12 Text Spacing
+- publisher: W3C, WCAG 2.2
+- url: https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html
+- published: 2023
+- retrieved: 2026-12-14
+- tier: P
+- supports: content must survive line height 1.5, paragraph spacing 2, letter
+  spacing 0.12 and word spacing 0.16 times the font size (page read)
+
+## S7907
+- title: Understanding SC 1.4.11 Non-text Contrast
+- publisher: W3C, WCAG 2.2
+- url: https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html
+- published: 2023
+- retrieved: 2026-12-14
+- tier: P
+- supports: 3:1 against adjacent colours for interface parts and graphics needed
+  to understand content (page read)
+
+## S7908
+- title: Line length
+- publisher: Matthew Butterick, Practical Typography
+- url: https://practicaltypography.com/line-length.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: 45 to 90 characters per line including spaces, or two to three
+  alphabets (page read)
+
+## S7909
+- title: Point size
+- publisher: Matthew Butterick, Practical Typography
+- url: https://practicaltypography.com/point-size.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: print body text 10 to 12 pt, web 15 to 25 px; fonts differ at the
+  same point size; business card text often 6 to 8 pt (page read)
+
+## S7910
+- title: Line spacing
+- publisher: Matthew Butterick, Practical Typography
+- url: https://practicaltypography.com/line-spacing.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: line spacing 120 to 145 per cent of the point size; set "Exactly" in
+  Word; Word single, 1.5 and double are about 117, 175 and 233 per
+  cent (page read)
+
+## S7911
+- title: Tables
+- publisher: Matthew Butterick, Practical Typography
+- url: https://practicaltypography.com/tables.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: tables for number grids and side-by-side layout; fix cell borders
+  and cell margins in defaults (page read)
+
+## S7912
+- title: Ministry of Economy details new pricing policy and unit price decision
+- publisher: UAE Ministry of Economy (now Economy and Tourism)
+- url: https://www.moet.gov.ae/en/-/ministry-of-economy-details-new-pricing-policy-for-nine-categories-of-essential-consumer-goods-to-enhance-competition-and-protect-consumers-in-uae-s-markets
+- published: 2024-12
+- retrieved: 2026-12-14
+- tier: P
+- supports: Ministerial Decision 245 of 2024 on the unit price of certain
+  consumer goods requires retail stores to display unit prices; a
+  separate policy covers price rises on essential goods (page read)
+
+## S7913
+- title: Abu Dhabi real estate: new transparency policies by ADREC and ADGM
+- publisher: Al Tamimi and Co
+- url: https://www.tamimi.com/news/abu-dhabi-real-estate-new-transparency-policies-introduced-by-adrec-and-adgm/
+- published: 2025
+- retrieved: 2026-12-14
+- tier: S
+- supports: every online property advert needs a permit through ADREC's portal
+  (Madhmoun); ADGM runs its own advertising permit for Al Maryah and
+  Al Reem (page read)
+
+## S7914
+- title: Dubai real estate firms name escrow account, other details must be on
+  ads
+- publisher: Zawya
+- url: https://zawya.com/en/business/real-estate/dubai-real-estate-firms-name-escrow-account-other-details-must-on-ads-axl3oipj
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: RERA permit number on adverts; off-plan adverts name the company,
+  escrow account number, developer and project (page read)
+
+## S7915
+- title: Real Estate Ad Permit (Trakheesi) and DLD advertising terms
+- publisher: Dubai Land Department
+- url: https://dubailand.gov.ae/en/eservices/real-estate-permit-application/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: permit covers printed and outdoor adverts; permit number on the
+  advert; QR code for verification; page refused automated reads, so
+  only the search excerpt was read, and the live DLD terms must be
+  opened on the day
+
+## S7916
+- title: Events and activations
+- publisher: Dubai Department of Economy and Tourism
+- url: https://dubaidet.gov.ae/en/licences-and-permits/events-and-activations
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: an event permit service and a ticketing registration for ticketed
+  events; page refused automated reads, so only the search excerpt was
+  read
+
+## S7917
+- title: Create a template; Save a Word document as a template
+- publisher: Microsoft Support
+- url: https://support.microsoft.com/en-us/word/create-a-template
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: themes bundle colours, fonts and effects; save as .dotx, or .dotm
+  with macros; leave Normal.dotm alone for a look used only sometimes
+  (search excerpt read)
+
+## S7918
+- title: Change the theme, background or layout in Google Slides
+- publisher: Google Docs Editors Help
+- url: https://support.google.com/docs/answer/1705254
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: themes and layouts are edited under Slide, Edit theme; fonts set in
+  the theme keep their link (search excerpt read)
+
+## S7919
+- title: Navigating the SCA amendments
+- publisher: PwC Middle East
+- url: https://pwc.com/m1/en/publications/documents/2024/navigating-the-sca-amendments.pdf
+- published: 2024
+- retrieved: 2026-12-14
+- tier: S
+- supports: listed companies publish an annual report with board report and
+  audited IFRS statements, a governance report and a sustainability
+  report; rules change, so check the current ones (search excerpt
+  read)
+
+## S7920
+- title: SCA freshens up the corporate governance code for UAE listed companies
+- publisher: Al Tamimi and Co
+- url: https://www.tamimi.com/news/sca-freshens-up-the-corporate-governance-code-for-uae-listed-companies
+- published: 2024-02-07
+- retrieved: 2026-12-14
+- tier: S
+- supports: audit committee report is a separate part of the annual governance
+  report; the regulator is now the Capital Market Authority (search
+  excerpt read)
+
+## S7921
+- title: Visual Identity Guidelines for UAE Federal Government Entities
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/resources/guidelines
+- published: 2023-10-23
+- retrieved: 2026-12-14
+- tier: S
+- supports: federal emblem is paired with the entity logo; separate English and
+  Arabic editions (search excerpt read; the PDF link tried returned
+  not found)
+
+## S7922
+- title: Dubai Brand Guidelines 2024
+- publisher: Government of Dubai
+- url: https://visitdubai.com/en/-/media/Files/faqs/guidelines/2024/dubai-brand-guidelines-2024-newgovemb-v4.pdf
+- published: 2024
+- retrieved: 2026-12-14
+- tier: S
+- supports: brandmark built from an English and an Arabic layer; typefaces named
+  for emails, letters and presentations (search excerpt read; the PDF
+  refused automated reads)
+
+## S7923
+- title: Madhmoun permit and QR code for Dubai real estate adverts
+- publisher: Sobha Realty guide citing DLD
+- url: https://sobharealty.com/media-center/blogs/verify-off-plan-property-dubai
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: adverts carry a QR code from the Madmoun service that lets a buyer
+  verify the permit (search excerpt read; secondary)

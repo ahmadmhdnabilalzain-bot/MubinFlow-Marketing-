@@ -377,3 +377,416 @@ thin the sentence also carries `[unverified]`.
 - tier: P
 - supports: the origin of the Wilson score interval; cited by NIST on
   the page of S40, not opened here [unverified]
+
+## S8200
+- title: Understanding Success Criterion 1.4.3: Contrast (Minimum)
+- publisher: W3C Web Accessibility Initiative
+- url: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: text that is part of a logo or brand name has no contrast
+  requirement (read in full)
+
+## S8201
+- title: Understanding Success Criterion 1.4.11: Non-text Contrast
+- publisher: W3C Web Accessibility Initiative
+- url: https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: logos are exempt, yet as a best practice a logo that acts as a
+  control should have a variant with enough contrast (read in full)
+
+## S8202
+- title: prefers-color-scheme
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-color-scheme
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: the media feature detects a light or dark request; it works inside
+  SVG
+
+## S8203
+- title: Design adaptive icons (Android)
+- publisher: Android Developers
+- url: https://developer.android.com/develop/ui/views/launch/icon_design_adaptive
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: layers are 108 x 108 dp; a logo is at least 48 dp and at most 66 dp,
+  as the inner 66 dp shows in the mask; a monochrome layer for themed icons
+
+## S8204
+- title: How to Favicon in 2021: six files that fit most needs
+- publisher: Evil Martians
+- url: https://evilmartians.com/chronicles/how-to-favicon-in-2021-six-files-that-fit-most-needs
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: an SVG favicon can carry a prefers-color-scheme rule; the Apple
+  touch icon is 180 x 180 px
+
+## S8205
+- title: symbol element (SVG)
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/symbol
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: a symbol is a template instantiated by use and has its own viewBox
+
+## S8206
+- title: Responsive Logos (concept by Joe Harrison, 2014)
+- publisher: responsivelogos.co.uk
+- url: https://responsivelogos.co.uk/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: the origin of the idea that a logo reduces by screen size; the page
+  is script-driven so only its text was read, the demonstration was not seen
+
+## S8207
+- title: Peirce's Theory of Signs
+- publisher: Stanford Encyclopedia of Philosophy
+- url: https://plato.stanford.edu/entries/peirce-semiotics/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: the division of signs into icons, indexes and symbols
+
+## S8208
+- title: Semiotics for Beginners: Modality and Representation
+- publisher: Daniel Chandler, Aberystwyth University (hosted copy)
+- url: https://www.cs.princeton.edu/~chazelle/courses/BIB/semio2.htm
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: iconic signs are highly motivated; symbolic signs are unmotivated
+  and need an agreed convention learned
+
+## S8209
+- title: Logo
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Logo
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: logo forms: abstract or figurative, wordmark and logotype terms
+
+## S8210
+- title: Mascot
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Mascot
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: a mascot represents a group with a common public identity or a
+  product as a fictional spokesperson
+
+## S8211
+- title: Jungian archetypes (section on marketing)
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Jungian_archetypes
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: twelve archetypes proposed for branding; the criticism that they
+  abstract myths from cultural context
+
+## S8212
+- title: Positioning (marketing)
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Positioning_(marketing)
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: positioning as an organised system for finding a window in the mind
+
+## S8213
+- title: Rebranding
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Rebranding
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: rebranding as a change of identity elements; the vocabulary of
+  evolution and revolution
+
+## S8214
+- title: e& (company)
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/E&
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: a UAE operator changed its name to e& on 24 February 2022 and
+  announced a return to Etisalat on 6 October 2026; the cost is undisclosed
+
+## S8215
+- title: Co-branding
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Co-branding
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: parallel and ingredient co-branding; joint venture or composite
+  branding
+
+## S8216
+- title: Value-based pricing
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Value-based_pricing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: pricing by estimated value as against cost
+
+## S8217
+- title: Value added tax (VAT)
+- publisher: UAE Federal Tax Authority
+- url: https://tax.gov.ae/en/taxes/vat.aspx
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: VAT calculator on the page shows 5 per cent
+
+## S8218
+- title: The Design Council Framework for Innovation (Double Diamond)
+- publisher: Design Council
+- url: https://www.designcouncil.org.uk/our-resources/framework-for-innovation/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: the process of discover, define, develop, deliver: diverge then
+  converge, twice
+
+## S8219
+- title: Islamic geometric patterns
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Islamic_geometric_patterns
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: patterns are constructed on grids needing only ruler and compass;
+  they can frame calligraphy
+
+## S8220
+- title: Structure: the symbol element (SVG 2)
+- publisher: W3C
+- url: https://www.w3.org/TR/SVG2/struct.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: symbol defines graphical templates instantiated by use, not rendered
+  directly
+## S8300
+- title: Web Content Accessibility Guidelines (WCAG) 2.2
+- publisher: W3C
+- url: https://www.w3.org/TR/WCAG22/
+- published: 2024-12
+- retrieved: 2026-12-14
+- tier: P
+- supports: relative luminance formula (0.04045 threshold), contrast ratio
+  (L1+0.05)/(L2+0.05), 4.5:1 text, 3:1 large text, logotypes exempt
+  from text contrast
+## S8301
+- title: Understanding Success Criterion 1.4.11: Non-text Contrast
+- publisher: W3C
+- url: https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 3:1 against adjacent colours for graphical objects needed to
+  understand content
+## S8302
+- title: Nice Classification
+- publisher: WIPO
+- url: https://www.wipo.int/en/web/classification-nice
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: the NCL classifies goods and services for marks; new editions and
+  yearly versions; the page shows the edition in force
+## S8303
+- title: Frequently asked questions: Nice Classification
+- publisher: WIPO
+- url: https://www.wipo.int/en/web/classification-nice/faq
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: what the Nice Agreement is; offices use one system; the
+  alphabetical list saves translation
+## S8304
+- title: Global Brand Database
+- publisher: WIPO
+- url: https://www.wipo.int/reference/en/branddb/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: collections searchable by name, number, goods and services and
+  image similarity; the G&S Terms Explorer
+## S8305
+- title: Trade Marks and Copyright 2026, UAE law and practice
+- publisher: Chambers and Partners
+- url: https://chambers.com/practice-guides/guides/trade-marks-copyright-2026/uae/law-and-practice
+- published: 2026
+- retrieved: 2026-12-14
+- tier: S
+- supports: mark types incl. sound, colour and motion; register searchable by
+  class for a fee; searching before filing is normal, not mandatory;
+  refusal grounds; 30-day opposition; examination checks identical
+  or confusingly similar marks
+## S8306
+- title: Federal Law No. 36 of 2021 on Trademarks, UAE
+- publisher: WIPO Lex
+- url: https://www.wipo.int/wipolex/en/legislation/details/21302
+- published: 2022
+- retrieved: 2026-12-14
+- tier: P
+- supports: the law's title, publication date and entry into force on 2
+  January 2022; text held in Arabic
+## S8307
+- title: Commercial Signage Regulations, version 5.0
+- publisher: Abu Dhabi Department of Municipalities and Transport
+- url: https://www.dmt.gov.ae/-/media/Project/DMT/DMT/E-Library/10-22/Commercial-Signage-Regulations---Version-5.pdf
+- published: 2022
+- retrieved: 2026-12-14
+- tier: P
+- supports: six permitted sign types; sign content (phone and web 10 per cent,
+  second language in Latin letters, logo); no third-party products;
+  lighting inside the sign; fascia from 80 cm; horizontal sign
+  thickness limits
+## S8308
+- title: EBU R 128: Loudness normalisation and permitted maximum level of
+  audio signals
+- publisher: European Broadcasting Union
+- url: https://tech.ebu.ch/docs/r/r128.pdf
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: programme loudness target -23.0 LUFS, tolerance 0.5 LU, measured
+  to ITU-R BS.1770; method only, used here as a measuring convention
+## S8309
+- title: About Colour Blindness
+- publisher: Colour Blind Awareness
+- url: https://www.colourblindawareness.org/colour-blindness/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: about 1 in 12 men (8 per cent) and 1 in 200 women have colour
+  vision deficiency
+## S8310
+- title: FontForge documentation
+- publisher: FontForge project
+- url: https://fontforge.org/docs/
+- published: 2025
+- retrieved: 2026-12-14
+- tier: P
+- supports: FontForge creates and edits PostScript, TrueType and OpenType
+  fonts; the 20251009 documentation
+## S8311
+- title: Python scripting
+- publisher: FontForge project
+- url: https://fontforge.org/docs/scripting/python.html
+- published: 2025
+- retrieved: 2026-12-14
+- tier: P
+- supports: the fontforge Python module, open and generate, glyph pen
+## S8312
+- title: fontforge module, glyph.validate
+- publisher: FontForge project
+- url: https://fontforge.org/docs/scripting/python/fontforge.html
+- published: 2025
+- retrieved: 2026-12-14
+- tier: P
+- supports: validation flags: 0x2 open contour, 0x4 self-intersection, 0x8
+  wrong direction, 0x20 missing extrema
+## S8313
+- title: Unified Font Object (UFO)
+- publisher: UFO project
+- url: https://unifiedfontobject.org/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: UFO as a human-readable, application-independent source format
+  with glyphs as .glif files
+## S8314
+- title: SIL Open Font License
+- publisher: SIL International
+- url: https://openfontlicense.org/
+- published: 2007
+- retrieved: 2026-12-14
+- tier: P
+- supports: OFL 1.1 unchanged since 2007; free to use, study, modify and
+  redistribute; the FAQ is the working reference
+## S8315
+- title: About Inkscape
+- publisher: Inkscape project
+- url: https://inkscape.org/about/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: free and open source vector editor; SVG as native format; imports
+  and exports AI, EPS, PDF, PNG
+## S8316
+- title: Inkscape command line manual
+- publisher: Inkscape project
+- url: https://inkscape.org/doc/inkscape-man.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: --export-type, --export-text-to-path, --export-area-drawing,
+  --export-dpi, --query-all, --actions
+## S8317
+- title: Developing OpenType fonts for Arabic script
+- publisher: Microsoft Typography
+- url: https://learn.microsoft.com/en-us/typography/script-development/arabic
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Arabic shaping features isol, init, medi, fina, rlig, calt, curs,
+  mark, mkmk and their order
+## S8318
+- title: OpenType feature list
+- publisher: Microsoft Typography
+- url: https://learn.microsoft.com/en-us/typography/opentype/spec/featurelist
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: registered feature tags
+## S8319
+- title: Google Fonts guide
+- publisher: Google Fonts
+- url: https://googlefonts.github.io/gf-guide/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: requirements and process for contributing an open font
+## S8320
+- title: Sound trademark
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Sound_trademark
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: a sound logo is a sound that identifies commercial origin;
+  background reading, not law
+## S8321
+- title: Color symbolism
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Color_symbolism
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: colour meanings differ by culture and context; background reading
+## S8322
+- title: Learn: Glyphs tutorials
+- publisher: Glyphs
+- url: https://glyphsapp.com/learn
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Glyphs Mini and Glyphs tutorials incl. an Arabic font
+  introduction; the app is paid, no price read

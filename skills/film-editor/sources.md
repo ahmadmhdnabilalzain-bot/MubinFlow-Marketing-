@@ -476,3 +476,123 @@ Every source used in this pack. Tags in the pack are source ids.
 - tier: S
 - supports: drop frame timecode skips frame numbers, not frames, so 29.97
   timecode keeps pace with the clock (rule checked by running ffmpeg drawtext)
+## S7600
+- title: OpenTimelineIO documentation: Adapters
+- publisher: Academy Software Foundation
+- url: https://opentimelineio.readthedocs.io/en/latest/tutorials/adapters.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: the core package ships otio_json, otiod and otioz; cmx_3600,
+  fcp_xml, AAF and ale come from OpenTimelineIO-Plugins; fcpx_xml is a further
+  adapter; adapters are community-supported at varying levels
+## S7601
+- title: OpenTimelineIO documentation: Timeline structure
+- publisher: Academy Software Foundation
+- url: https://opentimelineio.readthedocs.io/en/latest/tutorials/otio-timeline-structure.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: a timeline holds a stack of tracks; a track holds clips, gaps and
+  transitions in order; a clip has a media reference and a source range
+## S7602
+- title: OpenTimelineIO documentation: Time ranges
+- publisher: Academy Software Foundation
+- url: https://opentimelineio.readthedocs.io/en/latest/tutorials/time-ranges.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: a time range is a start and a duration; end_time_exclusive of one
+  clip equals the start of the next; in a stack every child starts at zero
+## S7603
+- title: PySceneDetect documentation: detectors
+- publisher: Brandon Castellano
+- url: https://www.scenedetect.com/docs/latest/api/detectors.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: ContentDetector, AdaptiveDetector, ThresholdDetector,
+  HistogramDetector and HashDetector: what each finds, default thresholds,
+  min_scene_len
+## S7604
+- title: PySceneDetect documentation: command line
+- publisher: Brandon Castellano
+- url: https://www.scenedetect.com/docs/latest/cli.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: the detect-*, list-scenes, split-video and save-images commands; the
+  CLI minimum scene length is 0.6 s
+## S7605
+- title: MoviePy documentation: MoviePy in 10 minutes
+- publisher: Zulko and contributors
+- url: https://zulko.github.io/moviepy/getting_started/moviepy_10_minutes.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: MoviePy v2 API: subclipped, with_effects, concatenate_videoclips,
+  write_videofile; v2 has breaking changes from v1
+## S7606
+- title: MLT documentation: melt
+- publisher: Meltytech
+- url: https://www.mltframework.org/docs/melt/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: melt command line: in and out points, -mix, -mixer, -consumer, the
+  xml consumer, -track, -blank
+## S7607
+- title: MLT documentation: MLT XML
+- publisher: Meltytech
+- url: https://www.mltframework.org/docs/mltxml/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: the MLT XML project format that Kdenlive and Shotcut build on:
+  producers, playlists, tractors, filters, transitions
+## S7608
+- title: Kdenlive manual
+- publisher: KDE
+- url: https://docs.kdenlive.org/en/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Kdenlive is a free open source editor; manual sections on project
+  bin, timeline, proxies and rendering
+## S7609
+- title: Shotcut tutorials
+- publisher: Meltytech
+- url: https://shotcut.org/tutorials/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: tutorial list: transitions, filters, proxy editing, keyframes,
+  export, templates and track filters
+## S7610
+- title: Olive video editor home page
+- publisher: Olive Team
+- url: https://www.olivevideoeditor.org/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: the home page says 'Olive will return' and links old downloads on
+  GitHub, so the editor is paused
+## S7612
+- title: ffprobe documentation
+- publisher: FFmpeg
+- url: https://ffmpeg.org/ffprobe.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: show_frames, show_packets, read_intervals, count_frames, output
+  writers and sections
+## S8808
+- title: Unicode Standard Annex 9, Unicode Bidirectional Algorithm
+- publisher: Unicode Consortium
+- url: https://www.unicode.org/reports/tr9/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: U+202B is the right-to-left embedding (RLE) and U+202C its
+  terminator (PDF); the explicit embedding controls exist for text whose
+  base direction the renderer would otherwise take as left to right

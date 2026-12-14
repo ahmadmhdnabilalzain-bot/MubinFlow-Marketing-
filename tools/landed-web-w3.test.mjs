@@ -65,7 +65,7 @@ test('sources S700 onward are dated and cited', () => {
   for (const id of ['S700', 'S703', 'S717', 'S724', 'S730', 'S762']) {
     assert.ok(ids.includes(id), id);
   }
-  const block = src.split('## S700')[1];
+  const block = src.split('## S700')[1].split(/^## S(?!7\d\d$)/m)[0];
   assert.ok(!block.includes('retrieved: 2026-12-1[0-2]'));
   const retrieved = block.match(/- retrieved: .+/g);
   assert.ok(retrieved.every((l) => l.endsWith('2026-12-13')));

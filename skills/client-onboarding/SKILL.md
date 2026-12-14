@@ -244,3 +244,5 @@ Reference:
   [Marsa Dental](examples/g1-setup-marsa-dental.md),
   [Zaitoon Bakery](examples/g1-setup-zaitoon-bakery.md); DNS script
   `scripts/dns-auth-check.mjs`.
+- [Intake risk and discovery](library/l4/index.md): read for due
+  diligence, conflicts, data migration, workshops, brand audit, 90-day plan.

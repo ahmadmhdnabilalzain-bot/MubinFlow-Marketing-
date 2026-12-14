@@ -16,10 +16,12 @@ Verified: 2026-12-11
   licence at its discretion. [S214] The terms can change; the owner
   chose to keep it out of what we ship. [judgment]
 - A client's site that already runs GSAP keeps it, under the client's
-  own licence. Do not rip it out unasked and do not add new GSAP
-  features to it; new work on that site uses the open tools here and
-  runs beside it only if the page weight allows. Record in the build
-  file that the client holds the GSAP licence. [judgment]
+  own licence, until we rebuild it; a rebuild moves it to the open
+  tools here (owner's rule, LEDGER 4dx and 4ep). Before that, do not
+  rip it out unasked and do not add new GSAP features to it; new work
+  on that site uses the open tools here and runs beside it only if the
+  page weight allows. Record in the build file that the client holds
+  the GSAP licence. [judgment]
 - Never copy a named site's code, design or assets. This map is for
   technique only.
 

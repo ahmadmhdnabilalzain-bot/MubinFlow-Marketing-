@@ -49,7 +49,14 @@ Apply in order; each ends when the line passes the check beside it.
    carry isolates: an isolate (U+2066 to U+2069) around a Latin handle
    or code is allowed and often right; an embedding (U+202A to U+202E)
    is still not. [S3][S13] See
-   "Isolates in client strings" below.
+   "Isolates in client strings" below. One exception: a subtitle file
+   (SRT or ASS) made for a video render. A caption line that mixes
+   Arabic with Latin words or numbers needs U+202B at the start and
+   U+202C at the end of the line, or the renderer takes the base
+   direction as left to right and the line shows in the wrong order;
+   a bare U+200F did not fix it in the ffmpeg pack's test. [S8808]
+   Check the bytes of the file, then the render, not the text editor.
+   See the ffmpeg pack's `arabic-captions-libass.md`.
 9. **Page and language**: in web copy the page sets its direction with
    `dir` on the html element, and text inserted at run time takes
    `dir="auto"`. [S4] Each passage each passage in another language has

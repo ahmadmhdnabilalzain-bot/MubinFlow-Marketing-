@@ -485,3 +485,214 @@ bot wall), so the law's articles were not read there.
 - tier: P
 - supports: Page private reply: one message, within 7 days of the post or
   comment, continue only if the person responds, inside the 24-hour window
+
+## S8000
+- title: Understanding Discourse Trust Levels
+- publisher: Discourse
+- url: https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/
+- published: 2018-06
+- retrieved: 2026-12-14
+- tier: P
+- supports: five trust levels 0 to 4; the TL0 limits, the TL1 to TL3
+  thresholds, TL3 lost if the last 100 days fall short, TL4 by staff only;
+  admins can change thresholds in site settings (2018 post: check the
+  live site settings)
+
+## S8001
+- title: SPACES Model: The Framework for Defining Your Community's
+  Business Value
+- publisher: CMX (David Spinks)
+- url: https://cmxhub.com/the-space-model/
+- published: 2021-02-15
+- retrieved: 2026-12-14
+- tier: S
+- supports: the six SPACES objectives (support, product, acquisition and
+  advocacy, content and contribution, engagement, success), most
+  communities drive more than one, and the common metrics per objective
+
+## S8002
+- title: Orbit Model (README)
+- publisher: Orbit, on GitHub
+- url: https://raw.githubusercontent.com/orbit-love/orbit-model/main/README.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: the model is a framework for high gravity communities, first
+  used in 2014, published 2019, no longer in active development; its
+  questions (who to spend time with, what to ask each member). Love, reach
+  and the four levels come from a search excerpt of orbit.love, not read
+  in full
+
+## S8003
+- title: How to Set Up Your Server's Roles for Members, Mods & Admins
+- publisher: Discord
+- url: https://discord.com/blog/how-to-set-up-your-servers-roles-for-members-mods-admins
+- published: 2025-06-20
+- retrieved: 2026-12-14
+- tier: P
+- supports: three role groups (members, moderators, admins); starting
+  moderator permissions such as Manage Messages and Manage Threads;
+  mentions of @everyone as a powerful permission; permissions as of
+  6 June 2025
+
+## S8004
+- title: Moderator Workplace Wellness (Steiger, Bharucha, Venkatagiri,
+  Riedl, Lease), CHI 2021
+- publisher: ACM
+- url: https://ischool.utexas.edu/ml/papers/steiger-chi21.pdf
+- published: 2021
+- retrieved: 2026-12-14
+- tier: S
+- supports: repeated exposure with little support harms moderators;
+  primary, secondary and tertiary interventions; grayscale and blur
+  reduced distress in studies cited there; programmatic and technical
+  help work together and neither replaces the other
+
+## S8005
+- title: Channels FAQ
+- publisher: Telegram
+- url: https://telegram.org/faq_channels
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: channels broadcast to unlimited subscribers; messages are
+  signed with the channel name; per-admin rights; the owner can add the
+  first 200 subscribers only; public and private channels; deleting a
+  message removes it for everyone
+
+## S8006
+- title: The Simple 3-Step Model for Measuring Community
+- publisher: CMX (David Spinks)
+- url: https://cmxhub.com/community-measurement-strategy/
+- published: 2021-07-06
+- retrieved: 2026-12-14
+- tier: S
+- supports: start from the question the numbers must answer; choose the
+  business value with SPACES first; value comes from the programme and
+  not one post or event
+
+## S8007
+- title: Chat admin rights (Telegram API)
+- publisher: Telegram
+- url: https://core.telegram.org/api/rights
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: admin rights are separate flags: change info, post, edit and
+  delete messages, ban users, invite users, pin, add admins, anonymous,
+  manage calls and topics
+## S8100
+- title: Telegram Bot API
+- publisher: Telegram
+- url: https://core.telegram.org/bots/api
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: invite links with join requests and member limits; slow mode on
+  supergroups; privacy mode fields; Bot API 10.5 setMySettings
+## S8101
+- title: Bots FAQ
+- publisher: Telegram
+- url: https://core.telegram.org/bots/faq
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: about 20 messages a minute in a group, about 30 a second for bulk;
+  privacy mode rules; paid broadcasts
+## S8102
+- title: Guild resource
+- publisher: Discord Developer Docs
+- url: https://discord.com/developers/docs/resources/guild
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: verification levels 0 to 4; explicit content filter; MFA level;
+  rules channel
+## S8103
+- title: Auto Moderation
+- publisher: Discord Developer Docs
+- url: https://discord.com/developers/docs/resources/auto-moderation
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: trigger types and per-guild maxima (keyword 6, spam 1, preset 1,
+  mention 1, profile 1); keyword limits; actions block, alert, time out
+## S8104
+- title: Permissions
+- publisher: Discord Developer Docs
+- url: https://discord.com/developers/docs/topics/permissions
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Administrator bypasses overwrites; Moderate Members is the time-
+  out permission
+## S8105
+- title: Discourse moderation guide
+- publisher: Discourse Meta
+- url: https://meta.discourse.org/t/discourse-moderation-guide/63116
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: moderators, flags, review queue, trust levels, staff categories;
+  the page says its flag interface text is dated
+## S8106
+- title: Understanding Discourse trust levels
+- publisher: Discourse Meta
+- url: https://meta.discourse.org/t/understanding-discourse-trust-levels/90752
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: sandboxing new users; rights granted over time; TL3 edit, TL4 manual
+## S8107
+- title: What is a channel
+- publisher: Slack Help Centre
+- url: https://slack.com/help/articles/360017938993
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: public and private channels; search visibility; guests
+## S8108
+- title: Rate limits
+- publisher: Slack API
+- url: https://api.slack.com/apis/rate-limits
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: tiers 1 to 4; chat.postMessage about one a second per channel
+## S8109
+- title: WhatsApp Cloud API overview
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/whatsapp/cloud-api/overview
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: what the Cloud API is and what it needs
+## S8110
+- title: Send messages
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/whatsapp/cloud-api/guides/send-messages
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 24-hour customer service window, reset by each user message or
+  call; templates outside it; opt-in required
+## S8111
+- title: comments.setModerationStatus
+- publisher: YouTube Data API
+- url: https://developers.google.com/youtube/v3/docs/comments/setModerationStatus
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: heldForReview, published, rejected; banAuthor; rejecting a top-
+  level comment hides replies
+## S8112
+- title: Zendesk, Freshdesk, Sprout Social, Khoros, Sprinklr, Meta
+  Business Suite help
+- publisher: vendors
+- url: https://support.zendesk.com/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: nothing. Their help centres were not read as text this
+  session (script-rendered or login-bound). Everything the library says
+  about them is judgment, marked, and every paid one needs the owner

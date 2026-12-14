@@ -17,12 +17,9 @@ Bing and Copilot are unconfirmed for the UAE [S43][S49][unverified].
 
 What is documented:
 
-- Ad testing began in the United States on 9 February 2026; ads show
-  to Free and Go users, not to Plus, Pro, Business, Enterprise or Edu
-  accounts, and not to accounts identified as under 18 [S42].
-- OpenAI announced on 21 October 2026 that ads were available in 89
-  countries, and reported more than 100,000 advertisers since launch
-  [S44]. The same page says availability continues to evolve [S42].
+- Ads show to Free and Go users, not to Plus, Pro, Business,
+  Enterprise or Edu accounts, and not to accounts identified as under
+  18 [S42]. Availability continues to evolve [S42].
 - The United Arab Emirates is listed "Available" for self-service Ads
   Manager. The legal entity that advertises and is billed must be
   based in a listed country [S43]. A UAE company therefore qualifies;
@@ -57,10 +54,11 @@ What the policy says (updated 9 December 2026) [S47]:
 - Disallowed: alcohol and tobacco, adult content, real-money gambling
   (casino travel and lodging excepted), political ads, and ads for
   individual job listings or housing rentals and sales.
-- Financial, legal and healthcare ads outside the United States are
-  currently prohibited unless OpenAI approves them. Check the live
-  policy per client: a clinic, bank or law firm should plan on
-  no ChatGPT ads until approved [S47].
+- Financial, legal and healthcare ads are not open to UAE advertisers
+  today: the policy describes approval for one named market only, and
+  the UAE is not it [S8900]. Check the live policy per client: a
+  clinic, bank or law firm should plan on no ChatGPT ads until the
+  page changes [S8900].
 - Creative, copy and landing page are all reviewed, and the destination
   must stay in policy (a food delivery ad may not link to alcohol).
 
@@ -80,14 +78,11 @@ conversion figure to a client.
   and you cannot target or opt out of AI Overviews or AI Mode on their
   own. Their results are inside the normal campaign and search-terms
   reports, not a separate line [S49].
-- Ads above or below AI Overviews run in all 200-plus countries where
-  AI Overviews are available. Ads within AI Overviews and AI Mode are
-  listed, in English, for the United States, Australia, Canada, India,
-  Indonesia (AI Overviews only), Kenya, Malaysia, New Zealand, Nigeria,
-  Pakistan (text only), the Philippines and Singapore [S49]. The UAE
-  is not on that list, and no Arabic is listed [S49].
-- On 28 October 2026 Google named further 2026 expansion to Brazil,
-  Mexico and the United Kingdom; the UAE is not named [S50].
+- Ads above or below AI Overviews run wherever AI Overviews are
+  available. Ads within AI Overviews and AI Mode are available only in
+  the markets Google lists, in English; the UAE is not on that list,
+  and no Arabic is listed [S8901].
+- Google's 2026 expansion announcement does not name the UAE [S8902].
 - Buying ads does not change organic AI answers, and organic citation
   does not change ad eligibility [S49].
 
@@ -154,10 +149,10 @@ date read before acting.
 
 ## Failure modes
 
-- Quoting the 89-country count as if every user in each country sees
+- Treating the UAE's "Available" status as proof that UAE users see
   ads: availability for advertisers and delivery to users are separate
   facts [S43][S42].
-- Reading Google's "200 countries" line as ads inside AI Mode; it is
-  for ads above or below AI Overviews [S49].
+- Reading Google's wide AI Overviews availability as ads inside AI
+  Mode; it is for ads above or below AI Overviews [S8901].
 - Letting an agency's billing entity sit outside a listed country [S43].
 - Property or clinic ads rejected at review after creative spend [S47].

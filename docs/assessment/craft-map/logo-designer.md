@@ -32,36 +32,30 @@ searches, not from every line.
 - Opening the job and the brief: held (playbooks/open-the-job.md,
   templates/logo-brief.md)
 - Reading the field and competitor marks: held (playbooks/read-the-field.md)
-- Brand strategy inputs (positioning, archetypes, values): thin
-  (playbooks/open-the-job.md). Takes strategy as input; no positioning or
-  archetype method for a designer
-- Audience and market research for marks: thin (playbooks/read-the-field.md). No
-  audience or cultural-reading method beyond the field scan
+- Brand strategy inputs (positioning, archetypes, values): held
+  (library/j6/positioning-for-designers.md)
+- Audience and market research for marks: held
+  (library/j6/positioning-for-designers.md)
 - Stakeholders and sponsors: held (frameworks/stakeholders-and-sponsors.md)
-- Fees, scope and pricing a logo job: thin (playbooks/open-the-job.md). Scope
-  held; no fee models or value pricing
+- Fees, scope and pricing a logo job: held (library/j6/fees.md)
 **Architecture**
 - Brand architecture (master, endorsed, sub-brands): held
   (frameworks/brand-architecture.md)
-- Redesign, evolution and refresh decisions: missing. No rule for when to
-  refresh, evolve or replace a mark
-- Mergers, partnerships and co-branding marks: thin
-  (frameworks/brand-architecture.md). Partner lockups touched; no merger or
-  sponsor co-brand method
-
+- Redesign, evolution and refresh decisions: held
+  (library/j6/refresh-or-replace.md)
+- Mergers, partnerships and co-branding marks: held
+  (library/j6/co-brand-marks.md)
 ### Concept
 **Ideation**
 - Concept writing and routes: held (playbooks/write-the-concepts.md,
   build-two-routes.md)
-- Sketching, thumbnails and divergent exploration: thin
-  (playbooks/build-two-routes.md). Two-route rule; no sketching volume or
-  exploration method
-- Semiotics, symbolism and metaphor: missing. No sign, symbol or metaphor method
+- Sketching, thumbnails and divergent exploration: held
+  (library/j6/sketching-method.md)
+- Semiotics, symbolism and metaphor: held (library/j6/semiotics.md)
 - Beyond the literal (negative space, hidden forms): held
   (frameworks/beyond-the-literal.md)
-- Mark types (wordmark, lettermark, emblem, pictorial, abstract, mascot): thin
-  (frameworks/what-the-library-teaches.md). No typology with use rules; mascots
-  untouched
+- Mark types (wordmark, lettermark, emblem, pictorial, abstract, mascot): held
+  (library/j6/mark-types.md, library/j6/mascots.md)
 - Monograms: held (frameworks/monograms.md)
 - Presenting routes: held (playbooks/present-the-routes.md)
 - Judging a mark: held (frameworks/judging-a-mark.md)
@@ -77,29 +71,33 @@ searches, not from every line.
 - Arabic and Latin pairing and matching: held
   (frameworks/arabic-latin-pairing.md, arabic-latin-matching.md)
 - Bilingual lockups at small size: held (frameworks/bilingual-lockup-small.md)
-- Type design and custom typeface for a brand: missing. Not taught
-- Colour choice, meaning and print behaviour: thin
-  (frameworks/colour-and-print.md). Print held; colour meaning and
-  cross-cultural testing absent
+- Type design and custom typeface for a brand: held
+  (library/j7/custom-typeface.md). Unit J7
+- Colour choice, meaning and print behaviour: held
+  (frameworks/colour-and-print.md, library/j7/colour-meaning.md). Unit J7
 - Marks that scale (favicon, avatar, app icon): held
   (frameworks/marks-that-scale.md)
 - Marks for making (embroidery, engraving, stamp, emboss): held
   (frameworks/marks-for-making.md)
-- Responsive and adaptive logo systems: thin (frameworks/logo-system.md). One
-  framework; no breakpoint rules for a responsive family
+- Responsive and adaptive logo systems: held (library/j6/responsive-families.md)
 - Motion hand-off and animated logos: held (frameworks/motion-hand-off.md)
 - Sonic logos and audio identity: missing. Not taught
-- Graphic elements, patterns and brand illustration: missing. Not taught
+- Graphic elements, patterns and brand illustration: held
+  (library/j6/brand-elements.md)
 - Signage, vehicle and large-format application: thin
   (frameworks/marks-that-scale.md). Four mentions; no livery or facade method
+- Sonic logos and audio identity: held (library/j7/sonic-logo.md). Unit J7
+- Graphic elements, patterns and brand illustration: missing. Not taught
+- Signage, vehicle and large-format application: held
+  (library/j7/signage-and-livery.md). Unit J7
 - Earlier marks and missed sightings: held
   (frameworks/earlier-marks-and-missed-sightings.md)
 - Learning from the logo library: held (frameworks/what-the-library-teaches.md,
   taste/library/logos)
 - Logo history and genre knowledge: thin (taste/library/logos). Case cards only;
   no history of identity design
-- Cultural sensitivity in Gulf marks: thin (uae.md, taste/gulf-cliches.md).
-  Cliche list; no sensitivity review method
+- Cultural sensitivity in Gulf marks: held
+  (uae.md, library/j7/cultural-review.md). Unit J7
 
 ### Process
 **Delivery**
@@ -115,25 +113,31 @@ searches, not from every line.
 - When a mark is challenged: held (playbooks/when-a-mark-is-challenged.md)
 - When a step fails: held (playbooks/when-a-step-fails.md)
 - Logo method as a whole: held (playbooks/logo-method.md)
-- Case-study and portfolio writing: missing. Not taught
+- Case-study and portfolio writing: held (library/j6/case-studies.md)
 - Naming and tagline lockups with the mark: missing. No naming or tagline
   method; strapline lockup rules absent
 - Verbal identity and voice alongside the mark: missing. Not taught
 - Imagery and photography direction for an identity: missing. Not taught
-- Dark mode, reversed and one-colour variants: thin (frameworks/file-matrix.md,
-  marks-that-scale.md). One line each; no variant rules by background
+- Dark mode, reversed and one-colour variants: held
+  (library/j6/variants-by-background.md)
 - Stationery, social and application mock-ups: thin (playbooks/open-the-job.md).
   Mentions only; no mock-up method
+- Case-study and portfolio writing: missing. Not taught
+- Naming and tagline lockups with the mark: held
+  (library/j7/naming-and-tagline-lockups.md). Unit J7
+- Dark mode, reversed and one-colour variants: thin (frameworks/file-matrix.md,
+  marks-that-scale.md). One line each; no variant rules by background
+- Stationery, social and application mock-ups: held
+  (library/j7/mockups.md). Unit J7
 
 ### Law
 **Law**
 - Rights and fonts: held (frameworks/rights-and-fonts.md)
 - Trade mark hand-over: held (frameworks/trade-mark-hand-over.md)
-- Trade mark searching and classes (UAE and international): thin
-  (frameworks/trade-mark-hand-over.md). Hand-over held; no search method or
-  class guide
-- AI-generated logos: ownership and risk: thin (frameworks/motion-hand-off.md).
-  No rule on AI marks and registrability
+- Trade mark searching and classes (UAE and international): held
+  (frameworks/trade-mark-hand-over.md, library/j7/trade-mark-search.md). Unit J7
+- AI-generated logos: ownership and risk: held (library/j7/ai-marks.md).
+  Unit J7
 **UAE**
 - UAE mark conventions (national symbols, sacred text, licensed trades): held
   (uae.md, compliance/national-symbols-and-sacred-text.md)
@@ -146,18 +150,17 @@ searches, not from every line.
 - Ghostscript and PDF output: held (tools.md)
 - Editable masters and outside tools (Illustrator, Figma, Glyphs): thin
   (tools.md). Listed; no feature teaching
-- Open-source vector tools (Inkscape, FontForge): missing. Not taught
+- Open-source vector tools (Inkscape, FontForge): held
+  (library/j7/tools-open-vector.md). Unit J7
 - Web reader and Gemini reads for research: held (tools.md)
 
 ### Choosing
 **Choosing the approach**
-- Choosing mark type and routes for a brief: thin
-  (playbooks/build-two-routes.md, frameworks/judging-a-mark.md). Judging held;
-  no brief-to-mark-type rule
+- Choosing mark type and routes for a brief: held (library/j6/mark-types.md)
 - Choosing Arabic style and Latin pairing: held
   (frameworks/arabic-calligraphic-styles.md, arabic-latin-pairing.md)
-- Choosing system depth (single mark, family, full system): thin
-  (frameworks/logo-system.md, brand-architecture.md). No scale-to-budget rule
+- Choosing system depth (single mark, family, full system): held
+  (library/j6/responsive-families.md)
 ## Tools a top practitioner uses
 
 Usable: yes means open-source, free, or already in LEDGER.md; owner means paid,

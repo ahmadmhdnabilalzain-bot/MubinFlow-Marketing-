@@ -396,3 +396,317 @@ and loudness are in the shared packs and are not repeated here.
 - supports: the colour rendering index (CRI) was not intended for
   television; the TLCI mimics a camera and display to score a light;
   its output gives colourists hue-sector advice
+
+## S7000
+- title: ALEXA Log C Curve: Usage in VFX
+- publisher: ARRI
+- url: https://www.arri.com/resource/blob/31918/66f56e6abb6e5b6553929edf9203ed71/2017-03-alexa-logc-curve-in-vfx-data.pdf
+- published: 2017-03
+- retrieved: 2026-12-14
+- tier: P
+- supports: Log C V3 formula (x > cut) ? c*log10(a*x+b)+d : e*x+f with
+  parameters per exposure index; 18% grey sits at Log C value 0.391, which
+  is 400/1023; EI 800 parameters are enough for most work (under 10%
+  exposure error for EI 200 to 1600 up to scene white); Log C V3 in use
+  since 2011
+
+## S7001
+- title: V-Log/V-Gamut Reference Manual
+- publisher: Panasonic
+- url: https://pro-av.panasonic.net/en/cinema_camera_varicam_eva/support/pdf/VARICAM_V-Log_V-Gamut.pdf
+- published: 2014-11
+- retrieved: 2026-12-14
+- tier: P
+- supports: V-Log constants cut1 0.01, b 0.00873, c 0.241514, d 0.598206;
+  10-bit codes 128 at 0%, 433 at 18%, 602 at 90% reflection; 12-bit is four
+  times the 10-bit code
+
+## S7002
+- title: Canon Log, Canon Log 2 and Canon Log 3 gamma curves white paper
+- publisher: Canon USA
+- url: https://downloads.canon.com/nw/learn/white-papers/cinema-eos/white-paper-canon-log-gamma-curves.pdf
+- published: 2018-11
+- retrieved: 2026-12-14
+- tier: P
+- supports: Canon Log 800% dynamic range, Log 2 6400% (three stops over
+  Log), Log 3 1600% (one stop over Log); black at code 128 for Log and Log
+  3, 95 for Log 2 (10-bit)
+
+## S7003
+- title: ACEScct specification
+- publisher: Academy of Motion Picture Arts and Sciences
+- url: https://docs.acescentral.com/encodings/acescct/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: ACEScct is quasi-log with a toe, AP1 primaries, break point
+  0.0078125, value 1.0 is ACES about 222 (just over 10 stops over mid grey),
+  same as ACEScc above the break, transient, not for interchange or archive
+
+## S7004
+- title: ACEScg specification
+- publisher: Academy of Motion Picture Arts and Sciences
+- url: https://docs.acescentral.com/encodings/acescg/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: ACEScg is a linear working space on AP1 primaries for CGI
+  rendering and compositing, stored as 16-bit or 32-bit float, negative
+  values allowed
+
+## S7005
+- title: ACES output transforms
+- publisher: Academy of Motion Picture Arts and Sciences
+- url: https://docs.acescentral.com/system-components/output-transforms/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: the Output Transform is a Rendering Transform plus a Display
+  Encoding Transform, informed by peak luminance and the primaries and
+  white point of the limiting gamut
+
+## S7006
+- title: ACES input transforms
+- publisher: Academy of Motion Picture Arts and Sciences
+- url: https://docs.acescentral.com/system-components/input-transforms/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: an Input Transform (IDT) linearises, white balances, clips and
+  encodes camera RGB as ACES relative exposure
+
+## S7007
+- title: ACES2065-1 encoding
+- publisher: Academy of Motion Picture Arts and Sciences
+- url: https://docs.acescentral.com/encodings/aces2065-1/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: ACES2065-1 uses AP0 primaries, white point x 0.32168 y 0.33767,
+  linear transfer (SMPTE ST 2065-1)
+
+## S7008
+- title: OpenColorIO configurations: CG config for ACES
+- publisher: Academy Software Foundation
+- url: https://opencolorio.readthedocs.io/en/latest/configurations/aces_cg.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: built-in ACES CG and Studio configurations ship with OpenColorIO
+  2.x
+
+## S7009
+- title: OpenColorIO command line tools (ociocheck, ociobakelut)
+- publisher: Academy Software Foundation
+- url: https://opencolorio.readthedocs.io/en/latest/guides/using_ocio/using_ocio.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: ociocheck validates a configuration; ociochecklut reads a LUT
+  and prints a transformed value; ociobakelut bakes a colour space path to a
+  LUT file in several formats
+
+## S7010
+- title: DaVinci Resolve 20 Reference Manual, chapters 9 and 10
+- publisher: Blackmagic Design
+- url: https://documents.blackmagicdesign.com/UserManuals/DaVinci_Resolve_20_Reference_Manual.pdf
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: colour science options; RCM input, timeline and output spaces;
+  presets; DaVinci Wide Gamut; Input and Output DRT; timeline working
+  luminance; ACES versions and IDT or ODT lists; HDR nit to code table;
+  Dolby Vision metadata levels, v4.0 trims and licensing
+
+## S7011
+- title: Dolby Vision for content creators
+- publisher: Dolby Laboratories
+- url: https://professional.dolby.com/content-creation/dolby-vision-for-content-creators/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: master the HDR grade in PQ with P3 or Rec 2020, Tier 1 display
+  at 1000 nits or more and black at 0.001 nits or less; analysis gives min,
+  average, max per shot; trims need a paid licence; free command line
+  professional tools exist
+
+## S7012
+- title: Report ITU-R BT.2390: HDR television for production and exchange
+- publisher: ITU-R
+- url: https://www.itu.int/dms_pub/itu-r/opb/rep/R-REP-BT.2390-11-2023-PDF-E.pdf
+- published: 2023
+- retrieved: 2026-12-14
+- tier: P
+- supports: reference white and highlight roll-off ('knee') for HDR to
+  lower-range display; HLG compatible with conventional displays
+
+## S7013
+- title: FFmpeg filters documentation (tonemap, zscale, signalstats)
+- publisher: FFmpeg
+- url: https://ffmpeg.org/ffmpeg-filters.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: tonemap algorithms none, clip, linear, gamma, reinhard, hable,
+  mobius with the vendor's own descriptions; tonemap needs float linear
+  input; zscale converts primaries, transfer, matrix and range
+
+## S7014
+- title: FFmpeg codec options (colour tag options)
+- publisher: FFmpeg
+- url: https://ffmpeg.org/ffmpeg-codecs.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: encoder options that write colour tags into a stream
+
+## S7015
+- title: x265 command line options
+- publisher: MulticoreWare
+- url: https://x265.readthedocs.io/en/master/cli.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: --colorprim, --transfer, --colormatrix, --master-display, --max-
+  cll, --hdr10, --hdr10-opt and the VUI presets table
+
+## S7016
+- title: iPhone 15 Pro tech specs (UAE)
+- publisher: Apple
+- url: https://support.apple.com/en-ae/111829
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 1000 nits typical, 1600 nits peak for HDR and 2000 nits peak
+  outdoors; wide colour (P3); playback of Dolby Vision, HDR10 and HLG
+
+## S7017
+- title: Google Pixel phones compared
+- publisher: Google Store
+- url: https://store.google.com/product/pixel_9_pro_specs
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: the store page lists 3000 and 3600 nits peak brightness across
+  current Pixel models
+
+## S7018
+- title: Recommendation ITU-R BT.2100: image parameter values for HDR television
+- publisher: ITU-R
+- url: https://www.itu.int/rec/R-REC-BT.2100
+- published: 2025-02
+- retrieved: 2026-12-14
+- tier: P
+- supports: BT.2100-3 (02/2025) is in force; earlier versions superseded
+
+## S7019
+- title: Recommendation ITU-T H.273: code points for video signal type
+- publisher: ITU-T
+- url: https://www.itu.int/rec/T-REC-H.273
+- published: 2024-07
+- retrieved: 2026-12-14
+- tier: P
+- supports: H.273 (07/24) in force; defines the colour primaries, transfer
+  and matrix code points that containers carry
+
+## S7020
+- title: EBU R 103 v3.0: video signal tolerance in digital television systems
+- publisher: EBU
+- url: https://tech.ebu.ch/docs/r/r103.pdf
+- published: 2020-05
+- retrieved: 2026-12-14
+- tier: P
+- supports: 8-bit nominal 16 to 235, preferred 5 to 246, total 1 to 254;
+  10-bit nominal 64 to 940, preferred 20 to 984, total 4 to 1019; out-of-
+  gamut counted only above 1% of the image; filter before measuring;
+  legalisers can add artefacts
+
+## S7021
+- title: ICC specifications and iccMAX
+- publisher: International Color Consortium
+- url: https://www.color.org/iccprofile.xalter
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: ICC v4 profiles use a D50 colorimetric profile connection space
+
+## S7022
+- title: Memory color effect
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Memory_color_effect
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: canonical hue of familiar objects modulates their perceived
+  colour; observers push a grey banana toward the opponent hue to cancel it
+
+## S7023
+- title: Day for night
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Day_for_night
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: scene underexposed about two stops, often with a blue tint and
+  extra effects; neutral density used on set
+
+## S7024
+- title: Bleach bypass
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Bleach_bypass
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: reduced saturation and exposure latitude with higher contrast
+  and prominent grain; best with about one stop of underexposure; applied at
+  the internegative stage
+
+## S7025
+- title: Halation
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Halation
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: red halo around the brightest elements of film; not found in
+  digital footage unless added in post
+
+## S7026
+- title: Correlated color temperature
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Correlated_color_temperature
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: McCamy cubic approximation CCT = -449 n^3 + 3525 n^2 - 6823.3 n
+  + 5520.33 with epicentre x 0.3320, y 0.1858
+
+## S7027
+- title: Color rendering index
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Color_rendering_index
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: CRI Ra is criticised; alternatives include the gamut area index
+  and the colour quality scale; memory-colour based metrics correlate best
+  with preference in the cited test
+
+## S7028
+- title: WCAG 2.2: Success Criterion 1.4.3 contrast minimum
+- publisher: W3C
+- url: https://www.w3.org/TR/WCAG22/
+- published: 2024-12
+- retrieved: 2026-12-14
+- tier: P
+- supports: text contrast at least 4.5:1, large text at least 3:1
+
+## S7029
+- title: ffprobe documentation
+- publisher: FFmpeg
+- url: https://ffmpeg.org/ffprobe.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: -show_streams, -show_entries and JSON output used to read colour
+  tags

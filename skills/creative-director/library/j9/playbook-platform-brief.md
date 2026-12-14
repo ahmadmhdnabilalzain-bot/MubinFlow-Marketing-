@@ -1,0 +1,58 @@
+# Playbook: from platform brief to hand-in
+
+Verified: 2026-12-14
+
+Read to run one brief through idea type, platform, claim checks and
+hand-in. Each step names its file. Output: a one-page direction and a
+gate record.
+
+## Steps
+
+1. Restate the brief in one sentence and name the sector and season.
+2. Pick the idea type with [choosing](choosing.md).
+3. Draft the idea as a sentence with no medium
+   ([media-neutral](media-neutral-ideation.md)).
+4. Choose the platform limbs and give each a job.
+5. Claim pass: list every claim; run [green claims](green-claims.md),
+   the sector code, [ethics](creative-ethics.md); open
+   [compliance](../../../compliance/SKILL.md) for the rule.
+6. People pass: [representation](representation.md) grid.
+7. Season pass: [seasons](uae-season-codes.md) and the calendar.
+8. Capacity pass: [studio capacity](studio-capacity.md); run the script.
+9. Write the hand-in.
+
+## Hand-in template
+
+- Brief in one sentence.
+- Idea line (no medium).
+- Limbs: channel, job, owner, due.
+- Claim ledger: claim, evidence, date, approver.
+- People grid.
+- Risks and fallback.
+- Capacity: hours, utilisation.
+
+## Quality gate (all yes to pass)
+
+- The idea reads without a medium.
+- Every claim has evidence and an approver.
+- A worst-case render or crop was checked.
+- Arabic and English both read at full size.
+- Flash and motion limits met [S8501] [S8502].
+- Hours fit under the utilisation line.
+- No step asked the owner; the managing director agent decides.
+
+## Worked example 1: Nakhla Orchard
+
+Brief: Ramadan trial of dates. Type: experiential plus roadside.
+Claims: "no added sugar" needs a lab sheet on file. People grid done.
+Capacity 0.8. Result: pass.
+
+## Worked example 2: Marsa Homes
+
+Brief: sales centre table. Type: creative technology. Gate fails: no
+non-AR fallback. Fix: tablet map. Re-gate: pass.
+
+## Worked example 3: Dinar Pay
+
+Brief: countdown offer. Ethics screen: fake countdown. Decline; real
+dated offer. Pass.

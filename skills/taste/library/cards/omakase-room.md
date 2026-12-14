@@ -3,9 +3,8 @@
 - Link: <https://bpando.org/2017/07/13/branding-omakase-room/>
 - Kind: Business card and translucent sleeve within a sushi counter identity.
   Seen in a BP&O review.
-- Business and audience: An eight-seat sushi counter in New York led by a chef
-  from a family of sushi chefs; guests paying a high fixed price for a
-  personal meal.
+- Business and audience: An eight-seat sushi counter led by a chef from a
+  family of sushi chefs; guests paying a high fixed price for a personal meal.
 - Credit: Savvy, as the review credits.
 - Category: Café and restaurant.
 - Date seen: 2026-12-11, from the captured pictures.

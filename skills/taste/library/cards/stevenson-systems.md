@@ -3,9 +3,8 @@
 - Link: <https://bpando.org/2016/09/15/logo-design-stevenson-systems/>
 - Kind: Business cards within an identity for a building-measurement firm.
   Seen in a BP&O review.
-- Business and audience: A United States company that measures and reports on
-  floor space with laser scanning for property owners and managers, trading
-  since 1986.
+- Business and audience: A company that measures and reports on floor space
+  with laser scanning for property owners and managers, trading since 1986.
 - Credit: Socio Design, as the review credits.
 - Category: Tech (property measurement).
 - Date seen: 2026-12-11, from the captured pictures.

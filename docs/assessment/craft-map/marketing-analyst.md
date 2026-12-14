@@ -42,8 +42,8 @@ missing is stated.
   `marketing-analyst/frameworks/consent-and-privacy.md`
 - GA4 data model (events, parameters, sessions): **held**.
   `marketing-analyst/frameworks/analytics-data-model.md`
-- Tag management (GTM): **thin**. `measurement/tracking-stack.md`; no GTM
-  container, trigger, variable and debugging reference
+- Tag management (GTM): **held**.
+  `marketing-analyst/library/l7/gtm-reference.md`
 - Offline conversion import and CRM joins: **held**.
   `measurement/offline-events-to-ga4.md`
 - Data quality checks and cleaning: **held**.
@@ -56,15 +56,15 @@ missing is stated.
 - SQL and BigQuery: **held**. `marketing-analyst/frameworks/sql-and-bigquery.md`
 - Spreadsheet methods: **held**.
   `marketing-analyst/frameworks/spreadsheet-methods.md`
-- Python and R for analysis: **missing**. Only a JavaScript check script; no
-  pandas, statsmodels or R method
+- Python and R for analysis: **held**.
+  `marketing-analyst/library/l7/python-recipes.md`
 - Platform reporting APIs: **held**.
   `marketing-analyst/frameworks/reporting-apis.md`
 - Data collection and joining: **held**.
   `marketing-analyst/playbooks/data-collection.md`
-- Data warehouse and pipelines (ETL): **thin**.
-`marketing-analyst/frameworks/sql-and-bigquery.md`; no pipeline, scheduling and
-  dbt-style modelling method
+- Data warehouse and pipelines (ETL): **held**.
+  `marketing-analyst/library/l7/pipelines-and-scheduling.md`,
+  `bigquery-cost-and-schema.md`
 - Reconciling platform and analytics numbers: **held**.
   `marketing-analyst/frameworks/platform-vs-analytics.md`,
   `measurement/reconciling-reports.md`
@@ -191,8 +191,8 @@ missing is stated.
   `marketing-analyst/library/g7/arabic-name-matching.md`
 - Benchmarks for UAE sectors: **held**. `measurement/benchmarks.md`,
   `industry-playbooks/sector-benchmarks.md`
-- UAE data protection in analytics: **thin**.
-  `marketing-analyst/frameworks/personal-data-reports.md`; legal duty sits in
+- UAE data protection in analytics: **held**.
+  `marketing-analyst/library/l7/report-data-protection.md`; legal duty sits in
   `compliance/data-protection.md`
 ### Choosing the approach
 

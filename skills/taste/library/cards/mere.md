@@ -2,8 +2,8 @@
 
 - Link: <https://bpando.org/2017/03/29/branding-mere-restaurant/>
 - Kind: Business cards within a fine-dining identity. Seen in a BP&O review.
-- Business and audience: A two-floor restaurant and bar in Fitzrovia, London,
-  by a well-known chef and sommelier couple; diners paying for an occasion.
+- Business and audience: A two-floor restaurant and bar by a well-known chef
+  and sommelier couple; diners paying for an occasion.
 - Credit: Bibliothèque, with Imprimerie du Marais on menus, as the review
   credits.
 - Category: Café and restaurant.

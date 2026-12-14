@@ -1,0 +1,49 @@
+# WhatsApp Business: set-up depth
+
+Use when opening a client's WhatsApp for customers. Policy and costs
+are in [WhatsApp economics](../../frameworks/whatsapp-economics-and-policy.md)
+and [message count](../../frameworks/whatsapp-message-count-design.md);
+this file is set-up order.
+
+Decision rule: choose the business app for one phone and under 50 chats
+a day, the Cloud API for several agents or automation; the two do not
+share one number without migration care [S8109][S8110].
+
+Map: app from "Business app"; API from "Cloud API"; opt-in from
+"Opt-in"; method choice from "Choosing".
+
+## Business app
+
+1. Business profile: name, category, hours, address, Arabic and English
+   description, website. Verify the number belongs to the client.
+2. Greeting, away message (names the next opening time), quick replies
+   for the top 10 questions from the [answer bank](answer-bank.md).
+3. Labels for new, waiting, done; a catalogue if goods are sold.
+4. One phone, one owner, two-step verification on, a second admin.
+
+## Cloud API
+
+An API number serves several agents and a bot through a provider or
+own build [S8109]. Needs the owner: provider fees, message fees and
+a technical owner. Each user message or call starts a 24-hour window
+that each new message resets; inside it any service message is free of
+templates; outside it only approved templates go out [S8110]. Keep
+the template list short and each one reviewed as a release.
+
+## Opt-in
+
+Message only people who opted in [S8110]: the opt-in is a ticked box
+or a first message from the customer, recorded with date and wording.
+Offer an opt-out in every template. See the
+[compliance pack](../../../compliance/SKILL.md).
+
+## Choosing
+
+- Business app fits a clinic reception or a small shop.
+- Cloud API fits 100 or more chats a day or a bot with hand-off
+  ([chatbot](chatbot-handoff.md)).
+- A WhatsApp Channel fits broadcasts; it is not a customer inbox.
+- Not run here: no number was registered.
+
+Failure modes: personal number used; away message with no time;
+templates sent to a bought list; one phone with one person who leaves.

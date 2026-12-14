@@ -30,28 +30,24 @@ searches, not from every line.
 
 ### Strategy
 **Community design**
-- Community purpose, audience and value exchange: thin
-  (frameworks/building-a-brand-community.md). One short framework; no purpose
-  canvas or member-value model
-- Community models (SPACES, Orbit, CMX maturity): missing. None of the standard
-  models is taught
-- Choosing the platform for an owned community: missing. No Discord, Telegram,
-  Groups, WhatsApp Communities or forum decision rule
-- Member journey, onboarding and first-week actions: thin
-  (playbooks/warm-up-and-follow-through.md). Follow-through only; no new-member
-  onboarding path
-- Roles, ranks and member tiers: missing. No role design or tier rules
-- Gamification, badges and rewards: missing. Nothing beyond promotion-law lines
-  in compliance
-- Moderator and volunteer programme: missing. No recruiting, training or rota
-  method for volunteer mods
+- Community purpose, audience and value exchange: held
+  (library/j4/community-purpose-and-models.md)
+- Community models (SPACES, Orbit, CMX maturity): held
+  (library/j4/community-purpose-and-models.md)
+- Choosing the platform for an owned community: held
+  (library/j4/platform-choice.md)
+- Member journey, onboarding and first-week actions: held
+  (library/j4/onboarding-path.md)
+- Roles, ranks and member tiers: held (library/j4/roles-and-tiers.md)
+- Gamification, badges and rewards: held
+  (library/j4/rewards-and-gamification.md)
+- Moderator and volunteer programme: held (library/j4/volunteer-moderators.md)
 **Growth**
 - Community-led growth and advocacy: held
   (playbooks/run-an-advocate-programme.md, source-and-brief-ugc-creators.md)
-- Events, AMAs and live sessions: missing. No event or AMA run method for
-  communities
-- Brand community versus audience, and when not to build one: thin
-  (frameworks/building-a-brand-community.md). No go or no-go test
+- Events, AMAs and live sessions: held (library/j4/events-and-amas.md)
+- Brand community versus audience, and when not to build one: held
+  (library/j4/community-purpose-and-models.md)
 
 ### Rules
 **Governance**
@@ -63,8 +59,8 @@ searches, not from every line.
   frameworks/impersonators-and-fraud-accounts.md)
 - Matters of law (defamation, cybercrime, religion): held
   (frameworks/matters-of-law.md, religion-and-our-own-error.md)
-- Minors and sensitive members: thin (compliance/children-data.md). No
-  community-specific safeguarding or age rules
+- Minors and sensitive members: held
+  (library/j5/minors-in-community.md)
 - Personal data in comments and DMs: held
   (frameworks/personal-data-in-a-crisis.md, patient-enquiries-and-privacy.md)
 - Platform report and appeal steps: held (frameworks/platform-report-steps.md,
@@ -79,15 +75,14 @@ searches, not from every line.
 - Reply voice by brand: held (frameworks/voice-by-brand.md)
 - Complaints handling: held (playbooks/handle-complaints.md)
 - Praise and mentions: held (playbooks/handle-praise-and-mentions.md)
-- Questions and the answer library: thin (playbooks/answer-questions.md). No
-  knowledge base build or answer-bank governance method
+- Questions and the answer library: held
+  (library/j5/answer-bank.md)
 - Reply faults and lint: held (frameworks/reply-faults.md,
   scripts/reply-lint.mjs)
 - Arabic, English and Arabizi mixed replies: held
   (frameworks/arabic-english-mixed.md, examples/arabizi-refund-complaint.md)
-- Gulf dialect handling and tone register: thin
-  (frameworks/arabic-english-mixed.md). No dialect-by-nationality guide;
-  gulf-reader pack not loaded
+- Gulf dialect handling and tone register: held
+  (library/j5/gulf-dialect-guide.md)
 - Review replies, including clinic and hospitality: held
   (playbooks/reply-to-reviews.md, frameworks/clinic-review-replies.md)
 - Review attacks and extortion: held
@@ -98,13 +93,12 @@ searches, not from every line.
 - WhatsApp Business policy and message count: held
   (frameworks/whatsapp-economics-and-policy.md,
   whatsapp-message-count-design.md)
-- YouTube, X, LinkedIn and Google Business replies: thin (tools.md,
-  platform-reply-rules.md). One section each in tools.md; no channel-specific
-  moderation depth
-- Live chat and chatbots with human hand-off: missing. No chatbot design, flow
-  or hand-off rule
-- Social customer care tooling and ticket hand-off: missing. No Zendesk,
-  Freshdesk or Khoros routing
+- YouTube, X, LinkedIn and Google Business replies: held
+  (library/j5/inbox-suites-and-studios.md)
+- Live chat and chatbots with human hand-off: held
+  (library/j5/chatbot-handoff.md)
+- Social customer care tooling and ticket hand-off: held
+  (library/j5/ticketing-routing.md)
 **Speed**
 - Response windows and contact-hours matrix: held
   (frameworks/response-windows.md, contact-hours-matrix-and-cover-gap.md)
@@ -122,11 +116,10 @@ searches, not from every line.
   frameworks/incident-run-sheet.md)
 - Affected families and sensitive incidents: held
   (frameworks/affected-families-script.md)
-- Rumours and misinformation in comments: thin
-  (frameworks/impersonators-and-fraud-accounts.md). No rumour-debunk method or
-  correction wording
-- Moderator wellbeing and abuse exposure: missing. No rota, exposure limit or
-  support rule
+- Rumours and misinformation in comments: held
+  (library/j5/rumour-correction.md)
+- Moderator wellbeing and abuse exposure: held
+  (library/j4/moderator-wellbeing.md)
 
 ### Insight
 **Insight**
@@ -135,21 +128,22 @@ searches, not from every line.
 - Voice-of-customer synthesis: thin
   (social-listening/voice-of-customer-synthesis.md). Shared file only; no coding
   scheme for comments at volume
-- Sentiment and listening feeds: thin (social-listening pack). No sentiment
-  spot-check routine inside community work
-- Community health metrics (activity, retention, contribution): missing. No
-  CMX-style health metrics
+- Sentiment and listening feeds: held
+  (library/j5/value-narrative-and-spot-checks.md)
+- Community health metrics (activity, retention, contribution): held
+  (library/j4/health-metrics.md)
 - Measuring answers and engagement log: held (frameworks/measuring-answers.md,
   playbooks/log-and-measure.md)
-- Reporting community value to the client: thin (templates/engagement-log.md).
-  Log only; no value narrative or ROI case
+- Reporting community value to the client: held
+  (library/j5/value-narrative-and-spot-checks.md)
 
 ### Craft
 **Craft**
 - Writing short copy for replies and community posts: thin
   (frameworks/voice-by-brand.md). No post-writing craft (pinned posts, polls,
   prompts, discussion starters)
-- Polls, prompts and conversation starters: missing. Not taught
+- Polls, prompts and conversation starters: held
+  (library/j4/polls-and-prompts.md)
 - Community content formats (UGC showcase, member spotlight): thin
   (playbooks/source-and-brief-ugc-creators.md). Creator side only
 - Comment-section engagement tactics: thin
@@ -157,8 +151,7 @@ searches, not from every line.
 - Handling influencers and ambassadors inside a community: thin
   (playbooks/run-an-advocate-programme.md). No creator conflict or contract
   handling
-- Account safety, roles and recovery: missing. No admin-role, 2FA or hijack
-  runbook
+- Account safety, roles and recovery: held (library/j4/account-safety.md)
 **UAE**
 - UAE law and etiquette in community: held (uae.md,
   compliance/online-content-cybercrime.md)
@@ -170,18 +163,21 @@ searches, not from every line.
 - E-commerce delivery and refund questions: held
   (examples/conflicting-orders-night-delivery.md, ecommerce/customer-service.md)
 **Tools**
-- Native inbox and moderation tools (Meta, YouTube Studio): thin (tools.md).
-  Feature list; no settings catalogue
-- Third-party inbox suites (Sprout, Khoros, Sprinklr): missing. Not taught
-- Discord, Telegram and Slack administration: missing. Not taught
-- Discourse and forum software: missing. Not taught
+- Native inbox and moderation tools (Meta, YouTube Studio): held
+  (library/j5/inbox-suites-and-studios.md)
+- Third-party inbox suites (Sprout, Khoros, Sprinklr): held
+  (library/j5/inbox-suites-and-studios.md)
+- Discord, Telegram and Slack administration: held
+  (library/j5/discord-setup-and-moderation.md)
+- Discourse and forum software: held
+  (library/j5/forums-discourse.md)
 - reply_send and comment_moderate (agency tools): held (tools.md)
 - Scripts: rates, coordination flags, reply lint: held (scripts/*.mjs)
 **Quality**
 - Reply before sending checklist: held (checklists/reply-before-sending.md)
 - Engagement log review: held (checklists/engagement-log-review.md)
-- Training new community staff and shift handover: missing. No handover note or
-  training method
+- Training new community staff and shift handover: held
+  (library/j4/shift-handover-and-training.md)
 
 ### Choosing
 **Choosing the approach**
@@ -189,9 +185,8 @@ searches, not from every line.
   (frameworks/intent-classes.md, moderation-ladder.md)
 - Choosing the channel and tool for a community need: missing. No rule for
   picking inbox, WhatsApp, group or forum
-- Choosing whether a community is the right answer: thin
-  (frameworks/building-a-brand-community.md). No go or no-go test with
-  alternatives
+- Choosing whether a community is the right answer: held
+  (library/j4/community-purpose-and-models.md)
 ## Tools a top practitioner uses
 
 Usable: yes means open-source, free, or already in LEDGER.md; owner means paid,

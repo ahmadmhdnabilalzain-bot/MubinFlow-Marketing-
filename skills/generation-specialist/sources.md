@@ -590,3 +590,282 @@ automated reading and are not sources.
 - supports: exact two-sided confidence intervals from the binomial
   distribution for a proportion with few failures; the name
   Clopper-Pearson for that method is the pack's own [unverified]
+
+
+## S7400
+- title: ComfyUI README
+- publisher: Comfy-Org (GitHub)
+- url: https://github.com/Comfy-Org/ComfyUI
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: node-graph engine; model list; workflows saved as JSON; a media
+  file made by it returns its workflow with seeds; offline flag; Comfy API
+  nodes are paid
+
+## S7401
+- title: ComfyUI server routes: HTTP and WebSocket API
+- publisher: Comfy-Org docs
+- url: https://docs.comfy.org/development/comfyui-server/comms_routes
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: POST /prompt returns prompt_id and queue number or node_errors;
+  the queue, history, upload, view and ws routes
+
+## S7402
+- title: Diffusers: ControlNet guide
+- publisher: Hugging Face
+- url: https://huggingface.co/docs/diffusers/en/using-diffusers/controlnet
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: controlnet_conditioning_scale; canny thresholds 100 and 200 in the
+  example; ControlNet for Flux, SD3 and SDXL
+
+## S7403
+- title: Diffusers: IP-Adapter guide
+- publisher: Hugging Face
+- url: https://huggingface.co/docs/diffusers/en/using-diffusers/ip_adapter
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: set_ip_adapter_scale: 1.0 full strength, about 0.5 balances text
+  and image prompts; examples at 0.8
+
+## S7404
+- title: Diffusers: Reproducibility
+- publisher: Hugging Face
+- url: https://huggingface.co/docs/diffusers/en/using-diffusers/reusing_seeds
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: use a CPU Generator for reproducibility; CPU RNG is more stable
+  across machines; a GPU Generator can diverge
+
+## S7405
+- title: ControlNet: Adding conditional control to text-to-image diffusion
+  models (arXiv 2302.05543)
+- publisher: Zhang, Rao, Agrawala
+- url: https://arxiv.org/abs/2302.05543
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: locked base model, trainable copy, zero convolutions; edges,
+  depth, segmentation, pose
+
+## S7406
+- title: IP-Adapter: text compatible image prompt adapter (arXiv 2308.06721)
+- publisher: Ye et al.
+- url: https://arxiv.org/abs/2308.06721
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: lightweight adapter for image prompts, compatible with text
+  prompts and structural controls
+
+## S7407
+- title: sd-scripts README
+- publisher: kohya-ss (GitHub)
+- url: https://github.com/kohya-ss/sd-scripts
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: LoRA training scripts; Python 3.10 and PyTorch 2.6 or later;
+  supported model families; post-hoc EMA merge
+
+## S7408
+- title: sd-scripts: LoRA training overview
+- publisher: kohya-ss (GitHub)
+- url: https://github.com/kohya-ss/sd-scripts/blob/main/docs/train_network.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: network_dim 4 to 128 commonly used, example 16; network_alpha
+  about half of dim; learning rate 1e-4 in the example; a smaller text-encoder
+  rate
+
+## S7409
+- title: sd-scripts: dataset configuration
+- publisher: kohya-ss (GitHub)
+- url: https://github.com/kohya-ss/sd-scripts/blob/main/docs/config_README-en.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: dataset toml: caption_extension, shuffle_caption, keep_tokens,
+  resolution, per-subset options
+
+## S7410
+- title: Wan2.2 README
+- publisher: Wan-Video (GitHub)
+- url: https://github.com/Wan-Video/Wan2.2
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: T2V-A14B and I2V-A14B at 480P and 720P; TI2V-5B at 720P 24 fps;
+  single-GPU command needs at least 80 GB VRAM; models under Apache 2.0 with
+  no rights claimed over generated content
+
+## S7411
+- title: Wan2.1 LICENSE
+- publisher: Wan-Video (GitHub)
+- url: https://github.com/Wan-Video/Wan2.1/blob/main/LICENSE.txt
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Apache License 2.0 text
+
+## S7412
+- title: LTX-2 repository README
+- publisher: Lightricks (GitHub)
+- url: https://github.com/Lightricks/LTX-2
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: code Apache 2.0; weights under separate community licences;
+  LTX-2.5 released 11 August 2026
+
+## S7413
+- title: LTX-2.x Community License Agreement
+- publisher: Lightricks (GitHub)
+- url: https://github.com/Lightricks/LTX-2/blob/main/LICENSE-2_x
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: entities with annual revenue of at least USD 10,000,000, with
+  affiliates counted, need a paid commercial licence; others free subject to
+  Attachment A
+
+## S7414
+- title: HunyuanVideo-1.5 README
+- publisher: Tencent-Hunyuan (GitHub)
+- url: https://github.com/Tencent-Hunyuan/HunyuanVideo-1.5
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 8.3B-parameter DiT; 480P and 720P; minimum 14 GB GPU memory with
+  offloading
+
+## S7415
+- title: HunyuanVideo-1.5 LICENSE
+- publisher: Tencent-Hunyuan (GitHub)
+- url: https://github.com/Tencent-Hunyuan/HunyuanVideo-1.5/blob/main/LICENSE
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: territory-limited licence (named territories excluded, the UAE is
+  not among them); use of output outside the territory unlicensed;
+  acceptable-use policy; extra terms above 100 million monthly active users
+
+## S7416
+- title: FLUX.1 [dev] model card
+- publisher: Black Forest Labs (Hugging Face)
+- url: https://huggingface.co/black-forest-labs/FLUX.1-dev
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: weights under the FLUX.1 [dev] Non-Commercial License; outputs may
+  be used for personal, scientific and commercial purposes as that licence
+  describes
+
+## S7417
+- title: FLUX.2 [dev] model card
+- publisher: Black Forest Labs (Hugging Face)
+- url: https://huggingface.co/black-forest-labs/FLUX.2-dev
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: weights under the FLUX Non-Commercial License; image editing and
+  generation
+
+## S7418
+- title: Stability AI Community License Agreement
+- publisher: Stability AI
+- url: https://stability.ai/community-license-agreement
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: free research, non-commercial and limited commercial use; a
+  commercial licence needed above USD 1,000,000 annual revenue, affiliates
+  counted
+
+## S7419
+- title: GPU cloud pricing
+- publisher: Runpod
+- url: https://www.runpod.io/pricing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: H100 SXM 80 GB: Community Cloud USD 2.69 per hour, Secure Cloud
+  USD 4.39 per hour; per-second billing; serverless option
+
+## S7420
+- title: Modal pricing
+- publisher: Modal
+- url: https://modal.com/pricing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: per-second GPU prices: H100 USD 0.001192, A100 80 GB 0.000747,
+  L40S 0.000553; monthly free credit on the starter plan
+
+## S7421
+- title: fal pricing
+- publisher: fal
+- url: https://fal.ai/pricing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: H100 as low as USD 2.49 per hour on a deployed app; hosted video
+  models billed per second or per video
+
+## S7422
+- title: Replicate pricing
+- publisher: Replicate
+- url: https://replicate.com/pricing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: per-second hardware prices: A100 80 GB USD 0.0014, H100 USD
+  0.001525 (USD 5.04 and 5.49 per hour)
+
+## S7423
+- title: VBench: comprehensive benchmark suite for video generative models
+  (arXiv 2311.17982)
+- publisher: Huang et al.
+- url: https://arxiv.org/abs/2311.17982
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: benchmark that splits video quality into separate dimensions,
+  among them temporal flickering and subject consistency
+
+## S7424
+- title: Tencent Hunyuan 3D 2.1 Community License
+- publisher: Tencent-Hunyuan (GitHub)
+- url: https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1/blob/main/LICENSE
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: same territory-limited form as the video licence; listed in
+  ComfyUI's 3D nodes [S7400]
+
+## S7425
+- title: TRELLIS LICENSE
+- publisher: Microsoft (GitHub)
+- url: https://github.com/microsoft/TRELLIS/blob/main/LICENSE
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: MIT licence for the code; model weights and their dependencies not
+  read [unverified]
+
+## S7426
+- title: Real-ESRGAN LICENSE
+- publisher: xinntao (GitHub)
+- url: https://github.com/xinntao/Real-ESRGAN/blob/master/LICENSE
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: BSD 3-Clause for the code; weights' training-data terms not read
+  [unverified]

@@ -132,6 +132,12 @@ only as a machine note:
   currencies, and puts a kashida before a figure (`الـ15`) [S27]; the
   pack's marks rule does not allow that kashida in client copy. Say which
   you applied.
+- A bilingual SRT or ASS line (Arabic with Latin words or numbers) has
+  no U+202B at its start and U+202C at its end: the render can show it
+  in the wrong order. Finding: add the pair to the subtitle file only;
+  the bar on embeddings in stored documents and client strings does not
+  apply to a render file [S8808]. See the ffmpeg pack's
+  `arabic-captions-libass.md`.
 - A subtitle uses a dialect word: Netflix's guide asks for Modern Standard
   Arabic only [S27]. For a client advert the sheet's register applies
   ([registers](../frameworks/registers.md)).

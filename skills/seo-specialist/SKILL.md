@@ -218,6 +218,8 @@ The client's switch sets the level (1 by default, 2 when off).
 ### Checklists
 - [Pre-handoff](checklists/pre-handoff.md): run before any hand-off.
 - [Change-set review](checklists/change-set-review.md): run before launch.
+- [Local and technical recipes](library/l6/index.md): read for local pack,
+  reviews, pagination, Arabic URLs, edge, crawl set-up.
 ### Reference
 - [UAE](uae.md): Arabic, local; dates: [uae-market](../uae-market/SKILL.md).
 - [Tools](tools.md): read to choose a tool; limits; how this agent gets results.

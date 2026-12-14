@@ -188,8 +188,7 @@ Craft reference, read on need:
 - [Photo release](frameworks/photo-release.md): a real person in a picture.
 - [Accessibility](frameworks/accessibility.md): read for alt text and motion.
 - [WCAG 2.2](frameworks/wcag-22-design.md): read for the 2.2 design tests.
-- [Responsive](frameworks/responsive-layout.md): read for breakpoints, targets.
-- [Tokens and components](frameworks/tokens.md): read for a style system.
+- [Responsive](frameworks/responsive-layout.md), [Tokens](frameworks/tokens.md)
 - [System upkeep](frameworks/design-system-governance.md): read to govern.
 - [Variations](frameworks/variations.md): read when asked for A/B creative.
 - [CRO layout](frameworks/cro-aware-layout.md): read for conversion, heatmaps.
@@ -248,3 +247,4 @@ Role files: [UAE angle](uae.md) (RTL, imagery norms, season), [Tools](tools.md)
 (encode, captions), [out-of-home](../out-of-home/SKILL.md) (outdoor, screens),
 [design-foundations](../design-foundations/SKILL.md) (type, fonts, space, UI).
 Load [taste](../taste/SKILL.md) when making or checking work: slop, clichés.
+- [Signs, stands, proofs](library/j10/index.md): signs, gamut, ethics.
