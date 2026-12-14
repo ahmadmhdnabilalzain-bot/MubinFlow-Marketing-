@@ -60,6 +60,21 @@ The decision is the client's; you prepare it and they sign it off.
   to crawl for search. Bing did not yet read a robots.txt no-training
   signal; Microsoft targeted early 2027 [S23].
 
+## Choosing
+
+- Brief: shop, clinic or service firm that wants leads. Allow search
+  and user bots; training is the client's call, record it. Does not
+  fit a publisher.
+- Brief: publisher, course seller or data owner. Refuse training bots
+  by name, keep search bots, add `max-snippet` to premium pages. Why
+  not a total block: the brand drops out of live answers.
+- Brief: "we do not trust AI companies". Block by name and say the
+  price: absent from answers [S1]. Why not a firewall block alone:
+  the bot never sees the opt-out [S2].
+- Brief: Cloudflare site. Use the platform's no-training setting
+  and check that the search bots still reach the site [S23].
+- Brief: Google-only exclusion. Use the Search Console setting, not
+  robots.txt [S30]; it removes links and impressions there too.
 ## Failure modes
 
 - A blanket "Block AI bots" firewall rule that also blocks search bots.

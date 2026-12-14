@@ -60,3 +60,15 @@ what is Firm, then what is Plausible and testable.
 - Content produced at scale that thins quality [S3].
 
 Effort: about 0.5 day a week for a small site, more with PR.
+
+
+## Choosing what to do first
+
+- Brief: access or index faults found. Days 1 to 14 only, until logs
+  are clean; nothing after it matters before.
+- Brief: clean access, wrong facts. Facts and entity work before
+  content; a wrong price in answers costs sales now.
+- Brief: clean, correct, still uncited. Content and third-party
+  sources (days 15 to 45 and 46 to 90); measure by prompt set.
+- Brief: no capacity for 90 days. Do days 1 to 14 and the monthly
+  prompt set; stop there.

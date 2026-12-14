@@ -6,7 +6,7 @@ or when users drop out of a flow.
 Map: structure from "Architecture"; labelling from "Labels"; flows from
 "Flows"; friction from "Friction"; method from "Method".
 
-Verified: 2026-12-13
+Verified: 2026-12-14
 
 ## Architecture
 
@@ -65,3 +65,47 @@ Remove it where it costs, keep it where it protects.
    no stock, payment declined).
 3. Prototype in HTML at 360 and 1440; walk it with the task visitors.
 4. Fix the stalls; run again.
+
+## Decision rules
+
+- Navigation structure: flat (one level, 5 to 7 items) when the offer
+  is one service with a few pages; two levels with a mega menu or a
+  sheet when there are over 30 pages or a catalogue; add search at the
+  same point. Hamburger menu only on phones; on desktop show the
+  items. [judgment]
+- Flow length: count fields and taps, then cut the step that no
+  decision needs. A booking is done at 3 steps or fewer; a purchase
+  needs a guest path. Where the order needs identity, ask for it last.
+- Single page flow against multi-step: one page when under about 7
+  fields; steps when there are 8 or more fields or a branch, with a
+  progress cue that shows steps left and a way back that keeps entries.
+- Language switch: a link on every page to the same page in the other
+  language, never to the home page; both URLs in `hreflang`.
+
+## Traps
+
+- A nav built around internal teams ("Solutions", "Resources"): the
+  visitor looks for the task and leaves. Test labels with five people
+  who match the audience, not colleagues.
+- Search that returns nothing for a word in one language when the
+  catalogue holds it in the other: index Arabic and English names for
+  each item.
+- A flow that loses entries on "back" or on a language switch.
+- A confirmation page with no next step: add the reference, the time
+  and what to bring.
+- Counting a fix by its design effort rather than users reached times
+  severity: the footer link nobody sees costs the same as the checkout
+  field everybody sees.
+
+## Choosing
+
+- Card sort, then tree test (open card sort for a new site; tree test
+  to check an existing menu): fits a site with 20 or more pages and
+  mixed audiences. Does not fit a five-page site; one walk-through
+  with real task wording is enough.
+- Funnel numbers and recordings, then fix: fits a live flow with
+  traffic. Does not fit a launch week with no data; use a task walk
+  with five people, and fix the stalls you see.
+- Prototype in HTML (the method above) against a click-through in a
+  design tool: HTML tests real keyboards, phone widths and Arabic
+  text; a click-through is faster for a first look at labels.

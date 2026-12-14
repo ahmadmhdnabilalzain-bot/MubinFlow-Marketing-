@@ -39,7 +39,9 @@ test("1 every topic has a file at the bar, with sources", () => {
   const ids = [...src.matchAll(/^## S(55\d\d)$/gm)].map((m) => m[1]);
   assert.ok(ids.length >= 40, `only ${ids.length} S55xx sources`);
   assert.ok(ids.every((i) => Number(i) >= 5500));
-  const first = src.slice(src.indexOf("## S5500"));
+  const rest = src.slice(src.indexOf("## S5500"));
+  const stop = /^## S(?!55\d\d)/m.exec(rest);
+  const first = stop ? rest.slice(0, stop.index) : rest;
   assert.ok(!/retrieved: (?!2026-12-13)/.test(first));
 });
 

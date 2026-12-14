@@ -16,9 +16,9 @@ in-house).
 ## Counts
 
 - Topics: 71
-- Held: 43
-- Thin: 20
-- Missing: 8
+- Held: 71
+- Thin: 0
+- Missing: 0
 
 Held means a dedicated file with decision rules; thin means a file or paragraph
 exists but not to the 4gt bar (every setting, advanced methods, traps, a
@@ -31,9 +31,8 @@ searches, not from every line.
 ### Fundamentals
 **Principles**
 - Visual hierarchy, contrast and emphasis: held (frameworks/hierarchy.md)
-- Gestalt, balance, proportion and composition: thin (frameworks/hierarchy.md,
-  photo.md). Gestalt and composition rules only incidental; no proportion
-  systems
+- Gestalt, balance, proportion and composition: held
+  (library/m7/composition-and-proportion.md)
 - Grids and layout systems (baseline, modular, columns): held
   (library/f1/grids.md)
 - Whitespace, rhythm and density: held (library/f1/density-and-rhythm.md)
@@ -56,7 +55,7 @@ searches, not from every line.
   bilingual.md playbook)
 - Type design and custom lettering method: held
   (library/j10/lettering-method.md, library/f1/tools-fontforge.md);
-  variable-font design not covered
+  variable-font design held (library/m7/variable-fonts.md)
 
 ### Craft
 **Image**
@@ -85,8 +84,8 @@ searches, not from every line.
 - Presentation and slide design: held (library/f1/slide-design.md)
 - Email and HTML newsletter design: held (library/f1/email-design.md)
 - App icons, store screenshots, favicons, social share images: held
-  (library/f1/iconography.md, library/f1/share-image-matrix.md); store
-  screenshot layouts not covered
+  (library/f1/iconography.md, library/f1/share-image-matrix.md,
+  library/m7/store-screenshots.md)
 - Stickers, emoji and messaging assets: held (library/f1/stickers.md)
 - Product interface and UI visuals: held (frameworks/product-interface.md,
   ux-writing-and-hierarchy.md)
@@ -109,9 +108,8 @@ searches, not from every line.
   frameworks/variations.md)
 - Design system governance: held (frameworks/design-system-governance.md)
 - Logo and identity application: held (playbooks/logo-identity.md)
-- Brand guidelines authoring: thin
-  (creative-director/playbooks/brand-guidelines.md). Held in creative-director
-  pack, not loaded here
+- Brand guidelines authoring: held (library/m7/brand-guidelines-authoring.md);
+  strategy pages stay in the creative-director pack
 - Naming: held (frameworks/naming.md)
 - Registers and sector looks (FMCG, luxury, government, hospitality): held
   (frameworks/register.md, sector-*.md)
@@ -142,12 +140,13 @@ searches, not from every line.
   pack)
 - Ramadan and national-day visual codes: held
   (library/j10/seasonal-visual-codes.md, uae-market/tone-imagery.md)
-- Local print and sign market: thin (uae.md). No vendor map or turnaround rules
+- Local print and sign market: held (library/m7/uae-print-and-sign-market.md);
+  no prices or turnaround table, quotes decide
 
 ### Tools
 **Tools**
-- Photoshop, Illustrator, InDesign: thin (tools.md). Tool pages; no feature
-  reference (owner pays)
+- Photoshop, Illustrator, InDesign: held
+  (library/m7/adobe-affinity-and-image-tools.md); owner pays, not run
 - Figma (variables, auto layout, components): held
   (library/f1/tools-figma-depth.md)
 - Canva (brand kit, magic tools): held (library/f1/tools-canva-depth.md)
@@ -160,28 +159,31 @@ searches, not from every line.
 **Choosing the approach**
 - Choosing a visual route for a brief: held (frameworks/make-then-filter.md,
   register.md)
-- Choosing format, medium and finish for a piece: thin (frameworks/formats.md,
-  playbooks/plan-a-media-piece.md). Specs held; weak on why not the alternatives
-- Choosing photo, illustration, AI or type-led imagery: thin
-  (playbooks/ai-images.md, frameworks/stock-look.md). No four-way choice rule
+- Choosing format, medium and finish for a piece: held
+  (library/m7/choosing-format-medium-finish.md)
+- Choosing photo, illustration, AI or type-led imagery: held
+  (library/m7/choosing-image-source.md)
 ## Tools a top practitioner uses
 
 Usable: yes means open-source, free, or already in LEDGER.md; owner means paid,
 needs the owner. Depth: whether the pack teaches it to vendor-documentation
 depth.
 
-- Figma. Usable: yes. Depth: thin. Free tier
-- Canva. Usable: yes. Depth: thin. Free tier; Canva MCP connected
-- Adobe Photoshop, Illustrator, InDesign. Usable: owner. Depth: thin. Paid
-- Affinity Designer, Photo, Publisher. Usable: owner. Depth: missing. Paid
-- Inkscape. Usable: yes. Depth: missing. Open source
-- Krita. Usable: yes. Depth: missing. Open source
-- GIMP. Usable: yes. Depth: missing. Open source
-- Scribus. Usable: yes. Depth: missing. Open source
+- Figma. Usable: yes. Depth: held (library/f1/tools-figma-depth.md)
+- Canva. Usable: yes. Depth: held (library/f1/tools-canva-depth.md)
+- Adobe Photoshop, Illustrator, InDesign. Usable: owner. Depth: held
+  (library/m7/adobe-affinity-and-image-tools.md). Paid
+- Affinity by Canva (free since Oct 2025). Usable: yes. Depth: held
+  (library/m7/adobe-affinity-and-image-tools.md)
+- Inkscape. Usable: yes. Depth: held (library/f1/tools-inkscape.md)
+- Krita. Usable: yes. Depth: held (library/f1/tools-krita-gimp.md)
+- GIMP. Usable: yes. Depth: held (library/f1/tools-krita-gimp.md)
+- Scribus. Usable: yes. Depth: held (library/f1/tools-scribus.md)
 - ImageMagick, Ghostscript, vtracer. Usable: yes. Depth: held. Open source
-- Midjourney. Usable: owner. Depth: missing. Paid
-- Flux and open image models. Usable: yes. Depth: thin. Via media-generation
-  pack
+- Midjourney. Usable: owner. Depth: held, terms unread
+  (library/m7/adobe-affinity-and-image-tools.md)
+- Flux and open image models. Usable: yes. Depth: held, licence read
+  (library/m7/adobe-affinity-and-image-tools.md)
 - Fontsource and Google Fonts. Usable: yes. Depth: held. Free; font-governance
 ## Ranked units (thin and missing, by UAE client need)
 

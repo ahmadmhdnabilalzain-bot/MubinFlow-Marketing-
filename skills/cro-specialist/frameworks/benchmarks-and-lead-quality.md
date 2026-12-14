@@ -11,10 +11,9 @@ target, or when volume and quality pull apart.
   from about 41,000 pages and 57 million conversions, Q4 2024 data
   and all Unbounce customers; the page itself notes that
   "conversion" differs by page and industry [S58]. Tier X.
-- LocaliQ: Google Ads average conversion rate 8.18% (leads divided by
-  clicks), industries from 2.64% (finance and insurance) to 16.22%
-  (animals and pets), USD, sample "thousands" of campaigns with no UAE
-  split [S59]. Tier X.
+- LocaliQ: a Google Ads conversion-rate study by industry (leads
+  divided by clicks), priced in USD, sample "thousands" of campaigns
+  with no UAE split; its figures are not carried here [S59]. Tier X.
 - Littledata, 458 Shopify stores, 90 days to late November 2026:
   median 1.4%, mean 2.0%, top 10% above 4.1%; mobile median 1.7%,
   desktop 1.3%; stores had at least 1,000 sessions and 90 purchases

@@ -68,6 +68,39 @@ lists its variants, the sources that showed them and the guess made.
 Variants go in the title, headings and body as natural wording; do not
 make one page per spelling.
 
+## Tool settings that change the numbers (read 2026-12-14)
+
+- Google Keyword Planner: forecasts refresh daily and use the last 7
+  to 10 days, adjusted for seasonality; keywords must be 80
+  characters or fewer and ten words or fewer; very low volume and
+  sensitive terms are not returned, so a missing term may mean "too
+  small to show", not "no demand" [S12201].
+- Set location to the UAE (or the emirate), then language to Arabic
+  or English as a separate run; an "All languages" run blends both
+  and hides the Arabic gap [judgment].
+- Google's own warning: real results depend on bid, budget, ad
+  quality and location, so planner numbers are planning inputs, not
+  a promise [S12201].
+- Search Console shows the queries real users typed; rare ones are
+  withheld [S19]. It is the only source of what the client already
+  gets; use planner and tools only for what it does not show.
+
+## Choosing the source of demand
+
+- Brief: site already has 6 months of Search Console. Start there:
+  queries with impressions and position 8 to 30 are the cheapest
+  gains. Does not fit a new site: no data.
+- Brief: new site or new service. Customer language (calls,
+  WhatsApp, reviews), autocomplete in both languages, then planner
+  to size. Why not tool-first: tools list words nobody at the client
+  uses.
+- Brief: paid search already runs. Use the search terms report, which
+  has real queries and counts, to seed organic.
+- Brief: B2B with tiny volume. Do not filter by volume; cluster by
+  intent and score by value per lead.
+- Brief: marketplace or video-led category. Add marketplace and video
+  suggestions; web volume understates demand.
+
 ## Decision points
 
 - Volume below 50 a month does not mean worthless: for a B2B firm one

@@ -83,3 +83,38 @@ contact confirmed.
 ## Effort
 
 12 minutes a complaint plus the client contact's time.
+
+## Advanced methods
+
+- Service-recovery order. Acknowledge first, fix second, explain third,
+  and keep the explanation to one sentence. Rule: the first reply
+  names the harm in the person's own words and a person and time. Depart
+  when the facts are not in: send the holding line and nothing more.
+  Trap: explaining the cause before the person feels heard.
+- Time boxes. Written in the quality gate: 60 minutes to acknowledge,
+  24 hours to a fix or a date. A miss is logged with the reason, and the
+  weekly report counts misses, not averages.
+- One public ask. The public thread carries one request (an order
+  number by private message). Trap: a second public question restarts
+  the argument and shows private data.
+- Cause log. Six cause classes feed the weekly report; three of the
+  same cause in a week go to the client contact as a process problem,
+  not a reply problem.
+- Review follow-up. After a fix, once ask whether the person would
+  update their review; Google's policy bars any reward or request to
+  remove one. [S12010]
+
+## Choosing
+
+- A fair complaint with a known fix: public acknowledgement, private
+  detail, public close. Not a private reply only: the thread shows
+  silence.
+- A mistaken complaint: one factual line with approved evidence. Not a
+  rebuttal: three replies start a second thread.
+- A complaint that names money, safety or health: hand up at once and
+  use the holding line. Not an improvised reply.
+- A repeat complainant: level 2 and a call. Not a fifth reply.
+- Abuse beside a real complaint: answer the real part, moderate the
+  abuse by rule. Not a hide of the whole comment.
+- Compensation: offered only after the client contact states the amount
+  in the thread. Not by the community manager.

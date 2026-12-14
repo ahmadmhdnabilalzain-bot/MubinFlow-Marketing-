@@ -57,6 +57,23 @@ After any URL change, update internal links to the final URL; a link to
 a redirecting URL wastes a hop, and linking to duplicates works against
 the canonical you chose. [S4][S12]
 
+## Choosing the structure
+
+- Brief: service firm with 10 to 30 pages. Flat: home, services,
+  locations, proof, contact; every page in the main menu or one click
+  below it. Why not deep silos: nothing to organise.
+- Brief: shop with 500 or more products. Category hierarchy up to
+  three levels, facets governed ([facets](duplicates-facets.md)),
+  breadcrumbs on every page. Why not tag pages for everything: crawl
+  waste.
+- Brief: bilingual site. Mirror the structure in both languages with
+  one URL per page per language; the switcher links the equivalent
+  page ([hreflang](../playbooks/hreflang-pairs.md)).
+- Brief: content-led site with 100 or more articles. Hub and spoke by
+  topic; hub pages hold the money links.
+- Brief: legacy site, many orphans. Link or retire before adding
+  pages ([pruning](pruning-consolidation.md)).
+
 ## Failure modes
 
 - Beautiful navigation, no links in content. Detect: top pages have

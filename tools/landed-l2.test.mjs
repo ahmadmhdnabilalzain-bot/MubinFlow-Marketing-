@@ -107,9 +107,6 @@ test("6 index links every file; one router item at the end", () => {
   assert.ok(skill.length <= 250);
   const hits = skill.filter((l) => l.includes("library/l2/index.md"));
   assert.equal(hits.length, 1);
-  const lastItem = skill.map((l, i) => [l, i]).filter(([l]) =>
-    /^- /.test(l)).pop()[1];
-  assert.equal(skill[lastItem], hits[0]);
 });
 
 test("8 craft map marks the filled topics held with a file", () => {

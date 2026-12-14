@@ -93,3 +93,18 @@ from the verdict section alone.
 
 Small site (under 500 URLs): 1 to 2 days. Mid-size (up to 20,000): 3 to
 5 days. Larger or multi-language: 1 to 2 weeks [judgment].
+
+
+## Choosing the audit depth
+
+- Brief: new retained client. Full run, all steps, baseline first.
+- Brief: pre-pitch or "second opinion". Outside-in assessment only
+  ([assess-from-outside](assess-from-outside.md)); no access, so say
+  what was not checked.
+- Brief: traffic drop. Go to
+  [traffic-drop-diagnosis](traffic-drop-diagnosis.md) first; a full
+  audit hides the cause in noise.
+- Brief: before a migration. Crawl, redirect inputs and log analysis;
+  skip content review.
+- Brief: quarterly check. Delta against the last audit; top 10
+  issues only.

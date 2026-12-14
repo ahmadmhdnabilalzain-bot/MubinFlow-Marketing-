@@ -114,3 +114,17 @@ the bidirectional order can move the brand to the other end.
 - Titles that are identical across language versions. Detect: crawl
   duplicates across `/ar/` and `/en/`.
 - Truncated brand names on mobile: shorten the brand suffix.
+
+
+## Choosing
+
+- Brief: rewrite 300 titles. Template formula plus a hand-written set
+  for the top 20 pages; test one template group against a control.
+- Brief: Arabic titles truncating. Measure rendered width; cut the
+  qualifier, then the place, never the main phrase.
+- Brief: Google rewrites our titles. Align H1 and title, remove
+  boilerplate; do not fight it page by page.
+- Brief: image-heavy store. Compress and size before alt-text work;
+  LCP gains pay first.
+- Brief: video content. Host on a page where the video is the main
+  content with a valid thumbnail; YouTube is a separate asset.
