@@ -1,0 +1,30 @@
+[
+  {
+    "id": "lantern",
+    "prompt": "hand-blown amber glass lantern with a brass frame, lit warm from inside, on a terracotta plaster ledge, editorial product photograph, soft natural window light, shallow depth of field, no text, no logos, no people",
+    "width": 1024,
+    "height": 1280,
+    "seed": 4101
+  },
+  {
+    "id": "cup",
+    "prompt": "thin white porcelain Arabic coffee cup with cardamom coffee, on a deep blue glazed tile, steam rising, editorial product photograph, soft natural window light, shallow depth of field, no text, no logos, no people",
+    "width": 1024,
+    "height": 1280,
+    "seed": 4102
+  },
+  {
+    "id": "tote",
+    "prompt": "heavy natural canvas market tote bag with leather handles, hanging on a pale pink plaster wall, editorial product photograph, soft natural window light, shallow depth of field, no text, no logos, no people",
+    "width": 1024,
+    "height": 1280,
+    "seed": 4103
+  },
+  {
+    "id": "rug",
+    "prompt": "flat-woven wool rug in sand and sunset orange stripes, seen from above on a stone floor, visible wool texture, editorial product photograph, soft natural window light, shallow depth of field, no text, no logos, no people",
+    "width": 1024,
+    "height": 1280,
+    "seed": 4104
+  }
+]
