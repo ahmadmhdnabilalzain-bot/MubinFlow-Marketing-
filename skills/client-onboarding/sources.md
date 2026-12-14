@@ -88,14 +88,7 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: partner sharing steps, only admins assign
-## S12
-- title: Add and manage Page admins
-- publisher: LinkedIn Help
-- url: https://www.linkedin.com/help/linkedin/answer/37594
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: Page admin roles, only a super admin adds admins
+
 ## S13
 - title: Campaign Manager user roles
 - publisher: LinkedIn Help
@@ -651,17 +644,6 @@
 - supports: account Admin or User; container Read, Edit, Approve, Publish;
   lockout and shared login warning
 
-## S12155
-- title: Verify your site ownership
-- publisher: Google Search Console Help
-- url: https://support.google.com/webmasters/answer/9008080
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: verified owner; multiple owners; domain property covers protocols
-  and subdomains; loss of the only owner removes all users; removing a token
-  unverifies
-
 ## S12156
 - title: Link accounts to your manager accounts
 - publisher: Google Ads Help
@@ -816,3 +798,146 @@
 - supports: several owners, one primary; managers cannot add or remove users;
   primary cannot leave before transfer; Google Groups not allowed;
   seven-day wait for new users
+
+## S37800
+- title: Verify your site ownership
+- publisher: Search Console Help
+- url: https://support.google.com/webmasters/answer/9008080
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: verification methods; HTML file and tag work for URL-prefix only;
+  DNS record is the only method for a Domain property and a URL-prefix DNS
+  check also verifies the Domain; root-domain verification covers subdomains,
+  not the reverse; file redirects within a domain allowed, to another domain
+  not; token must stay; child properties auto-verify; if all verified owners
+  lose access all users lose it
+
+## S37801
+- title: Add a website or platform property to Search Console
+- publisher: Search Console Help
+- url: https://support.google.com/webmasters/answer/34592
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: URL-prefix against Domain property scope with examples; platform
+  properties; up to 1,000 properties per account
+
+## S37802
+- title: Managing owners, users, and permissions
+- publisher: Search Console Help
+- url: https://support.google.com/webmasters/answer/7687615
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: verified against delegated owner; roles; limits of 100 non-owners
+  and 500 delegated plus verified owners; removing a user and unused ownership
+  tokens; groups cannot be added
+
+## S37803
+- title: Search Console API: Sites resource
+- publisher: Google for Developers
+- url: https://developers.google.com/webmaster-tools/v1/sites
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: siteUrl forms (URL prefix with trailing slash, sc-domain:, sc-
+  creator-profile:); permissionLevel values siteFullUser, siteOwner,
+  siteRestrictedUser, siteUnverifiedUser; platformProperty
+
+## S37804
+- title: Search Console API: sites.list
+- publisher: Google for Developers
+- url: https://developers.google.com/webmaster-tools/v1/sites/list
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: GET https://www.googleapis.com/webmasters/v3/sites; scopes
+  webmasters.readonly or webmasters; response siteEntry[] includes platform
+  properties
+
+## S37805
+- title: Set up BigQuery Export (GA4 export types and limits)
+- publisher: Analytics Help
+- url: https://support.google.com/analytics/answer/9358801
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: daily, fresh daily (360 only) and streaming; 1M events a day on
+  standard; streaming USD 0.05 per GB, about 600,000 events to the GB;
+  streaming excludes new-user traffic source fields, is best effort;
+  events_intraday table; sandbox mention; no re-export
+
+## S37806
+- title: BigQuery Export link steps, limits and failures
+- publisher: Analytics Help
+- url: https://support.google.com/analytics/answer/9823238
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Editor on property and OWNER on project; region choice and change
+  procedure; 1M daily limit and pause; payment method needed; first data
+  within 24 hours; failure causes including 10GB sandbox quota and time zone
+  change
+
+## S37807
+- title: BigQuery sandbox
+- publisher: Google Cloud Documentation
+- url: https://cloud.google.com/bigquery/docs/sandbox
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 10 GiB lifetime storage, 1 TiB free query a month, 60-day table
+  expiry, no streaming or DML, billingNotEnabled error
+
+## S37808
+- title: RFC 9989: DMARC
+- publisher: RFC Editor
+- url: https://www.rfc-editor.org/rfc/rfc9989.txt
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: tag table (t, psd, np, sp, adkim, aspf, rua, ruf, fo); adkim
+  default r; t=y lowers the applied policy one level; external report
+  destination TXT at <domain>._report._dmarc.<reporter-domain> with v=DMARC1;
+
+## S37809
+- title: LinkedIn Page admin roles permissions
+- publisher: LinkedIn Help
+- url: https://www.linkedin.com/help/linkedin/answer/a550647
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: three Page roles: super admin, content admin, analyst; permission
+  rows; Sponsored Content only through a Campaign Manager ad account
+
+## S37810
+- title: Paid media roles on your LinkedIn Page
+- publisher: LinkedIn Help
+- url: https://www.linkedin.com/help/linkedin/answer/a554540
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: paid media roles: Landing Pages admin, Lead Gen Forms manager,
+  Sponsored Content poster admin, and what each can do
+
+## S37811
+- title: Add admins on your LinkedIn Page
+- publisher: LinkedIn Help
+- url: https://www.linkedin.com/help/linkedin/answer/a569144
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: only a super admin adds; person must be a 1st, 2nd or 3rd-degree
+  connection and follow the Page; one Page role per person, several paid media
+  roles allowed; Showcase Pages not inherited
+
+## S37812
+- title: Limits on number of admins for a LinkedIn Page
+- publisher: LinkedIn Help
+- url: https://www.linkedin.com/help/linkedin/answer/a7485006
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: dynamic admin limit across all roles; pending requests, unverified
+  accounts and a daily limit block adding; wait 24 hours

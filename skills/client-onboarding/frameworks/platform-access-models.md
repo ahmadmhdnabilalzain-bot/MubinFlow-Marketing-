@@ -94,14 +94,24 @@ TikTok
   on ad accounts and Analyst for reporting-only users [S11].
 
 LinkedIn
-- Page roles: super admin, content admin, analyst; only a super admin
-  adds admins, and the person must be a connection who follows the
-  Page [S12]. Campaign Manager roles: billing admin, account
-  manager, campaign manager, creative manager, viewer; each ad
-  account must keep a billing admin [S13]. Ask for content admin and
-  campaign manager; the client keeps billing admin.
-- Consequence: each agency user needs a personal profile connected to
-  the client contact, so plan connection requests early [S12].
+- Page roles: super admin, content admin, analyst; one Page role per
+  person. Only a super admin adds admins, and the person must be a
+  1st, 2nd or 3rd-degree connection who follows the Page [S37809]
+  [S37811]. Paid media roles sit beside them: Sponsored Content
+  poster admin, Lead Gen Forms manager, Landing Pages admin; several
+  can be given to one person [S37810][S37811]. Campaign Manager
+  roles: billing admin, account manager, campaign manager, creative
+  manager, viewer; each ad account must keep a billing admin [S13].
+  Ask for content admin plus Sponsored Content poster and Lead Gen
+  Forms manager as the plan needs, and campaign manager; the client
+  keeps super admin and billing admin. Full list and what each role
+  can do: [LinkedIn set-up](setup-other-platforms.md) section 4 and
+  the platform-specs
+  [LinkedIn file](../../platform-specs/organic/linkedin.md).
+- Consequence: each agency user needs a verified personal profile; a
+  connection of any degree up to 3rd is enough, so plan the follow
+  and the invitation in week one, not at the first post [S37811]
+  [S37812].
 
 Shopify
 - Collaborator access: the agency submits a request using the store's

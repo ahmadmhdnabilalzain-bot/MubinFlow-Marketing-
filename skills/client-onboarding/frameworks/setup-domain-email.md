@@ -118,9 +118,13 @@ specification, RFC 9989 (May 2026) [S31200].
   `np` sets the policy for subdomains that do not exist; `fo` defaults
   to 0 and is ignored without `ruf` [S31200].
 - Reports sent to an address outside the domain need the receiving
-  domain to publish a `client.ae._report._dmarc.thirdparty` TXT record
-  with `v=DMARC1`, or the reports are not sent [S12151]. A report
-  service therefore asks the client's administrator for one more TXT.
+  domain to publish a TXT at `client.ae._report._dmarc.thirdparty.com`
+  with the value `v=DMARC1;`, or conforming receivers do not send them
+  [S37808]. The report service publishes that record in its own zone;
+  the client's administrator adds nothing for it. Ask the service to
+  confirm the record exists before relying on its mailbox.
+- Report fields (SPF scope, alignment values) and how to read a
+  report: the crm-email-specialist pack's `dmarc-reports` framework.
 - The standard is now RFC 9989, a Standards Track RFC that replaces
   RFC 7489; the big mailbox providers' sender rules are what make it
   binding in practice [S31200] [S5617]. Full rules, strict alignment
