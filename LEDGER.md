@@ -4960,3 +4960,13 @@ The owner's words are in
 - **Decided**: each extra name is quoted by the account manager
   before it is drafted; its price is open (lead recommends AED 50
   a name).
+
+### 4hy. Editable card template for more names (owner, 14 Dec)
+
+- **Owner**: the agency readies cards for three names and shares the
+  editable template, so the client or any print shop can change the
+  names later.
+- **Decided**: replaces 4hx's quote for extra names; no extra name
+  is charged. The template opens in common print-shop software,
+  keeps its styles and Arabic shaping, and names its fonts with
+  their licence so the client may use them.
