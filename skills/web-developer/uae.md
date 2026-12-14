@@ -90,14 +90,26 @@ What changes in this role in the UAE. General market facts live in the
 
 ## Hosting and speed for UAE visitors
 
-- Public-cloud regions near the UAE: AWS Middle East (UAE)
-  `me-central-1` (opt-in), Azure UAE North in Dubai and UAE Central in
-  Abu Dhabi (restricted access). [S119][S120] Google Cloud lists no
-  UAE region on the page read: the nearest region is outside the UAE.
-  [S121]
-- Cloudflare lists Dubai among its cities, so a CDN can serve from in
-  country. [S122] Test time to first byte from a UAE mobile network, not
-  just from a lab in Europe. [S3]
+- Public-cloud regions near the UAE, read 2026-12-14: AWS Middle East
+  (UAE) `me-central-1`, three availability zones, opt-in (the region
+  must be enabled in the account first); Azure UAE North in Dubai and
+  UAE Central in Abu Dhabi, where Microsoft says some regions are
+  restricted to specific customer scenarios and need an access
+  request [unverified: which of the two is restricted]. [S16118]
+  Google Cloud's locations page names no UAE region. [S121][S16118]
+- Cloudflare lists Dubai among 19 Middle East cities, so a CDN can
+  serve from in country; Shopify's own CDN is also backed by
+  Cloudflare. [S122][S16104] Test time to first byte from a UAE mobile
+  network, not just from a lab in Europe. [S3]
+- Plan limits of UAE web hosts (shared hosting storage, inodes, mail
+  caps): the pack names no host plan, so none is stated. Read the
+  client's plan page the same day before promising a size or a
+  feature. [judgment]
+- Cloudflare plan limits that bind a UAE site, read 2026-12-14: cache
+  rules 10 Free, 25 Pro; page rules 3 Free, 20 Pro; a cacheable file
+  up to 512 MB; Images Free 5,000 unique transformations a month.
+  Detail in [edge caching](library/j10/edge-caching.md).
+  [S16113][S16115][S16117]
 - Do not claim a data-residency position for a client; what the PDPL
   requires for cross-border transfer was not stated on the page read.
   [S105] Ask counsel.

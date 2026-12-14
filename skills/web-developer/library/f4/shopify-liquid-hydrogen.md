@@ -1,6 +1,7 @@
 # Shopify themes in code: Liquid, sections, Hydrogen
 
-Verified: 2026-12-13 (Shopify developer documentation read).
+Verified: 2026-12-14 (Shopify developer documentation re-read; the
+25 sections and 50 blocks limit confirmed, S16102).
 
 Use when: a Shopify store needs a custom section, a theme change in code, a
 speed fix in Liquid, an app-free feature, or a decision between the theme and a
