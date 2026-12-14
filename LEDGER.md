@@ -4907,3 +4907,14 @@ The owner's words are in
   year, margin about 56%). A site that needs the Pro plan costs
   about AED 1,100 a year, so it is quoted on its own line and never
   sold at AED 500. The domain name is the client's cost.
+
+### 4ht. Business cards inside the logo package (owner, 14 Dec)
+
+- **Owner**: once the client confirms the logo, the agency gives
+  three draft business card designs, inside the same AED 1,500
+  logo package (4ho).
+- **Decided**: the cards start only after the logo is confirmed;
+  three drafts, one chosen, both faces, English and Arabic, print-
+  ready files. Printing is not included. The costing analyst adds
+  the card work to the logo cost line and flags it if the package
+  passes half its price.
