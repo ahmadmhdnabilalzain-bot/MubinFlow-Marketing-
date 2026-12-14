@@ -14,11 +14,17 @@ Host rules for tools are in [tools](../tools.md).
 ### Posting
 
 - Instagram: API publishing needs a professional account and public
-  media URLs; the docs print both 100 and 50 posts per 24 hours, so
-  read `content_publishing_limit`; containers expire after 24
-  hours. [S54]
-- Facebook Pages: schedule from 10 minutes to 30 days (another page says
-  75). [S71][S72] The 30 API reels per 24 hours are in the
+  media URLs; the page (updated 20 Oct 2026, read 2026-12-14) still
+  prints 100 posts per 24 hours under Rate Limit and 50 under the
+  carousel limits, so plan with 50 and read `content_publishing_limit`
+  for the live figure. A carousel holds up to 20 items and counts as
+  one post; JPEG is the only image format; containers expire after
+  24 hours; poll `status_code` once a minute, five minutes at most.
+  [S54]
+- Facebook Pages: schedule from 10 minutes to 30 days; the Pages API
+  page read 2026-12-14 no longer mentions 75. [S71] The reels page
+  gives no scheduling range. [S72] The 30 API reels per 24 hours are
+  in the
   platform-specs pack, Facebook file.
 - Threads: 1,000 replies per 24 hours [S69]; the 250 posts per 24 hours
   are in the platform-specs pack, Pinterest and Threads file.

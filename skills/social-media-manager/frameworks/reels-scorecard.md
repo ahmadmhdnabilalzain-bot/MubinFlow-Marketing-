@@ -9,9 +9,13 @@ hold rates are in the measurement pack.
 
 ## The three diagnostics
 
-A 2026 industry survey quotes Instagram's head naming watch time, like
-rate and send rate as the Reels numbers that matter; read it as a
-second-hand statement, not a platform page. [S173] Instagram's own
+Instagram's head, Adam Mosseri, wrote on his own account on 21 January
+2025 that for connected reach (followers) and unconnected reach
+(non-followers) the top three ranking signals are watch time, likes
+and sends, so creators should watch average watch time, likes per
+reach and sends per reach; likes weigh slightly more for connected
+content and sends slightly more for unconnected. Read 2026-12-14.
+[S20310] A 2026 industry survey repeats it second-hand. [S173] Instagram's own
 pages confirm that watch time and retention feed reel recommendations,
 and the creator tools report views, watch time and interactions.
 [S159] Use the three as a scorecard:
@@ -19,11 +23,13 @@ and the creator tools report views, watch time and interactions.
 - Average watch time: total watch time divided by plays, read against
   reel length (watch time as a share of length is the fair comparison).
   [S159]
-- Like rate: likes divided by reach (viewers). [judgment]
+- Like rate: likes divided by reach (viewers). The head of Instagram
+  names likes per reach as a top signal, the more weighty for
+  followers. [S20310]
 - Send rate: shares or sends divided by reach. The survey recipe adds
   likes and sends over reach as one watchability and shareability
-  figure. [S173] Sends are the signal for non-follower reach
-  [judgment].
+  figure. [S173] Sends are slightly more important for non-follower
+  reach, by the head of Instagram's own wording. [S20310]
 
 Use viewers, not views, as the denominator, so a replayed reel does not
 flatter its rates. [S157] Name the denominator in the report.

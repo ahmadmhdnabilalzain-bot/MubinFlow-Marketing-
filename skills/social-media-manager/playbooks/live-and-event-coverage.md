@@ -31,8 +31,14 @@ film; say so in the plan.
    notifying anyone [S15008]. TikTok LIVE thresholds: its help
    centre and Creator Academy LIVE pages returned errors or empty
    pages on 2026-12-14 (four routes tried), so age and follower
-   minimums stay [unverified]; third-party sources disagree, so ask
-   the host to show the Go LIVE option in the app first.
+   minimums stay [unverified]; the LIVE Studio page does read: access
+   is checked in the app, its criteria vary by country and change
+   without notice [S20306]. Ask the host to show the Go LIVE option
+   in the app first. Facebook needs a 60-day account and 100
+   followers [S20303]; LinkedIn needs more than 150 followers or
+   connections, a 30-day account and a scheduled event [S20304]
+   [S20305]; settings are in the
+   [live settings file](../library/m6/live-settings-and-encoders.md).
 2. Plan: goal and metric (peak concurrent viewers, minutes watched,
    questions answered, leads), run of show in minutes, three prompts
    to restart conversation, the call to action, the plan B.
@@ -99,7 +105,7 @@ hour, and that is the last time anything may be filmed for live use.
 - Nothing is posted live after the approver's last hour, whatever the
   item; after it, only banked and pre-approved items go out.
 Worked (invented tea house near a night cycling festival): C = 25
-minutes, W = 30, P = 5; the owner approves until 22:00. Last live
+minutes, W = 30, P = 5; the client's approver signs off until 22:00. Last live
 filming time = 22:00 - 60 minutes = 21:00. An item filmed at 21:10 is
 not posted live; it joins the next morning's bank. The approver and a
 deputy are named for each hour; if the approver is out of reach, the

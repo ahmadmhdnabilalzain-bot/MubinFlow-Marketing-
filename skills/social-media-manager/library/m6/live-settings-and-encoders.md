@@ -40,14 +40,41 @@ the video only, not comments or likes. An account with removed
 content, or a new one, may be blocked from Live. The help page gives
 no bitrate, resolution or length cap: write "not read". [S19407]
 
-TikTok, LinkedIn and Facebook lives: their help pages refused or
-returned empty on 14 Dec 2026 (TikTok support, a Facebook help
-article not found), so this pack holds no eligibility, length or
-encoder figure for them. The agent opens the current help page on the
-day and copies who may go live, whether a stream key is allowed, the
-maximum length and the resolution cap; where not read, write "not
-read". LinkedIn Live and X routes can need an approved tool; confirm
-with the account before promising them. [judgment] [unverified]
+**Facebook (read 14 Dec 2026).** Live from a computer with streaming
+software needs an account at least 60 days old and a Page or
+professional-mode profile with at least 100 followers, plus task
+access to create content on a Page. Pick Streaming software in Live
+Producer; the stream key works for the current stream only, and once
+the encoder starts there are up to 5 hours to press Go live. A Page
+live is Public and cannot be changed; a minimum age and locations can
+be set. Technical sheet: keyframe every 2 s (4 s at most); RTMPS;
+H.264 Level 4.1 to 1080p at 30 fps, 4.2 for 1080p at 60 fps; CBR;
+16:9; progressive; AAC-LC stereo at 44.1 or 48 kHz, 128 to 256 kbps;
+at most 15 Mbps; at most 8 hours. The bitrate table on that page
+returned headings without figures: write "not read" for per-resolution
+bitrates. A developer page that said 4 hours returned 404 and is not
+used. [S20302] [S20303]
+
+**LinkedIn (read 14 Dec 2026).** There is no application: a profile
+or Page with more than 150 followers or connections, good standing,
+an account at least 30 days old and a base outside mainland China
+gets LinkedIn Live in the event format list after a review (create an
+event, or start one in a partner tool). It cannot stream from
+LinkedIn itself: use a partner tool, or custom RTMP ingest from any
+encoder. From 22 June 2026 every live must be scheduled first, even
+minutes before; the stream is public and recorded. [S20304] [S20305]
+
+**TikTok (read 14 Dec 2026).** On a PC, LIVE Studio needs LIVE access
+checked in the app's top right; the page lists account age, recent
+live time, followers and no recent suspension, and says the numbers
+vary by country and change without notice, so none is held here. A
+streamer from another platform applies by form and waits days.
+[S20306] The mobile help page (18 or over; 1,000 followers) did not
+load; those two figures stay [unverified]. Length and encoder limits
+are "not read".
+
+X lives need an approved tool: confirm with the account before
+promising them. [judgment] [unverified]
 
 ## Settings sheet
 

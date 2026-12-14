@@ -77,7 +77,7 @@ stopped in the first 15 minutes, on every channel:
 2. The client's tool owner stops each or switches it to a single
    neutral line approved in advance ("We have received your message;
    a person will reply"). The agent cannot reach another firm's
-   account; it asks the owner and logs who and when.
+   account; it asks the client's tool owner and logs who and when.
 3. A price list, an offer or a promotion must not answer a complaint.
 4. Restart is a release by the client.
 

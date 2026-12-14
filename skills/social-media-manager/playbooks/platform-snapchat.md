@@ -1,6 +1,6 @@
 # Playbook: Snapchat
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 ## Trigger
 
@@ -20,13 +20,16 @@ audience data first.
 - Spotlight content must also meet recommendation guidelines: allowed
   does not always mean recommended, and sensitive content may not be
   recommended to minors or new users. [S94]
-- Spotlight revenue: videos must be at least 30 seconds; eligibility
-  needs 50,000 followers, among other tests. [S95] Most local clients
-  will not qualify and need not care.
+- Spotlight revenue: by invitation only; a creator needs at least
+  50,000 followers and an eligible country, and a Spotlight must run at
+  least 30 seconds to earn; ads follow watch time. [S95] Most local
+  clients will not qualify and need not care.
 - API: the Public Profile API posts Spotlight as MP4 of 5 to 300
   seconds, description up to 160 characters, scheduling up to 30 days
-  ahead. [S96] Access is for approved partners; confirm before
-  promising automation. [S97]
+  ahead; upload in chunks of at most 32 MB; a caption holds 250
+  characters and a link sticker 40, neither with emoji. [S96] The API
+  serves partners who post for brands or creators; confirm access
+  before promising automation. [S97]
 
 ## The hook on Snapchat
 

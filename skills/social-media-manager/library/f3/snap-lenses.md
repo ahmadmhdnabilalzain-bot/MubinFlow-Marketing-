@@ -1,6 +1,6 @@
 # Snapchat Lenses: design and Lens Studio limits
 
-Verified: 2026-12-13
+Verified: 2026-12-14
 
 Extends [the Snapchat playbook](../../playbooks/platform-snapchat.md).
 
@@ -16,7 +16,9 @@ managing-director agent approves as spend.
 
 ## The hard limits (Lens Studio, for the Snapchat app)
 
-All from Snap's submission guidelines. [S5302]
+Read again on 2026-12-14 from Snap's Lens Studio submission
+guidelines (the docs moved to a new menu; the figures are unchanged).
+[S20300]
 
 - Frame rate: 27 FPS or more on iPhone 6 and up; 15 FPS or more on
   Galaxy S6 and up.
@@ -29,9 +31,16 @@ All from Snap's submission guidelines. [S5302]
   10 friends", and QR codes. Music needs the maker's own performance
   rights and royalties. Names or marks that suggest Snap's backing
   are refused.
-- Specs glasses are a different target: 45 FPS, 25 MB, no
-  experimental APIs. Do not brief them for a UAE client without the
-  managing-director agent's sign-off. [S5302]
+- Specs glasses are a different target: the earlier reading was
+  45 FPS, 25 MB, no experimental APIs [S5302]; the 2026-12-14 page
+  no longer lists them [unverified]. Do not brief them for a UAE
+  client without the managing-director agent's sign-off.
+- ChatGPT-integrated Lenses may not hold open questions or
+  back-and-forth chat, call another remote API, or ask for answers on
+  sensitive topics. [S20300]
+- Regulated products (tobacco, alcohol, gambling, pharmaceuticals,
+  weapons) are refused as ordinary Lenses; some may run as Sponsored
+  Lenses that meet Snap's ad policy. [S20300]
 
 ## Design rules: rule, start, depart, trap
 
@@ -48,7 +57,9 @@ All from Snap's submission guidelines. [S5302]
 - **Arabic**: any text is a texture; set it as right-to-left art, not
   typed on the fly, and proof it with the Arabic editor.
 - **Faces and dress**: no effect that mocks dress, hair or tattoos of
-  a culture, religion or nationality; the guidelines refuse it. [S5302]
+  a culture, religion or nationality; the guidelines refuse it, and
+  ask that a Lens work for every skin tone, face and body shape and
+  language. [S5302] [S20300]
 
 ## Lens Studio method (what the maker does)
 

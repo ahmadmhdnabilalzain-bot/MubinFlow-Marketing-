@@ -9,15 +9,26 @@ pure entertainment slots, where search plays no part [judgment].
 ## What each platform reads
 
 - Instagram: caption, alt text and the words in the profile name and
-  bio feed search; Instagram limits hashtags to five [S65]. Keyword
-  captions over tag blocks is the agency's rule [judgment]. Original
-  content is favoured over reposts. [S60]
+  bio feed search. Instagram's Help Center says up to 5 tags on a
+  post, and a comment with more than 5 tags will not post (read
+  2026-12-14). [S20311] Keyword captions over tag blocks is the
+  agency's rule [judgment]. Originality: from 30 April 2026 accounts
+  that mostly re-upload others' photos, carousels or reels are not
+  shown in recommendations; they return when a significant share of
+  the last 30 days is original, checked in Account Status, with an
+  appeal; a border, watermark, subtitles or a credit alone do not make
+  an edit original. [S60]
 - TikTok: search reads the caption, on-screen text, spoken words and
-  sounds. TikTok's own pages describe video information among the
-  recommendation inputs. [S79][S80] Treat the transcript as indexed
+  sounds. TikTok's own pages list the video's hashtags, soundtrack,
+  length, language, region and posting time among the recommendation
+  inputs, and viewers can filter keywords or hashtags out of their
+  feed. [S79][S80] Treat the transcript as indexed
   text: say the keyword aloud in the first sentence [judgment].
 - YouTube: title, description, thumbnail and chapters; Shorts and long
-  video have separate discovery paths. [S39][S40] Thumbnails: 16:9 for
+  video have separate discovery paths. YouTube says it favours no
+  format; ranking uses performance and viewer history, with average
+  view duration, average percentage viewed, likes and satisfaction
+  surveys as signals. [S39][S40] Thumbnails: 16:9 for
   videos, 9:16 for Shorts. [S155]
 - Google: videos and Reels can surface in results, and a Business
   Profile post can rank for local terms (see

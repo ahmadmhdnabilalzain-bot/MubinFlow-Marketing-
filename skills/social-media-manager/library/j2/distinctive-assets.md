@@ -42,8 +42,9 @@ secondary summary, not the book; tag [judgment] on any threshold.
 ## Run here
 
 Not run here: fame and uniqueness need a survey of category buyers, which
-needs the owner (a paid panel). The feed audit above can be run with the
-platform's own search and the last 30 posts.
+needs a paid panel (spend the managing-director agent approves). The
+feed audit above can be run with the platform's own search and the
+last 30 posts.
 
 ## Choosing
 

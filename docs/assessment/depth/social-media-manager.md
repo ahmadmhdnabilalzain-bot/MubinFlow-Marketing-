@@ -161,3 +161,34 @@ by id (404).
 - 2>3 frameworks/api-limits.md - X lines re-read; Choosing added
 - 2>2 library/f3 snap-lenses, tiktok-shop-and-live, humour-and-memes,
   craft-fanar-optics - owner wording only
+
+D84 (2026-12-14), read through the render tool and fetch_content: Snap
+Lens submission guidelines, TikTok LIVE Studio access, Facebook Live
+requirements and streaming-software help, LinkedIn Live criteria and
+overview, LinkedIn post, photo, document, video and schedule help,
+Facebook Pages API posts and Reels API, Facebook original-content news,
+Instagram content publishing, Snapchat and Threads developer pages,
+comment-hiding help (Instagram, Facebook, YouTube), scheduler API
+pages (Buffer, Sprout, Metricool, Blotato, Hootsuite), Mosseri's own
+ranking post. Unreadable: TikTok LIVE and Shop help, Later API, the
+Facebook developer live best-practice page (404), Firecrawl (credits).
+
+- 2>3 library/f3/snap-lenses.md - Specs line kept [unverified]
+- 2>3 playbooks/platform-linkedin.md - all facts re-read today
+- 2>3 playbooks/platform-facebook.md - API and help re-read
+- 2>3 playbooks/platform-threads.md - limits and tags re-read
+- 2>3 playbooks/platform-snapchat.md - Spotlight and API re-read
+- 2>3 frameworks/response-matrix.md - hide rules read per platform
+- 2>3 frameworks/reels-scorecard.md - first-hand quote replaces survey
+- 3>3 library/m6/live-settings-and-encoders.md - Facebook, LinkedIn read
+- 3>3 frameworks/api-limits.md - Instagram and Facebook lines re-read
+- 2>3 frameworks/social-seo.md - Help, TikTok, YouTube pages read
+- 2>3 playbooks/weekly-report.md - insight windows read
+- 2>2 tools.md - schedulers read; Later [unverified]; no Choosing
+- 2>2 library/f3/tiktok-shop-and-live.md - TikTok pages unreadable
+- 2>2 playbooks/live-and-event-coverage.md - TikTok figures unread
+- 2>2 library/f3/humour-and-memes.md - judgment only; no vendor page
+- 2>2 library/f3/craft-fanar-optics.md - example; no owner wording left
+- owner wording replaced: library/j2/distinctive-assets.md,
+  yearly-plan-qamar-gifts.md, m6/insights-catalogue.md, crisis.md,
+  live-and-event-coverage.md

@@ -1,6 +1,6 @@
 # Playbook: Facebook Pages
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 ## Trigger
 
@@ -18,11 +18,20 @@ Calendar, reels and photos, community rules.
   duplicated or lightly edited content is deprioritised in Feed and
   Reels, and repeat offenders can lose recommendation and
   monetisation. [S73]
-- API reels: 3 to 90 seconds, 9:16, 1080 x 1920 recommended, 24 to 60
-  frames per second. [S72]
-- API scheduling for Reels: more than 10 minutes and at most 29 days
-  ahead; the daily reel cap is in the platform-specs pack. [S72] For other
-  posts one page says 30 days and another 75; plan with 30. [S71]
+- Meta lists low-value edits of someone else's post (borders, added
+  captions, a changed speed) as unoriginal, and says repeat posting can
+  make an account non-recommendable and demonetised; it can be
+  appealed. [S73]
+- API reels: 3 to 90 seconds (60 at most for a reel shared as a Page
+  story), 9:16, 1080 x 1920 recommended, 540 x 960 minimum, 24 to 60
+  frames per second, H.264 or H.265, AAC from 128 kbps. [S72] At most
+  30 API-published reels in 24 hours, and 10 collaborator invitations
+  per Page in 24 hours. [S72] The reels page, read 2026-12-14, gives
+  no scheduling range: the earlier "10 minutes to 29 days" is
+  [unverified].
+- API feed posts: the publish time must lie 10 minutes to 30 days after
+  the request; the earlier "75 days" reading is gone from the page, so
+  plan with 30. [S71]
 - Facebook Page posts can be scheduled between 20 minutes and 29 days
   ahead. [S148] The Business Suite comment keyword filters were not
   read on a page; check the tool. [unverified]
@@ -53,7 +62,9 @@ the response matrix.
   access can create and edit them. [S148]
 - Give the agency Task access, not Facebook access: a task role can
   schedule without owning the Page, and ends cleanly when the contract
-  does [judgment].
+  does [judgment]. Trap: Meta's help says a person with Task access
+  cannot hide comments on Page posts, so a moderation duty needs
+  Facebook access or a client who hides. [S20308]
 
 ## Advanced methods
 

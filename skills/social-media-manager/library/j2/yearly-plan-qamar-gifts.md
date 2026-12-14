@@ -39,7 +39,8 @@ are not shown to be there.
 
 ## Not done
 
-No survey of fame and uniqueness: it needs the owner's budget.
+No survey of fame and uniqueness: it needs a paid panel, which the
+managing-director agent approves.
 
 ## Notes on the example
 
