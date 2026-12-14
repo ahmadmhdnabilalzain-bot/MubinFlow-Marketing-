@@ -47,20 +47,42 @@ and Fraunces (OFL), so the voice is tidier; the mechanics match.
 The captures did not show a type-on-path or view-transition move on the
 pages captured; those two demos come from the platform docs [S39402].
 
+## Round 2: one screenshot idea per demo
+
+Each demo now opens on one full-viewport set piece (stills in
+`shots/`, live pointer frames `shots/live-*`):
+
+- 01 lens wall: three rows of STRETCH, each letter's wght (100 to 1000)
+  and wdth (112 to 151) set by distance to the cursor, each row then
+  scaled (`transform: scale(innerWidth / offsetWidth)`) to span the
+  screen. Rows in cream, ink and lime grounds. `lib/wall.js`.
+- 02 inverting wall: six marquee rows, filled and outlined, twice; the
+  top copy is inverted and clipped by `clip-path: circle(r at x y)`
+  that follows the pointer. Both copies get identical marquee state so
+  they never drift apart. No layout is animated.
+- 03 spiral: text on a clockwise spiral (3.1 turns, 470 to 120). The
+  glyphs sit on the outer, fanning side of every bend, so nothing
+  crowds; scroll moves `startOffset` in px (about -2400 over the
+  section). Fixes the round-1 S-curve.
+- 05 Arabic wall: three bands, one whole word each, scaled to the full
+  width; the same lens drives wght 250 to 900 and wdth 62 to 100 per
+  word. Idle drift on touch and when the pointer has not moved.
+
+Phone: 01 cuts the word in two (STRE / TCH) over six rows so letters
+stay tall; 02 uses a larger type size; touch plays the idle drift.
+Reduced motion: lens parked at mid values, no marquee, spiral static.
+Pitfall: a grid item with an `auto` column grows the layout viewport on
+phones; use `minmax(0, 1fr)` or `isMobile` reports a wider screen.
+
 ## Side by side, honestly
 
-Compared with my own DIKO and Joyco captures only (other atlas entries
-not re-opened). None of the four type demos would sit on DIKO's page:
-
-- 01 against the DIKO wordmark: same scale and edge-to-edge idea, but
-  theirs is a custom, rough-cut face with a mascot; ours is a clean
-  grotesque with a readout. Competent, not memorable.
-- 02 against the solid and outline rows: the mechanics match. Missing:
-  the illustrated icons between words and a new ground every band.
-- 03: no captured reference has it. Path text still crowds on tight
-  bends; fine for a feature, not tier 1.
-- 05: no Arabic reference in the atlas. Correct and readable, plain.
-Demo 04 waits for its product photographs (`jobs.json`).
+Against my DIKO and Joyco captures (the other atlas entries were not
+re-opened). 02 comes closest: same wall of solid and outline rows, plus
+a lens, but no illustrated icons between words. 01 and 05 are bold
+full-bleed set pieces with a real interaction, yet type only, with no
+character or imagery. 03 is striking and unique, with nothing to match.
+I judge 02 close enough to sit beside DIKO's rows, not above them; this
+is my own judgement from stills and a few live frames, not a review.
 
 ## 1. Variable axes: `01-axes`
 

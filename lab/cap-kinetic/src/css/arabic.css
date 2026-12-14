@@ -68,3 +68,38 @@ html[dir="rtl"] .line { padding-block: 0.3em; margin-block: -0.3em; }
   .track { font-size: 20vw; }
   .lead { font-size: 8.4vw; }
 }
+
+.wall {
+  position: relative;
+  padding-top: 40px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.wrow {
+  overflow: clip;
+  display: flex;
+  align-items: center;
+  height: min(56svh, 52vw);
+}
+.wrow:nth-of-type(1) { background: var(--lime); color: var(--ink); }
+.wrow:nth-of-type(2) { background: var(--blue); color: var(--cream); }
+.wrow:nth-of-type(3) { background: var(--tomato); color: var(--ink); }
+.w {
+  width: max-content;
+  transform-origin: right center;
+  font-size: min(58svh, 40vw);
+  line-height: 1.3;
+  white-space: nowrap;
+  font-stretch: 100%;
+  font-variation-settings: "wght" var(--wght, 500), "wdth" var(--wdth, 100);
+}
+.wallnote {
+  position: absolute;
+  left: var(--gutter);
+  bottom: 12px;
+  z-index: 3;
+  margin: 0;
+  background: var(--ink);
+  color: var(--cream);
+  padding: 4px 8px;
+}
