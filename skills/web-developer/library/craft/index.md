@@ -87,3 +87,6 @@ then replace every copy string and image slot before building.
 - [Spatial hero](spatial-starter.md): read for a 3D spatial hero in
   React Three Fiber with a scroll camera rail; starter
   `spatial-starter`.
+- [Glass hero](cap-layoutsys.md): read for a refractive glass glyph
+  hero with an edge-to-edge headline that fits every width; starter
+  `hero-glass-starter`.

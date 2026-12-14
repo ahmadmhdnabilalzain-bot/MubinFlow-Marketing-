@@ -1,8 +1,7 @@
 # Art-directed imagery: generated photographs, graded in the page
 
 Verified: 2026-12-14. Starter: `templates/imagery-starter/` in this
-pack (a Vite project; see its README.md). Stills of it with test
-photographs are in `lab/cap-imagery/shots/` (for the lead).
+pack (a Vite project; see its README.md).
 
 ## Technique
 
