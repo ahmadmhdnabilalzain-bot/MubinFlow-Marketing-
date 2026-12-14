@@ -12,6 +12,22 @@ evidence, signed off by the operations-manager.
 
 Run on staging; repeat the smoke part on live after release.
 
+## Order of the run (long tasks first)
+
+1. List every check with its run time: link crawl, throttled-mobile
+   traces and scans (minutes), form and tracking tests (minutes of
+   hands-on work), content and language reads (short).
+2. Start the long, unattended ones first: the crawl (step 3), the
+   throttled traces (step 6) and the accessibility scan (step 7).
+3. While they run, do the hands-on checks (steps 4, 5, 8 to 11).
+4. Read each trace longest task first: a task over 50 ms on the main
+   thread is a long task; fix the longest, re-run, then the next.
+   Done when the top task is under 50 ms or its cause is logged.
+Worked case: crawl 12 min, three traces 6 min, scan 4 min, forms and
+tracking 40 min by hand. Started first, the three jobs finish inside
+the 40 minutes; run in step order, the day grows by 22 minutes.
+[judgment, arithmetic]
+
 ## Steps
 
 1. **Freeze.** Note the build version and commit. Done when the report
@@ -46,6 +62,13 @@ Run on staging; repeat the smoke part on live after release.
 7. **Accessibility.** Automated scan plus keyboard, 200% zoom and a
    screen reader pass: [accessibility](../frameworks/accessibility-aa.md).
    Done when no failure in the six common categories remains. [S11]
+   Pause rule, WCAG 2.2.2 (Level A): anything that moves, blinks or
+   scrolls by itself, lasts over five seconds and sits beside other
+   content (hero loop, ticker, carousel, scene) has a pause, stop or
+   hide control; auto-updating content has one or a frequency
+   control. Done when each such item shows its control, reached by
+   keyboard before the item ends. [S39111]
+   [3D and motion](../library/rich/accessibility-3d-motion.md)
 8. **Language and direction**: Arabic and English render, switch keeps
    the page, `lang` and `dir` correct, no mixed-direction glitches.
 9. **Search basics**: one h1, title, description, canonical,
