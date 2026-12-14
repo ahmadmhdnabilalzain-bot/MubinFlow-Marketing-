@@ -1,6 +1,9 @@
 # CSP and security hardening
 
 Verified: 2026-12-14 (MDN, web.dev, OWASP pages read; script run here).
+Re-read 2026-12-14 and settings checked line by line against the
+pages: MDN CSP guide, web.dev strict CSP, Permissions-Policy, npm
+audit, SRI [S20620][S20621][S20622][S20623][S20624].
 
 Use when: a site needs a Content Security Policy (CSP), a header review,
 third-party script control or a dependency audit. Not for: form abuse
@@ -32,8 +35,16 @@ headers from "Other headers"; the choice from "Choosing".
   is public; cache and nonce cannot share one page. [judgment]
 - Trap: `'unsafe-inline'` beside a nonce is ignored by modern browsers
   but is added for old ones; alone it defeats the policy. [S8600][S8601]
-- Send it as a header. `frame-ancestors` and reporting do not work in a
-  meta tag. [S8600]
+- Send it as a header, on every response, not only the main document.
+  A meta tag is allowed for a static single-page app with no server
+  control but "does not support all CSP features"; `frame-ancestors`
+  and reporting are among those lost. [S8600][S20620]
+- web.dev's basic strict policy is `script-src 'nonce-{RANDOM}'
+  'strict-dynamic'; object-src 'none'; base-uri 'none';` and it adds
+  that the basic form "needs some tweaks" for Safari and older
+  browsers; read its fallback section before launch. [S20621]
+- `frame-ancestors 'none'` unless the page must be embedded; a tag
+  list there takes only schemes, hosts and `'self'`. [S20620]
 
 ## Report-only first
 
@@ -43,9 +54,11 @@ headers from "Other headers"; the choice from "Choosing".
    blocked URL; most are extensions, which you ignore, and old tags,
    which you fix or remove.
 3. Switch to enforcing. Keep the report endpoint on. [S8603]
-- `report-uri` is the older reporting directive with another JSON
-  format; send `report-to` and keep `report-uri` only if a reporter
-  needs it. [S8600]
+- MDN's current advice: declare an endpoint with the
+  `Reporting-Endpoints` header (`csp-endpoint="https://.../csp"`), name
+  it in `report-to`, and keep the deprecated `report-uri` as well
+  "until report-to is supported in all browsers". The two use
+  different report formats. [S8600][S20620]
 - Trap: enforcing on launch day with no report-only week; the first
   sign of a break is a client message that the form is dead.
 
@@ -66,18 +79,23 @@ headers from "Other headers"; the choice from "Choosing".
 
 - `Permissions-Policy`: switch off features the site never uses
   (camera, microphone, geolocation), per directive. The set is
-  [judgment]; the syntax is [S8604].
+  [judgment]; the syntax is [S8604]. Form: `Permissions-Policy:
+  camera=(), microphone=(), geolocation=(self)`; `()` switches the
+  feature off everywhere, `self` allows the same origin only, `*`
+  all origins. An optional `;report-to=<endpoint>` follows each
+  allowlist. [S20622]
 - Cookies, HSTS, `nosniff` and referrer values are in
   [security basics](../../frameworks/security-basics.md).
 
 ## Dependencies
 
 - `npm audit` asks the registry for known vulnerabilities in the
-  lockfile; it needs a lockfile. In CI set `--audit-level` to the
+  lockfile; it needs a lockfile. By default it exits non-zero if any
+  vulnerability is found. [S20623] In CI set `--audit-level` to the
   lowest level that should fail the build; the option changes the exit
   code, not the report. [S8619]
 - `npm audit signatures` checks registry signatures of what you
-  installed. [S8619]
+  installed. [S8619][S20623]
 - Rule: fix by upgrade; override a transitive package only with a note
   of why and when to remove it. A finding in a dev-only tool that
   never ships is a lower priority than one in the shipped bundle.
@@ -90,7 +108,8 @@ headers from "Other headers"; the choice from "Choosing".
   exit 1. Its test passes (4 cases).
 - An SRI hash made with `openssl dgst -sha384 -binary app.js |
   openssl base64 -A` gave a `sha384-...` string of the form [S8602]
-  expects. Not run: a live report endpoint; npm audit (no project).
+  expects; the page allows the prefixes sha256, sha384 and sha512.
+  [S20624] Not run: a live report endpoint; npm audit (no project).
 
 ## Choosing
 

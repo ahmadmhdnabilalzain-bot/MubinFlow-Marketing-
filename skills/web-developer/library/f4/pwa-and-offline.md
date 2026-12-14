@@ -2,6 +2,8 @@
 
 Verified: 2026-12-13 (MDN, Workbox, Cloudflare pages read; a service
 worker run here in Chromium).
+Re-read 2026-12-14: MDN installability, service worker, manifest,
+Workbox and Cloudflare pages [S20603][S20604][S20606][S20607].
 
 Use when: a client asks for "an app" without the app stores, an installable
 site, offline pages, or faster repeat visits; or a service worker is already
@@ -17,7 +19,8 @@ safety from "Update and escape hatches"; the choice from "Choosing".
 
 - Rule: a PWA is a normal site plus a web app manifest and a service
   worker; it needs HTTPS, because service workers run only on secure
-  origins. [S5464]
+  origins; `localhost` and `127.0.0.1` count for testing. [S5464]
+  [S20604]
 - Fits: repeat-use tools (a booking page, a loyalty card, a menu used
   at tables), field staff with poor signal, a catalogue browsed
   offline. Misfit: a brochure site visited once; a service worker adds
@@ -35,6 +38,14 @@ safety from "Update and escape hatches"; the choice from "Choosing".
 - Rule: the web app manifest is a JSON file linked from the page; it
   gives the name, icons, start URL and display mode (`display`,
   `display_override`) that decide how the installed app looks. [S5465]
+- Installable in Chrome, Edge and Samsung Internet needs `name` or
+  `short_name`, an `icons` list holding a 192 px and a 512 px icon,
+  `start_url`, `display` or `display_override`, and
+  `prefer_related_applications` false or absent. MDN recommends an
+  `id` as well, so the app identity survives a `start_url` change.
+  [S20604][S20605]
+- On Android only, `description` and `screenshots` show in the install
+  prompt. [S20604]
 - Starting point: `name`, `short_name`, `start_url` with a tracking
   parameter you can filter, `scope`, `display: "standalone"`,
   `theme_color`, `background_color`, icons at 192 and 512 px plus a
@@ -49,7 +60,9 @@ safety from "Update and escape hatches"; the choice from "Choosing".
   version (cache the shell here); `activate` fires when the old worker
   is gone (clean old caches here); `fetch` intercepts requests inside
   the worker's scope. A new worker waits until old tabs close unless
-  you take control on purpose. [S5464]
+  you take control on purpose (`skipWaiting()`). A first-time worker
+  does not control the page that registered it until a reload.
+  [S5464][S20603]
 - Scope is the path of the worker file by default; place it at the
   site root to control the whole site.
 - Ran here: in Chromium on `localhost` (a secure context) a worker
@@ -66,7 +79,7 @@ safety from "Update and escape hatches"; the choice from "Choosing".
 - Rule: pick a strategy per request type, not one for all. Workbox
   documents the standard set: cache only, network only, cache first
   falling back to network, network first falling back to cache, and
-  stale-while-revalidate. [S5466]
+  stale-while-revalidate. [S5466][S20606]
 - Starting point: static assets with hashed names: cache first.
   HTML pages: network first with a short timeout, offline page as
   fallback. API reads that tolerate age (a menu): stale while
@@ -80,9 +93,12 @@ safety from "Update and escape hatches"; the choice from "Choosing".
   shows the last person's data.
 - Trap: caching 404 or error responses as if good. Cache only
   `response.ok`.
-- Trap: a CDN also caches. Cloudflare's default behaviour caches
-  static file types and not HTML; a worker and a CDN together can
-  serve a page stale twice. Write which layer owns freshness. [S5467]
+- Trap: a CDN also caches. Cloudflare caches by file extension,
+  not MIME type, and not HTML or JSON by default (read 2026-12-14);
+  an Edge Cache TTL rule overrides origin headers; a worker and a
+  CDN together can
+  serve a page stale twice. Write which layer owns freshness.
+  [S5467][S20607]
 
 ## Update and escape hatches
 

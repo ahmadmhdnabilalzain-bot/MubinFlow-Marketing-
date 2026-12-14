@@ -1,6 +1,8 @@
 # Modern CSS: layers, containers, subgrid, :has, nesting, anchors
 
 Verified: 2026-12-13 (MDN pages read; features run in Chromium 158).
+Re-read 2026-12-14: MDN pages and the Baseline data (web-features
+3.50.0) [S20600][S20601]; support numbers below come from that read.
 
 Use when: writing or reviewing the CSS of a build, fixing a cascade fight,
 making a component work in any column, or deciding whether a new CSS feature is
@@ -20,6 +22,8 @@ the choice from "Choosing".
   `@layer reset, tokens, base, components, utilities, overrides;`. A
   later layer beats an earlier one whatever the selector's specificity.
   [S5401]
+- Support: Baseline widely available (Chrome 99, Firefox 97, Safari
+  15.4; all three since March 2022). [S20600][S20601]
 - Unlayered CSS beats every layer for normal declarations. So put
   third-party CSS inside a layer (`@import url(x.css) layer(vendor);`)
   and keep your own in later layers. [S5401]
@@ -42,6 +46,8 @@ the choice from "Choosing".
   `container-type: inline-size` on the wrapper applies layout, style
   and inline-size containment to it; then `@container (min-width: 28rem)`
   styles the children. [S5400]
+- Support: Baseline widely available; Chrome and Edge 105, Firefox
+  110, Safari 16 (all three since February 2023). [S20601]
 - Starting point: name every container (`container-name: card`) and
   query by name; use `cqi` units for type that scales with the card.
 - Trap: the container cannot size itself from its children on the
@@ -68,19 +74,23 @@ the choice from "Choosing".
   the spanned tracks overflows or squashes. Span enough tracks. [S5403]
 - Trap: gap is inherited but can be overridden; check Arabic and
   English cards share the same row alignment (logical properties).
-- Baseline: available across browsers since September 2023. [S5403]
+- Baseline: available across browsers since September 2023, widely
+  available (Chrome 117, Firefox 71, Safari 16). [S5403][S20601]
 
 ## The :has selector
 
 - Rule: style a parent from its child state: `.field:has(:invalid)`,
   `.card:has(img)`, `form:has(:checked)`. It is available across
-  browsers since December 2023. [S5402]
+  browsers since December 2023 (Chrome 105, Firefox 121, Safari
+  15.4) and is widely available. [S5402][S20601]
 - Starting point: use it for state that used to need script (a label
   that reacts to a checked box, a card layout that changes when it has
   no image).
 - Trap: the argument is not forgiving. If one branch of a selector list
   is unsupported or invalid the whole rule fails, so keep `:has()`
-  selectors in their own rule. [S5402]
+  selectors in their own rule. MDN: where `:has()` is unsupported the
+  whole block fails, unless it sits in a forgiving list (`:is()`,
+  `:where()`). [S5402][S20602]
 - Trap: `:has()` cannot nest inside `:has()`, and pseudo-elements are
   not valid inside it. [S5402]
 - Trap: a broad anchor such as `body:has(.menu-open)` forces the
@@ -97,6 +107,8 @@ the choice from "Choosing".
   (an `&` inside `:is()` takes the most specific argument). A flat
   layer rule that "should win" can still lose. Read the specificity
   note before nesting inside a layer. [S5404]
+- Support: Baseline since December 2023 (Chrome and Edge 120, Firefox
+  117, Safari 17.2), widely available. [S20601]
 - Ran here: `.n { & .m {...} }` applied in Chromium.
 
 ## Anchor positioning
@@ -107,8 +119,12 @@ the choice from "Choosing".
   it would overflow. [S5405]
 - Starting point: use it with the `popover` attribute so focus, Esc and
   the top layer come from the platform.
-- Trap: check the browser table on MDN before relying on it; it is a
-  newer module. Ship a fallback: absolute position from the trigger's
+- Support (read 2026-12-14): Baseline newly available since 8 December
+  2026: Chrome and Edge 157, Firefox 162, Safari 27. The popover
+  attribute is newly available since January 2025 (Chrome 116,
+  Firefox 125, Safari 17, iPhone 18.3). [S20601]
+- Trap: a visitor on an older iPhone or Firefox has no anchor support
+  for months. Ship a fallback: absolute position from the trigger's
   wrapper, inside `@supports not (position-area: top)`. [S5405]
 - Ran here: Chromium 158 reported `anchor-name`, `position-area`,
   `popover` supported. Run `CSS.supports` in the visitor browsers you
