@@ -46,6 +46,55 @@ regularly, or that sits in a prohibited paid category (see below).
    C2PA credentials. [S89][S90]
 7. Publish and log; check comments in the first hour.
 
+## Re-read 2026-12-14 and what it changes
+
+- The Transparency page lists five steps: select videos that passed
+  initial moderation, predict the chance of each interaction (like,
+  share, comment, skip), rank by the combined score, a similarity
+  check, then recommendation rules (for example, content from creators
+  in the viewer's region). The similarity check replaces videos that
+  are too alike, "for example, they use the same sound". [S79]
+  Consequence: a run of near-identical videos with one sound competes
+  with itself; vary the hook, scene and sound across a week
+  [judgment].
+- The Content Sharing Guidelines (updated 2026-11-30) say the Content
+  Posting API now supports photos, that apps may not add a brand
+  name, logo, link or promotional text to shared content, and that an
+  unaudited client posts private content only. [S81]
+- Comment tools: bulk delete up to 100 comments from the Filters
+  button or by press and hold; blocking stops a person viewing your
+  videos and messaging you. [S12022] The ads-side help pages (comment
+  filters, disclosure, commercial music) did not load when rendered, so
+  those steps above are from the earlier read.
+
+## Advanced methods
+
+- Hook ladder. Make three versions of one idea: a spoken claim, a
+  visual-first opening and a text-first opening; post across a week and
+  compare hook rate (see [hooks](../frameworks/hooks.md)) above the
+  sample floor in [social metrics](../frameworks/social-metrics.md).
+- Sound plan. Business accounts see only commercial sounds [S88]; plan
+  two original sounds (voice, brand audio) per month so repeats do not
+  trip the similarity check, and record the sound licence in the log.
+- Search-led captions. The caption states what the video is in the
+  viewer's words [S79]; Arabic and English each in own line.
+- Comment replies as content. Reply to a question with a video only
+  when three people asked it; log the question source.
+
+## Choosing
+
+- Discovery of new buyers, a team that can film weekly: TikTok. Not a
+  client who cannot film regularly or sits in a prohibited paid
+  category.
+- A product with a visible use: show the use in frame one. Not a slide
+  show of stills: a hook needs motion or a person [judgment].
+- A launch with a fixed date: a three-version hook test the week before.
+  Not one version posted once.
+- An agency that wants to automate posting: TikTok's own scheduler or
+  an audited partner. Not a home-built uploader. [S81]
+- A clinic or advisory firm: organic educational posts only. Not
+  branded content or paid creators. [S86]
+
 ## Prohibited paid categories
 
 TikTok's branded content policy lists prohibited industries that

@@ -86,6 +86,65 @@ four scheduled and four live reels of one format, compare median
 reach in 72 hours; a gap under 20% is noise at that size [judgment].
 Result: to measure in the first real job.
 
+## Settings reference, re-read 2026-12-14
+
+Each value below was read again on the Help page named; the figures in
+"Format facts" held.
+
+- Reel cover: 420 x 654 px (1:1.55); a cover cannot be edited after
+  upload, so choose it before posting. Turn on "Upload at highest
+  quality" in Media quality for brand work; it uploads slower. [S135]
+- Scheduling: public account, 25 posts a day, 30 days ahead; the post
+  keeps the privacy settings set at scheduling. [S145]
+- Trial reels: professional account with 200 followers or personal with
+  1,000; lose recommendation eligibility and you lose trials. Re-using
+  content you shared before can limit reach. [S144]
+- Insights: a 90-day window; audience demographics need reach over 100
+  accounts and a preset timeframe, so a quiet account must pick 30 or
+  90 days. Views count plays and repeats; viewers are unique accounts.
+  [S157]
+- Comment controls: everyone can comment by default; limit to people you
+  follow, followers, or both; or switch comments off per account.
+  "Hide unwanted comments" is on by default and hides likely abusive
+  words and emojis; hidden comments still count in the total and the
+  author is not told. "Hide unwanted message requests" is off by
+  default and sends likely scams to the spam folder. Hidden Words takes
+  words, phrases, numbers and emojis, separated by commas. Manual hide
+  works only on your own posts, from the mobile app. [S12020]
+- Restrict: a restricted person's new comments show only to them until
+  you approve; you get no notification; their messages move to Message
+  Requests and they cannot see when you are online or have read. [S12021]
+
+## Advanced methods
+
+- Cover-first grid. Set the cover before posting since it cannot be
+  edited; design the 1:1.55 cover so the profile grid crop still reads.
+- Trial, then release. Use a trial reel for one hook change; promote to
+  followers only after 24 hours of insights. Rule: one change per trial.
+  Trap: a trial of a re-used clip gets limited reach, so test a fresh
+  cut. [S144]
+- Filter before launch. Seed Hidden Words from the client's last 90
+  days of hidden comments, in Arabic, English and Arabizi, before a
+  launch; review the hidden queue daily for the first week.
+- Restrict before block. Restrict a heckler first: the person sees
+  nothing change, you keep control, and nothing becomes a story.
+  Escalate to block, by the community-manager pack's moderation ladder,
+  only on a documented pattern.
+
+## Choosing
+
+- New hook or format on an account of 200 followers or more: a trial
+  reel. Not a standard reel: it risks the follower baseline.
+- A launch week with a team away: scheduled posts plus hidden-words
+  filters. Not live posting with no cover: scheduled content cannot
+  carry product tags or collabs. [S145]
+- A hostile commenter who is also a customer: restrict. Not block: a
+  block ends the conversation and may start a story.
+- A quiet account asking for demographics: a 30 or 90 day preset. Not
+  the 7-day view, which needs reach over 100.
+- Reach goal: reels. Trust goal: carousels and stories. Action goal:
+  stories with the link sticker. Not one format for all three jobs.
+
 ## By stage and by format
 
 - New or under 1,000 followers, or past 1,000: see
