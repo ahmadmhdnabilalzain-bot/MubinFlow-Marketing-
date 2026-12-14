@@ -486,9 +486,14 @@ page was opened.
 - publisher: Meta for Developers
 - url: https://developers.facebook.com/docs/instagram-platform/content-publishing/
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
-- supports: IG API limits, media types, requirements
+- supports: IG API limits, media types, requirements; re-read 2026-12-14, page
+  updated 20 Oct 2026: Rate Limit section says 100 API-published posts per 24
+  hours, carousel counts as one; the carousel Limitations list says 50 in 24
+  hours; carousel holds up to 20 items; JPEG only; containers expire after 24
+  hours; status_code polled once a minute for 5 minutes at most;
+  is_ai_generated flag; paid-partnership label with at most 2 sponsors
 
 ## S55
 - title: Instagram Messaging API (Instagram Login)
