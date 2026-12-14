@@ -5398,3 +5398,13 @@ The owner's words are in
   correction under 4iz; the scroll-to-camera link uses Lenis directly.
   The hero object is refractive glass typography, not a blob (4ix).
   The owner gets a live link to the built hero.
+
+### 4jc. Do whatever is needed to upgrade the agent (owner, 14 Dec)
+
+- **Owner**: "Do whatever is needed. Our agent need to be upgraded
+  big time." Given in answer to the Secure-cloud GPU question.
+- **Decided**: one Secure-cloud RTX 4090 (0.89 USD/h) replaces the
+  community pods, three of which could not run CUDA (about 0.15 USD
+  spent). The lead takes the technical steps the upgrade needs
+  without asking. The 8 USD Runpod cap stands as the spending
+  guard-rail; going past it still goes back to the owner.
