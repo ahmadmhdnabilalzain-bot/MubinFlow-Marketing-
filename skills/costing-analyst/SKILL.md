@@ -155,6 +155,7 @@ Frameworks:
 - [Two-part costing](frameworks/two-part-costing.md): the method for
   every quote, read first.
 - [Agent work](frameworks/average-agent-work.md): the stored figure.
+- [Service costs](frameworks/service-costs.md): other services, full scope.
 - [Method and formula](frameworks/method-and-formula.md): times five,
   rounding, what is outside the total.
 - [Rate card](frameworks/rate-card.md): every unit price, date, source.
@@ -166,8 +167,7 @@ Frameworks:
   the lines of a logo, website, profile or scheduling order.
 - [Token counts](frameworks/token-budgets.md): read to count Claude
   and Gemini tokens per run, and tool and server-tool overhead.
-- [Pass rate](frameworks/retries-and-rejects.md): the 90% allowance
-  and revision rounds.
+- [Pass rate](frameworks/retries-and-rejects.md): 90% allowance, rounds.
 - [Currency](frameworks/currency-and-rounding.md): dirham rate, rounding.
 - [Shared and fixed costs](frameworks/shared-and-fixed-costs.md):
   relays, hosting, subscriptions, sharing, month count.
