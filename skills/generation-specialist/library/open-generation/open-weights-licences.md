@@ -3,8 +3,9 @@
 Read before a model is chosen, and again before delivery, because a
 licence differs between code and weights and changes by version. This is
 a reading aid, not legal advice and not a claim of compliance; the
-managing-director agent settles when a licence is unclear. Read 2026-12-14. Tags: [S#] source;
-[judgment] pack rule; [unverified] not read in full.
+managing-director agent settles when a licence is unclear. Read
+2026-12-14. Tags: [S#] source; [judgment] pack rule; [unverified] not
+read in full.
 
 ## What was run, and what was not
 
