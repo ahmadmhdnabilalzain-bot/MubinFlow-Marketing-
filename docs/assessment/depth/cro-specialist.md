@@ -115,3 +115,11 @@ Format: path, score, what is missing.
 - library/j8/sequential-testing.md: 3: none
 - library/m14/test-platform-reference.md: 1 -> 3 (deepened in D16)
 - playbooks/funnel-analysis.md: 1 -> 3 (deepened in D16)
+
+## D62 (wave 8: vendor and issuer reads, 2026-12-14)
+
+- 0>3 frameworks/chat-attribution-and-answered-rate.md - none
+- 0>3 frameworks/claims-cross-check.md - none
+- 1>3 frameworks/gated-content-decisions.md - none
+- 1>3 frameworks/benchmarks-and-lead-quality.md - Unbounce unverified
+- 1>3 uae.md - FTA VAT page unread

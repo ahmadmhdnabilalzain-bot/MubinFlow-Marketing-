@@ -2405,3 +2405,68 @@ Every source behind a tag in this pack. Retrieved on the date shown.
 - retrieved: 2026-12-14
 - tier: P
 - supports: start by asking one question per page
+
+## S18100
+- title: How to use click to chat
+- publisher: WhatsApp Help Centre
+- url: https://faq.whatsapp.com/5913398998672934
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: wa.me link format; prefilled text; no tag carry-over
+
+## S18101
+- title: Marketing short message service
+- publisher: TDRA
+- url: https://tdra.gov.ae/en/initiatives/marketing-short-message-service
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: strict action on marketing SMS without prior consent; opt-in and out
+
+## S18102
+- title: Consumer protection
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/justice-safety-and-the-law/consumer-protection
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: declared price; misleading price penalty; Arabic invoice;
+  data not used for marketing; scope
+
+## S18103
+- title: Data protection laws
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/about-the-uae/digital-uae/data/data-protection-laws
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: PDPL consent rule, rights, in force 2 January 2022;
+  text in Arabic only
+
+## S18104
+- title: Digital 2026: United Arab Emirates
+- publisher: DataReportal
+- url: https://datareportal.com/reports/digital-2026-united-arab-emirates
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: 11.3m internet users, 99.0%; 23.0m cellular connections, 202%
+
+## S18105
+- title: PhoneNumberMetadata.xml, region AE
+- publisher: Google libphonenumber (GitHub)
+- url: https://github.com/google/libphonenumber/blob/master/resources/PhoneNumberMetadata.xml
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: UAE mobile pattern 5[02-68]\d{7}, nine digits
+
+## S18106
+- title: Search advertising benchmarks
+- publisher: LocaliQ
+- url: https://www.localiq.com/blog/search-advertising-benchmarks/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: benchmark page carries no UAE row; tier X
