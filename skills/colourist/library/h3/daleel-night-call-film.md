@@ -82,3 +82,21 @@ action "اتصل بنا الآن" (call us now) is white on the dark night blue
   not ACES, since all nine shots are SDR Rec. 709 sources
   (`aces-transforms.md`, "Choosing").
 - Needs the owner: nothing was bought.
+
+## Choosing
+
+Use this route when a film has one or two day shots that must read as
+night and the rest is at its true hour.
+- Few shots, a closed location window: day-for-night at setting B with
+  the sky gradient and soft shadows. Not a reshoot you cannot book.
+- Many night shots or a hero night scene: shoot or generate at night.
+  Not setting C at scale: sand goes grey, as the example measured.
+- Brand colour present (the teal): let it carry the cool beats. Not a
+  global teal-and-orange look.
+
+Traps: a day sky left in frame; hard sun shadows on a gate; judging
+the night shot at studio brightness, not on a phone in the three
+conditions.
+
+Reopen if: more than two shots need night, or the location window
+reopens.

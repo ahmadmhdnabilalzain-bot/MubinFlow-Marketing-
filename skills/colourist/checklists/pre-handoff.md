@@ -30,3 +30,17 @@ Each item passes or fails on evidence. Record the evidence beside it.
       after, skin and neutral patches shown.
 - [ ] The engine is named, and a draft engine's output is marked draft.
 - [ ] No claim of compliance or approval anywhere in the pass.
+- [ ] The "Rejected alternatives" field of the Look holds at most five
+      entries, each with a measured number, a file or a source id as
+      evidence, and a "Reopen if" (library/m8/alternatives-rejected.md).
+- [ ] Scope readings are in per cent of range, converted from the
+      scope's scale (Resolve's waveform shows 0 to 1023: legal 64 to
+      940); gamut excursions counted over 1 per cent of the image, the
+      active picture only (EBU R 103).
+- [ ] Every tracked window covers the full handle length that was
+      exported (playbooks/secondary-grading.md).
+- [ ] An automatic shot match, if used, ran on ungraded clips and its
+      result was re-read against the strict table
+      (playbooks/match-shots.md).
+- [ ] Every claim about a platform names the page read and its date,
+      or says "unverified".
