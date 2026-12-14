@@ -165,6 +165,17 @@ number is only that audit; it is not a conformance claim.
    run" in the `qa-report`.
 6. List what was checked; never write that the site meets WCAG.
 
+## Which approach fits which brief
+
+- **`aria-hidden` canvas** fits a decorative hero; **`role="img"` with a
+  live label** fits a product preview; a **canvas with focusable parts**
+  (`@react-three/a11y`) fits only a scene whose objects are the controls,
+  and still needs HTML buttons beside it.
+- **Jump under reduced motion** fits a configurator; **stills** fit a
+  scroll story; neither fits a user-started rotation that is the point.
+- **Label-changing pause button** against **fixed label with
+  `aria-pressed`**: either fits; mixing them fits nothing.
+
 ## Failure modes
 
 - A canvas used as the only control.

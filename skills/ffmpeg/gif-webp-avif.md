@@ -1,0 +1,91 @@
+# GIF, WebP and AVIF
+
+Verified: 2026-12-13. Every `sh` block ran on the [test bench](test-bench.md).
+
+Read for: an animated image or a still image in a web format, and why
+a short H.264 or WebM video is usually the better answer.
+
+## When to use which
+
+- Looping silent animation for the web: a short H.264 MP4 or WebM
+  video that autoplays muted is smaller and smoother than a GIF, by a
+  large factor [judgment]. Use GIF only where a video tag is not
+  allowed: some email clients, chat apps.
+- Animated WebP: smaller than GIF, supports alpha and more colours,
+  widely supported in browsers.
+- Animated AVIF: smallest, with weaker support in email and apps.
+- Still images: WebP and AVIF replace JPEG and PNG on the web; keep
+  PNG and JPEG for hand-offs.
+
+Rule: GIF for email and chat; WebP for the web; video for everything
+else.
+
+## A good GIF: a palette
+
+GIF has 256 colours. A palette made from the clip's own colours
+beats the default one by a wide margin: two passes through
+`palettegen` and `paletteuse` [S2].
+
+```sh
+ffmpeg -t 3 -i in.mp4 -vf \
+  "fps=12,scale=480:-2:flags=lanczos,split[a][b];\
+[a]palettegen=stats_mode=diff[p];\
+[b][p]paletteuse=dither=bayer:bayer_scale=5:diff_mode=rectangle" \
+  -loop 0 out.gif
+ls -l out.gif | awk '{print $5}'
+```
+
+`fps=12` and a width of 480 keep it small; `stats_mode=diff` builds
+the palette from what moves; `dither=bayer` keeps edges clean (use
+`sierra2_4a` for smooth gradients, at a larger size) [S2]. `-loop 0`
+loops forever. Rule: 10 to 15 fps, width 480 or less, 3 to 6 s, and
+check the size against the destination's limit.
+Trap: a GIF made without a palette step: banding and dithering noise
+on gradients and skin; the file is also bigger.
+
+## Animated WebP
+
+```sh
+ffmpeg -t 3 -i in.mp4 -vf "fps=15,scale=480:-2" -c:v libwebp \
+  -lossless 0 -q:v 70 -loop 0 -preset default -an out.webp
+ffprobe -v error -show_entries stream=codec_name -of csv=p=0 out.webp
+```
+
+The probe prints `webp`. `-lossless 1` for graphics with flat colour;
+`-q:v` 0 to 100 for the lossy mode [S4]. Use `-preset picture` or
+`drawing` or `icon` to tune for the content.
+
+## WebP and AVIF stills
+
+```sh
+ffmpeg -ss 4 -i in.mp4 -frames:v 1 -c:v libwebp -q:v 80 still.webp
+ffmpeg -ss 4 -i in.mp4 -frames:v 1 -c:v libaom-av1 -crf 30 \
+  -still-picture 1 -cpu-used 8 still.avif
+ls -l still.webp still.avif | awk '{print $5, $9}'
+```
+
+The WebP is 54 KB and the AVIF 33 KB; the PNG of the same frame is
+343 KB. AVIF
+stills use an AV1 encoder with `-still-picture 1` [S15][S4]; `libjxl`
+(JPEG XL) is also compiled, but browser support is poor and it is not
+a delivery format for the agency [judgment].
+
+## Animated AVIF
+
+```sh
+ffmpeg -t 2 -i in.mp4 -vf "fps=12,scale=480:-2" -c:v libsvtav1 \
+  -crf 40 -preset 8 -pix_fmt yuv420p -an anim.avif
+ffprobe -v error -show_entries stream=codec_name -of csv=p=0 anim.avif
+```
+
+The probe prints `av1`. Check playback in the target app before
+delivering: support is the question, not the encode.
+
+## Decision rules
+
+- Rule: video first, WebP next, GIF last; palette always.
+- Default: `fps=12`, width 480, palettegen/paletteuse, loop 0.
+- Depart when: alpha needed: WebP, APNG or WebM (alpha-and-
+  sequences.md), not GIF (1-bit transparency).
+- Trap: a GIF of a dark scene or a gradient: it bands; make a short
+  video instead.

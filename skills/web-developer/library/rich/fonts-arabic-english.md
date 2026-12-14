@@ -176,6 +176,23 @@ covering poster is not counted ([loading order](loading-order.md),
 section 2). Depart when the headline is part of the scene and not
 HTML: it must still exist as HTML for readers and search.
 
+## Which approach fits which brief
+
+- **System stack for Arabic body, subset face for display**: fits a
+  brand that accepts a system face for reading; does not fit a brand
+  whose Arabic type is part of the identity (use the subset for all).
+- **`optional`** against **tuned `swap`**: optional fits body text on a
+  site with many return visits; tuned swap fits a display headline that
+  must show the brand face on the first visit. Plain swap fits neither.
+- **One Arabic subset by script range** against **a subset by page
+  text**: the range fits any site with editable content; page text fits
+  a fixed page that never changes.
+
+Font licences, pairings and which face to choose are unit W5's: see [font
+licences](../../../design-foundations/fonts/licences-in-practice.md) and [choose
+by register](../../../design-foundations/fonts/choose-by-register.md). This file
+covers only loading.
+
 ## 7. Right to left on the Arabic page
 
 - `lang="ar" dir="rtl"` on the document element; logical properties

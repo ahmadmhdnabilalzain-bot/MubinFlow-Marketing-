@@ -134,6 +134,8 @@ For any site or page, in this order:
 - [Hero first](playbooks/hero-first.md): read to build the first screen.
 - [Eight widths](playbooks/eight-widths.md): read when a page is
   built, before it is filtered or handed on.
+- [Tracking build](../measurement/playbooks/gtm-ga4-build.md): read for
+  the data layer, GTM, consent mode or a server container.
 - [Never ship, may bend](frameworks/never-ship-may-bend.md): read
   after something is rendered, never before; read "The written
   record" at once for any build with a stated risk.
@@ -238,9 +240,10 @@ Templates, examples, checklists, reference:
 - [Cut-over](examples/site-migration-cutover-marsa.md): a finished plan.
 - [Pre-handoff](checklists/pre-handoff.md): handing a build over.
 - [Design review](checklists/design-review.md): rendered work.
-- [Assessment checks](checklists/assessment-checks.md): before handing on.
-- [Review](checklists/review.md): review others' builds.
+- [Assessment](checklists/assessment-checks.md), [Review](checklists/review.md).
 - [UAE specifics](uae.md): read for Arabic, phones, VAT, .ae.
-- [Tools](tools.md): read to check what a tool can do.
-- [Sources](sources.md): read when tracing any tag [S..].
+- [Tools](tools.md): what a tool can do; [Sources](sources.md): tags [S..].
+- [Design foundations](../design-foundations/SKILL.md): type, fonts, UI.
+- [Engineering index](library/f4/index.md): read for code, APIs, auth.
+- [Motion](w2-index.md), [files](library/w2/index.md): scroll, transitions.
 - [Rich sites](w4-index.md) [files](library/rich/index.md) [repos](repos-w4.md)

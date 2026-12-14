@@ -120,6 +120,14 @@ Al Wahat Date House, a date farm and shop near Al Ain. Invented.
 - Checks: the plain-text version reads; reduced motion shows every
   chapter; the order link opens WhatsApp with the box name filled in.
 
+## When this playbook fits and when it does not
+
+This playbook fits a scroll story; it does not fit a brochure site with a model
+as decoration, or a client who cannot supply the data it starts from. Name the
+playbooks you rejected and why: the configurator for a choice-led site, the menu
+for a content-led catalogue, the story for a linear narrative. The worked
+example is one case, not a template.
+
 ## Failure modes
 
 - Chapters whose words exist only in a video or a canvas.

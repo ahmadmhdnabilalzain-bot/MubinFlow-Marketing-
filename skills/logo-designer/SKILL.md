@@ -243,8 +243,8 @@ Templates, checklists, examples:
 - [Challenge reply](examples/hasad-challenge.md): a mark challenged.
 - [Advisory routes](examples/tharwa-logo-routes.md): a revision job.
 
-Role files: [UAE angle](uae.md), [Tools](tools.md),
-[Sources](sources.md). Shared: [taste](../taste/SKILL.md) (library,
-defaults, UAE clichés), [uae-market](../uae-market/SKILL.md),
-[compliance](../compliance/SKILL.md) (marks, claims),
-[platform-specs](../platform-specs/SKILL.md) (avatar, cover sizes).
+Role files: [UAE angle](uae.md), [Tools](tools.md), [Sources](sources.md).
+Shared: [taste](../taste/SKILL.md) (library, defaults, UAE clichés),
+[uae-market](../uae-market/SKILL.md), [compliance](../compliance/SKILL.md),
+[platform-specs](../platform-specs/SKILL.md) (avatar, cover sizes),
+[design-foundations](../design-foundations/SKILL.md) (type, fonts, space).

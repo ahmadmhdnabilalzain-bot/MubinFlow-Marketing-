@@ -31,10 +31,11 @@ function fileProblems(ctx, e, segs, bad) {
   return out;
 }
 
-// A pack may keep small checker scripts (and their tests) in scripts/.
+// A pack may keep small scripts (.mjs checkers, .py for Blender) and
+// their tests in scripts/.
 function isScript(segs) {
   return segs.length === 2 && segs[0] === 'scripts'
-    && /^[a-z0-9]+(-[a-z0-9]+)*(\.test)?\.mjs$/.test(segs[1]);
+    && /^[a-z0-9]+(-[a-z0-9]+)*(\.test\.mjs|\.mjs|\.py)$/.test(segs[1]);
 }
 
 function entryProblems(ctx, e) {

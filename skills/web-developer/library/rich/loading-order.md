@@ -230,6 +230,24 @@ tried the context inside the scene module, and one that injected module preloads
 before the probe, each requested three.js on a device with no WebGL; the order
 "probe, then preload, then import" did not.
 
+## Which approach fits which brief
+
+None of these is a default for every site. Say why the chosen one fits
+this brief and why the near alternatives do not.
+
+- **Poster, scene on idle** (sections 1 and 4): fits a brand or menu
+  page where the first view sells. Does not fit a configurator route,
+  where the scene starts at `load`.
+- **Bundled scene chunk** against **injected module preloads**
+  (section 5): bundle when you control the build; inject preloads only
+  for unbundled hosting (a CMS page with a script tag). A static preload
+  fits neither.
+- **Loop video rung** against **poster only** (section 7): the loop
+  fits paid-social and in-app traffic that sees motion; the poster alone
+  fits reduced motion and data saver.
+- **`content-visibility`** (section 8): fits long story pages; does not
+  fit short pages or the first view.
+
 ## Failure modes
 
 - A scene import in the first script; scene bytes ahead of the poster.

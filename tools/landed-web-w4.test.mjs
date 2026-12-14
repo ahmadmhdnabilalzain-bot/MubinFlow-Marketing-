@@ -100,6 +100,10 @@ test('the script has a test and does what the pack says', () => {
 
 test('at least 30 questions with keys, a third at expert depth', () => {
   const text = fs.readFileSync('evals/web-developer/w4-questions.md', 'utf8');
+  const sel = fs.readFileSync(
+    'evals/web-developer/w4-selection-questions.md', 'utf8');
+  assert.ok((sel.match(/^### S\d+/gm) || []).length >= 8, 'selection');
+  assert.match(sel, /why the near\s+alternatives do not/);
   const qs = text.split(/\n(?=### Q)/).filter((x) => x.startsWith('### Q'));
   assert.ok(qs.length >= 30, `${qs.length} questions`);
   const expert = qs.filter((q) => /^### Q\d+ \[Expert\]/.test(q)).length;

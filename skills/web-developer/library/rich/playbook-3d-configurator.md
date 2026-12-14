@@ -118,6 +118,14 @@ Invented figures throughout; replace with the client's.
   (for example, paid social in-app visits), and the ad creative should
   show the loop. No figures are given; any would be invented.
 
+## When this playbook fits and when it does not
+
+This playbook fits a configurator; it does not fit a brochure site with a model
+as decoration, or a client who cannot supply the data it starts from. Name the
+playbooks you rejected and why: the configurator for a choice-led site, the menu
+for a content-led catalogue, the story for a linear narrative. The worked
+example is one case, not a template.
+
 ## Failure modes
 
 - A configuration price computed in the scene only.

@@ -153,6 +153,17 @@ URL.
    (needs an account the client owns; not run here).
 5. Run `rich-site-check.mjs` on each template.
 
+## Which approach fits which brief
+
+- **Static generation** fits a menu, catalogue or studio site that
+  changes by release; **server rendering** fits live prices or stock;
+  **dynamic rendering for bots** fits neither and is only a workaround.
+- **A URL per state** fits nameable states (a dish, a build); it does
+  not fit a camera angle or a half-made configuration.
+- **`Restaurant` markup** against **`LocalBusiness` subtypes**: pick the
+  type that names the business; a restaurant with a menu fits the first,
+  a workshop the second.
+
 ## Failure modes
 
 - A page whose first HTML response is a `div` and a script.

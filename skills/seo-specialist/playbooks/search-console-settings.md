@@ -1,0 +1,145 @@
+# Playbook: Google Search Console, report by report
+
+Verified: 2026-12-13
+
+## Trigger
+
+Any task that reads, sets up or acts in Search Console for a UAE
+client: baseline, audit, traffic drop, launch, migration, report. Read
+[SEO tool build](seo-tool-build.md) first for the order of work. Each
+item has a decision rule, the Default, when to depart and the Trap.
+Report meaning is in [reports](../frameworks/search-console-reports.md)
+and Google's own list [S4219].
+
+## Inputs
+
+The client's domain, who owns the property, the sitemap addresses,
+the launch or change date, and the question being asked.
+
+## 1. Property type and verification
+
+- Decision rule: a Domain property covers every protocol and
+  subdomain and verifies by DNS only; a URL-prefix property covers one
+  prefix, so use it to split `/ar/` from `/en/` [S4207].
+- Default: one Domain property, plus URL-prefix properties for
+  `/ar/` and `/en/` when the site has language folders.
+- Limits: 1,000 properties per account [S4207]. Crawl Stats exists only
+  for root-level properties [S4205].
+- Depart when: DNS is held by an agency you cannot reach; use a
+  URL-prefix property and ask for the DNS record in parallel.
+- Trap: verifying with a tag the web developer removes at the next
+  release; the property then loses access without notice.
+
+## 2. Performance report (Search results)
+
+- Decision rule: pick the question, then the dimension: queries for
+  wording, pages for what earns, countries for UAE against the rest,
+  devices, search appearance for rich results [S4201].
+- Default: last 3 months, web text search, compare with the previous
+  period, filter country UAE for UAE clients.
+- Search types: web (text and multimodal), image, video, news. Never
+  total them; they are different surfaces [S4201].
+- Granularity: hourly only in the 24-hour view and preliminary; daily
+  for spikes; weekly or monthly to smooth weekends and holidays [S4201].
+- Position: the chart uses the topmost result of the whole site; the
+  table uses the row's own position [S4201]. Compare like with like.
+- Anomalies: read the dated list before blaming the site. On
+  2026-12-05 branded-query classification changed and branded clicks
+  dropped in the report without any change in Search [S4220].
+- Trap: reading average position of a query list as a rank; it is an
+  average across all places, devices and times.
+
+## 3. URL Inspection
+
+- Decision rule: the indexed result says what Google holds; the live
+  test says what Google would fetch now. Only the indexed result
+  shows the Google-selected canonical [S4202].
+- Default: inspect the indexed result first; run the live test only
+  after a fix.
+- Not tested: whether the page is shown for a query, video index
+  state in the live test, and other rules [S4202]. "URL is on Google"
+  is not a ranking promise.
+- Limit: a daily inspection limit per property; through the API,
+  2,000 a day and 600 a minute per site [S4202][S4208].
+- Trap: inspecting a redirecting URL; results are for the URL given,
+  not its target [S4202].
+
+## 4. Request indexing and recrawl
+
+- Decision rule: one or a few URLs, request indexing; many, submit a
+  sitemap with `lastmod`. A request fails if the live test finds the
+  page non-indexable [S4202].
+- Quota: individual requests are limited; asking again does not
+  speed the crawl; recrawls take days to weeks [S4211].
+- Default: new offer page or fixed template, request once, then wait
+  seven days before asking again.
+- Trap: pasting 50 URLs one by one; use the sitemap.
+- The Indexing API is for job posting and livestream pages only
+  [unverified here]; quota is 200 publish requests a day [S4210].
+  Do not use it for ordinary pages.
+
+## 5. Page indexing report
+
+- Decision rule: indexed is good only for canonical pages; most
+  unindexed groups are correct (robots, noindex, duplicates) [S4203].
+- Default: open the two groups "Crawled, currently not indexed" and
+  "Discovered, currently not indexed" first; they carry quality and
+  crawl-budget signals ([triage](../frameworks/indexing-triage.md)).
+- Examples are capped at 1,000 URLs per reason [S4203].
+- Validate fix: fix every instance first, click once, and do not click
+  again until it ends; it takes about two weeks and fails on one
+  remaining instance [S4203].
+- Faster validation: submit a sitemap of the key pages, filter the
+  report to it, then validate [S4203].
+- Trap: validating "blocked by robots.txt" for URLs blocked on purpose.
+
+## 6. Sitemaps
+
+- Decision rule: one sitemap of canonical, indexable URLs per
+  language folder, in a sitemap index; no noindex or redirected URLs.
+- Limits: 50 MB uncompressed (and 50,000 URLs, [S3]); an index cannot
+  list another index and must use full URLs [S4206].
+- Default: submit the index; check "Success" and the discovered count
+  against the CMS count.
+- Trap: a sitemap that lists the staging host after a launch.
+
+## 7. Removals
+
+- Decision rule: the tool hides a URL for about 180 days; it does
+  not delete, and Google keeps crawling [S4204]. For permanent removal
+  use a 404 or 410, `noindex`, or a login.
+- Use "Clear snippet" for a stale cache or snippet after a text edit.
+- Default: removal request plus the permanent fix on the same day.
+- Trap: removal for a leaked page whose URL stays public; fix the
+  source first. History keeps six months [S4204].
+
+## 8. Crawl Stats
+
+- Decision rule: read host status, response codes and average
+  response time. Sites under about 1,000 pages rarely need it [S103].
+- Each hop of a redirect counts as a request [S4205]. A rise in 301
+  share after a migration is expected; a rise in 5xx is not.
+- Trap: sibling subdomains hide each other; view the parent [S4205].
+
+## 9. Data, API and export
+
+- Interface export shows 1,000 rows; the API pages by `rowLimit` up
+  to 25,000 and `startRow` [S4209]. Stop paging when a batch returns
+  fewer rows than asked.
+- Quotas: Search Analytics has a 10-minute and a daily load quota;
+  page-and-query grouping costs most; long ranges cost more
+  [S4208]. 1,200 queries a minute per site and per user [S4208].
+- Retention is 16 months [S109]. Start the BigQuery bulk export at
+  onboarding; it is a daily export and has no backfill [S4218][S101].
+- Default: pull by month with date, page, query; save the raw file.
+- Trap: re-running last month's full pull daily until quota stops.
+
+## Quality gate
+
+Run `node skills/seo-specialist/scripts/check-seo-tooling.mjs` on the
+plan, then the specialist reviews each setting against the list.
+
+## Hand-off
+
+The plan, the filters used, the date pulled and what was not
+checked, to the managing director with the client summary.

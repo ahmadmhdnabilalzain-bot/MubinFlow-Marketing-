@@ -195,6 +195,20 @@ the old; the second visit loses the context.
 4. Low-power mode and a data saver set: the page reaches the poster
    rung ([loading order](loading-order.md)).
 
+## Which approach fits which brief
+
+- **Pixel-ratio cap** fits every scene; the cap value depends on how
+  much the visitor zooms (1.5 idle for a menu, 2 for a close-up product).
+- **Yield first, worker second** (sections 3 and 4): yielding fits a
+  scene sharing a page with ordinary scripts; a worker fits a scene that
+  is the main experience beside work you cannot remove. A worker does
+  not fit a scene needing heavy DOM interaction.
+- **On-demand rendering** fits a resting menu or configurator; it does
+  not fit a scene that always moves (an ambient loop, which needs only
+  the off-screen stop).
+- **Compressed textures** fit a model with many large maps; for two
+  small textures the saving does not repay the pipeline.
+
 ## Failure modes
 
 - Drawing at the device pixel ratio.

@@ -115,9 +115,8 @@ licence. This is a reading for builders, not legal advice.
   TypeScript types for JSON-LD, so markup is checked in the build. Verdict:
   use.
 
-OFL note: a subset is a modified version; where a face declares a
-Reserved Font Name the subset must be renamed. Read the licence file
-of the exact face before a build. [judgment]
+Font licence terms (OFL, Reserved Font Names, use by medium) are unit W5's:
+see [font licences](../design-foundations/fonts/licences-in-practice.md).
 
 ## Accessibility and search
 

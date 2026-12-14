@@ -105,6 +105,14 @@ Marsa Table, a Levantine restaurant in Abu Dhabi. Invented menu.
   for the client (in-app browsers of delivery and social apps show the
   poster rung), not a defect.
 
+## When this playbook fits and when it does not
+
+This playbook fits a 3D menu; it does not fit a brochure site with a model as
+decoration, or a client who cannot supply the data it starts from. Name
+the playbooks you rejected and why: the configurator for a choice-led
+site, the menu for a content-led catalogue, the story for a linear
+narrative. The worked example is one case, not a template.
+
 ## Failure modes
 
 - One page for the whole menu with the dish list inside the scene.

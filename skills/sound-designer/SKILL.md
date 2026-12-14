@@ -204,7 +204,8 @@ Role files:
 Shared: [video-editing](../video-editing/SKILL.md) loudness;
 [video-production](../video-production/SKILL.md) captions;
 [media-generation](../media-generation/SKILL.md) routes;
-[blender](../blender/SKILL.md) sound in Blender;
+[blender](../blender/SKILL.md) sound in Blender; [ffmpeg](../ffmpeg/SKILL.md)
+loudnorm and ducking;
 [elevenlabs](../elevenlabs/SKILL.md) voice, music, effects;
 [platform-specs](../platform-specs/SKILL.md) platform audio;
 [uae-market](../uae-market/SKILL.md) culture;
