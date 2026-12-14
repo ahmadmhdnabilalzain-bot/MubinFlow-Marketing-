@@ -1,7 +1,10 @@
 # Fire, smoke and explosions: Mantaflow, VDB and alternatives
 
-Verified: 2026-12-13 (Blender 5.3.1 manual; bakes run in the official
-Blender 5.3.1 Linux build on 4 CPU cores, no graphics card).
+Verified: 2026-12-14 (read in full; Blender 5.3.1 manual pages S600 to
+S604, S611, S634, S635 re-read where the file cites them; bakes run in
+the official Blender 5.3.1 Linux build on 4 CPU cores, no graphics card,
+and re-run 2026-12-14 on two further scenes; S627 is a vendor README, read
+for method only).
 
 Read for: building a gas simulation, shading it, baking and caching
 it, scaling an explosion to its size, and choosing another tool.
@@ -90,7 +93,11 @@ every new image or machine. The lead's engine owner should know. [S620]
   plumes [S603].
 - Measured price of noise: fire and smoke, 24 frames, base 64 and the
   default Upres, 55.7 s and 253 MB against 15.3 s and 91 MB without
-  [S621]. Starting point: bake without noise, approve the motion, then bake
+  [S621]. Two
+  other scenes re-run 2026-12-14 gave 3.7 and 3.2 times the time with
+  noise, so the ratio holds where the absolute figures do not
+  (sim-caches-and-cost.md, Measured) [S621]. Starting point: bake without noise,
+  approve the motion, then bake
   noise (Modular cache) only for the shots that need it.
 
 ## Explosion recipe
@@ -128,7 +135,10 @@ distortion [S627]):
   one node; Density Attribute "density", Colour Attribute "color",
   Temperature Attribute "temperature"; Blackbody Intensity 1 is
   physically accurate [S611]. Starting point for fire: blackbody 1, then adjust
-  Temperature or exposure.
+  Temperature or exposure. Defaults read on 5.3.1 (2026-12-14): Density
+  Attribute is `density`, Colour Attribute is empty and Temperature
+  Attribute is `temperature`, but Blackbody Intensity is 0, so a fire
+  renders dark until it is set to 1 [S40].
 - Cycles uses null scattering by default (unbiased, noisier); Biased
   uses ray marching with Step Rate and Max Steps, which trade detail
   for time [S635]. Volume bounces in Light Paths [S634]. Starting point:

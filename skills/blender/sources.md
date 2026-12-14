@@ -203,7 +203,7 @@
 - publisher: Runpod
 - url: https://www.runpod.io/pricing
 - published: n.d.
-- retrieved: 2026-12-10
+- retrieved: 2026-12-14
 - tier: P
 - supports: per-second billing, no commitment
 
@@ -557,7 +557,7 @@
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/render/cycles/render_settings/performance.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: tile size, texture cache and maketx, spatial splits, compact BVH,
   BVH time steps, persistent data
@@ -587,7 +587,7 @@
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/instances.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: instances share geometry; nested instancing to eight levels;
   realize cost; per-unique-geometry processing; id and motion blur
@@ -597,7 +597,7 @@
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/render/cycles/object_settings/object_data.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: ray visibility inherited by instances and cheaper than shader
   tricks; light linking and shadow blockers
@@ -607,7 +607,7 @@
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/render/cycles/gpu_rendering.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: out of memory on the GPU; smaller textures as the first remedy
 
@@ -616,7 +616,7 @@
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/point/distribute_points_on_faces.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: random and Poisson Disk modes; density per square metre; stable
   id; Distance Min cap
@@ -646,7 +646,7 @@
 - publisher: OpenStreetMap Wiki
 - url: https://wiki.openstreetmap.org/wiki/Simple_3D_Buildings
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: building and building:part tagging; height, min_height,
   building:levels and roof:shape values
@@ -774,7 +774,7 @@
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/render/shader_nodes/shader/principled.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: transmission, thin wall for window sheets, coat layer, sheen for
   dust, emission strength
@@ -784,7 +784,7 @@
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/render/shader_nodes/input/object_info.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: per-instance Random value for material shading only; Attribute
   node instancer type reads geometry nodes instance attributes
@@ -834,7 +834,7 @@
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/physics/fluid/type/flow.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: flow types and behaviour, fuel, density, temperature
 
@@ -843,7 +843,7 @@
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/physics/fluid/type/domain/gas/noise.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: wavelet noise, upres factor, strength, scale, time
 
@@ -852,7 +852,7 @@
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/physics/fluid/type/domain/gas/adaptive_domain.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: adaptive domain margin, threshold, add resolution
 
@@ -870,7 +870,7 @@
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/physics/rigid_body/tips.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: animated flag, stability, steps, iterations, small objects
 
@@ -897,7 +897,7 @@
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/render/cycles/render_settings/motion_blur.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: position, shutter in frames, rolling shutter, shutter curve
 
@@ -906,7 +906,7 @@
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/render/shader_nodes/shader/principled.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: coat, thin film, anisotropy, sheen, thin wall, transmission
 
@@ -924,7 +924,7 @@
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/animation/constraints/relationship/follow_path.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: offset factor, evaluation time, follow curve, position offsetting
 
@@ -942,7 +942,7 @@
 - publisher: Blender Foundation
 - url: https://extensions.blender.org/api/v1/extensions/
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: extension licences, versions and minimum or maximum Blender versions
 
@@ -1005,9 +1005,13 @@
 - publisher: Blender Foundation
 - url: https://download.blender.org/release/Blender5.3/
 - published: 2026
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
-- supports: bake times and cache sizes, fire and smoke, 64 and 128 divisions
+- supports: bake times and cache sizes, fire and smoke, 64 and 128 divisions;
+  re-run 2026-12-14 with SHA-256 checked: Mantaflow liquid bakes at 64 and
+  128 divisions (29.5 s and 256.3 s for 24 frames, 115 MB and 573.6 MB),
+  cache frame range default 1 to 250, mesh generator enum IMPROVED and
+  UNION; the PyPI bpy module cannot bake
 
 ## S622
 - title: Rigacar repository (README and LICENSE)
@@ -1122,7 +1126,7 @@
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/render/cycles/render_settings/light_paths.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: bounce limits, clamping, filter glossy, volume bounces
 
@@ -1140,7 +1144,7 @@
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/physics/fluid/type/domain/settings.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: Resolution Divisions as voxels on the longest side; CFL number;
   time scale; adaptive time steps; FLIP and APIC methods; FLIP ratio; narrow
@@ -1152,7 +1156,7 @@
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/physics/fluid/type/domain/cache.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: Replay, Modular and All cache types; Replay needs Play Every
   Frame; resumable bake costs disk; OpenVDB one file per frame; Zip, Blosc,
@@ -1163,7 +1167,7 @@
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/physics/fluid/type/domain/liquid/mesh.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: upres factor; speed vectors for motion blur; Cycles needs
   deformation motion blur; smoothing positive and negative; concavity upper
@@ -1185,7 +1189,7 @@
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/physics/fluid/type/domain/liquid/diffusion.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: Blender uses kinematic viscosity; water 1.002e-6; honey 2e-3;
   chocolate syrup 3e-3; presets
@@ -1195,7 +1199,7 @@
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/physics/fluid/type/flow.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: Flow types smoke, fire, fire and smoke, liquid; behaviours inflow,
   outflow, geometry; sampling substeps for fast sources; normals must point
@@ -1206,7 +1210,7 @@
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/physics/soft_body/settings/edges.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: pull stiffness 0.5 latex, 0.9 sweater, 0.999 starched; unstable
   near 0.999; push, damp, plasticity, bending
@@ -1216,7 +1220,7 @@
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/physics/soft_body/settings/solver.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: step size min and max; error limit starts at half the average edge
   length; auto-step
@@ -1235,7 +1239,7 @@
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/render/cycles/render_settings/light_paths.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: max bounces per type; probabilistic termination; clamp direct and
   indirect; filter glossy; reflective and refractive caustics toggles
@@ -1245,7 +1249,7 @@
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/render/cycles/render_settings/sampling.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: noise threshold 0.1 to 0.001; time limit; min samples; denoiser
   choices; light tree and path guiding settings
@@ -1275,7 +1279,7 @@
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/render/cycles/world_settings.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: mist pass start, depth and falloff for a compositor depth haze
 
@@ -1517,7 +1521,7 @@
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/addons/rigify/basics.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: meta-rigs listed; 1 unit = 1 m, human about 2 units; apply scale;
   Generate Rig; DEF bone collection; keep the meta-rig
@@ -1566,7 +1570,7 @@
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/animation/armatures/skinning/parenting.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: empty groups or automatic weights (bone heat); automatic weights can
   fail on complex rigs; manual weights follow
@@ -1586,7 +1590,7 @@
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/animation/shape_keys/workflow.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: no vertex add or remove after keys; finish topology first; New Shape
   from Mix; split a complex key with a vertex group
@@ -1626,7 +1630,7 @@
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/modeling/meshes/retopology.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: voxel remesh gives uniform grid topology not fit for a mesh that
   deforms; remesh ignores modifiers and shape keys
@@ -1636,7 +1640,7 @@
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/remesh.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: quad output in Blocks, Smooth, Sharp, Voxel modes; octree depth;
   remove disconnected
@@ -1735,7 +1739,7 @@
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/render/shader_nodes/shader/principled.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: subsurface methods: Christensen-Burley, Random Walk, Random Walk
   (Skin), Legacy; Random Walk and Skin are Cycles only
@@ -1806,7 +1810,7 @@
 - publisher: GitHub repository
 - url: https://raw.githubusercontent.com/makehumancommunity/mpfb2/master/LICENSE.md
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: code GPLv3; bundled assets CC0 1.0; output of MPFB claimed as the
   user's data
@@ -1826,7 +1830,7 @@
 - publisher: GitHub repository
 - url: https://raw.githubusercontent.com/freemocap/freemocap/main/LICENSE
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: GNU AGPL version 3
 
@@ -1835,7 +1839,7 @@
 - publisher: Google AI Edge (MediaPipe)
 - url: https://developers.google.com/edge/mediapipe/solutions/vision/pose_landmarker
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: 33 landmarks per pose; world landmarks in metres with the hip
   midpoint as origin; visibility and presence scores
@@ -1845,7 +1849,7 @@
 - publisher: GitHub repository
 - url: https://raw.githubusercontent.com/google-ai-edge/mediapipe/master/LICENSE
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: Apache License 2.0
 
@@ -1865,7 +1869,7 @@
 - publisher: Blender Studio
 - url: https://studio.blender.org/characters/rex/v1/
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: CC-BY licence; built for Blender 3.1; a comment reports the rig UI
   does not work in 4.0
@@ -1884,7 +1888,7 @@
 - publisher: GitHub repository
 - url: https://raw.githubusercontent.com/Arminando/GameRig/main/LICENSE.txt
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: GPL-2.0; add-on built on Rigify for game rigs
 
@@ -1893,7 +1897,7 @@
 - publisher: GitHub repository
 - url: https://raw.githubusercontent.com/KBSBAUDRICE/Retarget/main/LICENSE
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: GPL-3.0; rig conversion and retarget add-on
 
@@ -1902,7 +1906,7 @@
 - publisher: GitHub repository
 - url: https://raw.githubusercontent.com/cgtinker/BlendArMocap/main/LICENSE
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: GPL-3.0; MediaPipe tracking inside Blender, transfers to Rigify rigs
 
@@ -1911,7 +1915,7 @@
 - publisher: GitHub repository
 - url: https://raw.githubusercontent.com/Walter0807/MotionBERT/main/LICENSE
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: Apache-2.0 code
 
@@ -1920,7 +1924,7 @@
 - publisher: GitHub repository
 - url: https://raw.githubusercontent.com/shubham-goel/4D-Humans/main/LICENSE.md
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: MIT code; needs the SMPL body model downloaded after registering
 
@@ -1929,7 +1933,7 @@
 - publisher: GitHub repository
 - url: https://raw.githubusercontent.com/yohanshin/WHAM/main/LICENSE
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: MIT code; SMPL models need registration
 
@@ -1938,7 +1942,7 @@
 - publisher: GitHub repository
 - url: https://raw.githubusercontent.com/CMU-Perceptual-Computing-Lab/openpose/master/LICENSE
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: academic or non-profit non-commercial research use only
 
@@ -1947,7 +1951,7 @@
 - publisher: GitHub repository
 - url: https://raw.githubusercontent.com/cg960/video-to-3d-mocap/main/LICENSE
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: MIT
 
@@ -1956,7 +1960,7 @@
 - publisher: GitHub repository
 - url: https://raw.githubusercontent.com/Pullusb/greasepencil_tools/master/LICENSE.txt
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: GPL-3.0
 
@@ -1965,7 +1969,7 @@
 - publisher: GitHub repository
 - url: https://raw.githubusercontent.com/lvoxx/LSCherry/main/LICENSE
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: GPL-3.0 toon framework
 
@@ -1974,7 +1978,7 @@
 - publisher: GitHub repository
 - url: https://raw.githubusercontent.com/GladiusTyrfing/HJT_Shaders/main/LICENSE
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: GPL-3.0 game-accurate toon shaders
 
@@ -1983,7 +1987,7 @@
 - publisher: GitHub repository
 - url: https://raw.githubusercontent.com/festivities/Blender-StellarToon/main/LICENSE
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: GPL-3.0; archived; for Goo Engine
 
@@ -1992,7 +1996,7 @@
 - publisher: GitHub repository
 - url: https://raw.githubusercontent.com/PaoloESAN/gacha-setup/main/LICENSE
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: GPL-3.0
 
@@ -2002,7 +2006,7 @@
 - publisher: GitHub repository
 - url: https://raw.githubusercontent.com/Daniel-W-Blender-Python/VIPER-Blender-Facial-Motion-Capture/main/LICENSE
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: MIT add-on text with MediaPipe notice
 
@@ -2011,7 +2015,7 @@
 - publisher: GitHub repository
 - url: https://raw.githubusercontent.com/lanthaon/sl-animation-blender/main/LICENSE
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: MIT; last push 2021
 
@@ -2031,7 +2035,7 @@
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/grease_pencil/properties/onion_skinning.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: ghosts of frames before and after; per layer; modes Keyframes,
   Frames, Selected; fade; Show Start Frame helps loops
@@ -2107,7 +2111,7 @@
 - publisher: GitHub repository
 - url: https://raw.githubusercontent.com/jpbouza/BlenRig/master/LICENSE
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: GPL-3.0; rigging system for Blender
 
@@ -2116,7 +2120,7 @@
 - publisher: GitHub repository
 - url: https://raw.githubusercontent.com/Rokoko/rokoko-studio-live-blender/master/LICENSE.md
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: LGPL-3.0; receives live capture from Rokoko Studio
 

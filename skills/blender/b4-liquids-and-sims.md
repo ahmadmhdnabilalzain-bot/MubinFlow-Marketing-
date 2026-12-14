@@ -8,10 +8,11 @@ the same day; figures marked [judgment] are to be timed on the job).
 Run, official 5.3.1 binary, 4 CPU cores: a liquid inflow into a 0.25 m
 domain with a glass effector, 64 divisions, 24 frames, mesh at Upres 2
 with speed vectors, cache type All, finished in 29.5 s and wrote
-115 MB: 24 data `.vdb`, 24 mesh `.bobj.gz` and 24 config files [S40].
+115 MB: 24 data `.vdb`, 24 mesh `.bobj.gz` and 24 config files [S621].
 The same scene at 128 divisions took 256.3 s (10.7 s a frame) and wrote
 573.6 MB (23.9 MB a frame): 8.7 times the time and 5.0 times the disk for
-doubled divisions, on this scene with the mesh at Upres 2 and no noise [S40].
+doubled divisions, on this scene with the mesh at Upres 2 and no noise
+[S621].
 The PyPI `bpy` module cannot run this bake (Mantaflow raises
 `LevelsetGrid has no attribute setConst`), as the vehicles pack
 records in `library/vehicles-action/fire-smoke-explosions.md`: bake
@@ -68,7 +69,7 @@ fits and why the near alternatives do not (4gx).
 - Doubling the divisions multiplies cells by 8; with the smaller time
   steps it also needs, cost was expected to grow by about 16 [judgment].
   Measured 2026-12-14, 64 to 128 divisions: 29.5 s to 256.3 s, 8.7 times
-  (one small scene on 4 cores: time your own) [S40].
+  (one small scene on 4 cores: time your own) [S621].
 - **Starting point**: 96 for look tests, 128 to 192 for a hero cup pour,
   with upres factor 2 on the mesh [S802]. Defaults on 5.3.1, read
   2026-12-14: Resolution Divisions 32 (the default cube domain; the
@@ -119,7 +120,7 @@ fits and why the near alternatives do not (4gx).
 
 - Mesh generator Final gives the best quality; Preview is faster but
   less smooth [S802]. In Python the enum reads `IMPROVED` (shown as Final, the
-  default) and `UNION` (shown as Preview) [S40].
+  default) and `UNION` (shown as Preview) [S621].
 - Smoothing positive iterations round the surface and can erase small
   drops; negative iterations sharpen and give ragged outlines [S802].
   Concavity upper and lower bounds shape crests: a lower bound above
@@ -212,7 +213,7 @@ fits and why the near alternatives do not (4gx).
   about 1,600 s, 27 minutes, and 3.6 GB of cache (23.9 MB a frame). At
   USD 1.09 an hour that is USD 0.49; the earlier estimate of 20 to 40
   minutes on 8 cores held up. A bigger or faster pour costs more: time
-  your own 24 frames.
+  your own 24 frames [S621].
 - Cost of render: the mesh and glass dominate; see
   `b4-product-films.md` section 4 for caustics and clamping.
 

@@ -66,12 +66,20 @@ platform and length; budget in AED; compliance and safety notes
 ## FFmpeg finish
 
 ```
-ffmpeg -framerate 25 -i frames/%04d.exr -vf "format=yuv420p" \
-  -c:v libx264 -crf 17 -preset slow -movflags +faststart out.mp4
+ffmpeg -framerate 25 -i frames/%04d.png -c:v libx264 -crf 17 \
+  -preset slow -pix_fmt yuv420p -movflags +faststart out.mp4
 ```
-EXR input needs the right colour step first: render the view transform
-in Blender (AgX or ACES, colour-ocio-aces.md) so the file is already
-display-referred, or the highlights clip. Speed ramp for the break:
+Use 16-bit PNG frames for the MP4: Blender applies the scene's view
+transform (AgX or ACES, colour-ocio-aces.md) to PNG. An EXR does not carry
+it. Run on 5.3.1 with AgX set: a world of (1.0, 0.5, 0.1) at strength 4
+saved in EXR as 4.0, 2.0, 0.4 (scene-linear), and in 8-bit PNG as 0.929,
+0.835, 0.725 (viewed). FFmpeg 6.1.1 turned a linear EXR frame with a plain
+`-vf format=yuv420p` into 255, 255, 104: the orange clipped to yellow. A
+fallback for EXR is `-vf "zscale=t=linear:npl=100,tonemap=hable,
+zscale=t=bt709:m=bt709:r=tv,format=yuv420p"`, which gave 224, 168, 85; it
+is a generic curve, not AgX, so approve the look from the PNG route. Keep
+the EXR for compositing only. FFmpeg 6.1.1 has no `ocio` filter (checked
+2026-12-14). Speed ramp for the break:
 [speed-cues-and-camera.md](speed-cues-and-camera.md). Glow:
 `gblur` plus a screen blend, or the compositor.
 
