@@ -1,10 +1,10 @@
 # Premiere Pro, DaVinci Resolve and Final Cut Pro: seats and routes
 
-Verified: 2026-12-10
+Verified: 2026-12-10; Premiere and Final Cut lines re-read 2026-12-14
 
 Read when a client, a freelancer or a brief names one of the three
 editing applications, or when you must decide where a film is finished.
-The agency has no seat in any of them (owner ruling, LEDGER 4bv: Resolve
+The agency has no seat in any of them (standing ruling, LEDGER 4bv: Resolve
 Studio and Adobe are not bought; the editor is Blender driven by code,
 with FFmpeg, on a rented machine; free Resolve is held in reserve for a
 type of film a test shows Blender cannot finish). So for each tool this
@@ -31,18 +31,22 @@ an application you cannot open. Control names per application are in the
   sequence assembly (one sequence per version), text-based and paper edits
   from a transcript, Essential Graphics titles, Dynamic Link to After
   Effects, a proxy workflow for heavy footage, project files a client's
-  own editor can open. [unverified] Adobe's help pages returned 403 and
-  were not read [S27]; the topic names come from the tool map
-  (video-editing pack).
+  own editor can open. Adobe's help pages refuse a plain fetch [S27];
+  they were read on
+  2026-12-14 through a browser reader [S16703] to [S16709].
 - What the senior gets: speed on long timelines and a project file the
   client's team already knows.
 - How you get the same: a locked cut in the suite is a stack of tracks of
   clips with source ranges, the model OTIO shares [S7][S8]. Write it as
   OTIO, CMX3600 EDL or FCPXML [S19]. Which of these Premiere imports,
-  and in which version, is [unverified] (S27 was not read): ask the
+  and in which version, still depends on the person's build: ask the
   person with the seat to confirm the form before sending, and offer
   more than one (EDL for cuts, FCPXML or OTIO if their import takes
-  it). Sequence-per-version becomes one timeline file per version,
+  it). Adobe's own pages read 2026-12-14: Premiere exports CMX 3600 EDL,
+  AAF and Final Cut Pro XML [S16704] [S16705] [S16706]; its Import list
+  names Final Cut Pro X XML and Avid project files; the detail is in the
+  [Premiere reference](../library/h4/premiere-and-ae-reference.md).
+  Sequence-per-version becomes one timeline file per version,
   named by the version rule (`..._v2`).
 - What does not come: a native Premiere project file; Essential Graphics
   templates; Dynamic Link; markers beyond the lock list. Say so in the
@@ -91,12 +95,14 @@ an application you cannot open. Control names per application are in the
 
 - Senior use: the magnetic timeline for same-day turnarounds, keywords and
   Smart Collections for logging, roles to organise and export audio, XML
-  transfer, Mac only [S24]. Only the guide's contents were read [S24]; the
-  detail of each topic is [unverified].
+  transfer, Mac only [S24]. Proxy, import and XML pages read 2026-12-14
+  [S16711].
 - What the senior gets: speed on short vertical work and roles-based audio
   export (dialogue, music, effects as separate files) that a mixer can
   take.
-- The only route is FCPXML. The suite writes and reads FCPXML 1.10 [S19].
+- The only route is FCPXML. The suite writes and reads FCPXML 1.10 [S19];
+  Final Cut offers the current version and two earlier ones on export, and
+  writes a .fcpxmld bundle from 1.10 [S16711].
   What it loses on the way, by the suite's own statement: masks,
   stabilising, titles and sound tracks in some forms [S19]; the file says
   so. Add [judgment]: the magnetic timeline has no tracks, so a person
@@ -121,6 +127,6 @@ an application you cannot open. Control names per application are in the
 
 ## Sources that stay unread
 
-Adobe's pages [S27]; the detail of Apple's topics [S24]. The decision
-rule does not depend on them; the control names do, so an automated check covers
-the live application.
+After Effects help; Avid's own product pages (403). The decision rule
+does not depend on them. Premiere, Resolve, Final Cut, Avid and
+Frame.io settings: see the [reference files](../library/h4/index.md).
