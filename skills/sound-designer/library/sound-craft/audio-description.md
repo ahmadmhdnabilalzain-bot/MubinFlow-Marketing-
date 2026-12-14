@@ -7,7 +7,7 @@ a client or platform asks for "audio description", "described video"
 or an accessible version, or when captions are done and the picture
 still carries information that words do not. Captions and the wider
 accessibility checklist are in video-production
-[accessibility](../../video-production/accessibility.md); this file is
+[accessibility](../../../video-production/accessibility.md); this file is
 the description track: spotting, writing, voicing and mixing. The
 agent writes and mixes; a describer and a reviewer who is blind or
 low-vision are people, and the agent never claims a finished track
@@ -50,12 +50,12 @@ stem, a mixed accessible version and a check list.
 - Capacity: (gap seconds - 0.4 s lead-in and tail) x 2.5 words a
   second, rounded down. [judgment] A 4.2 s gap holds 9 words; an
   Arabic line holds fewer, so measure the voiced take
-  ([pace and breath](../frameworks/pace-and-breath.md)).
+  ([pace and breath](../../frameworks/pace-and-breath.md)).
 - Present tense, third person, plain nouns and verbs: "A woman pours
   honey over bread." No opinion words, no "we see". Names after they
   are introduced. On-screen text read aloud as written.
 - The Arabic editor signs the Arabic text; a native listener checks it
-  ([native-listener test](native-listener-test.md)).
+  ([native-listener test](../../playbooks/native-listener-test.md)).
 
 ## Method 3: mix the description under the programme
 
@@ -86,7 +86,7 @@ inside each line.
 A human describer, recorded close, a neutral register, distinct from
 every character in the film; a generated voice fits a draft or a web
 version if its consent and licence are clear
-([sound rights](../frameworks/sound-rights-and-consent.md)).
+([sound rights](../../frameworks/sound-rights-and-consent.md)).
 Never reuse the film's own voice-over voice. Levels per the
 dialogue premix; no reverb.
 

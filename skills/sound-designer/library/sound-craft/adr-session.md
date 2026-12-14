@@ -5,12 +5,12 @@ Verified: 2026-12-13
 Read when a line is being re-recorded to picture: the brief, the cue,
 the booth, the takes, the sync and the room. The decision to do ADR at
 all, and the request sheet, are in
-[foley and ADR request](foley-and-adr-request.md); this file is the
+[foley and ADR request][foley-and-adr-request]; this file is the
 session. The agent cannot record: it writes the session sheet, runs
 the checks on returned files, and fits the take. A booth, a performer
 and a director are people; none is bought here.
 
-**Trigger:** [repair dialogue](repair-dialogue.md) failed, or the line
+**Trigger:** [repair dialogue][repair-dialogue] failed, or the line
 changed after the shoot.
 **Inputs:** locked cut, production audio for the line, the spotting
 list, the Arabic editor's signed text.
@@ -79,7 +79,7 @@ Rule: move the line, do not stretch it, unless a mouth demands it.
    envelope lag read 118.0 ms, which is 2.95 frames at 25 fps.
 3. Shift by whole samples, then check the plosives (p, b, t, d, k)
    land on the lip closure within 3 frames; grade A within 3 frames,
-   B within 6 ([dub an Arabic film](dub-an-arabic-film.md)).
+   B within 6 ([dub an Arabic film](../../playbooks/dub-an-arabic-film.md)).
 4. If the lag is under 0.5 frame, leave it. Over 6 frames after a
    whole-line shift means a different pace: ask for a new pass.
 5. Time stretch only the word that needs it, within plus or minus 3%
@@ -87,7 +87,7 @@ Rule: move the line, do not stretch it, unless a mouth demands it.
 
 Start: whole-line shift, no stretch. Depart: a rhythmic spot line cut
 to a beat grid: fit the stress word to the beat
-([work to the beat grid](work-to-the-beat-grid.md)). Trap: matching
+([work to the beat grid][work-to-the-beat-grid]). Trap: matching
 the end of a line and letting the start drift; check both ends.
 
 ## Match the noise floor
@@ -101,7 +101,7 @@ add noise over a stretched or clicking join; fix the join first.
 
 - Arabic: the Arabic editor signs text, numbers and names before the
   booth; a Gulf voice must be checked by a native listener
-  ([native-listener test](native-listener-test.md)).
+  ([native-listener test](../../playbooks/native-listener-test.md)).
 - Ramadan hours move studio availability; book earlier and ask for
   evening slots. [judgment]
 - Outdoor noise near a booth: the call to prayer carries at set times;
@@ -115,7 +115,7 @@ add noise over a stretched or clicking join; fix the join first.
 - Re-record when the performance or words must change; repair when
   only noise is the fault; a generated replacement voice fits only a
   voice that has given consent
-  ([sound rights](../frameworks/sound-rights-and-consent.md)).
+  ([sound rights](../../frameworks/sound-rights-and-consent.md)).
 - Audio looping fits an emotional scene with a seasoned performer;
   visual looping fits a short line or a presenter new to the booth;
   neither fits a brand voice-over on no picture: record to the cut.
@@ -145,3 +145,7 @@ B with the reason for B; floors within 3 dB; no join audible on
 headphones and on a phone speaker; consent on file for any voice used.
 
 Sources: [S6916]. Guidance for sound craft only.
+
+[foley-and-adr-request]: ../../playbooks/foley-and-adr-request.md
+[repair-dialogue]: ../../playbooks/repair-dialogue.md
+[work-to-the-beat-grid]: ../../playbooks/work-to-the-beat-grid.md

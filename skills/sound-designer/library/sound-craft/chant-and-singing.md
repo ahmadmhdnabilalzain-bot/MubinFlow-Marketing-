@@ -6,7 +6,7 @@ Read when a film or spot has a sung line, a vocal hook, a group
 chant (a crowd, a team, a family) or a request for "a nasheed-style"
 voice. This is voice work: casting, writing for the voice, direction,
 the pitch check and the rights. Maqam as a tuning is in
-[UAE angle](../uae.md); recitation of scripture is never a bed or a
+[UAE angle](../../uae.md); recitation of scripture is never a bed or a
 mnemonic (same file, and
 the creative director's Ramadan sound framework).
 The agent specifies, checks and edits; a singer and a producer are
@@ -29,8 +29,8 @@ line.
   for a lighter one. [judgment] Transpose the track, not the singer.
 - A generated voice sings only to the limits of the music model in use;
   quarter-tone phrasing, ornaments and Arabic vowel quality are not
-  controls it offers ([UAE angle](../uae.md); see
-  [music craft](../../elevenlabs/music-craft.md)). A person sings a hero
+  controls it offers ([UAE angle](../../uae.md); see
+  [music craft](../../../elevenlabs/music-craft.md)). A person sings a hero
   hook; a generated vocal is a sketch.
 - A group chant is a texture of timing, not volume. Eight to twelve
   stacked takes of one voice, each moved by a few milliseconds, sound
@@ -63,7 +63,7 @@ steps before the edit.
    305 and 505 cents. The tracker added a constant +5 cents, so
    deduct a measured offset before judging, and treat a voice within
    plus or minus 15 cents of a step as in tune; that is the spread
-   between players and regions ([UAE angle](../uae.md)). [judgment]
+   between players and regions ([UAE angle](../../uae.md)). [judgment]
 4. A half-flat note that lands near 100 cents (the equal-tempered
    note) means the singer or the generator is on a piano pitch. Ask for a
    re-take with the reference tone.
@@ -87,7 +87,7 @@ steps before the edit.
   fits only a client who owns or licenses the words and the music.
 - Stacked takes fit a crowd built by one performer; a real group in a
   room fits a hero moment with a wide space.
-- Never choose recitation for any of these ([UAE angle](../uae.md)).
+- Never choose recitation for any of these ([UAE angle](../../uae.md)).
 
 ## Worked example, invented
 
@@ -95,7 +95,7 @@ Souq Marina Sports (fictional), a 20 s film with a fan chant for a
 national football week. The chant is "يلا يلا سوق مارينا" ("Yalla, yalla,
 Souq Marina": come on, come on) at 100 BPM. The compliance
 pack bars the flag and the emblem in paid ads
-([compliance](../../compliance/national-symbols-and-sacred-text.md)),
+([compliance](../../../compliance/national-symbols-and-sacred-text.md)),
 so the chant carries no flag shout and no emblem in the picture.
 
 - Syllables: 6 per bar, stress on "Souq" on beat 1.

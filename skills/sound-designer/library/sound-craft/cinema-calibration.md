@@ -6,8 +6,8 @@ Read when a cinema trailer, a pre-show spot or a film will be mixed or
 checked for a cinema, when a venue asks "how loud will it be", or when
 a mix moves between a desk and a screen. The ceilings the distributor
 sets (Leq(m) figures) and the trailer craft are in
-[trailer and theatrical sound](trailer-and-theatrical-sound.md) and
-[cinema trailer sound](../playbooks/cinema-trailer-sound.md). This file
+[trailer and theatrical sound][trailer-and-theatrical-sound] and
+[cinema trailer sound](../../playbooks/cinema-trailer-sound.md). This file
 adds the arithmetic that joins the digital number to sound pressure, the
 test signal, and the check a cinema technician runs. The standards that
 define it are paywalled and were not read; every figure from them is
@@ -98,3 +98,5 @@ true peak. Gate: sheet on file and dated; cap named with the word
 Guidance for sound craft only; no claim of compliance with a standard.
 
 Sources: [S6943].
+
+[trailer-and-theatrical-sound]: ../../frameworks/trailer-and-theatrical-sound.md

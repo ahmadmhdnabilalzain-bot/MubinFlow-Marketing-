@@ -16,13 +16,13 @@ const pack = (p) => read(`skills/sound-designer/${p}`);
 const PLAYBOOKS = ['adr-session', 'dialogue-premix',
   'spectral-repair-and-restoration', 'audio-description',
   'podcast-and-audiobook-chain', 'field-recording', 'chant-and-singing']
-  .map((n) => `playbooks/${n}.md`);
+  .map((n) => `library/sound-craft/${n}.md`);
 const FRAMEWORKS = ['hearing-masking-and-phase', 'mix-space-and-buses',
   'mastering-chain', 'plugin-chains', 'audio-open-tools',
   'daw-handover-reference', 'stem-separation-and-alignment',
   'synthesis-and-sample-sources', 'music-sources', 'uae-rights-tariffs',
   'atmos-binaural-and-downmix', 'cinema-calibration', 'file-metadata']
-  .map((n) => `frameworks/${n}.md`);
+  .map((n) => `library/sound-craft/${n}.md`);
 const ALL = [...PLAYBOOKS, ...FRAMEWORKS];
 
 test('1: every topic file exists, dated, with a Choosing part', () => {
@@ -40,7 +40,7 @@ test('2: each playbook has a gate and a worked example', () => {
     assert.match(t, /^## Worked example/m, `${f} lacks a worked example`);
     assert.match(t, /\b[Gg]ate:/, `${f} lacks a quality gate`);
   }
-  for (const f of ALL.filter((x) => x.startsWith('frameworks/'))) {
+  for (const f of FRAMEWORKS) {
     assert.match(pack(f), /\b[Gg]ate:/, `${f} lacks a gate`);
   }
 });
@@ -59,7 +59,7 @@ test('4: the script and its test exist and agree', () => {
   assert.equal((t.match(/^test\(/gm) ?? []).length, 2);
   assert.deepEqual(tailAtNext(0.5, 0.4, -20, 0.02),
     { level: -65.6, fits: true });
-  assert.match(pack('frameworks/mix-space-and-buses.md'),
+  assert.match(pack('library/sound-craft/mix-space-and-buses.md'),
     /scripts\/mix-space\.mjs/);
 });
 
@@ -85,16 +85,15 @@ test('5: 30+ keyed questions, a third expert, 6+ selection', () => {
 });
 
 test('6: the index links every file; one Router item holds it', () => {
-  const idx = pack('sound-craft-index.md');
-  for (const f of ALL) assert.ok(idx.includes(f), `index lacks ${f}`);
+  const idx = pack('library/sound-craft/index.md');
+  for (const f of ALL) {
+    const b = path.basename(f);
+    assert.ok(idx.includes(`(${b})`), `index lacks ${b}`);
+  }
   const skill = pack('SKILL.md');
   assert.ok(skill.split('\n').length <= 250);
-  const hits = skill.match(/^- \[Sound craft index\]/gm) ?? [];
+  const hits = skill.match(/library\/sound-craft\/index\.md/g) ?? [];
   assert.equal(hits.length, 1);
-  const item = skill.slice(skill.indexOf('- [Sound craft index]'));
-  for (const f of ALL) {
-    assert.ok(item.includes(`(${f})`), `Router item lacks ${f}`);
-  }
 });
 
 test('7: the craft map marks the filled topics held', () => {

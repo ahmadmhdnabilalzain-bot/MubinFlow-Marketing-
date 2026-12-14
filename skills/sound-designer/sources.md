@@ -812,9 +812,8 @@ credits during the work; the remaining reads used direct fetches.
 - published: n.d.
 - retrieved: 2026-12-13
 - tier: P
-- supports: discounted licence USD 60 for individual or business with
-  commercial revenue up to USD 20,000 a year, commercial licence USD 225,
-  60-day evaluation with full function
+- supports: tiered licences (price read on the day) and a 60-day
+  evaluation with full function
 
 ## S6940
 - title: REAPER user guide

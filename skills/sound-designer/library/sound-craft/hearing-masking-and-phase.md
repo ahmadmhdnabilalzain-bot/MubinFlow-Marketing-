@@ -5,7 +5,7 @@ Verified: 2026-12-13
 Read when music hides a voice, when two microphones on one voice sound
 hollow, when a mix "falls apart" in mono, or when a level that looks
 right sounds wrong at a different volume. Levels and gaps are in
-[levels, ducking and bands](levels-ducking-and-bands.md); this file is
+[levels, ducking and bands][levels-ducking-and-bands]; this file is
 the reasoning under them. Numbers marked [judgment] are starting points.
 
 ## What a top practitioner holds
@@ -88,7 +88,7 @@ every move of one track.
 - Mono collapse is a delivery risk: phones, some venue systems and
   smart speakers sum to mono. Fold the mix, listen, and measure the
   loudness change with the fold of the peak ledger
-  ([make the sound-pass](../playbooks/make-the-sound-pass.md)).
+  ([make the sound-pass](../../playbooks/make-the-sound-pass.md)).
 - Start: stereo width tools never push correlation below 0 for long.
   Depart: a deliberately wide cinematic pad may dip; keep the voice
   and the logo cue in the centre. Trap: judging a mix only on
@@ -98,11 +98,11 @@ every move of one track.
 
 - Two mics on one speaker, same room: align (method 2). Different
   rooms or a late ADR line: do not align, match room instead
-  ([dialogue premix](../playbooks/dialogue-premix.md)).
+  ([dialogue premix](dialogue-premix.md)).
 - Music hides voice: carve first, duck second, lower third. A
   music-led spot with one line may skip the carve and duck 8 to 10 dB.
 - Hollow voice and one mic only: not a phase fault; check proximity
-  and room, [spectral repair](../playbooks/spectral-repair-and-restoration.md).
+  and room, [spectral repair](spectral-repair-and-restoration.md).
 - Mono-critical delivery (venue speaker, phone ad): fold-test and keep
   the voice mono.
 
@@ -115,3 +115,5 @@ more under the voice in speech, or the reason it is not.
 
 Sources: [S6912][S6913][S6914][S6915]. Guidance for sound craft; it
 makes no claim of certification.
+
+[levels-ducking-and-bands]: ../../frameworks/levels-ducking-and-bands.md

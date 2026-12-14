@@ -5,11 +5,11 @@ Verified: 2026-12-13
 Read when a film or spot has several voice sources (production
 lines, ADR, a voice-over, a generated voice) that must sound like one
 person in one place before music and effects are added. It sits between
-[repair dialogue](repair-dialogue.md) and [mix the piece](mix-the-piece.md).
+[repair dialogue][repair-dialogue] and [mix the piece][mix-the-piece].
 Space arithmetic is in
-[mix space and buses](../frameworks/mix-space-and-buses.md);
+[mix space and buses](mix-space-and-buses.md);
 reasons for the cuts are in
-[hearing, masking and phase](../frameworks/hearing-masking-and-phase.md).
+[hearing, masking and phase](hearing-masking-and-phase.md).
 
 **Trigger:** the voice jumps in level, tone or room between lines.
 **Inputs:** repaired voice tracks, ADR, room tone, cut, sound-pass.
@@ -31,7 +31,7 @@ reasons for the cuts are in
   reflections; far sounds quieter, duller and wetter. All lines of one
   scene share one distance unless the picture changes it.
 - Speech must be consistent in short-term loudness within 3 LU across
-  a film. [judgment] (See [levels](../frameworks/levels-ducking-and-bands.md).)
+  a film. [judgment] (See [levels][levels-ducking-and-bands].)
 
 ## Steps
 
@@ -76,7 +76,7 @@ For two sources that must sound alike (a lav line and its ADR):
 
 Run the measure with the same scripts used elsewhere (loudness with a
 BS.1770 meter, bands with scipy; see
-[audio open tools](../frameworks/audio-open-tools.md)).
+[audio open tools](audio-open-tools.md)).
 
 Start: all three within the limits before any creative EQ. Depart: a
 flashback or a phone call is meant to sound different; set the
@@ -117,3 +117,7 @@ the list of deliberate differences. Gate: line-to-line spread within
 heard on a phone speaker and on headphones.
 
 Sources: [S6902]. Guidance for sound craft only.
+
+[repair-dialogue]: ../../playbooks/repair-dialogue.md
+[mix-the-piece]: ../../playbooks/mix-the-piece.md
+[levels-ducking-and-bands]: ../../frameworks/levels-ducking-and-bands.md

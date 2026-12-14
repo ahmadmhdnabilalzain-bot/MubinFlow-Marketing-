@@ -60,16 +60,16 @@ medium distance, a wide stereo ambience, and 30 to 60 s of room tone.
    peak and the pause floor. [judgment]
 3. Contamination: a siren, a plane, a voice, a call to prayer, a mobile
    phone. A voice of a person who can be identified is a consent issue
-   ([permits and consent](../../video-production/permits-and-consent.md));
+   ([permits and consent](../../../video-production/permits-and-consent.md));
    a call to prayer or recitation is never a bed
-   ([UAE angle](../uae.md)).
+   ([UAE angle](../../uae.md)).
 4. Name: `place_sound_take_date.wav`, no spaces or Arabic script in the
    file name so every tool opens it.
 5. Catalogue line: file, place, date, who recorded it, rights (a
    release in writing, or "recorded by the agency's own person under
    work-for-hire"), tags, and the licence if it is shared.
 6. Metadata: write the description and date into the file's
-   [bext chunk](../frameworks/file-metadata.md); check it survives the
+   [bext chunk](file-metadata.md); check it survives the
    edit.
 
 ## Choosing
@@ -109,7 +109,7 @@ checked after the first edit.
 Guidance for sound craft only; recording people or places may need
 permits, see compliance [outdoor and site permits][outdoor-and-site-permits].
 
-[capture-sound-and-voice]: ../../video-production/capture-sound-and-voice.md
-[foley-and-adr-request]: foley-and-adr-request.md
-[music-sources]: ../frameworks/music-sources.md
-[outdoor-and-site-permits]: ../../compliance/outdoor-and-site-permits.md
+[capture-sound-and-voice]: ../../../video-production/capture-sound-and-voice.md
+[foley-and-adr-request]: ../../playbooks/foley-and-adr-request.md
+[music-sources]: music-sources.md
+[outdoor-and-site-permits]: ../../../compliance/outdoor-and-site-permits.md

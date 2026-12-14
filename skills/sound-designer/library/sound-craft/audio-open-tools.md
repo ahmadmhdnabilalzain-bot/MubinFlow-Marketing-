@@ -53,7 +53,7 @@ Repair
   `afftdn nr nf nt=w` (use `nt=w` for white-ish noise), `anlmdn`,
   `arnndn` (needs a model file, not run: no model here) [S6905].
   Measures are in
-  [spectral repair](../playbooks/spectral-repair-and-restoration.md).
+  [spectral repair](spectral-repair-and-restoration.md).
 
 Timing, space and routing
 - `adelay=17S` delays by 17 samples (the `S` suffix, run here); a plain
@@ -80,7 +80,7 @@ all installed on the build host.
 - librosa: `stft`/`istft` (a time-frequency mask), `pyin` pitch
   tracker, onset strength [S6927]. `pyin` read a set of pure tones
   within +5 cents of the true pitch here
-  ([chant and singing](../playbooks/chant-and-singing.md)).
+  ([chant and singing](chant-and-singing.md)).
 - scipy: `signal.correlate` (offsets), `butter` and `sosfilt` (bands),
   `fftconvolve` (a reverb by impulse response).
 - Pedalboard: see [plugin chains](plugin-chains.md); GPL-3.0.
@@ -102,9 +102,8 @@ for p in sorted(pathlib.Path("spots").glob("*.wav")):
 - Ardour: a multitrack recorder and mixer with its own site [S6937];
   its licence and price were not read here [unverified]; buses and
   automation exist, and the learning cost is high. [judgment]
-- Reaper: not free. A discounted licence is USD 60 for an individual or
-  business with commercial revenue under USD 20,000 a year; otherwise a
-  commercial licence is USD 225; 60 days of full evaluation [S6939].
+- Reaper: not free; it has a 60-day full evaluation and tiered licences
+  whose prices are read on the day [S6939].
   Needs the owner. Its user guide is on its own site [S6940].
 - Others (Pro Tools, Fairlight in Resolve, Logic, Nuendo) are paid or
   bundled with video tools; hand-over routes only, see

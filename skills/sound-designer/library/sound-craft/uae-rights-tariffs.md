@@ -5,7 +5,7 @@ Verified: 2026-12-13
 Read when a client plays music in a venue, an event or on air, when a
 budget needs a music-rights line, or when someone says "the new music
 fee". The law and the bodies are in compliance
-[music and broadcast rights](../../compliance/music-and-broadcast-rights.md);
+[music and broadcast rights](../../../compliance/music-and-broadcast-rights.md);
 this file adds the tariff table as published, who it falls on, and how
 a sound designer prices the line. It is not legal advice and the status
 below changes: re-read it before any advice.
@@ -54,11 +54,11 @@ inside each range was not published in the summary.
 - It is a licence to play protected music in public or on air. It is
   not a synchronisation licence for a film or an advert, and not a master
   licence for a recording. Those come from the publisher and the label
-  or a library, in writing ([music and licensing](music-and-licensing.md),
-  [music clearance request](../playbooks/music-clearance-request.md)).
+  or a library, in writing ([music and licensing][music-and-licensing],
+  [music clearance request](../../playbooks/music-clearance-request.md)).
 - Fully AI-generated music cannot be licensed through the framework
   according to the compliance pack; see its
-  [music and broadcast rights](../../compliance/music-and-broadcast-rights.md).
+  [music and broadcast rights][music-and-broadcast-rights].
 
 ## Who pays, by brief
 
@@ -118,3 +118,6 @@ Guidance for marketers, not legal advice; confirm with the regulator or
 counsel before acting.
 
 Sources: [S6910][S6911].
+
+[music-and-licensing]: ../../frameworks/music-and-licensing.md
+[music-and-broadcast-rights]: ../../../compliance/music-and-broadcast-rights.md

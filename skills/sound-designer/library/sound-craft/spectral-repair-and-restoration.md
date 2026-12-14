@@ -4,7 +4,7 @@ Verified: 2026-12-13
 
 Read when a voice has a whistle, a hum with harmonics, clicks, a
 steady hiss, a reverberant room or a one-off noise (a door, a phone)
-that [repair dialogue](repair-dialogue.md) cannot clear with a notch
+that [repair dialogue][repair-dialogue] cannot clear with a notch
 or a broadband reducer. This file is the method; the order of repair
 (de-clip, hum, broadband, mouth noise) and the 12 dB cap stay in that
 playbook. The agent has no spectral editor: it runs the open tools
@@ -48,7 +48,7 @@ All on invented 6 to 16 s speech-like signals made with scipy, FFmpeg
      30 dB each, and speech-band (300 to 3,400 Hz) energy changed by
      -0.02 dB.
    - Start: 50 Hz and harmonics at -9 to -12 dB for real hum
-     ([repair dialogue](repair-dialogue.md)). Run here at -30 dB
+     ([repair dialogue](../../playbooks/repair-dialogue.md)). Run here at -30 dB
      because the tones were clean; a real hum drifts and needs a
      narrower cut and a check. [judgment]
 2. Broadband noise: `afftdn` (frequency-domain denoise). With a white
@@ -120,3 +120,5 @@ under 0.5 dB or the reason, original kept, and a listen on a phone
 speaker.
 
 Sources: [S29][S6905]. Guidance for sound craft only.
+
+[repair-dialogue]: ../../playbooks/repair-dialogue.md

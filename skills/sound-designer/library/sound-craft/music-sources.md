@@ -5,10 +5,10 @@ Verified: 2026-12-13
 Read when a track or a sound effect is wanted from outside the
 generators: a free library, a Creative Commons track, a stock effect, a
 client's own recording. The licence families and sync and master rights
-are in [music and licensing](music-and-licensing.md); the clearance
+are in [music and licensing][music-and-licensing]; the clearance
 request for a named commercial track is
-[music clearance request](../playbooks/music-clearance-request.md);
-effects libraries already in the repository are in [tools](../tools.md).
+[music clearance request](../../playbooks/music-clearance-request.md);
+effects libraries already in the repository are in [tools](../../tools.md).
 This file is the catalogue of free sources read, and the check that
 makes a free source safe for client work.
 
@@ -79,7 +79,7 @@ BY-NC.
   music bed when a credit line is acceptable; a commissioned or
   generated cue fits a sonic logo; a licensed commercial track fits a
   hero film with a budget and time
-  ([music clearance request](../playbooks/music-clearance-request.md)).
+  ([music clearance request](../../playbooks/music-clearance-request.md)).
 - None of these fits a client who must not credit anyone (a short
   social ad with no description field): commission or generate, and
   record the generator's terms.
@@ -109,3 +109,5 @@ Guidance for marketers, not legal advice; confirm with the rights
 holder or counsel before acting.
 
 Sources: [S6917][S6918][S6919][S6920][S6921][S6922].
+
+[music-and-licensing]: ../../frameworks/music-and-licensing.md

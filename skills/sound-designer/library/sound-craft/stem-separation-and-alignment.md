@@ -80,7 +80,7 @@ a separated vocal from a commercial song to a client as "ours".
   speed of large) [S6924].
 - Not run here (no GPU, and a long download). The README page read here
   did not mention Arabic; test on a Gulf sample before trusting it
-  ([native-listener test](../playbooks/native-listener-test.md)). [unverified]
+  ([native-listener test][native-listener-test]). [unverified]
 - Check: word error rate = (substitutions + deletions + insertions) /
   words in the signed script. Under 10% on a clean voice is a start;
   worse than 20% means the file or the model is wrong. [judgment]
@@ -119,4 +119,6 @@ reader before publication.
 Sources: [S6905][S6923][S6924][S6925][S6930].
 
 [music-sources]: music-sources.md
-[sound-rights-and-consent]: sound-rights-and-consent.md
+[sound-rights-and-consent]: ../../frameworks/sound-rights-and-consent.md
+
+[native-listener-test]: ../../playbooks/native-listener-test.md

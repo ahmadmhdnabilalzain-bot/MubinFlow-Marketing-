@@ -5,10 +5,10 @@ Verified: 2026-12-13
 Read when a finished mix must be set to a loudness and peak target for
 a platform, a broadcaster or a client's "make it louder" note. The
 destination numbers by platform are in video-editing
-[loudness standards](../../video-editing/loudness-standards.md) and
-[levels, ducking and bands](levels-ducking-and-bands.md); the gain and
+[loudness standards](../../../video-editing/loudness-standards.md) and
+[levels, ducking and bands][levels-ducking-and-bands]; the gain and
 peak arithmetic is in the Peak ledger section of
-[make the sound-pass](../playbooks/make-the-sound-pass.md). This file is
+[make the sound-pass](../../playbooks/make-the-sound-pass.md). This file is
 the chain and the order, with what each step costs. Plugin settings are
 in [plugin chains](plugin-chains.md).
 
@@ -97,7 +97,7 @@ Wahat Fitness Studio (fictional): a 30 s Instagram film, voice and
 music, measured -19.4 LUFS, true peak -3.1 dBTP, PLR 16.3.
 
 - Target -14 LUFS (the client's feed,
-  [loudness standards](../../video-editing/loudness-standards.md)): gain
+  [loudness standards](../../../video-editing/loudness-standards.md)): gain
   +5.4 dB puts the peak at +2.3 dBTP. The ceiling is -2 dBTP (the feed
   re-encodes), so the limiter must take 4.3 dB at the highest peak; a
   2 dB compressor stage goes first to keep the voice natural.
@@ -116,3 +116,5 @@ without a note; the same meter before and after.
 
 Sources: [S6900][S6901][S6903][S6906][S6943]. Guidance for sound craft
 only; it makes no claim of compliance with a platform or broadcaster.
+
+[levels-ducking-and-bands]: ../../frameworks/levels-ducking-and-bands.md

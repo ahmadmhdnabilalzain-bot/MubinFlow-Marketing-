@@ -5,9 +5,9 @@ Verified: 2026-12-14
 Read when a client wants a podcast, an audio series, a spoken
 newsletter, a brand talk show or an audiobook chapter produced or
 checked. Voice casting and direction are in
-[cast a brand voice](cast-a-brand-voice.md) and
-[direct a voice take](direct-a-voice-take.md); the radio and audio-spot
-route is [radio and audio spot](radio-and-audio-spot.md); the dialogue
+[cast a brand voice](../../playbooks/cast-a-brand-voice.md) and
+[direct a voice take][direct-a-voice-take]; the radio and audio-spot
+route is [radio and audio spot][radio-and-audio-spot]; the dialogue
 order is [dialogue premix](dialogue-premix.md). This file is the
 spoken-word chain for a feed, with measured numbers.
 
@@ -39,7 +39,7 @@ sheet.
   stereo is louder than its mono reading, so set the target with that in
   mind.
 - Lossy encoding raises the true peak (see
-  [mastering chain](../frameworks/mastering-chain.md)): at 128 kbps stereo
+  [mastering chain](mastering-chain.md)): at 128 kbps stereo
   +0.4 dB and at 64 kbps mono +1.7 dB on the invented voice. Leave
   1 to 2 dB under the ceiling.
 
@@ -50,19 +50,19 @@ sheet.
 2. Edit: remove false starts, long pauses over 1.5 s to 0.6 s, filler
    words only where they hurt; fades 5 to 20 ms; room tone under every
    cut. Never remove breaths so far the speech sounds clipped.
-3. Clean per track ([repair dialogue](repair-dialogue.md)): high-pass 80 Hz,
+3. Clean per track ([repair dialogue][repair-dialogue]): high-pass 80 Hz,
    denoise within 12 dB, de-ess.
 4. Level per track: clip gain to a common loudness per speaker (within
    2 LU), then compress 3:1 with 3 to 6 dB reduction, then a gate or
    expander for cross-talk only if bleed is audible. [judgment]
 5. Music: intro and outro under the voice with 12 to 18 dB of gap
-   ([levels](../frameworks/levels-ducking-and-bands.md)).
+   ([levels](../../frameworks/levels-ducking-and-bands.md)).
 6. Master: loudness target by show, true peak -1.5 dBTP before encode,
    limiter last; two-pass `loudnorm` if you are matching a target
    exactly; check LRA.
 7. Encode: MP3 or AAC at the platform's range; decode and re-measure.
 8. Metadata: title, show, episode, date, artwork, chapters; for a
-   broadcast-wave master, [file metadata](../frameworks/file-metadata.md).
+   broadcast-wave master, [file metadata](file-metadata.md).
 9. Listen: phone speaker, earbuds, car if you can.
 
 ## Run here: the chain on a voice with PLR 16.2 dB
@@ -110,4 +110,8 @@ each speaker within 2 LU; heard on a phone speaker.
 
 Sources: [S6905][S6907][S6944].
 
-[atmos-binaural-and-downmix]: ../frameworks/atmos-binaural-and-downmix.md
+[atmos-binaural-and-downmix]: atmos-binaural-and-downmix.md
+
+[direct-a-voice-take]: ../../playbooks/direct-a-voice-take.md
+[radio-and-audio-spot]: ../../playbooks/radio-and-audio-spot.md
+[repair-dialogue]: ../../playbooks/repair-dialogue.md

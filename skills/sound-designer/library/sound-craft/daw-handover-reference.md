@@ -5,7 +5,7 @@ Verified: 2026-12-14
 Read when a job goes to a person's digital audio workstation (a DAW):
 a dubbing mixer, a freelance editor, a client's own studio. The map of
 routes (engine, ElevenLabs, a person's DAW) is in
-[DAW and tool map](daw-and-tool-map.md); the open tools the agent runs
+[DAW and tool map][daw-and-tool-map]; the open tools the agent runs
 itself are in [audio open tools](audio-open-tools.md). The agent cannot
 open a DAW, so this file does two jobs: it gives a session sheet any
 workstation can follow, and it states what was read about each tool, and
@@ -22,7 +22,7 @@ what was not.
   hours. The sheet below prevents it.
 - The interchange route from the picture editor (AAF, XML, OMF) is
   covered in video-editing
-  [conform and interchange](../../video-editing/conform-and-interchange.md);
+  [conform and interchange](../../../video-editing/conform-and-interchange.md);
   say which route the editor can write before the mixer is booked.
 
 ## The session sheet (copy for every hand-over)
@@ -39,7 +39,7 @@ what was not.
 - Levels: dialogue target, music gap, loudness target and ceiling per
   destination, with the meter named.
 - Deliverables: stems and their names
-  ([stems and hand-off](../playbooks/stems-and-hand-off.md)), M and E,
+  ([stems and hand-off](../../playbooks/stems-and-hand-off.md)), M and E,
   formats, file naming.
 - Metadata: description, originator, time reference
   ([file metadata](file-metadata.md)).
@@ -49,10 +49,9 @@ what was not.
 ## What is known about the tools
 
 - Reaper: a commercial workstation with a 60-day full-function
-  evaluation; licences USD 60 (discounted, for an individual or a
-  business with commercial revenue up to USD 20,000 a year) and USD 225
-  (commercial) [S6939]. Its user guide is published on its site and
-  matched version 7.86 at the date read [S6940]. Needs the owner to
+  evaluation and tiered licences; read the price on the day [S6939]. Its
+  user guide is published on its site and matched version 7.86 at the
+  date read [S6940]. Needs the owner to
   buy. The agent has not run it.
 - Audacity: a free open-source editor and recorder [S6938]. Good for
   cut, noise profile, label and export; not for a bus-based film mix.
@@ -60,7 +59,7 @@ what was not.
   licence and price not read. [unverified]
 - Pro Tools, DaVinci Resolve Fairlight, Logic Pro, Nuendo: their pages
   could not be read or are not open to this pack
-  ([sources](../sources.md)), so no control or menu is named here. A
+  ([sources](../../sources.md)), so no control or menu is named here. A
   person using them reads the sheet above. Fairlight inside Resolve is
   the natural route when the picture is cut in Resolve. [judgment]
 - Dolby Atmos work: a renderer application and a workstation that
@@ -99,3 +98,5 @@ open the interchange file before the booking.
 Sources: [S6900][S6937][S6938][S6939][S6940][S6941].
 
 [atmos-binaural-and-downmix]: atmos-binaural-and-downmix.md
+
+[daw-and-tool-map]: ../../frameworks/daw-and-tool-map.md

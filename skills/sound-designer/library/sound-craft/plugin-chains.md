@@ -60,7 +60,7 @@ is a linear amplitude, 0.063 is -24 dBFS; `alimiter limit` is linear,
 - Glue compression 1.5:1 to 2:1, attack 30 ms, release 200 ms, under
   2 dB.
 - Keyed from the voice for the duck; see
-  [levels](levels-ducking-and-bands.md).
+  [levels](../../frameworks/levels-ducking-and-bands.md).
 - No limiter on the bus.
 
 ## Effects and ambience (start)
@@ -104,7 +104,7 @@ do not name a preset.
   a hero film with subtle tonal work by ear.
 - A compressor fits a voice that varies in level within a line; clip
   gain fits one that varies between lines
-  ([dialogue premix](../playbooks/dialogue-premix.md)); a limiter fits
+  ([dialogue premix](dialogue-premix.md)); a limiter fits
   a master peak only.
 - A de-esser fits a bright, close voice; a dynamic equaliser fits
   a voice whose sibilance moves with its pitch; a static cut fits

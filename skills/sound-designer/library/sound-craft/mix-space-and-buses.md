@@ -5,8 +5,8 @@ Verified: 2026-12-13
 Read when a voice sounds pasted on, when a reverb smears speech, when a
 film mix needs a bus map for stems, or when rides and fades are asked
 for. Level numbers are in
-[levels, ducking and bands](levels-ducking-and-bands.md); the
-whole-mix steps are in [mix the piece](../playbooks/mix-the-piece.md).
+[levels, ducking and bands](../../frameworks/levels-ducking-and-bands.md); the
+whole-mix steps are in [mix the piece](../../playbooks/mix-the-piece.md).
 The tail and delay arithmetic runs in `scripts/mix-space.mjs`.
 
 ## What a top practitioner holds
@@ -20,7 +20,7 @@ The tail and delay arithmetic runs in `scripts/mix-space.mjs`.
   integration, reading 5 dB to 25 dB down and tripling the time.
   Set RT60 0.4, 0.6 and 1.2 s read 0.40, 0.60 and 1.19 s. Use the same
   method on a recorded clap or a gunshot-free word end to read a
-  location, then match it ([dialogue premix](../playbooks/dialogue-premix.md)).
+  location, then match it ([dialogue premix](dialogue-premix.md)).
 - A send puts a copy through the reverb and adds it; an insert replaces
   the signal. Space goes on a send so the dry voice keeps its clarity
   and one reverb serves several sources, which also makes them sit in
@@ -71,7 +71,7 @@ line, or cut the feedback.
 ## Method 3: bus map
 
 Standing layout for a spot or a film (stems named in
-[stems and hand-off](../playbooks/stems-and-hand-off.md)):
+[stems and hand-off](../../playbooks/stems-and-hand-off.md)):
 
 - Dialogue bus: voice-over, then ADR, then production lines. One
   compressor and one equaliser on the bus for glue, never a limiter.

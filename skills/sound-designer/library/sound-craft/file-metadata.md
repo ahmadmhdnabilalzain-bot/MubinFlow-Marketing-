@@ -7,7 +7,7 @@ post house or an archive, or when "the timecode shifted", "the
 loudness tag is missing" or "the take names vanished" is the complaint.
 Naming and stems are in [stems and hand-off][stems-and-hand-off];
 the broadcaster's spec is in
-[broadcaster spec intake](../playbooks/broadcaster-spec-intake.md).
+[broadcaster spec intake](../../playbooks/broadcaster-spec-intake.md).
 This file is what the headers hold and how an edit can silently drop
 them. Social files need none of it.
 
@@ -112,4 +112,4 @@ rewrites the file.
 
 Sources: [S6904][S6946].
 
-[stems-and-hand-off]: ../playbooks/stems-and-hand-off.md
+[stems-and-hand-off]: ../../playbooks/stems-and-hand-off.md

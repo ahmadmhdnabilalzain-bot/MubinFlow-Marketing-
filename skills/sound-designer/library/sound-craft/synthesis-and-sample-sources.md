@@ -4,7 +4,7 @@ Verified: 2026-12-13
 
 Read when a sound has to be made rather than found: a UI tick, a
 success chime, a riser, a logo sting, a pad, a texture. It sits beside
-[effects vocabulary](effects-vocabulary.md) (what to call and layer),
+[effects vocabulary][effects-vocabulary] (what to call and layer),
 [music sources](music-sources.md) (what may be used) and the shared
 [music-led and synthesised sound][mlss].
 The agent has no synthesiser to play, so it writes the sound as code or
@@ -43,7 +43,7 @@ Hz stops sounding like an error. [judgment]
 
 Start: set the three numbers above, listen on a phone speaker, then
 change one number at a time. Depart: a brand tied to a maqam sets the
-pitches from its steps ([UAE angle](../uae.md)), not from equal
+pitches from its steps ([UAE angle](../../uae.md)), not from equal
 temperament. Trap: raising the index until the sound turns harsh; a
 phone speaker folds highs into noise.
 
@@ -70,9 +70,9 @@ phone speaker folds highs into noise.
 ## Sample sources
 
 Free libraries and their licences are in [music sources](music-sources.md).
-Recording your own is in [field recording](../playbooks/field-recording.md).
+Recording your own is in [field recording](field-recording.md).
 The repository's effects library and its licences are in the engine's
-`external/sound-effects` notes ([tools](../tools.md)).
+`external/sound-effects` notes ([tools](../../tools.md)).
 
 ## Choosing
 
@@ -80,10 +80,10 @@ The repository's effects library and its licences are in the engine's
   tone; an open synth with a person fits a pad, a sonic logo or a melodic
   sting; a recorded sample fits anything that must sound physical
   (a pour, a hinge, a cloth).
-- A generated effect ([effects vocabulary](effects-vocabulary.md)) fits a
+- A generated effect ([effects vocabulary][effects-vocabulary]) fits a
   fast sketch; code fits a sound that must be exact and repeatable;
   neither fits a sound that must carry a mark in law (see
-  [brand sound system](../playbooks/brand-sound-system.md)).
+  [brand sound system](../../playbooks/brand-sound-system.md)).
 - A Gulf or maqam colour fits a person with the right instrument;
   not a default patch.
 
@@ -108,4 +108,6 @@ stated figure; heard on a phone speaker; no unlicensed sample inside.
 
 Sources: [S6902][S6931][S6932][S6933][S6934][S6935][S6936][S6945].
 
-[mlss]: ../../video-editing/music-led-and-synthesised-sound.md
+[mlss]: ../../../video-editing/music-led-and-synthesised-sound.md
+
+[effects-vocabulary]: ../../frameworks/effects-vocabulary.md
