@@ -73,7 +73,7 @@ builds from "Docker"; leaks from "When a key leaks"; the choice from
   40 characters and one `-----BEGIN PRIVATE KEY-----` line) with
   `grep -E -c` counted 2 hits; a clean file counted 0. It is a
   tripwire, not a scanner: it misses encoded keys. Not run: GitHub
-  secret scanning (needs the owner's repository settings) and a
+  secret scanning (needs the client's repository settings) and a
   Docker build.
 
 ## Choosing

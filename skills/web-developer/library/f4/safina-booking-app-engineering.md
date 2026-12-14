@@ -86,3 +86,17 @@ English). A small team (one marketer, no developer) will own it.
 - Approve the managed auth and database prices (owner).
 - Confirm the region for stored guest data.
 - Name who answers the webhook-silence alert.
+
+## Choosing
+
+- **Astro islands, Next.js, or a booking plugin**: Astro islands when
+  most pages are static and only booking and the guest area need
+  script; Next.js when per-route server caching is needed and a team
+  can maintain it; a plugin when seat counts and offline check-in are
+  not needed.
+- **Database, or a spreadsheet**: a database with row-level security;
+  bookings carry deposits and personal data.
+- **Passkey, or code only**: a code first, passkey offered after the
+  first booking.
+- **Does not fit**: a client with no one to patch the app; use a
+  platform booking tool.

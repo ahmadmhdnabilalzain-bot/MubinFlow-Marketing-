@@ -128,3 +128,18 @@ Each default fits only its kind: the scroll-story stack does not fit a studio
 page or a restaurant; the DOM-first stack does not fit a world-style idea. State
 the kind, why its default fits this brief, and why the neighbouring kind's stack
 does not.
+
+## Choosing
+
+- **Pick the default by the kind of brief, then test with the engine
+  off**: if the one-sentence idea still reads without it, drop the
+  engine. A studio or tech page starts DOM-first; a single-object launch
+  or a scroll story earns Three.js.
+- **Scroll tool**: CSS scroll timelines or Motion `scroll()` first;
+  Lenis only when scroll drives a camera.
+- **Depart for a client's own GSAP licence**: keep what runs; add
+  nothing new.
+- **Does not fit**: a service or advice site; use
+  [studied sites](../../frameworks/studied-sites.md) patterns instead.
+- **Trap**: all scenes loaded up front; stage them with the
+  [weight ledger](weight-ledger-from-teardowns.md).

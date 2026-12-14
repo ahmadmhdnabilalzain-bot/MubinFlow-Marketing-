@@ -23,3 +23,13 @@ Each item passes or fails on evidence.
       look".
 - [ ] Findings that belong to another maker are named to that maker
       in one line, not argued here.
+
+## Choosing
+
+- **Use before the assessment goes to the signer**, always; it fits an
+  outside-in assessment with no access or login.
+- **Observed, inferred, or assumed**: label every finding; an assumed
+  finding ranks below high.
+- **Does not fit**: a site audit with access; use the
+  [site audit fix list](../playbooks/site-audit-fix-list.md).
+- **Trap**: a guarantee in the wording. Load times read "one lab look".

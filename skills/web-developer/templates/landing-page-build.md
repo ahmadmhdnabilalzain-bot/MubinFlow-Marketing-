@@ -107,3 +107,13 @@ than leave a field empty. Event rows answer the rows of the
 | `marketing-analyst` | confirm each event reaches its system | YYYY-MM-DD |
 | `performance-lead` | read the build before the campaign | YYYY-MM-DD |
 ```
+
+## Choosing
+
+- **Use this template when a page is built and tracked for release**:
+  one page, one build file, reviewed by the cro-specialist and the
+  seo-specialist.
+- **Does not fit**: a multi-page site hand-over; use
+  [hand-over notes](../playbooks/handover-notes.md) with a QA report.
+- **Fill or say why**: "Not known:" and how it will be found, or "Not
+  applicable:" and why; never an empty field.

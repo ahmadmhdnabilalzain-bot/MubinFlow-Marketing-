@@ -53,7 +53,7 @@ traps from "Traps".
   the look at rung 2 to 7, or use the export only if the owner accepts
   its licence; Spline's runtime package showed no licence field
   (`../w1/3d-engine-choice.md`). Unicorn Studio was not read here; read
-  its licence and plan on the day, paid tiers need the owner.
+  its licence and plan on the day, paid tiers need the managing-director agent.
   [judgment]
 - "Particles and glow": a short video first; shaders only if it must
   react to the pointer.

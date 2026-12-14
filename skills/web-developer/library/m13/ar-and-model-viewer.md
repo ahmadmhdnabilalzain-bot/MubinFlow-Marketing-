@@ -89,8 +89,9 @@ failures from "Traps"; the choice from "Choosing".
   photos serve it.
 
 Misfit: AR for a client whose users are mostly on desktop; the button
-never shows. Read the analytics first. Needs the owner: a paid 3D
-scanning or modelling service (nothing bought here).
+never shows. Read the analytics first. Settled by the
+managing-director agent: a paid 3D scanning or
+modelling service (nothing bought here).
 
 ## Quality gate
 

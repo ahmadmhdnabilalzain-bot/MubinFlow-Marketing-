@@ -57,3 +57,10 @@ without a passkey; prerender off for cart and checkout.
 
 **Escalation.** The redesign request goes to the operations-manager as
 scope, with the two-phase plan.
+
+## Choosing
+
+- **Copy this shape for** a platform move with a redirect map, a clock
+  and a written rollback.
+- **Does not fit**: a like-for-like host move with no URL changes; use
+  the host and domain set-up playbook.

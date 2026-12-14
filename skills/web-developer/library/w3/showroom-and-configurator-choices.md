@@ -134,3 +134,20 @@ Route A fits a short catalogue and weak phones; it does not fit free orbit.
 Route B fits many options and part moves; it does not fit low-end phone
 audiences. Route D fits mixed audiences. Route C fits none of our clients. Name
 the route, why it fits this option count, and why the other two do not.
+
+## Choosing
+
+- **Image set (route A)**: a shop with up to three independent options
+  and fixed angles; works on every phone and is the cheapest to keep.
+  Does not fit: free orbit or moving parts.
+- **Real-time WebGL (route B)**: a workshop selling parts, with three
+  or more independent options or parts that move. Does not fit: low-end
+  target phones; use route D.
+- **Hybrid (route D)**: the default for phones; images complete the
+  enquiry, "Rotate in 3D" loads the scene on tap.
+- **Pixel streaming (route C)**: never for our clients; a GPU server per
+  session does not fit a workshop's budget.
+- **Switch rule**: from A to B above about 300 image combinations; from
+  B to D when the audience is on weak phones.
+- **Trap**: a price computed in the scene only. Compute it from the
+  catalogue and show it as HTML text.

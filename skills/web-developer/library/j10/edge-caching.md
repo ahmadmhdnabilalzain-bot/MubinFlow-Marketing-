@@ -82,7 +82,7 @@ Map: headers from "Headers that decide"; what the edge caches from
 
 - A local server sent `Cache-Control: public, max-age=31536000,
   immutable` for `/app.9f3a.js` and `no-cache` for `/`; `curl -sI`
-  showed both as sent. Not run: Cloudflare itself (needs the owner's
+  showed both as sent. Not run: Cloudflare itself (needs the client's
   account); the rules above are from its documentation.
 
 ## Choosing

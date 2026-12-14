@@ -144,3 +144,18 @@ if (process.argv[2]) {
 Probing fits a brief that names a site or a rival; it does not fit finding a
 style, where studied sites serve. Four sites at once fits public pages; it does
 not fit a site that blocks automation, which is recorded, not worked around.
+
+## Choosing
+
+- **Probe, or read the studio's case page**: probe when a client names
+  a site as the bar and you need sizes, stack and the first-load path;
+  read the case page when you need the idea and the credits only.
+- **Desktop and phone loads, or desktop only**: both, plus one
+  reduced-motion run; a phone run is where weight and sideways scroll
+  show.
+- **Quote a frame rate, or not**: not on a machine with software
+  graphics; record sizes, counts and timings only.
+- **Does not fit**: logged-in pages, forms or payments; the probe never
+  touches them, and never a path the robots file disallows.
+- **Trap**: reading a library match as proof it runs. A match shows
+  the code is loaded.

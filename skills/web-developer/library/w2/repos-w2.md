@@ -118,5 +118,16 @@ Method files: [index](../../w2-index.md).
 Open its LICENSE file and write the licence in the build file; pin
 the exact version; check the last release date; run the motion audit
 script; measure the gzipped size. A package with no licence, a custom
-licence, AGPL or GPL is refused until the owner decides.
+licence, AGPL or GPL is refused until the managing-director agent settles.
 See also the [open motion stack](../../frameworks/open-motion-stack.md).
+
+## Choosing
+
+- **Motion, anime.js or a CSS timeline**: CSS first, Motion for
+  sequences and gestures, anime.js for SVG-heavy sections.
+- **Barba, Swup or View Transitions**: View Transitions for same-page
+  and same-origin changes where supported; Swup or Barba only where a
+  multi-page site needs one transition on every browser.
+- **Rive, or Lottie**: Rive when art reacts to state; dotLottie for a
+  flat loop.
+- **Trap**: adding a package before opening its LICENSE file.

@@ -31,3 +31,15 @@ The client wants the site entered for a design gallery after launch.
 ## Gap
 
 The result of the entry is not known; no claim of award is made.
+
+## Choosing
+
+- **Enter after fixes, enter now, or skip**: enter after fixes when any
+  jury score sits at 3; enter now only when nothing is below 4; skip
+  when the brief is sales speed, not recognition.
+- **Keep the intro with a skip, or remove it**: keep it with a skip
+  when the idea lives in it; remove it when it blocks the menu and the
+  idea survives without it.
+- **Fits**: a brand with a story site and a client who values
+  recognition. Does not fit: a utility site whose users never read
+  galleries.

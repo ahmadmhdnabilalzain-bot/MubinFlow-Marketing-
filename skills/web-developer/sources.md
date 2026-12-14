@@ -4923,7 +4923,7 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
   requires, tested, requires_php)
 - publisher: WordPress.org
 - url: https://api.wordpress.org/plugins/info/1.0/woocommerce.json
-- published: 2026-12-10 (last updated field)
+- published: 2026-12-10
 - retrieved: 2026-12-14
 - tier: P
 - supports: WooCommerce 11.3.2 current stable; requires WordPress 7.0 and

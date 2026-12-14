@@ -24,8 +24,9 @@ a device"; the choice from "Choosing".
   UAE mix is not published here. Tag [judgment] and ask the client for
   the audience's devices on the day.
 - Rule: test with NVDA and Chrome on Windows (free), VoiceOver and
-  Safari on macOS and on iPhone. Add JAWS (paid, needs the owner) only
-  for a contract that names it. [S8610][S8611][S8612]
+  Safari on macOS and on iPhone. Add JAWS (paid, settled by the
+  managing-director agent) only for a contract that names it.
+  [S8610][S8611][S8612]
 
 ## The script
 

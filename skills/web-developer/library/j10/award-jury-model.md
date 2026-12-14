@@ -78,3 +78,10 @@ and nothing is below 3. [judgment]
 - The seven scores and fixes are on record.
 - Client approval is recorded.
 - No effect blocks the first task; speed and a phone pass are proven.
+
+## Trap
+
+- Entering on the weights of memory. Read the live criteria on the day
+  and attach them to the entry file.
+- Reading a gallery's public vote as a quality signal; it is 20 percent
+  of the CSS Winner method and the panel holds the rest. [S8620]

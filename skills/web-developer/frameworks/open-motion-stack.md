@@ -21,8 +21,9 @@ Verified: 2026-12-11; Lenis and Baseline lines re-read 2026-12-14
 - Pin exact versions in the lockfile. Before adding any package, open
   its licence file and write the licence in the build file. A package
   with no licence, a custom licence, AGPL or GPL is refused until the
-  owner decides. `@theatre/studio` is AGPL-3.0: use it on the agent's
-  own machine to author timelines, never ship it; counsel to confirm.
+  managing-director agent settles. `@theatre/studio` is AGPL-3.0: use
+  it on the agent's own machine to author timelines, never ship it;
+  counsel to confirm.
   [S212] [judgment]
 
 ## The choice, lightest first
