@@ -56,6 +56,14 @@ step is done (4fo).
 
 ### Progress since hand-over (newest first)
 
+- **14 December, 05:00 UTC (overnight, 4gy).** PR #20 (second fix
+  wave, 22 units) merged to main at 0b1de72c. Exam keys corrected in
+  the private repo. Exam 2 re-sit e2-r3 of the 17 agents that failed
+  e2-r2: all sat on that commit, 0 audit breaches (performance-lead
+  both rounds, the rest the practical). Marking so far: 6 of 9 marked
+  pass, 3 fail; 8 markers still running. Next: finish marking, a
+  third fix wave for those still failing, then re-sit them.
+
 - **14 December, 04:35 UTC (overnight, 4gy).** Exam 2 re-sit (e2-r2)
   marking done: of the 25 who sat, 8 pass and 17 fail (one of them
   on the written round only; the rest on the practical). The
