@@ -1980,3 +1980,39 @@
   items, not both; one rule is active at a time per flag on the rule; applies
   to Case and Lead; Web-to-Lead auto-response Cc setting; case team reset
   option
+
+## S17923
+- title: API Limits and Credits (v8)
+- publisher: Zoho
+- url: https://www.zoho.com/crm/developer/docs/api/v8/api-limits.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 24-hour rolling credits by edition: free 5,000; standard 50,000
+  plus 250 a user, cap 100,000; professional 500 a user, cap 3,000,000;
+  enterprise or Zoho One 1,000 a user, cap 5,000,000; ultimate or CRM Plus
+  2,000 a user, no cap; costs: convert lead 5, insert update upsert 1 per 10
+  records (100 a call), send mail 20, merge 50, mass convert 200, bulk write
+  initialise 500; concurrency 5, 10, 15, 20, 25 by edition; sub-concurrency
+  10, error TOO_MANY_REQUESTS; Deluge integration tasks use credits; X-API-
+  CREDITS-REMAINING shows after 50 per cent used
+
+## S17924
+- title: Multi DC support
+- publisher: Zoho
+- url: https://www.zoho.com/crm/developer/docs/api/v8/multi-dc.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: CRM developer page lists account domains US, AU, EU, IN, CN, JP
+  and Canada; no UAE domain is listed
+
+## S17925
+- title: New data centres in Abu Dhabi and Dubai
+- publisher: Zoho
+- url: https://www.zoho.com/blog/index.php/general/uae-data-centres-abu-dhabi-dubai-launch.html
+- published: 2026-01-20
+- retrieved: 2026-12-14
+- tier: P
+- supports: two UAE data centres opened; hosts a range of Zoho and
+  ManageEngine cloud solutions; page updated 2026-03-31; does not name CRM
