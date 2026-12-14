@@ -12,6 +12,33 @@ year of changes. Set-up of a plain experiment: [GrowthBook
 set-up](growthbook-setup.md). Statistics engine: [test
 platforms](../../playbooks/test-platform-statistics.md).
 
+## Workspace defaults: exact values
+
+Read on the vendor pages 2026-12-14 [S37400] [S37401] [S37402].
+
+| Setting | Default | Where it is set |
+|---|---|---|
+| Minimum experiment runtime | 3 days | Settings, General, Experiment Settings |
+| Target MDE | 10% | same page |
+| SRM warning threshold | p below 0.001 | Organisation Settings |
+| SRM test | chi-squared, observed against planned split | fixed |
+| Bandit first update | 100 users per variation at least | bandit set-up |
+| Bandit conversions advised | 40 per variation (400 units at 10%) | same |
+| Bandit update cadence | 15 minutes minimum; daily advised | same |
+| Bandit weight floor | 1% of traffic per variation | fixed |
+| SDK cache maxAge | 4 hours; 5 times faster than cadence | SDK |
+| HTML script tag staleness | 4 hours at most | fixed |
+
+- Daily cadence: SDK max-age 4 to 5 hours. Hourly cadence: about 10
+  minutes. A cache slower than that gives slow learning and an SRM
+  warning on the bandit [S37401].
+- Minimum runtime: raise it to 7 days for a UAE shop (weekday and
+  weekend sales differ) [judgment]; it only hides days remaining and
+  decisions, it never stops the data.
+- An SRM warning at 0.001 is the vendor's line. This pack reads a
+  result as provisional from p 0.01 and void below 0.001
+  ([readout checklist](../../checklists/test-readout-review.md)).
+
 ## Decision framework: write the rule first
 
 - Two decision criteria ship with GrowthBook: "Clear Signals" (all
