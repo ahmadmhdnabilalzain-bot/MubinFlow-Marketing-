@@ -25,7 +25,9 @@ footprint of the client (site, profiles, reviews); the service list.
    [question banks](../frameworks/question-banks.md)), and you state
    the hold; neither waits on anyone's decision. Specific-property
    adverts stay in the goal and the plan, marked held until the permit
-   is on them. Never invent a document name. Interior design, fit-out,
+   is on them (a property line in the client's notes is the same case:
+   [property in the notes](../frameworks/property-in-notes.md)). Never
+   invent a document name. Interior design, fit-out,
    home services, construction suppliers and hospitality are not
    property and carry on as usual. Done when the business is cleared,
    with the property flag noted if it applies.
