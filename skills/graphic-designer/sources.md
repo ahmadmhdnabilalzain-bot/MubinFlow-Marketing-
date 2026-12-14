@@ -1885,3 +1885,152 @@ Every source used in this pack. Tags in the pack are source ids.
 - tier: P
 - supports: photos kept up to 1080 px wide; ratio 1.91:1 to 3:4;
   larger files sized down, others cropped to a supported ratio
+
+## S19701
+- title: Largest Contentful Paint (LCP)
+- publisher: web.dev
+- url: https://web.dev/articles/lcp
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: good LCP is 2.5 seconds or less
+
+## S19702
+- title: Understanding SC 1.4.3 Contrast (Minimum)
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: text 4.5:1; large text 3:1
+
+## S19703
+- title: Understanding SC 2.3.1 Three Flashes or Below Threshold
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: no more than three flashes in any one second
+
+## S19704
+- title: Understanding SC 2.2.2 Pause, Stop, Hide
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: moving content that starts by itself and lasts over 5
+  seconds needs pause, stop or hide
+
+## S19705
+- title: Understanding SC 1.4.12 Text Spacing
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: line height 1.5, paragraph spacing 2, letter spacing
+  0.12, word spacing 0.16, each times the font size
+
+## S19706
+- title: Understanding SC 1.4.10 Reflow; SC 1.4.11 Non-text Contrast
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/reflow.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: reflow at 320 CSS px wide; 1.4.11 at
+  https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html
+  asks 3:1 for interface parts and graphics
+
+## S19707
+- title: Understanding SC 2.5.8 Target Size (Minimum)
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: targets at least 24 by 24 CSS px
+
+## S19708
+- title: IAB New Ad Portfolio: lightweight ad guide
+- publisher: IAB Tech Lab
+- url: https://www.iab.com/wp-content/uploads/2019/04/IABNewAdPortfolio_Lightweight_AdGuide.pdf
+- published: 2019-04
+- retrieved: 2026-12-14
+- tier: P
+- supports: initial-load cap by size group from the PDF's table; ten
+  file requests at most; sizes counted at 2x density
+
+## S19709
+- title: About AI info on ads created or edited with generative AI
+  tools
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/1010479435004531
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: AI info label applied automatically for Meta tools and for
+  third-party tools detected by C2PA; self-disclose in listed regions
+
+## S19710
+- title: Updates to AI labeling requirements (July 2026)
+- publisher: Google Advertising Policies Help
+- url: https://support.google.com/adspolicy/answer/17257106?hl=en
+- published: 2026-07-09
+- retrieved: 2026-12-14
+- tier: P
+- supports: labels inside image and video ads allowed from July 2026;
+  AI label setting rolls out through July; no compliance guarantee
+
+## S19711
+- title: Disclosing use of GenAI content
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/14328491
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: realistic altered or synthetic content must be disclosed
+  with the "AI use" setting in YouTube Studio
+
+## S19712
+- title: Partnering with our industry to advance AI transparency
+- publisher: TikTok Newsroom
+- url: https://newsroom.tiktok.com/en-us/partnering-with-our-industry-to-advance-ai-transparency-and-literacy
+- published: 2024-05-09
+- retrieved: 2026-12-14
+- tier: P
+- supports: TikTok reads C2PA Content Credentials and auto-labels AI
+  content; creators label realistic AI content. Dated 2024: current
+  settings page not read [unverified]
+
+## S19713
+- title: Content Credentials overview (Firefly)
+- publisher: Adobe Help Center
+- url: https://helpx.adobe.com/firefly/web/get-started/learn-the-basics/content-credentials-overview.html
+- published: 2026-08-25
+- retrieved: 2026-12-14
+- tier: P
+- supports: Credentials applied automatically when 100% of pixels are
+  generated with Firefly
+
+## S19714
+- title: Adobe Generative AI User Guidelines
+- publisher: Adobe Legal
+- url: https://www.adobe.com/legal/licenses-terms/adobe-gen-ai-user-guidelines.html
+- published: 2026-05-15
+- retrieved: 2026-12-14
+- tier: P
+- supports: section 6: do not remove, alter or disable Content
+  Credentials
+
+## S19715
+- title: Thumbnail and title tips
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/12340300
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: make the thumbnail as large as possible; accurate titles;
+  judge CTR on Home and Suggested in the first 24 hours

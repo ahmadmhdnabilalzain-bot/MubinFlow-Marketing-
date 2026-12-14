@@ -12,6 +12,9 @@ a PDF flavour, or a black looks muddy or weak. Each file ends with a
   flavours, rich black and ink totals, overprint, trapping and dot
   gain.
 
+- [D78 vendor reads](../d78/index.md): read for the label, banner,
+  accessibility and thumbnail figures playbooks cite.
+
 ## What was run here
 
 Nothing was run in a RIP or a preflight tool: the pages were read, not

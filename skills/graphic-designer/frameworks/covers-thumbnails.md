@@ -1,6 +1,7 @@
 # Covers and thumbnails as design
 
-Verified: 2026-12-06
+Verified: 2026-12-14 (YouTube thumbnail and title page re-read
+[S19715]).
 
 ## When to use
 
@@ -16,8 +17,11 @@ before pressing play. Sizes and the grid crop of profile feeds are in
 A cover has one job: make the right viewer tap, and not mislead them.
 YouTube's own guidance says viewers see the thumbnail and title first
 and decide from them; it also asks for titles that accurately
-represent the video [S68]. A cover that earns clicks the video cannot
-keep costs watch time, trust and sometimes the platform's goodwill.
+represent the video [S68] [S19715]; it asks for the largest thumbnail
+possible, because thumbnails show differently across devices, and
+suggests judging CTR on Home and Suggested in the first 24 hours. A cover that
+earns clicks the video cannot keep costs watch time, trust and sometimes the
+platform's goodwill.
 
 ## The frame that earns the tap
 
