@@ -5099,3 +5099,21 @@ The owner's words are in
   a product. The "smartest agency in the UAE" line (4hm) stays off
   public pages; the site says what it can show instead. Public prices
   are shown before VAT, with "+5% VAT" next to each.
+
+### 4ij. A tagline in place of "smartest"; sector descriptions (owner, 14 Dec)
+
+- **Owner**: replace "the smartest agency in the UAE" with a catchy,
+  professional line, written by us. Every product gets a description
+  for its sector, and each product is the all-in-one system for that
+  sector:
+  - F&B: everything a venue needs, from ERP and CRM to table
+    bookings, customer service and purchasing.
+  - Legal: everything a law office needs: cases, follow-up with the
+    courts, CRM.
+  - Projects: construction projects, every part of a project; being
+    built in its own repository, due about a week from now.
+  - Event Management and later sectors: the same concept.
+- **Decided**: amends 4ih: coming-soon products carry a one-line
+  sector description, still with no dates or prices. The
+  copywriter agent drafts tagline and description options; the owner
+  picks the public tagline.
