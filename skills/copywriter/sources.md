@@ -1330,3 +1330,13 @@
 - tier: P
 - supports: the interactions each surface predicts (Feed, Stories, Explore,
   Reels); what lowers reel reach; Account Status; caption words hidden
+
+## S12418
+- title: Thematic analysis of qualitative data
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/thematic-analysis/
+- published: 2022-08-17
+- retrieved: 2026-12-14
+- tier: P
+- supports: coding, descriptive and interpretive codes, themes across
+  sources, software, journaling and affinity methods compared

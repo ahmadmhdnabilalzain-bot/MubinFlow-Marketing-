@@ -109,3 +109,74 @@ the data layer and network calls instead and the gap is logged.
 
 ## Effort
 Two to four hours per property.
+
+## Configuration reference for step 4 (vendor pages read 2026-12-14)
+Settings the audit records, with what the vendor says each does. Check
+the live admin screen as well; defaults and menus move.
+- **Session timeout.** A session ends after 30 minutes of inactivity by
+  default and has no maximum length; the timeout and the engaged-session
+  timer can be changed per web stream [S12421]. The session id is the
+  start timestamp in seconds; a session outside the tool is the user id
+  joined to it [S12421]. Trap: a changed timeout shifts session counts
+  from that date; annotate it.
+- **Data retention.** User-level data and key events keep 2 or 14
+  months; age, gender and interest data keep 2 months whatever you set;
+  longer periods (26 to 50 months) exist for paid 360 properties only;
+  reducing the period deletes older data at the next monthly run
+  [S12420]. Rule: set 14 months on day one, since raising it later does
+  not recover data already deleted; long explorations fail past it.
+- **Internal traffic.** A rule marks events by IP with a `traffic_type`
+  value; the data filter then excludes them. Up to 10 data filters per
+  property; an applied exclude filter is permanent, the data is never
+  processed or in BigQuery; web only, not apps [S12424]. Rule: test the
+  filter in testing state first; run the audit's own test order from an
+  office IP only if the order is also removed by id.
+- **Referral exclusions.** Listed domains get `ignore_referrer=true`,
+  for payment processors and email-link round trips. A returning user
+  first attributed to the excluded domain stays attributed to it
+  under last non-direct click [S12423]. Own-domain and configured
+  cross-domain traffic is not counted as a referral automatically
+  [S12423].
+- **Cross-domain.** The same G- tag id on every page of every domain in
+  the stream; domains listed in the stream; links and forms carry the
+  `_gl` parameter. Subdomains with different cookie domains show
+  self-referrals [S12425]. Test: click through to the payment domain
+  and back, and compare the user id and session id before and after.
+- **DebugView.** Add `debug_mode: true` to the config or to single
+  events and watch events in real time for one device or all [S12422].
+  Trap: DebugView shows collection, not processing; a value can be
+  collected and still lost in reports (thresholds, filters, consent).
+
+## Methods
+1. **Three-view reconciliation.** One test order read in the data layer,
+   in DebugView and in the next-day report. A mismatch between views
+   locates the fault: layer to debug is a tag fault; debug to report is
+   a setting or consent fault.
+2. **Self-referral screen.** In the last 28 days list sessions whose
+   source is the shop's own domain, a payment host or a mail host;
+   anything above a few per cent of sessions points at cross-domain or
+   exclusion gaps `[judgment]`.
+3. **Direct-share watch.** A rise in direct traffic with a fall in
+   referral after a release often means lost referrer or lost
+   cross-domain; compare weeks around the release.
+4. **Retention check before any history request.** Confirm the
+   property's retention before promising a 24-month trend.
+
+## Traps
+- Applying an internal-traffic exclude filter to live data untested.
+- Treating a change of session timeout as a change in demand.
+- Adding a referral exclusion and expecting history to heal.
+- Reading DebugView as proof the report will show it.
+- Auditing a property for another country: out of scope.
+
+## Choosing
+- Scripted browser run: fits every event and fires-once check; does not
+  fit what only a signed-in admin screen shows.
+- Admin-screen review: fits settings; does not fit behaviour.
+- DebugView: fits live collection faults; does not fit processing
+  faults (use the next-day report).
+- Export query: fits reconciling counts to the order system; does not
+  fit consent behaviour, which needs the two-state script.
+Choose by where the suspected fault lives: page, tag, setting or report.
+
+Sources: [S12420], [S12421], [S12422], [S12423], [S12424], [S12425].

@@ -148,3 +148,30 @@ Expected: Tax tips: save, sober tone. Cafe price guide: save and share.
   value.
 
 File: playbooks/social-captions.md Choosing
+
+### Q17 (expert)
+A review set has one reviewer who mentions a long wait three times. Is
+that a theme?
+
+Expected: No. A theme appears across several sources; count sources not
+  lines. One reviewer is one source.
+
+File: frameworks/voice-of-customer.md Method in depth
+
+### Q18 (selection)
+A new clinic with no reviews wants copy angles. Review mining or switch
+interviews, and why not the other?
+
+Expected: Switch interviews with recent patients or enquirers; no review
+  set exists to mine, and mining a competitor's shows its angles, not
+  this clinic's reasons.
+
+File: frameworks/voice-of-customer.md Choosing
+
+### Q19
+What is the difference between a descriptive and an interpretive code?
+
+Expected: Descriptive says what the snippet is about; interpretive says
+  what it means; copy angles come from interpretive codes.
+
+File: frameworks/voice-of-customer.md Method in depth

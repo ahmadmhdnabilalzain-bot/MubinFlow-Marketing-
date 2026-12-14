@@ -154,3 +154,33 @@ Expected: Tuning without reconciling the total hides wrong results;
   reconcile first, then tune.
 
 File: frameworks/sql-and-bigquery.md Traps
+
+### Q17 (expert)
+Clients ask for a 24-month trend from a standard GA4 property. What do
+you check first, and what are the options?
+
+Expected: Data retention: user-level data and key events keep 2 or 14
+  months; longer periods are for paid 360 properties only. Export to
+  BigQuery to hold history; raising retention later does not recover
+  deleted data.
+
+File: playbooks/tracking-audit.md Configuration reference
+
+### Q18 (expert)
+Direct traffic rises and referral falls after a release. Method?
+
+Expected: Suspect lost referrer or cross-domain; compare weeks around
+  the release; check the _gl parameter, the same tag id, referral
+  exclusions; a returning user stays attributed to the old source.
+
+File: playbooks/tracking-audit.md Methods
+
+### Q19 (selection)
+A test order shows in the data layer and DebugView but not in the next
+day's report. Which kind of fault, and which check next?
+
+Expected: A processing, setting or consent fault, not a tag fault: check
+  filters, internal-traffic rules, thresholds and consent state. A
+  scripted run does not see what the admin screen holds.
+
+File: playbooks/tracking-audit.md Methods, Choosing

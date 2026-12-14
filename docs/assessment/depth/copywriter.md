@@ -200,4 +200,7 @@ deepened. Examples, checklists and templates are not scored.
 - playbooks/social-captions.md: 0 to 2
   left: TikTok, LinkedIn, X pages unread
 
+- frameworks/voice-of-customer.md: 0 to 2
+  left: UAE review-platform rules unread
+
 Still 0 or 1 after this pass: every other file marked 0 or 1 above.
