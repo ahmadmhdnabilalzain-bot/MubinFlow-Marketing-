@@ -8,6 +8,7 @@ quote, covers it; other services keep the win plan. File:
 `playbooks/win-plan.md`.
 
 ### Q2
-What does the strategist do with `agency-recommendation` now? Consults only,
-with no veto; the operations-manager is its only reviewer. File:
+Who reviews `agency-recommendation`, the quote? The strategist, as its only
+reviewer, after `cost-model` is signed; the operations-manager is
+consulted. File:
 `checklists/review-recommendation.md`.

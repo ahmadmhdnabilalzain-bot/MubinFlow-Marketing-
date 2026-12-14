@@ -7,7 +7,7 @@ unable to deliver what the document commits it to. A failure of a
 line marked `[ ]` is a note: advice that never holds the document.
 
 Use when the account manager consults you on the
-`agency-recommendation`. You are not its reviewer (the operations-manager is)
+`agency-recommendation`. You are not its reviewer (the strategist is)
 and have no veto. The account manager made it from the signed
 assessments chosen for this client and the research dossier; the
 managing director signs it; the client chooses. You state the creative

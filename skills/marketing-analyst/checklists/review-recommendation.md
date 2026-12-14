@@ -7,7 +7,7 @@ unable to deliver what the document commits it to. A failure of a
 line marked `[ ]` is a note: advice that never holds the document.
 
 You are not a reviewer of `agency-recommendation`: the
-operations-manager is its only reviewer. The account manager may consult you
+strategist is its only reviewer. The account manager may consult you
 while drafting; you have no veto and your note does not hold it.
 Use this checklist as a consult aid, with your own marks as advice.
 When consulted, open your note with `agree` or `change: <what and why>`.

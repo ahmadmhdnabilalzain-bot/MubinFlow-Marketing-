@@ -1,7 +1,7 @@
 # Checklist: sign off an agency-recommendation
 
 You are the signer, after one reviewer
-(operations-manager), and only after `cost-model` is signed. After you
+(marketing-strategist), and only after `cost-model` is signed. After you
 sign, the client reads it, chooses a package and accepts; that one
 click is the acceptance, and nothing is generated before it. Each item passes or
 fails on evidence. A fail is a row under Open items with owner and due
@@ -17,7 +17,7 @@ date, and the recommendation is returned to the account manager.
       lifecycle, website). Each digest says what was
       found and what could not be judged. The host refuses a gap; you
       refuse one too.
-- [ ] The operations-manager's review note is on the file, opening with `agree`,
+- [ ] The strategist's review note is on the file, opening with `agree`,
       `change` or `object`. An `object` is answered in the document or
       recorded as declined, with your reason.
 

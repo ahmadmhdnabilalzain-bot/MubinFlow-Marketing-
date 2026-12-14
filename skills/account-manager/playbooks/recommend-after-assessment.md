@@ -14,7 +14,7 @@ signed before you write.
 other services, the other five assessments the client bought).
 **Output**: `agency-recommendation`
 ([template](../templates/agency-recommendation.md)): the quote. One
-reviewer (operations-manager), signed by the managing-director; the
+reviewer (marketing-strategist), signed by the managing-director; the
 client then reads it, chooses a package and accepts. That one click
 is the only acceptance; it also approves the strategy, the guidelines
 and the calendar.
@@ -169,7 +169,7 @@ receives.
     ask fits in two lines.
 15. **Self-check** against the
     [recommendation checks](../checklists/recommendation-checks.md);
-    send to the operations-manager, the sole reviewer (consult others,
+    send to the strategist, the sole reviewer (consult others,
     no veto); answer each written note in the document; hand to the
     managing-director.
 

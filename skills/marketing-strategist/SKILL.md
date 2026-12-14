@@ -240,7 +240,7 @@ Checklists and reference:
 - [Figures not given](checklists/figures-not-given.md): ask or assume.
 - [Pre-handoff](checklists/pre-handoff.md): read before a hand-off.
 - [Review checks](checklists/review-checks.md): read before reviews.
-- [Recommendation](checklists/review-recommendation.md): read to consult on it.
+- [Recommendation](checklists/review-recommendation.md): read to review it.
 - [UAE](uae.md): read for segments, calendar, platforms, benchmarks.
 - [Tools](tools.md): research tools; [sources](sources.md): fact origins.
 - [M14 index](library/m14/index.md): read for ladder, channel mix, levers.

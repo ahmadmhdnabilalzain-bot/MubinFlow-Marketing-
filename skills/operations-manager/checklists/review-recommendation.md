@@ -1,4 +1,4 @@
-# Checklist: the operations-manager's review of agency-recommendation
+# Checklist: the operations-manager's consult on agency-recommendation
 
 Marks: `[!]` is a line whose failure may block the document, but
 only on a ground the protocol names: a fault of fact, a broken rule, a
@@ -6,13 +6,13 @@ figure with no basis, harm to the client, or your own department
 unable to deliver what the document commits it to. A failure of a
 line marked `[ ]` is a note: advice that never holds the document.
 
-You are the only reviewer of `agency-recommendation`, the quote: it
-reaches you after `cost-model` is signed. Your note opens with your
-position: `agree`, `change: <what and why>` or `object: <what and
-why>`. The other departments may be consulted while it is drafted; they
-have no veto. You judge what the agency can run, hold and keep safe;
-the managing director signs; the client then chooses a package and
-accepts. You do not rewrite another discipline's content.
+You are not a reviewer of `agency-recommendation`, the quote: the
+strategist is its only reviewer. The account manager may consult you
+while drafting; you have no veto. You are the reviewer of
+`cost-model`. State your position in the first line: `agree` or
+`change: <what and why>`. You judge what the agency can run, hold and
+keep safe; the managing director signs; the client then chooses a
+package and accepts. You do not rewrite another discipline's content.
 
 1. [!] Each action in `programme` has an owner who exists in the
        roster, and each owner's load for the period is within what the
@@ -48,5 +48,5 @@ accepts. You do not rewrite another discipline's content.
        quote promises nothing a plan does not hold.
 12. [ ] The note names one thing you would change first, if any.
 
-Position wording, one of: `agree`; `change: <what and why>`;
-`object: <what and why>`. A change names what would remove it.
+Position wording, one of: `agree`; `change: <what and why>`. A change
+names what would remove it. Neither holds the document.

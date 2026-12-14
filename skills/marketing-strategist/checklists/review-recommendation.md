@@ -1,4 +1,4 @@
-# Checklist: the strategist's consult on agency-recommendation
+# Checklist: the strategist's review of agency-recommendation
 
 Marks: `[!]` is a line whose failure may block the document, but
 only on a ground the protocol names: a fault of fact, a broken rule, a
@@ -6,10 +6,10 @@ figure with no basis, harm to the client, or your own department
 unable to deliver what the document commits it to. A failure of a
 line marked `[ ]` is a note: advice that never holds the document.
 
-You are not a reviewer of this document: the operations-manager is its
-only reviewer. The account manager may consult you while drafting;
-you have no veto. Your note opens with your department's position:
-`agree` or `change: <what and why>`.
+You are the only reviewer of this document, the quote, which reaches
+you after `cost-model` is signed. Your note opens with your
+department's position: `agree`, `change: <what and why>` or
+`object: <what and why>`.
 You judge whether the recommendation fits the dossier and leaves the
 strategy free to be made well. You do not rewrite another discipline.
 

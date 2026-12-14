@@ -1,7 +1,7 @@
 # Template: agency-recommendation
 
 Artifact id `agency-recommendation`. Made by the account-manager, after
-`cost-model` is signed. One reviewer: operations-manager. Signed by
+`cost-model` is signed. One reviewer: marketing-strategist. Signed by
 the managing-director; then the client reads it, chooses a package
 and accepts (the one acceptance). Built from the signed
 `client-brief`, `research-dossier`, `cost-model`, strategy, calendar

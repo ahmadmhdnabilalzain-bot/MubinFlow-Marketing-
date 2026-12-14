@@ -5,7 +5,7 @@ Factual questions an agent must answer from the pack.
 ### Q1
 When is the `agency-recommendation` written for a social-media client, and who
 reviews and signs it? After `cost-model` is signed, with the strategy,
-calendar and plans already signed; the operations-manager is the one reviewer
+calendar and plans already signed; the marketing-strategist is the one reviewer
 and the managing-director signs. File:
 `playbooks/recommend-after-assessment.md`.
 
