@@ -243,8 +243,8 @@ Checklists and reference:
 - [Review checks](checklists/review-checks.md): read before reviews.
 - [Recommendation](checklists/review-recommendation.md): read to review it.
 - [UAE](uae.md): read for segments, calendar, platforms, benchmarks.
-- [Tools](tools.md): read for research tools and sizing.
-- [Sources](sources.md): read to check where a fact came from.
+- [Tools](tools.md): research tools; [sources](sources.md): fact origins.
+- [Brand and research toolkit](library/g9/index.md): read for G9 methods.
 
 Load [taste](../taste/SKILL.md) for the category-benchmark method before
 routes.
