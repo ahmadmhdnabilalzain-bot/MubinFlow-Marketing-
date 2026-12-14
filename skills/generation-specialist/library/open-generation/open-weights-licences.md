@@ -2,9 +2,10 @@
 
 Read before a model is chosen, and again before delivery, because a
 licence differs between code and weights and changes by version. This is
-a reading aid, not legal advice and not a claim of compliance; the owner
-decides when a licence is unclear. Read 2026-12-14. Tags: [S#] source;
-[judgment] pack rule; [unverified] not read in full.
+a reading aid, not legal advice and not a claim of compliance; the
+managing-director agent settles when a licence is unclear. Read
+2026-12-14. Tags: [S#] source; [judgment] pack rule; [unverified] not
+read in full.
 
 ## What was run, and what was not
 
@@ -33,8 +34,8 @@ decides when a licence is unclear. Read 2026-12-14. Tags: [S#] source;
   the territory.
 - FLUX.1 [dev] and FLUX.2 [dev]: non-commercial licence for the weights;
   outputs usable commercially "as described in the licence" [S7416]
-  [S7417]. Use: hold; the owner reads the licence file, or use the hosted
-  route.
+  [S7417]. Use: hold; the managing-director agent reads the licence
+  file, or use the hosted route.
 - Stable Diffusion family: community licence, free up to USD 1,000,000
   annual revenue, affiliates counted [S7418]. Use: check revenue and the
   attribution duty.
@@ -57,8 +58,8 @@ date above; re-read at each job.
 4. Find what the licence says about the output, a derivative (a LoRA)
    and a service. A LoRA on a licensed base inherits the base's terms.
 5. Log: model, version, file, date read, clause, decision, who decided.
-6. When unclear or the row says hold: the owner decides before any paid
-   GPU time (money and legal exposure).
+6. When unclear or the row says hold: the managing-director agent
+   settles before any paid GPU time (money and legal exposure).
 
 Trap: "open" and "free for commercial work" are different claims. Trap:
 a community fine-tune carries its base model's licence, and often adds
@@ -75,3 +76,17 @@ amended on 11 November 2026 [S7413].
   licence or the hosted route; the agency does not buy it unasked.
 - Why not "use it and ask later": a client's campaign withdrawn after
   launch costs far more than an hour's reading.
+
+## Decision rule
+
+Read the licence of the exact weights file on the day, not the
+code's. If the licence cannot be read, or is non-commercial and the
+job is paid, the model is not in the plan: the hosted route or a
+shoot is. If it is unclear after reading, the managing-director agent
+settles it before the first run.
+
+## Traps
+
+- A fine-tune inherits the base model's licence terms.
+- A hub page that says "open" with a licence that is not.
+- A licence read once for a version that has since changed.

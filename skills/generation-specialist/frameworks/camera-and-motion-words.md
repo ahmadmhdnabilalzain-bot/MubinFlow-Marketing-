@@ -82,3 +82,24 @@ a small smile" beats "she feels calm" [S7]. For a person speaking, see
   with people, so use it on objects only [S8].
 - Bounce speed ramp: say where it accelerates and where it rests [S7];
   prefer the edit.
+
+## Choosing
+
+Pick the camera word by what the shot must prove:
+
+- A product reveal: a slow, named move (push-in, orbit), speed and
+  end state written; the model reads crew words it knows.
+- A place walk-through: a steady track at walking pace; avoid
+  "dynamic", which the model reads as shake.
+- A 9:16 frame: keep the subject in the central safe band; wide
+  moves lose the subject at the edges.
+- A performance: use only the performance words that obey (table);
+  a vague "emotional" gives nothing to check.
+- Near alternative: describe the feeling of the move. Right for
+  nothing; a word the model knows and a result you can check beat a
+  long description.
+
+## Decision rule
+
+One move per clip, one speed, one end state. If the brief needs two
+moves, make two clips and cut ([cut cues](cut-cues-and-carry-over.md)).

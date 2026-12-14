@@ -220,3 +220,20 @@ proves nothing; follow the steps.
    `node skills/generation-specialist/scripts/runs-needed.mjs <base>
    <hoped>`. At 0.1 against a hoped 0.4 it is 32 a side. Fewer runs
    show no result: say "no result", not "no difference" or "better".
+
+## Choosing
+
+Use the file by what you need to know:
+
+- Whether a rule is solid enough to put in a plan: the layer's
+  counts; "kept" rules have support, "qualified" ones have limits.
+- Whether a rule is new: the rules-the-rows-add section.
+- How to change the method: the test-a-prompt-change section; one
+  variable, one asset, a recorded verdict.
+- Near alternative: trust a rule because it is in the method. The
+  evidence file exists because some rules were contradicted.
+
+## Decision rule
+
+A rule with contradicting rows is a default, not a law. Depart from
+it when the brief's hardest demand sits in the contradicting rows.

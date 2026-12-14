@@ -73,3 +73,24 @@ cheaper; the open route is rejected, and the run stays on
 [film from a still](../../playbooks/film-from-a-still.md). This is the
 playbook's correct result: step 1 ends the run in ten minutes. Not every
 brief belongs here; a wrong route costs more than a refusal.
+
+## Choosing
+
+Pick the open route by the set, not by the model's fame:
+
+- A set of 30 or more pictures with one look or one recurring
+  object: an open run with a LoRA or conditioning pays back.
+- A set of fewer than ten, one product: hosted route; set-up costs
+  more than it saves.
+- A clip with a locked plate (the second example): conditioning on
+  the plate's frame, and a check on the first and last frames.
+- A client film that may not leave the agency: open route on a rented
+  GPU only if the host allows it; otherwise hosted or none.
+- Near alternative: the hosted model with references. Right unless a
+  numbered demand in conditioning needs the open stack.
+
+## Decision rule
+
+The plan names the open route only with the licence read, the GPU
+cost estimated and dated, and the first test asset passed. If any one
+is missing, the route is "hold".

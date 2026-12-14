@@ -131,3 +131,22 @@ dB, a laid voice at -14.5 LUFS, bed at -28 LUFS ducked to -31. The native
 track is dropped (audio field off on remake), the bed is set 16 dB
 under the voice, the export measures -14.2 LUFS and -1.4 dBTP, and the
 phone listen is recorded as `not heard` until `audio-check` has run it.
+
+## Choosing
+
+Pick the target by where the piece plays:
+
+- A social post watched muted first and on a phone speaker: check
+  muted viewing and phone playback before the loudness figure.
+- A platform with a stated loudness target: that target, read from the
+  platform today.
+- A native track with speech and music in one: measure the whole; you
+  cannot level apart what is mixed.
+- A separate voice and bed: level each, then the sum.
+- Near alternative: normalise to peak. Wrong; peak does not measure
+  perceived loudness.
+
+## Decision rule
+
+Measure, do not listen. Every delivered file has a measured integrated
+loudness and true peak in the pass row.

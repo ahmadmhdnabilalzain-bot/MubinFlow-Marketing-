@@ -230,3 +230,27 @@ A multi-clip piece also needs the sequence check, in
 [part 2](prompt-method-2.md), layer 6.
 
 Next: [part 2](prompt-method-2.md).
+
+## Choosing
+
+Pick the depth of the method by the brief, not by habit:
+
+- One picture, one subject, a known model: layers 1 and 3 only; write
+  the spec, skip the beat list. Beats add words and no change.
+- A film of more than one shot: all three layers; beats first, since a
+  shot spec cannot repair a missing change from first frame to last.
+- A product film with a hand-off or texture moment: add the sensory
+  beats section; plain shot specs lose it.
+- A batch of variants: write the spec as data and vary one field per
+  row; free prose per variant drifts.
+- A reference exists (a client's film or a competitor's look): take it
+  apart first with [prompt reverse](prompt-reverse.md), then build.
+- Near alternative: copy a sample prompt. Right only to study how a
+  model reads; wrong for a brief, since a copied prompt carries the
+  sample's subject and fault.
+
+## Decision rule
+
+Write intent in one sentence a client could sign. If it will not fit
+in one, the brief is two pieces; split it before writing beats. If a
+layer holds a decision the layer above did not settle, move it up.

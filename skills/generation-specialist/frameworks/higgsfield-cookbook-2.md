@@ -177,3 +177,26 @@ modes, limits, edit lanes and failure habits the repositories record.
   options for the Copywriter, one per ad [S85][judgment]. Their material
   limits (nine images, three videos, three audio) are the 2.0 numbers
   [S85].
+
+## Choosing
+
+Pick the film model by the shot:
+
+- Default film, text or image to video, with references: Seedance 2.5.
+- A shot that 2.5 reads wrongly and 2.0 held before: Seedance 2.0,
+  read the section for why.
+- Cinematic moves with control: Kling 3.0 or Cinema Studio 4.0.
+- Native sound in one pass: Veo 3.1, when the plan accepts its
+  limits; Lite for a cheap look test.
+- Change a film we hold (swap, relight, extend): the edit lanes, not a
+  new generation.
+- Over 15 seconds in one clip: do not; use long takes in stages with
+  end states.
+- Near alternative: use the newest model by default. Wrong: a new
+  model is a new contract; test one asset first.
+
+## Decision rule
+
+Choose the model for the shot's hardest demand (contact, speech,
+camera, length), not for its average quality. Log the reason in the
+plan.

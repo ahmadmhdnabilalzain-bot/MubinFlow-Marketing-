@@ -131,3 +131,24 @@ brief.
 - Taking the mark as proof: marks cluster and do not rank (see
   [method part 2](prompt-method-2.md)).
 - Keeping the reference's fault because it was "in the original".
+
+## Choosing
+
+Pick the depth of the reverse by what you hold:
+
+- A reference with a shot breakdown: run the six layers backwards in
+  order and keep the beats.
+- A reference with no breakdown: the last section; time the cuts,
+  list the changes, then write beats.
+- A reference you will not match, only echo (rhythm, palette): the
+  rhythm-and-palette example; copy neither prompt nor shots.
+- A reference that is a competitor's piece: take the structure, never
+  the subject or the marks.
+- Near alternative: ask the model to describe the image and reuse the
+  words. Wrong; it describes what is in frame, not what changes.
+
+## Decision rule
+
+Reverse a reference only into beats and a spec, never into the
+reference's prompt. If the result would be recognised as the
+original, change the subject or the structure.

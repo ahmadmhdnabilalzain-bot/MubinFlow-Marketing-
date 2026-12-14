@@ -122,3 +122,27 @@ fall-back ([composite or generate](../playbooks/composite-or-generate.md)).
   variant: re-test the chosen prompt at delivery settings [S23].
 - A model that rewrites a short prompt on its own: write a full request so
   nothing is rewritten for you [judgment].
+
+## Choosing
+
+Pick the prompt form by the model the job is routed to:
+
+- Text in the picture, a layout, a count, a brand colour: GPT Image
+  2.6 and a spec with constraints in order.
+- A cartoon character in a scene (the only use this pack allows for
+  Nano Banana 2.1): a described scene with a strong verb.
+- A real product or place that must match a photograph: neither prose
+  style is enough; use a reference with a role
+  ([reference roles](reference-roles.md)) and a fidelity check.
+- A poster with Arabic: test the model on the exact line first
+  (`playbooks/arabic-text-model-test.md`); put live type over it if
+  it fails.
+- Near alternative: one prompt for both models. Wasted; the file's
+  rule is that one model's habit written into the other is the
+  commonest wasted attempt.
+
+## Decision rule
+
+Choose the model by the job, then write in its form. If the second
+attempt fails the same way, change the layer (`fault-causes.md`),
+not the adjectives.

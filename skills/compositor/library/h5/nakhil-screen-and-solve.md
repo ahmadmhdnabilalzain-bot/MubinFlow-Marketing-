@@ -53,3 +53,42 @@ beside the cup. Camera: handheld phone, a slow arc round the table.
 
 Corner jitter under 0.5 px; no bars mismatch; the thumb matte holds on
 the worst frame; the screen shows only what the build shows.
+
+## Choosing
+
+Pick the screen route by what the phone does in the plate:
+
+- Phone held still or on a stand, flat to camera: a corner pin on a
+  four-point plane track. Cheapest; fits when corner jitter stays
+  under 0.5 px after smoothing.
+- Phone in a moving hand, camera arcing: plane track per frame, then
+  smooth (window 15, order 2 as above). A pin with no smoothing
+  swims; a heavy window lags the corners.
+- Phone tilts so far that the glass shows a rim or a curved edge: a
+  3D object track with a modelled phone. Takes days; use only when
+  the hero shot needs the bevel to catch light.
+- Screen blocked by fingers for long stretches: the matte, not the
+  track, is the cost. Budget the matte first.
+- Near alternative: a green or tracking-marker screen on set. Right
+  when the shoot day exists; here it did not.
+
+For the 3D title pick by parallax: a solve needs the camera to move
+with depth in the plate. A pan from a fixed point gives none, so a
+card or a 2D track is the honest model.
+
+## Traps
+
+- Bars: filming a 60 Hz screen at 25 fps. Fix the capture's refresh
+  against the shutter, not the footage after.
+- Black: a pasted screen with true black looks like a hole; lift it
+  to the real glass black and add the reflection.
+- A solve that passes RMS and still slides: always test with a cube
+  on the worst stretch.
+- A model matte on the thumb passes on frame 1 and fails on the
+  fast frames; check the worst frame, never the first.
+
+## Decision rule
+
+If solve RMS is above the limit for the width (`comp-check.mjs solve`)
+or the test cube slides, drop to cards or a plane track and say so in
+the pass. Never ship a solve you had to excuse.

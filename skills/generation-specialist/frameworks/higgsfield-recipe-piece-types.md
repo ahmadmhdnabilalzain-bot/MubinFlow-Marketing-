@@ -71,3 +71,24 @@ the recipes beside this file; the bar is
 
 - Editing Room Edit or Relight first; redo only if the face or hands
   change.
+
+## Choosing
+
+Match the brief to a row, then to the recipe it names:
+
+- A short vertical product ad: the real-product row; the product
+  comes from a supplied photograph.
+- A brand film of six to nine shots: the brand-film row; plan the
+  cut before the shots.
+- A presenter: the presenter row, with consent first.
+- A venue walk-through: the venue row; the place is real, so use
+  reference and a fidelity check.
+- A poster with words: the poster row, live type.
+- A logo or icon: never a generated mark; see the logo row.
+- No row fits: split the brief into two pieces that do.
+
+## Decision rule
+
+The row is a starting route, never a prompt. If the brief matches no
+row after splitting, the managing-director agent settles the scope,
+not a model.

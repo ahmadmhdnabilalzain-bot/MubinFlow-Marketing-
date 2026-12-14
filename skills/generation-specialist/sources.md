@@ -1028,3 +1028,80 @@ automated reading and are not sources.
 - supports: model family, alpha and hard mask on Nano Banana 3, SynthID,
   language and count limits
 
+
+## S15410
+- title: dotLottie v2.0 Specification
+- publisher: dotLottie
+- url: https://dotlottie.io/spec/2.0/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: ZIP archive layout, manifest fields, themes with slot IDs, state
+  machines, asset folders, file-name pattern
+
+## S15411
+- title: @lottiefiles/dotlottie-web README
+- publisher: LottieFiles (GitHub)
+- url: https://github.com/LottieFiles/dotlottie-web
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Rust and WebAssembly engine about 500 KB compressed, preload,
+  backends, worker, content-security policy, browser minimums
+
+## S15412
+- title: @remotion/lottie
+- publisher: Remotion
+- url: https://www.remotion.dev/docs/lottie
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Lottie in Remotion; limited expression support, flicker when
+  seeking
+
+## S15413
+- title: Remotion License
+- publisher: Remotion (GitHub LICENSE.md)
+- url: https://github.com/remotion-dev/remotion/blob/main/LICENSE.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: free licence eligibility, company licence, disallowed use
+
+## S15414
+- title: Remotion License FAQ and pricing
+- publisher: Remotion
+- url: https://www.remotion.dev/docs/license/pricing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Creators seat price, Automators per-render price and minimum,
+  non-profit rules; prices dated
+
+## S15415
+- title: Render your video
+- publisher: Remotion
+- url: https://www.remotion.dev/docs/render
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: CLI, server-side, Lambda, sequence, still, GIF, audio-only
+
+## S15416
+- title: Troubleshooting: flickering
+- publisher: Remotion
+- url: https://www.remotion.dev/docs/flickering
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: frame-pure components, parallel tabs, concurrency flag
+
+## S15417
+- title: Rendering transparent videos
+- publisher: Remotion
+- url: https://www.remotion.dev/docs/transparent-videos
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: PNG frames, VP8 or VP9 with yuva420p, Lambda chunk flicker,
+  ProRes with alpha

@@ -104,3 +104,26 @@ handle right; (4) light from the left, one soft shadow right. Result: the
 label's second line is smeared. Refusal row: (1). Cause class: model limit on
 small print. Action: composite the real label (see [composite or
 generate](../playbooks/composite-or-generate.md)); one attempt left unused.
+
+## Choosing
+
+Pick the kind of row by what can be checked and by whom:
+
+- A thing a frame shows (label, colour, count): a frame-evidence row,
+  with the time stamp. Cheapest and most reliable.
+- Sound, loudness, a transcript: a measured row from the host's
+  analysis; name the number.
+- Culture, dress, a claim: a cultural-fit row, owned by the plan and
+  not left to the reviewer's taste.
+- Feel, "looks premium": not a row. Rewrite it as a visible condition
+  or leave it to the client's confirmation.
+- A shot going into a live cut: add the standing rows (edge frames,
+  match to neighbours).
+- Near alternative: one row per brief line. Right for short pieces;
+  for a long film, group rows per shot, or the review never ends.
+
+## Decision rule
+
+Write the row before the attempt. If no result could fail it, delete
+it. If a brief line has no row, the plan is at fault, not the
+reviewer.

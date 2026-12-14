@@ -167,3 +167,21 @@ Then the [generation plan](../templates/generation-plan.md) stands.
 - Listen to the audio alone: speech, filler, music level [S83].
 - For a sequence, look at both sides of each cut: size, eye line, axis,
   light [S87].
+
+## Choosing
+
+Pick the response by what the take or the job did:
+
+- A take with a named fault: the symptom-then-fix list; apply one
+  fix per attempt.
+- A job error: the error handling section; never retry a paid job on
+  your own (`playbooks/confirm-before-paid.md`).
+- A budget question: the retry ladder and cost anchors; set the
+  attempt count before the first attempt.
+- A delivered take: the checks list; mark a verdict.
+- Near alternative: keep rerolling. The ladder exists to stop it.
+
+## Decision rule
+
+Set the attempt budget in the plan. When it is spent, change the shot
+or the route and stop; do not ask for more spend on the same prompt.

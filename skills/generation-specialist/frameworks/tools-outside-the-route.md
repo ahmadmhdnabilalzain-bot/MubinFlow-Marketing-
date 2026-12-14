@@ -83,3 +83,23 @@ A request for "Midjourney-style" mood pictures of a calm treatment room.
 Decision: the host's GPT Image 2.6 with the clinic's colours and a clean
 room reference; Midjourney is not in the route, so the plan says "style
 matched, tool not used". No result is shown to patients as a real outcome.
+
+## Choosing
+
+Pick by what the host route cannot do:
+
+- A node-graph repair or an open-model pass: ComfyUI
+  (`library/open-generation/comfyui-workflows.md`).
+- A closed tool the client already pays for: use it only as an
+  `effects` asset in a signed plan; read its terms.
+- A 3D object or a turntable: Blender, through its engine.
+- Stock or the client's own: always first for anything a person
+  will check against the real thing.
+- Speech and sound: the host's audio tools first.
+- Near alternative: stay on the host for everything. Right by
+  default; wrong when the table shows the host cannot do the job.
+
+## Decision rule
+
+Leave the route only with a reason in the plan, the terms read today,
+and the estimate inside the signed budget.

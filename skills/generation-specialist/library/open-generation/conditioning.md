@@ -69,3 +69,18 @@ load on another; check the match before queuing.
 
 Fixes: edges echoed in the output, lower the scale or blur the guide; the
 reference "leaks" into the colour, lower the IP-Adapter scale.
+
+## Decision rule
+
+Try the cheapest route that meets the brief's exact demand, in this
+order: shoot the product; a hosted reference; ControlNet or IP-Adapter;
+a LoRA. Move down only when the one above fails a named accept row on
+a test asset, and write that failure in the plan.
+
+## Traps
+
+- Stacking ControlNet and IP-Adapter at full scale: the output copies
+  both; lower each and test one at a time.
+- A guide image with its own text or logo: the model copies it.
+- Conditioning on a person's photograph without consent
+  (`playbooks/people-and-consent.md`).

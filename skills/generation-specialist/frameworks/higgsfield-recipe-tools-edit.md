@@ -121,3 +121,25 @@ Example details are not defaults.
   Sync Lipsync 3 (segments, speaker detection). Arabic mouth shapes have
   no public sample: name it a risk in the plan, check mouth, teeth and the
   throat sounds on the delivery clip, and make no proof clip.
+
+## Choosing
+
+Pick the lane by how much of the clip is right:
+
+- Nearly right, one thing wrong: the Editing Room (0.5 to 30 s).
+- A performance must move a character: motion transfer (Genjutsu,
+  Isekai, Restyle), with the rights of both sides read.
+- Every other pixel must hold: the reference-mode lane.
+- Too small, wrong frame rate, wrong ratio: enlarge, rate, reframe.
+- A still needs cut-out or relight: that section; for a hero, use
+  the compositor pack.
+- A voice must change, or the lips must follow: the voice and
+  lip-sync sections (`playbooks/talking-head-lip-sync.md`).
+- Near alternative: regenerate the clip. Right when the fault is the
+  subject; wrong for a local fault.
+
+## Decision rule
+
+Edit when more than 80 per cent of the clip is accepted; regenerate
+when less [judgment]. Log the clip's first and last 10 frames after
+any edit.

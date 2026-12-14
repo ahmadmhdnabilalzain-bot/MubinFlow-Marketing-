@@ -45,3 +45,22 @@ Director sees day 10 as the last day to change a script.
 A first day a day later: nothing changes, the ads were live a week
 before. A day earlier: ads go live the day after sighting at latest; keep
 the day-13 release as the one fixed point.
+
+## Choosing
+
+Pick the schedule by how firm the date is:
+
+- The date is more than two weeks out: plan on the estimate and keep
+  a day of slack either way.
+- The date is within days: re-read the sighting-based announcement
+  from the UAE source of the day before locking.
+- A piece with a hard post date: back-schedule from it, with the
+  render and approval days counted first.
+- Near alternative: schedule on the calendar printed date. Wrong; the
+  first day follows the moon sighting.
+
+## Decision rule
+
+Never lock a Ramadan post date on a printed calendar alone. State
+the assumption and the slack in the plan, and re-confirm when the
+sighting is announced.

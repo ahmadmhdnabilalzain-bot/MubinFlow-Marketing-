@@ -126,3 +126,23 @@ each picture sample, same format as the film cases. Codes are in
   flat overlay, not a part of the space.
 - P08 GPT Image 2.5 (7.8): S7 S2. spec, inferred. a respirator, chest camera
   and prosthetics: too much hardware.
+
+## Choosing
+
+Use the rows as evidence for a decision, not as a catalogue to read:
+
+- Planning a shot: search for the nearest subject; read what failed
+  and write the prevention into the spec before attempt one.
+- Naming a fault in a review: use the code (S1 to S10) so the repair
+  maps to a layer.
+- Judging whether a fault is common: count rows; a code in many
+  samples is a model habit, a code in one is a seed or a spec.
+- Near alternative: the code files
+  ([picture faults](fault-causes-pictures.md)) for the cause chain.
+  Use the cases only when you need an instance.
+
+## Decision rule
+
+A case row is a reading, "stated" or "inferred", not a test. Never
+quote it to a client as proof; use it to choose which attempt to try
+first.
