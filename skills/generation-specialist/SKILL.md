@@ -236,8 +236,8 @@ Templates, checklists, examples:
   [clinic pictures](examples/sahaab-picture-set.md),
   [technician](examples/daleel-technician-plate.md),
   [advisory post](examples/tharwa-vat-post.md).
-- [UAE angle](uae.md); [tools](tools.md): driving Higgsfield;
-  [sources](sources.md): a fact.
+- [UAE angle](uae.md); [tools](tools.md); [sources](sources.md): a fact.
+- [Open generation](library/open-generation/index.md): open models and GPUs.
 
 Shared: [media](../media-generation/SKILL.md),
 [production](../video-production/SKILL.md),

@@ -49,9 +49,12 @@ it meets the bar of LEDGER 4gt.
   playbooks/arabic-text-model-test.md, media-generation/still-requests.md.
 - T04 Product and place fidelity: HELD. playbooks/product-and-place-fidelity.md,
   media-generation/product-fidelity.md.
-- T05 Editing, inpainting, outpainting and relighting stills: THIN.
+- T05 Editing, inpainting, outpainting and relighting stills: HELD.
   higgsfield/recipes-picture.md, frameworks/higgsfield-recipe-tools-edit.md; no
   model-by-model edit-limits table.
+  Filled in unit H7:
+  skills/generation-specialist/library/open-generation/edit-and-3d.md
+  (limits as rules; no edit model run).
 - T06 Layered posters and design from generation: HELD.
   playbooks/layered-poster.md.
 - T07 Upscaling and print size: HELD. higgsfield/print-size.md,
@@ -65,8 +68,11 @@ it meets the bar of LEDGER 4gt.
   media-generation/video-from-text.md.
 - T10 Image-to-video, first and last frame: HELD.
   playbooks/film-from-a-still.md, media-generation/video-from-image.md.
-- T11 Video-to-video, restyle and extend: THIN. higgsfield/recipes-video.md,
+- T11 Video-to-video, restyle and extend: HELD. higgsfield/recipes-video.md,
   gemini/omni-edit-extend.md; no restyle-limits or drift table.
+  Filled in unit H7:
+  skills/generation-specialist/library/open-generation/generation-metrics.md
+  (drift measures run; no restyle model run).
 - T12 Motion control, performance transfer, lip-sync: HELD.
   playbooks/talking-head-lip-sync.md, speech-to-camera.md,
   frameworks/makers-finish-voice-sync.md.
@@ -84,8 +90,11 @@ it meets the bar of LEDGER 4gt.
   generation-specialist/frameworks/sound-method*.md, elevenlabs pack.
 **3D**
 
-- T18 Image-to-3D and 3D asset generation: THIN. blender/three-d-marketing.md
+- T18 Image-to-3D and 3D asset generation: HELD. blender/three-d-marketing.md
   names routes; no generator-by-generator method.
+  Filled in unit H7:
+  skills/generation-specialist/library/open-generation/edit-and-3d.md
+  (draft-mesh rules; no 3D model run).
 ### Control
 
 **Consistency**
@@ -100,21 +109,44 @@ it meets the bar of LEDGER 4gt.
   playbooks/place-same-room-and-walkthrough.md.
 - T23 Matching generated to live footage: HELD.
   playbooks/match-generated-to-live.md.
-- T24 Seeds, determinism and reproducibility: THIN.
+- T24 Seeds, determinism and reproducibility: HELD.
   media-generation/preflight.md; vendor seeds unreliable, no reproducibility
   method.
+  Filled in unit H7:
+  skills/generation-specialist/library/open-generation/generation-metrics.md
+  (seed rule from the docs; no pipeline run).
 **Open**
 
-- T25 ControlNet, IP-Adapter, depth and pose conditioning: MISSING. No file.
-- T26 LoRA training: data, captions, rank, steps: THIN. Named as "LoRA on
+- T25 ControlNet, IP-Adapter, depth and pose conditioning: HELD.
+  Filled in unit H7:
+  skills/generation-specialist/library/open-generation/conditioning.md
+  (canny map run; pipelines not run).
+- T26 LoRA training: data, captions, rank, steps: HELD. Named as "LoRA on
   RunPod" in three playbooks; no training method, no licence-safe data rules.
-- T27 Open video models (Wan, LTX, Hunyuan) on a rented GPU: THIN.
+  Filled in unit H7:
+  skills/generation-specialist/library/open-generation/lora-training.md
+  (from the trainer docs; no training run).
+- T27 Open video models (Wan, LTX, Hunyuan) on a rented GPU: HELD.
   higgsfield/wan-and-happy-horse.md (hosted); no self-host method.
-- T28 ComfyUI graphs, nodes, workflows, API: THIN.
+  Filled in unit H7:
+  skills/generation-specialist/library/open-generation/
+  open-models-and-hosting.md
+  (from model docs; none run, no GPU).
+- T28 ComfyUI graphs, nodes, workflows, API: HELD.
   generation-specialist/sources.md cites the docs; no workflow file.
+  Filled in unit H7:
+  skills/generation-specialist/library/open-generation/comfyui-workflows.md
+  (from the docs; ComfyUI not run).
 - T29 Stable Diffusion and Flux open workflows: MISSING. No file.
-- T30 GPU hosting: RunPod, Modal, fal.ai, Replicate: THIN.
+  Part filled in unit H7 (stays THIN: no SD or Flux workflow run):
+  skills/generation-specialist/library/open-generation/
+  open-models-and-hosting.md.
+- T30 GPU hosting: RunPod, Modal, fal.ai, Replicate: HELD.
   generation-specialist/tools.md mentions; no cost or cold-start method.
+  Filled in unit H7:
+  skills/generation-specialist/library/open-generation/
+  open-models-and-hosting.md
+  (prices read 2026-12-14; arithmetic run).
 ### Method
 
 **Planning**
@@ -144,9 +176,12 @@ it meets the bar of LEDGER 4gt.
   prompt-method-evidence.md.
 - T43 Judging output and scoring: HELD. media-generation/judging.md,
   scoring-sheet.md.
-- T44 Automated checks on generated media (flicker, identity): THIN.
+- T44 Automated checks on generated media (flicker, identity): HELD.
   frameworks/automation-and-release-gate.md; no metric set (identity similarity,
   flicker score).
+  Filled in unit H7:
+  skills/generation-specialist/library/open-generation/generation-metrics.md
+  (flicker run; identity and VBench not run).
 - T45 Matching re-encoded delivery: HELD. playbooks/match-reencoded-delivery.md.
 - T46 After a refusal or failed run: HELD. playbooks/after-a-refusal.md,
   media-generation/second-attempt.md.
@@ -181,8 +216,11 @@ it meets the bar of LEDGER 4gt.
   playbooks/people-and-consent.md, compliance/people-consent-in-media.md.
 - T58 Disclosure, SynthID and provenance: HELD. gemini/synthid.md,
   compliance/ai-generated-content.md.
-- T59 Open-model licences (commercial use, restrictions): MISSING. No file; open
+- T59 Open-model licences (commercial use, restrictions): HELD. Was: open
   weights licences differ and are not listed.
+  Filled in unit H7:
+  skills/generation-specialist/library/open-generation/open-weights-licences.md
+  (FLUX licence files not opened).
 ### UAE
 
 **Market**

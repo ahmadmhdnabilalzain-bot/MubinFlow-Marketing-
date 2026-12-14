@@ -405,3 +405,79 @@ figures stay from S17 and S18.
   the recommended zone +25 ms to -100 ms. Read from the search
   excerpts of the recommendation's text; the full PDF was not opened
   [unverified until read in full]
+
+
+## S7440
+- title: Web Content Accessibility Guidelines (WCAG) 2.2
+- publisher: W3C
+- url: https://www.w3.org/TR/WCAG22/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 1.2.2 captions, 1.2.3 and 1.2.5 audio description, 1.2.7 extended
+  description (AAA), 1.4.3 contrast 4.5:1 and 3:1 for large text, 1.4.7
+  background 20 dB lower (AAA), 2.3.1 three flashes, flash definitions and the
+  341 by 256 pixel estimate
+
+## S7441
+- title: Making audio and video media accessible: description of visual
+  information
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/media/av/description/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: integrated, alternative-video and separate-file description;
+  writing and recording tips; ducking; WebVTT example
+
+## S7442
+- title: Making audio and video media accessible: captions and subtitles
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/media/av/captions/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: captions carry speech and non-speech audio; open and closed;
+  speaker identification
+
+## S7443
+- title: Making audio and video media accessible: transcripts
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/media/av/transcripts/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: a transcript carries the description of visual information too;
+  where to place it
+
+## S7444
+- title: Technique G19: no component flashes more than three times in any
+  one-second period
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Techniques/general/G19
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: stricter than the success criteria; 3.5 flashes is seven
+  transitions; three flashes is six
+
+## S7445
+- title: People of determination
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/social-affairs/Priority-groups/people-of-determination
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: the UAE term; Federal Law No. 29 of 2006 on the rights of people
+  with disabilities; Dubai Law No. 3 of 2022; the Emirati sign language
+  dictionary
+
+## S7446
+- title: Images tutorial: informative and decorative images
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/tutorials/images/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: informative images carry a text alternative that conveys
+  their purpose; decorative images take an empty one
