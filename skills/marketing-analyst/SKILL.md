@@ -130,6 +130,8 @@ Task words to file:
   figure that feeds a third party".
 - "last month was", "the board quoted", "restate": [challenge
   framework](frameworks/stakeholder-challenge.md).
+- "how many charts", "refresh rate", "Analytics Advisor", "split
+  campaign rows", "case": [tool limits](frameworks/reporting-tool-limits.md).
 - "monthly report": [monthly report](playbooks/monthly-client-report.md)
   and the [client report template](templates/client-report.md).
 - "we do not have access", "they insist on the number":
@@ -157,6 +159,8 @@ Playbooks (one per recurring job):
 Frameworks (domain knowledge):
 - [Analytics data model](frameworks/analytics-data-model.md): read for GA4.
 - [Dashboard tool](frameworks/dashboard-tool.md): read for Looker Studio.
+- [Tool limits](frameworks/reporting-tool-limits.md): read for report
+  limits, AI feature dates, the campaign case check.
 - [Spreadsheets](frameworks/spreadsheet-methods.md): read for Sheets.
 - [Platform vs analytics](frameworks/platform-vs-analytics.md): read if differ.
 - [Consent and privacy](frameworks/consent-and-privacy.md): read on a drop.
