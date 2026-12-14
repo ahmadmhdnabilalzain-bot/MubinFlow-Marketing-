@@ -776,7 +776,9 @@ For every task:
     `assessment-arabic` (signed-off); `assessment-search` (signed-off);
     `assessment-paid` (signed-off); `assessment-conversion` (signed-off);
     `assessment-lifecycle` (signed-off); `assessment-website` (signed-off)
-  - hands off to: `account-manager`, `trend-analyst` (one Hand-off row for each)
+  - hands off to: `account-manager`, `trend-analyst` (one Hand-off row for each,
+    and no other; the signer and reviewers are reached by the sign-off route,
+    not a Hand-off row)
   - feeds: none
   - released: no, this kind of document is never released
 - `research-dossier`: Market, competitor, audience and keyword research
@@ -786,7 +788,9 @@ For every task:
   - client approval: none
   - needs first: `client-brief` (signed-off)
   - hands off to: `creative-director`, `performance-lead`, `seo-specialist`,
-    `ppc-specialist`, `copywriter`, `trend-analyst` (one Hand-off row for each)
+    `ppc-specialist`, `copywriter`, `trend-analyst` (one Hand-off row for each,
+    and no other; the signer and reviewers are reached by the sign-off route,
+    not a Hand-off row)
   - feeds: `measurement-plan`
   - released: no, this kind of document is never released
 - `competitor-watch`: Monthly competitor watch
@@ -796,7 +800,9 @@ For every task:
   - client approval: none
   - needs first: `research-dossier` (signed-off)
   - hands off to: `social-media-manager`, `creative-director`, `ppc-specialist`,
-    `performance-lead`, `copywriter` (one Hand-off row for each)
+    `performance-lead`, `copywriter` (one Hand-off row for each, and no other;
+    the signer and reviewers are reached by the sign-off route, not a Hand-off
+    row)
   - feeds: none
   - released: no, this kind of document is never released
 - `marketing-strategy`: Marketing strategy: channels, messaging, KPIs
@@ -811,7 +817,9 @@ For every task:
   - hands off to: `project-manager`, `creative-director`, `performance-lead`,
     `social-media-manager`, `seo-specialist`, `ppc-specialist`,
     `cro-specialist`, `crm-email-specialist`, `marketing-analyst`,
-    `community-manager`, `arabic-editor` (one Hand-off row for each)
+    `community-manager`, `arabic-editor` (one Hand-off row for each, and no
+    other; the signer and reviewers are reached by the sign-off route, not a
+    Hand-off row)
   - feeds: none
   - released: yes, a person releases this kind of document
 - `roadmap-90d`: 90-day roadmap
@@ -822,7 +830,8 @@ For every task:
   - needs first: `marketing-strategy` (signed-off, client approved);
     `measurement-plan` (signed-off, v2)
   - hands off to: `project-manager`, `account-manager` (one Hand-off row for
-    each)
+    each, and no other; the signer and reviewers are reached by the sign-off
+    route, not a Hand-off row)
   - feeds: none
   - released: no, this kind of document is never released
 - `content-pillars`: Content pillars and campaign ideas
@@ -833,7 +842,8 @@ For every task:
   - needs first: `marketing-strategy` (signed-off, client approved);
     `research-dossier` (signed-off)
   - hands off to: `creative-director`, `social-media-manager`, `copywriter`,
-    `project-manager` (one Hand-off row for each)
+    `project-manager` (one Hand-off row for each, and no other; the signer and
+    reviewers are reached by the sign-off route, not a Hand-off row)
   - feeds: none
   - released: no, this kind of document is never released
 

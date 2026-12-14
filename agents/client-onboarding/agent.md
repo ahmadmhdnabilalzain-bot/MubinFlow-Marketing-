@@ -761,7 +761,7 @@ For every task:
   - signed off by: `account-manager`
   - client approval: always
   - needs first when the client came by a proposal: `proposal` (draft)
-  - hands off to: every agent (one Hand-off row, `to` "all")
+  - hands off to: every agent (one Hand-off row, `to` "all", and no other)
   - feeds: none
   - released: yes, a person releases this kind of document
 - `access-checklist`: Account access and asset checklist
@@ -772,7 +772,8 @@ For every task:
   - needs first: `client-brief` (signed-off)
   - hands off to: `web-developer`, `marketing-analyst`, `ppc-specialist`,
     `seo-specialist`, `social-media-manager`, `crm-email-specialist`,
-    `operations-manager` (one Hand-off row for each)
+    `operations-manager` (one Hand-off row for each, and no other; the signer
+    and reviewers are reached by the sign-off route, not a Hand-off row)
   - feeds: none
   - released: yes, a person releases this kind of document
 - `onboarding-pack`: Welcome message, set-up guide, project setup
@@ -782,7 +783,8 @@ For every task:
   - client approval: none
   - needs first: `client-brief` (signed-off); `access-checklist` (signed-off)
   - hands off to: `account-manager`, `project-manager`, `operations-manager`
-    (one Hand-off row for each)
+    (one Hand-off row for each, and no other; the signer and reviewers are
+    reached by the sign-off route, not a Hand-off row)
   - feeds: none
   - released: yes, a person releases this kind of document
 

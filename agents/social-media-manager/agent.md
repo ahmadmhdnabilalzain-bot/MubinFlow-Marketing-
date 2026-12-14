@@ -780,7 +780,8 @@ For every task:
   - client approval: none
   - needs first: `client-brief` (signed-off)
   - hands off to: `account-manager`, `marketing-strategist` (one Hand-off row
-    for each)
+    for each, and no other; the signer and reviewers are reached by the sign-off
+    route, not a Hand-off row)
   - feeds: none
   - released: no, this kind of document is never released
 - `content-calendar`: Monthly social content calendar
@@ -794,7 +795,8 @@ For every task:
   - needs first when the piece carries Arabic: `arabic-brand-sheet` (signed-off)
   - needs first when the client writes Arabic: `arabic-brand-sheet` (signed-off)
   - hands off to: `copywriter`, `graphic-designer`, `project-manager` (one
-    Hand-off row for each)
+    Hand-off row for each, and no other; the signer and reviewers are reached by
+    the sign-off route, not a Hand-off row)
   - feeds: `social-report`
   - released: yes, a person releases this kind of document
 - `video-brief`: Short-form video brief: script and shot list
@@ -807,7 +809,8 @@ For every task:
     `copy-deliverable` (draft)
   - needs first when the piece carries Arabic: `arabic-brand-sheet` (signed-off)
   - hands off to: `graphic-designer`, `copywriter`, `film-editor`,
-    `film-producer` (one Hand-off row for each)
+    `film-producer` (one Hand-off row for each, and no other; the signer and
+    reviewers are reached by the sign-off route, not a Hand-off row)
   - feeds: none
   - released: no, this kind of document is never released
 - `publishing-log`: Log of published posts
@@ -817,7 +820,9 @@ For every task:
   - client approval: none
   - needs first: `content-calendar` (signed-off); `copy-deliverable`
     (signed-off); `design-deliverable` (signed-off)
-  - hands off to: `marketing-analyst` (one Hand-off row for each)
+  - hands off to: `marketing-analyst` (one Hand-off row for each, and no other;
+    the signer and reviewers are reached by the sign-off route, not a Hand-off
+    row)
   - feeds: none
   - released: no, this kind of document is never released
 - `social-report`: Weekly social performance report
@@ -828,7 +833,8 @@ For every task:
   - needs first: `publishing-log` (draft); `measurement-plan` (signed-off)
   - needs first when the agency handles the replies: `engagement-log` (draft)
   - hands off to: `marketing-analyst`, `account-manager` (one Hand-off row for
-    each)
+    each, and no other; the signer and reviewers are reached by the sign-off
+    route, not a Hand-off row)
   - feeds: none
   - released: no, this kind of document is never released
 

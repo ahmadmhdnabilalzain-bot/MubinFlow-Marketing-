@@ -766,7 +766,8 @@ For every task:
   - client approval: none
   - needs first: `research-dossier` (signed-off)
   - hands off to: `social-media-manager`, `creative-director`, `copywriter` (one
-    Hand-off row for each)
+    Hand-off row for each, and no other; the signer and reviewers are reached by
+    the sign-off route, not a Hand-off row)
   - feeds: `content-calendar`
   - released: no, this kind of document is never released
 

@@ -765,7 +765,8 @@ For every task:
   - client approval: none
   - needs first: `client-brief` (signed-off)
   - hands off to: `account-manager`, `marketing-strategist` (one Hand-off row
-    for each)
+    for each, and no other; the signer and reviewers are reached by the sign-off
+    route, not a Hand-off row)
   - feeds: none
   - released: no, this kind of document is never released
 - `seo-audit`: Technical and content SEO audit
@@ -775,7 +776,9 @@ For every task:
   - client approval: none
   - needs first: `client-brief` (signed-off); `access-checklist` (signed-off);
     `measurement-plan` (signed-off, v1)
-  - hands off to: `web-developer`, `copywriter` (one Hand-off row for each)
+  - hands off to: `web-developer`, `copywriter` (one Hand-off row for each, and
+    no other; the signer and reviewers are reached by the sign-off route, not a
+    Hand-off row)
   - feeds: none
   - released: no, this kind of document is never released
 - `keyword-map`: Keyword clusters mapped to pages
@@ -786,7 +789,8 @@ For every task:
   - needs first: `research-dossier` (signed-off); `marketing-strategy`
     (signed-off)
   - hands off to: `copywriter`, `ppc-specialist`, `marketing-strategist` (one
-    Hand-off row for each)
+    Hand-off row for each, and no other; the signer and reviewers are reached by
+    the sign-off route, not a Hand-off row)
   - feeds: none
   - released: no, this kind of document is never released
 - `seo-change-set`: On-page and technical changes to implement
@@ -795,7 +799,9 @@ For every task:
   - signed off by: `performance-lead`
   - client approval: none
   - needs first: `seo-audit` (signed-off); `keyword-map` (signed-off)
-  - hands off to: `web-developer`, `copywriter` (one Hand-off row for each)
+  - hands off to: `web-developer`, `copywriter` (one Hand-off row for each, and
+    no other; the signer and reviewers are reached by the sign-off route, not a
+    Hand-off row)
   - feeds: none
   - released: yes, a person releases this kind of document
 - `ranking-report`: Organic search ranking and traffic report
@@ -805,7 +811,8 @@ For every task:
   - client approval: none
   - needs first: `measurement-plan` (signed-off, v1)
   - hands off to: `marketing-analyst`, `performance-lead`, `account-manager`
-    (one Hand-off row for each)
+    (one Hand-off row for each, and no other; the signer and reviewers are
+    reached by the sign-off route, not a Hand-off row)
   - feeds: `optimisation-plan`
   - released: yes, by being shown to the client; no person's gesture is needed
 

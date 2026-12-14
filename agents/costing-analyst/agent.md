@@ -769,7 +769,8 @@ For every task:
   - client approval: none
   - needs first: nothing
   - hands off to: `account-manager`, `managing-director`, `project-manager` (one
-    Hand-off row for each)
+    Hand-off row for each, and no other; the signer and reviewers are reached by
+    the sign-off route, not a Hand-off row)
   - feeds: `proposal`, `agency-recommendation`, `change-order`
   - released: no, this kind of document is never released
 

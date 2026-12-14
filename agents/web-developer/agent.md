@@ -770,7 +770,8 @@ For every task:
   - client approval: none
   - needs first: `client-brief` (signed-off)
   - hands off to: `account-manager`, `marketing-strategist` (one Hand-off row
-    for each)
+    for each, and no other; the signer and reviewers are reached by the sign-off
+    route, not a Hand-off row)
   - feeds: none
   - released: no, this kind of document is never released
 - `landing-page-build`: Built landing page with tracking
@@ -785,7 +786,9 @@ For every task:
   - needs first when the page carries a piece's designs: `design-deliverable`
     (signed-off)
   - hands off to: `ppc-specialist`, `seo-specialist`, `cro-specialist`,
-    `marketing-analyst`, `performance-lead` (one Hand-off row for each)
+    `marketing-analyst`, `performance-lead` (one Hand-off row for each, and no
+    other; the signer and reviewers are reached by the sign-off route, not a
+    Hand-off row)
   - feeds: none
   - released: yes, a person releases this kind of document
 - `qa-report`: Pre-launch QA: tracking, links, speed, access
@@ -796,7 +799,9 @@ For every task:
   - needs first: `landing-page-build` (draft); `landing-page-spec` (signed-off);
     `measurement-plan` (signed-off)
   - hands off to: `ppc-specialist`, `cro-specialist`, `marketing-analyst`,
-    `seo-specialist`, `performance-lead` (one Hand-off row for each)
+    `seo-specialist`, `performance-lead` (one Hand-off row for each, and no
+    other; the signer and reviewers are reached by the sign-off route, not a
+    Hand-off row)
   - feeds: none
   - released: no, this kind of document is never released
 

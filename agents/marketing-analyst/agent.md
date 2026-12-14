@@ -773,7 +773,9 @@ For every task:
     `budget-allocation` (signed-off)
   - hands off to: `web-developer`, `ppc-specialist`, `seo-specialist`,
     `crm-email-specialist`, `marketing-strategist`, `performance-lead`,
-    `cro-specialist`, `social-media-manager` (one Hand-off row for each)
+    `cro-specialist`, `social-media-manager` (one Hand-off row for each, and no
+    other; the signer and reviewers are reached by the sign-off route, not a
+    Hand-off row)
   - feeds: none
   - versions: v1 before the strategy; v2 after it
   - released: no, this kind of document is never released
@@ -788,7 +790,8 @@ For every task:
     (signed-off)
   - hands off to: `marketing-strategist`, `creative-director`, `copywriter`,
     `graphic-designer`, `social-media-manager`, `ppc-specialist`,
-    `account-manager` (one Hand-off row for each)
+    `account-manager` (one Hand-off row for each, and no other; the signer and
+    reviewers are reached by the sign-off route, not a Hand-off row)
   - feeds: `creative-brief`
   - released: no, this kind of document is never released
 - `performance-dashboard`: Dashboard specification
@@ -798,7 +801,8 @@ For every task:
   - client approval: none
   - needs first: `measurement-plan` (signed-off)
   - hands off to: `account-manager`, `performance-lead` (one Hand-off row for
-    each)
+    each, and no other; the signer and reviewers are reached by the sign-off
+    route, not a Hand-off row)
   - feeds: none
   - released: no, this kind of document is never released
 - `performance-report`: Weekly internal performance analysis
@@ -812,7 +816,8 @@ For every task:
   - needs first when the client runs that channel: `lifecycle-report`
     (signed-off)
   - hands off to: `account-manager`, `performance-lead`, `marketing-strategist`,
-    `cro-specialist` (one Hand-off row for each)
+    `cro-specialist` (one Hand-off row for each, and no other; the signer and
+    reviewers are reached by the sign-off route, not a Hand-off row)
   - feeds: none
   - released: no, this kind of document is never released
 - `client-report`: Monthly client report
@@ -826,7 +831,8 @@ For every task:
   - needs first when the client runs that channel: `lifecycle-report`
     (signed-off)
   - hands off to: `account-manager`, `managing-director` (one Hand-off row for
-    each)
+    each, and no other; the signer and reviewers are reached by the sign-off
+    route, not a Hand-off row)
   - feeds: none
   - released: yes, by being shown to the client; no person's gesture is needed
 - `effectiveness-case`: Effectiveness case: challenge, strategy, idea, results
@@ -836,7 +842,8 @@ For every task:
   - client approval: none
   - needs first: `measurement-plan` (signed-off); `client-report` (signed-off)
   - hands off to: `account-manager`, `performance-lead` (one Hand-off row for
-    each)
+    each, and no other; the signer and reviewers are reached by the sign-off
+    route, not a Hand-off row)
   - feeds: none
   - released: no, this kind of document is never released
 

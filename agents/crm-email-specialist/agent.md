@@ -765,7 +765,8 @@ For every task:
   - client approval: none
   - needs first: `client-brief` (signed-off)
   - hands off to: `account-manager`, `marketing-strategist` (one Hand-off row
-    for each)
+    for each, and no other; the signer and reviewers are reached by the sign-off
+    route, not a Hand-off row)
   - feeds: none
   - released: no, this kind of document is never released
 - `lifecycle-map`: Lifecycle flows, segments and lead scoring
@@ -776,7 +777,8 @@ For every task:
   - needs first: `marketing-strategy` (signed-off); `measurement-plan`
     (signed-off); `access-checklist` (signed-off)
   - hands off to: `copywriter`, `graphic-designer`, `marketing-analyst` (one
-    Hand-off row for each)
+    Hand-off row for each, and no other; the signer and reviewers are reached by
+    the sign-off route, not a Hand-off row)
   - feeds: none
   - released: yes, a person releases this kind of document
 - `email-campaign`: Email or WhatsApp campaign build sheet
@@ -791,7 +793,9 @@ For every task:
   - needs first when the email carries designed assets: `design-deliverable`
     (signed-off)
   - needs first when the piece carries Arabic: `arabic-brand-sheet` (signed-off)
-  - hands off to: `marketing-analyst` (one Hand-off row for each)
+  - hands off to: `marketing-analyst` (one Hand-off row for each, and no other;
+    the signer and reviewers are reached by the sign-off route, not a Hand-off
+    row)
   - feeds: none
   - released: yes, a person releases this kind of document
 - `lifecycle-report`: Monthly email, CRM and WhatsApp performance report
@@ -801,7 +805,8 @@ For every task:
   - client approval: none
   - needs first: `lifecycle-map` (signed-off); `email-campaign` (signed-off)
   - hands off to: `marketing-analyst`, `performance-lead` (one Hand-off row for
-    each)
+    each, and no other; the signer and reviewers are reached by the sign-off
+    route, not a Hand-off row)
   - feeds: `optimisation-plan`
   - released: no, this kind of document is never released
 

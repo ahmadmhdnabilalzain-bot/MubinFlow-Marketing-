@@ -765,7 +765,8 @@ For every task:
   - client approval: always
   - needs first: `client-brief` (signed-off)
   - hands off to: `creative-director`, `arabic-editor`, `graphic-designer` (one
-    Hand-off row for each)
+    Hand-off row for each, and no other; the signer and reviewers are reached by
+    the sign-off route, not a Hand-off row)
   - feeds: none
   - released: yes, a person releases this kind of document
 - `logo-routes`: Logo concept routes with size tests and mock-ups
@@ -776,7 +777,8 @@ For every task:
   - needs first: `logo-brief` (signed-off)
   - needs first when the mark carries Arabic: `arabic-brand-sheet` (signed-off)
   - hands off to: `creative-director`, `graphic-designer`,
-    `business-kit-designer` (one Hand-off row for each)
+    `business-kit-designer` (one Hand-off row for each, and no other; the signer
+    and reviewers are reached by the sign-off route, not a Hand-off row)
   - feeds: none
   - released: yes, a person releases this kind of document
 

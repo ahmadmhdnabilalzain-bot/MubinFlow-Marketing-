@@ -766,7 +766,9 @@ For every task:
   - needs first: `brand-guidelines` (signed-off); `marketing-strategy`
     (signed-off)
   - needs first when the piece carries Arabic: `arabic-brand-sheet` (signed-off)
-  - hands off to: `account-manager` (one Hand-off row for each)
+  - hands off to: `account-manager` (one Hand-off row for each, and no other;
+    the signer and reviewers are reached by the sign-off route, not a Hand-off
+    row)
   - feeds: none
   - released: yes, a person releases this kind of document
 - `engagement-log`: Log of community replies and escalations
@@ -776,7 +778,8 @@ For every task:
   - client approval: none
   - needs first: `community-rules` (signed-off)
   - hands off to: `account-manager`, `marketing-analyst`, `social-media-manager`
-    (one Hand-off row for each)
+    (one Hand-off row for each, and no other; the signer and reviewers are
+    reached by the sign-off route, not a Hand-off row)
   - feeds: none
   - released: no, this kind of document is never released
 
