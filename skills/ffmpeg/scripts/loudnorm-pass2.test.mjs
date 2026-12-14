@@ -41,3 +41,23 @@ test('edge: a target LRA under the source warns of dynamic mode', () => {
 test('edge: a log with no measurement is an error', () => {
   assert.throws(() => parseMeasurement('no json here'), /no JSON block/);
 });
+
+test('edge: a zero measured LRA warns of dynamic mode', () => {
+  const tone = parseMeasurement(
+    '{"input_i":"-23.55","input_tp":"-18.45","input_lra":"0.00",'
+    + '"input_thresh":"-33.55","target_offset":"-0.05"}');
+  const r = buildPass2(tone, { I: -14, TP: -1, LRA: 11 },
+    { in: 'a', out: 'b' });
+  assert.equal(r.warnings.length, 1);
+  assert.match(r.warnings[0], /measured LRA is 0/);
+});
+
+test('edge: too much gain names the largest linear gain', () => {
+  const swell = parseMeasurement(
+    '{"input_i":"-25.85","input_tp":"-20.00","input_lra":"2.80",'
+    + '"input_thresh":"-35.85","target_offset":"0.11"}');
+  const r = buildPass2(swell, { I: -6.8, TP: -1, LRA: 11 },
+    { in: 'a', out: 'b' });
+  assert.equal(r.warnings.length, 1);
+  assert.match(r.warnings[0], /largest linear gain is 19.0 dB/);
+});

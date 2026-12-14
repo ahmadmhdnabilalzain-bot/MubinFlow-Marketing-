@@ -8,6 +8,8 @@ re-encode, and saying honestly how exact the cut is.
 When you need X, read from the line of Y:
 - Copy or re-encode: "The decision".
 - A copy cut that starts early or freezes: "Copy cut problems".
+- A copy that starts 80 ms late, or audio and picture out of step:
+  "Edit lists, start offset and -bf 0".
 - Frame-exact cut: "Frame-accurate cut".
 - Cutting many segments: "Several cuts from one file".
 
@@ -60,6 +62,41 @@ Fixes, in order:
    (seeking-and-keyframes.md).
 3. Use `-avoid_negative_ts make_zero` to stop negative start times in
    the output, and accept up to one GOP of extra picture [S1].
+
+## Edit lists, start offset and -bf 0
+
+An MP4 or MOV with B-frames stores pictures out of order, so the
+first decoded timestamp sits before the first shown one. The container
+hides that gap with an edit list, and the demuxer applies it by
+default (`ignore_editlist` default false) [S30401]. Bench
+(`ffmpeg 6.1.1`, libx264 25 fps, AAC; `ffprobe start_time` of the
+video stream):
+
+| Case | Video start | Audio start |
+|---|---|---|
+| `-bf 2` file, read normally | 0.00 s | 0.00 s |
+| same file, `-ignore_editlist 1` | 0.08 s | 0.00 s |
+| `-bf 0` file, read either way | 0.00 s | 0.00 s |
+| `-c copy` of the `-bf 2` file, normal read | 0.00 s | 0.00 s |
+| `-ignore_editlist 1 -i ... -c copy` output, normal read | 0.08 s | 0.00 s |
+
+Two B-frames at 25 fps is 0.08 s: the gap the edit list was hiding.
+Rules:
+- Stream copy with the edit list honoured (the default) keeps the
+  start correct and writes a fresh edit list.
+- `-ignore_editlist 1` on input followed by `-c copy` bakes the gap
+  in: the picture then starts 80 ms after the audio for good. Use the
+  flag only to inspect or repair a damaged list, never on a copy
+  that is delivered.
+- With `-bf 0` there is no reordering, so no gap and no edit list for
+  the picture: the start is 0 with the flag on or off. Pair `-bf 0`
+  with a job that must ignore edit lists (a tool that cannot read
+  them), at a cost of file size at the same quality
+  (rate-control-and-gop.md).
+- Check after any copy: `ffprobe -show_entries stream=start_time`
+  for each stream, and again with `-ignore_editlist 1`. A difference
+  names an edit list; two streams more than one frame apart is a
+  fault.
 
 ## Frame-accurate cut
 

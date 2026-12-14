@@ -13,8 +13,10 @@ this file is the commands and what each filter does.
 ## amix, amerge, join
 
 - `amix` sums inputs into one channel layout. By default it scales
-  each input down by the number of inputs (`normalize=true`) and
-  `duration=longest` [S2]. Set `normalize=0` when you have set each
+  each input down by the number of inputs (`normalize=true`),
+  `duration=longest`, `dropout_transition=2` s (the level of the
+  remaining inputs is raised back over 2 s when one ends) and equal
+  `weights` [S2][S30402]. Set `normalize=0` when you have set each
   level yourself, and `duration=first` when the voice sets the
   length.
 - `amerge` stacks channels (two mono tracks make one stereo track);
@@ -58,6 +60,11 @@ attack of 80 ms and a release of 400 ms. Convert: threshold is a
 linear level (0.03 is about -30 dBFS); ratio 8 gives a deep duck; a
 ratio near 3 gives a duck of 6 to 8 dB for moderate speech
 [judgment]. `attack` and `release` are in milliseconds [S2].
+`sidechaincompress` defaults [S30402]: `threshold` 0.125 (about -18
+dBFS), `ratio` 2, `attack` 20 ms, `release` 250 ms, `makeup` 1,
+`knee` 2.82843, `link` average, `detection` rms, `level_sc` 1, `mix`
+1. Any option you leave out takes these, so the example above sets
+four and inherits the rest.
 
 Rules:
 - Duck by measurement: render, then compare the music's level in a

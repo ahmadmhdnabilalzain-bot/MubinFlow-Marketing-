@@ -18,7 +18,8 @@ Rule: normalise the two branches (`fps`, `scale`, `setsar`, `format`),
 then `offset = duration_of_first - transition`. The output length is
 `duration_a + duration_b - transition`.
 
-Default: `transition=fade`, `duration=0.5`, for a cut that should
+Default (this pack's choice, not the filter's: see "Filter defaults"):
+`transition=fade`, `duration=0.5`, for a cut that should
 feel soft but not slow; a hard cut is the default for pace
 (playbook-social-cutdown.md).
 
@@ -36,6 +37,36 @@ The duration is 9.53 s: 5 + 5 - 0.5 plus the audio tail. If the offset is too
 large the
 filter errors; if too small, the second clip appears early and the
 sum is shorter.
+
+## Filter defaults an editor relies on
+
+Read from `ffmpeg -h filter=NAME` on 6.1.1 and the filters manual
+[S30402]. A default you did not set is still applied.
+
+| Filter | Option | Default |
+|---|---|---|
+| `xfade` | `transition` | `fade` |
+| `xfade` | `duration` | 1 s |
+| `xfade` | `offset` | 0 (the fade starts at the first frame) |
+| `acrossfade` | `duration` / `d` | none: set by `nb_samples`, 44100 |
+| `acrossfade` | `overlap` / `o` | true (the clips overlap) |
+| `acrossfade` | `curve1`, `curve2` | `tri` (linear) for both |
+| `afade` | `type` | `in` |
+| `afade` | `start_time`, `duration` | 0 s, set by `nb_samples` 44100 |
+| `afade` | `curve` | `tri` |
+| `fade` | `type`, `color` | `in`, `black` |
+| `fade` | `start_time`, `nb_frames` | 0 s, 25 frames (1 s at 25 fps) |
+| `fade` | `alpha` | false (fades the picture, not alpha) |
+
+- `acrossfade` with no `d` lasts 44100 samples: 1.0 s at 44.1 kHz but
+  0.92 s at 48 kHz. Always write `d=` (bench: two 3 s sine clips
+  joined with no `d` gave 5.0 s at 44.1 kHz; `d=1` gave 5.0 s;
+  `d=1:o=0` gave 6.0 s, the clips end to end with no overlap).
+- `xfade` with no `offset` begins at once, so a missing `offset`
+  looks like a cut-and-dissolve at the top of the first clip.
+- `fade` with no `d` lasts 25 frames and `afade` 44100 samples, so
+  the same line fades 1 s of picture at 25 fps and 0.92 s of audio at
+  48 kHz. Write `d=` on both, every time.
 
 ## Chains of three or more clips
 

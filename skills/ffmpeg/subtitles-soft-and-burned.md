@@ -166,6 +166,6 @@ length.
 - A web master: soft `mov_text` tracks (and the SRT file); not
   burned only, which cannot be turned off or translated.
 - Arabic and Latin on the same file: ASS with libass
-  (arabic-captions-libass.md); not `drawtext`, which does not
-  shape Arabic.
+  (arabic-captions-libass.md); not `drawtext`, which shapes Arabic
+  only on a build with libharfbuzz and libfribidi and cannot wrap.
 - A long-form file for an editor: a sidecar SRT; not either.

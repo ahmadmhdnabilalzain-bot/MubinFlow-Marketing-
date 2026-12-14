@@ -30,7 +30,7 @@ filter sets each pixel's colour and alpha (204 is 80%):
 ffmpeg -f lavfi -i "color=c=black:s=1280x720:r=25:d=2,format=rgba" \
   -vf "geq=r=11:g=61:b=46:a='if(between(X,100,800)*between(Y,500,620),\
 204,0)'" -c:v prores_ks -profile:v 4 -pix_fmt yuva444p10le \
-  -vendor apl0 card.mov
+  card.mov
 ffprobe -v error -select_streams v:0 -show_entries \
   stream=codec_name,profile,pix_fmt -of csv=p=0 card.mov
 ```
