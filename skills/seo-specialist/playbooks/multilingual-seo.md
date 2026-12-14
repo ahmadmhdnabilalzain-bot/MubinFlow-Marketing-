@@ -6,7 +6,7 @@ structure, CMS language support. Outputs: structure decision in the `seo-audit`,
 hreflang and URL rules in a `seo-change-set`, separate clusters in the
 `keyword-map`.
 
-Verified: 2026-12-06.
+Verified: 2026-12-14.
 
 ## Decide the structure first
 
