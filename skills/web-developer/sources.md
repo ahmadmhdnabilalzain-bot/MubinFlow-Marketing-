@@ -7036,3 +7036,36 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - tier: P
 - supports: File list, sizes and authors for Camera_01 and
   studio_small_09 (1k hdr 1,615,248 bytes)
+## S39500
+- title: Observed live: lusion.co first frame (depth and light)
+- publisher: Lusion (observed, not copied)
+- url: https://lusion.co/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Rendered objects in a rounded frame, lit, overlapping at
+  several depths, motion blur-free; used as the depth bar
+## S39501
+- title: CSS scroll-driven animations
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll-driven_animations
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: animation-timeline scroll() and view(); @supports guard
+## S39502
+- title: DepthOfField effect (postprocessing)
+- publisher: pmndrs
+- url: https://pmndrs.github.io/postprocessing/public/docs/class/src/effects/DepthOfFieldEffect.js~DepthOfFieldEffect.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: world focus distance and range, bokeh scale
+## S39503
+- title: React Three Fiber and Astro islands
+- publisher: pmndrs and Astro
+- url: https://docs.astro.build/en/guides/framework-components/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: client:only for WebGL components (no server render)

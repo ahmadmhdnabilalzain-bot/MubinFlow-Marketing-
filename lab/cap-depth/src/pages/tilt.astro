@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import '../styles/tilt.css';
+// Neutral demo passes; `art` picks a pure-CSS illustration in tilt.css.
+const cards = [
+  { art: 'dune', label: 'Pass 01 / desert', title: 'Dune Pass',
+    note: 'Sunrise drives and quiet camps.' },
+  { art: 'marina', label: 'Pass 02 / water', title: 'Marina Pass',
+    note: 'Evening sailing and the skyline.' },
+  { art: 'oasis', label: 'Pass 03 / green', title: 'Oasis Pass',
+    note: 'Palms, shade and slow mornings.' },
+  { art: 'dusk', label: 'Pass 04 / night', title: 'Dusk Pass',
+    note: 'Rooftops after the heat has gone.' },
+];
+---
+<Base title="Tilt cards">
+  <main class="tilt-page">
+    <header class="tilt-head">
+      <p class="mono kicker">Demo 03 / cursor-tilt light</p>
+      <h1>Cards that catch the light.</h1>
+      <p class="lede">Move across a card: it leans towards you and a
+        highlight follows. On a phone, scrolling does the same.</p>
+    </header>
+    <ul class="grid">
+      {cards.map((c) => (
+        <li>
+          <a class="card" href="#" data-art={c.art} data-tilt>
+            <span class="face">
+              <span class="art" aria-hidden="true"></span>
+              <span class="sheen" aria-hidden="true"></span>
+              <span class="edge" aria-hidden="true"></span>
+              <span class="label mono">{c.label}</span>
+              <span class="copy">
+                <span class="title">{c.title}</span>
+                <span class="note">{c.note}</span>
+              </span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </main>
+  <script is:inline src="/tilt.js"></script>
+</Base>

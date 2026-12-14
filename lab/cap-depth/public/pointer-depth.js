@@ -9,8 +9,10 @@
   addEventListener('pointermove', (e) => {
     cancelAnimationFrame(frame);
     frame = requestAnimationFrame(() => {
-      rig.style.setProperty('--px', (e.clientX / innerWidth * 2 - 1).toFixed(3));
-      rig.style.setProperty('--py', (e.clientY / innerHeight * 2 - 1).toFixed(3));
+      const nx = e.clientX / innerWidth * 2 - 1;
+      const ny = e.clientY / innerHeight * 2 - 1;
+      rig.style.setProperty('--px', nx.toFixed(3));
+      rig.style.setProperty('--py', ny.toFixed(3));
     });
   }, { passive: true });
 })();

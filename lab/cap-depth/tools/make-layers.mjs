@@ -21,7 +21,8 @@ function ridge(base, seed, amp, freq) {
 }
 
 const svg = (body, defs = '') => `<svg xmlns="http://www.w3.org/2000/svg" ` +
-  `viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice">` +
+  `width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" ` +
+  `preserveAspectRatio="xMidYMax slice">` +
   `${defs}${body}</svg>\n`;
 
 const grad = (id, stops, extra = 'x1="0" y1="0" x2="0" y2="1"') =>

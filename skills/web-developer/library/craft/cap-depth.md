@@ -1,0 +1,121 @@
+# Multi-plane depth and parallax: CSS first, WebGL when blur is needed
+
+Verified: 2026-12-14
+
+When you need X, read from the line of Y. Lab: `lab/cap-depth/`
+(Astro 5, three r187, R3F 9, drei 10, postprocessing 6.39). Pages:
+`/css-depth`, `/r3f-depth`, `/tilt`. Shots in `lab/cap-depth/shots/`.
+
+## Choose: CSS or WebGL
+
+- CSS is enough when planes only move and scale: layered art, text at
+  different depths, tilt cards. Zero script for the base layout.
+- WebGL is needed when depth must change the picture: blur by
+  distance (depth of field), real lighting, 3D objects, shaders.
+  Lusion's first frame is lit 3D objects overlapping at several
+  depths [S39500]; no CSS stack can do that. Layered landscape
+  parallax, the demo here, is the CSS case that WebGL only improves
+  with focus blur.
+- Rule: start in CSS. Move to WebGL only for a named effect CSS
+  cannot draw, and keep the CSS stack as the poster.
+
+## Technique 1: CSS-only multi-plane (`/css-depth`)
+
+One sticky stage with `perspective: 900px`. Each layer sits at
+`translateZ(-d * 100px)` and is scaled by `1 + d * 100/900` so it
+still fills the frame. Scrolling dollies the whole `.world` toward
+the camera with a scroll-driven animation, so near planes travel
+further than far ones with no per-layer maths [S39501].
+
+```css
+.layer { --d: 0; position: absolute; inset: -10% -10% -4%;
+  transform: translateZ(calc(var(--d) * -100px))
+    scale(calc(1 + var(--d) * 0.1112)); }
+.world { transform-style: preserve-3d; }
+@supports (animation-timeline: scroll()) {
+  .world { animation: dolly linear both;
+    animation-timeline: scroll(root block); }
+  @keyframes dolly { to { transform: translate3d(0, -4%, 430px); } }
+}
+```
+
+Pointer: a 12-line script writes `--px`, `--py` (-1..1) on the rig;
+CSS turns them into `rotateY(calc(var(--px) * 3deg))`. Real
+perspective then separates the planes. Optional layer: the page is
+complete without it. Text at its own `translateZ` (title +140px,
+tags -380..+60px) gives type depth against the art.
+
+Tuned: 8 planes, step 100px, perspective 900px, dolly 430px, pointer
+3deg and 2.2deg, ease 0.35s, layers oversized 120% so edges never
+show. Haze plane (soft white-to-pink band) between the planes is the
+cheapest depth cue: add one per 3 planes.
+
+## Technique 2: R3F in an Astro island (`/r3f-depth`)
+
+Same art, same table of depths (`components/layers.ts`). Mount with
+`client:only="react"` (no server render for WebGL) [S39503]. The page
+draws a flat poster of the same layers underneath, so first paint is
+never empty; the canvas fades in on `onCreated`.
+
+- Planes: each fills the frame at the rest camera, bottom aligned
+  (`Plane.tsx`), 22 percent margin. Size from the camera fov, not
+  magic numbers.
+- Rig (`Rig.tsx`): scroll progress of the tall section drives camera z
+  8 -> 4.2 (smoothstep), pointer orbits x/y; `MathUtils.damp`, never
+  set raw.
+- Depth of field (`Focus.tsx`): `DepthOfField` with `bokehScale 3.2`,
+  focus range 9 world units; each frame set
+  `circleOfConfusionMaterial.worldFocusDistance = cam.z - focusZ`,
+  focusZ sliding -21 -> -9 (rack focus from skyline to dunes) [S39502].
+- Cut-out planes use `alphaTest 0.5` so they write depth (DoF reads
+  it); glow planes are `transparent`, `depthWrite=false`. Without
+  depth writes the blur treats them as empty sky.
+- Textures: SVG rasterised to a canvas at 2048 px (desktop) or 1024
+  px (phone), `generateMipmaps=false`: 8 layers cost about 75 MB at
+  2048, so pick the width by tier.
+- Camera near 1, far 70: a wide near/far range wrecks depth precision
+  and the blur steps.
+
+## Technique 3: tilt cards with moving light (`/tilt`)
+
+See `tilt.css` and `tilt.js`. A critically damped spring per card
+writes `--rx --ry --mx --my --sx --sy`; a radial-gradient sheen sits at
+`var(--mx) var(--my)`, an edge ring is the same gradient cut by a mask;
+inner layers sit at 8, 14, 34 and 58px translateZ. Max tilt 12deg,
+perspective 900px, spring omega 14, loop stops once settled.
+
+## Phone and reduced motion
+
+- Phone (`hover: none`): no gyroscope, no pointer. Depth is scroll
+  only: CSS dolly works as is; R3F skips DoF, uses dpr 1, 1024 px
+  textures and `antialias: true` (no composer means no MSAA).
+  Tilt cards animate registered `@property` values with
+  `animation-timeline: view()`.
+- Reduced motion: CSS stack flattens (`transform: none`, 100svh, no
+  animation) and stays designed; R3F does not mount the canvas at
+  all, the poster remains. Tilt cards are flat with a fixed sheen.
+- No `animation-timeline` support: the stage stays at its rest pose.
+
+## Pitfalls hit
+
+- SVG layers need `width` and `height` attributes or a canvas draw
+  rasterises them at 300x150 and looks blurred.
+- Title at 12vw was cut at the left once `translateZ(140px)` scaled
+  it 1.18x: size type for its scaled width.
+- `alphaToCoverage` helps edges only with MSAA (composer
+  `multisampling`); on the phone path it leaves a pale fringe.
+- Heavy blur turns small far stars into large bokeh discs: lower
+  `bokehScale` or keep point lights out of the far planes.
+- `mix-blend-mode` inside `preserve-3d` is unreliable: use plain alpha
+  for the sheen.
+- Headless SwiftShader renders R3F slowly: allow 30 s per shot.
+
+## Evidence and honest gap
+
+Reference [S39500] shows lit 3D objects, a different class of image
+from this layered landscape. What matches: overlapping planes at
+distinct depths, a focal plane that changes, pointer response. What
+is missing: modelled 3D objects, real-time lighting and material
+variety, scene transitions. The stills here are clean, flat-art
+depth, not the reference's rendered realism. Tier-1 realism needs the
+3D recipes (`3d-*.md`) on top of this rig.
