@@ -1193,3 +1193,86 @@
 - retrieved: 2026-12-14
 - tier: P
 - supports: publishing objectives sets what users expect of a service
+## S30600
+- title: VAT Executive Regulation, Cabinet Decision 52 of 2017 as amended to
+  Cabinet Decision 149 of 2026 (unofficial consolidated text)
+- publisher: Federal Tax Authority / Ministry of Finance
+- url: https://tax.gov.ae//Datafolder/Files/Legislation/2026/Law-No-8-of-2017-and-its-amendments--09-2026.pdf
+- published: 2026-09
+- retrieved: 2026-12-14
+- tier: P
+- supports: Art 7 registration threshold AED 375,000 and 30-day filing; Art 19
+  due tax; Art 31 export of services; Art 48 reverse charge; Art 59 tax
+  invoice and simplified invoice (AED 10,000), 14 days, wholly zero-rated; Art
+  60 credit note particulars; Art 62 and 64 tax period, 28th day
+## S30601
+- title: Federal Decree-Law 8 of 2017 on VAT as amended to Decree-Law 16 of
+  2024 (unofficial consolidated text)
+- publisher: Federal Tax Authority / Ministry of Finance
+- url: https://tax.gov.ae//Datafolder/Files/Legislation/2025/Federal-Decree-Law-No-8-of-2017-and-amendments.pdf
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Art 1 fixed establishment includes branches; Art 13 and 19
+  registration test; Art 25 and 26 date of supply; Art 30 place of supply; Art
+  48 reverse charge; Art 61 and 62 credit note within 14 days; Art 65 and 67
+  tax invoice and its 14 days; Art 70 credit note
+## S30603
+- title: File VAT returns
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/finance-and-investment/taxation/vat/filing-a-tax-return-for-vat
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: return within 28 days of the end of the tax period; quarterly
+  below AED 150 million annual turnover, monthly at AED 150 million or more
+## S30605
+- title: Corporate Tax: Small Business Relief
+- publisher: Federal Tax Authority
+- url: https://tax.gov.ae/en/taxes/corporate.tax/corporate.tax.topics/small.business.relief.23.aspx
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: revenue AED 3,000,000 or less in the current and all previous tax
+  periods; worked example of loss of eligibility
+## S30606
+- title: Ministerial Decision 244 of 2025 on implementing the Electronic
+  Invoicing System, as amended by Decision 66 of 2026
+- publisher: Federal Tax Authority / Ministry of Finance
+- url: https://tax.gov.ae/Datafolder/Files/Pdf/2026/legislation/Ministerial%20Decision%20No.%20244%20of%202025%20on%20The%20Implementation%20of%20the%20Electronic%20Invoicing%20System%20-%20publishing%20-%2007%202026.pdf
+- published: 2026-05-06
+- retrieved: 2026-12-14
+- tier: P
+- supports: phases: AED 50 million or more appoint by 30 October 2026,
+  implement 1 January 2027; below, 31 March and 1 July 2027; government 31
+  March and 1 October 2027; pilot and voluntary from 1 July 2026; business-to-
+  consumer excluded; revenue definition
+## S30608
+- title: Cabinet Decision 75 of 2023 and its amendments on administrative
+  penalties (Corporate Tax)
+- publisher: Ministry of Finance
+- url: https://mof.gov.ae/wp-content/uploads/2024/03/Cabinet-Decision-No.-75-of-2023-and-its-amendments-on-the-Administrative-Penalties-for-Violations-Related-to-the-Application-of-Federal-Decree-Law-No.-47-of-2022.pdf
+- published: 2024-03
+- retrieved: 2026-12-14
+- tier: P
+- supports: late return AED 500 a month or part for 12 months then AED 1,000;
+  late registration AED 10,000
+## S30609
+- title: Corporate Tax registration service page (FAQ)
+- publisher: Federal Tax Authority
+- url: https://tax.gov.ae/en/services/corporate.tax.registration.aspx
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: AED 10,000 late registration penalty; waiver if first return is
+  filed within 7 months of the end of the first tax period
+## S30607
+- title: Ministry of Finance announces targeted amendments to eInvoicing
+  system decisions
+- publisher: Ministry of Finance
+- url: https://mof.gov.ae/en/news/ministry-of-finance-announces-targeted-amendments-to-einvoicing-system-decisions/
+- published: 2026-05-10
+- retrieved: 2026-12-14
+- tier: P
+- supports: provider deadline moved from 31 July to 30 October 2026; 1 January
+  2027 unchanged; 32 providers approved

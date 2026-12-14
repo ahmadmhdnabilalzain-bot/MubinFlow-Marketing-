@@ -15,16 +15,27 @@ its and the Federal Tax Authority's own publications are reliable [S6701].
   in the past 12 months, or are expected to in the next 30 days;
   voluntary registration is open above AED 187,500 of supplies or
   expenses [S6700][S6713]. The threshold does not apply to foreign
-  businesses [S6700]. Standard rate 5% [S28].
+  businesses [S6700]. Standard rate 5% [S28]. Legal basis: Executive
+  Regulation Art 7(1) and 8(1); apply within 30 days of becoming
+  liable (Art 7(2)); a late registrant owes tax on its earlier taxable
+  supplies (Art 7(7)) [S30600]. Zero-rated supplies count towards the
+  test and exempt ones do not (Decree-Law Art 19) [S30601]. Dates of
+  supply, invoice contents and credit notes:
+  [VAT core rules](../../../compliance/vat-core-rules.md).
+- Return and payment: the 28th day after the end of the tax period
+  (Exec Reg Art 64) [S30600]; quarterly below AED 150 million annual
+  turnover, monthly at or above it [S30603].
 - Starting point: test the 12-month figure on the first day of each
   month on the cash model's receipts, and the 30-day forward test
   whenever a large signed contract lands.
 - Depart: voluntary registration earlier when the agency buys a lot of
   taxable inputs (software, equipment) and its clients are VAT
   registered, since input tax then comes back.
-- Trap: a late registration carries an administrative penalty;
-  secondary sources say up to AED 10,000 and disagree on the
-  deadline, so confirm both on the authority's page. [unverified]
+- Trap: a late VAT registration carries an administrative penalty;
+  the figure was not read today, so the adviser confirms it
+  [unverified]. The corporate tax late-registration penalty is AED
+  10,000, waived if the first return is filed within 7 months of the
+  end of the first tax period [S30608][S30609].
 - Mixed supplies: a bundle of a taxable service and a zero-rated or
   out-of-scope item needs each line labelled with its treatment;
   export of services depends on conditions the adviser checks per
@@ -38,10 +49,17 @@ its and the Federal Tax Authority's own publications are reliable [S6701].
 - Rule: Federal Decree-Law 47 of 2022; a taxable person registers,
   gets a registration number and files a return within 9 months of
   the period end [S6701]. Rate 0% to AED 375,000 of taxable income,
-  then 9% [S32][S33]. Small Business Relief up to AED 3 million of
-  revenue is stated in the pack to run to periods ending by 31
-  December 2029 [S34]; some sources say 2026, so confirm the date on
-  the authority's page before relying on the relief. [unverified]
+  then 9% [S32][S33]. Small Business Relief (revenue up to AED 3
+  million) may be claimed for tax periods ending on or before 31
+  December 2029: Ministerial Decision 131 of 2026 amended Decision 73
+  of 2023, announced 7 August 2026, replacing the earlier 31 December
+  2026 end [S34]. It needs revenue of AED 3,000,000 or less in the
+  current and all previous periods, so a year above the line ends
+  eligibility for the next one [S30605].
+- Late filing of a corporate tax return costs AED 500 for each month
+  or part month for the first twelve months and AED 1,000 for each
+  month after, counted from the day after the due date [S30608].
+  Late registration costs AED 10,000 [S30608].
 - A free zone company gets 0% only on qualifying income, and only if
   it meets the conditions [S6701]. Starting point: assume a free zone
   agency serving mainland clients has income that does not qualify

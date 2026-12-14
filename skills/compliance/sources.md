@@ -1529,17 +1529,6 @@ Every source used in this pack. Tags such as [S12] point here.
 - supports: section 7.4: reverse charge mechanism, five conditions, self-
   accounting as output tax, possible input tax recovery
 
-## S190
-- title: VATP046 Amendments to the VAT Decree-Law (public clarification)
-- publisher: Federal Tax Authority (UAE)
-- url: https://tax.gov.ae//Datafolder/Files/Guides/VAT/PublicClarifications/VATP046%20-%20Amendments%20to%20VAT%20Decree-Law%20-%2009%202026.pdf
-- published: 2026-09
-- retrieved: 2026-12-13
-- tier: P
-- supports: Article 48(1) amended by Federal Decree-Law No. 16 of 2025: no
-  self-issued tax invoice for concerned goods and services imported from 1
-  January 2026
-
 ## S196
 - title: UAE Flag and Official Portraits Guideline (copy hosted by the
   Ministry of Higher Education)
@@ -2053,3 +2042,80 @@ Every source used in this pack. Tags such as [S12] point here.
   unlicensed investment promotion and donations, liquor, tobacco,
   real estate and educational institutes promoted without
   authorisation; English text is not an official translation
+## S30600
+- title: VAT Executive Regulation, Cabinet Decision 52 of 2017 as amended to
+  Cabinet Decision 149 of 2026 (unofficial consolidated text)
+- publisher: Federal Tax Authority / Ministry of Finance
+- url: https://tax.gov.ae//Datafolder/Files/Legislation/2026/Law-No-8-of-2017-and-its-amendments--09-2026.pdf
+- published: 2026-09
+- retrieved: 2026-12-14
+- tier: P
+- supports: Art 7 registration threshold AED 375,000 and 30-day filing; Art 19
+  due tax; Art 31 export of services; Art 48 reverse charge; Art 59 tax
+  invoice and simplified invoice (AED 10,000), 14 days, wholly zero-rated; Art
+  60 credit note particulars; Art 62 and 64 tax period, 28th day
+## S30601
+- title: Federal Decree-Law 8 of 2017 on VAT as amended to Decree-Law 16 of
+  2024 (unofficial consolidated text)
+- publisher: Federal Tax Authority / Ministry of Finance
+- url: https://tax.gov.ae//Datafolder/Files/Legislation/2025/Federal-Decree-Law-No-8-of-2017-and-amendments.pdf
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Art 1 fixed establishment includes branches; Art 13 and 19
+  registration test; Art 25 and 26 date of supply; Art 30 place of supply; Art
+  48 reverse charge; Art 61 and 62 credit note within 14 days; Art 65 and 67
+  tax invoice and its 14 days; Art 70 credit note
+## S30602
+- title: VATP046 Amendments to the VAT Decree-Law (Decree-Laws 16 of 2024 and
+  16 of 2025)
+- publisher: Federal Tax Authority
+- url: https://tax.gov.ae//Datafolder/Files/Guides/VAT/PublicClarifications/VATP046%20-%20Amendments%20to%20VAT%20Decree-Law%20-%2009%202026.pdf
+- published: 2026-09
+- retrieved: 2026-12-14
+- tier: P
+- supports: from 1 January 2026 Art 48(1) no tax invoice to self for concerned
+  goods and services imported on or after that date; supporting documents
+  still kept; e-invoice retention for input tax (Art 55(1)(c)); Art 65(5) and
+  70(4)
+## S30603
+- title: File VAT returns
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/finance-and-investment/taxation/vat/filing-a-tax-return-for-vat
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: return within 28 days of the end of the tax period; quarterly
+  below AED 150 million annual turnover, monthly at AED 150 million or more
+## S30606
+- title: Ministerial Decision 244 of 2025 on implementing the Electronic
+  Invoicing System, as amended by Decision 66 of 2026
+- publisher: Federal Tax Authority / Ministry of Finance
+- url: https://tax.gov.ae/Datafolder/Files/Pdf/2026/legislation/Ministerial%20Decision%20No.%20244%20of%202025%20on%20The%20Implementation%20of%20the%20Electronic%20Invoicing%20System%20-%20publishing%20-%2007%202026.pdf
+- published: 2026-05-06
+- retrieved: 2026-12-14
+- tier: P
+- supports: phases: AED 50 million or more appoint by 30 October 2026,
+  implement 1 January 2027; below, 31 March and 1 July 2027; government 31
+  March and 1 October 2027; pilot and voluntary from 1 July 2026; business-to-
+  consumer excluded; revenue definition
+## S30607
+- title: Ministry of Finance announces targeted amendments to eInvoicing
+  system decisions
+- publisher: Ministry of Finance
+- url: https://mof.gov.ae/en/news/ministry-of-finance-announces-targeted-amendments-to-einvoicing-system-decisions/
+- published: 2026-05-10
+- retrieved: 2026-12-14
+- tier: P
+- supports: provider deadline moved from 31 July to 30 October 2026; 1 January
+  2027 unchanged; 32 providers approved
+## S30610
+- title: Cabinet Decision 40 of 2017 on administrative penalties for violating
+  tax laws, as amended to Cabinet Decision 129 of 2025 (unofficial translation)
+- publisher: Ministry of Finance
+- url: https://mof.gov.ae/wp-content/uploads/2025/11/Cabinet-Decision-No.-40-of-2017-and-its-amendments-v14.11.25.pdf
+- published: 2025-11-14
+- retrieved: 2026-12-14
+- tier: P
+- supports: Table 1 items 1 to 15 and Table 3 items 1 to 6 penalty amounts;
+  tables amended effective 14 April 2026
