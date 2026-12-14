@@ -30,7 +30,7 @@ pack disagree, the page wins and the file is reported as stale. No
 key, secret or client fact is written here.
 
 Owner rules in force: the service posts and nothing else (LEDGER
-4gq); the agency never answers comments or messages (4gj); client
+4gq); the agency answers comments and DMs only on a client's yes (4hr); client
 content is released by the client first; price is cost x 5 (4gr);
 nothing goes to the owner, the managing director settles (4gi).
 

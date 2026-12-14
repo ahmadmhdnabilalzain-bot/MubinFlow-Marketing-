@@ -16,6 +16,12 @@ post goes live.
    National Day, Founding Day): the wording, the hook and one
    spelling. A greeting carries no offer and no slogan.
 
+Every set is the client-confirmed reply sheet the live flow answers from
+(comments and direct messages, inside 15 minutes, any hour): a reply
+outside the sheet is not sent. Complaint, refund, health, legal, price or
+offer not confirmed, anger and abuse have no set: they go to the client
+and the Account Manager. No set for WhatsApp.
+
 Write them in white dialect for the market, with address stated
 (feminine, masculine or plural), the Arabic Editor's read and the
 check's sheet on file.

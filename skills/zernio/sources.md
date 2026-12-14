@@ -389,3 +389,48 @@ date shown.
 - retrieved: 2026-12-14
 - tier: P
 - supports: statuses, update rules, isDraft precedence, cancelled, review
+
+## S14621
+- title: message.received webhook
+- publisher: Zernio Documentation
+- url: https://docs.zernio.com/webhooks/inbox/message-received
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: DM event name, direction, standby, sender, dedupe id
+
+## S14622
+- title: Messaging API
+- publisher: Zernio Documentation
+- url: https://docs.zernio.com/products/messaging
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: send route, real time versus polled, who writes first
+
+## S14623
+- title: Instagram and Facebook inbox
+- publisher: Zernio Documentation
+- url: https://docs.zernio.com/platforms/instagram/inbox
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 24-hour window, HUMAN_AGENT tag, 7 days, Facebook twin
+
+## S14624
+- title: Inbox pricing
+- publisher: Zernio Documentation
+- url: https://docs.zernio.com/pricing/inbox
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: outbound message allowance and price, what counts
+
+## S14625
+- title: Inbox webhooks
+- publisher: Zernio Documentation
+- url: https://docs.zernio.com/webhooks/inbox
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: list of message and comment events
