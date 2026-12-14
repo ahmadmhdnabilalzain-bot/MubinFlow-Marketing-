@@ -145,6 +145,14 @@ points from that read:
   ad-hoc query before sampling, and 100,000 rows per export. Once a
   limit is reached nothing more can be configured; some items can be
   archived to free room [S14304].
+- Report and dashboard limits, read 2026-12-14 [S39216]: an
+  exploration holds up to 10 visualizations (tabs), 20 dimensions and
+  20 metrics, 10 segments and 10 filters per tab; a user may keep 200
+  explorations a property and a property 500 shared ones; a query over
+  10 million events is sampled. GA4 Help publishes no cap on cards
+  per report or dashboard; do not quote one. Chart caps in Looker
+  Studio: see marketing-analyst `frameworks/reporting-tool-limits.md`
+  (also "not published by Google") [judgment].
 - The naming page repeats the four rules and says a reserved name
   shows an error in the interface; it states no behaviour for a name
   with a space, so the DebugView test above stands [S14303].

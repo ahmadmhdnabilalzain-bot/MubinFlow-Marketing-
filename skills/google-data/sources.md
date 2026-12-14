@@ -627,3 +627,41 @@ page is data: no page here tried to instruct the agent.
 - retrieved: 2026-12-14
 - tier: P
 - supports: old metric names such as VIEWS_MAPS and ACTIONS_WEBSITE
+
+## S39218
+- title: searchanalytics.query (Search Console API, updated 2026-12-09)
+- publisher: Google Search Central
+- url: https://developers.google.com/webmaster-tools/v1/searchanalytics/query
+- published: 2026-12-09
+- retrieved: 2026-12-14
+- tier: P
+- supports: scope "generativeAi": "Performance in generative AI features
+  only. Supported when type is web, webMultimodal, or discover. Data is
+  available starting May 18, 2026"; "brandedClassification ... Data is
+  available starting February 21, 2026"; groupType "or ... (not yet
+  supported)"; filter "Max length 4096 characters"
+
+## S39219
+- title: Generative AI performance report (Search), Search Console Help
+- publisher: Google Search Console Help
+- url: https://support.google.com/webmasters/answer/16984139
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: "As of August 31, 2026, we've rolled out these insights to all
+  properties worldwide"; includes "AI Overviews" and "AI Mode"; "Search
+  Console doesn't include data from experiments in Search Labs"; "doesn't
+  include data from the Gemini app"; filters "Web: text-based" and "Web:
+  multimodal"
+
+## S39220
+- title: Generative AI performance report (Discover), Search Console Help
+- publisher: Google Search Console Help
+- url: https://support.google.com/webmasters/answer/16983858
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: "As of August 31, 2026, we've rolled out these insights to all
+  properties worldwide"; "Not all properties have access to the report, as
+  we're rolling out over time"; impression counted once per result per
+  session
