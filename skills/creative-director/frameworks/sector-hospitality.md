@@ -116,3 +116,36 @@ date read before acting.
 - video-production: food and room shoots; fasting-hour crew briefing.
 - compliance: alcohol, price and permit checks.
 - ppc-specialist and social-media-manager: booking-path campaigns.
+
+## What the sources add, read 14 Dec 2026
+
+- Dubai's "Where the World Celebrates" tied the city to a football
+  moment the world was already watching [S69]; the entry's reach
+  figures are self-reported. A UAE destination is sold through a moment
+  and a person, not a facility list.
+- UAE content rules bar alcohol promotion in advertising, directly or
+  indirectly [S29]; the media content standards and the advertiser
+  permit apply to paid social posts [S31][S50][S56]. Check each
+  emirate and channel before nightlife work.
+- Ramadan daytime imagery follows the public-eating rule on the
+  government page [S34].
+
+## Choosing
+
+- Feeling first, room second: fits a resort or boutique hotel. Near
+  alternative, a facility list: why not, it matches the booking site
+  and wins nothing.
+- Scarcity at peak, offers in summer: fits a hotel with a seasonal
+  rate card; winter peak sells scarcity, summer staycation sells family
+  offers.
+- Direct-booking creative: fits a hotel that pays commission; name the
+  benefit of booking direct.
+- Moment-led destination campaign: fits a tourism authority; a single
+  venue lacks the media power and uses a native set.
+- Family and adult venues in separate creative and targeting.
+
+## More traps
+
+- A suite shown for a standard room booking.
+- A food hero shot at noon in Ramadan.
+- Guest photos used without consent and platform terms.

@@ -57,3 +57,34 @@ limits](../SKILL.md)).
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## What the sources add, read 14 Dec 2026
+
+- The government's Ramadan page notes that public eating in daylight is
+  limited to designated areas [S34]; a daytime hero never shows a bite
+  or a pour.
+- TikTok's playbook says to start with sound [S51]; many feeds play
+  muted, so the image must carry the idea without it and make sense in
+  the first second [judgment].
+- National symbols, flags and public figures need approval before an
+  AI or other depiction [S29][S30]; the crescent and lantern as
+  accents are fine, not as the idea.
+
+## Choosing
+
+- Table laid, hands, water jug, dates: fits daytime slots. Near
+  alternative, food hero: why not, it teases a fasting viewer.
+- Food hero after sunset: fits evening slots, after the call to prayer.
+- Real homes shot on location: fits a hospitality or home brand with a
+  budget. Generated scenes: fits a small budget; disclose, and keep the
+  cast varied (see AI asset direction and honest picture).
+- A charity partner shown: fits a giving idea, credit the charity as
+  large as the brand.
+- Majlis: fits family and gifting; brief the stylist on seating and
+  dress in writing.
+
+## More traps
+
+- A crescent or lantern used as a stamp.
+- Identical staged families across assets.
+- Showing hardship as the hook for a giving idea.

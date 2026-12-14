@@ -80,3 +80,38 @@ dated search note, Arabic transliteration fixed as "Rimal".
   spoken-spelling test.
 - Clearance done after the logo is drawn. Detect: no dated note
   before the logo stage.
+
+## What the sources add, read 14 Dec 2026
+
+- The literature names three levels (corporate or umbrella brand,
+  endorsed brand or sub-brand, individual product brand) and two poles,
+  the branded house and the house of brands [S15244]. Here "hybrid" is
+  the case between them, where the rule must be written.
+- An architecture is largely the legacy of past decisions [S15244]:
+  read the client's existing names, licences and marks first.
+- The endorsement is meant to add credibility to the sub-brand
+  [S15244]; if the master name does not, do not endorse.
+- Names, letters, drawings, shapes and colours can be registered
+  [S36]; UAE filing runs through the ministry, with a clearance search
+  and a Nice class [S25]; the agent files.
+
+## Choosing
+
+- Branded house: fits one buyer and trust that transfers. Near
+  alternative, endorsed: why not, it costs a name and a budget per
+  line before the line has revenue.
+- Endorsed: fits a new line that needs its own personality (Rimal
+  Capsules); not a line the client may sell.
+- House of brands: fits conflicting reputations (a premium clinic and a
+  discount product); not a small client with one budget.
+- Descriptive name: fits a service sold on search ("home care");
+  evocative or invented: fits a brand that will outgrow its product.
+- Keep the existing name: fits a famous name with weak meaning; rename
+  only for a legal conflict or a repositioning with a business case.
+
+## More traps
+
+- A name that has a different meaning in a language the client's
+  customers speak (Hindi, Urdu, Malayalam, Tagalog); screen those too.
+- A transliteration left open; fix one Latin spelling.
+- Clearance after the logo is drawn.

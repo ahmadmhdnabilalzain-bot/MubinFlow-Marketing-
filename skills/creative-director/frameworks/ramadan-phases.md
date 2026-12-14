@@ -59,3 +59,38 @@ nights, a quiet gratitude post, offer in the caption; Eid, a
 
 Treating the month as one flat promotion. Detect: every asset has
 the same tone, offer and call to action.
+
+## What the sources add, read 14 Dec 2026
+
+- The UAE government's Ramadan page covers fasting, greetings, the
+  traditions of the month and the rule that eating and drinking in
+  public in daylight is limited to designated areas [S34]. A daytime
+  asset therefore shows the table laid, not the bite.
+- TikTok advises setting up creative and tracking at least a month
+  ahead and notes that sound comes first on the platform [S51]; Snap's
+  guide also says to start early [S55]. Both are vendor-commissioned
+  readings of shopper behaviour; treat the timing as a prompt to plan,
+  not as proof of lift.
+- The month is lunar and lasts 29 or 30 days; the start and Eid are
+  announced by the authorities, so every date is an estimate until
+  then [S34].
+
+## Choosing
+
+- Five-phase calendar: fits a brand with a month of paid and organic
+  work. Near alternative, one Ramadan tone for the month: why not, it
+  becomes a flat promotion by the middle ten days.
+- Three phases (before, month, Eid): fits a small client with budget
+  for three assets; keep the tone shift at the last ten nights.
+- Big idea in the first ten days: fits a launch film; save the budget
+  for the last ten nights only if giving is the idea.
+- Offer-led before and at Eid: fits retail and gifting; in the last ten
+  nights lead with meaning, then the offer.
+- Two versions staged for the announcement evening: fits every brand
+  with an Eid release; never post Eid on a forecast.
+
+## More traps
+
+- A phase calendar built from last year's dates.
+- A party tone in the last ten nights because the Eid sale is ready.
+- Eid assets queued with no owner on the announcement night.

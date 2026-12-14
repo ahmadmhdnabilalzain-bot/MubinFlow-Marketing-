@@ -1187,3 +1187,99 @@
 - supports: offers that are not actually available, hidden charges, phishing and
   false identity are misrepresentation; services that artificially
   inflate traffic are not allowed
+
+## S15240
+- title: Copy testing
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Copy_testing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: the 1982 PACT principles of a good copy testing system; day-after
+  recall found unrelated to sales in P&G and Wharton reviews;
+  automated copy tests use a Z-test
+## S15241
+- title: Unique selling proposition
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Unique_selling_proposition
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: Reeves: each ad makes one specific proposition the competition
+  cannot or does not offer, strong enough to move the masses
+## S15242
+- title: Three-act structure
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Three-act_structure
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: setup, confrontation, resolution; inciting incident; first plot
+  point; dramatic question answered at the climax
+## S15243
+- title: Brand equity
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Brand_equity
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: brand equity is hard to quantify and there is no agreed measure;
+  price premium as a signal of quality
+## S15244
+- title: Brand architecture
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Brand_architecture
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: three levels: corporate or umbrella, endorsed or sub-brand,
+  individual product brand; branded house against house of brands
+## S15245
+- title: Fast-moving consumer goods
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Fast-moving_consumer_goods
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: FMCG buying is frequent, low engagement and low price; high volume
+  and distribution; a subset of consumer packaged goods (US shelf
+  figures not used)
+
+## S15246
+- title: System icons, Material Design 2
+- publisher: Google
+- url: https://m2.material.io/design/iconography/system-icons.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 24 dp icon, 20 dp live area, keylines square 18 and circle 20 dp,
+  2 dp stroke, 48 dp touch target, on whole pixels
+## S15247
+- title: App icons, Human Interface Guidelines (changed 28 October 2026)
+- publisher: Apple
+- url: https://developer.apple.com/design/human-interface-guidelines/app-icons
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: layout 1024 px iOS and visionOS, 1088 watchOS, 800 by 480 tvOS;
+  vector layers; text only when essential; system adds effects;
+  sRGB, Gray Gamma 2.2, Display P3
+## S15248
+- title: Logo, logomark, logotype, Fonts Knowledge glossary
+- publisher: Google Fonts
+- url: https://fonts.google.com/knowledge/glossary/logo_logomark_logotype
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: logo is logomark plus logotype; a logotype is a custom setting or
+  bespoke lettering, not the name typed; the logomark suits an
+  avatar
+## S15249
+- title: Lockup, Fonts Knowledge glossary
+- publisher: Google Fonts
+- url: https://fonts.google.com/knowledge/glossary/lockup
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: a lockup is a fixed arrangement of elements; size, spacing and
+  position are part of it

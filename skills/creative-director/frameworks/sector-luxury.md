@@ -116,3 +116,32 @@ date read before acting.
 - video-production: pace, light and craft filming.
 - social-media-manager: creator selection and paid-partnership labels.
 - arabic-editor: house wordmark and every Arabic line.
+
+## What the sources add, read 14 Dec 2026
+
+- The 2026 and 2025 Ramadan examples show the region entering through a
+  made object and a local maker (a bakhoor set, a Lebanese designer) or
+  through regional faces rather than a single global one [S67][S68].
+- Brand equity has no agreed measure [S15243]; a luxury client judges
+  on desire and price protection, not on click lifts.
+- National symbols, leaders and AI likenesses need approval; keep them
+  out of luxury creative [S29][S30].
+
+## Choosing
+
+- Restraint (one subject, one light, one line): fits a true luxury
+  house. Near alternative, mass-premium energy with offers: fits a
+  mass-premium brand with one luxury cue; a house should not copy it.
+- Craft and heritage story: fits a house with a dated record; never
+  invent a heritage.
+- Regional capsule through a local maker: fits Ramadan and Eid gifting;
+  a crescent on a global product is a costume.
+- Creator or celebrity: fits a figure who would not be seen with a
+  discount; written licence, paid-partnership label.
+- Clearance of stock: off brand channels, in a closed list.
+
+## More traps
+
+- Pace set by the platform; a luxury film holds two seconds longer.
+- A "since" claim with no record.
+- A discount word in a caption.

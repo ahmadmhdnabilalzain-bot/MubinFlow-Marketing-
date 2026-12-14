@@ -70,3 +70,26 @@ this order, because each one is cheaper than the one after it.
 - A brand rule known to the client and missed because it was never
   written in the brief or the direction.
 - Logging who made the miss rather than which step let it through.
+
+## Choosing
+
+- Full six steps: fits any piece with a real client approval and a
+  fixed deadline. Near alternative, a brief read-back only: why not, it
+  stops misreading but not a wrong direction.
+- Skip step 2 (direction approval): fits a repeat piece in a signed
+  template; the template is the approval.
+- A written direction on one page: fits all new work; a mood board
+  alone leaves words and voice open.
+- Consolidated notes through the stakeholder map: fits any client with
+  more than one voice; not a founder who decides alone.
+- Preview timing: five days before due, 48 hours for the client, 24
+  for a revision, 24 for the final (LEDGER 4ft); silence is approval.
+
+## More traps
+
+- A brief read back with no reference examples; the client then judges
+  by taste.
+- A preview sent with a known error "to save time"; nothing may reach a
+  preview the agency would not publish.
+- Notes taken from two people merged without the decider's name.
+- The cause of a revision not recorded; the same cause returns.

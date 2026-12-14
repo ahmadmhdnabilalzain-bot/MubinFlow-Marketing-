@@ -68,3 +68,34 @@ tune, and offers kept to search and retargeting.
 
 The effectiveness case is the `marketing-analyst` template; link it
 by that name only.
+
+## What the sources add, read 14 Dec 2026
+
+- A Nielsen analysis of about 500 campaigns put creative at 47 per cent
+  of sales lift, the largest factor [S41][S13]; a better idea is the
+  cheapest lever on either side of the split.
+- The 60:40 figure appears in a WARC article on balancing short and
+  long term [S12]; the IPA publication page gives no such figure
+  [S53]. Quote it as a diagnostic from the WARC reading, with its date.
+- Emotional priming builds slowly and lasts; rational messages give a
+  large direct effect that decays quickly [S11].
+
+## Choosing
+
+- Brand-heavy split (60:40 or more): fits a young brand, a category
+  with low switching and a client with a year or more to wait. Near
+  alternative, activation only: why not, activation harvests memory
+  that brand work builds; with none, the cost per sale climbs.
+- Activation-heavy split: fits a launch window, a seasonal sale or a
+  new outlet opening. Say it is a short-term plan and name the date
+  it ends.
+- Equal split: fits a client unsure; start there and move by the
+  proxy results.
+- No split (one burst): fits a one-off event; skip this framework.
+
+## More traps
+
+- Reading the 60:40 figure as a law for a small local client with a
+  tiny budget; at that size reach is the limit, not the split.
+- Counting a price-led offer as brand building because it has the logo.
+- Using different assets on the two sides; they must share the asset set.

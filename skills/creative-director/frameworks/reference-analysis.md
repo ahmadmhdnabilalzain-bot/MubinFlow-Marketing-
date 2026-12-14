@@ -117,3 +117,33 @@ reach for commercial ads [S76]. So:
   test fails on the first route.
 - Borrowed look, wrong audience. Detect: the pass sentences do not say
   why it works for this audience.
+
+## What the sources add, read 14 Dec 2026
+
+- The Meta Ad Library shows the ads a brand runs and since when
+  [S76]; use it to see what a competitor repeats, which is evidence of
+  what works for them, not of what will work for the client.
+- Creative best practice pages from Meta and TikTok are reference
+  material for format, not for ideas [S77][S15].
+- Distinctive assets are the thing to borrow a principle from and never
+  a copy: asset grids sort by uniqueness first [S10].
+
+## Choosing
+
+- Eight-pass analysis of one reference: fits a client who sends "make
+  it like this". Near alternative, a moodboard first: why not, it
+  blends references into a look with no principle.
+- Principle, not work: fits any reference; write the principle in one
+  sentence without the reference's content.
+- Competitor ads from the Ad Library: fits a category scan; not a
+  proof of performance [S76].
+- A client's own past assets: these are rules, not references.
+- A moodboard that steers: fits a shoot or a design brief; limit it to
+  one page and say what to take and what to avoid.
+
+## More traps
+
+- A reference from a market with other rules (alcohol, nudity, a
+  political theme) copied into a UAE brief.
+- A moodboard of six moods.
+- A reference's music or voice used as the reference for the whole.

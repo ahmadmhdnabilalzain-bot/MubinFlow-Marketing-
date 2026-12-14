@@ -69,3 +69,37 @@ turns them into something a maker can use:
   ([evaluation](idea-evaluation.md)).
 - Insight borrowed from a trend deck. Detect it: no client customer
   could be quoted saying it.
+
+## What the sources add, read 14 Dec 2026
+
+- The USP, as Reeves stated it, has three parts: each ad makes a
+  proposition of a specific benefit; the competition cannot or does not
+  offer it; it is strong enough to move the masses [S15241]. The chain
+  above is the same discipline with the tension and insight put first.
+- The USP approach suits categories of high technological innovation
+  [S15241]; in a category where products are alike, the idea (step 4)
+  carries the difference, not the claim.
+- Brand equity is hard to quantify and has no agreed measure [S15243]:
+  never promise a client a number from a proposition.
+
+## Choosing
+
+- Single-minded proposition (tension, insight, claim, idea, proof):
+  fits brand and consideration briefs. Near alternative, a USP line:
+  why not, a USP needs a real difference; many UAE categories have none
+  to claim.
+- USP: fits a product with a verifiable difference (a warranty, a
+  speed, a price guarantee). Not for a service sold on trust and care.
+- Positioning statement (for whom, category, benefit, reason): fits an
+  agency-level or launch document; the proposition is its one-line
+  output for a brief.
+- No proposition (facts only): fits utility assets, not persuasion.
+- Two audiences: two briefs on one brand line, never one diluted claim.
+
+## More traps
+
+- A proposition that passes the swap test only because the competitor
+  is not named; check against the three nearest rivals.
+- A regulated claim ("best", "guaranteed") that the sector rules or the
+  advertiser permit may restrict; route to compliance before showing.
+- A proof that is a testimonial the client cannot show on file.
