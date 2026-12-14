@@ -1160,3 +1160,21 @@ Every volatile fact in this pack carries a tag from this list.
 - retrieved: 2026-12-14
 - tier: P
 - supports: inventory; exact match priority; controls; final URL expansion
+
+## S15715
+- title: About responsive search ads
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/7684791
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 3 to 15 headlines, 2 to 4 descriptions; pinning; limits
+
+## S15716
+- title: About Ad Strength for responsive search ads
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/9921843
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: rating not an auction input; vendor averages; sitelinks

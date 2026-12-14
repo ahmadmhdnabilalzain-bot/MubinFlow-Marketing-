@@ -1,6 +1,6 @@
 # Lifetime value and payback
 
-Verified: 2026-12-10. Use this when a target CPA sits above the first
+Verified: 2026-12-10; vendor value pages re-read 2026-12-14 [S15710]. Use this when a target CPA sits above the first
 order's contribution, when the client asks "what is a customer worth",
 when CRM or email weight enters the goal path, or when a creation
 channel needs the cash to wait. Definitions (LTV, CAC, payback) are in
@@ -116,6 +116,53 @@ diary is full, more spend buys nothing.
   payment method, value, refund). No connector is built.
 - **Looker Studio or a BI tool:** the analyst builds the cohort view
   from the agent's spec; the agent reads the result.
+
+## Advanced methods [judgment unless cited]
+
+- **Censoring.** A cohort of the last 90 days has not had time to reorder.
+  Build the curve from cohorts old enough for each point: day 90 from
+  cohorts at least 90 days old, day 365 from those over a year. Never
+  average a young cohort into a long-horizon figure.
+- **Survival view.** For subscriptions plot the share still active by
+  month; if the curve is not flattening, the geometric rule (value over
+  churn) overstates life. Cap life where observed data stop.
+- **Discounting.** Over 12 months or more, discount later contribution
+  at the client's cost of cash; for a small client use a simple haircut
+  (for example count only 80 per cent of months 7 to 12 in the base)
+  and show it as a line, not a hidden factor.
+- **Value by acquisition source.** Compute cohort value per channel; a
+  channel with the cheapest CPA often brings the weakest repeat. Allowable
+  CPA then differs by channel.
+- **Predicted value into bidding.** Platforms can bid on a value you send
+  per conversion; send predicted first-year contribution by segment, not
+  a single average, using conversion value rules for segments [S15710].
+  Refresh the values when the cohort table changes, and keep a holdout
+  to check the rule.
+- **Cash view.** Payback in months is not cash: add refunds, delivery
+  failures and payment terms (a card settles in days, a invoice in 30 to
+  60) before telling the client when the money returns.
+
+## Choosing
+
+- Retail with repeat: cohort table by month of first order; the median
+  cohort sets the base. Does not fit: a shop under a year old (use 90
+  days and say so).
+- Subscription or retainer: observed monthly churn, capped life. Near
+  alternative: a survival curve when there are 12 months of data.
+- Services with close rate: value of a qualified lead; do not use
+  website visitors.
+- Capacity-bound business: payback of one job; LTV does not set the
+  target while the diary is full.
+- Client without data: use the first-order floor and the stated cushion,
+  and set a 90-day review to replace assumptions.
+
+## More traps
+
+- Quoting an LTV to CAC ratio of 3 as a target for a client whose
+  payback they cannot fund.
+- Using blended LTV for a promotion cohort: discount buyers reorder
+  differently.
+- Counting a referral or CRM sale as the first ad's repeat revenue.
 
 ## Failure modes and how to catch them
 

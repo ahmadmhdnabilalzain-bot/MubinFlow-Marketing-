@@ -1,5 +1,9 @@
 # Creative as the main lever under automated bidding
 
+Verified: 2026-12-14 (Google responsive search ad help read that day
+[S15715][S15716]; Meta creative help pages refused automated reads, so no
+Meta setting is claimed).
+
 Use this when results stall after bids, budgets and audiences are
 sound. With automated bidding and broad targeting, the platform
 chooses who sees an ad; what you control most is what the ad says and
@@ -122,3 +126,48 @@ customer and takes 55 per cent of budget; the other two are cut.
 - Letting the platform's quality labels stand in for performance:
   Google's Quality Score is a diagnostic, not a KPI and not an
   auction input [S21].
+
+## Search ad assets, read today
+
+- A responsive search ad takes 3 to 15 headlines (30 characters each) and
+  2 to 4 descriptions (90 characters each); Google assembles combinations
+  and shows at least one headline and one description [S15715].
+- Pinning fixes an asset in a position and cuts the combinations Google
+  can test; use it only for text that must appear (a licence line, a
+  disclaimer) and pin that to one position [S15715]. Pinning the only
+  headline of a position removes the test there.
+- Ad Strength (Incomplete, Poor, Average, Good, Excellent) is a feedback
+  tool for asset diversity; it is not used for Ad Rank, Quality Score or
+  auction wins and does not decide eligibility [S15716]. Never report it
+  as a result.
+- Google's own figures: moving Ad Strength from Poor to Excellent gave
+  15 per cent more conversions on average, and a third RSA in an ad group
+  3.7 per cent more at similar cost per conversion [S15716]. These are
+  the vendor's averages: grade C, do not forecast from them.
+- Six or more sitelinks at account, campaign or ad group level count
+  toward Ad Strength [S15716].
+- Sensitive verticals are excluded from asset sharing across ads [S15715]:
+  for a clinic or finance client, check the policy before assuming
+  borrowed assets.
+
+## Choosing
+
+- Search with few keywords per group: at least two RSAs with distinct
+  angles, 8 to 10 headlines each; do not pad to 15 for the rating.
+  Does not fit: pinning every slot, which turns the RSA into a static ad.
+- Social prospecting: three angles in two formats before adding cells;
+  Arabic written separately. Near alternative: creator content with
+  the angle fixed by the brief.
+- Regulated client: pin the required line, write the rest with the named
+  signer, and keep the unused assets out of sharing.
+- Fatigue signs and a thin library: refresh the bottom quartile first;
+  do not rebuild the account.
+- Budget too small for more than one ad per group: one strong RSA, read
+  by query, not three weak ones.
+
+## More traps
+
+- Raising Ad Strength by repeating keywords in every headline: the rating
+  rises, the ad reads as spam.
+- Reading a quick creative winner on a low-volume ad group.
+- Changing creative and bidding in the same week.
