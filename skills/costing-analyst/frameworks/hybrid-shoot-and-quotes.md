@@ -27,8 +27,9 @@ generated seconds, not 40, and its shots are only the generated ones.
 - Nothing for the shoot: it is not the agency's API cost.
 
 ## What is apart, outside the total
-Permits, the licence and the client's ad spend are lines at the
-issuer's figure ([apart](pass-through-lines.md)). The production
+Permits and the licence are lines at the issuer's figure
+([apart](pass-through-lines.md)); the client's ad spend is their own
+and on no line. The production
 house, location and marine access, and talent are real-world services:
 each is the higher end of three dated UAE sources, the supplier's
 quote being one of them ([field-work card](field-work-card.md)). All

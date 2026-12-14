@@ -27,17 +27,19 @@ the net, rounded down to AED 10 for the ceiling
 included". Do not give one. Show three labelled lines:
 1. Package price, net (sheet x 5, rounded up to AED 10).
 2. VAT, its own line, on the package price only (5%, once).
-3. Apart items at cost, listed and dated: ad spend, permits,
-   licences, printing, each as quoted on its date.
+3. Apart items at cost, listed and dated: permits, licences,
+   printing, each as quoted on its date. Ad spend is no line; the
+   client's planned ad budget may be stated as information only.
 Show gross for the package only (line 1 + line 2). Never add apart
 items into any total, gross or net: they move with the platform and
 are not ours to quote. Why: a combined figure is read as a quote and
 survives in the client's budget after the apart items change.
 Reply, polite and short: "Here is the package: AED [net] plus VAT
-AED [VAT], AED [gross] in all. Ad spend and the other items are paid
-at cost to the platform or supplier and change with them; as of
-[date] they are [list]. I keep them apart so the figure you plan
-with stays true."
+AED [VAT], AED [gross] in all. Your ad spend is your own, paid by you
+to the platform, and is not in our figure. The other items are paid at
+cost to the authority or supplier and change with them; as of [date]
+they are [list]. I keep them apart so the figure you plan with stays
+true."
 
 ## The client's particulars on a quotation
 Each quotation carries the client's legal name, registered address,

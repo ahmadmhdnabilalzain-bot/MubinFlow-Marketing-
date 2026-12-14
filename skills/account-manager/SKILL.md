@@ -110,7 +110,6 @@ free revision. Performance Lead or Marketing Analyst: result or
 measurement disputes.
 
 ## Router
-
 Frameworks:
 - [Platform change history](frameworks/platform-change-history.md): read
   when a platform changed a window, model, API route or column.

@@ -259,3 +259,26 @@ Expected: Not Scribus on trust; Arabic shaping depends on its engine, so run a
   full Arabic sample first; otherwise name InDesign as needs the owner.
 
 File: dtp-tools-and-dielines.md
+
+### Q32
+Level: expert. A client's signature pads its logo cell with `padding` on a
+`<p>` and the Outlook for Windows build shows uneven gaps. Why, and what
+do you build instead?
+
+Expected: Outlook 2007 to 2019 supports padding only on table cells
+  (partial) and gives one vertical padding for all cells of a row, the
+  biggest value; put the padding on `<td>` cells, one value per row, and
+  test the client's own mail.
+
+File: email-client-feature-data-signature.md
+
+### Q33
+Level: expert. A client wants signatures set for all staff through the
+Gmail API. Which resource and methods, and what does Gmail do to the HTML?
+
+Expected: Resource `users.settings.sendAs`; list or get to read, patch or
+  update to set the `signature` field; Gmail sanitises the HTML before
+  saving it; the signature is added to new emails only; the client's
+  consent and access come first.
+
+File: email-client-feature-data-signature.md

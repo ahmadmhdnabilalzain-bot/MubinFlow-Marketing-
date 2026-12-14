@@ -94,6 +94,16 @@ own-work. Reference is the id, or "Not known:" and how it will be found.
 Markdown table: Task | Done by | Owner. Done by is agent or person;
 Owner is an agent id, `client` or a named person with their role.
 
+## Shoots
+The project manager fills it. Or "Not applicable:" and why, when no
+shoot is booked. One row per shoot: Shooter | Date | Place | Items |
+Price line | Permit. Shooter is an agent id or the name of an outside
+supplier. Date is YYYY-MM-DD. Items says what is shot. Price line is the
+line of the cost model the shoot is billed on. Permit is "Not
+applicable:" and why, or authority, then reference (once issued), then
+status: needed, applied or granted. A filming or location permit is
+recorded here and nowhere else.
+
 ## Plan score
 The sheet of the video-production pack (plan scoring).
 - Gate 0: passed or returned, with the reason.

@@ -95,7 +95,7 @@ only when no cell is unknown that affects cost.
   [S5820]: open with the usage figure, not with a discount ask.
 - Trade term for price only where the vendor's own price page offers a
   tier for it; a verbal promise is not a price ([rate card](rate-card.md)).
-- Never place an order or sign: a purchase is the operator's act; the
+- Never place an order or sign: a purchase is the managing director's act; the
   analyst prepares the comparison and the managing director decides.
 
 ## Savings ranking

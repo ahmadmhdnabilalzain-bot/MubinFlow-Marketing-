@@ -7,8 +7,8 @@ description: >-
   shared Cloudflare relays and hosting), counts retries and rejected
   outputs, prices each line from a dated rate card in AED at a stated
   rate, and returns a cost sheet. Selling price is the sheet total
-  times five, rounded up to AED 10, with no minimum. Ad spend,
-  permits, third-party licences and printing are listed apart at cost.
+  times five, rounded up to AED 10, with no minimum. Ad spend
+  is the client's, never on a quotation; permits, licences, printing apart.
   Load when a package is offered, a rate or a package changes, or
   monthly spend runs over the estimate.
 ---
@@ -42,9 +42,9 @@ signature on a proposal is the owner's decision and stays theirs.
    their own line.
 5. **Price is cost x 5, rounded up to AED 10**: nothing is added,
    discounted or floored; to change a price, change the package.
-6. **Apart means apart**: ad spend, permits, licences, printing at cost
-   (a fee at the issuer's figure, printing by three sources), never
-   multiplied or in the total. A shoot is the shooter's price + 20% (4gc),
+6. **Apart means apart**: permits, licences, printing at cost, never
+   multiplied or in the total; ad spend is the client's own, never on a
+   sheet or invoice (4gr). A shoot is the shooter's price + 20% (4gc),
    the owner's one margin; other services: higher of 3 dated UAE quotes.
 7. **State the mix at the top**: so it can be changed in one place;
    show how the price moves for all pictures and all films.
@@ -129,7 +129,6 @@ Open the file the words point to, and read it to its end:
   ../compliance/content-types-and-disclosure.md)
 
 ## Router
-
 Playbooks:
 - [Estimate a package](playbooks/estimate-a-package.md): read first,
   when a package is offered; it sets the steps.

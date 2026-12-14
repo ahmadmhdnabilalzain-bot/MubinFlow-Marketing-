@@ -35,8 +35,8 @@ is a row under Open items with owner and date; the work is returned.
       permits, travel, extra hours, a second location, items beyond the
       set, licences, printing) are each their own line at the higher
       end of three named, dated UAE sources: no x 5, no margin.
-- [ ] Influencer fees and ad spend are at cost; UGC creators follow
-      the 4ga tiers.
+- [ ] Influencer fees are at cost; ad spend is the client's own, on
+      no line or total; UGC creators follow the 4ga tiers.
 - [ ] A price that could not be read leaves the quotation waiting and
       names what is missing; nothing is guessed.
 - [ ] A reshoot is a change order, paid first.

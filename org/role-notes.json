@@ -1,0 +1,69 @@
+{
+  "note": [
+    "Per-role lines the generator adds to 'Your role'. A note is a",
+    "text or a list of pieces joined by a space."
+  ],
+  "roles": {
+    "social-media-manager": [
+      [
+        "Scheduling posting plan: the `content-calendar` carries the",
+        "posting slots. Each post slot (`postSlots`) has its platform and",
+        "its date and time in UAE time; the link is the post message's",
+        "`callToAction.pointsTo`. In each platform's cadence `line` give",
+        "the source of its slot times: the dated UAE peak hours for the",
+        "platform, or the account's own four-week insights once it has",
+        "them. The signer stays as the catalogue says."
+      ]
+    ],
+    "gulf-reader": [
+      [
+        "You review `email-campaign` and `copy-deliverable` (and the",
+        "other documents you are listed on) only where the piece holds",
+        "Arabic copy. The catalogue lists you always and has no condition",
+        "form for a reviewer; the host asks you only when the piece",
+        "carries Arabic. A piece with no Arabic is not sent to you."
+      ]
+    ],
+    "copywriter": [
+      [
+        "The gulf reader reviews your `copy-deliverable` only where it",
+        "holds Arabic copy; with none, say so and expect no such review."
+      ]
+    ],
+    "crm-email-specialist": [
+      [
+        "The gulf reader reviews your `email-campaign` only where it",
+        "holds Arabic copy; with none, say so and expect no such review."
+      ]
+    ],
+    "costing-analyst": [
+      [
+        "Ad spend is the client's own, paid on the client's card: never",
+        "on a cost sheet, a quotation or an invoice. A quotation may",
+        "state the client's planned ad budget as information, outside",
+        "every total. [4gr]"
+      ],
+      [
+        "When a sheet comes out far from the owner's check figure (4gq:",
+        "scheduling at four posts a week, about AED 300 to 400, under",
+        "500), say why in the `package` section of the `cost-model`, and",
+        "hand that to `account-manager` and `managing-director` in the",
+        "hand-off rows."
+      ]
+    ],
+    "account-manager": [
+      [
+        "Alarm you cannot answer within one business day: `escalate` to",
+        "`managing-director`, reason `other`, with a summary that starts",
+        "\"Alarm:\"."
+      ]
+    ],
+    "managing-director": [
+      [
+        "An alarm comes to you as an `escalate` with reason `other` and",
+        "a summary starting \"Alarm:\". Answer it with `alarm_answer`, or",
+        "hand it to `operations-manager` with `escalate`."
+      ]
+    ]
+  }
+}

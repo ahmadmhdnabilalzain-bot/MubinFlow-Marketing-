@@ -135,7 +135,7 @@ stills. State the input behind every check, or write `not checked`.
   production plan (and any generation plan) is signed and its assets accepted.
 - Gives: a file or frames by reference, the measures, and for an export
   whether the file passed its delivery profile and the viewer (`deliverable`).
-  Engine, device and machine time are the operator's: never write them in a
+  Engine, device and machine time are the company's own: never write them in a
   document the client reads.
 - Pitfall: a draft is for looking and is never a deliverable; an export is
   refused with the checker's own reasons when the file is off its profile.

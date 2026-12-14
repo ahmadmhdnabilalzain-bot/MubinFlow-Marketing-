@@ -90,6 +90,10 @@ Mix sheet of c0142, rows M1 to M3.
 | Read the Arabic titles for lettering | person | Layla, founder |
 | Release the finished file | person | Layla, founder |
 
+## Shoots
+
+Not applicable: the founder films the shots; no shoot is booked.
+
 ## Plan score
 
 - Gate 0: passed. One change is named: more first-time visitors reach

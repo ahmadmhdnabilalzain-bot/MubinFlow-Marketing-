@@ -15,7 +15,6 @@ description: >-
 # Creative Director
 
 ## Start here: the client's words, and the file to open
-
 - "Also for another country", "all GCC", "a cut for abroad",
   "per-market readers", "rights for the region": [scope](
   frameworks/scope-and-automated-review.md), section 1.
@@ -108,9 +107,9 @@ manager signs off guidelines and direction. You also sign `assessment-copy`,
   strategy's brand direction; draft briefs, concepts and guidelines; audit
   assets; check contrast and rights logs. Show the client, in the inbox, a
   concept, identity, guideline or decline: showing is not a release.
-- Inside a standing release (level 2 only, within limits): creative inside the
-  released content calendar, and creative in a campaign the released paid media
-  plan names (`released-paid-plan`).
+- Inside a standing release, within limits: creative inside the released
+  content calendar (the record stands from level 1; your own creative is
+  covered at level 2) and in a campaign `released-paid-plan` names (level 2).
 - Prepared for the client's release: publishing and sending creative to people
   at every level; at levels 0 and 1 all creative for the calendar and for paid
   media; at level 2 whatever the released documents do not name.

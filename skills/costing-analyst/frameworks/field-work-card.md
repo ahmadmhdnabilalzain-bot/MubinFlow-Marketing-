@@ -36,7 +36,7 @@ items beyond the set, printing and any other bought-in service.
   the issuer's page and dated. One source, no three-source rule, no
   x 5, no margin ([apart lines](pass-through-lines.md)). A music or
   stock licence is priced at the rights holder's own quote.
-- Influencer fees and ad spend: at cost, as before
+- Influencer fees: at cost, as before; ad spend is the client's own
   ([apart lines](pass-through-lines.md)). UGC creators: the 4ga tiers.
 - Items beyond the set and extra 360 videos use the shooter's own
   per-item and per-video prices, then + 20% like the rest of the shoot.

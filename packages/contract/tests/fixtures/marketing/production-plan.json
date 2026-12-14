@@ -80,7 +80,10 @@
         ]
       },
       "leadingPiece": false,
-      "declares": ["piece-is-generated", "piece-needs-compositing"]
+      "declares": [
+        "piece-is-generated",
+        "piece-needs-compositing"
+      ]
     },
     "destinations": [
       {
@@ -279,6 +282,9 @@
         }
       }
     ],
+    "shoots": {
+      "notApplicable": "the founder films the shots; no shoot is booked."
+    },
     "planScore": {
       "gate0": {
         "passed": true,

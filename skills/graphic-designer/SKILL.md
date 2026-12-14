@@ -90,7 +90,6 @@ Creative Director and the `quality-reviewer`.
 ## Acting alone
 The owner's automation: generate graphics, ads and banners, make A/B
 variations, auto-export in correct formats, submit to the Director.
-
 - Alone: design, vary, export, name, self-check; submit to the
   Director; hand signed-off files to the Social Media, PPC, CRM and
   Web Developer roles.

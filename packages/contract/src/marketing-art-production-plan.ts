@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { Lang, text } from "./primitives";
+import { IsoDate, Lang, text } from "./primitives";
 import {
   MarketingOwner,
   marketingKnown,
@@ -97,6 +97,22 @@ const Task = z.strictObject({
   owner: MarketingOwner,
 });
 
+const Permit = marketingOrNotApplicable(z.strictObject({
+  authority: text(1, 160),
+  reference: text(1, 120).optional(),
+  status: z.enum(["needed", "applied", "granted"]),
+}));
+
+/** One shoot: who, when, where, what, the cost-model line, the permit. */
+const Shoot = z.strictObject({
+  shooter: text(1, 120),
+  date: IsoDate,
+  place: text(1, 200),
+  items: text(1, 300),
+  priceLine: text(1, 200),
+  permit: Permit,
+});
+
 const PLAN_LINES = ["hook", "story", "message", "brand", "platform", "cost",
   "risk"] as const;
 
@@ -129,6 +145,10 @@ export const MarketingProductionPlanBody = z.strictObject({
   rightSize: marketingTable(Size, { min: 1 }),
   rights: marketingTable(Right, { min: 1 }),
   whoDoesWhat: marketingTable(Task, { min: 1 }),
+  /** Filled by the project manager; a filming permit is recorded in
+   * the shoot's row only. */
+  shoots: marketingOrNotApplicable(marketingTable(Shoot, { min: 1 }))
+    .optional(),
   planScore: PlanScore,
 });
 export type MarketingProductionPlanBody =
@@ -255,6 +275,7 @@ export const MARKETING_PRODUCTION_PLAN_SECTIONS = {
   "Right size": "rightSize",
   "Rights": "rights",
   "Who does what": "whoDoesWhat",
+  "Shoots": "shoots",
   "Plan score": "planScore",
 } as const;
 

@@ -54,8 +54,8 @@ client. Each item passes or fails on evidence; write the evidence
 - [ ] Fonts, stock, templates and logos licensed for commercial use.
 - [ ] Consent forms signed by every identifiable person; guardian
       signatures for minors.
-- [ ] Location permission and film permit reference on file
-      (permits-and-consent.md).
+- [ ] Location permission and film permit reference in the shoot row's
+      `permit` of the production plan (permits-and-consent.md).
 - [ ] Drone: pilot, registration and approval references, or "no drone".
 - [ ] Creator: Advertiser Permit number, usage rights and
       disclosure wording on file.

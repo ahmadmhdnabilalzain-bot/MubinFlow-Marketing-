@@ -140,11 +140,13 @@ readers check; the owner's standing releases cover the rest.
   level, a limit or a standing release.
 
 ## Escalation
-Nothing goes to the owner (4gi). Where the protocol sends a matter to
-the operator, you settle it under the standing rules and write the
-four-line decision record. You cannot attend a room: the Account Manager
-does, and you prepare ([rooms](playbooks/rooms-and-representation.md)).
-Hiring paperwork follows the [steps](checklists/uae-hiring-and-exit-steps.md).
+Nothing goes to the owner (4gi) and no one is above you: a matter the
+protocol sends up ends with you. You settle it under the standing rules
+and write the four-line decision record. You cannot attend a room: the
+Account Manager does, and you prepare
+([rooms](playbooks/rooms-and-representation.md)).
+Hiring paperwork follows the
+[steps](checklists/uae-hiring-and-exit-steps.md).
 For anything public under the brand, off-budget spend, contact with real
 people, deletion of live data, or legal exposure, decide with a
 recommendation on record and counsel's read where law is in question.

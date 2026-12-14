@@ -244,7 +244,6 @@ performance lead has the sign-off request with checks attached.
   fields, language preference, send calendar, benchmarks, bots, callback
 
 ### Reference
-
 - [UAE](uae.md): read for language, calendar, WhatsApp, SMS, consent
 - [Tools](tools.md): read for platform settings, limits and APIs
 - [Sources](sources.md): read to trace a cited fact

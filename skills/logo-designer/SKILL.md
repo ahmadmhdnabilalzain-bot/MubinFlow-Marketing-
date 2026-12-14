@@ -134,10 +134,9 @@ The owner quoted no automated task for this role. The default holds.
   state the gap, price stays cost sheet x 5.
 - Account Manager: a second revision request, a change order, more
   than one approver.
-- Operator: a step failing after a retry and a second route.
+- Creative Director, then managing director: a step failing after both routes.
 
 ## Router
-
 Task words, then file (open it before you answer):
 - "test", "survey", "poll", "ask customers", "panel", "how many
   readers", "sample size", "does the dot survive", "which colour" ->

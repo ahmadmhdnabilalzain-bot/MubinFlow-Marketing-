@@ -20,12 +20,12 @@
               "channels": {
                 "minItems": 1,
                 "type": "array",
-                "items": {"$ref": "#/$defs/__schema21"}
+                "items": {"$ref": "#/$defs/__schema22"}
               },
               "languages": {
                 "minItems": 1,
                 "type": "array",
-                "items": {"$ref": "#/$defs/__schema22"}
+                "items": {"$ref": "#/$defs/__schema23"}
               },
               "otherLanguages": {
                 "type": "string",
@@ -58,13 +58,13 @@
                 "minItems": 3,
                 "maxItems": 3,
                 "type": "array",
-                "items": {"$ref": "#/$defs/__schema23"}
+                "items": {"$ref": "#/$defs/__schema24"}
               },
               "avoid": {
                 "minItems": 3,
                 "maxItems": 3,
                 "type": "array",
-                "items": {"$ref": "#/$defs/__schema24"}
+                "items": {"$ref": "#/$defs/__schema25"}
               },
               "arabicRegister": {
                 "type": "string",
@@ -82,7 +82,7 @@
       "responseMatrix": {
         "minItems": 1,
         "type": "array",
-        "items": {"$ref": "#/$defs/__schema25"}
+        "items": {"$ref": "#/$defs/__schema26"}
       },
       "moderationRules": {
         "type": "object",
@@ -112,7 +112,7 @@
           "levels": {
             "minItems": 1,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema26"}
+            "items": {"$ref": "#/$defs/__schema27"}
           },
           "outOfHoursRule": {
             "type": "string",
@@ -353,6 +353,12 @@
             "maxItems": 40,
             "type": "array",
             "items": {"$ref": "#/$defs/__schema19"}
+          },
+          "conditions": {
+            "minItems": 1,
+            "maxItems": 20,
+            "type": "array",
+            "items": {"$ref": "#/$defs/__schema20"}
           },
           "changed": {
             "maxItems": 100,
@@ -624,11 +630,12 @@
         "required": ["field", "basis"],
         "additionalProperties": false
       },
-      "__schema21": {"type": "string", "minLength": 1, "maxLength": 60},
-      "__schema22": {"type": "string", "enum": ["en", "ar"]},
-      "__schema23": {"type": "string", "minLength": 1, "maxLength": 80},
+      "__schema20": {"type": "string", "minLength": 1, "maxLength": 300},
+      "__schema22": {"type": "string", "minLength": 1, "maxLength": 60},
+      "__schema23": {"type": "string", "enum": ["en", "ar"]},
       "__schema24": {"type": "string", "minLength": 1, "maxLength": 80},
-      "__schema25": {
+      "__schema25": {"type": "string", "minLength": 1, "maxLength": 80},
+      "__schema26": {
         "type": "object",
         "properties": {
           "type": {"type": "string", "minLength": 1, "maxLength": 80},
@@ -661,7 +668,7 @@
         "required": ["type", "handler", "window", "replyPattern"],
         "additionalProperties": false
       },
-      "__schema26": {
+      "__schema27": {
         "type": "object",
         "properties": {
           "level": {"type": "integer", "minimum": 1, "maximum": 4},
@@ -674,8 +681,8 @@
           "deadline": {
             "type": "object",
             "properties": {
-              "value": {"$ref": "#/$defs/__schema27"},
-              "unit": {"$ref": "#/$defs/__schema28"}
+              "value": {"$ref": "#/$defs/__schema28"},
+              "unit": {"$ref": "#/$defs/__schema29"}
             },
             "required": ["value", "unit"],
             "additionalProperties": false
@@ -684,8 +691,8 @@
         "required": ["level", "who", "route", "deadline"],
         "additionalProperties": false
       },
-      "__schema27": {"type": "number"},
-      "__schema28": {
+      "__schema28": {"type": "number"},
+      "__schema29": {
         "type": "string",
         "enum": [
           "count",

@@ -38,7 +38,8 @@ Each item passes or fails on evidence in the sheet.
 - [ ] AED = USD x the stated rate, with the rate's date.
 - [ ] Price = AED x 5, rounded up to the next AED 10; no floor, no
       added margin, no discount.
-- [ ] Ad spend, permits, licences, printing are apart, at cost; no
+- [ ] Permits, licences, printing are apart, at cost; ad spend is on no
+      line (the client's own, 4gr); no
       real-world service (crew, talent, voice, drone, travel) is "at
       cost": each is its own line at the higher end of three dated
       UAE sources.

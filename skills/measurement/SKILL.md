@@ -146,7 +146,6 @@ partial period). Estimates carry a range. Modelled values are labelled.
   pack's owner through the account manager.
 
 ## Router
-
 - [KPIs: reach, attention and engagement](kpi-reach-engagement.md): read when
   defining or comparing reach, impressions, views or any variant of engagement
   rate.

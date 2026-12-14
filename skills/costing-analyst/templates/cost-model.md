@@ -33,7 +33,7 @@ whichever carries the price, and any change order.
   the total times five, rounded up to AED 10, no minimum
 
 ## Listed apart
-- Ad spend, permits, third-party licences and printing at cost, never
+- Permits, third-party licences and printing at cost, never
   multiplied and never inside the total: item and amount in AED; at
   least one row
 

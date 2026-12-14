@@ -13,6 +13,7 @@ import {
   habitLines, ownerLines, roleLines, routerLines,
 } from './lib/build-role.mjs';
 import { digestLines } from './lib/build-digest.mjs';
+import { checkNotes } from './lib/build-notes.mjs';
 import {
   bodySchema, shapeFile, SHAPES_DIR, SHAPES_SKILL,
 } from './lib/build-shapes.mjs';
@@ -95,6 +96,8 @@ function loadData(root) {
     classes: classes.filter((c) => c.owner !== 'all'),
     shared: classes.filter((c) => c.owner === 'all'),
     never: json(root, 'org/release-policy/never.json').never,
+    routes: json(root, 'org/services.json').routes,
+    notes: json(root, 'org/role-notes.json').roles,
     external: loadExternal(root),
     life,
   };
@@ -198,6 +201,7 @@ function shapeFiles(shapes) {
 // Every generated file's text, keyed by its path from the root.
 export function generate(root, ctx) {
   const data = loadData(root);
+  checkNotes(data.notes, data.org.agents);
   const out = shapeFiles(ctx.shapes);
   for (const a of data.org.agents) {
     // An agent whose pack is not written yet has no definition: it is

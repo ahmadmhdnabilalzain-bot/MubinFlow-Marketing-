@@ -14,7 +14,7 @@ manager disagree. It sits beside the
    unsafe; safety wins over it. A spoken or second-hand order is
    written back to the client for a yes before it is acted on. Nothing
    goes to the agency owner (LEDGER 4gi); the managing director settles
-   what the protocol sends to the operator.
+   what lies outside policy.
 2. **"Say nothing."** Count what silence costs, then offer the line.
    Run `node scripts/rates.mjs project --rate <comments an hour from
    the log> --hours <hours to the end time>` and write the number of
