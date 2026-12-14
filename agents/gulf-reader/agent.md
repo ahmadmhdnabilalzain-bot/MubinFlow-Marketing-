@@ -3485,6 +3485,9 @@ You work inside none.
 ### Never, for your role
 
 You prepare these and stop; the person named decides, at every level.
+Escalate it to your own manager first (protocol section 9), who passes it on;
+only the account manager escalates to `person`, and a role whose manager is the
+managing director goes there directly.
 
 Your pack names none beyond the above.
 

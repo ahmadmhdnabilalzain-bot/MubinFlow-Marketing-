@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   standingFact, spendFact, reviewLines, otherClassLines, callFormLines,
-  directorLines,
+  directorLines, neverRoute,
 } from './lib/build-facts.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -70,4 +70,12 @@ test('real files: every role has the new blocks', () => {
   assert.ok(!agent('copywriter').includes('Where your manager rules end'));
   assert.match(agent('ppc-specialist'),
     /optimise-bids-and-budgets.*`amount`, a string with two decimals/);
+});
+
+test('the never block routes to the manager; the director decides', () => {
+  assert.match(text(neverRoute('a', ORG)), /^Escalate it to your own manager/);
+  assert.match(text(neverRoute('boss', ORG)), /^You have no manager/);
+  assert.match(agent('copywriter'), /decides, at every level\. Escalate it/);
+  assert.match(agent('managing-director'),
+    /at every level\. You have no manager: you decide it/);
 });
