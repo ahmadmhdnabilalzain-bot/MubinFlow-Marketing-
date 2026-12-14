@@ -50,21 +50,32 @@ work, the client approves. The client sees one button, "Connect".
 
 ## What I do not know, and what I assumed
 
-| Gap | Assumption |
-|---|---|
-| Real contact email, phone, address | None invented. Contact page leads to sign-up and sign-in; the owner adds contact details before launch. Flagged. |
-| Final legal text for terms and privacy | The repo holds placeholders (owner supplies the real text). I write a plain-language summary of decisions the LEDGER already records, marked as a summary pending the owner's full text. No compliance claim. |
-| Domain, hosting target | Cloudflare (LEDGER 4hs). Static output, so any CDN host works. Nothing deployed. |
-| Whether prices include VAT | Before VAT, everywhere, as the LEDGER says. |
-| Arabic numerals or Western | Western digits for prices, as the playbook advises for copy and paste. |
-| Arabic dialect | Gulf-appropriate Modern Standard Arabic, as the lead decided. |
-| Proof: clients, results, reviews | There are none to show and none will be invented. Proof is the process, the prices in print, and the limits. |
-| Real portrait or product pictures | None exist. The page uses drawn interface pieces, no stock faces. |
-| Whether to be indexed | Pages ship with `noindex` until the owner says. Flagged. |
-| Sign-up address | `/sign-up` on the product, noted in the README. |
-| Analytics and consent | None added. No cookies, no tracking scripts. Nothing to consent to. |
-| Brand look | The platform's tokens: ink, paper, one viridian accent, IBM Plex Sans and Plex Sans Arabic, the outlined wordmark. |
-| The owner's "advanced, animation, 3D" wish | A wish to weigh. Weighed in 03-routes: it must earn its place and keep a phone fast. |
+- **Real contact email, phone, address.** None invented. Contact page leads to
+  sign-up and sign-in; the owner adds contact details before launch. Flagged.
+- **Final legal text for terms and privacy.** The repo holds placeholders
+  (owner supplies the real text). I write a plain-language summary of
+  decisions the LEDGER already records, marked as a summary pending the
+  owner's full text. No compliance claim.
+- **Domain, hosting target.** Cloudflare (LEDGER 4hs). Static output, so any
+  CDN host works. Nothing deployed.
+- **Whether prices include VAT.** Before VAT, everywhere, as the LEDGER says.
+- **Arabic numerals or Western.** Western digits for prices, as the playbook
+  advises for copy and paste.
+- **Arabic dialect.** Gulf-appropriate Modern Standard Arabic, as the lead
+  decided.
+- **Proof: clients, results, reviews.** There are none to show and none will
+  be invented. Proof is the process, the prices in print, and the limits.
+- **Real portrait or product pictures.** None exist. The page uses drawn
+  interface pieces, no stock faces.
+- **Whether to be indexed.** Pages ship with `noindex` until the owner says.
+  Flagged.
+- **Sign-up address.** `/sign-up` on the product, noted in the README.
+- **Analytics and consent.** None added. No cookies, no tracking scripts.
+  Nothing to consent to.
+- **Brand look.** The platform's tokens: ink, paper, one viridian accent, IBM
+  Plex Sans and Plex Sans Arabic, the outlined wordmark.
+- **The owner's "advanced, animation, 3D" wish.** A wish to weigh. Weighed in
+  03-routes: it must earn its place and keep a phone fast.
 
 ## The one action
 
