@@ -1,6 +1,6 @@
 # Dubbing
 
-Verified: 2026-12-10
+Verified: 2026-12-14 (overview page re-read)
 
 Dubbing translates audio or video into other languages with the original voices
 carried over and the background kept [S44]. The product's adapter does not call
@@ -88,3 +88,35 @@ without; Dubbing Studio USD 0.50 and legacy [S11].
 - The UAE relevance: Arabic, Hindi, Urdu and English versions of one spot, each
   put through the attested-usage check (see
   [arabic-and-gulf.md](arabic-and-gulf.md)).
+
+## Traps
+
+- Starting a v2 project to "try" a language: creation prepays at
+  least one language before any output exists; scope languages first.
+- Expecting to fix a mistranslated line through the API: transcript
+  editing and regeneration are Enterprise only; on a plan it is a new
+  paid language run, or a re-generated voice-over from a corrected
+  script.
+- Handing the preview video to a client as the master: it is a 1080p
+  preview with at most stereo sound; lay the dubbed audio under the
+  original video.
+- Treating `ar-EG` as Gulf Arabic: it is the only Arabic dialect tag;
+  decide by the Gulf reader panel, not by the tag.
+- Raising cloning strength to 9 or 10 for "the same voice": more of
+  the original accent and less natural delivery; 7 is the default.
+- A webhook handled twice: delivery is best effort and can repeat;
+  key events by project and language.
+
+## Choosing
+
+- One 30-second spot into Hindi and Urdu with the same actors: dub,
+  after consent for each cloned voice, then a native review per
+  language (Q: cost is minutes times languages).
+- One voice-over made here, needing English and Arabic: re-generate
+  from two scripts; dubbing adds a transcription and a cost for no
+  gain.
+- A 90-minute interview in three languages: split by language and
+  check the 3-concurrent-job limit; ask the owner before the spend.
+- A film that needs line-by-line control: not this tool on a plan;
+  Enterprise or a human dubbing studio.
+- Free tier: watermarked; never for client work.
