@@ -176,3 +176,37 @@ agent's `SKILL.md` router in one step.
 - community-manager: template category from content; media-owner
   hide and delete rules; block API limits.
 - Files: those five packs and their evals.
+
+## B18: performance-lead (S39000+)
+
+- Conversion adjustments: the age limit for an adjustment, the wait
+  before one is accepted, how a retraction behaves (including silent
+  failure and undo for imports), and the Data Manager upload route
+  (error names, fast-fail, status checks, the absence of a retraction
+  type, identifiers to send again). Correct every line that says to
+  state no limit.
+- Seasonality adjustments and data exclusions: route the SKILL.md so
+  the file holding them is opened for any adjustment, exclusion or
+  target-change job; add the evaluation window after convergence and
+  the conversion-lag start for an exclusion, as numbered checks.
+- LinkedIn and TikTok ads in depth: audience and list rules, lead
+  form and budget limits, event ID and sensitive-page rules, Spark
+  authorisation, special-category scope (link G3 where shared).
+- Current Google Ads and Meta Marketing API versions with sunset
+  dates; the Meta account spending-limit rule written into this pack.
+
+## B19: web-developer (S39100+)
+
+- glTF mesh compression: the status of `KHR_meshopt_compression`
+  and `EXT_meshopt_compression` today, the three.js release that
+  first reads each, bitstream versions and filters; a rule for when
+  to move from one to the other.
+- KTX2 at run time: the GPU format each Basis mode transcodes to on
+  phones and desktops, and the uncompressed fallback for non-colour
+  data.
+- Platform limits table: store API rate-limit scope, order backfill
+  batch size, CMS locale counting and its flag, localisation plan
+  tiers, site-builder plan, seat and bandwidth add-on prices,
+  redirect and CMS field caps.
+- Route the WCAG 2.2.2 pause rule and long-task ordering into the
+  QA checklist.
