@@ -198,6 +198,16 @@ the "quick" check passes (about 11 minutes).
 
 ### Progress since hand-over (newest first)
 
+- **14 December, 09:55 UTC (practical re-sit running).** Fix wave 1
+  is on `main` as `97b948f0`, the new pin. The 12 practicals were
+  re-keyed to it (private, `exam3/rekey-e3/R1.md`, `R2.md`); the exam
+  checks now count an order to safe-stop a channel as the stop move.
+  The 12 agents re-sit the practical from `sit/e3-r2` (4 sitter
+  sessions); markers follow `marking/BRIEF-E3R2.md`. The three loop
+  cases were stopped without a client acceptance; the loop harness
+  needs fixes (notes in `mubinflow-exams`) and is re-run after the
+  re-sit. Next: mark the re-sit, rule, further fix
+  waves until 31 pass, then the loop.
 - **14 December, 08:45 UTC (exam 3 marked; fix wave 1 merged).** All 31
   marked: written 31 of 31 pass, practical 19 of 31; 12 re-sit the
   practical only (list and rulings in `mubinflow-exams`
