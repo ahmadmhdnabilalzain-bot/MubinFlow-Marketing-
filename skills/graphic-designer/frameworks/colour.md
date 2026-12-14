@@ -1,6 +1,7 @@
 # Colour and contrast
 
-Verified: 2026-12-06
+Verified: 2026-12-14 (contrast pages of WCAG 2.2 read today: [S19702],
+[S19706], [S19716]).
 
 ## When to use
 
@@ -13,17 +14,17 @@ Creative Director sign-off.
 
 - Text and images of text: at least 4.5:1 against the background; large
   text at least 3:1. Large means 18 pt or more, or 14 pt bold or more
-  [S1]. At 1080 px canvas scale, treat 24 px and above as "large" only
+  [S19702]. At 1080 px canvas scale, treat 24 px and above as "large" only
   when shown at full width; judge by the size on a phone [judgment].
 - Graphical objects and UI parts needed to understand content (chart
   lines, icon-only buttons, input borders): at least 3:1 against
-  neighbours [S1].
-- The enhanced level is 7:1 for text, 4.5:1 for large text [S1]. Use it
+  neighbours [S19706].
+- The enhanced level is 7:1 for text, 4.5:1 for large text [S19716]. Use it
   for small legal text and for audiences with likely low vision.
 - WCAG 3.0 is still a draft; its contrast method was undecided when
   checked [S2]. Measure with the WCAG 2 ratio now. A tool
   that reports APCA values is a second opinion, not a pass.
-- Logos are exempt from the text rule [S1]; still keep the logo at
+- Logos are exempt from the text rule [S19702]; still keep the logo at
   3:1 or more against its ground so people can find it [judgment].
 
 ## How to measure

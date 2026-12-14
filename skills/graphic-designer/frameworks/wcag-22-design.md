@@ -1,6 +1,7 @@
 # WCAG 2.2 for the designer
 
-Verified: 2026-12-10
+Verified: 2026-12-14 (Understanding pages for 2.5.8, 1.4.10, 1.4.11,
+1.4.12, 2.2.2 and 2.3.1 re-read today: [S19701] to [S19707]).
 
 ## When to use
 
@@ -24,7 +25,7 @@ All criteria below are in the W3C text of 5 October 2023, republished
   carousel needs arrows, not swipe only).
 - 2.5.8 Target Size (Minimum), AA: pointer targets at least 24 x 24 CSS
   px, or spaced so a 24 px circle on each touches no other target
-  [S95]. 2.5.5 (AAA) asks 44 x 44 [S94].
+  [S19707]. 2.5.5 (AAA) asks 44 x 44 [S94].
 - 3.2.6 Consistent Help, A: contact or help in the same place across
   pages of a set [S1].
 - 3.3.7 Redundant Entry, A: do not make people retype what they gave

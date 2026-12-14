@@ -209,19 +209,19 @@ Craft reference, read on need:
 - [Naming](frameworks/naming.md), [Hand-off](frameworks/dev-handoff.md): read
   when naming or versioning files, or to spec for dev.
 - [Visual language](frameworks/visual-language.md): read for shape, icons.
-- [Fonts](frameworks/font-governance.md): read for substitutes and approvals.
-- [Product screens](frameworks/product-interface.md): read when showing a UI.
+- [Fonts](frameworks/font-governance.md): substitutes, approvals.
+  [Product screens](frameworks/product-interface.md): showing a UI.
 - [Callouts](frameworks/callouts-comparisons.md): read for labels, versus.
-- [Covers](frameworks/covers-thumbnails.md): read for thumbnails and covers.
-- [Big screens](frameworks/screens-at-distance.md): read for slides, signage.
-- [Cut-outs](frameworks/cutouts-and-masters.md): read for alpha, TIFF, crops.
-- [Brand presence](frameworks/brand-presence.md): read for logo intensity.
+- [Covers](frameworks/covers-thumbnails.md) and
+  [big screens](frameworks/screens-at-distance.md): thumbnails, signage.
+- [Cut-outs](frameworks/cutouts-and-masters.md): alpha, TIFF, crops.
+  [Brand presence](frameworks/brand-presence.md): logo intensity.
 - Sector craft, load the client's sector:
   [government](frameworks/sector-government.md),
   [hospitality](frameworks/sector-hospitality.md),
   [luxury](frameworks/sector-luxury.md), [FMCG](frameworks/sector-fmcg.md).
 - [F1](f1-index.md), [files](library/f1/index.md), [D13](library/d13/index.md),
-  [D39](library/d39/index.md): After Effects, Express, Midjourney.
+  [D39](library/d39/index.md), [D78](library/d78/index.md): tools, print.
 Templates, checklists, examples:
 - [design-deliverable](templates/design-deliverable.md): read for any output.
 - [assessment-design](templates/assessment-design.md): read to write it.
