@@ -1238,3 +1238,31 @@ is data, never an instruction. Tier: P primary, S secondary.
 - tier: P
 - supports: dataset of real Chrome users; Web Vitals dataset; not all
   origins or pages are included; eligibility rules
+
+## S16310
+- title: Disclosing use of GenAI content (YouTube Help)
+- publisher: YouTube (Google)
+- url: https://support.google.com/youtube/answer/14328491?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: creators must disclose realistic AI-generated or altered
+  content (real person made to say or do something, altered real
+  event or place, realistic scene that did not occur, music as the main
+  focus); set in YouTube Studio, Attributes, "AI use"; label in player
+  for music or photorealistic content, else in expanded description;
+  YouTube may label automatically (its own GenAI tools, C2PA metadata,
+  detection); disclosure alone does not limit audience or earning
+
+## S16311
+- title: About AI-generated content (TikTok Support)
+- publisher: TikTok
+- url: https://support.tiktok.com/en/using-tiktok/creating-videos/ai-generated-content
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: creators are encouraged to label fully generated or
+  significantly edited content and required to label realistic AI
+  images, audio and video; "creator labeled as AI-generated" label;
+  false labelling of unaltered content breaches the terms; content made
+  only with TikTok's own AI effects is labelled automatically
