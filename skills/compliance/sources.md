@@ -2351,28 +2351,114 @@ Every source used in this pack. Tags such as [S12] point here.
   repealed and the definition deleted, in force 1 October 2026; Art 6(5)
   now 14 business days; Art 11 retention without "within the State"
 
-## S37103
-- title: CBUAE Operational Risk Regulation: a guide for financial
-  institutions
-- publisher: Citadel365 (adviser)
-- url: https://citadel365.com/wp-content/uploads/2026/09/CBUAEs-Operational-Risk-Regulation-A-Guide-for-Financial-Institutions.pdf
-- published: 2026-09
+## S39300
+- title: Outsourcing Regulation for Banks, Circular 14/2021 (PDF)
+- publisher: Central Bank of the UAE
+- url: https://www.centralbank.ae/media/vvcmsuph/2021-05-31-outsourcing-reg-final_1.pdf
+- published: 2021-05-31
 - retrieved: 2026-12-14
-- tier: S
-- supports: Circular 1/2026 Art 4 (annual Board review; Board revisits
-  continuity and recovery plans at least every three years), Art 12
-  (testing, rollback plan, independent external expert, 30 calendar
-  days' notice, written non-objection), Art 13 (third parties); the
-  rulebook text itself returned 403 or was unreachable today
+- tier: P
+- supports: Arts 2.5.1, 3, 5.3 to 5.9, 6.1 to 6.4, 8.1, 8.2, 9.4, 11.3,
+  13.1 to 13.3 (read in full, article by article)
+  excerpt 2.5.1: "A Board-approved policy that sets out how the
+  materiality of a proposed Outsourcing arrangement is assessed"
+  excerpt 8.1: "Prior to Outsourcing any material activity, including
+  to any related party, Banks must obtain a prior notice of
+  non-objection from the Central Bank."
+  excerpt 8.2: "the Central Bank will, in general, not permit the
+  Outsourcing of core banking activities"
+  excerpt 13.3: "must fully comply with this Regulation by no later
+  than 31 December 2023"
+  excerpt 5.7: "access to the Outsourcing service provider"
+  excerpt 9.4: "Banks must immediately notify the Central Bank when
+  they become aware of a material breach"
+  note: no review interval for the outsourcing policy appears in the
+  text; 9.3 cites "Article 4" for the register, which is Article 3.
 
-## S37104
-- title: UAE Central Bank Operational Risk Management Regulation
-- publisher: Crowe UAE (adviser)
-- url: https://www.crowe.com/ae/news/uae-central-bank-operational-risk-management-regulation
-- published: 2026-09
+## S39301
+- title: Outsourcing Standards for Banks (C 14/2021 STA)
+- publisher: Central Bank of the UAE, rulebook
+- url: https://rulebook.centralbank.ae/en/rulebook/outsourcing-standards-banks
+- published: 2021-07-15
 - retrieved: 2026-12-14
-- tier: S
-- supports: annual Board review of risk appetite and tolerance for
-  disruption; continuity and recovery plans tested at least annually for
-  Critical Operations; effective date reported as one month after
-  Gazette publication (notice CBUAE/BIS-RD/2026/4047 of 24 July 2026)
+- tier: P
+- supports: Art 8 contents of a request for non-objection; effective
+  date 15/7/2021
+  excerpt: "C 14/2021 STA Effective from 15/7/2021Status: In-Force"
+  excerpt: "Banks must provide the Central Bank with the following at a
+  minimum:"
+  excerpt (1): "A brief explanation of the business activity to be
+  outsourced;"
+  excerpt (2): "A summary of the materiality assessment;"
+  excerpt (3): "A summary of the risk assessment;"
+  excerpt (4): "A summary of the due diligence performed and its
+  outcome;"
+  excerpt (5): "A confirmation of the agreement of the internal audit
+  function and the compliance function;"
+  excerpt (6): "An overview of any closely related outsourcing
+  agreements;"
+  excerpt (7): "Confirmation of compliance with the requirements of the
+  Outsourcing for Banks Regulation;"
+  excerpt (8): "Evidence of the approval of the proposed outsourcing by
+  the Board or Board committee."
+  excerpt: "The Central Bank will either grant the non-objection or
+  request further information."
+
+## S39302
+- title: Operational Risk Management Regulation, C 1/2026
+- publisher: Central Bank of the UAE, rulebook
+- url: https://rulebook.centralbank.ae/en/entiresection/7267
+- published: 2026-07-27
+- retrieved: 2026-12-14
+- tier: P
+- supports: Arts 1.16, 3.4, 4.2, 5.4, 5.6, 8.9, 11.3, 11.10, 12.4 to
+  12.6, 13.1 to 13.12, 15.2, 15.3, 19.1, 20.1 (read in full)
+  excerpt: "C 1/2026 Effective from 14/9/2026Status: In-Force"
+  excerpt 4.2: "The Board, and not a Board committee, must approve and
+  review at least annually"
+  excerpt 4.2: "the Board must itself approve the initial plans and
+  subsequently review the plans at least every three (3) years"
+  excerpt 11.10: "This must be at least annually for Critical
+  Operations."
+  excerpt 12.5.2: "where one ICT system is replaced by another, a
+  parallel run of the old and new systems for a predefined minimum
+  period long enough to ensure that the new system is functional and
+  resilient"
+  excerpt 12.5.4: "Senior Management is responsible to review, endorse
+  and respond to the external expert report prior to providing the
+  report to the Central Bank"
+  excerpt 12.5.5: "at a minimum 30 calendar days prior to the proposed
+  implementation of the Changes in Operation"
+  excerpt 12.5.6: "Obtain the written no-objection of the Central Bank
+  prior to implementation of the Changes in Operation"
+  excerpt 13.5: "must obtain a notice of non-objection from the Central
+  Bank prior to Outsourcing any activity that has the potential, if
+  disrupted, to have a significant impact on the LFI's Critical
+  Operations"
+  excerpt 15.2.1: "Within 4 hours: notify the Central Bank of the
+  events"
+  excerpt 15.2.2: "Within 24 hours: provide the Central Bank with a
+  summary report"
+  excerpt 15.3: "within 72 hours of any high-risk Incident"
+  excerpt 8.9: "must be continuously maintained and stored within the
+  UAE, including in the case of Outsourcing"
+  excerpt 5.6: "at least annually for Banks and (Re)Insurance
+  Companies"
+  excerpt 19.1: "Circular No. 163/2018, the 'Operational Risk
+  Regulation' and the 'Operational Risk Standards'"
+  note: 13.1 says "Board-approved strategy and associated policies"
+  with no interval.
+
+## S39303
+- title: Operational Risk Regulation, C 163/2018 (repealed)
+- publisher: Central Bank of the UAE, rulebook
+- url: https://rulebook.centralbank.ae/en/rulebook/operational-risk-regulation
+- published: 2018-08-29
+- retrieved: 2026-12-14
+- tier: P
+- supports: the repealed 2018 board duty; no change-notice article
+  excerpt: "Status: RepealedThis Regulation has been repealed by the
+  Operational Risk Management Regulation."
+  excerpt 3.1: "approve and thereafter review at least annually, the
+  Bank's operational risk strategies, policies and processes, including
+  disaster recovery and business continuity plans"

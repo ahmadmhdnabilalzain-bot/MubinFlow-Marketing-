@@ -24,10 +24,10 @@ and an onboarding must carry (3), insurers (4), what is not known (5).
 
 Circular No. 14/2021, dated 31 May 2021, addressed to all banks
 [S30816]:
-- Effective date: it takes effect one month from publication in the
-  Official Gazette (Art 13.1). The publication date was not stated in
-  the text read. Contracts concluded or renewed after it took effect
-  must comply fully (Art 13.2).
+- Effective date: the rulebook shows it in force from 15/7/2021
+  [S39301]; Art 13.1 sets one month from Gazette publication. Contracts
+  concluded or renewed after it took effect must comply fully (Art
+  13.2); every agreement, older ones too, by 31 December 2023 (13.3).
 - Prior notice of non-objection: before outsourcing any material
   activity, including to a related party, a bank must obtain the
   Central Bank's notice of non-objection (Art 8.1). The Central Bank
@@ -70,63 +70,57 @@ Circular No. 14/2021, dated 31 May 2021, addressed to all banks
   (5.9).
 - Enforcement: supervisory action, fines, removal of managers; the
   Central Bank may require an arrangement to end (Art 11).
-Circular 14/2021, read in full on 2026-12-14, sets no fixed day count
-for the notice of non-objection, no parallel-run, testing or
-independent-review step, and no review interval for the outsourcing
-policy: the Board approves the policy (Art 2.5.1) and nothing more
-[S37]. The annual Board review is in Circular 1/2026 Art 4 for risk
-appetite, tolerance and continuity plans [S37103]; a separate
-interval for the outsourcing policy was not found. Ask the client's
-compliance team for its own lead time and put it in the timeline.
+Circular 14/2021 and its Standards, read on 2026-12-14 [S39300]
+[S39301], set no fixed day count for the notice of non-objection and no
+review interval for the outsourcing policy: the Board approves the
+policy (Art 2.5.1). The Standards (Art 8) list what a request for
+non-objection must contain, and Art 12.5 of Circular 1/2026 sets the
+change steps, including a parallel run: both are in [exact clauses](
+central-bank-exact-clauses.md). Ask the client's compliance team for
+its own lead time and put it in the timeline.
 
 ## 2. Operational Risk Management Regulation (Circular 1/2026)
 
-Source: a law firm's note of 28 September 2026 [S30817]. The rulebook
-page refused access, so the points below are reported, not read in the
-text [unverified against the circular].
-- Circular No. 1/2026, issued 3 February 2026, in force from
-  14 September 2026. It replaces the 2018 operational risk regulation
-  and standards.
-- Applies to licensed financial institutions that are legal persons,
-  banks and (re)insurers among them.
-- New operational resilience framework: identify critical operations;
-  map people, technology, data, facilities and third-party
-  dependencies for each.
-- Board duties (Art 4): approve and review at least annually the risk
-  appetite and tolerance, the tolerance for disruption and the
-  continuity and recovery plans [S37103][S37104]. The plans' review
-  may go to a committee, but the Board itself revisits them at least
-  every three years [S37103]. Management reports actual or expected
-  breaches of limits to the Board. Banks and (re)insurers submit an
-  annual report on internal controls (Art 5) [S37103].
-- Incident notice: within 4 hours of a material event affecting a
-  critical operation; a summary within 24 hours; high-risk incidents
-  notified within 72 hours under the Board-approved classification.
-- Change notice (Art 12) [S37103][S30817]: a material change to a
-  critical operation, or one that could materially affect customers,
-  needs these in order:
-  1. Pre-implementation testing and a rollback plan.
-  2. Assessment of the change and its controls by an independent
-     external expert.
-  3. Notice to the Central Bank with the expert's report at least 30
-     calendar days before go-live.
-  4. The Central Bank's written no-objection before go-live (Art
-     12.5).
-  The 2018 regime had no change-notice rule [S37103]. No parallel-run
-  step appeared in any text read; ask the client if it requires one.
-- Continuity and recovery plans are tested at least annually for
-  critical operations (Art 11) [S37103][S37104].
-- Outsourcing (Art 13) [S37103]: risk assessment and due diligence
-  first; the Central Bank's no-objection before outsourcing anything
-  that could significantly affect critical operations if disrupted;
-  audit and inspection rights and Central Bank on-site examination in
-  the contract; an exit plan with the time and cost to replace the
-  provider. The institution keeps enough in-house expertise and may
-  not lean too far on outsourcing; the Central Bank can require an
-  arrangement or an over-dependent critical operation to end.
-- Data: the Master System of Record stays in the UAE even when the
-  function is outsourced; a foreign branch may keep an updated copy
-  with approval.
+Read in the rulebook text on 2026-12-14 [S39302]. Status there:
+"C 1/2026 Effective from 14/9/2026 Status: In-Force". It repeals the
+2018 regulation and standards (Art 19.1) [S39303].
+- Applies to every licensed financial institution (LFI) that is a
+  juridical person: banks, (re)insurers and other licensed institutions
+  (Scope; Art 1.16).
+- Operational resilience (Art 3): identify Critical Operations and map
+  the people, technology, data, facilities and third parties each needs
+  (Art 3.4).
+- Board (Art 4.2): the Board, "and not a Board committee", approves and
+  reviews at least annually risk appetite, tolerance for disruption and
+  the continuity and disaster recovery plans; the plans' annual review
+  may go to a committee, the Board itself reviews them at least every
+  three years. Detail: [exact clauses](central-bank-exact-clauses.md).
+- Senior Management (Art 5.4, 5.6): reports breaches of appetite to the
+  Board; banks and (re)insurers give a report on internal control at
+  least annually to the Board and the Central Bank.
+- Notices (Art 15.2, 15.3): within 4 hours of an event affecting
+  Critical Operations; a summary report within 24 hours; high-risk
+  incidents within 72 hours under the Board-approved classification.
+- Change steps (Art 12.5): testing, rollback plan and, where one ICT
+  system replaces another, a parallel run; external expert report;
+  Senior Management endorsement; notice with the report at least 30
+  calendar days before go-live; the Central Bank's written no-objection
+  before go-live. All six, with their words: [exact clauses](
+  central-bank-exact-clauses.md) section 2. The 2018 regime had no
+  change-notice rule [S39303].
+- Continuity and recovery plans are reviewed and tested at least
+  annually for Critical Operations (Art 11.3, 11.10).
+- Third parties (Art 13): Board-approved strategy; risk assessment and
+  due diligence first (13.3); the Central Bank's notice of non-objection
+  before outsourcing an activity that could significantly affect
+  Critical Operations if disrupted (13.5); written contracts with
+  inspection rights and, for Critical Operations, Central Bank on-site
+  examination (13.6, 13.7), carried down to subcontractors (13.8);
+  contingency and exit plans (13.11). The Central Bank may require an
+  arrangement to end (13.12).
+- Data (Art 8.9): the Master System of Record stays in the UAE,
+  "including in the case of Outsourcing"; a foreign branch may keep an
+  up-to-date copy with approval.
 
 ## 3. What this means for the agency [judgment]
 
@@ -149,7 +143,9 @@ At onboarding of a bank, insurer or broker client, ask in writing:
    report earlier than that; offer one hour from discovery.
 5. Change notice: a new platform, a new data flow or a change of
    subcontractor needs the client's written approval before it goes
-   live, and the client may need 30 days or more to ask its regulator.
+   live, and the client may need 30 days or more to ask its regulator
+   ([exact clauses](central-bank-exact-clauses.md): Art 12.5 steps,
+   parallel run, 30 calendar days).
 6. Register entry: give the client what its outsourcing register needs.
 7. Exit: a written plan to hand work and data back.
 Do not offer a claim that the agency is "compliant with" or "approved
@@ -158,21 +154,24 @@ by" the Central Bank [S30816]. State only what the contract says.
 ## 4. Insurers and brokers
 
 - The bank regulation applies to banks only (Art 1.2) [S30816].
-- A law-firm guide reports that an insurer must obtain the Central
-  Bank's no-objection before outsourcing a material activity, and that
-  brokers have a similar duty under the 2024 broker regulation. The
-  rulebook text was not opened [unverified].
+- Insurers are LFIs: Circular 1/2026 Art 13.5 requires the Central
+  Bank's notice of non-objection before outsourcing an activity that
+  could significantly affect their Critical Operations [S39302].
+- Brokers and other licensed institutions are LFIs too ("Other
+  Financial Institutions", Art 1.20) and fall under the same article.
+  A law-firm guide cites a separate 2024 broker rule; its text was not
+  opened [unverified].
 - Operational Risk Management Regulation covers insurers (section 2).
 - Agency rule [judgment]: treat an insurer or broker like a bank until
   its compliance team states in writing which rule it follows.
 
 ## 5. Not known
 
-- The Gazette publication date of Circular 14/2021, and so the day it
-  took effect.
-- The text of Circular 1/2026, its transition terms and any
-  parallel-run duty.
-- Any CBUAE rulebook text for insurers' outsourcing.
+- Any day count for the Central Bank's answer to a request for
+  non-objection.
+- A board review interval for the outsourcing policy (none in the texts
+  read); the length of a parallel run (set by the client).
+- Any CBUAE rulebook text on insurers' outsourcing beyond Art 13.5.
 Ask the client's compliance lead for the circulars it relies on and
 cite those, not this file, in a contract.
 

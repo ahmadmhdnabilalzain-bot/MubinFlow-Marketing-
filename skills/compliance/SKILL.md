@@ -144,6 +144,11 @@ The legal map:
   outsourcing and operational risk; read when a bank, insurer or
   broker client hands the agency data or channels, or asks for a
   regulator's no-objection or notice period.
+- [Central Bank exact clauses](central-bank-exact-clauses.md): read
+  when a bank or insurer asks how often its board reviews continuity or
+  outsourcing policy, what to do before changing or replacing a critical
+  system (parallel run, 30 days, expert report), or what to put in a
+  request to the regulator for no-objection to outsourcing.
 
 Sector rules:
 
