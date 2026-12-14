@@ -1,6 +1,8 @@
 # TypeScript for client sites
 
 Verified: 2026-12-13 (TSConfig reference read; compiler run here).
+Re-read 2026-12-14: TSConfig reference (tsc 7.0.2 current on npm),
+handbook narrowing, Vite build guide [S20608][S20609][S20610].
 
 Use when: a build has more than a handful of script files, takes data
 from a CMS or API, or will be maintained by someone else; or when a
@@ -12,9 +14,11 @@ stop at the network"; the choice from "Choosing".
 
 ## tsconfig starting point
 
-- Rule: turn on `strict`. It switches on the whole strict family at
-  once; do not start loose and tighten later, because the first
-  hundred errors are the cheapest. [S5406]
+- Rule: turn on `strict`. The reference now lists `strict` as default
+  true, but write it in the file anyway so the intent is read. It
+  switches on the whole strict family at once; do not start loose and
+  tighten later, because the first hundred errors are the cheapest.
+  [S5406]
 - Add `noUncheckedIndexedAccess`: it adds `undefined` to any
   un-declared field and to array reads, so `prices["x"].toFixed()`
   fails to compile. [S5406]
@@ -24,6 +28,12 @@ stop at the network"; the choice from "Choosing".
 - Set `"moduleResolution": "bundler"` and `"module": "esnext"` when a
   bundler (Vite, Next, Astro) builds the site; use `nodenext` for code
   that Node runs directly (a serverless function, a script). [S5406]
+- Since TypeScript 6.0 `types` defaults to `[]`: no `@types` package
+  loads on its own, so list the ones used (`"types": ["node"]`) or
+  Node globals fail to resolve. Older versions loaded all visible
+  `@types`. [S20608]
+- `bundler` resolution never needs file extensions on relative
+  imports; `node16` and `nodenext` do in ESM files. [S20608]
 - Set `noEmit: true` when the bundler transpiles; `tsc` then only
   checks. Run it in CI as `tsc --noEmit`. [judgment]
 - Optional, stricter: `exactOptionalPropertyTypes` separates "missing"
@@ -62,6 +72,10 @@ stop at the network"; the choice from "Choosing".
 - Cost: a type-check step in CI (seconds) and a build step. On a
   Vite or Astro project there is no extra step: they transpile
   without checking, so `tsc --noEmit` is the gate. [S5418][judgment]
+- Vite's production bundle targets Baseline Widely Available by
+  default: Chrome and Edge 111, Firefox 114, Safari 16.4 (guide read
+  2026-12-14; npm shows Vite 8.4.2). Set `build.target` only when the
+  client's analytics need older phones; the lowest is es2015. [S20610]
 
 ## Choosing
 

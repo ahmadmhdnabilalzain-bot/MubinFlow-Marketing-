@@ -5463,3 +5463,365 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - tier: P
 - supports: workers 1 in CI; Docker image for Linux agents; globalTimeout
   always set so reports are produced; job timeout above it; sharding
+## S20600
+- title: @layer
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/@layer
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: layer order set by first mention; important order reversed;
+  Baseline since March 2022
+## S20601
+- title: web-features Baseline data, version 3.50.0
+- publisher: W3C WebDX Community Group
+- url: https://cdn.jsdelivr.net/npm/web-features/data.json
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Baseline status and first-support versions for cascade layers,
+  container queries, subgrid, :has, nesting, anchor positioning
+  (newly available 2026-12-08), popover
+## S20602
+- title: :has()
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/:has
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: unsupported :has fails the whole block unless in a forgiving list;
+  no nesting of :has
+## S20603
+- title: Using service workers
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API/Using_Service_Workers
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: install, waiting and activate sequence; skipWaiting; first worker
+  takes control after reload; HTTPS
+## S20604
+- title: Making PWAs installable
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: required manifest members in Chromium browsers; 192 and 512 icons;
+  id recommended; localhost allowed; description and screenshots on
+  Android
+## S20605
+- title: Web application manifest
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Manifest
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: manifest members list; all optional in the specification
+## S20606
+- title: Caching strategies overview
+- publisher: Chrome for Developers (Workbox)
+- url: https://developer.chrome.com/docs/workbox/caching-strategies-overview
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: cache only, network only, cache first, network first, stale-while-
+  revalidate
+## S20607
+- title: Default cache behavior
+- publisher: Cloudflare
+- url: https://developers.cloudflare.com/cache/concepts/default-cache-behavior/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: caches by file extension not MIME type; HTML and JSON not cached
+  by default; Edge Cache TTL overrides origin headers
+## S20608
+- title: TSConfig reference
+- publisher: Microsoft TypeScript
+- url: https://www.typescriptlang.org/tsconfig/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: strict default true; types default [] from 6.0; bundler and
+  nodenext resolution; noUncheckedIndexedAccess;
+  verbatimModuleSyntax; exactOptionalPropertyTypes
+## S20609
+- title: Narrowing
+- publisher: Microsoft TypeScript
+- url: https://www.typescriptlang.org/docs/handbook/2/narrowing.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: never type and exhaustiveness checking
+## S20610
+- title: Building for production
+- publisher: Vite
+- url: https://vite.dev/guide/build
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: default build targets Chrome and Edge 111, Firefox 114, Safari
+  16.4; lowest build.target es2015
+## S20611
+- title: Settings (theme.json)
+- publisher: WordPress developer handbook
+- url: https://developer.wordpress.org/themes/global-settings-and-styles/settings/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: settings property; example version 2; settings.custom as CSS
+  custom properties; color custom switches
+## S20612
+- title: Block metadata (block.json)
+- publisher: WordPress developer handbook
+- url: https://developer.wordpress.org/block-editor/reference-guides/block-api/block-metadata/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: apiVersion default 1, latest 3 from WordPress 6.3; editorScript,
+  script, viewScript, render
+## S20613
+- title: Block API versions
+- publisher: WordPress developer handbook
+- url: https://developer.wordpress.org/block-editor/reference-guides/block-api/block-api-versions/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: iframed editor rule by WordPress version; version 3 works in an
+  iframe
+## S20614
+- title: Escaping data
+- publisher: WordPress developer handbook
+- url: https://developer.wordpress.org/apis/security/escaping/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: esc_html, esc_attr, esc_url, esc_url_raw, esc_js, esc_textarea,
+  wp_kses, wp_kses_post; always escape late
+## S20615
+- title: Nonces
+- publisher: WordPress developer handbook
+- url: https://developer.wordpress.org/apis/security/nonces/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: two 12-hour ticks in a 24-hour lifetime; validators return tick 1
+  or 2
+## S20620
+- title: Content Security Policy (CSP) guide
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: header on all responses; meta tag limits; Reporting-Endpoints with
+  report- to; report-uri deprecated, declare both; frame-ancestors
+## S20621
+- title: Mitigate cross-site scripting with a strict CSP
+- publisher: web.dev
+- url: https://web.dev/articles/strict-csp
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: nonce and hash basic policies with strict-dynamic, object-src
+  none, base-uri none; fallback tweaks for Safari
+## S20622
+- title: Permissions-Policy header
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: syntax; allowlist values (), self, *, src; report-to parameter
+## S20623
+- title: npm audit
+- publisher: npm Docs
+- url: https://docs.npmjs.com/cli/v10/commands/npm-audit
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: non-zero exit on any vulnerability by default; --audit-level;
+  audit signatures
+## S20624
+- title: Subresource Integrity
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: integrity prefixes sha256, sha384, sha512; crossorigin anonymous
+## S20625
+- title: Screen Reader User Survey 11 (July to August 2026)
+- publisher: WebAIM
+- url: https://webaim.org/projects/screenreadersurvey11/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 1,780 responses; JAWS 55.0, NVDA 32.9, VoiceOver 6.5 percent
+  primary; Africa and Middle East NVDA 83.0 against JAWS 13.6;
+  pairs; mobile platform shares
+## S20626
+- title: NVDA 2026.3.2 User Guide
+- publisher: NV Access
+- url: https://download.nvaccess.org/documentation/userGuide.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: browse mode; NVDA+space; elements list NVDA+F7
+## S20630
+- title: The Twelve-Factor App: Config
+- publisher: Twelve-Factor
+- url: https://12factor.net/config
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: config in environment variables; open-source litmus test; named
+  environment groups do not scale
+## S20631
+- title: Secrets Management cheat sheet
+- publisher: OWASP
+- url: https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: central storage, provisioning, auditing, rotation, least
+  privilege, dynamic secrets
+## S20632
+- title: Build secrets
+- publisher: Docker Docs
+- url: https://docs.docker.com/build/building/secrets/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: build args and env persist in the image; docker build --secret
+  id,src or env; mount at /run/secrets
+## S20633
+- title: About secret scanning
+- publisher: GitHub Docs
+- url: https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: free on public repositories; private organisation repositories
+  need GitHub Secret Protection on Team or Enterprise Cloud
+## S20640
+- title: Shopify API authentication
+- publisher: Shopify
+- url: https://shopify.dev/docs/api/usage/authentication
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: headers per API: Storefront public and private token headers
+## S20641
+- title: Storefront API
+- publisher: Shopify
+- url: https://shopify.dev/docs/api/storefront
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: tokenless access and its complexity limit 1,000; features
+  that need a token; public and private tokens; 100 tokens per shop
+## S20642
+- title: API versioning
+- publisher: Shopify
+- url: https://shopify.dev/docs/api/usage/versioning
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: quarterly release at 5pm UTC; stable supported 12 months
+  minimum; table on 2026-12-14 shows 2026-10 latest stable
+## S20643
+- title: Hydrogen
+- publisher: Shopify
+- url: https://shopify.dev/docs/storefronts/headless/hydrogen
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: headless toolkit added to the framework you use; templates
+  on React Router or Next.js
+## S20644
+- title: "@shopify/hydrogen package metadata"
+- publisher: npm registry
+- url: https://registry.npmjs.org/@shopify/hydrogen/latest
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: version 2026.10.4 declares licence MIT
+## S20645
+- title: Manage a cart with the Storefront API
+- publisher: Shopify
+- url: https://shopify.dev/docs/storefronts/headless/building-with-the-storefront-api/cart/manage
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: query checkoutUrl when the buyer is ready; customer token
+  gives a logged-in checkout
+## S20646
+- title: Buy Button
+- publisher: Shopify Help Center
+- url: https://help.shopify.com/en/manual/online-sales-channels/buy-button
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: channel for non-Shopify sites and blogs; in all plans;
+  supported gateway needed; cart permalinks
+## S20647
+- title: About apps
+- publisher: Shopify Help Center
+- url: https://help.shopify.com/en/manual/apps/about-apps
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: custom apps made in the Dev Dashboard; App developer role;
+  legacy custom apps before 1 January 2026; API versions live a year
+## S20650
+- title: Strict-Transport-Security
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Strict-Transport-Security
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: preload needs max-age of at least 31536000 and
+  includeSubDomains
+## S20651
+- title: HSTS Preload List Submission
+- publisher: hstspreload.org
+- url: https://hstspreload.org/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: staged max-age ramp 300, 604800, 2592000; submission
+  requirements; preloading not recommended
+## S20652
+- title: Referrer-Policy
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Referrer-Policy
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: strict-origin-when-cross-origin is the default
+## S20653
+- title: Using HTTP cookies
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Secure and HttpOnly; SameSite Strict, Lax and None
+## S20654
+- title: X-Content-Type-Options
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Content-Type-Options
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: nosniff stops a text/plain response being read as HTML
+## S20655
+- title: Web Vitals
+- publisher: web.dev
+- url: https://web.dev/articles/vitals
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: LCP 2.5 s, INP 200 ms, CLS 0.1 at the 75th percentile

@@ -1,6 +1,9 @@
 # WordPress theme and block code
 
 Verified: 2026-12-13 (WordPress developer handbooks read).
+Re-read 2026-12-14: theme.json, block.json, API versions, escaping and
+nonce pages; WordPress core is 7.2 on its version API
+[S20611][S20612][S20613][S20614][S20615].
 
 Use when: a WordPress build needs a custom theme, a block, a pattern or a
 security review of code. Not for: site set-up, plugins and hosting (see
@@ -20,7 +23,10 @@ from "Choosing".
   appears once. [S5435]
 - Starting point: define the palette, a fluid type scale and a spacing scale as
   presets; set `layout.contentSize` and `wideSize`; turn off custom colours and
-  sizes the client should not use (`custom: false`). Map the presets to the
+  sizes the client should not use (for example `color.custom: false`).
+  The handbook's `settings` example is `"version": 2`; `settings.custom`
+  there is a different thing, an object that becomes CSS custom
+  properties. [S20611] Map the presets to the
   brand tokens (see
   [design system and tokens](../../frameworks/design-system-and-tokens.md)).
 - Trap: hard-coded hex values in block CSS. Use the preset variables
@@ -36,8 +42,14 @@ from "Choosing".
 
 - Rule: a block's identity lives in `block.json`: name, title,
   category, attributes, supports, and the script and style files.
-  Use `apiVersion` 3 for new blocks, as the current handbook example
-  does. [S5437]
+  Use `apiVersion` 3 for new blocks: the page calls it the most recent
+  version, introduced in WordPress 6.3; the default is 1 when the
+  key is missing. [S5437][S20612]
+- Version 3 means the block works inside the iframed editor. 6.3 used
+  the iframe only when every registered block was version 3; WordPress
+  7.0 checks the blocks in the post content; Gutenberg 23.6 and
+  WordPress 7.1 always use it, whatever the version. Test a custom
+  block in the iframe before launch. [S20613]
 - Starting point: scaffold with the official `@wordpress/create-block`
   tool; use `supports` (colour, spacing, typography) instead of
   writing your own controls; render dynamic blocks (a listing, a price)
@@ -48,7 +60,9 @@ from "Choosing".
   attributes and render on the server (safe to change). Choose
   dynamic when the markup will evolve.
 - Trap: shipping the editor script on the front end. Declare
-  `editorScript`, `script` (front end) and `viewScript` separately.
+  `editorScript`, `script` (editor and front end) and `viewScript`
+  (front end only) separately; `render` points to the PHP file for a
+  dynamic block. [S20612]
 - Trap: a block that stores a client's phone number as an attribute
   in 300 posts. Store shared data in a setting or option once.
 
@@ -56,7 +70,9 @@ from "Choosing".
 
 - Rule: escape late. Escape at the moment of output, with the function
   that matches the place: `esc_html()` inside an element, `esc_attr()`
-  in an attribute, `esc_url()` in a link. [S5436]
+  in an attribute, `esc_url()` in a link; `esc_js()` for inline
+  script values, `esc_textarea()` in a textarea, `wp_kses_post()` for
+  post-like HTML that must keep its markup. [S5436][S20614]
 - Validate and sanitise input on the way in (`sanitize_text_field`,
   `absint`), and check capability (`current_user_can`) before any
   change. [judgment]
@@ -64,7 +80,9 @@ from "Choosing".
   nonce is not a number used once: WordPress accepts the current and
   previous half of its lifetime, so with the default 24 hours the real
   lifetime is 12 to 24 hours. Never use a nonce as authentication, only
-  as a guard against forged requests. [S5438]
+  as a guard against forged requests. WordPress validates the
+  current and the last 12-hour tick and returns 1 or 2, so a nonce in
+  its second tick can be refreshed. [S5438][S20615]
 - Starting point: every form handler checks the nonce, the capability
   and the input, in that order; every database query with a variable
   uses `$wpdb->prepare()`.
