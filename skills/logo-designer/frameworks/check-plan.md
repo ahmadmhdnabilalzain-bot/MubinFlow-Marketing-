@@ -85,8 +85,8 @@ Do not write these here. Link and read the owner's file:
   trade marks. Our note is in
   [trade mark hand-over](trade-mark-hand-over.md).
 - BIMI (the inbox logo: file format, what the sender must have in
-  place, subdomain policy): the `crm-email-specialist` pack, topic
-  BIMI. The mark's part is one row in the usage list and one row in
+  place, subdomain policy): the `crm-email-specialist` pack, file
+  `frameworks/email-authentication.md`. The mark's part is one row in the usage list and one row in
   this plan, checked against that pack's file.
 
 ## Traps
