@@ -20,7 +20,7 @@ Arabic line: `عيد مبارك` with a date: "Eid is Tuesday 26 May".
 2. "Ten days of deals": borrows the first ten days of Dhul Hijjah
    for selling [S6605]. Level 3. Fix: a giving frame ("share a loaf
    with a neighbour").
-3. "Friday 12.45 sharp": the prayer time moved in January 2026 [S6604];
+3. "Friday 12.45 sharp": the prayer time moved in January 2026 [S8700];
    a promotion tied to the prayer hour is level 4, and a time
    claim must cite the authority. Fix: drop the time.
 4. Coffee poured with the left hand: the custom is the right hand,
