@@ -1,6 +1,7 @@
 import '../shared.css';
 import './preview.css';
 import { h } from '../lib/dom.js';
+import { initLight, stagger } from '../lib/light.js';
 import { isLite } from '../lib/motion.js';
 import { SECTORS, STYLES, brandKit, monogram, handle } from './brand.js';
 
@@ -20,13 +21,21 @@ function text(key, tag = 'span', cls = '') {
   return out[key];
 }
 
+/** A drawn mark: monogram, stripes, ring, dots and solid tiles on a
+ * 4x4 grid. Colours and radius come from the brand variables. */
+function tiles(key) {
+  const cell = (cls, ...kids) => h('i', { class: `tile ${cls}` }, ...kids);
+  return h('div', { class: 'tiles', 'aria-hidden': 'true' },
+    cell('mono', text(key)), cell('stripes'), cell('solid'), cell('ring'),
+    cell('dots'), cell('deep'), cell('grad'));
+}
+
 function socialPost() {
   return h('figure', { class: 'post', 'aria-label': 'Social post preview' },
     h('div', { class: 'post-head' },
       h('div', { class: 'avatar' }, text('m1')), h('div', {},
         text('h1', 'strong'), h('small', {}, 'Sponsored · Dubai'))),
-    h('div', { class: 'art' },
-      h('i', { class: 'orb a' }), h('i', { class: 'orb b' }),
+    h('div', { class: 'art' }, tiles('m3'),
       h('div', { class: 'art-copy' }, text('artName', 'b'),
         text('artTag', 'span'))),
     h('figcaption', {}, text('caption', 'p'), text('tags', 'small')));
@@ -47,8 +56,7 @@ function landing() {
         text('sub', 'p'), h('div', { class: 'row' },
           text('cta', 'span', 'btn'), h('span', { class: 'btn ghost' },
             'Talk to us'))),
-      h('div', { class: 'hero-art' }, h('i', { class: 'orb a' }),
-        h('i', { class: 'orb b' }), h('i', { class: 'orb c' })))));
+      h('div', { class: 'hero-art' }, tiles('m4')))));
 }
 
 function update() {
@@ -63,7 +71,7 @@ function update() {
     '--wt': kit.st.weight };
   for (const [k, v] of Object.entries(css)) stage.style.setProperty(k, v);
   const set = (k, v) => { out[k].textContent = v; };
-  ['m1', 'm2'].forEach((k) => set(k, mono));
+  ['m1', 'm2', 'm3', 'm4'].forEach((k) => set(k, mono));
   isolate('h1', '@', handle(name).slice(1));
   set('artName', name); set('artTag', sector.tag);
   isolate('caption', '', name, `: ${sector.post}`);
@@ -80,7 +88,7 @@ function choice(map, key, name) {
   const group = h('div', { role: 'radiogroup', 'aria-label': name,
     class: 'seg' });
   Object.entries(map).forEach(([id, v]) => {
-    const b = h('button', { role: 'radio', class: 'seg-btn',
+    const b = h('button', { role: 'radio', class: 'seg-btn sweep',
       'aria-checked': String(state[key] === id), onclick: () => {
         state[key] = id;
         group.querySelectorAll('button').forEach((x) =>
@@ -96,13 +104,16 @@ const input = h('input', { id: 'biz', type: 'text', value: state.name,
   maxlength: 40, autocomplete: 'off', spellcheck: 'false',
   oninput: (e) => { state.name = e.target.value; update(); } });
 const readout = h('output', { class: 'readout', 'aria-live': 'polite' });
-const sample = (label, value) => h('button', { class: 'chip', type: 'button',
+const sample = (label, value) => h('button', {
+  class: 'chip sweep', type: 'button',
   onclick: () => { input.value = value; state.name = value; update(); } },
 label);
-const stage = h('div', { class: 'stage' }, socialPost(), landing());
+const stage = h('div', { class: 'stage' },
+  h('div', { class: 'enter' }, socialPost()),
+  h('div', { class: 'enter' }, landing()));
 
 document.getElementById('app').append(
-  h('div', { class: 'form card' },
+  h('div', { class: 'form ruled enter' },
     h('label', { for: 'biz' }, 'Business name'), input,
     h('div', { class: 'samples' }, 'Try:', sample('Palm & Pearl Clinic',
       'Palm & Pearl Clinic'), sample('واحة بلس', 'واحة بلس'),
@@ -112,3 +123,5 @@ document.getElementById('app').append(
   stage);
 if (isLite()) document.documentElement.dataset.lite = '';
 update();
+stagger(document);
+initLight();

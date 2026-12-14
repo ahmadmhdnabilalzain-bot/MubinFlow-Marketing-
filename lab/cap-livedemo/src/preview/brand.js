@@ -19,12 +19,12 @@ export const SECTORS = {
 };
 
 export const STYLES = {
-  warm: { label: 'Warm', sat: 62, light: 52, radius: 22, weight: 700,
+  warm: { label: 'Warm', sat: 62, light: 50, radius: 18, weight: 700,
     font: '"Iowan Old Style", Georgia, "Noto Serif", serif', shift: 0 },
   bold: { label: 'Bold', sat: 88, light: 50, radius: 6, weight: 900,
-    font: 'ui-sans-serif, system-ui, "Segoe UI", sans-serif', shift: 150 },
-  calm: { label: 'Calm', sat: 38, light: 46, radius: 28, weight: 600,
-    font: 'ui-rounded, "Segoe UI", system-ui, sans-serif', shift: 30 },
+    font: 'ui-sans-serif, system-ui, "Segoe UI", sans-serif', shift: 4 },
+  calm: { label: 'Calm', sat: 42, light: 44, radius: 26, weight: 600,
+    font: 'ui-rounded, "Segoe UI", system-ui, sans-serif', shift: 7 },
 };
 
 /** FNV-1a 32-bit hash. Same name, same colours, always. */
@@ -74,13 +74,19 @@ export function monogram(name) {
     : Array.from(words[0] || '·').slice(0, 2).join('')).toUpperCase();
 }
 
+/** Fixed brand-safe hue ramp: ember to teal. Nothing in 200 to 300, so
+ * no name can ever land on purple-blue. */
+export const RAMP = [8, 20, 32, 44, 58, 84, 140, 164, 178];
+
 export function brandKit(name, sector, style) {
   const st = STYLES[style];
-  const hue = (hash(name || 'demo') + st.shift) % 360;
+  const i = (hash(name || 'demo') + st.shift) % RAMP.length;
+  const hue = RAMP[i];
   const main = hsl(hue, st.sat, st.light);
-  const deep = hsl(hue, st.sat, 16);
-  const soft = hsl((hue + 28) % 360, st.sat * 0.7, 92);
-  const pop = hsl((hue + 160) % 360, Math.min(95, st.sat + 15), 58);
+  const deep = hsl(hue, Math.min(st.sat, 55), 14);
+  const soft = hsl(hue, st.sat * 0.6, 92);
+  const pop = hsl(RAMP[(i + 4) % RAMP.length],
+    Math.min(95, st.sat + 15), 56);
   return { hue, st, sector: SECTORS[sector],
     main: hex(main), deep: hex(deep), soft: hex(soft), pop: hex(pop),
     onMain: hex(inkFor(main)), onDeep: hex(inkFor(deep)),

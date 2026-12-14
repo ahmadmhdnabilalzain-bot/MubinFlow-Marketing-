@@ -1,6 +1,7 @@
 import '../shared.css';
 import './analytics.css';
 import { h, announce, clamp } from '../lib/dom.js';
+import { initLight, stagger } from '../lib/light.js';
 import { tween, isLite } from '../lib/motion.js';
 import { CHANNELS, METRICS, SERIES, DAYS, dayLabel, fmt } from './data.js';
 import { POINTS, resample, createChart, draw, moveCursor } from './chart.js';
@@ -90,7 +91,7 @@ function renderBars() {
     const row = bars[c.id];
     const on = state.on.has(c.id);
     row.style.opacity = on ? 1 : 0.35;
-    row.querySelector('i').style.width = `${(v / max) * 100}%`;
+    row.querySelector('i').style.transform = `scaleX(${v / max})`;
     row.querySelector('b').textContent = fmt(v);
   });
 }
@@ -110,7 +111,7 @@ function setProbe(day, say = true) {
       `${r.c.name} ${fmt(r.v)}`)),
     h('em', {}, `Total ${fmt(sum)}`));
   const pct = (col / (POINTS - 1)) * 100;
-  tip.style.left = `${pct}%`;
+  tip.style.setProperty('--x', (pct / 100) * chart.svg.clientWidth);
   tip.dataset.side = pct > 55 ? 'left' : 'right';
   probeInput.value = state.probe;
   if (say) announce(live, `${dayLabel(state.probe)}: ${fmt(sum)} `
@@ -123,7 +124,7 @@ function radio(items, key, name) {
   const group = h('div', { role: 'radiogroup', 'aria-label': name,
     class: 'seg' });
   items.forEach((it) => {
-    const btn = h('button', { role: 'radio', class: 'seg-btn',
+    const btn = h('button', { role: 'radio', class: 'seg-btn sweep',
       'aria-checked': String(state[key] === it.id), onclick: () => {
         state[key] = it.id;
         group.querySelectorAll('button').forEach((b) =>
@@ -162,7 +163,7 @@ const probeInput = h('input', { type: 'range', min: 0, max: DAYS - 1,
   'aria-label': 'Inspect a day inside the window',
   oninput: (e) => setProbe(Number(e.target.value)) });
 
-const chips = CHANNELS.map((c) => h('button', { class: 'chip',
+const chips = CHANNELS.map((c) => h('button', { class: 'chip sweep',
   'aria-pressed': 'true', style: `--dot:${c.color}`, onclick: (e) => {
     const on = state.on.has(c.id);
     if (on && state.on.size === 1) return; // keep one channel on
@@ -182,9 +183,9 @@ function kpi(key, name) {
 kpiNodes.range = h('span', { class: 'range' });
 
 root.append(
-  h('div', { class: 'toolbar' }, metricGroup, spanGroup),
+  h('div', { class: 'toolbar enter' }, metricGroup, spanGroup),
   h('div', { class: 'grid2' },
-    h('section', { class: 'card plot' },
+    h('section', { class: 'glass lit enter plot' },
       h('div', { class: 'plot-head' }, kpiNodes.range,
         h('div', { class: 'chips' }, ...chips)),
       h('div', { class: 'stage' }, chart.svg, tip),
@@ -193,10 +194,12 @@ root.append(
       h('label', { class: 'scrub' }, h('span', {}, 'Scrub window'),
         endInput)),
     h('aside', { class: 'side' },
-      h('div', { class: 'card kpis' }, kpi('total', 'Total'),
+      h('div', { class: 'ruled enter kpis' }, kpi('total', 'Total'),
         kpi('avg', 'Per day'), kpi('delta', 'Vs previous window')),
-      h('div', { class: 'card split' }, h('h2', {}, 'By channel'),
+      h('div', { class: 'inset enter split' }, h('h2', {}, 'By channel'),
         h('ul', {}, ...Object.values(bars))))),
   live);
 if (isLite()) document.documentElement.dataset.lite = '';
+stagger(root);
+initLight();
 render(false);

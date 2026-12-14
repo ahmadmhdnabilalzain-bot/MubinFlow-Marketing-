@@ -1,6 +1,7 @@
 import '../shared.css';
 import './board.css';
 import { h, announce } from '../lib/dom.js';
+import { initLight, stagger } from '../lib/light.js';
 import { flip, isLite } from '../lib/motion.js';
 import { DAYS, FULL, CHANNELS, CARDS, START } from './data.js';
 import { startDrag } from './drag.js';
@@ -89,7 +90,7 @@ function cardNode(id) {
     onchange: (e) => { move(id, Number(e.target.value), 99);
       announce(live, describe(id)); } },
   ...FULL.map((d, i) => h('option', { value: i }, DAYS[i])));
-  const li = h('li', { class: 'post' }, btn, sel);
+  const li = h('li', { class: 'post lit' }, btn, sel);
   li.addEventListener('pointerdown', (e) => pointer(e, li, id));
   return li;
 }
@@ -106,7 +107,8 @@ function pointer(e, li, id) {
 }
 
 function column(d) {
-  const col = h('section', { class: 'col', 'data-day': d,
+  const col = h('section', { class: 'col enter', 'data-day': d,
+    'data-weekend': d > 4,
     'aria-label': FULL[d] },
   h('header', {}, h('b', {}, DAYS[d]), h('span', { class: 'n' }, '0')),
   h('ul', { class: 'list' }), h('p', { class: 'hint' }, 'Drop here'));
@@ -114,13 +116,15 @@ function column(d) {
   return col;
 }
 
-const resetBtn = h('button', { class: 'chip', onclick: () => {
+const resetBtn = h('button', { class: 'chip sweep', onclick: () => {
   plan = START.map((c) => [...c]); paint(true);
   announce(live, 'Schedule reset'); } }, 'Reset');
 const app = document.getElementById('app');
 app.append(
-  h('div', { class: 'bar-top' }, count, resetBtn),
+  h('div', { class: 'bar-top enter' }, count, resetBtn),
   h('div', { class: 'board' }, ...DAYS.map((_, d) => column(d))), live);
 Object.keys(CARDS).forEach((id) => { els[id] = cardNode(id); });
 if (isLite()) document.documentElement.dataset.lite = '';
 paint(false);
+stagger(app);
+initLight();
