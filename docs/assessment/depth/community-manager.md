@@ -17,12 +17,12 @@ Deepened in unit D1 (before to after, re-scored after the edit):
 
 Scores of the other files, lowest first:
 
-- frameworks/affected-families-script.md: 0: no vendor source, no Choosing
-- frameworks/holding-statement.md: 0: no vendor source, no Choosing
+- 0>2 frameworks/affected-families-script.md - no regulator guidance read
+- 0>2 frameworks/holding-statement.md - pin behaviour per platform from older source
 - frameworks/incident-conflicting-orders.md: 0: no source, no Choosing, thin tra
-- frameworks/patient-enquiries-and-privacy.md: 0: no vendor source, no Choosing
-- frameworks/reply-faults.md: 0: no vendor source, no Choosing, thin traps
-- frameworks/voice-by-brand.md: 0: no vendor source, no Choosing
+- 0>2 frameworks/patient-enquiries-and-privacy.md - health regulator pages unread
+- 0>2 frameworks/reply-faults.md - Facebook scope facts unread
+- 0>2 frameworks/voice-by-brand.md - no vendor voice guidance exists
 - library/j5/code-and-report-comments.md: 0: no source, no Choosing, thin traps
 - library/j5/month-of-comments-hayat-clinic.md: 0: no source, no Choosing, thin 
 - library/j5/open-a-channel.md: 0: no vendor source, no Choosing, thin traps
@@ -30,15 +30,15 @@ Scores of the other files, lowest first:
 - library/j5/ramadan-rumour-tamar-bakery.md: 0: no source, no Choosing, thin tra
 - library/j5/rumour-response.md: 0: no vendor source, no Choosing, thin traps
 - library/m11/worked-examples.md: 0: no vendor source, no Choosing, thin traps
-- playbooks/answer-questions.md: 0: no vendor source, no Choosing, thin traps
-- playbooks/handle-praise-and-mentions.md: 0: no source, no Choosing, thin traps
-- playbooks/log-and-measure.md: 0: no vendor source, no Choosing, thin traps
-- playbooks/pass-a-matter-up.md: 0: no vendor source, no Choosing
-- playbooks/run-a-comment-crisis.md: 0: no source, no Choosing, thin traps
-- playbooks/run-an-advocate-programme.md: 0: no vendor source, no Choosing
-- playbooks/triage-the-shift.md: 0: no vendor source, no Choosing, thin traps
-- playbooks/turn-comments-into-ideas.md: 0: no source, no Choosing, thin traps
-- playbooks/write-reply-sets-and-holding-line.md: 0: no source, no Choosing, thi
+- 0>2 playbooks/answer-questions.md - Google profile Q and A unread
+- 0>2 playbooks/handle-praise-and-mentions.md - TikTok repost rules unread
+- 0>2 playbooks/log-and-measure.md - tool export limits unread
+- 0>2 playbooks/pass-a-matter-up.md - official emergency numbers set at onboarding
+- 0>2 playbooks/run-a-comment-crisis.md - Facebook moderation page unread
+- 0>2 playbooks/run-an-advocate-programme.md - permit terms not read
+- 0>2 playbooks/triage-the-shift.md - Facebook Page inbox places unread
+- 0>2 playbooks/turn-comments-into-ideas.md - none further
+- 0>2 playbooks/write-reply-sets-and-holding-line.md - Arabic sets not sampled by readers here
 - frameworks/cover-budget-and-honest-figure.md: 1: no vendor source, no Choosing
 - frameworks/escalation-speed.md: 1: no vendor source, no Choosing
 - frameworks/holding-lines.md: 1: no vendor source, no Choosing

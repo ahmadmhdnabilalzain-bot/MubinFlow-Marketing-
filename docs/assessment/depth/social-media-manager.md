@@ -23,14 +23,14 @@ Deepened in unit D1 (before to after, re-scored after the edit):
 
 Scores of the other files, lowest first:
 
-- frameworks/ai-prompt-cards-social.md: 0: no source, no Choosing, thin traps
-- frameworks/bilingual-posting.md: 0: no vendor source, no Choosing, thin traps
-- frameworks/content-matrix.md: 0: no vendor source, no Choosing, thin traps
-- frameworks/creator-scoring.md: 0: no vendor source, no Choosing, thin traps
-- frameworks/funnel-content.md: 0: no vendor source, no Choosing, thin traps
-- frameworks/localisation.md: 0: no vendor source, no Choosing, thin traps
-- frameworks/repurposing.md: 0: no vendor source, no Choosing
-- frameworks/staff-authored-content.md: 0: no source, no Choosing, thin traps
+- 0>2 frameworks/ai-prompt-cards-social.md - Meta AI label rule unread
+- 0>3 frameworks/bilingual-posting.md - Arabic dub on Meta unread beyond page
+- 0>2 frameworks/content-matrix.md - no platform mix guidance exists
+- 0>2 frameworks/creator-scoring.md - TikTok marketplace page unread; permit terms not read
+- 0>2 frameworks/funnel-content.md - no platform funnel data read
+- 0>2 frameworks/localisation.md - no per-platform Arabic tool read
+- 0>3 frameworks/repurposing.md - TikTok and YouTube Shorts rules unread
+- 0>2 frameworks/staff-authored-content.md - LinkedIn employee posting rules unread
 - library/f3/build-platform-presence.md: 0: no source, no Choosing, thin traps
 - library/f3/craft-a-short-post.md: 0: no vendor source, no Choosing, thin traps
 - library/f3/craft-fanar-optics.md: 0: no vendor source, no Choosing, thin traps
@@ -42,29 +42,29 @@ Scores of the other files, lowest first:
 - library/m6/live-launch-bayt-fitness.md: 0: no source, no Choosing, thin traps
 - owner-terms.md: 0: no vendor source, no Choosing
 - playbooks/content-package-handoff.md: 0: no source, no Choosing, thin traps
-- playbooks/content-system-and-batching.md: 0: no vendor source, no Choosing
+- 0>2 playbooks/content-system-and-batching.md - other schedulers unread
 - playbooks/creator-and-ugc-programme.md: 0: no source, no Choosing, thin traps
-- playbooks/listening-to-ideas.md: 0: no vendor source, no Choosing, thin traps
-- playbooks/live-and-event-coverage.md: 0: no source, no Choosing, thin traps
+- 0>2 playbooks/listening-to-ideas.md - no vendor listening limits read
+- 0>2 playbooks/live-and-event-coverage.md - TikTok LIVE own page unread; bitrate table unread
 - playbooks/production-vendors-and-budget.md: 0: no source, no Choosing, thin tr
 - playbooks/repurposing-flywheel.md: 0: no vendor source, no Choosing
-- playbooks/weekly-report.md: 0: no vendor source, no Choosing, thin traps
+- 0>2 playbooks/weekly-report.md - other platforms insight windows unread
 - frameworks/angle-log.md: 1: no vendor source, no Choosing
 - frameworks/award-craft.md: 1: no Choosing, thin traps
 - frameworks/campaign-idea.md: 1: no vendor source, no Choosing
 - frameworks/creator-media-kit.md: 1: no Choosing, thin traps
-- frameworks/crisis-severity.md: 1: no vendor source, no Choosing, thin traps
-- frameworks/engagement-tactics.md: 1: no Choosing, thin traps
-- frameworks/launch-sequence.md: 1: no vendor source, no Choosing
-- frameworks/ranking-signals.md: 1: no Choosing, thin traps
-- frameworks/reels-scorecard.md: 1: no Choosing, thin traps
-- frameworks/response-matrix.md: 1: no vendor source, no Choosing
+- 1>2 frameworks/crisis-severity.md - other platforms report routes unread
+- 1>2 frameworks/engagement-tactics.md - benchmarks not re-read
+- 1>2 frameworks/launch-sequence.md - paid platform launch tools unread
+- 1>2 frameworks/ranking-signals.md - none; sources S59 onward not re-read
+- 1>2 frameworks/reels-scorecard.md - second-hand quote remains
+- 1>2 frameworks/response-matrix.md - tool limits by platform not re-read
 - frameworks/retention-analytics.md: 1: no source, no Choosing, thin traps
-- frameworks/retention-engineering.md: 1: no Choosing, thin traps
+- 1>2 frameworks/retention-engineering.md - TikTok retention report unread
 - frameworks/series.md: 1: no vendor source, no Choosing
-- frameworks/social-seo.md: 1: no Choosing, thin traps
+- 1>2 frameworks/social-seo.md - platform search pages not re-read
 - frameworks/studied-social.md: 1: no vendor source, no Choosing
-- frameworks/trend-forecasting.md: 1: no Choosing, thin traps
+- 1>2 frameworks/trend-forecasting.md - trend surfaces unread
 - library/f3/audio-clips.md: 1: no vendor source, thin traps
 - library/f3/presence-zahra-kitchen.md: 1: no Choosing, thin traps
 - library/j2/ambassador-programmes.md: 1: no vendor source, thin traps
