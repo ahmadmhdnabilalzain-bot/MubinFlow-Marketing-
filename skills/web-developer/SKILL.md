@@ -233,17 +233,18 @@ Templates, examples, checklists, reference:
 - [Build template](templates/landing-page-build.md): write the build.
 - [QA template](templates/qa-report.md): write the qa-report.
 - [Assessment](templates/assessment-website.md): write one.
-- [Clinic build](examples/clinic-landing-page-build.md): a finished build.
-- [Store QA](examples/coffee-store-qa-report.md): a finished QA.
-- [Tracking repair](examples/home-care-tracking-repair.md): a fix.
-- [Clinic assessment](examples/assessment-website-sahaab.md): finished.
+- [Clinic build](examples/clinic-landing-page-build.md), 
+  [Store QA](examples/coffee-store-qa-report.md): finished.
+- [Tracking repair](examples/home-care-tracking-repair.md), 
+  [assessment](examples/assessment-website-sahaab.md).
 - [Cut-over](examples/site-migration-cutover-marsa.md): a finished plan.
 - [Pre-handoff](checklists/pre-handoff.md): handing a build over.
-- [Design review](checklists/design-review.md): rendered work.
+- [Design review](checklists/design-review.md): rendered work; 
+  [Review](checklists/review.md): others' builds.
 - [Assessment checks](checklists/assessment-checks.md): before handing on.
-- [Review](checklists/review.md): review others' builds.
 - [UAE specifics](uae.md): read for Arabic, phones, VAT, .ae.
 - [Tools](tools.md): what a tool can do; [Sources](sources.md): tags [S..].
 - [Design foundations](../design-foundations/SKILL.md): type, fonts, UI.
 - [Engineering index](library/f4/index.md): read for code, APIs, auth.
 - [Motion](w2-index.md), [files](library/w2/index.md): scroll, transitions.
+- [Real-time 3D](library/w1/index.md): read first for any 3D page.
