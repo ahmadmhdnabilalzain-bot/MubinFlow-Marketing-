@@ -1,0 +1,71 @@
+# Playbook: a technology product page
+
+Decision rule: the product's own interface is the hero; motion is a
+short loop that explains it; 3D is an accent of 0.5 MB or less, and
+only if the product is spatial.
+
+Map: steps 1 to 3 message and proof; 4 to 6 build; 7 gate; worked
+example last.
+
+Verified: 2026-12-13. Method files:
+[recurring stacks](recurring-stacks-by-site-kind.md),
+[weight ledger](weight-ledger-from-teardowns.md),
+[CRO page design](../../frameworks/cro-page-design.md). Evidence: nine
+technology sites in the teardown (`docs/benchmarks/web-award-sites/tech.md`).
+
+**Trigger**: a software product, app or developer tool needs a landing
+or home page that explains and converts.
+**Inputs**: the one-line promise, a real product screen or recording,
+three proofs, pricing or the demo action, Arabic and English copy.
+**Output**: the page in the `landing-page-build`, the QA report, the
+tracking plan.
+
+## Steps
+
+1. **Write the promise and the action** (start, demo, call). Done when
+   both sit in the first screen as HTML.
+2. **Choose the hero**: the real interface (default), a short loop of
+   it, or a small 3D accent. Done when the choice has a weight.
+3. **Gather proof**: three real facts or customer lines from the client;
+   no invented logos or figures.
+4. **Build**: type-led layout, the interface image as a WebP at the shown
+   size, a Rive or short video loop under 1.5 MB only if it explains a
+   flow. Scroll reveals by CSS timelines. [S713]
+5. **Arabic**: mirrored layout; the interface shown in both languages
+   if the product supports both.
+6. **Fallbacks and reduced motion**: still frame of every loop.
+7. **Gate.**
+
+## Quality gate
+
+- Promise and action in the first HTML; no pop-up over them.
+- Total page 3 MB or less on desktop; script 500 KB or less; any 3D
+  accent 0.5 MB or less with a poster and no effect on the action.
+- LCP 2.5 s or less, layout shift 0.1 or less, INP 200 ms or less on the
+  phone profile [S1][S2]; banners reserve their space (six sites in
+  the teardown shifted more than 0.1).
+- A scene exported for one graphics backend is not shipped; both or the
+  poster.
+- Form or demo booking works by keyboard and in Arabic.
+
+## Worked example (fictional business)
+
+Hisaab, an invented bookkeeping app for small UAE businesses, with
+invoices in Arabic and English.
+
+- Promise: "Send a clear invoice in Arabic and English from your phone
+  in a minute." Tax lines show as the client's accountant sets them;
+  the page makes no compliance claim.
+- Hero: the invoice screen as a WebP (110 KB) with a 1.2 MB loop of the
+  send flow, poster and still for reduced motion.
+- Accent: none. The product is a screen, not an object.
+- Proof: three customer lines supplied by the client, each with a
+  signed approval.
+- Plan: 1.9 MB desktop, 1.4 MB phone; script 180 KB.
+- Plan only; measure at the gate.
+
+## Failure modes
+
+- A 3D object that adds 4 MB and does not explain the product.
+- A hero loop of 11 MB. A banner that shifts the layout.
+- Invented customer logos.

@@ -246,5 +246,5 @@ Templates, examples, checklists, reference:
 - [Design foundations](../design-foundations/SKILL.md): type, fonts, UI.
 - [Engineering index](library/f4/index.md): read for code, APIs, auth.
 - [Motion](w2-index.md), [files](library/w2/index.md): scroll, transitions.
-- [Real-time 3D](library/w1/index.md): read first for any 3D page.
+- [Real-time 3D](library/w1/index.md); [award teardowns](library/w3/index.md).
 - [Rich sites](w4-index.md) [files](library/rich/index.md) [repos](repos-w4.md)
