@@ -133,3 +133,33 @@ are specified; the freelancer test passes.
 ## Effort
 
 Three to ten working days; a minimum viable version in two.
+
+## Choosing
+
+- Full identity system with guidelines: fits a new business, a rebrand
+  or a client with inconsistent assets. Near alternative, short
+  guidelines for a logo-only sale: why not, they carry no voice, type
+  or imagery rules; the logo designer's short set is its seed.
+- Four to eight pages: fits a small business that needs what it will
+  use (logo, colour, type, voice, three do-and-don'ts); the rest is
+  theatre, as the section above says.
+- Arabic brand sheet: fits any brand that writes Arabic; made and
+  signed before the first brief.
+- Licence line per font: fits all; read the licence text itself
+  [S18][S45].
+
+## What the sources add, read 14 Dec 2026
+
+- A logo is a logomark plus a logotype, fixed in a lockup [S15248]
+  [S15249]; the guidelines page for the mark states the lockup's clear
+  space and minimum size.
+- Platform icon rules are floors for the small forms: Apple's layouts
+  (1024 px iOS) and Material's 20 dp live area [S15247][S15246].
+- Colour pairs state their ratios: 4.5:1 for text, 3:1 for graphics
+  [S1][S2].
+
+## More traps
+
+- Guidelines that forbid what the live assets already do.
+- A palette with no contrast figures.
+- A type licence left out for a web font.

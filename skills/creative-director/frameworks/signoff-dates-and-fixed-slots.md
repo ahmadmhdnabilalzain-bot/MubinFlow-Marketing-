@@ -122,3 +122,29 @@ Tue 10:00 to 12:00. Finish Tue 2 March 12:00. A 7-hour job would be
 - A holiday from memory that the brief's calendar does not show.
 - Counting calendar days when the approver counts working days.
 - Asking for swap rights after the file is already late.
+
+## Choosing
+
+- Count back from the on-air date on one calendar (the brief's): fits
+  any timeline. Near alternative, count forward from the brief: why not,
+  a fixed slot does not move.
+- Ask the seller for swap rights on a fixed slot: fits OOH, cinema and
+  broadcast slots; get the swap in writing before booking.
+- Stated hours inside a day (prayer, school, iftar): fits any
+  schedule that touches an on-site shoot or a launch moment.
+- Two versions staged for a date set by announcement (Ramadan start,
+  Eid): fits all seasonal work; release on the announcement.
+- Add a review lap per approver: fits government and regulated work.
+
+## What the sources add, read 14 Dec 2026
+
+- The month and Eid dates are announced by the authorities, so dates are
+  estimates until then [S34]; vendors advise setting up at least a month
+  ahead [S51].
+
+## More traps
+
+- Two calendars (client and agency) with different weekends; count on
+  the brief's.
+- A fixed slot booked without a swap right.
+- A sign-off that arrives after the slot's material deadline.

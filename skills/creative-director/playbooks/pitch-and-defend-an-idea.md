@@ -199,3 +199,30 @@ neighbour notice first from the road?" Answer: the phone number and
 price in the brand's colour; offer a two-van split test for two weeks,
 read on calls per van. The proposition ("you know who is coming, when,
 and what it costs") is untouched.
+
+## Choosing
+
+- Chemistry meeting: fits a new client, no creative shown; credentials
+  and a point of view. Tissue session: fits a rough idea tried before
+  the pitch. Big-idea pitch: fits a signed brief with a platform idea.
+- Defend against a weak note: fits a note that attacks the idea; turn
+  the solution into a problem first.
+- Present AI-made work honestly: fits all AI work; disclose and show
+  the human layer.
+- Pricing creative: the price is cost times 5; never a lower fee for a
+  longer term, never a discount for the pitch.
+- Pitch arc (tension, idea, proof, plan): fits big ideas; a short note
+  fits a repeat piece.
+
+## What the sources add, read 14 Dec 2026
+
+- Creative drives about 47 per cent of sales lift in a Nielsen reading
+  of about 500 campaigns [S41]; frame the pitch around the idea.
+- The long-and-short balance gives the client a way to place the idea
+  in the budget [S12][S11].
+
+## More traps
+
+- Defending an idea by authority.
+- A pitch with no cost.
+- Showing five routes.

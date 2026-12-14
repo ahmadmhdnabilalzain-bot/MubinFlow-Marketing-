@@ -66,3 +66,25 @@ client's brand wins over any season.
 Dinar Mart (invented) National Day: 30 s film of a family table with
 dates and heritage food; end card with a real three-day offer and no
 flag distortion; one image reviewed against the symbols rule.
+
+## What the sources add, read 14 Dec 2026
+
+- Ramadan and Eid dates are announced by the authorities; treat every
+  date as an estimate until then [S34]. Plan Ramadan with vendors'
+  advice to start early [S51][S55].
+- The flag's specification and use, and the emblem's limits, are set by
+  law and Cabinet resolution [S27][S28]; National Day work follows them.
+- Promotions run inside permitted windows (see the compliance file);
+  paid social posts need the advertiser permit [S50][S56].
+
+## Method: a season sheet
+
+1. Date (estimate or announced), tone, image set, trap.
+2. Spend rhythm: build, peak, pause.
+3. The release owner and the switch date.
+4. The debrief date.
+
+## More traps
+
+- A season colour that clashes with the brand's own.
+- Commemoration Day content with a promotion on it.

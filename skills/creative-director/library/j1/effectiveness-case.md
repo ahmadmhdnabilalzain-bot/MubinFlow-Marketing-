@@ -106,3 +106,20 @@ Attributable lift: 1,500 − 700 − 40 = 760 boxes. Spend 38,000;
 margin 55 per box: incremental profit 41,800; ROMI 1.1. Written
 plainly: "the campaign roughly paid back its cost; the unexplained
 rival stock-out may account for part of the gain."
+
+## What the sources add, read 14 Dec 2026
+
+- Effie judging runs in three rounds, weights results highest and can
+  award no winner in a category [S71]; the IPA Effectiveness Awards
+  are the long-run effectiveness yardstick [S75][S7719].
+- Creative was 47 per cent of sales lift in a Nielsen reading of about
+  500 campaigns [S41][S13]; state which part of a result the creative
+  caused, not the whole.
+- Entry rules change yearly; read the current kit before an entry
+  [S72][S7718].
+
+## More traps
+
+- A result with no baseline or comparison period.
+- Claiming all of a sales rise for the creative.
+- Numbers from the client's own claim with no file.

@@ -69,3 +69,20 @@ matter of taste.
 ## Effort
 
 One hour.
+
+## Choosing
+
+- Review the brand direction before the account manager signs it: fits
+  every strategy. Near alternative, review after the client sees it: why
+  not, a wrong direction then costs a round.
+- Pass, change or return: fits the decision; say why in one line.
+- Check the pillars against the idea tests: fits content pillars; see
+  idea evaluation.
+- A strategy with no proposition: return it with the single-minded
+  chain.
+- Seasonal strategy: add the Ramadan phases check.
+
+## More traps
+
+- Reviewing for taste, not for the strategy line.
+- A review with no named change.

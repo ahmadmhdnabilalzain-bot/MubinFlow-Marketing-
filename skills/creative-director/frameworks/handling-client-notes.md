@@ -199,3 +199,30 @@ Only after these, treat the client as difficult.
 - Doing every note. Detect: the work gets worse each round.
 - Notes taken in meetings only. Detect: no written record.
 - Silent edits. Detect: a version changes with no log line.
+
+## Choosing
+
+- Sort each note into one of five types, then ask the question that
+  turns a solution into a problem: fits any note list. Near alternative,
+  apply every note: why not, contradicting notes make the work worse.
+- Conflict log: fits two stakeholders whose notes cannot both be done;
+  the client's decider settles it.
+- A decision framework (driver, approver, contributors, informed): fits
+  a client with many voices [S13406].
+- Protect the idea in three places: brief, direction and first
+  preview; fits any idea at risk of dilution.
+- Weak notes ("make it pop"): ask what to change with two readings.
+- One included revision then a change order (4ea): say it as a rule.
+
+## What the sources add, read 14 Dec 2026
+
+- A positive critique culture improves products; give each note a
+  reason [S13405].
+- DACI names who drives, who approves, who contributes and who is
+  informed [S13406].
+
+## More traps
+
+- Notes answered in the order received.
+- A decider who changes mid-round.
+- A note applied by one maker and not another; keep one list.

@@ -137,3 +137,22 @@ task per attendee per round.
   say what they see only when candour is safe.
 - Blind scoring before discussion: [judgment], supported by the
   sheet's own process.
+
+## Choosing
+
+- Blind scoring then compare and challenge: fits a review of two to
+  five routes with several attendees. Near alternative, an open
+  discussion first: why not, the loudest voice anchors the room.
+- Short agenda (at most 600 characters): fits every session.
+- Chair as director: the notes inform, the `review-decision` is yours.
+- A driver and an approver for the client side: fits contested notes
+  [S13406].
+- Positive critique culture: fits a team that is learning [S13405].
+- No meeting: fits a single piece with a clear brief; use the critique
+  method in writing.
+
+## More traps
+
+- Scores averaged without reading the reasons.
+- A review that edits live.
+- Notes that sign something; they sign nothing.

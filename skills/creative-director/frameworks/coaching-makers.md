@@ -196,9 +196,9 @@ gains named fault 2: "weight match across scripts".
 
 ## What the sources add, read 14 Dec 2026
 
-- Nielsen Norman Group's guidance on design critique: keep the focus
-  on the work's goals, give the reason with each note and keep a
-  positive culture so critique improves products [S13405].
+- Nielsen Norman Group's article on design critique argues for a
+  positive culture so that critique improves products [S13405]; the
+  criterion, evidence and change in each note are this pack's method.
 - A decision framework with one driver and one approver (DACI) keeps
   roles clear when many give notes [S13406].
 

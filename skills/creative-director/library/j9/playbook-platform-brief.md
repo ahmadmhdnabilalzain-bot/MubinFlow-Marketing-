@@ -56,3 +56,22 @@ non-AR fallback. Fix: tablet map. Re-gate: pass.
 
 Brief: countdown offer. Ethics screen: fake countdown. Decline; real
 dated offer. Pass.
+
+## Choosing
+
+- This playbook: fits a brief with a sector, a season and several
+  platform limbs. Near alternative, the creative-brief playbook: why not
+  for a brief that needs idea-type selection first.
+- Skip the capacity pass: fits one asset; run it for a campaign.
+- The claim ledger: fits any sector with regulated claims.
+
+## What the sources add, read 14 Dec 2026
+
+- Motion and flash limits in the gate come from WCAG: no more than three
+  flashes in one second, and a control for moving content longer than 5
+  seconds [S8502][S8501].
+
+## More traps
+
+- A gate record filled in after launch.
+- A fallback that drops the Arabic.
