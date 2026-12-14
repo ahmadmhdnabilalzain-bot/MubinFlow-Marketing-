@@ -136,8 +136,8 @@ The client's switch sets the level (1 by default, 2 when off).
   with the redirect mapper.
 - [Hreflang pairs](playbooks/hreflang-pairs.md): read for English and
   Arabic pairs.
-- [Scope](uae.md): read when a brief names another country, "our Saudi
-  folder", "other market", "does not rank in X".
+- [Scope](uae.md): read when a brief names another country, "our other-
+  country folder", "other market", "does not rank in X".
 - [Keyword research](playbooks/keyword-research.md): read for `keyword-map`,
   Arabic keyword variants, search volume gaps, spellings Search Console misses.
 - [On-page change set](playbooks/on-page-change-set.md): read for changes.
@@ -220,6 +220,8 @@ The client's switch sets the level (1 by default, 2 when off).
 - [Change-set review](checklists/change-set-review.md): run before launch.
 - [Local and technical recipes](library/l6/index.md): read for local pack,
   reviews, pagination, Arabic URLs, edge, crawl set-up.
+- [Research depth](library/s3/index.md): read for demand forecasts, Trends,
+  question mining, scaled-content rules, Python, BigQuery, log tools.
 ### Reference
 - [UAE](uae.md): Arabic, local; dates: [uae-market](../uae-market/SKILL.md).
 - [Tools](tools.md): read to choose a tool; limits; how this agent gets results.

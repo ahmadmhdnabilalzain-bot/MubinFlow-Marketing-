@@ -119,11 +119,12 @@ Each: can the agency use it, and is it taught to vendor depth.
   `seo-specialist/library/l6/devtools-rich-results-workflow.md`
 - Schema Markup Validator and JSON-LD. Use: free. Depth: partly.
   `seo-specialist/frameworks/structured-data.md`
-- Google Trends and Keyword Planner. Use: free. Depth: no. Not taught for SEO
-- Log analysers (GoAccess, ELK). Use: open-source. Depth: no.
-  `seo-specialist/playbooks/log-file-analysis.md` teaches the method, not a tool
-- Python, SQL and BigQuery for SEO. Use: open-source. Depth: no. Not taught for
-  SEO
+- Google Trends and Keyword Planner. Use: free. Depth: yes (Trends).
+  `seo-specialist/library/s3/google-trends-craft.md`
+- Log analysers (GoAccess, ELK). Use: open-source. Depth: yes.
+  `seo-specialist/library/s3/log-analyser-tools.md`
+- Python, SQL and BigQuery for SEO. Use: open-source. Depth: yes.
+  `seo-specialist/library/s3/python-for-seo.md`, `bigquery-for-seo.md`
 - AI search trackers (Profound, Peec). Use: paid, needs the owner. Depth: no.
   Named only
 - Looker Studio SEO dashboards. Use: free. Depth: partly.

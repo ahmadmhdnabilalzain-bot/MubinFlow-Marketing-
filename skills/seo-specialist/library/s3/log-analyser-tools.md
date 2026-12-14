@@ -1,0 +1,93 @@
+# Log analyser tools: GoAccess, command line, ELK
+
+Use when the method in the
+[log-file playbook](../../playbooks/log-file-analysis.md) is settled
+and you must choose and run a tool on real logs. The playbook says
+what to measure; this file says what each tool can and cannot do.
+
+Verified: 2026-12-14.
+
+Decision rule: pick the lightest tool that answers the question,
+anonymise addresses before storing, and never report crawler counts
+from a tool that reads only the user-agent text without a bot check.
+
+Map: tools from "The tools"; run from "Own run"; what a tool cannot do
+from "Limits"; use from "Choosing".
+
+## The tools
+
+- GoAccess: open source, reads access logs in common formats, makes a
+  terminal view or an HTML, JSON or CSV report. Useful options:
+  `--log-format=COMBINED`, `--crawlers-only` (parse only crawlers),
+  `--ignore-crawlers`, `--no-query-string`, `--anonymize-ip`, and
+  `--persist` to keep parsed data between runs. [S10209]
+- Command line: `grep`, `awk`, `sort`, `uniq -c` for a fast count on a
+  single file: top paths for a user agent, status shares. No set-up;
+  fragile on odd formats.
+- Python (pandas): parse by a regular expression, join to a sitemap
+  list and a crawl, verify addresses
+  ([Python for SEO](python-for-seo.md)). Best for coverage questions.
+- ELK (Elasticsearch, Logstash, Kibana) or a similar stack: open-source
+  parts, for continuous logs across many servers. It needs servers and
+  upkeep, so hosting cost needs the owner. Named only; not run here.
+- Hosted log tools and crawlers' log modules: paid, needs the owner.
+  Named only.
+- CDN analytics from the provider: they can export logs; check what
+  they keep and for how long.
+
+## Run
+
+1. Get the format: ask the host which fields the log holds; the
+   playbook list (time and zone, host, URL with query, status, bytes,
+   response time, user agent, address, cache result).
+2. Make a copy; work on the copy; remove client addresses that are not
+   bots before it is stored ([compliance](../../../compliance/SKILL.md)).
+3. Count crawlers; then verify the claimed ones by address, as the
+   playbook says.
+4. Group URLs by template; report waste, coverage and health.
+
+### Own run on 2026-12-14
+
+GoAccess 1.8.1 installed from the system package and run on an invented
+3,000-line combined-format log (a Googlebot string, a GPTBot string and
+a phone user; 8 paths, some with parameters; status mix). The command
+`goaccess access.log --log-format=COMBINED --crawlers-only
+--no-query-string -o report.json` parsed all 3,000 requests with no
+bad lines and returned 1,965 crawler requests (the two bot strings,
+about two thirds) with status groups 2xx 1,472, 3xx 166, 4xx 163,
+5xx 164. In the same run the tool treated every line whose user-agent
+text matched a crawler as a crawler: it did not check addresses, and
+the log had made-up addresses. That is the limit to remember.
+`--anonymize-ip` and `--ignore-crawlers` were seen in the program's
+help; they were not run. ELK was not run.
+
+## Limits
+
+- Trap: reporting "Googlebot made N requests" from a tool that reads
+  the user-agent string. A fake bot passes. Verify by reverse and
+  forward address lookup or Google's published address files first.
+  [S10209][judgment]
+- Trap: a CDN in front of the origin; origin logs omit cached hits, so
+  totals fall below the Crawl Stats report.
+- Trap: query strings stripped for a clean report hide the parameter
+  waste; run once with and once without.
+- Trap: time zones. Normalise to UTC before comparing days.
+- Trap: the HTML report is a picture; keep the parsed table, the date
+  range and the command beside it.
+- A tool counts requests; it does not say why a URL was fetched, or
+  whether a crawl produced an index entry. Pair with Search Console
+  ([indexing triage](../../frameworks/indexing-triage.md)).
+
+## Choosing
+
+- A quick look at one site's 30-day file, no stack: GoAccess with
+  `--crawlers-only`, then Python for the verify step.
+- A coverage question ("which sitemap pages were not fetched"): Python
+  joined to the sitemap; a dashboard tool cannot do the join.
+- A client with a daily, many-server log stream: ELK or a hosted tool;
+  needs the owner for cost. For a single-site agency job, it is too
+  much.
+- A one-line question ("how many 5xx did Googlebot get on Tuesday"):
+  `grep` and `awk`; installing anything is waste.
+- A site under about 10,000 URLs: skip logs unless a specific question
+  demands them; the playbook says why.
