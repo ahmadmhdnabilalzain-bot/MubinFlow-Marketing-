@@ -62,12 +62,21 @@ with its counts:
 "stopped: complaints 0.34 per cent of 2,900 delivered". Quote the
 counts. A verdict with no counts is not yet evidence.
 
-## Settings read today
+## Settings read today (2026-12-14)
 
-Google's sender guidance (read 2026-12-14) says to keep the spam rate
-in Postmaster Tools under 0.30 per cent and names no hard bounce
-figure [S15101]. The 2 per cent bounce stop is therefore our rule,
-set from practice, and is quoted as ours.
+- Google: keep the Postmaster spam rate under 0.10 per cent, never
+  0.30 or more; the rate is calculated daily; above 0.3 a bulk sender
+  gets no delivery mitigation until it has stayed below for 7 days
+  [S16200][S16201]. Google names no bounce figure.
+- Yahoo: spam rate below 0.3 per cent, counted on mail delivered to
+  the inbox, so a platform that divides by sent reads lower than
+  Yahoo does [S16202]. Complaints come through the Complaint Feedback
+  Loop, needed for every DKIM domain.
+- Microsoft: the page read gives no complaint line; its rule is
+  authentication, with 550 5.7.515 on failure [S16203]. The Outlook
+  complaint line stays our rule [judgment].
+- The 2 per cent hard bounce stop is therefore our rule, set from
+  practice, and is quoted as ours.
 
 ## Choosing
 

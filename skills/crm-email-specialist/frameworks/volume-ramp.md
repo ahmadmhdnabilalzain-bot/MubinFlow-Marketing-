@@ -61,7 +61,7 @@ inside the same day: it steers the next day's step [S113].
   the platform's deferral count for gmail.com [S1][S113]. Lines:
   under 0.10 per cent, never 0.30 per cent [S1][S2].
 - Yahoo and AOL: the complaint feedback loop and the Sender Hub
-  checks the platform exposes, and the deferral count [S3].
+  checks the platform exposes, and the deferral count [S3][S16202].
 - Outlook and Hotmail: SNDS for the IP and the junk-report
   programme, plus the deferral count [S114][S4].
 - All providers: hard bounces, unsubscribes per 1,000 delivered
@@ -129,17 +129,32 @@ Day 1: 1,000 of the clickers. Day 2: 1,500. Day 3: 2,250 (the rest of
 the clickers by day 4). Day 5 on, opened tier at the same step size.
 The full list is reached in the third week if all steps stay green.
 
-## What Google publishes, read 2026-12-14 [S15101]
+## What the three providers publish, read 2026-12-14
 
-Senders of more than 5,000 messages a day to personal Gmail must have
-SPF, DKIM and DMARC, a DMARC-aligned From domain, valid forward and
-reverse DNS (PTR), TLS, one-click unsubscribe (both `List-Unsubscribe`
-and `List-Unsubscribe-Post: List-Unsubscribe=One-Click` headers) for
-marketing mail, and a spam rate under 0.30 per cent. Google adds that
-meeting the rules does not guarantee delivery. The ramp is how a new
-domain earns the reputation these rules sit on top of. Check all of it
-before step 1: a ramp on a domain with no PTR or no one-click header
-fails on day one for a reason the ramp cannot fix.
+- Google [S16200][S16201]: over 5,000 a day to personal Gmail needs
+  SPF, DKIM (1024 bits or more) and DMARC, an aligned From, a PTR
+  that matches the IP, TLS and one-click headers (`List-Unsubscribe`
+  with one HTTPS URL, `List-Unsubscribe-Post: List-Unsubscribe=
+  One-Click`) on marketing mail. Spam rate under 0.10, never 0.30.
+  Enforcement has ramped since November 2025: temporary then
+  permanent rejections. Its own ramp advice: a consistent rate not
+  bursts, no sudden doubling without history, a changed format or
+  header structure ramped as its own segment, and a drop in volume
+  when bounces or deferrals start. Meeting the rules does not
+  guarantee delivery.
+- Yahoo [S16202]: bulk senders need SPF and DKIM, DMARC at least
+  p=none and passing, one-click unsubscribe honoured within 2 days,
+  spam rate under 0.3 per cent of inbox mail. It asks for separate
+  IPs or DKIM domains per mail type and a list that matches the
+  frequency people signed up for.
+- Microsoft [S16203]: 5,000 or more a day to its consumer services
+  needs SPF and DKIM passing and a passing DMARC; failure is 550
+  5.7.515. No ramp guidance on the page read; ours applies.
+- Our ramp (50 per cent a day) is slower than Google's allows.
+  Google's "do not double" is why doubling is the ceiling, not the
+  plan. Check all of it before step 1: a ramp on a domain with no
+  PTR or no one-click header fails on day one for a reason the ramp
+  cannot fix.
 
 ## Choosing
 
