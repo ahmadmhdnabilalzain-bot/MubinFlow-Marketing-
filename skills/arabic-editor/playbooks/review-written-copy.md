@@ -60,7 +60,8 @@ when the piece carries Arabic.
    the spec's isolate rule is named.
 8. **Rank and write.** One finding per issue in the shape of the
    severity framework. Done when every finding has a level, a fix
-   and its evidence.
+   and its evidence. Before sending, reopen the file and confirm each
+   line number; a number that points at another line is a defect.
 9. **Decide the result** (pass, pass with fixes, return, escalate) and
    the verdict for the Reviews line: agree for a pass; change for
    pass with fixes or return; object for a level 1, or a level 2 or 3

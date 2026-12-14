@@ -36,6 +36,15 @@ direction problems in mixed lines: see the mixed-direction framework.
    words or reword. Exception: a subtitle file for Netflix follows
    Netflix's own rule, which asks for the kashida there ("القرن الـ15")
    [S27]; say which rule you applied.
+5a. **Kashida on the article before a quotation mark or bracket.**
+   Rule (Netflix Arabic guide, retrieved 2026-12-14 [S38400]): add a
+   kashida (U+0640) to the article when it comes before double
+   quotation marks or brackets, and keep the article outside the
+   marks. Wrong: `"ال"برونكس`. Right: `"الـ"برونكس`. Fix: type
+   `الـ` (ا, ل, U+0640) directly before the mark, and move the
+   article out of the quotes if it sits inside. Scope: a Netflix
+   file follows it; for client copy say which rule you applied, as
+   in rule 5. Done when no article stands bare before a mark.
 6. The slash in "و/أو" is fine; in "احجز/ي" it is not (gender
    framework).
 7. Hashtags: words joined by an underscore, no punctuation inside.
