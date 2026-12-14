@@ -63,8 +63,8 @@ multilingual medium here: language is the first targeting choice.
   Spotify's team [S19905]. Use the estimate to size the budget; do
   not treat a trade-site CPM as a rate.
 - Anghami: its page, read 2026-12-14, offers a self-serve Ads
-  manager with a regional choice that includes the UAE, audio ads, adaptive video,
-  display and playlist sponsorship on a claimed 500M+ monthly
+  manager with a regional choice, audio ads, adaptive video, display
+  and playlist sponsorship on a claimed 500M+ monthly
   streams, plus a Studios branded-content arm [S19907]. Rates sit
   behind the help-centre bot check, which refused every read; a
   search snippet shows an audio and display rate in dollars
