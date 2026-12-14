@@ -136,7 +136,8 @@ the session prompt. Open no pull request.
   1 January 2026; accrual of a held supplier invoice; e-invoicing
   timeline and the agency's duties.
 - Corporate tax facts an agency owner needs, where missing.
-- Files (F6 owns the rest of `uae-market`): `skills/compliance/vat-filing-and-reverse-charge.md`,
+- Files (F6 owns the rest of `uae-market`):
+  `skills/compliance/vat-filing-and-reverse-charge.md`,
   `skills/compliance/e-invoicing-agency-invoices.md`, new
   `skills/compliance/vat-*.md` files, `skills/managing-director/
   library/g12/**`, `skills/managing-director/uae.md`, the Small

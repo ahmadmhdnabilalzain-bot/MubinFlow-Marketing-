@@ -105,8 +105,8 @@ For every agent unit, also:
 ## A9: graphic-designer (S33600+)
 
 - Print: total ink limit for uncoated stock (verify on the printing
-  standard read today); a print-review checklist. A bilingual deliverable spec
-  states how the Arabic is built. Link Meta sizes (F2) and UAE
+  standard read today); a print-review checklist. A bilingual
+  deliverable spec states how the Arabic is built. Link Meta sizes (F2) and UAE
   formats (F6).
 
 ## A10: operations-manager (S33800+)
