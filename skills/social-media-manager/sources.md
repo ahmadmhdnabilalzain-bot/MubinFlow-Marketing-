@@ -2571,3 +2571,84 @@ page was opened.
 - supports: photos are kept at their size from 320 to 1080 pixels wide
   and scaled to 1080 above that; supported ratio 1.91:1 to 3:4 (height
   566 to 1440 at 1080 wide), others are cropped
+
+## S19400
+- title: About different types of Posts
+- publisher: X Help Center
+- url: https://help.x.com/en/using-x/types-of-posts
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: longer posts up to 25,000 characters, a Premium feature; on web a
+  longer post cannot be saved as a draft or scheduled; a mention
+  after the first 280 characters does not notify
+
+## S19401
+- title: How to Post
+- publisher: X Help Center
+- url: https://help.x.com/en/using-x/how-to-post
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 280 characters, up to 4 media items; desktop saves drafts and
+  schedules from the calendar icon; longer post 4,000 characters on
+  mobile, 25,000 on desktop; Advertisers source label
+
+## S19402
+- title: How to use X Lists
+- publisher: X Help Center
+- url: https://help.x.com/en/using-x/x-lists
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: List name 25 characters at most, cannot start with a number;
+  default public, private by switch; an account need not be followed
+  to be added; removal needs a block of the creator
+
+## S19403
+- title: About X Spaces
+- publisher: X Help Center
+- url: https://help.x.com/en/using-x/spaces
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: start on iOS and Android only; 13 speakers including host and 2
+  co-hosts; schedule 30 days ahead, 10 at a time; speaker permission
+  default invite only; recording public at once, copies kept 30
+  days, up to 120; no captions; clipping 30 seconds, on by default
+
+## S19404
+- title: Join a Community on X
+- publisher: X Help Center
+- url: https://help.x.com/en/using-x/communities
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Community posts reach members, followers and others, appear in
+  search and profiles; non-members may reply unless moderators
+  restrict; membership open or restricted; moderator duties
+
+## S19405
+- title: About X Premium
+- publisher: X Help Center
+- url: https://help.x.com/en/using-x/x-premium
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Basic includes longer posts and edit post (1 hour window); from $3
+  a month on web; checkmark colours blue, gold for Premium Business,
+  grey for governments; profile photo, name or handle change loses
+  the checkmark until review
+
+## S19406
+- title: X Ads creative specs
+- publisher: X Help Center (business.x.com)
+- url: https://business.x.com/en/help/campaign-setup/creative-ad-specifications
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: video ad MP4 or MOV, 1 GB, under 30 MB advised, 15 seconds
+  advised, 2:20 supported, H.264 AAC, 6,000k at 1080p, 30 fps, loops
+  under 60 seconds, ratios 1:1 4:5 2:3 16:9 9:16, link costs 23
+  characters, headline 70, poll option 25 and duration 5 minutes to
+  7 days

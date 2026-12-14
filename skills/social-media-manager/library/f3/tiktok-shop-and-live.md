@@ -25,7 +25,7 @@ product or a client with no one to answer comments live.
   client's own site or WhatsApp, and say so to the client.
 - **Trap.** Selling on the strength of a blog post. Registration
   rules, fees and commission change; this pack holds none, and the
-  owner approves any seller fee as spend.
+  managing-director agent approves any seller fee as spend.
 
 ## LIVE rules
 
@@ -76,5 +76,5 @@ Not run here: needs a seller account and a live account.
 ## Quality gate
 
 Seller Center check dated; host and desk named; stock count live;
-hide words listed; fees approved by the owner; no figure claimed
-without the client's own analytics.
+hide words listed; fees approved by the managing-director agent; no figure
+claimed without the client's own analytics.

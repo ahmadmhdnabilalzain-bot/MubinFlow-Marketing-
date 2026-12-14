@@ -78,8 +78,8 @@ Health claims: the post gives general advice and a booking, no cure or
 result claim. Passed through the pre-flight check; the Abu Dhabi
 health-advertising rules for the shop are the compliance pack's, not
 guessed here. Child's face: none shown; hands only. Calendar: school
-restart week, no solemn day. The owner is not asked: no spend, no
-contact with new people.
+restart week, no solemn day. No sign-off from the managing-director agent is
+needed: no spend, no contact with new people.
 
 ## Gate read
 
