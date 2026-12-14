@@ -2270,3 +2270,75 @@ Every source behind a tag in this pack. Retrieved on the date shown.
 - retrieved: 2026-12-14
 - tier: P
 - supports: 2 or 14 months for event data; explorations limited to it
+
+## S15713
+- title: Avoid intrusive interstitials and dialogs
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/avoid-intrusive-interstitials
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: banners over interstitials; exempt gates; no redirects
+
+## S15714
+- title: Minimize A/B testing impact in Google Search
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/website-testing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: no cloaking; canonical; 302; end tests
+
+## S15715
+- title: Understanding SC 2.5.8 Target Size (Minimum)
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 24 by 24 CSS px; spacing and other exceptions
+
+## S15716
+- title: Understanding SC 3.3.8 Accessible Authentication
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-minimum.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: no cognitive test without alternative
+
+## S15717
+- title: Web Vitals
+- publisher: web.dev
+- url: https://web.dev/articles/vitals
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: LCP 2.5 s, INP 200 ms, CLS 0.1 at 75th percentile; lab limits
+
+## S15718
+- title: Cumulative Layout Shift (CLS)
+- publisher: web.dev
+- url: https://web.dev/articles/cls
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: session windows; 500 ms input exclusion; causes
+
+## S15719
+- title: Largest Contentful Paint (LCP)
+- publisher: web.dev
+- url: https://web.dev/articles/lcp
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: includes redirect and first-byte delay; 2.5 s good
+
+## S15720
+- title: Structural markup and right-to-left text in HTML
+- publisher: W3C Internationalization
+- url: https://www.w3.org/International/questions/qa-html-dir
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: dir in markup; logical properties; dir=auto and bdi

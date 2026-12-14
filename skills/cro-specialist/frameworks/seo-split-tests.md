@@ -105,6 +105,41 @@ Run the test within one language set; mixing groups mixes search behaviour. An
 Arabic title test needs the arabic-editor's review and the attested-usage check
 ([Arabic review](../playbooks/arabic-reader-review.md)).
 
+## Google's own testing rules, re-read 2026-12-14 [S15714]
+
+- Never cloak a test: showing Googlebot different URLs from people is
+  against the spam policies, by server logic, robots.txt or any other
+  method; Googlebot generally does not support cookies, so a cookie-based
+  split shows it only the no-cookie version [S15714].
+- Use rel="canonical" on every alternate URL pointing to the original,
+  not noindex, which can have bad effects here [S15714].
+- Use 302 redirects, not 301; JavaScript redirects are also fine [S15714].
+- Run only as long as needed, then remove variants, scripts and markup;
+  an overlong test, mainly with a large share served one variant, can be
+  read as an attempt to deceive [S15714].
+- Small changes to a button's colour, size, place or label rarely change
+  the snippet or ranking [S15714]; a title or heading test is different:
+  it needs the page-group method above.
+
+## Choosing
+
+- Button, form or layout test: a normal visitor split with the rules
+  above; ranking is not at stake.
+- Titles, descriptions, headings, schema: page-group test over comparable
+  pages (the method above); never a visitor split on one URL.
+- Site with under about 20 comparable pages [judgment]: before and after,
+  with the seasonality and algorithm updates named; call it a read, not a
+  test.
+- Client site on a testing tool that injects by JavaScript: check the
+  rendered page in Search Console before the test starts.
+
+## More traps
+
+- Using noindex on variants and losing the original's signals.
+- A 301 left in place after the test.
+- Reading a ranking change inside the window as the test result when a
+  core update ran the same weeks.
+
 ## Failure modes
 
 - Declaring a win from a rise the control also had. Catch: compare

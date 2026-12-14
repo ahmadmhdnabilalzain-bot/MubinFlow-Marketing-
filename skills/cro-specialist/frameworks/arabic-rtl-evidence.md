@@ -70,6 +70,34 @@ limit. Grade C: practice, no study found.
    visitor within the Arabic-browser segment, not by site language, or
    the groups differ before the page does [judgment].
 
+## Markup rules, re-read 2026-12-14 [S15720]
+
+- Set the base direction in markup (`dir="rtl"` with `lang`), never with
+  CSS alone [S15720].
+- Use logical properties (`margin-inline-start`, `padding-inline-end`,
+  start and end alignment) so the layout flips without a second style
+  sheet; avoid left and right in attribute values [S15720].
+- For user-written or mixed text, `dir="auto"` on the container and
+  `<bdi>` around names or labels, so a Latin name in an Arabic line does
+  not pull punctuation to the wrong end [S15720].
+
+## Choosing
+
+- Claim "Arabic converts better": do not make it; test the client's own
+  Arabic and English pages by language segment.
+- Bilingual site build: one template with logical properties, language
+  switch on every page; not two forked sites.
+- Mixed lines (Arabic with Latin brand, price, phone): isolate the runs
+  and check on a phone.
+- Few Arabic visitors: fix the markup and the form first; wait on copy
+  tests until the segment has volume.
+
+## More traps
+
+- Mirroring icons that must not mirror (a play button, a clock, a phone).
+- Numerals and currency order changing between languages without a rule.
+- Testing Arabic only on a desktop in English browser settings.
+
 ## Worked mini-example (fictional)
 
 Daleel Home Care asks to "move the whole site to Arabic first because

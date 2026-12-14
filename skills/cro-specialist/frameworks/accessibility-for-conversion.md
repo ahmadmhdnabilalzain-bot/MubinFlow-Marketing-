@@ -131,6 +131,40 @@ any "are we legally required" question through the account manager to
 the client's counsel. Government and bank clients may be bound by
 their own rules: ask at intake.
 
+## Two criteria that hit the money path, re-read 2026-12-14
+
+- Target size, minimum (WCAG 2.2, 2.5.8, level AA): pointer targets are at
+  least 24 by 24 CSS pixels unless a 24 px circle centred on each
+  undersized target touches no other target (spacing), or the target is
+  an equivalent control, inline in text, set by the browser, or essential
+  [S15715]. 24 px is the floor; the 44 px used here for the main action
+  is the agency's own bar [judgment].
+- Accessible authentication (3.3.8, AA): no step of sign-in may rely on a
+  cognitive function test (remembering a password, solving a puzzle)
+  unless an alternative exists, or a mechanism assists, or the test is
+  recognising objects or the user's own content [S15716]. Allow paste and
+  password managers; do not block autofill on login or one-time code
+  fields.
+
+## Choosing
+
+- Money-path audit with little time: the five blockers above, then target
+  size and contrast on the primary button, then keyboard through the form.
+- Client asks for "full compliance": decline the claim (see the wording
+  rule above); offer the audit and a fix list instead.
+- Form with sign-in or SMS code: authentication check first; a blocked
+  paste is a conversion bug and an access bug.
+- Arabic site: add the right-to-left checks of the next file; do not
+  audit only the English page.
+
+## More traps
+
+- Passing a contrast checker on the default state and failing it on hover,
+  disabled or error states.
+- Icon-only buttons with no accessible name.
+- Treating an overlay widget as the fix; it does not repair the page
+  underneath.
+
 ## Common failures and how to catch them
 
 - Contrast checked on the mock-up, not on the live page over the hero
