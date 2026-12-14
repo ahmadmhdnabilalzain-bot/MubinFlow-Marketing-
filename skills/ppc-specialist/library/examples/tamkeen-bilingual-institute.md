@@ -38,3 +38,27 @@ Arabic-editor: each asset with English, count, placement and pairings.
 Account manager: files the approval pack, tracks the lapse date. Note for
 the founder and the sales lead: same data; first fix is an Arabic-writing
 adviser and a reply rule; read at week 4.
+
+## Traps in this case
+
+- **Approval lapse inside the flight.** A three-month approval from
+  15 November lapses 15 February, before March; nothing runs without
+  a new one.
+- **Concluding from p 0.4.** The Arabic and English cost per click
+  look different, but z 0.8 proves nothing and cost per enrolment is
+  equal.
+- **Blaming the language for a reply gap.** Reply in 6 hours against
+  30 minutes is the likelier cause.
+- **Keyword insertion in Arabic.** Insertion breaks grammar and
+  claim checks.
+- **Latin-letter Arabic queries.** Read them in search terms; do not
+  build ads on them.
+
+## Choosing
+
+- **Split 50/50 or choose a language.** Proving a gap needs about
+  1,300 leads a cell, beyond the budget, so split evenly and read cost
+  per enrolment.
+- **One text or a text per surface.** A text for each of Search,
+  Instagram and chat, each written natively.
+- **Run now or wait.** Wait: a lapsed approval is a stop.
