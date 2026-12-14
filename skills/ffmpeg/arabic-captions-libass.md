@@ -199,8 +199,8 @@ Rule: otherwise a caption file and libass, always.
 Deepened 2026-12-14 on `ffmpeg 6.1.1-3ubuntu5`: the size test in
 subtitles-soft-and-burned.md (Fontsize relative to a 288-line
 script) applies to Arabic lines too; this build's fonts for Arabic
-were found with `fc-list :lang=ar`, which printed only a few
-families, so a job ships its own font folder [S13901].
+were found with `fc-list :lang=ar`, which listed DejaVu and
+FreeSerif only, so a job ships its own font folder [S13901].
 
 - Arabic or bilingual captions burned into a social file: ASS
   through the `subtitles` filter with a shipped `fontsdir`; not

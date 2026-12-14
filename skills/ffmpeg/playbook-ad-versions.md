@@ -101,3 +101,21 @@ release stays with the client (LEDGER 4a).
 
 Proportional to the matrix: a few seconds of compute per short file; the
 matrix and the checks are the work.
+
+## Choosing
+
+Deepened 2026-12-14 on `ffmpeg 6.1.1-3ubuntu5`; the concat of an
+ad and an end card ran (about 5 s). The spec checker is the gate;
+the choices around it:
+
+- Many placements from one ad: one master and one encode per row;
+  not a chain of conversions from one delivery.
+- The end card longer than the ad's own idea: cut the ad; never
+  speed it up.
+- A platform with a stated cap: capped CRF below it; a platform
+  with only a recommendation: plain CRF
+  (rate-control-and-gop.md).
+- Audio of a TV spot and of a social ad: separate loudness targets
+  in the matrix; not one master level for both.
+- Check every row's spec on the platform's own page on the day of
+  delivery; a spec from memory fails the gate.

@@ -107,3 +107,20 @@ judge; never pass on a feeling.
   that will be sent, not from a working copy.
 - Depart when: a file is a proof (a looser check, labelled "proof").
 - Trap: checking the master and shipping a re-encode of it.
+
+## Choosing
+
+Deepened 2026-12-14 on `ffmpeg 6.1.1-3ubuntu5`. Three checks measured
+in this pass: worst-frame SSIM from a stats file, frame-level size
+checks after a join, and loudness after the AAC encode; each found
+something the headline number hid (analysis-quality-metrics.md,
+joining-concat.md, audio-loudness.md).
+
+- A job with a spec: the spec checker plus the detectors; not a look
+  at one frame.
+- A creative judgment (grade, look, caption sense): a person; not a
+  metric.
+- A join or a copy cut: count frames and check each frame's size;
+  not the exit code.
+- A delivery on a deadline: the hand-off check in full; not skipped
+  because the encode "looked fine".

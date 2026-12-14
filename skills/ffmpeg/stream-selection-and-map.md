@@ -112,3 +112,34 @@ disposition flag; one default per type [judgment].
 - Trap: a mapped stream that FFmpeg cannot place in the container
   (an `mov_text` subtitle in WebM, for example) stops the job; the
   error names the stream, so read it.
+
+## Advanced: default flags when you add a track (2026-12-14)
+
+Deepened on `ffmpeg 6.1.1-3ubuntu5`; disposition options per the
+ffmpeg manual [S13900].
+
+- Test: a film with its own audio plus a second audio input mapped
+  in, `-disposition:a:1 default`. The probe showed `default=1` on
+  both audio streams: the setting adds a default and clears none.
+  With `-disposition:a 0 -disposition:a:1 default` the first stream
+  read 0 and the second 1. Clear first, then set.
+- A player chooses the track flagged default; with two flagged, the
+  first wins in most players, so a "commentary" or "Arabic" track
+  you meant as default may not play.
+- Stream copy of every stream (`-map 0 -c copy`) also copies data
+  and attachment streams some containers refuse; map the types you
+  need by name.
+- Order of `-map` is the output order; players with a track menu
+  show that order, so put the main language first.
+
+Trap: judging a multi-language file by the first track's name. Probe
+`disposition` and `language` on every audio stream before hand-off.
+
+## Choosing
+
+- A normal film: `-map 0:v:0 -map 0:a:0?`; not `-map 0`, which
+  drags along streams you did not mean to ship.
+- A multi-language master: one map per track, language tags, one
+  default; not whatever order the inputs came in.
+- Replacing the audio of a file: `-map 0:v -map 1:a -c copy`; not a
+  re-encode of the picture.

@@ -96,3 +96,40 @@ contents.
 ## Effort
 
 The proof steps run once and take minutes; storage is the cost.
+
+## Advanced: lossless proved, not assumed (2026-12-14)
+
+Deepened on `ffmpeg 6.1.1-3ubuntu5`. Source: 3 s of `mandelbrot`
+720p. Each codec's output was decoded with `-f framemd5` and the
+frame hashes compared with the source's hashes [S13900]:
+
+| Archive codec | Size | Frame hashes |
+|---|---|---|
+| FFV1 (level 3, `-g 1`, slice CRCs) | 18.7 MB | identical |
+| libx264 `-crf 0` | 12.5 MB | identical |
+| ProRes HQ (`prores_ks` profile 3) | 33.0 MB | different |
+
+- ProRes HQ is high quality, not lossless: the decoded frames
+  differ from the source. Call it a mezzanine, never "lossless".
+- FFV1 was identical and 43% smaller than ProRes HQ; `-slicecrc 1`
+  lets a later check find damage. The cost is player support: FFV1
+  plays in VLC and FFmpeg-based tools, not in Premiere or QuickTime
+  directly.
+- Hash the stored file (`sha256sum`) and keep the framemd5 of the
+  source beside it; verify both from the copy you will keep.
+
+Trap: archiving a lossy H.264 delivery as "the master". Archive the
+highest-quality source: the render, the graded ProRes, or the
+camera files.
+
+## Choosing
+
+- A master that editors will reopen: ProRes 422 HQ; not FFV1, which
+  they cannot open.
+- A long-term archive that must be bit-exact: FFV1 in MKV with
+  slice CRCs and a framemd5 sidecar; not ProRes, which is lossy.
+- Render frames from Blender: keep the EXR or PNG sequence as the
+  true master; not a video encode of it.
+- Near alternative: `libx264 -crf 0` is lossless and smaller but
+  needs a High 4:4:4 Predictive-capable player; use only if FFV1
+  is not allowed.

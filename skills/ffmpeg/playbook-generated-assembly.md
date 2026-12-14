@@ -110,3 +110,18 @@ table, the detector log and the commands.
 ## Effort
 
 Probing and detectors are minutes; the viewer pass is the long step.
+
+## Choosing
+
+Deepened 2026-12-14 on `ffmpeg 6.1.1-3ubuntu5`.
+
+- Clips from different generators or sizes: normalise each branch
+  (size, rate, SAR, pixel format, tags) then the `concat` filter;
+  not a copy join, which can mix sizes in one stream
+  (joining-concat.md measured it).
+- A clip with a stall or flicker: regenerate it; not a fix in post,
+  unless a freeze is short and hidden by a cut.
+- Colour differences between clips: ask the colourist for a match;
+  not a LUT for the whole film.
+- The finished film for delivery: ProRes 422 HQ master, then the
+  delivery encodes; not an H.264 final used as the master.
