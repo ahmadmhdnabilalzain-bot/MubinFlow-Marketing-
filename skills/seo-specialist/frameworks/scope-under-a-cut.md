@@ -1,6 +1,6 @@
 # Framework: scope under a cut
 
-Verified: 2026-12-13.
+Verified: 2026-12-14.
 
 Use when: the budget or retainer falls ("half the budget", "cut the
 retainer", "same results for less"). Not for: pricing a new scope;
@@ -56,6 +56,68 @@ revenue refreshes. Because 50 sits below the floor, the note says
 growth targets are unviable at this budget, goes to the
 performance-lead and the managing director, keeps the price rule, and
 sets a 60-day checkpoint with restore triggers.
+
+
+## Sizing the floor: a worked sum
+
+Floor hours per month = monitoring + blocker minimum + reporting.
+Count each from the log of the last 3 months, not from memory.
+
+- Monitoring: weekly indexing check (Page indexing report, a 20-URL
+  inspection sample) and ranking check, about 2 hours a week.
+- Blocker minimum: the hours spent in the last quarter on faults that
+  kept a revenue page out of the index or off a fast path; take the
+  quarterly average, then add a 20 per cent reserve for a new fault.
+- Reporting: one monthly note and one quarterly review.
+
+A floor stated as a share of the old retainer (for example 55 per
+cent) must be backed by the hour counts [judgment].
+
+## Settings that fix the timing
+
+- "Validate fix" runs up to about two weeks and can run longer, so a
+  checkpoint under 30 days cannot confirm an indexing fix [S14000].
+- Search Console shows the last 3 months by default; export the full
+  range at the cut date so the 60-day checkpoint compares like with
+  like [S14001].
+- The API exposes at most 50,000 rows a day per search type; the
+  daily bulk export to BigQuery is the route past it. Check its
+  cloud cost before proposing it on a cut budget [S14013][S14002].
+
+## Advanced methods
+
+1. Value per hour. List each task with its hours and the revenue
+   pages it protects or grows; cut the lowest value per hour first,
+   within the order above.
+2. Range on loss. Give each cut a loss as a range with a basis (past
+   clicks per new page, past links per month), not a single number.
+3. Sunset, not stop. Replace a cut task with a lighter rule: a
+   quarterly refresh sample in place of a monthly one; keep the
+   clock running.
+4. Restore triggers as numbers: for example, indexed share of mapped
+   URLs below 90 per cent, or a revenue page lost from the index for
+   7 days.
+5. Written trade. Put the cut and the loss in one sentence per row
+   that the client signs off in writing.
+
+## Choosing
+
+- Brief: cut of 20 per cent or less. Drop new pages first; keep
+  everything else. Why not a full re-plan: it wastes the hours saved.
+- Brief: cut of 20 to 50 per cent, floor met. Drop new pages and
+  outreach; run refreshes on revenue pages only.
+- Brief: cut below the floor. Say holding position is the only
+  scope; escalate. Why not growth promises.
+- Brief: client demands the same output. Offer the smaller scope with
+  a restore plan; do not stretch hours.
+- Brief: a one-off project (a migration) under a cut. Do not cut the
+  monitoring around it; cut the extras.
+
+## More traps
+
+- A floor with no hour counts behind it.
+- A checkpoint set before a validation can finish.
+- Cutting monitoring to save hours, then finding a fault a month late.
 
 ## Failure modes
 

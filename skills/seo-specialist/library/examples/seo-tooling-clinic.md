@@ -47,3 +47,40 @@ The clinic's new site may hide its booking pages from Google. We set
 up the free Google reports properly, crawl the site as Google sees
 it, and check speed on the four page types. We change nothing on the
 live site until the managing director signs off.
+
+## Settings read again, 2026-12-14
+
+- Page indexing example lists stop at 1,000 URLs and may show fewer;
+  the clinic's 420 URLs fit, so the lists can be read whole, but the
+  report still only samples reasons [S14000].
+- "Validate fix" on the booking-page issue queues only known
+  affected URLs and takes about two weeks; start it once, after all
+  booking templates are fixed [S14000].
+- If the redesign moved URLs with redirects: 301 or 308 is a strong
+  signal, 302 weak; Googlebot follows up to 10 hops, the
+  Inspection tool none, so test chains with a crawler [S14005][S14006].
+- A booking page that returns 200 with an empty form shell is
+  reported as a soft 404 [S14006].
+
+## What would change the plan
+
+- Rendering shows the booking text is in raw HTML: drop the
+  JavaScript crawl and go to canonicals and internal links.
+- Doctor pages carry reviews or medical claims: route the copy to
+  the compliance pack before any rewrite.
+
+## Choosing
+
+- This brief (420 URLs, script-built redesign): text crawl first,
+  rendered crawl on 100 URLs. Why not render all 420 first: it hides
+  which pages need script.
+- A clinic with one page and a booking widget: skip the crawl; use
+  URL Inspection on three pages.
+- A clinic group of 30 or more: add log files and a template
+  sitemap split ([sitemaps](../../frameworks/indexing-triage.md)).
+
+## Traps
+
+- Reading the redesign's lost indexing as a quality penalty.
+- Requesting indexing for 400 URLs; four is the plan.
+- Editing live templates before sign-off.

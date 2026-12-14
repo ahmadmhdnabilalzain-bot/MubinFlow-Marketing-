@@ -1,6 +1,6 @@
 # Playbook: SEO tooling, brief to hand-in
 
-Verified: 2026-12-14
+Verified: 2026-12-13
 
 ## Trigger
 

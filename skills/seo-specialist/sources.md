@@ -2008,3 +2008,24 @@
 - supports: Domain property covers all subdomains and protocols and
   needs DNS verification; URL-prefix property covers one prefix; up to
   1,000 properties per account
+
+## S14012
+- title: Tips to improve your local ranking on Google
+- publisher: Google Business Profile Help
+- url: https://support.google.com/business/answer/7091
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: verify the business; complete and accurate address, hours,
+  category and extra details make a profile more likely to show in
+  local results
+
+## S14013
+- title: About bulk data export of Search Console data to BigQuery
+- publisher: Google Search Console Help
+- url: https://support.google.com/webmasters/answer/12918484
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: scheduled daily export of Search Console performance data
+  to BigQuery; all performance data except anonymised queries

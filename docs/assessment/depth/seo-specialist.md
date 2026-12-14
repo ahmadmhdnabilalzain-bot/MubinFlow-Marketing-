@@ -6,8 +6,8 @@ today, advanced methods, traps, decision rules and a Choosing part.
 
 - `frameworks/arabic-english-search-craft.md`: 1 (was 1); no Choosing section;
   advanced methods thin
-- `frameworks/architecture-linking.md`: 2 (was 0); D3: settings read
-  2026-12-14, Choosing added; advanced methods thin
+- `frameworks/architecture-linking.md`: 2 (was 0); D3: settings read 2026-12-14,
+  Choosing added; advanced methods thin
 - `frameworks/clusters-eeat.md`: 1 (was 1); no Choosing section; no traps;
   advanced methods thin
 - `frameworks/core-web-vitals.md`: 2 (was 1); D3: settings read 2026-12-14,
@@ -24,10 +24,10 @@ today, advanced methods, traps, decision rules and a Choosing part.
   no traps; advanced methods thin
 - `frameworks/html-css-basics.md`: 1 (was 1); no Choosing section; advanced
   methods thin
-- `frameworks/indexing-triage.md`: 0 (was 0); no Choosing section; few sourced
-  settings; advanced methods thin
-- `frameworks/kpis-share-of-search.md`: 0 (was 0); no Choosing section; few
-  sourced settings; advanced methods thin
+- `frameworks/indexing-triage.md`: 2 (was 0); D21: report settings read
+  2026-12-14, Choosing added; no sitewide proof
+- `frameworks/kpis-share-of-search.md`: 2 (was 0); D21: data rules read
+  2026-12-14, Choosing added; brand regex untested
 - `frameworks/link-quality-spam.md`: 1 (was 1); no Choosing section; advanced
   methods thin
 - `frameworks/locale-redirect-testing.md`: 1 (was 1); no Choosing section;
@@ -40,8 +40,8 @@ today, advanced methods, traps, decision rules and a Choosing part.
   advanced methods thin
 - `frameworks/pruning-consolidation.md`: 2 (was 1); D3: settings read
   2026-12-14, Choosing added; advanced methods thin
-- `frameworks/scope-under-a-cut.md`: 0 (was 0); no Choosing section; few
-  sourced settings; advanced methods thin
+- `frameworks/scope-under-a-cut.md`: 2 (was 0); D21: floor sum, timing, Choosing
+  added; judgment-led, few vendor settings
 - `frameworks/search-console-reports.md`: 1 (was 1); no Choosing section;
   advanced methods thin
 - `frameworks/search-intent-serp.md`: 1 (was 0); D3: settings read 2026-12-14,
@@ -58,17 +58,17 @@ today, advanced methods, traps, decision rules and a Choosing part.
   advanced methods thin
 - `frameworks/zero-click-ai.md`: 1 (was 1); D3: Choosing added only; no traps;
   advanced methods thin
-- `library/examples/seo-tooling-cafe.md`: 0 (was 0); no Choosing section; few
-  sourced settings; no traps
-- `library/examples/seo-tooling-clinic.md`: 1 (was 1); no Choosing section; no
-  traps; advanced methods thin
-- `library/examples/seo-tooling-home-services.md`: 0 (was 0); no Choosing
-  section; few sourced settings; no traps
+- `library/examples/seo-tooling-cafe.md`: 2 (was 0); D21: profile and sitemap
+  settings read, Choosing and traps added
+- `library/examples/seo-tooling-clinic.md`: 2 (was 1); D21: report and redirect
+  settings read, Choosing, traps added
+- `library/examples/seo-tooling-home-services.md`: 2 (was 0); D21: sitemap and
+  report limits read, Choosing, traps added
 - `library/l6/arabic-url-design.md`: 2 (was 2); advanced methods thin
 - `library/l6/brand-mentions.md`: 1 (was 1); few sourced settings; advanced
   methods thin
-- `library/l6/category-page-craft.md`: 1 (was 1); few sourced settings;
-  advanced methods thin
+- `library/l6/category-page-craft.md`: 1 (was 1); few sourced settings; advanced
+  methods thin
 - `library/l6/devtools-rich-results-workflow.md`: 2 (was 2); advanced methods
   thin
 - `library/l6/discover-and-news.md`: 2 (was 2); advanced methods thin
@@ -106,30 +106,30 @@ today, advanced methods, traps, decision rules and a Choosing part.
 - `library/s3/research-depth-brief.md`: 1 (was 1); few sourced settings;
   advanced methods thin
 - `library/s3/scaled-content-policy.md`: 2 (was 2); advanced methods thin
-- `playbooks/assess-from-outside.md`: 0 (was 0); no Choosing section; few
-  sourced settings; advanced methods thin
+- `playbooks/assess-from-outside.md`: 2 (was 0); D21: robots and sitemap facts
+  read, Choosing added
 - `playbooks/competitive-gap-analysis.md`: 1 (was 1); no Choosing section; few
   sourced settings; advanced methods thin
 - `playbooks/content-gap-brief.md`: 1 (was 0); D3: Choosing added only; few
   sourced settings; advanced methods thin
-- `playbooks/content-refresh-decay.md`: 1 (was 1); no Choosing section;
-  advanced methods thin
+- `playbooks/content-refresh-decay.md`: 1 (was 1); no Choosing section; advanced
+  methods thin
 - `playbooks/crawl-audit-settings.md`: 1 (was 1); no Choosing section; advanced
   methods thin
-- `playbooks/cross-functional-alignment.md`: 1 (was 1); no Choosing section;
-  few sourced settings; advanced methods thin
+- `playbooks/cross-functional-alignment.md`: 1 (was 1); no Choosing section; few
+  sourced settings; advanced methods thin
 - `playbooks/digital-pr-data-studies.md`: 1 (was 1); no Choosing section;
   advanced methods thin
-- `playbooks/first-90-days.md`: 0 (was 0); no Choosing section; few sourced
-  settings; advanced methods thin
+- `playbooks/first-90-days.md`: 2 (was 0); D21: pace settings read 2026-12-14,
+  Choosing added
 - `playbooks/governance-and-training.md`: 1 (was 1); no Choosing section;
   advanced methods thin
 - `playbooks/hreflang-pairs.md`: 2 (was 1); D3: settings read 2026-12-14,
   Choosing added; advanced methods thin
 - `playbooks/javascript-rendering-diagnostics.md`: 1 (was 1); no Choosing
   section; advanced methods thin
-- `playbooks/keyword-competitor-data.md`: 0 (was 0); no Choosing section; few
-  sourced settings; advanced methods thin
+- `playbooks/keyword-competitor-data.md`: 2 (was 0); D21: Planner metrics read
+  2026-12-14, Choosing added
 - `playbooks/keyword-research.md`: 2 (was 1); D3: settings read 2026-12-14,
   Choosing added; advanced methods thin
 - `playbooks/link-building.md`: 2 (was 0); D3: settings read 2026-12-14,
@@ -152,16 +152,16 @@ today, advanced methods, traps, decision rules and a Choosing part.
   Choosing added; few sourced settings; advanced methods thin
 - `playbooks/penalty-security-recovery.md`: 1 (was 1); no Choosing section;
   advanced methods thin
-- `playbooks/read-site-audit.md`: 0 (was 0); no Choosing section; few sourced
-  settings; advanced methods thin
+- `playbooks/read-site-audit.md`: 2 (was 0); D21: redirect and soft 404 rules
+  read 2026-12-14, Choosing added
 - `playbooks/revenue-attribution-forecast.md`: 1 (was 1); no Choosing section;
   advanced methods thin
 - `playbooks/search-console-settings.md`: 1 (was 1); no Choosing section;
   advanced methods thin
 - `playbooks/seo-audit-run.md`: 1 (was 0); D3: Choosing added only; few sourced
   settings; advanced methods thin
-- `playbooks/seo-tool-build.md`: 0 (was 0); no Choosing section; few sourced
-  settings; no traps
+- `playbooks/seo-tool-build.md`: 2 (was 0); D21: robots, sitemap, property
+  limits read, Choosing added
 - `playbooks/site-move-redirects.md`: 2 (was 1); D3: settings read 2026-12-14,
   Choosing added; advanced methods thin
 - `playbooks/speed-schema-bing-tools.md`: 1 (was 1); D3: settings read
@@ -170,9 +170,9 @@ today, advanced methods, traps, decision rules and a Choosing part.
   thin
 - `playbooks/traffic-drop-diagnosis.md`: 1 (was 1); no Choosing section;
   advanced methods thin
-- `playbooks/update-and-spam-watch.md`: 1 (was 1); no Choosing section;
-  advanced methods thin
+- `playbooks/update-and-spam-watch.md`: 1 (was 1); no Choosing section; advanced
+  methods thin
 - `tools.md`: 1 (was 1); no Choosing section; no traps; advanced methods thin
 - `uae.md`: 1 (was 1); no Choosing section; no traps; advanced methods thin
 
-Files: 92. At 0 or 1 now: 70.
+Files: 92. At 0 or 1 now: 59.
