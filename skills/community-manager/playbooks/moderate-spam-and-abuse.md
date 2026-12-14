@@ -43,6 +43,13 @@ filters, the log's hide history for the account.
    with the earlier hides.
 8. Review what the filters caught, weekly. Done when wrongly caught
    comments are restored and the rule changed.
+9. Before any new or changed keyword list goes live, run the
+   [filter test](test-a-keyword-filter.md). Done when plural, suffix,
+   exception and exact-match checks have a logged result.
+10. On a post another account owns, or during a Live, check
+   [collab and Live comments](../frameworks/collab-and-live-comments.md)
+   first: you may not hide or reply there. Done when the owner or the
+   allowed action is named.
 
 ## Decision points
 

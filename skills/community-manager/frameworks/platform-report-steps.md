@@ -34,6 +34,7 @@ the day.
   after a first message that follows a click-to-message ad; promotional
   content is allowed inside it. Outside it: the human agent tag (7
   days, a person writes, not a bot) or a paid sponsored message. [S25]
+  More in [after the window](messaging-outside-the-window.md).
 - Hide: hiding a comment keeps it visible to the author and their
   friends only; delete removes it for all; ban or block stops the
   person commenting. Hide is the first tool because it avoids a fight.

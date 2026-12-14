@@ -1173,3 +1173,161 @@ bot wall), so the law's articles were not read there.
   went wrong" through the render tool and fetch_content. TikTok's own
   discover pages are creator videos, not help. Pin lines for TikTok stay
   [unverified]
+
+## S32400
+- title: Instagram Graph API: IG User collaboration (collaborative media
+  comments)
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/collaboration
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: collaborators read comments only: cannot create, reply to,
+  hide or delete comments on media owned by another account; owner
+  cannot use the endpoint; Feed image, Reels, carousel only (no
+  Stories); not for private accounts, archived or deleted media; owner
+  hidden, filtered and restricted-account comments are not returned,
+  so the count does not match; calls count against the collaborator's
+  rate limit; removal as collaborator breaks later pages
+
+## S32401
+- title: Instagram Platform: IG Comment reference
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-comment
+- published: 2025-01-21
+- retrieved: 2026-12-14
+- tier: P
+- supports: hide needs the token of the media owner; comments by the
+  media owner on their own media always show, even with hide=true;
+  delete only by the owner of the media, even for the comment's own
+  author; live media not supported for hide or delete; restricted
+  authors' unapproved comments are not returned. Its line that live
+  comments can be read only during the broadcast is older than S32402
+
+## S32402
+- title: Instagram Platform: Live engagement and moderation
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/instagram-platform/live-api/engagement-and-moderation
+- published: 2026-11-18
+- retrieved: 2026-12-14
+- tier: P
+- supports: live comments: read (after the broadcast needs ig_user_id),
+  post as host, delete; reply and hide return 400 on live media; live
+  comments arrive only on the live_comments webhook; comment_enabled
+  false switches commenting off, old comments stay readable; a token
+  without instagram_basic returns 200 with empty data
+
+## S32403
+- title: Instagram Platform: send a private reply to a commenter
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/instagram-platform/private-replies
+- published: 2026-06-30
+- retrieved: 2026-12-14
+- tier: P
+- supports: one message; within 7 days of the comment; Live only during
+  the broadcast; follow-ups only after the person replies, within 24
+  hours of that reply; inbox if the person follows, else Requests
+
+## S32404
+- title: Messenger Platform: send a message
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/messenger-platform/send-messages/
+- published: 2026-09-28
+- retrieved: 2026-12-14
+- tier: P
+- supports: standard window 24 hours (up to 7 days after a first message
+  from a click-to-message ad); promotional content only inside it;
+  messaging types Response, Updates, Tagged Message; tags need
+  non-promotional content; from 2026-04-27 CONFIRMED_EVENT_UPDATE,
+  ACCOUNT_UPDATE and POST_PURCHASE_UPDATE return error code 100;
+  Human Agent tag: a person replies within 7 days; promotional
+  outside the window only by Sponsored Messages or One-Time
+  Notifications; a comment opens the standard window
+
+## S32405
+- title: Messenger Platform and Instagram Messaging API policy
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/messenger-platform/policy
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: one-time notification: user asks to be told, the page gets a
+  token for one message, used once, expires within 1 year; not for the
+  Instagram Messaging API; sponsored messages carry the word
+  "Sponsored", not for Instagram; Human Agent tag separate 7 days;
+  Facebook private reply within 7 days; the dedicated one-time
+  notification page loaded as an empty shell and was not read
+
+## S32406
+- title: Messenger Platform: private replies
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/messenger-platform/discovery/private-replies
+- published: 2026-04-16
+- retrieved: 2026-12-14
+- tier: P
+- supports: Facebook private reply: one message, within 7 days of the
+  post or comment, conversation continues only after a reply, inside
+  24 hours; not to another Page; Group private replies on by default
+
+## S32407
+- title: Discord AutoMod FAQ
+- publisher: Discord Support
+- url: https://support.discord.com/hc/en-us/articles/4421269296535
+- published: 2026-12-14
+- retrieved: 2026-12-14
+- tier: P
+- supports: custom keyword rule up to 1,000 terms of 60 characters; a
+  multi-word term matches only that exact phrase; the page says both
+  that a keyword is blocked "anywhere in the message, including
+  between words" and that matching is exact by default, with a `*`
+  at the start, end or both for suffix, prefix or anywhere; ready-made
+  lists English only, with an exempt-words list
+
+## S32408
+- title: The Idempotency-Key HTTP Header Field (Internet-Draft 09)
+- publisher: IETF HTTPAPI Working Group
+- url: https://www.ietf.org/archive/id/draft-ietf-httpapi-idempotency-key-header-09.txt
+- published: 2026-11-21
+- retrieved: 2026-12-14
+- tier: P
+- supports: a draft, not yet a standard; key unique per request, never
+  reused with another payload, UUID advised; fingerprint of the
+  payload optional; replay after completion gets a consistent reply;
+  retry while the first still runs gets 409; same key with another
+  payload gets 422; missing key on a required operation gets 400;
+  POST and PATCH are not idempotent by method
+
+## S32409
+- title: Instagram Platform: comment moderation guide
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/instagram-platform/comment-moderation
+- published: 2026-12-08
+- retrieved: 2026-12-14
+- tier: P
+- supports: an accepted collaborator's app can read the comments on that
+  media but cannot moderate them; endpoints for read, reply, hide,
+  delete, comments off; webhooks advised over polling
+
+## S32410
+- title: Instagram Platform: IG Media collaborators
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-media/collaborators
+- published: 2025-08-18
+- retrieved: 2026-12-14
+- tier: P
+- supports: up to 5 accounts as collaborators; only those who enabled
+  collaborator tagging are returned; Feed image, Reels, carousel; no
+  Stories; the media's creator's token reads the list
+
+## S32411
+- title: Instagram Help Center collab pages; Meta one-time notification
+- publisher: Instagram Help Center; Meta for Developers
+- url: https://help.instagram.com/1033194750418020
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: nothing. The help page answered "page isn't available", so
+  the in-app steps for who hides or deletes on a collab post are
+  [unverified]; only the Graph API rules are written. Meta's dedicated
+  one-time notification page loaded as an empty shell: its rules rest
+  on S32405 only
