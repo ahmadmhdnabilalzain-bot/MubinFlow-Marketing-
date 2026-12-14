@@ -26,6 +26,8 @@ Find your role before anything else:
 - read a page: `node tools/web.mjs read <url> [--render] [--json]`
 - map a site: `node tools/web.mjs map <url> [--search word]`
 - crawl a few pages: `node tools/web.mjs crawl <url> [--limit n]`
+- read a page that renders only in a browser:
+  `node tools/render-text.mjs <url> [--wait ms]`
 
 ## Structure
 
