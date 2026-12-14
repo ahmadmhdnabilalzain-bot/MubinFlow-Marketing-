@@ -100,3 +100,17 @@ and what the agent does about it. Owner-level decisions are marked.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+
+Re-read 2026-12-14 [S17455]: the vendor says output may be used for
+outreach, commercial use, resale and processing by AI providers, and
+that the user alone answers for the platforms' terms and the law.
+
+- Public competitor posts for benchmarking: allowed by the vendor;
+  the platform's terms and UAE rules are the user's to meet.
+- Personal data of private individuals: collect only the task needs;
+  see [compliance](../compliance/SKILL.md).
+- Retention: a team owner can stop saving requests and responses;
+  it does not delete earlier data or anonymise requests [S17450].
+- Not suited: reading the vendor's permission as a legal clearance.

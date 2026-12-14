@@ -1,6 +1,7 @@
 # Playbook: gateways, pay later, WhatsApp, booking, CRM, pixels, CMS
 
-Verified: 2026-12-11
+Verified: 2026-12-14 (Telr, Tabby, Tamara and WhatsApp Cloud API pages
+read again; S18912 to S18916).
 
 Part two of [integrations](integrations.md); its rules apply to every
 line here. Each entry: what the visitor gets, what the client gives
@@ -14,11 +15,27 @@ through the secure form, what only the client does, how to test.
 - **Client gives**: the store ID and an auth key from the dashboard,
   nothing else. [judgment]
 - **Client only**: the application: account, business profile,
-  documents, website review, then activation. A sole business needs a
-  trade licence, the owner's passport and visa copies, and bank
-  statements or a bank letter. [S226][S227]
-- **Site must show** prices, contact details and policies before
-  Telr's review. [unverified: the exact checklist]
+  documents, website review, then activation. Telr's six steps: create
+  an account, complete the business profile, upload documents, submit
+  the website, integrate (allowed while review runs), activate.
+  A sole proprietorship needs a trade licence, the owner's passport
+  and visa copy, a share certificate, service agent contract or MOA,
+  and three months of bank statements or a bank letter with IBAN,
+  account name, bank, branch and SWIFT; partnerships and
+  corporations need all pages of the licence, every partner's
+  passport and visa, the MOA with amendments and the same bank
+  proof. Read 2026-12-14. [S226][S227][S18912]
+- **Site must show** (Telr's website checklist, read 2026-12-14):
+  content matching the licensed activity at the URL in the
+  application; no prohibited goods; item descriptions, prices and
+  the transaction currency; accepted card logos on the home page;
+  an About page; terms that name the UAE as country of domicile
+  with local governing law, the payment methods and currencies,
+  no trade with OFAC-sanctioned countries, no users under 18 and
+  cardholder duties; refund and cancellation policies (or a clear
+  statement that there are none); and a contact block with company
+  name, email, phone, PO box, office address and country UAE.
+  [S18913]
 - **Test**: the dashboard's test mode and test cards; live after
   activation. Fees are read from Telr's pricing page at quote time and
   stay between the client and Telr.
@@ -32,10 +49,22 @@ through the secure form, what only the client does, how to test.
   capture and refund; use webhooks and verify the payment status on
   the server before capture. Client gives public key, secret key and
   merchant code. Tabby publishes test credentials and a testing
-  checklist. [S228]
+  checklist. Read 2026-12-14: one environment serves test and live,
+  told apart by the key (`pk_test`/`sk_test` against live keys);
+  live keys come after Tabby's QA of a custom integration; the API
+  needs TLS 1.2 or higher; webhook calls come from a published list
+  of eight IP addresses to allow; "close" cancels from your side and
+  releases no funds, while "capture" takes payment; dispute
+  webhooks work for live payments only. [S228][S18914]
 - **Tamara**: eligibility check, checkout session, order detail,
   capture, refund, with notifications. Client gives an API token and a
-  notification token. Sandbox exists in its docs. [S229]
+  notification token. Sandbox exists in its docs. [S229] Read
+  2026-12-14: an approved order is not yet paid in your system;
+  you authorise it (status "Authorised"), and only authorised
+  orders can be cancelled or reduced. Register the notification
+  webhook once in the Partner Portal (Settings, General Settings,
+  Webhooks): type Order, chosen events, an HTTPS URL of at most 255
+  characters, optional headers. [S18915]
 - **Both**: the merchant application and approval are the client's;
   merchant requirements and fees were not on the pages read.
   [unverified]
@@ -51,7 +80,12 @@ through the secure form, what only the client does, how to test.
   [S231] Track the click as an event, not a lead. [judgment]
 - **Cloud API** (confirmations, reminders, replies): needs a Meta app,
   a business account and a phone number; Meta gives a test number and
-  a limited recipient list. [S230] Client gives the account and phone
+  a limited recipient list [S230]. Read 2026-12-14: create the app
+  with the "Connect with customers through WhatsApp" use case, link
+  or create a messaging account, then generate a temporary access
+  token on the API Setup page to send a first test message; a
+  production token is a separate step this page does not cover.
+  [S18916] Client gives the account and phone
   number IDs, a system-user token and the app secret. Client only:
   business verification, number, display name approval, paying Meta.
   Consented contacts only, approved templates only, marketing only
@@ -104,6 +138,23 @@ document); headless WordPress only when the client already has
 WordPress, and the client installs the plugin on their own site (the
 plugin is GPL, so we do not bundle it). The client pays the plan and
 invites editors; publishing triggers a rebuild by webhook. [judgment]
+
+## Choosing
+
+- Telr: fits a UAE-licensed merchant who can pass its document and
+  website review; the client's paperwork sets the date. [judgment]
+  Misfit: a site whose terms, refund policy or contact block are not
+  yet written (the review checks them).
+- Tabby or Tamara: fits a basket where instalments lift conversion;
+  keep a card path open. Misfit: building a custom integration for a
+  tiny shop when a platform plugin exists (the vendor lists Shopify,
+  WooCommerce and Magento plugins).
+- WhatsApp Cloud API: fits confirmations and reminders to consented
+  contacts. Misfit: a shop that only needs a chat link (click to
+  chat is enough).
+- Choose by who owns the paperwork and the clock: a gateway the
+  client cannot activate before launch is the wrong first gateway.
+  [judgment]
 
 ## Order of work [judgment]
 

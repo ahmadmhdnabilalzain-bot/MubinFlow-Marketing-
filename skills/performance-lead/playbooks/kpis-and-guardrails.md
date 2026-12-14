@@ -1,5 +1,9 @@
 # Playbook: set channel KPIs and guardrails
 
+Verified: 2026-12-14 (Meta budget and spending-limit pages read [S20904],
+[S20906]; the floor, ceiling and stop-loss figures are the agency's own
+judgment, not vendor settings.)
+
 **Trigger.** A channel is added, a budget changes, or the weekly
 review shows a channel without written limits.
 **Inputs.** `budget-allocation` draft, unit economics, `measurement-
@@ -24,7 +28,11 @@ on), **target**, **floor** (the worst result tolerated), **ceiling**
    break-even figure: a channel below break-even for two reads is in
    stop-loss. A new channel's floor is the allowable CPA plus
    30 per cent during its first learning period [judgment].
-3. **Set the ceiling.** The monthly cap, plus a daily alert at
+3. **Set the ceiling.** On Meta a daily budget is an average that may
+   run 75 per cent over on a day, and a lifetime budget is a hard cap
+   [S20904]; a campaign spending limit stops every ad at the limit
+   [S20906], so use it as the ceiling, not as a pacing tool. The monthly cap,
+   plus a daily alert at
    150 per cent of plan ([risk controls](../frameworks/risk-controls.md)).
 4. **Pick leading indicators** the specialists can act on: click-to-
    lead rate, qualified rate, impression share lost to budget,
@@ -67,6 +75,23 @@ on), **target**, **floor** (the worst result tolerated), **ceiling**
   the specialist for the estimate and the lost share.
 - Targets are ranges for the first month, then a number.
 - Guardrails change only by a written entry in the change log.
+
+## Choosing
+
+- Capture channels: cost per qualified lead as the KPI; floor on lead
+  quality; ceiling at the allowable CPA.
+- Creation channels: reach quality and branded search lift as the KPI;
+  guardrails on frequency and cost per new customer.
+- Capacity-bound clients: a ceiling on spend by diary load.
+- Lead quality weak: add a sales-accepted rate guardrail before raising
+  volume.
+- New channel: a test budget and a written exit rule.
+
+## More traps
+
+- Guardrails with no owner or no action when breached.
+- Cost per lead falling while quality falls.
+- Setting a floor so low it never fires.
 
 ## Failure modes
 

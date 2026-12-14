@@ -168,3 +168,58 @@ limits, API, pitfalls.
 - Pitfall: rows missing for a day or a campaign hide an alarm; list
   which campaigns and days were not read beside the result. Platform
   days in another time zone shift rows; state the account's.
+
+## Google Ads settings read on the vendor pages, 2026-12-14
+
+One place for these; other files link here. Read today from Google's
+own help, policy and API pages (lines end with the source id).
+
+- Callouts: text 25 characters (12 double-width); up to 10 show; at
+  account, campaign or ad group level, and one callout at a finer level
+  stops every higher level serving, so account callouts vanish from a
+  group that has even one of its own [S18800]. Callout text may not
+  repeat from other callouts, ad text or sitelink text in the same group,
+  campaign or account, and carries no exclamation marks or attention
+  symbols [S18801].
+- Sitelinks: link text 25 characters; description lines are optional,
+  35 characters each, and both lines or neither [S18803]. Two sitelinks
+  with the same link text are refused even to different pages [S18802].
+  Sitelink URLs should match the ad's domain [S18802].
+- Auto-apply recommendations: account level only, off unless someone
+  opts in. It never raises a budget, but it can add broad match
+  keywords, turn on Search partners and Display expansion, and change
+  bidding targets. "Add responsive search ads" left auto-apply on
+  26 January 2026. Read the History tab and Change history for what
+  ran; a weekly email is available [S18804]. Audit step: untick every
+  item that changes reach or targets, unless the performance lead signs
+  it.
+- Search partners: a new Search campaign includes them by default;
+  untick "Include Google search partners" under Networks to opt out.
+  Partner clicks do not affect Quality Score, and Google says partner
+  clicks may not be highly targeted [S18805]. Since the full placement
+  report (Content suitability, site level) exists, read it before
+  deciding; a site shows when it has 5 impressions or any click or
+  conversion [S18806]. Starting point is in
+  [account settings](library/l2/google-account-campaign-settings.md).
+- Display Expansion on Search: the old setup spent unspent budget with
+  a 50% allocation. From October 2026 each channel takes a priority tier
+  (High or Low) and an optional daily budget cap; in February 2027 every
+  Search campaign with Display Expansion moves to this model, and spend
+  between Search, partners and Display may shift. To keep today's
+  behaviour set Display to Low with a 50% cap [S18807]. Check the date
+  of an audit against these two months.
+- Ad rotation: Optimize or Do not optimize. Smart Bidding forces
+  Optimize, and Google advises against Do not optimize for most
+  advertisers [S18808]. A test that needs even rotation uses an
+  experiment, not this setting.
+- Pause and remove: pause is reversible and stops charges; remove is
+  permanent. Resuming a campaign does not resume ad groups or keywords
+  paused on their own, so a restart list names each level [S18809].
+- Location and language ids: United Arab Emirates 2784, Arabic 1019,
+  English 1000, checked in Google's tables (CSV of 2026-10-06) [S18810].
+- Quality Score is a diagnostic from three components compared with
+  advertisers on the same search over 90 days. It is not an auction
+  input and not a KPI; do not set a target on it [S18811].
+- Not read: Meta's own pause and schedule help pages (the page ids tried
+  returned nothing); read the account when you rely on them
+  [unverified].

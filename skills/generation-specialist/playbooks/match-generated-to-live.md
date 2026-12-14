@@ -16,6 +16,17 @@ The live footage's technical data from the host's analysis (frame rate,
 resolution, codec, ratio), a still from the live scene, the light notes of
 the shoot, the edit plan, the shot's `accept` rows.
 
+## Choosing
+
+- Match in the prompt: light by key side, hour and shadow length taken
+  from the shoot note, with the live still as a style reference.
+- Match in the edit: conform the frame rate (declared as a re-time),
+  grain and grade by the Colourist.
+- Change the shot: a slow push-in between handheld live shots reads as
+  foreign.
+Near alternative: matching by adjective ("warm, cinematic"); never, it
+agrees with nothing in the live footage.
+
 ## Steps
 
 1. Read the live footage's numbers first: frame rate (24, 25, 30 fps),

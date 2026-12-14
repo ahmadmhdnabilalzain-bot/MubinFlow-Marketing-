@@ -91,3 +91,21 @@ data law [unverified]. Say what waits meanwhile.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+
+- Reply decides something: end with the next step, owner and date.
+- Our error: say it, give the fix, ask for nothing.
+- Two senior instructions disagree: the written, later and
+  contract-backed one wins; if equal, ask the managing-director agent
+  in writing before acting.
+- Client target unreachable: work back from the target and show the
+  gap in numbers.
+- A rule bars a step: decline the step in one sentence and offer the
+  nearest allowed alternative.
+
+## Traps
+
+- Ending on thanks with no next step.
+- Following the louder instruction.
+- Quoting a contract clause from memory.

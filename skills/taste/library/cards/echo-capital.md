@@ -56,3 +56,12 @@ watermark behind the text so that neither side is clear.
 - Derive patterns from the mark's geometry so they need no explanation.
 - Offer three or four front variants within one print run.
 - Keep one neutral (grey) as the anchor when the accent is a light colour.
+
+## Suits and does not suit
+
+- Suits: a young investment or advisory firm that wants attitude on the front
+  and facts on the back, with three or four variants in one run
+- Does not suit: a firm that must look established at once; patterns on the
+  front can read as playful
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

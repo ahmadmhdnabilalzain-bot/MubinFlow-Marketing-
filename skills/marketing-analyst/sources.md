@@ -840,7 +840,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-11
 - tier: P
-- supports: ads that reached no place in the EU are returned only if about
+- supports: ads shown in the UAE are returned only if about
   social issues, elections or politics; search by up to ten Page ids;
   needs an access token; rate-limit error 613
 
@@ -1461,3 +1461,475 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - tier: P
 - supports: _gl linker parameter, same tag id across domains, subdomain self-
   referrals
+## S14100
+- title: Simpson's Paradox (revised 2026)
+- publisher: Stanford Encyclopedia of Philosophy
+- url: https://plato.stanford.edu/entries/paradox-simpson/
+- published: 2026-06-06
+- retrieved: 2026-12-14
+- tier: P
+- supports: reversal on partitioning; split or pooled view depends on causal
+  structure not data alone; confounder versus mediator; do not condition on a
+  mediator for a net effect
+## S14101
+- title: Collection and configuration limits (Analytics Help)
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9267744
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: distinct events, sessions and events per user per day, event and
+  parameter name and value lengths, user properties, page_location limit, key
+  event name suffix
+## S14102
+- title: Data freshness (Analytics Help)
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/11198161
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: processing 24 to 48 hours, realtime minutes, standard intraday 2
+  to 6 hours, daily 12 hours or more
+## S14103
+- title: Email sender guidelines (Gmail)
+- publisher: Google Workspace Admin Help
+- url: https://support.google.com/a/answer/81126
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: SPF or DKIM for all senders, SPF DKIM DMARC above 5,000 a day,
+  spam rate below 0.3 per cent in Postmaster Tools, one-click unsubscribe
+  headers, PTR, TLS, DKIM 1024 bits
+## S14104
+- title: Set up Postmaster Tools
+- publisher: Gmail Help
+- url: https://support.google.com/mail/answer/9981691
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: add the DKIM or SPF domain, verify by TXT or CNAME record, up to
+  10 minutes, dashboards show only for verified domains, add users
+## S14105
+- title: Data API limits and quotas (Google Analytics)
+- publisher: Google for Developers
+- url: https://developers.google.com/analytics/devguides/reporting/data/v1/quotas
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: core, realtime, funnel quota categories, 14,000 tokens per project
+  per property per hour, server error quota, daily refresh midnight PST,
+  returnPropertyQuota
+## S14106
+- title: Set up and use consent mode (Analytics Help)
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9976101
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: basic versus advanced consent mode, cookieless pings, behavioural
+  and conversion modelling, tags blocked until consent give no modelled data
+## S14107
+- title: Data protection laws (UAE Government portal)
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/about-the-uae/digital-uae/data/data-protection-laws
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Federal Decree-Law 45 of 2021 in force 2 January 2022, consent as
+  the general basis, rights to correct and restrict, cross-border transfer
+  rules, UAE Data Office
+## S14108
+- title: Attribution models and data-driven attribution (Analytics Help)
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/10596866
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: data-driven attribution uses converting and non-converting paths,
+  counterfactual from holdback trials, reattribution up to 7 days, paid and
+  organic last click ignores direct, engaged view definition
+## S14109
+- title: Manage data freshness (Data Studio, formerly Looker Studio)
+- publisher: Google Data Studio Help
+- url: https://support.google.com/looker-studio/answer/7020039
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Google marketing connectors refresh every 12 hours and cannot
+  change, database connectors 1 to 50 minutes or 1 to 12 hours, product now
+  called Data Studio
+## S14110
+- title: Blend data (Data Studio, formerly Looker Studio)
+- publisher: Google Data Studio Help
+- url: https://support.google.com/looker-studio/answer/9061420
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: up to five sources and five tables per blend, left outer join,
+  five join operators and union, date range and filters on blend tables
+## S14111
+- title: Inverted Pyramid: Writing for Comprehension
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/inverted-pyramid/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: most important point first, rank secondary information, front-load
+  headings and first sentences, summary or highlights list
+## S14112
+- title: Dashboards: Making Charts and Graphs Easier to Understand
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/dashboards-preattentive/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: operational versus analytical dashboards, at-a-glance single view,
+  length and 2D position as the accurate quantitative encodings, preattentive
+  attributes
+## S14113
+- title: Sample sizes required (e-Handbook of Statistical Methods)
+- publisher: NIST
+- url: https://www.itl.nist.gov/div898/handbook/prc/section2/prc222.htm
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: sample size depends on alpha, beta and the standard deviation; no
+  correct answer without assumptions
+## S14114
+- title: Bounce rate and engagement rate (Analytics Help)
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/12195621
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: engaged session over 10 seconds, key event or 2 or more views;
+  bounce rate is the complement of engagement rate; metrics not in reports by
+  default; session_start excluded
+## S14115
+- title: About A/B testing for Meta Ads
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/1738164643098669
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: versions shown to separate audience segments so nobody sees both,
+  same budget in both, hypothesis first, informal on-off testing not
+  recommended
+## S14116
+- title: RICE: Simple prioritization for product managers
+- publisher: Intercom
+- url: https://www.intercom.com/blog/rice-simple-prioritization-for-product-managers/
+- published: 2018-01-05
+- retrieved: 2026-12-14
+- tier: P
+- supports: reach times impact times confidence over effort, confidence 100 80
+  50 per cent, impact scale 3 2 1 0.5 0.25, effort in person-months
+## S14117
+- title: LLM01: Prompt Injection (OWASP GenAI Security Project)
+- publisher: OWASP
+- url: https://genai.owasp.org/llmrisk/llm01-prompt-injection/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: direct and indirect injection, seven mitigations: constrain
+  behaviour, validate output format, filter, least privilege, human approval,
+  segregate external content, adversarial testing; unclear any method fully
+  prevents
+## S14118
+- title: About impression share (Google Ads Help)
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/2497703
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: impression share is impressions over estimated eligible
+  impressions, estimated from competitive auctions, small fluctuations not
+  necessarily actionable, search partners excluded, 24 to 48 hour processing
+## S14119
+- title: About average daily budgets (Google Ads Help)
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/6385083
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: daily spend can reach two times the average daily budget, monthly
+  limit 30.4 times, spend optimised across days
+## S14120
+- title: Scheduling queries (BigQuery)
+- publisher: Google Cloud
+- url: https://cloud.google.com/bigquery/docs/scheduling-queries
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: schedule converted to UTC without daylight saving, run_time and
+  run_date parameters in UTC, destination table templating by run_date
+## S14121
+- title: Analytics Intelligence: automated and custom insights
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9443595
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: up to 50 custom insights per property, hourly daily weekly monthly
+  evaluation, hourly web only, has anomaly condition, email notifications,
+  insights kept one year
+## S14122
+- title: Quotas for Google Services (Apps Script)
+- publisher: Google for Developers
+- url: https://developers.google.com/apps-script/guides/services/quotas
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: script runtime 6 minutes, triggers total runtime 90 minutes
+  consumer and 6 hours Workspace, URL fetch 20,000 and 100,000 a day, custom
+  function 30 seconds
+## S14123
+- title: Thematic analysis of qualitative data
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/thematic-analysis/
+- published: 2022-08-17
+- retrieved: 2026-12-14
+- tier: P
+- supports: a theme emerges when related findings recur across sources; coding
+  observations; risks of superficial analysis and ignoring conflicting data;
+  set goals for the analysis
+## S14124
+- title: Configure the model (Meridian)
+- publisher: Google for Developers
+- url: https://developers.google.com/meridian/docs/user-guide/configure-model
+- published: 2026-10-28
+- retrieved: 2026-12-14
+- tier: P
+- supports: ModelSpec defaults: max_lag 8, geometric adstock, log_normal media
+  effects, ROI prior LogNormal(0.2, 0.9), roi calibration, holdout ratio,
+  knots, AKS
+## S14125
+- title: Set the max_lag parameter (Meridian)
+- publisher: Google for Developers
+- url: https://developers.google.com/meridian/docs/advanced-modeling/set-max-lag-parameter
+- published: 2026-10-28
+- retrieved: 2026-12-14
+- tier: P
+- supports: geometric 2 to 10 periods, binomial 4 to 20, mixed 4 to 20,
+  smaller max_lag improves convergence and lowers variance
+## S14126
+- title: Best practices to avoid sending PII (Analytics Help)
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/6366371
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: URL path and parameters free of PII, data redaction removes emails
+  best effort and chosen query parameters on web streams, user-entered search
+  and form text, data import
+## S14127
+- title: Minimize duplicate key events with transaction IDs (Analytics Help)
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/12313109?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: transaction ID deduplicates purchases, must be unique per order,
+  empty string deduplicates all, static value undercounts, no personal data in
+  the ID
+## S14128
+- title: Postmortem Culture: Learning from Failure (Site Reliability
+  Engineering)
+- publisher: Google SRE
+- url: https://sre.google/sre-book/postmortem-culture/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: postmortem as record of incident, impact, mitigation, root causes
+  and follow-up; define criteria beforehand; blameless; review for
+  completeness of impact and depth of root cause
+## S14129
+- title: Confidence intervals for a proportion (e-Handbook of Statistical
+  Methods)
+- publisher: NIST
+- url: https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Wilson method for proportions, recommended by Brown Cai and
+  DasGupta and Agresti and Coull, from inverting the hypothesis test
+## S14130
+- title: Cohen's kappa
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Cohen%27s_kappa
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: agreement corrected for chance, Landis and Koch bands, magnitude
+  guidelines contested, prevalence and number of codes affect kappa
+## S14131
+- title: Files you can store in Google Drive (limits)
+- publisher: Google Drive Help
+- url: https://support.google.com/drive/answer/37603
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Sheets up to 20 million cells or 100MB, cells over 50,000
+  characters removed on Excel conversion, Connected Sheets 200k pivot rows and
+  500k extract rows
+## S14132
+- title: Detection of outliers (e-Handbook of Statistical Methods)
+- publisher: NIST
+- url: https://www.itl.nist.gov/div898/handbook/eda/section3/eda35h.htm
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: outlier may be bad data or real variation, do not simply delete,
+  labelling accommodation identification, masking and swamping, robust
+  techniques
+## S14133
+- title: CausalImpact: inferring causal impact using Bayesian structural
+  time-series models
+- publisher: Google
+- url: https://google.github.io/CausalImpact/CausalImpact.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: controls must not be affected by the intervention, control
+  relationship stable after the pre-period, standardize.data default,
+  prior.level.sd 0.01, nseasons for day-of-week, bsts custom models
+## S14134
+- title: Holm-Bonferroni method
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Holm%E2%80%93Bonferroni_method
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: step-down procedure controlling family-wise error rate, sorted
+  p-values against alpha over m minus k, uniformly more powerful than
+  Bonferroni, no independence needed
+## S14135
+- title: Probability calibration (scikit-learn user guide)
+- publisher: scikit-learn
+- url: https://scikit-learn.org/stable/modules/calibration.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: calibration curves as reliability diagrams, Brier score and log
+  loss assess calibration and refinement together, a lower Brier loss does not
+  necessarily mean better calibration
+## S14136
+- title: Key events (Analytics Help)
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9267568
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: any event can become a key event, key event metrics in reports,
+  Google Ads conversions created from key events for consistent counts, Ads
+  conversions not in standard GA reports
+## S14137
+- title: Set up Conversion Lift based on users (Google Ads Help)
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/12005564?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: at least 1,000 observed conversions a month, minimum campaign
+  budget USD 5,000, studies 7 days minimum and over 14 recommended, certainty
+  50 to 95 per cent, 90 per cent target
+## S14138
+- title: Set up Conversion Lift based on geography (Google Ads Help)
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/14097193?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: geo-split lift, minimum detectable iROAS, feasibility status high
+  medium low, budget recommendation, higher budget than user-based
+## S14139
+- title: BigQuery Export (Analytics Help)
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9358801
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: standard property daily export limit 1 million events, daily
+  export mid-afternoon in property time zone, streaming best effort,
+  events_intraday staging table, user attribution may lag 24 hours
+## S14140
+- title: VAT (Federal Tax Authority)
+- publisher: UAE Federal Tax Authority
+- url: https://tax.gov.ae/en/taxes/vat.aspx
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: page lists VAT at 5% (AED); VAT basis to be stated on every
+  revenue figure
+## S14141
+- title: Public holidays (UAE Government portal)
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/public-holidays-and-religious-affairs/public-holidays
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Eid Al Fitr 1 to 3 Shawwal (4 days), Eid Al Adha 10 to 12 Dhu Al
+  Hijjah, Hijri New Year, National Day 2 and 3 December, Islamic holidays by
+  moon sighting, page dated 29 Oct 2026
+## S17511
+- title: Analytics collection and configuration limits (GA4)
+- publisher: Google
+- url: https://support.google.com/analytics/answer/9267744
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: event name 40 characters; 25 event parameters; parameter value
+  100 characters; 25 user properties; 100,000 events per user per day
+## S17512
+- title: Data API quotas (Google Analytics)
+- publisher: Google
+- url: https://developers.google.com/analytics/devguides/reporting/data/v1/quotas
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: standard property core tokens 200,000 a day, 40,000 an hour,
+  14,000 an hour per project
+## S17513
+- title: Search Console API data limits and usage limits
+- publisher: Google
+- url: https://developers.google.com/webmaster-tools/v1/how-tos/all-your-data
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Search Analytics exposes at most 50,000 rows a day per search
+  type, 25,000 rows a request; per-site 1,200 queries a minute
+## S17514
+- title: Blend data (Looker Studio, how blends work)
+- publisher: Google
+- url: https://support.google.com/looker-studio/answer/9061420
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: up to five data sources and five tables in a blend
+## S17515
+- title: BigQuery Export (GA4)
+- publisher: Google
+- url: https://support.google.com/analytics/answer/9358801
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: standard properties have a daily export limit of 1 million
+  events; daily and streaming exports
+## S17516
+- title: Files you can store in Google Drive (Sheets cell limit)
+- publisher: Google
+- url: https://support.google.com/docs/answer/37603
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: spreadsheets up to 20 million cells or 100 MB
+## S17517
+- title: About phone call conversion tracking (Google Ads Help)
+- publisher: Google
+- url: https://support.google.com/google-ads/answer/6100664
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: calls from ads count when they last at least the minimum call
+  length; default 60 seconds; lowering to 15 or 30 seconds counts more
+  calls; call reporting must be on

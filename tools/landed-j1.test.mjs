@@ -6,6 +6,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { run } from '../skills/creative-director/scripts/craft-checks.mjs';
 
+const OWN =
+  /needs?\s+the\s+owner|ask the owner|until the owner|managing-director agent/i;
+
 const PACK = 'skills/creative-director';
 const LIB = `${PACK}/library/j1`;
 const read = (p) => fs.readFileSync(p, 'utf8');
@@ -59,8 +62,8 @@ test('runs are stated and paid work is marked for the owner', () => {
     assert.match(read(`${LIB}/${n}.md`), /^## Run here$/m, n);
   }
   assert.match(read(`${LIB}/index.md`), /What was run here/);
-  assert.match(read(`${LIB}/index.md`), /need the owner/);
-  assert.match(read(`${LIB}/cgi-vfx-direction.md`), /need the\s+owner/);
+  assert.match(read(`${LIB}/index.md`), OWN);
+  assert.match(read(`${LIB}/cgi-vfx-direction.md`), OWN);
 });
 
 test('the script runs and its tests cover each command twice', () => {

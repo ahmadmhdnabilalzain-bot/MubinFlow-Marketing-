@@ -795,7 +795,8 @@
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: P
-- supports: -23.0 LUFS target, 0.5 LU tolerance, true peak -1 dBTP
+- supports: -23.0 LUFS target, 1.0 LU where not practical (live), 0.2 LU
+  QC meter error, true peak -1 dBTP (V5, November 2023)
 ## S7701
 - title: Loudness normalization
 - publisher: Spotify for Artists
@@ -1156,3 +1157,207 @@
 - supports: one approver decides; driver gathers and sets the date; contributors
   advise without a vote; informed are told after; the McKinsey 25 per
   cent figure is the vendor's claim
+## S13409
+- title: Arabic Script Layout Requirements (alreq)
+- publisher: W3C
+- url: https://www.w3.org/TR/alreq/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: Arabic lines align right; justify by word space, intra-word space,
+  wider glyphs, kashida and ligatures; ZWJ recommended and TATWEEL not
+  recommended to force joining; digit sets differ by region
+## S13410
+- title: Advertising Standards, introduction and policies on business assets
+- publisher: Meta Transparency Center
+- url: https://transparency.meta.com/policies/ad-standards/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: ads using deceptive or misleading practices are prohibited; branded
+  content must be tagged with the branded content tool; business assets
+  must meet inauthentic behaviour rules; flagged accounts may need
+  verification
+## S13411
+- title: Misrepresentation and enabling dishonest behaviour, Google Ads policies
+- publisher: Google Ads Policy Help
+- url: https://support.google.com/adspolicy/answer/6008942
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: offers that are not actually available, hidden charges, phishing and
+  false identity are misrepresentation; services that artificially
+  inflate traffic are not allowed
+
+## S15240
+- title: Copy testing
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Copy_testing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: the 1982 PACT principles of a good copy testing system; day-after
+  recall found unrelated to sales in P&G and Wharton reviews;
+  automated copy tests use a Z-test
+  [unverified: the 1982 journal text refuses automated reads, 14 Dec 2026]
+
+## S15241
+- title: Unique selling proposition
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Unique_selling_proposition
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: Reeves: each ad makes one specific proposition the competition
+  cannot or does not offer, strong enough to move the masses
+  [unverified: Reeves 1961 is not open; blogs quote the same three parts]
+
+## S15242
+- title: Three-act structure
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Three-act_structure
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: setup, confrontation, resolution; inciting incident; first plot
+  point; dramatic question answered at the climax
+## S15244
+- title: Brand architecture
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Brand_architecture
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: three levels: corporate or umbrella, endorsed or sub-brand,
+  individual product brand; branded house against house of brands
+## S15245
+- title: Fast-moving consumer goods
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Fast-moving_consumer_goods
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: FMCG buying is frequent, low engagement and low price; high volume
+  and distribution; a subset of consumer packaged goods (US shelf
+  figures not used)
+
+## S15246
+- title: System icons, Material Design 2
+- publisher: Google
+- url: https://m2.material.io/design/iconography/system-icons.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 24 dp icon, 20 dp live area, keylines square 18 and circle 20 dp,
+  2 dp stroke, 48 dp touch target, on whole pixels
+## S15247
+- title: App icons, Human Interface Guidelines (changed 28 October 2026)
+- publisher: Apple
+- url: https://developer.apple.com/design/human-interface-guidelines/app-icons
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: layout 1024 px iOS and visionOS, 1088 watchOS, 800 by 480 tvOS;
+  vector layers; text only when essential; system adds effects;
+  sRGB, Gray Gamma 2.2, Display P3
+## S15248
+- title: Logo, logomark, logotype, Fonts Knowledge glossary
+- publisher: Google Fonts
+- url: https://fonts.google.com/knowledge/glossary/logo_logomark_logotype
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: logo is logomark plus logotype; a logotype is a custom setting or
+  bespoke lettering, not the name typed; the logomark suits an
+  avatar
+## S15249
+- title: Lockup, Fonts Knowledge glossary
+- publisher: Google Fonts
+- url: https://fonts.google.com/knowledge/glossary/lockup
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: a lockup is a fixed arrangement of elements; size, spacing and
+  position are part of it
+## S17300
+- title: About A/B testing for Meta Ads
+- publisher: Meta Business Help Centre
+- url: https://www.facebook.com/business/help/1738164643098669
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: an A/B test splits the audience so nobody sees both
+  versions; start from a hypothesis before choosing the variable;
+  variables include image, text, audience, placement; Meta advises
+  against informal tests by switching ad sets on and off, which
+  gives inefficient delivery and unreliable results
+
+## S19150
+- title: Little, John D. C. (biography and 1961 paper)
+- publisher: INFORMS
+- url: https://www.informs.org/Explore/History-of-O.R.-Excellence/INFORMS-Award-Namesakes/Little-John-D.-C
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Little's Law L = lambda W: average number in a queueing system
+  equals average arrival rate times average wait; proved in Operations
+  Research 9(3), 1961, 383-401
+
+## S19151
+- title: The Science and Magic of Brand Architecture (2019)
+- publisher: American Marketing Association
+- url: https://www.ama.org/marketing-news/the-science-and-magic-of-brand-architecture/
+- published: 2019-12-02
+- retrieved: 2026-12-14
+- tier: P
+- supports: brand architecture is the organisational strategic framework of
+  a brand's complete offering; portfolio architecture covers brands and
+  sub-brands. Branded house and house of brands are not named on it
+  [judgment]
+
+## S20500
+- title: Conceptualizing, Measuring, and Managing Customer-Based Brand
+  Equity (Journal of Marketing 57(1), 1993)
+- publisher: Keller, Stanford GSB and SAGE abstract pages
+- url: https://www.gsb.stanford.edu/faculty-research/working-papers/conceptualizing-measuring-managing-customer-based-brand-equity
+- published: 1993-01
+- retrieved: 2026-12-14
+- tier: P
+- supports: customer-based brand equity is the differential effect of brand
+  knowledge on consumer response to the marketing of the brand, against a
+  fictitious or unnamed version of the product
+
+## S20501
+- title: ISO 10668:2010 Brand valuation, requirements for monetary brand
+  valuation
+- publisher: ISO
+- url: https://www.iso.org/standard/46032.html
+- published: 2010-09
+- retrieved: 2026-12-14
+- tier: P
+- supports: sets requirements for procedures and methods of monetary brand
+  value measurement; a framework of objectives, bases, approaches and
+  methods of valuation and reporting; confirmed 2023, to be revised; the
+  standard text is paid and was not read
+
+## S20502
+- title: The Poetics of Aristotle, chapter VII (translation, Project
+  Gutenberg)
+- publisher: Project Gutenberg
+- url: https://www.gutenberg.org/cache/epub/1974/pg1974.txt
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: a whole is that which has a beginning, a middle and an end; a
+  plot must neither begin nor end at haphazard
+
+## S20503
+- title: Fast-Moving Consumer Goods (FMCG) Industry: Definition, Types
+- publisher: Investopedia
+- url: https://www.investopedia.com/terms/f/fastmoving-consumer-goods-fmcg.asp
+- published: 2014-08-08
+- retrieved: 2026-12-14
+- tier: S
+- supports: FMCGs are low-cost, high-volume products that sell quickly,
+  bought often, consumed rapidly, low engagement; part of consumer
+  packaged goods; a trade article, not a standard

@@ -71,7 +71,7 @@ build from step 5; the gate from "Quality gate"; the note from
   code when a requirement is named that the platform cannot meet.
 - Build or buy a service (auth, email, search): buy when the client
   cannot patch and monitor; build when the vendor's price or data
-  rules fail the client. Any recurring price needs the owner's
+  rules fail the client. Any recurring price needs the client's
   approval.
 - Cache or live: money, stock and personal data live; content caches.
 - Rewrite or repair an old build: repair when the defects are under about a
@@ -121,3 +121,17 @@ roles and AI: 15 days and up. State the range in the estimate.
 
 Worked examples: [Rimal order flow](rimal-order-webhook-email.md),
 [Safina booking app](safina-booking-app-engineering.md).
+
+## Choosing
+
+- **Platform with a theme edit, a static or island framework, or an app
+  framework**: climb only when the brief names a requirement the lower
+  rung cannot meet (sign-in, live data, many content types).
+- **Buy or build** auth, email and search: buy when the client cannot
+  patch and monitor; build when the vendor's price or data rules fail.
+  A recurring price goes to the managing-director agent.
+- **Tests**: unit tests for maths and validators, one end-to-end test
+  per money path; not a test for every component.
+- **Does not fit**: a one-page campaign site; use
+  [landing page build](../../playbooks/landing-page-build.md).
+- **Trap**: a stack nobody named can edit and deploy in a year.

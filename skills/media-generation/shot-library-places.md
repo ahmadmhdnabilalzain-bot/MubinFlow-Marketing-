@@ -78,3 +78,15 @@ the Gulf reader of the reader panel. A piece that is only pretty in one frame
 fails the scoring sheet's lines 9 to 11.
 
 ## Sound: sound-finish.md.
+
+## Choosing
+
+- A listed property: real photographs and footage lead; a generated shot is
+  only mood around them (a sky, a light change), never the unit.
+- A restaurant interior with real photographs: image to video from the
+  client's photograph with one slow push; a text-to-video "restaurant" is a
+  stranger's restaurant.
+- A service (a clinic, a home visit): people are likenesses; use silhouettes,
+  hands-free detail shots or stock with a release, and keep the claim in the
+  renderer's words.
+- Several fit: pick the shot that adds no new object to the real place.

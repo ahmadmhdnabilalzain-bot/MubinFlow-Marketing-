@@ -6,7 +6,9 @@ data tables.
 Map: navigation from "Navigation"; cards from "Cards"; lists from
 "Lists"; tables from "Tables".
 
-Verified: 2026-12-13
+Verified: 2026-12-14. Read today: Miller's Law (7 plus or minus 2 as working
+memory, not a design target) [S48], Jakob's Law [S47]; MDN hover media feature
+[S77] and scroll-padding [S81]; WCAG non-text contrast [S8].
 
 ## Navigation
 
@@ -69,3 +71,24 @@ Verified: 2026-12-13
 - Sorting arrows are buttons with names; the sort state is in text for a
   screen reader.
 - Empty and loading rows: see [states](modals-and-states.md).
+
+## Choosing
+
+- Top bar with items: fits 5 to 7 destinations on desktop. A menu
+  button that opens a sheet fits phones.
+- Bottom tabs: fit an app with 3 to 5 daily sections ([thumb zones](
+  ../phone/thumb-zones-and-targets.md)). Does not fit a content site.
+- Cards against rows: cards fit mixed media and browsing; rows fit
+  scanning, comparing and sorting. For more than about 20 items,
+  choose rows with filters.
+- Table against cards on phones: a table fits columns the user
+  compares; below 640 px turn each row into a stacked block with its
+  labels, or keep the first column fixed with horizontal scroll on a
+  clearly marked area. Never shrink text under 14 px to fit.
+- Pagination against infinite scroll: pagination fits goals and
+  footers; infinite scroll fits a feed with no end goal. Add a "load
+  more" button as the safe middle.
+
+Traps: a whole card as a link with a second link inside it; a table
+with no header row marked; a sticky header that eats 25 per cent of a
+landscape phone.

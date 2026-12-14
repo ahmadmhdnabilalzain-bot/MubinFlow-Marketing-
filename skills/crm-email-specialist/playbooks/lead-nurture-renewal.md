@@ -92,3 +92,15 @@ Three to five days.
 
 Guidance for marketers, not legal advice. On a matter of law the system
 leaves the claim out until the client's lawyer answers in writing.
+
+## Choosing
+
+- Annual contract clients: 60, 30, 7 days before renewal, 1 day after,
+  with the account manager's call outside the stream.
+- Lead-generation, short cycle: speed to first reply beats nurture;
+  fix the response first.
+- Long B2B cycle: the [B2B framework](../frameworks/b2b-long-cycle-nurture.md).
+- Renewal with a price change: the account manager owns the talk; the
+  email carries dates and the link, never a negotiation.
+- Auto-renewing subscription: consumer rules on notice apply; the
+  client's lawyer confirms wording before the reminder is built.

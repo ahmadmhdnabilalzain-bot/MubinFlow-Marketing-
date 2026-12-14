@@ -22,6 +22,18 @@ and profile links of the reviewers; when you first saw the rise and when
 the demand came; any earlier attempt. [S45] Store it in the client's
 system. Done when the Account Manager has the folder.
 
+## What Google's pages say today (read 2026-12-14)
+
+- The extortion form is for a direct demand for money or favours; a
+  wave of one-stars with no demand goes through the ordinary report.
+  [S19304]
+- Evidence Google asks for: screenshots with date, time and the
+  sender's contact, links to each review, the date you first saw the
+  rise and the date of the first demand. [S19304]
+- Report statuses: Decision pending; Report reviewed - no policy
+  violation; Escalated - check your email. One appeal, up to 10
+  reviews at a time. [S19303]
+
 ## What you do not do
 
 - Do not pay, answer the demand, bargain, or offer anything. Google says
@@ -76,3 +88,33 @@ before use.
 - A "just this once" payment.
 - Flags with the reason "unfair".
 - No evidence kept because the email was deleted in anger.
+
+## Advanced method: the evidence folder as a form
+
+Fix the folder's contents: the demand with sender details and times;
+the review links with reviewer profile links; the first-seen time of
+the rise; a daily count of new one- and two-star reviews for the last
+30 days (from the owner's own dashboard); earlier attempts. The count
+shows the pattern (a rise with no text, from profiles with no history)
+that Google lists as a flag [S45]. A folder with no baseline count
+cannot show a rise.
+
+## Traps
+
+- Replying to reviewers one by one: it feeds the thread and offers a
+  hook for the attacker.
+- Offering a free service to a reviewer for removal: prohibited [S9].
+- Flagging as "off topic" what is rating manipulation: use the reason
+  that fits each review [S45].
+- Letting the brand account post about it before the client decides.
+- Paying to stop it: never.
+
+## Choosing
+
+- A demand for money: level 4, phone, extortion form with evidence.
+  Not a reply to the sender.
+- A run of one-stars with no text and no demand: flag in the
+  Reviews Management Tool, level 3. Not extortion form.
+- A genuine bad review among the run: a normal complaint reply to
+  that one only. Not a blanket reply.
+- A competitor suspected: record it as an observation; do not accuse.

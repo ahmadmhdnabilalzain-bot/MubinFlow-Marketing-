@@ -2119,3 +2119,190 @@
 - retrieved: 2026-12-13
 - tier: P
 - supports: LGPL-3.0; receives live capture from Rokoko Studio
+
+## S13920
+- title: bpy 5.3.1 and Blender 4.0.2 compared on one probe script
+- publisher: Blender Foundation (PyPI bpy; distribution Blender package)
+- url: https://pypi.org/project/bpy/5.3.1/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: API differences between 4.0.2 and 5.3.1 run 2026-12-14; operators
+  read from RNA
+
+## S13921
+- title: bpy 5.3.1 identifiers and Cycles measurements, run 2026-12-14
+- publisher: Blender Foundation
+- url: https://pypi.org/project/bpy/5.3.1/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: names checked against bpy.types; Cycles timings and errors on 4
+  CPU cores
+
+## S13922
+- title: GitHub repository search API, licence and last push
+- publisher: GitHub
+- url: https://docs.github.com/en/rest/search/search
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: licence field and pushed date of 44 repositories read 2026-12-14
+
+## S13923
+- title: Flamenco render management documentation
+- publisher: Blender Foundation
+- url: https://flamenco.blender.org/usage/quickstart/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: GPL-3.0, Manager and Workers, shared storage, job types in
+  JavaScript
+
+## S13924
+- title: ElevenLabs convert with timestamps reference
+- publisher: ElevenLabs
+- url: https://elevenlabs.io/docs/api-reference/text-to-speech/convert-with-timestamps
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: alignment and normalized_alignment field names
+
+## S13926
+- title: RunPod GPU pricing
+- publisher: RunPod
+- url: https://www.runpod.io/pricing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: hourly prices of 4090, L40S, A100 PCIe and 5090 read 2026-12-14
+
+## S13931
+- title: List of refractive indices
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/List_of_refractive_indices
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: water 1.333; crown glass 1.50 to 1.54
+
+## S19000
+- title: Bevel Modifier
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/bevel.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: width types incl. Absolute, limit methods, miters, segments
+
+## S19001
+- title: Subdivision Surface Modifier
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/subdivision_surface.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: levels, memory warning, limit surface, quality
+
+## S19002
+- title: Boolean Modifier
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/booleans.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Float, Exact, Manifold solvers and options
+
+## S19003
+- title: Solidify Modifier
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/solidify.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: simple and complex modes, thickness, local scale
+
+## S19004
+- title: Weld Modifier
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/weld.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: mode All and Connected, distance
+
+## S19005
+- title: FFmpeg filters documentation, noise filter
+- publisher: FFmpeg
+- url: https://ffmpeg.org/ffmpeg-filters.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: noise filter strength range 0 to 100, flags a p t u
+
+## S19006
+- title: bpy 5.3.1 (Blender as a Python module), run and introspected
+- publisher: PyPI, Blender Foundation
+- url: https://pypi.org/project/bpy/5.3.1/
+- published: 2026
+- retrieved: 2026-12-14
+- tier: P
+- supports: F-modifier types, String to Curves outputs, particle
+  physics types, material cull property, new light soft size, Cycles
+  and EEVEE defaults, camera defaults, Ocean modifier defaults
+
+## S19007
+- title: SMPL model licence
+- publisher: Max Planck Institute for Intelligent Systems
+- url: https://smpl.is.tue.mpg.de/modellicense.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: non-commercial use only; commercial licence via Meshcapade
+
+## S19008
+- title: Cell Fracture 0.2.1 (extension source and manifest)
+- publisher: Blender Extensions platform
+- url: https://extensions.blender.org/add-ons/cell-fracture/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: GPL-3.0-or-later, Blender 4.2 and later, operator
+  name and option ranges and defaults read from the source
+
+## S19009
+- title: Understanding SC 2.3.1, Three Flashes or Below Threshold
+- publisher: W3C
+- url: https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: no more than three flashes in any one second
+
+## S19010
+- title: FFmpeg filters documentation, xfade filter
+- publisher: FFmpeg
+- url: https://ffmpeg.org/ffmpeg-filters.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: xfade input rules, transitions, duration 0 to 60 seconds
+
+## S19011
+- title: FFmpeg 6.1.1 run: prores_ks 4444 and libvpx-vp9 alpha output
+- publisher: FFmpeg
+- url: https://ffmpeg.org/ffmpeg-codecs.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: command lines run on a half-transparent test card; the
+  probe results quoted in b4-logo-and-type-3d.md
+
+## S19012
+- title: Rhubarb Lip Sync README
+- publisher: Daniel Wolf, GitHub
+- url: https://github.com/DanielSWolf/rhubarb-lip-sync
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: recognizers, dialog file formats, extended shapes option

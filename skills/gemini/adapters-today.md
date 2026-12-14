@@ -1,7 +1,8 @@
 # The product's adapters
 
-Read from the repository on 2026-12-10: `packages/viewer-av` (the viewer
-that watches and hears) and `packages/media-gen` (`google-film.ts`,
+Read from the repository on 2026-12-10 and 2026-12-14:
+`packages/viewer-av` (the viewer that watches and hears) and
+`packages/media-gen` (`google-film.ts`,
 `google-image.ts`, `google-common.ts`, `prices-google.ts`). Facts about
 Google are in the other files; this file is what the code does.
 
@@ -116,6 +117,47 @@ viewer's cap, and its estimate with it, is a later code unit.
 When a row here is fixed in code, edit this file the same day. When the
 price table is re-read, change the date in this file and in
 `prices-and-quotas.md`.
+
+## Code added since the first reading (read 2026-12-14)
+
+In `packages/media-gen/src`, each file's own header says what pages it
+was written from and on what date:
+
+- `google-current-image.ts`: Nano Banana 3 (`gemini-nano-banana-3`),
+  from the image and pricing pages of 2026-12-11: sizes 1K to 8K (8K
+  needs `v1beta` and a client timeout of 300 s or more), 14 ratios,
+  thinking minimal, medium or high, up to 14 references, background
+  `auto`, `transparent` (png only) or `opaque`, an upscale task of 1
+  to 14 images, SynthID on every picture. It records two gaps: how
+  Arabic lettering renders, and the input tokens one reference costs.
+- `google-current-veo.ts`: makes no call. The Veo 3.1 preview models
+  on the Gemini API were shut on 22 October 2026 and point to Omni;
+  the GA Veo models are on Google Cloud, with fixed quota and
+  English-only prompts, which this key cannot reach. A Veo request
+  gets a refusal in plain words.
+- `prices-google-current.ts`: the paid-tier prices as micros a token,
+  read 2026-12-11.
+- `stt-gemini.ts`, `stt-compare.ts`, `stt-run.ts`: Gemini
+  transcription as a second reading beside Scribe. Audio goes inline
+  (20 MB a request including the prompt); word times come back as JSON
+  and every time is checked on reading. The comparison reports where
+  the two transcripts part; it never picks a winner, and Scribe's
+  words are the ones used. The pages list only `ar-EG` for Arabic, so
+  agreement on Gulf speech is a cross-check, not proof.
+
+## Choosing
+
+- A Veo brief: refuse and use Omni; do not plan a Veo call on this
+  key.
+- A picture brief needing transparency or 4K: Nano Banana 3 route,
+  with the timeout set; for 8K, send the longer timeout and expect it.
+- Transcribing a client audio: Scribe first, Gemini as the cross-check
+  only where the stakes justify a second paid read (a legal or price
+  line); otherwise one reading.
+- A price in a plan: the dated table decides; if the table is past 30
+  days old the router refuses, so re-read the page and report the
+  delta.
+
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.

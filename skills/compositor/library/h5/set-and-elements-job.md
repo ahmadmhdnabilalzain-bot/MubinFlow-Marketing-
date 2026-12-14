@@ -25,6 +25,16 @@ or added elements (haze, particles, smoke, crowd). Read
 7. Add the labels the platform or the law needs
    (`frameworks/content-credentials-handback.md`).
 
+## Choosing
+
+- Card: a locked camera. Projection: a small move. 3D: a camera that
+  moves through the set; cards slide above about 10 degrees.
+- Plate of the real thing: when the picture claims a real place. CC0 or
+  licensed element: atmosphere, read the page today. Render: when no
+  plate fits.
+- Near alternative: a generated background; not where a sign must read
+  or a place is named.
+
 ## Quality gate
 
 - Sky and plate share the sun side and hardness.

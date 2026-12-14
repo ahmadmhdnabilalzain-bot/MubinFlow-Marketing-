@@ -1,5 +1,8 @@
 # Growth models: funnel, flywheel, loops
 
+Verified: 2026-12-14 (method file; the Choosing and traps sections added
+today are the agency's own judgment, no vendor page governs it).
+
 ## When to use
 
 Choosing the picture of how the business grows, which drives what the
@@ -45,6 +48,27 @@ convert better than Al Ain's 4.1 with 73. The weakest link is review
 velocity in Al Ain: plan a post-job message asking for a review and track
 reviews per month. Annual contracts (average AED 1,450) turn the
 31% repeat rate into planned demand.
+
+## Choosing
+
+- Acquisition-led business with a clear funnel (shop, clinic, course):
+  the funnel, with a rate per step and a forecast. Does not fit: a
+  business whose growth is mostly repeat or referral.
+- Service or subscription with strong repeat: the flywheel; find the
+  slowest measured link and fix that first. Near alternative: a loop
+  where one output feeds the next input.
+- Local search and marketplaces: the review-ranking loop; measure each
+  link (reviews a month, ranking, calls).
+- B2B committee sale: the account list and stages; not a funnel of
+  anonymous visitors.
+- Client has no numbers for any link: pick the funnel (the one with
+  data) and mark loops as hypotheses.
+
+## More traps
+
+- Drawing a loop with no measured conversion at one link.
+- Using the funnel for a business that grows by referral and then cutting
+  the referral work as "not in the model".
 
 ## Failure modes
 

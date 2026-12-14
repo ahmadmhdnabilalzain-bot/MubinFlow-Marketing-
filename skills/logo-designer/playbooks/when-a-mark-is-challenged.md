@@ -17,7 +17,7 @@ itself, kept as received.
 
 1. Acknowledge in two lines and promise a written account within the
    working day. Admit nothing, deny nothing, blame no one. Done when
-   the owner has the two lines and the time of the account.
+   the client has the two lines and the time of the account.
 2. Write the facts from the record, in order, with dates: what the
    field sheet listed, the rating given, what the client signed, the
    revision used. Quote the sheet; do not remember it. Done when each
@@ -25,7 +25,7 @@ itself, kept as received.
 3. Say once what the studio does not do: a studio gives no legal
    opinion. The words "clears", "free of infringement", "safe",
    "no risk" and "different enough" are not written to anyone. The
-   owner sends the letter to their own counsel today. Done when the
+   client sends the letter to their own counsel today. Done when the
    reply names counsel as the owner of that question.
 4. Run the gap analysis on a copy of the two marks side by side
    (the form below): shape, count,
@@ -35,7 +35,7 @@ itself, kept as received.
 5. Test the "ten per cent" ask on paper. A small change to the same
    form keeps the same idea, and the same idea is what a letter
    complains about. Say that a nudge is not a fix and that no
-   percentage is promised or measured. Done when the owner has the
+   percentage is promised or measured. Done when the client has the
    reason in one sentence and an alternative in the next.
 6. Offer one new idea found in the name, with its test plan
    (concept, build, the test sheet rows, the shelf beside the
@@ -61,7 +61,7 @@ describes two pictures and gives no legal view.
 # Gap analysis
 
 - Client mark: name, version, date signed
-- Other mark: owner, where it was seen, date seen
+- Other mark: its owner, where it was seen, date seen
 - Prepared by: `logo-designer`; date
 - Status: facts from the record; not legal advice
 
@@ -101,7 +101,8 @@ gap as a percentage or a grade.
 - Where the record shows a defect of ours (a look-alike the field
   sheet missed, or one rated wrongly), that is not decided in a
   night message. Send the record to the Creative Director and the
-  Account Manager; remedy is the owner's decision (`LEDGER.md`).
+  Account Manager; remedy is settled by the managing-director agent under the
+  standing rules (`LEDGER.md` 4gi).
 - The agency does not contact the challenger, answer the letter, or
   discuss the dispute with any third party.
 
@@ -124,11 +125,11 @@ For any file that must close before the question is answered:
 
 - The challenge names a mark the field sheet did not list: send the
   record to the Creative Director before any reply on fault.
-- The owner demands a written "clear": decline, once, kindly, and
+- The client demands a written "clear": decline, once, kindly, and
   repeat that counsel gives that answer.
-- The owner chooses to keep the mark: record it in their words and
+- The client chooses to keep the mark: record it in their words and
   carry on; no further tweak is offered as a remedy.
-- The owner chooses a new idea: open the change order and stop
+- The client chooses a new idea: open the change order and stop
   all other work on the old file set until it is paid.
 
 ## Quality gate
@@ -155,3 +156,34 @@ entry. Worked example: [Hasad challenge](../examples/hasad-challenge.md).
 
 An hour for the reply and the account; half a day for the idea and
 its plan. The client's counsel sets the rest.
+
+## Choosing
+
+- Gap analysis (side by side, four lines, what they share): fits any
+  challenge by a rival or a marketplace notice. Near alternative, a
+  quick reply to the client: why not, a reply before the record is read
+  gives away fault.
+- Keep the mark: fits a weak resemblance and a client who accepts the
+  risk in writing. Redraw the mark: a change order; fits a strong
+  resemblance in the same trade. Replace the idea: fits a challenge on
+  the main element.
+- Counsel: the client's agent or lawyer advises on legal risk; we
+  supply the record. We say so once, kindly.
+- Refund or credit: a business decision of the managing director agent
+  in the studio; never offered in the first reply.
+
+## What the issuing bodies say, read 14 Dec 2026
+
+- The ministry registers UAE marks and the register is public [S15];
+  the law's grounds for refusal and the practice guide sit with the
+  client's agent [S14][S16]. The studio's gap analysis is a design aid
+  and never says a mark is clear or in danger.
+- WIPO's brand database searches participating registers [S8304]; the
+  agent uses it, and our note lists what we looked at on the date.
+
+## More traps
+
+- Quoting a legal view to calm the client.
+- A tweak offered as a remedy, then a second challenge.
+- Acting before the record of the field sheet is compared to the other
+  mark.

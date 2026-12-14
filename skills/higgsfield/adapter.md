@@ -1,6 +1,6 @@
 # The product's adapter
 
-Verified: 2026-12-10 against the repository files named below.
+Verified: 2026-12-14 against the repository files named below.
 
 Read this when a request sheet is refused, a field is not sent, or a
 price looks stale. Files: `packages/media-gen/src/higgsfield.ts`,
@@ -47,16 +47,50 @@ recorded here.
 - Several images from one request: one file is kept. The planner
   never sends `batch_size`, so one image is asked and paid for; a
   batch of 8 would pay for 8 and keep one [S29], hence stays refused.
-- Edit and extend: the kinds `film-edit`, `film-extend`,
-  `film-motion`, `film-swap`, `train` are refused. That covers
-  Seedance 2.5 video-edit and video-extend, Genjutsu and Soul ID.
+- Edit and extend: the planner refuses the kinds `film-edit`,
+  `film-extend`, `film-motion`, `film-swap` and `train`: Seedance 2.5
+  video-edit and video-extend and Soul ID are not planned. Genjutsu has
+  its own file, `hf-tool-genjutsu.ts` (below).
 - Reference video and audio: the planner has slots for a first frame,
   a last frame and a picture list only (`Slot` in `higgsfield-plan.ts`).
-- Webhooks: polling only; no `hf_webhook`.
+- Webhooks: the planner still polls and sends no `hf_webhook`; the
+  receiving side exists (below).
 - Output URL kinds other than video and images (mov, zip).
 - The cost cap for "from" rows is only as good as the multiple the
   host sets; the quote step is the guard.
 - The model's own `seed` is absent on Seedance 2.5, so reruns differ.
+
+## Code added since the first reading (read 2026-12-14)
+
+- `hf-tool-genjutsu.ts`: motion transfer, object swap and restyle on
+  the public API, fields from the Genjutsu pages of 2026-12-11; public
+  https video and pictures only (upload first); output follows the
+  source, trimmed to 30 s; the quote, not a rate, is what is planned
+  on. Only a person who agreed to appear may be swapped in.
+- `hook-verify.ts`, `hook-receive.ts`, `hook-parse.ts`: the receiver
+  for a signed finished-job callback: it checks the Standard Webhooks
+  headers on the raw body, drops a repeat, and hands the result to the
+  same `settle` as polling; whichever of callback and poll settles
+  first wins. A bad signature or body is a 4xx, never retried; a 5xx
+  only if our own hand-off failed. Polling stays the fallback.
+- `retain-higgsfield.ts` and `retain-*.ts`: the deletion call
+  `DELETE /requests/{request_id}` and the retention record.
+- `hf-tool-index.ts`: which tools have an adapter and which are
+  connector only; only the three Genjutsu workflows are on the public
+  API. The apps and presets files in this pack rest on the connector.
+- `hf-happy-wan.ts`: a typed request for Happy Wan, not wired to a
+  paid call because the public docs do not list the model.
+- `lipsync-plan.ts`: plans a script as clips a lip-sync model can
+  hold; pure planning, no call.
+
+## Choosing
+
+- A Genjutsu brief: the Genjutsu file, quoted first; a person swapped
+  in needs their agreement on record.
+- A new model with no public page: connector only; no adapter and no
+  call until the page exists.
+- Callback or poll for a batch: both are present; the receiver makes
+  the callback the fast path and keeps the poll as the safety net.
 
 ## Pitfalls
 

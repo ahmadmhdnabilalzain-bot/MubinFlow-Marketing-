@@ -111,3 +111,12 @@ will be found. The automated UX check report is the last section.
 | `marketing-analyst` | use the tracking test log | YYYY-MM-DD |
 | `performance-lead` | read the result before the launch | YYYY-MM-DD |
 ```
+
+## Choosing
+
+- **Use this template for every pre-launch and post-change QA**, with
+  evidence beside each line.
+- **Pass, pass with accepted defects, or fail**: accepted defects need
+  a name and a date; a blocker is a fail.
+- **Does not fit**: a client-facing assessment; use the
+  [assessment template](assessment-website.md).

@@ -146,3 +146,16 @@ claim waits for her. Open item: deputy for Dr Reem during leave.
   30-day review in the
   [onboarding metrics](../checklists/onboarding-metrics.md).
 - A "decision-maker" who cannot sign: compare with the licence copy.
+
+## Choosing
+
+- One person is every role: say so and map hats.
+- A signatory who is not the day-to-day contact: add both to the
+  kickoff.
+- A family buyer reached only through relatives: use the
+  account-manager's stakeholder-mapping method.
+
+## Traps
+
+- Mapping by title.
+- Copying the signatory on every thread.

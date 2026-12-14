@@ -44,3 +44,24 @@ a day each, interests per category, no exclusions, plugin pixel only.
 Cost to the client: AED 12,000 spread so thin that none of the six
 learns; the account reads "learning limited" for the month, while one
 ad set at AED 400 would have left learning in week 2.
+
+## Traps in this case
+
+- **Purchase goal on day one.** AED 400 a day at AED 110 an order is
+  about 25 purchases a week, under 50; begin checkout reaches 80.
+- **Six ad sets by category.** Each buys about 4 orders a week and
+  none leaves learning.
+- **Retargeting buyers.** Exclude buyers of the last 30 days or pay to
+  show ads to people who just ordered.
+- **Overlays with a dirty feed.** A price on the overlay that differs
+  from the page is a policy and trust problem.
+- **Browser pixel only.** Without server events, matched purchases
+  fall; share one event ID so an order counts once.
+
+## Choosing
+
+- **When to move to purchase.** After four weeks at 50 a week.
+- **Prospecting against retargeting budget.** Retargeting's pool is
+  small, so it gets AED 100 and the rest goes to prospecting.
+- **Highest volume or value goal.** Volume now; value goal when
+  purchase value is passing reliably.

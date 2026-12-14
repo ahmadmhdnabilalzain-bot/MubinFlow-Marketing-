@@ -1,7 +1,8 @@
 # Testing and CI for sites
 
-Verified: 2026-12-13 (Playwright, Vitest, GitHub Actions pages read;
-Vitest run here).
+Verified: 2026-12-13 and again 2026-12-14 (Playwright CI page read
+again, S18923; Vitest, GitHub Actions pages read 2026-12-13; Vitest
+run here).
 
 Use when: a build has logic worth protecting (prices, forms, filters), a flow
 must not break (checkout, booking, lead form), or a repository needs a pipeline.
@@ -47,6 +48,14 @@ the pipeline from "GitHub Actions"; the choice from "Choosing".
   prefer the Docker image on Linux agents, and set `workers` to 1 in
   CI for stability unless the suite is slow and the runner is large.
   [S5424]
+- CI settings read 2026-12-14: the Playwright CI page recommends
+  `workers: process.env.CI ? 1 : undefined`, a pre-built image
+  (`mcr.microsoft.com/playwright:v1.66.0-noble` in its examples) on
+  Linux agents, and `actions/checkout@v6` in its workflow. It says
+  to always set `globalTimeout` (its example is one hour) because
+  a run has no upper bound by default, and a hung suite killed by
+  the runner leaves no report; Playwright then stops first. Sharding
+  across jobs is the way to cut a slow suite. [S18923]
 - Trap: waiting with fixed timeouts. Rely on auto-waiting and
   web-first assertions (`await expect(locator).toBeVisible()`).
 - Trap: a flaky test left on retry hides a real race. Retry once in CI,
@@ -86,7 +95,9 @@ the pipeline from "GitHub Actions"; the choice from "Choosing".
   --noEmit`, unit tests, build, then end-to-end tests against the
   built output; upload the Playwright report and trace on failure.
 - Add `concurrency` so a new push cancels the older run, and a
-  `timeout-minutes` on every job. [S5427]
+  `timeout-minutes` on every job, kept comfortably above the
+  Playwright `globalTimeout` so Playwright stops first and the
+  report is written. [S5427][S18923]
 - Deploys: preview per pull request on the host's own integration; production
   only from the main branch, behind an environment with a required reviewer (see
   [staging and rollback](../../frameworks/staging-and-rollback.md)).

@@ -73,3 +73,26 @@ members, open 16 hours, about 90 reportable items a day.
   where members expect peer help: it feels corporate.
 - **Rota by modload** fits any size over 100 items a day. Why not a
   small space: one person plus a deputy suffices.
+
+## Advanced method: the load check
+
+Before recruiting run the load sum from the log: items a day, minutes
+an item, hours open. Add a margin for peaks and the exposure cap. Hire
+or recruit to the figure, not to a feeling. Re-run after two months;
+a team sized for a launch week is too big in week nine.
+
+## Traps
+
+- Recruiting in public.
+- Two admins who are the same person.
+- A rota with fixed nights for volunteers.
+- No access removal on the leaver's day.
+- A ladder not trained.
+
+## Choosing (additional)
+
+- Under one person's load: no team; a good log. Not volunteers.
+- Heavy abuse: paid cover and the wellbeing rules. Not volunteers
+  alone.
+- A strong proven helper base: volunteers with a lead. Not staff
+  only.

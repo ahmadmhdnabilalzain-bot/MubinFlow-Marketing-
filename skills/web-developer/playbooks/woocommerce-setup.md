@@ -10,7 +10,10 @@ and payment decisions.
 
 ## Facts
 
-- WooCommerce stable is 11.3.1 (listed 2026-11-19). [S85] The
+- WooCommerce stable is 11.3.2, updated 2026-12-10, per the WordPress.org
+  plugin directory feed read on 2026-12-14; its header asks for
+  WordPress 7.0, PHP 7.4 as the floor, and lists WordPress 7.1.5 as
+  tested. [S14800] The earlier read was 11.3.1. [S85] The
   requirements page recommends PHP 8.3+, MySQL 8.0+ or MariaDB 10.6+;
   minimums for 11.x were not confirmed. [S86]
 - High-performance order storage (HPOS) keeps orders in dedicated
@@ -74,3 +77,24 @@ and payment decisions.
 
 Small shop, 30 products, one gateway, COD: four to seven days.
 Monthly care: three hours. [judgment]
+
+## Choosing
+
+- **WooCommerce, or Shopify**: WooCommerce when the client owns a
+  WordPress site, needs custom checkout logic or a local gateway that
+  lacks a Shopify app, and has someone to keep it patched; Shopify for
+  a catalogue under a few thousand products with no one to maintain
+  hosting (see [Shopify set-up](shopify-store-setup.md)). Does not fit:
+  a client who cannot name who applies monthly updates.
+- **Gateway plugin, or a custom integration**: plugin always, from a
+  vendor whose own page lists UAE support that day; custom only for a
+  workflow no plugin covers, with a webhook test plan.
+- **Extension, or code in a child theme**: extension for payments,
+  shipping rules and subscriptions; child-theme code for display
+  changes. A plugin that declares no HPOS compatibility is refused.
+- **Cache hard, or lightly**: hard for catalogue pages; never cart,
+  checkout or account; test with a logged-in user and a full basket.
+- **Run stable minus one for a shop in peak season**: update on
+  staging the week before a sale, then freeze. [judgment]
+- Trap: reading the plugin header's PHP floor as the recommended
+  version; host on the version the requirements page recommends.

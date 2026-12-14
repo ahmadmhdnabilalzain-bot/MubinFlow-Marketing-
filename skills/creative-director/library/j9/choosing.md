@@ -52,3 +52,17 @@ route. Each line gives the file, then what the other option fails at.
 - A dynamic build for 4 products: make 4 hand-made versions.
 - A creative-technology piece with face tracking and no consent plan:
   decline until data rules are met.
+
+## How to use it, and a decision rule
+
+1. Name the brief's verb ("try", "interact", "sell", "protect").
+2. Find the line; read that file before any idea.
+3. Where two lines fit, read the stricter claim file first.
+4. Where none fits, write the idea with no medium and say so.
+
+Sources for the claim files named here: [S31], [S50], [S56], [S84].
+
+## More traps
+
+- Choosing the exciting file, not the one that fits the verb.
+- A tie-breaker applied after the idea was written.

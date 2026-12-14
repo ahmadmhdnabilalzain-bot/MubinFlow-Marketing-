@@ -1,6 +1,6 @@
 # Time zones and the UAE week
 
-Verified: 2026-12-13
+Verified: 2026-12-14
 
 ## When to read
 
@@ -69,6 +69,45 @@ grid's staggered times: Instagram 19:30, TikTok 20:00, YouTube
    to UTC and flags rows more than 15 minutes from the grid time.
 3. At the slot, open the live post (the playbook's step) and compare
    its posted time with the grid.
+
+## Behaviours that bite
+
+Read from the vendor's page on 2026-12-14 [S14605]:
+
+- A time in the past is not queued: it publishes in the same request.
+  A grid row typed with last month's date goes live at once. The
+  checker flags any row earlier than the moment of the run.
+- Responses give `scheduledFor` and `publishedAt` in UTC with `Z`;
+  convert for the client's note, never store the converted text back.
+- A queue slot is wall clock: an 18:00 slot in `Asia/Dubai` stays
+  18:00 local all year, and because the UAE has no clock change its
+  UTC instant never moves. A slot in a zone with daylight saving
+  would shift by an hour twice a year; this is why the queue's zone
+  is never copied from a docs example.
+- A name that is not an IANA zone (`Asia/Dubay`) returns `400
+  Invalid timezone provided`, checked only when `scheduledFor` is
+  set; on queue slots it is `invalid_field_value` with `param:
+  timezone`. A typo on a post without a time passes unseen until
+  the first scheduled one fails.
+- On a day when a zone skips or repeats a wall-clock hour, the stored
+  instant can be an hour off; the vendor says to send `Z` or an
+  offset on those days. Dubai has no such day, so the rule matters
+  only for a client who schedules in a visitor's zone: refuse that
+  and convert to `Asia/Dubai` first.
+
+## Choosing
+
+- Zone name or `+04:00`: the name for a grid that is read by people
+  (logs show 19:30 Gulf); the offset for a one-off that must not move.
+  Not both in one integration.
+- Per-platform time or one shared time: a per-platform override only
+  where the audience peaks differ; a single shared time is easier to
+  audit and is right for four posts a week on one platform.
+- Queue or explicit times: explicit times when the client approved
+  each date; a queue only for evergreen content with no date in the
+  copy (see [scheduling and queues](scheduling-and-queues.md)).
+- Ramadan: shift the whole grid with explicit times for the month;
+  a queue's weekday slots do not know the fasting day [judgment].
 
 ## Failure modes
 

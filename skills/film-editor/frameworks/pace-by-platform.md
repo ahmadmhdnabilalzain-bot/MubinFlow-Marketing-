@@ -1,6 +1,6 @@
 # Pace by platform and length
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 Read to set shot length, the change rate and the number of shots before
 you cut. Sizes, safe zones and delivery ceilings are in
@@ -82,3 +82,33 @@ earned. A film is as long as its idea.
 3. After the turn: the end is late. Cut the end to 36 frames of hold.
 4. Compare with the five leaders' ASL before changing anything: do not
    speed a film whose leaders are slower.
+
+## Settings read today
+
+Platform length ceilings change often; the platform-specs pack holds the
+dated table. This file keeps only the pace rule: count changes per 10
+seconds and read the retention curve before moving any number.
+
+## Traps
+
+- Reading a platform's maximum length as a target.
+- Measuring ASL over a film with a long end card.
+- Copying a competitor's ASL without its subject: a car film and a clinic
+  film do not share one.
+- Cutting a generated film to a fast tempo so the faults are gone, then
+  finding the cover frame shows one.
+
+## Choosing
+
+- **6 seconds** fits a bumper or an ad that must land the product by
+  frame 24; it does not fit a story.
+- **15 to 30 seconds** fits most UAE social ads and teasers; one reset is
+  enough.
+- **45 to 60 seconds** fits a film with two turns and a real reason; the
+  near alternative, two 25-second films, is chosen when the second half
+  repeats the first.
+- **Slower (54 to 96 frames)** fits food, interiors, jewellery and
+  Ramadan; **faster (24 to 48)** fits cars and sport; **steady (72 to
+  120, no ramps)** fits clinics and finance.
+- **Change the pace** only after the retention curve says where viewers
+  leave: before frame 48 is the opening, not the pace.

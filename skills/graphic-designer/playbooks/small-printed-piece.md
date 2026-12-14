@@ -1,5 +1,7 @@
 # Playbook: a small printed piece
 
+Verified: 2026-12-14
+
 ## Trigger
 
 A campaign or identity job needs something small that is handed
@@ -97,3 +99,36 @@ the print-files playbook.
 
 Routes and three dummies: 2 to 3 hours. Final artwork in two
 scripts: a further 1 to 2 hours, plus the printer's proof.
+
+## Choosing
+
+- Eight to twelve routes then three paper dummies: a card, voucher or
+  tag where the idea carries the piece. Misfit: a form-led item such
+  as a menu card of fixed content, which is a layout job.
+- One finish on one place: a tight budget. Misfit: a piece whose idea
+  needs stock or a die; cost it first.
+- One script per side: a card read by two audiences. Misfit: a slip
+  with one face, which takes an equal-weight lock-up.
+- Hand to the business-kit pack: a full kit from a signed data sheet.
+  Misfit: one campaign piece; keep it here.
+
+## Choosing
+
+- A card that is kept: stock and one finish chosen in step 9 against
+  a plain version's price. Not a finish chosen before the idea.
+- A voucher that is redeemed: a unique code, a clear expiry, a back
+  built for stamping. Near alternative: a digital voucher; it costs
+  the keepsake.
+- A tag or menu card handled often: a stock that survives hands and
+  moisture. Not a thin uncoated sheet.
+- Budget with no special finish: idea in copy, crop or shape.
+- Four or more fact lines: cut with the Creative Director. Not smaller
+  type.
+
+## More traps
+
+- A screen-only review: a card judged only on a monitor has not been
+  judged; print the dummy.
+- Arabic side letter-spaced to fit the English side's grid.
+- A finish that hides the QR or text under foil; keep it clear of
+  reading areas (see print basics).

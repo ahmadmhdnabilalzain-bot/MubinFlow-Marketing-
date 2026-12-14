@@ -137,3 +137,25 @@ materials; remove path lines and axes from either [S7].
   generated; the renderer or a composite lays it on [S7].
 - A prompt that worked on Seedance 2.0 pasted into 2.5: re-test; the
   contracts differ [S23].
+
+## Choosing
+
+Pick the mode before the prompt:
+
+- You hold the first frame and it must stay (a product, a place): image
+  to video. The still fixes the look; the prompt gives only motion.
+- You hold several references with roles (a person, a place, a
+  motion): reference to video; each reference needs a role and a
+  "do not take" line.
+- Nothing is held and the idea is open: text to video, short, as a
+  look test only; it carries the most drift.
+- A film longer than one clip: stages with end states, then cut cues
+  ([cut cues](cut-cues-and-carry-over.md)).
+- Near alternative: edit or extend an existing clip. Right when most
+  of it is good; wrong when its fault is the subject.
+
+## Decision rule
+
+If the product or place must be true, never choose text to video.
+If the brief names a camera move the mode cannot hold, simplify the
+move in the brief before spending on attempts.

@@ -45,8 +45,12 @@ For what the role needs from any tool see [tools](../../tools.md).
 - What it holds: work items with a rich-text editor, cycles with
   burn-down charts, modules, saved views, pages, analytics [S10344].
   Instance admins set the instance in "God mode" [S10344].
-- Stack: React, Django, Node [S10344]; a PostgreSQL database and object
-  storage are expected [unverified].
+- Stack: React, Django, Node [S10344]. The Docker Compose file read
+  on 2026-12-14 runs web, space, admin, live, api, worker, beat-worker
+  and migrator containers beside PostgreSQL 15.7, a Valkey cache,
+  RabbitMQ, an S3-style object store and a proxy [S13610]: twelve
+  containers, so Plane is not a light install. It needs a host with
+  memory to spare and someone who reads container logs.
 - Arabic: the language list in the source did not include Arabic when
   read [S10345]. Do not run Plane for Arabic-first teams until a later
   version lists it.

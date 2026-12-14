@@ -63,3 +63,12 @@ sustainable tomorrow".
 - Put the headline in the first paint: a hero that opens with no words loses
   the hurried reader.
 - Keep consent boxes off the hero text.
+
+## Suits and does not suit
+
+- Suits: an invisible service (energy, charging) given one recurring visual
+  and a 3D model per site type
+- Does not suit: a service shown best by people; a hero with no words loses
+  the hurried reader
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

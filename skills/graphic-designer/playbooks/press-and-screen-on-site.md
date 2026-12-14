@@ -152,3 +152,19 @@ green reads two steps duller, the proof was never wrong, the stock was.
 ## Effort
 
 Brief and check sheet: 1 to 2 hours. Review of return: 1 hour.
+
+## Choosing
+
+- A print run: brief the person at the press with a method and the
+  proof to match. Not "check the colour".
+- A venue screen: test the real content on the real screen before the
+  event. Not on a laptop.
+- A colour complaint after the run: compare the proof, the stock and
+  the printer's tolerance (see print basics).
+- A large format at distance: a legibility test at scale.
+- Near alternative: a remote check by photograph; it costs accuracy.
+
+## Traps
+
+- Judging colour under the wrong light.
+- Accepting a press sheet without a measured value.

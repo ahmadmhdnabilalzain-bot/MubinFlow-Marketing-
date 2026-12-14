@@ -73,3 +73,26 @@ in the brand's `arabic-brand-sheet`; see [languages](languages.md).
 
 Guidance for marketers, not a style authority; where reads and sources disagree,
 the plainer Modern Standard line wins.
+
+## Choosing
+
+Pick the "you" by the brief's audience, not by the writer's habit
+[judgment].
+- Mixed or unknown audience: plural or a noun phrase ("اكتشفوا"); a
+  masculine singular reads as default, not as speaking to women.
+- Women-led product: feminine forms whose spelling differs
+  ("اكتشفي", "احجزي") so no unwritten kasra decides the meaning.
+- Men-led product: masculine singular.
+- CRM, gender unknown: "عزيزنا العميل" or no vocative ("شكرًا
+  لتواصلكم"); never guess gender from a first name.
+- CRM, gender from the customer's own field: the matching form, with
+  consent recorded.
+- Gulf feminine suffix (-ج, -ش): only if the brand sheet lists it;
+  the standard written feminine is safe everywhere.
+- Rulers, ministers, officials: the person's own title from their own
+  materials, never a guess; ruler imagery goes to compliance.
+
+Traps
+- A kunya ("Abu" or "Umm") imposed on a customer in a mass message.
+- Dialect phrases such as "طال عمرك" in ad copy without the sheet.
+

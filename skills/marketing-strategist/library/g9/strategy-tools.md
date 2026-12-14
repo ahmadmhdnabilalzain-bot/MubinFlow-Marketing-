@@ -4,6 +4,9 @@ Use when a board, a bank or a client asks for them by name, or when a
 situation analysis needs a frame. Not as a deliverable on their own
 (read [situation analysis](../../playbooks/situation-analysis.md)).
 
+Verified: 2026-12-14 (Harvard Business School five forces page read
+that day [S19601]; the other tools keep their earlier sources).
+
 Decision rule: pick the tool whose question the decision needs; do the
 work with evidence from the client, then drop the label.
 
@@ -31,9 +34,13 @@ the plan. Rows without an effect are cut.
 Three horizontal forces (rivals, new entrants, substitutes) and two
 vertical (buyers and suppliers) set the profit of an industry
 [S6404]. Use for pricing room or a market entry. Rate each force low,
-medium or high with one fact. Trap: reading it as a firm's list of
-strengths; it describes the industry. For a small firm, the useful
-forces are usually buyers and substitutes.
+medium or high with one fact. Harvard's page names the five as threat
+of substitutes, supplier power, buyer power, threat of new entrants
+and rivalry among existing competitors, and says the framework
+explains how economic value is divided among industry actors; it
+dates it to Porter's 1979 article [S19601]. Trap: reading it as a
+firm's list of strengths; it describes the industry. For a small
+firm, the useful forces are usually buyers and substitutes.
 
 ## Ansoff
 

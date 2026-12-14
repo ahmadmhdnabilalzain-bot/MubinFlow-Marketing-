@@ -71,3 +71,25 @@ without a measure, tools and fields are named, the test was passed.
 - Nobody owns it: detect by no review in 12 months.
 
 **Effort:** two to four hours per SOP including the test.
+
+## Choosing
+
+Verified: 2026-12-14. Work is shown as it runs, not as ideal
+[S15516 on a living record]; the 7 to 15 step rule is a house rule
+[judgment].
+
+- Same task done three times: write the SOP.
+- Skill gap or unclear priority: not an SOP; coach or decide first.
+- Task under twice a year: a one-page note.
+- Judgement work: principles and examples, not steps.
+- Overloaded stage: do not add a checklist to the constraint.
+- SOP ignored: observe why before rewriting; the SOP may be wrong.
+- Over 15 steps: split into two SOPs with a hand-off line.
+
+## Traps
+
+- Writing the ideal, not the real, process.
+- "Use judgement" with no threshold.
+- No run by someone other than the author.
+- No review date; it ages unseen.
+- A step that lets an agent publish or spend without release.

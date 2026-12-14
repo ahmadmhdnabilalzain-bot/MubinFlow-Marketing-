@@ -58,3 +58,12 @@ charts of income, and a letter from the director in grey text.
   menu, ticket) and borrow its format.
 - Write statistics as spoken sentences before designing them.
 - Push size contrast further than feels safe, in two colours.
+
+## Suits and does not suit
+
+- Suits: an arts or culture body borrowing the object its world already has (a
+  programme) for a report
+- Does not suit: a client with no such object; the size contrast push needs a
+  bold client
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

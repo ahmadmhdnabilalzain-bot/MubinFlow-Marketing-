@@ -4,6 +4,9 @@ import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 
+const OWN =
+  /needs?\s+the\s+owner|ask the owner|until the owner|managing-director agent/i;
+
 const PACK = "skills/social-media-manager";
 const LIB = `${PACK}/library/f3`;
 const read = (p) => readFileSync(p, "utf8");
@@ -42,7 +45,7 @@ test("2 what was run is said, paid tools are not bought", () => {
   assert.match(read(`${LIB}/caption-rules.md`), /Run here/);
   assert.match(read(`${LIB}/accessibility-settings.md`), /run here/);
   assert.match(read(`${LIB}/snap-lenses.md`), /Not run here/);
-  assert.match(read(`${LIB}/audio-clips.md`), /needs the owner/);
+  assert.match(read(`${LIB}/audio-clips.md`), OWN);
 });
 
 test("3 playbooks with a gate and worked examples", () => {

@@ -1,6 +1,6 @@
 # Worked examples: a B2B firm and a gym (invented clients)
 
-Verified: 2026-12-13
+Verified: 2026-12-14
 
 Both clients are invented. Times are Gulf Standard Time (UTC plus 4).
 Prices use cost x 5 (4gr); the ladder is [S5].
@@ -101,3 +101,21 @@ screen [S5][S30].
 Facebook Page at month end because the token expired; the client
 reconnects the same day; the two Page posts that were `cancelled`
 are rescheduled by the agency and logged as late [S17][S9].
+
+## Choosing, as the examples show
+
+- Company page or partner profile: the company page when the firm owns
+  the voice (Mizan); a partner's own profile only on that person's
+  signed yes, and then through a separate connect.
+- Document post or text post on LinkedIn: a document for a framework
+  the reader will keep; text for a short view [judgment]; the
+  platform's rules are in [other platforms](other-platforms-posting.md).
+- Explicit times or a class-grid queue: explicit times for dated
+  posts; a queue for a gym's weekly classes, with its zone set to
+  `Asia/Dubai` and Friday as day 5 ([time zones](time-zones-gulf.md)).
+- Posting only or analytics: posting only until the client says yes
+  to the monthly report; best hours need 20 posts anyway.
+- Comments: neither client asked for replies, so the comments scope
+  stays off; if one does, see [comments](comments-api.md).
+- What not to copy: the figures and prices, which are the fixture
+  clients' and the workspace's own ladder positions on the day.

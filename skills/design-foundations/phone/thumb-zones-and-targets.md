@@ -6,7 +6,8 @@ when asked how big a tap target must be.
 Map: how people hold phones from "Grip"; placement from "Zones"; sizes
 from "Targets"; spacing from "Spacing"; traps from "Traps".
 
-Verified: 2026-12-14
+Verified: 2026-12-14 (every size on this page read from the issuing
+page today: W3C, Apple, Material, web.dev)
 
 ## Grip
 
@@ -39,9 +40,12 @@ thumb zone; the top 100 px is the hardest corner to reach. [judgment]
 
 - Minimum: 24 by 24 CSS px, with the spacing exception (a 24 px circle
   centred on a smaller target must not touch another target) [S4].
-- Recommended: 44 by 44 CSS px [S5]. Web.dev says about 48 px,
-  roughly 9 mm [S32]; Android's accessibility guidance says 48 dp
-  [S60].
+- Recommended: 44 by 44 CSS px [S5], which is the WCAG AAA level
+  (2.5.5). Apple asks for a hit region of at least 44 by 44 pt, 60 by 60
+  in visionOS [S19200]. Material asks for 48 by 48 dp, about 9 mm
+  [S19201]; web.dev says 48 px, about 9 mm, and pads a 24 px icon up to
+  that [S32]; Android's accessibility help says 48 dp [S60]. All read
+  2026-12-14.
 - Pack rule: 44 px minimum, 48 px for the primary action and for icon
   buttons in a dense bar. The checker flags 24 as a fail and under 44 as
   a warning. [judgment]

@@ -163,3 +163,21 @@ scene is shot in the morning both days), and a duplicate filter for the
 "before" shot. The system compares a reference still before each take; the
 agent compares the end-of-day stills for breaks and finds the tag
 turned the other way: a cutaway of the filter hides it in the edit.
+
+## Choosing
+
+Deepened 2026-12-14.
+
+- A one-day shoot with one location: a sheet with people, product
+  state, screens and hands per shot; not a full script supervisor
+  report.
+- A two-day service shoot: the full sheet and a photo of every set-up
+  at the end of day one; not memory, which fails on the second
+  morning.
+- A run of generated shots: a character and product sheet from
+  stills, and regenerate or cut away when a detail does not match; not
+  assume it matches.
+- A screen in shot: freeze the time, battery and open app; not
+  whatever the phone shows.
+- Near alternative: shoot each scene in one go, when the budget cannot
+  carry a sheet; fewer cuts, fewer continuity risks.

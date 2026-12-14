@@ -30,8 +30,11 @@ import](offline-conversion-import.md).
    and the last upload. Done when each primary action is one the client
    would pay for.
 3. Campaign settings in the order of the settings file: location option,
-   language, networks, devices, schedule against staffed hours. Done when
-   each has a reason in the sheet.
+   language, networks, devices, schedule against staffed hours. Networks
+   include partners and Display Expansion: record on or off and, for an
+   audit dated October 2026 to February 2027, which model applies
+   ([tools](../../tools.md) [S18807]). Done when each has a reason in
+   the sheet.
 4. Exclusions: account placements, content exclusions, negatives lists
    ([match and negatives](../../frameworks/match-negatives.md)).
 5. Assets: count by type and level; sitelinks at least 4 (6 for the

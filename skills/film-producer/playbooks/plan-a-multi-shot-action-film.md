@@ -1,6 +1,6 @@
 # Playbook: plan a multi-shot action film
 
-Verified: 2026-12-13
+Verified: 2026-12-14
 
 ## Trigger
 
@@ -86,3 +86,20 @@ the shortest.
 ## Effort
 
 A plan for nine shots: one to two hours.
+
+## Traps
+
+- Nine shots of equal size with no far-near plan.
+- A prompt that names an element once and loses it at the next shot.
+- Planning the cut after the shots are made.
+
+## Choosing
+
+- **One prompt for the sequence** fits a route that holds nine shots in
+  one call; **a few prompts** fit a route that holds fewer, with the last
+  frame of one call as the first of the next.
+- **Plan head and tail lines** fits a route that gives one clip per call.
+- **A fixed anchor shot** fits an element the model drops (dust): put it
+  in the first 12 frames.
+- **Six-second version**: far first, near last, one cut in dust, one on
+  action; the editor's action cut rules apply.

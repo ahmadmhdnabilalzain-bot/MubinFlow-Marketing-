@@ -1,6 +1,6 @@
 # References and consistency
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 A real product stays the real product, a character stays the same
 across pieces, and the look stays the client's. References are how a
@@ -12,17 +12,17 @@ for files it stores; the agent never uploads a client's file itself
 
 - Marketing Studio Image: up to 16 image URLs for editing with
   enhancement off; with enhancement on, a preset and one or two
-  images, product first [S22].
-- Grok Image 2.0: up to ten image references [S14].
+  images, product first [S22][S17607].
+- Grok Image 2.0: up to ten image references [S14][S17616].
 - Soul 2: a completed character reference the account owns
-  (strength above 0, up to 1) and a seed [S21].
+  (strength above 0, up to 1) and a seed [S21][S17606].
 - Seedance 2.0 reference to video: 1 to 9 images, 1 to 3 videos, 1
   to 3 audio files; audio alone is not enough; do not mix with
-  `image_url` [S17].
+  `image_url` [S17][S17602].
 - Kling 3.0: `elements` are Kling element ids the account owns
   [S18].
 - Cinema Studio 4.0: up to 30 images, 10 videos, 10 audio files, 50
-  items in all [S35].
+  items in all [S35][S17608].
 
 ## Counting
 
@@ -78,11 +78,13 @@ All of these are craft thresholds [judgment]:
   files, the model and mode, the seed where there is one, and the
   request text. Reuse all of them; change only what the brief
   changes.
-- Seeds, by model: Soul 2 has one (1 to 1,000,000) [S21]; speech has one, best
+- Seeds, by model: Soul 2 has one (1 to 1,000,000) [S21][S17606];
+  speech has one, best
   effort and not guaranteed [S9]; music has one on the composition-plan route
   only: it cannot be used with a prompt [S38]; Seedance 2.0, Kling 3.0, Kling
   O3 and Marketing Studio Image have none in their schemas
-  [S15][S18][S20][S22]. A seed narrows variation; never promise an identical
+  [S15][S18][S20][S22][S17600][S17603]. A seed narrows variation;
+  never promise an identical
   result.
 - Keep the same model between pieces of one series: a different
   model changes the face. [judgment]
@@ -131,3 +133,18 @@ apply to the shot; the sequence is not retried as a whole.
 - Mixed lighting across many references.
 - Treating a seed as a guarantee.
 - A visible stranger's face in a reference.
+
+## Choosing
+
+- One piece, one subject: a plain reference set of one to three clean
+  views beats a large set; add images only for a fault the frames show.
+- A character across a series: the same model, seed where it exists,
+  reference set and style sentence; a trained character only with the
+  person's consent on file.
+- A place or prop that must repeat: a real photograph composited, not
+  a reference; references hold a look, not an exact object.
+- Choose the reference route by what the model accepts: Seedance for
+  mixed image, video and audio; Marketing Studio for product edits;
+  Kling elements only for ids the account owns.
+- Never promise identical results from a seed or a reference; promise a
+  set judged against the sheet.

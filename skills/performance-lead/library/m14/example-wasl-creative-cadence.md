@@ -1,6 +1,8 @@
 # Example: Wasl Dental, creative cadence for a clinic (fictional)
 
-Verified: 2026-12-14. Wasl Dental is a fictional group of three
+Verified: 2026-12-14 (the 50-result learning figure read on Meta's own
+page [S18201]; the fatigue read, shares and plan are the agency's
+judgment on a fictional case). Wasl Dental is a fictional group of three
 clinics in the UAE. Meta spend is AED 400 a day; goal: booked
 consultations at no more than AED 160.
 
@@ -19,7 +21,9 @@ once.
   plausible; the competitor sale in the same week is checked in the
   auction read and shows no change in the rivals' ad count.
 - Budget check, run with the learning script: AED 400 a day at AED
-  175 a booking gives 16 results in 7 days, and Meta needs about 50;
+  175 a booking gives 16 results in 7 days, and Meta needs about 50 in the week
+    after
+  the last significant edit [S18201];
   the account needs AED 1,250 a day to exit learning on bookings, so
   it never will. Rule used: optimise the ad set to a higher-volume
   step (form started or WhatsApp chat) that the client's data links

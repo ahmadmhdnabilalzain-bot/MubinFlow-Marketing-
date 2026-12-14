@@ -1,10 +1,17 @@
 # DOOH: sizes, loops and files
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 This file is the compact sheet; the owner's own spec sheet always
 wins. Reading a sheet, loops, motion and film delivery are in the
 [out-of-home pack](../../out-of-home/SKILL.md).
+
+## Re-read 2026-12-14 [S14482]
+The IAB DOOH sheet was read today from the PDF text: posters 1080 x
+1920 and 1920 x 1080 as JPG, BMP or GIF, static only, 72 DPI, 500 KB;
+silent video at 29.97 fps, MP4 or MOV, H.264 or Apple ProRes, 7 MB, 8,
+10, 15 or 30 seconds. Both are an industry primer; the owner's own sheet
+still wins.
 
 ## What the owner must tell you [S117]
 
@@ -59,3 +66,35 @@ wins. Reading a sheet, loops, motion and film delivery are in the
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Advanced methods
+1. **Pixel-map build.** Ask the owner for the exact screen pixel map;
+   build a test file with a grid and send it to be shown before the
+   campaign date.
+2. **Legibility rule.** Set the smallest text at 4 percent of screen
+   height for roadside viewing and 2 percent for mall screens, then
+   confirm by viewing from the real distance [judgment].
+3. **Daypart versions.** Produce a morning and an evening version where
+   the owner allows daypart booking.
+4. **Arabic and English lock-up.** Provide both orientations of the
+   lock-up so the owner can show either by location.
+
+## Choosing
+- Roadside digital billboards: static or low-motion frames, large type,
+  one message. Not a 30-second film.
+- Mall screens near shops: 10 to 15 seconds, silent, text legible
+  without sound.
+- Programmatic DOOH: the exchange's sheet, with even pixel counts and
+  the bit rate it names.
+
+## Traps
+- Leaving the audio track in a silent file.
+- A last frame that jumps into the first on loop.
+- Delivering one file to every owner.
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S14482]
+[S117].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

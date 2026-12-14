@@ -57,3 +57,12 @@ a price table in a spreadsheet grid.
 - Treat floor plans and tables as designed pages.
 - Recommend uncoated stock and one tint for plans.
 - Note print needs (flat tints, foil) in the hand-off.
+
+## Suits and does not suit
+
+- Suits: an interior-design or fit-out portfolio book where plans get the
+  best paper, with print needs in the hand-off
+- Does not suit: a digital-only brochure; the uncoated tint plans are a print
+  decision
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

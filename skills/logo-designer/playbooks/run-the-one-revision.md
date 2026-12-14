@@ -60,3 +60,28 @@ Revised `logo-routes` entry and the change list.
 ## Effort
 
 Half a day.
+
+## Choosing
+
+- Refine the chosen route: fits clear, workable notes. Near alternative,
+  switch to the other route: allowed once instead, if the notes are
+  clear; the revision is then used.
+- Ask once, consolidated: fits notes that vary in clarity. A call: fits
+  an approver who answers faster aloud; log the call as notes.
+- Mix two routes: read as a revision of one, naming which parts come
+  across; if the parts clash, say which, with the size test result.
+- Accept a note that breaks a size test: never; refuse with the result
+  and offer the nearest workable change.
+
+## More traps
+
+- Fixing a note and breaking a test the sheet already passed: re-run
+  the full test sheet.
+- Silent extra changes ("while I was in there") that start a second
+  revision by habit.
+- Two notes from two people merged into one; confirm the approver.
+
+## Note on sources
+
+No outside source sets the number of rounds; the one free revision is
+the owner's rule (`LEDGER.md` 4ea). Say it as a rule in the brief.

@@ -6,7 +6,7 @@ host move, merge of sites, or language restructure. Inputs:
 project-manager, the current crawl, the planned URL map. Output: migration
 section in a `seo-change-set` and a go/no-go call to the performance-lead.
 
-Verified: 2026-12-06.
+Verified: 2026-12-14.
 
 ## Principles
 
@@ -53,9 +53,10 @@ Verified: 2026-12-06.
    launch. [S12][S16]
 7. Domain moves: verify old and new properties; use the Change of Address
    tool for domain or subdomain moves only, not for path or protocol
-   changes. [S12] Host or CDN moves with the same URLs: lower DNS TTL at
-   least a week ahead, keep the old host live until its traffic ends.
-   [S48]
+   changes. [S12] Host or CDN moves with the same URLs: lower DNS TTL to a
+   few hours at least a week ahead, keep the old host live until all
+   users and Googlebot are served by the new one, and check the
+   firewall or DoS protection does not block Googlebot. [S48]
 8. Launch timing: not during a core update or a client peak; pick a
    low-traffic window (for a retail client, not Ramadan evenings or
    Eid weeks [judgment]); keep the developer on call. For a large site, move one
@@ -255,3 +256,9 @@ gate, not a promise, with the numbers that open it; and who decides
 ("the CEO decides the date; the SEO owner can stop the launch on any
 trigger"). End with the cost of staging against the cost of one failed
 launch.
+
+## Settings, methods and choosing
+
+Google's site-move settings read on 2026-12-14, the redirect test
+harness, and which approach fits which brief are in
+[migration methods](../library/d21/migration-protection-methods.md).

@@ -118,6 +118,22 @@ Invented figures throughout; replace with the client's.
   (for example, paid social in-app visits), and the ad creative should
   show the loop. No figures are given; any would be invented.
 
+## Choosing
+
+- **Configurator**: a choice-led site where the buyer picks parts and
+  sees a price. Needs a fixed option list, a model that matches the real
+  product and a place for the enquiry to land.
+- **Menu playbook instead**: a content-led catalogue of many items to
+  browse, not combine. A configurator for a 28-dish menu is a menu with
+  extra cost.
+- **Story playbook instead**: a linear narrative with one action at the
+  end and no options to choose.
+- **Photographs and an enquiry form**: the client cannot supply the
+  catalogue data or CAD; promising a configurator without them fails at
+  the gate.
+- Decide by what the visitor does: choose (configurator), browse (menu),
+  follow (story). [judgment]
+
 ## Fits and does not fit
 
 This playbook fits a configurator; it does not fit a brochure site with a model

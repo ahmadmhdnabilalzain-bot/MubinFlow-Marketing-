@@ -147,3 +147,21 @@ cause, exact change ([feedback-notes.md](feedback-notes.md)).
   (a tool that clamps differently).
 - Re-rendering without a changed variable: the same fault returns.
 - Declaring a fault from one frame of a burst.
+
+## Choosing
+
+- Fix the cause or the symptom: measure first. A high step is cured by
+  length or distance before blur; blur on a bad move only hides it.
+- Re-render or patch: re-render the piece when the fault is in timing or
+  geometry; patch in the encode step (colour tags, loudness) when the
+  picture is right.
+- Stop or escalate: a fault that survives two cycles of change and
+  re-check goes to the creative director agent with the measured data;
+  nothing goes to the owner.
+- Which check first: file data (frame count, rate, size), then the
+  difference series, then frames looked at, then a viewer panel for
+  what a number cannot judge.
+
+Traps: changing two things per cycle; fixing the frame that was
+sampled and not the one beside it; a threshold from this file applied
+to a piece the brief set another rule for.

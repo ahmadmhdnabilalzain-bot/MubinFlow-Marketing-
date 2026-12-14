@@ -60,3 +60,12 @@ Confirm both texts with the landlord and authority before artwork
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+
+Craft practice [judgment]; confirm with the media owner.
+
+- A printed board: vector or print-ready PDF at scale, CMYK with bleed
+  as the printer states.
+- A digital face: RGB, even pixel counts, the owner's pixel size.
+- A mixed buy: separate files per format; never one file for both.

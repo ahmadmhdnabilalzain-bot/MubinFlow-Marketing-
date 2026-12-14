@@ -4,6 +4,7 @@ Techniques 16 to 21 of the [catalogue](index.md): page and route transitions,
 shared-element moves, list and grid moves.
 
 Verified: 2026-12-13
+Vendor reads, 2026-12-14: [vendor-reads.md](vendor-reads.md).
 
 When you need one of these, read from its line:
 - view transition cross-fade: line 17
@@ -18,6 +19,8 @@ When you need one of these, read from its line:
 - Looks: The old page dissolves into the new one in one call.
 - Fits: Any same-document state change; the default route change.
 - Not for: Pages with video or live canvas (the snapshot freezes it).
+- Near alternative: a 150 ms fade with no API, where support must be universal.
+  [judgment]
 - Numbers: Duration 200 to 400 ms (default 300); easing standard
   cubic-bezier(.2,0,0,1). [judgment][S917][S901]
 - Reduced motion: Call the update directly when the query reads reduce.
@@ -49,6 +52,8 @@ document.startViewTransition(f)}window.go=go;
 - Looks: A thumbnail grows into the hero of the next view.
 - Fits: List to detail: dish card to dish page, car tile to car page.
 - Not for: Two elements with the same name on screen (it fails).
+- Near alternative: a cross-fade (16) when the two states look unlike each
+  other. [judgment]
 - Numbers: Duration 300 to 500 ms (default 400); easing standard
   cubic-bezier(.2,0,0,1). [judgment][S917][S901]
 - Reduced motion: Swap with no morph. [S903][S904]
@@ -80,6 +85,8 @@ document.startViewTransition?document.startViewTransition(f):f()}
 - Looks: A solid panel sweeps across, the page changes, it sweeps off.
 - Fits: Brand-led sites where the colour of the panel carries the brand.
 - Not for: Frequent navigation (every click costs 700 ms).
+- Near alternative: a fade or a push (19) when the mark must stay readable.
+  [judgment]
 - Numbers: Duration 500 to 900 ms (default 700); easing in-out
   cubic-bezier(.65,0,.35,1). [judgment][S917]
 - Reduced motion: Skip the curtain; cross-fade 150 ms. [S903][S904]
@@ -110,6 +117,7 @@ setTimeout(()=>t.textContent='Menu',350)}
 - Looks: The new view pushes the old one 30 per cent and fades it.
 - Fits: App-like flows with a clear forward and back (checkout steps).
 - Not for: Content sites with no hierarchy.
+- Near alternative: a cross-fade, for a calmer or regulated brand. [judgment]
 - Numbers: Duration 260 to 420 ms (default 340); easing standard
   cubic-bezier(.2,0,0,1). [judgment][S917]
 - Reduced motion: Cross-fade 100 ms, no travel. [S903][S904]
@@ -145,6 +153,7 @@ setTimeout(()=>document.body.classList.add('go'),50)
 - Looks: Rows glide to their new places after a sort.
 - Fits: Sortable lists, leaderboards, filters that re-order.
 - Not for: Lists over 60 visible rows.
+- Near alternative: a stagger entry (23) with no reorder animation. [judgment]
 - Numbers: Duration 240 to 420 ms (default 320); easing out-quart
   cubic-bezier(.25,1,.5,1). [judgment][S917][S902]
 - Reduced motion: Reorder at once. [S903][S904]
@@ -179,6 +188,8 @@ if(!d||red)return;k.animate([{transform:'translateY('+d+'px)'},
 - Looks: Tiles that stay slide to new cells, the rest fade out.
 - Fits: Portfolio or menu grids with category filters.
 - Not for: Grids that re-fetch data (animate after data lands).
+- Near alternative: FLIP list reorder (20) in plain JS, with no library.
+  [judgment]
 - Numbers: Duration 300 to 600 ms (default 450); easing out-expo
   cubic-bezier(.16,1,.3,1). [judgment][S917][S906][S907]
 - Reduced motion: Apply the filter with no motion. [S903][S904]

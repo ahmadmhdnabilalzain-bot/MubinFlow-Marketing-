@@ -1,6 +1,6 @@
 # Playbook: plan a cinema trailer
 
-Verified: 2026-12-11
+Verified: 2026-12-14
 
 ## Trigger
 
@@ -143,3 +143,21 @@ braam hit at 1:25) and the versions list.
 ## Effort
 
 Two hours for a teaser; half a day for a trailer with versions.
+
+## Traps
+
+- Generating what a camera already got.
+- A release date promised by the plan: the end card reads "coming soon"
+  until the client gives one.
+- A single cut for a film rated for adults and a general audience.
+- Sixty shots at one attempt each.
+
+## Choosing
+
+- **Case B (footage plus generation)** fits footage for under half the
+  runtime; **all footage** fits more; do not generate what exists.
+- **Forty shots that carry three acts** fits an estimate that cannot hold
+  sixty at two attempts; fewer, longer shots go in act 1.
+- **Composite or film** fits a face on screen for over 2 seconds.
+- **A green cut as the master, a red cut as a second edit** fits an
+  adult-rated film [S3].

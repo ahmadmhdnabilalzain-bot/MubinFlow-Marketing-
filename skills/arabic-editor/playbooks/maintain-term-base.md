@@ -1,5 +1,7 @@
 # Maintain the cross-client term base
 
+Verified: 2026-12-14
+
 Read when a sheet is signed, a review turns up a term worth keeping,
 two pieces disagree on a word, or the yearly audit is due. Not for one
 client's own list: that is the sheet (build the sheet).
@@ -58,3 +60,20 @@ No clash. Later a third client's sheet uses صيانة دورية (periodic
 maintenance) for home care: same sector, new form, so the
 row goes to "disputed" and the creative director chooses; the third
 sheet stays as a client exception.
+
+## Choosing: how to handle each case
+
+- A new term from a signed sheet: collect, check evidence, add as
+  proposed. Why not confirmed: one client is not a second source.
+- Two clients with two forms in one sector: mark disputed, take both
+  sheets as exceptions, ask for a decision. Why not choose: the
+  creative director decides.
+- A regulator changes its wording: retire the old row, add the new one,
+  send the list. Why not edit in place: the history of use matters.
+- Yearly audit: walk every row's review date; the 90-day rule for
+  proposed rows applies. Why not wait for a clash: the clash lands in
+  front of a client.
+Fits: any change to the base. Does not fit: one client's own list
+(the sheet) or a stock sentence (the memory file).
+Trap: auto-substitution in a client's tool that repeats an old form
+because nobody re-checked it. [S13702]

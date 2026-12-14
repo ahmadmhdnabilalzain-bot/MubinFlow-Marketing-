@@ -59,3 +59,18 @@ exist? Either can be right; say which.
 - Chasing an award look: case-film gloss with no real problem.
 - Scam-style ideas: work with no client release is not our test. [S11]
 - Counting a principle as met because the case film says so.
+
+## Choosing
+
+- Judging an idea at route stage: principles 3, 4 and 5 (human truth,
+  ownable, one thing). Not craft, which does not exist yet.
+- Judging finished craft: principle 1 and the discipline's own tests.
+  Not the idea alone.
+- A client asking for "award-winning" work: explain the principles
+  and the brief; the agency does not enter awards or promise them.
+- AI-assisted work: principle 9 and say which kind it is.
+
+References from award juries are ideas, not standards: they suit
+judging, not specifying a brief, and they come from entries that had
+budgets and release forms a small UAE client may not have. The
+Spotify-style numbers in the sound pack are specs, these are not.

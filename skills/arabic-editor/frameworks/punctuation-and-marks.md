@@ -1,5 +1,7 @@
 # Punctuation and typographic marks in Arabic
 
+Verified: 2026-12-14
+
 Read when a piece shows Latin punctuation inside Arabic, odd stretched
 letters, stray marks, or numbers and signs in the wrong form. Not for
 direction problems in mixed lines: see the mixed-direction framework.
@@ -95,3 +97,49 @@ ad). Fix: "هل تبحث عن قهوة طازجة؟ اطلب الآن!"
 - Keyboard layouts that type the Latin marks; the whole caption is
   wrong the same way. Scan for the pattern, not for one instance.
 - Punctuation fixed in the copy and re-broken in the layout.
+
+## Settings from the layout requirements (read 2026-12-14)
+
+- Percent and currency signs beside a number take the number's
+  direction; the Arabic percent sign ٪ goes with Arabic-Indic digits,
+  and the Latin % with Western digits, placed without a space. [S13706]
+- Kashida is applied by the layout engine at render time and is best
+  kept to a few chosen joins: too much, or too long, gives an uneven
+  colour of the text, and several kashidas close together look
+  unnatural. A word takes at most one by preference. [S13706]
+- Tatweel is a real character with a fixed width. It suits narrow
+  fixed-width settings but is not the way to justify a line.
+  [S13706]
+- Stretching a word for emphasis or a drawn-out sound is a design device
+  and not equal between letters. It is the designer's, never in the
+  string. [S13706]
+
+## Method for a punctuation pass
+
+1. Search the file for the Latin ? , ; in Arabic runs (the three marks
+   with Arabic forms). One search, then list the lines.
+2. Search for tatweel U+0640 (use the joining scan) and for runs of
+   two or more of ! or ؟.
+3. Check spaces before and after each mark and inside brackets.
+4. Check quotes: one form per piece, and the arrows that follow
+   direction.
+5. Check the layout proof for marks that moved to the wrong end.
+Starting point: an automatic scan, then a read. Depart when the file is
+a subtitle file: the platform's own style guide wins.
+Trap: fixing the copy and not the template that reinserts the Latin
+mark.
+
+## Choosing: how strict to be
+
+- Ad copy for a platform with a punctuation policy: strict, remove
+  repeats. Why not leave as style: the policy can reject the ad.
+- A social caption in white dialect: one mark per sentence, no
+  repeated marks. Why not allow elongation: it reads as casual speech
+  and not as the brand.
+- A legal or notice text: Arabic marks throughout, quotes as the sheet
+  gives. Why not Latin marks: a reader notices at once.
+- A designed title that stretches letters: leave the string, ask the
+  designer for render-time kashida. Why not type tatweel: it changes the
+  string and breaks matching.
+Fits: finished copy and lettered titles. Does not fit: a bidi reordering
+problem (mixed-direction framework).

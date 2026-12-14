@@ -78,3 +78,19 @@ unknown size (see [adapter-and-gaps.md](adapter-and-gaps.md)).
 Report to the person who released the job, with: endpoint, model,
 voice id, characters or seconds, `code`, `param`, `request_id` and the
 time. Never include the key.
+
+## Choosing
+
+Read 2026-12-14 [S17401]: every response carries `detail` with `type`,
+`code`, `message`, `request_id` and `param`; `status` is legacy.
+
+- 400 or 404: change the request, never retry it unchanged; the
+  `param` names the field [S17401].
+- 429 `rate_limit_exceeded`: back off and retry; 429
+  `concurrent_limit_exceeded`: wait for running jobs, do not add
+  delay-and-resend loops [S17401].
+- 402 or 403: stop and report the plan need; no retry fixes a plan.
+- 500: retry once, then report with the `request_id` so the vendor can
+  trace it [S17401].
+- Not suited: retrying a 200 that sounds wrong; that is a judging
+  matter, see [judging output](judging-output.md).

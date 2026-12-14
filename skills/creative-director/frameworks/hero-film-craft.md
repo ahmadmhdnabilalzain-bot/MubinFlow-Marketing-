@@ -173,3 +173,35 @@ Claim no award and no ranking before one is announced.
   card for "free", "gift", "offer", "%".
 - Generated dial text that looks right at thumbnail size. Detect:
   render the dial at 200 per cent and read each letter.
+
+## Choosing
+
+- Frame arithmetic at 24 fps: fits any film cut to a mechanism or a beat
+  (a watch tick every 3 frames at 28,800 beats an hour). Near
+  alternative, cut by feel: why not, the sound and picture drift
+  against the product's own pulse.
+- Shot table from scratch: fits a new film of any length; the worked
+  table is a model, not a template.
+- Generated imagery for plates and backgrounds: fits wide shots and
+  mood; never for the hero product or the hands that touch it (see the
+  section on where it may and may not go).
+- Hold before the end card: fits a luxury close; a performance film
+  ends faster.
+- Disagreeing stakeholders: decide by the signed idea and the three jury
+  moments; record the choice.
+
+## What the sources add, read 14 Dec 2026
+
+- Loudness for a film that runs on broadcast or a streaming platform:
+  -23.0 LUFS and -1 dBTP in EBU R 128 [S7700]; Spotify normalises near
+  -14 LUFS [S7701]; the measure is BS.1770 [S7702].
+- Captions are required for prerecorded audio in synchronised media
+  [S7707]; leave a safe area on the frame for them.
+- Cannes Lions publishes an entry kit and integrity standards [S72];
+  read them before a film is made for an entry, not after.
+
+## More traps
+
+- A tick set to a beat rate the client never gave; ask for it.
+- A hold that makes a platform cut feel dead; cut separately.
+- A film mixed hot to match a trailer.

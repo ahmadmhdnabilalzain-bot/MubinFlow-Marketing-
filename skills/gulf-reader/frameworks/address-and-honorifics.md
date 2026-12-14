@@ -128,5 +128,40 @@ sheet. If the sheet lists it, fix only the gender (`احجزي`, `خلّي`);
 if not, offer a neutral `دعي بشرتك تتكلم`. Settled by the
 attested-usage check, not a native reader.
 
+## Read today, and what stays unread (2026-12-14)
+
+The government's own Arabic and English style guides (2022) have a
+section on rulers' names, titles and positions. Their files did not
+download through the research route today, so no form of address here
+is taken from them [S15601]. Until a reader opens them, the rule stays
+as above: copy the title from the person's own materials, add nothing.
+
+## Traps
+
+- Adding `سعادة` or `معالي` because the job sounds senior: the title is
+  granted, never inferred. A missing title is safe.
+- Copying a ruler's title from a news headline: headlines shorten it.
+- Ruler or minister named in a joke, a pun on a name, or a product
+  line: level 1 whatever the honorific.
+- A feminine form guessed from a first name: gender comes from the
+  data field or the brief, never the name.
+- Using `أبو` or `أم` plus a child's name in a mass message: reads
+  presumptuous; a kunya is for a person who uses it.
+- Persona voiced in an accent the persona does not own: a costume.
+
+## Choosing
+
+- Audience known women only: feminine forms throughout; why: the
+  masculine imperative reads careless on a sign. Not for a mixed page.
+- Mixed or unknown audience: plural of respect or a verbless line
+  ("Book now"); near alternative, masculine singular on a button,
+  which is normal and no finding.
+- Named title holder: the title exactly as their materials give it;
+  where the materials are silent, the bare name and a note.
+- Endearments from a brand: none to a stranger; allow only inside a
+  reply from a named person in a friendly thread.
+- Persona with no Emirati origin: clear white-dialect or Modern
+  Standard sentences, never Emirati slang.
+
 Guidance for marketers. A client may add its own reader; that is the
 client's option, and the automated panel stands without it.

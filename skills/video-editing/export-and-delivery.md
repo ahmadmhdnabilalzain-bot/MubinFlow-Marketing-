@@ -1,6 +1,7 @@
 # Export and delivery
 
-Verified: 2026-12-06
+Verified: 2026-12-14 (YouTube, Apple, ITU, EBU and SVT pages
+re-read that day, S17650 to S17657)
 
 Read when exporting, reframing one edit for several destinations or
 writing a delivery sheet. Platform sizes, lengths, upload settings, bit
@@ -41,7 +42,7 @@ ceiling. [judgment]
 
 1. Finish the edit at the project's native size and frame rate.
 2. Export one master: an intermediate codec such as the ProRes family
-   at the project frame rate [S27], 10-bit 4:2:2, the working colour
+   at the project frame rate [S27][S17651], 10-bit 4:2:2, the working colour
    tags, stereo or the stems the destinations need. Done when it plays
    without dropped frames and its probe matches the project.
 3. Derive each destination from the master, never from another
@@ -53,9 +54,10 @@ ceiling. [judgment]
 
 - A container (MP4, MOV) is the box; codecs inside hold picture and
   sound. A wrong box breaks upload even when the codec is right.
-- H.264 is the common delivery codec for social and web. [S19]
+- H.264 is the common delivery codec for social and web. [S19][S17654]
   Mastering and broadcast files are heavier: an intermediate codec such
-  as ProRes 422 (a lighter version, LT) [S27], or what the broadcaster's
+  as ProRes 422 (a lighter version, LT; 422 runs at 66 per cent of the
+  HQ data rate) [S27][S17651], or what the broadcaster's
   own specification names. [S23]
 - **Two-pass against quality-targeted encoding**: two-pass fits a
   target file size or a bit rate cap (an ad server limit): pass one
@@ -66,10 +68,13 @@ ceiling. [judgment]
   level (an older profile) only for old devices. Match the level to the
   frame size and rate (1080p at 30 fps needs level 4.0 or above)
   [judgment]; the platform document or its file data names the level.
-- **Keyframe interval**: about 2 seconds (48 frames at 24 fps) for
-  streaming and social, closed GOP, so a viewer can seek; short
-  intervals (under 1 s) raise size without helping. A platform's own
-  rule wins (platform-specs). [judgment]
+- **Keyframe interval**: closed GOP always. The major video platform's
+  own page, read 14 Dec, asks for a GOP of half the frame rate (a
+  keyframe every 0.5 s: 12 frames at 24 fps), High Profile, 2
+  consecutive B frames, CABAC, 4:2:0 and MP4 with no edit lists and the
+  moov atom at the front [S17650]. A longer interval (about 2 s) only
+  where the destination's own page names none. A platform's own rule
+  wins (platform-specs).
 - Variable bit rate suits web delivery; constant rate suits some
   broadcast chains. [judgment]
 - A bit rate is never above its ceiling in platform-specs; if a
@@ -78,11 +83,12 @@ ceiling. [judgment]
 ## Frame rates
 
 - Export at the frame rate you shot and edited; the major video
-  platform says the same. [S20] Do not convert 24 to 30 for a platform;
+  platform says the same: 24, 25, 30, 48, 50 and 60 are common, others
+  accepted. [S20][S17650] Do not convert 24 to 30 for a platform;
   a conversion creates judder. Fix mixed rates once, at conform
   (conform-and-interchange.md).
 - Interlaced footage is deinterlaced before upload to progressive
-  platforms. [S20]
+  platforms (1080i60 to 1080p30). [S20][S17650]
 - 25 fps (PAL region) is common for broadcast in some regions; the
   Gulf's channels may use their own; ask in writing. [unverified]
 
@@ -109,7 +115,8 @@ ceiling. [judgment]
    fill), not as a rescue for a bad crop. [judgment]
 6. Re-set titles per ratio inside that destination's safe zone
    (platform-specs); broadcast graphics stay inside the 5 per cent
-   graphics safe area. [S7]
+   graphics safe area (EBU R 95: action 3.5 per cent, graphics 5 per cent).
+   [S7][S17656]
 7. Subtitle burn-in and logos are rebuilt per ratio. Export a clean
    version without captions or logos for repurposing.
 
@@ -117,9 +124,11 @@ ceiling. [judgment]
 
 - **Social and web (SDR)**: BT.709 primaries, transfer and matrix,
   limited range, 4:2:0; the major video platform recommends BT.709 for
-  SDR. [S12][S20] A missing tag makes players guess and shifts colour.
+  SDR (BT.709-6 in force). [S12][S20][S17650][S17652] A missing tag makes
+  players guess and shifts colour.
 - **HDR**: only when the client's material and the destination both
-  support it; HDR has its own tags (BT.2100). [S14] For a mixed
+  support it; HDR has its own tags (BT.2100-3 in force). [S14][S17653] For a
+  mixed
   audience deliver SDR.
 - **Broadcast**: the broadcaster's specification governs codec, audio,
   loudness, slate and tone. [S23] Graphics and action inside the
@@ -129,20 +138,22 @@ ceiling. [judgment]
   mastering file; a slate (title card with project, version, duration,
   date) and a line-up tone with the level stated, ahead of the
   programme, only where the broadcaster requires them. [judgment]
-- **Web and social audio**: stereo, 48 kHz, AAC-LC; loudness from
+- **Web and social audio**: stereo, 48 kHz, AAC-LC (the major video
+  platform also takes Opus) [S17650]; loudness from
   loudness-standards.md, measured on the export.
 - **Captions**: burned in, sidecar or none, as the sheet says; files in
   video-production captions.md.
 
 ## HEVC beside H.264
 
-- H.265 (HEVC) is a published codec beside H.264. [S19][S47] It usually
+- H.265 (HEVC) is a published codec beside H.264. [S19][S47][S17654][S17655] It
+  usually
   holds similar quality at a lower bit rate and is common for 10-bit and
   HDR files and for phone footage; H.264 plays on the widest range of
   devices and tools. [judgment]
 - Choose by the destination: use HEVC only where the destination's spec
   asks for it or accepts it (platform-specs, or the broadcaster's own
-  specification [S23]); otherwise deliver H.264. Do not restate a
+  specification [S23][S17657]); otherwise deliver H.264. Do not restate a
   destination's codec list here.
 - A phone-shot HEVC source is edited on proxies and exported to the
   destination's codec, never passed through by default.
@@ -177,10 +188,28 @@ ceiling. [judgment]
 - Washed-out or neon colour on a phone: a missing or wrong tag, or a
   range mismatch; compare the export's tags with the sheet.
 - A file that plays but will not upload: container, edit list, or the
-  index (moov atom) at the end; check platform-specs.
+  index (moov atom) at the end; the major platform asks for no edit
+  lists and the moov atom at the front [S17650]; check platform-specs.
 - Loudness changed after export: the encoder or a platform step; the
   sheet records the measured value of the file sent.
 - Soft text at the destination: bit rate too low, or text under the
   size in motion-numbers.md.
 - Judder: measure the exported frame rate against the master (file
   data); judging it by eye is `viewer-or-check`.
+
+## Choosing
+
+- One master, then each destination from it at its own ceiling; never
+  from another derivative, never above what the destination shows.
+- Social and web: H.264 High, closed GOP at half the frame rate, 4:2:0,
+  BT.709, AAC-LC 48 kHz, MP4 with the index at the front. Choose
+  two-pass only for a size cap; quality-targeted with a rate cap
+  otherwise.
+- Broadcast: the broadcaster's own specification beats this file; ask
+  for it in writing and record it on the sheet.
+- HEVC only where the destination names it; a phone HEVC source is
+  edited on proxies and exported to the destination's codec.
+- Pillarbox or letterbox only for content that must not be cropped; a
+  bad crop is fixed at the edit, not hidden by bars.
+- Never convert the frame rate to suit a platform, and never restate a
+  platform's figure here: platform-specs holds it.

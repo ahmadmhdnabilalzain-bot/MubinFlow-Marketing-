@@ -138,3 +138,38 @@ Mark each `viewer-or-check`.
 - A bed that changes level at cuts: ride it to the same level.
 - A whoosh on speech: high-pass and duck.
 - Silence as digital zero.
+
+## Generator defaults and a level check, run here (2026-12-14)
+
+FFmpeg's `anoisesrc`, `sine`, `aecho` [S14510]; FFmpeg 6.1.1 on synthetic
+sounds, measured with `ebur128` in true-peak mode.
+
+- `anoisesrc`: amplitude default 1.0, colours white, pink, brown, blue,
+  violet, velvet (default white), rate 48000. Run: a pink noise at default
+  amplitude read -14.7 LUFS with a -2.3 dBFS peak: a full-level bed by
+  default. Always set `a=`.
+- `sine`: amplitude fixed at 1/8, rate default 44100 (not 48000): a
+  default tone read -21.8 LUFS, -18.1 dBFS peak. Write `r=48000`.
+- A filtered whoosh (pink noise, 400 to 4000 Hz band, 0.8 s quarter-sine
+  fade in, 0.3 s out, -6 dB) read -33.2 LUFS: about 18 dB under a -15 LUFS
+  voice, a bed level; an accent should sit 6 to 10 dB under speech (the
+  mix file), so this needs 10 dB more.
+- A 55 Hz sine hit at +18 dB with an exponential decay read -16.9 LUFS and
+  a -0.1 dBFS peak: louder than the speech it sits near. Level an accent
+  from its short-term loudness, not its peak, and re-measure after setting.
+- `aecho=0.8:0.88:60:0.4` (60 ms, decay 0.4) is a metallic doubling, not a
+  room; a room needs delays above about 20 ms in several taps and lower
+  decays [judgment].
+
+## Choosing
+
+Craft practice [judgment]; confirm against the brief.
+
+- A logo or transition accent: a short synthetic hit or whoosh, set 6 to 10 dB
+  under speech by short-term loudness.
+- A bed or room tone: filtered pink or brown noise at very low level, not
+  white.
+- Sound with a body (an impact, a drop): layers of low sine and noise,
+  limited; check small speakers lose the 55 Hz part.
+- A client who wants a branded sound: licence or compose; synthesised
+  accents are for polish, not identity.

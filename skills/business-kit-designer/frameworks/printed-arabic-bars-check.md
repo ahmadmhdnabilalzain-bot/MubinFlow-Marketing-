@@ -68,3 +68,12 @@ line. The file is rebuilt from the signed version with no bars in names.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+
+- Read the report and re-break lines: a justified column with names in
+  it. Misfit: a short caption, which is set ragged without a report.
+- Set the paragraph ragged: more than one line in four short. Misfit: a
+  wide measure with long words, where a new measure may fix it.
+- Letter-by-letter read of a proof: any printed Arabic name. Misfit:
+  a screen-only item, where the file string is the check.

@@ -1,5 +1,8 @@
 # Playbook: improve a page with too little traffic to test
 
+Verified: 2026-12-14 (method file; no vendor page governs it; the Choosing
+and traps sections added today are the agency's own judgment.)
+
 Decision rule: decline a test when the size check says more than 8
 weeks of all traffic; offer bigger evidence-led changes, a near metric,
 and a before-and-after block with a stated limit. Do not offer a test at
@@ -132,6 +135,23 @@ for a services page, and the [Falak example](
 source-tagged chats, hand-counted calls, a small first-click check, two
 pages recorded for two weeks, a chatbot refusal, a budget line and the
 guarantee-clause reply.
+
+## Choosing
+
+- 100 or more conversions a month on the page: a test is possible for a
+  large change; read with an interval. Does not fit: small tweaks.
+- Under about 100: before and after on a bold change with the confounds
+  named, or research with five users; decline a test.
+- A page with traffic but no conversions: fix counting and the offer first.
+- Several similar low-traffic pages: pool them as a template test across
+  the set.
+- A client who insists on a test: show the sample arithmetic above and the
+  months it would take.
+
+## More traps
+
+- Reading a before and after across a season change.
+- Splitting a tiny audience into four segments.
 
 ## Failure modes
 

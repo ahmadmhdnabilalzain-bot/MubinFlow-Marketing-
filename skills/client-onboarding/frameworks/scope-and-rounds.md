@@ -157,3 +157,18 @@ the proposal; neither is a round count for reports. Action: log two
 requests in Open items quoting the proposal's service list; send to
 the account manager; hold the work; tell the client that a quote
 follows. Not agreed in the reply.
+
+## Choosing
+
+- Brief, proposal and terms agree: confirm and proceed.
+- A difference in rounds or approver: report it to the account manager
+  in one note; never change wording yourself.
+- Client assumes more than stated: record, do not argue; the account
+  manager prices it as a change.
+- Unlimited rounds asked: the stated rounds stand; offer extras as
+  priced add-ons.
+
+## Traps
+
+- Reading terms as legal advice.
+- A clock for approval that starts at the wrong event.

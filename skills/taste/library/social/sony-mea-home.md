@@ -61,3 +61,12 @@ about "immersive experiences".
 - Label items in frame.
 - Never publish a product post with the price slot empty; state
   it or leave the slot out.
+
+## Suits and does not suit
+
+- Suits: a multi-product launch staged on steps with ranked items and labels
+  in frame
+- Does not suit: a single hero product; never publish with the price slot
+  empty
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

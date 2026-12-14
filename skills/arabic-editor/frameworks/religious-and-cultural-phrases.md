@@ -1,5 +1,7 @@
 # Religious and cultural phrases
 
+Verified: 2026-12-14
+
 Read when a piece carries a greeting, a blessing, a sacred phrase, an occasion
 or a cultural reference. The brand's own choices sit in the Greetings and
 occasions line of the Arabic brand sheet. Any phrase of this kind passes the
@@ -131,3 +133,35 @@ a religious invocation followed by the offer is a finding at level 1.
 - A greeting scheduled for a date the moon has not yet set.
 - A "safe" Quranic quotation copied from a web page.
 - Treating a blessing as filler to warm up a legal line.
+
+## Method for a phrase check
+
+1. List every greeting, blessing, invocation, occasion and cultural
+   reference in the piece, with its line.
+2. Check the spelling of each (three words for إن شاء الله and ما شاء
+   الله) and its place: greeting, closing or inside a claim.
+3. Check the sheet's Greetings and occasions line and the client's
+   calendar for the occasion date; never a Hijri date from memory.
+4. Send each phrase to the attested-usage check; the editor never
+   settles one alone.
+5. Rank by the severity framework: offence is level 1.
+Starting point: a greeting at the opening or close is rarely a finding;
+a phrase inside a price, date, guarantee or debt line always is.
+Depart when the client's own authorised user has decided a form in
+writing: record who and when, and apply it.
+Trap: a sacred phrase scheduled for a date the moon has not set.
+
+## Choosing: greet, bless or leave bare
+
+- A brand that marks the occasion on its sheet: the listed greeting
+  only. Why not an improved one: the sheet is the approval.
+- A line with a price, date, guarantee or debt: no blessing. Why not
+  a blessing for warmth: it reads as pressure or a promise.
+- A Gulf voice in a WhatsApp reply: a blessing in the greeting is
+  natural. Why not in the terms line: it is a claim there.
+- An occasion with a moving date: schedule from the announcement. Why
+  not an advance Hijri date: it may be a day out.
+- Scripture: only from a printed standard text, checked by the brand
+  owner. Why not from a web page: copies carry errors.
+Fits: greetings, blessings, occasion posts. Does not fit: spelling or
+agreement faults (spelling framework) or address (gender framework).

@@ -1,6 +1,7 @@
 # Playbook: site builders and commerce platforms
 
-Verified: 2026-12-10
+Verified: 2026-12-14 (Webflow, Wix, Squarespace, Framer, Adobe
+Commerce and BigCommerce pages read; S18900 to S18906).
 
 **Trigger**: a client already runs Webflow, Framer, Wix, Squarespace,
 Adobe Commerce or BigCommerce, or asks to move to one; or a tracking,
@@ -20,22 +21,43 @@ Each block is "what you can rely on", then "what to check".
 
 ### Webflow
 - The Data API is limited per minute by site plan: 60 on Starter and
-  Basic, 120 on CMS, Ecommerce and Business, custom on Enterprise; a
-  429 answer carries `Retry-After`, usually 60 seconds. A site
-  publish through the API is limited to one a minute. [S168]
-- Check: the plan on the site, not the workspace; whether head code
-  is allowed on that plan [unverified]; that CMS item counts fit
-  the plan before importing a catalogue [unverified].
+  Basic, 120 on CMS, eCommerce and Business, custom on Enterprise; a
+  429 answer carries `Retry-After`, typically 60 seconds, and the
+  headers `X-RateLimit-Remaining` and `X-RateLimit-Limit` show the
+  minute's budget. A site publish through the API is limited to one
+  successful publish a minute. Cached reads from the content
+  delivery API have effectively no limit; uncached ones count.
+  Read 2026-12-14. [S168][S18900]
+- Plan table read 2026-12-14 (the pricing page now names Starter,
+  Basic and Premium site plans): Starter is free, publishes to
+  webflow.io only, with 2 static pages, 1 GB bandwidth, 50 form
+  submissions a site and a limited CMS of 50 items and 20
+  collections; Basic has a custom domain, 300 static pages, 10 GB
+  bandwidth and unlimited submissions but no CMS; the CMS plan
+  allows 20,000 items and 40 collections, with bandwidth from 50 GB
+  upward. Form file upload is capped at 10 MB. A page counts as
+  "static" when it is not generated from a CMS collection. [S18901]
+- Custom code: the table lists "Custom code" as a plan feature and
+  shows a dash for Starter. The tick marks for the paid columns
+  did not survive the text read, so which paid plan carries head
+  code is [unverified]; read the live table before promising a tag.
+- Check: the plan on the site, not the workspace; that CMS item
+  counts fit the plan before importing a catalogue (above).
 - Fit: marketing sites and landing pages where designers own layout
   and staff edit copy. Weak fit: a catalogue of thousands of
   products or logic-heavy checkout. [judgment]
 
 ### Framer
-- A design-led site builder with its own hosting. The help pages for
-  custom code and analytics could not be read on the check date, so
-  no placement rule is given here [unverified]. Read the live help
-  page before the first tag; test a tag in preview and in debug
-  view as always.
+- A design-led site builder with its own hosting. Custom code lives
+  in Project Settings, Custom Code: add a script, name it, choose
+  where it goes on the page, choose all pages or chosen ones (a CMS
+  page can carry JSON-LD), and choose "Once" or "Run on every page
+  visit". The page names GA4, Meta Pixel and LinkedIn as uses.
+  Help page updated 19 November 2026, read 2026-12-14. [S18904]
+- The placement list was not in the text read, so which head or body
+  slots exist is [unverified]; test a tag in preview and in debug
+  view as always. "Once" suits an event listener, "every visit"
+  suits a page view tag. [judgment]
 - Fit: fast one-to-ten-page sites and campaign pages for teams
   that already design in it. Weak fit: anything needing server
   logic you control. [judgment]
@@ -43,7 +65,8 @@ Each block is "what you can rely on", then "what to check".
 ### Wix
 - Custom code goes in Settings, Custom Code, to head, start of body
   or end of body, on all pages or chosen ones; the site must be
-  published with a connected domain. [S169]
+  published with a connected domain; read again 2026-12-14. [S169]
+  [S18902]
 - The page says Google Analytics, Google Tag Manager and Facebook and
   TikTok pixels do not work through custom code and must be
   connected through the marketing integrations. [S169] So a plan
@@ -58,9 +81,19 @@ Each block is "what you can rely on", then "what to check".
 ### Squarespace
 - Code injection runs in header, footer, lock page, and the order
   confirmation and order status pages; it is available on the Core,
-  Plus and Advanced plans and some legacy plans. [S170]
+  Plus and Advanced plans and some legacy plans; checkout pages do
+  not support code, and the help page (updated 16 September 2026,
+  read 2026-12-14) says support will not help with custom code.
+  [S170][S18903]
 - The order confirmation field is where a purchase event for
-  platforms that need a thank-you page is placed. Test with a real
+  platforms that need a thank-you page is placed. Customers can
+  revisit the order status page, so a script that must fire once
+  goes between `{.if firstPageView}` and `{.end}`; six tags
+  (`{orderId}`, `{orderSubtotal}`, `{orderGrandTotal}`, the two
+  cents versions and `{customerEmailAddress}`) fill order values.
+  The page differs by product: gift cards, memberships and
+  subscriptions land on the confirmation page; physical, download
+  and service products on the order status page. [S18903] Test with a real
   low-value order or the platform's test mode, never by editing
   live without a restore note. [S170] [judgment]
 - Check the plan before promising any tag. A site on a plan
@@ -69,7 +102,9 @@ Each block is "what you can rely on", then "what to check".
 ### Adobe Commerce
 - The web APIs offer REST, GraphQL and SOAP. Third-party integrations
   authenticate with OAuth 1.0a, mobile apps with tokens, and admins
-  and customers with login credentials. [S171]
+  and customers with login credentials; webhooks are not supported
+  by the web API framework, so an integration polls or uses an
+  extension. Read 2026-12-14. [S171][S18905]
 - Fit: large catalogues, B2B pricing, complex rules, with a
   developer team and a hosting budget. It is not a first choice for
   a small UAE merchant. [judgment]
@@ -78,9 +113,13 @@ Each block is "what you can rely on", then "what to check".
 
 ### BigCommerce
 - API quota is shared by every app on the store and refreshes every
-  30 seconds; the ceiling varies by store plan and resource;
-  some Performance-plan clients have an unlimited-rate plan. On a
-  429, back off and retry, spread load, cache results. [S172]
+  30 seconds; the ceiling varies by store plan and resource. Read
+  2026-12-14: Growth and Core 20k an hour (150 per 30 seconds),
+  Scale 60k an hour (450 per 30 seconds); some Performance-plan
+  clients have an unlimited-rate plan, still bound by
+  infrastructure. Headers `X-Rate-Limit-Requests-Quota` and
+  `X-Rate-Limit-Requests-Left` show the budget. On a 429, back off
+  and retry, spread load, cache results. [S172][S18906]
 - Fit: mid-size catalogues, multi-channel selling, headless builds
   on its API. [judgment]
 - Check: the plan, theme, and the apps that use the shared quota.
@@ -115,6 +154,27 @@ Each block is "what you can rely on", then "what to check".
 - Page weight comes from the builder's runtime script as much as
   from images. Measure first; if the runtime alone breaks the
   [budget](../frameworks/performance-budget.md), say so.
+
+## Choosing
+
+Pick by what the brief needs the platform to allow, not by which one
+the designer likes.
+
+- Webflow: fits a designer-led marketing site with a CMS of up to a
+  few thousand items. Misfit: a Starter-plan site that must carry a
+  tag or its own domain (Starter publishes to webflow.io only).
+- Framer: fits a campaign or brand site of a few pages where code
+  needs are a few scripts. Misfit: a build that needs a header or
+  server rule you control.
+- Wix: fits a small owner-run site; tracking goes through its
+  integrations. Misfit: a plan that says "paste GTM in custom code".
+- Squarespace: fits a small shop or portfolio on Core, Plus or
+  Advanced. Misfit: a checkout-page tag (checkout pages take no
+  code; use the order confirmation field).
+- Adobe Commerce and BigCommerce: fit catalogues with a developer
+  team. Misfit: an operator who cannot patch or watch an API quota.
+- Rule of thumb: when two options both fit, pick the one whose plan
+  limits the brief will not reach in two years. [judgment]
 
 ## Quality gate
 

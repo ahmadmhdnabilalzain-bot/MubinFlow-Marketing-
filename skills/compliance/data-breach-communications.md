@@ -1,6 +1,6 @@
 # After a leak: communications when customer data is exposed
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 Use when customer or lead data held by the agency or a client has been
 exposed: a hacked ad or social account, a public lead sheet, a
@@ -26,6 +26,12 @@ notice is the client's act, never the agency's.
 - Where no deadline is set, act as if the shortest known one applies:
   facts to the client's decision-maker inside 24 hours, a draft
   statement inside 48. [judgment]
+
+- Re-checked 2026-12-14 by search: no executive regulation setting an
+  onshore deadline was found, and one law-firm note puts the market
+  default at a 72-hour internal target. A 2027 "update" with a fixed
+  deadline and a AED 10 million fine appeared on a vendor blog with no
+  official source; do not repeat it [unverified].
 
 ## First 24 hours: contain, record, tell
 
@@ -68,6 +74,20 @@ Leave out:
   message; do not mix it with an offer. See
   [electronic marketing](electronic-marketing.md) for SMS and email
   rules.
+
+## Choosing
+
+- Who speaks: the client's named officer, always; the agency drafts
+  and holds the pen. Fits every breach; the agency speaks for itself
+  only about its own systems.
+- Direct message or public post: direct first to affected people on
+  the channel they gave; a public post only to stop rumours or when
+  contact details are missing. Not a fit: a post alone.
+- Language: Arabic and English together when the list is mixed; one
+  language only when the list's recorded language is single.
+- Small leak (a misdirected file to one person): ask for deletion in
+  writing and log it; large or sensitive (health, ID numbers): treat
+  as the shortest deadline known and call the client's lawyer first.
 
 ## Channels and timing [judgment]
 

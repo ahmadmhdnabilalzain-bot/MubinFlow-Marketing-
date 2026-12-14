@@ -190,6 +190,52 @@ a fully automated type is often the only one with enough data to
 learn; cap it and let it run, and judge on blended numbers. Do not
 split a small budget across two automated types.
 
+## Bid strategy statuses, read 2026-12-14 [S15717][S15718]
+
+- The learning-phase discipline above is the other platform's rule [S4004];
+  Google's own page differs, as below. Name the platform in every plan.
+- Learning never lasts more than 7 days and appears only after a new or
+  reactivated strategy, a change in the campaigns, ad groups or keywords
+  attached, or a significant change in the conversion goals [S15717].
+  Changes to budgets, targets, creatives or targeting (location, audience)
+  never remove history or trigger it [S15717]: do not blame a learning
+  period for a drop after a budget or target edit.
+- Limited names the cause: inventory (search volume), bid limits (for
+  example 95 per cent of spend held back by the maximum bid), budget, or
+  bidding strategy [S15717]. Read the cause before touching anything:
+  inventory needs wider targeting; bid limits need a looser cap; budget
+  needs money or a smaller scope [S15717].
+- Misconfigured: a Maximize strategy sharing a budget with campaigns on a
+  different strategy; put all campaigns on one portfolio strategy or end
+  the shared budget [S15717].
+- Smart Bidding means Target CPA, Target ROAS, Maximize conversions and
+  Maximize conversion value, with auction-time bidding; from June 2026 the
+  labels are simplified (Target CPA, Target ROAS) with no change in
+  behaviour [S15718]. Strategies need a minimum of conversion history by
+  campaign type [S15718]; see unit economics for the numbers.
+
+## Choosing
+
+- Strong volume and tracked value: accept Target ROAS or Maximize value;
+  constrain with budget, a bid cap if one is needed, and exclusions.
+- Thin volume: Maximize conversions with a Target CPA ceiling or manual
+  bidding; do not set a ROAS target the data cannot support.
+- Status Limited by inventory: widen reach; do not raise the target.
+- Status Limited by budget: either add budget or narrow scope; ask what
+  the marginal customer is worth first (marginal returns file).
+- Regulated client: keep claims and keywords under human control; use
+  automation for bidding only.
+- A rep proposes a switch: write the test plan and the stop rule before
+  agreeing.
+
+## More traps
+
+- Changing target, budget and creative in one week, then reading one cause.
+- Resetting a strategy by moving campaigns in and out, which restarts
+  learning.
+- Treating "Limited" as always bad: inventory-limited can be correct when
+  the market is small.
+
 ## Failure modes
 
 - Optimising to a form-fill that sales do not value; the system finds

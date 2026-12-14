@@ -759,3 +759,417 @@ bot wall), so the law's articles were not read there.
 - supports: fake engagement, incentives, conflict of interest, multiple
   accounts, review gating, on-premises pressure, harassment, personal
   information
+
+## S12020
+- title: Hide comments or message requests you do not want to see on Instagram
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/700284123459336
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: who can comment; Hide unwanted comments on by default;
+  Hidden Words; manual hide; hidden comments count in totals
+
+## S12021
+- title: Restrict or unrestrict someone on Instagram
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/2638385956221960
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: restricted comments visible only to the person until approved;
+  messages to Message Requests; no notifications
+
+## S12022
+- title: Comments
+- publisher: TikTok Support
+- url: https://support.tiktok.com/en/using-tiktok/messaging-and-notifications/comments
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: bulk delete up to 100 comments; reconsider prompt; blocking
+  effects
+
+## S15050
+- title: Moderate your Community
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/15739725?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: managing moderators add moderators, manage blocked words,
+  hide users, hold posts; standard moderators hide users and hold
+  posts; moderators added in Studio on desktop; hiding applies to the
+  whole channel; blocked words and links carry to Community posts
+
+## S15052
+- title: Original content guidelines
+- publisher: Instagram Creators (Meta)
+- url: https://creators.instagram.com/original-content-guidelines/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: reposting others' content without material edits is not
+  recommended to new audiences; Meta advises resharing to followers or
+  to stories to credit the creator
+
+## S15053
+- title: How to use the paid partnership label to tag organic branded
+  content on Instagram
+- publisher: Instagram Help
+- url: https://help.instagram.com/android-app/1109894795810258
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: paid partnership label required on branded content; brand
+  must approve the first tag; denial removes the label
+
+## S15054
+- title: Pricing on the WhatsApp Business Platform
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/whatsapp/pricing/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: per-message charging by category since 1 July 2025;
+  business-to-user messages only; non-template replies only inside the
+  24-hour window; rate cards effective 1 October 2026; free entry-point
+  window and free monthly service tier
+
+## S15055
+- title: Conversation Routing for Instagram
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/messenger-platform/instagram/features/conversation-routing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Handover Protocol no longer supported for Instagram;
+  businesses migrated to Conversation Routing; several connected apps
+  coordinated, one designated to respond; routing for Click-to-Direct
+
+## S15056
+- title: Defining SLA policies
+- publisher: Zendesk Support
+- url: https://support.zendesk.com/hc/en-us/articles/4408829459866-Defining-SLA-policies
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: SLA metrics first reply, next reply, periodic update,
+  requester wait, agent work time, total resolution; calendar or
+  business hours per priority; first reply clock runs from ticket
+  creation to the first public agent comment or autoreply
+
+## S15057
+- title: Bot API, sendPoll
+- publisher: Telegram
+- url: https://core.telegram.org/bots/api
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: poll question 1 to 300 characters; open_period 5 to
+  2628000 seconds or a close_date, not both
+
+## S15058
+- title: Guild scheduled event resource
+- publisher: Discord Developer Documentation
+- url: https://discord.com/developers/docs/resources/guild-scheduled-event
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: event types stage, voice and external; a voice event ends a
+  few minutes after the last user leaves; external events start and end
+  at their scheduled times
+## S16900
+- title: Pricing on the WhatsApp Business Platform
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/whatsapp/pricing
+- published: 2026-12-11
+- retrieved: 2026-12-14
+- tier: P
+- supports: five categories; per delivered message; service charged from
+  1 Oct 2026 after 1,000 free a month per number; free entry point window
+  up to 7 days; Meta Business Agent USD 2.00 per million tokens; price
+  changes only on quarter days; rate card effective 1 Jan 2027
+## S16901
+- title: AED rate card, effective 1 October 2026 (workbook linked from the
+  pricing page)
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/whatsapp/pricing
+- published: 2026-10-01
+- retrieved: 2026-12-14
+- tier: P
+- supports: UAE per delivered message in AED: marketing 0.2115, utility
+  0.0576, authentication 0.0576, authentication-international 0.1872,
+  service 0.0576
+## S16902
+- title: AED rate card and volume tiers, effective 1 January 2027
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/whatsapp/pricing
+- published: 2026-12-11
+- retrieved: 2026-12-14
+- tier: P
+- supports: UAE rates unchanged on 1 Jan 2027 (0.2115, 0.0576, 0.0576,
+  0.1872, 0.0576); UAE utility list rate to 100,000 a month, then 0.0547,
+  0.0518, 0.049, 0.0461, 0.0432 as volume rises; authentication list rate
+  to 300,000, then the same tier rates; same bands on the 1 Oct 2026 card
+## S16903
+- title: WhatsApp Business Platform pricing (marketing site)
+- publisher: WhatsApp Business
+- url: https://business.whatsapp.com/products/platform-pricing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: marketing site still says four categories, service and reply
+  utility free, and 72 hours; it lags the developer page, which governs
+
+## S19300
+- title: Hide comments or message requests you don't want to see on
+  Instagram (re-read in full)
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/700284123459336
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: manual hide only on your own posts and only in the iOS or
+  Android app; hidden comment seen only by its author and you; View
+  hidden comments to unhide; custom list separated by commas, set under
+  How others can interact with you; filtering options vary on web
+
+## S19301
+- title: View, delete or report spam on Instagram (re-read in full)
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/194599462478093
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Messages, then requests, then Spam; Delete all; Accept moves
+  a thread to the main folder; messages from accounts already connected
+  are not hidden even with offensive words; a report is anonymous except
+  for intellectual property; spam preference unsupported on web
+
+## S19302
+- title: Restrict or unrestrict someone on Instagram (re-read in full)
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/2638385956221960
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: restricted person's chat moves to Message Requests and their
+  future messages follow; you read without them knowing; See comment,
+  Approve or Delete; no notification of their later comments; restrict
+  from a comment, a chat, a profile or Settings
+
+## S19303
+- title: Report inappropriate reviews on your Business Profile
+  (status and appeal detail)
+- publisher: Google Business Profile Help
+- url: https://support.google.com/business/answer/4596773
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: report any review but only policy breaks are removed; do not
+  report disagreement; Reviews Management Tool statuses Decision pending,
+  Report reviewed - no policy violation, Escalated - check your email;
+  one-time appeal for up to 10 reviews; evaluation typically several
+  days
+
+## S19304
+- title: Report negative review extortion scams on your Business Profile
+  (evidence list)
+- publisher: Google Business Profile Help
+- url: https://support.google.com/business/answer/16404809
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: do not engage, pay or offer; evidence with date, time and
+  sender contact; links to reviews; first-seen dates; the form is only
+  for a direct demand for money or favours; other violations go through
+  the normal report
+
+## S19305
+- title: How to block and report someone (WhatsApp)
+- publisher: WhatsApp Help Center
+- url: https://faq.whatsapp.com/1142481766359885
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: block a contact, business or unknown number, with an option
+  to report; a report sends up to five last messages and call basics;
+  the reported party is not told; a group cannot be blocked, only left;
+  block high volumes of unknown messages is an advanced setting
+
+## S19306
+- title: Manage customer reviews (reply timing re-read)
+- publisher: Google Business Profile Help
+- url: https://support.google.com/business/answer/3474050
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: verify first; replies reviewed, usually up to 10 minutes,
+  sometimes up to 30 days; reviewer notified; reviewer may edit after
+  the reply and the date changes; edit or delete a reply
+
+## S19307
+- title: Facebook Pages help (hide, ban, profanity filter, inbox)
+- publisher: Facebook Help Center
+- url: https://www.facebook.com/help/1428696774091540
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: nothing. The page, and five other Facebook help paths tried
+  (396169787136016, 1432132033684610, 131671940241374 and two Business
+  help ids), answered "page isn't available" through the render tool.
+  Lines resting on it stay [unverified]
+
+## S19800
+- title: AutoMod FAQ
+- publisher: Discord Support
+- url: https://support.discord.com/hc/en-us/articles/4421269296535-AutoMod-FAQ
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: custom keyword rule up to 1,000 terms of 60 characters; wildcard *
+  prefix, suffix or anywhere; block-message note up to 150 characters; timeout
+  only on custom keyword and mention rules; mention limit up to 50; Commonly
+  Flagged Words lists and Spam Content filter English only; custom keywords
+  work in any language; apps installed on the server are not flagged; rules
+  edited on desktop only; Administrator and Manage Server members exempt;
+  alert channel for moderators
+## S19801
+- title: Verification Levels
+- publisher: Discord Support
+- url: https://support.discord.com/hc/en-us/articles/216679607-Verification-Levels
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: five levels: None; Low verified email; Medium email over 5 minutes;
+  High plus member over 10 minutes; Highest plus verified phone; a verified
+  phone supersedes all; server-wide, not per channel; Friend and Community
+  server menus differ
+## S19802
+- title: Understanding Discourse Trust Levels (updated December 2025)
+- publisher: Discourse blog
+- url: https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: TL0 limits (1 image, 2 links, 3 topics, 10 replies); TL1 5 topics,
+  30 posts, 10 minutes; TL2 15 days, 20 topics, 100 posts, 60 minutes; TL3
+  over 100 days, can be lost, 2-week grace; TL4 manual; many features moved
+  from trust level to group permissions; advice to tune TL3
+## S19803
+- title: Discourse Moderation Guide, part 1
+- publisher: Discourse Meta
+- url: https://meta.discourse.org/t/discourse-moderation-guide/63116
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Staff category; whispers need whispers_allowed_groups; Lounge no
+  longer default since October 2022; TL3 edit titles and categories, TL4
+  manual global edit
+## S19804
+- title: Understand guest roles in Slack
+- publisher: Slack Help Center
+- url: https://slack.com/help/articles/202518103-Understand-guest-roles-in-Slack
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: guests on paid plans only; multi-channel guests billed as members;
+  single- channel guests free, up to 5 per paid active member; owners and
+  admins invite; automatic deactivation with 5-day reminder; guests cannot
+  create public channels or archive
+## S19805
+- title: Archive or delete a channel
+- publisher: Slack Help Center
+- url: https://slack.com/help/articles/213185307-Archive-or-delete-a-channel
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: archived channel closed to new posts, history kept and searchable on
+  paid plans; members archive by default, owners can restrict; delete is
+  permanent, owners and admins only; unarchive restores members
+## S19806
+- title: Telegram FAQ (groups, admins, bots)
+- publisher: Telegram
+- url: https://telegram.org/faq
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: groups up to 200,000; join requests; Aggressive Anti-Spam in large
+  groups; default permissions; Recent Actions shows 48 hours; invite links
+  with name, expiry, member cap and admin approval; admin bots allowed; bot
+  privacy mode shows has or has no access to messages
+## S19807
+- title: Telegram FAQ: channels
+- publisher: Telegram
+- url: https://telegram.org/faq_channels
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: channels unlimited subscribers; posts signed with channel name;
+  admin rights set per admin; owner enables admin signatures; discussion group
+  adds comments
+## S19808
+- title: Facebook Pages help and WhatsApp Business app help (second try)
+- publisher: Meta help centres
+- url: https://www.facebook.com/help/1424003177860003
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: nothing. Facebook help ids tried again and a search page returned
+  empty or page not available through fetch_content; WhatsApp guessed ids
+  returned not found; the search tool had no credits. Lines resting on them
+  stay [unverified]
+
+## S19809
+- title: How to use advanced muting options
+- publisher: X Help Center
+- url: https://help.x.com/en/using-x/advanced-x-mute-options
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: mute words, phrases, usernames, emojis, hashtags; hides
+  them from the muting account's notifications, Home timeline and
+  replies only; case-insensitive; a word also mutes its hashtag; time
+  Forever, 24 hours, 7 days or 30 days; push alerts for followed
+  accounts are not muted; one entry at a time
+
+## S21100
+- title: WhatsApp Business app help: greeting, away, quick replies, labels
+- publisher: WhatsApp Help Center
+- url: https://faq.whatsapp.com/501866148528310
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: greeting sent on first message and after 14 days of
+  inactivity; recipients Everyone, not in address book, except, only;
+  greeting off while Meta Business Agent is connected; away message
+  schedule Always, Custom, Outside business hours (needs hours set);
+  quick replies maximum 50, deleted ones cannot be recovered, media not
+  on Web or Desktop (faq.whatsapp.com/1791149784551042, /2565868990219715);
+  labels maximum 20, now rolling into lists (/3398508707096369)
+
+## S21101
+- title: About protecting your business on Instagram; pin a post
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/320320152895514
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: business accounts can pin positive comments (swipe left, tap
+  the pin icon); comment filter, comment controls, restrict. The page
+  states no pin count. The profile-pin page (help.instagram.com/
+  318456537074409) returned no body; its search snippet says up to 3
+  posts [unverified]
+
+## S21102
+- title: TikTok pin comment help pages
+- publisher: TikTok Support
+- url: https://support.tiktok.com/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: nothing. Every support.tiktok.com page returned "Something
+  went wrong" through the render tool and fetch_content. TikTok's own
+  discover pages are creator videos, not help. Pin lines for TikTok stay
+  [unverified]

@@ -4,6 +4,7 @@ Techniques 63 to 69 of the [catalogue](index.md): tilt, orbit, particles,
 shader distortion, image hover warp.
 
 Verified: 2026-12-13
+Vendor reads, 2026-12-14: [vendor-reads.md](vendor-reads.md).
 
 When you need one of these, read from its line:
 - pointer tilt card, card flip: line 15
@@ -16,6 +17,7 @@ When you need one of these, read from its line:
 - Looks: A card tilts up to 8 degrees toward the pointer with a moving sheen.
 - Fits: Product, car-model and offer cards on desktop.
 - Not for: Touch screens; cards with small text (it shimmers).
+- Near alternative: a hover lift (1), and no tilt on touch. [judgment]
 - Numbers: Duration 200 to 450 ms (default 300); easing out-expo
   cubic-bezier(.16,1,.3,1). [judgment][S917]
 - Reduced motion: No tilt; the plain hover state only. [S903][S904]
@@ -47,6 +49,7 @@ t.style.transform='perspective(600px) rotateY('+x*16+'deg) rotateX('+
 - Looks: A card turns 180 degrees on its vertical axis to show the back.
 - Fits: Menu item facts, team cards, before and after.
 - Not for: Backs holding essential content (hidden on first view).
+- Near alternative: a cross-fade between the two faces. [judgment]
 - Numbers: Duration 450 to 800 ms (default 600); easing in-out
   cubic-bezier(.65,0,.35,1). [judgment][S917]
 - Reduced motion: Cross-fade front and back in 100 ms. [S903][S904]
@@ -78,6 +81,7 @@ f.onclick=()=>f.classList.toggle('on')
 - Looks: Panels sit on a ring and the ring turns to bring one to the front.
 - Fits: A showroom of 5 to 8 models with no WebGL.
 - Not for: Text-heavy panels; more than 8 panels.
+- Near alternative: a snap carousel (37) in plain CSS. [judgment]
 - Numbers: Duration 600 to 1000 ms (default 800); easing out-expo
   cubic-bezier(.16,1,.3,1). [judgment][S917]
 - Reduced motion: Show a plain row; buttons still select. [S903][S904]
@@ -111,6 +115,7 @@ b.style.setProperty('--i',i))
 - Looks: A soft light follows the pointer across a dark surface.
 - Fits: Dark cards, feature grids, tech sites.
 - Not for: Light themes; touch.
+- Near alternative: a static radial gradient on the ground. [judgment]
 - Numbers: Duration 100 to 250 ms (default 150); easing linear.
   [judgment][S917]
 - Reduced motion: Fixed soft light in the centre. [S903][S904]
@@ -141,6 +146,8 @@ s.style.setProperty('--y',e.clientY-r.top+'px')}
 - Looks: Eighty dots drift and link when near each other.
 - Fits: A quiet hero background for tech and data brands.
 - Not for: Food, luxury and anything warm; it reads as generic.
+- Near alternative: a few CSS dots or a still texture, for low phones.
+  [judgment]
 - Numbers: Scroll-linked: no duration; the scroll sets the pace.
   [judgment][S917]
 - Reduced motion: Draw one still frame. [S903][S904]
@@ -174,6 +181,7 @@ else(function f(){draw();requestAnimationFrame(f)})()
 - Looks: An image bulges around the pointer and relaxes when it leaves.
 - Fits: Gallery tiles, a portfolio index, a car or dish hero.
 - Not for: Many tiles at once (one WebGL context each); keep to one canvas.
+- Near alternative: a hover lift (1) or a cross-fade of two images. [judgment]
 - Numbers: Duration 300 to 800 ms (default 500); easing out-expo
   cubic-bezier(.16,1,.3,1). [judgment][S917]
 - Reduced motion: Static image, no warp. [S903][S904]
@@ -227,6 +235,8 @@ gl.drawArrays(gl.TRIANGLE_STRIP,0,4);requestAnimationFrame(f)})()
 - Looks: A ring of distortion spreads from the point you click.
 - Fits: A hero image that reacts to the first click or hover.
 - Not for: Content images with text on them.
+- Near alternative: a cross-fade, where WebGL is not already on the page.
+  [judgment]
 - Numbers: Duration 600 to 1500 ms (default 1000); easing out-quart
   cubic-bezier(.25,1,.5,1). [judgment][S917]
 - Reduced motion: No ripple. [S903][S904]

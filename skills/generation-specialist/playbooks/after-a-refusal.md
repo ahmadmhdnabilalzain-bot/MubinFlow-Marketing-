@@ -89,6 +89,18 @@ ready; drop the wisp from the shot, then p = 0.7 for the rim alone.
 - The asset is a link in a chain (a still for a film): a weaker still costs
   the film; make a safer still.
 
+## Choosing
+
+- Retry with a plain wording change: only where the cause is plain and
+  inside the rules; never move the same request to another model to
+  get round a refusal.
+- Change the shot: the cause is a person's likeness or exposure the
+  brief does not need.
+- Hold and report to the Creative Director: the cause is unclear.
+- Stop by number: when 1 over p exceeds 2, the shot is not ready.
+Near alternative: wait and retry; right only for a rate-limit or queue
+refusal, not a content one.
+
 ## Decision points
 
 - The first result is almost right and fails one row: a targeted edit

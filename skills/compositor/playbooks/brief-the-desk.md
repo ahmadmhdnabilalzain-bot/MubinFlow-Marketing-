@@ -177,3 +177,31 @@ bench holds the rest.
 - A brief with no accept test: the work comes back and cannot be judged.
 - Promising the Director a date the person has not given.
 - Briefing a roto on a shot a crop would fix.
+
+## Choosing
+
+Pick the brief by the task that goes out:
+
+- One shot, one task, a desk that knows the tool: the field list
+  alone. Short briefs get read.
+- Hair, hands, glass or motion blur: the roto section, with the
+  worst frame named. A brief that names only the easy frame gets the
+  easy frame back.
+- Moving removal or paint: the clean-up section with the clean-plate
+  source stated.
+- Relight: the relight section with the depth or normals source.
+- A list of shots: estimate each one with the table, then brief in
+  the order of the hardest first.
+- Near alternative: do the work here. Right when the edit bench can
+  do it at draft quality and nothing is delivered from the draft.
+
+## Traps
+
+- A brief with no gate; the desk cannot know when to stop.
+- Quoting a number of shots without the hardest one costed.
+- Handing over originals without keeping a copy beside the result.
+
+## Decision rule
+
+If the brief cannot say what the worst frame is and what passes it,
+it is not ready to send. Fix the brief before you pay for a desk.

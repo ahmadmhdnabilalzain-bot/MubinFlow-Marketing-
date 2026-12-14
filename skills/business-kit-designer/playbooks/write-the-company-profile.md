@@ -1,5 +1,7 @@
 # Playbook: plan, pace and lay out the company profile
 
+Verified: 2026-12-14 (Gmail attachment limit read today).
+
 ## Trigger
 
 The direction is signed ([find the direction](find-the-direction.md))
@@ -120,3 +122,20 @@ the direction sheet.
 
 Short profile: three to four days; standard: one to two weeks;
 tender: longer, priced by page.
+
+## Choosing
+
+- Four questions in order (who, can you, trusted by, how to reach):
+  every profile. Misfit: a tender that fixes the order; follow it.
+- Appendix of project sheets on one template: more than six projects.
+  Misfit: a young firm with little proof, which uses fewer pages.
+- Owner message: only if the words and photograph are approved.
+  Misfit: a loud spread; otherwise cut the page.
+
+## Sourced figures and traps
+
+- The web PDF under 10 MB is [judgment]. The hard limit it protects:
+  Gmail allows 25 MB per message for personal accounts [S17206];
+  other mail systems set their own, often lower, limits.
+- Trap: a web PDF that embeds the full print images; export a
+  separate small file instead of resaving the print PDF.

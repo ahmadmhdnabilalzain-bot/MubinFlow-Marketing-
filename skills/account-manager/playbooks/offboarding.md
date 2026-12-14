@@ -4,8 +4,9 @@
 
 A client says they are leaving, pauses the retainer, or the paid term
 ends (there is no notice period and no auto-renewal). Also when the health score
-shows a leave signal and the owner
-decides to prepare a close ([account health](account-health.md)).
+shows a leave signal and the
+managing-director agent decides to prepare a close ([account
+health](account-health.md)).
 Output: a close pack (the table below) and a final report.
 
 ## Why it works this way
@@ -31,7 +32,8 @@ onboarding, and the licence record for assets
 
 ## Who decides
 
-- The owner decides anything that changes what the public sees under
+- The managing-director agent settles anything that changes what the public sees
+  under
   a brand, spends money, contacts people, or deletes live
   data or accounts. You prepare the proposal with a recommendation.
 - The client decides what they take back, when, and in what format.
@@ -73,8 +75,10 @@ onboarding, and the licence record for assets
    personal data: return or erase them as the contract and the
    [data protection file](../../compliance/data-protection.md) say,
    and keep only what the law or the contract requires, for the stated
-   period [S33] [judgment]. The owner approves any deletion of live
-   data. Done when each data set shows "returned" or "erased" with a
+   period [S33] [judgment]. The managing-director agent approves any deletion of
+   live
+   data, and the client confirms what is theirs. Done when each data set shows
+   "returned" or "erased" with a
    date and the retained items state the reason and period.
 8. **Write the final report.** Use the `client-report` shape: what
    was done, results against the plan, what is open, what the next
@@ -82,7 +86,8 @@ onboarding, and the licence record for assets
    shown to the client in the app's inbox with the handover list.
 9. **Leave the door open.** One short note after the last day: thanks,
    where their files are, how to restart. No chase, no discount.
-   Add a review date three months on, for the owner to decide whether
+   Add a review date three months on, for the managing-director agent to decide
+   whether
    to contact them.
 
 ## Close pack
@@ -125,3 +130,13 @@ onboarding, and the licence record for assets
 The close pack, the final report and the handover list, shown to the
 client in the app's inbox. Offers, credits and deletions of live data
 wait for the owner.
+
+## Choosing
+
+- Pause of one to three months: freeze scope, keep access, agree a
+  restart date.
+- Term ends and client leaves: full close pack and the final report.
+- Client leaving with an unpaid invoice: close pack proceeds; the debt
+  follows the [chase](../library/g8/chase-payment.md) path.
+- Client wants a data deletion: the client confirms what is theirs;
+  the managing-director agent approves the deletion of live data.

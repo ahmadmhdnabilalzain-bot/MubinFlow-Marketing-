@@ -4,6 +4,7 @@ Techniques 51 to 55 of the [catalogue](index.md): split, stagger, scramble,
 variable axes, kinetic type, Arabic-safe.
 
 Verified: 2026-12-13
+Vendor reads, 2026-12-14: [vendor-reads.md](vendor-reads.md).
 
 When you need one of these, read from its line:
 - word stagger (any script): line 16
@@ -17,6 +18,8 @@ When you need one of these, read from its line:
 - Looks: Words rise and fade in one after another, 60 ms apart.
 - Fits: Headlines in English and Arabic; the safe default split.
 - Not for: Paragraphs over 12 words.
+- Near alternative: a whole-line fade, when the line is under 4 words.
+  [judgment]
 - Numbers: Duration 400 to 800 ms (default 600); easing out-quart
   cubic-bezier(.25,1,.5,1). [judgment][S917][S916]
 - Reduced motion: Words are shown at rest; no class change. [S903][S904]
@@ -56,6 +59,8 @@ w.style.setProperty('--i',i));
 - Looks: Arabic words enter in reading order, starting at the right.
 - Fits: Every Arabic headline; letters inside a word stay joined.
 - Not for: Splitting into letters, ever; it breaks joining.
+- Near alternative: a whole-line fade, since cutting Arabic into letters breaks
+  joining. [judgment]
 - Numbers: Duration 400 to 800 ms (default 600); easing out-quart
   cubic-bezier(.25,1,.5,1). [judgment][S917][S916]
 - Reduced motion: Words are shown at rest. [S903][S904]
@@ -96,6 +101,7 @@ w.style.setProperty('--i',i));
 - Looks: Letters pop in one by one, 25 ms apart.
 - Fits: Short Latin display words: a brand name, a number, 3 to 12 letters.
 - Not for: Arabic (breaks joining); long lines; body text.
+- Near alternative: a word stagger (51), which also works for Arabic. [judgment]
 - Numbers: Duration 350 to 700 ms (default 500); easing out-expo
   cubic-bezier(.16,1,.3,1). [judgment][S917][S916]
 - Reduced motion: Show the word whole. [S903][S904]
@@ -132,6 +138,7 @@ h.append(s)})}
 - Looks: Random glyphs lock into the real word from left to right.
 - Fits: Tech and automotive Latin labels; 1 to 3 words.
 - Not for: Arabic and long copy; use a blur-in there.
+- Near alternative: a plain fade, for regulated copy. [judgment]
 - Numbers: Duration 600 to 1200 ms (default 900); easing linear.
   [judgment][S917]
 - Reduced motion: Print the final text. [S903][S904]
@@ -164,6 +171,7 @@ if(p<1)requestAnimationFrame(f)})(t0)}
 - Looks: A word thickens from weight 300 to 800 on hover with no reflow.
 - Fits: Nav items and large links set in a variable font.
 - Not for: Static fonts; text in a tight container (width changes).
+- Near alternative: a colour change on hover only. [judgment]
 - Numbers: Duration 160 to 320 ms (default 240); easing out-quart
   cubic-bezier(.25,1,.5,1). [judgment][S917]
 - Reduced motion: No change except the underline. [S903][S904]

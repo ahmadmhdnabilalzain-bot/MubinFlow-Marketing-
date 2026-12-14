@@ -32,6 +32,27 @@ purpose, English first, with an Arabic topic line.
   welcome bot that posts to every join at once will be rate limited.
 - Workflow Builder can run welcome and intake forms with no code.
 
+## Read 2026-12-14
+
+Slack's help pages [S19804][S19805]:
+
+- Guests exist on paid plans only. A multi-channel guest is billed as
+  a member; a single-channel guest is free, up to 5 per paid active
+  member. Owners and admins invite; members can only ask.
+- Set an automatic end date per guest; owner and admin get a reminder
+  5 days before. A timed multi-channel guest is still billed, with
+  prorated credit.
+- Guests cannot rename, archive or delete channels, nor create public
+  channels. Multi-channel guests show a square beside the name,
+  single-channel a triangle.
+- Archive: closes the channel to new posts; history stays and is
+  searchable on paid plans. By default any member (not guests) can
+  archive; owners can restrict that. Unarchive restores members.
+  Delete is permanent and owners and admins only. #general cannot be
+  archived.
+- So the 60-day archive rule below is the pack's [judgment]; the
+  steps are Slack's.
+
 ## Guests
 
 Guests are limited to the channels they are added to [S8107]. Use a

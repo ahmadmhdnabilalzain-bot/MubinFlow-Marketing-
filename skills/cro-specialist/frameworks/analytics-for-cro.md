@@ -1,6 +1,7 @@
 # Analytics for conversion work
 
-Verified: 2026-12-06.
+Verified: 2026-12-06; thresholds, consent mode and retention pages re-read
+2026-12-14 [S15710][S15711][S15712].
 
 Use when setting up or reading funnels, events and segments. The
 definitions of metrics, UTM and attribution are in the
@@ -65,6 +66,47 @@ Name events consistently; do not rename live events mid-test.
 - Trusting conversion counts when consent banner blocks 30% of
   sessions; measure consent rate and note it [judgment].
 - Using engagement time as proof of interest on pages that load slowly.
+
+## What hides or distorts GA4 numbers, read 2026-12-14
+
+- Data thresholds are system-defined and cannot be adjusted. They can
+  withhold demographic data and audiences built from it, and search-query
+  rows with too few users; the report's quality banner says when
+  thresholding applied [S15710]. On a small site, drop demographic splits
+  and widen the range before concluding "no data".
+- Consent mode: when a visitor denies consent, tags send cookieless pings
+  and GA fills the gap with behavioural and conversion modelling
+  [S15711]. Basic implementation blocks Google tags until consent and
+  gets no modelled data for refusals; advanced loads the tags always and
+  adjusts to the consent state [S15711]. Whether advanced is allowed for a
+  UAE client is the compliance pack's call, not the CRO's: ask before
+  recommending it.
+- Retention: event-level data and explorations keep 2 or 14 months, set in
+  Admin; a date range longer than the setting shows only what is kept
+  [S15712]. Set 14 months for any client who compares year on year, and
+  do it on the first day, because data already deleted is gone.
+- Modelled and observed data mix in reports; a falling conversion count
+  after a banner change may be consent, not behaviour. Compare consent
+  rate first.
+
+## Choosing
+
+- Small site (under about 1,000 sessions a month [judgment]): a handful of
+  key events, one funnel, no demographic splits; read weekly, not daily.
+- Mid-size shop: funnel exploration by device and language, key events
+  for add to basket, checkout and purchase; check duplicates.
+- Client with a banner and many refusals: report observed and modelled
+  separately where the interface allows; track the consent rate monthly.
+- Client with phone and chat as main routes: count them outside GA4 (see
+  [conversion counting](conversion-counting.md)); GA4 is then a partial
+  view, said so in every report.
+
+## More traps
+
+- Reading a quiet Saturday as a fall: compare same weekdays.
+- Changing retention after data has aged out, then expecting it back.
+- Segmenting until each cell is under 100 events, then reading ratios.
+- Reading a withheld row as zero: check the quality banner first.
 
 ## Check first when results are bad
 

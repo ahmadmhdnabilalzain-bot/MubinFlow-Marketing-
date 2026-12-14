@@ -1,6 +1,6 @@
 # The UAE angle for a film editor
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 People, culture and the calendar are in the
 [uae-market](../uae-market/SKILL.md) pack; law and platform policy in
@@ -81,3 +81,18 @@ does not match the approved text.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+
+- **Arabic on screen**: one language per version on a phone; the hold is
+  the longer of the word hold and the character hold, with 20 frames as
+  the floor, and two languages together only when the brief says so.
+- **Digits** follow the brand sheet; one style in the whole film.
+- **Calmer holds (about a quarter longer) in Ramadan**, brighter and
+  faster for Eid and National Day, never a sale on a solemn day; ask the
+  `social-media-manager` for the calendar.
+- **Caption as spoken** for code-switching; never cut inside a
+  code-switched phrase.
+- **The dialect of the voice** is the `sound-designer`'s and the
+  `copywriter`'s call; flag any word that does not match the approved
+  text.

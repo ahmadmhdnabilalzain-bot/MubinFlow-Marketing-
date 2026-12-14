@@ -1,5 +1,10 @@
 # Playbook: the free-tool route for a design deliverable
 
+Verified: 2026-12-14 (Inkscape current stable 1.4.4, released
+2026-05-06 [S18701]; the session ran 1.2.2 [S5126], so check flags
+against `inkscape --help`; Scribus pages refuse automated reads
+[S18702] [unverified]; command line [S5100][S5101]).
+
 ## Trigger
 
 A deliverable must be made without a paid design suite: the agency
@@ -86,3 +91,28 @@ open-items line for the owner.
 
 Learning a tool for the first job costs half a day; a brochure through
 the chain: three days [judgment].
+
+## Choosing
+
+- No licence held and nothing approved to buy: the free route, each
+  tool picked by the table. Not a trial of a paid suite.
+- A client who asks for editable open files: free formats (SVG, ODT,
+  SLA) with the font list. Near alternative: the client's own app;
+  check they own it.
+- A press job: Scribus with a PDF/X export, checked in a preflight
+  tool. Not an office-suite PDF.
+- Colour-critical print: the printer's proof. The free route does not
+  change the proofing rule.
+- A tool the pack has not run: say it was not run (see each tool
+  file).
+
+## Traps
+
+- Assuming the installed Inkscape is the current one: it was 1.2.2
+  here against 1.4.4 current; record the version.
+- Quoting Scribus export steps from memory: [unverified] until the
+  manual reads.
+
+- CMYK conversion done by a tool that cannot hold a profile.
+- Fonts missing on the client's machine; send the font list.
+- Free tool versions differ by operating system; record the version.

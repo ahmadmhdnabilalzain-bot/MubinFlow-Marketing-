@@ -109,5 +109,28 @@ marketing agency can claim.
   opinion on accessibility duties, or when a public-sector contract
   names a conformance level.
 
+## Choosing
+
+Choose the depth by who the client is and what is built.
+- Federal entity or its contractor: the policy binds; build and test to
+  WCAG 2.2 AA, ask for the Digital Accessibility Officer and statement
+  before scoping [S154][S162].
+- Private brand, no rule found: still build to 2.2 AA where it costs
+  little (contrast, captions, labels, language, target size); report
+  by criterion, never as compliance [judgment].
+- One landing page or email: scan, keyboard pass, contrast and alt
+  text; no audit programme needed.
+- Bilingual site with video and forms: full method, with `lang`, `dir`,
+  caption tracks and reading order in right-to-left [S162].
+- Motion-heavy campaign page: pause control for anything over five
+  seconds (2.2.2), and `prefers-reduced-motion` as a build rule.
+
+Traps
+- Burnt-in captions on a web player, or Arabic text only in an image.
+- Reading "encouraged" for private firms as "no need to test": the
+  site is still used by people with impairments [judgment].
+- Quoting Federal Law 29 of 2006 as requiring WCAG: no article was
+  found [unverified].
+
 Guidance for marketers, not legal advice. On a matter of law the system
 leaves the claim out until the client's lawyer answers in writing.

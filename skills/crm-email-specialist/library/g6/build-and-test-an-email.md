@@ -52,3 +52,19 @@ clients listed; no claim of compliance; the release decision stays
 with the client's release path, not this file.
 
 Worked example: [Najd Dates](build-najd-dates-eid-email.md).
+
+## Choosing
+
+- Gmail app and Apple Mail dominate: hybrid single-column build.
+- Outlook for Windows above 15 per cent: add ghost tables and test in
+  that client; not a flex layout.
+- Arabic audience: the RTL build with the language-split send.
+- One-off text announcement: plain-text-style email, no build.
+- Template reused weekly: lock it and re-run the check script only.
+
+## Traps
+
+- Testing on one phone and calling it tested.
+- No plain-text part.
+- Compiling with a different tool version from the one pinned.
+- A tick in the platform's preview taken as a render test.

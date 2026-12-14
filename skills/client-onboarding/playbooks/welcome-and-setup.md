@@ -135,3 +135,11 @@ was sent in time; the client's own words on success are recorded.
 - Welcome message in English only to an Arabic-first decider.
 
 Effort: 2 hours preparation, 30 minutes for the reminders.
+
+## Choosing
+
+- Self-serve client: the welcome in one short message and the set-up
+  screen first.
+- Client with an employee: add a second contact and the approver.
+- Client does nothing for three days: one nudge with the next small
+  step.

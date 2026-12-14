@@ -1,5 +1,7 @@
 # Playbook: make the vCard and the QR code
 
+Verified: 2026-12-14 (RFC 6350 and the Denso Wave QR pages read today).
+
 ## Trigger
 
 A card, signature, deck or sign carries a QR or a digital contact file.
@@ -125,3 +127,30 @@ SVG code, `.vcf` file, and the scan log, delivered with the item.
 ## Effort
 
 An hour per person set; the scan test is the slow part.
+
+## Choosing
+
+- vCard 4.0 file on the QR: a card where the person's contact is the
+  point. Misfit: a long payload on a small card; use a short link.
+- Short link to a contact page: a card or roll-up needing a large
+  margin of error. Misfit: a page that does not exist yet; never a
+  placeholder.
+- Size by viewing distance: a roll-up. Misfit: the card rule of 20 mm.
+
+## Sourced figures and traps
+
+- Folding: content lines SHOULD be folded to 75 octets, not counting
+  the line break; a multi-octet character must stay whole; a fold is
+  CRLF plus one space or tab [S2]. Arabic letters take two octets
+  each, so an Arabic line folds earlier than a Latin one: fold by
+  octets, never by characters.
+- ALTID: two instances are alternatives of one property only when
+  name and ALTID are both identical; values are opaque strings and
+  not unique across property names [S2]. Use one ALTID per name form.
+- Quiet zone: Denso Wave says a white space of 4 modules is needed
+  around the code [S83][S17201]; the margin is part of the size.
+- Error correction: L about 7, M 15, Q 25, H 30 per cent of codewords;
+  Denso Wave names M as the most often chosen [S4][S17201].
+- Trap: a code that is decorated or distorted by image processing may
+  not read, and Denso Wave says such a code cannot be called a QR Code
+  [S17201]; scan every proof.

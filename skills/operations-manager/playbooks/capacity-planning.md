@@ -214,3 +214,26 @@ decision; the ratio of overrun is shown.
 - Counting the part-time or shared person in two plans.
 
 **Effort:** one to two hours per cycle.
+
+## Choosing
+
+When demand exceeds capacity, pick the lever by what bends
+[judgment].
+
+- **A peak of a few weeks, work splits**: Level across weeks, start earlier.
+  Why not the others: Hiring for a peak leaves idle cost.
+- **A task one agent holds**: Re-sequence or move the date. Why not the
+  others: Adding people to it adds hand-offs.
+- **Steady demand over capacity**: Add capacity, by a person's decision. Why
+  not the others: Squeezing raises rework and late items.
+- **A new client with no room**: Decline the start date, name the next. Why
+  not the others: Taking it breaks the clients you hold.
+
+- Levelling fits work with float. It does not fit a fixed date such as
+  Eid or a launch: there the date wins and scope bends.
+- Watch work item age against the service level expectation (a stated
+  time and a probability, for instance 85 per cent in eight days)
+  rather than the average [S13640].
+- Near alternative: working agents past 90 per cent. Why not: queues
+  grow sharply near full load; one late approval then delays all.
+- Trap: planning by a period average. Smooth by the week.

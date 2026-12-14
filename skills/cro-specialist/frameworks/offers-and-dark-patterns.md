@@ -1,5 +1,15 @@
 # Offers, urgency and the line into dark patterns
 
+Verified: 2026-12-14. Re-read that day: the crawl of 11,000 sites
+[S57] and the law-firm analysis of the 2023 regulations [S42], which
+says suppliers cannot advertise discounts without the competent
+authorities' consent, that a price cannot rise for card payment, and that
+advertising on e-commerce sites must be in Arabic at least. The
+government portal's page says misleading prices carry up to two years and
+a fine up to AED 2 million [S18102]. The sweep is evidence of
+prevalence, not of UAE law. The Choosing and traps sections are the
+agency's own judgment. Not legal advice.
+
 Use when shaping lead magnets, guarantees, discounts or urgency, and
 whenever a requester asks for a tactic that feels manipulative.
 
@@ -51,9 +61,8 @@ agent does not build any of them. Specifically:
 - Engagement or follower numbers bought, swapped or pod-made and then
   shown as proof.
 
-Prevalence is high: a published sweep found 148 of 399 shops used at least
-one of three dark patterns, including 42 with fake countdown timers
-[S56]; a crawl of 11,000 shopping sites found 1,818 instances [S57].
+Prevalence is high: a crawl of 11,000 shopping sites found 1,818
+instances [S57].
 That does not make them safe; regulators target them.
 
 ## Launches, guarantees and identity documents
@@ -134,6 +143,26 @@ specialist's upgrade-flow playbook. [judgment]
   free consultation against paid.
 - Primary metric must be margin or qualified leads, not clicks.
 - Watch refunds, cancellations and complaints as guardrails.
+
+## Choosing
+
+- Scarcity: only a true stock count or end date the client can show;
+  otherwise state a plain closing date. Does not fit: a timer that resets.
+- Discount: a real before price held for a stated time; otherwise lead with
+  the value and omit "was" prices.
+- Guarantee: only terms the client will honour in writing, with the claim
+  signer named; the replacement phrase if they will not.
+- Opt-out and subscriptions: a clear price, term and how to cancel on the
+  page before the pay step; equal-weight accept and decline buttons.
+- A request to hide a refusal or fee: decline and offer the honest upgrade
+  pattern above.
+
+## More traps
+
+- Pre-ticked boxes and add-ons.
+- Confirm-shaming wording on the decline button.
+- A "free" trial that asks for a card with the terms in small print.
+- Testing a fake countdown "to see if it works".
 
 ## Failure modes
 

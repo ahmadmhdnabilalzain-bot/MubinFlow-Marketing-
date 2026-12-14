@@ -138,3 +138,17 @@ Libraries are only those under MIT, ISC, BSD or Apache-2.0.
   square brackets; the Arabic is the attested labels only (4cx).
   Opened here as a zip with the required parts; not yet opened in
   InDesign itself, so open one before sending to a client.
+
+## Choosing
+
+- A signed identity to kit: run the brand-kit package. Not hand
+  exports.
+- Print PDFs: let the package mark X-3 and the profile. Check the
+  result in a preflight tool.
+- A tool not in this file: say it was not run.
+- Near alternative: manual layout for a one-off; it costs repeatability.
+
+## Traps
+
+- Package output depends on the signed data sheet; a wrong value
+  prints wrong.

@@ -112,3 +112,10 @@ customer list sits in the tree; every dependency has an owner.
 - Dashboards requested before KPI definitions are agreed.
 
 Effort: 2 to 3 hours.
+
+## Choosing
+
+- Single service: a short record of Parts C, E and F.
+- Package: full set; the workspace is ours, the client's files stay on
+  the intake screen.
+- Late approver change: update Part F and tell the account manager.

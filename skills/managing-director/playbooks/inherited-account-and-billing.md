@@ -55,3 +55,31 @@ runs on a card we cannot see.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+
+Verified: 2026-12-14. Billing steps stay as read from the platform
+pages on 2026-12-13 [S71][S72]; the choices below are house rules
+[judgment]. Name one owner for each decision and record it
+[S15503].
+
+- Old agency shares a team login: refuse; ask the client to connect
+  and keep two admins.
+- Old agency owns an asset (page, pixel, account): ask for transfer
+  with a date; if refused, the client opens its own and we rebuild.
+- Campaigns end at month end on the old card: client decides run,
+  pause or end in writing; running them for us is a change order.
+- Client wants us to pay media for convenience: decline; media stays
+  with the client ([media money](
+  ../frameworks/media-money-and-transparency.md)).
+- Credentials already sent in a document: delete, tell the client the
+  same day, record that we did not use them.
+
+## Traps
+
+- Removing the old card before the client's card is primary.
+- Taking over live campaigns without a dated list of budgets.
+- Forgetting the pixel or catalogue the old agency owns.
+- Trusting "we have transferred everything" without a screenshot of
+  each platform's access list.
+- Leaving the old agency's users in the account.

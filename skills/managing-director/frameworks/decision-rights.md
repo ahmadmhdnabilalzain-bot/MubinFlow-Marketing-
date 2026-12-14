@@ -1,5 +1,8 @@
 # Decision rights
 
+Verified: 2026-12-14. Naming one owner per decision and writing the
+record at once follows [S15503]; limits are house rules [judgment].
+
 Use when you are unsure whether to decide, delegate or only be told.
 Do not use it to override a role's own pack: a specialist's craft
 decisions stay with the specialist.
@@ -114,3 +117,35 @@ without a reversal trigger is a habit, not a decision.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+
+Pick the mode by the decision in front of you, not by habit
+[judgment].
+
+- **Cannot be undone, or moves a price, a contract term or a client**: Decide.
+  Why not the others: Delegating it leaves no one answerable.
+- **Reversible, inside a limit you set, the role holds the craft**: Delegate.
+  Why not the others: Deciding yourself makes you the queue.
+- **Reversible, a setting or schedule, no money or promise**: Hear. Why not
+  the others: Approving it adds a day for no control.
+- **A craft call (a layout, a bidding rule)**: The specialist. Why not the
+  others: Your view is an opinion, not a limit.
+
+Test in three questions: what does a wrong call cost, how fast can it
+be undone, and does the role have the facts? A wrong call that is cheap
+and quick to undo is delegated. Costly or slow to undo is decided.
+
+- Decide fits a price move, a new client, a contract off the template.
+  It does not fit the daily service of a client: that waits on you and
+  the client feels it.
+- Delegate fits day-to-day service and spend pacing, with the limit
+  written. It does not fit a role with no stated limit: "use your
+  judgment" is not a limit.
+- Hear fits task schedules and tool settings. It does not fit a spend;
+  a spend is a limit, so delegate it with a cap.
+- Near alternative: a single approver for everything. Why not: past
+  three items a day it becomes the bottleneck the matrix is built to
+  avoid. Widen one limit for a month and read the results.
+- Trap: a limit nobody tests. Seed an over-limit case and show it is
+  blocked before you rely on the limit (see the tally above).

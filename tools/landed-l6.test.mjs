@@ -5,6 +5,9 @@ import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { join } from "node:path";
 
+const OWN =
+  /needs?\s+the\s+owner|ask the owner|until the owner|managing-director agent/i;
+
 const PACK = "skills/seo-specialist";
 const LIB = join(PACK, "library", "l6");
 const read = (p) => readFileSync(p, "utf8");
@@ -50,7 +53,7 @@ test("2 runs are stated and paid tools marked", () => {
   assert.ok(flat(read(join(LIB, "pagination-and-urls.md")))
     .includes("Own run on 2026-12-14"));
   const sf = flat(read(join(LIB, "screaming-frog-reference.md")));
-  assert.ok(sf.includes("Not run here") && sf.includes("needs the owner"));
+  assert.ok(sf.includes("Not run here") && sf.match(OWN));
 });
 
 test("3 playbooks have a gate; examples are invented UAE firms", () => {

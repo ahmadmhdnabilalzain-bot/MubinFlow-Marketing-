@@ -56,3 +56,12 @@ A state emblem in full colour, the name in two fonts and a gold border.
 - Range right when Arabic leads; the Latin follows well.
 - If Arabic leads on the front, give the holder's name in Arabic too.
 - Keep the numerals of an address the same in both lines.
+
+## Suits and does not suit
+
+- Suits: a formal or government-linked name that is long and embossed in both
+  scripts, Arabic leading
+- Does not suit: a lively consumer brand; a frame around a colourless name
+  gives no warmth or product cue
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

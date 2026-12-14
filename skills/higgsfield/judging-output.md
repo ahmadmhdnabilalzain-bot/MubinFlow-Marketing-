@@ -1,6 +1,6 @@
 # Judging output
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 Read this to review what came back, name faults, and decide whether to re-run.
 An agent cannot watch film; it checks sampled frames, file data and the brief,
@@ -61,3 +61,16 @@ not warrant they persist [S25].
 - Judging against the prompt instead of the brief.
 - Not checking the last second: models drift late.
 - Treating a lucky seed as repeatable: Seedance 2.5 has no seed [S14].
+
+## Choosing
+
+- Re-run, fix or cut around: fix in the edit when one region is wrong
+  and the rest is approved; re-run only when the base is wrong, and
+  after a named cause; stop after two named-cause takes (4dt).
+- Agent check or viewer or reader panel: the agent checks files and
+  sampled frames; the viewer watches motion and sound; the reader
+  panel judges Arabic, tone and the Gulf look.
+- Score or pass-fail: a score on the first look-development takes;
+  pass-fail on a client's final.
+- Not suited: judging a likeness or a claim by eye; those go to the
+  consent file and the compliance pack.

@@ -1,6 +1,10 @@
 # CUPED worked: when it pays and how to check it
 
-Verified: 2026-12-14. Read when a test has repeat customers and too little
+Verified: 2026-12-14; GrowthBook's CUPED page re-read that day [S18119]:
+the lookback defaults to 14 days of pre-exposure data and can be set
+for the organisation, a metric or a metric in one experiment; switch it
+off for a metric that has no value before entry; the gain is smaller for
+rare metrics and new users. Read when a test has repeat customers and too little
 traffic, or when a platform offers CUPED. The formula and the first table
 are in [test statistics](../../frameworks/test-statistics.md); this file
 adds the run, the checks and the cases where it does nothing.

@@ -95,3 +95,16 @@ person; the job note lists the text, gloss and font id.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+
+Deepened 2026-12-14.
+
+- Arabic lettering for a film: shaped outlines or a design-tool
+  layer (three-d-arabic-text.md); not Blender's text object.
+- A right-to-left film: mirror direction and movement in the
+  structure; not a text swap in an English layout.
+- Captions: burned from an ASS file in FFmpeg (the ffmpeg pack);
+  not a Blender text strip.
+- Near alternative: pre-render the Arabic title in a design tool as
+  a PNG with alpha and bring it in as a layer.

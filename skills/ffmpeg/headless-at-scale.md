@@ -134,3 +134,38 @@ ffmpeg -nostdin -loglevel error -i in.mp4 -t 2 -c:v libx264 -crf 22 \
   per-job threads.
 - Trap: a job that "succeeded" at exit 0 and wrote a 0-byte or
   silent file.
+
+## Advanced: parallel against threaded (2026-12-14)
+
+Deepened on `ffmpeg 6.1.1-3ubuntu5`, four cores, four encodes of the
+same 6 s 720p source (libx264, medium, CRF 23):
+
+| Run | Wall time |
+|---|---|
+| one after another, `-threads 4` each | 9.8 s |
+| four at once, `-threads 1` each | 7.4 s |
+| four at once, default threads | 7.4 s |
+
+- Running jobs side by side finished 24% sooner than running them
+  one by one with all cores each, because one encode cannot keep
+  four cores busy.
+- The outputs had the same size (3,166,625 bytes) but not the same
+  bytes: x264 writes its settings, including the thread count, into
+  the stream. Compare outputs with `framemd5`, not `cmp`
+  [S13900].
+- Cap parallel jobs at the core count; more only adds memory use.
+  Use `xargs -P` or a job queue; set `-nostdin` in each.
+- Memory: read `maxrss` from `-benchmark` on one job (command-
+  anatomy.md) and multiply by the parallel count.
+
+Trap: a script that starts every job at once. Ten 4K jobs on four
+cores run no faster than four and may run out of memory.
+
+## Choosing
+
+- Many short files: parallel jobs, one per core, `-threads 1`; not
+  one job at a time, which leaves cores idle.
+- One long file: default threads; not splitting, which costs joins.
+- A long file on several machines: split at keyframes, encode each,
+  join with the concat demuxer (joining-concat.md); not on one box
+  unless time forces it.

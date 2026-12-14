@@ -40,3 +40,26 @@ One outcome and owners; arrows marked; arc tied to sales months; the split
 sums to 100; hold-back dated; voice chart with sample lines; one asset chosen;
 no platform entered without the six gates; no claim of compliance; British
 spelling; lines under 80.
+
+## Advanced method: the plan stress test
+
+Before signing, run the plan against last year's monthly sales: do the
+bursts start one to two weeks before the rises, does the base hold
+between them, and does the split leave a reserve for a surprise? Run
+the KPI tree arrows against data; mark arrows that are assumed. A plan
+with every arrow assumed is a hope, not a plan.
+
+## Traps
+
+- A tree with no tested arrow.
+- A budget split with no reserve.
+- Bursts set from last year's dates for moving holidays.
+- A voice chart left unsigned by the Arabic editor.
+- A plan that ignores capacity.
+
+## Choosing (additional)
+
+- A retained client at year start: this playbook. Not a campaign plan.
+- A quarter that missed its tree: re-test the arrows. Not a new
+  creative.
+- A single campaign: the creator or campaign playbook. Not this.

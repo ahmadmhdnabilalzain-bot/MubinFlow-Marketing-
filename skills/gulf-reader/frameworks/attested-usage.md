@@ -83,3 +83,38 @@ Settle the line with attestation or take the plain line.
 - A search can miss a real use. A miss means "not found", and the
   plain line is the safe answer.
 - Spend: a first run is capped by its brief; check the cost line.
+
+## Choosing how much attestation a line needs
+
+Spend the check where a miss costs most. [judgment]
+
+- A slogan, a name or a hashtag: full seven steps, two dated sources
+  of different owners. A slogan is repeated for a year.
+- A caption or reel line with one dialect word: steps 1 to 3 on that
+  word only; the rest of the line is read once.
+- A reply to a customer: the plain line wins by default; attest only
+  the one word in doubt, and skip the rest.
+- A religious, royal, legal or health line: no dialect at all; the
+  check is not a licence to use one.
+Near alternative, running all seven steps on every line: the cost of
+the spend rises and the findings do not, because most lines hold no
+risky word.
+
+## Traps and a worked case
+
+- Counting a repost as a second source: the owner is the same. Check
+  the account behind it.
+- A source dated this year that quotes an older meme: the date of
+  the page is not the date of the use. Read the post, not the page.
+- A tourism or lifestyle blog by a writer outside the UAE: a source
+  of the right topic and the wrong speaker. It attests nothing.
+- Searching only the Arabic spelling you were given: also search the
+  spelling variants and the Latin-letter form that people type; a
+  missed variant gives a false "not found".
+- Worked, with invented sources to show the counting: a caption line
+  uses `الحين` ("now"). Source one: a
+  government service page in the UAE, dated this year, using it in
+  a notice. Source two: a UAE retailer's post, dated last month, in
+  a reply. Different owners, both Emirati, same sense: attested; keep.
+  Where only the retailer's post is found, the line is not attested
+  yet: take the plain word for "now" unless the sheet lists it.

@@ -1,6 +1,7 @@
 # Playbook: AI image generation and retouching
 
-Verified: 2026-12-06
+Verified: 2026-12-14 (platform label pages re-read today; see the
+[vendor reads](../library/d78/vendor-reads.md)).
 
 ## Trigger
 
@@ -40,18 +41,19 @@ licence rules from the client, platform labelling rules.
    text, never rely on generated text.
 7. Rights: record the tool, plan, date, prompt, and the vendor's
    commercial terms. Keep Content Credentials (the C2PA provenance
-   standard [S30]) intact: Firefly applies them when all pixels are
-   generated [S31], and Adobe's guidelines forbid removing them
-   [S32].
-8. Disclosure: Meta labels ads made with its tools or detected via
-   provenance data, and requires disclosure for political and
-   social-issue ads with realistic AI media [S33]; YouTube requires
-   creators to disclose realistic altered or synthetic content [S34];
-   Google Ads has AI labelling settings, with a rollout from July 2026
-   for some regions [S35]; TikTok labels realistic AI content and reads
-   provenance data [S36]. Platforms update these often: tell the Social
-   Media Manager which assets contain AI so they can apply the current
-   label, and check `compliance` for the UAE position.
+   standard [S30]) intact: Firefly applies them when 100% of pixels are
+   generated [S19713], and Adobe's guidelines forbid removing,
+   altering or disabling them [S19714].
+8. Disclosure: Meta applies an AI info label automatically to ads made or
+   significantly edited with its tools, and to third-party output it detects
+   through C2PA metadata [S19709]; YouTube requires creators to disclose
+   realistic altered or synthetic content with the AI use setting in Studio
+   [S19711]; Google Ads allows labels inside creatives and rolls out an AI
+   label setting from July 2026; it guarantees no compliance [S19710]; TikTok
+   reads C2PA provenance data and labels AI content [S19712] (a 2024 post)
+   [unverified]. Platforms update these often: tell the Social Media Manager
+   which assets contain AI so they can apply the current label, and check
+   `compliance` for the UAE position.
    AI-generated people carry extra disclosure risk for regulated
    clients (a clinic or adviser): a synthetic patient or doctor can
    mislead, so escalate to the Director and `compliance` first.
@@ -121,3 +123,25 @@ One concept image: one to three hours including selection.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+
+- Background, texture or concept image: generate, with the log. Not a
+  logo, a real person shown as a customer, or an evidence picture.
+- A named tool: read its own page for parameters and terms first (see
+  [Midjourney](../library/d39/midjourney-depth.md) for one example).
+  Not a habit from the last job.
+- Brand-consistent set: one reference image or style code and a
+  pinned version. Not a fresh prompt each time.
+- A flawed picture: the repair route (crop, inpaint, rebuild,
+  regenerate, replace). Not a filter.
+- A client in a regulated sector: no synthetic people without the
+  Director and `compliance`. Near alternative: a real photograph;
+  it costs a shoot.
+
+## Traps
+
+- Plan terms: a company over a revenue line may need a higher plan
+  to own the output (see the Midjourney file).
+- Confidential work generated in a public room.
+- Text in the image left as generated; set live text instead.

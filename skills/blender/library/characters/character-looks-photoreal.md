@@ -132,7 +132,9 @@ this example.
   `ffmpeg -framerate 24 -i %05d.png -c:v libx264 -crf 16
   -pix_fmt yuv420p out.mp4`.
 - Add film grain at the end with FFmpeg `noise=alls=6:allf=t`
-  [unverified], which also hides banding in skin gradients.
+  (strength 0 to 100, flag `t` makes the pattern change each frame
+  [S19005]; run on FFmpeg 6.1.1, 2026-12-14), which also hides banding in skin
+  gradients.
 - Join and caption as in
   [tool-ffmpeg-assembly.md](../../../motion-design/tool-ffmpeg-assembly.md).
 - Delivery sizes and checks:

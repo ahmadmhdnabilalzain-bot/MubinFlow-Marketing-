@@ -58,3 +58,12 @@ A grid of template thumbnails on white with "premium", "modern" and
 - Name the audience in the first line.
 - Give digital products part-style names and codes.
 - Write the consent note in one plain sentence with equal buttons.
+
+## Suits and does not suit
+
+- Suits: a digital-product shop with one metaphor from the buyer's world
+  agreeing across name, object and colour
+- Does not suit: a shop with no metaphor; the consent note must be one plain
+  sentence with equal buttons
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

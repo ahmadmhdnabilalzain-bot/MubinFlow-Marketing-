@@ -65,7 +65,7 @@ Kick, Snapchat (profile, Spotlight), Telegram channels, Spotify,
 SoundCloud, Apple Music, Kwai, Cosmos and Pinterest-like boards are
 in the catalogue. [S2][S3] For the UAE the practical ones are TikTok
 Shop (sellers and product prices), Snapchat (a large Gulf audience
-[unverified]), Facebook Marketplace (second-hand and property
+[judgment; reach not read here]), Facebook Marketplace (second-hand and property
 signals) and Telegram channels (deal groups). Read the endpoint page
 before use; none is covered further here.
 
@@ -76,3 +76,12 @@ before use; none is covered further here.
    "ten items", do not promise a benchmark.
 3. Use two platforms per rival at most for a weekly watch; more
    dilutes the signal and multiplies the cost.
+
+## Traps
+
+- Coverage differs by platform; read the endpoint's own page for its
+  fields before promising a metric [judgment].
+- Cache and credit rules are the same across platforms only where the
+  endpoint says it supports caching [S17451].
+- Platform terms bind the user of the data, not only the vendor
+  [S17455].

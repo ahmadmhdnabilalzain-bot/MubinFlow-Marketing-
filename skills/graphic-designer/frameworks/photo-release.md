@@ -52,3 +52,21 @@ fake the light.
 - Using the picture "just for the post".
 - Reading a release as covering paid ads when it covers organic only.
 - A worker's face in a catalogue image with no paper.
+
+## Choosing
+
+- A real person in an image: a signed release held by the client. Not
+  a verbal yes.
+- A child: a guardian's signature. Not a parent's text message.
+- Staff in a client's own photograph: the client's release process.
+  Not an assumption from the job.
+- No release: hold the image out. Not a blur or crop, and not a
+  generated person in their place.
+- Near alternative: a model-released stock image; it costs the real
+  look and carries the stock-look risk.
+
+## Traps
+
+- A release for one use shown in another.
+- A crowd photograph where one face is prominent.
+- A photograph taken by an employee and used as if owned.

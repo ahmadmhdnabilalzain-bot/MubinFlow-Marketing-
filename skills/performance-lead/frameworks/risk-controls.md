@@ -1,5 +1,9 @@
 # Risk controls: caps, alerts and the change log
 
+Verified: 2026-12-14 (Google bidding pages read 2026-12-14 [S15710][S15717];
+budget pages re-read the same day [S18200][S18208]; the Meta account
+spending-limit page did not open, so that line stays [unverified].)
+
 Use this when setting up a client account, after any spend anomaly,
 and in the weekly review. The aim is that no single mistake can cost
 more than one day of a stated limit.
@@ -10,14 +14,17 @@ more than one day of a stated limit.
    approved media figure), campaign monthly caps, and daily budgets.
    Platform behaviour matters: a Google campaign may spend up to
    twice its daily budget on a day and 30.4 times the daily budget in
-   a month [S1]; Meta may spend up to 75 per cent over on a day
-   [S2]. Set daily budgets with that overshoot in mind, and keep the
+   a month [S18208]; Meta may spend up to 75 per cent over on a day
+   (175 per cent cap), up to 210 per cent with ad set budget sharing on,
+   and never more than 7 times the daily budget in a Sunday-to-Saturday
+   week [S18200]. Set daily budgets with that overshoot in mind, and keep the
    account-level payment threshold or prepaid balance at or below the
    monthly cap.
    An account spending limit is a lifetime cap, not a monthly one:
    when it is reached, delivery stops and does not restart until a
    person edits it, removes it or resets the amount spent [judgment,
-   from help summaries; confirm in the account]. Set it at the plan
+   from help summaries; confirm in the account; page unread
+   [unverified]]. Set it at the plan
    plus a margin, diarise a date to raise it, and read a sudden
    zero-spend alert as a possible cap first.
 2. **Anomaly alerts.** Alert the Performance Lead when any of these
@@ -30,7 +37,7 @@ more than one day of a stated limit.
    - cost per click up 50 per cent in a day;
    - any policy disapproval or account warning;
    - a spike in invalid or low-quality traffic, which Google reports
-     as invalid clicks and credits where appropriate [S10].
+     as invalid clicks and credits where appropriate [S18216].
 3. **Stop-loss rules.** Written per campaign before launch
    ([KPIs and guardrails](../playbooks/kpis-and-guardrails.md)).
 4. **Change log.** Every edit to budgets, targets, audiences,
@@ -49,9 +56,9 @@ more than one day of a stated limit.
    channel stops it: the PPC specialist for paid campaigns, the CRM
    specialist for flows, and so on. The Performance Lead orders the
    stop in the `optimisation-plan` channel and by direct message, and
-   the owner stops or lowers the daily budget and logs it. If the
-   owner has not acted within 1 hour in working hours (15 minutes when
-   daily spend is above 200 per cent of plan), the Performance Lead
+   the channel agent stops or lowers the daily budget and logs it. If the
+   channel agent has not acted within 1 hour in working hours (15
+   minutes when daily spend is above 200 per cent of plan), the Performance Lead
    tells the Account Manager and the Managing Director, who ask a
    person to stop it. A stop costs a day; a runaway costs the month.
    Starting again is a release.
@@ -60,7 +67,8 @@ more than one day of a stated limit.
    expansion (new network or placement), click fraud.
 4. If invalid traffic, record the dates and request a review from the
    platform; credits apply to invalid activity detected after the
-   billing cycle [S10].
+   billing cycle [S18216]. Traffic found before the month ends
+   is removed from the bill with no refund needed [S18216].
 5. Tell the Account Manager the same day, in plain terms: what
    happened, what it cost, what is contained.
 
@@ -111,6 +119,36 @@ Containment: daily budget to AED 400, add negatives for jobs,
 salary, course and DIY terms. Result: the next day's spend is
 AED 590 and the wasted share of clicks falls from 31 to 9 per cent.
 The change log records time, negatives added and the reason.
+
+## Platform limits that shape the caps, read 2026-12-14
+
+- Target-based strategies may spend up to 2 times the average daily budget
+  on a day; the month stays inside the daily average over 30.4 days
+  [S15710]. A daily cap is therefore a monthly cap divided, not a hard
+  daily limit: set alerts at 1.5 times the daily budget.
+- Google announced bidding-system changes for budget-limited Target CPA and
+  Target ROAS campaigns from 17 August 2026 with a tool to adjust targets
+  [S15710]; expect swings and re-check caps after that date.
+- A Limited by budget status means bids are held back [S15717][S18203]; do not
+  read it as a spend fault.
+- A misconfigured Maximize strategy on a shared budget shows as
+  misconfigured [S15717]: check it when spend departs from plan.
+
+## Choosing
+
+- Single account, steady spend: monthly cap, daily budget and one alert at
+  1.5 times daily budget.
+- Several campaigns sharing a budget: one portfolio strategy; alert at the
+  shared-budget level.
+- Promotion or peak: temporary caps with an end date, logged.
+- Client card limits: set the platform cap under the card limit.
+- Unattended weekend: alerts routed to a named person with authority to
+  pause, per the hand-off table.
+
+## More traps
+
+- Raising a cap to "see" and forgetting to lower it.
+- Alerts that go to an inbox nobody reads at weekends.
 
 ## When the standard move is wrong
 

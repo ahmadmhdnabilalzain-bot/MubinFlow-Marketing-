@@ -4,6 +4,7 @@ Techniques 56 to 62 of the [catalogue](index.md): split, stagger, scramble,
 variable axes, kinetic type, Arabic-safe.
 
 Verified: 2026-12-13
+Vendor reads, 2026-12-14: [vendor-reads.md](vendor-reads.md).
 
 When you need one of these, read from its line:
 - kinetic type rows, typewriter by clip: line 15
@@ -17,6 +18,8 @@ When you need one of these, read from its line:
 - Fits: Hero or section break for an agency, event or launch.
 - Not for: Anything with a message people must read; Arabic rows need RTL
   order.
+- Near alternative: a single static headline, when the message must be read
+  once. [judgment]
 - Numbers: Duration 12000 to 30000 ms (default 20000); easing linear.
   [judgment][S917]
 - Reduced motion: Static rows, no drift. [S903][S904]
@@ -45,6 +48,7 @@ font-size:72px;font-weight:800;white-space:nowrap;width:max-content}
 - Looks: A line is revealed from its start edge in discrete steps.
 - Fits: Terminal, code and status lines; Arabic works because it clips.
 - Not for: Long lines; it is slow to read.
+- Near alternative: a fade-in of the whole line. [judgment]
 - Numbers: Duration 1200 to 3200 ms (default 2000); easing steps(n, end).
   [judgment][S917]
 - Reduced motion: Show the full line. [S903][S904]
@@ -70,6 +74,8 @@ clip-path:inset(0 100% 0 0);animation:tw 2000ms steps(36,end) forwards}
 - Looks: A band of light passes over a headline once every 4 seconds.
 - Fits: One hero word on a dark ground; luxury and tech.
 - Not for: Body copy; more than one sweep per view.
+- Near alternative: a solid colour, for contrast safety on a small size.
+  [judgment]
 - Numbers: Duration 2500 to 6000 ms (default 4000); easing linear.
   [judgment][S917]
 - Reduced motion: Solid colour. [S903][S904]
@@ -97,6 +103,7 @@ background-position:50%}}
 - Looks: Each digit rolls vertically to its value, last digit first.
 - Fits: Prices and counters that change live.
 - Not for: Numbers that change every second.
+- Near alternative: a plain count-up (25). [judgment]
 - Numbers: Duration 500 to 1200 ms (default 800); easing out-expo
   cubic-bezier(.16,1,.3,1). [judgment][S917]
 - Reduced motion: Swap the number at once. [S903][S904]
@@ -134,6 +141,8 @@ o.setAttribute('role','img');o.setAttribute('aria-label',val)
 - Looks: A line starts 12 px soft and sharpens as it fades up.
 - Fits: Arabic and any script when letter splitting is out of bounds.
 - Not for: Long text on phones (blur is costly); more than 2 lines.
+- Near alternative: a plain fade, when blur costs too much on a low phone.
+  [judgment]
 - Numbers: Duration 500 to 900 ms (default 700); easing out-expo
   cubic-bezier(.16,1,.3,1). [judgment][S917]
 - Reduced motion: Opacity only, no blur. [S903][S904]
@@ -160,6 +169,7 @@ cubic-bezier(.16,1,.3,1) both}
 - Looks: The outline of a word draws itself, then the fill arrives.
 - Fits: A single logotype or numeral in a heavy face.
 - Not for: Thin faces; Arabic (joined outlines overlap).
+- Near alternative: a solid fill of the shape, with no draw. [judgment]
 - Numbers: Duration 900 to 2000 ms (default 1400); easing in-out
   cubic-bezier(.65,0,.35,1). [judgment][S917]
 - Reduced motion: Filled word, no draw. [S903][S904]
@@ -187,6 +197,8 @@ stroke-dashoffset:0;fill:#e8b04a}}
 - Looks: A highlight swipes behind a key phrase from its start edge.
 - Fits: One phrase per paragraph in editorial and offer copy.
 - Not for: More than one highlight in view.
+- Near alternative: a bold weight, or a background tint with no sweep.
+  [judgment]
 - Numbers: Duration 400 to 800 ms (default 600); easing out-quart
   cubic-bezier(.25,1,.5,1). [judgment][S917]
 - Reduced motion: Highlight is painted at once. [S903][S904]

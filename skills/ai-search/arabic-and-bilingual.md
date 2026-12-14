@@ -1,6 +1,6 @@
 # Arabic and bilingual considerations
 
-Verified: 2026-12-06. Language and culture facts for the UAE live in the
+Verified: 2026-12-14. Language and culture facts for the UAE live in the
 [uae-market](../uae-market/SKILL.md) pack (languages file); this file
 adds only what changes for AI search. Little first-party guidance exists
 for Arabic AI
@@ -57,6 +57,60 @@ Arabic ad language listed by Google today; see
 - Whether citation rates differ by language is not published by any AI
   company; measure per client [judgment].
 
+
+
+## Language signals read from Google, 2026-12-14
+
+- Three ways to declare language versions (HTML link tags, HTTP
+  headers, sitemap) are equivalent to Google; pick one and keep it,
+  since mixing them only makes errors harder to find [S14053].
+- Each version lists every version, itself included; `x-default`
+  names the page for any language not listed [S14053].
+- Sitemap form needs the `xhtml` namespace and one `url` entry per
+  version, each carrying the full set [S14053].
+- Arabic with no region (`ar`) serves all Arabic readers; add `ar-AE`
+  only where UAE-specific facts differ [judgment].
+
+## Advanced methods
+
+1. Fact parity table. One row per fact (price, hours, licence,
+   address, phone) with the Arabic and English value and the page
+   URL; any mismatch is fixed before any prompt test.
+2. Query-form set. For each money page write the query as Modern
+   Standard Arabic, Gulf phrasing, transliterated Latin ("Arabizi")
+   and English; run all four and record which language the answer and
+   the cited page come in.
+3. Entity pairs. Record the brand in Arabic and Latin on the About
+   page, in Organization `name` and `alternateName`, and in each
+   profile; test that an answer names the same entity in both
+   languages [S36].
+4. Cited-language audit. For 20 prompts, list the language of every
+   cited source; if the Arabic prompt cites English pages, the Arabic
+   page is missing or weaker.
+5. Mixed-direction check. View the page with long Latin names inside
+   Arabic text; punctuation and numerals must not jump order in the
+   rendered page and in the extracted text.
+
+## More Choosing
+
+- Brief: UAE clinic with Arabic and English patients. Real Arabic
+  pages, parity table, four query forms. Why not an auto-translate
+  plugin: facts drift and the wording is unnatural.
+- Brief: tourism brand with many nationalities. Add languages the
+  buyers use, one URL each; do not add languages without a reader to
+  check them.
+- Brief: B2B firm, English-only buyers. Keep Arabic brand names for
+  entity matching, not a full Arabic site. Why not a full site: no
+  demand to serve.
+
+## More traps
+
+- A language switcher that sets a cookie and keeps one URL: bots see
+  one language only.
+- `x-default` pointing at a page that redirects by browser language.
+- Arabic text in an image or PDF only.
+- Testing only English prompts and calling the Arabic result
+  "not applicable".
 
 ## Choosing
 

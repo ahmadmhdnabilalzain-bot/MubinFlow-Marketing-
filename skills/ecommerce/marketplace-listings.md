@@ -1,6 +1,6 @@
 # Product listings on marketplaces
 
-Verified: 2026-12-06. Covers Amazon.ae and noon. Fees change; the
+Verified: 2026-12-14. Covers Amazon.ae and noon. Fees change; the
 fee pages are the authority. Who owns the delivery apps is in uae-market
 retail-and-delivery-platforms.md.
 
@@ -25,6 +25,21 @@ retail-and-delivery-platforms.md.
   [S7][S8]
 - Compute the margin per unit after referral, fulfilment, storage,
   returns and ads before listing ([unit economics](unit-economics.md)).
+
+## Re-read 2026-12-14 [S14456]
+
+Amazon.ae's pricing page still gives referral fees mostly 4.5 to 15 per
+cent. New today: Professional accounts are offered with no monthly
+subscription fee for a limited time, and FBA's New Selection programme
+offers free inbound shipping to a fulfilment centre, free monthly
+storage, removals and returns processing for eligible products
+(conditions apply); the page also advertises incentives of over AED
+175,000. The noon FBN fee page rendered nothing again on 2026-12-14 (24
+bytes), so the FBN figures stay as read on 2026-12-06. The FBP fee
+page did load [S16626] and confirms the referral table: from 10
+September 2026, minimum AED 1 an item, Food and Beverages 9 per cent,
+Fashion apparel and footwear 27 per cent, fees exclusive of VAT, with
+brand and product-type exceptions in a downloadable sheet.
 
 ## Listing anatomy
 
@@ -73,3 +88,41 @@ only lever with a published mechanism is paid placement: see
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Advanced methods
+1. **Catalogue matching first.** Search by GTIN before creating a
+   page; joining an existing detail page gives instant reviews but
+   puts you in a price race, so do it only when price or delivery is
+   a strength [judgment].
+2. **Listing score.** Score each listing on 10 fields: title, five
+   images, attributes complete, bullets, A+ content, price band,
+   delivery promise, rating, stock depth, return rate. Fix the
+   lowest three before ads [judgment].
+3. **Return-reason mining.** Export reason codes monthly; if one code
+   exceeds 30 per cent of returns, change the content that causes it
+   (size, colour, expectation) [judgment].
+4. **Fee-at-price ladder.** Tabulate net margin at five price points
+   including the referral fee step (for example the AED 50 step on
+   Grocery); a price just under the step can earn more [S3].
+
+## Choosing
+- Own brand, differentiated product: private-label listing with
+  Brand Registry and A+ content. Not a catalogue match.
+- Reseller of branded goods: match the catalogue and compete on
+  delivery; check authorisation first.
+- Slow-moving or bulky items: self-ship or Easy Ship; FBA only when
+  the unit fee and storage fit the margin.
+- Test product: noon or Amazon with FBP/self-ship for a month; not
+  stock into fulfilment before demand shows.
+
+## Traps
+- Reading a fee page from another country's Amazon.
+- Listing in English only where shoppers search in Arabic.
+- Letting stock sit past the long-term storage date.
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S3] [S29]
+[S7] [S8] [S14456] [S9].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

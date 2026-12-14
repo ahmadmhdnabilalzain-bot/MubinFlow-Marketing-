@@ -1,6 +1,7 @@
 # App store listing tests
 
-Verified: 2026-12-14. Read when a client wants more installs from the
+Verified: 2026-12-14 (settings re-read from both vendors' pages that
+day; two lines corrected). Read when a client wants more installs from the
 store page itself. Listing craft and keywords belong to
 [app-marketing](../../../app-marketing/SKILL.md); this file is the test
 method.
@@ -14,15 +15,20 @@ control.
 
 - Google Play: store listing experiments test graphics and text for the
   default listing and for custom listings; the console gives a calculator
-  for time to completion; up to five localised experiments can run at the
-  same time with one default-graphics experiment; users viewing a
-  language with its own localised graphic are excluded from the default
-  graphics experiment [S8407].
+  for time to completion. Per app, one default-graphics experiment or up
+  to five localised experiments can run at the same time, not both;
+  users viewing a language with its own localised graphic are excluded
+  from the default-graphics experiment, even when the icon is the asset
+  tested [S18116]. Localised experiments can also test descriptions, in
+  up to five languages [S8407][S18116].
 - Apple: product page optimisation tests up to three treatments of icon,
   screenshots and previews against the original; each treatment goes to a
   share of traffic you set, can be localised, and results show estimated
   lift in conversion with a confidence measure; the app must be in the
-  Ready for Distribution state [S8408].
+  Ready for Distribution state. Releasing a version that carries tested
+  assets mid-test can disturb the result; tests are not available for
+  custom product pages; treatments show on iOS and iPadOS 15 or later
+  [S8408][S18117].
 
 The pages read do not list the app name, subtitle or keywords as testable
 assets; treat changes to them as before-and-after changes that can move
@@ -49,7 +55,7 @@ ranking [judgment].
 - Before-and-after fits: low views, text or keyword changes. State that
   seasons (Ramadan, salary weeks) can mimic an effect.
 - Custom listing or ad-linked pages fit: paid campaigns to one segment.
-- Paid listing-test services: need the owner.
+- Paid listing-test services: the managing-director agent settles spend.
 
 ## Trap
 

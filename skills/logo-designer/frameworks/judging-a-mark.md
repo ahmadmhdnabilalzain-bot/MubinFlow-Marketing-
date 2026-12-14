@@ -1,6 +1,6 @@
 # Framework: judging between two marks
 
-Verified: 2026-12-11
+Verified: 2026-12-14
 
 ## When to use
 
@@ -107,3 +107,54 @@ word, as most signs must.
 - Calling your own cold look a review, or saying a person checked
   the mark.
 - Defending a pick with a studied piece you have not opened.
+
+## Tests the vendors and the standards give, read 14 Dec 2026
+
+- Apple's icon guidance is a judging list in itself: a simple idea
+  expressed with a minimal number of shapes; no thin lines or sharp
+  corners that lose crispness small; a design that survives every
+  appearance (default, dark, clear, tinted) with the same features
+  [S15206]. Material's: bold, graphic, geometric, never delicate
+  strokes [S15200]. Use them as the third and sixth questions.
+- A logo is a reproducible, recognisable combination of graphic and
+  type; the logomark must stand alone as an avatar [S15203]. A mark
+  that needs its wordmark to be recognised fails the avatar test.
+- The WCAG explanation exempts logos from the contrast rules, but where
+  a logo is also a link or a control, it advises a variant with enough
+  contrast [S8201]. Judge the dark and light variants as marks in their
+  own right when the logo is the home link of a site.
+
+## Method: a pairwise grid, not a score
+
+1. Put both marks on one sheet: 16, 24, 80 px; one colour; reversed;
+   blurred; on a shelf row of three look-alikes.
+2. Ask the eight questions above in order. Stop at the first that
+   separates them; write that question's number in the note.
+3. If two questions disagree (A wins 1 and 2, B wins 3), the earlier
+   wins unless B's failure is on the client's most-seen placement.
+4. Ask one person who has not seen either to name the business from the
+   sheet; the answer is a datum, never a vote.
+5. Keep the losing mark on file with the reason; it is the next route.
+
+## Traps
+
+- Judging at 1000 px in the working file, the only size at which both
+  look good.
+- Choosing the mark the client will like, not the mark that works.
+- Counting votes in the studio: the people in the room know the brief.
+- Letting the finish decide: gradients, shadow and gloss rescue weak
+  ideas on screen and are gone in one colour.
+
+## Choosing
+
+- The ordered questions: fit three-from-ten, two-to-show and reviewing
+  a stranger's mark. Near alternative, a weighted score: why not, it
+  lets a polished no-idea mark win by adding up small things.
+- The cold look: fits any choice after long work on the files. Not a
+  review; the Quality Reviewer scores afterwards.
+- A stranger's read: fits a name-led or symbol-led mark whose idea must
+  be found; not a cultural mark, where the reader must be of the
+  audience (the gulf-reader's attested-usage check applies).
+- Placement test first: fits a client whose main use is a favicon, a
+  sign or an embroidered patch; then question 7 moves up and the note
+  says why.

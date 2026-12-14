@@ -75,3 +75,20 @@ held until the stock is back or the promotion is changed.
   is not confirmation.
 - A budget assumed, a campaign built and switched on, before the
   client has confirmed it.
+
+## Choosing
+
+- Client gives a baseline: use it; no assumed path.
+- No baseline, but a monthly figure exists in their books: ask for it
+  and mark it "client figure, unaudited".
+- Nothing known: assume from a named basis (a category range from a
+  read source, or the first four weeks of data) and state the
+  confirmation date.
+- Budget unknown: assume the smallest package that can move the goal and
+  say so; never a number from nowhere.
+
+## Traps
+
+- An assumption that hardens into a target nobody confirmed.
+- Using a vendor benchmark as a client baseline.
+- No review date for the assumption.

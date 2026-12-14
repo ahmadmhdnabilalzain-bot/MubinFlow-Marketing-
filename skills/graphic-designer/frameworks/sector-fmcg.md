@@ -111,3 +111,24 @@ date read before acting.
 - `ecommerce` pack: marketplace and retail-media specs.
 - `compliance`: label, claims, offers.
 - Print vendor via the Director: substrate and proof.
+
+## Choosing
+
+- A heritage brand refreshing its pack: evolve the codes. Not a new
+  look, because constant redesign can weaken recognition [S90].
+- A new brand on a crowded shelf: one dominant colour block and one
+  hero at pack size. Not a story told in small text.
+- A retail-media banner: the pack and one claim at banner size. Not a
+  lifestyle scene where the pack shrinks.
+- A Ramadan range: a seasonal skin on the same pack system (a token
+  swap). Not a new pack, unless the range is a separate product.
+- Claims on pack (halal, origin, health): from `compliance` and the
+  client's proof; the designer places, never invents.
+
+## Traps
+
+- A pack judged on a flat screen mock; test on a shelf strip at
+  arm's length and in a thumbnail.
+- Arabic and English panels with unequal weight, one reads as an
+  afterthought (see bilingual).
+- A hero product shown larger or fuller than the real contents.

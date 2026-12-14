@@ -98,3 +98,15 @@ catalogue [S97].
   refuses; the platform would too.
 - The console shows a "from" rate, not the price of the tier you
   asked for: quote before running.
+
+## Choosing
+
+Re-read 2026-12-14 [S17447]: the video catalogue lists 22 families
+and 67 entries.
+
+- A fast, cheap test of a prompt: LTX-2.5 Fast or PixVerse V6 [judgment].
+- A reference-led shot of a known person or product: the model's
+  reference route; read its limits first.
+- A hero shot the client signs off: Seedance or Kling, per the
+  other files.
+- Not suited: a single test as proof; run two prompts per model.

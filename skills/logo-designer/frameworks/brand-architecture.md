@@ -1,6 +1,6 @@
 # Framework: master brand and endorsement grammar
 
-Verified: 2026-12-11
+Verified: 2026-12-14
 
 ## When to use
 
@@ -102,3 +102,57 @@ group keeps its mark under pattern 2 until its owner decides.
 - A compact form used as the only name anywhere.
 - A new mark replacing a loved one on one person's word.
 - The grammar left out of the guidelines and kept in someone's head.
+
+## What the sources add, read 14 Dec 2026
+
+- The literature names three levels: corporate or umbrella brand,
+  endorsed brand or sub-brand, and individual product brand; and two
+  poles, the branded house and the house of brands [S15208][S19120]. The
+  master-led pattern above is the branded house; "parent alone" is its
+  corporate level; where each company keeps its own look and the group
+  hides, it is a house of brands. Endorsed sits between [S15208][S19120].
+- The same source says an architecture is largely the legacy of past
+  management decisions [S15208][S19120]. Read what exists before drawing; the
+  mark system must live with the 14 names the client already has.
+- The endorsement should add credibility to the sub-brand in the
+  customer's eyes [S15208][S19120]: if it does not, do not endorse.
+- A lockup's size, spacing and position are fixed parts of it [S15202]:
+  every pattern is a lockup with a stated clear space.
+
+## Decision rule by the group
+
+1. List each company: customers, own name equity, own mark, regulator
+   or licence that names it, shared services.
+2. A company with no customers of its own: master-led.
+3. A company with its own customers and a name that is liked:
+   endorsed, or house of brands if the group name would harm trust
+   with them.
+4. A company in a different sector or sold off soon: house of brands;
+   an endorsement is a thing to unpick later.
+5. Never more than three patterns [judgment]; write them in the
+   guidelines with clear space and one scale.
+
+## Traps
+
+- The group name used as an endorsement on companies whose customers
+  do not trust or know the group.
+- Fourteen marks redrawn when the sale was one: price it as a change
+  order.
+- A UAE company whose licensed trade name must appear as written in the
+  licence; check the name on the licence before it goes in a lockup
+  [judgment; confirm with the client's licence].
+- Endorsement words ("a member of") that need translating; the Arabic
+  reads differently, so set both with the gulf-reader's check.
+
+## Choosing
+
+- Branded house (master-led): fits a young group, shared services and
+  a client who wants one strong name. Near alternative, endorsed:
+  why not, it asks for a mark per company.
+- Endorsed: fits companies with their own customers and equity.
+  Not a company the group may sell.
+- House of brands: fits conflicting positioning (a clinic and a
+  nightclub in one group). Not a brand that wants to build equity of the
+  group itself.
+- Parent alone: fits the group's own channels. Never beside a company
+  mark as its equal.

@@ -4,6 +4,9 @@ Use when deciding which metric judges a campaign, how long to wait
 before judging it, and which metrics warn early. Do not judge a
 bottom-funnel campaign on top-funnel metrics, or the reverse.
 
+Verified: 2026-12-14 (GA4 funnel and engagement pages, MRC viewability
+and Meta WhatsApp pricing read; definitions below say which is which).
+
 Formulas for each metric are in the KPI files:
 [reach and engagement](kpi-reach-engagement.md),
 [traffic and conversion](kpi-traffic-conversion.md),
@@ -80,3 +83,62 @@ Formulas for each metric are in the KPI files:
   and complaint rate as guardrails).
 - Write both before launch. A campaign without a stated primary metric
   cannot be judged and will be judged on whatever looks best.
+
+## Building the funnel in GA4, read 2026-12-14
+
+Google's funnel exploration page [S14328] sets these rules:
+- Up to 10 steps and up to 4 segments; a step is an event or a
+  dimension condition, never a metric; steps can be "directly" or
+  "indirectly followed by", with an optional time limit per step.
+- An open funnel lets a user enter at any step; a closed funnel
+  counts only users who enter at the first step. A user who skips a
+  step drops out and is not counted in later steps.
+- With a breakdown, a user is credited to the first value seen: a
+  person who starts on a phone and finishes on a desktop counts as
+  phone for the whole journey [S14328].
+- "Show elapsed time" gives the average time between steps; only the
+  first of repeated events counts [S14328].
+
+Choosing:
+- Landing page to enquiry on one site: closed funnel, "indirectly
+  followed by", a 1-day limit on the last step.
+- Where do people arrive mid-way (email link to booking page): open
+  funnel, and say that step counts include people who skipped.
+- Device split of a booking funnel: do not trust the breakdown for
+  cross-device journeys; compare step rates by first device only.
+- Funnel between the form and the signed contract: CRM stages in the
+  warehouse, not GA4 [S14328][judgment].
+
+Traps: a closed funnel with the wrong first step shows near-zero
+and gets blamed on the site; a funnel on a custom event with a
+different name per page; reading a step-to-step rate as a
+conversion rate without the open or closed setting stated.
+
+## Where each stage metric's definition comes from
+
+Read 2026-12-14. A vendor definition is quoted from the vendor's page;
+an agency rule is marked [judgment] and may be changed by the brief.
+
+- Viewable impression (display): 50 percent of pixels in view for one
+  continuous second; 30 percent for ad units of 242,500 pixels or
+  more [S18018]. Video has its own rule; read it before quoting.
+- Engaged session: more than 10 seconds, or a key event, or 2 or more
+  page or screen views [S14344]. Scroll depth, pages per session and
+  the funnel steps are GA4 events you configure; they have no
+  vendor-set threshold.
+- Funnel exploration limits (10 steps, 4 segments, open or closed):
+  [S14328].
+- WhatsApp click-to-chat start: a click on a click-to-WhatsApp ad
+  opens the free entry point window for up to 7 days once you answer
+  [S19504]; the start itself is an ad-platform result, not a GA4 key
+  event unless you create one.
+- Thumb-stop (3-second) rate, hold rate and share of voice: agency
+  ratios built from the platforms' own view counts [judgment]; see
+  [reach and engagement](kpi-reach-engagement.md) for the counts.
+- Leading-metric test (eight weekly points) and the primary plus
+  guardrail rule: agency rules [judgment], not vendor settings.
+
+Choosing: quote a vendor definition when a client compares to a
+platform screen; quote the agency rule only when the report names it
+as ours. If two stage metrics disagree, report the vendor-defined one
+first and the ratio second.

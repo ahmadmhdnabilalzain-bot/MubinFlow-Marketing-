@@ -70,3 +70,23 @@ An audit note kept with `brand-guidelines` updates, and a
 ## Effort
 
 Half a day a quarter per client.
+
+## Choosing
+
+- Quarterly audit of the last 90 days per channel: fits any brand with
+  more than one maker. Near alternative, a yearly review: why not, drift
+  is found after it has cost a year of equity.
+- Asset sort by fame and uniqueness: fits the audit; keep, invest,
+  avoid, test [S10][S40].
+- Template with locked layers: fits a team of makers; guidelines alone
+  drift.
+- Agency handover audit: fits a client changing agency; list every
+  asset and its status.
+- Score the delivery (first-pass approval, rounds): fits the agency
+  scorecard.
+
+## More traps
+
+- An audit with no action list.
+- A guideline change not communicated to the makers.
+- A new channel launched with the old master crop.

@@ -1,5 +1,13 @@
 # Feature flags as the test engine
 
+Verified: 2026-12-14. Read from GrowthBook's flag-experiment and SDK
+pages [S18107][S18108] and PostHog's bootstrapping and stable-identity
+pages [S18109][S18110]: exposure fires when the flag is evaluated for a
+qualifying user; the seed is random per experiment, fixed per phase;
+ramp by exposure, not split; secure attributes use SHA-256 with the
+organisation salt; PostHog bootstrapping works with device bucketing,
+not experience continuity. Not run: no SDK key.
+
 Use when a test touches logic, price, search, delivery or checkout,
 when the client has a developer, or when a change must be switched off
 in a second. Not for a no-code site; use the platform feature in [test
@@ -45,9 +53,10 @@ boundary or exclude the crossover.
 
 ## Exposure
 
-1. Record exposure when the visitor first sees the flagged change, not
-   when the flag is evaluated on the server. A tracking callback fires
-   at assignment so the exposure reaches the warehouse [S5516].
+1. Record exposure at assignment on the server, and the "seen"
+   event apart (see Choosing); a "seen" count alone can differ by arm.
+   A tracking callback fires at assignment so the exposure reaches the
+   warehouse [S5516].
 2. Send the arm as a property on every event of the visit.
 3. Use a random seed for each experiment and phase [S5516]. A new
    phase (a re-start with a changed split) gets a new bucketing;
@@ -73,8 +82,17 @@ boundary or exclude the crossover.
 - Flag as a kill switch: fits a payment or WhatsApp route.
 - Tool visual editor: fits copy only ([test engineering](test-engineering.md)).
 - Open-source flags (GrowthBook, PostHog) fit a client who will not pay
-  for a vendor; a hosted free tier needs the owner's approval where it
-  holds client data outside the UAE (ask compliance).
+  for a vendor; a hosted free tier goes to the managing-director agent,
+  who settles under the standing rules, where it holds client data
+  outside the UAE (ask compliance).
+- GrowthBook fires the callback when the flag is evaluated for a
+  qualifying user [S18107]; its troubleshooting page calls a front-end
+  exposure the most common cause of a ratio warning and says to fire the
+  main exposure from the backend and use the front-end event as an
+  activation metric [S18118]. Pick the backend callback for a ratio you
+  can trust; add the "seen" event as the activation metric.
+- Self-hosted fits a client with a warehouse and a developer; cloud
+  free tiers fit a small start; read each vendor's current limits then.
 Failure modes: two flags for one change; a flag read in two places with
 different defaults; exposure recorded on a page the visitor never
 saw. First check when arms look unequal: where is the fall-through?

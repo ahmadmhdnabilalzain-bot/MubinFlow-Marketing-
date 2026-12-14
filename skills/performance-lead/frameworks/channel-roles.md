@@ -69,6 +69,29 @@ the Social Media Manager pack and
 App install channels: capture when the store listing is strong,
 creation otherwise ([app marketing](../../app-marketing/SKILL.md)).
 
+## Choosing
+
+- Mix of search and social only: label capture and creation per campaign;
+  put the creation budget on prospecting and judge it on blended revenue.
+- Retail-led client with marketplace listings: capture and closing at the
+  shelf; read marketplace total cost of sale, not platform return.
+- Brand-building budget with no click evidence (outdoor, radio, TV): a
+  fixed-price step the client can wait for, with a geo or time-based
+  test and a floor on capture spend that can absorb the lift.
+- Creators: a floor from codes and links, plus brand search lift; never
+  fund on follower counts.
+- Small account: two channels only, one capture and one creation, and a
+  written rule for when to add a third.
+
+## More traps
+
+- Giving one campaign two roles without a split, then judging it on the
+  wrong measure.
+- Funding a closing channel because it "has the best ROAS" when it only
+  reaps what others sowed.
+- Assuming a role is fixed: a search campaign on generic terms can
+  create, and a retargeting audience can be too large to close.
+
 ## How to use the roles
 
 1. Label every line of the plan capture, creation or closing. Done when

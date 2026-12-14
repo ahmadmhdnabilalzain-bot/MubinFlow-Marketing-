@@ -62,3 +62,12 @@ A gradient page with three tilted phone mock-ups, five-star quotes and
 - Pair a feature list with a live screen that changes on selection.
 - A second script used as texture must be correct and meaningful: check it
   by machine, as with Arabic.
+
+## Suits and does not suit
+
+- Suits: a tool or app site typeset in the tool's own language, features
+  beside a live screen
+- Does not suit: a service with no tool; a second script as texture must be
+  correct and checked
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

@@ -62,3 +62,10 @@ Z-Image Turbo and Soul at 720p are the catalogue's cheap entries. They
 are not a client route: no draft or smaller-size trial before the
 final (`LEDGER.md` 4db). Seeds are model-specific: a seed from one
 model does not carry to another.
+
+## Traps
+
+- The catalogue counts (14 families, 17 entries) move; re-read
+  before quoting [S17446].
+- A model listed in the catalogue may be blocked (423) or disabled
+  (503) for your account [S17430].

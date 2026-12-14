@@ -1,6 +1,6 @@
 # Moving calendar
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 Read when a plan touches Ramadan, either Eid, the Islamic new year,
 the Prophet's Birthday or any date announced late.
@@ -36,6 +36,19 @@ Every date below is an astronomical estimate until announced.
   is commonly taken as the 27th night of Ramadan [judgment].
 
 Say "estimate" on every one of these in client documents.
+
+## Re-read 2026-12-14
+
+- A press explainer from August 2026 lists the same 2027 forecasts:
+  Ramadan from about 8 Feb; Eid al-Fitr from 9 Mar, three or four
+  days (a 30-day Ramadan adds 12 Mar and makes a six-day break with
+  the weekend); Eid al-Adha 15 to 18 May; Hijri New Year about 6
+  Jun; Prophet's Birthday about 14 Aug; National Day 2 and 3 Dec,
+  all subject to sighting [S14206].
+- No official Cabinet list for 2027 was found today: the figures are
+  forecasts. The Prophet's Birthday and Hijri New Year of 2026 were
+  both moved by the Cabinet, so a Saturday birthday in 2027 may move
+  too (as the 2026 precedent above shows) [S14206][judgment].
 
 ## How announcements actually arrive
 
@@ -89,6 +102,18 @@ Say "estimate" on every one of these in client documents.
 Release consumer content and offers after iftar, not in the fasting
 day, and keep the end date movable with the moon [judgment]. See
 [working week](working-week.md) for the hour.
+
+## Choosing the plan for a moving date
+
+- Date-free greeting ("Eid Mubarak"), live on the announcement: fits
+  every consumer brand; the default.
+- Estimate-dated offer with a movable end: fits a retailer that can
+  reprint nothing and needs a countdown; costs a recut if the moon
+  moves the day. Use only with digital media that can be edited.
+- Fixed-date print or outdoor: not a fit for any Ramadan or Eid
+  claim; run it only on a fixed holiday (National Day).
+- B2B notices: use the Cabinet's holiday announcement plus the
+  client's HR notice, not the public forecast.
 
 ## Case: an offer window against Ramadan and holidays
 

@@ -87,3 +87,38 @@ time.
 
 15 minutes of reading and sorting; handling time per item from the
 [windows](../frameworks/response-windows.md) file.
+
+## Settings that change the queue (read 2026-12-14)
+
+- YouTube holds comments with blocked words in the Held tab, so a read
+  of the visible list misses them; managing moderators manage the
+  words and both kinds of moderator can hold comments [S15050][S6].
+- Instagram sends restricted people's comments to review and some
+  messages to the Requests folder [S12021][S12020]; TikTok restricted
+  comments are visible only to their writer until approved [S12022].
+  Open those places on every shift or the queue is short.
+
+## Advanced method: the aged-item sweep
+
+At the evening peak, sort the log by due time, not arrival. Any item
+inside 25 per cent of its window gets a holding line or a hand-up now.
+Count items closed inside their window per class; the number you
+report is the share in window, not the average time.
+
+## Traps
+
+- Zero unread on the main inbox, items waiting in Requests and Held.
+- Sorting by sender prominence instead of cost of waiting.
+- A shift note that says "ongoing".
+- Answering an item that a customer already answered correctly.
+
+## Choosing
+
+- One person on shift: read, classify, hand up, then reply. Not reply
+  as you read.
+- A surge: [intent classes](../frameworks/intent-classes.md) first.
+  Not reply by arrival order.
+- A client that handles replies itself: classify and log only. Not
+  send.
+- Two channels with a deadline each: the one with the earlier due
+  time. Not the busier one.

@@ -1,6 +1,7 @@
 # Grids: baseline, column and modular layout systems
 
-Verified: 2026-12-13
+Verified: 2026-12-14
+Pages read today: typography and WCAG pages read today.
 
 When you need X, read from the line of Y:
 - Setting up a print grid: "Print grid".
@@ -93,3 +94,19 @@ sizes; give captions a leading that is half a baseline (6 pt steps).
   versions share lines (`playbooks/bilingual.md`).
 - Numbers, Latin brand names and phone numbers stay left to right
   inside the line (`arabic-type.md`).
+
+## Sourced figures and traps
+
+- Butterick: a line of 45 to 90 characters (2 to 3 alphabets) reads
+  well [S17200]; the 45 to 75 above is a stricter [judgment] for
+  narrow columns, so a column below 45 or above 90 is the fault.
+- Leading: 120 to 145 per cent of the point size for most text
+  [S17201]. 10 on 12 is 120 per cent, the floor of that range.
+- Print body 10 to 12 pt; web body 15 to 25 px [S17202].
+- WCAG 1.4.12: content must survive line height 1.5, paragraph
+  spacing 2, letter spacing 0.12 and word spacing 0.16 times the
+  font size without loss [S17203]. A fixed-height text box on a
+  grid fails this; let boxes grow.
+- Trap: Arabic leading of 15 to 16 pt on 10 pt is 150 to 160 per
+  cent, above Butterick's Latin range by design; it is [judgment]
+  from Arabic type, not from these pages.

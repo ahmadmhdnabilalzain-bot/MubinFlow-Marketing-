@@ -8,6 +8,11 @@ file records what was read.
 
 ## What was read
 
+- X, 2026-12-14: pay-per-usage credits; reading a post costs 0.005
+  USD per resource and the plan is capped at 3 million post reads a
+  month; higher volume needs enterprise [S14703]. A weekly cost is
+  therefore reads times price; budget before a wide query runs. Earlier
+  reading below is kept.
 - X: recent search covers the last 7 days and is open to all
   developers; full-archive search covers the whole archive and needs
   pay-per-use or enterprise access [S5]. Query length limits are 512
@@ -17,6 +22,9 @@ file records what was read.
   day across ordinary calls, and search.list has its own bucket of 100
   calls a day by default [S7]. A client's channel comments are cheaper
   to read from its own account than to find by search.
+- YouTube quota re-read 2026-12-14: default 10,000 units a day, search
+  100 calls a day, list calls 1 unit, comment writes 50, reset at
+  midnight Pacific time [S14704]. Same figures as the earlier reading.
 - YouTube API clients must publish a privacy policy that explains what
   is collected, and must respect users' privacy [S32].
 - TikTok Research API: eligibility is for academic institutions in
@@ -24,12 +32,14 @@ file records what was read.
   does not qualify on that page [S9]. Commercial listening of TikTok
   therefore depends on a vendor's own agreements; ask the vendor which
   TikTok content it holds.
-- Meta (Facebook and Instagram) research access: the official Meta
-  pages could not be opened on the check date
-  (https://transparency.meta.com/researchtools/meta-content-library
-  returned an error). Treat the statement that its research tools are
-  for approved researchers, not commercial listening, as [unverified]
-  and ask the vendor which Meta data it collects.
+- Meta (Facebook and Instagram): the Content Library and API page
+  (updated 2026-12-01, read 2026-12-14) describes a controlled-access
+  tool for public content: approval and contract terms apply, the API
+  runs only in Meta's secure research environment, and download is in
+  the web interface only after approval [S14702]. It is a research
+  route; it is not a commercial listening feed. Earlier reading
+  (2026-12-10): the transparency page did not open. Ask the vendor
+  which Meta data it holds.
 - Reddit data terms: the official page could not be opened
   (https://www.reddit.com/wiki/api/ returned a block). Treat any
   statement about Reddit access and commercial terms as [unverified].
@@ -69,6 +79,18 @@ contacting a vendor is the client's act (release level, LEDGER 4a).
 For the client's own channels use the platform's own insights and
 exports, comment exports and the inbox. They are complete for those
 channels and need no inference. Use listening for the rest.
+
+## Choosing
+
+- Vendor claims: write what the page says and its date; a search
+  summary is [unverified].
+- A tool for UAE brands: ask for UAE sources and Arabic varieties
+  first; platform lists next.
+- A cheap or free route (a platform's own search, Google Alerts)
+  covers a small brand; a paid tool earns its cost only after it
+  passes the query and sentiment tests.
+- A platform page that blocks reading: log the failure with the date
+  and mark the claim [unverified]; retry before the next report.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.

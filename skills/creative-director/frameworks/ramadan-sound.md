@@ -93,3 +93,40 @@ off-screen; Eid cut adds a light oud motif under a licence.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## What the sources add, read 14 Dec 2026
+
+- Loudness: EBU R 128 sets the broadcast target at -23.0 LUFS (±1.0 LU
+  only where not practical, such as live; ±0.2 LU for QC meter error)
+  and a true-peak ceiling of -1 dBTP [S7700];
+  Spotify normalises playback near -14 LUFS and asks for 1 dB headroom
+  for lossy encodes [S7701]; both measure to the ITU BS.1770
+  algorithm [S7702]. A quiet reflective film mixed hot to match a
+  trailer will be turned down; mix to the target of the slot.
+- Music needs a licence for commercial use; Meta's sound collection
+  licenses use on Meta products only, and TikTok's general library is
+  not for business use [S19][S46][S20]. A trending sound is not cleared
+  for an ad.
+- A film with sound carries captions: WCAG asks for captions on
+  prerecorded audio in synchronised media [S7707]. Sound-off viewing is
+  common in feeds; the plan must work muted.
+
+## Choosing
+
+- Voice and room tone only: fits first-ten-days and last-ten-nights
+  work and any reflective piece. Near alternative, light acoustic bed:
+  why not, many households keep music low in the month; use it only if
+  the audience research says so.
+- Warm rhythm or oud motif at Eid: fits a celebration cut released
+  after the announcement, under a licence on file.
+- Iftar cannon as a sunset cue: fits a food or gathering brand, after a
+  cultural adviser's check; not as texture.
+- Platform-library music: fits organic posts on the platform that
+  licensed it; not paid ads unless the licence says so [S20][S46].
+- Silence plan: fits a reflective hero; confirm it still reads muted.
+
+## More traps
+
+- A track cleared for organic and used in an ad.
+- A loudness target left at the video editor's default.
+- Recitation or adhan used as a bed.

@@ -63,3 +63,12 @@ skyline.
   our own work.
 - Gulf use: the same device works with a majlis window, an abra or a metro
   door.
+
+## Suits and does not suit
+
+- Suits: a creative-technology firm placing video inside a physical frame, the
+  company profile on one card
+- Does not suit: a firm with a lot to say; tiny grey text on frosted glass is
+  hard to read
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

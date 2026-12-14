@@ -1,6 +1,6 @@
 # Playbook: fine cut and lock
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 ## Trigger
 
@@ -66,3 +66,19 @@ A locked picture: the signed `rough-cut` with its timeline and draft.
 ## Effort
 
 45 minutes after the working cut stands.
+
+## Choosing
+
+- **Leave a fault in `openIssues`** fits a fault no edit hides and a shot
+  that cannot be asked for again in time; it names frames and a reviewer.
+  Burying it is the rejected alternative.
+- **Apply a Director's change before submission** fits any change before
+  the signature; after the signature the change is a new version.
+- **Trim by ripple** fits a cut with no passes running; **trim by roll or
+  slip** fits a cut whose length must not move (after the grade or mix
+  has begun); see [picture lock](../frameworks/picture-lock.md).
+- **Show the client a draft** fits a team that wants their view before
+  lock; it costs a version for every change they make.
+- **Lock now** fits a film whose passes wait on the picture; **lock
+  later** fits a film whose voice or music is still open (never lock
+  before they are accepted).

@@ -68,3 +68,12 @@ cut-outs in a plain grid.
   landscape.
 - Offer "under AED x" entry points drawn as tickets.
 - Never let a pop-up cover the first phone screen of a campaign.
+
+## Suits and does not suit
+
+- Suits: a sale that borrows the brand's energy, with the offer as heavy-type
+  artwork and one local landscape tile
+- Does not suit: a discount retailer with no sport energy; never let a pop-up
+  cover the first phone screen
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

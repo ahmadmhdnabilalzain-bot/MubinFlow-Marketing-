@@ -1,6 +1,6 @@
 # Example: tracking build, Neighbourhood cafe, Abu Dhabi, one branch
 
-Verified: 2026-12-13. An invented business; figures are examples.
+Verified: 2026-12-14. An invented business; figures are examples.
 
 ## The business
 
@@ -28,6 +28,26 @@ door.
 - QR codes carry UTM source `qr`, medium `print`, campaign `menu-table`.
 - Departure: delivery app cannot be tagged, so orders are counted in the app and
   matched weekly by hand.
+
+## Settings read 2026-12-14
+
+- Lookback: Google's attribution page gives 90 days as the default for
+  key events other than first visit or first open, with 30 and 60
+  days as the other choices; the choice also applies to session
+  attribution [S19518]. This build uses 30 days.
+- `waitForUpdate` 500: Google's consent guide shows 500 milliseconds
+  as the wait that lets a slow banner call update before tags fire
+  [S19520]. `updateOnReturn` is our own test, not a vendor setting
+  [judgment]. Consent mode modes: [consent mode](../../gtm-consent-mode.md).
+
+## Choosing
+
+- Third-party booking or delivery link you cannot tag: measure the
+  click, say so, reconcile weekly by hand.
+- Client wants nothing sent before a choice: basic mode, and accept
+  fewer observed visits; do not mix with advanced pings.
+- Print and QR traffic: fixed UTMs per placement
+  ([UTM](../../utm-convention.md)).
 
 ## Plan and checker
 

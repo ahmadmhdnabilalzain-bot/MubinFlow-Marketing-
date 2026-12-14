@@ -61,3 +61,41 @@ cent complaints or 1 per cent bounces. Read the answer as a verdict
 with its counts:
 "stopped: complaints 0.34 per cent of 2,900 delivered". Quote the
 counts. A verdict with no counts is not yet evidence.
+
+## Settings read today (2026-12-14)
+
+- Google: keep the Postmaster spam rate under 0.10 per cent, never
+  0.30 or more; the rate is calculated daily; above 0.3 a bulk sender
+  gets no delivery mitigation until it has stayed below for 7 days
+  [S16200][S16201]. Google names no bounce figure.
+- Yahoo: spam rate below 0.3 per cent, counted on mail delivered to
+  the inbox, so a platform that divides by sent reads lower than
+  Yahoo does [S16202]. Complaints come through the Complaint Feedback
+  Loop, needed for every DKIM domain.
+- Microsoft: the page read gives no complaint line; its rule is
+  authentication, with 550 5.7.515 on failure [S16203]. The Outlook
+  complaint line stays our rule [judgment].
+- The 2 per cent hard bounce stop is therefore our rule, set from
+  practice, and is quoted as ours.
+
+## Choosing
+
+- Send to 40,000 with complaints at 0.12 per cent: hold growth, read
+  the source, do not stop. Not a stop: stopping at the watch line
+  teaches the team to ignore the stop line.
+- 3 complaints in a 600-delivered send: stop on the count rule, not
+  the rate.
+- Bounces 2.4 per cent, all from one imported file: suppress that
+  file, pause the send, resend only after a clean read. Not a domain
+  change: the domain did nothing wrong.
+- Flow, not a campaign, trips the line: pause the flow's entry, not
+  the whole domain, unless the rate is domain-wide.
+- Client wants to restart the same day: only through the ramp, one
+  step back, and only the authorised user releases.
+
+## Traps
+
+- Quoting complaint rate on sent, not delivered.
+- Reading Postmaster as same-day; it lags by up to a day.
+- "Fixing" by deleting the complaints from the report.
+- A stop with no evidence saved: nobody can find the cause later.

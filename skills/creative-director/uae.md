@@ -128,3 +128,21 @@ date read before acting.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing, by kind of UAE brief
+
+- Government client: the entity's guidelines first; flag, emblem and
+  leaders only by the issued rules [S27][S28][S29][S30].
+- Ramadan or Eid brief: use the five phases; dates are estimates until
+  announced [S34].
+- Luxury brief: restraint and a regional maker; see the sector file
+  [S67][S68].
+- Creator or influencer: the advertiser permit applies [S50][S56].
+- AI imagery of people or symbols: approval and disclosure [S30][S47].
+- Bilingual identity: the Arabic and Latin drawn together; the logo
+  designer's frameworks hold the method.
+
+## More traps
+
+- A rule from another country applied as a fact here.
+- An English line translated word for word into Arabic.

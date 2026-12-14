@@ -83,3 +83,37 @@ will fail even when everything is set up right.
 
 The report parser follows the method of parsedmarc (Apache-2.0), in
 our own code [S116].
+
+## Settings read today
+
+Google (read 2026-12-14): bulk senders must publish DMARC, and the
+authenticating domain must be the domain in the From header [S15101].
+A report address in another domain needs a permission record at that
+domain. Tags worth knowing: `p`, `sp`, `pct` (share of failing mail the
+policy applies to), `adkim` and `aspf` (relaxed `r` by default, strict
+`s`), `rua` (aggregate), `ruf` (failure copies, rarely sent) and `fo`.
+Relaxed alignment lets `mail.example.ae` align with `example.ae`; strict
+does not, so keep relaxed unless a reason is written.
+
+## Choosing
+
+- New domain, no history: publish `p=none` with `rua` on day one; read
+  two weeks; then quarantine.
+- Established domain, many senders (CRM, helpdesk, invoicing tool):
+  inventory from reports first; moving to reject early drops real mail.
+- Client has only one platform sending: reach `p=reject` quickly.
+- Client uses a mailing list or forwarders heavily: stop at
+  quarantine; reject costs real mail.
+- Reports unreadable XML: use a report reader the client already pays
+  for, or the parser in this pack; do not paste raw reports into chat.
+- Subdomain for marketing: its own DKIM and, if needed, its own
+  `sp` choice.
+
+## Traps
+
+- Leaving `p=none` for years: it meets the rule but protects nothing.
+- Two DMARC records: both are ignored.
+- Report address in another domain with no permission record.
+- Moving to reject before the CRM's own mail is aligned.
+- DKIM signed by the platform's domain, not the client's: it passes
+  but does not align; set up the custom signing domain.

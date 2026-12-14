@@ -1,5 +1,7 @@
 # Routes per element, and faults traced to their cause
 
+Verified: 2026-12-14
+
 Read when deciding who draws what in a motion piece, or when a render
 shows a fault and you must find the layer that caused it. Spine:
 [method.md](method.md). The route ladder is in
@@ -155,3 +157,19 @@ cause; go one layer back before a third.
 - Blur added in code to a clip that is already soft.
 - A fix not written to the spec, so the next render brings the fault
   back.
+
+## Choosing
+
+- Fix at the element (one route per element): fits a piece where one
+  layer is wrong. Redo the beat only when the fault is in the timing
+  or in three or more layers.
+- Trace first, then change one thing: fits a fault with an unclear
+  cause. A change made before tracing hides which one fixed it.
+- Redo a beat against patch it: redo when the patch would add a second
+  curve or a hold to the same element; patch when a value is out by
+  under 20 per cent.
+- Faults the samples cannot show: name them in the report with the
+  check that would find them, and do not claim they are absent.
+
+Traps: tuning easing to fix a spacing fault; stacking a fix on a
+fix; trusting one render when the fault is intermittent.

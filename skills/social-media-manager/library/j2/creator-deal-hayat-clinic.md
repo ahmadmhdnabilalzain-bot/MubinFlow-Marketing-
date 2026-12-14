@@ -31,3 +31,19 @@ code. The script prints AED 0.64 per engaged view and AED 1,000 per booking,
 below the AED 1,400 target. Guardrail: 8 of 9 booked patients came to the
 appointment. The report leaves out earned media value and shows the other two
 creators' range.
+
+## Notes on the example
+
+The band came from the middle of three quotes and the cost per
+thousand views at the median, as the rate-card method says. The
+contract must also match platform mechanics: the paid partnership
+label with the brand's approval of the first tag [S15005] and, for
+paid use, the creator's per-post permission [S15011]. All figures are
+invented; real quotes replace them.
+
+## Choosing (additional)
+
+- Three quotes close together: counter near the middle. Not the
+  lowest.
+- Paid use planned: permission and period in the contract. Not
+  organic-only.

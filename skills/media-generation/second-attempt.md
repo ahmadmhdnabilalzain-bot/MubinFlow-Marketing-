@@ -136,3 +136,15 @@ The agent cannot detect these. They arrive in the viewer's report
 - Add detail when the first request was complete.
 - Change the model and the wording together.
 - Raise the resolution or length as a fix.
+
+## Choosing
+
+- The cause is the model's family weakness (hands, text, a printed pack):
+  change the model or the route, not the wording; wording will not fix it.
+- The cause is a gap in the sheet (no `must_remain`, no end state): the one
+  change is to fill that field; say so in the report.
+- Two causes, or a cause you cannot name: no second attempt; fallbacks.md.
+- The result is close and a trim or crop rescues it: edit it for free
+  rather than spend the attempt.
+- A cheaper model for attempt 2 "to save money": not a single change if it
+  also shifts the look; keep the model unless the model is the cause.

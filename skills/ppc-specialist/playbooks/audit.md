@@ -70,11 +70,47 @@ No budget change in the audit period except stopping clear waste
 
 Half a day to a day.
 
+## Read on the vendor page, 2026-12-14
+
+- Location option: Google's default is "Presence or interest", which
+  also reaches people who show interest in the place through searches
+  or recent visits; "Presence" limits to people in or regularly in the
+  area. For a UAE service that works only at the address (a clinic, a
+  mover's coverage) switch to Presence; for a destination or property
+  sale keep the default [S16916][judgment].
+- Meta: an ad set leaves the learning phase after about 50 results in
+  the week following its last significant edit. The column to add is
+  "Last significant edit". Shops ads need 17 website and 5 Meta
+  purchases. "Learning limited" means too few results for exit; the
+  fix is fewer ad sets or a bigger budget, never more edits [S2].
+- Edits during learning reset it and raise cost per result; an audit
+  makes no edit to a learning ad set except stopping clear waste [S2].
+- Auto-apply recommendations: account level, opt-in. Read the
+  History tab and Change history; items that add broad match keywords,
+  Search partners, Display expansion or bidding targets change reach
+  without a person's release, so untick them unless signed
+  [S18804]. Settings are read once in [tools](../tools.md).
+- Search partners: included by default in a new Search campaign;
+  clicks there may not be highly targeted and do not touch Quality
+  Score [S18805]. Read the placement report (Content suitability): it
+  lists a site once it has 5 impressions or a click or conversion
+  [S18806]. Record on, off and the result per campaign.
+- Display Expansion: Google's own page says Search campaigns with it
+  move to channel prioritization in February 2027, with priority tiers
+  from October 2026; an audit dated in that window records which
+  model applies and the Display share of spend [S18807].
+- Ad rotation: Smart Bidding uses Optimize whatever is set; a campaign
+  on "Do not optimize" with Smart Bidding is a stale setting [S18808].
+
 ## Choosing
 
 - Repair: fits sound tracking and a structure near the volume rules.
   Rebuild: fits tracking that is wrong or more than half of spend on
   irrelevant terms.
+- Auto-apply off: fits every account until a person has read the
+  queue. On for one item: fits only a low-risk item the lead signed.
+- Partners off: fits thin volume. Partners kept: fits an account whose
+  placement report shows converting sites.
 - Outside-in audit: fits a prospect with no access. Inside audit: fits
   a signed client with read-only access and exports.
 - A 30-day plan: fits most accounts. Stop-the-waste-only: fits an

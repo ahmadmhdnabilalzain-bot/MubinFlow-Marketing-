@@ -1040,3 +1040,127 @@
 - retrieved: 2026-12-14
 - tier: P
 - supports: Arabic translation file exists
+## S13620
+- title: restic rest-server README (append-only mode)
+- publisher: restic (GitHub)
+- url: https://raw.githubusercontent.com/restic/rest-server/master/README.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: --append-only blocks deletion and modification of backups
+## S13621
+- title: Borg documentation, borg serve
+- publisher: BorgBackup (GitHub)
+- url: https://raw.githubusercontent.com/borgbackup/borg/master/docs/usage/serve.rst
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: restrict-to-path and permissions on a serve key
+## S13640
+- title: The Kanban Guide
+- publisher: Kanban Guides
+- url: https://kanbanguides.org/english/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: SLE as time plus probability; four flow metrics
+
+## S15512
+- title: Site Reliability Engineering, ch. 4: Service Level Objectives
+- publisher: Google
+- url: https://sre.google/sre-book/service-level-objectives/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: publishing objectives sets what users expect of a service
+
+## S15513
+- title: Postmortem culture
+- publisher: Google SRE Book
+- url: https://sre.google/sre-book/postmortem-culture/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: blameless review; defined triggers; actions tracked
+
+## S15514
+- title: Putting the flow back in workflow with WIP limits
+- publisher: Atlassian
+- url: https://www.atlassian.com/agile/kanban/wip-limits
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: WIP limits set a cap on tasks in progress to protect flow
+
+## S15515
+- title: Data protection laws
+- publisher: UAE Government (u.ae)
+- url: https://u.ae/en/about-the-uae/digital-uae/data/data-protection-laws
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Federal Decree-Law 45 of 2021, in force 2 Jan 2022; consent, rights
+
+## S15516
+- title: Managing incidents
+- publisher: Google SRE Book
+- url: https://sre.google/sre-book/managing-incidents/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: named roles, a living record, explicit handoff
+
+## S15517
+- title: The Scrum Guide (2020)
+- publisher: Schwaber and Sutherland
+- url: https://scrumguides.org/scrum-guide.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: retrospective is time-boxed; four hours at most for a month
+
+## S16900
+- title: Pricing on the WhatsApp Business Platform
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/whatsapp/pricing
+- published: 2026-12-11
+- retrieved: 2026-12-14
+- tier: P
+- supports: five categories; per delivered message; service charged from
+  1 Oct 2026 after 1,000 free a month per number; free entry point window
+  up to 7 days; Meta Business Agent USD 2.00 per million tokens; price
+  changes only on quarter days; rate card effective 1 Jan 2027
+
+## S16901
+- title: AED rate card, effective 1 October 2026 (workbook linked from the
+  pricing page)
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/whatsapp/pricing
+- published: 2026-10-01
+- retrieved: 2026-12-14
+- tier: P
+- supports: UAE per delivered message in AED: marketing 0.2115, utility
+  0.0576, authentication 0.0576, authentication-international 0.1872,
+  service 0.0576
+
+## S16902
+- title: AED rate card and volume tiers, effective 1 January 2027
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/whatsapp/pricing
+- published: 2026-12-11
+- retrieved: 2026-12-14
+- tier: P
+- supports: UAE rates unchanged on 1 Jan 2027 (0.2115, 0.0576, 0.0576,
+  0.1872, 0.0576); UAE utility list rate to 100,000 a month, then 0.0547,
+  0.0518, 0.049, 0.0461, 0.0432 as volume rises; authentication list rate
+  to 300,000, then the same tier rates; same bands on the 1 Oct 2026 card
+
+## S16903
+- title: WhatsApp Business Platform pricing (marketing site)
+- publisher: WhatsApp Business
+- url: https://business.whatsapp.com/products/platform-pricing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: marketing site still says four categories, service and reply
+  utility free, and 72 hours; it lags the developer page, which governs

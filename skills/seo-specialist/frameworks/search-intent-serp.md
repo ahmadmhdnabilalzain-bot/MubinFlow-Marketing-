@@ -80,6 +80,48 @@ opt out of every snippet use `nosnippet`, which also beats
   ranking, so a page that ranks is the page that can be linked
   [S12203].
 
+
+## Settings read 2026-12-14
+
+- Featured snippets: a page cannot be marked for one; `nosnippet`
+  blocks every snippet and beats `data-nosnippet`; to leave only
+  featured snippets, lower `max-snippet` step by step, because a
+  featured snippet appears only if enough text can be shown [S14038].
+- Rules apply to AI Overviews and AI Mode too [S14026].
+- Query fan-out: an AI answer may draw on pages that answer subtopics
+  of the query, so intent mapping should include the follow-up
+  questions [S14056].
+
+## Advanced methods
+
+1. SERP capture sheet. Save, per head term, the date, device, location,
+   language, the feature list and the top 10 by type; the sheet is
+   reused to detect drift.
+2. Intent entropy. For each term count how many different page types
+   appear in the top 10; 3 or more types means mixed intent and a
+   second page may be needed.
+3. Format bar. Record what the best result gives that the others do
+   not (a price, a table, a photo set, first-hand evidence) and set it
+   as the minimum.
+4. Language fork. Capture the same intent in Arabic and English and
+   compare features; different features mean separate clusters.
+5. Feature-to-action map: map pack to profile work, video to video
+   work, shopping to feed work, forums to community mentions, AI answer
+   to citation and answer-first content.
+6. Re-capture on a cadence: every 6 months, after a core update, and
+   when impressions move without a rank change.
+
+## Choosing
+
+- Brief: a new service line. Capture 10 head terms in both languages
+  before any copy is written. Why not tool-reported intent labels.
+- Brief: a page with impressions but no clicks. Check feature
+  coverage and snippet text before rewriting the title.
+- Brief: client wants every term a page. Merge terms with the same
+  results page into one page.
+- Brief: a term with an official body at the top. Skip it and pick a
+  narrower term the client can credibly serve.
+
 ## Failure modes
 
 - Writing a 2,000-word guide for a transactional term. Detect: the

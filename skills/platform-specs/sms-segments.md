@@ -1,6 +1,6 @@
 # SMS: characters per message, joined messages, Arabic
 
-Verified: 2026-12-13
+Verified: 2026-12-14
 
 Read when costing or writing an SMS: "how many characters before it
 splits", "Arabic SMS length", "does the euro sign cost extra". Consent,
@@ -8,6 +8,12 @@ sender IDs and send windows are in the compliance pack's
 electronic marketing file; this file only counts.
 
 ## Which standard says what
+Both standards were opened as PDF and read with pdftotext on
+2026-12-14, version 18.0.0 of May 2024, the latest on ETSI's server
+([S16618], [S16619]); the 3GPP directory listing in [S826] cannot be read by a
+tool. The 140 octet text message, the concatenated message with 8-bit
+or 16-bit reference numbers, the 7-bit extension table and UCS2 all
+appear as the file states.
 
 - 3GPP TS 23.040 defines the message: a text message carries up to
   140 octets, and defines joined (concatenated) messages [S825].
@@ -42,6 +48,14 @@ electronic marketing file; this file only counts.
   counts as 153 and still fits one 160-character message; three more
   such characters would be 156.
 
+## Choosing
+- Arabic offer to many numbers: write to 70 characters so it is one part;
+  half the volume of a 120-character text.
+- English text with a euro sign or brackets: count those twice; or
+  avoid them.
+- Message with a short link: count the shortened output length.
+- Mixed Arabic and English in one SMS: treat it all as Arabic length.
+
 ## Counting rules to apply
 
 1. Count in the gateway's own segment counter on the final text; the
@@ -62,3 +76,18 @@ numbers. UCS2, joined: ceil(120 / 67) = 2 parts. The send is 80,000
 parts, not 40,000. The same offer cut to 70 characters is 1 part:
 40,000 parts, half the volume [S825][S826]. The agent costs both and
 asks the client which wording to release.
+
+## Traps
+- Emoji or a curly quote turning an English message into UCS2.
+- Quoting 153 for Arabic; it is 67.
+- Counting characters in the editor and not in the gateway.
+- Trusting a cost estimate that ignores joined-message parts.
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S825].
+Not readable today (bot check, script-only page or empty): [S826]. Lines
+resting only on them keep the earlier dated reading and are [unverified] until
+a person opens the page.
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

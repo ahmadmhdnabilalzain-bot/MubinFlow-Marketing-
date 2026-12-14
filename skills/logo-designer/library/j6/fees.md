@@ -25,7 +25,7 @@ delivered and rights granted. A change to any is a change order.
 2. Hourly or day rate: for open work (audit, advice, a refresh
    roll-out) where scope cannot be fixed; capped with an estimate.
 3. Value-based: price set from the estimated value to the client, not
-   from cost [S8216]. It needs a number for value (a chain of 40
+   from cost [S8216][judgment]. It needs a number for value (a chain of 40
    shops weighs differently from one), and is the right frame for
    a group brand or a long-life mark.
 4. Retainer: after delivery, for roll-out and guardians; hours per

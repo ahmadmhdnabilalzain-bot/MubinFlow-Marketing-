@@ -15,6 +15,15 @@ or answer live; say so in the note.
 The accepted rows, the plan and its estimate, the consent and compliance
 notes, the client's brief, the reaction as the person reports it.
 
+## Choosing
+
+- Open with the number, then the limit in plain words, then two options
+  with cost and date.
+- A late change by a senior: a new plan version with its price; a
+  composite route is a change order paid first.
+Near alternative: a third try of the same prompt; never, the plan allows
+two attempts.
+
 ## Steps (the note you write for the person)
 
 1. Open with the number, not the fault. "Four of five shots passed at the

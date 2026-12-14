@@ -27,9 +27,12 @@ advice. We make no claim the mark is registrable, available or unique.
 
 ## Reading attempt, 14 Dec 2026
 
-The government service page on registering a trade mark returned an
-empty shell and the WIPO Nice page returned no text, so none of the
-facts above was re-read today. They stay as dated at the first read
+The government service page on registering a trade mark rendered only
+a chat label, so none of the facts above was re-read today. The WIPO
+Nice page did render: a new version of the classification is issued
+each year, NCL 13-2026 entered into force on 1 January 2026, and an
+advance text of NCL 13-2027 is out [S13408]. So the class list in the
+note names the version it was taken from. They stay as dated at the first read
 and the client's agent confirms each against the official source of
 the day. The note says "read on the date shown", never "current".
 

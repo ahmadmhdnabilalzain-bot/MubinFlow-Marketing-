@@ -71,7 +71,7 @@ Method, one table per business number, each line stated:
 4. Messages = conversations x messages per conversation.
 5. Chargeable = messages less 1,000 for that number (never below zero).
 6. Cost = chargeable x `s` (rate card read that day
-   [S19]; see the unresolved price point in
+   [S19]; AED 0.0576 on 14 Dec 2026, see
    [economics](whatsapp-economics-and-policy.md)).
 7. Total the numbers; the saving is current less redesigned.
 
@@ -93,9 +93,10 @@ business messages a conversation, redesigned 3.
 | Total new | | | | | 55,000 s |
 
 Saving 38,000 s a month. Assumption: the ad-origin conversations do
-not use up Number A's 1,000. If the price point turns out to be "service
-messages are not charged", the whole table is 0 and the design still
-saves the customer time; re-check on the first of the next quarter.
+not use up Number A's 1,000. At AED 0.0576 the saving is 38,000 x
+0.0576 = AED 2,188.80 a month; the table was 0 only under the old
+free-service rule, which ended on 1 October 2026 [S16900][S16901].
+Re-check on the first of the next quarter.
 
 Redesigned flow, three messages: (1) one bilingual first message that
 answers or names a person and a time, Arabic and English in two
@@ -114,3 +115,37 @@ is dropped; a complaint keeps its closing line with the next step.
 
 Guidance for marketers, not legal advice. On a matter of law the system
 leaves the claim out until the client's lawyer answers in writing.
+
+## Re-read on 2026-12-14
+
+Meta's pricing page still charges by category and only for messages
+from businesses; non-template replies only inside an open 24-hour
+window; rate cards effective 1 October 2026; free entry-point
+windows and a free monthly service tier exist [S15054]. The rates are
+read on the day of each quote; none is printed here.
+
+## Advanced method: the conversation trace
+
+For one month take 30 real conversations and count business messages
+sent per resolved conversation, split by class (booking, price,
+complaint). A class with more than three business messages per
+conversation has a design problem (the first reply did not ask for
+everything, or the answer sat in a link not sent). Fix the class with
+the six moves, then trace again next month.
+
+## Traps
+
+- A saved message that costs a second conversation.
+- Marketing templates sent to people with no opt-in [S4].
+- Reminders sent per scan, not per stage.
+- An acknowledgement alone as the first reply.
+- Assuming the free allowance carries over: it does not.
+
+## Choosing
+
+- A client under the free monthly tier: design for speed and clarity.
+  Not cost.
+- A client above it: the six moves, then a trace. Not shorter
+  answers.
+- A long answer: a link the client owns. Not three text messages.
+- A booking: one message with a list or buttons. Not four questions.

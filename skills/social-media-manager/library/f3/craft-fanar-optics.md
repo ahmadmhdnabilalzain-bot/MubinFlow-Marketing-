@@ -78,11 +78,26 @@ Health claims: the post gives general advice and a booking, no cure or
 result claim. Passed through the pre-flight check; the Abu Dhabi
 health-advertising rules for the shop are the compliance pack's, not
 guessed here. Child's face: none shown; hands only. Calendar: school
-restart week, no solemn day. The owner is not asked: no spend, no
-contact with new people.
+restart week, no solemn day. No sign-off from the managing-director agent is
+needed: no spend, no contact with new people.
 
 ## Gate read
 
 Arc and pacing model named with the nearest rejected; caption script
 run; alt text and captions done; speaker approval held; no joke; one
 action. Passed.
+
+## Notes on the example
+
+Copy the sequence, not the figures: choose the arc and name why the
+nearest does not fit, fit the pacing, run the caption checker, set
+alt text, cut the clip with its caveat kept, and pass the pre-flight
+check because the speaker is a regulated professional. Realistic AI
+elements would need a label on YouTube and TikTok [S15006][S15007];
+a clip cut from the client's own talk is original [S15003].
+
+## Choosing (additional)
+
+- A reel with a matching clip from a talk: one message, two fits. Not
+  two ideas.
+- A regulated speaker: pre-flight on every clip. Not the talk once.

@@ -1,5 +1,8 @@
 # Playbook: allocate budget and set pacing
 
+Verified: 2026-12-14 (Meta budget pages read [S20904], [S20905]; the
+shares, steps and reserve are the agency's own judgment.)
+
 **Trigger.** Start of a month, a budget change, a new channel, or the
 monthly review.
 **Inputs.** `work-request` (a client ask to change a budget),
@@ -29,7 +32,10 @@ Managing Director.
    [holdouts](../frameworks/incrementality-and-holdouts.md) and
    [geo test power](../frameworks/geo-test-power.md) first.
    Done when both are separate lines.
-5. **Set channel and campaign budgets** with a low, base and high
+5. **Set channel and campaign budgets** (Meta: one campaign budget
+   spreads spend by opportunity; where one ad set must keep a floor or
+   a cap, set its minimum or maximum spend limit [S20905]; where audiences
+   or goals differ widely use ad set budgets) with a low, base and high
    outcome for each ([forecasting](../frameworks/forecasting-ranges.md)).
 6. **Shape the month.** Build daily or weekly planned spend with
    calendar weights; compute the pacing ratios to act on
@@ -75,6 +81,22 @@ VAT and currency basis are stated.
 ## Output example
 
 [Rimal Roastery allocation](../examples/rimal-budget-allocation.md).
+
+## Choosing
+
+- New budget, no history: a test share (about 10 to 20 per cent
+  [judgment]) across two channels, floors on capture.
+- Steady accounts: shift by marginal return in 15 to 25 per cent steps.
+- Peak month: follow the seasonality file, with a reserve held back.
+- Client with a hard cap: allocate by the channel whose marginal return
+  is highest and cut the one under break-even first.
+- A channel with no click evidence: fund in a step, not weekly tuning.
+
+## More traps
+
+- Allocating by last month's claimed ROAS.
+- No reserve, so a good week cannot be funded.
+- Pacing by calendar days when delivery is back-loaded.
 
 ## Failure modes
 

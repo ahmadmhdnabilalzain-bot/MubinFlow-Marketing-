@@ -122,3 +122,27 @@ pages read (see the playbook for the dated claims).
 
 Guidance for marketers, not legal advice; confirm with counsel or the
 regulator before acting.
+
+## Choosing
+
+Pick the Gulf treatment by what the piece carries:
+
+- Words in Arabic inside the picture: route by
+  [Arabic in pictures](gulf-method-pictures.md): leave room and set
+  live type, unless a model has passed the line test.
+- Spoken Arabic: the voice method in
+  [voice and calendar](gulf-method-voice-calendar.md).
+- People, dress, gesture, setting: [dress and settings](
+  emirates-dress-settings.md).
+- A piece in Ramadan, Eid or National Day: the calendar part of the
+  voice file; beats change before words do.
+- A piece for no Gulf audience: this method is not needed. (UAE only,
+  so this is the usual case for the pack.)
+- Near alternative: translate an English brief. Wrong; the word, the
+  number and the mark each pass the decision rule below.
+
+## Decision rule
+
+Every word, number and mark in frame is either live type from the
+client's sheet, a supplied asset, or absent. A model's lettering is
+never the final.

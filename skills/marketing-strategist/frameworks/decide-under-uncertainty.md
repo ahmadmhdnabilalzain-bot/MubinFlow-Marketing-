@@ -1,5 +1,8 @@
 # Decide under uncertainty: expected value, break-even chance, sensitivity
 
+Verified: 2026-12-14 (method file; the Choosing and traps sections added
+today are the agency's own judgment, no vendor page governs it).
+
 Read when a client asks "is it worth it" and the outcome is uncertain,
 when a forecast needs a range, or when a past call needs a post-mortem.
 It ends in a decision, never in a number. The method is the standard
@@ -133,6 +136,45 @@ enquire") is an assumption until a test says otherwise.
    budget, or the landing page's own rate over 30 conversions or more
    ([test and learn](test-and-learn.md)).
 3. Done when the log says kept, dropped or unproven, with the figure.
+
+## Judgmental forecasts: rules from the primary text
+
+Read 2026-12-14 [S19606]. Where no data exists (a new offer, an
+undated event) the numbers come from people, so structure the people.
+1. Set the task in plain words; no emotive terms, no stray context.
+2. Use a checklist of what matters and how it is weighted.
+3. Write down the rule and the assumption behind each figure; having
+   to justify a figure reduces bias.
+4. Keep records and compare forecast with outcome when it arrives.
+5. Separate the forecaster from the user of the forecast: whoever
+   must hit the target should not set it. Raising a forecast to be
+   safe (more stock, more reserve) belongs in planning, not in the
+   forecast [S19606].
+6. Beware anchoring: later guesses cling to the last known value
+   [S19606].
+Delphi: five to 20 experts, answers anonymous, a facilitator shares
+the summary and the reasons, two or three rounds, then equal weights;
+more rounds lose people [S19606]. For a small client: five people, two
+rounds, by message, not a meeting [judgment].
+Analogy: look at several similar cases and score the likeness; one
+analogy misleads. The source's school-curriculum case: guesses of 18
+to 30 months against analogues that took 7 to 10 years or never
+finished [S19606].
+
+## Choosing
+
+- Binary go or no-go with money at risk: expected value and the
+  break-even chance.
+- Many uncertain inputs: sensitivity on the top two and a decision on
+  which to test first.
+- A window closing: cost of delay by item.
+- A plan slipping: value per remaining day.
+- A finished call: a post-mortem that separates luck from judgment.
+
+## More traps
+
+- Probabilities invented to fit the preferred option.
+- Reporting an expected value with no range.
 
 ## Post-mortem of a call
 

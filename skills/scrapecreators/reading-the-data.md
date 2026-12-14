@@ -97,3 +97,13 @@ Say which figure is missing, why (private, gated, not exposed,
 rounded, not indexed), what would answer it (the client's own
 insights, an automated re-read, a different endpoint), and what
 you can say meanwhile.
+
+## Choosing
+
+- Counts for a post: record the retrieval time with the number; counts
+  are real-time public values [S17453].
+- A figure that disagrees with the app: check the platform's
+  definition before judging the data [S17453].
+- A missing field: treat as unknown, not zero.
+- Not suited: comparing a cached count with a live one without noting
+  the cache age [S17451].

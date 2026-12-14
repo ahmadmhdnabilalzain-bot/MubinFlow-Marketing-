@@ -108,6 +108,14 @@ The owner's automation: plan the piece, then make it.
 - Film Editor: coverage the cut cannot use. Graphic Designer: stills.
 - Account Manager: an estimate that does not cover the plan.
 
+## Choosing
+
+- **Film, generate or composite** by what the shot must be true to: a
+  real person or label is filmed; scenery and mood are generated.
+- **A smaller plan, never fewer attempts**: when money is short, cut
+  shots or lengths; attempts stay at what each class needs.
+- **A named alternative** goes with every decline.
+
 ## Router
 
 - [Scope: UAE only](uae.md): read first when a brief names any country

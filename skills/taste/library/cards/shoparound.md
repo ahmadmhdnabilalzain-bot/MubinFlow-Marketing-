@@ -53,3 +53,11 @@ card with a rainbow gradient.
 - Use the genuine material of that format.
 - Make the card do a second job (sticker, tag, ticket).
 - Leave a deliberate gap in a wordmark where content can sit.
+
+## Suits and does not suit
+
+- Suits: a creative agency or retailer borrowing a humble format (price
+  sticker) that also works as a sticker
+- Does not suit: a bank or clinic; the joke format undermines seriousness
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

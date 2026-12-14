@@ -86,3 +86,12 @@ job record and shown to the client for signing.
 
 Two to four hours of work, but the calendar time is the client's: ask
 on day one.
+
+## Choosing
+
+- One sheet per client, frozen at signing: every kit job. Misfit: a
+  client who changes facts weekly; use versions, not edits.
+- Facts from documents: licence and registration. Misfit: a web page
+  or a social profile, which may differ by a digit.
+- A named signer: the owner or an authorised person. Misfit: an
+  assistant who cannot confirm names; ask for the owner.

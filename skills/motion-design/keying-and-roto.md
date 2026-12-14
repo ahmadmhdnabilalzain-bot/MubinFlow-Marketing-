@@ -1,5 +1,7 @@
 # Keying, spill and rotoscoping
 
+Verified: 2026-12-14
+
 Read when a subject must be separated from its background: a green or
 blue screen, a plain wall, or any shot with no screen at all. The
 agent cannot sit at a desk and pull a hard key; this file says what
@@ -142,3 +144,31 @@ hardest frame):
 - A choke so strong the hair is a hard helmet.
 - A key that looks right on black but fringes on white.
 - A background plate lit from the wrong side.
+
+## Read today
+
+FFmpeg's `chromakey` filter takes `color`, `similarity` (0.01 matches
+only the exact key colour, 1.0 matches everything) and `blend` (0.0 makes
+each pixel fully clear or fully kept; higher values give semi-clear
+edge pixels) [S12520]. Start at similarity 0.10 to 0.15 and blend
+0.05 on clean green, then raise similarity only until the background
+clears; every step up eats edge detail and hair. [judgment]
+
+## Choosing
+
+- Chroma key: fits footage shot on a lit green or blue screen. Does not
+  fit a subject wearing the key colour, or a messy screen; then roto.
+- Green against blue: green fits most skin and clothing; blue fits a
+  green product or a night scene. Pick by the subject's colours.
+- Automatic subject separation: fits a quick plate with a clear
+  subject and soft needs (a social cut). Does not fit hair against
+  a busy ground, fine hands or a client's hero shot; roto it.
+- Roto: fits a shot with no screen and a long hold on the subject.
+  Costs the most; cut the shot short, or choose a still cut-out
+  with a parallax move, which is cheaper.
+- Pushing back: if a plate cannot key cleanly, say so in the report
+  and offer a reshoot, a still cut-out or a different framing.
+
+Traps: despill skipped (a green edge on hair); a feather applied before
+the core is solid; a key tested only on a light ground; a hard
+`blend` of 0 that makes edges look cut with scissors.

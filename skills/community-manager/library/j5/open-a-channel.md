@@ -40,3 +40,36 @@ cover table, release date.
 
 Failure modes: invites before release; moderation never tested; one
 language; nobody covering the first night.
+
+## Platform facts to record in the opening sheet (read 2026-12-14)
+
+- Discord: a scheduled event is stage, voice or external; a voice
+  event ends minutes after the last user leaves [S15058]. AutoMod and
+  verification settings are screenshotted per [S8103].
+- Telegram: polls can be timed and a question runs to 300 characters
+  [S15057]; bot and admin rights are set per [S8007].
+- WhatsApp: a Channel is one-way [S42]; the business inbox follows the
+  24-hour window [S5].
+Record each fact with its date in the opening sheet, not here.
+
+## Advanced method: the hundred-comment test
+
+Before the client releases the space, run the moderation settings on
+100 real past comments from the client's pages and count wrongly caught
+and missed items. Edit lists until both are under three. A setting
+that was never tested on real Arabic and Arabizi comments is a guess.
+
+## Traps
+
+- Opening to the public before the client's release.
+- A bot with Administrator rights.
+- Founding members invited in bulk, not by hand.
+- No cover plan for the first 72 hours.
+- Choosing the platform the agency likes.
+
+## Choosing (additional)
+
+- Young evening users who want voice: Discord. Not WhatsApp.
+- Many people to ask and find answers: a forum. Not chat.
+- A small circle with no app habit: a Telegram channel or a business
+  inbox. Not a server.

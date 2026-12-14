@@ -69,11 +69,25 @@ filters, the log's hide history for the account.
   subscription time. [S12006]
 - Google reviews: the report route and the grounds are in
   [reply to reviews](reply-to-reviews.md). [S12009][S12010]
-- Meta, TikTok and LinkedIn help pages load only in a browser; they
-  were not read for this unit. Their steps stay in
+- Instagram: "Hide unwanted comments" is on by default; "Hide unwanted
+  message requests" (to the spam folder) is off by default. Hidden Words
+  takes words, phrases, numbers and emojis; a manual hide works only on
+  your own posts, from the app, and the author is not told. Hidden
+  comments still count in the total. Restrict shows a person's new
+  comments only to them until approved, with no notification to you.
+  You can also limit who comments: people you follow, followers, both,
+  or nobody. [S12020][S12021]
+- TikTok: delete in bulk up to 100 comments at once (Filters, or press
+  and hold, Manage multiple comments); a prompt may ask a commenter to
+  reconsider a comment likely to be inappropriate. Blocking stops the
+  person viewing your videos or messaging you. The comment-filter help
+  page loaded without content when rendered, so keyword-filter steps
+  were not read. [S12022]
+- Meta Page and LinkedIn moderation steps were not read for this unit;
+  keep them in
   [platform report steps](../frameworks/platform-report-steps.md) and
   [moderation settings](../library/j5/moderation-settings-by-platform.md)
-  and must be re-read on the day.
+  and re-read on the day.
 
 ## Advanced methods
 

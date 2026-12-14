@@ -15,10 +15,10 @@ Tags: [S#] source; [judgment] pack rule; [unverified] not read.
   enforcement, appeals) [S7507]; the TikTok advertising policies index
   (the page is dated "Last updated: August 2025" and lists 20 policy areas
   (and two Pangle sets) and the resource articles) [S7508].
-- Not read: Meta's Advertising Standards page did not render for this
-  reader (a script-built page). Meta rows below rest on the compliance
-  pack's file, not on a page read today [S7509][unverified]. No individual
-  policy article of any platform was opened; the area names are the index's.
+- Read with the render tool on 2026-12-14: Meta's Advertising Standards
+  introduction and area list [S18619] (the earlier plain read [S7509]
+  failed). No individual policy article of any platform was opened; the
+  area names are the indexes'.
 - Run: nothing; this is a method.
 
 ## 1. The three layers every platform reviews
@@ -55,7 +55,13 @@ first. The platform lists:
   self-harm; teen safety and wellbeing; violence and dangerous activities;
   weight management and body image; and the after-conversion experience
   policy [S7508].
-- Meta: read the page on the day [unverified].
+- Meta: unacceptable content; restricted goods and services (alcohol,
+  health and wellness, financial and insurance products, online
+  gambling and games, drugs and pharmaceuticals and others); objectionable
+  content; intellectual property infringement; social issue, electoral or
+  political advertising; product and format-specific policies [S18619].
+  Review is mainly automated, typically within 24 hours, covers the
+  landing page and can recur at any time [S18619].
 
 Map from the piece to the areas [judgment]:
 - Health, beauty, fitness, supplements: healthcare and pharmaceuticals;
@@ -100,7 +106,8 @@ what you read.
    ([defect root cause](defect-root-cause.md)).
 
 Depart when: the platform page is behind a login or refuses to render
-(Meta's did). Write "policy page not read; compliance pack file used,
+(Meta's did to a plain fetch; the render tool read it on 2026-12-14). Write
+"policy page not read; compliance pack file used,
 dated" and tier the row held; never write pass on a page you did not
 read.
 
@@ -138,3 +145,15 @@ and compliance; it is not a per-piece finding.
 - Rejected here: a stored checklist of "banned words". Policies change and
   turn on context and destination; a list ages out and gives false
   comfort.
+
+## 6. Traps
+
+- A pass on the ad and a fail on the destination: Meta and Google review
+  both [S18619][S7507]; read the page the click opens.
+- Treating "typically within 24 hours" as a promise: reviews can run
+  longer and can recur once an ad is live [S18619]; plan lead time.
+- An edit to a rejected ad is a new ad, reviewed anew [S18619]; do not
+  promise the same approval.
+- A page that renders only in a browser read as empty: use the render
+  tool before writing "not read".
+

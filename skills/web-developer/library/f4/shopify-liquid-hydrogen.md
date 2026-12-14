@@ -1,6 +1,7 @@
 # Shopify themes in code: Liquid, sections, Hydrogen
 
-Verified: 2026-12-13 (Shopify developer documentation read).
+Verified: 2026-12-13 (Shopify developer documentation read). The 25
+sections and 50 blocks limit was read again on 2026-12-14 (S16102).
 
 Use when: a Shopify store needs a custom section, a theme change in code, a
 speed fix in Liquid, an app-free feature, or a decision between the theme and a
@@ -76,9 +77,21 @@ Storefront API"; the choice from "Choosing".
 
 ## Hydrogen and the Storefront API
 
-- Rule: Hydrogen is Shopify's framework for a custom headless
-  storefront; Shopify's page says to start from a working storefront
-  built on React Router or Next.js. [S5432]
+- Rule: Hydrogen is Shopify's headless toolkit: commerce primitives
+  (Storefront API client, cart, variant selection, filtering,
+  analytics, routes) added to a framework you already use, which owns
+  routing and rendering. Shopify's page says to start from a working
+  storefront on React Router or Next.js, and names Nuxt, Astro and
+  SvelteKit as frameworks it works with. [S5432][S17701]
+- Version: Hydrogen is versioned like the API (YYYY.M.patch). Read
+  2026-12-14: npm `latest` is 2026.10.4 (published 2026-12-01), and
+  the 2026-04 line is at 2026.4.9. The 2026-10 docs split from
+  "Legacy Hydrogen" (2026-04 and earlier), which Shopify says to
+  migrate from; the package exposes `/react` and `/vue` bindings and
+  needs Node 22.12+ or 24. Pin the exact version and read the
+  migration page before moving a 2026-04 store. [S17701][S17702]
+- Trap: older notes and tutorials describe the Remix-based Hydrogen;
+  check a tutorial's version before copying code. [S17701]
 - The Storefront API serves the buyer-facing data; buyer traffic is not
   rate-limited there, and it applies its own stated limits. The Admin
   API is limited by calculated query cost against a bucket, so batch

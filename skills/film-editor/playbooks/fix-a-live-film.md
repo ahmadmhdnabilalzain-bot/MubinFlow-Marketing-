@@ -1,6 +1,6 @@
 # Playbook: fix a film that is already live
 
-Verified: 2026-12-11
+Verified: 2026-12-14
 
 ## Trigger
 
@@ -75,3 +75,12 @@ measured; the record is numbered.
 ## Effort
 
 15 minutes to list and class; the render clock as step 8.
+
+## Choosing
+
+- **Give the time of your own work**, never a platform's clock time.
+- **One record, two rows** fits one fault in two shots.
+- **Pause the ad** is the client's call and the client's action; the fix
+  is ready in the hours of step 8.
+- **A new file, not an edit of the live one**: the live film is
+  superseded.

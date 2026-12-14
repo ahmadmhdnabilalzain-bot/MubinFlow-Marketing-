@@ -84,3 +84,20 @@ Evidence: lab LCP 4.6 s, layout shift 0.18; the budget; two options
 with ship dates; "needs approval: the hero photo (doctor's likeness)
 and any outcome claim". Recorded outcome: option A approved, gallery
 deferred until the regulator's approval is on file.
+
+## Choosing
+
+- **One-page decision note, or a short deck**: one page per decision
+  for an owner or executive who reads the first page only; a deck of
+  at most ten pages when a board will run a session. Does not fit: a
+  live debate with no written record.
+- **Two options, or three**: two with a recommendation; a third only
+  when the client has already named it.
+- **Lead with evidence, or with the recommendation**: recommendation,
+  then reason, then the measured fact; judgment last and labelled.
+- **Prototype, or screenshot**: a phone screenshot of the real staging
+  page for a speed or layout decision; a prototype only for a flow not
+  built yet, marked "not finished".
+- **Pushback on taste**: ask what the element must do, answer with a
+  measurement, offer a variant inside the brand.
+- **Trap**: changing the design in the room. Record it first.

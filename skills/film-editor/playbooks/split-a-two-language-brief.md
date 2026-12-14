@@ -1,6 +1,6 @@
 # Playbook: split a brief that comes in two languages and two minds
 
-Verified: 2026-12-11
+Verified: 2026-12-14
 
 ## Trigger
 
@@ -67,3 +67,18 @@ arrives in Arabic and another in English.
 ## Effort
 
 An hour for the table, the holds and the note.
+
+## Choosing
+
+- **Two named versions (V1, V2)** fit two sets of conflicting decisions;
+  picking one stakeholder or merging the briefs is rejected.
+- **One language on screen per version** fits a phone; two languages
+  stacked or in sequence are refused when the sum fills the phrase or
+  leaves under the 20-frame clearing floor.
+- **A price-free master with a price version ready** fits an open price
+  decision: the end card is two separable ends, so the decision costs
+  one swap.
+- **Hold the price version** when the qualifier or reference number is
+  missing; never invent it.
+- **One note to the Director with a recommendation**; nothing goes to
+  either stakeholder from the editor.

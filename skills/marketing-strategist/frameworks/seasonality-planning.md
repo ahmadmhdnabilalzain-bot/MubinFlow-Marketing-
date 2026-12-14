@@ -1,6 +1,7 @@
 # Seasonality planning
 
-Verified: 2026-12-06.
+Verified: 2026-12-14 (forecasting textbook pages read that day
+[S19608]; the UAE calendar lines keep their earlier readings).
 
 ## When to use
 
@@ -32,6 +33,33 @@ weather. Skip only for steady-demand businesses, and confirm that from
    capacity note.
 5. **Prepare the peaks early.** Landing pages, offers, stock and
    approvals are ready two to four weeks before the peak.
+
+## What the textbook says (read 2026-12-14)
+
+- A seasonal pattern has a fixed, known period (a year, a week); a
+  cycle rises and falls with no fixed length, and people confuse the
+  two [S19608].
+- The seasonal naive method sets each forecast to the last value from
+  the same season (next February equals last February). The authors
+  use simple methods as benchmarks: any model you build must beat
+  them [S19608]. So: before building an index model, compare it with
+  "same month last year"; if it does not beat that, use that.
+- Ramadan and Eid are tied to the Islamic calendar and move about 11
+  days earlier in the Gregorian year [judgment, from the
+  uae-market pack's calendar]; a month index treats them as a fixed
+  month and smears the peak. Treat them as dated events, laid over the
+  index, not as part of it.
+
+## Choosing
+
+- Same month last year (seasonal naive): fits stable demand with one
+  clean year; the default benchmark.
+- Month index over 24 months: fits two or more years of data; needs
+  the events lifted out first.
+- Event overlay: fits Ramadan, Eid, sales and festivals; always on top.
+- Search-shape proxy: fits under 12 months of data; label it.
+Why not the others: a model that cannot beat last year's month adds
+cost without skill.
 
 ## UAE calendar reference
 
@@ -92,6 +120,25 @@ AED 6. Green AED 108 to 132; amber to AED 144; red above it. One
 band set per metric (cost per customer, new customers, repeat share),
 each with its action and owner. Gates that release a reserve are in
 [forecast](../playbooks/budget-forecast.md) step 9. [judgment]
+
+## Choosing
+
+- 24 months of orders available: build the index from orders, use Trends
+  only to check the shape.
+- Under 12 months of data: use search shape as a proxy and label it.
+- Event-driven demand (Ramadan, back to school, White Friday): plan the
+  ramp weeks before and the tail after, not only the peak.
+- Weather- or tourism-led demand: size residents and visitors separately.
+- Moving dates: take them from the UAE market pack's calendar and plan
+  with a one-day window either side until the date is announced.
+- Capacity-bound business: the peak is a capacity plan first and a
+  marketing plan second.
+
+## More traps
+
+- Using last year's dates for a moving holiday.
+- Planning spend flat across weeks whose auction cost differs.
+- Ignoring the quiet weeks that follow a peak.
 
 ## Failure modes
 

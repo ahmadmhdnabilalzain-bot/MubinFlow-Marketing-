@@ -62,3 +62,30 @@ in each font's cmap [S3]).
 - Same decimals down a column; units in the header, not each cell.
 - Negative values: a minus sign (−), never brackets alone, plus a
   colour only with a second cue.
+
+## Read today (2026-12-14)
+
+`font-variant-numeric` accepts `tabular-nums`, `lining-nums`,
+`oldstyle-nums`, `slashed-zero`, `ordinal` and fraction values [S16009].
+A face may not carry the feature; the 1111 over 8888 test in this file
+is how to find out. Proportional figures in a price list make columns
+ragged.
+
+## Choosing
+
+- Western or Arabic-Indic digits: Western for prices, phone numbers,
+  dates, tables and forms, the default in UAE commerce; Arabic-Indic for
+  editorial, poster, heritage or a brand that has chosen them. One set
+  per page; never inside one number.
+- Dirham: write "AED 1,250" or "د.إ" in running text; the new sign only
+  as an SVG with an accessible name, until the fonts in use carry it.
+- Levels: two levels for a card; three for a page; a fourth only for a
+  reason the reader can name.
+- Cue pair: size plus weight for headings; colour plus weight for
+  labels; never colour alone.
+- Table numbers: tabular figures, aligned to the end edge, same
+  decimals, units in the header.
+
+Traps: a hero price in proportional figures beside a tabular table; a
+phone number reversed in an RTL block; a mixed digit set in one
+price; contrast lost on a lighter weight.

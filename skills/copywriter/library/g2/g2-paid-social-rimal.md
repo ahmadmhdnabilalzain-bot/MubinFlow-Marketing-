@@ -1,6 +1,6 @@
 # Worked example: paid social for Rimal Roastery
 
-Verified: 2026-12-13. Fictional client. Method:
+Verified: 2026-12-14. Fictional client. Method:
 [paid social copy](paid-social-copy.md).
 
 ## Brief
@@ -11,10 +11,15 @@ swap-or-refund trial; no discount.
 
 ## Limits (read from platform specs and TikTok help, date above)
 
-- Instagram feed: primary text shows 125 characters before "see more".
-- Reels: primary text 44 characters.
+- Instagram feed: primary text 125 characters, headline 40, read on
+  Meta's Ads Guide 14 December 2026 [S17518].
+- Reels: primary text 44 characters, Ads Guide read 14 December 2026
+  [S20122] (a recommendation, not a hard stop).
 - TikTok: ad text up to 100 English characters, 4 to 60 recommended
-  [S5714]; non-Spark text carries no links or hashtags [S5709].
+  [S5714]. Non-Spark captions carry no links, @ or hashtags, read
+  14 December 2026 [S20123][S5709]. The 100-character figure is on
+  TikTok's preview page only, which did not reread, so it stays at its
+  13 December reading [unverified].
 
 ## Ads
 

@@ -166,6 +166,7 @@ thin the sentence also carries `[unverified]`.
 - retrieved: 2026-12-11
 - tier: S
 - supports: overshoot of round forms, typical 1 to 3 per cent, squeezed squares
+  Primary: S17303; parts unread are [judgment]
 
 ## S19
 - title: Ink trap
@@ -175,6 +176,7 @@ thin the sentence also carries `[unverified]`.
 - retrieved: 2026-12-11
 - tier: S
 - supports: ink traps for small printed sizes, often absent on screen versions
+  Primary: S19100
 
 ## S20
 - title: Naskh (script)
@@ -184,6 +186,7 @@ thin the sentence also carries `[unverified]`.
 - retrieved: 2026-12-11
 - tier: S
 - supports: Naskh legibility, early use, default on screens
+  Primary: S19119
 
 ## S21
 - title: Kufic
@@ -193,6 +196,7 @@ thin the sentence also carries `[unverified]`.
 - retrieved: 2026-12-11
 - tier: S
 - supports: angular style, architecture, square floriated knotted variants
+  parts unread are [judgment]
 
 ## S22
 - title: Thuluth
@@ -202,6 +206,7 @@ thin the sentence also carries `[unverified]`.
 - retrieved: 2026-12-11
 - tier: S
 - supports: curved cursive, headings and mosque inscriptions, name meaning
+  parts unread are [judgment]
 
 ## S23
 - title: Diwani
@@ -211,6 +216,7 @@ thin the sentence also carries `[unverified]`.
 - retrieved: 2026-12-11
 - tier: S
 - supports: Ottoman court hand, plain and jeli forms, hard to read
+  parts unread are [judgment]
 
 ## S24
 - title: Ruqʿah script
@@ -220,6 +226,7 @@ thin the sentence also carries `[unverified]`.
 - retrieved: 2026-12-11
 - tier: S
 - supports: plain quick handwriting, short straight strokes, signs
+  parts unread are [judgment]
 
 ## S25
 - title: Requirements for Arabic Text Layout
@@ -238,6 +245,7 @@ thin the sentence also carries `[unverified]`.
 - retrieved: 2026-12-11
 - tier: S
 - supports: monolinear and calligraphic fonts, bold and spacing not usual
+  parts unread are [judgment]
 
 ## S27
 - title: Monogram
@@ -247,6 +255,7 @@ thin the sentence also carries `[unverified]`.
 - retrieved: 2026-12-11
 - tier: S
 - supports: a monogram overlaps letters; separate initials are a cypher
+  Primary: S19102
 
 ## S28
 - title: harfbuzzjs
@@ -279,6 +288,7 @@ thin the sentence also carries `[unverified]`.
 - supports: [read: the page body in full] kashida elongates the join; one word
   per line and one letter per word; chosen letter combinations; may curve in
   calligraphic styles
+  Primary: S19119
 
 ## S31
 - title: Kufic
@@ -290,6 +300,7 @@ thin the sentence also carries `[unverified]`.
 - supports: [read: introduction, characteristics and ornamental use] angular
   rectilinear letterforms, horizontal emphasis; square, floriated and knotted
   variants; later decorative use
+  parts unread are [judgment]
 
 ## S32
 - title: Naskh (script)
@@ -301,6 +312,7 @@ thin the sentence also carries `[unverified]`.
 - supports: [read: introduction and origin in full] a small round script
   valued for easy legibility; the six pens called the proportioned scripts
   (the proportion method itself was not read)
+  Primary: S19119
 
 ## S33
 - title: Logo design skill for AI agents, README
@@ -324,6 +336,7 @@ thin the sentence also carries `[unverified]`.
 - supports: [read: introduction and process in full] a heated die presses
   foil through a carrier; foil layers; use with emboss; maker numbers not
   given, so the pack asks the maker
+  Primary: S19118
 
 ## S35
 - title: Arabic script
@@ -334,6 +347,7 @@ thin the sentence also carries `[unverified]`.
 - tier: S
 - supports: [read: introduction and the table of letters] i'jam, the dots
   that tell letters of one shape apart; rasm, the script without them
+  parts unread are [judgment]
 
 ## S36
 - title: Thermal-transfer printing
@@ -344,8 +358,7 @@ thin the sentence also carries `[unverified]`.
 - tier: S
 - supports: [read: process section] print heads at 203, 300 and 600 dpi;
   each dot addressed on or off; the dot pitch is the floor of the print
-
-
+  Primary: S19117
 
 ## S39
 - title: Trademarks
@@ -474,6 +487,7 @@ thin the sentence also carries `[unverified]`.
 - retrieved: 2026-12-14
 - tier: X
 - supports: logo forms: abstract or figurative, wordmark and logotype terms
+  Primary: S19101
 
 ## S8210
 - title: Mascot
@@ -484,6 +498,7 @@ thin the sentence also carries `[unverified]`.
 - tier: X
 - supports: a mascot represents a group with a common public identity or a
   product as a fictional spokesperson
+  Primary: S19103
 
 ## S8211
 - title: Jungian archetypes (section on marketing)
@@ -494,6 +509,7 @@ thin the sentence also carries `[unverified]`.
 - tier: X
 - supports: twelve archetypes proposed for branding; the criticism that they
   abstract myths from cultural context
+  Primary: S19107
 
 ## S8212
 - title: Positioning (marketing)
@@ -503,6 +519,7 @@ thin the sentence also carries `[unverified]`.
 - retrieved: 2026-12-14
 - tier: X
 - supports: positioning as an organised system for finding a window in the mind
+  Primary: S19108
 
 ## S8213
 - title: Rebranding
@@ -513,6 +530,7 @@ thin the sentence also carries `[unverified]`.
 - tier: X
 - supports: rebranding as a change of identity elements; the vocabulary of
   evolution and revolution
+  Primary: S19104
 
 ## S8214
 - title: e& (company)
@@ -523,6 +541,7 @@ thin the sentence also carries `[unverified]`.
 - tier: X
 - supports: a UAE operator changed its name to e& on 24 February 2022 and
   announced a return to Etisalat on 6 October 2026; the cost is undisclosed
+  Primary: S19112
 
 ## S8215
 - title: Co-branding
@@ -533,6 +552,7 @@ thin the sentence also carries `[unverified]`.
 - tier: X
 - supports: parallel and ingredient co-branding; joint venture or composite
   branding
+  Primary: S19105
 
 ## S8216
 - title: Value-based pricing
@@ -542,6 +562,7 @@ thin the sentence also carries `[unverified]`.
 - retrieved: 2026-12-14
 - tier: X
 - supports: pricing by estimated value as against cost
+  parts unread are [judgment]
 
 ## S8217
 - title: Value added tax (VAT)
@@ -571,6 +592,7 @@ thin the sentence also carries `[unverified]`.
 - tier: X
 - supports: patterns are constructed on grids needing only ruler and compass;
   they can frame calligraphy
+  Primary: S19106
 
 ## S8220
 - title: Structure: the symbol element (SVG 2)
@@ -666,8 +688,9 @@ thin the sentence also carries `[unverified]`.
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: P
-- supports: programme loudness target -23.0 LUFS, tolerance 0.5 LU, measured
-  to ITU-R BS.1770; method only, used here as a measuring convention
+- supports: programme loudness target -23.0 LUFS, 1.0 LU where not practical
+  (live), 0.2 LU QC meter error, measured to ITU-R BS.1770; method
+  only, used here as a measuring convention
 ## S8309
 - title: About Colour Blindness
 - publisher: Colour Blind Awareness
@@ -773,6 +796,8 @@ thin the sentence also carries `[unverified]`.
 - tier: S
 - supports: a sound logo is a sound that identifies commercial origin;
   background reading, not law
+  Primary: S19116
+
 ## S8321
 - title: Color symbolism
 - publisher: Wikipedia
@@ -781,6 +806,8 @@ thin the sentence also carries `[unverified]`.
 - retrieved: 2026-12-14
 - tier: S
 - supports: colour meanings differ by culture and context; background reading
+  parts unread are [judgment]
+
 ## S8322
 - title: Learn: Glyphs tutorials
 - publisher: Glyphs
@@ -856,6 +883,8 @@ thin the sentence also carries `[unverified]`.
   stars, Kufic scroll; each emirate has its own coat of arms or
   wordmark. Encyclopaedia summary; confirm in the entity's own
   guideline
+  Primary: S19109
+
 ## S11407
 - title: Expo 2020
 - publisher: Wikipedia
@@ -866,6 +895,8 @@ thin the sentence also carries `[unverified]`.
 - supports: UAE pavilion shaped like a falcon in flight; oculus mirrors the
   form of the Expo 2020 logo; site became Expo City Dubai, earlier
   branded District 2020
+  Primary: S19110
+
 ## S11408
 - title: United Arab Emirates dirham
 - publisher: Wikipedia
@@ -885,6 +916,8 @@ thin the sentence also carries `[unverified]`.
 - tier: X
 - supports: identity as title, logo and supporting devices gathered in
   guidelines that fix palettes, typefaces and layouts
+  Primary: S19115
+
 ## S11410
 - title: Paul Rand
 - publisher: Wikipedia
@@ -893,6 +926,8 @@ thin the sentence also carries `[unverified]`.
 - retrieved: 2026-12-14
 - tier: X
 - supports: IBM logo 1956; striped version 1972 in eight and thirteen stripes
+  Primary: S19113
+
 ## S11411
 - title: Saul Bass
 - publisher: Wikipedia
@@ -901,6 +936,8 @@ thin the sentence also carries `[unverified]`.
 - retrieved: 2026-12-14
 - tier: X
 - supports: Bell System logo 1969; AT&T first globe 1983
+  parts unread are [judgment]
+
 ## S11412
 - title: Chermayeff & Geismar & Haviv
 - publisher: Wikipedia
@@ -910,6 +947,8 @@ thin the sentence also carries `[unverified]`.
 - tier: X
 - supports: founded 1957 as Brownjohn, Chermayeff & Geismar; marks for Mobil,
   Chase, PBS
+  Primary: S19114
+
 ## S11413
 - title: Wolff Olins
 - publisher: Wikipedia
@@ -919,6 +958,8 @@ thin the sentence also carries `[unverified]`.
 - tier: X
 - supports: brand consultancy founded in London in 1965 that specialises in
   corporate identity
+  Primary: S19115
+
 ## S11414
 - title: potrace manual page
 - publisher: Debian manpages (Potrace 1.16)
@@ -1023,3 +1064,499 @@ thin the sentence also carries `[unverified]`.
 - supports: one approver decides; driver gathers and keeps the date;
   contributors advise without a vote; informed are told after; the
   25 per cent figure is the vendor's own claim
+## S13406
+- title: Adaptive icons, Android developers
+- publisher: Google
+- url: https://developer.android.com/develop/ui/views/launch/icon_design_adaptive
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: layers sized 108 by 108 dp; inner 66 by 66 dp is never clipped; logo
+  48 to 66 dp; one monochrome layer for themed icons
+## S13407
+- title: From type to logotype, Google Fonts Knowledge
+- publisher: Google Fonts
+- url: https://fonts.google.com/knowledge/using_type/from_type_to_logotype
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: a logo must be pulled apart into components and reconfigured without
+  losing character; sketch on paper and choose type alongside; logomark
+  now vital
+## S13408
+- title: Nice Classification
+- publisher: WIPO
+- url: https://www.wipo.int/classifications/nice/en/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: a new version each year; NCL 13-2026 in force 1 January 2026; NCL
+  13-2027 advance publication available
+## S13409
+- title: Arabic Script Layout Requirements (alreq)
+- publisher: W3C
+- url: https://www.w3.org/TR/alreq/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: Arabic lines align right; justify by word space, intra-word space,
+  wider glyphs, kashida and ligatures; ZWJ recommended and TATWEEL not
+  recommended to force joining; digit sets differ by region
+
+## S15200
+- title: System icons, Material Design 2
+- publisher: Google
+- url: https://m2.material.io/design/iconography/system-icons.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 24 dp icon on 20 dp live area with 2 dp padding; keylines square
+  18, circle 20, rectangles 16 by 20; 2 dp stroke, 2 dp outer corner
+  radius, square inner corners; touch target 48 dp; icons on pixel;
+  optical corrections use the base shapes, never skew them
+
+## S15201
+- title: Overshoot, Fonts Knowledge glossary
+- publisher: Google Fonts
+- url: https://fonts.google.com/knowledge/glossary/overshoot
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: round and pointed forms extend past flat ones so they look
+  aligned; without overshoot the eye reads them shorter
+
+## S15202
+- title: Lockup, Fonts Knowledge glossary
+- publisher: Google Fonts
+- url: https://fonts.google.com/knowledge/glossary/lockup
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: a lockup is a fixed arrangement of elements; size, spacing and
+  position are the lockup; guides mark alignments
+
+## S15203
+- title: Logo, logomark, logotype, Fonts Knowledge glossary
+- publisher: Google Fonts
+- url: https://fonts.google.com/knowledge/glossary/logo_logomark_logotype
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: logo = logomark plus logotype; logotype may be custom lettering,
+  not the name typed in a font; logomark suits avatars
+
+## S15204
+- title: Monolinear, Fonts Knowledge glossary
+- publisher: Google Fonts
+- url: https://fonts.google.com/knowledge/glossary/monolinear
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: monolinear strokes keep one thickness even at joins; sans and slab
+  serifs have less contrast than serifs
+
+## S15205
+- title: Ink trap, Fonts Knowledge glossary
+- publisher: Google Fonts
+- url: https://fonts.google.com/knowledge/glossary/ink_trap
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: ink traps are negative space at stroke joins for ink pooling;
+  utilitarian ones remain in small-size cuts
+
+## S15206
+- title: App icons, Human Interface Guidelines (changed 28 October 2026)
+- publisher: Apple
+- url: https://developer.apple.com/design/human-interface-guidelines/app-icons
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: layout sizes 1024 px iOS, iPadOS, macOS and visionOS, 1088 px
+  watchOS, 800 by 480 px tvOS; layered icon; sRGB, Gray Gamma 2.2,
+  Display P3; vector layers preferred; text only when essential; no
+  custom shadows or glows; dark, clear and tinted variants keep the
+  same features
+
+## S15207
+- title: Arabic calligraphy
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Arabic_calligraphy
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: Kufic oldest, stone and metal; Naskh cursive and the script of the
+  Quran text; Thuluth monumental; Diwani Ottoman and hard to read;
+  Nastaliq mainly Persian; Arabic type is drawn from calligraphy
+  Primary: S19119
+
+## S15208
+- title: Brand architecture
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Brand_architecture
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: three levels: corporate or umbrella, endorsed or sub-brand,
+  individual product brand; branded house against house of brands
+  Primary: S19120
+
+## S15209
+- title: Monogram
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Monogram
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: a monogram combines letters into one motif; uncombined initials
+  are a cypher
+  Primary: S19102
+
+## S15210
+- title: Favicon
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Favicon
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: favicon.ico since 1999; SVG favicons supported by all modern
+  browsers and can follow light or dark mode
+  Primary: S17300
+
+## S15211
+- title: Kerning
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Kerning
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: kerning adjusts space between two specific characters,
+  tracking adjusts a range; a well-kerned font has similar blank area
+  between pairs; poor kerning can change a word (morn read as mom)
+  Primary: S17301, S17304
+
+## S17300
+- title: Define a favicon to show in search results
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/favicon-in-search
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: one favicon per hostname, not per subdirectory; square 1:1,
+  at least 8x8 px, larger than 48x48 px recommended; formats BMP, GIF,
+  ICO, PNG, JPEG, PPM, TIFF (SVG is not in the list); stable URL;
+  not guaranteed to show
+## S17301
+- title: Kerning
+- publisher: Butterick's Practical Typography
+- url: https://practicaltypography.com/kerning.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: kerning adjusts specific pairs, letterspacing all pairs;
+  fonts ship hundreds or thousands of kerning pairs; manual kerning is
+  a skill for professional typographers; always turn kerning on
+## S17302
+- title: font-kerning
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/font-kerning
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: values auto, normal, none; well-kerned fonts reduce white
+  space between some pairs; available across browsers since January 2020
+## S17303
+- title: Overshoot, Fonts Knowledge glossary
+- publisher: Google Fonts
+- url: https://fonts.google.com/knowledge/glossary/overshoot
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: overshoot extends past x-height, baseline or cap height in
+  round and pointed forms (o, apex of A) to make them look aligned with
+  flat ones; without it the eye reads them as shorter; no numbers given
+## S17304
+- title: Kerning and kerning pairs, Fonts Knowledge glossary
+- publisher: Google Fonts
+- url: https://fonts.google.com/knowledge/glossary/kerning_kerning_pairs
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: kerning is spacing of two glyphs, tracking is spacing of a
+  whole text; modern fonts kern by class; CSS font-kerning none turns
+  it off, on by default in most browsers
+## S17305
+- title: Arabic and Persian layout requirements, section on writing
+  styles (Six Pens, Kufi, Thuluth, Naskh, Diwani, Ruq'ah)
+- publisher: W3C Arabic Layout Task Force (Group Draft Note, 2 Oct 2025)
+- url: https://www.w3.org/TR/alreq/
+- published: 2025-10-02
+- retrieved: 2026-12-14
+- tier: P
+- supports: Naskh is the default Arabic form and the model for most
+  text type, emerged end of the 10th century; Thuluth, one of the
+  first rounded styles (late 10th century), name probably the pen
+  width of a third of the Tumar pen, used for titles, headers and
+  monumental inscriptions; Kufi is an umbrella term, angular,
+  emphasised horizontals, small or closed counters, earliest forms
+  7th century; Diwani, Ottoman court chancery script from the late
+  15th century, complex to prevent forgery; Ruq'ah evolved from
+  Diwani in the 18th century as a fast chancery hand, compact and dark,
+  graphic when enlarged, popular in contemporary lettering and in the
+  Mashriq for everyday writing; not to be confused with Riqa'
+## S17306
+- title: Dirham Currency Symbol Guideline, version 1.0
+- publisher: Central Bank of the UAE
+- url: https://centralbank.ae/media/w3ansspi/dirham_currency_symbol_guidelines_en_21-may.pdf
+- published: 2025
+- retrieved: 2026-12-14
+- tier: P
+- supports: symbol is a letter D with two flag-inspired horizontal bars,
+  pointed terminals from Thuluth and Diwani; clear space one third of
+  its height; minimum 5 pt print, 12 px screen; black or white first,
+  brand colours in marketing only, no gradients or effects; left of the
+  numeral; height equal to the text; never with "AED" together
+
+## S19100
+- title: Ink trap, Fonts Knowledge glossary
+- publisher: Google Fonts
+- url: https://fonts.google.com/knowledge/glossary/ink_trap
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: an ink trap is an intentional negative space at stroke
+  intersections to trap ink; in modern typefaces often stylistic; still used
+  in small-size text cuts
+
+## S19101
+- title: Logo, logomark, logotype, Fonts Knowledge glossary
+- publisher: Google Fonts
+- url: https://fonts.google.com/knowledge/glossary/logo_logomark_logotype
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: logo is a lockup of logomark (symbol) and logotype (name set as
+  lettering); a wordmark is a logotype of one word; the terms are used loosely
+
+## S19102
+- title: monogram
+- publisher: Merriam-Webster Dictionary
+- url: https://www.merriam-webster.com/dictionary/monogram
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: a sign of identity usually formed of the combined initials of a
+  name; first use c.1696. The 'cypher' contrast is not on this page [judgment]
+
+## S19103
+- title: mascot
+- publisher: Merriam-Webster Dictionary
+- url: https://www.merriam-webster.com/dictionary/mascot
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: a person, animal or object adopted by a group as a symbolic
+  figure, especially for luck
+
+## S19104
+- title: rebrand
+- publisher: Merriam-Webster Dictionary
+- url: https://www.merriam-webster.com/dictionary/rebranding
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: to change or update the brand or branding of a product or service
+
+## S19105
+- title: co-brand
+- publisher: Merriam-Webster Dictionary
+- url: https://www.merriam-webster.com/dictionary/co-brand
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: to market something with another company so the product bears both
+  names; first use 1982. Joint-venture composite brand not on page [judgment]
+
+## S19106
+- title: Geometric Patterns in Islamic Art
+- publisher: The Metropolitan Museum of Art, Department of Islamic Art (Oct
+  2001)
+- url: https://www.metmuseum.org/essays/geometric-patterns-in-islamic-art
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: geometric patterns are one of three nonfigural types with
+  calligraphy and vegetal; built from circle, square, star and polygon repeat
+  units; appear with calligraphy
+
+## S19107
+- title: The Hero and the Outlaw (contents), Mark and Pearson
+- publisher: McGraw Hill
+- url: https://www.mheducation.com/highered/mhp/product/hero-outlaw-building-extraordinary-brands-through-power-archetypes.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: twelve archetypes by name in four groups, Innocent to Ruler; a
+  method to position an archetypal brand; the Jungian root is not on this page
+  [judgment]
+
+## S19108
+- title: Positioning: The Battle for Your Mind (publisher page)
+- publisher: McGraw Hill
+- url: https://www.mheducation.com/highered/mhp/product/positioning-battle-your-mind.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: a position in the prospect's mind that reflects own and
+  competitors' strengths; leader and follower positions; line-extension trap
+
+## S19109
+- title: Fact sheet, coat of arms and nation brand
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/about-the-uae/fact-sheet
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: coat of arms shows the flag surrounded by seven stars for the
+  seven emirates and a falcon holding a parchment reading United Arab Emirates
+  in Arabic; 2020 '7 Lines' nation brand logo. The 1973 and 2008 dates and the
+  Kufic scroll are not on this page [judgment]
+
+## S19110
+- title: Expo 2020 Dubai unveils new logo (29 Mar 2016)
+- publisher: Bureau International des Expositions
+- url: https://bie-paris.org/site/en/news-announcements/bie-activity/expo-2020-dubai-unveils-new-logo
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: logo inspired by a 4,000-year-old ring found at Saruq Al Hadid, Al
+  Marmum, Dubai; revealed 29 March 2016; competition drew 19,000 entrants;
+  theme Connecting Minds, Creating the Future
+
+## S19111
+- title: Flying high: the design of the UAE pavilion at Expo 2020 Dubai
+- publisher: Bureau International des Expositions (20 Sep 2022)
+- url: https://bie-paris.org/site/en/latest/infocus/entry/flying-high-the-design-of-the-uae-pavilion-at-expo-2020-dubai
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: pavilion design stems from the falcon; oculus at the roof apex;
+  architect Santiago Calatrava
+
+## S19112
+- title: Etisalat launches new brand identity e& (23 Feb 2022)
+- publisher: e& (Etisalat Group)
+- url: https://www.eand.com/en/news/23-feb-2022-announcement-the-launch-of-e-and.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: group identity launched 23 February 2022; telecom retains the
+  previous branding; cost not disclosed on the page
+
+## S19113
+- title: The IBM logo
+- publisher: IBM history
+- url: https://www.ibm.com/history/logo
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Paul Rand hired 1956; City Medium letters; 8-bar logo 1972 in
+  eight and sometimes 13 lines; IBM Blue Pantone 2718C; rebus 1981 in MoMA
+  collection. Stationery use is not on this page [judgment]
+
+## S19114
+- title: About
+- publisher: Chermayeff & Geismar & Haviv
+- url: https://cghnyc.com/about
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: brand design firm since 1957 behind many recognisable trademarks;
+  client list not on this page [judgment]
+
+## S19115
+- title: What we do
+- publisher: Wolff Olins
+- url: https://wolffolins.com/about
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: global brand consultancy; services include brand strategy,
+  architecture, visual identity of logo, colour, typography, motion; founded
+  1965 per a site search excerpt of its About us page, not read in full
+
+## S19116
+- title: Trademarks
+- publisher: WIPO
+- url: https://www.wipo.int/en/web/trademarks/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: a trademark is a sign distinguishing goods or services; may
+  consist of non-visible signs such as sounds; sound mark representation
+  methods in WIPO Magazine, Feb 2009, wipo.int/en/web/wipo-
+  magazine/articles/smell-sound-and-taste-getting-a-sense-of-non-traditional-
+  marks-36622
+
+## S19117
+- title: What is the difference between direct thermal and thermal transfer
+  printing
+- publisher: Zebra Technologies
+- url: https://zebra.com/us/en/resource-library/faq/difference-between-direct-thermal-and-thermal-transfer-printing.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: thermal transfer uses a heated ribbon under a thermal printhead;
+  direct thermal needs no ribbon. Dot-pitch figures are not on this page
+  [judgment]
+
+## S19118
+- title: Fine detail foiling
+- publisher: Foilco
+- url: https://foilco.com/fine-detail-foiling
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: the finer the detail the more likely gaps fill in; avoid mixing
+  very fine and very large solid areas on one die; a good finisher can foil
+  down to 1 pt line thickness
+
+## S19119
+- title: Arabic and Persian layout requirements, sections 4.2, 4.3, 7.2.5 and
+  7.2.6, and writing styles
+- publisher: W3C Arabic Layout Task Force (Group Draft Note, 2 Oct 2025)
+- url: https://www.w3.org/TR/alreq/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: letters have one, two or four joining forms; Naskh is the default
+  form and the basis of most text type; Kufi has angular forms with horizontal
+  emphasis; kashida extends joins, too much or too long gives uneven colour,
+  avoid several in one word; tatweel is a dual-joining character, ZWJ
+  preferred. Dot-pair reading and stroke-contrast matching are not in it
+  [judgment]
+
+## S19120
+- title: The Science and Magic of Brand Architecture (2019)
+- publisher: American Marketing Association
+- url: https://www.ama.org/marketing-news/the-science-and-magic-of-brand-architecture/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: brand architecture is the organisational strategic framework of a
+  brand's complete offering; portfolio architecture covers brands and sub-
+  brands. Branded house and house of brands are not named on it [judgment]
+
+## S20504
+- title: Mathematical concepts in Arabic calligraphy: the proportions of the
+  Alif (PLoS ONE, 28 May 2020, doi 10.1371/journal.pone.0232641)
+- publisher: PLOS ONE (open access, CC BY; read through Europe PMC)
+- url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7255603
+- published: 2020-05-28
+- retrieved: 2026-12-14
+- tier: P
+- supports: Alif drawn to criteria and measured in dots for a whole-number
+  proportion; other letters referred to the Alif; the system is attributed
+  to Ibn Muqla (d. 940); the dot is drawn as square, rhomboid or circle
+  with no agreed size; Alif given as five, seven or nine dots by script
+  and the number was never agreed

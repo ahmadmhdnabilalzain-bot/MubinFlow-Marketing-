@@ -1,6 +1,6 @@
 # SEO in the UAE
 
-Verified: 2026-12-06. How the UAE changes this role's craft. General
+Verified: 2026-12-14. How the UAE changes this role's craft. General
 market facts are in the [uae-market pack](../uae-market/SKILL.md).
 
 ## The audience and the engine
@@ -139,6 +139,60 @@ announced; say so in client documents. What changes for SEO:
 - Eid and December gifting (Rimal): gift pages indexed by October.
 - National Day, Dubai Shopping Festival and Back to School periods move
   retail search; check last year's Search Console curve.
+
+
+## Figures and rules re-read, 2026-12-14
+
+- DataReportal: 11.3 million internet users at the end of 2025, 99.0
+  per cent penetration; 23.0 million cellular connections; 12.5 million
+  social media user identities in October 2025 [S14075].
+- StatCounter UAE search share, November 2026: Google 96.26, Bing
+  2.35, Yandex 0.93, Yahoo 0.19, DuckDuckGo 0.15 per cent [S14029].
+- W3Techs: English is the content language of 49.5 per cent of sites
+  with a known language and Arabic 0.7 per cent [S14076].
+- Google's signals for a target locale: country-code domain (strong),
+  hreflang, server location (via IP; a CDN dilutes it), plus local
+  links, address, language and currency. ccTLD pros: clear
+  geotargeting, server location irrelevant; cons: cost, strict
+  requirements and one country only. Subdirectories on a generic domain
+  are easy to run with one server location. Do not adapt content by IP
+  [S14077].
+
+## Advanced methods
+
+1. Language of purchase test: ask the client's last 20 buyers which
+   language they searched in; set the keyword split from the answers.
+2. Calendar overlay: lay Search Console weekly clicks over Ramadan, Eid,
+   National Day and summer weeks for three years.
+3. Domain decision table: .ae versus .com with folders, scored on brand
+   control, authority sharing and registrar rules; the decision is
+   written down.
+4. Latency check: field LCP and time to first byte for UAE mobile users
+   by template, from the CrUX API [S14067].
+5. Regulated copy gate: before publishing healthcare, tax or finance
+   copy, the compliance file is read and the reviewer signs with a
+   date.
+
+## Choosing
+
+- Brief: expat-heavy consumer brand. English-first with Arabic for
+  the pages that show Arabic demand; keep mixed queries in the test
+  set.
+- Brief: government-linked or local-language audience. Arabic first,
+  Gulf phrasing, native editor.
+- Brief: new business choosing a domain. .ae if the brand is UAE only
+  and registrar rules fit; .com with folders if it may add markets later
+  [judgment]; no other-country work in this pack.
+- Brief: client asks for hosting in the UAE for SEO. Hosting location
+  is one weak signal; judge by field speed through a CDN [S14077].
+- Brief: sponsored creators. Check the advertiser permit rule with the
+  compliance pack before any link activity.
+
+## More traps
+
+- Quoting an internet-user figure without its date and publisher.
+- Treating the platform mix of a search share figure as known.
+- Adding a country because a tool lists it.
 
 ## Regulation touching SEO
 

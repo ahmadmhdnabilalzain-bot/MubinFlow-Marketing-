@@ -1,6 +1,6 @@
 # KPIs: reach, attention and engagement
 
-Verified: 2026-12-06. Platform definitions move; re-check the cited page
+Verified: 2026-12-14. Platform definitions move; re-check the cited page
 before quoting a figure to a client.
 
 Use to define, compute and compare reach, impressions, views and every
@@ -59,7 +59,9 @@ unless the definitions in this file match.
   by sampling [S15]. Video views = times a video started playing,
   replays excluded; 2-second views and 6-second views are separate
   counts [S14]. Do not carry ad definitions to organic analytics: the
-  organic definitions were not confirmable [unverified].
+  organic definitions were not confirmable; TikTok's video-insights
+  help pages returned only the help-centre shell on two reads on
+  2026-12-14 [unverified].
 - YouTube: a view is counted when a video starts to play; low-quality
   plays are discarded and counts can be adjusted later [S26].
   Impressions click-through rate counts only views that followed a shown
@@ -216,3 +218,36 @@ frequency) never add up across levels. Tolerances are in the
   source consistently and note the pull date.
 - Impressions in Search Console far above clicks for a query: ranking
   low on a page with few clicks; not a visibility win [S32].
+
+## Instagram media metrics, read again on 2026-12-14
+
+Meta's insights reference [S14349]:
+- `impressions` is deprecated for media created after 2 July 2024;
+  older media still returns it. `views` (plays or displays) is the
+  replacement and is marked "in development" on the page.
+- `reach` is the number of unique accounts that saw the reel at
+  least once, and the page says it is estimated.
+- `total_views`, `total_likes` and `total_comments` include promoted
+  media and, for views, Facebook; the plain `likes`, `comments` and
+  `views` metrics are organic only. Mixing the two families makes a
+  post look better than it was.
+- Reels report skip rate in the first 3 seconds and average watch
+  time; `saved` and `shares` are separate counts.
+
+## Choosing
+
+- Organic post review: `reach`, `views`, `saved`, `shares`; ignore
+  `impressions` for new media.
+- Boosted post: report organic and paid apart; use plain metrics for
+  organic, the ad platform for paid.
+- Reels creative test: skip rate in 3 seconds and average watch time,
+  not likes.
+- Month-on-month comparison across July 2024: not like for like.
+
+## Traps
+
+- Adding organic reach and paid reach: overlap; people are counted
+  twice.
+- Calling an estimated reach exact in a client report; round and say
+  "estimated".
+- Reading `total_views` against last year's `impressions`.

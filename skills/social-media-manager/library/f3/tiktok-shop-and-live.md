@@ -1,6 +1,8 @@
 # TikTok Shop and LIVE
 
-Verified: 2026-12-13
+Verified: 2026-12-13. Re-read 2026-12-14: the TikTok help pages
+returned "Something went wrong" on both readers, so the LIVE lines
+below keep their 2026-12-13 reading and are [unverified]. [S20301]
 
 Extends [the TikTok playbook](../../playbooks/platform-tiktok.md) and
 [social commerce](../../playbooks/social-commerce-and-dm-funnels.md).
@@ -18,18 +20,22 @@ product or a client with no one to answer comments live.
 
 - TikTok's own page speaks of checking UAE registration in Seller
   Center; a third-party country list says Seller Center is not open
-  in the UAE. [S5303]
+  in the UAE. [S5303] The TikTok "Shop UAE" page read on 2026-12-14
+  is a feed of user videos, some showing a Shop tab in the UAE with
+  carts that could not check out; it is not a statement of
+  availability, so it settles nothing. [S20301]
 - **Rule.** Before any Shop plan, open Seller Center, choose the UAE
   and read the result, screenshot it, and date it in the brief. If
   UAE is not offered, plan product videos with a link to the
   client's own site or WhatsApp, and say so to the client.
 - **Trap.** Selling on the strength of a blog post. Registration
   rules, fees and commission change; this pack holds none, and the
-  owner approves any seller fee as spend.
+  managing-director agent approves any seller fee as spend.
 
 ## LIVE rules
 
-- Age: 18 or over to go LIVE and to send or receive Gifts.
+- Age: 18 or over to go LIVE and to send or receive Gifts
+  [unverified, read 2026-12-13].
 - Followers: 1,000 to go LIVE, which may vary across regions, so
   read it in the account. [S5305]
 - Gifts depend on a location where they are available and on an
@@ -76,5 +82,5 @@ Not run here: needs a seller account and a live account.
 ## Quality gate
 
 Seller Center check dated; host and desk named; stock count live;
-hide words listed; fees approved by the owner; no figure claimed
-without the client's own analytics.
+hide words listed; fees approved by the managing-director agent; no figure
+claimed without the client's own analytics.

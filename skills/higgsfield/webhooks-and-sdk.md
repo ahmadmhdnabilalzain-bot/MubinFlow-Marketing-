@@ -1,6 +1,6 @@
 # Webhooks and SDKs
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 Read this to be told when a request ends without polling, or to use
 the official clients.
@@ -52,6 +52,38 @@ credentials from `HF_CREDENTIALS` [S14]. `subscribe` submits and
 waits; it hides the idempotency key and the request id, so for
 production use the REST calls (api-lifecycle.md) where each is a
 stored fact [judgment].
+
+
+## More read on 2026-12-14 [S14618]
+
+- The URL must be HTTPS, resolve only to public IP addresses and carry
+  no credentials; anything else is rejected when the request is
+  submitted, not when it is delivered. A staging tunnel on a private
+  address is therefore refused.
+- During a rotation each delivery carries one signature per secret;
+  accept the delivery if any `v1,` entry matches.
+- After a request's data is deleted, no further deliveries are made
+  for it; a retry that was due after deletion never arrives.
+- Besides images, video and audio, a payload can carry `zip`, `mov`,
+  `jsx`, `fbx` or `ply` artefacts for some operations.
+- `expires_at` is when the files are deleted and the payload URLs die:
+  download inside that window and store the file, not the URL.
+
+## Choosing
+
+- Webhook or poll: webhook for any job over about a minute and every
+  batch; poll for one interactive test, and as the recovery path for a
+  delivery lost after two hours of retries.
+- One endpoint per environment: the secret is per account, so staging
+  and live share it; tell them apart by the request id you stored at
+  submit time, not by the secret.
+- `subscribe` of an official client or REST: `subscribe` for a
+  notebook test; REST for anything the agency keeps, because the
+  idempotency key and the request id must be stored.
+- Library or manual verification: the library; manual only where none
+  exists for the language, and then with the five-minute check.
+- Not suited: using the webhook as the only record; keep the status
+  poll and a daily list of open requests.
 
 ## Failure modes
 

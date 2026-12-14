@@ -111,3 +111,16 @@ Pick by what the story needs; each costs screen time.
 - Calling a rough cut fine: a fine cut has every cut point decided.
 - Sliding a cut-away and exposing a jump in the host shot.
 - Montage as filler for missing coverage (problem-solving.md).
+
+## Choosing
+
+Craft practice [judgment]; confirm against the brief.
+
+- A short social cut: one pass for assembly and rough cut together, a
+  fine cut, then lock; four named stages are for longer work.
+- A film with client approvals: lock the picture before sound and grade;
+  a change after lock costs the sound and colour already done.
+- A late client change: ask what it moves (the table above) before
+  agreeing a time; a trim after lock is cheap, a reorder is not.
+- Montage against parallel cutting: montage for time passing or
+  accumulation; parallel only where two lines of action meet.

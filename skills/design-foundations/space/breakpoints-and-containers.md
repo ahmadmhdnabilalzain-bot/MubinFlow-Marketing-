@@ -6,7 +6,9 @@ a modal and a full page, or when a layout breaks between sizes.
 Map: breakpoints from "Breakpoints"; container queries from
 "Containers"; limits from "Floors"; method from "Method".
 
-Verified: 2026-12-14
+Verified: 2026-12-14. Read today: GOV.UK tablet breakpoint 640 px [S51];
+MDN container queries, where `inline-size` applies layout, style and
+inline-size containment [S16]; WCAG reflow at 320 px [S7].
 
 ## Breakpoints
 

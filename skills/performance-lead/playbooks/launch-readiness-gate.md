@@ -1,5 +1,8 @@
 # Playbook: the launch-readiness gate
 
+Verified: 2026-12-14 (learning guides re-read: [S18201], [S18202];
+UAE time zone [S18229]).
+
 **Trigger.** Any campaign, new channel or major change about to spend
 its first dirham, and every seasonal relaunch.
 **Inputs.** `campaign-build`, `paid-media-plan`, `landing-page-spec`,
@@ -49,6 +52,18 @@ data: spend without tracking is lost learning.
 6. **Schedule the first review** for 72 hours after launch and the
    first full read after one conversion cycle.
 
+## Choosing
+
+- Tracking unproven by a real test: do not launch; no other block
+  offsets it.
+- Budget below what the learning guides need (about 50 Meta results a
+  week after an edit [S18201]; 30 Google conversions to judge,
+  50 for Target ROAS [S18202]): launch as a labelled test, not a
+  channel.
+- A client who cannot answer leads in the stated time: hold the launch
+  date, not the gate.
+- A restricted claim without approval on record: stop.
+
 ## Decision rules
 
 - Never launch without tracking verified by a real test.
@@ -64,7 +79,7 @@ data: spend without tracking is lost learning.
 - Launching with a learning-phase budget too small to exit learning
   ([automation governance](../frameworks/automation-governance.md)).
 - Missing the time zone: platform reports in the account time zone;
-  the UAE is UTC+4 with no daylight saving [S20].
+  the UAE is UTC+4 with no daylight saving [S18229].
 
 ## Effort
 

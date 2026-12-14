@@ -17,6 +17,15 @@ defined, how spend is justified, how results are tied to the goal. Copy
 no wording, no figures, no creative. A case from another market proves
 a technique, not a result for a UAE client.
 
+Read on the vendor page, 2026-12-14: Effie Insights is the database
+of award-winning cases, built on the Effie Framework, with a case
+library; its pages offer a demo request and browsing examples and do
+not say a full case is free [S18816]. Before step 2, open the case
+in the library. If a full case does not open without a subscription,
+do not write the reference from memory of it: use only the parts that
+read, or run the plain-language checklist (decision points below).
+Never quote the case.
+
 ## The six criteria
 
 Score each from 0 to 2. They are what leading plans do and weak ones

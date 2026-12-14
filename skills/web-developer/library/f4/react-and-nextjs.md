@@ -1,6 +1,8 @@
 # React and Next.js for client builds
 
-Verified: 2026-12-13 (React and Next.js documentation read).
+Verified: 2026-12-13 and again 2026-12-14 (React and Next.js
+documentation read; Next.js 16.5 is the latest release on its blog
+that day; S18911).
 
 Use when: a brief needs an app-like site (account area, configurator, dashboard,
 large catalogue) and the choice is React, Next.js or something lighter; or when
@@ -55,6 +57,18 @@ functions are public"; the choice from "Choosing".
   describe time-based and on-demand revalidation
   (`revalidate`, tags, paths) and new apps from `create-next-app` have
   Cache Components and Partial Prefetching enabled. [S5410]
+- Setting: Cache Components is on when `cacheComponents: true` is in
+  `next.config.ts` (with `partialPrefetching` for prefetch). The
+  `use cache` directive caches an async function, component, page or
+  whole file; pair each with `cacheLife` (for example `'hours'`),
+  because without one the implicit default profile applies. A
+  component that needs fresh data on every request must not use
+  `use cache`. Read 2026-12-14. [S18911]
+- Trap: a `use cache` entry gated behind request data is cached
+  in memory, which does not persist across serverless requests, so
+  it may re-evaluate on each one; extract the runtime value and
+  pass it to a shared cached function, or use `use cache: private`
+  for cookies, headers or `searchParams`. [S18911]
 - Starting point for a marketing site: static pages with time-based
   revalidation (for example hourly) plus on-demand revalidation from
   the CMS publish webhook. Price and stock: never cached longer than

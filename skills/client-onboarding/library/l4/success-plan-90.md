@@ -59,3 +59,11 @@ The plan (one page per block), version log, gate notes.
 A plan with no gates; owners left as "team"; a day-90 target that
 the budget cannot reach (rerun the budget formula); the plan filed
 and never read at the gates.
+
+## Choosing
+
+- Single channel: one plan of three gates.
+- Several channels: a plan per channel and one goal page.
+- Client wants a 12-month plan: give 90 days firm and the rest as
+  direction.
+- Seasonal business: place the gates around the season.

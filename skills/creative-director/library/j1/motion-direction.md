@@ -56,7 +56,7 @@ how-to and catalogue; read it for tools.
 
 `scripts/craft-checks.mjs flash 6 2` ran (3 a second, passes). No
 animation was made or reviewed here; motion work needs the animator
-and a real device test, and paid tools need the owner.
+and a real device test, and paid tools go to the managing-director agent.
 
 ## Trap
 

@@ -1,6 +1,6 @@
 # Rates and budgets
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 Read when pricing a plan or checking a quote. Published UAE rate
 cards for outdoor, streaming and press are scarce; most are
@@ -15,9 +15,13 @@ client a figure marked `[unverified]`.
   time. Source: a booking platform's 2025 guide, tier X, a reseller
   [S19]. Net rates after agency discount are lower; the platform
   says discounts of 15 to 30 percent have been available [S19].
-- Programmatic screens: a Dubai guide cites AED 20 to 55 per
-  thousand impressions [unverified]; the page could not be opened
-  (https://www.adquick.com/dooh-advertising/dubai-ae).
+- Programmatic screens, opened 2026-12-14: a reseller's guide gives
+  AED 20 to 55 per thousand impressions on the open exchange, 80 to
+  200 on Sheikh Zayed Road premium LEDs, 120 to 350 at Dubai
+  International, 30 to 75 on the Metro, and a test from AED 5,500
+  [S19910]. It is a seller's page (tier X) and its own header states
+  a different programmatic range (AED 35 to 220), so quote it as a
+  planning range, never as a rate [S19910] [judgment].
 - Government permit fees, Ras Al Khaimah (not media rates): unipole
   plate AED 25,000 on government land or AED 8,000 on private land;
   megacom plate AED 7,000; bridge board AED 10,000; temporary plate
@@ -29,10 +33,10 @@ client a figure marked `[unverified]`.
   government-side contract value, not an advertiser price.
 - Lift-study minimum budgets: see [measurement](measurement.md) [S12].
 
-No verified published rate was found for: roadside faces, Metro,
-airport, MBC Shahid, YouTube in the UAE, press, delivery apps or
-marketplaces. Treat these as quote-only. Ask for a written quote
-valid for 30 days with the season stated.
+No verified published rate card was found for: roadside faces, Metro,
+airport (only the reseller CPMs above), MBC Shahid, YouTube in the
+UAE, press, delivery apps or marketplaces. Treat these as quote-only.
+Ask for a written quote valid for 30 days with the season stated.
 
 ## Build your own dated price book
 
@@ -85,6 +89,21 @@ If the log shows 29,000 plays, cost per verified play is AED 1.38
   ([money](../uae-market/SKILL.md)).
 - A client compares two quotes with different loop lengths; convert
   to cost per play first.
+
+## Choosing how to price a plan
+
+- Published range exists (FM radio spot): use it only as a sanity check
+  on a quote; the platform guide is a reseller (tier X) and discounts
+  of 15 to 30 percent were reported, not promised.
+- No published rate (roadside, Metro, airport, press, Shahid): do not
+  invent one; ask two sellers for written quotes valid 30 days with the
+  season stated, and convert to cost per play or per thousand.
+- Short flight inside Ramadan, Eid or National Day: add the season
+  column and hold a rate in writing; fits a client who can book four to
+  six weeks ahead. Not a fit for a late request, where the plan should
+  use inventory that is not season-priced (search, retail media).
+- Dollar quote or foreign platform: confirm currency and VAT first
+  (see the VAT file in compliance for the reverse charge).
 
 Guidance for marketers, not legal advice. On a matter of law the system
 leaves the claim out until the client's lawyer answers in writing.

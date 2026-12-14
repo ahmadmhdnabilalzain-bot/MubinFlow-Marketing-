@@ -1,5 +1,8 @@
 # Playbook: make the stationery
 
+Verified: 2026-12-14 (Wikipedia pages on ISO 216, cards, bleed and
+envelopes read today; not the ISO text).
+
 Letterhead, envelopes and compliment slips, from one colour recipe.
 
 ## Trigger
@@ -92,3 +95,17 @@ One day for the set; one more for each extra envelope.
   take a plain envelope and a printed address.
 - Inside tint: a privacy ask from the client. Misfit: a default; it
   adds cost.
+
+## Sourced figures and traps
+
+- Letterhead A4 (210 by 297 mm), compliments slip one third of A4,
+  envelope DL or C5 [S15813][S15816]. The A series halves each time:
+  A5 is half of A4 [S15813].
+- A4 folded into three goes in a DL envelope; folded once into A5 it
+  goes in a C5 [S15813] [judgment: DL fit].
+- Bleed 3 mm unless the printer states another [S15815].
+- Trap: a letterhead with a footer inside 10 mm of the edge; desktop
+  printers cannot print there when the client prints the letter in
+  house; keep text within the safe area.
+- Trap: an envelope window that does not line up with the address
+  block when folded; fold a dummy.

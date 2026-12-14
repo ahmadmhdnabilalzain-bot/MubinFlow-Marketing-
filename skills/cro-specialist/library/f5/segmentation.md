@@ -1,5 +1,12 @@
 # Segmentation and cohort reading
 
+Verified: 2026-12-14 on Google's segment builder page [S18115]: user,
+session and event segments return different scopes of activity (a
+session segment on purchase returns only that session's activity);
+segments and audiences can show different user counts on purpose,
+because an audience is not calculated retroactively and users leave
+it over time.
+
 Use when an average conversion rate hides the problem, before choosing
 what to test, and when a test result must be read by who it helped.
 Not a way to rescue a failed test by slicing it until something wins.

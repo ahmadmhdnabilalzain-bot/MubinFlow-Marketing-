@@ -1,6 +1,7 @@
 # Session replay and heatmaps under the UAE data law
 
-Verified: 2026-12-10 (tool settings read on the vendors' pages).
+Verified: 2026-12-10 (tool settings read on the vendors' pages); masking
+methods re-read 2026-12-14 [S15707].
 
 Use it before installing or changing a recording or heatmap tool, and
 when a client asks "can we watch what users do". The tools and their
@@ -78,3 +79,52 @@ gates pass and the client releases it.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Masking methods, read 2026-12-14
+
+Clarity has three ways to mask, and they stack [S15707]:
+
+- Mode (Settings, Masking): Strict masks all text; Balanced masks
+  numbers and email addresses as sensitive; Relaxed masks no page text.
+  Inputs and drop-downs are masked in all three and cannot be changed.
+- By element: add a CSS selector (`.class`, `#id`, `element`) and set it
+  to mask or unmask; it applies to every child in the DOM.
+- By attribute: `data-clarity-mask="True"` or `data-clarity-unmask="true"`
+  in the markup; it overrides what is set on the website. Put it in the
+  template for the booking confirmation, so it survives a settings
+  change.
+- Only project administrators can change masking; changes reach new
+  recordings only, within about an hour, never old ones [S15707].
+- Content inside style sheets and style tags is not masked: never put
+  personal data in CSS (for example a name in a `content:` rule)
+  [S15707].
+- A masked element is not uploaded at all, so the page cannot be
+  reconstructed from the recording [S15707].
+- A child set to unmask under a masked parent shows, as the vendor's
+  own example does; check nested rules in one new recording [S15707].
+
+## Choosing
+
+- Clinic, law, finance, any page that shows a name or reason for visit:
+  Strict plus attribute masking in the template. Does not fit: Relaxed
+  with element lists, which fail the day a new class appears. Near
+  alternative: heatmaps only (no recordings), if the client will not
+  sign off on any session recording.
+- Shop or content site with no personal data on screen: Balanced, with
+  the cart, account and confirmation pages masked by attribute.
+- A single question about one step (where do people stop on the quote
+  form): 20 sessions of one segment, then switch recording off. Does
+  not fit: leaving it on to "see what turns up".
+- A client who wants "to watch everything": decline recording of
+  logged-in areas, offer an event funnel and a moderated test with a
+  consenting participant instead.
+
+## More traps
+
+- Trusting the default mode on a page that shows text a person typed
+  earlier (a confirmation page echoing a name in a heading).
+- Masking set after launch and read as retroactive: old recordings stay
+  as they were; delete them if they hold data [S15707].
+- Testing the mask logged in as the admin, with a different template
+  from the one customers see.
+- Clips pasted into decks. Quote the observation, link no clip.

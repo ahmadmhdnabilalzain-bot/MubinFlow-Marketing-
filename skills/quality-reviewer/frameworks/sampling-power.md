@@ -101,3 +101,60 @@ risk in the unit that would be pulled; state both draws side by side.
 - Accepting a sample size because the deadline is near.
 - Drawing the first 20 in the folder, or the 20 the maker chose.
 - Reading a cluster as a rate.
+
+## Exact bounds and which interval to use (run 2026-12-14)
+
+The rule of three and the Wilson interval above are approximations.
+The statistics library names five interval methods for a share:
+normal, Agresti-Coull, Wilson, Jeffreys and the exact beta method
+(Clopper-Pearson), and says the exact one is always at least the
+stated coverage and is the conservative one [S13802]. Figures below
+were computed here by solving the binomial tail directly (Python 3,
+standard library).
+
+One-sided upper bound at 95 per cent when x faults are found in n:
+
+| Found / drawn | Upper bound on the critical share |
+|---|---|
+| 0 of 20 | 13.9 per cent |
+| 0 of 59 | 5.0 per cent |
+| 0 of 100 | 3.0 per cent |
+| 1 of 100 | 4.7 per cent |
+| 2 of 100 | 6.2 per cent |
+| 3 of 100 | 7.6 per cent |
+| 0 of 300 | 1.0 per cent |
+
+Reading: 0 of 59 is the sample that supports "under 5 per cent",
+which is why 59 is the number that recurs. The rule of three (3 over
+n) gives 3.0 per cent at 100, matching the exact 2.95.
+
+## Small lots: draw without replacement
+
+A lot of 480 with 5 critical stills. Chance the draw misses all 5
+(exact, from the hypergeometric): 81 per cent at 20 drawn, 58 per cent
+at 50, 31 per cent at 100, 4.9 per cent at 216, 0.7 per cent at 300
+(computed here). So 216 is the 95 per cent draw for 5 in 480; the
+binomial formula would say 299 for 1 per cent and overstate the need.
+Method: use the exact figure whenever the draw is over a tenth of the
+lot.
+
+## Choosing the interval
+
+- Reporting a result to a person who will act on it: the exact upper
+  bound, because it never understates the risk. Near alternative,
+  Wilson: tighter, and its coverage can dip under 95 per cent in a
+  small sample [judgment].
+- Zero found, one sentence wanted: the rule of three, and say the
+  number of assets drawn.
+- Found some, planning the next step: Wilson both ends, as above, so
+  the lower end shows the least the fault could be.
+- A lot under 100 assets: read all of it; no sample saves enough.
+
+## Traps
+
+- Stating "under 3 per cent" from a sample of 100 that was drawn
+  from the first folder only; the bound needs a random draw.
+- Using a one-sided bound as if it were two-sided: the two-sided
+  upper end is larger (0 of 100 gives 3.6 per cent) [S13802].
+- Pooling samples drawn on different days after the maker changed the
+  prompt: they are different lots.

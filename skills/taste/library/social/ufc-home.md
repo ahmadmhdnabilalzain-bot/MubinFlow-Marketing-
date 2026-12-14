@@ -64,3 +64,12 @@ fighter on the card.
   brand cards without the logo.
 - Build "A against B" layouts with the time or prize between.
 - Number a run of updates so followers know where they are.
+
+## Suits and does not suit
+
+- Suits: a launch week where every post carries the date and points to one
+  action, with a tiny repeatable mark
+- Does not suit: a brand with no date to count toward; the countdown fades
+  after the event
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

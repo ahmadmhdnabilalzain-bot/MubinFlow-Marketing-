@@ -7,7 +7,7 @@ client's font choice fits the sector badly.
 Map: the sector list from "Registers"; the tests from "Tests"; the fails
 from "Fails".
 
-Verified: 2026-12-13
+Verified: 2026-12-14
 
 ## Registers
 
@@ -15,7 +15,8 @@ Each line: Arabic face and Latin face from the catalogue ([Arabic sans](
 catalogue-arabic-sans.md), [Arabic display](
 catalogue-arabic-display-serif.md), [Latin sans](catalogue-latin-sans.md),
 [Latin serif](catalogue-latin-serif-display.md)), then the number to
-set. All are OFL 1.1 [S3]. Picks are judgment from rendering
+set. All are OFL 1.1 [S3], re-read 2026-12-14 [S20700]
+([read](google-fonts-read.md)). Picks are judgment from rendering
 [judgment].
 
 - **Luxury, jewellery, fashion**: Arabic Amiri, El Messiri (headings) with

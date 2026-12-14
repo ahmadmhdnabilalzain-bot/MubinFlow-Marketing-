@@ -21,7 +21,8 @@ so it behaves unlike a real subscriber.
   raw message for the two unsubscribe headers.
 - Free dashboards: Google Postmaster Tools shows spam rate,
   reputation and authentication for Gmail recipients only [S6119].
-- Paid placement tools (GlockApps, Litmus, Validity): needs the owner.
+- Paid placement tools (GlockApps, Litmus, Validity): needs the
+  managing-director agent.
   Not run; no price was read.
 
 ## Rules: rule, start, depart, trap

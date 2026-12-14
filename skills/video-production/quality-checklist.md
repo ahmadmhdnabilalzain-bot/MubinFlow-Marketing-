@@ -88,3 +88,16 @@ All items pass: the creative director signs off; then prepare for release. Any
 fail in D, E or F: stop and
 escalate to the creative director, then the account manager. Any
 fail in A to C: return to the editor with the failing line quoted.
+
+## Choosing
+
+Deepened 2026-12-14.
+
+- Before any release: run all five lists with evidence; not a skim
+  of the ones the agent likes.
+- A claim or a regulated topic: stop at D until the named expert
+  and the client approve; not sign-off with a note.
+- A rushed job: shorten the work, never the checks on claims,
+  rights and Arabic.
+- Near alternative: plan-scoring.md before shooting, to catch
+  problems cheaply; this list is for finished work.

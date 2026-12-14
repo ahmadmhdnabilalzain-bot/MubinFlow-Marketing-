@@ -62,6 +62,41 @@ the owner; a manual check from 5 points is a free start.
 Trap: reporting "average rank across all keywords" as one number; a
 brand term at 1 hides ten money terms at 14.
 
+
+## Settings read 2026-12-14
+
+- Search Console average position is the topmost result per query,
+  averaged; chart totals aggregate by property and table rows by page
+  or query; the newest days are preliminary [S14001].
+- The API exposes up to 50,000 rows a day per search type, so the long
+  tail is missing; the bulk export is the route past it [S14002]
+  [S14013].
+- Google's AI features have their own report for clicks and impressions;
+  a tracker position does not show them [S14061].
+- Results differ by location, device, history and features; a tracker
+  records one sample [S14070].
+
+## Advanced methods
+
+1. Sample design: keep a fixed core of 30 terms that never change and a
+   rotating set of 30 for tests; report the core trend alone.
+2. Visibility index: weight each term by its click potential from
+   Search Console, so a move on a money term counts more.
+3. Noise floor: track a stable page for 8 weeks and compute the usual
+   weekly movement; changes inside it are not reported.
+4. Feature log: for each term record pack, snippet, video, AI answer and
+   ads; a position without the feature context misleads.
+5. Language pairs: Arabic and English rows tracked separately, never
+   averaged.
+6. Reconciliation: monthly compare tracker movers with Search Console
+   movers; explain the differences.
+
+## More traps
+
+- Daily tracking of 1,000 terms with no decision attached.
+- Averaging all positions into one number.
+- Changing the tracker location mid-year.
+
 ## Choosing
 
 - Fixed-sample tracker: fits the monthly report and update watching;

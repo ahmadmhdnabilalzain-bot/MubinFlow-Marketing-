@@ -61,3 +61,12 @@ call-to-action on every band.
 - Number a process with oversized pale numerals behind the text.
 - One idea per band, with at least half the band left empty.
 - Repeat the wordmark at full width in the footer as a closing signature.
+
+## Suits and does not suit
+
+- Suits: a trade or material supplier whose palette and page path follow the
+  material, one idea per band
+- Does not suit: a service business with no material; numerals behind text
+  need space
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

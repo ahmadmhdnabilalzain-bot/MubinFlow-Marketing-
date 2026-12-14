@@ -49,3 +49,29 @@ booked job by campaign can be computed.
 
 - Internal links tagged with UTM, overwriting the true source.
 - Email platform auto-tags clash with manual tags.
+
+## Choosing
+
+- Paid search and social with a form: hidden UTM fields write first
+  touch once. Not the platform's auto source: it overwrites.
+- Phone-heavy business (clinic, home services): call-tracking number
+  per campaign plus a mandatory "how did you hear" picklist at the
+  desk. Not free text.
+- Click-to-WhatsApp ads: store the ad referral from the first message;
+  without it the lead reads as direct.
+- Referral business: a referral source with a named referrer field;
+  report referrers, not just "referral".
+- Offline event: one source value per event, the event name in the
+  campaign field.
+- Latest touch for a flow's content, first touch for budget. Choose by
+  the question: "where did this customer come from" or "what moved
+  them".
+
+## Traps
+
+- Case drift: `Google`, `google`, `GOOGLE` become three sources; lower
+  case in the form and the picklist.
+- UTM on internal links.
+- Source overwritten on every form fill by a returning customer.
+- Click ids stored without a lawful basis in the privacy notice.
+- A reported "unknown" share left to grow past 15 per cent.

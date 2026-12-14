@@ -94,3 +94,30 @@ without a locked data source.
 
 One hour per package once the sheet is back; thirty minutes per
 discount reply.
+
+## Choosing
+
+Verified: 2026-12-14. Price is cost sheet times five (4ch); the rest
+is house judgment [judgment]. Publishing what a package contains
+sets what the client expects of it, so state counts and the meaning
+of "approved" [S15504].
+
+- Output the agents make in a fixed count (posts, videos): package
+  at sheet x 5, counts and revision rounds stated.
+- Work whose size is unknown (a site, a research job): sheet by
+  phase, each priced at sheet x 5, approved before the next.
+- Client wants a result-linked fee: sheet price as the base, plus a
+  capped bonus on a locked data source, never on media spend.
+- Client says "AI made it cheaper": the sheet already shows it; the
+  price follows the sheet, not the old human-hour rate.
+- Approval under 70% for two months: fix briefs before quoting
+  volume.
+
+## Traps
+
+- Cutting the multiplier to win: it leaves no margin for rework.
+- Pricing per draft: drafts cost the same as final pieces.
+- "Approved" undefined: define who approves, in what time, and what a
+  second round costs.
+- A bonus on a number the client controls (their own price cut).
+- An old sheet: re-run after any model or tool change.

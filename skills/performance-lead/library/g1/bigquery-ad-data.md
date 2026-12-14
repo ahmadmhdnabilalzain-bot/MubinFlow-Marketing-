@@ -1,6 +1,8 @@
 # Ad data in BigQuery: transfer, queries, dashboard
 
-Verified: 2026-12-13. Read when ad spend and results must be joined to
+Verified: 2026-12-14 (read today: [S18235], [S18236]; the Looker Studio
+and third-party connector lines stay [unverified]). Read when ad spend and
+results must be joined to
 CRM sales, when a client has outgrown platform screens, or when you
 specify a dashboard or alert for the analyst to build. The analyst's SQL
 craft is in the marketing-analyst pack (`sql-and-bigquery`); GA4 export
@@ -31,25 +33,30 @@ daily, or do not build it.
 
 - The BigQuery Data Transfer Service has a Google Ads connector that
   schedules recurring daily transfers from Google Ads API reports into
-  date-partitioned BigQuery tables [S5606]. At the date read, it
-  supports API version 26 reports [S5606].
+  date-partitioned BigQuery tables [S18235]. Read on 2026-12-14, it
+  supports reports from Google Ads API v26 [S18235].
 - Set-up path (Google Cloud console): create or choose a project with
   billing, enable BigQuery and the Data Transfer API, create a dataset,
   then Data transfers, Create transfer, source Google Ads, enter the
   customer ID (a manager ID pulls the accounts under it), schedule and
-  the refresh window [S5606] (field names [unverified]; read the
-  console).
-- Refresh window: the transfer can re-read up to 30 days each run, which
-  catches late conversions and cost corrections [S5606]. Keep it at the
-  maximum.
+  the refresh window [S18235].
+- Refresh window: a value from 1 to 30 days; the default is 7. The run
+  re-reads that many days, which catches late conversions and cost
+  corrections [S18235]. The fastest schedule is once every 24 hours
+  [S18235]. Set the refresh window to the longest conversion lag the
+  client has ([attribution windows](attribution-windows-consent.md)).
 - Backfill: run one for history; how far back is bounded by what the
-  source keeps [S5606].
+  source keeps [S18235]. A custom GAQL report without a date segment is
+  a match table, snapshotted once a day and not backfilled [S18235].
 - Roles: the client owns the Cloud project and billing; the agency has
   BigQuery Data Viewer and Job User on the dataset only, never owner
   [judgment]. The client's Ads administrator authorises the transfer.
 - Tables: one set per customer ID; list them with the dataset's
   information schema before writing a query, since names and fields
-  follow the connector's report transformation [S5606].
+  follow the connector's report transformation [S18235]. For many client
+  accounts under one manager,
+  Google advises one manager-level transfer and a backfill over several
+  customer-level ones [S18235].
 - Money: cost fields are in micros (millionths of the account currency):
   divide by 1,000,000 to read AED.
 - Time zone: dates follow the Ads account's zone; the CRM's must match
@@ -67,15 +74,15 @@ alert and report on complete days.
 ## 3. Other platforms
 
 - GA4 has a native BigQuery export (measurement pack). It holds events,
-  with no sampling and a daily export cap on standard
-  properties [unverified].
+  raw and unsampled, with a daily export of up to 1 million events on
+  standard properties and a streaming option [S18236].
 - Meta, TikTok, Snapchat, LinkedIn: no native free pipe. Options:
   (a) scheduled report exports into Google Sheets or Cloud Storage and
   a load job, free, manual upkeep; (b) an open-source loader such as
   Airbyte run by the client's engineer: pick on licence, upkeep and
   fit, and read the licence of each connector [unverified]; (c) a paid
-  connector such as Supermetrics or Funnel: needs the owner, since it
-  is a monthly fee.
+  connector such as Supermetrics or Funnel: needs the managing-director
+  agent's sign-off, since it is a monthly fee.
 - Rule: start with (a) for under three accounts; pay for (c) only when
   hours spent exceed the fee (hours x agency rate against the quote).
 Trap: each platform's columns differ in meaning (impressions, results,

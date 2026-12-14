@@ -1,5 +1,11 @@
 # Site search and navigation analysis
 
+Verified: 2026-12-14. Re-read NN/g's search-log article [S18112] (logs
+show visitors struggling to find what they need, some fixes easy) and
+Baymard's 2026 query-types article [S18113] (56% of sites fail to
+support users' search needs; 12% have problems with exact searches,
+for example a product title or model number typed as is).
+
 Use when a site has an internal search box, a large catalogue or many
 service pages, when visitors reach the home page and then leave, or
 before a menu change. Not for a site with under 20 pages and no search

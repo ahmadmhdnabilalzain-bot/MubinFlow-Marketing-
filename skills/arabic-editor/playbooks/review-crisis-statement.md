@@ -130,3 +130,44 @@ code at a line end).
 
 About 15 minutes per 100 words per size, plus 10 minutes for the
 count and the holding line.
+
+## Method of a senior, in more detail
+
+Verified: 2026-12-14.
+- **Facts list first, language second.** Every number, batch code,
+  date and phone line is checked against the approved English before
+  any wording is read.
+- **One apology, one instruction.** The statement says what happened,
+  what to do and where to ask, in that order, in all sizes.
+- **Count the short sizes the way the sender counts**: UTF-16 code
+  units for SMS; the push limit is the house rule, tested in the
+  platform preview. [S38]
+- **Read for what a hurried reader keeps**: the first sentence and
+  the instruction.
+- **Read the holding line** as a separate piece: it must not promise
+  the facts it does not yet hold.
+
+## More traps
+
+- "Safe" added where the English says "no reports of harm so far".
+- A regulator named as having approved a step.
+- A blessing beside a health or safety line.
+- A batch code at a line end, in a right-to-left line: it moves.
+- A phone number split across an SMS segment boundary.
+- A statement that blames a supplier the English does not name.
+- Three sizes with three different refund or return instructions.
+- A time zone or a date left out of a deadline.
+
+## Choosing: statement, holding line or hold
+
+- Facts confirmed and English approved: release the full statement.
+  Why not a shorter one first: partial facts invite a second
+  statement.
+- Facts still open at the cut-off: the holding line, which promises
+  an update time. Why not a guess: a wrong fact is worse than a late
+  one.
+- English not approved by the client's legal team: hold the Arabic.
+  Why not release it ahead: the English is the reference.
+- A level 1 or 2 finding unresolved at R minus 1 hour: escalate to
+  the creative director, then the account manager. Why: the clock is
+  fixed, the wording is not.

@@ -74,3 +74,67 @@ the people are what the candidate cannot find elsewhere.
 
 Guidance for marketers, not legal advice; confirm with the regulator or
 counsel before acting.
+
+## UAE rules for Emiratisation adverts, read 2026-12-14 [S14125]
+The government portal (page dated 24 November 2026) says that when
+advertising Emiratisation vacancies employers must avoid: advertising
+unskilled jobs or misleading adverts that do not reflect genuine
+vacancies or skilled roles; referring to government Emiratisation
+policies or their benefits without prior approval from the labour
+ministry; and including benefits linked to government support and
+incentives for UAE nationals in the private sector; employers may
+register on the Nafis platform to advertise vacancies [S14125]. This
+describes the page; the client's adviser confirms what applies.
+
+The labour law's own text, read 2026-12-14 [S20125]: Article 4 bars
+discrimination on race, colour, sex, religion, national or social origin
+or disability where it impairs equality of opportunity, and gives a woman
+the pay of a man for the same work or work of equal value; rules that
+raise citizen participation in the labour market are not discrimination.
+So an advert states the skill, not the person, and a "UAE nationals only"
+line is written only where the client's adviser cites such a rule.
+Article 6 allows recruitment only with a work permit, lets only a licensed
+agency recruit or mediate, and bars an employer from charging the worker
+recruitment fees. So an advert never asks the candidate for a fee, and an
+agency advert names its licence only if the client supplies it [S20125].
+
+## Methods
+1. **Genuine-vacancy check.** The brief lists role, level, reporting
+   line, pay basis and start; an advert with no real vacancy is not
+   written.
+2. **Claims table for the advert.** Pay, allowances, visa, housing and
+   hours each name their source (offer template, HR policy); a benefit
+   not in writing is not printed.
+3. **Reference scan.** Search the draft for mentions of government
+   policy, incentives and support; remove or send to the client's adviser
+   for approval.
+4. **Employer-brand lines** from real staff words with consent.
+5. **Two-language advert**, each from the role facts, with the same
+   terms.
+
+## Decision rules
+1. No advert without a real vacancy and an approver.
+2. No incentive or policy reference without written approval.
+3. No gendered or nationality wording in the job requirements unless the
+   adviser confirms the role needs it.
+4. Pay shown as the client's own range, with basis.
+5. Application route is a client channel, not a personal account.
+
+## Traps
+- "Fast-growing family" with no pay or hours.
+- A benefit list copied from a competitor.
+- Mentioning government support to attract applicants.
+- Arabic requirements that differ from the English.
+- Using an employee's photo or quote without consent.
+
+## Choosing
+- Plain role advert: fits a defined vacancy; an employer-brand piece
+  fits a talent pool, not a vacancy.
+- Stated pay range: fits roles where pay is a deciding factor; "market
+  rate" fits nothing, it is evasion.
+- Platform route: fits roles listed on a national platform; a careers
+  page fits ongoing hiring.
+Choose by whether a real vacancy exists, what is in writing and who
+approves.
+
+Sources: [S14125], [S20125].

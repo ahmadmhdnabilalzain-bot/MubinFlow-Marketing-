@@ -44,6 +44,37 @@ Verified: 2026-12-14.
 - Changing slug style with no redirect map.
 - Judging by the free 500-URL crawl on a large site.
 
+
+## Settings read from Google, 2026-12-14
+
+- Redirects: 301 or 308 for moves; Googlebot follows up to 10 hops;
+  keep chains to 3 or fewer in a move [S14006][S14048].
+- Robots rules by meta or header apply to AI features as well; a
+  script-set canonical must equal the HTML one [S14026][S14027].
+- Lazy-loaded content must load without scroll or click [S14046].
+- Crawl Stats counts each redirect hop and is for larger sites
+  [S14017].
+
+## Advanced methods
+
+1. Evidence row: URL, header or crawl field, expected value, observed
+   value, command to reproduce; developers can run it unchanged.
+2. Template sampling: 5 URLs per template, raw and rendered, stored as
+   files with the date.
+3. Regression suite: the same URL list and checks run after each release
+   and on a weekly schedule.
+4. Header snapshot: record `Vary`, cache, `X-Robots-Tag` and `Link` on
+   five URLs per template before and after any edge change.
+5. Priority by revenue: fix faults on money templates first.
+6. Release note: each fix names the files changed so a rollback is one
+   step.
+
+## More traps
+
+- A fix that works on desktop only.
+- Testing only the home page.
+- Combining URL changes with unrelated changes in one release.
+
 ## Choosing
 
 - This brief: fits a site with technical faults across templates; does

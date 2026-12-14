@@ -101,3 +101,34 @@ row has its value and its target.
 - Text that vanishes before it is read: lengthen to reading time.
 - Music beat dictating cuts when the speech is the content: cut to the
   speech, nudge to the beat within 2 frames at most.
+
+## Measuring shot length with a script, run here (2026-12-14)
+
+`select='gt(scene,0.4)',showinfo` in FFmpeg 6.1.1 lists the time of each
+cut [S14510]. On a 14 s clip of four unlike sources with hard cuts at 2, 5
+and 9 s it printed exactly those times, so the average shot length (ASL)
+is 14 / 4 = 3.5 s. At threshold 0.1 it printed a fourth hit (9.03 s, noise
+in the busy last source), so a lower threshold adds false cuts. Traps:
+- A dissolve over 1 s was not flagged at 0.4, 0.1 or 0.03 and only at 0.01
+  (2 frames); an edit full of dissolves reads as fewer shots than it has.
+  Take cuts from the edit list when you have it, and use the script only
+  to check a rendered file.
+- Content matters: two shots with similar colour and layout score low;
+  confirm each flagged time against the paper edit.
+- ASL is a result, not a target: compare it with the format's range in
+  this file, then with the retention data once there is any.
+
+## Choosing
+
+Craft practice [judgment]; confirm against the brief.
+
+- A 15 to 30 s advert: cut to the idea's beats; ASL follows, it does
+  not lead.
+- A short social video: front-load the hook, then vary shot length so no
+  more than two shots in a row share a length.
+- A long YouTube video: pace by information density (the long-form
+  file), not by a global ASL.
+- A corporate or testimonial film: longer holds on faces, cuts on the
+  breath; a fast ASL reads as a promo.
+- Arabic speech: rhythm follows the speech, which runs differently from
+  English; hold for the reading time of text on screen.

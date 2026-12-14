@@ -59,3 +59,36 @@ joint competition with another business. For paid creators use
 ## Effort
 
 Four hours to plan, three to produce.
+
+## Platform rules for a collab (read 2026-12-14)
+
+- Collab posts invite up to three co-authors and show on both
+  profiles [S68]; they cannot be scheduled and are published live
+  [S145].
+- If value changes hands, the paid partnership label applies and the
+  brand must approve the first tag; until it does the label shows
+  without the brand name [S15005]. Plan the approval a week ahead.
+
+## Advanced method: the value exchange sheet
+
+One sheet, both sides sign: who posts what and when, what is paid or
+gifted, who owns the footage, usage period, takedown, who answers
+comments, how stops work. After seven days read reach by source and
+follows from the partner's side; keep, change or stop is logged with
+the numbers.
+
+## Traps
+
+- Two competing brands as partners.
+- Scale gap over about three times [judgment].
+- A hidden swap with no label (a rejected tactic).
+- A joint giveaway with no permit.
+- Scheduling a collab post and finding it cannot publish.
+
+## Choosing
+
+- Neighbouring brands with partial overlap: a joint reel. Not a
+  swap of shoutouts.
+- Value only in kind: still labelled. Not unlabelled.
+- A competition: permit and rules first. Not a follow-tag entry.
+- A partner who will not label: stop.

@@ -1,6 +1,7 @@
 # When to call a lift test, and how to read it
 
-Verified: 2026-12-11
+Verified: 2026-12-14 (platform minimums read that day [S18204], [S15708];
+the design steps are the agency's own method [judgment])
 
 Use when a number looks too good, a large move of money rests on a
 platform's own claim, or someone says the ads "caused" a result. Do
@@ -59,7 +60,11 @@ a design; this file says when the design is a real test.
      a holdout inside the audience instead.
    - Never match on size alone.
 3. **Platform lift study** for brand reach on one platform when the rep
-   states the minimum spend and you accept their method.
+   states the minimum spend and you accept their method. Meta's guide for
+   Conversion Lift is USD 5,000 and 500 conversions in a campaign from
+   the past year [S18204]; Google's Conversion Lift is not open to
+   every account [S15708]. Most small UAE accounts fall under both
+   [judgment]: use the geo design.
 
 ## Run it
 
@@ -100,6 +105,27 @@ visible at four weeks; if the true lift is smaller, the test will say
 retargeting is not worth scaling. Decision before the start: if the
 range is wholly under the break-even return, cut it to a defensive
 floor.
+
+## Choosing
+
+- Large retargeting or brand search line: an audience or geo holdout
+  before any raise. Does not fit: a line under a tenth of spend.
+- Platform lift study offered by a rep: take it as supporting evidence
+  and ask what it cannot read; do not let it replace a holdout you
+  control ([incrementality](incrementality-and-holdouts.md)).
+- Prospecting on a new brand: no lift test in the first eight weeks; read
+  new-customer share and blended revenue instead.
+- Peak-season line: a test that runs across Ramadan or White Friday needs
+  controls that share the shock, or wait for the quiet weeks.
+- Client wants a test for "proof": say what a null result will mean
+  before the money is committed.
+
+## More traps
+
+- Stopping a test early because the first week looks good.
+- Choosing control areas by size only.
+- Reading a null result as "the channel does nothing" when the test could
+  not see a lift of the likely size.
 
 ## Failure modes
 

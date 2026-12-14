@@ -1,6 +1,7 @@
 # Whitespace, density and rhythm
 
-Verified: 2026-12-13
+Verified: 2026-12-14
+Pages read today: typography and WCAG pages read today.
 
 When you need X, read from the line of Y:
 - Setting space by format: "Starting values".
@@ -78,3 +79,14 @@ Trap: filling the space because the client paid for the format.
    are a fault.
 4. View at the real size on a phone and at arm's length for print.
 5. Remove one element; if nothing is lost, leave it out.
+
+## Sourced figures and traps
+
+- Web body line height 1.5 sits inside the 120 to 145 per cent
+  range only at its top; WCAG 1.4.12 asks the layout to hold at 1.5
+  [S17201][S17203]. Design at 1.4 to 1.5 and test at 1.5.
+- Print body 9 to 11 pt above is below Butterick's 10 to 12 pt
+  optimum at its low end [S17202]; use 10 pt or more unless the
+  piece is a reference table.
+- Trap: tightening margins to fit more text breaks the rule above;
+  cut words first.

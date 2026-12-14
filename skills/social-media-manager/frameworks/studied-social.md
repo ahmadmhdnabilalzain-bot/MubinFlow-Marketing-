@@ -127,3 +127,29 @@ many messages per frame, a new style for every post, stock
 skylines, effects, four buttons, a hidden price. When a draft
 calendar shows two of these, go back to
 [the idea](campaign-idea.md) before fixing rows.
+
+## Advanced method: study, then steal the structure
+
+Take a studied page and write the structure in one line (device,
+colour rule, proof, price, action). Apply the structure to a different
+brand's brief with different content. If the result needs the same
+device to work, it is a copy; if it works with the client's own
+device, the structure was learned. A studied page is not a template.
+
+## Traps
+
+- Copying the device, which is the brand's own asset.
+- Studying one page only.
+- Quoting a figure from a studied page as a benchmark.
+- Using a price or offer layout that breaks the UAE price rules (see
+  [UAE](../uae.md)).
+
+## Choosing
+
+- A client who wants "like Nike": take the structure and not the
+  look.
+- A device request: ask the Graphic Designer for the client's own.
+  Not a borrowed shape.
+- A price-led client: the from-price early, in dirhams. Not an
+  unpriced hero.
+- A quiet brand: a frame for other people's work. Not shouty colour.

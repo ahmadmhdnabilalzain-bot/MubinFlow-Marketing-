@@ -489,8 +489,9 @@ figures stay from S17 and S18.
 - published: n.d.
 - retrieved: 2026-12-13
 - tier: P
-- supports: programme loudness target -23 LUFS with tolerance 0.5 LU, true
-  peak ceiling -1 dBTP
+- supports: programme loudness target -23 LUFS, 1.0 LU where not
+  practical (live), 0.2 LU QC meter error, true peak ceiling -1 dBTP;
+  re-read on 2026-12-14, 0.5 LU only in the 2014 log
 ## S6901
 - title: Recommendation ITU-R BS.1770-5: algorithms to measure audio programme
   loudness and true-peak audio level

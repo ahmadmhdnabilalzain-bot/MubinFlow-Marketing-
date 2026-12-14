@@ -24,3 +24,16 @@ No patient names in quotes; see
 Additions: 3 bank entries (wait time, first visit, insurance
 question referred to person); rule change: pin opening hours.
 Failure modes avoided: no score; shares have counts.
+
+## Notes on the example
+
+The first kappa of 0.54 failed the 0.6 rule, a near-miss was added for
+the confusing pair, and the recode passed at 0.68. The spot-check kept
+automation for complaints at 2 wrong of 30. Copy the sequence (sample,
+kappa, fix the pair, recode, spot-check), not the figures; they belong
+to an invented clinic.
+
+## Choosing (additional)
+
+- 640 items a month: this method. Not a keyword count.
+- A figure from a sample of under 30: counts only.

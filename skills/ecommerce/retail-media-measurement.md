@@ -1,6 +1,6 @@
 # Measuring marketplace and retail media
 
-Verified: 2026-12-10 for the platform windows; the rest is practice.
+Verified: 2026-12-14 for the platform windows; the rest is practice.
 Formal metric definitions live in [measurement](../measurement/SKILL.md);
 this file says which number to trust for which decision. Figures in the
 worked case are invented for the fictional Rimal Roastery.
@@ -26,8 +26,11 @@ listing, and the blended return to judge budget between channels.
 - Amazon Attribution (non-Amazon traffic): 14-day, last touch. [S37]
 - noon Product Ads: 7 days, clicks only; Brand Ads 14 days, clicks;
   Display 7 days views and 30 days clicks. [S43]
-- Amazon sponsored ads windows differ by ad type and marketplace;
-  read the console's column definitions before comparing. [unverified]
+- Amazon's vendor guide, read 2026-12-14 [S16627], says a sale is
+  attributed when a shopper who clicks an ad buys the brand's products
+  within 14 days. Sponsored ads windows still differ by ad type and
+  marketplace and no help page stating each was found; read the
+  console's column definitions before comparing. [unverified]
 - Rule: before putting two channels side by side, write each window
   and each click or view rule in the report's header.
 
@@ -45,6 +48,27 @@ listing, and the blended return to judge budget between channels.
 - Reading: healthy. If marketplace total cost of sale were rising while
   platform return stayed flat, ads would be buying sales that organic
   rank used to give free; check brand terms first.
+
+## Advanced methods
+1. **Geo or store holdout.** For retailer media, compare matched
+   stores or emirates with and without ads for 4 weeks; the lift is the
+   difference in sales per store versus the pre-period [judgment].
+2. **Time-split test.** For a marketplace, alternate ad on and off by
+   week on matched SKU groups, then average; reduces the effect of
+   a single event.
+3. **Marketing mix check.** For a client with more than 12 months of
+   data, run the pack's mix model on weekly spend and sales to see
+   the marketplace ad coefficient; treat small samples as direction
+   only ([measurement](../measurement/SKILL.md)).
+4. **Report header.** Every report states window, click or view rule,
+   currency and VAT basis.
+
+## Choosing
+- Daily bid steering: platform return.
+- Judging a listing: marketplace total cost of sale.
+- Judging the budget split: blended return and a holdout.
+- Need proof of incremental sales: the 14-day pause test; not a
+  platform's attributed sales.
 
 ## Checking that ads add sales
 
@@ -106,3 +130,15 @@ release (release level, LEDGER 4a).
 - Cutting a campaign on direct sales when indirect sales were
   credited elsewhere in the report. [S43]
 - Counting marketplace sales in the own store's return.
+
+## Traps
+- Pausing during a sale, which contaminates the test.
+- Using a window from another network's help page.
+- Reading a retailer's bundled "uplift" without a control group.
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S37] [S43]
+[S3] [S35] [S36] [S40] [S52] [S41].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

@@ -116,3 +116,34 @@ the plan, and the audio is PCM at 48 kHz.
 - Trap: scaling or re-timing a master later for a variant; that
   makes a second generation. Variants come from the master through
   one filter chain.
+
+## Advanced: choosing a master profile
+
+Deepened 2026-12-14 on `ffmpeg 6.1.1-3ubuntu5` (`prores_ks`);
+profiles from the codecs manual [S13902].
+
+- `prores_ks` profiles run 0 proxy, 1 LT, 2 standard, 3 HQ, 4 4444,
+  5 4444 XQ. Proxy and LT suit offline edits; HQ the finish; 4444
+  only with alpha or an RGB source.
+- Bench check: after an RGBA input `-pix_fmt yuva444p10le` the
+  probe reports 12-bit, as above; name the format on purpose.
+- `-vendor apl0` sets the vendor tag Apple software writes; this
+  pack uses it on every ProRes file.
+- A ProRes HQ master was 68.6 MB for 6 s of 720p, 21 times the
+  CRF 23 delivery (3.17 MB) of the same source; check the disk of
+  the rented machine before a batch.
+
+Trap: ProRes 422 HQ from an 8-bit H.264 source. It cannot add
+detail; the file is large and no better than the source. Use it
+only to avoid another generation.
+
+## Choosing
+
+- A graded master for editors: ProRes 422 HQ; not 4444, which is
+  larger for no visible gain without alpha.
+- Offline edit of long rushes: ProRes proxy or LT; not H.264,
+  which edits slowly.
+- Alpha or an RGB render from Blender: ProRes 4444 or an image
+  sequence; not 422, which has no alpha.
+- Archive for decades: FFV1 (open, lossless); not ProRes, a vendor
+  format.

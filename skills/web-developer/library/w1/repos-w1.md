@@ -12,7 +12,7 @@ come from the npm registry [S530]. "Last activity" is the last npm
 publish; where a project has no package the date was not readable,
 because GitHub activity pages refuse this session's fetches, and the
 entry says so. A package with no licence, a custom licence, AGPL or GPL
-is refused until the owner decides (see the [open motion
+is refused until the managing-director agent settles (see the [open motion
 stack](../../frameworks/open-motion-stack.md)).
 
 Verdicts: **use** (commercial use allowed), **study** (read for method,
@@ -43,7 +43,7 @@ copy no code), **reject**.
   single-product page that needs no configuration.
 - **@splinetool/runtime** 2.0.248. No licence field, no licence file in
   the package. Last publish 2026-12-11. Plays Spline scenes. Verdict:
-  reject until the owner decides; prototypes only. [S529]
+  reject until the managing-director agent settles; prototypes only. [S529]
 - **@needle-tools/engine** 6.0.0-alpha.7. Custom licence: "not open
   source", commercial projects excluded. Verdict: reject. [S528]
 
@@ -128,3 +128,14 @@ maath, glTF Transform, meshoptimizer or Draco, ktx2-encoder. Hold back
 anything with no licence text, stale shader add-ons, and canvas UI until
 Arabic and accessibility are proven. Re-read this list before each new
 project: the dates above are a snapshot.
+
+## Choosing
+
+- Core or R3F: three.js core for a single scene on a plain page; R3F
+  and drei when the page around it is React.
+- Compression: Meshopt or Draco with KTX2 textures from glTF
+  Transform, self-hosted decoders; a model of 1.5 MB or less.
+- Shaders: hold back stale add-ons and any package with no licence
+  text.
+- Trap: trusting the dates; they are a snapshot. Re-read the list
+  before each project.

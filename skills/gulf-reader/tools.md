@@ -75,3 +75,19 @@ round trip proved the vowels. Router words: "round trip",
 - A web page about dialect is a secondary source; tag what you rely on.
 - A machine translation back to English is a test, not an authority.
 - A dialect dictionary entry is one speaker's usage, not the Gulf's.
+
+## Choosing
+
+- **`arabic-check`**: any Arabic set in an image or a page; does not fit
+  meaning, voice or register.
+- **`reader-panel`**: a line whose wording is in doubt; does not fit
+  legal, religious, royal, national or health wording, which is
+  `refused-risky`.
+- **Attested-usage check**: a word or idiom in dispute; it reads dated
+  pages, so it fits a coined word least.
+- **Rule:** a tool result is a hint with a date; the verdict is the
+  agent's, with the tool named as the cause.
+- **Trap:** quoting a panel pass as a clearance; models share one family
+  of bias.
+- **Near alternative and why not:** a model's own "sounds natural"; it is
+  the reader being checked.

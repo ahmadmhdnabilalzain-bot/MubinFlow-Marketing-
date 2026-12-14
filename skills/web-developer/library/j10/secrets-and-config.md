@@ -2,6 +2,9 @@
 
 Verified: 2026-12-14 (Twelve-Factor, OWASP, Docker, GitHub pages read;
 a pattern scan run here).
+Re-read 2026-12-14, settings checked against each page: Twelve-Factor,
+OWASP, Docker build secrets, GitHub secret scanning
+[S20630][S20631][S20632][S20633].
 
 Use when: a project has staging and production, API keys, a
 Dockerfile, or a key was pasted into a chat or committed. Not for: the
@@ -16,7 +19,10 @@ builds from "Docker"; leaks from "When a key leaks"; the choice from
 
 - Rule: config that differs by deploy lives in the environment, not in
   code. The test: could the repository be made public now without
-  exposing a credential. [S8615]
+  exposing a credential. [S8615] Twelve-Factor stores config in
+  environment variables, not config files, which are easy to commit,
+  and warns that named groups (`staging`, `qa`, `joes-staging`) do
+  not scale: each deploy takes its own variables. [S20630]
 - Names: one `.env.example` in the repository with every name and no
   value; the real `.env` is git-ignored.
 - Three places: local (`.env`), staging, production. Each has its own
@@ -29,7 +35,9 @@ builds from "Docker"; leaks from "When a key leaks"; the choice from
 
 - Rule: store, hand out, rotate and audit centrally with the least
   access that works; one shared key makes a leak impossible to trace.
-  [S8616]
+  [S8616] OWASP names the parts: centralised storage, provisioning,
+  auditing and rotation, least privilege, and dynamic (short-lived)
+  credentials where the backing service supports them. [S20631]
 - Starting point for a small studio: the host's secret store (the
   platform's environment settings), per-environment keys, one named
   owner per key, a rotation date in the register. Depart to a vault when
@@ -40,14 +48,21 @@ builds from "Docker"; leaks from "When a key leaks"; the choice from
   bundles, a client's email thread.
 - Scanning: turn on secret scanning and push protection where the host
   offers them, so a committed credential is flagged and a push can be
-  blocked. [S8618]
+  blocked. [S8618] Cost, read 2026-12-14: scanning runs free on public
+  repositories; on an organisation's private repositories it needs
+  GitHub Secret Protection on a Team or Enterprise Cloud plan. Ask
+  which plan the client holds before promising it. [S20633]
 
 ## Docker
 
 - Rule: build secrets are not `ARG` or `ENV`; those stay in image
   layers and history. Use a build secret mount:
   `RUN --mount=type=secret,id=npmtoken ...`, read from
-  `/run/secrets/npmtoken` during that step only. [S8617]
+  `/run/secrets/npmtoken` during that step only. [S8617] Docker says
+  build arguments and environment variables are inappropriate for
+  secrets because they persist in the final image. Pass the secret
+  with `docker build --secret id=npmtoken,src=./npmtoken.txt .` or
+  `--secret id=npmtoken,env=NPM_TOKEN`. [S20632]
 - Runtime secrets come from the platform at start, not baked in.
 - Multi-stage builds: build in one stage, copy only the output into a
   slim last stage, so tools and tokens do not ship. [judgment]
@@ -73,7 +88,7 @@ builds from "Docker"; leaks from "When a key leaks"; the choice from
   40 characters and one `-----BEGIN PRIVATE KEY-----` line) with
   `grep -E -c` counted 2 hits; a clean file counted 0. It is a
   tripwire, not a scanner: it misses encoded keys. Not run: GitHub
-  secret scanning (needs the owner's repository settings) and a
+  secret scanning (needs the client's repository settings) and a
   Docker build.
 
 ## Choosing

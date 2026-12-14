@@ -96,3 +96,47 @@ so accept with the range, note that the clip is not to be taken past
 3.0 s, and check the last clean frame joins the next shot. If
 the beat needed 4 s, refuse with one change ("hand held below frame
 or behind the tool bag; no open palm in the last two seconds").
+
+## How severity is judged elsewhere (read 2026-12-14)
+
+The usability field has rated severity for thirty years; its method
+fixes three weak points of a tier list.
+
+- Three parts make a severity: how often the fault appears, how big
+  its effect is when it does, and whether it keeps annoying or is
+  overcome once seen; a fourth, the harm to the brand, is added for
+  faults that could damage standing [S13814]. The three tiers above
+  fold all four into one word, so write the parts in the finding:
+  "every export, covers the price, permanent".
+- The field's scale runs 0 to 4: not a problem, cosmetic (fix if time
+  allows), minor, major, and a catastrophe to fix before release
+  [S13814]. Map: 4 is critical, 3 is major, 2 and 1 are minor, 0 is
+  withdrawn. Keep 0: a finding you retract is data on your own
+  false alarms.
+- Ratings are given after the finding stage, one rater at a time,
+  without sight of the others [S13814]. A reviewer who is hunting
+  faults rates them badly, and one rater's severity is "too
+  unreliable to be trusted" on its own [S13814]. So: list first,
+  rate second, in a separate pass; for a verdict that costs money
+  (a hold on a flight), a second fresh-context pass rates the same
+  list blind, and a gap of two or more levels is settled by a third.
+- A single evaluator misses issues however expert; the method asks
+  for three to five independent evaluators [S13815]. A reviewer with
+  no colleagues gets the same effect from independent passes in
+  fresh contexts, each with a different order of work (design first,
+  words first, motion first) [judgment].
+
+## Choosing
+
+- A single shot, picture or card: three tiers, read alone; the cost
+  of a second rater is above the cost of the fault.
+- A finished film or a site going to a flight: write frequency,
+  impact and persistence per finding, rate blind in a second pass,
+  and let the worst agreed rating decide.
+- A batch: rate by class (critical, major, minor) with the sampling
+  plan; do not rate asset by asset.
+- A disputed finding: rate it again with the reasons hidden; if the
+  rating moves by two levels, the finding was argued into its level.
+
+Trap: letting the severity follow the effort to cure it. A cheap fix
+does not make a fault minor; it makes the return easy.

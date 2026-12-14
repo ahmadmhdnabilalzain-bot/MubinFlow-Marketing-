@@ -1,6 +1,6 @@
 # Pricing and quotas
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 List prices are in US dollars and the same on every plan; self-serve
 plans deduct credits at a plan-specific rate [S11]. Prices exclude
@@ -12,13 +12,16 @@ verified date; re-read it before quoting a client.
 - Speech: Eleven v4 USD 0.08 per 1,000 characters; v4 Turbo 0.04; v3
   0.08; v3 Conversational 0.04; Multilingual v2 0.08; Flash and Turbo
   0.04 [S11].
-- Music: USD 0.15 a minute, plus USD 1.50 per finetune [S11].
+- Music: USD 0.15 a minute, plus USD 1.50 per finetune; the page
+  states a 5 minute limit and commercial use on Starter and above
+  [S11].
 - Sound effects, voice changer, voice isolator: USD 0.12 a minute each
   [S11].
 - Speech to text: Scribe v3 and v2 USD 0.20 an hour, batch; realtime
   0.22; keyterm prompting 0.05 an hour extra; transcript editing 0.066
   an hour extra; billed per second with no minimum [S11].
-- Dubbing v2: USD 2.20 a minute per target language [S11].
+- Dubbing v2: USD 2.20 a minute per target language; Dubbing v1 USD
+  0.33 a minute, 29 languages, against 92 for v2 [S11].
 
 Rule of thumb from the pages: about 1,000 characters a minute of speech
 (100,000 characters is about 100 minutes), so a minute of v4 voice is
@@ -85,3 +88,23 @@ currencies to a client and say that the platform bills in dollars.
 - Voice Library voices on Free through the API: refused [S11].
 - Plan downgrades: unused credits remain until the cycle ends, then the
   account falls to Free [S11].
+- Page read again 2026-12-14 [S17400]: every list price above held;
+  the Scribe v3 live and Scribe v2 realtime price is USD 0.22 an
+  hour, the same as the file says [S11].
+
+## Choosing
+
+- A short reel voice-over, many takes, a calm read: v4 at USD 0.08 per
+  1,000 characters; the v4 Turbo price is half, so use it only for
+  drafts and client previews, and render the approved line on v4 [S11].
+- A live or agent voice: v4 Turbo, Flash or v3 Conversational at USD
+  0.04; the page quotes about 75 ms for Flash and 280 ms for v3
+  Conversational [S11].
+- Long-form narration in a stable voice: Multilingual v2 at USD 0.08
+  with its 10,000 character limit per request; split the script [S11].
+- A film with many languages: Dubbing v2 at USD 2.20 a minute a
+  language only when voice and emotion must carry across; v1 at USD
+  0.33 for a rough guide track in the 29 languages it covers [S11].
+- Not suited: the Free plan for any paid job; commercial use is not
+  allowed there [S13]. Not suited: quoting a client from this file
+  without re-reading the page, as prices change.

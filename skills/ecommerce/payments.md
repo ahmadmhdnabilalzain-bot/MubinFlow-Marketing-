@@ -1,6 +1,6 @@
 # Payments for UAE merchants
 
-Verified: 2026-12-06. Fees and availability are quoted by providers on
+Verified: 2026-12-14. Fees and availability are quoted by providers on
 request; get the client's own rate card before modelling.
 
 ## The menu
@@ -10,7 +10,10 @@ request; get the client's own rate card before modelling.
   ([checkout](checkout.md)). [judgment]
 - **Shopify Payments** is available for UAE merchants with card rates
   from 2.9 per cent plus AED 1 on Basic, 2.8 on Grow, 2.7 on Advanced
-  and 2.5 on Plus. [S1][S2]
+  and 2.5 on Plus. [S1][S2] Stripe's UAE page lists 2.9 per cent plus
+  AED 1.00 per successful domestic card payment, subscriptions 0.7 per
+  cent of volume and paid invoices 0.4 per cent (read 2026-12-14).
+  [S20010]
 - **Local and regional gateways**: no gateway is named or rated here
   because settlement time, 3-D Secure handling and plugin support were
   not confirmed on each provider's own page. Shortlist from the client's
@@ -23,6 +26,14 @@ request; get the client's own rate card before modelling.
   audit). [S4] Tamara offers up to 24 payments and pays the merchant in
   full upfront. [S19]
 - **Cash on delivery (COD)**: see below.
+
+## Re-read 2026-12-14 [S14451]
+
+Tabby's merchant page still says four interest-free payments or up to
+12 months, paid upfront, and quotes +33 per cent basket size and +18
+per cent conversion as its own claims; Tamara's says up to 24 payments
+and payment upfront. Shopify's UAE rates are unchanged. No gateway
+rate card was published on a page read today.
 
 ## Pay later: use and limits
 
@@ -70,3 +81,36 @@ frameworks/wallet-and-bnpl-tests.md.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Advanced method: net margin per method
+For each payment method compute: order value minus provider fee (or
+discount to merchant), minus the refusal or return cost weighted by
+that method's rate, minus the cost of any incentive. Rank the methods
+by net margin per order, not by conversion. Where pay later lifts
+basket size, test that the lift exceeds the extra fee on the extra
+value [judgment]. Ask each provider in writing for the merchant
+discount rate; none is published on the pages read.
+
+## Choosing
+- Fashion or electronics, basket over AED 400: add pay later on the
+  product page. Not a low-margin grocery basket, where the fee erases
+  profit.
+- First-time customers, high COD refusals: prepaid incentive or COD
+  confirmation by WhatsApp before dispatch; not a COD ban at once.
+- Subscription products: card on file with 3-D Secure set for
+  recurring; not COD.
+- Tourist or non-resident shoppers: wallets and international cards
+  first; pay later eligibility may fail for them.
+
+## Traps
+- Quoting a vendor's +33 per cent as a forecast for the client.
+- Hiding the card path behind pay later; eligibility fails for some.
+- Adding a COD fee without checking its VAT treatment with the
+  client's accountant [judgment].
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S1] [S2]
+[S4] [S19] [S14451] [S23].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

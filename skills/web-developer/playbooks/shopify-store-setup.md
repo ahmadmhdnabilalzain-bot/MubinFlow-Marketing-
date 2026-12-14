@@ -1,6 +1,8 @@
 # Playbook: set up and customise a Shopify store
 
-Verified: 2026-12-06
+Verified: 2026-12-14 (Shopify developer pages re-read; ids S16100
+to S16106; Markets and Hydrogen S17700 to S17702; the Payments
+country page refused a read, S17707)
 
 **Trigger**: a new store, a theme change, or app, checkout or market
 changes (Rimal Roastery).
@@ -13,16 +15,48 @@ payment decisions from the client, `measurement-plan`.
 - Themes use the Online Store 2.0 structure: JSON templates containing
   sections, sections containing blocks, section groups for header and
   footer, plus snippets. [S83]
-- Admin API versions are released quarterly (YYYY-MM), each supported
-  for at least 12 months; the latest stable is 2026-10. [S28]
+- Admin API versions are released quarterly (YYYY-MM) at 5pm UTC on
+  the first day of the quarter. Each stable version is supported for
+  at least 12 months and stays accessible until the 16th of the same
+  month a year on (2026-10 until 2027-10-16). Read 2026-12-14: 2026-10
+  is the latest stable and 2027-01 is a release candidate. [S28][S16100]
+- A request for a retired version is not refused; it is answered by
+  the oldest accessible stable version, so a pinned old version can
+  change behaviour without an error. [S16100]
 - The old `checkout.liquid` is unsupported for the information,
   shipping and payment steps; use checkout extensibility (UI
   extensions, Functions, web pixels). [S30]
 - Script tags on thank-you and order-status pages were sunset on
   2025-08-28 for Plus and 2026-08-26 for non-Plus; conversion tags
-  there must move to pixels. [S30] Recheck before relying on this.
+  there must move to pixels. Read again 2026-12-14: both dates have
+  passed, so every store is now past the sunset. [S30][S16101]
 - Theme code can be synced with GitHub; edits made in the admin are
   always committed back to the branch. [S31]
+
+## Limits to design inside
+
+Read from Shopify's own pages on 2026-12-14.
+
+- Theme structure: a JSON template or section group renders up to 25
+  sections, and each section up to 50 blocks. A landing page that
+  needs more is split across templates or sections that hold more
+  per block. [S16102]
+- Theme speed: a theme entering the Theme Store must average a
+  Lighthouse performance score of at least 60 across the home,
+  product and collection pages. Treat 60 as the floor Shopify itself
+  accepts, not as our target; our target is the
+  [performance budget](../frameworks/performance-budget.md). [S16103]
+- Platform: Shopify's CDN is backed by Cloudflare and serves files
+  minified and compressed with Brotli and gzip, so do not add a
+  second CDN in front of a Shopify store without a reason. [S16104]
+- App weight: a Built for Shopify app must not lower the storefront
+  Lighthouse performance score by more than ten points. Use the same
+  ten points as our own rule when a client app is not badged: run
+  Lighthouse with and without it. [S16105]
+- API limits: rate limits differ by API and by plan and follow a
+  leaky bucket that refills at a restore rate; a burst is allowed if
+  the average stays under it. Read the figures on the API's own page
+  for the client's plan before a bulk job. [S16106]
 
 ## Steps
 
@@ -33,7 +67,10 @@ payment decisions from the client, `measurement-plan`.
    Done when a test cart shows the VAT-inclusive total. See
    [UAE commerce](../frameworks/gulf-commerce.md).
 2. **Payments**: Shopify Payments lists the United Arab Emirates among
-   supported countries [S79]; add pay-later and COD per UAE commerce.
+   supported countries [S79] (the page showed a bot check on
+   2026-12-14 and the render tool returned nothing; the 2026-12-06
+   reading stands [unverified] [S17707]); add pay-later
+   and COD per UAE commerce.
    Done when each method completes a test order.
 3. **Theme.** Start from a maintained theme; duplicate the live theme
    before editing; work in a development theme via the CLI:
@@ -45,9 +82,17 @@ payment decisions from the client, `measurement-plan`.
    safety, performance, ease of use and usefulness, reviewed yearly; it
    is a positive signal, not proof. [S84]
 5. **Languages and markets.** Use Markets for local pricing and
-   translated content. [S82] Whether the chosen theme supports right to
-   left was not confirmed from documentation; test the theme with
-   real Arabic before buying or committing. [unverified]
+   translated content. [S82] A market is a group of buyers matched by
+   conditions (location, retail location, company location), not by
+   geography alone; markets nest and inherit from their parents, and a
+   buyer who matches several gets the most specific one. Market IDs
+   and handles are not stable identifiers for targeting: use market
+   metafields. Never show visitors the merchant's own market names.
+   Read 2026-12-14 on the developer page; the help-centre pages
+   (pricing, translation) showed a bot check [S17700][unverified].
+   Whether the chosen theme supports right to left was not confirmed
+   from documentation; test the theme with real Arabic before buying
+   or committing. [unverified]
    Follow [bilingual RTL](bilingual-rtl-pages.md).
 6. **Tracking.** Use the store's customer events or pixel settings, the
    tag manager and server-side events where planned; the thank-you
@@ -89,3 +134,32 @@ payment decisions from the client, `measurement-plan`.
 
 New store, 30 products: three to five days. Theme change with Arabic:
 three to six days. Monthly care: two hours. [judgment]
+
+## Choosing
+
+- **Maintained theme with edits, or a custom theme**: a maintained
+  theme and its settings for catalogues under a few hundred products;
+  custom Liquid sections only for a layout the theme cannot reach.
+- **Shopify Payments, or a third-party gateway**: Shopify Payments where
+  the plan lists the UAE; a UAE gateway app when the client needs a
+  local method; read the plan page the same day, because lists move.
+- **App, or theme code**: theme code for display; an app for reviews,
+  subscriptions, loyalty and shipping, each vetted by
+  [vet an app](vet-app-or-plugin.md).
+- **Markets: one store, or two**: one store with Markets and Arabic
+  and English translations unless tax or legal entity differ. For a
+  UAE-only shop, one market with two languages is enough; add a child
+  market only when price, catalogue or domain differ. [S17700]
+- **Checkout**: use checkout extensibility; never plan on
+  `checkout.liquid` for the information, shipping or payment steps
+  [S30].
+- **Theme sections or a new template**: stay inside 25 sections and
+  50 blocks per section; when a page nears that, split it by purpose
+  rather than nesting more blocks. [S16102]
+- **Pin an API version, or follow the latest**: pin the latest stable
+  and move each quarter; the fall-forward rule means an old pin does
+  not fail loudly. [S16100]
+- **Install an app, by weight**: keep it only if the Lighthouse
+  performance score drops by under ten points with it on. [S16105]
+- **Trap**: pixels pasted into the theme that the sunset of script tags
+  on order-status pages removes; use customer events.

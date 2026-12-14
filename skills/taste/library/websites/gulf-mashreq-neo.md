@@ -65,3 +65,12 @@ only the stock smiles.
 - An accent used on everything stops being an accent; keep it for actions.
 - Replace stock smiles with one picture that could only be this city.
 - Consider a logo that carries both scripts for a bilingual market.
+
+## Suits and does not suit
+
+- Suits: a digital bank or card where the number is the headline and entry
+  conditions sit beside each plan
+- Does not suit: a product with no clear offer number; an accent used on
+  everything stops working
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

@@ -52,3 +52,34 @@ structure. Verified: 2026-12-11.
 - Clearing the Arabic page on the English page's score.
 - Mirroring every icon, or none.
 - Describing a banner as "a bit large" with no px.
+
+## Read today (2026-12-14)
+
+The W3C internationalisation guide says: if the document runs right
+to left, put `dir="rtl"` on the `html` tag; below it use `dir` on
+structural elements only where the base direction must change; never
+use CSS to set the base direction; use logical start and end in
+margins, padding and alignment; avoid `left` and `right` attribute
+values; set `dir="auto"` on forms and inserted text so run-time input
+finds its own direction [S15615]. Row 1 and row 4 stand on that.
+
+## Choosing
+
+- Page source `dir` missing, CSS sets direction only: row 1 fails;
+  one change: `dir` on the root.
+- Layout only right-aligned, not mirrored: row 2 fails; owner the
+  designer.
+- Icon mirroring: mirror direction icons (back, next, send); leave
+  object icons (handset, clock); where the brand sheet is silent the
+  designer states the rule first.
+- Form takes names in both scripts: `dir="auto"` on inputs; test
+  with a Latin name and an Arabic name.
+- Overlay over 40 per cent of the phone's first screen: layout fault
+  with the px named.
+
+## Traps
+
+- Judging by the English edition's score.
+- Reviewing the Arabic edition from a screenshot only: read the
+  source for `lang` and `dir`.
+- Arabic text in an image: a fault of row 5 whatever it looks like.

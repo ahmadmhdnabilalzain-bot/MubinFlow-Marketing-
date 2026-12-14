@@ -1,6 +1,6 @@
 # Earning third-party citations
 
-Verified: 2026-12-06. AI answers draw on sources beyond the client's
+Verified: 2026-12-14. AI answers draw on sources beyond the client's
 site. Digital PR aims at the sources they already use.
 
 ## Evidence base
@@ -52,6 +52,63 @@ site. Digital PR aims at the sources they already use.
   useful answers by a named staff member; do not astroturf.
 - Brief: wrong fact in press. Correct at source before pitching
   anything new.
+
+
+## Link and mention rules read from Google, 2026-12-14
+
+- Buying or selling links for ranking is link spam. That includes
+  goods or services given for a link, and sending a product in
+  exchange for a post with a link [S14057].
+- Also link spam: advertorials, guest posts or press releases with
+  keyword-rich anchors that pass ranking credit; low-quality
+  directory links; links in widgets or footers spread across sites;
+  forum comments with optimised links or signatures [S14057].
+- Paid and sponsored links are allowed when qualified with
+  `rel="sponsored"` or `nofollow`; user-generated links take
+  `rel="ugc"` [S14057][S14058].
+- A requirement to link, written into a contract, without letting
+  the publisher qualify the link, is also listed [S14057].
+- Consequence: a sponsored placement still shapes what readers and
+  answer engines see, but it must be labelled and qualified; do not
+  buy it as a ranking tactic.
+
+## Advanced methods
+
+1. Source-share map. For each cited domain, record share of
+   citations, language, page type and whether the client is there;
+   rank the gaps by share.
+2. Reverse prompts. Ask the engine "who is cited for X"; the answer
+   names the roster you must join, and the roster differs by
+   language.
+3. Fact assets. Publish one dataset page with method notes and a
+   dated update line; outlets quote the number, and answers reuse
+   the page.
+4. Entity consistency across placements. Brand name, address, licence
+   number and phone must read the same in every listing; fix the
+   mismatch before adding new ones.
+5. Decay check. Re-run the cited-domain list at 30, 60 and 90 days;
+   a placement not cited by day 90 is a lead to drop, not repeat.
+6. Disclosure log. Every placement records who wrote it, whether it
+   was paid or gifted, the label used, and the link qualifier.
+
+## More Choosing
+
+- Brief: gifted product, review outlet. Disclose the gift; qualify
+  the link; ask for no keyword anchor. Why not unqualified: it
+  breaches link spam rules [S14057].
+- Brief: UAE directory listing. Use directories with real checks and
+  entity data; skip low-quality directories [S14057].
+- Brief: sponsored article. Buy it as a reader placement with a
+  `sponsored` link and expect mentions, not rank.
+- Brief: forum answer. Disclose the staff role; use the platform's
+  rules; `ugc` links are the platform's to qualify [S14058].
+
+## More traps
+
+- Using the same optimised anchor in every placement.
+- Counting a link in a footer widget as earned.
+- Paid placement without any label, which also risks UAE advertising
+  rules; check the compliance pack.
 
 ## Rules
 

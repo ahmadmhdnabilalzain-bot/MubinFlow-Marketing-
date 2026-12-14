@@ -256,3 +256,26 @@ Tool files: [HyperFrames](tool-hyperframes.md),
 [Lottie and Rive](tool-lottie-rive.md),
 [anime.js, three, Pixi, D3](tool-motion-libraries.md),
 [FFmpeg and editly](tool-ffmpeg-assembly.md).
+
+## Choosing by kind of brief
+
+The decision rules above pick by capability; this picks by brief.
+
+- A branded vertical or square advert from approved copy: HyperFrames
+  (HTML, determinate, safe-zone checks), with anime.js for tweens.
+- Forty or more variants from data rows: HyperFrames batch, or
+  Remotion once the company licence is settled.
+- A scene explained as steps of a diagram: Motion Canvas or Revideo
+  for a draft, then rebuilt in HTML if it ships.
+- A shader background or a particle field: Canvas 2D or WebGL by hand
+  inside one of the page tools.
+- Footage with graphics over it: render the graphics with alpha, then
+  assemble and mix with FFmpeg or the editor.
+- A designer's vector animation in a piece: Lottie in a page host with
+  a recorded licence, or redraw it.
+- A page people scroll, not a video: not this table; use Motion and
+  Lenis ([tool-motion-libraries.md](tool-motion-libraries.md)).
+
+Traps: choosing by habit; combining three tools where one page tool
+would do; treating "rendered once" as proof the piece is good
+([scoring-sheet.md](scoring-sheet.md)).

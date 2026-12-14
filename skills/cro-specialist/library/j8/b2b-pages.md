@@ -12,13 +12,14 @@ accepted enquiries is a loss.
 
 ## What differs from a shop
 
-NN/g's B2B research names five differences: content must support long
-decisions with several people; integration, compatibility and regulatory
-information must be clear; content speaks to both choosers and users;
-complex pricing needs realistic scenarios; and pages must speak to
-different customer sizes without alienating any [S8412]. Buyers share
-pages internally for approval, so a page is read by people who never met
-you.
+NN/g's B2B article (2016-05-29), re-read 2026-12-14, names five differences:
+content must support long decisions with several people; integration,
+compatibility and regulatory information must be clear; content speaks to both
+choosers and users; complex pricing needs realistic scenarios; and pages must
+speak to different customer sizes without alienating any [S8412]. The article
+says buyers research for weeks, months or years and share options with
+colleagues for justification and approval, so a page is read by people who
+never met you.
 
 ## Page parts that carry the funnel
 

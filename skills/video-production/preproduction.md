@@ -80,3 +80,18 @@ the technician, both before the call.
 - No audio plan: add room tone and a quiet take for every location.
 - Call sheet without the permit line: nobody knows the site needs a
   film permit until a guard stops the shoot.
+
+## Choosing
+
+Deepened 2026-12-14.
+
+- One video, one location: concept line, two-column script, short
+  shot list, call sheet; not a full board.
+- A batch of four to eight videos: one session, one light, a set
+  change between; not one shoot per video.
+- A summer outdoor shoot: the first or last two hours of daylight
+  (light-numbers.md); not midday.
+- A voice-over script: 55 to 65 English words for 25 seconds; not a
+  page, which cannot be read in time.
+- Near alternative: a creator-led shoot (ugc-and-rights.md) when the
+  client's own people are the point.

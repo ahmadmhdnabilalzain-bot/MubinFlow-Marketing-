@@ -1,6 +1,6 @@
 # Playbook: AI visibility audit
 
-Verified: 2026-12-06. Trigger: a new client, a quarterly review, or a
+Verified: 2026-12-14. Trigger: a new client, a quarterly review, or a
 drop in AI-sourced traffic. Effort: 1 to 2 days.
 
 ## Inputs
@@ -43,6 +43,62 @@ three named competitors.
    [agent readiness](../ai-agent-readiness.md).
 11. **Score and prioritise.** For each finding: impact (blocks
     access, wrong fact, missed opportunity), effort, owner.
+
+
+## Settings and commands, read or run 2026-12-14
+
+- Bot facts for steps 1 and 2: OpenAI's search, training, user and
+  ads bots are separate settings, a robots.txt change takes about 24
+  hours to reach search, and per-bot IP lists are published as JSON
+  [S14050]. Anthropic has three bots [S14051]. Perplexity-User
+  generally ignores robots.txt [S14052].
+- Eligibility for step 3: Google needs the page indexed, snippet
+  eligible, and the site included in generative AI features in
+  Search Console [S14056].
+- Step 1 command, run on a public test host today: curl with
+  `-s -o /dev/null -w "%{http_code}"` and an `-A` string such as
+  "Mozilla/5.0 (compatible; OAI-SearchBot/1.4)". Four bot names
+  all returned 200 there.
+  A user-agent test shows only a name rule; a WAF may also check the
+  IP, so compare with the logs and the published IP lists.
+- Log check: grep the access log for the bot names (OAI-SearchBot,
+  ChatGPT-User, ClaudeBot, Claude-SearchBot, PerplexityBot,
+  Googlebot) and count by status; look for 403, 429 and 5xx on the
+  allowed bots.
+- Robots file facts: 500 KiB limit, about 24 hours cache, last good
+  copy up to 30 days (read in the seo-specialist pack).
+
+## Advanced methods
+
+1. Layer test. Test the same bot name at the CDN edge, at the origin,
+   and from a plain client; a difference shows which layer blocks.
+2. Rendered-text check. Fetch the page text without script; if the
+   answer text is missing, bots that do not run script never see it.
+3. Delta table. Keep the prior audit's table and report change per
+   row: access, indexing, facts, mention rate, citation rate.
+4. Wrong-fact sweep. Run 10 factual prompts per language (price,
+   hours, licence, address) and log each answer against the fact
+   table.
+5. Evidence pack. Store logs, screenshots with date and the prompt
+   log with the settings (location, signed-out, memory off).
+
+## More Choosing
+
+- Brief: Cloudflare or other CDN in front. Start at the edge rules;
+  the origin may be fine.
+- Brief: site with hosted-builder limits. Note what cannot be
+  changed; recommend profile, feed and mention work instead.
+- Brief: no log access. Use the user-agent test and the platform's
+  bot report; mark "logs not read".
+- Brief: audit for an Arabic-only site. Run the Arabic prompt forms
+  first ([prompt sets](../arabic-prompt-sets.md)).
+
+## More traps
+
+- Reading a 200 to a bot name as proof the bot is allowed from its
+  real IP.
+- Changing robots.txt and testing the same day; allow 24 hours.
+- Counting spoofed bot names in logs as real visits.
 
 ## Decision points
 

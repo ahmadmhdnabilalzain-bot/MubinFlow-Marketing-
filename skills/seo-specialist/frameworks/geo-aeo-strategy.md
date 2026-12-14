@@ -1,6 +1,6 @@
 # Framework: GEO and AEO strategy and method
 
-Verified: 2026-12-10.
+Verified: 2026-12-14.
 
 Map: for the fact sheet and re-run, read from "The fact sheet and the
 re-run"; for the position and method, read from the top.
@@ -19,11 +19,11 @@ SEO method that sits above it.
 - Google says its AI features rest on core ranking and quality
   systems, need no special markup, text file or `llms.txt`, and that
   from its side answer-engine and generative-engine optimisation are
-  still SEO. [S30] So: GEO and AEO are SEO foundations plus three
+  still SEO. [S12203] So: GEO and AEO are SEO foundations plus three
   extras that SEO owns: entity clarity, citable content, and
   third-party sources. Sell no secret tactic.
 - Nobody controls a citation. Promise the work, the measurement and a
-  re-test date, never a mention or a rank. [S30]
+  re-test date, never a mention or a rank. [S12203]
 - The wins that already pay: crawlable and indexed pages, a clear
   answer near the top of a page, accurate dated facts, a named expert,
   consistent brand facts across the web, and being cited by the sites
@@ -32,7 +32,7 @@ SEO method that sits above it.
 ## Method (in order)
 
 1. **Eligibility.** For each target engine, confirm the basics: pages
-   indexed and snippet-eligible for Google [S30]; search crawlers
+   indexed and snippet-eligible for Google [S12203]; search crawlers
    allowed for the other products and the training-crawler choice
    signed by the client (`access-decision.md` in ai-search).
    Done when each engine has a yes or a named blocker. Fix blockers first:
@@ -79,12 +79,13 @@ SEO method that sits above it.
 6. **Re-test at 30 and 60 days** with the same prompts; change one class
    of thing at a time so a change can be tied to a result.
    [judgment] Keep a log of changes and runs.
-7. **Report** AI visibility apart from organic clicks, by language:
-   Search Console counts clicks and impressions from AI features inside
-   the web performance totals [S93]; Bing's AI Performance report
-   shows citations and sampled grounding queries [S77]; the prompt log
-   shows mention, citation and accuracy. State what could not be
-   measured. Method: `measurement.md` in ai-search.
+7. **Report** AI visibility apart from organic clicks, by language: Search
+   Console counts clicks and impressions from AI features inside the web
+   performance totals [S93], and since 31 August 2026 also shows them in the
+   Generative AI performance report [S14061]; Bing's AI Performance report shows
+   citations and sampled grounding queries [S14062]; the prompt log shows
+   mention, citation and accuracy. State what could not be measured. Method:
+   `measurement.md` in ai-search.
 
 ## The fact sheet and the re-run
 
@@ -120,7 +121,7 @@ prices, warranty or service area.
 
 - Direct answers in classic results (featured snippets, "people also
   ask"): give a 40 to 60 word answer under a question heading, then
-  depth [judgment]. FAQ rich results stopped appearing in 2026 [S36];
+  depth [judgment]. FAQ rich results stopped appearing in 2026 [S4001];
   keep a real on-page FAQ for readers, not as a tactic.
 - Local and voice: answers come from the Business Profile, reviews and
   map data ([local SEO](../playbooks/local-seo.md)); keep hours,
@@ -133,22 +134,25 @@ prices, warranty or service area.
 ## Decisions a senior makes
 
 - Rewrite pages "for AI"? No. Google says no rewrite is needed; make
-  pages clearer for people. [S30] The 2023-24 research on adding
+  pages clearer for people. [S12203] The 2023-24 research on adding
   sourced statistics and quotations is one lab setup; treat as a test,
   not a rule (`evidence-table.md` in ai-search).
 - `llms.txt`, chunking into tiny pieces, special schema for AI: not
-  needed per Google; do not sell them. [S30]
+  needed per Google; do not sell them. [S12203]
 - Block training crawlers? A business choice, signed by the client;
   blocking them does not remove a site from Google Search. See the
   access decision file.
 - Informational head terms: expect fewer clicks, so value those
   clusters by assisted conversions and brand demand
-  ([zero-click](zero-click-ai.md)). [S44][S91]
+  ([zero-click](zero-click-ai.md)). Pew: 8 per cent of visits clicked a
+  result with an AI summary against 15 per cent without [S44]; Ahrefs'
+  February 2026 update: 58 per cent lower average click-through on 300,000
+  keywords with an AI Overview, a vendor study [S91].
 - Paid placement in answers is a performance-team matter
   (`paid-in-answers.md` in ai-search); rules in
   the compliance pack file `ads-in-ai-answers.md`.
 - Fake mentions, planted reviews, hidden text for bots: refuse; it
-  breaks the spam policies. [S26]
+  breaks the spam policies. [S17040]
 
 ## Arabic and the UAE
 
@@ -167,9 +171,56 @@ and compliance, not what an answer already says.
   or a licensed tracker does; the agent writes the set, the scoring
   sheet and reads the results. Nothing here shows true prompt volume.
 - Bing Webmaster Tools AI Performance and Search Console AI counts: the
-  person with access exports; the agent analyses. [S77][S93]
+  person with access exports; the agent analyses. [S14062][S93]
 - Server logs for AI bots: from the host or CDN, read with the
   [log playbook](../playbooks/log-file-analysis.md).
+
+
+## Facts re-read 2026-12-14
+
+- Google: AI features rest on core ranking; eligibility is indexed,
+  snippet-eligible and included in generative AI features in Search
+  Console; AEO and GEO are SEO; commodity content adds little;
+  separate pages per fan-out variant risk scaled content abuse
+  [S14056].
+- Reports: Google's Generative AI performance report (clicks,
+  impressions, CTR by page, device and country) and Bing's AI
+  Performance (citations, grounding query sample) are the two first-party
+  measures; neither is total AI traffic [S14061][S14062].
+- Bots: OpenAI, Anthropic and Perplexity each split search, user and
+  training bots; user-fetch bots may ignore robots.txt [S14050]
+  [S14051][S14052].
+
+## Advanced methods
+
+1. Eligibility ladder before strategy: access, index, snippet,
+   setting, then content; skip a rung and the next is wasted.
+2. Share-of-answer table. For 30 prompts per language, record which
+   brands are named and which sources are cited; compute appearance
+   rate with the range from three runs.
+3. Source gap map. List the domains cited for the category and mark
+   where the client is absent; those are the targets for earned
+   mentions.
+4. Fact sheet as source of truth: one page of dated facts that every
+   profile and directory repeats.
+5. Fan-out coverage. Take each money page and list the sub-questions an
+   AI answer might ask; fold answers into the page as sections, not new
+   pages.
+6. Quarterly re-run with the same prompt set, same settings, and a
+   written log of any product change in between.
+
+## Choosing
+
+- Brief: "rank in ChatGPT". Allow OAI-SearchBot, fix facts and mentions
+  and run the prompt set; promise no citation.
+- Brief: local business. Profile, reviews and consistent facts first;
+  AI answers draw on them.
+- Brief: B2B with long sales cycle. Source gap work (trade press,
+  associations) and authored expert pages.
+- Brief: low-demand category (prompt pilot shows few shortlists). Do
+  basics only and re-run in 90 days.
+- Brief: client with budget for a tracker. Buy only after the pilot
+  shows movement; trackers' prompt lists are their own.
 
 ## Failure modes
 

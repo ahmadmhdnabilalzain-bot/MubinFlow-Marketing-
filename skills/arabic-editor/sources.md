@@ -855,3 +855,197 @@ Every volatile fact in this pack cites one of these.
 - tier: P
 - supports: plural and select message arguments; exact =0 and =1 cases; the
   hash sign inside a plural case stands for the number
+
+## S13700
+- title: The MQM Error Typology
+- publisher: MQM Council
+- url: https://themqm.org/error-types-2/typology/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: seven top dimensions; Core as the comparable subset; choose
+  granularity to suit the setting
+
+## S13701
+- title: Arabic grammar, numerals section
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Arabic_grammar
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: numerals 1 and 2 as adjectives; polarity for 3 to 10; 11 to 19
+  accusative singular; 20 to 99 units before tens; ordinals agree; verb
+  agreement differs between verb-first and subject-first order; large
+  numbers are written as figures in practice
+
+## S13702
+- title: Translation memory
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Translation_memory
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: exact, in-context and fuzzy matches; fuzzy percentages are
+  not comparable across systems; automatic substitution repeats an old
+  mistake; manual maintenance is needed
+
+## S13703
+- title: Acceptance sampling
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Acceptance_sampling
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: single sampling plan of sample size and acceptance number;
+  AQL and operating characteristic; 100 per cent inspection does not
+  guarantee conformity; ISO 2859-1 and ANSI/ASQ Z1.4 name attribute plans
+
+## S13704
+- title: Arabic diacritics
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Arabic_diacritics
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: full vowel marks in religious texts, children's and learners'
+  books; added to a single word where meaning is ambiguous; alif madda is
+  one letter, never two alifs
+
+## S13705
+- title: CLDR dates data for ar-AE (Gregorian)
+- publisher: Unicode CLDR
+- url: https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-dates-full/main/ar-AE/ca-gregorian.json
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Gulf month names; full date pattern EEEE، d MMMM y; short time
+  h:mm a; day periods ص and م; direction marks inside numeric dates
+
+## S13706
+- title: Arabic Layout Requirements, sections 6.1.3, 6.1.4, 7.2.5 to 7.3
+- publisher: W3C Internationalization Working Group
+- url: https://www.w3.org/TR/alreq/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: separators by digit family; percent and currency beside the
+  number; kashida against tatweel; excess kashida spoils colour; stretching
+  is not equal between letters
+
+## S13707
+- title: XLIFF Version 2.1, translation candidates module
+- publisher: OASIS
+- url: https://docs.oasis-open.org/xliff/xliff-core/v2.1/xliff-core-v2.1.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: match carries similarity, matchQuality and matchSuitability;
+  a processor must use matchSuitability to order matches when given
+
+## S13708
+- title: UAE fact sheet (Arabic page)
+- publisher: The Official Platform of the UAE Government (u.ae)
+- url: https://u.ae/ar/about-the-uae/fact-sheet
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Arabic forms of the honorific and name of the President and of
+  the two earlier Presidents; the invocation set off by dashes after a
+  deceased ruler's name; short reference with سموه; the state's full name
+
+## S13709
+- title: Frequently Asked Questions (shipping address format)
+- publisher: Emirates Post Group
+- url: https://www.emiratespost.ae/faq
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: shipping format to the UAE is recipient, PO Box, physical
+  address, emirate, phone, no postcode line (read via a search summary;
+  the page itself gave a bot challenge)
+
+## S13710
+- title: Geospatial data in transportation and route planning (Makani)
+- publisher: The Official Platform of the UAE Government (u.ae)
+- url: https://u.ae/en/information-and-services/transportation/Technology-in-transportation/geospatial-data-in-transportation
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Makani is a smart addressing system; each building gets a
+  unique 10-digit number usable to search on Google and Here maps
+
+## S13711
+- title: Open Data for Makani
+- publisher: Dubai Municipality
+- url: https://www.dm.gov.ae/open-data/open-data-for-makani/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Dubai Municipality is the official source of Makani data;
+  free to use as geo-tagging; selling the data is not allowed
+
+## S13712
+- title: Makani App
+- publisher: Dubai Municipality
+- url: https://www.dm.gov.ae/makani-app/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Makani adopted in Ajman, Umm Al Quwain, Fujairah and Ras Al
+  Khaimah (read via a search summary; page body was an image)
+
+## S13713
+- title: Al-Azi (UNESCO intangible cultural heritage) and UAE culture
+- publisher: Abu Dhabi Department of Culture and Tourism; u.ae
+- url: https://abudhabiculture.ae/en/unesco/intangible-cultural-heritage/al-azi-unesco
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Al-Azi recited in call and response without drums,
+  inscribed 2017 for urgent safeguarding; Taghrooda as a poetry duel
+  (read via search summary)
+
+## S13714
+- title: Languages supported; Create a glossary; Translate text
+- publisher: DeepL
+- url: https://developers.deepl.com/docs/getting-started/supported-languages
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Arabic for text and glossaries; formality checked on the
+  target only and failing for unsupported targets; check /v3/languages
+  (read via search summary)
+
+## S13715
+- title: Creating and using glossaries (Advanced); Language support
+- publisher: Google Cloud
+- url: https://docs.cloud.google.com/translate/docs/advanced/glossary
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Arabic in translation LLM and adaptive translation;
+  glossaries with adaptive requests; contextual_translation_enabled;
+  10,485,760-byte glossary file limit; Arabic-English custom model
+  (read via search summary)
+
+## S13716
+- title: Zero VAT rated supplies (Arabic); VAT for business (Arabic)
+- publisher: Federal Tax Authority, through u.ae; Ministry of Finance
+- url: https://u.ae/-/media/Information-and-services/Finance-and-Investment/VAt-guidelines/Zero-VAT-rated-supplies-Ar.pdf
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: zero-rated supplies stay taxable at 0 per cent; exempt
+  supplies lose input-tax recovery; standard rate five per cent (read
+  via search summary)
+
+## S13717
+- title: Monitoring of Health Advertisements
+- publisher: Ministry of Health and Prevention
+- url: https://mohap.gov.ae/en/services/monitoring-of-health-advertisements
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: MOHAP is the competent authority; listed violations:
+  no approval or licence, no licence number or expiry date (read via
+  search summary; press report on EDE and influencers is secondary)

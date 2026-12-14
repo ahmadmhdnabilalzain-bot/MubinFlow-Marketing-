@@ -96,3 +96,20 @@ pool of two, keys `sahaab-p1-a1` to `sahaab-p6-a1`, webhook verified,
 storage within seven days, a stop at "ready for release": the clinic's
 Dr Reem and compliance clear every image first, and the regulator's
 advertising approval is the client's (`compliance`, `healthcare`).
+
+## Choosing
+
+Pick how much to automate by the volume and the risk:
+
+- Under about ten pieces, each unique: no pipeline; a plan and a
+  checklist.
+- A repeated format (many sizes or languages): a pipeline as a
+  specification, with accept rows per asset and a release gate.
+- Anything public: the gate, always; a person releases.
+- Anything paid and unattended: no. Paid calls are confirmed per plan.
+- Near alternative: schedule posts automatically. Wrong for this
+  agent; the gate holds release.
+
+## Decision rule
+
+Automate the queue and the check, never the release or the spend.

@@ -72,6 +72,16 @@ allowed, and each rating cites a mark.
 8. **Count**: attempts used, and the share that passed at first
    attempt ([share](first-attempt-share.md)).
 
+## Choosing
+
+- **Side by side with the exact pieces to beat**: every social piece
+  before it goes to the client; equal fails (4ez).
+- **Blind run** ([run a blind comparison](run-a-blind-comparison.md)):
+  a separate check for taste; does not replace this one.
+- **Rule:** the same content type and the same dimension, piece by piece;
+  a better average does not pass a worse dimension.
+- **Trap:** comparing with a rival's average post, not its best.
+
 ## Decision points
 - A dimension nobody on the beat list does well (no rival has a voice
   at all): ours is compared with the library's studied piece for that

@@ -1,6 +1,6 @@
 # Dialogue
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 Use when two or more voices speak in one file: a customer and an
 advisor, a host and a guest, an overheard conversation.
@@ -50,6 +50,44 @@ the pool is full [S1].
 6. Listen for two failure modes: a line delivered in the wrong voice's
    manner, and a pause that is too long between inputs. Fix the first by
    re-taking; the second by trimming in the edit [judgment].
+
+## Settings the reference adds (read 2026-12-14)
+
+From the vendor's reference [S14608]:
+
+- `clone_strength`: the vendor recommends 0 for most uses and 0.5 as
+  the fall-back if a professional clone drifts; it applies only to
+  professional clones tuned for v4. A stock voice ignores it.
+- Splitting a long scene: `previous_request_ids` puts the closest
+  take last; `next_request_ids` puts the closest first. To re-take a
+  middle exchange, pass the take before and the take after, up to 3
+  each, so the join keeps its pace.
+- `audio_effects` cost nothing extra. A reverb with `send_level`
+  above 0, or any non-zero `pan`, makes stereo, and the call is
+  refused with 400 for `ulaw_*`, `alaw_*` and `pcm_*` formats; pick
+  mp3 or wav for those. An unknown effect id returns 404 naming the
+  field. The catalogue is `GET /v1/audio-effects/catalog`.
+- Reverb adds a tail of up to several seconds after the last word:
+  trim the file, or the loop point of a video will drift.
+- `output_format`: mp3 at 192 kbps needs Creator or above; PCM and
+  WAV at 44.1 kHz need Pro or above.
+- `enable_logging: false` (zero retention) is enterprise only; do not
+  send it on the agency's plan and expect it to work.
+- `language_code` is ignored for a model that does not support it,
+  and is not supported on multilingual v2.
+
+## Choosing
+
+- A two-person phone-call ad of 20 seconds: one dialogue call, with
+  the `phone` filter preset instead of an edit pass.
+- A six-minute staged conversation: separate scenes of whole
+  exchanges with request-id stitching; one call past 2,000
+  characters ends early.
+- Two speakers where one must be a cloned client voice: speech calls
+  per voice, assembled, so consent per voice is recorded one by one
+  ([terms and rights](terms-and-rights.md)).
+- A narrator with one quoted line: plain speech with a second voice
+  for the quote, not dialogue.
 
 ## When not to use it
 

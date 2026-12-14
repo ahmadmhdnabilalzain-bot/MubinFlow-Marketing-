@@ -1,6 +1,6 @@
 # Sound is half the piece
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 A top-five film is heard as much as seen. A piece with a music bed
 alone is unfinished and is not accepted as a finished film: its
@@ -18,17 +18,17 @@ absent:
 1. Music with a licence. Cleared for the account type and the use:
    the music file of the video-production pack decides. ElevenLabs
    describes its music as cleared for nearly all commercial uses on
-   paid plans [S4]; the host confirms the plan and records the licence
+   paid plans [S4][S17624]; the host confirms the plan and records the licence
    with the file.
 2. Designed effects for each action on screen: each visible action
    (a pour, a cup set down, a door, a footstep, a button) has a sound
    placed at its frame. Effects come from sound-effect requests
-   (0.5 to 30 seconds [S3]), or from licensed library material in the
+   (0.5 to 30 seconds [S3][S17623]), or from licensed library material in the
    edit. They are layered and placed in editing.
 3. Room tone: a quiet bed of the place (a cafe's low murmur, an
    air-conditioned room, outdoor air) under the whole piece so cuts
    do not drop to silence. A looped ambience is one effect piece
-   with `loop` [S3].
+   with `loop` [S3][S17623].
 4. Voice where the idea needs it: a voice-over or spoken line from
    voice.md; with music and effects the voice stays clear
    (speech over music is measured, `docs/standards/quality-bar.md`).
@@ -87,3 +87,17 @@ all present is held.
 - Effects that do not match the action's timing.
 - Music with no licence record.
 - Generated clip sound left on under a voice-over.
+
+## Choosing
+
+- Count the layers first (music, effects, room tone, voice), then count
+  the pieces they make; when the count passes the plan's estimate,
+  licensed library effects come first and only the gaps are generated.
+- A food or beauty piece: effects at the action's frame and a quiet room
+  tone matter more than music; a property piece: space and doors.
+- A piece with a voice-over: the voice stays clear, so music is a sparse
+  bed and generated clip sound is off.
+- Music alone never finishes a piece; the agent holds it and names the
+  missing layers rather than accepting.
+- Never generate a long ambience for a short need: ask the slot's
+  length plus a tail, and loop in the edit.

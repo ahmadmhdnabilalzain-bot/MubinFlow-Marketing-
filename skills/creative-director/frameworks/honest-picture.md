@@ -114,3 +114,34 @@ own villa with a staff member.
   cut differs in sense from the transcript of the original.
 - A generated person on a testimonial or doctor page. Detect: no consent
   and no name.
+
+## What the sources add, read 14 Dec 2026
+
+- The ICC code requires truthful, honest ads, and its 2024 edition
+  addresses influencer marketing, AI, environmental claims and children
+  [S84]. Meta's ad standards and Google's misrepresentation policy
+  both set rules against misleading ads [S13410][S13411]; read the
+  page of the day before a composite or generated picture runs.
+- Platform labels and content credentials mark AI content [S47][S48];
+  YouTube asks for a disclosure of generated content [S24].
+- UAE media content standards and the permit rules govern what may be
+  shown to the public [S31][S50].
+
+## Choosing
+
+- Record picture (a real job, a real result): fits testimonials and
+  case films. Near alternative, staged or reconstructed: label it.
+- Illustration or diagram: fits abstract claims; not proof.
+- Generated image: fits an idea; never evidence of a job or a result.
+- Label by wording, place and time: fits any picture that could be read
+  as a record; the label sits on the asset, not in a footnote.
+- Edit a quote: only if the meaning is unchanged and the speaker
+  approves.
+
+## More traps
+
+- A before-and-after for a service with a visible result that is not
+  typical.
+- A generated customer face as a testimonial.
+- A caption that implies a location or a date the picture does not
+  show.

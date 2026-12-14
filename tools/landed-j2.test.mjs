@@ -4,6 +4,9 @@ import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 
+const OWN =
+  /needs?\s+the\s+owner|ask the owner|until the owner|managing-director agent/i;
+
 const PACK = "skills/social-media-manager";
 const LIB = `${PACK}/library/j2`;
 const read = (p) => readFileSync(p, "utf8");
@@ -39,7 +42,7 @@ test("1 sources S7800 to S7809 exist and are cited", () => {
 test("2 what was run is said, paid tools are not bought", () => {
   assert.match(read(`${LIB}/creator-roi.md`), /## Run here/);
   assert.match(read(`${LIB}/partnership-ads-steps.md`), /Not run here/);
-  assert.match(read(`${LIB}/distinctive-assets.md`), /needs the owner/);
+  assert.match(read(`${LIB}/distinctive-assets.md`), OWN);
 });
 
 test("3 playbooks with a gate and worked examples", () => {

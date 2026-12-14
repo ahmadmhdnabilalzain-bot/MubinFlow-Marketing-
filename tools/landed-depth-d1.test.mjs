@@ -10,10 +10,17 @@ const DEEPENED = {
   [SMM]: ["playbooks/platform-youtube.md", "playbooks/platform-gbp.md",
     "playbooks/platform-linkedin.md", "frameworks/best-time-to-post.md",
     "frameworks/hashtags-and-keywords.md", "frameworks/social-metrics.md",
-    "frameworks/format-by-kpi.md", "frameworks/hooks.md"],
+    "frameworks/format-by-kpi.md", "frameworks/hooks.md",
+    "playbooks/platform-instagram.md", "playbooks/platform-tiktok.md",
+    "playbooks/platform-pinterest.md", "playbooks/platform-facebook.md",
+    "playbooks/platform-threads.md", "playbooks/platform-snapchat.md"],
   [CM]: ["playbooks/reply-to-reviews.md",
     "playbooks/moderate-spam-and-abuse.md",
-    "playbooks/handle-complaints.md", "frameworks/moderation-ladder.md"],
+    "playbooks/handle-complaints.md", "frameworks/moderation-ladder.md",
+    "frameworks/instagram-controls-and-spam-folder.md",
+    "frameworks/whatsapp-economics-and-policy.md",
+    "frameworks/platform-reply-rules.md",
+    "frameworks/response-windows.md"],
 };
 
 test("every deepened file has a Choosing part and stays under 300", () => {
@@ -35,13 +42,14 @@ function block(src, n) {
 
 test("own sources S12000 to S12019 carry a url and a read date", () => {
   const smm = read(`${SMM}/sources.md`);
-  for (let n = 12000; n <= 12019; n++) {
+  for (let n = 12000; n <= 12022; n++) {
     const b = block(smm, n);
     assert.match(b, /- url: https:\/\//);
     assert.match(b, /- retrieved: 2026-12-14/);
   }
   const cm = read(`${CM}/sources.md`);
   for (let n = 12006; n <= 12010; n++) block(cm, n);
+  for (let n = 12020; n <= 12022; n++) block(cm, n);
 });
 
 test("score tables exist for both packs", () => {
@@ -55,7 +63,7 @@ test("evals hold at least 3 questions per deepened file", () => {
   const sets = [["evals/social-media-manager/d1-questions.md", SMM],
     ["evals/community-manager/d1-questions.md", CM]];
   for (const [path, pack] of sets) {
-    const s = read(path);
+    const s = read(path) + read(path.replace("questions", "questions-2"));
     for (const f of DEEPENED[pack]) {
       const n = s.split(`File: ${f}`).length - 1;
       assert.ok(n >= 3, `${f}: only ${n} questions`);

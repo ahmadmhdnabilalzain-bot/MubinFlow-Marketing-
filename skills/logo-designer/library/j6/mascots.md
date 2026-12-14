@@ -8,7 +8,7 @@ Use it when the brief asks for a character, or when the field scan
 shows a category (children, food, play, support, sport) where a
 character does work no symbol can. A mascot represents a group, a
 product or a body with a public identity, often as a fictional
-spokesperson [S8210]. Read [mark types](mark-types.md) first: a
+spokesperson [S8210][S19103]. Read [mark types](mark-types.md) first: a
 mascot is chosen by facts, not by charm.
 
 ## Rule

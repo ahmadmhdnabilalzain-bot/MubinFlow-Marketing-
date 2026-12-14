@@ -96,3 +96,51 @@ a new campaign went live without UTMs; fix link register and annotate.
 - Treating a pass as proof; checks catch faults, not strategy errors.
 - Letting a model summarise a table without re-adding totals; see
   [AI in analysis](llm-assisted-analysis.md).
+
+## Test 8 settled, read and run 2026-12-14 [S14127]
+Analytics Help says purchase events with the same transaction ID are
+deduplicated, the ID must be unique per order (an order confirmation
+number works), it must carry no information that identifies a customer,
+an empty string is treated as one ID so all such purchases collapse into
+one, and a tag that sends the same ID for different orders undercounts
+key events [S14127]. So two faults look different:
+- Duplicates not removed (no ID, or ID differs each firing): revenue is
+  too high.
+- Over-removed (empty or static ID): revenue and counts too low.
+A short `node` check on an invented six-row extract (T1, T2, two empty,
+T2 again, T3) gave 3 distinct IDs, 1 duplicate row and 2
+empty-ID rows, AED 200 of value at risk. Run the same check on each
+export: count distinct IDs, repeated IDs and empty IDs, and compare
+distinct IDs to the store's order count.
+
+## Decision rules
+1. **Block on a fail, caveat on a warn.** A fail in tests 1 to 6 blocks
+   the report; tests 7 to 14 give a caveat with the share affected.
+2. **Tolerances are quoted from the shared table**, never retyped.
+3. **Order of operations**: completeness, freshness, duplicates, then
+   reconciliation; a reconciliation on incomplete data wastes the run.
+4. **A fix is dated**: the day a tag was repaired is annotated; earlier
+   data keeps its caveat.
+5. **Never delete a row to pass a test**; flag it.
+
+## Traps
+- Counting rows where the unit is orders.
+- A reconciliation within tolerance because two errors cancel; check
+  the daily pattern.
+- Excluding internal traffic by IP while staff use mobile data.
+- Passing (not set) under 5 per cent on a total while one campaign is
+  entirely unset.
+- A transaction ID with the customer's email in it.
+
+## Choosing
+- Daily subset: fits every pull; the full battery fits audit and month
+  close.
+- Row-level duplicate check: fits exports with an ID; a total-level
+  reconciliation is the near alternative when only totals exist.
+- Automated gate: fits recurring pipelines; a manual run fits a
+  one-off analysis.
+- Platform UI comparison: fits spend; the store's orders fit revenue.
+Choose the test by what can break at that stage and what a wrong
+number would cost.
+
+Sources: [S14127].

@@ -75,3 +75,12 @@ Numbers are starting points. [judgment]
   about -14 LUFS. Why: -23 to -14 needs about 9 dB less peak-to-loudness ratio,
   which gain cannot give (loudness-standards.md).
 - Junior: raises the broadcast file's gain by 9 LU and limits it.
+
+## Choosing
+
+Craft practice [judgment]; confirm against the brief.
+
+- Each case shows the senior choice: take the one that fits the brief's
+  claim and the cheapest sufficient fix; do not copy the numbers.
+- When your case matches none, return to the method files and decide by
+  the rule order named there.

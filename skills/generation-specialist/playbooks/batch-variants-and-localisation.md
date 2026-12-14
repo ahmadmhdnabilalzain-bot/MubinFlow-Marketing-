@@ -16,6 +16,16 @@ The accepted anchor (still or film), the variant matrix from the brief, the
 placement list from `platform-specs`, the Arabic and English copy from the
 Copywriter and Arabic Editor, the reserve.
 
+## Choosing
+
+- First wave of 3 to 5 variants on two real axes; the rest only after
+  the first wave is accepted and read.
+- Reframe or outpaint to a new ratio: where the subject survives;
+  re-make from the anchor only when crop and extend fail the accept rows.
+- Language versions: Arabic and English laid by the renderer, not drawn.
+Near alternative: cosmetic copies (colour or crop alone); not allowed,
+they test nothing.
+
 ## Steps
 
 1. Fix the anchor first. One accepted anchor per concept; nothing varies

@@ -73,8 +73,11 @@ whole body in frame.
 - Research lifters (video to body model): MotionBERT code is
   Apache-2.0 [S741]; 4D-Humans and WHAM code is MIT but both need
   the SMPL body model downloaded after registering [S742][S743].
-  Read the SMPL terms before any commercial job [unverified];
-  until then, study only.
+  The SMPL licence, read 2026-12-14, grants non-commercial
+  research, education and non-commercial artistic use only, forbids
+  use in a commercial product or service, and sends commercial use
+  to a separate licence through Meshcapade [S19007]; so for a paid
+  job these lifters are study only.
 - OpenPose is licensed for non-commercial research only [S744]: do
   not use it.
 
@@ -131,7 +134,10 @@ Traps:
 - Different rest poses (A-pose vs T-pose): arms twist; correct the
   rest pose offset before baking.
 - Wrist and spine twist flip at 180 degrees: use quaternions or
-  filter with Euler Discontinuity Filter [unverified].
+  filter with the Euler Discontinuity Filter, operator
+  `graph.euler_filter` ("Fix large jumps and flips in the selected
+  Euler Rotation F-Curves"), present in 5.3.1; not run, as it needs
+  a Graph Editor context [S13920].
 
 ## Cycles: walk, run, idle
 

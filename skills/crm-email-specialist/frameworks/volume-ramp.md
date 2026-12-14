@@ -38,8 +38,8 @@ reply. So the order is people first, volume second.
   the cause, and tell the performance lead.
 - Weekends and Fridays: the UAE week runs Monday to Friday. Do not
   raise volume on a Friday; read the weekend with the lowest step.
-- Sending stays off until the owner turns it on. The plan is a
-  document and a dry run. It is not a send.
+- Sending stays off until the client's authorised user releases it.
+  The plan is a document and a dry run. It is not a send.
 
 ## When the standard move is wrong
 
@@ -61,7 +61,7 @@ inside the same day: it steers the next day's step [S113].
   the platform's deferral count for gmail.com [S1][S113]. Lines:
   under 0.10 per cent, never 0.30 per cent [S1][S2].
 - Yahoo and AOL: the complaint feedback loop and the Sender Hub
-  checks the platform exposes, and the deferral count [S3].
+  checks the platform exposes, and the deferral count [S3][S16202].
 - Outlook and Hotmail: SNDS for the IP and the junk-report
   programme, plus the deferral count [S114][S4].
 - All providers: hard bounces, unsubscribes per 1,000 delivered
@@ -92,18 +92,33 @@ A launch is a ramp inside one day. Rules [judgment]:
 
 ## Raising a WhatsApp tier: the 100,000 steps
 
-Tiers cap unique business-initiated recipients in a rolling 24
-hours: 250, 2,000, 10,000, 100,000, unlimited [S14]. Plan the rise
-as a ramp too [judgment, rule of thumb until the page is re-read]:
+Read 2026-12-14 [S17900]. The limit caps unique people messaged
+outside a service window in a moving 24 hours, set per business
+portfolio and shared by every number in it: 250, then 2,000, 10,000,
+100,000, unlimited. The first step to 2,000 needs verification (the
+business, or the partner that onboarded it) or 2,000 delivered
+messages to unique numbers in 30 days on high-quality templates.
+After that the rise is automatic, one level within 6 hours, when
+quality is high and at least half the current limit was used in the
+last 7 days. Plan the rise as a ramp too:
 
-1. Ask for the rise early, with verification complete and the number
-   quality green; a business on the 10,000 tier plans to send at
-   least about half the cap (5,000 unique) on several days in a week.
+1. There is no request button after 2,000: use half the limit on
+   unique people, on some day in each 7, with green quality. At the
+   10,000 tier that is 5,000 unique people in a week. Verified
+   figures, not a rule of thumb.
 2. Never plan a day above the tier. At 10,000 a day, 240,000 contacts
    take 24 days; at 100,000 a day they take 3 days.
-3. A message that is blocked, reported or muted costs quality more
-   than the next message earns [S14][S46].
-4. Do not buy volume from a provider promising a higher tier.
+3. One number can use the whole portfolio limit; give a second
+   number's campaign its own share in the plan.
+4. A new or paused template is paced: sent to an unstated threshold,
+   then held until feedback; bad feedback drops the held messages
+   (error 132015) [S17901]. Send the template to a small group days
+   before a launch. A message blocked, reported or muted costs
+   quality more than the next message earns [S46].
+5. A person at their marketing cap fails with 131049: wait 24 hours,
+   never loop the retry [S17902].
+6. Do not buy volume from a provider promising a higher tier: the
+   tier follows quality and use, not payment.
 
 ## Ramp table for 500,000 and more a day
 
@@ -128,3 +143,54 @@ New domain, 24,000 consented contacts, 3,100 clicked in 90 days.
 Day 1: 1,000 of the clickers. Day 2: 1,500. Day 3: 2,250 (the rest of
 the clickers by day 4). Day 5 on, opened tier at the same step size.
 The full list is reached in the third week if all steps stay green.
+
+## What the three providers publish, read 2026-12-14
+
+- Google [S16200][S16201]: over 5,000 a day to personal Gmail needs
+  SPF, DKIM (1024 bits or more) and DMARC, an aligned From, a PTR
+  that matches the IP, TLS and one-click headers (`List-Unsubscribe`
+  with one HTTPS URL, `List-Unsubscribe-Post: List-Unsubscribe=
+  One-Click`) on marketing mail. Spam rate under 0.10, never 0.30.
+  Enforcement has ramped since November 2025: temporary then
+  permanent rejections. Its own ramp advice: a consistent rate not
+  bursts, no sudden doubling without history, a changed format or
+  header structure ramped as its own segment, and a drop in volume
+  when bounces or deferrals start. Meeting the rules does not
+  guarantee delivery.
+- Yahoo [S16202]: bulk senders need SPF and DKIM, DMARC at least
+  p=none and passing, one-click unsubscribe honoured within 2 days,
+  spam rate under 0.3 per cent of inbox mail. It asks for separate
+  IPs or DKIM domains per mail type and a list that matches the
+  frequency people signed up for.
+- Microsoft [S16203]: 5,000 or more a day to its consumer services
+  needs SPF and DKIM passing and a passing DMARC; failure is 550
+  5.7.515. No ramp guidance on the page read; ours applies.
+- Our ramp (50 per cent a day) is slower than Google's allows.
+  Google's "do not double" is why doubling is the ceiling, not the
+  plan. Check all of it before step 1: a ramp on a domain with no
+  PTR or no one-click header fails on day one for a reason the ramp
+  cannot fix.
+
+## Choosing
+
+- New domain, list over 5,000, launch in four weeks: the full ramp,
+  clickers first. Not a one-day blast: with no history every provider
+  judges the first volume.
+- New domain, list under 5,000: one clean batch, watched. Not a ramp:
+  the steps would be smaller than the noise.
+- Same domain, new platform, new IP: ramp the IP from step 2.
+- Same platform, domain unchanged, a quiet month: no ramp; send at
+  the last green size and read.
+- Client date cannot move: send the launch to the clicked tier and
+  tell the client the rest follows next week. Not a faster ramp.
+- Dedicated IP versus shared: below roughly 100,000 sends a month a
+  shared pool is steadier because it is never cold [judgment].
+
+## Traps
+
+- Reading only the platform's "delivered": a deferred message is not
+  delivered yet, and 4xx counts are the early warning.
+- Counting Apple Mail opens as the engaged tier.
+- Ramping transactional mail with marketing: separate streams.
+- Raising volume on the Friday before a long weekend: nobody reads
+  the Saturday signal.

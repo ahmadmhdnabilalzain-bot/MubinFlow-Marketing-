@@ -82,3 +82,25 @@ recommendation has a metric; no finding rests on one item.
 person's reading.
 
 [dash]: ../frameworks/flow-metrics.md#design-a-dashboard-from-a-log
+
+## Choosing
+
+Verified: 2026-12-14. Objectives are published and measured against
+reality [S15512]; the 80% load line and the four-week cycle are house
+rules [judgment].
+
+- Normal four-week cycle: all steps.
+- After an incident: steps 1, 4, 5 and 7 first; the rest follow.
+- Before a renewal: add step 8 for that client first.
+- Log days missing: list them and mark metrics "provisional".
+- One stage queue growing: locate the constraint before any fix.
+- A quiet period with few items: report n; do not draw trends from
+  under 10 items.
+
+## Traps
+
+- Medians without the 85th percentile; the tail is the story.
+- A rate with no guard metric; speed bought with rework.
+- Margin lines from unreconciled time.
+- A risk with no owner.
+- A promise review where everything "stayed the same".

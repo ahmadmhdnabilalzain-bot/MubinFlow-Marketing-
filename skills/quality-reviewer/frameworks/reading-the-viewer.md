@@ -19,7 +19,9 @@ sureness, or you write `held for machine check`.
   less sure answer cannot be used to dismiss a problem.
 - Neither viewer sees what you did not give it. A default sampling of
   one frame a second can miss a fault shorter than a second, and the
-  provider says so for fast motion [S11]. Its time is good to about a
+  provider says so for fast motion; its `fps` setting takes any value
+  above 0 up to 24, and an opt-in agentic mode loads frames on demand
+  (read 2026-12-14) [S18604]. Its time is good to about a
   second: a range ends before it ([range](severity-and-the-budget.md)).
 
 ## The eleven questions
@@ -46,7 +48,7 @@ stated case for attention; the creative director's review rules on
    a second), small (a finger) or in a place the sampling skips, say
    the answer does not cover it and look at the frames yourself.
 5. **A model judge has known biases**: it favours the first thing it
-   is shown, longer answers and its own kind of output [S10]. So never
+   is shown, longer answers and its own kind of output [S18605]. So never
    ask the viewer to compare two attempts; ask the fixed questions of
    each, separately.
 6. **Do not prime it.** The three attention questions are asked with
@@ -79,6 +81,31 @@ On a sample, compare your verdicts with the viewer's; the kappa
 statistic corrects raw agreement for chance [S8] (see
 [evidence](evidence-and-sampling.md)). A viewer that is always
 clean on a run is not a calm viewer: check that it was asked.
+
+## Choosing
+
+- A short product film, fine faults at stake (a finger, a label):
+  ask the host to raise `fps` for that run, not to trust the default
+  [S18604]. A higher rate costs tokens in proportion [judgment].
+- A long film, a broad summary: the default one frame a second is
+  enough; the questions are about the whole, not a frame.
+- Sound at stake (names, prices, lip match): the watch-and-hear
+  viewer, never the frames viewer.
+- A worded rubric and a reference answer help a model judge agree
+  with people (0.897 Pearson on 45 rubrics, one study [S18606]); that
+  is a reason to give the viewer the fixed questions, not a reason to
+  trust one answer.
+
+## Traps
+
+- Asking the viewer which of two attempts is better: the position
+  bias of [S18605] decides it.
+- Citing a timestamp the viewer typed in another format: ask for
+  MM:SS [S18604] and copy it.
+- Reading "clean" at 1 FPS as "no fault in the second": say it does
+  not cover it.
+- ITU pages refuse automated reads; [S3] stays at its 2026-12-06
+  reading, [unverified].
 
 ## Worked mini-example
 

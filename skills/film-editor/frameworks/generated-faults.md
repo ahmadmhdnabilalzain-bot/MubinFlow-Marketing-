@@ -1,6 +1,6 @@
 # Faults of generated footage and what an edit does with each
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 Read to name a fault you see in a generated shot and to decide whether
 the edit can hide it, must expose it as a choice, or must ask for the shot
@@ -168,3 +168,24 @@ attempt (1 or 2 per asset) and the money reserved for the piece.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Traps
+
+- Judging from a thumbnail and finding the fault in the grid still.
+- Hiding a fault with speed and then freezing the shot as the cover.
+- Treating a rate of clean shots from one model as a rule for another.
+- Fixing an Arabic-lettering fault in the edit when it was drawn wrong;
+  it is returned, not covered.
+
+## Choosing
+
+- **Cut around it** fits a fault in the first or last frames; the shot
+  is used by its fault-free window.
+- **Hide it** (speed, a graphic, a close, a dust carry) fits a small
+  fault the viewer will not look for; it does not fit a face or a hand.
+- **Expose it as a choice** fits a stylised film where the fault reads
+  as the look; it needs the director's sign-off.
+- **Return it** fits a fault in the middle of the only usable window,
+  a morph of a product, or wrong lettering.
+- **Replace the shot at equal length** fits a late fault; see
+  [picture lock](picture-lock.md).

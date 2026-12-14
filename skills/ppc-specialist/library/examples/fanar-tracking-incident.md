@@ -58,3 +58,30 @@ Claim: Meta rule raised budget on a false signal; source: billing,
 rules list, change history; action: rule off and pause 08:15 Monday,
 recommendations declined; owner: ppc-specialist; told performance lead
 and account manager; restart waits for release.
+
+## Traps in this case
+
+- **Fixing the budget before the signal.** Restoring AED 1,600 while
+  the rule is still on lets it raise the budget again; rule off first.
+- **Reading 6.4 as truth.** Meta counted 49 for a day when 24 orders
+  were real; a platform figure that doubles overnight is read against
+  orders before any decision.
+- **Re-importing the gap at once.** Imports wait 5 days and key on
+  order ID; an early import double-counts orders the platform already
+  modelled.
+- **Declining only the recommendation you dislike.** Both auto-apply
+  tips go, because either can change budget or bids unseen.
+- **Giving the developer an owner role.** Least privilege: the role
+  that fixes the tag, no billing.
+
+## Choosing
+
+- **Pause or cap.** Pause the platform whose signal is false and whose
+  rule raised spend; cap, not pause, a platform that is only slightly
+  wrong, because a pause restarts learning. Here Meta paused, Google
+  held [judgment].
+- **Who tells the client.** Cost and cause first, no refund promised;
+  the account manager sends it, the specialist supplies the numbers.
+- **Not this playbook when** spend is on plan and only the report
+  disagrees: that is a [discrepancy](../../frameworks/discrepancies.md)
+  read, not an incident.

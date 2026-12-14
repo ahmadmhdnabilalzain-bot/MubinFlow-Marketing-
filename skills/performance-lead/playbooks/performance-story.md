@@ -1,5 +1,7 @@
 # Playbook: tell the performance story
 
+Verified: 2026-12-14. A method file: no vendor setting governs it.
+
 **Trigger.** Weekly briefing to the Account Manager, monthly review,
 or the Managing Director asking for the position on an account.
 **Inputs.** `optimisation-plan`, `agency-scorecard` (for the account
@@ -67,6 +69,14 @@ Worked win (Daleel): "AED 31 per booked job against a AED 45
 ceiling, confirmed from the dispatcher sheet, not the platform. We
 use it to hold Al Ain budget while Abu Dhabi, whose technicians are
 94 per cent booked, is trimmed."
+
+## Choosing
+
+- Above goal: say so in line one, then what is paying and why.
+- Below goal: say so in line one, then the layer and the fix
+  ([diagnosis](underperformance-diagnosis.md)).
+- Small base: counts and ranges in AED, not percentages.
+- Several channels: one story, with the channel table as evidence.
 
 ## Decision rules
 

@@ -1,6 +1,7 @@
 # Lifetime value and acquisition cost under uncertainty
 
-Verified: 2026-12-13. The formulas are from the sources cited; the
+Verified: 2026-12-14 (BG/NBD note read and run). The formulas are from the
+sources cited; the
 rules of use are the agency's working rules unless tagged.
 
 Use when a client or finance asks for lifetime value (LTV) that allows
@@ -14,10 +15,12 @@ are in [spend for a target](spend-for-target.md).
 
 ## Map
 
-- Lines 22-84: LTV with decay and discounting.
-- Lines 85-115: CAC with reactivations.
-- Lines 116-130: average against marginal cost.
-- Lines 131-139: how to present the range.
+- Lines 23-85: LTV with decay and discounting.
+- Lines 86-116: CAC with reactivations.
+- Lines 117-131: average against marginal cost.
+- Lines 132-141: how to present the range.
+- Lines 142-175: customer-base models, the note read and run.
+- Lines 176-194: choosing, and traps.
 
 ## LTV with decay and discounting
 
@@ -137,3 +140,57 @@ shrinks [judgment].
    central case beside them.
 4. State the one input that would move the answer most and how it
    will be measured next.
+
+## Probabilistic customer-base models, read 2026-12-14
+
+For repeat buyers who can leave without telling you (a cafe, a
+roastery, a salon), Fader and Hardie's BG/NBD model estimates, from
+each customer's purchase count, last purchase date and age, how many
+more purchases to expect and the chance the customer is still active;
+the author's note shows how to fit it in a spreadsheet [S14330]. Use
+it when you hold a transaction log of at least 12 months and a few
+hundred repeat customers [judgment on size]. It is the wrong tool for
+subscriptions with a known end date (use cohort survival) and for
+one-off purchases (nothing to model).
+
+### What the note itself says, read and run on 2026-12-14
+
+The author's note (PDF) needs three facts per customer: x repeat
+transactions in the period (0, T], the time tx of the last one, and
+T, the time the customer has been observable [S19514]. Four
+parameters (r, alpha, a, b) are fitted to the whole base; the note's
+CDNOW example gives r 0.243, alpha 4.414, a 0.793, b 2.426 in weeks.
+Its equation (3) gives the expected purchases in the next t weeks for
+one customer. I coded it and ran customer 0001 (x 2, tx 30.43, T
+38.86, t 39): 1.23 purchases, against the note's "1.2" [S19514].
+The chance the customer is still active, from the same model, was
+0.73 for that customer. Traps the note's setup implies:
+- A customer with x = 0 has no recency, and the model gives chance
+  active 1.0; do not report "still active" for people who never
+  repeated [judgment from the formula].
+- The expectation needs a above 1; a fit with a at or below 1 breaks
+  the formula, so check the fitted a before forecasting.
+- Time is in the unit the fit used (weeks in the note); mixing days
+  and weeks gives nonsense.
+- The note's data are first-time buyers of one site in one quarter;
+  a base mixed from several launches violates its assumptions.
+
+## Choosing
+
+- Under 100 customers or under 6 months: a plain cohort table with
+  the range from the file above; no model.
+- Retail or food with repeat purchase, 12 months of orders: BG/NBD
+  for expected purchases, times margin per order, discounted.
+- Contract clients (retainers, memberships): survival by start
+  month; LTV is margin times expected months.
+- Always show LTV to CAC as a range; payback in months is the
+  figure a client can check against cash.
+
+## Traps
+
+- Fitting a model to a year that included a launch discount: the
+  repeat rate is inflated.
+- Averaging LTV across a mix of one-off and loyal customers: report
+  by segment.
+- Quoting an LTV that needs a retention figure from a benchmark
+  rather than the client's own cohort.

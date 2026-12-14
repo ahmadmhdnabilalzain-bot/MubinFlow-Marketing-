@@ -1,5 +1,9 @@
 # New brand, several platforms: the split and the test design
 
+Verified: 2026-12-14. Platform pages read 2026-12-14: Google [S18202],
+Meta [S18201], TikTok [S18213]; the split arithmetic is the agency's own
+method.
+
 Use when a brand with no channel history gets one monthly figure and
 the client wants Google, Meta, TikTok (or more) from day one. Not for
 a brand with two or more months of channel data: use marginal returns
@@ -14,11 +18,13 @@ checks, then call the rest a test.
    budget for a channel = results it needs x the cost per result you
    expect there. The results needed are planning inputs, not
    rules. Google's help says to judge a strategy over a period with
-   at least 30 conversions: an evaluation guide, not a start
-   condition [S4003][S4001]. Meta says an ad set leaves learning
+   at least 30 conversions, a month or longer, and 50 for Target ROAS:
+   an evaluation guide, not a start condition [S18202][S4003].
+   Meta says an ad set leaves learning
    after about 50 results in the week after a significant edit
-   [S4004]; TikTok says volatility falls after about 25 results or
-   7 days [S4005]. Both are learning guides, not minimums to run.
+   [S18201] (Shops ads: 17 website and 5 Meta purchases); TikTok
+   says volatility falls after about 25 results or 7 days [S18213].
+   Both are learning guides, not minimums to run.
    Quote each as the platform's page words, never as a rule.
    Use the pack's expected cost per result for the sector,
    or the allowable CPA if none, as the price.

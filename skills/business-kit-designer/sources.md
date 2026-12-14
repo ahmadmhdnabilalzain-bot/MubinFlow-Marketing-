@@ -1114,3 +1114,132 @@ those opened again for this pack are listed.
 - tier: P
 - supports: signature steps for new and classic Outlook, web and Outlook.com;
   use Word for tables
+
+## S13210
+- title: Edit & view text from right to left
+- publisher: Google Docs Editors Help
+- url: https://support.google.com/docs/answer/65166
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: always-show right-to-left controls setting; Docs paragraph
+  and table column-order direction; Sheets sheet and cell direction
+  and auto-flip; Slides paragraph direction
+
+## S15813
+- title: International standard paper sizes (ISO 216)
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/ISO_216
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: A, B and C series, 1 to root 2 ratio, A4 210 by 297 mm, C series
+  for envelopes, A4 folds to A5 fits C5
+
+## S15814
+- title: Business card
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Business_card
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: no standard size; 85 by 55 mm common; payment
+  card 85.60 by 53.98 mm; bleed example
+
+## S15815
+- title: Bleed (printing)
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Bleed_(printing)
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: metric bleed 2 to 5 mm, standard about 3 mm, large format extra
+  6.35 mm, die-cut 6 mm
+
+## S15816
+- title: Envelope
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Envelope
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: DL from DIN Lang, 1920s origin; envelope size families
+
+## S17200
+- title: Change the size of your slides
+- publisher: Microsoft Support
+- url: https://support.microsoft.com/en-us/office/change-the-size-of-your-slides-040a811c-be43-40b9-8d04-0de5ed79987e
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Standard 4:3, Widescreen 16:9, Custom; 16:9 default for
+  new presentations; size applies to that presentation only
+
+## S17201
+- title: Generating a QR Code; Error correction feature
+- publisher: Denso Wave, QRcode.com
+- url: https://www.qrcode.com/en/howto/generate.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: a margin is required around the code; decorated or
+  distorted codes may not read; level M 15 per cent most chosen
+
+## S17202
+- title: Word 2007 HTML and CSS rendering in Outlook 2007
+- publisher: Microsoft Learn
+- url: https://learn.microsoft.com/en-us/previous-versions/office/developer/office-2007/aa338201(v=office.12)
+- published: 2006
+- retrieved: 2026-12-11
+- tier: P
+- supports: Outlook draws HTML mail with the Word engine; not re-read
+  on 2026-12-14 [unverified]
+
+## S17203
+- title: Perfect binding vs saddle stitch
+- publisher: Walton Press
+- url: https://waltonpress.com/perfect-binding-vs-saddle-stitch/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: saddle stitch best at 64 pages or fewer; multiple of
+  four, covers included; limit moves with the paper
+
+## S17204
+- title: Saddle stitch books
+- publisher: SAIC Service Bureau
+- url: https://sites.saic.edu/servicebureau/home/services/saddle-stitch-books/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: 8 to 60 pages recommended, 100 maximum on thinnest
+  paper; four page places per folded sheet; one file page per page
+
+## S17205
+- title: Book spine width calculator
+- publisher: PrintNinja
+- url: https://printninja.com/spine-width-calculator/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: spine set by page count, paper stock and cover choice;
+  a wrong spine leaves gaps or wraps artwork
+
+## S17206
+- title: Gmail attachment size limit
+- publisher: Google, Gmail Help
+- url: https://support.google.com/mail/answer/6584
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 25 MB limit for personal Gmail accounts
+
+## S17207
+- title: International Article Number (EAN)
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/International_Article_Number
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: GTIN-13 check digit is modulo 10 with alternating weights
+  3 and 1; last data digit has weight 3; quiet zone is required

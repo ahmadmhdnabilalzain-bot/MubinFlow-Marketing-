@@ -1,6 +1,6 @@
 # The UAE angle for the Quality Reviewer
 
-Verified: 2026-12-13
+Verified: 2026-12-14
 
 People, calendar and language in general are in
 [uae-market](../uae-market/SKILL.md); advertising law and platform
@@ -9,7 +9,8 @@ changes when you review a generated picture, shot, design or film for
 an audience in the Emirates. Each custom below carries its own tag:
 a source, [judgment] or [unverified]. Where the brand sheet or the
 client's person says otherwise, theirs governs. The official pages
-read (Abu Dhabi's tourism site, 2026-12-13) describe visitor courtesy,
+read (Abu Dhabi's tourism site, re-read 2026-12-14 [S18620]) describe visitor
+courtesy,
 not a rule for advertising; a stricter client brief wins.
 
 ## The cultural check, in four questions
@@ -41,9 +42,12 @@ Ask them of every asset that shows a person or a place. A "no" or an
    offering or taking food or a gift is avoided where the shot allows
    [unverified: no page read]; no pointing the sole of a foot [unverified:
    no page read]. Contact between a man and a woman is more
-   conservative than between two men or two women; a male visitor does
-   not offer his hand to an Emirati woman, and some Arab men may not
-   shake a woman's hand [S4001]. So for a mixed pair show a smile, a
+   conservative than between two men or two women; a male visitor should not
+   take
+   the initiative to shake an Emirati woman's hand, she makes it clear
+   if she expects one, and some Arab men may not shake a woman's hand;
+   a smile is always accepted [S4001][S18620]. So for a mixed pair show a
+   smile, a
    nod, a hand on the chest or a word [judgment]; show a handshake
    only where the brand sheet or the client's person says it is right.
    Public intimacy: leave it out of a mass-audience shot [judgment].
@@ -126,6 +130,30 @@ Ask them of every asset that shows a person or a place. A "no" or an
   transcriber's reading, not the voice's.
 - A bilingual piece is two compositions when one frame is crowded;
   the same offer must read the same in both languages.
+
+## Choosing
+
+- A mass-audience reel or poster: the conservative reading of each
+  question; leave out contact, alcohol and national dress.
+- A brand whose sheet shows the dress or the greeting: the sheet
+  governs, once the client's person has confirmed it in writing.
+- A scene of a business meeting: the greeting is a smile or a hand on the
+  chest unless the sheet says otherwise [S18620].
+- A health, finance or property piece: the sector row first, then route
+  to compliance.
+- A campaign in Ramadan: dress and setting reviewed for the slot, before
+  it, never on the day.
+
+## Traps
+
+- Reading a visitor courtesy page as an advertising rule: the tourism
+  pages say so themselves; a stricter client brief wins [S18620].
+- Treating "some Arab men" as "all": the page gives no rule for every
+  case; the shot follows the brand sheet.
+- Accepting a close national dress because the viewer cannot name the
+  fault: the tells are [judgment; unverified against a page].
+- The earlier readings of the same pages are [S4001], [S4002] and
+  [S4003] (2026-12-13).
 
 ## Worked mini-example
 

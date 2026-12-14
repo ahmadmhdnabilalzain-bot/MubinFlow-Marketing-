@@ -39,7 +39,7 @@ divide, signal) and a rule for when they stay away from the mark.
 ## Geometric pattern from the region's craft
 
 Islamic geometric patterns are built on grids needing only ruler and
-compass, and they can frame calligraphy [S8219]. That makes them a
+compass, and they can frame calligraphy [S8219][S19106]. That makes them a
 sound base for a pattern cut from a mark's circle and angles, using the
 tradition's method (circle grid, repeat, rotate). Rules:
 
@@ -48,7 +48,7 @@ tradition's method (circle grid, repeat, rotate). Rules:
 - Do not place a pattern under sacred text or near it, or use a
   mosque or a site as a texture.
 - Keep it as structure behind the mark: it retreats to the background
-  or frames the lettering, as in the tradition [S8219].
+  or frames the lettering, as in the tradition [S8219][S19106].
 
 ## Illustration style rules
 

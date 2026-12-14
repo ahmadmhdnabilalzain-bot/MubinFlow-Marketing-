@@ -67,3 +67,15 @@ each edition 36 pages.
 A client who insists on one cheap object for a 30-page profile should not
 get back-to-back: the spine and page count make it a poor book. Offer
 two editions and a one-page bilingual capability sheet.
+
+## Choosing
+
+- Two editions: the default; a tender or bank reader who reads the
+  Arabic first. Misfit: a one-off object handed at a meeting, which
+  suits parallel pages.
+- Back-to-back binding: one object with two covers and a printer who
+  confirms the spine. Misfit: a long book with one dominant reader.
+- Parallel or facing pages: a short profile up to 12 pages. Misfit: a
+  contracting profile over 12 pages, which never uses them.
+- Digital only: a PDF with a language switch on page one, or two PDFs.
+  Misfit: a printed tender, which needs a fixed object.

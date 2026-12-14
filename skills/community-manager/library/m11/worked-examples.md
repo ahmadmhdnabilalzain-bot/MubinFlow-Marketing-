@@ -31,3 +31,19 @@ community thread, and a member's own use is not a claim the brand
 repeats. The plan uses a weekly question about opening hours and
 delivery, with clinical questions handed to a person
 ([patient enquiries](../../frameworks/patient-enquiries-and-privacy.md)).
+
+## How to use these examples
+
+Each example shows the sequence, not the numbers: ask the five need
+questions, write the nearest alternative and why it is not chosen,
+check the pinned text on the day and diarise its review. Facts that
+came from platforms were read on 2026-12-14: Channels are one-way
+[S42]; Telegram polls can be timed [S15057]; Discord events are typed
+[S15058].
+
+## Choosing (additional)
+
+- A client who asks "a group for regulars": the need sheet. Not a
+  platform name.
+- A client with morning-only cover: a channel plus the inbox. Not a
+  forum that needs same-day answers.

@@ -63,3 +63,12 @@ box and a PDF product list.
 - Put duty notices at the very top, small and plain.
 - Design tables as carefully as heroes.
 - Give a 3D product model a selecting job (variant, size, form).
+
+## Suits and does not suit
+
+- Suits: a medicines or health firm using the product's own colour, duty
+  notices small at the top, well-set tables
+- Does not suit: a brand with no product colour; health claims need the
+  regulator's rules first
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

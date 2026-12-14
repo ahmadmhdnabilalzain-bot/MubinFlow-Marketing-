@@ -64,3 +64,12 @@ a quote" and no price anywhere.
 - Colour only the words that carry the offer.
 - Keep a call button in reach on the phone.
 - Soft raised buttons are a trend: use sparingly and keep contrast high.
+
+## Suits and does not suit
+
+- Suits: a professional-service firm with an object metaphor and the first
+  step's price on the first screen
+- Does not suit: a firm that cannot show a price; soft raised buttons are a
+  trend, so use sparingly
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

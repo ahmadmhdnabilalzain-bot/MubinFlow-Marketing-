@@ -1,6 +1,7 @@
 # Playbook: monitor and maintain live sites
 
-Verified: 2026-12-06
+Verified: 2026-12-14 (certificate schedule read from the Baseline
+Requirements; S18922).
 
 **Trigger**: a site goes live (set up once), then a recurring routine
 and any alert.
@@ -14,9 +15,12 @@ and any alert.
    host; alert by email and WhatsApp to the operations-manager. Done
    when a deliberate outage test triggers the alert.
 2. **Certificate expiry**: alert at 30 and 14 days. Public certificate
-   lifetimes are shrinking: 200 days from 15 March 2026, 100 days from
-   2027 and 47 days from 2029, per one secondary report of the
-   industry ballot; automate renewal. [S114] Let's Encrypt issues
+   lifetimes are shrinking. The CA/Browser Forum Baseline
+   Requirements (read 2026-12-14) set the maximum validity of a
+   subscriber certificate at 200 days from 2026-03-15, 100 days from
+   2027-03-15 and 47 days from 2029-03-15, with the domain
+   validation reuse period falling to 200, 100 and 10 days on the
+   same dates; automate renewal. [S114][S18922] Let's Encrypt issues
    90-day certificates. [S115]
 3. **Domain expiry**: alert at 60 and 30 days.
 4. **Errors**: server error log and a front-end error report for
@@ -40,6 +44,18 @@ and any alert.
 5. Field vitals trend.
 6. Security: failed logins, new admin users, file changes.
 7. Log what you did and found.
+
+## Choosing
+
+- Uptime check every minute: fits a revenue path (checkout, booking
+  form); every five minutes fits a brochure site. Misfit: alerting a
+  person on every blip; require two failures from two places.
+- Certificate expiry alerts at 30 and 14 days: fit a 90-day
+  certificate with automatic renewal; as lifetimes fall to 47 days
+  in 2029 the same alerts must move to a few days, so write the
+  renewal window into the hand-over. [judgment]
+- A synthetic form test fits a form that must never silently fail;
+  a lead-count alert fits a form that normally gets many.
 
 ## Incident procedure
 

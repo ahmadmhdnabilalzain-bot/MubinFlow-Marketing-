@@ -78,7 +78,7 @@ timeline at the flash frame, not by ear. Glow without the compositor:
 - FOV, bob and recoil values recorded.
 - Safe on a phone: tracers at least 2 pixels wide at 1080 x 1920;
   flashes within platform flash-safety practice: no more than three
-  flashes in any one second across the full screen [unverified]; confirm
+  flashes in any one second across the full screen [S19009]; confirm
   with the platform rules.
 - Nothing realistic that could be mistaken for a real incident.
 - Cost note; sound cues marked.

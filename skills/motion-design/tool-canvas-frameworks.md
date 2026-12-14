@@ -119,6 +119,9 @@ was 840 px wide); size it to fit.
   17 MB, but two runs of the same input were not identical (PSNR 40.9 dB
   on average, 38.7 dB at worst between the two) and the file was
   181 frames, 6.033 s, with 5.97 s of audio. Fine for a timing draft.
+- Read 2026-12-14 [S17802][S17803]: Revideo 0.11.0 (MIT) and its
+  template still pin typescript 5.5.4 and vite ^4.5; the default
+  exporter makes a silent mp4 in the browser and FFmpeg adds the audio.
 - FFmpeg exporter (above): 49 to 62 s, byte-identical across two runs.
   Use it for anything that ships.
 - `outFile` must match the exporter format. Without an exporter set, a
@@ -270,3 +273,22 @@ two-line Arabic block aligns to the wrong edge [S65].
 Frame count (180 or 181: the end frame may be included), size, rate,
 audio length against video length, frames at the fade-ins (Arabic
 uncut), and two renders compared by checksum.
+
+## Choosing
+
+- Revideo or Motion Canvas: both are MIT generator-style canvas tools.
+  Revideo (a Motion Canvas fork) fits a render pipeline with variables
+  and server-side export; Motion Canvas fits an editor-assisted draft
+  where the author watches the scene while writing it. If the piece
+  carries Arabic lettering or alpha, use HyperFrames or Remotion
+  instead, or apply the padding rule above.
+- Canvas framework or HTML page: the framework when the story reads
+  naturally as "this, then that" in awaited steps (a diagram that
+  builds); an HTML page when the piece is mainly type, photographs and
+  layout, which CSS does better.
+- Draft or final: a quick draft of motion logic is where these tools
+  are strongest; a final that must match a brand's type to the pixel
+  goes to the HTML or React route.
+
+Traps: Arabic cut at the bottom for lack of padding; a scene that
+depends on wall-clock time; a version moved without a test render.

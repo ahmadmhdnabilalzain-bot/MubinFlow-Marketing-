@@ -1,5 +1,7 @@
 # The motion specification
 
+Verified: 2026-12-14
+
 Read when writing the document that turns a script, a brand sheet and
 a destination into motion. It is the agent's main output: one row per
 event, in numbers, so that a code renderer, After Effects, Motion,
@@ -156,3 +158,24 @@ Checks from the spec alone (a lint the agent runs before sending):
 - Rows that disagree with the title sheet's text or timing.
 - A spec that is a table of everything the tool can do, rather than
   what the piece needs.
+
+## Choosing
+
+- Full row-by-row specification: fits a hero piece, a piece with a
+  second editor, or any piece where the render will be judged against
+  numbers. Does not fit a single-element tweak: a one-line change
+  note is enough.
+- Specification before build: always for new work; after a build only
+  as documentation of what was made, marked as such.
+- One variant list (16:9, 9:16, 1:1; reduced motion; two languages):
+  fits a campaign. Write the reduced variant in the first draft, not
+  later ([reduced motion](reduced-motion-and-lottie-weight.md)).
+- Units: frames at the piece's frame rate, never seconds only, so a
+  checker and an editor read the same number; NN/g also advises a
+  timeline spec in milliseconds, not frames, for a team that hands
+  over to developers [S12513]. Use frames for film and ms for
+  interface, and name which.
+
+Traps: a spec with no easing named; a row with no end frame; a
+variant that changes timing without a new row; a worked example copied
+into a live brief.

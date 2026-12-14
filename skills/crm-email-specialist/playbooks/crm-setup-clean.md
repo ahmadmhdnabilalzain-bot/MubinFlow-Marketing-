@@ -66,3 +66,14 @@ CRM design note attached to the `lifecycle-map`.
 ## Effort
 
 Three to ten days by size.
+
+## Choosing
+
+- No CRM, under 200 contacts: a sheet and a form (see the data model).
+- A CRM nobody trusts, same tool: clean in place; do not migrate dirt.
+- Wrong tool: migrate with the
+  [migration playbook](platform-migration.md).
+- Sales will not log activity: cut fields to ten, auto-log email and
+  calls, then train; not more mandatory fields.
+- Dirty import: dedupe on normalised email and E.164 mobile first,
+  then consent, then source.

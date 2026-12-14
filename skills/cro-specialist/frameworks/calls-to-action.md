@@ -1,5 +1,8 @@
 # Calls to action
 
+Verified: 2026-12-14 (GOV.UK and Google Pay pages read 2026-12-14
+[S15721][S15723].)
+
 Use when writing or judging buttons, links, WhatsApp, phone and
 booking routes. For the page-level layout see
 [message match](message-match-and-first-screen.md).
@@ -55,6 +58,45 @@ booking routes. For the page-level layout see
 Score each: visible without scroll (mobile and desktop), contrast, size,
 verb and outcome, risk reduction, matches the next step. Anything
 failing two of six goes to the backlog with evidence.
+
+## Button wording and placement, read 2026-12-14 [S15721]
+
+- The GOV.UK design system writes button text in sentence case naming
+  the action: "Start now", "Sign in", "Continue" when nothing is saved,
+  "Save and continue" when it is, "Pay", "Add another", "Confirm and
+  send" or "Accept and send" where legal content must be agreed
+  [S15721]. The wording is a model for any service flow,
+  not a UAE rule.
+- Use one default (primary) button for the main action; several main
+  buttons lower the impact of each and make the next step unclear
+  [S15721]. Align the primary button to the form's left edge in left-to-
+  right pages [S15721]; mirror it in Arabic pages [judgment].
+- Add words where the action needs them ("Add another address") rather
+  than a bare verb [S15721].
+- Google Pay's brand guidelines ask for the official button asset with
+  clear space, the exact name without abbreviation or translation, the
+  option shown as a primary payment method, and guest checkout to speed
+  payment [S15723]. If the page offers a wallet, follow them or the
+  integration will not pass approval.
+
+## Choosing
+
+- Service page, WhatsApp-led: primary "Message us on WhatsApp" with a
+  prefilled text; phone as secondary. Does not fit: three equal buttons.
+- Booking with a calendar: "Book a time" opens the calendar on click;
+  "Submit" never. Near alternative: a short form with "Request a time".
+- Checkout: "Pay" or "Confirm and pay" at the last step only; "Continue"
+  earlier. Does not fit: "Buy now" on a step that still collects data.
+- After-hours visit: swap the phone button for WhatsApp or a callback
+  form and say when someone answers.
+- Arabic page: the Arabic verb leads the label and the button sits at the
+  start edge; do not translate the English label word for word.
+
+## More traps
+
+- A second filled button for a minor action such as "Back".
+- A sticky bar covering the cookie banner or the form's submit button.
+- Button text that promises "free" for a step that asks for a card.
 
 ## Evidence note
 

@@ -33,6 +33,34 @@ Map: table from "By platform"; testing from "Test"; method choice from
 Instagram and YouTube menus: see [tools](../../tools.md) and
 [platform steps](../../frameworks/platform-report-steps.md).
 
+## Defaults read 2026-12-14
+
+- Instagram: hide-unwanted-comments is on by default; message-request
+  hiding is off; hidden comments still count in the total; Restrict
+  shows a person's comments only to them until approved. [S12020]
+  [S12021]
+- YouTube: None, Basic, Strict or Hold all per video; held items stay
+  60 days; links and blocked words are channel-wide; approved users skip
+  every filter. [S12006]
+- TikTok: bulk delete up to 100 comments; blocking removes a person's
+  view of your videos and messages. [S12022]
+- Instagram, read in full again: hand-hide is mobile only and own posts
+  only; the custom list is comma-separated; spam folder spares accounts
+  you already connect with; restrict sends a chat to Message Requests.
+  [S19300][S19301][S19302]
+- Google reviews: a report ends as Decision pending, no violation or
+  Escalated; one appeal, up to 10 reviews; replies are checked first
+  (usually 10 minutes, up to 30 days). [S19303][S19306]
+- WhatsApp: block with optional report; a report sends up to five last
+  messages; a group is left, not blocked. [S19305]
+- Discord: verification, AutoMod limits (word lists English only) and
+  the 1,000-term cap, read in [Discord](discord-setup-and-moderation.md)
+  [S19800][S19801]. Telegram: [S19806]. Slack: [S19804][S19805].
+  Discourse: [S19802][S19803]; see each file.
+- Facebook Page help (hide, ban, profanity filter) answered "page isn't
+  available" on 2026-12-14 [S19307] and again [S19808]: its settings
+  stay [unverified].
+
 ## Test
 
 1. Take 100 real past comments; run the list on them.

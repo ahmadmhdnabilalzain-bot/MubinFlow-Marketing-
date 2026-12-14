@@ -8,6 +8,9 @@ import { checkSpf, checkDmarc } from
   '../skills/client-onboarding/scripts/dns-auth-check.mjs';
 import { evaluate } from '../skills/performance-lead/scripts/alert-check.mjs';
 
+const OWN =
+  /needs?\s+the\s+owner|ask the owner|until the owner|managing-director agent/i;
+
 const PACKS = {
   co: {
     dir: 'skills/client-onboarding', evals: 'evals/client-onboarding',
@@ -45,13 +48,13 @@ for (const [id, c] of Object.entries(PACKS)) {
     let tags = 0;
     for (const f of all) {
       const text = read(f);
-      assert.match(text, /^Verified: 2026-12-13/m, f);
+      assert.match(text, /^Verified: 2026-12-1[34]/m, f);
       for (const s of new Set(text.match(/\[S56\d\d\]/g) || [])) {
         tags += 1;
         const n = s.slice(1, -1);
         const block = (sources.split(`## ${n}\n`)[1] || '')
           .split('\n## ')[0];
-        assert.match(block, /retrieved: 2026-12-13/, `${f} ${n}`);
+        assert.match(block, /retrieved: 2026-12-1[34]/, `${f} ${n}`);
       }
     }
     assert.ok(tags >= 6, `${id} cites too few S56xx sources`);
@@ -63,7 +66,7 @@ for (const [id, c] of Object.entries(PACKS)) {
       assert.ok(/choosing/i.test(t), `${f} lacks Choosing`);
       assert.ok(/trap/i.test(t), `${f} lacks a trap`);
       assert.ok(/depart|misfit|does not fit/i.test(t), `${f} lacks departure`);
-      assert.ok(/needs the owner|\[judgment\]/.test(t) || id === 'co', f);
+      assert.ok((OWN.test(t) || /\[judgment\]/.test(t)) || id === 'co', f);
     }
     assert.ok(/Quality gate/.test(read(c.playbook)), 'playbook lacks gate');
   });

@@ -77,3 +77,19 @@ A physiotherapy clinic in Abu Dhabi, 900 patients, WhatsApp bookings.
 - Why-not log: "why not a free-text AI bot: clinical claims need a
   person; revisit at 5,000 chats".
 - Baseline: reminder confirmation rate and recall rate per language.
+
+## Choosing
+
+- Monolingual English list: skip steps 1 and 2's Arabic parts; keep the
+  calendar and baseline.
+- Arabic and English: the full playbook, with the Arabic reader named.
+- No bot planned: mark step 6 out of scope.
+- A live programme audit: run the quality gate only and list the
+  failures; do not rebuild.
+
+## Traps
+
+- A merge token with no fallback printing a blank greeting.
+- Copy naming a holiday date before it is announced.
+- The Arabic reader reviewing a design file, not the rendered test.
+- Signing the spec without the client's adviser on any legal reading.

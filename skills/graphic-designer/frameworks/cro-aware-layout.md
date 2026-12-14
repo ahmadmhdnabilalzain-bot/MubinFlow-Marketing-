@@ -117,3 +117,23 @@ differs. Medical claims and photographs stay as signed by Dr Reem and
 Is the traffic the right traffic? A message mismatch or a wrong
 audience is not a layout problem. Then check speed, then the first
 screen at 360 in the language of the visitor.
+
+## Choosing
+
+- A single-action landing page: one primary action, secondary actions
+  lighter. Not a menu of equal buttons.
+- A campaign that lands and does not convert: check message match
+  first. Not a colour change.
+- Evidence from heatmaps or recordings: use it to choose what to test
+  (see the CRO pack). Not as a verdict on a single session.
+- A long page for a considered purchase: proof near the action, not
+  only at the foot. Near alternative: a short page and a call; it costs
+  detail the buyer may want.
+- A small audience: ship the best layout; a test will not finish.
+
+## Traps
+
+- A layout test where two variables moved together (button and
+  headline); see variations.
+- A sticky bar that covers a focused field (see WCAG 2.2 design).
+- A form that asks more than the first step needs; each field costs.

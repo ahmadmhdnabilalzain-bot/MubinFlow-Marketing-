@@ -154,3 +154,23 @@ fast". A run of the attested-usage check is not needed once the
 neutral word is taken.
 
 Guidance for marketers, not a linguistic authority.
+
+## Traps
+
+- Passing a word because one reader knows it: a second reader group
+  is the control. [judgment]
+- Writing the line as read, not as said: sound shifts hide a second
+  reading in speech. [S2]
+- Replacing a Gulf word with Modern Standard and losing the warmth
+  the sheet wanted.
+- Treating the watch-list as complete: it is a prompt, not a table.
+
+## Choosing
+
+- Word on the watch-list, sheet silent: swap for a white-dialect or
+  Modern Standard word every reader knows; why: its spread cannot be
+  stated. Not for a word the sheet lists and the owning group reads.
+- Word on no list and sound is the risk: `unsure` with the
+  attested-usage sheet named.
+- Voice-over line: write it as it sounds before the check.
+- Two reader groups disagree: white dialect, with the trade-off said.

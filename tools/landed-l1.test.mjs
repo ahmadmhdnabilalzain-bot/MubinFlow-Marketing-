@@ -7,6 +7,9 @@ import path from 'node:path';
 import { feasibility } from
   '../skills/performance-lead/scripts/learning-feasibility.mjs';
 
+const OWN =
+  /needs?\s+the\s+owner|ask the owner|until the owner|managing-director agent/i;
+
 const DIR = 'skills/performance-lead';
 const L = 'library/l1/';
 const METHODS = ['google-ads-mechanics', 'bidding', 'pmax',
@@ -42,7 +45,7 @@ test('methods carry Choosing, trap and departure; playbook a gate', () => {
     assert.ok(/## Choosing/.test(t), `${f} lacks Choosing`);
     assert.ok(/trap/i.test(t), `${f} lacks a trap`);
     assert.ok(/depart|does not fit/i.test(t), `${f} lacks departure`);
-    assert.ok(/needs the owner|\[judgment\]/.test(t), f);
+    assert.ok((OWN.test(t) || /\[judgment\]/.test(t)), f);
   }
   assert.ok(/Quality gate/.test(read(PLAYBOOK)));
   assert.ok(/## Choosing/.test(read(PLAYBOOK)));

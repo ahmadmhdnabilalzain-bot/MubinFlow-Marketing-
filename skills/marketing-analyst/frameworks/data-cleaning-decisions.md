@@ -117,3 +117,52 @@ are reported.
 - Filling patterned gaps with averages and calling it clean.
 - Cleaning the table and losing the raw rows; keep both.
 - Deleting outliers that are the finding (a real viral day).
+
+## Outliers: method, run 2026-12-14 [S14132]
+NIST's handbook says an outlier may be bad data, to be corrected or
+removed once shown to be an error, or random variation or something
+real; in doubt one does not simply delete it, and robust techniques are
+the alternative. It also warns of masking: an outlier hides itself when
+the test allows too few of them or when the spread is inflated by the
+outlier itself [S14132].
+
+Run today on ten invented order values (AED 110, 95, 120, 130, 105, 98,
+3,000, 115, 125, 102): mean 400, standard deviation 914, so the
+AED 3,000 order has a z-score of only 2.85, which many rules would
+pass. With the median (112.5) and the median absolute deviation (11.5)
+the modified z-score is about 169, which no rule would pass. The
+common 3.5 cut-off for the modified z-score is quoted from memory of the
+literature and was not on the page read `[unverified]`.
+
+## Decision rules
+1. **Label first, then decide**: error, real extreme or unknown; write
+   the label in the cleaning log.
+2. **Error**: correct from the source or remove with the row id logged.
+3. **Real extreme**: keep in totals; show the median and a trimmed view
+   beside the mean, and say which is used for which question.
+4. **Unknown**: keep, flag, and ask the owner of the source in the same
+   note.
+5. **Use robust measures** (median, MAD, trimmed mean) to find outliers;
+   do not use the mean and standard deviation that the outlier distorts.
+6. **Never clean silently**: each rule, count and date goes in the log,
+   and raw stays untouched.
+
+## Traps
+- Deleting the corporate order that is real revenue.
+- Detecting with z-scores on a small sample, where one value inflates
+  the spread.
+- Cleaning the same file twice with different rules.
+- Imputing a missing value with the mean and shrinking the variance.
+- Treating a duplicate lead as an outlier.
+
+## Choosing
+- Modified z (median and MAD): fits skewed order values and small
+  samples; a plain z-score fits a large, symmetric series.
+- IQR fences: fit a quick scan of a distribution; they miss context
+  outliers.
+- Weekday-baseline control limits: fit time series
+  ([anomaly alerts](../playbooks/anomaly-alerts.md)).
+- Keep and show both: fits any real extreme that the client must see.
+Choose by sample size, skew and whether the value is a business fact.
+
+Sources: [S14132].

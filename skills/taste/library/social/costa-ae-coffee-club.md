@@ -54,3 +54,12 @@ metals, and the reward expressed only as a points figure.
 - A loyalty post is three steps at most; make the third step the
   reward.
 - Bold only the nouns that matter inside a normal sentence.
+
+## Suits and does not suit
+
+- Suits: a loyalty or rewards post converting points into a drink, three
+  steps, the third the reward
+- Does not suit: a scheme with many tiers and rules; three steps cannot hold
+  them
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

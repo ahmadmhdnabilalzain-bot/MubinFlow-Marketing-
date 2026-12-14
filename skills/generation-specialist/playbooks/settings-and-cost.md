@@ -118,6 +118,20 @@ Worked example:
   stability above the stable range [S7].
 - Failed and moderated requests: not charged [S16].
 
+## Choosing
+
+Set the lever by what the brief fixes, largest saving first:
+- Resolution: the biggest lever on film; use the smallest tier that
+  serves the destination (a phone vertical needs no more than
+  1080 x 1920).
+- Duration: cut the clip to the beats; cost is linear in seconds.
+- Audio: off when a bed or voice will be laid on top.
+- Quality and variant on pictures: `high` to `max` only for dense
+  lettering or a large print; raise one step at a time.
+- Attempts: 1 for a safe route, 2 where the plan names a risk.
+Near alternative: a cheap draft tier to test; not inside the estimate,
+since a Flash, Lite or Draft test is not the delivery model.
+
 ## Decision points
 
 - No proof clip is costed: the first paid call is the delivery clip. A

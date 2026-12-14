@@ -1,6 +1,8 @@
 # Break-even return, incremental return and budget cuts
 
-Verified: 2026-12-11. Methods: Google's geo-experiment paper and the
+Verified: 2026-12-14 for the platform lift lines (Meta and Google
+help pages read that day [S18304][S18305]); 2026-12-11 for the rest.
+Methods: Google's geo-experiment paper and the
 Meridian GeoX guides [S73] [S74] [S75] [S76] [S77]; the measurement
 pack's incrementality file holds the platform minimums.
 
@@ -221,3 +223,43 @@ Name it: effects below the test's detectable size; effects beyond the
 window; spill from an area to another; whether a cut line was
 protecting another. An analyst re-computes every figure before it goes
 out.
+
+## Platform lift studies
+
+Both platforms run a randomised test and report the gap between the
+group eligible to see the ads and a control that is not.
+
+1. Meta Conversion Lift: test and control are randomised, and the
+   result is intent-to-treat, so the test group counts people who were
+   eligible even if they never saw the ad; this is conservative on
+   purpose [S18304]. Its guide wants a campaign that began in the
+   past year with 5,000 USD or more of spend and at least 500
+   conversions on a 1-day click, 7-day click or 1-day view setting;
+   campaigns over 90 days are prorated. Self-serve also needs the
+   Conversions API sending an event with Event Match Quality above 5,
+   or a supported low-funnel or app-install source [S18304]. There is
+   no fee, but the campaigns may have budget minimums [S18304].
+   A small client may not reach the floor; check before promising one.
+2. Google Conversion Lift: user-based (split by aggregated attributes,
+   such as age and gender) or geography-based (supports offline data).
+   It is not on every account; the Google account representative
+   opens it. Reports: incremental conversions, relative lift,
+   incremental value, incremental cost per action and incremental
+   return on ad spend (iROAS) for the user type; iROAS, incremental
+   conversions, value and cost for geography [S18305].
+3. Platform lift answers one platform's ads in its own audience; it
+   cannot answer the cross-channel cut, so use it as an input to the
+   geo test or the mix model, not as the verdict.
+
+## Choosing
+
+- Spend under the platform's lift floor, one market: fits a geo test
+  or a time-based on/off ([geo test power](geo-test-power.md)); does
+  not fit a platform lift study (it will refuse the campaign).
+- One platform holds most spend, with signal quality in place: fits
+  that platform's lift study; near alternative, a geo test, which also
+  sees cross-channel spill.
+- Offline sales matter: fits Google geography-based lift or a geo
+  test; does not fit user-based lift.
+- Two years of weekly data and several channels: fits a mix model,
+  calibrated with a lift result ([MMM scoping](../library/g9/mmm-scoping.md)).

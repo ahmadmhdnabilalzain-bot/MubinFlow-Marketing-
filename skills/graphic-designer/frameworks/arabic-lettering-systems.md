@@ -166,3 +166,23 @@ alignment, then the weight pairing.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+
+- Fast and cheap, brand recognition not at stake: typeset an existing
+  face, adjusted. Near alternative: a licensed commercial face; check
+  the logo-use clause.
+- A wordmark the brand will own: custom lettering by a native
+  lettering artist, built on a grid. Not a font with a filter.
+- A bilingual lockup: design Arabic and Latin in the same pass,
+  matching weight and height. Not a Latin mark with Arabic beside it.
+- Several weights: a system with a stated construction rule. Not
+  separate one-off drawings.
+- Calligraphic styles: pick by the brand's register, with a native
+  reader's check.
+
+## Traps
+
+- Stretching Arabic letters to fit a Latin box.
+- Dots and marks cut by an outline or stroke at small size.
+- A wordmark proved only in one size; test at 16 px and on signage.

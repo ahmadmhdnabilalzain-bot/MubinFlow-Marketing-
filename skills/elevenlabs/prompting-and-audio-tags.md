@@ -1,6 +1,6 @@
 # Prompting and audio tags
 
-Verified: 2026-12-10
+Verified: 2026-12-14 (best-practices page re-read)
 
 The script is the main control. What a model accepts differs by
 model; check the table first.
@@ -87,6 +87,43 @@ of the whole page [S8][judgment]:
    tested list for this voice.
 4. Never add words, claims or stage directions that will be spoken.
 5. Return the script and a list of every tag used.
+
+## More from the best-practices page (read 2026-12-14) [S14610]
+
+- The experimental group also lists `[strong X accent]`, `[sings]`,
+  `[woo]` and a rude-noise tag; the page warns they vary by voice.
+  For a UAE brand never ship a caricature accent tag, and keep the
+  rude-noise and `[gunshot]` tags out of client work: tone, not
+  capability (judgment).
+- Layering: make speech and effects in segments and combine them in
+  the edit; for sequences with exact timing, place single effects by
+  hand rather than asking one prompt for the sequence.
+- Phonetic experiment: if a name is wrong, try an alternate spelling
+  before reaching for IPA; record the winning spelling in the
+  client's dictionary.
+- Feedback loop: change one thing at a time (a tag, a phrase, a
+  punctuation mark) and keep the log row, as in
+  [voice settings](voice-settings.md).
+- Narrative cue ("he said, his voice slowing") also slows the pace but
+  is spoken aloud; it is a last resort for models without tags.
+
+## Choosing
+
+- v4 or v3 delivery: tags and ellipses, no break tags; test each tag on
+  the actual voice.
+- Multilingual v2 or Flash: `<break>` for pauses up to 3 s, at most
+  one per sentence; no audio tags.
+- A pause of an exact length (a 1.2 s beat before a price): a break
+  tag on a v2 model, or cut the silence in the edit on v4; do not
+  stack ellipses and hope.
+- Emphasis: one capitalised word per sentence, or re-order the
+  sentence so the word falls last; italics and bold do nothing in
+  speech.
+- Emotion in a regulated or sober sector (a clinic, a bank): none or
+  `[calm]`-type voice-quality tags only; leave laughs, sighs and
+  accents out.
+- A tag that keeps being read aloud: drop the tag and change the
+  voice, not the tag.
 
 ## Failure modes
 

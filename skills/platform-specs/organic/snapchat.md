@@ -1,6 +1,6 @@
 # Snapchat: Snaps, Spotlight, public profile
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 Snapchat publishes few organic numbers. What is confirmed is below;
 the rest is marked and must be tested.
@@ -14,7 +14,10 @@ the rest is marked and must be tested.
 - Spotlight uploads from the web take #Topics and need the Creator
   Terms accepted [S54].
 
-## Paid creative as a size cue [S37]
+## Paid creative as a size cue [S37][S14410]
+Re-read 2026-12-14: 9:16, 720 x 1280, single ads 3 to 180 s; Sponsored
+Snaps add a 25-character brand, 34-character headline and a 500
+character chat message.
 - Full-screen vertical 9:16; paid placements list 720 x 1280.
 - Ad length 3 to 180 seconds.
 
@@ -31,3 +34,26 @@ the rest is marked and must be tested.
 - Keep text clear of the top and bottom 150 px until the safe zone is
   confirmed in the preview [judgment].
 - A clip under 5 seconds cannot be posted from the web [S53].
+
+## Traps
+- A web upload under 5 seconds is rejected; a looping 3-second
+  graphic needs padding to 5 [S53].
+- Spotlight from the web needs Creator Terms accepted [S54].
+- Ads accept 720 x 1280, but a 1080 x 1920 master looks sharper after
+  Snap's own scaling [judgment].
+
+## Choosing
+- Campaign with a short film: Spotlight or Story from a 1080 x 1920
+  H.264 MP4, 5 to 60 seconds. Not a 16:9 cut; it is cropped.
+- Direct reply campaign: Sponsored Snap, 25-character brand, up to
+  34-character headline, chat message up to 500 [S14410]. Not a
+  brand-awareness buy; the unit sits in the Chat tab.
+- Testing a new organic idea: post by hand first, since few organic
+  numbers are published [judgment].
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S53] [S54]
+[S37] [S14410].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

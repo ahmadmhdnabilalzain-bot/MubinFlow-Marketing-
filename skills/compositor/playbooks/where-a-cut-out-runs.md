@@ -72,3 +72,31 @@ the `composite-pass`.
 ## Effort
 
 The routing check: 5 minutes. [judgment]
+
+## Choosing
+
+Pick the place by the job, not by speed:
+
+- A still, any size: CPU. No cost, no host permission needed.
+- A film within the 300 s CPU estimate: CPU. Wait; do not pay to
+  save minutes.
+- A film over budget with a measured seconds-a-frame and the host's
+  yes: RunPod, inside the plan's estimate.
+- A film over budget with no host yes: stop with `refused`; offer
+  the held frames only, or a shorter range, as the alternative.
+- A film over budget with no measured seconds-a-frame: refuse as
+  "not found"; run a three-frame test first to measure.
+- Near alternative: hand roto of the held frames. Right when the
+  count is under about 40 frames and the edge is hard.
+
+## Traps
+
+- Reading the price from a page more than a day old.
+- Counting only the run, not the cold start and storage.
+- Treating a cheap run that failed the matte numbers as done.
+
+## Decision rule
+
+If place, reason and estimate are not all in the pass before the run
+starts, do not start it. If the charged cost is over a quarter above
+the estimate, the Costing Analyst reviews before the next run.

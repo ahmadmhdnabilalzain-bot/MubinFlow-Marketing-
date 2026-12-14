@@ -124,3 +124,18 @@ Before a profile, brochure or report: pick the nearest two
 studies, write the benchmark from topshelf-reports, then check
 the draft against the ten patterns. Reuse the technique, never
 the design.
+
+## Choosing
+
+- A conservative firm with a calm report: Schroders, Dar Al Takaful,
+  Zurich. Not the loud consumer studies (Domino's, Emperor).
+- A Gulf or bilingual report: the Punch studies, which brief the
+  Arabic edition as its own job. Not a studio gallery that tidies
+  English only (Top Shelf, used as a floor).
+- A hospitality, interiors or luxury book: SO Creative and Formulate,
+  where finish carries value. Not a budget run.
+- A set of documents: City Makers, RS Group, Schroders: template
+  first.
+
+Each study's "Suits and does not suit" section says what the
+reference fits. They are ideas to adapt, not standards.

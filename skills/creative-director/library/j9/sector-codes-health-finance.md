@@ -60,3 +60,27 @@ Hayat Clinics (invented) check-up: a doctor, named and licensed,
 explains 3 tests; no "best clinic"; consent forms filed; director
 approves each post. Dinar Pay (invented): fee shown in the first
 frame at readable size; risk line in both languages.
+
+## What the sources add, read 14 Dec 2026
+
+- Meta's health and wellness ad standards restrict claims and imagery
+  for health products [S85]; read the page of the day before a supplement
+  or clinic ad runs.
+- UAE media content standards and the advertiser permit apply to paid
+  and influencer posts [S31][S50][S56]; the facility's licence decides
+  the health rulebook (see the first lines).
+- The ICC code asks for truthful, honest ads and covers influencer
+  marketing and environmental claims [S84].
+
+## Method: a claim ledger
+
+1. List every claim, number and superlative in the piece.
+2. Beside each, the evidence on file, its date and the approver.
+3. A claim with no approver does not run.
+4. Re-read after the last edit; edits add claims.
+
+## More traps
+
+- A before-and-after of a treatment the rules do not allow.
+- A fee shown only in the last frame.
+- Risk wording in one language only.

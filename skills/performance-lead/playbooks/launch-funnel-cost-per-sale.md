@@ -1,6 +1,7 @@
 # Playbook: buy a launch by cost per sale
 
-Verified: 2026-12-11
+Verified: 2026-12-14 (learning guides re-read [S18201], [S18213]; the
+funnel method is the agency's own judgment)
 
 **Trigger.** A car, school, clinic or other high-ticket launch
 where a lead becomes a sale only after a call, a visit and a signature,
@@ -78,12 +79,22 @@ inside the reporting week.
     booked, at a stated price, or decline. De-duplicate against the
     agents' leads by phone number and cost the net-new lead only.
 
+## Choosing
+
+- Under about 50 results a week on a line: read it on cost per
+  qualified visit, since Meta's own guide is about 50 results a week
+  after an edit [S18201] and TikTok's is about 25 results or 7 days
+  [S18213].
+- A line with a physical launch date: front-load search and retargeting.
+- A line that cannot reach the guide in its window: a labelled test with
+  an end date and a stop-loss.
+
 ## Stop-loss per line
 
 Convert the allowable cost per sale to an allowable cost per qualified
 visit: allowable x (reserve x signed) of the low case. Stop-loss: the
 line stays above that cost after a set number of qualified visits (40
-is a start) at a read date; the owner cuts it to a floor and the
+is a start) at a read date; the performance lead cuts it to a floor and the
 reversal condition is two reads below the line.
 
 ## Worked example

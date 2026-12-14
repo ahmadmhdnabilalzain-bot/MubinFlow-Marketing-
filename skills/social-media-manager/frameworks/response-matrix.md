@@ -82,6 +82,22 @@ privately today, general information is not a substitute for a
 consultation. Log it, send Dr Reem the thread and the username; no
 machine reply, no opinion, no "yes it works".
 
+What "hide" does differs by platform (read 2026-12-14):
+
+- Instagram: only the commenter and the account see a hidden comment;
+  the commenter is not told; it still counts in the comment total;
+  manual hiding works in the mobile app, on your own posts only; the
+  offensive-comment filter is on by default and Hidden Words takes a
+  comma-separated list of words, phrases, numbers and emojis. [S20307]
+- Facebook Page: the commenter and their friends still see it, replies
+  are hidden with it, and each reply is hidden on its own. A person
+  with Task access cannot hide comments; Facebook access is needed.
+  [S20308]
+- YouTube: no hide as such; a comment is held for review (Basic,
+  Strict, Hold all) for up to 60 days in Studio, and a hidden user's
+  comments never reach Studio. Blocked words, links and hidden users
+  apply to the whole channel, not one video. [S20309]
+
 ## Failure modes
 
 - Over-hiding: customers read hidden criticism as censorship if it
@@ -89,3 +105,41 @@ machine reply, no opinion, no "yes it works".
 - Reply loops: an auto-reply answering another auto-reply. Cap the
   machine at one reply per thread.
 - Template replies to complaints: visible as such and quoted back.
+
+## Platform limits on who may answer (read 2026-12-14)
+
+- Automated replies on Instagram and Messenger run through the
+  platform's own tools; the community pack's
+  [Instagram controls][ic] holds the limits. A matrix row set to L0
+  is valid only where the tool can send that reply; check first.
+- A reply to a public comment is public: an L4 row's wording ("a
+  professional will contact you privately") must not name the person,
+  the service or the condition.
+
+## Advanced method: the matrix audit
+
+Each month take 20 replies at random, one row at a time, and mark: was
+the row followed, was the window met, did the reply carry only what
+the row allows. Rows with more than one miss in 20 are rewritten or
+moved up a level. A matrix never audited drifts to whatever the team
+finds easy.
+
+## Traps
+
+- One reply template used on L0 praise so often it reads as a bot.
+- A price quoted in a public reply because "it is on the website".
+- An L0 reply to a question whose FAQ answer is out of date.
+- Mixing handler levels with ladder levels in a report.
+- Giving an agency Task access on a Facebook Page and expecting it to
+  hide comments: it cannot; plan the access role first. [S20308]
+
+## Choosing
+
+- A public factual question with a dated FAQ answer: L0. Not L2.
+- A complaint with a refund in play: L3. Not a template.
+- A clinic question about a symptom: L4 and a private route. Not a
+  helpful tip in the comments.
+- A hostile comment with no complaint in it: the community pack's
+  moderation ladder. Not a matrix row.
+
+[ic]: ../../community-manager/frameworks/instagram-controls-and-spam-folder.md

@@ -12,7 +12,7 @@ Use at a new account, a migration ([migration
 playbook](../../playbooks/platform-migration.md))
 or a deliverability fault tied to the pool. Prices change weekly: no
 price is quoted here; read the vendor page on the day, and any paid
-plan "needs the owner".
+plan "needs the managing-director agent".
 
 ## IP types
 

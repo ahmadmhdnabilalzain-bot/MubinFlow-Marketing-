@@ -1,6 +1,6 @@
 # Playbook: pre-launch QA
 
-Verified: 2026-12-06
+Verified: 2026-12-06. Vitals targets re-read 2026-12-14 [S20655].
 
 **Trigger**: a page, site or store change is ready for sign-off and a
 person's release.
@@ -38,7 +38,11 @@ Run on staging; repeat the smoke part on live after release.
    request count. Field data is shown only when enough real visits
    exist, so use lab data and say so. [S5] Done when the three vitals
    targets (2.5 s, 200 ms, 0.1) are met in lab or the gap is accepted
-   in writing. [S1]
+   in writing. [S1] web.dev defines a pass as all three met at the
+   75th percentile of page loads, mobile and desktop segmented; LCP
+   is measured from when the page starts loading, INP at 200 ms or
+   less, CLS at 0.1 or less. A lab run is one load, so it cannot
+   claim the 75th percentile; report it as lab. [S20655]
 7. **Accessibility.** Automated scan plus keyboard, 200% zoom and a
    screen reader pass: [accessibility](../frameworks/accessibility-aa.md).
    Done when no failure in the six common categories remains. [S11]

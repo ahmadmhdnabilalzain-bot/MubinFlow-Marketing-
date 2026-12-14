@@ -1,5 +1,7 @@
 # Playbook: plan the printed book
 
+Verified: 2026-12-14 (two printers' binding pages read today).
+
 ## Trigger
 
 A profile, report or gift book is printed as a sewn, case-bound object
@@ -115,3 +117,26 @@ Half a day to plan, plus the printer's answers.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+
+- Add or cut a whole signature: a page count that does not divide.
+  Misfit: padding with blank leaves, which wastes the stock.
+- Spine art left unsized until the printer writes a figure: always.
+  Misfit: a guessed spine from a formula.
+- Date against finish arithmetic: a client who wants both. Misfit: a
+  fixed budget with no float; the client chooses one.
+
+## Sourced figures and traps
+
+- Saddle stitch: total pages a multiple of four, covers included;
+  works best at 64 pages or fewer, and the limit moves with the
+  paper, so ask the printer to check the stock [S17203].
+- A second printer recommends 8 to 60 pages, with 100 as the
+  maximum on the thinnest paper and a very rounded spine [S17204].
+- Each folded sheet gives four page places; the file holds one page
+  per page of the book, blanks and covers included [S17204].
+- Trap: a 68-page job on saddle stitch because the client "only
+  added four pages"; quote perfect binding beside it.
+- Trap: spine width from a calculator is an estimate; the printer's
+  caliper for the chosen stock wins [S17205].

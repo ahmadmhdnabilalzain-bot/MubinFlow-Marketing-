@@ -101,3 +101,12 @@ poster that opens the English page; fixed before print.
   column blank.
 - Rights lapse mid-campaign. Detect: no expiry date in the log.
 - Arabic added at the end. Detect: Arabic status "not started" at QC.
+
+## Choosing
+
+- Print: proof sign-off before files go to the printer.
+- Digital: hand over source and exports with sizes and names.
+- Retail or out-of-home: confirm the media owner's specification
+  first.
+- Client holds licences: record who owns each asset and the licence
+  period.

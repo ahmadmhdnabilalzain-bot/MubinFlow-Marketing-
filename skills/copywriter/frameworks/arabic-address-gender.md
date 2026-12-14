@@ -119,3 +119,54 @@ say so in the hand-off; do not guess.
 The Arabic block states its address; each line matches it; one form that shows
 is present in every line to a woman; the attested-usage check has run on it
 ([Arabic review](../checklists/arabic-review.md)).
+
+## Published practice, read 2026-12-14
+- **Neutral by noun.** Netflix's games localisation guide says that in
+  gendered languages a second-person string should be made neutral
+  where it can, for example by asking "what do you feel?" with nouns
+  (tiredness, happiness) instead of adjectives; the masculine used to
+  hint neutrality in established labels "may still be valid" but
+  inclusive wording should be sought, and "Multiplayer" became
+  "Group" and "Individual" where meaning allows [S14113]. This is a
+  method for the "no gendered verb or suffix" single-line case above.
+- **Speaker's gender.** Its Arabic subtitle guide says neutral
+  identifiers follow the gender of the voice heard [S14112].
+- **Register.** The same guide asks for Modern Standard Arabic only
+  and no dialect words in subtitles, which is a subtitle rule, not an
+  ad rule; in ads the voice guide sets the register [S14112].
+- **Correction to the rule list.** Rule 3 above names the masculine as
+  "the conventional default [unverified]", while the section "One
+  page, two audiences" says the pack holds no such default. The
+  second governs: ask, or use a noun line. Treat rule 3's masculine as
+  a last resort for a form where no question can be asked.
+
+## Decision rules
+1. Brief names women: feminine singular, stated in the first line.
+2. Brief names men: masculine singular, stated.
+3. Mixed or household: noun line or brand "we"; if a verb is needed,
+   plural; ask the account manager before the masculine.
+4. One slot only (title tag, single ad): noun line.
+5. A woman speaker or founder: the speaker's own gender decides first
+   person forms; the audience decides second person.
+
+## Traps
+- A feminine verb with a masculine adjective in one line.
+- "احجز/ي" in a headline, where it reads as a draft.
+- Assuming the neutral noun always works: "خدمة حجز المواعيد" suits a
+  title, not a CTA button, which needs a verb; give the button its
+  own gendered pair per asset.
+- Applying the neutral-noun method to a regulated sentence without the
+  signer's agreement.
+
+## Choosing
+- Feminine singular: fits a women-only or women-led service; does not
+  fit a page the household reads.
+- Masculine singular: fits a stated men's audience; a mixed audience
+  does not accept it as a default.
+- Noun line or "we": fits titles, single slots and mixed audiences;
+  weak for a CTA that needs an action verb.
+- Two assets: fits a service with two audiences and separate
+  placements; costs a second review.
+Choose by the stated audience and slot, never by what is quickest.
+
+Sources: [S14112], [S14113].

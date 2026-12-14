@@ -53,7 +53,12 @@ meanings: [generation-plan](../templates/generation-plan.md).
    estimate: the signed risk is what lets you use it without a new plan
    version. Done when each fall-back is a concrete action with the asset
    it affects and its cost.
-8. Compute `estimate` per asset and `total`. Done when total is at or
+8. Write "Alternatives rejected" for each asset: the model or route
+   chosen with its fact, two nearest routes not taken each with a
+   checkable fact and whether tested, and what would reopen the choice
+   ([alternatives in the plan](../library/m9/alternatives-in-the-plan.md));
+   "Not applicable:" for a client-fixed model.
+9. Compute `estimate` per asset and `total`. Done when total is at or
    under the money reserved. Never ask a model for words on screen: no
    `promptData` carries lettering, a logo or Arabic text; where words
    appear in the piece the renderer lays them on and the plan says where.
@@ -105,6 +110,16 @@ at p = 0.4 is 1 - 0.6 x 0.6 = 64 per cent, short of the aim of 90.
 
 Worked case (fictional):
 [a sweets film of three shots](../examples/sweets-attempts.md).
+
+## Choosing
+
+- One attempt: a shot that is safe or already carried by an anchor.
+- Two attempts: a risk score of 1 or 2, or a new reference; the reserve
+  covers both, the quote does not.
+- Not ready: measured p under 0.5 per attempt (1 over p above 2); change
+  the shot first, then re-measure.
+- Near alternative: plan the whole film as one asset; never, since the
+  host allows a paid request only for a named asset inside its estimate.
 
 ## Decision points
 

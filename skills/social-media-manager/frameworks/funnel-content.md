@@ -74,3 +74,42 @@ reviews-based post with written patient consent). Every reach reel ends
 with the same next step: "send SKIN on WhatsApp for the checklist".
 Failure to catch: a third action post in week four to hit the
 booking target; move it to paid retargeting instead.
+
+## Platform signals for each job (read 2026-12-14)
+
+- Reach is read as reach to non-followers where the insight shows the
+  split; Instagram insights keep 90 days and audience figures need
+  reach over 100 [S157]. Export monthly, and judge a reach slot on
+  the non-follower share, not total reach.
+- Instagram stops recommending accounts whose posts are mostly not
+  original; eligibility returns when most of 30 days of posts are
+  original [S15003]. A funnel built on reposted reach content is
+  therefore built on content the platform will not show to strangers.
+- Action posts earn clicks only where the format has a link: a story
+  link sticker, the bio link, or a DM keyword. Do not write a call to
+  tap a link on a post type that has none.
+
+## Advanced method: the hand-off ledger
+
+Keep one row per reach post: the hand-off it names, the count of
+profile visits, follows and DMs in the next 72 hours. A hand-off that
+yields nothing after four reach posts is replaced. This is a tally,
+not an attribution model: do not claim a sale to one post.
+
+## Traps
+
+- Judging reach posts by sales: they never close, so they are cut and
+  the funnel dries up in two months.
+- Action post at a fixed weekly slot, not when the audience is warm.
+- A hand-off that sends a cold viewer straight to a price.
+
+## Choosing
+
+- New account under 90 days: 50 reach, 40 trust, 10 action. Not the
+  default; nobody trusts yet.
+- Warm local service with WhatsApp bookings: more trust and proof,
+  one action in five. Not constant offers.
+- Seasonal peak (Ramadan, National Day): action rises for two weeks
+  only, then back. Not a permanent shift.
+- A sales target the organic funnel cannot meet: say so and move the
+  action job to paid retargeting. Not more offer posts.

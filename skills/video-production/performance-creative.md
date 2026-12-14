@@ -217,3 +217,18 @@ look too alike) [S47]. Diagnose which before acting:
 
 Matrix and batch plan: half a day. Shoot planning for eight concepts:
 one day. Weekly concept readout: one hour. Next-batch brief: two hours.
+
+## Choosing
+
+Deepened 2026-12-14.
+
+- A small test budget: fewer concepts, each above the floor (about
+  five times the target cost per result per week); not many concepts
+  each too thin to read.
+- A fatigued concept: a new hook and cover first; not a new film.
+- Many variants of one film: the modular shoot and generated
+  variants; not a new shoot for each.
+- Reading results: by concept, with a floor on impressions and
+  clicks; not by the single best number.
+- Near alternative: scale one proven concept before testing new
+  ones, when the test budget is gone.

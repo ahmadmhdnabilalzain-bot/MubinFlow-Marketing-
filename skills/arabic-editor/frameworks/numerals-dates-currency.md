@@ -1,5 +1,7 @@
 # Numerals, dates, currency, phone numbers, units
 
+Verified: 2026-12-14
+
 Read when any number, date, price, phone number, percentage or unit
 sits in Arabic copy, a title or a script. The brand's choices are in
 the Numbers and formats section of the Arabic brand sheet; this
@@ -94,3 +96,63 @@ the two numbers can also swap places); fix: "وفّر 20% على القهوة
 - Prices in one family on the image and another in the caption.
 - A Hijri date written from memory and published a day out.
 - Numbers pasted from a spreadsheet in a different digit family.
+
+## Settings from the locale data (read 2026-12-14)
+
+The Unicode locale data for Arabic (UAE) gives these patterns. [S13705]
+
+| Item | Pattern or value |
+| --- | --- |
+| Full date | `EEEE، d MMMM y` (weekday, comma ،, day, month name, year) |
+| Long date | `d MMMM y` |
+| Numeric dates | day, month, year with a right-to-left mark around each slash |
+| Short time | `h:mm a`, twelve-hour, with ص or م |
+| Day periods | ص, م; also فجراً, ظهراً, بعد الظهر, مساءً, ليلاً |
+| Month names | يناير ... ديسمبر, as listed under Dates above |
+
+Use these as the check for a piece with no sheet entry: a full date
+with a Levantine month, a Latin comma after the weekday, or a 24-hour
+time beside ص fails the data. The data is a reference, not the client's
+brand choice: the sheet still decides which pattern a piece uses.
+
+## Separators and signs: what the layout rules add
+
+- Arabic-Indic digits use ٫ for the decimal and ٬ for thousands; Western
+  digits use . and , or the reverse by region, and a thin space is also
+  seen as a thousands separator. [S13706]
+- Sign, currency and degree marks beside a number take the number's
+  direction, so they can jump when the line is reordered; the percent
+  sign sits visually on the left of the number in a right-to-left run,
+  with no space. [S13706]
+- Thin or narrow no-break spaces keep a number and its unit together
+  better than an ordinary space. [S13706] [judgment]
+
+## Method for a numbers pass
+
+1. List every number in the Arabic and the English in two columns.
+2. Match each pair: value, unit, currency, date, sign. A mismatch is a
+   level 3 finding (wrong number).
+3. Check digit family, separator and sign against the sheet.
+4. Check each date against the pattern table and each time against the
+   day-period rule.
+5. Check the reading order of every mixed run in the layout proof.
+Starting point: the English is the source of truth for the value and
+the sheet for the form. Depart when the Arabic is the original (a
+local announcement): then the client's figure is the source.
+Trap: a spreadsheet that exports Persian forms of four to six, or a
+date that was converted by a tool into month-first order.
+
+## Choosing: digit family for a piece
+
+- Sheet says western: keep it everywhere, image and caption.
+  Why not Arabic-Indic for authenticity: the sheet already chose.
+- Sheet silent, caption for social, mixed Latin names: western digits,
+  and ask for the line in the sheet. Why not guess Arabic-Indic: the
+  digits meet Latin text and reorder.
+- Print piece in formal Arabic, sheet allows Arabic-Indic: one family
+  for the whole piece with ٫ ٬ ٪. Why not mix: a phone number or a
+  price in the other family reads as an error.
+- Subtitles: follow the platform's own style guide for digits and say
+  which was applied.
+Fits: any copy with a number. Does not fit: the choice of default
+digit family for the whole agency; that sits in the UAE market pack.

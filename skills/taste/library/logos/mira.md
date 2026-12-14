@@ -62,3 +62,12 @@ crescent as the symbol.
 - Avoid the calligraphy reflex for an Arabic brand that wants to
   feel current.
 - Design the poster template with the mark small.
+
+## Suits and does not suit
+
+- Suits: a bilingual brand where the name allows the scripts to share a form,
+  with a designed face pair
+- Does not suit: an Arabic brand that wants calligraphy; the study avoids the
+  calligraphy reflex on purpose
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

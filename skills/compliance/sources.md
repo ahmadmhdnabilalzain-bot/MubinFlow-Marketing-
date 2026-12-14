@@ -844,7 +844,7 @@ Every source used in this pack. Tags such as [S12] point here.
 - publisher: LinkedIn
 - url: https://www.linkedin.com/legal/ads-policy
 - published: 2025-11-18
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: LinkedIn prohibited and restricted content, targeting, review
 ## S107
@@ -1036,7 +1036,7 @@ Every source used in this pack. Tags such as [S12] point here.
 - publisher: OpenAI
 - url: https://openai.com/policies/ad-policies/
 - published: 2026-12-09
-- retrieved: 2026-12-10
+- retrieved: 2026-12-14
 - tier: P
 - supports: barred and gated ad categories, housing and jobs,
   destination rules, placement
@@ -1582,3 +1582,474 @@ Every source used in this pack. Tags such as [S12] point here.
 - tier: P
 - supports: health, finance and legal ads gated to one named market, UAE not
   named; licence proof; geographic compliance
+
+## S14205
+- title: United Arab Emirates Flag Guidelines (2023)
+- publisher: UAE Government portal (u.ae)
+- url: https://assets.u.ae/api/public/content/60b2594585de4a418ddd19ea803e344c?v=5b538ac5
+- published: 2023-01-01
+- retrieved: 2026-12-14
+- tier: P
+- supports: flag law basis (Federal Law 2 of 1971, amended by Decree-Law 13 of
+  2019), geometry, colours, bans on disposables, edibles and altered
+  proportions, half-mast
+
+## S14206
+- title: Dirham - the UAE's national currency
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/finance-and-investment/the-uae-national-currency
+- published: 2026-11-03
+- retrieved: 2026-12-14
+- tier: P
+- supports: Penal Code Article 184: insulting the state, flag, emblem or
+  symbols, up to five years and AED 500,000
+
+## S14200
+- title: Bought something online in the UAE? Who is responsible?
+- publisher: Gulf News
+- url: https://gulfnews.com/business/bought-something-online-in-the-uae-who-is-responsible-if-things-go-wrong-1.500756834
+- published: 2026-11-22
+- retrieved: 2026-12-14
+- tier: S
+- supports: Cabinet Decision 166 of 2026 amends Articles 9, 40 and 41 of
+  Decision 66 of 2023: platform responsibility, temporary price
+  measures with refund of excess, penalty schedule to follow
+
+## S14201
+- title: Consumer protection
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/justice-safety-and-the-law/consumer-protection
+- published: 2026-12-14
+- retrieved: 2026-12-14
+- tier: P
+- supports: Law 15 of 2020 as amended by Decree-Law 5 of 2023: scope, supplier
+  duties, dated Arabic invoice, up to two years and AED 2 million
+  for misleading prices; Cabinet Resolutions 56 and 57 of 2024
+
+## S14202
+- title: End of service benefits for workers in the private sector
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/jobs/sector-of-employment/employment-in-the-private-sector/end-of-service-benefits-for-employees-in-the-private-sector
+- published: 2026-12-14
+- retrieved: 2026-12-14
+- tier: P
+- supports: gratuity after one year: 21 days a year to five years, 30 after;
+  basic salary only; payment within 14 days; voluntary Savings
+  Scheme contributions 5.83 and 8.33 per cent
+
+## S14203
+- title: Employment contracts: duration and models in the private sector
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/jobs/sector-of-employment/employment-in-the-private-sector/employment-contracts-duration-and-models-in-the-private-sector
+- published: 2026-12-14
+- retrieved: 2026-12-14
+- tier: P
+- supports: Decree-Law 33 of 2021: fixed-term contracts, probation up to six
+  months, 14 days notice, non-compete up to two years, work models
+
+## S14204
+- title: MoF announces updated eInvoicing administrative penalties
+- publisher: Ministry of Finance
+- url: https://mof.gov.ae/en/news/mof-announces-updated-administrative-penalties-related-to-the-uae-einvoicing-system-to-enhance-clarity-and-support-business-compliance/
+- published: 2026-12-14
+- retrieved: 2026-12-14
+- tier: P
+- supports: new Cabinet Decision replacing Decision 106 of 2025: AED 5,000
+  initial then AED 5,000 a month, cap AED 50,000 in 12 months;
+  system-failure notification penalty removed; one penalty where
+  issuer and recipient are the same person
+
+## S14207
+- title: MoF decision on input tax recovery and cash payments
+- publisher: Ministry of Finance
+- url: https://mof.gov.ae/en/news/ministry-of-finance-issues-decision-setting-out-financial-threshold-and-controls-governing-input-tax-recovery-for-cash-payments/
+- published: 2026-12-09
+- retrieved: 2026-12-14
+- tier: P
+- supports: AED 100,000 per supply and AED 1,000,000 in 12 months for cash-
+  paid supplies; no splitting; evidence of payment method
+
+## S14208
+- title: MoF announces amendments to the VAT Executive Regulation
+- publisher: Ministry of Finance
+- url: https://mof.gov.ae/en/news/ministry-of-finance-announces-amendments-to-the-vat-executive-regulation/
+- published: 2026-12-14
+- retrieved: 2026-12-14
+- tier: P
+- supports: Cabinet Decision 149 of 2026: apportionment, single composite
+  supply, cash payment input-tax restriction, capital assets scheme
+
+## S14209
+- title: Children's digital safety
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/social-affairs/Priority-groups/children/Childrens-digital-safety
+- published: 2026-12-14
+- retrieved: 2026-12-14
+- tier: P
+- supports: under-15 social media accounts barred; platform risk classes;
+  under-13 data conditions: parent consent, easy withdrawal, purpose
+  explained, no targeted advertising or commercial use
+
+## S14210
+- title: UAE issues Child Digital Safety Law (Decree-Law 26 of 2025)
+- publisher: Clyde and Co
+- url: https://www.clydeco.com/en/insights/2026/01/uae-issues-landmark-child-digital-safety-law
+- published: 2026-01-01
+- retrieved: 2026-12-14
+- tier: S
+- supports: law restricts commercial use of under-13 data and targeted
+  electronic advertising to children; penalties set by implementing
+  regulations
+
+## S14211
+- title: Set up consent mode on websites
+- publisher: Google for Developers (Tag Platform)
+- url: https://developers.google.com/tag-platform/security/guides/consent
+- published: 2026-12-14
+- retrieved: 2026-12-14
+- tier: P
+- supports: consent mode: basic or advanced implementation; default state
+  before other commands; wait_for_update; region scoping; update on
+  the page where consent occurs; two parameters added November 2023
+
+## S14212
+- title: UAE influencers have two weeks to sign up to mandatory licensing scheme
+- publisher: The National
+- url: https://www.thenationalnews.com/news/uae/2026/01/13/uae-influencers-have-two-weeks-to-sign-up-to-mandatory-licensing-scheme-what-you-need-to-know
+- published: 2026-01-13
+- retrieved: 2026-12-14
+- tier: S
+- supports: advertiser permit: paid and unpaid content; free for the first
+  three years; number on account; only the registered account may
+  advertise and not for others; visitors three months renewable to
+  six
+
+## S14213
+- title: FTA emphasises the need to retain records for Corporate Tax
+- publisher: Federal Tax Authority
+- url: https://tax.gov.ae/en/media.centre/news/pr.28082025.aspx
+- published: 2025-08-27
+- retrieved: 2026-12-14
+- tier: P
+- supports: taxable and exempt persons keep corporate tax records at least
+  seven years after the end of the tax period
+
+## S18400
+- title: National Media Authority home page
+- publisher: National Media Authority (UAE)
+- url: https://nma.gov.ae/en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: the regulator's own site names itself the National Media
+  Authority; its news items from October 2026 name its head as head of
+  the National Media Authority; no page names the Media Council as
+  current
+
+## S18401
+- title: UAE Government issues Federal Decree-Law establishing NMA
+- publisher: National Media Authority (WAM)
+- url: https://www.nma.gov.ae/en/office-news/uae-government-issues-federal-decree-law-establishing-organising-national-media-authority
+- published: 2025-12-18
+- retrieved: 2026-12-14
+- tier: P
+- supports: the Authority replaces the UAE Media Council, the National
+  Media Office and WAM in functions, rights and obligations; sets
+  content standards; observes content in free zones; licensing and
+  regulations proposed to Cabinet
+
+## S18402
+- title: Federal Decree by Law Establishing the NMA (record, re-read)
+- publisher: UAE Legislation portal (UAE Government)
+- url: https://uaelegislation.gov.ae/en/legislations/3943
+- published: 2025-09-30
+- retrieved: 2026-12-14
+- tier: P
+- supports: issued 30 Sep 2025, effective 1 Jan 2026, Official Gazette
+  No 808, state Active; Arabic text prevails over the English
+
+## S18403
+- title: Financial Services (TikTok Advertising Policies), re-read
+- publisher: TikTok
+- url: https://ads.tiktok.com/help/article/tiktok-ads-policy-financial-services?lang=en
+- published: 2026-09
+- retrieved: 2026-12-14
+- tier: P
+- supports: page dated September 2026; the UAE allows most financial
+  services if
+  lawful, licensed locally or regionally and limited to 18 and over;
+  crypto needs a trade licence permitting financial virtual business
+  and 18+
+
+## S18404
+- title: Healthcare and Pharmaceuticals (TikTok Advertising Policies), full
+- publisher: TikTok
+- url: https://ads.tiktok.com/help/article/tiktok-ads-policy-healthcare-pharmaceuticals
+- published: 2026-09
+- retrieved: 2026-12-14
+- tier: P
+- supports: page dated September 2026, read in full; UAE group table:
+  prescription medicines and contraceptives not allowed; OTC, devices,
+  supplements, cosmetic clinics, institutions, pharmacies may be allowed
+  with local approval and 18+; before-and-after for OTC medicines,
+  devices and supplements barred; cosmetics may not claim to cure acne
+  or hair loss
+
+## S18405
+- title: Snap Advertising Policies, re-read
+- publisher: Snap Inc.
+- url: https://snap.com/ad-policies
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: no date on the page; UAE listed where alcohol, dating and
+  hormonal contraceptive targeting is not permitted and where
+  prescription medicine targeting is permitted after pre-approval; UAE
+  absent from gambling and lottery lists; gambling form must come from
+  the advertiser, not an agency
+
+## S18406
+- title: About ads in AI-powered experiences in Google Search
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/18826097?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: ads within AI Overviews and AI Mode: 12 countries, English
+  only, UAE absent, list may not be exhaustive; ads above or below AI
+  Overviews in every country with AI Overviews; Search, Shopping and
+  Performance Max eligible; no opt-out; all Google Ads policies apply
+
+## S18407
+- title: About ads in Copilot
+- publisher: Microsoft Advertising
+- url: https://learn.microsoft.com/en-us/advertising/msa-help/hlp_ba_conc_adsforcopilot
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: automatic opt-in, no opt-out, no guarantee; eligible ad
+  types; restricted categories that serve on Bing can serve in Copilot,
+  prescription ads need disclaimers; no market list on the page
+
+## S18410
+- title: Advertiser Permit for Individuals (NMA service page, re-read)
+- publisher: National Media Authority (UAE)
+- url: https://www.nma.gov.ae/en/services/permit-for-an-individual-to-provide-advertising-or-media-content-on-social-media-and-other-digital
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: requirements (trade licence, Digital ID, passport, photo);
+  conditions; Article 5 three-year fee exemption for natural persons;
+  age 18 or Article 7 exemptions; under-18s may use a guardian's
+  licence; no dues owed to the Authority
+
+## S18411
+- title: Cabinet Resolutions 41 and 42 of 2025, portal annex pages
+- publisher: UAE Legislation portal (UAE Government)
+- url: https://uaelegislation.gov.ae/en/legislations/2868/regulations
+- published: 2025-04-16
+- retrieved: 2026-12-14
+- tier: P
+- supports: both resolutions issued 16 Apr 2025, effective 29 May 2025,
+  Gazette 798, state Active; annex table text not served and the
+  download links returned 403 (Cloudflare)
+
+## S18412
+- title: Gambling and games (Google Ads policy)
+- publisher: Google Advertising Policies Help
+- url: https://support.google.com/adspolicy/answer/6018017?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: UAE online gaming (lotteries, internet gaming, sports
+  wagering) needs a GCGRA licensed operator; offline gambling promotion
+  prohibited where illegal, UAE in that list
+
+## S18413
+- title: Alcohol (Google Ads policy)
+- publisher: Google Advertising Policies Help
+- url: https://support.google.com/adspolicy/answer/6012382?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: alcohol runs only in listed locations; a campaign targeting
+  only unlisted locations is disapproved; mixed targeting is "Eligible
+  (limited)"; the location list is a separate page
+
+## S18414
+- title: Dangerous products or services (Google Ads policy)
+- publisher: Google Advertising Policies Help
+- url: https://support.google.com/adspolicy/answer/6014299?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: tobacco and tobacco components not allowed; warning at least
+  7 days before suspension for this policy
+
+## S18415
+- title: Healthcare and medicines (Google Ads policy)
+- publisher: Google Advertising Policies Help
+- url: https://support.google.com/adspolicy/answer/176031?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: no UAE entry; prescription drug terms and manufacturers
+  depend on location; unauthorised pharmacies egregious
+
+## S19912
+- title: Promoting a brand, product, or service (content disclosure)
+- publisher: TikTok Support
+- url: https://support.tiktok.com/en/business-and-creator/creator-and-business-accounts/promoting-a-brand-product-or-service
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: disclosure setting required; labels "Promotional content" (own
+  brand) and "Paid partnership" (third party); label cannot be changed
+  after publishing; available for LIVE; no effect on feed distribution
+
+## S19913
+- title: Add branded content restrictions and disclosure labels
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/154235
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: paid promotion button adds a label at the start of the video;
+  custom age and country restrictions for branded content, set in
+  YouTube Studio on a computer
+
+## S19914
+- title: How to use the paid partnership label to tag organic branded
+  content on Instagram
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/1109894795810258/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: label required by Meta policy in Feed, Stories, Live, Reels,
+  videos, broadcast channels; brand approves first tag; denial removes
+  the label; brand partner needs a professional account
+
+## S19915
+- title: What is considered branded content
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/616901995832907
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: label needed for payment, gifted or loaned product and
+  affiliate links
+
+## S19916
+- title: How to add disclaimers to ads in TikTok Ads Manager
+- publisher: TikTok Ads help
+- url: https://ads.tiktok.com/resources/help/article/add-disclaimers-to-ads?lang=en
+- published: 2025-09-01
+- retrieved: 2026-12-14
+- tier: P
+- supports: toggle "This ad contains AI-generated content" at ad
+  creation; not for Spark Ads; cannot be changed after submit unless
+  media changes; duplication resets it; standard disclaimer 90
+  characters; feature may be absent for an account
+
+## S19917
+- title: About Advantage+ creative
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/297506218282224
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: financial services, pharma and health, housing, employment,
+  credit, social issues, elections or politics, and some countries
+  may not have immediate access to all generative AI features
+
+## S19918
+- title: About TikTok Pixel Consent Mode
+- publisher: TikTok for Business help
+- url: https://ads.tiktok.com/resources/help/article/about-tiktok-pixel-consent-mode
+- published: 2026-11-01
+- retrieved: 2026-12-14
+- tier: P
+- supports: hold, grant, revoke commands; hold queues events; revoke
+  stops collection and deletes earlier website data tied to that
+  user's consented visits; advertiser chooses the solution by
+  jurisdiction
+
+## S19919
+- title: General Data Protection Regulation (Meta Pixel cookie consent)
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/meta-pixel/implementation/gdpr
+- published: 2023-07-14
+- retrieved: 2026-12-14
+- tier: P
+- supports: fbq('consent','revoke') before init and fbq('consent',
+  'grant') after consent; revoke is called on every page; page
+  names no UAE rule
+
+## S19920
+- title: United Arab Emirates, laws (tobacco control legislation index)
+- publisher: Campaign for Tobacco-Free Kids, Tobacco Control Laws
+- url: https://www.tobaccocontrollaws.org/legislation/united-arab-emirates/laws
+- published: 2026-12-03
+- retrieved: 2026-12-14
+- tier: S
+- supports: list of UAE instruments: Federal Law 15 of 2009, Cabinet
+  Decision 24 of 2013 (implementation regulation covers advertising,
+  promotion and sponsorship), UAE.S 5030:2018 on e-cigarettes and
+  heated tobacco (ESMA), Cabinet Resolution 2 of 2025 on nicotine
+  pouches; the instruments' texts were not opened
+
+## S19921
+- title: Is my data used for model training? (commercial products)
+- publisher: Anthropic Privacy Center
+- url: https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training
+- published: 2026-08-18
+- retrieved: 2026-12-14
+- tier: P
+- supports: commercial products and API not used for training by default;
+  feedback (thumbs up or down) can be, stored up to 5 years
+
+## S19922
+- title: Is my data used for model training? (consumer products)
+- publisher: Anthropic Privacy Center
+- url: https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training
+- published: 2026-03-16
+- retrieved: 2026-12-14
+- tier: P
+- supports: consumer chats used if the user allows it, if flagged for
+  safety review, or by opt-in programmes; incognito chats not used
+
+## S19923
+- title: Gemini API Additional Terms of Service
+- publisher: Google AI for Developers
+- url: https://ai.google.dev/gemini-api/terms
+- published: 2026-03-23
+- retrieved: 2026-12-14
+- tier: P
+- supports: unpaid services used to improve products, human reviewers may
+  read input; a UAE user of unpaid services gets the unpaid terms
+
+## S19924
+- title: Data controls in the OpenAI platform
+- publisher: OpenAI
+- url: https://platform.openai.com/docs/guides/your-data
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: abuse-monitoring logs up to 30 days; Zero Data Retention and
+  Modified Abuse Monitoring need approval; per-endpoint application
+  state retention; Responses API stores 30 days by default
+
+## S19926
+- title: Internet Guidelines (prohibited content categories)
+- publisher: Telecommunications and Digital Government Regulatory
+  Authority (TDRA)
+- url: https://tdra.gov.ae/en/about/tdra-sectors/information-and-digital-government/departments/policy-and-programs-department/internet-guidelines
+- published: 2026-12-14
+- retrieved: 2026-12-14
+- tier: P
+- supports: 19 categories ISPs block, including health advertising against
+  Cabinet resolutions, unlicensed supplements and weight-loss products,
+  unlicensed investment promotion and donations, liquor, tobacco,
+  real estate and educational institutes promoted without
+  authorisation; English text is not an official translation

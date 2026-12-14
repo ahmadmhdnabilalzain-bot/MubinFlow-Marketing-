@@ -1,5 +1,9 @@
 # Vendors and freelancers
 
+Verified: 2026-12-14. Seats, data terms and exit routes are checked from
+the vendor's own terms on the day; the personal data basis is
+[S15515]. Limits and scores are house rules [judgment].
+
 **Trigger:** a peak, a missing skill, a freelancer request, a
 renewal, a quality or payment dispute, a vendor change.
 
@@ -68,3 +72,17 @@ and delivery; permit evidence on file.
 - Payment fraud by changed bank details: call-back verification.
 
 **Effort:** one to two hours per new vendor; thirty minutes per job.
+
+## Choosing
+
+Pick the supply route by the work [judgment].
+
+- A named freelancer fits a task needing one skill for a fixed output.
+  It does not fit work running over 90 days: that goes to a person's
+  decision.
+- A vendor with a contract fits a repeat service (printing, hosting).
+- Doing it inside fits when capacity exists. Near alternative: buy a
+  tool for it. Why not: a tool with no owner adds to the stack.
+- Contact with real suppliers and any spend need the person holding
+  the limit.
+- Trap: starting before the paper. Brief, rights and payment first.

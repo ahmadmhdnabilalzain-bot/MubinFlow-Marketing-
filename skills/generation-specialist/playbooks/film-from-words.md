@@ -46,6 +46,16 @@ anatomy](../frameworks/film-prompt-anatomy.md).
    or objects is as written; no text appears; the end state is reached;
    no hands or faces in a state the catalogue lists; sound as asked.
 
+## Choosing
+
+- Single arc, 2 to 6 beats of 2 to 3 seconds: one prompt of five
+  layers.
+- Over 15 seconds or over two beats: stages, each with an end state a
+  reviewer can see.
+- A recurring subject: attach it by reference; never describe it afresh.
+- Near alternative: film from a still; try it first, since it leaves
+  less of the look to the model.
+
 ## Decision points
 
 - A person must appear: keep them small, from behind or in profile, or a

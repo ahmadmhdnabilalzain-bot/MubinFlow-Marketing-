@@ -198,6 +198,7 @@ Templates, examples, checklists:
 Role files:
 - [UAE angle](uae.md): read for dress, marks, light and season.
 - [Tools](tools.md): read when driving the bench or a service.
+- [Vendor read, December 2026](vendor-read-2026-12.md): tool versions read.
 - [Sources](sources.md): read to check where a fact comes from.
 
 Shared: [media-generation](../media-generation/SKILL.md),

@@ -248,3 +248,20 @@ readable (S12).
 - Arabic: no emboss on small Arabic.
 - Print: depth confirmed by the printer.
 - Seen: V2 embossing notes.
+
+## Choosing
+
+- Studios, advisory, field services, tech or eco: pick by how the card is
+  used. A field technician hands a card over in rain; choose a stock that
+  survives.
+- A sector's licence lines: only as the client shows them.
+- A card that must be kept: one finish placed where the hand lands.
+- Near alternative: a digital card with a QR; it costs the keepsake.
+
+## Traps
+
+- Copying a pattern as a design; the library shows the average.
+- Treating a production figure as a printer's quote; confirm with the
+  printer's own sheet for the stock and quantity.
+- Arabic lines marked pending are not final copy; a native reader
+  settles them.

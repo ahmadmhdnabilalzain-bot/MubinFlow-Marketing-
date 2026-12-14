@@ -1,6 +1,7 @@
 # Covers and thumbnails as design
 
-Verified: 2026-12-06
+Verified: 2026-12-14 (YouTube thumbnail and title page re-read
+[S19715]).
 
 ## When to use
 
@@ -16,8 +17,11 @@ before pressing play. Sizes and the grid crop of profile feeds are in
 A cover has one job: make the right viewer tap, and not mislead them.
 YouTube's own guidance says viewers see the thumbnail and title first
 and decide from them; it also asks for titles that accurately
-represent the video [S68]. A cover that earns clicks the video cannot
-keep costs watch time, trust and sometimes the platform's goodwill.
+represent the video [S68] [S19715]; it asks for the largest thumbnail
+possible, because thumbnails show differently across devices, and
+suggests judging CTR on Home and Suggested in the first 24 hours. A cover that
+earns clicks the video cannot keep costs watch time, trust and sometimes the
+platform's goodwill.
 
 ## The frame that earns the tap
 
@@ -110,3 +114,23 @@ naming framework; ids for A and B; metric: profile-grid taps and
 If views are low and watch time is fine, the cover or title is the
 weak part; test the cover first. If taps are high and watch time is
 low, the cover over-promises: fix the cover, not the video.
+
+## Choosing
+
+- Video with one promise: a cover showing the promise's most concrete
+  moment. Not the logo or a title card alone.
+- Carousel cover: a cover that stands alone as a post (see first-frame
+  rule). Not a cover that needs slide 2.
+- Article or podcast card: the title big enough at the thumbnail size.
+  Not a small headline over a photograph.
+- A face: use when it feels something that serves the promise. Not a
+  stock smile.
+- Near alternative: an auto-picked frame; it costs control and often
+  catches a blink or a mid-gesture.
+
+## Traps
+
+- A cover that over-promises: viewers leave, and the platform notices
+  [S68].
+- Text centred where the grid crop or the duration stamp covers it.
+- A cover tested at full size, not at the feed's small tile.

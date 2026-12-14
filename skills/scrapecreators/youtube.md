@@ -75,3 +75,16 @@ Public, logged-out YouTube. Age-restricted videos return 403
   YouTube does not publish thresholds. [S11]
 - The vendor's open-source downloader is not a hosted service; this
   API returns metadata and caption URLs, not video files. [S11]
+
+## Choosing
+
+Re-read 2026-12-14 [S17454]: video details cost 1 credit when live
+and 0 on a cache hit within `cache_max_age`; the `language` field is
+a preference.
+
+- Tracking a known video's counts: Video Details on a schedule, with
+  a cache age matching how fast the figure moves.
+- Finding videos: channel or search endpoints, then Details.
+- Captions: the transcript endpoint, not a scrape of the page.
+- Not suited: assuming a localised title is the original; pass
+  `language` and check.

@@ -52,6 +52,16 @@ turntable, a tower reveal with an Arabic title, a packshot orbit.
    the blind viewer question "does the product look the same all the
    way round". Record each in the `composite-pass`.
 
+## Choosing
+
+- Turntable: one product, one whole turn, a loop of 6 to 14 seconds.
+- Tower or other template: a taller product or a different move; 5 to
+  30 seconds.
+- Client model in GLB, OBJ or FBX: the true product; a stand-in is not
+  shown as the real thing.
+- Near alternative: a still pack shot; right when the route costs more
+  than the shot is worth.
+
 ## Decision points
 
 - Client sends no model and no side picture: refuse the 3D job;

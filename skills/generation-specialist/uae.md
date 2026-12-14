@@ -110,3 +110,26 @@ Procedure [judgment]:
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+
+Pick the treatment by what the piece shows and says:
+
+- A piece with a real person: written consent and the consent row
+  first; with no consent, no face and no voice.
+- An invented person: record it in the plan and mark it; avoid
+  anything a viewer could take for a real public figure.
+- A clinic, bank, alcohol or other sector piece: hold until the
+  compliance review is recorded.
+- A vehicle for sale: the real photograph is the source; a
+  visualisation is labelled.
+- A calendar piece (Ramadan, Eid, National Day): the calendar section
+  and `frameworks/ramadan-back-schedule.md` before the beats.
+- Near alternative: add Arabic as an afterthought. Wrong; language
+  and direction change the layout from the brief.
+
+## Decision rule
+
+If a sector, a person or a national mark is in the brief and the
+review row is empty, the plan is on hold. The managing-director
+agent settles holds; nothing is escalated to the owner (4gi).

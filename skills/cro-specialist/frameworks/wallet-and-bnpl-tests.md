@@ -83,6 +83,38 @@ lose money.
 - A positive test on mobile does not extend to desktop; roll out per
   device ([roll-out](../playbooks/rollout-and-learning.md)).
 
+## Provider references, read 2026-12-14
+
+- Tabby describes itself as a buy-now-pay-later provider operating in the
+  UAE, with online, in-store and pay-next-month products [S15724]. Open
+  its docs for the current widget and approval rules on the day of the
+  test; none are claimed here.
+- Google Pay: use the official button, the exact name, show it as a
+  primary method and offer guest checkout; the integration must pass
+  Google's checklist before production [S15723]. Apple's Apple Pay on the
+  web page refused automated reads, so no Apple setting is claimed.
+- Neither provider's conversion claims are method-backed; the test above
+  is the evidence.
+
+## Choosing
+
+- Basket values high and the provider's customers are the store's: BNPL
+  message on product and cart first; keep a card path. Does not fit: a
+  low-ticket shop where the fee exceeds contribution.
+- Mobile-heavy shop on iPhone and Android: wallet button as a primary
+  option at the cart and the payment step; guest checkout on.
+- Margin thin: test only the message, not a fee-bearing method promoted
+  everywhere.
+- Few orders a month: no split test; switch on for one month and read
+  basket value and refusal against the month before, labelled as such.
+
+## More traps
+
+- A widget that loads late and shifts the layout.
+- Showing "pay in 4" at a price the provider will not approve.
+- Counting a wallet purchase as a new customer when the buyer is a
+  returning one using another method.
+
 ## Failure modes
 
 - Widget shows a price that disagrees with the variant selected.

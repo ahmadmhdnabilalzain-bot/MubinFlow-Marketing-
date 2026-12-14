@@ -326,3 +326,66 @@ date shown.
 - retrieved: 2026-12-13
 - tier: P
 - supports: what a Zernio OAuth user sees, presets
+
+## S14600
+- title: Comments API
+- publisher: Zernio Documentation
+- url: https://docs.zernio.com/products/comments
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: read, hide, delete, private reply, cache, paging
+
+## S14601
+- title: Reply to comment API reference
+- publisher: Zernio Documentation
+- url: https://docs.zernio.com/comments/reply-to-inbox-post
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: reply body, idempotency, attachments, errors, 429s
+
+## S14602
+- title: comment.received webhook
+- publisher: Zernio Documentation
+- url: https://docs.zernio.com/webhooks/inbox/comment-received
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: event fields, timing, dedupe, ad and author fields
+
+## S14603
+- title: Rate limits
+- publisher: Zernio Documentation
+- url: https://docs.zernio.com/guides/rate-limits
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: request budget, Reddit limit, upstream 429s
+
+## S14604
+- title: Webhooks
+- publisher: Zernio Documentation
+- url: https://docs.zernio.com/webhooks
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: retries, backoff, envelope, routing, profileIds, redeliver
+
+## S14605
+- title: Timezones and scheduling
+- publisher: Zernio Documentation
+- url: https://docs.zernio.com/guides/timezones
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: scheduledFor reading, past times, queue slots, DST, errors
+
+## S14620
+- title: Post lifecycle
+- publisher: Zernio Documentation
+- url: https://docs.zernio.com/guides/post-lifecycle
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: statuses, update rules, isDraft precedence, cancelled, review

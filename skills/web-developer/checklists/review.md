@@ -36,3 +36,15 @@ own build after a night away. Each item passes or fails on evidence.
 ## Verdict
 - [ ] Defects ranked blocker, major, minor, each with evidence.
 - [ ] Anything beyond the auto-fix limits is a proposal, not a change.
+
+## Choosing
+
+- **Review checklist, or the pre-handoff checklist**: this one for
+  someone else's work or a build after a night away; pre-handoff for a
+  build you are about to send on.
+- **First ten minutes, then depth**: stop at the first ten minutes when
+  the main action fails on a phone; the rest waits for the fix.
+- **Red flags versus taste**: a flag is checkable in markup or code; a
+  note that is only taste is labelled as opinion.
+- **Does not fit**: a design file with no rendered page; use the
+  [design review](design-review.md).

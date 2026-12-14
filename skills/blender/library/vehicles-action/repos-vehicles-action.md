@@ -30,7 +30,9 @@ before acting.
 - Link: https://extensions.blender.org/add-ons/cell-fracture/ [S614]
 - Licence: GPL-3.0-or-later. Version 0.2.1, Blender 4.2 and later.
 - Gives: fractured pieces from a mesh (Voronoi style).
-- Headless: operator likely callable; not tested here. [unverified]
+- Headless: the operator is `object.add_fracture_cell_objects`, read
+  from the extension source 2026-12-14 [S19008]; not run, because the
+  code is third-party. [unverified]
 - Verdict: use. Needs an install step in `blender -b` (extension
   repo); try it once and keep the pieces as a saved .blend.
 
@@ -146,3 +148,22 @@ before acting.
 
 The Blender demo files page (blender.org) returned a script check and
 could not be read, so no demo scene is listed here. Re-check it by hand.
+
+## Re-read and Choosing (2026-12-14)
+
+Licence field and last push of the repositories named here were read
+again today through the GitHub search API [S13922]; none differed
+from the verdicts above (rigacar GPL-3.0, FLIP Fluids GPL-3.0,
+blender-cars MIT, blastfx GPL-3.0, jet-fluids BSD-2-Clause).
+
+- A car rig for a hero shot: Rigacar (GPL, used as a tool) or the
+  agency's own wheel and path rig (vehicle-motion-paths.md); not an
+  unlicensed rig.
+- Destruction: geometry-nodes fracture and the built-in rigid body
+  (destruction.md); not an unlicensed script.
+- Fluid bursts for action: FLIP Fluids or Mantaflow; not smoke
+  cards for a close shot.
+- Camera shake: camera_shakify, whose data is CC0 and code GPL;
+  not hand-keyed noise for every shot.
+- Near alternative: a game engine for a real-time vehicle, when the
+  client wants it to play live (the web-developer pack).

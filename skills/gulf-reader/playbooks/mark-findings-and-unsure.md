@@ -118,3 +118,22 @@ cannot hear is the failure. [judgment]
 ## Output
 
 The findings block of [the report](../templates/review-read-report.md).
+
+## Choosing
+
+- Line breaks the brand sheet: `failed` with the sheet entry cited;
+  "passed with fixes" is for level 4 only.
+- A reader would notice but nothing offends: level 4, one named
+  reader and reason.
+- Word placed by a dated published source: return that level, not
+  `unsure`.
+- Sound or accent is the point and cannot be heard: `unsure` with a
+  named check.
+- Warm clean line: "no finding"; over-flagging hides the real one.
+
+## Traps
+
+- An `unsure` with no check named: an escape; add the check or
+  return a level.
+- Level 1 smoothed to level 4 to keep the peace: it goes to the
+  Creative Director the same day.

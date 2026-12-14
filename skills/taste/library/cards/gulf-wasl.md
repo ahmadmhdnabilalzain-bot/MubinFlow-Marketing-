@@ -55,3 +55,12 @@ Two full sets of details, one per language, fighting for one side.
 - Match the weights of the pair, or the second script wins by accident.
 - Do not range Arabic left by default; test it ranged right.
 - Give contact strings once; do not translate an email address.
+
+## Suits and does not suit
+
+- Suits: a group identity that must put Arabic and English on one side, paired
+  line by line with matched weights
+- Does not suit: a card with a long address or many lines; the pairs double
+  the length and need testing ranged right
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

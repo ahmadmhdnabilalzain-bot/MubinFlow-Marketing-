@@ -171,6 +171,26 @@ client; ask real customers for reviews after service; fix the failing
 step (refund route, complaint SLA) and say the fix once.
 Ramadan or Eid content is re-issued only after a tone check.
 
+## Choosing
+
+- Isolated complaint, no spread: a plain public reply and a private
+  route; no paid change.
+- Spreading complaint about service or money: severity by reach and claim
+  type, stop scheduled posts, hold paid ads on the issue, written
+  holding line signed by the client.
+- Health, safety, law or religion claim: the compliance owner reads every
+  line before release; the client's counsel decides.
+- Press question: the client's authorised user answers; the agent drafts
+  options only.
+- A false claim about the client: facts with evidence, one calm reply,
+  no argument thread; escalate to counsel if defamatory.
+
+## More traps
+
+- Posting a joke or promotion while the issue runs.
+- Deleting critical comments in bulk.
+- Answering every commenter in a thread instead of one pinned reply.
+
 ## What not to do
 
 No reply that says she is lying; no record disclosure; no staff

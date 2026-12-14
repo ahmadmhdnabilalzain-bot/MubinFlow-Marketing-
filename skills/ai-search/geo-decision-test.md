@@ -1,6 +1,6 @@
 # The one-page GEO decision test
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 Read when a strategist or client asks "should we invest in AI search
 (GEO) for this brand, and how much?". Answer in one page, with the
@@ -40,6 +40,43 @@ evidence behind each yes or no.
 Report the verdict with the prompt log attached. Never give a
 number of citations as a forecast.
 
+
+
+## What the test rests on, read 2026-12-14
+
+- Google says AI features rest on core Search systems, so questions
+  2 and 3 overlap classic SEO: fixes there are not wasted if the
+  verdict is "no" [S14056].
+- Eligibility is three conditions: indexed, snippet-eligible, and
+  the site included in generative AI features in Search Console; test
+  all three before asking any other question [S14056].
+- Local and shop answers draw on Merchant Center feeds and Business
+  Profiles; for those briefs question 3 starts there [S14056].
+- Query fan-out means one buyer question becomes several searches; a
+  pilot prompt set should include the sub-questions a buyer would
+  ask next [S14056].
+- Prompt runs vary; run each prompt 3 times and report the range
+  [S14055].
+
+## Advanced methods
+
+1. Pilot sampling. 10 intents is a screening test, not a baseline;
+   say "pilot" on the verdict page.
+2. Threshold check. The 20 and 50 per cent lines are judgment;
+   show the raw counts beside them so the client can see how close
+   the call is.
+3. Cost frame. Compare the 90-day plan cost with one month of lead
+   value; show the sum on the page.
+4. Counterfactual. Ask what the same hours would earn in classic SEO
+   or local work; invest in GEO only if the answer is not better.
+5. Re-run date. Every verdict carries a re-run date 90 days on.
+
+## More traps
+
+- Reading "no AI referrals today" as "no channel": many answers give
+  no click; check brand-search growth too.
+- Testing from one account with memory on.
+- Writing "Invest" without checking indexing first.
 
 ## Choosing the next step
 

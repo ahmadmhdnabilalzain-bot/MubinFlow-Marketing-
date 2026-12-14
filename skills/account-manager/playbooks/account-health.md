@@ -102,3 +102,12 @@ to chase, not a score.
 ## Effort
 
 Monthly scoring 30 minutes per account; quarterly plan and QBR 4 hours.
+
+## Choosing
+
+- Green and growing: quarterly review and an upsell step.
+- Amber: a call with the day-to-day contact this week and a plan at the
+  next report; no upsell.
+- Red: executive reset and a save play (scope, timing or format; never
+  rate); prepare the close pack in parallel.
+- Contract ending inside 120 days: use [renewal](../library/g8/renewal.md).

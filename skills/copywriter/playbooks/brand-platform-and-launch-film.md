@@ -37,6 +37,18 @@ propose it with two rejected routes.
   is a mood and works when each paragraph answers a question the
   buyer already holds.
 
+## Choosing
+
+- A launch with a board and a film: choose the platform first, the
+  film second; the board test (seven words) rules the line.
+- A regulated sector (property, finance, health): the approval papers
+  come before any route is shown to the client.
+- Spoken length: set by time at 2.5 words a second, then cut; BBC's
+  live subtitle rate of 160 to 180 words a minute is the fast ceiling
+  [S14106], so a film at 95 to 110 words a minute sits well under it.
+- Arabic film: write it first-hand at its own length; measure on the
+  first read, not by a ratio.
+
 ## Steps
 
 1. **Find the truth, then the tension.** Truth: the one thing about

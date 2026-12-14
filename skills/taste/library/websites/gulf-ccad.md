@@ -73,3 +73,11 @@ robot covering the phone number and insurers listed in a PDF.
 - Show accepted insurers as logos on the home page.
 - Cast the hero for the local patient.
 - State where complaints go; it earns more trust than an award.
+
+## Suits and does not suit
+
+- Suits: a hospital or clinic hero with the top four tasks as cards, one fixed
+  contact bar and accepted insurers
+- Does not suit: a small clinic with one service; four cards would be padding
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

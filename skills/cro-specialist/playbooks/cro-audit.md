@@ -1,5 +1,8 @@
 # Playbook: audit a page or funnel for conversion
 
+Verified: 2026-12-14 (method file; no vendor page governs it; the Choosing
+and traps sections added today are the agency's own judgment.)
+
 Trigger: a new client, a fall in conversion, a page before a
 campaign, or the Performance Marketing Lead asks for an audit.
 Output: `cro-audit` ([template](../templates/cro-audit.md)).
@@ -60,6 +63,38 @@ page alone.
    sort into ship now, test, research more, leave alone.
 9. Quality gate: run the [pre-handoff checklist](../checklists/pre-handoff.md).
    Send to the performance-lead.
+
+## Advanced practice [judgment]
+
+- **Order of evidence.** Counting, then funnel, then recordings, then the
+  six lenses; a lens finding with no number behind it is a hypothesis.
+- **Two-pass walk.** First pass on a mid-range phone on mobile data, as a
+  stranger who arrived from the ad; second pass on desktop. Note what you
+  could not do, not only what looked wrong.
+- **Severity by money.** Rank findings by conversions touched times
+  likely effect (see hypotheses and backlog), not by how visible they are.
+- **Separate fix, test, research.** Defects ship; uncertain effects go to
+  the test plan; unknown causes go to research.
+- **Say what you could not check.** List the segments, devices or dates
+  with no data, so the client does not read silence as health.
+
+## Choosing
+
+- Conversion fell on a known date: check tracking and releases for that
+  date before any lens. Does not fit: a full six-lens walk first.
+- New client, no data: counting plus a stranger test and a heuristic
+  review; findings marked provisional. Near alternative: five-user test.
+- Page before a campaign: relevance, speed, call to action and form only,
+  a half-day pass.
+- Funnel with several steps: funnel analysis by segment first; audit the
+  step with the largest segment drop.
+- Client wants a "score": decline a single number; give the lens table.
+
+## More traps
+
+- A fix list written from the page alone, with no data behind a finding.
+- Auditing the English page only on a bilingual site.
+- Reporting every defect with equal weight.
 
 ## Decision points
 

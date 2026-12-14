@@ -57,3 +57,29 @@ a different purpose); a burst above 25% of the month (principal and
 performance lead). Capacity: 10 advisers x 15 = 150 calls a day
 against 152 leads planned, so delivery is paced to calls and the base
 is 79 enrolments.
+
+## Traps in this case
+
+- **Daily average across a part month.** January has 21 live days;
+  dividing by 31 understates the daily budget by a third.
+- **Cost per lead as the goal.** AED 32 a lead says nothing of
+  enrolments; the ladder returns deposits so the platforms learn the
+  deeper step.
+- **Optimising to a lead the school cannot call.** 152 leads a day
+  against 150 calls: lead count past capacity buys no enrolments.
+- **Urgency copy.** "Only 12 places left" when about 150 are unreleased
+  is a false claim and is refused.
+- **A list uploaded for another purpose.** Consent covered open-day
+  invitations; a paid-media upload needs its own consent.
+- **Approval lapse.** The lines end the day before approval lapses; a
+  late renewal otherwise runs ads without it.
+
+## Choosing
+
+- **Meta and search split.** Meta for volume of parents, search for
+  those already looking; search alone costs AED 5,600 an enrolment
+  here, so it stays because it is the intent route, with a read date.
+- **Burst or flat.** A three-day burst before the open day, inside the
+  month and prepared for release; flat spend would miss the peak.
+- **Base or low case.** Plan to base, build capacity to it, and never
+  hide the low case that breaches the allowed cost.

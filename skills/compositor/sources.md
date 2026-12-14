@@ -1020,3 +1020,78 @@
 - tier: P
 - supports: weights for non-commercial purposes only, covering Fill, Canny,
   Depth, Redux and Kontext
+
+## S15400
+- title: Natron documentation: WriteFFmpeg node (2.5)
+- publisher: Natron community (Read the Docs)
+- url: https://natron.readthedocs.io/en/rb-2.5/plugins/fr.inria.openfx.WriteFFmpeg.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: ProRes profiles are 10-bit intra and 4444 keeps alpha; DNxHR
+  has no alpha; no audio; advice to write frames and encode afterwards
+
+## S15401
+- title: Natron documentation: WriteOIIO and ReadOIIO nodes (2.5)
+- publisher: Natron community (Read the Docs)
+- url: https://natron.readthedocs.io/en/rb-2.5/plugins/fr.inria.openfx.WriteOIIO.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: file formats written, OCIO colour spaces, EXR data and display
+  window, file premultiplication state
+
+## S15402
+- title: Natron documentation: ReadFFmpeg node (2.5)
+- publisher: Natron community (Read the Docs)
+- url: https://natron.readthedocs.io/en/rb-2.5/plugins/fr.inria.openfx.ReadFFmpeg.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: reads FFmpeg formats; transcode odd files to an intermediate;
+  containers with no timestamps; first frame of a video is 1
+
+## S15403
+- title: Natron documentation: execution of Natron projects and scripts
+- publisher: Natron community (Read the Docs)
+- url: https://natron.readthedocs.io/en/rb-2.5/devel/natronexecution.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: NatronRenderer, -b, -w, -o, -l, -t, -s options and examples
+
+## S16450
+- title: Nuke 17.1 release notes
+- publisher: Foundry
+- url: https://learn.foundry.com/nuke/content/release_notes/nuke_17.1.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: SplatRender relight and shadow controls; release index 14 to 17.1
+
+## S16451
+- title: DaVinci Resolve, Fusion page
+- publisher: Blackmagic Design
+- url: https://www.blackmagicdesign.com/products/davinciresolve/fusion
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Fusion inside Resolve, node tree, free and Studio listing
+
+## S16452
+- title: Blender 5.3 release notes, compositor and Cycles
+- publisher: Blender Foundation
+- url: https://developer.blender.org/docs/release_notes/5.3/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: released 10 November 2026, effects stack, dispersion, DLSS
+
+## S16453
+- title: Natron 2.5.0 documentation
+- publisher: Natron authors
+- url: https://natron.readthedocs.io/en/rb-2.5/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: version 2.5.0, CC BY-SA 4.0, page read: cover only

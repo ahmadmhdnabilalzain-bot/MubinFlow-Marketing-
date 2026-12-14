@@ -108,3 +108,21 @@ the quarterly review.
 - Surprising the day-to-day contact. Detect: they stop replying quickly.
 - Ignoring the blocker until launch day.
 - Losing the champion without a successor relationship.
+
+## Choosing
+
+- Owner-run business: one stakeholder; map the roles anyway for the
+  person's own hats.
+- Mid-size client: map the four roles; target the weekly update to the
+  day-to-day contact, the quarterly review to the economic buyer.
+- Family group: map family members as real stakeholders; find the
+  signatory by asking.
+- New sponsor mid-contract: re-map within ten days (roster-review).
+- Competing champions: one primary contact in writing; the other is
+  copied only when the first agrees.
+
+## Traps
+
+- A map drawn once and never updated.
+- Going round the day-to-day contact to the buyer.
+- Mapping by job title.

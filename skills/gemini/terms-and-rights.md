@@ -1,6 +1,7 @@
 # Terms and rights
 
-Verified: 2026-12-10. Pages: [S12][S3][S6][S1][S10].
+Verified: 2026-12-14 (terms page effective 23 March 2026).
+Pages: [S12][S3][S6][S1][S10].
 
 ## Which tier, which rule
 
@@ -16,9 +17,6 @@ Verified: 2026-12-10. Pages: [S12][S3][S6][S1][S10].
   and annotate input and output after it is detached from the account.
   The terms say not to send sensitive, confidential or personal
   information to them [S12].
-- In the EEA, Switzerland and the UK, paid-service data terms apply to
-  all services; making API clients available to users there needs paid
-  services only [S12].
 - Omni and Nano Banana 3 list no free-tier calls, but the Omni pricing
   row still shows the free-tier data use as "Yes". Rule: never use a key
   on the free tier for client material; check the project is billed
@@ -69,8 +67,7 @@ Verified: 2026-12-10. Pages: [S12][S3][S6][S1][S10].
 
 ## People, minors and likeness
 
-- Some recognisable people cannot be uploaded or edited; images of
-  minors cannot be uploaded in the EEA, Switzerland or the UK [S1].
+- Some recognisable people cannot be uploaded or edited [S1].
 - Anywhere: a real person's face or voice in a generated film needs
   their written consent and the client's release before generation; the
   agent prepares the request and waits [judgment].
@@ -96,6 +93,31 @@ Results of Grounding with Google Search or Maps may not be cached,
 resold, analysed or used to train; displayed text may be kept up to two
 years for display evaluation and chat history; Maps data may not be
 used for training [S12]. Do not use grounding to build a data set.
+
+## Traps
+
+- A key on the free tier because "it is only a test": the free tier
+  uses content to improve products and human reviewers may read it;
+  no client material, ever.
+- Promising a client that a generated face, mascot or scene is theirs
+  alone: Google may produce the same or similar for others.
+- Sending client footage to a service whose data may be stored in any
+  country where Google has facilities, without the client's leave
+  setting allowing it.
+- Treating "Google does not claim ownership" as "the client owns the
+  copyright": a legal question, for counsel.
+
+## Choosing
+
+- Which tier for client work: paid, project billed, checked before the
+  first call; free only for the agency's own non-sensitive tests.
+- Whether the client's picture or footage may be sent: only if the
+  client's record allows it (`mayLeave`); with no record, nothing
+  leaves.
+- A copyright or exclusivity question: counsel; the pack states what
+  Google's terms say and no more.
+- Not suited: any statement that using the tool makes a piece compliant
+  or approved.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.

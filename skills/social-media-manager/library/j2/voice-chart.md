@@ -57,3 +57,27 @@ State in the brief why the choice fits and why the nearest does not.
 Scores per dimension and platform; one sample caption and one reply per
 platform in each language; respectfulness at 4 or 5; the Arabic row signed by
 the Arabic editor.
+
+## Advanced method: the sample-line test
+
+Hide the platform labels from ten sample lines and ask two readers to
+place each line on the right platform and score its four dimensions.
+Lines that readers misplace or score far from the band are rewritten.
+A band that readers cannot hear is a number, not a voice. Repeat when
+a second writer joins.
+
+## Traps
+
+- A platform that moves three points from the brand.
+- Humour raised at the cost of respect.
+- Arabic scored from the English row.
+- No sample lines.
+- A chart that is never re-read after the first quarter.
+
+## Choosing (additional)
+
+- A single-platform client: score the brand and one band. Not a full
+  chart.
+- A LinkedIn band for a consumer brand: allow the larger move, state
+  why. Not the default.
+- Two writers: sample lines for each platform. Not a longer chart.

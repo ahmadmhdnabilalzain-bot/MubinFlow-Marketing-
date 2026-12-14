@@ -1,11 +1,20 @@
 # API, scheduling and account limits
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 These are limits on how much and how often a tool can publish, plus a
 few text limits that other packs quote. Each was read on the platform's
 own page. Limits not found are listed at the end so they are tagged
 `[unverified]` wherever they appear.
+
+## Re-read 2026-12-14 [S14486]
+Instagram's publishing guide still gives 100 API-published posts in a
+moving 24 hours with a carousel counted as one, while its carousel
+section still says 50 published posts in 24 hours; the conflict stands
+and 50 is the safe figure. WhatsApp messaging limits and throughput,
+Facebook Reels (30), the Google Ads account limits (3 enabled RSAs per
+ad group, 10,000 campaigns, 100 Performance Max campaigns) and the Gmail
+sender page were read again and match.
 
 ## Publishing rate limits
 - Instagram API: 100 API-published posts in a moving 24 hours; a
@@ -66,3 +75,35 @@ Tag these [unverified] wherever they appear.
 - Google Ads scripts 30 minutes: the page did not load.
 - Caption lines of 37 to 42 characters: a subtitling convention, not a
   platform page; no source read.
+
+## Advanced methods
+1. **Pre-flight limit check.** Before a bulk schedule, query the
+   platform's own usage endpoint (for Instagram, content_publishing_
+   limit) and compute posts remaining.
+2. **Back-off rule.** On a rate error wait the full window named on the
+   page; never retry in a tight loop.
+3. **Spread bulk loads.** Divide a catalogue of posts across several
+   days and across accounts rather than bursting at one time.
+4. **Limit register.** Keep one table of every limit with its date read
+   and its page; refresh on the schedule in the refresh procedure.
+
+## Choosing
+- Daily brand posting: far under every cap; no concern.
+- Back-filling a year of posts: use the 50-post carousel figure and
+  spread over days.
+- High-volume WhatsApp: warm up the portfolio limit and plan
+  throughput; not a single burst.
+
+## Traps
+- Quoting 100 for Instagram carousels.
+- A marketing API tool using the Limited access tier cap of 60 at launch
+  time [S8804].
+- Quoting an uploads-a-day figure that no page gives.
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S14486]
+[S67] [S41] [S36] [S68] [S72] [S70] [S69] [S4] [S3] [S73] [S65] [S66] [S58]
+[S88] [S87] [S63] [S71] [S8804] [S64] [S20].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

@@ -117,3 +117,67 @@ the claims log). Verdict `return`, owner designer; the copywriter
 supplies the alt text, both languages, the Arabic editor reads the
 Arabic. The medical claims are a separate row (see
 [regulator rows](../checklists/regulator-rows.md)).
+
+## Numbers behind each row (WCAG 2.2 pages read 2026-12-14)
+
+- Text contrast: 4.5 to 1, large text 3 to 1; a logotype and incidental
+  text (decoration, part of a busy picture) have no requirement
+  [S13809]. So a logo on a photograph is not a contrast fail; the
+  tagline beside it is.
+- Icons, chart marks, input borders and focus states: 3 to 1 against
+  the adjacent colour [S13804]. A pale grey outline on white fails
+  the field though the label passes.
+- Colour alone: the criterion covers conveying information,
+  prompting an action and telling elements apart [S13805].
+  A required field marked only by a red label fails; a red label
+  plus an asterisk and the word "required" passes.
+- Flash: three in any one second, or below the general and red flash
+  thresholds [S13806]. The rule applies to everything on the page,
+  not to the part you were asked about.
+- Moving content: starts by itself, lasts over five seconds and sits
+  beside other content: a control to pause, stop or hide [S13807].
+- Reading order: a correct sequence must be available in code, not
+  only on screen [S13808]. Absolute positioning or flex `order` can
+  make the screen right and the sequence wrong.
+- Text spacing: no loss of content when line height is 1.5, paragraph
+  spacing 2, letter spacing 0.12 and word spacing 0.16 times the font
+  size; a script that does not use a property may skip it [S13810].
+  Arabic does not take letter spacing (it breaks the joins), so test
+  Arabic on line height and word spacing only; the text must not be
+  clipped when the line grows.
+- Reflow: no two-way scroll at 320 CSS pixels wide, which is a
+  1280-wide viewport at 400 per cent zoom [S13811]. Fixed-width
+  banners and tables fail it; a data table may be excepted.
+- Touch targets: 24 by 24 CSS pixels, or smaller with spacing so a
+  24-pixel circle on each does not touch another; inline links in a
+  sentence are excepted [S13803]. This is the floor; the thumb sizes
+  agencies design to are larger.
+
+## What a checklist misses
+
+- A pass on the master that fails on the export (the crop moved the
+  text onto a lighter part of the photo): sample the pixels on the
+  export, at the text's own position, not the brand colours.
+- Contrast of text over video: the worst frame sets the ratio, not
+  the first frame. Measure the brightest frame under the text.
+- Alt text that is true and useless ("woman smiling"): the test is
+  whether someone who cannot see the picture could still make the
+  decision the picture serves.
+- Reading order of an Arabic carousel: slide order left to right in
+  the tool, right to left for the reader. Ask which is first.
+
+## Choosing
+
+- A social still or reel for a client's feed: rows 1, 2, 3 and 5; the
+  platform controls the player, so skip pause controls.
+  Near alternative, a full WCAG pass: it needs code you do not see.
+- The client's own landing page or HTML email: all rows plus reflow,
+  text spacing and target size, measured in a browser, because the
+  page is theirs to fix.
+- A paid banner with one fixed size: contrast, colour alone, flash and
+  alt text only; reflow and target size do not apply to an image ad.
+- A film with burned-in offer text: captions rows and worst-frame
+  contrast first; reading order is moot.
+
+Trap: writing "meets WCAG" on any of these; the claim is the rows
+passed, with the number or string seen.

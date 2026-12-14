@@ -139,3 +139,36 @@ write results beside them with the shot id and frame range in the name.
   document the client reads.
 - Pitfall: a draft is for looking and is never a deliverable; an export is
   refused with the checker's own reasons when the file is off its profile.
+
+## Choosing
+
+Pick the tool by the task and who holds the seat:
+
+- A cut-out, a key or a patch that must be repeatable, and a Nuke
+  seat exists: Nuke. Without a seat, the free route below.
+- No paid seat and 2D work: Natron (`library/h5/tools-natron.md`) or
+  Fusion free; the first has a command line for batch, the second has
+  better tracking tools.
+- Social or brand work in layers with client templates: After
+  Effects as the hand-over target.
+- A track that will not hold: Mocha Pro planar track first, then any
+  host.
+- A 3D object, relight or turntable: Blender through its engine
+  (`../blender/SKILL.md`).
+- A draft, a conform or a steady only: the edit bench. Never a
+  finish.
+- A model service: only when the plan has an effects asset and the
+  estimate covers it.
+
+Near alternative: doing every step in one tool. Right when the shot
+is short; wrong when the hand-over target is a studio's graph.
+
+## Decision rule
+
+Name the tool in the pass with its version. If the version is not
+read, tag its behaviour [unverified]. If the job needs a function
+the tool lacks (deep, stereo, Cryptomatte), change the tool before
+starting, not after the first render.
+
+Vendor settings read on 14 December 2026, with source ids, are in
+[vendor read, December 2026](vendor-read-2026-12.md).

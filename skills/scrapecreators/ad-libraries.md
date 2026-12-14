@@ -24,9 +24,10 @@ audience for commercial ads outside Europe.
   advertisers appear only in a region where they currently run ads,
   so retry with the region set to anywhere before saying a name is
   unknown. [S25]
-- TikTok Commercial Content Library: the help page does not
-  describe UAE coverage; treat the library as no UAE coverage.
-  [unverified]
+- TikTok Commercial Content Library: its own FAQ, read 2026-12-14,
+  lists ads that ran in the European Economic Area, the United
+  Kingdom, Turkey and Switzerland, kept one year after last shown.
+  The UAE is not listed: treat it as no UAE coverage [S14612].
 - LinkedIn Ad Library: LinkedIn accepts dates from one year ago to
   yesterday; impressions by country are shown where LinkedIn
   publishes them. [S3]
@@ -94,3 +95,14 @@ provider that scrapes it. Say so in every deliverable.
   (terms-and-privacy.md).
 - Political and issue ads are a separate class with spend ranges;
   they are not commercial benchmarks.
+
+## Choosing
+
+- A rival's current Meta ads, any country: the Ad Library website;
+  the official API will not return a UAE commercial ad [S24].
+- A rival's Google ads: the Transparency Center with the region set to
+  anywhere before reporting an advertiser as absent [S24].
+- Spend or results: neither library gives them for UAE commercial
+  ads; say so and do not estimate from impressions.
+- Not suited: a library as proof an ad is not running; absence in one
+  region is not absence everywhere.

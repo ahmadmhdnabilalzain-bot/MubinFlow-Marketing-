@@ -165,3 +165,32 @@ in 4K (cost-sheet line AED 2,200 more). Reserve AED 9,000 of a
 - A discount carried over when the condition has gone. Detect: the
   revised total is below the supplier's own single-film price.
 - Contingency spent as a rounding. Detect: no producer's note.
+
+## Choosing
+
+- Contingency from the open base: fits any quote with a mix of fixed and
+  day-rated lines. Near alternative, a flat percentage: why not, it
+  pads fixed lines and the price rule (cost times 5) already holds the
+  margin.
+- Take out contingency in the headline first: fits a supplier quote
+  with an unclear total; ask for the pre-contingency figure.
+- A saving that depends on scope: write the scope with it, or the
+  saving reverses.
+- Fixed budget with the reserve first: fits a client with a ceiling.
+- Cut-downs cropped from a wider master: fits a shoot planned for
+  several ratios; shoot wide, protect the safe areas.
+- Two supplier quotes: fits any job; compare like for like.
+
+## What the sources add, read 14 Dec 2026
+
+- Rights terms in a quote (media, territory, duration, buy-outs)
+  follow the UAE copyright law's treatment of transfers and
+  commissioned work [S35]; ask counsel for the clause on the day.
+- Music and font licences are priced by use [S19][S45]; ask for them as
+  lines in the quote, not as extras.
+
+## More traps
+
+- A quote that lists "usage included" with no media or term.
+- Contingency on contingency.
+- A reserve spent on a client change; a change is a change order.

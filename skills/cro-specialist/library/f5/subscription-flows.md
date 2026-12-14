@@ -1,5 +1,17 @@
 # Subscription and repeat-purchase flows
 
+Verified: 2026-12-14. The cancel-flow checks were re-read against the
+Chargebee audit guide [S5539] (a vendor, tier X): a forced phone call, a
+false finish, a retention offer made mandatory, and a confirmation that
+does not update billing are its named patterns, and it ties them to the
+US regulator's actions. No UAE primary text on automatic renewal was read;
+the government portal's consumer protection page, re-read 2026-12-14
+(page dated 2 Sep 2026), names Federal Decree Law 5 of 2023 amending
+Law 15 of 2020, the Arabic invoice, no marketing use of consumer data and
+the voiding of contract terms that harm the consumer, and says nothing
+on automatic renewal or cancel steps [S18102]. Renewal rules are
+therefore unread: the compliance lead reviews the flow.
+
 Use when a client sells something re-bought (coffee, supplements, laundry, meal
 plans, memberships), when a "subscribe and save" option exists or is wanted, or
 when cancellations are high. Customer email and retention journeys are in

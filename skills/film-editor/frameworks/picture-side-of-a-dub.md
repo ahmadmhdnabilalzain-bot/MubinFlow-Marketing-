@@ -1,6 +1,6 @@
 # The picture side of a dub
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 Read when a signed film needs an Arabic version (or an English one from an
 Arabic film) with a new voice: conforming the picture to the new voice,
@@ -177,3 +177,17 @@ confirmed or `automated check`; stems equal the film's frames.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+
+- **Case A (voice-over, no visible speaker)** fits most generated film:
+  conform cuts and titles to the new phrases; no lip-sync.
+- **Case B (visible mouth)**: hide the mouth first (a cutaway, a back
+  view, a hand, a product), match key mouth shapes second, ask for a
+  lip-sync pass third.
+- **Case C (a real person's face, another voice)** is a likeness question
+  first: stop, and ask the Creative Director to rule with `compliance`;
+  written consent is on record before anything is cut.
+- **The voice is never sped or re-timed by the editor**; the picture
+  conforms to the voice, and the Arabic text holds are retimed from the
+  new phrases.

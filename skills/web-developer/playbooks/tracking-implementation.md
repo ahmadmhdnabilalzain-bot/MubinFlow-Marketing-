@@ -1,6 +1,6 @@
 # Playbook: tracking implementation
 
-Verified: 2026-12-06
+Verified: 2026-12-14 (Google limits re-read; S16107 to S16112)
 
 **Trigger**: a `measurement-plan` arrives for a page or site, an ad
 platform needs a new conversion, or a report shows events missing.
@@ -42,12 +42,15 @@ dataLayer.push({ event: "generate_lead", form_id: "consult",
    fires once per page in preview.
 6. **Event tags.** One analytics event per plan row; recommended
    names where they fit (`generate_lead`, `purchase`,
-   `begin_checkout`). [S63] Event names up to 40 characters, 25
-   parameters per event, parameter values up to 100 characters.
-   [S58] Custom dimensions are limited to 50 event-scoped and 25
-   user-scoped on a standard property (read on 2026-12-06; check the
-   live quota page, which renders by script); register only the
-   parameters a report needs. [S59]
+   `begin_checkout`). [S63] Event names up to 40 characters (a key
+   event name over 40 is not reported as one), 25 parameters per
+   event, parameter values up to 100 characters (page_location 1,000).
+   [S58][S16107] Custom dimensions on a standard property: 50
+   event-scoped, 25 user-scoped, 10 item-scoped, and 50 custom
+   metrics (read 2026-12-14); register only the parameters a report
+   needs. [S59][S16108] Set data retention to 14 months in Admin,
+   since 2 months is the shorter option and age, gender and interest
+   data stay 2 months regardless. [S16109] [judgment on the setting]
 7. **Ad platform tags.** Each platform's page-view base and the lead
    or purchase event. For Meta pass an `eventID` for de-duplication
    when the server also sends the event. [S18] Standard events:
@@ -139,3 +142,21 @@ one day or more [judgment].
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+
+- **Tag manager, or code in the page**: a tag manager for sites with
+  marketing tags that change; code in the page for one or two tags on
+  a site with developer control. Never both for the same event.
+- **Client-side only, or add server-side**: add server-side events
+  only where the plan asks or ad blockers lose a measured share of
+  purchases; it adds hosting, consent handling and deduplication work.
+- **Consent gate first**: defaults before any tag; test denied, then
+  granted, then a page change.
+- **Event names**: the plan's names, not each vendor's; map once in
+  the data layer.
+- **Test with a real order**: a preview-mode click is not proof.
+- **Does not fit**: a site with no consent banner design yet; do the
+  consent design first.
+- **Trap**: a purchase event firing again on a reload of the thank-you
+  page; deduplicate with the order id.

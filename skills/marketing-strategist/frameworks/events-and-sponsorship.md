@@ -63,6 +63,26 @@ guests or press.
 - Pass line stated before signing; if the event repeats, decide next
   year's budget from this year's pass or fail.
 
+## Choosing
+
+- Client wants to sponsor for visibility: only if the audience matches the
+  buyer and a measurement is agreed (code, lead list, search lift).
+  Does not fit: a sponsorship with no lead route.
+- Exhibit at a trade fair (B2B): a lead list target, pre-booked meetings
+  and a follow-up within a week.
+- Host an event: a capacity and cost plan first; the marketing plan fits
+  the room.
+- Dates not announced: plan to a window and keep the booking
+  flexible.
+- Small budget: partner with an organiser's audience rather than buy a
+  big sponsor tier.
+
+## More traps
+
+- Counting attendees as leads.
+- No follow-up owner named before the event.
+- Fees and permits quoted from memory: leave them [unverified].
+
 ## When the standard move is wrong
 
 - "Be at every big event": three well-chosen beat ten diluted.

@@ -141,10 +141,15 @@ names that are pure product words ("Flavoured Hookah Lounge")
 
 ## 5. Vaping and e-cigarettes
 
-Status. The legal route for vapes is not settled in what I could open.
-A UAE standard on electronic nicotine products exists in secondary
-reporting, and whether the 2009 law reaches vapes is reported
-inconsistently [unverified]. I could not resolve it on a primary text.
+Status. A tobacco-control index (a compiler, tier S, updated 2026-12-03,
+read 2026-12-14) lists the instruments that bear on vapes: Federal Law
+15 of 2009, Cabinet Decision 24 of 2013, whose scope includes
+advertising, promotion and sponsorship, ESMA standard UAE.S 5030:2018
+on e-cigarettes and heated tobacco, and Cabinet Resolution 2 of 2025
+on tobacco-free nicotine pouches [S19920]. I did not open their texts,
+and the official legislation portal refused every read (403)
+[unverified]. Whether the 2009 law's ad ban reaches vapes by its own
+words is therefore still unread on a primary text.
 
 What is certain for an advertiser. The Media Council (now the NMA)
 told a national
@@ -186,6 +191,28 @@ and a menu card with cocktails.
   National Media Authority's site before quoting anything [S75].
 - A secondary note that sounds confident is not a source. Cite the
   article of the resolution or the law [S73][S71].
+
+## Choosing
+
+Pick the treatment by what the frame or copy contains [judgment].
+- Alcohol, drink-defined offer, bottle, glass, bar shelf: remove; a
+  licensed venue is no exception in the text read [S73].
+- Tobacco, lighter, ashtray or shisha gear: remove; related goods
+  count, and the agency is a named addressee [S72].
+- Shisha cafe: neutral venue, food and view only; no hours without the
+  permit; no delivery-app listing for the service.
+- Vape in any form, owned, paid or influencer: no content at all [S80].
+- Influencer or partner shot with a drink: crop, reshoot or drop the
+  tag; reshares by the client count as the client's.
+- Venue that sells these: publish neutral material only, asset by
+  asset with the client's written approval.
+- Client says "it is legal to sell": sale and advertising are separate
+  questions; the ban applies to the advert.
+
+Traps
+- A lighter or ashtray in a raffle prize bundle [S72].
+- Staging a smoking scene in film or influencer content [S80].
+- Quoting a fine for an advertising breach; the tables were unread.
 
 Guidance for marketers, not legal advice. On a matter of law the system
 leaves the claim out until the client's lawyer answers in writing.

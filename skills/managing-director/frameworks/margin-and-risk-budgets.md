@@ -82,3 +82,31 @@ savings and a lost source".
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+
+Verified: 2026-12-14. Tolerating risk against a stated appetite, and
+reporting each risk with its indicator, follows [S15502]; the numbers
+and thresholds are house rules [judgment].
+
+- Two records disagree on one month. Method: Section 1, timesheet as the
+  figure. Why: The nearest record to hours worked.
+- Many mitigations, one budget. Method: Section 2, value per AED. Why: Spends
+  where loss falls most per AED.
+- A mitigation works only whole. Method: Fund whole or not at all. Why: Half a
+  backup protects nothing.
+- The law forces the control. Method: Buy it first, outside the ranking. Why:
+  It is not optional.
+- Target out of reach on price. Method: Section 3, show the gap. Why: Hiding
+  it moves the loss.
+
+## Traps
+
+- Expected loss from a guess dressed as a number: mark each input as
+  an estimate and re-score after each incident.
+- Ranking by cost alone: a cheap mitigation of a small risk wins.
+- Counting one mitigation twice on two risks it covers; credit it once.
+- Spending the reserve in month one; it is for the unforeseen.
+- A one-month margin used to change price. Act only after two red
+  months on the same account (section 1, step 5).
+- An accepted risk with no named person, no date and no review.

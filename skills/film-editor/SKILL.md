@@ -157,8 +157,7 @@ Playbooks:
   a film is signed and delivered; "hand-over", "archive", "which stems".
 - [Review and brief an editor](playbooks/review-and-brief-another-editor.md):
   read to judge a cut by others or brief one.
-- [Same-day event edit](playbooks/same-day-event-edit.md): read for a film
-  in hours.
+- [Same-day event edit](playbooks/same-day-event-edit.md): a film in hours.
 - [AI-assisted post](playbooks/ai-assisted-post.md): read when an AI tool
   made part of the cut.
 - [Cut a trailer](playbooks/cut-a-trailer.md): read for a trailer or teaser.
@@ -171,7 +170,8 @@ Playbooks:
   holy name in lettering), [cut a recitation](playbooks/cut-a-recitation.md).
 - [Split a two-language brief](playbooks/split-a-two-language-brief.md):
   read when two briefs disagree.
-- [Batch from a template](playbooks/batch-from-a-template.md): many files.
+- [Batch from a template](playbooks/batch-from-a-template.md): many files;
+  [code-rendered](frameworks/code-rendered-video.md) when fixed layout.
 
 Frameworks:
 
@@ -186,10 +186,11 @@ Frameworks:
 - [Faults](frameworks/generated-faults.md): read to name a fault; for
   "clean rate", "per venue", "how long can a shot hold", "nested" rates,
   "grain" on a merge, real "lettering" in a shot too.
-- [Reading time](frameworks/reading-time.md): read to time any words.
-- [Cover frame](frameworks/cover-frame.md): read to pick a cover.
-- [Picture lock](frameworks/picture-lock.md): what a lock holds.
-- [Attention](frameworks/attention-in-the-emirates.md): judge an opening.
+- [Reading time](frameworks/reading-time.md): time any words.
+- [Cover frame](frameworks/cover-frame.md): pick a cover; vendor voice:
+  [hand-over](frameworks/voice-handover-elevenlabs.md).
+- [Picture lock](frameworks/picture-lock.md): what a lock holds;
+  [attention](frameworks/attention-in-the-emirates.md): judge an opening.
 - [Reframing](frameworks/reframing.md): read to crop, push or re-shape.
 - [Sound off](frameworks/sound-off.md): read to test a film muted; for a
   "bumper", "6-second", "legal line", "price on screen" too; for a dub:

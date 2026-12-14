@@ -2,6 +2,8 @@
 
 Verified: 2026-12-14 (WebAIM survey, NVDA guide, Apple guide, APG read;
 accessibility tree printed here with Playwright).
+Re-read 2026-12-14: WebAIM survey 11 (July to August 2026, 1,780
+responses) replaces survey 10; NVDA guide 2026.3.2 [S20625][S20626].
 
 Use when: a page must be tested with assistive technology, an audit
 asks for a screen-reader pass, or a widget (menu, dialog, tabs, form)
@@ -15,17 +17,29 @@ a device"; the choice from "Choosing".
 
 ## Which readers
 
-- WebAIM's 2024 survey (survey 10): JAWS 40.5 percent and NVDA 37.7
-  percent as primary desktop reader, VoiceOver 9.7 percent; 71.6
-  percent of respondents use more than one. Common pairs: JAWS with
-  Chrome 24.7 percent, NVDA with Chrome 21.3, NVDA with Firefox 10.0,
-  VoiceOver with Safari 7.0. [S8610]
-- The survey is worldwide and mostly English-speaking respondents; the
-  UAE mix is not published here. Tag [judgment] and ask the client for
-  the audience's devices on the day.
+- WebAIM's 2026 survey (survey 11, 1,780 responses): JAWS 55.0 percent,
+  NVDA 32.9 and VoiceOver 6.5 as primary desktop reader; 70.3 percent
+  use more than one. Pairs: JAWS with Chrome 31.2, NVDA with Chrome
+  17.3, JAWS with Edge 17.0, NVDA with Firefox 9.1, VoiceOver with
+  Safari 4.3. [S20625]
+- Regions differ: in Africa and the Middle East NVDA leads JAWS 83.0 to
+  13.6 percent as primary reader (88 respondents from that region of
+  1,780, so read it as a direction, not a share). North America runs
+  the other way, JAWS 72.5 to NVDA 15.6. [S20625]
+- Mobile: 73.3 percent of respondents name iPhone, iPad or iPod as the
+  primary mobile platform, Android 24.0. [S20625]
+- The 2024 survey (survey 10) put JAWS at 40.5 and NVDA at 37.7;
+  the swing back to JAWS is the survey's own finding, so a client who
+  quotes old numbers gets the 2026 ones. [S8610][S20625]
+- The survey is worldwide and 54 percent North American; the UAE
+  mix is not published. The Middle East figure above is the nearest
+  evidence. Tag [judgment] and ask the client for the audience's
+  devices on the day.
 - Rule: test with NVDA and Chrome on Windows (free), VoiceOver and
-  Safari on macOS and on iPhone. Add JAWS (paid, needs the owner) only
-  for a contract that names it. [S8610][S8611][S8612]
+  Safari on macOS and on iPhone. Add JAWS (paid, settled by the
+  managing-director agent) when a contract names it, or when the
+  client's audience is mostly North American or enterprise, where the
+  survey puts it first. [S20625][S8611][S8612]
 
 ## The script
 
@@ -49,8 +63,9 @@ Run it per template, not per page. Turn the screen off or look away.
 9. Images: informative ones have a text; decorative ones are skipped.
 10. Links: every link makes sense from the elements list.
 - Mode: NVDA has browse mode (arrow keys read) and focus mode (keys go
-  to the control); `NVDA+space` toggles; a custom widget that needs
-  focus mode should switch it automatically with the right role. [S8611]
+  to the control); `NVDA+space` toggles; `NVDA+F7` opens the elements
+  list (guide 2026.3.2); a custom widget that needs focus mode should
+  switch it automatically with the right role. [S8611][S20626]
 - Record: reader, version, browser, step, result, fix. A pass that does
   not name the combination is not a test.
 - Rule: use native elements first; ARIA only where none exists. No ARIA
@@ -92,8 +107,10 @@ Run it per template, not per page. Turn the screen off or look away.
   not a Safari test.
 - VoiceOver with Safari on iPhone: any site with phone traffic, which
   is most UAE sites. Misfit: not a desktop check.
-- JAWS: a government or enterprise contract that lists it. Misfit: a
-  small brochure; the cost is not justified [judgment].
+- JAWS: a government or enterprise contract that lists it, or an
+  audience the survey puts on JAWS (55 percent worldwide in 2026).
+  Misfit: a small UAE brochure with a Middle East audience, where the
+  region's NVDA lead makes the cost hard to justify. [S20625][judgment]
 - Tree print plus keyboard pass: a daily check while building. Misfit:
   it does not replace a reader pass before launch.
 

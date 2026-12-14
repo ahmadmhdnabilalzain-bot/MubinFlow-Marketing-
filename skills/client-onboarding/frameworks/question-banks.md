@@ -89,3 +89,14 @@ and margin; location pages; reviews policy.
 - Reading a bank as a script. Use it as a checklist after open talk.
 - Sector questions that assume the client's category. Confirm the
   model first (clinic, chain or franchise).
+
+## Choosing
+
+- Pick the bank by service line first, sector second.
+- Ask five to ten questions in a first call, the rest by form.
+- Regulated sector: add the permit and claims questions up front.
+
+## Traps
+
+- Asking what the site already shows.
+- Skipping the core questions.

@@ -81,3 +81,14 @@ and stem levels (4, 12), scopes (7). Numbers are starting points. [judgment]
 - Different loudness or colour per recording day.
 - Chapter titles that promise more than the chapter delivers.
 - Effects added "for retention" that cover a weak passage.
+
+## Choosing
+
+Craft practice [judgment]; confirm against the brief.
+
+- A talking explainer: chapters with a cut-away every sentence's worth of
+  information; pace by density.
+- A documentary-style film: let scenes breathe; transitions by topic.
+- A series: one sound and picture standard across episodes, then edit.
+- A long piece for a short slot: cut the topic, not the pace; speeding
+  everything up loses the speaker.

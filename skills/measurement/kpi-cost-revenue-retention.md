@@ -1,6 +1,6 @@
 # KPIs: cost, revenue and retention
 
-Verified: 2026-12-10.
+Verified: 2026-12-14.
 
 Use to compute cost metrics, revenue metrics and retention metrics, and
 to say what each hides. Break-even and customer-value arithmetic is in
@@ -141,13 +141,31 @@ differ by 5 percent.
 - **Unsubscribe rate** = unsubscribes / delivered. **Complaint
   (spam) rate** = complaints / delivered; Gmail asks bulk senders to
   aim for a spam rate under 0.10 percent in Postmaster Tools and never
-  reach 0.30 percent, which is the ceiling [S36].
+  reach 0.30 percent, which is the ceiling [S36][S19503]. Yahoo's own
+  page, read 2026-12-14, asks all senders to keep the spam rate below
+  0.3 percent, measured on mail delivered to the inbox, and bulk
+  senders to honour unsubscribes within 2 days [S19507]. Microsoft's
+  Outlook requirement page could not be read on 2026-12-14, so no
+  Outlook figure is claimed [unverified].
 - **WhatsApp**: delivered and read are webhook statuses per message
-  [unverified formal definitions]; read depends on the recipient's
-  read-receipt setting [unverified]. Pricing is per delivered message,
-  by category and recipient country; replies are free within 7 days
-  after a click-to-WhatsApp ad entry [S37]. Cost per conversation
-  therefore needs the message category and the free window recorded.
+  (status names, per message; the pricing page read on 2026-12-14
+  states that businesses are charged only for delivered messages and
+  gives no definition of read) [S14348]; the status page read 2026-12-14
+  [S16520] defines `sent`, `delivered`, `read` (displayed in an open
+  chat thread), `failed` and `played` (voice); read counts only if
+  delivered, and when a message is read on arrival the delivered
+  webhook is not sent. Read rate therefore needs both statuses and
+  depends on recipients' read receipts, which the page does not
+  describe [unverified]. The same page lists the pricing type on each
+  delivery: `regular` (billable), `free_customer_service`,
+  `free_entry_point`; from 1 October 2026 utility messages inside an
+  open customer service window and service messages beyond the free
+  tier are `regular` [S16520]. Pricing is per
+  delivered message, by category and recipient country; messages
+  are free inside the free entry point window after a
+  click-to-WhatsApp ad entry, up to 7 days [S37][S14348]. Cost per
+  conversation therefore needs the message category and the free
+  window recorded.
 
 ## When two figures disagree
 
@@ -168,3 +186,39 @@ frequency) never add up across levels. Tolerances are in the
 - Spend does not reconcile to the invoice: time zone, VAT, credit
   notes, or spend in another currency; see
   [data-quality checklist](data-quality-checklist.md).
+
+## WhatsApp cost, read again on 2026-12-14
+
+Meta's pricing page (rate cards effective 1 October 2026) [S14348]:
+- Five categories: marketing, utility, authentication, service and
+  Meta Business Agent. Charge: per delivered message; marketing,
+  utility, authentication and service at published rates; volume
+  tiers apply to utility and authentication only.
+- Template messages can be sent at any time; non-template messages
+  only inside a 24-hour customer service window that opens and resets
+  with each message from the user.
+- A free entry point window opens when a business answers a user who
+  came from a click-to-WhatsApp ad; in it Meta does not charge for
+  marketing, utility, authentication or service messages, and it can
+  stay open up to 7 days. Meta Business Agent messages stay charged.
+- A rate card exists in AED, with list rates and volume tiers; rates
+  change on stated dates, with new cards effective 1 January 2027
+  for some currencies.
+
+## Choosing
+
+- Lead follow-up after a click-to-WhatsApp ad: answer inside the free
+  window; cost per conversation is near zero for that thread.
+- Reminders and promotions to a list: marketing template at the AED
+  rate for the country of the number; cost per delivered message
+  times list size, before any reply.
+- Order updates: utility template; check the tier you will reach.
+- A bot that answers: Meta Business Agent is charged even in the
+  free window [S14348].
+
+## Traps
+
+- Costing a campaign by messages sent rather than delivered.
+- Using the old USD or another market's rate for a UAE number.
+- Assuming the 7-day window starts at the ad click: it starts when
+  the business responds.

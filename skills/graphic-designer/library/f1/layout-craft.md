@@ -1,5 +1,9 @@
 # Playbook: layout craft, from grid to hand-in
 
+Verified: 2026-12-14 (limits read in the format files: email clipping
+102 KB [S18705], sticker limits [S18703], link preview 1200 x 630
+[S18706]; grid and effort figures are [judgment]).
+
 ## Trigger
 
 A piece needs a layout system rather than one post: a multi-page
@@ -85,3 +89,23 @@ not used.
 A 16 page document: two to three days with copy ready. A 12 slide deck:
 one day. An email: half a day plus tests. A share image set: two
 hours [judgment].
+
+## Choosing
+
+- A multi-page document: a grid, master pages and styles first. Not
+  page-by-page drawing.
+- A deck: one idea per slide and a type scale for the room.
+- An email: a table-safe layout (see email design). Not the web
+  responsive system.
+- A share image or sticker: a size and crop set from the placement.
+- Near alternative: a template system (see template-system) when the
+  piece repeats monthly.
+
+## Traps
+
+- An email over 102 KB: Gmail clips it [S18705]; keep the HTML lean.
+- A share image under 1200 x 630 px looks soft on high resolution
+  screens [S18706].
+
+- A grid that works in English and breaks on Arabic line length.
+- Styles overridden by hand, then lost on update.

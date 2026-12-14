@@ -85,3 +85,21 @@ the report says "checked by automated readers".
 - Calling sarcasm praise because the words are warm.
 - Quoting a share of positive posts from an untested label.
 - Writing that a person or native speaker read the comments.
+
+## Choosing
+
+- Sentiment test not passed: read for meaning only; quote no label.
+- Latin-script Arabic: convert first and mark the conversion a guess;
+  not as English.
+- Post that could be praise or mockery: `unsure`, never a label.
+- Post on religion, royalty, the nation or health: flag and pass to
+  the escalation path; do not read it for sentiment.
+- One reader group's word: not the audience's; read each group.
+- Groups with small counts: give the count and its base; no share
+  under five posts.
+
+## Traps
+
+- Calling sarcasm praise because the words are warm.
+- Quoting a share from an untested label.
+- Writing that a person read the comments.

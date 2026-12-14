@@ -37,7 +37,7 @@ one client when they compete for the same locations.
 
 ## Resolution
 
-- Decline: question 4 is yes.
+- Decline: question 4 is yes; offer a later start or a referral route.
 - Accept with a wall: different teams, separate account folders,
   no shared audience lists, written note to both clients that the
   agency serves others in the category. Only when no exclusivity

@@ -47,3 +47,21 @@ Each item passes or fails on evidence.
 - [ ] File name follows the owner's rule.
 - [ ] Receipt from the owner saved.
 - [ ] Proof of play or screen photo requested.
+
+## Dubai digital face (read 2026-12-14, S14500)
+
+- [ ] Message hold at least 10 seconds on a static digital sign.
+- [ ] No story frames; each frame stands alone.
+- [ ] No bright, dark, bright sequence; no flashing, scrolling or audio.
+- [ ] No dominant red, yellow or green; no traffic-sign look or wording.
+- [ ] Arabic at least half the space, right and above English (road
+      adverts); 6 bits per language.
+- [ ] Owner's luminance against Table 37; night at a quarter or less.
+
+## Choosing
+
+Craft practice [judgment]; confirm with the media owner.
+
+- A quick check before sending a file: spec and file, glance, contrast.
+- A Dubai roadside or digital face: add the Dubai block above.
+- A mall screen: the owner's rules replace the Dubai block; ask for them.

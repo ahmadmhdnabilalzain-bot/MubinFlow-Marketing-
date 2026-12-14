@@ -50,3 +50,11 @@ formats and "learn more" before "buy".
   before posting; never crop through a title.
 - Write dates one way across a whole calendar.
 - A listing carousel needs no cover slide; start with item one.
+
+## Suits and does not suit
+
+- Suits: an events calendar at one poster size and one date style, with
+  partner art remade to the feed ratio
+- Does not suit: a feed with mixed ratios; never crop through a title
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

@@ -77,11 +77,15 @@ Rimal Roastery has COD at 28% of orders with high returns. Controls:
 
 - Price in AED. A second currency is outside the agency's scope: pass
   the request to the account manager. [judgment]
-- Shopify Markets covers local-currency pricing and translations. [S82]
+- Shopify Markets covers local-currency pricing and translations; a
+  market is a buyer group matched by conditions and markets nest.
+  [S82][S17700]
   Whether themes support right-to-left was not confirmed on the pages
   read; test the theme with Arabic. [unverified]
 - Shopify Payments lists the United Arab Emirates among supported
-  countries; supported currencies were not confirmed. [S79]
+  countries per the 2026-12-06 reading; the page showed a bot check on
+  2026-12-14 [unverified]; supported currencies were not confirmed.
+  [S79][S17707]
 - Keep one currency per order; show the currency code on every price
   (AED 138).
 
@@ -105,3 +109,22 @@ Rimal Roastery has COD at 28% of orders with high returns. Controls:
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+
+- **Gateway**: choose by what the client's account is licensed for and
+  which wallets and pay-later options the gateway lists on its own
+  page that day, not by habit; a gateway whose UAE availability is not
+  confirmed stays marked unverified.
+- **Pay later on the product page, or at checkout only**: on the product
+  page for baskets where the instalment changes the decision (higher
+  ticket); checkout only for low-ticket stores, to avoid clutter.
+- **COD on, or prepay only**: COD on for a store whose buyers expect it
+  and that can confirm every order by message first; prepay only for
+  made-to-order items, subscriptions and any product with a high
+  return rate.
+- **Tax-inclusive display**: always, for consumer prices.
+- **Does not fit**: another country's market; pass it to the
+  account-manager.
+- **Trap**: a COD fee added before the compliance pack states its
+  position.

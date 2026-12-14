@@ -1,5 +1,9 @@
 # Worked example: pattern, mockup and illustration for a date boutique
 
+Verified: 2026-12-14 (the tile run is from [S5126]; Inkscape current
+stable 1.4.4 [S18701]; line widths 0.25 and 0.4 pt are [judgment],
+the foil supplier's minimum wins).
+
 Client: Marjan Dates Boutique (fictional, invented for this example),
 Sharjah. Job: a gift box with a pattern and an illustrated card, shown
 to the owner as a mockup before print. Playbook: [image
@@ -56,3 +60,21 @@ Mockup ([mockups](mockups.md)):
 
 - A physical sample before the full run, for foil, emboss and the box
   stock (`../frameworks/packaging-and-finishing.md`).
+
+## Choosing
+
+- This example fits: a heritage gifting pack with a constructed
+  pattern and a mockup to show the owner. It does not fit a job where
+  the printer's dieline is not yet known; get that first.
+- A pattern from the client's own heritage: construct it. Not a stock
+  lantern or a copied motif.
+- A mockup for print approval: label it as not a proof.
+- A different category: reuse the method, not the star.
+
+## Traps
+
+- Foil lines thinner than the supplier's minimum fill in; ask for it.
+- A Node-made tile proves the repeat only, not the print result.
+
+- Pattern repeat that shows seams at print size.
+- A mockup with a finish the printer cannot make.

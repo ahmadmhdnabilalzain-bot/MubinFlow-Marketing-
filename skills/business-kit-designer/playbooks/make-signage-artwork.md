@@ -1,5 +1,7 @@
 # Playbook: make the signage artwork
 
+Verified: 2026-12-14 (FHWA legibility page re-read today).
+
 ## Trigger
 
 The kit list has office signage or vehicle graphics. The output is
@@ -90,3 +92,12 @@ One to three days depending on panels and sites.
 - Door plate or small plate: engraved or printed on one panel.
   Misfit: a large facade, which needs the large-format sums (see
   sign arithmetic).
+
+## Sourced figures and traps
+
+- Rule of thumb from the FHWA research page: about 30 ft of reading
+  distance per inch of letter height, up to 40 ft for good vision
+  [S78]. That is 1 mm of height per 0.36 m at 30 ft per inch;
+  the sign maker's table wins [S78].
+- Trap: the rule is for road signs read at speed; a shop fascia read
+  by a walker can be smaller, but never below the maker's table.

@@ -112,3 +112,37 @@ encode, not only the master.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+
+Pick the UAE treatment by what the plate shows:
+
+- Outdoor plate between 10:00 and 16:00: hard key, short shadow;
+  match the plate's own shadow length. Fits every insert; a soft
+  studio shadow does not fit.
+- Golden hour or skyline: haze lift on distant things only, 3 to 6
+  per cent; a near product keeps its blacks.
+- Interior with stone, gold or glass: build the reflection first,
+  then the shadow; a flat contact shadow alone does not fit.
+- White cloth or a black abaya in the shot: soft matte edge and an
+  edge check at 200 per cent; a hard key edge does not fit cloth.
+- Ramadan brief: evening or private scenes; where the plate is a
+  bright noon scene, offer a relight or a different plate before
+  compositing.
+- Near alternative: a studio plate with matched light. Right when
+  the product is the hero and no UAE plate exists; wrong for a
+  place-bound brief.
+
+## Traps
+
+- Despill on deeper skin turns it grey; check skin against the
+  plate after every despill.
+- Gold and foil with a flat highlight read as cheap.
+- A generated skyline that looks like a real tower.
+- A Ramadan scene composited into a daylight public plate.
+
+## Decision rule
+
+If the plate's light and the insert's light cannot be matched in
+direction, hardness and colour, change the plate or decline the
+shot with an alternative; do not ship a mismatch and call it style.

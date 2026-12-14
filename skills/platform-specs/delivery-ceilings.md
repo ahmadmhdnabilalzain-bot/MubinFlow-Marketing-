@@ -1,6 +1,6 @@
 # Delivery ceilings: the rule for choosing an output
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 The other files in this pack say what a platform accepts. This file
 says what a platform delivers, and how to choose the smallest output
@@ -38,6 +38,16 @@ platform files; this file links to them and does not repeat them.
 7. Record the table with the destination, ceiling, tag and date. A
    `[judgment]` ceiling is tested once on the live placement and the
    result written in the refresh log.
+
+## Choosing
+- One Reel for Instagram, Facebook, TikTok and YouTube Shorts: master at
+  1080 x 1920, 30 fps, 12 Mbps maximum, GOP 2 seconds; cut from it.
+- Piece includes X and LinkedIn: keep the 30 fps rule and ratio limits;
+  the 1:2.4 ratio floor on LinkedIn is not a problem for 9:16.
+- Print or cinema as well: separate masters; the digital rule does not
+  apply.
+- Client asks for 4K: get it in writing; the default is the delivery
+  size.
 
 ## What going above a ceiling costs
 
@@ -116,7 +126,8 @@ tags come from the ceilings files; sources are cited there.
 - LinkedIn file: the master; its limits sit above this [S82].
 
 ### 4. Carousel: Instagram and LinkedIn
-- Master: 1080 x 1350 per slide, 4:5, up to 10 slides [S74].
+- Master: 1080 x 1350 per slide, 4:5, up to 20 slides in the API and
+  the app [S16604]; the older 10 [S74] is superseded.
 - Instagram files: each slide as a JPEG, sRGB, 1080 wide [S74].
 - LinkedIn file: the same slides in one PDF, 4:5 pages [judgment].
   A LinkedIn ad carousel needs 1:1 cards; reframe, do not enlarge.
@@ -136,3 +147,19 @@ tags come from the ceilings files; sources are cited there.
   the paid file before you cut down.
 - A source shot in 4K: keep it as the source; deliver at the destination
   size, and at 4K only when the client's brief asks in writing.
+
+## Traps
+- Upscaling a source to meet a ceiling.
+- Delivering one file to every channel without checking the lowest
+  ceiling.
+- Forgetting audio ceilings and loudness.
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S74] [S77]
+[S53] [S45] [S38] [S41] [S37] [S44] [S82] [S75].
+Not readable today (bot check, script-only page or empty): [S30] [S79]. Lines
+resting only on them keep the earlier dated reading and are [unverified] until
+a person opens the page.
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

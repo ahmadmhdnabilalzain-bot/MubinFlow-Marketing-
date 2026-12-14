@@ -77,3 +77,25 @@ Cause: unknown; the shot is a single long pour. One change: ask for
 the pour in two beats (start, then the cup filling) as the plan's
 shot list allows; keep the framing and light. Attempt 1 of 2; if
 refused, fall-back R2 (macro of the cup filling, no stream).
+
+## Choosing
+
+- One fault, one cause known: the five parts and one change. Not for
+  a plan return, which numbers items.
+- Fault of a family the model cannot make (fine text, crowds, fast
+  hands): the change is the shot or the fall-back; why: a reworded
+  request repeats the fault and burns attempt 2.
+- Two faults, one change cures both: give it. Two faults, no single
+  cure: name both, say which governs, take the fall-back.
+- Cause unknown: write "cause unknown" and offer the smallest
+  experiment; a guessed cause sends the maker the wrong way.
+- Last attempt refused: the refusal ends on the fall-back or a stop,
+  never on "no".
+
+## Traps
+
+- A refusal that quotes the maker's prompt words back: rewriting the
+  prompt is the maker's job.
+- A place given as "the middle": give the timecode or the frame
+  region.
+- "Keep" left out: the maker changes the right light and loses it.

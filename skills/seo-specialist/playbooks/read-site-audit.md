@@ -5,6 +5,8 @@ Trigger: the client's public site has been audited with
 `assess-from-outside` needs facts. Output: a fix list inside
 `seo-audit` ([template](../templates/seo-audit.md)).
 
+Verified: 2026-12-14.
+
 Inputs: `audit.json` and `audit.md`; the client's goals and markets
 from `client-brief`; Search Console access if the client gave it.
 
@@ -19,14 +21,14 @@ facts a crawl can see; it cannot see traffic, rankings or intent.
   fault; one in a 2019 article is a tidy-up.
 - **Soft 404s**: a page that answers 200 but says "not found" or has
   almost no content. Google may treat these as errors, so the page may
-  not be indexed [S5]. Open each one: a thin but real page is a
+  not be indexed [S12214]. Open each one: a thin but real page is a
   content job, an empty template is a status-code job.
 - **Orphan pages**: pages the sitemap or analytics knows and no link
   reaches. An orphan is only a problem if it should rank; a retired
   campaign page is fine. Ask what the page is for before you link it.
 - **Redirect chains and loops**: more than one hop, or a cycle. A
   chain slows the visitor and may be dropped by a crawler after about
-  10 hops [S5][S12]. A loop is a live fault: fix it first.
+  10 hops [S12214][S17041]. A loop is a live fault: fix it first.
 - **Hreflang**: see [hreflang pairs](hreflang-pairs.md).
 
 A site larger than the crawl limit is sampled. Say "sampled" and never
@@ -84,6 +86,55 @@ Only when the client has given access.
 - Ranking by the tool's level. Detect: no page type in the row.
 - Stating a Search Console figure that was not read. Detect: no export.
 - Linking an orphan nobody wants indexed. Detect: no reason in the row.
+
+## Settings read from Google, 2026-12-14
+
+- Redirects: Googlebot follows up to 10 hops; the URL Inspection
+  tool follows none. A 301 or 308 is a strong signal that the
+  target is the page to process; a 302 or 307 is weak and the
+  source may stay in results. Server-side redirects are read most
+  reliably; JavaScript redirects only when nothing else is possible
+  [S14005][S14006].
+- A 2xx page that is empty or shows an error message is reported as
+  a soft 404 [S14006]. Fix by status code if the page is gone, by
+  content if it is a real thin page.
+- Search Console history for the join step: the API returns at most
+  50,000 rows a day per search type, so a big site's page export is
+  partial; say so in the fix list [S14002].
+
+## Advanced methods
+
+1. Cause tree. Write each finding as template, rule, count, one
+   example URL; a rule that explains 200 rows is one fix row.
+2. Value join. Multiply a finding's URL count by that URL group's
+   clicks over 16 months; rank by clicks touched, not by count.
+3. Fix-class split. Mark each row config (robots, headers), template
+   (theme), content (copy) or platform (CMS limit); owners differ
+   and the effort figure changes with the class.
+4. Regression guard. For every fixed row write one check a script can
+   rerun (for example, status of 20 sample URLs) and file it with the
+   row; the next audit reruns them before looking for new faults.
+5. Sample honesty. When the audit is a 30-page sample, quote its
+   coverage as pages read over pages known, per template.
+
+## Choosing
+
+- Brief: small brochure site, 30 pages or fewer. Read all findings,
+  open every example, a one-page fix list. Why not scoring by
+  formula: too few rows to need it.
+- Brief: large shop, template faults. Group by cause, rank by
+  clicks touched, with Search Console. Why not page-by-page rows.
+- Brief: pre-sales read, no access. Use outside facts only and mark
+  Search Console "not read". Why not guessed traffic.
+- Brief: migration planned. Hold URL-moving fixes for the move plan
+  ([site moves](site-move-redirects.md)).
+
+## More traps
+
+- Calling a 302 on a permanent move "fine": it is a weak signal.
+- Counting a redirect chain as a fault at 2 hops with no user
+  impact, and missing the loop on a money page.
+- Fixing soft 404s by adding filler text to an empty template.
 
 ## Effort
 

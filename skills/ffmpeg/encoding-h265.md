@@ -115,3 +115,36 @@ so limit it with `-x265-params pools=N` when running jobs in parallel
 - Depart when: HDR (graded master only); 10-bit masters.
 - Trap: HEVC to a platform whose browser preview cannot play it:
   the client sees a blank preview and thinks the upload failed.
+
+## Advanced: HEVC against H.264 on one source
+
+Deepened 2026-12-14 on `ffmpeg 6.1.1-3ubuntu5` (libx265 3.5, 8, 10
+and 12 bit build). Source: 6 s of `mandelbrot`, 1280x720, 25 fps.
+
+- `libx265 -preset medium -crf 24 -tag:v hvc1` gave 2.96 MB, SSIM
+  0.9891; `libx264 -preset medium -crf 23` gave 3.17 MB, SSIM
+  0.9906. The saving was 7%, with lower similarity: the two CRF
+  scales are not equal, so the figures cannot be matched by number
+  [S13902]. Match by SSIM, then compare size.
+- x265 chose `Main profile, Level-3.1` for 720p25 by itself; a
+  level too low for a 4K file raises the rate silently, so set it
+  for 4K and 60 fps with `-x265-params level-idc=5.1`.
+- Encode time is the cost: x265 at medium ran at about 45 fps on
+  four cores for 720p, a bulk render of long files needs `fast`.
+- Keep `-tag:v hvc1` on every MP4: without it Apple players reject
+  the file (the tag section above).
+
+Trap: choosing HEVC to save 7% on a social file. The platform
+re-encodes the upload to its own ladder, so the saving never
+reaches the viewer; the risk (a player that cannot decode) does.
+
+## Choosing
+
+- Upload to a social platform: H.264 master file; not HEVC, the
+  platform transcodes it anyway.
+- A 4K or HDR delivery the client plays on a TV: HEVC 10-bit with
+  `hvc1`; not H.264 8-bit, which cannot carry HDR10.
+- A very large archive of review copies: HEVC at CRF 26 to 28 to
+  save storage; not on any file an editor will open.
+- Near alternative: AV1 saves more (encoding-vp9-av1.md) but plays
+  on fewer TVs and costs far more to encode.

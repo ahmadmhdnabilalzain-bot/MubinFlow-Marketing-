@@ -1,0 +1,219 @@
+# Questions D67: quality-reviewer depth pass, third part
+
+Answer from the pack alone. Sources S18600 to S18613, read 2026-12-14.
+Expert items are marked (expert); selection items (selection).
+
+### Q1
+What reading speeds does the Arabic timed text guide set?
+
+Expected: adult 20 and children's 17 characters a second; 42 a line;
+  two lines; SDH raised to 23 and 20.
+
+File: frameworks/words-on-screen-and-captions.md
+
+### Q2 (expert)
+Why does the pack not quote the 23 a second figure for a social caption?
+
+Expected: it is the SDH limit for the deaf and hard of hearing; a social
+  caption follows 20 and 17, or 17 with sound off [judgment].
+
+File: frameworks/words-on-screen-and-captions.md Traps
+
+### Q3 (selection)
+A reel's Arabic caption sets a Latin URL. Keep it?
+
+Expected: no; the guide forbids Latin letters for an email or website
+  in Arabic subtitles; put it on the end card.
+
+File: frameworks/words-on-screen-and-captions.md Traps
+
+### Q4 (expert)
+The old link for the Arabic guide opens a page titled English (USA).
+What do you do?
+
+Expected: check the page title, use the current Arabic guide URL
+  (S18600), never cite the old id.
+
+File: frameworks/words-on-screen-and-captions.md Traps
+
+### Q5
+What does the default video reading of the Gemini API sample?
+
+Expected: one frame a second plus audio; `fps` above 0 up to 24 is
+  settable.
+
+File: frameworks/reading-the-viewer.md
+
+### Q6 (selection)
+A 10-second product film with a label the size of a thumbnail. How
+  should the viewer be run?
+
+Expected: ask the host to raise `fps` for that run; a clean answer at
+  1 FPS does not cover it.
+
+File: frameworks/reading-the-viewer.md Choosing
+
+### Q7 (expert)
+Why not ask the viewer which of two attempts is better?
+
+Expected: position, verbosity and self-enhancement biases (S18605); ask
+  the fixed questions of each separately.
+
+File: frameworks/reading-the-viewer.md Traps
+
+### Q8
+What did the rubric study report for a model given a rubric and a
+  reference answer?
+
+Expected: Pearson 0.897 on 45 rubrics, GPT-4 0.882, ChatGPT 0.392.
+
+File: frameworks/critique-rubric.md
+
+### Q9 (selection)
+A flagship launch film scores 4. Pass?
+
+Expected: no; a pitch or flagship piece needs 5; return with the move.
+
+File: frameworks/critique-rubric.md Choosing
+
+### Q10 (expert)
+Does a well-built rubric make a model judge trustworthy by itself?
+
+Expected: no; the weaker model reached 0.392 on the same study, so check
+  one answer by hand.
+
+File: frameworks/critique-rubric.md
+
+### Q11
+What does TikTok do with an upload that carries Content Credentials?
+
+Expected: may apply an auto label that the creator cannot remove.
+
+File: frameworks/marks-through-the-chain.md
+
+### Q12 (selection)
+Meta post, realistic AI image, no label. What follows?
+
+Expected: from the 2 December 2026 update it can lose recommendations
+  and the poster is told reach is limited; label and self-disclose.
+
+File: frameworks/marks-through-the-chain.md Choosing
+
+### Q13 (expert)
+Is a classifier's "no match" proof a voice is not synthetic?
+
+Expected: no; the ElevenLabs classifier covers its own audio and not
+  reliably v3.
+
+File: frameworks/marks-through-the-chain.md Traps
+
+### Q14
+How many dimensions does the public video benchmark split quality into?
+
+Expected: 16; the pack's fault codes are its own.
+
+File: frameworks/fault-catalogue.md
+
+### Q15 (selection)
+Raw voice file has a true peak over the limit and no clipped samples.
+  Which code?
+
+Expected: not `CLIP`; note it for the mix.
+
+File: frameworks/fault-catalogue.md Traps
+
+### Q16 (expert)
+What tolerance does R 128 (2023) give the -1 dBTP ceiling?
+
+Expected: 0.3 dB; lower for some distribution systems.
+
+File: frameworks/fault-catalogue.md
+
+### Q17
+What is a named move?
+
+Expected: one direction aimed at one target, such as "quieter: the
+  product tiles".
+
+File: frameworks/named-moves.md
+
+### Q18 (selection)
+A level 2 piece needs a move. Which one?
+
+Expected: none; reroute, name the default, stop.
+
+File: frameworks/named-moves.md Choosing
+
+### Q19 (expert)
+Two moves on one page pull apart. What must the review say?
+
+Expected: which part each addresses, or give the weaker part's move only.
+
+File: frameworks/named-moves.md Traps
+
+### Q20
+What are the blackdetect defaults in the FFmpeg filters page?
+
+Expected: `d` 2.0 s, `pic_th` 0.98, `pix_th` 0.10 (read 2026-12-14).
+
+File: library/measured-qc/measured-qc.md
+
+### Q21 (selection)
+A voice clip has a 0.4 s dropout. Which `silencedetect` setting?
+
+Expected: `d` near 0.3; the default 2 s hides it.
+
+File: library/measured-qc/measured-qc.md Choosing
+
+### Q22 (expert)
+The host's FFmpeg is 6.1.1 and 9.1 is current. What do you do before
+  using a filter option from a page?
+
+Expected: read `ffmpeg -h filter=<name>` on the build; options can differ.
+
+File: library/measured-qc/qc-tools-register.md Traps
+
+### Q23
+What licence is libvmaf under?
+
+Expected: BSD-2-Clause-Patent, read from the repository licence file.
+
+File: library/measured-qc/qc-tools-register.md
+
+### Q24 (selection)
+Printer needs a PDF/X check; veraPDF installed. Enough?
+
+Expected: no; veraPDF checks PDF/A and PDF/UA; the printer's preflight
+  decides.
+
+File: library/measured-qc/design-print-qa.md
+
+### Q25 (expert)
+Which WCAG level is 44 by 44 CSS pixels, and what is the AA figure?
+
+Expected: 44 is level AAA (2.5.5); AA is 24 by 24 (2.5.8).
+
+File: library/measured-qc/design-print-qa.md Traps
+
+### Q26
+Which FFmpeg test source is named `colorbars`?
+
+Expected: none; use `smptebars` or `smptehdbars`.
+
+File: library/measured-qc/artefact-guide.md Traps
+
+### Q27 (selection)
+A grade shows contouring in a sky. Who gets the refusal?
+
+Expected: banding goes to the grade or the bit depth; blocking would go to
+  the encoder.
+
+File: library/measured-qc/artefact-guide.md Traps
+
+### Q28 (expert)
+Why is a GPL build of FFmpeg a licence question for a client delivery?
+
+Expected: if GPL parts are used the GPL applies to all of FFmpeg; name the
+  build before shipping a binary.
+
+File: library/measured-qc/qc-tools-register.md Traps

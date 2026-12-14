@@ -1,6 +1,6 @@
 # Playbook: cut a trailer
 
-Verified: 2026-12-11
+Verified: 2026-12-14
 
 ## Trigger
 
@@ -93,3 +93,18 @@ says why; sections match the bars; flashes per second are counted.
 ## Effort
 
 A trailer of 35 to 60 seconds from accepted clips: two to three hours.
+
+## Choosing
+
+- **Cold open on a hold** fits a trailer whose strongest frame earns a
+  silence; **opening with the strongest frame** fits a short teaser. If
+  the Director insists, cut both and say which you would sign.
+- **Driver action in act 2** fits a fight or crash stretch; the beat grid
+  returns at the title (see [cut an action
+  sequence](cut-an-action-sequence.md)).
+- **Order a shot** through the clean frames route, never by yourself.
+- **Re-cut for vertical** fits a trailer whose subject can move inside
+  the crop; a plain crop is the rejected alternative (see
+  [reframing](../frameworks/reframing.md)).
+- **Real artwork from the compositor** fits garbled lettering on a
+  product or car; keeping the generated lettering is never chosen.

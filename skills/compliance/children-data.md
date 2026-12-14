@@ -1,6 +1,6 @@
 # Children's data: collecting, keeping and targeting under-18s
 
-Verified: 2026-12-13
+Verified: 2026-12-14
 
 Read when a child, a "15-year-old", "under 18" or "parental consent"
 comes up: a competition entry, a sign-up form, a mailing list, a
@@ -27,6 +27,25 @@ tracking](cookies-and-tracking.md); for photos and releases see
   threshold [S21][S23]. The child-safety law is the age source.
 - Start and grace dates for platforms: not read [unverified].
 
+## The under-13 conditions, read 2026-12-14
+
+- The government portal now lists the conditions for under-13 data:
+  clear consent from the parent or guardian; easy withdrawal of that
+  consent; a clear explanation of purpose and use; and the child's
+  data not used for targeted advertising or commercial purposes
+  [S14209]. A law-firm summary says the decree-law also restricts
+  commercial use and targeted electronic advertising to children and
+  leaves penalties to implementing regulations [S14210].
+- Effect for marketing: even with parental consent, the last
+  condition rules out a lead list, an audience upload or a
+  retargeting pool of under-13s. The earlier advice stands: collect
+  nothing from under-13s for marketing.
+- The law is in force from 1 January 2026, with a year's grace for
+  platforms to 1 January 2027 on a law-firm reading [S14210]
+  [unverified]. Re-read the dated text before a launch.
+- Cabinet Resolution 106 of 2026 on children's access to social media
+  is listed on the portal; its text was not opened [S14209].
+
 ## Rules to apply
 
 1. Under 13: collect nothing. A sign-up form needs an age gate that
@@ -46,6 +65,20 @@ tracking](cookies-and-tracking.md); for photos and releases see
 6. A client that sells to families (toys, schools, nurseries): hold
    the tracking plan and the form design, and ask the client's lawyer
    in writing before launch.
+
+## Choosing
+
+- Age gate before the email field (neutral date-of-birth entry):
+  fits any form where under-13s could plausibly enter; blocks without
+  telling the child why, and does not store the date.
+- Parent-entry route: fits a family competition or school programme;
+  not a fit for a mailing list the child would receive, since the
+  data is then the child's.
+- No form at all (QR to an offline activity): fits a toy or nursery
+  campaign where the client cannot show consent records; the safest
+  choice for under-13 audiences.
+- Contextual placement over audience targeting: fits family
+  brands; never build lookalikes from under-18 records.
 
 ## Worked case (fictional)
 

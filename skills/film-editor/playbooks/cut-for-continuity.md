@@ -1,6 +1,6 @@
 # Playbook: cut an AI film for continuity
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 ## Trigger
 
@@ -119,3 +119,13 @@ Continuity strips, notes in the `rough-cut` rows, returns to the
 
 Twenty minutes per scene for the strip; an hour for a two-minute film
 by entity.
+
+## Choosing
+
+- **Rebuild the anchor** fits a face right in each shot but different
+  across the film; patches are the rejected alternative.
+- **Always return a drifting label**; a title never covers it.
+- **Check each return against the first accepted appearance** fits a long
+  film, since drift grows with the gap.
+- **Return face and product shots first** when the deadline presses;
+  accept a prop or background fault by name.

@@ -5,14 +5,16 @@ Licence rules are in [licences](licences-in-practice.md);
 pairs are in [pairings](pairings-tested.md); picks by sector are in
 [by register](choose-by-register.md).
 
-Verified: 2026-12-13
+Verified: 2026-12-14
 
-35 families. Each one's METADATA.pb and OFL.txt were read in the Google
-Fonts repository [S3], and every file was downloaded and measured with
-fontTools: x and cap are ink heights of "x" and "H", alef is the ink
-height of ا (U+0627), line box is hhea ascent plus descent plus gap.
-All in em. "Fits" and "Fails" are judgment from rendering [judgment].
-A family marked Reserved Font Name must be renamed if you subset it [S2].
+35 families. Each one's METADATA.pb and OFL.txt were read in the Google Fonts
+repository [S3], read again on 2026-12-14 [S20700], and every file was
+downloaded and measured with fontTools: x and cap are ink heights of "x" and
+"H", alef is the ink height of ا (U+0627), line box is hhea ascent plus
+descent plus gap. All in em. "Fits" and "Fails" are judgment from rendering
+[judgment]. A family marked Reserved Font Name must be renamed if you subset
+it [S2]. Licence, axes and Reserved Font Name notices were re-read on
+2026-12-14 ([read](google-fonts-read.md)).
 
 - **Playfair Display** · Claus Eggers Sørensen · OFL 1.1 [S3]
   Variable: wght 400–900. Latin. Reserved Font Name: yes.
@@ -224,3 +226,21 @@ A family marked Reserved Font Name must be renamed if you subset it [S2].
   x 0.50, cap 0.70, line box 1.30 em; 411 glyphs.
   Fits: quiet code and number display; 6 styles. Fails: long text. Pair:
   Almarai.
+
+## Choosing
+
+Pick the family by the brief, then confirm on a phone. [judgment]
+
+- Phone size and leading for each family: [Arabic](phone-sizes-arabic.md)
+  and [Latin](phone-sizes-latin.md), computed from the numbers above.
+- Variable file against static files: variable fits a family used in
+  three or more weights; static fits one or two weights and is smaller.
+  Count the WOFF2 bytes before choosing ([loading](
+  ../type/variable-fonts-and-loading.md)).
+- A family marked Reserved Font Name: if you will subset it, rename it
+  or keep its bytes, per [licences](licences-in-practice.md).
+- Fits and Fails lines are judgment from rendering, not a promise:
+  render the client's own price, phone and longest word before
+  committing.
+- Display and script faces: titles of four words or fewer only; the phone
+  table still lists a size, but the body in these faces fails.

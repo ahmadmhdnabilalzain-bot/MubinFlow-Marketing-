@@ -97,3 +97,25 @@ Run it before the review is sent; each line has its reason.
    changes the money.** Batches by the hour are merged into the one
    ranked list. Reason: a client who gets many questions answers
    none well.
+
+## Checked 2026-12-14
+
+The worked sums were redone: 7 assets at AED 52 give a ceiling of AED
+728, expected AED 473.2, redo mean 2.1, deviation 1.21, near-worst
+4.09 rounded up to 5 redos, so 12 attempts and AED 624. The 1.645
+multiplier is the one-sided 95 per cent point of a normal curve; for a
+lot under about 20 assets the binomial is skewed and the figure is an
+approximation, so say "about" [judgment].
+
+## Choosing
+
+- Plan under 5 assets: price the ceiling only, and say the share is
+  counts, not a rate; why: a deviation on three assets is false
+  precision.
+- Plan with a hard asset (hands, labels, Arabic on pack): price it on
+  its own share and the rest on the plan's; never the average.
+- Ceiling over the money: return the plan to its owner; room at the
+  expected cost never excuses it.
+- Ceiling fits but near-worst does not: pass with the near-worst
+  stated, and name which asset to drop first.
+- Unknown fee or licence: `not priced: <input>` and who holds it.

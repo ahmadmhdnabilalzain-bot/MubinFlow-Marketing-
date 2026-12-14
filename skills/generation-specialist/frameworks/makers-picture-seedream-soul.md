@@ -107,3 +107,14 @@ to [makers-picture.md](makers-picture.md).
   secret in an `Authorization: Key id:secret` header and an async
   reply with `request_id`; outputs kept at least seven days. Other body
   fields: not found. Do not guess them; use the Higgsfield route.
+
+## Choosing
+
+- Seedream 5.5: the cheapest clean pack shot at 2K, a cut-out with alpha
+  from text or up to 10 references, a layer split of a finished picture.
+  Does not fit more than 10 references or a seed or negative prompt.
+- Soul 2.0: a new photoreal person from text; not objects, type or a
+  face kept from a reference.
+Near alternative: Nano Banana 3 when a hard mask or 14 references are
+needed; GPT Image 2.6 when a markup edit fits (see [makers-picture.md](
+makers-picture.md)).

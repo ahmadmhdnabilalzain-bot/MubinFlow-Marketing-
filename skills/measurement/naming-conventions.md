@@ -5,6 +5,8 @@ sets or ad groups, ads, creative files and emails. Names are the join
 key between platforms, analytics and the client's sales data. One broken
 convention costs hours of manual clean-up every month.
 
+Verified: 2026-12-14 (platform name rules re-read).
+
 ## Map
 
 - Lines 19-35: naming principles.
@@ -137,3 +139,42 @@ Pattern: `<client>_<type>_<name>_<position-or-date>_<language>`
 - No two live campaigns share a name.
 - The name in the platform equals the UTM value used in its links,
   except emails, which follow the email rule above.
+
+## Platform rules that constrain a name, read 2026-12-14
+
+- Google Ads: a campaign name must not hold a null character, a line
+  feed or a carriage return [S14346]. Paste from a spreadsheet cell
+  with a line break and the create call fails.
+- GA4 default channel group, read today [S14347]: a manual campaign
+  is Paid Search, Paid Social, Paid Video or Paid Shopping only when
+  the source is on the platform's list of sites and the medium
+  matches `^(.*cp.*|ppc|retargeting|paid.*)$`; Paid Shopping also
+  tests the campaign name for "shop" or "shopping"; a campaign name
+  containing "cross-network" is Cross-network. So the words in a name
+  can move traffic between channels. Keep "shop" out of non-shopping
+  names and "cross-network" out of everything except cross-network
+  campaigns [S14347][judgment from the rule].
+- Re-read 2026-12-14: Google's campaign reference repeats the rule
+  and gives no length [S19508]; Meta's campaign reference lists the
+  name as a string with no length stated [S19509]; TikTok's pages gave
+  no readable limit [unverified]. Keep names under 100 characters and
+  test an upload before a bulk build [judgment].
+
+## Choosing
+
+- One client, one channel: the short pattern (market, objective,
+  audience, month).
+- Many markets or languages (UAE Arabic and English): put language as
+  its own field, `ar` or `en`, not in free text; reports then split
+  cleanly.
+- Agency with 20 clients: client code first, so a sorted list groups.
+- Campaigns that will be cloned each month: no month inside the ad
+  name, only in the campaign name.
+
+## Traps
+
+- A name field copied from a brief with a line break [S14346].
+- "Shop" in a lead-generation campaign name: Paid Shopping bucket
+  [S14347].
+- Free-text audience labels that differ by one letter: two rows in a
+  report.

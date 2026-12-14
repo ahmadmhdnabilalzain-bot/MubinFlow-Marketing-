@@ -1,5 +1,7 @@
 # Handing specifications to a developer
 
+Verified: 2026-12-14
+
 ## When to use
 
 Use when a design will be built in code: web pages, landing pages,
@@ -65,3 +67,31 @@ button.primary
 
 A pixel-level overlay of the build on the design at one breakpoint;
 list the three largest deviations and fix tokens before components.
+
+## Sourced limits and traps
+
+- Text must keep working when a user sets line height 1.5, paragraph
+  spacing 2, letter spacing 0.12 and word spacing 0.16 times the font
+  size; the build must not clip or overlap [S15811]. Tell the
+  developer not to fix heights on text boxes.
+- Pointer targets are at least 24 by 24 CSS pixels, with the spacing
+  exception [S15812]; the pack designs to 44.
+- Controls and focus states need 3:1 against neighbours [S15810].
+- Trap: a spec that gives pixel sizes only; give the token name and
+  the unit the code uses (rem, px).
+- Trap: assets exported at 1x only; give 2x and 3x or a vector.
+- Trap: Arabic "mirror" instructions that flip icons with a direction
+  (a clock, a play arrow); list what must not flip.
+
+## Choosing
+
+- A landing page built by a developer: tokens as JSON plus a spec page
+  with states. Not a flat image of the page.
+- An email: table-safe layout and fallback fonts (see email design);
+  not the web spec.
+- A one-off banner: a layered export and a size list. Not a full
+  token file.
+- Client with a design system: use its names; do not invent new ones.
+- Near alternative to hand-written specs: a Dev Mode style inspect
+  view from the design tool; it costs the content rules and the
+  states, which still need writing.

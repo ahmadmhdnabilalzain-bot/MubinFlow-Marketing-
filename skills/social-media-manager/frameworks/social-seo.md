@@ -9,15 +9,26 @@ pure entertainment slots, where search plays no part [judgment].
 ## What each platform reads
 
 - Instagram: caption, alt text and the words in the profile name and
-  bio feed search; Instagram limits hashtags to five [S65]. Keyword
-  captions over tag blocks is the agency's rule [judgment]. Original
-  content is favoured over reposts. [S60]
+  bio feed search. Instagram's Help Center says up to 5 tags on a
+  post, and a comment with more than 5 tags will not post (read
+  2026-12-14). [S20311] Keyword captions over tag blocks is the
+  agency's rule [judgment]. Originality: from 30 April 2026 accounts
+  that mostly re-upload others' photos, carousels or reels are not
+  shown in recommendations; they return when a significant share of
+  the last 30 days is original, checked in Account Status, with an
+  appeal; a border, watermark, subtitles or a credit alone do not make
+  an edit original. [S60]
 - TikTok: search reads the caption, on-screen text, spoken words and
-  sounds. TikTok's own pages describe video information among the
-  recommendation inputs. [S79][S80] Treat the transcript as indexed
+  sounds. TikTok's own pages list the video's hashtags, soundtrack,
+  length, language, region and posting time among the recommendation
+  inputs, and viewers can filter keywords or hashtags out of their
+  feed. [S79][S80] Treat the transcript as indexed
   text: say the keyword aloud in the first sentence [judgment].
 - YouTube: title, description, thumbnail and chapters; Shorts and long
-  video have separate discovery paths. [S39][S40] Thumbnails: 16:9 for
+  video have separate discovery paths. YouTube says it favours no
+  format; ranking uses performance and viewer history, with average
+  view duration, average percentage viewed, likes and satisfaction
+  surveys as signals. [S39][S40] Thumbnails: 16:9 for
   videos, 9:16 for Shorts. [S155]
 - Google: videos and Reels can surface in results, and a Business
   Profile post can rank for local terms (see
@@ -62,3 +73,34 @@ Abu Dhabi", Arabic "تنظيف مكيفات ابوظبي" and "AC leaking water"
 technician says the question in the first sentence; on-screen text
 repeats it; the caption starts with it; the Arabic version is a
 separate post (see [bilingual](bilingual-posting.md)).
+
+## Advanced method: the term ledger
+
+Per client keep a ledger: term, language and spelling, platform, post
+that targets it, rank at day 14 and day 60 from a clean phone, and
+whether the post earned views from search. Terms that rank for no
+post in 60 days are dropped or moved to a better format (a longer
+YouTube video with chapters instead of a reel). Rank is read on a
+phone with a clean account and the UAE region set; a team account is
+personalised and misleads.
+
+## Traps
+
+- One spelling of a transliterated word. Customers type both
+  "laser" and "lazer", and Arabic with and without hamza forms.
+- A city missing from the name field for a local service.
+- Treating a hashtag as a search term on a platform where search
+  reads caption and spoken words.
+- Keyword lines pasted as a block: reads as spam and lowers watch
+  time.
+
+## Choosing
+
+- A local service that people search before booking: all five spots,
+  city in the name field. Not hashtag-led.
+- A pure entertainment brand: skip the term work, write for the hook.
+  Not keywords in comedy.
+- Mixed-language audience: terms per language in separate posts or
+  separate paragraphs. Not one mixed line.
+- YouTube for the same question: a long video with chapters named as
+  the question. Not a reel alone.

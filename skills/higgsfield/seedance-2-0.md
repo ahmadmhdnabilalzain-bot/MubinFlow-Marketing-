@@ -56,3 +56,14 @@ otherwise stay at 1080p (judging-output.md).
   queues longest and costs most; quote it first.
 - A prompt that names on-screen text is rendered with errors on
   either version (prompting-video.md).
+
+## Choosing
+
+Re-read 2026-12-14 [S17439]: duration 4 to 15 seconds; 480p, 720p,
+1080p and 4k; six aspect ratios; audio on by default.
+
+- A 4K master of a short shot: 2.0, since 2.5 tops out at 1080p.
+- A shot over 15 seconds: 2.5, up to 30 [S17436].
+- A reference-heavy scene: the 2.5 reference route, within 30
+  images, 10 videos and 10 audio files [S17437].
+- Not suited: any `asset://` input; both refuse it.

@@ -1,6 +1,15 @@
 # Email: widths, weights, client quirks, dark mode
 
-Verified: 2026-12-06
+Verified: 2026-12-14
+
+## Re-read 2026-12-14 [S14485]
+Klaviyo's clipping page still says to keep sent email code below 102 KB
+for desktop Gmail, about 20 KB on iOS and 75 KB elsewhere on mobile.
+Google's bulk sender page still requires one-click unsubscribe for
+marketing and subscribed messages from senders above 5,000 messages a
+day, with the List-Unsubscribe-Post header, and asks senders to monitor
+spam rate in Postmaster Tools. The Gmail CSS page was read again with
+no change.
 
 ## Size and clipping
 - Gmail clips a message at about 102 KB of HTML on desktop; the cut is
@@ -78,3 +87,36 @@ Verified: 2026-12-06
 ## Deliverability limits that shape format
 - Consent, sender and unsubscribe rules sit in the
   [compliance pack](../compliance/SKILL.md).
+
+## Advanced methods
+1. **Weight budget.** Build the template at under 60 KB of HTML before
+   content; each section of copy and each tracked link costs more.
+2. **Test matrix.** Test in Gmail web, Gmail iOS, Gmail Android, Apple
+   Mail dark mode, Outlook desktop and Outlook.com for every new
+   template; screenshot and keep the set.
+3. **Dark-mode logo pair.** Supply a light and a dark logo through
+   transparent PNG with a halo, or a solid tile that survives inversion.
+4. **RTL test.** Send a test in Arabic, check bullet and button order,
+   and confirm numerals and punctuation sit on the correct side.
+
+## Choosing
+- Newsletter with images: 600 px, table layout, live text buttons.
+  Not one large image with baked text.
+- Transactional receipt: minimal HTML, plain-text part, no web fonts.
+- Dark-sensitive brand: `color-scheme: light dark` with tested pairs,
+  or `light only` to block inversion where the brand needs it.
+- High volume sender over 5,000 a day to Gmail: one-click unsubscribe
+  headers before launch.
+
+## Traps
+- Content hidden after the clip, including the unsubscribe link.
+- `<style>` blocks beyond 16,384 characters in Gmail.
+- Web fonts that do not load in Gmail; use a fallback stack.
+- Pasting HTML into compose; head and style are stripped.
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S14485]
+[S49] [S50] [S62] [S48] [S51] [S52].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

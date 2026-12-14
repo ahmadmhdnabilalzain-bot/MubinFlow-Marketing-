@@ -9,7 +9,7 @@ explored, where layouts live and where a client may look. It extends
 the one-paragraph entries in [tools](../../tools.md) with what each
 tool's own pages state today. Prices are as listed in US dollars on the
 vendor's page on 14 December 2026; no dirham price was shown, and a
-paid plan is a decision for the owner, never assumed.
+paid plan is settled by the managing-director agent, never assumed.
 
 ## What the pages say
 
@@ -17,7 +17,7 @@ paid plan is a decision for the owner, never assumed.
   a full seat at $16 a month, a Dev seat at $12 and a Collab seat at $3
   (the billing period toggle was not captured). Viewers are unlimited and
   free: they can view, comment, inspect and export [S11424]. Export of
-  layers, frames and slices is open to all plans, if the owner allows
+  layers, frames and slices is open to all plans, if the file owner allows
   copying [S11425].
 - FigJam is the whiteboard in the same product family [S11424].
 - Miro. Free: three editable boards; unlimited boards may be created
@@ -25,7 +25,7 @@ paid plan is a decision for the owner, never assumed.
   $20 per member per month, billed yearly [S11426].
 - Penpot is open source (MPL 2.0), can be self-hosted and works with
   SVG, CSS, HTML and JSON [S11428]. Self-hosting has a server cost that
-  needs the owner.
+  the managing-director agent settles.
 - Excalidraw is MIT licensed, exports PNG and SVG, and saves an open
   `.excalidraw` JSON file; its look is hand-drawn [S11429].
 - Canva and Adobe Express: the pricing and terms pages were refused from

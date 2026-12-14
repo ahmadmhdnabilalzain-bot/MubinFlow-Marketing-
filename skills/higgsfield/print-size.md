@@ -1,6 +1,6 @@
 # Print size from pixels
 
-Verified: 2026-12-11
+Verified: 2026-12-14
 
 Read this when a generated or supplied picture must reach a print
 size, or when someone confuses a print size with a 4K tier.
@@ -67,3 +67,25 @@ size, or when someone confuses a print size with a 4K tier.
    size.
 5. Blur and missed focus cannot be repaired by upscaling; ask for
    the original file first.
+
+## Choosing
+
+- Print or screen: a screen deliverable needs no print arithmetic;
+  quote the ratio and the pixel size the platform wants.
+- Generate large or enlarge after: ask for the largest tier that the
+  chosen model offers and the budget allows (2K or 4K), then check
+  pixels per inch against the use; an upscale of a small file adds no
+  detail, so a hero print is re-made, not stretched.
+- Viewing distance rule: 300 ppi for a brochure held in the hand,
+  about 150 ppi for a poster read from two metres, lower only for
+  large-format hoardings and only after the printer confirms [judgment].
+- Not suited: promising a print size from a model's tier name; the 4K
+  tier is a pixel area, not a print size, and the printer's proof
+  decides.
+
+## Traps
+
+- A tier name is not a size: 1k, 2k and 4k set the long side by
+  ratio [S17444].
+- Ads Studio output is fixed at 2k; it will not print large [S17445].
+- An upscale adds pixels, not detail; check a 100 percent crop.

@@ -56,6 +56,63 @@ step is done (4fo).
 
 ### Progress since hand-over (newest first)
 
+- **14 December, 02:00 UTC (overnight, 4gy).** Merged since 01:30:
+  depth units D20-D22, D26, D27, D31, D33, D38, D39, D41-D44, D46-D79,
+  D81, D85, D88, D89; every merge passed lines, org, 57 packs, 1683
+  tool tests, 604 pack-script tests, gen and sources. D45's copied
+  vendor block (90 files) was not merged; its facts sit once per
+  pack in a dated vendor-read file, and brief rule "one fact, one
+  place" now bars copies. EBU R 128 tolerance re-read from the text:
+  ±0.2 LU measurement, ±1.0 LU live; the craft check defaults to
+  0.2. Regulator settled: National Media Authority (in force 1 Jan
+  2026); "UAE Media Council" is its former name. WhatsApp UAE rates
+  (AED, developer page): marketing 0.2115, utility, authentication
+  and service 0.0576, service charged after 1,000 free a month from
+  1 Oct 2026; the limit is per business portfolio. Other corrections
+  from vendor reads: Quality Score has three parts and is
+  diagnostic; Meta names no default attribution window; Google
+  offline import moved to the Data Manager API; Apple keyword field
+  is 100 bytes; X post video is 20 min (140 s is DMs); TikTok's ad
+  library does not cover the UAE; WCAG 2.5.8 AA is 24 by 24 px;
+  Carbon type runs 12 to 92; Cairo slant is -11 to 11. UAE-only
+  sweeps removed EEA, UK and other-country lines from gemini,
+  zernio, ppc, compliance and CRO. Running: D51, D80, D82-D84, D86,
+  D87, D90-D92. Files left below 3 are mostly method notes with no
+  open primary text, or pages that refuse every reader here.
+  Exams (private repo): R3 merged to main; checks pass, leak 0.
+  Next: merge the running units, then exam 2 for all 31 agents.
+
+- **14 December, 01:30 UTC (overnight, 4gy).** PR #16 merged to
+  `main` at `aa11f1614`; PR #17 open (depth waves, continued).
+  Merged since 01:00: depth units D1, D2, D4, D6, D8, D11-D13,
+  D15-D19, D24, D28, D29, D32, D34-D37 (latest passes). Briefs
+  `u-depth-6.md` to `u-depth-8.md` (units D21-D46). Packs now with
+  no file at 0 or 1 by their tables: arabic-editor (with a new UAE
+  address file), measurement, google-data, crm-email-specialist,
+  account-manager, client-onboarding, managing-director,
+  project-manager, operations-manager, compositor,
+  generation-specialist, social-listening, taste. Many lifts to 2
+  rest on judgment, not a vendor read; wave eight (D42-D46) does
+  the vendor reads that take files to 3.
+  Lead fixes: no term discount at renewal (4ch); owner escalations
+  name the managing-director agent (4gi), and tests accept that
+  wording; taste references no longer suggest property clients
+  (4gk); a consent-mode line for other regions removed (4fq); the
+  YouTube file no longer derives engagement rates from API data,
+  which the developer policy bars. For the app later: Places data
+  may not feed a directory or train models, and PageSpeed field data
+  is moving to the CrUX API.
+  Exams (private repo): exam 2 re-key R1 and R2 merged; all checks
+  pass, leak check 0; follow-up R3 running (rules file, check
+  runner, posting incident through Zernio, tool items, vendor
+  re-reads).
+  Checks at `72f99c964`: lines, org, validate 57/0, tools 1665/0,
+  pack scripts 601/0, gen up to date, sources ok.
+  Running (Sonnet, 20): D20-D23, D25-D27, D30, D31, D33, D38-D46,
+  exam R3. Remaining, in order: finish the depth waves; sweep the
+  remaining "needs the owner" wording across packs; after R3, sit
+  exam 2 for all 31, mark, fix, re-sit; exam 3; the gate.
+
 - **14 December, 01:00 UTC (overnight, 4gy).** PR #15 merged to
   `main` at `06e48c078`; PR #16 open (overnight waves, continued).
   Merged since 00:30: K2, K3, H2, H3, J2, J6-J10, L1-L10, and all of

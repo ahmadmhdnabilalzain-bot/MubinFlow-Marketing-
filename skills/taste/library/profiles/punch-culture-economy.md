@@ -57,3 +57,12 @@ experts as a table of names, default bar charts.
 - Look for a shape inside the subject and make it do layout work.
 - Invent one chart form that only this document could have.
 - When the client's field is visual, give its work whole pages.
+
+## Suits and does not suit
+
+- Suits: a research report on a visual subject, with a geometry shape as grid
+  and a custom chart
+- Does not suit: a topic with no visual form; the hexagon is the subject's
+  own, not borrowed
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

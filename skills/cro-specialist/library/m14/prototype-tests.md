@@ -1,6 +1,11 @@
 # Testing in Figma and with unmoderated tools before you build
 
-Verified: 2026-12-14. Read when a page or flow does not exist yet,
+Verified: 2026-12-14; Figma's and Lyssna's help pages re-read that day
+[S11308][S11309]: playing a prototype is on all plans, with Preview in
+the editor and Present in a separate tab, and the design must sit inside
+a frame; Lyssna lists test types from preference tests to prototype
+tasks, with test logic and device targeting. Not read: plan prices and
+panel sizes. Read when a page or flow does not exist yet,
 when traffic is too thin for a live test, or when a redesign is
 costly to build and a wrong guess would cost weeks. Tests of live
 pages sit in the other files; this is the pre-build test.
@@ -14,9 +19,9 @@ Lyssna lists test types from preference tests to prototype tasks and
 gives test logic and device targeting [S11309]; Maze's guide
 advises a clear task per scenario, task-based or exploratory
 tests, recruiting the real audience and an unmoderated link
-[S11307]. Paid plans and panels need the owner; a free route is a
-prototype link sent by the client to its own customers with a
-screen recording, or a moderated call.
+[S11307]. Paid plans and panels go to the managing-director agent, who
+settles spend; a free route is a prototype link sent by the client to
+its own customers with a screen recording, or a moderated call.
 
 ## Method (rule)
 

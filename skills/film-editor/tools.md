@@ -1,6 +1,6 @@
 # Tools
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 For each tool: what you use it for, the settings that matter, limits,
 what a program can do through it, pitfalls. The edit suite is a bench
@@ -127,3 +127,27 @@ stills. State the input behind every check, or write `not checked`.
   document the client reads.
 - Pitfall: a draft is for looking and is never a deliverable; an export is
   refused with the checker's own reasons when the file is off its profile.
+
+## Choosing
+
+- **The suite's `draft` engine** fits a look at joins and pace; **the
+  finishing engine** fits any final; **a person in an NLE** (by
+  [hand-over](playbooks/hand-over-to-a-person.md)) fits what neither does.
+- **OTIO as the master, EDL or XML as a view** fits every hand-over; the
+  measured losses of each are in the [interchange
+  reference](library/h9/interchange-reference.md): EDL drops audio tracks,
+  XML lost a retime, and an AAF could not be written from path-only
+  media.
+- **Grade as ASC CDL or a named `.cube`** fits a look that travels; masks
+  and stabilising do not travel.
+- **Code-rendered video** (see [code-rendered
+  video](frameworks/code-rendered-video.md)) fits many versions of a fixed
+  layout; it is not a seat for a footage edit.
+- **`not checked: <tool>`** is written when a tool is not connected; a
+  look not made is never claimed.
+
+## Traps
+
+- Claiming a Resolve or Adobe seat the agency does not hold.
+- Trusting a file because it opened: read the lock list against it.
+- Using `align` on generated clips, which have no clap.

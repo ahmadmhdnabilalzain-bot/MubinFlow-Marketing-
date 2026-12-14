@@ -1,6 +1,6 @@
 # Accessibility on social: what to set, per post
 
-Verified: 2026-12-13
+Verified: 2026-12-14 (menu paths and flash rule read, S19408 to S19411)
 
 The legal and design side is in the
 [digital accessibility file](../../../compliance/digital-accessibility.md).
@@ -25,11 +25,16 @@ auto-caption without reading it; both guess.
 - Trap: pasting the caption into alt text; a screen reader then reads
   it twice.
 - Check: run `caption-check.mjs --alt "..."` (run here; see its test).
-- Most platforms put alt text in an advanced or accessibility step of
-  the composer; where the path is not known, ask the client's admin
-  to look it up and log the path in the
-  [publishing log](../../templates/publishing-log.md). This pack states
-  no menu path it has not read.
+- Instagram: after the filter step, Next, then Accessibility, write
+  the text, Share. After posting: Options, Edit, Accessibility, Done.
+  Automatic alt text exists and is read only by a screen reader.
+  [S19408]
+- Facebook: Edit the photo, Alternative text, Custom alt text, Save.
+  After posting: Options, Change Alt Text. Clear returns to the
+  automatic text. [S19409]
+- Other platforms: the path is not read here; ask the client's admin
+  to look it up and log it in the
+  [publishing log](../../templates/publishing-log.md).
 
 **Captions and subtitles** (video)
 - Rule: burn in captions for the muted viewer and upload a caption
@@ -39,6 +44,11 @@ auto-caption without reading it; both guess.
   language; check names, numbers and Gulf words.
 - Depart when the video has no speech: caption the sound that carries
   meaning (a door, a call to prayer, applause).
+- YouTube: Studio, Subtitles, Add language; upload a file with or
+  without timing, auto-sync a transcript, or type manually, with
+  cues such as [applause]. Auto-sync is not advised for videos over
+  an hour or with poor audio; automatic captions come in the video's
+  default language only. [S19410]
 - Trap: auto-captions on an Arabic dialect, which are often wrong.
 
 **Text on images and video**
@@ -53,8 +63,13 @@ auto-caption without reading it; both guess.
   reader splits it; keep emoji to 2 or 3, never in the first words.
 
 **Motion and flashing**
-- Rule: no flashing more than three times a second; avoid fast strobing
-  cuts. [judgment, from general accessibility practice]
+- Rule: no more than three flashes in any one second, or stay below
+  the general and red flash thresholds. A general flash is a swing of
+  10 percent of maximum luminance with the darker state under 0.80;
+  at three a second or fewer the clip passes without a tool. Test a
+  looped GIF while it loops. [S19411]
+- Trap: a strobing transition inside an event recap; a cut every
+  third of a second with white frames fails.
 
 **Audio descriptions**
 - Rule: when the picture carries meaning the voice does not, say it in

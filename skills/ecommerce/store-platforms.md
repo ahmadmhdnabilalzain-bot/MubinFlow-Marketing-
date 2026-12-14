@@ -1,6 +1,6 @@
 # Choosing a store platform
 
-Verified: 2026-12-06. Prices change: re-check the pricing pages.
+Verified: 2026-12-14. Prices change: re-check the pricing pages.
 
 ## Shopify
 
@@ -14,6 +14,16 @@ Verified: 2026-12-06. Prices change: re-check the pricing pages.
 - Shopify Payments is listed for the United Arab Emirates. [S2]
 - The first three months start at USD 1 a month after a three-day
   free trial. [S1]
+
+## Re-read 2026-12-14 [S14450]
+
+The UAE pricing page still lists Basic USD 24, Grow USD 69, Advanced USD
+299 and Plus from USD 2,300 a month on yearly billing, card rates from
+2.9, 2.8, 2.7 and 2.5 per cent plus AED 1.00, and a three-day trial then
+USD 1 a month for three months. New on the page: each plan returns 1
+per cent of sales as subscription credits, 0.5 per cent when a
+third-party gateway is used. The WooCommerce pricing page was also
+re-read; its hosting and extension ranges stand.
 
 ## WooCommerce
 
@@ -70,3 +80,38 @@ them only when a stated requirement rules out both platforms above.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Advanced method: 24-month total cost
+Build one sheet per option: plan fees x 24, card fees at the client's
+monthly sales and mix (card, wallet, pay later, COD), gateway
+surcharge if a third-party gateway is used, apps, theme, developer
+retainer, and the credit the platform gives back. Compare the totals
+and the break-even sales where the cheaper plan overtakes
+[judgment, arithmetic from [S1]]. Worked at AED 210,000 a month on
+Shopify Basic at 2.9 per cent: about AED 6,090 in percentage fees
+plus AED 1 per card order, against a plan of about AED 88; the fee
+dominates, so test Grow (2.8 per cent) once sales justify its USD 69.
+
+## Choosing
+- Founder with a catalogue under 200 products and one language to
+  start: Shopify Basic. Not WooCommerce; the hosting and security
+  work is a cost the founder will not carry.
+- Content-led store with a WordPress blog that already ranks:
+  WooCommerce, with a speed budget and a developer retainer.
+- Marketplace-only seller (noon, Amazon.ae): no store yet; build one
+  when repeat customers justify owning the relationship.
+- B2B store with price lists and approvals: neither by default; test
+  the platform's B2B features or custom, and say why in the note.
+
+## Traps
+- Comparing USD plan prices with AED turnover without converting.
+- Counting the 1 per cent credit as profit; it only offsets the plan.
+- Choosing the theme from its demo and finding checkout right-to-left
+  is broken.
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S1] [S2]
+[S14450] [S6] [S12].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

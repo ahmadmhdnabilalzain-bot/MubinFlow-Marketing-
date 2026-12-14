@@ -157,3 +157,27 @@ paid build. Critical path = brief 2 + design 4 + sign-off 1 + client 3
 + build 3 + review 1 = 14 working days. Add the 2-day calendar buffer
 before a fixed date: 16 working days. Count back from the launch date,
 skipping weekends and any announced holiday, to find the latest start.
+
+## Choosing
+
+Verified: 2026-12-14. Chains are house sequences from `org/lifecycle`
+and `org/artifacts.json` [judgment]; tracking before spend is the
+rule that protects attribution.
+
+- Paid or email in the plan: chain 2 first; no spend before the
+  tracking test is signed.
+- A new brand or site: creative chain, with Arabic and English as
+  parallel tasks, not a last step.
+- A client forcing a start: record the data gap in the risk register
+  and in the report; spend before the test cannot be attributed.
+- Content-only plan: the creative chain and the calendar; skip
+  tracking.
+- Regulated claims: add the compliance read before client approval.
+
+## Traps
+
+- Inventing links the project does not need; delete, never add.
+- Chaining design behind copy when the asset has no copy.
+- One signer on every artifact; watch the queue each Monday.
+- Treating Arabic as a final translation step.
+- Missing the hour-level lag between approval and trafficking.

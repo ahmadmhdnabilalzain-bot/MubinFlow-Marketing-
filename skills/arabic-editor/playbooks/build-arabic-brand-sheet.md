@@ -129,3 +129,40 @@ Examples: [Rimal](../examples/rimal-arabic-brand-sheet.md) and
 
 About two hours of agent work; the confirmation takes the client a day or more,
 so open it first.
+
+## Method of a senior, in order
+
+Verified: 2026-12-14.
+1. **Start from the licence and the invoice**, then the site, then
+   social: the legal form of a name beats the casual one. [judgment]
+2. **Open the confirmation first.** The client takes a day or more,
+   so send the names and terms list before the registers are written.
+3. **One sample line per channel, never a claim** in it; samples
+   become copy by habit.
+4. **Write the why-not beside each choice** so the next editor does
+   not reopen it (digits, register, address).
+5. **Version the sheet**: a change of entry makes a new version with
+   the date and who confirmed.
+
+## More traps
+
+- Taking a name from the English page's transliteration when the
+  client's licence spells it otherwise.
+- A "said as" written from a transliteration habit, not the owner.
+- A register block that mixes two audiences on one channel.
+- Digits chosen by taste: take them from what the client already
+  prints, then say why one family.
+- A sheet that lists words not used without a replacement.
+- Two spellings recorded and neither marked as the one to use.
+
+## Choosing: how to settle a conflict in the client's own material
+
+- Licence form against social form: the licence form, until the
+  client says otherwise. Why not the more common one: the licence is
+  the legal name.
+- Two spellings on the signage: ask; record both as a conflict.
+  Why not pick: a silent pick becomes the rule.
+- Brand with no Arabic form: "Latin only" and a placement rule. Why
+  not coin an Arabic name: naming is the client's decision.
+- Sheet entry the client cannot confirm: "Not known:" with an open
+  item. Why not omit it: a blank entry is read as "no rule".

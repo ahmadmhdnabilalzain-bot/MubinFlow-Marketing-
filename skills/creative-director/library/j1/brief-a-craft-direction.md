@@ -100,3 +100,19 @@ health claims on the dates.
 - **Reference-led brief.** Fits a style job; not a legal piece.
 - **Spec-led brief.** Fits a technical hand-off; not a creative
   unknown.
+
+## What the sources add, read 14 Dec 2026
+
+- Put the delivery standards in the craft brief, not after: broadcast
+  loudness -23.0 LUFS with a -1 dBTP ceiling [S7700]; captions on
+  synchronised media [S7707]; for CGI, a colour pipeline and file format
+  (ACES, OpenEXR) agreed with the studio [S7715][S7717]; packaging
+  board codes (FEFCO) for a pack [S7714].
+- A VFX reference platform fixes the software versions a studio
+  builds against [S7716]; ask the studio which year it uses.
+
+## More traps
+
+- A craft brief with the brand colour in HEX only; give the reference
+  and the print or screen condition.
+- Delivery formats named after the shoot.

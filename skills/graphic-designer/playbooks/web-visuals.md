@@ -1,5 +1,8 @@
 # Playbook: landing page and web visuals
 
+Verified: 2026-12-14 (LCP 2.5 s read on web.dev [S19701]; figures
+in the [vendor reads](../library/d78/vendor-reads.md)).
+
 ## Trigger
 
 The Web Developer or CRO Specialist needs a hero, section visuals or
@@ -25,7 +28,7 @@ components for a page.
    hero image carries the message; keep file weight in budget
    (page weight budgets live in the `web-developer` pack: hero 100 KB on
    a landing page; Largest Contentful
-   Paint good at 2.5 s or less [S12]).
+   Paint good at 2.5 s or less [S19701]).
 5. Components: buttons, forms, cards, badges, testimonials, accordion,
    sticky mobile call button. Each with states and Arabic variant.
 6. Forms: show the fewest fields; labels above fields; error text in
@@ -65,7 +68,25 @@ no raster text in the hero, spec sheet attached.
 - Hero with a stock image that shows nothing about the offer.
 - Heavy hero slowing the page: CRO results drop; check LCP first.
 - Desktop design shrunk to mobile.
+- A page that passes at 1440 but not reflowed at 320 px wide (WCAG
+  1.4.10 [S19706]).
 
 ## Effort
 
 Landing page, two languages: two to four days.
+
+## Choosing
+
+- A hero: an image with a stable ground for live text. Not text
+  baked into the image.
+- A section visual: weigh it for UAE mobile networks and add a
+  poster for video.
+- A visual that needs to change per page: a template with limits.
+- A visual with a claim: from the copy and `compliance`.
+- Near alternative: a plain colour field and strong type; it costs
+  imagery but loads fast.
+
+## Traps
+
+- A hero file too heavy for a mobile network.
+- A face cropped by the layout on narrow screens.

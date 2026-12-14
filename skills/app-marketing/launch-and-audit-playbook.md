@@ -1,6 +1,6 @@
 # App marketing: launch plan and audit playbook
 
-Verified: 2026-12-10.
+Verified: 2026-12-14.
 
 Use at the start of an app engagement, a relaunch, or a quarterly audit.
 Effort: a launch plan about 2 days; an audit about 1 day. [judgment]
@@ -65,8 +65,37 @@ subscription CPP; Google installs campaign with a custom store
 listing; Meta Advantage+ with six concepts; Eid gifting in-app event.
 Everything to measure in the first real job.
 
+## Quality gate (hand-in)
+A launch plan is ready to hand in when: the goal event has a cost
+ceiling with its source; both listings pass the field limits in
+[store-listing](store-listing.md) and were re-read within 14 days;
+a Developer Mode install reached the partner; five link contexts
+pass; the Play Data safety and Apple label match the SDK list; the
+soft-launch budget and stop rule are written. An audit is ready when
+every checklist line is marked pass or fail with an evidence note.
+
+## Choosing
+- Brand-new app, date set: full launch plan with pre-registration.
+  Not for an app already live; run the audit instead.
+- Live app, falling retention: audit first, no new spend.
+- Live app, new market sector: soft launch in one emirate, then
+  expand.
+
 ## Failure modes
 
 - Scaling before day-7 retention is read.
 - Launch with no Arabic listing.
 - Goal set as installs.
+
+## Traps
+- Starting the launch plan before the store forms are done.
+- Skipping the Developer Mode install; first real data arrives 24 to
+  48 hours later and hides errors.
+- Hard-coding the Rimal Roastery numbers into a real client plan.
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S15] [S25]
+[S9] [S2] [S28] [S3] [S29] [S31] [S12] [S30].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

@@ -121,7 +121,29 @@ copywriter and graphic-designer files named `frameworks/sector-luxury.md`.
   `data-protection.md`.
 - Alcohol, gold or other restricted lines:
   `restricted-categories.md`.
-- Guidance for marketers, not legal advice; confirm with counsel.
+- ## Choosing
+
+- A maison or boutique with advisors and a client list: clienteling
+  first, media second. Not a performance funnel built on discounts.
+- A premium (not luxury) retailer with promotions in its model: use
+  [retail and online stores](retail-and-online-stores.md); the
+  private-sale rule here would starve it.
+- A new premium brand with no archive: do not borrow a heritage
+  claim; build proof from craft and materials. The Bain and BCG
+  figures describe established houses and suit sizing a market, not
+  forecasting one brand.
+- A jewellery or watch brief with weeks to months to decide:
+  appointments and aftercare are the KPI, not clicks.
+- A small budget (AED 20,000 to 40,000 a month): brand search,
+  Instagram video and CRM only; skip premium out-of-home.
+
+Source note: the Bain page for the study moved on 2026-12-14 (the
+topic URL returned 404); the 2025-11-20 press release in [S189]
+stands as read on 2026-12-10, and its figures are dated, not current.
+Treat every consultancy figure as one view: the BCG figure on AI use
+in luxury research [S190] is a regional director's quote.
+
+Guidance for marketers, not legal advice; confirm with counsel.
 
 ## Worked case (fictional): Maison Noor Jewellery
 

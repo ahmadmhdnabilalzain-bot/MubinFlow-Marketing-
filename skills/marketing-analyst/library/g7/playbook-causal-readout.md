@@ -42,3 +42,51 @@ known events in the window.
 - One lucky window reported.
 
 Sources: [S6201], [S6219], [S6221].
+
+## Settings and a run, read 2026-12-14 [S14133]
+The CausalImpact page states its two key assumptions: the control
+series were not themselves affected by the intervention, and the
+relationship between controls and the treated series set in the
+pre-period stays stable afterwards; a violated control can bias the
+effect either way [S14133]. Its defaults: data are standardised before
+fitting, the local-level prior standard deviation is 0.01 (a choice for
+stable, low-noise data), and a seasonal component is added by setting the
+season length (7 for day of week). A fitted `bsts` model can be passed
+in for full control [S14133].
+
+Difference-in-differences, run in code on invented weekly orders, 8 weeks
+before and 8 after, treated city against one control city: treated mean
+100.9 before and 119.3 after (+18.4); control 81.3 before and 84.8 after
+(+3.5); the effect is +14.9 orders a week over the control's
+drift. Say
+beside it that one control city is a weak control, and that the pre-trend
+plot and placebo are still to run.
+
+## Decision rules
+1. Controls chosen and logged before the post period is read.
+2. Under 8 pre-weeks: "not shown" is the claim.
+3. One treated unit with several candidates: CausalImpact or synthetic
+   control; many treated and control units: difference-in-differences
+   with robust errors.
+4. A placebo that shows a lift voids the result.
+5. Report the range across control sets and windows, not the best run.
+6. "Caused" needs the gate; else "associated with".
+
+## Traps
+- A control exposed through shared budget or a rival's reaction.
+- Seasonality shared by treated and controls but modelled only in one.
+- Using a post-period-built control set.
+- A short pre-period with a promotion inside it.
+- Quoting the posterior interval as if it covered the assumptions.
+
+## Choosing
+- Difference-in-differences: fits several treated and control units
+  with parallel pre-trends.
+- CausalImpact or synthetic control: fits one treated unit with several
+  untouched controls and a long pre-period.
+- Geo or lift test instead: fits any case where a test can still run;
+  these methods fit only what already happened.
+- "Not shown": fits thin history or no clean controls.
+Choose by the number of treated units, the controls and the history.
+
+Sources: [S6201], [S6219], [S6221], [S14133].

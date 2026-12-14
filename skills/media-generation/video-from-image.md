@@ -1,6 +1,6 @@
 # Video from a still, or between frames
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 The default route for any clip with the client's product, food,
 premises or people. A still fixes the look; the animation moves it.
@@ -14,7 +14,7 @@ same piece (attempt-budget.md): worst case four paid calls.
    clip will move. Anything the clip needs that the still lacks is
    a fault in the still: fix the still, not the clip request.
 2. Make the still at the clip's own shape. Output framing follows the
-   start image [S15]; never recut a still to another ratio.
+   start image [S15][S17600]; never recut a still to another ratio.
 3. Write the clip request as motion only: what moves and how, the
    camera move, the speed, what stays still. The request names no
    object that is not already in the still: new objects arrive
@@ -57,8 +57,9 @@ Use a last frame when the piece must end on a given picture.
   [judgment]
 - The prompt describes the move between them, not either frame.
 - A last frame never contains words; the renderer adds them.
-- Fields: `end_image_url` (Seedance 2.0) [S15]; `last_image_url`
-  (Kling 3.0) [S19]; `last_frame_url` (Kling O3) [S20].
+- Fields: `end_image_url` (Seedance 2.0) [S15][S17600]; `last_image_url`
+  (Kling 3.0) [S19][S17604]; `last_frame_url` (Kling O3)
+  [S20][S17605].
 
 ## Loops
 
@@ -78,7 +79,8 @@ A clip that loops cleanly ends where it began.
 
 ## Edit and extend
 
-Seedance 2.5 offers video edit and extend workflows [S32]; Cinema
+Seedance 2.5 offers video edit and extend workflows [S32][S17609];
+`duration` for extend is 4 to 30 seconds [S17611]; Cinema
 Studio's page says editing and extension use those endpoints [S35].
 An edit or extend call is a paid step. It is made only if the
 piece's header listed it before the first call, with its two
@@ -94,7 +96,7 @@ scene; for turning points cut separate clips (segmented stitching)
 2. Choose the route:
    - One multi-shot call (Kling 3.0: 1 to 6 shots, each 1 to 15
      seconds, prompts of at most 512 characters, durations summed
-     [S18]) when the shots share one scene and one start image. It is
+     [S18][S17603]) when the shots share one scene and one start image. It is
      one step and one attempt, so its worst case is two paid calls.
      The shots cannot be retried singly: a failed shot fails the
      call, and the whole call is billed for the summed length.
@@ -126,7 +128,7 @@ calls. Route: plate and composite (still-requests.md).
 
 - Step 1: the 9:16 plate still from still-requests.md, accepted.
 - Step 2: Seedance 2.0 image to video; `image_url` the plate;
-  `duration` 5; `resolution` 1080p; `generate_audio` false [S15].
+  `duration` 5; `resolution` 1080p; `generate_audio` false [S15][S17600].
   Why 1080p: the tier named for the vertical master
   (model-parameters.md, sizes); not 4k.
 - Camera: locked. The renderer later lays a static cut-out of the real
@@ -155,3 +157,17 @@ calls. Route: plate and composite (still-requests.md).
 - Re-describing the picture.
 - Asking for an object the still lacks.
 - Two sound sources: native sound on and a separate track.
+
+## Choosing
+
+- The client's photograph exists: image to video from it, one motion and
+  one camera move; the still is judged before motion is paid for.
+- The clip must end on a given picture or loop: first and last frame
+  (same scene and light), or loop in the edit at no cost.
+- A sequence of shots from one start image: one multi-shot call when the
+  shots share a scene and one failure may fail them all; separate clips
+  when scenes differ, so a bad shot costs one retry.
+- A plate that will take a renderer overlay: fixed camera; a move only
+  when the overlay moves with it.
+- Never ask for an object the still lacks, and never write timings
+  inside the prompt: the Seedance guide calls precise timing unstable.

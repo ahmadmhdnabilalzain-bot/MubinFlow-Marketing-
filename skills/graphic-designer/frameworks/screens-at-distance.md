@@ -1,5 +1,7 @@
 # Slides, event and exhibition screens, digital signage
 
+Verified: 2026-12-14
+
 ## When to use
 
 Use for anything shown on a large or distant screen, to a room or to
@@ -129,3 +131,25 @@ uae-media-buying `public-space-rules.md`.
 Photograph the screen from the real distance. If a line cannot be read
 in the photograph, it cannot be read by the passer-by. Fix size and
 amount before colour or style.
+
+## Choosing
+
+- Slides read at a desk or a meeting table: normal text sizes, one
+  idea a slide. Not stage sizes, which waste space.
+- A stage screen read from 10 to 30 metres: a few large words per
+  slide and the three questions answered first. Not a document pasted
+  into slides.
+- A looped exhibition screen: a still-readable frame at 5 to 10
+  seconds each. Not a slow build that needs the whole sequence.
+- Lift, lobby or roadside screens: one message, high contrast, no
+  sound. Near alternative: a printed panel, when the venue's screen
+  hardware is unknown.
+- Venue unknown: say which distance, dwell and sound you assumed.
+
+## Traps
+
+- Judged on a laptop: preview at the real distance by shrinking the
+  canvas, or by walking back from a large monitor.
+- The venue crops or overscans the edge; keep the safe area from the
+  technical sheet.
+- White backgrounds in a dark venue glare; test the ground colour.

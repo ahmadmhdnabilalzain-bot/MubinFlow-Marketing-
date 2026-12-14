@@ -599,3 +599,115 @@
 - tier: P
 - supports: (page title only; body not readable in this run) a Meta Ad Library
   help page exists
+
+## S12150
+- title: RFC 7208: Sender Policy Framework (SPF)
+- publisher: IETF RFC Editor
+- url: https://www.rfc-editor.org/rfc/rfc7208
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: section 4.6.4: 10 DNS-query terms limit, MX and PTR address
+  limits, void lookups, 20 second time; two records permerror; 255-octet
+  strings
+
+## S12151
+- title: RFC 7489: DMARC
+- publisher: IETF RFC Editor
+- url: https://www.rfc-editor.org/rfc/rfc7489
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Informational RFC; tags p, sp, pct (default 100), adkim and aspf
+  (default r), fo (default 0); external report destination record
+
+## S12152
+- title: Application Passwords: Integration Guide
+- publisher: Make WordPress Core
+- url: https://make.wordpress.org/core/2020/11/05/application-passwords-integration-guide/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 24-character passwords; revoke per application; last-used column;
+  not available without HTTPS
+
+## S12153
+- title: Set up Analytics for a website and/or app
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9304153
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: property created under an account; time zone and currency chosen
+  at property creation; time zone changes affect only later data
+
+## S12154
+- title: Managing users and permissions
+- publisher: Google Tag Manager Help
+- url: https://support.google.com/tagmanager/answer/6107011
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: account Admin or User; container Read, Edit, Approve, Publish;
+  lockout and shared login warning
+
+## S12155
+- title: Verify your site ownership
+- publisher: Google Search Console Help
+- url: https://support.google.com/webmasters/answer/9008080
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: verified owner; multiple owners; domain property covers protocols
+  and subdomains; loss of the only owner removes all users; removing a token
+  unverifies
+
+## S12156
+- title: Link accounts to your manager accounts
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/7459601
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: manager sends a request by Customer ID; account admin accepts
+  under Access and security
+
+## S12160
+- title: How to create a business portfolio in Meta Business Suite
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/1710077379203657
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: public business name, no special characters; up to 2 created per
+  person; assets belong to 1 portfolio; business email confirmation
+
+## S12161
+- title: How to add people to a business portfolio and assign a business asset
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/2169003770027706
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Settings, People, Invite; basic access by default; full access
+  needed; partner limits
+
+## S12162
+- title: About domain verification in Meta Business Suite
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/286768115176155
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: three methods: meta tag, HTML file, DNS TXT; free; ad link editing
+  permissions per Page
+
+## S12163
+- title: About business verification in Meta Business Suite
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/1095661473946872
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: what verification needs; features that may require it; eligibility
+  shown in Security Center; not the paid badge

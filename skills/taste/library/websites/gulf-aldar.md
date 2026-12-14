@@ -60,3 +60,12 @@ page.
 - Hide a band that has nothing in it.
 - Read the Arabic page to the last button before hand-off.
 - Keep what it gets right: full mirroring and one type family across scripts.
+
+## Suits and does not suit
+
+- Suits: use as an average example for contrast: decide who the home page is
+  for and give investors their own door
+- Does not suit: a model to copy; read the Arabic page to the last button
+  before any hand-off
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

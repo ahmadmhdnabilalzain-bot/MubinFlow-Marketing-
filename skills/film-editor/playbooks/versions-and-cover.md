@@ -1,6 +1,6 @@
 # Playbook: versions and cover
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 ## Trigger
 
@@ -129,3 +129,17 @@ section; the files in the `video-deliverable`.
 ## Effort
 
 20 minutes a version, more for a new ratio.
+
+## Choosing
+
+- **A cut-down of the same film** fits a platform that needs a shorter
+  length; **a different film** fits one whose short version loses the
+  turn, and the Director decides.
+- **A new file per language and ratio** fits any plan with several
+  destinations; **one file with burnt text** fits a single destination.
+- **Stop and ask** when a platform's rules are not in the plan; guessing
+  a limit is rejected.
+- **Same sign-off as the master** for every version of a regulated
+  client's film.
+- **Cover per platform** when grids differ (see [cover
+  frame](../frameworks/cover-frame.md)).

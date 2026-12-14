@@ -175,3 +175,32 @@ One sheet a mark (PNG, flags and the record).
 
 Minutes a run; the looking takes longer than the rendering, and
 should.
+
+## Choosing
+
+- The full sheet (16, 24, 32, 80 px, one colour, reversed, blurred at
+  two strengths, shelf): fits each of the three built marks and the
+  signed mark. Near alternative, a three-size sheet: why not, blur and
+  shelf find the faults that sizes do not.
+- True-size print proof: fits a stamp, a card and any use under 20 mm.
+  Not needed for a sign read at distance; use the distance test.
+- Real-device check: fits an app icon; view on a phone at 1x and 2x.
+- A threshold test: write the pass number before the render, as the
+  section above says; a test with no threshold is a look.
+
+## What the vendors add, read 14 Dec 2026
+
+- Material states the icon at 24 dp with a 48 dp touch target, drawn on
+  whole pixels [S15200]. Render the 24 px row on a pixel grid and look
+  at the 1x screen, not a zoom.
+- Apple says thin lines and sharp corners lose crispness small [S15206];
+  watch the thinnest stroke and the sharpest corner on the 24 px row.
+- A logo that is a link needs a variant with enough contrast; the
+  logo itself is exempt from the ratio [S8201]. Run the ratio on that
+  variant.
+
+## More traps
+
+- Reading the sheet at 200 per cent zoom.
+- A pass on the flags and a failed look: the look wins.
+- The same blur strength for every mark; blur by the size of the mark.

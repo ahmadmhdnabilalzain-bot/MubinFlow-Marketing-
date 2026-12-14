@@ -150,3 +150,21 @@ under a voice-over, and check the result against the music terms [S12]
 - `force_instrumental` with a plan: not allowed [S5].
 - A track longer than the client needs: set a length, because an
   unspecified length is the model's choice and the price follows it.
+
+## Choosing
+
+Read 2026-12-14 [S17403][S17402]: a plan is up to 30 chunks, each 3
+to 120 seconds, total 3 seconds to 10 minutes; the first chunk's
+styles set the genre for the whole song.
+
+- A bed for a 15-second reel: a text prompt with `music_length_ms`
+  set; a plan adds nothing.
+- A 90-second film cue with an intro, a build and a stinger: a
+  composition plan, with the sections' durations fixed on music_v2 or
+  v2.5, where they are always enforced [S17403].
+- Many versions of one brand sound: finetune once at USD 1.50, then
+  prompt from it; not one prompt per version.
+- Not suited: a plan for a loop; use the loop prompt in
+  [music craft](music-craft.md).
+- The page limits conflict (5 minutes on the price page, 10 in the
+  plan guide): treat 5 as the safe limit and test above it.

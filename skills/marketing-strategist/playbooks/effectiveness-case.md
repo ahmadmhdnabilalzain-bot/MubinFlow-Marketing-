@@ -1,5 +1,8 @@
 # Playbook: an effectiveness case
 
+Verified: 2026-12-14 (method file; the Choosing and traps sections added
+today are the agency's own judgment, no vendor page governs it).
+
 Writes the `effectiveness-case` artifact (shape in the
 document-shapes pack) for a monthly
 report, an award entry or a pitch credential. The point is proof that
@@ -70,6 +73,20 @@ guide before an award entry [unverified, entry guide not readable on
 8. **Independent check**: the Marketing Analyst re-computes the numbers; the
    Account Manager checks the client's figures; the client releases (release
    level, LEDGER 4a). The agent never claims an award or a rating.
+
+## Choosing
+
+- Monthly report: link the claim to a business-side count and a baseline.
+- Award entry or pitch credential: the full standard, with a control or
+  holdout where one exists and the limits stated.
+- No control: before and after with confounds named; call it a read.
+- Client wants a bigger number: show the range and the method; never one
+  figure from the best week.
+
+## More traps
+
+- Crediting one channel with a result several produced.
+- Quoting platform conversions as the outcome.
 
 ## Quality gate
 

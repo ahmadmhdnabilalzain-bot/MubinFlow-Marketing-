@@ -1,6 +1,6 @@
 # Other paid steps: transformation, repair, upscale, transcription
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 Beyond generating a still or a clip there are kinds of paid call that
 change media that already exists. Each is a step: it must be in the
@@ -36,22 +36,24 @@ What the providers offer today:
   motion, composition and source audio; a preset id is required and
   must come from the current preset list; source 4 seconds or more,
   at most 200 MiB, only the first 30 seconds used; up to 5 character
-  images [S43].
+  images [S43][S17613].
 - Genjutsu motion transfer: source video of at least 4 seconds
-  (trimmed to 30) with 1 to 8 image references [S41]. Kling 3.0
+  (trimmed to 30) with 1 to 8 image references [S41][S17614]. Kling 3.0
   Motion Control applies motion from a source video to an image
-  [S49].
+  [S49][S17620].
 - Genjutsu object swap: source video of at least 4 seconds with 1 to
   8 images; the source must have at least 409,600 pixels per frame
-  [S42].
+  [S42][S17615].
 - Kling O3 video edit: exactly one source video, 3 to 15.5 seconds,
   at most 200 MB, up to four images and four elements; `mode` std,
-  pro or 4k; the duration comes from the source [S44].
+  pro or 4k; the duration comes from the source [S44][S17612]; the default
+  `mode` is pro, so set it.
 - Seedance 2.5 video edit: source video plus up to 9 more videos,
   30 images and 10 audio files, at most 50 media items; output follows
-  the source; do not send `duration` [S45].
+  the source; do not send `duration`; set `bitrate_mode` (default high) and
+  `generate_audio` (default true) [S45][S17610].
 - Seedance 2.5 video extend: `duration` 4 to 30 seconds, default 5
-  [S46].
+  [S46][S17611].
 
 Sheet fields: `source_file` (accepted file id), `unchanged`,
 `changed`, `reference_images`, `preset_id` where required, `mode` or
@@ -89,7 +91,7 @@ colour or plate; composite the real product over a new plate.
 
 Providers: image editing takes reference images and a prompt.
 Marketing Studio Image takes up to 16 images for editing [S22];
-Grok Image 2.0 takes up to ten and returns one image [S47]. No mask
+Grok Image 2.0 takes up to ten and returns one image [S47][S17616]. No mask
 field appears in either schema as read, so the region is described in
 words and the model may change more than asked. [judgment] Outpainting
 has no named endpoint: a new aspect ratio on an edit is a re-draw.
@@ -135,7 +137,7 @@ the header, two attempts at most, drawing on its ceiling.
 
 Provider: Scribe v3 lists Arabic, gives word-level timestamps,
 supports up to 1,000 key terms and secondary languages for mixed
-audio, and diarisation for up to 32 speakers [S7][S6]. Cheaper
+audio, and diarisation for up to 32 speakers [S7][S6][S17629]. Cheaper
 route: a client-supplied script or caption file; if it exists,
 transcription is not needed.
 
@@ -153,3 +155,19 @@ said otherwise (judging.md). The viewer or reader panel confirms names.
 - Upscaling past the ceiling.
 - Removing a background from a real product's photograph and
   redrawing the product.
+
+## Choosing
+
+- Ask the free route first: a crop, a grade, a template move or the
+  client's own photograph; a paid transformation is the last route.
+- One thing about an accepted clip must change (look, performer,
+  motion): video to video, one call per change, with the unchanged list
+  written; two changes are two steps.
+- A product background: the real photograph composited; never a paid
+  redraw of the product.
+- A frame too small for the ceiling: choose the right tier next time;
+  upscale only up to the ceiling, never past it.
+- A transcript needed as an input: a client script first; Scribe v3
+  only when none exists, with key terms from the brief.
+- Never transform an unaccepted file, and never add a repair step after
+  the second attempt of the step it repairs.

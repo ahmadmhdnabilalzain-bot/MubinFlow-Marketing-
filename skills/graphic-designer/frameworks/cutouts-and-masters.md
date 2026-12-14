@@ -141,3 +141,23 @@ LZW, layers flattened.
 View the asset at 100% on both a light and a dark background, then at
 the real device size. Edge trouble shows on dark or light; softness
 shows at real size: find which step caused it before redoing the file.
+
+## Choosing
+
+- Clean subject on a plain ground: a mask-based cut-out. Not an eraser.
+- Hair, glass or smoke on a busy ground: ask for a clean plate (see the
+  shoot); near alternative is a rebuilt edge, which costs time and
+  often looks hand-made.
+- Needs transparency on the web: PNG or WebP with alpha, or an SVG for
+  flat shapes. Not a JPEG on a white box.
+- Many sizes from one design: a master with safe crops, then derived
+  files. Not a new layout per size.
+- TIFF: only when the printer or the publisher asks; see formats.
+
+## Traps
+
+- Fringe from the old ground showing on a new colour; test on dark and
+  light.
+- Sharpening applied before the final resize; sharpen last, for the
+  output size.
+- A master saved flattened; keep layers and the mask.

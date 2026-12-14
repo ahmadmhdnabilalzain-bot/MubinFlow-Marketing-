@@ -189,3 +189,18 @@ stand is wiped between takes. Reflection in the glass cup: a black card
 in front of the camera, a hole for the lens. Done when a still shows a
 readable date, no clipped highlight in the cup rim and no crew in the
 glass.
+
+## Choosing
+
+Deepened 2026-12-14.
+
+- Clean, light, honest (skincare, clinic, home care): high key, a
+  ratio near 1:2; not low key, which reads as luxury and drama.
+- Luxury, craft, night coffee, perfume: low key with negative fill and
+  a rim light on deep skin; not a flat fill.
+- Glass, metal and screens: control reflections with flags and a
+  black cloth first (the reflections section); not post fixes.
+- A tight budget: one location, one outfit, one prop family; not a
+  second location for variety.
+- Near alternative: a 3D set or a generated background (the blender
+  and media-generation packs), when the real set cannot be dressed.

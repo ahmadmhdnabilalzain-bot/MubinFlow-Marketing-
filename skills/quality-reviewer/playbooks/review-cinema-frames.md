@@ -76,6 +76,19 @@ not clear a hand. Rules:
   attempt 1 leaves one more, and attempt 2 leaves none, so the next
   step is a changed shot, owned by the film editor, never a third.
 
+## Choosing
+
+- **Frame-by-frame at 100 per cent**: a cinema line or a craft entry;
+  does not fit a phone-only social film, where the audit is enough.
+- **Spot frames at cuts, titles and effects**: a screening check after a
+  full read; does not replace it.
+- **Rule:** the exhibitor's written line sets the figures; the room's own
+  loudness measure replaces the broadcast one [S4] [judgment].
+- **Trap:** reading a conforming master as the delivery file; the house
+  makes the DCP.
+- **Near alternative and why not:** review on a laptop at fit-to-screen;
+  a one-frame flaw hides there.
+
 ## Decision points
 - Any critical fault, or any "below": `return` with the list by
   timecode and owner (film editor, sound designer, compositor,

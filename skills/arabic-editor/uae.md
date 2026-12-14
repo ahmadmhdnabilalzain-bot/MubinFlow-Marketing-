@@ -72,3 +72,27 @@ still a claim; see the sector vocabulary framework.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Traps
+
+Verified: 2026-12-14.
+- Treating a Gulf-dialect line as safe for every reader: the UAE reads
+  Arabic in many varieties, and the sheet's register decides.
+- Using an Emirati dialect or dress cue for a non-Emirati persona
+  without the account manager's check of the current rule. [S17][S29]
+- Writing a religious date or an Eid day from memory.
+- Writing an address with no PO Box word or with an invented postcode;
+  see the [address framework](frameworks/uae-address-format.md).
+- Copying a rule from another Arabic-speaking market: this pack is
+  UAE only.
+
+## Choosing: which register fact applies
+
+- Piece for the public under a brand: the sheet's register, with msa
+  as the fallback. Why not dialect by default: it narrows the reader.
+- Piece with an Emirati persona: check the current rule first. Why
+  not rely on the 2025 report: its scope is not on a regulator page.
+- Dates and holidays: the UAE market pack, dated. Why not memory:
+  announcements move the day.
+- Address or place line: the address framework and the client's
+  licence form. Why not the casual form: the licence is the record.

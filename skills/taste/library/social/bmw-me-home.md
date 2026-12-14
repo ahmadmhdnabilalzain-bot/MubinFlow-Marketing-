@@ -61,3 +61,12 @@ four buttons and a row of feature icons.
 - One filled button or call to action per piece.
 - Check how a consent notice sits over the first screen on
   phones before sign-off.
+
+## Suits and does not suit
+
+- Suits: a product series opening on the human moment of use, one filled call
+  to action, the same angle per product
+- Does not suit: a business without an in-use moment; check the consent notice
+  on phones before sign-off
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

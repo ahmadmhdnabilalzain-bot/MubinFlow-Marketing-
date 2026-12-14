@@ -36,3 +36,19 @@ Failure modes met: first upload without a time zone; a week with no
 upload; a duplicate booking row dropped by design [S9121].
 Choosing note: a lead form asset was rejected because a moving quote
 needs a conversation, and WhatsApp suited better.
+
+## Traps in this case
+
+- **Counting every call.** 140 conversions against 11 bookings: the
+  count measured ringing, not moving.
+- **Importing without a time zone.** The first upload failed on it;
+  every row carries +04:00.
+- **Losing the click ID at the WhatsApp redirect.** The page stores the
+  `gclid` before sending the visitor on, or the booking cannot be
+  matched.
+- **Switching the primary action at once.** Quote given stays
+  secondary for three weeks so bids keep a signal while booked
+  volume builds.
+- **Calling duration a quality score.** Sixty seconds is a proxy, not a
+  measure of intent.
+- **Reading cost per call.** The owner reads cost per booked move.

@@ -1,6 +1,6 @@
 # Example: tracking build, Online shop selling abayas, Sharjah
 
-Verified: 2026-12-13. An invented business; figures are examples.
+Verified: 2026-12-14. An invented business; figures are examples.
 
 ## The business
 
@@ -31,6 +31,29 @@ support. Average order AED 320. Ads run on Meta and Google.
 - No server container yet; revisit when the monthly spend passes the point where
   10 percent recovery pays hosting.
 - BigQuery daily export on; Dubai date used in queries.
+
+## Settings read 2026-12-14
+
+- Lookback: Google's attribution page gives 90 days as the default for
+  key events other than first visit or first open, with 30 and 60
+  days as the other choices; the choice also applies to session
+  attribution [S19518]. This build uses 30 days.
+- `waitForUpdate` 500: Google's consent guide shows 500 milliseconds
+  as the wait that lets a slow banner call update before tags fire
+  [S19520]. `updateOnReturn` is our own test, not a vendor setting
+  [judgment]. Consent mode modes: [consent mode](../../gtm-consent-mode.md).
+- Enhanced conversions hash email and other first-party fields with
+  SHA256 before they leave the page [S19519]; consent still governs
+  whether they are sent ([consent](../../consent-and-privacy.md)).
+
+## Choosing
+
+- Impulse retail, few purchases: begin_checkout as a key event for
+  ad optimisation, then drop it once purchases are steady.
+- Cash on delivery: count at order placed and remove returns
+  monthly; do not wait for delivery to fire the event.
+- Spend rising past the server threshold: move to a server
+  container ([server side](../../gtm-server-side.md)).
 
 ## Plan and checker
 

@@ -1,5 +1,7 @@
 # Tracking, stabilising, clean plates and repair
 
+Verified: 2026-12-14
+
 Read when something must stay attached to a moving feature, a shaky
 shot must be steadied, a thing must be removed from a shot, or a
 camera artefact must be repaired. Hand work (difficult tracks,
@@ -119,3 +121,25 @@ is clear; the agent flags it.
 - A crop of 20 per cent from a stabiliser, with soft output.
 - A patched area that boils against its surroundings.
 - A skewed pan stabilised without fixing rolling shutter first.
+
+## Choosing
+
+- One-point track: fits a label on a rigid feature. Two points: fits a
+  badge that must scale and turn. Planar or surface tracks fit a
+  screen or a sign. Pick the cheapest that holds for the whole shot.
+- Track a shot against reframe the shot: fits a short, clear track.
+  When the feature leaves frame, blurs or is covered, cut the shot
+  shorter or re-shoot.
+- Stabilise lightly (smooth the move, keep some drift): fits a
+  hand-held shot you want to feel real. Heavy stabilise crops 5 to
+  10 per cent of the frame and warps the edges; allow for the crop
+  in the framing.
+- Clean plate against object removal by painting: a clean plate fits
+  a locked camera; painting fits a short or static shot. A moving
+  camera with a moving subject: say it needs hand work and decline.
+- Rolling shutter repair: fits a fast pan on a phone; check the result
+  at full size.
+
+Traps: a track that slips in the last 10 frames; removing a logo or a
+person without the right to; trusting a track judged only at quarter
+size.

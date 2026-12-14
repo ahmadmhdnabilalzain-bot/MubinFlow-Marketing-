@@ -126,7 +126,9 @@ outline showed. Give the shell its own material slot
 Mix Shader factor, Emission in the first input (shown where
 Backfacing is 0, the far side) and Transparent in the second. This
 gave a solid blue rim round a white sphere. EEVEE would use the
-material's back-face culling instead [unverified]. Thickness by a
+material's back-face culling instead (the setting is
+`use_backface_culling` on bpy 5.3.1 [S19006]; not rendered in EEVEE
+here). Thickness by a
 vertex group makes lines thin at the nose and thick at the jaw.
 Cheap and clean; it fails on very thin parts and sharp corners; add
 bevels.
@@ -187,7 +189,8 @@ examples.
 - Keep the palette: encode toon work with a higher bitrate for flat
   areas, `-crf 14`, or banding shows in gradients [judgment].
 - Add a paper or halftone texture with a blend:
-  `[0:v][1:v]blend=all_mode=multiply:all_opacity=0.25` [unverified].
+  `[0:v][1:v]blend=all_mode=multiply:all_opacity=0.25` (ran on FFmpeg 6.1.1:
+  a 1080p, 2 s clip gave 50 frames, no error).
 - Join and caption: see
   [tool-ffmpeg-assembly.md](../../../motion-design/tool-ffmpeg-assembly.md).
 

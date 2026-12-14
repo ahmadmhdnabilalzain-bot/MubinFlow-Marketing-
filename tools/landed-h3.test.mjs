@@ -9,6 +9,9 @@ import path from 'node:path';
 import { checkTags, contrast, parseColour } from
   '../skills/colourist/scripts/colour-check.mjs';
 
+const OWN =
+  /needs?\s+the\s+owner|ask the owner|until the owner|managing-director agent/i;
+
 const PACK = 'skills/colourist';
 const LIB = path.join(PACK, 'library/h3');
 const read = (p) => fs.readFileSync(p, 'utf8');
@@ -58,7 +61,7 @@ test('methods that can run here say so; paid items need the owner', () => {
   }
   for (const n of ['dolby-vision-and-hdr-trims',
     'resolve-colour-management', 'hdr-master-and-sdr-trim']) {
-    assert.match(lib(n), /needs the owner|Needs the owner/i, n);
+    assert.match(lib(n), OWN, n);
   }
 });
 

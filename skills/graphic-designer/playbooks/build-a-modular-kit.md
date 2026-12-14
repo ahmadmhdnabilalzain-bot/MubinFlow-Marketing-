@@ -1,5 +1,7 @@
 # Playbook: build a modular kit
 
+Verified: 2026-12-14
+
 ## Trigger
 
 The Creative Director has signed a campaign system (the `creative-direction`
@@ -113,3 +115,22 @@ Copywriter shortens it, because shrinking below the floor is refused.
 One kit of five masters in three formats and two languages: about two
 working days of design plus one day of stress test and guide
 [judgment].
+
+## Choosing
+
+- More than about twelve pieces, several placements and two languages:
+  a modular kit. Fewer: individual pieces from one master.
+- Permanent client templates: the template-system playbook. Not a kit,
+  which lives for one campaign.
+- Test cells: only as many combinations as the budget can read. Not
+  every headline against every image.
+- Non-designers building from it: lock the constant layer and the
+  field limits. Not an open file.
+- Near alternative: a data-driven build from a spreadsheet; it costs a
+  set-up day and pays back above about 50 pieces [judgment].
+
+## More traps
+
+- Masters tested with ideal copy; field limits come from real copy in
+  both languages.
+- Combination count never written down; the media plan cannot fund it.

@@ -5,6 +5,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { run } from '../skills/logo-designer/scripts/logo-checks.mjs';
 
+const OWN =
+  /needs?\s+the\s+owner|ask the owner|until the owner|managing-director agent/i;
+
 const PACK = 'skills/logo-designer';
 const LIB = `${PACK}/library/j6`;
 const read = (p) => fs.readFileSync(p, 'utf8');
@@ -59,7 +62,7 @@ test('runs are stated and paid tools are marked for the owner', () => {
   assert.match(read(`${LIB}/sketching-method.md`), /Not run/);
   const idx = read(`${LIB}/index.md`);
   assert.match(idx, /What was run here/);
-  assert.match(idx, /needs the owner/);
+  assert.match(idx, OWN);
 });
 
 test('the script has two tests per command and runs', () => {

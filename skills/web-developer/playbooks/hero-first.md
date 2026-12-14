@@ -104,6 +104,22 @@ The cold review is on file with all five answers, the still version
 says the idea, and the phone and Arabic heroes were composed, not
 scaled.
 
+## Choosing
+
+- **Cold review by a fresh agent**: any new direction or rescue. The
+  default; cheap and honest. Not a substitute for a user test with
+  real visitors when the page has traffic.
+- **Frame hero**: a product or tool that needs depth before motion.
+  **Full bleed**: only with film or an image strong enough to earn
+  it; otherwise it reads as a stock banner.
+- **Proof on the first screen**: when trust is the obstacle (figures,
+  a priced first step, answered fears). Not when the offer itself is
+  unclear; fix the idea first.
+- **Poster hero (still)**: the default for weak phones and reduced
+  motion; a live scene hero only if the still already says the idea.
+- **Skip the cold review** only for a copy change on a handed-on
+  page. Never for a new direction. [judgment]
+
 ## Failure modes
 
 - Reviewing your own hero. You know what it means; a visitor does

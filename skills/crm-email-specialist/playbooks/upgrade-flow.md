@@ -83,3 +83,14 @@ Three days to build, then a monthly read.
 
 Guidance for marketers, not legal advice. On a matter of law the system
 leaves the claim out until the client's lawyer answers in writing.
+
+## Choosing
+
+- Free tier with usage events: trigger on a usage milestone, not a
+  calendar date.
+- Trial: day 1, mid, and last-two-days messages with the real end
+  date.
+- Existing paid customers to a bigger plan: one message, one benefit,
+  proof from their own use.
+- Unclear usage data: do not run; fix tracking first.
+- Price shown in AED including VAT; cancellation terms visible.

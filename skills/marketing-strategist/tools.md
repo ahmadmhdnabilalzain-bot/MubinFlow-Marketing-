@@ -4,6 +4,8 @@ Verified: 2026-12-06. Where a tool's own page shows no date it is tagged
 n.d. in `sources.md`. API notes say what a program can do; confirm in
 the vendor's current documentation before building on them.
 
+Re-read today: 2026-12-14 [S15700]-[S15703][S15709].
+
 ## Intake sizing
 
 - **`intake_read`, part `sizing`**: returns, as data, how many pieces
@@ -43,6 +45,8 @@ the vendor's current documentation before building on them.
   impressions or targeting [S4]. Use the country selector; the page does not
   name the UAE, so what the UAE shows is an inference to check on the day [S4].
   Pitfall: absence of ads is not proof a rival does not advertise.
+  Re-read 2026-12-14 [S19610]: includes active paid-partnership
+  branded content; age-restricted ads are hidden when logged out.
 - **Google Ads Transparency Center**: advertisers and their ads on
   Google surfaces, filterable by date and location; use alongside
   the Meta library [S5].
@@ -92,6 +96,26 @@ the vendor's current documentation before building on them.
 - Colour or tag inputs; no hard-coded numbers in formulas; lock
   formulas; export to the artifact as tables.
 - Version by date; keep the last signed-off version.
+
+## Choosing
+
+- Sizing a search-led market: Keyword Planner ranges by emirate and
+  language [S13532][S13533]; check shape with Trends, which gives a
+  relative index and shows 0 for small terms [S15700].
+- Naming real paid rivals: Auction insights for accounts that run ads;
+  nothing is shown under 10 per cent impression share [S15701].
+- Checking how the client appears in organic: Search Console impressions
+  and position, by query and canonical URL [S15709].
+- Pricing the search part of a forecast: Keyword Planner bid ranges and
+  the account's own impression share and Quality Score as diagnostics
+  [S15702][S15703].
+- Reading rival ads: the ad libraries on the day, with the date and filter
+  recorded; their settings were not read here.
+
+## More traps
+
+- Quoting a tool's volume as buyers.
+- Mixing Trends and Keyword Planner numbers in one chart.
 
 ## Pitfalls
 

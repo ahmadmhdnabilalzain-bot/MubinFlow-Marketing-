@@ -1,6 +1,6 @@
 # Google app campaigns
 
-Verified: 2026-12-10.
+Verified: 2026-12-14.
 
 Use when planning, building or auditing paid app promotion across
 Google surfaces. Google Ads policy rules live in
@@ -31,9 +31,20 @@ Google surfaces. Google Ads policy rules live in
   automatically and appear in reporting. [S24]
 - Custom details pages (Android: a custom store listing) can be linked
   to a campaign. [S24][S28]
+- HTML5 and playable assets: .zip up to 5 MB and 512 files, up to 20
+  zips per ad group, UTF-8, responsive, an orientation meta tag
+  (portrait, landscape or both), explicit end tags; sound only after
+  the first tap. Billed per engagement (first interaction or click),
+  and an install within 30 days of an engagement counts. Not served
+  in pre-registration or engagement campaigns; AMPHTML not
+  supported. [S20801]
 - Images with "Download" or "Install" laid over them may be
   disapproved: seen in a search summary, not on the page read.
   [unverified]
+
+## Re-read 2026-12-14 [S14430]
+Headlines (5 x 30), descriptions (5 x 90), images 5 MB, YouTube-hosted
+video and the 100-conversion learning note were read again and match.
 
 ## Learning period
 
@@ -76,3 +87,48 @@ conversions the weakest two headlines are replaced. [S24][S25]
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Advanced methods
+1. **Bid target from payback, not from a guess.** Set the target cost
+   per action at no more than the margin per customer divided by the
+   share who convert later; start 20 percent above the target and
+   step down only after 100 conversions [judgment, from the learning
+   rule in S25].
+2. **Asset rotation by role.** Keep a stable set of three headlines
+   that carry the offer, and rotate only two slots each month, so a
+   bad month is traceable to the slot changed [judgment].
+3. **Value optimisation** needs a value passed from the app for each
+   event; with no value passed the campaign optimises for count.
+   Pass revenue in AED minor units consistently, not mixed with
+   other currencies [judgment].
+4. **Holdout check.** Pause the campaign in one emirate for two weeks
+   and compare organic installs with a matched emirate; a small
+   drop means installs were mostly captured, not created
+   ([measurement](../measurement/SKILL.md)) [judgment].
+
+## Choosing
+- App not yet launched, audience warmed by events: pre-registration
+  (ACPre), only with a launch date inside about three months.
+  Not a general awareness campaign.
+- Established app, lapsed users: engagement campaign (ACe) to a
+  specific in-app action with a deep link ([deep-links](deep-links.md)).
+  Not install campaigns, which pay to reach people who already have it.
+- New app, little data: installs on a shallow event to learn, then
+  move to the deeper event at the volume rule. Not purchase from day
+  one with 3 conversions a week.
+- Arabic-led audience: separate campaign with Arabic assets and its
+  own budget. Not one campaign with mixed languages; assets mix.
+
+## Traps
+- A conversion window or counting change in the first 100
+  conversions resets learning [S25].
+- Reading install cost across Android and iOS as one number.
+- Using the same video in landscape for all ad shapes; supply
+  portrait and square too.
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S25] [S24]
+[S28] [S14430] [S20801].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

@@ -1,6 +1,6 @@
 # Audio and radio
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 Read when buying FM radio, podcasts or streaming audio. Radio is a
 multilingual medium here: language is the first targeting choice.
@@ -42,6 +42,37 @@ multilingual medium here: language is the first targeting choice.
 - Podcasts: sold through publishers such as ARN [S18]; ask for
   downloads per episode with the date of the count.
 
+## Streaming audio, read today (2026-12-14)
+
+- Spotify Ads Manager is an auction with daily and lifetime
+  budgets, a maximum-bid or cost-per-result strategy, and targeting
+  by objective, schedule and audience [S14203]. A help page states a
+  minimum campaign budget of 250 in the local currency [S14203].
+- UAE availability: trade press reports Ads Manager open to UAE
+  advertisers from August 2025 [S19906]. Spotify's own Accepted
+  currencies page, read 2026-12-14, lists no UAE or Gulf market, and
+  states the currency is fixed when the ad account is created and
+  cannot be changed [S19905]. So confirm in the sign-up screen that
+  AED (or a currency the client can pay in) is offered before
+  building the account; a wrong currency means a new account
+  [S19905] [judgment].
+- Spotify's overview gives the minimum as 250 in local currency
+  (read in the local-currency wording, not an AED figure), daily or
+  lifetime budget, flight dates or always-on, an estimated-results
+  check with a recommended bid cap, and free creative production by
+  Spotify's team [S19905]. Use the estimate to size the budget; do
+  not treat a trade-site CPM as a rate.
+- Anghami: its page, read 2026-12-14, offers a self-serve Ads
+  manager with a regional choice, audio ads, adaptive video, display
+  and playlist sponsorship on a claimed 500M+ monthly
+  streams, plus a Studios branded-content arm [S19907]. Rates sit
+  behind the help-centre bot check, which refused every read; a
+  search snippet shows an audio and display rate in dollars
+  [unverified]. Mood and activity playlists appear in older sources
+  [S14204].
+- Both are sound-on, non-skippable audio. Pair with a companion
+  banner or a code, and treat reach claims as vendor claims.
+
 ## How a senior buys radio
 
 1. Choose stations by language and daypart.
@@ -55,6 +86,27 @@ multilingual medium here: language is the first targeting choice.
    ([measurement](measurement.md)).
 6. Done when the order states station, daypart, spot length, spots
    per week, airtime log and the call tracking number.
+
+## Choosing
+
+- FM radio by language: fits a local service business that needs
+  calls this month in a named community; not a fit for a national
+  brand wanting exact reach, since audience is survey-based.
+- Presenter read-out: fits trust-led categories (clinics, property
+  advice, home services); not a fit for a launch needing a fixed
+  script, since the presenter's words vary within station approval.
+- Spotify or Anghami: fits a younger, app-first audience and a
+  campaign that can pair audio with a tap; not a fit when the client
+  needs proof of UAE delivery before a seller confirms the market.
+  Pick Spotify self-serve when the client holds a card in a currency
+  the sign-up offers; pick Anghami when Arabic-language listeners in
+  the UAE matter more than global reach [S19905][S19907] [judgment].
+- Podcast: fits a considered purchase with a long story; not a fit
+  for a promotion that ends in a week.
+- Rule: choose the language first, the station second, the length
+  third; if the budget cannot buy three spots a week per target
+  station for four weeks, cut stations rather than frequency
+  [judgment].
 
 ## Judgement calls
 

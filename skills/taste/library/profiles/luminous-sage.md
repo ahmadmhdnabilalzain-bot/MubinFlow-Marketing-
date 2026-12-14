@@ -57,3 +57,12 @@ separate looks for each statutory report.
 - Turn the theme line into one drawable action.
 - Let characters interact with the charts.
 - Use black plus one brand colour for a modern, serious tone.
+
+## Suits and does not suit
+
+- Suits: a software or service firm with a theme line drawn as one action and
+  a black plus one colour tone
+- Does not suit: a business with no drawable action; the multiplier idea needs
+  one
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

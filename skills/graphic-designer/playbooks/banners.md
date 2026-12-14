@@ -1,6 +1,7 @@
 # Playbook: display banner set, static and animated
 
-Verified: 2026-12-06
+Verified: 2026-12-14 (IAB caps read from the PDF's table [S19708],
+figures in the [vendor reads](../library/d78/vendor-reads.md)).
 
 ## Trigger
 
@@ -19,8 +20,10 @@ Sizes, weights, animation limits, responsive display image sizes and
 HTML5 rules are owned by the `platform-specs` pack: read its display
 banners file and its Google ads file at export, and link to them
 instead of copying numbers: [platform-specs](../../platform-specs/SKILL.md).
-Industry initial-load guidance (IAB) is a second, stricter cap in some
-size groups [S61] [S62] [S63]; where the two differ, meet the lower.
+Industry initial-load guidance (IAB: 50 kB under 180k pixels, 100 kB
+for 728 x 90, 150 kB for 300 x 250 and 160 x 600, at most ten file
+requests) is a second cap, stricter in some size groups [S19708]; where the
+two differ, meet the lower.
 
 Working rule [judgment]: aim for about a third below the cap, so a late
 change or a heavier fallback does not push a file over it.
@@ -48,8 +51,9 @@ its URL and the date read in the deliverable (step 1).
    card with call to action. 15 seconds maximum total and stop on the
    end card [judgment] [S61]. The first frame must carry the message
    for people who never see frame 2.
-6. Respect accessibility: no more than 3 flashes per second; any
-   motion past 5 seconds needs a way to stop [S1].
+6. Respect accessibility: no more than 3 flashes per second [S19703];
+   moving content that starts alone and runs past 5 seconds needs a
+   way to stop [S19704].
 7. Build the static fallback (the end card) for every size; it is what
    many placements show.
 8. Export: GIF with gifski or ffmpeg palette tools [S57], JPG or PNG
@@ -89,3 +93,21 @@ file name.
 ## Effort
 
 Eight sizes static: half a day; with animation: one to two days.
+
+## Choosing
+
+- A static set: the fewest sizes the plan needs. Not every size the
+  network lists.
+- Animation: 15 seconds or less and a final still that carries the
+  message (see accessibility). Not a loop.
+- A very small strip: the logo and one word. Not the full message.
+- A rich offer: send it to the landing page, not into the banner.
+- Near alternative: responsive display ads built by the network from
+  your assets; they cost layout control.
+
+## Traps
+
+- Weight limits and format rules vary by network and change; check the
+  current spec page before building.
+- Text under 24 px on the small sizes.
+- A final frame that appears only after the first loop.

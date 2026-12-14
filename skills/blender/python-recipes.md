@@ -146,3 +146,21 @@ EEVEE and GPU compositing (no GPU context in the test container),
 Cycles on a GPU, movie strips from real footage, hardware decoding,
 and the product engine's own `finish.py`. Treat any statement about
 them in this pack as manual-based until measured on the rented machine.
+
+## Choosing
+
+Deepened 2026-12-14. Recipes were checked against `bpy` 5.3.1;
+the older distribution Blender 4.0.2 rejected `strips_all` and
+`compositing_node_group` (python-headless.md lists both builds)
+[S13920].
+
+- A cut with a dissolve and sound: recipe 1 on the sequencer; not
+  a hand-assembled FFmpeg join, unless the cut is only a copy.
+- A blur or grade on a rendered frame: recipe 2 (compositor); not
+  a second Blender session per frame: use FFmpeg filters for a
+  plain grade (the ffmpeg pack).
+- Any job: recipe 3 first (log the environment); not after the
+  first failure.
+- The checks after a render: probe the file, count frames, view one
+  frame; not the exit code, which stays 0 on some failures
+  (headless-troubleshooting.md).

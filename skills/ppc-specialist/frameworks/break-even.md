@@ -114,6 +114,19 @@ Fixture: 22 percent of qualified leads become clients; client AED
 3. Mixing first-order and repeat bases in one plan.
 4. Using a lead break-even without the lead-to-job rate.
 
+## Run today
+
+Run 2026-12-14 in Node, once, on every worked example above: Rimal
+(contribution 53.59 on 138 is 0.3883; break-even return 2.575, shown as
+2.58; losses 22.33 and 14.57 per AED 100 at returns 2.0 and 2.2; gain
+16.50 at 3.0; target return 3.47; 90-day contribution 71.8), Sahaab
+(752.3 per patient, 29.9 percent of 2,520), Daleel (20.70, 36.9 and 28.2
+percent) and Tharwa (4,091; 53,040; payback 3.15 months; 11,669; 13
+leads). Every figure reproduced; the file's rounding is the only
+difference. Each figure on the platform side is an input, not read from
+a platform: no vendor setting sets break-even, and the platform
+recommendation is never the source of a target [judgment].
+
 ## Choosing
 
 - First-order basis: fits tight cash, a new client, a service with no

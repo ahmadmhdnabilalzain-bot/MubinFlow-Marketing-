@@ -70,5 +70,28 @@ These bands are agency rules of thumb, not published figures.
 - A campaign is short (under two weeks): outdoor lead time for
   permits and content approval may use the whole window.
 
+## Choosing
+
+Run the job, the budget band, then the seller, in that order
+[judgment].
+- Need sales next week: search or retail media; outdoor builds, it
+  does not respond.
+- Fast reach in a city: roadside, Metro and mall screens, FM radio.
+- Intent near purchase: marketplace search, grocer and delivery apps.
+- Premium or business audience: airports, business-district screens,
+  press, podcasts.
+- Arabic-first video: MBC Shahid and YouTube.
+- Under AED 30,000 a month: no outdoor; one retail-media route or one
+  radio station test.
+- AED 30,000 to 120,000: one outdoor or screen route in one emirate and
+  one measurement cell.
+- Above AED 120,000: two routes, a lift study or geo test, proof-of-play
+  reports.
+- "The cheapest quote": compare cost per verified impression, not the
+  unit price.
+
+Say no when the route does not fit, and give the reason in the
+client's terms.
+
 Guidance for marketers, not legal advice. On a matter of law the system
 leaves the claim out until the client's lawyer answers in writing.

@@ -1,6 +1,6 @@
 # Durations and versions
 
-Verified: 2026-12-11
+Verified: 2026-12-14
 
 Read when a piece is to run in more than one length, language or shape,
 or when a client asks "can we also have a 15?". It fixes how long each
@@ -166,6 +166,39 @@ the offer; the 6 s bumper keeps pour, cup and brand. Three durations in
 two languages are 6 edits and 6 files; no new shot, so the estimate does
 not move. The 22 s is made first because every shorter cut is a subset
 of it.
+
+## YouTube lengths, read again 2026-12-14 [S12711] [S12712]
+
+Two vendor pages, read today, do not agree on every format; the newest
+reading governs and the disagreement is kept.
+
+- Bumper: Google Ads Help says non-skippable, 5 to 6 seconds
+  [S12711]; YouTube Help says up to 6 seconds [S12712]. Plan 6.
+- Skippable in-stream: skip after 5 seconds; no maximum length, under
+  3 minutes recommended [S12711][S12712].
+- Non-skippable in-stream: 15 to 60 seconds by campaign subtype
+  [S12711]; 15 or 20 seconds by regional standard, 30 on TV only
+  [S12712]. The UAE figure is not shown on either page: read the
+  campaign's own format screen on the day.
+- Shorts ads: under 60 seconds recommended [S12711].
+- Masthead: no maximum, more than 10 seconds recommended [S12711].
+- In-feed: no maximum [S12711].
+
+A cut-down plan that uses the table above is still right; what changes
+is that "ask 15" for non-skippable is safe under both readings, and a
+20 or 30 second ask must be checked against the placement.
+
+## Choosing
+
+- **One master, nested cut-downs** fits one idea in many placements. It
+  does not fit placements with different jobs (a 6 s bumper and a 60 s
+  trust story): those are two pieces.
+- **Ask 15 for non-skippable** fits every reading above; ask 20 only
+  when the format screen shows it for the campaign.
+- **Re-cut from the hook** fits a bumper. A 6 s cut made from the
+  middle of a long film has no subject in its first frame.
+- **A second composition for 9:16** fits a product at the edge of a
+  16:9 frame; a free reframe fits an action in the middle third.
 
 ## When the standard move is wrong
 

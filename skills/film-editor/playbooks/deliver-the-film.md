@@ -1,6 +1,6 @@
 # Playbook: deliver the film
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 ## Trigger
 
@@ -77,3 +77,18 @@ A `video-deliverable`, in review, then signed off.
 ## Effort
 
 Two hours for a film with three destinations.
+
+## Choosing
+
+- **A draft for review** fits the reviewers and the Director, labelled;
+  it is never the delivered file. What goes to real people waits for a
+  person's release.
+- **Stop and tell the Director** fits a fail that cannot be fixed in the
+  plan; adding a paid step alone is rejected.
+- **The measurement wins** fits a disagreement between a meter and a
+  viewer; write both in the note.
+- **A new version by class** fits a reviewer's change: a pass change
+  re-runs that pass only, a picture change is a new rough cut (see
+  [change after lock](change-after-lock.md)).
+- **Review order**: quality reviewer, social media, Arabic editor, then
+  Director; the Arabic editor sees every Arabic line before release.

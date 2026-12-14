@@ -1,6 +1,7 @@
 # Playbook: competitor watch
 
-Verified: 2026-12-06. Feeds the month's content calendar, creative
+Verified: 2026-12-14 (Meta Ad Library help re-read that day [S19610];
+other lines 2026-12-06). Feeds the month's content calendar, creative
 direction, paid media plan and budget allocation. The first study of
 rivals is the [competitor analysis](competitor-analysis.md); this
 playbook keeps it current and repeats none of it.
@@ -91,7 +92,11 @@ date read before acting. See [compliance](../../compliance/SKILL.md).
      inactive ads are not kept; spend, impressions, reach and targeting
      appear only for political ads and the places the page names [S4].
      The page does not name the UAE; reading it as the non-political
-     column is an inference.
+     column is an inference. Re-read 2026-12-14: it also lists active
+     paid-partnership branded content, hides age-restricted ads
+     (alcohol, gambling) from minors and logged-out users, and limits
+     the report and API to political ads and EU and UK delivery
+     [S19610]; downloads need a Facebook login.
    - Google Ads Transparency Center: advertisers and the ads they served
      on Search, Display, Gmail and YouTube, filtered by date and place;
      extra targeting data is shown only in certain countries, and the
@@ -201,3 +206,14 @@ thresholds the move waits for the monthly note.
 
 Two to three hours with tools for a set of six rivals [judgment]; add
 time for a new rival's first reading. Send it for review the same week.
+
+## Choosing
+
+- Library check weekly: fits a rival that advertises on Meta; a ready
+  list of active ads and start dates.
+- Branded-content check: fits a rival who works with creators; the
+  library shows active paid-partnership content [S19610].
+- Log in before judging a regulated rival: ads for alcohol or gambling
+  are hidden when logged out [S19610]; say which view you saw.
+- Skip the watch for a client with no rival active on paid channels.
+Why not the others: a screenshot without date and view misleads.

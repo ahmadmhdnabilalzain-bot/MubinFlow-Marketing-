@@ -204,3 +204,24 @@ signed label text.
 The dieline version, the panel orientation, whether the finishing
 layers are spot and separate, the minimum stroke, and the stock the
 finish was run on.
+
+## Choosing
+
+- A short run: digital print and a simple finish. Not foil and
+  emboss, whose tooling costs do not pay back.
+- A premium gift pack: one special finish placed where the hand
+  lands. Not several finishes competing.
+- A food label: the required content from `compliance` first, then
+  the design. Not the design first.
+- A curved bottle or tin: the barcode and text placed on the flat
+  area with the printer's tolerances. Near alternative: a sleeve; it
+  costs a second component.
+- Needs a dieline: from the packaging maker. Not drawn by guess.
+
+## Traps
+
+- Foil or emboss through a QR or a barcode.
+- Bleed and fold tolerances taken from a general table rather than
+  the maker's sheet.
+- A colour that shifts across stocks and finishes; proof on the real
+  material.

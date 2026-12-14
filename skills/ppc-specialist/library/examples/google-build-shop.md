@@ -55,3 +55,28 @@ One asset group for all products, no brand exclusion, Target ROAS of
 
 Cost to the client: AED 9,000 reports a good ROAS that Search brand
 would have earned anyway.
+
+## Traps in this case
+
+- **Performance Max reporting brand sales as new.** Brand exclusion
+  and a separate exact brand campaign keep the numbers honest.
+- **A Target ROAS on day one.** With no history it can stop spend;
+  maximise value first.
+- **Untrusted values.** The purchase value must match orders before
+  any value bid.
+- **One asset group for all products.** Lamps, rugs and mirrors need
+  their own themes and images.
+- **Feed errors.** A disapproved product drops out silently; check
+  Merchant Center weekly.
+- **Customer list without consent.** Uploads only with consent on
+  record.
+
+## Choosing
+
+- **Performance Max or Standard Shopping.** Performance Max when
+  conversion volume and assets exist; Standard Shopping when control
+  of products and search terms is the need.
+- **URL expansion on or off.** On for a catalogue shop; off when
+  landing pages must be fixed.
+- **Value or conversions goal.** Value, once order values pass
+  reliably.

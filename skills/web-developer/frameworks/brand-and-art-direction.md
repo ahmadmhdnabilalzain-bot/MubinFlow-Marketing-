@@ -97,3 +97,21 @@ requested for small text. Type: one Latin and Arabic family, two
 weights per script, about 110 KB. The icon brief lists nine services,
 24 px grid, 1.5 px stroke, mirrored arrows only. The page story:
 promise, three proofs, one offer, one action.
+
+## Choosing
+
+- **Guidelines as tokens, or as a PDF**: tokens (colour, type, spacing,
+  radius) for any build; a PDF is the client's reference and is read
+  once. Does not fit: a brand with no guidelines, where the first job
+  is a minimal kit from the `graphic-designer`, not a build.
+- **Icon set, or custom icons**: a licensed open set (checked for
+  licence on the day) when the brief is a service or catalogue site;
+  custom icons only when the icon carries the identity.
+- **Photography, illustration or 3D**: photography for trust (clinic,
+  law, hospitality, real rooms); illustration when the subject cannot
+  be photographed; 3D only when the object has a job. [judgment]
+- **Reviewing visual work**: judge against the signed guidelines first,
+  taste second; a note that cannot be tied to a rule is an opinion and
+  is labelled as one.
+- **Trap**: briefing the designer with the finished layout. Brief the
+  decision and the constraint; the designer returns options.

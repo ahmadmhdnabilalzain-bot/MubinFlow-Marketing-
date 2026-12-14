@@ -103,3 +103,29 @@ A client approval or note record attached to the `review-decision` file.
 ## Effort
 
 Two hours prep; one hour meeting; one hour follow-up.
+
+## Choosing
+
+- Present the recommendation first, then the route: fits any
+  presentation. Near alternative, show all routes equally: why not, the
+  client picks by taste.
+- In person or live call: fits a decider who answers in the room.
+  A sent deck with a note: fits a decider in another city.
+- Handle subjective feedback by turning a solution into a problem:
+  fits "I do not like it"; ask what it must do.
+- When stakeholders disagree: fits a client with many voices; use a
+  driver and an approver [S13406].
+- Show work in place (mock-ups) beside the plain size row.
+
+## What the sources add, read 14 Dec 2026
+
+- Critique that improves work needs a positive culture, a stated
+  purpose and a reason with each note [S13405].
+- A named decider keeps the review to one answer [S13406].
+
+## More traps
+
+- A deck that sells the work before showing the strategy line it
+  serves.
+- Accepting a note because the loudest person gave it.
+- Leaving the room with no decision recorded.

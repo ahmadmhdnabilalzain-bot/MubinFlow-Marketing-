@@ -54,3 +54,12 @@ list of every service offered.
 - Check that double-sided deep impression will not show through; the makers
   note it was hard even on the thickest stock.
 - One painted edge is enough colour.
+
+## Suits and does not suit
+
+- Suits: a print, packaging or craft maker whose card should prove the work,
+  with an inkless deep impression
+- Does not suit: a brand with no production budget or a thin stock that cannot
+  take a deep double-sided impression
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

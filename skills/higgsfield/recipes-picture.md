@@ -1,6 +1,6 @@
 # Picture recipes
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 Read this to make a known kind of still. Fictional clients. Bench on
 the real product before promising [judgment].
@@ -97,3 +97,28 @@ measure mean change model.
 Ratio and size as ordered; hands, faces and text inspected at 100 per
 cent; label vs reference; no stock-looking artefacts; request id and
 cost logged; output copied to storage.
+
+## Choosing a recipe
+
+- A clean product on colour: recipe 1 (vector or utility model); the
+  real photograph still wins for the client's actual product.
+- A lifestyle scene around the product: recipe 2 with the product
+  photo as a reference.
+- Several ad concepts to choose from: recipe 3, at draft quality, then
+  one concept to final.
+- A person: recipe 4 only for an invented person; a real one needs a
+  release.
+- A film start frame: recipe 5, checked at the target ratio.
+- Arabic social background: recipe 10, with the Arabic text set as
+  live type afterwards.
+- Not suited: using recipe outputs as final art for a regulated claim.
+
+## Traps
+
+- Each output of a batch counts separately in the queue [S17431];
+  check the estimate first [S17435].
+- Ads Studio needs a unique idempotency key per intended generation
+  [S17445].
+- Soul 2 `seed` is random from 1 to 1,000,000 unless set; set it to
+  repeat a result, and vary one thing at a time [S17442].
+- Save outputs within seven days [S17435].

@@ -21,9 +21,32 @@ is H.H. Sheikh Mohamed bin Zayed Al Nahyan; the Vice-President and
 Prime Minister, and Ruler of Dubai, is H.H. Sheikh Mohammed bin Rashid
 Al Maktoum; the Deputy Prime Minister, also a Vice-President and
 Chairman of the Presidential Court, is H.H. Sheikh Mansour bin Zayed
-Al Nahyan. The Arabic page was not served, so no Arabic spelling is
-taken from it. Offices change: read the portal again on the day, and
+Al Nahyan. The English page gives no Arabic spelling; the Arabic fact sheet was
+read the same day and is the base of the next section [S13708]. Offices
+change: read the portal again on the day, and
 take the Arabic name from the person's own materials.
+
+## What the government's own Arabic page does
+
+Read on 2026-12-14 [S13708]. The fact sheet writes the President as
+`صاحب السمو الشيخ محمد بن زايد آل نهيان`, the office as `رئاسة دولة
+الإمارات العربية المتحدة`, and the Ruler of Abu Dhabi as `حاكم إمارة
+أبوظبي`. After the first full mention it says `سموه` ("his Highness")
+and gives a date as `14 مايو 2022` in Western digits. For a ruler who
+has died it sets the invocation `طيب الله ثراه` between dashes after the
+name. The two earlier Presidents are written `الشيخ زايد بن سلطان آل
+نهيان` and `صاحب السمو الشيخ خليفة بن زايد آل نهيان`, with the
+honorific in full only where the page introduces the person. Copy the
+set of forms, not a memory of them: the page can change.
+
+Checks drawn from it [judgment]:
+1. First mention in full; later mentions `سموه`, not the name again.
+2. `آل` in `آل نهيان` is the family word, written with alif madda
+   (one letter) and with no article before it.
+3. An invocation for the dead is added only where the source adds it,
+   and it is not altered; the editor never adds one from habit.
+4. The office is given in Arabic as the portal gives it, not
+   translated back from the English.
 
 ## The written order
 
@@ -78,6 +101,9 @@ published rules the agency has read.
   wrong honorific offends and a missing one does not.
 - A bilingual line: the Arabic order differs from the English; set it
   from the Arabic materials. Why not mirror the English order.
+- A ruler who has died: the title and the invocation as the source
+  wrote them. Why not a fresh formula: the family and the government
+  fix it, not the editor.
 - A quotation of a speech: the title as the source printed it. Why not
   update to today's office.
 

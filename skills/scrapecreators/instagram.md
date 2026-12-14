@@ -127,3 +127,16 @@ browser sees (reading-the-data.md).
   Arabic and an English account. Search both (uae-use.md).
 - Try `region=AE` once for a UAE-only profile that returns nothing;
   the effect is not guaranteed [S3].
+
+## Choosing
+
+Re-read 2026-12-14 [S17453]: the API returns public Instagram plays,
+not Facebook views; the app may show the combined total; the vendor
+has no combined field and no force-refresh.
+
+- Instagram-only reach: Post/Reel Info with `include_play_count`.
+- A reach claim for a client: report Instagram plays, and add a
+  matched Facebook Reel count only after matching caption, video and
+  date, labelled as two numbers.
+- Not suited: telling a client "the API is wrong" when the app shows
+  more; the totals differ by definition.

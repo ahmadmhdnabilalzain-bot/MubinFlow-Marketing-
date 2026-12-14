@@ -98,3 +98,27 @@ batch and date asked in private. Second: level 3. Call Layla and the
 Account Manager within 30 minutes; ask the Social Media Manager to
 hold posts that mention the blend; give no cause or reassurance in
 public; log both with the batch.
+
+## Advanced method: the call tree test
+
+Once a quarter call each name on the tree at an out-of-hours time and
+record who answered, how long it took and who the next name was. A
+tree whose first name did not answer inside the clock is rewritten.
+Fix a deputy for every name. An untested tree is a list of numbers.
+
+## Traps
+
+- A tree with one name per level.
+- A level 2 treated as level 1 because the customer is polite.
+- Calling the client contact before the Account Manager at level 4.
+- Replying publicly while waiting for an answer.
+- A phone number in `community-rules` that is no longer staffed.
+
+## Choosing
+
+- Money or a repeat customer: level 2. Not level 1.
+- A second safety report in seven days: level 3. Not level 2.
+- A press or lawyer word: level 4, phone, public replies stop. Not a
+  holding line from you.
+- A single religious insult: hide on sight and tell the Account
+  Manager inside 60 minutes. Not the 15-minute clock unless it spreads.

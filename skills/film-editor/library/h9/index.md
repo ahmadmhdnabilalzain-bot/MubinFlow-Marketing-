@@ -13,6 +13,8 @@ sound and image measures for the video-editing pack are in
 
 - [Interchange reference](interchange-reference.md): EDL, FCP 7 XML,
   AAF and OTIO field by field, and what a round trip loses (measured).
+- [Code-rendered video](../../frameworks/code-rendered-video.md):
+  Remotion and HyperFrames against a timeline edit.
 - [OTIO scripting](otio-scripting.md): install, adapters, build, read,
   the rate and range traps.
 - [Scene and shot detection](scene-and-shot-detection.md): five
@@ -47,3 +49,13 @@ and the checker script. melt came from the Ubuntu package archive, not
 PyPI. Not run: AAF and FCPXML, and any editor window (Kdenlive, Shotcut,
 Olive); those are marked in the files. Paid tools: none used; Resolve,
 Premiere and Final Cut stay hand-over routes (4bv) and need the owner.
+
+## Choosing
+
+- **A cut leaves the tool**: interchange reference first (it holds the
+  measured losses), then conform by OTIO.
+- **A cut is built by code**: scripted editing and OTIO scripting; for
+  many versions of a fixed layout, [code-rendered
+  video](../../frameworks/code-rendered-video.md).
+- **Shots must be found or counted**: scene detection and ffprobe
+  reports.

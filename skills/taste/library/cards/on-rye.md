@@ -49,3 +49,12 @@ of one sandwich in a box.
 - Design the logo as a sticker that sits on anything.
 - Use the street vernacular of the cuisine's history for type.
 - One side may be pure appetite with no text at all.
+
+## Suits and does not suit
+
+- Suits: a food business with cut-out photography as pattern, a sticker logo
+  and a card with no text on one side
+- Does not suit: a formal brand; appetite and humour read as unserious in
+  finance or law
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

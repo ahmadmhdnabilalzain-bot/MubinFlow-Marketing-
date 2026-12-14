@@ -55,3 +55,28 @@ transcript and the speaker's contact.
 
 A worked run is in the
 [Fanar Optics example](craft-fanar-optics.md).
+
+## Advanced method: the beat sheet check
+
+Read the beat sheet aloud against the clock: each beat has one image,
+one line and a duration that fits the pacing model. A beat with two
+ideas is split; a beat with no image is cut. Run the caption checker
+and the alt text check before the draft goes for review; a flag
+cleared with a note is allowed, a flag ignored is not.
+
+## Traps
+
+- A caption that truncates behind "more" before the promise.
+- Alt text copying the caption.
+- A joke that fails the meme-fit test.
+- A clip cut without its caveat.
+- Arabic captions unproofed.
+
+## Choosing (additional)
+
+- A clip from a talk: cut by the audio clips method, caveat kept. Not
+  a raw cut.
+- A product with a clear use: pacing model A. Not a story arc for its
+  own sake.
+- A serial idea: model D, with a fixed first line. Not one-offs.
+- A regulated claim: the pre-flight check. Not an unreviewed draft.

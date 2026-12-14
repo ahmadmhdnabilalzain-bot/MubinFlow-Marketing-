@@ -102,3 +102,36 @@ An ad is not safe because it was live in the Ad Library. A
 before-and-after ad with no proof the images are genuine or typical
 misleads [judgment]; a rule applies whether or not Meta ran it.
 Law and policy: [compliance](../../compliance/SKILL.md).
+
+## Choosing
+
+- Funnel stage first: awareness fits a story or demo format; consideration
+  fits a review, a comparison or a founder note; conversion fits an
+  offer card or a dated call. Near alternative, one format across the
+  funnel: why not, it tires and reads as a promotion at every stage.
+- UAE peaks replace US peaks: use Ramadan, Eid, National Day, the white
+  Friday and summer period windows from the uae-market calendar, not a
+  US retail calendar; treat all dates as estimates until announced.
+- Automatic variants on (Advantage+ creative): fits a catalogue with
+  neutral imagery. Off: fits regulated work and any asset where the
+  words or the picture must not change [S86][S57].
+- Social proof: fits a service with many real reviews; show only real
+  ones with consent and platform terms.
+- Risk screen per format: run before the client sees it; a flag names a
+  check, not a refusal.
+
+## What the sources add, read 14 Dec 2026
+
+- Advantage+ creative can build variants and show each person the one
+  likely to answer; each feature is opted in or out by name [S57][S86].
+- Meta's best-practice text for ads (short, clear, front-loaded) is a
+  format rule worth checking at sign-off [S58].
+- Demand Gen and responsive display assets have their own spec pages;
+  read them for sizes, never copy a size from a library page
+  [S59][S60][S8505].
+
+## More traps
+
+- A review card with a result the client cannot document.
+- A comment reply built on a made-up comment.
+- A format list used as a menu to copy a rival's ad.

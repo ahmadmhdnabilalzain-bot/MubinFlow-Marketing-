@@ -1,6 +1,6 @@
 # Trend recipes
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 For the trend analyst. A trend is something rising across independent
 accounts, not one big post (reading-the-data.md).
@@ -27,9 +27,11 @@ accounts, not one big post (reading-the-data.md).
 5. Output: "rising" needs both counts up in two reads; "flat" or
    "falling" otherwise.
 
-Caution: TikTok search `date_posted` and `sort_by` are "not reliably
-enforced"; sort locally by `create_time`. [S3][unverified] Search
-results repeat; dedupe.
+Caution: TikTok may return duplicate results from search, and `region`
+sets only the proxy, it does not filter posts to a country [S3]
+[S14614]. Sort locally by `create_time` and dedupe by `aweme_id`
+[judgment]; run the same query on the same day each week so the
+sort setting cancels out.
 
 ## Recipe 2: a sound
 
@@ -37,8 +39,10 @@ results repeat; dedupe.
    sound. [S3]
 2. Song videos, two pages; distinct creators; follower bands.
 3. Check the licence and use rights with the sound-designer before
-   recommending a commercial use: popular sounds may be restricted
-   for brand accounts [unverified].
+   recommending a commercial use: TikTok tells businesses to use its
+   Commercial Music Library for organic posts, ads and branded
+   content, so a trending sound from the general library may not be
+   free for a brand account [S14613].
 4. Output: sound, count, example posts, caveat.
 
 ## Recipe 3: a format
@@ -83,3 +87,27 @@ Hook patterns, formats and overlays are the point, not the topic.
 Ramadan, Eid, summer, National Day and the shopping festivals move
 hashtags and sounds in predictable weeks (uae-use.md). Compare with the
 same weeks of last year before calling anything "new".
+
+## Traps
+
+- One viral account counted as a trend: always report distinct
+  creators next to post counts.
+- A sort that looks like recency: with duplicates and a proxy-only
+  `region`, a page of results is a sample, not a ranking.
+- A sound count read as popularity among UAE users: `user_count` is
+  videos on that exact sound, worldwide.
+- Reading a transcript that is absent as "no speech": native
+  captions only, so music-only and uncaptioned videos return none.
+
+## Choosing
+
+- A fast answer for a content calendar this week: recipe 4 (outlier
+  breakouts, about 10 to 30 credits), which needs one read.
+- A claim that something is "rising" in a monthly report: recipe 1
+  with two reads a week apart; one read cannot show direction.
+- A music pick for a reel: recipe 2, then hand to the sound designer
+  for rights before the client sees it.
+- A reel format to copy: recipe 3, with 20 videos; below that the
+  tag shares are noise.
+- Not suited: keyword volume, which is the SEO tools' job; and any
+  regulated sector, where the trend test in "Judging a trend" ends it.

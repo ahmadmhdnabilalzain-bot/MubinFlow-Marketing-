@@ -1,5 +1,7 @@
 # The product page standard
 
+Verified: 2026-12-14.
+
 Read when writing or auditing a product page. Facts about markup and
 feeds are in [product feeds](product-feeds.md).
 
@@ -30,6 +32,13 @@ feeds are in [product feeds](product-feeds.md).
    Put it on the page; shipping speed and cost are among the most
    common reasons shoppers abandon. [S10]
 9. **Add to cart**: sticky on mobile, always visible.
+
+## Re-read 2026-12-14 [S14454]
+
+Google's merchant listing markup page still lists Product with Offer,
+return policy and shipping details as supported properties, and the
+feed minimums (title 150, description 5,000, image 500 x 500 from
+2027-01-31) were confirmed on the Merchant Center specification.
 
 ## Writing rules
 
@@ -72,3 +81,40 @@ Dubai". Reviews: filter to this origin, show the five newest.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Advanced methods
+1. **Question mining.** Pull the top 20 questions from customer
+   service, chat and reviews; each must be answered on the page above
+   the fold or in a short block under the price [judgment].
+2. **Image set by job.** Hero (what it is), scale (size), use (how),
+   proof (detail), trust (pack, certificate). Count the jobs covered;
+   fewer than four is a gap.
+3. **Markup test.** Run Google's Rich Results Test on one page per
+   template; mismatch between markup price and page price is a fix
+   priority [S30].
+4. **Mobile first-screen test.** On a mid-range phone check that
+   title, price, delivery to the shopper's emirate and the add button
+   sit in the first two screens [judgment].
+
+## Choosing
+- Low-price impulse item: short page, five-line description, a strong
+  image, one proof. Not a long spec table.
+- High-consideration electronics: spec table, comparison, video,
+  warranty detail and returns above the fold.
+- Perishable or gift item: delivery cut-off time on the page, as in
+  the worked example; not a general "ships in 2 to 5 days".
+- Arabic-first audience: Arabic title and bullets written fresh; units
+  in grams and millilitres shown as the shopper writes them.
+
+## Traps
+- Markup price in AED excluding VAT while the page shows the tagged
+  price including it.
+- One image sized for desktop that crops on phones.
+- A review widget loaded late, causing layout shift beyond CLS 0.1.
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S9] [S10]
+[S14454] [S30] [S12].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

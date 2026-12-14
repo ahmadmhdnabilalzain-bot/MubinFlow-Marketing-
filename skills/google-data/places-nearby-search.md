@@ -1,6 +1,6 @@
 # Places Nearby Search (New)
 
-Verified: 2026-12-10
+Verified: 2026-12-10; request fields re-read 2026-12-14 [S14306]
 
 ## Use this when
 
@@ -63,6 +63,55 @@ need in words, prefer it [S6].
   plus neighbours; check addresses before calling them
   competitors.
 - Comparing counts between two circles of different radius.
+
+## Read again on 2026-12-14
+
+Google's Nearby Search (New) page, read today [S14306], still gives:
+radius 0.0 to 50,000.0 metres with a default of 0.0 that must be
+raised; up to 50 types in each restriction list; `maxResultCount` 1
+to 20 with 20 the default; `rankPreference` `POPULARITY` (default) or
+`DISTANCE`; no page token in the parameter list. The page has no
+`pageSize` or `pageToken` for this method, unlike Text Search, which
+today takes `pageSize` 1 to 20 and a `nextPageToken` [S14307].
+Nearby Search Pro is still USD 32 per 1,000 with 5,000 free events,
+Enterprise 35 with 1,000 free, Enterprise + Atmosphere 40 [S14308].
+
+## Method: a grid sweep that does not miss or double count
+
+Use when one circle returns 20 and the brief wants every place
+[judgment, tested only by reading, not run: no key here].
+1. Pick the smallest radius at which a customer would still choose
+   the place (a car park, a walk): 300 m for a mall district,
+   1,000 m for a residential area.
+2. Lay centres on a grid with spacing of about 1.4 times the
+   radius, so circles overlap and leave no gap.
+3. Run each circle with `rankPreference: DISTANCE`; if a circle
+   returns 20, split it into four with half the radius and re-run.
+4. De-duplicate on `place.id`; keep the first record.
+5. Stop when no circle returns 20. Record circles, radii, date.
+Cost: circles times USD 0.032 for the cheapest mask; a 40-circle
+sweep is USD 1.28 gross, inside the free 5,000 a month.
+
+## Choosing
+
+- "Who is near this address": Nearby, `DISTANCE`, small radius.
+- "Best-known places of a type in an area": Nearby, `POPULARITY`.
+- "All dentists in a district named in words": Text Search with
+  `pageSize` and pages, which also pages; its `places.id` mask is
+  free [S14307].
+- "Compare two areas": same radius, same type list, same day.
+- Need more than 20 and no grid budget: Text Search paging, or say
+  the list is partial.
+
+## Traps
+
+- A type list with a wrong Table A name returns an
+  `INVALID_ARGUMENT` error; copy names from the Table A page.
+- Reading `POPULARITY` order as quality.
+- Counting a place twice because it has two primary types in your
+  list; de-duplicate on `id`.
+- Sweeping and storing results for reuse: check what the terms allow
+  before keeping place data (places-terms.md).
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.

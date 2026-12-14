@@ -42,7 +42,7 @@ list of versions from the brief.
 - No live text, raster, hidden item or default id remains.
 - The Arabic was looked at in a picture at print size.
 - Fonts used and their licences are in the note.
-- A paid-tool native file is marked "needs the owner" or left out.
+- A paid-tool native file goes to the managing-director agent or is left out.
 - The note makes no claim of clearance, registration or uniqueness.
 
 ## Worked example (invented)
@@ -68,3 +68,16 @@ left of its anchor in the first export; it was moved and looked at again.
   decision; this playbook fits the file you receive before the decision.
 Why not the nearest alternative (4gx): sending the brand-kit output
 alone gives finished files but no master that a person can edit.
+
+## Traps and what the sources add, read 14 Dec 2026
+
+- An "editable" master with live text needs the font on the client's
+  machine; outline the mark, keep text only in the guidelines file.
+- A layered icon master follows the platform: Apple asks for vector
+  layers and outlined text; sizes 1024 by 1024 px for iOS [S15206].
+- Material's templates are an Illustrator grid under Apache 2.0, a
+  safe base for a client who builds icons in house [S15200].
+- Name layers by use (mark, small mark, mono, reversed); a client's
+  designer will otherwise rebuild.
+- A master edited in a different tool than the one in the sheet: record
+  the tool and its version.

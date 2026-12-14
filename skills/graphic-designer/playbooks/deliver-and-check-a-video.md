@@ -75,3 +75,21 @@ A `video-deliverable`, in review, then signed off.
 ## Effort
 
 Two hours for one piece with three destinations.
+
+## Choosing
+
+- A short ad or cover video: check the first frame, the captions and
+  the end card at phone size. Not only on a monitor.
+- A video with claims: read the claims log against what is on screen
+  and said.
+- A video with Arabic captions: a native reader and a player test.
+- A late fix: re-export and recheck the whole file, not only the
+  frame changed.
+- Near alternative: a viewer-only report; it costs the checks that
+  need the plan.
+
+## Traps
+
+- A caption burned in at a size that disappears on a phone.
+- A file that passes in the editor and fails after platform
+  re-encoding.

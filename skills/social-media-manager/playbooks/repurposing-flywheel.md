@@ -70,3 +70,41 @@ clips of 60 seconds, 1 short tip and 1 service update. Each piece is
 made once and fitted to every active platform's size. Scheduled over
 five weeks; each ends with the
 same WhatsApp keyword for the booking route.
+
+## Platform facts that bound the flywheel (read 2026-12-14)
+
+- Clips cut from one speaker are original, but a reshare of another
+  account's clip without material edits is not recommended to
+  strangers on Instagram [S15003]; the flywheel runs on the client's
+  own pillar asset.
+- Subtitles, a cover frame and a chapter list from one transcript serve
+  every platform: YouTube chapters need at least three timestamps from
+  00:00 of 10 seconds or more each (see
+  [YouTube](platform-youtube.md)).
+- Keep the textless plates and SRT files of every cut (see
+  [repurposing](../frameworks/repurposing.md)).
+
+## Advanced method: the moment map
+
+Make one table per pillar asset with columns: time code, type (claim,
+story, number, myth, step, disagreement), promise, language, format,
+platform slot, status. Delete a row when two share a promise. The map
+is the brief for the editor and the record of what was mined; the next
+month's pillar is chosen from the rows that scored best at day 30.
+
+## Traps
+
+- Clips that begin or end mid-sentence.
+- Twenty clips of one face.
+- A claim clipped out of its qualifier.
+- Release forms missing for a speaker or audience member.
+
+## Choosing
+
+- A 40-minute interview: 15 to 20 moments across formats. Not 40
+  clips.
+- A thin asset with five real moments: five pieces. Not padding.
+- A regulated claim in the talk: the qualifier stays attached, or the
+  moment is dropped.
+- A pillar that did not perform at day 30: change the topic, not the
+  editing style first.

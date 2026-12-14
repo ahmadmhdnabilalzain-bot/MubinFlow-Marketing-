@@ -1,6 +1,8 @@
 # Environmental and print work, brief to hand-in
 
-Verified: 2026-12-14
+Verified: 2026-12-14 (steps link to the topic files, which hold the
+settings and sources; sign floor is [judgment] in
+`scripts/sign-size-check.mjs`; ECI, Fogra, Ghent [S8636][S8637][S8638]).
 
 **Trigger**: a brief for signs, a stand, a printed run with brand
 colour, a seasonal campaign or a flow with money in it. Topic files are
@@ -44,3 +46,25 @@ what was not read or not run; next review.
 ## Misfit
 
 Do not run it whole for a single social post; use steps 6 and 7 only.
+
+## Choosing
+
+- Signs or a stand: map zones and run the size check. Not a layout
+  first.
+- A print run with brand colour: proof by the colour stakes (see
+  print vendor and proofs).
+- A flow with a price: the compliance route first.
+- A seasonal campaign: the seasonal codes file; keep the master.
+- Near alternative: handing the whole job to the vendor; it costs
+  control of colour and legibility.
+
+## Traps
+
+- Running the sign check on a floor that is [judgment] and calling it a
+  standard: say the floor is the pack's.
+- Copying a setting from a topic file into the note; link it, because
+  the topic file carries the read date.
+- Printing to a profile the vendor did not name [S8636].
+
+- Skipping the vendor brief for a colour-critical run.
+- Handing off before the check script ran.

@@ -1981,3 +1981,1030 @@
 - tier: P
 - supports: Editor role on the property and OWNER on the Cloud project
   to link; project and dataset steps; delete a link; limits and billing
+
+## S14300
+- title: Consent Mode (Microsoft Clarity)
+- publisher: Microsoft Learn, Clarity documentation
+- url: https://learn.microsoft.com/en-us/clarity/setup-and-installation/consent-mode
+- published: 2025-08-14
+- retrieved: 2026-12-14
+- tier: P
+- supports: consent mode default, EEA enforcement, console check, cookies
+  _clck and _clsk
+
+## S14301
+- title: Masking Content (Microsoft Clarity)
+- publisher: Microsoft Learn, Clarity documentation
+- url: https://learn.microsoft.com/en-us/clarity/setup-and-installation/clarity-masking
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Strict, Balanced and Relaxed masking, data-clarity-mask
+  attribute, admin only, up to one hour delay, style sheets not masked
+
+## S14302
+- title: Event collection limits
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9267744
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: name 40 characters, 25 parameters, user property limits,
+  100,000 events per user per day, encoded URL length counting
+
+## S14303
+- title: Event naming rules
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/13316687
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: case sensitive names, letters numbers underscores, reserved
+  prefixes shown as an interface error
+
+## S14304
+- title: Configuration limits
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/12229528
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: audiences 100, key events 30, custom dimension and metric
+  limits, 14 month retention, 10 million events per ad-hoc query
+
+## S14305
+- title: Recommended events (reference)
+- publisher: Google Analytics, developer guides
+- url: https://developers.google.com/analytics/devguides/collection/ga4/reference/events
+- published: 2026-09-16
+- retrieved: 2026-12-14
+- tier: P
+- supports: event lists by group, purchase and lead parameters,
+  transaction_id deduplication, customer_type, location_id
+
+## S14313
+- title: Share sensitive data with data clean rooms (BigQuery)
+- publisher: Google Cloud documentation
+- url: https://cloud.google.com/bigquery/docs/data-clean-rooms
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: analysis rules on views only, query templates, sharing
+  regions only, aggregation threshold rule
+
+## S14314
+- title: Ads Data Hub introduction
+- publisher: Google Ads Data Hub documentation
+- url: https://developers.google.com/ads-data-hub/guides/intro
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: legacy documentation notice, aggregated and privacy checked
+  results written to the client's own Cloud project
+
+## S14315
+- title: Set up Google tag gateway for advertisers
+- publisher: Google for Developers, Tag Platform
+- url: https://developers.google.com/tag-platform/tag-manager/gateway/setup-guide
+- published: 2026-12-01
+- retrieved: 2026-12-14
+- tier: P
+- supports: gateway prerequisites, recommended for durable tags
+
+## S14316
+- title: Google tag gateway with CDN and server-side Tag Manager
+- publisher: Google for Developers, Tag Platform
+- url: https://developers.google.com/tag-platform/tag-manager/gateway/sgtm-and-cdn
+- published: 2026-05-08
+- retrieved: 2026-12-14
+- tier: P
+- supports: three set-up options, same-origin paths, two different
+  paths such as /scripts and /metrics
+
+## S14317
+- title: Robyn features: adstock, saturation and calibration
+- publisher: Meta Marketing Science, Robyn documentation
+- url: https://facebookexperimental.github.io/Robyn/docs/features/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: geometric and Weibull adstock, anecdotal theta ranges, Hill
+  saturation, marginal response, calibration to experiments
+
+## S14318
+- title: An introduction to Meridian
+- publisher: Google Meridian documentation
+- url: https://developers.google.com/meridian/docs/basics/about-the-project
+- published: 2026-07-09
+- retrieved: 2026-12-14
+- tier: P
+- supports: priors, geo-level modelling, reach and frequency, GeoX
+  calibration, ROI and response curves, budget optimisation
+
+## S14319
+- title: Exporting data from Google Analytics 4 properties to BigQuery
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9358801
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: daily, fresh daily and streaming export, USD 0.05 per GB,
+  intraday table, user attribution delay
+
+## S14320
+- title: Set up BigQuery Export
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9823238
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 1 million events a day on standard, pause and no
+  reprocessing, email notice, sandbox limits, failure causes
+
+## S14321
+- title: Data retention
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/7667196
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 2 or 14 months, signals 26 months, Google Ads 36-month
+  window, Large and XL 2 months
+
+## S14322
+- title: Select attribution settings
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/10597962
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: attribution model, channels, lookback windows, deprecated
+  models, model start dates
+
+## S14323
+- title: Upload click conversions (enhanced conversions for leads)
+- publisher: Google Ads API
+- url: https://developers.google.com/google-ads/api/docs/conversions/upload-clicks
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: conversion_date_time rule, consent field, click-through
+  window partial failure message
+
+## S14324
+- title: Import offline conversions
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/7014069
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: offline import is legacy, Data Manager, upload an extra day,
+  24 to 48 hours to process, template and hashing rules
+
+## S14325
+- title: Conversions API offline events
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/ads-commerce/conversions-api/offline-events
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: event_time up to 7 days, whole request fails, 62 days for
+  store events, offline dedup 7 days
+
+## S14326
+- title: Measurement Protocol, send events
+- publisher: Google Analytics developer guides
+- url: https://developers.google.com/analytics/devguides/collection/protocol/ga4/sending-events
+- published: 2026-12-08
+- retrieved: 2026-12-14
+- tier: P
+- supports: 24, 48 and 72 hour windows, 25 events and 130 kB limits,
+  synthetic session_id warning
+
+## S14327
+- title: About attribution models and attribution settings
+- publisher: Meta Business Help Centre
+- url: https://www.facebook.com/business/help/2198119873776795
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: standard and incremental models, click-through 1 or 7 days,
+  view-through 1 day, engage-through 1 day, no comparison across models
+
+## S14328
+- title: Funnel exploration
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9327974
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 10 steps, 4 segments, open and closed funnels, breakdown
+  attribution to first value, elapsed time
+
+## S14329
+- title: Data freshness
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/11198161
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: realtime, intraday 2 to 6 hours, daily timeline, 7 day late
+  data, 12 day key event credit change
+
+## S14330
+- title: Implementing the BG/NBD model for customer base analysis in Excel
+- publisher: Bruce Hardie, London Business School (author's notes)
+- url: https://www.brucehardie.com/notes/004/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: BG/NBD model of Fader, Hardie and Lee, spreadsheet fit
+
+## S14331
+- title: Set up consent mode on websites
+- publisher: Google for Developers, Tag Platform
+- url: https://developers.google.com/tag-platform/security/guides/consent
+- published: 2026-10-13
+- retrieved: 2026-12-14
+- tier: P
+- supports: four consent types, default and update, region scoping,
+  url_passthrough, ads_data_redaction, common issues
+
+## S14332
+- title: Consent mode in Tag Manager
+- publisher: Google Tag Manager Help
+- url: https://support.google.com/tagmanager/answer/10718549
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Consent Initialization trigger, built-in consent checks
+
+## S14333
+- title: About key events
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9267568
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: marking events as key events, Ads conversions from key
+  events, Key events column
+
+## S14334
+- title: Create, edit and archive audiences
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9267572
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 100 audiences, static and dynamic evaluation, sequences,
+  temporary and permanent exclusion, 540 day membership, 30 day
+  prepopulation
+
+## S14340
+- title: Server-side tagging overview
+- publisher: Google for Developers, Tag Platform
+- url: https://developers.google.com/tag-platform/tag-manager/server-side/overview
+- published: 2026-11-06
+- retrieved: 2026-12-14
+- tier: P
+- supports: Cloud Run hosting, 3 instances recommended, free default
+  single server in most cases, USD 30 to 50 per server per month,
+  subdomain for HttpOnly cookies
+
+## S14341
+- title: Handling duplicate pixel and Conversions API events
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/marketing-api/conversions-api/deduplicate-pixel-and-server-events
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: event_id and event name match, 48 hour window, browser first
+  behaviour, single-source events kept
+
+## S14342
+- title: Monitor events in DebugView
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/7201382
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: seconds and minutes streams, device selector, debug mode on
+  one or all devices, limited attribution analysis
+
+## S14343
+- title: User engagement
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/11109416
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: engagement_time_msec, when engaged time is sent
+
+## S14344
+- title: Engagement rate and bounce rate
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/12195621
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: engaged session rules, engagement rate, bounce rate as the
+  inverse, adding metrics to detail reports
+
+## S14345
+- title: CrUX methodology
+- publisher: Chrome for Developers, Chrome UX Report
+- url: https://developer.chrome.com/docs/crux/methodology
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: eligibility, sufficiently popular pages and origins,
+  undisclosed minimum, automatic inclusion and removal
+
+## S14346
+- title: Campaign (resource reference)
+- publisher: Google Ads API
+- url: https://developers.google.com/google-ads/api/reference/rpc/latest/Campaign
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: campaign name must not hold null, line feed or carriage
+  return characters
+
+## S14347
+- title: Default channel group
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9756891
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: manual traffic channel rules, medium regex, shopping and
+  cross-network name tests
+
+## S14348
+- title: WhatsApp Business Platform pricing
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/whatsapp/pricing
+- published: 2026-10-01
+- retrieved: 2026-12-14
+- tier: P
+- supports: charge per delivered message, five categories, 24-hour
+  customer service window, free entry point window up to 7 days, AED
+  rate card
+
+## S14349
+- title: Instagram media insights reference
+- publisher: Meta for Developers, Instagram Platform
+- url: https://developers.facebook.com/docs/instagram-platform/reference/instagram-media/insights
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: impressions deprecated after 2 July 2024, reach estimated,
+  total_ metrics include promoted media, skip rate and watch time
+
+## S14350
+- title: Stripe pricing, United Arab Emirates
+- publisher: Stripe
+- url: https://stripe.com/en-ae/pricing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 2.9 per cent plus AED 1.00 per domestic card transaction,
+  subscription 0.7 per cent, invoicing 0.4 per cent
+
+## S16500
+- title: About the attribution window on TikTok Ads Manager
+- publisher: TikTok for Business
+- url: https://ads.tiktok.com/resources/help/article/about-the-attribution-window-on-tiktok-ads-manager
+- published: 2024-07-23
+- retrieved: 2026-12-14
+- tier: P
+- supports: app campaign windows, click 1 or 7, engaged view 1 or 7,
+  view off or 1 day; setting does not change partner reporting
+
+## S16501
+- title: How to Create Attribution Windows for your Ad Group
+- publisher: TikTok Ads Manager help
+- url: https://ads.tiktok.com/help/article/attribution-settings-at-the-ad-group-level
+- published: 2025-11
+- retrieved: 2026-12-14
+- tier: P
+- supports: click 1, 7, 14, 28 days; view off, 1, 7 days; event count
+  every or once; locked after publish
+
+## S16502
+- title: Attribution Overview (TikTok Ads Manager)
+- publisher: TikTok Ads Manager help
+- url: https://ads.tiktok.com/resources/help/article/attribution-overview?lang=en
+- published: 2025-02
+- retrieved: 2026-12-14
+- tier: P
+- supports: engaged view 6 seconds, one touch point per conversion
+
+## S16503
+- title: Attribution Window Settings
+- publisher: Snapchat Business Help Centre
+- url: https://businesshelp.snapchat.com/s/article/attribution-window?language=en_US
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 28-day click and 1-day view default, 5-second views sent
+  as clicks from November 2024, engaged view split from February 2025
+
+## S16504
+- title: Reporting Settings
+- publisher: Snapchat Business Help Centre
+- url: https://businesshelp.snapchat.com/s/article/reporting-settings?language=en_US
+- published: 2024-08-22
+- retrieved: 2026-12-14
+- tier: P
+- supports: default reporting by impression time on 28-1 window
+
+## S16505
+- title: Enabling Click IDs (li_fat_id)
+- publisher: Microsoft Learn, LinkedIn Marketing API
+- url: https://learn.microsoft.com/en-us/linkedin/marketing/conversions/enabling-first-party-cookies?view=li-lms-2025-09
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: li_fat_id parsed from URL or cookie, cookie 30 days from
+  latest click, member-profile storage 365 days
+
+## S16506
+- title: Send TikTok Click ID (ttclid)
+- publisher: TikTok API for Business
+- url: https://business-api.tiktok.com/portal/docs/send-tiktok-click-id-ttclid/v1.3
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: ttclid appended to landing URL, pixel cookie, 28-day
+  storage advice, up to 1,000 characters, user.ttclid field
+
+## S16507
+- title: Event Deduplication
+- publisher: TikTok API for Business
+- url: https://business-api.tiktok.com/portal/docs/event-deduplication/v1.3
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: key of pixel code, event and event_id, 48 hours, 5-minute
+  merge, _ttp cookie fallback with 5-minute window
+
+## S16508
+- title: About event deduplication
+- publisher: TikTok Ads Manager help
+- url: https://ads.tiktok.com/resources/help/article/event-deduplication?lang=en/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: event_id must be on pixel and Events API; first event kept
+
+## S16509
+- title: Specifications for dynamic URL parameters in Meta Ads Manager
+- publisher: Meta Business Help Centre
+- url: https://www.facebook.com/business/help/2360940870872492
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: nine dynamic parameters, name macros fixed at first
+  publish, auto-added source and medium, placements list
+
+## S16510
+- title: About UTM parameters (TikTok Ads Manager)
+- publisher: TikTok Ads Manager help
+- url: https://ads.tiktok.com/help/article/track-offsite-web-events-with-utm-parameters
+- published: 2026-02
+- retrieved: 2026-12-14
+- tier: P
+- supports: macro list, auto UTM option, Smart+ macros
+
+## S16511
+- title: Workspaces (Tag Manager Help)
+- publisher: Google Tag Manager Help
+- url: https://support.google.com/tagmanager/answer/7059647?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: default plus 2 workspaces on regular accounts, unlimited
+  on 360, update and conflict steps, workspace removed after version
+
+## S16512
+- title: Organize your containers (Tag Manager Help)
+- publisher: Google Tag Manager Help
+- url: https://support.google.com/tagmanager/answer/6261285?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: folders, naming pattern, descriptions, container size
+  advice, lookup and regex table consolidation
+
+## S16513
+- title: Set up conversions with a URL (conversion window options)
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/12676738?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: click window 1 to 90 days and view window 1 to 30 days
+  for Search, Shopping and Display, set per conversion action
+
+## S16514
+- title: CTR (link click-through rate)
+- publisher: Meta Business Help Centre
+- url: https://en-gb.facebook.com/business/help/877711998984611
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: link CTR is link clicks divided by impressions
+
+## S16515
+- title: Know the difference between "Clicks (all)" and "Link clicks"
+- publisher: Meta Business Help Centre
+- url: https://en-gb.facebook.com/business/help/674769555983979
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: link click examples, clicks (all) includes likes, shares,
+  profile and expand clicks
+
+## S16516
+- title: Enhanced measurement events
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9216061?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: form_start and form_submit triggers and parameters, scroll
+  at 90 percent, site search query keys, file download regex
+
+## S16517
+- title: How does pricing work for Tabby?
+- publisher: Tabby help centre, UAE
+- url: https://tabby.ai/en-AE/help-business/about-tabby/pricing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: variable commission set per merchant plus fixed fee per
+  order, both include gateway charges, contract states them
+
+## S16518
+- title: Set up BigQuery Export (limits, filtering, failures)
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9823238?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 1 million daily events on standard properties, pause and
+  no reprocessing, email notice, stream and event exclusion, time zone
+  change effect, data appears within 24 hours
+
+## S16519
+- title: Specifications for Meta Pixel standard events
+- publisher: Meta Business Help Centre
+- url: https://www.facebook.com/business/help/402791146561655
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: seventeen standard events and their codes, page view in
+  base code
+
+## S16520
+- title: Status messages webhook reference
+- publisher: Meta for Developers, WhatsApp Business Platform
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/status
+- published: 2026-11-18
+- retrieved: 2026-12-14
+- tier: P
+- supports: sent, delivered, read, failed and played statuses, read
+  implies delivered, pricing type values and 1 October 2026 change
+
+## S16521
+- title: About reach metrics
+- publisher: Meta Business Help Centre
+- url: https://en-gb.facebook.com/business/help/710746785663278
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: reach is Meta accounts seeing ads at least once, estimated,
+  sampled data
+
+## S18000
+- title: 7.2.4.1 Confidence intervals (Wilson method)
+- publisher: NIST/SEMATECH e-Handbook of Statistical Methods
+- url: https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Wilson interval formula (read, run on 8 of 12), lower limit
+  cannot be negative, recommended for virtually all n and p
+
+## S18001
+- title: 7.4.7.3 Bonferroni's method
+- publisher: NIST/SEMATECH e-Handbook of Statistical Methods
+- url: https://www.itl.nist.gov/div898/handbook/prc/section4/prc473.htm
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Bonferroni general inequality, valid for equal and unequal
+  sample sizes, pre-selected group of comparisons
+
+## S18002
+- title: Diagnosing sample ratio mismatch in A/B testing
+- publisher: Microsoft Research (ExP)
+- url: https://www.microsoft.com/en-us/research/articles/diagnosing-sample-ratio-mismatch-in-a-b-testing/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: chi-square on counts, the threshold used is p-value below
+  0.0005, run before any result is shown, segment diagnosis
+
+## S18003
+- title: Diagnosing sample ratio mismatch in online controlled
+  experiments: a taxonomy and rules of thumb for practitioners
+- publisher: Fabijan, Gupchup, Gupta, Omhover, Qin, Vermeer, Dmitriev
+  (KDD 2019, authors' version)
+- url: https://www.exp-platform.com/Documents/2019_KDDFabijanGupchupFuptaOmhoverVermeerDmitriev.pdf
+- published: 2019
+- retrieved: 2026-12-14
+- tier: P
+- supports: SRM mostly invalidates results; chi-square test; 50.2/49.8
+  at 1.6 million users is under 1 in 500,000 by chance
+
+## S18004
+- title: False discovery control and the BH method (lecture notes)
+- publisher: Genovese, Carnegie Mellon University
+- url: https://www.stat.cmu.edu/~genovese/talks/hannover1-04.pdf
+- published: 2004
+- retrieved: 2026-12-14
+- tier: P
+- supports: Benjamini-Hochberg threshold as the largest P(i) at or
+  below i/m x alpha; FDR at most alpha x T0/m for independent tests;
+  Bonferroni controls the family-wise rate. Original 1995 paper is a
+  scan with no text layer; not read
+
+## S18005
+- title: mrClosed, closed-population mark-recapture (reference)
+- publisher: FSA R package (Fisheries Stock Assessment)
+- url: https://fishr-core-team.github.io/FSA/reference/mrClosed.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Petersen method and Chapman (1951) modification, citing
+  Krebs 1989; Ricker version differs by the final minus 1
+
+## S18006
+- title: 7.2.4.2 Sample sizes required (one proportion)
+- publisher: NIST/SEMATECH e-Handbook of Statistical Methods
+- url: https://www.itl.nist.gov/div898/handbook/prc/section2/prc242.htm
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: sample size for a proportion set from alpha, beta and the
+  difference to detect
+
+## S18007
+- title: 6.3.3.1 Counts control charts
+- publisher: NIST/SEMATECH e-Handbook of Statistical Methods
+- url: https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc331.htm
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Poisson mean and variance both equal c (re-read)
+
+## S18008
+- title: Set up Conversion Lift based on users
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/12005564
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: not available to all accounts, contact the account
+  representative; at least 1,000 observed conversions a month;
+  minimum campaign budget USD 5,000; study power shaped by budget,
+  duration and holdback. The 7 and 14 day run lengths are not on the
+  page read today
+
+## S18009
+- title: Amount of data needed (Meridian)
+- publisher: Google, Meridian documentation
+- url: https://developers.google.com/meridian/docs/pre-modeling/amount-data-needed
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: guidance rough and directional; 26 parameters with 104
+  weekly points gives four per parameter, too low; three years gives
+  156 points, about 15 per parameter; assess by credible interval width
+
+## S18010
+- title: Analyst's guide to MMM (data sparsity, minimum history)
+- publisher: Meta, Robyn documentation
+- url: https://facebookexperimental.github.io/Robyn/docs/analysts-guide-to-MMM/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: minimum two years of weekly history; one independent
+  variable to ten observations
+
+## S18011
+- title: Lift studies (Marketing API guide)
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/marketing-api/guides/lift-studies
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: randomised test group sees ads, control group does not,
+  multi-cell studies. The 100-conversion breakdown line is not on the
+  page read today
+
+## S18012
+- title: About A/B testing for Meta Ads
+- publisher: Meta Business Help Centre
+- url: https://www.facebook.com/business/help/1738164643098669
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: versions shown to separate segments so nobody sees both;
+  same budget for both versions; informal on/off testing not advised
+
+## S18013
+- title: Simpson's paradox
+- publisher: Stanford Encyclopedia of Philosophy
+- url: https://plato.stanford.edu/entries/paradox-simpson/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: an association reverses when a population is divided into
+  subpopulations
+
+## S18014
+- title: Digital 2026: United Arab Emirates
+- publisher: DataReportal (Kepios)
+- url: https://datareportal.com/reports/digital-2026-united-arab-emirates
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 11.4 million population, 11.3 million internet users (99.0
+  percent), 12.5 million social media user identities (110 percent),
+  23.0 million connections (202 percent), re-read
+
+## S18015
+- title: Investigate report discrepancies
+- publisher: Google Ad Manager Help
+- url: https://support.google.com/admanager/answer/6160380
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: same date range and time zone; variances up to 20 percent
+  common with a third-party ad server; under 2 percent with the
+  Campaign Manager 360 tag creative type
+
+## S18016
+- title: Click and impression counting discrepancies
+- publisher: Google Campaign Manager 360 Help
+- url: https://support.google.com/dcm/answer/2835377
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: discrepancies with under 1,000 impressions cannot be
+  investigated; contact support while the campaign is live
+
+## S18017
+- title: Reporting discrepancies
+- publisher: Google Display & Video 360 Help
+- url: https://support.google.com/displayvideo/answer/2721749
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: interface statistics for the last 48 to 72 hours are
+  preliminary; compare generated reports; align time zones
+
+## S18018
+- title: MRC Viewable Ad Impression Measurement Guidelines
+- publisher: Media Rating Council and IAB
+- url: https://www.iab.com/wp-content/uploads/2015/06/MRC-Viewable-Ad-Impression-Measurement-Guideline.pdf
+- published: 2014
+- retrieved: 2026-12-14
+- tier: P
+- supports: 50 percent of pixels in view for one continuous second
+  (display); 30 percent for ad units of 242,500 pixels or more
+
+## S18019
+- title: Data freshness (Google Analytics)
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/11198161
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: standard intraday 2 to 6 hours, daily 12 hours, processing
+  can take 24 to 48 hours and reports may change
+
+## S19500
+- title: Tracking Prevention in WebKit
+- publisher: WebKit
+- url: https://webkit.org/tracking-prevention/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: ITP caps: 24 hours for script cookies after link decoration, 7
+  days for script-writable storage, 7 days for cloaked response
+  cookies
+
+## S19501
+- title: Update on Plans for Privacy Sandbox Technologies, 17 Oct 2025
+- publisher: Google Privacy Sandbox
+- url: https://privacysandbox.google.com/blog/update-on-plans-for-privacy-sandbox-technologies
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Chrome keeps third-party cookie choice; some Privacy Sandbox
+  APIs phased out; CHIPS and FedCM kept
+
+## S19502
+- title: User privacy and data use
+- publisher: Apple Developer
+- url: https://developer.apple.com/app-store/user-privacy-and-data-use/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: definition of tracking under App Tracking Transparency and what
+  is not tracking
+
+## S19503
+- title: Email sender guidelines (re-read)
+- publisher: Google Workspace Admin Help
+- url: https://support.google.com/a/answer/81126
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: keep spam rate below 0.10 percent, never reach 0.30 percent or
+  higher
+
+## S19504
+- title: Pricing on the WhatsApp Business Platform (re-read)
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/whatsapp/pricing/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: free entry point window up to 7 days from a click-to-WhatsApp
+  ad, 1,000 free service messages a month
+
+## S19505
+- title: Analytics dimensions and metrics
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/11109416
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Average engagement time per active user is defined as foreground
+  or focus time
+
+## S19506
+- title: Web Vitals
+- publisher: web.dev (Google)
+- url: https://web.dev/articles/vitals
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Core Web Vitals targets: LCP 2.5 seconds, INP 200 milliseconds,
+  CLS 0.1
+
+## S19507
+- title: Sender Requirements and Recommendations
+- publisher: Yahoo Sender Hub
+- url: https://senders.yahooinc.com/best-practices/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Yahoo: spam rate below 0.3 percent for all senders; bulk senders
+  need SPF, DKIM, DMARC, one-click unsubscribe, unsubscribes
+  honoured within 2 days
+
+## S19508
+- title: Campaign (Google Ads API reference)
+- publisher: Google Ads API
+- url: https://developers.google.com/google-ads/api/reference/rpc/latest/Campaign
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: campaign name required, no null, line feed or carriage return;
+  no length stated
+
+## S19509
+- title: Ad Campaign Group (Marketing API reference)
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/marketing-api/reference/ad-campaign-group/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: name field is a string with no length limit stated
+
+## S19510
+- title: Understanding UTM tracking in Klaviyo
+- publisher: Klaviyo Help Center
+- url: https://help.klaviyo.com/hc/en-us/articles/115005247808
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Klaviyo UTM settings: source and medium required, five custom
+  parameters, Message type default medium since 2 June 2025, one
+  list value per recipient
+
+## S19511
+- title: Similarweb Data Methodology
+- publisher: Similarweb Support
+- url: https://support.similarweb.com/hc/en-us/articles/360001631538-Similarweb-Data-Methodology
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: four sources: direct measurement, contributory network,
+  partnerships, public data extraction; modelled and cross-
+  validated, not a census
+
+## S19512
+- title: About Conversion Lift
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/12003020
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: user-based and geography-based Conversion Lift, metrics
+  reported, not available to all accounts
+
+## S19513
+- title: About Conversion Lift
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/221353413010930
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Meta lift eligibility, 5,000 USD and 500 conversions guide,
+  intent-to-treat, Bayesian intervals
+
+## S19514
+- title: Implementing the BG/NBD Model for Customer Base Analysis in Excel (PDF)
+- publisher: Fader, Hardie and Lee, author's note
+- url: https://www.brucehardie.com/notes/004/bgnbd_spreadsheet_note.pdf
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: data needed per customer (x, tx, T); conditional expectation
+  equation 3; worked example giving 1.2 purchases
+
+## S19515
+- title: Data retention (Google Analytics)
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/7667196
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: standard property retention choices 2 or 14 months; reset on new
+  activity switch
+
+## S19516
+- title: Configuration limits (re-read)
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/12229528
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 30 key events, 50 event-scoped custom dimensions, 100 audiences
+  per property; retention up to 14 months
+
+## S19517
+- title: User permissions (re-read)
+- publisher: Google Tag Manager Help
+- url: https://support.google.com/tagmanager/answer/6107011
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: container permission levels Read, Edit, Approve, Publish and
+  what each can do
+
+## S19518
+- title: Attribution settings (Google Analytics)
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/10597962
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: key event lookback: 90 days default, 30 or 60 allowed;
+  acquisition events 30 days or 7; applies to session attribution
+
+## S19519
+- title: About enhanced conversions
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/9888656
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: enhanced conversions send first-party data hashed with SHA256
+
+## S19520
+- title: Consent mode for websites
+- publisher: Google Tag Platform
+- url: https://developers.google.com/tag-platform/security/guides/consent
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: wait_for_update in milliseconds lets an asynchronous banner
+  update consent before tags fire; 500 in the example

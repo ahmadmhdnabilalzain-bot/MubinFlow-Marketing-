@@ -4,6 +4,7 @@ Techniques 27 to 34 of the [catalogue](index.md): reveal, pin, scrub,
 parallax, horizontal scroll, sequences, masks.
 
 Verified: 2026-12-13
+Vendor reads, 2026-12-14: [vendor-reads.md](vendor-reads.md).
 
 When you need one of these, read from its line:
 - reveal on enter (intersectionobserver), reveal with view() timeline: line 15
@@ -16,6 +17,7 @@ When you need one of these, read from its line:
 - Looks: Blocks rise 24 px and fade in once as they enter the screen.
 - Fits: Long pages of text and cards; the default scroll reveal.
 - Not for: Above the fold (it delays the first paint of content).
+- Near alternative: the view() timeline reveal (28), where supported. [judgment]
 - Numbers: Duration 400 to 800 ms (default 600); easing out-quart
   cubic-bezier(.25,1,.5,1). [judgment][S917][S920]
 - Reduced motion: Show everything; no class is ever added. [S903][S904]
@@ -49,8 +51,11 @@ document.querySelectorAll('.rv').forEach(n=>io.observe(n));
 ## 28. Reveal with view() timeline
 
 - Looks: An element fades and rises as it crosses the lower third.
-- Fits: The same reveal with no JavaScript; Chrome and Edge.
-- Not for: Where Safari or Firefox must match (guard with @supports).
+- Fits: The same reveal with no JavaScript; Chrome 115, Firefox 159 and
+  Safari 26 or later [S17806][S17807].
+- Not for: Phones older than those versions (guard with @supports).
+- Near alternative: an observer reveal (27), for older Safari and Firefox.
+  [judgment]
 - Numbers: Scroll-linked: no duration; the scroll sets the pace.
   [judgment][S917][S900][S913]
 - Reduced motion: animation:none inside the reduce query. [S903][S904]
@@ -80,11 +85,14 @@ animation-range:entry 0% entry 80%}
 - Looks: A 3 px bar at the top fills with the page scroll.
 - Fits: Articles, case studies and long guides.
 - Not for: Short pages and app screens.
+- Near alternative: a thin static header rule; none on short pages. [judgment]
 - Numbers: Scroll-linked: no duration; the scroll sets the pace.
   [judgment][S917][S900][S913]
 - Reduced motion: Keep it; it is a position cue, not decoration. [S903][S904]
 - Phone cost: scroll() timeline on scaleX; no scroll listener. [judgment]
 - RTL: Vertical motion is neutral; horizontal tracks reverse in RTL.
+- Support: scroll() and view() timelines are Baseline 2026 (Chrome 115,
+  Firefox 159, Safari 26) [S17806][S17807]; guard with @supports.
 - Checked: Chromium, 2026-12-13: console clean, 60 fps (worst frame 16.8 ms),
   mid-state read, reduced state still, RTL overflow 0 px.
 
@@ -107,6 +115,7 @@ animation:pb linear both;animation-timeline:scroll(root)}
 - Looks: A visual stays put while text steps change beside it.
 - Fits: Product stories: one image, four claims.
 - Not for: Phones with short screens (stack instead).
+- Near alternative: stacked sections with no pin, for phones. [judgment]
 - Numbers: Scroll-linked: no duration; the scroll sets the pace.
   [judgment][S917]
 - Reduced motion: Same layout; the step swap is a cut. [S903][S904]
@@ -144,11 +153,14 @@ document.querySelectorAll('.s').forEach(n=>io.observe(n));
 - Looks: A paragraph turns from dim to bright word by word as you read.
 - Fits: A manifesto or about statement of 20 to 40 words.
 - Not for: Body copy people must scan.
+- Near alternative: a static heading in the final colour. [judgment]
 - Numbers: Scroll-linked: no duration; the scroll sets the pace.
   [judgment][S917][S900]
 - Reduced motion: Full-bright text from the start. [S903][S904]
 - Phone cost: Colour paint per word; keep it under 40 words. [judgment]
 - RTL: Vertical motion is neutral; horizontal tracks reverse in RTL.
+- Support: scroll() and view() timelines are Baseline 2026 (Chrome 115,
+  Firefox 159, Safari 26) [S17806][S17807]; guard with @supports.
 - Checked: Chromium, 2026-12-13: console clean, 60 fps (worst frame 16.8 ms),
   mid-state read, reduced state still, RTL overflow 0 px.
 
@@ -175,11 +187,14 @@ background-position:0}}
 - Looks: Far layers move slower than near ones as the page scrolls.
 - Fits: A hero with a skyline, a dune or a product on a set.
 - Not for: Text layers; travel over 20 per cent of the layer height.
+- Near alternative: one slow background drift, or a still image. [judgment]
 - Numbers: Scroll-linked: no duration; the scroll sets the pace.
   [judgment][S917][S900][S913]
 - Reduced motion: No parallax: layers sit at rest. [S903][S904]
 - Phone cost: Compositor timeline; cap at 3 layers. [judgment]
 - RTL: Vertical motion is neutral; horizontal tracks reverse in RTL.
+- Support: scroll() and view() timelines are Baseline 2026 (Chrome 115,
+  Firefox 159, Safari 26) [S17806][S17807]; guard with @supports.
 - Checked: Chromium, 2026-12-13: console clean, 60 fps (worst frame 16.8 ms),
   mid-state read, reduced state still, RTL overflow 0 px.
 
@@ -207,11 +222,14 @@ animation-range:0 400px}
 - Looks: Vertical scroll slides a row of panels sideways while pinned.
 - Fits: A menu of 4 to 6 chapters, a process, a timeline.
 - Not for: Content people must compare side by side; phones (swipe instead).
+- Near alternative: a snap carousel (37); a vertical stack on phones. [judgment]
 - Numbers: Scroll-linked: no duration; the scroll sets the pace.
   [judgment][S917][S900]
 - Reduced motion: Panels stack vertically. [S903][S904]
 - Phone cost: On a phone use native swipe with scroll-snap. [judgment]
 - RTL: Vertical motion is neutral; horizontal tracks reverse in RTL.
+- Support: scroll() and view() timelines are Baseline 2026 (Chrome 115,
+  Firefox 159, Safari 26) [S17806][S17807]; guard with @supports.
 - Checked: Chromium, 2026-12-13: console clean, 60 fps (worst frame 16.8 ms),
   mid-state read, reduced state still, RTL overflow 0 px.
 
@@ -240,12 +258,15 @@ display:block;padding:40px}}
 - Looks: Scrolling plays 60 pre-rendered frames of a product turning.
 - Fits: A hero object rendered in Blender (frames from a turntable).
 - Not for: More than 90 frames on a phone; bright flat gradients (banding).
+- Near alternative: a looping video, when the sequence is over 3 MB. [judgment]
 - Numbers: Scroll-linked: no duration; the scroll sets the pace.
   [judgment][S917]
 - Reduced motion: Show the poster frame; no scrub. [S903][S904]
 - Phone cost: Load 40 to 60 WebP frames, 960 px wide, about 12 KB each.
   [judgment]
 - RTL: Vertical motion is neutral; horizontal tracks reverse in RTL.
+- Support: scroll listener and canvas, widely available [S17814]; no
+  timeline needed, and scroll() cannot draw a canvas (vendor-reads.md).
 - Checked: Chromium, 2026-12-13: console clean, 60 fps (worst frame 16.8 ms),
   mid-state read, reduced state still, RTL overflow 0 px.
 

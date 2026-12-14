@@ -1,6 +1,6 @@
 # Playbook: "fully generated" claims and limits from small samples
 
-Verified: 2026-12-13
+Verified: 2026-12-14
 
 ## Trigger
 
@@ -115,3 +115,16 @@ names its sample, its events, its cause group and its check.
 ## Effort
 
 Part A an hour with the shot list; Part B an hour for the first sample.
+
+## Choosing
+
+- **"Fully generated"** fits only a film in which every picture, sound
+  and element in every version came from the generator; one real photo,
+  one stock plate or one filmed insert ends the claim, whatever its share.
+- **A truthful line** (the largest first, e.g. made with generated
+  footage, finished with licensed stock) fits any mixed film; the
+  `copywriter` words it, the Director and `compliance` confirm and the
+  client releases.
+- **A rate from a few clips** is a sample, labelled with its size;
+  stating it as a rule for the model is rejected.
+- **A licence row for every real element** comes before any claim.

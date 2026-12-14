@@ -6,7 +6,7 @@ authority plan; a request for "links". Inputs: `seo-audit` link
 profile, `marketing-strategy`, `research-dossier`, `budget-allocation`,
 client spokespeople and data. Output: a PR plan with one study or
 asset per quarter, a media list, a tracking sheet.
-Verified: 2026-12-10. Read [link building](link-building.md) and
+Verified: 2026-12-14. Read [link building](link-building.md) and
 [link quality](../frameworks/link-quality-spam.md) first; this file
 adds the data-study and PR method.
 
@@ -131,6 +131,45 @@ Pick the one the client can defend in public and repeat yearly.
   agent directly.
 - `web_search` and `web_fetch`: read public coverage and outlets' pages
   to build the list; no login pages.
+
+
+## Rules read from Google, 2026-12-14
+
+- Link spam includes buying or selling links, advertorials and guest
+  posts or press releases with optimised anchors, links required by a
+  contract, and low-quality directory links; paid links need `rel=
+  "sponsored"` or `nofollow` [S14057][S14058].
+- Wire-service and press-release sites are not by themselves a site
+  reputation problem, but a release built to pass ranking credit with
+  optimised anchors is link spam [S14057].
+- AI answers cite sources they can read; a data study on a public,
+  crawlable page with method notes is citable [S14056].
+
+## Advanced methods
+
+1. Study design. State the question, sample, period, method, limits and
+   the single number a journalist can quote; publish the method.
+2. Data sources: the client's own anonymised data, public statistics from
+   the issuing body, and surveys with stated sample size; no figures
+   from outside the UAE for UAE claims.
+3. Angle test. Write three headlines; test them on two editors before
+   the study is built.
+4. Asset kit: one page, chart images with alt text in both languages,
+   downloadable data, a quote, a named spokesperson.
+5. Outreach list by beat, with language and the last three pieces each
+   outlet ran; pitch under 120 words.
+6. Tracking sheet: placements, link qualifier, anchor, date, referral
+   sessions, brand-search lift at 30 and 60 days.
+
+## Choosing
+
+- Brief: client has proprietary data. Run a study with method notes.
+- Brief: no data. Expert commentary and partner content before a
+  survey; do not invent figures.
+- Brief: regulated sector. Compliance review of every claim before
+  pitching.
+- Brief: client wants links by a date. Decline the date; offer the
+  plan and leading indicators.
 
 ## Failure modes
 

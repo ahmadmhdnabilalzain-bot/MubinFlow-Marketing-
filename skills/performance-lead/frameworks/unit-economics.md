@@ -1,5 +1,8 @@
 # Unit economics for targets and budgets
 
+Verified: 2026-12-14 (Google Ads Target ROAS help [S15710] and the VAT
+guidance PDF [S19] read that day).
+
 Use this before any target, budget or scale decision. The definitions
 (contribution per order, break-even return on ad spend, payback,
 lifetime value, blended efficiency) and their method live in the
@@ -88,6 +91,57 @@ consultation.
   data arrives.
 - Subscriptions: value comes from retention; use the observed monthly
   churn, not a plan length.
+
+## Turning the target into platform settings (Google Ads, read today)
+
+- Target ROAS is a ratio written as a percentage: 2.58 break-even is
+  258 per cent [S15710]. Set the target from the allowable CPA floor
+  above, not from last month's ROAS, which Google offers as its own
+  recommendation based on recent weeks [S15710].
+- The value you send is the number the bid chases. Send contribution or
+  at least order value net of VAT, and set values greater than 0;
+  conversions with no value are not eligible [S15710]. Conversion value
+  rules multiply value for a customer type, device or location, so a
+  returning customer can be set below a new one [S15710].
+- Minimum history: Search and Shopping 15 conversions in 30 days; Display
+  15 with valid values; Demand Gen 50 in 35 days (10 in the last 7);
+  Video action 30 in 30 days; App 10 a day [S15710]. Below it, use a
+  count target (Target CPA) with a ceiling from the allowable CPA.
+- The strategy can spend up to 2 times the average daily budget on a
+  day; the month stays within the daily average over 30.4 days
+  [S15710]. Tell the client before the first day.
+- After a change in how value is reported, wait one to two conversion
+  cycles before adopting the strategy [S15710].
+- Google announced bidding-system changes for budget-limited Target CPA
+  and Target ROAS campaigns from 17 August 2026, with a Bid Target
+  Adjustment Tool [S15710]. Expect swings; check the page on the day.
+- Existing bid adjustments are ignored by Target ROAS except a device
+  adjustment of minus 100 per cent [S15710]. Do not quote a bid
+  adjustment as a lever on such a campaign.
+
+## Choosing
+
+- First-order margin positive, repeat unproven: floor = break-even ROAS
+  on the first order; allowable CPA with the 1.5 cushion. Does not fit:
+  a payback built on repeat.
+- Repeat on record, cash available: allowable CPA over the payback
+  window; creation campaigns may sit below first-order break-even.
+  Near alternative: a lower target on the retargeting line only.
+- Few conversions (under the minimum above): Target CPA or manual
+  bidding with a ceiling; set no ROAS target the data cannot support.
+- Long sales cycle or offline close: cost per qualified lead and close
+  rate, imported back as values (see the CRO pack's conversion
+  counting); not first-click revenue.
+- Capacity bound (diary full): zero marginal target; hold spend.
+
+## More traps
+
+- A target set above break-even "to be safe" starves volume; one set
+  at break-even leaves no margin for refunds. Set at break-even plus the
+  cushion, and review monthly.
+- Mixing VAT bases: order value with VAT sent to the platform and
+  contribution without VAT in the sheet.
+- Judging a new strategy before its learning conversions have arrived.
 
 ## Failure modes
 

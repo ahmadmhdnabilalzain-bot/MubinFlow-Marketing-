@@ -83,3 +83,49 @@ brand sheet. Where a regulated word or claim is marked as taste
 - Counting every mark as a mistake. Detect: one number, no classes.
 - Counting a variant as an error. Detect: the evidence is "I prefer".
 - Hiding errors among taste. Detect: classes 1 and 2 not itemised.
+
+## Methods from the trade, and a run (read 2026-12-14) [S14120]
+- **Proofreading compares two things** (the proof against the approved
+  copy), unlike copy editing, which improves the text itself [S14120].
+  So a proofread of a landing page is a comparison against the
+  approved `copy-deliverable`, line by line, in both languages; a
+  suggestion beyond that is class 4.
+- **Copy holding and double reading.** One reads the source aloud while
+  another follows the proof, or two readers check in turn and both
+  initial it; a single reader can record the source and listen while
+  reading the proof [S14120]. Use a second reader for a price table or
+  a regulated line.
+- **Checklists help but are never comprehensive** [S14120]: the
+  pre-handoff checklist finds the usual faults, a read finds the rest.
+- **Rate run.** An invented 640-word page with 3 class 1 errors and 5
+  class 2 errors is 8 errors, a rate of 12.5 per 1,000 words. Compare
+  like with like: a price list and an essay differ.
+
+## Decision rules
+1. Classify before counting; no class, no count.
+2. Count classes 1 and 2 only; class 3 is reported beside; class 4 is a
+   list of suggestions.
+3. Repeats are one cause and many instances; report both.
+4. Facts are proofread against the fact sheet, never against memory.
+5. Arabic marks go to the Arabic editor under their own scale.
+6. A clean version and a change log go back, not a marked page.
+
+## Traps
+- Counting taste as error and angering the client.
+- Missing the transposed digits in a phone number or price.
+- Checking Arabic digits and Latin digits by eye in a mixed line.
+- A proof read on the screen in which it was written.
+- Reading for sense and missing the typo.
+
+## Choosing
+- Full comparison read: fits a regulated page, price list or contract
+  extract; a scan fits a social caption.
+- Double reading: fits money and licence lines; a single read fits a
+  low-risk post.
+- Read aloud or copy holding: fits numbers and names; a visual read
+  fits layout.
+- Error rate per 1,000 words: fits comparing writers or batches; a raw
+  count fits a short piece.
+Choose by the cost of an error on this piece.
+
+Sources: [S14120].

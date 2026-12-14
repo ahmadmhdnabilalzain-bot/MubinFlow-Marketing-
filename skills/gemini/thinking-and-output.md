@@ -110,3 +110,16 @@ are the values to build to.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+
+Re-read 2026-12-14 [S17411]: Neon and Hydrogen default to `high`;
+Carbon defaults to `medium`; `xhigh` is for hard multi-step work and
+can exhaust `max_output_tokens` on simple tasks.
+
+- A caption or short copy task: `minimal` or `low`.
+- Checking a script against a brief: `medium`.
+- A hard multi-step analysis where `high` fell short: `xhigh`, with
+  a generous output cap.
+- To cut cost: lower the level, not `max_output_tokens`; a small cap
+  truncates and still bills.

@@ -61,3 +61,54 @@ A running schedule and a run log; the reports themselves are the
 
 ## Effort
 One to two days per client for the first pipeline.
+
+## Script limits, read 2026-12-14 [S14122]
+The Apps Script quota page gives: a script runs at most 6 minutes per
+execution; a custom function 30 seconds; triggers may run in total 90
+minutes a day on a consumer account and 6 hours on Workspace; URL fetch
+calls 20,000 a day (consumer) and 100,000 (Workspace) [S14122]. The
+page says limits can change without notice. Budget: a nightly pull of
+four sources for twelve clients at 90 seconds each is 72 minutes of
+trigger time, which leaves a consumer account 18 minutes. So an
+agency pipeline runs on a Workspace account or a warehouse scheduler,
+not a personal account.
+
+## Methods
+1. **Dry run against last month** (quality gate), then a month in
+   shadow: both manual and automatic runs, differences logged.
+2. **Heartbeat row.** Each run writes a row with start, end, rows
+   written and quota used; a missing row for a day alerts the analyst.
+3. **Token expiry calendar.** Every credential with an expiry gets an
+   alert two weeks ahead.
+4. **Idempotent writes.** Re-running a day overwrites by key, never
+   appends, so a retry cannot double a day.
+5. **"Data as of"** stamp on the first line of every output.
+
+## Decision rules
+1. Automate only after two accurate manual runs and three repeats.
+2. Recipients are the internal address only; checked on every change.
+3. A failed gate stops the send; the message goes to the analyst.
+4. Service accounts with minimum scope; the rotating owner is named.
+5. Schedule after the data settles: Monday morning GST for weekly;
+   month day 3 to 5 for monthly.
+
+## Traps
+- A script near the 6-minute limit that fails only on busy days:
+  split by client.
+- Appending on retry and doubling a day.
+- A shared distribution list reused for a client.
+- Automating a report whose definitions still change monthly.
+- Narrative drafts that state a figure with no basis.
+
+## Choosing
+- Looker Studio schedule: fits a simple PDF digest; not logic or
+  many clients.
+- Apps Script on Workspace: fits Sheets-based pulls for a handful of
+  clients; does not fit long jobs over the 6-minute limit.
+- Warehouse scheduled queries and a runner: fit many clients and joins
+  ([pipelines](../library/l7/pipelines-and-scheduling.md)).
+- Stay manual: fits a report with unstable layout or under three
+  repeats.
+Choose by the number of clients, run time and who maintains it.
+
+Sources: [S104], [S14122].

@@ -1,6 +1,6 @@
 # Paid delivery ceilings
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 What each paid placement shows, not what it accepts. Paid pages list
 a recommended size; no paid page read publishes a lower size that is
@@ -12,6 +12,12 @@ preview shows no difference, a smaller master is safe.
 Each line points to the block in the accepts file that holds the
 figure. The figure is not repeated here. Use with the rule in
 [delivery ceilings](../delivery-ceilings.md).
+
+## Re-read 2026-12-14 [S14490]
+The accepted-limit pages behind this file (Meta Ads Guide, Google Ads
+asset pages, LinkedIn video page, Snapchat formats) were read again
+and match; the delivered-size lines with no platform page stay
+[unverified].
 
 ## Meta ads ([accepts](meta-ads.md))
 - Instagram Feed image: ceiling is the recommended size in the
@@ -88,3 +94,23 @@ figure. The figure is not repeated here. Use with the rule in
   per slot [S55]. Use the lower for the slot.
 - Do not export a banner at twice the slot size and rely on the
   platform to scale: the weight cap rejects it [S20][judgment].
+
+## Choosing
+- Paid social across Meta, TikTok and Snapchat: master 1080 x 1920; ads
+  accept it and scale to 720 x 1280 where the page asks.
+- Google display and PMax: image sets per ratio, never a single crop.
+- LinkedIn video: 720 x 900 (4:5) as the master, a 1080 x 1920 cut for
+  other social.
+
+## Traps
+- Assuming the accepted maximum is what viewers see.
+- Mixing organic and paid ceilings in one table.
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S14490]
+[S14] [S9] [S8] [S12] [S11] [S13] [S10] [S38] [S6] [S15] [S16] [S17] [S18]
+[S19] [S75] [S44] [S5] [S57] [S26] [S27] [S56] [S35] [S78] [S37] [S34] [S20]
+[S55].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

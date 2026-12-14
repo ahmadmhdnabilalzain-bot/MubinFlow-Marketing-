@@ -70,3 +70,13 @@ Desert air and room tone, a low water detail, no music, silence kept in
 the gaps. The archive photograph, 2800 x 1800, is held with a push of 4
 per cent (2800 against 1920 allows 145 per cent); its colour is settled
 with the `colourist`.
+
+## Choosing: why this route
+
+- **Long shots on the verse** over the social lead's 1 s cuts: the film
+  is judged by its lines, and the voice is never altered in speed or
+  pitch (the rights row).
+- **A separate short film** for the 15 s vertical: it is not the poem,
+  and the whole verse only is cleared.
+- **Tighten gaps and lead-in** to fit the 40 s sponsor slot, never the
+  voice; if the minimums do not fit, say the shortest length that does.

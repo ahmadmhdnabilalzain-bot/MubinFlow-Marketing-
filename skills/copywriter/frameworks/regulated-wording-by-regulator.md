@@ -120,3 +120,80 @@ assesses your skin and plans your treatment"; left
 `[AD LICENCE NO. FROM CLIENT]` in the footer; Arabic written as its own
 block with the same fixed lines. Sent to Dr Reem with five logged
 claims; release waits for her written approval.
+
+## The Dubai health standard, read in full 2026-12-14 [S14117]
+The issuing body's PDF (code DHA/HRS/HPSD/ST-21, issue 1.1, issue date
+3 August 2022, effective 3 October 2022, revision date 3 August 2027)
+was read today. This says what the document asks, not that any copy
+meets it; the facility's medical director and the authority decide.
+- **Licence on the account.** The facility's official account must
+  state the medical advertisement licence number provided by the
+  federal health ministry (clause 5.2).
+- **Medical director approval.** Content that names the facility or its
+  location, from a professional, an influencer or admin staff, must be
+  approved by the medical director, who must tell all staff (5.3, 5.4).
+  The facility is liable for content filmed on its premises, on its own
+  or personal accounts (5.5).
+- **Consent.** Documented consent from any individual or patient shown,
+  limited to the subject and period consented (6.10); written consent
+  aligned with the authority's patient consent standard (9.1, 9.2).
+- **Before and after.** Same individual, same lens, no editing software,
+  with the statement "there is no guarantee that the result will be the
+  same, as it might vary from one individual to another" and the risks
+  in the same font size as the rest (9.6). No filming or live streaming
+  of patients under surgery or general anaesthesia or in procedure rooms
+  for promotion (9.7).
+- **Prohibited content (appendix 2).** Among others: treatments that
+  guarantee full recovery; trial usage of products or services;
+  unrealistic, absolute or unwarranted effectiveness claims;
+  testimonials without written consent; comparisons not supported by
+  peer-reviewed evidence; words that cause fear or anxiety or make
+  people believe they have a serious disease; "exclusive unique skill"
+  or "results always effective" terms; before and after images without
+  a variation disclaimer, which must show only patients who had the
+  treatment [S14117].
+The earlier reading in this file stands, and its date of 3 August 2022
+is the issue date; the effective date is 3 October 2022.
+
+## Methods
+1. **Clause table.** Put each clause that touches the piece in the top
+   of the claims log (licence line, approver, consent, image rule,
+   prohibited list) with a status; the approver reads the table, not the
+   copy alone.
+2. **Fear scan.** Read the draft for words that could make a reader
+   believe they have a serious condition; replace with a plain offer of
+   assessment.
+3. **Consent record.** Each person, image or quote has a consent line:
+   scope, period, signed date; expired consent removes the asset.
+4. **Placeholder discipline.** Licence numbers come from the client as
+   text; the script lists any placeholder left in a live file.
+5. **Next revision date.** Note the standard's revision date in the log
+   and re-read before it.
+
+## Decision rules
+1. No approver, no draft.
+2. Any outcome language in health goes to the medical director.
+3. Before and after: none in paid media (agency rule); organic only
+   with written sign-off and the statement at the same size.
+4. Arabic and English carry the same fixed lines and claims.
+5. A regulator's wording is quoted from the document, never from memory.
+
+## Traps
+- Treating "free zone" or "personal account" as outside the rules.
+- A consent form signed for one use, used in a campaign.
+- The disclaimer set smaller than the claim.
+- A placeholder licence number left in live copy.
+- Using an older or foreign clinic's copy.
+
+## Choosing
+- Dubai health route: fits a DHA-licensed facility; another emirate's
+  facility follows its own regulator, so ask before reusing.
+- Doctor-consultation hook: fits any clinic ad; an outcome hook fits
+  no clinic ad.
+- Organic with sign-off: fits before and after; paid media does not.
+- Financial route (central bank, markets authority, free-zone regulator)
+  applies to money products; the same method (step zero, clause table,
+  approver) is reused.
+Choose the route by the licence, then the piece, then the approver.
+
+Sources: [S67], [S68], [S14117].

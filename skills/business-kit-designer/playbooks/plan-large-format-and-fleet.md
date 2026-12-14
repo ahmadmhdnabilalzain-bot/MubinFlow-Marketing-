@@ -1,5 +1,8 @@
 # Playbook: plan large-format and fleet artwork
 
+Verified: 2026-12-14 (Wikipedia pages on ISO 216, cards, bleed and
+envelopes read today; not the ISO text).
+
 ## Trigger
 
 Vehicles, a facade or a wall carry the identity. Size is decided by who
@@ -118,3 +121,11 @@ date read before acting.
   photo or a gradient, which prints on film.
 - Facade within a landlord limit: the limit sets the width. Misfit: a
   drawing's full width ignoring the limit.
+
+## Sourced figures and traps
+
+- Large-format posters usually allow an extra 6.35 mm bleed on all
+  sides beyond the standard; die-cut shapes need about 6 mm [S15815].
+  The maker's own sheet decides.
+- Trap: a fleet wrap built with the standard 3 mm bleed; vehicle
+  panels move and wrap around edges, so use the maker's figure.

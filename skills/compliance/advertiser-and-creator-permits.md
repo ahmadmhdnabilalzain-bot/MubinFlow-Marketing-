@@ -72,7 +72,9 @@ governs.
   (service page [S171]); the three-year exemption is in Article 5 of
   Cabinet Resolution 41 of 2025 [S178]. The visitor permit is AED 500
   on a search listing only; that page was not opened [unverified]. The
-  guide's fee table did not extract as text [S184].
+  guide's fee table did not extract as text [S184]. The service page,
+  re-read 2026-12-14, gives Article 5 (fees from year four) and lets
+  under-18s use a guardian's licence [S18410].
 - Decision time: 3 working days [S171]. The guide treats an application
   with no decision after 15 working days as rejected [S172].
 - Holder duties [S171][S172]: follow the content standards; show the
@@ -173,7 +175,8 @@ Council's PDF [S184]. Fines double on a repeat within one year
 
 - Row 1: if not fixed within 30 days of notice, closure applies.
 - Rows 14 and 15 second-offence cells were read from a text extract
-  only; check the PDF before quoting them [S184].
+  only; the portal gave no table text on 2026-12-14 and its PDF links
+  returned 403 [S18411]. Keep them [unverified]; do not quote them.
 - Content-standard fines are in Table 2, not read here.
 - Decision No. 9 of 2024 sets the permit conditions; its text was not
   found on nma.gov.ae, u.ae or uaelegislation.gov.ae [S184].
@@ -269,6 +272,29 @@ read. Ask the client in writing.
 - The permit number cannot be matched to the posting account.
 - A fee, fine or deadline is quoted by anyone but the regulator.
 - A notice from the NMA or a competent authority arrives.
+
+## Choosing
+
+Pick the route by who posts and from which account.
+- Resident creator, sole-establishment licence, own account: permit
+  route; check number, licence, dates and activity (checks 1 to 4)
+  [S160][S171].
+- Visitor creator: only through an NMA-approved agency; write the
+  agency and its approval in the brief [S171].
+- Creator whose licence is held by a company or several shareholders:
+  does not qualify [S160]. Offer a different creator or a paid-media
+  route (brand posts it) only after the client's lawyer agrees
+  [judgment].
+- Founder promoting own company on a personal account: exempt [S4];
+  another brand in the post ends it.
+- Employee, brand account, minor or foreign creator: hold the item
+  and ask the client in writing.
+- Fine questions: quote a figure only from the dated table [S176].
+Traps
+- Taking a sourced fee, date or fine from a press page.
+- Treating a talent agency licence as the creator's permit.
+- Letting a permit lapse inside a paid whitelisting window.
+- Assuming "gifted" means "unpaid", so outside the rule.
 
 Guidance for marketers, not legal advice. On a matter of law the system
 leaves the claim out until the client's lawyer answers in writing.

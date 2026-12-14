@@ -65,3 +65,14 @@ with the partners and the method, and leave the proof page out.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+
+- People and method first: advisory, accounting, engineering or agency
+  firms. Misfit: a product business, which leads with range.
+- Anonymous case studies: no client consent. Misfit: a client who
+  consents with a figure, period and permission.
+- Route wording to compliance: legal, audit, medical and financial
+  advice. Misfit: stating any rule ourselves.
+- Dated tax content from the client's professional. Misfit: our own
+  tax summary.

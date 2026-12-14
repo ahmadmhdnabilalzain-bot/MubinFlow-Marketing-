@@ -281,3 +281,16 @@ Sites' own code is never copied.
 - Reject: LYGIA for client work.
 
 Choice among these: see [recurring stacks](recurring-stacks-by-site-kind.md).
+
+## Choosing
+
+- **Use, study or reject**: use only a package whose licence file was
+  read, whose last release is recent and whose gzipped size fits the
+  budget; study only GSAP and the Spline runtime; reject LYGIA for
+  client work.
+- **Engine by idea**: three.js or R3F for a scene; OGL when only a
+  shader quad is needed; PixiJS for 2D; Babylon.js or PlayCanvas only
+  when the client's team already works in them.
+- **Physics**: Rapier for a visitor-driven pile; none for fixed motion.
+- **Trap**: citing "seen on" counts as quality. They show use, not fit.
+  Re-read each licence before a new project.

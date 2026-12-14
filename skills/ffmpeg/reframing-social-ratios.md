@@ -125,3 +125,36 @@ width.
   crop will cut it; redo the layout in each ratio, do not crop.
 - Trap: one crop box reused for every shot of a film; the subject
   leaves frame on the second shot.
+
+## Advanced: both reframes proven (2026-12-14)
+
+Deepened on `ffmpeg 6.1.1-3ubuntu5`; both commands ran on `in.mp4`
+and the probe printed `1080,1920` for each [S13901]:
+
+- Cover crop: `crop=ih*9/16:ih,scale=1080:1920:flags=lanczos,
+  setsar=1`. It takes a 608x1080 strip of the 16:9 frame: 32% of
+  the picture survives. Whatever sat outside it is gone.
+- Blurred fit: `split`, a scaled-up and `boxblur=40:5` copy as the
+  background and the original scaled to 1080 wide in the middle:
+  the whole picture survives at 56% of the height.
+- `setsar=1` after a crop and scale avoids a stray aspect ratio tag.
+
+Decision rule on what survives: if the key content is wider than
+608 px of the 1080-high frame (two people side by side, a wide
+product, a headline), crop loses it; fit or re-shoot. Plan the
+vertical version at the shoot (video-production capture-
+fundamentals and framing).
+
+Trap: auto-reframe by centre crop on a film whose subject sits on a
+third. Check the first, middle and last frame of each shot.
+
+## Choosing
+
+- A talking head centred in frame: centred crop; not blurred fit,
+  which makes the face small.
+- A graphic or a wide product shot: blurred fit; not a crop that
+  cuts the product.
+- A subject that moves across the frame: a tracked crop box from
+  the job sheet; not one fixed crop for the whole film.
+- A shoot not yet made: shoot 9:16 natively with a safe 16:9;
+  not a reframe afterwards.

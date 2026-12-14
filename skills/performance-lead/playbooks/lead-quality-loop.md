@@ -1,6 +1,7 @@
 # Playbook: close the lead-quality loop
 
-Verified: 2026-12-06. **Trigger.** Leads arrive by phone or WhatsApp,
+Verified: 2026-12-14 (vendor pages re-read: [S18220], [S18221],
+[S18222], [S18223]). **Trigger.** Leads arrive by phone or WhatsApp,
 sales say leads are poor, cost per lead looks good but sales are
 flat, or a campaign optimises on form fills.
 **Inputs.** `lifecycle-report`, lead log (CRM or sheet), call tracking, WhatsApp
@@ -17,17 +18,17 @@ owners, upload cadence and targets.
 2. **Count every channel of enquiry.** Calls (call tracking numbers),
    WhatsApp clicks and conversations, forms, walk-ins. For WhatsApp,
    store the click identifier Meta supplies for ads that click to
-   WhatsApp so the outcome can be sent back [S11]. Done when each
+   WhatsApp (ctwa_clid) so the outcome can be sent back [S18221]. Done when each
    enquiry carries a source.
 3. **Capture outcomes weekly.** The front desk or dispatcher marks the
    stage on each lead; five minutes a day. Done when at least 90 per
    cent of last week's leads have a stage.
 4. **Send outcomes back.**
    - Google: import offline conversions or use enhanced conversions
-     for leads; uploads are moving to the Data Manager API from
-     mid-2026 [S6].
+     for leads; uploads moved to the Data Manager API on 15 June
+     2026 and are blocked in the Google Ads API [S18220].
    - Meta: send qualified-lead and purchase events through the
-     Conversions API for messaging [S11] or for CRM [S12] so lead ads
+     Conversions API for messaging [S18221] or for CRM [S18222] so lead ads
      optimise for quality rather than volume.
    Done when the platform shows the offline event count.
 5. **Switch the optimisation goal** from form fills to the qualified
@@ -35,7 +36,7 @@ owners, upload cadence and targets.
    report cost per qualified lead from the business side and keep the
    form as a proxy.
 6. **Fight spam.** Qualifying questions, reCAPTCHA on forms, and
-   a phone or WhatsApp verification step reduce junk leads [S9]. Mark
+   a phone or WhatsApp verification step reduce junk leads [S18223]. Mark
    spam in the log and exclude it from conversion uploads.
 7. **Time the response.** Measure minutes from enquiry to the first
    human reply. A study of online leads reported that contact within
@@ -45,6 +46,17 @@ owners, upload cadence and targets.
    was not reachable on the publisher's page. Set the target: under 5 minutes in
    working hours for emergency or booking services; under 1 hour for
    considered purchases [judgment].
+
+## Choosing
+
+- Calls and WhatsApp dominate: outcome upload through the messaging
+  route first; forms second.
+- A CRM exists: send stages through it; no CRM: a sheet with a weekly
+  upload and a named owner.
+- Under about 30 outcomes a month: report cost per qualified lead from
+  the client's side and keep the proxy goal [judgment].
+- Spam is the main fault: fix the form (questions, reCAPTCHA,
+  server-side validation) before any bidding change [S18223].
 
 ## Judging sources
 

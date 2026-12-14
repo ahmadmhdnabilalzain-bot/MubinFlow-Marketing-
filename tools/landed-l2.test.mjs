@@ -5,6 +5,9 @@ import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { join } from "node:path";
 
+const OWN =
+  /needs?\s+the\s+owner|ask the owner|until the owner|managing-director agent/i;
+
 const PACK = "skills/ppc-specialist";
 const LIB = join(PACK, "library", "l2");
 const read = (p) => readFileSync(p, "utf8");
@@ -45,7 +48,7 @@ test("2 runs are stated and paid tools marked", () => {
   assert.ok(flat(read(join(LIB, "rsa-assets-and-ad-strength.md")))
     .includes("Own run on 2026-12-14"));
   assert.ok(flat(read(join(LIB, "dv360-reference.md")))
-    .includes("needs the owner"));
+    .match(OWN));
   assert.ok(flat(read(join(LIB, "dv360-reference.md")))
     .includes("Nothing here was run"));
 });

@@ -1,5 +1,7 @@
 # Choosing between two motion pieces
 
+Verified: 2026-12-14
+
 Read to pick three ideas from eight, to pick the piece to finish,
 to choose what to show, and to review someone else's motion. The
 unit of judgement is a pair: two candidates for the same brief,
@@ -111,3 +113,20 @@ on the new one ([animated-data.md](animated-data.md)).
   ([motion-html-templates.md](motion-html-templates.md)).
 - If both lose question 1, neither is shown. Go back to the list
   of eight ([ideas-then-builds.md](ideas-then-builds.md)).
+
+## Choosing
+
+- Two candidates against one: two fit any choice the client will
+  argue (a move, a curve, a style). One is enough for a template
+  step with a spec.
+- Different candidates (not the same idea twice): change one
+  variable only (the easing, or the length, or the move) so the
+  verdict has a cause.
+- Verdict by the six questions in order: the first fail decides.
+  Near alternative: a score, which hides a gate fail.
+- When the obvious winner is wrong: keep the loser's best element and
+  say which.
+
+Traps: candidates made unequally (one polished, one rough); a verdict
+with no reason a client can repeat; choosing on taste with no brief
+line to cite.

@@ -70,6 +70,19 @@ product fidelity in [media-generation](../../media-generation/SKILL.md).
   trained character (Soul ID) is a likeness [S23]; see [people and
   consent](people-and-consent.md).
 
+## Choosing
+
+- Anchor set plus words: a short series (one to three shots).
+- Anchor as an asset with a frozen constants block: any series of
+  four or more.
+- Chain from the last frame: two or three shots, then reset from a
+  fresh approved still.
+- First and last frame fixed: where the end state is known.
+- Trained identity: a recurring mascot or person (see [mascot across
+  clips](mascot-held-across-clips.md)).
+Near alternative: a longer prompt; it repairs the tail only and is not
+a consistency method.
+
 ## Across a whole film
 
 Source: `docs/research/ai-film-1.md`; route in

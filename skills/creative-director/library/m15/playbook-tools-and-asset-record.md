@@ -27,8 +27,8 @@ list of outputs, any client tool mandate.
    date read ([assets](asset-libraries-and-ai.md)).
 5. Set limits from the media plan: expected copies or views per asset.
    Done when the biggest asset has its cap checked.
-6. Write down every paid item as "needs the owner" with its listed
-   price in USD and the date read; nothing is bought.
+6. Write down every paid item as "for the managing-director agent" with
+   its listed price in USD and the date read; nothing is bought.
 7. At job close, export every board, archive the record and the final
    files together.
 
@@ -59,3 +59,13 @@ release". Paid items: none.
   still runs.
 Why not the nearest alternative (4gx): choosing tools ad hoc during the
 job loses files and licence facts that are hard to recover at the end.
+
+## Traps and sources, read 14 Dec 2026
+
+- Free plans have terms; read pricing and licence pages before client
+  work [S11424][S11426][S11428][S11429].
+- Keep Content Credentials on generated assets and record tool,
+  version and date [S48].
+- An asset record with no licence line per asset (stock, font, music)
+  [S17][S18][S19].
+- One owner per tool account; a shared login is a risk.

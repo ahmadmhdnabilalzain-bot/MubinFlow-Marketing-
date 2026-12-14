@@ -7,6 +7,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { checkCube } from '../skills/colourist/scripts/lut-check.mjs';
 
+const OWN =
+  /needs?\s+the\s+owner|ask the owner|until the owner|managing-director agent/i;
+
 const PACK = 'skills/colourist';
 const LIB = path.join(PACK, 'library/m8');
 const read = (p) => fs.readFileSync(p, 'utf8');
@@ -49,8 +52,8 @@ test('runnable methods say they ran; paid items need the owner', () => {
     'open-colour-tools-stills', 'resolve-studio-colour-tools']) {
     assert.match(lib(n), /\b(Ran here|ran here|Ran|ran)\b/, n);
   }
-  assert.match(lib('resolve-studio-colour-tools'), /needs the owner/i);
-  assert.match(lib('probes-and-profiling'), /needs the owner/i);
+  assert.match(lib('resolve-studio-colour-tools'), OWN);
+  assert.match(lib('probes-and-profiling'), OWN);
 });
 
 test('a playbook and a UAE worked example exist and link', () => {

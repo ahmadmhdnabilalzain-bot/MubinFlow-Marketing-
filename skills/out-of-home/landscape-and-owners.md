@@ -79,3 +79,13 @@ authority approves the site and the creative [unverified].
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+
+Craft practice [judgment]; confirm with the media owner.
+
+- A first brief in the UAE: start from the owner who covers the places
+  the audience passes; ask for the sheet before choosing a format.
+- Dubai road advertising: the manual's rules apply through the permit;
+  other emirates differ, so name the emirate.
+- A reseller's list against the owner's own sheet: the owner's sheet wins.

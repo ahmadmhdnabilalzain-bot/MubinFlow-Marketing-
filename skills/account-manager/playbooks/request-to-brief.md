@@ -100,3 +100,11 @@ client, which the client releases (release level, LEDGER 4a).
 
 Small request: 20 to 30 minutes plus waiting. Campaign or strategy change: 90
 minutes plus a feasibility conversation.
+
+## Choosing
+
+- Clear request, in scope: write the brief the same day.
+- Vague request: use [vague ask](../library/g8/vague-ask-hypothesis.md)
+  and send back a one-line hypothesis.
+- Out of scope: a change order, not a brief.
+- Urgent: brief in 30 minutes with the missing items marked.

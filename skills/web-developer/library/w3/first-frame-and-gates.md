@@ -239,3 +239,16 @@ it does not fit an entrance-is-the-idea world that the client signed with a gate
 menu or a clinic. The governor and pause fit live scenes; they do nothing for a
 video-only page. Say why this fits the brief and why the near alternative (gate,
 no gate, video loop) does not.
+
+## Choosing
+
+- **Poster first, or a gate**: poster first for every page with a heavy
+  scene and an enquiry or booking action. A gate only when sound must
+  start on a gesture or the download is large enough that the visitor
+  should choose it; the client signs it in the brief.
+- **Skip the loader, or show progress**: skip it unless the scene cannot
+  appear sooner; a loader shows real progress or nothing.
+- **Pause the scene off screen, or let it run**: pause; nobody sees it.
+- **Does not fit**: a menu or clinic page, where a gate costs
+  enquiries.
+- **Trap**: a branded counter that hides a 40 MB download.

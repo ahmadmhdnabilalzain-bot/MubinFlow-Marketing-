@@ -74,7 +74,9 @@ event and to the server payload. Never generate the id twice.
    server event both arrive with the same id and the same name [S2].
 3. Check the platform's deduplication indicator: events should appear
    once in the reporting, with both sources listed where the tool shows
-   it. [Meta's separate "deduplication diagnostics" view is unverified.]
+   it. [Meta's own page, read 2026-12-14, points to its "Verifying your
+   setup" guide for the check; the view's name is not given there
+   [S14341].]
 4. Compare counts for 7 days: server events, browser events and the
    merged total in Ads Manager. Merged should be close to the larger of
    the two, not their sum. Rule [judgment]: merged up to 1.1 times the
@@ -156,3 +158,53 @@ Browser purchase events 640; server purchase events 905; order system
 - **Duplicate across tag manager and plug-in**: two senders; remove one.
 - **Test events pollute reports**: use the test tool's test code or a
   test flag; exclude test orders.
+
+## Read again on 2026-12-14
+
+Meta's deduplication page [S14341]:
+- Events are the same when the pixel `eventID` and the server
+  `event_id` match and the event names match, sent to the same pixel
+  within 48 hours of the first one received. The later event is
+  dropped; if the two do not differ much in content, the one received
+  first is preferred.
+- It mainly works for a browser event followed by a server event;
+  a server event is not discarded if no browser event came in the
+  past 48 hours, even if an identical browser event comes after it.
+- Two browser events, or two server events, with the same content are
+  both kept: this method does not clean a single source.
+- Advertisers who never send the same event by both routes need no
+  dedup at all.
+- In the browser the id goes in the fourth argument of `fbq`, as
+  `{eventID: '...'}`; for a pixel image tag it is the `eid` parameter.
+
+TikTok's developer page and help page [S16507][S16508]:
+- The key is the pixel code (`event_source_id`), the event name and
+  `event_id`. Same key inside 48 hours: the first is kept, later ones
+  dropped; a later one inside 5 minutes is merged into the first.
+- Fallback with no `event_id`: the first-party `_ttp` cookie, sent in
+  `user.ttp`, drops an Events API event that arrives within 5 minutes
+  of a browser event with the same pixel, event and `_ttp`. It never
+  drops the browser event, and it applies only when the server payload
+  carries no `event_id` [S16507].
+- Check it on the pixel's detail page: "Server & Browser" counts a
+  doubly sent event once [S16507].
+
+## Choosing
+
+- Shop with pixel and Conversions API: shared order number as the id
+  for `Purchase`; one uuid made at submit for `Lead`.
+- Server only (no pixel): no dedup needed; protect against double
+  firing in your own code with the order id.
+- Pixel fires late on slow phones: send the server event after the
+  browser one if you can; at least send both inside 48 hours.
+- TikTok with pixel and Events API: one `event_id` on both; use the
+  `_ttp` fallback only when the server cannot get the id, and then
+  leave `event_id` off the server payload [S16507].
+- Same lead submitted twice by the visitor: the CRM, not the ad
+  platform, must remove the repeat.
+
+## Traps
+
+- Different names (`purchase` against `Purchase`): no match.
+- An id built from the timestamp on each side: never equal.
+- Reading "merged equals the sum" as healthy.

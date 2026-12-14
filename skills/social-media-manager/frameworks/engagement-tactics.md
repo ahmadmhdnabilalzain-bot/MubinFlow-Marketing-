@@ -61,3 +61,30 @@ content and a product, not a vanity number.
 
 - Chasing comments from people outside the target audience.
 - Answering every comment with an emoji: no conversation, no signal.
+
+## Advanced method: the reply-in-the-first-hour test
+
+For three pillar posts run a first-hour reply routine; for three
+comparable posts do not. Compare comments per reach at 48 hours with
+the noise rule in [social metrics](social-metrics.md). Keep the
+routine only for post types where the gap is real; a routine that
+costs an hour and moves nothing is dropped.
+
+## Traps
+
+- Reply speed without reply content: a fast emoji is not engagement.
+- Asking for a save on a post nobody would save.
+- A poll whose result changes nothing.
+- Counting a tagged friend ("tag someone") as engagement when it is a
+  prize-seeker chain.
+- A giveaway without the permit reference in the log.
+
+## Choosing
+
+- A question post for a service: a specific, answerable question. Not
+  "thoughts?".
+- A checklist or guide: ask for a save, with the benefit. Not a like.
+- A story sticker: only where the answer changes the next post. Not
+  as decoration.
+- A giveaway request: decline unless the permit, goal and terms exist.
+  Not a follow-tag-share contest.

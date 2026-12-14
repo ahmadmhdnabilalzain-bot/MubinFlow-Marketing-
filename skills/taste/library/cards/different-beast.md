@@ -50,3 +50,12 @@ three taglines about creativity.
 - The makers combined two suppliers to get the result; plan production early
   when one vendor cannot do it all.
 - Their own note: one hit of the neon was enough.
+
+## Suits and does not suit
+
+- Suits: a design studio or creative firm where loud colour is the idea, with
+  a precise reverse
+- Does not suit: a bank, clinic or law firm; neon needs a spot ink and a
+  second supplier, so it costs more
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

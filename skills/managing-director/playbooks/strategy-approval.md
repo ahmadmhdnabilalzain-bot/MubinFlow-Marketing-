@@ -1,5 +1,8 @@
 # Playbook: approve a major strategy
 
+Verified: 2026-12-14 against [S15500] (blameless review), [S15501] (update
+time and templates) and [S15502] (risk against appetite).
+
 Trigger: the Account Manager has signed off a `marketing-strategy` and
 it is major. Major means any one of five conditions, as in `org/org.json`:
 - it is the client's first strategy;
@@ -94,3 +97,15 @@ line and Open items rows, no separate note.
 ## Effort
 
 45 to 90 minutes per strategy.
+
+## Choosing
+
+Pick the path by how reversible the strategy is [judgment].
+
+- Approve with one read fits a plan inside the client's brief and
+  the agency's lines. Does not fit a new channel or a claim: add the
+  compliance check first.
+- Send back with a named gap fits a plan missing a baseline.
+- Near alternative: approve to keep the date. Why not: a wrong plan
+  costs more days later; offer a staged start instead.
+- Trap: approving without reading the numbers.

@@ -116,3 +116,24 @@ renderer lays it on from the `arabic-brand-sheet`.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+
+Pick the wording by what is shown:
+
+- National dress (kandura, ghutra, abaya, shayla): name the garment
+  and the colour; never restyle or uncover a person.
+- A mixed crowd: describe by role and clothing; avoid a fixed ethnic
+  label.
+- A setting: name the type of place (majlis, office, souq, marina)
+  and the light; a vague "Arabian" setting brings clichés.
+- A gesture: neutral hands; right hand to offer.
+- A daytime Ramadan scene: use the rule in the file and the plan's
+  sign-off row; default to evening.
+- Near alternative: leave dress unspecified. The model fills the gap
+  with a costume; always name it.
+
+## Decision rule
+
+If a garment, place or gesture cannot be named precisely, leave the
+person out of frame or use a supplied photograph.

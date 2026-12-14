@@ -1,6 +1,6 @@
 # Playbook: cut to voice and music
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 ## Trigger
 
@@ -84,3 +84,19 @@ the sound pass takes.
 ## Effort
 
 45 minutes for a film with a voice and a track.
+
+## Choosing
+
+- **Voice leads** fits a film with speech; the beat nudges within two
+  frames and the music shifts in the sound pass. **Beat leads** fits a
+  film with music only, with two or three holds off the beat.
+- **Ask for a new voice take** fits a flat read; cutting cannot fix it.
+  **Recut around the voice** fits a read that is right and a picture
+  that is late.
+- **Cut to a scratch voice** fits a film where the final voice is not
+  ready and the script is locked; it does not fit a script still in
+  change (see [voice hand-over](../frameworks/voice-handover-elevenlabs.md)
+  for per-line files).
+- **Lip sync** is judged by `viewer-av` and never claimed by the editor.
+- **Cut away from the mouth** fits a generated voice over a face; a
+  recorded take and a voice change fit a face that must speak.

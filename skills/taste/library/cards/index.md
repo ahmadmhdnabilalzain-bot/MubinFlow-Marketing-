@@ -135,8 +135,8 @@ but ordinary"; `rock-demir-energy.md` says so plainly.
   copy (`northzone`) or pattern (`echo-capital`), never in clutter.
 - **Clinics:** warmth through stock colour and soft shapes; the card
   doubles as an appointment card (`doctors-studio`, `partick-dental`).
-- **Property:** one owned colour or one line of wit, carried from sign
-  to card (`henshaw-fox`, `fox-real-estate`, `stow-brothers`,
+- **Interiors and fit-out:** one owned colour or one line of wit, carried
+  from sign to card (`henshaw-fox`, `fox-real-estate`, `stow-brothers`,
   `cooke-curtis`).
 - **Cafés, restaurants, hospitality:** the card is a piece of the room
   or the food (`mere`, `on-rye`, `nota-bene`, `golden-hour`); formats
@@ -255,3 +255,23 @@ time; one museum letterhead was seen and left out as not a card.
 
 In all, about 75 pages were captured and 46 cards studied against a
 target of about 40.
+
+## Choosing
+
+Pick a reference by the brief, not by habit. Each study ends with a
+"Suits and does not suit" section; read it before borrowing.
+
+- A clinic, bank or law firm: restraint studies (Erik Penser, Doctors
+  Studio, Messina, Northzone). Not the finish showpieces (Elegante
+  Press, Fracas), which bury a quiet message.
+- A maker, studio or print house: the cards that are a sample of the
+  work (Black Sheep, Marina Cardoso, Oteyza).
+- A bilingual Gulf client: the Wasl and National Pavilion studies for
+  script order and weight. Not the English-only sets, which show a
+  finish and no second script.
+- A short run or a small budget: one finish in one place (Lux Capital,
+  Seegno). Not foil and deboss registration, which needs a specialist.
+
+Every card here is an idea to adapt, not a standard: one client, one
+budget, one market. Our own rule when they disagree: the brief and the
+brand's own system win.

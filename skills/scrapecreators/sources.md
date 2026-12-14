@@ -303,3 +303,93 @@ its coverage with [unverified].
 - tier: P
 - supports: that the endpoint exists, with the vendor's one-line
   description: TikTok videos by hashtag
+
+## S14612
+- title: Commercial Content Library FAQ
+- publisher: TikTok
+- url: https://library.tiktok.com/faq
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: which ads and regions the library holds, retention one year
+
+## S14613
+- title: About the Commercial Music Library
+- publisher: TikTok For Business
+- url: https://ads.tiktok.com/help/article?aid=10005905
+- published: 2025-07
+- retrieved: 2026-12-10
+- tier: P
+- supports: businesses must use the Commercial Music Library
+
+## S14614
+- title: TikTok search by keyword and by hashtag (API reference)
+- publisher: Scrape Creators
+- url: https://docs.scrapecreators.com/v1/tiktok/search/keyword
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: duplicates warning, region is proxy only, sort and date options
+
+## S14624
+- title: API keys and credits; Response codes; Rate limits; Data storage
+- publisher: Scrape Creators
+- url: https://docs.scrapecreators.com/api-keys-and-credits
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: key credit limit, two 402 cases, balance call, storage controls
+
+## S17450
+- title: Data storage controls (re-read)
+- publisher: Scrape Creators
+- url: https://docs.scrapecreators.com/data-storage.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: settings, limits, terms
+
+## S17451
+- title: Caching (re-read)
+- publisher: Scrape Creators
+- url: https://docs.scrapecreators.com/caching
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: settings, limits, terms
+
+## S17452
+- title: Missing TikTok posts and country restrictions (re-read)
+- publisher: Scrape Creators
+- url: https://docs.scrapecreators.com/tiktok-post-availability.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: settings, limits, terms
+
+## S17453
+- title: Why Instagram view counts do not match (re-read)
+- publisher: Scrape Creators
+- url: https://docs.scrapecreators.com/instagram-view-counts.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: settings, limits, terms
+
+## S17454
+- title: YouTube video details (re-read)
+- publisher: Scrape Creators
+- url: https://docs.scrapecreators.com/v1/youtube/video.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: settings, limits, terms
+
+## S17455
+- title: Terms of service, 15 November 2026 (re-read)
+- publisher: Scrape Creators
+- url: https://scrapecreators.com/terms
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: settings, limits, terms

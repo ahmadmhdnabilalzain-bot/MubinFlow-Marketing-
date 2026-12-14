@@ -8,7 +8,7 @@ logs, hosting access via the web-developer. Output: a recovery note and
 a `seo-change-set` of fixes; a reconsideration request text prepared
 for a person to submit.
 
-Verified: 2026-12-10.
+Verified: 2026-12-14.
 
 ## What a senior does first
 
@@ -135,6 +135,60 @@ pack (data-protection file) before any client message.
 Cause named with evidence; fixes on the whole site; request text
 factual and complete; one submission; recovery stated as a range with
 no date promised.
+
+
+## Settings read from Google, 2026-12-14
+
+- Manual Actions report: a request for review must explain the exact
+  issue, the steps taken and the outcome; do not resubmit before a
+  decision; reviews take several days to weeks and link-related ones
+  can take longer; the list of pages affected may be a subset or the
+  whole site [S14063].
+- If you bought a site that was already in violation, say so in the
+  request [S14063].
+- Security Issues report: hacked content, malware and unwanted software,
+  and social engineering; sample URLs are not complete; a warning in
+  search or the browser may not reproduce for you, so treat the report
+  as the source of truth [S14064].
+- Disavow file: an advanced feature that can harm the site if misused;
+  plain text up to 100,000 lines and 2 MB, comments included [S104]. The
+  Links report is a sample with tables capped at 1,000 rows and exports
+  up to 100,000 rows, so a disavow list built from it alone is
+  incomplete [S102].
+- User-generated spam: mark user links `rel="ugc"` and consolidate
+  interactive content in one path for easier monitoring [S14063]
+  [S14058].
+
+## Advanced methods
+
+1. Triage by report. Open Manual Actions and Security Issues first; the
+   answer decides whether the plan is a cleanup or a ranking review.
+2. Evidence log. Keep dated screenshots, the list of removed URLs, the
+   emails to link owners and the vulnerability patch notes; the review
+   request cites them.
+3. Hacked-site cleanup order: take a backup, find the entry point, patch
+   or update, remove injected files and users, change all credentials,
+   check sitemaps and robots for injected URLs, then request review.
+4. Pattern fix for spam: Google lists patterns of affected pages; fix
+   the pattern in the template or the content, then sample 20 URLs.
+5. Link cleanup order: remove what you can, log attempts, disavow the
+   rest only with a manual action, then request review [S14023].
+6. After review, monitor weekly for 8 weeks: manual actions, security
+   issues, new injected URLs in a `site:` search, crawl errors.
+
+## Choosing
+
+- Brief: manual action for unnatural links. Cleanup log, disavow file,
+  reconsideration request with the three parts.
+- Brief: hacked pages. Security first; the request follows the
+  cleanup; tell the client's host and developer the same day.
+- Brief: ranking drop with no action in either report. Not a penalty;
+  use the traffic-drop playbook. Why not a request: there is nothing to
+  revoke.
+- Brief: user-generated spam on a forum. Moderation rules, `ugc`
+  links, delete the pages and request review.
+- Brief: bought site with past violations. Say so in the request and
+  clean first.
 
 ## Failure modes
 

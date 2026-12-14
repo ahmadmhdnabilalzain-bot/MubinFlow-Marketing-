@@ -86,3 +86,16 @@ date read before acting.
   the previous clip's last frame.
 - Unwanted reference object appears in the scene: remove it from the
   reference or say "do not include" is not available: crop it.
+
+## Choosing
+
+Re-read 2026-12-14 [S17443][S17437]:
+
+- A person who must look the same across 20 shots: Soul ID trained on
+  up to 100 images, one family per `model_version`.
+- A product with a logo: reference images in a reference-to-video
+  route, up to 30 images on Seedance 2.5.
+- A scene where a prop must repeat: image-to-video from the same
+  keyframe, not a new prompt each time.
+- Not suited: a reference of a real person without written consent;
+  see the consent part above.

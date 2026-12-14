@@ -50,3 +50,32 @@ speaks to the shared moment, not the craving.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## What the sources add, read 14 Dec 2026
+
+- The government page lists the greetings and traditions of the month
+  [S34]; use "Ramadan Kareem" and "Ramadan Mubarak" as the page lists
+  them and have the Arabic written natively.
+- UAE media content standards and the advertiser permit rules apply to
+  promotional copy on social media [S31][S56][S50]; religious
+  references, claims and promotions go through the compliance pack
+  before sign-off.
+
+## Choosing
+
+- Greeting only: fits a brand with no offer and a community voice. Near
+  alternative, greeting plus line: why not, the greeting alone is a
+  placeholder; the line carries the idea.
+- A line on the shared moment (sunset, the table, giving): fits food,
+  hospitality and retail. A line on time and rest: fits services
+  (home care, clinics) in the middle ten days.
+- Plain dated offer: fits retail; not a health or finance claim.
+- Arabic first: fits an Arabic-led audience; English first: fits an
+  English-led audience; write both natively, never one from the other.
+- Long copy: fits an evening feed slot; one line fits a daytime slot.
+
+## More traps
+
+- A verse or a name of God used as a hook.
+- A health benefit linked to fasting performance.
+- "Ramadan sale" with no end date on the offer.

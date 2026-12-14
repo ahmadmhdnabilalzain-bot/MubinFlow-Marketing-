@@ -11,9 +11,10 @@ words that were set.
 
 Any letter, numeral, sign, badge, label or watermark in a generated
 asset that the plan did not set is `TEXT-DRAWN`: refuse. A prompt
-that puts words in quotation marks can make a model draw them [S17];
-the provider's own page says so for video prompts [S17]; for
-pictures treat it as likely [judgment]. The cure is to remove them
+that puts words in quotation marks can make a model draw them; Google's
+Veo page says to use a colon after the speaker's action and avoid
+quotation marks (read 2026-12-14, page updated 2026-12-11) [S18603];
+for pictures treat it as likely [judgment]. The cure is to remove them
 from the request. Drawn marks that are unreadable and far in the
 background of a shot are major; the same marks on the product, on a
 person's clothing or badge, or in the first two seconds are critical.
@@ -25,14 +26,19 @@ person's clothing or badge, or in the first two seconds are critical.
   copy (the copy deliverable or the claims log). One changed digit
   in a price or a date is critical.
 - **Legibility**: text contrast at least 4.5 to 1, at least 3 to 1
-  for large text, which is at least 18 point, or 14 point bold [S1]
+  for large text, which is at least 18 point, or 14 point bold
+  (WCAG 2.2, 12 December 2024, read 2026-12-14) [S18602]
   (24 px, or about 19 px bold, on screen). A 14 px line is not
   large; time on screen long enough to read (see
   below); not cut off, not under an interface area.
 - **Reading time**: a leading streamer's style guide for Arabic
   subtitles sets up to 20 characters a second for adult programmes
-  and 17 for children's, 42 characters a line, two lines at most,
-  and a subtitle on screen at least 5/6 of a second [S18][S19]. Short
+  and 17 for children's, 42 characters a line, two lines at most
+  [S18600], and a subtitle on screen at least 5/6 of a second and at
+  most 7 [S18601]; the same guide lifts the limits to 23 and 20 for
+  subtitles for the deaf and hard of hearing (SDH), which a social
+  caption is not [judgment]. Read 2026-12-14; the Arabic guide's
+  latest change is 19 December 2025. Short
   social captions are read on a small screen with the sound often
   off, so hold them to 17 a second and a two-second minimum for a
   full line [judgment]. A title of a few words needs at least 1.5
@@ -43,7 +49,8 @@ person's clothing or badge, or in the first two seconds are critical.
 ## Counting Arabic captions, and the order of fixes
 
 The streamer's guide gives the limit per line; it does not say how
-vowel marks or digits are counted [S18]. The rule the pack uses
+vowel marks or digits are counted [S18600]; it asks for vowel marks
+only where their absence changes the meaning. The rule the pack uses
 [judgment]:
 
 - Count every letter, space, punctuation mark and digit as one.
@@ -58,7 +65,7 @@ vowel marks or digits are counted [S18]. The rule the pack uses
 - **Which count: report both.** For any Arabic line near a limit
   (per line or per second) write the count with marks and the count
   without, and say which you used. Apply the stricter (the higher) to
-  a pass or fail. Reason: the guide is silent on marks [S18], and the
+  a pass or fail. Reason: the guide is silent on marks [S18600], and the
   conservative count cannot wrongly pass a line. A line over with
   marks and under without is returned for shortening, with both
   counts shown. The counting rule itself is [judgment] and stays as
@@ -100,7 +107,7 @@ approved again. Do not fix by breaking the line.
 
 The hold is worked from the reading speed the pack already uses for
 captions (17 characters a second for social, 20 for adult programmes
-[S18]) plus a recognition allowance [judgment]. Where the UAE channel
+[S18600]) plus a recognition allowance [judgment]. Where the UAE channel
 or cinema gives its own sheet, that sheet governs.
 
 - Reading time = counted characters (rule above) divided by 17 for
@@ -189,9 +196,39 @@ The person who confirms Arabic lettering confirms these too.
 ## Flashing text and effects
 
 Titles or effects that flash more than three times in a second fail
-the flash limit unless below the thresholds [S1]; ITU-R BT.1702
-gives guidance on photosensitive seizures for television [S5]. Report
+the flash limit unless below the thresholds [S18602]; ITU-R BT.1702
+gives guidance on photosensitive seizures for television [S5]
+(the ITU page returned 404 on 2026-12-14; the line keeps its
+2026-12-06 reading, [unverified]). Report
 a flashing title with its timecode as a fail.
+
+## Traps
+
+- The streamer's limits are for a subtitle track, not a social caption;
+  they are the strictest published figure the pack holds, which is why
+  they are used [judgment]. Do not quote them as a platform rule.
+- The 23 and 20 a second of the SDH section is not a licence: a caption
+  for the hearing viewer follows 20 and 17 unless the client rules.
+- A Latin URL or email set in an Arabic caption breaks the guide's own
+  rule [S18600]; read it aloud in Arabic or put it on the end card.
+- A percentage in a caption is spelled out in the guide [S18600]; on a
+  price card the figure stays as approved. Name which rule governs.
+- Old links rot: the id the pack first held for the Arabic guide [S18]
+  now opens the English guide, and [S19] is the same guide as
+  [S18601] read earlier. Check the page title before citing.
+
+## Choosing
+
+- Social reel, sound off: 17 a second, a two-second full line. Not 20,
+  and not the SDH 23.
+- Streaming or broadcast Arabic: the client's sheet, else 20 and 17.
+  Not the social figures.
+- Deaf or hard-of-hearing track: 23 and 20, every sound [S18600].
+  Not trimmed copy.
+- Title of a few words: 1.5 seconds [judgment]. Not the 5/6 floor.
+- Price or phone number in frame: the end-card hold, not a caption rate.
+- Client gives no figure: the stricter guide, written down. Not a split
+  of the difference.
 
 ## Worked mini-example
 

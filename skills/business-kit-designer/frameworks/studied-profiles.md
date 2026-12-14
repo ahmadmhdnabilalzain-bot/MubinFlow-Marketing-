@@ -1,5 +1,7 @@
 # Framework: reading the studied profiles
 
+Verified: 2026-12-14
+
 ## When to use it
 
 Before any profile, brochure, folder or report is planned, at step 2
@@ -149,3 +151,12 @@ chart style.
 - A device that fights the mark. If the shape you want is not in
   the identity, ask the Creative Director before adding it; a kit
   is not a rebrand.
+
+## Choosing
+
+- A company profile: open the nearest two studies and the page order
+  file. Not a template tour.
+- A tender: the tender pack file; the studies give ideas only.
+- A piece judged from case-study pictures stands for a book; do not
+  treat a few spreads as the whole.
+- Near alternative: profile core order, for structure.

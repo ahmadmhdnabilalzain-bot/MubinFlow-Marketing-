@@ -1,5 +1,8 @@
 # Playbook: price and package services
 
+Verified: 2026-12-14 against [S15500] (blameless review), [S15501] (update
+time and templates) and [S15502] (risk against appetite).
+
 Trigger: a new catalogue item, a proposal that needs a price, an annual
 price review, or a client asking for a discount.
 
@@ -197,3 +200,26 @@ Priced `proposal` (fee section), updated price list (sheet x 5); Sign-off on any
 ## Effort
 
 One hour per proposal; half a day for the annual review.
+
+## Choosing
+
+Pick the package shape by the client's brief; the figure is the sheet
+times five whichever shape you choose (4cl, 4gq) [judgment].
+
+- One service on its own (UGC, website, SEO) fits a client who knows
+  the job and buys it once. It does not fit one who needs social media
+  and campaigns together: a bundle is cheaper to run and to explain.
+- An all-in-one package fits a client without a marketing team. It
+  does not fit one who already has a strong agency for a part of it:
+  sell the missing part alone.
+- The small-client ladder fits a founder with a small first spend. It
+  does not fit a client who wants the top rung's result at the first
+  rung's cost: show the sheet for the result, then the rung that fits.
+- Campaign work is costed on its own cost lines at the campaign
+  multiplier (4gr); the client's ad spend stays on the client's card
+  and never enters the sheet. Mixing them overstates the price.
+- Near alternative: a quote built line by line. Why not: it invites
+  haggling over lines; a package fixes counts and a change order moves
+  them.
+- Trap: a package with no count of revisions or pieces. Without a
+  count, the first request beyond it becomes an argument.

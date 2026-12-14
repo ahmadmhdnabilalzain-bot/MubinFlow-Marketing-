@@ -51,3 +51,12 @@ effect fonts.
 - Calm a loud material with matt marks and a plain reverse.
 - The makers note the paper is costly: spend on one side only.
 - Monospaced type suits production, logistics and technical trades.
+
+## Suits and does not suit
+
+- Suits: a film, photo or light business whose card can be a holographic
+  material with a plain monospaced reverse
+- Does not suit: any trade with no link to light; the stock is costly, so
+  spend it on one side only
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

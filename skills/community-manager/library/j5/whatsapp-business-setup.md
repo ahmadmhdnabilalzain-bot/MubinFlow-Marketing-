@@ -19,15 +19,33 @@ Map: app from "Business app"; API from "Cloud API"; opt-in from
 2. Greeting, away message (names the next opening time), quick replies
    for the top 10 questions from the [answer bank](answer-bank.md).
 3. Labels for new, waiting, done; a catalogue if goods are sold.
+
+Settings read 2026-12-14 [S21100]:
+
+- Greeting: Tools > Greeting message. Sent on a first message and
+  after 14 days of silence in that chat, so a customer who wrote last
+  week gets none. Recipients: Everyone, not in address book, everyone
+  except, only send to. Off while Meta Business Agent is connected.
+- Away: Tools > Away message. Schedule is Always, Custom or Outside
+  business hours; the last works only if hours are set in the profile,
+  so set hours first. Start with Outside business hours, recipients
+  Everyone; depart to Custom for a holiday closure.
+- Quick replies: at most 50; a deleted one cannot be recovered, so
+  keep the text in the answer bank. Media does not work on Web or
+  Desktop. Type "/" in a chat; profile hours and address become
+  default replies once the profile sections are filled.
+- Labels: at most 20, and WhatsApp is turning labels into lists, so
+  the screen may differ by phone. Use five or fewer.
 4. One phone, one owner, two-step verification on, a second admin.
 
 ## Cloud API
 
 An API number serves several agents and a bot through a provider or
-own build [S8109]. Needs the owner: provider fees, message fees and
-a technical owner. Each user message or call starts a 24-hour window
-that each new message resets; inside it any service message is free of
-templates; outside it only approved templates go out [S8110]. Keep
+own build [S8109]. The managing-director agent settles provider
+fees, message fees and a technical owner. Each user message or call
+starts a 24-hour window that each new message resets; inside it a
+service message needs no template; outside it only approved
+templates go out [S8110]. Keep
 the template list short and each one reviewed as a release.
 
 ## Opt-in
@@ -45,5 +63,16 @@ Offer an opt-out in every template. See the
 - A WhatsApp Channel fits broadcasts; it is not a customer inbox.
 - Not run here: no number was registered.
 
-Failure modes: personal number used; away message with no time;
+## Blocking and reporting (read 2026-12-14)
+
+A person blocks a contact, business or unknown number from its chat, and
+may tick Report: WhatsApp then receives up to five last messages and call
+basics, and the other party is not told. A group cannot be blocked; leave
+it and block the admin. Blocking high volumes of unknown messages is a
+separate advanced setting; it could catch a genuine first message, so
+leave it off for a number that takes new enquiries [S19305][judgment].
+
+Failure modes: greeting expected after 14 days but a chat is recent;
+hours unset so the away schedule never fires; quick replies lost on
+delete; personal number used; away message with no time;
 templates sent to a bought list; one phone with one person who leaves.

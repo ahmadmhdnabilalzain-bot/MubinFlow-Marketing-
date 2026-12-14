@@ -19,6 +19,18 @@ with the licence row. Real drone footage the client owns always replaces
 a generated shot. No plate for a named place: the shot waits
 ([stall plan](stall-plan-no-photographs.md)).
 
+## Choosing
+
+By source, in this order: the client's own drone footage; licensed
+footage; a generated shot from a still made from the client's plates; a
+generated shot of an invented place the line does not name.
+- Time-lapse by speed-up (8 to 20 times, frame blending off): a sky or
+  light change on a static camera.
+- No plate for a named place: the shot waits (see [stall
+  plan](stall-plan-no-photographs.md)).
+Near alternative: a generated skyline from words; never for a named
+tower, where a wrong landmark is a false picture of a real place.
+
 ## Steps
 
 1. Choose the source of the shot, in this order: the client's own drone

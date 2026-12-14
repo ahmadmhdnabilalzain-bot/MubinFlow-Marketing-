@@ -134,3 +134,22 @@ bar, then Blender's own description. Defaults are those of a fresh scene in bpy
   lin_rec709_display, srgb_rec709_scene: Identifier of the color space that
   works across OpenColorIO configurations, as defined by the ASWF Color Interop
   Forum
+
+## Choosing
+
+Re-read 2026-12-14: 0 unknown of 37 names against `bpy` 5.3.1
+[S13921]. In this build the FFMPEG codec list for 5.3.1 includes
+`AV1`, `H265` and `H264`; Blender 4.0.2 offered a different set
+(python-headless.md): read the enum on the installed build.
+
+- A graded still or an SDR film: AgX or Standard with the display
+  and sequencer spaces set explicitly; not the factory default
+  untested.
+- Brand colour exactness: Standard view transform and a swatch
+  check (three-d-materials.md); not a filmic transform that moves
+  hues.
+- A delivery file: render PNG or EXR frames and encode in FFmpeg
+  (the ffmpeg pack); not Blender's built-in encoder when
+  tags and rate control matter.
+- Near alternative: ACES through OCIO (colour-ocio-aces.md) when
+  a studio asks for it by name.

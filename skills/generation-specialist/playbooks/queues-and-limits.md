@@ -70,6 +70,16 @@ The request's status and error from the host, the asset row, the plan's
 8. Record the request id, the correlation id and the status in the asset's
    note for support [S16].
 
+## Choosing
+
+- Batch by dependency level: many assets and low concurrency; tell the
+  project manager a time, never a duration no page states.
+- One at a time: a first asset whose acceptance decides the rest.
+- Another model: only where the plan names the fall-back, and a model
+  that is blocked or retired is replaced by plan amendment.
+Near alternative: a second account to widen concurrency; never, since
+the limits are the host's.
+
 ## Decision points
 
 - Many assets, low concurrency: batch by dependency level and tell the

@@ -61,8 +61,11 @@ the near alternatives do not (LEDGER 4gx). Where none fits, say so.
   (English) [S728].
 - Dialog file: give the script text with `-d`; it makes results more
   reliable, even when the text is not exact [S728]. For Arabic, write
-  the dialog file in UTF-8, in the same order as spoken [unverified
-  whether the phonetic recognizer uses it].
+  the dialog file in UTF-8, which the README accepts (ASCII or
+  UTF-8); it says Rhubarb prefers words that occur in the file and
+  ignores the file where it audibly differs [S19012]. The README
+  does not say whether the phonetic recognizer uses it, which
+  recognises sounds and not words [S19012]; test one line [unverified].
 - Mouth shapes: six basic (A to F) and three extended (G, H, X)
   [S728]; all three extended shapes are on by default (`GHX`) [S728].
   A closed lips (P, B, M); B slightly open with teeth, most
@@ -88,7 +91,10 @@ every line [judgment]. Decision rule:
   alignment with `scripts/alignment-cues.mjs` and its letter-to-shape
   table, then edit [judgment]. It reads either the forced-alignment
   `characters` list or the speech-with-timestamps `alignment` object
-  (field names from memory, [unverified]) and writes Rhubarb-style
+  (field names read from the ElevenLabs reference on 2026-12-14:
+  `characters`, `character_start_times_seconds`,
+  `character_end_times_seconds`, with a `normalized_alignment` of
+  the same shape [S13924]) and writes Rhubarb-style
   cues for `viseme-keys.mjs`. The table:
   - م ب → A; ف → G; ل → H; و ؤ and damma → F;
   - ا آ أ إ ى ع → D (open); ه ح ء and fatha → C;
@@ -119,8 +125,10 @@ every line [judgment]. Decision rule:
   a `--lead` option in seconds.
 - Hold each shape at least 2 frames; merge shorter cues [judgment].
   The script's `--min-hold` does this.
-- Add jaw drop from loudness only if the mouth looks dead; Blender
-  can bake sound into curves in the Graph Editor [unverified].
+- Add jaw drop from loudness only if the mouth looks dead; Blender's
+  `graph.sound_to_samples` operator ("Bakes a sound wave to samples
+  on selected channels") exists in 5.3.1, read from its RNA; it needs
+  a Graph Editor context and was not run [S13920].
 - Add blinks every 3 to 6 seconds at random, brow raises on stressed
   words, and a slight head sway, so the face never freezes [judgment].
 - 2D mouths: nine drawn mouths (see

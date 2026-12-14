@@ -1,6 +1,6 @@
 # VAT: return period, filing and VAT on imported services
 
-Verified: 2026-12-13
+Verified: 2026-12-14
 
 Read when asked "when is the VAT return due", "what period are we on" or
 "do we charge VAT on invoices from Meta, Google or a foreign freelancer".
@@ -59,6 +59,39 @@ platform in Ireland for advertising, and the invoice shows no VAT.
    taxable supplies.
 3. The agent lists the invoice and the period for the accountant. It
    does not file, pay or decide the rate.
+
+## Cash payments and input tax (read 2026-12-14)
+
+- Cabinet Decision 149 of 2026 amends the VAT Executive Regulation:
+  input-tax apportionment, the treatment of a single composite supply,
+  the Capital Assets Scheme scope and a restriction on recovering
+  input tax where cash payments pass a threshold [S14208].
+- The Ministry's decision sets the threshold at AED 100,000 for each
+  supply paid in cash, and AED 1,000,000 across supplies paid in cash
+  in any 12 consecutive months; cash includes banknotes, coins and
+  any method where the transfer through a licensed financial
+  institution cannot be verified [S14207].
+- Controls: splitting a supply, issuing several invoices or making
+  several payments to stay under the line is barred, and a taxable
+  person must show how it paid when the FTA asks [S14207]. It governs
+  input tax only; it does not ban cash [S14207].
+- For an agency: pay freelancers, shoot crews, venues and print
+  suppliers by bank transfer, card or cheque and keep the proof; a
+  large cash shoot deposit puts the client's input tax at risk. The
+  accountant states the effective date, which the news items do not.
+
+## Choosing
+
+- Quarterly or monthly period: the FTA assigns it by turnover; the
+  agency never picks. Ask the accountant to read it from the
+  registration.
+- Reverse charge or supplier-charged VAT on a platform invoice: if the
+  supplier is outside the UAE and charges none, the recipient accounts
+  for it; if a UAE-registered affiliate charges VAT, no reverse charge.
+  Read the invoice header, not the platform's name.
+- Pay in cash or by transfer: transfer always, for any amount a client
+  will want to recover VAT on; cash only for petty costs under the
+  per-supply line, with a receipt.
 
 ## What this file does not settle
 

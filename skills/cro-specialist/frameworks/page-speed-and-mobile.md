@@ -100,6 +100,40 @@ split again after four weeks.
 - Text readable without zoom; contrast adequate in sunlight.
 - Video does not autoplay with sound or block the call to action.
 
+## Vitals definitions, re-read 2026-12-14
+
+- Good values at the 75th percentile of page loads, mobile and desktop
+  separately: LCP 2.5 seconds or less, INP 200 ms or less, CLS 0.1 or
+  less; a page passes when all three do [S15717].
+- Lighthouse and other lab tools cannot measure INP (no user input);
+  total blocking time is the lab proxy; lab data is for catching
+  regressions, not a substitute for field data [S15717].
+- LCP includes unload of the previous page, connection set-up, redirects
+  and server delay, so a slow server or redirect chain shows up as LCP
+  [S15719]. Look at the first byte before touching images.
+- CLS is the largest burst of unexpected shifts: shifts less than one
+  second apart, up to five seconds in a window; shifts within 500 ms of a
+  user input are excluded [S15718]. Causes named: images and video with no
+  dimensions, late fonts, content inserted above existing content [S15718].
+
+## Choosing
+
+- Slow first paint on a shop: first byte and redirects, then the hero
+  image (size, format, not lazy), then render-blocking scripts.
+- Fine lab score, poor field score: older phones and weak networks; test
+  on a mid-range phone with throttling and trim third-party scripts.
+- Janky taps and slow responses: INP; look at long tasks from chat widgets
+  and tag managers.
+- Layout jumps at load: reserve space for images, banners and embeds;
+  check cookie banners that push the page.
+- Small site with no field data: say so; test on one real phone.
+
+## More traps
+
+- Fixing the lab score and calling it done when the field data is red.
+- Adding a testing tool that delays first paint more than the test earns.
+- Comparing a mobile 4G page with a desktop fibre one.
+
 ## Failure modes
 
 - Optimising the desktop score while mobile field data fails.

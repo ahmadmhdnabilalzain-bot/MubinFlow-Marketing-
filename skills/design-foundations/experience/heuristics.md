@@ -76,3 +76,34 @@ percentile [S31]. [judgment on the navigation target]
 5. Heuristics find problems; they do not prove the fix works. After the
    fix, run the blind task visitors check in [automated review](
    ../../../docs/standards/automated-review.md).
+
+## Read today (2026-12-14)
+
+Nielsen Norman Group's page (updated 2024-01-30) keeps the ten
+heuristics and names them: visibility of system status; match between
+the system and the real world; user control and freedom; consistency
+and standards; error prevention; recognition rather than recall;
+flexibility and efficiency of use; aesthetic and minimalist design;
+help users recognize, diagnose and recover from errors; help and
+documentation. It calls them broad rules of thumb, not specific
+usability guidelines [S16007]. Treat a heuristic review as a list of
+suspects, not a verdict.
+
+## Choosing
+
+- Heuristic review or task test: a heuristic review (an hour, no
+  users) to find the obvious faults before launch; a task test with
+  representative people (the blind task visitors here are models, not
+  users) to learn whether a fix worked. Never claim a user result from
+  a heuristic review.
+- Which law: Fitts for button size and position; Hick for menus and
+  choice sets; Jakob for any layout that departs from convention;
+  Miller for chunking numbers, not for capping menus.
+- Score or fix: score each step 0 to 2 only on the top three tasks;
+  beyond that the score table costs more than it returns.
+- Explain by heuristic or by taste: always by heuristic and task, so a
+  client can follow the reasoning.
+
+Traps: ten problems of equal weight in the report; a heuristic cited to
+justify a taste; "visibility of status" met with a spinner that never
+says what is happening.

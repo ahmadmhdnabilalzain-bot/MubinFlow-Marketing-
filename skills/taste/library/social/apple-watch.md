@@ -58,3 +58,12 @@ list of names.
 - Crop small products until the detail is the picture.
 - Show options (flavours, fabrics, finishes) as a row of flat
   swatches; it reads as abundance without clutter.
+
+## Suits and does not suit
+
+- Suits: a tiered offer holding crop, angle and layout fixed and changing one
+  thing per tier
+- Does not suit: a one-tier offer; swatch rows only read as abundance with
+  many real options
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

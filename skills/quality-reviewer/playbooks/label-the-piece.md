@@ -116,3 +116,49 @@ a day.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+
+- Strictest class wins: one `generated` asset makes the piece
+  `generated`; why: the label is about the piece a viewer sees.
+- Rule page unreadable today (login wall, rendering): mark the row
+  `not checked`, hold the platform, release the others; never write
+  an action from memory.
+- Boosted creator post: read the paid rule, not the organic one.
+- A stop case (a real person's face or voice without consent, a
+  public figure, a national symbol, a minor): `stop`, route to the
+  creative director before any label work.
+- Label wording: both languages of the piece; the short form where
+  the platform sets a toggle, the visible line where it does not.
+
+## Traps
+
+- A label inside the 16:9 frame only: the 9:16 crop cuts it off.
+- A rule row more than 7 days old at release.
+- Calling a noise or colour pass `edited` and over-labelling, or
+  calling a face swap `minor` and under-labelling.
+
+## Platform rule pages read on 2026-12-14
+
+Read at step 4; the next re-read is due within 7 days of any release.
+
+- **YouTube** (`AI use` field, YouTube Studio, Attributes): required
+  when the piece shows a real person saying or doing what they did
+  not, alters a real event or place, shows a realistic scene that did
+  not occur, or has music as the main focus. Non-realistic or minor
+  edits need none. YouTube may add its own label for its GenAI tools,
+  C2PA metadata or detected content, so a stripped or kept C2PA mark
+  changes what the viewer sees. Disclosure alone does not limit
+  audience or earning. [S16310]
+- **TikTok** (creator label "creator labeled as AI-generated"):
+  labelling is required for realistic AI images, audio and video, and
+  encouraged for fully generated or significantly edited content
+  (a person made to do or say what they did not, a face swap).
+  Labelling an unaltered piece with it breaches the terms, so a
+  `minor` class piece is not labelled. Content made only with TikTok's
+  own AI effects is labelled by TikTok. [S16311]
+- **Meta** (Facebook, Instagram): the business help page tried
+  (`/business/help/320561735107187`) returned "page doesn't exist", so
+  no Meta action is stated here; the earlier reading stays and is
+  `[unverified]`. Re-read from the Meta ads help centre before a Meta
+  release.

@@ -1297,3 +1297,965 @@
 - retrieved: 2026-12-14
 - tier: S
 - supports: bdi is the HTML bidirectional isolate element
+
+## S12100
+- title: How to optimize your flow sending frequency
+- publisher: Klaviyo Help Center
+- url: https://help.klaviyo.com/hc/en-us/articles/10948996125083
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: recommended delays per flow type; A/B test of delays by random split
+
+## S12101
+- title: How to create an unengaged segment
+- publisher: Klaviyo Help Center
+- url: https://help.klaviyo.com/hc/en-us/articles/32826141659675
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 5 received, 0 opens and clicks in 90 days; Apple Privacy Open
+  filter; 3 to 6 month spam-folder note
+
+## S12102
+- title: How to create a sunset flow
+- publisher: Klaviyo Help Center
+- url: https://help.klaviyo.com/hc/en-us/articles/360017518492
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: sunset segment definition; flow filters; 1 to 3 emails; grace
+  delay; suppression criteria 365 and 90 days
+
+## S12103
+- title: Understanding the double opt-in process
+- publisher: Klaviyo Help Center
+- url: https://help.klaviyo.com/hc/en-us/articles/115005251108
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: per-list opt-in setting; default sender; imports skip double opt-
+  in; SMS rules; Smart Opt-in
+
+## S12104
+- title: Understanding Smart Sending in Klaviyo
+- publisher: Klaviyo Help Center
+- url: https://help.klaviyo.com/hc/en-us/articles/115002779311
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: defaults email 16 h, SMS 24 h, push 24 h; per message switch;
+  transactional exempt
+
+## S12105
+- title: How to reduce spam complaint rates
+- publisher: Klaviyo Help Center
+- url: https://help.klaviyo.com/hc/en-us/articles/360057985791
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: complaints may not reach the profile; double opt-in and global
+  unsubscribe advice
+
+## S12106
+- title: Understanding bot clicks
+- publisher: Klaviyo Help Center
+- url: https://help.klaviyo.com/hc/en-us/articles/22981852783899
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Bot Click event property from 2022-01-01; security software clicks
+  before humans
+
+## S12107
+- title: Understanding display options
+- publisher: Klaviyo Help Center
+- url: https://help.klaviyo.com/hc/en-us/articles/4408802299547
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: device visibility, show/hide variants top to bottom with fallback,
+  content repeat, conflicting rules
+
+## S12108
+- title: Validate the token (Turnstile)
+- publisher: Cloudflare Turnstile docs
+- url: https://developers.cloudflare.com/turnstile/get-started/server-side-validation/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Siteverify required; token valid 300 seconds, single use, can be
+  forged
+
+## S12109
+- title: Conditional logic reference for templates
+- publisher: Klaviyo Help Center
+- url: https://help.klaviyo.com/hc/en-us/articles/7655926841499
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: conditions for show/hide and custom Django-style if/else in emails
+
+## S12110
+- title: Personalizing Emails with Names and Fallback Values
+- publisher: Klaviyo Help Center
+- url: https://help.klaviyo.com/hc/en-us/articles/54029159108891
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: first_name tag with default filter; works in subject, preheader,
+  body
+
+## S12111
+- title: Use Conditional Merge Tags
+- publisher: Mailchimp
+- url: https://mailchimp.com/help/use-conditional-merge-tag-blocks/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: IF, ELSE, ELSEIF, IFNOT, operators; no AND/OR; not in subjects or
+  unique URLs; not in test emails
+
+## S12112
+- title: Liquid reference
+- publisher: Braze Documentation
+- url: https://www.braze.com/docs/user_guide/personalization_and_dynamic_content/liquid/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Liquid up to version 5; not all of Shopify Liquid; test before send
+
+## S12120
+- title: Understanding statistical significance in Klaviyo campaigns
+- publisher: Klaviyo Help Center
+- url: https://help.klaviyo.com/hc/en-us/articles/360052793012
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: campaign labels: over 50 delivered and win probability over 90 is
+  significant; 75 to 90 promising; over 1,800 per variation for not
+  significant; retest advice
+
+## S12121
+- title: Understanding statistical significance in flows
+- publisher: Klaviyo Help Center
+- url: https://help.klaviyo.com/hc/en-us/articles/11233978755611
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: flow test: over 500 delivered per variation, 10 recipients
+  converted, win probability over 90, under 10 per cent range overlap
+
+## S12122
+- title: Best practices for A/B testing reference
+- publisher: Klaviyo Help Center
+- url: https://help.klaviyo.com/hc/en-us/articles/360045012632
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: one variable, large enough audience, at most 4 variations, do not
+  edit a live test
+
+## S12123
+- title: How to A/B test an email campaign
+- publisher: Klaviyo Help Center
+- url: https://help.klaviyo.com/hc/en-us/articles/115005228148
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: test size and duration; send-time test goes to 100 per cent;
+  personalized variations need 400,000 profiles; MPP opens counted in open
+  tests
+
+## S12124
+- title: How to identify iOS15 Mail Privacy Protection opens
+- publisher: Klaviyo Help Center
+- url: https://help.klaviyo.com/hc/en-us/articles/4416791883163
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Apple Privacy Open flag from 2021-11-20; segment conditions for
+  engaged and unengaged; two-inbox note
+
+## S12125
+- title: Understand graymail and avoid sending email to unengaged contacts
+- publisher: HubSpot Knowledge Base
+- url: https://knowledge.hubspot.com/marketing-email/what-is-graymail-and-how-can-i-avoid-sending-my-email-to-unengaged-contacts
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: default graymail suppression; 11 and 16 email thresholds;
+  subscription needed to change default; clone to resend
+
+## S15100
+- title: Assign and rotate record owners using workflows
+- publisher: HubSpot Knowledge Base
+- url: https://knowledge.hubspot.com/workflows/assign-tickets-using-workflows
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Rotate record to owner action; load balanced, round robin
+  and random options; seat requirements; fallback; away users; one
+  object at a time; Salesforce owner sync caveat
+
+## S15101
+- title: Email sender guidelines
+- publisher: Google Workspace Admin Help
+- url: https://support.google.com/a/answer/81126
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: bulk sender rules above 5,000 a day; spam rate under 0.30
+  per cent; DMARC alignment; PTR; TLS; one-click unsubscribe headers
+
+## S15102
+- title: Deduplication of records in HubSpot
+- publisher: HubSpot Knowledge Base
+- url: https://knowledge.hubspot.com/records/deduplication-of-records
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: contacts deduplicated by email, companies by domain;
+  import updates mapped properties only; secondary email caveat
+
+## S16200
+- title: Email sender guidelines
+- publisher: Google Gmail Help
+- url: https://support.google.com/a/answer/81126
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: bulk threshold 5,000 a day; SPF or DKIM all senders; SPF, DKIM,
+  DMARC bulk; DKIM 1024-bit minimum, 2048 advised; PTR and A match;
+  TLS; one-click headers; spam rate 0.10 and 0.30; ramp advice
+  (consistent rate, no sudden doubling, new format ramped apart)
+
+## S16201
+- title: Email sender guidelines FAQ
+- publisher: Google Gmail Help
+- url: https://support.google.com/a/answer/14229414
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: enforcement ramp from November 2025 with temporary and permanent
+  rejections; error codes 4.7.32, 5.7.25, 5.7.26, 5.7.27, 5.7.29,
+  5.7.30; spam rate calculated daily; above 0.3 per cent no
+  mitigation until 7 consecutive days below; honour unsubscribes
+  within 48 hours; mailto does not meet one-click; one HTTPS URL in
+  the header; transactional excluded
+
+## S16202
+- title: Sender Requirements and Recommendations
+- publisher: Yahoo Sender Hub
+- url: https://senders.yahooinc.com/best-practices/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: all senders SPF or DKIM, complaint rate under 0.3 per cent,
+  forward and reverse DNS; bulk senders SPF and DKIM, DMARC at least
+  p=none and passing, relaxed alignment accepted, one-click list-
+  unsubscribe (RFC 8058 Post method recommended, mailto accepted),
+  honour unsubscribes within 2 days; complaint rate counted on inbox
+  delivery; DKIM at least 1024 bits; Complaint Feedback Loop per
+  DKIM domain; segregate streams by IP or DKIM domain
+
+## S16203
+- title: Fix NDR error 550 5.7.515 in Outlook.com
+- publisher: Microsoft Support
+- url: https://support.microsoft.com/en-us/outlook/fix-ndr-error-550-5-7-515-in-outlook-com
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: high-volume sender is 5,000 or more messages to Microsoft consumer
+  services from one 5322.From domain; SPF and DKIM must pass; DMARC
+  record published (p=none minimum) and passing by SPF or DKIM
+  alignment; rejection text 550 5.7.515. The announcement blog
+  (techcommunity 4399730) returned a block page on 2026-12-14: its
+  enforcement date stays [unverified]
+
+## S16204
+- title: Setting Assignment Rules
+- publisher: Zoho CRM Help
+- url: https://help.zoho.com/portal/en/kb/crm/automate-business-processes/assignment-rules/articles/set-assignment-rules
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 25 criteria per rule entry; applies to import, web form and API
+  records, not manual creation; entries reorderable; several users
+  selected means round robin; availability check by online status
+  and shift timing, up to 5 minutes delay; default user when
+  selected user unavailable, deactivated or deleted; unconfirmed
+  users get no ownership; Setup > Automation > Assignment
+
+## S16205
+- title: Merging Duplicate Records
+- publisher: Zoho CRM Help
+- url: https://help.zoho.com/portal/en/kb/crm/manage-crm-data/duplication-management/articles/merge-duplicate-record
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: unique fields block duplicates on create; Find and Merge from a
+  record (six criteria fields, three records at a time); De-
+  duplicate from the list view (up to three fields, three records at
+  a time); exact copies merge automatically, conflicts resolved by
+  hand with a master record; permissions
+
+## S16206
+- title: DuplicateRule (Metadata API)
+- publisher: Salesforce Developers
+- url: https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_duplicaterule.htm
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: actionOnInsert and actionOnUpdate Allow or Block; alertText only
+  with Allow; operationsOnInsert and operationsOnUpdate alert and
+  report; securityOption EnforceSharingRules or BypassSharingRules;
+  sortOrder; matching rule links and cross-object mapping. The
+  help.salesforce.com lead assignment and duplicate rule articles
+  rendered empty on 2026-12-14: lead assignment settings stay
+  [unverified]
+
+## S16207
+- title: How to create a sunset flow
+- publisher: Klaviyo Help Center
+- url: https://help.klaviyo.com/hc/en-us/articles/360017518492
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: updated 2026-10-29; recommended sunset segment (created 180 days
+  ago, 5 emails in 72 weeks, no open, click, site, product, checkout
+  or order ever); Suppressed profiles page stricter (365 days, no
+  suppression in 90 days); property update Unengaged = True;
+  suppress current members only; email suppression leaves SMS and
+  push; add past profiles at the beginning
+
+## S16208
+- title: Frequency capping
+- publisher: Braze Docs
+- url: https://braze.com/docs/user_guide/messaging/messaging_fundamentals/frequency_capping
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: rules by channel, tag or prioritisation category; up to 15 rules
+  per workspace, 100 messages per rule, window up to 30 days; rate
+  limit applies before cap with no backfill; checked before quiet
+  hours; calendar day in user time zone; per dispatch; in-app,
+  Content Cards and Banners not capped; global cap does not exit a
+  Canvas; override_frequency_capping on API campaigns
+
+## S16209
+- title: Re-eligibility for campaigns and Canvas
+- publisher: Braze Docs
+- url: https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/re_eligibility
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: off by default; campaign maximum 720 days; campaign window starts
+  at receipt, Canvas window at entry; measured in seconds (day
+  86,400, month 2,592,000); shared email or phone can mark a profile
+  as received
+
+## S16210
+- title: Pricing on the WhatsApp Business Platform
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/whatsapp/pricing/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: updated 2026-12-11; per delivered message by category and market;
+  five categories incl. Meta Business Agent; free entry point window
+  up to 7 days from a click-to-WhatsApp ad; 1,000 free service
+  messages a month per business phone number, no roll-over; utility
+  and authentication volume tiers; marketing has none; rate cards by
+  currency effective 2026-10-01 and 2027-01-01; UAE is a named
+  market (971). UAE rate figures sit in CSV and PDF files not read
+  here
+
+## S16211
+- title: Template fundamentals
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/whatsapp/business-management-api/message-templates/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: updated 2026-12-11; 100 template creations an hour per account;
+  names lowercase, digits, underscore, up to 512 characters; same
+  name in two languages counts twice; review up to 24 hours;
+  statuses Active quality pending, high, medium, low, Paused,
+  Disabled; 250 templates unverified, 6,000 verified; messaging
+  limits, pacing, per-user marketing limits
+
+## S16212
+- title: WhatsApp Business Platform pricing
+- publisher: WhatsApp Business
+- url: https://business.whatsapp.com/products/platform-pricing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: read 2026-12-14; states free entry point as 72 hours and service
+  messages free; the developer page S16210 is newer and says 7 days
+  and a free tier of 1,000: treat the two as in conflict and plan on
+  S16210
+## S16900
+- title: Pricing on the WhatsApp Business Platform
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/whatsapp/pricing
+- published: 2026-12-11
+- retrieved: 2026-12-14
+- tier: P
+- supports: five categories; per delivered message; service charged from
+  1 Oct 2026 after 1,000 free a month per number; free entry point window
+  up to 7 days; Meta Business Agent USD 2.00 per million tokens; price
+  changes only on quarter days; rate card effective 1 Jan 2027
+## S16901
+- title: AED rate card, effective 1 October 2026 (workbook linked from the
+  pricing page)
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/whatsapp/pricing
+- published: 2026-10-01
+- retrieved: 2026-12-14
+- tier: P
+- supports: UAE per delivered message in AED: marketing 0.2115, utility
+  0.0576, authentication 0.0576, authentication-international 0.1872,
+  service 0.0576
+## S16902
+- title: AED rate card and volume tiers, effective 1 January 2027
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/whatsapp/pricing
+- published: 2026-12-11
+- retrieved: 2026-12-14
+- tier: P
+- supports: UAE rates unchanged on 1 Jan 2027 (0.2115, 0.0576, 0.0576,
+  0.1872, 0.0576); UAE utility list rate to 100,000 a month, then 0.0547,
+  0.0518, 0.049, 0.0461, 0.0432 as volume rises; authentication list rate
+  to 300,000, then the same tier rates; same bands on the 1 Oct 2026 card
+## S16903
+- title: WhatsApp Business Platform pricing (marketing site)
+- publisher: WhatsApp Business
+- url: https://business.whatsapp.com/products/platform-pricing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: marketing site still says four categories, service and reply
+  utility free, and 72 hours; it lags the developer page, which governs
+## S17900
+- title: Messaging limits
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/messaging-limits
+- published: 2026-05-21
+- retrieved: 2026-12-14
+- tier: P
+- supports: limit set per business portfolio, shared by all numbers in it; new
+  portfolio 250; to 2,000 by verification, partner verification or 2,000
+  delivered to unique numbers in 30 days on high-quality templates; then
+  automatic to 10,000, 100,000, unlimited when quality is high and at least
+  half the limit was used in the last 7 days; rise within 6 hours; denial
+  alerts INCREASED_CAPABILITIES_ELIGIBILITY_*; field
+  whatsapp_business_manager_messaging_limit replaces messaging_limit_tier
+## S17901
+- title: Template pacing
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-pacing
+- published: 2026-05-21
+- retrieved: 2026-12-14
+- tier: P
+- supports: marketing and utility templates that are new, unpaused or not
+  GREEN are held after an unstated threshold; held message status
+  held_for_quality_assessment; good signal releases, bad signal pauses the
+  template and drops held messages with error 132015; utility pacing only for
+  7 days after a utility pause; Meta aims to deliver within an hour at the
+  99th percentile
+## S17902
+- title: Per-user marketing template message limits
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/marketing-templates/per-user-limits
+- published: 2026-06-17
+- retrieved: 2026-12-14
+- tier: P
+- supports: limit adapts to a person's recent marketing read rate and inbox; a
+  reply opens a 24-hour window where marketing sends do not count; wait 24
+  hours after error 131049 before resending; repeat retries inside 24 hours
+  can block further attempts to that user for 24 hours
+## S17903
+- title: Template quality rating
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-quality
+- published: 2026-06-17
+- retrieved: 2026-12-14
+- tier: P
+- supports: GREEN high, YELLOW medium, RED low, UNKNOWN pending; all four can
+  be sent; quality_score field of the Template API gives score and date;
+  status other than APPROVED blocks sending
+## S17904
+- title: Frequency capping
+- publisher: MoEngage
+- url: https://moengage.com/docs/user-guide/settings/channels/delivery-controls/frequency-capping.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: cross-channel and per-channel caps, first come first served, by
+  days; delivery-type and tag rules (tag rules depend on plan); SMS example 3
+  in 7 days; push capped per platform not per device; in-app and on-site caps
+  per session, hour or day, at most 10 in-app rules, 3 tag-based; rules
+  combine with AND; applies to upcoming campaigns only
+## S17905
+- title: Frequency capping and Do Not Disturb for Flows
+- publisher: MoEngage
+- url: https://moengage.com/docs/user-guide/flows-cross-channel-messaging/create/configure-flows/frequency-capping-fc-and-do-not-disturb-dnd-for-flows.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: flows created by default ignore both channel FC and DND; Ignore FC
+  and Ignore DND are per-flow switches; a DND-held message waits for the
+  window to end, plus 15 minutes at the stage; DND is checked before FC; users
+  move to the next stage by default when a message is blocked, or can be
+  removed
+## S17906
+- title: Message Queuing
+- publisher: MoEngage
+- url: https://moengage.com/docs/user-guide/settings/channels/delivery-controls/message-queuing.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: early access, push only; blocked messages are held and retried;
+  check order DND, frequency cap, minimum delay; event-triggered order DND,
+  campaign minimum delay, frequency cap, global minimum delay; dropped when
+  the queue time ends
+## S17907
+- title: Throttling
+- publisher: MoEngage
+- url: https://moengage.com/docs/user-guide/settings/channels/delivery-controls/throttling.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: requests-per-minute send rate for one-time and periodic campaigns
+  on push, email, SMS, MMS, RCS, WhatsApp, connector; workspace and campaign
+  level; minimum, maximum and default per channel; push maximum 500,000 a
+  minute
+## S17908
+- title: Flow behaviour and message statuses
+- publisher: Klaviyo
+- url: https://help.klaviyo.com/hc/en-us/articles/360017706091
+- published: 2026-10-25
+- retrieved: 2026-12-14
+- tier: P
+- supports: draft messages are skipped and people move on; manual puts people
+  in Needs Review and they still advance; an event must sync within four hours
+  or within the first delay if that is later, else the person is skipped;
+  flows use the message version current at send time; all-draft flow admits no
+  one
+## S17909
+- title: Flow trigger settings and re-entry
+- publisher: Klaviyo
+- url: https://help.klaviyo.com/hc/en-us/articles/360003040052
+- published: 2026-10-24
+- retrieved: 2026-12-14
+- tier: P
+- supports: re-entry choices: no re-entry, whenever the person re-qualifies,
+  or after a minimum time period; manual edits, merges and duplicate activity
+  do not cause re-entry; old filter-based setups were translated to the new
+  setting
+## S17910
+- title: Add past profiles to a flow
+- publisher: Klaviyo
+- url: https://help.klaviyo.com/hc/en-us/articles/360049924272
+- published: 2026-11-03
+- retrieved: 2026-12-14
+- tier: P
+- supports: looks back 2 years; copy of data refreshes periodically so the
+  last 30 minutes may be missed; dynamic coupons must be made static and MMS
+  converted to SMS first
+## S17911
+- title: Sunset flow
+- publisher: Klaviyo
+- url: https://help.klaviyo.com/hc/en-us/articles/360017518492
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Sunset (Email) segment: can receive email, created at least 180
+  days ago, received at least 5 emails in the last 72 weeks, and zero opens,
+  clicks, site activity, product views, checkouts and orders over all time;
+  stricter suppression screen: created 365 days ago and no suppression in 90
+  days; unsuppress then suppress again blocked for 90 days
+## S17912
+- title: Import profiles with a CSV
+- publisher: Klaviyo
+- url: https://help.klaviyo.com/hc/en-us/articles/115005251128
+- published: 2026-10-27
+- retrieved: 2026-12-14
+- tier: P
+- supports: file 50 MB or less; first column email or phone; apply bulk
+  consent only if every contact consented; Only import the consent in my file
+  keeps other consent unchanged; uploads send no double opt-in email; pause
+  flows triggered by the list
+## S17913
+- title: Consent and subscription records
+- publisher: Klaviyo
+- url: https://help.klaviyo.com/hc/en-us/articles/360037101072
+- published: 2026-11-06
+- retrieved: 2026-12-14
+- tier: P
+- supports: oldest consent date Klaviyo stores is 1 January 1990; subscription
+  events with a past timestamp do not trigger flows unless historical_import
+  is false
+## S17914
+- title: Branded sending domain prefix
+- publisher: Klaviyo
+- url: https://help.klaviyo.com/hc/en-us/articles/360055457791
+- published: 2026-10-30
+- retrieved: 2026-12-14
+- tier: P
+- supports: prefix at most 63 characters, no spaces or accents; send
+  recommended for marketing; choose a prefix no other service uses; one
+  account cannot hold the same full sending domain twice, so each send type
+  needs its own prefix
+## S17915
+- title: Attribution windows
+- publisher: Klaviyo
+- url: https://help.klaviyo.com/hc/en-us/articles/115005248128
+- published: 2026-10-28
+- retrieved: 2026-12-14
+- tier: P
+- supports: new-account defaults: 5 days email open and click, 5 days SMS
+  click, 12 hours SMS delivery, 24 hours push open; touchpoints can be
+  selected per channel in Settings, Attribution; last touch model; opens are
+  touchpoints not conversions; non-opener segments need both open and click
+  conditions
+## S17916
+- title: About double opt-in
+- publisher: Mailchimp
+- url: https://mailchimp.com/help/about-double-opt-in/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: email double opt-in works on Mailchimp signup forms only; the
+  reCAPTCHA step cannot be turned off; SMS abandoned-cart programmes force
+  double opt-in
+## S17917
+- title: About customer journeys
+- publisher: Mailchimp
+- url: https://mailchimp.com/help/about-customer-journeys/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: up to 3 triggers on Standard or higher; 5 filters a trigger; 4
+  steps on Essentials or higher, 200 on Standard or higher; up to 10 wait-for-
+  trigger rules; a live flow must be paused to edit; SMS add-on needs an
+  approved programme
+## S17918
+- title: Set up email domain authentication
+- publisher: Mailchimp
+- url: https://mailchimp.com/help/set-up-email-domain-authentication/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: two CNAME records for DKIM and one TXT for DMARC; Gmail and Yahoo
+  require authentication and DMARC above 5,000 a day; public mailbox domains
+  cannot be authenticated; verification differs from authentication
+## S17919
+- title: API Request Limits and Allocations
+- publisher: Salesforce
+- url: https://developer.salesforce.com/docs/atlas.en-us.salesforce_app_limits_cheatsheet.meta/salesforce_app_limits_cheatsheet/salesforce_app_limits_platform_api.htm
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 25 concurrent requests over 20 seconds in production and
+  sandboxes, 5 in developer and trial orgs; 10-minute timeout, composite
+  timeout covers the whole request; per 24 hours: 100,000 plus licences times
+  calls per licence (Salesforce and Salesforce Platform 1,000 on Enterprise
+  and Professional with API, 5,000 on Unlimited and Performance) plus add-ons;
+  Developer Edition 15,000; Full Sandbox 5,000,000 unless made from a
+  template; enforced on the org total, not per user; usage alert in Setup
+## S17920
+- title: Lead object
+- publisher: Salesforce
+- url: https://developer.salesforce.com/docs/atlas.en-us.object_reference.meta/object_reference/sforce_api_objects_lead.htm
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Company and LastName (80 characters) required; conversion fields
+  ConvertedAccount, ConvertedContact, ConvertedOpportunity; IsUnreadByOwner
+  marks an untouched lead; with person accounts a null Company converts to a
+  person account
+## S17921
+- title: AssignmentRuleHeader
+- publisher: Salesforce
+- url: https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_header_assignmentruleheader.htm
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: assignment rules run on API create or update of a Lead or Case
+  only when the header names a rule ID or useDefaultRule is true; not both; an
+  inactive rule can be named by ID
+## S17922
+- title: AssignmentRules metadata type
+- publisher: Salesforce
+- url: https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_assignmentrules.htm
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: a rule holds ordered rule entries processed in order; each entry
+  assigns to a user or a queue; an entry uses either a formula or criteria
+  items, not both; one rule is active at a time per flag on the rule; applies
+  to Case and Lead; Web-to-Lead auto-response Cc setting; case team reset
+  option
+## S17923
+- title: API Limits and Credits (v8)
+- publisher: Zoho
+- url: https://www.zoho.com/crm/developer/docs/api/v8/api-limits.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 24-hour rolling credits by edition: free 5,000; standard 50,000
+  plus 250 a user, cap 100,000; professional 500 a user, cap 3,000,000;
+  enterprise or Zoho One 1,000 a user, cap 5,000,000; ultimate or CRM Plus
+  2,000 a user, no cap; costs: convert lead 5, insert update upsert 1 per 10
+  records (100 a call), send mail 20, merge 50, mass convert 200, bulk write
+  initialise 500; concurrency 5, 10, 15, 20, 25 by edition; sub-concurrency
+  10, error TOO_MANY_REQUESTS; Deluge integration tasks use credits; X-API-
+  CREDITS-REMAINING shows after 50 per cent used
+## S17924
+- title: Multi DC support
+- publisher: Zoho
+- url: https://www.zoho.com/crm/developer/docs/api/v8/multi-dc.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: CRM developer page lists account domains US, AU, EU, IN, CN, JP
+  and Canada; no UAE domain is listed
+## S17925
+- title: New data centres in Abu Dhabi and Dubai
+- publisher: Zoho
+- url: https://www.zoho.com/blog/index.php/general/uae-data-centres-abu-dhabi-dubai-launch.html
+- published: 2026-01-20
+- retrieved: 2026-12-14
+- tier: P
+- supports: two UAE data centres opened; hosts a range of Zoho and
+  ManageEngine cloud solutions; page updated 2026-03-31; does not name CRM
+## S17926
+- title: MatchingRule metadata type
+- publisher: Salesforce
+- url: https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_matchingrule.htm
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: a matching rule holds items, each a field and a method: Exact, or
+  fuzzy FirstName, LastName, CompanyName, Phone, City, Street, Zip, Title;
+  blank behaviour MatchBlanks or NullNotAllowed (default); status Active or
+  Inactive on deploy; Person Account supported from API 39.0; a rule per
+  object
+## S17927
+- title: Smart Sending
+- publisher: Klaviyo
+- url: https://help.klaviyo.com/hc/en-us/articles/115002779311
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: independent window per channel: email 16 hours, SMS 24, push 24;
+  marketing only, transactional is never skipped and never triggers a skip;
+  skipped messages are not rescheduled and skipped SMS and push need a manual
+  resend; SMS checks the phone number so profiles sharing one number skip each
+  other; an A/B test is cancelled when every person in the pool is skipped; a
+  shortened window still waits out the old one
+## S17928
+- title: Template pausing
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-pausing
+- published: 2026-06-17
+- retrieved: 2026-12-14
+- tier: P
+- supports: a red template is paused 3 hours the first time, 6 hours the
+  second, disabled the third; a paused template is rejected by the API, not
+  charged and not counted against the limit; pacing pauses need a manual
+  unpause by API or WhatsApp Manager; pause alerts by WhatsApp Manager, email
+  and the message_template_status_update webhook; an edit sends the template
+  back to review; appeals need a sample and are decided within 24 hours
+## S17929
+- title: Throughput
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/throughput
+- published: 2026-06-17
+- retrieved: 2026-12-14
+- tier: P
+- supports: 80 messages a second per number by default, up to 1,000 by
+  automatic upgrade (unlimited portfolio limit, 100,000 or more unique
+  recipients a day on the number, quality yellow or better); 20 for a number
+  shared with the Business app; error 130429 over the rate; inbound and
+  outbound both count; webhook servers must take 3 times the outgoing traffic;
+  use media IDs, not URLs
+## S17930
+- title: Marketing Messages API for WhatsApp overview
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/marketing-messages/overview
+- published: 2026-12-11
+- retrieved: 2026-12-14
+- tier: P
+- supports: Cloud API stops sending marketing messages on 13 October 2027;
+  accounts created from 13 April 2027 cannot send marketing on it; service,
+  authentication and utility stay on Cloud API; reclassified utility messages
+  must route to the Marketing Messages API; features: GIFs, time-to-live,
+  delivery optimisation, benchmarks
+## S17931
+- title: Interactive reply buttons and list messages
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/interactive-reply-buttons-messages
+- published: 2026-11-04
+- retrieved: 2026-12-14
+- tier: P
+- supports: up to 3 reply buttons, title up to 20 characters, body up to
+  1,024; list message up to 10 sections with 10 rows in total, one list button
+## S17932
+- title: Send messages
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/send-messages
+- published: 2026-11-04
+- retrieved: 2026-12-14
+- tier: P
+- supports: a 24-hour customer service window starts when a user messages or
+  calls and resets on each new message; inside it free-form service messages
+  need no template; outside it only approved templates
+## S17933
+- title: WhatsApp setup
+- publisher: Braze
+- url: https://www.braze.com/docs/user_guide/message_building_by_channel/whatsapp/overview
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: WhatsApp is a Braze channel set up from Partner Integrations with
+  Meta embedded signup; availability depends on the Braze package, asked of
+  the account manager; needs a Meta business account, a WhatsApp account and a
+  number that meets Cloud API rules; a business starts a conversation only
+  with an approved template
+
+## S20100
+- title: Use delays in workflows
+- publisher: HubSpot Knowledge Base
+- url: https://knowledge.hubspot.com/workflows/use-delays
+- published: 2026-10-26
+- retrieved: 2026-12-14
+- tier: P
+- supports: six delay types; business days only skips Saturday and Sunday and
+  the delay ends at the entry time; time of day and day of week delays;
+  contact or account time zone fixed at entry; deleting a delay releases
+  waiting records at once; an event delay waits only for events that happen
+  while the record is inside it
+## S20101
+- title: Manage workflow settings
+- publisher: HubSpot Knowledge Base
+- url: https://knowledge.hubspot.com/workflows/manage-your-workflow-settings
+- published: 2026-09-28
+- retrieved: 2026-12-14
+- tier: P
+- supports: run actions at specific times only, by account time zone;
+  rescheduled actions land in a 15-minute window; delays and branches are not
+  rescheduled, the next action is; pause dates
+## S20102
+- title: Use Time Delay Rules
+- publisher: Mailchimp Help
+- url: https://mailchimp.com/help/use-time-delay-rules
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: length-of-time delay from the contact's own start, shortest 15
+  minutes, longest 730 days; date-and-time delay holds all contacts and
+  releases them together; a contact arriving after the date passes straight on
+## S20103
+- title: Edit a Marketing Automation Flow
+- publisher: Mailchimp Help
+- url: https://mailchimp.com/help/edit-customer-journey-map
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: contacts do not move while a flow is paused; a contact at a time
+  delay moves on if the pause outlasted the delay; a paused single step keeps
+  queueing contacts
+## S20104
+- title: Configuring Workflow Rules
+- publisher: Zoho CRM Help
+- url: https://help.zoho.com/portal/en/kb/crm/automate-business-processes/workflows/articles/configuring-workflow-rules
+- published: 2024-08-28
+- retrieved: 2026-12-14
+- tier: P
+- supports: scheduled actions set in minutes, hours or days after the trigger;
+  at most 5 scheduled actions per rule and 5 of each action type per scheduled
+  action; the organisation time zone counts days; a delay of a few minutes is
+  possible; email opt-out blocks sends
+## S20105
+- title: FAQs on Workflow
+- publisher: Zoho CRM Help
+- url: https://help.zoho.com/portal/en/kb/crm/faqs/automation/workflow-rules/articles/faqs-workflow
+- published: 2022-01-13
+- retrieved: 2026-12-14
+- tier: P
+- supports: a rule edited while records wait in its scheduled-action queue
+  applies to new records only; queued records follow the old version
+## S20106
+- title: Account object reference
+- publisher: Salesforce Developers
+- url: https://developer.salesforce.com/docs/atlas.en-us.object_reference.meta/object_reference/sforce_api_objects_account.htm
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Name required, 255 characters; person accounts need a last name
+  (80); billing latitude and longitude limits
+## S20107
+- title: Contact object reference
+- publisher: Salesforce Developers
+- url: https://developer.salesforce.com/docs/atlas.en-us.object_reference.meta/object_reference/sforce_api_objects_contact.htm
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: a contact belongs to an account; update at most 50 contacts at a
+  time when changing the account of portal contacts, after hours; merge()
+  supported; Birthdate filters ignore the year
+## S20108
+- title: Opportunity object reference
+- publisher: Salesforce Developers
+- url: https://developer.salesforce.com/docs/atlas.en-us.object_reference.meta/object_reference/sforce_api_objects_opportunity.htm
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: creatable through convertLead(); audit fields need the Set Audit
+  Fields permission; a before trigger that sets Stage without Forecast
+  Category gets the category tied to the stage; fires workflow, validation and
+  triggers when a child product changes
+## S20109
+- title: Campaign object reference
+- publisher: Salesforce Developers
+- url: https://developer.salesforce.com/docs/atlas.en-us.object_reference.meta/object_reference/sforce_api_objects_campaign.htm
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Name required, 80 characters; description 32 KB with 255 shown in
+  reports; responses after the end date still count; counts of leads,
+  responses, won opportunities and a hierarchy roll-up
+## S20110
+- title: CampaignMember object reference
+- publisher: Salesforce Developers
+- url: https://developer.salesforce.com/docs/atlas.en-us.object_reference.meta/object_reference/sforce_api_objects_campaignmember.htm
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: a record needs ContactId or LeadId, never both, or only the
+  ContactId is kept; Status sets the read-only HasResponded flag; an existing
+  member must be updated by its own ID; object exists only with the marketing
+  feature; create needs read access to the campaign
+## S20111
+- title: Task object reference
+- publisher: Salesforce Developers
+- url: https://developer.salesforce.com/docs/atlas.en-us.object_reference.meta/object_reference/sforce_api_objects_task.htm
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: a task cannot change between recurring and non-recurring after
+  creation; a recurring series has a main record and occurrences
+## S20112
+- title: Case object reference
+- publisher: Salesforce Developers
+- url: https://developer.salesforce.com/docs/atlas.en-us.object_reference.meta/object_reference/sforce_api_objects_case.htm
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Subject limit 255 characters; with an active auto-response rule
+  SuppliedEmail is required when creating a case by API; assignment rules
+  apply only when the call sets the header option

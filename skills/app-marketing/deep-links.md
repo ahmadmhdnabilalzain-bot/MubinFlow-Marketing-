@@ -1,6 +1,6 @@
 # Deep links and deferred deep links
 
-Verified: 2026-12-10.
+Verified: 2026-12-14.
 
 Use when an ad, email, QR code, push message or store page must open a
 specific screen of the app, or when a link opens the wrong place.
@@ -31,10 +31,25 @@ specific screen of the app, or when a link opens the wrong place.
   `AdAttributionKitReengagementOpen` and strips known tracking
   parameters. [S15]
 
+## Re-read 2026-12-14 [S14437]
+
+Apple's page on linking to your content still ties the app and the
+site by an association file hosted on the domain; Android's page
+separates deep links (any intent URI) from verified app links (https).
+Meta's SKAdNetwork page still says deferred deep linking is not
+available for new iOS 14 and later campaigns.
+
 ## Build checklist
 
 1. Host the association files on the real domain, no redirect, over
-   https. [S20]
+   https. [S20] Apple: one apple-app-site-association file and one
+   entitlement per subdomain; Apple's CDN fetches it within 24 hours
+   and devices recheck about weekly, so a fix is not instant. [S20000]
+   Android: assetlinks.json under /.well-known with autoVerify in the
+   manifest; wait 20 seconds before testing; on Android 15 and higher
+   a change takes up to seven days, on 14 and lower it lands only at
+   install or update. [S20001] On Android 11 and lower every host in
+   the manifest must verify or the app is not the default. [S20001]
 2. Write one route table: link path to screen, with a web fallback for
    every path. Done when each path has an owner and a test link.
    [judgment]
@@ -67,3 +82,29 @@ specific screen of the app, or when a link opens the wrong place.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+- Campaign to a product screen with the app installed by most users:
+  universal link or app link. Not a custom scheme; it fails when
+  the app is absent.
+- Acquisition campaign: partner link with deferred deep link, tested
+  on a clean device. Not a Meta iOS 14 SKAdNetwork campaign if
+  deferred routing is a must.
+- WhatsApp or Instagram traffic: link to a web page with an "Open in
+  app" button; do not rely on automatic opening in an in-app browser.
+- QR on print: one short stable URL that redirects after the
+  association file has been fetched; not a link to a shortener that
+  swaps the path.
+
+## Traps
+- A test on one phone passes; Android OEM browsers and Samsung's
+  default can differ. Test two.
+- An association file cached by the OS: a fix may need a reinstall
+  to see.
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S20] [S33]
+[S36] [S2] [S15] [S14437].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

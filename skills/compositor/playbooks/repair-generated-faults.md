@@ -48,6 +48,20 @@ settings, seed).
    cost, say so and recommend the attempt (the second attempt rules
    belong to the Generation Specialist: ask, do not judge).
 
+## Choosing
+
+- Flicker: temporal denoise or de-flicker at low strength; fits steady
+  scenes, smears fast detail.
+- Boiling texture: a held still plate or a tracked still; fits a flat
+  surface, not a moving one.
+- Banding: noise or dither 0.5 to 1 per cent and 10 bits; fits sky and
+  wall; check after the encode.
+- Warped hand or limb, plastic skin: not a filter job; cut, mask a good
+  frame, or change the shot.
+- Hero or real face: a person only.
+Near alternative: a new attempt; cheaper than a repair that takes
+longer than the attempt, which the Generation Specialist judges.
+
 ## Decision points
 
 - Fault affects more than a quarter of the shot's duration: change the

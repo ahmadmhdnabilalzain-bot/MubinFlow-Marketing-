@@ -145,3 +145,26 @@ sheets and rebuild Bronze's contents. Next step: new sheets by Friday.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+
+Four pressures come up; each has its own answer. The price stays the
+sheet times five whichever you choose (4ch, 4cl) [judgment].
+
+- **"A rival is cheaper"**: Re-cost the same result and show what the rival
+  leaves out. Why not the others: Matching a figure resets the anchor.
+- **"We must cut by a fifth"**: Offer a smaller package by a new sheet. Why
+  not the others: A lower multiplier is a discount.
+- **"We will leave"**: Offer the term or scope trade, in the same reply. Why
+  not the others: Silence loses the client; a discount loses the price.
+- **A revenue-share fee**: Base from the sheet plus a capped bonus. Why not
+  the others: A share alone has no floor in a weak season.
+
+- Hold fits a client who compares unlike things; the sheet shows the
+  difference line by line. It does not fit a client who has changed
+  the scope: then cost the new scope.
+- Trade scope fits a real budget limit. It does not fit a client who
+  wants the same result for less: say plainly the result changes.
+- Never decline without an alternative (4gi): every refusal of a
+  figure names the nearest workable package in the same reply.
+- Trap: conceding "just this once". The next renewal starts from it.

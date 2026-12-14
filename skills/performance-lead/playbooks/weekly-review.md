@@ -1,5 +1,9 @@
 # Playbook: the weekly performance review
 
+Verified: 2026-12-14 (Google conversion delay read [S20900]; Meta budget
+rules read [S20904]; the cadence, 10 per cent, 15 per cent, 3-day and
+7-day figures are the agency's own judgment, not vendor settings.)
+
 **Trigger.** Every week on a fixed day (Monday morning UAE time, so
 the weekend is complete; Sunday evening is wrong because Friday and
 Saturday conversions are still arriving).
@@ -22,7 +26,11 @@ feed.
    since last week sends the review to tracking first [judgment].
 2. **Check pacing and anomalies.** Pacing ratio per channel; any
    alert fired ([risk controls](../frameworks/risk-controls.md)).
-3. **Check data lag.** Exclude the last 2 to 3 days from rate
+3. **Check data lag.** Google reports a conversion against the day of
+   the click and accepts conversions up to 90 days after it, by the
+   window chosen, so recent days look weak while spend is whole
+   [S20900]; read the account's own days-to-conversion segment first. Exclude
+   the last 2 to 3 days from rate
    judgements for products with conversion lag, and the last
    7 days for lead-to-sale rates [judgment]. Done when each metric
    states the days it covers.
@@ -93,6 +101,26 @@ condition.
 ## Output example
 
 [Daleel weekly plan](../examples/daleel-optimisation-plan.md).
+
+## Choosing
+
+- Account with steady spend: the full review, deflated figures beside
+  claimed.
+- Account in a learning status: read the status first, leave the strategy
+  alone, and note the date learning ends.
+- Peak or sale week: daily command rules replace the weekly view.
+- A small account: the three numbers the client pays attention to (spend,
+  qualified leads, cost per qualified lead) and one action.
+- Month end: add the reconciliation to the business count.
+
+## More traps
+
+- Reading a Meta day over budget as a fault: a daily budget is an
+  average, may run up to 75 per cent over on a day, and a week ending
+  Saturday never passes 7 times it [S20904].
+- Reading seven days when conversions lag longer.
+- Changing three things at once and logging none.
+- Reporting claimed results with no business-side count.
 
 ## Failure modes
 

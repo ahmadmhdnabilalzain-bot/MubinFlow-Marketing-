@@ -79,3 +79,53 @@ journalists and sending are not yours.
 - A quote that repeats the headline.
 - A number with no date.
 - An Arabic text that mirrors English word order.
+
+## UAE media rules page, read 2026-12-14 [S14126]
+The government portal's media regulation page (dated 12 November 2025)
+describes the role of the UAE Media Council (now the National Media
+Authority, NMA; see compliance map-of-regulators), licence and permit
+requirements, a public reporting platform with a category for
+advertising content that is unauthorised or non-compliant, and the
+telecom regulator's monitoring of online advertising including
+medical products [S14126].
+The page is a map, not the rule: advertiser and creator permits and
+content standards sit in the compliance pack, and the client's adviser
+confirms what a release needs.
+
+## Methods
+1. **Fact box first.** Who, what, when, where, number, quote, contact;
+   each with its source and approver before any prose.
+2. **Inverted pyramid.** The most important fact in the first sentence
+   so an editor who cuts from the bottom loses nothing [S14111].
+3. **Quote discipline.** A quote is the speaker's words, approved by
+   them in writing; never written by the agency and attributed unseen.
+4. **Embargo and timing.** Date and time in Gulf time; check against
+   Ramadan hours and public holidays ([UAE calendar](../uae.md)).
+5. **Two languages.** English and Arabic releases from the same fact
+   box; the Arabic written, not translated, then read by a native.
+
+## Decision rules
+1. No release without an approver and approval on file.
+2. Figures and claims go through the claims log.
+3. A sponsored or paid placement is labelled as the media rules and
+   platform ask.
+4. Regulated sectors: the regulator's wording rules apply to news too.
+5. Nothing is "the first", "the largest" or "the only" without evidence.
+
+## Traps
+- A quote the speaker never saw.
+- Superlatives with no proof.
+- A release timed against a holiday announcement.
+- Arabic and English with different numbers.
+- A headline that promises news the body does not hold.
+
+## Choosing
+- Press release: fits news a journalist can use (launch, award,
+  appointment); a blog post fits an update with no news value.
+- Statement: fits a response to events; a Q and A fits a complex
+  change.
+- Exclusive pitch: fits one outlet and a strong story; a wide release
+  fits a broad announcement.
+Choose by what is genuinely new and who needs to read it.
+
+Sources: [S14111], [S14126].

@@ -97,3 +97,20 @@ at once. Putting it back is a release, made by the client.
   after one hour.
 - Two agents editing the same file: take a lock by noting the task in
   the change log before starting.
+
+## Choosing
+
+- **Inside the mandate, or prepare for release**: act alone only when
+  the fix is on the Tier 1 list, undoable in a minute and logged; if
+  any doubt on money, ranking or the checkout path, it is Tier 2.
+- **One-time approval, or a standing mandate**: a mandate for a
+  maintained site with a retainer; a one-time approval for a single
+  fix on a site with no maintenance agreement. A mandate with no end
+  date or no named owner is not a mandate.
+- **Fix the broken link, or leave and report**: repoint when the
+  target is certain and the anchor still fits; otherwise report with
+  the candidates, because a wrong 301 can bury a page that ranks.
+- **Does not fit**: regulated wording, prices, offers and anything the
+  public reads as a claim; those are Tier 3 whoever notices them.
+- **Trap**: a fix that is "just one character" on a template used on
+  every page. Count the pages it reaches before calling it small.

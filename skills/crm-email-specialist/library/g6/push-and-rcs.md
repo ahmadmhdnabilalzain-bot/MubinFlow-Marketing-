@@ -24,7 +24,8 @@ before promising iPhone reach.
 ## App push
 
 Sent through the app's push service by a platform such as Braze or
-MoEngage (paid, needs the owner). Consent is the app's permission
+MoEngage (paid, needs the managing-director agent). Consent is the app's
+permission
 plus the client's preferences. Limits: respect quiet hours and a cap
 per day ([frequency](../../frameworks/frequency-sunset.md)).
 

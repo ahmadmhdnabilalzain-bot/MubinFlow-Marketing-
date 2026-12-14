@@ -1,6 +1,6 @@
 # The UAE's app-first sectors
 
-Verified: 2026-12-10.
+Verified: 2026-12-14.
 
 Use when planning app marketing for delivery, mobility or
 fintech clients, or when asked how UAE users behave on mobile. Wider
@@ -19,6 +19,14 @@ sector practice is in [industry-playbooks](../industry-playbooks/SKILL.md).
   people or spend, and conflicts with the common belief that iOS users
   dominate spending; check the client's own store analytics before
   deciding which platform leads. [S40][judgment]
+
+## Re-read 2026-12-14 [S14440]
+
+DataReportal's 2026 UAE report still gives 23.0 million cellular
+connections (end of 2025, 202 percent of population) and 12.5 million
+social identities (October 2025, 110 percent). Statcounter's page
+still shows November 2026 at 82.04 percent Android and 17.94 percent
+iOS, so no newer month exists yet.
 
 ## What "app-first" means for the agency
 
@@ -62,3 +70,27 @@ and repeat use. [judgment]
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+- Delivery or quick commerce client: Android first for volume tests,
+  iOS for value cohorts; split reports by OS [S40][judgment].
+- Fintech client: install-to-verified-account is the goal; do not
+  buy on cost per install.
+- Mobility client: geo campaigns by emirate and airport zones.
+- Subscription client: custom pages by offer; track reorder and
+  renewal cohorts.
+
+## Traps
+- Quoting Android share as buying power; the page counts web
+  traffic, not spend [S40].
+- Treating 202 percent connections as people; one person holds more
+  than one connection [S39].
+- Planning one campaign for all emirates; behaviour and cost differ
+  by city [judgment].
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S39] [S40]
+[S14440].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

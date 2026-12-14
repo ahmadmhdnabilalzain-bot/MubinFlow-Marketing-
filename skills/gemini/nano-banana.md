@@ -1,6 +1,6 @@
 # Pictures with Nano Banana
 
-Verified: 2026-12-10. Pages: [S13][S3][S7][S15][S2]. Nano Banana 3
+Verified: 2026-12-14. Pages: [S13][S3][S7][S15][S2]. Nano Banana 3
 (`gemini-nano-banana-3`) was released on 8 December 2026 [S15].
 
 ## Models
@@ -80,6 +80,46 @@ steps; several blocks can come in one answer [S13].
   tokens [S13].
 - Layered SVG with a flattened PNG preview [S13].
 
+## Output sizes for Nano Banana 3 (page table read 2026-12-14) [S14623]
+
+The first tab of the page's table (Nano Banana 3) gives, for the shapes
+the agency uses, width by height at 1K, 2K and 4K:
+
+| Ratio | 1K | 2K | 4K |
+|-|-|-|-|
+| 1:1 | 1024x1024 | 2048x2048 | 4096x4096 |
+| 4:5 | 895x1120 | 1817x2272 | 3634x4544 |
+| 9:16 | 756x1344 | 1530x2720 | 3060x5440 |
+| 16:9 | 1344x756 | 2720x1530 | 5440x3060 |
+| 21:9 | 1493x640 | 3061x1312 | 6122x2624 |
+
+Tokens are 1,120 at 1K, 1,680 at 2K, 3,780 at 4K and 11,340 at 8K for
+every ratio. Tiers are set by pixel area, not by UHD sizes, so 16:9 at
+8K is 10880x6120. Other models have their own tabs; the earlier
+mismatch with the product's table (1376x768 and 768x1376 at 1K) is
+therefore the other model's row, not an error. Input limits: each side
+16 to 16,384 px, at most 8192x8192 in total, ratio between 1:8 and 8:1.
+By default the output matches the input image's size, else 1:1.
+
+Reels and Stories at 9:16 1K are 756x1344: below the 1080x1920 the
+platforms want, so ask for 2K (1530x2720) and scale down, never up
+([platform specs](../platform-specs/SKILL.md)).
+
+## Choosing
+
+- A picture for a feed post (4:5): 2K, `medium` thinking; 4K only for a
+  print or hero use that the brief names.
+- A first frame for an Omni film: 2K at 9:16 or 16:9, checked by eye
+  before passing it on.
+- A product cut-out: the real photograph, composited; Nano Banana 3
+  alpha only for concept work.
+- Dense layouts, text and occlusions: `high` thinking; everything else
+  `minimal` or `medium`, which cost less time.
+- Arabic lettering in the image: never the model's; set it as live text
+  ([Arabic and Gulf](arabic-and-gulf.md)).
+- Many images to cut to pixels: measure a real file from the model you
+  call before cutting, because the tabs differ.
+
 ## Use in the product's work
 
 - First frame for Omni: make the still at the target ratio at 2K, check
@@ -100,3 +140,16 @@ and eyes; extra or missing items against the brief; repeated texture.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Traps
+
+Re-read 2026-12-14 [S17419][S17411]:
+
+- Do not send `max_output_tokens` to image models; it can fail the
+  request [S17411].
+- 512px exists only on Gemini 3.1 Flash Image, 8K only on Nano Banana
+  3 [S17419].
+- Up to 14 reference images; more is refused [S17419].
+- Every image carries a SynthID watermark; do not promise a client a
+  mark-free file [S17419].
+- Text in images is legible but check every letter, Arabic included.

@@ -1,6 +1,6 @@
 # Operations, support and recent changes
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 Read this to monitor usage, escalate a fault, set up an organisation,
 size capacity, or see what changed lately.
@@ -114,3 +114,32 @@ lifecycle control; webhooks plus polling for production [S61].
 
 Re-read the model page before every new client project: pages change
 weekly and carry their own usage notes.
+
+## Choosing
+
+- Monitor spend: the usage endpoint daily for the agency's own
+  dashboard; it is an estimate and can lag, so month-end spend is
+  reconciled with the invoice, not with this call.
+- A stuck or slow job: the status page first, then the request id and
+  correlation id to support; do not resubmit a job still running.
+- A timeout failure: resubmit once (not charged); on a repeat, send
+  the request id to support and move to a lighter route.
+- More capacity: ask only when the queue stays above half its limit in
+  the agency's steady month; the cost question goes to the owner.
+- Organisation or personal account for a client: an organisation
+  where more than one person holds keys, so the admin controls the
+  webhook secret and key rotation.
+- Not suited: using usage figures as a client invoice line; the price
+  to the client is cost x 5 on the agreed route, never a raw figure.
+
+
+## Traps
+
+- A webhook endpoint must be public HTTPS and answer within ten
+  seconds; a slow endpoint risks lost deliveries [S17434][judgment].
+- Webhooks cover `completed`, `failed` and `nsfw`; build a poll as
+  well for `canceled` [S17432][S17434].
+- Rotating an API key does not change idempotency identity
+  [S17433].
+- A changelog entry dated before today may already be out of date;
+  re-read before relying on it.

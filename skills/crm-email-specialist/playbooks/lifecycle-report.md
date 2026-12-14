@@ -109,3 +109,14 @@ requested; a vendor benchmark is a target only with its address and date.
 ## Effort
 
 Half a day a month once the exports are set up.
+
+## Choosing
+
+- Under 5,000 contacts: one page, ten numbers, one decision.
+- Attributed and incremental disagree: lead with the incremental
+  figure and show attributed beneath, as above.
+- Client reads on a phone: leadership summary under its word limit,
+  detail in an attachment.
+- Month with an incident: put it first with the counts and the fix.
+- No holdout exists: say attribution is platform-claimed and propose a
+  holdout for the next flow.

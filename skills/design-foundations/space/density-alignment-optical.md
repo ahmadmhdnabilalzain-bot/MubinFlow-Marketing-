@@ -79,3 +79,23 @@ until the ink centres. Depart when the label can wrap.
 - A button's text colour on a saturated fill: test at 4.5:1 [S11].
 - Round numbers are not always equal: a 16 px icon in a 44 px box is
   fine; a 14 px icon in a 40 px box needs 13 px each side, not 14.
+
+## Choosing
+
+- Density by pointer and task: comfortable for a customer on a phone;
+  default for a form or a staff app on a desktop; compact only for a
+  data table on a fine pointer. A coarse pointer never goes below
+  44 px targets. WCAG sets 24 px as the floor [S16006].
+- Trim or pad a label: `text-box` trimming for a single-line Latin label
+  in a button or chip; measured padding for Arabic labels; neither for a
+  label that may wrap.
+- Centre or start-align: centre a hero line of two lines at most; start
+  align all else; the Arabic start edge is the right.
+- Optical shapes: apply the 2 to 3 per cent overshoot to circles and
+  rounds beside flat shapes; skip it for a lone icon.
+- Measure the client's real labels: the offset depends on the string,
+  its descenders and the face.
+
+Traps: mixing two density levels in one view; a trimmed label that
+clips an Arabic mark; a play icon centred by its box rather than its
+visual mass.

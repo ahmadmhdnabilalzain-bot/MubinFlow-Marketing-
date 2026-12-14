@@ -1,5 +1,8 @@
 # Playbook: positioning and messaging
 
+Verified: 2026-12-14 (method file; the Choosing and traps sections added
+today are the agency's own judgment, no vendor page governs it).
+
 Feeds `marketing-strategy` and the Creative Director's brand direction.
 
 ## Trigger
@@ -54,6 +57,23 @@ real strengths and proof.
    winner is chosen or the test is in the roadmap.
 
 For a new name, use the [naming playbook](naming.md).
+
+## Choosing
+
+- Customers do not understand the offer: reposition from review and sales
+  language first; a new tagline is the last step.
+- New product in a crowded category: find the open space on two axes
+  customers trade off; test the promise with a small costed reach test.
+- Two audiences with different needs: one position per audience only if
+  they never meet in the same channel; otherwise one promise.
+- Regulated claims: the signer approves the promise before any creative.
+- Arabic and English: write the promise twice by native writers; do not
+  translate.
+
+## More traps
+
+- A position that only the client can check.
+- A message hierarchy with six equal claims.
 
 ## Decision points
 

@@ -1,5 +1,7 @@
 # The method for Arabic and right-to-left motion
 
+Verified: 2026-12-14
+
 Read when a motion or kinetic-type piece carries Arabic, or Arabic and
 Latin together, for a Gulf audience. Spine: [method.md](method.md); the
 type method: [method-type.md](method-type.md). The text rules (joins,
@@ -142,3 +144,33 @@ languages and check, with the machine Arabic check for the Arabic row:
 - Sizes copied from a Latin percentage, not measured.
 - Arabic set by a model, then "fixed" by eye.
 - A bilingual frame that cannot hold the Arabic line's reading time.
+
+## Read today
+
+The W3C Arabic Layout Requirements describe multi-context joining
+and kashida (elongation), and note that voiced-emphasis
+repetitions do not correspond to letter-spacing in cursive scripts
+[S12521]. That is the reason below: never add tracking to Arabic and
+never split a word into letters for an effect.
+
+## Choosing
+
+- Word-level stagger: fits any Arabic line; the word is the smallest
+  safe unit. Does not fit a one-word headline; fade the word.
+- Line-level reveal (mask or clip): fits titles and lower thirds; run
+  it right to left.
+- Letter or character animation: Latin only. For Arabic use a
+  whole-word fade, a mask, or a kashida-based stretch from the type
+  designer, not a split.
+- Mirrored layout (direction of motion, progress, order of items): fits
+  an Arabic piece. A bilingual piece picks one primary direction per
+  shot, and keeps clocks, charts of time and numerals as they are.
+- Digits: Western digits for prices and phone numbers in most UAE
+  commercial pieces unless the brief sets Arabic-Indic; never mix in
+  one figure.
+- Two-script lockups: animate as one unit when the brand guide shows
+  one; stagger only when the guide gives an order.
+
+Traps: tracking on Arabic; a mask that cuts a joining stroke mid-word;
+a wipe against the reading direction; an automatic translation checked
+by nobody who reads Arabic.

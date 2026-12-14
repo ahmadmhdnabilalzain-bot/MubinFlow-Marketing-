@@ -15,7 +15,7 @@ const PACK = 'skills/motion-design';
 const DIR = path.join(PACK, 'catalogue');
 const read = (p) => fs.readFileSync(p, 'utf8');
 const files = fs.readdirSync(DIR).filter((f) => f.endsWith('.md')
-  && !['index.md', 'choosing.md'].includes(f)).sort();
+  && !['index.md', 'choosing.md', 'vendor-reads.md'].includes(f)).sort();
 const FIELDS = ['Looks', 'Fits', 'Not for', 'Numbers', 'Reduced motion',
   'Phone cost', 'RTL', 'Checked'];
 const techniques = [];

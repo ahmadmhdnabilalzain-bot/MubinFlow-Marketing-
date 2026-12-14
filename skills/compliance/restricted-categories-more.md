@@ -206,5 +206,26 @@ Brief: "Friday Splash Brunch, bottomless bubbly, AED 395."
 - Pork, weapons, CBD and hotels: no primary rule found.
 - Whether the 2009 tobacco law reaches vapes: not resolved.
 
+## Choosing
+
+Run the decision rules in order; pick the output by the first hit
+[judgment].
+- Licensed gaming operator (GCGRA): client supplies licence and the
+  approved copy; media rules (Art 33(2), 33(7)) still apply to it.
+- Unlicensed operator, affiliate, tipster or free-to-play funnel to
+  one: do not draft, boost or link [S78].
+- Free-entry giveaway paid from the marketing budget: passes the three
+  tests on its face; the emirate permit is a separate step [S77].
+- Any charge for entry, ticket-like chance or cash payout: hold the
+  item; it is a lottery in all but name.
+- CBD, weapons, pork, religion, politics: hold the item; no primary
+  rule is carried here.
+- Hotel brunch with drinks in the hook: strip the drink wording and
+  price tie; offer a neutral concept as in the worked example.
+- Platform age-gate offered as the fix: it never cures a federal ban.
+
+Do not write that a client is compliant or approved; quote a permit
+only from the client's own document.
+
 Guidance for marketers, not legal advice. On a matter of law the system
 leaves the claim out until the client's lawyer answers in writing.

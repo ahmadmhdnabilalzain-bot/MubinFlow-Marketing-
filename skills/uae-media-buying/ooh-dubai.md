@@ -1,6 +1,6 @@
 # Outdoor in Dubai
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 Read when buying roadside, bridge, Metro, mall or airport media in
 Dubai. Permits and content rules: see
@@ -51,6 +51,60 @@ writing is left out of the plan (the safe default).
 - Shopfront signs: not paid media; one trade name, Arabic above
   English [S26].
 
+## The content guidelines, re-read 2026-12-14 [S14205]
+
+- Dubai Municipality's Advertising Content Regulation Guidelines
+  cover written content, images, logos, animations, promotional
+  displays, interactive elements and the use of landmarks and
+  symbols. The stated concerns are clarity, design quality, consumer
+  protection, public safety and respect for local identity and
+  cultural values; they take account of digital and AI-made content.
+- The guidelines are aimed at agencies, brands and service
+  providers, and the Municipality says they let content be built to
+  the approved requirements from the first design stage.
+- What was not read: the guideline text itself (the page announces
+  it; the document is obtained from the Municipality's call centre).
+  Treat any rule beyond the list above as unread [unverified]; the
+  manual table below is the nearest text that can be read.
+- Mada Media's own release (August 2026) repeats the AED 1.5 billion
+  and 683-asset figures and says the next phase speeds the move to
+  digital assets [S5].
+
+## The Out of Home manual's content table, read 2026-12-14 [S18408]
+
+The Dubai Out of Home Advertising Manual (Edition No. 2, 2024; the
+RTA and Dubai Municipality rulebook that Mada Media republishes)
+holds the content rules that are on paper today. Table 42 is headed
+as advisory, and rule 3 lets the authorities order removal of an
+offensive sign even after consent [S18408]:
+- Language: Arabic takes at least 50 per cent of the space, sits on
+  the right-hand side and above the English (rules 12 to 14).
+- Information: about 6 "bits" in each of Arabic and English; a word
+  of up to 8 letters is 1 bit, a number of up to 4 digits 0.5, a
+  logo, symbol or picture 0.5 (rule 10). One issue per sign face
+  (rule 18).
+- Moral and claims: no religious symbol against Islamic rules, no
+  immoral meaning, a decorous image (rules 15 to 17); no encouraging
+  of gambling, online gaming, lottery, explicit imagery, alcohol or
+  tobacco (rule 20); objective claims for medicines, beauty and
+  health products need scientific evidence (rule 21).
+- Road safety: no copy that imitates or instructs against a traffic
+  device, no reflectors, no large red areas if lit, no colour pairs
+  that vibrate or clash (rules 1 to 9, 22 to 26).
+- Digital faces: a static message holds at least 10 seconds, with a
+  one-second change; no cascading frames that tell a story; no more
+  than 8 different fixed messages a day; avoid white backgrounds;
+  on a fault the current ad is frozen [S18408].
+- The manual points to Dubai Decree No. 6 of 2020 for the law
+  behind it [S18408].
+
+The 2026 content guidelines add to this table; the table does not
+replace them. The guideline text is still not public: two outlets
+repeat that it is given on request through the Municipality call
+centre, 800900 [S18409]. Ask for it in writing before a Dubai
+creative is locked; the file stays [unverified] on any rule beyond
+the list above.
+
 ## How a senior plans a Dubai roadside buy
 
 1. Define the corridor by where the audience drives, not by the
@@ -70,6 +124,21 @@ writing is left out of the plan (the safe default).
    dooh-proof-of-play.md).
 6. Done when the buy sheet holds, for every face: owner, type, size,
    loop, share of voice, dates, permit expiry and rate.
+
+## Choosing
+
+- Digital unipole or bridge banner: fits several messages, day-part
+  control or a changing price or date; not a fit for one fixed
+  message held for months, where static costs less per week.
+- Static unipole: fits a single hero message and a long hold; not a
+  fit for a Ramadan promise whose date is still moving.
+- Metro and mall screens: fit footfall-led retail and commuter
+  recall; not a fit for a driver audience, who never see them.
+- Lamp-post and flag packages: fit frequency near a venue or event;
+  not a fit when the client needs proof per face and has no budget
+  for photo logs.
+- Rule: choose the corridor from where the buyer drives, then the
+  format; never start from the cheapest list [judgment].
 
 ## Judgement calls
 

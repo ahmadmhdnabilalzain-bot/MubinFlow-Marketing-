@@ -1,10 +1,20 @@
 # Audio ads: Spotify, Anghami and Amazon
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 These rows close the loudness gap listed in the sound-designer pack.
 Master each destination from the stems; one file never fits all.
 See [Amazon ads](amazon-ads.md) for Alexa and Twitch audio.
+
+## Re-read 2026-12-14 [S14479]
+Spotify's audio ad specification page and creative guide were read
+again and match: MP3, WAV or OGG, 50 MB, 44.1 kHz, 192 to 320 kbps,
+-16 LUFS plus or minus 1.5 and a -2.0 dBTP true-peak limit, 65 words for
+30 seconds, advertiser name 25 characters, long-form music ads up to 60
+seconds on direct campaigns in select markets. The Careem Ads page was
+re-read; it still names the splash screen at 100 percent share of voice
+for 3 seconds and links its creative specs behind a form. The Anghami
+figures could not be re-checked.
 
 ## Spotify (Ads Manager and direct IO) [S111][S112]
 
@@ -57,7 +67,8 @@ See [Amazon ads](amazon-ads.md) for Alexa and Twitch audio.
 - Amazon audio ad: -14 dBFS RMS; -0.2 dBFS peak.
 - Gulf radio: the station's traffic desk names it; take it in
   writing [unverified].
-- Anghami: unverified; ask.
+- Anghami: no advertiser spec page found by search on 2026-12-14
+  (only other publishers' sheets came back); unverified; ask.
 
 ## When the standard move is wrong
 
@@ -67,3 +78,35 @@ See [Amazon ads](amazon-ads.md) for Alexa and Twitch audio.
 - Passing the WAV peak check and shipping an MP3: the encoded true
   peak decides [judgment].
 - Sending one 30-second file to a 20-second slot: cut, do not speed.
+
+## Advanced methods
+1. **Master once, deliver many.** Keep a mix at -16 LUFS integrated with
+   true peak below -2.0 dBTP for Spotify; derive the Amazon version at
+   -14 dBFS RMS and -0.2 dBFS peak from the stems, not by gain.
+2. **Script to length.** Count words, not seconds: 65 words for 30
+   seconds is the ceiling; Arabic runs at a different words-per-second
+   rate, so time a read-through [judgment].
+3. **Encoded peak check.** Export the delivered MP3 and re-measure true
+   peak on the encoded file with a BS.1770 meter.
+4. **Companion image.** Build a 1:1 image at 600 x 600 minimum under 200
+   KB with the offer in 4 words.
+
+## Choosing
+- Spotify Free tier listeners in the UAE: 30-second audio with a 1:1
+  companion. Not a 60-second spot.
+- Podcast host-read: use the podcast creative guide and the CTA card.
+- Alexa or Twitch: the Amazon spec (10 to 60 seconds; Twitch 12 to 15
+  or 27 to 30).
+- Gulf radio or Anghami: ask in writing for the specification first.
+
+## Traps
+- Mastering at -14 LUFS for Spotify ads.
+- Shipping a hot WAV as an MP3 and failing the true-peak check.
+- Treating the Canvas 200 KB limit as certain; confirm.
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S14479]
+[S111] [S112] [S92].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

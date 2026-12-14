@@ -50,3 +50,24 @@ AED 40 a day, Target Cost per Result at AED 5 "to save money".
 
 Cost to the client: AED 3,000 buys a dribble of impressions and no
 learning. The expert build aims at about 70 booking requests a week.
+
+## Traps in this case
+
+- **Pangle and partners on.** For a beach-facing brand, placement
+  control keeps ads in TikTok only [S4271].
+- **A target of AED 5 "to save money".** Far under what a booking
+  costs; delivery stalls.
+- **Interests and a 5 km pin.** Narrows a small pool; broad UAE with
+  past bookers excluded learns faster.
+- **One 16:9 photo.** Vertical 1080 x 1920 video only; check the
+  Arabic safe zone.
+- **Two event sources without one ID.** Pixel and Events API need one
+  event_id or bookings count twice [S4208].
+
+## Choosing
+
+- **Maximum Results then target.** Seven days of volume first, then a
+  target at the three-day cost.
+- **Smart+ or manual.** Manual here for placement control; Smart+
+  when speed matters more than control.
+- **Budget level.** Ad group, not campaign, so the cap is visible.

@@ -72,3 +72,12 @@ with no word on insurance, and an Arabic page missing the library.
 - Let search take symptoms in both languages.
 - Translate the deep content, not only the home page chrome.
 - Check that maps and pickers show something before they load.
+
+## Suits and does not suit
+
+- Suits: a hospital group opening on the patient's sentence, with insurance in
+  its own band and search in two languages
+- Does not suit: a boutique clinic; deep content needs translating, not only
+  the home chrome
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

@@ -1,6 +1,6 @@
 # iOS attribution: AdAttributionKit and SKAdNetwork
 
-Verified: 2026-12-10.
+Verified: 2026-12-14.
 
 Use when reading iOS install and event results from paid campaigns,
 setting conversion values, or explaining delay and missing data to a
@@ -34,6 +34,14 @@ prompt are in [store-review-privacy](store-review-privacy.md).
 - A lock call finalises a window early; the same delays then apply.
   [S16]
 - Test mode (Developer Mode) cuts delay to 5 to 10 minutes. [S15]
+
+## Re-read 2026-12-14 [S14432]
+The windows (24 hours, 30 days, 60 days, 2 days), the three conversion
+windows, the 24 to 48 and 24 to 144 hour delays and the 5 to 10
+minute test delay were confirmed on Apple's pages. Added: tier 0
+sends only the first postback; AdAttributionKit keeps at most 15
+view-through impressions per publisher app, dropping the oldest;
+conversion tags tell overlapping windows apart.
 
 ## What a postback holds
 
@@ -76,3 +84,43 @@ prompt are in [store-review-privacy](store-review-privacy.md).
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Advanced methods
+1. **Value map design.** Spend the 64 fine values as bands: 0 install,
+   1 to 10 registration depth, 11 to 63 revenue bands on a log scale
+   in AED. Keep the coarse low, medium and high mapped to the same
+   ladder so the later postbacks stay readable [judgment].
+2. **Overlapping windows.** When two campaigns share an advertised
+   app, tag each with a conversion tag so the update reaches the
+   right postback [S14432].
+3. **Reconcile with a partner.** Compare the sum of SKAN or
+   AdAttributionKit installs to App Store Connect first-time
+   downloads for the same window; a gap of 20 to 40 percent is
+   typical for small apps and is a crowd-anonymity effect, not a
+   fault [judgment].
+4. **Test before spend.** Developer Mode cuts delay to 5 to 10
+   minutes; run each conversion value path once before launch
+   [S15].
+
+## Choosing
+- Many small campaigns: fewer, larger ad groups to reach higher
+  tiers. Not one ad group per creative.
+- Need fast read: lock the first window early at the answer event;
+  accept that later activity is lost.
+- App also on alternative marketplaces: AdAttributionKit; SKAdNetwork
+  is App Store only [S14].
+- Client wants user-level iOS paths: only with ATT consent and a
+  partner that says how; otherwise say they will not exist.
+
+## Traps
+- Reading postback country data as where the person lives; it is
+  the install country [S16].
+- Using SKAN-only code for a partner that expects the newer
+  framework [S17].
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S14] [S17]
+[S18] [S15] [S16] [S14432] [S19].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

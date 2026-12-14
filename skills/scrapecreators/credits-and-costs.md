@@ -1,6 +1,6 @@
 # Credits and costs
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 ## What a credit costs
 
@@ -59,6 +59,44 @@ credits, plus 20 per cent = 48, about USD 0.09 a week at the smallest
 pack's rate. The cheaper plan is to skip post-detail, since the feed
 already carries likes, comments and play counts (instagram.md).
 
+## Keys, limits and storage (pages read 2026-12-14) [S14624]
+
+- All keys of a team spend from one balance. A key's **credit limit**
+  is a cap on that key, not a separate balance; a key handed to an
+  agent or a new integration gets one. Changing the limit keeps the
+  usage so far; "reset usage" restarts the count.
+- Two different 402s: the key hit its limit
+  (`error: api_key_credit_limit_exceeded`; raise the limit or reset
+  usage) or the team is out of credits (an owner or admin buys more).
+  Buying credits does not raise a key's limit. Neither is retried.
+- `GET /v1/account/credit-balance` costs 0 credits and returns
+  `creditCount`: read it before and after a batch and compare with
+  the summed `credits_charged`.
+- Revoking a key takes effect at once; the last key of a team cannot
+  be revoked; create the new key and switch over first.
+- Data storage (owner or admin, per team): "save request parameters"
+  and "store full API responses" can each be turned off. Basic usage
+  (path, status) is still logged; old data is not deleted; some error
+  logs may still hold inputs. Turning off stored responses also stops
+  new writes to the shared cache; you can still read an older cached
+  copy with `cache_max_age`.
+- Failed requests (4xx, 5xx) cost 0 credits, so a retry costs only if
+  it succeeds.
+
+## Choosing
+
+- A key for the agency's own scheduled jobs: a limit set to the
+  month's ceiling, so a loop cannot drain the team's balance.
+- A key for any agent or tool that is not ours: the smallest limit
+  that does the job, revoked after.
+- Cache or fresh: cache (`cache_max_age` 7 days or more) for
+  competitor profiles that change slowly; fresh only for a post being
+  tracked this week.
+- A job that would pass its ceiling: stop at the ceiling and ask the
+  managing director; a top-up is a spend decision, never the agent's.
+- Machine payments (agents buying credits over 402): off. Only the
+  owner buys credits.
+
 ## Budget rules
 
 - No call without a ceiling in credits and in calls for the task.
@@ -67,3 +105,20 @@ already carries likes, comments and play counts (instagram.md).
   not start the next page.
 - Spend is recorded per client, per task and per day, from the
   `credits_charged` values, not from the estimate.
+
+## Traps
+
+Re-read 2026-12-14 [S17451][S17450][S17455]:
+
+- `cache_max_age` sets only how old a copy you accept; every value
+  reads the same cached copy [S17451].
+- Cache is rolling out endpoint by endpoint; an endpoint without it
+  always bills a live read [S17451].
+- Turning off "Store full API responses" stops new cache writes, so
+  a later cache hit may not exist [S17450].
+- Credits are one-time purchases that do not expire; prices can
+  change at any time; refunds are at the vendor's discretion
+  [S17455].
+- A retry that returns an empty page can still be charged [S17452];
+  see
+  [errors and recovery](errors-and-recovery.md).

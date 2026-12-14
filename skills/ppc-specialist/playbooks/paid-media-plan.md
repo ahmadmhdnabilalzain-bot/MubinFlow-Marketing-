@@ -61,6 +61,23 @@ per qualified result against break-even, and no money moves between
 cells mid-test. The performance lead signs the split and the test
 design.
 
+## Read on the vendor page, 2026-12-14
+
+- Learning minimums come from [bidding](../frameworks/bidding.md),
+  read there from Google, Meta and TikTok pages [S16][S75]; do not
+  restate them from memory. Google Quality Score is a diagnostic, not
+  a plan target [S18811].
+- New Search campaigns include Search partners by default; the plan
+  states partners on or off per campaign with its reason [S18805]. The
+  plan lists auto-apply recommendations as off unless signed
+  [S18804]. See [tools](../tools.md) for the Google settings read.
+- Display Expansion on Search moves to channel prioritization in
+  February 2027 (tiers from October 2026): a plan that runs past that
+  date names the Display share it accepts [S18807].
+- LinkedIn minimum daily budget is read in
+  [LinkedIn](linkedin.md); the cost-floor ratio in the next section is
+  [judgment].
+
 ## Decision points
 
 - Monthly media under AED 8,000: one platform plus brand search only
@@ -114,5 +131,7 @@ About half a day for a new client; two hours for a quarterly update.
 - Options rejected, one line each: fits every plan
   ([record](../library/m17/options-rejected-record.md)). A full paper
   fits only a contested budget.
+- Partners and auto-apply set in the plan: fits every Google line.
+  Left to defaults: fits none, since defaults include partners [S18805].
 - Signed-off plan, then release: always; the plan never launches by
   itself.

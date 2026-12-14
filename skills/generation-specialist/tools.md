@@ -103,3 +103,30 @@ Designer's pack. For speech to camera the voice is made first (Route A).
 - Reads a model's mind: you cannot see a seed on most models [S23].
 - Guarantees a label, a count, a timing or a likeness.
 - Removes a provenance mark; never attempted.
+
+## Choosing
+
+Pick the tool by the asset and the job:
+
+- A picture, a film or a variant: the Higgsfield interface, with the
+  plan's route and estimate; the model comes from `choose-the-model`.
+- A voice, a sound effect or a music bed with Arabic or exact lines:
+  ElevenLabs, tested on the exact line first.
+- A check of a result (frames, boundaries, transcript, loudness): the
+  host's analysis; it reads data, not taste.
+- A finish (cut-out, relight, colour): the named role's pack; not
+  a generation.
+- Animated vector for a page: Lottie (`library/d35/vector-animation-
+  lottie.md`); exact text variants by code
+  (`library/d35/code-rendered-video-remotion.md`).
+- Near alternative: another vendor's tool. Only through
+  `frameworks/tools-outside-the-route.md` with a reason in the plan.
+
+## Decision rule
+
+Name the tool and the call in the plan. A call the plan does not name
+is not made. A tool the page says does nothing (the last section) is
+not promised to a client.
+
+Vendor settings read on 14 December 2026, with source ids, are in
+[vendor read, December 2026](library/d35/vendor-read-2026-12.md).

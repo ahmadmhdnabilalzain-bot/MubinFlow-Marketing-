@@ -1,6 +1,6 @@
 # noon ads
 
-Verified: 2026-12-10 on noon's ads support pages. noon changes ad
+Verified: 2026-12-14 on noon's ads support pages. noon changes ad
 tools often (its release notes show a change every few months): re-read
 the page before a client document. Basics and the break-even sum are in
 [marketplace advertising](marketplace-advertising.md).
@@ -22,6 +22,13 @@ the page before a client document. Basics and the break-even sum are in
 - **Managed display and offsite**: managed display needs a minimum
   spend of USD 1,500 in the UAE; offsite solutions cover
   CRM and push, social and above-the-line. [S40]
+
+## Re-read 2026-12-14 [S14457]
+
+Bidding, daily budget, attribution and self-serve pages were read again
+and match; the relevance page text is unchanged. The noon fee pages
+for FBN did not load; the FBP fee page did and matches the referral
+table in marketplace-listings [S16626].
 
 ## How a winner is chosen
 
@@ -89,3 +96,38 @@ the page before a client document. Basics and the break-even sum are in
 - Auto targeting left on for months with no negative terms.
 - Brand Ads sold to a reseller who lacks brand access.
 - A sale event with budgets raised on campaigns below target.
+
+## Advanced methods
+1. **Relevance repair before bid.** For a campaign with high impressions
+   and low clicks, fix the title, image, rating or delivery model
+   first, then re-read ad rank; a stronger page lifts rank without a
+   higher bid [S41].
+2. **Bid ladder.** Start at the recommended bid (70th percentile),
+   test one step down for a week; keep the lower bid if cost of sale
+   improves without loss of share [S25][judgment].
+3. **Budget recovery rule.** On "Budget Exhausted" raise by 40 per
+   cent only if return exceeds target; otherwise fix targeting [S47].
+4. **Sale preparation.** Build the event rule two weeks ahead; limit
+   it to campaigns that met the return target in the last 14 days.
+
+## Choosing
+- Single product, new: product ads, auto targeting with down-only
+  dynamic bidding.
+- Brand with several products: brand ads (standard or carousel) with
+  Request Brand Access completed first.
+- Cheap item: lower bid ceiling at 5 per cent of price [S47].
+- Seasonal peak: sale event optimizer, with a ceiling on up-and-down
+  bidding.
+
+## Traps
+- Judging a campaign at day 3; wait 7 days (product) or 14 (brand).
+- Letting auto targeting run with no negatives.
+- Assuming billing weeks follow calendar weeks; they run Wednesday to
+  Tuesday [S44].
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S40] [S26]
+[S42] [S44] [S14457] [S41] [S25] [S47] [S48] [S46] [S45] [S50] [S43] [S49].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

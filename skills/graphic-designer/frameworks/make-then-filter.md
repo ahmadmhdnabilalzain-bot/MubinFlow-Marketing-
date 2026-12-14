@@ -1,5 +1,7 @@
 # Make first, then filter
 
+Verified: 2026-12-14
+
 Use at the start of every piece that is more than a resize, and again
 when two or more candidates exist and one must be chosen. It is the
 designer's share of the routine in [taste](../../taste/SKILL.md): the
@@ -156,3 +158,24 @@ feed post and its story.
 - Reading the checklists first "to save time". It costs the idea.
 - Copying a study's composition. Take the kind of move; the design
   belongs to its maker.
+
+## Choosing
+
+- A new piece beyond a resize: make first, then filter. Not the
+  checklist first, which yields the category average.
+- A signed template, a resize or a fix the review spells out: do it
+  directly. Near alternative: a short note of the idea sentence for
+  the record.
+- Two candidates to pick between: the six questions, naming a pick and
+  a runner-up with the question that separated them.
+- A client who wants safe: show the safe route and one that passes the
+  swap test, so the choice is theirs to make through the Director.
+
+## Traps
+
+- Filtering during making: a rule applied at the first sketch kills
+  the route before anyone sees it.
+- An idea sentence that describes the style ("premium and modern")
+  and fails the picture test.
+- Eight routes that differ only in colour; vary the hero, device or
+  borrowed code.

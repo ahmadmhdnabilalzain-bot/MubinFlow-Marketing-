@@ -1,6 +1,6 @@
 # Playbook: plan a hero film
 
-Verified: 2026-12-11
+Verified: 2026-12-14
 
 ## Trigger
 
@@ -128,3 +128,24 @@ announcement, never on a date set before it.
 
 A full day for the plan with previs; a half day when the look is
 already set by an earlier film.
+
+## Traps
+
+- Planning 90 seconds on an estimate that covers 20 shots at two
+  attempts; plan 60 and let the master be shorter.
+- Promising 4K without the written request (4dc) and the cost.
+- A hero film with one idea per chapter but no turn.
+- A real person's likeness generated "for speed".
+
+## Choosing
+
+- **60 seconds** fits an estimate of about 20 shots at two attempts;
+  **90 seconds** fits 32 shots at two attempts; the chapter structure
+  below fits either.
+- **Film the face** fits a real person on camera; **a stand-in with
+  consent rows** fits a role that need not be that person; a generated
+  likeness of a real person is never chosen.
+- **4K** fits a YouTube master that was asked for in writing; **1080**
+  fits the rest.
+- **No outcome claim** fits a regulated client; the plan goes to the
+  client's own release, never "cleared".

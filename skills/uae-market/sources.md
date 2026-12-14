@@ -758,3 +758,234 @@ Retrieved 2026-12-06. Quotes are at most 25 words.
 - tier: S
 - supports: General Authority of Islamic Affairs set Friday prayer at exactly
   12.45pm from 2 January 2026, replacing 1.15pm
+
+## S14200
+- title: Dirham - the UAE's national currency
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/finance-and-investment/the-uae-national-currency
+- published: 2026-11-03
+- retrieved: 2026-12-14
+- tier: P
+- supports: new dirham symbol of 27 March 2025; AED official, Dh
+  unofficial; coins; misuse penalties
+
+## S14201
+- title: Register for VAT
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/finance-and-investment/taxation/vat/valueaddedtaxvat
+- published: 2026-12-14
+- retrieved: 2026-12-14
+- tier: P
+- supports: VAT introduced 1 January 2018 at 5 per cent
+
+## S14202
+- title: Registration for VAT
+- publisher: Federal Tax Authority
+- url: https://tax.gov.ae/en/taxes/Vat/vat.topics/registration.for.vat.aspx
+- published: 2026-12-14
+- retrieved: 2026-12-14
+- tier: P
+- supports: mandatory AED 375,000 and voluntary AED 187,500
+  thresholds; 30-day test
+
+## S14203
+- title: Consumer protection
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/justice-safety-and-the-law/consumer-protection
+- published: 2026-12-14
+- retrieved: 2026-12-14
+- tier: P
+- supports: Federal Decree-Law 5 of 2023 amending Law 15 of 2020;
+  Arabic invoice; Cabinet Resolutions 56 and 57 of 2024 on
+  telemarketing
+
+## S14204
+- title: TDRA expands number portability to 800 toll-free numbers
+- publisher: Zawya (TDRA press release)
+- url: https://www.zawya.com/en/press-release/government-news/tdra-expands-number-portability-services-to-include-the-800-toll-free-numbers-mwxnvpv4
+- published: 2024-01-01
+- retrieved: 2026-12-14
+- tier: P
+- supports: TDRA mobile portability since 2013 with over 2 million numbers
+  ported; fixed (2021) and 800 portability; conditions for porting
+
+## S14205
+- title: How to switch mobile network providers without changing your number
+- publisher: Gulf News
+- url: https://gulfnews.com/living-in-uae/telephone-internet/how-to-switch-mobile-network-providers-in-the-uae-without-changing-your-number-1.500017739
+- published: 2026-12-14
+- retrieved: 2026-12-14
+- tier: S
+- supports: portability covers 050, 052, 054, 055, 056 and 058; porting
+  usually takes one to two working days
+
+## S14206
+- title: UAE residents to ring in 2027 with a three-day weekend
+- publisher: The National
+- url: https://thenationalnews.com/news/uae/2026/08/12/uae-residents-to-ring-in-2027-with-three-day-weekend-as-holiday-dates-revealed
+- published: 2026-08-12
+- retrieved: 2026-12-14
+- tier: S
+- supports: 2027 expected dates: 1 Jan holiday, Ramadan 8 Feb, Eid Al Fitr 9
+  Mar for three or four days, Eid Al Adha 15 to 18 May, Hijri New
+  Year 6 Jun, Prophet's Birthday 14 Aug, National Day 2 and 3 Dec;
+  school year 31 Aug 2026 to 2 Jul 2027
+
+## S14207
+- title: UAE Arabic Language Law: 10 key sectors and what it means
+- publisher: Khaleej Times
+- url: https://www.khaleejtimes.com/uae/uae-draft-arabic-language-law-explained
+- published: 2026-05-28
+- retrieved: 2026-12-14
+- tier: S
+- supports: draft Arabic language law approved for drafting in 2026;
+  feasibility study; ten areas; Arabic-speaking staff; penalties and
+  incentives not yet specified; Article 7 of the Constitution
+
+## S14208
+- title: CBUAE framework for short-term lending (Circular 3 of 2023)
+- publisher: Hadef and Partners
+- url: https://hadefpartners.com/news-insights/insights/the-central-bank-of-the-uae-issues-its-regulatory-framework-for-short-term-lending/
+- published: 2024-01-01
+- retrieved: 2026-12-14
+- tier: S
+- supports: CBUAE Circular 3 of 2023, effective 27 December 2023: short-term
+  credit including BNPL needs a Restricted Licence or a licensed
+  partner; interest-free instalments over under 12 months
+
+## S14209
+- title: MoF announces extension of Small Business Relief until 31 December 2029
+- publisher: Ministry of Finance
+- url: https://mof.gov.ae/en/news/ministry-of-finance-announces-extension-of-small-business-relief-for-corporate-tax-purposes-until-31-december-2029/
+- published: 2026-08-07
+- retrieved: 2026-12-14
+- tier: P
+- supports: Ministerial Decision 131 extends Small Business Relief (revenue up
+  to AED 3 million) to tax periods ending on or before 31 December
+  2029
+
+## S14210
+- title: Corporate Tax: Small Business Relief
+- publisher: Federal Tax Authority
+- url: https://tax.gov.ae/en/taxes/corporate.tax/corporate.tax.topics/small.business.relief.23.aspx
+- published: 2026-12-14
+- retrieved: 2026-12-14
+- tier: P
+- supports: FTA worked example: revenue above AED 3 million in the prior
+  period removes eligibility
+
+## S14211
+- title: Google Fonts METADATA.pb for Arabic families (ofl directory)
+- publisher: Google Fonts repository on GitHub
+- url: https://github.com/google/fonts/tree/main/ofl
+- published: 2026-12-14
+- retrieved: 2026-12-14
+- tier: P
+- supports: licence OFL, weights, variable axes and subsets of Cairo, Tajawal,
+  Almarai, IBM Plex Sans Arabic, Noto Sans Arabic, Readex Pro,
+  Amiri, El Messiri, Noto Kufi Arabic, Noto Naskh Arabic; Changa,
+  Reem Kufi, Mada, Lalezar OFL
+
+## S19900
+- title: Regulatory Policy, National Numbering Plan, version 5.3
+- publisher: Telecommunications Regulatory Authority (TDRA)
+- url: https://tdra.gov.ae/-/media/About/regulations-and-ruling/EN/National-Number-Plan-pdf.ashx
+- published: 2015-06-03
+- retrieved: 2026-12-14
+- tier: P
+- supports: mobile format 0 5 Z plus 7 digits; fixed 0 Y plus 7 digits;
+  area codes 2, 3, 4, 6, 7, 9; blocks of 10,000 to 100,000 numbers; no
+  prefix-to-operator table
+
+## S19901
+- title: TDRA: 1.7 million mobile numbers ported between service providers
+- publisher: TDRA
+- url: https://tdra.gov.ae/en/media/press-release/2021/tdra-1-7-million-mobile-numbers-ported-between-service-providers
+- published: 2021-10-12
+- retrieved: 2026-12-14
+- tier: P
+- supports: portability covers 050, 052, 054, 055, 056, 058; approvals
+  under an hour for most requests; revert within 3 working days or a
+  month
+
+## S19902
+- title: Talabat Holding plc statement on the voluntary public takeover offer
+  for Delivery Hero SE by Uber
+- publisher: talabat (press release, via ent.news copy)
+- url: https://ent.news/2026/7/853.pdf
+- published: 2026-07-16
+- retrieved: 2026-12-14
+- tier: P
+- supports: Delivery Hero holds 80 per cent of talabat; Uber takeover offer
+  for Delivery Hero expected to complete in second half of 2027; talabat
+  listing unchanged; over 7 million monthly customers, December 2025
+
+## S19903
+- title: e& completes sale of 12.5% stake in Careem Technologies to Uber
+- publisher: Aletihad
+- url: https://en.aletihad.ae/news/business/4683642/e--completes-sale-of-12-5--stake-in-careem-technologies-to-u
+- published: 2026-08-06
+- retrieved: 2026-12-14
+- tier: S
+- supports: sale completed, e& 37.53 per cent from 31 July 2026; Careem
+  Technologies runs food, grocery, wallet; put and call options 2031-2032
+
+## S19904
+- title: noon Food partner page (commissions, onboarding)
+- publisher: noon
+- url: https://food-partners.noon.com/
+- published: 2026-12-14
+- retrieved: 2026-12-14
+- tier: P
+- supports: 25 per cent commission shown against a 30 per cent industry
+  average; 0 per cent on self-pickup; go-live within 48 hours; 26,000
+  partners and 4 million shoppers claimed by noon; document checklist
+
+## S19911
+- title: GITEX GLOBAL 2027 announcement (organiser's post on X, 6 Dec 2026)
+- publisher: GITEX GLOBAL (Dubai World Trade Centre)
+- url: https://x.com/GITEX_GLOBAL/status/2129643936092500174
+- published: 2026-12-06
+- retrieved: 2026-12-14
+- tier: P
+- supports: GITEX GLOBAL 2027 on 6 to 9 December 2027 at Dubai Exhibition
+  Centre, Expo City Dubai; text seen in search results only, the post
+  page was not opened; gitex.com/about, opened, still shows 2026
+
+## S19930
+- title: Online Supplier Registration Guideline
+- publisher: Abu Dhabi Government Procurement Gate (ADGPG), Department of
+  Government Support
+- url: https://adgpg.gov.ae/-/media/Project/AlMaqtaa/AlMaqtaa/Publication/Files/Online-Supplier-Registration-Guideline.pdf
+- published: 2023-06-19
+- retrieved: 2026-12-14
+- tier: P
+- supports: Abu Dhabi supplier registration through ADGPG; needs trade
+  licence, tax certificate, bank letter with IBAN, authorisation letter,
+  ICV certificate if applicable
+
+## S19931
+- title: The National In-Country Value (ICV) Program
+- publisher: UAE government portal (u.ae)
+- url: https://u.ae/en/about-the-uae/strategies-initiatives-and-awards/strategies-plans-and-visions/industry-science-and-technology/the-national-in-country-value-icv-program
+- published: 2024-12-30
+- retrieved: 2026-12-14
+- tier: P
+- supports: ICV run under the Ministry of Industry and Advanced Technology;
+  certifying bodies authorised by MoIAT; certified companies gain
+  advantages in tender awards by ICV score
+
+## S19932
+- title: Internet Guidelines (prohibited content categories, VoIP and
+  VPN notes, allowed VoIP list)
+- publisher: Telecommunications and Digital Government Regulatory
+  Authority (TDRA)
+- url: https://tdra.gov.ae/en/about/tdra-sectors/information-and-digital-government/departments/policy-and-programs-department/internet-guidelines
+- published: 2026-12-14
+- retrieved: 2026-12-14
+- tier: P
+- supports: voice and video calls are VoIP, a regulated activity, to be
+  provided by licensed providers or in collaboration with them;
+  licensees must block non-compliant VoIP; TDRA may grant exemptions;
+  allowed list names Microsoft Teams, Zoom, Google Meet (meeting only),
+  Webex, Slack, BOTIM and others and does not name WhatsApp

@@ -146,3 +146,29 @@ answer by a given time.
 - Joke or quote a verse back: a sacred text is not a retort.
 
 Example: [verse on a sale post](../examples/religion-error-post-nahla.md).
+
+## Advanced method: whose error, in two lines
+
+Before any move, write two lines in the log: "The error is the post
+because X" or "The error is in the comments because Y", with the
+evidence. This decides who moves (the client on the post, the
+moderator on the comments) and stops the common slip of moderating
+the critics of a client's own mistake. You do not rule on the verse.
+
+## Traps
+
+- Replying with a verse or a joke.
+- Improvising Arabic at night.
+- Hiding polite criticism of a client's own post.
+- Deleting the post without the client's written decision.
+- Leaving paid promotion running on a post under criticism.
+
+## Choosing
+
+- The post places scripture beside a price: the post is the error.
+  Client decides in writing: edit, remove or leave.
+- A comment that insults the faith: hide on sight, tell the Account
+  Manager. Not reply.
+- A scholar named as approving: do not confirm or deny. Refer.
+- Eve of Ramadan with the Arabic Editor off: the approved night line
+  only. Not new Arabic.

@@ -160,3 +160,39 @@ Each of these passes on evidence:
 
 Up to five pages and their Arabic twins; an assessment of two to four
 pages.
+
+## Method of a senior, in order
+
+Verified: 2026-12-14. Rules of thumb are [judgment] unless tagged.
+1. **Sample by money first.** Read the pages that carry the offer
+   (service, price, booking, checkout) before the story pages; a
+   fault on a checkout page costs more than one on "about us".
+2. **Read the same fact on every page.** Name, phone, hours, price:
+   the same string in the title, header, footer and profile.
+3. **Phone view before desktop.** Most UAE visits are on a phone; a
+   fault seen only there still counts. Say which view you read.
+4. **Compare the Arabic twin by units of meaning**, not by length:
+   an Arabic page can be shorter and complete.
+5. **Stop at the pattern.** Three of one kind on a page is a
+   pattern; report the pattern and one example.
+
+## More traps
+
+- An Arabic page that is English text under an Arabic address.
+- A language switch that sends the visitor to the home page.
+- A machine-translated tell counted as a spelling fault.
+- The sheet's absence turned into a rule: digits and names are
+  "no sheet yet", never faults.
+- An assessment that names the competitor's faults: only the
+  client's own pages are read.
+
+## Choosing: what to put first
+
+- A level 1 to 3 fault on a page that sells: first, with the fix.
+  Why not by page order: the reader acts on the first three lines.
+- Many level 4 faults of one kind: one finding for the pattern.
+  Why not one line each: the list hides the cause.
+- A fault only the client can settle (a name's spelling): in
+  "Not assessed" with who settles it. Why not guess: no sheet exists.
+- Praise: only for a checked strength, named. Why not a general
+  "good Arabic": it cannot be shown.

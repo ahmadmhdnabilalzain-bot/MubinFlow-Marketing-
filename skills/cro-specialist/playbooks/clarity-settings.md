@@ -1,6 +1,8 @@
 # Playbook: Microsoft Clarity, set up, mask, read
 
-Verified: 2026-12-13
+Verified: 2026-12-14. Masking modes, default Balanced, admin-only masking
+and the no-retroactive rule re-read on Microsoft's masking page [S4202];
+retention from the FAQ [S18133]. Not run: no Clarity project here.
 
 ## Trigger
 
@@ -80,7 +82,12 @@ the person who can edit the site, and the question to answer.
 - Default: segment converters against non-converters on one page.
 - Trap: choosing the odd recording; patterns need counts. Write the
   count, not the anecdote.
-- Retention and storage limits: [unverified]; read the project page.
+- Retention, read 2026-12-14 from Clarity's FAQ [S18133]: recordings
+  are kept 30 days; favourited recordings and a randomly selected
+  sample are kept up to 9 months; labels are kept up to 9 months, up to
+  1,000 labels a project; Clarity says it applies no sampling and no
+  traffic limit and is free. So favourite the recordings that back a
+  finding the day you watch them, or the evidence is gone in a month.
 
 ## 7. Copilot, integrations and export
 
@@ -89,6 +96,37 @@ the person who can edit the site, and the question to answer.
 - Connect Google Analytics 4 only where consent covers both
   [unverified]. Data export and API limits: read the vendor page
   before relying on bulk export [S4201].
+
+## Heatmap details, re-read 2026-12-14 [S4203]
+
+- Maps are built from sessions already collected, in seconds, with no
+  minimum traffic [S4203]. No minimum is not the same as reliable: keep
+  the few-hundred-sessions rule here.
+- Click maps count clicks on elements, not screen position, so they stay
+  accurate across viewport sizes and responsive layouts [S4203]. A map
+  from a desktop width is not a phone map; filter by device.
+- The URL-parameters toggle matters: on, the map matches the URL and its
+  parameters exactly; off, it matches every URL starting with the value
+  [S4203]. For campaign pages with UTM tags, turn it off or each tagged
+  URL gives a thin map.
+- Maps can be made for one page or a group of pages [S4203].
+
+## Choosing
+
+- Question about a call to action: click map, mobile and desktop apart.
+- Question about page length or order: scroll map on the page group.
+- Question about what converters did: conversion map plus a recording
+  sample of converters.
+- Clinic or finance client: Strict masking, event tags only, no
+  recordings of the booking confirmation.
+- Under a few hundred sessions a month on the page: skip maps; run
+  five-user tests instead.
+
+## More traps
+
+- UTM-tagged landing URLs splitting one page into many thin maps.
+- Calling a cold map "ignored" when the element is below the fold.
+- Reading a heatmap as the reason; it shows where, not why.
 
 ## Quality gate
 

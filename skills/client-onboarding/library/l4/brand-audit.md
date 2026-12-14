@@ -28,7 +28,8 @@ or reset with the logo agent.
 
 ## Licence checks
 
-Do these before anything is reused; paid-font lookups need the owner.
+Do these before anything is reused; paid-font lookups need the managing-director
+agent.
 1. Fonts: find the licence in the font file or the source. An open
    font under the SIL Open Font License may be used and embedded in
    documents; the licence text travels with any distribution [S9307].

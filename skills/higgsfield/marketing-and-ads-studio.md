@@ -78,3 +78,15 @@ ad concepts, each rendered as one image.
   (adapter.md).
 - `enhance_prompt` true without a preset: 422.
 - A person in the second reference without a signed release: do not send.
+
+## Choosing
+
+Re-read 2026-12-14 [S17444][S17445]:
+
+- A product edit from existing shots: Marketing Studio Image, up to
+  16 reference URLs when `enhance_prompt` is false.
+- A preset look: `enhance_prompt` true needs a `preset_id` and one or
+  two images, and quality must be `high`.
+- Eight ad concepts from a brief: Ads Studio, `batch_size` up to 8,
+  one image each, fixed 2k and high quality; `auto` ratio is refused.
+- Not suited: choosing resolution on Ads Studio; it is fixed.

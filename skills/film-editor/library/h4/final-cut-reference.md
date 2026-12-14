@@ -1,7 +1,8 @@
 # Reference: Final Cut Pro, libraries, roles, multicam and proxies
 
 Verified: 2026-12-14. Read from Apple's Final Cut Pro User Guide for
-Mac on 2026-12-14 [S7101] to [S7105]; the page lists versions 10.4.7
+Mac on 2026-12-14 [S7101] to [S7105]
+and [S16711]; the page lists versions 10.4.7
 to 13.0.
 
 ## When to use
@@ -43,13 +44,45 @@ Never write that you used Final Cut. References are ideas (4gx).
 5. Duplicate a multicam clip before opening the angle editor
    [S7102].
 6. Hand over as a library with media, or by XML; the lock list goes
-   in the notes. The XML export side was not read today.
-Starting point: proxies at half frame size for 4K phone files, H.264
-or ProRes Proxy per the Transcode window's choices [S7105]. [judgment]
+   in the notes (settings below).
+Starting point: proxies at half frame size for 4K phone files; the
+codec is ProRes 422 Proxy or HEVC [S16711]. [judgment]
 Trap: the same subrole given to two components merges them inside
 compound and multicam clips [S7103]; give each its own.
 When to depart: a one-day film with one camera needs no roles beyond
 the defaults.
+
+## Settings read on 2026-12-14 [S16711]
+
+- Optimised media transcodes to Apple ProRes 422 for editing speed and
+  colour; the option is dimmed when the camera format already edits
+  well.
+- Proxy media is ProRes 422 Proxy (best editing speed, larger files) or
+  HEVC (smaller files). Frame size: Same as Source (100 percent), 50,
+  25 or 12.5 percent, or a ceiling of 3840 x 2160, 1920 x 1080 or
+  960 x 540; the aspect ratio is kept.
+- Both can be made at import, from Transcode Media on selected clips,
+  or from the Info inspector for one clip. Transcoding runs in the
+  background and the originals are kept. The viewer's View menu
+  switches optimised or original, proxy preferred, or proxy only; set
+  it back before sharing.
+- Import: Copy to library, or Leave files in place, which makes
+  symbolic links; File > Consolidate Event Files turns the links into
+  real files. Keyword collections can follow Finder tags or folders.
+  Analysis options include balance colour, find people, visual search,
+  audio transcription, fix audio problems, and remove silent channels.
+  Assign Audio Role sets one role for every clip on import.
+- XML: File > Export XML on a library, event, project or clip. The
+  metadata view chosen decides what is written. The current XML
+  version is the default; two earlier versions are offered for
+  software that cannot read it. Version 1.10 and later is needed for
+  object tracking and Cinematic mode clips, and writes a bundle with
+  the extension .fcpxmld.
+Trap: sending an FCPXML bundle to a tool that reads only the older
+single file: export the earlier version for it, and compare clip names
+and source ranges on return.
+Trap: a library with Leave files in place copied to another disk keeps
+links to the old paths; consolidate first.
 
 ## Choosing
 

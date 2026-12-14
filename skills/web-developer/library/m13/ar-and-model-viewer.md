@@ -99,3 +99,9 @@ scanning or modelling service (nothing bought here).
 - Poster and `alt` set; the 1 MB script loads late.
 - GLB inside the weight budget; `ios-src` present only if needed.
 - Desktop and non-AR phone show a 3D viewer, not an empty box.
+
+## Choosing
+
+- **model-viewer with AR, or R3F**: model-viewer for one object seen in
+  the room; R3F only if the page is itself 3D or the product is
+  configured. Does not fit a desktop-heavy audience.

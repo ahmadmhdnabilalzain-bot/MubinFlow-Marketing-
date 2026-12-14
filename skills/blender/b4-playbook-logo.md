@@ -66,3 +66,19 @@ with English and Arabic lock-ups, as alpha clips.
 - Edge fringes: alpha premultiplied twice; check the matte.
 - Arabic letters unjoined: a raw string in a text object.
 - Colour shift: the view transform changed the brand colour.
+
+## Choosing
+
+Deepened 2026-12-14.
+
+- A flat brand mark that must stay exact: extrude the client's
+  vector and check the overlap in front view; not a re-drawn
+  "close enough" copy.
+- Arabic in the mark: the shaped outlines route
+  (three-d-arabic-text.md); not a text object with a raw string,
+  which leaves letters unjoined.
+- A sting for editors: PNG sequence or ProRes 4444 with alpha;
+  not an H.264 on black.
+- A short title card with no depth: motion design (design in
+  Remotion or HyperFrames); not Blender, whose gain is lighting and
+  depth.

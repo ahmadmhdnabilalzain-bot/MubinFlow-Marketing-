@@ -76,3 +76,42 @@ a photo for 90 days; the row holds the handle, date and screenshot.
 
 Weekly scan ten minutes; each new advocate fifteen; quarterly review
 thirty.
+
+## Platform rules that touch advocates (read 2026-12-14)
+
+- Paid or gifted posts carry the paid partnership label; the brand
+  approves the first tag and the label shows without its name until
+  it does [S15053].
+- Reposting an advocate's post to the feed without material edits is
+  not recommended to strangers; reshare to followers or stories
+  [S15052].
+- UAE advertiser permit rules for creators change; the agency states
+  none here. Ask the client for the permit position before any gift is
+  tied to a post, and see [UAE](../uae.md).
+
+## Advanced method: the register review
+
+Each quarter read the register with three columns: gave (posts,
+answers), got (thanks, early sight, gifts), and risk (open complaint,
+paid link to a rival, consent expired). An advocate who gave a lot and
+got nothing is the one to thank in person; one who got a gift and
+posted nothing is dropped. Consent that has expired is removed from
+use that day.
+
+## Traps
+
+- A gift offered "for a post".
+- Using an advocate's story without consent for each use.
+- Treating a critical advocate as a lost one.
+- An advocate who is staff or a relative of staff.
+
+## Choosing
+
+- A fan with three positives in 60 days: public thanks and a private
+  line. Not a contract.
+- A fan with a large audience who wants money: hand to a paid creator
+  brief. Not this programme.
+- A client with no budget: early sight and a named contact cost
+  nothing. Not a discount.
+- Regulated clients: advocates may not talk outcomes. Not testimonials
+  about results.

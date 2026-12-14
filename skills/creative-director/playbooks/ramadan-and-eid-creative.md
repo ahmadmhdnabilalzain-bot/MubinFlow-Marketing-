@@ -108,3 +108,34 @@ part; the production plan is separate.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+
+- Gather, give, reflect or prepare (step 2): pick by what the brand
+  sells and the client's goal. Gather fits food and hospitality;
+  give fits banks, clinics and utilities; reflect fits services and
+  education; prepare fits retail and gifting. Near alternative, two
+  roles at once: why not, the month then has no idea.
+- Big idea film versus a native always-on set: a film fits a client
+  with a production budget and a platform idea; the always-on set fits
+  a small budget and many posts. Say which in the brief.
+- Locked by the end of November for a February start [judgment]: fits
+  all; a late brief shrinks to a native set and a staged Eid switch.
+- Eid switch staged in two versions, released on the announcement
+  evening: fits every brand with an Eid asset.
+
+## What the sources add, read 14 Dec 2026
+
+- Vendors say to plan early: TikTok, a month ahead; Snap, early
+  [S51][S55]. Both guides are vendor-commissioned; use them for timing,
+  not for effect sizes.
+- The government's Ramadan page lists fasting, greetings and traditions
+  [S34]; the advertiser permit and media content standards apply to
+  paid social content [S50][S56][S31].
+
+## More traps
+
+- Reusing last year's calendar dates; Ramadan moves by about ten or
+  eleven days earlier each year [judgment].
+- A seasonal brief that skips the cultural review step.
+- An Eid asset scheduled instead of staged.

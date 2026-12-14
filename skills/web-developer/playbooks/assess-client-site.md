@@ -148,6 +148,21 @@ than every service page.
 - No result is guaranteed.
 - Three to eight findings; no filler to reach three.
 
+## Choosing
+
+- **Outside-in assessment** (this playbook): a new client, signed brief,
+  no back-end access. Judges weight, failure modes, measurement and
+  who holds the keys.
+- **Full audit with access**: only after access is granted; it adds
+  server logs, tag configuration and database health. Near alternative
+  to a re-run of this playbook; do not claim its findings from outside.
+- **Skip the grade test** for a one-page site with one owner; the
+  coverage section is enough.
+- **Hand a finding to another maker** when it is words, design or
+  ranking: name the maker in one line and stop.
+- Decide by the access held on the day, and mark each finding with it.
+  [judgment]
+
 ## Failure modes
 
 - **Claiming a view you did not take.** "The checkout is smooth" when

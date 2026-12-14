@@ -1,6 +1,6 @@
 # Playbook: write the production plan
 
-Verified: 2026-12-11
+Verified: 2026-12-14
 
 ## Trigger
 
@@ -138,3 +138,28 @@ post; the client releases (LEDGER 4a).
 
 An hour for a short piece with one destination; half a day for a set;
 a day for a campaign's pieces planned together.
+
+## Traps
+
+- Writing the plan after the first call: the steps then record spend that
+  was never decided.
+- A plan that lists attempts with no per-class need: every shot class has
+  its own attempt count (see [takes and attempt
+  budget](../frameworks/takes-and-attempt-budget.md)).
+- Scoring your own plan: the recorded score is the `creative-director`'s.
+- A route that no step covers, found on the shoot day.
+
+## Choosing
+
+- **Return to you** fits an average under the bar or a line at 3 or
+  below; **sign off** fits 90 for the leading piece and 85 for the rest.
+- **Cut a class's shots or change the estimate** fits steps above the
+  estimate; trimming attempts below a class's need is rejected because it
+  moves the cost into rework.
+- **Change the route to filmed or composite** fits a part a model cannot
+  hold (a real face, a label); **keep it generated** fits scenery and
+  mood.
+- **Add consent and likeness rows** fits any real person; **no plan** is
+  the answer when they cannot be had.
+- **Stop and ask** fits a host with no estimate; guessing one is the
+  rejected alternative.

@@ -1,6 +1,6 @@
 # E-invoicing: what changes for an agency's invoices
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 Use when the agency or a client asks when electronic invoicing starts,
 who must comply, or what it changes for retainers, media pass-through,
@@ -122,10 +122,34 @@ and the Ministry's own news page; the dates have moved once already.
   for the provider deadline only [S153]. Watch the Ministry page; see
   [change watch](change-watch.md).
 
-## Penalties
+## Penalties (read 2026-12-14 from the Ministry's news page)
 
-Penalty provisions exist for people who must comply; no figure was read
-[S150]. Quote none.
+- A new Cabinet Decision replaces Cabinet Decision 106 of 2025
+  [S14204]. For an issuer or recipient that has not implemented the
+  system: AED 5,000 for the first violation, then AED 5,000 for each
+  month or part of a month it continues, with a ceiling of AED 50,000
+  in any twelve consecutive months [S14204].
+- The penalty for failing to tell the Authority of a system failure
+  was removed; where one person is issuer, recipient or both for the
+  same violation, only one penalty is imposed [S14204].
+- The decision number and text were not opened; the news page is the
+  source. A press summary names it Decision 173 of 2026
+  [unverified]. Quote the figures with their date and say the
+  accountant confirms them.
+
+## Choosing
+
+- Agency below AED 50 million: plan the supplier side now, the
+  issuing side for the 2027 dates; fits an agency that books media
+  as agent. Not a fit when it books as principal, where gross revenue
+  may cross the line: the accountant states the band first.
+- Appoint an ASP early: fits an agency with a large client in the
+  first phase that will reject non-compliant invoices; not a fit
+  until the accountant confirms the band and the ASP's accreditation
+  on the Ministry's list.
+- Parallel run: fits any agency with more than a handful of invoices
+  a month; skip only for a one-person studio with no media
+  pass-through.
 
 Guidance for marketers, not legal advice. On a matter of law the system
 leaves the claim out until the client's lawyer answers in writing.

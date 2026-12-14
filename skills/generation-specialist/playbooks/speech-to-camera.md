@@ -85,6 +85,19 @@ where one exists, consent on file for any real face or voice, the
    the dress is as specified. The reviewer uses a timed transcript and
    frames, and the lip-sync measure decides where the viewer is unsure.
 
+## Choosing
+
+- Voice over the next shot, hands out of frame: the safe shape; no lip
+  sync needed.
+- Route A (voice first, then lip sync): every Arabic line and every
+  price, name or figure; accept by transcript diff.
+- Route A2 (pacing from the sound): when the picture follows the
+  sound's pace; never promise word-exact lips.
+- Route B (dialogue in the film prompt): English or a short casual line
+  in the same pass.
+Near alternative: a real recording of the person; fits a founder who
+can be filmed, and removes every consent and lip-sync risk.
+
 ## Decision points
 
 - A real founder's recorded clip exists but is in the wrong language: the

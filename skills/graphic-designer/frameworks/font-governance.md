@@ -116,3 +116,22 @@ happened.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+
+- Brand font missing in a tool: an approved substitute from the list.
+  Not the closest-looking font you have.
+- No approved font: ask the Creative Director to add one with a licence
+  record. Not an open choice.
+- A font that lacks Arabic or currency glyphs: pair a matching face
+  and record it. Not a fallback to the system font.
+- Print: embed or outline per the printer's spec. Screen app: confirm
+  the licence covers it before upload (see licensing).
+- Near alternative: a free font under an open licence; the cost is
+  recognisability and the need to read the licence today.
+
+## Traps
+
+- A licence for desktop only used for web or app embedding.
+- Faux bold in a tool that lacks the real weight.
+- Substitute list not updated when the brand adds a weight.

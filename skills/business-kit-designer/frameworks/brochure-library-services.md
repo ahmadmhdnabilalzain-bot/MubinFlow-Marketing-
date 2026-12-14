@@ -181,3 +181,21 @@ that a regulator accepts or licenses the client.
   room. Seen: format [Figma][fig] [S65] example 3, 2026-12-11.
 
 [fig]: https://www.figma.com/resource-library/brochure-examples/
+
+## Choosing
+
+- A service business with a proof base: lead with named work and
+  figures the client supplies. Not invented numbers.
+- A field service: the phone, area covered and hours on the front.
+- A professional firm: people, scope and licence lines as the client
+  shows them.
+- Near alternative: a one-page leaflet; it costs depth but prints
+  cheaply.
+
+## Traps
+
+- Copying a pattern as a design; the library shows the average.
+- Treating a production figure as a printer's quote; confirm with the
+  printer's own sheet for the stock and quantity.
+- Arabic lines marked pending are not final copy; a native reader
+  settles them.

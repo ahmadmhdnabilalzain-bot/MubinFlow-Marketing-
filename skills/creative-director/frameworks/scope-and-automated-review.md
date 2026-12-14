@@ -121,3 +121,28 @@ of the one word is the open risk.
   line carries a figure.
 - "A native speaker will confirm". Detect: a person named as signer.
 - A dispute closed by whoever is senior. Detect: no evidence log.
+
+## Choosing
+
+- Decline the foreign part in one line and do the UAE part: fits a brief
+  that mixes markets. Near alternative, decline the whole brief: why
+  not, the UAE part is in scope.
+- Treat UAE residents of every nationality as in scope: fits a
+  multilingual campaign in the UAE.
+- Automated read instead of a second person: fits every check here; say
+  "checked by automated readers", never that a person checked.
+- Two blind reads and a back-translation for a disputed Arabic line:
+  fits a dialect or slogan dispute; the plainer Modern Standard form
+  wins on a tie.
+- Hand to the managing director agent: fits a scope question that
+  changes price or promise; that agent settles.
+
+## What the sources add, read 14 Dec 2026
+
+- UAE national media content standards and the advertiser permit are the
+  standards for content in the UAE [S31][S50][S56].
+
+## More traps
+
+- A foreign date or regulator mentioned in a UAE brief as a fact.
+- "A native speaker checked it" in a hand-off.

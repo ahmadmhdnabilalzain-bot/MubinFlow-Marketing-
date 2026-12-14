@@ -1,6 +1,6 @@
 # Webhooks: knowing a post went out
 
-Verified: 2026-12-13
+Verified: 2026-12-14
 
 ## When to read
 
@@ -83,6 +83,43 @@ Rule: a daily reconciliation job lists the day's scheduled posts and
 compares them with the log; webhooks are the fast path, not the only
 one [judgment].
 
+## Retry clock and the 429 pause
+
+Backoff is exponential from the end of the last attempt: 10 seconds,
+1 min 40, 16 min 40, 2 h 46 min, then 24 hours twice, so the seventh
+attempt lands about 51 hours after the first [S14604]. Answering
+`429`, or `503` with `Retry-After`, shortens the early waits: without
+the header attempts 2 to 5 wait 15 s, 1 min, 5 min and 15 min; with
+it the first retry waits that long (at least 5 s), no wait passes 15
+minutes, and each gets up to 10% jitter [S14604]. After a `429` all
+deliveries to that exact URL pause for `Retry-After` (15 s if none,
+15 min at most), whichever endpoint they belong to [S14604]. If the
+delivery queue refuses an event, Zernio parks it and retries every
+minute for up to 24 hours, so it can arrive late, not lost [S14604].
+
+## Envelope and routing
+
+Every event carries `id`, `event`, `timestamp` (UTC, kept on retry),
+`profiles`, and `test` or `truncated` when true [S14604]. A payload
+over about 125 KB is cut in its longest text; fetch by id [S14604].
+
+- Set the client's id as the profile's `externalId`; every event then
+  lists `profiles[].externalId` and routes with no lookup. A
+  redelivery replays the `externalId` the profile had at the time
+  [S14604].
+- `profileIds` on the endpoint limits it to those profiles: pin a
+  staging endpoint to a profile of test accounts [S14604].
+- The top-level `id` never names an account. Read `account.accountId`
+  for `account.*`, `comment.received`, `post.platform.*` and
+  `analytics.synced`; read `post.platforms[].accountId` for the
+  roll-up events [S14604].
+- Events with no profile: `verification.*`, `balance.*`,
+  `api.changelog.published`, `webhook.test` and a few others
+  [S14604].
+- Redeliver from the dead-letter queue works only where content is
+  kept; under zero content retention it answers `422` and a failed
+  event is lost [S14604].
+
 ## Account events
 
 - `account.disconnected`: `disconnectionType` is `intentional` or
@@ -98,3 +135,17 @@ one [judgment].
 - Parsing then re-serialising the body before the signature check.
 - No `post.platform.failed`: the first sign of an outage is a client
   asking where the post is.
+
+## Choosing
+
+- Post outcome for a four-posts-a-week client: `post.platform.*`
+  events plus the daily reconciliation; the roll-up is for the
+  hand-in only.
+- One endpoint or several: one, with a worker routing on
+  `externalId`; several only to split staging from live by
+  `profileIds`, because every URL shares one 429 pause.
+- Webhook or polling: webhook for post, account and comment
+  events; poll only where a platform delivers by polling (X
+  comments are not delivered at all) and run it every 5 minutes at
+  most [judgment].
+- Not suited: a slow database call before the 2xx; queue first.

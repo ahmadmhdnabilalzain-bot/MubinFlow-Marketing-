@@ -142,3 +142,45 @@ measurement, but only loudnorm changes audio.
 - Trap: normalising a mix that has not been mixed: loudnorm cannot
   fix a buried voice. Level the voice first (audio-mixing-and-
   ducking.md).
+
+## Advanced: what the encode does to a target (2026-12-14)
+
+Deepened on `ffmpeg 6.1.1-3ubuntu5`. Test: 10 s of pink noise taken
+to `loudnorm=I=-14:TP=-1:LRA=11` as 24-bit PCM, then encoded; all
+readings from `ebur128=peak=true` [S13901]:
+
+| File | Integrated | True peak |
+|---|---|---|
+| PCM 24-bit | -14.0 LUFS | -1.1 dBTP |
+| AAC 96k | -14.2 | -0.8 |
+| AAC 128k | -14.3 | -0.9 |
+| AAC 192k | -14.2 | -1.1 |
+| Opus 96k | -14.1 | -1.3 |
+
+- A ceiling of -1 dBTP passed in PCM and failed in AAC at 96k and
+  128k. Aim `TP` 0.5 to 1 dB below the destination's ceiling when
+  the file will be AAC, or measure after the encode and retry.
+- `dual_mono=true` on a mono file read -18.8 LUFS where the plain
+  read gave -21.8: the same file counts 3 LU louder when it plays
+  from two speakers. Tell `loudnorm` how the file will be heard.
+- One-pass `loudnorm` on the mono tone chose `Dynamic` (both runs);
+  read the `Normalization Type` line of every job.
+- Never end a chain with `loudnorm` then a volume change: the
+  measured values no longer describe the file.
+
+Trap: proving loudness on the PCM mix, then delivering AAC. The
+number that counts is the one measured on the delivered file.
+
+## Choosing
+
+- File delivery to a social platform: two-pass, `linear=true`, TP
+  set 1 dB under the ceiling, measured again after the AAC encode;
+  not one-pass, which can pump on speech.
+- Live stream or a feed with no second pass: one-pass dynamic,
+  accept the pumping; not a guess at a gain.
+- Check only (no change): `ebur128`; not `loudnorm`, which alters
+  audio when you only meant to look.
+- A mono source for two speakers: `dual_mono=true`; not a plain
+  pass, which leaves it 3 LU under.
+- Near alternative: `dynaudnorm` evens speech levels but has no
+  LUFS target; it cannot prove a number.

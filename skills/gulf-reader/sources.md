@@ -590,3 +590,148 @@ Every volatile fact in this pack cites one of these.
 - tier: S
 - supports: Latin letters and numerals used for informal dialect; varies by
   dialect; used first by youth and now also in advertising (lead read)
+
+## S13800
+- title: CLDR numbers data for ar-AE (cldr-json)
+- publisher: Unicode Consortium
+- url: https://github.com/unicode-org/cldr-json/blob/main/cldr-json/cldr-numbers-full/main/ar-AE/numbers.json
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: default numbering system for the UAE Arabic locale is Latin digits;
+  Arabic-Indic digits are the native option; percent and currency patterns
+
+## S13801
+- title: CLDR Gregorian calendar data for ar-AE (cldr-json)
+- publisher: Unicode Consortium
+- url: https://github.com/unicode-org/cldr-json/blob/main/cldr-json/cldr-dates-full/main/ar-AE/ca-gregorian.json
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: month names (يناير to ديسمبر), date patterns, day periods (ص, م,
+  مساءً)
+
+## S13802
+- title: CLDR week data (cldr-json)
+- publisher: Unicode Consortium
+- url: https://github.com/unicode-org/cldr-json/blob/main/cldr-json/cldr-core/supplemental/weekData.json
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: UAE week starts Monday in the data; weekend Saturday and Sunday by
+  the default entry
+
+## S13803
+- title: Public holidays (UAE government portal)
+- publisher: UAE government portal (u.ae)
+- url: https://u.ae/en/information-and-services/public-holidays-and-religious-affairs/public-holidays
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Islamic holidays set by moon sighting; Eid Al Fitr 1 to 3 Shawwal,
+  extra day if Ramadan has 30; a holiday is not moved when it meets the weekend;
+  National Day 2 and 3 December
+
+## S13804
+- title: CLDR transform Arabic-Latin (cldr, common/transforms)
+- publisher: Unicode Consortium
+- url: https://github.com/unicode-org/cldr/blob/main/common/transforms/Arabic-Latin.xml
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: machine scheme follows UNGEGN with some ISO 233 forms; no al
+  assimilation and no hyphenation; ج j, ق q, ك k, خ kh, غ gh
+
+## S15600
+- title: Media regulation (UAE government portal)
+- publisher: UAE government portal (u.ae)
+- url: https://u.ae/en/media/media-in-the-uae/media-regulation
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: national standards for media content under Federal Decree-Law
+  55 of 2023; fines, closure or licence cancellation possible; 2021 rumours
+  law; 2023 discrimination law; internet restricted classes
+
+## S15601
+- title: Arabic and English style guides (UAE digital government), 2022
+- publisher: UAE government portal (u.ae)
+- url: https://u.ae/-/media/Documents-2022/Arabic-Style-Guide-November-2022.pdf
+- published: 2022-11
+- retrieved: 2026-12-14
+- tier: P
+- supports: nothing yet; the file was found by search and could not be
+  downloaded, so no rule is taken from it
+
+## S15602
+- title: Gulf Arabic: recent data about the variety spoken in Dubai
+- publisher: OpenEdition Books (IREMAM)
+- url: https://books.openedition.org/iremam/3931
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: Dubai speech field data (2015-16); negators ma, mub, mis, la;
+  question words; pronouns; possessive mal and hagg; read in full
+  2026-12-14
+
+## S16300
+- title: Media Law and Advertising Standards in the UAE: Key Rules and
+  Restrictions (law-firm update, edited 2025-12-10)
+- publisher: Al Tamimi and Company
+- url: https://www.tamimi.com/law-update/technology-edition/articles/media-law-and-advertising-standards-in-the-uae-key-rules-and-restrictions/
+- published: 2025-12-10
+- retrieved: 2026-12-14
+- tier: S
+- supports: Media Law (Federal Decree-Law 55 of 2023) in force 2023-12-01;
+  executive regulation in force 2024-10-31; 16 content standards;
+  advertisers may not promote alcohol, narcotics or tobacco; no
+  misleading claims, exclusivity claims or disparaging competitors;
+  influencers disclose paid content; fines AED 5,000 to 1 million.
+  Other press reports count the standards differently (19 or 20); the
+  official text was not readable, so this pack cites no count as law
+
+## S16301
+- title: Nabati Poetry (Heritage Register, Oral Expressions)
+- publisher: Abu Dhabi Department of Culture and Tourism
+- url: https://abudhabiculture.ae/en/cultural-heritage/intangible/heritage-register/oral-expressions/nabati-poetry
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Nabati verse is colloquial, simple and direct; dates to at
+  least the 14th century (Ibn Khaldun); themes include advice, riddles,
+  praise of leaders, love of family, country and tribe, the desert;
+  Poet of the Million on Abu Dhabi TV
+
+## S16302
+- title: Advertising content guidelines launched (Dubai outdoor)
+- publisher: Dubai Municipality
+- url: https://www.dm.gov.ae/advertising-content-guidelines-launched/
+- published: 2026-10-17
+- retrieved: 2026-12-14
+- tier: P
+- supports: outdoor advertising content standards for Dubai cover text,
+  images, logos, animation, interactive elements, landmarks and
+  symbols; consumer protection, safety, respect for local identity
+
+## S17100
+- title: FAQ about Google Trends data
+- publisher: Google (Trends Help)
+- url: https://support.google.com/trends/answer/4365533
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: normalised 0 to 100 sample, low volume shown as 0, filters
+  (duplicates, special characters, AI Mode and Overviews), privacy
+  noise, UTC for 30 days or more, local time for 7 days or less,
+  not a poll, differs from Autocomplete
+
+## S17101
+- title: Ramadan
+- publisher: UAE government portal (u.ae)
+- url: https://u.ae/en/information-and-services/public-holidays-and-religious-affairs/ramadan
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Ramadan starts at crescent sighting, 29 or 30 days, 354-day
+  year, 11 days earlier yearly, greetings, suhoor and iftar, Hagg
+  Al-Layla, iftar cannon

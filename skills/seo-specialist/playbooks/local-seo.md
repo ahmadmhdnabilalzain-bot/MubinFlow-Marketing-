@@ -5,13 +5,15 @@ shop, office. Inputs: `client-brief`, `access-checklist` (Business Profile
 access), NAP (name, address, phone) facts. Outputs: profile changes and local
 pages in a `seo-change-set`; local section of the `ranking-report`.
 
-Verified: 2026-12-06.
+Verified: 2026-12-14.
 
 ## How Google ranks local results
 
 Local results rest mainly on relevance, distance and prominence; you
-cannot pay or request a better local rank. Prominence draws on links,
-review count and ratings. [S40]
+cannot pay or request a better local rank. Prominence means how
+well known a business is, and draws on links to the business and
+review count and ratings; there is no way to request or pay for a
+better local ranking. [S40]
 
 UAE consequence [judgment]: Arabic and English queries return different
 local packs, so check position in each language from the customer's
@@ -29,13 +31,16 @@ both languages. Close a review gap before building more pages.
    keywords, taglines or hours added; do not repeat the name in several
    scripts or languages in one field. Choose the fewest, most specific
    categories; they say what the business is, not what it offers.
-   [S38]
-3. Service-area businesses (Daleel): one profile at the central location,
-   hide the address if customers are not served there; service areas
-   generally should not extend beyond about two hours' drive. Separate
-   profiles per city only where a real staffed location exists. [S38]
-4. Virtual offices and shared mail boxes are not eligible; do not
-   create profiles for places without a staffed presence. [S38]
+   [S14041]
+3. Service-area businesses (Daleel): one profile at the central location, hide
+   the address if customers are not served there; list only areas you can serve
+   in practice [judgment; Google publishes no drive-time figure on its
+   guidelines page, read 2026-12-14]. Separate profiles per city only where a
+   real staffed location exists. [S14041]
+4. A rented mailing address where the business does not operate (a
+   virtual office) is not eligible, and P.O. boxes or remote mailboxes
+   are not acceptable addresses; do not
+   create profiles for places without a staffed presence. [S14041]
 5. Review programme: ask real customers after service, with the same
    ask for everyone. Do not offer incentives, do not filter who is
    asked, do not pressure on premises or ask for a set number of
@@ -47,7 +52,7 @@ both languages. Close a review gap before building more pages.
    service-and-place combination that has demand and genuine
    differences (staff, address, parking, prices, local proof). Done when
    each page has unique content and links to the profile. Cloned pages
-   with only the place name swapped are doorway pages. [S26]
+   with only the place name swapped are doorway pages. [S17040]
 8. Citations: ensure the same name, address and phone on the main
    directories relevant to the sector and the UAE (listed in the
    [UAE](../uae.md) file). Consistency matters more than volume
@@ -66,10 +71,10 @@ both languages. Close a review gap before building more pages.
 ## Service area against the city you want
 
 A profile ranks for places near its real address, and a service area
-helps people find it; it does not move the address. [S146][S38] A
+helps people find it; it does not move the address. [S146][S14041] A
 clinic with a Sharjah address cannot honestly rank for Dubai by listing
 a Dubai address, a virtual office or a shared desk: that breaks the
-guidelines on representing the business and risks suspension. [S38]
+guidelines on representing the business and risks suspension. [S14041]
 Set the target by what is true:
 
 - The address city, plus the nearby areas the business really serves
@@ -88,7 +93,7 @@ Set the target by what is true:
 ## Reviews without breaking the rules
 
 Refuse paid reviews, bought links and a bulk of AI posts: they breach
-the policies, can suspend the profile and harm the site. [S38][S26] The
+the policies, can suspend the profile and harm the site. [S14041][S17040] The
 legitimate routine: ask each patient after the visit, a card with a QR
 code at the desk, reply to every review within two days, never offer a
 reward for a review. Target about 6 to 10 new reviews a month, stated
@@ -110,9 +115,9 @@ the profile and the site. Report on a named date each month.
 - Multiple practitioners (Sahaab's three doctors): the clinic profile is
   the primary; individual practitioner profiles only where each is
   separately listed and the guidelines allow; check before creating. 
-  [S38]
+  [S14041]
 - Keyword in the business name: do not add; suspended profiles cost
-  more than any gain. [S38]
+  more than any gain. [S14041]
 - Review count gap versus competitors: close it with a steady, honest
   ask over months, never a batch.
 - Healthcare: replies and posts must not make outcome claims; see
@@ -123,6 +128,54 @@ the profile and the site. Report on a named date each month.
 Fields match the real world, nothing in the name beyond the name, review
 asks are policy-safe, local pages hold genuine differences, and
 reporting separates map, organic and call data.
+
+
+## Settings read from Google, 2026-12-14
+
+- Business Profile content guidelines: name as in the real world, no
+  hours, phone, URL or keywords in it; one profile per business and per
+  location; fewest categories that describe the core business; a
+  precise address or service area; P.O. boxes, remote mailboxes and
+  virtual offices are not eligible; a co-working office needs signage,
+  customers received and staff on site; service-area businesses hide the
+  address and set a service area, and separate profiles need separate
+  staffed locations [S14041].
+- Local ranking help: verify, keep information complete and accurate
+  (address, hours, category, extras) [S14012].
+- Maps contribution policy: no incentives of any kind for reviews or
+  for removing negative ones; no review gating (soliciting only happy
+  customers); no pressure to review on premises; no staff quotas or
+  requests for specific content; genuine solicitation without incentive
+  is allowed [S14042].
+
+## Advanced methods
+
+1. Grid check. Read the local pack from 9 points around the business
+   at 1 km spacing, in Arabic and English, on a UAE phone; the shape of
+   where you appear shows distance limits.
+2. Category test. Change one category at a time, log the date, and
+   read profile views over 4 weeks; never change several together.
+3. Review velocity. Count new reviews per month and reply time in both
+   languages; set a monthly target from the leader in the pack.
+4. Landing page match. The profile website URL goes to the page for
+   that location with the same name, address and phone as the profile.
+5. Photo and attribute audit: current photos of entrance, interior,
+   team and work; attributes like accessibility and payment types.
+6. Suspension plan. Keep evidence (licence, signage photos, utility
+   bill) ready to reinstate a suspended profile.
+
+## Choosing
+
+- Brief: clinic with one location. Profile, reviews in both languages,
+  one location page. Why not citations first.
+- Brief: home service across emirates. One service-area profile at the
+  staffed base, address hidden; separate profiles only for staffed
+  sites.
+- Brief: client wants to add keywords to the name. Decline; suspension
+  risk [S14041].
+- Brief: client wants a review push at the till. Allow a neutral ask
+  after service, same for all; no incentive and no staff quota
+  [S14042].
 
 ## Failure modes
 

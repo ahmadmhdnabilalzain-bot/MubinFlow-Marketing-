@@ -58,3 +58,12 @@ memory.
 - Check the mark in the client's main paid medium (here, sports
   broadcast) first.
 - Give franchise or agent networks a kit with few choices.
+
+## Suits and does not suit
+
+- Suits: a network or franchise brand renewing a half-remembered symbol,
+  removing words and the frame, owning one colour
+- Does not suit: a client with no recall to build on; also needs the main paid
+  medium checked first
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

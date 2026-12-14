@@ -1,6 +1,6 @@
 # Framework: tactics this agency refuses, with the replacement
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 ## When to use it
 
@@ -102,6 +102,41 @@ with the line "no need to say it is a gift". Platforms have paid
 partnership labels for it, and the undisclosed link misleads
 [judgment]. Replace with a labelled partnership: the label on, the gift
 named in the brief, the claims limited to what is true.
+
+## What the platforms' own policies say, read 14 Dec 2026
+
+The "breach platform terms" lines above rested on judgment. Read today:
+
+- Meta bans ads that promote offers by deceptive or misleading
+  practices [S13410]. This backs fake scarcity, invented sale reasons,
+  forged screenshots and fake-outlet mock-ups.
+- Meta requires branded content to be tagged with its branded content
+  tool where a creator's post is influenced by a partner for an
+  exchange of value [S13410]. A gifted tray is such an exchange; so
+  the undisclosed-gift row is a platform rule, not only a judgment.
+- Meta restricts business assets for inauthentic behaviour, and may
+  ask for verification when it sees misrepresentation signals
+  [S13410]. Pods, bought followers and follow-unfollow put the ad
+  account at risk, not only the post.
+- Google lists as misrepresentation: offers that are not actually
+  available, hidden charges, phishing and posing as a reputable firm;
+  it also bars services that artificially inflate traffic
+  [S13411]. That covers fake scarcity and bought views.
+- Not found on those pages: a rule on engagement pods by name, on
+  before and after photographs in general, or on AI faces. Those rows
+  stay [judgment]; read the sector policy page when the client sits in
+  health or beauty.
+
+## Choosing
+
+- Decline with the replacement in one sentence: fits any client
+  proposing a trick. Near alternative, a silent edit of the copy: why
+  not, the client learns nothing and tries it elsewhere.
+- Cite the platform rule: fits a tactic a policy names (fake offer,
+  untagged partnership). Does not fit one it does not name; use
+  the ICC yardstick and say it is a floor.
+- Send to the managing director: fits an insisting client or a verse
+  on a mark. Why not for every refusal: it slows routine declines.
 
 ## Yardstick for the rest
 

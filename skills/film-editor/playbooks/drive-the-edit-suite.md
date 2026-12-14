@@ -1,6 +1,6 @@
 # Playbook: drive the edit suite
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 ## Trigger
 
@@ -61,3 +61,14 @@ refused need is faked.
 ## Effort
 
 Inside the other playbooks; a look takes under 5 minutes of work.
+
+## Choosing
+
+- **A draft render** fits a look at joins and pace; **a final from the
+  finishing engine** fits any check of the delivered look, because the
+  final is the truth.
+- **`edit_try` for a change** fits one idea at a time; trying three
+  changes at once cannot say which one helped.
+- **`not checked: <input>`** fits a tool that is unavailable; claiming a
+  look you did not make is the rejected alternative.
+- **Write the rejected change** in the note so it is not tried again.

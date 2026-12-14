@@ -60,3 +60,12 @@ mirrors the English without re-drawing anything.
 - Give each section one colour and use it on the page edge.
 - Turn the five most important facts into page-sized numerals.
 - Brief the Arabic edition as a design job with its own cover.
+
+## Suits and does not suit
+
+- Suits: a regulator or public body with one geometric device, page-sized
+  numerals and an Arabic edition briefed as its own job
+- Does not suit: a commercial brand; the pillar circle belongs to a three-
+  pillar story
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

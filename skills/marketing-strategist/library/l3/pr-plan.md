@@ -4,6 +4,9 @@ Trigger: a client wants coverage for a launch, a statement or a year
 of comms. Hand-in: a PR plan, the press kit, a spokesperson sheet and
 an AMEC-style measurement page. Time: three days plus approvals.
 
+Verified: 2026-12-14 (AMEC Barcelona Principles 3.0 read that day
+[S19600]; see [PR and comms](pr-and-comms.md) for the reading).
+
 Decision rule: no outlet list before the publics and the story.
 
 ## Steps
@@ -34,7 +37,9 @@ Decision rule: no outlet list before the publics and the story.
 ## Failure modes
 
 Pitching a non-story; a spokesperson with no bridge; counting
-clippings as results.
+clippings as results. AMEC rejects advertising value equivalents as a
+measure of value and wants goals set before work starts [S19600]: write
+the measure in step 1, not step 8.
 
 ## Choosing
 

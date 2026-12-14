@@ -1,6 +1,6 @@
 # What Zernio cannot do against each platform's own app
 
-Verified: 2026-12-13
+Verified: 2026-12-14
 
 ## When to read
 
@@ -18,8 +18,9 @@ X, Pinterest, Snapchat, Google Business. Then the route-wide limits.
 
 - No text-only posts; every post needs media [S19].
 - Stories: no link sticker, no caption, one media item per entry
-  [S20]. Music, polls, question and countdown stickers are not
-  offered through the API [unverified].
+  [S20]. The page names only the missing link sticker; music,
+  poll, question and countdown stickers are not offered anywhere on
+  it, so promise none [S20][judgment].
 - Catalogue audio, the paid-partnership label and ads scopes need
   Facebook Login; an Instagram Login account cannot use them [S19].
 - No edit of a published post; the cover cannot change after
@@ -43,8 +44,7 @@ X, Pinterest, Snapchat, Google Business. Then the route-wide limits.
 - Content moderation is stricter through the API than in the app
   [S25].
 - No edit of a published post; analytics are limited [S9][S25].
-- Direct messages are replies only, on accounts registered outside
-  the EEA, Switzerland and the UK [S25]. The agency does not answer
+- Direct messages are replies only [S25]. The agency does not answer
   messages anyway (4gj).
 
 ## LinkedIn
@@ -91,3 +91,19 @@ Say what the route does, not what the platform could do: "we post
 reels, carousels and photos at the time you approve; stickers and
 link stickers on Stories we add by hand if you ask". Never promise a
 format that this file lists as missing.
+
+## Choosing
+
+- Through Zernio or in the native app: through Zernio for feed posts,
+  carousels, reels, plain video and text posts the client approved;
+  the native app (by the client's own hand) for Stories that need a
+  sticker, a link sticker or music, polls and live features.
+- A Story with a link: not through this route; put the link in the
+  first comment or the bio and say so before the client expects it.
+- A change to a published post: not an edit on Instagram or a cover
+  swap; delete and repost only with the client's yes, and say what is
+  lost (reach, comments).
+- A promise the page does not cover: do not make it; read the
+  platform page the same day and note the date in the hand-in.
+- Not suited to this route: anything needing a platform feature that
+  only the app offers; recommend the client does it, or defer.

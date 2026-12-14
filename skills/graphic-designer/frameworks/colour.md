@@ -1,6 +1,7 @@
 # Colour and contrast
 
-Verified: 2026-12-06
+Verified: 2026-12-14 (contrast pages of WCAG 2.2 read today: [S19702],
+[S19706], [S19716]).
 
 ## When to use
 
@@ -13,17 +14,17 @@ Creative Director sign-off.
 
 - Text and images of text: at least 4.5:1 against the background; large
   text at least 3:1. Large means 18 pt or more, or 14 pt bold or more
-  [S1]. At 1080 px canvas scale, treat 24 px and above as "large" only
+  [S19702]. At 1080 px canvas scale, treat 24 px and above as "large" only
   when shown at full width; judge by the size on a phone [judgment].
 - Graphical objects and UI parts needed to understand content (chart
   lines, icon-only buttons, input borders): at least 3:1 against
-  neighbours [S1].
-- The enhanced level is 7:1 for text, 4.5:1 for large text [S1]. Use it
+  neighbours [S19706].
+- The enhanced level is 7:1 for text, 4.5:1 for large text [S19716]. Use it
   for small legal text and for audiences with likely low vision.
 - WCAG 3.0 is still a draft; its contrast method was undecided when
   checked [S2]. Measure with the WCAG 2 ratio now. A tool
   that reports APCA values is a second opinion, not a pass.
-- Logos are exempt from the text rule [S1]; still keep the logo at
+- Logos are exempt from the text rule [S19702]; still keep the logo at
   3:1 or more against its ground so people can find it [judgment].
 
 ## How to measure
@@ -115,3 +116,35 @@ the 120 px figure, which needs 3:1 only.
 
 Greyscale preview. If the first-level element and the call to action
 vanish, fix value contrast before touching hue.
+
+## Sourced detail and traps
+
+- Contrast is computed from luminance, not hue; people with colour
+  vision deficiency still see light-dark contrast, so a hue change with
+  no luminance change does not help them [S15809].
+- Ratios are not rounded: 4.499:1 fails 4.5:1 [S15809]. Write the
+  unrounded figure in the deliverable.
+- The 3:1 rule covers each state of a control (focus, selected) and the
+  graphics needed to read a chart; inactive controls are exempt
+  [S15810].
+- Trap: a brand colour tested on white passes, then the same colour as
+  a button fill with white label fails; test the pair actually used.
+- Trap: opacity and overlay modes change the rendered pixel; measure
+  the rendered pair, not the token.
+- Trap: a gradient has many pairs; measure at its lightest point under
+  the text.
+
+## Choosing
+
+- Brand supplied with values: use them; fix failing pairs by moving the
+  text colour, not the brand colour. Not a "corrected" brand blue,
+  which the client never approved.
+- No palette supplied: build the 9-step ramps and choose pairs from
+  them. Not a hand-picked set of hex codes, which will not extend.
+- A pair fails by a little: the smallest-passing-step method, one
+  model for the whole answer. Not a visual guess.
+- Print and screen both: define the screen value first, then the
+  nearest ink build (see print basics). Not the reverse, because ink
+  cannot reach many screen colours.
+- Near alternative to WCAG ratio: APCA values; use as a second opinion
+  only, because the standard is still the WCAG 2 ratio.

@@ -125,5 +125,25 @@ For each: who announces; what to do now.
    say what the source says and send the check to `compliance`; no
    rule is stated as settled here.
 
+## Choosing
+
+Pick the moments by the client's sector and audience, and the date
+form by what the source gave [judgment].
+- Fixed by the organiser (Dubai Marathon, 17 Jan 2027): put the date
+  in the plan; content 6 to 8 weeks ahead.
+- Announced by a series (Abu Dhabi Grand Prix): re-read before spend;
+  keep clear of National Day and the winter break.
+- By church rule (Easter): say which church; two dates exist.
+- By the moon (Haq Al Laila): a window only; creative with no
+  "tonight" until the day.
+- "To confirm" moments: a task for the client or strategist, with the
+  announcer named; no date in any plan.
+- Expatriate seasons: ask the client which community, then use that
+  community's own calendar.
+- A dental clinic or similar: pick none by default.
+
+Never let two sales collide on the same week; check the care note
+before the creative brief.
+
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.

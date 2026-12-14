@@ -91,3 +91,32 @@ term with no auto-renewal.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+
+Verified: 2026-12-14. A register reports each risk against what the
+agency is willing to bear, with an indicator and an owner [S15502].
+
+- Monthly review. Use: Rows scoring 6 or more. Depth: Indicator and trigger
+  only.
+- New client or sector. Use: Classes 1, 3 and 4. Depth: Full row for each new
+  risk.
+- After an incident. Use: The class the incident belongs to. Depth: Re-score;
+  add the cause row.
+- Quarterly. Use: All rows. Depth: Close only when the cause is gone.
+- Platform account hit. Use: Class 2. Depth: Appeal route first, never a new
+  account.
+
+If you have one hour, spend it on the three highest-scoring rows and
+their indicators, not on filling the grid.
+
+## Traps
+
+- Scoring from feeling: tie each indicator to a number you can read
+  (rejections above 3%, overdue above 45 days, share above 25%).
+- Owners who are teams. Name a role, one person.
+- Closing a row because time passed.
+- Forgetting the client's own risks (their sector rules) in a client
+  row; take the sector document at intake.
+- Treating "no incident" as "no risk": test the indicator by seeding
+  one false alarm and seeing who reads it.

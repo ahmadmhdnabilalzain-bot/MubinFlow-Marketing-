@@ -1,6 +1,6 @@
 # Takes and attempt budget
 
-Verified: 2026-12-11
+Verified: 2026-12-14
 
 Use when every shot row of a `production-plan` needs an attempt budget
 before any paid call. Do not use it to decide how many times to try
@@ -106,6 +106,42 @@ All [judgment] from working practice, except the first line.
 - Always roll one more take after the circled take only when the
   performance is still improving; stop when two takes in a row are
   worse.
+
+## How many second attempts to expect (computed 2026-12-14)
+
+If each step independently needs a second attempt with chance p, the
+number of second attempts in n steps is binomial. The count that covers
+80 per cent of outcomes (the P80 retry allowance) was computed from the
+binomial formula:
+
+- n = 6 steps: p 10 per cent gives 1; p 20 per cent gives 2.
+- n = 12 steps: p 10 per cent gives 2; p 20 per cent gives 4.
+- n = 20 steps: p 10 per cent gives 3; p 20 per cent gives 5.
+
+Mean is n x p (0.6, 1.2, 2.0 at p 10 per cent). Reserve the P80 count
+as second attempts, not the mean, and mark that many steps "second
+attempt expected" (step 4 above). The independence assumption is
+generous: steps in one scene share a cause (the same face, the same
+light), so a bad design fails together; treat a scene with a shared
+risk as one step for this sum. [judgment] The p of 10 per cent is the
+plan's own aim, not a measured rate: replace it with the agency's
+observed first-attempt rate once the logs hold one.
+
+## Choosing
+
+- **Plan figure (estimate x 1.1) as the working number** fits a piece
+  of mostly class A to D steps. It does not fit a piece with several
+  class E steps kept on the generate route: reserve the ceiling for
+  those.
+- **P80 second-attempt count** fits a piece of 6 or more steps, where
+  the spread matters. For 1 to 3 steps the count is 0 or 1 and the
+  tripwire alone is enough.
+- **Film it** fits a step of class F, or any step whose fallback is also
+  a filmed shot. It does not fit a brief with no shoot day: choose the
+  composite route, or drop the shot.
+- **Redesign before spending** fits a shot with risk 2 or more and a
+  first attempt not yet made; a second paid attempt on an unchanged
+  design is rejected by the cause rule.
 
 ## Decision points
 

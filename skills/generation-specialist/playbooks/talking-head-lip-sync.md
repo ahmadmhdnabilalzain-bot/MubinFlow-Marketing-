@@ -16,7 +16,7 @@ The final script per language, the approved character still, the
 `production-plan` row. No real face or voice without written consent
 ([people and consent](people-and-consent.md)).
 
-## Pick by input type (searched 2026-12-10)
+## Choosing: pick by input type (searched 2026-12-10)
 
 Reachable now: Higgsfield, ElevenLabs, RunPod, Gemini. A tool on
 another account needs a sign-up, which is the managing director's

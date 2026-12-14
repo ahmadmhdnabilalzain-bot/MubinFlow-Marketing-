@@ -1,5 +1,13 @@
 # Forecast with inflation and click loss; budget a peak
 
+Verified: 2026-12-14. Every worked sum below was recomputed that day
+and matches (260 and 242 bookings, AED 346, 371 and 449 a booking; the
+multiples 1.43, 2.5, 5 and 2.33; the Habbat loss of AED 50,600). The
+cost and conversion indexes are assumptions until the account's own
+data replaces them; their method is judgment, with the people-made
+numbers governed by the rules in
+[decide under uncertainty](decide-under-uncertainty.md) [S19606].
+
 Read when a forecast must survive Ramadan or a sale, when a client
 asks for a cut after launch, when a year's budget is split across
 peaks, or when a discount or "our cost per customer" is the argument.
@@ -140,3 +148,27 @@ AED 152, above band for the first week: hold, watch. Week 3: AED 158,
 above band twice: shift AED 3,000 from the weaker line. Week 4: AED
 215 (1.5 x 140 = 210) with 34 orders: pause that line. Log: "Wk 4,
 Perf Lead, rule 2, paused line B". [judgment]
+
+## Choosing
+
+- Week-by-week funnel with a cost index: fits any window where cost per
+  click moves (Ramadan, a sale, year end); a flat quarter does not
+  need it.
+- Cut peak weeks first: fits a window where conversion lift is under
+  the cost premium; protect them where lift beats the premium.
+- Seasonal index from 24 months: fits an account with history; with
+  none, use a dated media price book and say so.
+- Discount test: fits any promotion; refuse a discount whose needed
+  volume (m / (m - d), less pull-forward) the client has never reached.
+- Marginal cost: fits when spend is raised; average cost hides the
+  last customers.
+Why not the others: a quarter-average figure hides the dear weeks.
+
+## Traps
+
+- Stating the peak index as a fact; it is assumed until measured.
+- Cutting after the money is spent; count from the cut date.
+- Forgetting pull-forward, so a sale looks like new demand.
+- A rule changed mid-window without a log line.
+- Letting the person who must hit the figure set the thresholds
+  [S19606].

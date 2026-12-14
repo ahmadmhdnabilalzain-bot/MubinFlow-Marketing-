@@ -1,6 +1,7 @@
 # Platform ad policies: TikTok, Snapchat, LinkedIn
 
-Verified: 2026-12-06
+Verified: 2026-12-06; TikTok finance and health pages and the Snap
+page re-read 2026-12-14.
 
 Scope: the three platforms outside Meta and Google. Platform policy is
 a second gate after UAE law. A platform can reject an ad that is legal
@@ -40,6 +41,8 @@ Financial services
   audience to 18 and over [S103].
 - UAE entry: allowed on those conditions. Crypto ads need a trade
   licence that permits "financial virtual business" [S103].
+- Re-read 2026-12-14: page dated September 2026, UAE entry unchanged
+  [S18403].
 - Crypto exchange and custodial wallet ads often need a TikTok sales
   representative and an application [S103].
 - Prohibited in the general list: get-rich-quick offers, pyramid
@@ -58,10 +61,17 @@ Healthcare, pharmaceuticals, cosmetics
 - Ads need proof of approval from the local regulator [S104].
 - Cosmetics may not make medical claims without a medical licence, nor
   promise permanent changes to the body [S104].
-- Before-and-after comparisons for OTC medicines, devices and
-  supplements are restricted in several markets; the UAE rule on this
-  was not confirmed on the page read [S104].
-- Part of the page (the final 19,536 characters) was not read.
+- Read in full 2026-12-14 (page dated September 2026) [S18404]: the
+  UAE rules bar prescription medicine,
+  contraceptives and "medical claims", and the medical-claims row
+  names before-and-after comparisons for OTC medicines, devices and
+  food supplements. So that comparison is not allowed for the UAE.
+  The same group's cosmetics row bars claims to remove or cure acne
+  or wrinkles or treat hair loss, and promises of permanent change.
+- The page contradicts itself for the UAE group: a "medical-related
+  products" row bars supplements and family-planning goods, while the
+  supplements row says "may be allowed" with approval and 18+. Take
+  the stricter and ask the representative in writing [judgment].
 
 Alcohol and gambling
 - Alcohol page (September 2025): based on local law; requires
@@ -120,6 +130,8 @@ UAE-specific entries found [S105]
   medicine ad.
 - Gambling: the lottery list names other Middle East countries, not
   the UAE. Treat UAE gambling ads as not allowed.
+- Hormonal contraceptives: the UAE is on the list where targeting is
+  not permitted (page re-read 2026-12-14; still no date) [S18405].
 - Plastic surgery and some other categories need 18+ targeting.
 
 Other category rules [S105]
@@ -137,7 +149,7 @@ Other category rules [S105]
 ## 4. LinkedIn
 
 Source: the advertising policies page, last revised 18 November 2025
-[S106].
+[S106]; re-opened 2026-12-14, the revision date was unchanged.
 - Ads do not run until approved; review usually takes within 24
   hours; rejection reasons appear in Campaign Manager and by email
   [S106]. Plan 48 hours of buffer before a deadline [judgment].
@@ -184,6 +196,28 @@ Sahaab Skin Clinic wants TikTok ads for laser hair removal at 18+.
 Tharwa Advisory on LinkedIn: tax advice is not a restricted category
 on the page read, but any investment content falls under financial
 services [S106]. Keep to education, no promised outcome.
+
+## Choosing
+
+Pick the platform path by category, then by who files [judgment].
+- Clinic or cosmetic treatment: doctor sign-off and regulator approval
+  first; TikTok allows with approvals and 18+; Snap needs 18+ for
+  plastic surgery; LinkedIn limits treatments [S104][S105][S106].
+- Prescription medicine: no TikTok; Snap allows targeting but the
+  Emirates Drug Establishment route comes first [S105].
+- Finance and crypto: licence first; TikTok asks for a trade licence
+  that allows the activity; Snap wants prior approval; LinkedIn
+  restricts [S103][S105][S106].
+- Gambling: Snap takes direct submissions only, never an agency's;
+  UAE treated as closed on all three until written proof [S105].
+- Alcohol, dating: closed for a UAE audience on Snap; assume closed
+  on the others.
+- B2B advice (tax, bookkeeping): LinkedIn, education and no promised
+  outcome; investment content becomes financial services [S106].
+- Creator post: TikTok Commercial Content Disclosure on; answer a
+  notice within 24 hours or lose For You eligibility [S102].
+- Two sources disagree: take the stricter, get the rep's answer in
+  writing, record the page date.
 
 Guidance for marketers, not legal advice. On a matter of law the system
 leaves the claim out until the client's lawyer answers in writing.

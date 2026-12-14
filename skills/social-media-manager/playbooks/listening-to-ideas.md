@@ -60,3 +60,31 @@ arrival. Ideas: a reel "what is in the technician's van" (trust), a
 carousel on price drivers with the client's approved range, and the
 late arrivals go to the Account Manager as an operations item. The
 reel's caption answers "you asked".
+
+## Where the evidence sits (read 2026-12-14)
+
+- Instagram insights hold 90 days only [S157]; export the topic counts
+  weekly or the evidence for a monthly idea is gone.
+- Comments and DMs are logged by the community pack; this playbook
+  reads its counts and does not re-count from the platform.
+
+## Advanced method: question frequency ladder
+
+Rank questions by count, then by stage: a pre-purchase question (price,
+who does the work, how long) becomes trust content first; a post-
+purchase question becomes a pinned FAQ or a highlight. A question asked
+five times in a month and answered nowhere is the next video.
+
+## Traps
+
+- Counting the same person's three comments as three.
+- Treating a competitor's comment section as your audience.
+- Turning a complaint into content before it is resolved.
+
+## Choosing
+
+- A question that repeats: a dedicated post. Not a reply only.
+- A one-off question from a large account: a reply. Not a post.
+- A rumour: the community pack's rumour route. Not a content idea.
+- A question that needs an expert answer: route to the client's
+  expert. Not an invented answer.

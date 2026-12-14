@@ -1,6 +1,6 @@
 # KPIs: traffic and conversion
 
-Verified: 2026-12-06. Analytics products rename metrics often; re-check
+Verified: 2026-12-14. Analytics products rename metrics often; re-check
 the cited page before quoting.
 
 Use to define sessions, engaged sessions, click-through rate, the
@@ -41,7 +41,8 @@ conversion-rate variants and lead-quality metrics. Companion files:
   (recommended) or once per session (legacy); a change applies going
   forward only [S59].
 - **Average engagement time** counts time the page is in focus
-  [unverified formula: total engagement time / active users].
+  (the page read on 2026-12-14 defines user engagement, not the average
+  formula; see below) [S14343].
 - **Channel**: assigned by the default channel group rules from source
   and medium. Direct = source "(direct)" with medium "(not set)" or
   "(none)"; Organic Search = a listed search site or medium "organic"
@@ -65,8 +66,10 @@ reports are not sampled.
   and analytics sessions is normal: explain it when it exceeds 20
   percent [judgment].
 - **Click-through rate (CTR)** = clicks / impressions. Name the click
-  type: Meta reports "link click" CTR and "all clicks" CTR; the
-  definitions on Meta's help pages were not confirmable [unverified].
+  type. Meta's link CTR is link clicks divided by impressions
+  [S16514]; "clicks (all)" adds clicks on the Page name, likes,
+  comments, shares, profile visits and photo or video expansion, so
+  a CTR (all) is higher than link CTR for the same ad [S16515].
   Use link-click CTR for traffic and conversion work.
 - **Search Console CTR** = clicks / impressions for organic results; a
   click is a visit from Google to the site, an impression a result
@@ -162,7 +165,8 @@ of results.
 - **Core Web Vitals**: Largest Contentful Paint 2.5 seconds or less,
   Interaction to Next Paint 200 milliseconds or less, Cumulative Layout
   Shift 0.1 or less, each at the 75th percentile of page loads, split by
-  mobile and desktop [S40].
+  mobile and desktop [S40]. The targets were read again on web.dev
+  on 2026-12-14: 2.5 seconds, 200 milliseconds and 0.1 [S19506].
 - Speed matters to conversion, but the size of the effect is from case
   studies, not a law; do not promise a lift from a speed fix.
 
@@ -186,3 +190,43 @@ frequency) never add up across levels. Tolerances are in the
   duplicate firing or a thank-you page reloaded [judgment].
 - Engaged-session rate collapses to near zero: the tag fires on a single
   event; session start or page view is missing [S88].
+
+## Engagement, read again on 2026-12-14
+
+Google's engagement pages [S14343][S14344]:
+- User engagement is the time a page is in focus or an app screen is
+  in the foreground. The time is stamped in `engagement_time_msec`
+  and added to the next collected event; it is sent when the visitor
+  moves away from the page, closes the tab, goes to the background or
+  the app crashes. If there was no engaged time since the last event
+  the parameter is left out [S14343].
+- An engaged session lasts over 10 seconds, or has a key event, or
+  has 2 or more page or screen views; engagement rate is the share of
+  sessions that are engaged and bounce rate is its opposite
+  [S14344]. An `is_engaged_session` marker was added to all events to
+  make the figures more accurate [S14344].
+- Most reports do not show engagement rate and bounce rate by default;
+  an Editor or Administrator adds them to a detail report [S14344].
+- Average engagement time per active user: Google's metric list
+  defines it only as the average time the app was in the foreground
+  or the site had focus, and prints no division [S19505]. Treat it
+  as total engaged time over active users, and check it against an
+  export before quoting a formula to a client [judgment].
+
+## Choosing
+
+- Content or blog page: engagement time and scroll depth; bounce rate
+  alone misleads, since a one-page read that satisfies counts as
+  engaged only after 10 seconds.
+- Lead page with a short form: key event rate per session, not
+  engagement time.
+- Comparing with old Universal Analytics bounce: do not.
+- WhatsApp-first site: sessions that end on a tap to WhatsApp are
+  engaged only if the tap is a key event; define it first.
+
+## Traps
+
+- Cutting a "10 second" visit as a bounce when the page answered the
+  question in 6 seconds and a call followed.
+- Reporting average engagement time of a page that auto-plays video.
+- Using engagement rate as a conversion proxy.

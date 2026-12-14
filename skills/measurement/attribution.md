@@ -1,7 +1,8 @@
 # Attribution
 
-Verified: 2026-12-06. Windows and models change often; re-check the
-cited page before quoting a setting.
+Verified: 2026-12-06; TikTok and Snapchat read 2026-12-14.
+Windows and models change often; re-check the cited page before
+quoting a setting.
 
 Use when platform numbers disagree with analytics or with the client's
 records, when choosing a model or window, or when asked "which channel
@@ -59,20 +60,38 @@ rule allows, so claimed totals normally exceed real totals.
   default 3 days (range 1 to 30); view-through default 1 day (range 1 to
   30) [S68]. An engaged view means a viewer watched a skippable in-stream
   ad for 10 seconds (or the full ad if shorter) without clicking, then
-  converted [S69]. Newer notices say click windows can be set to any
-  whole number of days from 1 to 90 [unverified scope].
+  converted [S69]. Read 2026-12-14 [S16513]: for Search, Shopping and
+  Display the click window can be any 1 to 90 days and the view window
+  1 to 30 days, set per conversion action.
 - **Meta**: the reporting API lists 1-day, 7-day and 28-day click windows,
   a 1-day view window and a 1-day engaged-view window; 7-day and 28-day
   view windows stopped being returned from 12 January 2026 [S4][S5]. Ads
-  Manager's own setting names could not be confirmed: Meta's help
-  page for attribution settings returned only its title when opened on
-  2026-12-06 [unverified].
-- **TikTok**: click-through 1 or 7 days, engaged view-through 1 or 7
-  days, view-through off or 1 day [S12]. Engaged view needs 6 seconds
-  watched (or the full video if shorter) [S13].
+  Manager's own settings, read 2026-12-14 [S14327]: the ad set picks
+  a model, standard or incremental (a custom model can be shared from
+  an outside tool); standard offers click-through 1 or 7 days,
+  view-through 1 day and engage-through 1 day. Results of ad sets
+  on different models cannot be compared in the overview table.
+- **TikTok**: for web ad groups the ad group's attribution settings,
+  read 2026-12-14 [S16501], offer click-through 1, 7, 14 or 28 days
+  and view-through off, 1 or 7 days, plus an event count (every or
+  once); they cannot be changed once the ad group is published. For
+  app campaigns on the Self-Attributing Network the page [S16500]
+  offers click-through 1 or 7, engaged view-through 1 or 7 and
+  view-through off or 1 day, and says the setting does not change
+  partner reporting. Engaged view needs 6 seconds watched [S13][S16502];
+  each conversion is credited to one touch only (click, view or
+  engaged view) [S16502]. The older line "view-through off or 1 day"
+  [S12] is the app-campaign list, not the web list.
 - **LinkedIn**: click and view windows each 1, 7, 30 or 90 days; the
   recommended default is 90-day click and 90-day view [S19].
-- **Snapchat**: windows not confirmed [unverified].
+- **Snapchat**: the Business Help Centre, read 2026-12-14 [S16503],
+  gives two kinds: click-through and view-through. It recommends and
+  defaults to 28-day click and 1-day view (28/1). From November 2024
+  Snap sends 5-second video views to measurement partners as clicks,
+  so click share rises and view share falls in partner reports; from
+  February 2025 Ads Manager splits click, view and engaged view
+  [S16503]. Ads Manager reports by impression time by default on the
+  28/1 window [S16504].
 
 A longer window claims more. A platform with a 90-day view window and a
 platform with a 1-day click window cannot be compared on conversions.
@@ -180,3 +199,27 @@ investigate rather than choose one [judgment].
 - Comparing a 7-day-click platform with a 30-day-click platform.
 - Brand search harvesting: Google Ads brand terms claim conversions
   that organic would have won; report brand and non-brand separately.
+
+## Choosing a window and a model
+
+- Retail with short decisions: Meta 7-day click, 1-day view as a
+  second column; Google 30-day click; GA4 30 days.
+- Clinic, property, car: Google 90-day click, GA4 90 days, Meta 7-day
+  click as a floor; judge by CRM stage, not by platform conversions.
+- Brand awareness: view-through is the claim; do not add it to a
+  total with click conversions.
+- Comparing two Meta ad sets: same model and same settings, or use
+  Meta's compare-attribution view [S14327].
+- Comparing platforms with each other: never on the conversion
+  count; use a lift test or a common source of truth.
+
+## Traps
+
+- Switching an ad set from standard to incremental and reading the
+  fall as a worse campaign: the counting changed [S14327].
+- Adding platform conversions: each credits itself, so the sum
+  exceeds orders.
+- Comparing TikTok 7-day click with Snapchat 28-day click: Snap's
+  default window is four times longer [S16503][S16501].
+- Reading a 7-day view window from a pre-2026 report: no longer
+  returned from 12 January 2026 [S4][S5].

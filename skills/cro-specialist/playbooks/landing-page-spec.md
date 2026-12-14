@@ -1,5 +1,8 @@
 # Playbook: specify a landing page
 
+Verified: 2026-12-14 (method file; no vendor page governs it; the Choosing
+and traps sections added today are the agency's own judgment.)
+
 Trigger: a new campaign, a rebuild, or an audit finding that needs a
 new page. Output: `landing-page-spec`
 ([template](../templates/landing-page-spec.md)). Effort: 3 to 5 hours.
@@ -69,6 +72,23 @@ from the ppc-specialist, brand rules, proof assets, legal limits.
 - Long page against short: long suits high-consideration purchases
   and cold traffic; short suits warm traffic and low price
   [judgment].
+
+## Choosing
+
+- Paid traffic from one intent: one page, one offer, one action.
+- Mixed traffic: a general page with clear routes by audience.
+- Regulated claims: the signer named before copy; claims on a checked list.
+- Bilingual: one template, two languages with equal content and a switch
+  on every page; Arabic written by the copywriter, checked by the
+  arabic-editor.
+- No developer yet: spec the page in blocks a builder can place, with
+  limits for each text slot.
+
+## More traps
+
+- A spec with no measurable goal or tracking list.
+- Copy and layout specified separately.
+- Leaving mobile and Arabic behaviour to the build.
 
 ## Failure modes
 

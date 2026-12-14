@@ -48,3 +48,22 @@ you, attached to the `landing-page-build`.
 - Notes written for developers: staff cannot use them.
 - Notes that omit renewal dates, so the domain or certificate lapses.
 - Credentials shared in a chat thread.
+
+## Choosing
+
+- **One-page notes, or a recorded walk-through**: one page for any
+  client with staff who edit; add a short screen recording for each
+  common change when the staff are not technical. A recording alone
+  fails the first time a step changes.
+- **English only, or both languages**: both whenever the staff read
+  Arabic; otherwise English with an Arabic headline of the three things
+  not to touch.
+- **Appendix, or in the notes**: technical detail goes to the appendix;
+  the page holds only what the staff do.
+- **Renewal dates**: always on the page: domain, certificate, plugin
+  licences, the hosting plan.
+- **Does not fit**: a site the agency keeps maintaining under a signed
+  mandate with no client staff edits; there a short owner-and-access
+  list is enough.
+- **Trap**: notes tested only by their author. Hand them to someone who
+  did not build the page and watch where they stop.

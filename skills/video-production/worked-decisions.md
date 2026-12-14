@@ -138,7 +138,8 @@ frame lasts only 1/120 second, shorter than that, so it bands. At 60
 fps a 1/100 exposure fits. The 24 fps film look is a choice, not a
 need. Slow motion is its own clip, conformed, and the project does not
 mix rates. Turn Auto FPS off so the phone does not drop to 24 [S27].
-The mains frequency is [unverified]; a test clip settles it, checked by
+The UAE mains is 50 Hz, so 100 Hz light pulses (camera-movement-
+and-lenses.md [S13925]); a test clip still settles each lamp, checked by
 `viewer-av`.
 
 ## 7. Generate or shoot, from one photograph (Rimal Roastery)

@@ -69,3 +69,31 @@ messaging hierarchy used in each `creative-brief`.
 ## Effort
 
 One to two days.
+
+## Choosing
+
+- Four tone dimensions (funny or serious, formal or casual, respectful
+  or irreverent, enthusiastic or matter-of-fact): fits a brand that
+  needs a set of sliders the copywriter can apply [S11421]. Near
+  alternative, three adjectives: why not alone, they do not say how to
+  write a given line.
+- Voice stays, tone shifts by moment: fits a brand with support, sales
+  and crisis writing [S11434].
+- Messaging hierarchy (one promise, three proofs, a call): fits any
+  brand with several audiences.
+- Arabic voice written natively: fits Arabic-first audiences; never a
+  translation of the English voice.
+- Writing for translation and accessibility rules: fit multi-language
+  and accessible copy [S11422][S11423].
+
+## What the sources add, read 14 Dec 2026
+
+- People scan web text; short, front-loaded lines win [S11420].
+- Tone is a set of dimensions, not one word [S11421].
+
+## More traps
+
+- A voice document with no before-and-after example.
+- Customer language taken from competitors, not from the client's own
+  reviews and calls.
+- A voice that fits English and breaks in Arabic.

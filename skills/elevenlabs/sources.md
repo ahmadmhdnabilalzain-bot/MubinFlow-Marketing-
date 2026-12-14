@@ -434,3 +434,138 @@ date shown.
 - retrieved: 2026-12-10
 - tier: P
 - supports: list of voice design endpoints
+
+## S14607
+- title: Create Studio Project and Convert Studio Project (API reference)
+- publisher: ElevenLabs
+- url: https://elevenlabs.io/docs/api-reference/studio/add-project
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Studio project settings, quality presets, callbacks, regions
+
+## S14608
+- title: Create dialogue (API reference)
+- publisher: ElevenLabs
+- url: https://elevenlabs.io/docs/api-reference/text-to-dialogue/convert
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: dialogue settings, effects, stitching, formats, retention
+
+## S14609
+- title: Create voice from a preview and Design a voice (API reference)
+- publisher: ElevenLabs
+- url: https://elevenlabs.io/docs/api-reference/text-to-voice/create
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: preview to voice, labels, 409 on design, reference audio
+
+## S14610
+- title: Text to speech best practices
+- publisher: ElevenLabs
+- url: https://elevenlabs.io/docs/overview/capabilities/text-to-speech/best-practices
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: pace, break tags, speed range, sample length, tags
+
+## S14616
+- title: Create sound effect (API reference)
+- publisher: ElevenLabs
+- url: https://elevenlabs.io/docs/api-reference/text-to-sound-effects/convert
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: sound effect parameters, retention, regions, defaults
+
+## S14617
+- title: Create speech with timing (API reference)
+- publisher: ElevenLabs
+- url: https://elevenlabs.io/docs/api-reference/text-to-speech/convert-with-timestamps
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: character alignment returned with the audio
+
+## S17400
+- title: ElevenAPI pricing (re-read)
+- publisher: ElevenLabs
+- url: https://elevenlabs.io/pricing/api
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: list prices, Dubbing v1 and v2, music limit, model limits
+
+## S17401
+- title: API errors (re-read)
+- publisher: ElevenLabs
+- url: https://elevenlabs.io/docs/eleven-api/resources/errors
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: error types, codes, 429 handling, request_id
+
+## S17402
+- title: Music best practices (re-read)
+- publisher: ElevenLabs
+- url: https://elevenlabs.io/docs/overview/capabilities/music/best-practices
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: five questions, loops, arrangement, timing cues
+
+## S17403
+- title: Music composition plans (re-read)
+- publisher: ElevenLabs
+- url: https://elevenlabs.io/docs/eleven-api/guides/how-to/music/composition-plans
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: plan fields, section durations
+
+## S17404
+- title: Arabic text to speech (re-read)
+- publisher: ElevenLabs
+- url: https://elevenlabs.io/text-to-speech/arabic
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Arabic claims, languages, outputs
+
+## S17405
+- title: Create pronunciation dictionary from rules (re-read)
+- publisher: ElevenLabs
+- url: https://elevenlabs.io/docs/api-reference/pronunciation-dictionaries/create-from-rules
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: alias and phoneme rules, workspace access
+
+## S17406
+- title: Create Studio project (re-read)
+- publisher: ElevenLabs
+- url: https://elevenlabs.io/docs/api-reference/studio/add-project
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: project fields, quality presets, normalisation
+
+## S17407
+- title: Text to speech best practices (re-read)
+- publisher: ElevenLabs
+- url: https://elevenlabs.io/docs/overview/capabilities/text-to-speech/best-practices
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: pace, tags, normalisation, long text
+
+## S17408
+- title: Models (re-read)
+- publisher: ElevenLabs
+- url: https://elevenlabs.io/docs/overview/models
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: model ids, limits, languages

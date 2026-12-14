@@ -2,6 +2,9 @@
 
 Verified: 2026-12-14
 
+Vendor settings for pause and restart are read once in
+[tools](../tools.md) (Google Ads settings read, 2026-12-14).
+
 Use when you write a build, a pre-launch check or a crisis rule.
 
 ## One pause switch
@@ -41,6 +44,19 @@ is shown as a draw, and the held figure is reduced. A line labelled
 The pause list covers every platform in the plan, and the first date of
 each conversion line is on or after its launch date.
 
+## Read on the vendor page, 2026-12-14
+
+- Google: pause is temporary and stops charges; remove is permanent and
+  cannot be undone, so the pause list never says "remove" [S18809].
+- Resuming a campaign does not resume an ad group, ad or keyword that
+  was paused on its own. The restart list names each level, then checks
+  budget, bidding and policy status if ads still do not run [S18809].
+- Bulk status edit works on a ticked set of campaigns, which is how one
+  pause call is carried out on Google [S18809].
+- Meta: pause and schedule pages were not read (ids tried returned
+  nothing); the test pause on Meta is run in the account and its result
+  written in the change log [unverified].
+
 ## Traps
 
 1. A pause list written once and never re-tested after a new line is
@@ -50,6 +66,9 @@ each conversion line is on or after its launch date.
    "the team".
 4. A start date that follows the creative approval, not the product.
 5. Reserve counted twice, once in a phase and once as a line.
+6. Restart that enables the campaign while an ad group, still paused
+   from the crisis, keeps the line dark; or the reverse, a removed
+   campaign that cannot return.
 
 ## Choosing
 
@@ -58,6 +77,8 @@ each conversion line is on or after its launch date.
   and nothing else.
 - Brand search kept live in a crisis: fits a business whose phone is
   open and ready; does not fit a venue closed or a product recalled.
+- Pause, never remove, in a crisis: fits every line, since pause keeps
+  settings and history and remove cannot be reversed [S18809].
 - Reach and brand search first, conversion lines later: fits a launch
   with tracking or product not yet ready; does not fit an
   always-on shop with tested tracking.

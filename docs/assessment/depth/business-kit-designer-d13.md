@@ -145,3 +145,51 @@ settings were not re-read for the other files.
 - frameworks/what-we-never-state.md: 1 to 1; no Choosing section, no source ids
   cited, traps thin
 
+
+## Scored by reading (files read in full)
+
+Replaces the structural score above for these files. Before to after.
+- library/m7/arabic-in-office-tools.md: 2 to 3 (Google, Microsoft set-up).
+- frameworks/sign-arithmetic.md: 2 to 3.
+- frameworks/print-arithmetic.md: 2 to 3.
+- frameworks/kit-spec-table.md: 2 to 2 (figures are [judgment]).
+- frameworks/printed-arabic-bars-check.md: 2 to 3.
+- playbooks/make-signage-artwork.md: 1 to 2 (maker figures unverified).
+- playbooks/hand-off-to-print.md, make-the-business-card.md,
+  make-the-stationery.md, make-invoice-and-quotation.md,
+  make-the-deck.md, make-the-email-signature.md,
+  make-brochures-and-folders.md, plan-large-format-and-fleet.md,
+  make-the-stamp-artwork.md, handle-a-printed-error.md,
+  set-the-bilingual-editions.md, build-the-data-sheet.md,
+  library/f2/specify-the-print-job.md: 2 to 3 each.
+Not read in full, so unscored: card and brochure libraries, sector
+files, remaining f2 and j3 library files.
+Also read in full and given a Choosing section (2 to 3 each unless
+noted): find-the-direction, deliver-editable-sources,
+make-social-and-whatsapp-kit, make-the-vcard-and-qr, open-the-kit-job,
+plan-the-book-print, release-before-signature, run-the-confirm-gate,
+take-changes-after-signoff, triage-a-small-budget,
+write-the-company-profile; frameworks arabic-setting-and-kashida (read
+to the justify rules only), bilingual-options, formats-and-libraries,
+data-charts, halal-and-municipality-claims, profile-core-order,
+what-we-never-state, sector-contracting, sector-health,
+sector-hospitality, sector-professional-services, sector-trade.
+Choosing in these is written from each file's own rules; no new
+outside sources were read for them (2 to 2 on depth).
+Still without Choosing: card and brochure libraries, studied-cards,
+studied-profiles, najma-print-spec (library files, not methods).
+
+
+## D53 (read today, 2026-12-14)
+
+2>3 playbooks/make-the-vcard-and-qr.md, make-the-email-signature.md,
+make-the-deck.md, make-signage-artwork.md, plan-the-book-print.md,
+write-the-company-profile.md - sources read today.
+2>3 library/f2/make-exhibition-graphics.md, make-uniform-marks.md,
+make-labels-and-bags.md, library/j3/make-the-document.md.
+Still 2, no page to read: find-the-direction, open-the-kit-job,
+run-the-confirm-gate, take-changes-after-signoff, release-before-
+signature, triage-a-small-budget, handle-a-printed-error,
+build-the-data-sheet, deliver-editable-sources, make-the-stamp-artwork,
+make-social-and-whatsapp-kit, set-the-bilingual-editions,
+make-invoice-and-quotation, f2 diaries, promo, certificates, id.

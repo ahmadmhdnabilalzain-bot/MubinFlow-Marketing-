@@ -105,3 +105,24 @@ Creative Director the same day.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+
+- A web or social use: a standard tier is often enough. Not the
+  extended tier, which costs more for rights the job does not need;
+  check the tier limits today.
+- Merchandise or a template for sale: the tier that allows it. Not
+  standard, which excludes both.
+- A font in an app or a website: a licence that covers that use. Not
+  a desktop licence.
+- An AI-generated image: record tool, plan and date, and the vendor's
+  terms (see AI images). Not an assumption of ownership.
+- Near alternative: commissioning original work with a written
+  assignment; it costs more and removes later disputes.
+
+## Traps
+
+- A licence held by the agency used for a client's perpetual asset.
+- A model-released image used for a sensitive subject the release
+  does not cover.
+- A licence line recorded without proof; the table needs the file.

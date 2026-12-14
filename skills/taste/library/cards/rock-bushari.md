@@ -49,3 +49,12 @@ prints grey in place of real foil.
 - Tilt or offset a lone wordmark to give it life.
 - Black-on-black cards rely on photography; shoot them with a single hard
   light.
+
+## Suits and does not suit
+
+- Suits: a name-led business wanting a logo-only face in real foil on dark
+  suede
+- Does not suit: a firm that needs contact details on the front; black-on-
+  black needs hard single-light photography
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

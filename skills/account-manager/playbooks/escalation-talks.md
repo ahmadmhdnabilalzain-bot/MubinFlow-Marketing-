@@ -228,3 +228,14 @@ uncertainty, and presents real options. The client has heard it from us first.
 ## Effort
 
 Note 30 minutes; call prep 20; conversation 30 to 45; review 30.
+
+## Choosing
+
+- Internal action needed: an escalation note with the ask first.
+- Client angry, facts unclear: hear it, record it, call back with facts
+  in a stated time.
+- Threat to leave: managing-director agent joins; offer the options
+  above; no price cut.
+- Dispute between roles: put both views in one note; the managing
+  director agent settles.
+- Legal or regulatory risk: stop, contain, route to compliance.

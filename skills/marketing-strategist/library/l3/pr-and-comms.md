@@ -5,6 +5,9 @@ a spokesperson plan. Not for paid creator work (read
 [creator programme](../../frameworks/creator-programme.md)) or crises
 (read [crisis response](../../frameworks/crisis-and-complaint-response.md)).
 
+Verified: 2026-12-14 (AMEC Barcelona Principles 3.0 page read that
+day [S19600]).
+
 Decision rule: PR plans start from the publics the client needs to
 move and what they should do, not from the list of outlets.
 
@@ -50,6 +53,22 @@ move and what they should do, not from the list of outlets.
 9. **Measure.** Use the AMEC framework: objectives, then inputs,
    activities, outputs, outtakes, outcomes, impact [S9204]; report
    one outcome the client can tie to sales, bookings or enquiries.
+
+## What the measurement source says (read 2026-12-14)
+
+AMEC's Barcelona Principles 3.0 (2020) put goal setting first: SMART
+goals are a prerequisite to planning and measurement, not an extra
+[S19600]. Measure outputs, outcomes and potential impact, for the
+stakeholders, society and the organisation; use qualitative and
+quantitative methods; cover every relevant online and offline channel
+(earned, owned, shared, paid); and state that advertising value
+equivalents are not the value of communication [S19600]. The page
+also asks for integrity and transparency: say which tools and
+biases shaped the numbers [S19600].
+
+Traps: a report that lists clippings and reach and stops; AVEs in a
+board slide; a goal written after the campaign ran; a tool's score
+shown with no method note.
 
 ## Choosing
 

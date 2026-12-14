@@ -60,3 +60,12 @@ initial that could belong to any company.
 - Let negative space draw one element.
 - Build sub-brand lockups as one template with one variable.
 - Note that in Arabic layouts a facing mark may need to face left.
+
+## Suits and does not suit
+
+- Suits: a pictorial mark the audience already loves, reduced by counting
+  parts and halving them
+- Does not suit: a brand with no loved picture; in Arabic layouts the facing
+  mark may need to flip
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

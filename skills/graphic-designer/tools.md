@@ -266,3 +266,26 @@ decision: each gives a measurement or a draft that you look at.
   ratio list; the templates take their look from the tokens.
 - Read: judge the returned clip on its last frame first. It should
   be your static piece, exactly.
+
+## Choosing
+
+- Social set for a client's own staff: Canva or Adobe Express with a
+  brand and locked templates (see
+  [Express](library/d39/adobe-express-depth.md)).
+  Not a layered Adobe file they cannot open.
+- A press job: a layout app with PDF/X export and preflight. Not a
+  web design tool.
+- Animated banner or lower third: After Effects with a template
+  for editors (see [After Effects](library/d39/after-effects-depth.md)).
+- Concept or texture image: a generator, with its terms read (see
+  [Midjourney](library/d39/midjourney-depth.md)). Not for logos.
+- A program must drive the tool: pick one with a documented API and
+  read its rate limits today. Not a tool with no API.
+- Free route: see the free-tool playbook.
+
+## Traps
+
+- Plan limits and API access change; the line above each tool was read
+  on the date at the top; read the live page.
+- Tools that autofill silently skip missing fields; validate.
+- Export limits (size, expiry of download links) bite batch jobs.

@@ -85,3 +85,35 @@ seconds; subtitles in Arabic and English on every video.
 - Motion that makes the logo unreadable. Detect: freeze-frame at 1
   second.
 - Over-retouching. Detect: pores and fine detail vanish; reset grade.
+
+## What the sources add, read 14 Dec 2026
+
+- Content provenance: C2PA content credentials and platform AI labels
+  are how a generated or edited image is marked [S48][S47]; state in the
+  imagery brief which images are generated.
+- Motion: WCAG asks that moving content longer than 5 seconds can be
+  paused, stopped or hidden, and that nothing flashes more than three
+  times in a second [S7705][S7703]; reduced-motion settings are honoured
+  on the web [S96].
+- Captions are required for prerecorded audio in synchronised media
+  [S7707]; plan the safe area for them.
+
+## Choosing
+
+- Photography: fits product proof, people and places where truth is the
+  point. Near alternative, illustration: why not, it cannot prove a
+  product or a person.
+- Illustration: fits abstract services, finance and health, where a
+  photo risks a stock look or a misread.
+- 3D or CGI: fits product launches and impossible views; budget and a
+  real-product check apply (see CGI direction).
+- Motion: fits a platform idea or a hero; a still with a strong crop
+  fits a small budget.
+- Generated imagery: fits ideas and moodboards; as final art only with
+  disclosure and a record (see AI asset direction).
+
+## More traps
+
+- A grade that changes between assets; set the reference frame.
+- Motion with no still for a platform that crops.
+- Imagery briefed in English words only; add the Arabic reading.

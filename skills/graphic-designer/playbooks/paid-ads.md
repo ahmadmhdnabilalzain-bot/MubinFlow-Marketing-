@@ -1,5 +1,10 @@
 # Playbook: paid ad creative and a variation set
 
+Verified: 2026-12-14 (Instagram photo size read on its help page
+[S18707]; Meta Ads Guide pages returned not found today, so ad
+placement specs stay with `platform-specs` and [unverified] here;
+360 px and 40% figures are [judgment]).
+
 ## Trigger
 
 The PPC Specialist or Performance Lead (via the Creative Director)
@@ -99,7 +104,9 @@ Worked example: `examples/fujairah-dive-leads.md`.
   its network, no lower and no higher (LEDGER 4dc). Read it from
   `packages/delivery-profiles` (`getProfile`) and `platform-specs`:
   for an Instagram feed image the profile keeps a photo up to 1080 px
-  wide, as sRGB JPEG, within its byte limit. A larger file is
+  wide, as sRGB JPEG, within its byte limit; Instagram itself keeps
+  photos up to 1080 px wide at 1.91:1 to 3:4 and sizes larger ones
+  down [S18707]. A larger file is
   compressed back down, so it only adds weight. 4K only on the
   client's written request, for a network that keeps it (in practice
   YouTube); never for LinkedIn or Instagram.
@@ -138,3 +145,24 @@ then the hook; then the offer.
 ## Effort
 
 Control plus three variants in three placements: 1 to 2 days.
+
+## Choosing
+
+- Cold audience, short budget: hook test on a creator-style control.
+  Not a concept test, which needs more spend.
+- Retargeting: polished proof and offer, one variable (offer
+  treatment). Not a new hook.
+- High-intent search with image assets: follow the platform's asset
+  rules; the creative is secondary to the offer.
+- Regulated sector: cleared and polished, mandatory lines first, test
+  only inside what is approved.
+- A platform count that disagrees with the client's log: rank the log
+  first, then explain the gap; not a creative change.
+
+## More traps
+
+- Reading a result before checking a tag or definition changed that
+  week; the number moved with no change in the ads.
+- A variant exported in only some placements; the result is a
+  placement effect.
+- An AI-made asset sent without the AI log, then labelled late.

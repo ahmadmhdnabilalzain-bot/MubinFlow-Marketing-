@@ -98,8 +98,8 @@ access from "Access and hooks"; the choice from "Choosing".
   decisions for the client (see [uae](../../uae.md)).
 - Sanity, Contentful or similar (hosted): fits a team that wants
   maintained infrastructure and live collaboration; has a usage price
-  that needs the owner's approval. Misfit: tight budgets with many
-  editors.
+  that is settled by the managing-director agent. Misfit: tight
+  budgets with many editors.
 - Files in the repository (Markdown with content collections): fits a
   small site edited by a developer or through a Git-based editor.
   Misfit: editors who cannot use Git.

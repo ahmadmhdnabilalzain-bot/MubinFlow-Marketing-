@@ -1,6 +1,6 @@
 # Checkout
 
-Verified: 2026-12-06. Read when designing, auditing or recovering
+Verified: 2026-12-14. Read when designing, auditing or recovering
 checkout. Payment options are in [payments](payments.md).
 
 ## What the evidence says
@@ -36,6 +36,13 @@ checkout. Payment options are in [payments](payments.md).
 9. Done when a test order in each language, each device and each
    payment method completes without a validation error.
 
+## Re-read 2026-12-14 [S14452]
+
+Baymard's cart abandonment list still gives 70.22 per cent as the
+average across the studies it collects. Core Web Vitals targets were
+re-read on web.dev: LCP 2.5 seconds, INP 200 milliseconds, CLS 0.1, at
+the 75th percentile, all three needed to pass.
+
 ## Instrument it
 
 Track the funnel: cart view, checkout start, address done, payment
@@ -68,3 +75,36 @@ books a two-step flow can convert equally. Test; do not assume.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Advanced methods
+1. **Step-loss ranking.** From the funnel, compute loss per step per
+   device; fix the step with the largest loss x traffic first.
+2. **Error log review.** List validation errors by field weekly; a
+   field with more than about 2 per cent errors needs a better
+   format hint or an input mask [judgment].
+3. **Address pattern.** Collect emirate, area, building and phone;
+   accept a map pin; skip postcode; check courier coverage live
+   [S22].
+4. **Session replay on the failure steps only**, with form fields
+   masked, to see hesitation before the payment step [judgment].
+
+## Choosing
+- Mobile-heavy store with repeat customers: wallet buttons above the
+  form; accounts after purchase. Not forced registration.
+- High-value baskets with COD: two-step checkout with an order
+  summary and WhatsApp confirmation. Not a one-page form that hides
+  the COD fee.
+- Subscription: show the renewal date and amount at checkout; not
+  only after.
+
+## Traps
+- A promo code box that sends shoppers to hunt codes [judgment].
+- English-only error messages in an Arabic checkout.
+- Testing only on a fast office connection; test a mid-range phone.
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S5] [S22]
+[S12] [S14452].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

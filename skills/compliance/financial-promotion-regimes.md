@@ -237,5 +237,32 @@ Secondary sources only: I did not open the resolution text.
   unregistered. [S69] Treat this as a reason to check, not as settled
   law.
 
+## Choosing
+
+Pick the regulator by the licence and the audience, in this order.
+- Client holds a Central Bank licence: CBUAE standards (clear, English
+  and Arabic, no partial disclosure) [S65].
+- Client markets virtual assets in or to the UAE: VARA, whatever the
+  client's own licence; the agency is liable under I.C.5, so it needs
+  the client's approval before each piece and the diligence on file
+  [S61].
+- DIFC or ADGM client: its own rulebook; do not draft ADGM wording
+  from this file; ask for the FSRA-approved text [S68].
+- A creator giving recommendations: check registration before the
+  brief; the finfluencer resolution was read through law-firm notes
+  only [S69][S70].
+- Audience in another zone than the client: a second regulator may
+  apply; hold the item and ask.
+- Agency role beyond making content (arranging, targeting, leads):
+  hold the item; Art 60 and 61 may reach the agency itself [S63].
+
+Traps
+- Treating a free-zone licence as covering the mainland audience.
+- "Educational" framing to dodge VARA marketing rules: KOLs cannot use
+  the exemptions [S61].
+- Quoting the SCA name for the Capital Market Authority [S64].
+- A past-performance line without the prominent warning [S66].
+- Records kept less than eight years for a VARA piece [S61].
+
 Guidance for marketers, not legal advice. On a matter of law the system
 leaves the claim out until the client's lawyer answers in writing.

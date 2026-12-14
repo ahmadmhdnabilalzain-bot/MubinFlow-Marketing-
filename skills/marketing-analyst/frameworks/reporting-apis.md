@@ -117,3 +117,61 @@ is covered. All four write to one sheet keyed on date plus campaign.
   makes history permanently low.
 - Mixing conversion-date and click-date metrics in one table.
 - A job that succeeds with zero rows after a permission change.
+
+## GA4 Data API quota, re-read 2026-12-14 [S14105]
+The quota page, read today, adds what the first reading left out:
+- Four quota categories, each charged on its own: Core (`runReport`,
+  `batchRunReports`, `runPivotReport`, `getMetadata` and others),
+  Realtime, Funnel and Chat. A request charges only one [S14105].
+- Standard property: 200,000 tokens a day and 40,000 an hour per
+  property, and **14,000 tokens per project per property per hour**;
+  10 concurrent requests; 10 server errors (500, 503, 504) per project
+  per property per hour [S14105]. The per-project hourly cap is the
+  one a shared agency project hits first when it serves many clients.
+- Daily quotas refresh at midnight Pacific time, hourly quotas within
+  an hour. A 504 can hold a concurrency slot for a short time after
+  the timeout [S14105]. Add `returnPropertyQuota: true` to see the
+  balance.
+- Token cost grows with rows, columns, filter complexity and date
+  range [S14105]. So a 30-day, 4-dimension pull is cheap; a 16-month
+  pull with a long regex filter is not.
+
+## Decision rules
+1. **Split by project.** One agency Cloud project per client group
+   keeps the 14,000 hourly project cap from being shared across all
+   clients; record the project in the plan.
+2. **Chunk by date, not by dimension count.** If a pull nears the cap,
+   cut the date range first; extra dimensions raise rows more.
+3. **Back off on 429 and on 5xx.** Wait for running requests, then
+   retry with growing delay; repeated 5xx errors burn the 10 an hour
+   error quota, so stop after three.
+4. **Log the quota balance** at the end of each run, so a trend of
+   rising cost shows before a failure.
+5. **Prefer the BigQuery export** for a long history pull or
+   a join to the CRM; the API is for the summary tables.
+
+## Traps
+- A scheduled job at the top of the hour for every client: the hourly
+  cap resets within the hour, not at a fixed minute; stagger runs.
+- Treating "no rows" after a property permission change as a quiet
+  day; check the response metadata.
+- Using Realtime for yesterday's numbers; it covers the last 30
+  minutes [S19].
+- Copying quota numbers from a third-party blog; the page changes
+  (it now lists a Chat category).
+
+## Choosing
+- Data API: fits summary tables for dashboards and weekly reports;
+  does not fit row-level history, where the export is the choice.
+- BigQuery export: fits joins, long history and audits; needs a billing
+  project and someone to read SQL ([SQL and BigQuery](
+  sql-and-bigquery.md)).
+- Sheets connector: fits a client who lives in a sheet and has under a
+  few thousand rows a day; does not fit many clients or a long date
+  range, where it hits the cell and fetch limits above.
+- Looker Studio native connector: fits a client dashboard with a small
+  number of charts; heavy blends are slow `[judgment]` ([Looker blends](
+  ../library/l7/looker-blends.md)).
+Choose by row volume, number of clients and who maintains it.
+
+Sources: [S17], [S18], [S19], [S113] to [S117], [S14105].

@@ -190,3 +190,26 @@ person checks the live application. Verified: 2026-12-06.
 3. Enter the numbers; re-measure with the same inputs the pack names.
 4. For any `[unverified]` entry, use the pack's numbers and read the control's
    live name from the application's own help or tooltip.
+
+## The FFmpeg route: what was present here (2026-12-14)
+
+FFmpeg 6.1.1 on this machine listed, among others: `sidechaincompress`,
+`loudnorm`, `ebur128`, `afftdn`, `highpass`, `acrossfade`, `atempo`,
+`eq`, `colorbalance`, `lut3d`, `zscale`, `tonemap`, `cropdetect`,
+`blackdetect`, `freezedetect`, `silencedetect`, `scdet`, `xfade`,
+`setpts`, `minterpolate`, `deshake`, `vidstabdetect` and `vidstabtransform`,
+`drawtext`, `subtitles` and `ass`. Their defaults and traps are written in
+the method files named in the Choosing list below; check a new machine
+with `ffmpeg -filters` before relying on one, since a build can omit
+`vidstab` or `zscale`.
+
+## Choosing
+
+Craft practice [judgment]; confirm against the brief.
+
+- The client's editor is named: use that column of the map.
+- No editor named: give the numbers and names only; the pack is
+  tool-neutral.
+- A code route (FFmpeg): the numbers in this pack map to filter options;
+  the vendor-read defaults are in each method file (mixing, diagnosis,
+  motion numbers).

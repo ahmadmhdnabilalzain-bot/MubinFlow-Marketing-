@@ -88,3 +88,29 @@ One row for `marketing-strategist`: reads it into the win plan; by a date.
 - A lab figure is written as "measured once, in a lab".
 - Pass this to the `performance-lead` once the [sign-off
   checklist](../checklists/sign-off.md) has been run.
+
+## Traps
+
+- **Findings without a row.** A finding graded "observed" with no row
+  of Looked is a guess; downgrade it or add the row.
+- **Auction view is one look.** A results page seen once, in one
+  place, is a sample; write "seen once" and the date, never a share.
+- **A rival's advert library is not their spend.** The public
+  libraries show adverts running, not budget or results.
+- **A lab figure as a result.** Page speed or a tool score is
+  "measured once, in a lab", not what visitors experience.
+- **Opportunities that need access.** Mark `Can start: after-
+  connection`; never write the effect as if the account had been read.
+- **Empty Not assessed.** An assessment from outside always has
+  things it could not see (spend, search terms, tracking).
+
+## Choosing
+
+- **Top three.** Pick by what the client would feel first and by
+  what can start now; an opportunity that waits on access ranks
+  below one that can start today unless it is large.
+- **Do-not section.** Fill it when the client's plan contains an
+  action the evidence argues against (for example, broad match with
+  no conversion data); write "None" otherwise.
+- **How deep to look.** Money queries first, five to ten of them; a
+  longer list adds rows, not insight.

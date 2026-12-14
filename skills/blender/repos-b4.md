@@ -120,3 +120,21 @@ add-on that is shipped.
 3. Run the add-on's own smoke test; a failing test is a reject.
 4. A later GPL change to a repository does not apply to a pinned
    release already used. [unverified]
+
+## Re-read and Choosing (2026-12-14)
+
+Licence field and last push of every repository named here were read
+again today through the GitHub search API [S13922]; none differed
+from the verdicts above (repos-and-add-ons.md lists the check and
+the `NOASSERTION` meaning).
+
+- A GPL add-on that runs as a tool in a job (FLIP Fluids): use it;
+  never copy or ship its code (the rule above).
+- A repository with no licence on its record: study the method and
+  write our own; not a copy.
+- A paid library or add-on: not assumed; "needs the owner" if the
+  job wants it.
+- Free asset libraries: record the CC0 file name in the job note;
+  not anything marked "free" without a licence.
+- Near alternative: Blender's own bundled add-ons and nodes, which
+  carry Blender's licence and need no extra check.

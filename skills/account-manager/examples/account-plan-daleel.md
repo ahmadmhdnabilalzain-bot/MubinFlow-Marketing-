@@ -91,8 +91,8 @@ Stop: absorbing tweak requests without a note. Start: the offer page and a
 second client contact. Continue: the weekly update and the bookings cap (the
 `performance-lead` pauses new bids when open jobs exceed 140). Renewal proof
 pack: the bookings curve, cost per job and review growth. Renewal review date:
-2026-05-03, 120 days before renewal. Trade: a two-year term at sheet x 5 and
-a contract-growth bonus; no discount.
+2026-05-03, 120 days before renewal. Trade: scope or timing only, at sheet x 5;
+no discount, whatever the term.
 
 ## Open items
 

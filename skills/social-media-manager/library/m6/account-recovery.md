@@ -66,3 +66,39 @@ State in the brief why the choice fits and why the nearest does not.
 
 Two admins per asset; two-step on all; recovery sheet with the client;
 leaver removal dated; runbook tested by reading it aloud once.
+
+## Instagram's own route, read on 2026-12-14
+
+Instagram sends hacked-account cases to instagram.com/hacked. Recovery
+steps it lists: the "secure my account" link in the email-change
+message from Instagram; a login link by email or text; a support
+request and identity check from a mobile device, which begins with a
+secure email only the owner can read; some steps are not available to
+every account type, so try them all [S15013]. Practical order for the
+runbook: look for the security email first (it may undo an email
+change), then the login link, then the support request. Do not use a
+third party who promises recovery.
+
+## Advanced method: the access audit
+
+Each quarter list every person, app and scheduler with a role on each
+asset, who invited them and when they last acted. Remove anyone with no
+action in 90 days after asking the client. Compare with the roster.
+An access audit that finds an unknown app is an incident, not a tidy-up.
+
+## Traps
+
+- A recovery email that is a staff member's personal address.
+- Backup codes stored in a chat.
+- The same phone number as the only second step for every admin.
+- A leaver kept as "temporary" on a role.
+- Paying someone who offers to recover the account.
+
+## Choosing
+
+- A client with two admins and a sheet: audit quarterly. Not yearly.
+- A hijacked account with ad payment exposed: pause the ad account
+  first. Not announce.
+- A creator's own account: the creator keeps the login; the contract
+  covers it. Not this runbook.
+- A leaver today: remove roles today. Not at month end.

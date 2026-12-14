@@ -84,3 +84,19 @@ holds or improves.
 - Over-interpreting. Detect: the client says "I never said that". Fix: step 5,
   always play back.
 - Letting taste override evidence silently.
+
+## Choosing
+
+- "I don't like it" with no detail: ask the two-question probe (what
+  did you expect, what did you feel); do not redesign blind.
+- Comment is a solution ("make the logo bigger"): find the need behind
+  it, then offer the solution that serves it; log both.
+- Two stakeholders contradict: bring both to the approver with a
+  recommendation. Not a compromise that suits neither.
+- Precise and consistent: apply and log.
+
+## Traps
+
+- Translating away a legitimate brand-compliance objection.
+- Reading emotion into a short WhatsApp reply from a busy executive.
+- Passing an untranslated comment straight to a specialist.

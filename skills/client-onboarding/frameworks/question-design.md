@@ -76,3 +76,15 @@ the rate used.
   quarter of the call [judgment].
 - Taking the first number as final. Re-ask the same number a
   different way near the end; large gaps mean the number is soft.
+
+## Choosing
+
+- Fact you can observe: look first.
+- Opinion or history: open question, then a closed check.
+- Sensitive topic (money, rivals): give a range choice.
+- Non-native English: short questions, one at a time.
+
+## Traps
+
+- Leading questions that hand the answer over.
+- Double-barrelled questions.

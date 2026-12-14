@@ -50,3 +50,12 @@ foil text on white where the name says gold but the card does not feel it.
 - With a special stock, print one colour and leave large areas clear.
 - Design the feedback or booking card as a sibling of the business card.
 - A symbol built from two or three basic shapes travels to every small object.
+
+## Suits and does not suit
+
+- Suits: a bar, venue or seasonal brand whose name can become a stock, a
+  finish or a shape
+- Does not suit: a brand whose name has no physical sense; a special stock is
+  wasted if the card is crowded
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

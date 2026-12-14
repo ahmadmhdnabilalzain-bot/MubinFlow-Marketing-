@@ -62,3 +62,12 @@ greetings" and the drinks pasted on as cut-outs with hard edges.
 - Shoot or generate product groups in threes with a height order.
 - Match the action to the product: a store finder for a drink,
   not "learn more".
+
+## Suits and does not suit
+
+- Suits: a campaign with one divider shape from the logo, seasonal dressing
+  kept inside the palette, groups of three
+- Does not suit: a brand with no ownable shape; the divider only works if it
+  is the logo's
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

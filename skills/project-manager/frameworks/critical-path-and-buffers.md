@@ -1,5 +1,9 @@
 # Critical path and buffers
 
+Verified: 2026-12-14. Buffers collect the padding hidden in tasks and
+are watched as a whole [S15509]; WIP is limited to keep flow
+predictable [S15506]. Sizes are house rules [judgment].
+
 ## When to use it
 
 Use for any plan with more than one owner or any hard date. Skip the
@@ -140,3 +144,18 @@ first (step 11 of [estimate and schedule](
 
 Worked case: [Al Ain launch](
 ../library/worked-examples/alain-launch-independence.md).
+
+## Choosing
+
+Pick the buffer rule by the work [judgment].
+
+- One buffer at the end of the chain fits a chain of dependent tasks.
+  It does not fit independent parallel streams: give each stream its
+  own feeding buffer where it joins the main chain.
+- Padding inside tasks fits nothing: the task expands to fill it.
+- Report buffer use as a share consumed against the chain's progress.
+  A buffer half used with a quarter of the chain done is a red signal.
+- Near alternative: a single deadline with no buffer and a hope. Why
+  not: variation always arrives, and it arrives at the end.
+- Trap: spending the buffer for a client's earlier date without a
+  written decision.

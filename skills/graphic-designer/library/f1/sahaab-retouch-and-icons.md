@@ -1,5 +1,9 @@
 # Worked example: portrait retouch and app icons for Sahaab Skin Clinic
 
+Verified: 2026-12-14 (Android layers and safe zone [S18704]; iOS icon
+[S5117], page not re-read; GIMP tools [S5107]; 3% flow is
+[judgment]).
+
 Client: Sahaab Skin Clinic (fictional fixture client), Jumeirah.
 Job: new booking page and a small booking app icon. Playbook:
 [image craft](image-craft.md).
@@ -37,8 +41,8 @@ photographs also count as claims about the doctors.
   corners or shadows, so the system can mask it
   ([icons](iconography.md)).
 - Android adaptive: two 432 px layers (108 dp at 4x), foreground art
-  inside the centre 264 px (66 dp at 4x); the script printed that
-  figure.
+  inside the centre 264 px (66 dp at 4x) [S18704]; the script printed
+  that figure.
 - Favicon: an SVG of the mark alone plus a 32 px PNG; at 16 px the
   mark loses its fine leaf lines, so a simplified version is drawn.
 - Not the full logo lock-up: it becomes a smear at 16 px and its
@@ -61,3 +65,21 @@ photographs also count as claims about the doctors.
 - Signed releases for the doctors (`../frameworks/photo-release.md`).
 - The regulator's approval line follows the fixture's rule for
   healthcare advertising.
+
+## Choosing
+
+- This example fits: honest portraits of professionals and an app icon
+  set. It does not fit before-and-after treatment images, which need
+  `compliance`.
+- Retouch: correct cast and exposure. Not skin or features, since the
+  photographs count as claims about the doctors.
+- App icon: one master and per-platform exports. Not a single size.
+- Doctor sign-off on every portrait claim.
+
+## Traps
+
+- Art past the 66 dp centre is clipped by some phone masks [S18704].
+- Baking rounded corners into the iOS master [S5117].
+
+- A warm cast fixed on one side only.
+- An icon that fails on a dark home screen.

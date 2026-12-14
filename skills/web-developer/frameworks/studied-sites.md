@@ -144,3 +144,23 @@ with open tools, use the technique entries in
 [web library](../../web-library/SKILL.md) and
 [award-level techniques](award-techniques.md). Those answer "how";
 this file and the studies answer "whether" and "why".
+
+## Choosing
+
+- **Open three to five nearest studies, plus two from another row**:
+  the default for a new brief; the contrast pair stops you copying the
+  category default. Does not replace a client interview; the studies
+  answer "whether", not "for whom".
+- **Open the weak-version paragraph first**: when a draft already
+  exists. Open "what you see" first only at the start, for materials.
+- **Pattern 2 (a 3D object with a job), or a picture**: 3D only when
+  the object selects, explains or builds; otherwise a picture or a
+  short loop is lighter and loads faster on UAE mobile networks.
+- **Pattern 6 (designed waiting), or none**: none for almost every
+  client site; a loader only when the first meaningful screen cannot
+  appear sooner, and then skippable.
+- **Studies versus UAE evidence**: until a `gulf-*` study shows the
+  decision, treat a foreign study as transfer and say so in the
+  rationale. [judgment]
+- **Trap**: borrowing a composition, not a judgement. The brief for
+  this page must name the decision taken, never the site copied.

@@ -167,3 +167,43 @@ AED 45 per booked job.
   viable at that spend however high the LTV.
 - Compare platform ROAS only against a break-even that uses the same
   conversion value definition (revenue, margin or net of returns).
+
+## Cost lines to check before trusting a break-even, read 2026-12-14
+
+- Card fees: Stripe's UAE page lists 2.9 per cent plus AED 1.00 per
+  successful domestic card transaction; other cards, currency
+  conversion and refunds are priced separately on the page [S14350].
+  On an order of AED 120 that is AED 4.48, 3.7 per cent of the order,
+  which moves break-even ROAS. Use the fee on the client's own
+  contract, not the list rate [judgment].
+- Buy-now-pay-later: Tabby's help page, read 2026-12-14 [S16517],
+  gives no list rate: the price is a variable commission set per
+  merchant by industry and profile, plus a fixed fee per successful
+  order, both including gateway charges, and the contract states
+  them. So take both from the client's agreement and model the fee as
+  percentage plus fixed amount, as for cards. Cash on delivery has no
+  provider page; use the courier's contract.
+- Value added tax: use order value without it in the denominator of
+  every margin and ROAS figure; the rate and rules are in the
+  [compliance pack](../compliance/SKILL.md), not here.
+- Returns and failed delivery: a returns allowance of the client's
+  own measured rate; cash on delivery refusals count as variable cost.
+
+## Choosing
+
+- One-product shop: break-even ROAS from contribution after card fees
+  and returns.
+- Services with a deposit: contribution on the booked value, with
+  no-show rate as a cost.
+- Subscription: contribution per month times expected months, with
+  the billing fee of the subscription page [S14350].
+- Client only knows gross margin: use it, say so, and book the
+  cost-gathering as the first task.
+
+## Traps
+
+- Using ad platform revenue (VAT inclusive) over cost excluding VAT.
+- Quoting a break-even without the payment fee: understates it by
+  several points of margin on small orders.
+- Treating the capacity-bound case like a demand-bound one: more
+  spend buys no more orders.

@@ -55,11 +55,17 @@ in the log.
 - YouTube: blocked words, links and held-for-review comments; read the
   held queue daily. Trap: real questions caught.
 - X: muted and blocked words act on what the account sees, not on
-  what others post under it; a reply controls setting limits who may
-  reply. Not read today; confirm before promising removal [judgment].
+  what others post under it. Read 2026-12-14 [S19809]: a mute hides
+  matches from that account's notifications, Home timeline and
+  replies only, never from other viewers; it is case-insensitive, a
+  word also mutes its hashtag, one entry at a time, for Forever, 24
+  hours, 7 days or 30 days. A reply-limit setting was not read; confirm
+  before promising removal [judgment].
 - TikTok: comment filters and keyword lists on the account's own
   videos. Not read today; confirm the menu before promising [judgment].
-- Discord: AutoMod keyword rules in alert mode first (see
+- Discord: AutoMod keyword rules in alert mode first; the ready-made
+  word lists are English only, so an Arabic list must be your own
+  custom rule [S19800] (see
   [Discord](../j5/discord-setup-and-moderation.md)).
 - Telegram: bots or admin rules; the filter lives in the bot (see
   [Telegram](../j5/telegram-groups-and-bots.md)).

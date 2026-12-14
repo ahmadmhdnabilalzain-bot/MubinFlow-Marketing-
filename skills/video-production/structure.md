@@ -117,3 +117,16 @@ then whether the pay-off shot is visible without sound.
 - Arabic and English hooks translated word for word: write each from
   the viewer's point of view; choose the language with
   [uae-market](../uae-market/SKILL.md).
+
+## Choosing
+
+Deepened 2026-12-14.
+
+- A clip under 30 seconds: hook, one hold, pay-off, and the call to
+  action in the last beat; not an intro.
+- A longer film: add chapters, each answering a question the hook
+  raised; not one long hold.
+- Judging a hook: whether a stranger can say the offer from the first
+  frame and line; not whether the editor likes it.
+- Near alternative: decision-frameworks.md for a deeper review of a
+  hook, narrative or retention problem.

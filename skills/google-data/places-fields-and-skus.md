@@ -1,6 +1,7 @@
 # Places fields and SKUs: how a field mask sets the price
 
-Verified: 2026-12-10
+Verified: 2026-12-10; every field and tier compared with the data-fields
+page on 2026-12-14 [S14340]
 
 ## Use this when
 
@@ -94,6 +95,39 @@ page; never reuse the search tiers.
   to the most expensive tier [S4].
 - Reading `places.name` as the business name: it is the resource
   path `places/ID` [S1]. Business name is `displayName`.
+
+## Compared again on 2026-12-14
+
+Every field on Google's data-fields page [S14340] was checked against
+the lists above by script: tiers for Text Search match in all cases.
+Three fields were missing here and are now added:
+- `addressDescriptor` and `adrFormatAddress`: Essentials on Place
+  Details, Pro on Text Search and Nearby Search.
+- `googleMapsTypeLabel`: Pro on all three endpoints.
+The page lists 82 fields; a new field may appear at any time, so
+re-run the comparison before a quote.
+
+## Choosing
+
+- Candidate list: `places.id` on Text Search, free.
+- Name and district for a shortlist: `places.id,places.displayName,
+  places.formattedAddress` is Pro; on Details, `formattedAddress`
+  alone is Essentials at USD 0.005.
+- Competitor table: rating and count move the call to Enterprise;
+  add nothing from the Atmosphere group unless a brief needs it.
+- Amenity questions (outdoor seating, parking): Atmosphere only,
+  and only for the shortlist.
+- Unsure of a field: look it up before the call; name each field
+  in the mask.
+
+## Traps
+
+- One Atmosphere field in a 60-place sweep prices all 60 at
+  Atmosphere.
+- Copying a Text Search mask to Nearby Search: IDs Only fields are
+  Pro there.
+- A field renamed or retired: the call returns an error, not a
+  silent empty value.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.

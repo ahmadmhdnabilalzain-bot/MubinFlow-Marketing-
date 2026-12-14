@@ -476,3 +476,163 @@
 - tier: P
 - supports: BS.1770-5 (11/2023) is in force; BS.1770-4 (10/2015) is the previous
   version that pyloudnorm implements
+
+## S14510
+- title: FFmpeg Filters Documentation (audio filters)
+- publisher: FFmpeg project
+- url: https://ffmpeg.org/ffmpeg-filters.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: defaults and ranges of acompressor, sidechaincompress, loudnorm,
+  alimiter, highpass, afftdn, adeclick, deesser, anlmdn, arnndn,
+  silenceremove, speechnorm, dynaudnorm; runs with FFmpeg 6.1.1 here
+
+## S14511
+- title: Loudness meters differ: FFmpeg loudnorm against ebur128 on the
+  same file (run here)
+- publisher: this pack (a run, not a publication)
+- url: https://ffmpeg.org/ffmpeg-filters.html#ebur128-1
+- published: 2026-12-14
+- retrieved: 2026-12-14
+- tier: S
+- supports: loudnorm measured -18.14 LUFS where ebur128 read -17.8 on the
+  same file; verify with a second meter
+
+## S14512
+- title: Recommended upload encoding settings (YouTube Help)
+- publisher: Google
+- url: https://support.google.com/youtube/answer/1722171
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: H.264 High, closed GOP half frame rate, CABAC, 4:2:0, AAC-LC or
+  Opus 48 kHz; SDR and HDR bitrate tables; BT.709 colour handling
+
+## S17650
+- title: Recommended upload encoding settings (YouTube Help)
+- publisher: Google
+- url: https://support.google.com/youtube/answer/1722171
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: MP4, no edit lists, moov atom at front; High Profile; 2
+  consecutive B frames; closed GOP of half the frame rate; CABAC; 4:2:0; AAC-
+  LC, Opus or Eclipsa; 48 kHz; frame rate as recorded; bitrate tables; BT.709
+  for SDR
+
+## S17651
+- title: Apple ProRes (Apple Support)
+- publisher: Apple
+- url: https://support.apple.com/en-us/102207
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: ProRes family: 422 at 66 per cent of the 422 HQ data rate, LT,
+  Proxy, 4444, 4444 XQ
+
+## S17652
+- title: ITU-R BT.709-6 (06/2015), status page
+- publisher: ITU
+- url: https://www.itu.int/rec/R-REC-BT.709
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: BT.709-6 in force on 2026-12-14
+
+## S17653
+- title: ITU-R BT.2100-3 (02/2025), status page
+- publisher: ITU
+- url: https://www.itu.int/rec/R-REC-BT.2100
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: BT.2100-3 in force; earlier editions in force as components
+
+## S17654
+- title: ITU-T H.264 (06/26), status page
+- publisher: ITU
+- url: https://www.itu.int/rec/T-REC-H.264
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: H.264 (06/26) in force
+
+## S17655
+- title: ITU-T H.265 (01/26), status page
+- publisher: ITU
+- url: https://www.itu.int/rec/T-REC-H.265
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: H.265 (01/26) in force
+
+## S17656
+- title: EBU R 95: Safe areas for 16:9 television production
+- publisher: EBU
+- url: https://tech.ebu.ch/docs/r/r095.pdf
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: action safe area 3.5 per cent and graphics safe area 5 per cent,
+  each side (March 2016 correction)
+
+## S17657
+- title: Audio technical requirements (SVT Play, delivery)
+- publisher: SVT
+- url: https://b2b.svt.se/program/komplett-leverans/technical-specifications/general-requirements-all-forms-of-delivery/audio-technical-requirements.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: programme loudness and maximum true peak mandatory; true-peak
+  table guidance only; EBU Tech 3341 meters; whole programme measured; 1 kHz
+  tone at -24 dBFS
+
+## S17658
+- title: The Frame.io Workflow Guide
+- publisher: Frame.io (Adobe)
+- url: https://workflow.frame.io/guide
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: checksummed backups, folder and file naming, proxy codec choice,
+  proxies for basic correction only
+
+## S17659
+- title: Final Cut Pro User Guide for Mac: create optimized and proxy files
+- publisher: Apple
+- url: https://support.apple.com/guide/final-cut-pro/create-optimized-and-proxy-files-verf4e8fb4d/mac
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: topic exists in the guide for Final Cut Pro for Mac 13.0; proxy-
+  only projects
+
+## S17660
+- title: ITU-R BT.1886-0 (03/2011), recommendation text
+- publisher: ITU
+- url: https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.1886-0-201103-I!!PDF-E.pdf
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: L = a (max[(V + b), 0]) to the power gamma; gamma = 2.404 in the
+  formula
+
+## S17661
+- title: ITU-R BT.1702-3 (11/2023), recommendation text
+- publisher: ITU
+- url: https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.1702-3-202311-I!!PDF-E.pdf
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: harmful when more than three flashes in any one second and
+  flashing areas over 25 per cent of the screen
+
+## S17662
+- title: What is frequency masking? (iZotope Learn)
+- publisher: iZotope
+- url: https://www.izotope.com/en/learn/what-is-frequency-masking
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: masking between clashing instruments and how to reduce it

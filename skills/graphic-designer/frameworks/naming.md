@@ -1,5 +1,7 @@
 # Naming and versioning
 
+Verified: 2026-12-14
+
 ## When to use
 
 Use for every file you export, share or archive. A file nobody can find
@@ -79,3 +81,24 @@ After the Director asks for a bigger logo, the control becomes
 Parse the folder with a script: split on underscore and check each
 field against its list. A name that fails to parse will not join in a
 report.
+
+## Choosing
+
+- A new client: assign the client code and start the creative log.
+  Not free-typed names, which break the spend join.
+- A new idea: a new creative id. An edit: the same id, the next
+  version. Not "final2" or "new" in the name.
+- A banner set: pixel size in the ratio field (as the file says). Not a
+  ratio that hides the actual size.
+- Archive: keep the source file and the exports with the same id.
+- Near alternative: dates in names; they sort well but do not join to
+  an ad name, so use them only in the archive folder name.
+
+## Traps
+
+- Spaces, capitals and Arabic characters in file names break some
+  upload tools and servers; use lower case, no spaces.
+- An id reused for a different idea after a client change; the spend
+  report then joins to the wrong picture.
+- Version number bumped for a change nobody wrote down; keep the
+  changelog line.

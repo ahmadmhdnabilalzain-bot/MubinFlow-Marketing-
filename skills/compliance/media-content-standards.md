@@ -246,5 +246,24 @@ loop. The agency makes no compliance claim and has no reviewer, so
 - The ad promotes alcohol, tobacco or smoking in any form [S2].
 - A regulator, platform or complainant has contacted the client.
 
+## Choosing
+
+Run the checks in this order and neutralise the first element that
+fails [judgment].
+1. Religion, symbols and rulers: scripture, flag, emblem, anthem or a
+   leader's image as a sales device: leave out (Art 17, Art 33(8)).
+2. People in frame: consent first; no release, no post.
+3. Claims: superlatives, exclusivity and rival put-downs out unless
+   documented and permitted (Art 33 items 2 and 4).
+4. Label and disclosure: "Ad" or "إعلان" first, platform tag on, gift
+   or fee disclosed beside it.
+5. Sector approval: real estate, health, finance, education, food, and
+   the older guide's energy drinks, promotions, Hajj and nurseries.
+6. Alcohol, tobacco, narcotics, astrology: never, directly or
+   indirectly (Art 33(9) and the older guide).
+
+Global creative: localise before checking; Art 28(3) judges it against
+UAE values. When the two approval lists differ, follow the longer one.
+
 Guidance for marketers, not legal advice. On a matter of law the system
 leaves the claim out until the client's lawyer answers in writing.

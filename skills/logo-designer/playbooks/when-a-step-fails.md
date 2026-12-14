@@ -54,3 +54,32 @@ Failure note in the job record and, if needed, an escalation message.
 ## Effort
 
 Minutes to write; the fix sets the rest.
+
+## Choosing
+
+- Retry once with a stated cause: fits a tool refusal or a timeout.
+  Near alternative, retry until it works: why not, a paid call then
+  becomes waste.
+- Second route: fits a mark that fails size or shelf tests after one
+  repair; build the third route kept in the file.
+- Hold with a date: fits a client who does not reply; the Account
+  Manager sends the reminder.
+- Replace the font: fits a licence that forbids logo use; re-run the
+  tests.
+- Hand to the managing director agent: fits a failure that touches fee,
+  scope or a promise; that agent settles and the decline names an
+  alternative.
+
+## What the sources add, read 14 Dec 2026
+
+- Apple, Material and Google state limits openly; when a platform
+  refuses a file, read its page of the day rather than guess a size
+  [S15200][S15206].
+- A font's licence text decides whether it may be outlined into a
+  logo; read it, do not assume [S8314].
+
+## More traps
+
+- A failure logged as "tool problem" with no cause.
+- A second paid try with no change.
+- A step skipped to hit a date.

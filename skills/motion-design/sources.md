@@ -1158,3 +1158,377 @@ pages refused automated access; every Adobe fact is tagged
 - tier: P
 - supports: 4.5:1 for normal text; contrast ratio and relative
   luminance definitions
+
+## S12516
+- title: Understanding SC 1.4.11 Non-text Contrast
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: UI components and graphics need 3:1 against adjacent colours
+
+## S12517
+- title: mix-blend-mode
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/mix-blend-mode
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: blends an element with the content behind it in the same stacking
+  context; Baseline widely available since January 2020
+
+## S12518
+- title: Understanding SC 2.3.1 Three Flashes or Below Threshold
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: no more than three flashes in any one second, or below the flash
+  thresholds
+
+## S12519
+- title: Lottie Specs, home
+- publisher: Lottie Animation Community
+- url: https://lottie.github.io/lottie-spec/latest/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: format is a JSON schema of composition, layers, shapes and
+  assets under a community governance policy
+
+## S12520
+- title: FFmpeg filters documentation, chromakey
+- publisher: FFmpeg project
+- url: https://ffmpeg.org/ffmpeg-filters.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: chromakey options color, similarity (0.01 exact to 1.0
+  everything), blend (0.0 hard edge, higher semi-transparent), yuv
+
+## S12521
+- title: Arabic Layout Requirements
+- publisher: W3C
+- url: https://www.w3.org/TR/alreq/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: multi-context joining, kashida elongation, letter-spacing
+  does not carry over to cursive scripts
+
+## S16000
+- title: remotion render (CLI reference)
+- publisher: Remotion
+- url: https://www.remotion.dev/docs/cli/render
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: codec, CRF, bitrate, pixel format, frames list, scale,
+  licence-key and is-production flags
+
+## S16001
+- title: Create accessible animations in React (Motion)
+- publisher: Motion
+- url: https://motion.dev/docs/react-accessibility
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: reducedMotion user, useReducedMotion, transform to opacity,
+  video autoplay and parallax under reduced motion
+
+## S16002
+- title: prefers-reduced-motion CSS media feature
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: reduce keyword, vestibular triggers, per-OS settings, baseline
+
+## S16003
+- title: CSS scroll-driven animations
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll-driven_animations
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: animation-timeline, scroll(), view(), named timelines
+
+## S16004
+- title: dotLottie (formats and runtimes)
+- publisher: LottieFiles
+- url: https://dotlottie.io/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: bundled animations, themes, state machines, deflate, MIT
+
+## S16005
+- title: A human's guide to the Lottie format
+- publisher: LottieFiles (lottie-docs)
+- url: https://lottiefiles.github.io/lottie-docs/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Lottie JSON structure, expressions, rendering tips
+
+## S16006
+- title: animate() (Motion)
+- publisher: Motion
+- url: https://motion.dev/docs/animate
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: mini and hybrid sizes, spring bounce and visualDuration,
+  stagger, arc, SVG paths
+
+## S16007
+- title: scroll() (Motion)
+- publisher: Motion
+- url: https://motion.dev/docs/scroll
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: scroll-linked against scroll-triggered, ScrollTimeline use,
+  pinning with position sticky
+
+## S16008
+- title: Lenis README (options, limitations, licence)
+- publisher: darkroom.engineering
+- url: https://github.com/darkroomengineering/lenis
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: defaults, data-lenis-prevent, Safari 60 fps cap, no scroll-snap,
+  MIT
+
+## S16009
+- title: Understanding SC 2.2.2 Pause, Stop, Hide (WCAG 2.2)
+- publisher: W3C Web Accessibility Initiative
+- url: https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: moving content over five seconds needs pause, stop or hide;
+  auto-updating content; essential exception
+
+## S16010
+- title: Understanding SC 2.3.3 Animation from Interactions (WCAG 2.2)
+- publisher: W3C Web Accessibility Initiative
+- url: https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: level AAA, interaction-triggered motion can be disabled,
+  reduce-motion setting, scrolling allowed
+
+## S16011
+- title: npm registry entries for hyperframes, remotion, motion, lenis,
+  lottie-web, dotlottie-web, rive canvas, animejs, three, pixi.js
+- publisher: npm
+- url: https://registry.npmjs.org/hyperframes/latest
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: current versions and licence fields (hyperframes 0.10.42
+  Apache-2.0; remotion 4.0.549 licence file; motion 15.0.2 MIT; lenis
+  1.3.30 MIT; lottie-web 5.13.0 MIT; animejs 5.0.1 MIT)
+
+## S16012
+- title: Web video codec guide
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Video_codecs
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: VP8 and VP9 alpha where supported, Safari lacks alpha in both
+
+## S17800
+- title: hyperframes 0.10.42 package README (npm registry)
+- publisher: HeyGen
+- url: https://registry.npmjs.org/hyperframes
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: commands init, preview, render, lint, doctor, benchmark, audio,
+  normalize-audio, upgrade; Node 22.19+ and FFmpeg; publish deprecated; share
+  sends renders out
+
+## S17801
+- title: HyperFrames CLI reference, render flags
+- publisher: HeyGen
+- url: https://hyperframes.heygen.com/packages/cli
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: formats mp4 webm mov gif png-sequence hls; quality draft, looks
+  (CRF 16, default), delivery (= high), standard, high; fps 1 to 240; crf 0 to
+  51; workers 1 to 24 at about 256 MB each; MOV 4444 keeps alpha, 4:2:2
+  profiles do not
+
+## S17802
+- title: @revideo npm entries and @revideo/create template
+- publisher: npm
+- url: https://registry.npmjs.org/@revideo/create/latest
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: version 0.11.0, MIT; template pins typescript 5.5.4 and vite ^4.5;
+  packages core, 2d, renderer, ui, cli; renderer depends on puppeteer and
+  @revideo/ffmpeg
+
+## S17803
+- title: Revideo documentation, rendering videos
+- publisher: Revideo
+- url: https://docs.re.video/rendering-videos
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: default render draws frames on a canvas into the WebCodecs
+  VideoEncoder, silent mp4; ffmpeg extracts and merges audio; settings.workers
+  parallelises
+
+## S17804
+- title: editly README
+- publisher: editly (mifi)
+- url: https://raw.githubusercontent.com/mifi/editly/master/README.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: options width 640 default, fps first video or 25, fast mode,
+  defaults.duration 4 s, transition 0.5 s, loopAudio, keepSourceAudio,
+  outputVolume; needs Node and ffmpeg in PATH
+
+## S17805
+- title: editly npm registry entry
+- publisher: npm
+- url: https://registry.npmjs.org/editly/latest
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: latest 0.14.2, MIT, last published 2022-12-23, package modified
+  2025-01-19
+
+## S17806
+- title: animation-timeline, animation-range, view-timeline, scroll-timeline
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/animation-timeline
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Baseline 2026 newly available since October 2026 across the latest
+  browsers
+
+## S17807
+- title: browser-compat-data: css.properties.animation-timeline
+- publisher: MDN
+- url: https://raw.githubusercontent.com/mdn/browser-compat-data/main/css/properties/animation-timeline.json
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: support from Chrome 115, Firefox 159, Safari 26; Edge and Chrome
+  Android mirror Chrome
+
+## S17808
+- title: View Transition API and view-transition-name
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/API/Document/startViewTransition
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: same-document view transitions Baseline newly available since
+  October 2025; @view-transition (cross-document) since December 2026
+
+## S17809
+- title: @starting-style, popover, dialog, transition-behavior, interpolate-size
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/@starting-style
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: @starting-style newly available August 2024; Popover January 2025;
+  dialog widely available; transition-behavior and interpolate-size limited
+  availability (interpolate-size Chrome 129, Firefox none, Safari preview in
+  browser-compat-data)
+
+## S17810
+- title: backface-visibility, perspective, transform-style, will-change
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/backface-visibility
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: all widely available; backface-visibility has no effect on 2D
+  transforms; values visible and hidden
+
+## S17811
+- title: position, scroll snap and overscroll-behavior
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/position
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: position sticky and scroll snap widely available; overscroll-
+  behavior limited availability (Chrome 144, Firefox 150, Safari 16)
+
+## S17812
+- title: clip-path, mask, background-clip, blend and filter
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/clip-path
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: clip-path, mask-image, background-clip, mix-blend-mode, filter
+  widely available; backdrop-filter newly available since September 2024
+
+## S17813
+- title: stroke-dasharray, pathLength, CSS d, offset-path
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/d
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: stroke-dasharray and offset-path widely available; CSS d property
+  Chrome 52, Firefox 97, no Safari in browser-compat-data
+
+## S17814
+- title: Canvas, OffscreenCanvas, requestAnimationFrame
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvas
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Canvas, OffscreenCanvas, requestAnimationFrame widely available;
+  devicePixelRatio newly available March 2026
+
+## S17815
+- title: Pointer events, touch-action, hover and pointer media features
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: pointer events, touch-action, @media hover and pointer widely
+  available
+
+## S17816
+- title: @property, font-variation-settings, text-wrap-style, content-visibility
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/@property
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: @property newly available July 2024; font-variation-settings
+  widely available; text-wrap-style October 2024; content-visibility September
+  2024
+
+## S17817
+- title: animation-timing-function and the linear() easing function
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/easing-function/linear
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: linear() and animation-timing-function widely available

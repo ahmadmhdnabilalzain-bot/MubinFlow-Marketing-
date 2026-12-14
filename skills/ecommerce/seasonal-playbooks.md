@@ -1,6 +1,6 @@
 # Seasonal playbooks
 
-Verified: 2026-12-06. Dates move: Ramadan follows moon sighting and
+Verified: 2026-12-14. Dates move: Ramadan follows moon sighting and
 the retail calendar is announced yearly. The home for dates is the
 [uae-market](../uae-market/SKILL.md) pack (its fixed calendar, moving
 calendar and 2027 planner files); use its ranges and its wording that
@@ -21,6 +21,16 @@ Islamic dates are forecasts. The ranges below match it.
 - Marketplace sale events (Amazon and noon November sales, 11.11)
   have platform-set dates published to sellers; confirm in Seller
   Central. [unverified]
+
+## Re-read 2026-12-14 [S14463]
+
+Gulf News (calendar page updated 2026-12-04) still gives Dubai Shopping
+Festival 4 December 2026 to 17 January 2027, Ramadan and Eid programme 8
+February to 14 March 2027, Great Online Sale before Eid, Dubai Summer
+Surprises 1 July to 29 August and Eid Al Etihad 29 November to 3
+December 2027. Its Ramadan page expects Ramadan on Monday 8 February
+2027 (crescent sought on the evening of Sunday 7 February) and Eid Al
+Fitr on Wednesday 10 March 2027; the first is forecast, not announced.
 
 ## Planning rule
 
@@ -86,3 +96,37 @@ delivery capacity at minus 2, brief customer service at minus 1.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Advanced methods
+1. **Back-planning sheet.** One row per task with date, owner and
+   dependency, anchored on the event date minus the weeks above;
+   publish it to the client at event minus 8 weeks.
+2. **Capacity model.** Estimate peak orders as last year's peak x
+   growth; check packing, carrier pickups and customer service
+   against it, and set a stop-sell threshold.
+3. **Creative waves.** Teaser, launch, last call, post-event thanks;
+   each wave with its own Arabic and English copy.
+4. **Debrief metric set.** Orders, contribution, new customers,
+   return and service rate, stock-outs by day; store in a template
+   for next year.
+
+## Choosing
+- Food and gifts: Ramadan and Eid are the peak; plan stock 6 weeks
+  ahead. Not a November-only plan.
+- Fashion and electronics: Dubai Shopping Festival and November sales.
+- Perishables: shorter promises and hard cut-off dates before Eid.
+- Small store: choose two events a year and do them well; not every
+  festival.
+
+## Traps
+- Treating forecast dates as fixed; re-set after the sighting.
+- A sale priced without the break-even table.
+- Promising delivery dates the carrier's holiday notice does not
+  support.
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S17] [S18]
+[S14463].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

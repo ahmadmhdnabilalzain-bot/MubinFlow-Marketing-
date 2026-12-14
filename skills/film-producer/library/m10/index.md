@@ -1,6 +1,6 @@
 # Film producer, wave six: index (unit M10)
 
-Verified: 2026-12-14. Sources S10900 to S10913 are in
+Verified: 2026-12-14
 [sources](../../sources.md). Each method states a rule, a starting
 point, when to depart, the trap and a "Choosing" part (4gx). UAE only;
 no foreign figure is used. The money, shoot and development files of
@@ -40,3 +40,11 @@ Blender, OpenToonz and Storyboarder were read, not run. Pages were read
 with `curl` and a text strip; the Firecrawl search had no credits. The
 Dubai film commission and federal film office sites could not be read.
 Paid tools: none used.
+
+## Choosing
+
+- **A shoot with a drone, a street or a crowd**: the UAE rates and drones
+  file, then the permit method; no figure is quoted from it.
+- **A cinema delivery**: DCP delivery. **A cast voice**: voice casting.
+- **A mixed generated and filmed film**: hybrid plan, then the clearance
+  log and chain of title.

@@ -81,3 +81,33 @@ interval about 0.32 to 0.81: upper end under 0.9, so act. Tally the
 refusals by code: 4 of 5 are `TEXT-DRAWN`. The cause is in the plan's
 request wording, not in the pictures: send one note to the generation
 specialist, not five refusals' worth of re-tries.
+
+## Checked 2026-12-14
+
+Every interval above was recomputed with the stated formula (z 1.96):
+9 of 10, 0.60 to 0.98; 18 of 20, 0.70 to 0.97; 36 of 40, 0.77 to
+0.96; 6 of 10 up to 0.83; 15 of 20 up to 0.89; 30 of 40 up to 0.86;
+8 of 10, 0.49 to 0.94; 24 of 30, 0.63 to 0.90 (the earlier text said
+0.91, a rounding slip, now fixed). The kappa example gives 0.385.
+These are run results, not a source claim; the formulas are in S7 and
+S8.
+
+## Choosing
+
+- Share from under 5 assets: report the count; no interval.
+- Share from 5 to 30 assets: the Wilson interval; why: it behaves at
+  small counts and near 0 or 1, where the plain normal interval does
+  not.
+- Two reviewers, accept rate above 0.9: kappa falls for chance
+  reasons; draw a sample with at least 8 refused or doubtful units
+  and read the 2 by 2 counts beside it.
+- Kappa under 0.6 on a gate: fix the rows first, then the tiers; not
+  the reviewers.
+- Film frames: first, each cut, product moment, last; at one frame a
+  second a sub-second fault is skipped, so look around each jump.
+
+## Traps
+
+- Acting on a share when the target sits inside the interval.
+- Treating the interval as a promise about the next batch.
+- Calling a cell of 3 units a result.

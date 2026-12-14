@@ -59,3 +59,12 @@ circle.
 - Replace pure black with a dark colour from the palette.
 - Choose supporting type everyone in the client's team can
   install.
+
+## Suits and does not suit
+
+- Suits: a people or hiring product whose wordmark letters lean on each other,
+  with a small symbol from the wordmark
+- Does not suit: a name of one or two letters; there are no neighbours to lean
+  on
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

@@ -1,6 +1,6 @@
 # Framework: explaining SEO and algorithm change to leadership
 
-Verified: 2026-12-10.
+Verified: 2026-12-14.
 
 Use when: writing the headline of a `ranking-report`, answering "did
 the update hit us?", asking an owner or board for budget or developer
@@ -95,6 +95,47 @@ Silence reads as unawareness; panic reads as unprofessional. [judgment]
 - Regulated clients (medical, tax): never promise outcomes; the
   headline avoids claims the regulator or the client's expert would
   not accept.
+
+
+## Facts to quote, read 2026-12-14
+
+- On an update: Google says changes can show in days, or several
+  months for sitewide quality to be confirmed, and that a small
+  position drop may need no action [S14015][S14016].
+- On a core update in progress: the dashboard shows start and end;
+  past core rollouts ran about 11 to 18 days [S14014].
+- On reports: Search Console data are aggregated and sampled in places
+  (API cap 50,000 rows a day per search type; Links is a sample), so
+  say "as reported by Search Console" and give the range [S14002].
+- On AI features: Google says optimising for them is SEO and has a
+  separate report for AI impressions and clicks [S14056][S14061].
+
+## Advanced methods
+
+1. Pyramid. Lead with the decision needed, then the number with its
+   range, then the cause, then the next step; detail in an appendix.
+2. Pre-read. Send a short pre-read 24 hours before the meeting with
+   the one chart and the ask; use the meeting for the decision.
+3. Range language. Every forecast is "between X and Y if A and B hold";
+   state what would prove it wrong.
+4. Cost of delay. Put the monthly money at risk beside each ask, as a
+   labelled estimate.
+5. Decision log. Record each decision, owner, date and the metric to
+   review; open it at the next meeting.
+6. Bad-news rule: same day, facts first, then what is known and not,
+   then the plan; no adjectives.
+
+## Choosing
+
+- Brief: owner-manager, five minutes. Headline, one chart, one ask.
+- Brief: finance director. Cost, range, payback, and what would change
+  the call.
+- Brief: engineering head. The ticket list with acceptance checks and
+  the revenue pages affected.
+- Brief: board after a drop. Known, unknown, cost range, decisions
+  needed, the next review date.
+- Brief: client demanding a rank guarantee. Decline, offer leading
+  indicators and a review date.
 
 ## Failure modes
 

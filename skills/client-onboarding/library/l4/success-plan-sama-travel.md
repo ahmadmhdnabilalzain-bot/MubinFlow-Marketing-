@@ -48,3 +48,27 @@ approver agreed.
 Quality gate: each outcome has an owner and date; no activity-only
 outcomes; the approver agreed on day 3; dependencies dated.
 See the [playbook](success-plan-90.md).
+
+## Choosing
+
+- Single channel, one decision-maker, one clear unit (a booked tour):
+  a 30-60-90 plan of this shape. Not a six-month roadmap: the first
+  read at day 38 would be the first honest data.
+- Several channels at once: a plan per channel with one shared goal
+  page, never one blended number.
+- Seasonal operator (desert tours stop in summer heat): set the goal
+  per season; a flat 60 a month misleads in July.
+- Client cannot name a booking-call owner by day 14: do not start paid
+  spend; the leads would go cold, and the cost per booking is ours to
+  explain.
+
+## Traps
+
+- Cost per booking ceiling set before a baseline exists: mark it "to
+  confirm" as above and revisit at day 38.
+- A gate that checks activity (ads live) rather than a first-value
+  moment (a tracked booking).
+- Stopping the clock for client delays without a written note.
+- A goal above the ceiling: 60 tours a month needs about 14 a week;
+  capacity is 40 desert tours a week, so the goal is safe; check this
+  arithmetic for every client.

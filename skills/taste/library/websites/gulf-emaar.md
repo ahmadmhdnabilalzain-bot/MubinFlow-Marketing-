@@ -66,10 +66,19 @@ the English layout with text pasted in.
 
 ## Lessons for our agent
 
-- Put the search or filter on the first screen of a property site.
+- Put the search or filter on the first screen of a hotel-group site.
 - Print place, bedrooms and from-price on the picture itself.
 - Draw the Arabic wordmark as a mark, in the weight of the Latin one.
 - Choose the Arabic face on purpose; a system fallback changes the weight of
   the whole page.
 - Never let the consent bar cover the main action on a phone, and offer a
   plain refusal.
+
+## Suits and does not suit
+
+- Suits: a hotel-group site with search or filter on the first screen and
+  place, rooms and "from" price on the picture
+- Does not suit: a group with only one venue; a consent bar must not
+  cover the search
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

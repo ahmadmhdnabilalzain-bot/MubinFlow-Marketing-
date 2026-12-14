@@ -105,3 +105,22 @@ Nothing here is a prompt to reuse. Build each piece through the
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+
+Pick the route by what must be exact:
+
+- A car with a specific badge, wheel or livery: composite the real
+  photograph onto a generated scene, or shoot; a model changes small
+  shapes and print.
+- A garment with a pattern, print or label: photograph the garment;
+  generate only the setting or the motion around it.
+- A fashion mood film with no exact garment: generate, with a style
+  lock.
+- Near alternative: describe the model of the car in words. Wrong;
+  the model invents details the brand would reject.
+
+## Decision rule
+
+If the brand would reject a wrong detail, the real photograph
+carries it. Generate only what no one will check against the product.

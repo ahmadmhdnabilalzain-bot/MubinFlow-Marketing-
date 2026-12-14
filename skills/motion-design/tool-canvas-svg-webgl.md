@@ -6,7 +6,8 @@ SVG, a full-screen shader background or a shader transition in WebGL.
 They need no library and no licence; they need a clock they do not own.
 
 Verified: 2026-12-06, in Chromium with software graphics, seeked by
-HyperFrames 0.10.15 and by a 30-line capture loop of my own [S52][S65]
+HyperFrames 0.10.15 (latest 0.10.42, read 2026-12-14 [S17800]) and
+by a 30-line capture loop of my own [S52][S65]
 
 ## The one rule
 
@@ -244,3 +245,27 @@ the research note (`docs/research/s3-toolbox.md`).
 Frames at three times per band; no black canvas (a context that did not
 start or a shader that did not compile: the compile log is thrown);
 Arabic joined and ordered; two renders compared by checksum.
+
+## Choosing
+
+- Canvas 2D, SVG or WebGL: SVG for a few shapes that need crisp edges,
+  masks and path draws; Canvas 2D for hundreds of particles or a
+  procedural texture; WebGL with GLSL for a full-frame background,
+  a displacement or a shader transition. Do not reach for WebGL for
+  something an SVG filter does in ten lines.
+- Hand-drawn or library: a hand-written `renderAt(t)` when determinism
+  matters and the effect is small; three or PixiJS ([tool-motion-
+  libraries.md](tool-motion-libraries.md)) when the scene needs
+  models, lights or hundreds of sprites.
+- Live page or render: on a live page the same drawing needs a frame
+  budget (about 16 ms at 60 fps) and a pause when off screen and under
+  reduced motion; in a render the only budget is time to finish.
+  [judgment]
+- Shader background or video loop: a shader stays sharp at any size and
+  weighs a few kilobytes; a video loop of the same look is simpler to
+  guarantee on old phones. Choose the shader when the audience is on
+  recent devices and the look is abstract.
+
+Traps: `requestAnimationFrame` left in; random numbers without a seed;
+a shader that compiles on one GPU and not another; filters on large
+areas costing the frame budget.

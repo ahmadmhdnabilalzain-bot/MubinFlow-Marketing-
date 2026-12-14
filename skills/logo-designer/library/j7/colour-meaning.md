@@ -12,7 +12,7 @@ and the tests a colour can pass or fail.
 ## What can and cannot be claimed
 
 Colour meanings differ by culture and by context; no table holds across
-markets [S8321]. We state no "colour X means Y for the UAE". A reading
+markets [S8321][judgment]. We state no "colour X means Y for the UAE". A reading
 of a colour is a hypothesis about the sector and the audience, labelled
 [judgment], and shown with what the sector's marks already do. What can
 be measured is below.

@@ -84,6 +84,27 @@ either: it is the thing being checked. Setup is a Python package; it
 was not installed or run for this file, so the first run on a job
 says what was done.
 
+## 5. Google Trends as a signal (read 2026-12-14 [S17100])
+
+Settings from Google's own FAQ: Trends shows a sample of real
+searches, normalised by dividing each point by the total searches of
+its place and time, then scaled 0 to 100. Low-volume terms show "0",
+repeat searches by one person are dropped, queries with apostrophes
+and special characters are filtered, and searches made by AI Mode and
+AI Overviews are left out. Random noise is added for privacy, most
+visible on rare queries. Graphs of 30 days or more use UTC; 7 days or
+less use the viewer's own time zone.
+
+1. **Use:** compare the phrase with a common word to judge scale; a
+   rare Arabic phrase that reads "0" has no signal either way.
+2. **Rule:** Trends shows interest, not use in writing and not a poll;
+   a spike on a rare term is noise, not an attestation.
+3. **Departure:** a line that must run in the UAE only: set the
+   region to the UAE and say so in the finding.
+4. **Trap:** a phrase written with an apostrophe-like mark is filtered,
+   so its absence proves nothing. Autocomplete is not Trends: it is
+   filtered by removal policy and shows only common searches.
+
 ## Choosing
 
 - **Exact phrase on `site:u.ae`**. fits: official or public-service wording;
@@ -94,6 +115,8 @@ says what was done.
   a word newer than the corpus.
 - **Social listening**. fits: current slang and chat spelling; does not fit: a
   legal or religious phrase (avoided, not checked).
+- **Trends**. fits: how alive a known phrase is; does not fit: a rare
+  phrase or proof of use in writing.
 - **NLP dialect label**. fits: a long block, a first sort; does not fit: a
   short line or an Emirati-only question.
 

@@ -6,17 +6,21 @@ content layers are healthy. Inputs: `seo-audit` link profile,
 (assets), the `marketing-strategy`, assets and spokespeople the client has.
 Output: a link plan within the `seo-change-set`/report cadence, outreach list.
 
-Verified: 2026-12-06. Filter every idea through
+Verified: 2026-12-14. Filter every idea through
 [link quality and spam](../frameworks/link-quality-spam.md).
 
 ## What is allowed
 
-Google's own words: links given or bought for ranking are spam; paid or
-sponsored links are acceptable when qualified with `sponsored` or
-`nofollow`. [S26][S27] Allowed work: creating assets worth citing,
-public relations, partnerships, sponsorships with qualified links,
-local community links, suppliers and association listings, recovering
-unlinked mentions, fixing broken links to the client.
+Google's own words: links bought or sold for ranking, including for goods,
+services or a free product sent for a link, are spam; paid or sponsored links
+are acceptable when qualified with `sponsored` or `nofollow` [S17040][S12206].
+Its spam policy also lists excessive link exchanges, automated link creation, a
+link required by contract terms with no right to qualify it, advertorials and
+guest posts with optimised anchors, low-quality directory links, and widely
+distributed widget or footer links [S17040]. Allowed work: creating assets worth
+citing, public relations, partnerships, sponsorships with qualified links, local
+community links, suppliers and association listings, recovering unlinked
+mentions, fixing broken links to the client.
 
 ## Steps
 
@@ -66,7 +70,7 @@ about attributes; an editor decides.
 - Brief: brand with press mentions but no links. Reclaim unlinked
   mentions; cheapest links there are.
 - Brief: new site, no assets. Fix content and profiles; link
-  building waits. Why not paid links: spam policy [S26].
+  building waits. Why not paid links: spam policy [S17040].
 - Brief: competitor has 300 links from directories. Do not copy;
   check whether the links move their rank before matching any.
 
@@ -76,7 +80,7 @@ Relationships matter; PR in English and Arabic reaches different
 publications. Public sector, free zones and chambers sit in the
 business ecosystem; sponsor or speak at events where the client's
 expertise is real. Do not buy "UAE news site" placements sold in
-packages; they are paid links regardless of the wrapper. [S26]
+packages; they are paid links regardless of the wrapper. [S17040]
 
 ## Decision points
 

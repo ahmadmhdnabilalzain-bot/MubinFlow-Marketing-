@@ -1,5 +1,7 @@
 # Studied profiles, brochures and reports: judging a piece with pages
 
+Verified: 2026-12-14
+
 Use for any piece a reader turns or swipes through: a brochure, a
 report, a campaign booklet, a sales deck, a document carousel, a
 multi-screen story. The studies live in the shared taste pack at
@@ -175,3 +177,19 @@ staff photographed at work in one treatment; an Arabic cover
 composed on its own with the same ring. B is stronger on every
 judgement above; A is the weak-version paragraph of
 `punch-dar-al-takaful.md` almost word for word.
+
+## Choosing
+
+- A report: open the nearest two studies plus one from another row.
+  Not only report examples.
+- A deck: open pieces that carry pace by device. Not a template tour.
+- A document carousel: read pace and the first-slide rule.
+- A study that was judged from case-study pictures: treat a few
+  spreads as standing for the book, not as proof of the whole.
+- Near alternative: the index of ten patterns; it costs the specifics.
+
+## Traps
+
+- Taking a device from a study and using it without a job.
+- Ignoring the limits note in the file.
+- Choosing a study because it looks like the client's current look.

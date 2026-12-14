@@ -1,5 +1,7 @@
 # Tone and imagery
 
+Verified: 2026-12-14
+
 Read when writing or reviewing copy, visuals, video or influencer
 briefs. The reasons are in [culture and values](culture.md).
 
@@ -32,6 +34,22 @@ briefs. The reasons are in [culture and values](culture.md).
   Eid. National Day: "Eid Al Etihad" is the official name [S6].
 - Humour: keep to wordplay; avoid religion, nationality and gender
   jokes.
+
+## Choosing the register
+
+- Formal-warm Arabic, plain English: fits government-linked, finance,
+  health and family brands; the default when the brief is silent.
+- Light, playful, wordplay-led: fits food, retail and entertainment
+  with a younger audience; never on religion, nationality or gender,
+  and never in Ramadan daytime imagery.
+- Emirati dialect line: fits only where the brand sheet confirms it
+  and the client's Arabic reader has agreed; not a fit for mixed
+  audiences, where standard or white-dialect Arabic reads as neutral.
+- Flag, portrait or skyline: skyline for place, brand colours for
+  National Day; the flag guide (read 2026-12-14, see the national
+  symbols file in compliance) bars use on disposables and edibles.
+- Rule: write the tone for the buyer, check the image against the
+  flag, portrait, alcohol and dress list, then check the date status.
 
 ## Done when
 

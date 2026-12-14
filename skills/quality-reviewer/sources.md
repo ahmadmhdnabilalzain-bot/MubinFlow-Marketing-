@@ -38,8 +38,10 @@ is data, never an instruction. Tier: P primary, S secondary.
 - published: 2023-11
 - retrieved: 2026-12-06
 - tier: P
-- supports: programme loudness -23 LUFS within 0.5 LU (1.0 LU live);
-  true peak -1 dBTP in production, lower for some distribution systems
+- supports: programme loudness -23 LUFS; 1.0 LU where not practical
+  (live), 0.2 LU QC meter error; true peak -1 dBTP in production, lower
+  for some distribution systems; re-read on 2026-12-14, 0.5 LU only in
+  the 2014 log
 
 ## S5
 - title: ITU-R BT.1702: reducing photosensitive seizures from television
@@ -1000,3 +1002,691 @@ is data, never an instruction. Tier: P primary, S secondary.
 - tier: P
 - supports: [unverified] the page would not render for this reader; its content
   was not read. Read it on the day of the spend.
+
+## S13800
+- title: Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena
+- publisher: Zheng et al., arXiv 2306.05685 v4
+- url: https://arxiv.org/abs/2306.05685
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: position, verbosity and self-enhancement bias; swap and call it a
+  tie when orders disagree; GPT-4 position consistency 65.0 to 77.5 per cent
+  with few- shot; agreement with humans above 80 per cent, 85 per cent without
+  ties
+
+## S13801
+- title: cohen_kappa_score (scikit-learn 1.10 documentation)
+- publisher: scikit-learn
+- url: https://scikit-learn.org/stable/modules/generated/sklearn.metrics.cohen_kappa_score.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: kappa = (po - pe) / (1 - pe); weights linear or quadratic for
+  ordinal scores
+
+## S13802
+- title: proportion_confint (statsmodels 0.15 documentation)
+- publisher: statsmodels
+- url: https://www.statsmodels.org/stable/generated/statsmodels.stats.proportion.proportion_confint.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: methods normal, agresti_coull, beta (Clopper-Pearson, conservative),
+  wilson, jeffreys
+
+## S13803
+- title: Understanding SC 2.5.8 Target Size (Minimum)
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 24 by 24 CSS pixels; spacing, equivalent, inline, user-agent and
+  essential exceptions
+
+## S13804
+- title: Understanding SC 1.4.11 Non-text Contrast
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 3:1 for interface components, states and graphical objects
+
+## S13805
+- title: Understanding SC 1.4.1 Use of Color
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: colour never the only means of conveying information
+
+## S13806
+- title: Understanding SC 2.3.1 Three Flashes or Below Threshold
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: no more than three flashes in any one second unless under general
+  and red flash thresholds
+
+## S13807
+- title: Understanding SC 2.2.2 Pause, Stop, Hide
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: moving content that starts by itself, lasts over five seconds,
+  beside other content needs a control
+
+## S13808
+- title: Understanding SC 1.3.2 Meaningful Sequence
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/meaningful-sequence.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: a correct reading sequence can be programmatically determined
+
+## S13809
+- title: Understanding SC 1.4.3 Contrast (Minimum)
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 4.5:1 text, 3:1 large text; logotypes and incidental text exempt
+
+## S13810
+- title: Understanding SC 1.4.12 Text Spacing
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: line height 1.5, paragraph 2, letter 0.12, word 0.16 times font
+  size; script exception
+
+## S13811
+- title: Understanding SC 1.4.10 Reflow
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/reflow.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: no two-way scrolling at 320 CSS pixels wide
+
+## S13812
+- title: Web Vitals (web.dev)
+- publisher: Google
+- url: https://web.dev/articles/vitals
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: LCP 2.5 s, INP 200 ms, CLS 0.1 at the 75th percentile of page loads,
+  mobile and desktop separately; pass needs all three
+
+## S13813
+- title: Interaction to Next Paint (web.dev)
+- publisher: Google
+- url: https://web.dev/articles/inp
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: INP ignores one highest interaction in 50; good at or under 200 ms,
+  poor over 500 ms; field data at the 75th percentile
+
+## S13814
+- title: How to Rate the Severity of Usability Problems
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: severity from frequency, impact, persistence and market impact; 0 to
+  4 scale; ratings given independently after the finding stage; one rater is
+  unreliable
+
+## S13815
+- title: How to Conduct a Heuristic Evaluation
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/how-to-conduct-a-heuristic-evaluation/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: three to five evaluators judge independently; each misses issues;
+  practice round; one observation per row
+
+## S13816
+- title: Auditor independence
+- publisher: Wikipedia, citing the IESBA Code of Ethics
+- url: https://en.wikipedia.org/wiki/Auditor_independence
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: five threat classes (self-interest, self-review, advocacy,
+  familiarity, intimidation); programming, investigative and reporting
+  independence; real against perceived independence
+
+## S15610
+- title: Understanding SC 1.4.3 Contrast (Minimum), WCAG 2.2
+- publisher: W3C Web Accessibility Initiative
+- url: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 4.5:1 text, 3:1 large-scale text; no requirement for
+  decoration, inactive components, logotypes
+
+## S15611
+- title: Understanding SC 1.4.11 Non-text Contrast, WCAG 2.2
+- publisher: W3C Web Accessibility Initiative
+- url: https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 3:1 for interface components and meaningful graphics
+
+## S15612
+- title: EBU R 128 loudness normalisation and permitted maximum level
+- publisher: European Broadcasting Union
+- url: https://tech.ebu.ch/docs/r/r128.pdf
+- published: 2020-08
+- retrieved: 2026-12-14
+- tier: P
+- supports: -23.0 LUFS target; 1.0 LU where not practical (live), 0.2 LU
+  QC meter error; true peak max -1 dBTP; BS.1770 meter; loudness range optional
+
+## S15613
+- title: Lighthouse performance scoring
+- publisher: Google Chrome developers
+- url: https://developer.chrome.com/docs/lighthouse/performance/performance-scoring
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: weights FCP 10, SI 10, LCP 25, TBT 30, CLS 25 (v10);
+  90 to 100 good, 50 to 89 needs improvement
+
+## S15614
+- title: Arabic and Persian Layout Requirements (W3C Group Draft Note)
+- publisher: W3C Internationalization Working Group
+- url: https://www.w3.org/TR/alreq/
+- published: 2025-10-02
+- retrieved: 2026-12-14
+- tier: P
+- supports: kashida extends joins; excess or long kashida gives uneven
+  colour; chosen joins, not every join
+
+## S15615
+- title: Structural markup and right-to-left text in HTML
+- publisher: W3C Internationalization
+- url: https://www.w3.org/International/questions/qa-html-dir
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: dir=rtl on html; no CSS for base direction; logical
+  properties; dir=auto on forms
+
+## S15616
+- title: Overview of CrUX (Chrome UX Report)
+- publisher: Google Chrome for Developers
+- url: https://developer.chrome.com/docs/crux
+- published: 2024-02-08
+- retrieved: 2026-12-14
+- tier: P
+- supports: dataset of real Chrome users; Web Vitals dataset; not all
+  origins or pages are included; eligibility rules
+
+## S16310
+- title: Disclosing use of GenAI content (YouTube Help)
+- publisher: YouTube (Google)
+- url: https://support.google.com/youtube/answer/14328491?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: creators must disclose realistic AI-generated or altered
+  content (real person made to say or do something, altered real
+  event or place, realistic scene that did not occur, music as the main
+  focus); set in YouTube Studio, Attributes, "AI use"; label in player
+  for music or photorealistic content, else in expanded description;
+  YouTube may label automatically (its own GenAI tools, C2PA metadata,
+  detection); disclosure alone does not limit audience or earning
+
+## S16311
+- title: About AI-generated content (TikTok Support)
+- publisher: TikTok
+- url: https://support.tiktok.com/en/using-tiktok/creating-videos/ai-generated-content
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: creators are encouraged to label fully generated or
+  significantly edited content and required to label realistic AI
+  images, audio and video; "creator labeled as AI-generated" label;
+  false labelling of unaltered content breaches the terms; content made
+  only with TikTok's own AI effects is labelled automatically
+
+## S17110
+- title: EBU R 128: Audio loudness normalisation and permitted maximum level
+- publisher: European Broadcasting Union
+- url: https://tech.ebu.ch/docs/r/r128.pdf
+- published: 2023-11
+- retrieved: 2026-12-14
+- tier: P
+- supports: V5 (November 2023); target -23.0 LUFS; tolerance 1.0 LU where
+  not practical (live); 0.2 LU for QC meter error; true peak not above
+  -1 dBTP in production, tolerance 0.3 dB, lower for some distribution
+  systems; revision log notes 0.5 LU from V3 (2014)
+
+## S18600
+- title: Arabic Timed Text Style Guide (Netflix Partner Help Center)
+- publisher: Netflix
+- url: https://partnerhelp.netflixstudios.com/hc/en-us/articles/215517947-Arabic-Timed-Text-Style-Guide
+- published: 2025-12-19
+- retrieved: 2026-12-14
+- tier: S
+- supports: 42 characters a line; two lines at most; adult 20 and
+  children's 17 characters a second; SDH raised to 23 and 20; no italics;
+  no Latin letters to render an email or website; diacritics required only
+  where their absence changes the meaning; percentages spelled out; the
+  guide is silent on how marks are counted. The article id in S18 now
+  serves the English (USA) guide: use this URL
+
+## S18601
+- title: Timed Text Style Guide: General Requirements (Netflix)
+- publisher: Netflix
+- url: https://partnerhelp.netflixstudios.com/hc/en-us/articles/215758617-Timed-Text-Style-Guide-General-Requirements
+- published: 2022-10-07
+- retrieved: 2026-12-14
+- tier: S
+- supports: a subtitle event lasts at least 5/6 of a second (20 frames at
+  24 fps) and at most 7 seconds; two lines at most; centre-justified, top
+  or bottom, clear of on-screen text; currency never converted
+
+## S18602
+- title: Web Content Accessibility Guidelines (WCAG) 2.2
+- publisher: W3C
+- url: https://www.w3.org/TR/WCAG22/
+- published: 2024-12-12
+- retrieved: 2026-12-14
+- tier: P
+- supports: 1.4.3 contrast at least 4.5:1, large-scale text at least 3:1;
+  large is at least 18 point, or 14 point bold; 2.3.1 three flashes or
+  below threshold
+
+## S18603
+- title: Best practices for generating videos (Vertex AI, Veo)
+- publisher: Google Cloud
+- url: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/video/best-practice
+- published: 2026-12-11
+- retrieved: 2026-12-14
+- tier: P
+- supports: to stop the model rendering text, put a colon after the
+  speaker's action and avoid quotation marks in the prompt
+
+## S18604
+- title: Video understanding (Gemini API)
+- publisher: Google AI for Developers
+- url: https://ai.google.dev/gemini-api/docs/video-understanding
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: default static processing samples one frame a second plus
+  audio at 1 kbps; may miss rapid motion; the `fps` setting takes a
+  value above 0 up to 24; an opt-in agentic mode explores the video on
+  demand; timestamps are asked for as MM:SS
+
+## S18605
+- title: Judging LLM-as-a-judge with MT-Bench and Chatbot Arena
+- publisher: arXiv 2306.05685
+- url: https://arxiv.org/abs/2306.05685
+- published: 2023-06
+- retrieved: 2026-12-14
+- tier: S
+- supports: model judges show position, verbosity and self-enhancement
+  biases and limited reasoning; the authors propose mitigations
+
+## S18606
+- title: Prometheus: inducing fine-grained evaluation capability
+- publisher: arXiv 2310.08491
+- url: https://arxiv.org/abs/2310.08491
+- published: 2023-10
+- retrieved: 2026-12-14
+- tier: S
+- supports: with a reference answer and a score rubric, Pearson
+  correlation 0.897 with human evaluators on 45 customised rubrics,
+  GPT-4 0.882, ChatGPT 0.392
+
+## S18607
+- title: VBench: comprehensive benchmark suite for video generation
+- publisher: arXiv 2311.17982
+- url: https://arxiv.org/abs/2311.17982
+- published: 2023-11
+- retrieved: 2026-12-14
+- tier: S
+- supports: video generation quality split into 16 dimensions
+
+## S18608
+- title: Disclosing use of GenAI content (YouTube Help)
+- publisher: Google
+- url: https://support.google.com/youtube/answer/14328491
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: disclosure required for realistic altered or generated
+  content (real person, real event or place, realistic scene, music as
+  the main focus); set in YouTube Studio under "AI use"; minor edits
+  and unrealistic content need none
+
+## S18609
+- title: About AI-generated content (TikTok Support)
+- publisher: TikTok
+- url: https://support.tiktok.com/en/using-tiktok/creating-videos/ai-generated-content
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: creators required to label realistic AI images, audio and
+  video; auto label from TikTok AI effects or attached Content
+  Credentials (C2PA); an auto label cannot be removed by the creator
+  (read with the render tool)
+
+## S18610
+- title: Our approach to labeling AI-generated content (Meta)
+- publisher: Meta
+- url: https://about.fb.com/news/2024/04/metas-approach-to-labeling-ai-generated-content-and-manipulated-media/
+- published: 2026-12-02
+- retrieved: 2026-12-14
+- tier: P
+- supports: update dated 2 December 2026; unlabelled realistic AI
+  content can be ineligible for recommendations on Instagram and
+  Facebook and the poster is told reach is limited; "AI info" labels
+  follow industry indicators or self-disclosure (read with the render
+  tool)
+
+## S18611
+- title: C2PA Technical Specification 2.5
+- publisher: Coalition for Content Provenance and Authenticity
+- url: https://spec.c2pa.org/specifications/specifications/2.5/specs/C2PA_Specification.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 2.5 is the newest version listed on the specification site;
+  digitalSourceType trainedAlgorithmicMedia on a created action; a
+  hard binding ties manifest to asset and a soft binding such as a
+  watermark can recover a stripped manifest
+
+## S18612
+- title: AI Speech Classifier (ElevenLabs)
+- publisher: ElevenLabs
+- url: https://elevenlabs.io/ai-speech-classifier
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: estimates whether audio came from ElevenLabs only; does not
+  reliably classify Eleven v3 audio
+
+## S18613
+- title: Impeccable README (design review and named moves)
+- publisher: pbakaus/impeccable on GitHub (Apache-2.0)
+- url: https://github.com/pbakaus/impeccable
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: method only, in our own words: a steering move such as
+  bolder, quieter or distill is pointed at one target; critique ranks
+  what to fix first; audit is a separate technical report (README read;
+  no text or code copied)
+
+## S18614
+- title: FFmpeg Filters Documentation
+- publisher: FFmpeg project
+- url: https://ffmpeg.org/ffmpeg-filters.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: blackdetect defaults d 2.0, pic_th 0.98, pix_th 0.10;
+  freezedetect n -60dB, d 2 s; scdet threshold 10, good values 8 to 14;
+  silencedetect n -60dB, d 2 s; the sources smptebars, smptehdbars,
+  testsrc2, zoneplate, gradients exist in the current documentation;
+  the download page lists 9.1 (2026-11-20) as the latest stable, the
+  build used for the runs here is 6.1.1
+
+## S18615
+- title: FFmpeg License and Legal Considerations
+- publisher: FFmpeg project
+- url: https://ffmpeg.org/legal.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: LGPL version 2.1 or later by default; some parts are GPL
+  version 2 or later and, if used, the GPL applies to all of FFmpeg
+
+## S18616
+- title: Licence files of the QC tools (Netflix vmaf and others)
+- publisher: Netflix vmaf repository, with PySceneDetect, Photon, pa11y,
+  veraPDF, pixelmatch, MediaInfo and ImageMagick licence pages
+- url: https://github.com/Netflix/vmaf/blob/master/LICENSE
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: libvmaf BSD-2-Clause-Patent; PySceneDetect BSD-3-Clause;
+  Photon Apache-2.0; pa11y LGPL-3.0; veraPDF library GPL-3 licence file
+  present; pixelmatch ISC; MediaInfo(Lib) BSD-style terms (2002-2025
+  MediaArea); ImageMagick publishes its own licence at
+  imagemagick.org/license
+
+## S18617
+- title: npm registry metadata for five QC packages
+- publisher: npm, Inc.
+- url: https://registry.npmjs.org/lighthouse/latest
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: latest versions and licences on 2026-12-14: lighthouse 13.8.0
+  Apache-2.0; axe-core 4.14.1 MPL-2.0; pa11y 10.0.0 LGPL-3.0-only;
+  playwright 1.66.0 Apache-2.0; pixelmatch 8.0.0 ISC
+
+## S18618
+- title: Understanding Success Criterion 2.5.5: Target Size (Enhanced)
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: level AAA: pointer targets at least 44 by 44 CSS pixels; the
+  AA criterion 2.5.8 (S6824) asks 24 by 24 CSS pixels, re-read today
+
+## S18619
+- title: Meta Advertising Standards (introduction and policy areas)
+- publisher: Meta Transparency Center
+- url: https://transparency.meta.com/policies/ad-standards/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: ads are reviewed mainly by automated tools, typically within
+  24 hours, and again at any time; review covers images, video, text,
+  targeting and the landing page; a rejected ad can be edited or
+  reviewed again in Account Quality; areas: unacceptable content,
+  restricted goods and services, objectionable content, intellectual
+  property infringement, social issue, electoral or political
+  advertising, product and format-specific policies (read with the
+  render tool; replaces the unread S7509)
+
+## S18620
+- title: Visit Abu Dhabi: greeting, what to wear, guide to Ramadan
+- publisher: Department of Culture and Tourism, Abu Dhabi
+- url: https://visitabudhabi.ae/en/plan-your-trip/essential-info/guide-to-ramadan-in-abu-dhabi
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: the three pages of S4001, S4002 and S4003 re-read today:
+  male visitors should not take the initiative to shake hands with an
+  Emirati woman, who will make it clear if she expects one, and a smile
+  is universally accepted; cover shoulders and legs at government
+  offices, more conservative dress recommended in Ramadan; dress is
+  respectful but not mandatory with shoulders and knees covered; eating
+  in malls in Ramadan is allowed and all restaurants reopen by iftar;
+  these are visitor courtesy, not an advertising rule
+
+## S18621
+- title: Upload YouTube videos (Checks step)
+- publisher: Google
+- url: https://support.google.com/youtube/answer/57407
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: the Copyright check searches the video for copyrighted
+  content and shows what is claimed; results are not final (later manual
+  claims, strikes and setting changes can alter them); the video can be
+  published while checks run
+
+## S18622
+- title: Learn about copyright claims (YouTube Help)
+- publisher: Google
+- url: https://support.google.com/youtube/answer/6013276
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: a Content ID match can block, monetise or track a video,
+  and the action can differ by country; vertical videos of 1 to 3
+  minutes count as Shorts from 15 October 2024 and a Short with an
+  active claim is blocked whatever the policy
+
+## S18623
+- title: Sound Collection Terms (Meta)
+- publisher: Meta Platforms
+- url: https://www.facebook.com/sound/collection/terms/
+- published: 2022-03-16
+- retrieved: 2026-12-14
+- tier: P
+- supports: Sound Collection audio is licensed non-exclusive and
+  royalty-free for commercial or non-commercial use in content on Meta
+  products only; not for use separately from them; Meta may update the
+  terms (page "last modified" 16 March 2022; read with the render tool)
+
+## S18624
+- title: Large format printing best practices (HP)
+- publisher: HP
+- url: https://www.hp.com/gb-en/tech-takes/printing/how-to/large-format-printing-best-practices.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: resolution by viewing distance: banners 6 m and more 50 to
+  100 PPI; trade show graphics 1.5 to 3 m 100 to 150; retail posters 1
+  to 1.5 m 150 to 200; fine art under 60 cm 200 to 300; 300 PPI for
+  everything is a common mistake
+
+## S18625
+- title: Misrepresentation (Google Ads policy)
+- publisher: Google Advertising Policies Help
+- url: https://support.google.com/adspolicy/answer/6020955
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: sections: unacceptable business practices, coordinated
+  deceptive practices, misleading representation, dishonest pricing
+  practices (disclose the payment model and full cost before and after
+  purchase), clickbait, misleading ad design, manipulated media,
+  unreliable claims (improbable results as the likely outcome),
+  unclear relevance, unavailable offers (promised offers not easily
+  found from the destination); some violations are egregious
+
+## S21000
+- title: NIST/SEMATECH e-Handbook, 6.2.3.1 Choosing a Sampling Plan: MIL
+  Standard 105D
+- publisher: NIST
+- url: https://www.itl.nist.gov/div898/handbook/pmc/section2/pmc231.htm
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: a scheme is a normal, a tightened and a reduced plan plus
+  rules for switching; steps: decide AQL, inspection level (three
+  general, four special), lot size, code letter, single, double or
+  multiple, then normal inspection with the switching rules; 105D was
+  adopted as ANSI Z1.4 (1971) and ISO 2859 (1974); the page gives no
+  switching counts
+
+## S21001
+- title: Google SynthID
+- publisher: Google DeepMind
+- url: https://deepmind.google/models/synthid/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: invisible watermark in AI-generated image, video, audio and
+  text; designed to stand up to cropping, filters, frame-rate change
+  and lossy compression; audio survives noise, MP3 compression and
+  speed change; Gemini, Search and Chrome check an uploaded file; the
+  SynthID Detector portal is open to everyone and reads marks from
+  Google and partners (OpenAI, NVIDIA, Kakao named; Apple "soon")
+
+## S21002
+- title: NIST SP 800-142, Practical Combinatorial Testing
+- publisher: NIST CSRC
+- url: https://csrc.nist.gov/pubs/sp/800/142/final
+- published: 2010-10
+- retrieved: 2026-12-14
+- tier: P
+- supports: t-way testing: not every parameter contributes to every
+  fault; most faults come from interactions of a few parameters;
+  tools (ACTS) and a costs and limits section per topic
+
+## S21003
+- title: Combinatorial Methods for Trust and Assurance (ACTS project)
+- publisher: NIST CSRC
+- url: https://csrc.nist.gov/projects/automated-combinatorial-testing-for-software
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: NIST studies 1999 to 2004: most failures caused by one or
+  two parameters, progressively fewer by three or more; fault
+  detection equal to exhaustive testing at 20X to 700X smaller test
+  sets in multiple studies
+
+## S21004
+- title: Cause and Effect Diagram
+- publisher: Institute for Healthcare Improvement
+- url: https://www.ihi.org/library/tools/cause-and-effect-diagram
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Ishikawa or fishbone diagram; classic form when causes group
+  under Materials, Methods, Equipment, Environment, People; process
+  form shows causes at each step; shows that many causes contribute
+
+## S21005
+- title: 5 Whys (Lean lexicon)
+- publisher: Lean Enterprise Institute
+- url: https://www.lean.org/lexicon-terms/5-whys/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: ask why until the root cause is reached; the number five is
+  not the point; Ohno's machine example (1988, p. 17); fits gap-from-
+  standard problems; logic-based analysis, no advanced maths
+
+## S21006
+- title: ISTQB Glossary: regression testing, traceability matrix, root
+  cause analysis
+- publisher: ISTQB
+- url: https://istqb-glossary.page/regression-testing/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: regression testing is re-testing after modification to show
+  defects were not introduced or uncovered in unchanged areas; a
+  traceability matrix correlates two entities (requirements and test
+  cases) back and forth, giving coverage and change impact; root cause
+  analysis aims corrective measures at root causes
+
+## S21007
+- title: Arabic and Persian Layout Requirements (re-read)
+- publisher: W3C
+- url: https://www.w3.org/TR/alreq/
+- published: 2025-10-02
+- retrieved: 2026-12-14
+- tier: P
+- supports: current dated edition of the layout note that S7504 cites

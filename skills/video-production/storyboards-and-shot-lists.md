@@ -287,3 +287,10 @@ anyone in frame ([permits-and-consent.md](permits-and-consent.md)).
 - A frame that needs two actions: split it.
 - A generated frame that needs lettering the model will invent:
   remove the lettering from the request.
+
+## Choosing
+
+- Client approval: the storyboard (story order); on site: the shot list.
+- After sign-off add `S04a`; never renumber.
+- Generated sequence: the storyboard with the request text per frame.
+- A single-location clip: a one-page shot sheet.

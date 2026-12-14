@@ -277,3 +277,22 @@ subject.
 
 First check if footage disappoints: the subject size in the first
 frame, the background behind the head, then the horizon.
+
+## Choosing
+
+Deepened 2026-12-14. The depth-of-field numbers behind these choices
+are in camera-movement-and-lenses.md.
+
+- A person who must be trusted (founder, doctor): a medium close-up
+  at eye level with room to the side the eyes face; not a wide, which
+  loses the face on a phone.
+- A product that is the story: a close shot with the label side to
+  camera, then one wide for place; not only close-ups, which give the
+  edit nothing to cut on.
+- One shoot for a Reel and a website: frame once for both shapes, with
+  the subject in the middle third; not a vertical crop of a wide that
+  was framed for the edges.
+- Arabic on screen: read the frame right to left and mirror the lead
+  room; not the English layout with swapped text.
+- Near alternative: shoot the vertical natively with a safe 16:9
+  plan, when the brief is mostly social.

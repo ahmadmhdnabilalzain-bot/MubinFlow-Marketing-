@@ -56,3 +56,12 @@ icon.
 - Design for the smallest, narrowest real placement first.
 - Make sure the mark survives in one colour chosen by someone
   else.
+
+## Suits and does not suit
+
+- Suits: a merger or joint brand that keeps the essence of each party's mark,
+  with a before and after strip
+- Does not suit: a new brand with no parents; the mark must survive one colour
+  chosen by someone else
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

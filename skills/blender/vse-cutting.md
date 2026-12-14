@@ -93,3 +93,17 @@ transforms. [judgment]
 
 Frame-accurate: every cut frame in the job file equals the cut list.
 No strip with an empty handle used by a join. Sequencer scene set.
+
+## Choosing
+
+Deepened 2026-12-14.
+
+- A cut of a few clips with dissolves and sound: the Blender
+  sequencer in a script; not a manual session.
+- A long interview with many cuts or multicam: Resolve
+  (vse-versus-resolve-premiere.md); not Blender, unless the work
+  stays in a script.
+- Retiming: a speed effect with ramps on silent B-roll; not on
+  clips whose sound matters.
+- Near alternative: FFmpeg concat or xfade for a plain join
+  (the ffmpeg pack), when no grade or layering is needed.

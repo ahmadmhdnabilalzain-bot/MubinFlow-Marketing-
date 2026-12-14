@@ -60,3 +60,14 @@ are "not found". Back to [makers-finish.md](makers-finish.md).
   thin Arabic strokes; thin structures are where models are weakest.
 - Check the decoded alpha channel and the edge on a dark and a light
   background before delivery.
+
+## Choosing
+
+- Bria RMBG 3.0 by API: a product cut-out for client work (weights are
+  CC BY-NC 4.0, so not the weights); USD 0.018 a picture is an estimate.
+- Photoroom `/v1/segment`: product pixels unchanged; semi-transparent
+  and thin items; price not read.
+- Leonardo `remove-bg`: an alpha-only mask, a region of interest or
+  semi-transparency kept.
+Near alternative: the cut-out playbook of the compositor; right when the
+edge must be measured and held, which a one-call tool does not do.

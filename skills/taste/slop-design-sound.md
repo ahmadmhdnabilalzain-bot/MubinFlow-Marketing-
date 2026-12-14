@@ -57,3 +57,18 @@
 - Deleting decoration and leaving a page with no hierarchy.
 - Accepting the first generation of music or voice. Make three,
   keep one, say why.
+
+## Choosing
+
+- A web or app design: strip tells in order of effect: hierarchy,
+  then colour, then motion. Check with a squint test [S14710].
+- A film or voice job: fix dialogue clarity before any music choice.
+- Loudness: social film at the platform's spec; a track for a
+  streaming service is normalised by the service (Spotify, to
+  -14 LUFS under ITU 1770, with the web player and third-party
+  devices not normalising) [S14712]. Master to the destination's
+  sheet, not to a single number for all.
+
+Traps: removing decoration and breaking hierarchy; a trend swapped
+for a tell; assuming every device normalises. A reference gradient or
+glass card suits a deliberate brand system and not a default one.

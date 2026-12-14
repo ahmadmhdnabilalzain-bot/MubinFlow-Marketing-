@@ -59,3 +59,12 @@ sparkles added in retouching, red sale flashes.
 - Choose a ground colour that flatters the material.
 - Offer a price-ceiling entry point in gifting seasons.
 - Keep tags monochrome and small.
+
+## Suits and does not suit
+
+- Suits: a fine-goods catalogue with one ground, one light, one layout, and a
+  price-ceiling entry
+- Does not suit: a fashion or lifestyle range that needs variety; the sameness
+  is the idea
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

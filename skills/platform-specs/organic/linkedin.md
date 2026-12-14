@@ -1,8 +1,10 @@
 # LinkedIn: posts, documents, video, articles, company page
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
-## Photo posts [S22]
+## Photo posts [S22][S14409]
+Re-read 2026-12-14: pages a527229, a1311816, a563309 and a518909
+unchanged since 2026-12-06.
 - JPG or PNG up to 5 MB per image; up to 20 images in a post.
 - Minimum 552 x 276 px; 1080 px wide is recommended.
 - Ratio range 3:1 to 4:5; wider images are centred and cropped.
@@ -48,9 +50,48 @@ Verified: 2026-12-06
   supersedes it [S23].
 
 ## Text limits
-- Post character limit: not on a page read [unverified]. Test method:
-  paste 3,500 characters into the composer, note where it stops
-  accepting text, and where "see more" folds on desktop and phone.
+- Post character limit: 3,000 characters; drafts save across devices
+  and posts can be scheduled from the composer; Page super admins and
+  content admins can post from the homepage; LinkedIn may limit post
+  volume per member or Page by trust signals, and may reduce reach for
+  automation-tool posting. Post settings: who sees (Anyone,
+  Connections only, Group), who comments (Anyone, Connections only,
+  Off), Brand Partnership toggle. [S20800] Where "see more" folds on
+  desktop and phone is not on the page: test it.
 - Arabic posts fold by rendered lines, not characters, and shorter
   lines wrap more often: put the hook in the first line and the
   fold point in the test [judgment].
+
+## Traps
+- The Page video page excludes MOV and AVI. A phone export in MOV
+  fails; export MP4 H.264 [S21].
+- Multi-photo posts crop rows to fit a 4:5 container; the first
+  image decides the layout. Put the key picture first and test the
+  crop on a phone [S22].
+- A link post and an image post are exclusive; a link in the first
+  comment is a workaround, not a spec [S22][judgment].
+- Document posts can be downloaded as PDF by viewers; do not upload
+  price lists or contracts [S24].
+- Transparent logos sit on white on the Page; a white wordmark
+  disappears. Supply a version with a solid colour [S23].
+
+## Choosing
+- Thought-leadership explainer: document post, 8 to 12 pages in 4:5
+  [judgment]. Not for time-sensitive news; the file cannot be edited
+  after posting [S24].
+- Event announcement with one picture: single image at 1080 x 1350
+  or 1200 x 627 with link preview (1.91:1) when the click matters
+  [S22][S23]. Not both in one post.
+- Case study with a founder talking: video MP4 under 10 minutes on a
+  Page; 30 to 90 seconds suits a feed [judgment]. Not a long webinar;
+  host that and link.
+- Hiring post: Career Page Life tab sizes apply only with the Career
+  Pages upgrade [S23].
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S22]
+[S14409] [S23] [S21] [S24] [S20800] (read 2026-12-14 with the
+render tool).
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

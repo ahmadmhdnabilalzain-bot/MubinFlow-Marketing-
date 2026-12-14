@@ -7,7 +7,7 @@ role to review; each quarter. Inputs: change log, past incidents,
 `seo-audit`, `seo-change-set`, the client's team list. Output: a
 client SEO playbook (one to three pages), role training notes, an
 incident runbook, and review notes for a person's draft.
-Verified: 2026-12-10.
+Verified: 2026-12-14.
 
 ## What a senior does
 
@@ -113,6 +113,48 @@ short and in the language they use.
   slides, exercise and answer key.
 - Access audits: a person with owner rights runs them; the agent
   prepares the list to check.
+
+
+## Settings read from Google, 2026-12-14
+
+- Search Console roles: Owner (full control; at least one verified
+  owner must exist; delegated owners need no token), Full user (view
+  all data and some actions), Restricted user (simple view rights), and
+  Associate (acts for the site without opening the account) [S14040].
+- Only owners grant permissions, so name two owners on the client
+  side, and give the agency a Full user role unless it must verify or
+  manage users [S14040].
+- Publication dates, robots rules and canonicals are the three places
+  where an editor's habit can break SEO; make them template fields
+  that editors cannot free-type [S14039][S14026].
+
+## Advanced methods
+
+1. Permission map. A table of who can edit templates, robots.txt,
+   redirects, tags and sitemaps, and who approves each.
+2. Incident runbook. For noindex, robots block, certificate expiry and
+   redirect loop: detection, first fix, owner, time target, and the
+   check that proves the fix.
+3. Pre-release gate. A 10-line checklist run on staging: title,
+   canonical, robots, hreflang, structured data, status, redirects,
+   internal links, images, speed.
+4. Training by role: editors (titles, headings, links, dates),
+   developers (rendering, status codes, redirects), marketers
+   (UTM, reports); a 30-minute session each with a one-page sheet.
+5. Draft review rubric: intent fit, evidence, internal links, title,
+   facts checked, Arabic checked; score each 0 to 2.
+6. Quarterly drill: break one staging page on purpose and time the
+   detection.
+
+## Choosing
+
+- Brief: client team edits live templates. Lock robots and canonical
+  fields, add a release gate, train developers first.
+- Brief: agency has Owner access on a client property. Move to Full
+  user and keep the client as owner.
+- Brief: a junior's draft. Use the rubric; return with named fixes, no
+  rewrite.
+- Brief: one-person client. A one-page playbook only.
 
 ## Failure modes
 

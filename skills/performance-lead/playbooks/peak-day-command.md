@@ -1,6 +1,7 @@
 # Playbook: command a peak day when a signal breaks
 
-Verified: 2026-12-11
+Verified: 2026-12-14 (budget limits re-read [S18208], [S18200]; the
+command method is the agency's own judgment)
 
 **Trigger.** In the middle of a sale or launch day, platform numbers
 move away from the till (a ratio jump, a return that doubles, bids
@@ -24,6 +25,16 @@ agent does not send to the client.
 4. Every move has a number, a trigger and an owner.
 5. Spend above the envelope is the client's decision, released by the
    client's authorised user.
+
+## Choosing
+
+- A number cannot be tied to the till: hold every raise.
+- Spend runs hot: contain by pacing, within the platform's own limits
+  (Google up to twice the daily budget on a day [S18208]; Meta up to
+  175 per cent of the daily budget [S18200]); do not edit targets.
+- An automated campaign in learning: leave it; budget edits alone do
+  not reset Google's learning status [S18203].
+- Stock or the WhatsApp desk is short: cut spend before quality drops.
 
 ## Steps
 

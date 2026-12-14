@@ -1,6 +1,6 @@
 # Framework: topic clusters and trust signals
 
-Verified: 2026-12-06.
+Verified: 2026-12-14.
 
 Use when: planning content depth around a commercial topic, or judging
 whether a site looks trustworthy for its subject. Not for: padding a
@@ -42,10 +42,10 @@ doorways and many low-value pages as scaled content abuse. [S26]
   show all four, and E-E-A-T is not itself a ranking factor but a mix of
   factors can identify content that shows it. [S28]
 - Systems give more weight to these qualities on topics that could affect
-  health, financial stability, safety or society (YMYL), which covers
-  Sahaab (medical) and Tharwa (tax and finance). [S28] The rater
-  guidelines (September 2025 edition) define YMYL and say trust is the
-  most important member. [S99]
+  health, financial stability, safety or society (YMYL), which covers Sahaab
+  (medical) and Tharwa (tax and finance). [S28] The rater guidelines (edition
+  dated 10 December 2026, read as a PDF) define YMYL and say trust is the most
+  important member. [S99]
 - Raters judge effort, originality, skill and accuracy of the main
   content; mass generative AI text with no oversight is treated as
   little effort. [S28][S29]
@@ -74,6 +74,61 @@ then. Google warns against changing dates to look fresh and against
 mass-adding or removing pages to seem fresh. [S28] For tax content,
 state "last reviewed" with the rule's effective date; Tharwa's pages
 must show the date the rule was checked.
+
+
+## Re-read from Google, 2026-12-14
+
+- The helpful-content page frames E-E-A-T as a mix of factors that
+  identify content showing experience, expertise, authoritativeness
+  and trust; it is not a single ranking factor [S14022].
+- Its self-check questions to apply to a hub: clear sourcing and
+  evidence of expertise; author background through an author or
+  About page; first-hand use or visit; a primary purpose for the
+  site; no easily verified errors [S14022].
+- Warning questions: extensive automation across many topics;
+  summarising others with little added; writing for trends not
+  expertise; entering a niche only for traffic; promising an answer
+  that does not exist; a word count target (Google has none)
+  [S14022].
+- Fan-out variants made only to rank fall under scaled content abuse
+  [S14056].
+
+## Advanced methods
+
+1. Question-to-spoke audit. List each spoke's query and the first
+   result's page type; if two spokes share a first result, merge.
+2. Evidence budget. Each spoke must carry at least one asset a copy
+   writer cannot invent: a price list, a photo series, a named
+   expert quote, a local licence fact; no asset, no spoke.
+3. Author ledger. A table of authors and reviewers with credentials,
+   page list and review dates; pages without a row do not ship.
+4. Entity link. Author pages carry the same name in Arabic and Latin
+   script and link to the profiles that prove it.
+5. Consolidation test. A spoke with under 10 clicks after 6 months is
+   folded into the hub with a 301 ([pruning](pruning-consolidation.md)).
+6. Update trigger. A spoke is re-reviewed when its rule, price or
+   regulation changes, with the date and the reviewer.
+
+## Choosing
+
+- Brief: clinic or tax firm (high stakes). Few spokes, each reviewed
+  by a named licensed professional with the date. Why not many fast
+  articles: errors cost trust.
+- Brief: home services with local variants. A hub per service and one
+  page per area actually served. Why not suburb pages for areas not
+  served: doorways.
+- Brief: ecommerce with guides. Buying guides linked from categories,
+  written from product handling. Why not generic listicles.
+- Brief: a new business with no authors. A founder page with proof of
+  experience and one hub; build spokes after the first proof.
+- Brief: a client who wants 100 articles. Refuse the count; start with
+  the 5 hubs and the questions that sell.
+
+## More traps
+
+- Author bio with a stock photo and no credential.
+- Changing the visible date without changing the content.
+- A cluster whose spokes all link to each other but not to the hub.
 
 ## Worked mini-example
 

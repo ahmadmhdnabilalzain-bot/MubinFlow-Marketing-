@@ -13,7 +13,8 @@ The shows publish their own rules each year. Read the year's entry kit
 before any entry: Cannes Lions issues one kit of category material
 requirements and one of rules, updated every year [S185]; D&AD describes
 its awards as deliberately tough to win and easy to enter [S186]. The
-Effie effectiveness pages could not be read here [S187]. What follows is
+Effie pages [S187] did not give
+the scoring; the judging page was read (below) [S15012]. What follows is
 judgment from how strong cases are built, not a statement of any
 show's current rules.
 
@@ -73,3 +74,39 @@ The reconstruction in episode three is labelled as one."
 - Entering work to chase a trophy rather than to test the idea.
 - A note written after the work, from memory, with no data.
 - Counting views as the result.
+
+## What Effie says about judging (read 2026-12-14)
+
+Effie judges every case in three rounds (first, final, grand). Each
+juror gives four scores from the Effie Framework, weighted toward
+results, and the jury judges both the written case and the creative
+work. A category can have zero winners or several [S15012]. So a
+strong creative with no measured result is weak, and a case note's
+results section must carry the numbers and their source. The year's
+entry kit decides the rest.
+
+## Advanced method: the result-first case
+
+Write the results section first: the business number, the baseline,
+the period, the source and what else changed. Then write the insight
+and idea so each leads to a result already proved. A case written
+creative-first often finds no result to match; a result-first case
+shows the chain. Reject any result that cannot name its baseline.
+
+## Traps
+
+- A result with no baseline or no period.
+- Counting followers or views as results for a business goal.
+- A claim of effect when a promotion ran in the same weeks.
+- Entering work with a case note the client has not approved.
+- Quoting an old kit's rules.
+
+## Choosing
+
+- Work with a measured business result: a case note, results first.
+  Not a creative showreel.
+- Strong craft with only reach results: do not enter an effectiveness
+  category; keep the case note for the client.
+- A small client: a one-page case note for the client. Not a paid
+  entry.
+- A year with no kit read: do not state any rule; read it first.

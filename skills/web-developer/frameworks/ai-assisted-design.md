@@ -87,3 +87,21 @@ the headline to remove an unsupported claim ("fastest in Dubai"),
 asks the `arabic-editor` to check the Arabic, builds the section on
 staging, and logs "layout drafts: tool and date" in the
 build file.
+
+## Choosing
+
+- **AI draft, or hand-built**: AI for three layout directions, copy
+  variants, alt-text drafts and redirect maps, where a wrong draft is
+  cheap to discard; hand-built for the page the client will be judged
+  on (home, checkout, booking), where a generated layout still needs a
+  full rebuild for accessibility and Arabic.
+- **Platform AI builder, or code-first**: the builder only for a
+  throwaway prototype to test a direction; code-first for anything
+  that ships, because proof of accessibility, consent and tracking is
+  ours to give.
+- **Generated Arabic**: never alone. Route through the `arabic-editor`;
+  does not fit a legal, clinical or price line at any level of review.
+- **Client data in a tool**: only in a tool the client has approved in
+  writing; otherwise use invented fixture data.
+- **Trap**: letting the speed of the first draft set the budget. State
+  the review time on the quote. [judgment]

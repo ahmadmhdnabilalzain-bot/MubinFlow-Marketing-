@@ -1028,3 +1028,180 @@ automated reading and are not sources.
 - supports: model family, alpha and hard mask on Nano Banana 3, SynthID,
   language and count limits
 
+
+## S15410
+- title: dotLottie v2.0 Specification
+- publisher: dotLottie
+- url: https://dotlottie.io/spec/2.0/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: ZIP archive layout, manifest fields, themes with slot IDs, state
+  machines, asset folders, file-name pattern
+
+## S15411
+- title: @lottiefiles/dotlottie-web README
+- publisher: LottieFiles (GitHub)
+- url: https://github.com/LottieFiles/dotlottie-web
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Rust and WebAssembly engine about 500 KB compressed, preload,
+  backends, worker, content-security policy, browser minimums
+
+## S15412
+- title: @remotion/lottie
+- publisher: Remotion
+- url: https://www.remotion.dev/docs/lottie
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Lottie in Remotion; limited expression support, flicker when
+  seeking
+
+## S15413
+- title: Remotion License
+- publisher: Remotion (GitHub LICENSE.md)
+- url: https://github.com/remotion-dev/remotion/blob/main/LICENSE.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: free licence eligibility, company licence, disallowed use
+
+## S15414
+- title: Remotion License FAQ and pricing
+- publisher: Remotion
+- url: https://www.remotion.dev/docs/license/pricing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Creators seat price, Automators per-render price and minimum,
+  non-profit rules; prices dated
+
+## S15415
+- title: Render your video
+- publisher: Remotion
+- url: https://www.remotion.dev/docs/render
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: CLI, server-side, Lambda, sequence, still, GIF, audio-only
+
+## S15416
+- title: Troubleshooting: flickering
+- publisher: Remotion
+- url: https://www.remotion.dev/docs/flickering
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: frame-pure components, parallel tabs, concurrency flag
+
+## S15417
+- title: Rendering transparent videos
+- publisher: Remotion
+- url: https://www.remotion.dev/docs/transparent-videos
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: PNG frames, VP8 or VP9 with yuva420p, Lambda chunk flicker,
+  ProRes with alpha
+
+## S16400
+- title: Rate limits
+- publisher: Higgsfield
+- url: https://docs.higgsfield.ai/docs/concepts/rate-limits
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: concurrency, queue limit, 429 Retry-After, 503 admission
+
+## S16401
+- title: Billing and retention
+- publisher: Higgsfield
+- url: https://docs.higgsfield.ai/docs/concepts/billing-and-retention
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: no charge on failed or nsfw, balance expiry one year,
+  seven-day retention
+
+## S16402
+- title: Idempotent requests
+- publisher: Higgsfield
+- url: https://docs.higgsfield.ai/docs/concepts/idempotency
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: key rules, 422 on changed body, replay receipt
+
+## S16403
+- title: Errors and retries, polling, requests
+- publisher: Higgsfield
+- url: https://docs.higgsfield.ai/docs/concepts/errors
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: status codes, retry policy, polling 2 to 10 s, lifecycle
+
+## S16404
+- title: Authentication and file uploads
+- publisher: Higgsfield
+- url: https://docs.higgsfield.ai/docs/concepts/file-uploads
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Authorization header, presigned upload one hour, content types
+
+## S16405
+- title: Nano Banana image generation
+- publisher: Google AI for Developers
+- url: https://ai.google.dev/gemini-api/docs/image-generation
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: model family, alpha, layers, upsample, SynthID
+
+## S16406
+- title: Video generation in the Gemini API
+- publisher: Google AI for Developers
+- url: https://ai.google.dev/gemini-api/docs/video
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Veo 3.1 preview shut down 22 October 2026, Omni Flash 3 to 15 s
+
+## S16407
+- title: ElevenLabs models
+- publisher: ElevenLabs
+- url: https://elevenlabs.io/docs/overview/models
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: model ids, languages, character limits per request
+
+## S16408
+- title: Runway API pricing
+- publisher: Runway
+- url: https://docs.dev.runwayml.com/guides/pricing/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: credit price, per-second video rates, per-image rates
+
+## S16409
+- title: Runway API available models
+- publisher: Runway
+- url: https://docs.dev.runwayml.com/guides/models/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: model list with ids, durations and resolutions
+
+## S16410
+- title: Kling 3.0 image to video API
+- publisher: Kling AI
+- url: https://kling.ai/document-api/api/video/3-0-omni/image-to-video
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: multi-shot prompt, frames, elements, resolution, duration

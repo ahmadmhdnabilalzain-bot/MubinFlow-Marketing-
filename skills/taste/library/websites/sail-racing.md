@@ -60,3 +60,12 @@ coloured badges on every tile.
 - Let the product be the only colour on a dark page.
 - A consent panel must never cover a third of the screen: offer a clear
   refusal and keep it small.
+
+## Suits and does not suit
+
+- Suits: an expedition or technical-wear shop with strong film, one type
+  family and the product as the only colour
+- Does not suit: a shop with weak film; a consent panel must never cover a
+  third of the screen
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

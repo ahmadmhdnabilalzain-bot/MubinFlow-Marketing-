@@ -62,3 +62,34 @@ Pick the one whose minimum version still carries the device.
 one defended?
 One defended; comparison options add nothing when the idea is fixed.
 `frameworks/concept-routes.md`.
+
+### D14 Which justification mechanisms does the layout standard list
+for Arabic?
+Word spaces, intra-word spaces, wider glyph forms, kashida and
+ligatures, often combined for even colour. `frameworks/typography-
+arabic-latin.md` [S13409].
+
+### D15 (expert) Why does the display role ban tatweel?
+The standard does not recommend it for joining; it has a visible
+width. Use the zero-width joiner or redraw the join.
+`frameworks/typography-arabic-latin.md` [S13409].
+
+### D16 (selection) A narrow column, a font without kashida. Justify or
+ragged left?
+Ragged left; justifying leaves rivers. `frameworks/typography-arabic-
+latin.md`.
+
+### D17 Which Meta tool must tag a creator post influenced by a partner
+for an exchange of value?
+The branded content tool. `frameworks/ad-rejections.md` [S13410].
+
+### D18 (expert) Which refusal rows still rest on judgment after the
+platform read?
+Engagement pods by name, before and after in general, AI faces; the
+pages read named none of them. `frameworks/ad-rejections.md`.
+
+### D19 (selection) A client wants a timer that restarts. Cite the
+platform rule, the ICC floor, or the managing director?
+Cite the platform rule: Google lists offers not actually available as
+misrepresentation and Meta bans deceptive offers; the ICC floor is for
+tactics no policy names. `frameworks/ad-rejections.md` [S13411].

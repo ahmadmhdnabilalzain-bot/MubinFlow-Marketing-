@@ -93,3 +93,38 @@ preview: a file without faststart shows no preview.
 - Default: `-pix_fmt yuv420p -movflags +faststart`.
 - Depart when: HDR delivery or a master.
 - Trap: the file you never opened on a phone.
+
+## Advanced: what 4:2:0 costs thin red lines (2026-12-14)
+
+Deepened on `ffmpeg 6.1.1-3ubuntu5`. Test: a 1280x720 black frame with
+1 px and 2 px red lines (the shape of small red type), made lossless
+as RGB, then encoded at CRF 18 in three pixel formats and compared
+in RGB with PSNR and SSIM [S13901]:
+
+| Format | Size | PSNR | SSIM |
+|---|---|---|---|
+| yuv420p | 4.59 KB | 39.1 dB | 0.9903 |
+| yuv422p | 4.63 KB | 42.9 dB | 0.9940 |
+| yuv444p | 4.54 KB | 66.2 dB | 0.9948 |
+
+- Sizes were equal because the picture is nearly empty; the loss
+  was in the colour detail, 27 dB between 4:2:0 and 4:4:4.
+- A phone will not play 4:4:4 or 4:2:2 H.264 reliably, so the fix
+  for brand red on small type is design: make type 3 px or thicker
+  strokes, use a dark outline, or keep the red as a fill (see
+  design-foundations for type sizes) [judgment].
+- Faststart: `-movflags +faststart` moves the index to the front in
+  a second pass; the bench `in.mp4` lacks it and a truncated copy
+  failed to open, which shows the index is needed to start.
+
+Trap: judging red type on a 4:4:4 preview in an editor, then
+delivering 4:2:0. Check the final file zoomed to 200%.
+
+## Choosing
+
+- Delivery to phones and platforms: `yuv420p`; not 4:2:2 or 4:4:4,
+  which many players reject.
+- A master with graphics and thin type: 4:2:2 10-bit ProRes or
+  4:4:4; not 4:2:0, which has already lost the chroma detail.
+- Screen recordings with small coloured text: record at 4:4:4 or
+  PNG, scale up and design the type larger for delivery.

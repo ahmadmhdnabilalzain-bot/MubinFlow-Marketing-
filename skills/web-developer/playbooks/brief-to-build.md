@@ -163,6 +163,20 @@ bookings by WhatsApp; like a calm film."
   review said the idea back; the action was found in two seconds.
 - Budgets: poster 160 KB, page 2.1 MB, sky scene 1.2 MB after paint.
 
+## Choosing
+
+- **Full ten-step method**: a brand site or a flagship where the idea
+  decides the result. The default for "Website Design & Build".
+- **Landing-page path** (spec first, hero reviewed cold, short build):
+  a paid page with an offer; message match beats originality.
+- **Template or builder with custom code**: a client with a small
+  budget and no need to stand out in the first screen; say so and keep
+  the hero review.
+- **Eight to twelve directions** are for new sites; for a rebuild,
+  start from the assessment and the studied openings instead.
+- Decide by whether the page must be remembered or must convert, and by
+  the budget line. [judgment]
+
 ## Failure modes
 
 - Checking before making. The rule lists are read first and the page

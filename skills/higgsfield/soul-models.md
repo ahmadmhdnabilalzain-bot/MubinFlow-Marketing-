@@ -95,3 +95,17 @@ Page notes that bite:
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+
+Re-read 2026-12-14 [S17442][S17443]: `batch_size` is 1 or 4 only; a
+character reference must be trained and belong to the account;
+`custom_reference_strength` must be above 0; `style_strength` has no
+effect today.
+
+- A set of four portraits to pick from: `batch_size` 4.
+- One recurring character: train Soul ID with the matching
+  `model_version`, then pass it as `custom_reference_id`.
+- Controlling style by `style_strength`: do not; it is accepted and
+  ignored.
+- Not suited: an unfinished reference; poll until `completed`.

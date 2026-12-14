@@ -72,3 +72,57 @@ rules [judgment]; the trend analyst's pack covers public figures.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Agreement check, computed 2026-12-14 [S14130]
+The method asks two readers to label 50 mentions and wants 80 per cent
+agreement. Raw agreement flatters when one label is common. Cohen's
+kappa corrects for the agreement expected by chance; the common
+Landis and Koch bands call 0.61 to 0.80 substantial and 0.81 up almost
+perfect, but the source stresses that the bands are only a guide and
+that kappa moves with how common each code is and how many codes there
+are [S14130]. Run today on an invented table of 95 mentions labelled
+warm, direct or neutral by two readers: raw agreement 77 per cent
+(73 of 95), chance agreement 39 per cent, kappa 0.62. Read: substantial,
+not strong; below the 80 per cent line, so fix the word lists and
+relabel. Report both numbers.
+
+## Methods
+1. **Two readers and a tie-break.** Two label independently, a third
+   settles disagreements; keep the disagreements as the list of words to
+   fix.
+2. **Sample by quarter and language.** At least 50 mentions per scale
+   end and per language before a quarter's score is shown; below it, "too
+   few to score".
+3. **Interval on every score.** Bootstrap the mean score by resampling
+   mentions; a move inside the interval is not a move.
+4. **Sarcasm and dialect flag.** A mention flagged as sarcastic or in an
+   unlisted dialect is read by a human and excluded from the count.
+5. **Gap rule.** A gap above 0.3 against target for two quarters goes to
+   the account manager `[judgment]`.
+
+## Decision rules
+1. Public, lawful text only; no person-level scores.
+2. A scale score is reported with sample size, dates, agreement and
+   interval, or not at all.
+3. Arabic and English are scored separately, then compared.
+4. A word list change restarts the series; note the break.
+5. Links to results are patterns, never causes.
+
+## Traps
+- Counting end-point words in a review that negates them.
+- Treating a 40-mention quarter as a trend.
+- Raw agreement from two readers who both call most mentions neutral.
+- Sharing screenshots of identifiable commenters.
+- Using the scores to pick a spokesperson without a test.
+
+## Choosing
+- Word-count scales: fit a brand with hundreds of mentions a quarter;
+  a survey item set ([brand measurement](brand-measurement.md)) fits a
+  small brand.
+- Model readers for labelling: fit a first pass with a human check on
+  50; they do not replace the check.
+- Kappa with raw agreement: fits an unbalanced label set; raw agreement
+  alone fits a balanced one.
+Choose by mention volume, language mix and whether a survey exists.
+
+Sources: [S14130].

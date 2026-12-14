@@ -1,6 +1,6 @@
 # Pricing and estimates
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 Read this to quote, budget or compare routes. Two price systems exist
 and they do not reconcile: the API bills a dollar balance, the apps
@@ -117,3 +117,29 @@ Quote before use; do not assume a figure.
 Dollar price per second by tier and length; whether audio, bitrate
 mode or ratio changes the price; price of `mov` output; volume
 discounts. Measure with `/estimate` and keep the table.
+
+## Traps
+
+- Adding a credit plan's price to an API quote: the two systems do not
+  reconcile; a client film is costed on one route, stated.
+- Treating the estimate as a cap: it is the quote for that body; a
+  changed body needs a new quote, and the router holds the cap.
+- Topping up months ahead: funds expire one year after they are added.
+- Counting a failed or `nsfw` request as spend: not charged, any
+  reserve refunded.
+- Re-submitting without the idempotency key: a replay with the key is
+  not charged again; without it, it is a new job.
+
+## Choosing
+
+- API (dollars, quoted) or apps and connector (credits): the API for
+  anything the agency repeats and must cost to the dirham; the apps for
+  a one-off look-development test the managing director approves.
+- Quote first, always, for any film over one clip; skip only for a
+  single picture the price table already holds.
+- A tier or resolution for a client deliverable: the lowest that
+  meets the platform spec; a 1080p vertical clip needs no 4K.
+- A batch near the month's ceiling: cut variants before cutting the
+  tier; the owner decides any top-up.
+- Not suited: quoting a client from a plan page; plan prices are the
+  agency's own cost, not the client's price (price is cost x 5, 4gr).

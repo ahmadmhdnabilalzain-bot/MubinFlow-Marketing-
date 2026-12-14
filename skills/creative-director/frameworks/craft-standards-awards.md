@@ -197,3 +197,28 @@ four weeks, baseline last year's four weeks, no discount in either.
 Credits: filmed by a freelance DOP, graded by the colourist agent,
 scored by licensed music. Permission to show: not given yet, so no
 client name is used. No award is claimed anywhere.
+
+## Choosing
+
+- Dubai Lynx: fits regional creative work and a UAE client with a local
+  case; the nearest yardstick for MENA [S74]. Near alternative, Cannes:
+  why not first, its bar and fees need a case already proven in market.
+- Effie (and MENA Effie): fits work with a measured result; judging is
+  weighted to results and a category can have no winner [S71]. Not for
+  a new idea with no result yet.
+- Cannes Lions: fits an idea with craft and a published integrity
+  record; read the entry kit and Integrity Standards first [S72].
+- D&AD Pencils: fits craft disciplines (animation, sound, photography)
+  [S73]; criteria unread here, so open the brief of the year.
+- IPA Effectiveness: fits a long-run effectiveness paper [S75].
+- No entry: fits a client who forbids it or work with no documented
+  result; hold the standard anyway.
+
+## Traps and a decision rule
+
+- An entry built after the work; collect the evidence during, with
+  dated numbers and the baseline.
+- A result with no comparison period or the client's own claim only.
+- A case film that adds footage the live work never ran.
+- Decision rule: enter only if the piece passes the three standards
+  above and the evidence is on file; otherwise improve the next one.

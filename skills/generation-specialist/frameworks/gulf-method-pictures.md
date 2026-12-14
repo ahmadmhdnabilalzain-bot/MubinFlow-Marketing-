@@ -138,3 +138,22 @@ Mirroring a whole frame is not the same as mirroring a layout.
 - The digit family is one family, the one the sheet names.
 
 Guidance for marketers, not legal advice.
+
+## Choosing
+
+Pick the route before any prompt, by the brief:
+
+- Arabic must be exact (a price, a name, a line): Route A, leave room,
+  set live type. Always right; costs a layout step.
+- A model has passed the line test (`playbooks/arabic-text-model-test.md`)
+  on this exact line, and the line is short: Route B, with accept rows.
+- A long paragraph or a legal line: Route A only.
+- A mirrored layout for Arabic: mirror the picture's reading order, not
+  the faces or products.
+- Near alternative: generate then fix letters by hand. Right for one
+  hero poster; wrong for a set.
+
+## Decision rule
+
+A pass on one line is not a pass on another. Re-test on the exact
+line, same model, same day.

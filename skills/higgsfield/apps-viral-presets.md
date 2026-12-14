@@ -56,7 +56,7 @@ prove it on one clip, and never copy its text.
 No description was given for Stop world and Lost in a book: do not
 assume what they do.
 
-## Use it for / avoid it for
+## Choosing: use it for, avoid it for
 
 - Use it for a product or fashion hook where the subject is a product
   or a consented person: Floating fall, Smash and grab, Studio slide,

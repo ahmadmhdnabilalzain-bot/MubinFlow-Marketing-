@@ -58,3 +58,11 @@ at a whiteboard.
 - Keep the single action fixed in one corner.
 - Make sure the first screen draws something before the 3D loads: a blank
   first paint was captured here.
+
+## Suits and does not suit
+
+- Suits: a platform or builder with one 3D object reused in several roles and
+  one fixed action
+- Does not suit: a page that loads slowly; draw something before the 3D loads
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

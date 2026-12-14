@@ -19,11 +19,15 @@ Tags: [S#] source; [judgment] pack rule.
   advertising as such or fake reviews as such. Not re-read here.
 - Google's Misrepresentation policy covers ads or pages that mislead by
   leaving out relevant information or giving misleading information
-  [S7507]; its list of examples (hidden cost, dishonest pricing,
-  unreliable claims, unavailable offers) is the compliance pack's reading
-  of a page not re-opened here. TikTok lists "Misleading and false
+  [S7507]; the Misrepresentation page itself was
+  read on 2026-12-14 [S18625]: dishonest pricing (the full cost shown
+  before and after purchase), unreliable claims (an improbable result
+  as the likely outcome), unavailable offers (not easily found from the
+  destination), misleading ad design and manipulated media. TikTok lists
+  "Misleading and false
   content" and "Deceptive practices" among its policy areas [S7508].
-- No new legal source was read; the grading below is the reviewer's
+- No new legal source was read, only the platform page above; the grading below
+  is the reviewer's
   method [judgment]. A legal conclusion is the compliance agent's, not the
   reviewer's: this file ends at "sends to compliance".
 
@@ -133,3 +137,17 @@ fresh in Dubai". One change: the qualifier or the rewrite. Expiry: next
 poll or 12 months.
 
 [ce]: ../../../compliance/comparative-and-endorsements.md
+
+## 6. Traps
+
+- A claim that is true but improbable as the typical result: Google's
+  unreliable-claims area names it [S18625]; grade the typical result,
+  not the best case.
+- A price that is right in the ad and wrong at the destination: dishonest
+  pricing and unavailable offers both look at the destination
+  [S18625][S7507].
+- "Approved" or "certified" with no body named: a claim of support by
+  another organisation is an unacceptable business practice
+  [S18625]; ask for the document, not the logo.
+- Treating the platform page as the law: it is the platform's rule;
+  the legal reading is the compliance agent's.

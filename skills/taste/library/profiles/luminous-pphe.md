@@ -54,7 +54,16 @@ and a long headline about growth.
 
 ## Lessons for our agent
 
-- For hospitality and property, direct or generate one
+- For hospitality and interiors, direct or generate one
   editorial scene with a person, not an empty room.
 - Use crops of hands and materials as pacing between sections.
 - Keep cover titles to three or four words.
+
+## Suits and does not suit
+
+- Suits: a hotel or resort group selling the stay to guests, with a
+  person in an editorial scene
+- Does not suit: a business with no visual product; hands and materials crops
+  need real material to show
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

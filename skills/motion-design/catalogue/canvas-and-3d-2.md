@@ -4,6 +4,7 @@ Techniques 70 to 75 of the [catalogue](index.md): tilt, orbit, particles,
 shader distortion, image hover warp.
 
 Verified: 2026-12-13
+Vendor reads, 2026-12-14: [vendor-reads.md](vendor-reads.md).
 
 When you need one of these, read from its line:
 - noise gradient background: line 17
@@ -18,6 +19,7 @@ When you need one of these, read from its line:
 - Looks: Soft colour fields flow slowly behind the content.
 - Fits: A hero ground for brand or tech pages; one colour family.
 - Not for: Behind body text; full-screen on low-end phones.
+- Near alternative: a static gradient image, with no animation. [judgment]
 - Numbers: Scroll-linked: no duration; the scroll sets the pace.
   [judgment][S917]
 - Reduced motion: Render one still frame. [S903][S904]
@@ -68,6 +70,8 @@ requestAnimationFrame(f)
 - Looks: A model turns slowly; dragging spins it and it glides to rest.
 - Fits: Product, car or dish viewer; the first interactive 3D step.
 - Not for: Scenes with no poster fallback; autoplay beside text.
+- Near alternative: a still, or a set of 6 to 8 fixed angles to step through.
+  [judgment]
 - Numbers: Scroll-linked: no duration; the scroll sets the pace.
   [judgment][S917][S924]
 - Reduced motion: Render one frame at the default angle; drag still works.
@@ -106,6 +110,7 @@ r.render(s,cam);requestAnimationFrame(f)})()
 - Looks: Foreground, middle and back layers shift by 12, 6 and 2 px.
 - Fits: A flat illustrated or cut-out hero given depth with no 3D.
 - Not for: Photos with no clean layers; touch (use device tilt only if asked).
+- Near alternative: a CSS parallax (32), or a still on phones. [judgment]
 - Numbers: Duration 200 to 600 ms (default 400); easing out-expo
   cubic-bezier(.16,1,.3,1). [judgment][S917]
 - Reduced motion: Layers stay centred. [S903][S904]
@@ -139,6 +144,7 @@ const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
 - Looks: Thirty small pieces fly out of the button once and fall away.
 - Fits: A completed booking or order; once per action.
 - Not for: Errors, serious services, repeat actions.
+- Near alternative: a check mark draw (5) with a short fade. [judgment]
 - Numbers: Duration 900 to 1600 ms (default 1200); easing out-quart
   cubic-bezier(.25,1,.5,1). [judgment][S917]
 - Reduced motion: Show a check mark; no pieces. [S903][S904]
@@ -171,6 +177,7 @@ if(++n<72)requestAnimationFrame(f);else g.clearRect(0,0,480,300)})()}
 - Looks: A circle turns into a rounded square, same point count.
 - Fits: Icon state changes, menu to close, play to pause.
 - Not for: Shapes with different point counts (it breaks).
+- Near alternative: a cross-fade of two SVG states. [judgment]
 - Numbers: Duration 240 to 500 ms (default 360); easing in-out
   cubic-bezier(.65,0,.35,1). [judgment][S917][S919]
 - Reduced motion: Swap the shape at once. [S903][S904]
@@ -198,6 +205,7 @@ setTimeout(()=>p.classList.add('on'),30)
 - Looks: A ring trails the pointer and grows over links.
 - Fits: Portfolio and studio sites on desktop; one ring only.
 - Not for: Touch; shops (it hides the real cursor target).
+- Near alternative: the native cursor; always so on touch. [judgment]
 - Numbers: Duration 150 to 400 ms (default 250); easing out-quart
   cubic-bezier(.25,1,.5,1). [judgment][S917]
 - Reduced motion: Do not create the ring; the system cursor stays.

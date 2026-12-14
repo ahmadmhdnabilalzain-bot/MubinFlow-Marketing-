@@ -80,3 +80,18 @@ Master and exports in each language.
 
 A 30-second film from ready layers: 2 to 3 hours of agent time.
 [judgment]
+
+## Choosing
+
+Deepened 2026-12-14.
+
+- Type-led or data-led motion at a fixed rate: build in Blender or
+  the motion packs and keep the rate through the finish; not a
+  retime at the end.
+- A bilingual film: two timelines of one structure, the Arabic one
+  mirrored in direction (arabic-and-uae.md); not one timeline with
+  text swapped.
+- Charts: motion that does not mislead (the motion-design pack);
+  not a decorative growth curve.
+- Near alternative: Remotion or HyperFrames for programmatic, many-
+  version motion; use Blender when the look is 3D.

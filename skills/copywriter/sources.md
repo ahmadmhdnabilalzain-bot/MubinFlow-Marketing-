@@ -45,9 +45,12 @@
 - publisher: Google Search Central
 - url: https://developers.google.com/search/docs/specialty/international/localized-versions
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
-- supports: hreflang rules
+- supports: hreflang rules; each version lists itself and all others;
+  both pages must point at each other or the tags are ignored; x-default
+  for unmatched languages; Google detects page language by its own
+  algorithms, not by hreflang or the lang attribute
 ## S7
 - title: Editorial policy
 - publisher: Google Advertising Policies Help
@@ -93,7 +96,7 @@
 - publisher: Meta Transparency Center
 - url: https://transparency.meta.com/policies/ad-standards/objectionable-content/privacy-violations-personal-attributes/
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: personal attribute rule for ads
 ## S13
@@ -101,7 +104,7 @@
 - publisher: Meta Transparency Center
 - url: https://transparency.meta.com/policies/ad-standards/restricted-goods-services/health-wellness/
 - published: 2026-07-23
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: appearance, outcome claims, cosmetic before-and-after
 ## S14
@@ -109,7 +112,7 @@
 - publisher: Meta Transparency Center
 - url: https://transparency.meta.com/policies/ad-standards/deceptive-content/prohibited-commercial-practices/
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: deceptive pricing, unauthorised endorsements
 ## S15
@@ -736,8 +739,8 @@
 - retrieved: 2026-12-10
 - tier: P
 - supports: active ads of any Page shown; paid-partnership branded content
-  included; no results or spend for commercial ads; Report and API for
-  political and EU ads
+  included; no results or spend for commercial ads; Report and API
+  cover political ads, not a UAE client's commercial ads
 ## S111
 - title: TikTok Creative Codes
 - publisher: TikTok for Business
@@ -971,7 +974,7 @@
 - publisher: WhatsApp Help Center
 - url: https://faq.whatsapp.com/405903568419894/
 - published: n.d.
-- retrieved: 2026-12-11
+- retrieved: 2026-12-14
 - tier: P
 - supports: catalogue item needs a unique title, one image, a country of origin;
   price, sale price, description, link and product code optional; prices not in
@@ -1000,7 +1003,7 @@
 - publisher: Google Business Profile Help
 - url: https://support.google.com/business/answer/3038177
 - published: n.d.
-- retrieved: 2026-12-11
+- retrieved: 2026-12-14
 - tier: P
 - supports: description must not hold links, promotions or prices; name is the
   real-world name; repeated bilingual names and keywords in the name refused;
@@ -1010,7 +1013,7 @@
 - publisher: Google Maps contribution policy
 - url: https://support.google.com/contributionpolicy/answer/7400114
 - published: n.d.
-- retrieved: 2026-12-11
+- retrieved: 2026-12-14
 - tier: P
 - supports: reviews must reflect a genuine experience; incentives for a review,
   or to change or remove one, are not allowed
@@ -1037,7 +1040,7 @@
 - publisher: Google Business Profile Help
 - url: https://support.google.com/business/answer/3039617
 - published: n.d.
-- retrieved: 2026-12-11
+- retrieved: 2026-12-14
 - tier: P
 - supports: the business description must not exceed 750 characters and
   holds no URLs or HTML; the name is entered as on real-world signage
@@ -1340,3 +1343,483 @@
 - tier: P
 - supports: coding, descriptive and interpretive codes, themes across
   sources, software, journaling and affinity methods compared
+## S14100
+- title: Microcontent: How to Write Headlines, Page Titles, and Subject Lines
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/microcontent-how-to-write-headlines-page-titles-and-subject-lines/
+- published: 2017-01-29
+- retrieved: 2026-12-14
+- tier: P
+- supports: page titles 40 to 60 characters, front-loading, no puns, specific
+  headings, teasers erode trust, subject lines as user benefit
+## S14101
+- title: Learn More Links: You Can Do Better
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/learn-more-links/
+- published: 2015-12-13
+- retrieved: 2026-12-14
+- tier: P
+- supports: standalone Learn More has poor information scent, repeated labels,
+  screen-reader link lists
+## S14102
+- title: Technical Writing One: Clear sentences and Short sentences
+- publisher: Google for Developers
+- url: https://developers.google.com/tech-writing/one/clear-sentences
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: strong specific verbs, avoid there is and there are, one idea per
+  sentence, objective numbers over vague adjectives, passive voice signals a
+  missing actor
+## S14103
+- title: Active voice and Voice and tone (Developer documentation style guide)
+- publisher: Google for Developers
+- url: https://developers.google.com/style/voice
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: active voice with named actor, passive acceptable when actor
+  irrelevant, conversational not colloquial, avoid jargon and cultural
+  references
+## S14104
+- title: A to Z of GOV.UK style
+- publisher: Government Digital Service (GOV.UK)
+- url: https://www.gov.uk/guidance/style-guide/a-to-z-of-gov-uk-style
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: dates without ordinals, times with to, numerals for 2 and over,
+  per cent with %, bullet rules, active voice, plain English word list
+## S14105
+- title: Timed Text Style Guide: General Requirements
+- publisher: Netflix Partner Help Center
+- url: https://partnerhelp.netflixstudios.com/hc/en-us/articles/215758617
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: subtitle duration 5/6 second to 7 seconds, two lines maximum,
+  line-break rules, centre-justified top or bottom, currency not converted,
+  brand name treatment
+## S14106
+- title: BBC Subtitle Guidelines
+- publisher: BBC
+- url: https://www.bbc.co.uk/accessibility/forproducts/guides/subtitles/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: single sentences per subtitle, two lines for landscape and three
+  for vertical video, 37 characters equals about 25 in a 90 per cent 9:16
+  region, live word rate 160 to 180 wpm
+## S14107
+- title: About branded content on Facebook, Instagram and Threads
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/788160621327601
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: branded content tag and Paid partnership with label, gifted
+  products count, affiliate links need the label, payment off platform,
+  restricted categories need pre-authorisation and age restrictions
+## S14108
+- title: Set age or location restrictions for branded content
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/154235
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: paid promotion setting in YouTube Studio, custom age and country
+  restrictions for branded content, page no longer shows the earlier 10-second
+  message wording
+## S14109
+- title: Add chapters to your videos using timestamps
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/9884579
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: first timestamp 00:00, at least three timestamps in ascending
+  order, 10 second minimum chapter, manual chapters override automatic ones
+## S14110
+- title: The Four Dimensions of Tone of Voice
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/tone-of-voice-dimensions/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: formal vs casual, serious vs funny, respectful vs irreverent,
+  matter-of-fact vs enthusiastic; effect sizes 0.5 to 1 point on 5; anti-tone
+  words; vary tone by situation; Likert testing
+## S14111
+- title: Spam policies for Google web search: scaled content abuse
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/essentials/spam-policies
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: scaled content abuse: many pages made to manipulate rankings with
+  little value, however created, including generative tools
+## S14112
+- title: Arabic Timed Text Style Guide
+- publisher: Netflix Partner Help Center
+- url: https://partnerhelp.netflixstudios.com/hc/en-us/articles/215517947-Arabic-Timed-Text-Style-Guide
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: MSA only, 42 characters per line, reading speed 20 characters per
+  second adult and 17 children, numbers above 10 as numerals, gender-neutral
+  identifiers follow the voice heard
+## S14113
+- title: Netflix Games Internationalization Requirements
+- publisher: Netflix Partner Help Center
+- url: https://partnerhelp.netflixstudios.com/hc/en-us/articles/4411631891859-Netflix-Games-Internationalization-Requirements
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: second-person UI strings in gendered languages, prefer nouns over
+  adjectives for neutrality, masculine as hint of neutrality is valid but look
+  for inclusive alternatives
+## S14114
+- title: Misrepresentation (Google Ads policy)
+- publisher: Google Advertising Policies Help
+- url: https://support.google.com/adspolicy/answer/6020955
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: dishonest pricing, clickbait using negative life events,
+  unavailable offers, misleading ad design, unacceptable business practices
+## S14115
+- title: Create effective Search ads: responsive search ads best practices
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/6167122
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: RSA best practices: at least two RSAs, unique headlines and
+  descriptions, prices and promotions in text, match ad to landing page, avoid
+  generic calls to action, vendor-reported averages
+## S14116
+- title: Optimizing your website for generative AI features on Google Search
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/ai-features
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: RAG and query fan-out described, AEO and GEO are SEO,
+  non-commodity content, unique point of view, accuracy and freshness, fan-out
+  variants made to manipulate break scaled content abuse policy
+## S14117
+- title: Standards for Medical Advertisement Content on Social Media
+  (DHA/HRS/HPSD/ST-21, issue 1.1)
+- publisher: Dubai Health Authority
+- url: https://www.dha.gov.ae/uploads/042022/Standards%20for%20Medical%20Advertisement%20Content%20in%20Social%20Media2022433965.pdf
+- published: 2022-08-03
+- retrieved: 2026-12-14
+- tier: P
+- supports: issue 1.1 dated 3 August 2022, effective 3 October 2022, revision
+  date 3 August 2027; medical director approval; licence number on the
+  official account; consent; before and after rules; prohibited content list
+## S14118
+- title: Healthcare and medicines (Google Ads policy)
+- publisher: Google Advertising Policies Help
+- url: https://support.google.com/adspolicy/answer/176031
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: healthcare policy sections, eligible limited label,
+  location-specific rules, speculative and experimental treatments and cell or
+  gene therapies, restricted drug terms, certification
+## S14119
+- title: Consumer protection (UAE Government portal)
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/justice-safety-and-the-law/consumer-protection
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Federal Law 15 of 2020 as amended by Federal Decree Law 5 of 2023,
+  covers mainland and free zones, declared price, Arabic invoice, penalty for
+  misleading prices and false data, complaint routes
+## S14120
+- title: Proofreading
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Proofreading
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: proofreading compares proof against copy, copy holding and double
+  reading, scanning, checklists never comprehensive, difference from copy
+  editing
+## S14121
+- title: Food safety (UAE Government portal)
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/health-and-fitness/Policy-and-governance/food-safety-and-health-tips
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: fine of AED 10,000 to 100,000 for false description or incorrect
+  labels, food registered in the ZAD system, municipalities check labels and
+  expiry dates
+## S14122
+- title: Calorie Declaration and Healthy Claims in Food Service Establishments
+  (Dubai Municipality guide)
+- publisher: Dubai Municipality, Food Safety Department
+- url: https://dmpmedia.dm.gov.ae/uploads/2021/04/Guide-for-Calorie-Declaration-in-Food-Establishments-v30-22-Nov-2020.pdf
+- published: 2020-11-22
+- retrieved: 2026-12-14
+- tier: P
+- supports: updated 22 November 2020, section 3.3 prohibited and potentially
+  misleading claims, unsubstantiated claims, fear claims, nutrient conditions
+  for a healthy claim, nutrition information at premises
+## S14123
+- title: Web query: informational, navigational and transactional
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Web_query
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: three broad query categories (know, go, do), empirically validated
+  on query logs, long-tail term frequency, repeat queries
+## S14124
+- title: Intellectual property (UAE Government portal)
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/business/Business-laws-and-compliance/intellectual-property
+- published: 2026-10-27
+- retrieved: 2026-12-14
+- tier: P
+- supports: Federal Decree Law 36 of 2021 on trademarks, Ministry of Economy
+  and Tourism registers trademarks online, distinctive signs including names,
+  words, shapes and colours
+## S14125
+- title: Employing Emiratis in the private sector (UAE Government portal)
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/jobs/Sector-of-employment/employment-in-the-private-sector/emiratis-employment-in-private-sector
+- published: 2026-11-24
+- retrieved: 2026-12-14
+- tier: P
+- supports: rules for advertising Emiratisation vacancies: no unskilled or
+  misleading ads, no reference to policies or benefits without MoHRE approval,
+  no government incentive benefits in the ad, Nafis platform
+## S14126
+- title: Media regulation (UAE Government portal)
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/media/media-in-the-uae/media-regulation
+- published: 2025-11-12
+- retrieved: 2026-12-14
+- tier: P
+- supports: UAE Media Council regulation, licence or permit requirements,
+  A'men reporting platform with advertising content category for unauthorised
+  or non-compliant ads, TDRA monitors online advertising of medical products
+## S17500
+- title: About responsive search ads (Google Ads Help)
+- publisher: Google
+- url: https://support.google.com/google-ads/answer/7684791
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: up to 15 headlines and 4 descriptions per RSA; 30, 90 and 15
+  characters; pinning to headline 1, 2 or description 1 always shows, to
+  headline 3 or description 2 may not; pinning is not recommended for most
+  advertisers; pin 2 or 3 variants per slot; text customisation
+## S17501
+- title: About text generation in Meta Ads Manager
+- publisher: Meta
+- url: https://www.facebook.com/business/help/180641596861873
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: up to five variations of primary text and headline; English,
+  Portuguese, Spanish inputs only; no per-variation reporting; branding tone
+  and blocked words; some verticals lack access
+## S17502
+- title: Health and wellness (Meta Advertising Standards), re-read
+- publisher: Meta
+- url: https://transparency.meta.com/policies/ad-standards/restricted-goods-services/health-wellness
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 18-plus targeting for weight, cosmetic and supplement ads;
+  clickbait with a set timeframe and no qualifier barred; incurable-disease
+  cure claims barred; ad must state the time taken for noticeable results
+## S17503
+- title: Fake and misleading content, reviews (Google Maps contributor policy)
+- publisher: Google
+- url: https://support.google.com/contributionpolicy/answer/7400114
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: paid or incentivised reviews barred; merchants may not offer
+  payment, discounts or goods for a review or its removal; may not
+  selectively solicit positive reviews; may ask for genuine reviews
+## S17504
+- title: Rules and eligibility (Cannes Lions 2027)
+- publisher: Cannes Lions
+- url: https://www.canneslions.com/awards/awards-support/rules-and-eligibility
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: entry submitted as published or aired; genuine brief on a normal
+  paying contract; not speculative or conceptual; AI use declared; proof of
+  impact for each claim; media final at payment
+## S17505
+- title: Prohibited commercial practices (Meta Advertising Standards)
+- publisher: Meta
+- url: https://transparency.meta.com/policies/ad-standards/deceptive-content/prohibited-commercial-practices/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: deceptive pricing, unauthorised endorsements and guaranteed
+  returns named as prohibited commercial practices
+## S17506
+- title: Spam (Meta Community Standards)
+- publisher: Meta
+- url: https://transparency.meta.com/policies/community-standards/spam/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: buying or selling engagement barred; cash giveaways for
+  engagement barred; like and share gating barred
+## S17507
+- title: Email sender guidelines (Google Workspace Admin Help)
+- publisher: Google
+- url: https://support.google.com/a/answer/81126
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: from 1 February 2024 all senders SPF or DKIM, spam rate under
+  0.3% in Postmaster Tools; 5,000 a day or more adds SPF, DKIM, DMARC and
+  one-click unsubscribe with a visible unsubscribe link for marketing mail
+## S17508
+- title: Sender best practices (Yahoo Sender Hub)
+- publisher: Yahoo
+- url: https://senders.yahooinc.com/best-practices/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: spam rate under 0.3%; list-unsubscribe with one-click POST
+  (RFC 8058) recommended for bulk senders; visible unsubscribe link;
+  unsubscribes honoured within 2 days
+## S17509
+- title: Template categorization (WhatsApp Business Platform)
+- publisher: Meta
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-categorization
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: marketing, utility and authentication categories; utility must
+  be non-promotional and tied to the user's order or account; mixed content
+  is marketing; a utility template found to be marketing is approved or
+  changed to marketing, review may be requested within 60 days
+## S17510
+- title: Influencing your title links in Google Search
+- publisher: Google
+- url: https://developers.google.com/search/docs/appearance/title-link
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: no limit on title length; title link truncated to fit device
+  width; Google picks the title link from several sources automatically
+## S17518
+- title: Instagram feed image ad specifications (Meta Ads Guide)
+- publisher: Meta
+- url: https://www.facebook.com/business/ads-guide/image/instagram-feed
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: primary text 125 characters; headline 40 characters
+## S17519
+- title: Create and set up your app, store listing limits (Play Console Help)
+- publisher: Google
+- url: https://support.google.com/googleplay/android-developer/answer/9859152
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: app name 30, short description 80, full description 4,000
+  characters; limits count full and half width alike; repetitive keywords
+  in these fields can lead to suspension
+## S17520
+- title: Text size in translation (W3C Internationalization)
+- publisher: W3C
+- url: https://www.w3.org/International/articles/article-text-size
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: translated text normally expands; short strings expand most
+  (up to 10 characters 200 to 300 per cent, over 70 about 130 per cent,
+  IBM figures for European languages); no Arabic rate given
+## S17521
+- title: Product title requirements and guidelines (Amazon Seller Central)
+- publisher: Amazon
+- url: https://sellercentral.amazon.ae/help/hub/reference/external/GYTR6SYGFA5E3EQC
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: titles at most 75 characters including spaces; no promotional
+  phrases; no !, $, ?, _, {, }, ^ characters; no all capitals; the page's
+  own applies-to line read United States, so confirm the category on the
+  live form
+## S20120
+- title: Facebook feed image ad specifications (Meta Ads Guide)
+- publisher: Meta
+- url: https://www.facebook.com/business/ads-guide/image/facebook-feed/traffic
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: primary text 50 to 150 characters recommended; headline 27
+  characters; 4:5 image 1440 x 1800
+## S20121
+- title: Single image ads specifications (LinkedIn Marketing Help)
+- publisher: LinkedIn
+- url: https://www.linkedin.com/help/lms/answer/a426534
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: introductory text 150 characters to avoid truncation, 3,000
+  maximum, up to 10 emojis; headline 70 to avoid truncation, 200 maximum;
+  description 100, 300 maximum; description shows only for images under 200
+  pixels wide or off-feed
+## S20122
+- title: Instagram Reels ad specifications (Meta Ads Guide)
+- publisher: Meta
+- url: https://www.facebook.com/business/ads-guide/update/image/instagram-reels
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: primary text 44 characters recommended; 9:16, 1440 x 2560
+## S20123
+- title: TikTok auction in-feed ad specifications (Ads Manager help)
+- publisher: TikTok
+- url: https://ads.us.tiktok.com/help/article/video-ads-specifications
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: a Spark Ad caption comes from the organic caption, 4 lines shown;
+  a non-Spark caption has no clickable links, @ or hashtags; display name one
+  line, 20 characters in languages other than Chinese, Japanese, Korean
+## S20124
+- title: Federal Decree-Law 36 of 2021 on Trademarks (English text)
+- publisher: Ministry of Economy and Tourism (moet.gov.ae)
+- url: https://www.moet.gov.ae/documents/20121/376326/Trademarks.pdf/691876a6-2dbb-90b1-f8b1-c52d4dfce538?t=1645596128927
+- published: 2021-09-20
+- retrieved: 2026-12-14
+- tier: P
+- supports: Article 2 what a mark may be (names, words, letters, numbers,
+  shapes, colours, a sound or smell); Article 3 what cannot be registered (no
+  distinctive character, custom names of goods, flags and emblems, religious
+  symbols, misleading geography, a third party's name or trade name without
+  consent, similar to an earlier mark, copies or translations of a well-known
+  mark, the words Registered or Copyright); Article 21 ten years from filing,
+  renewable; cancellation for five years of non-use; English text is a
+  translation hosted by the ministry
+## S20125
+- title: Federal Decree-Law 33 of 2021, employment relationships (English)
+- publisher: Ministry of Human Resources and Emiratisation (mohre.gov.ae)
+- url: https://mohre.gov.ae/assets/download/49ac3bd2/Federal%20Decree-Law%20No.%2033%20of%202021%20Regarding%20the%20Regulation%20of%20Employment%20Relationship%20and%20its%20amendments_638990571068264034.pdf.aspx
+- published: 2021-09-20
+- retrieved: 2026-12-14
+- tier: P
+- supports: Article 4 equality: discrimination on race, colour, sex, religion,
+  national or social origin or disability that impairs equality of opportunity
+  is prohibited, a woman paid the same as a man for the same work or work of
+  equal value, rules that raise citizen participation in the labour market are
+  not discrimination; Article 6 no work or recruitment without a work permit,
+  recruitment or mediation only with a ministry licence, an employer may not
+  charge the worker recruitment fees

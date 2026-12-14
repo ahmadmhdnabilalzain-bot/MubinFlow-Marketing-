@@ -163,3 +163,30 @@ points. [judgment]
   and range first, they cost nothing.
 - Judging colour from the editor's viewer instead of the export.
 - Treating "looks fine on my screen" as a test: `viewer-or-check`.
+
+## Detector defaults, read and run (2026-12-14)
+
+FFmpeg's reference [S14510]; FFmpeg 6.1.1 on a 320 x 240 clip: 2 s
+test pattern, 1.5 s black, 1 s with 30 px black bars top and bottom.
+
+- `blackdetect`: minimum black duration default 2.0 s, `pic_th` 0.98,
+  `pix_th` 0.10. Run here: the 1.5 s black frame was missed with defaults
+  and found (start 2.0, duration 1.5 s) with `d=0.5`. A one-second black
+  gap in a spot is a defect; set `d` to 0.1 for that check.
+- `cropdetect`: `limit` default 24 (of 255), `round` default 16. On the
+  barred second it returned `crop=320:176:0:32`, not 180 high with a 30
+  offset, because the size rounds to a multiple of 16 (use `round=2` for
+  exact even sizes). Crop with the result only after reading the rounding.
+- `freezedetect` and `scdet`: see the generated-media judging file for
+  the numbers; the same tools apply to a cut.
+- A detector flags, a person judges: a deliberate black cut or a letterbox
+  is not a fault; compare with the brief.
+
+## Choosing
+
+- A black flash between shots: `blackdetect` with `d=0.1`.
+- Unexpected bars from a screen recording: `cropdetect` with `round=2`.
+- A frozen frame at a cut: `freezedetect` with `d=0.3`; a stall in
+  generated footage is a different cause.
+- Whole-film check before delivery: run them all, list the flags, then
+  judge each against the paper edit.

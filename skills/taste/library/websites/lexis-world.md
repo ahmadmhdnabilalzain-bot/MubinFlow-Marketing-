@@ -57,3 +57,11 @@ three subscription tiers.
 - Make trial terms exact.
 - Use the scene's own colour for the button.
 - A one-screen page is enough when the product is one idea.
+
+## Suits and does not suit
+
+- Suits: a one-idea product (a game, an app) explained in a four or five frame
+  strip with exact trial terms
+- Does not suit: a multi-feature product; one screen cannot hold it
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

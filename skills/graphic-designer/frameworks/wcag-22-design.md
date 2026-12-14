@@ -1,6 +1,7 @@
 # WCAG 2.2 for the designer
 
-Verified: 2026-12-10
+Verified: 2026-12-14 (Understanding pages for 2.5.8, 1.4.10, 1.4.11,
+1.4.12, 2.2.2 and 2.3.1 re-read today: [S19701] to [S19707]).
 
 ## When to use
 
@@ -24,7 +25,7 @@ All criteria below are in the W3C text of 5 October 2023, republished
   carousel needs arrows, not swipe only).
 - 2.5.8 Target Size (Minimum), AA: pointer targets at least 24 x 24 CSS
   px, or spaced so a 24 px circle on each touches no other target
-  [S95]. 2.5.5 (AAA) asks 44 x 44 [S94].
+  [S19707]. 2.5.5 (AAA) asks 44 x 44 [S94].
 - 3.2.6 Consistent Help, A: contact or help in the same place across
   pages of a set [S1].
 - 3.3.7 Redundant Entry, A: do not make people retype what they gave
@@ -119,3 +120,24 @@ person is listed as open.
 
 Have `packages/task-visitor` complete the main task with the keyboard
 only, then at 200 per cent zoom. The first place they stall is the first fix.
+
+## Choosing
+
+- Sticky header or cookie bar: design it so it cannot hide a focused
+  element (2.4.11). Not a bar that always covers the bottom 80 px.
+- A slider or sortable list: add buttons or arrows (2.5.7). Not
+  drag-only.
+- A sign-in: a code by message or a password manager route (3.3.8).
+  Not a puzzle as the only path.
+- Targets: 24 px is the AA floor [S15812]; design icon buttons to 44
+  where room allows. Near alternative: spacing exception for dense
+  tables; it costs a harder touch.
+- Claim: never "compliant"; list the checks run and what a client's
+  audit still has to cover.
+
+## Traps
+
+- Focus ring removed for looks; the replacement must meet 3:1
+  [S15810].
+- Forms that clear on error, making people retype (3.3.7).
+- Help link on the home page but not on checkout (3.2.6).

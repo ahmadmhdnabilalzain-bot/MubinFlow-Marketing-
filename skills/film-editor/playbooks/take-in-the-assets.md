@@ -1,6 +1,6 @@
 # Playbook: take in the assets
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 ## Trigger
 
@@ -78,3 +78,18 @@ windows, in plan order. No client-facing document yet.
 ## Effort
 
 45 minutes for a film of five assets; add 10 minutes for each more.
+
+## Choosing
+
+- **Cover a short window** by cutting to another shot first, by speed
+  within 90 to 125 per cent second, and by asking again last, because an
+  ask costs an attempt.
+- **A shot the reviewer accepted with a visible fault** is handled by the
+  cut; acceptance is not a reason to show it.
+- **A client file or a stock clip** enters only with a rights record
+  (see [rights scope](../checklists/rights-scope-check.md)); without one,
+  it waits.
+- **Log in frames, not seconds**, for every window; seconds fit the
+  client's note only.
+- **Probe each file** (rate, size, codec) before it enters a timeline: a
+  mixed frame rate is fixed here, once, not in the cut.

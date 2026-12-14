@@ -183,5 +183,27 @@ permit proof attached.
 - A creator will not show a permit or will not use the label.
 - Any complaint, takedown notice or regulator contact.
 
+## Choosing
+
+Choose the claim form by what evidence the client can hand over.
+- Client has an independent named source with category, place and
+  year: a rank claim may run, with those words in the ad [judgment].
+- Only the client's own process or test: state the fact ("roasted
+  within five days"), not the rank.
+- Wants "best" or "only": replace with a measured fact; "only" and
+  "first" need whole-market proof and are avoided [S18].
+- Comparison: against a category or the client's own past offer by
+  default; a named rival is a hold-and-ask item (section 8).
+- Reviews: quote the true rating with source, count and date; blended
+  figures lie for a local ad.
+- Creator post: label and permit before brief; the label wording sits
+  in the brief [S18].
+
+Traps
+- A stock-photo "customer" with a real-sounding name [S18].
+- Offering rewards only for five-star reviews.
+- Letting an evidence file expire while the ad still runs.
+- Pulling the ad after a rival's complaint without keeping the file.
+
 Guidance for marketers, not legal advice. On a matter of law the system
 leaves the claim out until the client's lawyer answers in writing.

@@ -1,6 +1,6 @@
 # Store review, privacy labels and tracking consent
 
-Verified: 2026-12-10.
+Verified: 2026-12-14.
 
 Use before a release or campaign: what the stores check, what the
 privacy forms must say, and when the tracking prompt applies. UAE data
@@ -35,6 +35,29 @@ law and consent rules are in [compliance](../compliance/SKILL.md).
 - Title, icon and developer name carry restrictions (length, no
   emoji, no price or promotion text). [S32]
 - Android vitals thresholds affect discoverability. [S31]
+
+## Re-read 2026-12-14 [S14434]
+
+Apple's privacy details page says responses can be updated at any
+time without a new build; the tracking test is linking with third-party
+data or sharing with a data broker. Google's Data safety page: every
+published app and every closed, open or production test track must
+complete the form; internal-test-only apps, system services and
+private apps are exempt; a privacy policy link is required even when
+no data is collected; old artifacts with target SDK below 21 can be
+excluded. Review of the form is part of app review.
+
+## Apple label: what may be left out [S20802]
+"Collect" means sending data off the device so you or a partner can
+reach it longer than serving that one request needs. A data type is
+optional to disclose only if all four hold: not used for tracking; not
+used for third-party advertising, your own marketing or other
+purposes; collected only rarely, outside the app's main function and
+by the user's choice; and typed in by the user in a form that shows
+their name or account, chosen each time. Data collected on an ongoing
+basis after a permission request must be disclosed. A feedback form
+unrelated to the app's main purpose can qualify; analytics and
+attribution SDK data cannot.
 
 ## Alignment routine (before each release)
 
@@ -74,3 +97,26 @@ law and consent rules are in [compliance](../compliance/SKILL.md).
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+- Client with an analytics and an ad SDK: declare each SDK's data on
+  both forms. Not a single "no data" answer.
+- Client who wants no prompt: aggregate attribution only, and say so
+  in the plan [S14].
+- Client with a login wall: give the reviewer a demo account in the
+  review notes and describe the flow.
+
+## Traps
+- Changing the SDK list in a point release and not the label; Apple
+  allows label updates without a build, so there is no excuse.
+- Treating "tracking" as only advertising: sharing with a data broker
+  counts [S12].
+- Declaring collection by a partner as "not collected" because the
+  server, not the app, receives it; the declaration covers partners.
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S13] [S12]
+[S19] [S8] [S14] [S30] [S32] [S31] [S14434] [S20802].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

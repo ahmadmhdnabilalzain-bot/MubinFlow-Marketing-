@@ -11,6 +11,10 @@ Tags: [S#] source; [judgment] pack rule; [run here] executed on this host.
 
 - Terms read in the ISTQB glossary: equivalence partitioning, boundary
   value analysis, pairwise testing, error guessing [S7503].
+- Read 2026-12-14: NIST SP 800-142 (2010) and the NIST combinatorial
+  testing project page: most faults come from one or two parameters,
+  fewer from three or more; equal fault detection to exhaustive runs at
+  20X to 700X smaller test sets in several studies [S21002][S21003].
 - Run here: a greedy pairwise generator (Python, a dozen lines) on three
   matrices; the counts below are its output [run here]. No tool was
   installed. The techniques are those of software testing, applied to
@@ -73,7 +77,11 @@ prints a wrong number.
 When a deliverable varies on several settings at once (viewport,
 language, browser, theme), the full product is large and most faults come
 from one setting or a pair of them. Pairwise testing covers every pair of
-values at least once [S7503].
+values at least once [S7503]. The basis is NIST's finding that most
+failures come from one or two parameters, progressively fewer from three
+or more [S21003]; those studies are of software, so for a creative
+deliverable the pair rule is a [judgment] carried over, not a measured
+rate.
 
 Counts from the generator [run here]:
 
@@ -92,7 +100,9 @@ cell is critical and the matrix is small enough to run in full (a 4-cell
 print proof).
 
 Trap: reading 9 passing runs as "all 36 pass". Pairwise finds pair faults;
-it says nothing of a three-way fault. Write "pairs covered" in the record.
+it says nothing of a three-way fault (NIST's t-way method raises t to 3
+or more where the history shows it [S21002]). Write "pairs covered" in
+the record.
 
 ## 4. Decision tables and error guessing
 

@@ -6,37 +6,37 @@ Before this pass every file marked * scored 0 or 1; scores shown are after.
 
 Files at 1 or lower after this pass are worked examples, templates or glossaries
 
-- SKILL.md: 0 (all three absent)
-- library/examples/fanar-tracking-incident.md: 0 (all three absent)
-- library/examples/khayal-geo-test.md: 0 (all three absent)
-- library/examples/mirsal-sidra-heights.md: 0 (all three absent)
-- library/examples/rakan-small-budget.md: 0 (all three absent)
-- library/examples/rimal-meta-concepts.md: 0 (all three absent)
-- library/examples/tamkeen-bilingual-institute.md: 0 (all three absent)
-- templates/assessment-paid.md: 0 (all three absent)
-- templates/campaign-build.md: 0 (all three absent)
-- templates/paid-media-plan.md: 0 (all three absent)
-- templates/paid-report.md: 0 (all three absent)
+- 0>3 SKILL.md - D40 traps, Choosing
+- 0>2 library/examples/fanar-tracking-incident.md - D40 traps, Choosing
+- 0>2 library/examples/khayal-geo-test.md - D40 traps, Choosing
+- 0>2 library/examples/mirsal-sidra-heights.md - D40 traps, Choosing
+- 0>2 library/examples/rakan-small-budget.md - D40 traps, Choosing
+- 0>2 library/examples/rimal-meta-concepts.md - D40 traps, Choosing
+- 0>2 library/examples/tamkeen-bilingual-institute.md - D40 traps, Choosing
+- 0>2 templates/assessment-paid.md - D40 traps, Choosing
+- 0>3 templates/campaign-build.md - D40 traps, Choosing
+- 0>3 templates/paid-media-plan.md - D40 traps, Choosing
+- 0>3 templates/paid-report.md - D40 traps, Choosing
 - examples/daleel-assessment-paid.md: 1 (all three absent)
 - examples/rimal-report.md: 1 (all three absent)
-- frameworks/ad-ops-glossary.md: 1 (Choosing, traps absent)
-- library/examples/daleel-ai-max-test.md: 1 (Choosing, traps absent)
-- library/examples/google-build-clinic.md: 1 (Choosing, traps absent)
-- library/examples/google-build-home-services.md: 1 (Choosing, traps absent)
-- library/examples/google-build-shop.md: 1 (Choosing, traps absent)
-- library/examples/meta-build-cafe.md: 1 (Choosing, traps absent)
-- library/examples/meta-build-clinic.md: 1 (Choosing, traps absent)
-- library/examples/meta-build-gym.md: 1 (Choosing, traps absent)
-- library/examples/meta-build-home-services.md: 1 (Choosing, traps absent)
-- library/examples/meta-build-salon.md: 1 (Choosing, traps absent)
-- library/examples/meta-build-shop.md: 1 (Choosing, traps absent)
-- library/examples/snapchat-build-gym.md: 1 (Choosing, traps absent)
-- library/examples/tiktok-build-cafe.md: 1 (Choosing, traps absent)
-- library/examples/tiktok-build-salon.md: 1 (Choosing, traps absent)
-- library/l2/example-fikra-payroll-channels.md: 1 (Choosing, traps absent)
-- library/l2/example-tilal-tiles-google.md: 1 (Choosing, traps absent)
-- library/m17/example-noor-scorecard.md: 1 (traps, sources absent)
-- playbooks/assess-from-outside.md*: 2 (Choosing, sources absent)
+- 1>2 frameworks/ad-ops-glossary.md - D40 traps, Choosing
+- 1>2 library/examples/daleel-ai-max-test.md - D40 traps, Choosing
+- 1>2 library/examples/google-build-clinic.md - D40 traps, Choosing
+- 1>2 library/examples/google-build-home-services.md - D40 traps, Choosing
+- 1>2 library/examples/google-build-shop.md - D40 traps, Choosing
+- 1>2 library/examples/meta-build-cafe.md - D40 traps, Choosing
+- 1>2 library/examples/meta-build-clinic.md - D40 traps, Choosing
+- 1>2 library/examples/meta-build-gym.md - D40 traps, Choosing
+- 1>2 library/examples/meta-build-home-services.md - D40 traps, Choosing
+- 1>2 library/examples/meta-build-salon.md - D40 traps, Choosing
+- 1>2 library/examples/meta-build-shop.md - D40 traps, Choosing
+- 1>2 library/examples/snapchat-build-gym.md - D40 traps, Choosing
+- 1>2 library/examples/tiktok-build-cafe.md - D40 traps, Choosing
+- 1>2 library/examples/tiktok-build-salon.md - D40 traps, Choosing
+- 1>2 library/l2/example-fikra-payroll-channels.md - D40 traps, Choosing
+- 1>2 library/l2/example-tilal-tiles-google.md - D40 traps, Choosing
+- 1>2 library/m17/example-noor-scorecard.md - D40 traps, Choosing
+- 2>3 playbooks/assess-from-outside.md - D69: Google Transparency UAE unread
 - examples/daleel-build.md: 2
 - examples/sahaab-plan.md: 2
 - examples/tharwa-linkedin.md: 2
@@ -45,16 +45,16 @@ Files at 1 or lower after this pass are worked examples, templates or glossaries
 - frameworks/auction.md: 2
 - frameworks/automation-controls.md: 2
 - frameworks/bilingual-tests-and-khda.md: 2
-- frameworks/break-even.md*: 2
+- 2>3 frameworks/break-even.md - D69: no vendor setting; formulas run
 - frameworks/channel-rejections.md: 2
 - frameworks/fraud-response-ladder.md: 2
 - frameworks/google-scaling-rules.md: 2
 - frameworks/invalid-traffic.md: 2
 - frameworks/media-maths.md: 2
-- frameworks/message-match.md*: 2
+- 2>3 frameworks/message-match.md - D69: none
 - frameworks/meta-lead-routes.md: 2
 - frameworks/meta-retargeting-ladder.md: 2
-- frameworks/pause-and-start.md*: 2
+- 2>3 frameworks/pause-and-start.md - D69: Meta pause page unread
 - frameworks/regulated-ads-routing.md: 2
 - frameworks/structure.md: 2
 - frameworks/test-sample-arithmetic.md: 2
@@ -62,17 +62,17 @@ Files at 1 or lower after this pass are worked examples, templates or glossaries
 - library/m17/agency-scorecard.md: 2
 - library/m17/example-sama-rescue.md: 2
 - library/m17/options-rejected-record.md: 2
-- playbooks/audit.md*: 2
-- playbooks/build-from-plan.md*: 2
-- playbooks/craft-comparison.md*: 2
+- 2>3 playbooks/audit.md - D69: none
+- 2>3 playbooks/build-from-plan.md - D69: none
+- 2>2 playbooks/craft-comparison.md - D69: Effie case access unconfirmed
 - playbooks/disapproval.md: 2
 - playbooks/launch-72h.md: 2
 - playbooks/marketplace-ooh-linkups.md: 2
-- playbooks/media-flowchart.md*: 2
+- 2>3 playbooks/media-flowchart.md - D69: no vendor CPM; arithmetic run
 - playbooks/meta.md: 2
 - playbooks/optimisation.md: 2
-- playbooks/paid-media-plan.md*: 2
-- playbooks/search-term-waste-review.md*: 2
+- 2>3 playbooks/paid-media-plan.md - D69: none
+- 2>3 playbooks/search-term-waste-review.md - D69: none
 - playbooks/testing.md: 2
 - playbooks/tracking-check.md: 2
 - tools.md: 2
@@ -149,3 +149,13 @@ Files at 1 or lower after this pass are worked examples, templates or glossaries
 - playbooks/tracking-incident-and-overspend.md: 3
 - playbooks/trafficking-and-tag-qa.md: 3
 - playbooks/whatsapp-lead-forms.md: 3
+
+
+D40 (2026-12-14), continuation. Still at 1:
+- 1 examples/daleel-assessment-paid.md - must match template; none added
+- 1 examples/rimal-report.md - same; traps in template
+
+## D86 (14 Dec 2026)
+
+- 2>3 library/l2/google-account-campaign-settings.md - Display, rotation read
+- 2>3 library/l2/google-settings-audit.md - Display Expansion dates linked

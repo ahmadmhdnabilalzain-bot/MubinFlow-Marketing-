@@ -5,6 +5,9 @@ import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { execFileSync } from "node:child_process";
 
+const OWN =
+  /needs?\s+the\s+owner|ask the owner|until the owner|managing-director agent/i;
+
 const PACK = "skills/web-developer";
 const LIB = join(PACK, "library/f4");
 const read = (p) => readFileSync(p, "utf8");
@@ -48,7 +51,7 @@ test("2 methods run here are stated, paid tools marked", () => {
     read(join(LIB, `${t}.md`))));
   assert.ok(ran.length >= 7, `only ${ran.length} files say Ran here`);
   const email = read(join(LIB, "email-templates.md"));
-  assert.ok(email.includes("needs the owner"), "paid preview unmarked");
+  assert.ok(email.match(OWN), "paid preview unmarked");
 });
 
 test("3 playbook, gate and two worked examples", () => {

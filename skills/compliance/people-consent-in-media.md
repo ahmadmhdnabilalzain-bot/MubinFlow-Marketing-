@@ -206,5 +206,28 @@ voice from last year's webinar.
    rules in the AI content file apply to the finished video.
 4. Tharwa releases it (release level, LEDGER 4a).
 
+## Choosing
+
+Pick the consent step by who is in frame [judgment].
+- Identifiable and featured: signed release naming uses, paid use,
+  territory, term, AI use (silence means no) and withdrawal.
+- Wide public scene, person singled out: mask, remove or get a
+  release; a close shot always needs one.
+- Not identifiable: no release; record why you judged so.
+- Child: guardian signs; custody doubt, hold the item; a child never
+  endorses or acts out a result.
+- Possible vulnerable adult: ask before filming, a day with the form,
+  a supporter if wanted; a representative's yes never overrides a no.
+- Voice or face clone: separate written consent naming cloning, tool,
+  uses, term, per-script approval and deletion date.
+- Own voice cloned by the speaker: a platform label matter, not a
+  release for anyone else [S108].
+- Public figure, the dead or the absent: hold the item.
+
+Traps
+- A social-media release stretched to a paid campaign.
+- A yes in the corridor, or a release signed in front of a manager.
+- A cut that turns "if" or a hedge into a promise.
+
 Guidance for marketers, not legal advice. On a matter of law the system
 leaves the claim out until the client's lawyer answers in writing.

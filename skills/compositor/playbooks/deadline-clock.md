@@ -84,6 +84,16 @@ which shot gets the default and why.
 - No pixel is changed on a product, a mark or a claim to meet the
   clock.
 
+## Choosing
+
+- Everything promised inside the hours: only with a 4-hour reserve.
+- Triage by rung: fix cheap rungs first, hold the rest; a repair filter
+  on 43 per cent of a shot is not a fix.
+- Two cuts (step 5): ship the safe cut on time, the full cut later, when
+  hours do not cover all repairs.
+- Near alternative: a late full cut; the client's call, never the
+  agent's.
+
 ## Step 5: the two cuts
 
 If the piece has a broadcast cut and a 9:16 cut, each is checked: the

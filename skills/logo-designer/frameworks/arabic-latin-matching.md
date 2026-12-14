@@ -20,7 +20,7 @@ one does the matching.
   Arabic on its joining line [S25].
 - Stroke logic: the pen that drew the strokes. Monolinear Arabic suits
   a monoline Latin sans; calligraphic Arabic suits a Latin with
-  contrast [S26].
+  contrast [S26][judgment].
 
 ## How
 
@@ -41,7 +41,7 @@ one does the matching.
    if the Latin is square; terminals flat with flat, round with round.
 6. Match the contrast: a high-contrast Latin serif wants a Naskh with
    visible thick and thin; a monoline Latin wants a monolinear Arabic
-   [S26].
+   [S26][judgment].
 7. Check vertical extents: Arabic ascenders (alif, lam) and descenders
    often run past Latin ones; set the clear space from the larger of
    the two so the lockup does not crowd.
@@ -54,6 +54,28 @@ one does the matching.
 Tool step: `packages/vector-kit` `matchWeights` measures both stems from the
 outlines and returns the ratio; `smallSizeCheck` renders the lockup at
 16, 24, 32 and 80 px.
+
+## What the layout standard adds, read 14 Dec 2026
+
+- The joining line is the Arabic baseline; Arabic text is right
+  aligned by default [S13409]. A lockup that sits the Arabic on the
+  Latin baseline by its descender breaks that.
+- To keep letters joined in a drawn name, the standard prefers the
+  zero-width joiner and marks the tatweel character as not
+  recommended [S13409]. In a logo the join is drawn, never typed.
+- Digit sets differ by region [S13409]: if the mark carries a number
+  (an establishment year), pick the set and write it down.
+
+## Choosing
+
+- Match by stem and measured body height: fits a custom or paired
+  Arabic and Latin. Near alternative, equal point size: why not, the
+  Arabic then looks small.
+- Share a joining line with the Latin baseline: fits horizontal
+  lockups. Stacked lockups share a centre axis instead; why not
+  mix the two in one set.
+- Draw the Arabic custom: fits a name that will live for years. Use
+  a cleared face for a short job; see rights-and-fonts.
 
 ## Worked mini-example
 

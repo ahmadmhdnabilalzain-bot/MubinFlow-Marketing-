@@ -84,3 +84,16 @@ release step (video-production and compliance packs).
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+
+- A brief wants words in the picture: the renderer lays them from the
+  client's files; the request asks only for clean space, stated positively.
+- A model family with an exclusion line in its guide (Seedance): use that
+  wording; a family with no exclusion field: describe the wanted scene and
+  nothing unwanted, because naming an unwanted object invites it.
+- A real person's likeness or voice requested: stop for consent on file; no
+  rewording or "inspired by" route makes it acceptable.
+- A rule that blocks a good idea: change the idea's carrier (a label becomes
+  a template overlay), not the rule; the rules exist for failure modes
+  already seen.

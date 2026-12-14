@@ -125,3 +125,22 @@ are kept for at least 12 months. [S209]
 - Lowering time to live at T-1 h: caches hold the old record.
 - Ads still pointing at old URLs, adding a hop to every click.
 - Changing copy and design the same day, so a drop cannot be traced.
+
+## Choosing
+
+- **Big-bang cutover, or phased**: phased whenever platform, URLs and
+  copy all change; a big bang only for a like-for-like move where the
+  URL list does not change.
+- **Redirects**: a one-to-one 301 map for every URL with traffic or
+  links; a pattern rule only where the pattern is exact; never
+  everything to the home page.
+- **Time of the move**: a weekday morning when traffic is lowest for
+  this audience, never Friday evening or before a sale.
+- **Rollback trigger**: written before T0, with a decision time; roll
+  back when a revenue path fails and the fix is not understood within
+  15 minutes.
+- **DNS first, or content first**: content on the new host verified by
+  a hosts-file test, then DNS, then redirects; keep the old host for a
+  week.
+- **Does not fit**: a move with no list of old URLs; build the list first.
+- **Trap**: moving name servers and web host on the same day.

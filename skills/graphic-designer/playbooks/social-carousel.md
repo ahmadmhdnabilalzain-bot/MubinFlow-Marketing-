@@ -1,5 +1,9 @@
 # Playbook: social post and carousel
 
+Verified: 2026-12-14 (Instagram photo size [S18707]; Meta carousel
+limits not readable today, [unverified]; slide counts are
+[judgment]).
+
 ## Trigger
 
 The Creative Director or Social Media Manager asks for a feed post,
@@ -87,7 +91,9 @@ filter](../frameworks/make-then-filter.md).
   its network, no lower and no higher (LEDGER 4dc). Read it from
   `packages/delivery-profiles` (`getProfile`) and `platform-specs`:
   for an Instagram feed image the profile keeps a photo up to 1080 px
-  wide, as sRGB JPEG, within its byte limit. A larger file is
+  wide, as sRGB JPEG, within its byte limit; Instagram itself keeps
+  photos up to 1080 px wide at 1.91:1 to 3:4 and sizes larger ones
+  down [S18707]. A larger file is
   compressed back down, so it only adds weight. 4K only on the
   client's written request, for a network that keeps it (in practice
   YouTube); never for LinkedIn or Instagram.
@@ -130,3 +136,25 @@ changelog.
 
 One post with routes and three first frames: 2 to 3 hours. A
 7-slide bilingual carousel: half a day to a day.
+
+## Choosing
+
+- One idea, one action: a single frame. Not a carousel, which spends
+  swipes the idea does not need.
+- A sequence, a range of products or steps (3 to 10): a carousel with
+  one grid and one variable per slide. Near alternative: a short video
+  when the steps are motion; it costs a shoot.
+- A time-boxed offer or event: story frames with a countdown cue. Not
+  a feed post that lives for weeks beyond the offer.
+- A bilingual audience: two sibling sets, one per language, or one
+  stacked set when both must show. Not mirrored art (see bilingual).
+- Where the platform cannot be checked for swipe direction: design the
+  set to work either way and write "direction UNVERIFIED".
+
+## More traps
+
+- Slide 1 that only makes sense after slide 2: it is shown alone in
+  previews and shares; each slide must hold up alone.
+- A last slide with two actions: split or choose; the brief has one.
+- Slide count set by the idea of "more reach": a seven-slide set whose
+  slides five to seven add nothing loses the viewer.

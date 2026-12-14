@@ -1,6 +1,6 @@
 # Match types, negatives and search terms
 
-Verified: 2026-12-06
+Verified: 2026-12-14 (match types, limits and priority re-read)
 
 Use when choosing keywords, cleaning waste, or reading the search
 terms report.
@@ -12,10 +12,18 @@ terms report.
   phrase matches searches that contain the meaning of the phrase;
   broad matches wider variations. A search term's match type can differ
   from its keyword's.
-- With Smart Bidding, Google can prioritise the best searches whatever
-  the match type [unverified]. This is why broad match with a target
-  and clean conversions can work, and broad match without them wastes
-  money.
+- Google says to use Smart Bidding with all match types and that it
+  works best with broad match, because the wide set of searches lets it
+  learn [S16913]. A broader type includes every search of the narrower
+  ones, so adding the same word in all three types duplicates it, not
+  widens it [S16913]. Broad match with a target and clean conversions
+  can work; broad match without them wastes money [judgment].
+- Against Performance Max, an identical exact keyword wins first;
+  identical phrase or broad keywords share priority with an identical
+  search theme; then the most relevant ad groups by AI; then Ad Rank.
+  A keyword loses to Performance Max when the campaign is limited by
+  budget, the keyword has low search volume status, or all ads are
+  disapproved [S16913].
 
 ## Choosing
 
@@ -36,9 +44,10 @@ terms report.
   allowed; an exact negative blocks only that query [S23].
 - Negatives do not match close variants: add plurals, synonyms and
   Arabic forms separately [S23].
-- Limits: 10,000 negatives per campaign; lists of 5,000 keywords,
-  20 lists per account; 1,000 account-level negatives, which also
-  apply to Performance Max [S24][S25].
+- Limits, read 2026-12-14: 10,000 negatives per campaign; lists of
+  5,000 keywords, 20 lists per manager and per child account; 1,000
+  on Display and Video; 1,000 account-level negatives, which also
+  apply to Performance Max [S16912][S24][S25].
 - A negative placed after the sixteenth word of a query may not block
   it [S23].
 

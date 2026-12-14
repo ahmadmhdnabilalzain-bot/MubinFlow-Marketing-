@@ -1,6 +1,6 @@
 # Day-part and weather content
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 Use when the message should change by hour, heat, rain or an event, on
 digital faces only. Static boards cannot change.
@@ -67,6 +67,30 @@ brand's own data (price, stock) [S11].
 - For a capacity-limited service such as Daleel's, a hot-day trigger
   can overload dispatch; tie the trigger to capacity and cap it
   [judgment; see fixture client constraints].
+
+## Dubai limits that cap a trigger map (read 2026-12-14)
+
+Dubai's OOH Advertising Manual, Edition No. 2, 2024 [S14500]:
+- For roadside static electronic signs, no more than 8 different messages
+  a day: a trigger map with ten weather bands breaks the rule. Fold bands
+  until the count is 8 or fewer.
+- Messages hold at least 10 seconds; cascading or story frames are not
+  allowed; bright, dark, bright sequences are not allowed.
+- Brightness follows ambient light by automatic dimming; the night limit is
+  one quarter of the day limit ([Type and contrast](type-and-contrast.md)).
+Where the owner is not Dubai-permitted (a mall, another emirate) these do
+not bind, but ask; they show what a regulator considers safe.
+
+## Choosing
+
+- Roadside Dubai face: scheduled versions (2 to 3) beat a live feed;
+  they fit the 8-message cap and need approval once per file.
+- Mall or place-based screen with a working feed: triggered versions with
+  a default creative.
+- A price or stock claim that changes hourly: dynamic creative only if
+  the owner approves the template and each value range.
+- A weather joke for one hot day: not worth a trigger; run it as the
+  scheduled evening version.
 
 ## Failure modes
 

@@ -52,6 +52,18 @@ destination plate, the framework
 - Subject near a frame edge: matte must reach the frame edge, not stop
   short of it.
 
+## Choosing
+
+- Supplied cut-out or a plain sweep: fits any product photographed for
+  it; best edge, no model, no licence to read.
+- Key from a screen: fits a shot made for it with even light; fails on
+  green clothes or hair against spill.
+- Model segmentation: fits a plate with edge contrast and no hair in
+  motion; a draft for the blind viewers.
+- Hand roto: fits a few hard frames or a hero shot; the slow rung.
+Near alternative: reshoot on the final background; fits a shiny or
+transparent product whose old-room reflection no matte removes.
+
 ## Quality gate
 
 Edge numbers pass at the hardest frame; no coloured fringe; no old

@@ -107,3 +107,17 @@ new viewer without a measured reason [judgment].
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Traps
+
+Re-read 2026-12-14 [S17411][S17417]:
+
+- Carbon is not on the Free tier, and every thinking token is billed
+  [S17417].
+- Default `high` thinking on Neon and Hydrogen costs time and
+  tokens; `xhigh` can overthink simple tasks [S17411].
+- A small `max_output_tokens` truncates while still billing the
+  thinking already done [S17411].
+- Nano Banana models do not take `max_output_tokens` [S17411].
+- Model names change; check [prices and quotas](prices-and-quotas.md)
+  before quoting.

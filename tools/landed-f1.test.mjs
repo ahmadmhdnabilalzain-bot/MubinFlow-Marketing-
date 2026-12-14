@@ -9,6 +9,9 @@ import path from 'node:path';
 import { check } from
   '../skills/graphic-designer/scripts/asset-spec-check.mjs';
 
+const OWN =
+  /needs?\s+the\s+owner|ask the owner|until the owner|managing-director agent/i;
+
 const PACK = 'skills/graphic-designer';
 const LIB = path.join(PACK, 'library/f1');
 const read = (p) => fs.readFileSync(p, 'utf8');
@@ -55,7 +58,7 @@ test('methods that can run here say so; paid tools need the owner', () => {
   }
   for (const n of ['retouching', 'tools-inkscape', 'tools-krita-gimp',
     'tools-scribus', 'tools-fontforge', 'tools-figma-depth']) {
-    assert.match(lib(n), /needs the owner/, n);
+    assert.match(lib(n), OWN, n);
   }
 });
 

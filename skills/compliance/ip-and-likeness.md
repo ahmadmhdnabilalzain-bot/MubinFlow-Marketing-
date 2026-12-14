@@ -256,5 +256,28 @@ the background, and a skyline cut-away with Burj Khalifa to say
 
 This tells the agent what to check. It does not clear the content.
 
+## Choosing
+
+Pick the clearance route by the asset type [judgment].
+- Commissioned film or photo: written assignment or licence naming
+  channels, territory, dates and paid use [S81] Art 9.
+- Stock image: read the licence type; model release for people;
+  editorial-only never for an advert; log source, number, expiry.
+- Music: platform commercial library, or a track licensed in writing;
+  a trending consumer sound is not cleared for brand use.
+- UGC repost: creator's written permission naming asset, channels and
+  paid use, plus every visible person's [S81] Art 45.
+- Landmark as the hook (Burj Khalifa, Dubai Mall): Emaar's written
+  approval first, or a generic skyline instead [S90].
+- Client name or slogan: register search in the client's classes; a
+  hit stops the launch; no hit is not clearance [S82].
+- Old image: check author death year and first publication [S81].
+
+Traps
+- "No (c) mark" read as free; copyright arises on creation.
+- Using the quotation exception for a campaign asset.
+- Treating an EMRA or Music Nation licence as covering reels [S89].
+- Deleting evidence or replying to a takedown notice.
+
 Guidance for marketers, not legal advice. On a matter of law the system
 leaves the claim out until the client's lawyer answers in writing.

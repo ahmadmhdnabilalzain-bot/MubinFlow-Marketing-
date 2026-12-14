@@ -1,5 +1,7 @@
 # Data and charts in graphics
 
+Verified: 2026-12-14 (W3C WCAG 2.2 Understanding pages read today)
+
 ## When to use
 
 Use when a number, ranking, trend or comparison is the point of an
@@ -31,7 +33,7 @@ number, not a chart.
    about performance, savings or outcomes go to `compliance` first.
 8. Colour never carries meaning alone: add labels, patterns or
    direct annotation so greyscale and colour-blind viewers read the
-   same story [S1].
+   same story [S1]; chart marks 3:1 against neighbours [S19706].
 9. Direction in Arabic layouts. Mirror what carries time: a time
    axis, a timeline, a sequence of years or steps runs right to left,
    earliest on the right [S23] [S117]. Do not mirror what is not time:
@@ -81,3 +83,21 @@ headline states the takeaway; the source line has body and date.
 
 Whether the headline is the takeaway. If the audience cannot repeat the
 finding after 3 seconds, simplify to one number.
+
+## Choosing
+
+- One number carries the message: a big figure and label. Not a chart.
+- Compare few items: sorted horizontal bars from zero. Not a pie.
+- Change over time: a line with the last value labelled. Near
+  alternative: columns for few periods; fine, costs the sense of
+  trend.
+- Share of a whole, two or three parts: one stacked bar or a labelled
+  donut. More than five: bars.
+- Small differences: show the figures. Not a truncated axis.
+
+## Traps
+
+- A chart colour pair that fails 3:1 for the graphic itself [S15810].
+- Time running left to right in an Arabic layout without a check (see
+  the file's own Arabic note).
+- A source line below 24 px or missing; the number has no owner.

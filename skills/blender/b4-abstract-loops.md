@@ -45,8 +45,8 @@ fits and why the near alternatives do not (4gx).
   a fixed seed, a score above 0.999 is a pass [judgment].
 - **Trap**: Bezier keys ease at the ends and stall the loop; the
   default interpolation is the usual cause. Set linear, or use the
-  Cycles F-curve modifier [unverified, check the modifier name in
-  5.3 in a test].
+  Cycles F-curve modifier (type `CYCLES`, listed among the F-curve
+  modifier types on bpy 5.3.1, run 2026-12-14 [S19006]).
 
 ## 2. Noise that loops
 

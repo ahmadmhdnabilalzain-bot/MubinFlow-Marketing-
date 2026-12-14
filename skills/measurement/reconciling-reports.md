@@ -90,8 +90,10 @@ Does not add up (counts of distinct people or things):
   three ad groups, each reaching two people, with a total reach of
   four [S318]. TikTok defines reach as unique user accounts [S319];
   Google Ads defines unique reach as distinct users across devices
-  [S320]. Meta reach is deduplicated within one report level;
-  the pages that state this for Meta were not opened [unverified].
+  [S320]. Meta reach is the number of Meta accounts that saw
+  the ads at least once, estimated from sampled data, and is different
+  from impressions [S16521]; Meta's page does not say that reach adds
+  across ad sets, so do not sum it.
 - **Breakdowns by traits** (interest, audience, age, placement): a
   person can sit in several groups, so rows can sum to more than the
   total [S318].
@@ -127,3 +129,20 @@ sum to 100.
 3. The ratio and its trend; say whether it moved.
 4. What is being fixed, who owns it and by when.
 5. Which decisions wait.
+
+## Choosing
+
+- Reach across platforms or ad sets: never sum it; report each
+  platform's reach on its own, named with its definition [S16521]
+  [S318].
+- Which number anchors the reconciliation: the client's order or CRM
+  record, then analytics, then platform claims.
+- A gap that changes suddenly: check windows, model and consent
+  settings before the tags.
+
+## Traps
+
+- Adding Meta reach from two ad sets to get a campaign reach: the same
+  account counts twice [S16521].
+- Reading Meta reach as exact: it is estimated from sampled data
+  [S16521].

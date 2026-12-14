@@ -985,3 +985,192 @@ Every source below was opened and read on 2026-12-10.
   2.1 only a new cartoon or illustrated character; Seedream 5.5 character
   sheets and strict edits; Soul 2.0 a new photorealistic person from text;
   Recraft V4.1 vector, logos, icons; Nano Banana 3 and Flare by name only
+
+## S14606
+- title: Rate limits, polling and capacity (API docs)
+- publisher: Higgsfield
+- url: https://docs.higgsfield.ai/docs/concepts/rate-limits
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: concurrency, queue limit, 429 and 503 bodies, polling
+
+## S14618
+- title: Webhooks and webhook security (API docs)
+- publisher: Higgsfield
+- url: https://docs.higgsfield.ai/docs/enterprise/webhook-security
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: URL rules, rotation, signature entries, deletion, artefacts
+
+## S14619
+- title: File uploads, billing and retention (API docs)
+- publisher: Higgsfield
+- url: https://docs.higgsfield.ai/docs/concepts/file-uploads
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: upload route, types, Hf-Expires-After and the idempotency key
+
+## S17430
+- title: Errors and retries (re-read)
+- publisher: Higgsfield
+- url: https://docs.higgsfield.ai/docs/concepts/errors.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: parameters, limits, usage notes
+
+## S17431
+- title: Rate limits (re-read)
+- publisher: Higgsfield
+- url: https://docs.higgsfield.ai/docs/concepts/rate-limits.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: parameters, limits, usage notes
+
+## S17432
+- title: Polling (re-read)
+- publisher: Higgsfield
+- url: https://docs.higgsfield.ai/docs/concepts/polling.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: parameters, limits, usage notes
+
+## S17433
+- title: Idempotent requests (re-read)
+- publisher: Higgsfield
+- url: https://docs.higgsfield.ai/docs/concepts/idempotency.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: parameters, limits, usage notes
+
+## S17434
+- title: Webhooks (re-read)
+- publisher: Higgsfield
+- url: https://docs.higgsfield.ai/docs/how-to/webhooks.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: parameters, limits, usage notes
+
+## S17435
+- title: Billing and retention (re-read)
+- publisher: Higgsfield
+- url: https://docs.higgsfield.ai/docs/concepts/billing-and-retention.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: parameters, limits, usage notes
+
+## S17436
+- title: Seedance 2.5 text to video (re-read)
+- publisher: Higgsfield
+- url: https://docs.higgsfield.ai/docs/models/seedance-2-5/text-to-video.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: parameters, limits, usage notes
+
+## S17437
+- title: Seedance 2.5 reference to video (re-read)
+- publisher: Higgsfield
+- url: https://docs.higgsfield.ai/docs/models/seedance-2-5/reference-to-video.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: parameters, limits, usage notes
+
+## S17438
+- title: Seedance 2.5 video extend (re-read)
+- publisher: Higgsfield
+- url: https://docs.higgsfield.ai/docs/models/seedance-2-5/video-extend.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: parameters, limits, usage notes
+
+## S17439
+- title: Seedance 2.0 text to video (re-read)
+- publisher: Higgsfield
+- url: https://docs.higgsfield.ai/docs/models/seedance-2/text-to-video.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: parameters, limits, usage notes
+
+## S17440
+- title: Kling 3.0 Pro text to video (re-read)
+- publisher: Higgsfield
+- url: https://docs.higgsfield.ai/docs/models/kling-3/pro-text-to-video.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: parameters, limits, usage notes
+
+## S17441
+- title: Kling O3 video edit (re-read)
+- publisher: Higgsfield
+- url: https://docs.higgsfield.ai/docs/models/kling-o3/video-edit.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: parameters, limits, usage notes
+
+## S17442
+- title: Soul 2 generate (re-read)
+- publisher: Higgsfield
+- url: https://docs.higgsfield.ai/docs/models/soul-2/generate.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: parameters, limits, usage notes
+
+## S17443
+- title: Soul ID create character (re-read)
+- publisher: Higgsfield
+- url: https://docs.higgsfield.ai/docs/models/soul-id/create-character.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: parameters, limits, usage notes
+
+## S17444
+- title: Marketing Studio image (re-read)
+- publisher: Higgsfield
+- url: https://docs.higgsfield.ai/docs/models/marketing-studio-image/generate-and-edit.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: parameters, limits, usage notes
+
+## S17445
+- title: Ads Studio generate (re-read)
+- publisher: Higgsfield
+- url: https://docs.higgsfield.ai/docs/models/ads-studio/generate.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: parameters, limits, usage notes
+
+## S17446
+- title: Image generation catalogue (re-read)
+- publisher: Higgsfield
+- url: https://docs.higgsfield.ai/docs/models/image-generation.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: parameters, limits, usage notes
+
+## S17447
+- title: Video generation catalogue (re-read)
+- publisher: Higgsfield
+- url: https://docs.higgsfield.ai/docs/models/video-generation.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: parameters, limits, usage notes

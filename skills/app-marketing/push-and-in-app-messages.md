@@ -1,6 +1,6 @@
 # Push notifications and in-app messages
 
-Verified: 2026-12-10.
+Verified: 2026-12-14.
 
 Use when planning, writing or auditing messages to installed users.
 Email and WhatsApp flows are in the CRM pack; consent law is in
@@ -19,6 +19,24 @@ Email and WhatsApp flows are in the CRM pack; consent law is in
 - UAE telemarketing and message-timing rules sit in
   [compliance](../compliance/SKILL.md) (electronic marketing file);
   confirm whether the client treats push as marketing. [judgment]
+
+## Android permission, read 2026-12-14 [S14436]
+
+Read again 2026-12-14 [S20002]: an app targeting Android 13 or higher
+controls when the dialog shows; one targeting 12L or lower that is
+denied once is not asked again until reinstall. Apple's system asks
+once and records the answer; provisional authorisation sends quiet
+trial notices to notification centre with Keep and Turn Off buttons
+[S20003], so use it when the value is not yet visible, and the full
+prompt after the first success moment [judgment].
+
+On Android 13 and later the app starts with notifications off and must
+request POST_NOTIFICATIONS. A denial blocks all channels except a few
+exempt roles. For an app that targets Android 12L or lower, one tap on
+Don't allow means no second prompt until reinstall or an update that
+targets 13 or higher. Apps upgraded from Android 12 or lower with an
+existing channel are pre-granted. Foreground services need a
+notification but not the permission.
 
 ## Ask for permission well
 
@@ -72,3 +90,29 @@ section 6b.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+- Food delivery app: transactional pushes on, lifecycle at meal
+  times, promotions at most twice a week [judgment]. Not a daily
+  discount push; opt-outs rise.
+- Service app with rare use (insurance, government service): few
+  pushes, in-app messages for tips. Not weekly marketing to hold a
+  slot.
+- Android 13+ install: ask after the first success with your own
+  pre-prompt; a flat system denial can be final on older targets.
+- Win-back of lapsed users: email or WhatsApp with consent
+  (the CRM pack); push
+  reaches only those who kept it on.
+
+## Traps
+- Asking at first launch, then seeing a 20 percent opt-in.
+- Sending marketing through the transactional topic to avoid the
+  consent line.
+- Treating the exempt roles as a route to promotion.
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S13] [S34]
+[S14436] [S37] [S38].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

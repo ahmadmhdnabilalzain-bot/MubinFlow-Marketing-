@@ -1,6 +1,6 @@
 # Framework: the fields of `logo-brief` and `logo-routes`
 
-Verified: 2026-12-11
+Verified: 2026-12-14
 
 ## When to use
 
@@ -81,3 +81,29 @@ routes shown; one revision (`LEDGER.md` 4ea).
 - A field sheet with no look-alike: the reading was too narrow.
 - A routes document with no cliché list: the default was never
   named, so it was probably drawn.
+
+## Choosing
+
+- Full `logo-brief` (all fields): fits a new brand or a rebuild with
+  several uses. Near alternative, a one-page brief: why not, the
+  usage list and the Arabic section then go missing and show up as a
+  revision.
+- A usage list with sizes and grounds: required for any job; the small
+  form is built from its smallest row. Platform rows (favicon, app
+  icon) quote the vendor pages of the day [S15200][S15206].
+- Arabic section: required for any Arabic name; the attested-usage
+  sheet is attached.
+- `logo-routes` with two routes: every sale (4ea). Three: not offered.
+
+## Traps
+
+- A tone field filled with "modern, premium, clean": ask for three words
+  and three that are wrong.
+- Approver left as "the team".
+- Marks liked listed by name without the reason in structure.
+
+## What the sources add, read 14 Dec 2026
+
+- Google's glossary gives the terms to write in the brief: logo,
+  logomark and logotype are distinct, and a lockup is a fixed
+  arrangement [S15203][S15202]. Ask which the client means by "logo".

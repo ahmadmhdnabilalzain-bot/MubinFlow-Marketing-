@@ -159,3 +159,11 @@ clinic's previous agency kept the ad account. Line: "The ad account
 will be in your business portfolio, you will be admin, and we will be
 a partner you can remove at any time." Note sent next working day, with Arabic
 summary for Dr Reem.
+
+## Choosing
+
+- Client declines a call: send the note and the agenda; work starts.
+- Client takes a call: the account manager holds it; this agent
+  supplies the script.
+- Several decision-makers: send the note to all, with one approver
+  named.

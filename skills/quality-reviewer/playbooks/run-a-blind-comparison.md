@@ -64,3 +64,22 @@ rotation) and a short verdict for the creative director.
 - Reusing the same four references for a client: draw again.
 - Reading `level` as `approved`: the release is not yours.
 - Letting a judge see the maker's reasons before scoring.
+
+## Traps
+
+- Running with fewer than the smallest set and calling it `level`:
+  it is `provisional`.
+- Reusing a lineup from last month: the judge may remember it.
+- Letting one judge family serve the whole panel: shared bias; mix
+  families (see [blind comparison](../frameworks/blind-comparison.md)).
+- Counting agreement without the swapped order.
+
+## Choosing
+
+- Routine post or logo: 3 model judges, five pieces, swapped order.
+- Release of a hero film, site or print piece: 5 judges, two
+  families, ringer in one lineup in ten.
+- Close result or one flipped order: add a human reviewer by role;
+  not another run of the same judges.
+- Against rivals' own pieces: [beat the field](
+  beat-the-field-side-by-side.md), not this playbook.

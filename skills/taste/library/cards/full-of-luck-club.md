@@ -52,3 +52,12 @@ afterthought, all in red and yellow.
 - Keep one item in the traditional colours as an anchor.
 - The same thinking applies to Arabic with Latin: equal weight, one finish,
   shared rhythm.
+
+## Suits and does not suit
+
+- Suits: a restaurant or venue using two scripts at equal weight with one
+  traditional colour kept as an anchor
+- Does not suit: a firm with a formal register; playful numbers per card do
+  not suit a bank or a government body
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

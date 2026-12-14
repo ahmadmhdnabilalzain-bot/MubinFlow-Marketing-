@@ -72,8 +72,9 @@ Measure with a ruler tool or a script, not by eye:
   (the caption, button and profile overlays of a vertical feed); see
   [platform specs](../../../platform-specs/SKILL.md).
 - Touch targets: 24 by 24 CSS px at least, or spaced so a 24 px circle
-  centred on each does not overlap another target [S6824]; 44 by 44 for a
-  comfortable thumb [S6824].
+  centred on each does not overlap another target [S6824]; 44 by 44 is the
+  level AAA figure of
+  2.5.5 [S18618], a comfortable thumb size [judgment].
 - Image treatment: same crop ratio, same grade, same edge treatment
   across a set ([set consistency](../../checklists/set-consistency.md)).
 
@@ -101,8 +102,8 @@ A preflight reads a file's technical facts before a printer does. A
 supplier's own preflight is authoritative; this one is a first check so a
 bad file never reaches them. Tools: `pdfinfo`, `pdffonts`, `pdfimages` and
 pypdf, all free; veraPDF checks PDF/A and PDF/UA, not PDF/X [S6823], so
-a PDF/X pass needs the printer's preflight or Acrobat's (the owner's
-tool).
+a PDF/X pass needs the printer's preflight or Acrobat's (paid tools; the
+managing-director agent settles).
 
 Commands, run on a one-page test PDF made by ImageMagick [run here]:
 
@@ -150,8 +151,26 @@ Choosing: a digital print shop's business cards: boxes, fonts, CMYK and
 300 ppi, and send the shop's own preflight result with the file. A
 large-format banner or a wall: size, bleed, ppi at viewing distance, and
 the supplier's template. A brochure for an offset press: the full list and
-a printed proof (needs the owner's approval of the proof cost). A file
+a printed proof (the managing-director agent approves the proof cost). A file
 only for screens: none of this, check the pixel size and colour space.
+
+## Choosing
+
+- Reel or post for a phone: the touch row does not apply to a picture;
+  apply the safe-area row.
+- A web page or app screen: 24 by 24 is the pass line [S6824]; 44 by 44
+  is the target for primary actions [S18618].
+- A print job: the printer's profile and bleed win over any figure here;
+  FOGRA39 is a reference, not a rule [S6827] [unverified: the page
+  returned 404 on 2026-12-14].
+- A set of pieces: compare the set, not each piece alone.
+
+## Traps
+
+- Reading 44 by 44 as the AA rule: it is AAA; 24 by 24 is AA.
+- Judging contrast by eye; compute it ([S1]).
+- Quoting the 300 per cent ink limit as a standard: it is recalled and
+  held until the printer confirms [judgment].
 
 ## 5. The glance test as a reviewer's row
 

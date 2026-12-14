@@ -158,3 +158,19 @@ pictures of the product. Here is exactly what to take on a phone."
 - Delivering a render that lacks the craft list, whatever its route.
 - Generating a product from a description "to start".
 - Treating stock as a route for the client's own product.
+
+## Choosing
+
+Read the brief's first line, then the route:
+
+- "The real product on a real table": client footage or photographs
+  (routes 1 and 2); generation is last.
+- "A scene nobody filmed, product in its likeness": route 3, only with
+  client pictures as references, and never for a printed pack.
+- "A street, sky or kitchen with no client product": filmed stock (route
+  4) with a licence read.
+- "Words, prices, a figure, a logo, software, a simulation": code (route 5).
+- Two routes fit: take the one with the lowest risk to the product's truth,
+  then the lowest cost.
+- Doubt about the client's pictures: stop and ask for them; the piece is
+  not made from a description.

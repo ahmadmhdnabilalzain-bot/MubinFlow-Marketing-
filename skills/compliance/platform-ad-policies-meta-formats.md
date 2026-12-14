@@ -1,6 +1,6 @@
 # Meta ads: a format-level screen for the 21 common ad formats
 
-Verified: 2026-12-10
+Verified: 2026-12-10; Meta health page re-read 2026-12-14
 
 Read before a paid-social ad that uses a recognised format: before and
 after, a screenshot look-alike, a news or billboard mock-up, a letter
@@ -32,9 +32,14 @@ names influencer marketing and AI use as core areas [S170].
 ## 2. The screen, format by format
 
 - **Before and after, timeline, quiz.** Meta lets general cosmetic
-  products and procedures show before-and-after, restricts cosmetic,
-  weight-loss and supplement ads to people 18 or older, and treats
-  clickbait with promised results in a set time as a breach [S175].
+  products and procedures show before-and-after when the audience is
+  18 or older, and the same age floor covers weight-loss, supplement
+  and cosmetic-procedure ads [S175] (re-read 2026-12-14). It treats
+  clickbait as a breach, including "promises of specific outcomes
+  within a set timeframe without disclaimers or qualifiers", so a
+  timeframe is breached only when bare; a weight-loss ad may state the
+  time taken to see results [S175]. Prescription weight-loss goes to
+  the drugs policy, not this page [S175].
   Check: images genuine, same person, same light and typical; regulator
   approval for clinics ([healthcare](healthcare-advertising.md)). An
   image with no proof it is genuine or typical misleads under the
@@ -107,6 +112,30 @@ the picture or the words, and check the preview. Record the setting.
 - A quote, review or count with no proof or no permission.
 - A mock-up that resembles a real outlet or a real person's words.
 - An urgency or stock claim with no data behind it.
+
+## Choosing
+
+Pick the check by the format row, then by the risk of a real person or
+a real brand being named [judgment].
+- Before and after: genuine, same person and light, typical result;
+  clinics need regulator approval; Meta allowing it is not clearance.
+- Screenshot, chat or news mock-up: real with written consent, or
+  openly staged and labelled; a real masthead or person's invented
+  words is a stop.
+- Founder letter or "we messed up": the reason must be true and on
+  file, signed off by the signatory.
+- Review cards and press badges: each quote with proof, permission and
+  a dated count; none written by the advertiser.
+- Timer or "few left": a real end date or stock figure on file, else
+  hold the item [S12].
+- AI person or scene: Meta label plus the AI-content file; never a
+  "patient" or "doctor".
+- Advantage+ on a regulated ad: switch off features that change the
+  picture or words, and record the setting [S169].
+
+Traps
+- Citing the removed Meta pages; use the current ones [S174][S175].
+- Treating a live ad in the Ad Library as approved [S163].
 
 Guidance for marketers, not legal advice. On a matter of law the system
 leaves the claim out until the client's lawyer answers in writing.

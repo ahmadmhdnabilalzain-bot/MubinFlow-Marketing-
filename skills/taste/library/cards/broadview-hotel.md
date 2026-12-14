@@ -51,3 +51,12 @@ accommodation" in small capitals.
 - Gloss black on a dark stock is a low-cost way to get depth.
 - Change the format (square, round) when the card lives on a bar.
 - Crop type boldly, but keep one complete name on every piece.
+
+## Suits and does not suit
+
+- Suits: a place with a landmark, a date and a story, and a bar or venue where
+  square cards and coasters are handled
+- Does not suit: a service brand with no place or history to set big; blunt
+  cropped type hides a name that needs to be read
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

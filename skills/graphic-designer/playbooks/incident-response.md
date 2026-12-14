@@ -121,3 +121,21 @@ designer; unknowns listed; client note sent once.
 Audit and fix of about 40 files: two to three hours with the export
 log, signed deck and native files to hand. Waiting for release and
 swaps is longer and is not yours to estimate.
+
+## Choosing
+
+- A live asset with a wrong price or claim: take it down or pause, then
+  fix, and report. Not an edit in place with no record.
+- A fault at the printer: stop the run if it is not started; report
+  cost if it is. Not a quiet reprint.
+- Several faults suspected: audit the whole set. Not only the one
+  reported.
+- An external publication: the owner of the channel acts; the designer
+  supplies the corrected file.
+- Near alternative: a visible correction; it costs trust but is
+  sometimes the only way for a published claim.
+
+## Traps
+
+- Fixing the file without finding why the fault passed the check.
+- Reply to the client before the facts are checked.

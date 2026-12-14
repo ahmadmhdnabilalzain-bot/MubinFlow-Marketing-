@@ -1,6 +1,6 @@
 # Sound off
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 Read to test a film muted and to cut so it holds with no sound. The
 step-by-step of sound-off editing and of hook variants is in the
@@ -68,3 +68,23 @@ listen.
 - A number spoken but not shown.
 - A sound-led joke with no picture: remove or add a shot.
 - Subtitles under the platform's interface.
+
+## Traps
+
+- Counting a caption as carrying a beat that is a sound effect.
+- A claim on screen for fewer frames than its reading time.
+- Testing muted only on a desktop screen: test it on a phone, where the
+  platform's own buttons cover the lower part of the frame.
+- A muted film that makes sense but has no reason to be watched.
+
+## Choosing
+
+- **Full burn-in captions** fit a speech-led film seen muted; **a few
+  titles** fit a music-led film with a short claim.
+- **A visual equivalent** fits a joke or a sting that the sound carried;
+  **cutting the beat** fits one that cannot be shown.
+- **One test per rough cut** fits any film for a feed; a film for a
+  cinema screen or a venue with sound on skips the muted test and says so
+  in the note.
+- **A sound-on-only hook** fits no feed film; if the opening needs sound,
+  change the opening, not the test.

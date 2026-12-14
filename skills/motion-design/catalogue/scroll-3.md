@@ -4,6 +4,7 @@ Techniques 43 to 50 of the [catalogue](index.md): reveal, pin, scrub,
 parallax, horizontal scroll, sequences, masks.
 
 Verified: 2026-12-13
+Vendor reads, 2026-12-14: [vendor-reads.md](vendor-reads.md).
 
 When you need one of these, read from its line:
 - lenis smooth scroll, scroll-linked counter: line 15
@@ -16,6 +17,8 @@ When you need one of these, read from its line:
 - Looks: Wheel scroll glides with inertia instead of stepping.
 - Fits: Story sites and portfolios that already scrub on scroll.
 - Not for: Content and shop sites; it fights native find and anchors.
+- Near alternative: native scroll, which is always the safest default.
+  [judgment]
 - Numbers: Scroll-linked: no duration; the scroll sets the pace.
   [judgment][S917][S909]
 - Reduced motion: Do not start Lenis; native scroll. [S903][S904]
@@ -46,11 +49,15 @@ l.on('scroll',e=>ps.textContent=Math.round(e.scroll))}
 - Looks: A figure counts as its section moves through the screen.
 - Fits: Real results in a story: years, dishes, guests.
 - Not for: Counts that restart when the person scrolls back.
+- Near alternative: a count-up on enter (25), no scroll tie. [judgment]
 - Numbers: Duration 800 to 1800 ms (default 1200); easing out-expo
   cubic-bezier(.16,1,.3,1). [judgment][S917]
 - Reduced motion: Print the final value. [S903][S904]
 - Phone cost: Run once on enter; no scroll listener. [judgment]
 - RTL: Vertical motion is neutral; horizontal tracks reverse in RTL.
+- Support: IntersectionObserver, widely available [S920]. A view()
+  timeline is Baseline 2026 (Chrome 115, Firefox 159, Safari 26)
+  [S17806][S17807]; see vendor-reads.md before switching to it.
 - Checked: Chromium, 2026-12-13: console clean, 60 fps (worst frame 16.8 ms),
   mid-state read, reduced state still, RTL overflow 0 px.
 
@@ -79,6 +86,7 @@ io.observe(document.querySelector('.box'));
 - Looks: Cards pile on top of each other as you scroll; earlier ones shrink.
 - Fits: Services, process steps or packages, 3 to 5 items.
 - Not for: Cards with long text (the hidden ones are lost).
+- Near alternative: plain stacked cards with no pin. [judgment]
 - Numbers: Scroll-linked: no duration; the scroll sets the pace.
   [judgment][S917][S900]
 - Reduced motion: Plain stacked cards, no scale. [S903][S904]
@@ -109,12 +117,16 @@ color:#12161b}
 - Looks: The page background eases to the next section colour on entry.
 - Fits: Chapters with one colour each (menu courses, car models).
 - Not for: Brand palettes where text contrast breaks mid-fade.
+- Near alternative: a fixed theme per section, with no shift. [judgment]
 - Numbers: Duration 400 to 800 ms (default 600); easing standard
   cubic-bezier(.2,0,0,1). [judgment][S917]
 - Reduced motion: Change the colour with no transition. [S903][S904]
 - Phone cost: Background colour on body repaints; keep to 4 chapters.
   [judgment]
 - RTL: Vertical motion is neutral; horizontal tracks reverse in RTL.
+- Support: IntersectionObserver, widely available [S920]. A view()
+  timeline is Baseline 2026 (Chrome 115, Firefox 159, Safari 26)
+  [S17806][S17807]; see vendor-reads.md before switching to it.
 - Checked: Chromium, 2026-12-13: console clean, 60 fps (worst frame 16.8 ms),
   mid-state read, reduced state still, RTL overflow 0 px.
 
@@ -138,12 +150,16 @@ if(e.isIntersecting)document.body.style.background=e.target.dataset.bg}),
 - Looks: A line draws itself down the page, tied to scroll position.
 - Fits: Journeys, timelines, delivery routes.
 - Not for: Complex paths over 2000 points.
+- Near alternative: a path that is drawn once on enter, not tied to scroll.
+  [judgment]
 - Numbers: Scroll-linked: no duration; the scroll sets the pace.
   [judgment][S917][S900]
 - Reduced motion: Draw the whole path. [S903][S904]
 - Phone cost: stroke-dashoffset on one path; pathLength=1 avoids measuring.
   [judgment]
 - RTL: Vertical motion is neutral; horizontal tracks reverse in RTL.
+- Support: scroll() and view() timelines are Baseline 2026 (Chrome 115,
+  Firefox 159, Safari 26) [S17806][S17807]; guard with @supports.
 - Checked: Chromium, 2026-12-13: console clean, 60 fps (worst frame 16.8 ms),
   mid-state read, reduced state still, RTL overflow 0 px.
 
@@ -169,6 +185,7 @@ stroke-dashoffset:0}}
 - Looks: Two halves of a cover part left and right to show the content.
 - Fits: A reveal at the first scroll of a launch page.
 - Not for: Pages that must show content at once for search snippets.
+- Near alternative: a clip-path reveal (35) or a simple fade. [judgment]
 - Numbers: Scroll-linked: no duration; the scroll sets the pace.
   [judgment][S917][S900]
 - Reduced motion: Halves are already open. [S903][S904]
@@ -200,6 +217,8 @@ animation-range:0 250px}
 - Looks: Cards lean 3 degrees while scrolling fast and settle when it stops.
 - Fits: Portfolio grids and galleries on desktop wheel scroll.
 - Not for: Text-heavy cards; speeds that skew more than 4 degrees.
+- Near alternative: no skew; a plain scroll with a slight parallax (32).
+  [judgment]
 - Numbers: Duration 150 to 400 ms (default 250); easing out-quart
   cubic-bezier(.25,1,.5,1). [judgment][S917]
 - Reduced motion: No skew. [S903][S904]
@@ -232,6 +251,7 @@ n.style.transform='skewY('+s+'deg)');requestAnimationFrame(f)})()}
 - Looks: Full-screen sections snap; a dot rail marks the active one.
 - Fits: Presentation-style launch pages of 4 to 6 sections.
 - Not for: Content that is taller than one screen.
+- Near alternative: free scroll with a visible section list. [judgment]
 - Numbers: Duration 200 to 400 ms (default 300); easing standard
   cubic-bezier(.2,0,0,1). [judgment][S917]
 - Reduced motion: Same snap; dots change without a glow. [S903][S904]

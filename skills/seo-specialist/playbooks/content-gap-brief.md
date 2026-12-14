@@ -65,6 +65,42 @@ Brief passes if: one intent, one URL, the "only this client" element is
 named, checker assigned, and no section exists only to hold a
 keyword.
 
+
+## Settings read 2026-12-14
+
+- Google's helpful-content questions are the brief's quality bar:
+  evidence of expertise, author background, first-hand use, a clear
+  purpose, no automation across many topics, no word-count target
+  [S14022].
+- A separate page for every fan-out variant, made to rank, falls under
+  scaled content abuse; fold variants into one page [S14056].
+- Dates: show a visible date and mark up `datePublished` and
+  `dateModified` honestly [S14039].
+
+## Advanced methods
+
+1. Gap proof. A gap exists only if the cluster shows impressions or
+   client enquiries, the results page type differs from the hub, and
+   the client can add first-hand material.
+2. Brief fields: target query, intent, page type, one-sentence promise,
+   H2 list from the results page, evidence assets required, internal
+   links in and out, author, reviewer, date rules, schema, check list.
+3. Evidence assets list: price table, photo set, process steps, expert
+   quote, local fact; no asset, no brief.
+4. SERP minimum: write the bar the best result sets and the one thing
+   the new page will do better.
+5. Cannibalisation check: search the site for the target query; if a
+   page already ranks, update it rather than brief a new one.
+6. Acceptance: copy matches the brief, links added, reviewer signed,
+   Arabic checked, page in sitemap.
+
+## More Choosing
+
+- Brief: gap with real demand and first-hand material. Write it.
+- Brief: gap with demand and no first-hand material. Fold into the
+  hub or collect the material first.
+- Brief: a rival's list of 50 topics. Test five against the proof rule.
+
 ## Failure modes
 
 - Briefs that are keyword lists. Detect: no reader goal.

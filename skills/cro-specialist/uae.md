@@ -177,6 +177,51 @@ specific to conversion craft.
   the decision metric as contribution per start after refusals.
   See the [worked plan](playbooks/experiment-plan.md).
 
+## Read again 2026-12-14
+
+- DataReportal's 2026 UAE report: 11.3 million internet users, 99.0%
+  penetration at the end of 2025, and 23.0 million cellular
+  connections, 202% of the population; it warns some connections
+  carry voice and SMS only, so the figure is not mobile internet use
+  [S18104].
+- libphonenumber's UAE mobile pattern is `5[02-68]\d{7}`: nine digits
+  starting 50, 52, 53, 54, 55, 56 or 58 [S18105]. Matches the list above.
+- The government portal's consumer protection page: suppliers may not
+  use consumer data for marketing; the invoice must be in Arabic;
+  e-commerce businesses must give product information in Arabic;
+  misleading prices carry up to two years and a fine up to AED 2
+  million; the law covers mainland and free-zone suppliers and goods
+  sold through UAE-registered platforms, not UAE buyers of businesses
+  registered abroad [S18102].
+- TDRA: marketing SMS without prior consent draws strict action
+  [S18101]. The portal's PDPL page: processing needs consent except in
+  listed cases [S18103].
+- Not read: the Federal Tax Authority page (empty render); the VAT
+  display rule stays at the law-firm reading [S41], marked
+  [unverified] against the authority.
+
+## Choosing
+
+- Arabic and English visitors differ: segment by language; build the
+  Arabic page as its own page, not a translation.
+- Contact route: WhatsApp link when the business answers chats; `tel:`
+  when it answers calls; a form when a record is needed. All three
+  when staffing allows [judgment].
+- Phone validation: a library, never a hard-coded prefix list [S18105].
+- Price display: final payable price for consumers; ex-VAT only to
+  VAT-registered buyers, labelled [judgment].
+- Test timing: inside one calendar regime, whole weeks; never across
+  Ramadan and an ordinary week.
+- Payment mix: the client's own data over any survey figure.
+
+## Traps
+
+- Reading 202% connections as 202% mobile web use.
+- Hard-coding `05` as the only phone prefix; formats differ.
+- Treating the Arabic page as finished once translated.
+- Quoting a consumer-law summary as the law; the primary text is on the
+  portal, in Arabic for the PDPL [S18103].
+
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
 

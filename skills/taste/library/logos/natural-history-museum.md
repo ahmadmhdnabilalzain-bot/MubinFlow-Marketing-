@@ -55,3 +55,12 @@ A dinosaur or a leaf silhouette, or the building's facade in line.
 - Design the still and the moving mark together.
 - Give colour a rule (ground plus pairs) instead of one fixed set.
 - Choose a quiet wordmark when the symbol is complex.
+
+## Suits and does not suit
+
+- Suits: an institution with initials and an idea of radiating life, designed
+  as still and moving mark together
+- Does not suit: a brand without motion or a team to keep the colour rule; a
+  complex symbol needs a quiet wordmark
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

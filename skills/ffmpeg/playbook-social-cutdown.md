@@ -107,3 +107,30 @@ ratio, with their probe JSON, logs and a table of measures.
 
 A set of nine files: about ten minutes of compute for short clips on
 one machine, and a viewer pass of every cut.
+
+## Advanced: the set, measured (2026-12-14)
+
+Deepened on `ffmpeg 6.1.1-3ubuntu5`. The three-ratio loop above
+produced 2.28 MB (9:16), 3.58 MB (1:1) and 3.12 MB (4:5) from one 6 s
+cut. Probes on the 9:16 file: profile `High`, level 50, tags `tv` and
+`bt709`; keyframes at 0, 2 and 4 s from `-g 50` with
+`-sc_threshold 0`; the `moov` box second in the file (after `ftyp`),
+so faststart held. The audio stream measured 6.016 s against a
+6.000 s video: the 16 ms is AAC priming, not a fault [S13902].
+
+- `-sc_threshold 0` stops scene-cut keyframes so the 2 s spacing
+  holds exactly; leave it out and a hard cut adds a keyframe.
+- Keep the same time base and rate for every file of a set.
+- The set is one command per ratio from the same cut: never
+  convert a 9:16 file into a 1:1 file.
+
+## Choosing
+
+- Many lengths of one film: cut each length from the master;
+  not from a delivery file, which would add a generation.
+- Centred people: crop; graphics and wide shots: blurred fit
+  (reframing-social-ratios.md); not one method for the whole set.
+- Few files: sequential; a dozen or more: parallel jobs, one per
+  core (headless-at-scale.md).
+- A platform with a stated bit-rate ceiling: the capped CRF above;
+  not a bare CRF.

@@ -80,3 +80,22 @@ settling. Against the references the pour has no weight. Step 3: it is
 below, one change cures it (name the splash and the crema forming).
 Refuse with that row added. The clean viewer answer did not decide:
 it answers faults, not the bar.
+
+## Choosing
+
+- Clean attempt with no life: refuse and name the quality against an
+  accept row ("light has no direction"); not "feels generic".
+- A fault no viewer sees at phone size in a shot of 0.8 seconds, not
+  critical: accept and note.
+- Critical fault, however lively: refuse; life never buys a critical.
+- No reference sheet: "craft not judged"; judge rows only and hold
+  the finished film.
+- Second reviewer disagrees on a sample (kappa under 0.6): fix the
+  rows before blaming either reviewer.
+
+## Traps
+
+- Reading a clean viewer answer as proof of the bar: it answers
+  faults, not level.
+- Listing six faults in a refusal: the maker fixes one.
+- Judging the idea: it belongs to the creative director.

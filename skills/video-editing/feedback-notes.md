@@ -131,3 +131,17 @@ artifacts-look-and-titles.md).
 - A note with no evidence: the editor argues; cite the input.
 - Several changes in one note: split it.
 - Notes that rewrite the brief: send those to the creative director.
+
+## Choosing
+
+- A cut near sign-off: priority-ranked notes tied to the final check;
+  an early rough cut needs fewer, structural notes, not frame-level ones.
+- A note about sound or motion the agent cannot measure: write
+  `viewer-or-check`, never a taste word; a measurement beats a viewer
+  when they disagree, and the note says so.
+- A client's own comment: restate it as a change with a range and a
+  value, then ask which of the two readings was meant when it is unclear.
+- Several notes touching one shot: merge them into one change so two
+  edits do not fight.
+- Never send "fix the sound" or "make it faster": give the value and the
+  range, or the note is not ready.

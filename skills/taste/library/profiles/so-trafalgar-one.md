@@ -56,3 +56,12 @@ cover, the word "luxury" five times, and floor plans up front.
 - Find the single feature only this property or company has.
 - Specify one change of stock or page size as a reveal.
 - Give the top-priced item its own mark and its own document.
+
+## Suits and does not suit
+
+- Suits: a single high-value product, hotel suite or interior scheme with one
+  unique feature as emblem and a hardback of its own
+- Does not suit: a range with many similar items; there is no single
+  feature to own
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

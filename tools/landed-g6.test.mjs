@@ -51,7 +51,7 @@ test("2 what was run is said; paid tools are not bought", () => {
   assert.match(read(`${LIB}/whatsapp-template-api.md`), /Not run/);
   for (const f of ["hubspot-reference", "zoho-reference",
     "integrations"]) {
-    assert.match(read(`${LIB}/${f}.md`), /need(s)? the owner/);
+    assert.match(read(`${LIB}/${f}.md`), /need(s)?\s+the\s+managing-director/);
   }
 });
 

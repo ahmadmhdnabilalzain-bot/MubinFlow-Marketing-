@@ -58,3 +58,12 @@ of a meeting.
   recognition.
 - Keep one human element in a technical identity.
 - Note when motion could not be seen; do not describe it.
+
+## Suits and does not suit
+
+- Suits: a tech or data brand breaking a category convention with a tiny mark
+  and a large supporting pixel system
+- Does not suit: a human-service brand; seven pixels give no warmth without a
+  human element
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

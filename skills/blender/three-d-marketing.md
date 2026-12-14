@@ -101,3 +101,18 @@ hero frames first, approve, then animate. Cache the denoised plate.
 - Render time per frame within budget.
 - Alpha cleanliness for packshots on transparent ground.
 - Whether the render "feels real" is `viewer-or-check`.
+
+## Choosing
+
+Deepened 2026-12-14.
+
+- A product that exists and has a model: build in 3D from the
+  client's model; not a picture-based guess.
+- A hero turn that must loop: a seamless turntable with the seam
+  check (b4-playbook-product.md); not a spin that jumps at frame N.
+- 3D type or a logo: extrude the client's vector (b4-playbook-
+  logo.md); not a re-drawn logo.
+- Stylised or illustrated 3D: toon shading or Grease Pencil
+  (three-d-grease-pencil.md); not photoreal materials with outlines.
+- Near alternative: photographed packshots with a motion move, when
+  the budget is small and the product exists.

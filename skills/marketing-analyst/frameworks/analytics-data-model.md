@@ -106,3 +106,65 @@ records the ratio observed in a four-week match to the booking log.
 - Changing the session timeout or attribution model mid-quarter without
   annotating; trends break silently.
 - Using an exploration with sampling to quote totals.
+
+## Limits re-read 2026-12-14 [S14101]
+The Analytics Help limits page, read today, adds to the list above:
+- Distinctly named events: no limit on web data streams; 500 per app
+  user on app streams. Automatically collected and enhanced
+  measurement events do not count.
+- Key events per user per day: 10,000 (the page still calls them
+  "conversions" in this row). Events per user per day 100,000, a limit
+  for tag or SDK collection; server requests follow other rules.
+- Event name 40 characters; a key event over 40 loses its appended
+  suffix and is not reported as a key event. Parameter name 40;
+  parameter value 100, except `page_title` 300, `page_referrer` 420,
+  `page_location` 1,000. Up to 27 item-level custom parameters per
+  ecommerce event.
+- User properties 25 per property; name 24 characters; value 36;
+  User-ID value 256. Limits count the encoded URL length and are the
+  same for Arabic and English text, so an Arabic title is not shorter.
+Earlier line "Verified 2026-12-06" stays as the first reading; where the
+two readings differ, trust the later and note the date in the plan.
+
+## Decision rules
+1. **Name before you build.** Write the event name, then count its
+   characters; over 40, shorten it before it is a key event. Check the
+   key-event list for names that lost the suffix.
+2. **Register a parameter only if a report will use it.** Custom
+   dimension slots are scarce; a parameter that no question needs
+   stays in BigQuery only.
+3. **Value over 100 characters** (a long URL in a parameter, an Arabic
+   product title): store a short id and join in BigQuery or a sheet.
+4. **Which store answers the question.** Totals: standard report.
+   Path or funnel: exploration, accepting sampling and the retention
+   window. Row-level truth: BigQuery export, accepting that Google
+   signals users are not in it [S16].
+5. **A number that disagrees with the CRM** is first checked for model
+   (attribution), scope (event, session, user), threshold and consent,
+   in that order, before any tag is blamed.
+
+## Traps
+- Quoting user counts from the interface against BigQuery user counts.
+- Treating an event with no parameters registered as "not collected":
+  it is collected, just not reportable.
+- Reading a "(not set)" row as a tagging fault when the dimension is
+  scoped to a different level than the metric.
+- Reusing one event name with many parameter values to dodge the
+  limit, which makes a parameter high cardinality.
+
+## Choosing
+- Standard report: fits totals and trends for a client report; does
+  not fit a path question.
+- Exploration: fits a one-off question on a short window; does not fit
+  a monthly figure that must reconcile, because sampling and
+  thresholds can change it.
+- BigQuery export: fits row-level audits, joins to the CRM and
+  retention beyond 14 months; needs a billing project and cost watch
+  ([SQL and BigQuery](sql-and-bigquery.md)); not the first choice for a
+  client with no analyst to read it.
+- Measurement Protocol: fits an offline or CRM outcome; does not fit
+  replaying browser events [S22].
+Choose by the question's grain and the reconciliation it must survive,
+not by which screen is closest.
+
+Sources: [S1], [S2], [S3], [S16], [S22], [S14101].

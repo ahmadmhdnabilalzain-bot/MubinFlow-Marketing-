@@ -127,3 +127,10 @@ dates and dependencies.
 - Silent updates. Version every change and note what changed.
 
 Effort: 3 to 4 hours after the intake is read.
+
+## Choosing
+
+- Complete intake: write the brief in one pass.
+- Missing numbers: use the [assumed path](../frameworks/assumed-path.md).
+- Conflicting statements: record both and ask one clarifying question.
+- Regulated claims: mark each claim "needs permit holder".

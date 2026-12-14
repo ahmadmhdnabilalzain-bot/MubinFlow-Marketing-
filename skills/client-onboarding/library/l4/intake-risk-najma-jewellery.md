@@ -56,3 +56,16 @@ Flags raised: mixed list consent, goal vs budget, family signatory.
 Decision: go with conditions: no import of the 500, a first ceiling of
 90 orders, the father confirms the brief in writing, the adviser reads
 the licence activity. Account manager receives the record.
+
+## Choosing
+
+- Use this pattern for family-held licences and gold or high-value
+  goods: check the licence holder before the signatory.
+- For a single-owner company, skip the family map.
+- Decision here: go with conditions; a decline always names an
+  alternative.
+
+## Traps
+
+- Taking the owner's word on the licence holder.
+- Ads for gold claims without the permit check.

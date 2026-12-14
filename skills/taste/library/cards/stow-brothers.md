@@ -49,3 +49,12 @@ the directors.
 - Initials with one coloured stroke make a fast monogram.
 - Edge paint plus one matching detail on the face is enough colour.
 - Hide a kind line of copy where the client will find it later.
+
+## Suits and does not suit
+
+- Suits: a fit-out firm in an up-and-coming area using stencil and hazard yellow
+  with edge paint
+- Does not suit: a luxury interiors studio; building-site honesty would look
+  cheap there
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

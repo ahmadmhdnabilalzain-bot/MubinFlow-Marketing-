@@ -37,3 +37,23 @@ No result figures are claimed. Lesson: the budget and the sales
 capacity set the test size, not the channel's minimum. Choosing note:
 Meta lead forms were the near alternative; they fit smaller firms,
 but this buyer is better found by job title.
+
+## Traps in this case
+
+- **Testing a channel because someone proposed it.** Three channels
+  were proposed; one fitted the buyer and the budget. A test needs a
+  question, a stop rule and a pass line.
+- **Sizing the test to the channel's minimum.** Sales can work 40
+  leads a month; buying 200 leads wastes them.
+- **Judging on cost per lead.** A cheaper lead the sales team cannot
+  qualify is dearer; the pass line is cost per qualified lead.
+- **A target before 30 leads.** A cost cap with no history starves
+  delivery, so maximum delivery first.
+- **A long form.** Six fields is the ceiling for a Lead Gen Form on
+  mobile; more cuts completion.
+
+## What would change the verdict
+
+- TikTok: a buyer panel found on it and creative already shot.
+- Reddit: an Arabic-keyword route that Reddit documents.
+- DV360: a monthly spend where a deal pays its set-up cost.

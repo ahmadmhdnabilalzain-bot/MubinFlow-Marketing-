@@ -6,7 +6,9 @@ their states on a site or app.
 Map: buttons from "Buttons"; inputs from "Inputs"; choice controls from
 "Choice"; states from "States"; code from "Build".
 
-Verified: 2026-12-13
+Verified: 2026-12-14. Read today: GOV.UK button names ("Confirm and send",
+"Accept and send") [S52] and text input [S54]; NN/g response limits 0.1, 1 and
+10 s [S44]; WCAG non-text contrast 3:1 [S8].
 
 ## Buttons
 
@@ -80,3 +82,28 @@ Built and run (Chromium, light and dark, reduced motion, keyboard):
 Results: the button measured 44 px high; Tab gave a 3 px solid outline
 in both colour schemes; the transition was off under reduced motion; the
 console was clean.
+
+## Choosing
+
+Pick by the brief. [judgment]
+
+- Filled primary plus outline secondary: fits any page with one main
+  action and one alternative. Does not fit a page with three equal
+  actions; make one primary and move the rest to links.
+- Full-width button on a phone: fits forms and sticky bars. Does not
+  fit a button inside running text, where it breaks the line.
+- Label-above fields: fit phones and Arabic, since labels and values
+  align at the start edge. Placeholder-only labels never fit: they
+  vanish on typing. Floating labels fit only a short, dense form.
+- One long form against steps: one column up to about 7 fields; steps
+  from 8, with progress shown (see [flows](
+  ../experience/architecture-and-flows.md)).
+- Inline validation (on leaving a field) against on submit: inline fits
+  email, phone and format-bound fields; on submit fits short forms
+  where early errors annoy.
+- Select, radios or segmented control: radios for 2 to 5 options all
+  visible; a select past about 7; a segmented control for 2 to 3 modes
+  that change a view, not data.
+
+Traps: a disabled button with no reason; a submit that shows no state
+in the first second; a phone field that rejects spaces or a plus sign.

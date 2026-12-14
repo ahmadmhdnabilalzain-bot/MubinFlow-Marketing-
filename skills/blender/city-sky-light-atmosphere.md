@@ -128,7 +128,8 @@ the general light recipes in three-d-lighting-camera.md.
   only. [judgment]
 - Street lamps: point or spot lights at 400 to 1,000 W equivalent on
   5.3.1 scale are a start; set the shadow radius to the lamp head
-  size (0.15 m). [unverified]
+  size (0.15 m). [judgment] A new light's soft size is 0 m on
+  bpy 5.3.1 [S19006], so set it.
 - Lit windows beyond 400 m are sub-pixel dots at 1080p: they add
   noise and no look. Fade their strength with distance or bake them
   into a far-tower texture. [judgment]

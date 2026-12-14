@@ -109,3 +109,19 @@ Verified: 2026-12-11
   design review asks what the client's own content shaped.
 - Every heading an `h1` because the template made it so. Catch: 11.
 - A frosted bar that fails contrast over a photo. Catch: 2.
+
+## Choosing
+
+- **Sticky bar, snap carousel, big numerals, collage or frosted
+  header**: choose by the job. Sticky bar for a product page with one
+  action; snap carousel for a gallery the visitor swipes; big numerals
+  for proof with real figures; collage for a studio or event; frosted
+  header only over images that stay legible at both crops.
+- **CSS only, or script**: CSS first (scroll-snap, `position: sticky`,
+  `backdrop-filter` with a solid fallback); script only for state.
+- **Does not fit**: a form-heavy or checkout page, where a decorative
+  pattern costs completions. Use the plain pattern and measure.
+- **RTL**: mirror the order of a carousel and the side of a sticky bar,
+  never the photo.
+- **Trap**: `backdrop-filter` on a phone with weak GPU; test scroll on
+  the slowest tier of the eight widths.

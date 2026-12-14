@@ -142,3 +142,32 @@ only the break-even of 112 extra. Claim no more than the codes show.
 - A budget that spends the ceiling because it is there. Detect: no
   break-even line.
 - Six pieces with six ideas. Detect: no shared card or line.
+
+## Choosing
+
+- One idea, six pieces from a half-day shoot: fits a client under about
+  AED 25,000 with one product and a real ledger. Near alternative, one
+  hero film: why not, a single piece cannot be tested or repeated.
+- Break-even before plan: fits any client; if the margin cannot repay
+  the spend at the target, change the spend or the target first.
+- Code that counts orders: fits a shop or kitchen with a checkout;
+  fits a clinic with a booking code; not a brand with no way to count.
+- Spend most on media, about a fifth on production: fits a client with
+  an audience to reach; a client with no audience spends on assets and
+  owned channels first.
+- Creator partnership: fits when the creator's own audience is the
+  client's buyers; a paid permit and a label apply [S50][S56].
+
+## What the sources add, read 14 Dec 2026
+
+- Nielsen's reading of about 500 campaigns puts creative at 47 per cent
+  of sales lift [S41]; with a small budget the idea is the cheapest
+  lever, which is why the half-day shoot is spent on one idea.
+- Paid social posts by creators need the advertiser permit; the rule is
+  in the National Media Authority's pages [S56][S50].
+
+## More traps
+
+- A copy of a big brand's film on a phone budget.
+- No dated comparison period for the result line.
+- A budget with no 10 per cent reserve.

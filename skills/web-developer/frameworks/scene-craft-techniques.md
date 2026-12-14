@@ -63,7 +63,7 @@ never cleared on a weak graphics card. Our builds do the opposite.
    grain only on a high tier, off on mid phones and under reduce.
    - Tool: the three.js `EffectComposer` (MIT) before any
      third-party package; a package under Zlib or other licences
-     goes to the owner first.
+     goes to the account-manager first.
    - Done when: the scene reads well with every pass off.
 8. **Display text in the canvas.** Baked to a texture or drawn from
    a glyph atlas; English only unless Arabic is drawn on a 2D canvas
@@ -111,6 +111,24 @@ never cleared on a weak graphics card. Our builds do the opposite.
 - Low and no WebGL: video loop, then poster alone. Ladder in
   [scene fallbacks](scene-fallbacks-and-rtl.md).
 - Reduced motion and `Save-Data`: the poster stack with all words.
+
+## Choosing
+
+- **Persistent canvas behind live HTML**: a story or product page where
+  one scene carries across sections. Does not fit a page of
+  unrelated blocks; separate small scenes, or video.
+- **Matcap or one small environment map**: a glossy hero object on a
+  phone. Does not fit a scene where light must move or cast shadows.
+- **Instanced particles**: dust, petals, cubes; cap the count per tier.
+  Not for ten objects: a plain mesh is simpler.
+- **Noise-mask wipe**: a state change between two images; the CSS
+  `mask-image` version when the browser list or budget forbids a shader.
+- **Post-processing**: last, optional, off on mid phones; the scene must
+  read with every pass off.
+- **Virtual scroll**: refused unless the page is camera-led; native scroll
+  with a sticky stage serves reading pages.
+- Decide by what the visitor must do (watch, look around, choose) and
+  the lowest tier that must still complete the action. [judgment]
 
 ## Failure modes
 

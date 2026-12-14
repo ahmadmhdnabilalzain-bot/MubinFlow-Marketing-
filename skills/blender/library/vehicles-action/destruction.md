@@ -141,8 +141,14 @@ bounciness 0, margin 0.04 m, convex hull shape [S620].
 ## Tools
 
 - Cell Fracture: official extension, GPL-3.0-or-later, 0.2.1, Blender
-  4.2 and later, "Fractured Object Creation" [S614]. Option names were
-  not checked headless here. [unverified]
+  4.2 and later, "Fractured Object Creation" [S614]. Read from its
+  source on 2026-12-14 [S19008]: the operator is
+  `object.add_fracture_cell_objects`; Source Limit runs 0 to 5000
+  (default 100, 0 is unlimited), Source is own or child vertices or
+  particles or an annotation pencil (default own particles), Noise 0
+  to 1, Mass 0.001 to 1000 (default 1.0) by Volume or Uniform, and
+  Remove Original is on by default. The add-on was not run here:
+  its code is third-party and was read, not executed.
 - H-Style RBD Nodes: geometry-nodes fracture, constraints and a Bullet
   solver baked on the node, GPL-3.0-or-later, extension 1.0.2 for 5.2
   and later [S614][S624]. Not run here. [unverified]

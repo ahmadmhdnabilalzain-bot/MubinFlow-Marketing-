@@ -20,7 +20,8 @@ here than in the account.
 
 1. **Write the plan as data.** One campaign, its daily budget in the
    account currency, bidding, locations and languages by their Google
-   ids (UAE 2784, Arabic 1019, English 1000 [unverified]). Ad groups hold
+   ids (UAE 2784, Arabic 1019, English 1000, checked in Google's tables of
+   2026-10-06 [S18810]). Ad groups hold
    keywords, each with a match type, and at least one responsive
    search ad. Negatives and assets sit beside them. Done when the plan
    is the same as the signed `paid-media-plan`, line for line.
@@ -62,12 +63,42 @@ here than in the account.
   ([waste review](search-term-waste-review.md)). A long list on day
   one blocks searches nobody has seen.
 - **Assets are part of the build.** Sitelinks and callouts have their
-  own limits (25 characters for a callout or a sitelink title, 35 for
-  each sitelink line [unverified]); a build with none gives away page
-  space.
+  own limits (sitelink text 25 characters [S16915]; description lines
+  35 characters, both or neither [S18803]; callouts 25 characters
+  [S18800]; all read 2026-12-14 and kept in [tools](../tools.md)); a
+  build with none gives away page space. The dry run does not check
+  them, so check by hand: no two sitelinks share link text [S18802], no
+  callout repeats ad or sitelink text [S18801].
 - **Say what the tool did not check.** It checks shape, not truth. Offer,
   price, claims and regulated wording are the quality reviewer's and
   the compliance pack's, not the dry run's.
+
+## Read on the vendor page, 2026-12-14
+
+- A responsive search ad takes 3 to 15 headlines of up to 30
+  characters, 2 to 4 descriptions of up to 90, and two paths of up to
+  15; a character in a double-width language counts as 2 [S16914].
+- Google shows at least one headline and one description, in any order
+  and combination, so each line must stand alone and pass in any
+  pairing; pin only text that must appear (a legal line), to headline
+  1, headline 2 or description 1 [S16914].
+- Unused headlines can serve as link assets, up to 2 in the same ad;
+  an unused line from a sister ad in the group can serve too, pointing
+  to that ad's final URL. Write every headline as a line you would
+  stand behind alone [S16914].
+- Sitelink text is limited to 25 characters (12 in Chinese, Japanese
+  and Korean). At least 2 sitelinks are needed for them to show; 6 or
+  more with descriptions raise Ad strength. Dynamic sitelinks stay on
+  unless turned off, so check what Google adds [S16915].
+- New Search campaigns include Search partners by default; the build
+  writes the setting on purpose, not by inheritance [S18805]. Leave
+  auto-apply recommendations as the account has them and list them in
+  the `campaign-build`, since they can add broad match keywords later
+  [S18804].
+- Google advises at least 2 responsive search ads per ad group, each
+  with its own final URL and rated Good or Excellent for Ad Strength
+  [S16914]. The check script's limits (30, 90, 3 headlines and 2
+  descriptions) match the page.
 
 ## Quality gate
 
@@ -95,5 +126,9 @@ Two hours for one campaign, most of it in steps 2 and 4.
   Manual build in the interface: fits Performance Max or Demand Gen
   that the tool does not write; still record each setting in the
   `campaign-build`.
+- Search partners off in the build: fits a small budget that cannot
+  afford a test of traffic Google itself calls not always highly
+  targeted [S18805]. On: fits an account with a placement report to
+  read [S18806].
 - Merge ad groups: fit under about 30 conversions a month. Split them
   only where each theme can reach its own volume.

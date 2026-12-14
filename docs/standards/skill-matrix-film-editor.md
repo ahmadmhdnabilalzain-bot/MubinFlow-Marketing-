@@ -384,8 +384,9 @@ the audit that runs without a person, and render capacity.
   profile and run each file through its checker.
 - Measured by: the broadcast and screen checkers in delivery-profiles.
 - Pass line: each file passes; a file off its profile is refused;
-  loudness within 0.5 LU of -23 LUFS for broadcast. Reference: EBU
-  R 128 and the screen operators' published specifications.
+  loudness within 0.5 LU of -23 LUFS for broadcast (a house check, not
+  an R 128 figure). Reference: EBU R 128 and the screen operators'
+  published specifications.
 - State: partly built
 - Backed by: skills/film-editor/playbooks/deliver-the-film.md,
   packages/delivery-profiles/src/broadcast-data.ts,

@@ -1,5 +1,7 @@
 # Typography
 
+Verified: 2026-12-14 (W3C WCAG 2.2 Understanding pages read today)
+
 ## When to use
 
 Use when choosing sizes, pairs, weights or line settings for Latin
@@ -63,3 +65,36 @@ height 1.1 (94 px), support 1.35 (65 px).
 
 The squint test and the phone-size preview: if the hierarchy is fine
 at 360 px, the scale is right; if not, widen the ratio.
+
+## Sourced limits and traps
+
+- Text must survive a user override of line height to 1.5, paragraph
+  gap 2, letter spacing 0.12 and word spacing 0.16 times the font size
+  with no loss of content or function [S15811]. That is a test for web
+  and app type, not a style to copy: boxes with fixed heights and
+  clipped text are what fail.
+- Large text may drop to 3:1 contrast; everything else is 4.5:1
+  [S15809]. Weight thin faces up before relying on the large-text
+  exception.
+- Trap: a fallback font with different metrics reflows lines and breaks
+  fixed-height headlines; design the longest string and the fallback.
+- Trap: the scale ratios above are a start; a ratio that gives a body
+  size of 37.3 px on a canvas is a rounding error nobody keeps. Round
+  to whole pixels and keep the rounded list in tokens.
+- Trap: tracking applied to a variable font axis (weight, width) shifts
+  the line length; set tracking last (see variable fonts).
+
+## Choosing
+
+- Dense layout (price list, dashboard): ratio 1.25, body 36 on a
+  1080 canvas. Not 1.333, which makes the top size too tall for the
+  rows.
+- Poster or headline-led post: ratio 1.333, one display weight. Not 1.25
+  for a poster; the steps feel timid at distance.
+- Bilingual piece: choose the Arabic face first, then a Latin face of
+  matching weight and x-height (see Arabic typography). Not the reverse,
+  because Arabic has fewer good choices.
+- Brand with a single family: size and weight carry hierarchy; do not
+  add a second face to "fix" a dull page.
+- Near alternative to two weights: one variable family with named
+  instances; the cost is file size on web.

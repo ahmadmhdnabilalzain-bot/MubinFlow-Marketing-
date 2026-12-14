@@ -1,5 +1,11 @@
 # Message match and the first screen
 
+Verified: 2026-12-14. NN/g's four pages and Google's Quality Score pages
+re-read that day; numbers below match them, with two notes: the 57% of
+viewing time above the fold is down from 80% in 2010 [S13], and the
+10 to 20 second leaving window is from 2010 dwell-time data [S14]. The
+Choosing and traps sections are the agency's own judgment.
+
 Use for any page that receives paid, email or social traffic, and for
 every audit. Do not use it to argue that one headline is always best.
 
@@ -10,8 +16,12 @@ the ad or link promised, in the words they used. People judge whether
 to continue from the cues on the page, and a page that does not
 confirm the cue quickly loses them [S65]. Google also rates landing
 page experience (how relevant and useful the page is to the people who
-click) as a Quality Score component, so poor match costs media money
-as well as conversions [S66].
+click) as one of three Quality Score components, with expected click-
+through rate and ad relevance; the score is a keyword-level diagnostic,
+not an auction input, so poor match shows as a below-average status
+and costs conversions, and Google does not state the media cost
+[S66][S18121]. NN/g also reports that right-to-left readers scan in a
+mirrored F-pattern [S12].
 
 Procedure:
 1. Copy each live ad headline, offer, price, language and image. The
@@ -62,6 +72,26 @@ professional practice [judgment].
 3. Pass if four of five answer all three correctly without prompting.
 4. If it fails, change the headline and re-run on five other people.
 It is qualitative: it finds unclear pages, not winning variants.
+
+## Choosing
+
+- Paid search landing: the page repeats the searcher's words in the
+  headline and the offer in the ad; one landing page per intent group,
+  not one for all keywords. Does not fit: the home page.
+- Social ad landing: continue the visual and the promise from the ad; the
+  ad's first line is the page's first line. Near alternative: an
+  instant form, when the ask is small.
+- Organic landing: match the title and snippet; the first screen answers
+  "am I in the right place".
+- Arabic and English ads: separate Arabic pages or a clear switch; never
+  send an Arabic ad to an English page without a link.
+- Weak page, strong ad: fix the page before buying more traffic.
+
+## More traps
+
+- Ad promises a price or offer the page cannot show above the fold.
+- Headline written for the brand, not the searcher.
+- First screen filled by a slider or video that hides the call to action.
 
 ## Failure modes
 

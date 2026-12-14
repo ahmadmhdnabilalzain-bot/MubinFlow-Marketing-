@@ -60,3 +60,12 @@ titles large and Arabic captions small.
   width before layout.
 - One accent colour, used for emphasis only.
 - Take the form from the subject's own printed matter.
+
+## Suits and does not suit
+
+- Suits: an exhibition or cultural programme made of one typographic unit in
+  two scripts on walls and screens
+- Does not suit: a permanent commercial brand; a headline strip identity is
+  built for one subject and time
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

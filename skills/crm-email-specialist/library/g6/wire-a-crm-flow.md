@@ -49,3 +49,21 @@ consent recorded from the form, never invented; error path proved by
 a bad payload; stop documented; limits checked.
 
 Worked example: [Baraka Studio](wire-baraka-studio-leads.md).
+
+## Choosing
+
+- Native CRM form and native ad connection: first choice; fewest
+  moving parts.
+- Needs a second system or a WhatsApp step: a self-hosted or hosted
+  automation tool, with the error path.
+- Over 1,000 leads a month or many sources: add a queue and a daily
+  reconciliation; not a bare webhook.
+- No sales owner exists: do not wire routing; name an owner first.
+
+## Traps
+
+- No duplicate rule: one enquirer, three records, three messages.
+- First touch that is a marketing message to someone who ticked no
+  consent.
+- An error path with no named person.
+- Time zone of the timestamp not set, so the clock reads wrong.

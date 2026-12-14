@@ -83,3 +83,11 @@ qualify, the intake feeds [the intake questions](discovery-interview.md).
   more questions lower the share the client answers [judgment].
 
 Effort: 30 to 45 minutes per enquiry.
+
+## Choosing
+
+- Coverage above 0.5, decision-maker known: qualify.
+- Coverage low but fixable: qualify with conditions.
+- Wrong service for the goal: redirect to the right service.
+- Decline: only for a rule the agency cannot bend, with the reason and
+  the nearest alternative; the account manager sends it.

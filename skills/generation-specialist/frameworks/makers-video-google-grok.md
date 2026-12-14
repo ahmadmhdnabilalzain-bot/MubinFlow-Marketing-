@@ -100,3 +100,14 @@ in the edit, not one longer request.
 - Own-voice cloning on Grok without the partner route.
 - Reading a Veo "count" as seconds before a bill says so.
 - Any Arabic quality claim: not found for either maker.
+
+## Choosing
+
+- Gemini Omni Flash: the Gemini API route, 3 to 15 s, modes for
+  reference, edit and extend; not 4K native (upscaled).
+- Veo 3.1 on Google Cloud: only for a client already on Google Cloud
+  with a `us-central1` project; 4, 6 or 8 s, English prompts.
+- Grok Imagine: preset voices and pinned frames; reference mode stops
+  at 720p.
+Near alternative: Veo through the Gemini key; closed since 22 October
+2026, so never in a plan.

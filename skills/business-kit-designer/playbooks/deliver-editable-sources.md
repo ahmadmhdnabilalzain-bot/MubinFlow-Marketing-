@@ -77,3 +77,14 @@ The delivery zip and index in `design-deliverable`.
 ## Effort
 
 Half a day across the kit, mostly testing.
+
+## Choosing
+
+- DOCX and PPTX with SVG marks: a client who edits in Office. Misfit:
+  a client who only uses Google; add the Drive copy they approve and
+  keep the Office file as master.
+- PDF as the Arabic master: Arabic edited in a tool that cannot shape
+  it. Misfit: a tool that shapes Arabic, where the source is editable.
+- IDML or INDD: refused; not promised in the kit. Misfit: a client who
+  owns a DTP seat, who still gets PDF and fonts.
+- Strip comments and drafts: always, before hand-over.

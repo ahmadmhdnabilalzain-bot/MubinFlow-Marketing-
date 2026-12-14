@@ -36,3 +36,20 @@ report for the brand leads.
 The client asks for a second language on all posts mid-month. Options:
 change order, swap with the video, defer to next month. The client
 defers; the record notes the change order was declined for budget.
+
+## Choosing
+
+- Use the clinic example when the facts are health-adjacent and the
+  clock is public; use the retailer example when the question is
+  capacity, not reputation.
+- Use the family-company example to pick the order of presentation; use
+  the gym example when a client asks for more in the same price.
+- None of these is a template to copy; each is evidence for a decision
+  rule in the file it links.
+
+## Traps
+
+- A promise made before the hours check.
+- A change order declined and not recorded.
+- Same-day yes demanded from a family head who consults first.
+- A holding line without the next update time.

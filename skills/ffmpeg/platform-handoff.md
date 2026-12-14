@@ -113,3 +113,19 @@ test -s probe.json && echo probe saved
   follow the page, note the source in the job file.
 - Trap: pre-compressing to meet a cap that does not exist, and so
   paying a double compression.
+
+## Choosing
+
+Deepened 2026-12-14 on `ffmpeg 6.1.1-3ubuntu5`; the three-ratio set
+in playbook-social-cutdown.md ran with the settings used here
+(closed GOP, faststart, tagged BT.709).
+
+- Social upload: H.264 `yuv420p` with faststart and a 2 s GOP; not
+  HEVC or 10-bit, which a platform may reject or re-encode badly.
+- Direct download by a client: the same file plus a ProRes master
+  on request; not only the master, which is 20 times larger
+  (encoding-prores-and-masters.md).
+- A platform spec that changes: read the platform's page on the day
+  (platform-specs pack); not this pack's figures from memory.
+- Hand-off check: probe, loudness on the delivered file, frame
+  grabs; not the encode log alone.

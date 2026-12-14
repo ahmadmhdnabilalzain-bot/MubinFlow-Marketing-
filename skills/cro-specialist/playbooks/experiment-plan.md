@@ -1,5 +1,8 @@
 # Playbook: design and analyse an A/B test
 
+Verified: 2026-12-14 (method file; no vendor page governs it; the Choosing
+and traps sections added today are the agency's own judgment.)
+
 Trigger: a Test-lane hypothesis. Output: `experiment-plan`
 ([template](../templates/experiment-plan.md)), later the read-out.
 Effort: 2 to 3 hours to plan, 1 hour to analyse. Rules and numbers are
@@ -196,6 +199,27 @@ Method: each step below is a decision with a number or a date.
     pass first. Hand-offs: web-developer builds and switches,
     marketing-analyst events and ratio check, ppc-specialist the
     pages ads point to.
+
+## Choosing
+
+- Enough traffic for the planned sample in 8 weeks or fewer: a two-arm
+  fixed or sequential test with one primary metric. Does not fit: a
+  multi-arm test on a small site.
+- Change to a form, price display or checkout: a test with guardrails
+  (refund, average order value, contribution per session).
+- Change that is a defect fix: ship, do not test.
+- Two ideas sharing one page: run in sequence; never overlapping tests
+  on the same visitors.
+- Peak season: either run a full cycle or do not read across the shock;
+  see the peak programme above.
+- Too little traffic: the [low-traffic playbook](low-traffic-pages.md).
+
+## More traps
+
+- Stopping when the graph is green with no stopping rule.
+- Changing the variant mid-test.
+- Reading a segment finding as the result when the primary metric is flat.
+- A test with no named owner for the decision.
 
 ## Failure modes
 

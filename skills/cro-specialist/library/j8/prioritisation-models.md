@@ -1,8 +1,9 @@
-# Prioritisation models: PIE, ICE and PXL compared
+# Prioritisation models: PIE, ICE, PXL and RICE compared
 
-Verified: 2026-12-14. Read when a backlog has more ideas than test slots.
-The format of a hypothesis is in [hypotheses and
-backlog](../../playbooks/hypotheses-and-backlog.md); this file compares
+Verified: 2026-12-14; CXL's PXL page and the ICE guide re-read that day
+[S8409][S8410]: the variable definitions below match them. Read when a backlog
+has more ideas than test slots. The format of a hypothesis is in [hypotheses
+and backlog](../../playbooks/hypotheses-and-backlog.md); this file compares
 the scoring models and shows where they disagree.
 
 Decision rule: choose one model per client for the whole backlog, write
@@ -11,11 +12,19 @@ order the list; the strength of evidence decides what is tested.
 
 ## The three models
 
-- PIE: Potential, Importance, Ease, each 1 to 10, averaged. Named by
-  Conversion (formerly WiderFunnel); their page could not be read on
-  2026-12-14 (blocked), so this entry is from common practice [judgment].
+- PIE: Potential (how much the page can improve), Importance (how
+  valuable its traffic is), Ease; CXL's page defines the three and
+  criticises their room for subjective scoring [S8409]. The 1 to 10
+  scale and the average are common practice [judgment]; the originator's
+  own page could not be read on 2026-12-14 (blocked).
 - ICE: Impact, Confidence, Ease, each 1 to 10; created by Sean Ellis;
   averaged, or multiplied so that one low factor drags harder [S8410].
+- RICE: Reach (people or events per period, from real metrics), Impact
+  on one person (3, 2, 1, 0.5 or 0.25), Confidence (100, 80 or 50 per
+  cent), Effort in person-months; score = reach x impact x confidence
+  / effort. Intercom's page (read 2026-12-14) says the score is not a
+  hard rule: dependencies and table-stakes work may go first, and the
+  score makes that trade-off visible [S20400].
 - PXL: CXL's binary sheet. Questions such as: is the change above the
   fold; noticeable in under five seconds; does it add or remove anything;
   does it run on a high-traffic page; was it driven by research. Ideas
@@ -65,6 +74,8 @@ the ones that move by three places need their evidence checked.
   the metric; use the multiplied form to punish unproven ideas.
 - PXL fits: a CRO programme with research behind it and a client that
   needs a defensible order; not for a backlog of one-line fixes.
+- RICE fits: a backlog where reach differs a lot between ideas (a
+  checkout step against a footer link) and effort is known in weeks.
 - None fit: three ideas with a clear order; just decide.
 
 ## Trap

@@ -1,5 +1,10 @@
 # Prioritising a testing roadmap
 
+Verified: 2026-12-14. The scoring and capacity rules are the agency's own
+judgment; the platform test mechanics were read on Meta's A/B testing
+page on 2026-12-14 [S18215], and the learning guides on [S18201] and
+[S18202].
+
 Use this each month to choose which tests run. Test design and
 statistics are in the [measurement pack](../../measurement/SKILL.md)
 and the CRO specialist's craft; this file is about choosing and
@@ -29,6 +34,18 @@ many cells and every cell stays unreadable. Put the test budget
 [allocation and pacing](allocation-and-pacing.md)) toward one or two
 large tests, not ten small ones.
 
+## Platform test mechanics, read 2026-12-14
+
+- Meta's A/B test splits the audience so that nobody sees both versions,
+  asks for the same budget in both, a hypothesis before the variable,
+  and advises against switching ad sets on and off by hand, which
+  overlaps audiences [S18215].
+- A Meta ad set exits learning after about 50 results in the week
+  after its last significant edit [S18201]; a Google strategy is judged
+  over at least 30 conversions, 50 for Target ROAS [S18202]. A test
+  that cannot reach these counts in its window is read on cost per
+  qualified result, not on the platform's status [judgment].
+
 ## Order of operations
 
 1. **Measurement fixes** (call tracking, WhatsApp events, offline
@@ -43,9 +60,9 @@ large tests, not ten small ones.
 
 Write, before the test begins: the single metric; the minimum
 detectable lift that would justify the work; the maximum duration;
-the stop-loss (the owner stops the test if cost per result worsens by more than
-40 per cent after the minimum spend) [judgment]; and the action for
-each outcome (roll out, iterate, abandon).
+the stop-loss (the performance lead stops the test if cost per
+result worsens by more than 40 per cent after the minimum spend)
+[judgment]; and the action for each outcome (roll out, iterate, abandon).
 
 ## Default test plan for a new account
 
@@ -100,6 +117,23 @@ time 2: score 32) because spam and unqualified leads inflate cost per
 qualified lead. Roadmap: month 1 form; month 2 landing page;
 month 3 Arabic search; remarketing waits for the consent check in the
 compliance pack.
+
+## Choosing
+
+- One account, few tests a month: score with the ICE form, run the top one
+  at a time. Does not fit: parallel tests on the same audience.
+- Low conversion volume: tests on high-contrast changes only (offer,
+  angle, page); skip small tweaks.
+- A new account: the default plan above before any custom test.
+- Platform rep suggests a test: require a hypothesis, a metric and a stop
+  rule; see [platform rep advice](platform-rep-advice.md).
+- Peak season: freeze testing two weeks before and read after.
+
+## More traps
+
+- Ranking by enthusiasm; the cost score must include approval days.
+- Testing the same thing again because the last result was inconvenient.
+- Overlapping tests that share an audience.
 
 ## Failure modes
 

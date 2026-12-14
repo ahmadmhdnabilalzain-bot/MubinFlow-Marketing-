@@ -66,3 +66,12 @@ banner across the model's face and heavy gold gradients.
 - For fine goods use thin type and underlines, not filled
   buttons.
 - Keep discount marks small and in a brand colour.
+
+## Suits and does not suit
+
+- Suits: a gifting season with one physical prop, a hand rather than a
+  mannequin, thin type and small discount marks
+- Does not suit: a discount-led retailer; small discount marks would underplay
+  the sale
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

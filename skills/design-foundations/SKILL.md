@@ -83,6 +83,8 @@ properties. Errors exit 1.
   font pair and its `size-adjust`.
 - [Fonts by register](fonts/choose-by-register.md): read when a brief
   names luxury, food, tech, government-style, playful or editorial.
+- [Google Fonts read](fonts/google-fonts-read.md): read when you need
+  the date of the licence and axes check, or the Reserved Font Name list.
 - [Spacing scale](space/spacing-scale.md): read when setting padding,
   margins, gaps and rhythm.
 - [Grids and widths](space/grids-and-widths.md): read when laying out
@@ -119,8 +121,31 @@ properties. Errors exit 1.
   page must earn trust or give clearer feedback.
 - [Senior page review](experience/senior-page-review.md): read before
   handing over any page, screen or deck.
+- [Widths and dimensions](space/widths-and-dimensions.md): read for
+  phone viewports, container widths and image sizes in one table.
+- [Phone sizes, Arabic](fonts/phone-sizes-arabic.md): body size and
+  leading per Arabic family on a phone.
+- [Phone sizes, Latin](fonts/phone-sizes-latin.md): the same for Latin.
 - [Checker script](scripts/check-scale.mjs): run on a CSS file.
 - [Sources](sources.md): read when tracing any tag [S..].
+
+## Choosing, by kind of brief
+
+- A local service page on a phone: thumb zones, forms and keyboards,
+  desktop to phone; type from the Arabic and Latin sans catalogues;
+  review with the senior page order.
+- A premium or editorial brand: fonts by register and the display
+  catalogues, then pairing; keep density comfortable.
+- A bilingual form or booking flow: forms and keyboards, RTL mirroring,
+  hierarchy and numerals (one digit set).
+- A dashboard for staff: compact density, tables, colour roles; a fine
+  pointer only.
+- A client question about a font in a logo, PDF or app: licences first.
+- A page that feels wrong with no clear cause: heuristics, then the
+  senior review in order; fix first glance and phone first.
+
+When two files seem to fit, take the narrower one; if both stay in
+play, say in the job notes why the chosen one suits this brief.
 
 ## Extends, by reference
 

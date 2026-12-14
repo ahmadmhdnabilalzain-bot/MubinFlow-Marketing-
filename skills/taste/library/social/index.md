@@ -161,3 +161,18 @@ at.
   blank page. Not solved, not studied.
 
 No study was written for any page in this list.
+
+## Choosing
+
+- A premium product post series: the Apple studies. Not a small
+  brand without great photography.
+- A hotel or luxury launch: Binghatti, Driven. A partner's prestige or
+  real figures are needed first.
+- A loyalty, menu or offers post: Costa, Papa Johns, Starbucks.
+- A listing or calendar: Etihad Arena, Puma Speedcat: fixed caption
+  zone and one angle.
+- An event or fight-week series: UFC: one date, one action.
+
+These are brand pages and campaign pages read as a source of
+post ideas; the feed is yours to design. Each study's "Suits and does
+not suit" section says what the reference fits. Not standards.

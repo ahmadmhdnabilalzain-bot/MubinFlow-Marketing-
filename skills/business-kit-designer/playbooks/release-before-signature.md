@@ -83,3 +83,12 @@ Guidance for marketers, not legal advice.
 ## Effort
 
 Thirty minutes; the wait is for the approver.
+
+## Choosing
+
+- Hold and name the cost from the supplier's quote: a supplier ready
+  to start. Misfit: a guessed cost.
+- Written delegation from the approver: an assistant offering to sign.
+  Misfit: a phone call, which is a note and not the signature.
+- Card without the open line, as the client's choice: only the licence
+  line open. Misfit: choosing for them.

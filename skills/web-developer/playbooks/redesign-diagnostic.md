@@ -73,3 +73,21 @@ fresh build. [judgment]
 ## Effort
 
 Half a day to two days.
+
+## Choosing
+
+- **Redesign, repair or leave**: repair when the five questions show
+  fixable gaps (tracking, editing, form, speed); redesign only when a
+  right reason stands that no repair fixes (end-of-life platform, no
+  mobile layout, unfixable speed); leave when all five are yes and the
+  wish is cosmetic.
+- **Refresh in place, or rebuild**: a design-system and template refresh
+  on the current platform with URLs unchanged for a visual wish; a
+  rebuild when the platform blocks the outcome.
+- **One launch, or phases**: phases (design, then platform, then URLs
+  and copy) so a ranking change can be traced to one cause [S209].
+- **Baseline first**: no redesign proceeds without four weeks of data
+  or the platform at its end of life.
+- **Does not fit**: a site with no analytics and a launch next week;
+  install tracking and decide after the data.
+- **Trap**: counting the owner's taste as a business reason.

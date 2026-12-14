@@ -1,5 +1,10 @@
 # Data-quality checklist
 
+Verified: 2026-12-14. Every tolerance is the agency's working rule and
+says so; the vendor figures it cites (20 and 2 percent, 1,000 units,
+48 to 72 hours, 50 percent of pixels) were re-read today [S18015]
+[S18016][S18017][S18018].
+
 Run before trusting, sending or building a decision on any report,
 dashboard or export. Each item passes or fails on evidence. A fail is
 recorded in the report's notes with its size and what it does to the
@@ -222,7 +227,7 @@ a single day.
   starting rule written on the order. One major ad platform treats
   up to 20 percent as normal between its own server and a third-party
   count, and under 2 percent where its own tag type coordinates counts
-  [S300][S302]. Wider: chained servers, a missing cache-buster, a
+  [S300][S302][S18015]. Wider: chained servers, a missing cache-buster, a
   different counting point (request, download or begin to render),
   low volume (under 1,000 units), different invalid-traffic filters,
   time-zone cut-off. Above it: follow the ladder in the paid-media
@@ -230,6 +235,21 @@ a single day.
   pack to the publisher while the campaign is live. Basis: platform
   help pages for the 20 and 2 percent figures; the 10 percent starting
   rule is agency working rule [judgment].
+
+## Choosing
+
+- A search or social client with an order system: the claim ratio and
+  the analytics-to-orders tolerance decide whether platform ROAS can
+  be quoted at all.
+- A display or video buy with a third-party ad server: the counting
+  rows. Under 1,000 units a discrepancy cannot be investigated, so do
+  not open one [S18016].
+- A client with phone and WhatsApp leads: the 15 percent lead row, not
+  the 2 percent order row.
+- A figure under 48 to 72 hours old: preliminary; check it later
+  from a generated report, not the interface [S18017].
+- Daily subset for a fault check; the full list at onboarding and each
+  quarter. A full list every day does not suit a small account.
 
 ## Result
 

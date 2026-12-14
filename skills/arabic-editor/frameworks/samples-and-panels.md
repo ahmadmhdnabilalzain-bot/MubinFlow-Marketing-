@@ -1,5 +1,7 @@
 # Samples and panels: turning a partial check into a verdict
 
+Verified: 2026-12-14
+
 Verified: 2026-12-13
 
 ## When to use it
@@ -226,3 +228,35 @@ automated reader panel or two runs of it, set apart.
   said yes" with no n.
 - The plain product form with no test of the assumptions. Detect: one
   figure, no "at least", m not stated.
+
+## A sampling frame from the quality trade (read 2026-12-14)
+
+Acceptance sampling takes a sample of size n from a lot and accepts the
+lot if the number of defects is at or under an acceptance number c;
+inspecting every item does not guarantee conformity and costs time.
+Its plans carry a stated risk, the acceptable quality limit, and a
+known operating characteristic. Standards for attribute plans exist
+(ISO 2859-1 and ANSI/ASQ Z1.4). [S13703] The pack borrows the idea, not
+a certificate: no table from either standard is quoted, since neither
+was read in full here. [unverified: the tables]
+
+How to use the idea [judgment]:
+1. Define the lot (one campaign's lines, one site's pages).
+2. Fix n and c before reading, and write them in the report.
+3. Draw the sample at random from each stratum, not from the top.
+4. If defects exceed c, return the whole lot, not only the sample.
+5. If defects are at or under c, release with the risk named: a clean
+   sample lowers the chance of faults left, it does not remove it.
+
+## Choosing: sample, panel or read all
+
+- Under about 40 lines or any level 1 or 3 risk: read all. Why not a
+  sample: one wrong figure matters more than the saving.
+- Large lot, same cause across it (a template): stratified sample by
+  engine, font, locale; one finding per cause. Why not a random draw
+  only: faults cluster by cause.
+- Taste or voice question: a small panel as a signal. Why not a
+  verdict: the panel is not a draw.
+- Two readers on one set, estimating faults left: the capture-recapture
+  method in this file, with the stop rule.
+Fits: volume reviews. Does not fit: deciding an offence.

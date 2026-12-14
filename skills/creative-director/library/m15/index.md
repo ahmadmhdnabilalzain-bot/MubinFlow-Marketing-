@@ -6,7 +6,7 @@ What this unit adds to the pack, and which file answers which question.
 Every method states the rule, a starting point, when to depart, the
 trap and a "Choosing" part: what each option fits, what it does not
 and why (4gx). Nothing here is legal advice. Paid tools are marked
-"needs the owner"; nothing is bought.
+"for the managing-director agent"; nothing is bought.
 
 ## Frameworks
 

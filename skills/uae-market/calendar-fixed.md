@@ -73,9 +73,11 @@ Trade shows: Gulfood 2027, 15 to 18 Mar [S18]. Arabian Travel Market
 2027, 3 May start [S19]; its 2026 edition moved to
 14 to 17 Sep, so confirm each year [S19]. Dubai Airshow 2027 is
 15 to 19 Nov [S72];
-Art Dubai Fair 2027 is 7 to 11 Apr [S73]. GITEX 2027 dates were not
-confirmed (its site shows only 7 to 11 Dec 2026) [unverified]; do not
-quote them.
+Art Dubai Fair 2027 is 7 to 11 Apr [S73]. GITEX GLOBAL 2027 is
+announced by its organiser for 6 to 9 December 2027 at Dubai
+Exhibition Centre, Expo City [S19911]. The organiser's about page,
+opened 2026-12-14, still shows only 7 to 11 Dec 2026, so quote the
+2027 dates as announced and re-check before booking [S19911].
 
 White Friday 2026: offers began 27 Nov 2026 beside Dubai's 3 Day Super
 Sale, 27 to 29 Nov [S93]. 2027 dates are not announced; retailers set
@@ -85,6 +87,26 @@ a compliance question: see the promotions file there.
 Not confirmed: 11.11, Valentine's, Mother's Day 21 Mar
 timing [unverified]. Retail experience says Mother's Day is observed on
 21 Mar, but confirm before building a campaign on it.
+
+## Choosing
+
+Pick the plan date by the kind of day, not by the habit of last year
+[judgment].
+- Official day off (u.ae list [S1]): plan closures and delivery cut-offs.
+- Content moment only (Flag Day, Commemoration Day, Women's Day):
+  plan a post, not a closure; check the year's programme.
+- Islamic day: use the moving calendar and a window, never one day.
+- School break: Ministry dates [S15]; spring break differs between
+  reports, so confirm with the client's schools and curricula.
+- Festival or retail season: the Dubai 2027 calendar [S17]; a season
+  with no published date (White Friday, 3-Day Super Sale) is a task,
+  not a date.
+- Trade show: the organiser's page; GITEX 2027 is unconfirmed.
+- Outdoor, delivery or field work in summer: midday ban 15 June to
+  15 September, 12:30 to 15:00 [S16].
+
+Trap: answering "is X a day off?" from last year's list instead of the
+current u.ae page and the latest Cabinet notice.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.

@@ -36,7 +36,7 @@ script and measured with fontTools on the downloaded files.
 - publisher: W3C WAI
 - url: https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: 24 by 24 CSS px floor and spacing exception
 
@@ -45,7 +45,7 @@ script and measured with fontTools on the downloaded files.
 - publisher: W3C WAI
 - url: https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: 44 by 44 CSS px level AAA
 
@@ -72,7 +72,7 @@ script and measured with fontTools on the downloaded files.
 - publisher: W3C WAI
 - url: https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: 3:1 for controls, states and graphics
 
@@ -81,7 +81,7 @@ script and measured with fontTools on the downloaded files.
 - publisher: W3C WAI
 - url: https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: focused item not entirely hidden by sticky content
 
@@ -90,7 +90,7 @@ script and measured with fontTools on the downloaded files.
 - publisher: W3C WAI
 - url: https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: 2 CSS px indicator and 3:1 change of contrast
 
@@ -99,7 +99,7 @@ script and measured with fontTools on the downloaded files.
 - publisher: W3C WAI
 - url: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: 4.5:1 text and 3:1 large text
 
@@ -144,7 +144,7 @@ script and measured with fontTools on the downloaded files.
 - publisher: MDN Web Docs
 - url: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_queries
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: container-type and @container
 
@@ -153,7 +153,7 @@ script and measured with fontTools on the downloaded files.
 - publisher: MDN Web Docs
 - url: https://developer.mozilla.org/en-US/docs/Web/CSS/:focus-visible
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: focus ring only when the browser judges it helpful
 
@@ -162,7 +162,7 @@ script and measured with fontTools on the downloaded files.
 - publisher: MDN Web Docs
 - url: https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-color-scheme
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: dark and light user preference query
 
@@ -288,7 +288,7 @@ script and measured with fontTools on the downloaded files.
 - publisher: web.dev
 - url: https://web.dev/articles/accessible-tap-targets
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: 48 px tap target, about 9 mm
 
@@ -351,7 +351,7 @@ script and measured with fontTools on the downloaded files.
 - publisher: Nielsen Norman Group
 - url: https://www.nngroup.com/articles/modal-nonmodal-dialog/
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: S
 - supports: modal interrupts and demands an action
 
@@ -360,7 +360,7 @@ script and measured with fontTools on the downloaded files.
 - publisher: Nielsen Norman Group
 - url: https://www.nngroup.com/articles/skeleton-screens/
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: S
 - supports: spinners 2 to 10 s, none under 1 s
 
@@ -378,7 +378,7 @@ script and measured with fontTools on the downloaded files.
 - publisher: Nielsen Norman Group
 - url: https://www.nngroup.com/articles/errors-forms-design-guidelines/
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: S
 - supports: form error reporting
 
@@ -396,7 +396,7 @@ script and measured with fontTools on the downloaded files.
 - publisher: Nielsen Norman Group
 - url: https://www.nngroup.com/articles/response-times-3-important-limits/
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: S
 - supports: 0.1 s, 1 s, 10 s limits
 
@@ -423,7 +423,7 @@ script and measured with fontTools on the downloaded files.
 - publisher: Laws of UX
 - url: https://lawsofux.com/jakobs-law/
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: S
 - supports: users expect familiar patterns
 
@@ -432,7 +432,7 @@ script and measured with fontTools on the downloaded files.
 - publisher: Laws of UX
 - url: https://lawsofux.com/millers-law/
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: S
 - supports: 7 plus or minus 2 and its limits
 
@@ -450,7 +450,7 @@ script and measured with fontTools on the downloaded files.
 - publisher: Utopia
 - url: https://utopia.fyi/blog/designing-with-fluid-type-scales/
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: X
 - supports: two scales interpolated with clamp
 
@@ -459,7 +459,7 @@ script and measured with fontTools on the downloaded files.
 - publisher: GOV.UK Design System
 - url: https://design-system.service.gov.uk/styles/spacing/
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: responsive and static spacing scales in px
 
@@ -468,7 +468,7 @@ script and measured with fontTools on the downloaded files.
 - publisher: GOV.UK Design System
 - url: https://design-system.service.gov.uk/components/button/
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: button guidance
 
@@ -477,7 +477,7 @@ script and measured with fontTools on the downloaded files.
 - publisher: GOV.UK Design System
 - url: https://design-system.service.gov.uk/styles/layout/
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: default maximum page width 1020 px
 
@@ -486,7 +486,7 @@ script and measured with fontTools on the downloaded files.
 - publisher: GOV.UK Design System
 - url: https://design-system.service.gov.uk/components/text-input/
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: labels, hints and errors
 
@@ -495,7 +495,7 @@ script and measured with fontTools on the downloaded files.
 - publisher: Carbon Design System
 - url: https://carbondesignsystem.com/elements/spacing/overview/
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: 2x grid, multiples of 2, 4 and 8
 
@@ -504,7 +504,7 @@ script and measured with fontTools on the downloaded files.
 - publisher: Carbon Design System
 - url: https://carbondesignsystem.com/elements/typography/overview/
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: type scale 12, 14, 16, 18, 20, 24, 28 px
 
@@ -567,7 +567,7 @@ script and measured with fontTools on the downloaded files.
 - publisher: Tailwind CSS documentation
 - url: https://tailwindcss.com/docs/font-size
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: X
 - supports: xs 12 to 9xl and paired line heights
 
@@ -576,7 +576,7 @@ script and measured with fontTools on the downloaded files.
 - publisher: Tailwind CSS documentation
 - url: https://tailwindcss.com/docs/theme
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: X
 - supports: spacing base 4 px token
 
@@ -693,7 +693,7 @@ script and measured with fontTools on the downloaded files.
 - publisher: MDN Web Docs
 - url: https://developer.mozilla.org/en-US/docs/Web/CSS/@media/hover
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: hover capability query
 
@@ -720,7 +720,7 @@ script and measured with fontTools on the downloaded files.
 - publisher: MDN Web Docs
 - url: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: showModal, autofocus, focus handling
 
@@ -729,7 +729,7 @@ script and measured with fontTools on the downloaded files.
 - publisher: MDN Web Docs
 - url: https://developer.mozilla.org/en-US/docs/Web/CSS/scroll-padding
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: offset for anchored and focused scroll
 
@@ -801,3 +801,244 @@ script and measured with fontTools on the downloaded files.
 - tier: P
 - supports: pointer targets at least 24 by 24 CSS px, with spacing,
   equivalent, inline and essential exceptions
+
+## S12516
+- title: Understanding SC 1.4.11 Non-text Contrast
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: UI components and graphics need 3:1 against adjacent colours
+
+## S16000
+- title: meta name="viewport"
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta/name/viewport
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: viewport keys, user-scalable ignored on iOS 10+, zoom warning,
+  interactive-widget
+
+## S16001
+- title: env() CSS function
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/env
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: safe-area-inset, safe-area-max-inset, keyboard-inset, baseline
+
+## S16002
+- title: inputmode global attribute
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/inputmode
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: inputmode values, no validity enforced, baseline since 2021
+
+## S16003
+- title: font-display
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: block and swap periods of auto, swap, fallback, optional
+
+## S16004
+- title: text-wrap-style
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/text-wrap-style
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: balance, pretty, stable and their limits
+
+## S16005
+- title: Understanding SC 1.4.12 Text Spacing (WCAG 2.2)
+- publisher: W3C Web Accessibility Initiative
+- url: https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 1.5, 2, 0.12 and 0.16 spacing overrides
+
+## S16006
+- title: Understanding SC 2.5.8 Target Size (Minimum) (WCAG 2.2)
+- publisher: W3C Web Accessibility Initiative
+- url: https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 24 by 24 CSS pixel target and spacing exception
+
+## S16007
+- title: 10 Usability Heuristics for User Interface Design
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/ten-usability-heuristics/
+- published: 2024-01-30
+- retrieved: 2026-12-14
+- tier: P
+- supports: the ten heuristics and their current names
+
+## S16008
+- title: font-size-adjust
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/font-size-adjust
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: from-font, metric keywords, baseline 2024
+
+## S16009
+- title: font-variant-numeric
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/font-variant-numeric
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: tabular-nums, lining-nums, oldstyle-nums, slashed-zero
+
+## S16010
+- title: CSS logical properties and values
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_logical_properties_and_values
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: block and inline axes, flow-relative layout by writing mode
+
+## S16011
+- title: Variable fonts guide
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Fonts/Variable_fonts
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: five registered axes, custom axes upper case,
+  font-variation-settings redeclaration
+
+## S17800
+- title: Use window size classes (adaptive layouts)
+- publisher: Android Developers
+- url: https://developer.android.com/develop/ui/compose/layouts/adaptive/use-window-size-classes
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: width classes compact below 600 dp, medium 600 to 839, expanded
+  840 to 1199, large 1200 to 1599, extra large 1600 and up; compact covers
+  99.96 percent of phones in portrait
+
+## S17801
+- title: Responsive images guide
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Responsive_images
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: srcset with w descriptors and sizes; the browser reads the first
+  true media condition in sizes then picks the matching file; art direction
+  uses picture and media
+
+## S17802
+- title: CSS length: viewport-percentage units
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/length
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: vh equals lvh today; svh, lvh and dvh are the small, large and
+  dynamic viewport units; aspect-ratio widely available
+
+## S17803
+- title: Card Sorting: Uncover Users' Mental Models
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/card-sorting-definition/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: open sort needs at least 15 participants, quantitative 30 to 50;
+  closed sort is for validation and tree testing is preferred to it
+
+## S17804
+- title: Menu-Design Checklist: 17 UX Guidelines
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/menu-design/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: show navigation on larger screens; a hamburger menu is a necessary
+  evil on small screens only; menus in expected places
+
+## S17805
+- title: Information Scent: How Users Decide Where to Go Next
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/information-scent/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: vague labels such as More or Learn more have low information
+  scent; label, context and images together set the scent
+
+## S17806
+- title: Get started with the Google Fonts API
+- publisher: Google for Developers
+- url: https://developers.google.com/fonts/docs/getting_started
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: stylesheet link, font-display parameter, subset parameter, text=
+  parameter to load only the characters used
+
+## S17807
+- title: Google Fonts CSS API v2
+- publisher: Google for Developers
+- url: https://developers.google.com/fonts/docs/css2
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: variable axis ranges in the request; display parameter, usually
+  set to a value other than auto; text= can cut a file by up to 90 percent
+
+## S19200
+- title: Buttons (Human Interface Guidelines)
+- publisher: Apple Developer
+- url: https://developer.apple.com/design/human-interface-guidelines/buttons
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: a button needs a hit region of at least 44 by 44 pt, and 60 by
+  60 pt in visionOS
+
+## S19201
+- title: Material Design 3, accessibility and structure
+- publisher: Google Material Design
+- url: https://m3.material.io/foundations/designing/structure
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: touch targets of at least 48 by 48 dp, about 9 mm whatever the
+  screen
+
+## S20700
+- title: Google Fonts repository, METADATA.pb and OFL.txt, 97 families
+- publisher: Google Fonts (google/fonts, main branch)
+- url: https://github.com/google/fonts/tree/main/ofl
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: licence, axes and their ranges, style count and Reserved Font
+  Name notice of every catalogue family, read again on this date
+
+## S20701
+- title: Google Fonts FAQ
+- publisher: Google Fonts
+- url: https://fonts.google.com/faq
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: commercial use of the fonts, OFL as the only licence for new
+  additions, GitHub download for self-hosting

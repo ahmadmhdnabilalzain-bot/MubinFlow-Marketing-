@@ -78,3 +78,12 @@ Numbers are starting points. [judgment]
   For the vertical cut warn that a crop of 608 x 1080 would be enlarged.
   Why: export-and-delivery.md.
 - Junior: upscales the master to 4K for all destinations.
+
+## Choosing
+
+Craft practice [judgment]; confirm against the brief.
+
+- Each case is a pattern, not a template: check what the brief asks, what
+  the inputs show and what the cheapest sufficient fix is.
+- Where two cases pull different ways, take the one that protects the
+  client's claim and the viewer's time.

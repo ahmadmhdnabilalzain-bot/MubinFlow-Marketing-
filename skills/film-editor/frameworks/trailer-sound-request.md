@@ -1,6 +1,6 @@
 # Trailer sound request (to the `sound-designer`)
 
-Verified: 2026-12-11
+Verified: 2026-12-14
 
 Send with the signed or draft `rough-cut`. Every row has frames at the
 film's rate; the picture does not move for the sound, the sound moves
@@ -46,3 +46,14 @@ silence is silent in the stems as well as the mix.
 
 Stretching the track to a length; adding music the licence row does not
 cover; moving a hit away from its frame.
+
+## Choosing
+
+- **Write "none" rather than leave a field blank**; every row has frames.
+- **The sound moves for the picture**, never the reverse; a change of the
+  picture for a sound is a change after lock.
+- **Stems named and counted** fit any hand-over; a missing stem named in
+  the pass is a fail (see [take in the
+  passes](../playbooks/take-in-the-passes.md)).
+- **Ask for the checks the editor needs**: loudness, silence at the end,
+  no gap at the join.

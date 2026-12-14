@@ -1,5 +1,7 @@
 # Playbook: make a catalogue, report, tender, menu or template
 
+Verified: 2026-12-14 (WCAG, typography and binding pages read today).
+
 ## Trigger
 
 A client asks for a multi-page document of one of the types in this
@@ -69,3 +71,14 @@ Type: catalogue. Body 9.5 pt on 13 pt, 1.2 scale (`scale 9.5 1.2`);
 column 85 mm, `cpl 85 9.5` in range; 24 products at 4 per page = 6
 pages; with front matter 32 pages is a multiple of 4. Hero pictures
 checked at `ppi`. Gate passed; the hand-in note lists the numbers.
+
+## Sourced figures and traps
+
+- Contrast: body text 4.5:1 or more, large text 3:1 [S7905]; the
+  computed value is not rounded, so 4.499:1 fails [S7905].
+- Line length: 45 to 90 characters [S7908]; the 85 mm column at
+  9.5 pt in the catalogue example is checked with `cpl`.
+- Page count: a saddle-stitched book is a multiple of four, covers
+  included [S17203]; the 32-page example is one.
+- Trap: a report whose page count grows by two after sign-off; the
+  printer's binding limit and the multiple of four decide the fix.

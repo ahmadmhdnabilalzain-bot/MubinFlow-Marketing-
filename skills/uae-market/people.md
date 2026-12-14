@@ -95,3 +95,24 @@ split) and plan from that, not from this table [judgment].
   Western resident), language and emirate, never "UAE".
 - Emirates set some local rules and habits; check the emirate's own
   authority before a campaign that crosses emirates [judgment].
+
+## Choosing
+
+Pick the figure by the question being asked [judgment].
+- Total population: FCSC register (12.06m, 2025) [S56]; DataReportal
+  only for platform reach [S22].
+- One emirate: the emirate's own statistics centre, with its method
+  year; never compare Dubai's revised 4.58m with 3.825m [S65].
+- Emirati share: "roughly one in eight nationally" only with the GLMM
+  method stated [S63]; never quote a Dubai percentage.
+- Group sizes for a plan: the client's own CRM, delivery postcodes or
+  WhatsApp language split first; the working table is a fallback and is
+  never shown to a client.
+- Gender or age mix: check before assuming parity; Dubai under-35s are
+  two thirds men [S60].
+- Target by workplace as well as home for Dubai (a daytime surge of
+  about a million [S61]).
+
+Trap: reading the Indian embassy's count of its nationals as an
+official UAE statistic [S74].
+

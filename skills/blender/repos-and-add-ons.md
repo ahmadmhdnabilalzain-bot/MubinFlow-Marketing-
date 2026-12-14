@@ -161,3 +161,54 @@ owner approves a spend.
 For every tool a job uses, the note gives name, link, version,
 licence, date read, and the test that showed it runs on the Blender
 version of the job.
+
+## Re-read 2026-12-14, and a render farm
+
+The licence field and last-push date of the 44 repositories named in
+this file, `repos-b4.md`, `library/characters/repos-b3.md` and
+`library/vehicles-action/repos-vehicles-action.md` were read again
+today through the GitHub repository search API [S13922]. Result:
+no licence or last-push date in this file's verdicts had changed.
+Points worth knowing:
+
+- Where the API says `NOASSERTION`, the licence is custom text, not
+  a standard one: read the file. Rhubarb's LICENSE.md (read today)
+  states MIT and that the lip-sync output belongs to the user; the
+  MPFB2 licence file splits code from bundled assets (sections B
+  and C) and must be read per asset.
+- OpenScatter is now marked archived on GitHub, which agrees with
+  its README: study only.
+- `Peter-Noble/InAIte` (crowds, last push 2016), `Smashing`,
+  `freemocap_tools`, `Blosm` and `blender-rhubarb-lipsync` have no
+  licence on the repository record: nothing may be copied from
+  them.
+
+**Flamenco** (Blender's own render manager). Licence GPL-3.0 as its
+site states; core in Go with SQLite; one Manager and many Workers;
+jobs are described in JavaScript job types; Cycles, OptiX and
+FFmpeg job types are documented; it needs shared storage between
+machines, or its Shaman storage system; "used in production at
+Blender Studio" [S13923]. Read today from the project site; **not
+run here** (no second machine, no download from this network).
+Verdict: **use** when a film needs more than one rented GPU
+machine at once; it splits frames across workers and costs nothing
+beyond the machines. For one machine, a plain script is simpler.
+
+## Choosing
+
+- A real place a viewer will recognise: BlenderGIS for terrain and
+  OSM roads with the ODbL credit; not an invented city, which
+  would be read as the real one.
+- An invented Gulf city: the agency's own geometry-nodes layout
+  (city-streets-blocks-terrain.md), with the building and
+  district generators studied for method; not a generator whose
+  licence is missing.
+- Hero buildings: Building Tools (MIT) by hand, or the grammar
+  generator (Apache-2.0) from footprints; not a Pro or paid add-on
+  nobody has bought.
+- One rented machine: a script; two or more at once: Flamenco; not
+  hand-splitting frame ranges.
+- Assets: Poly Haven and ambientCG (CC0); not unlicensed models.
+- Near alternative: study, then write: where a repository is
+  missing a licence, learn the method and rebuild it in geometry
+  nodes.

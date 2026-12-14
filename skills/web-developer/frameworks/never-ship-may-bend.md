@@ -183,3 +183,22 @@ buyer's first bad visit, or the client's own brand harm.
   client's buyer, product or place.
 - Moving a never-ship line into the bend list under deadline. The
   right move is to cut the section, not the rule.
+
+## Choosing
+
+- **Apply the filter to a finished render, never to an idea**: run the
+  Never-ship list on every rendered page before hand-off; run the
+  May-bend list only when a page departs from a default, and write the
+  one-sentence reason from this client.
+- **Bend, or fix**: bend only when the reason names this client's
+  audience or brand and the cost of keeping the default is visible
+  (a dark hero that needs lighter body contrast is a fix, not a bend).
+  A bend that cannot be written as a sentence is a fix.
+- **Never-ship fails, and the deadline is near**: cut the element
+  rather than ship it; a page without a section is shippable, a page
+  with invented proof is not.
+- **Does not fit**: exploring directions with the client. Use it after
+  something exists.
+- **Trap**: treating the list as taste. Each Never-ship line is
+  checkable on the rendered page; if you cannot check it, it is not on
+  the list.

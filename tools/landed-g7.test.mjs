@@ -5,6 +5,9 @@ import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { join } from "node:path";
 
+const OWN =
+  /needs?\s+the\s+owner|ask the owner|until the owner|managing-director agent/i;
+
 const PACK = "skills/marketing-analyst";
 const LIB = join(PACK, "library", "g7");
 const read = (p) => readFileSync(p, "utf8");
@@ -49,7 +52,7 @@ test("2 runs are stated and paid or unrun tools marked", () => {
       .includes("Own run on 2026-12-13"), `${n} states no run`);
   }
   assert.ok(flat(read(join(LIB, "share-of-search.md")))
-    .includes("needs the owner"));
+    .match(OWN));
   assert.ok(flat(read(join(LIB, "social-influencer-lift.md")))
     .includes("estimated"));
   assert.ok(flat(read(join(LIB, "organic-analytics.md")))

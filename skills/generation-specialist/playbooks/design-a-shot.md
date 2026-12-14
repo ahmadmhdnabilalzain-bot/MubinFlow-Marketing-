@@ -54,6 +54,13 @@ catalogue](../frameworks/fault-catalogue.md), the recipes for the subject
 7. Write the shot's accept rows next to the design, so the check is the
    design's own promise (see [accept rows](../frameworks/accept-rows.md)).
 
+## Choosing
+
+By the risk sum: 0 or 1, write it as it is; 2, redesign the worst
+element out; 3 or more, split the shot, composite the real part, or
+route to something that carries it. Near alternative: write a longer
+prompt for a shot of 3 or more; it fails often and no wording cures it.
+
 ## Decision points
 
 - The brief insists on the high-risk shot (a pour in hands, a handshake):

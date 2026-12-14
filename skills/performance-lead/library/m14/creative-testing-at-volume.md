@@ -1,6 +1,7 @@
 # Creative testing at volume: pipeline, cadence, fatigue
 
-Verified: 2026-12-14. Read when a client runs more than a few ads
+Verified: 2026-12-14 (platform pages [S18201], [S18213] read today). Read when
+a client runs more than a few ads
 a month and "needs fresh creative", or when results fall and
 someone blames the audience. Creative is the main lever
 ([creative lever][lever]); the roadmap of tests sits in
@@ -30,6 +31,13 @@ Starting point: put 10 to 20 per cent of a channel's budget into
 tests and the rest into proven creative [judgment]. Depart upward
 for a launch, downward for a small account where one test would eat
 the learning budget (check with `../../scripts/learning-feasibility.mjs`).
+
+Platform limits on volume, read 2026-12-14: Meta advises against high ad
+volumes, since the system learns less about each ad and ad set, and says
+to combine similar ad sets to combine their learning [S18201]; TikTok
+names unreasonable creative volumes among the things that prevent an exit
+from the learning phase [S18213]. Neither page gives a number of ads, so
+the batch size above stays [judgment].
 
 ## Fatigue rules
 

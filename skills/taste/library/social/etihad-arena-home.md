@@ -62,3 +62,12 @@ top, and uses a different button colour for each event.
 - Fix the caption order: name, date, action.
 - Keep urgency tags small and on-brand.
 - Give Arabic-language events equal size and position.
+
+## Suits and does not suit
+
+- Suits: a venue or platform that shows partners' artwork in a quiet frame
+  with a fixed caption order
+- Does not suit: a brand whose partners will not accept a frame; never restyle
+  their art
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

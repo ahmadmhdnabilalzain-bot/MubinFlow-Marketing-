@@ -1,6 +1,7 @@
 # Playbook: govern measurement with the analyst
 
-Verified: 2026-12-06. **Trigger.** Onboarding, a platform setting
+Verified: 2026-12-14 (vendor pages re-read today: [S18239], [S18237],
+[S18241], [S18220], [S18207]). **Trigger.** Onboarding, a platform setting
 change, a disagreement between platform and business numbers, or a
 decision worth more than AED 10,000 a month that depends on
 attribution. Metric definitions are in the
@@ -19,21 +20,23 @@ notes and the change log.
    ([blended against platform](../frameworks/blended-vs-platform.md)).
 2. **Attribution settings per platform.** Pick once, log, and do not
    change mid-month.
-   - Google Ads: data-driven attribution is the default model for most
-     conversion actions [S7]; keep it, and read assisted conversions
-     in the attribution reports [S23].
-   - Meta: default is 7-day click plus 1-day view; click-only windows give a
-     more conservative
-     read [S13]; use them for holdout tests so the test measures
+   - Google Ads: data-driven attribution is the default model, last click
+     is the only other one still supported [S18239]; keep data-driven,
+     and compare with last click in the model comparison report.
+   - Meta: settings are click-through 1-day or 7-day, view-through
+     1-day and engage-through 1-day [S18237]; click-only windows give a
+     more conservative read [judgment]; use them for holdout tests so the test
+     measures
      clicks, not views [judgment].
    Done when each platform's window and model sit in the plan.
 3. **The conversion that counts.** Qualified lead or delivered order,
    not form fills or checkouts, with the lag stated.
 4. **Which sources are admitted.** Server-side events and offline
    uploads are used where they improve the signal. Meta's Conversions
-   API takes web, app, offline and CRM events [S24]; Google moved
-   offline imports toward the Data Manager API from mid-2026 and
-   recommends enhanced conversions for leads [S6].
+   API takes website, app, business messaging and offline events from a
+   server or CRM [S18241]; Google moved
+   offline imports toward the Data Manager API from 15 June 2026
+   and recommends enhanced conversions for leads [S18220].
 
 ## When to commission an incrementality test
 
@@ -51,7 +54,9 @@ reports disagree by over 30 per cent.
 1. Choose the design with the analyst: **geo holdout or go-dark**
    (emirate or city splits), **platform lift test**, or **time
    alternation** for small accounts. Geo experiment designs include
-   holdback, go-dark and heavy-up [S16].
+   holdback, go-dark and heavy-up [S16] [unverified: the GeoX page read on
+   2026-12-14
+   names experiments for MMM calibration, not these three [S18207]].
 2. Write the hypothesis, metric, duration (at least two full
    conversion cycles), minimum detectable effect, and the spend at
    risk. Done when the plan says what result moves what money.
@@ -82,6 +87,23 @@ to prospecting and capture.
 - An experiment that cannot change a decision is not run.
 - Platform "lift" studies are the platform grading itself: use them
   as a directional input, not as proof.
+
+## Choosing
+
+- Platform and till disagree by more than the tolerance: audit windows,
+  duplicates and consent before any decision.
+- Decision over AED 10,000 a month on attribution: a holdout or geo test.
+- Setting change on a platform: log it and mark the chart; do not compare
+  across the date without the note.
+- Consent rate falling: report the effect on counts, not as a performance
+  fall.
+- Different platforms using different windows: pick one business-side
+  count as the arbiter.
+
+## More traps
+
+- Letting a rep change attribution settings in a call.
+- Comparing months across a setting change.
 
 ## Failure modes
 

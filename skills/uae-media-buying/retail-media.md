@@ -1,6 +1,6 @@
 # Retail media
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 Read when buying on marketplaces, grocers' sites, in-store screens or
 delivery apps. For product feeds and store practice see
@@ -29,6 +29,28 @@ delivery apps. For product feeds and store practice see
 - Delivery apps: Talabat held a retail-media event in Dubai in late
   2025 [unverified]; rates and formats were not confirmed.
 
+## noon ads, read from its own support pages (2026-12-14)
+
+- Self-serve ads run as an open auction: the ad with the highest
+  ad rank, from bid and a relevance score, wins the placement; pricing
+  is per click or per thousand impressions by format [S14200].
+- Three self-serve formats: Product Ads (search and category
+  placements, high intent), Brand Ads (logo, headline, several
+  products; banner and video) and Display Ads (static banners on
+  high-visibility spots) [S14200].
+- Display needs a minimum spend of USD 1,500 in the UAE,
+  and the page calls it branding rather than performance
+  [S14201]. Quote that in AED at the client's own rate and confirm it
+  again: the page is dated 24 June 2025 and may have moved.
+- Brand Ads may be run only by the brand or its authorised
+  representative [S14201]. Trap: an agency buying brand ads for a
+  distributor's own listing without the brand's written authority.
+- Relevance score falls when the product page is weak, so the
+  page work comes before the bid [S14200].
+- Not read: bid floors, category rates, Amazon Ads UAE rates (the
+  public page was not available today), Talabat ad rates. They are
+  quote-only [unverified].
+
 ## How a senior uses it
 
 1. Check the feed first: titles, prices, stock, ratings, content.
@@ -44,6 +66,24 @@ delivery apps. For product feeds and store practice see
    by product or store [measurement](measurement.md).
 6. Done when the plan holds a feed audit, budget by route, break-even
    return and a holdout design.
+
+## Choosing
+
+- Marketplace search ads (noon Product Ads, Amazon sponsored): fit a
+  client with stock on the marketplace and a strong product page and
+  a margin that survives fees; do not fit a brand with no stock
+  there, since the ad has nothing to sell.
+- Brand or display on the marketplace: fits a launch or sale with
+  a hard date and a brand authority letter; not a fit when the
+  goal is cheap sales, as noon itself frames display as branding.
+- Delivery-app ads (Talabat): fit restaurants and grocers whose sales
+  already run through the app; no published rate was found, so ask
+  for a written rate and a test cap [unverified].
+- In-store screens (Carrefour): fit a product with distribution in
+  that chain and a promotion running; not a fit for a new product
+  not yet on the shelf.
+- Rule: if the client cannot supply a feed audit and a break-even
+  return, buy nothing yet.
 
 ## Judgement calls
 

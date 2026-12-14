@@ -1,5 +1,10 @@
 # Playbook: objectives and the KPI tree
 
+Verified: 2026-12-14. No vendor reference governs this file; methods are
+the agency's own [judgment] and the KPI definitions belong to the
+measurement pack. Strategy definitions: [kernel](
+../frameworks/strategy-kernel.md).
+
 Feeds `marketing-strategy`, which owns the KPI tree. The Marketing
 Analyst's `measurement-plan` v2 then maps each KPI to events and data
 sources (its KPI map).
@@ -68,6 +73,49 @@ Business goal, baseline funnel, margin and capacity data, benchmarks
   getting the measurement right by day 30.
 - Capacity is the limit (for example technicians): set an upper bound
   and a throttle rule.
+
+## Advanced methods
+
+- **Driver check.** For each branch, ask which node the channel owner can
+  move this month. A node nobody controls (market growth, rivals' price)
+  is context, not a KPI: record it in assumptions.
+- **Elasticity pass.** Move each leaf by 10 per cent in the model and
+  rank the output change; put the top three leaves on the weekly page and
+  the rest on the monthly page. See
+  [sensitivity](../frameworks/decide-under-uncertainty.md).
+- **One north-star only if it is a lead indicator.** A single number can
+  steer the team only if it moves within two weeks and is hard to game
+  (qualified enquiries answered in time); otherwise use the three-
+  objective set.
+- **Pair every cost KPI with a quality KPI** and every volume KPI with a
+  rate, so one cannot be improved by hurting the other.
+- **Targets as ranges with triggers.** Floor, target and stretch each map
+  to an action: below floor, the diagnosis is reopened; between floor and
+  target, continue; above stretch, check measurement before celebrating.
+- **Freeze rule.** Once a quarter starts, targets change only through a
+  written reset with a reason; moving them mid-quarter hides misses.
+
+## Choosing
+
+- Client with a tracked funnel and revenue data: full tree, targets from
+  baseline then benchmark then capacity. Does not fit: no baseline.
+- Client with no baseline: the first objective is the measurement itself
+  (a 30-day baseline), with a leading proxy such as answered enquiries.
+- Client whose growth is capacity or hiring limited: the tree stops at
+  capacity; add the throttle rule and a recruitment objective.
+- Service client with long sales cycle: the lagging KPI is revenue at a
+  lag; use qualified leads and sales-accepted rate as the working pair.
+- Owner who wants "more followers": ask for the purchase that follows;
+  keep followers off the top of the tree and put them under reach.
+
+## More traps
+
+- Revenue targets copied from the client's wish with no funnel check.
+- Counting a platform's conversions as the lagging KPI (see
+  [measurement pack](../../measurement/SKILL.md)).
+- A tree whose product of leaves does not multiply to the goal; recompute
+  after every change.
+- Targets with no owner: add the name beside each.
 
 ## Quality gate
 

@@ -53,3 +53,12 @@ the covers, and heavy boxed tables in corporate blue.
 - Match the volume to the client: conservative firms gain from
   near-silent covers.
 - Set tables with rules, not boxes.
+
+## Suits and does not suit
+
+- Suits: a conservative firm wanting a near-silent cover and one ring across
+  five reports
+- Does not suit: a challenger wanting to look different; evolution not
+  revolution is the brief here
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

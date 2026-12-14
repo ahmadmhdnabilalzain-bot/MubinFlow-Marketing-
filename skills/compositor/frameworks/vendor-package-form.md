@@ -88,6 +88,18 @@ LED wall loop   7680 x 1080 own composition (4 x 16:9)  V-A  extra
 - A re-composition is a new row of work with its own hours, measures
   and check; it is never free.
 
+## Choosing
+
+- One package for every vendor: fits any film with two or more desk
+  vendors; no private pipeline.
+- A vendor's own pipeline: only if it returns ACEScg EXR to the package
+  and passes the integrity check; otherwise refuse or re-price.
+- An SDR matrix: the default; an HDR master only where a named grade
+  owner sets curve, primaries and peak.
+Near alternative: a looser "send what you have" brief; fits a single
+trusted vendor on a short job, not several, where mismatched colour
+space costs a re-composition.
+
 ## Failure modes
 
 - A vendor working in sRGB 8-bit "because it is faster".

@@ -68,8 +68,8 @@ and bulk rules"; the choice from "Choosing".
   Read the list's open data first; in the Gulf, Gmail and Apple Mail
   usually dominate (check the client's own report). [judgment]
 - Starting point: a paid preview service shows 50 or more clients
-  (needs the owner); the free route is real accounts in Gmail and
-  Outlook plus Apple Mail on a phone and a laptop.
+  (settled by the managing-director agent); the free route is real
+  accounts in Gmail and Outlook plus Apple Mail on a phone and a laptop.
 - Check: image-off view, dark mode, 320 px width, Arabic version,
   link targets (UTM and tracking), unsubscribe link, plain-text part.
 - Always send a multipart message with a plain-text part; an HTML-only

@@ -24,9 +24,10 @@ to manual depth for a hand-over.
 ## Seats (references for a hand-over)
 
 - [Resolve edit page and Fusion clips](resolve-edit-page.md)
-- [Premiere and After Effects](premiere-and-ae-reference.md): not
-  read from the vendor; says so.
+- [Premiere and After Effects](premiere-and-ae-reference.md): Premiere
+  settings read from Adobe 2026-12-14; After Effects unread.
 - [Final Cut Pro](final-cut-reference.md)
+- [Avid and Frame.io](avid-and-frameio.md)
 
 ## Playbooks
 
@@ -54,6 +55,19 @@ to manual depth for a hand-over.
   sync` returned 137.
 - Resolve 19.1 manual read (S7100); Final Cut pages read (S7101 to
   S7105); EBU R 103 read (S7106).
-- Not read: Adobe's help pages (403), Resolve Studio comparison page,
-  the books by the editors named in the montage file. Nothing was
-  bought.
+- D48 (2026-12-14): Adobe Premiere help read through a browser reader
+  (S16703 to S16709); Resolve 21 manual (S16710); Final Cut (S16711);
+  Avid KB and 2019 guide (S16712, S16713); Frame.io (S16714); Remotion
+  licence (S16700 to S16702).
+- Not read: After Effects help, Avid's product and Media Composer help
+  pages (403), the books by the editors named in the montage file.
+  Nothing was bought.
+
+## Choosing
+
+- **Cut to sound or parallel scenes**: montage and match. **Many cameras
+  of one event**: multicam. **A pile of footage**: bins and selects.
+- **A hand-over to a seat**: the seat file for the application named by
+  the client; the pack holds no Resolve Studio or Adobe seat (4bv).
+- **An interview or a series**: the documentary or series playbook, not a
+  feed-film rule.

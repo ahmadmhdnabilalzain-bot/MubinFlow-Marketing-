@@ -184,3 +184,21 @@ Inputs: Image (1,1,1,1); Invert False
 Outputs: Image
 - `view_settings` (pointer): Color management view transform settings
 - `display_settings` (pointer): Color management display device settings
+
+## Choosing
+
+Re-read 2026-12-14: every node name in this file was checked
+against the identifiers of `bpy` 5.3.1 (0 unknown of 9 listed)
+[S13921].
+
+- A plate in a camera log space: Convert Colorspace to the working
+  space first; not a grade on the raw log values.
+- A balance of exposure, white and contrast: do it before colour
+  balance and curves; not curves first.
+- A look from the colourist: a look table (OCIO file transform);
+  not hand-matched sliders.
+- A finished frame for a file: Convert to Display at the very end;
+  never mid-chain, which bakes the view twice.
+- Near alternative: the finishing engine's own grade (CDL, contrast,
+  saturation, look table, engine-support.md) for a whole-clip grade;
+  these nodes are for passes the engine refuses.

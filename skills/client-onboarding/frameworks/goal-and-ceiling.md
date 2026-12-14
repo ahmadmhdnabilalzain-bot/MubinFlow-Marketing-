@@ -73,3 +73,18 @@ Never accept the rank word as the goal.
   Fix the data path first.
 - Targets set before the baseline. Mark them provisional.
 - Defining the ceiling per lead when the client pays per patient.
+
+## Choosing
+
+- Goal stated in sales: restate as a number, a date and a ceiling.
+- Goal in reach or likes: ask what a like is worth, and restate in
+  leads or sales if the client can answer; else keep reach and say so.
+- Ceiling unknown: ask capacity (bookings a week, stock) before
+  agreeing a target.
+- Lead definition disputed: write it with the client's sales lead.
+
+## Traps
+
+- A goal above capacity.
+- Counting every enquiry as a lead.
+- Changing the definition mid-quarter.

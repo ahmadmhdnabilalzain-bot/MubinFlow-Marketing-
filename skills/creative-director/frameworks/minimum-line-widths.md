@@ -135,3 +135,34 @@ A 30 mm mark passes; the spec is queried with the desk.
 - Refusing on the spec's figure while the checklist cites the
   guideline. Detect: two different figures in one review, no
   conflict line.
+
+## What the vendors add, read 14 Dec 2026
+
+- Material's system icons keep a 2 dp stroke and use 1.5 dp only where a
+  complex shape cannot fit its curves at 2 [S15246]; the floor is a
+  design rule, not a limit of the screen.
+- Apple advises against extremely thin line weights and sharp corners in
+  app icons because they lose detail and crispness at small sizes
+  [S15247].
+- The CSS pixel is 1/96 inch and a point 1/72 inch [S101]; the device
+  pixel ratio converts [S99]; the embroidery best-practice page gives a
+  stitch floor [S100].
+
+## Choosing
+
+- Two-device-pixel brand floor: fits an Arabic wordmark with fine
+  joins on any screen. Near alternative, the one-pixel hard floor: why
+  not, the line then dims on a low screen and in compression.
+- Print floor by process: fits stationery and banners; ask the printer
+  for a figure and record it.
+- Stitch floor: fits caps and uniforms; use the maker's minimum, not
+  the screen's.
+- Heavier small master: fits any mark with a detail under the floor;
+  thickening beats removing.
+- When two documents differ: use the stricter, and record both.
+
+## More traps
+
+- A floor stated in points for a screen.
+- A mark proofed at 2x and shipped at 1x.
+- A fine stroke saved by a gradient.

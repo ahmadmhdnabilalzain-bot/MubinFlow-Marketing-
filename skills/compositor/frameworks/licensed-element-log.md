@@ -53,6 +53,19 @@ Used in: T07, frames 1032 to 1055
   plan; "0" and the reason for a vendor element inside a quote.
 - Used in: shot ids and frame ranges.
 
+## Choosing
+
+- Vendor-simulated element with an assigned licence: fits a hero shot
+  that needs exact media, term and alter rights on paper.
+- Stock licensed: fits a quick atmosphere plate; read media, territory
+  and term first, since web use does not cover cinema.
+- Generated element: fits when the plan holds the asset and the model's
+  terms allow client use; record model and generation id.
+- Client supplied: cheapest in paper; ask for the client's own proof of
+  right.
+Near alternative: a free element from a web page; never, since no right
+can be shown and the log would carry a blank.
+
 ## Checks
 
 - Every element used in a shot has a row; every row is used.

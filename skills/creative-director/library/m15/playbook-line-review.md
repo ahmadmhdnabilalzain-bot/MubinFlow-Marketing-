@@ -59,3 +59,15 @@ as an original; supply the Arabic of line 6. Keep-list: lines 1 and 3.
   only.
 Why not the nearest alternative (4gx): giving the maker free notes
 without the ranked list buries the one fault that matters.
+
+## Traps and sources, read 14 Dec 2026
+
+- Arabic lines are read against the layout requirements: right-aligned
+  text, digit sets that differ by region [S13409].
+- A model's read is not a native check: write "checked by automated
+  readers".
+- Review in the order of the critique method: idea, hierarchy, then the
+  named defects.
+- Return a line with the one change that fixes it; do not rewrite it.
+- A line that passes in English and fails in Arabic is returned, not
+  patched.

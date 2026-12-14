@@ -66,3 +66,36 @@ So 4 hours of shoot leaves 4 hours, which is 16 reviews: 8 reels
 (8 scripts), 4 carousels (4 reviews) and 2 text posts and 2 reserves
 (4 reviews) = 16 slots. Count expert hours in slots before promising
 a calendar; if the slots exceed the hours, cut slots, not review.
+
+## Settings that make a batch work (read 2026-12-14)
+
+- Instagram scheduling holds up to 25 posts a day, up to 30 days
+  ahead, on a public account, and some features cannot be scheduled
+  [S145]; read the list before promising a queue. Reach is judged on
+  originality: use no tool that adds a watermark [S15003].
+- Keep the textless plates and subtitle files from every shoot day so
+  one batch serves the month's variants (see
+  [repurposing](../frameworks/repurposing.md)).
+
+## Advanced method: capacity as slots
+
+Convert every constraint to slots before the month: shoot day = 8 to
+12 reels; expert hours = review slots (see the worked example);
+designer day = 4 carousels. The month is the smallest of these, not
+the sum. Where one constraint is the smallest, buy that constraint
+(a second shoot day, a reviewer) or cut slots.
+
+## Traps
+
+- Batching a shoot without three hooks per idea: the whole day yields
+  one hook per scene and the edit cannot swap.
+- A queue at seven days with no reserve: one late approval empties it.
+- Batch-scheduling topical posts a month early.
+
+## Choosing
+
+- One expert, scarce hours: batch the shoot, write scripts in a
+  session. Not a weekly film.
+- A trend-led account: a thin queue plus a reactive slot. Not a month
+  banked.
+- A small team: series with templates. Not a new format each week.

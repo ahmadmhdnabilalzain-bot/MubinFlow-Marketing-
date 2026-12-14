@@ -1,6 +1,6 @@
 # Ads inside AI assistants and AI search
 
-Verified: 2026-12-10
+Verified: 2026-12-14 (policy page re-read; sections 2 and 3 2026-12-10)
 
 Read before planning, briefing or approving any buy that shows an ad
 inside an AI answer: ChatGPT, Google AI Overviews and AI Mode, Bing AI
@@ -68,11 +68,22 @@ Destination and advertiser rules that bite UAE work [S127]
 
 - At Google Marketing Live 2025 Google said it was expanding ads in AI
   Overviews to desktop and bringing ads to AI Mode [S130].
-- Which countries, languages and categories are eligible was not
-  found on a Google help page I could open. [unverified] Ask the
-  Google rep in writing for the market list covering the UAE, and for
-  the restricted-category list. Google's general ad policies and
-  its July 2026 AI-label rules still apply [S109].
+- Google's help page, read 2026-12-14 [S18406], lists the countries
+  for ads within AI Overviews and AI Mode: United States, Australia,
+  Canada, India, Indonesia (AI Overviews only), Kenya, Malaysia, New
+  Zealand, Nigeria, Pakistan (text ads only), Philippines and
+  Singapore, in English only. The UAE is not on the list, and the
+  page says the list may not be exhaustive. So an ad inside the AI
+  answer for a UAE audience is not planned; ask the Google rep in
+  writing before promising it.
+- Ads above or below an AI Overview run in every country where AI
+  Overviews are shown, so standard Search ads still reach UAE users
+  next to the answer [S18406].
+- Eligible: existing Search, Shopping and Performance Max campaigns;
+  no separate budget; no opt-out and no AI-only targeting; Google's
+  AI explainer text beside an ad cannot be edited [S18406]. All Google
+  Ads policies apply, so the restricted-category rules of the Google
+  file still decide [S109].
 - Merchant Center feeds carry AI rules; see
   [ai-generated-content.md](ai-generated-content.md).
 
@@ -82,8 +93,15 @@ Destination and advertiser rules that bite UAE work [S127]
   separate set-up, and were "available in all markets" bar one named
   exception  in the November 2026 update [S128]. The UAE is not that
   exception. Ads in Copilot came earlier
-  [S128]. The category and market rules for Copilot ads were not found
-  on a Microsoft page I could open [unverified]; ask the rep.
+  [S128]. Microsoft's Copilot ads page, read 2026-12-14, says all
+  eligible campaign and ad types are opted in, advertisers cannot opt
+  out, and there is no guarantee of serving [S18407]. Eligible: multimedia
+  ads, product ads (Shopping and Performance Max), search ads with a
+  logo, and property and tours vertical ads [S18407].
+- Restricted categories: "If an ad can serve on Microsoft Bing, it
+  can also serve in Copilot"; use disclaimers; prescription ads show
+  only with the specific disclaimers [S18407]. The page names no
+  market list, so UAE eligibility is asked of the rep [unverified].
 - Microsoft's own note: the advertiser stays responsible for local law
   and disclosure, including whether an asset needs an AI label [S128].
 - AI content transparency controls are generally available. Declare AI
@@ -95,8 +113,9 @@ Destination and advertiser rules that bite UAE work [S127]
 ## 4. Check before planning such a buy
 
 1. Name the category. If it is alcohol, gambling, adult, political,
-   government or drug-related, stop: OpenAI bars it [S127], and the
-   Google and Microsoft rules were not read [unverified].
+   government or drug-related, stop: OpenAI bars it [S127]. Google
+   and Microsoft apply their normal policies to these placements
+   [S18406][S18407], so use the Google and Bing category rules.
 2. If it is health, finance, legal or jobs, hold the item and ask
    the client in writing. OpenAI bars these for UAE advertisers
    today [S8900], and the UAE sector approvals still apply (see the
@@ -125,6 +144,34 @@ Rimal Roastery wants a ChatGPT ad for gift hampers linking to its
 WhatsApp chat. Hampers are a consumer good, so the category is open
 [S127]. The chat link is not: use the hamper page and keep WhatsApp as
 a contact option on it [S127]. Ask OpenAI for UAE eligibility first.
+
+## Choosing
+
+Re-read 2026-12-14: OpenAI Ad policies, "Updated: December 9, 2026",
+v1.8; barred categories, the no-Instagram and no-chat-link destination
+rule and the market clause match section 1 [S127]. Google and
+Microsoft help pages read the same day: the UAE is not on Google's
+list for ads inside AI answers [S18406]; Copilot ads follow Bing
+policy and are automatic [S18407].
+
+Pick the route by the brief, not by what is new.
+- Brand awareness for a consumer product, no sensitive category: ask
+  for ChatGPT ads only after OpenAI's written reply names the UAE.
+  Until then, buy answer visibility through the ai-search pack
+  (content and feeds) instead [judgment].
+- Lead generation to a WhatsApp chat: the destination fails OpenAI's
+  rule. Build a reviewable page with the form first, chat as a contact
+  option [S127].
+- Health, finance, legal, jobs or property: do not plan ChatGPT. Use
+  search and social, where the sector files apply [S8900].
+- Existing Google or Bing campaigns: AI placements ride on them. Check
+  the opt-out and the asset label setting before extending, and keep
+  the client informed that placement is not steerable [S128][S109].
+
+Traps
+- Treating "available in all markets" as "approved for your category".
+- Reusing an approved creative on another surface without a new review.
+- Quoting a rep's "coming soon" as a plan [judgment].
 
 Guidance for marketers, not legal advice. On a matter of law the system
 leaves the claim out until the client's lawyer answers in writing.

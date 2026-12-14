@@ -51,3 +51,12 @@ photographs of properties on the back of the card.
 - Choose one colour no local rival uses and hold it across sign, card and car.
 - Match the card to the shop front.
 - Keep a warm neutral as the partner colour so the bright one has room.
+
+## Suits and does not suit
+
+- Suits: an interior-design studio moving upmarket by removing things and
+  holding one colour no local rival uses
+- Does not suit: a market where every rival already uses green; the colour
+  must be checked against the local set
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

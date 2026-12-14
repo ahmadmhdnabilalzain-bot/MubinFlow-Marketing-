@@ -109,3 +109,36 @@ three results in the `creative-direction` (swap line already there).
   the metric is not tied to the objective in the strategy.
 - Treating a favourable benchmark as proof for a different market.
   Detect: the source is not UAE or the category differs.
+
+## What the sources add, read 14 Dec 2026
+
+- Copy-testing practice has an agreed rule set, the PACT principles of
+  1982: measures relevant to the objectives; agreement on how results
+  will be used before the test; several measures, not one; alternative
+  executions tested in the same degree of finish [S15240]. Use the
+  fourth rule when comparing concepts: never judge a rough against a
+  finished film.
+- Day-after recall was found unrelated to sales in two large reviews
+  [S15240]; do not score an idea on whether people remember it alone.
+  Branding and persuasion are separate measures [S15240].
+- Reeves's three tests of a proposition (specific benefit, not offered
+  by competitors, strong enough to move many) fit gate 2 [S15241].
+
+## Choosing
+
+- Four gates in order: fits two to five concepts for one brief. Near
+  alternative, a vote: why not, the room knows the brief and prefers
+  the idea it likes.
+- The three tests (swap, remove-the-brand, remove-the-month): fits any
+  idea before beauty; run them on a one-line version.
+- A pre-test panel: fits a large spend or two close routes; see
+  pre-testing. Not for small reversible work, which is run live.
+- Evidence from the client's data: fits a retention or conversion idea;
+  not a launch with no history.
+- Scoring ties: break by gates 1 and 2, then legs, then craft.
+
+## More traps
+
+- Scoring a polished board rather than the sentence.
+- A 0 on a gate that is "fixed" by relabelling the strategy line.
+- Choosing the cheaper idea because the budget was not argued first.

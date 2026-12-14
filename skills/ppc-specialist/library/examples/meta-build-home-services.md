@@ -40,3 +40,23 @@ office, landing on the home page, manual Facebook feed only.
 Cost to the client: AED 6,000 buys leads the company cannot serve and
 a form nobody fills in. The expert build keeps every chat inside
 the service area.
+
+## Traps in this case
+
+- **A radius instead of districts.** A 15 km circle includes areas the
+  vans do not reach; leads there are cost with no job.
+- **The home page as destination.** It asks for a form; a chat link
+  matches the buyer's habit.
+- **Feed only.** Manual feed placement misses Stories and Reels.
+- **Answer rate ignored.** Below 90% in working hours the campaign
+  pauses; paying for chats a dispatcher misses wastes the budget.
+- **Seasonal creative left on.** The summer filter ad is retired when
+  the season ends.
+
+## Choosing
+
+- **Districts or postcodes by area.** Name the districts the vans serve.
+- **One budget or split by city.** One ad set funds 63 results a week;
+  splitting Dubai and Sharjah thins it unless capacity differs.
+- **Past customers as a hint.** Suggestion, not wall, so new households
+  are still reached.

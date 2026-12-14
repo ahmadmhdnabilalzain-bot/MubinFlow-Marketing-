@@ -1,5 +1,10 @@
 # Playbook: review the channel strategy
 
+Verified: 2026-12-14. A method file: no vendor setting governs it. The
+platform learning guides it relies on were re-read today: Google [S18202]
+(30 conversions, 50 for Target ROAS), Meta [S18201] (about 50 results),
+TikTok [S18213] (about 25 results or 7 days).
+
 **Trigger.** A `marketing-strategy` is in review (the performance lead
 is a listed reviewer, for channels), or a client goal changes.
 **Inputs.** `marketing-strategy`, `research-dossier`,
@@ -12,6 +17,18 @@ The numbers behind the verdict go in the same rows. A review does not
 pass or block the strategy; the Account Manager signs it off. It
 feeds `budget-allocation`, which starts after the strategy is signed
 off and client-approved.
+
+## Choosing
+
+- Agree: the arithmetic of steps 1 and 2 closes and each channel has a
+  role, a target and a stop-loss.
+- Change: the goal is out of reach at the budget; state the figure that
+  closes it (budget, goal or allowable CPA) and let the strategist pick.
+- Object: a channel has no measure, or the plan cannot be counted with
+  the tracking that exists.
+- A channel whose budget cannot buy the learning guide's results in a
+  month runs as a test with an end date, not as a channel
+  ([new brand split](../frameworks/new-brand-split-and-tests.md)).
 
 ## Steps
 

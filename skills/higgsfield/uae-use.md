@@ -1,6 +1,6 @@
 # Higgsfield in the UAE
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 Read this when a piece carries Arabic, Gulf people, dress, places,
 calendar moments or regulated claims. General UAE facts are in the
@@ -85,3 +85,23 @@ client's pictures to go to a provider before any upload.
 - Generated landmark with wrong skyline.
 - A real face found by chance in a generated crowd: reject; no
   look-alikes of real people are cleared by default.
+
+## Choosing
+
+- Invented person or a real one: invented by default; a real person
+  only with a written release, and a look-alike of a real person is
+  treated as a real person.
+- Generate the place or use a photograph: a photograph for any
+  landmark or district the viewer will recognise; generate only
+  anonymous interiors and abstract settings.
+- Arabic on the frame: leave clear space and set the text in the
+  template stage with a real font; use the model's lettering only in a
+  throwaway concept.
+- Casting for a Gulf campaign: name the look and the dress in the
+  prompt, then check against references; do not accept the default.
+- A regulated sector (clinic, finance, home services): generate the
+  setting and the mood only; the claims, credentials and results come
+  from the client's approved copy.
+- Not suited: religious scenes, rulers, flags and national emblems,
+  and any generated before-and-after; the answer is no, not an
+  escalation.

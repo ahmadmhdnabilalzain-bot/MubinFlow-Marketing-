@@ -109,12 +109,16 @@ The legal map:
   read before naming a rival, using a review or a testimonial.
 - [Personal data](data-protection.md): read before collecting,
   storing, uploading or targeting with personal data.
+- [Personal data: choosing](data-protection-choosing.md): which regime,
+  basis and action, by the client's licence and the list.
 - [Children's data](children-data.md): read when a child, an under-18
   or a parent's consent or complaint is in the task.
 - [Cookies and tracking](cookies-and-tracking.md): read when
   installing pixels, tags or a consent banner.
 - [Electronic marketing](electronic-marketing.md): read before any
   SMS, email, WhatsApp or call campaign.
+- [Electronic marketing: choosing](electronic-marketing-choosing.md):
+  which channel, message type and send window.
 - [Online content and cybercrime](online-content-cybercrime.md): read
   when moderating comments or posting about people or events.
 - [Flag, emblem, leaders and sacred text](national-symbols-and-sacred-text.md):

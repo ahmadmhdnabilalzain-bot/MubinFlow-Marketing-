@@ -132,3 +132,42 @@ finding is a defect to explain.
 - Depart when: a stylised film with long holds: raise `d`.
 - Trap: a detector's silence on a file where the audio is quiet but
   present; confirm with `astats` and by listening.
+
+## Advanced: thresholds that hold up
+
+Deepened 2026-12-14 on `ffmpeg 6.1.1-3ubuntu5`; options checked
+against the filter manual [S13901].
+
+- `scdet=t=10:s=1` printed `lavfi.scd.score: 29.251` at the join of
+  two clips in the bench. Its `t` is a 0 to 100 score; the `scene`
+  value in `select` runs 0 to 1. Never copy a threshold from one to
+  the other.
+- Run each detector on a known-bad clip first (the black-then-test
+  pattern above): a detector that finds nothing in a file built to
+  contain a fault has the wrong setting; it has not found a clean
+  file.
+- Run `blackdetect` on the file you deliver, after scaling and
+  padding: letterbox bars are black and can trip `pic_th`.
+- `freezedetect` needs `d` above the longest held title or it
+  floods the log; keep the expected holds in the job file.
+- `silencedetect` on a stereo file measures the channels together,
+  so one dead channel can hide; check with `astats=metadata=1`.
+
+Trap: treating a detector's log line as a verdict. It is a
+candidate time: open the frame at that time
+(stills-and-contact-sheets.md).
+
+## Choosing
+
+- Hard cuts in an edit: `scdet` or `select` at 0.3 to 0.5; not
+  `blackdetect`, which sees only black.
+- A machine-made clip that may have stalled: `freezedetect d=1`;
+  not `scdet`, which sees no change at all.
+- Missing audio or dead air: `silencedetect`; not `astats`, which
+  reports averages.
+- Clipping: `astats` peak and `signalstats` YMAX; not a listen on
+  a phone speaker.
+- Final gate on every delivery: all three in one pass against the
+  expected list; not one detector per run.
+- Near alternative: a human scrub of a contact sheet finds faults
+  no detector names, such as a wrong logo; use both on a paid job.

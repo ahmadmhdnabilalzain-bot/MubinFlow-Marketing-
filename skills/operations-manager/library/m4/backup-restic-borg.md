@@ -75,9 +75,17 @@ restic writes many small files, so this is not a ranking.
 - Retention: `--keep-daily 7 --keep-weekly 4 --keep-monthly 12` as a
   starting point [judgment]; always `--dry-run` first.
 - Checks: weekly structural check, monthly full read of data.
-- Offsite copy the production login cannot delete: a separate
-  credential, an object lock or an append-only mode [unverified for
-  each backend; read the vendor page].
+- Offsite copy the production login cannot delete. Read on
+  2026-12-14: restic's `rest-server` has an `--append-only` flag that
+  allows new backups and blocks deletion and changes, and its README
+  names a hacked source machine as the reason [S13620]. Borg's serve
+  page (`master` documentation) restricts a key in `authorized_keys`
+  with `--restrict-to-path` and a `--permissions` option [S13621];
+  read the value list for your borg version before relying on it.
+  Append-only has a price: `prune` cannot run from that login, so
+  retention is run from a separate trusted host. For an object-store
+  backend, an object lock is the vendor's own feature: read its page
+  [unverified].
 - Exclude caches and temporary files; include database dumps made by
   the database's own tool, not the live data directory.
 - Run by a scheduler with a log that the

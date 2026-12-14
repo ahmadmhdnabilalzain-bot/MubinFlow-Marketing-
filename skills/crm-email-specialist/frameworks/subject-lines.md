@@ -91,3 +91,28 @@ director's approval first.
 
 - Clever subject, vague body.
 - Urgency every send: readers stop believing it.
+
+## Choosing
+
+- Promotional send, English list: test benefit versus curiosity on
+  clicks, 2 variants, on a list of at least a few thousand. Not
+  synonyms.
+- List under 2,000: do not test; pick the clearer subject and review
+  across several sends [judgment].
+- Arabic or bilingual list: a native-written Arabic subject for the
+  Arabic segment, English for the rest. Not one bilingual subject:
+  mixed direction reads badly on a phone.
+- Regulated sector (clinic, finance): plain, no urgency tricks, claims
+  approved first.
+- Transactional: state the fact and the order or booking reference.
+- Customer service tone, high-trust relationship: lower-case and
+  personal is fine; a discount blast is not.
+
+## Traps
+
+- Reading opens after Apple Mail Privacy Protection; test on clicks.
+- Copying the length rule from a vendor blog [S58]; vendors disagree.
+- Emoji in clinic or tax mail.
+- A subject that promises a discount the email does not contain.
+- A preheader that falls back to the first line of header text
+  ("View in browser").

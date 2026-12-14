@@ -93,3 +93,18 @@ person judges both and the log records the choice and the reason.
   needed after a legal change to the words.
 - Choosing by transcript confidence: a high score means clear audio,
   not good delivery; mark `viewer-or-check` on any key line.
+
+## Choosing
+
+Craft practice [judgment]; confirm against the brief.
+
+- Two takes, one performed better and one technically cleaner: the
+  unfixable flaw rule decides; a fixable flaw loses to performance.
+- A line that must say what a claim supports: meaning first; a lovely
+  take with an unsupported claim is rejected.
+- No clean take of a line: build it from two takes at a pause, or cover
+  the join with a cutaway; do not stretch a bad take.
+- A testimonial: choose the take with the most specific detail, not the
+  loudest, and keep a hesitation that is the point.
+- Many takes of one shot: sample three, decide on the rule order, stop;
+  more review time rarely changes the choice.

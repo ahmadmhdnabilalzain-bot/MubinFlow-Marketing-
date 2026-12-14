@@ -1,39 +1,45 @@
 # Framework: structured data
 
-Verified: 2026-12-13.
+Verified: 2026-12-14.
 
 Use when: choosing markup for a page type. Not for: expecting markup to
 raise rankings; it enables rich results and helps machines read the
-page, and Google lists no special markup for its AI features. [S30]
+page, and Google lists no special markup for its AI features. [S12203]
 
 ## Rules
 
 1. Mark up only what is visible on the page; markup for content users
-   cannot see, or fake reviews, breaks the guidelines. [S59]
-2. JSON-LD is the format to use and to ask developers for. [S59]
+   cannot see, or fake reviews, breaks the guidelines. [S14025]
+2. JSON-LD is the format to use and to ask developers for; Google says
+   all three formats are equally fine, JSON-LD is easiest to maintain
+   [S14025].
 3. Validate with the Rich Results Test and URL Inspection; valid markup
-   does not guarantee a rich result. [S59]
+   does not guarantee a rich result. [S14025]
 4. Keep a record of what each template emits; drift after a theme
    update is the usual failure. [judgment]
 
 ## Which types earn what (as of the verified date)
 
-- Product and merchant listing: required name, image and offers;
+- Product and merchant listing: required name and image, plus offers
+  for merchant listings (images crawlable, at least 50,000 pixels
+  by width times height, several ratios);
   the offer must be an Offer because the merchant is the seller; add
   price, availability, brand, ratings and shipping or returns details
   where true. Earns product rich results and merchant listing
-  eligibility. [S37][S61][S62]
+  eligibility. [S17033][S14071][S17034]
 - LocalBusiness: address and name are required; add opening hours,
   geo, telephone and a link to the Business Profile website URL. Helps
-  consistency with the profile, with no guarantee of display. [S63]
+  consistency with the profile, with no guarantee of display. [S17035]
 - Organization on the home page: name, logo, `sameAs` links to the
-  official profiles; helps entity understanding. [S64]
-- BreadcrumbList: position and name for each crumb; shows the trail in
-  results. [S65]
-- Article and BlogPosting: author, dates, headline; supports author
-  attribution ([trust](clusters-eeat.md)). [S66]
+  official profiles; helps entity understanding. [S14024]
+- BreadcrumbList: at least two ListItems, each with position and name;
+  show a typical user path, not the URL structure; the old
+  data-vocabulary.org markup no longer qualifies. [S17036]
+- Article and BlogPosting: no required properties; add the
+  recommended ones that apply (author, dates, headline); supports author
+  attribution ([trust](clusters-eeat.md)). [S17037]
 - VideoObject: name, thumbnailUrl, uploadDate for video features.
-  [S58]
+  [S17024]
 - Review snippets and ratings: only on pages where the review is
   genuinely about the item and the reviewer is real; self-serving
   ratings on your own business are not suitable. [judgment]
@@ -56,7 +62,7 @@ page, and Google lists no special markup for its AI features. [S30]
   and vehicle listing: documentation removed 9 September 2025 because
   they no longer show in results [S4001].
 - Check the changelog and the supported-features gallery before promising
-  any rich result; the list changes. [S36][S60]
+  any rich result; the list changes. [S4001][S12208]
 
 ## What Google supports today
 
@@ -72,7 +78,7 @@ types whose real page you have. There is no AI-specific type [S12203].
 
 - Brief: online shop. Product with Offer in AED, plus the Merchant
   Center feed; Organization on the home page. Why not Review markup
-  without shown reviews: it breaks the guidelines [S59].
+  without shown reviews: it breaks the guidelines [S14025].
 - Brief: clinic or service firm with one or more branches.
   LocalBusiness (or the exact subtype) per location page,
   Organization once. Why not FAQ markup: no rich result now.

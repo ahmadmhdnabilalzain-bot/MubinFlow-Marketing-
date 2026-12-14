@@ -1,7 +1,8 @@
 # Edge caching and cache headers
 
 Verified: 2026-12-14 (MDN and Cloudflare documentation read; headers
-served and read here).
+served and read here). Cloudflare settings re-read the same day, ids
+S16113 to S16117.
 
 Use when: a site sits behind a CDN such as Cloudflare, pages are slow
 for the first visitor, a change does not show, or a cache rule is
@@ -43,15 +44,31 @@ Map: headers from "Headers that decide"; what the edge caches from
 - Trap: a `Set-Cookie` on every response (a session cookie set by a
   plugin on the home page) turns the cache off for that page. Find it
   with `curl -sI` and remove or move it. [S8607]
-- Trap: HTML is not cached by file extension by default; a page rule is
-  needed, and a rule that caches pages with a cart in them serves one
-  person's basket to another. Cache only anonymous routes. [judgment]
+- Cloudflare caches by file extension, not by MIME type. HTML and JSON
+  are not cached by default; `robots.txt` is. The default list covers
+  images (AVIF, WEBP, PNG, JPG, SVG), fonts (WOFF, WOFF2, TTF, OTF),
+  JS, CSS, PDF and archives. [S16113]
+- With no `Cache-Control` or `Expires`, the default edge TTL is 120
+  minutes for 200, 206 and 301; 20 minutes for 302 and 303; 3 minutes
+  for 404 and 410; other codes are not cached. [S16113]
+- Cacheable file size is 512 MB on Free, Pro and Business; a larger
+  video goes to a video host or object storage. [S16113]
+- Trap: a page rule or cache rule is needed to cache HTML, and a rule
+  that caches pages with a cart in them serves one person's basket to
+  another. Cache only anonymous routes. [judgment]
 
 ## Cache rules
 
 - Rules match on host, path, cookie or header, then set eligibility, the
   edge age, the browser age and the cache key. Free plans have 10
-  rules, Pro 25, Business 50, Enterprise 300. [S8608]
+  rules, Pro 25, Business 50, Enterprise 300. [S8608] Page Rules, the
+  older tool, allow 3 on Free, 20 on Pro, 50 on Business and 125 on
+  Enterprise; they need proxied DNS records and run in priority order,
+  so prefer cache rules for new work. [S16115][judgment]
+- Edge TTL has three modes: respect the origin header and bypass if
+  none, respect it and use the default if none, or ignore the header
+  and use a set time; per-status TTLs can be set. Browser TTL is
+  bypass, respect origin or override. [S16116]
 - Starting rules for a marketing site [judgment]:
   1. Static assets path: eligible, edge age one month, browser follows
      origin headers.
@@ -74,15 +91,32 @@ Map: headers from "Headers that decide"; what the edge caches from
 - Purging: purge a URL after a fix; for a deploy, prefer a new file
   name over a global purge, which sends every visitor to the origin at
   once. [judgment]
-- Verify with the response headers: Cloudflare adds `cf-cache-status`
-  (HIT, MISS, DYNAMIC, BYPASS) [unverified: header name from memory];
-  read `Age` and `Cache-Control` too.
+- Verify with the response headers: Cloudflare adds `CF-Cache-Status`
+  with HIT, MISS, NONE/UNKNOWN, EXPIRED, STALE, BYPASS, REVALIDATED,
+  UPDATING or DYNAMIC. DYNAMIC and BYPASS mean the page was not served
+  from cache. `Age` is set only on HIT, STALE and UPDATING. [S16114]
+- Purge limits: URL, hostname, tag, prefix and everything are open on
+  every plan; the purge API allows 5 requests a minute on Free, 5 a
+  second on Pro, 10 on Business and 50 on Enterprise, with up to 100
+  operations a request. A deploy script must stay under that. [S16117]
+
+## Images at the edge
+
+- Polish (Pro and above [unverified: plan list]) strips metadata and
+  recompresses images from the origin in Cloudflare's cache. Lossless
+  keeps pixels unchanged and averages about 21% smaller; lossy changes
+  pixels and is smaller still. Trap: lossless never turns a JPEG into
+  WebP; only lossy does. [S16117]
+- Image transformations on the Free plan: 5,000 unique transformations
+  a month; past that, cached ones keep serving and new ones return a
+  9422 error, with no charge. A catalogue with more variants than that
+  needs the paid plan or pre-sized files. [S16117]
 
 ## Ran here
 
 - A local server sent `Cache-Control: public, max-age=31536000,
   immutable` for `/app.9f3a.js` and `no-cache` for `/`; `curl -sI`
-  showed both as sent. Not run: Cloudflare itself (needs the owner's
+  showed both as sent. Not run: Cloudflare itself (needs the client's
   account); the rules above are from its documentation.
 
 ## Choosing
@@ -97,6 +131,12 @@ Map: headers from "Headers that decide"; what the edge caches from
   fine (a menu, a blog). Misfit: prices and stock.
 - No edge cache for HTML, assets only: a site with carts, logins or
   personal pages. This is the safe start when unsure.
+- Cache rules, or Page Rules: cache rules for new work (more rules per
+  plan, finer matching); Page Rules only where a client already runs
+  them and a move is not in scope. [S8608][S16115]
+- Polish, or resize at build time: build-time sizing when we control
+  the pipeline; Polish when the origin is a CMS that uploads large
+  originals and nobody will resize them. [judgment]
 
 ## Quality gate
 

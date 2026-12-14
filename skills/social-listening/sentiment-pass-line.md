@@ -88,5 +88,25 @@ Re-test on any model version change.
   catches it.
 - Hiding "no label" posts: the tool's coverage is part of the result.
 
+## Choosing
+
+- A tool that passes, with a thin stratum under 30 posts: pass the
+  tool and state the stratum as untested. Not a fail.
+- A tool that fails on dialect and passes on English: report English
+  shares and Arabic counts. Not one blended share.
+- A client report that goes to a board: only a passed test with its
+  line in the report. Conditional tools find negatives for a reader
+  to read; they do not give a chart.
+- Two tools with close accuracy: choose by negative recall and by the
+  weakest stratum, not by overall accuracy; a 5-point gap at 200 posts
+  is inside the noise [S22].
+- A language model in place of a tool: the same table, a frozen
+  prompt, and a re-test on any version change [S15].
+
+Traps: accuracy alone with a rare class; scoring on the posts used to
+tune the prompt; counting "no label" as correct; reading a macro-F1
+that hides a failing negative class. Kappa between the readers must
+clear 0.60 before the reference is used [S14700].
+
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.

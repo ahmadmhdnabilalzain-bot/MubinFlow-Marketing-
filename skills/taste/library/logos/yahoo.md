@@ -55,3 +55,12 @@ look grown up".
 - Derive layout crops from the logo's geometry.
 - Offer a two-character short mark for avatars.
 - Extend a single brand colour into tones before adding hues.
+
+## Suits and does not suit
+
+- Suits: a brand with one quirk (a tilted mark) turned into a measurable rule
+  such as an angle
+- Does not suit: a brand with no single quirk; a short two-character mark adds
+  only if the main mark is strong
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

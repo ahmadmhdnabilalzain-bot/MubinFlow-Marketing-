@@ -73,3 +73,26 @@ per account, `ops-review`, `account-plan`, risk register, last month's
 ## Effort
 
 Two hours of preparation by agents; 60 minutes of your review.
+
+## Choosing
+
+Verified: 2026-12-14. Reporting each metric against a threshold, with
+an owner, follows [S15502]; the thresholds are house rules [judgment].
+
+- Normal month: all eight steps in 60 minutes.
+- A month with a data gap: lock the data first; issue provisional
+  figures marked as such.
+- Two red metrics: stop at step 3 or 5, find the cause, then read on.
+- A new client in its first 90 days: read its account in step 4
+  whatever its size.
+- Quarter end: add the risk register and the annual plan check.
+- Cash under two months of fixed costs: take step 3 first.
+
+## Traps
+
+- A scorecard with no owner on a red metric.
+- Reading averages, not the worst three accounts.
+- Agents filling the scorecard from stale data; the cut-off date is
+  in every line.
+- Moving a threshold to turn red to amber.
+- Decisions not carried to next month's review: list them first.

@@ -1,5 +1,7 @@
 # Compositing basics: alpha, mattes, blends, masks
 
+Verified: 2026-12-14
+
 Read when two or more image layers must look like one picture.
 Keying and rotoscoping are in [keying-and-roto.md](keying-and-roto.md);
 tracking and repair in [tracking-and-repair.md](tracking-and-repair.md);
@@ -120,3 +122,37 @@ From sampled frames:
 - An insert far cleaner than the plate (no grain, no softness).
 - A drop shadow that points the other way.
 - Mask points that differ in count: the path twists in between.
+
+## Read today
+
+`mix-blend-mode` blends an element with the content behind it in the
+same stacking context; it is Baseline widely available since January
+2020 [S12517]. Use `background-blend-mode` for an element's own
+layers. In web builds, an `isolation: isolate` parent keeps a blend
+from reaching the page behind.
+
+## Choosing
+
+The picks are judgment. [judgment]
+
+- Straight alpha: fits delivery files (PNG, WebM, ProRes 4444) and
+  most editors' import. Premultiplied: fits renders that already
+  carry soft edges for a game or compositor. A wrong choice shows
+  as a dark or bright fringe; test on a light and a dark ground.
+- Luma matte against alpha matte: luma fits a grey ramp or a text
+  cut-out; alpha fits a clean shape layer. Near alternative: a mask.
+- Blend modes: multiply fits shadows and grain on light grounds;
+  screen fits light, glow and fire on dark grounds; overlay fits
+  contrast and colour grade. Do not use blend modes for delivery to
+  a web page when a pre-rendered file works the same, because blends
+  cost on a low phone.
+- Mask (vector) against matte (pixel): a mask fits a shape you can
+  draw; a matte fits hair, smoke and glass. Keying and roto have
+  their own file.
+- Working in linear against display values: light adds correctly in
+  linear; for a motion graphic with no photographic light the
+  display space is fine and simpler.
+
+Traps: a fringe from premultiply done twice; a blend on a layer
+with no isolation group; a matte edge at exactly 1 px with no
+feather in a 4K render.

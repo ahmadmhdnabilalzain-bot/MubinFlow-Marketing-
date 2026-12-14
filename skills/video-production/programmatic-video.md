@@ -95,3 +95,15 @@ content calendar.
 - Auto-post bug sends the wrong language to the wrong account:
   schedule as drafts and review.
 - Tool licence ignored for a commercial client.
+
+## Choosing
+
+Deepened 2026-12-14.
+
+- A layout repeated ten times or more with new data: build the
+  template once and render many; not a hand edit each time.
+- Hooks: written by hand; not generated from data.
+- Arabic and English in one template: test both for length (about
+  20 to 30 per cent apart); not one fixed text box.
+- Near alternative: a template in an editing app for a few versions
+  a month; code only when volume pays for the build.

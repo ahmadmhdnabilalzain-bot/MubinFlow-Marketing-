@@ -663,7 +663,8 @@ Every source used in this pack. Tags in the pack are source ids.
 - retrieved: 2026-12-14
 - tier: P
 - supports: option names, defaults and ranges for minterpolate,
-  framerate, fps and atempo; the frame counts in speed-and-time were
+  framerate, fps, atempo and the subtitles filter (shaping, force_style,
+  original_size, fontsdir); the frame counts in speed-and-time were
   run with FFmpeg 6.1.1 on a test clip
 
 ## S12701
@@ -685,3 +686,277 @@ Every source used in this pack. Tags in the pack are source ids.
 - tier: P
 - supports: event duration 5/6 s minimum and 7 s maximum, two lines at
   most, line-break rules, positioning, currency and brand-name rules
+
+## S14900
+- title: Adapters (OpenTimelineIO documentation)
+- publisher: OpenTimelineIO project
+- url: https://opentimelineio.readthedocs.io/en/latest/tutorials/adapters.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: built-in adapters (otio_json, otiod, otioz); batteries-included
+  list (AAF, ale, burnins, cmx_3600, fcp_xml, maya_sequencer, svg, xges);
+  fcpx_xml listed as an additional adapter
+
+## S14901
+- title: OpenTimelineIO AAF adapter, README and feature matrix
+- publisher: OpenTimelineIO project (GitHub)
+- url: https://github.com/OpenTimelineIO/otio-aaf-adapter
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: AAF read and write of tracks, gaps, markers, nesting,
+  transitions; linear speed read only; effects, CDL, image sequences not
+  supported; needs pyaaf2
+
+## S14902
+- title: OpenTimelineIO FCP X XML adapter, README and feature matrix
+- publisher: OpenTimelineIO project (GitHub)
+- url: https://github.com/OpenTimelineIO/otio-fcpx-xml-adapter
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: FCPXML tracks, audio, gaps, markers, nesting supported;
+  transitions, effects and speed effects not supported
+
+## S14903
+- title: Text to Speech, Create speech (API reference)
+- publisher: ElevenLabs
+- url: https://elevenlabs.io/docs/api-reference/text-to-speech/convert
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: output_format default mp3_44100_128 (codec_rate_bitrate);
+  192 kbps MP3 needs Creator tier and 44.1 kHz PCM/WAV needs Pro tier;
+  default model eleven_multilingual_v2; seed is best effort, not
+  guaranteed; previous_text and next_text for continuity;
+  apply_text_normalization auto, on or off; up to 3 pronunciation
+  dictionaries per request; language_code not supported by multilingual v2
+
+## S14904
+- title: Voice changer, Speech to speech (API reference)
+- publisher: ElevenLabs
+- url: https://elevenlabs.io/docs/api-reference/speech-to-speech/convert
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: voice changer keeps the performance's emotion and timing in
+  another voice; remove_background_noise option; model
+  eleven_multilingual_sts_v2 in the example; enable_logging false gives
+  zero retention
+
+## S14905
+- title: Models (ElevenLabs documentation)
+- publisher: ElevenLabs
+- url: https://elevenlabs.io/docs/overview/models
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: eleven_v4 and eleven_multilingual_v2 for video narration;
+  flash and v4_turbo for real time; Arabic listed for multilingual v2
+  and flash v2.5; the voice changer model list
+
+## S14906
+- title: HyperFrames README
+- publisher: HeyGen (GitHub)
+- url: https://github.com/heygen-com/hyperframes
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Apache 2.0 open source; HTML, CSS and seekable animation to
+  deterministic MP4; renderer seeks each frame in headless Chrome and
+  encodes with FFmpeg; Node.js 22.19 or later and FFmpeg required;
+  compares itself with Remotion (React, source-available licence)
+
+## S14907
+- title: Remotion documentation, creating a project and rendering
+- publisher: Remotion
+- url: https://www.remotion.dev/docs/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: videos built as React code; server-side, client-side and
+  Lambda rendering; an OpenTimelineIO section; a separate commercial
+  licence page (terms not read here)
+
+## S16700
+- title: Remotion documentation, License & Pricing
+- publisher: Remotion AG
+- url: https://www.remotion.dev/docs/license/pricing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Free licence: individuals and companies of up to 3 people; Company
+  licence from 4; Creators USD 25 a month per seat; Automators USD 0.01 a
+  render, USD 100 a month minimum; Enterprise from USD 500 a month
+
+## S16701
+- title: Remotion documentation, License FAQ
+- publisher: Remotion AG
+- url: https://www.remotion.dev/docs/license/faq
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: agency delivering only a finished file: only the agency's
+  headcount counts; client owning or running the project: headcounts add;
+  hired studios and contractors add; free licence needs no contact and has no
+  feature limit; commercial use allowed unless selling Remotion itself; render
+  telemetry rules
+
+## S16702
+- title: Remotion documentation, 5.0 license changes
+- publisher: Remotion AG
+- url: https://www.remotion.dev/docs/license/5-0-changes
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: from Remotion 5.0 contractors and founders count in headcount;
+  Automators must report usage; automatic billing optional; staying on 4.0 is
+  allowed
+
+## S16703
+- title: Premiere, Sequence settings reference
+- publisher: Adobe
+- url: https://helpx.adobe.com/premiere/desktop/edit-projects/change-clip-sequence/sequence-settings-reference.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: editing mode, timebase 24, 25, 29.97, frame size maximum 10,240 x
+  8,192, preview format default ProRes 422 LT, maximum bit depth and render
+  quality, composite in linear colour; page dated 7 Jan 2026
+
+## S16704
+- title: Premiere, Export AAF files
+- publisher: Adobe
+- url: https://helpx.adobe.com/premiere/desktop/render-and-export/export-files/export-aaf-files.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: AAF export dialog: mixdown video DNxHD or DNxHR MXF, tape sources,
+  breakout to mono, embed or separate audio, handle frames; tested with Avid
+  only; merged clips unsupported; Windows embedded AAF over 2 GB fails; page
+  dated 18 Aug 2026
+
+## S16705
+- title: Premiere, Export a project as an EDL file
+- publisher: Adobe
+- url: https://helpx.adobe.com/premiere/desktop/render-and-export/export-files/export-a-project-as-an-edl-file.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: CMX 3600; best with one video track, two stereo audio tracks, no
+  nests; 32-character names option; merged clips export as separate clips;
+  page dated 7 Jan 2026
+
+## S16706
+- title: Premiere, Export a project as a Final Cut Pro XML file
+- publisher: Adobe
+- url: https://helpx.adobe.com/premiere/desktop/render-and-export/export-files/export-a-project-as-a-final-cut-pro-xml-file.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: FCP XML opens in Final Cut Pro 7 or earlier, or via a third-party
+  tool in Final Cut Pro X; merged clips become nests; pan, gain and level may
+  not transfer; translation log; page dated 26 Nov 2026
+
+## S16707
+- title: Premiere, Configure ingest settings and Ingest and proxy workflow
+- publisher: Adobe
+- url: https://helpx.adobe.com/premiere/desktop/organize-media/ingest-proxy-workflow/configure-ingest-settings.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: ingest options copy, transcode, create proxies, copy and create
+  proxies; primary and proxy destination; .epr presets; Premiere proxies do
+  not work with After Effects proxies; Dynamic Link and Audition editing
+  unsupported in proxy workflows
+
+## S16708
+- title: Premiere, Create a multi-camera source sequence
+- publisher: Adobe
+- url: https://helpx.adobe.com/premiere/desktop/edit-projects/set-up-multi-camera-sequences-for-editing/create-a-multi-camera-source-sequence.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: sync by in points, timecode, audio or clip marker; offset audio
+  -100 to +100 frames; audio modes Camera 1, All Cameras, Switch Audio; up to
+  32 channels; Processed Clips bin
+
+## S16709
+- title: Premiere, Overview of export settings
+- publisher: Adobe
+- url: https://helpx.adobe.com/premiere/desktop/render-and-export/export-files/overview-of-export-settings.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: basic video, encoding, HDR10 metadata, CBR and VBR 1 or 2 pass;
+  page dated 18 Aug 2026
+
+## S16710
+- title: DaVinci Resolve 21 Reference Manual (July 2026)
+- publisher: Blackmagic Design
+- url: https://documents.blackmagicdesign.com/UserManuals/DaVinci_Resolve_21_Reference_Manual.pdf
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: timeline frame rate fixed once media is in the pool; mixed frame
+  rate format per source editor; proxy and optimised media resolution and
+  format; export of AAF, XML, EDL, DRT; Generate New AAF discards unsupported
+  effects
+
+## S16711
+- title: Final Cut Pro User Guide, optimised and proxy media, import settings,
+  XML
+- publisher: Apple
+- url: https://support.apple.com/guide/final-cut-pro/create-optimized-and-proxy-files-verb8e5f6fd/mac
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: optimised is ProRes 422; proxy is ProRes 422 Proxy or HEVC at 100,
+  50, 25 or 12.5 percent or 3840 x 2160, 1920 x 1080, 960 x 540; FCPXML
+  current plus two earlier versions; version 1.10 and later writes .fcpxmld
+  bundles; also the import-settings and use-XML pages
+
+## S16712
+- title: Avid Knowledge Base, Exchanging Sequences with DaVinci Resolve
+- publisher: Avid
+- url: https://kb.avid.com/pkb/articles/en_US/Knowledge/Exchanging-Sequences-with-DaVinci-Resolve
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: two routes by AAF: AMA-linked sources or rendered MXF; Resolve
+  renders DNxHR with the Avid AAF preset; graded MXF go in Avid
+  MediaFiles\MXF; rebuild the database files; page undated
+
+## S16713
+- title: Avid High-Resolution Workflows Guide (2019)
+- publisher: Avid
+- url: https://resources.avid.com/SupportFiles/attach/High_Res_WorkflowsGuide.pdf
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: DNxHR LB, HQ, HQX, 444; DNxHD 36 for HD offline; reel ID always
+  assigned; Tape Name and Camroll; copyright 2019, so an old edition
+
+## S16714
+- title: Frame.io Knowledge Base, uploading, file types and Premiere V4 panel
+- publisher: Adobe Frame.io
+- url: https://help.frame.io/en/articles/9101026-uploading-your-media
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: web upload up to 500 assets, 250 folders, 10 folders deep, 10
+  queued jobs; asset limit 5 TB; V4 panel built into Premiere 25.6 and later;
+  comments sync to markers; version stacking; V3 accounts not supported in the
+  panel
+
+## S16715
+- title: DaVinci Resolve product page (version 21, free and Studio)
+- publisher: Blackmagic Design
+- url: https://www.blackmagicdesign.com/products/davinciresolve
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Resolve 21 current; Studio USD 295; free version works with
+  8-bit formats to 60 fps and UHD 3840 x 2160; Studio adds 10-bit to 120
+  fps, resolutions beyond 4K and the Neural Engine tools

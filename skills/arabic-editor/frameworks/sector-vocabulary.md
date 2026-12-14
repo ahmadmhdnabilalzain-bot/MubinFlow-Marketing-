@@ -119,3 +119,64 @@ to the medical director.
 
 - Treating a sector word as style, then publishing a promise.
 - Paraphrasing a legal term to make it smoother.
+
+## What the authorities' own pages say (read 2026-12-14)
+
+- **VAT.** A zero-rated supply is still taxable, at zero per cent, so
+  the supplier keeps the right to recover input tax; an exempt supply
+  is outside the tax and the supplier cannot recover input tax on its
+  costs. The Federal Tax Authority's Arabic guides are published on
+  u.ae under VAT guidelines, one titled for zero-rated supplies.
+  [S13716] Copy that says "معفى" (exempt) for a zero-rated item
+  states a different legal position: level 2. The standard rate
+  quoted on the Ministry of Finance page is five per cent; a rate
+  in copy carries the date read. [S13716] [unverified: the
+  differences were read through a search summary]
+- **Health advertising.** The Ministry of Health and Prevention
+  (MOHAP) is the competent authority; a health advertisement needs
+  its approval, and its monitoring page lists as violations an
+  advertisement without approval or licence and one without a licence
+  number or expiry date. [S13717] A press report of November 2026
+  names the Emirates Drug Establishment as the body to approve medical
+  product advertisements and says influencer endorsement of medical
+  products is prohibited; the governing statute is given two ways
+  by two law firms (Federal Law 8 of 2019, Federal Decree-Law 38 of
+  2024). [S13717] [unverified] Consequence for the editor: an Arabic
+  health line carries its licence number and date when the surface is
+  regulated, and the Arabic is checked against the approved English.
+  Within Dubai Healthcare City a separate regulator's approval comes
+  first. [S13717]
+
+## Method for a sector pass
+
+1. Name the sector of every line (health, finance, tax, food).
+2. Mark each listed word and each claim word (guarantee, cure, zero,
+   halal, organic).
+3. Check the word against the client's document: licence, certificate,
+   product name as registered, rate letter.
+4. Rewrite to the plain form; send the claim question to the account
+   manager with the English.
+5. Never approve a claim the Arabic strengthens beyond the English.
+
+## More traps
+
+- **Strengthening in translation**: "may help" as "يعالج" (treats).
+- **Hedging lost**: "results vary" dropped as clutter.
+- **Product names**: a registered name is never "improved"; a
+  licence's spelling stands even where this list objects.
+- **Tax words used loosely**: "بدون ضريبة" (without tax) for a
+  zero-rated item, or for a price that includes tax.
+- **A halal or organic mark without a certificate** on file.
+- **Currency**: the dirham symbol and the code differ; see numerals.
+
+## Choosing: the plain word, the licensed word or the claim route
+
+- Word is a licence name or registered product: keep it exactly.
+  Why not the list's preferred word: the licence is the legal text.
+- Word promises or guarantees a result: replace with the hedged
+  form. Why not keep with a disclaimer: the headline is read, the
+  disclaimer is not.
+- Tax status in doubt: ask for the client's tax adviser's wording.
+  Why not decide: zero-rated and exempt differ in law.
+- Claim needs approval: stop and route it; the Arabic is not
+  released ahead of the approval. Why: the approval is the client's.

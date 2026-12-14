@@ -1,5 +1,8 @@
 # Playbook: manage the portfolio
 
+Verified: 2026-12-14 against [S15500] (blameless review), [S15501] (update
+time and templates) and [S15502] (risk against appetite).
+
 Trigger: the monthly review, a renewal 90 days away, a client above the
 concentration cap, a client with a weak delivery margin, or a client who
 misbehaves.
@@ -98,3 +101,14 @@ scorecard.
 ## Effort
 
 45 minutes monthly; half a day each quarter for the full portfolio.
+
+## Choosing
+
+Pick the action by the account's position [judgment].
+
+- Grow fits an account that is profitable and well served.
+- Re-package fits one that is profitable but drifting in scope.
+- Reshape or end, with an alternative offered, fits one that loses
+  money after a fair re-cost (4gi). Near alternative: raise the
+  multiplier. Why not: the price is the sheet times five.
+- Trap: one account over a quarter of revenue. Treat as a risk.

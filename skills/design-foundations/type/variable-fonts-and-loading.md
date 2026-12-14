@@ -79,3 +79,39 @@ catalogue (Plex, Mada, Reem Kufi, Source Sans 3, Playfair Display,
 Scheherazade New, Lora, Merriweather, Readex Pro and more) follow this.
 Default: serve the Google-hosted files or the full WOFF2; if you subset
 a Reserved-Font-Name family, change its internal family name too.
+
+## Read today (2026-12-14)
+
+- `font-display` periods: `auto` gives a short block period and an
+  infinite swap period; `swap` an extremely small block and infinite
+  swap; `fallback` an extremely small block and a short swap;
+  `optional` an extremely small block and no swap, so a font that
+  arrives late is not used on that view [S16003].
+- MDN on variable fonts: five registered axes (weight, width, slant,
+  italic, optical size); custom axes are upper case in
+  `font-variation-settings`, and setting one axis there means
+  redeclaring all of them, so prefer `font-weight`, `font-stretch` and
+  `font-optical-sizing` where a property exists [S16011].
+
+## Choosing
+
+- Variable or static: variable for three or more weights or any width
+  or optical-size axis; static for one or two weights, and for faces
+  that ship static only. Weigh the file: a variable Arabic face can cost
+  more than two statics.
+- `swap` or `optional`: `swap` for body text where brand type matters
+  and a late swap is acceptable once the fallback metrics match;
+  `optional` for display faces, second-weight files and slow-network
+  audiences, where no shift at all matters more than the brand face on
+  the first view. [judgment]
+- Self-host or Google-hosted: self-host with long cache when the
+  licence and the speed budget are under your control; the Google API
+  when subsetting by script is wanted without a build step.
+- Preload: only the one or two files the first screen needs; a preload
+  of a file the page might not use wastes the first fetch.
+- Subset: by script with `unicode-range`; never subset a face with a
+  Reserved Font Name without renaming it.
+
+Traps: preloading all weights; a fallback with no metric override
+shifting the heading; `font-variation-settings` overriding the weight
+set by `font-weight`; testing only on a fast connection.

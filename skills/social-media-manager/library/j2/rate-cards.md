@@ -64,3 +64,38 @@ State in the brief why the choice fits and why the nearest does not.
 
 Median of 10 posts; three live quotes; rights priced separately; fee in
 dirhams with VAT; counter-offer reasoned in writing.
+
+## Platform facts that move a fee (read 2026-12-14)
+
+- Paid use needs the creator's per-post permission on Meta
+  partnership ads [S15011]; price it as a rights uplift per use, with
+  its own period, not inside the post fee.
+- A creator whose post must carry the brand's approved tag adds
+  coordination: the label shows without the brand name until the brand
+  approves [S15005]. Allow a day for it in the timeline.
+
+## Advanced method: the quote grid
+
+Collect three quotes into a grid with the same lines (work, audience
+median views, organic rights, each paid use with period, exclusivity,
+revision count, label and approval steps, payment terms). The middle
+total sets the band; the cost per expected view (fee over the median of
+the last ten posts' views) ranks them. A quote that omits a line is
+asked for it. Rates here are method starting points; quotes on the day
+replace them.
+
+## Traps
+
+- Quoting from a viral outlier.
+- Comparing creators of different sizes.
+- A rights uplift not tied to a period.
+- A gifted deal with no disclosure.
+- Negotiating a bundle discount before rights are set.
+
+## Choosing (additional)
+
+- A reach job: pay on expected views. Not on followers.
+- A unique talent with no peers: depart from the three-quote rule and
+  say so. Not a guess.
+- A client's own ambassador card: a short grid with tiers. Not a
+  creator tariff.

@@ -61,3 +61,11 @@ cards with icons and a logo strip.
 - Put one word of a headline in a contrasting italic to carry the meaning.
 - Tell the reader how long the story is and offer a short film as the other
   path.
+
+## Suits and does not suit
+
+- Suits: a software product explained as a labelled 3D model with a short film
+  as the other path
+- Does not suit: a simple tool; the model must be labelled, not ornament
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

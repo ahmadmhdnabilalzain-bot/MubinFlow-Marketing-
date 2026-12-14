@@ -1,6 +1,7 @@
 # Platform steps: reply, hide, delete, report and limits per platform
 
-Verified: 2026-12-10
+Verified: 2026-12-14 (Instagram, Google Business and WhatsApp lines
+re-read; Facebook, TikTok, X and LinkedIn menus as marked)
 
 ## When to use
 
@@ -36,7 +37,8 @@ the day.
 - Hide: hiding a comment keeps it visible to the author and their
   friends only; delete removes it for all; ban or block stops the
   person commenting. Hide is the first tool because it avoids a fight.
-  [unverified: Facebook Help did not load as text]
+  [unverified: Facebook Help did not load as text; retried 2026-12-14,
+  still "page isn't available" through the render tool, S19307]
 - Report: report the comment or the profile from its menu; for a fake
   Page use the impersonation report from the Page's menu. A person
   files it; log the time and the reference. [unverified]
@@ -57,6 +59,18 @@ the day.
   broadcast. [S26]
 - Report: a person reports a comment, account or message in the app;
   the hidden-words filter hides matches and misspellings. [S15]
+- Hide by hand: only on your own posts, only in the iOS or Android app;
+  only the author and the account see a hidden comment; View hidden
+  comments at the foot of the thread unhides. A person does it, not the
+  connector's menu. [S19300]
+- Restrict: from a comment, a chat, a profile or Settings. The person's
+  new comments show only to them until Approve; their chat moves to
+  Message Requests; no notice reaches you. Restrict before block for a
+  heckler who is a customer. [S19302]
+- Spam folder: Messages, requests, Spam; Delete all or open a thread and
+  Accept to move it to the main inbox; senders you already connect with
+  are never hidden. A report is anonymous, except for intellectual
+  property. [S19301]
 - Limit: a message request from a non-follower sits in Requests.
 
 ## TikTok
@@ -138,12 +152,29 @@ the day.
 
 - Reviews: reply, edit or delete your reply, report a review once,
   appeal once. See [reviews](../playbooks/reply-to-reviews.md). [S7][S8]
+- Reply timing: a reply is checked first, usually within 10 minutes and
+  sometimes up to 30 days; the reviewer is told and may edit the review
+  after, which moves its date. Tell the client a reply is not instant.
+  [S19306]
+- Report status in the Reviews Management Tool: Decision pending;
+  Report reviewed - no policy violation (appeal once, up to 10 reviews
+  in one go); Escalated - check your email. A report is for a policy
+  break, never for disagreement. [S19303]
+- Extortion: its own form, only for a direct demand for money or
+  favours; evidence is dated screenshots with the sender's contact,
+  links to each review and first-seen dates. [S19304]
 - YouTube: hold, block words, hide users, pause comments. [S6]
 
 ## WhatsApp
 
 - Reply inside 24 hours; templates outside; opt-in and opt-out. [S4][S5]
   Cost and AI rules: [WhatsApp economics](whatsapp-economics-and-policy.md).
+- Block and report: a person blocks a contact, business or unknown number
+  from the chat, with a tick to report as well. A report sends WhatsApp
+  up to five last messages and call basics; the other party is not told.
+  A group cannot be blocked: leave it and block the admin. Blocking
+  high volumes of unknown messages is a separate advanced setting.
+  [S19305]
 
 ## Report step, same on every platform
 

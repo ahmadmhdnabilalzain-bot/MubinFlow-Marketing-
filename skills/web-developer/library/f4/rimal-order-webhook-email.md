@@ -80,3 +80,15 @@ Fridays.
 - Approve the DNS records for the orders subdomain.
 - Approve the provider's volume price if the plan changes (owner).
 - Confirm the Arabic wording of the subject line (copywriter).
+
+## Choosing
+
+- **Theme plus one serverless receiver, or a rebuild**: the receiver
+  when the defect is a missing once-only guarantee and the merchant
+  edits daily; a rebuild only when a requirement exceeds the theme.
+- **Connector, or code**: code here, because a connector gives no
+  once-only guarantee, which is the defect.
+- **Idempotency**: a unique index on the event id and a send key of
+  order id plus template version.
+- **Does not fit**: a store with a handful of orders a week; a
+  platform notification is enough.

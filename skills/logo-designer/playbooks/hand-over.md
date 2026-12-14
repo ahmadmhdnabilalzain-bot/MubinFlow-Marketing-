@@ -65,3 +65,32 @@ The delivery folder and the hand-over message.
 ## Effort
 
 Half a day.
+
+## Choosing
+
+- Folder by use (print, screen, app, social, source): fits clients with
+  a designer or printer who picks a file. Near alternative, one flat
+  folder: why not, a printer then opens a PNG for a sign.
+- Plain-language read-me first: fits a client with no designer. A
+  technical manifest only: fits an agency that will rebuild the files.
+- A call to walk the folder: fits a client whose approver is not the
+  person who will use the files. Not needed where a designer receives.
+- Source files: SVG and PDF masters are the source; the decision data is
+  internal. Say it before the client asks.
+
+## What the file lists add, read 14 Dec 2026
+
+- A marketplace help page lists the usual final file set of a logo job
+  [S7]; use it as a floor, not a ceiling, and add what the usage list
+  needs.
+- Hand over the licence lines of every font with the files, and the OFL
+  text where a face is open [S8314].
+- The client's agent files the trade mark; the hand-over carries our
+  note only ([trade mark hand-over](../frameworks/trade-mark-hand-over.md)).
+
+## More traps
+
+- A manifest that lists files that were renamed after hashing.
+- The licence texts left out because "the font is free".
+- A hand-over to the wrong person: the approver named in the brief
+  receives; others are copied by the approver.

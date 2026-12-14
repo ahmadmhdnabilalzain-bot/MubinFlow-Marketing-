@@ -1,5 +1,7 @@
 # Playbook: a site move and the redirect map
 
+Verified: 2026-12-14.
+
 Trigger: any change of URLs: replatform, redesign, domain or language
 restructure. Pair this with [migration](migration-protection.md),
 which owns launch, monitoring and rollback; this file owns the map.
@@ -39,7 +41,7 @@ grade.
 5. Decide the no-match rows. Retired content goes to the closest
    relevant page, or answers 410. Never send many unlike pages to the
    home page: Google may read mass redirects to the home page as soft
-   404s [S12][S5].
+   404s [S12207][S12214].
 6. Pair the languages. An Arabic URL maps to the Arabic equivalent,
    never to English; if the Arabic page is gone, map to the Arabic
    hub. Then re-run the [hreflang check](hreflang-pairs.md) on the new
@@ -47,7 +49,7 @@ grade.
 7. Rules for the developer: server-side permanent redirect, one hop,
    no chains, parameters and uppercase variants covered, images and
    downloads that earn traffic or links mapped too. Keep them at least
-   a year [S12].
+   a year [S12207].
 8. Test the map before launch (the package's `checkRules` rejects
    loops, chains, self-moves and one address with two targets): crawl the old
    list against staging and
@@ -61,8 +63,10 @@ Source: Google's site-move guide [S12207].
 - Permanent redirects (301 and its equivalents) do not lose
   PageRank; do not delay a move for fear of link loss.
 - Expect ranking to fluctuate while Google recrawls: a few weeks or
-  more for a medium site, longer for a large one. Moving in sections
-  is allowed and lowers the blast radius.
+  more for a medium site, longer for a large one. Google
+  recommends moving a small or medium site all at once, which helps
+  its systems detect the move sooner; a large site may move in
+  sections, or one test section first, which eases monitoring and fixes.
 - Keep redirects at least a year; for users, consider keeping them
   indefinitely, but update your own internal links so they do not
   depend on them.
@@ -170,7 +174,7 @@ Weight is clicks a month, then referring domains where they matter.
 ## Expired listings: 410 or the parent
 
 Sending 320,000 expired listings to the home page is a mass redirect to
-an unrelated page, which Google may treat as a soft 404. [S5][S12] Decide
+an unrelated page, which Google may treat as a soft 404. [S12214][S12207] Decide
 by rule, per listing, from data the site holds:
 
 - Redirect to the parent area page (301) only while a close match
@@ -181,7 +185,7 @@ by rule, per listing, from data the site holds:
   live listings, dates), so a script can apply it.
 - Otherwise answer 410 with a short page that shows the listing is
   gone and offers three live alternatives. A 404 and a 410 are close in
-  effect; 410 states the intent. [S5]
+  effect; 410 states the intent. [S12214]
 - Never redirect to the home page, and never redirect expired listings
   to a different area or type.
 - Keep a count: how many fall to each branch, and review the share
@@ -196,4 +200,4 @@ redirect, a full pass needs about 3.6 days of every request, and in
 practice 3 to 6 weeks because the rest of the site keeps its share. Say
 so in the forecast; submit sitemaps split by template, each under 50,000
 URLs and 50 MB uncompressed, so 380,000 active listings need 8 files
-or more, and keep each `lastmod` true. [S3]
+or more, and keep each `lastmod` true. [S12211]

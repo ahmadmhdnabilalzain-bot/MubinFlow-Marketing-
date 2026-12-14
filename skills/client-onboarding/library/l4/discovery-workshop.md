@@ -65,3 +65,10 @@ section, and the open items list.
 The senior voice leads; solved by silent writing first. No
 decider; the outputs are advice. Too many exercises; drop the brand
 words before the goal ladder.
+
+## Choosing
+
+- Disagreement between deciders: run the workshop.
+- A single decider: use the interview.
+- Remote attendees: shorten to two sessions of ninety minutes.
+- Arabic-first group: facilitate in Arabic, with an English record.

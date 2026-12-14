@@ -237,10 +237,10 @@ After the piece exists:
   [routes-and-lists-2](catalogue/routes-and-lists-2.md),
   [scroll-1](catalogue/scroll-1.md), [scroll-2](catalogue/scroll-2.md),
   [scroll-3](catalogue/scroll-3.md), [type-1](catalogue/type-1.md),
-  [type-2](catalogue/type-2.md),
-  [canvas-and-3d-1](catalogue/canvas-and-3d-1.md),
-  [canvas-and-3d-2](catalogue/canvas-and-3d-2.md),
-  [video-1](catalogue/video-1.md), [video-2](catalogue/video-2.md).
+  [type-2](catalogue/type-2.md), [3d-1](catalogue/canvas-and-3d-1.md),
+  [3d-2](catalogue/canvas-and-3d-2.md),
+  [video-1](catalogue/video-1.md), [video-2](catalogue/video-2.md),
+  [vendor-reads](catalogue/vendor-reads.md): browser support, by kind.
 
 Pointed to, never restated: title timing and Arabic lettering
 ([video-editing](../video-editing/SKILL.md)); flashing and screen

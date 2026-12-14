@@ -144,3 +144,40 @@ rate conversion in a branch dropped or duplicated a frame.
   MP4: it produces a broken file. The protocol joins the bytes of
   the files (the docs call it a physical concatenation), so only
   transport streams survive it [S11][S39].
+
+## Advanced: what a bad join does silently (2026-12-14)
+
+Deepened on `ffmpeg 6.1.1-3ubuntu5`; the concat demuxer's options
+are in the formats manual [S13903].
+
+Test: `a.mp4` (1920x1080) and a 1280x720 copy of it joined with the
+concat demuxer and `-c copy`. The command succeeded and the probe
+reported 1920x1080 with 250 frames, but a frame-level probe found
+124 frames at 1920x1080 and 124 at 1280x720 in the one stream.
+Players handle that differently: some resize, some freeze, some
+show green. The success exit code proves nothing.
+
+- Check a join before copying: probe each part for codec, size,
+  fps, pixel format, time base and audio rate; any difference means
+  a re-encode (the filter `concat`, joining-concat.md above).
+- Per-frame check after a join: `-show_entries frame=width,height`
+  piped to `sort | uniq -c` must show one size.
+- With `-safe 0` the list file may point to any path; quote
+  untrusted names or build the list in code.
+- `-c copy` joins keep each part's keyframes, so a join is as
+  seekable as its parts.
+
+Trap: an A/B pair of one platform's exports with a different
+colour tag. The copy join works and the second half shifts colour;
+probe the tags too.
+
+## Choosing
+
+- Identical parts from the same encode (segments, a split master):
+  concat demuxer with copy; not the filter, which re-encodes.
+- Parts from different sources or sizes: `concat` filter after
+  normalising each input; not the demuxer.
+- Joining with a dissolve: `xfade` (transitions-xfade-acrossfade.md);
+  not concat, which is a hard cut.
+- Near alternative: join image sequences by numbering them into one
+  folder, then encode once; no generation loss.

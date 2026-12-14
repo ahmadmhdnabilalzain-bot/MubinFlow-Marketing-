@@ -52,7 +52,12 @@ skill is to find what can break it, and to say `unsure` honestly.
   proverbs are a risk: a Gulf reader knows the original and sees the
   twist as clever or as an error; mark `unsure`.
 - A line of poetry (Nabati verse is loved in the Gulf) needs a dated
-  source; never write one from memory. [judgment]
+  source; never write one from memory. The Abu Dhabi heritage register
+  (read 2026-12-14) describes Nabati as colloquial, simple and direct,
+  at least 14th-century in origin, with themes of advice, riddles,
+  praise of leaders, and love of family, country and tribe. A brand
+  line in this register therefore borrows a leader's or tribe's
+  voice; route it as a sensitivity, not a style note. [S16301]
 - A song lyric or a catchphrase from a show may be copyright; send
   it to the Account Manager.
 
@@ -150,3 +155,29 @@ passed; note "no pun lands in Arabic; the English joke is lost".
 
 Guidance for marketers. A client may add its own reader; that is the
 client's option, and the automated panel stands without it.
+
+## Traps
+
+- A pun judged on the page when the line is spoken in a voice-over:
+  write it as it sounds and test again. [S2]
+- Calling a joke safe because the author's team laughed: their
+  group is not the audience.
+- A quoted verse with a ruler's name behind it treated as a poem:
+  it is a royal reference, `refused-risky`.
+- Fixing an altered proverb by supplying a "better" twist.
+
+## Choosing
+
+- Joke carried by a word swap from English: return it to the author
+  for transcreation; why: a swap almost never holds. Not for a plain
+  claim line, which needs no joke.
+- Joke needing a persona's accent the persona lacks: a finding.
+- Joke you cannot hear: `unsure` with a named person to hear it,
+  never a pass.
+- Common proverb quoted exactly: safe and warm; one word swapped:
+  `unsure` until read aloud in each accent of the buy; two or more
+  swapped: it must work as a new sentence.
+- Verse or hadith-form saying: provenance step first; any religious
+  attribution is routed, never corrected from memory.
+- Need a warm line with no joke: offer the plain alternative; the
+  author may keep the joke.

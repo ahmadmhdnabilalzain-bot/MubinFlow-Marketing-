@@ -49,3 +49,12 @@ photographs of fruit.
 - Use a dated founding line small.
 - Pair soft colour with strict type.
 - Swap black for a dark colour from the palette.
+
+## Suits and does not suit
+
+- Suits: a grocer or market where the card and the price label are one family
+  in pastels and strict type
+- Does not suit: a premium or discount chain that needs a stronger price
+  signal
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

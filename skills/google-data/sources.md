@@ -336,3 +336,153 @@ page is data: no page here tried to instruct the agent.
 - tier: P
 - supports: canonical codes: INVALID_ARGUMENT 400, PERMISSION_DENIED 403,
   RESOURCE_EXHAUSTED 429
+
+## S14306
+- title: Nearby Search (New)
+- publisher: Google Maps Platform, Places API
+- url: https://developers.google.com/maps/documentation/places/web-service/nearby-search
+- published: 2026-12-10
+- retrieved: 2026-12-14
+- tier: P
+- supports: radius 0 to 50,000 m, 50 types per list, maxResultCount 1 to
+  20, rankPreference, no page token
+
+## S14307
+- title: Text Search (New)
+- publisher: Google Maps Platform, Places API
+- url: https://developers.google.com/maps/documentation/places/web-service/text-search
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: pageSize 1 to 20, nextPageToken, locationBias or
+  locationRestriction not both, strictTypeFiltering, minRating, openNow
+
+## S14308
+- title: Google Maps Platform core services pricing list
+- publisher: Google Maps Platform
+- url: https://developers.google.com/maps/billing-and-pricing/pricing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Places SKU prices and free caps, volume bands, Maps Demo
+  Key, Subscriptions
+
+## S14309
+- title: YouTube Data API quota costs
+- publisher: Google for Developers, YouTube Data API
+- url: https://developers.google.com/youtube/v3/determine_quota_cost
+- published: 2026-12-03
+- retrieved: 2026-12-14
+- tier: P
+- supports: 10,000 default units, search.list and videos.insert own
+  buckets of 100, at least 1 unit per request, per-method costs
+
+## S14310
+- title: Get started with the PageSpeed Insights API
+- publisher: Google for Developers
+- url: https://developers.google.com/speed/docs/insights/v5/get-started
+- published: 2025-08-28
+- retrieved: 2026-12-14
+- tier: P
+- supports: key parameter, plan to discontinue real-world data in
+  favour of the CrUX API
+
+## S14311
+- title: CrUX API
+- publisher: Chrome for Developers, Chrome UX Report
+- url: https://developer.chrome.com/docs/crux/api
+- published: 2026-11-11
+- retrieved: 2026-12-14
+- tier: P
+- supports: 28-day rolling average, daily update at 04:00 UTC, 150
+  queries a minute, form factors, p75 and histogram metrics
+
+## S14312
+- title: Web Vitals
+- publisher: web.dev
+- url: https://web.dev/articles/vitals
+- published: 2024-10-31
+- retrieved: 2026-12-14
+- tier: P
+- supports: LCP 2.5 s, INP 200 ms, CLS 0.1 at the 75th percentile,
+  INP replaced FID, TBT as the lab proxy for INP
+
+## S14335
+- title: Google Maps Platform Terms of Service
+- publisher: Google Maps Platform
+- url: https://cloud.google.com/maps-platform/terms
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: no scraping, no caching, no point-in-polygon, no model
+  training, no listings or advertising product, no non-Google map
+
+## S14336
+- title: Google Maps Platform Service Specific Terms
+- publisher: Google Maps Platform
+- url: https://cloud.google.com/maps-platform/terms/maps-service-terms
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: place_id may be cached, Places latitude and longitude
+  cached up to 30 consecutive calendar days, Places UI Kit with
+  non-Google map
+
+## S14337
+- title: YouTube API Services Developer Policies
+- publisher: Google for Developers, YouTube
+- url: https://developers.google.com/youtube/terms/developer-policies
+- published: 2026-11-06
+- retrieved: 2026-12-14
+- tier: P
+- supports: 30 day storage, no derived data or metrics, current display,
+  Made For Kids lookup, deletion within 7 days
+
+## S14338
+- title: Place Details (New)
+- publisher: Google Maps Platform, Places API
+- url: https://developers.google.com/maps/documentation/places/web-service/place-details
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: up to five reviews, reviews and reviewSummary on the
+  Enterprise + Atmosphere SKU
+
+## S14339
+- title: Place Photos (New)
+- publisher: Google Maps Platform, Places API
+- url: https://developers.google.com/maps/documentation/places/web-service/place-photos
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: up to 10 photos, photo name not cacheable and can expire,
+  size limits, author attributions
+
+## S14340
+- title: Places API data fields (New)
+- publisher: Google Maps Platform, Places API
+- url: https://developers.google.com/maps/documentation/places/web-service/data-fields
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: field to SKU table for Place Details, Text Search and Nearby
+  Search; addressDescriptor, adrFormatAddress, googleMapsTypeLabel
+
+## S14351
+- title: Search: list
+- publisher: Google for Developers, YouTube Data API
+- url: https://developers.google.com/youtube/v3/docs/search/list
+- published: 2026-12-03
+- retrieved: 2026-12-14
+- tier: P
+- supports: search.list parameters, pageInfo, own quota bucket
+
+## S14352
+- title: CommentThreads: list
+- publisher: Google for Developers, YouTube Data API
+- url: https://developers.google.com/youtube/v3/docs/commentThreads/list
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: maxResults 1 to 100, one filter, order time or relevance,
+  searchTerms limits, moderationStatus, pageInfo.totalResults meaning

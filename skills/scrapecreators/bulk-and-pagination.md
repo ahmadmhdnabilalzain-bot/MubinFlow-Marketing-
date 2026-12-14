@@ -1,6 +1,6 @@
 # Bulk and pagination
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 ## The cursor names
 
@@ -86,3 +86,30 @@ in most cases; stop rule 2 ends it. Spend 4 to 8 credits; the second
 page is paid only for a prolific account. The record for an account
 that hit the ceiling says "partial: ceiling reached, oldest item 3
 days old", never "posted 12 times".
+
+## Traps
+
+- Resuming a cursor tomorrow: cursors can expire and depend on the
+  same filters; restart from page one and dedupe by id.
+- A fixed concurrency of 500 to "go faster": the vendor says stay
+  below 500 and keep it steady; timeouts under 30 seconds cut off
+  answers still coming; failed calls cost nothing but waste time.
+- Paging YouTube comments to the end for sentiment: the cap is about
+  1,000 top or 7,000 newest, so a sample is all there is.
+- Counting a stop on "date reached" as complete when the feed is not
+  time ordered (X user tweets, TikTok popular).
+
+## Choosing
+
+- Whole feed or a window: a window (`since` the client's period) for a
+  report; the whole feed only for a first baseline, within the credit
+  ceiling.
+- Parallel or serial: serial per cursor chain (each page needs the
+  last cursor); parallel across handles at a steady, low concurrency
+  for the agency's volume.
+- Cache or fresh pages: cache for rivals read monthly; fresh for the
+  client's tracked posts.
+- Stop and report or continue past a duplicate page: stop; a looping
+  source is a fault to name, not data.
+- Not suited: pulling comments to the end for a count; use the
+  displayed total with its caveat.

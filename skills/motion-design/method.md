@@ -1,5 +1,7 @@
 # The method for motion and type
 
+Verified: 2026-12-14
+
 Read once an idea is chosen and a motion piece or a kinetic-type piece
 is to be made, by code or by a film model, and you need to know not
 only what to do but why it works. This file is the spine. The detail sits in the
@@ -144,3 +146,16 @@ Detail on each is in [method-routes-and-faults.md](method-routes-and-faults.md).
   will accept it.
 - It does not ask a model for words, marks, numbers or Arabic; those
   are set in code from the client's files.
+
+## Choosing
+
+- The five layers in order: fits any new piece. For a one-element
+  fix start at the layer that is wrong, not at layer one.
+- Numbers from the pack against numbers from the reference: use the
+  pack's numbers by default; use a reference's numbers when the client
+  supplied one and the brief says match it, and note the departure.
+- Thin method (spec plus checks) against the full route: thin fits a
+  template; full fits a hero piece. Never skip the checks.
+
+Traps: starting at layer five (polish) before layer two (hierarchy)
+holds; reading the samples as rules; changing two layers at once.

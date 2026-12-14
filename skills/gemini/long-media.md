@@ -107,3 +107,17 @@ over a few minutes [S4].
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+
+Re-read 2026-12-14 [S17411][S17416]: Gemini 4 input, thinking and
+output share 1,048,576 tokens; a foreground call returns up to
+65,536 output tokens; more needs `background` or client hops.
+
+- A 10-minute film summary: one foreground call, `high` thinking.
+- A 2-hour recording transcript: split by time ranges, then merge;
+  do not ask for it in one answer.
+- A long report beyond 64K tokens: long decode, background mode,
+  `store: true` [S17416].
+- Not suited: long decode for latency-bound work; it can run for
+  minutes [S17416].

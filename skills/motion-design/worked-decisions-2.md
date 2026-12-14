@@ -1,5 +1,7 @@
 # Worked decisions, seven to twelve
 
+Verified: 2026-12-14
+
 Read with [worked-decisions.md](worked-decisions.md) when a situation
 is unclear. Each case: situation, the junior alternative, the senior
 call with numbers, why the junior is worse, the evidence. Fictional
@@ -147,3 +149,13 @@ web page is 124 MB.
 
 **Evidence.** File data show an alpha pixel format; composite over
 white and magenta and measure edge strips; file sizes.
+
+## Choosing
+
+Use the six cases as precedents when a new brief matches: serious
+brand asked for more energy (7), a call-to-action overshoot (8), a
+key fringe (9), a screen swap on a hand-held shot (10), cut or whip
+(11), a lower third for two media (12). Each fits a brief with the same
+conflict; none fits a brief that differs in brand register or
+platform. When no case matches, run the six questions in
+[two candidates](two-candidates.md) and write a new case. [judgment]

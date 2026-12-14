@@ -100,3 +100,12 @@ and the next date per row, sent as one view.
 - Eight owners, no plan. Detect: two workstreams state different dates.
 - A release ahead of approval. Detect: no approval ID in the ticket.
 - PR with no owner. Detect: a press note with no named approver.
+
+## Choosing
+
+- Three or more channels: one campaign brief and one calendar; the
+  account manager owns the thread.
+- Two channels: the normal weekly update is enough.
+- One channel: use its own playbook.
+- A channel slips: re-plan in the shared calendar the same day; do not
+  absorb the delay in silence.

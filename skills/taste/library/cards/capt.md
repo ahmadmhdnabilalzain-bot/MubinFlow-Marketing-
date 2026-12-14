@@ -49,3 +49,12 @@ like every other app.
 - A deboss turns a printed shape into something to press.
 - Give digital start-ups warm paper to balance the screen.
 - Place the mark off-centre and let the name stay small.
+
+## Suits and does not suit
+
+- Suits: a tech start-up whose product has one universal control (record,
+  play, send) that can become a pressed physical dot
+- Does not suit: a firm whose product has no single icon; a debossed dot needs
+  thick uncoated board
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

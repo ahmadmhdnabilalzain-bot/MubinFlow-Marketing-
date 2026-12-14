@@ -1,5 +1,9 @@
 # Tool selection and renewal calendar
 
+Verified: 2026-12-14. Seats, data terms and exit routes are checked from
+the vendor's own terms on the day; the personal data basis is
+[S15515]. Limits and scores are house rules [judgment].
+
 Use when someone asks for a new tool, a renewal is near, or the stack
 feels bloated. Do not use it to evaluate a client's tools.
 
@@ -101,3 +105,28 @@ what a client approved and when. Before any switch:
 A cheap tool with no API or export becomes costly when the process
 grows. A free tool with unclear data terms is not free. A sprawling
 stack is not fixed by buying a suite; first remove the duplicates.
+
+## Choosing
+
+Four outcomes for a tool request: extend, buy, self-host open source,
+decline [judgment]. Nothing is bought or hosted without the person
+who holds the spend limit; a hosting or licence cost needs the owner.
+
+- **More than half the job exists in a tool you hold**: Extend it. Why not the
+  others: A second tool doubles the access list.
+- **A job with no tool, an API, exit in a day**: Buy, after a two-week trial.
+  Why not the others: Buying on a demo hides integration cost.
+- **Many seats, a task or time tool, someone to patch a server**: Self-host
+  open source after reading the licence. Why not the others: Unmaintained
+  servers are a risk, not a saving.
+- **No named owner, or no export**: Decline, name the nearest option. Why not
+  the others: An unowned tool is shadow IT.
+
+- Self-host fits a team with a patching owner and a backup that passed
+  a restore. It does not fit a one-person operation: the hosted plan
+  costs less than the owner's hours. Read the licence first: the
+  open-source tool files list what each licence lets a paid agency do.
+- Near alternative: a free hosted tier. Why not: free terms change and
+  data terms are often unclear; check export and region.
+- Trap: scoring only price. Score exit and data first; any 0 there
+  stops the purchase.

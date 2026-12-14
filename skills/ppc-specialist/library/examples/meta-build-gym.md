@@ -42,3 +42,24 @@ Men 18 to 30, interest "gym", a 10 km radius, one boosted post at AED
 
 Cost to the client: AED 2,500 buys likes. The expert build buys about
 360 profile visits a week and a way to ask them back.
+
+## Traps in this case
+
+- **Engagement goal.** Likes from far districts never reach the trial
+  link; profile visits are the nearest countable step.
+- **Profile visit read as a lead.** It is not; the next step is
+  retargeting engagers with a WhatsApp offer.
+- **A 10 km radius.** Catchment is about 4 km; wider spend buys people
+  who will not travel.
+- **Men only.** Narrowing by guess cuts half of members.
+- **Body claims.** No before-and-after or body promises in the
+  creative.
+
+## Choosing
+
+- **Traffic or leads.** Traffic to the profile when the trial link
+  sits there; leads when a form can collect names directly.
+- **Reels first.** Placements are Advantage+ with Reels and Stories
+  first, since Traffic keeps manual choice [S180].
+- **Retarget later.** Add the second ad set when engagers number
+  enough to fund it, not at launch.

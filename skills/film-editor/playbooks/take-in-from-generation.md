@@ -1,6 +1,6 @@
 # Playbook: the hand-off from generation to the timeline
 
-Verified: 2026-12-11
+Verified: 2026-12-14
 
 Read with [take in the assets](take-in-the-assets.md). That playbook is
 the intake; this one says what the generation side hands over, what you
@@ -76,3 +76,16 @@ six counts are answered; every return carries frame numbers.
 - Returning a shot you could have cut around.
 - Asking the maker's tool directly for a retake.
 - Losing a clip because the host deleted it after seven days.
+
+## Choosing
+
+- **Take in** a clip that carries its settings, attempt number and accept
+  rows; **send it back** with the missing item named when any is absent.
+- **Cut around it** fits a fault a cut can hide; **return it** fits one
+  it cannot, in one message to the Creative Director with the frames.
+- **Tell the Director, who decides** when a still with a slow zoom would
+  replace promised motion; swapping silently is rejected.
+- **A preview proxy of held footage** fits the cut; a draft or low-tier
+  pass on a generated shot for client work is never chosen.
+- **Take your own copy on arrival**: the generator deletes files after
+  seven days.

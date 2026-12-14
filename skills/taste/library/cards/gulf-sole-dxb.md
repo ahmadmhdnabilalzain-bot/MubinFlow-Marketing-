@@ -43,3 +43,12 @@ A trainer silhouette and a spray-paint font.
 - A single bar or block can be a brand; test it on the smallest piece.
 - For youth culture, remove finish; do not add it.
 - English only.
+
+## Suits and does not suit
+
+- Suits: youth, streetwear or sneaker culture where a redaction bar is the
+  brand and finish is removed
+- Does not suit: a clinic, bank or heritage brand; a struck-through name reads
+  as a hidden or failed name
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

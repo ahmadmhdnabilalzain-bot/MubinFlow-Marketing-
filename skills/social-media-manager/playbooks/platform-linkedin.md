@@ -1,6 +1,6 @@
 # Playbook: LinkedIn (company page and executive profiles)
 
-Verified: 2026-12-06
+Verified: 2026-12-14 (facts re-read from LinkedIn Help)
 
 ## Trigger
 
@@ -19,14 +19,18 @@ of executives who will post, with their consent in writing.
   article. [S21]
 - Document posts (the carousel format on this network): 100 MB, 300
   pages, formats PDF, PPT, PPTX, DOC, DOCX. [S22]
-- Images: 5 MB each, 1080 px wide recommended, up to 20 in one post.
-  [S23]
-- Page video: 3 seconds to 10 minutes, up to 5 GB, MP4 among the
-  supported types; MOV is no longer supported. The help page was last
-  updated years ago, so test an upload before promising a length. [S24]
+- Images: 5 MB each, at least 552 x 276 px, 1080 wide recommended,
+  ratio 3:1 to 4:5 (wider is centred and cropped), up to 20 in one
+  post; a post carries a link or an image, not both. [S23]
+- Page video: 3 seconds to 10 minutes, 75 KB to 5 GB, 256 x 144 to
+  4096 x 2304, ratio 1:2.4 to 2.4:1, 10 to 60 fps, 192 kbps to 30
+  Mbps; MP4 among the supported types; AVI, QuickTime and MOV are
+  not. The page says it was last updated 4 years ago, so test an
+  upload before promising a length. [S24]
 - Page posts can be scheduled from 1 hour to 3 months ahead; events,
-  multi-photo posts, reshares and polls cannot be scheduled, and a
-  scheduled post cannot be promoted until it is live. [S25]
+  multi-photo posts, reshares, polls, jobs and service posts cannot
+  be scheduled; only a super admin or content admin can schedule; and
+  a scheduled post cannot be promoted until it is live. [S25]
 - LinkedIn says it is upgrading feed ranking with sequence models and
   language models that read what a post is about and how a member's
   interests move; it names profile details and engagement history as

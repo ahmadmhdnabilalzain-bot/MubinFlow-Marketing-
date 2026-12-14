@@ -59,6 +59,40 @@ test from "Check"; choice from "Choosing".
 Trap: stuffing a 1,500-word block above the products to chase a term;
 buyers leave, and the page no longer serves the choice.
 
+
+## Settings read from Google, 2026-12-14
+
+- Faceted URLs: disallow the filter parameters with robots.txt when they
+  need not be indexed; fragments do not affect crawling; canonicals to
+  the unfiltered page may reduce crawl over time; indexable facets need
+  clean URLs, a fixed filter order and 404 for empty sets [S14021].
+- Canonical signals: redirect and rel canonical are strong, the sitemap
+  weak; one canonical per page across methods [S14020].
+- Product markup: merchant listings for pages where people can buy;
+  policies nested under the organisation; variants markup [S14071].
+- Titles: avoid boilerplate titles that vary by one detail; site name at
+  one end [S14069].
+
+## Advanced methods
+
+1. Category tree from demand: list category queries with impressions,
+   build levels only for terms with demand, and cut the rest.
+2. Intro and footer text rule: one short intro above the products and
+   one buying guide below; no keyword wall.
+3. Sort and filter controls as links only if the URL set is designed;
+   otherwise script controls with no crawlable URLs.
+4. Pagination: self-canonical pages with crawlable links; no rel
+   next or prev needed.
+5. Merchandising by data: order products by margin and demand, with the
+   best sellers in the first row.
+6. Breadcrumb markup that matches the visible trail.
+
+## More traps
+
+- A category with three products and a 600-word essay.
+- Indexable sort orders.
+- Canonical on page 2 to page 1.
+
 ## Choosing
 
 - Short intro plus guide below: fits most categories; does not fit a

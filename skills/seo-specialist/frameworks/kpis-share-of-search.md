@@ -1,6 +1,6 @@
 # Framework: KPIs and share of search
 
-Verified: 2026-12-06.
+Verified: 2026-12-14.
 
 Use when: choosing what the `ranking-report` shows and what the client
 is judged on.
@@ -75,3 +75,58 @@ a review at 90 days. Do not set a target on rank.
 - Mixing brand and non-brand so a campaign-driven brand spike looks like
   SEO growth.
 - Changing the tracker location mid-year and calling the shift real.
+
+## Data rules read from the vendors, 2026-12-14
+
+- Search Console chart totals are aggregated by property; the table
+  is by page for Pages and Search appearance, and by property for
+  Queries, Countries, Devices and Dates. Totals can differ between
+  chart and table, and that is not an error [S14001].
+- Average position is the topmost result per query. A page with two
+  listings counts once in the chart [S14001].
+- The newest days are preliminary and move for some hours; do not
+  report the last 2 days [S14001].
+- The API returns at most 50,000 rows a day per search type, sorted
+  by clicks, so the long tail of queries is missing; page through
+  with startRow in steps of 25,000. Request totals without the page
+  or query dimension, or they undercount [S14002].
+- Google Trends is a sample, normalised to 0 to 100 by the share of
+  all searches in that place and time; low-volume terms show 0;
+  apostrophes and special characters are filtered; statistical noise
+  makes low-interest spikes unreal [S14003].
+
+## Advanced methods
+
+1. Brand split by regex. Build one regex of brand names in Latin and
+   Arabic script and misspellings, apply it to a query export, store
+   the regex with the date, and restate history when it changes.
+2. Visibility distribution, not mean. Report the share of non-brand
+   clicks by position band (1 to 3, 4 to 10, 11 to 20) so a gain
+   from page 2 to page 1 is visible when the mean hides it.
+3. Share of search with one pull. Put all brands in one Trends
+   comparison (up to 8 groups of up to 50 terms, joined with +
+   for spellings) so the 0 to 100 scale is shared [S14004].
+4. Leading and lagging pairs. Pair non-brand impressions (leads by
+   weeks) with non-brand clicks and organic conversions (lag).
+5. Seasonality control. Compare the same weeks of the year, and in
+   the UAE mark Ramadan, Eid and summer weeks by their Hijri and
+   Gregorian dates before reading any trend.
+
+## Choosing
+
+- Brief: lead-gen firm, low volume. Lead with organic leads and
+  non-brand clicks; skip share of search. Why not it: the brand
+  volume is below a few hundred a month, so it is noise.
+- Brief: retail brand with 4 or more rivals and steady brand demand.
+  Share of search over 12 months beside sales. Why not rank: rank
+  moves with tracker settings.
+- Brief: client wants one number. Give non-brand clicks with the
+  range; do not give "keywords ranked".
+- Brief: new site, no history. Use impressions and indexed share as
+  the leading pair for the first 90 days; clicks follow.
+
+## More traps
+
+- Using the API for a large site and calling it the full query set.
+- Putting Trends values from two pulls in one chart.
+- Counting a brand regex that also matches a common word.

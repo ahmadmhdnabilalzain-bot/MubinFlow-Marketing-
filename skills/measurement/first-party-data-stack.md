@@ -58,7 +58,12 @@ exports up to 1 million events a day to the daily export; 360 up to 20
 billion; streaming export has no volume cap but is billed per gigabyte
 on the BigQuery side [S147]. Check daily event volume against the cap
 before promising an export; the page offers filtering to stay under the
-cap, and what happens above it is not stated there [unverified].
+cap. Read 2026-12-14 [S16518]: a property that keeps exceeding it has
+its daily export paused and earlier days are not reprocessed; editors
+and administrators get an email each time the limit is passed, and a
+property far above it can be paused at once. Filter by data stream and
+by excluded event names, and watch that a changed property time zone
+makes one odd day. Streaming is the route past the cap.
 
 ## Where the data sits (UAE)
 
@@ -258,3 +263,12 @@ to the account manager and the clinic's medical director.
   event IDs (see [server-side events](server-side-and-dedup.md)).
 - Daily quota error at midday: too many small requests; batch [S129].
 - Upload without consent proof: stop and escalate.
+
+## Choosing
+
+- GA4 daily export for a small site: fine under 1 million events a
+  day; exclude noisy events and streams before the limit is hit, since
+  a paused export is not back-filled [S16518].
+- Over the cap or needing data within the day: streaming export, paid
+  by the gigabyte on the BigQuery side, or 360 [S16518][S147].
+- Before any export promise: count yesterday's events, then decide.

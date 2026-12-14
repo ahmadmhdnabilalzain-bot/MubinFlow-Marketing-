@@ -141,3 +141,38 @@ inside a word.
   and the cut points are keyframes: copy, then probe the first
   packets and the duration.
 - Trap: promising a frame-accurate cut and delivering a copy.
+
+## Advanced: what a copy cut really gives (2026-12-14)
+
+Deepened on `ffmpeg 6.1.1-3ubuntu5`, source `in.mp4` (keyframe every
+2 s, 25 fps), cut 2 s from 3 s [S13900]. Frames counted with
+`-count_frames`:
+
+| Command | Frames | First pts | Length |
+|---|---|---|---|
+| `-ss 3 -i in -t 2 -c copy` | 52 | 0 | 2.08 s |
+| `-i in -ss 3 -t 2 -c copy` | 27 | 1.0 | 2.07 s |
+| `-ss 3 -i in -t 2` re-encoded | 50 | 0 | 2.00 s |
+
+- Input `-ss` with copy started at the keyframe before 3 s and kept
+  all 52 frames; the output `-ss` form wrote 27 frames and a first
+  pts of 1.0, so the first second is a freeze or black in some
+  players. Neither is frame accurate.
+- Only a re-encode gave exactly 50 frames.
+- For a client cut, a copy cut is a draft; the delivery is a
+  re-encode (or a cut on a keyframe you made, with `-g` set at
+  encode time, see seeking-and-keyframes.md).
+
+Trap: shipping a copy cut after checking only the duration. Count
+frames and look at the first and last second.
+
+## Choosing
+
+- Trim of a camera original for an editor, speed over exactness:
+  copy with input `-ss`; not output `-ss`, which writes the odd
+  first pts.
+- A cut that must start on a named frame: re-encode (or encode with
+  keyframes at the cut points); not a copy.
+- Many cuts from one long file: one decode and the `segment` or
+  `select` route, or a loop of input-seeked copies for drafts; not
+  re-encoding the whole file per cut.

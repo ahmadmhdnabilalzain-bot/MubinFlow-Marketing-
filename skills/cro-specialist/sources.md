@@ -489,16 +489,6 @@ Every source behind a tag in this pack. Retrieved on the date shown.
 - tier: P
 - supports: mirroring layouts for right-to-left readers
 
-## S56
-- title: Manipulative online practices found on 148 out of 399 online shops
-  screened
-- publisher: European Commission
-- url: https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_23_418/IP_23_418_EN.pdf
-- published: 2023-01-30
-- retrieved: 2026-12-06
-- tier: P
-- supports: EU sweep of fake countdown timers and hidden information
-
 ## S57
 - title: Dark patterns at scale: findings from a crawl of 11K shopping websites
 - publisher: Mathur et al. (arXiv)
@@ -1306,7 +1296,7 @@ Every source behind a tag in this pack. Retrieved on the date shown.
 - title: B2B vs. B2C websites: key UX differences
 - publisher: Nielsen Norman Group
 - url: https://www.nngroup.com/articles/b2b-vs-b2c/
-- published: n.d.
+- published: 2016-05-29
 - retrieved: 2026-12-14
 - tier: P
 - supports: five differences: long decisions, integration and regulatory
@@ -1316,7 +1306,7 @@ Every source behind a tag in this pack. Retrieved on the date shown.
 - title: Onboarding tutorials vs. contextual help
 - publisher: Nielsen Norman Group
 - url: https://www.nngroup.com/articles/onboarding-tutorials/
-- published: n.d.
+- published: 2023-02-12
 - retrieved: 2026-12-14
 - tier: P
 - supports: tutorials interrupt, are often skipped and forgotten; pull
@@ -1883,3 +1873,941 @@ Every source behind a tag in this pack. Retrieved on the date shown.
 - tier: P
 - supports: VWO documentation has moved to help.wingify.com; sections
   such as Getting Started and Settings; articles not read
+
+## S13500
+- title: Optimizely Web Experimentation JavaScript snippet
+- publisher: Optimizely
+- url: https://docs.optimizely.com/web-experimentation/docs/optimizely-web-experimentation-javascript-snippet
+- published: 2026-11-08
+- retrieved: 2026-12-14
+- tier: P
+- supports: one-line snippet per project; never modify it; separate projects
+  for development, production and domains; place first in the head before
+  analytics code
+
+## S13501
+- title: Install the snippet as a non-blocking resource
+- publisher: Optimizely
+- url: https://docs.optimizely.com/web-experimentation/docs/install-the-snippet-as-a-non-blocking-resource
+- published: 2026-11-08
+- retrieved: 2026-12-14
+- tier: P
+- supports: defer or async only as a last resort; harms pageview and bounce
+  metrics and integrations; flicker needs a masking rule for above-the-fold
+  tests
+
+## S13502
+- title: Site performance best practices (page flickering)
+- publisher: Optimizely
+- url: https://docs.optimizely.com/web-experimentation/docs/HnnD-site-performance-best-practices
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: snippet as first script in the head, in the server response,
+  self-hosted, synchronous, with preload and preconnect; jQuery 1.11.3 minimum
+  if used
+
+## S13503
+- title: Update traffic allocation and distribution
+- publisher: Optimizely
+- url: https://docs.optimizely.com/web-experimentation/docs/FI06-update-traffic-allocation-and-distribution
+- published: 2026-11-08
+- retrieved: 2026-12-14
+- tier: P
+- supports: default 100 per cent allocation, equal split; do not change a live
+  test; stopping a variation differs from setting it to 0 per cent
+
+## S13504
+- title: Calculate the statistical likelihoods using Stats Engine
+- publisher: Optimizely
+- url: https://docs.optimizely.com/experimentation-strategy/docs/calculate-the-statistical-likelihoods-of-variations-using-stats-engine
+- published: 2026-11-05
+- retrieved: 2026-12-14
+- tier: P
+- supports: results may be read while running whatever the preset sample size,
+  goals or variations; false discovery rate control and Stats Accelerator
+  named; articles beyond the overview not read
+
+## S13505
+- title: Cookies and localStorage in the snippet
+- publisher: Optimizely
+- url: https://docs.optimizely.com/web-experimentation/docs/cookies-and-localstorage-in-snippets
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: first-party cookies; visitor id six months; opt-out cookie ten
+  years; session 30 minutes; script-set cookies capped at seven days under
+  Safari tracking prevention
+
+## S13506
+- title: Understanding Statistical Configuration (SmartStats)
+- publisher: Wingify (VWO)
+- url: https://help.wingify.com/hc/en-us/articles/59066061272857-Understanding-Statistical-Configuration
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: sequential or fixed horizon; correction none, Bonferroni or Sidak;
+  ROPE, MDE, false positive rate and power per metric; applies to accounts not
+  on the Data Platform
+
+## S13507
+- title: Synchronous SmartCode in Wingify
+- publisher: Wingify (VWO)
+- url: https://help.wingify.com/hc/en-us/articles/58793817680409-Synchronous-SmartCode-in-Wingify
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: synchronous code runs in page order, cached with 304 responses,
+  single-page support built in; asynchronous is the default
+
+## S13508
+- title: Asynchronous SmartCode in Wingify
+- publisher: Wingify (VWO)
+- url: https://help.wingify.com/hc/en-us/articles/58793857780633-Asynchronous-SmartCode-in-Wingify
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: settings_tolerance and library_tolerance timeouts; control shows
+  if the library is late; library_tolerance only in version 2.2 and earlier
+
+## S13509
+- title: Configuring SmartCode for cookie consent
+- publisher: Wingify (VWO)
+- url: https://help.wingify.com/hc/en-us/articles/58793817111961-Configuring-Wingify-SmartCode-for-Your-Website-s-Cookie-Consent
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: consent detection, full or partial block, detection timeout,
+  pending status, cookie allow-list _wingify* for accounts from 14 June 2026
+  and _vwo* before
+
+## S13510
+- title: Estimate the duration to reach significance
+- publisher: Wingify (VWO)
+- url: https://help.wingify.com/hc/en-us/articles/59097044677785-Estimate-the-Duration-to-Get-Statistically-Significant-Results-From-Your-Test-in-Wingify
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Bayesian duration calculator; waits for 100 visitors or four hours
+  and ten base conversions; significance threshold adjustable from 95 per cent
+
+## S13511
+- title: Working of the multi-armed bandit in Wingify
+- publisher: Wingify (VWO)
+- url: https://help.wingify.com/hc/en-us/articles/58824142306585-Understand-the-Working-of-Multi-Armed-Bandit-in-Wingify
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: epsilon-greedy bandit with learned variation weights; traffic
+  split moves toward better variations
+
+## S13512
+- title: Statistical Methods Used
+- publisher: Convert Experiences
+- url: https://support.convert.com/hc/en-us/articles/10157554451085-statistical-methods-used
+- published: 2026-11-26
+- retrieved: 2026-12-14
+- tier: P
+- supports: t-tests since 13 October 2023; confidence, test type, correction,
+  presets; dynamic and fixed power; sequential confidence sequences with
+  tuning value; Bayesian threshold; plan limits
+
+## S13513
+- title: Sample Ratio Mismatch (SRM)
+- publisher: Convert Experiences
+- url: https://support.convert.com/hc/en-us/articles/4412567998221-what-is-srm
+- published: 2026-07-22
+- retrieved: 2026-12-14
+- tier: P
+- supports: chi-square test flags at 99 per cent confidence; enabled in
+  project configuration; natural flag rate of 6 to 10 per cent cited from
+  Lukas Vermeer
+
+## S13514
+- title: Why the Convert code belongs in the head block
+- publisher: Convert Experiences
+- url: https://support.convert.com/hc/en-us/articles/205159905-why-should-the-convert-experiments-code-be-included-in-the-head-block
+- published: 2026-07-22
+- retrieved: 2026-12-14
+- tier: P
+- supports: script in the head of every page for faster switch before the
+  visitor sees a difference and truer tracking
+
+## S13515
+- title: Multi-Armed Bandit and Auto-Allocation in Convert
+- publisher: Convert Experiences
+- url: https://support.convert.com/hc/en-us/articles/multi-armed-bandit-mab-auto-allocation-in-convert
+- published: 2026-07-30
+- retrieved: 2026-12-14
+- tier: P
+- supports: Thompson sampling default, epsilon-greedy and UCB strategies;
+  works with frequentist and Bayesian reports
+
+## S13516
+- title: A/A Experiments
+- publisher: Convert Experiences
+- url: https://support.convert.com/hc/en-us/articles/115000007112-a-a-experiments
+- published: 2026-07-27
+- retrieved: 2026-12-14
+- tier: P
+- supports: original against an identical copy; no winner expected; a winner
+  signals set-up or measurement issues though chance can still give one
+
+## S13517
+- title: How to configure a website to work with Convert
+- publisher: Convert Experiences
+- url: https://support.convert.com/hc/en-us/articles/how-should-you-configure-a-web-site-to-work-with-converts-technology
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: add Convert sources to the existing content security policy
+  (script, connect, img, style); test in the console; visual editor needs
+  framing allowed
+
+## S13518
+- title: AB Tasty support home
+- publisher: Wingify (AB Tasty address)
+- url: https://support.abtasty.com/hc/en-us
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: the address now serves the Wingify documentation home; no AB Tasty
+  tag or flicker article was reached
+
+## S13519
+- title: Webflow Optimize
+- publisher: Webflow
+- url: https://webflow.com/optimize
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: experiments, personalisation and AI Optimize with real-time
+  allocation and multi-variable tests; help centre and statistics pages were
+  behind a bot check
+
+## S13520
+- title: 10 Usability Heuristics for User Interface Design
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/ten-usability-heuristics/
+- published: 1994-04-24
+- retrieved: 2026-12-14
+- tier: P
+- supports: the ten heuristics, unchanged since 1994; last reviewed 30 January
+  2024; broad rules of thumb, not specific guidelines
+
+## S13521
+- title: Severity Ratings for Usability Problems
+- publisher: Nielsen Norman Group (Jakob Nielsen)
+- url: https://www.nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/
+- published: 1994-11-01
+- retrieved: 2026-12-14
+- tier: P
+- supports: severity from frequency, impact and persistence; 0 to 4 scale;
+  rate after the hunt on the merged list; mean of three raters satisfactory,
+  single rater unreliable
+
+## S13522
+- title: How to Conduct a Heuristic Evaluation
+- publisher: Nielsen Norman Group (Moran, Gordon)
+- url: https://www.nngroup.com/articles/how-to-conduct-a-heuristic-evaluation/
+- published: 2023-06-25
+- retrieved: 2026-12-14
+- tier: P
+- supports: three to five independent evaluators; 1 to 2 hour timebox; narrow
+  scope; two passes; hidden evaluations until done; a violation is not always
+  a defect; cannot replace user research
+
+## S13523
+- title: How Many Test Users in a Usability Study?
+- publisher: Nielsen Norman Group (Jakob Nielsen)
+- url: https://www.nngroup.com/articles/how-many-test-users/
+- published: 2012-06-03
+- retrieved: 2026-12-14
+- tier: P
+- supports: five users for qualitative studies; at least 20 for quantitative;
+  15 per group for card sorting; 39 for stable eyetracking heatmaps
+
+## S13524
+- title: [GA4] Funnel exploration
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9327974
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: open and closed funnels, order and first-run counting, up to 10
+  steps and 4 segments, direct or indirect follow, within-time limit,
+  breakdown to first value, elapsed time, next action
+
+## S15700
+- title: About key events
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9267568
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: any event can be marked a key event; counted from that date; Key
+  events column in reports; Google Ads conversions from key events
+
+## S15701
+- title: [GA4] Recommended events
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9267735
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: generate_lead is recommended for a submitted form or request for
+  information
+
+## S15702
+- title: About enhanced conversions
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/9888656
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: SHA256 hashed first-party data; web and leads variants
+
+## S15703
+- title: About conversion counting options
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/3438531
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Every versus One; defaults by conversion source
+
+## S15704
+- title: About conversion windows
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/3123169
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: click-through 30 days default, 1 to 90; engaged-view 3; view-
+  through 1; changes apply going forward
+
+## S15705
+- title: About offline conversion imports
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/2998031
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: GCLID import; enhanced conversions for leads; median 10% more
+  conversions with first-party data
+
+## S15706
+- title: Create or modify key events
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/12844695
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: create an event from page_view; modifying overwrites; default
+  value and counting method on marking
+
+## S15707
+- title: Masking content
+- publisher: Microsoft Learn (Clarity)
+- url: https://learn.microsoft.com/en-us/clarity/setup-and-installation/clarity-masking
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Strict, Balanced, Relaxed; mask by element and by attribute; admin
+  only; new recordings only; CSS not masked
+
+## S15708
+- title: How Users Perceive Security During the Checkout Flow
+- publisher: Baymard Institute
+- url: https://baymard.com/blog/perceived-security-of-payment-form
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 2023 seal study; visual encapsulation; 19% abandon; layout bugs
+
+## S15709
+- title: Tips to get more reviews
+- publisher: Google Business Profile Help
+- url: https://support.google.com/business/answer/3474122
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: no incentives; QR code request; reply guidance; sign-in needed
+
+## S15710
+- title: [GA4] About data thresholds
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9383630
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: system defined; demographics and search queries withheld
+
+## S15711
+- title: Consent mode on websites and mobile apps
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9976101
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: cookieless pings; basic versus advanced; modelling
+
+## S15712
+- title: Data retention
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/7667196
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 2 or 14 months for event data; explorations limited to it
+
+## S15713
+- title: Avoid intrusive interstitials and dialogs
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/avoid-intrusive-interstitials
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: banners over interstitials; exempt gates; no redirects
+
+## S15714
+- title: Minimize A/B testing impact in Google Search
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/website-testing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: no cloaking; canonical; 302; end tests
+
+## S15715
+- title: Understanding SC 2.5.8 Target Size (Minimum)
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 24 by 24 CSS px; spacing and other exceptions
+
+## S15716
+- title: Understanding SC 3.3.8 Accessible Authentication
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-minimum.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: no cognitive test without alternative
+
+## S15717
+- title: Web Vitals
+- publisher: web.dev
+- url: https://web.dev/articles/vitals
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: LCP 2.5 s, INP 200 ms, CLS 0.1 at 75th percentile; lab limits
+
+## S15718
+- title: Cumulative Layout Shift (CLS)
+- publisher: web.dev
+- url: https://web.dev/articles/cls
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: session windows; 500 ms input exclusion; causes
+
+## S15719
+- title: Largest Contentful Paint (LCP)
+- publisher: web.dev
+- url: https://web.dev/articles/lcp
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: includes redirect and first-byte delay; 2.5 s good
+
+## S15720
+- title: Structural markup and right-to-left text in HTML
+- publisher: W3C Internationalization
+- url: https://www.w3.org/International/questions/qa-html-dir
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: dir in markup; logical properties; dir=auto and bdi
+
+## S15721
+- title: Button
+- publisher: GOV.UK Design System
+- url: https://design-system.service.gov.uk/components/button/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: sentence-case action wording; one default button; alignment
+
+## S15722
+- title: Cart Abandonment Rate: 50 Statistics (2026)
+- publisher: Baymard Institute
+- url: https://baymard.com/lists/cart-abandonment-rate
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 70.22% average; reasons distribution; 12 to 14 element checkout
+
+## S15723
+- title: Brand guidelines, Google Pay API
+- publisher: Google for Developers
+- url: https://developers.google.com/pay/api/web/guides/brand-guidelines
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: official button; exact name; primary option; guest checkout
+
+## S15724
+- title: What is Tabby?
+- publisher: Tabby
+- url: https://docs.tabby.ai/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: BNPL in the UAE; online, in-store, pay-next-month
+
+## S15725
+- title: Error message
+- publisher: GOV.UK Design System
+- url: https://design-system.service.gov.uk/components/error-message/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: say what and how to fix; summary; keep answers; not-eligible pages
+
+## S15726
+- title: Fogg Behavior Model
+- publisher: BJ Fogg
+- url: https://behaviormodel.org/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: behaviour needs motivation, ability and a prompt together
+
+## S15727
+- title: Question pages
+- publisher: GOV.UK Design System
+- url: https://design-system.service.gov.uk/patterns/question-pages/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: start by asking one question per page
+
+## S18100
+- title: How to use click to chat
+- publisher: WhatsApp Help Centre
+- url: https://faq.whatsapp.com/5913398998672934
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: wa.me link format; prefilled text; no tag carry-over
+
+## S18101
+- title: Marketing short message service
+- publisher: TDRA
+- url: https://tdra.gov.ae/en/initiatives/marketing-short-message-service
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: strict action on marketing SMS without prior consent; opt-in and out
+
+## S18102
+- title: Consumer protection
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/justice-safety-and-the-law/consumer-protection
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: declared price; misleading price penalty; Arabic invoice;
+  data not used for marketing; scope
+
+## S18103
+- title: Data protection laws
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/about-the-uae/digital-uae/data/data-protection-laws
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: PDPL consent rule, rights, in force 2 January 2022;
+  text in Arabic only
+
+## S18104
+- title: Digital 2026: United Arab Emirates
+- publisher: DataReportal
+- url: https://datareportal.com/reports/digital-2026-united-arab-emirates
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: 11.3m internet users, 99.0%; 23.0m cellular connections, 202%
+
+## S18105
+- title: PhoneNumberMetadata.xml, region AE
+- publisher: Google libphonenumber (GitHub)
+- url: https://github.com/google/libphonenumber/blob/master/resources/PhoneNumberMetadata.xml
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: UAE mobile pattern 5[02-68]\d{7}, nine digits
+
+## S18106
+- title: Search advertising benchmarks
+- publisher: LocaliQ
+- url: https://www.localiq.com/blog/search-advertising-benchmarks/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: benchmark page carries no UAE row; tier X
+
+## S18107
+- title: Feature Flag Experiments
+- publisher: GrowthBook docs
+- url: https://docs.growthbook.io/features/feature-flag-experiments
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: exposure on evaluation; seed per phase; ramp by exposure
+
+## S18108
+- title: JavaScript SDK
+- publisher: GrowthBook docs
+- url: https://docs.growthbook.io/lib/js
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: secure attributes SHA-256 plus salt; hashAttribute
+
+## S18109
+- title: Bootstrapping feature flags
+- publisher: PostHog docs
+- url: https://posthog.com/docs/feature-flags/bootstrapping
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: bootstrap with known id avoids anonymous-to-identified change
+
+## S18110
+- title: Keeping flag evaluations stable
+- publisher: PostHog docs
+- url: https://posthog.com/docs/feature-flags/stable-identity-for-flags
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: device bucketing fits bootstrapping; continuity does not
+
+## S18111
+- title: Glossary
+- publisher: GrowthBook docs
+- url: https://docs.growthbook.io/kb/glossary
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: sample ratio mismatch is a health check warning
+
+## S18112
+- title: Search-Log Analysis: the most overlooked opportunity in web UX
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/search-log-analysis/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: logs show visitors struggling; some fixes are easy
+
+## S18113
+- title: Ecommerce search UX: 8 query types
+- publisher: Baymard Institute
+- url: https://baymard.com/research-articles/ecommerce-search-query-types
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 56% of sites fail search needs; exact searches 12%
+
+## S18114
+- title: Lazy loading video
+- publisher: web.dev (Google)
+- url: https://web.dev/articles/lazy-loading-video
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: loading lazy, preload, poster, autoplay on video
+
+## S18115
+- title: Segment builder
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9304353
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: user, session, event scope; segments differ from audiences
+
+## S18116
+- title: Run A/B tests on your store listing
+- publisher: Google Play Console Help
+- url: https://support.google.com/googleplay/android-developer/answer/6227309
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: one default-graphics or up to five localised experiments; exclusion
+
+## S18117
+- title: Overview of product page optimization
+- publisher: Apple App Store Connect Help
+- url: https://developer.apple.com/help/app-store-connect/create-product-page-optimization-tests/overview-of-product-page-optimization/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: up to three treatments; Ready for Distribution; iOS 15 or later
+
+## S18118
+- title: Troubleshooting experiments
+- publisher: GrowthBook docs
+- url: https://docs.growthbook.io/kb/experiments/troubleshooting-experiments
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: ratio errors; backend exposure; activation metric
+
+## S18119
+- title: CUPED and post-stratification
+- publisher: GrowthBook docs
+- url: https://docs.growthbook.io/statistics/cuped
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: default 14-day lookback; where to set it; weaker for rare metrics
+
+## S18120
+- title: Statistical details
+- publisher: GrowthBook docs
+- url: https://docs.growthbook.io/statistics/details
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: prior mean and variance; default improper prior
+
+## S18121
+- title: About Quality Score for Search campaigns
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/6167118
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: three components; 1 to 10 keyword level; not an auction input
+
+## S18122
+- title: 5 ways to use Quality Score to improve your performance
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/6167130
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: use as diagnostic; landing page experience status
+
+## S18123
+- title: How to create ads that click to WhatsApp in Meta Ads Manager
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/447934475640650
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: set-up needs; objectives; regional exclusions
+
+## S18124
+- title: Understanding SC 1.4.3: Contrast (Minimum)
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 4.5:1 for text; ratios not rounded
+
+## S18125
+- title: Understanding SC 2.5.8: Target Size (Minimum)
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 24 by 24 CSS pixels and the spacing exception
+
+## S18126
+- title: Understanding SC 2.5.5: Target Size (Enhanced)
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 44 by 44 CSS pixels
+
+## S18127
+- title: Buttons
+- publisher: Apple Human Interface Guidelines
+- url: https://developer.apple.com/design/human-interface-guidelines/buttons
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: hit region at least 44 by 44 pt
+
+## S18128
+- title: Designing: structure
+- publisher: Material Design 3
+- url: https://m3.material.io/foundations/designing/structure
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: touch targets at least 48 by 48 dp, about 9 mm
+
+## S18129
+- title: How many participants for a qualitative interview study
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/interview-sample-size/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: no consensus; 12 for saturation; 20 to 30 for needs; six for UX
+
+## S18130
+- title: Why you only need to test with 5 users
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 31% per user; 85% with five; rounds over one big study
+
+## S18131
+- title: 5 test users for qualitative, 40 for quantitative
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/5-test-users-qual-quant/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: quantitative studies need more than 30, often 40 or more
+
+## S18132
+- title: On-site surveys guide
+- publisher: Contentsquare
+- url: https://contentsquare.com/guides/surveys/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: three-question post-purchase set; exit-intent on conversion pages
+
+## S18133
+- title: Clarity frequently asked questions
+- publisher: Microsoft Learn
+- url: https://learn.microsoft.com/en-us/clarity/faq
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: recordings 30 days; favourites and sample 9 months; labels
+
+## S18134
+- title: Holdouts
+- publisher: Statsig Docs
+- url: https://docs.statsig.com/holdouts
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 1 to 2% holdout; three to six months; same unit; fixed size
+
+## S18135
+- title: The Limits of Attraction (abstract, Crossref record)
+- publisher: Journal of Marketing Research (Frederick, Lee, Baskin)
+- url: https://api.crossref.org/works/10.1509/jmr.12.0061
+- published: 2014-08
+- retrieved: 2026-12-14
+- tier: P
+- supports: attraction effect limited to numeric product displays
+
+## S18136
+- title: Product pages need to show estimated shipping costs
+- publisher: Baymard Institute
+- url: https://baymard.com/research-articles/show-shipping-costs-on-product-pages
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 43% of sites lack it; 21% of US shoppers abandoned for total cost
+
+## S18137
+- title: When to use which user-research methods
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/which-ux-research-methods/
+- published: 2022-07-17
+- retrieved: 2026-12-14
+- tier: P
+- supports: 20 methods on three axes; combine methods; say against do
+
+## S20400
+- title: RICE: Simple prioritization for product managers
+- publisher: Intercom (Sean McBride)
+- url: https://www.intercom.com/blog/rice-simple-prioritization-for-product-managers/
+- published: 2018-01-05
+- retrieved: 2026-12-14
+- tier: P
+- supports: reach, impact (3, 2, 1, 0.5, 0.25), confidence (100, 80, 50
+  percent), effort in person-months; score is reach x impact x
+  confidence / effort; scores are not hard rules
+
+## S20401
+- title: Hotjar pricing and plans
+- publisher: Hotjar (Contentsquare)
+- url: https://www.hotjar.com/pricing/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Free plan, 5% of sessions up to 10k, replays kept 1 month;
+  Growth, Pro, Enterprise
+
+## S20402
+- title: PostHog pricing
+- publisher: PostHog
+- url: https://posthog.com/pricing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: free monthly tier on every product; first 1M events free;
+  usage stops at the free limit
+
+## S20403
+- title: GrowthBook FAQ and pricing
+- publisher: GrowthBook
+- url: https://www.growthbook.io/pricing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Starter free for three users, unlimited flags and
+  experiments; Pro up to 30 users with sequential tests, CUPED, sticky
+  bucketing, URL split tests
+
+## S20404
+- title: Mark events as key events (GA4 help)
+- publisher: Google
+- url: https://support.google.com/analytics/answer/13128484
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 30 key events standard, 50 in Analytics 360; purchase marked
+  by default; Ads personalisation marks more
+
+## S20405
+- title: Clarity FAQ
+- publisher: Microsoft
+- url: https://learn.microsoft.com/en-us/clarity/faq
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: no traffic limits or sampling; 30-day retention, favourites
+  and random sample 9 months; nine automatic smart event types
+
+## S20406
+- title: Statsig pricing
+- publisher: Statsig
+- url: https://www.statsig.com/pricing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Developer free, 2M events, unlimited seats; Pro 150 USD a
+  month, 5M events; CUPED and sequential testing above Developer

@@ -203,3 +203,23 @@ bed with oud and soft percussion, set 16 dB under the voice; proof of 12
 s checked by transcript and accent rating; the Arabic editor attests the
 line; the film goes to the client for release (LEDGER 4a) only after the
 automated readers have listened.
+
+## Choosing
+
+Pick the Arabic voice route by the line and the stakes:
+
+- A short, plain line, no numbers: the route that passed the test on
+  this line; keep the accept rows.
+- A line with numbers, a price or a brand name: a recorded or
+  verified voice and a transcript check; models misread numerals.
+- Gulf dialect required: name it in the script and test a sample
+  before the full run; accent carry-over from English is the
+  commonest fault.
+- A real person's voice: rights and a label, per the voices part.
+- Near alternative: dub with the host tool. Right for a fallback;
+  wrong where dialect matters, per the fall-backs section.
+
+## Decision rule
+
+Test the exact line before the full run. A pass on a different line
+is not a pass.

@@ -62,3 +62,12 @@ technologies.
 - Write the headline about the buyer's outcome.
 - Keep one object fixed and change the ground behind it between sections.
 - Describe process in a craft metaphor the buyer already knows.
+
+## Suits and does not suit
+
+- Suits: a web studio or builder whose logo shape becomes the main graphic and
+  a live sample sits in the hero
+- Does not suit: a client with a weak logo; the outcome headline needs a buyer
+  outcome to name
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

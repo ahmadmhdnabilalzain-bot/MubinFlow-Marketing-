@@ -154,3 +154,55 @@ to what one scripted check each week can cover:
    range ([signal vs noise](../frameworks/signal-vs-noise.md)) and
    call no winner.
 Done when the owner reads the five lines in two minutes.
+
+## Key events, re-read 2026-12-14 [S14136]
+The Analytics Help page says any collected event can become a key event
+once marked; reports show a Key events column and the metrics Key events
+and Session key event rate; a Google Ads conversion can be created from
+a key event so Ads and Analytics report the same counts and the
+conversion can be used for bidding and audiences; and Ads conversions
+appear in the Advertising section, not in standard reports [S14136].
+So the plan lists, per key event, whether it is also an Ads conversion
+and which system is the source of truth for bidding.
+
+## Methods
+1. **Decision to metric chain.** Start from the decision the client
+   makes, then the KPI, then the event that records it, then the owner
+   of the source; a KPI with no decision is cut.
+2. **One primary outcome, few supporting.** One outcome the budget is
+   judged on; at most five supporting metrics.
+3. **Key events kept few.** Mark only events that stand for outcomes
+   (booking confirmed, lead qualified); clicks stay as events.
+4. **Offline outcomes included.** Phone, WhatsApp and walk-in leads get
+   a lead source field and a CRM stage sent back where consent allows.
+5. **Target setting with a range.** Targets from history plus the
+   calendar; a range, with the date it is reviewed.
+6. **Scripted QA.** Each event has a test case: trigger, expected
+   record, where it lands; the plan is not final until all pass.
+
+## Decision rules
+1. No KPI without a decision, owner and source.
+2. The attribution model, lookback and consent mode are written in the
+   plan and dated.
+3. Platform conversions and the source of truth are named separately.
+4. A change to the plan is versioned with the reason.
+5. Small budgets get the small-budget kit, not the full taxonomy.
+
+## Traps
+- Marking every click a key event.
+- Two conversion actions counting the same sale in Ads.
+- A target set above the ceiling from opportunity sizing.
+- No offline path for a phone-led business.
+- A plan that lists tools but no decisions.
+
+## Choosing
+- Full plan with scripted QA: fits a client with spend over the point
+  where errors cost more than the work; the kit fits a small budget.
+- Ads conversions imported from key events: fit a client who bids on
+  Google; separate Ads tags fit a client who needs different counting,
+  which must be written down.
+- Offline CRM stage as the primary outcome: fits phone and WhatsApp
+  businesses; web events fit pure online sales.
+Choose by the decision, the budget and where the sale actually closes.
+
+Sources: [S6], [S14136].

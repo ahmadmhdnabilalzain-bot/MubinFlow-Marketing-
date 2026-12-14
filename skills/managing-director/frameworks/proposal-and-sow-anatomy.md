@@ -1,5 +1,9 @@
 # Proposal and scope-of-work anatomy
 
+Verified: 2026-12-14. Stating counts, rounds and what "approved" means
+follows the published-expectation rule in [S15504]; terms are house
+rules [judgment].
+
 Use when writing or checking a `proposal`, a scope of work (SOW) or a
 change request. Template: [proposal](../templates/proposal.md). Do not
 use it for informal quotes under AED 5,000; those use the one-page
@@ -194,3 +198,16 @@ paid first and approved by the named client contact before work starts.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+
+Pick the document by the buyer [judgment].
+
+- A short proposal (result, scope, counts, price, terms) fits a small
+  buyer who decides alone. It does not fit procurement.
+- A full statement of work fits a project with deliverables,
+  acceptance and change control. Does not fit a retainer: write a
+  service schedule instead.
+- Near alternative: a deck. Why not: it holds no terms; send the
+  paper with it.
+- Trap: scope in adjectives ("full", "ongoing"). Use counts.

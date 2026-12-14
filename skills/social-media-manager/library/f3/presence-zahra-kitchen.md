@@ -30,10 +30,10 @@ programme, a Snap Lens.
 - **Not a Lens**: a build costs more than one week of box sales and
   nothing in the product is tried on.
 
-## Step 3: owner decisions
+## Step 3: decisions for the managing-director agent
 
-None spent. A boost for the Group's launch post is an owner decision
-(spend); recommended AED 0 for the first month and review.
+None spent. A boost for the Group's launch post goes to the managing-director
+agent (spend); recommended AED 0 for the first month and review.
 
 ## Step 4: dated facts (checked 2027-03-01)
 
@@ -83,5 +83,21 @@ reels plan.
 ## Gate read
 
 Platform file named, nearest alternative answered, all facts dated
-or sourced, access owned by the client, owner decision listed, rules
+or sourced, access owned by the client, managing-director decision listed, rules
 in two languages, stop rule present. Passed.
+
+## Notes on the example
+
+The platform was chosen against three options with capacity four hours
+a week and a goal in boxes a week. Copy the method: write the case,
+name the nearest alternative and why not, set a 30-day pilot with one
+deciding metric and an exit number, check live facts on the day
+(Live needs a public account with 1,000 followers [S15008]; trial
+reels need 200 on a professional account [S144]).
+
+## Choosing (additional)
+
+- A home brand with four hours a week: one platform and a pilot. Not
+  three.
+- A fee or creator in the plan: client approval through the account
+  manager first.

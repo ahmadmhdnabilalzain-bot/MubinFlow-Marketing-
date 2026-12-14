@@ -15,7 +15,7 @@ documentation before a build, and what this session could read.
 
 Use at account set-up and each migration. Not a price list: prices and
 free-tier sizes change; read the vendor page on the day. Paid plans
-"need the owner".
+"need the managing-director agent".
 
 ## The twelve fields to read for every platform
 

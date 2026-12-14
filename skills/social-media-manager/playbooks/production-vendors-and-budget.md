@@ -61,3 +61,30 @@ two-person crew and a phone-and-mic kit for the technicians, a
 freelance editor on a per-video rate with two revisions, one location
 (the client's depot, owner's consent), contingency 10 per cent. The
 Account Manager approves the total before booking.
+
+## Advanced method: the quote grid
+
+Put every vendor quote in one grid with the same lines: day rate,
+what is included, revision count, delivery date, licence for footage,
+cancellation terms and travel. A quote that omits a line is asked for
+it, not assumed. Compare on cost per usable finished piece, not on day
+rate: a cheap day that yields three usable clips costs more than a
+dearer day that yields eight. Rates for the UAE are asked for in the
+quote; this pack states none.
+
+## Traps
+
+- Paying in full before delivery.
+- A vendor who keeps the raw files with no licence in the quote.
+- A location booked before the permit route is known.
+- A plan with no Ramadan hours buffer [S130].
+- Footage rights not extended to paid use, discovered in an ad.
+
+## Choosing
+
+- Daily tips with one speaker: phone, microphone, soft light. Not a
+  crew.
+- A hero film: mirrorless kit and a sound person. Not a phone.
+- A campaign or event: a crew with a director. Not a freelancer
+  alone.
+- Fewer than three shoots a quarter: rent. Not buy a kit.

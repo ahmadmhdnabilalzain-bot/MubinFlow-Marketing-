@@ -131,3 +131,21 @@ pieces make no health or effect claim without `compliance`.
   fixed opening date. Seen: gate fold [S62], 2026-12-11.
 
 [fig]: https://www.figma.com/resource-library/brochure-examples/
+
+## Choosing
+
+- Trade, import and export: a fold that shows range, certificates and
+  terms. Not a lifestyle spread.
+- Retail, fashion, beauty and food: lead with the product; keep
+  price lines from the client.
+- A price list that changes often: a loose insert, not a bound
+  catalogue.
+- Near alternative: a catalogue structure file when the range is large.
+
+## Traps
+
+- Copying a pattern as a design; the library shows the average.
+- Treating a production figure as a printer's quote; confirm with the
+  printer's own sheet for the stock and quantity.
+- Arabic lines marked pending are not final copy; a native reader
+  settles them.

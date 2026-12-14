@@ -4907,3 +4907,921 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - supports: fonts delay text and cause shifts when the fallback differs in
   size; an @font-face rule alone downloads nothing; a font loads only when
   styling on the page uses it
+## S12322
+- title: Global form events
+- publisher: HubSpot developer documentation
+- url: https://developers.hubspot.com/docs/api-reference/latest/marketing/forms/global-form-events.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: updated-editor forms emit hs-form-event:on-ready,
+  on-submission:success, on-submission:failed and on-interaction:navigate
+  events on window; define on-ready listeners before the form embed code runs;
+  HubSpotFormsV4.getFormFromEvent returns the form instance
+## S14800
+- title: WordPress.org plugin directory feed for WooCommerce (version,
+  requires, tested, requires_php)
+- publisher: WordPress.org
+- url: https://api.wordpress.org/plugins/info/1.0/woocommerce.json
+- published: 2026-12-10
+- retrieved: 2026-12-14
+- tier: P
+- supports: WooCommerce 11.3.2 current stable; requires WordPress 7.0 and
+  PHP 7.4; tested up to WordPress 7.1.5
+## S14801
+- title: WordPress core version-check API (current release, PHP and
+  MySQL floor)
+- publisher: WordPress.org
+- url: https://api.wordpress.org/core/version-check/1.7/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: WordPress 7.2 is the current offer on 2026-12-14; the feed
+  lists PHP 7.4 as its minimum
+## S14802
+- title: PHP release cycles and end-of-life dates
+- publisher: endoflife.date (from php.net release data)
+- url: https://endoflife.date/api/php.json
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: PHP 8.3 supported to 2027-12-31, 8.4 to 2028-12-31,
+  8.5 to 2029-12-31, 8.6 to 2030-12-31
+## S14803
+- title: Makani and head-office contact pages
+- publisher: Dubai Municipality
+- url: https://www.dm.gov.ae/contact/dubai-municipality-head-office/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Makani is a 10-digit building-entrance code with a lookup
+  site and app; the head-office page prints a P.O. box and a Makani
+  number
+## S16100
+- title: Shopify API versioning: release schedule
+- publisher: Shopify
+- url: https://shopify.dev/docs/api/usage/versioning
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: a new stable version every three months at 5pm UTC on the first
+  day of the quarter; each stable version supported at least 12
+  months, accessible until the 16th of the same month a year on;
+  2026-10 is the latest stable, 2027-01 a release candidate; an
+  inaccessible version falls forward to the oldest accessible stable
+## S16101
+- title: Checkout upgrade and deprecations
+- publisher: Shopify
+- url: https://shopify.dev/docs/apps/build/checkout
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: checkout.liquid unsupported for the Information, Shipping and
+  Payment steps; checkout.liquid and additional scripts sunset for
+  Thank you and Order status on 2025-08-28; script tags sunset there
+  on 2025-08-28 for Plus and 2026-08-26 for non-Plus
+## S16102
+- title: Theme sections and JSON templates
+- publisher: Shopify
+- url: https://shopify.dev/docs/storefronts/themes/architecture/sections
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: a JSON template or section group renders up to 25 sections and
+  each section up to 50 blocks
+## S16103
+- title: Theme performance best practices
+- publisher: Shopify
+- url: https://shopify.dev/docs/storefronts/themes/best-practices/performance
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Theme Store entry needs an average Lighthouse performance score of
+  at least 60 across home, product and collection pages
+## S16104
+- title: Theme performance: the Shopify platform
+- publisher: Shopify
+- url: https://shopify.dev/docs/storefronts/themes/best-practices/performance/platform
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: the Shopify CDN is backed by Cloudflare; files through it are
+  minified and compressed with Brotli and gzip
+## S16105
+- title: Built for Shopify requirements
+- publisher: Shopify
+- url: https://shopify.dev/docs/apps/launch/built-for-shopify/requirements
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: an app must not reduce the storefront Lighthouse performance score
+  by more than ten points; checkout carrier-rate checks need 1000
+  requests in 28 days with p95 of 500 ms or less
+## S16106
+- title: Shopify API rate limits
+- publisher: Shopify
+- url: https://shopify.dev/docs/api/usage/limits
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: limits are per API and per plan; a leaky-bucket model with a
+  restore rate; figures are on each API's page
+## S16107
+- title: Google Analytics collection and configuration limits
+- publisher: Google
+- url: https://support.google.com/analytics/answer/9267744
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: event name 40 characters; 25 parameters per event; parameter value
+  100 characters (page_title 300, page_referrer 420, page_location
+  1,000); 25 user properties; 2,000 sessions and 100,000 events per
+  user per day; no cap on distinct event names for web streams
+## S16108
+- title: Google Analytics custom dimensions and metrics
+- publisher: Google
+- url: https://support.google.com/analytics/answer/10075209
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: standard property: 25 user-scoped, 50 event-scoped and 10 item-
+  scoped custom dimensions, 50 custom metrics, 5 calculated metrics
+## S16109
+- title: Google Analytics data retention
+- publisher: Google
+- url: https://support.google.com/analytics/answer/7667196
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: user-level data and key events kept 2 or 14 months on a standard
+  property; age, gender and interest data always 2 months; longer
+  periods are 360 only
+## S16110
+- title: Measurement Protocol sending events
+- publisher: Google
+- url: https://developers.google.com/analytics/devguides/collection/protocol/ga4/sending-events
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: post body under 130 kB; at most 25 events per request, 25
+  parameters per event and 25 user properties; events backdated up
+  to 72 hours
+## S16111
+- title: GA4 DebugView
+- publisher: Google
+- url: https://support.google.com/analytics/answer/7201382
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: the seconds stream lists events from the last 60 seconds and the
+  minutes stream the last 30 minutes
+## S16112
+- title: Tag Manager API limits and quotas
+- publisher: Google
+- url: https://developers.google.com/tag-platform/tag-manager/api/v2/limits-quotas
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 10,000 requests per project per day and 0.25 queries per second
+  per project; an over-quota call returns 403; higher quota by
+  request
+## S16113
+- title: Cloudflare default cache behaviour
+- publisher: Cloudflare
+- url: https://developers.cloudflare.com/cache/concepts/default-cache-behavior/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: cache is by file extension, not MIME type; HTML and JSON are not
+  cached by default; default edge TTL 120 minutes for 200, 206 and
+  301, 20 for 302 and 303, 3 for 404 and 410; cacheable file limit
+  512 MB on Free, Pro and Business
+## S16114
+- title: Cloudflare cache responses (CF-Cache-Status)
+- publisher: Cloudflare
+- url: https://developers.cloudflare.com/cache/concepts/cache-responses/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: CF-Cache-Status values HIT, MISS, NONE/UNKNOWN, EXPIRED, STALE,
+  BYPASS, REVALIDATED, UPDATING, DYNAMIC; Age is set on HIT, STALE
+  and UPDATING only
+## S16115
+- title: Cloudflare Page Rules
+- publisher: Cloudflare
+- url: https://developers.cloudflare.com/rules/page-rules/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: default page rule count 3 Free, 20 Pro, 50 Business, 125
+  Enterprise; rules need proxied DNS records; order sets priority
+## S16116
+- title: Cloudflare cache rule settings
+- publisher: Cloudflare
+- url: https://developers.cloudflare.com/cache/how-to/cache-rules/settings/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: edge TTL options: respect origin or default, bypass without a
+  header, or ignore the header; browser TTL options bypass, respect
+  origin or override; per-status TTLs
+## S16117
+- title: Cloudflare purge and Polish and Images
+- publisher: Cloudflare
+- url: https://developers.cloudflare.com/cache/how-to/purge-cache/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: purge by URL, hostname, tag, prefix or everything on every plan;
+  purge API limits 5 per minute on Free, 5 per second on Pro, 10 on
+  Business, 50 on Enterprise; Polish lossless cuts about 21% on
+  average; Images Free allows 5,000 unique transformations a month
+## S16118
+- title: Cloud region lists for the UAE
+- publisher: AWS, Microsoft, Google
+- url: https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: AWS me-central-1 is Middle East (UAE), 3 zones, opt-in required;
+  Azure lists UAE North (Dubai) and UAE Central (Abu Dhabi); the
+  Google Cloud locations page names no UAE region
+## S17700
+- title: About Shopify Markets (developer guide)
+- publisher: Shopify
+- url: https://shopify.dev/docs/apps/build/markets
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: a market is a buyer group matched by conditions; markets
+  nest and inherit; most specific match wins; IDs and handles are not
+  stable targeting keys; help-centre Markets pages showed a bot check
+## S17701
+- title: Hydrogen overview (2026-10)
+- publisher: Shopify
+- url: https://shopify.dev/docs/storefronts/headless/hydrogen
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Hydrogen 2026-10 is a toolkit added to Next.js, React
+  Router, Nuxt, Astro or SvelteKit; 2026-04 and earlier is Legacy
+  Hydrogen; React and Vue bindings; Node 22.12+ or 24
+## S17702
+- title: @shopify/hydrogen on the npm registry
+- publisher: npm
+- url: https://registry.npmjs.org/@shopify/hydrogen
+- published: 2026-12-01
+- retrieved: 2026-12-14
+- tier: P
+- supports: latest 2026.10.4 (2026-12-01); 2026-04 line at 2026.4.9
+  (2026-11-26); peer dependencies react 18 or 19, vue 3.5, vite 5 to 8
+## S17703
+- title: Conversions API, using the API
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/marketing-api/conversions-api/using-the-api
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: event_time up to 7 days old or the whole request errors;
+  62 days for physical_store events; same event_id and name kept once
+## S17704
+- title: Deduplicate Pixel and server events (re-read)
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/marketing-api/conversions-api/deduplicate-pixel-and-server-events
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: match on event ID and name; first received preferred; a
+  server event is kept if no browser event came in the past 48 hours
+## S17705
+- title: Meta Pixel API reference (re-read)
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/meta-pixel/reference
+- published: 2024-07-16
+- retrieved: 2026-12-14
+- tier: P
+- supports: standard events incl. Purchase, Lead, Contact,
+  InitiateCheckout, CompleteRegistration; eventID as fourth fbq
+  parameter for deduplication
+## S17706
+- title: WhatsApp click to chat (re-read)
+- publisher: WhatsApp FAQ
+- url: https://faq.whatsapp.com/5913398998672934
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: wa.me/<number> in international format without zeroes,
+  brackets or dashes; ?text= URL-encoded; wa.me/?text= without a number
+## S17707
+- title: Shopify Payments supported countries
+- publisher: Shopify
+- url: https://help.shopify.com/en/manual/payments/shopify-payments/supported-countries
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: UAE listed among supported countries [unverified]; the
+  page showed a bot check on 2026-12-14 and the render tool returned
+  nothing
+## S18900
+- title: Webflow Data API rate limits
+- publisher: Webflow
+- url: https://developers.webflow.com/data/reference/rate-limits
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Starter and Basic 60 requests a minute, CMS, eCommerce and
+  Business 120, Enterprise custom; 429 with Retry-After typically 60 seconds;
+  one successful site publish a minute; cached content delivery reads
+  effectively unlimited; X-RateLimit headers
+
+## S18901
+- title: Webflow pricing and plan features
+- publisher: Webflow
+- url: https://webflow.com/pricing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Starter free: 2 static pages, 1 GB, 50 form submissions a site, 50
+  CMS items, 20 collections, webflow.io only; Basic 300 static pages, 10 GB,
+  unlimited submissions, no CMS; CMS plan 20,000 items and 40 collections,
+  bandwidth from 50 GB; form upload 10 MB; custom code row shows a dash for
+  Starter, paid ticks unread
+
+## S18902
+- title: Wix Editor: embedding custom code on your site
+- publisher: Wix Help Center
+- url: https://support.wix.com/en/article/embedding-custom-code-on-your-site
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Site must be published with a connected domain; head or body;
+  Google Analytics, Tag Manager, Facebook and TikTok pixels do not work
+  through custom code; no support for third-party snippets
+
+## S18903
+- title: Customize parts of your site with code injection
+- publisher: Squarespace Help Center
+- url: https://support.squarespace.com/hc/en-us/articles/205815908-Using-code-injection
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Updated 16 September 2026; Core, Plus, Advanced and some legacy
+  plans; checkout pages do not support code; header, footer, lock page, order
+  confirmation and order status; firstPageView tag; six order tags
+
+## S18904
+- title: How to add custom code (Framer)
+- publisher: Framer Help
+- url: https://www.framer.com/help/articles/how-to-add-custom-code/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Updated 19 November 2026; Project Settings, Custom Code, script
+  name, placement, pages, run once or every visit; GA4, Meta Pixel and
+  LinkedIn named
+
+## S18905
+- title: Getting started with Adobe Commerce web APIs
+- publisher: Adobe Developer
+- url: https://developer.adobe.com/commerce/webapi/get-started/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: REST, GraphQL and SOAP; OAuth 1.0a for third parties, tokens for
+  mobile, login credentials for admins and customers; webhooks not supported
+
+## S18906
+- title: BigCommerce REST API rate limits
+- publisher: BigCommerce Dev Center
+- url: https://developer.bigcommerce.com/docs/start/best-practices/api-rate-limits
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: OAuth apps share a store quota refreshed every 30 seconds; Growth
+  and Core 20k an hour (150 per 30 seconds), Scale 60k an hour (450);
+  unlimited rate plan for some Performance clients; quota headers
+## S18907
+- title: Cloudflare Workers limits
+- publisher: Cloudflare Docs
+- url: https://developers.cloudflare.com/workers/platform/limits/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Free: 100,000 requests a day, 10 ms CPU, 50 subrequests; Paid: no
+  request cap, 30 s CPU default up to 5 min, 10,000 subrequests; 128 MB per
+  isolate; 64 MiB size; error 1102; average Worker 2.2 ms
+## S18908
+- title: Cloudflare D1 limits
+- publisher: Cloudflare Docs
+- url: https://developers.cloudflare.com/d1/platform/limits/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 10 GB a database on Paid and 500 MB on Free; 1 TB or 5 GB per
+  account; Time Travel 30 or 7 days; 1000 or 50 queries per invocation; 2 MB
+  row; 100 KB statement
+## S18909
+- title: Row Level Security (Supabase)
+- publisher: Supabase Docs
+- url: https://supabase.com/docs/guides/database/postgres/row-level-security
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Updated 7 December 2026; grants and policies both needed; anon,
+  authenticated and service_role default grants; select auth.uid() form; to
+  anon using (true) risk; views bypass RLS; supabase test db procedure
+## S18910
+- title: Indexes: introduction
+- publisher: PostgreSQL Documentation
+- url: https://www.postgresql.org/docs/current/indexes-intro.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: An index lets the database find rows without scanning the table,
+  and adds overhead to every write
+## S18911
+- title: Caching with Cache Components (Next.js)
+- publisher: Next.js Docs
+- url: https://nextjs.org/docs/app/getting-started/caching
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: cacheComponents: true; use cache on functions, components, files;
+  cacheLife pairing; use cache: private; in-memory entries do not persist
+  across serverless requests; Next.js 16.5 current on the blog
+## S18912
+- title: Documents checklist
+- publisher: Telr
+- url: https://telr.com/documents-checklist
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Sole proprietorship and partnership or corporation document lists:
+  trade licence, passports and visas, MOA, three months of bank statements or
+  bank letter with IBAN and SWIFT
+## S18913
+- title: Website checklist
+- publisher: Telr
+- url: https://telr.com/website-checklist
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Content, prices and currency, card logos, About page, terms (UAE
+  domicile, OFAC, under 18), refund and cancellation policies, contact block
+## S18914
+- title: Technical requirements and F.A.Q.
+- publisher: Tabby Docs
+- url: https://docs.tabby.ai/introduction/faq.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: One environment for test and live by key prefix; live keys after
+  QA; TLS 1.2 or higher; eight webhook IP addresses; close against capture;
+  disputes live only
+## S18915
+- title: Webhook registration and authorise an order
+- publisher: Tamara Docs
+- url: https://docs.tamara.co/docs/webhook-subscription.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Updated 9 December 2026; Partner Portal webhook of type Order,
+  HTTPS URL up to 255 characters; approved orders are authorised, only
+  authorised orders can be cancelled
+## S18916
+- title: WhatsApp Cloud API: get started
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/whatsapp/cloud-api/get-started
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Create app with the WhatsApp use case, connect a messaging
+  account, generate a temporary access token, send a test message, set up a
+  test webhook
+## S18917
+- title: Let's Encrypt FAQ
+- publisher: Let's Encrypt
+- url: https://letsencrypt.org/docs/faq/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Default certificates last 90 days; six-day opt-in; lifetimes
+  cannot be adjusted; renew 90-day certificates every 60 days and six-day
+  every three
+## S18918
+- title: HSTS preload list
+- publisher: Chrome HSTS preload site
+- url: https://hstspreload.org/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Staged max-age ramp 300, 604800, 2592000; preload requirements;
+  preloading not recommended; new entries take months
+## S18919
+- title: CNAME flattening
+- publisher: Cloudflare DNS Docs
+- url: https://developers.cloudflare.com/dns/cname-flattening/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Updated 24 June 2026; flattening returns the final IP and allows a
+  CNAME at the zone apex
+## S18920
+- title: AWS service endpoints and regions
+- publisher: AWS Documentation
+- url: https://docs.aws.amazon.com/general/latest/gr/rande.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Regions table lists Middle East (UAE) me-central-1 and Middle East
+  (Bahrain) me-south-1
+## S18921
+- title: Delegation record for .AE
+- publisher: IANA
+- url: https://www.iana.org/domains/root/db/ae.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Delegated; insecure delegation not secured using DNSSEC; last
+  updated 2021-10-19; sponsor aeda.ae
+## S18922
+- title: Baseline Requirements for TLS server certificates
+- publisher: CA/Browser Forum
+- url: https://cabforum.org/working-groups/server/baseline-requirements/requirements/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Subscriber certificate maximum validity 200 days from 2026-03-15,
+  100 from 2027-03-15, 47 from 2029-03-15; domain validation reuse 200,
+  100 and 10 days on the same dates
+## S18923
+- title: Continuous Integration (Playwright)
+- publisher: Playwright
+- url: https://playwright.dev/docs/ci
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: workers 1 in CI; Docker image for Linux agents; globalTimeout
+  always set so reports are produced; job timeout above it; sharding
+## S20600
+- title: @layer
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/@layer
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: layer order set by first mention; important order reversed;
+  Baseline since March 2022
+## S20601
+- title: web-features Baseline data, version 3.50.0
+- publisher: W3C WebDX Community Group
+- url: https://cdn.jsdelivr.net/npm/web-features/data.json
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Baseline status and first-support versions for cascade layers,
+  container queries, subgrid, :has, nesting, anchor positioning
+  (newly available 2026-12-08), popover
+## S20602
+- title: :has()
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/:has
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: unsupported :has fails the whole block unless in a forgiving list;
+  no nesting of :has
+## S20603
+- title: Using service workers
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API/Using_Service_Workers
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: install, waiting and activate sequence; skipWaiting; first worker
+  takes control after reload; HTTPS
+## S20604
+- title: Making PWAs installable
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: required manifest members in Chromium browsers; 192 and 512 icons;
+  id recommended; localhost allowed; description and screenshots on
+  Android
+## S20605
+- title: Web application manifest
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Manifest
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: manifest members list; all optional in the specification
+## S20606
+- title: Caching strategies overview
+- publisher: Chrome for Developers (Workbox)
+- url: https://developer.chrome.com/docs/workbox/caching-strategies-overview
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: cache only, network only, cache first, network first, stale-while-
+  revalidate
+## S20607
+- title: Default cache behavior
+- publisher: Cloudflare
+- url: https://developers.cloudflare.com/cache/concepts/default-cache-behavior/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: caches by file extension not MIME type; HTML and JSON not cached
+  by default; Edge Cache TTL overrides origin headers
+## S20608
+- title: TSConfig reference
+- publisher: Microsoft TypeScript
+- url: https://www.typescriptlang.org/tsconfig/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: strict default true; types default [] from 6.0; bundler and
+  nodenext resolution; noUncheckedIndexedAccess;
+  verbatimModuleSyntax; exactOptionalPropertyTypes
+## S20609
+- title: Narrowing
+- publisher: Microsoft TypeScript
+- url: https://www.typescriptlang.org/docs/handbook/2/narrowing.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: never type and exhaustiveness checking
+## S20610
+- title: Building for production
+- publisher: Vite
+- url: https://vite.dev/guide/build
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: default build targets Chrome and Edge 111, Firefox 114, Safari
+  16.4; lowest build.target es2015
+## S20611
+- title: Settings (theme.json)
+- publisher: WordPress developer handbook
+- url: https://developer.wordpress.org/themes/global-settings-and-styles/settings/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: settings property; example version 2; settings.custom as CSS
+  custom properties; color custom switches
+## S20612
+- title: Block metadata (block.json)
+- publisher: WordPress developer handbook
+- url: https://developer.wordpress.org/block-editor/reference-guides/block-api/block-metadata/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: apiVersion default 1, latest 3 from WordPress 6.3; editorScript,
+  script, viewScript, render
+## S20613
+- title: Block API versions
+- publisher: WordPress developer handbook
+- url: https://developer.wordpress.org/block-editor/reference-guides/block-api/block-api-versions/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: iframed editor rule by WordPress version; version 3 works in an
+  iframe
+## S20614
+- title: Escaping data
+- publisher: WordPress developer handbook
+- url: https://developer.wordpress.org/apis/security/escaping/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: esc_html, esc_attr, esc_url, esc_url_raw, esc_js, esc_textarea,
+  wp_kses, wp_kses_post; always escape late
+## S20615
+- title: Nonces
+- publisher: WordPress developer handbook
+- url: https://developer.wordpress.org/apis/security/nonces/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: two 12-hour ticks in a 24-hour lifetime; validators return tick 1
+  or 2
+## S20620
+- title: Content Security Policy (CSP) guide
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: header on all responses; meta tag limits; Reporting-Endpoints with
+  report- to; report-uri deprecated, declare both; frame-ancestors
+## S20621
+- title: Mitigate cross-site scripting with a strict CSP
+- publisher: web.dev
+- url: https://web.dev/articles/strict-csp
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: nonce and hash basic policies with strict-dynamic, object-src
+  none, base-uri none; fallback tweaks for Safari
+## S20622
+- title: Permissions-Policy header
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: syntax; allowlist values (), self, *, src; report-to parameter
+## S20623
+- title: npm audit
+- publisher: npm Docs
+- url: https://docs.npmjs.com/cli/v10/commands/npm-audit
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: non-zero exit on any vulnerability by default; --audit-level;
+  audit signatures
+## S20624
+- title: Subresource Integrity
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: integrity prefixes sha256, sha384, sha512; crossorigin anonymous
+## S20625
+- title: Screen Reader User Survey 11 (July to August 2026)
+- publisher: WebAIM
+- url: https://webaim.org/projects/screenreadersurvey11/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 1,780 responses; JAWS 55.0, NVDA 32.9, VoiceOver 6.5 percent
+  primary; Africa and Middle East NVDA 83.0 against JAWS 13.6;
+  pairs; mobile platform shares
+## S20626
+- title: NVDA 2026.3.2 User Guide
+- publisher: NV Access
+- url: https://download.nvaccess.org/documentation/userGuide.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: browse mode; NVDA+space; elements list NVDA+F7
+## S20630
+- title: The Twelve-Factor App: Config
+- publisher: Twelve-Factor
+- url: https://12factor.net/config
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: config in environment variables; open-source litmus test; named
+  environment groups do not scale
+## S20631
+- title: Secrets Management cheat sheet
+- publisher: OWASP
+- url: https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: central storage, provisioning, auditing, rotation, least
+  privilege, dynamic secrets
+## S20632
+- title: Build secrets
+- publisher: Docker Docs
+- url: https://docs.docker.com/build/building/secrets/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: build args and env persist in the image; docker build --secret
+  id,src or env; mount at /run/secrets
+## S20633
+- title: About secret scanning
+- publisher: GitHub Docs
+- url: https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: free on public repositories; private organisation repositories
+  need GitHub Secret Protection on Team or Enterprise Cloud
+## S20640
+- title: Shopify API authentication
+- publisher: Shopify
+- url: https://shopify.dev/docs/api/usage/authentication
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: headers per API: Storefront public and private token headers
+## S20641
+- title: Storefront API
+- publisher: Shopify
+- url: https://shopify.dev/docs/api/storefront
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: tokenless access and its complexity limit 1,000; features
+  that need a token; public and private tokens; 100 tokens per shop
+## S20642
+- title: API versioning
+- publisher: Shopify
+- url: https://shopify.dev/docs/api/usage/versioning
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: quarterly release at 5pm UTC; stable supported 12 months
+  minimum; table on 2026-12-14 shows 2026-10 latest stable
+## S20643
+- title: Hydrogen
+- publisher: Shopify
+- url: https://shopify.dev/docs/storefronts/headless/hydrogen
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: headless toolkit added to the framework you use; templates
+  on React Router or Next.js
+## S20644
+- title: "@shopify/hydrogen package metadata"
+- publisher: npm registry
+- url: https://registry.npmjs.org/@shopify/hydrogen/latest
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: version 2026.10.4 declares licence MIT
+## S20645
+- title: Manage a cart with the Storefront API
+- publisher: Shopify
+- url: https://shopify.dev/docs/storefronts/headless/building-with-the-storefront-api/cart/manage
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: query checkoutUrl when the buyer is ready; customer token
+  gives a logged-in checkout
+## S20646
+- title: Buy Button
+- publisher: Shopify Help Center
+- url: https://help.shopify.com/en/manual/online-sales-channels/buy-button
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: channel for non-Shopify sites and blogs; in all plans;
+  supported gateway needed; cart permalinks
+## S20647
+- title: About apps
+- publisher: Shopify Help Center
+- url: https://help.shopify.com/en/manual/apps/about-apps
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: custom apps made in the Dev Dashboard; App developer role;
+  legacy custom apps before 1 January 2026; API versions live a year
+## S20650
+- title: Strict-Transport-Security
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Strict-Transport-Security
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: preload needs max-age of at least 31536000 and
+  includeSubDomains
+## S20651
+- title: HSTS Preload List Submission
+- publisher: hstspreload.org
+- url: https://hstspreload.org/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: staged max-age ramp 300, 604800, 2592000; submission
+  requirements; preloading not recommended
+## S20652
+- title: Referrer-Policy
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Referrer-Policy
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: strict-origin-when-cross-origin is the default
+## S20653
+- title: Using HTTP cookies
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Secure and HttpOnly; SameSite Strict, Lax and None
+## S20654
+- title: X-Content-Type-Options
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Content-Type-Options
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: nosniff stops a text/plain response being read as HTML
+## S20655
+- title: Web Vitals
+- publisher: web.dev
+- url: https://web.dev/articles/vitals
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: LCP 2.5 s, INP 200 ms, CLS 0.1 at the 75th percentile

@@ -224,7 +224,7 @@ fact. The facts in the "after" lines are invented examples. [S2]
   types you actually serve.
 - **Empty scenery.** "journey", "landscape", "tapestry", "ecosystem",
   "realm" used as nouns for nothing. Before: "navigate the evolving
-  property landscape". After: "buy off-plan in Dubai South".
+  property landscape". After: "book a villa stay in Ras Al Khaimah".
 - **Upbeat ending.** A closing line that looks ahead with no
   content. Before: "The future of dining is bright." After: stop
   at the last fact, or end on the next step the reader can take.

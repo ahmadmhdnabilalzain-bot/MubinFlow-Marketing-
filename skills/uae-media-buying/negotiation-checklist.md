@@ -47,6 +47,20 @@ prepares the sheet.
    refusal on the same faces.
 9. VAT and currency on the quote, in AED, stated.
 
+## Choosing the lever
+
+- Tight, firm deadline (Ramadan, National Day): trade price for
+  added value (bonus plays, free creative swap) because the owner
+  will not discount held inventory; do not chase a lower rate.
+- Flexible dates: trade flexibility for rate; ask for the owner's
+  unsold windows and accept a make-good in the same period.
+- Several clients with the same owner: pool volume only with each
+  client's written consent; a pooled discount shown to one client
+  without consent breaches confidence.
+- Single small buy: skip the long list; ask for added value, a
+  proof-of-play report and a cancellation date, which cost the owner
+  little and protect the client most [judgment].
+
 ## Walk-away rules [judgment]
 
 - No written spec or no permit number: do not order.

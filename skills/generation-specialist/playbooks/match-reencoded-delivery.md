@@ -27,6 +27,14 @@ frame rate, size, shot-boundary times, the label's first and last frame);
 the disclosure-record line; the live file as served, and how it was
 obtained (platform download, ad library, screen capture; write which).
 
+## Choosing
+
+- Delivery fingerprint (shot cuts, mid-frames, label frames, master
+  hash) saved at delivery: always; it is the only proof later.
+- Probe and compare the live file to the fingerprint: when a platform
+  re-encoded; a hash cannot, since a re-encode changes every byte.
+- Near alternative: a hash comparison; proves a copy, never a re-encode.
+
 ## Steps
 
 1. Fix the delivery fingerprint at delivery, not after: master SHA-256,

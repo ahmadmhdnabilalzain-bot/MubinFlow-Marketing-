@@ -117,3 +117,38 @@ date read before acting.
 - arabic-editor: reviews every official line before sign-off.
 - compliance: symbol, leader and likeness checks.
 - account-manager: the approval chain and its dates.
+
+## What the sources add, read 14 Dec 2026
+
+- The UAE emblem is not for commercial use or advertisements without
+  permission, and the flag's specification and use are set by Cabinet
+  resolution [S27][S28]. Advertising must observe the flag and emblem
+  rules and sector approvals [S29].
+- Approval is required for AI depictions of national symbols and public
+  figures [S30]; the rule in this file that the agency never makes a
+  custom portrait or AI likeness of a leader follows from it.
+- National media content standards apply to government advertising
+  [S31]; the advertiser permit applies to paid social posts by people
+  and creators, with exemptions [S50][S56].
+- The Warm Winter campaign won the grand prix at the 2022 MENA Effie
+  Awards; the organisers' figures are self-reported [S64][S65].
+
+## Choosing
+
+- Entity identity first, device second: fits any federal or local
+  client. Near alternative, a campaign device that overrides the
+  identity: why not, the guidelines forbid it.
+- Trusted creator and a countable live act: fits a behaviour or giving
+  campaign. Not a regulation notice; use plain, accessible copy and
+  the official wording.
+- Slogan-led plain notice: fits a deadline or a service change.
+- Humour: fits a gentle citizen-and-helper character on a low-risk
+  topic; not on enforcement, health or loss.
+- Long approval chain: fits a Ramadan or National Day date; lock the
+  content early and add a lap per approver.
+
+## More traps
+
+- Using the emblem or a leader's image as decoration.
+- A "before and after" frame for people of determination.
+- A timeline built forward from the brief, not backward from air date.

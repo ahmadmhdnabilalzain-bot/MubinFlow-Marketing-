@@ -1,6 +1,6 @@
 # Framework: Arabic and English search craft
 
-Verified: 2026-12-10. Use when: building or reviewing Arabic and English
+Verified: 2026-12-14. Use when: building or reviewing Arabic and English
 keyword research, briefs and pages. Structure and hreflang are in
 [multilingual SEO](../playbooks/multilingual-seo.md); market facts in
 [UAE](../uae.md). This file is the craft.
@@ -48,6 +48,53 @@ least two sources and a note of which is a guess.
    by rule), hreflang pair.
 4. Release: a person releases; their name, the date and the filed sheet go in
    the change log. Medical and tax claims also need the client's expert.
+
+
+## Facts re-read 2026-12-14
+
+- Hreflang and locale: Google treats the HTML, header and sitemap
+  methods as equivalent; every version lists all versions including
+  itself; `x-default` for unlisted languages [S14053].
+- Googlebot sends no Accept-Language and its default IPs appear US-based,
+  so one URL that switches language by header shows one version only
+  [S14028].
+- Google AI Mode lists the UAE and Arabic as supported [S14054].
+- Google Trends filters special characters and low-volume terms and
+  shows 0 below its threshold; compare spellings inside one pull
+  [S14003][S14004].
+- Keyword Planner returns no data for very low-volume terms; absence is
+  not zero demand [S14007].
+
+## Advanced methods
+
+1. Variant harvest. For each head term collect Arabic spellings from
+   autocomplete, related searches, Search Console and WhatsApp
+   messages; cluster them only if the results page agrees.
+2. Gulf check. Mark each phrase as MSA, Gulf or Levantine by the
+   attested-usage check; use Gulf phrasing where the buyer is local.
+3. Digits and diacritics test. Search each cluster with Arabic-Indic and
+   Western digits and with and without diacritics; keep the form people
+   use.
+4. Transliteration table. Brand and product names in Latin, Arabic and
+   Arabizi, with counts from Search Console; used for titles and
+   alternate names.
+5. SERP language audit. For 20 head terms record the result language
+   and the top domain types; Arabic pages may face weaker competition.
+6. RTL render check. Screenshot titles, buttons and tables in RTL on a
+   phone; fix mirrored icons and numeral order.
+
+## Choosing
+
+- Brief: Arabic-first local service. Arabic pages written natively,
+  Gulf phrasing, a separate keyword sheet.
+- Brief: English-first with an Arabic mirror. Parity table, one URL per
+  language, mixed queries tested.
+- Brief: regulated services. Claims list and review before copy; see
+  the compliance pack.
+- Brief: bilingual shop. Product titles in both scripts, feed language
+  set per feed, hreflang per product page.
+- Brief: tight budget. Translate nothing; write the top five pages in
+  Arabic first, chosen by Search Console demand.
 
 ## Failure modes
 

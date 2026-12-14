@@ -122,3 +122,29 @@ From `docs/benchmarks/best-tools.md`. Elo from Artificial Analysis.
   Nano Banana 2.1 conflict closed [S42].
 - 2026-12-10: first table, from the host catalogue [S31]. Not read: the
   maker pages for Kling 4.0, Veo 3.1, Gemini Omni, Wan 3.0, Nano Banana 3.
+
+## Choosing
+
+Pick what to trust by age and by what the field is for:
+
+- A field a plan will name (mode, duration, ratio, resolution, number
+  of references): this table, if the row's date is within a month;
+  otherwise re-read the host's catalogue first.
+- A routing question ("which model for this job"): the host's
+  `purpose` line outranks this table [S31]; then `choose-the-model`.
+- A price: never this table; use unit prices and the host's estimate.
+- A rank ("which is best"): a board is a general score, not a
+  verdict on your brief; test one asset.
+- Near alternative: remember a field. Wrong; fields change by model
+  update and a plan that names a removed field fails at submit.
+
+## Traps
+
+- A model's absence from the table is not proof it is unavailable.
+- Updating the date for rows you did not re-read.
+- Planning a four-reference shot on a model that caps at three.
+
+## Decision rule
+
+No plan is signed on a row older than a month. If a field the plan
+needs is not in the row, the plan changes, or the host is asked.

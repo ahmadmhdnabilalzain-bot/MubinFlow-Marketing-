@@ -1,6 +1,6 @@
 # Playbook: cut an action sequence
 
-Verified: 2026-12-13
+Verified: 2026-12-14
 
 ## Trigger
 
@@ -84,3 +84,16 @@ or more.
 ## Effort
 
 An action sequence of five to nine shots: one to two hours.
+
+## Choosing
+
+- **Cut earlier or later in the window** fits a shot that does not carry
+  its element; **ask the compositor** fits only a join whose carry is the
+  whole point; adding dust in post is rejected.
+- **Move the sound to the cut** fits a hit that arrives late in the
+  generated shot; moving the cut to the sound would shorten the shot.
+- **Far first, near last** fits fewer than five shots; with more, use the
+  full far-and-near order in [action cut
+  rules](../frameworks/action-cut-rules.md).
+- **A calm cut** fits a film that is not spectacle; these rules are for
+  an action driver only.

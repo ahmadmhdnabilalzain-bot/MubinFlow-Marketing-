@@ -115,3 +115,19 @@ Turntable of a model: 2 to 4 GPU minutes for 8 s at delivery size. A
 macro still at 128 samples took about 1 minute on 4 CPU cores. A tower
 reveal still took about 25 s at 24 samples (CPU). Quote from the proof
 run before promising a price.
+
+## Choosing
+
+Deepened 2026-12-14; the engine measurements are in
+cycles-settings.md.
+
+- A client model exists: build from it (GLB, OBJ, FBX); not the
+  picture route, which is for round products and drafts.
+- Glass, gems, a skyline: Cycles; not EEVEE, whose screen-space
+  effects miss what is off screen.
+- A tower with a supplied model: show it whole; not an invented
+  floor reveal.
+- A different stone count or product shape from the brief: change
+  the brief with the client; never the render.
+- Near alternative: a packshot photograph plus compositing, when
+  the product exists and 3D adds nothing the buyer needs.

@@ -1,6 +1,6 @@
 # Errors and recovery
 
-Verified: 2026-12-10. Pages: [S14][S10][S7][S1].
+Verified: 2026-12-14. Pages: [S14][S10][S7][S1].
 
 ## Error body
 
@@ -64,6 +64,41 @@ model made no image [S14].
    (`omni-prompting.md`) [S1].
 3. A large film absent: use `uri` delivery (`omni-generate.md`) [S1].
 
+## Added from the troubleshooting page (read 2026-12-14) [S14621]
+
+- `temperature`, `top_p` and `top_k` are ignored on Gemini 4 and 3.6
+  and later; the page says they return deprecation-warning headers and
+  will return 400 in a future release. Remove them from every request
+  now; do not use them to cure a recitation block.
+- 403 `PERMISSION_DENIED` "Your project has been denied access" with
+  `FREE_TIER_VERIFICATION_REQUIRED` means verify the account on a
+  device in AI Studio or set up billing. Free-tier eligibility is
+  judged per Google Cloud project: a new key in the same project does
+  not help, and upgrading to paid does not unlock free-tier quota.
+- Thinking is on by default on Gemini 3.x; high latency or token use
+  is cured by a lower thinking level, not by a retry.
+- A `max_output_tokens` read from the models page is the ceiling, not
+  a target; `incomplete` status is the sign of a cut.
+- Repeated tokens in tables or structured output: tell the model not
+  to align Markdown tables, replace `\u` escapes with UTF-8 in prompt
+  examples, and make every structured field required without naming
+  an order.
+- Tool retrieval errors (400) arise only with deferred tools: not used
+  by the agency's calls.
+
+## Choosing
+
+- Retry or change: retry only 408, 429 and 5xx with 1, 2, 4, 8
+  seconds plus jitter; change the request on 400; stop and report on
+  402 and 403.
+- Same input again after a block: never; change the input, since a
+  blocked reason repeats for the same input.
+- A paid film call lost on the wire: read the stored interaction by id
+  before anything else; a resend can be a second charge.
+- A free-tier project refused: billing, not a new key.
+- Not suited: retrying inside a loop without a maximum; two failed
+  attempts on one step end the step.
+
 ## Escalate when
 
 - Two attempts on one step fail: stop and report (attempt budget).
@@ -73,3 +108,16 @@ model made no image [S14].
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Traps
+
+Re-read 2026-12-14 [S17415][S17420]:
+
+- 429 `rate_limit_exceeded` counts RPM, TPM or RPD; exceeding any one
+  triggers it, and limits are per project, not per key [S17420].
+- Daily limits reset at midnight Pacific time, not UAE midnight
+  [S17420].
+- Spend limits run on a rolling 10 minutes by tier, a separate stop
+  from RPM [S17420].
+- A `failed_precondition` 400 can mean billing is off [S17415].
+- Live: 120 seconds idle closes with 1008 [S17415].

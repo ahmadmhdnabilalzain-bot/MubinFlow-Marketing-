@@ -49,3 +49,12 @@ on glossy stock.
 - One structural move (a cut, a fold, a hole) can replace all decoration.
 - Match paper texture to the product's material.
 - Keep the layout conventional when the shape is unusual.
+
+## Suits and does not suit
+
+- Suits: a tailor, fashion or textile maker whose card can be the trade's own
+  offcut or label, cut as one structural move
+- Does not suit: a business with no material to cite; an unusual shape needs a
+  conventional layout and a die
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

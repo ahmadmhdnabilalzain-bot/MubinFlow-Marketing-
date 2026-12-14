@@ -56,3 +56,15 @@ Read for: heavy footage, mixed frame rates, and audio drift.
 
 Project rate and destination rate recorded; each source's rate and
 type (constant or variable) listed; proxy use off for the final.
+
+## Choosing
+
+Deepened 2026-12-14.
+
+- Interactive editing of 4K or heavy codecs: proxies; not for
+  headless renders, which must read the originals.
+- Mixed frame rates: convert each clip to the project rate first
+  (the ffmpeg pack's frame-rate-conversion.md); not a timeline of
+  mixed rates.
+- Drift between sound and picture: fix at ingest by constant-rate
+  conversion; not by nudging strips.

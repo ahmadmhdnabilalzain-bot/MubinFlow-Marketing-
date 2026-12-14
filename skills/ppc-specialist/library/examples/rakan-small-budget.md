@@ -40,3 +40,24 @@ same.
 
 Your own account and payment, Business Profile link, prices, areas, hours,
 WhatsApp number, a how-did-you-find-us log, the monthly cap in writing.
+
+## Traps in this case
+
+- **Spending the whole AED 2,500.** Capacity (16 jobs of room) caps
+  useful spend near AED 1,040; the rest stays in reserve.
+- **A target return on AED 37 a day.** Too few conversions for a
+  target to learn; a ceiling per click is the guard.
+- **Counting clicks on the phone number.** Only calls in staffed
+  hours and WhatsApp clicks count; calls at night go unanswered.
+- **A credit bundle.** Hides where 80% of the budget goes and cannot be
+  measured against jobs.
+- **Promising jobs.** "About 7 to 16, no guarantee" is the honest line.
+
+## Choosing
+
+- **One platform or four.** At AED 625 each, four platforms buy about
+  240 clicks apiece; one platform buys enough to read.
+- **Radius or named areas.** Radius suits one van; named areas suit a
+  team that books by zone.
+- **Grow, hold or stop.** The day-30 rule decides, with the van's free
+  slots as the second condition.

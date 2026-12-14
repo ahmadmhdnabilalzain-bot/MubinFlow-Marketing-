@@ -81,3 +81,34 @@ above and keep this one line.
 
 Add the five-part result and the hero test to the
 `creative-direction`. A sign-off without them is a return.
+
+## What the sources add, read 14 Dec 2026
+
+- The USP's three tests (a specific benefit, a claim competitors do not
+  make, strength to move many) are the first and fifth ownable-idea
+  tests in other words [S15241].
+- A whole action has a beginning, a middle and an end [S20502]; the
+  three-act names (setup, confrontation, resolution), inciting incident
+  and dramatic question are modern usage [S15242] and give a hero film
+  a turn; a thirty-second film has room for one incident and one
+  answer, not three acts. Use the question as the film's one line.
+- Memorable characters, place, incident, humour and music hold
+  attention in the IPA reading [S90]; figures were not on the pages
+  read.
+
+## Choosing
+
+- Ownable-idea test (five parts): fits any route before it goes to the
+  client. Near alternative, the swap test alone: why not, it misses
+  the local fact and the device.
+- Hero story test: fits a film with a plot. The no-plot test (ritual or
+  rule): fits a film built on a habit; do not force a turn.
+- A device that travels: fits a platform idea; not a one-off post.
+- A cast of AI characters held across shots: fits when the client
+  accepted it; state the hold (face, age, clothes, hands, voice).
+
+## More traps
+
+- A theme ("together") filled in as an act.
+- A local fact taken from a deck, not from a source in the brief.
+- A device that exists only in the film's last frame.

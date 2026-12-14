@@ -269,5 +269,32 @@ gradient, a colour patch); method in `docs/research/s3-toolbox.md`.
    each (measuring-a-render.md).
 3. Arabic: joined letters, right-to-left order, nothing clipped.
 4. Render twice and compare checksums; they matched in every run here.
-5. Presence of every element on the final file
-   ([in-code.md](in-code.md)).
+5. Every element present on the final file ([in-code.md](in-code.md)).
+
+## Choosing
+
+Read 2026-12-14 [S16011][S17800][S17801]: registry 0.10.42 (proved on
+0.10.15), Node 22.19+. Flags: quality draft, looks (CRF 16, default),
+delivery (= high), standard, high; fps 1 to 240; workers 1 to 24, about
+256 MB each; MOV 4444 keeps alpha, the 4:2:2 profiles do not. Rerun
+`lint`, `check` and a draft render on any upgrade.
+
+- HyperFrames or Remotion: HyperFrames for one-off pieces written as
+  HTML and CSS, for a team that knows the web and not React, and while
+  the Remotion company licence is undecided. Remotion for a series from
+  typed props. Both are determinate when the page only seeks.
+- HyperFrames or an editor: HyperFrames for brand-exact graphics, type
+  and charts that are re-rendered; the editor for cutting footage.
+- Quality preset: `draft` while iterating (17 s on the test piece);
+  `looks` to review colour and blur; `delivery` only with a bitrate or
+  CRF set to the platform's cap, because the default is large.
+- Format: MP4 for a finished post; WebM or MOV with a transparent
+  page for a graphic that an editor will lay over footage; PNG
+  sequence when a compositor needs every frame; GIF only for a
+  platform that refuses video.
+- In the page: anime.js for tweens (MIT); a hand-written `renderAt(t)`
+  for particles and paths; no library that reads the real clock.
+
+Traps: `Math.random`, `Date.now` or `requestAnimationFrame` in the
+page (lint refuses it); fonts not loaded before frame 0; `share` or
+`publish` against the telemetry rule above.

@@ -56,3 +56,12 @@ bars.
 - Wide letter-spacing on thin capitals signals film; use it for titles only.
 - A homage must stay a nod: never lift another work's title art, stills or
   music.
+
+## Suits and does not suit
+
+- Suits: a freelancer portfolio staged as a film title, with plain section
+  meaning
+- Does not suit: a studio that needs plain clarity; the homage must stay a
+  nod, never a lift
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

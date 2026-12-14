@@ -27,6 +27,16 @@ in a scene, and the first key or cut-out is not good enough. Read
    the worst frame; a result above 0.02 is a fail.
 8. Hand in the matte, the comp, the pass row and the log.
 
+## Choosing
+
+- Key: a clean even screen and little hair; cheapest, most exact edge.
+- Hand roto: a hard edge, a few shots, no screen; slow, no flicker
+  from a model.
+- Model matte plus fix: hair or motion blur on a plain background;
+  check the licence today and the worst frame, not the best.
+- Near alternative: re-shoot on a screen; right when the shoot day
+  exists and the shot is a hero.
+
 ## Quality gate
 
 - Worst frame, not best frame, meets every measure in

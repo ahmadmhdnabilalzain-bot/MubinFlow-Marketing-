@@ -74,5 +74,6 @@ posting.
 
 - Character floats: no contact shadow.
 - Edge fringe: alpha premultiplication; try straight alpha PNG and
-  overlay in FFmpeg [unverified].
+  overlay in FFmpeg (the ffmpeg pack's alpha-and-sequences.md
+  ran an alpha overlay and a premultiply round trip).
 - Pops in cut-out: pivots wrong [S753].

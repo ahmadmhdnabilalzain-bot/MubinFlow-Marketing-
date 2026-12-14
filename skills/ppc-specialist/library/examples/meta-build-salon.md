@@ -46,3 +46,25 @@ views", no pixel on the booking page.
 Cost to the client: AED 4,500 buys visits that cannot be tied to a
 single booking; the salon finds out in week 4. The expert build
 counts bookings from day 1 and keeps the 50-a-week target in view.
+
+## Traps in this case
+
+- **No pixel on the booking page.** Without the event the system never
+  learns who books; the pixel and Conversions API go in first, with
+  the event counted once.
+- **Landing page views as the goal.** Visits are not bookings.
+- **A 3 km radius on a 7 km catchment.** Half the neighbourhoods are
+  missed.
+- **Gender as a wall.** Women as a suggestion only; the creative
+  already speaks to them.
+- **Touching settings in week 1.** Seven quiet days, then refresh the
+  creative in week 3.
+
+## Choosing
+
+- **Booking started or booking completed.** Started: at AED 20 it
+  reaches 52 a week; completed would be too few to learn.
+- **Highest volume or a cost goal.** Volume while there is no cost
+  history; a cost goal after a stable month.
+- **Women-only creative.** Suits a women-only salon; a mixed venue
+  needs mixed creative.

@@ -1036,3 +1036,357 @@
 - tier: S
 - supports: index of the IPA effectiveness publications; the reports
   themselves were not opened today
+
+## S13530
+- title: Jobs to Be Done Theory
+- publisher: Christensen Institute
+- url: https://www.christenseninstitute.org/theory/jobs-to-be-done/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: definition as circumstances or forces that drive decisions;
+  functional, social and emotional dimensions; condominium case (anxiety of
+  giving up a dining table), milkshake case (competitor is bananas and
+  bagels), tax software case
+
+## S13531
+- title: Jobs-to-be-Done: a comprehensive guide
+- publisher: Strategyn (Tony Ulwick)
+- url: https://strategyn.com/jobs-to-be-done/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: six phases of outcome-driven innovation; the eight-step universal
+  job map; 50 to 150 desired outcomes; importance and satisfaction survey;
+  vendor-reported success rates are marketing claims
+
+## S13532
+- title: Use Keyword Planner
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/7337243
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: billing needed for basic access; forecasts refreshed daily from
+  the last 7 to 10 days adjusted for seasonality; plan weekly when markets
+  move; forecast depends on bid, budget, ad quality and landing page
+
+## S13533
+- title: Refine your new keywords in Keyword Planner
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/6325025
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: filters, location and language and network settings, date range
+  for seasonal trends, breakdown by platform and location
+
+## S15700
+- title: FAQ about Google Trends data
+- publisher: Google Trends Help
+- url: https://support.google.com/trends/answer/4365533
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: filters, noise, relative index, UTC rules
+
+## S15701
+- title: Use auction insights to compare performance
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/2579754
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: six Search statistics; under 10% share hidden
+
+## S15702
+- title: About impression share
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/2497703
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: definition, eligibility, dash meaning, partners
+
+## S15703
+- title: About Quality Score for Search campaigns
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/6167118
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 1 to 10 diagnostic, not an auction input
+
+## S15704
+- title: Creating helpful, reliable, people-first content
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/fundamentals/creating-helpful-content
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: self-assessment questions; automation and summarising warnings
+
+## S15705
+- title: Optimizing for generative AI features on Google Search
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/ai-features
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: SEO still applies; AEO and GEO are SEO; non-commodity content
+
+## S15706
+- title: WhatsApp Business Messaging Policy
+- publisher: WhatsApp
+- url: https://business.whatsapp.com/policy
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: opt-in; opt-out; templates; 24-hour window; regulated verticals
+
+## S15707
+- title: Guidelines for representing your business on Google
+- publisher: Google Business Profile Help
+- url: https://support.google.com/business/answer/3038177
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: real-world name; no taglines in name; one profile; no links
+
+## S15708
+- title: Job posting structured data for Job Search
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/structured-data/job-posting
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: leaf pages; canonical; policies; remove when filled
+
+## S15709
+- title: What are impressions, position, and clicks?
+- publisher: Search Console Help
+- url: https://support.google.com/webmasters/answer/7042828
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: impression and position definitions; canonical URL
+
+## S18300
+- title: Set goals with OKRs
+- publisher: Google re:Work
+- url: https://rework.withgoogle.com/intl/en/guides/set-goals-with-okrs
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 3 to 5 objectives; about 3 key results each; 0.0 to 1.0 grade; 60 to
+  70 percent sweet spot; not a checklist; mid-quarter check-in
+
+## S18301
+- title: Writing Survey Questions
+- publisher: Pew Research Center
+- url: https://www.pewresearch.org/writing-survey-questions/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: open against closed; option order and randomising; double-barrelled;
+  agree-disagree; two forms; same wording to track
+
+## S18302
+- title: User Interviews 101
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/user-interviews/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: goals first; open guide; pilot; last-time questions; probes; self-
+  report limits
+
+## S18303
+- title: Analyst's guide to MMM
+- publisher: Meta Robyn
+- url: https://facebookexperimental.github.io/Robyn/docs/analysts-guide-to-MMM/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: two years weekly data; 1 variable per 10 observations; adstock;
+  saturation; Prophet; model window
+
+## S18304
+- title: About Conversion Lift
+- publisher: Meta Business Help Centre
+- url: https://www.facebook.com/business/help/221353413010930
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: intent-to-treat; test and control; 5,000 USD and 500 conversions
+  guide; CAPI EMQ above 5
+
+## S18305
+- title: About Conversion Lift (Google Ads)
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/12003020
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: user and geography lift; metrics; account-rep access
+
+## S18306
+- title: 5 key things to know about the margin of error in election polls
+- publisher: Pew Research Center
+- url: https://www.pewresearch.org/short-reads/2016/09/08/understanding-the-margin-of-error/
+- published: 2016-09-08
+- retrieved: 2026-12-14
+- tier: P
+- supports: margin for a difference is about double; subgroup margins; design
+  effect; non-sampling error
+
+## S18307
+- title: Brand valuation: requirements for monetary brand valuation (ISO
+  10668:2010)
+- publisher: ISO
+- url: https://www.iso.org/standard/46032.html
+- published: 2010-09
+- retrieved: 2026-12-14
+- tier: P
+- supports: scope: objectives, bases, approaches, methods, data sourcing,
+  reporting; confirmed 2023; to be revised; ISO/AWI 10668 in development
+
+## S18308
+- title: Four Actions Framework and Strategy Canvas
+- publisher: Blue Ocean Strategy (Kim and Mauborgne)
+- url: https://www.blueoceanstrategy.com/tools/four-actions-framework/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: four questions eliminate, reduce, raise, create; canvas axes:
+  factors and offering level
+
+## S19600
+- title: Barcelona Principles 3.0
+- publisher: AMEC (International Association for the Measurement and
+  Evaluation of Communication)
+- url: https://amecorg.com/2020/07/barcelona-principles-3-0/
+- published: 2020-07-09
+- retrieved: 2026-12-14
+- tier: P
+- supports: seven principles; SMART goals as prerequisite; outputs,
+  outcomes and impact; AVEs are not the value of communication
+
+## S19601
+- title: The Five Forces
+- publisher: Institute for Strategy and Competitiveness, Harvard
+  Business School
+- url: https://www.isc.hbs.edu/strategy/business-strategy/pages/the-five-forces.aspx
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: five forces named; framework describes an industry and how
+  value is divided; first described by Porter in 1979 HBR article
+
+## S19602
+- title: [GA4] Funnel exploration
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9327974
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: open and closed funnels; up to 10 steps; directly or
+  indirectly followed by; Within time frame; breakdown; elapsed time;
+  up to 4 segments; a user enters the funnel once
+
+## S19603
+- title: Practical Guide to Controlled Experiments on the Web: Listen to
+  Your Customers not to the HiPPO
+- publisher: Kohavi, Henne and Sommerfield, KDD 2007 (author's copy)
+- url: https://exp-platform.com/Documents/GuideControlledExperiments.pdf
+- published: 2007
+- retrieved: 2026-12-14
+- tier: P
+- supports: sample size n = (4 r sigma / delta)^2 at 95 per cent
+  confidence and 90 per cent power; A/A tests; ramp-up; primacy and
+  newness effects; analyse only users who could see the change
+
+## S19604
+- title: The Stage-Gate Model: An Overview
+- publisher: Stage-Gate International (Robert G. Cooper)
+- url: https://www.stage-gate.com/blog/the-stage-gate-model-an-overview/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: discovery plus five stages; gate deliverables, criteria and
+  outputs (go, kill, hold, recycle); gates are forward-looking
+  resource decisions; readiness and value criteria
+
+## S19605
+- title: Van Westendorp Pricing Model: Definition, How It Works,
+  Examples, and More
+- publisher: Sawtooth Software
+- url: https://sawtoothsoftware.com/resources/blog/posts/van-westendorp-pricing-sensitivity-meter
+- published: 2024-03-05
+- retrieved: 2026-12-14
+- tier: P
+- supports: four questions as asked; crossings; limits (no competitive
+  context, not predictive); Newton-Miller-Smith purchase-intent
+  extension and discount factors 75, 25 and 10 per cent
+
+## S19606
+- title: Forecasting: Principles and Practice (3rd ed.), chapter 6,
+  Judgmental forecasts
+- publisher: Hyndman and Athanasopoulos, OTexts (open textbook)
+- url: https://otexts.com/fpp3/judgmental.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: anchoring bias; five principles (set the task clearly,
+  systematic approach, document and justify, evaluate, separate
+  forecasters from users); Delphi (5 to 20 experts, anonymous, two or
+  three rounds, equal weights); forecasting by analogy; structured
+  analogy
+
+## S19607
+- title: From Nobel Prize to Project Management: Getting Risks Right
+- publisher: Bent Flyvbjerg, Project Management Journal 37(3), 2006
+  (author's copy, arXiv 1302.3642)
+- url: https://arxiv.org/abs/1302.3642
+- published: 2006-08
+- retrieved: 2026-12-14
+- tier: P
+- supports: inside and outside view; optimism bias and strategic
+  misrepresentation; reference class forecasting in three steps
+
+## S19608
+- title: Forecasting: Principles and Practice (3rd ed.), time series
+  patterns (chapter 2) and simple forecasting methods (chapter 5)
+- publisher: Hyndman and Athanasopoulos, OTexts (open textbook)
+- url: https://otexts.com/fpp3/simple-methods.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: seasonal naive method (forecast equals the same period last
+  year); simple methods as benchmarks; seasonal pattern has a fixed and
+  known period while a cycle does not (chapter 2 text read at
+  https://otexts.com/fpp3/seasonal-plots.html)
+
+## S19609
+- title: The 2020 Scrum Guide
+- publisher: Ken Schwaber and Jeff Sutherland (scrumguides.org)
+- url: https://scrumguides.org/scrum-guide.html
+- published: 2020-11
+- retrieved: 2026-12-14
+- tier: P
+- supports: sprints are fixed length of one month or less; inspect
+  and adapt at least every calendar month; no change that endangers
+  the sprint goal; only the product owner may cancel a sprint;
+  forecasts do not replace empiricism
+
+## S19610
+- title: About the Meta Ad Library
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/2405092116183307
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Ad Library holds all active ads and active paid-partnership
+  branded content; anyone may search; age-restricted ads hidden from
+  minors and logged-out users; report and API cover political ads and
+  EU and UK delivery; downloads need a login

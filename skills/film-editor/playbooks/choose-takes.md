@@ -1,6 +1,6 @@
 # Playbook: choose takes
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 ## Trigger
 
@@ -68,3 +68,18 @@ The `why` of each row of `shots` in the `rough-cut`, and the
 ## Effort
 
 10 minutes a beat with two takes.
+
+## Choosing
+
+- **The longer window** fits a tie between takes; **the better take**
+  fits when its grade can be matched by the `colourist`.
+- **Match the grade (take B)** fits a take that sits with its
+  neighbours; **spend a new attempt** fits when neither take matches and
+  the attempt budget has room.
+- **Cut to another shot between** fits two halves that must not be mixed
+  inside one shot; mixing halves is the rejected alternative: faces and
+  light change at the seam.
+- **An exceptional take that is not in the plan** goes to the Director
+  first; it may change the claim.
+- **Choose by faults first, taste second**: a clean middle beats a better
+  look with a fault inside the window.

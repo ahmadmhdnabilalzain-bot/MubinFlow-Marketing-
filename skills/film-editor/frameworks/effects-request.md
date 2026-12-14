@@ -1,6 +1,6 @@
 # Effects request (to the `compositor`)
 
-Verified: 2026-12-11
+Verified: 2026-12-14
 
 Send with the `rough-cut`. The picture is locked; an effect is made on
 the frames named and does not change a clip's length. Frames are at the
@@ -37,3 +37,14 @@ least [S4]) and tell the compositor the frames.
 The composite pass as clips at the picture's own length, a version with
 no effects, and a note of what each effect hides. The editor checks the
 length in frames, every flash count and every join before taking it in.
+
+## Choosing
+
+- **Name the effect by what it must do and the frames it covers**; how
+  belongs to the `compositor`.
+- **Send with the locked `rough-cut`**; an effect that changes a clip's
+  length is a change after lock.
+- **Real artwork from the client** fits lettering and marks; invented
+  lettering is never requested.
+- **Return form**: frames equal to the slot, probed, before it enters the
+  film.

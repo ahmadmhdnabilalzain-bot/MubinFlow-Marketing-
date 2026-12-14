@@ -10,9 +10,12 @@ Tags: [S#] source; [judgment] pack rule; [run here] executed on this host
 
 ## What was read and run
 
-- Regression testing, traceability and impact in the ISTQB glossary
-  [S7503]. The video and image filters from the FFmpeg filter manual
-  [S6800] (already read in the measured QC unit).
+- Regression testing, traceability and impact in the ISTQB glossary [S7503];
+  re-read 2026-12-14: regression testing is re-testing after a change to
+  show no defect was introduced or uncovered in unchanged areas, done when
+  the item or its environment changes [S21006]. The video and image filters
+  from the FFmpeg filter manual [S6800] (already read in the measured QC
+  unit).
 - Run here: two edits of one 640 by 360 frame, compared with `ssim` and
   `psnr`. A small box of 100 by 30 pixels, painted red, changed 1.2 per
   cent of the bytes and scored SSIM 0.986 and PSNR 20.0 dB. A brightness

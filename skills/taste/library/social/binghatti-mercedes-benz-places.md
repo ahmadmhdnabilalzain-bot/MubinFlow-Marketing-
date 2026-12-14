@@ -61,3 +61,12 @@ six render thumbnails.
 - On dark carousels, leave some slides almost empty.
 - Rename the product class when it is honest to do so (home to
   collector's piece) and keep it to one line.
+
+## Suits and does not suit
+
+- Suits: a launch series as numbered two-word chapters after a reveal film,
+  with a landmark in the establishing frame
+- Does not suit: a client with no partner brand; rename the product class only
+  where it is honest
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

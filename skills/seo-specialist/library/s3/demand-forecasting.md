@@ -123,6 +123,35 @@ the backtest line; leading indicators that show the forecast is wrong
 (for example, impressions two weeks into a month already outside the
 range).
 
+
+## Settings read 2026-12-14
+
+- Google Trends is a sample, normalised 0 to 100 by share of all
+  searches in the place and time, with low-volume terms shown as 0 and
+  statistical noise on low-interest queries; compare up to 8 groups of
+  up to 50 terms in one pull [S14003][S14004].
+- Keyword Planner volumes are 12-month averages by default and give an
+  error for very low-volume or sensitive terms [S14007][S14008].
+- Search Console keeps 16 months by default; the bulk export is a daily
+  scheduled export of all data except anonymised queries [S14013].
+- Google says some site changes show in days but sitewide effects can
+  take months, so a forecast must not assume a date [S14016].
+
+## Advanced methods
+
+1. Multiplicative decomposition on three years of monthly data to get
+   a seasonal index; hold out the last 6 months as a backtest.
+2. Error band: use the backtest percentage error as the width of the
+   range, and widen it when a moving holiday sits inside the window.
+3. Hijri alignment: index by days to Eid and Ramadan start as well as
+   by calendar month, for terms tied to the Islamic calendar.
+4. Scenario overlay: a base case, an update-shock case (informational
+   terms down) and a launch case; show all three as ranges.
+5. Source reconciliation: compare the Trends shape, Planner bands and
+   Search Console impressions; report where they disagree.
+6. Decision map: tie each forecast to the action it changes (stock,
+   staffing, content date).
+
 ## Choosing
 
 - 24 or more months of client data: index plus trend. Trends alone

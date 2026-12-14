@@ -62,3 +62,39 @@ moderator has a hide route
   first step: venue, permits and cost belong to the client and owner.
 - **Challenge or series** fits a skill community. Why not a care
   space: members did not ask for homework.
+
+## Platform behaviour of an event (read 2026-12-14)
+
+- Discord scheduled events come in three types: stage, voice and
+  external. A voice event ends a few minutes after the last person
+  leaves; an external event starts and ends at its scheduled times
+  [S15058]. A written AMA in a thread has no such clock; choose by who
+  must attend live.
+- Telegram polls can be timed: a poll stays open for a set period or
+  until a close time, and a question may be up to 300 characters
+  [S15057]; use it to close a pre-event vote on a fixed day.
+
+## Advanced method: the question bank
+
+Collect questions a week ahead, rank them with a member vote, and
+answer the top ones in order, with the guest's own text for the
+sensitive ones. After the event post the summary in 24 hours with the
+best answers pinned, and link each answered question to the member who
+asked it. The bank carries over to the next event, so a missed live
+slot loses nothing.
+
+## Traps
+
+- A guest with no fallback if they drop.
+- Hosting and moderating by the same person.
+- A time on Friday prayer or iftar.
+- No follow-up note within 24 hours.
+- Counting sign-ups as attendance.
+
+## Choosing (additional)
+
+- Members across time zones: a written AMA in a thread. Not a live.
+- A support community: an expert hour. Not a show and tell.
+- A product preview for advocates: members-only. Not public.
+- A voice event on Discord that must run to a set time: a stage or
+  external event. Not a voice channel that ends when people leave.

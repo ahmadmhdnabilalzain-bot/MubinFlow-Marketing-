@@ -70,3 +70,18 @@ written in the hand-over notes and matches the file.
   references change only with a version number.
 - A brand value "fixed" for contrast by changing hue. Catch: only
   lightness moves ([colour tokens](colour-tokens-oklch.md)).
+
+## Choosing
+
+- **Strict review, or light review**: strict (a written change note and
+  a second reader) for tokens that touch every page (colour roles,
+  type scale, spacing); light (one reader) for component-level values.
+- **Automated drift check, or a periodic audit**: automated on any site
+  with more than one editor; a quarterly audit for a single-editor
+  site. Does not fit: a one-page site with no design file, where the
+  CSS is the system.
+- **Version bump rule**: major when a token is removed or renamed,
+  minor when one is added, patch when a value is corrected. Record
+  which pages are affected.
+- **Trap**: a token renamed in the design file and not in the code;
+  run the diff both ways before release.

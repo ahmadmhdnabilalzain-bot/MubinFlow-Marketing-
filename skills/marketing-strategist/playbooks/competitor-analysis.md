@@ -1,5 +1,9 @@
 # Playbook: competitor analysis
 
+Verified: 2026-12-14 (Google Trends and Auction insights help read that
+day [S15700][S15701]; the Meta Ad Library and Google Ads Transparency
+pages could not be read, so no setting of theirs is claimed).
+
 Feeds the `research-dossier` and the positioning work.
 
 Each month after this, the [competitor watch](competitor-watch.md) keeps
@@ -119,6 +123,58 @@ review pages, rivals' sites and price lists. Tools: see [tools](../tools.md).
   coverage is partial in the market; say "none found", not "none".
   [judgment]
 - Everyone says the same thing: the open space is proof, not claim.
+
+## Tool settings that change the finding, read today
+
+- Google Trends shows relative interest, not volume. Low-volume terms
+  show as 0, repeat searches by one person are removed, queries with
+  apostrophes and other special characters are filtered, and searches
+  made by Google's own AI features are left out [S15700]. A small UAE
+  brand may therefore read 0: use a broader category term, or use
+  Keyword Planner ranges, and say which.
+- Trends adds statistical noise that is clearest on low-interest
+  queries, so a one-off spike on a small term is not evidence of
+  searches [S15700]. Do not compute share of search from a term that
+  shows spikes and zeros.
+- Time zone: graphs over 30 days or longer use UTC; 7 days or shorter use
+  your device zone [S15700]. For a daily read of a UAE launch, use the
+  short range and note the zone.
+- Trends is not a poll: a spike means many people searched, not that a
+  brand is winning [S15700].
+- Auction insights (Search, Shopping, Performance Max): impression
+  share, overlap rate, outranking share; for Search also position above
+  rate, top of page rate and absolute top rate [S15701]. Nothing is
+  shown when your impression share is under 10% [S15701]. A rival's
+  impression share in your report is a share of auctions you both enter,
+  and can differ from what they see in their own report [S15701].
+  Auction insights shows who competes, never what they spend.
+- Ads in the Meta Ad Library and the Google Ads Transparency Center:
+  open the page on the day; record the date, the country filter and the
+  count, because the pages change and coverage differs by market.
+
+## Choosing
+
+- Client in a category with many searches (clinic, restaurant, retail):
+  share of search from a broad category-plus-brand set in Trends,
+  checked with Keyword Planner. Does not fit: a niche brand that reads 0.
+  Near alternative: review velocity and listing counts.
+- Client already runs Google Ads: Auction insights on the head campaigns
+  to name the real rivals, then add the ones the client named. Does not
+  fit: under 10% impression share (no rows).
+- B2B or a short list of named rivals: read their sites, case studies and
+  job ads; skip share of search.
+- Social-led client: the five-rival Instagram route above, with account
+  facts only; follower counts last.
+
+## More traps
+
+- Treating a rival's long-running ad as profitable: it may just be
+  forgotten; label inference.
+- Naming a rival from Auction insights who targets another emirate; check
+  the location before adding.
+- Share of search from one language only; run English and Arabic and add.
+- A Trends comparison made on different dates and regions, then pasted
+  into one chart.
 
 ## Quality gate
 

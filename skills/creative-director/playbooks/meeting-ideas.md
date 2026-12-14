@@ -144,3 +144,21 @@ task per attendee per round.
   production blocking in verbal groups.
 - Tversky and Kahneman, Science 185, 1974: anchoring.
 - Mixed disciplines produce wider ideas: [judgment].
+
+## Choosing
+
+- Quantity first, no judging, then build and challenge: fits a brief
+  with no clear route yet. Near alternative, one lead idea defended: why
+  not when the brief is open; yes when the route is settled.
+- Attendees with different crafts (copy, design, film): fits a
+  platform idea; same-craft rooms repeat each other.
+- Close with raw material, not approval: fits every session; routes
+  still go through the routine.
+- Reference set first: fits any session; see reference analysis.
+- Skip: fits a signed idea.
+
+## More traps
+
+- Judging in round 1.
+- Ideas the client's budget cannot carry; tag each with cost.
+- No record of who proposed what.

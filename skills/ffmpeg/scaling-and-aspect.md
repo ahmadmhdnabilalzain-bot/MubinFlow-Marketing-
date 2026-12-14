@@ -124,3 +124,37 @@ on `scale` rounds a computed size [S2].
 - Depart when: HDR or 10-bit colour-critical: `zscale`.
 - Trap: scaling an anamorphic or non-square file as if it were
   square; the picture ends up stretched in every player.
+
+## Advanced: scaler flags measured (2026-12-14)
+
+Deepened on `ffmpeg 6.1.1-3ubuntu5`. Source: 6 s of `mandelbrot`
+at 1280x720 reduced to 640x360, encoded at CRF 12, then compared to
+the source scaled with lanczos (SSIM, filters manual [S13901];
+scaler flags in the scaler manual [S13907]):
+
+| Flag | Size | SSIM |
+|---|---|---|
+| fast_bilinear | 2.46 MB | 0.9694 |
+| bilinear | 1.53 MB | 0.9904 |
+| bicubic (default) | 1.92 MB | 0.9948 |
+| lanczos | 2.03 MB | 0.9955 |
+| spline | 2.02 MB | 0.9951 |
+
+- `fast_bilinear` was both the worst and the largest; never use it.
+- Lanczos gave the highest similarity for 6% more bytes than the
+  default bicubic; on a logo or type reduction it is the sharper.
+- The comparison reference was itself lanczos-scaled, which favours
+  lanczos a little; look at the frames before choosing a house flag.
+
+Trap: scaling twice (a platform's 1080p to a 720p cut-down, then the
+social 720 to 540). Scale once from the master.
+
+## Choosing
+
+- Down-scaling a master for delivery: `flags=lanczos`; not the
+  default on type-led films, whose edges soften.
+- A live or real-time preview: `bilinear`; not `fast_bilinear`.
+- Up-scaling a small logo: render the logo at size from vector;
+  not any scaler flag.
+- Aspect change with no crop: `pad` with the brand colour; not a
+  stretch that changes proportions.

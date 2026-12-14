@@ -165,3 +165,53 @@ Sheet: brand رمال, Latin Rimal Roastery, digits western.
   rimal.roastery. Level 3, automated check which is live.
 Result: pass with fixes; verdict change; volumes and availability are
 for the client's export and the platform.
+
+## Handle rules, read today and what stayed unread
+
+Verified: 2026-12-14. Instagram's own help page did not load; third-party
+summaries agree on these limits, so treat them as [unverified] until
+the profile settings screen confirms:
+- Up to 30 characters; letters, digits, periods and underscores only;
+  no spaces, accents, hyphens or Arabic letters; capitals fold to
+  lower case. A period may not start or end the name or repeat.
+- The display name is separate, up to 30 characters, and may carry the
+  Arabic brand, spaces and emoji.
+Consequence: a handle can never hold the Arabic brand, so the Arabic
+form lives in the display name, bio and highlights. [judgment]
+
+## Method for a list pass
+
+1. Normalise every item (NFKC, strip tatweel and marks) so that
+   duplicates collapse and presentation forms match.
+2. Sort into shown forms and matched variants.
+3. Split each hashtag at every possible word boundary and read it.
+4. Compare handles with the sheet code point by code point.
+5. Return two lists: what is shown, what is only matched.
+
+## More traps
+
+- **Hashtag with ة against ه** (#هدية against #هديه): the two are
+  separate tags; the count of one says nothing of the other.
+- **Underscore as the joiner in the tag and as a handle character**:
+  fine in both, but a tag cannot hold a period or hyphen. [S35]
+- **Copying a tag from a competitor** whose tag already carries an
+  unwanted reading in a Gulf dialect.
+- **A keyword list in English only** for a market that searches in
+  Arabic: ask for the Arabic list, never machine-translate it alone.
+- **Right-to-left mark pasted inside a tag** from a design file: the
+  tag then differs from the plain one by one invisible character.
+
+## Choosing: shown form or matched variant
+
+- Correct spelling exists and is common: show it. Why not the loose
+  form: visible copy is read by people before it is matched by a
+  machine.
+- Searchers overwhelmingly type the loose form: show the correct form,
+  list the loose form as a variant for the search owner.
+- Two correct forms (a regional spelling and a standard one): the
+  sheet picks one; the other goes in the variant list.
+- Hashtag for a campaign: all Arabic with underscores for Arabic
+  audiences; all Latin only for the brand tag. Why not mixed: the
+  split and the direction both break.
+- Handle: the sheet's Latin form. Why not a chat-digit spelling: it
+  cannot be said aloud on a voice note or in a radio read.

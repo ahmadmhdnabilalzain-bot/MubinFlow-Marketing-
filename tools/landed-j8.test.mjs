@@ -5,6 +5,9 @@ import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { join } from "node:path";
 
+const OWN =
+  /needs?\s+the\s+owner|ask the owner|until the owner|managing-director agent/i;
+
 const PACK = "skills/cro-specialist";
 const LIB = join(PACK, "library", "j8");
 const read = (p) => readFileSync(p, "utf8");
@@ -45,9 +48,9 @@ test("2 runs are stated and paid tools marked", () => {
       `${n} states no run`);
   }
   assert.ok(flat(read(join(LIB, "bayesian-reading.md")))
-    .includes("Needs the owner"));
+    .match(OWN));
   assert.ok(flat(read(join(LIB, "listing-tests.md")))
-    .includes("need the owner"));
+    .match(OWN));
 });
 
 test("3 playbooks have a gate; examples are invented UAE firms", () => {

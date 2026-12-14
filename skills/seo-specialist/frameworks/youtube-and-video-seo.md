@@ -1,6 +1,6 @@
 # Framework: YouTube and video SEO
 
-Verified: 2026-12-10.
+Verified: 2026-12-14.
 
 Use when: a client has or wants videos that should be found through
 Google results, YouTube search, or both. Not for ad creative, and not for
@@ -57,7 +57,9 @@ above: the page ranks and is indexed first, then the video. [S112]
 - `Clip` markup states exact start and end times and a label; Google
   supports it in every language Search serves. [S112]
 - `SeekToAction` lets Google find the moments itself, but is supported
-  for a short list of languages that does not include Arabic. [S112]
+  only for English, Spanish, Portuguese, Italian, Chinese, French,
+  Japanese, German, Turkish, Korean, Dutch and Russian; Arabic is not
+  on the list. [S112]
   [S113]
 - For YouTube-hosted video, timestamps in the description do the same
   work in all languages. [S112]
@@ -105,7 +107,9 @@ exception.
 - One video, two languages: set the spoken language as default, add the
   other as subtitles, and write the title and description for the
   default language first. Publish the second-language title through
-  YouTube's translation fields [unverified] only after an Arabic
+  YouTube's translation fields (Studio, Subtitles, Add language, then
+  Title and description; translated titles can show in search for
+  viewers of that language [S17050]) only after an Arabic
   editor has written it. [judgment]
 - Worked example (fictional client Daleel Home Care): an English title
   "How to clean a split AC filter at home (5 minutes)" and an Arabic
@@ -133,6 +137,48 @@ exception.
   feature. Embed the YouTube video and keep the page.
 - Do not chase keyword-stuffed descriptions: repeating terms is a
   spam signal and YouTube asks for unique, readable text. [S122]
+
+
+## Read again, 2026-12-14
+
+- Google's video page: the watch page must be indexed; being indexed
+  does not guarantee the video is; the video must be embedded on the
+  watch page, not hidden, not behind a paywall Google cannot see, and
+  have a valid thumbnail at a stable URL (CDN thumbnails that expire
+  can stop indexing); a dedicated watch page per video is needed for
+  features such as Key Moments and the Live badge [S14036].
+- YouTube Help: title limit 100 characters; description limit 5,000
+  characters; chapters break a video into sections with their own
+  preview, and corrections go after the chapters [S14037][S14035].
+
+## Advanced methods
+
+1. Thumbnail stability test. Fetch the thumbnail URL on three days; if
+   it changes, serve a fixed URL from the client's domain.
+2. Watch-page template. One page per video: title, short summary,
+   transcript, chapters as text, embedded player above the fold,
+   VideoObject markup that matches visible facts.
+3. Video sitemap per language folder for large libraries, with the
+   thumbnail and watch-page URL for each entry.
+4. Query-to-video map. For each money cluster, check if the results
+   page shows video; if it does not, a video earns no search benefit.
+5. Chapter titles as questions in Arabic and English; the chapter text
+   doubles as on-page headings.
+6. Retention read. In YouTube Studio read the first 30 seconds' drop;
+   it decides the intro rewrite, not the title.
+
+## Choosing
+
+- Brief: how-to for a service page. Embed on the page, add
+  transcript and markup; no separate YouTube push needed.
+- Brief: a series of brand talks. YouTube first, embedded on a page
+  per episode.
+- Brief: a clinic with patient videos. Check consent and the
+  compliance pack before any publication.
+- Brief: product demo that Google shows in video results. A watch page
+  per video with markup and a video sitemap.
+- Brief: no video for the category. Skip; do not make video for SEO's
+  sake.
 
 ## Checks before hand-off
 

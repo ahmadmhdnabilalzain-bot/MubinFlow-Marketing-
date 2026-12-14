@@ -98,3 +98,59 @@ A reviewer who did not make the page, who has not read the maker's notes
 first. Mark any check you could not measure `not checked: <input>`; never
 pass on a guess. A second reviewer re-scores a sample; a gap of two or
 more points on a line is settled by a third. [judgment]
+
+## Measuring line 7 and 8 without fooling yourself
+
+Pages read 2026-12-14. Lab numbers on a throttled phone are what you
+can run here; they are not the field numbers the client's visitors
+live in, and the two disagree.
+
+- The published pass rule is the 75th percentile of page loads, mobile
+  and desktop apart, and all three of LCP, INP and CLS must be inside
+  their line: 2.5 s, 200 ms, 0.1 [S13812]. A lab run is one load, so
+  call it "lab, one run" and say the field number was not seen.
+- INP is a field metric: it needs real interactions. In the lab you
+  script the main task (open the menu, change the 3D option, submit
+  the form) and read the slowest interaction as a proxy. Poor is over
+  500 ms; the page ignores one worst interaction per 50 [S13813]. A
+  configurator with a heavy scene fails here before LCP does.
+- Run each lab measure three times and score the median; a run that
+  differs from the median by a fifth is thrown away and repeated.
+  [judgment]
+- CLS from a late font or a late-loading 3D canvas appears only on a
+  cold cache: clear storage first, then load.
+
+## Scoring so two reviewers agree
+
+- Score each line alone before the total, and write the one sentence
+  of evidence per line (a number, a frame, a URL). A line with no
+  sentence is `not checked`.
+- Two reviewers on a sample of one in four sites. Report the lines
+  where they differ by two or more, and settle by a third. If the
+  same line splits twice, rewrite its description; the line is
+  vague, not the reviewers.
+- Do not average a disagreement away: 1 and 3 on Concept is a finding
+  about the site (a polarising idea), not a 2.
+
+## Traps
+
+- Halo from the 3D hero: a scene that dazzles lifts Craft, Motion and
+  Concept together. Score Concept with the 3D off.
+- Scoring the desktop and describing the phone: line 10 is scored on
+  a 390 by 844 load only.
+- Letting a good Arabic page lift a weak English one, or the reverse:
+  line 9 is its own score and a stop.
+- Taste as evidence: "feels premium" is not a sentence; name the
+  type pair, the spacing step or the curve.
+
+## Choosing
+
+- Pre-launch review of a client site: all ten lines, three runs, the
+  stops, one second reviewer. Near alternative, a Lighthouse score
+  alone: it measures lines 7 and part of 8 and nothing else.
+- A one-page campaign microsite for a short window: lines 1 to 3 and
+  7 to 10; skip 4 where no 3D was promised.
+- A rival or gallery benchmark: lines 1 to 6 only, by observation;
+  measures need the same profile on both pages.
+- A weekly check of a live site: lines 7 and 8 on the same script and
+  profile each time, so the trend means something.

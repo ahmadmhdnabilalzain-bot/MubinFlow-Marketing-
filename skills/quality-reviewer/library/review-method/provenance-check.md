@@ -10,10 +10,15 @@ Tags: [S#] source; [judgment] pack rule; [run here] executed on this host
 
 ## What was read, run and not run
 
-- Read: the C2PA technical specification, version 2.1 (the page lists
-  later versions): manifests, hard and soft bindings, validation states
-  [S7506]. The SynthID facts are those of the Gemini pack's SynthID note, read
-  earlier and not re-read today; this pack does not link to that pack.
+- Read: the C2PA technical specification, version 2.1 [S7506], and on
+  2026-12-14 version 2.5, the newest the site lists [S18611]: manifests,
+  hard and soft bindings, the well-formed, valid and trusted states, the
+  JPEG APP11 and PNG `caBX` carriers. Nothing here changed between the two
+  versions. SynthID was read today on Google's own page [S21001]: an
+  invisible watermark added when the content is made, in images, video,
+  audio and text, built to survive cropping, filters, frame-rate change and
+  lossy compression, and in audio noise, MP3 compression and speed change.
+  Those are the maker's design claims, not a test result.
 - Run here: `c2pa-sniff.mjs`, a presence check that looks for the marks
   the specification names. On a plain JPEG and a plain PNG it found none.
   On a JPEG with a hand-made APP11 segment carrying a `jumb` label (a test
@@ -22,9 +27,12 @@ Tags: [S#] source; [judgment] pack rule; [run here] executed on this host
   here]. `ffprobe` on the plain JPEG showed no tags.
 - Not run: signature and trust validation. That needs a validator such as
   the open-source c2patool or an online verifier; the brief forbids
-  downloading other binaries, so none was run. Needs the owner (or a
-  tool the lead approves). No SynthID detector was run: the pack records
-  that it is reachable only by a person in Google's portal.
+  downloading other binaries, so none was run. The managing-director agent
+  settles (or a tool the lead approves). No SynthID detector was run.
+  Google's page says the SynthID Detector portal is now open to everyone,
+  and that Gemini, Search and Chrome check an uploaded file; it reads marks
+  from Google and partners it names (OpenAI, NVIDIA, Kakao; Apple "soon")
+  [S21001]. A negative result is silence, not proof of no AI.
 
 ## 1. What each mark is
 
@@ -40,7 +48,7 @@ Tags: [S#] source; [judgment] pack rule; [run here] executed on this host
   after the file lost it [S7506].
 - A watermark such as SynthID is separate: it sits in the pixels or the
   audio and survives many edits; only its owner's detector reads it
-  (the Gemini pack's SynthID note).
+  [S21001].
 - Plain metadata (EXIF, XMP, an `encoder` tag) is unsigned and can be
   edited by anyone. It is a hint.
 
@@ -135,3 +143,14 @@ verdict: capture claim supported on 5 by plain tags only (unsigned, a
 hint), nothing on 3. Action: ask for the raw files of the 3 and the shoot
 date, hold the "photographed" wording for those, no AI conclusion drawn
 either way.
+
+## 6. Traps
+
+- A presence sniff is not validation: a hand-made segment can carry the
+  label. Only signature and trust validation says "valid" or "trusted".
+- A stripped manifest is a fact about the chain, not about the content
+  [S18611]; a soft binding may recover it.
+- A platform's auto label is applied from the credentials it reads and
+  cannot always be removed by the poster [S18609][S18608].
+- A spec version quoted from memory: read the newest on the day
+  [S18611].

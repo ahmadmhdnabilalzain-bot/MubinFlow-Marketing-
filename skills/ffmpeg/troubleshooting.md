@@ -100,3 +100,19 @@ test on the render machine first.
 - Depart when: a crash or a hang (not an error): a bug report with
   the sample and the build.
 - Trap: changing three things at once.
+
+## Choosing
+
+Deepened 2026-12-14 on `ffmpeg 6.1.1-3ubuntu5`. Exit codes seen:
+bad `-map` 234, unknown filter 8, missing input 183 (command-
+anatomy.md); `-n` with an existing output returned 0 and wrote
+nothing [S13900].
+
+- A failure with an error text: search the text in the manual and
+  this file; not a guess at a flag.
+- A wrong-looking output with no error: probe the output and the
+  input and compare the four colour tags, rate and size first;
+  not a re-encode with other settings.
+- A command that differs between machines: compare
+  `ffmpeg -version` and `-buildconf`; not the command text.
+- A hang in a script: add `-nostdin`; not a longer timeout.

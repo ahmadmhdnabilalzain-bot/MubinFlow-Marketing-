@@ -55,3 +55,11 @@ underneath.
 - Let the cut-out image cross the card edge.
 - A demo that borrows another brand's advert is not a model for client work:
   make the artwork our own.
+
+## Suits and does not suit
+
+- Suits: an offer card led by the figure, terms behind a plus on the back
+- Does not suit: a brief that needs original art; a demo borrowing another
+  brand's advert is not a model
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

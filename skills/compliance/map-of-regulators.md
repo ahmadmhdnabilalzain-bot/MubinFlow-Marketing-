@@ -14,7 +14,11 @@ Verified: 2026-12-13. Use these lines in briefs, memos and drafts.
   UAE Media Council". The NMA's own site says it was established under
   Federal Decree-Law No. (11) of 2025 as a federal authority under the
   Cabinet [S185]. It took over the Council's functions on 1 January
-  2026 [S10].
+  2026 [S10]. Re-read 2026-12-14: the NMA's own site names the
+  Authority and no page names the Council as current [S18400]; the
+  decree-law replaces the Council, the National Media Office and WAM
+  [S18401]; the portal record is Active, effective 1 January 2026,
+  Gazette 808 [S18402]. The old roles page [S5] no longer loads.
 - Media law: Federal Decree-Law No. 55 of 2023 on media regulation
   [S1]. Executive regulation: Cabinet Resolution No. 68 of 2024, with
   Article 33 on advertising [S2]. Fees and violations: Cabinet
@@ -207,6 +211,25 @@ relying on them [unverified]:
   sensitivity framework.
 - Unlicensed internet calling: see the uae-market pack, media and
   platforms file.
+
+## Choosing
+
+Pick the route in two steps: licence location, then what is published.
+- Free-zone firm posting to mainland: content rules apply in full; the
+  free zone only routes licensing [S1].
+- Creator paid or gifted: NMA permit route; see the permits file.
+- Message to a phone or inbox, or a lead list: electronic-marketing and
+  personal-data files.
+- Health, finance, education, food or real estate: the sector file
+  first; the media permit never replaces it [S1][S2].
+- DIFC or ADGM financial product: stop; financial-promotion files.
+- Two sources disagree on a body or date: use the primary text, say
+  so in the hand-off.
+- No file names the approving body: ask the client; never invent one.
+
+Write "the National Media Authority (NMA), formerly the UAE Media
+Council". Give no fine figure unless the resolution's own table was
+opened that day.
 
 Guidance for marketers, not legal advice. On a matter of law the system
 leaves the claim out until the client's lawyer answers in writing.

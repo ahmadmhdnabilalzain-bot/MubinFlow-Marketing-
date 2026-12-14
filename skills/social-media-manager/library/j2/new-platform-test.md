@@ -58,3 +58,35 @@ State in the brief why the choice fits and why the nearest does not.
 
 Six gates scored with a source or "unknown"; a stop date; the handle decision;
 hours named; the quarterly review date.
+
+## Gate evidence to read on the day
+
+- Gate 1: the platform's own audience tool or a regional report read on
+  the day, dated. Gate 5: the platform's business terms and ad rules,
+  and the UAE advertiser rules the client lives under; read both.
+- A gate that cannot be evidenced from a page read today is "partly",
+  not "pass".
+
+## Advanced method: the 30-day watch
+
+When the answer is "watch", set a date, a named owner and three
+numbers to check (UAE user count from a dated source, a peer in the
+client's category on it, and the platform's terms for business). Re-
+run the gates on the date. A watch with no date becomes an ignore.
+
+## Traps
+
+- A client's founder using the app personally and calling it an
+  audience.
+- Entering with no weekly hours spare.
+- Measuring success with a metric the platform does not give.
+- Copying another platform's content there with no fit.
+- Terms that bar business use missed.
+
+## Choosing (additional)
+
+- Four or more passes and no fail on gates 1 or 5: a 60-day pilot with
+  an exit line. Not a full plan.
+- A fail on audience: ignore, date to re-check. Not enter for
+  novelty.
+- A competitor already there with weak results: watch. Not copy.

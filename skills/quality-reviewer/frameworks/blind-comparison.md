@@ -119,3 +119,37 @@ that judge's rank is `unstable` and counts as no result.
   capture only.
 - Averaging a split panel to a pass: a split is `no result`.
 - Reporting rank without the sheet: the sheet carries the evidence.
+
+## Rules, read today (2026-12-14)
+
+- The study that set out model judging reports position, verbosity
+  and self-enhancement bias, and a strong judge agreeing with human
+  preference above 80 per cent, the same as humans agree with each
+  other [S39]. Rule: swapped order is mandatory; a verdict that flips
+  with the order is a tie, never a win. A rank agreement of 80 per
+  cent is the baseline to beat, not a licence to skip the checks.
+- A lineup of five gives a one-in-five chance of landing first by
+  luck, so one run proves nothing about a close call; repeat before
+  a claim [judgment].
+
+## Traps
+
+- A reference that is from the same studio as ours: redraw.
+- Rendering ours with a different loudness or crop: the judge reads
+  the process, not the work.
+- Ringer scores not recorded, so a drifting judge goes unseen.
+- Telling the judge a release hangs on it: it softens.
+- Using the winner's reasons as a brief to copy the reference:
+  provenance risk, see the [look-alike search](
+  ../playbooks/search-for-look-alikes.md).
+
+## Choosing
+
+- Logo, social post: five pieces, swapped order twice. Film or
+  website: three to five by time; why: a judge tires.
+- Close call (within one point): add a second judge family or a
+  human reviewer by role; not another run of the same judge.
+- Clear win or clear loss in both orders: stop; further runs add
+  cost, not information.
+- No suitable references in the set: hold the comparison and say so;
+  do not draw from an unlike field.

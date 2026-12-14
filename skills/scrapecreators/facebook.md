@@ -1,6 +1,6 @@
 # Facebook
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 Public pages, public groups and public reels only. Facebook
 returns less per call than Instagram or TikTok; budget for it.
@@ -98,3 +98,16 @@ returns less per call than Instagram or TikTok; budget for it.
 5. Facebook is thin on organic reach data. Pair it with the Meta Ad
    Library read before saying a rival "is quiet on Facebook"
    (ad-libraries.md).
+
+## Choosing
+
+- A rival page study on a budget: profile (1) plus two post pages (3
+  posts a page is slow; budget the pages first, see the cost model
+  above); skip comments unless the brief asks.
+- Reach: never a Facebook view count added to Instagram's; views on
+  lists are rounded (27K becomes 27000), so use them as bands.
+- Groups and Marketplace: posts of public groups and listings are for
+  a stated need only; they hold people; keep text and dates, not
+  names.
+- Not suited: a claim of "engagement rate" without followers and the
+  date read, or of ads from the page feed (use the ad library).

@@ -1,6 +1,7 @@
 # Playbook: read a specialist's artifact for planted flaws
 
-Verified: 2026-12-11. **Trigger.** A `paid-media-plan`, `paid-report`,
+Verified: 2026-12-14 (Optimization score page re-read [S18234]).
+**Trigger.** A `paid-media-plan`, `paid-report`,
 `seo-audit` or `ranking-report` reaches you, or the Quality Reviewer
 agent runs the drill on a fixture to test this pack.
 **Inputs.** The artifact, its review checklist
@@ -13,7 +14,8 @@ it and one fix, then the note under
 ## What the method rests on
 
 Google's Optimization score is a platform's own list of suggestions,
-and it is not a measure of account health [S25]; a clean score proves
+and Google calls it an estimate of how well an account is set up,
+with no link to profit [S18234]; a clean score proves
 nothing about a plan. So the read goes to the checklist line, not to
 a score or an impression. Two habits come from the drill: a found
 flaw must point to a line, and a clean artifact must come back clean.
@@ -47,6 +49,15 @@ flaw must point to a line, and a clean artifact must come back clean.
   was disclosed.
 - Say "checked by automated readers" of any client-facing claim; the
   Quality Reviewer agent holds the planted-flaw fixtures.
+
+## Choosing
+
+- A plan with a clean checklist and a good score: still read three
+  numbers by hand.
+- A planted flaw not found: name the line it sat on, then re-run the
+  read.
+- An artifact with no flaw: return it clean; a flaw invented to look
+  thorough is a failure.
 
 ## Failure modes
 

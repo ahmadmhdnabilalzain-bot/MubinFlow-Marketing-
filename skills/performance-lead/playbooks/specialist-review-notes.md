@@ -1,6 +1,7 @@
 # Playbook: review notes that coach the specialists
 
-Verified: 2026-12-10. **Trigger.** You return or sign off a
+Verified: 2026-12-14 (vendor pages re-read: [S18224], [S18225]; the
+note shape is the agency's own method). **Trigger.** You return or sign off a
 specialist's artifact, the same fault appears twice, a specialist's
 returns pass the second round, or the person who coaches the team
 asks for a pattern report. **Who coaches.** Hiring, one-to-ones,
@@ -44,6 +45,13 @@ language; short sentences.
   learns more from "I recomputed X and got Y" than from "check
   maths".
 
+## Choosing
+
+- One fault, repeated: a principle in the note, then a checklist line.
+- Many small faults: the three that cost most; the rest wait.
+- A must-pass line failed: return, do not patch.
+- A pattern across specialists: a playbook line, not more notes.
+
 ## The pattern log
 
 Keep one row per returned artifact: date, specialist role, artifact,
@@ -85,10 +93,13 @@ AED 150 on form fills, AED 133 a day, no brand exclusions. Note:
   Fix: count qualified leads; principle: optimise to what the client
   pays for.
 - (2) *Data.* 9 form fills a month is under 15 in 30 days
-  [S31]; no target can be set. Fix: Search on volume bidding first;
+  [S18224] (Search and Shopping Target ROAS); no target can be set. Fix:
+  Search on volume bidding first;
   principle: bids need data before targets.
 - (3) *Brand.* No brand exclusions; Performance Max will claim brand
-  searches. Fix: exclusions and the channel report [S8][S22].
+  searches. Fix: brand exclusions at campaign level, which also catch
+  misspellings
+  and other scripts [S18225], and the channel report.
 - *Right:* the landing page choice and the AED ceiling were in the
   plan.
 - *Passing version:* qualified-lead event, Search first, brand

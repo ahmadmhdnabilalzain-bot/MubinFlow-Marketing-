@@ -95,3 +95,14 @@ started; first-10 check scheduled.
 
 Guidance for marketers, not legal advice. On a matter of law the system
 leaves the claim out until the client's lawyer answers in writing.
+
+## Choosing
+
+- Seat held by the client: the agent prepares the build sheet; the
+  client's user builds or releases.
+- Flow with many branches: build and test in draft with synthetic
+  contacts first; go live only after the go-live checklist.
+- Client wants it live this week without the test: decline once with
+  the reason and offer the earliest tested date.
+- Platform setting unreadable (page behind a login): mark "to confirm
+  on screen" with the person who can see it.

@@ -61,3 +61,21 @@ the visible cap.
 - A model told to put the bottle in the smoke: the cap and label drift.
 - Many particles in one wording: flicker.
 - Hands holding the bottle: six fingers.
+
+## Choosing
+
+Pick by what moves:
+
+- The bottle: always the real product, photographed; never generated.
+- Liquid, smoke, petals, light: generate behind or around the
+  composited bottle, then composite (`playbooks/composite-or-generate.md`).
+- A macro of the glass or label: shoot, or composite a real macro.
+- The turn (rotation): turntable photographs or a 3D scan; a model
+  warps the label.
+- Near alternative: generate the full shot including the bottle. Right
+  for a mood test, never for delivery.
+
+## Decision rule
+
+If the bottle appears in frame for more than a second, it is the real
+product to the pixel. The generator makes what moves around it.

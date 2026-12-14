@@ -4,7 +4,7 @@
 was run here, a reduced-motion fallback and a phone cost. Link into
 [motion design](../SKILL.md); read the judgement files first.
 
-Verified: 2026-12-13
+Verified: 2026-12-13. Vendor reads: [vendor-reads.md](vendor-reads.md).
 
 ## How to use it
 
@@ -287,3 +287,14 @@ variant.
 
 Guidance for marketers, not legal advice; confirm with counsel before
 acting.
+
+## Choosing
+
+- Job first: pick the group from the job, then the technique by its
+  "Not for" line, then its near alternative if the brief says no.
+- Cost: on a mid-range phone take low phone cost techniques; keep
+  canvas, 3D and big blur for a hero that earns it.
+- Brand level ([restraint.md](../restraint.md)): levels 1 and 2 take
+  quiet interface and scroll entries; 3 and 4 add type, canvas, video.
+- Tool: a CSS or Motion mini version never needs a heavier library.
+- Ship the reduced variant with it. Trap: three scroll techniques.

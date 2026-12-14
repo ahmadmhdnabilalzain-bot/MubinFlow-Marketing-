@@ -60,3 +60,12 @@ literal, like every other bank, and unreadable at icon size.
 - Design the negative space on purpose.
 - Check the mark as a relief, a cut-out and a single-colour stamp
   before any colour work.
+
+## Suits and does not suit
+
+- Suits: a financial or institutional brand with budget for the repetition
+  that teaches an abstract mark
+- Does not suit: a small business that cannot afford years of repetition; an
+  abstract mark with no name cue is invisible
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

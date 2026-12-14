@@ -69,3 +69,12 @@ motion includes slow zooms.
 
 Refresh these questions when an owner changes network or software;
 specs can change without notice [judgment].
+
+## Choosing
+
+Craft practice [judgment]; confirm with the media owner.
+
+- A sheet that states every field: record it and design to it.
+- A sheet missing fields (bitrate, safe area, frame rate): ask once for the
+  list; design to the strictest common value meanwhile.
+- A reseller summary against the owner's sheet: the owner's sheet wins.

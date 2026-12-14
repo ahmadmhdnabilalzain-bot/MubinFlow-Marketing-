@@ -79,9 +79,10 @@ finds an idea; each finds one kind of fault.
   frame rate: jumps, unasked cuts, held frames. They show where, not
   whether motion looks natural.
 - **Loudness, true peak and clipping** by the ITU-R BS.1770 method
-  [S3]. Broadcast practice is -23 LUFS integrated within 0.5 LU
+  [S3]. Broadcast practice is -23 LUFS integrated
+  (±1.0 LU where not practical, ±0.2 LU allowed for meter error in QC)
   and -1 dBTP maximum in production, which may be lower for a
-  distribution system or lossy coding [S4]. That is a broadcast
+  distribution system or lossy coding [S17110]. That is a broadcast
   practice, not a platform figure: each destination's figure is on its
   dated page, in the delivery sheet and in platform-specs, and the
   dated page wins ([windows first](frameworks/accept-rows.md)).

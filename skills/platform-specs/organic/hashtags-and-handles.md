@@ -1,6 +1,6 @@
 # Hashtags, handles and caption search: Arabic
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 Read when a caption, hashtag or username carries Arabic script, or
 when a TikTok caption has to work as search text.
@@ -19,6 +19,19 @@ when a TikTok caption has to work as search text.
 - Counts already sourced: Instagram caption 2,200 characters [S38]
   and up to 5 hashtags a post [S126]. See [Instagram](instagram.md),
   [X](x.md) and [TikTok](tiktok.md).
+
+## Re-read 2026-12-14 [S14488]
+Instagram's hashtag help page was read again: up to 5 tags on a post, a
+comment with more than 5 does not post, numbers allowed, no spaces or
+special characters such as $ or %, private profiles do not appear on
+hashtag pages. X's pages stayed behind a bot check, so the Arabic rules
+stay [unverified].
+Read again 2026-12-14 with two more pages: the Instagram Help Center
+(5 tags, [S16602]) and the Ads Guide and Graph API caption rows (30,
+[S16603][S16604]). Settled in [Instagram](instagram.md): 5 is the limit
+in the app, 30 a validation ceiling; work to 5. The X developer
+documentation has no hashtag character rule, and the help pages stay
+behind a bot check.
 
 ## Test before the campaign tag is fixed
 
@@ -83,3 +96,27 @@ when a TikTok caption has to work as search text.
 
 Guidance for marketers, not legal advice; confirm with the platform
 before acting.
+
+## Choosing
+- Campaign tag for a UAE launch: a short Latin tag that works in both
+  languages, plus an Arabic tag tested in the app. Not one long mixed
+  tag.
+- TikTok caption as search text: keywords in the first line, tags
+  after a space.
+- Handle: Latin brand name as handle on all platforms; Arabic only in
+  display name.
+
+## Traps
+- Assuming a tag works because it typed without error.
+- More than 5 tags on Instagram, the comment fails to post.
+- A tag already used by another brand; check before printing it.
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S119] [S38]
+[S126] [S14488].
+Not readable today (bot check, script-only page or empty): [S118] [S120]. Lines
+resting only on them keep the earlier dated reading and are [unverified] until
+a person opens the page.
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

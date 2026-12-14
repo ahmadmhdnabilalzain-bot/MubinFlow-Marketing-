@@ -53,3 +53,11 @@ cards.
 - Do not repeat the same icon bars on every card: say it once.
 - Never let a banner cover content.
 - Keep what it gets right: instant load and plain labels.
+
+## Suits and does not suit
+
+- Suits: use as the average for contrast: effects skill is not design, start
+  from one idea
+- Does not suit: a model to copy; keep only its instant load and plain labels
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

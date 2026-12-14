@@ -289,3 +289,174 @@ Retrieved 2026-12-10. Quotes are at most 25 words.
 - retrieved: 2026-12-10
 - tier: S
 - supports: 2004 press penetration; dated, not for planning
+
+## S14200
+- title: What are self-serve ad campaigns
+- publisher: noon ads support
+- url: https://intercom.help/noon-adsupport/en/articles/10681916-understanding-self-serve-ads
+- published: 2026-12-14
+- retrieved: 2026-12-14
+- tier: P
+- supports: noon self-serve: open auction by ad rank (bid and relevance), pay
+  per click or thousand impressions, Product, Brand and Display ads
+
+## S14201
+- title: General FAQs
+- publisher: noon ads support
+- url: https://adsupport.noon.com/en/articles/10713709-general-faqs
+- published: 2025-06-24
+- retrieved: 2026-12-14
+- tier: P
+- supports: display minimum spend USD 1,500 in the UAE; brand ads
+  only by the brand or its representative; who may run ads
+
+## S14202
+- title: About video ad formats
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/2375464
+- published: 2026-12-14
+- retrieved: 2026-12-14
+- tier: P
+- supports: YouTube formats: skippable skip after 5 s, CPV bills at 30 s; non-
+  skippable up to 60 s, target CPM; bumper 6 s; Masthead by
+  reservation; TrueView views rename
+
+## S14203
+- title: How pricing works with Spotify ads
+- publisher: Spotify Advertising
+- url: https://ads.spotify.com/en-US/pricing/
+- published: 2026-12-14
+- retrieved: 2026-12-14
+- tier: P
+- supports: Ads Manager auction, daily and lifetime budgets, bid strategies;
+  minimum campaign budget 250 in local currency (Australian help
+  page)
+
+## S14204
+- title: Anghami grows audio ad business in the region three-fold in one year
+- publisher: Communicate Online
+- url: https://communicateonline.me/news/anghami-grows-audio-ad-business-in-the-region-three-fold-in-one-year/
+- published: 2017-01-01
+- retrieved: 2026-12-14
+- tier: S
+- supports: Anghami sells audio ads and sponsored mood and activity playlists;
+  vendor-reported growth
+
+## S14205
+- title: Advertising content guidelines launched (re-read)
+- publisher: Dubai Municipality
+- url: https://www.dm.gov.ae/advertising-content-guidelines-launched/
+- published: 2026-10-17
+- retrieved: 2026-12-14
+- tier: P
+- supports: scope of the Advertising Content Regulation Guidelines: written
+  content, images, logos, animations, promotional displays,
+  interactive elements, landmarks and symbols
+
+## S16800
+- title: Brand Lift minimum requirements
+- publisher: Meta Business Help Centre
+- url: https://www.facebook.com/business/help/417527072254206
+- published: 2026-09-15
+- retrieved: 2026-12-14
+- tier: P
+- supports: Brand Lift minimum budget by country, as of 15 September 2026;
+  UAE row English (en_US) USD 22,000; default for unlisted countries
+  USD 15,000; highest requirement applies across several countries
+
+## S18408
+- title: Dubai Out of Home Advertising Manual, Edition No. 2 (2024)
+- publisher: RTA and Dubai Municipality (copy hosted by Mada Media)
+- url: https://api.madamedia.com/uploads/OOH_Advertising_Manual_2024_ff76265db6.pdf
+- published: 2024
+- retrieved: 2026-12-14
+- tier: P
+- supports: Table 42 sign content rules; digital sign parameters (10
+  second hold, one second change, 8 fixed messages a day, no cascading
+  frames); Decree No. 6 of 2020 reference. Read with pdftotext; the
+  RTA-hosted copy would not parse
+
+## S18409
+- title: Dubai introduces new guidelines for outdoor ads (and trade note)
+- publisher: Gulf News (17 Oct 2026); LexisNexis (23 Oct 2026)
+- url: https://gulfnews.com/uae/dubai/dubai-introduces-new-guidelines-for-outdoor-ads-across-the-emirate-1.500714177
+- published: 2026-10-17
+- retrieved: 2026-12-14
+- tier: S
+- supports: the Advertising Content Regulation Guidelines are obtained
+  through the Municipality call centre 800900; scope as the Municipality
+  states it; no text published online
+
+## S19905
+- title: Spotify Ad Manager overview and Accepted currencies (help centre)
+- publisher: Spotify Advertising
+- url: https://adshelp.spotify.com/s/article/Accepted-currencies-US?language=en_US
+- published: 2026-12-14
+- retrieved: 2026-12-14
+- tier: P
+- supports: self-serve; minimum campaign budget 250 in local currency;
+  daily or lifetime budget; currency fixed at account creation; the
+  accepted-currencies list names no UAE or Gulf market
+
+## S19906
+- title: Spotify Ads Manager expands to the Middle East
+- publisher: OTT Watcher (trade press)
+- url: https://ottwatcher.com/business/spotify-ads-manager-expands-to-mena-region
+- published: 2025-08-19
+- retrieved: 2026-12-14
+- tier: S
+- supports: Ads Manager available to advertisers in the UAE and eleven other
+  other regional markets from August 2025, with Aleph as partner
+
+## S19907
+- title: Anghami advertise page
+- publisher: Anghami
+- url: https://anghami.com/advertise
+- published: 2026-12-14
+- retrieved: 2026-12-14
+- tier: P
+- supports: Ads manager with a regional choice; audio ads, adaptive video,
+  display, playlist sponsorship on 500M+ monthly streams, Studios
+
+## S19908
+- title: Khaleej Times Media Kit 2026
+- publisher: Khaleej Times
+- url: https://fea.assettype.com/khaleejtimes/files/Khaleej-Times-Media-Kit-2026.pdf
+- published: 2026-04-16
+- retrieved: 2026-12-14
+- tier: P
+- supports: 80K+ printed copies; 3.2 readers per issue; 100K+ e-paper
+  subscribers; 11M+ unique web users, 130M+ page views, 85 per cent in
+  the UAE; household income split cites NRS 2024 (publisher figures)
+
+## S19909
+- title: Why Gulf News will stop printing on weekends
+- publisher: Gulf News (editorial)
+- url: https://gulfnews.com/opinion/editorials/why-gulf-news-will-stop-printing-on-weekends-1.1685634754142
+- published: 2023-06-02
+- retrieved: 2026-12-14
+- tier: P
+- supports: Gulf News stopped printing on Saturdays and Sundays from 3 June
+  2023; Khaleej Times made the same move (trade press, Dubai News Week)
+
+## S19910
+- title: DOOH Advertising in Dubai, 2026 guide
+- publisher: AdQuick (programmatic DOOH reseller)
+- url: https://www.adquick.com/dooh-advertising/dubai-ae
+- published: 2026-12-14
+- retrieved: 2026-12-14
+- tier: X
+- supports: reseller CPM ranges by venue type in AED; programmatic test
+  from AED 5,500; page gives two programmatic ranges (AED 20-55 in the
+  body, AED 35-220 in the header)
+
+## S19940
+- title: Fujairah Municipality expands digital licensing platform Rukhsati
+- publisher: LexisNexis (citing Al Bayan, 17 October 2026)
+- url: https://www.lexisnexis.com/blogs/ae-legal/b/insights/posts/fujairah-municipality-expands-digital-licensing-platform-rukhsati
+- published: 2026-10-23
+- retrieved: 2026-12-14
+- tier: S
+- supports: Fujairah Municipality's Rukhsati portal, through UAE PASS,
+  handles advertising approvals and permit processing; no billboard
+  rule text

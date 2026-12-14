@@ -73,3 +73,45 @@ Every metric in the report is tied to a decision or removed.
 ## Effort
 
 One to two hours a week per client.
+
+## Platform reading rules (read 2026-12-14)
+
+- Instagram insights reach back 90 days only; audience demographics
+  need preset timeframes and reach over 100 accounts (try a longer
+  preset if Last 7 days shows none); Total followers needs 100
+  followers; Views is still being introduced, so it may be missing on
+  an account [S157]; export weekly so no week is lost, and use
+  the same view every week. A definition
+  change on a platform date must be noted in the report before any
+  comparison across it [S38]. Example, re-read 2026-12-14: from 31
+  March 2025 YouTube counts a Short view at start or replay with no
+  minimum watch time, and keeps the older measure as "Engaged views";
+  partner eligibility and Shorts revenue still use engaged views.
+  [S38]
+- Live and replay numbers differ: a saved Live carries video only, not
+  its comments, likes or viewers, so export those during the week
+  [S15008].
+
+## Advanced method: the changes ledger
+
+Keep one table across weeks: change made, date, signal that judges it,
+verdict date. The report's decide step reads this ledger first, so a
+change is judged on its own date and not re-argued every Monday.
+Two changes at once in one slot cannot be separated; make one.
+
+## Traps
+
+- Week-over-week on a holiday week (Eid, National Day); compare with
+  the four-week median and mark the holiday.
+- Boost-lifted posts compared with organic ones.
+- A metric added because the platform now shows it.
+
+## Choosing
+
+- A client who reads one page: a three-line summary with the job
+  metric, one change and one decision. Not the full table.
+- A report after a platform change: lead with the change. Not a
+  performance story.
+- Ten metrics available: report those tied to a decision this week.
+  Not all of them.
+- A quiet week: say so and hold the plan. Not a new idea to fill space.

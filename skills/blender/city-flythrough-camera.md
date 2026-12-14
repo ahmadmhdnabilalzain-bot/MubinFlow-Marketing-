@@ -1,6 +1,9 @@
 # The flythrough and the hero shot
 
 Verified: 2026-12-13 (bpy 5.3.1, run headless; manual 5.3).
+Defaults (samples, bounces, clamp, camera, clip, motion blur) re-run on
+bpy 5.3.1 on 2026-12-14 and unchanged [S19006].
+
 
 Read for: camera paths over a city, lens, scale cues, motion blur and
 depth of field across a large scene, and what makes a city read as

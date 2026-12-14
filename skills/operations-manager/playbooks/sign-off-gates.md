@@ -99,3 +99,26 @@ traced to the checklist.
   the platform, not just the tag manager.
 
 **Effort:** thirty to ninety minutes per sign-off.
+
+## Choosing
+
+Verified: 2026-12-14. Gates are decided before the work arrives, and
+a failed gate gets a short blameless review [S15513]. Limits follow
+[S15514]; thresholds are house rules [judgment].
+
+- Plan with any person over 80% and no stated decision: decline.
+- Plan that passes: sign; the project manager schedules from it.
+- Page build: sign for quality; the client releases it to the public.
+- Failed gate, small defect: decline with the fix list and the date.
+- Same defect twice in a quarter: change the checklist, not the
+  reminder.
+- `ops-review` or `sop`: run the pre-handoff checklist, then send to
+  the Managing Director.
+
+## Traps
+
+- Signing to save time; log how long each sign-off took.
+- Fixing the artifact yourself; send it back with the list.
+- A sign-off note with no resubmission date.
+- Treating sign-off as release.
+- Checking against the proposal and not the signed order.

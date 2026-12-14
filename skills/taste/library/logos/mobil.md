@@ -58,3 +58,12 @@ different sign at every station.
 - Carry one shape from the logo into the built space.
 - Offer a custom or licensed alphabet as part of an identity when
   signage is the main medium.
+
+## Suits and does not suit
+
+- Suits: a plain name made memorable by one changed letter, then a shape used
+  in the built space
+- Does not suit: a long or compound name; the single-letter trick needs a
+  plain short one
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

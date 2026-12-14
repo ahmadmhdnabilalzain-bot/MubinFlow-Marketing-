@@ -33,7 +33,8 @@ overrides every level here.
 ## Numbers that matter
 
 - Broadcast loudness practice: programme loudness −23.0 LUFS, with
-  ±0.5 LU tolerance, and true peak no higher than −1 dBTP [S7700], measured
+  ±1.0 LU allowed only where that is not practical (live) and ±0.2 LU
+  for meter error in QC, and true peak no higher than −1 dBTP [S7700], measured
   with an algorithm like ITU-R BS.1770 [S7702]. Use it as the method
   for a TV or cinema delivery; the channel's own sheet wins.
 - Streaming normalisation: one large music service sets tracks to
@@ -64,7 +65,7 @@ overrides every level here.
 tone: −21.8 LUFS integrated, true peak −18.1 dBFS; `loudness -21.8
 -12` then gave the gain to −23 (−1.2 dB). See the
 [ffmpeg](../../../ffmpeg/SKILL.md) pack. Listening judgments need the
-owner's ears or the sound designer's studio.
+managing-director agent's decision or the sound designer's studio.
 
 ## Trap
 

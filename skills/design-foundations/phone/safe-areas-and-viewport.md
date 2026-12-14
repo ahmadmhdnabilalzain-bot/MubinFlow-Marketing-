@@ -75,3 +75,37 @@ px, with an optional fallback [S12]:
   pack's media-and-fonts framework.
 - Orientation: test portrait and landscape; landscape phones are about 360 to
   430 px high, so a full-height hero there must scroll. [judgment]
+
+## Read today (2026-12-14)
+
+- `env()` is baseline widely available since January 2020. Besides
+  `safe-area-inset-*` (the live safe rectangle) it has
+  `safe-area-max-inset-*`, the static maximum when every retractable
+  bar is hidden, and `keyboard-inset-*` from the VirtualKeyboard API
+  [S16001]. Use the max values for a layout that must not jump as the
+  browser bars move; use the live ones for padding.
+- The viewport meta takes `interactive-widget` to say how a virtual
+  keyboard acts on the layout. MDN: browser settings can ignore
+  `maximum-scale` and `user-scalable`, and iOS 10 and later ignore them
+  by default; blocking zoom harms low-vision users, and WCAG asks for at
+  least 2 times scaling [S16000].
+
+## Choosing
+
+- `svh`, `lvh` or `dvh`: `svh` for a hero or a form screen whose
+  action must stay visible; `dvh` for a bottom sheet that tracks the
+  visible height; `lvh` for a background that may sit under the bars.
+  Not `dvh` on a large animated area: it resizes as the bar moves.
+- Keyboard: leave the default (the keyboard covers, layout stays) for
+  a long form, and scroll the field into view; use
+  `interactive-widget=resizes-content` when a fixed action bar must stay
+  above the keyboard on a short single-field screen.
+- Fixed bar or inline action: a fixed bar with a safe-area padding for
+  one clear action; inline at the end of the form for a page with
+  two equal actions.
+- Test on a handset or emulator with insets: desktop Chromium reports
+  zero, so a pass there proves the fallback only.
+
+Traps: `100vh` on a booking form; zoom locked to "fix" a layout; a bar
+that ignores the landscape side insets; a cookie banner plus a fixed
+bar plus the browser's own bar leaving little live screen.

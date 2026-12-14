@@ -36,15 +36,19 @@ check settles any word.
 Each row is how an Emirati ear tends to place a marker; test it with
 the attested-usage check before you say it to the author as fact.
 
-- `وايد` (very): Emirati; a dialect word, so it needs the sheet's
-  leave when the register is white dialect. [unverified]
-- `الحين` (now): Gulf, strong in the UAE. [unverified]
-- `شو` (what): heard in the UAE; `شخبارك` (how are you) reads Gulf.
-  [unverified]
-- `أبا` (I want): the Emirati shade; `أبي` is also heard. [unverified]
+- `وايد` (very, many): recorded in Dubai speech (`wāyid`); a dialect
+  word, so it needs the sheet's leave when the register is white
+  dialect. [S15602]
+- `الحين` (now): recorded in Dubai speech (`il-ḥīn`). [S15602]
+- `شو` (what): recorded in Dubai speech (`šū`), beside `ليش` (why),
+  `وين` (where), `متى` (when), `منو` (who). `شخبارك` stays
+  [unverified]. [S15602]
+- `أبا` (I want): recorded (`abā`, in a negated sentence). `أبي` is
+  also heard. [S15602]
 - `بـ` before a verb for the future (`بسوّي`): the Gulf form; the
   sheet decides if it is allowed. [unverified]
-- `مو` (not, before a noun): Gulf, with `مب` reading Emirati. [S2]
+- `مب` (not): recorded in Dubai speech (`mub`) with `ما` and `مش`
+  (`miš`) beside it. `مو` is not in that sample. [S15602][S2]
 - `وياك` / `وياكم` / `وياج` (with you): a coastal Gulf shade that an
   Emirati ear accepts; `معك` / `معاك` / `معكم` is the white form and
   names no place. The feminine `وياج` adds a gender marker to the
@@ -144,5 +148,41 @@ Worked case: "Does `سرفيه` sound Levantine?" Answer: the decline
 line; then "Read as Emirati, `سرفيه` is on no table: `unsure`, check
 named: attested-usage sheet, two dated sources; no replacement line."
 
-Guidance for marketers, not a linguistic authority; test dialect
-words with the attested-usage check.
+## Traps
+
+- Calling a marker "Emirati" because it sounds Gulf: the table rows
+  are hints; a coastal shade such as `وياك` is Gulf, not only Emirati.
+  Say "Gulf" unless the sheet says Emirati. [S1][judgment]
+- Reading the spelling of `ك` as `تش` as a typo: it is a recorded
+  sound shift; the editor fixes one form once, you do not. [S2]
+- Treating `مب` as safe because it is famous: it needs the sheet's
+  leave, and the persona must be Emirati. [S2]
+- A word on no table called "wrong": it is `unsure` with a named
+  check, never a verdict.
+- Describing another dialect to explain a word: out of scope; send it
+  to the account manager.
+
+## Choosing
+
+- Local brand, sheet lists Emirati words: keep them and count them;
+  why: stripping them makes the voice flat. Not for a brand whose
+  sheet says white dialect.
+- Sheet says white dialect, line has one Emirati marker: level 4,
+  swap one word; near alternative, move the sheet if the client wants
+  the voice, a decision for the editor.
+- Persona who is not Emirati: white dialect; never Emirati markers.
+- Word on no table: `unsure` and the attested-usage sheet with two
+  dated sources; never a rewritten line.
+
+Sources read today: Emirati sound and negation claims rest on S1, S2
+and S9 as above. The Dubai field study [S15602], read in full on
+2026-12-14, records about six hours of speech from young women born
+in Dubai (2015 to 2016). It confirms the negators `ما`, `مب`, `مش` and
+`لا` (for a command), the question words above, `حق` and `مال` for
+"of", and feminine singular agreement for things (inanimate
+plurals). It also shows Dubai speech mixing Bedouin and sedentary
+features, so a marker's place varies by tribe and city. One speaker
+says each tribe has its own speech. Its sample is small and
+one-sided (young women), so it backs a row only where it is cited.
+The `بـ` future, `وياك` and `شخبارك` rows are not in it and stay
+[unverified].

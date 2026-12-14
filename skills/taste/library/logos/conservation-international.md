@@ -56,3 +56,12 @@ A green leaf, a tree in a hand, or a globe with a swoosh.
   symbol.
 - Let the symbol double as a frame for photographs.
 - Match the mark to the mission as it is now.
+
+## Suits and does not suit
+
+- Suits: a mission body working in many languages that wants a letterless
+  symbol that can frame photographs
+- Does not suit: a for-profit with a product to show; a circle and line say
+  little about what is sold
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

@@ -38,7 +38,7 @@ Tags with built-in consent checks: Google Analytics, Google Ads
   `ad_personalization` disagree, personalisation is off [S4122].
 - Other storage types for custom tags: `functionality_storage`,
   `personalization_storage`, `security_storage` [S4121].
-  [unverified: only the first two seen on the page fetched.]
+  (the page's list was re-read on 2026-12-14; see below).
 
 Google's v2 notice is addressed to publishers in another region
 [S4122]. For a UAE-only audience, sending the v2 signals is a design
@@ -120,8 +120,9 @@ say modelling is not on ([ga4-data-settings](ga4-data-settings.md)).
 ## Testing
 
 1. Tag Assistant preview: the Consent tab in the debug interface shows
-   default and updated states for each event [S4126][unverified for
-   the exact tab name].
+   default and updated states for each event [S4126]; the Tag Manager page read
+   on 2026-12-14 names the Consent Initialization trigger and the
+   built-in consent checks to review [S14332].
 2. Test four runs: first visit deny, first visit accept, return after
    accept, return after deny. Each run: which tags fired and with what
    consent state.
@@ -138,3 +139,44 @@ say modelling is not on ([ga4-data-settings](ga4-data-settings.md)).
 4. Update fired only on click, not on return.
 5. Two CMPs on the page fighting over the state.
 6. Basic mode promised and tags loaded by a hard-coded snippet.
+
+## Read again on 2026-12-14
+
+Google's consent guide (last updated 2026-10-13) [S14331]:
+- Consent mode sends `ad_user_data` and `ad_personalization` in
+  addition to `ad_storage` and `analytics_storage`; values are
+  `granted` or `denied`.
+- Set the default before any tag runs, then call update when the
+  visitor chooses. In Tag Manager use `setDefaultConsentState` and
+  `updateConsentState`; `gtagSet` can set `ads_data_redaction` and
+  URL passthrough.
+- A default can be scoped by region (ISO 3166-2); with two defaults
+  for a region and a sub-region, the more specific one applies; a
+  default with no region covers everyone else. Google advises scoping
+  defaults to the regions where a banner is shown, so measurement is
+  kept elsewhere.
+- `url_passthrough` keeps ad click, client and session ids in the URL
+  when cookies are denied; set it the same way on every Google and
+  destination tag, or add it before the container snippet.
+- Common faults: consent not updated on a transition page, and an
+  update fired just before a page reload.
+- The Tag Manager consent page [S14332] says the Consent
+  Initialization trigger is for tags that set or update consent, and
+  tags with built-in consent checks change behaviour with the state.
+
+## Choosing
+
+- UAE-only audience with a banner: one global default of `denied`
+  for all four types, update on choice; no region rules needed.
+- A client with no banner: do not turn on `granted` as a default to
+  "keep numbers"; fix the banner, or collect no personal identifiers.
+- Tags blocked by a default of `denied`: use the Google tags' built-in
+  checks rather than a custom trigger on a cookie.
+
+## Traps
+
+- Default set after the Google tag fires: the first page view is sent
+  with the wrong state.
+- Update fired on the banner click but the page reloads straight
+  away: the choice is lost [S14331].
+- URL passthrough on one tag only: ids go missing for the others.

@@ -1,6 +1,6 @@
 # What is proven, plausible and hype
 
-Verified: 2026-12-06. Re-date on every review. Levels: **Firm** an AI
+Verified: 2026-12-14. Re-date on every review. Levels: **Firm** an AI
 company or engine documents it; **Research** a published or large
 study, with its limits; **Plausible** reasoning without direct proof;
 **Unproven** no evidence; **Hype** contradicted or only vendor claims.
@@ -44,6 +44,50 @@ study, with its limits; **Plausible** reasoning without direct proof;
   the original study, sample and who sells the product.
 - Review quarterly; Google's guide was updated 2 December 2026 [S3].
 
+
+
+## Google's own statements, read 2026-12-14 [S14056]
+
+- Firm: generative AI features rest on core ranking and quality
+  systems; they use retrieval-augmented generation and query fan-out
+  (concurrent related queries the model generates).
+- Firm: to appear, a page must be indexed and snippet-eligible, and
+  the site must be included in generative AI features in Search
+  Console. Meeting all rules does not guarantee crawling, indexing
+  or serving.
+- Firm: "AEO" and "GEO" are SEO from Google's side; separate pages for
+  every fan-out variant, made to manipulate responses, fall under
+  the scaled content abuse policy.
+- Firm: commodity content (common knowledge anyone could write) adds
+  little; first-hand, non-commodity content is the lever Google
+  names above all others.
+- Firm: Merchant Center feeds and Business Profiles help products and
+  local businesses appear in AI responses.
+
+## Advanced methods
+
+1. Claim ledger. For each client claim log the source, its tier, the
+   study sample and who sells the product; no claim enters a
+   proposal without a row.
+2. Replication test. A "lift" claim becomes a test on the client's
+   pages: two matched page sets, one change, 8 weeks, a control.
+3. Method audit. Ask: what was measured, in which engine, which
+   month, how many prompts, was there a control. A claim with none
+   of these is tier X.
+4. Staleness rule. Re-date a row when its source changes; Google's
+   guide is revised often, so re-read it, not the
+   summary.
+5. Contradiction log. Keep rows where two sources disagree, with
+   both citations, and say which one the client acts on.
+
+## More Choosing
+
+- Brief: board paper on AI search. Firm and Research rows only, with
+  the date and the limits; Plausible rows as a test list.
+- Brief: agency pitch quoting "up to 40%". Cite the lab setup
+  [S26]; ask for the client's own page test instead.
+- Brief: client wants llms.txt. Say Google ignores it [S3]; it is
+  cheap but not a plan; do not charge for it.
 
 ## Choosing how to use it
 

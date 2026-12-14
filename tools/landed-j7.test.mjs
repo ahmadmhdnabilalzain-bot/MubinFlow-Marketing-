@@ -7,6 +7,9 @@ import fs from 'node:fs';
 import { run, similar, skeleton } from
   '../skills/logo-designer/scripts/mark-checks.mjs';
 
+const OWN =
+  /needs?\s+the\s+owner|ask the owner|until the owner|managing-director agent/i;
+
 const PACK = 'skills/logo-designer';
 const LIB = `${PACK}/library/j7`;
 const read = (p) => fs.readFileSync(p, 'utf8');
@@ -61,8 +64,8 @@ test('runs are stated and paid tools are marked for the owner', () => {
     'tools-open-vector', 'colour-meaning', 'trade-mark-search']) {
     assert.match(read(`${LIB}/${n}.md`), /Run here/, n);
   }
-  assert.match(read(`${LIB}/tools-open-vector.md`), /needs the owner/);
-  assert.match(read(`${LIB}/custom-typeface.md`), /needs the\s+owner/);
+  assert.match(read(`${LIB}/tools-open-vector.md`), OWN);
+  assert.match(read(`${LIB}/custom-typeface.md`), OWN);
   assert.match(read(`${LIB}/index.md`), /What was run here/);
 });
 

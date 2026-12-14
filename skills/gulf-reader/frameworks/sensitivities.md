@@ -1,6 +1,6 @@
 # Sensitivities: religion, royalty, the nation, custom
 
-Verified: 2026-12-13
+Verified: 2026-12-14
 
 Read when a line touches faith, a ruler or royal family, the flag, a
 national day, tribe, sect, or family and body custom, or when a
@@ -161,6 +161,55 @@ Tharwa Advisory greeting for the UAE National Day: `كل عام والإمارا
 another country's colours in the image is a level 2 finding of
 symbols mixed. A line that turns a ruler's saying into a tax slogan is a
 level 1 finding; return to the editor with the same-day note.
+
+## What the portal says today (read 2026-12-14)
+
+The government portal's media page lists the national standards for
+media content under the 2023 decree-law: respect for the divine and
+Islamic beliefs and all other religions and beliefs; for the country's
+sovereignty, symbols and institutions; for its culture, national
+identity and values; for privacy and private lives; no information
+that offends national unity or social cohesion or incites hatred; no
+rumours or false and misleading news [S15600]. It says breaches may
+lead to administrative fines, closure of the outlet or cancellation of
+the licence [S15600]. The same page names two more laws a social post
+meets: the 2021 decree-law on rumours and cybercrimes and the 2023
+decree-law on discrimination, hatred and extremism, which bars
+contempt of religions [S15600]. The internet policy lists restricted
+content classes, among them insult and defamation, invasion of
+privacy, discrimination and contempt of religion, and gambling
+[S15600]. This pack states no fine and gives no clearance.
+
+## Traps
+
+- Reading "respect for religion" as covering only Islam: the standard
+  names all religions and beliefs, so a joke on another community's
+  faith is a finding in the same level. [S15600]
+- Treating a reply or a comment as outside the rules: the rumours law
+  and the standards reach individuals' posts, so a brand's reply that
+  repeats an unverified claim is read as publishing it. [S15600]
+- Clearing a line because it is "only a caption" in an image: text on
+  screen is content, read it like a headline.
+- Quoting a penalty from a press piece: the portal states none for
+  content standards; say "fines possible, per the portal", no figure.
+- Missing a double meaning that is a slur in another community's
+  speech: a second reader group is the control. [judgment]
+
+## Choosing
+
+- Sacred opener beside an offer: split the lines or drop it. Near
+  alternative, a plain greeting in the brand voice; never a reworded
+  formula.
+- Greeting formula spoken by a named person in a reply: no finding.
+  The same words as a brand slogan: run the five tests.
+- National Day line: keep to the UAE's own symbols and colours; if the
+  client wants a ruler's words, route to the protocol route in the
+  compliance pack, never paraphrase.
+- A joke on custom (family, elders): choose a joke aimed at the
+  situation, not at a relative or a group; why: the reader hears the
+  group, not the situation.
+- Unsure after the tests: mark `unsure`, route to the Creative
+  Director, and do not guess a level up or down.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.

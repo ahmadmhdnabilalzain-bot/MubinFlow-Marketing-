@@ -188,3 +188,60 @@ the client's approver, not to you.
   changed. Date every figure; re-read live figures on the day of
   publishing.
 - Implied guarantee: "results you'll see" reads as a promise.
+
+## Rules re-checked 2026-12-14 against platform and UAE pages
+- **Price claims.** The UAE government portal says consumers have the
+  right to obtain goods at the declared price and that misleading prices
+  or false data in advertising carry penalties; the invoice must be in
+  Arabic [S14119]. So a price claim in copy is also a promise the till
+  must honour, in both languages.
+- **Improbable results.** Google bars presenting an improbable result,
+  even a possible one, as the likely outcome [S14114]. A claim fit to
+  print states the typical figure and its basis.
+- **Unavailable offers.** An ad may not promise an offer the destination
+  does not carry or make easy to find [S14114].
+
+## Methods
+1. **Specific swap test.** For each adjective or superlative in the
+   draft write the fact the client holds behind it; if none exists the
+   word is cut. Trap: replacing "best" with "top-rated" and no rating
+   source.
+2. **Proof by claim type.** Match the proof to the claim: numbers need
+   the record, quality needs a named third party or a demonstration,
+   comparison needs both products tested the same way, testimonial needs
+   consent. Depart: a claim the client's regulator governs follows the
+   regulator's evidence list, not this ladder.
+3. **Qualifier test.** Remove the qualifier and read the claim; if the
+   unqualified reading is false, the qualifier does not rescue it.
+4. **Typical figure first,** best case labelled.
+5. **Two-language read.** The claim, qualifier and basis match in
+   Arabic and English.
+
+## Decision rules
+1. No claim without a log row: type, source, date, approver.
+2. The weaker proof sets the wording: "customers report" when only
+   reviews exist, never "proven".
+3. A comparison names the category, not a rival, unless cleared.
+4. A testimonial is printed only with consent for this use and period.
+5. A claim the client cannot show on demand is removed, whatever the
+   client says.
+
+## Traps
+- A qualifier in a footnote that contradicts the headline.
+- "Up to" figures that are the best case of one customer.
+- A rating shown without count, date and platform.
+- A before-and-after treated as proof of an effect.
+- A "free" that has a condition in small print.
+
+## Choosing
+- Number plus source: fits a service with records (jobs done, years); not
+  a new business, which proves with a demonstration or a guarantee.
+- Third-party proof (award, licence): fits regulated or high-doubt
+  sectors; the licence line follows the regulator's format.
+- Demonstration on camera: fits physical goods and process claims;
+  must be true on the take shown.
+- Risk reversal (guarantee, free rebooking): fits where proof is thin
+  and the client will honour it in writing.
+Choose by what the client can show on demand, in both languages.
+
+Sources: [S14114], [S14119].

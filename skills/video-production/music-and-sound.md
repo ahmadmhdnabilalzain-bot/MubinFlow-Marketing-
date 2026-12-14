@@ -91,3 +91,17 @@ is therefore worth finding rather than dropping.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+
+Deepened 2026-12-14.
+
+- A business account on Meta or TikTok: cleared music only, with
+  source, licence and scope recorded; not a track from a personal
+  library or a trending sound without a licence.
+- A paid ad using music: a licence that covers paid use; not an
+  organic-use licence.
+- A voice-over: record in a quiet room with a pop filter at a hand's
+  width; not across a table.
+- Near alternative: no music (a clean voice and room tone), when the
+  speech is the message.

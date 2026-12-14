@@ -75,3 +75,22 @@ of Arabic coffee poured from a dallah into a finjan, 1080 x 1920.
 - Pour looks like jelly: viscosity too high; check the table [S804].
 - Liquid vanishes at a wall: obstacle distance and threshold
   [S800]; the domain edge cuts it.
+
+## Choosing
+
+Deepened 2026-12-14; the solver and cost decisions are in
+b4-liquids-and-sims.md.
+
+- A calm pour or a splash that must look physical: a fluid bake
+  here; not a faked wobble, which fails on a close shot.
+- A hero liquid in a tight macro: more voxels and a longer bake on
+  a many-core machine; not a coarse bake smoothed after (surface
+  stepping shows).
+- A background liquid or a stylised drink: a cheaper solver or a
+  shader with animated noise; not a full bake for a shot the viewer
+  glances at.
+- A brief with a deadline under a day: choose steam, a drip or a
+  stylised swirl (b4-abstract-loops.md); not a splash, which needs
+  test bakes and re-bakes.
+- Near alternative: a filmed liquid composited over a 3D product,
+  when real liquid is on hand and the product is 3D.

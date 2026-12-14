@@ -1,6 +1,6 @@
 # Cinema master route
 
-Verified: 2026-12-11
+Verified: 2026-12-14
 
 Read when a film goes to a cinema screen as a pre-roll, a trailer or an
 advert. This is for cinema only: social, YouTube and paid social are made
@@ -69,3 +69,17 @@ the [compliance](../../compliance/SKILL.md) pack names before mastering.
 - A 1920 file stretched to 1998 with no crop or bars chosen.
 - Loudness measured in LUFS and called "82 dB".
 - Saying the DCP is accepted.
+
+## Choosing
+
+- **Flat pillarbox (39 black columns a side)** fits a 1920 x 1080 master
+  that must not lose pixels; **flat fill (4 per cent upscale, 3.9 per
+  cent of height cropped)** fits a film whose titles stay inside the
+  crop; **scope (25.7 per cent of the height lost)** fits only a film
+  re-framed shot by shot.
+- **Do not convert a 24 fps film**; a 25 fps film needs the 24 fps
+  conform that the producer's DCP file describes.
+- **Ask the house for the current rate card** and write its name and date
+  in the `video-deliverable`; the 2023 figures are a record, not a spec.
+- **The editor never says accepted, cleared or compliant**; the
+  exhibitor's own check accepts.

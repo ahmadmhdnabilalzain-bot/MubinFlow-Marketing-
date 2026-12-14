@@ -112,3 +112,27 @@ name or identifying figure (checked against Arjun's consent note),
 Hessa's recorded approval. Hessa then asks for an Arabic version: not in
 the baseline, so a change request with days and AED goes to the Account
 Manager; the plan does not move until it is signed.
+
+## Choosing
+
+Pick the acceptance form by how the client will judge the work
+[judgment].
+
+- **Counted outputs (ten posts, a report)**: Checklist of counts and fields.
+  Why not the others: Prose criteria cannot be ticked.
+- **Behaviour (a form, a tracking setup)**: Given, when, then cases run on the
+  page. Why not the others: A checklist misses what the page does.
+- **Taste (a film, a logo)**: Capped rounds against a written brief. Why not
+  the others: "Approve when happy" never ends.
+- **Parts approved by different people**: Conditional acceptance by part. Why
+  not the others: One sign-off blocks the parts that are ready.
+
+- Checklist fits counted work. It does not fit creative: the brief and
+  the round cap do.
+- Given, when, then fits web and tracking. It does not fit a campaign
+  idea: judge that against the objective.
+- Near alternative: client says "we will know it when we see it".
+  Why not: that is an open scope. Offer two capped rounds and one
+  written objective.
+- Trap: acceptance criteria written after the work. Fix them at the
+  baseline, with the person who signs.

@@ -1,6 +1,6 @@
 # Playbook: same-day edit of an event, launch or activation
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 ## Trigger
 
@@ -118,3 +118,16 @@ post goes at T+95. The second day's film is cut from the same template in
 
 ## Effort
 Planning an hour; the cut itself an hour and a half on the day.
+
+## Choosing
+
+- **Same-day** fits an event with a person who films and a way to send
+  files; without them, offer next-day.
+- **Approved Arabic lines from the `copy-deliverable`** fit burned text
+  when the attested-usage check cannot run today; free Arabic captions
+  wait or the film goes English-only [judgment].
+- **A story set** fits an event with many small moments; **a highlights
+  reel** fits one with a clear arc; **a live cut-down** fits a talk.
+- **A client approver who releases** is named before filming; same-day
+  shortens the turn and does not skip sign-off.
+- **Permits and consent first**: a crowd is not a release.

@@ -15,6 +15,15 @@ The photographs on hand with size and angle, the shot list, the
 deadline in hours, the printer's or designer's vector artwork for any
 label, who photographs (the client, a studio) and who composites.
 
+## Choosing
+
+- Ask for pictures: any side never photographed; a model never draws it.
+- Change the shot: a push-in on one seen side needs no more pictures.
+- Run the clock: a fixed launch slot; hours to the photographer and the
+  composite are written backward from air.
+Near alternative: a 3D model from the manufacturer's files; fits a
+product that turns, when the files exist.
+
 ## Steps
 
 1. List what the shot list needs to see: each side the camera will

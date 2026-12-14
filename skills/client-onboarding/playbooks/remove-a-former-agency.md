@@ -78,3 +78,11 @@ the mailing tool (4). Day 2: the client changes the shared mailbox and
 registrar passwords and turns on two-factor (5). The ad campaign costs
 AED 120 a day; the client writes "run" (6). Eight rows are logged with
 dates and screenshots (7). The agency's offered login is declined (8).
+
+## Choosing
+
+- Agency cooperative: ask for a hand-over letter and removal in
+  writing.
+- Agency unresponsive: the client removes them from each platform
+  using the owner-of-record table; log each path.
+- Shared passwords found: change them; decline any new shared login.

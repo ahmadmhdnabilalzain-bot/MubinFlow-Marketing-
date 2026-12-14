@@ -1,6 +1,6 @@
 # LinkedIn
 
-Verified: 2026-12-10
+Verified: 2026-12-14 (endpoint list re-read)
 
 LinkedIn is the thinnest source here. Everything is the public,
 logged-out view; reading it as a full picture is the main error.
@@ -51,3 +51,31 @@ logged-out view; reading it as a full picture is the main error.
   is a hard stop.
 - A person profile read is personal data: store only what the task
   needs, for the shortest time (terms-and-privacy.md).
+
+## Traps
+
+- Treating the company page's employee figure as headcount: it is a
+  displayed band, and a UAE firm may list staff under a group page.
+- Using job cards as a hiring plan: cards show open roles at the read
+  time; a role open for 90 days may be dead.
+- Searching posts through the Google-indexed route and concluding "no
+  one is posting about it": the route is best effort.
+- Job filters for type, experience and remote: they return an
+  uncharged 400, so do not build a screen on them; filter locally.
+- Keeping a person's profile after the task: personal data; delete
+  with the working files.
+
+## Choosing
+
+- A rival's positioning: company page plus one page of company posts
+  (2 credits); do not read people.
+- A founder-led client's thought-leadership gap: the client's own
+  posts and two or three named rival partners' posts, with the
+  reaction counts labelled as logged-out figures.
+- Hiring signal: job search by company id, local filter, written as a
+  signal with the date; never as a plan.
+- Ad creative on LinkedIn: the ad library endpoints
+  ([ad libraries](ad-libraries.md)); check UAE coverage there first.
+- Not suited: any claim about reach, impressions or the audience's
+  seniority; the logged-out view cannot show them. For the client's
+  own page, the client's own analytics, not this tool.

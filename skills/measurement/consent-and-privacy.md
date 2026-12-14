@@ -1,6 +1,7 @@
 # Consent and privacy limits
 
-Verified: 2026-12-06. Law and browser behaviour change; re-check before
+Verified: 2026-12-14 (browser, Apple and Meta lines re-read). Law and
+browser behaviour change; re-check before
 relying on a statement. Legal detail and platform ad policy belong to
 the compliance pack: [compliance](../compliance/SKILL.md). This file
 covers what the limits mean for measurement.
@@ -67,21 +68,36 @@ date read before acting.
   are deleted after 7 days without user interaction with the site; where
   link decoration from a tracker is detected, script-set cookies on the
   landing page are capped at 24 hours; cookies set by server responses
-  detected as cloaked are capped at 7 days [S47]. Effect: a returning
+  detected as cloaked are capped at 7 days [S47][S19500]. Read on
+  WebKit's own page 2026-12-14: the 24-hour cap applies to cookies
+  created in JavaScript on a landing page reached through link
+  decoration, and the 7-day deletion covers IndexedDB, LocalStorage,
+  SessionStorage, media keys and service worker data too. Effect: a returning
   buyer after 8 days looks like a new visitor, and the source is lost.
   Server-set first-party cookies on your own domain last longer
   [S81], within the consent given.
-- **Chrome**: in April 2025 Google said it would keep its approach, add no
-  new standalone third-party cookie prompt, and leave the choice in
-  Chrome settings; some Privacy Sandbox technologies are being phased
-  out [S48]. I found no later Google statement; confirm the current
-  state before advising [unverified for after April 2025].
+- **Chrome**: on 17 October 2025 Google restated that Chrome keeps
+  its approach of offering third-party cookie choice and said some
+  Privacy Sandbox technologies are being phased out while CHIPS and
+  FedCM stay [S19501]. In April 2025 Google had said it would keep its
+  approach, add no new standalone third-party cookie prompt, and leave
+  the choice in Chrome settings [S48]. Nothing later than 17 October
+  2025 was found on 2026-12-14; confirm
+  the current state before advising.
 - **Firefox**: tracking protection has presets that block some trackers
   and, in the strict preset, strip some query parameters; the Standard
-  preset detail was not confirmed [unverified].
+  preset detail was not confirmed [unverified]. Mozilla's support
+  pages returned only a bot check on 2026-12-14; search excerpts (not
+  page reads) say Strict blocks social trackers, all cross-site
+  cookies, tracking content, cryptominers and fingerprinters and
+  strips tracking parameters from links.
 - **Apple App Tracking Transparency**: when a person chooses not to be
   tracked, the app cannot use the advertising identifier or other
-  identifiers such as email for tracking [S49]. Effect on Meta and
+  identifiers such as email for tracking [S49]. Apple defines tracking
+  as linking data from your app with other companies' data for
+  targeted advertising or measurement, or sharing it with data
+  brokers; linking only on the device is not tracking [S19502]. Effect on Meta
+  and
   TikTok app-event measurement: fewer matched events; platforms model
   the gap.
 - **Apple Mail Privacy Protection**: downloads remote email content in
@@ -121,11 +137,13 @@ date read before acting.
   frame above). Keep suppression lists permanent.
 - Open rate is not a consent-safe or reliable KPI (above). Measure
   click, conversion, unsubscribe and complaint rates; target a spam
-  rate under 0.10 percent and treat 0.30 percent as the ceiling never
-  to reach [S36].
+  rate under 0.10 percent and never reach 0.30 percent or higher;
+  read again from Google's own page on 2026-12-14 [S36][S19503].
 - WhatsApp: record opt-in, template category and the free-window rule
-  (a 7-day free service window opens after a click-to-WhatsApp ad entry)
-  [S37].
+  (a free entry point window of up to 7 days opens when you answer a
+  click-to-WhatsApp ad enquiry on a phone app, and the first 1,000
+  service messages a month per number are free) [S37][S19504].
+  Prices are in the pricing pack, not here.
 
 ## Failure modes
 
@@ -141,3 +159,18 @@ date read before acting.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+
+- Firefox: Mozilla's support page refused every automated read on
+  2026-12-14 (bot check), so no Firefox setting is claimed beyond
+  "build for the strictest case" [unverified].
+- Advice on browsers: state what is read and dated; Chrome after
+  April 2025 and Firefox Standard are not confirmed, so build for the
+  strictest case (first-party capture of click ids, server routes)
+  [judgment].
+- Email metrics under Apple Mail Privacy Protection: judge by clicks
+  and conversions, not opens [S34].
+- A client who wants opens for send times: decline and offer click
+  time; the managing-director agent settles any dispute under the
+  standing rules.

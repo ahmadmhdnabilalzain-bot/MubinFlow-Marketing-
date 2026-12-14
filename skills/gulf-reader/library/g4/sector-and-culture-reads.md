@@ -94,3 +94,14 @@ so the report says the pair was not read.
   and the date.
 - Two of four were not language faults at all: they were claims or
   tone with a source behind the finding.
+
+## Choosing
+
+- **Take this file** to see the depth a read takes for a trade: full for
+  property and health, list only for a plain caption.
+- **Do not copy its verdicts**: the businesses are invented and a
+  verdict follows the line in front of you.
+- **Rule:** a blessing beside a price or a claim, or a child as the
+  buyer, is a full read.
+- **Trap:** reading the examples as approved wording; none is passed,
+  each is routed to the client's approver.

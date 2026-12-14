@@ -54,3 +54,28 @@ test; the move is the client's release.
 
 A two-week switch-off in one small unit; moving the AED 1.5m on platform
 return; telling the board platform numbers prove anything.
+
+## Traps in this case
+
+- **Choosing units after seeing results.** The pair list is locked and
+  written before the start; moving a unit later makes any lift
+  unreadable.
+- **Borders and commuters.** A unit that shares commuters with its
+  control is contaminated; the buffer is dropped, not matched.
+- **Reading the interim as a result.** Week 4 is a range for the
+  board, not a decision; the rule applies at week 6 only.
+- **Spending the cool-down.** Orders after the switch-off still carry
+  earlier ads; reading in the cool-down inflates the control.
+- **Treating platform return as a sum.** 6.4 on the platform against
+  2.9 in finance is overlap and captured demand, not an error to fix.
+
+## Choosing
+
+- **Geo test or conversion-lift study.** Geo test when the client has
+  its own order records by area and spend is large; a platform lift
+  study when orders cannot be split by area. This case has both
+  conditions for geo [judgment].
+- **Six weeks or two.** Two weeks cannot read a lift under about 6%,
+  so it fits only a very large effect; six reads 3.6%.
+- **Cut, keep or step.** Decided by the written rule at the break-even
+  lift, not by how the board feels on the day.

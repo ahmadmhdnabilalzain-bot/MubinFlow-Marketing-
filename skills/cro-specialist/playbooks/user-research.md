@@ -1,5 +1,8 @@
 # Playbook: research users for conversion
 
+Verified: 2026-12-14 (method file; no vendor page governs it; the Choosing
+and traps sections added today are the agency's own judgment.)
+
 Trigger: the funnel shows where, and you need why; or no data exists.
 Output: a research note with themes and hypotheses, graded B.
 Effort: 1 to 3 days depending on method.
@@ -82,6 +85,23 @@ Research cadence for a client with traffic: one task-visitor round
 per audience group and language per quarter, existing call notes read
 each quarter, a standing exit question on the one costly step, and
 recordings reviewed monthly [judgment].
+
+## Choosing
+
+- Unknown cause of a drop: five moderated sessions on the drop step plus
+  an exit survey.
+- Known problem, unknown fix: a prototype test of two options.
+- Need for language to use: mine reviews, calls and chats first (cheapest).
+- Need a number: a survey with a random sample or a test; never five
+  interviews.
+- Customers hard to reach: ask the client for consented contacts and pay
+  fairly; never recruit by posing as a customer or rival.
+
+## More traps
+
+- Interviewing only the client's friends.
+- Asking what people would do rather than what they did.
+- Sampling English speakers only on a bilingual site.
 
 ## Decision points
 

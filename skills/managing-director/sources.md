@@ -1124,3 +1124,72 @@
 - retrieved: 2026-12-14
 - tier: P
 - supports: internal business use only; .ee. files need enterprise licence
+## S13600
+- title: Odoo documentation, install from source (requirements)
+- publisher: Odoo (GitHub, documentation repository)
+- url: https://raw.githubusercontent.com/odoo/documentation/master/content/administration/on_premise/source.rst
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Python 3.12+ and PostgreSQL 16+ in version 20
+## S13601
+- title: Odoo documentation, switch from Community to Enterprise
+- publisher: Odoo (GitHub, documentation repository)
+- url: https://raw.githubusercontent.com/odoo/documentation/master/content/administration/on_premise/community_to_enterprise.rst
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: web_enterprise module and subscription code
+## S13611
+- title: EspoCRM documentation, server configuration (crontab)
+- publisher: EspoCRM (GitHub, documentation repository)
+- url: https://raw.githubusercontent.com/espocrm/documentation/master/docs/administration/server-configuration.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: scheduled jobs need a one-minute cron entry for cron.php
+
+## S15500
+- title: Site Reliability Engineering, ch. 15: Postmortem Culture
+- publisher: Google
+- url: https://sre.google/sre-book/postmortem-culture/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: blameless postmortems; defined triggers; share and track actions
+
+## S15501
+- title: Incident communication best practices
+- publisher: Atlassian
+- url: https://www.atlassian.com/incident-management/incident-communication
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: templates, update time, silence costs trust
+
+## S15502
+- title: The Orange Book: management of risk principles and concepts
+- publisher: HM Treasury (GOV.UK)
+- url: https://www.gov.uk/government/publications/orange-book/the-orange-book-management-of-risk-principles-and-concepts
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: risk appetite; evaluating risk against it; indicators
+
+## S15503
+- title: Site Reliability Engineering, ch. 14: Managing Incidents
+- publisher: Google
+- url: https://sre.google/sre-book/managing-incidents/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: named command roles, a living incident record, handoff
+
+## S15504
+- title: Site Reliability Engineering, ch. 4: Service Level Objectives
+- publisher: Google
+- url: https://sre.google/sre-book/service-level-objectives/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: publishing objectives sets what users expect of a service

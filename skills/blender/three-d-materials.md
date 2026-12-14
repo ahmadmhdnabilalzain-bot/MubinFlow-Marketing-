@@ -47,8 +47,9 @@ brand sheet, not from taste. [judgment]
   variation from a noise texture to remove the plastic look.
 - **Gloss plastic**: Roughness 0.1 to 0.2 and a Coat Weight of 1 with
   Coat Roughness 0.03 for lacquered packaging.
-- **Glass**: Transmission Weight 1, Roughness 0.0 to 0.05, IOR 1.45
-  to 1.52 for glass (water 1.33) [unverified]. The wall must have
+- **Glass**: Transmission Weight 1, Roughness 0.0 to 0.05, IOR 1.5
+  for glass (crown glass 1.50 to 1.54, water 1.333, read 2026-12-14
+  [S13931]). The wall must have
   thickness (a solidify modifier, three-d-modelling.md). Cycles
   handles it; EEVEE models one refraction event only [S25].
 - **Metal**: Metallic 1, Base Color set to the metal's colour (gold
@@ -190,3 +191,21 @@ What to copy from it:
 - Every material has a named reference (photo or sheet).
 - No material still named Material or at default grey.
 - Whether the surface reads as real is `viewer-or-check`.
+
+## Choosing
+
+Deepened 2026-12-14.
+
+- A matte pack, card or rubber: Principled with Metallic 0 and
+  Roughness 0.4 to 0.6; not a glossy base with a coat.
+- Glass, gems and clear liquid: Cycles with real thickness and
+  Transmission Weight 1; not EEVEE refraction, which models one
+  event only.
+- A brand colour that must be exact: Base Color from the brand
+  sheet under the Standard view transform, checked with the swatch
+  script; not a graded look that moves the hue.
+- A label: an image texture at 4K for macros; not a small texture,
+  which shimmers.
+- Near alternative: a shader from a free library (Poly Haven,
+  ambientCG, CC0), when the surface is common (wood, concrete) and
+  not the brand's own.

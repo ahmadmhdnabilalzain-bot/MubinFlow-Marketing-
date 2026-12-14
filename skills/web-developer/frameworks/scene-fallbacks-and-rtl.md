@@ -139,3 +139,21 @@ Under `prefers-reduced-motion: reduce`: [S192]
 
 Guidance for builders, not legal advice; accessibility claims are
 limited to what the checks showed.
+
+## Choosing
+
+- **Which rung to ship as the default**: the video loop for a brief
+  where the scene only impresses; the reduced scene where the visitor
+  acts on the object. The poster alone is always the floor, never the
+  default for a capable device.
+- **Detect GPU, or test the first second's frame time**: both; the
+  detector gives a coarse tier before load, the frame probe catches a
+  hot phone. Step down at the first run over 33 ms.
+- **In-app browsers (Instagram, WhatsApp, TikTok)**: skip the scene and
+  show the loop; do not try to detect and fix their WebGL limits.
+- **RTL in motion**: mirror direction of travel, not the object; keep
+  Arabic text out of per-letter splits that break joining; use the
+  pack's splitter.
+- **Does not fit**: a page that was never going to have a scene.
+- **Trap**: a fallback tested once on a desktop. Test with WebGL off and
+  a throttled mobile profile and keep the screenshots.

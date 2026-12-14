@@ -74,8 +74,10 @@ the launch or change date, and the question being asked.
 - Default: new offer page or fixed template, request once, then wait
   seven days before asking again.
 - Trap: pasting 50 URLs one by one; use the sitemap.
-- The Indexing API is for job posting and livestream pages only
-  [unverified here]; quota is 200 publish requests a day [S4210].
+- The Indexing API is for job posting and livestream event pages only;
+  one URL per request or up to 100 in a batch, and splitting across
+  accounts to avoid limits is forbidden [S17052]. Quota is 200 publish
+  requests a day [S4210].
   Do not use it for ordinary pages.
 
 ## 5. Page indexing report
@@ -133,6 +135,55 @@ the launch or change date, and the question being asked.
   onboarding; it is a daily export and has no backfill [S4218][S101].
 - Default: pull by month with date, page, query; save the raw file.
 - Trap: re-running last month's full pull daily until quota stops.
+
+
+## Read again from Google, 2026-12-14
+
+- Crawl Stats is "aimed at advanced users"; a site with fewer than
+  about a thousand pages should not need it; it exists only for
+  root-level properties [S14017].
+- Crawl Stats lists the URLs Google requested, not canonical URLs; each
+  hop of a server-side redirect chain is a separate request; client
+  side redirects are not counted; http and https are both included;
+  a Domain property shows requests to all child hosts, a sibling host
+  does not appear [S14017].
+- URL Inspection: only indexed data shows the Google-selected
+  canonical; the live test cannot predict it; a video is only
+  detected, not shown as indexed, in the live test; there is a daily
+  inspection limit per property [S4202][S14018].
+- Page indexing: validation and example-list limits are in
+  [indexing triage](../frameworks/indexing-triage.md) [S14000].
+- The API returns at most 50,000 rows a day per search type, so use
+  the bulk export for a large site [S14002][S14013].
+
+## Advanced methods
+
+1. Property map. One Domain property for reading all data, URL-prefix
+   properties per language folder and per money template folder, each
+   with its own sitemap; the map is written in the hand-off.
+2. Sitemap per template. File names carry the template so the Page
+   indexing report filter gives an index rate per template.
+3. Crawl Stats split. Read response codes, file types and purpose;
+   a rise in redirect or 5xx requests after a release is a release
+   fault, and requests for parameter URLs are crawl waste.
+4. Export discipline. Save the 16-month Performance export, the Page
+   indexing sample and the Crawl Stats screenshot on day 0.
+5. Inspection sample. Inspect 20 URLs per template through the API
+   within the daily limit, and store canonical, last crawl and verdict.
+6. Annotation habit. Keep a change log with the same dates the
+   report shows, so a line on a chart is matched to an event.
+
+## Choosing
+
+- Brief: small brochure site. Performance, Page indexing and URL
+  Inspection only. Why not Crawl Stats: under a thousand pages it adds
+  noise [S14017].
+- Brief: large shop. Template sitemaps, bulk export and Crawl Stats.
+  Why not the interface alone: row limits hide the long tail.
+- Brief: migration. Both old and new properties, change of address
+  where it applies, and Crawl Stats on the old host.
+- Brief: client will not give DNS. URL-prefix property by file or tag
+  and ask for the record in parallel.
 
 ## Quality gate
 

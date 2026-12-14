@@ -147,3 +147,24 @@ Initialization, Page View, DOM Ready, Window Loaded [S4128].
 6. Published from the default workspace with another person's draft in
    it. Read the Workspace Changes list before every Submit.
 7. Agency owns the account.
+
+## Choosing
+
+- One analyst, one site: the default workspace is enough; two people
+  or an agency beside the client's team: one workspace each, the limit
+  being the default plus two on a regular account [S16511].
+- Many near-identical tags: consolidate with a lookup table or regex
+  table variable, as Google advises for container size [S16512].
+- Folders by tool or by project; names in the pattern item type, app,
+  detail [S16512].
+- Large tag count slowing the workspace: remove unused items first,
+  then merge.
+
+## Traps
+
+- Opening a fourth workspace: not allowed outside 360; version or
+  delete one first [S16511].
+- Publishing with ignored conflicts: ignored changes are overwritten
+  by your workspace at version time [S16511].
+- Forgetting that a published workspace is deleted and the default one
+  is recreated; do not keep notes in it [S16511].

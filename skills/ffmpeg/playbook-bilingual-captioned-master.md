@@ -117,3 +117,17 @@ files, the font list, the command log: `video-deliverable`.
 
 Caption validation and a frame check per ratio; the Arabic editor's
 review of the burned frames is the long step.
+
+## Choosing
+
+Deepened 2026-12-14 on `ffmpeg 6.1.1-3ubuntu5` (mov_text track with
+language tag ran; see subtitles-soft-and-burned.md).
+
+- Web master with both languages: soft `mov_text` tracks tagged
+  `ara` and `eng`, plus the SRT files; not burned only.
+- Social: burned, one file per language or one stacked file; not a
+  soft track.
+- Both languages on screen at once: two ASS styles at set margins;
+  not one mixed line.
+- An Arabic line that the Arabic editor has not cleared: hold the
+  file; not shipped on a machine's reading.

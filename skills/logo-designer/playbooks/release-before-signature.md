@@ -80,3 +80,28 @@ box, the draft access line if any, the three-line note.
 ## Effort
 
 Thirty minutes; the wait is for the approver.
+
+## Choosing
+
+- Placeholder file with a visible "not approved" band: fits a developer
+  or printer who must lay out before the signature. Near alternative,
+  no file: why not, the deadline then pushes someone to use a
+  screenshot.
+- Hold the file until payment and signature: fits a client who has not
+  paid. A release against a written purchase order: fits a client with
+  a finance process; the file is still a placeholder until signed.
+- Release the small form only: fits a favicon or a stamp needed first;
+  the decision still rests on the signed route.
+
+## What the standards add, read 14 Dec 2026
+
+- The UAE trade mark law and its practice guide govern what the client
+  may later register [S14][S16]; the studio gives no legal view. A
+  release before signature is a commercial risk, so the rule here is
+  a business rule, written and dated [judgment].
+
+## More traps
+
+- A "just this once" release that is then printed on 500 signs.
+- A voice note treated as a signature: only the named approver's signed
+  line counts.

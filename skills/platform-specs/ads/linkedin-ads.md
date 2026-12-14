@@ -1,6 +1,14 @@
 # LinkedIn ads
 
-Verified: 2026-12-06
+Verified: 2026-12-14
+
+## Re-read 2026-12-14 [S14472]
+The video ads page (last updated four months before today) still gives
+MP4, H.264 or VP8, 75 KB to 500 MB, 3 seconds to 30 minutes, 15 to 30
+seconds advised, frame rate under 30 FPS, SRT captions, thumbnail JPG
+or PNG 2 MB, and the four-emoji rejection rule; recommended 4:5 at 720
+x 900, 16:9 at 1920 x 1080 or 1200 x 675, 9:16 at 720 x 1280. In-stream
+video ads are described as being tested and released gradually.
 
 ## Single image ads [S5]
 - JPG, PNG or GIF; 5 MB; animated GIF 250 frames or fewer.
@@ -62,8 +70,13 @@ Verified: 2026-12-06
   same form for all cards.
 
 ## Not covered
-- Lead Gen Form field count: not read on LinkedIn's help page; do not
-  assume 12 [unverified].
+- Lead Gen Form, read 2026-12-14 [S16615][S16616]: up to 12 fields in all
+  (first name, last name and email are preselected and count); up to 3
+  custom questions of 100 characters, each required, multiple choice
+  or single-line text; form headline 60 characters, details 160, form
+  image 552 x 200 px; privacy policy URL required, privacy text up to
+  2,000 characters; up to 5 disclosure checkboxes of 500 characters.
+  Fewer fields lift completion [judgment]; the cap is not a target.
 
 ## When the standard move is wrong
 - A 1.91:1 landscape image for a mobile-first B2B audience wastes
@@ -76,3 +89,34 @@ Law and platform ad policy: see the
 [compliance pack](../../compliance/SKILL.md).
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Advanced methods
+1. **Vertical-first test.** Run 4:5 against 1.91:1 with the same copy;
+   mobile-heavy audiences usually reward the larger frame, but read
+   the result by device [judgment].
+2. **Document ad gating.** Use lead gen with a PDF only; keep the
+   first page a promise, the last a call to action.
+3. **Copy cut-offs.** Write the first 150 characters as a standalone
+   message; text after is truncated [S5].
+4. **Thumbnail match.** Make the thumbnail the same ratio and show a
+   face or the product; a mismatch is rejected.
+
+## Choosing
+- Brand awareness to executives: 4:5 video of 15 to 30 seconds with
+  captions. Not a 10-minute webinar cut.
+- Lead capture with a guide: document ad with lead gen form (PDF).
+- Event invitation: single image with a clear date, 1:1.
+- Direct outreach to a small account list: conversation ad; mind the
+  60-character subject.
+
+## Traps
+- A headline written at the 200 maximum; it truncates near 70.
+- Using YouTube or Vimeo links as video ads; they are not.
+- More than four emojis; rejection risk.
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S14472]
+[S5] [S26] [S27] [S56] [S57].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

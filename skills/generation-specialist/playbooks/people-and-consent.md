@@ -90,6 +90,18 @@ Verified: 2026-12-11. A rule for the file, not legal advice;
    means no cloned voice. A grant for one film is not a grant for a
    second.
 
+## Choosing
+
+- Invented adult, no real likeness: no consent row, one id for the
+  invented person.
+- Real person alive: written consent for face and for voice, one grant
+  per film.
+- Person who has died: no animation or speech; use a shot with no
+  person.
+- Child: no AI child; use adult hands or an empty chair.
+Near alternative: an actor or a stock model released for the use; fits
+when the brief needs a real face and no consent exists.
+
 ## Decision points
 
 - The founder wants "a version of me" in Arabic: record or ask for their

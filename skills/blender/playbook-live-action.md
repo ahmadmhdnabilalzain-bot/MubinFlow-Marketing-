@@ -97,3 +97,19 @@ judging sheet. Output format: the delivery profile.
 A 90-second testimonial: about half a day of agent time for
 assembly and grade, and about 10 to 30 minutes of rented GPU
 for the render. [judgment]
+
+## Choosing
+
+Deepened 2026-12-14.
+
+- Two cameras for an interview: reframe the 4K close from one and
+  use the second for the wide; switch on a thought, not a timer.
+- A noisy low-light plate: reshoot; else denoise; never add grain
+  over it.
+- Handheld shake that is part of the idea: keep it; otherwise
+  stabilise at a 5 to 8% zoom cost (tracking-and-stabilisation.md).
+- Titles or 3D into the plate: camera solve and the compositor
+  hand-off (three-d-compositor-handoffs.md); not a flat overlay on a
+  moving shot.
+- Near alternative: Resolve for a long interview edit
+  (vse-versus-resolve-premiere.md).

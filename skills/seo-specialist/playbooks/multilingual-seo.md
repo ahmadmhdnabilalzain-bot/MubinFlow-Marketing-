@@ -6,7 +6,7 @@ structure, CMS language support. Outputs: structure decision in the `seo-audit`,
 hreflang and URL rules in a `seo-change-set`, separate clusters in the
 `keyword-map`.
 
-Verified: 2026-12-06.
+Verified: 2026-12-14.
 
 ## Decide the structure first
 
@@ -31,6 +31,11 @@ the US. [S41] See [UAE](../uae.md) for `.ae` notes.
    one URL pattern and the default-language decision is recorded.
 2. Give each language its own URL for every page; never switch language
    by cookie, session or script on one URL. [S41]
+   Google works out a page's language from its visible text, not from
+   `lang` attributes or the URL, so keep one language for content and
+   navigation per page and avoid side-by-side translations; translated
+   boilerplate around one-language content creates duplicates in
+   results [S41].
 3. Add hreflang between every pair of language versions: each page lists
    itself and all alternates, return links are required or the tags are
    ignored, use fully qualified URLs; use the HTML, header or sitemap
@@ -86,6 +91,49 @@ plan.
   render check in browser and snippet preview.
 - Both languages on one URL with toggle. Detect: one URL, two
   languages in the rendered text.
+
+
+## Settings read from Google, 2026-12-14
+
+- Language versions: separate URLs per language with hreflang; HTML,
+  header and sitemap annotations are equivalent; each version lists all
+  versions including itself; `x-default` covers unlisted languages
+  [S14053].
+- Googlebot sends no Accept-Language and its default IPs appear US-
+  based, so a single URL that switches by header, cookie or IP shows one
+  language to the crawler; keep a visible switcher and no forced
+  redirect [S14028].
+- Titles are shown in the page's script; do not transliterate [S14069].
+- Machine translation to build many pages without value is scaled
+  content abuse [S14057].
+
+## Advanced methods
+
+1. Pair table. One row per page pair with both URLs, status, canonical,
+   hreflang return, language tag, and the last review date of both
+   texts; a missing return is a defect.
+2. Sitemap-based hreflang for large sites: one entry per URL with the
+   full set of alternates, generated from the CMS pairing field, not
+   typed.
+3. Language parity score: percentage of money pages with a reviewed twin;
+   publish only pairs that are complete.
+4. Query-language reports: Search Console filtered by country UAE and
+   script of the query; compare clicks to the page language.
+5. Switcher test: the switcher links to the equivalent page, not the
+   home page, on every template.
+6. Mixed-language blocks: names, prices and addresses kept identical
+   across languages; checked by script.
+
+## Choosing
+
+- Brief: all pages exist in both languages. Folders /ar/ and /en/ with
+  hreflang in the sitemap.
+- Brief: Arabic for top pages only. Pair the pages that exist; no empty
+  Arabic URLs; add pairs as they ship.
+- Brief: Arabic demand mostly in Latin letters. Test the English and
+  mixed queries first; build Arabic only where demand shows.
+- Brief: country-specific variants of one language. Out of scope for
+  UAE-only work; say so and stop.
 
 ## Effort
 

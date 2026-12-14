@@ -91,23 +91,32 @@ Seven things, in this order. A tool fails if it fails any of 1 to 3.
 6. Are outputs, links or galleries public by default?
 7. What happens to an uploaded voice or face: stored, reused, deleted?
 
-What six vendor pages said on 2026-12-06. These change; reopen the page
-and date the check before relying on a line [judgment].
-- OpenAI: business products (Business, Enterprise, Edu) and the API are
-  not used to train models by default unless the customer opted in
-  [S120][S121]. Individual plans may be used unless the user switches
-  the training setting off [S121]. Workspace admins set retention for
-  Enterprise; deleted conversations leave its systems within 30 days
-  unless the law requires more [S120]. API abuse-monitoring logs are
-  kept up to 30 days by default; zero retention needs prior approval
-  [S125].
-- Anthropic: commercial products are not used for training by default;
-  feedback you submit or data you choose to share can be [S122].
-  Consumer plans use chats when the user allows it, and a thumbs
-  up or down stores the whole conversation for up to five years [S123].
+What the vendor pages said on 2026-12-06, re-read 2026-12-14. These
+change; reopen the page and date the check before relying on a line
+[judgment].
+- OpenAI: business products and the API are not used to train models
+  by default unless the customer opted in [S120][S121]. Individual
+  plans may be used unless the user switches the training setting off
+  [S121]. Abuse-monitoring logs are kept up to 30 days by default
+  [S125]; Zero Data Retention or Modified Abuse Monitoring needs prior
+  approval, and the stored-state endpoints (assistants, threads,
+  files, vector stores, batches) are not eligible [S19924]. The
+  Responses API keeps state 30 days unless `store` is false, and
+  Zero Data Retention forces it false [S19924]. A help page adds that
+  some API content may train safety classifiers for customers without
+  modified retention and not managed by sales [S121]. Enterprise: 30
+  days after deletion [S120].
+- Anthropic: commercial products are not used for training by
+  default (page dated 18 August 2026); feedback you submit can be, and
+  a thumbs up or down stores the whole conversation up to five years
+  [S19921]. Consumer plans use chats if the user allows it, if a chat
+  is flagged for safety review, or by opt-in programmes; incognito
+  chats are not used (page dated 16 March 2026) [S19922].
 - Google Gemini API: unpaid use is used to improve products and human
   reviewers may read it; the terms say not to submit sensitive,
-  confidential or personal information there [S124]. Paid use is not
+  confidential or personal information (effective 23 March 2026)
+  [S19923]. The paid-service data terms do not cover unpaid use by
+  a UAE user, so the unpaid terms apply [S19923]. Paid use is not
   used to improve products, and logs are kept for a limited time for
   abuse checks [S124].
 - Pattern: the free or personal plan is the risky one, and a single
@@ -193,6 +202,28 @@ a patient testimonial video before the doctor reviews it.
    and approval from Dr Reem and Faisal on the record.
 4. The testimonial itself still needs the patient's written consent and
    the health file's rules before it can be used at all.
+
+## Choosing
+
+Pick the tool route by the class of the content, then by the plan
+[judgment].
+- Class 1, public brand assets, no personal data: any approved tool.
+- Class 2, unreleased campaign, prices, scripts, faces absent: approved
+  tool on a business plan with training off and settings evidenced.
+- Class 3, faces, voices, customer or patient content: written data
+  owner approval, contract, transfer recorded, minimum cut and crop.
+- Class 4, keys, ID, card data, health records, children: never.
+- Unsure between two classes: take the higher.
+- Vendor will not answer questions 1 to 3 in writing: Class 1 only.
+- Free or personal plan after a business plan hits a limit: wait or ask
+  for budget; never drop to a plan that trains.
+- After any update: re-check the section 5 settings; defaults return.
+
+Traps
+- A thumbs-up on a good output sends the whole conversation for review
+  [S122][S123].
+- A review link left open with no expiry.
+- Pasting a client brief into a personal account.
 
 Guidance for marketers, not legal advice. On a matter of law the system
 leaves the claim out until the client's lawyer answers in writing.

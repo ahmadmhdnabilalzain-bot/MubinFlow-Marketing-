@@ -46,6 +46,21 @@ step; the client releases the order, the payment and the signature
     ([measurement](measurement.md)). Done when invoices match
     delivered amounts.
 
+## Choosing the route to order
+
+- Direct with the owner: fits a single route, a known seller and a
+  small plan; the agent drafts, the client signs. Not a fit where
+  several faces across emirates need one reporting format.
+- Through a sales house or reseller: fits a multi-site plan with one
+  invoice; check that the reseller holds the owner's authority in
+  writing and that the make-good passes down to the owner.
+- Programmatic screens: fits a flexible, data-led plan; not a fit
+  when the client needs fixed sites for a launch, or when proof of
+  play cannot be exported.
+- Rule: skip the shortlist step only for a repeat order on the same
+  faces within 90 days at the same rate; every new route needs two
+  quotes [judgment].
+
 ## Decision rules
 
 - Do not pay a deposit before the permit number and the content

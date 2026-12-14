@@ -73,3 +73,19 @@ evidence for them; what has been tried and failed.
   search and maps.
 - Describing the audience as "everyone in Dubai".
 - Copying competitor claims into the brief as fact.
+
+## Choosing
+
+- Client names rivals: verify each by search and map; keep three.
+- Client names none: take the top three local results for their main
+  service.
+- Customer description is "everyone": ask for the last ten customers
+  and describe the pattern.
+- B2B: describe the buyer role and the company type; B2C: the
+  household and the trigger event.
+
+## Traps
+
+- Treating the client's idea of a rival as a market fact.
+- Recording personal data about customers beyond what the brief needs.
+- Copying the competitor's claims into the brief.

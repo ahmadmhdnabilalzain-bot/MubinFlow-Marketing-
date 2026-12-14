@@ -1,6 +1,6 @@
 # Community recipes
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 For the community manager. Public comments on public posts are
 data about the audience; they are also people. Reads here feed
@@ -87,3 +87,31 @@ detection (terms-and-privacy.md).
   counts and paraphrase.
 - A user asking to be removed: pass it to the client; the vendor has
   a removal request route for its own results. [S10]
+
+## Traps
+
+- Treating the public read as the whole queue: hidden, filtered and
+  deleted comments are missing, and a displayed total is not a
+  promise that all can be fetched.
+- Quoting a commenter by name in a client deck: store ids, text and
+  dates; quote the text, not the person.
+- Reading Arabic sentiment with an English lexicon: sample by hand and
+  give the Arabic editor the borderline lines.
+- Replying from a read: the agent never does; replies come from the
+  client's approved details only (LEDGER 4gj).
+
+## Choosing
+
+- The client's own posts and the client connected the account with
+  the comments scope: the inbox through the connect service (the
+  zernio pack's comments file) is the better read, since it sees
+  hidden and filtered items; this public read is for accounts the
+  agency is not connected to.
+- A rival or category: recipe 2, two pages on five posts, questions
+  grouped; a ceiling in credits set first.
+- A suspected crisis: recipe 4, on a schedule the managing director
+  approved, with the reader panel on the first batch.
+- Sentiment for a report: recipe 3's honest version with n and the
+  language mix; never a single percentage.
+- Not suited: following an individual commenter or building a profile
+  of one; stop and report.

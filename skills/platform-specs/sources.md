@@ -1258,3 +1258,584 @@
   Limited Access, Advanced Access is now Full Access); the platform-wide
   permission levels standard and advanced access are unrelated; Full access
   threshold 500 calls in 15 days; limited access is for development only
+
+## S14400
+- title: IG User Media (Instagram Graph API reference)
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media
+- published: 2026-09-28
+- retrieved: 2026-12-14
+- tier: P
+- supports: image, Reel and Story specs; 24-hour container life; 400
+  containers per rolling 24 hours; alt_text on images only; Reel ratio
+  0.01:1 to 10:1 in the API; resumable upload host; API version v27.0
+
+## S14401
+- title: Content Posting API, Direct Post reference
+- publisher: TikTok for Developers
+- url: https://developers.tiktok.com/doc/content-posting-api-reference-direct-post
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: caption 2,200 UTF-16 runes; unaudited clients post private
+  only; 6 requests per minute per access token; AI-generated label flag
+
+## S14402
+- title: Content Posting API, photo post reference
+- publisher: TikTok for Developers
+- url: https://developers.tiktok.com/doc/content-posting-api-reference-photo-post
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: photo title 90 and description 4,000 UTF-16 runes; up to 35
+  photos; cover index; auto_add_music; AI-generated flag
+
+## S14403
+- title: Media Transfer Guide (Content Posting API)
+- publisher: TikTok for Developers
+- url: https://developers.tiktok.com/doc/content-posting-api-media-transfer-guide
+- published: 2026-11-26
+- retrieved: 2026-12-14
+- tier: P
+- supports: chunks 5 to 64 MB, last chunk up to 128 MB, 1 to 1,000
+  chunks, sequential upload, Content-Range header, 206 then 201
+
+## S14404
+- title: Reels Publishing (Facebook Pages video API)
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/video-api/guides/reels-publishing
+- published: 2026-07-30
+- retrieved: 2026-12-14
+- tier: P
+- supports: 3 to 90 seconds; 30 API posts per 24-hour moving period;
+  error 1363040 ratio, 1363127 resolution; Story-share 60 seconds
+
+## S14405
+- title: Chunked Media Upload and size limits (X API)
+- publisher: X Developer Platform
+- url: https://docs.x.com/x-api/media/quickstart/media-upload-chunked
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: video 20 minutes and 512 MB by default, 6 hours and 16 GB
+  for Premium or verified accounts; images 5 MB; GIF 15 MB chunked;
+  append segment up to 8 MB; X help pages blocked by a bot check today
+
+## S14406
+- title: Create or Edit Post (X API)
+- publisher: X Developer Platform
+- url: https://docs.x.com/x-api/posts/create-post
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 280 characters unless Premium; quote posts need an
+  Enterprise plan; duration and size checked again at post create
+
+## S14407
+- title: Photo and video guidelines (Business Profile)
+- publisher: Google Business Profile Help
+- url: https://support.google.com/business/answer/6103862
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: photo 10 KB to 5 MB, 720 px recommended, 250 px minimum;
+  video 30 seconds, 75 MB, 720p; statuses Pending, Not approved, Live
+
+## S14408
+- title: Business Profile posts
+- publisher: Google Business Profile Help
+- url: https://support.google.com/business/answer/7662907
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Update, Offer, Event; scheduling and repeat; post statuses;
+  regulated goods rule; multi-profile posting
+
+## S14409
+- title: Pin specs, LinkedIn photo, document and Page image pages
+- publisher: Pinterest Help; LinkedIn Help
+- url: https://help.pinterest.com/en/article/review-pin-specs
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Pinterest image and video Pin figures; LinkedIn pages
+  a527229, a1311816, a563309 and a518909 re-read the same day with no
+  change from 2026-12-06
+
+## S14410
+- title: Snapchat ad formats and specifications
+- publisher: Snap Inc.
+- url: https://forbusiness.snapchat.com/en-US/resources/advertising-guides/ad-specs
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Sponsored Snaps 720 x 1280, 180 s, brand 25 chars, headline
+  34 max, chat message 500 chars; single image or video 3 to 180 s
+
+## S14470
+- title: Meta Ads Guide (Instagram Feed video, Reels, Facebook Feed image);
+  safe zone help page
+- publisher: Meta
+- url: https://www.facebook.com/business/ads-guide/update/video/instagram-reels
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Reels 1440 x 2560 and 15 minutes; feed image 4:5 1440 x
+  1800 and 30 MB; Instagram Feed video page lists 30 hashtags;
+  safe-zone page 980593475366490 says keep four edges free and the
+  bottom 40 percent free for disclaimers; "Ad" label replaces
+  "Sponsored"
+
+## S14471
+- title: Performance Max, Demand Gen and responsive display specs
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/17091269
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: PMax text and image asset limits; Demand Gen headline 40;
+  responsive display limits; RSA 3 to 15 headlines and 2 to 4
+  descriptions (pages 17091672, 17090561 and 7684791)
+
+## S14472
+- title: Video ads advertising specifications (LinkedIn Marketing)
+- publisher: LinkedIn Help
+- url: https://www.linkedin.com/help/lms/answer/a424737
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: video file, codec, length, ratio and thumbnail limits;
+  four-emoji rule; in-stream ads in gradual release
+
+## S14473
+- title: Snapchat ad formats and specifications (re-read)
+- publisher: Snap Inc.
+- url: https://forbusiness.snapchat.com/en-US/resources/advertising-guides/ad-specs
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: same figures as S14410; TikTok ads help page returned no text
+
+## S14474
+- title: YouTube video ad specs and connected TV specs
+- publisher: Google Ads Help; Display and Video 360 Help; Amazon Ads
+- url: https://support.google.com/google-ads/answer/17091270
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: YouTube in-feed and Masthead text limits, thumbnails; CTV VAST
+  and bitrate ladder (page displayvideo/answer/14175098); Amazon
+  streaming TV minimums (advertising.amazon.com streaming-tv-prime-
+  video-ads page)
+
+## S14475
+- title: Uploaded display ad specifications
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/1722096
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 150 KB image limit; HTML5 ZIP 600 KB and 40 files; HTML5
+  access gate; regional size table
+
+## S14476
+- title: Microsoft responsive search ads; Apple Ads creative assets and
+  placements
+- publisher: Microsoft Learn; Apple Ads
+- url: https://ads.apple.com/app-store/h/help/design-your-own-ads-with-creative-assets
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Apple 3:2 1920 x 1280 to 3840 x 2560; 91 and 90 countries;
+  Microsoft 3 to 15 headlines and 2 to 4 descriptions (learn.microsoft.com
+  responsivesearchad page)
+
+## S14477
+- title: Amazon Ads specs: Sponsored Brands video, audio, eCommerce
+- publisher: Amazon Ads
+- url: https://advertising.amazon.com/resources/ad-specs/sponsored-brands-video
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: video 6 to 45 s, resolutions, 500 MB, bitrate; audio 10 to 60
+  s with loudness targets; eCommerce creative up to 20 ASINs, video US
+  only as of June 2026
+
+## S14478
+- title: About ads in AI-powered experiences in Google Search
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/18826097
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: ads in AI Overviews and AI Mode in English in the United States
+  and select English-speaking markets; eligible campaign types; matching;
+  AI explainers; OpenAI help pages returned no text the same day
+
+## S14479
+- title: Spotify audio ad specs and creative guide
+- publisher: Spotify Advertising
+- url: https://ads.spotify.com/en-US/ad-specs/audio-ad-specs/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: file, bitrate, loudness -16 LUFS, true peak -2.0 dBTP, script
+  length, advertiser name, long-form ads; Careem Ads page careem.com/ads
+
+## S14480
+- title: noon Brand Ads setup
+- publisher: noon Ads Support
+- url: https://adsupport.noon.com/en/articles/10696604-how-to-create-a-brand-ads-campaign
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: brand name and headline in English and Arabic; fallback to
+  English when there is no Arabic name
+
+## S14481
+- title: UAE cinema rate card; EBU R 128; UK cinema production requirements
+- publisher: Motivate Val Morgan; European Broadcasting Union; DCM
+- url: https://tech.ebu.ch/docs/r/r128.pdf
+- published: 2026
+- retrieved: 2026-12-14
+- tier: P
+- supports: -23.0 LUFS target, 1.0 LU where not practical (live), 0.2 LU
+  measurement allowance; UAE rate card 1998 x 1080, Dolby Stereo 82 dB,
+  one DCP per location (2023 card); UK sheet Leq(m) 82 dB per ISO 21727
+
+## S14482
+- title: IAB DOOH creative specifications (section 4)
+- publisher: Interactive Advertising Bureau
+- url: https://www.iab.com/wp-content/uploads/2019/03/DOOHSection4.pdf
+- published: 2019-03
+- retrieved: 2026-12-14
+- tier: P
+- supports: poster and video file sizes, DPI, weights and loop lengths
+
+## S14483
+- title: Advantage+ creative, get started (Marketing API)
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/ads-commerce/marketing-api/creative/advantage-creative/get-started
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: standard enhancements replaced by per-feature OPT_IN or
+  OPT_OUT from API v22.0
+
+## S14484
+- title: WhatsApp templates, media, messaging limits, throughput and
+  marketing messages sunset
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/messaging-limits
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: limits 250, 2,000, 10,000, 100,000, unlimited; 80 mps default,
+  1,000 mps upgrade, 20 mps shared numbers; marketing on Cloud API
+  stops 2027-10-13, new accounts from 2027-04-13
+
+## S14485
+- title: Gmail clipping; Gmail sender requirements
+- publisher: Klaviyo; Google Workspace Admin Help
+- url: https://help.klaviyo.com/hc/en-us/articles/115000591251
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 102 KB desktop, 20 KB iOS, 75 KB other mobile; one-click
+  unsubscribe above 5,000 messages a day (support.google.com/a/answer/81126)
+
+## S14486
+- title: Instagram content publishing; Google Ads account limits
+- publisher: Meta for Developers; Google Ads Help
+- url: https://developers.facebook.com/documentation/instagram-platform/content-publishing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 100 posts per 24 hours with carousel counted once, and a
+  carousel section figure of 50; Google Ads limits (answer 6372658)
+
+## S14462
+- title: WhatsApp Business Platform pricing
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing.md
+- published: 2026-10-01
+- retrieved: 2026-12-14
+- tier: P
+- supports: per-message billing by category and market; five categories
+  including Meta Business Agent from 2026-07-01; service messages
+  charged from 2026-10-01 after 1,000 free per number a month; free
+  entry point window; rate updates 2027-01-01
+
+## S14487
+- title: YouTube recommended upload encoding settings; Instagram and
+  Facebook video API pages (re-read)
+- publisher: YouTube Help; Meta for Developers
+- url: https://support.google.com/youtube/answer/1722171
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: MP4, H.264, AAC-LC, Opus or Eclipsa Audio headings (tables
+  folded); Instagram 25 Mbps and closed GOP; Facebook GOP 2 to 5 s
+
+## S14488
+- title: Use hashtags on Instagram
+- publisher: Instagram Help
+- url: https://help.instagram.com/351460621611097
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: up to 5 tags per post; comment with more does not post;
+  numbers allowed; spaces and special characters not
+
+## S14489
+- title: Organic accepted-limit pages re-read
+- publisher: Platform help centres
+- url: https://help.instagram.com/1038071743007909
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Instagram, Facebook, TikTok, LinkedIn, Pinterest, Threads,
+  Google Business Profile, WhatsApp limits unchanged since 2026-12-06
+
+## S14490
+- title: Paid accepted-limit pages re-read
+- publisher: Meta; Google; LinkedIn; Snap
+- url: https://www.facebook.com/business/ads-guide/update/video/instagram-reels
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Meta, Google, LinkedIn and Snapchat ad limits unchanged
+
+## S16900
+- title: Pricing on the WhatsApp Business Platform
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/whatsapp/pricing
+- published: 2026-12-11
+- retrieved: 2026-12-14
+- tier: P
+- supports: five categories; per delivered message; service charged from
+  1 Oct 2026 after 1,000 free a month per number; free entry point window
+  up to 7 days; Meta Business Agent USD 2.00 per million tokens; price
+  changes only on quarter days; rate card effective 1 Jan 2027
+
+## S16901
+- title: AED rate card, effective 1 October 2026 (workbook linked from the
+  pricing page)
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/whatsapp/pricing
+- published: 2026-10-01
+- retrieved: 2026-12-14
+- tier: P
+- supports: UAE per delivered message in AED: marketing 0.2115, utility
+  0.0576, authentication 0.0576, authentication-international 0.1872,
+  service 0.0576
+
+## S16902
+- title: AED rate card and volume tiers, effective 1 January 2027
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/whatsapp/pricing
+- published: 2026-12-11
+- retrieved: 2026-12-14
+- tier: P
+- supports: UAE rates unchanged on 1 Jan 2027 (0.2115, 0.0576, 0.0576,
+  0.1872, 0.0576); UAE utility list rate to 100,000 a month, then 0.0547,
+  0.0518, 0.049, 0.0461, 0.0432 as volume rises; authentication list rate
+  to 300,000, then the same tier rates; same bands on the 1 Oct 2026 card
+
+## S16903
+- title: WhatsApp Business Platform pricing (marketing site)
+- publisher: WhatsApp Business
+- url: https://business.whatsapp.com/products/platform-pricing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: marketing site still says four categories, service and reply
+  utility free, and 72 hours; it lags the developer page, which governs
+## S16600
+- title: Media upload endpoints on the X API v2
+- publisher: X Developer Platform
+- url: https://docs.x.com/x-api/media/introduction.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Post video 20 min and 512 MB default, 6 h and 16 GB Premium; DM
+  video 140 s; 20 photos per Post; 403 on over-length
+## S16601
+- title: Media upload best practices
+- publisher: X Developer Platform
+- url: https://docs.x.com/x-api/media/quickstart/best-practices.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: video codec, bitrate, frame rate, ratio, GIF limits, chunk sizes
+## S16602
+- title: Use hashtags on Instagram
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/351460621611097
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: up to 5 tags on a post; more than 5 and the comment will not post
+## S16603
+- title: Instagram feed image ad specs
+- publisher: Meta Ads Guide
+- url: https://www.facebook.com/business/ads-guide/image/instagram-feed
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Maximum Number of Hashtags: 30 (ad caption)
+## S16604
+- title: IG User media reference
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: caption 2200 chars, 30 hashtags, 20 @ tags; carousel up to 20; 400
+  containers a day; alt_text 1000
+## S16605
+- title: Instagram content publishing guide
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/instagram-platform/content-publishing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 100 API posts per 24 h, carousel counts as one; carousel section
+  says 50; carousel up to 20
+## S16606
+- title: TikTok Auction In-Feed Ads specifications (last updated June 2026)
+- publisher: TikTok for Business
+- url: https://ads.tiktok.com/help/article/video-ads-specifications
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Spark and Non-Spark specs, safe zone files LTR and RTL, profile
+  photo 98 x 98
+## S16607
+- title: Snapchat ad formats and specifications
+- publisher: Snap Inc.
+- url: https://forbusiness.snapchat.com/en-US/resources/advertising-guides/ad-specs
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Sponsored Snaps, commercials 3 to 180 s with first 6 s
+  non-skippable, AR 945 x 2048
+## S16608
+- title: Content Posting API: direct post reference
+- publisher: TikTok for Developers
+- url: https://developers.tiktok.com/doc/content-posting-api-reference-direct-post
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: title max 2200 UTF-16 runes; duet, stitch and comment switches
+  follow the creator's privacy settings
+## S16609
+- title: About text overlays and safe zones for ads in Stories and Reels (Ads
+  Guide)
+- publisher: Meta
+- url: https://www.facebook.com/business/ads-guide/update/video/instagram-reels
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: at least 14% top, 35% bottom, 6% each side free of text and logos
+## S16610
+- title: About text overlays and the safe zone for ads on Facebook and
+  Instagram
+- publisher: Meta Business Help Centre
+- url: https://www.facebook.com/business/help/980593475366490
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Ads Manager safe zone guardrail; bottom 40% free for Reels
+  disclaimers; taller than 9:16 zooms or letterboxes
+## S16611
+- title: ChatGPT Ads overview for advertisers (Updated: 3 days ago)
+- publisher: OpenAI Help Center
+- url: https://help.openai.com/en/articles/20001207-ads-in-chatgpt-the-basics
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Who sees ads, ad format, 50 and 100 character limits, 1200 x 1200
+  and 1200 x 675 images, billing
+## S16612
+- title: Creating ads in Ads Manager (Updated: 3 days ago)
+- publisher: OpenAI Help Center
+- url: https://help.openai.com/en/articles/20001212-create-ads-for-chatgpt
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: single and multi-image formats, Learn more CTA only, one URL, UTM
+  allowed
+## S16613
+- title: ResponsiveSearchAd data object (Campaign Management API)
+- publisher: Microsoft Learn
+- url: https://learn.microsoft.com/en-us/advertising/campaign-management-service/responsivesearchad?view=bingads-13
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: headline 30, description 90, Path1 and Path2 15 characters, domain
+  plus paths 67
+## S16614
+- title: Apple Ads available countries and regions
+- publisher: Apple
+- url: https://ads.apple.com/app-store/countries-and-regions
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: list of App Store countries and regions; United Arab Emirates
+  listed
+## S16615
+- title: Lead Gen Form: specifications
+- publisher: LinkedIn Help
+- url: https://www.linkedin.com/help/linkedin/answer/a423364
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: form headline 60, details 160, up to 12 fields, 3 custom questions
+  of 100 characters, privacy text 2000, 5 checkboxes of 500
+## S16616
+- title: Lead Gen Form Fields
+- publisher: LinkedIn Help
+- url: https://www.linkedin.com/help/lms/answer/a425337
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: up to 12 fields; first name, last name, email preselected; custom
+  questions required
+## S16617
+- title: Streaming TV and Prime Video ad specs
+- publisher: Amazon Ads
+- url: https://advertising.amazon.com/resources/ad-specs/dsp/video/streaming-tv-prime-video-ads
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: locale list that includes UAE; supply source availability varies by
+  locale
+## S16618
+- title: 3GPP TS 23.040 V18.0.0 (2024-05) technical realization of SMS
+- publisher: ETSI
+- url: https://www.etsi.org/deliver/etsi_ts/123000_123099/123040/18.00.00_60/ts_123040v180000p.pdf
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 140 octet limit; concatenated short messages with 8-bit and 16-bit
+  reference numbers; user data header
+## S16619
+- title: 3GPP TS 23.038 V18.0.0 (2024-05) alphabets and language-specific
+  information
+- publisher: ETSI
+- url: https://www.etsi.org/deliver/etsi_ts/123000_123099/123038/18.00.00_60/ts_123038v180000p.pdf
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: GSM 7-bit default alphabet and extension table; UCS2 16-bit
+
+## S20800
+- title: Post and share updates
+- publisher: LinkedIn Help
+- url: https://www.linkedin.com/help/linkedin/answer/a528176
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: post up to 3,000 characters; drafts; scheduling; who can see
+  and comment settings; brand partnership toggle; posting limits

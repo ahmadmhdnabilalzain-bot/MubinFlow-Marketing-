@@ -1,5 +1,7 @@
 # Friction and anxiety
 
+Verified: 2026-12-14 (Baymard abandonment page read 2026-12-14 [S15722].)
+
 Use when finding why people who want the offer do not act. Friction
 is effort; anxiety is fear of a bad outcome. They need different fixes
 and are measured differently, so classify every finding.
@@ -54,6 +56,44 @@ and are measured differently, so classify every finding.
   [S62].
 - A phone call or chat is a lower-anxiety route than a form for
   high-consideration purchases in the UAE [judgment]; offer both.
+
+## Baymard abandonment data, re-read 2026-12-14 [S15722]
+
+- The documented average cart abandonment rate is 70.22 per cent, the
+  unweighted mean of 50 studies from 2006 to 2025, range 55 to 84 per cent
+  [S15722]. Do not quote it as a UAE rate and do not benchmark a client
+  against it: it counts browsers and gift shoppers.
+- 42 per cent of surveyed shoppers had abandoned a cart because they were "just
+  browsing"; excluding them, the reasons were extra costs too high 40 per
+  cent, delivery too slow 20, distrust of card details 19, forced account
+  18, long or complicated checkout 17, errors or crashes 17, returns policy
+  13, total cost not visible up front 12, card declined 10, too few payment
+  methods 9 [S15722]. This replaces older figures where they differ.
+- An ideal checkout can be 12 to 14 form elements (7 to 8 fields) against a
+  benchmark average of 23.48 elements (14.88 fields) [S15722]; use it to
+  count your client's checkout, not as a target to hit.
+
+## Choosing
+
+- Drop at the cart or first checkout step: extra costs and total cost
+  first (show delivery and VAT before the account step). Does not fit:
+  shortening the form first.
+- Drop at the payment step: trust, card decline messages and payment
+  methods (see [trust](trust-and-social-proof.md) and
+  [wallets](wallet-and-bnpl-tests.md)).
+- Drop at account creation: guest checkout. Near alternative: create the
+  account after the order from the confirmation page.
+- Enquiry form drop: fields and phone anxiety; offer WhatsApp.
+- Cash on delivery market: state the fee and refusal terms at the point of
+  choice; late surprises raise refusals.
+
+## More traps
+
+- Treating "just browsing" exits as defects.
+- Cutting reassurance to shorten a page that was losing people for
+  anxiety.
+- Applying the survey's reason shares to a UAE shop: run the client's own exit
+  survey before ranking.
 
 ## Failure modes
 

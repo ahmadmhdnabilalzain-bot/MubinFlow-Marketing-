@@ -98,6 +98,40 @@ Twenty minutes a week once the line is set; an hour in the first month.
 3. Exact-match negatives that miss plural and close forms.
 4. Reviewing a window with the newest two days included.
 
+## Read on the vendor page, 2026-12-14
+
+- Negative keywords do not match close variants: a negative broad
+  "flowers" blocks "red flowers" but not "red flower". Add each plural
+  and synonym as its own negative. Casing and misspellings are covered
+  [S16910].
+- Negative broad blocks a search holding all the words in any order;
+  phrase blocks the words in order, with extra words allowed; exact
+  blocks only the exact words with nothing added [S16910].
+- Symbols: only &, accents and * count. A full stop is ignored, a minus
+  in front of a word makes it ignored, and a comma or ! @ % ( ) ? is an
+  error. "socks & shoes" and "socks and shoes" are different negatives
+  [S16910].
+- A search longer than 16 words can still show an ad when the negative
+  sits after the 16th word [S16910].
+- Account-level negatives apply to all eligible Search and Shopping
+  inventory, so a blunt word there removes a whole market [S16910].
+- The search terms report leaves out terms with too little query
+  activity, for privacy, so the report never shows every cost line; the
+  total beside the list is the check. Conversions in the report and in
+  search terms insights differ by conversion lag [S16911].
+- Dynamic Search and Shopping terms show the match type Exact and no
+  keyword; do not read that as an exact-match keyword [S16911].
+
+- A leak that returns after you add the negative may be an
+  auto-applied recommendation adding broad match keywords again; read
+  the account's History tab for auto-apply before adding more
+  negatives [S18804].
+- Search partner traffic is in the search terms report; the partner
+  site list is not. Read the Content suitability placement report for
+  sites, then exclude a site rather than a word [S18805][S18806].
+- Asset text counts too: callouts and sitelinks cannot repeat ad text,
+  so a negative never fixes a repeat policy refusal [S18801].
+
 ## Choosing
 
 - Weekly review: fits any account over AED 100 a day. Daily review

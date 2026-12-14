@@ -63,3 +63,17 @@ with a task.
   the first month's work.
 - Hiding a flag from the strategist so the brief looks clean.
 - Forgetting to re-score after a month; flags change.
+
+## Choosing
+
+- Three or more raised flags: hold the proposal until each has a task.
+- An unknown flag: assign the task and date; it counts as raised until
+  closed.
+- A single serious flag (possible sanctions match): stop and route to
+  the account manager.
+- Clear on all: continue.
+
+## Traps
+
+- Marking "clear" without evidence.
+- Letting a flag age with no owner.
