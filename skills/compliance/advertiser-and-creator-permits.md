@@ -270,5 +270,30 @@ read. Ask the client in writing.
 - A fee, fine or deadline is quoted by anyone but the regulator.
 - A notice from the NMA or a competent authority arrives.
 
+## Choosing
+
+Pick the route by who posts and from which account.
+- Resident creator, sole-establishment licence, own account: permit
+  route; check number, licence, dates and activity (checks 1 to 4)
+  [S160][S171].
+- Visitor creator: only through an NMA-approved agency; write the
+  agency and its approval in the brief [S171].
+- Creator whose licence is held by a company or several shareholders:
+  does not qualify [S160]. Offer a different creator or a paid-media
+  route (brand posts it) only after the client's lawyer agrees
+  [judgment].
+- Founder promoting own company on a personal account: exemption fits
+  [S4]; the moment another brand appears, it no longer does.
+- Employee, brand account, minor or foreign-based creator: hold the
+  item and ask the client in writing.
+- Fine questions: say that fines exist; quote a figure only from the
+  dated table [S176].
+
+Traps
+- Taking a sourced fee, date or fine from a press page.
+- Treating a talent agency licence as the creator's permit.
+- Letting a permit lapse inside a paid whitelisting window.
+- Assuming "gifted" is "unpaid" and so outside the rule.
+
 Guidance for marketers, not legal advice. On a matter of law the system
 leaves the claim out until the client's lawyer answers in writing.

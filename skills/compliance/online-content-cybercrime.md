@@ -181,5 +181,30 @@ one neutral reply offering a private call, alert Faisal and Dr Reem, and the
 client's lawyer answers in writing before any statement. The medical complaint
 is for the regulator and the clinic's process, not the comment thread.
 
+## Choosing
+
+Pick the action by what the content is and who is named [judgment].
+- Insult, threat, crime accusation or a private person's photo, from a
+  user: remove, screenshot, log, tell the client; never repost it to
+  rebut it (Art 43, 44).
+- Honest complaint about price, wait or service: leave up and answer;
+  deleting breeds screenshots.
+- Claim of injury, fraud or negligence: hide, one neutral reply with a
+  private channel, alert the client's lawyer; no argument in public.
+- Rumour about the client: one factual statement approved by the client
+  in writing; do not repeat the rumour.
+- News, statistics, anything touching a crisis: link to an official
+  source; if the official line differs, drop the post (Art 52).
+- Rulers, religion, national symbols, politics, satire: do not publish
+  (Art 25).
+- An authority's order: comply inside the stated period; asking for
+  review does not pause it (Art 62, 64).
+
+Traps
+- Deleting during a crisis without the client's written yes.
+- Replying that a patient "lied" or posting a consent form.
+- Paid placement on an account the authorities may see as offensive
+  (Art 55).
+
 Guidance for marketers, not legal advice. On a matter of law the system
 leaves the claim out until the client's lawyer answers in writing.

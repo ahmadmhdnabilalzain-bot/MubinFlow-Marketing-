@@ -246,5 +246,29 @@ status; send the draft to DM approval before boosting.
 - Claim targeted at children, pregnant women or infants.
 - Testimonial or before-and-after photo of a body result.
 
+## Choosing
+
+Pick the route by the product and the claim, then by the emirate.
+- Supplement or cosmetic sold in Dubai: Montaji registration, then
+  advert pre-approval for each new claim line (registration covers the
+  product, not the advert) [S46][S48].
+- Food service claim ("healthy", "low fat"): lab or calculated proof
+  on file; for "healthy" dishes, the Eat Healthy certification is the
+  only permitted claim [S47].
+- "Halal": current certificate from a registered body, with the
+  product and site in scope [S49]. Optional mark, mandatory proof.
+- "Organic": 95 per cent rule and the control body's name and number
+  [S50]. "Natural": no UAE definition; substantiate or drop.
+- Slimming, hormone, sexual, fertility, skin-disorder wording: out.
+  Reword to appearance only if the registration holder agrees.
+- Fast food, sweets or soft drinks in Abu Dhabi: hold the item.
+- Energy drink: warning text, no under-16 targeting, hold near schools.
+
+Traps
+- Copying a foreign front-of-pack claim into UAE copy.
+- Treating a leaf icon or "light and clean" as no claim at all.
+- Reading older press that said the halal mark was mandatory.
+- Before-and-after body photos without consent and a typical result.
+
 Guidance for marketers, not legal advice. On a matter of law the system
 leaves the claim out until the client's lawyer answers in writing.

@@ -86,5 +86,25 @@ Not confirmed: 11.11, Valentine's, Mother's Day 21 Mar
 timing [unverified]. Retail experience says Mother's Day is observed on
 21 Mar, but confirm before building a campaign on it.
 
+## Choosing
+
+Pick the plan date by the kind of day, not by the habit of last year
+[judgment].
+- Official day off (u.ae list [S1]): plan closures and delivery cut-offs.
+- Content moment only (Flag Day, Commemoration Day, Women's Day):
+  plan a post, not a closure; check the year's programme.
+- Islamic day: use the moving calendar and a window, never one day.
+- School break: Ministry dates [S15]; spring break differs between
+  reports, so confirm with the client's schools and curricula.
+- Festival or retail season: the Dubai 2027 calendar [S17]; a season
+  with no published date (White Friday, 3-Day Super Sale) is a task,
+  not a date.
+- Trade show: the organiser's page; GITEX 2027 is unconfirmed.
+- Outdoor, delivery or field work in summer: midday ban 15 June to
+  15 September, 12:30 to 15:00 [S16].
+
+Trap: answering "is X a day off?" from last year's list instead of the
+current u.ae page and the latest Cabinet notice.
+
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.

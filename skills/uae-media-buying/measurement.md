@@ -1,6 +1,6 @@
 # Measurement
 
-Verified: 2026-12-14
+Verified: 2026-12-14 (Google and Meta lift pages both read today)
 
 Read when designing brand lift, a geo test, a call or footfall count,
 or a post-campaign read. KPI definitions and test statistics are in
@@ -26,9 +26,12 @@ only, and the report says so [judgment].
 - Search Lift uses the one-question budget; Brand and Search Lift
   budgets are not additive [S27]. Search Lift can be unavailable to
   an account without a Google representative [S27].
-- Meta's brand lift minimums are set per country; the UAE row was not
-  readable [unverified]
-  (https://www.facebook.com/business/help/417527072254206).
+- Meta's brand lift minimums are set per country. Read 2026-12-14, "as
+  of September 15, 2026": UAE, survey language English (en_US), minimum
+  USD 22,000; default for an unlisted country USD 15,000. With several
+  target countries the highest requirement applies; a test may run on
+  one campaign or across the account's spend if the total meets the
+  minimum [S16800].
 - Judgement: do not buy a lift study for a campaign below the
   minimum; the study will return nothing [S12].
 
@@ -113,6 +116,32 @@ Choosing the lift design:
 - Control and test with different seasonality (a school holiday in
   one only).
 - Reading a result before the study has enough responses [S28].
+
+## Choosing
+
+Pick the method by the route and the budget, then write the pass line
+before the money moves [judgment].
+- Video on YouTube, flight above the minimum: Google brand lift; USD
+  5,000 for one question, 10,000 for two, 20,000 for three, summed over
+  10 days and all campaigns [S12]. Book the survey 48 hours ahead.
+- Paid social, flight above the minimum: Meta Brand Lift; USD 22,000
+  for the UAE, survey in English only [S16800]. Compare with Google's
+  smaller one-question minimum before choosing the platform.
+- Below both minimums: no study; report delivery and proxy signals and
+  say the read is not causal.
+- Radio, outdoor, press: geo test or time-based test; a Dubai,
+  Abu Dhabi or Sharjah control needs matching, else call the control
+  weak.
+- Response media with phone sales: a number per route and a source code
+  in the CRM; calls are not sales.
+- Clinics and services: "how did you hear" on every booking, read as a
+  floor for outdoor.
+
+Traps
+- Reading platform attribution as incrementality.
+- A control area in a different school-holiday week.
+- Assuming an Arabic survey: the page lists English as the UAE's
+  primary language; other languages were not read [unverified].
 
 Guidance for marketers, not legal advice. On a matter of law the system
 leaves the claim out until the client's lawyer answers in writing.

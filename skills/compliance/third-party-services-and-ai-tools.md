@@ -194,5 +194,27 @@ a patient testimonial video before the doctor reviews it.
 4. The testimonial itself still needs the patient's written consent and
    the health file's rules before it can be used at all.
 
+## Choosing
+
+Pick the tool route by the class of the content, then by the plan
+[judgment].
+- Class 1, public brand assets, no personal data: any approved tool.
+- Class 2, unreleased campaign, prices, scripts, faces absent: approved
+  tool on a business plan with training off and settings evidenced.
+- Class 3, faces, voices, customer or patient content: written data
+  owner approval, contract, transfer recorded, minimum cut and crop.
+- Class 4, keys, ID, card data, health records, children: never.
+- Unsure between two classes: take the higher.
+- Vendor will not answer questions 1 to 3 in writing: Class 1 only.
+- Free or personal plan after a business plan hits a limit: wait or ask
+  for budget; never drop to a plan that trains.
+- After any update: re-check the section 5 settings; defaults return.
+
+Traps
+- A thumbs-up on a good output sends the whole conversation for review
+  [S122][S123].
+- A review link left open with no expiry.
+- Pasting a client brief into a personal account.
+
 Guidance for marketers, not legal advice. On a matter of law the system
 leaves the claim out until the client's lawyer answers in writing.

@@ -77,3 +77,24 @@ Fix a failure by setting the whole number as one isolated left-to-right
 run: a left-to-right isolate (U+2066 to U+2069), a `dir="ltr"` span, or
 `bdi` in HTML. A left-to-right mark (U+200E) is the minimal patch
 [judgment]. Never fix it by retyping digits in reverse.
+
+## Choosing
+
+Pick the digit set and the fix by the piece [judgment].
+- Prices, phone numbers, commerce, UI: European digits, one set per
+  piece.
+- Government template or an Arabic style guide that uses them:
+  Arabic-Indic digits with their own signs (٪ left, ٬ and ٫).
+- Persian set: only in Persian-language text.
+- A number that jumps: isolate it as a left-to-right run (`bdi`,
+  `dir="ltr"` span or isolate U+2066 to U+2069); the mark U+200E is
+  the minimal patch [S95][S96].
+- Phone with "+" at the start of an Arabic line: test start, middle and
+  end; isolate the whole number.
+- Mirrored layout: numbers never mirror; pointing icons do.
+- Export check: plain-text paste and a second device before sign-off.
+
+Traps
+- Retyping digits in reverse to hide a bidi fault.
+- Mixing both digit sets in one price line.
+

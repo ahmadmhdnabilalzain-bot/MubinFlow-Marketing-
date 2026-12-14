@@ -212,5 +212,31 @@ Fundraising may need a separate permit from the charity regulator
 as well [unverified: no page on it was read]. Confirm both with
 the authority before any copy is written. [S19][S20][S21]
 
+## Choosing
+
+Pick the route by the shape of the activity, not its name [judgment].
+- Percentage cut, range sale, "buy one get one", scratch-and-win:
+  permit before any date or price is public (Art 18, Art 31).
+- Prize draw, free or paid entry: a permit; chance, not payment,
+  decides [S15]. Pay-to-enter with a chance prize is the high-risk
+  shape: hold the item.
+- Dubai raffle or scratch-and-win: the Dubai Raffles platform since
+  2021 or the 2020 inspector route; the live one is unread, so ask
+  the authority [S16][S17].
+- ADGM premises: ADGM's own Sales and Promotions Rules; an online-only
+  promotion needs none there [S15].
+- Audience across emirates: confirm each, or geo-restrict entry.
+- Cash, gold, cars, alcohol, tobacco, medicines as prizes: hold.
+- Charity draw: assume the permit is needed; fundraising may add one.
+- Fixed voucher for every buyer: no chance, so not a draw.
+
+Plan 10 working days from brief to first post (15 with a mall NOC).
+The licensed business applies; the agency drafts.
+
+Traps
+- A prize swap mid-campaign: re-apply.
+- A one-week extension "for performance": needs an extension.
+- Permit expired while a story ad still runs: auto-pause on the end date.
+
 Guidance for marketers, not legal advice. On a matter of law the system
 leaves the claim out until the client's lawyer answers in writing.

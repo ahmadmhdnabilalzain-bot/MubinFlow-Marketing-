@@ -207,5 +207,26 @@ version as current; the regimes file says what I could not confirm.
 publication on that product, preserve records and escalate to a
 person. [judgment]
 
+## Choosing
+
+Pick the first stop by what the client can show, in this order.
+- No licence for the exact product, scope and zone: stop; ask for it.
+- Licence on file, retail audience on the mainland, client in DIFC or
+  ADGM: hold the item; the audience can pull in a second regulator.
+- Virtual-asset content: VARA rules from the regimes file; rewrite any
+  outcome claim as an explanation of how the product works [S61].
+- A warning or disclaimer as the fix: only when the headline itself is
+  not the problem; if it implies safety or ease, rewrite the claim.
+- Creators: permit, finance registration (if recommending) and client
+  approval of each post; log posts for seven days.
+- Agency role of arranging or lead generation for a broker: hold the
+  item; the licence question comes before the brief [S63].
+
+Traps
+- Footnote or asterisk that contradicts the headline [S61][S65].
+- A "free education" webinar ending in a broker link [S61].
+- A warning only in an expiring story.
+- Quoting a licence format: none was found; use the approved wording.
+
 Guidance for marketers, not legal advice. On a matter of law the system
 leaves the claim out until the client's lawyer answers in writing.

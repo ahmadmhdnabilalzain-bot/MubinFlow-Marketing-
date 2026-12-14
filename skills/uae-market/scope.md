@@ -68,3 +68,21 @@ and the finished UAE deliverable.
   campaign that may later run elsewhere. Price and state the rights for
   UAE use only, with the territory written as the UAE. A wider territory
   is a separate request, outside scope, passed on in one line.
+
+## Choosing
+
+Pick the response by what the request names [judgment].
+- Only UAE elements: deliver in full.
+- A foreign element inside a UAE task: run the decline test, strike it,
+  deliver the UAE part, add the one line.
+- "Just compare" or "for reference": a foreign element; strike it.
+- Imported brand sold to UAE shoppers on UAE platforms: in scope; origin
+  is a story point only.
+- Rights or pricing that may later run elsewhere: UAE territory only,
+  written as such; a wider territory is a new request.
+- A foreign time zone or tax rate asked for: give the UAE equivalent
+  and no foreign figure.
+- Unsure whether an element is foreign: strike it and say so.
+
+Never scale, approximate or give a "typical" foreign part.
+

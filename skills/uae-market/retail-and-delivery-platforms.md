@@ -98,5 +98,25 @@ TikTok 13.7 million aged 18 and over, Facebook 10.2 million, YouTube
 are advertising reach, not monthly users; Meta revised its method
 recently, so do not compare them with older years [S22].
 
+## Choosing
+
+Pick the channel plan from the client's order share by app
+[judgment].
+- One app above half of delivery orders: treat it as a dependency; add
+  a second platform and an owned ordering route.
+- New restaurant or dark kitchen: the two apps that lead in its
+  emirate first; a challenger only if its areas match the radius.
+- Fast-delivery grocer: the apps that promise minutes, not the widest
+  list.
+- Discount decision: model platform fee and promo share against the
+  margin of the average basket; do not copy a rival's offer.
+- Fee rates: from the client's contract only; none was read.
+- Report naming: owner and date beside it ("DoorDash-owned Deliveroo,
+  read 2026-12-10") [S88].
+- Orders fall: listing open and in range, ratings, delivery time,
+  rival promotion week, item prices, stock; then creative.
+
+Re-read ownership each quarter; three of five moved in a year.
+
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.

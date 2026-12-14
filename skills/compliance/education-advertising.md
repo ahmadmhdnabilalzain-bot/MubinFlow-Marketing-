@@ -202,5 +202,28 @@ permitted if the institution is KHDA-regulated [S57]. Offer instead a dated,
 factual line, "Next cohort starts [date]", with Hessa's confirmation of the
 licence.
 
+## Choosing
+
+Pick the route by emirate and institution type (section 1) [judgment].
+- Dubai school, nursery or training institute: KHDA approval before any
+  run; three-month life; any new headline, fee, ranking or image is a
+  change and needs a new approval [S57].
+- Abu Dhabi private or charter school: name and registration number on
+  every item; the owner answers; ask whether pre-approval applies [S58].
+- Other emirates or an unlisted provider: hold the item and ask the
+  client in writing; no rule is carried here.
+- Rating, ranking or result claim: quote only the final overall DSIB
+  or HEC rating, with year and scope; a parent poll is not a ranking.
+- Enrolment draw or give-away: no in KHDA's scope; offer a scholarship
+  or a dated factual line (cohort start) instead [S57].
+- A workshop firm unsure it is a "training institute": ask before any
+  paid advert; do not assume either answer.
+
+Traps
+- Reusing an approved advert in month four.
+- "Accredited" or "recognised" with no named accreditor.
+- Fee figures that differ from the approved fees.
+- Child faces without a signed release naming channels and term.
+
 Guidance for marketers, not legal advice. On a matter of law the system
 leaves the claim out until the client's lawyer answers in writing.

@@ -254,5 +254,29 @@ Never paste patient details into an AI tool or ad platform audience.
 - DHA August 2026 circular and any change to the 2022 standard
   (revision due 2027-08-03 per the document) [S41]: not opened.
 
+## Choosing
+
+Pick the path by who is named and what the post shows [judgment].
+- Dubai facility: DHA standard, medical director approval per post and
+  the MOHAP licence number on the account [S41][S42].
+- Abu Dhabi facility: DoH rules unread; hold the item and ask for the
+  circular and the facility's logging steps.
+- Northern emirates or a non-clinic firm with health content: MOHAP
+  advertising licence [S42].
+- Treatment post: advertise the consultation and the clinician; no
+  outcome, speed, comparison or superlative the doctor has not signed.
+- Before-and-after: only if lens, light, angle and distance match, no
+  enhancement, consent form on file and the disclaimer on the image.
+- Injectable or branded medical product: no brand, price or influencer;
+  EDE route first [S43].
+- Reactive content: agree a director-approved template and claim bank
+  instead of saying no.
+
+Traps
+- Replying to a review in words that confirm the person was a patient.
+- A beauty filter or auto-enhance on a "raw" image.
+- A creator filming a patient in the background of a clinic reel.
+- Planning on turnaround times that no source gives.
+
 Guidance for marketers, not legal advice. On a matter of law the system
 leaves the claim out until the client's lawyer answers in writing.

@@ -23,3 +23,14 @@ Choosing part. 0 = thin and unsourced. Format: path, score now
   rates open
 - `route-map.md`: 2 (was 2); 12 sources; no Choosing
 - `worked-examples.md`: 2 (was 2); fictional cases; sources 3
+
+## D49 (2026-12-14): Choosing added to files at 2 with none
+
+- 3>3 measurement.md - Meta lift row read 2026-12-14 (UAE USD 22,000); Choosing
+  added
+- 2>2 public-space-rules.md - Choosing and traps added from the file; vendor
+  settings not re-read
+- 2>2 route-map.md - Choosing and traps added from the file; vendor settings not
+  re-read
+- 2>2 worked-examples.md - Choosing and traps added from the file; vendor
+  settings not re-read

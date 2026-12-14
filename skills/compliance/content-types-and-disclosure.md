@@ -187,5 +187,24 @@ Layla's roaster demo.
    superlative.
 5. The agency saves a screenshot of the live post and checks it weekly.
 
+## Choosing
+
+Sort by the first yes in section 2, then pick the carrier.
+- Gift, code, commission or brand-edited words: sponsored; full label
+  and toggle, permit checked, creator's own experience only.
+- Ambassador, relative, employee or investor: sponsored even if the
+  post is unpaid [judgment].
+- Real view, no value passed: opinion; no label; no expertise implied.
+- Product working or a result: demonstration; real, typical, with
+  "sped up" or "simulated" shown where true.
+- Brand "news" or data: factual; source and date per fact, and the
+  brand's own identity on it.
+- Mixed piece: label by its most commercial part.
+
+Traps
+- A toggle with no word in the caption; the law asks for more [S18].
+- "In collaboration with" as the label.
+- A review the brand wrote for the creator to read as their own.
+
 Guidance for marketers, not legal advice. On a matter of law the system
 leaves the claim out until the client's lawyer answers in writing.

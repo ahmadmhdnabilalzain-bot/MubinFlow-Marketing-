@@ -110,5 +110,27 @@ advertiser licence and content law sit in
 Site permits and the Dubai content guidelines are in compliance
 outdoor-and-site-permits.md.
 
+## Choosing
+
+Pick the first question by the site type, in this order [judgment].
+- Dubai site: the media owner names the permit holder, number and
+  expiry; the concession holder under Mada Media answers who permits it.
+- Dubai creative: read the content guidelines first; road-visible
+  video is not approved, so use a still or a frame sequence [S4].
+- Abu Dhabi site: DMT in writing for a road-network buy; note the
+  tiered fine so the client sees the risk [S8].
+- Sharjah, Ras Al Khaimah: municipal portals; RAK states 16 working
+  days [S21]. Ajman, Umm Al Quwain, Fujairah: unverified; ask.
+- Airport: the concession holder's own approvals; leave out any quote
+  until the seller confirms in writing.
+- Short flight under two weeks: permit and content approval may use
+  the whole window; say so before pricing.
+- Shopfront: one trade name, horizontal, Arabic above English [S26].
+
+Traps
+- A static line quoted for a site converted to digital in a tender.
+- Using the 2010 hoarding rule as current [S31].
+- A permit that expires mid-flight; put the expiry date in the order.
+
 Guidance for marketers, not legal advice. On a matter of law the system
 leaves the claim out until the client's lawyer answers in writing.

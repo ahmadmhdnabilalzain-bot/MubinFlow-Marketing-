@@ -2,8 +2,8 @@
 
 Verified: 2026-12-06
 
-Read before touching any lead list, CRM, WhatsApp opt-in record or
-audience upload. Tags: `cookies-and-tracking.md`.
+Read before any lead list, CRM, opt-in record or audience upload.
+Tags: `cookies-and-tracking.md`. [Choosing](data-protection-choosing.md).
 
 ## 1. The three regimes and which one binds a client
 
