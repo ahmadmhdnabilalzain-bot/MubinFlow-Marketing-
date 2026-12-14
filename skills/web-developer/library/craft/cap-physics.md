@@ -12,7 +12,8 @@ poses, push bodies with impulses inside the step, and stop stepping and
 drawing when everything sleeps. Four uses, all in `lab/cap-physics/`:
 a pile you can throw (01), a pointer-repelled cluster (02), magnetic
 buttons with a custom cursor (03), cards that fall into their layout
-slots (04), plus a no-engine inertia page (06). Everything has a phone path and a still or no-motion path.
+slots (04), plus a no-engine inertia page (06). Everything has a
+phone path and a still or no-motion path.
 
 ## Who uses it
 
