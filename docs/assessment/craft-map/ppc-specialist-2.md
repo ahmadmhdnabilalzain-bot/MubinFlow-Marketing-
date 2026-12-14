@@ -10,9 +10,8 @@ Continues ppc-specialist.md.
   `ppc-specialist/playbooks/tracking-check.md`, `trafficking-and-tag-qa.md`
 - Conversion signals and enhanced conversions: **held**.
   `ppc-specialist/frameworks/conversion-signals.md`, `google-lead-signals.md`
-- Offline conversion import and CRM sync: **thin**.
-  `ppc-specialist/frameworks/google-lead-signals.md`; no step-by-step import for
-  Google and Meta
+- Offline conversion import and CRM sync: **held**.
+  `ppc-specialist/library/l2/offline-conversion-import.md`
 - Attribution models and windows: **held**.
   `ppc-specialist/frameworks/attribution.md`
 - Platform versus analytics discrepancies: **held**.
@@ -101,16 +100,17 @@ Continues ppc-specialist.md.
 
 Each: can the agency use it, and is it taught to vendor depth.
 
-- Google Ads and Editor. Use: free. Depth: partly.
-`ppc-specialist/playbooks/google-search.md`; Editor bulk operations not set out
+- Google Ads and Editor. Use: free. Depth: yes.
+  `ppc-specialist/library/l2/google-editor-and-planners.md`
 - Meta Ads Manager and Business Suite. Use: free. Depth: yes.
   `ppc-specialist/playbooks/meta-campaign-build.md`
-- Google Merchant Center. Use: free. Depth: partly.
-  `ppc-specialist/playbooks/pmax-shopping.md`
+- Google Merchant Center. Use: free. Depth: yes.
+  `ppc-specialist/library/l2/merchant-center-feed.md`
 - Google Tag Manager and GA4. Use: free. Depth: partly.
   `ppc-specialist/playbooks/tracking-check.md`
-- TikTok, Snapchat and LinkedIn Ads Managers. Use: free. Depth: partly.
-  `ppc-specialist/playbooks/tiktok-snapchat.md`, `linkedin.md`
+- TikTok, Snapchat and LinkedIn Ads Managers. Use: free. Depth: yes.
+  `ppc-specialist/library/l2/tiktok-ads-reference.md`,
+  `snapchat-ads-reference.md`, `linkedin-reference.md`
 - Google Ads scripts and API. Use: free. Depth: partly.
   `ppc-specialist/frameworks/api-automation.md`
 - Meta Marketing API. Use: free. Depth: partly.
@@ -123,7 +123,8 @@ Each: can the agency use it, and is it taught to vendor depth.
   `marketing-analyst`
 - Meta Ad Library and Google Ads Transparency Center. Use: free. Depth: partly.
   `ppc-specialist/playbooks/meta-creative-formats.md`
-- Keyword Planner, Reach Planner. Use: free. Depth: no. Not taught
+- Keyword Planner, Reach Planner. Use: free. Depth: yes.
+  `ppc-specialist/library/l2/google-editor-and-planners.md`
 
 ## Gaps ranked by UAE client need
 

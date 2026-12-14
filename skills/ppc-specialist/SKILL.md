@@ -134,8 +134,7 @@ Playbooks:
 - [PMax and Shopping](playbooks/pmax-shopping.md): read for products or PMax
 - [Demand Gen and YouTube](playbooks/demand-gen-youtube.md): read for video
 - [Meta campaigns build](playbooks/meta-campaign-build.md): read first
-- [Meta build](playbooks/meta.md): read to build Facebook and Instagram
-- [Meta Andromeda](playbooks/meta-andromeda.md): read for Meta creative
+- Meta: [build](playbooks/meta.md), [Andromeda](playbooks/meta-andromeda.md)
 - [Meta account setup](playbooks/meta-account-setup.md): read before Meta
 - [Meta formats](playbooks/meta-creative-formats.md): read to choose formats
 - [WhatsApp, lead forms](playbooks/whatsapp-lead-forms.md): read for chat leads
@@ -237,6 +236,7 @@ Templates, examples, checklists, context:
 - [UAE angle](uae.md): read for language, Ramadan, sector, billing
 - [Tools](tools.md): read for reports, limits and API per platform;
   [sources](sources.md): read to trace a tagged fact
+- [Google settings, other channels](library/l2/index.md): read for L2
 
 Shared packs: [UAE market](../uae-market/SKILL.md),
 [compliance](../compliance/SKILL.md),
