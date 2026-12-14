@@ -4,7 +4,7 @@ Unit M2 (4gt, 4gw). Packs read: `gulf-reader`, `compliance`, `document-shapes`,
 `ecommerce`, `measurement`, `platform-specs`, `social-listening`, `taste`,
 `uae-market`.
 
-Topics: 71. Held: 31. Thin: 33. Missing: 7.
+Topics: 71. Held: 52. Thin: 19. Missing: 0.
 
 ## Sources the map is built from
 
@@ -59,8 +59,8 @@ missing is stated.
   `gulf-reader/frameworks/sensitivities.md`
 - Customer-service tone and apology: **held**.
   `gulf-reader/playbooks/read-a-crisis-reply-set.md`
-- Luxury tone versus mass tone: **missing**. No reading of luxury against mass
-  register
+- Luxury tone versus mass tone: **held**.
+  `gulf-reader/library/g4/sector-word-lists-2.md`
 ### Address
 
 **Address**
@@ -82,20 +82,16 @@ missing is stated.
   `gulf-reader/frameworks/ramadan-and-eid-tone.md`
 - Ramadan tone and hours: **held**.
   `gulf-reader/frameworks/ramadan-and-eid-tone.md`
-- Eid and Hajj tone: **thin**. Eid held in
-  `gulf-reader/frameworks/ramadan-and-eid-tone.md`; Hajj, Arafat Day and Islamic
-  New Year tone are not set out
-- Friday, prayer time and sacred day cues: **thin**. Working week in
-  `uae-market/working-week.md`; no reading rule for Friday sermon-hour and
-  prayer-time lines
+- Eid and Hajj tone: **held**. `gulf-reader/library/g4/islamic-calendar-tone.md`
+- Friday, prayer time and sacred day cues: **held**.
+  `gulf-reader/library/g4/islamic-calendar-tone.md`
 - Quranic and sacred text use: **held**.
   `gulf-reader/frameworks/sensitivities.md`,
   `compliance/national-symbols-and-sacred-text.md`
-- Dress, modesty and imagery with text: **thin**. One area of
-  `gulf-reader/frameworks/sensitivities.md`; no image-with-text reading guide
-- Alcohol, pork and gambling cues: **thin**. Law sits in
-  `compliance/restricted-categories.md`; the reader pack has no cue list for how
-  alcohol, pork and gambling hints read in a line
+- Dress, modesty and imagery with text: **held**.
+  `gulf-reader/library/g4/values-and-imagery.md`
+- Alcohol, pork and gambling cues: **held**.
+  `gulf-reader/library/g4/values-and-imagery.md`
 
 **National**
 
@@ -106,30 +102,28 @@ missing is stated.
   `gulf-reader/frameworks/sensitivities.md`
 - Royal family and leader references: **held**.
   `gulf-reader/frameworks/sensitivities.md`
-- Emirati identity and the expatriate majority: **thin**.
-  `uae-market/languages.md` and `uae-market/people.md`; the reader pack has no
-  rule on speaking to Emiratis and residents in one line
-- Historical references and heritage: **missing**. No heritage, history and
-  pearl-diving, falconry and desert-motif reading
+- Emirati identity and the expatriate majority: **held**.
+  `gulf-reader/library/g4/heritage-and-identity.md`
+- Historical references and heritage: **held**.
+  `gulf-reader/library/g4/heritage-and-identity.md`
 
 **Society**
 
-- Family, honour and hospitality values: **thin**. Appears in
+- Family, honour and hospitality values: **held**.
+  `gulf-reader/library/g4/values-and-imagery.md`
 `gulf-reader/frameworks/address-and-honorifics.md`; no values-and-imagery rules
 - Gender, mixed-audience and modest imagery: **held**.
   `gulf-reader/frameworks/address-and-honorifics.md`
 - Youth culture and online humour: **thin**.
   `gulf-reader/frameworks/humour-and-wordplay.md`; no youth-platform reading
-- Sport, car and majlis culture: **missing**. No reading of sport, car and
-  majlis references
-- Health, disability and sensitive subjects: **thin**.
-  `gulf-reader/frameworks/sector-readings.md` one row; no disability and mental
-  health language list
-- Money, debt and finance sensitivity: **thin**.
-  `gulf-reader/frameworks/sector-readings.md`; riba, debt and instalment
-  sensitivity not set out
-- Children and parenting tone: **missing**. No reading of tone for children,
-  parents and schools (law sits in `compliance/child-product-claims.md`)
+- Sport, car and majlis culture: **held**.
+  `gulf-reader/library/g4/heritage-and-identity.md`
+- Health, disability and sensitive subjects: **held**.
+  `gulf-reader/library/g4/sector-word-lists-1.md`
+- Money, debt and finance sensitivity: **held**.
+  `gulf-reader/library/g4/sector-word-lists-1.md`
+- Children and parenting tone: **held**.
+  `gulf-reader/library/g4/values-and-imagery.md`
 ### Reading
 
 **Method**
@@ -174,24 +168,24 @@ missing is stated.
 
 **Sector**
 
-- Real estate, finance and Islamic finance wording: **thin**.
-  `gulf-reader/frameworks/sector-readings.md` carries prompts marked unverified;
-  no sector word lists with sources
-- Health and clinic wording: **thin**.
-  `gulf-reader/frameworks/sector-readings.md`; prompts marked unverified
-- Food, restaurant and Ramadan offers: **thin**.
-  `gulf-reader/frameworks/sector-readings.md`; prompts marked unverified
-- Government, education and public service: **thin**.
-  `gulf-reader/frameworks/sector-readings.md`; prompts marked unverified
-- Retail, sale and discount language: **thin**.
-  `gulf-reader/frameworks/sector-readings.md`; prompts marked unverified
-- Tourism, hospitality and events: **thin**.
-  `gulf-reader/frameworks/sector-readings.md`; prompts marked unverified
-- Automotive and luxury goods: **missing**. No automotive or luxury-goods
-  reading
-- Telecom, tech and app language: **missing**. No telecom, tech and app reading
-- Jobs, recruitment and labour terms: **missing**. No recruitment and
-  labour-term reading
+- Real estate, finance and Islamic finance wording: **held**.
+  `gulf-reader/library/g4/sector-word-lists-1.md`
+- Health and clinic wording: **held**.
+  `gulf-reader/library/g4/sector-word-lists-1.md`
+- Food, restaurant and Ramadan offers: **held**.
+  `gulf-reader/library/g4/sector-word-lists-1.md`
+- Government, education and public service: **held**.
+  `gulf-reader/library/g4/sector-word-lists-1.md`
+- Retail, sale and discount language: **held**.
+  `gulf-reader/library/g4/sector-word-lists-2.md`
+- Tourism, hospitality and events: **held**.
+  `gulf-reader/library/g4/sector-word-lists-2.md`
+- Automotive and luxury goods: **held**.
+  `gulf-reader/library/g4/sector-word-lists-2.md`
+- Telecom, tech and app language: **held**.
+  `gulf-reader/library/g4/sector-word-lists-2.md`
+- Jobs, recruitment and labour terms: **held**.
+  `gulf-reader/library/g4/sector-word-lists-2.md`
 ### Method
 
 **Evidence**

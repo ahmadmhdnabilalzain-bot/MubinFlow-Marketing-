@@ -6,18 +6,19 @@ Continues arabic-editor.md.
 
 **Vocabulary**
 
-- Sector vocabulary (finance, health, property, retail): **thin**.
+- Sector vocabulary (finance, health, property, retail): **held**.
+  `arabic-editor/library/g4/terms-finance.md`, `terms-health.md`,
+  `terms-property-retail.md`
 `arabic-editor/frameworks/sector-vocabulary.md` is one file for all sectors; no
   term lists per sector
-- Technical and product terminology: **missing**. No technology, software and
-  product term lists
-- Legal and regulatory phrasing: **thin**.
-  `arabic-editor/frameworks/sector-vocabulary.md`; no legal phrase bank
-- Health and medical Arabic: **thin**.
-  `arabic-editor/frameworks/sector-vocabulary.md`; no clinical and pharmacy term
-  list
-- Finance, Islamic finance and Sharia terms: **missing**. No Islamic finance and
-  takaful term list
+- Technical and product terminology: **held**.
+  `arabic-editor/library/g4/terms-technology.md`
+- Legal and regulatory phrasing: **held**.
+  `arabic-editor/library/g4/legal-notice-arabic.md`
+- Health and medical Arabic: **held**.
+  `arabic-editor/library/g4/terms-health.md`
+- Finance, Islamic finance and Sharia terms: **held**.
+  `arabic-editor/library/g4/terms-finance.md`
 ### Media
 
 **Media**
