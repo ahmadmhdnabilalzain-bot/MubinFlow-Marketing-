@@ -7,6 +7,9 @@ ppc-specialist pack (`tiktok-campaign-build`, `snapchat-campaign-build`,
 specs. This file is the lead's view: objective, bidding, budget floor,
 and when not to.
 
+Exact list, form, budget, event-ID and Spark rules for LinkedIn and
+TikTok: [in depth](linkedin-tiktok-in-depth.md).
+
 ## TikTok [S9011]
 
 Two strategies: Maximum Results (spend-based, most conversions inside

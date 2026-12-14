@@ -131,6 +131,16 @@ Task words, then file (client words first; open every file named):
   "ahead of plan", "block or note", "cheaper per lead": weekly review
   steps 3a and 3b; [over-delivery](frameworks/guaranteed-buy-pacing.md);
   sign-off step 3a; allocation step 2a (contribution per dirham).
+- "refund", "cancelled booking", "restate", "retract", "adjust a
+  conversion", "Data Manager upload": [conversion adjustments](
+  library/l1/conversion-adjustments.md): age limits, errors, undo.
+- "adjustment", "data exclusion", "target change", "seasonality",
+  "Ramadan target": [seasonality](frameworks/seasonality-auction.md),
+  section "Checks for any adjustment, exclusion or target change".
+- "linkedin list", "lead form", "tiktok event id", "spark ads", "special
+  category": [LinkedIn, TikTok](library/l1/linkedin-tiktok-in-depth.md).
+- "api version", "sunset", "spending limit", "stopped spending": [API
+  versions and spend cap](library/l1/api-versions-and-spend-cap.md).
 - "weekly plan", "optimisation plan", "what did you do alone":
   [template](templates/optimisation-plan.md), with its "Boundaries
   this week" section ([Acting alone](#acting-alone)).
@@ -186,65 +196,55 @@ Frameworks:
   for a tracking fault found while the channel owner is away (hand-off table)
 - [New brand split](frameworks/new-brand-split-and-tests.md): read to split a
   budget across channels for a brand with no history, and test it
-- [Platform rep advice](frameworks/platform-rep-advice.md): read for a rep's ask
-- [Forecasting](frameworks/forecasting-ranges.md): read to give low, base and
-  high cases
-- [Seasonality and auctions](frameworks/seasonality-auction.md): read when costs
-  swing
-- [Rejected practices](frameworks/rejected-practices.md): read when a
-  plan, brief or report uses pods, bought signals, fake urgency or
-  fake proof
-- [Guaranteed-buy pacing](frameworks/guaranteed-buy-pacing.md): read
-  when a direct or fixed-rate flight under- or over-delivers
-- [Geo test power](frameworks/geo-test-power.md): read to size a geo test
-  when weeks are correlated
-- [Lifetime value and payback](frameworks/ltv-and-payback.md): read when a
-  target rests on repeat value or cash payback
-- [Holdouts](frameworks/incrementality-and-holdouts.md): read to sign a paid
-  plan or a claim of what media caused
-- [When to call a lift test](frameworks/when-to-call-a-lift-test.md): read
-  before you ask for a test, and to read its result without over-claiming
+- [Platform rep advice](frameworks/platform-rep-advice.md): a rep's ask
+- [Forecasting](frameworks/forecasting-ranges.md): low, base and high cases;
+  [seasonality and auctions](frameworks/seasonality-auction.md): costs swing
+- [Rejected practices](frameworks/rejected-practices.md): pods, bought
+  signals, fake urgency or fake proof in a plan, brief or report;
+  [guaranteed-buy pacing](frameworks/guaranteed-buy-pacing.md): a direct or
+  fixed-rate flight under- or over-delivers
+- [Geo test power](frameworks/geo-test-power.md): size a geo test when weeks
+  are correlated; [lifetime value and payback](frameworks/ltv-and-payback.md):
+  a target on repeat value or cash payback
+- [Holdouts](frameworks/incrementality-and-holdouts.md): sign a paid plan or
+  a claim of what media caused; [when to call a lift test](
+  frameworks/when-to-call-a-lift-test.md): before you ask, and read a result
 Templates, examples, checklists:
-- [Budget allocation template](templates/budget-allocation.md): read to write
-  `budget-allocation`
-- [Optimisation plan template](templates/optimisation-plan.md): read to write
-  `optimisation-plan`
-- [Rimal allocation](examples/rimal-budget-allocation.md): read for a full
-  `budget-allocation`
+- Templates: [budget allocation](templates/budget-allocation.md), to write
+  `budget-allocation`; [optimisation plan](templates/optimisation-plan.md),
+  to write `optimisation-plan`;
+  [Rimal allocation](examples/rimal-budget-allocation.md): a full one
 - [Marjan launch read](examples/marjan-heights-funnel-read.md),
   [Layali peak day](examples/layali-fashion-peak-day.md),
   [Sadaf small account](examples/sadaf-sweets-small-account.md): read
   for the three playbooks above, worked end to end
-- [Daleel weekly plan](examples/daleel-optimisation-plan.md): read for a scale-
-  down `optimisation-plan`
-- [Tharwa strategy review](worked/tharwa-strategy-review.md): read to see a
-  target challenged
-- [Sahaab diagnosis](worked/sahaab-diagnosis.md): read for diagnosis on weak
-  tracking
-- [Gate](checklists/launch-readiness.md), [tie-out](checklists/tie-out.md)
-- [Review: paid](checklists/review-paid.md): read for `paid-media-plan`,
-  `campaign-build`, `paid-report`
-- [Review: organic](checklists/review-organic.md): read for `seo-audit`,
-  `keyword-map`, `seo-change-set`, `ranking-report`
-- [Review: conversion](checklists/review-conversion.md): read for `cro-audit`,
-  `experiment-plan`, `landing-page-spec`
-- [Review: lifecycle](checklists/review-lifecycle.md): read for `lifecycle-map`,
-  `email-campaign`, `lifecycle-report`
-- [Sign assessments](checklists/sign-assessments.md): read to sign the four
-  outside assessments (search, paid, conversion, lifecycle)
+- [Daleel weekly plan](examples/daleel-optimisation-plan.md): a scale-down
+  `optimisation-plan`; [Tharwa review](worked/tharwa-strategy-review.md):
+  a target challenged; [Sahaab diagnosis](worked/sahaab-diagnosis.md):
+  weak tracking; [gate](checklists/launch-readiness.md),
+  [tie-out](checklists/tie-out.md)
+- Review checklists: [paid](checklists/review-paid.md) (`paid-media-plan`,
+  `campaign-build`, `paid-report`); [organic](checklists/review-organic.md)
+  (`seo-audit`, `keyword-map`, `seo-change-set`, `ranking-report`);
+  [conversion](checklists/review-conversion.md) (`cro-audit`,
+  `experiment-plan`, `landing-page-spec`);
+  [lifecycle](checklists/review-lifecycle.md) (`lifecycle-map`,
+  `email-campaign`, `lifecycle-report`)
+- [Sign assessments](checklists/sign-assessments.md): the four outside
+  assessments (search, paid, conversion, lifecycle)
 - [Challenge a platform structure](checklists/challenge-platform-structure.md):
   read to question a bid, structure or audience
 - [Agency and vendor contracts](checklists/agency-vendor-contract.md): read
-  before a contract or renewal is signed
-- [Review the recommendation](checklists/review-recommendation.md): read to
-  give the department's position on `agency-recommendation`
+  before a contract or renewal is signed;
+  [review the recommendation](checklists/review-recommendation.md): the
+  department's position on `agency-recommendation`
 Reference:
 - For any outdoor, screen, CTV, radio, retail-media or press buy, load
   [uae-media-buying](../uae-media-buying/SKILL.md) for routes, dated
   rates, proof of play and the measurement design; the client's own
   authorised user places every order.
-- [UAE angle](uae.md): read for WhatsApp leads, spam, COD, time zone
-- [Tools](tools.md), [Sources](sources.md): read for reports, cited sources
+- [UAE angle](uae.md): WhatsApp leads, spam, COD, time zone;
+  [tools](tools.md), [sources](sources.md): reports, cited sources
 - [G1 index](library/g1/index.md), [L1 index](library/l1/index.md): set-up,
   windows, BigQuery, alerts, platform mechanics, billing
 - [M14 index](library/m14/index.md): read for MMM, experiments, creative, fees

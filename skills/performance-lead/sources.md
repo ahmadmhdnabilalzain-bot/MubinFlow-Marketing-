@@ -1713,3 +1713,312 @@ Every volatile fact in this pack carries a tag from this list.
   conversions; modelled conversions can take up to 5 days to stabilise
   and values are raised retroactively for several days; modelled
   conversions appear only above Google's confidence thresholds
+
+## S39000
+- title: Adjust your conversions
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/7686280
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: RESTATE and RETRACT; upload at least 24 hours after the
+  conversion; 7 days for autobidding; 54 days overall; retracted conversions
+  ignore later adjustments with no error; undo by re-upload with shifted
+  timestamps
+
+## S39001
+- title: About conversion adjustments
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/7686447
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: retract removes a conversion and sets value 0.00; restate to 0
+  equals retract; no error on later adjustments; undo with a new unique
+  order ID plus a shifted timestamp; 7-day autobidding window; 55 days for
+  Hotel ads
+
+## S39002
+- title: Offline conversion imports FAQs
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/10029210
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: adjustments up to 55 days from first record; a retracted
+  conversion cannot be adjusted again
+
+## S39003
+- title: Conversion adjustments (Data Manager API)
+- publisher: Google Data Manager API
+- url: https://developers.google.com/data-manager/api/devguides/events/google-ads/conversion-adjustments
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: adjustment by transactionId within a conversion action; value
+  and currency overwritten; userData supplemented only if absent; no
+  retraction type; store sales and call conversions excluded; unmatched IDs
+  become new conversions
+
+## S39004
+- title: Upgrade from the Google Ads API: field mappings and steps
+- publisher: Google Data Manager API
+- url: https://developers.google.com/data-manager/api/devguides/events/google-ads/offline/upgrade/field-mappings
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: fast-fail error model (whole request rejected); validate_only;
+  no partial_failure field
+
+## S39005
+- title: ErrorReason
+- publisher: Google Data Manager API
+- url: https://developers.google.com/data-manager/api/reference/rest/v1/ErrorReason
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: NO_IDENTIFIERS_PROVIDED, EVENT_TIME_INVALID, TOO_MANY_EVENTS
+  (10,000 per request) and related error names with text
+
+## S39006
+- title: Check request status and diagnostics
+- publisher: Google Data Manager API
+- url: https://developers.google.com/data-manager/api/devguides/diagnostics
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: RetrieveRequestStatus with request_id after 30 minutes;
+  request_status values; validate_only requests cannot be checked
+
+## S39007
+- title: Google Ads API release and sunset dates
+- publisher: Google Ads API
+- url: https://developers.google.com/google-ads/api/docs/sunset-dates
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: v23 to v27 release dates and sunset months; v26.3 released 9
+  December 2026; at most two upgrades a year
+
+## S39008
+- title: Marketing API version history and v26 launch post
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/ads-commerce/marketing-api/marketing-api-changelog/versions
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Marketing API v27.0, v26.0, v25.0, v24.0 release and expiry
+  dates; v26.0 removals (poll creatives, Messenger stories placement)
+
+## S39009
+- title: Ad Account reference (spend_cap, amount_spent)
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/marketing-api/reference/ad-account
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: spend_cap stops all delivery at the cap, 0 means no cap, counts
+  only spend after it is set; spend_cap_action reset or delete; amount_spent
+  against the cap
+
+## S39010
+- title: Contact list targeting in Campaign Manager
+- publisher: LinkedIn Marketing Solutions Help
+- url: https://www.linkedin.com/help/lms/answer/a1489764
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 300-row upload floor; 20 MB or 300,000 records; 300 matched
+  accounts; 48 hours; match keys; hashing; 10,000 addresses advised
+
+## S39011
+- title: Company list targeting in Campaign Manager
+- publisher: LinkedIn Marketing Solutions Help
+- url: https://www.linkedin.com/help/lms/answer/a423102
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 300-row floor; 20 MB or 300,000 companies; 90 days to expiry; ad
+  set minimum 300 and location required
+
+## S39012
+- title: Matched Audiences status definitions
+- publisher: LinkedIn Marketing Solutions Help
+- url: https://www.linkedin.com/help/lms/answer/a795242
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: archived at 30 days; expired at 90 days; 48 to 72 hours to
+  build; website audience needs 300 people and a signal
+
+## S39013
+- title: Target audience size best practices
+- publisher: LinkedIn Marketing Solutions Help
+- url: https://www.linkedin.com/help/lms/answer/a423690
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: minimum 300, suggested 50,000; 300,000 for Sponsored Content and
+  Messaging; 60,000 to 400,000 for text ads; EEA opt-in note
+
+## S39014
+- title: Lead Gen Form specifications
+- publisher: LinkedIn Marketing Solutions Help
+- url: https://www.linkedin.com/help/lms/answer/a423364
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: headline 60, details 160, 12 fields, 3 custom questions of 100
+  characters, 5 checkboxes of 500, privacy text 2,000, thank-you 300, URL
+  2,000
+
+## S39015
+- title: Lead Gen Form hidden fields
+- publisher: LinkedIn Marketing Solutions Help
+- url: https://www.linkedin.com/help/lms/answer/a421421
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: up to 20 hidden fields; name limit 250 characters; not addable
+  to a form on an active ad set
+
+## S39016
+- title: Dynamic Group Budget best practices
+- publisher: LinkedIn Marketing Solutions Help
+- url: https://www.linkedin.com/help/lms/answer/a1502134
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: minimum campaign daily budget USD 30; lifetime minimum from
+  remaining days; Sponsored Content formats only
+
+## S39017
+- title: Campaign group settings
+- publisher: LinkedIn Marketing Solutions Help
+- url: https://www.linkedin.com/help/lms/answer/a415996
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: USD 100 unspent group budget needed to launch a new campaign
+
+## S39018
+- title: LinkedIn Ads and discrimination
+- publisher: LinkedIn Marketing Solutions Help
+- url: https://www.linkedin.com/help/lms/answer/a416948
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: certification for employment, housing, education or credit ads
+  before gender or age targeting; no age targeting for talent leads; no
+  ranges under 18
+
+## S39019
+- title: About budget (minimum budget guidelines)
+- publisher: TikTok Ads Manager Help
+- url: https://ads.tiktok.com/help/article/budget?lang=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: campaign above USD 50; ad group above USD 20; lifetime ad group
+  minimum is days times USD 20; campaign budget not below ad group budget
+
+## S39020
+- title: About event deduplication
+- publisher: TikTok Ads Manager Help
+- url: https://ads.tiktok.com/resources/help/article/event-deduplication?lang=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: event_id needed in Pixel and Events API for overlap; 48-hour
+  window; Pixel plus Events API merged after 5 minutes; first event kept
+
+## S39021
+- title: How to create Spark Ads for manual and search campaigns
+- publisher: TikTok Ads Manager Help
+- url: https://ads.tiktok.com/help/article/spark-ads-creation-guide
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: post code from the app; 20 codes per batch; 10,000 Spark Ads per
+  account; caption locked; private becomes public; code deletion rule
+
+## S39022
+- title: How to create a Custom Audience with a customer file
+- publisher: TikTok Ads Manager Help
+- url: https://ads.tiktok.com/help/article/custom-audience-faq
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: CSV or TXT under 1 GB; at least 1,000 entries; ID headers; 24 to
+  48 hours; file deleted after matching
+
+## S39023
+- title: Audience expiration policy
+- publisher: TikTok Ads Manager Help
+- url: https://ads.tiktok.com/resources/help/article/audience-expiration-policy?lang=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: expired after 12 months unused and unmodified; about to expire
+  at 60 days or fewer; expired audience can only be deleted
+
+## S39024
+- title: About notifications of potentially prohibited data sharing
+- publisher: TikTok Ads Manager Help
+- url: https://ads.tiktok.com/help/article/about-notifications-of-potentially-prohibited-data-sharing-on-tiktok?lang=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: no children, health or financial data through Pixel or Events
+  API; where to look; how TikTok notifies
+
+## S39025
+- title: Spark Ads FAQ
+- publisher: TikTok Ads Manager Help
+- url: https://ads.tiktok.com/help/article/spark-ads-faq
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 10-minute video maximum; un-authorise before the creator
+  deletes; 10,000 Spark Ads per account
+
+## S39026
+- title: Targeting restrictions for Special Ad Categories; HEC ad policy
+- publisher: TikTok Ads Manager Help
+- url: https://ads.tiktok.com/help/article/list-of-targeting-restrictions-for-special-ad-categories
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: housing, employment, credit toggle for the United States and
+  Canada; options it removes
+
+## S39027
+- title: Campaign and ad set budgets
+- publisher: LinkedIn Marketing Solutions Help
+- url: https://www.linkedin.com/help/lms/answer/a422101
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: daily spend up to 100 per cent over; weekly total within seven
+  times the daily budget; lifetime budget minimum shown in Campaign Manager
+
+## S39028
+- title: About Smart Bidding learning status and evaluation
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/13020501
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Learning flag up to 7 days; 1 to 2 conversion cycles to
+  converge; then evaluate over two cycles or two weeks, whichever is longer
+
+## S39029
+- title: About data exclusions
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/10370710
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: exclusions apply to clicks; range must allow for conversion
+  delay; account time zone; not for Hotel and Travel; backfill only for
+  reporting after waiting

@@ -99,6 +99,10 @@ Method 3b, offline: enhanced conversions for leads with the GCLID.
   domain or a form that does not carry the hidden field. Test it in the
   audit.
 
+Later changes: a refund, a cancelled booking or a corrected value is a
+conversion adjustment, with age limits and a route rule: [conversion
+adjustments](../l1/conversion-adjustments.md) [S39000][S39003].
+
 Consent link: where consent mode runs, set the default before tags
 load; denied consent changes what Ads can see and model [S5604]
 ([attribution windows and consent](attribution-windows-consent.md)).

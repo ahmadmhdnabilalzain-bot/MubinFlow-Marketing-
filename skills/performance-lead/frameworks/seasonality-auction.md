@@ -80,6 +80,29 @@ exception, not the habit [S13525].
 - **A tracking break during the window:** use a data exclusion, not a
   target change (below).
 
+## Checks for any adjustment, exclusion or target change
+
+Open this file for every such job. Run in order:
+
+1. **Lever.** Event of 1 to 7 days with a known conversion-rate jump:
+   adjustment. Over 14 days: budget first, then stepped targets.
+   Tracking fault: data exclusion [S13525][S39028].
+2. **Exclusion start (conversion lag).** Conversions are credited to
+   the click, so the range starts before the fault, not on it: first
+   fault day minus the conversion delay, to the day the fix was
+   confirmed. Times follow the account's time zone [S39029].
+   Case: tag lost on 15 October, delay 5 days: start 10 October.
+3. **Convergence.** A target change or new strategy takes 1 to 2
+   conversion cycles to converge; the "Learning" flag (up to 7 days)
+   is not the end of it [S39028].
+4. **Evaluation window.** After convergence, judge over two
+   conversion cycles or two weeks, whichever is longer, allowing for
+   conversion delay [S39028]. Case: cycle 9 days, target changed on
+   1 March: converged by 19 March at the latest; judge on 19 March to
+   6 April (two cycles, 18 days), not on 8 March.
+5. **One move.** No second target change inside that window; log the
+   date and the reversal condition ([risk controls](risk-controls.md)).
+
 ## Learning status is smaller than people fear
 
 The "Learning" flag appears for up to 7 days after a structural change:
