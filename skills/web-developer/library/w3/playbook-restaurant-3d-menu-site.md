@@ -84,6 +84,23 @@ Zahrat Al Khaleej Kitchen, an invented family restaurant in Abu Dhabi,
 - Dietary or halal claims written by the agency instead of supplied.
 - A film hero of 8 MB on a page opened in a hurry.
 
+## Choosing
+
+- **Photograph, depth image or model per dish**: photograph for the
+  many; depth image where the dish is flat and plated; real-time model
+  only where lifting parts apart sells (a mezze board, a grill). Does
+  not fit all 28 dishes: cost and weight multiply.
+- **One shared canvas** for all hero dishes: the default; one context,
+  one geometry alive at a time. Does not fit a page of four unrelated
+  scenes; there use separate small pages.
+- **Booking channel**: WhatsApp link for a family restaurant; a booking
+  tool for a venue with tables to manage. A form alone loses visitors
+  who are on the phone already. Ask what the venue answers fastest.
+- **Plain list with photographs** (no 3D): a venue without a chef or
+  time to check models, or with a menu that changes weekly. A wrong
+  model sells worse than a photo.
+- Decide by how often the menu changes and who checks the dish. [judgment]
+
 ## Fits and does not fit
 
 This playbook fits the kind of site named in its trigger; it does not fit the

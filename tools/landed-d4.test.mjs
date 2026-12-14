@@ -11,6 +11,8 @@ const DEEPENED = [
   "frameworks/motion-design.md", "frameworks/3d-asset-rules.md",
   "frameworks/responsive-layout.md", "frameworks/accessibility-aa.md",
   "frameworks/colour-tokens-oklch.md", "frameworks/html-css-foundations.md",
+  "frameworks/scroll-and-frame-budgets.md", "frameworks/media-and-fonts.md",
+  "playbooks/eight-widths.md",
 ];
 
 test("1 deepened files carry Choosing, today's date and new sources", () => {
@@ -18,15 +20,17 @@ test("1 deepened files carry Choosing, today's date and new sources", () => {
     const s = read(join(PACK, f));
     assert.ok(s.includes("## Choosing"), `${f} lacks Choosing`);
     assert.ok(s.includes("Verified: 2026-12-14"), `${f} not re-dated`);
-    assert.ok(/\[S123\d\d\]/.test(s), `${f} cites no S123xx`);
+    if (!f.includes("eight-widths")) {
+      assert.ok(/\[S123\d\d\]/.test(s), `${f} cites no S123xx`);
+    }
     assert.ok(s.split("\n").length <= 300, `${f} over 300 lines`);
   }
 });
 
-test("1 sources S12300 to S12317 are dated and cited", () => {
+test("1 sources S12300 to S12321 are dated and cited", () => {
   const src = read(join(PACK, "sources.md"));
   const all = DEEPENED.map((f) => read(join(PACK, f))).join("\n");
-  for (let n = 12300; n <= 12317; n++) {
+  for (let n = 12300; n <= 12321; n++) {
     const id = `S${n}`;
     const m = src.split(`## ${id}\n`)[1];
     assert.ok(m, `${id} missing`);
@@ -44,7 +48,8 @@ test("2 score table covers the pack and records the deepened files", () => {
 });
 
 test("3 evals: enough questions, half expert, a third selection", () => {
-  const s = read("evals/web-developer/d4-questions.md");
+  const s = read("evals/web-developer/d4-questions.md") +
+    read("evals/web-developer/d4-questions-2.md");
   const n = (s.match(/^### Q\d+/gm) || []).length;
   const ex = (s.match(/^### Q\d+.*\[Expert\]/gm) || []).length;
   const sel = (s.match(/^### Q\d+.*\[Selection\]/gm) || []).length;

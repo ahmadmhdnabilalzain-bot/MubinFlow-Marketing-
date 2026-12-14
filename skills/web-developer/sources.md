@@ -4868,3 +4868,42 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - tier: P
 - supports: values wrap, nowrap, balance, pretty and stable; widely available
   since March 2024 with some parts varying
+## S12318
+- title: content-visibility CSS property
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/content-visibility
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: auto skips layout and paint of off-screen content yet keeps it
+  findable, focusable and selectable; hidden skips it and removes it from
+  find, tab order and selection
+## S12319
+- title: will-change CSS property
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/will-change
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: a rendering hint that applies to the whole subtree; a last resort
+  for existing performance problems; never on a large section such as body
+## S12320
+- title: Choose the right image format
+- publisher: web.dev (Google)
+- url: https://web.dev/articles/choose-the-right-image-format
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: first ask whether an image is needed; CSS effects and web fonts
+  replace images; text in an image is not selectable, searchable, zoomable or
+  accessible
+## S12321
+- title: Best practices for fonts
+- publisher: web.dev (Google)
+- url: https://web.dev/articles/font-best-practices
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: fonts delay text and cause shifts when the fallback differs in
+  size; an @font-face rule alone downloads nothing; a font loads only when
+  styling on the page uses it

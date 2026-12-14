@@ -80,6 +80,25 @@ Oud Atelier Dubai, an invented perfume house launching a limited bottle,
 - Texture PNGs; a script-only shell; an enter gate for no reason.
 - Sixty-three screens with no job each.
 
+## Choosing
+
+- **One object, scroll-driven camera** (launch): the product is a
+  physical thing with one hero angle sequence. Does not fit a service
+  brand with no object; a type-led page with a still wins there.
+- **A place or world** (story): the brand's idea is a journey and the
+  budget covers a modelled set. Does not fit a short deadline or a
+  small budget; use scroll-scrubbed stills or video, which carry the
+  story for a fraction of the weight.
+- **Poster plus turntable video** instead of a live scene: the audience
+  is on weak phones or in-app browsers, or the object has no options.
+  Near alternative: live scene, which only pays when the visitor
+  controls something.
+- **Smooth-scroll library on** only when the camera is scroll-driven;
+  off when it is not. It adds weight and can disturb anchor links and
+  keyboard scrolling. [judgment]
+- Decide by what the visitor does: watch means video, look around
+  means scene, choose means configurator (its own playbook). [judgment]
+
 ## Fits and does not fit
 
 This playbook fits the kind of site named in its trigger; it does not fit the
