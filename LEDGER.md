@@ -4771,3 +4771,27 @@ The owner's words are in
   Gulf street and Arabic signage, camera movement, a two-shot scene
   kept consistent), plus the owner's 15-second piece; two takes each
   on both models, scored blind against one sheet.
+
+### 4hl. A stored rivals study for every sector; a case study (owner, 14 Dec)
+
+- **Owner**: study the top five of every sector once and save the
+  whole study where every agent can read it, so no one searches again
+  for each client. Dubai is the bar for every sector and every
+  emirate, because its standard is the highest. The exception is a
+  sector where the emirate changes the work, such as legal offices
+  (a different court in each emirate): there, the top five in each
+  emirate. The study is reasoning, not a sum: who leads, why they
+  win, their engagement, their content and hooks, and how our client
+  does better.
+- **Owner**: nothing in a piece is random. Script, picture, caption
+  and hashtags each have a reason; every piece has a hook and aims to
+  spread.
+- **Owner**: a scenario case study to understand the logic: one
+  client taken to the quote, every agent's words shown, nothing
+  generated.
+- **Decided**: the rivals study is made once per sector (per emirate
+  where the emirate matters), refreshed monthly (E7 of the quote-flow
+  map), and read by the agents from the stored study. The case study
+  runs on the new quote flow once it lands, with a fictional client.
+- **Open, owner's**: where the study is kept. It names and judges
+  real businesses, and this repository is public.
