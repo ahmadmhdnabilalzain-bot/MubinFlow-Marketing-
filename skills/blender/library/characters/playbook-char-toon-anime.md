@@ -8,7 +8,7 @@ look. Files used: [looks](character-looks-toon-npr.md),
 [rigging](character-rigging-skinning.md),
 [modelling](character-modelling-retopo.md).
 
-## Fits and does not fit
+## Choosing
 
 - Fits: a stylised explainer or story with a 3D character.
 - Does not fit: a photoreal look (use the mascot playbook with skin shading),

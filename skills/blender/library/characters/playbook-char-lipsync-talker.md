@@ -10,7 +10,7 @@ used: [lip sync](character-lipsync.md),
 [elevenlabs](../../../elevenlabs/SKILL.md) pack,
 [viseme-keys.mjs](../../scripts/viseme-keys.mjs).
 
-## Fits and does not fit
+## Choosing
 
 - Fits: a speech-led film under 45 seconds with one voice.
 - Does not fit: a silent film, a long film, or a film with several speakers.

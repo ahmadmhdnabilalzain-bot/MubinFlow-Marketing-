@@ -9,7 +9,7 @@ performer. Files used: [mocap](character-mocap-retarget.md),
 [crowds](character-hair-cloth-crowds.md),
 [modelling](character-modelling-retopo.md).
 
-## Fits and does not fit
+## Choosing
 
 - Fits: a scene with several hero people and many extras.
 - Does not fit: a single mascot (use the mascot playbook), or a scene with no

@@ -9,7 +9,7 @@ for an explainer or a social post. Files used:
 [Grease Pencil API](../../three-d-grease-pencil.md),
 [looks](character-looks-toon-npr.md).
 
-## Fits and does not fit
+## Choosing
 
 - Fits: a drawn or cut-out character, alone or in a 3D set.
 - Does not fit: a body that must turn in 3D (use the toon playbook), a

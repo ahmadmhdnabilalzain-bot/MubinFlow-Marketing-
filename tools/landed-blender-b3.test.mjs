@@ -90,7 +90,7 @@ test('4. five playbooks with a gate and a UAE fixture client', () => {
   for (const f of PLAYBOOKS) {
     const t = read(`${DIR}/${f}`);
     assert.match(t, /^## Quality gate/m, `${f} gate`);
-    assert.match(t, /^## Fits and does not fit/m, `${f} fits`);
+    assert.match(t, /^## Choosing/m, `${f} fits`);
     assert.match(t, /^## Worked example: /m, `${f} example`);
     assert.match(t, CLIENTS, `${f} client`);
     assert.match(t, /ffmpeg/i, `${f} FFmpeg`);

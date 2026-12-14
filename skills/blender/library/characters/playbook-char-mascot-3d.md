@@ -10,7 +10,7 @@ points, reacts) for a Reel, Story or web banner. Files used:
 [looks](character-looks-photoreal.md), cost in
 [render-engines-and-cost.md](../../render-engines-and-cost.md).
 
-## Fits and does not fit
+## Choosing
 
 - Fits: a short branded hop, wave or point film with one simple mascot.
 - Does not fit: dialogue (use the lip sync playbook), a human walking among
