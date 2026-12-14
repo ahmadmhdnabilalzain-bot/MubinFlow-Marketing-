@@ -1,6 +1,6 @@
 ROLE: WORKER
 
-# Brief: depth review, eighth wave (units D42 to D59; 4gt, 4gw, 4gx)
+# Brief: depth review, eighth wave (units D42 to D61; 4gt, 4gw, 4gx)
 
 Your kickoff message names your unit. Lead:
 `session_01CnH9wt6XhAcUhHV3HNiWX3`. Branch `claude/u-depth-<d..>`
@@ -104,6 +104,18 @@ date and `[unverified]`, and your report lists the page.
 - D59 (S17800+): motion-design catalogue kind files and the older
   tool files (HyperFrames, Revideo, editly versions read from their
   registries), and design-foundations files at 2 with no vendor page.
+
+- D60 (S17900+): crm-email-specialist, continuing D43: the files it
+  left at 2 (volume-ramp, sales-marketing-sla, salesforce-reference,
+  crm-data-model, zoho-reference, platform-braze-moengage,
+  flow-timing, whatsapp-template-api) and the two it did not touch
+  (platform-klaviyo-mailchimp, whatsapp-marketing). Leave WhatsApp
+  pricing figures to D50's reading.
+- D61 (S18000+): measurement files at 2 with no vendor setting
+  (benchmarks, incrementality, intervals, test-statistics,
+  small-sample-decisions and the rest D46 listed). Source methods
+  from the method's primary text (NIST handbook, the authors' paper,
+  the vendor's methodology page), and run each formula once.
 
 ## Owner wording (4gi)
 
