@@ -15,6 +15,18 @@ budget, and to check an invoice. Do not use it for provider fees (the
 platform subscription, mark-ups, seats): those come from the provider's
 own quote and are added as a separate line.
 
+Re-read 2026-12-14 against the developer page dated 2026-12-11
+[S16210]: unchanged are per delivered message, the five categories,
+the 1,000 free service messages a month per number with no
+roll-over, the free entry-point window of up to 7 days, tiers for
+utility and authentication only, and rate cards effective 1 October
+2026 and 1 January 2027. The UAE is a named market (+971); its rate
+figures sit in the card's CSV and PDF files, which were not read
+here, so no rate is printed. The WhatsApp Business website page
+[S16212] still says 72 hours and free service messages and says
+utility replies are not charged; it is older. Plan on the developer
+page and tell the client the two disagree.
+
 ## 1. What Meta charges for
 
 - Meta charges per delivered message, by category and by the country
