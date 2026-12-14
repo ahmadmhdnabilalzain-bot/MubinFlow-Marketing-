@@ -12,8 +12,9 @@ const refused = (f: () => unknown) => {
 };
 
 describe("the allowlist", () => {
-  it("holds the seventeen named, each at an exact version", () => {
+  it("holds the eighteen named, each at an exact version", () => {
     expect(Object.keys(ALLOWED).sort()).toEqual([
+      "@dimforge/rapier3d-compat",
       "@fontsource-variable/bricolage-grotesque",
       "@fontsource-variable/noto-kufi-arabic", "@react-three/drei",
       "@react-three/fiber", "@react-three/postprocessing",
@@ -21,7 +22,7 @@ describe("the allowlist", () => {
       "motion", "opentype.js", "postprocessing", "react", "react-dom",
       "three", "typescript",
       "vite"]);
-    expect(ALLOWED.motion).toEqual(["15.0.2", "12.23.24"]);
+    expect(ALLOWED.motion).toEqual(["15.0.2", "12.23.24", "12.43.0"]);
     for (const vs of Object.values(ALLOWED)) {
       for (const v of vs) expect(v).toMatch(/^\d+\.\d+\.\d+$/);
     }

@@ -67,7 +67,10 @@ export const spawnExec: Exec = (cmd, args, ms) => new Promise((resolve) => {
   const env: Record<string, string> = {
     PATH: process.env.PATH ?? "/usr/bin:/bin" };
   if (process.env.DOCKER_HOST) env.DOCKER_HOST = process.env.DOCKER_HOST;
-  const p = spawn(cmd, args, { env, stdio: ["ignore", "pipe", "pipe"] });
+  // A cast, because apps that load Next.js types make NODE_ENV a
+  // required key; the child is meant to get only these two variables.
+  const p = spawn(cmd, args, { env: env as NodeJS.ProcessEnv,
+    stdio: ["ignore", "pipe", "pipe"] });
   let out = "";
   let timedOut = false;
   const add = (b: Buffer) => { out = tail(out + b.toString("utf8"), 40_000); };
