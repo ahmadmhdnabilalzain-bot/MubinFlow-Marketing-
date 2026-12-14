@@ -107,6 +107,37 @@ the copy around it is English (`isolate()`); otherwise an Arabic name
 reorders the "@" and the colon. Monogram takes the first code point of
 the first two words (`Array.from`), never `[0]`.
 
+## Demo chrome must pass the never list (LEDGER 4ix)
+
+The page around a demo fails the page if it fails the list. Rules
+the lab now follows, each with the code that does it:
+
+- Ground: warm charcoal, two light pools in the body background, and
+  `public/grain.svg` (feTurbulence, `soft-light`, 14 % opacity) on a
+  fixed `body::before`. Never a flat colour.
+- Panels differ: `.glass` (gradient, edge light, deep shadow), `.inset`
+  (sunken, inner shadow), `.ruled` (no box, a 2 px accent rule and big
+  numerals). Board lanes are open with a top rule, weekend lanes get a
+  tonal band; the post is a paper card.
+- Shadows come from tokens `--shadow-1` and `--shadow-2` (top-left
+  warm light, two layers), never a library default.
+- Hover moves or reveals: `.lit` follows the pointer with a light
+  (`--mx`, `--my` from one delegated listener in `lib/light.js`);
+  `.sweep` grows a clip-path circle from the pointer and lifts 2 px;
+  board cards lift 3 px and tilt. No colour-only hover.
+- Entrances: `.enter` rises 22 px and fades, 750 ms, `--i` times 80 ms
+  stagger set by `stagger()`. Reduced motion and lite remove the
+  animation, so the final layout shows at once.
+- Animate transform and opacity only. Bars use `scaleX` with
+  `transform-origin: left`; the tooltip moves with `translateX` from
+  `--x` in px; ghost and FLIP are transforms. Never width, left, top,
+  margin or padding.
+- Colour: fixed ramp of gold, coral, teal, sage on warm charcoal. Brand
+  hues come from `RAMP` (8 to 178 degrees), so no name can reach
+  purple-blue.
+- No blobs: the brand mark is a 4x4 tile composition (monogram, stripes,
+  ring, dots, solid, gradient) driven by the same CSS variables.
+
 ## Tuned values
 
 | Item | Value |
@@ -115,6 +146,8 @@ the first two words (`Array.from`), never `[0]`.
 | FLIP glide | 260 ms `cubic-bezier(.2,.8,.2,1)` |
 | Ghost settle | 180 ms |
 | Brand colour ease | 450 ms |
+| Entrance | 750 ms, 80 ms stagger, 22 px rise |
+| Grain | 180 px tile, 14 % opacity, soft-light |
 | Chart columns | 60 (30 on a 320 px screen is also fine) |
 | Tap targets | 34 px segmented buttons, 36 to 46 px elsewhere |
 | JS per page | 3.4, 3.7, 4.3 KB gzip (shared motion 1.1 KB) |
@@ -136,6 +169,8 @@ Shot: `shots/analytics-desk-lite.png`.
   snapshot, or the card stays where the arrow keys left it.
 - Hidden `select` on desktop cannot be driven by Playwright; test the
   keyboard path there and the select path at phone width.
+- Orbs, width and left transitions, flat ground and colour-only hover
+  all failed the never list; see the section above.
 - Arabic name plus English tagline in one `dir="auto"` node scrambled
   the headline; isolate the name instead.
 
