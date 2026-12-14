@@ -46,5 +46,14 @@ Offer an opt-out in every template. See the
 - A WhatsApp Channel fits broadcasts; it is not a customer inbox.
 - Not run here: no number was registered.
 
+## Blocking and reporting (read 2026-12-14)
+
+A person blocks a contact, business or unknown number from its chat, and
+may tick Report: WhatsApp then receives up to five last messages and call
+basics, and the other party is not told. A group cannot be blocked; leave
+it and block the admin. Blocking high volumes of unknown messages is a
+separate advanced setting; it could catch a genuine first message, so
+leave it off for a number that takes new enquiries [S19305][judgment].
+
 Failure modes: personal number used; away message with no time;
 templates sent to a bought list; one phone with one person who leaves.

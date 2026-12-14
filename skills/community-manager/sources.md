@@ -921,3 +921,102 @@ bot wall), so the law's articles were not read there.
 - tier: P
 - supports: marketing site still says four categories, service and reply
   utility free, and 72 hours; it lags the developer page, which governs
+
+## S19300
+- title: Hide comments or message requests you don't want to see on
+  Instagram (re-read in full)
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/700284123459336
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: manual hide only on your own posts and only in the iOS or
+  Android app; hidden comment seen only by its author and you; View
+  hidden comments to unhide; custom list separated by commas, set under
+  How others can interact with you; filtering options vary on web
+
+## S19301
+- title: View, delete or report spam on Instagram (re-read in full)
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/194599462478093
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Messages, then requests, then Spam; Delete all; Accept moves
+  a thread to the main folder; messages from accounts already connected
+  are not hidden even with offensive words; a report is anonymous except
+  for intellectual property; spam preference unsupported on web
+
+## S19302
+- title: Restrict or unrestrict someone on Instagram (re-read in full)
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/2638385956221960
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: restricted person's chat moves to Message Requests and their
+  future messages follow; you read without them knowing; See comment,
+  Approve or Delete; no notification of their later comments; restrict
+  from a comment, a chat, a profile or Settings
+
+## S19303
+- title: Report inappropriate reviews on your Business Profile
+  (status and appeal detail)
+- publisher: Google Business Profile Help
+- url: https://support.google.com/business/answer/4596773
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: report any review but only policy breaks are removed; do not
+  report disagreement; Reviews Management Tool statuses Decision pending,
+  Report reviewed - no policy violation, Escalated - check your email;
+  one-time appeal for up to 10 reviews; evaluation typically several
+  days
+
+## S19304
+- title: Report negative review extortion scams on your Business Profile
+  (evidence list)
+- publisher: Google Business Profile Help
+- url: https://support.google.com/business/answer/16404809
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: do not engage, pay or offer; evidence with date, time and
+  sender contact; links to reviews; first-seen dates; the form is only
+  for a direct demand for money or favours; other violations go through
+  the normal report
+
+## S19305
+- title: How to block and report someone (WhatsApp)
+- publisher: WhatsApp Help Center
+- url: https://faq.whatsapp.com/1142481766359885
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: block a contact, business or unknown number, with an option
+  to report; a report sends up to five last messages and call basics;
+  the reported party is not told; a group cannot be blocked, only left;
+  block high volumes of unknown messages is an advanced setting
+
+## S19306
+- title: Manage customer reviews (reply timing re-read)
+- publisher: Google Business Profile Help
+- url: https://support.google.com/business/answer/3474050
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: verify first; replies reviewed, usually up to 10 minutes,
+  sometimes up to 30 days; reviewer notified; reviewer may edit after
+  the reply and the date changes; edit or delete a reply
+
+## S19307
+- title: Facebook Pages help (hide, ban, profanity filter, inbox)
+- publisher: Facebook Help Center
+- url: https://www.facebook.com/help/1428696774091540
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: nothing. The page, and five other Facebook help paths tried
+  (396169787136016, 1432132033684610, 131671940241374 and two Business
+  help ids), answered "page isn't available" through the render tool.
+  Lines resting on it stay [unverified]

@@ -101,3 +101,13 @@ Scores of the other files, lowest first:
 - library/j4/account-safety.md: 3: advanced methods
 - library/j4/community-purpose-and-models.md: 3: advanced methods
 - library/j5/discord-setup-and-moderation.md: 3: advanced methods
+
+Deepened in unit D74 (2026-12-14, Meta, Instagram, WhatsApp and Google
+Business help read; sources S19300 to S19307):
+
+- 2>3 frameworks/instagram-controls-and-spam-folder.md - none further
+- 2>3 frameworks/review-attacks-and-extortion.md - none further
+- 2>2 frameworks/platform-report-steps.md - Facebook, X menus unread
+- 2>2 library/j5/moderation-settings-by-platform.md - Facebook unread
+- 2>2 library/j5/whatsapp-business-setup.md - WhatsApp Business app help
+  not found
