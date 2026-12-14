@@ -4,14 +4,13 @@ Verified: 2026-12-14
 
 ## Trigger
 
-A new social-media client's 20-piece `content-calendar` is signed and
+A new social-media client's 24-piece `content-calendar` is signed and
 its pictures and carousels are to be planned before the quote. You
 write the final prompt of every generated image, a month's pieces of
 one kind (all the carousels, all the pictures) in one run. Nothing is
 generated now: the client's approval of `agency-recommendation` is
-the only gate, and after it the agency presses generate. The 16 and
-12-piece packages are lists of the same piece ids; they get no
-prompts of their own.
+the only gate, and after it the agency presses generate. The 16-piece
+package is a list of the same piece ids; it gets no prompts of its own.
 
 ## Inputs
 
@@ -40,8 +39,8 @@ photographs, and the stored top five of the client's category
 4. Keep the set one set: the same recipe across the pieces of a
    series, the variation in the one thing the series varies. Done
    when two prompts of a series differ only there.
-5. Mark each piece with the packages that hold it (20 only, 16 and
-   20, or all three) and give the generation specialist the prompts
+5. Mark each piece with the packages that hold it (package 2 only,
+   or both) and give the generation specialist the prompts
    for the plan and the cost lines. Done when every image is in a
    plan row.
 6. Send to the Creative Director, the one signer. Done when signed.

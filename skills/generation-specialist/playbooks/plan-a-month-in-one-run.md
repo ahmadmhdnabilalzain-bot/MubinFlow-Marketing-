@@ -4,11 +4,11 @@ Verified: 2026-12-14
 
 ## Trigger
 
-A new social-media client's 20-piece `content-calendar` and the
+A new social-media client's 24-piece `content-calendar` and the
 `production-plan` of each piece are signed, before the quote. You plan
 every piece of one kind (the carousels, the motion-graphics reels or
 the generated-footage reels) in one run, not one piece per run. The
-16 and 12-piece packages are lists of the same piece ids: they get no
+16-piece package is a list of the same piece ids: it gets no
 plan of their own. Output: one `generation-plan` per piece, each with
 the final prompt of every asset, ready for the day the client accepts.
 
@@ -41,8 +41,8 @@ final prompt is the one place a weak line costs a paid attempt.
    accept rows, `risks`, estimate. Done when every piece in the kind
    has a plan and every asset has a prompt that could be pasted
    as it stands.
-4. Mark each piece with the packages that hold it (20 only, 16 and
-   20, or all three), as the calendar does. Done when the costing
+4. Mark each piece with the packages that hold it (package 2 only,
+   or both), as the calendar does. Done when the costing
    analyst can total any one package from the lines.
 5. Check the set as a set: the pieces differ from each other as the
    series says, no two share a hook, and the language rotation

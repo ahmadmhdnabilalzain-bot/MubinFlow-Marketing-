@@ -39,10 +39,11 @@ accepts. You do not rewrite another discipline's content.
        version, and each is signed; the recommendation does not
        repeat what an assessment says as if newly found.
 9. [!] No result is guaranteed; no claim of compliance.
-10. [!] For a social-media client: three packages of 12, 16 and 20
-       pieces, the smaller two listed as piece ids of the largest
-       planned calendar; each price is the signed `cost-model` times
-       five, from the calculator, never an estimate of the writer's.
+10. [!] For a social-media client: two packages, 16 pieces at AED 5,000
+       and 24 at AED 8,000 a month before VAT (package 1 listed as piece
+       ids of package 2); the prices are fixed, not worked out per
+       client, and the signed `cost-model` shows the margin (a plan
+       whose cost passes half its price is flagged to the MD).
 11. [!] The strategy, calendar and plans it rests on are signed; the
        quote promises nothing a plan does not hold.
 12. [ ] The note names one thing you would change first, if any.

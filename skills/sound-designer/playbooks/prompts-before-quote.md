@@ -2,14 +2,14 @@
 
 Read first for a new social-media client's reels, before the quote.
 
-**Trigger:** the 20-piece `content-calendar` and the `production-plan`
+**Trigger:** the 24-piece `content-calendar` and the `production-plan`
 of each film piece are signed. You write the final prompt of every
 voice line and music bed of a kind of piece (all the generated-footage
 reels, all the motion-graphics reels) in one run. Nothing is
 generated or bought now: the client's approval of
 `agency-recommendation` is the only gate, and after it the agency
-presses generate. The 16 and 12-piece packages are lists of the same
-piece ids; they get no prompts of their own.
+presses generate. The 16-piece package is a list of the same piece
+ids; it gets no prompts of its own.
 **Inputs:** the calendar rows and `production-plan` of the kind,
 `video-brief`, the final `copy-deliverable` (both languages),
 `creative-brief`, `brand-guidelines`, `arabic-brand-sheet` where a

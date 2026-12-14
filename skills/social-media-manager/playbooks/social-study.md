@@ -2,7 +2,7 @@
 
 ## Trigger
 
-A package client (12, 16 or 20 pieces a month) is about to have a plan
+A package client (16 or 24 pieces a month) is about to have a plan
 made. Before any plan, the study reads the client's own account (the
 last 30 posts) in full, against the five rivals the agency already
 holds for the client's category. You do not search for rivals: they
@@ -107,8 +107,8 @@ write a bar for a type the account will not make.
 
 ## The plan from the study
 
-1. Plan the 20-piece package once; the 16 and 12-piece packages are
-   subsets of its rows. See [the packages](monthly-calendar.md).
+1. Plan the 24-piece package once; the 16-piece package is
+   a subset of its rows. See [the packages](monthly-calendar.md).
 2. Give each piece its type, hook and cover, and the gap it fills.
 3. Hand each piece to scripting with its bar; the script says how it
    beats it.

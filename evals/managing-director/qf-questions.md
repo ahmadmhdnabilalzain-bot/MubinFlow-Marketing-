@@ -4,6 +4,7 @@ Factual questions an agent must answer from the pack.
 
 ### Q1
 What must be true before the managing-director signs the quote? `cost-model`
-is signed, the operations-manager's note is on file, and each package price is
-the signed cost-model times five. File:
+is signed, the operations-manager's note is on file, and the packages carry
+the fixed prices (AED 5,000 and 8,000); the cost-model is checked for
+margin. File:
 `checklists/signoff-recommendation.md`.

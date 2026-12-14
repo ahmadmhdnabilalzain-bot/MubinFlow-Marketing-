@@ -10,9 +10,10 @@ and the managing-director signs. File:
 `playbooks/recommend-after-assessment.md`.
 
 ### Q2
-What are the three packages, and how are the smaller two made? 12, 16 and 20
-pieces a month (four weeks); the 12 and 16 are lists of piece ids from the one
-calendar planned for 20, never planned again. File:
+What are the two packages and their prices? 16 pieces at AED 5,000 and 24 at
+AED 8,000 a month before VAT; package 1 is a list of piece ids from the one
+calendar planned for 24, never planned again; the price is fixed, not worked
+out per client. File:
 `playbooks/recommend-after-assessment.md`.
 
 ### Q3

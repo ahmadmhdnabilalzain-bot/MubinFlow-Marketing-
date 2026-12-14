@@ -2,9 +2,9 @@
 
 ## Trigger
 
-Once, before the quote, for the 20-piece package of a new
+Once, before the quote, for the 24-piece package of a new
 social-media client: the calendar is planned for the largest package
-and the 16 and 12-piece packages are lists of its piece ids (a month
+and the 16-piece package is a list of its piece ids (a month
 is four weeks; the mix is in the Account Manager's recommendation
 playbook). It runs when the `marketing-strategy`, `content-pillars`
 and `brand-guidelines` are signed, and nothing is generated for it.
@@ -77,23 +77,21 @@ approved offers and events, `copy-deliverable` and
     video work from the calendar rows: each series is briefed once,
     as a recipe, then per episode.
 
-## The packages: 12, 16 and 20 pieces
+## The two packages: 16 and 24 pieces
 
 A package client buys a count, and the calendar fills it exactly.
 Choose from the account's sizing; never plan more than it gives. A
-month is four weeks. Plan the 20-piece month once; the others are
-subsets of its rows, never planned again.
+month is four weeks. Plan the 24-piece month once; package 1 is a
+subset of its rows, never planned again.
 
-| Package | Each week | Pieces a month | Pictures | Carousels | Reels |
-|---|---|---|---|---|---|
-| 12 | 1 picture, 1 carousel, 1 reel | 12 | 4 | 4 | 4 |
-| 16 | 1 picture, 1 carousel, 2 reels | 16 | 4 | 4 | 8 |
-| 20 | 1 picture, 2 carousels, 2 reels | 20 | 4 | 8 | 8 |
+| Package | Each week | Pieces | Posts | Carousels | Motion | Cinematic |
+|---|---|---|---|---|---|---|
+| 1 | post, carousel, motion reel, cinematic reel | 16 | 4 | 4 | 4 | 4 |
+| 2 | post, carousel, 2 motion reels, 2 cinematic | 24 | 4 | 4 | 8 | 8 |
 
-A reel is motion graphics or generated footage; you choose which for
-each reel from the study and the client's photos, and say why in the
-row. Mark each row with the packages that hold it (20 only, 16 and
-20, or all three), keeping the weekly mix of the smaller package.
+A reel is motion graphics or cinematic generated footage, as the
+package says. Mark each row with the package that holds it (package 2
+only, or both), keeping package 1's weekly mix.
 Each row of the sum equals the package count. Stories and replies are
 extra and are not counted in the package.
 

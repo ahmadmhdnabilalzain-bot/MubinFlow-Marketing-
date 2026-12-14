@@ -8,7 +8,7 @@ the `research-dossier`, the four sold assessments, `competitor-watch`,
 `marketing-strategy`, `content-calendar` and the per-piece plans are
 signed before you write.
 **Inputs**: `client-brief`, `research-dossier`, `cost-model`,
-`marketing-strategy`, `content-calendar` (the 20-piece month),
+`marketing-strategy`, `content-calendar` (the 24-piece month),
 `competitor-watch`, and the chosen ones of `assessment-social`,
 `assessment-copy`, `assessment-design`, `assessment-arabic` (and, for
 other services, the other five assessments the client bought).
@@ -26,24 +26,26 @@ client accepts the agency only presses generate. Say so in the
 summary, in one line. There is no `proposal` and no `win-plan` on
 this path.
 
-## Social-media quote: three packages from one plan
+## Social-media quote: two packages from one plan
 
-The calendar was planned once, for the 20-piece month. You do not
-re-plan. You pick from it:
+The calendar was planned once, for the 24-piece month. You do not
+re-plan. You offer two packages, each per week, a month being four
+weeks, at fixed prices (before VAT until the owner says otherwise):
 
-- **12 pieces** (a month of four weeks): a post, a carousel and a
-  reel each week.
-- **16 pieces**: a post, a carousel and two reels each week.
-- **20 pieces**: a post, two carousels and two reels each week.
+- **Package 1, AED 5,000 a month, 16 pieces**: each week a static
+  post, a carousel, a motion-graphics reel and a cinematic reel.
+- **Package 2, AED 8,000 a month, 24 pieces**: each week a static
+  post, a carousel, two motion-graphics reels and two cinematic
+  reels.
 
-Each smaller package is a list of piece ids taken from the same
-calendar rows, in the same mix as the largest, so nothing is
-re-planned and each package takes its cost lines from the same
-`cost-model` sheets. The kinds of footage (animation, real footage,
-the client's own photos) are named in each reel's plan; say in one
-line per package which the client gets. Price from the `cost-model`
-through the calculator tool, never from memory. Done when each package
-lists its piece ids, its price and what the client receives.
+Package 1 is a list of piece ids taken from the same calendar rows,
+so nothing is re-planned. The price is not worked out per client:
+show the fixed price and what each package holds. The signed
+`cost-model` is made first because it checks the margin; if the
+costing analyst flags a plan whose cost passes half the price, the
+managing-director sees it before the quote goes out. Done when each
+package lists its piece ids, its fixed price and what the client
+receives.
 
 ## Steps
 
@@ -113,9 +115,9 @@ lists its piece ids, its price and what the client receives.
     once the operator has set the cost. A real client's tier cannot
     be chosen until its prices are stated.
     Done when you hold an answer for each sum, dated.
-11. **Plan the tiers.** For a social-media client the three tiers are
-    the three packages above (12, 16 and 20 pieces), picked from the
-    one calendar. For other services: `lean`, `standard`, `ambitious`:
+11. **Plan the tiers.** For a social-media client the tiers are the
+    two packages above (16 and 24 pieces), picked from the one
+    calendar. For other services: `lean`, `standard`, `ambitious`:
     a monthly
     sum for content and a monthly sum for boosting; which programme
     actions it holds; what it leaves out. A tier that holds a
@@ -132,7 +134,7 @@ lists its piece ids, its price and what the client receives.
     in seconds), story. Put the price of one from the product, never
     your own sum: it is the cost times the operator's multiplier, and
     the product refuses another. For a social client the price is
-    the signed `cost-model` times five, by the calculator. Services
+    the package's fixed price, never worked out per client. Services
     apart from content (search optimisation, website, conversion,
     email, messaging) are lines of
     their own with their own monthly price, never inside the content

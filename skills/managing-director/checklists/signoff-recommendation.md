@@ -65,9 +65,10 @@ date, and the recommendation is returned to the account manager.
 ## It can be chosen
 - [ ] The summary and the choice, read alone, let the client decide.
 - [ ] The questions are ones only the client can answer.
-- [ ] A social-media client has three packages (12, 16 and 20 pieces),
-      each price the signed `cost-model` times five, and the recommendation
-      says the plans are made and, after the choice, the agency generates.
+- [ ] A social-media client has two packages (16 and 24 pieces) at the
+      fixed prices of AED 5,000 and 8,000, the signed `cost-model`
+      checked for margin, and the recommendation says the plans are
+      made and, after the choice, the agency generates.
 
 Sign when all pass; fill the Sign-off line and set the status to
 signed off in one step. Record in the Open items anything you accepted
