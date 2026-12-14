@@ -126,3 +126,23 @@ Creep = 6 x 0.15 = 0.9 mm. Margin needed 3.9 mm; the 6 mm default holds.
 4. Eid dates are announced late: add 2 days of float, and plan
    delivery outside Eid week.
 5. Allow the client two working days to approve a proof.
+
+## Traps
+
+- Grid sum with one overhead: check the title page and the plain
+  page; the count differs when the row is tall.
+- QR read from a screen: a code that scans on a monitor fails on card
+  stock at 0.3 mm modules; test on a proof.
+- Creep unit: per leaf, per sheet and per page differ by 4 times;
+  show all until the printer names one.
+
+## Choosing
+
+- Grid sum: a catalogue or price list of fixed rows. Misfit: free
+  layout, where the designer sets the count by eye.
+- QR payload sum: a vCard or long link. Misfit: a short redirect,
+  where the version is low and the sum is trivial.
+- Creep: a stitched booklet over 16 pages. Misfit: a perfect-bound
+  book, where the spine width and the glue edge matter instead.
+- Ramadan capacity: any print date in that month. Misfit: a stock
+  item that is already printed.

@@ -107,3 +107,14 @@ One to three days for a fleet and a facade.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+
+- Side and rear graphics: a fleet on a small budget. Misfit: a client
+  whose brand needs colour to carry the vehicle; compare a wrap.
+- Full wrap: a few vehicles, a long hire period. Misfit: a large
+  fleet, where it fails the budget.
+- Letters cut from vinyl: a name and number in flat colour. Misfit: a
+  photo or a gradient, which prints on film.
+- Facade within a landlord limit: the limit sets the width. Misfit: a
+  drawing's full width ignoring the limit.

@@ -66,3 +66,12 @@ date read before acting.
 ## Effort
 
 Two hours, plus the client's confirmation of wording.
+
+## Choosing
+
+- Mono vector artwork: a stamp maker's order. Misfit: a request for a
+  digital seal on a contract; that is a signing act, not artwork.
+- Round or rectangular by the existing stamp: a replacement. Misfit:
+  a new shape chosen for looks, which the client confirms first.
+- Spot colour: only on a maker's request. Misfit: a one-colour rubber
+  stamp, which is black or one ink.
