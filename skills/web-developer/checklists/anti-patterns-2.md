@@ -1,0 +1,127 @@
+# The web never list (part 2: Motion, Copy, Tech)
+
+Verified: 2026-12-14
+
+Part 2 of THE single never list. Read [part 1](anti-patterns.md) first
+for the rules, the owner rulings and how items are checked. Same
+format: rule, why, instead, how checked. Item ids are quoted in
+reports.
+
+## Motion and interaction
+
+### M1. Static scroll
+- Rule: no sections that sit still as they pass; no fade-and-slide
+  entrance on every section as the only movement.
+- Why: a page with no depth feels dead; one effect everywhere is noise.
+- Instead: one orchestrated moment per section: pins, scrubs, depth.
+- Checked: by eye: scroll video; two sections in a row with no motion.
+
+### M2. Basic hover fades
+- Rule: no colour swap or opacity change as the only feedback.
+- Why: the weakest feedback; it does not say "this is alive".
+- Instead: the state matrix: light, depth, shape or spring response.
+- Checked: mechanical: states; by eye: hover, focus, pressed frames.
+
+### M3. Abrupt jumps
+- Rule: no element appearing unstaged, no hard reload between pages.
+- Why: a jump breaks the world the visitor was just in.
+- Instead: staged entrances; View Transitions or a transition layer.
+- Checked: by eye: page change recorded on video; a white flash fails.
+
+### M4. Layout-thrashing animation
+- Rule: never animate width, height, top, left, right, bottom, margin
+  or padding; no scroll handler that reads layout.
+- Why: it forces layout every frame and drops frames on a mid phone.
+- Instead: transform, opacity, clip-path, filters; `will-change` rarely.
+- Checked: grep for those properties in motion code; throttled trace.
+
+### M5. Motion with no still, sound unasked, intro with no skip
+- Rule: no motion without a designed still for reduced motion; no
+  sound before the visitor asks; no intro without a skip.
+- Why: motion can hurt or block; the still must say the idea alone.
+- Instead: `prefers-reduced-motion` still; sound on tap; skip at once.
+- Checked: by eye: reduced-motion capture; the intro skip is present.
+
+### M6. Scroll that fights the visitor
+- Rule: no smooth scroll that breaks keyboard, find-in-page or anchors;
+  no scroll jank on the throttled phone trace.
+- Why: access and trust; a hijacked scroll is a leave signal.
+- Instead: Lenis on the 3D page only; native scroll everywhere else.
+- Checked: keyboard test; throttled phone trace; mechanical: timing.
+
+## Copy
+
+### C1. CSS or technical terms as visible copy
+- Rule: no "grid", "flex", "bento", "z-index", "viewport" or any
+  build term as text a visitor reads.
+- Why: owner ruling 4iz; it shows the demo, not the brand.
+- Instead: the brand's real words about what the client does.
+- Checked: grep the visible text against build terms; by eye.
+
+### C2. Brand copy that is not real
+- Rule: no filler, labels standing for words, or generic "Your brand".
+- Why: owner ruling 4iz; copy is the page; generic copy fits no one.
+- Instead: real copy in the brand's voice, in both languages.
+- Checked: mechanical: placeholder; by eye: the swap test on the lines.
+
+### C3. A fact, figure, review, logo or person not supplied
+- Rule: no invented client, count, result, testimonial or face.
+- Why: invented proof is a lie under the client's name.
+- Instead: ask for it, show real specifics, or cut the section.
+- Checked: by eye: every figure traced to a supplied source.
+
+### C4. A claim of compliance or approval without evidence
+- Rule: no certification, licence, regulator or "approved" claim.
+- Why: a false claim is a legal risk the client carries.
+- Instead: the client's evidence on file, or no claim.
+- Checked: by eye: each badge and "approved by" line has its evidence.
+
+### C5. Machine-written phrasing
+- Rule: none of the AI tells: "not just X but Y", threes, stock words
+  (elevate, seamless, unlock), borrowed authority, empty intensifiers.
+- Why: a buyer who spots one stops trusting the next claim.
+- Instead: the plain fact: a number, a name, a place.
+- Checked: by eye: run [AI tells](../../taste/ai-tells.md) and
+  [English slop](../../taste/slop-english.md) on every line.
+
+### C6. Arabic that is wrong or flipped English
+- Rule: no letters split or spaced, mirrored logo or clock, left to
+  right layout under Arabic, Latin fallback type, or unchecked Arabic.
+- Why: Arabic readers see the break at once ([Arabic slop](
+  ../../taste/slop-arabic.md)).
+- Instead: designed right to left first; the Arabic gate passed.
+- Checked: mechanical: arabic; the Arabic gate scripts; three readers.
+
+## Tech
+
+### T1. GSAP and other closed motion tools
+- Rule: no GSAP, ScrollTrigger or Spline in anything we build.
+- Why: owner ruling 4dx; licence and account limits; open tools match.
+- Instead: Lenis, Motion, CSS scroll-driven animation, Theatre.js.
+- Checked: grep imports and the lockfile; [map](
+  ../frameworks/gsap-to-open-map.md) gives each effect its open tool.
+
+### T2. Controls you cannot reach or see by keyboard
+- Rule: no control without a visible focus state and a label; no
+  sticky item hiding the focused field.
+- Why: access failure, and an unlabelled box hides the destination.
+- Instead: native elements, labels, a focus ring from the tokens.
+- Checked: keyboard pass through the page; mechanical: states.
+
+### T3. A form or button that does nothing
+- Rule: no thank-you with no lead behind it; no dead button.
+- Why: a lost lead is worse than no form.
+- Instead: a test lead arrives, in both languages, before hand-off.
+- Checked: submit a test lead and see it arrive.
+
+### T4. A consent choice that is not even-handed
+- Rule: no refusal lighter than acceptance; nothing fires before choice.
+- Why: [consent design](../frameworks/consent-and-trust-design.md).
+- Instead: reject with the weight of accept; tags wait for consent.
+- Checked: debug view shows no event before the choice; by eye.
+
+### T5. A scene or film that blocks the first paint
+- Rule: no headline or action that waits for WebGL, video or fonts.
+- Why: a failed scene leaves a blank page; speed is a gate.
+- Instead: text in the first paint; dynamic import; a designed poster.
+- Checked: mechanical: timing; by eye: capture with the scene blocked.
