@@ -15,6 +15,10 @@ const about = document.getElementById('about');
 const main = document.getElementById('main');
 const hud = document.getElementById('hud');
 const hud2 = document.getElementById('hud2');
+const span = () => Math.max(1, hero.offsetHeight - innerHeight);
+const progress = () => Math.min(1, Math.max(0, scrollY / span()));
+addEventListener('scroll', () => hero.style.setProperty('--p',
+  progress().toFixed(3)), { passive: true });
 let handle = null, mounting = false, gen = 0;
 
 async function mount() {
@@ -25,7 +29,7 @@ async function mount() {
   const canvas = document.createElement('canvas');
   canvas.className = 'stage';          // fresh canvas: a lost context
   box.append(canvas);                  // cannot be reused
-  const h = await mountModel(canvas, {
+  const h = await mountModel(canvas, { progress,
     loadMs: +(q.get('load') || 0) });
   if (my !== gen) { h.dispose(); canvas.remove(); mounting = false; return; }
   handle = h; mounting = false;

@@ -44,10 +44,20 @@ function frameCamera(camera, model, w, h) {
   camera.position.set(look.x + 0.6, look.y + (portrait ? 1.2 : 1.0),
     c.z + d);
   camera.lookAt(look);
+  return { pos: camera.position.clone(), look };
+}
+
+// Scroll orbit: yaw 0..1.15 rad and a push-in, from smoothed progress.
+const UP = new Vector3(0, 1, 0), tmp = new Vector3();
+function orbit(camera, rig, p) {
+  tmp.copy(rig.pos).sub(rig.look).applyAxisAngle(UP, p * 1.15)
+    .multiplyScalar(1 - 0.22 * p);
+  camera.position.copy(rig.look).add(tmp);
+  camera.lookAt(rig.look);
 }
 
 export async function mountModel(canvas, { glb, loadMs = 0,
-  budget = true, naive = false, onFrame } = {}) {
+  budget = true, naive = false, progress, onFrame } = {}) {
   const s = await studio({ canvas });
   glb ||= s.tier.name === 'low' ? GLB_LOW : GLB;
   await yieldMain();
@@ -59,12 +69,20 @@ export async function mountModel(canvas, { glb, loadMs = 0,
   const model = gltf.scene;
   normalise(model, renderer);
   scene.add(model);
-  const frame = () => frameCamera(camera, model, canvas.clientWidth,
-    canvas.clientHeight);
+  let rig;
+  const frame = () => {
+    rig = frameCamera(camera, model, canvas.clientWidth,
+      canvas.clientHeight);
+  };
+  let smooth = 0;
   frame();
   addEventListener('resize', frame);
   const bud = budget ? createBudget(s, s.tier) : null;
-  const loop = createLoop(renderer, canvas, (t) => {
+  const loop = createLoop(renderer, canvas, (t, dt) => {
+    if (progress) {
+      smooth += (progress() - smooth) * (1 - Math.exp(-dt / 140));
+      orbit(camera, rig, smooth);
+    }
     model.rotation.y = -0.5 + Math.sin(t * 0.4) * 0.25;
     const cost = globalThis.__fakeLoad || loadMs;   // lab only
     if (cost) { const e = performance.now() + cost;
