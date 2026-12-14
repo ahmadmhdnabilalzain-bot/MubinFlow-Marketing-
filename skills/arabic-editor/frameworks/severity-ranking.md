@@ -1,5 +1,7 @@
 # Severity: how to rank a finding
 
+Verified: 2026-12-14
+
 Read when writing any finding or deciding what a review result is.
 Every finding in the pack's checklists and playbooks uses these five
 levels.
@@ -97,3 +99,56 @@ creative director the same day, and the level 3 returns the piece.
 - Burying a level 3 under a list of level 5 notes.
 - Ranking by how much an item annoys the editor.
 - Calling a level 2 claim problem "style" because the Arabic is fluent.
+
+## How the levels map to the trade's error typology
+
+The MQM typology has seven top dimensions: terminology, accuracy,
+linguistic conventions, style, locale conventions, audience
+appropriateness, and design and markup. It says the user should pick
+the granularity that suits the setting, and offers a Core subset for
+comparison between users. [S13700] The pack keeps five levels because
+a marketing review needs a release decision, and records the MQM
+dimension beside the level when a client asks for a report:
+
+| Level | Usual MQM dimension |
+| --- | --- |
+| 1 Offence | audience appropriateness |
+| 2 Wrong meaning | accuracy |
+| 3 Wrong name or number | accuracy, locale conventions |
+| 4 Error a reader notices | linguistic conventions, terminology |
+| 5 Style | style |
+
+Design and markup findings (direction, joining, a lost mark) carry the
+level of their effect on the reader: a swapped price in a layout is
+level 3. The weights and the penalty sum live in
+[the MQM file](../library/m1/mqm-and-iso-17100.md); this file only
+fixes the level. [judgment]
+
+## Method for ranking
+
+1. Ask what the reader would do or think: be offended, misled, misled
+   about a figure, stop at an error, or notice nothing.
+2. Take the highest level that answer supports; do not average.
+3. Check the sheet and the brief for a level they already record.
+4. Write the finding in the shape above; group by cause.
+5. Run the result rule (pass, pass with fixes, return, escalate).
+Starting point: the reader's reaction, not the editor's irritation.
+Depart when the review record already gives a level: keep it and say
+in one line if you disagree.
+Trap: ranking by how many times the fault appears; frequency is for
+grouping, level is for the reader.
+
+## Choosing: level for the doubtful cases
+
+- A fluent claim the brief never made: level 2. Why not 5: fluency
+  hides the claim, and the client carries the risk.
+- A price that matches the English but not the sheet: level 3, and ask
+  which is right. Why not 4: a wrong figure outweighs spelling.
+- A brand name typed in two forms in one piece: level 3 against the
+  sheet; level 4 if the sheet is silent. Why not 5: it looks like two
+  brands.
+- A register mix that the client's own voice allows: level 5 or no
+  finding. Why not 4: the sheet settles it.
+- A sacred phrase beside a price: level 1 until the client's authorised
+  user decides. Why not 4: the reader is the judge.
+Fits: every review. Does not fit: scoring a delivery (see the MQM file).

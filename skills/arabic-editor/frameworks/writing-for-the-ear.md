@@ -1,5 +1,7 @@
 # Writing for the ear
 
+Verified: 2026-12-14
+
 Read when reviewing a voice script before it is spoken, a
 voice-over line on screen, or a spoken reply. The agent cannot hear;
 this framework says what it can judge in the written text. Timing
@@ -110,3 +112,29 @@ or skip them); numeric date (level 3 risk). Fix: "تبدأ الأسعار من
 - Passing a script because it is correct Arabic: the ear needs more
   than correctness.
 - Approving how it will sound. Say "automated check" instead.
+
+## Method for a script pass
+
+1. Count breath groups at ، and clause breaks; flag any over the limit.
+2. Table every number, name and Latin word with its "Said as".
+3. Check each number's case against its place (the table above).
+4. Check polarity on every 3 to 10 and agreement on 11 to 19.
+5. Mark homographs with two readings and settle each by rewording
+   first, a mark second.
+6. State what only a listener can settle, as "automated check".
+Starting point: the limits above, 12 fast and 18 calm. Depart when the
+sheet fixes another limit for a voice or a platform.
+Trap: digits left in for the voice to read; a voice may spell, skip or
+read them in another language.
+
+## Choosing: how to word a spoken number
+
+- A price in a spoken ad: full words in the case of its place. Why not
+  digits: the voice's reading is not under control.
+- A phone number: groups as the sheet says, each as words. Why not one
+  long number: listeners cannot hold it.
+- A date: ordinal day and month name in words. Why not numeric.
+- A Latin brand inside Arabic: its own phrase with the sheet's said-as.
+  Why not at the sentence end where the voice may change language.
+Fits: voice-over, spoken replies, audio ads. Does not fit: on-screen
+text (the written-copy playbook) or voice choice (media generation pack).

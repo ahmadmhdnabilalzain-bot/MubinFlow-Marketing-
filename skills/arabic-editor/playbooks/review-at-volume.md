@@ -1,5 +1,7 @@
 # Review Arabic at volume, against a deadline
 
+Verified: 2026-12-14
+
 ## Trigger
 
 Hundreds of Arabic strings (a shop, an app, a site) arrive with a
@@ -131,3 +133,33 @@ returned, not reviewed.
 ## Effort
 
 15 minutes per 100 words, plus 20 minutes to plan.
+
+## Method notes: tranches, sampling and the pass rule
+
+1. Score each tranche's cost of a miss: money (A), reach (B), reuse
+   (C). Read A in full, always.
+2. For tranches you cannot read in full, a sample is allowed only to
+   estimate the faults left, never to pass a line. Fix n and the
+   acceptance number c before reading and write them in the report; a
+   result at or under c still leaves a stated risk, and a result over c
+   returns the whole tranche. [S13703]
+3. Cluster by cause: one template, one engine, one font. A fault that
+   repeats across a cluster is one finding with a list of strings.
+4. Count status words in the report: passed, fixed, returned, not
+   reviewed. A client reads "not reviewed" as a risk it owns.
+Trap: a clean sample read as "the rest is fine"; 100 per cent
+inspection does not guarantee conformity either, so the report names
+the residual risk in words. [S13703]
+
+## Choosing: how to cut a large inventory
+
+- Hours fit the deadline: read everything. Why not a sample: it is
+  cheaper than the argument over the unread lines.
+- Hours do not fit: A and the shared strings first, the rest back as
+  not reviewed. Why not a ten per cent spot-check: it passes nothing.
+- A machine-translated tranche with repeating faults: sample to find
+  the causes, fix at the source, then re-read the highest-risk lines.
+  Why not line-by-line edits: the fault returns on the next export.
+- A single template used by thousands of strings: review the template
+  and a stratified sample of slot values.
+Fits: shops, apps, sites. Does not fit: a short set that fits the hours.

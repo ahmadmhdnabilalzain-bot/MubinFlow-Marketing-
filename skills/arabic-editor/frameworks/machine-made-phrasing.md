@@ -1,5 +1,7 @@
 # Machine-made phrasing in Arabic
 
+Verified: 2026-12-14
+
 Read when Arabic copy is fluent but empty, or when the English
 list in the taste pack's ai-tells file is being applied to Arabic.
 This file covers phrasing; for calques and grammar use the machine
@@ -79,3 +81,32 @@ more families goes back for rewriting from the brief.
   a sign by itself.
 - Swapping a flagged word for its twin and leaving the shape.
 - Quoting a detector figure to an author.
+
+## Method for a phrasing pass
+
+1. Read once for meaning; mark no tell yet.
+2. Mark openers, triplets, hedges, intensifiers and stage-setting
+   phrases by kind, and count each kind per 100 words as a prompt only.
+3. For each marked phrase ask what fact it replaces; if the brief or
+   the claims log holds the fact, write it in; if not, cut the phrase.
+4. Keep any hedge that states a real condition.
+5. Check the register after the cut: a Gulf word left beside a formal
+   closer is a register finding, not a phrasing one.
+Starting point: the quoted line and its fix, never a score or a remark
+on how the text was made. Depart when the brand voice is deliberately
+ornate and the sheet says so: leave the style and cut only the claims
+with no basis.
+Trap: replacing one stock phrase with another; the fix is a fact.
+
+## Choosing: cut, replace or keep
+
+- A stock opener with no fact behind it: cut and start with the thing.
+  Why not a fresher opener: a new cliché is still empty.
+- A triplet of adjectives: keep the one with proof. Why not all three.
+- A hedge with a real condition (depends on weight): keep. Why not cut:
+  the condition is part of the claim.
+- An intensifier on a claim the policy supports: replace it with the
+  policy. Why not delete it silently: the number is the persuasion.
+- A line the client likes: keep and log it as level 5. Why not argue.
+Fits: promotional Arabic that reads fluent and empty. Does not fit:
+calques and grammar (machine-and-translated framework).

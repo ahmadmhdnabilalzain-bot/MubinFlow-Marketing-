@@ -855,3 +855,100 @@ Every volatile fact in this pack cites one of these.
 - tier: P
 - supports: plural and select message arguments; exact =0 and =1 cases; the
   hash sign inside a plural case stands for the number
+
+## S13700
+- title: The MQM Error Typology
+- publisher: MQM Council
+- url: https://themqm.org/error-types-2/typology/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: seven top dimensions; Core as the comparable subset; choose
+  granularity to suit the setting
+
+## S13701
+- title: Arabic grammar, numerals section
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Arabic_grammar
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: numerals 1 and 2 as adjectives; polarity for 3 to 10; 11 to 19
+  accusative singular; 20 to 99 units before tens; ordinals agree; verb
+  agreement differs between verb-first and subject-first order; large
+  numbers are written as figures in practice
+
+## S13702
+- title: Translation memory
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Translation_memory
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: exact, in-context and fuzzy matches; fuzzy percentages are
+  not comparable across systems; automatic substitution repeats an old
+  mistake; manual maintenance is needed
+
+## S13703
+- title: Acceptance sampling
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Acceptance_sampling
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: single sampling plan of sample size and acceptance number;
+  AQL and operating characteristic; 100 per cent inspection does not
+  guarantee conformity; ISO 2859-1 and ANSI/ASQ Z1.4 name attribute plans
+
+## S13704
+- title: Arabic diacritics
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Arabic_diacritics
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: full vowel marks in religious texts, children's and learners'
+  books; added to a single word where meaning is ambiguous; alif madda is
+  one letter, never two alifs
+
+## S13705
+- title: CLDR dates data for ar-AE (Gregorian)
+- publisher: Unicode CLDR
+- url: https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-dates-full/main/ar-AE/ca-gregorian.json
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Gulf month names; full date pattern EEEE، d MMMM y; short time
+  h:mm a; day periods ص and م; direction marks inside numeric dates
+
+## S13706
+- title: Arabic Layout Requirements, sections 6.1.3, 6.1.4, 7.2.5 to 7.3
+- publisher: W3C Internationalization Working Group
+- url: https://www.w3.org/TR/alreq/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: separators by digit family; percent and currency beside the
+  number; kashida against tatweel; excess kashida spoils colour; stretching
+  is not equal between letters
+
+## S13707
+- title: XLIFF Version 2.1, translation candidates module
+- publisher: OASIS
+- url: https://docs.oasis-open.org/xliff/xliff-core/v2.1/xliff-core-v2.1.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: match carries similarity, matchQuality and matchSuitability;
+  a processor must use matchSuitability to order matches when given
+
+## S13708
+- title: UAE fact sheet (Arabic page)
+- publisher: The Official Platform of the UAE Government (u.ae)
+- url: https://u.ae/ar/about-the-uae/fact-sheet
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Arabic forms of the honorific and name of the President and of
+  the two earlier Presidents; the invocation set off by dashes after a
+  deceased ruler's name; short reference with سموه; the state's full name

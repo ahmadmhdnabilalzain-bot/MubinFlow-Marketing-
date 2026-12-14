@@ -1,5 +1,7 @@
 # Transliteration of names, both ways
 
+Verified: 2026-12-14
+
 Read when a person, brand, product or place name crosses between
 Arabic and Latin letters, and when a name is merged into an email or
 set on a graphic. The decisions are recorded in the Names and terms
@@ -133,3 +135,44 @@ level 3. Fix: "ليلى الرشيد", the sheet's form.
 - A name "improved" to a more common spelling.
 - A name merged by splitting at the first space.
 - The same person spelled three ways on one website.
+
+## Settings tested here, 2026-12-14
+
+Run with Python's Unicode database: NFKC turns the presentation forms of
+a pasted word (U+FEE1 U+FEAE U+FE91 U+FE8E) into the base letters
+U+0645 U+0631 U+0628 U+0627, turns the single-code-point glyph U+FDF2
+into the five letters of الله, and turns the lam-alif ligature U+FEFB
+into lam plus alif. So a name pasted from a PDF fails an exact match
+until it is normalised, and a match key built without NFKC misses it.
+The W3C guidance on personal names says the parts, their order and
+their number differ between cultures and a form should not assume a
+first-and-last pair; its Arabic example is a kunya, given name,
+epithet, and a chain of "son of" names, with the first-born son's name
+in the kunya. [S9]
+
+## Method for a names pass
+
+1. List every name in Arabic and Latin, with its place (copy, image,
+   handle, signature, merge field).
+2. Compare each pair with the sheet letter for letter.
+3. Normalise a copy (NFKC) and compare again; a difference means the
+   source was pasted from a rendered form.
+4. Check merge fields: which stored field feeds the greeting.
+5. Check handles and search: the spelling the audience types.
+Starting point: the sheet. Depart when the person is not on the sheet:
+ask through the account manager, never infer.
+Trap: a kunya, an epithet or a chain of fathers' names split at the
+first space and used as a surname.
+
+## Choosing: which form of a name
+
+- A person on the sheet: the sheet's spelling in both scripts. Why not
+  a standard transliteration table: people spell their own names.
+- A person not on the sheet: ask; leave the name as supplied and flag.
+  Why not "correct" it: a wrong name is level 3.
+- A brand with an official Arabic form: use it. Why not translate the
+  brand: a translated name is another name.
+- A CRM list for duplicates: a match key as a candidate finder with a
+  second field to confirm. Why not auto-merge on the key.
+Fits: names in copy, graphics, lists. Does not fit: choosing a
+transliteration system for a whole dataset.

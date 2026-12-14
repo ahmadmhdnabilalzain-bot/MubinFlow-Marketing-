@@ -1,5 +1,7 @@
 # Spelling, agreement and grammar
 
+Verified: 2026-12-14
+
 Read when proofing any Arabic line for errors a reader notices:
 agreement, numbers with nouns, the construct, hamza, the ta marbuta,
 alif maqsura and ya, tanwin and the usual misspellings. For the
@@ -23,6 +25,22 @@ from professional practice. [judgment]
 5. Written in digits, the price is usually set as "138 درهم" without
    the tanwin. Say which form the sheet uses; read aloud, the full
    case is spoken (see the voice-script playbook).
+6. 11 and 12: the units part agrees in gender with the noun (إحدى عشرة
+   سنة, أحد عشر يوماً; اثنتا عشرة سنة, اثنا عشر يوماً), and the noun is
+   a singular accusative. 13 to 19: the units part takes the opposite
+   gender, the ten agrees. [S13701]
+7. 20 to 99: the units come before the tens and the noun is a singular
+   accusative; واحد وعشرون and اثنان وعشرون agree with the noun, 3 to 9
+   take the opposite gender (ثلاث وعشرون سنة, ثلاثة وعشرون يوماً). The
+   tens do not change with gender. [S13701]
+8. Ordinals are adjectives and agree with the noun, no opposite gender:
+   الدورة الثالثة, اليوم الثالث. The machine error is to give an ordinal
+   the opposite-gender form of the cardinal. [S13701]
+9. When the figure is a digit string, check only what the digits drive:
+   the unit noun's number form and case after the figure. Large numbers
+   are written as figures and read in a simplified system even in
+   formal speech, so a figure is never "corrected" into a spelled-out
+   number. [S13701]
 
 ## Agreement
 
@@ -33,7 +51,10 @@ from professional practice. [judgment]
   Missing the article on the adjective (القهوة طازجة) makes a sentence
   ("the coffee is fresh"), which may be what the author meant.
 - Verb before its subject agrees in gender only: وصلت الطلبات, وصل
-  الطلب. A verb after a plural subject of people agrees fully.
+  الطلب. A verb after a plural subject of people agrees fully. The
+  asymmetry is standard: verb-first order gives gender agreement only,
+  subject-first order gives full agreement (person, number, gender).
+  [S13701] So "وصلوا الموظفون" is a finding and "الموظفون وصلوا" is not.
 
 ## The construct (idafa)
 
@@ -107,3 +128,35 @@ needs hamza (أسعار); ثلاثة سنوات must be ثلاث سنوات; and
   swapped ى and ي when both forms are words.
 - Correcting a client's own spelling of a name against a dictionary.
   Names follow the sheet.
+
+## Method for a proofing pass
+
+1. Read once for meaning against the brief, before any mark is made.
+2. Scan each number, then each verb, then each construct, then each
+   word with hamza, ta marbuta, alif maqsura or a tanwin. Four scans
+   find more than one slow read.
+3. Quote the rule, not a taste. A finding names the rule row above.
+4. Group by cause: one finding for the missing hamza in every "اسعار".
+5. Re-read changed lines only after the author's fix.
+Starting point: a 300-word caption set takes four scans. Depart when
+the text is spoken dialect (see the Gulf dialect framework): standard
+rules do not apply to a dialect line the sheet allows.
+Trap: correcting to a rule the language has relaxed. Where two forms
+are both in use (مسؤول and مسئول), follow the sheet and never raise it.
+
+## Choosing: fix, ask or leave
+
+- A clear rule break with one correct form (ثلاثة سنوات): fix, level 4.
+  Why not ask: it costs the author a round trip for no gain.
+- Two forms both in use (tanwin dots, مسؤول): follow the sheet; if the
+  sheet is silent, leave and log the form chosen once. Why not fix:
+  either is acceptable and the next piece should match this one.
+- A name or brand: never correct; check the sheet. Why not a
+  dictionary: the client's form is the fact.
+- A spelling that changes meaning (انشاء الله): level 1, escalate.
+  Why not a plain fix: the same-day alert is the rule.
+- A dialect line allowed by the sheet: leave the grammar, check the
+  spelling of the dialect word against the attested-usage check.
+Fits: proofing finished copy in standard or white-dialect register.
+Does not fit: scoring a translation (use the MQM file) or judging
+voice (use the registers framework).
