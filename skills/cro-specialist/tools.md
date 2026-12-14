@@ -10,9 +10,10 @@ Re-read today: 2026-12-14 [S15700]-[S15717].
 
 - Use for: funnels, segments, events, key events.
 - Settings that matter: mark conversion events as key events (up to
-  30 in a standard property; applies from that date, not to history)
-  [S36]; build funnel explorations with up to 10 steps and up to four
-  segments compared [S37]; send `generate_lead` for completed lead
+  30 in a standard property, 50 in Analytics 360; applies from that
+  date, not to history; `purchase` is one by default) [S36] [S20404];
+  build funnel explorations with up to 10 steps and up to four segments
+  compared [S37]; send `generate_lead` for completed lead
   actions [S38].
 - Limits: data thresholds can withhold rows with few users on small
   sites [S39]; sampling and consent loss affect counts.
@@ -26,20 +27,27 @@ Re-read today: 2026-12-14 [S15700]-[S15717].
 
 - Microsoft Clarity (limits read from one Microsoft page on
   2026-12-06; re-check before relying on them): free; heatmaps,
-  recordings, funnels, smart events [S33]. Its FAQ states no traffic
-  limits or sampling, recording data kept up to 30 days, and without
+  recordings, funnels, smart events [S33]. Its FAQ (re-read 2026-12-14 [S20405])
+  states no traffic limits or sampling, recordings kept 30 days
+  (favourites and a random sample up to 9 months), and without
   cookie consent in consent-required regions sessions fragment and
   full replays are unavailable [S33].
   Smart events are code-free (button clicks, API events, page visits)
-  with a cap of 20 custom smart events [S34]. Use as the default for
+  with a cap of 20 custom smart events [S34]; Clarity also detects nine
+  event types on its own (purchase, add to cart, begin checkout,
+  contact us, submit form, request quote, sign up, login, download)
+  [S33]. Use as the default for
   small clients.
-- Hotjar: closed to new accounts, with a legacy free plan limited to 35
-  sessions a day; its successor tools sit under Contentsquare [S35].
-  Do not plan new work on Hotjar.
+- Hotjar: its pricing page, read 2026-12-14, lists a Free plan (5% of
+  sessions captured, at most 10k, replays kept 1 month) and paid Growth,
+  Pro and Enterprise plans [S20401]. This replaces the 2026-12-06 line
+  that said new accounts were closed [S35]. Clarity stays the default
+  because it has no session cap.
 - PostHog: heatmaps, session replay, surveys and experiments in one
-  product, with free monthly allowances (see the vendor's pricing
-  page) [S31]. Needs an event-based setup; suited to clients with a
-  developer.
+  product; its pricing page (2026-12-14) says every product has a free
+  monthly tier, the first 1M events free, and usage stops at the free
+  limit unless a card is added [S20402] [S31]. Needs an event-based
+  setup; suited to clients with a developer.
 - Masking, consent and retention rules:
   [session replay and privacy](frameworks/session-replay-and-privacy.md).
 - Pitfall: form field masking; heatmaps built on small samples.
@@ -58,21 +66,28 @@ Re-read today: 2026-12-14 [S15700]-[S15717].
   2023; Google pointed users to third-party testing tools that
   integrate with GA, naming AB Tasty, Optimizely and VWO [S1].
 - What each needs:
-  - VWO: a snippet on the page; sales-led plans; help pages describe
+  - VWO [unverified: 2026-12-14 help page returned 404]: a snippet on
+    the page; sales-led plans; help pages describe
     minimum detectable effect and sample size [S26].
-  - Optimizely: sales-led; documentation recommends running a test for
+  - Optimizely [unverified: 2026-12-14 help page returned 404]:
+    sales-led; documentation recommends running a test for
     at least one business cycle (seven days) [S24] and has a sample
     size calculator [S40].
-  - GrowthBook: open source and a free cloud tier exist; a
-    JavaScript SDK runs client-side; the free tier lacks some
-    statistics features (check the vendor page) [S29].
-  - Statsig: a free developer tier with experiments is offered [S30];
-    client and server SDKs.
+  - GrowthBook: open source; its FAQ (2026-12-14) says the free Starter
+    cloud plan covers up to three users with unlimited flags and
+    experiments, and Pro (up to 30 users) adds sequential testing,
+    CUPED, sticky bucketing and URL split tests [S20403] [S29].
+  - Statsig: its pricing page (2026-12-14) lists a free Developer tier
+    with 2M events a month, A/B tests and unlimited seats, and Pro at
+    $150 a month with 5M events and advanced experimentation (its
+    feature table lists CUPED and sequential tests) [S20406] [S30]; 30+
+    SDKs.
   - PostHog Experiments: built on feature flags, within the
     free allowances [S31].
-  - Shopify: Rollouts can schedule and A/B test whole themes,
-    checkout and customer account configurations; it compares entire
-    set-ups, not single elements [S32].
+  - Shopify [unverified: the Rollouts help page redirected to the
+    themes index on 2026-12-14]: Rollouts can schedule and A/B
+    test whole themes, checkout and customer account configurations;
+    it compares entire set-ups, not single elements [S32].
 - Choosing: Shopify clients with enough traffic use Rollouts for big
   changes; content sites use a client-side tool with a snippet; a
   client with a developer may use feature flags. Below the traffic
