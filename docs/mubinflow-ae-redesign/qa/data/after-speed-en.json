@@ -2,43 +2,43 @@
  "url": "http://127.0.0.1:4399/",
  "runs": [
   {
-   "lcp": 1312,
-   "fcp": 1312,
-   "cls": 0,
-   "tbt": 15,
-   "load": 1580,
-   "kb": 215,
-   "reqs": 10,
-   "overflow": false
-  },
-  {
-   "lcp": 1656,
-   "fcp": 1656,
-   "cls": 0,
-   "tbt": 16,
-   "load": 1875,
-   "kb": 215,
-   "reqs": 10,
-   "overflow": false
-  },
-  {
-   "lcp": 1440,
-   "fcp": 1440,
+   "lcp": 1620,
+   "fcp": 1620,
    "cls": 0,
    "tbt": 0,
-   "load": 1844,
-   "kb": 215,
-   "reqs": 10,
+   "load": 2234,
+   "kb": 270,
+   "reqs": 14,
+   "overflow": false
+  },
+  {
+   "lcp": 1504,
+   "fcp": 1504,
+   "cls": 0,
+   "tbt": 0,
+   "load": 2024,
+   "kb": 270,
+   "reqs": 14,
+   "overflow": false
+  },
+  {
+   "lcp": 1352,
+   "fcp": 1352,
+   "cls": 0,
+   "tbt": 88,
+   "load": 1850,
+   "kb": 270,
+   "reqs": 14,
    "overflow": false
   }
  ],
  "median": {
-  "lcp": 1440,
-  "fcp": 1440,
+  "lcp": 1504,
+  "fcp": 1504,
   "cls": 0,
-  "tbt": 15,
-  "load": 1844,
-  "kb": 215,
-  "reqs": 10
+  "tbt": 0,
+  "load": 2024,
+  "kb": 270,
+  "reqs": 14
  }
 }

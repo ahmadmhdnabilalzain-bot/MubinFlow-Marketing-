@@ -1,6 +1,7 @@
 ---
 import type { Dict } from "../i18n";
-import SectorStack from "./SectorStack.astro";
+import { SECTORS, sectorHref } from "../lib/sectors";
+import SectorCards from "./SectorCards.astro";
 
 interface Props {
   t: Dict;
@@ -11,17 +12,75 @@ const { t } = Astro.props;
 const at = t.hero.title.indexOf(t.hero.mark);
 const before = at < 0 ? t.hero.title : t.hero.title.slice(0, at);
 const after = at < 0 ? "" : t.hero.title.slice(at + t.hero.mark.length);
+const live = SECTORS.filter((s) => s.status === "live");
+// What the 3D scene builds from: one entry per product, in data order.
+const world = JSON.stringify(
+  SECTORS.map((s) => ({ id: s.id, live: s.status === "live", screen: s.screen?.src ?? null })),
+);
+// The scene's views, one per caption: the family, each live product, the
+// ones still to come. Adding a sector adds its own stop.
+const stops = [
+  { key: "overview", text: t.stack.tour.overview },
+  ...live.map((s) => ({ key: s.id, text: `${t.stack.brand} - ${t.sectors[s.id].name}` })),
+  ...(SECTORS.some((s) => s.status === "soon")
+    ? [{ key: "soon", text: t.stack.tour.soon }]
+    : []),
+];
 ---
 
-<section class="hero wrap">
-  <div class="hero__text">
-    <h1>
-      {before}{at >= 0 && <span class="hl">{t.hero.mark}</span>}{after}
-    </h1>
-    <p class="lede">{t.hero.lede}</p>
-    <div class="actions">
-      <a class="btn btn--solid" href="#contact">{t.hero.cta}</a>
+<section id="hero" class="hero" data-hero aria-labelledby="hero-title">
+  <div class="tour" data-tour>
+    <div class="tour__stage">
+      <picture class="scene__poster" aria-hidden="true">
+        <source media="(max-aspect-ratio: 1/1)" srcset="/scene/poster-tall.webp" />
+        <img
+          src={`/scene/poster-wide-${t.dir}.webp`}
+          alt=""
+          width="1440"
+          height="810"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </picture>
+      <canvas class="scene" data-scene data-world={world} aria-hidden="true"></canvas>
+      <div class="wrap hero__text">
+        <h1 id="hero-title">
+          {before}{at >= 0 && <span class="hl">{t.hero.mark}</span>}{after}
+        </h1>
+        <p class="lede">{t.hero.lede}</p>
+        <div class="actions">
+          {
+            live.map((s, i) => (
+              <div class="action">
+                <a
+                  class={`btn ${i === 0 ? "btn--solid" : "btn--line"}`}
+                  href={sectorHref(s, t.lang)}
+                  {...(s.kind === "external" ? { rel: "noopener" } : {})}
+                >
+                  {t.sectors[s.id].action}
+                  <span class={`go go--${s.kind}`} aria-hidden="true"></span>
+                </a>
+                <span class="action__kind">{t.stack.kinds[s.kind]}</span>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+      <ol class="tour__stops" aria-hidden="true">
+        {
+          stops.map((s, i) => (
+            <li class="tour__stop" data-stop={s.key} data-on={i === 0 ? "" : null}>
+              {s.text}
+            </li>
+          ))
+        }
+      </ol>
+      <p class="tour__scroll" aria-hidden="true">{t.stack.tour.scroll}</p>
     </div>
   </div>
-  <SectorStack t={t} />
+  <SectorCards t={t} />
 </section>
+
+<script>
+  import "../scripts/hero-scene";
+</script>

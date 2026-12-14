@@ -2,43 +2,43 @@
  "url": "http://127.0.0.1:4399/ar/",
  "runs": [
   {
-   "lcp": 1952,
-   "fcp": 1952,
+   "lcp": 1844,
+   "fcp": 1844,
    "cls": 0,
-   "tbt": 0,
-   "load": 2316,
-   "kb": 323,
-   "reqs": 12,
+   "tbt": 13,
+   "load": 2335,
+   "kb": 379,
+   "reqs": 16,
    "overflow": false
   },
   {
-   "lcp": 2124,
-   "fcp": 2124,
+   "lcp": 1956,
+   "fcp": 1956,
    "cls": 0,
-   "tbt": 0,
-   "load": 2539,
-   "kb": 323,
-   "reqs": 12,
+   "tbt": 21,
+   "load": 2500,
+   "kb": 379,
+   "reqs": 16,
    "overflow": false
   },
   {
-   "lcp": 1968,
-   "fcp": 1968,
+   "lcp": 2204,
+   "fcp": 2204,
    "cls": 0,
-   "tbt": 52,
-   "load": 2355,
-   "kb": 323,
-   "reqs": 12,
+   "tbt": 8,
+   "load": 2883,
+   "kb": 379,
+   "reqs": 16,
    "overflow": false
   }
  ],
  "median": {
-  "lcp": 1968,
-  "fcp": 1968,
+  "lcp": 1956,
+  "fcp": 1956,
   "cls": 0,
-  "tbt": 0,
-  "load": 2355,
-  "kb": 323,
-  "reqs": 12
+  "tbt": 13,
+  "load": 2500,
+  "kb": 379,
+  "reqs": 16
  }
 }

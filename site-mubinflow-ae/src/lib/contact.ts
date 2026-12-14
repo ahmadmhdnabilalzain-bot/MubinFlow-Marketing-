@@ -9,9 +9,19 @@ export type ContactSubject = (typeof SUBJECTS)[number];
  * "Last updated" line of the privacy page (a unit test checks it). */
 export const NOTICE_DATE = "3 December 2026";
 
-/** The products a request can be about (the sector ids on the home page,
- * less the one that has its own site). Empty: no product chosen. */
-export const PRODUCTS = ["insurance", "projects", "legal", "events", "fnb"] as const;
+/** The products a request can be about (the sector ids on the home page;
+ * Marketing is here for general enquiries sent from its own site).
+ * Empty: no product chosen. */
+export const PRODUCTS = [
+  "insurance",
+  "marketing",
+  "projects",
+  "legal",
+  "fnb",
+  "events",
+  "facilities",
+  "factories",
+] as const;
 export type ContactProduct = (typeof PRODUCTS)[number];
 
 export type ContactField =

@@ -22,3 +22,10 @@ Times are UTC on 14 December 2026, approximate.
 | 21:45 | 4ik copy applied; Arabic run through text-hygiene and dialect-markers (clean) | arabic-editor scripts | Kept my h1, used copywriter lede and product lines |
 | 22:05 | 4il: card hand-off, `product` field in contact function, worker and tests | none covers it | Edited the sender Worker's payload and e-mail text, the one place outside the visuals |
 | 22:25 | Captured eight widths in EN and AR into `screens/hero/`, ran phone speed | eight-widths | Local numbers not like for like with the live ones |
+| 23:00 | Cold review: FIX, 7 items | none | Reworked the hero around a promise and real product screens; live products lead, coming soon sits below; each live product has its own action; dropped the platform strip |
+| 23:20 | Real screens: Insurance Broker from the platform demo screen, Marketing from this repo's app with a made-up demo client | none covers sourcing screens | No invented UI; cropped to avoid names and prices |
+| 23:40 | Replaced the stack with a 3D scene and scroll camera (owner's 4in) | 3d-engine-choice, scene-fallbacks | Plain three.js, no R3F; no smooth-scroll library; probe plus poster ladder |
+| 00:10 | Stopped the scene work; mount point `#hero` left for the lab candidate | none | Scene committed as is, not deleted |
+| 00:20 | Marketing accepted as an enquiry product; no VAT anywhere; SEO and GEO naming | none | Reworded the old tax copy to corporate tax only |
+| 00:30 | Rewrote 02, 04 and 05 for the final concept | none | |
+| 4ir, 4is | Eight products (Marketing, Insurance Brokers live; six coming soon). Coming-soon cards: name and mark only, no link. Live lines from the platform capabilities doc, no superlatives. Judgement call: no prices or VAT on the Marketing card (4io), although the 4is message listed them |

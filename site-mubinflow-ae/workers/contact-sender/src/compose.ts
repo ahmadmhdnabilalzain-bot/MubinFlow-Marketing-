@@ -19,11 +19,14 @@ const SUBJECT_LABEL: Record<ContactSubject, string> = {
   other: "Something else",
 };
 const PRODUCT_LABEL: Record<ContactProduct, string> = {
-  insurance: "MubinFlow - Insurance Broker",
-  projects: "MubinFlow - Projects (coming soon)",
+  insurance: "MubinFlow - Insurance Brokers",
+  marketing: "MubinFlow - Marketing",
+  projects: "MubinFlow - Projects Management (coming soon)",
   legal: "MubinFlow - Legal (coming soon)",
-  events: "MubinFlow - Event Management (coming soon)",
   fnb: "MubinFlow - F&B (coming soon)",
+  events: "MubinFlow - Event Management (coming soon)",
+  facilities: "MubinFlow - Facilities Management (coming soon)",
+  factories: "MubinFlow - Factories (coming soon)",
 };
 const productLabel = (payload: SenderPayload) =>
   payload.product === "" ? "Not chosen" : PRODUCT_LABEL[payload.product];

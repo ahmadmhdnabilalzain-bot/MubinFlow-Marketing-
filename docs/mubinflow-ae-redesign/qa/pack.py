@@ -6,7 +6,7 @@ out = os.path.join(os.path.dirname(__file__), '..', 'screens', 'hero' if label =
 os.makedirs(out, exist_ok=True)
 for f in sorted(os.listdir(src)):
     if not f.startswith(label + '-') or not f.endswith('.png'): continue
-    fold = f.endswith('-fold.png')
+    fold = f.endswith('-fold.png') or f.endswith('-tour.png')
     w = int(f.split('-')[2])
     if label == 'hero' and not fold: continue
     if not fold and w not in (375, 768, 1440): continue

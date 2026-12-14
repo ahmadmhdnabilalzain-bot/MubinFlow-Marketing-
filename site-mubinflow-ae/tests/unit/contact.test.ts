@@ -96,8 +96,8 @@ describe("product", () => {
     expect(validate(normalise({ ...base })).product).toBeUndefined();
     expect(validate(normalise({ ...base, product: "legal" })).product).toBeUndefined();
     expect(normalise({ ...base, product: "legal" }).product).toBe("legal");
-    // Marketing has its own site: it is not a product of this form.
-    for (const product of ["marketing", "hr", "<b>", 3]) {
+    expect(validate(normalise({ ...base, product: "marketing" })).product).toBeUndefined();
+    for (const product of ["hr", "<b>", 3]) {
       expect(validate(normalise({ ...base, product })).product, String(product)).toBe("choice");
     }
   });

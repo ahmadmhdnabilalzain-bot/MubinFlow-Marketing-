@@ -8,7 +8,7 @@ const url = process.argv[2]; const runs = Number(process.argv[3] || 3);
 const exe = process.env.CHROME || '/usr/bin/google-chrome';
 const out = [];
 for (let i = 0; i < runs; i++) {
-  const b = await chromium.launch({ executablePath: exe });
+  const b = await chromium.launch({ executablePath: exe, args: process.env.GL ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] : [] });
   const ctx = await b.newContext({ viewport: { width: 390, height: 844 },
     deviceScaleFactor: 2, isMobile: true, hasTouch: true });
   const p = await ctx.newPage();
@@ -30,7 +30,7 @@ for (let i = 0; i < runs; i++) {
       .observe({ type: 'longtask', buffered: true });
   });
   await p.goto(url, { waitUntil: 'load', timeout: 90000 });
-  await p.waitForTimeout(2500);
+  await p.waitForTimeout(Number(process.env.WAIT || 2500));
   const m = await p.evaluate(() => {
     const n = performance.getEntriesByType('navigation')[0];
     const fcp = performance.getEntriesByName('first-contentful-paint')[0];

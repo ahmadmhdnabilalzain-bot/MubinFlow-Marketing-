@@ -1,209 +1,351 @@
-/* ---------- Hero: the foundation and the sectors on it ---------- */
+/* ---------- Hero: a tour of the product family ----------
+   Without scripts, with reduced motion or without WebGL the stage is one
+   screen with a still picture. With the scene on, the stage sticks while
+   the page scrolls and the camera moves through the family. */
 .hero {
-  --rise: 10px;
-  padding-block: clamp(16px, 5vw, 64px) clamp(32px, 6vw, 80px);
+  --stage: max(560px, 100svh);
+}
+
+.tour {
+  position: relative;
+}
+
+.hero[data-scene="on"] .tour {
+  block-size: calc(var(--stage) * 3.2);
+}
+
+.tour__stage {
+  position: sticky;
+  inset-block-start: 0;
+  block-size: var(--stage);
+  overflow: hidden;
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: clamp(20px, 4vw, 48px);
-  text-align: start;
+  align-items: center;
+  padding-block-start: 76px;
+}
+
+.hero:not([data-scene="on"]) .tour__stage {
+  position: relative;
+}
+
+.scene__poster,
+.scene {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.scene__poster img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.scene {
+  opacity: 0;
+  transition: opacity 600ms var(--ease);
+}
+
+.hero[data-scene="on"] .scene {
+  opacity: 1;
 }
 
 .hero__text {
+  position: relative;
+  z-index: 1;
   min-inline-size: 0;
+  pointer-events: none;
+}
+
+.hero__text > * {
+  pointer-events: auto;
+  max-inline-size: 33rem;
+}
+
+.hero__text > h1 {
+  max-inline-size: min(100%, 9.6em);
 }
 
 .hero h1 {
-  font-size: clamp(2.25rem, 1rem + 5.2vw, 4.25rem);
+  font-size: clamp(2.5rem, 1rem + 4vw, 4.75rem);
   line-height: var(--lh-tight);
   letter-spacing: var(--track-display);
-  max-inline-size: 15ch;
 }
 
 html[lang="ar"] .hero h1 {
-  max-inline-size: 13ch;
-  font-size: clamp(2.125rem, 1rem + 4.6vw, 3.75rem);
+  font-size: clamp(2rem, 1rem + 3vw, 3.5rem);
 }
 
 .hero .lede {
   margin-inline: 0;
-  max-inline-size: 32em;
+  max-inline-size: 28em;
 }
 
 .hero .actions {
   justify-content: flex-start;
-  align-items: center;
-  margin-block-start: clamp(18px, 2.5vw, 28px);
+  align-items: flex-start;
+  gap: 12px 24px;
+  margin-block-start: clamp(16px, 2.5vw, 28px);
 }
 
-/* The highlighter: one phrase in the headline. Wrap-safe on a phone
-   (a plain background); a sweep, once, from 560 px up. */
+.action {
+  display: grid;
+  gap: 4px;
+  justify-items: start;
+}
+
+.action__kind {
+  font-size: var(--fs-13);
+  color: var(--text-3);
+}
+
+.btn--line {
+  background: var(--sheet);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+}
+
+.btn--line:hover {
+  background: var(--surface-2);
+}
+
+/* Where a click goes, said by the glyph as well as the words: out of the
+   site (up and out) or down to the form on this page. */
+.go::after {
+  display: inline-block;
+  margin-inline-start: 0.5em;
+  font-weight: 600;
+}
+
+.go--external::after {
+  content: "\2197";
+}
+
+.go--contact::after {
+  content: "\2193";
+}
+
+[dir="rtl"] .go--external::after {
+  transform: scaleX(-1);
+}
+
+/* The highlighter: one phrase in the headline. Wrap-safe at any width. */
 .hl {
-  background: linear-gradient(var(--mark), var(--mark)) no-repeat 0 90% /
-    100% 0.4em;
+  background: linear-gradient(var(--mark), var(--mark)) no-repeat 0 92% /
+    100% 0.38em;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
+  animation: hl-sweep 700ms 200ms var(--ease) both;
 }
 
 [dir="rtl"] .hl {
-  background-position: 100% 90%;
-}
-
-@media (min-width: 560px) {
-  .hl {
-    position: relative;
-    display: inline-block;
-    white-space: nowrap;
-    isolation: isolate;
-    background: none;
-  }
-
-  .hl::before {
-    content: "";
-    position: absolute;
-    inset-inline: -0.08em;
-    inset-block: 52% 4%;
-    z-index: -1;
-    background: var(--mark);
-    transform-origin: left center;
-    animation: hl-sweep 520ms 160ms var(--ease) both;
-  }
-
-  [dir="rtl"] .hl::before {
-    transform-origin: right center;
-  }
+  background-position: 100% 92%;
 }
 
 @keyframes hl-sweep {
   from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
+    background-size: 0 0.38em;
   }
 }
 
-/* ---------- The stack ---------- */
-.stack {
+/* What the camera is looking at */
+.tour__stops {
+  position: absolute;
+  inset-block-end: 20px;
+  inset-inline-start: var(--gutter);
+  z-index: 1;
+  list-style: none;
   margin: 0;
-  min-inline-size: 0;
+  padding: 0;
   display: grid;
-  gap: 6px;
+  min-inline-size: 0;
 }
 
-.stack__sectors {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
+.tour__stop {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 300ms var(--ease), transform 300ms var(--ease);
+  font-weight: 600;
+  font-size: var(--fs-15);
+  padding: 8px 14px;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: var(--radius);
+  inline-size: max-content;
+  max-inline-size: calc(100vw - 2 * var(--gutter));
 }
 
-.sector {
-  min-inline-size: 0;
+.tour__stop[data-on] {
+  opacity: 1;
+  transform: none;
+}
+
+.hero:not([data-scene="on"]) .tour__stops,
+.hero:not([data-scene="on"]) .tour__scroll {
+  display: none;
+}
+
+.tour__scroll {
+  position: absolute;
+  inset-block-end: 28px;
+  inset-inline-end: var(--gutter);
+  z-index: 1;
+  font-size: var(--fs-13);
+  color: var(--text-3);
+}
+
+/* Phone and other tall screens: text on top, the scene below it */
+@media (max-aspect-ratio: 1/1) {
+  .tour__stage {
+    align-items: start;
+    padding-block-start: 12px;
+  }
+
+  .scene__poster,
+  .scene {
+    inset-block-start: auto;
+    block-size: 58%;
+  }
+
+  .scene__poster img {
+    object-position: center bottom;
+  }
+
+  .hero .lede {
+    font-size: var(--fs-17);
+  }
+
+  .hero .actions {
+    flex-direction: column;
+  }
+
+  .tour__scroll {
+    display: none;
+  }
+
+  .tour__stops {
+    inset-block-end: 12px;
+  }
+}
+
+@media (max-aspect-ratio: 1/1) and (max-height: 700px) {
+  .hero .lede {
+    display: none;
+  }
+}
+
+/* ---------- The family: live products lead, the rest sit below ---------- */
+.family {
+  padding-block: clamp(28px, 5vw, 64px) clamp(28px, 5vw, 56px);
+}
+
+.family__title {
+  font-size: var(--fs-13);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-3);
+  margin-block-end: 16px;
+}
+
+html[lang="ar"] .family__title {
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.family__title--soon {
+  margin-block-start: clamp(28px, 4vw, 48px);
+}
+
+.live,
+.soon {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: grid;
+  gap: 16px;
+}
+
+.live {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+}
+
+.product--live {
+  background: var(--ink);
+  color: var(--paper);
   border-radius: var(--radius-sheet);
-  animation: rise 240ms var(--ease) both;
-  animation-delay: calc(var(--i, 0) * 60ms);
-}
-
-.sector--live {
-  grid-column: span 2;
-}
-
-.sector:nth-child(2) { --i: 1; }
-.sector:nth-child(3) { --i: 2; }
-.sector:nth-child(4) { --i: 3; }
-.sector:nth-child(5) { --i: 4; }
-.sector:nth-child(6) { --i: 5; }
-
-@keyframes rise {
-  from {
-    transform: translateY(var(--rise));
-  }
-  to {
-    transform: none;
-  }
-}
-
-.sector__link {
+  overflow: hidden;
   display: grid;
-  align-content: start;
-  gap: 4px;
-  padding: 14px 16px;
-  border-radius: inherit;
-  color: inherit;
-  text-decoration: none;
-  min-inline-size: 0;
+  grid-template-rows: auto 1fr;
+  grid-template-columns: minmax(0, 1fr);
 }
 
-a.sector__link:focus-visible {
-  outline: 2px solid var(--mark);
-  outline-offset: 3px;
+.product__screen {
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: top left;
+  border-block-end: 1px solid var(--rule-ink);
+}
+
+.product__body {
+  min-inline-size: 0;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  justify-items: start;
+  padding: clamp(18px, 3vw, 28px);
+}
+
+.product__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 0;
 }
 
 .sector__brand {
   font-size: var(--fs-13);
   color: var(--text-3);
+  unicode-bidi: isolate;
 }
 
-.sector--live .sector__brand {
+.product--live .sector__brand,
+.product--live .action__kind {
   color: var(--on-ink-2);
 }
 
-.sector__name {
-  font-size: var(--fs-22);
+.product__name {
+  font-size: var(--fs-28);
   line-height: 1.15;
-  font-weight: 600;
   letter-spacing: var(--track-head);
-  overflow-wrap: anywhere;
-}
-
-.sector__line {
-  font-size: var(--fs-15);
-  line-height: 1.5;
-  margin-block: 2px 8px;
-}
-
-.sector__go {
-  margin-block-start: 8px;
-  font-size: var(--fs-15);
   font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 
-.sector__go::after {
-  display: inline-block;
-  text-decoration: none;
-}
-
-/* Two kinds of click, told apart before the click: a way out of this
-   site (arrow up and out) and a way down to the form (arrow down). */
-.sector__go--external::after {
-  content: " \2197";
-}
-
-.sector__go--contact::after {
-  content: " \2193";
-}
-
-[dir="rtl"] .sector__go--external::after {
-  transform: scaleX(-1);
-}
-
-.sector__kind {
-  font-size: var(--fs-13);
-  color: var(--text-3);
-}
-
-.sector--live .sector__kind {
+.product__line {
   color: var(--on-ink-2);
+  max-inline-size: 34em;
+  margin: 0;
 }
 
-a.sector__link:hover .sector__go {
-  text-decoration-thickness: 2px;
+.product--live .btn {
+  max-inline-size: 100%;
+  text-align: center;
+  background: var(--paper);
+  color: var(--ink);
+  margin-block-start: 8px;
+}
+
+.product--live .btn:hover {
+  background: var(--mark);
 }
 
 .chip {
-  justify-self: start;
   white-space: nowrap;
   padding: 4px 10px;
   border-radius: 999px;
@@ -219,223 +361,45 @@ html[lang="en"] .chip {
   font-size: 0.6875rem;
 }
 
-/* Live: ink, with the highlighter on its status. */
-.sector--live {
-  background: var(--ink);
-  color: var(--paper);
-}
-
-.sector--live .sector__line {
-  color: var(--on-ink-2);
-}
-
 .chip--live {
   background: var(--mark);
-}
-
-/* Coming soon: a dashed outline, a name, a status. Nothing else. */
-.sector--soon {
-  border: 1.5px dashed var(--dash);
-}
-
-.sector--soon .sector__link {
-  padding: 12px 14px;
-}
-
-.sector--soon .sector__name {
-  font-size: var(--fs-17);
-}
-
-.sector--soon .sector__line {
-  font-size: var(--fs-13);
-  line-height: 1.45;
-  color: var(--text-2);
-  margin-block: 0 4px;
 }
 
 .chip--soon {
   border: 1.5px dashed var(--dash);
   color: var(--text-2);
-  margin-block-start: 6px;
-  padding-inline: 8px;
 }
 
-/* The slab */
-.stack__base {
-  display: grid;
-  gap: 4px;
-  padding: 16px;
-  background: var(--ink);
-  color: var(--paper);
+/* Coming soon: a compact row of dashed outlines */
+.soon {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 30em) {
+  .soon {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 56em) {
+  .soon {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.product--soon {
+  border: 1.5px dashed var(--dash);
   border-radius: var(--radius-sheet);
 }
 
-.stack__kicker {
-  font-size: var(--fs-13);
-  font-weight: 600;
-  color: var(--on-ink-2);
+.product--soon {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  justify-items: start;
+  padding: 14px;
 }
 
-html[lang="en"] .stack__kicker {
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-size: 0.6875rem;
-}
-
-.stack__base p {
-  font-size: var(--fs-15);
-  line-height: 1.5;
-}
-
-/* Phone: everything stays in the first screen, so the page's own
-   button gives way to the header's. */
-@media (max-width: 639.98px) {
-  .hero .actions {
-    display: none;
-  }
-
-  .hero {
-    gap: 16px;
-  }
-
-  .sector--live .sector__link {
-    grid-template-columns: minmax(0, 1fr) auto;
-    column-gap: 12px;
-    padding: 12px 14px;
-    gap: 2px 12px;
-  }
-
-  .sector--live .sector__brand,
-  .sector--live .sector__name,
-  .sector--live .sector__line {
-    grid-column: 1 / -1;
-  }
-
-  .sector--live .sector__name {
-    font-size: var(--fs-17);
-  }
-
-  .sector--live .sector__line {
-    font-size: var(--fs-13);
-    margin-block: 0 6px;
-  }
-
-  .sector--live .chip,
-  .sector--live .sector__go {
-    margin-block: 0;
-    align-self: center;
-  }
-
-  .sector--live .sector__go {
-    justify-self: end;
-    font-size: var(--fs-13);
-  }
-
-  .sector--soon .sector__link {
-    padding: 10px 12px;
-  }
-
-  .sector--soon .sector__brand,
-  .sector--soon .sector__line {
-    display: none;
-  }
-
-  .sector--soon .chip {
-    margin-block-start: 2px;
-  }
-
-  .sector--soon .sector__go {
-    margin-block-start: 4px;
-    font-size: var(--fs-13);
-    line-height: 1.3;
-  }
-
-  .hero__text .lede {
-    display: none;
-  }
-
-  /* Read out, not shown: the action already says where it goes. */
-  .sector__kind {
-    position: absolute;
-    inline-size: 1px;
-    block-size: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-
-  .stack__base {
-    padding: 10px 14px;
-  }
-
-  .stack__base p {
-    font-size: var(--fs-13);
-  }
-}
-
-/* The narrowest phones, and large text on them: one column. */
-@media (max-width: 339.98px) {
-  .sector--soon {
-    grid-column: span 2;
-  }
-
-  .chip {
-    white-space: normal;
-  }
-}
-
-/* Tablet and up: two live blocks, then the four coming soon, in layers. */
-@media (min-width: 640px) {
-  .stack__sectors {
-    grid-template-columns: repeat(8, minmax(0, 1fr));
-  }
-
-  .sector--live {
-    grid-column: span 4;
-    min-block-size: 11.5rem;
-  }
-
-  .sector--soon {
-    grid-column: span 2;
-    min-block-size: 8.5rem;
-  }
-
-  .sector--live .sector__link {
-    padding: 18px;
-  }
-}
-
-/* Laptop and wider: text left, stack right. */
-@media (min-width: 1180px) {
-  .hero {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-    align-items: center;
-    gap: 56px;
-  }
-
-  .hero h1 {
-    font-size: clamp(2.875rem, 0.6rem + 2.8vw, 3.25rem);
-    max-inline-size: none;
-  }
-
-  html[lang="ar"] .hero h1 {
-    font-size: clamp(2.5rem, 0.6rem + 2.5vw, 3.25rem);
-    max-inline-size: none;
-  }
-
-  .sector--live .sector__name {
-    font-size: 1.375rem;
-  }
-}
-
-/* A coming-soon card says where it goes in its action and arrow; the live
-   cards, which differ (out of the site, or down to the form), say it
-   in words too. The words stay for screen readers. */
-.sector--soon .sector__kind {
-  position: absolute;
-  inline-size: 1px;
-  block-size: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+.product--soon .product__name {
+  font-size: var(--fs-17);
 }

@@ -1,0 +1,44 @@
+{
+ "url": "http://127.0.0.1:4399/ar/",
+ "runs": [
+  {
+   "lcp": 2772,
+   "fcp": 2772,
+   "cls": 0,
+   "tbt": 4069,
+   "load": 3552,
+   "kb": 1063,
+   "reqs": 19,
+   "overflow": false
+  },
+  {
+   "lcp": 2832,
+   "fcp": 2832,
+   "cls": 0,
+   "tbt": 3573,
+   "load": 3409,
+   "kb": 1063,
+   "reqs": 19,
+   "overflow": false
+  },
+  {
+   "lcp": 2536,
+   "fcp": 2536,
+   "cls": 0,
+   "tbt": 3149,
+   "load": 3550,
+   "kb": 1063,
+   "reqs": 19,
+   "overflow": false
+  }
+ ],
+ "median": {
+  "lcp": 2772,
+  "fcp": 2772,
+  "cls": 0,
+  "tbt": 3573,
+  "load": 3550,
+  "kb": 1063,
+  "reqs": 19
+ }
+}

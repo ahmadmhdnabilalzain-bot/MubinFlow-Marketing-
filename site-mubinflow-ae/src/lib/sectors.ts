@@ -11,21 +11,45 @@
 export type SectorStatus = "live" | "soon";
 
 export interface Sector {
-  id: "insurance" | "marketing" | "projects" | "legal" | "events" | "fnb";
+  id:
+    | "marketing"
+    | "insurance"
+    | "projects"
+    | "legal"
+    | "fnb"
+    | "events"
+    | "facilities"
+    | "factories";
   status: SectorStatus;
   kind: "contact" | "external";
+  /** A real screen of the product (live products only), under
+   * public/products, with its size. Shown on the card and, in the 3D
+   * scene, as the texture on the product's block. */
+  screen?: { src: string; width: number; height: number };
 }
 
 // The marketing address is a placeholder until the site exists.
 export const MARKETING_URL = "https://marketing.mubinflow.ae/";
 
 export const SECTORS: readonly Sector[] = [
-  { id: "insurance", status: "live", kind: "contact" },
-  { id: "marketing", status: "live", kind: "external" },
+  {
+    id: "marketing",
+    status: "live",
+    kind: "external",
+    screen: { src: "/products/marketing-work.webp", width: 780, height: 520 },
+  },
+  {
+    id: "insurance",
+    status: "live",
+    kind: "contact",
+    screen: { src: "/products/insurance-renewals.webp", width: 1440, height: 500 },
+  },
   { id: "projects", status: "soon", kind: "contact" },
   { id: "legal", status: "soon", kind: "contact" },
-  { id: "events", status: "soon", kind: "contact" },
   { id: "fnb", status: "soon", kind: "contact" },
+  { id: "events", status: "soon", kind: "contact" },
+  { id: "facilities", status: "soon", kind: "contact" },
+  { id: "factories", status: "soon", kind: "contact" },
 ];
 
 export type SectorId = Sector["id"];

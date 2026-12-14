@@ -292,6 +292,8 @@ test("every page: axe clean, one h1, listing meta, hreflang pair, no cookies", a
   page,
   context,
 }) => {
+  // The hero scene renders on a software GPU here, which slows every step.
+  test.setTimeout(120_000);
   for (const path of everyPage) {
     for (const width of [1280, 375]) {
       await page.setViewportSize({ width, height: 800 });
@@ -471,7 +473,7 @@ test("a module link opens that module, and a group chip filters the grid", async
   await expect(shown).toHaveAttribute("id", "module-leave");
 });
 
-test("the six sector blocks sit inside the first screen", async ({
+test("first screen: the promise and both live actions; all six products on the page", async ({
   page,
 }) => {
   for (const [width, height] of [
@@ -480,12 +482,65 @@ test("the six sector blocks sit inside the first screen", async ({
   ] as const) {
     await page.setViewportSize({ width, height });
     await open(page, "/");
-    await expect(page.locator(".sector")).toHaveCount(6);
-    for (const box of await page.locator(".sector").all()) {
+    await expect(page.locator("[data-sector]")).toHaveCount(8);
+    const h1 = await page.locator(".hero h1").boundingBox();
+    expect((h1?.y ?? Infinity) + (h1?.height ?? 0), `${width} h1`).toBeLessThanOrEqual(height);
+    const actions = page.locator(".hero .actions .btn");
+    await expect(actions).toHaveCount(2);
+    for (const box of await actions.all()) {
       const b = await box.boundingBox();
-      expect((b?.y ?? Infinity) + (b?.height ?? 0), `${width}`).toBeLessThanOrEqual(height);
+      expect((b?.y ?? Infinity) + (b?.height ?? 0), `${width} action`).toBeLessThanOrEqual(height);
     }
   }
+});
+
+test("hero scene: reduced motion keeps the still picture and loads no scene", async ({
+  browser,
+}) => {
+  const context = await browser.newContext({ reducedMotion: "reduce" });
+  const page = await context.newPage();
+  const scripts: string[] = [];
+  page.on("request", (r) => scripts.push(r.url()));
+  await page.goto("/");
+  await page.waitForTimeout(1500);
+  await expect(page.locator("[data-hero]")).not.toHaveAttribute("data-scene", "on");
+  await expect(page.locator(".scene__poster img")).toBeVisible();
+  expect(scripts.filter((u) => /world\./.test(u))).toEqual([]);
+  await context.close();
+});
+
+test("hero scene: loads after the page, behind the poster, and gives way on a slow device", async ({
+  page,
+}) => {
+  const requested: string[] = [];
+  page.on("request", (r) => requested.push(r.url()));
+  await page.goto("/");
+  const gl = await page.evaluate(() => document.createElement("canvas").getContext("webgl2") !== null);
+  test.skip(!gl, "this browser has no WebGL");
+  expect(requested.filter((u) => /world\./.test(u)), "not in the first load").toEqual([]);
+  // The scene comes after the page; a device that cannot hold the frame
+  // rate (a software GPU here) is handed back the still picture.
+  await expect.poll(() => requested.filter((u) => /world\./.test(u)).length, { timeout: 15000 }).toBeGreaterThan(0);
+  await expect(page.locator(".scene__poster img")).toBeVisible();
+});
+
+test("hero scene: forced on, the tour is tall and its caption follows the scroll", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/?scene=force");
+  const gl = await page.evaluate(() => document.createElement("canvas").getContext("webgl2") !== null);
+  test.skip(!gl, "this browser has no WebGL");
+  await expect(page.locator("[data-hero]")).toHaveAttribute("data-scene", "on", { timeout: 20000 });
+  const tour = await page.locator("[data-tour]").boundingBox();
+  expect(tour?.height ?? 0).toBeGreaterThan(800 * 2.5);
+  const first = page.locator("[data-stop][data-on]");
+  await expect(first).toHaveAttribute("data-stop", "overview");
+  await page.evaluate(() => window.scrollTo(0, 1400));
+  await expect(page.locator("[data-stop][data-on]")).not.toHaveAttribute("data-stop", "overview", { timeout: 8000 });
+  // Nothing in the scene is the only way to anything: the cards follow it.
+  await page.locator('[data-sector="marketing"]').scrollIntoViewIfNeeded();
+  await expect(page.locator('[data-sector="marketing"] a')).toBeVisible();
 });
 
 test("the language link switches between the two pages", async ({ page }) => {
@@ -496,7 +551,7 @@ test("the language link switches between the two pages", async ({ page }) => {
   await expect(page).toHaveURL(/127\.0\.0\.1:\d+\/$/);
 });
 
-test("real screens: each has text, and the hero carries no screen of its own", async ({
+test("real screens: each has text, and the module hero shows none", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
@@ -896,7 +951,7 @@ test("touch targets on a phone are at least 44 px high", async ({ page }) => {
     const short = await page.evaluate(() =>
       [
         ...document.querySelectorAll<HTMLElement>(
-          ".site-header .btn, .site-header .brand, details.menu summary, .lang, .chips label, .site-footer a, form button, .panel__close",
+          ".site-header .btn, .site-header .brand, details.menu summary, .lang, .chips label, .site-footer a, form button, .panel__close, .hero .btn, .product--live .btn",
         ),
       ]
         .filter((el) => el.offsetParent !== null)
@@ -966,8 +1021,9 @@ test("page weight: the first load on a phone stays inside the budget", async ({ 
       const body = await response.body().catch(() => null);
       if (body !== null) bytes += body.byteLength;
     });
-    await page.goto(path, { waitUntil: "networkidle" });
-    await page.waitForTimeout(300);
+    // Counted up to the load event: the 3D scene is fetched after it, on
+    // idle, and never counts toward the first load.
+    await page.goto(path, { waitUntil: "load" });
     // The local server does not compress, so this counts more than a
     // visitor downloads: the budget is met with room to spare.
     expect(Math.round(bytes / 1024), `${path}: ${Math.round(bytes / 1024)} kB`).toBeLessThanOrEqual(
@@ -1015,13 +1071,17 @@ test("sector cards: marketing leaves the site, every other one opens the form wi
   const marketing = page.locator('[data-sector="marketing"] a');
   await expect(marketing).toHaveAttribute("href", /^https:\/\/marketing\./);
   await expect(marketing).toHaveAttribute("rel", "noopener");
-  for (const id of ["insurance", "projects", "legal", "events", "fnb"]) {
-    await expect(page.locator(`[data-sector="${id}"] a`)).toHaveAttribute(
-      "href",
-      `/?product=${id}#contact`,
-    );
+  await expect(page.locator('[data-sector="insurance"] a')).toHaveAttribute(
+    "href",
+    "/?product=insurance#contact",
+  );
+  // Coming-soon cards are a name and a mark: no link, no button.
+  for (const id of ["projects", "legal", "events", "fnb", "facilities", "factories"]) {
+    const card = page.locator(`[data-sector="${id}"]`);
+    await expect(card, id).toContainText("Coming soon");
+    await expect(card.locator("a, button"), id).toHaveCount(0);
   }
-  await page.locator('[data-sector="legal"] a').click();
+  await page.goto("/?product=legal#contact");
   await expect(page.locator("#c-product")).toHaveValue("legal");
   await expect(page.locator("[data-soon-note]")).toBeVisible();
   await page.goto("/?product=insurance#contact");
@@ -1031,5 +1091,7 @@ test("sector cards: marketing leaves the site, every other one opens the form wi
   await expect(page.locator("#c-product")).toHaveValue("fnb");
   // An unknown product is ignored, not trusted.
   await page.goto("/?product=marketing#contact");
+  await expect(page.locator("#c-product")).toHaveValue("marketing");
+  await page.goto("/?product=hr#contact");
   await expect(page.locator("#c-product")).toHaveValue("");
 });

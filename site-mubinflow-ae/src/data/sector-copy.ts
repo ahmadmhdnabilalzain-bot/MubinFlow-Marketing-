@@ -2,9 +2,10 @@
  * The words for each sector product, in one place, so the final copy
  * can be swapped here and nowhere else. PLACEHOLDER: written by the web
  * developer from the owner's rulings (LEDGER 4ih, 4ij); a copywriter's
- * final options replace the `line` of each. Rules: one sentence each; a
- * coming-soon product states its scope and nothing else (no date, no
- * price, no feature list). Arabic needs the Arabic editor.
+ * final options replace the `line` of each. Rules (LEDGER 4is): a live
+ * product gets one fair sentence of what it does today, no superlative
+ * and no promise; a coming-soon product is its name and a "Coming soon"
+ * mark and nothing else (no line, no action, no date, no price).
  *
  * name   the sector, shown after "MubinFlow"
  * line   one sentence on what the product is
@@ -12,91 +13,62 @@
  */
 export interface SectorCopy {
   name: string;
-  line: string;
-  action: string;
+  /** Live products only. */
+  line?: string;
+  /** Live products only. */
+  action?: string;
 }
 
-type Ids = "insurance" | "marketing" | "projects" | "legal" | "events" | "fnb";
+type Ids = import("../lib/sectors").SectorId;
+const soon = (name: string): SectorCopy => ({ name });
 
 export const SECTOR_COPY: Record<"en" | "ar", Record<Ids, SectorCopy>> = {
   en: {
-    insurance: {
-      name: "Insurance Broker",
-      line:
-        "The all-in-one system for UAE insurance brokers.",
-      action: "Book a demo",
-    },
     marketing: {
       name: "Marketing",
       line:
-        "Social, search, ads, logos and websites, made by AI agents and " +
-        "approved by you.",
-      action: "Open MubinFlow Marketing",
+        "AI specialists make your social posts, ads, logos, websites and " +
+        "SEO and GEO content (being found on Google and named in AI " +
+        "answers). You approve every piece before it is used.",
+      action: "Start",
     },
-    projects: {
-      name: "Projects",
+    insurance: {
+      name: "Insurance Brokers",
       line:
-        "The all-in-one system for construction projects, from tender to " +
-        "the end of the defects liability period.",
-      action: "Request early access",
+        "Client records, renewal reminders, quotations from several " +
+        "insurers, premiums, commissions and claims, in one system for " +
+        "UAE insurance brokers.",
+      action: "Book a demo",
     },
-    legal: {
-      name: "Legal",
-      line:
-        "The all-in-one system for law offices: cases, court follow-up and CRM.",
-      action: "Request early access",
-    },
-    events: {
-      name: "Event Management",
-      line: "Everything an events business needs, in one system.",
-      action: "Request early access",
-    },
-    fnb: {
-      name: "F&B",
-      line:
-        "Everything a venue needs: ERP, CRM, table bookings, customer " +
-        "service and purchasing.",
-      action: "Request early access",
-    },
+    projects: soon("Projects Management"),
+    legal: soon("Legal"),
+    fnb: soon("F&B"),
+    events: soon("Event Management"),
+    facilities: soon("Facilities Management"),
+    factories: soon("Factories"),
   },
   ar: {
-    insurance: {
-      name: "وسطاء التأمين",
-      line:
-        "النظام المتكامل لوسطاء التأمين في الإمارات",
-      action: "طلب عرض توضيحي",
-    },
     marketing: {
       name: "التسويق",
       line:
-        "منصات التواصل والبحث والإعلانات والشعارات والمواقع، ينفذها " +
-        "وكلاء الذكاء الاصطناعي وتعتمدها أنت",
-      action: "فتح MubinFlow للتسويق",
+        "متخصصو الذكاء الاصطناعي يعدّون منشوراتك وإعلاناتك وشعاراتك " +
+        "ومواقعك ومحتوى SEO وGEO (الظهور في جوجل وفي إجابات الذكاء " +
+        "الاصطناعي). وأنت تعتمد كل عمل قبل استخدامه",
+      action: "ابدأ",
     },
-    projects: {
-      name: "المشاريع",
+    insurance: {
+      name: "وسطاء التأمين",
       line:
-        "النظام المتكامل لمشاريع البناء، من المناقصة حتى نهاية فترة " +
-        "مسؤولية العيوب.",
-      action: "طلب وصول مبكر",
+        "سجلات العملاء، وتذكيرات التجديد، وعروض الأسعار من عدة شركات " +
+        "تأمين، والأقساط، والعمولات، والمطالبات، في نظام واحد لوسطاء " +
+        "التأمين في الإمارات",
+      action: "طلب عرض توضيحي",
     },
-    legal: {
-      name: "القانون",
-      line:
-        "النظام المتكامل للمكاتب القانونية: القضايا، ومتابعة المحاكم، وإدارة العملاء",
-      action: "طلب وصول مبكر",
-    },
-    events: {
-      name: "إدارة الفعاليات",
-      line: "كل ما تحتاجه شركة الفعاليات، في نظام واحد",
-      action: "طلب وصول مبكر",
-    },
-    fnb: {
-      name: "الأغذية والمشروبات",
-      line:
-        "كل ما تحتاجه المنشأة: تخطيط الموارد، وإدارة العملاء، وحجز " +
-        "الطاولات، وخدمة العملاء، والمشتريات",
-      action: "طلب وصول مبكر",
-    },
+    projects: soon("إدارة المشاريع"),
+    legal: soon("القانون"),
+    fnb: soon("الأغذية والمشروبات"),
+    events: soon("إدارة الفعاليات"),
+    facilities: soon("إدارة المرافق"),
+    factories: soon("المصانع"),
   },
 };

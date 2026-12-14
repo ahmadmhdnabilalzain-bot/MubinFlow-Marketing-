@@ -23,11 +23,11 @@ export const en = {
     otherLang: "ar",
   },
   hero: {
-    title: "One brand. A system for each UAE sector.",
-    mark: "each UAE sector",
+    title: "One system for your whole business.",
+    mark: "your whole business",
     lede:
-      "All-in-one systems for UAE business, one for every sector. Here " +
-      "is what is live and what is coming.",
+      "MubinFlow is a family of all-in-one systems, one for every UAE " +
+      "sector. Two are live today and more are coming.",
     cta:
       "Book a demo",
     peek: "See every line worked out",
@@ -37,6 +37,13 @@ export const en = {
     brand: "MubinFlow",
     foundation: "One platform",
     foundationLine: "Every MubinFlow product is built on the same platform.",
+    live: "Live today",
+    soonTitle: "Coming soon",
+    tour: {
+      overview: "A family of systems, one for each sector",
+      soon: "More sectors are coming",
+      scroll: "Scroll to tour the family",
+    },
     status: {
       live: "Live",
       soon: "Coming soon",
@@ -224,10 +231,10 @@ export const en = {
       },
       tax: {
         name: "Tax",
-        tag: "VAT 201 and corporate tax worksheets",
+        tag: "Corporate tax worksheets",
         text:
-          "Prepares the VAT 201 figures and a corporate tax worksheet from " +
-          "the books, and checks invoices for e-invoicing readiness.",
+          "Prepares a corporate tax worksheet from the books, and checks " +
+          "invoices for e-invoicing readiness.",
         detail: "It prepares worksheets. Filing stays with you or your accountant.",
       },
       sales: {
@@ -506,10 +513,9 @@ export const en = {
         "English and Arabic string catalogues",
       ],
       [
-        "VAT and corporate tax",
-        "The VAT 201 boxes and a corporate tax worksheet, prepared from " +
-          "the books.",
-        "Rule packs for UAE VAT and corporate tax",
+        "Corporate tax",
+        "A corporate tax worksheet, prepared from the books.",
+        "Rule packs for UAE corporate tax",
       ],
       [
         "E-invoicing readiness",
@@ -599,8 +605,8 @@ export const en = {
             "Yes, with pay for unused leave, each on its own line and each explained. The rules come from Federal Decree-Law 33 of 2021, with the article cited.",
           ],
           [
-            "Does it handle VAT and corporate tax?",
-            "It prepares the VAT 201 figures and a corporate tax worksheet from the books.",
+            "Does it handle corporate tax?",
+            "It prepares a corporate tax worksheet from the books.",
           ],
           [
             "What about e-invoicing?",

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { parsePayload } from "../../../workers/contact-sender/src/payload";
+import { PRODUCTS } from "../../../src/lib/contact";
 
 const base = {
   name: "Sara",
@@ -56,5 +57,22 @@ describe("parsePayload", () => {
 
   it("rejects a message with missing fields", () => {
     expect(parsePayload({})).toEqual({ ok: false, error: "invalid-message" });
+  });
+});
+
+describe("parsePayload product", () => {
+  it("accepts every product, including the two newest", () => {
+    for (const product of [...PRODUCTS, "facilities", "factories"]) {
+      expect(parsePayload({ ...base, product })).toMatchObject({
+        ok: true,
+        value: { product },
+      });
+    }
+  });
+
+  it("refuses a product it does not know", () => {
+    for (const product of ["hr", "payroll", "<b>"]) {
+      expect(parsePayload({ ...base, product }).ok, product).toBe(false);
+    }
   });
 });

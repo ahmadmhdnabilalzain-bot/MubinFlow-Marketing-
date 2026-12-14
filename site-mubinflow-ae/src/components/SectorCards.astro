@@ -1,0 +1,74 @@
+---
+import type { Dict } from "../i18n";
+import { SECTORS, sectorHref } from "../lib/sectors";
+
+interface Props {
+  t: Dict;
+}
+const { t } = Astro.props;
+const live = SECTORS.filter((s) => s.status === "live");
+const soon = SECTORS.filter((s) => s.status === "soon");
+---
+
+<div class="wrap family">
+  <h2 class="family__title">{t.stack.live}</h2>
+  <ul class="live">
+    {
+      live.map((s) => {
+        const c = t.sectors[s.id];
+        return (
+          <li class="product product--live" data-sector={s.id}>
+            {s.screen && (
+              <img
+                class="product__screen"
+                src={s.screen.src}
+                width={s.screen.width}
+                height={s.screen.height}
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+            )}
+            <div class="product__body">
+              <p class="product__brand">
+                <span class="sector__brand">{t.stack.brand}</span>
+                <span class="chip chip--live">{t.stack.status.live}</span>
+              </p>
+              <h3 class="product__name">{c.name}</h3>
+              <p class="product__line">{c.line}</p>
+              <a
+                class="btn btn--solid"
+                href={sectorHref(s, t.lang)}
+                {...(s.kind === "external" ? { rel: "noopener" } : {})}
+              >
+                {c.action}<span class={`go go--${s.kind}`} aria-hidden="true"></span>
+              </a>
+              <span class="action__kind">{t.stack.kinds[s.kind]}</span>
+            </div>
+          </li>
+        );
+      })
+    }
+  </ul>
+  {
+    soon.length > 0 && (
+      <>
+        <h2 class="family__title family__title--soon">{t.stack.soonTitle}</h2>
+        <ul class="soon">
+          {soon.map((s) => {
+            const c = t.sectors[s.id];
+            return (
+              <li class="product product--soon" data-sector={s.id}>
+                <span class="product__brand">
+                  <span class="sector__brand">{t.stack.brand}</span>
+                  <span class="chip chip--soon">{t.stack.status.soon}</span>
+                </span>
+                <strong class="product__name">{c.name}</strong>
+              </li>
+            );
+          })}
+        </ul>
+      </>
+    )
+  }
+</div>
