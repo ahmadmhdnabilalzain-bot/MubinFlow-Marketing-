@@ -4898,3 +4898,12 @@ The owner's words are in
   and the account manager instead of an answer. The agent never
   answers its own replies (loop guard). Target: an answer within 15
   minutes, any hour.
+
+### 4hs. Hosting at AED 500 a year (owner, 14 Dec)
+
+- **Owner**: when the agency hosts a client's website, it charges
+  AED 500 a year, on Cloudflare (closes the open question in 4ho).
+- **Decided**: the price covers the lean plan (about AED 220 a
+  year, margin about 56%). A site that needs the Pro plan costs
+  about AED 1,100 a year, so it is quoted on its own line and never
+  sold at AED 500. The domain name is the client's cost.
