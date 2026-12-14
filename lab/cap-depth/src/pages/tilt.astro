@@ -1,16 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
 import '../styles/tilt.css';
-// Neutral demo passes; `art` picks a pure-CSS illustration in tilt.css.
+// Neutral demo passes; each card shows a crop of a real Blender render.
 const cards = [
-  { art: 'dune', label: 'Pass 01 / desert', title: 'Dune Pass',
-    note: 'Sunrise drives and quiet camps.' },
-  { art: 'marina', label: 'Pass 02 / water', title: 'Marina Pass',
-    note: 'Evening sailing and the skyline.' },
-  { art: 'oasis', label: 'Pass 03 / green', title: 'Oasis Pass',
-    note: 'Palms, shade and slow mornings.' },
-  { art: 'dusk', label: 'Pass 04 / night', title: 'Dusk Pass',
-    note: 'Rooftops after the heat has gone.' },
+  { img: '/art/card-1.webp', label: 'Pass 01 / crest',
+    title: 'Crest Pass', note: 'First light along the dune line.' },
+  { img: '/art/card-2.webp', label: 'Pass 02 / range',
+    title: 'Range Pass', note: 'The far ridge, seen through haze.' },
+  { img: '/art/card-3.webp', label: 'Pass 03 / shadow',
+    title: 'Shadow Pass', note: 'Long shade across open sand.' },
+  { img: '/art/card-4.webp', label: 'Pass 04 / horizon',
+    title: 'Horizon Pass', note: 'The sky as the day closes.' },
 ];
 ---
 <Base title="Tilt cards">
@@ -24,7 +24,7 @@ const cards = [
     <ul class="grid">
       {cards.map((c) => (
         <li>
-          <a class="card" href="#" data-art={c.art} data-tilt>
+          <a class="card" href="#" data-tilt style={`--img:url(${c.img})`}>
             <span class="face">
               <span class="art" aria-hidden="true"></span>
               <span class="sheen" aria-hidden="true"></span>

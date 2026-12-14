@@ -1,4 +1,4 @@
-// Rasterise an SVG layer at a chosen width into a CanvasTexture, so the
+// Decode a rendered WebP plate at a chosen width into a CanvasTexture, so the
 // phone tier can ask for 1024 px and desktop for 2048 px of the same art.
 import { CanvasTexture, LinearFilter, SRGBColorSpace } from 'three';
 import { ART_RATIO } from './layers';
@@ -13,7 +13,7 @@ function load(url: string): Promise<HTMLImageElement> {
 }
 
 export async function layerTexture(name: string, width: number) {
-  const img = await load(`/layers/${name}.svg`);
+  const img = await load(`/art/${name}.webp`);
   const canvas = document.createElement('canvas');
   canvas.width = width;
   canvas.height = Math.round(width / ART_RATIO);

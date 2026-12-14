@@ -19,6 +19,30 @@ When you need X, read from the line of Y. Lab: `lab/cap-depth/`
 - Rule: start in CSS. Move to WebGL only for a named effect CSS
   cannot draw, and keep the CSS stack as the poster.
 
+## Make the art real first: Blender depth plates
+
+Hand-drawn SVG shapes were tried first and rejected as placeholder
+art. The plates are now Blender (bpy, `pip install bpy`) renders:
+
+- `tools/blender/terrain.py`: numpy height fields (sharp-crested
+  dunes, ridged range). `scene.py`: one mesh per depth band (mount,
+  far, mid, near, fore), sky from the Sky Texture node (multiple
+  scattering), sand with a wave-ripple bump, Cycles on CPU.
+- Plates: for each band only that mesh is visible to the camera
+  (`visible_camera=False` on the rest keeps their shadows), film
+  transparent. Each plate therefore holds real content and real
+  light, and stacking them leaves no holes when the camera moves.
+  A huge floor plane rides with the deepest plate so gaps show sand,
+  never sky.
+- `tools/compose.py` grades (warm) and adds depth haze per plate
+  (mount 62 percent to fore 0), writes WebP: six plates 14-114 KB
+  each at 1920x1080. Total render time on 4 CPUs: about 6 minutes at
+  64 samples with the denoiser.
+- Tilt card art is four crops of the same full render.
+- Tuned: sun 8.5 degrees up, backlit from the left (rotation -25),
+  exposure -0.55, AgX Punchy. A sun near 6 degrees flattened the
+  sand to one tone: raking shadows need about 8-12 degrees.
+
 ## Technique 1: CSS-only multi-plane (`/css-depth`)
 
 One sticky stage with `perspective: 900px`. Each layer sits at
@@ -45,14 +69,13 @@ perspective then separates the planes. Optional layer: the page is
 complete without it. Text at its own `translateZ` (title +140px,
 tags -380..+60px) gives type depth against the art.
 
-Tuned: 8 planes, step 100px, perspective 900px, dolly 430px, pointer
+Tuned: 6 planes, step 100px, perspective 900px, dolly 430px, pointer
 3deg and 2.2deg, ease 0.35s, layers oversized 120% so edges never
-show. Haze plane (soft white-to-pink band) between the planes is the
-cheapest depth cue: add one per 3 planes.
+show. Baked haze per plate (see above) is the cheapest depth cue.
 
 ## Technique 2: R3F in an Astro island (`/r3f-depth`)
 
-Same art, same table of depths (`components/layers.ts`). Mount with
+Same plates, same table of depths (`components/layers.ts`). Mount with
 `client:only="react"` (no server render for WebGL) [S39503]. The page
 draws a flat poster of the same layers underneath, so first paint is
 never empty; the canvas fades in on `onCreated`.
@@ -66,12 +89,12 @@ never empty; the canvas fades in on `onCreated`.
 - Depth of field (`Focus.tsx`): `DepthOfField` with `bokehScale 3.2`,
   focus range 9 world units; each frame set
   `circleOfConfusionMaterial.worldFocusDistance = cam.z - focusZ`,
-  focusZ sliding -21 -> -9 (rack focus from skyline to dunes) [S39502].
+  focusZ sliding -23 -> -9 (rack focus from range to dunes) [S39502].
 - Cut-out planes use `alphaTest 0.5` so they write depth (DoF reads
   it); glow planes are `transparent`, `depthWrite=false`. Without
   depth writes the blur treats them as empty sky.
-- Textures: SVG rasterised to a canvas at 2048 px (desktop) or 1024
-  px (phone), `generateMipmaps=false`: 8 layers cost about 75 MB at
+- Textures: WebP drawn to a canvas at 2048 px (desktop) or 1024 px
+  (phone), `generateMipmaps=false`: 6 layers cost about 55 MB at
   2048, so pick the width by tier.
 - Camera near 1, far 70: a wide near/far range wrecks depth precision
   and the blur steps.
@@ -98,8 +121,9 @@ perspective 900px, spring omega 14, loop stops once settled.
 
 ## Pitfalls hit
 
-- SVG layers need `width` and `height` attributes or a canvas draw
-  rasterises them at 300x150 and looks blurred.
+- Dark text on pale sand: the first cream title was unreadable on
+  the render. Text over art takes an ink token (`--on-art`).
+- Gaps between Blender bands showed bright sky: add a deep floor.
 - Title at 12vw was cut at the left once `translateZ(140px)` scaled
   it 1.18x: size type for its scaled width.
 - `alphaToCoverage` helps edges only with MSAA (composer
@@ -110,12 +134,18 @@ perspective 900px, spring omega 14, loop stops once settled.
   for the sheen.
 - Headless SwiftShader renders R3F slowly: allow 30 s per shot.
 
+## Never-list notes
+
+Grain overlay on every ground; no icon grids; staggered, non-identical
+tilt cards; motion is transform and opacity only; hover is a lit
+highlight with tilt, not a fade.
+
 ## Evidence and honest gap
 
 Reference [S39500] shows lit 3D objects, a different class of image
 from this layered landscape. What matches: overlapping planes at
 distinct depths, a focal plane that changes, pointer response. What
 is missing: modelled 3D objects, real-time lighting and material
-variety, scene transitions. The stills here are clean, flat-art
-depth, not the reference's rendered realism. Tier-1 realism needs the
+variety, scene transitions. The renders are real but plain: smooth
+procedural terrain, no vegetation or props, plasticky rock. Tier-1 realism needs the
 3D recipes (`3d-*.md`) on top of this rig.

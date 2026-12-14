@@ -2,7 +2,7 @@
 .r3f-scene { position: relative; height: 320svh; }
 .r3f-stage {
   position: sticky; top: 0; height: 100svh; overflow: hidden;
-  background: #17163a;
+  background: #c9a98a;
 }
 .poster, .poster img {
   position: absolute; inset: 0; width: 100%; height: 100%;
@@ -21,13 +21,14 @@ html[data-webgl="ready"] .r3f-canvas { opacity: 1; }
   margin: 0; font-size: clamp(44px, 9.4vw, 160px); line-height: 0.88;
   letter-spacing: -0.045em;
 }
-.r3f-copy p { margin: 0; max-width: 40ch; color: var(--ink); opacity: 0.85; }
+.r3f-copy { color: var(--on-art); }
+.r3f-copy p { margin: 0; max-width: 40ch; opacity: 0.9; }
 .hud {
   position: absolute; right: var(--gutter); bottom: 4svh; display: flex;
-  gap: 18px; color: var(--ink); opacity: 0.8;
+  gap: 18px; color: var(--on-art); opacity: 0.85;
 }
-.hud span::before { content: "["; color: var(--accent); margin-right: 6px; }
-.hud span::after { content: "]"; color: var(--accent); margin-left: 6px; }
+.hud span::before { content: "["; color: var(--on-art-accent); margin-right: 6px; }
+.hud span::after { content: "]"; color: var(--on-art-accent); margin-left: 6px; }
 
 @supports (animation-timeline: scroll()) {
   .r3f-copy { animation: copy-out linear both;

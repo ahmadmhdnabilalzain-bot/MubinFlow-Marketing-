@@ -1,9 +1,11 @@
 /* One accent on a dusk ground. System fonts only (no bundled files). */
 :root {
-  --ground: #0e0a1a;
+  --ground: #130c08;
   --ink: #f6ead8;
-  --muted: #b9a5c4;
+  --muted: #cdb49c;
   --accent: #ffb978;
+  --on-art: #26140b; /* text over the sand renders */
+  --on-art-accent: #8a3410;
   --sans: ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --gutter: clamp(16px, 4vw, 56px);

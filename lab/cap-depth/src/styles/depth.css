@@ -8,7 +8,7 @@
 .scene { --p: 900px; --step: 100px; position: relative; height: 340svh; }
 .pin {
   position: sticky; top: 0; height: 100svh; overflow: hidden;
-  perspective: var(--p); perspective-origin: 50% 46%; background: #17163a;
+  perspective: var(--p); perspective-origin: 50% 46%; background: #c9a98a;
 }
 .rig {
   position: absolute; inset: 0; transform-style: preserve-3d;
@@ -27,16 +27,16 @@
 .copy { position: absolute; inset: 0; transform-style: preserve-3d; }
 .title {
   position: absolute; left: var(--gutter); right: var(--gutter);
-  bottom: 18svh; margin: 0; font-weight: 700; letter-spacing: -0.045em;
-  font-size: clamp(44px, 9.4vw, 160px); line-height: 0.86; color: var(--ink);
-  transform: translateZ(140px);
+  bottom: 18svh; margin: 0; padding-left: 3vw; font-weight: 700; letter-spacing: -0.045em;
+  font-size: clamp(44px, 9.4vw, 160px); line-height: 0.86;
+  color: var(--on-art); transform: translateZ(70px);
 }
 .tag {
-  position: absolute; color: var(--ink); opacity: 0.85; white-space: nowrap;
+  position: absolute; color: var(--on-art); opacity: 0.9; white-space: nowrap;
   transform: translateZ(calc(var(--z, 0) * 1px));
 }
-.tag::before { content: "["; color: var(--accent); margin-right: 6px; }
-.tag::after { content: "]"; color: var(--accent); margin-left: 6px; }
+.tag::before { content: "["; color: var(--on-art-accent); margin-right: 6px; }
+.tag::after { content: "]"; color: var(--on-art-accent); margin-left: 6px; }
 .hint { left: var(--gutter); bottom: 5svh; --z: 160; }
 
 @supports (animation-timeline: scroll()) {
@@ -72,9 +72,5 @@
 
 @media (max-width: 700px) {
   .layer { object-position: 62% 100%; }
-  .tag {
-    font-size: 9px; left: var(--gutter) !important;
-    right: auto !important;
-  }
-  .tag:nth-of-type(2) { top: 16svh !important; }
+  .tag:not(.hint) { display: none; } /* labels crowd a phone frame */
 }

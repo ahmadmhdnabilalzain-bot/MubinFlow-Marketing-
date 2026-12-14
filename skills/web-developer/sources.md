@@ -7069,3 +7069,12 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - retrieved: 2026-12-14
 - tier: P
 - supports: client:only for WebGL components (no server render)
+## S39504
+- title: Blender Python API (bpy) and Cycles
+- publisher: Blender Foundation
+- url: https://docs.blender.org/api/current/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: bpy as a pip module, Cycles visible_camera ray flag, Sky
+  Texture node, film transparent, OpenImageDenoise
