@@ -14,7 +14,10 @@ another role's) before sign-off.
       flagged with before and after.
 - [ ] Campaign, source and medium values normalised to lower case
       before campaigns are compared
-      ([case check](../frameworks/reporting-tool-limits.md)).
+      ([case check](../frameworks/reporting-tool-limits.md)), and the
+      check's result stands as its own finding.
+- [ ] No user count is a sum of rows or days
+      ([users are not additive](../frameworks/reporting-tool-limits.md)).
 - [ ] Time windows equal length; holidays aligned.
 - [ ] Platform-reported and analytics results labelled apart.
 - [ ] Lagged outcomes flagged; the last days not over-read.

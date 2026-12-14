@@ -8,11 +8,11 @@ you choose how to build or cite a report.
 
 - Blend: up to 5 distinct data sources and up to 5 tables. Joins:
   inner, left, right, full outer, cross; union returns distinct rows
-  and drops duplicates [S37303].
+  and drops duplicates [S37303][S39703].
 - Extract: up to 100 MB (larger fails with an error) and up to
-  750,000 rows (more are truncated) [S37302].
+  750,000 rows (more are truncated) [S37302][S39702].
 - Refresh, fixed at 12 hours: Google Ads, Search Console, Campaign
-  Manager 360, YouTube Analytics [S37301].
+  Manager 360, YouTube Analytics [S37301][S39704].
 - Refresh, Google Analytics: 1, 4 or 12 hours; the default is 12
   [S37301].
 - Refresh, BigQuery, Redshift, Spanner: every 1 to 50 minutes or 1 to
@@ -70,26 +70,53 @@ against the table.
 Availability by language or account type was not on the pages read;
 write "availability not confirmed" rather than guess.
 
-## Campaign case check
+Start dates of the Search Console AI-feature report and filter, with
+the help-page date: [Search Console
+API](../../google-data/search-console-api.md) (the `generativeAi` scope).
+Quote that file's date; do not copy it.
 
-Run before any comparison of campaigns, sources or mediums. Method
-and normalisation rule:
-[UTM convention](../../measurement/utm-convention.md)
-(UTM values are case sensitive, so `Facebook` and `facebook` are two
-rows); data imports, de-duplication and attribution windows:
-the G1 files in [measurement](../../measurement/SKILL.md) and
-[GA4 BigQuery and API](../../measurement/ga4-bigquery-and-api.md);
-Meta insights limits:
-[platform-specs API limits](../../platform-specs/api-limits.md).
+## Facts held in the shared packs (link, do not copy)
 
-1. Export campaign, source and medium with sessions and spend.
+- Imported events failing or passing checks (validation messages and
+  the processing metrics after an upload): [offline events to
+  GA4](../../measurement/offline-events-to-ga4.md), "Limits and
+  validation", and [import and
+  de-duplication](../../measurement/ga4-import-and-dedup.md).
+- A row that cannot be attributed (the imported value as GA4
+  spells it): the same two files, "Labels". Quote it as that file
+  spells it.
+- Dashboard card limits in the reporting tools: the G1 files in
+  [measurement](../../measurement/SKILL.md); this file holds only
+  the Data Studio limits above.
+
+## Campaign case check: a finding in its own right
+
+Run it on every weekly analysis and every monthly report, before
+any comparison of campaigns, sources or mediums, and write its
+result into the report as its own finding, even when nothing is
+split ("Case check run: no split rows"). It is never a footnote.
+Parameter values are case sensitive [S39700]: `Facebook` and
+`facebook` are two rows. Method and normalisation rule:
+[UTM convention](../../measurement/utm-convention.md) and [UTM
+case](../../measurement/utm-case-normalisation.md); data imports,
+de-duplication and attribution windows: the G1 files in
+[measurement](../../measurement/SKILL.md) and [GA4 BigQuery and
+API](../../measurement/ga4-bigquery-and-api.md); Meta insights
+limits: [platform-specs API limits](../../platform-specs/api-limits.md).
+
+1. Export campaign, source and medium with sessions, spend and the
+   outcome (purchases, leads) for the report window.
 2. Make a key column: lowercase, trim spaces, one separator.
 3. Group by the key. Any key with two or more raw spellings is a
    split row.
-4. Sum the split rows and compare against the raw totals; the total
+4. Sum the split rows and compare against the raw totals; each total
    must not change.
-5. Report on the merged key; list the raw spellings in the appendix
-   and send the fix (lowercase links) to the owner of the tags.
+5. Write the finding: the raw spellings, the merged row, the metric
+   that changes (cost per outcome, outcome count, rank) and the
+   decision it changes. Report on the merged key; list the raw
+   spellings in the appendix and send the fix (lowercase links) to
+   the owner of the tags.
+6. If no key splits, write the one-line "run, no split rows" result.
 
 ### Worked case (illustrative figures)
 
@@ -102,3 +129,36 @@ the conversion count if only one row carries the purchases. If
 `spring_sale` holds all 60 purchases, raw cost per purchase reads AED
 116.67 on one row and undefined on the other; merged it is AED 166.67.
 The first figure would have led to a wrong budget move.
+
+Finding as written: "Split campaign rows: `Spring_Sale` and
+`spring_sale` are one campaign. Merged: 4,000 sessions, AED 10,000,
+60 purchases, AED 166.67 a purchase (the raw row read AED 116.67).
+Effect: the budget move proposed on the raw row is withdrawn. Fix:
+lowercase links; owner: tag owner; date: next release. Old rows stay
+split for this period."
+
+## Users are not additive
+
+Total users is "the number of unique users who triggered any event
+in the specified date range" [S39701]. A user seen on two days, or
+in two rows (two campaigns, two channels), is one user in the
+range total and two in the sum of rows.
+
+1. Find every user figure that was built by adding rows or days
+   (weekly users from seven daily users; users for a channel list
+   from the rows). If one exists, it is not a user count.
+2. Re-query the user count for the whole window with the dimension
+   removed (or the one dimension value alone), and use that figure.
+3. Sessions, events, spend and revenue may be summed across rows
+   and days; users, new users and active users may not.
+4. Where only rows exist, label the sum "sum of daily users, not
+   unique users" and give no per-user rate from it.
+5. After any change of window, re-run the query; never scale a
+   shorter window's users.
+
+Worked case (illustrative): a clinic's site has 3 channel rows with
+users 5,200, 3,100 and 1,900. The sum is 10,200. The whole-window
+query reports 8,400 total users, because 1,800 people arrived through
+more than one channel. Revenue AED 84,000 gives AED 10.00 a user on
+the right count, not AED 8.24 on the sum, which understates the
+value of each user by 18%.

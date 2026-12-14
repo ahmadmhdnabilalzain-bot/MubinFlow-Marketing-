@@ -17,6 +17,11 @@ state-change dates.
 1. **Check data health first.** Run the daily-use tests in
    [data quality checks](../frameworks/data-quality-checks.md). Done
    when all pass or each failure is a caveat.
+1a. **Run the case check every week.** Run the [campaign case
+   check](../frameworks/reporting-tool-limits.md) and write it as a
+   finding of its own, or "run, no split rows". Then run the [users
+   are not additive](../frameworks/reporting-tool-limits.md) check on
+   every user figure. Done when both results are in the report.
 2. **Fix the comparison.** Week against the prior week, the same week
    last year if holidays align, and the four-week mean (a stopgap for
    control limits; widen to eight weeks once they exist). Use
