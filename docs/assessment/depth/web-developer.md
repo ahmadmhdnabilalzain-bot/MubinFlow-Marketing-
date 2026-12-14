@@ -192,3 +192,18 @@ Line format: `before>after path - what is missing`.
 Still at 0 or 1 after D29: SKILL.md (at the 250-line cap) and three
 examples that mirror templates and cannot carry a Choosing section.
 Still at 0 or 1 after D4: 79 files (lines above ending 0 or 1).
+
+## D42 (2026-12-14): vendor settings read today
+
+Shopify, Google Analytics, Tag Manager and Cloudflare pages read; ids
+S16100 to S16118. Pages unreadable: Shopify Payments supported
+countries (403), Google Cloud locations (no UAE name found, so a
+negative reading), Azure restricted-region marker (not tied to a
+region).
+
+- 2>3 library/j10/edge-caching.md - Polish plan list unverified
+- 2>2 playbooks/shopify-store-setup.md - Payments and Markets unread
+- 2>2 tools.md - Meta and other tool lines not re-read
+- 2>2 playbooks/tracking-implementation.md - ad platform lines not read
+- 2>2 uae.md - no UAE host plan limits named; none read
+- 2>2 library/f4/shopify-liquid-hydrogen.md - Hydrogen versions unread

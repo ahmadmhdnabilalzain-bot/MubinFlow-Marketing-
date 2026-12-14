@@ -66,7 +66,9 @@ Read from Shopify's own pages on 2026-12-14.
    Done when a test cart shows the VAT-inclusive total. See
    [UAE commerce](../frameworks/gulf-commerce.md).
 2. **Payments**: Shopify Payments lists the United Arab Emirates among
-   supported countries [S79]; add pay-later and COD per UAE commerce.
+   supported countries [S79] (the page refused an automated read
+   on 2026-12-14; the 2026-12-06 reading stands [unverified]); add pay-later
+   and COD per UAE commerce.
    Done when each method completes a test order.
 3. **Theme.** Start from a maintained theme; duplicate the live theme
    before editing; work in a development theme via the CLI:
