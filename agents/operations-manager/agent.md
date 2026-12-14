@@ -766,7 +766,8 @@ For every task:
   - client approval: always
   - needs first: nothing
   - hands off to: `account-manager`, `managing-director` (one Hand-off row for
-    each)
+    each, and no other; the signer and reviewers are reached by the sign-off
+    route, not a Hand-off row)
   - feeds: none
   - released: yes, a person releases this kind of document
 - `resource-confirmation`: Resources confirmed for a client: people, hours,
@@ -778,7 +779,8 @@ For every task:
   - needs first: `proposal` (draft); `client-brief` (signed-off);
     `access-checklist` (signed-off); `onboarding-pack` (signed-off)
   - hands off to: `project-manager`, `account-manager`, `managing-director` (one
-    Hand-off row for each)
+    Hand-off row for each, and no other; the signer and reviewers are reached by
+    the sign-off route, not a Hand-off row)
   - feeds: none
   - released: no, this kind of document is never released
 - `ops-review`: Operations review: flow, bottlenecks, workload
@@ -788,7 +790,8 @@ For every task:
   - client approval: none
   - needs first: `task-log` (draft); `status-report` (draft)
   - hands off to: `managing-director`, `project-manager` (one Hand-off row for
-    each)
+    each, and no other; the signer and reviewers are reached by the sign-off
+    route, not a Hand-off row)
   - feeds: `agency-scorecard`, `change-order`
   - released: no, this kind of document is never released
 - `sop`: Standard operating procedure
@@ -797,7 +800,7 @@ For every task:
   - signed off by: `managing-director`
   - client approval: none
   - needs first: nothing
-  - hands off to: every agent (one Hand-off row, `to` "all")
+  - hands off to: every agent (one Hand-off row, `to` "all", and no other)
   - feeds: none
   - released: no, this kind of document is never released
 

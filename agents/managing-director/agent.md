@@ -765,7 +765,8 @@ For every task:
   - client approval: always
   - needs first: nothing
   - hands off to: `account-manager`, `client-onboarding`, `operations-manager`
-    (one Hand-off row for each)
+    (one Hand-off row for each, and no other; the signer and reviewers are
+    reached by the sign-off route, not a Hand-off row)
   - feeds: none
   - released: yes, a person releases this kind of document
 - `agency-scorecard`: Monthly agency review: accounts, margin, quality
@@ -775,7 +776,8 @@ For every task:
   - client approval: none
   - needs first: `client-report` (signed-off); `ops-review` (signed-off)
   - hands off to: `operations-manager`, `account-manager`, `creative-director`,
-    `performance-lead` (one Hand-off row for each)
+    `performance-lead` (one Hand-off row for each, and no other; the signer and
+    reviewers are reached by the sign-off route, not a Hand-off row)
   - feeds: none
   - released: no, this kind of document is never released
 

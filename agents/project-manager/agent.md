@@ -765,7 +765,7 @@ For every task:
     client approved); `client-brief` (signed-off); `onboarding-pack`
     (signed-off); `resource-confirmation` (draft); `content-pillars`
     (signed-off)
-  - hands off to: every agent (one Hand-off row, `to` "all")
+  - hands off to: every agent (one Hand-off row, `to` "all", and no other)
   - feeds: none
   - released: no, this kind of document is never released
 - `status-report`: Delivery status report and alerts
@@ -775,7 +775,8 @@ For every task:
   - client approval: none
   - needs first: `project-plan` (signed-off); `task-log` (draft)
   - hands off to: `account-manager`, `operations-manager` (one Hand-off row for
-    each)
+    each, and no other; the signer and reviewers are reached by the sign-off
+    route, not a Hand-off row)
   - feeds: none
   - released: no, this kind of document is never released
 - `task-log`: Task log: one row per task state change
@@ -785,7 +786,8 @@ For every task:
   - client approval: none
   - needs first: nothing
   - hands off to: `operations-manager`, `marketing-analyst` (one Hand-off row
-    for each)
+    for each, and no other; the signer and reviewers are reached by the sign-off
+    route, not a Hand-off row)
   - feeds: none
   - released: no, this kind of document is never released
 - `service-plan`: Plan for one standalone service: scope, rounds, price, dates
@@ -795,7 +797,8 @@ For every task:
   - client approval: always
   - needs first: `client-brief` (signed-off)
   - hands off to: `account-manager`, `operations-manager`, `costing-analyst`,
-    `logo-designer` (one Hand-off row for each)
+    `logo-designer` (one Hand-off row for each, and no other; the signer and
+    reviewers are reached by the sign-off route, not a Hand-off row)
   - feeds: none
   - released: yes, a person releases this kind of document
 - `service-update`: Update on one standalone service
@@ -804,7 +807,9 @@ For every task:
   - signed off by: none
   - client approval: none
   - needs first: `service-plan` (signed-off)
-  - hands off to: `account-manager` (one Hand-off row for each)
+  - hands off to: `account-manager` (one Hand-off row for each, and no other;
+    the signer and reviewers are reached by the sign-off route, not a Hand-off
+    row)
   - feeds: none
   - released: yes, by being shown to the client; no person's gesture is needed
 - `meeting-notes`: Notes of an internal meeting: decisions, actions, dissent
@@ -813,7 +818,7 @@ For every task:
   - signed off by: none
   - client approval: none
   - needs first: nothing
-  - hands off to: every agent (one Hand-off row, `to` "all")
+  - hands off to: every agent (one Hand-off row, `to` "all", and no other)
   - feeds: none
   - released: no, this kind of document is never released
 

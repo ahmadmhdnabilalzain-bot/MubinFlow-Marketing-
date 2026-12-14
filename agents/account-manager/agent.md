@@ -773,7 +773,9 @@ For every task:
     `assessment-paid` (signed-off); `assessment-conversion` (signed-off);
     `assessment-lifecycle` (signed-off); `assessment-website` (signed-off);
     `win-plan` (signed-off)
-  - hands off to: `marketing-strategist` (one Hand-off row for each)
+  - hands off to: `marketing-strategist` (one Hand-off row for each, and no
+    other; the signer and reviewers are reached by the sign-off route, not a
+    Hand-off row)
   - feeds: none
   - released: yes, a person releases this kind of document
 - `work-request`: Client request turned into an internal brief
@@ -784,7 +786,8 @@ For every task:
   - needs first: `client-brief` (signed-off); `proposal` (draft); `roadmap-90d`
     (signed-off)
   - hands off to: `project-manager`, `creative-director`, `performance-lead`
-    (one Hand-off row for each)
+    (one Hand-off row for each, and no other; the signer and reviewers are
+    reached by the sign-off route, not a Hand-off row)
   - feeds: none
   - released: no, this kind of document is never released
 - `change-order`: Change to scope, price or dates, for approval
@@ -797,7 +800,8 @@ For every task:
   - needs first when the client bought one service alone: `service-plan`
     (signed-off)
   - hands off to: `project-manager`, `operations-manager`, `managing-director`
-    (one Hand-off row for each)
+    (one Hand-off row for each, and no other; the signer and reviewers are
+    reached by the sign-off route, not a Hand-off row)
   - feeds: none
   - released: yes, a person releases this kind of document
 - `client-update`: Weekly client update and meeting notes
@@ -807,7 +811,8 @@ For every task:
   - client approval: none
   - needs first: `status-report` (draft); `performance-report` (draft)
   - hands off to: `project-manager`, `marketing-strategist` (one Hand-off row
-    for each)
+    for each, and no other; the signer and reviewers are reached by the sign-off
+    route, not a Hand-off row)
   - feeds: none
   - released: yes, by being shown to the client; no person's gesture is needed
 - `account-plan`: Account health and growth plan
@@ -817,7 +822,9 @@ For every task:
   - client approval: none
   - needs first: `client-report` (signed-off); `agency-scorecard` (draft)
   - needs first when the agency handles the replies: `engagement-log` (draft)
-  - hands off to: `managing-director` (one Hand-off row for each)
+  - hands off to: `managing-director` (one Hand-off row for each, and no other;
+    the signer and reviewers are reached by the sign-off route, not a Hand-off
+    row)
   - feeds: none
   - released: no, this kind of document is never released
 - `escalation`: Escalation note: issue, impact, options, ask
@@ -826,7 +833,9 @@ For every task:
   - signed off by: none
   - client approval: none
   - needs first: nothing
-  - hands off to: `managing-director` (one Hand-off row for each)
+  - hands off to: `managing-director` (one Hand-off row for each, and no other;
+    the signer and reviewers are reached by the sign-off route, not a Hand-off
+    row)
   - feeds: `client-report`, `client-update`, `status-report`
   - released: no, this kind of document is never released
 

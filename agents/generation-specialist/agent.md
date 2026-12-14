@@ -780,7 +780,8 @@ For every task:
   - needs first: `production-plan` (signed-off)
   - needs first when the piece carries Arabic: `arabic-brand-sheet` (signed-off)
   - hands off to: `film-editor`, `graphic-designer`, `compositor`,
-    `sound-designer`, `colourist` (one Hand-off row for each)
+    `sound-designer`, `colourist` (one Hand-off row for each, and no other; the
+    signer and reviewers are reached by the sign-off route, not a Hand-off row)
   - feeds: `rough-cut`, `design-deliverable`
   - released: no, this kind of document is never released
 

@@ -782,7 +782,8 @@ For every task:
   - client approval: none
   - needs first: `client-brief` (signed-off)
   - hands off to: `account-manager`, `marketing-strategist` (one Hand-off row
-    for each)
+    for each, and no other; the signer and reviewers are reached by the sign-off
+    route, not a Hand-off row)
   - feeds: none
   - released: no, this kind of document is never released
 - `design-deliverable`: Visual assets with variations and exports
@@ -798,7 +799,9 @@ For every task:
   - needs first when the piece carries Arabic: `arabic-brand-sheet` (signed-off)
   - needs first when the client bought a logo alone: `logo-routes` (signed-off)
   - hands off to: `social-media-manager`, `ppc-specialist`,
-    `crm-email-specialist`, `web-developer` (one Hand-off row for each)
+    `crm-email-specialist`, `web-developer` (one Hand-off row for each, and no
+    other; the signer and reviewers are reached by the sign-off route, not a
+    Hand-off row)
   - feeds: `video-brief`
   - released: yes, a person releases this kind of document
 

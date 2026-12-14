@@ -16,8 +16,11 @@ export const everyone = (c) => c === 'all'
 // agent is a consumer.
 function handsOff(consumers) {
   return everyone(consumers)
-    ? 'hands off to: every agent (one Hand-off row, `to` "all")'
-    : `hands off to: ${list(consumers)} (one Hand-off row for each)`;
+    ? 'hands off to: every agent (one Hand-off row, `to` "all", '
+      + 'and no other)'
+    : `hands off to: ${list(consumers)} (one Hand-off row for `
+      + 'each, and no other; the signer and reviewers are reached '
+      + 'by the sign-off route, not a Hand-off row)';
 }
 
 function need(n) {

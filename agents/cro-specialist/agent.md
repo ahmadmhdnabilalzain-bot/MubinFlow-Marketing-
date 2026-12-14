@@ -763,7 +763,8 @@ For every task:
   - client approval: none
   - needs first: `client-brief` (signed-off)
   - hands off to: `account-manager`, `marketing-strategist` (one Hand-off row
-    for each)
+    for each, and no other; the signer and reviewers are reached by the sign-off
+    route, not a Hand-off row)
   - feeds: none
   - released: no, this kind of document is never released
 - `cro-audit`: Conversion audit of a page or funnel
@@ -773,7 +774,8 @@ For every task:
   - client approval: none
   - needs first: `marketing-strategy` (signed-off); `performance-report` (draft)
   - hands off to: `web-developer`, `graphic-designer`, `copywriter` (one
-    Hand-off row for each)
+    Hand-off row for each, and no other; the signer and reviewers are reached by
+    the sign-off route, not a Hand-off row)
   - feeds: none
   - released: no, this kind of document is never released
 - `experiment-plan`: Test plan: hypothesis, design, sample, decision
@@ -784,7 +786,8 @@ For every task:
   - needs first: `cro-audit` (signed-off); `optimisation-plan` (draft)
   - hands off to: `web-developer`, `ppc-specialist`, `crm-email-specialist`,
     `marketing-analyst`, `copywriter`, `graphic-designer` (one Hand-off row for
-    each)
+    each, and no other; the signer and reviewers are reached by the sign-off
+    route, not a Hand-off row)
   - feeds: none
   - released: no, this kind of document is never released
 - `landing-page-spec`: Landing page requirements
@@ -800,7 +803,8 @@ For every task:
     (signed-off)
   - needs first when the piece carries Arabic: `arabic-brand-sheet` (signed-off)
   - hands off to: `web-developer`, `copywriter`, `graphic-designer`,
-    `operations-manager` (one Hand-off row for each)
+    `operations-manager` (one Hand-off row for each, and no other; the signer
+    and reviewers are reached by the sign-off route, not a Hand-off row)
   - feeds: none
   - released: yes, a person releases this kind of document
 

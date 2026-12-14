@@ -768,7 +768,8 @@ For every task:
   - client approval: none
   - needs first: `client-brief` (signed-off)
   - hands off to: `account-manager`, `marketing-strategist` (one Hand-off row
-    for each)
+    for each, and no other; the signer and reviewers are reached by the sign-off
+    route, not a Hand-off row)
   - feeds: none
   - released: no, this kind of document is never released
 - `paid-media-plan`: Paid media plan: structure, audiences, budgets
@@ -782,7 +783,8 @@ For every task:
   - needs first when the campaign is a search campaign: `keyword-map`
     (signed-off)
   - hands off to: `graphic-designer`, `copywriter`, `marketing-analyst` (one
-    Hand-off row for each)
+    Hand-off row for each, and no other; the signer and reviewers are reached by
+    the sign-off route, not a Hand-off row)
   - feeds: none
   - released: yes, a person releases this kind of document
 - `campaign-build`: Campaign build sheet ready to upload
@@ -795,7 +797,9 @@ For every task:
     `design-deliverable` (signed-off)
   - needs first when the campaign is a search campaign: `keyword-map`
     (signed-off)
-  - hands off to: `marketing-analyst` (one Hand-off row for each)
+  - hands off to: `marketing-analyst` (one Hand-off row for each, and no other;
+    the signer and reviewers are reached by the sign-off route, not a Hand-off
+    row)
   - feeds: none
   - released: yes, a person releases this kind of document
 - `paid-report`: Paid media return report
@@ -805,7 +809,8 @@ For every task:
   - client approval: none
   - needs first: `measurement-plan` (signed-off)
   - hands off to: `marketing-analyst`, `performance-lead`, `account-manager`
-    (one Hand-off row for each)
+    (one Hand-off row for each, and no other; the signer and reviewers are
+    reached by the sign-off route, not a Hand-off row)
   - feeds: none
   - released: yes, by being shown to the client; no person's gesture is needed
 

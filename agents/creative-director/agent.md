@@ -798,7 +798,8 @@ For every task:
   - hands off to: `graphic-designer`, `copywriter`, `social-media-manager`,
     `web-developer`, `generation-specialist`, `film-editor`, `sound-designer`,
     `community-manager`, `colourist`, `film-producer`, `creative-director`,
-    `business-kit-designer` (one Hand-off row for each)
+    `business-kit-designer` (one Hand-off row for each, and no other; the signer
+    and reviewers are reached by the sign-off route, not a Hand-off row)
   - feeds: `copy-deliverable`
   - released: yes, a person releases this kind of document
 - `creative-direction`: Campaign concepts and creative direction
@@ -814,7 +815,8 @@ For every task:
   - needs first when the piece carries Arabic: `arabic-brand-sheet` (signed-off)
   - needs first when the client writes Arabic: `arabic-brand-sheet` (signed-off)
   - hands off to: `copywriter`, `graphic-designer`, `social-media-manager`,
-    `film-producer` (one Hand-off row for each)
+    `film-producer` (one Hand-off row for each, and no other; the signer and
+    reviewers are reached by the sign-off route, not a Hand-off row)
   - feeds: none
   - released: yes, a person releases this kind of document
 - `creative-brief`: Creative brief for one asset or campaign
@@ -831,7 +833,8 @@ For every task:
   - needs first when the client writes Arabic: `arabic-brand-sheet` (signed-off)
   - hands off to: `copywriter`, `graphic-designer`, `generation-specialist`,
     `film-editor`, `sound-designer`, `film-producer`, `social-media-manager`
-    (one Hand-off row for each)
+    (one Hand-off row for each, and no other; the signer and reviewers are
+    reached by the sign-off route, not a Hand-off row)
   - feeds: none
   - released: no, this kind of document is never released
 - `review-decision`: Sign-off or decline note with reasons
@@ -842,7 +845,8 @@ For every task:
   - needs first: nothing
   - hands off to: `copywriter`, `graphic-designer`, `social-media-manager`,
     `film-producer`, `film-editor`, `colourist`, `sound-designer`, `compositor`,
-    `account-manager` (one Hand-off row for each)
+    `account-manager` (one Hand-off row for each, and no other; the signer and
+    reviewers are reached by the sign-off route, not a Hand-off row)
   - feeds: none
   - released: no, this kind of document is never released
 

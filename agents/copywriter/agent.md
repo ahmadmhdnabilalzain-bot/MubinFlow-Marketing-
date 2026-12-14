@@ -772,7 +772,8 @@ For every task:
   - client approval: none
   - needs first: `client-brief` (signed-off)
   - hands off to: `account-manager`, `marketing-strategist` (one Hand-off row
-    for each)
+    for each, and no other; the signer and reviewers are reached by the sign-off
+    route, not a Hand-off row)
   - feeds: none
   - released: no, this kind of document is never released
 - `copy-deliverable`: Written content: captions, ads, articles, emails
@@ -786,7 +787,9 @@ For every task:
   - needs first when the piece carries Arabic: `arabic-brand-sheet` (signed-off)
   - hands off to: `graphic-designer`, `social-media-manager`, `ppc-specialist`,
     `crm-email-specialist`, `web-developer`, `seo-specialist`,
-    `creative-director`, `film-editor` (one Hand-off row for each)
+    `creative-director`, `film-editor` (one Hand-off row for each, and no other;
+    the signer and reviewers are reached by the sign-off route, not a Hand-off
+    row)
   - feeds: `content-calendar`, `landing-page-spec`, `lifecycle-map`,
     `video-brief`, `paid-media-plan`
   - released: yes, a person releases this kind of document

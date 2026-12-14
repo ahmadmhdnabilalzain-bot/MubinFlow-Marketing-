@@ -765,7 +765,8 @@ For every task:
   - client approval: unless-standing
   - needs first: `brand-guidelines` (signed-off); `logo-routes` (signed-off)
   - hands off to: `account-manager`, `graphic-designer` (one Hand-off row for
-    each)
+    each, and no other; the signer and reviewers are reached by the sign-off
+    route, not a Hand-off row)
   - feeds: none
   - released: yes, a person releases this kind of document
 

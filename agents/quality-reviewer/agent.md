@@ -775,7 +775,8 @@ For every task:
   - client approval: none
   - needs first: nothing
   - hands off to: `creative-director`, `social-media-manager` (one Hand-off row
-    for each)
+    for each, and no other; the signer and reviewers are reached by the sign-off
+    route, not a Hand-off row)
   - feeds: none
   - released: no, this kind of document is never released
 

@@ -416,7 +416,7 @@ test('every consumer of every produced artifact is in the file', () => {
     const all = [].concat(a.consumers).includes('all');
     if (all) {
       assert.match(part, /hands off to: every agent \(one Hand-off row, /);
-      assert.match(part, /`to` "all"\)/);
+      assert.match(part, /`to` "all", and no other\)/);
     }
     for (const c of all ? [] : a.consumers) {
       assert.ok(part.includes(`\`${c}\``), `${c} for ${a.id}`);
@@ -684,7 +684,7 @@ test('the hand-off row names each consumer, or "all" for every agent', () => {
     JSON.stringify(arts));
   const body = generate(root, CTX)['agents/aide/agent.md'];
   assert.match(body,
-    /hands off to: every agent \(one Hand-off row, `to` "all"\)/);
+    /hands off to: every agent \(one Hand-off row, `to` "all", and no other\)/);
   assert.ok(!body.includes('one Hand-off row for each'));
 });
 

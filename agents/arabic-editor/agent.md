@@ -766,7 +766,8 @@ For every task:
     `creative-director`, `crm-email-specialist`, `ppc-specialist`,
     `account-manager`, `sound-designer`, `film-editor`, `community-manager`,
     `generation-specialist`, `film-producer`, `cro-specialist`, `logo-designer`,
-    `marketing-analyst` (one Hand-off row for each)
+    `marketing-analyst` (one Hand-off row for each, and no other; the signer and
+    reviewers are reached by the sign-off route, not a Hand-off row)
   - feeds: none
   - released: yes, a person releases this kind of document
 - `assessment-arabic`: Arabic assessment of a new client
@@ -776,7 +777,8 @@ For every task:
   - client approval: none
   - needs first: `client-brief` (signed-off)
   - hands off to: `account-manager`, `marketing-strategist` (one Hand-off row
-    for each)
+    for each, and no other; the signer and reviewers are reached by the sign-off
+    route, not a Hand-off row)
   - feeds: none
   - released: no, this kind of document is never released
 

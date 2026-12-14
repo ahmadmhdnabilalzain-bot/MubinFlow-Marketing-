@@ -783,7 +783,8 @@ For every task:
   - needs first: `production-plan` (signed-off)
   - needs first when the piece is generated: `generation-plan` (signed-off)
   - hands off to: `colourist`, `sound-designer`, `compositor`,
-    `quality-reviewer` (one Hand-off row for each)
+    `quality-reviewer` (one Hand-off row for each, and no other; the signer and
+    reviewers are reached by the sign-off route, not a Hand-off row)
   - feeds: `grade-pass`, `sound-pass`, `composite-pass`, `video-deliverable`
   - released: no, this kind of document is never released
 - `video-deliverable`: Finished video or audio piece with its checks
@@ -799,7 +800,9 @@ For every task:
   - needs first when the asset carries copy: `copy-deliverable` (draft)
   - needs first when the piece carries Arabic: `arabic-brand-sheet` (signed-off)
   - hands off to: `social-media-manager`, `ppc-specialist`,
-    `crm-email-specialist`, `web-developer` (one Hand-off row for each)
+    `crm-email-specialist`, `web-developer` (one Hand-off row for each, and no
+    other; the signer and reviewers are reached by the sign-off route, not a
+    Hand-off row)
   - feeds: `social-report`
   - released: yes, a person releases this kind of document
 

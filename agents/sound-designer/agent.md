@@ -768,7 +768,9 @@ For every task:
   - signed off by: none
   - client approval: none
   - needs first: `rough-cut` (signed-off)
-  - hands off to: `film-editor`, `quality-reviewer` (one Hand-off row for each)
+  - hands off to: `film-editor`, `quality-reviewer` (one Hand-off row for each,
+    and no other; the signer and reviewers are reached by the sign-off route,
+    not a Hand-off row)
   - feeds: `video-deliverable`
   - released: no, this kind of document is never released
 
