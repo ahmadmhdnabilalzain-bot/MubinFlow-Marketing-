@@ -83,7 +83,7 @@ labelled.
   must catch Arabic spellings, dialect, Franco-Arabic, hashtags or
   misspelt brand names.
 - [Query testing](query-testing.md): read before a query is used for a
-  report or an alert.
+  report or an alert; includes replaying a draft on X recent search.
 - [Sentiment test design](sentiment-test-design.md): read when testing a
   tool or a model on Gulf posts.
 - [Labelling guide](labelling-guide.md): read when labelling the 200

@@ -83,6 +83,13 @@ Organic formats
   hashtag, handle or caption carries Arabic or must work as search text.
 - [X](organic/x.md): read when preparing an X post, media or profile,
   or building a search query, stream rule, trend alert or API budget.
+- [X API for listening](organic/x-listening-api.md): read when
+  choosing trends by place, setting a trend alert keyword, replaying a
+  draft query, or costing X API credit.
+- [AI content labels](organic/ai-content-labels.md): read when a post
+  holds AI-made or AI-edited image, voice or video, on any platform.
+- [Creator partnerships](organic/creator-partnerships.md): read when a
+  creator posts for a brand on Instagram or TikTok, or a brand boosts it.
 - [YouTube](organic/youtube.md): read when preparing a YouTube video,
   Short (claims, music, length), thumbnail, channel art, colour space,
   audio layout or an upload by API.
@@ -104,6 +111,8 @@ Paid formats
 - [Meta placement sizes](ads/meta-placement-sizes.md): read when
   choosing 1080 x 1920 or 1440 x 2560, safe zones or copy lengths for
   Stories, Reels and Feed ads.
+- [Meta insights breakdowns](ads/meta-insights-breakdowns.md): read
+  when pulling Meta reports by API: breakdown mixes, async jobs, headers.
 - [Meta delivery limits](ads/meta-delivery-limits.md): read when a Meta
   budget, spending limit or Marketing API rate limit is in question.
 - [Google bidding edges](ads/google-bidding-edges.md): read when pinning

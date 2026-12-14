@@ -24,7 +24,17 @@ does the posting.
   person meets in the app; 30 is a validation ceiling for ads and API
   calls, not a target. Plan for 5 or fewer everywhere; see
   [hashtags](hashtags-and-handles.md).
-- Alt text: up to 1,000 characters, on image posts only [S38].
+- Alt text: `alt_text` up to 1,000 characters. API: a single image post
+  or an image item in a carousel only; Reels and Stories are not
+  supported (field added 24 March 2025) [S37210]. In the app, alt text
+  is a feed-image setting; no Instagram page read today offers it on a
+  Story, so put the meaning in the picture's visible text and the
+  caption of the feed post [judgment]. See the story caption rule below.
+- Paid partnership, creator codes and AI labels:
+  [creator partnerships](creator-partnerships.md) and
+  [AI labels](ai-content-labels.md). API fields: `is_paid_partnership`,
+  `branded_content_sponsor_ids` (2 at most), `is_ai_generated` (not on
+  carousel children) [S37210].
 - Up to 3 collaborators on a feed image, Reel or carousel [S38].
 
 ## Caption add-ons: polls and comment prompts [S30000][S30001]
@@ -101,7 +111,10 @@ prompt (invites answers in the comments).
   caption polls on feed posts, carousels and Reels are covered
   above.
 - Caption on a Story: the publishing call takes no caption field for
-  a Story container [S30001]. Words on a Story are text laid on the
+  a Story container; the Story request lists only media, `media_type`
+  and `user_tags` [S30001][S37210]. A feed `caption` of 2,200
+  characters, 30 hashtags and 20 @ tags does not apply to a Story.
+  Words on a Story are text laid on the
   media by hand, so burn them into the 9:16 file inside the safe
   zone. Reading Stories back returns one caption per Story even when
   several exist [S30002]. How the app displays a Story caption is
