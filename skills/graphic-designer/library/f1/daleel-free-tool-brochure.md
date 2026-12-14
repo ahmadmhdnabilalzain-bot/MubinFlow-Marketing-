@@ -1,6 +1,9 @@
 # Worked example: a 16-page brochure on the free route for Daleel
 
-Verified: 2026-12-14
+Verified: 2026-12-14 (Scribus steps are from the test run [S5126];
+the manual refused reads [S18702] [unverified]; Inkscape flag
+[S5100]; 300 ppi, 3 mm bleed and the grid are [judgment] and the
+printer's own spec wins).
 
 Client: Daleel Home Care (fictional fixture client), Abu Dhabi and Al
 Ain. Job: a 16 page A5 annual maintenance contract brochure, Arabic and
@@ -73,6 +76,9 @@ route](free-tool-route.md).
   check what survives.
 
 ## Traps
+
+- Using 3 mm bleed because the example did; the printer names it.
+- Trusting a PDF/X-3 flag without the printer's preflight [S18702].
 
 - Treating the example's tool picks as fixed for every job.
 - Judging the free route by screen only; print a proof.

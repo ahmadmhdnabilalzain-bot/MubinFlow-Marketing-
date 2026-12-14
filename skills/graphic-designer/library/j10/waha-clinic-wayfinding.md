@@ -1,6 +1,9 @@
 # Example: Al Waha Clinic, wayfinding and Ramadan skin (fictional)
 
-Verified: 2026-12-14. Al Waha Clinic is an invented two-floor clinic in
+Verified: 2026-12-14 (government holiday pages [S8644][S8645]; sign
+floor from the pack script, [judgment]; exit signs follow ISO 7010
+[S8640], read as a secondary page). Al Waha Clinic is an invented
+two-floor clinic in
 Abu Dhabi. No real client.
 
 ## Brief
@@ -16,7 +19,8 @@ also wants a Ramadan look on the signs and the app card.
 3. Family: identification, directional, information; exit and fire
    signs marked "supplied by the fire consultant".
 4. Sizes: `sign-size-check.mjs` on the schedule. The corridor sign at
-   10 m with 60 mm text failed (needs 83 mm); raised to 90 mm.
+   10 m with 60 mm text failed (needs 83 mm at the pack's 25 mm per 3 m floor,
+  which is [judgment]); raised to 90 mm.
 5. Paper walk: a first-time visitor found radiology without help after
    one sign was moved up a corridor.
 6. Ramadan: the same signs kept; a removable accent layer (lantern line
@@ -47,6 +51,11 @@ Authority rules were not read; the walk used a paper mock-up.
   sign shapes.
 
 ## Traps
+
+- Treating the 25 mm per 3 m floor as law: a landlord or authority
+  may set a larger one; ask first. [judgment]
+- Putting a Ramadan date from memory on a sign; read it on the day
+  [S8645].
 
 - Different words in Arabic and English for one place.
 - Digits mixed between rooms.

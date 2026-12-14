@@ -1,6 +1,9 @@
 # Playbook: the free-tool route for a design deliverable
 
-Verified: 2026-12-14
+Verified: 2026-12-14 (Inkscape current stable 1.4.4, released
+2026-05-06 [S18701]; the session ran 1.2.2 [S5126], so check flags
+against `inkscape --help`; Scribus pages refuse automated reads
+[S18702] [unverified]; command line [S5100][S5101]).
 
 ## Trigger
 
@@ -104,6 +107,11 @@ the chain: three days [judgment].
   file).
 
 ## Traps
+
+- Assuming the installed Inkscape is the current one: it was 1.2.2
+  here against 1.4.4 current; record the version.
+- Quoting Scribus export steps from memory: [unverified] until the
+  manual reads.
 
 - CMYK conversion done by a tool that cannot hold a profile.
 - Fonts missing on the client's machine; send the font list.
