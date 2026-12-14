@@ -4752,3 +4752,22 @@ The owner's words are in
   most of the cost, so it is the line to watch.
 - **Open, owner's**: whether the prices include VAT. Until the owner
   says, they are shown before VAT.
+
+### 4hk. Quote on the worst case; test a cheaper footage model (owner, 14 Dec)
+
+- **Owner**: the quote stays on the worst case (Seedance 2.5 at USD 1
+  a second, 4hi). For making the footage, a cheaper Alibaba model may
+  match or beat Seedance. Before choosing, run the same prompt on both
+  (a 15-second sample) and learn where each is stronger; the agency
+  may use a mix.
+- **Decided**: costing and prices stay as 4hi and 4hj. The footage
+  model is chosen per shot after the test, not before. No sample is
+  generated until the owner says go.
+- **Lead's reading (technical)**: the Alibaba model is HappyHorse 1.1,
+  listed at about USD 0.13 to 0.28 a second at 1080p by resellers
+  (no official sheet read yet). One prompt cannot show where each
+  model wins, so the test is a short set: one shot per kind of risk
+  (physics, people and hands, a product from a reference picture,
+  Gulf street and Arabic signage, camera movement, a two-shot scene
+  kept consistent), plus the owner's 15-second piece; two takes each
+  on both models, scored blind against one sheet.
