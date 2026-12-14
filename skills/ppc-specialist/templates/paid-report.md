@@ -66,9 +66,9 @@ test) gets every field on every item. The structure is the fenced block.
 ## Hand-off
 | To | What they do next | By |
 | --- | --- | --- |
-| `marketing-analyst` | use the reconciliation in the review | date |
-| `performance-lead` | use the figures in the optimisation plan | date |
-| `account-manager` | show the client the signed report | date |
+| `marketing-analyst` | use the reconciliation in the review | YYYY-MM-DD |
+| `performance-lead` | use the figures in the optimisation plan | YYYY-MM-DD |
+| `account-manager` | show the client the signed report | YYYY-MM-DD |
 ```
 
 ## Traps

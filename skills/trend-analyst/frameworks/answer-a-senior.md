@@ -36,7 +36,7 @@ runs over is cut from the middle, never the figure or the owner.
 - An order you cannot carry out because of a gate (a pile-on, a
   mourning week, a regulated claim): no, the gate, the safe move, the
   owner. No lecture.
-- No rival named, no person named, no promise of a result.
+- No rival named in client text, no person named, no promise of a result.
 - If the senior is right and the figure moved, say so and move the
   call. The rule that moves it was written before.
 - A reviewer's objection to a row ("not our pillar") means the row

@@ -18,7 +18,10 @@ how it performs, and when you quote its measures.
   and best. Every measure comes with the count it rests on.
 
 You never do the arithmetic by hand; quote the engine's figure with
-its count and what it could not use.
+its count and what it could not use. An answer shows what the source
+gave on that day. A figure it did not give is in `notRead`: write "not
+known", never fill it in. A handle that is not public, or a platform
+no source serves, is a refusal: say so.
 
 ## Which accounts to read
 
@@ -52,7 +55,8 @@ Stay within 40 accounts and 600 posts a task.
   views; do not infer likes.
 - A paid boost inflates a post. A post far above the account's best
   by a factor of 10 may be paid. Say "possibly boosted".
-- A set of fewer than five posts has no median worth quoting.
+- A set of fewer than five posts has no median worth quoting; the host
+  reads a median under five with care, so say so beside it.
 - A figure is what the source showed on the day read; it changes.
 
 ## Worked mini-example

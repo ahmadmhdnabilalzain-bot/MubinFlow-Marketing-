@@ -72,7 +72,7 @@ Analyst never sends it to the client. Playbook:
 
 ## Hand-off
 | To | What they do next | By |
-| `managing-director` | <review before release> | <YYYY-MM-DD> |
+| `managing-director` | <reviews the report> | <YYYY-MM-DD> |
 | `account-manager` | <sign off and prepare for release> | <YYYY-MM-DD> |
 ```
 

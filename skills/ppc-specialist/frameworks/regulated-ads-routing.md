@@ -48,6 +48,10 @@ given: the client's expert and the regulator decide.
 - Permit number needed in every ad: put it in the asset, the page and
   the creator's post.
 - Expert unavailable: the ad waits; spend never starts.
+- Release is never unconditional here: a client in a regulated sector (or
+  one whose sector the product cannot tell) releases every public or paid
+  piece itself, at every level. No standing release, level 2 or "let the
+  expert decide" covers it; the request is queued for the client's person.
 - Rival or comparative claim: the comparative file; usually refuse.
 - A disapproval: fix once, one appeal
   ([disapproval](../playbooks/disapproval.md)).
@@ -68,5 +72,6 @@ Laser hair removal ads. Dr Reem signs a claims list: no "best", no
 clinic's regulator approval is on record (Faisal supplies the
 reference). Meta and Google rules checked; customer list not used;
 Advantage+ enhancements off; Arabic reviewed; Dr Reem approves the live
-ad on mobile in right-to-left. Only then does the release request go to
-the performance lead.
+ad on mobile in right-to-left. Only then is the `release_request` made, with
+its `ref`; the clinic's own authorised user releases it, whatever the
+switch says.

@@ -82,4 +82,3 @@
 | `graphic-designer` | Remove tracking from Arabic layers | 2027-03-08 |
 | `social-media-manager` | Schedule the repeat of T-0202 | 2027-03-10 |
 | `ppc-specialist` | Hold the end-card price claim | 2027-03-10 |
-| `account-manager` | Not client-facing this month | - |

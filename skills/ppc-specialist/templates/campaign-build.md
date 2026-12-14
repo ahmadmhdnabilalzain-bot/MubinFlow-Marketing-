@@ -88,7 +88,7 @@ every item. The structure is the fenced block.
 ## Hand-off
 | To | What they do next | By |
 | --- | --- | --- |
-| `marketing-analyst` | check tracking evidence and imports | date |
+| `marketing-analyst` | check tracking evidence and imports | YYYY-MM-DD |
 ```
 
 ## Traps
