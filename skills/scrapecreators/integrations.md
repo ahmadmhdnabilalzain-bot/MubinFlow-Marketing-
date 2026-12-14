@@ -1,6 +1,6 @@
 # Integrations
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 The product reaches the vendor through its own API
 (how-the-api-works.md). These are the other doors; know them so a
@@ -64,3 +64,26 @@ conflicts with the spending rules here [judgment].
   URL. [S10]
 - The vendor asks for the post URL, endpoint, region, cursor and the
   response when a post is missing, and never the key. [S8]
+
+## Traps
+
+- An MCP connection left authorised after a project: it spends the
+  same credits; revoke the key or set a credit limit on it
+  ([credits and costs](credits-and-costs.md)).
+- A CLI run with the key in a shell history or a shared file: use the
+  environment variable, never `--api-key` in a script that is stored.
+- Loading the vendor's agent skill beside this pack: its spending
+  advice may conflict with the owner's rules here.
+
+## Choosing
+
+- A person doing a one-off look in a chat: the MCP server, under a
+  key with a small credit limit.
+- A scheduled job in the product: the product's own API adapter, never
+  the CLI or MCP; bounds and price checks live there.
+- A quick table for the analyst: the CLI with `--format csv` and
+  `--clean`, the key from the environment, a credit ceiling written
+  first.
+- Credits running out mid-job: stop and tell the managing director;
+  machine payments stay off.
+- Not suited: any door that lets an agent spend without a ceiling.
