@@ -289,3 +289,23 @@ Retrieved 2026-12-10. Quotes are at most 25 words.
 - retrieved: 2026-12-10
 - tier: S
 - supports: 2004 press penetration; dated, not for planning
+
+## S14200
+- title: What are self-serve ad campaigns
+- publisher: noon ads support
+- url: https://intercom.help/noon-adsupport/en/articles/10681916-understanding-self-serve-ads
+- published: 2026-12-14
+- retrieved: 2026-12-14
+- tier: P
+- supports: noon self-serve: open auction by ad rank (bid and relevance), pay
+  per click or thousand impressions, Product, Brand and Display ads
+
+## S14201
+- title: General FAQs
+- publisher: noon ads support
+- url: https://adsupport.noon.com/en/articles/10713709-general-faqs
+- published: 2025-06-24
+- retrieved: 2026-12-14
+- tier: P
+- supports: display minimum spend USD 1,500 in UAE, KSA or Egypt; brand ads
+  only by the brand or its representative; who may run ads
