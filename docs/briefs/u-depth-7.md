@@ -1,6 +1,6 @@
 ROLE: WORKER
 
-# Brief: depth review, seventh wave (units D29 to D38; 4gt, 4gw, 4gx)
+# Brief: depth review, seventh wave (units D29 to D41; 4gt, 4gw, 4gx)
 
 Your kickoff message names your unit. Lead:
 `session_01CnH9wt6XhAcUhHV3HNiWX3`. Branch `claude/u-depth-<d..>`
@@ -65,6 +65,16 @@ so the lead can continue them; never leave work unpushed.
 - D38 (S15700+): cro-specialist, marketing-strategist and
   performance-lead. Unbounce and Webflow help pages refuse automated
   reads; their settings stay unclaimed unless you can read them.
+- D39 (S15800+): graphic-designer and business-kit-designer (tables
+  `graphic-designer-d13.md`, `business-kit-designer-d13.md`). Also
+  add to graphic-designer deep items on After Effects (expressions,
+  essential graphics templates, render queue settings), Adobe
+  Express (brand kits, its limits against the full apps) and
+  Midjourney (parameters, style references, usage terms), each from
+  the vendor's own pages today, with a decision rule for each.
+- D40 (S15900+): ppc-specialist (templates, worked examples,
+  glossary and SKILL.md after the method files).
+- D41 (S16000+): design-foundations and motion-design.
 
 ## Additions to D27 (zernio and the other vendor packs)
 
