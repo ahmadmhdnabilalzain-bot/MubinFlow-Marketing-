@@ -510,8 +510,8 @@ Every source used in this pack, retrieved on the date shown.
 - published: n.d.
 - retrieved: 2026-12-13
 - tier: X
-- supports: restaurant prime cost: full-service about 65% of sales,
-  limited-service about 60% or less
+- supports: definition of restaurant prime cost (method only; its
+  non-UAE benchmark figures are not used)
 ## S6317
 - title: About the Net Promoter System
 - publisher: Bain & Company
@@ -554,8 +554,8 @@ Every source used in this pack, retrieved on the date shown.
 - published: n.d.
 - retrieved: 2026-12-13
 - tier: P
-- supports: Part 2 (29 January 2025) addresses copyrightability of generative AI
-  outputs
+- supports: a non-UAE regulator's report on copyrightability of AI
+  outputs (no UAE force; shows the issue is open)
 ## S6322
 - title: Artificial intelligence
 - publisher: UAE Government portal u.ae

@@ -14,10 +14,11 @@ remains. Then find the one number the sector watches.
 
 ## Sector notes (UAE examples, hypotheses to confirm)
 
-- Restaurants: prime cost is cost of goods plus labour. A full-service
-  restaurant is typically near 65% of sales and a limited-service one
-  near 60% or less [S6316]. Marketing that adds volume at low food cost
-  helps; discounts on a high-cost dish can cut profit.
+- Restaurants: prime cost is cost of goods plus labour [S6316]. Its
+  usual share of sales is a [judgment]: the only source read is foreign,
+  so take figures from the client and UAE operators, not a benchmark.
+  Marketing that adds volume at low food cost helps; discounts on a
+  high-cost dish can cut profit.
 - Hotels and serviced apartments: the lever is occupancy, average daily
   rate and their product, revenue per available room. A page that fills
   weekdays beats one that discounts weekends. [unverified: figures vary

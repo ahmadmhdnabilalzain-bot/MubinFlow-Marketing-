@@ -9,10 +9,10 @@ this file is how to talk about it.
 
 ## Facts to know
 
-- Copyright in AI output is unsettled. The US Copyright Office's report
-  on copyrightability (Part 2, January 2025) addresses outputs of
-  generative AI [S6321]; UAE law has its own text, so ownership and
-  protection of AI-made material are for counsel [S6326].
+- Copyright in AI output is unsettled. Foreign regulators have begun to
+  publish views [S6321], which do not bind in the UAE; UAE law has its
+  own text, so ownership and protection of AI-made material are for
+  counsel [S6326].
 - The UAE government publishes AI policies and tools on its portal
   [S6322]; follow sector rules for regulated clients.
 - Client data entered into a public tool may leave the agency's
