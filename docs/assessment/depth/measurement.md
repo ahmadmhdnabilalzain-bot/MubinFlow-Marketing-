@@ -36,8 +36,8 @@ today, advanced methods, traps, decision rules and a Choosing part.
   Choosing and traps added
 - `incrementality.md`: 2 (was 2); no Choosing; methods unsourced beyond tools
 - `intervals.md`: 2 (was 2); no Choosing; one textbook method unsourced
-- `kpi-cost-revenue-retention.md`: 2 (was 1); D24: WhatsApp pricing read;
-  email rules not re-read
+- `kpi-cost-revenue-retention.md`: 2 (was 2); D46: WhatsApp statuses and
+  pricing types read; email sender rules not re-read
 - `kpi-reach-engagement.md`: 2 (was 1); D24: Instagram read; TikTok organic
   page empty
 - `kpi-traffic-conversion.md`: 2 (was 2); D46: Meta CTR and clicks read;
@@ -65,7 +65,8 @@ today, advanced methods, traps, decision rules and a Choosing part.
   today's UI
 - `reading-method-results.md`: 2 (was 1); D24: Choosing and traps added; tools
   not vendor
-- `reconciling-reports.md`: 2 (was 2); no Choosing; one Meta page unopened
+- `reconciling-reports.md`: 3 (was 2); D46: Meta reach read, Choosing and
+  traps added
 - `reading-test-data.md`: 2 (was 2); no Choosing; thresholds unsourced
 - `replay-and-heatmap-consent.md`: 3 (was 1); D24: Clarity consent and masking
   read today

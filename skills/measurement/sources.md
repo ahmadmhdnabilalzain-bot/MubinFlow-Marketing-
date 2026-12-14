@@ -2566,3 +2566,23 @@
 - tier: P
 - supports: seventeen standard events and their codes, page view in
   base code
+
+## S16520
+- title: Status messages webhook reference
+- publisher: Meta for Developers, WhatsApp Business Platform
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/status
+- published: 2026-11-18
+- retrieved: 2026-12-14
+- tier: P
+- supports: sent, delivered, read, failed and played statuses, read
+  implies delivered, pricing type values and 1 October 2026 change
+
+## S16521
+- title: About reach metrics
+- publisher: Meta Business Help Centre
+- url: https://en-gb.facebook.com/business/help/710746785663278
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: reach is Meta accounts seeing ads at least once, estimated,
+  sampled data

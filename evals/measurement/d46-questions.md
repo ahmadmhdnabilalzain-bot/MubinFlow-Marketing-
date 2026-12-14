@@ -57,3 +57,10 @@ read 2026-12-14.
     standard event? Answer: `Schedule`, not `Purchase` [S16519].
 17. [selection] Name four Meta standard events and the one that lives
     in the base code. Answer: any four of the list; PageView [S16519].
+18. [expert] A WhatsApp campaign shows 900 delivered and 610 read
+    webhooks. Why might read exceed what delivered implies, and what
+    must the read rate use? Answer: a message read on arrival sends no
+    delivered webhook; count delivered plus read-only messages
+    [S16520].
+19. [selection] A client wants one reach figure for three Meta ad sets.
+    Answer: do not sum; reach is estimated, per level [S16521].
