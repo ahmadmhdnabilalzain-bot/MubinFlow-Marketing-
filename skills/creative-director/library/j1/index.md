@@ -50,5 +50,6 @@ checked a 9:16 crop of a 6000 x 4000 frame; the five script commands
 and their tests ran. Fieldwork (interviews, diaries), shoots, renders,
 mixes and press proofs were not run: they go to the
 managing-director agent, real participants and paid suppliers. UAE
-permits, labelling and venue rules were not read from the authorities' own pages (not reachable here); each
+permits, labelling and venue rules were not read from the
+authorities' own pages (not reachable here); each
 file tells the agent to get the UAE fact on the day. See each file.

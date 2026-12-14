@@ -1187,3 +1187,53 @@ thin the sentence also carries `[unverified]`.
 - supports: kerning adjusts space between two specific characters,
   tracking adjusts a range; a well-kerned font has similar blank area
   between pairs; poor kerning can change a word (morn read as mom)
+## S17300
+- title: Define a favicon to show in search results
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/favicon-in-search
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: one favicon per hostname, not per subdirectory; square 1:1,
+  at least 8x8 px, larger than 48x48 px recommended; formats BMP, GIF,
+  ICO, PNG, JPEG, PPM, TIFF (SVG is not in the list); stable URL;
+  not guaranteed to show
+## S17301
+- title: Kerning
+- publisher: Butterick's Practical Typography
+- url: https://practicaltypography.com/kerning.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: kerning adjusts specific pairs, letterspacing all pairs;
+  fonts ship hundreds or thousands of kerning pairs; manual kerning is
+  a skill for professional typographers; always turn kerning on
+## S17302
+- title: font-kerning
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/font-kerning
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: values auto, normal, none; well-kerned fonts reduce white
+  space between some pairs; available across browsers since January 2020
+## S17303
+- title: Overshoot, Fonts Knowledge glossary
+- publisher: Google Fonts
+- url: https://fonts.google.com/knowledge/glossary/overshoot
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: overshoot extends past x-height, baseline or cap height in
+  round and pointed forms (o, apex of A) to make them look aligned with
+  flat ones; without it the eye reads them as shorter; no numbers given
+## S17304
+- title: Kerning and kerning pairs, Fonts Knowledge glossary
+- publisher: Google Fonts
+- url: https://fonts.google.com/knowledge/glossary/kerning_kerning_pairs
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: kerning is spacing of two glyphs, tracking is spacing of a
+  whole text; modern fonts kern by class; CSS font-kerning none turns
+  it off, on by default in most browsers
