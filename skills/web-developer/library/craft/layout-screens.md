@@ -12,7 +12,7 @@ effective), or crop to the region that carries the point and
 annotate in HTML. Never shrink a 1440 px screen into a 343 px column.
 [judgment]
 
-## Evidence [S39115][S39116]
+## Evidence [S39115][S39210]
 
 - Netlify frames three product screens at about 672 px in a 1328 px
   grid, with caption columns of 248 px either side: screen centred, text
@@ -99,4 +99,4 @@ product text in the crop is at least 9.6 px effective on phone.
 
 ## Sources
 
-[S39115], [S39116] lab `3-screens.html`, `src/crop.css`, `src/scrub.js`.
+[S39115], [S39210] lab `3-screens.html`, `src/crop.css`, `src/scrub.js`.

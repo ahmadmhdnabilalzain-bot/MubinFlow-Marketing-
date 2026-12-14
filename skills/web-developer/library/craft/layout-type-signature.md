@@ -90,4 +90,4 @@ Outlined numerals work with Arabic-Indic digits; test the face has them.
 
 ## Sources
 
-[S39115], [S39116] `1-type.html`, `src/type-page.css`.
+[S39115], [S39210] `1-type.html`, `src/type-page.css`.

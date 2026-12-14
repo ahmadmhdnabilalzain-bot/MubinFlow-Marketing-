@@ -43,7 +43,7 @@ input into HTML strings; use DOM APIs or `textContent`. [judgment]
 IBM Plex Sans Arabic 400, 500, 600, 700 (self-hosted, `@fontsource`).
 Body 16 px, line height 1.75, `letter-spacing: 0`; display 40 to 80 px,
 line height 1.22, weight 700; labels not uppercased. Lab values:
-display 96 to 80 px max in Arabic, h2 30 to 52. [S39116]
+display 96 to 80 px max in Arabic, h2 30 to 52. [S39210]
 
 ## Mirroring
 
@@ -67,6 +67,6 @@ re-run the phone audit (`node scripts/audit-phone.mjs --ar`).
 
 ## Sources
 
-[S39116] demos `7-rtl.html`, `src/rtl.css`, `src/i18n.js`. The HTML
+[S39210] demos `7-rtl.html`, `src/rtl.css`, `src/i18n.js`. The HTML
 `bdi` element and `unicode-bidi` behaviour are [unverified] against the
 specification pages; the lab run in Chromium is the evidence.

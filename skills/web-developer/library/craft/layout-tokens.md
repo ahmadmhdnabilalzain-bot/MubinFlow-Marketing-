@@ -53,7 +53,7 @@ scale interpolates between a 375 value and a 1440 value in one
 
 Lab result: 96.0 / 60.0 / 32.0 / 22.0 / 17.0 / 12.0 px at 1440, ratios
 to body 5.65, 3.53, 1.88, 1.29, 1, 0.71. At 375: 48 / 34 / 24 / 18 /
-16 / 12, ratios 3.0, 2.1, 1.5. [S39116]
+16 / 12, ratios 3.0, 2.1, 1.5. [S39210]
 
 The formula: `min + (max - min) * (100vw - 375px) / 1065`. 1065 is
 1440 minus 375. Keep the clamp ends: the page must not grow past 1440
@@ -116,4 +116,4 @@ body: Arabic letters join and tracking breaks them. [judgment]
 
 ## Sources
 
-[S39115] measurements. [S39116] lab, `1-type.html`, `src/base.css`.
+[S39115] measurements. [S39210] lab, `1-type.html`, `src/base.css`.

@@ -8,7 +8,7 @@ Rewrite the layout for 375; do not stack the desktop one. Each beat
 gets a phone composition and an audit that fails on a void, a crop or
 a covered button. [judgment]
 
-## Evidence [S39115][S39116]
+## Evidence [S39115][S39210]
 
 - Phone heights of showcase pages grow 1.0 to 1.5 times against
   desktop (Pitch 14,001 to 17,706; Netlify 7,644 to 8,372; Appwrite
@@ -60,5 +60,5 @@ Mirror the rail and the sticky side with logical properties.
 
 ## Sources
 
-[S39115], [S39116] `6-phone.html`, `scripts/audit-phone.mjs`. Never put
+[S39115], [S39210] `6-phone.html`, `scripts/audit-phone.mjs`. Never put
 URL or user input into HTML strings; use DOM APIs or `textContent`.

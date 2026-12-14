@@ -6175,7 +6175,7 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
   heights, padding, grids, max widths, sticky and scroll-timeline use on
   Pitch, Stripe Press, Fabric, MORAL, Teenage Engineering, Netlify,
   Appwrite and Pebble Life
-## S39116
+## S39210
 - title: Craft layout lab (our Vite project, demos and audit scripts)
 - publisher: This repository, lab/craft-layout
 - url: https://github.com/ahmadmhdnabilalzain-bot/MubinFlow-Marketing-
@@ -6184,3 +6184,755 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - tier: X
 - supports: Every code block in library/craft was run in Chromium at 1440
   and 375, English and Arabic; the phone audit figures
+## S39116
+- title: Best website design examples (50 sites)
+- publisher: Eleken
+- url: https://www.eleken.co/blog-posts/best-website-design-examples
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: the list of 50 sites and the reasons Eleken gives
+## S39117
+- title: Lapa Ninja home
+- publisher: Lapa Ninja
+- url: https://www.lapa.ninja/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: which sites Lapa Ninja lists and how it tags them
+## S39118
+- title: Lapa Ninja SaaS category
+- publisher: Lapa Ninja
+- url: https://www.lapa.ninja/category/saas/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: which sites Lapa Ninja lists and how it tags them
+## S39119
+- title: Lapa Ninja agency category
+- publisher: Lapa Ninja
+- url: https://www.lapa.ninja/category/agency/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: which sites Lapa Ninja lists and how it tags them
+## S39120
+- title: Lapa Ninja 3D websites category
+- publisher: Lapa Ninja
+- url: https://www.lapa.ninja/category/3d-websites/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: which sites Lapa Ninja lists and how it tags them
+## S39121
+- title: Lapa Ninja finance category
+- publisher: Lapa Ninja
+- url: https://www.lapa.ninja/category/finance/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: which sites Lapa Ninja lists and how it tags them
+## S39122
+- title: Lapa Ninja portfolio category
+- publisher: Lapa Ninja
+- url: https://www.lapa.ninja/category/portfolio/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: which sites Lapa Ninja lists and how it tags them
+## S39123
+- title: Lapa Ninja technology category
+- publisher: Lapa Ninja
+- url: https://www.lapa.ninja/category/technology/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: which sites Lapa Ninja lists and how it tags them
+## S39124
+- title: Studied page: UNITED24 Rebuild Map
+- publisher: the site owner
+- url: https://u24.gov.ua/uk/rebuild/map
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39125
+- title: Studied page: B-Egg Farm
+- publisher: the site owner
+- url: https://www.b-egg.farm/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39126
+- title: Studied page: Ellipsus
+- publisher: the site owner
+- url: https://ellipsus.com/#introduction
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39127
+- title: Studied page: Mona Sans and Hubot Sans
+- publisher: the site owner
+- url: https://github.com/mona-sans
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39128
+- title: Studied page: Apple Siri
+- publisher: the site owner
+- url: https://www.apple.com/siri/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39129
+- title: Studied page: Overrrides
+- publisher: the site owner
+- url: https://overrrides.com/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39130
+- title: Studied page: Mode
+- publisher: the site owner
+- url: https://mode.com/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39131
+- title: Studied page: Lusion
+- publisher: the site owner
+- url: https://lusion.co/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39132
+- title: Studied page: Message to Ukraine
+- publisher: the site owner
+- url: https://themessagetoukraine.obys.agency/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39133
+- title: Studied page: DIKO
+- publisher: the site owner
+- url: https://www.diko.co/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39134
+- title: Studied page: Ventriloc
+- publisher: the site owner
+- url: https://ventriloc.ca/en/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39135
+- title: Studied page: You Can Be Anything
+- publisher: the site owner
+- url: https://youcanbeanything.tftl.agency/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39136
+- title: Studied page: GRIDS
+- publisher: the site owner
+- url: https://grids.obys.agency/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39137
+- title: Studied page: Depo Studio
+- publisher: the site owner
+- url: https://www.depo.studio/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39138
+- title: Studied page: Rebellion
+- publisher: the site owner
+- url: https://rblln.fr/en/agence
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39139
+- title: Studied page: Fabric
+- publisher: the site owner
+- url: https://www.fabric.vc/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39140
+- title: Studied page: Auxility
+- publisher: the site owner
+- url: https://www.auxility.ca/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39141
+- title: Studied page: Pebble Life
+- publisher: the site owner
+- url: https://pebblelife.com/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39142
+- title: Studied page: Can't Unsee
+- publisher: the site owner
+- url: https://cantunsee.space/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39143
+- title: Studied page: MORAL
+- publisher: the site owner
+- url: https://moral-skin.com/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39144
+- title: Studied page: prapor.ukr
+- publisher: the site owner
+- url: https://www.xn--80a2abbdd.xn--j1amh/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39145
+- title: Studied page: Fluent, now avaros.ai
+- publisher: the site owner
+- url: https://www.fluent.health/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39146
+- title: Studied page: Umbrel
+- publisher: the site owner
+- url: https://umbrel.com/?country=UA
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39147
+- title: Studied page: Enpower Trading
+- publisher: the site owner
+- url: https://enpowertrading.co.za/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39148
+- title: Studied page: Flayks
+- publisher: the site owner
+- url: https://flayks.com/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39149
+- title: Studied page: Crew by Tubik
+- publisher: the site owner
+- url: https://crew.tubikstudio.com/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39150
+- title: Studied page: Adidas Arena
+- publisher: the site owner
+- url: https://www.adidasarena.com/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39151
+- title: Studied page: Teenage Engineering
+- publisher: the site owner
+- url: https://teenage.engineering/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39152
+- title: Studied page: Art+Tech Report
+- publisher: the site owner
+- url: https://www.arttechreport.com/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39153
+- title: Studied page: Endless Tools
+- publisher: the site owner
+- url: https://endlesstools.io/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39154
+- title: Studied page: Ethnocare
+- publisher: the site owner
+- url: https://ethnocare.ca/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39155
+- title: Studied page: Appwrite
+- publisher: the site owner
+- url: https://appwrite.io/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39156
+- title: Studied page: Artbruno
+- publisher: the site owner
+- url: https://www.artbruno.ua/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39157
+- title: Studied page: Flying Papers
+- publisher: the site owner
+- url: https://www.flyingpapers.com/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39158
+- title: Studied page: Arrow Dynamics
+- publisher: the site owner
+- url: https://arrowdynamics.dev/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39159
+- title: Studied page: Kovalska
+- publisher: the site owner
+- url: https://mylife.kovalska.com/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39160
+- title: Studied page: Tiny Wins
+- publisher: the site owner
+- url: https://tinywins.com/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39161
+- title: Studied page: Stripe Press
+- publisher: the site owner
+- url: https://press.stripe.com/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39162
+- title: Studied page: Pitch
+- publisher: the site owner
+- url: https://pitch.com/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39163
+- title: Studied page: TAGE
+- publisher: the site owner
+- url: https://www.tage.com
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39164
+- title: Studied page: Speko
+- publisher: the site owner
+- url: https://www.speko.ai
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39165
+- title: Studied page: Propagande
+- publisher: the site owner
+- url: https://www.propagande.studio
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39166
+- title: Studied page: Opacity
+- publisher: the site owner
+- url: https://www.opacity.dev
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39167
+- title: Studied page: Notion
+- publisher: the site owner
+- url: https://www.notion.com
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39168
+- title: Studied page: Netlify
+- publisher: the site owner
+- url: https://www.netlify.com
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39169
+- title: Studied page: Fine Acts
+- publisher: the site owner
+- url: https://www.fineacts.co
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39170
+- title: Studied page: Deepgram
+- publisher: the site owner
+- url: https://deepgram.com
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39171
+- title: Studied page: Akismet
+- publisher: the site owner
+- url: https://akismet.com
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39172
+- title: Studied page: Billow
+- publisher: the site owner
+- url: https://www.billow.so
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39173
+- title: Studied page: exe.dev
+- publisher: the site owner
+- url: https://exe.dev
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39174
+- title: Studied page: Pika
+- publisher: the site owner
+- url: https://pika.art
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39175
+- title: Studied page: Tines
+- publisher: the site owner
+- url: https://www.tines.com
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39176
+- title: Studied page: Huge
+- publisher: the site owner
+- url: https://www.hugeinc.com
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39177
+- title: Studied page: Evil Martians
+- publisher: the site owner
+- url: https://evilmartians.com
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39178
+- title: Studied page: Polar
+- publisher: the site owner
+- url: https://polar.sh
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39179
+- title: Studied page: Column
+- publisher: the site owner
+- url: https://column.com
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39180
+- title: Studied page: Ethena
+- publisher: the site owner
+- url: https://www.ethena.fi
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39181
+- title: Studied page: Y Combinator
+- publisher: the site owner
+- url: https://www.ycombinator.com
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39182
+- title: Studied page: Celo
+- publisher: the site owner
+- url: https://celo.org
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39183
+- title: Studied page: React Email
+- publisher: the site owner
+- url: https://react.email
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39184
+- title: Studied page: Dorian Lods
+- publisher: the site owner
+- url: https://dorianlods.com
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39185
+- title: Studied page: Warm & Fuzzy
+- publisher: the site owner
+- url: https://www.warmandfuzzy.co
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39186
+- title: Studied page: Dirt
+- publisher: the site owner
+- url: https://dirt.studio
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39187
+- title: Studied page: Steel
+- publisher: the site owner
+- url: https://steel.dev
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39188
+- title: Studied page: Joyco
+- publisher: the site owner
+- url: https://joyco.studio
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39189
+- title: Studied page: Lando Norris
+- publisher: the site owner
+- url: https://landonorris.com
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39190
+- title: Studied page: Leo Parpeix
+- publisher: the site owner
+- url: https://www.leoparpeix.com
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39191
+- title: Studied page: Unfold
+- publisher: the site owner
+- url: https://unfold.co
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39192
+- title: Studied page: Fairground Studio
+- publisher: the site owner
+- url: https://fairground.studio
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39193
+- title: Studied page: Mobbin
+- publisher: the site owner
+- url: https://mobbin.com
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39194
+- title: Studied page: Webflow
+- publisher: the site owner
+- url: https://webflow.com
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39195
+- title: Studied page: Framer
+- publisher: the site owner
+- url: https://www.framer.com
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39196
+- title: Studied page: Moving Parts
+- publisher: the site owner
+- url: https://movingparts.io
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39197
+- title: Studied page: Innovation Endeavors
+- publisher: the site owner
+- url: https://www.innovationendeavors.com
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39198
+- title: Studied page: RRE Ventures
+- publisher: the site owner
+- url: https://www.rre.com
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39199
+- title: Studied page: QuatreCentQuatre
+- publisher: the site owner
+- url: https://www.quatrecentquatre.com
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39200
+- title: Studied page: Jasper
+- publisher: the site owner
+- url: https://www.jasper.ai
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39201
+- title: Studied page: Trevor Noah
+- publisher: the site owner
+- url: https://www.trevornoah.com
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39202
+- title: Studied page: Atlantic
+- publisher: the site owner
+- url: https://www.atlantic.vc
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39203
+- title: Studied page: Era
+- publisher: the site owner
+- url: https://era.app
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39204
+- title: Studied page: Rollups
+- publisher: the site owner
+- url: https://www.rollups.com
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39205
+- title: Studied page: Coda
+- publisher: the site owner
+- url: https://www.coda.co
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39206
+- title: Studied page: Garriock&Co
+- publisher: the site owner
+- url: https://garriock.com
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39207
+- title: Studied page: Max Milkin
+- publisher: the site owner
+- url: https://maxmilkin.com
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39208
+- title: Studied page: Monolog Studio
+- publisher: the site owner
+- url: https://monolog.studio
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39209
+- title: Studied page: Ragged Edge
+- publisher: the site owner
+- url: https://www.raggededge.com
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14

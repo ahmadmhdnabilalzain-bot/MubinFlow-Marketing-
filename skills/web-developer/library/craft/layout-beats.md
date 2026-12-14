@@ -86,4 +86,4 @@ every beat mirrors with logical properties (`inline-start`,
 
 ## Sources
 
-[S39115] page structure measured; [S39116] lab, `2-beats.html`.
+[S39115] page structure measured; [S39210] lab, `2-beats.html`.

@@ -6,7 +6,7 @@ Working recipes, each run in `lab/craft-layout/` (demo pages, shots and
 audit scripts) and measured against eight live showcase sites. Read the
 recipe for the problem in front of you; each ends with its phone and
 right-to-left version. Never copy a named site's code, design or
-assets: these record technique only. [S39115][S39116]
+assets: these record technique only. [S39115][S39210]
 
 ## Layout
 

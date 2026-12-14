@@ -69,4 +69,4 @@ need no change; place initial card offsets with logical values.
 
 ## Sources
 
-[S39115] [S39116] `5-choreo.html`.
+[S39115] [S39210] `5-choreo.html`.
