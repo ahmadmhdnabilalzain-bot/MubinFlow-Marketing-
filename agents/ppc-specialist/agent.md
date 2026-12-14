@@ -9,7 +9,7 @@ description: "PPC Specialist. Paid-media knowledge for the PPC Specialist \
   optimisation, tests, audits, disapprovals, break-even, billing, APIs, UAE \
   angle. Load to plan, build, launch, optimise, report on or rescue paid \
   campaigns."
-model: claude-fable-5-2
+model: claude-sonnet-5-5
 skills:
   - "../../skills/ppc-specialist"
   - "../../skills/ai-search"

@@ -13,14 +13,18 @@ Owner rules: best model for the kind of step (4db); platform delivery
 size, never 4K without a written brief (4dc).
 
 ## Claude (Anthropic API)
-- Claude Fable 5.2, per million tokens: input USD 8, output USD 40,
-  2026-12-14 [S1]; same on 2026-12-10. The model `org/runtime.json`
-  gives every agent. Unchanged in four days.
-- 2026-12-14, reference, not used [S1]: Opus 5.5 4 / 20; Sonnet 5.5
-  2 / 10; Haiku 5.5 0.10 / 0.50 up to 100,000 prompt tokens, 0.50 /
-  2.50 above. Fable cache writes 10 (5 minutes) and 16 (1 hour), cache
-  hit 0.20 (0.025 x); batch 50% off; fast mode at a premium price. None
-  of these is taken: the sheet prices plain input and output.
+- Claude Sonnet 5.5, per million tokens: input USD 2, output USD 10,
+  2026-12-14 [S1]. The model `org/runtime.json` gives every agent
+  except the three that write generation prompts (LEDGER 4hg).
+- Claude Opus 5.5: input USD 4, output USD 20, 2026-12-14 [S1]. The
+  model of Generation Specialist, Sound Designer, Graphic Designer.
+- Claude Fable 5.2, input USD 8, output USD 40, 2026-12-14 [S1];
+  superseded: no agent runs it after LEDGER 4hg, never priced.
+- 2026-12-14, reference, not used [S1]: Haiku 5.5 0.10 / 0.50 up to
+  100,000 prompt tokens, 0.50 / 2.50 above. Fable cache writes 10 (5
+  minutes) and 16 (1 hour), cache hit 0.20 (0.025 x); batch 50% off;
+  fast mode at a premium price. None of these is taken: the sheet
+  prices plain input and output.
 - 2026-12-10, earlier: Opus 5.5 4 / 20; Sonnet 5.5 2 / 10; cache read
   0.20 and batch 50% off, not taken. Fable 5.1 (10 / 50) is listed as
   an older model; never used.

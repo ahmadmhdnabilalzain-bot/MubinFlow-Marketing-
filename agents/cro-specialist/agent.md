@@ -9,7 +9,7 @@ description: "CRO Specialist. Conversion rate optimisation for UAE businesses: \
   conversion, roll-out and learning records. Load when an agent must raise the \
   share of visitors who enquire, book or buy, decide whether a test is worth \
   running, or specify a page for developers, copywriters and designers."
-model: claude-fable-5-2
+model: claude-sonnet-5-5
 skills:
   - "../../skills/cro-specialist"
   - "../../skills/ai-search"

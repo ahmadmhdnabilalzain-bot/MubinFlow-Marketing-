@@ -152,25 +152,25 @@ Playbooks:
 - [Cost the field work](playbooks/cost-field-work.md): read when a
   plan's media is a shoot or needs a real-world service.
 Frameworks:
-- [Method and formula](frameworks/method-and-formula.md): read for the
-  times-five rule, rounding and what is outside the total.
-- [Rate card](frameworks/rate-card.md): read for every unit price, its
-  date and its source.
+- [Two-part costing](frameworks/two-part-costing.md): the method for
+  every quote, read first.
+- [Agent work](frameworks/average-agent-work.md): the stored figure.
+- [Method and formula](frameworks/method-and-formula.md): times five,
+  rounding, what is outside the total.
+- [Rate card](frameworks/rate-card.md): every unit price, date, source.
 - [Deliverable to services](frameworks/deliverable-to-service-map.md):
-  read to map a post type to agents and paid calls.
+  map a post type to agents and paid calls.
 - [Scheduling month, worked](examples/scheduling-four-times-a-week.md):
   read for a scheduling sheet, x 5, VAT and the owner's range check.
 - [Service route lines](frameworks/service-route-lines.md): read for
   the lines of a logo, website, profile or scheduling order.
 - [Token counts](frameworks/token-budgets.md): read to count Claude
   and Gemini tokens per run, and tool and server-tool overhead.
-- [Pass rate](frameworks/retries-and-rejects.md): read to set the
-  90% allowance on generations and to line out revision rounds.
-- [Currency and rounding](frameworks/currency-and-rounding.md): read
-  for the dirham rate and what the sheet states.
-- [Shared and fixed costs](frameworks/shared-and-fixed-costs.md): read
-  for relays, hosting, subscriptions, how they are shared and which
-  month count a short project takes.
+- [Pass rate](frameworks/retries-and-rejects.md): the 90% allowance
+  and revision rounds.
+- [Currency](frameworks/currency-and-rounding.md): dirham rate, rounding.
+- [Shared and fixed costs](frameworks/shared-and-fixed-costs.md):
+  relays, hosting, subscriptions, sharing, month count.
 - [Lines kept apart](frameworks/pass-through-lines.md): read for ad
   spend, permits, licences and printing.
 - [Price ladder and cuts](frameworks/price-ladder-and-cuts.md): read when

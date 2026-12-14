@@ -3,7 +3,12 @@
 Use to size Claude cost for each agent run. Tokens are counted from
 the playbook the agent runs, never guessed, and priced at the
 published rate ([rate card](rate-card.md)). Model: the one in
-`org/runtime.json`, Fable 5.2, USD 8 in and 40 out per million [S1].
+`org/runtime.json` after LEDGER 4hg: Sonnet 5.5 (USD 2 in, 10 out per
+million) for every agent, Opus 5.5 (4 / 20) for Generation
+Specialist, Sound Designer and Graphic Designer [S1]. The USD figures
+in "Runs counted" and "Posts and months" below are at Fable 5.2
+(8 / 40), superseded 2026-12-14: re-price the counted tokens at the
+agent's model. The token counts stand.
 
 ## Counting method
 1. Take the playbook the post type runs (the table names the task).
@@ -21,9 +26,11 @@ published rate ([rate card](rate-card.md)). Model: the one in
    one assumption; the counts are of characters in the real files on
    the sheet date.
 5. Brief = the fixture client's section (667 tokens).
-6. Cost = (input x 8 + output x 40) / 1,000,000. One run is counted
-   once: the 90% first-time rate applies to generations, not to these
-   text runs ([retries](retries-and-rejects.md)).
+6. Cost = (input x in-rate + output x out-rate) / 1,000,000, the
+   rates of the agent's model (8 / 40 on Fable 5.2: superseded). One
+   run is counted once: the 90% first-time rate applies to
+   generations, not to these text runs
+   ([retries](retries-and-rejects.md)).
 
 ## Tool-use and server-tool overhead [S35490] [S35491] [S35492]
 Read 2026-12-14. A run that sends tools adds tokens the counted runs
@@ -48,7 +55,7 @@ below do not hold. Add them per turn that sends tools.
 - Trap: pricing the search fee and forgetting the re-read results,
   which are about 95% of that line.
 
-## Runs counted (sheet date 2026-12-10)
+## Runs counted (sheet date 2026-12-10, USD at Fable 5.2, superseded)
 - Copywriter, social captions: 10 steps, in 96,962, out 2,192, USD 0.863
 - Copywriter, reel scripts: 10 steps, in 122,436, out 2,192, USD 1.067
 - Arabic Editor, written copy: 9 steps, in 42,258, out 578, USD 0.361
@@ -95,7 +102,8 @@ read method file; output = the film-review template. One read a film:
 - A playbook changes size: re-count on the sheet date.
 - An extra round the client asks for is a change order, paid first,
   a separate line with its own count, never folded into these runs.
-- A new model in `org/runtime.json`: re-price every run.
+- A new model in `org/runtime.json`: re-price every run. The
+  stored per-package figure is in [agent work](average-agent-work.md).
 
 ## Which model, cache and batch, read 2026-12-14 [S1]
 - Model: the one `org/runtime.json` gives the agent (4db: best model

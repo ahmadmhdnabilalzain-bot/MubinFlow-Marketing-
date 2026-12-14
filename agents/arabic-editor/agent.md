@@ -10,7 +10,7 @@ description: "Arabic Language Editor. Senior Arabic language editing for UAE \
   and agreement, numerals, mixed-direction lines, names, address, religious \
   phrases, sector words and severity ranking. Load when a piece carries Arabic \
   or the brand sheet is due."
-model: claude-fable-5-2
+model: claude-sonnet-5-5
 skills:
   - "../../skills/arabic-editor"
   - "../../skills/compliance"

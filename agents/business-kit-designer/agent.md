@@ -12,7 +12,7 @@ description: Business Kit Designer. Senior practice for a company profile and
   artwork, editable sources and print hand-off. Load to plan, lay out, compare
   two directions, check or hand off any kit item, or when a client buys a
   profile and kit alone.
-model: claude-fable-5-2
+model: claude-sonnet-5-5
 skills:
   - "../../skills/business-kit-designer"
   - "../../skills/compliance"

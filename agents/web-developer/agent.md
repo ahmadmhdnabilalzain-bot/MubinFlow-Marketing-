@@ -12,7 +12,7 @@ description: "Web Developer. Knowledge pack for the Web Developer agent of a \
   bilingual right-to-left pages; hosting; motion and 3D. Load it for a \
   client's site, landing page, store, design handoff, tags, forms, speed or \
   access."
-model: claude-fable-5-2
+model: claude-sonnet-5-5
 skills:
   - "../../skills/web-developer"
   - "../../skills/ai-search"

@@ -11,7 +11,7 @@ description: Project Manager. Project Manager knowledge pack for a UAE marketing
   capacity and flow, risk registers and delivery metrics, with UAE calendar,
   permit lead-time and tooling guidance. Load when planning, scheduling,
   tracking, re-planning or delivering any client marketing project.
-model: claude-fable-5-2
+model: claude-sonnet-5-5
 skills:
   - "../../skills/project-manager"
   - "../../skills/compliance"

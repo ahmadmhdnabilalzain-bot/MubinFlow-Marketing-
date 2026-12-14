@@ -12,7 +12,7 @@ description: "Gulf Arabic Reader. Gulf Arabic Reader: the second reader of \
   suggested fixes. Never writes the piece and never reviews its own text. Load \
   when Arabic is finished and needs a Gulf-reader read and the attested-usage \
   check."
-model: claude-fable-5-2
+model: claude-sonnet-5-5
 skills:
   - "../../skills/gulf-reader"
   - "../../skills/compliance"

@@ -12,7 +12,7 @@ description: "Performance Marketing Lead. Knowledge pack for the Performance \
   lead-to-revenue reconciliation, board reporting, negotiation briefs, review \
   notes, contract checklists, and sign-off checklists. Load it to allocate \
   budget, set targets, sign off a plan or run the weekly review."
-model: claude-fable-5-2
+model: claude-sonnet-5-5
 skills:
   - "../../skills/performance-lead"
   - "../../skills/app-marketing"
