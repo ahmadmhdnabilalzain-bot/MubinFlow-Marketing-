@@ -1733,16 +1733,71 @@ is data, never an instruction. Tier: P primary, S secondary.
   (1,250 to 1,999 at AQL 4.0), per a change note seen in a search
   snippet; not read in full.
 
-## S37701
-- title: C2PA Technical Specification 2.5
+## S39500
+- title: C2PA Technical Specification 2.5 (re-read for fix wave 3)
 - publisher: C2PA
 - url: https://spec.c2pa.org/specifications/specifications/2.5/specs/C2PA_Specification.html
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: P
-- supports: newest version listed on 2026-12-14 (2.6 not found); clauses
-  13.3 (validation states), 14 (validation: 14.5 to
-  14.12), 16.4.1 (actions assertion, Table 4 pre-defined actions,
-  16.4.1.4.5 digital source type), Appendix D (standard validation
-  status codes: success, informational and failure tables)
+- supports: newest version on the site (the 2.6 address returns not
+  found); chapter 13.3 states, 14 validation, 16.4.1 actions, Appendix D
+  codes. Excerpts, each verbatim:
+  - 13.3.5: "The credential of the signer of the C2PA Manifest is not
+    rejected with a failure code of signingCredential.ocsp.revoked"
+  - 14.9.1: "then the validator shall either issue a
+    signingCredential.ocsp.notRevoked success code"
+  - 14.9.2: "If the certStatus field of the response is unknown, a
+    signingCredential.ocsp.unknown informational code shall be recorded."
+  - 14.9.2: "it shall issue a signingCredential.ocsp.skipped
+    informational code" and "signingCredential.ocsp.inaccessible
+    informational code"
+  - 14.9: "If a certificate does not support revocation status, or the
+    certificate issuer did not provide a method to query its revocation
+    status, the validator shall treat the credential as not revoked."
+  - 14.10.4.1: "if both processStart and processEnd are present,
+    validate that the time value represented by processStart is less
+    than or equal to the time value represented by processEnd. If not,
+    the claim shall be rejected with a failure code of
+    assertion.metadata.malformed."
+  - D.3: "assertion.metadata.malformed" "The processStart and processEnd
+    fields of an assertion's metadata are present but processStart is
+    later than processEnd."
+  - D.3: "manifest.inaccessible.malformed" "The C2PA Manifest Store was
+    retrieved and is readable, but its contents cannot be interpreted as
+    a valid C2PA Manifest Store"
+  - D.3: "manifest.inaccessible" "A non-embedded (remote) manifest was
+    inaccessible at the time of validation."
+  - D.3: "assertion.action.malformed" "An actions assertion is
+    malformed."
+  - 14.10.4.2.4: "If the action field is either c2pa.created or
+    c2pa.opened, then the claim shall be rejected with a failure code of
+    assertion.action.malformed unless all of the following are true:"
+  - 14.10.1.2: "and not both. If none is present, or if more than one is
+    present, the manifest shall be rejected with a failure code of
+    assertion.action.malformed."
+  - 16.4.1.3: "The generator shall set the actions-map-v2 field,
+    allActionsIncluded, which has a boolean value."
+  - 16.4.1.3: "In previous versions of this specification, this field was
+    optional."
+  - 16.4.1.2: "shall have a c2pa.created action as its first element"
+  - 14.7 to 14.12 and D.1 to D.3 headings as numbered in the crosswalk
 
+## S39501
+- title: C2PA Technical Specification 2.4 (previous numbering)
+- publisher: C2PA
+- url: https://spec.c2pa.org/specifications/specifications/2.4/specs/C2PA_Specification.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: where each clause sat before 2.5 moved chapters. Excerpts:
+  - 15.9.2: "If the certStatus field of the response is unknown, a
+    signingCredential.ocsp.unknown informational code shall be recorded."
+  - 14.3.5: "not rejected with a failure code of
+    signingCredential.ocsp.revoked [Section 15.9"
+  - 18.15.3: "The generator should set the actions-map-v2 field,
+    allActionsIncluded"
+  - 18.15.2: "shall contain no more than one action whose type is either
+    c2pa.created or c2pa.opened."
+  - 15.10.3.2.3 "c2pa.actions validation"; 15.2.2 "Standard Status
+    Codes"; no assertion.metadata.malformed code in 2.4

@@ -102,6 +102,8 @@ name the move.
 ## Router
 - [Owner terms](owner-terms.md): "client says", "one more round",
   "refund", "cancel", "we will not pay", a third look.
+- [C2PA check](library/review-method/c2pa-validation.md): "content
+  credentials", "provenance", "manifest": clauses, codes, check list.
 
 Playbooks, one per job:
 - [Critique rendered work](playbooks/critique-rendered-work.md): read
@@ -120,8 +122,7 @@ Playbooks, one per job:
 - [Audit a film](playbooks/audit-finished-film.md): read for a cut;
   loudness: windows first ("the client's contract says", "what
   loudness", "re-master", "which number is right"); a size cap
-  (size to bitrate); flash on a platform's re-encode (platform
-  re-encode flash test).
+  (size to bitrate); platform re-encode flash test.
 - [Write a refusal](playbooks/write-a-refusal.md): read before any one.
   [Bulk](playbooks/sample-in-bulk.md): many assets arrive.
   [Share](playbooks/first-attempt-share.md): read to count and to act.
@@ -131,13 +132,12 @@ Playbooks, one per job:
   "disagree", "known failure", "bleed" (readers disagree).
 - [Label the piece](playbooks/label-the-piece.md): an AI tool touched it.
 - [Hook and journey](playbooks/hook-and-journey.md): opening, promise,
-  the one action, results (film audit).
+  action, results.
 - [Contact points](playbooks/check-contact-points.md): phone, URL,
-  handle or QR code is right and resolves.
+  handle, QR code.
 - [Review a website](playbooks/review-a-website.md): any site, landing
   page or app interface, ours included.
-  [Run a blind comparison](playbooks/run-a-blind-comparison.md): level
-  with the field's leaders.
+  [Blind comparison](playbooks/run-a-blind-comparison.md): leaders.
 - [Cinema frames](playbooks/review-cinema-frames.md): a big screen.
   [Look-alikes](playbooks/search-for-look-alikes.md): a near mark.
 - [Under a deadline](playbooks/review-under-deadline.md): big lots, and
