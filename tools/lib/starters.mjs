@@ -35,7 +35,9 @@ function walkKit(dir, base, bad, out) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     const rel = base ? `${base}/${e.name}` : e.name;
     const abs = path.join(dir, e.name);
-    if (e.isDirectory()) {
+    if (e.isSymbolicLink()) {
+      out.problems.push(bad(rel, 'symbolic links are not allowed'));
+    } else if (e.isDirectory()) {
       if (BANNED_DIRS.has(e.name)) out.problems.push(bad(rel,
         `${e.name}/ may not be inside a starter`));
       else if (e.name.startsWith('.')) out.problems.push(bad(rel,
