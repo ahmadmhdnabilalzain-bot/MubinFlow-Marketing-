@@ -2298,3 +2298,93 @@ page was opened.
 - tier: P
 - supports: bulk delete up to 100 comments; reconsider prompt; blocking
   effects
+
+## S15000
+- title: Add Multi-language features to your videos
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/13338784?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: multi-language audio tracks per video or Short, own dub
+  uploaded (no auto-creation), Advanced features access, desktop
+  Studio only, localised thumbnails for long-form, translated titles
+  feed search
+
+## S15001
+- title: Expanding Translations to More Languages (Reels)
+- publisher: Instagram Creators (Meta)
+- url: https://creators.instagram.com/blog/meta-ai-translations
+- published: updated 16 January
+- retrieved: 2026-12-14
+- tier: P
+- supports: Meta AI voice translation and lip sync for reels, toggle
+  before publishing, preview and approve, views by language; page lists
+  English, Hindi, Portuguese, Spanish and Indian languages, Arabic not
+  named on the page read
+
+## S15002
+- title: Translate your own video titles and descriptions
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/6289575?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: per-language title and description added in Studio under
+  Languages; shown by viewer language and used in search
+
+## S15003
+- title: Original content guidelines
+- publisher: Instagram Creators (Meta)
+- url: https://creators.instagram.com/original-content-guidelines/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: unoriginal reels, photos and carousels not recommended;
+  watermarks, borders and speed changes are low-effort edits;
+  eligibility returns when most of 30 days of posts are original;
+  Account Status check and appeal
+
+## S15004
+- title: Share your Instagram posts to Facebook
+- publisher: Instagram Help
+- url: https://help.instagram.com/797182937605779
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: sharing reels to Facebook from the app only, same Accounts
+  Center, per reel or all future reels
+
+## S15005
+- title: How to use the paid partnership label to tag organic branded
+  content on Instagram
+- publisher: Instagram Help
+- url: https://help.instagram.com/android-app/1109894795810258
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: label required in feed, stories, live, reels; first tag
+  sends a request to the brand; label shows without brand name until
+  approved; denial removes the label; brand needs a professional account
+
+## S15006
+- title: Disclosing use of altered or synthetic content
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/14328491
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: disclose realistic altered or synthetic content at upload;
+  label placement by format; labels may be applied by YouTube; repeat
+  non-disclosure risks removal or loss of partner programme
+
+## S15007
+- title: About AI-generated content
+- publisher: TikTok Support
+- url: https://support.tiktok.com/en/using-tiktok/creating-videos/ai-generated-content
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: realistic AI images, audio and video must be labelled;
+  creator toggle or text; C2PA content credentials read from other
+  platforms

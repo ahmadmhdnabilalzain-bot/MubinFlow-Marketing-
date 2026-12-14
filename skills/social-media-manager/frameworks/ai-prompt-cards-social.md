@@ -45,3 +45,43 @@ language checked.
 - Trusting a model's "best time to post": derive it from the export
   ([best time](best-time-to-post.md)).
 - Pasting client names or customer data into a public tool.
+
+## Platform rules for what the cards produce (read 2026-12-14)
+
+- YouTube asks for disclosure at upload of realistic altered or
+  synthetic content; unrealistic content and minor edits need none.
+  Repeated non-disclosure can lead to a label added by YouTube,
+  removal or loss of partner programme access [S15006].
+- TikTok requires a label on realistic AI images, audio and video,
+  by the creator toggle or text, and reads C2PA content credentials
+  from files made elsewhere [S15007].
+- Practical rule: a card that drafts words needs no label; a card that
+  makes a realistic person, place or voice does, on every platform
+  that asks, before scheduling. Log the label in the `publishing-log`.
+
+## Advanced method: a card is a test, not a prompt
+
+Run each card on a past month where you already know the answer (the
+best and worst posts). If the model's top three differ from the known
+three, change the card or drop it. Keep the card version in the log so
+a report can say which version produced it.
+
+## Traps
+
+- Card 4's mix is an example, not a target: it makes the model plan to
+  a ratio the account may not need.
+- The model volunteers "best times" and hashtag counts that are
+  invented; strip them.
+- A realistic AI voice-over for a doctor: a regulated person's voice
+  is not synthesised, labelled or not.
+
+## Choosing
+
+- Analysis of an export (card 1, 5): use the model, then recompute two
+  figures. Not trust the model's totals.
+- Caption variants: use the model for options, an editor for Arabic.
+  Not raw publishing.
+- Realistic AI video of a person or place: label it and hold for the
+  client's look. Not publish unlabelled.
+- A client who forbids AI: do the work by hand and do not use cards on
+  their data.

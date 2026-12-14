@@ -64,3 +64,33 @@ pigmentation." Arabic variant is not a calque: it opens by addressing
 the viewer with a question about "the habit nobody talks about". The
 English cover shows a bottle; the Arabic cover shows the doctor
 speaking. Both are doctor-approved and posted the same day.
+
+## Settings that carry a variant (read 2026-12-14)
+
+- YouTube: title, description and, for long-form, thumbnail per
+  language in Studio under Languages; audio tracks are uploaded by
+  you [S15000][S15002]. Localise the thumbnail text: it is the first
+  thing the Arabic viewer reads.
+- Reels: the platform's own voice translation is a convenience, not
+  localisation: it translates words, not the hook or the visual
+  references, and Arabic was not among its listed languages [S15001].
+- A variant keeps one calendar id; the Arabic and English versions
+  carry the same offer terms and expiry to the minute.
+
+## Advanced method: the localisation sheet
+
+For each hero piece fill one row per element (hook, first frame,
+on-screen text, voice, caption, cover, offer, call to action): source
+text, variant text, change type (same, reworded, replaced, cut) and
+who checked. A sheet with every row "same" is a translation and fails.
+A sheet with the offer "reworded" fails too: terms never change.
+
+## Choosing
+
+- Evergreen how-to: reword, keep the picture. Not a re-shoot.
+- Humour or a trend sound: replace or cut. Not translate.
+- A price or offer post: same terms, same expiry, locale numerals.
+  Not a looser Arabic offer.
+- A hero film: record the Arabic voice. Not subtitles only.
+- Tight deadline: subtitle the second language and say so in the log.
+  Not an unchecked Arabic caption.

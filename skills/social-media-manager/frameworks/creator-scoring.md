@@ -66,3 +66,49 @@ cheaper single-post trial and a view-based fee.
 - Using followers as the price anchor: pay for expected views and
   deliverables.
 - Skipping the permit check: the client carries the risk.
+
+## Platform facts the vetting leans on (read 2026-12-14)
+
+- Instagram's paid partnership label is required on organic branded
+  content in feed, stories, live and reels. The first tag sends a
+  request to the brand; until approved the label shows without the
+  brand's name, and a denial removes the label [S15005]. The brand
+  needs a professional account. So the brief names who sends the
+  request and the post is not live-checked until the brand name shows.
+- Boosting a creator's post needs a separate permission from the
+  creator. Ask for it in the contract before posting, not after the
+  post performs (see
+  [partnership ads steps](../library/j2/partnership-ads-steps.md)).
+- Audience screenshots are self-reported: ask for the native insights
+  views (location, age, gender, language, date range) and compare with
+  the comments, never accept a third-party report alone.
+
+## Advanced methods
+
+- Overlap check: ask for the creator's top 20 commenters and see how
+  many already follow the client; high overlap means paid reach buys
+  the same people twice.
+- Cost per expected view, not per post: fee divided by the median of
+  the last 10 posts' views (not the best). Compare creators on that.
+- Variance: a creator whose last 10 views span 20 times from lowest to
+  highest sells a lottery; price at the low quartile.
+- Disclosure habit: count paid-looking posts with no label in the last
+  90 days; one clean label rate over 90 per cent is the floor.
+
+## Traps
+
+- Scoring from a media kit, not from live insights.
+- A strong score on a dated screenshot: older than 30 days is void.
+- Treating a high score as a licence: the permit check is separate and
+  blocks any paid work whatever the score.
+
+## Choosing
+
+- Reach goal, launch week: a mid or larger creator with a view-based
+  fee. Not a nano creator whose total reach cannot move the number.
+- Trust or booking goal, regulated service: a small creator with local
+  audience and a clinic-approved script. Not a macro creator with a
+  generic audience.
+- Score 60 to 74: a test brief with a fixed small fee. Not a long
+  contract.
+- No insights offered: decline. Not a guess from follower count.
