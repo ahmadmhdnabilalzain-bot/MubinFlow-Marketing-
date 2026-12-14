@@ -139,7 +139,7 @@ Playbooks (one per job):
 - [Weekly review](playbooks/weekly-review.md): read weekly to produce
   `optimisation-plan`
 - [Diagnosis](playbooks/underperformance-diagnosis.md): read when results miss
-- [Launch gate](playbooks/launch-readiness-gate.md): read before first spend
+- [Gate](playbooks/launch-readiness-gate.md): read before first spend
 - [Scale decision](playbooks/scale-decision.md): read to raise or cut spend
 - [Measurement governance](playbooks/measurement-governance.md): read for
   attribution and lift tests; tests need the three files above
@@ -221,8 +221,7 @@ Templates, examples, checklists:
   target challenged
 - [Sahaab diagnosis](worked/sahaab-diagnosis.md): read for diagnosis on weak
   tracking
-- [Launch readiness](checklists/launch-readiness.md): read before first spend
-- [Tie-out](checklists/tie-out.md): read before signing: do numbers agree
+- [Gate](checklists/launch-readiness.md), [tie-out](checklists/tie-out.md)
 - [Review: paid](checklists/review-paid.md): read for `paid-media-plan`,
   `campaign-build`, `paid-report`
 - [Review: organic](checklists/review-organic.md): read for `seo-audit`,
@@ -248,3 +247,4 @@ Reference:
 - [Tools](tools.md): read for platform reports, sheet, alerting
 - [Sources](sources.md): read to check a cited source
 - [G1 index](library/g1/index.md): read for set-up, windows, BigQuery, alerts
+- [L1 index](library/l1/index.md): read for platform mechanics, billing
