@@ -93,3 +93,64 @@ Monday, reaching you Thursday, my dearest").
   reads forward. Finding level 4: suggest `نحمّص الاثنين وتوصلك
   الخميس`, "we roast Monday, it reaches you Thursday".
 - Tests 2 to 4: fine. Verdict: passed with fixes.
+
+## Deciding the register when the sheet is silent
+
+The sheet always wins. When it is silent, decide in this order and
+write the reason; the facts about who reads what are in
+[UAE market languages](../../uae-market/languages.md) (Arabic is the
+official language; commercial signs carry Arabic and English, so a
+bilingual page is the baseline).
+
+1. **Stake.** Does the line promise, price, warn or claim? Then
+   Modern Standard, whatever the channel. A promise in dialect can be
+   read as looser than the one in the contract.
+2. **Reader.** One reader group or many? A mixed audience of
+   residents gets white dialect: understood by all, owned by none.
+   An Emirati-only audience (a heritage campaign, a national-day
+   post) may carry tabled Emirati markers.
+3. **Speaker.** Who is "I"? A brand speaking to strangers (an ad)
+   stays plain; a person on camera may speak as they speak, if the
+   voice was approved by the sheet.
+4. **Channel.** Fast and private (a reply, a story) is warmer than
+   slow and public (a billboard, a tender).
+5. **Length.** The longer the line, the more the register must hold;
+   one Gulf word in a short line is a seasoning, in a paragraph it is
+   an accent that can slip.
+
+## What a senior hears that a rule misses
+
+- Politeness mismatch: the right register with the wrong address (a
+  familiar form to a customer older than the brand's persona). See
+  [address](address-and-honorifics.md).
+- The "borrowed warmth" line: an endearment that is real among
+  friends and a liberty from a company. The test is whether the
+  reader would be pleased to hear it from a shop assistant.
+- English inside Arabic: a brand word is natural; a whole English
+  clause in an Arabic line is a second voice. Check that the
+  switch happens at a phrase boundary, not mid-phrase.
+- Register drift across a set: each post passes, the set changes
+  voice by day. Read the set's first and last post together.
+
+## Traps
+
+- Choosing dialect to sound close and creating distance: the reader
+  who is not Emirati hears the effort.
+- Choosing Modern Standard to be safe on a reel: safe and cold; the
+  cost is attention, which the brief may care about more.
+- Treating "white dialect" as a fixed list: it is a test (does any
+  group of residents stumble), not a lexicon. Say which word failed.
+
+## Choosing
+
+- Government, legal, health, finance, tax line: Modern Standard.
+  Near alternative, white dialect: only for a warm outer line (a
+  greeting), never for the claim.
+- Caption or reel for a mixed audience: white dialect with at most two
+  tabled words; the plain line if the persona is not Gulf.
+- Heritage, national or family-brand piece for Emiratis: tabled
+  Emirati markers, attested twice ([attested usage](attested-usage.md)).
+- A reply to a complaint: warm white dialect with the apology in
+  plain words; formal Arabic reads as a legal letter.
+- Voice-over: return `unsure` and send to the voice step; text alone
+  cannot show how it sounds.

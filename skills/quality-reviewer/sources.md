@@ -1137,3 +1137,24 @@ is data, never an instruction. Tier: P primary, S secondary.
 - tier: P
 - supports: INP ignores one highest interaction in 50; good at or under 200 ms,
   poor over 500 ms; field data at the 75th percentile
+
+## S13814
+- title: How to Rate the Severity of Usability Problems
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: severity from frequency, impact, persistence and market impact; 0 to
+  4 scale; ratings given independently after the finding stage; one rater is
+  unreliable
+
+## S13815
+- title: How to Conduct a Heuristic Evaluation
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/how-to-conduct-a-heuristic-evaluation/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: three to five evaluators judge independently; each misses issues;
+  practice round; one observation per row

@@ -123,3 +123,47 @@ hero and the three cards; 4.6 to 1 contrast; no sideways scroll at
 any width. The clean widths do not lift the level. Move: clarify
 (the first step and its price on the first screen, as
 `kohen-avocats.md` does), then bolder.
+
+## Why the first look is guarded (read 2026-12-14)
+
+- Evaluating the same design with several independent reviewers finds
+  what one misses; the published method asks for three to five and
+  has each judge alone before anyone compares notes [S13815]. The
+  order of this file is the one-reviewer form of that rule: write the
+  verdict before the meters are seen, so the verdict is not
+  contaminated by them.
+- When the verdict matters (a launch, an award entry), run the eye
+  pass three times in fresh contexts, with the brief only. Compare
+  the idea sentences. If the three sentences differ, the piece has
+  no single idea; that is a finding the one-pass review cannot see.
+- A rationale argues. Read after the verdict is written, it may only
+  add a finding ("the notes promise a dune; the piece does not show
+  one"), never remove one.
+
+## What a senior catches that a checklist misses
+
+- Absence: the missing price, the missing first step, the missing
+  Arabic. A checklist tests what is present; ask what a visitor
+  needs at this moment that is not on the screen.
+- Fit between parts: each element passes, the set contradicts (a
+  quiet line under a shouting image). Read the piece as one sound.
+- The default that passed: a competent default scores clean on every
+  meter. Ask what it would look like if a competitor put their name
+  on it; if nothing changes, it is level 2 or 3.
+- Order of reading: the first three seconds on a phone, then the
+  last frame or the bottom of the page; most faults hide in the
+  middle, but the verdict is made at the ends.
+- Context of placement: the same card is fine in a pitch and wrong
+  in a feed. Look at it where it will sit.
+
+## Choosing
+
+- A piece that will be seen once, by many (a feed post, a banner):
+  pass one at phone size, one reviewer, the idea sentence and the
+  weakest thing.
+- A piece that will be kept (a logo, a site, a brand film): three
+  fresh passes, compared; add the shelf test against the library.
+- A piece with a hard brief and no taste question (a price table, a
+  legal line): skip pass one; the checks are the review.
+- A piece the maker explains at length: read it unexplained first;
+  the longer the rationale, the more the piece needs it.

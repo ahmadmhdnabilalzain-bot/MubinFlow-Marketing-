@@ -120,3 +120,60 @@ Run these against every line of a seasonal set before tone.
   mark the Eid day "client to confirm from the announcement".
 - **Loud, discount-first openings** ("50 per cent off, don't miss
   it!"): level 4; open with the gift or the table, then the offer.
+
+## The month in four beats, for a seasonal set (re-read 2026-12-14)
+
+The government portal's Ramadan page was read again for the rhythm of
+the month; each beat has a different tone, and a set that treats the
+month as one block reads as a template [S12].
+
+1. **Before the month** (from mid-Shaaban). Children's Hagg Al
+   Laila: dressed in traditional clothes, door to door with songs
+   and poems, receiving sweets and nuts [S12]. Tone: warm, family,
+   preparation. A "get ready" line fits; "Ramadan sale" does not.
+2. **Daytime of the month.** Fasting hours: no food or drink in the
+   picture or the copy; refraining from sinful speech is part of the
+   practice, so a sharp or mocking line sits badly [S12]. Tone: calm,
+   short, few exclamation marks.
+3. **Evening.** Iftar is broken with dates and laban; the first
+   evening is the family gathering at the head of the family's house;
+   the cannon marks the moment; two meals, suhoor and iftar, set the
+   rhythm [S12]. This is the beat for food and offers, timed to the
+   evening, with the iftar time taken from the day's announced table.
+   Tarawih prayers follow Isha in mid-evening [S12]: a notification
+   at that hour is intrusive. [judgment]
+4. **The last ten days.** Many spend the day in mosques, in
+   anticipation of Laylat Al Qadr [S12]. Tone: quiet; offers step
+   back; no pun on the night (see the refusals above).
+5. **Eid.** 1 to 3 Shawwal, with a fourth day when Ramadan has 30
+   days [S13803]. Tone turns to joy: gifts, family visits, bright.
+   Not before the announcement.
+
+## Reading a set across the beats
+
+Method: lay the set out by day; mark each post with its beat; check
+the tone, the food and the timing against that beat.
+- A food post at midday with the dish shown: fails beat 2.
+- A "last chance" countdown in the last ten days: reads as pressure
+  in the quietest stretch; move it to Eid or drop it.
+- A post whose date is before the committee's announcement and says
+  "Ramadan Kareem": the greeting before the announcement; hold the
+  post to the announcement day [S12].
+- The same copy in all thirty days: fatigue; vary by beat.
+
+## Choosing
+
+- A food or restaurant brand: beats 3 and 5 carry the weight; one
+  quiet post in beat 2 without food.
+- A retailer with an offer: put it in beat 3 or in Eid, not in 4.
+- A clinic, bank or government-facing brand: greeting and service
+  hours only; no offer tone in any beat.
+- A brand with no link to the month (a software tool): one greeting
+  at the start and one at Eid; silence in between is a choice, not a
+  gap.
+Near alternative to a dated set: an evergreen "Ramadan Kareem" frame
+used on the day the committee announces; it cannot be wrong, but it
+cannot be warm either.
+
+Trap: importing Ramadan evening customs from outside the UAE; the beats
+above are the UAE portal's, and a custom it does not name is a finding.
