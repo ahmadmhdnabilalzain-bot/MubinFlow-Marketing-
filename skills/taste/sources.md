@@ -131,10 +131,10 @@ Licences matter: nothing is copied; ideas are restated.
 - title: The Aesthetic-Usability Effect
 - publisher: Nielsen Norman Group (Kate Moran)
 - url: https://www.nngroup.com/articles/aesthetic-usability-effect/
-- published: 2024-02-03, last reviewed 2026-09-01
+- published: 2024-02-03
 - retrieved: 2026-12-14
 - tier: P
-- supports: attractive design is forgiven for minor usability faults,
+- supports: (last reviewed 2026-09-01) attractive design is forgiven for minor usability faults,
   not large ones; it can mask problems in user tests
 
 ## S14712

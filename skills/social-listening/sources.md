@@ -331,7 +331,7 @@
 - title: Meta Content Library and API
 - publisher: Meta for Developers
 - url: https://developers.facebook.com/docs/content-library-and-api/
-- published: updated 2026-12-01
+- published: 2026-12-01
 - retrieved: 2026-12-14
 - tier: P
 - supports: controlled-access research tool for public Facebook and
