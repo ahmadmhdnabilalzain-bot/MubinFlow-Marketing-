@@ -44,3 +44,12 @@ The flag, a coffee sack and a script font.
 - Carry the front's colour into the type on the back.
 - English only on a card used in the Gulf; a yellow back this open has
   room for an Arabic name line.
+
+## Suits and does not suit
+
+- Suits: a foreign-cuisine venue signalling origin by colour and pattern with
+  one shared back
+- Does not suit: a venue that needs Arabic on the card; the open yellow back
+  has room but the set used none
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

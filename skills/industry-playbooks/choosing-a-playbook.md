@@ -143,3 +143,18 @@ cent of booked consultations attend; spend 15 per cent.
 - The client's data shows a funnel the playbook cannot explain.
 - Capacity, not demand, limits growth: slow spend and tell the client.
 
+## Choosing, and traps in the choice
+
+- One clear sector: use its file and its hand-offs. Not the benchmark
+  table alone.
+- A client that straddles two sectors (clinic with a shop): run both
+  funnels and two ledgers, as in the worked case above.
+- A client whose sector has no file: Step 4, and mark benchmarks as
+  [judgment]; the floor comes from the nearest sector file.
+- Benchmarks (CPC, conversion) are global or regional ranges and suit
+  sanity checks, not targets; the client's own history beats them
+  from the second month.
+
+Traps: picking by the client's own label ("we are luxury") rather
+than by buyer, price and decision time; reusing the playbook of the
+last client in the sector without re-reading its dates.

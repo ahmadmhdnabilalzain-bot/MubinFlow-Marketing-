@@ -55,3 +55,12 @@ mountain logo and the partner's title in capitals.
   apart in a dull category.
 - Consider two-card sets that answer each other.
 - Let the contact side carry one human sentence about the person.
+
+## Suits and does not suit
+
+- Suits: a fund or advisor in a dull category that borrows a code from another
+  trade (the press) and writes the card first
+- Does not suit: a brand with no sentence of its own; the line must fail on a
+  rival's card
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

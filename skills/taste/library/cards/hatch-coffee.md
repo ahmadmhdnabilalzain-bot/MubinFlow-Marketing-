@@ -48,3 +48,12 @@ illustration squeezed onto the card.
 - Find the two-colour pair that describes the product.
 - A small secondary seal is useful on corners, stickers and caps.
 - Step text blocks on a diagonal only if margins stay equal.
+
+## Suits and does not suit
+
+- Suits: a drink or food range with loud packaging and a calm cream card that
+  holds a two-colour pair
+- Does not suit: a business where the card is the main brand surface; the calm
+  card relies on the packaging doing the shouting
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

@@ -52,3 +52,12 @@ glossy lamination that scratches.
   message.
 - Check the parent brand's rules for its mark before placing it.
 - The serif here is ordinary; a better face would lift it.
+
+## Suits and does not suit
+
+- Suits: a dealer or franchise whose stock and finish carry the parent brand
+  while the layout stays plain
+- Does not suit: a brand with strict parent rules; the ordinary serif shows a
+  better face would lift it
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

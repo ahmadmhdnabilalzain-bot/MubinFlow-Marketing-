@@ -53,3 +53,12 @@ card, each fighting the others.
 - A printed band or label is a cheap way to add a second material.
 - This level of ornament suits makers and heritage goods; it would bury a
   clinic or a law firm.
+
+## Suits and does not suit
+
+- Suits: a printer or heritage maker showing many finishes under one story of
+  old official paper
+- Does not suit: a clinic, bank or law firm; the ornament would bury the
+  message and cost more than it earns
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

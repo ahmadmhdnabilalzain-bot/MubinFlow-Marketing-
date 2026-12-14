@@ -52,3 +52,12 @@ five social handles.
 - A small mark in a corner needs a thick board and exact margins to look
   intended.
 - Test the palette in one-colour print before approving it.
+
+## Suits and does not suit
+
+- Suits: a venture or advisory firm spending its finish budget in one place
+  (edge paint) on thick board
+- Does not suit: a short run on thin stock; a corner mark needs exact margins
+  to look intended
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

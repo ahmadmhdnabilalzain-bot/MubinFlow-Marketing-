@@ -50,3 +50,12 @@ Kraft paper, a coffee bean or cup-ring stain, a stamp-style logo and the word
 - Put the product in the picture as a prop.
 - Calm an illustrated front with a flat-colour back.
 - Go to the opposite end of the category's palette.
+
+## Suits and does not suit
+
+- Suits: a coffee or food brand with an illustrator-built cast opposite the
+  category palette
+- Does not suit: a firm with no one to commission; the cast needs one
+  illustrator for the set
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

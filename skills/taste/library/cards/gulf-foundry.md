@@ -45,3 +45,12 @@ A photograph of the building on the card.
 - Line the envelope; it is the cheapest surprise in a set.
 - English only in the pictures seen; a vertical Latin name leaves no
   obvious place for Arabic, so decide that at the sketch.
+
+## Suits and does not suit
+
+- Suits: a studio with a solid mark that can be used three ways before a
+  second idea is added
+- Does not suit: a Gulf brand that needs Arabic at once; the vertical Latin
+  name leaves no place for it
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

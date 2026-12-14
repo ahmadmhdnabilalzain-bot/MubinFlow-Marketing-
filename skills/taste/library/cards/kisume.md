@@ -51,3 +51,12 @@ black.
 - Print the mark in a deeper tone of the stock colour.
 - Use colour to code venues, floors or services.
 - Keep the supporting text tiny and tidy when the wordmark is the art.
+
+## Suits and does not suit
+
+- Suits: a Japanese or other cuisine restaurant wanting tone-on-tone print
+  with venue colour coding
+- Does not suit: a venue whose wordmark is not the art; tiny supporting text
+  fails on poor paper
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

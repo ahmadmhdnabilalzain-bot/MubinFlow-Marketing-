@@ -51,3 +51,12 @@ texture printed on white.
 - Pair one strict element with one natural one and keep both pure.
 - Let the card be the calm piece of a lively identity.
 - Source textures from real things related to the kitchen or trade.
+
+## Suits and does not suit
+
+- Suits: a restaurant set made from one ink on several stocks, with one strict
+  and one natural element
+- Does not suit: a brand needing one fixed colour; the set shifts by stock
+  colour
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

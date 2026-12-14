@@ -57,3 +57,12 @@ code larger than the name.
 - Tone-on-tone needs dark, thick, uncoated stock and large letters.
 - Keep one accent colour and use it twice at most.
 - Give a wordmark one custom letter.
+
+## Suits and does not suit
+
+- Suits: a technical or security firm printing one clear line on black-on-
+  black, large tone-on-tone letters
+- Does not suit: a firm that needs many readable lines; only one line is
+  legible in poor light
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

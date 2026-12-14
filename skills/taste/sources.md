@@ -134,8 +134,9 @@ Licences matter: nothing is copied; ideas are restated.
 - published: 2024-02-03
 - retrieved: 2026-12-14
 - tier: P
-- supports: (last reviewed 2026-09-01) attractive design is forgiven for minor usability faults,
-  not large ones; it can mask problems in user tests
+- supports: attractive design is forgiven for minor usability
+  faults, not large ones; it can mask problems in user tests
+  (page last reviewed 2026-09-01)
 
 ## S14712
 - title: Loudness normalization on Spotify

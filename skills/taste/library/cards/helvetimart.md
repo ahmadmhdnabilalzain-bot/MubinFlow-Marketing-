@@ -49,3 +49,12 @@ A white cross on red, a mountain or cow, and a rustic wood texture.
 - Drain colour from borrowed symbols to make them one family.
 - A formal centred front sets off a bold back.
 - Avoid the national cliché when a subtler national code exists.
+
+## Suits and does not suit
+
+- Suits: a retailer or group with regions, branches or ranges that become a
+  tile set of shields
+- Does not suit: a brand with one branch; borrowed heraldry drained of colour
+  needs a national code that fits the Gulf, not a cliche
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

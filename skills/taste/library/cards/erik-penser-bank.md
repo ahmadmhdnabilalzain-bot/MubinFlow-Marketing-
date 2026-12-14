@@ -57,3 +57,12 @@ and a list of regulated product names.
   one gesture.
 - Centre only when the copy is short and the hierarchy has three levels at
   most.
+
+## Suits and does not suit
+
+- Suits: a private bank, wealth or law firm for which restraint is the luxury:
+  one ink, centred, much space
+- Does not suit: a retail or youth brand that needs energy; centring only
+  works with short copy and three levels
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

@@ -51,3 +51,12 @@ glossy laminate that fingerprints.
 - Treat the holder's name as a headline in two weights.
 - Borrow the feel of the client's best packaging.
 - Punctuation can be the whole personality of a short name.
+
+## Suits and does not suit
+
+- Suits: a beauty or fashion name where the edge is a colour field and
+  punctuation is the personality
+- Does not suit: a long name; the two-weight headline and punctuation trick
+  needs a short one
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

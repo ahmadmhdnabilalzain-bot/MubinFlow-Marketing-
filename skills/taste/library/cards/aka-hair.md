@@ -51,3 +51,12 @@ name, a photograph of a model.
 - Use a near-empty white card with grey type for beauty at the upper end.
 - Save the accent colour for announcements.
 - Design the appointment card with the business card.
+
+## Suits and does not suit
+
+- Suits: a salon, spa or boutique that sells taste and wants a near-empty
+  white card with one old trade symbol redrawn
+- Does not suit: a busy family barbershop or a brand that needs offers, prices
+  or promotions on the card
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

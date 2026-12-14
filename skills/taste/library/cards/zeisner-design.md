@@ -52,3 +52,12 @@ name.
   angles.
 - Tight registration between foil and deboss needs a specialist printer; say
   so in the brief.
+
+## Suits and does not suit
+
+- Suits: a jeweller or gem business with foil by the millimetre and a blind
+  pattern that shifts with light
+- Does not suit: a short run; tight foil and deboss registration needs a
+  specialist printer
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

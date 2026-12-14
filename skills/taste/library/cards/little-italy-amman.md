@@ -53,3 +53,12 @@ and a script font from the system menu.
 - For Gulf venues an Arabic side or lockup would be needed; this
   one has none, so plan the second script from the start.
 - Draw seals and crests to order.
+
+## Suits and does not suit
+
+- Suits: a foreign-cuisine family venue signalling origin by sign-writing and
+  seals, with a blind detail
+- Does not suit: a Gulf venue with no plan for an Arabic side; the second
+  script must be sketched from the start
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

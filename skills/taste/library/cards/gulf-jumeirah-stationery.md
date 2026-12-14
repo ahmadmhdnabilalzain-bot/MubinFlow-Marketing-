@@ -48,3 +48,12 @@ A gold foil logo at full size and a photograph of the building.
   these stationery pictures show the English alone. Where both exist,
   show both on the letterhead.
 - No business card appears in the pictures seen.
+
+## Suits and does not suit
+
+- Suits: a hospitality or luxury set where the name shrinks as the price rises
+  and a pattern hides in the envelope
+- Does not suit: a brand that must sell on the card; near silence gives no
+  offer or prompt
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.
