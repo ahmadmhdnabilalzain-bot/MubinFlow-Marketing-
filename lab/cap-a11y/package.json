@@ -1,0 +1,23 @@
+{
+  "name": "cap-a11y-lab",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Accessible, light foundations under a rich 3D page",
+  "scripts": {
+    "dev": "vite --port 4711",
+    "build": "vite build",
+    "preview": "vite preview --port 4712",
+    "media": "node tools/make-media.mjs",
+    "audit": "node tools/audit.mjs",
+    "shots": "node tools/shoot.mjs"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "axe-core": "4.10.2",
+    "sharp": "0.34.1",
+    "vite": "8.4.3"
+  }
+}

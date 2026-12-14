@@ -1,0 +1,16 @@
+@import './base.css';
+@import './states.css';
+@import './chrome.css';
+.cases { display: grid; gap: 16px; }
+@media (min-width: 900px) { .cases { grid-template-columns: 1fr 1fr; } }
+.case { padding: 20px; border-radius: 16px; border: 1px solid var(--line);
+  background: rgb(255 255 255 / 0.45); display: grid; gap: 10px; }
+.case h3 { margin: 0; font: 400 12px var(--f-mono); opacity: 0.65; }
+.case p { margin: 0; font-size: var(--fs-h3); line-height: 1.5; }
+.bad p { color: #8c2b17; } .good p { color: var(--green-d); }
+.arrows { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.arrows .ic { font-size: 28px; }
+.meta { font: 400 13px var(--f-mono); color: var(--ink-2); direction: ltr;
+  text-align: start; }
+.spec-ar { display: grid; gap: 8px; }
+.spec-ar .display { margin: 0; } 

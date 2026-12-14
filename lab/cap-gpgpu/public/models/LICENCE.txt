@@ -1,0 +1,4 @@
+camera.gltf + Camera_01.bin: Poly Haven "Camera_01", https://polyhaven.com/a/Camera_01
+Author: Rajil Jose Macatangay. Licence: CC0 1.0 (public domain).
+Retrieved 2026-12-14 through the Poly Haven public API. Textures removed:
+only the geometry is used (points are sampled from the surface).

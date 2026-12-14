@@ -26,8 +26,14 @@ export type StudioMediaOptions = {
   /** The caller says Blender is installed; only then may a shot ask
    * for it. */
   blenderInstalled?: boolean;
-  /** The shot engine; "blender" is honoured only when installed. */
-  shotEngine?: "three" | "blender";
+  /** The shot engine; "blender" is honoured only when installed, and
+   * "runpod-blender" only when the host gives `runpodBlender`. */
+  shotEngine?: "three" | "blender" | "runpod-blender";
+  /** Blender on the RunPod studio worker, built by the host with
+   * `runpodBlenderRenderer` (its key, endpoint and money check are
+   * the host's). Used when `shotEngine` is "runpod-blender". */
+  runpodBlender?: import("@payroll/marketing-studio-three-d")
+    .ShotRenderer;
   workers?: number;
   /** Frames sampled from a file for the analysis (default 8). */
   sampleFrames?: number;

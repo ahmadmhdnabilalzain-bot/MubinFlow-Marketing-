@@ -45,3 +45,5 @@ async function withLocal(o: StudioMediaOptions, client: string,
       + "measured: FFmpeg did not read it");
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 }
+export { runpodShotEngine, runpodShotGuard } from "./runpod-shot";
+export type { RunpodShotConfig } from "./runpod-shot";

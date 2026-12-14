@@ -49,23 +49,27 @@ In the code listings the lines that set `window.__report` and
 
 - [Open-source libraries and verdicts](repos-w1.md)
 - Script: `scripts/check-glb-budget.mjs` (budget check for a .glb; test
-  beside it). Run it on every model before it reaches a page.
+  beside it). Read it and apply its checks to every model before it
+  reaches a page.
 - Questions with keys: `evals/web-developer/w1-questions.md`.
 - Sources S500 to S532 in [sources](../../sources.md).
 
-## Repeat the runs (the check script that ran)
+## Reference: the check script that ran
 
 Bundle a page with esbuild (`--bundle --format=esm`, the `three/addons`
 alias, `--jsx=automatic` for React), set `window.__ready = true` when
-the scene is up and `window.__report` to what you measured, then run
-this. It serves the folder, opens it in Playwright's Chromium at 1280
-by 720, device scale factor 1, times `requestAnimationFrame` for three
+the scene is up and `window.__report` to what you measured. The
+script below is reference: read it, then write it into the workspace
+with `site_workspace` (`act` = write); the agent does not run it, and
+`site_check` and `site_look` give the same facts. It serves the
+folder, opens it in Playwright's Chromium at 1280 by 720, device scale factor 1,
+times `requestAnimationFrame` for three
 seconds, lists console warnings and errors, and saves a screenshot.
 Run on a real GPU browser too before any launch: software GL shows
 logic and ratios, not phone speed.
 
-```js
-// node check-page.mjs <dir> [query]  -> fps, console problems, screenshot
+```js reference
+// check-page.mjs <dir> [query]  -> fps, console problems, screenshot
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';

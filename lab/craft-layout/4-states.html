@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>State matrix</title>
+<link rel="stylesheet" href="/src/states-page.css">
+</head><body>
+<section class="beat">
+ <div class="wrap">
+  <p class="eyebrow" data-ar="المصفوفة">State matrix</p>
+  <h1 class="h2" data-ar="أربع حالات، <span class='accent-word'>لغة واحدة</span>">
+   Four states, <span class="accent-word">one language</span>.</h1>
+  <p class="lead" data-ar="كل مكوّن يمرّ بالراحة والمرور والتركيز بلوحة المفاتيح
+   والضغط. المعطّل حيث يلزم.">Every control has rest, hover, keyboard focus
+   and pressed. Disabled where it applies.</p>
+  <div class="matrix" style="margin-top:32px">
+   <div class="mx-row mx-head"><span></span><span>rest</span><span>hover</span>
+    <span>focus</span><span>pressed</span></div>
+   <div class="mx-row"><span>button</span>
+    <a class="btn" href="#">Book <span class="arr">→</span></a>
+    <a class="btn is-hover" href="#">Book <span class="arr">→</span></a>
+    <a class="btn is-focus" href="#">Book <span class="arr">→</span></a>
+    <a class="btn is-active" href="#">Book <span class="arr">→</span></a></div>
+   <div class="mx-row"><span>ghost</span>
+    <a class="btn ghost" href="#">Demo</a>
+    <a class="btn ghost is-hover" href="#">Demo</a>
+    <a class="btn ghost is-focus" href="#">Demo</a>
+    <a class="btn ghost is-active" href="#">Demo</a></div>
+   <div class="mx-row"><span>disabled</span>
+    <button class="btn" disabled>Send</button>
+    <button class="btn ghost" disabled>Back</button>
+    <a class="link is-disabled" href="#">Link</a>
+    <span class="tabs"><button role="tab" class="is-disabled" disabled
+     style="border:0;background:none">Tab</button></span></div>
+   <div class="mx-row"><span>link</span>
+    <a class="link" href="#">Read more</a>
+    <a class="link is-hover" href="#">Read more</a>
+    <a class="link is-focus" href="#">Read more</a>
+    <a class="link is-active" href="#">Read more</a></div>
+   <div class="mx-row"><span>card</span>
+    <a class="card" href="#"><div class="thumb"></div><p>Plan</p></a>
+    <a class="card is-hover" href="#"><div class="thumb"></div><p>Plan
+     <span class="arr">→</span></p></a>
+    <a class="card is-focus" href="#"><div class="thumb"></div><p>Plan</p></a>
+    <a class="card is-active" href="#"><div class="thumb"></div><p>Plan</p></a>
+   </div>
+   <div class="mx-row"><span>tab</span>
+    <span class="tabs"><button role="tab" aria-selected="false">Tab</button></span>
+    <span class="tabs"><button role="tab" class="is-hover"
+     aria-selected="false">Tab</button></span>
+    <span class="tabs"><button role="tab" class="is-focus"
+     aria-selected="false">Tab</button></span>
+    <span class="tabs"><button role="tab" aria-selected="true">Tab</button></span>
+   </div>
+   <div class="mx-row"><span>language</span>
+    <span class="seg"><button aria-pressed="false" lang="en">EN</button></span>
+    <span class="seg"><button class="is-hover" lang="en">EN</button></span>
+    <span class="seg"><button class="is-focus" lang="en">EN</button></span>
+    <span class="seg"><button aria-pressed="true" lang="ar">عربي</button></span>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="beat dark">
+ <div class="wrap">
+  <p class="eyebrow" data-ar="جرّب">Live: hover, tab, press</p>
+  <div class="live">
+   <a class="btn" href="#"><span data-ar="ابدأ">Start</span>
+    <span class="arr mirror">→</span></a>
+   <a class="btn ghost" href="#" data-ar="تواصل">Contact</a>
+   <a class="link" href="#"><span data-ar="اقرأ المزيد">Read more</span>
+    <span class="arr mirror">→</span></a>
+   <div class="tabs" role="tablist"><button role="tab" aria-selected="true"
+    data-ar="نظرة">Overview</button><button role="tab" aria-selected="false"
+    data-ar="خطة">Plan</button><button role="tab" aria-selected="false"
+    data-ar="تقرير">Report</button></div>
+   <a class="card" href="#" style="width:240px"><div class="thumb"
+    style="height:70px;background:#1d2d27"></div><p style="margin:0;
+    padding:14px"><span data-ar="بطاقة تتفاعل">Card that reacts</span>
+    <span class="arr mirror">→</span></p></a>
+  </div>
+ </div>
+</section>
+<script type="module">
+ import { mount } from '/src/shell.js'; mount('4-states');
+ document.querySelectorAll('.live [role=tab]').forEach((t) =>
+  t.addEventListener('click', () => {
+   t.parentNode.querySelectorAll('[role=tab]').forEach((o) =>
+    o.setAttribute('aria-selected', String(o === t)));
+  }));
+</script></body></html>

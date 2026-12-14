@@ -6164,3 +6164,1660 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - tier: S
 - supports: What the collection holds and its MIT licence; used as a
   reference only, never vendored
+## S39115
+- title: Computed-style measurements of eight live showcase sites
+- publisher: Our own Playwright run, desktop 1440 and phone 375
+- url: https://pitch.com
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Font sizes, weights, line heights, tracking, section
+  heights, padding, grids, max widths, sticky and scroll-timeline use on
+  Pitch, Stripe Press, Fabric, MORAL, Teenage Engineering, Netlify,
+  Appwrite and Pebble Life
+## S39210
+- title: Craft layout lab (our Vite project, demos and audit scripts)
+- publisher: This repository, craft layout demos
+- url: https://github.com/ahmadmhdnabilalzain-bot/MubinFlow-Marketing-
+- published: 2026-12
+- retrieved: 2026-12-14
+- tier: X
+- supports: Every code block in library/craft was run in Chromium at 1440
+  and 375, English and Arabic; the phone audit figures
+## S39116
+- title: Best website design examples (50 sites)
+- publisher: Eleken
+- url: https://www.eleken.co/blog-posts/best-website-design-examples
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: the list of 50 sites and the reasons Eleken gives
+## S39117
+- title: Lapa Ninja home
+- publisher: Lapa Ninja
+- url: https://www.lapa.ninja/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: which sites Lapa Ninja lists and how it tags them
+## S39118
+- title: Lapa Ninja SaaS category
+- publisher: Lapa Ninja
+- url: https://www.lapa.ninja/category/saas/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: which sites Lapa Ninja lists and how it tags them
+## S39119
+- title: Lapa Ninja agency category
+- publisher: Lapa Ninja
+- url: https://www.lapa.ninja/category/agency/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: which sites Lapa Ninja lists and how it tags them
+## S39120
+- title: Lapa Ninja 3D websites category
+- publisher: Lapa Ninja
+- url: https://www.lapa.ninja/category/3d-websites/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: which sites Lapa Ninja lists and how it tags them
+## S39121
+- title: Lapa Ninja finance category
+- publisher: Lapa Ninja
+- url: https://www.lapa.ninja/category/finance/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: which sites Lapa Ninja lists and how it tags them
+## S39122
+- title: Lapa Ninja portfolio category
+- publisher: Lapa Ninja
+- url: https://www.lapa.ninja/category/portfolio/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: which sites Lapa Ninja lists and how it tags them
+## S39123
+- title: Lapa Ninja technology category
+- publisher: Lapa Ninja
+- url: https://www.lapa.ninja/category/technology/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: which sites Lapa Ninja lists and how it tags them
+## S39124
+- title: Studied page: UNITED24 Rebuild Map
+- publisher: the site owner
+- url: https://u24.gov.ua/uk/rebuild/map
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39125
+- title: Studied page: B-Egg Farm
+- publisher: the site owner
+- url: https://www.b-egg.farm/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39126
+- title: Studied page: Ellipsus
+- publisher: the site owner
+- url: https://ellipsus.com/#introduction
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39127
+- title: Studied page: Mona Sans and Hubot Sans
+- publisher: the site owner
+- url: https://github.com/mona-sans
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39128
+- title: Studied page: Apple Siri
+- publisher: the site owner
+- url: https://www.apple.com/siri/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39129
+- title: Studied page: Overrrides
+- publisher: the site owner
+- url: https://overrrides.com/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39130
+- title: Studied page: Mode
+- publisher: the site owner
+- url: https://mode.com/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39131
+- title: Studied page: Lusion
+- publisher: the site owner
+- url: https://lusion.co/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39132
+- title: Studied page: Message to Ukraine
+- publisher: the site owner
+- url: https://themessagetoukraine.obys.agency/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39133
+- title: Studied page: DIKO
+- publisher: the site owner
+- url: https://www.diko.co/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39134
+- title: Studied page: Ventriloc
+- publisher: the site owner
+- url: https://ventriloc.ca/en/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39135
+- title: Studied page: You Can Be Anything
+- publisher: the site owner
+- url: https://youcanbeanything.tftl.agency/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39136
+- title: Studied page: GRIDS
+- publisher: the site owner
+- url: https://grids.obys.agency/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39137
+- title: Studied page: Depo Studio
+- publisher: the site owner
+- url: https://www.depo.studio/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39138
+- title: Studied page: Rebellion
+- publisher: the site owner
+- url: https://rblln.fr/en/agence
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39139
+- title: Studied page: Fabric
+- publisher: the site owner
+- url: https://www.fabric.vc/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39140
+- title: Studied page: Auxility
+- publisher: the site owner
+- url: https://www.auxility.ca/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39141
+- title: Studied page: Pebble Life
+- publisher: the site owner
+- url: https://pebblelife.com/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39142
+- title: Studied page: Can't Unsee
+- publisher: the site owner
+- url: https://cantunsee.space/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39143
+- title: Studied page: MORAL
+- publisher: the site owner
+- url: https://moral-skin.com/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39144
+- title: Studied page: prapor.ukr
+- publisher: the site owner
+- url: https://www.xn--80a2abbdd.xn--j1amh/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39145
+- title: Studied page: Fluent, now avaros.ai
+- publisher: the site owner
+- url: https://www.fluent.health/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39146
+- title: Studied page: Umbrel
+- publisher: the site owner
+- url: https://umbrel.com/?country=UA
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39147
+- title: Studied page: Enpower Trading
+- publisher: the site owner
+- url: https://enpowertrading.co.za/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39148
+- title: Studied page: Flayks
+- publisher: the site owner
+- url: https://flayks.com/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39149
+- title: Studied page: Crew by Tubik
+- publisher: the site owner
+- url: https://crew.tubikstudio.com/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39150
+- title: Studied page: Adidas Arena
+- publisher: the site owner
+- url: https://www.adidasarena.com/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39151
+- title: Studied page: Teenage Engineering
+- publisher: the site owner
+- url: https://teenage.engineering/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39152
+- title: Studied page: Art+Tech Report
+- publisher: the site owner
+- url: https://www.arttechreport.com/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39153
+- title: Studied page: Endless Tools
+- publisher: the site owner
+- url: https://endlesstools.io/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39154
+- title: Studied page: Ethnocare
+- publisher: the site owner
+- url: https://ethnocare.ca/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39155
+- title: Studied page: Appwrite
+- publisher: the site owner
+- url: https://appwrite.io/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39156
+- title: Studied page: Artbruno
+- publisher: the site owner
+- url: https://www.artbruno.ua/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39157
+- title: Studied page: Flying Papers
+- publisher: the site owner
+- url: https://www.flyingpapers.com/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39158
+- title: Studied page: Arrow Dynamics
+- publisher: the site owner
+- url: https://arrowdynamics.dev/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39159
+- title: Studied page: Kovalska
+- publisher: the site owner
+- url: https://mylife.kovalska.com/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39160
+- title: Studied page: Tiny Wins
+- publisher: the site owner
+- url: https://tinywins.com/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39161
+- title: Studied page: Stripe Press
+- publisher: the site owner
+- url: https://press.stripe.com/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39162
+- title: Studied page: Pitch
+- publisher: the site owner
+- url: https://pitch.com/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39163
+- title: Studied page: TAGE
+- publisher: the site owner
+- url: https://www.tage.com
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39164
+- title: Studied page: Speko
+- publisher: the site owner
+- url: https://www.speko.ai
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39165
+- title: Studied page: Propagande
+- publisher: the site owner
+- url: https://www.propagande.studio
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39166
+- title: Studied page: Opacity
+- publisher: the site owner
+- url: https://www.opacity.dev
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39167
+- title: Studied page: Notion
+- publisher: the site owner
+- url: https://www.notion.com
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39168
+- title: Studied page: Netlify
+- publisher: the site owner
+- url: https://www.netlify.com
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39169
+- title: Studied page: Fine Acts
+- publisher: the site owner
+- url: https://www.fineacts.co
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39170
+- title: Studied page: Deepgram
+- publisher: the site owner
+- url: https://deepgram.com
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39171
+- title: Studied page: Akismet
+- publisher: the site owner
+- url: https://akismet.com
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39172
+- title: Studied page: Billow
+- publisher: the site owner
+- url: https://www.billow.so
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39173
+- title: Studied page: exe.dev
+- publisher: the site owner
+- url: https://exe.dev
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39174
+- title: Studied page: Pika
+- publisher: the site owner
+- url: https://pika.art
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39175
+- title: Studied page: Tines
+- publisher: the site owner
+- url: https://www.tines.com
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39176
+- title: Studied page: Huge
+- publisher: the site owner
+- url: https://www.hugeinc.com
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39177
+- title: Studied page: Evil Martians
+- publisher: the site owner
+- url: https://evilmartians.com
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39178
+- title: Studied page: Polar
+- publisher: the site owner
+- url: https://polar.sh
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39179
+- title: Studied page: Column
+- publisher: the site owner
+- url: https://column.com
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39180
+- title: Studied page: Ethena
+- publisher: the site owner
+- url: https://www.ethena.fi
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39181
+- title: Studied page: Y Combinator
+- publisher: the site owner
+- url: https://www.ycombinator.com
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39182
+- title: Studied page: Celo
+- publisher: the site owner
+- url: https://celo.org
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39183
+- title: Studied page: React Email
+- publisher: the site owner
+- url: https://react.email
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39184
+- title: Studied page: Dorian Lods
+- publisher: the site owner
+- url: https://dorianlods.com
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39185
+- title: Studied page: Warm & Fuzzy
+- publisher: the site owner
+- url: https://www.warmandfuzzy.co
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39186
+- title: Studied page: Dirt
+- publisher: the site owner
+- url: https://dirt.studio
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39187
+- title: Studied page: Steel
+- publisher: the site owner
+- url: https://steel.dev
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39188
+- title: Studied page: Joyco
+- publisher: the site owner
+- url: https://joyco.studio
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39189
+- title: Studied page: Lando Norris
+- publisher: the site owner
+- url: https://landonorris.com
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39190
+- title: Studied page: Leo Parpeix
+- publisher: the site owner
+- url: https://www.leoparpeix.com
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39191
+- title: Studied page: Unfold
+- publisher: the site owner
+- url: https://unfold.co
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39192
+- title: Studied page: Fairground Studio
+- publisher: the site owner
+- url: https://fairground.studio
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39193
+- title: Studied page: Mobbin
+- publisher: the site owner
+- url: https://mobbin.com
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39194
+- title: Studied page: Webflow
+- publisher: the site owner
+- url: https://webflow.com
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39195
+- title: Studied page: Framer
+- publisher: the site owner
+- url: https://www.framer.com
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39196
+- title: Studied page: Moving Parts
+- publisher: the site owner
+- url: https://movingparts.io
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39197
+- title: Studied page: Innovation Endeavors
+- publisher: the site owner
+- url: https://www.innovationendeavors.com
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39198
+- title: Studied page: RRE Ventures
+- publisher: the site owner
+- url: https://www.rre.com
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39199
+- title: Studied page: QuatreCentQuatre
+- publisher: the site owner
+- url: https://www.quatrecentquatre.com
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39200
+- title: Studied page: Jasper
+- publisher: the site owner
+- url: https://www.jasper.ai
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39201
+- title: Studied page: Trevor Noah
+- publisher: the site owner
+- url: https://www.trevornoah.com
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39202
+- title: Studied page: Atlantic
+- publisher: the site owner
+- url: https://www.atlantic.vc
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39203
+- title: Studied page: Era
+- publisher: the site owner
+- url: https://era.app
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39204
+- title: Studied page: Rollups
+- publisher: the site owner
+- url: https://www.rollups.com
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39205
+- title: Studied page: Coda
+- publisher: the site owner
+- url: https://www.coda.co
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39206
+- title: Studied page: Garriock&Co
+- publisher: the site owner
+- url: https://garriock.com
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39207
+- title: Studied page: Max Milkin
+- publisher: the site owner
+- url: https://maxmilkin.com
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39208
+- title: Studied page: Monolog Studio
+- publisher: the site owner
+- url: https://monolog.studio
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39209
+- title: Studied page: Ragged Edge
+- publisher: the site owner
+- url: https://www.raggededge.com
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39211
+- title: Poly Haven licence (all assets CC0)
+- publisher: Poly Haven
+- url: https://polyhaven.com/license
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Assets are CC0, effectively public domain; used for the lab
+  HDRI studio_small_09 and model Camera_01
+## S39212
+- title: three.js r187 source and addons, as installed from npm
+- publisher: three.js authors
+- url: https://github.com/mrdoob/three.js/tree/r187
+- published: 2026
+- retrieved: 2026-12-14
+- tier: P
+- supports: NeutralToneMapping, transmissionResolutionScale,
+  PMREMGenerator, HDRLoader, RoundedBoxGeometry, LatheGeometry,
+  TubeGeometry, ExtrudeGeometry bevels, SVGLoader, Reflector, shaders
+## S39213
+- title: three.js documentation, WebGLRenderer
+- publisher: three.js authors
+- url: https://threejs.org/docs/pages/WebGLRenderer.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: toneMapping and outputColorSpace renderer properties
+## S39214
+- title: postprocessing 6.39.6 README and package
+- publisher: pmndrs
+- url: https://github.com/pmndrs/postprocessing
+- published: 2026
+- retrieved: 2026-12-14
+- tier: P
+- supports: EffectComposer, EffectPass, BloomEffect mipmapBlur,
+  DepthOfFieldEffect, NoiseEffect, VignetteEffect, ToneMappingEffect
+## S39215
+- title: Lenis 1.3.30 README
+- publisher: darkroom.engineering
+- url: https://github.com/darkroomengineering/lenis
+- published: 2026
+- retrieved: 2026-12-14
+- tier: P
+- supports: autoRaf option, manual lenis.raf, scrollTo immediate, limit
+## S39216
+- title: Observed live: lusion.co network and bundle
+- publisher: Lusion (observed, not copied)
+- url: https://lusion.co/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: One fixed WebGL2 canvas, antialias false, high-performance;
+  three r158 in the bundle; DPR=min(1.5,dpr); MAX_PIXEL_COUNT
+  2560x1440; mobile width 812; matcap.exr; webp base, normal and
+  packed ARM textures; depth-map webp per project tile
+## S39217
+- title: Observed live: unicorn.studio network and contexts
+- publisher: Unicorn Studio (observed, not copied)
+- url: https://unicorn.studio/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: One WebGL2 context per shader scene, antialias false,
+  alpha true; webp textures and font atlases; mp4 timeline loops
+## S39218
+- title: Observed live: apple.com/siri media and DOM
+- publisher: Apple (observed, not copied)
+- url: https://www.apple.com/siri/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Zero canvases; pre-rendered mp4 with preload none and
+  media-query small and large sources; sticky local nav only
+## S39219
+- title: Observed live: endlesstools.io hero media
+- publisher: Endless Tools (observed, not copied)
+- url: https://endlesstools.io/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Zero canvases; hero tiles are looping muted mp4 files that
+  pause off screen; larger demo video loaded lazily
+## S39220
+- title: Observed live: umbrel.com media
+- publisher: Umbrel (observed, not copied)
+- url: https://umbrel.com/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Zero canvases; hero webm in wide and portrait variants;
+  device-rotation webp posters; videos paused off screen
+## S39221
+- title: Poly Haven public API: asset files and info
+- publisher: Poly Haven
+- url: https://api.polyhaven.com/files/Camera_01
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: File list, sizes and authors for Camera_01 and
+  studio_small_09 (1k hdr 1,615,248 bytes)
+## S39440
+- title: ktx2-encoder 0.6.0 README and glTF Transform plugin
+- publisher: ktx2-encoder authors (npm)
+- url: https://www.npmjs.com/package/ktx2-encoder
+- published: 2026
+- retrieved: 2026-12-14
+- tier: P
+- supports: encodeToKTX2 options (isUASTC, isNormalMap, isPerceptual,
+  isSetKTX2SRGBTransferFunc, needSupercompression, enableRDO), the
+  gltf-transform ktx2() transform and its Node imageDecoder
+## S39441
+- title: glTF Transform 4.5 functions: meshopt, quantize, textureCompress
+- publisher: Don McCurdy and contributors
+- url: https://gltf-transform.dev/
+- published: 2026
+- retrieved: 2026-12-14
+- tier: P
+- supports: meshopt compression, quantize, dedup, prune, weld, resample
+  and sharp-based texture resize as build-time transforms
+## S39442
+- title: three.js r187 KTX2Loader, GLTFLoader and meshopt decoder
+- publisher: three.js authors
+- url: https://github.com/mrdoob/three.js
+- published: 2026
+- retrieved: 2026-12-14
+- tier: P
+- supports: setTranscoderPath, detectSupport, setMeshoptDecoder; KTX2
+  colour space read from the file's transfer function
+## S39443
+- title: Lighthouse 13.8 mobile preset
+- publisher: Google Chrome team
+- url: https://github.com/GoogleChrome/lighthouse
+- published: 2026
+- retrieved: 2026-12-14
+- tier: P
+- supports: Mobile emulation, simulated slow 4G and 4x CPU slowdown;
+  LCP, CLS and TBT audits as used in the cap-perf table
+## S39460
+- title: Observed live: lusion.co hero, scroll and ground colour
+- publisher: Lusion (observed, not copied)
+- url: https://lusion.co/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Document height equals the viewport (900 and 812), so scroll
+  is virtual; three canvases; a counter preloader before any scene; hero
+  is a live 3D scene inside a rounded inset window; the ground flips
+  from light to black between chapters; reel mp4 4.98 MB, matcap.exr
+  603 KB, one 305 KB script
+## S39461
+- title: Observed live: apple.com/iphone-17-pro structure
+- publisher: Apple (observed, not copied)
+- url: https://www.apple.com/iphone-17-pro/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Zero canvases and zero video elements at load; 13 sticky
+  elements; page height 16,563 px at 1440 wide; no CSS scroll timelines;
+  motion is pre-rendered media pinned by sticky sections
+## S39462
+- title: Theatre.js core 0.7.2: project state and sequence types
+- publisher: Theatre.js (read from the installed package types)
+- url: https://www.npmjs.com/package/@theatre/core
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Project state shape (sheetsById, PositionalSequence,
+  tracksByObject, BasicKeyframedTrack, handles); getProject with a
+  state, sheet.object, sequence.position set directly, project.ready
+## S39463
+- title: postprocessing 6.39.6: DepthOfFieldEffect
+- publisher: pmndrs (read from the installed package)
+- url: https://www.npmjs.com/package/postprocessing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: circleOfConfusionMaterial.worldFocusDistance and
+  worldFocusRange in world units; bokehScale; resolutionScale
+## S39464
+- title: Poly Haven models: ceramic_vase_02, brass_vase_03,
+  brass_diya_lantern, marble_bust_01
+- publisher: Poly Haven (authors James Ray Cock, Rico Cilliers,
+  Bhargav Kubal, Rico Cilliers)
+- url: https://polyhaven.com/models
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: CC0 1.0 glTF 1k models with diff, nor_gl and arm or rough
+  textures, fetched through the public API; licences in the lab
+  LICENCE.txt
+## S39600
+- title: Observed live: lusion.co/projects canvas and DOM
+- publisher: Lusion (observed, not copied)
+- url: https://lusion.co/projects
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Two-column project grid with rounded thumbnails and tag
+  line plus title captions under each; one fixed full-viewport
+  canvas (1440x900, position fixed) and zero img or video elements in
+  the DOM, so thumbnails are drawn only in the canvas
+## S39601
+- title: Observed live: lusion.co home hero
+- publisher: Lusion (observed, not copied)
+- url: https://lusion.co/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Rounded full-width hero panel holding a real-time 3D scene
+  that scrolls away with the page; three canvases at 1440x900; the
+  phone capture timed out under software GL (not measured)
+## S39400
+- title: Studied page: DIKO type and marquee rows
+- publisher: the site owner (observed, not copied)
+- url: https://www.diko.co/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: 504px wordmark filling the first screen edge to edge;
+  full-bleed marquee strip with wide serif caps; later band of rows that
+  alternate solid and outlined caps with small icons between words;
+  a new background colour per band (capture, 1440x900 and 375x812)
+## S39401
+- title: Studied page: Joyco type furniture
+- publisher: the site owner (observed, not copied)
+- url: https://joyco.studio/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: 156px black wordmark beside a three-line right-aligned
+  statement; a thin blue band of mono labels (phone number, bracketed
+  line, coordinates, year) used as page furniture (capture)
+## S39402
+- title: Using the View Transition API (MDN)
+- publisher: Mozilla (MDN)
+- url: https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API/Using
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Cross-document transitions need same origin and an
+  `@view-transition` rule with `navigation: auto` in both pages; the
+  pseudo-element tree exists in the destination document; pageswap and
+  pagereveal events expose the transition for per-link naming
+## S39403
+- title: Window pageswap event (MDN)
+- publisher: Mozilla (MDN)
+- url: https://developer.mozilla.org/en-US/docs/Web/API/Window/pageswap_event
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: PageSwapEvent exposes `viewTransition` and `activation`
+  (current and destination history entries), the hook used to name only
+  the clicked card
+## S39404
+- title: Fontsource packages: Roboto Flex, Fraunces, Noto Sans Arabic
+- publisher: Fontsource (packages for the upstream open fonts)
+- url: https://fontsource.org/fonts/roboto-flex
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: Each package ships the SIL Open Font License 1.1 text; the
+  "full" Latin file of Roboto Flex and Fraunces carries every axis; Noto
+  Sans Arabic ships wght and wdth (read from the installed packages)
+## S39300
+- title: Observed live: lusion.co hero in software GL
+- publisher: Lusion (observed, not copied)
+- url: https://lusion.co/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Hero is a glossy 3D cluster in a rounded frame with a
+  prismatic refractive streak near the pointer; loader counter before
+  it; phone gets a 375x812 full-viewport canvas
+## S39301
+- title: Observed live: unicorn.studio hero scenes
+- publisher: Unicorn Studio (observed, not copied)
+- url: https://www.unicorn.studio/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Hero shows five framed shader scenes: iridescent pink,
+  blue and orange gradient films with heavy grain on a near-black
+  ground; on phone four small canvases about 145 px wide
+## S39302
+- title: webgl-noise: simplex noise 3D (Ashima Arts, Stefan Gustavson)
+- publisher: Ashima Arts
+- url: https://github.com/ashima/webgl-noise
+- published: 2011
+- retrieved: 2026-12-14
+- tier: P
+- supports: Textureless GLSL simplex noise; MIT licence text read in
+  the repository
+## S39540
+- title: Stripe home page: computed hover transitions and nav states
+- publisher: Stripe
+- url: https://stripe.com/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Of 400 links and buttons probed, 137 animate colour only
+  at 0.3s cubic-bezier(0.25, 1, 0.5, 1); 39 animate background, colour
+  and outline at 0.3s; a few use 0.24s and 0.4s; nav links change
+  slate to ink on hover with no movement; buttons 40px tall, radius
+  4px; no registered properties and no reduced-motion rules in the
+  linked sheets
+## S39541
+- title: Apple home page: computed link transitions
+- publisher: Apple
+- url: https://www.apple.com/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: 227 links animate colour at 0.32s cubic-bezier(0.4, 0, 0.6,
+  1); a width bar uses 0.25s linear; a layout morph uses 1s ease-in-out;
+  hover is colour first, movement rare
+## S39480
+- title: Poly Haven licence (CC0)
+- publisher: Poly Haven
+- url: https://polyhaven.com/license
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: All Poly Haven assets are CC0; free for any use, no credit
+## S39481
+- title: sharp: high performance Node.js image processing
+- publisher: sharp (Lovell Fuller and contributors)
+- url: https://sharp.pixelplumbing.com/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: resize, composite blend modes, blur, AVIF and WebP output
+## S39482
+- title: Studied captures: Stripe Press and Teenage Engineering (imagery)
+- publisher: the site owners
+- url: https://press.stripe.com/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Stripe Press: public-domain painting grounds colour-shifted
+  with grain behind a lit book, mono bracket labels, condensed italic
+  serif ticker; Teenage Engineering: one white matte material, embossed
+  relief tiles, soft shadows, numbers in mono; phone keeps the object
+  large and crops the ground
+## S39602
+- title: npm registry: @react-three/drei 10.7.9
+- publisher: npm, Inc.
+- url: https://www.npmjs.com/package/@react-three/drei
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Pin; PerformanceMonitor, Environment, MeshTransmissionMaterial
+## S39603
+- title: npm registry: @react-three/postprocessing 3.2.2
+- publisher: npm, Inc.
+- url: https://www.npmjs.com/package/@react-three/postprocessing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Pin; EffectComposer, Bloom, Noise, Vignette; peer ranges
+## S39604
+- title: npm registry: lenis 1.3.30
+- publisher: npm, Inc.
+- url: https://www.npmjs.com/package/lenis
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Pin; autoRaf, scroll event, limit and velocity used by the store
+## S39605
+- title: npm registry: motion 12.23.24
+- publisher: npm, Inc.
+- url: https://www.npmjs.com/package/motion
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Pin; motion/react entry, useSpring and useMotionValue
+## S39606
+- title: npm registry: opentype.js 1.3.4 and @types/opentype.js
+- publisher: npm, Inc.
+- url: https://www.npmjs.com/package/opentype.js
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Pin; parse of woff and ttf, getPath command shapes
+## S39607
+- title: npm registry: @fontsource/playfair-display 5.3.1
+- publisher: Fontsource
+- url: https://www.npmjs.com/package/@fontsource/playfair-display
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Display font files (woff, woff2) and the OFL 1.1 licence text
+## S39608
+- title: npm registry: @fontsource-variable/noto-kufi-arabic 5.3.1
+- publisher: Fontsource
+- url: https://www.npmjs.com/package/@fontsource-variable/noto-kufi-arabic
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Arabic variable font slot file (woff2) and OFL 1.1 licence text
+## S39609
+- title: Poly Haven: studio_small_09 HDRI
+- publisher: Poly Haven
+- url: https://polyhaven.com/a/studio_small_09
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: CC0 1k HDR reused from lab/craft-3d; licence in public/LICENCE.txt
+## S39610
+- title: Simplex noise 3D (Ashima Arts, Gustavson), MIT
+- publisher: Ashima Arts
+- url: https://github.com/ashima/webgl-noise
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Source of the GLSL snoise() in the vertex-displacement helper
+## S39611
+- title: npm registry: three 0.187.0 and @types/three
+- publisher: npm, Inc.
+- url: https://www.npmjs.com/package/three
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Exact pin, peer ranges and typings checked by compiling the starter
+## S39612
+- title: npm registry: @react-three/fiber 9.8.2
+- publisher: npm, Inc.
+- url: https://www.npmjs.com/package/@react-three/fiber
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Pin; Canvas props dpr, frameloop and gl; React 19 peer range
+## S39524
+- title: Observed live: lusion.co first viewport
+- publisher: Lusion (observed, not copied)
+- url: https://lusion.co/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Framed live 3D scene of dense, hard-lit solid objects in
+  three colours; light page ground; nav with small control pills
+## S39525
+- title: Observed live: unicorn.studio first viewport
+- publisher: Unicorn Studio (observed, not copied)
+- url: https://www.unicorn.studio/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Near-black ground, centred headline, five framed shader
+  scenes around it; one white primary action
+## S39526
+- title: Noto Kufi Arabic (OFL) via Fontsource
+- publisher: Fontsource, Noto Project
+- url: https://fontsource.org/fonts/noto-kufi-arabic
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Variable weight Arabic face; static weight 800 file used
+  once to extract the noon outline
+## S39527
+- title: Bricolage Grotesque (OFL) via Fontsource
+- publisher: Fontsource, Mathieu Triay
+- url: https://fontsource.org/fonts/bricolage-grotesque
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Variable face with weight, width and optical-size axes
+## S39620
+- title: Lusion home and project route, probed in a browser
+- publisher: Lusion
+- url: https://lusion.co/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: One document for the visit: a script flag and a canvas
+  attribute survive a click to /projects/devin_ai, the document origin
+  time is unchanged and the page holds three canvases. Technique only
+## S39621
+- title: Cross-document view transitions for multi-page applications
+- publisher: Chrome for Developers (Google)
+- url: https://developer.chrome.com/docs/web-platform/view-transitions/cross-document
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: @view-transition navigation auto, same-origin rule,
+  pageswap and pagereveal events, view-transition-name per document
+## S39622
+- title: View transitions in Astro
+- publisher: Astro
+- url: https://docs.astro.build/en/guides/view-transitions/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: ClientRouter, transition:persist, route announcer,
+  lifecycle events, reduced-motion handling
+## S39624
+- title: template.js file convention
+- publisher: Next.js
+- url: https://nextjs.org/docs/app/api-reference/file-conventions/template
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: A template remounts on navigation while a layout persists
+## S39625
+- title: CSS View Transitions Module Level 2
+- publisher: W3C CSS Working Group
+- url: https://drafts.csswg.org/css-view-transitions-2/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: @view-transition rule, pageswap, pagereveal, skip rules
+## S39626
+- title: Motion animate function
+- publisher: Motion
+- url: https://motion.dev/docs/animate
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: animate(element, keyframes, options) and its finished promise
+## S39500
+- title: Observed live: lusion.co first frame (depth and light)
+- publisher: Lusion (observed, not copied)
+- url: https://lusion.co/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Rendered objects in a rounded frame, lit, overlapping at
+  several depths, motion blur-free; used as the depth bar
+## S39501
+- title: CSS scroll-driven animations
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll-driven_animations
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: animation-timeline scroll() and view(); @supports guard
+## S39502
+- title: DepthOfField effect (postprocessing)
+- publisher: pmndrs
+- url: https://pmndrs.github.io/postprocessing/public/docs/class/src/effects/DepthOfFieldEffect.js~DepthOfFieldEffect.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: world focus distance and range, bokeh scale
+## S39504
+- title: Blender Python API (bpy) and Cycles
+- publisher: Blender Foundation
+- url: https://docs.blender.org/api/current/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: bpy as a pip module, Cycles visible_camera ray flag, Sky
+  Texture node, film transparent, OpenImageDenoise
+## S39380
+- title: Observed live: lusion.co home pile physics
+- publisher: Lusion (observed, not copied)
+- url: https://lusion.co/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Custom (not Rapier) sphere physics class in the home bundle:
+  mouse radius 0.025, influence 0.1, push force 0.12; pull towards the
+  origin; restitution 0.8; glossy white, blue and black jack shapes in
+  a rounded panel
+## S39381
+- title: Observed live: endlesstools.io scatter of asset cards
+- publisher: Endless Tools (observed, not copied)
+- url: https://endlesstools.io/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: No physics library in the page scripts (no Rapier, Cannon
+  or Matter strings, zero canvases on load); hand-placed cards and
+  drawn annotations on black; the tactile feel is DOM and springs
+## S39382
+- title: @dimforge/rapier3d-compat 0.19.3 type definitions
+- publisher: Dimforge (npm package)
+- url: https://www.npmjs.com/package/@dimforge/rapier3d-compat
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: World.step, timestep, numSolverIterations, rigid-body sleep
+  and wakeUp, enabledTranslations and enabledRotations, roundCuboid,
+  roundCylinder, convexHull, applyImpulseAtPoint
+## S39360
+- title: Observed live: apple.com/airpods-pro media and scroll behaviour
+- publisher: Apple (observed, not copied)
+- url: https://www.apple.com/airpods-pro/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Zero canvases; one mp4 per section (large 1800x1050,
+  0.74 to 1.35 MB, 2.5 to 5 s; hero 6 MB, 7.5 s), preload none,
+  start and end frame jpg posters; some clips play in real time on
+  entering view, others have currentTime tied to scroll; page 28952 px
+  tall at 1440x900
+## S39361
+- title: Observed live: apple.com/siri highlight clip
+- publisher: Apple (observed, not copied)
+- url: https://www.apple.com/siri/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Highlight clip is one mp4 of 556 KB, 5.5 s, 1260x680,
+  fetched by range requests and played in real time when in view
+## S39362
+- title: Lab measurements: cap-scrollseq frames against video
+- publisher: MubinFlow lab (own measurement)
+- url: https://github.com/ahmadmhdnabilalzain-bot/mubinflow-marketing-
+- published: 2026-12-14
+- retrieved: 2026-12-14
+- tier: X
+- supports: Byte weight, decode and seek cost and scrub lag of the
+  150 frame demo film
+## S39320
+- title: Observed live: lusion.co home hero, desktop and phone capture
+- publisher: Lusion (observed, not copied)
+- url: https://lusion.co/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Hero is a lit, glossy 3D cluster of repeated connector
+  pieces in blue, black and white inside a rounded frame about 1295 x
+  650 px at 1440 x 900; objects overlap and cross the frame edge
+## S39321
+- title: Observed live: lusion.co bundle, about-hero particle simulation
+- publisher: Lusion (observed, not copied)
+- url: https://lusion.co/_astro/hoisted.CUO_IjfL.js
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Position state in float render targets, 128 x 192 texels on
+  desktop and 128 x 128 on mobile; seeded in a spherical shell; life
+  in w fades size in and out; curl noise uniforms; each particle is an
+  instanced mesh read from the state texture, size 0.06 to 0.175
+  scaled by life; custom full-screen-triangle FBO helper
+## S39322
+- title: Observed live: activetheory.net capture
+- publisher: Active Theory (observed, not copied)
+- url: https://activetheory.net/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Headless capture returned only a loader and an unsupported
+  browser notice, so no particle effect could be studied there
+## S39323
+- title: three.js r187 GPUComputationRenderer addon source
+- publisher: three.js authors
+- url: https://github.com/mrdoob/three.js/blob/r187/examples/jsm/misc/GPUComputationRenderer.js
+- published: 2026
+- retrieved: 2026-12-14
+- tier: P
+- supports: addVariable and setVariableDependencies; resolution defined
+  as a macro in every compute shader; setDataType for half float;
+  init() returns an error string, for example when vertex shader
+  textures are not supported
+## S39324
+- title: three.js r187 MeshSurfaceSampler addon source
+- publisher: three.js authors
+- url: https://github.com/mrdoob/three.js/blob/r187/examples/jsm/math/MeshSurfaceSampler.js
+- published: 2026
+- retrieved: 2026-12-14
+- tier: P
+- supports: build() then sample(); setRandomGenerator for seeded,
+  repeatable surface samples; area weighted triangle choice
+## S39560
+- title: Observed live: perplexity.ai home composer
+- publisher: Perplexity (observed, not copied)
+- url: https://www.perplexity.ai/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Phone: one centred question, composer pinned bottom as a
+  rounded pill with attach, mode toggle, dictation and a submit button
+  that stays disabled until text exists; labelled controls in the
+  accessibility tree (Dictation, Submit, Add files)
+## S39561
+- title: Observed live: claude.com product overview
+- publisher: Anthropic (observed, not copied)
+- url: https://claude.com/product/overview
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Calm warm ground, serif display headline, one dark primary
+  button, a dismissible card docked bottom on phone; copy frames the
+  assistant as handing off tasks, not answering questions
+## S39562
+- title: AI SDK UI: stream protocol
+- publisher: Vercel
+- url: https://ai-sdk.dev/docs/ai-sdk-ui/stream-protocol
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Custom backends set header x-vercel-ai-ui-message-stream
+  to v1; parts text-start, text-delta, finish, tool-input-start and
+  data-* custom parts, sent as server-sent events
+## S39563
+- title: Using the Web Speech API
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API/Using_the_Web_Speech_API
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: SpeechRecognition with the webkit prefix fallback; set
+  lang explicitly; interimResults; on-device language packs
+## S39580
+- title: Web Content Accessibility Guidelines (WCAG) 2.2
+- publisher: W3C
+- url: https://www.w3.org/TR/WCAG22/
+- published: 2023-10-05
+- retrieved: 2026-12-14
+- tier: P
+- supports: Target Size Minimum 24 by 24 px (2.5.8), Focus Not Obscured
+  (2.4.11), Focus Appearance (2.4.13), Pause Stop Hide (2.2.2),
+  Animation from Interactions (2.3.3), Contrast Enhanced 7:1 (1.4.6)
+## S39581
+- title: Sustainable Web Design Model, version 4
+- publisher: Sustainable Web Design
+- url: https://sustainablewebdesign.org/estimating-digital-emissions/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: kWh per GB by segment (data centre 0.055, network 0.059,
+  device 0.080 operational; 0.012, 0.013, 0.081 embodied), grid 494
+  gCO2e/kWh, new and return visitor and cache ratios
+## S39582
+- title: prefers-reduced-data CSS media feature
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-data
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Feature is marked experimental; check support before use
+## S39583
+- title: Measured live: apple.com/siri accessibility and weight
+- publisher: Apple (observed, not copied)
+- url: https://www.apple.com/siri/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: lang en-US, 8 headers, 4 navs, one main, 244 aria
+  attributes, 224 roles, 65 picture elements, 3.4 MB decoded; axe
+  found 16 link-name and 2 critical ARIA issues; no skip link
+## S39584
+- title: Measured live: umbrel.com accessibility and weight
+- publisher: Umbrel (observed, not copied)
+- url: https://umbrel.com/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Landmarks present, no skip link, 2 reduced-motion rules,
+  video dropped under reduced motion (6.0 MB to 5.0 MB decoded), no
+  forced-colors or reduced-data rules, 227 lazy images
+## S39585
+- title: Measured live: endlesstools.io accessibility and weight
+- publisher: Endless Tools (observed, not copied)
+- url: https://endlesstools.io/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: No header or nav landmark, no skip link, zero
+  reduced-motion rules, 14 videos loaded unchanged under reduced
+  motion, 7.1 MB decoded
+## S39650
+- title: Runpod Serverless: send requests and results
+- publisher: Runpod
+- url: https://docs.runpod.io/serverless/endpoints/send-requests
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: /run answers {id,status}; GET /status/{id}; POST /cancel/{id};
+  /run results kept 30 minutes, /runsync 1 minute; executionTimeout and ttl
+  policy
+## S39651
+- title: Runpod Serverless: handler functions and payload limits
+- publisher: Runpod
+- url: https://docs.runpod.io/serverless/workers/handler-functions
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Results travel as JSON; payload limits 10 MB for /run and 20 MB
+  for /runsync; binary data goes to storage or base64
+## S39652
+- title: Runpod Serverless: pricing and billing phases
+- publisher: Runpod
+- url: https://docs.runpod.io/serverless/pricing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Per-second billing from worker start to stop; cold start,
+  execution and idle wait are billed; a model downloaded during cold start is
+  billed
+## S39653
+- title: Runpod pricing page: GPU rates
+- publisher: Runpod
+- url: https://www.runpod.io/pricing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: RTX 4090 pod 0.89 USD per hour; 4090 PRO 24 GB serverless class
+  1.34 USD per hour (flex or active not stated)
+## S39654
+- title: Runpod network volumes for Serverless
+- publisher: Runpod
+- url: https://docs.runpod.io/serverless/storage/network-volumes
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Volumes mount at /runpod-volume in workers; 0.07 USD per GB per
+  month under 1 TB; data kept when workers scale to zero
+## S39655
+- title: Z-Image-Turbo model card
+- publisher: Tongyi-MAI on Hugging Face
+- url: https://huggingface.co/Tongyi-MAI/Z-Image-Turbo
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: apache-2.0 licence, not gated; diffusers ZImagePipeline; 9 steps
+  (8 forwards), guidance 0, bf16; fits 16 GB VRAM; photoreal and bilingual
+  text strengths
+## S39656
+- title: Blender 5.3.1 Linux x64 release and checksum
+- publisher: Blender Foundation
+- url: https://download.blender.org/release/Blender5.3/blender-5.3.1.sha256
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Archive blender-5.3.1-linux-x64.tar.xz (405,880,728 bytes) and its
+  SHA-256
+## S39657
+- title: diffusers 0.43.0 on PyPI
+- publisher: Python Package Index
+- url: https://pypi.org/project/diffusers/0.43.0/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Release 0.43.0 exists; the minimum version the studio worker
+  installs
+## S39340
+- title: Observed live: apple.com/siri hero device images
+- publisher: Apple (observed, not copied)
+- url: https://www.apple.com/siri/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Zero canvases and 65 img tags (41 jpg, 6 png, 1 mp4); the
+  hero phone is separate pre-rendered layers (hardware png 10 KB,
+  screen jpg 34 KB, card jpgs 20 to 39 KB each, "large" variants)
+## S39341
+- title: Observed live: press.stripe.com 3D book assets
+- publisher: Stripe Press (observed, not copied)
+- url: https://press.stripe.com
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: One canvas; a lit book from /3d/book.glb with a Draco
+  decoder, and KTX2 textures (bump_paper.ktx2 378,690 bytes,
+  glitter.ktx2 3,613 bytes, 695-byte placeholders for unused slots)
+## S39342
+- title: bpy (Blender as a Python module) 5.3.1 on PyPI
+- publisher: Blender Foundation, PyPI
+- url: https://pypi.org/project/bpy/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Version 5.3.1, licence GPL-3.0; pip install runs Blender
+  headless (build, Cycles bake and render, glTF export)
+## S39343
+- title: glTF-Transform CLI optimize options (4.3.0)
+- publisher: Don McCurdy, glTF-Transform
+- url: https://gltf-transform.dev/cli
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: optimize flags read from the installed CLI help:
+  --compress meshopt or draco, --texture-compress ktx2, webp, avif,
+  --texture-size; ktx2 needs the toktx binary
+## S39658
+- title: Using the View Transition API
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API/Using
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: document.startViewTransition, update callback, finished
+  promise, view-transition-name, root snapshot pseudo-elements

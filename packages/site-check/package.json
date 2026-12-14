@@ -1,0 +1,24 @@
+{
+  "name": "@payroll/marketing-site-check",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./bar": "./src/bar/index.mjs"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@payroll/contract": "workspace:*",
+    "@payroll/marketing-site-judge": "workspace:*",
+    "@payroll/marketing-site-look": "workspace:*",
+    "playwright-core": "1.63.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "tsx": "4.23.15"
+  }
+}

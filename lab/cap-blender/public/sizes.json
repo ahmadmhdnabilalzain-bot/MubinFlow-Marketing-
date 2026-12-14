@@ -1,0 +1,38 @@
+[
+ {
+  "name": "bottle",
+  "raw": 529376,
+  "baked": 1173576,
+  "meshopt": 206240,
+  "draco": 162640,
+  "light": {
+   "png": 593494,
+   "webp": 122704
+  },
+  "ktx2": 288572
+ },
+ {
+  "name": "lantern",
+  "raw": 1402244,
+  "baked": 2065408,
+  "meshopt": 350784,
+  "draco": 291356,
+  "light": {
+   "png": 58759,
+   "webp": 25186
+  },
+  "ktx2": 385780
+ },
+ {
+  "name": "phone",
+  "raw": 191004,
+  "baked": 1020288,
+  "meshopt": 290636,
+  "draco": 268412,
+  "light": {
+   "png": 773701,
+   "webp": 125716
+  },
+  "ktx2": 250028
+ }
+]

@@ -198,6 +198,144 @@ the "quick" check passes (about 11 minutes).
 
 ### Progress since hand-over (newest first)
 
+#### 14 December, 23:55 UTC (Taxi removed; mubinflow.ae home built)
+
+- The transitions starter has no Taxi: a 54-line View Transitions
+  client router (`src/router.js`) swaps `<main>` and keeps the canvas
+  (4jg). Recipes and sources updated; Taxi stays only as a "not this"
+  line in the master guide.
+- `site-v2/`: the new mubinflow.ae home in English and Arabic, built
+  by a worker acting only as the web-developer agent from its pack
+  (4ih, 4ir, 4is, 4in). `DECISIONS.md` names the rule for each choice;
+  `compare/` holds the after pictures. site-bar-check passes in both
+  languages, static and live.
+- Open for the next lead, after the list below:
+  - site-v2: Arabic static mode CLS 0.111 (decide the tier in the
+    inline head script); Arabic page shows English product screens;
+    no custom shader (G28) or page transitions (G32); cold hero
+    review, Arabic gate, phone trace and screen reader not run;
+    `/marketing/` and `/contact/` are placeholders.
+  - `tools/check-lines.mjs` does not scan `.js`, so the 80-character
+    rule is not enforced on site code.
+
+#### 14 December, 23:00 UTC (wrap-up: all running units merged)
+
+- Owner instruction: finish the running units, get them green, merge,
+  update this file and stop. Done; no unit or scheduled check runs.
+- Merged into `claude/ecstatic-sagan-pzwc9n`, then to `main`:
+  - platform: `site_workspace` (write, seed, install from an
+    allowlist, Vite build in Docker, preview ids), `site_check` (bar
+    and never-list checks at eight widths, a picture per width),
+    `packages/vision` (tool pictures reach the model as images), pack
+    hygiene (no pack line asks for a command), the GPU studio behind
+    `media_make` and `media_render`. All are wired in
+    `MARKETING_TOOLS`, `TOOLS`, the agent files and host-prod.
+  - packs: the master web guide (4jg, 4jh: G1 to G52, 31 cases) and
+    seventeen capability units (recipes and starters) under
+    `skills/web-developer/templates/`, linked from
+    `library/craft/index.md` (a11y has a recipe only). Blender
+    scripts ship as real `.py` files; starters may hold `.py`.
+- Checks on the final tree: CI (quick, package-tests) green;
+  validate-pack 57 of 57; line length ok. Local `npm run check`
+  stops at the five pilot tests that already fail on `main` (open
+  item 7); the packages after it ran green on CI only.
+- Changed on the way: the agent file cap is 1300 lines, because every
+  agent carries every tool's schema; the runner test reads the model
+  from the agent file (4hg); a dead one-unit test was removed.
+
+**Open, in order (next lead):**
+
+1. Security before previews go live: `site_check` previews run with
+   `allowLocal`, which opens every private address to the page, not
+   just the preview's host and port. Narrow it in
+   `packages/site-look/src/proxy.ts` before the host wires
+   `check.resolvePreview` (today a preview check answers "not
+   connected"). The workspace bind mount has no disk quota: give each
+   workspace a size-limited volume and count directories in the
+   preview copy.
+2. Production host for `site_workspace`: Docker with node:22-slim, a
+   network "site-workspace-npm" that reaches only the npm registry,
+   writable root and preview folders owned by the build user. Docker
+   has never run the workspace end to end.
+3. Gaps the units reported: `site_speed` takes only an https address,
+   not a `pv_` id; the `site_check` "guide" check group (pure
+   black and white, contrast, measure, nav links and the rest of
+   4jg and 4jh) is not built; site-look may refuse the 127.0.0.1
+   preview host.
+4. Media: the web developer cannot author a `generation-plan` (four
+   gates and sign-off); until decided, the generation specialist
+   writes it with need `site-imagery`. The Runpod Serverless endpoint
+   on the EU-RO-1 volume is not created yet.
+5. Craft quality: the spatial starter is legible but sparse mid-scroll;
+   the perf starter misses its blocking-time target (320 to 500 ms
+   against 200); the gpgpu lab demos break the never list (the recipe
+   and starter do not); scrollseq's Blender render and H.264 playback
+   are unverified.
+6. Then the step the platform units were for: the agent builds a site
+   cold through `packages/runner`, audited item by item.
+7. Known local failures not in CI: pilot `nobudget` and `site-only`
+   tests (5, present before this wave); host-prod picture test needs
+   `scene.webm`. Agent files carry restricted tools for every role; a
+   later change could list them only for their callers.
+
+#### 14 December, 21:50 UTC (4jd to 4jf: the agent does it alone)
+
+- Owner rulings: the lead makes nothing for the agent (4jd);
+  everything is for the agent, in the repo, usable through the
+  platform runner (4je); permanent GPU storage approved (4jf: 60 GB
+  network volume in EU-RO-1, id in platform config only).
+- Merged: the binding web never list, 42 items (L, S, I, M, C, T,
+  D groups) in `checklists/anti-patterns*.md`, titles in SKILL.md
+  and in the agent file's role note; 22 adversarial eval cases; the
+  site-bar-check calibration (type ratio is INFO only).
+- An audit of the production path found that the web agent cannot
+  write, build, preview, see pictures, run the checks or reach GPU
+  media. Platform units are running to close it:
+  - `claude/plat-vision`: pictures reach the model.
+  - `claude/plat-check`: a `site_check` tool at eight widths.
+  - `claude/plat-workspace`: a `site_workspace` tool (write, seed,
+    install, build in a sandbox, preview ids).
+  - `claude/plat-hygiene`: no pack line asks for a command the
+    agent cannot run.
+  - `claude/agent-toolbox`: a Runpod Serverless studio (Z-Image,
+    Blender) behind `media_make` and `media_render`, open to the web
+    developer.
+- The lead wires shared registries (`MARKETING_TOOLS`, `TOOLS`, org
+  tool lists, `host-prod/src/queue.ts`) when the units land.
+- Then: starters move from `lab/` into a pack, the Serverless
+  endpoint is created on the volume, and the agent runs a cold build
+  through the runner, audited item by item.
+
+#### 14 December, 21:05 UTC (4it: train the web agent, not the page)
+
+- Owner decision 4it: no more fix rounds on mubinflow.ae or Marketing
+  heroes. All hero labs (A, B, C, ae) are stopped. A miss means the
+  agent lacks knowledge: train the pack, examine it, then build fresh.
+- Merged into the integration branch (draft PR #42):
+  - `library/craft/`: layout, type and motion recipes (tokens, beat
+    sheet, screens, phone, type signature, state matrix, motion,
+    techniques, bidi), proven in `lab/craft-layout/`; and 3D recipes
+    (studio look, materials, object craft, glTF, screens, post,
+    scroll, portrait fit, poster fallback, perf tier, showcase
+    patterns), proven in `lab/craft-3d/`.
+  - `library/bar/`: showcase atlas, about 100 Eleken and Lapa sites
+    opened on their own domains, tiered, with findings.
+  - `evals/web-developer/build-exam*.md`: three fictional UAE briefs,
+    judging (checker gate, then three cold reviewers: median 8.5 or
+    more, none below 8, all 21 items) and the review prompt.
+  - `tools/site-bar-check.mjs`: mechanical checks for the bar.
+  - SKILL.md routes `library/bar/index.md` and `library/craft/index.md`
+    (249 lines).
+- Running: checker calibration (`claude/bar-check-calibrate`); it
+  failed the reference sites, so it is being fixed before the exam
+  uses it. 3D lab polish (`claude/craft-3d-polish`).
+- Next: merge both, merge PR #42, then the trained agent sits the
+  build exam. A fail fixes the pack, not the page. After a pass,
+  fresh builds of mubinflow.ae (reuse `sectors.ts`, real screens and
+  contact form from `claude/mubinflow-ae-redesign`) and Marketing.
+- Note: `tools/landed-web-w4.test.mjs` "nothing under packages or
+  apps" fails locally only when the old base ref is fetched; CI skips.
+
 #### 14 December, 20:05 UTC (no VAT, minimum bar, eight products)
 
 - Owner decisions 4io to 4is: no VAT on agency prices; the search

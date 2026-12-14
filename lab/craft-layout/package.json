@@ -1,0 +1,21 @@
+{
+  "name": "craft-layout",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 4801",
+    "build": "vite build",
+    "preview": "vite preview --port 4801"
+  },
+  "devDependencies": {
+    "vite": "^5.4.0"
+  },
+  "dependencies": {
+    "@fontsource-variable/fraunces": "^5.0.0",
+    "@fontsource-variable/inter-tight": "^5.0.0",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/ibm-plex-sans-arabic": "^5.0.0",
+    "motion": "^11.11.0"
+  }
+}

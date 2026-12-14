@@ -78,3 +78,13 @@ describe("fal Wan 3.0 routes", () => {
     expect(c?.best.size).not.toBe("480p");
   });
 });
+
+describe("the studio picture route", () => {
+  it("holds our RunPod worker, priced per GPU second", () => {
+    const c = cheapestRoute("picture-from-words", "Z-Image-Turbo");
+    expect(c?.best.route).toBe("runpod");
+    expect(c?.best.row).toBe("serverless:gpu-24gb-pro-second");
+    expect(c?.best.readAt).toBe("2026-12-14");
+    expect(c?.warnings).toEqual([]);
+  });
+});

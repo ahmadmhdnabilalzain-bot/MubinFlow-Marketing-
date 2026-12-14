@@ -1,0 +1,80 @@
+@import "@fontsource-variable/montserrat/wght.css";
+@import "@fontsource/ibm-plex-sans-arabic/arabic-400.css";
+@import "@fontsource/ibm-plex-sans-arabic/arabic-600.css";
+
+/* The fixed MubinFlow palette (LEDGER 4if), written as OKLCH (G9).
+   Neutrals carry the brand hue 257 (G3). The paper tint is the
+   palette's near-white; opaque pure white is never used (G2). */
+:root {
+  --ink: oklch(0.194 0.016 256.8);
+  --ink-2: oklch(0.286 0.023 256.4);
+  --paper: oklch(0.972 0.003 247.9);
+  --text-2: oklch(0.414 0.025 257.5);
+  --text-3: oklch(0.5 0.024 257.5);
+  --on-ink-2: oklch(0.776 0.021 257.5);
+  --mark: oklch(0.854 0.15 88.7);
+
+  /* Roles, switched per ground (G1, G5). */
+  --bg: var(--paper);
+  --fg: var(--ink);
+  --fg-2: var(--text-2);
+  --fg-3: var(--text-3);
+  --rule: oklch(0.194 0.016 256.8 / 0.16);
+  --focus: var(--ink);
+  --lit: oklch(0.99 0.004 248 / 0.14);
+  --shade: oklch(0.12 0.02 257 / 0.35);
+
+  /* Spacing scale in rem (G11). */
+  --s1: 0.25rem;
+  --s2: 0.5rem;
+  --s3: 0.75rem;
+  --s4: 1rem;
+  --s6: 1.5rem;
+  --s8: 2rem;
+  --s12: 3rem;
+  --s16: 4rem;
+  --s24: 6rem;
+  --s32: 8rem;
+  --gutter: clamp(var(--s4), 5vw, 5rem);
+  --section: clamp(var(--s16), 9vw, 10rem);
+  --measure: 62ch;
+
+  --font: "Montserrat Variable", ui-sans-serif, system-ui, sans-serif;
+  --fs-display: clamp(3.5rem, 9vw, 10rem);
+  --fs-h2: clamp(2.5rem, 6vw, 6rem);
+  --fs-wall: var(--fs-h2);
+  --fs-q: clamp(1.25rem, 2.4vw, 2rem);
+  --fs-lede: clamp(1.25rem, 1rem + 0.6vw, 1.5rem);
+  --fs-body: 1rem;
+  --fs-meta: 0.8125rem;
+  --lh-display: 0.95;
+  --track-display: -0.04em;
+  --lh-body: 1.6;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --bar-h: 4rem;
+  --end: right;
+  --start: left;
+}
+:root[dir="rtl"] { --end: left; --start: right; }
+
+:root[lang="ar"] {
+  --font: "IBM Plex Sans Arabic", "Montserrat Variable", system-ui,
+    sans-serif;
+  --fs-display: clamp(3.25rem, 8vw, 8.5rem);
+  --fs-h2: clamp(2.5rem, 5.5vw, 5.5rem);
+  --fs-meta: 0.9375rem;
+  --fs-body: 1.1875rem;
+  --lh-display: 1.25;
+  --track-display: 0;
+  --lh-body: 1.85;
+}
+
+/* Dark grounds swap the roles (G1: ground 60, secondary 30). */
+.on-ink {
+  --bg: var(--ink);
+  --fg: var(--paper);
+  --fg-2: var(--on-ink-2);
+  --fg-3: var(--on-ink-2);
+  --rule: oklch(0.972 0.003 247.9 / 0.16);
+  --focus: var(--mark);
+}

@@ -1,0 +1,98 @@
+{
+ "pause": {
+  "visible": 2,
+  "offscreen": 0,
+  "resumed": 2,
+  "hiddenTab": 0
+ },
+ "dispose": [
+  {
+   "live": {
+    "geo": 7,
+    "tex": 14,
+    "lost": false
+   },
+   "freed": {
+    "geo": 0,
+    "tex": 0,
+    "programs": 1,
+    "lost": true
+   },
+   "canvasesAfterUnmount": 0,
+   "handleNull": true
+  },
+  {
+   "live": {
+    "geo": 7,
+    "tex": 14,
+    "lost": false
+   },
+   "freed": {
+    "geo": 0,
+    "tex": 0,
+    "programs": 1,
+    "lost": true
+   },
+   "canvasesAfterUnmount": 0,
+   "handleNull": true
+  },
+  {
+   "live": {
+    "geo": 7,
+    "tex": 14,
+    "lost": false
+   },
+   "freed": {
+    "geo": 0,
+    "tex": 0,
+    "programs": 1,
+    "lost": true
+   },
+   "canvasesAfterUnmount": 0,
+   "handleNull": true
+  },
+  {
+   "live": {
+    "geo": 7,
+    "tex": 14,
+    "lost": false
+   },
+   "freed": {
+    "geo": 0,
+    "tex": 0,
+    "programs": 1,
+    "lost": true
+   },
+   "canvasesAfterUnmount": 0,
+   "handleNull": true
+  }
+ ],
+ "dpr": {
+  "start": 1.25,
+  "frameMs": 90.17999999999302,
+  "afterSlow": 0.75,
+  "afterRecover": 0.75,
+  "trace": [
+   {
+    "t": 7110,
+    "dpr": 1.06,
+    "why": "slow 104.4ms"
+   },
+   {
+    "t": 10862,
+    "dpr": 0.9,
+    "why": "slow 125.0ms"
+   },
+   {
+    "t": 14478,
+    "dpr": 0.77,
+    "why": "slow 120.6ms"
+   },
+   {
+    "t": 18048,
+    "dpr": 0.75,
+    "why": "slow 118.9ms"
+   }
+  ]
+ }
+}

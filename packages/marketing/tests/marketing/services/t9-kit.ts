@@ -1,7 +1,8 @@
 // The render tool's rig: a client with a signed-off production plan
 // for the piece `k1`, and the tool host over a fake renderer.
 import { marketingFlagger, marketingScriptedClassifier, marketingToolHost,
-  marketingTaskId, marketingTodoOf } from "../../../src/marketing";
+  marketingTaskId, marketingTodoOf, type MarketingToolOptions,
+} from "../../../src/marketing";
 import type { MarketingStep } from "@payroll/engine/marketing";
 import { fakeSite, type FakeSiteOptions } from "../site-fake";
 import {
@@ -17,7 +18,8 @@ export type T9Options = { media?: FakeMediaOptions;
   viewer?: FakeViewerOptions; plan?: "signed-off" | "in-review" | "none";
   renders?: { stills: number; draft: number; final: number };
   failedRenders?: number; site?: FakeSiteOptions; looks?: number;
-  rivalLooks?: number };
+  rivalLooks?: number;
+  workspace?: MarketingToolOptions["workspace"] };
 
 /** A rig with the fakes wired in and the plan as asked. */
 export async function t9Rig(o: T9Options = {}) {
@@ -37,7 +39,8 @@ export async function t9Rig(o: T9Options = {}) {
     ...(o.renders ? { renders: o.renders } : {}),
     ...(o.failedRenders ? { failedRenders: o.failedRenders } : {}),
     ...(o.looks ? { looks: o.looks } : {}),
-    ...(o.rivalLooks ? { rivalLooks: o.rivalLooks } : {}) });
+    ...(o.rivalLooks ? { rivalLooks: o.rivalLooks } : {}),
+    ...(o.workspace ? { workspace: o.workspace } : {}) });
   /** The host of a run of `agent` on `artifact` for `key`. */
   async function run(agent: string, artifact: string,
     key: string | null = PIECE, kind = "start", version = 1) {

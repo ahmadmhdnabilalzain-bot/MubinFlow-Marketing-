@@ -10,6 +10,9 @@ and lets a build overrule its reflex rules on the record. [S239]
 Studied pieces are named by file in
 [websites index](../../taste/library/websites/index.md).
 
+The never-ship items below are folded into the single [web never
+list](../checklists/anti-patterns.md); if the two differ, that list wins.
+
 ## Why two lists
 
 One long list of rules produces safe, identical pages, because every
@@ -64,8 +67,7 @@ not handed on, whatever its merit.
 11. **Arabic that is wrong**: letters split or spaced apart, a
     mirrored logo or clock, left-to-right layout under Arabic words,
     or a line the automated Arabic checks
-    (run `skills/arabic-editor/scripts/text-hygiene.mjs`
-    and `dialect-markers.mjs`; steps in
+    (text hygiene and dialect markers; steps in
     `skills/arabic-editor/playbooks/run-the-arabic-gate.md`)
     have not passed. A second script used
     as

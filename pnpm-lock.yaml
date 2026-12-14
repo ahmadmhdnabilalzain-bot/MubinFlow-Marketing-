@@ -992,6 +992,12 @@ importers:
       '@payroll/marketing-site-look':
         specifier: workspace:*
         version: link:../site-look
+      '@payroll/marketing-site-workspace':
+        specifier: workspace:*
+        version: link:../site-workspace
+      '@payroll/marketing-vision':
+        specifier: workspace:*
+        version: link:../vision
       '@payroll/marketing-watch':
         specifier: workspace:*
         version: link:../watch
@@ -1104,6 +1110,9 @@ importers:
       '@payroll/marketing-runner':
         specifier: workspace:*
         version: link:../runner
+      '@payroll/marketing-site-check':
+        specifier: workspace:*
+        version: link:../site-check
       '@payroll/marketing-stranger-test':
         specifier: workspace:*
         version: link:../stranger-test
@@ -1320,6 +1329,9 @@ importers:
       '@payroll/marketing-viewer-frames':
         specifier: workspace:*
         version: link:../viewer-frames
+      '@payroll/marketing-vision':
+        specifier: workspace:*
+        version: link:../vision
       zod:
         specifier: 4.6.7
         version: 4.6.7
@@ -1689,6 +1701,28 @@ importers:
         specifier: 4.23.15
         version: 4.23.15
 
+  packages/site-check:
+    dependencies:
+      '@payroll/contract':
+        specifier: workspace:*
+        version: link:../contract
+      '@payroll/marketing-site-judge':
+        specifier: workspace:*
+        version: link:../site-judge
+      '@payroll/marketing-site-look':
+        specifier: workspace:*
+        version: link:../site-look
+      playwright-core:
+        specifier: 1.63.0
+        version: 1.63.0
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
+
   packages/site-deploy:
     dependencies:
       '@payroll/marketing':
@@ -1773,6 +1807,19 @@ importers:
       playwright-core:
         specifier: 1.63.0
         version: 1.63.0
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
+
+  packages/site-workspace:
+    dependencies:
+      '@payroll/contract':
+        specifier: workspace:*
+        version: link:../contract
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
       tsx:
         specifier: 4.23.15
         version: 4.23.15
@@ -2016,6 +2063,16 @@ importers:
       tsx:
         specifier: 4.23.15
         version: 4.23.15
+
+  packages/vision:
+    dependencies:
+      '@payroll/marketing':
+        specifier: workspace:*
+        version: link:../marketing
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
 
   packages/watch:
     devDependencies:

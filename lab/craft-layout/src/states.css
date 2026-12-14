@@ -1,0 +1,127 @@
+/* Interaction states, one system. Components read variables; each
+   state only sets variables, so :hover and the .is-* demo classes
+   share one block. Hover is gated to real pointers. */
+:root {
+  --t-fast: 120ms; --t: 200ms; --t-slow: 360ms;
+  --press: scale(0.98);
+}
+:where(a, button, [role='tab'], .card, .seg button) {
+  -webkit-tap-highlight-color: transparent;
+}
+:where(a, button, [role='tab'], summary, .card):focus-visible {
+  outline: 2px solid var(--ring); outline-offset: 3px; border-radius: 6px;
+}
+
+/* Button */
+.btn {
+  --b-bg: var(--fg); --b-fg: var(--bg); --b-bd: var(--fg);
+  --y: 0px; --s: 1; --arrow: 0px;
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 12px;
+  font: 500 15px / 1 var(--f-ui); letter-spacing: -0.01em;
+  background: var(--b-bg); color: var(--b-fg); text-decoration: none;
+  border: 1px solid var(--b-bd); cursor: pointer;
+  transform: translateY(var(--y)) scale(var(--s));
+  transition: background var(--t) var(--ease), color var(--t) var(--ease),
+    border-color var(--t) var(--ease), transform var(--t-fast) var(--ease),
+    box-shadow var(--t) var(--ease);
+}
+:lang(ar) .btn { letter-spacing: 0; font-size: 16px; }
+.btn .arr { display: inline-block; transition: transform var(--t) var(--ease);
+  transform: translateX(calc(var(--arrow) * var(--dir))); }
+.btn.is-hover { --b-bg: var(--accent); --b-bd: var(--accent); --y: -2px;
+  --arrow: 4px; box-shadow: 0 8px 20px -10px rgb(0 0 0 / 0.5); }
+.btn.is-active { --b-bg: var(--green-d); --b-bd: var(--green-d); --y: 0px;
+  --s: 0.97; --arrow: 1px; }
+.btn.is-focus { outline: 2px solid var(--ring); outline-offset: 3px; }
+@media (hover: hover) {
+  .btn:hover { --b-bg: var(--accent); --b-bd: var(--accent); --y: -2px;
+    --arrow: 4px; box-shadow: 0 8px 20px -10px rgb(0 0 0 / 0.5); }
+}
+.btn:active { --b-bg: var(--green-d); --b-bd: var(--green-d); --y: 0px;
+  --s: 0.97; --arrow: 1px; box-shadow: none; }
+.dark .btn, .tone-green .btn { --b-bg: var(--signal); --b-fg: var(--ink);
+  --b-bd: var(--signal); }
+.dark .btn:is(.is-hover), .tone-green .btn.is-hover { --b-bg: #fff;
+  --b-bd: #fff; }
+@media (hover: hover) { .dark .btn:hover, .tone-green .btn:hover {
+  --b-bg: #fff; --b-bd: #fff; } }
+.btn.ghost { --b-bg: transparent; --b-fg: var(--fg); --b-bd: var(--line); }
+.btn.ghost.is-hover { --b-bg: color-mix(in srgb, var(--fg) 8%, transparent);
+  --b-bd: var(--fg); }
+.btn.ghost.is-active { --b-bg: color-mix(in srgb, var(--fg) 14%, transparent);
+  --b-bd: var(--fg); }
+@media (hover: hover) { .btn.ghost:hover {
+  --b-bg: color-mix(in srgb, var(--fg) 8%, transparent); --b-bd: var(--fg); } }
+.btn.ghost:active { --b-bg: color-mix(in srgb, var(--fg) 14%, transparent);
+  --b-bd: var(--fg); }
+.btn.icon { width: 48px; padding: 0; }
+
+/* Text link: underline grows from the inline start */
+.link { --u: 0.08em; color: inherit; text-decoration: none; padding-block: 4px;
+  background: linear-gradient(currentColor, currentColor) no-repeat
+    left 100% / 100% var(--u);
+  transition: background-size var(--t) var(--ease), color var(--t); }
+[dir='rtl'] .link { background-position: right 100%; }
+.link.is-hover { --u: 0.16em; color: var(--accent); }
+.link.is-active { --u: 0.3em; }
+@media (hover: hover) { .link:hover { --u: 0.16em; color: var(--accent); } }
+.link:active { --u: 0.3em; }
+.link .arr { display: inline-block; transition: transform var(--t) var(--ease); }
+.link.is-hover .arr { transform: translateX(calc(4px * var(--dir))); }
+@media (hover: hover) { .link:hover .arr {
+  transform: translateX(calc(4px * var(--dir))); } }
+
+/* Card: lift, image zoom, arrow slide, press settles */
+.card { --y: 0px; --zoom: 1; --ring-a: 0;
+  position: relative; display: block; text-decoration: none; color: inherit;
+  border: 1px solid var(--line); border-radius: 18px; overflow: hidden;
+  background: color-mix(in srgb, var(--fg) 4%, transparent);
+  transform: translateY(var(--y));
+  box-shadow: 0 0 0 1px rgb(14 107 88 / var(--ring-a));
+  transition: transform var(--t) var(--ease), box-shadow var(--t) var(--ease),
+    border-color var(--t); }
+.card .thumb { overflow: hidden; }
+.card .thumb img { transform: scale(var(--zoom));
+  transition: transform var(--t-slow) var(--ease); }
+.card .arr { display: inline-block; transition: transform var(--t) var(--ease); }
+.card.is-hover { --y: -4px; --zoom: 1.04; --ring-a: 1; }
+.card.is-hover .arr { transform: translateX(calc(6px * var(--dir))); }
+.card.is-active { --y: -1px; --zoom: 1.02; --ring-a: 1; }
+@media (hover: hover) {
+  .card:hover { --y: -4px; --zoom: 1.04; --ring-a: 1; }
+  .card:hover .arr { transform: translateX(calc(6px * var(--dir))); }
+}
+.card:active { --y: -1px; --zoom: 1.02; }
+
+/* Tabs: indicator slides; selected has weight, not only colour */
+.tabs { display: inline-flex; gap: 4px; padding: 4px; border-radius: 14px;
+  border: 1px solid var(--line); }
+.tabs [role='tab'] { --t-bg: transparent; min-height: 44px; padding: 0 16px;
+  border: 0; border-radius: 10px; background: var(--t-bg); color: var(--fg-2);
+  font: 500 15px / 1 var(--f-ui); cursor: pointer;
+  transition: background var(--t), color var(--t), transform var(--t-fast); }
+.tabs [role='tab'].is-hover { --t-bg: color-mix(in srgb, var(--fg) 8%, transparent);
+  color: var(--fg); }
+@media (hover: hover) { .tabs [role='tab']:hover { color: var(--fg);
+  --t-bg: color-mix(in srgb, var(--fg) 8%, transparent); } }
+.tabs [role='tab']:active { transform: var(--press); }
+.tabs [role='tab'][aria-selected='true'] { --t-bg: var(--fg); color: var(--bg);
+  font-weight: 600; }
+
+/* Language switch: two-state segment, same press language */
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 12px;
+  padding: 3px; }
+.seg button { min-height: 40px; min-width: 52px; padding: 0 14px; border: 0;
+  border-radius: 9px; background: transparent; color: var(--fg-2);
+  font: 500 14px / 1 var(--f-ui); cursor: pointer;
+  transition: background var(--t), color var(--t), transform var(--t-fast); }
+.seg button.is-hover { background: color-mix(in srgb, var(--fg) 9%, transparent);
+  color: var(--fg); }
+@media (hover: hover) { .seg button:hover { color: var(--fg);
+  background: color-mix(in srgb, var(--fg) 9%, transparent); } }
+.seg button:active { transform: var(--press); }
+.seg button[aria-pressed='true'] { background: var(--fg); color: var(--bg);
+  font-weight: 600; }
+:lang(ar) .seg button, .seg button[lang='ar'] { font-family:
+  'IBM Plex Sans Arabic', system-ui, sans-serif; font-size: 15px; }

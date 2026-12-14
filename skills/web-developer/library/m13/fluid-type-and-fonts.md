@@ -20,13 +20,15 @@ the choice from "Choosing".
   rem part keeps the user's size in play. [S11211]
 - Formula: slope = (max - min) / (maxVw - minVw); base = min - slope *
   minVw; middle = base in rem + slope * 100 in vw.
-- Ran here: `scripts/fluid-type.mjs 24 48 320 1440` prints
+- Ran here: the sum for 24 to 48 px over 320 to 1440 gives
   `clamp(1.5rem, 1.071rem + 2.143vw, 3rem)`. A heading set with
   `clamp(1.5rem, 1.05rem + 2.25vw, 3rem)` measured 24 px at 320,
   25.2 at 375, 34.1 at 768, 39.8 at 1024, 48 at 1440 and 1920.
 - Starting point: body 16 to 18 px, h1 32 to 48, h2 24 to 32, over
   320 to 1440 px. Keep the max no more than 2.5 times the min; the
-  script fails above that. [judgment]
+  script fails above that. Exception: display headlines at
+  `clamp(3.5rem, 9vw, 10rem)` ([G18](
+  ../../checklists/master-guide.md)). [judgment]
 - Depart: tight data tables and buttons stay fixed in rem; fluid is for
   headings and large display text. [judgment]
 - Trap: `clamp()` inside `calc()` with a unitless number; units must

@@ -1,0 +1,18 @@
+@import './base.css';
+@import './states.css';
+@import './chrome.css';
+.phones { display: grid; gap: 28px 20px; padding-block: 40px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  justify-items: center; align-items: start; }
+.ph { width: 100%; max-width: 330px; display: grid; gap: 10px; }
+.ph h3 { margin: 0; font: 400 12px var(--f-mono); text-transform: uppercase; }
+.ph-frame { position: relative; width: 100%; border-radius: 28px;
+  border: 8px solid var(--ink); overflow: hidden; background: #fff;
+  aspect-ratio: 375 / 700; }
+.ph-frame iframe { position: absolute; top: 0; left: 0; width: 375px;
+  height: 700px; border: 0; transform-origin: 0 0;
+  transform: scale(var(--k, 0.8)); }
+.audit { border-collapse: collapse; width: 100%; font: 400 13px var(--f-mono); }
+.audit td, .audit th { padding: 8px 10px; border-top: 1px solid var(--line);
+  text-align: start; }
+.audit .ok { color: var(--green); } .audit .bad { color: #b3321b; }

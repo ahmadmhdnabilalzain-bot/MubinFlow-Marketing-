@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import DepthScene from '../components/DepthScene';
+import '../styles/r3f.css';
+const poster = ['sky', 'mount', 'far', 'mid', 'near', 'fore'];
+---
+<Base title="R3F depth in an Astro island">
+  <main>
+    <section class="r3f-scene" id="r3f-scene">
+      <div class="r3f-stage">
+        <div class="poster" aria-hidden="true">
+          {poster.map((n) => <img src={`/art/${n}.webp`} alt="" />)}
+        </div>
+        <DepthScene client:only="react" section="r3f-scene" />
+        <div class="r3f-copy">
+          <p class="mono">React Three Fiber / Astro island</p>
+          <h1>Rack focus</h1>
+          <p>The same six rendered planes, in WebGL: real parallax plus a
+            focal plane that slides from the skyline to the dunes.</p>
+        </div>
+      </div>
+    </section>
+    <section class="after">
+      <p class="mono">When CSS stops being enough</p>
+      <h2>Blur that depends on distance needs a depth buffer.</h2>
+      <p>CSS can move planes. It cannot blur them by how far they are.
+        That is the line where WebGL earns its weight.</p>
+    </section>
+  </main>
+</Base>

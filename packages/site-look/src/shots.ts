@@ -1,7 +1,7 @@
 // The pictures of a look: the top of the page, and up to three screens
 // further down, each stored through Files and returned by reference.
 import {
-  MARKETING_SITE_LIMITS, MarketingSitePicture,
+  MARKETING_SITE_LIMITS, MarketingSitePicture, type MarketingSiteWidth,
 } from "@payroll/contract";
 import type { MarketingFiles } from "@payroll/marketing/marketing";
 import type { Page } from "playwright-core";
@@ -43,3 +43,28 @@ export async function takeShots(page: Page, files: MarketingFiles,
   return { pictures, pageHeightPx: tall };
 }
 
+
+/** The top of the page at each width: one picture each, kept through
+ * Files, and whether the page scrolls sideways there. The window is
+ * put back to its own size after. */
+export async function widthShots(page: Page, files: MarketingFiles,
+  client: string, widths: readonly MarketingSiteWidth[], height: number):
+  Promise<{ width: MarketingSiteWidth; ref: string; overflowX: boolean }[]
+  | { failed: string }> {
+  const back = page.viewportSize();
+  const out: { width: MarketingSiteWidth; ref: string;
+    overflowX: boolean }[] = [];
+  for (const width of widths) {
+    await page.setViewportSize({ width, height });
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.waitForTimeout(SETTLE_MS);
+    const overflowX = await page.evaluate(() =>
+      document.documentElement.scrollWidth > innerWidth + 1);
+    const put = await files.put(client, { purpose: "evidence",
+      ...await frame(page) });
+    if (!put.ok) return { failed: put.message };
+    out.push({ width, ref: put.ref, overflowX });
+  }
+  if (back) await page.setViewportSize(back);
+  return out;
+}

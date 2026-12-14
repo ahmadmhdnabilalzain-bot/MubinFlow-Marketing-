@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add("js")</script>
+<title>Work · Atelier Demo</title>
+<meta name="description" content="Three demo projects, set as an index. The
+world behind does not reload between them.">
+<link rel="stylesheet" href="../shared/styles.css">
+<link rel="stylesheet" href="./taxi.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="scene" aria-hidden="true">
+</canvas>
+<audio id="bed" src="/audio/bed.wav" loop preload="none">
+</audio>
+<header class="bar">
+<a class="brand" href="./index.html">Atelier Demo</a>
+<nav class="menu" aria-label="Main">
+<a data-nav="home" href="./index.html">01 Studio</a>
+<a data-nav="work" href="./work.html" aria-current="page">02 Work</a>
+<a data-nav="contact" href="./contact.html">03 Contact</a>
+</nav>
+<button class="snd" type="button" aria-pressed="false">
+<span data-label>Sound off</span>
+</button>
+</header>
+<div data-taxi>
+<main id="main" tabindex="-1" class="tall" data-taxi-view>
+<p class="kicker fade">02 / Work</p>
+<h1 data-split>Work</h1>
+<p class="lede fade">Three demo projects, set as an index. The world behind does
+not reload between them.</p>
+<ol class="index">
+<li class="row">
+<span class="rule">
+</span>
+<span class="no fade">01</span>
+<span class="ttl fade">Gulf Lines</span>
+<span class="kind fade">Brand film</span>
+<span class="yr fade">2025</span>
+</li>
+<li class="row">
+<span class="rule">
+</span>
+<span class="no fade">02</span>
+<span class="ttl fade">Souq Notes</span>
+<span class="kind fade">Product site</span>
+<span class="yr fade">2025</span>
+</li>
+<li class="row">
+<span class="rule">
+</span>
+<span class="no fade">03</span>
+<span class="ttl fade">Majlis Audio</span>
+<span class="kind fade">Sound identity</span>
+<span class="yr fade">2024</span>
+</li>
+</ol>
+</main>
+</div>
+<div class="hud" id="hud" aria-hidden="true">
+</div>
+<script type="module" src="./taxi.js">
+</script>
+</body>
+</html>
+

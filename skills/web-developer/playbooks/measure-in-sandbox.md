@@ -1,34 +1,25 @@
-# Playbook: measure speed and contrast in a sandbox
+# Playbook: measure speed and contrast
 
 **Trigger**: a built page needs its LCP, CLS and TBT numbers, or its
 colours need contrast ratios, and there is no field data or desktop.
-**Output**: numbers with the command, the build and the viewport that
-produced them, written into the `qa-report`. Never an estimate.
+**Output**: numbers with the tool, the view and the page that produced
+them, written into the `qa-report`. Never an estimate.
 
-## Lighthouse in a sandbox (lab numbers)
+## Speed with `site_speed` (lab numbers)
 
-1. Serve the built folder: `python3 -m http.server 8123 -d dist &`.
-2. Find the browser. The sandbox ships Chromium under
-   `/opt/pw-browsers/` (for example
-   `/opt/pw-browsers/chromium-1243/chrome-linux64/chrome`); a
-   Playwright install has its own. Use `ls /opt/pw-browsers`.
-3. Run Lighthouse from a scratch folder, not the repository:
-   `npm i lighthouse@12.6.1`, then
-   `CHROME_PATH=<chrome> npx lighthouse http://localhost:8123/
-   --chrome-flags="--headless=new --no-sandbox"
-   --only-categories=performance --output=json
-   --output-path=out.json --quiet`
-4. Read the three numbers from the JSON:
-   `audits["largest-contentful-paint"].numericValue` (ms),
-   `audits["cumulative-layout-shift"].numericValue`,
-   `audits["total-blocking-time"].numericValue` (ms).
-5. Run it twice, phone (the default) and desktop (`--preset=desktop`),
-   and for the Arabic page too. Quote the median of three runs.
-6. Write "lab, localhost, emulated phone, Lighthouse 12.6.1" beside
-   the figures. A localhost run has no network delay, so it proves the
-   page weight and blocking work, not the UAE field experience; field
-   data is in [core web vitals](core-web-vitals.md). No browser or no
-   install possible: write UNVERIFIED, never a guess.
+1. Publish the build with `site_workspace` (`act` = preview) so the
+   page has an address, or use the client's live address.
+2. Call `site_speed` for that address with `view` = mobile, then again
+   with `view` = desktop, and for the Arabic page too.
+3. Read the three numbers from the answer: largest contentful paint
+   (ms), cumulative layout shift, total blocking time (ms). Where the
+   answer also has field figures, quote them apart from the lab ones.
+4. Call it three times per page and view; quote the median.
+5. Write "lab, preview address, mobile view" beside the figures. A
+   preview run has no UAE visitor network, so it proves the page
+   weight and blocking work, not the field experience; field data is
+   in [core web vitals](core-web-vitals.md). When the tool cannot
+   reach the page or gives no figure, write UNVERIFIED, never a guess.
 
 ## Contrast from the hex values
 

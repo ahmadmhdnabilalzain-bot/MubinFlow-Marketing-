@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3 Magnetic buttons and cursor</title>
+<link rel="stylesheet" href="/src/style.css">
+<link rel="stylesheet" href="/src/magnetic.css">
+</head>
+<body>
+<main class="page hero">
+  <div class="tag">03 / Tactile controls</div>
+  <nav aria-label="Demo"><ul class="nav">
+    <li><a class="mag" href="#work">Work</a></li>
+    <li><a class="mag" href="#studio">Studio</a></li>
+    <li><a class="mag" href="#contact">Contact</a></li>
+  </ul></nav>
+  <h1>Buttons that<br><em>lean in.</em></h1>
+  <p class="lede">Real buttons with real focus rings. The pull is a
+    transform on a spring: off for touch, keyboard and reduced
+    motion.</p>
+  <div class="row">
+    <button class="btn mag" type="button"><span class="lab">Book a call
+      </span></button>
+    <button class="btn ghost mag" type="button"><span class="lab">See the
+      work</span></button>
+    <a class="btn ghost mag" href="#contact"><span class="lab">Say hello
+      </span></a>
+  </div>
+  <a class="plate" href="#work" data-cursor="view" data-cursor-label="View"
+    aria-label="Open the latest project: kit on a table">
+    <span class="cap">Latest / Kit on a table, Dubai</span></a>
+</main>
+<script type="module" src="/src/demos/03-magnetic.js"></script>
+</body>
+</html>

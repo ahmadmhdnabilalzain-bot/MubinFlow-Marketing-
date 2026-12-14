@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Right to left</title>
+<link rel="stylesheet" href="/src/rtl.css">
+</head><body>
+<section class="beat"><div class="wrap spec-ar">
+ <p class="eyebrow">عربي / IBM Plex Sans Arabic</p>
+ <h1 class="display">إدارة التسويق <span class="accent-word">بهدوء</span>
+  لـ <bdi dir="ltr">MubinFlow</bdi></h1>
+ <p class="lead">ثلاثة وثلاثون وكيلاً يعملون معاً. نصّ الجسم بحجم ١٦ بكسل
+  وارتفاع سطر ١٫٧٥ ودون تباعد بين الحروف، لأن التباعد يقطع الوصل.</p>
+ <p class="meta">display 96→40 lh 1.22 ls 0 · body 16 lh 1.75 ls 0</p>
+ <div class="row" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px">
+  <a class="btn" href="#">ابدأ الآن <span class="arr mirror">→</span></a>
+  <a class="btn ghost" href="#">شاهد العرض</a></div>
+</div></section>
+
+<section class="beat tone-sand"><div class="wrap">
+ <p class="eyebrow">عزل الأسماء اللاتينية</p>
+ <div class="cases">
+  <div class="case bad"><h3>NO ISOLATION</h3>
+   <p>خدمات SEO و GEO لـ Google Ads و (Meta) في 2026</p>
+   <p class="meta">plain text: neutrals flip, order is scrambled</p></div>
+  <div class="case good"><h3>bdi / dir / isolate</h3>
+   <p>خدمات <bdi dir="ltr">SEO</bdi> و <bdi dir="ltr">GEO</bdi> لـ
+    <bdi dir="ltr">Google Ads</bdi> و (<bdi dir="ltr">Meta</bdi>) في
+    <bdi>٢٠٢٦</bdi></p>
+   <p class="meta">bdi dir=ltr around each Latin run</p></div>
+  <div class="case good"><h3>dir=auto on user content</h3>
+   <p><bdi dir="auto">Al Noor Bakery</bdi>: ٤٫٨ من ٥</p>
+   <p><bdi dir="auto">مخبز النور</bdi>: <bdi dir="ltr">AED 1,614.40</bdi></p>
+   <p class="meta">names from data: bdi dir=auto</p></div>
+  <div class="case good"><h3>CSS: unicode-bidi isolate</h3>
+   <p>الرمز <span class="ltr" style="direction:ltr">+971 4 000 0000</span></p>
+   <p class="meta">.ltr { direction: ltr; unicode-bidi: isolate }</p></div>
+ </div>
+</div></section>
+
+<section class="beat dark"><div class="wrap">
+ <p class="eyebrow">الاتجاه والأسهم</p>
+ <div class="arrows">
+  <a class="btn" href="#">التالي <span class="arr mirror">→</span></a>
+  <a class="btn ghost" href="#"><span class="arr mirror">←</span> السابق</a>
+  <a class="link" href="#">اقرأ المزيد <span class="arr mirror">→</span></a>
+  <div class="tabs" role="tablist"><button role="tab" aria-selected="true">
+   نظرة</button><button role="tab" aria-selected="false">خطة</button>
+   <button role="tab" aria-selected="false">تقرير</button></div>
+ </div>
+ <p class="lead" style="margin-top:28px">الأسهم والمؤشرات تنعكس بـ
+  <bdi dir="ltr">scaleX(var(--dir))</bdi>. الأرقام والمبالغ تبقى كما هي.</p>
+</div></section>
+<script type="module">
+ import { mount } from '/src/shell.js'; mount('7-rtl');
+ import { setLang } from '/src/i18n.js'; setLang('ar', false);
+</script></body></html>

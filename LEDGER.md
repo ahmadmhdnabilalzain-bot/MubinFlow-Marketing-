@@ -5258,3 +5258,240 @@ The owner's words are in
   agent then builds the page fresh. Pages are not iterated up to the
   bar by patching. Applies to mubinflow.ae and the MubinFlow -
   Marketing site.
+
+### 4iu. Keep training until the web agent is a master (owner, 14 Dec)
+
+- **Owner**: "If the agent is not a master in website designs dont stop
+  upgrading him."
+- **Decided**: training under 4it has no round limit and no "good
+  enough" stop. Each exam fail names the missing knowledge, the pack
+  is trained with working techniques, and the agent re-sits on a
+  brief it has not seen. "Master" is measured: the agent passes the
+  build exam on all three briefs (checker gate; three cold reviewers,
+  median 8.5 or more, none below 8; all 21 bar items), then its
+  mubinflow.ae and Marketing builds pass the same bar at 9 or more
+  before the owner sees them. A pass on one brief is not mastery.
+
+### 4iv. Mastery is technical capability, not exams (owner, 14 Dec)
+
+- **Owner**: "Its not about the exams. Its about the technical
+  capabilities."
+- **Decided**: amends 4iu. The goal is that the web agent can build
+  what tier-1 studios build. Training is a capability programme: each
+  capability the best sites show (shaders, GPU particles, real
+  modelled 3D assets, cinematic pre-rendered scroll, physics, kinetic
+  type and page transitions, live product demos, procedural imagery,
+  camera choreography, performance) is learnt by building it to the
+  level of a named reference site, and lands as working lab code plus
+  a recipe. A capability counts only when its demo stands next to the
+  reference. Exams stay as a periodic check, not the goal. No round
+  limit (4iu stands).
+
+### 4iw. Design every shared showcase easily, then beyond (owner, 14 Dec)
+
+- **Owner**: "It should be able to design all those websites i shared
+  easily. And do even more advanced designs. You can use runpod. All
+  these need to be mastered." With an advanced-techniques guide:
+  multi-plane 3D and parallax, sticky storytelling, purposeful
+  microinteractions; asymmetric and bento compositions, visual
+  rhyming, contextual hierarchy and optical alignment; conversational
+  and voice touchpoints; sustainable and accessible foundations.
+- **Decided**: every technique in the guide is a capability unit
+  under 4iv. Proof of mastery is technique parity: for each Eleken
+  and Lapa showcase site, the agent builds an ORIGINAL page that uses
+  the same techniques at the same level, judged side by side. Never a
+  copy of a site's design, code or assets. Then pages beyond them.
+- 4dx (no GSAP) stands: the guide's GSAP uses are met with open tools
+  (CSS scroll-driven animations, Motion, Lenis, Theatre.js).
+- Runpod may be used for GPU work (rendering, open image models, GPU
+  benchmarks). Each paid machine is quoted to the owner with its
+  hourly price before it starts (prepaid balance 9.33 USD at 21:10).
+- **Guide v2 (owner, 14 Dec, same session)**: the owner sent the full
+  master guide, adding custom shaders and GPU (GLSL, WebGPU, R3F
+  shaders), physics-based motion (lerp, springs, rAF loops),
+  scroll-driven frame sequences, DOM-to-WebGL syncing and seamless
+  page transitions (Barba, Taxi, View Transitions, Next.js). Each is
+  a capability unit or an addition to one. Spline is not used (paid,
+  account-bound); its role is covered by three.js and R3F.
+
+### 4ix. Strict avoid list: no template patterns (owner, 14 Dec)
+
+- **Owner**: a strict avoid list of 12 anti-patterns: generic
+  three-column feature grids, cookie-cutter heroes, alternating rows,
+  boxed-in container monotony; default library looks, cliché AI
+  palettes, generic stock visuals, flat surfaces; static scroll,
+  basic hover fades, abrupt jumps, layout-thrashing animation.
+- **Decided**: `skills/web-developer/checklists/anti-patterns.md` is
+  binding on top of the minimum bar: any item on a page is a fail.
+  It is applied at plan, build and review, given to every running
+  capability unit, and added to the mechanical checker. Readings:
+  reduced motion gets a designed still version; running text keeps a
+  readable measure; the fixed light mubinflow.ae palette (4if) stays,
+  made rich with texture and depth.
+- **Runpod go (owner, 14 Dec, 21:13)**: "Runpod is fine." One RTX
+  4090 community pod (0.34 USD/h, 40 GB volume) started at 21:13 for
+  Blender Cycles renders, open-licence image models and GPU WebGL
+  benchmarks. Stopped when idle; total spend capped at 8 USD of the
+  9.33 USD prepaid balance. A larger machine or more spend goes back
+  to the owner.
+
+### 4iy. Lab visuals scored 1 out of 10 (owner, 14 Dec)
+
+- **Owner**: "The pictures are horrible. 1 out of 10 for me", on the
+  layout-system demo shots (flat arches, suns and waves in bento
+  tiles).
+- **Decided**: hand-drawn placeholder art (CSS or SVG blobs, arches,
+  suns, waves, star patterns, label-only tiles) is banned in every
+  lab, recipe and build. Every visual is real: art-directed generated
+  imagery, Blender renders, live WebGL, or real product interface.
+  Lead review is now side by side with the matching Eleken or Lapa
+  reference at the same viewport. Work that would not sit on that
+  reference site's page goes back, however clean its code. The lead's
+  own lenient pass ("sections good") was wrong and is withdrawn.
+
+### 4iz. Layout lab rebuilt as an immersive hero (owner, 14 Dec)
+
+- **Owner**: delete the CSS-grid layout demo and rebuild it from
+  scratch at Awwwards level. Rules: no CSS terms as copy; no flat SVG
+  clip-art; no stacked colour-block bands; full-viewport dark or
+  editorial canvas with depth, grain and atmospheric light; a 3D
+  WebGL hero with mouse-reactive light or shader distortion and
+  edge-to-edge kinetic type; Lenis plus GSAP ScrollTrigger pinning,
+  horizontal galleries and split-text reveals; magnetic links, a
+  cursor follower and hairline glass borders. Build the hero and
+  navigation first and lock the visual quality before going further.
+- **Correction (owner, same day)**: "I mentioned GSAP by mistake.
+  Avoid it." 4dx stands: no GSAP. Pinning, horizontal galleries and
+  split-text reveals are built with Lenis, Motion, CSS scroll-driven
+  animation and our own split code.
+- **Decided**: the hero is built in lab/cap-layoutsys/hero/ and the old
+  demos are deleted. The owner sees the hero, with the reference next
+  to it, before any further section is built.
+
+### 4ja. Every owner rule is the agent's rule (owner, 14 Dec)
+
+- **Owner**: all the avoid rules the owner shares (the 12-item list,
+  the placeholder-art ban, the hero rules, the earlier anti-slop
+  lists) must be rules the web agent itself follows, not only the
+  training units. The owner is not sure the agent follows them.
+- **Decided**: one binding never list in the web pack, read as step
+  one of every build and review, its item titles inline in SKILL.md
+  so they reach the generated agent's prompt, the taste pack's slop
+  lists folded in where they touch web work, and an adversarial eval
+  of tempting briefs. Then a cold build by the agent itself, audited
+  item by item, answers whether it follows them.
+
+### 4jb. No 2D SaaS widgets; the 3D scene is the page (owner, 14 Dec)
+
+- **Owner**: stop generating 2D HTML/CSS dashboard boxes, mock
+  browser windows, pill buttons and flat SaaS widgets. Wanted: a
+  spatial, Awwwards-calibre WebGL experience. Three, React Three
+  Fiber and drei; a full-screen interactive canvas as the centrepiece;
+  a sculptural hero object with GLSL distortion, environment light,
+  specular reflections and mouse-tilt physics; Lenis scroll driving
+  the camera through Z depth; massive editorial type, clamp(3rem,
+  8vw, 9rem), with mix-blend-mode and magnetic cursor over the canvas.
+  Show the live hero first.
+- **Decided**: the 2D widgets are on the never list. The live-demo
+  unit (dashboards, browser mock-ups) is closed. The hero brief
+  carries every requirement above. GSAP stays out per the owner's
+  correction under 4iz; the scroll-to-camera link uses Lenis directly.
+  The hero object is refractive glass typography, not a blob (4ix).
+  The owner gets a live link to the built hero.
+
+### 4jc. Do whatever is needed to upgrade the agent (owner, 14 Dec)
+
+- **Owner**: "Do whatever is needed. Our agent need to be upgraded
+  big time." Given in answer to the Secure-cloud GPU question.
+- **Decided**: one Secure-cloud RTX 4090 (0.89 USD/h) replaces the
+  community pods, three of which could not run CUDA (about 0.15 USD
+  spent). The lead takes the technical steps the upgrade needs
+  without asking. The 8 USD Runpod cap stands as the spending
+  guard-rail; going past it still goes back to the owner.
+
+### 4jd. The agent brings its own tools (owner, 14 Dec)
+
+- **Owner**: "And i dont want anything generated by you. The repo need
+  to have all the required tools and skills and plugins so the agent
+  uses them." Given after the question on reinstalling Blender on
+  every GPU machine.
+- **Decided**: the lead stops running GPU jobs for units. The
+  lead-run render pipeline is dropped and its pod is terminated;
+  nothing it made is used. The repository carries the full kit the
+  web agent needs and runs itself: project plugin and MCP settings,
+  the GPU studio scripts (setup, image model, Blender, job server and
+  client), and the recipes that tell the agent when and how to use
+  them. Mastery is judged only on what the agent produces with that
+  kit. The network-volume question (about 4.20 USD a month) is still
+  the owner's; the kit works with or without it.
+
+### 4je. Everything is for the agent, in the repo (owner, 14 Dec)
+
+- **Owner**: anything built, any rule set, is for the agent, not for
+  the lead; it must be in the repo. "When later customers are using
+  the website, doing the service, then you won't be there to help
+  them. So the agent will do it on his own."
+- **Decided**: a capability counts only when the production agent can
+  use it through the platform runner (`packages/runner`): its packs
+  and the tools in its agent file. Skills or plugins the lead loads in
+  a session, CLIs the agent cannot call, and samples the lead makes
+  do not count. The GPU studio becomes a Runpod Serverless backend
+  behind the agent's existing `media_make` and `media_render` tools.
+  Every trained capability is audited for a production path; any gap
+  is built into the platform, not worked around by the lead. The
+  proof of mastery is a build the agent runs itself on that path.
+
+### 4jf. Permanent GPU storage approved (owner, 14 Dec)
+
+- **Owner**: "Yea i approve", in answer to 60 GB of permanent Runpod
+  storage in EU-RO-1 at about 5.40 USD a month, with the RTX PRO 4000
+  there at 0.57 USD an hour.
+- **Decided**: a 60 GB Standard network volume in EU-RO-1 holds the
+  image model and Blender for the agent's GPU service, so no run
+  reinstalls them. It bills monthly until deleted; deleting it is the
+  owner's call. EUR-IS-2 cannot hold network volumes. GPU time stays
+  inside the 8 USD cap. The volume id lives in platform config, not
+  in this public file.
+
+### 4jg. The master web guide binds the agent (owner, 14 Dec)
+
+- **Owner**: sent a master guide for websites: 3D and motion
+  techniques, colour (60-30-10, no pure black or white, tinted
+  neutrals, WCAG contrast, three text tones, semantic colours, oklch),
+  spacing (4/8 grid, proximity, clamp, 65ch measure, 30-40 per cent
+  negative space), editorial type scale, cursors and audio, preloaders
+  and pacing, performance and mobile, and a five-part avoid list.
+- **Decided**: under 4ja every rule in it binds the web-developer
+  agent, in its pack and agent file, as rules it follows and checks
+  on its own builds. Where the guide names a tool the agent may not
+  use, the ruling that bans it stands and the guide's aim is met
+  another way: GSAP stays banned (4dx, 4iz), so pinning and scrubbing
+  use CSS sticky, scroll-driven animation and Lenis; Barba and Taxi
+  give way to the View Transitions API and client routing; OGL and
+  Curtains give way to three; Howler gives way to the Web Audio API;
+  Spline scenes are not used. Pure black and white are banned in CSS
+  and in WebGL clear colours alike. A preloader may not hold first
+  paint past the largest-contentful-paint budget, and a custom cursor
+  never replaces the native one on touch or under reduced motion.
+
+### 4jh. Copy, light, wayfinding and media join the guide (owner, 14 Dec)
+
+- **Owner**: added four parts to the master web guide: copy written
+  like an editorial director (2-4 word headlines, concrete subtext,
+  bespoke microcopy, never "Learn more" or "Click here"); light and
+  glass (top edges catch light, bottom edges fall to shadow, layered
+  blur with an inner highlight); wayfinding (a clean floating header
+  of 3-4 links and one action, scroll progress or chapter index on
+  long pages, a full-screen choreographed menu); media direction (one
+  grade and mood across every image, loop and model; seamless muted
+  looping video where real-time 3D is too heavy).
+- **Decided**: binding under 4ja, folded into the 4jg checklist.
+  Settled points: a highlight such as a top edge at 15 per cent white
+  is a translucent light, not a pure white fill, so it is allowed and
+  the pure black or white check flags opaque fills only. Chapter
+  numbers are allowed as wayfinding, never as labels for a technique
+  (never-list C1). Copy is written in English and Arabic alike. Text
+  on glass, and a header in difference blend, still meet the contrast
+  ratios. The full-screen menu traps focus, closes on Escape and
+  returns focus. Looping video plays muted and inline, shows a poster
+  and pauses under reduced motion, and has a pause control.

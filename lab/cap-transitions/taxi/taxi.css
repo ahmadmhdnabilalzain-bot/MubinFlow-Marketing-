@@ -1,0 +1,2 @@
+/* Taxi swaps only [data-taxi]; canvas, audio and header stay put. */
+[data-taxi-view] { will-change: opacity; }

@@ -1,0 +1,117 @@
+@import './fonts.css';
+
+/* Tokens. Fluid sizes interpolate 375 -> 1440 (1065px span). */
+:root {
+  --paper: #f3efe6;
+  --paper-2: #e8e2d3;
+  --ink: #101b17;
+  --ink-2: #44514a;
+  --green: #0e6b58;
+  --green-d: #0a4a3d;
+  --night: #0a1512;
+  --signal: #f0b43c;
+  --line: rgb(16 27 23 / 0.16);
+  --ring: var(--green);
+  --fg: var(--ink);
+  --fg-2: var(--ink-2);
+  --bg: var(--paper);
+  --accent: var(--green);
+
+  --f-ui: 'Inter Tight Variable', 'Inter Tight', system-ui, sans-serif;
+  --f-serif: 'Fraunces Variable', Georgia, serif;
+  --f-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --max: 1224px;
+  --margin: clamp(20px, 3.2vw + 8px, 56px);
+  --gutter: clamp(12px, 1vw + 8px, 24px);
+  --section: clamp(64px, 3.2rem + 4vw, 120px);
+
+  /* clamp(min @375, max @1440), linear in between */
+  --fs-display: clamp(48px, 48px + 48 * (100vw - 375px) / 1065, 96px);
+  --fs-h2: clamp(34px, 34px + 26 * (100vw - 375px) / 1065, 60px);
+  --fs-h3: clamp(24px, 24px + 8 * (100vw - 375px) / 1065, 32px);
+  --fs-lead: clamp(18px, 18px + 4 * (100vw - 375px) / 1065, 22px);
+  --fs-body: clamp(16px, 16px + 1 * (100vw - 375px) / 1065, 17px);
+  --fs-small: 14px;
+  --fs-mono: 12px;
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dir: 1;
+}
+
+[dir='rtl'] { --dir: -1; }
+
+.dark {
+  --bg: var(--night);
+  --fg: #eee9dd;
+  --fg-2: #a9b4ac;
+  --line: rgb(238 233 221 / 0.18);
+  --ring: var(--signal);
+  --accent: var(--signal);
+}
+.tone-green {
+  --bg: var(--green-d);
+  --fg: #eee9dd;
+  --fg-2: #b4cdc4;
+  --line: rgb(238 233 221 / 0.22);
+  --ring: var(--signal);
+  --accent: var(--signal);
+}
+.tone-signal { --bg: var(--signal); --fg: var(--ink); --fg-2: #4a3a10;
+  --ring: var(--ink); --accent: var(--ink); --line: rgb(16 27 23 / 0.25); }
+.tone-sand { --bg: var(--paper-2); }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 400 var(--fs-body) / 1.55 var(--f-ui);
+  letter-spacing: -0.02em; text-wrap: pretty;
+}
+img { display: block; max-width: 100%; height: auto; }
+.beat { background: var(--bg); color: var(--fg); position: relative;
+  padding-block: var(--section); }
+.wrap { width: min(100% - 2 * var(--margin), var(--max));
+  margin-inline: auto; }
+.grid { display: grid; gap: var(--gutter);
+  grid-template-columns: repeat(4, 1fr); }
+@media (min-width: 720px) { .grid { grid-template-columns: repeat(12, 1fr); } }
+
+/* Display signature: tight grotesk + one serif italic word. */
+.display, .h2, .h3 { margin: 0; font-weight: 600; text-wrap: balance; }
+.display { font-size: var(--fs-display); line-height: 1;
+  letter-spacing: -0.04em; }
+.h2 { font-size: var(--fs-h2); line-height: 1.04; letter-spacing: -0.035em; }
+.h3 { font-size: var(--fs-h3); line-height: 1.15; letter-spacing: -0.02em; }
+.lead { font-size: var(--fs-lead); line-height: 1.5; color: var(--fg-2);
+  letter-spacing: -0.018em; max-width: 34em; }
+.body { max-width: 36em; color: var(--fg-2); }
+.accent-word { font-family: var(--f-serif); font-style: italic;
+  font-weight: 400; letter-spacing: -0.03em; color: var(--accent);
+  font-variation-settings: 'SOFT' 100; }
+.eyebrow { font: 400 var(--fs-mono) / 1.2 var(--f-mono); letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--fg-2); margin: 0 0 20px; }
+.tag { font: 400 11px / 1 var(--f-mono); letter-spacing: 0.06em;
+  text-transform: uppercase; opacity: 0.6; }
+
+/* Arabic: IBM Plex Sans Arabic, no tracking (it breaks joins). */
+:lang(ar) { --f-ui: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --f-serif: 'IBM Plex Sans Arabic', system-ui, sans-serif; }
+:lang(ar) body, body:lang(ar) { letter-spacing: 0; line-height: 1.75; }
+:lang(ar) .display { letter-spacing: 0; line-height: 1.22; font-weight: 700; }
+:lang(ar) .h2 { letter-spacing: 0; line-height: 1.3; font-weight: 700; }
+:lang(ar) .h3, :lang(ar) .lead { letter-spacing: 0; }
+:lang(ar) .h3 { line-height: 1.4; }
+:lang(ar) .accent-word { font-style: normal; font-weight: 700; }
+:lang(ar) .eyebrow, :lang(ar) .tag { letter-spacing: 0; text-transform: none;
+  font-family: var(--f-ui); font-size: 13px; }
+:lang(ar) { --fs-display: clamp(40px, 40px + 40 * (100vw - 375px) / 1065, 80px);
+  --fs-h2: clamp(30px, 30px + 22 * (100vw - 375px) / 1065, 52px); }
+bdi, .ltr { unicode-bidi: isolate; }
+.mirror { transform: scaleX(var(--dir)); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important;
+    animation-delay: 0s !important; transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important; }
+}

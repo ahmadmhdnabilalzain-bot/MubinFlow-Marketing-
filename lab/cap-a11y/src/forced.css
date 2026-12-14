@@ -1,0 +1,16 @@
+/* Loaded last so it wins over layout.css.
+   Forced colours (Windows High Contrast): the UA swaps our colours for
+   system colours. We only keep what it would drop: borders, focus,
+   decorative shapes, and make sure nothing relies on background alone. */
+@media (forced-colors: active) {
+  :focus-visible { outline: 3px solid Highlight; }
+  .btn, .menu-btn, #motion, select, input, textarea, details,
+  .card, .stage {
+    border: 2px solid CanvasText;
+  }
+  .btn { forced-color-adjust: none; background: ButtonFace;
+    color: ButtonText; border-color: ButtonText; }
+  a { color: LinkText; }
+  .skip { background: Canvas; color: LinkText; border: 2px solid; }
+  .stage::after { display: none; }
+}

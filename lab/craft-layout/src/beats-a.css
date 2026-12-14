@@ -1,0 +1,91 @@
+@import './base.css';
+@import './states.css';
+@import './crop.css';
+@import './chrome.css';
+
+/* Beat 1: hero. Headline 8 cols, lead and CTAs 4 cols on the baseline. */
+.b-hero { padding-top: clamp(72px, 7vw, 112px); padding-bottom: 0; }
+.hero-top { display: grid; gap: 28px; align-items: end;
+  grid-template-columns: 1fr; margin-bottom: clamp(32px, 4vw, 56px); }
+@media (min-width: 900px) { .hero-top { grid-template-columns: 8fr 4fr; } }
+.row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.hero-stage { width: min(100% - 2 * clamp(12px, 1.7vw, 24px), 1392px);
+  margin-inline: auto; position: relative; padding-bottom: var(--section); }
+.shot { margin: 0; position: relative; }
+.pin { position: absolute; width: 28px; height: 28px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--signal);
+  color: var(--ink); font: 600 13px / 1 var(--f-ui); text-decoration: none;
+  box-shadow: 0 0 0 5px rgb(240 180 60 / 0.3); }
+.p1 { left: 64.2%; top: 71%; } .p2 { left: 35.5%; top: 57%; }
+.callout { position: absolute; display: grid; gap: 2px; padding: 12px 16px;
+  background: var(--ink); color: var(--paper); border-radius: 12px;
+  font-size: 14px; line-height: 1.35; max-width: 250px;
+  box-shadow: 0 16px 30px -14px rgb(0 0 0 / 0.5); }
+.callout span { color: #b9c4bc; }
+.c1 { left: 67%; top: 36%; } .c2 { left: 38.5%; top: 53%; }
+@media (max-width: 719px) {
+  .b-hero { padding-top: 56px; }
+  .hero-stage { width: calc(100% - 2 * var(--margin)); padding-bottom: 0; }
+  .p1 { left: auto; right: 16px; top: 36%; } .p2 { left: auto;
+    right: 16px; top: 17%; }
+  .callout { position: static; max-width: none; margin-top: 10px;
+    background: var(--paper-2); color: var(--ink); box-shadow: none; }
+  .callout span { color: var(--ink-2); }
+  .b-hero { padding-bottom: var(--section); }
+}
+
+/* Beat 2: number */
+.b-num .grid { align-items: center; }
+.big-n { grid-column: 1 / -1; margin: 0; font-weight: 600; line-height: 0.8;
+  font-size: clamp(150px, 20vw + 70px, 380px); letter-spacing: -0.07em;
+  color: transparent; -webkit-text-stroke: 2px var(--accent); }
+.num-copy { grid-column: 1 / -1; }
+@media (min-width: 720px) { .big-n { grid-column: 1 / 7; }
+  .num-copy { grid-column: 7 / -1; } }
+.facts { display: grid; gap: 0; margin: 32px 0 0; }
+.facts > div { display: flex; align-items: baseline; gap: 20px;
+  padding-block: 16px; border-top: 1px solid var(--line); }
+.facts dt { font-size: var(--fs-h3); font-weight: 600; min-width: 3.4ch; }
+.facts dd { margin: 0; color: var(--fg-2); }
+
+/* Beat 3: sticky split */
+.b-split .grid { align-items: start; }
+.split-head { grid-column: 1 / -1; display: grid; gap: 18px;
+  justify-items: start; }
+.steps { grid-column: 1 / -1; list-style: none; margin: 0; padding: 0;
+  display: grid; gap: clamp(40px, 5vw, 72px); }
+.steps li { display: grid; gap: 14px; }
+.steps .h3 { margin: 0; }
+.steps .body { margin: 0; }
+@media (min-width: 900px) {
+  .split-head { grid-column: 1 / 6; position: sticky; top: 96px; }
+  .steps { grid-column: 7 / -1; }
+}
+.b-split .split-head .eyebrow, .b-split .split-head .h2 { margin: 0; }
+
+/* Beat 4: bento. Phone is a 2-col mosaic, not a stack. */
+.bento-h { margin-bottom: clamp(28px, 4vw, 48px); max-width: 16em; }
+.bento { display: grid; grid-auto-rows: minmax(150px, auto);
+  gap: var(--gutter); grid-template-columns: 1fr 1fr;
+  grid-template-areas: 'a a' 'b c' 'd d' 'e e'; }
+.bt { border-radius: 20px; padding: 20px; background: var(--paper);
+  color: var(--ink); border: 1px solid var(--line); display: grid;
+  gap: 12px; align-content: start; }
+.bt .h3 { margin: 0; } .bt p { margin: 0; }
+.t-a { grid-area: a; } .t-b { grid-area: b; } .t-c { grid-area: c; }
+.t-d { grid-area: d; } .t-e { grid-area: e; }
+.t-b { align-content: space-between; background: var(--night);
+  color: #eee9dd; }
+.t-d { align-content: space-between; }
+.t-b .bn { font-size: clamp(56px, 18vw, 120px); font-weight: 600;
+  letter-spacing: -0.05em; line-height: 0.9; color: var(--signal); }
+.t-c { background: var(--bg); align-content: end; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips span { padding: 8px 14px; border-radius: 99px; background:
+  var(--paper-2); font-size: 14px; }
+@media (min-width: 900px) {
+  .bento { grid-template-columns: repeat(12, 1fr); gap: var(--gutter);
+    grid-template-areas: 'a a a a a a a a b b b b' 'a a a a a a a a c c c c'
+      'd d d e e e e e e e e e'; }
+  .bt { padding: 28px; }
+}

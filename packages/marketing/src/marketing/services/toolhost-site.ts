@@ -14,6 +14,9 @@ import {
   marketingOk, marketingRefuse, type MarketingStoreOps,
 } from "../ports";
 import { marketingAuditMove } from "./toolhost-moves";
+import {
+  marketingPreviewOf, type PreviewAddress,
+} from "./toolhost-preview";
 import { signedRivals } from "./toolhost-site-rivals";
 import {
   marketingToolNo, type MarketingToolAnswer, type MarketingToolEnv,
@@ -27,9 +30,9 @@ const NOTICE = "This is what the page showed and what was measured in "
 /** The purpose under which the pictures of a look are kept. */
 const PICTURE_PURPOSE = "evidence";
 
-type Given = { website: string | null; links: string[] };
+export type Given = { website: string | null; links: string[] };
 
-async function given(env: MarketingToolEnv): Promise<Given | null> {
+export async function given(env: MarketingToolEnv): Promise<Given | null> {
   const { run, ports } = env;
   const t = await ports.store.get(run.client, "intake", run.client);
   if (!t.ok) return null;
@@ -44,7 +47,7 @@ async function given(env: MarketingToolEnv): Promise<Given | null> {
 
 /** The hosts a navigation may reach: those of the own site and the
  * links, each with and without a leading `www.`. */
-function hostsOf(g: Given): string[] {
+export function hostsOf(g: Given): string[] {
   const all = [g.website, ...g.links].flatMap((u) => {
     try { return u ? [new URL(u).hostname.toLowerCase()] : []; } catch {
       return [];
@@ -148,6 +151,8 @@ async function whoseIs(env: MarketingToolEnv, url: string,
  * a named rival's own website. */
 export async function marketingToolSite(env: MarketingToolEnv,
   i: MarketingSiteLookInput): Promise<MarketingToolAnswer> {
+  const pv = await marketingPreviewOf(env, i.address);
+  if (pv.kind !== "none") return lookAtPreview(env, i, pv);
   const a = marketingSiteAddressCheck(i.address);
   if (!a.ok) return marketingToolNo("site-refused", a.why);
   const who = await whoseIs(env, a.url, await given(env));
@@ -160,6 +165,19 @@ export async function marketingToolSite(env: MarketingToolEnv,
   const got = await reserve(env, i, now.instant, who.whose);
   if (!got.ok) return got;
   return look(env, i, a.url, who, got);
+}
+
+/** A look at the task's own preview: counted as the client's own. */
+async function lookAtPreview(env: MarketingToolEnv,
+  i: MarketingSiteLookInput,
+  pv: PreviewAddress): Promise<MarketingToolAnswer> {
+  if (pv.kind === "none") return marketingToolNo("internal", "no preview");
+  if (pv.kind === "refused") return marketingToolNo("site-refused", pv.why);
+  const now = await env.ports.clock.now();
+  if (!now.ok) return marketingToolNo("facts-unreadable", "no clock");
+  const who = { whose: "client", allowed: [pv.host] };
+  const got = await reserve(env, i, now.instant, who.whose);
+  return got.ok ? look(env, i, pv.url, who, got) : got;
 }
 
 /** A fact of the page that does not fit its shape (a long page, odd
@@ -184,7 +202,7 @@ async function look(env: MarketingToolEnv, i: MarketingSiteLookInput,
   let r;
   try {
     r = await ports.site.look(run.client, { address: url, view: i.view,
-      allowed: who.allowed });
+      allowed: who.allowed, ...(i.widths ? { widths: i.widths } : {}) });
   } catch {
     return marketingToolNo("internal", "the viewer failed", "unavailable");
   }
@@ -195,7 +213,9 @@ async function look(env: MarketingToolEnv, i: MarketingSiteLookInput,
         "unavailable");
   }
   const o = MarketingSiteOutput.safeParse(mend(r.looked));
-  if (!o.success || !(await held(env, o.data.pictures.map((p) => p.ref)))) {
+  const refs = [...o.success ? o.data.pictures : [],
+    ...o.success ? o.data.widthPictures ?? [] : []].map((p) => p.ref);
+  if (!o.success || !(await held(env, refs))) {
     return marketingToolNo("internal", "the viewer's answer was not "
       + "whole; nothing was kept", "unavailable");
   }

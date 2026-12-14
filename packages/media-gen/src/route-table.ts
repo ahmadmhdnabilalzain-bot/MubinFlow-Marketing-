@@ -7,9 +7,11 @@
 import type { PriceRow, PriceTable } from "./prices";
 import { FAL_PRICES } from "./prices-fal";
 import { HIGGSFIELD_PRICES } from "./prices-higgsfield";
+import { RUNPOD_STUDIO_PRICES } from "./prices-runpod-studio";
 import { clientWorkGuard } from "./route-guard";
 
-export type Job = "film-from-words" | "film-from-still";
+export type Job = "film-from-words" | "film-from-still"
+  | "picture-from-words";
 
 /** One route to one model for one job. */
 export type RouteRow = {
@@ -47,9 +49,17 @@ function wan(job: Job, model: string, row: string,
     fal(job, model, row, "480p", p480), hf(job, model, row)];
 }
 
+// Our own RunPod worker: a picture from words, 1024 px, one second
+// of GPU a unit (the seconds per picture are the host's measured
+// ceiling, so the unit price here is per second).
+const studio = (): Def => ({ job: "picture-from-words",
+  model: "Z-Image-Turbo", table: RUNPOD_STUDIO_PRICES,
+  row: "serverless:gpu-24gb-pro-second", size: "1024" });
+
 const W: Job = "film-from-words";
 const S: Job = "film-from-still";
 const DEFS: readonly Def[] = [
+  studio(),
   hf(W, "Seedance 2.5", "bytedance/seedance-2.5/text-to-video"),
   hf(S, "Seedance 2.5", "bytedance/seedance-2.5/image-to-video"),
   fal(S, "Seedance 2.5", "bytedance/seedance-2.5/image-to-video"),

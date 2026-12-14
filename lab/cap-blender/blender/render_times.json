@@ -1,0 +1,30 @@
+[
+ {
+  "product": "bottle",
+  "px": 2048,
+  "samples": 80,
+  "seconds": 192.9,
+  "file": "public/posters/bottle.jpg"
+ },
+ {
+  "product": "lantern",
+  "px": 2048,
+  "samples": 80,
+  "seconds": 226.8,
+  "file": "public/posters/lantern.jpg"
+ },
+ {
+  "product": "phone",
+  "px": 2048,
+  "samples": 80,
+  "seconds": 191.4,
+  "file": "public/posters/phone.jpg"
+ },
+ {
+  "product": "gallery",
+  "px": 2048,
+  "samples": 80,
+  "seconds": 169.0,
+  "file": "public/posters/gallery.jpg"
+ }
+]

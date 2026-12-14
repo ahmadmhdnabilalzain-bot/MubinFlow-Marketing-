@@ -26,7 +26,8 @@ the token file for old tools. [judgment]
 3. **Build a ramp per role**: steps 50 to 950, L stepping from about
    0.97 down to 0.15, hue fixed, chroma eased down at both ends
    (high chroma at the extremes falls outside the screen range and is
-   clipped). [judgment]
+   clipped). [judgment] Pages read 5 to 7 neutral steps, one brand
+   and at most one accent ([G8](../checklists/master-guide.md)).
 4. **Map to semantic tokens** (see
    [design system and tokens](design-system-and-tokens.md)): surface,
    surface-raised, text, text-muted, brand, brand-text-on, border,

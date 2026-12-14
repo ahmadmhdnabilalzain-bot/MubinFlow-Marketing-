@@ -1,0 +1,7 @@
+Assets in this lab folder:
+- models/camera and models/camera-opt: Camera_01 by Rajil Jose
+  Macatangay, Poly Haven, CC0 1.0. camera-opt is a build of the same
+  model (meshopt geometry, KTX2 textures) made by tools/optimise.mjs.
+- hdr/studio_small_09_1k.hdr: Sergej Majboroda, Poly Haven, CC0 1.0.
+- posters/*.webp: renders of this lab's own scene (self-made).
+- basis/: Basis Universal transcoder from three.js examples (MIT/Apache).

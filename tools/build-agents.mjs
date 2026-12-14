@@ -294,7 +294,10 @@ function callersOf(contract) {
     .map(([act, roles]) => ({ tool: 'media_make', act, roles }));
   const parts = Object.entries(contract.MARKETING_PARTS_CALLERS)
     .map(([tool, roles]) => ({ tool, roles }));
-  return [...parts, ...make];
+  const workspace = [{ tool: 'site_workspace',
+    roles: contract.MARKETING_WORKSPACE_CALLERS },
+  { tool: 'site_check', roles: contract.MARKETING_CHECK_CALLERS }];
+  return [...parts, ...workspace, ...make];
 }
 
 export async function main(argv) {

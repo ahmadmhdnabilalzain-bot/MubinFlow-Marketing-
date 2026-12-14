@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ideas take shape</title>
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<picture>
+  <source media="(max-width: 700px)" srcset="/poster-phone.jpg">
+  <img class="poster" src="/poster.jpg" alt="" width="1440" height="900">
+</picture>
+<canvas class="stage" id="c" aria-hidden="true"></canvas>
+<main class="copy">
+  <h1>Ideas take shape.</h1>
+  <p>Move across the page and watch the points follow.</p>
+</main>
+<div class="chips" role="group" aria-label="Shape">
+  <button data-shape="0" aria-pressed="true">Orb</button>
+  <button data-shape="1" aria-pressed="false">Word</button>
+</div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

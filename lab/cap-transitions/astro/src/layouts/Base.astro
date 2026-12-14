@@ -1,0 +1,44 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import { ROUTES, BRAND } from '../../../shared/routes.js';
+import '../../../shared/styles.css';
+import '../styles/transitions.css';
+const { route } = Astro.props;
+const href = (r) => (r.slug ? `/${r.slug}` : '/');
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{route.title} · {BRAND}</title>
+    <meta name="description" content={route.lede} />
+    <!-- Astro adds its own route announcer and scroll restoration. -->
+    <script is:inline>document.documentElement.classList.add('js')</script>
+    <ClientRouter />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <!-- persist: the node is moved into each new page, never rebuilt -->
+    <canvas id="scene" aria-hidden="true" transition:persist></canvas>
+    <audio id="bed" src="/audio/bed.wav" loop preload="none"
+      transition:persist></audio>
+    <header class="bar" transition:persist>
+      <a class="brand" href="/">{BRAND}</a>
+      <nav class="menu" aria-label="Main">
+        {ROUTES.map((r) => (
+          <a data-nav={r.key} href={href(r)}>{r.no} {r.label}</a>
+        ))}
+      </nav>
+      <button class="snd" type="button" aria-pressed="false">
+        <span data-label>Sound off</span>
+      </button>
+    </header>
+    <main id="main" tabindex="-1" class={route.tall ? 'tall' : ''}>
+      <slot />
+    </main>
+    <div class="hud" id="hud" aria-hidden="true" transition:persist></div>
+    <script>
+      import '../scripts/boot.js';
+    </script>
+  </body>
+</html>

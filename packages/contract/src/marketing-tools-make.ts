@@ -7,10 +7,14 @@ import { MarketingRef } from "./marketing-fields";
 import { MarketingStepId, marketingData } from "./marketing-product-ids";
 import { MarketingPieceKey } from "./marketing-tools-media";
 
+/** The documents of a task in which `web-developer` may make: the
+ * pictures of its own landing page build. */
+export const MARKETING_MAKE_WEB_ARTIFACTS = ["landing-page-build"] as const;
+
 /** The roles that may call each act. The one who makes is not the one
  * who accepts what was made. */
 export const MARKETING_MAKE_CALLERS = {
-  make: ["generation-specialist"],
+  make: ["generation-specialist", "web-developer"],
   judge: ["quality-reviewer"],
 } as const;
 

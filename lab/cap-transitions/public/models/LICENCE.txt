@@ -1,0 +1,7 @@
+All models are 1k glTF from Poly Haven (https://polyhaven.com),
+licence CC0 1.0 (public domain), retrieved 2026-12-14 through the
+Poly Haven public API by tools/fetch-assets.sh:
+- Camera_01, author Rajil Jose Macatangay
+- brass_diya_lantern, author Bhargav Kubal
+- vintage_radio_transceiver, author Mateusz Sadek
+HDRI hdr/studio_small_09_1k.hdr: author Sergej Majboroda, CC0 1.0.

@@ -51,8 +51,7 @@ when one is used, and an at-risk flag before the date.
 - **Shopify app or API limit blocks a feature**: the nearest theme or
   link-based route, with the client told in plain words.
 - **Arabic review not ready**: the automated Arabic checks
-  (run `skills/arabic-editor/scripts/text-hygiene.mjs`
-  and `dialect-markers.mjs`; steps in
+  (text hygiene and dialect markers; steps in
   `skills/arabic-editor/playbooks/run-the-arabic-gate.md`)
   run before
   launch (`packages/arabic-check`, `packages/reader-panel`); use the

@@ -17,6 +17,12 @@ import type { MarketingToolParts } from "./toolhost-parts-types";
 import type { FinishHost } from "./finish-types";
 import type { MarketingLessonStore } from "./lesson-store";
 import type { MarketingWebTools } from "./toolhost-web-types";
+import type { MarketingWorkspaceHost } from "./toolhost-workspace-types";
+
+export type {
+  MarketingWorkspaceHost, MarketingWorkspaceReply,
+} from "./toolhost-workspace-types";
+import type { MarketingCheckHost } from "./toolhost-check";
 import type {
   FirstShotLedger, MarketingFirstShot,
 } from "./first-shot-types";
@@ -92,6 +98,13 @@ export type MarketingToolOptions = {
   web?: MarketingWebTools;
   webReads?: number;
   webCaptures?: number;
+  /** `site_workspace` and the previews the tools may open; none: the
+   * tool answers "not connected" and a preview id is refused. */
+  workspace?: MarketingWorkspaceHost;
+  /** `site_check`: the preview port and the checker (the package's
+   * own if unset), and the checks one task may make. */
+  check?: MarketingCheckHost;
+  checks?: number;
   /** Right first time (4eb): the media package's gate (rules, prompt
    * lint, locks, route), the waste log (in memory if unset) and the
    * service a client's paid work is booked to ("marketing" if unset). */

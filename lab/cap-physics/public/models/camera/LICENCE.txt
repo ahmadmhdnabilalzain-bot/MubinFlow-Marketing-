@@ -1,0 +1,4 @@
+Camera_01 (1k glTF). Poly Haven, https://polyhaven.com/a/Camera_01
+Author: Rajil Jose Macatangay. Licence: CC0 1.0 (public domain).
+HDRI studio_small_09 (1k): Poly Haven, author Sergej Majboroda, CC0 1.0.
+Retrieved 2026-12-14 through the Poly Haven public API.

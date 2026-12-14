@@ -4,6 +4,7 @@
 // them. A value of a secret is never in it. `parseConfig` checks it;
 // `buildHost` (build.ts) turns it into the host.
 import { z } from "zod";
+import { WorkspaceConfigSchema } from "./workspace-config";
 
 /** The seven platform connectors, by the name of their package. */
 export const CONNECTORS = ["meta", "tiktok", "youtube", "gbp",
@@ -39,6 +40,8 @@ const KindRow = z.strictObject({
 });
 
 export const HostConfigSchema = z.strictObject({
+  /** The web developer's site workspace; off when absent. */
+  workspace: WorkspaceConfigSchema.optional(),
   /** A name for this deployment, shown on the operator's screen. */
   name: z.string().min(1).max(60).default("marketing"),
   database: z.strictObject({
@@ -80,8 +83,21 @@ export const HostConfigSchema = z.strictObject({
       .default({ on: false, tier: "start", name: "claude-fable-5-2" }),
     media: z.strictObject({ google: Vendor.optional(),
       openai: Vendor.optional(), fal: Vendor.optional(),
-      higgsfield: Vendor.optional(), elevenlabs: Vendor.optional() })
-      .default({}),
+      higgsfield: Vendor.optional(), elevenlabs: Vendor.optional(),
+      /** Our own RunPod studio worker: pictures and Blender shots. The
+       * endpoint id is the operator's, not the repository's. */
+      runpod: Vendor.extend({
+        endpointId: z.string().regex(/^[A-Za-z0-9_-]{4,64}$/).optional(),
+        /** Measured GPU seconds a picture and a Blender frame take. */
+        secondsPerImage: z.number().positive().max(3600).optional(),
+        secondsPerFrame: z.number().positive().max(3600).optional(),
+        /** The samples that frame time was measured at. */
+        samplesMeasured: z.number().int().positive().max(4096).optional(),
+        /** Send 3D shots to the worker's Blender. Off if absent. */
+        blenderShots: z.boolean().default(false),
+        /** Most one Blender render may cost, in US dollars. */
+        blenderMaxUsd: z.number().positive().max(100).default(1),
+      }).optional() }).default({}),
     publicProvider: Vendor.default({ on: false }),
     google: Vendor.default({ on: false }),
     stripe: Switch.extend({ keySecret: Name.optional(),

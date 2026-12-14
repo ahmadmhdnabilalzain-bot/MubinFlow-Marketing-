@@ -3,6 +3,8 @@
 // for work, and the runner port that turns every agent run into a unit
 // and waits for it. Several processes may serve one queue.
 import { randomUUID } from "node:crypto";
+import { mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { queuedFinishJobs } from "./finish-jobs";
@@ -17,6 +19,7 @@ import {
   PRIORITY, type Handler, type QueueSettings, type Unit,
 } from "@payroll/marketing-queue";
 import type { SqlRunner } from "@payroll/marketing-host-pg";
+import { withPictures } from "@payroll/marketing-vision";
 import { createRunner, type ModelSession } from "@payroll/marketing-runner";
 import type { AlertBook, HealthPort, Notifier } from "@payroll/marketing-watch";
 import type { MarketingOperatorSettings } from "@payroll/contract";
@@ -49,14 +52,17 @@ export type HostQueue = ReturnType<typeof buildQueue>;
 export type QueueDeps = { config: HostConfig; db: SqlRunner;
   ports: MarketingPorts; cap: MarketingCapabilities; session: ModelSession;
   settings: () => Promise<MarketingOperatorSettings>;
-  root?: string; ids: () => string; now: () => number; parts: PartBook;
+  root?: string;
+  /** Where the pictures of the tools are written for the model to see;
+   * a fresh folder under the system's temporary one if unset. */
+  picturesDir?: string; ids: () => string; now: () => number; parts: PartBook;
   time?: unknown;
   alerts: { port: HealthPort; book: AlertBook; notifiers: Notifier[] };
   callback?: (body: string, sig: string) => Promise<{ ok: boolean }>;
   /** The real parts the tools reach: brand kit, senders, finishing,
    * the speed test. */
   tools?: Pick<Parameters<typeof marketingToolHost>[2], "parts" | "finish"
-    | "speed" | "firstShot"> };
+    | "speed" | "firstShot" | "workspace"> };
 
 /** What one agent run may take from the vendor, before it starts; the
  * cost ceiling is the configuration's (`queue.runCeilingMicros`). */
@@ -86,7 +92,12 @@ function toolsOf(d: QueueDeps) {
     return r?.ok ? { multiplier: (await d.settings()).multiplier,
       rate: r.rate } : null;
   };
-  return marketingToolHost(d.ports, flagger, { ...d.tools, pricing });
+  const host = marketingToolHost(d.ports, flagger, { ...d.tools,
+    pricing });
+  // The pictures a tool makes reach the model as images (`site_look`,
+  // `site_check`, `web_capture`, `media_render`, `media_make`).
+  return withPictures(host, d.ports.files, d.picturesDir
+    ?? mkdtempSync(path.join(tmpdir(), "mubinflow-pictures-")));
 }
 
 /** The run a tool host was made for; it travels in the unit's payload

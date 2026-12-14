@@ -98,8 +98,9 @@ Pick the lightest option that carries the idea. [judgment]
 - **Spend frames only on view**: pause the loop off screen with an
   `IntersectionObserver`; `frameloop="demand"` for still scenes.
 - **Cap pixel ratio** at 1.5 on a mid phone, 2 on a flagship.
-- **No preloader as decoration.** If a preloader shows, it is under
-  one second or it is a poster. [judgment]
+- **No preloader as decoration.** A preloader waits for shaders and
+  fonts, ends inside the 2.5 s LCP budget, and is skipped on a repeat
+  visit ([G36](../checklists/master-guide-2.md)). [judgment]
 - Done when the throttled phone profile hits the targets in the
   [performance budget](performance-budget.md).
 

@@ -34,6 +34,8 @@ import { marketingToolFinish } from "./toolhost-finish";
 import { marketingToolMake } from "./toolhost-make";
 import { marketingToolPublic } from "./toolhost-public";
 import { marketingToolSpeed } from "./toolhost-speed";
+import { marketingToolWorkspace } from "./toolhost-workspace";
+import { marketingToolCheck } from "./toolhost-check";
 import { marketingToolAdMath } from "./toolhost-admath";
 import { marketingToolTargets } from "./toolhost-targets-project";
 import { marketingToolRelease } from "./toolhost-release";
@@ -84,6 +86,8 @@ const TOOLS: Record<MarketingToolName,
   targets_project: marketingToolTargets,
   alarm_answer: marketingToolAlarm, learning_note: marketingToolNote,
   site_speed: marketingToolSpeed,
+  site_check: marketingToolCheck,
+  site_workspace: marketingToolWorkspace,
   site_look: marketingToolSite,
   site_survey: marketingToolSurvey,
   web_read: marketingToolWebRead,
