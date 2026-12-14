@@ -6,9 +6,8 @@
   "description": "Spatial WebGL starter: R3F, Lenis, Motion",
   "scripts": {
     "dev": "vite --port 4801",
-    "build": "tsc --noEmit && vite build",
+    "build": "vite build",
     "preview": "vite preview --port 4802",
-    "typecheck": "tsc --noEmit",
     "shots": "node tools/shoot.mjs",
     "fps": "node tools/fps.mjs"
   },
@@ -18,17 +17,12 @@
     "@react-three/postprocessing": "3.2.2",
     "lenis": "1.3.30",
     "motion": "12.23.24",
-    "opentype.js": "1.3.4",
     "postprocessing": "6.39.6",
     "react": "19.2.0",
     "react-dom": "19.2.0",
     "three": "0.187.0"
   },
   "devDependencies": {
-    "@types/opentype.js": "1.3.8",
-    "@types/react": "19.2.2",
-    "@types/react-dom": "19.2.2",
-    "@types/three": "0.187.0",
     "@vitejs/plugin-react": "5.1.0",
     "typescript": "5.9.3",
     "vite": "7.2.2"

@@ -17,30 +17,33 @@ not build cards, pills, dashboards or browser mock-ups as the subject
 
 ## How to start
 
-1. Copy `skills/web-developer/templates/spatial-starter/` into the
-   project, without `node_modules` and `dist`.
-2. `npm install`, then `npm run dev` (port 4801). Check the demo runs
-   before touching anything.
-3. Edit only four places: `src/scene/` (the subject), `src/config.ts`
-   (stops, palette), `src/copy.ts` (words, both locales) and
-   `src/styles.css` (tokens). The nine modules stay as they are; fix a
-   module only in the template, then re-copy.
-4. Declare sections as depth stops in `STOPS`. One stop is one
+1. Seed the project with `site_workspace` (act `seed`, template
+   `spatial-starter`), then act `install`, then act `preview`. Check
+   the seeded scene renders before touching anything.
+2. Edit only four places: `src/scene/` (the subject), `src/config.ts`
+   (stops, palette), `src/copy.ts` (every string, both locales) and
+   `src/styles.css` (tokens). The nine modules stay as they are.
+3. Declare sections as depth stops in `STOPS`. One stop is one
    section, one camera point, one headline.
-5. `npm run build`, `npm run shots`, view the six shots, then
-   `node tools/check-modes.mjs`. Copy the scroll-0 shots to
-   `public/stills/` so the no-WebGL still matches the real scene.
+4. Imagery the scene needs (textures, the still) comes from
+   `media_make`; replace the two stills in `public/stills/` with
+   shots of your own scene so the no-WebGL page matches it.
+5. Act `build`, then `site_check` at eight widths, and fix what it
+   reports. Also open the page with `?webgl=off`, `?motion=reduce`
+   and `?lang=ar`: each must show a composed page.
 
+The project builds with Vite base `./`, so it runs from any folder.
 Versions are pinned and GSAP is banned (LEDGER 4dx): scroll is Lenis
 read through a store, reveals are Motion, and the camera is a
 CatmullRom rail [S39600][S39601][S39604][S39605].
 
 ## Swap the subject
 
-- Another glyph: change `char` in `GlyphSubject` (`Scene.tsx`). Any OFL
-  font works in woff, ttf or otf form (not woff2): copy it to
-  `public/fonts`, keep its licence file beside it, point
-  `GLYPH_FONT` at it [S39606][S39607].
+- Another glyph: change `char` in `GlyphSubject` (`Scene.tsx`). The
+  starter ships one OFL display font as three.js typeface file; any
+  other OFL face must be supplied in that same form (converted typeface file) in
+  `public/fonts`, with its licence file beside it, and `GLYPH_FONT`
+  pointed at it [S39606][S39607].
 - A logo or a model: replace `GlyphSubject` with a glTF mesh (see
   [glTF assets](3d-gltf-assets.md)) or an `ExtrudeGeometry` from an
   SVG outline; keep the material (`GlassMaterial` or `BrushedMetal`)
@@ -60,16 +63,16 @@ CatmullRom rail [S39600][S39601][S39604][S39605].
 ## Performance budget
 
 Gate: 60 fps at 1440 x 900 on a mid laptop with integrated graphics,
-at the default `high` level, with the demo's scroll path. Measure on
-real hardware with `npm run fps` or the browser's performance panel;
-software GL (CI, containers) reports 1 to 10 fps and says nothing about
-real devices.
+at the default `high` level, with the seeded scroll path. Software
+rendering (headless checks) reports 1 to 10 fps and says nothing about
+real devices: judge frame time from the structure below, and check the
+shots rather than the fps.
 
 | Item | Budget |
 |------|--------|
 | First paint JS (index + react + motion) | 120 KB gzip or less |
-| 3D chunks (three, drei, post, glyph, scene) | 400 KB gzip or less |
-| Total JS | 520 KB gzip or less |
+| 3D chunks (three, drei, post, scene) | 350 KB gzip or less |
+| Total JS | 470 KB gzip or less |
 | Transmission (glass) meshes on screen | 3 or fewer |
 | Draw calls | 150 or fewer |
 | Triangles | 400 k or fewer |
@@ -78,8 +81,8 @@ real devices.
 | Still images (fallback) | 60 KB or less each, jpg |
 | Pixel ratio | clamped to [1, 2]; the monitor steps it down |
 
-The starter measured at 459 KB total gzip JS in the demo: 113 KB
-before the canvas, 346 KB deferred. Glass is the costly item: if the
+The seeded scene measures 433 KB total gzip JS: 112 KB before the
+canvas, 321 KB deferred. Glass is the costly item: if the
 frame time is over budget, drop the quality level first (`?quality=low`
 shows the floor), then glass samples, then fragment count.
 

@@ -7,7 +7,7 @@ metal fragments, with Lenis scroll driving the camera along Z.
 
 Stack, exact pins: three 0.187.0, @react-three/fiber 9.8.2,
 @react-three/drei 10.7.9, @react-three/postprocessing 3.2.2, lenis
-1.3.30, motion 12.23.24, opentype.js 1.3.4, React 19.2.0, Vite 7.2.2.
+1.3.30, motion 12.23.24, React 19.2.0, Vite 7.2.2.
 No GSAP (banned, LEDGER 4dx).
 
 ## Run
@@ -15,7 +15,7 @@ No GSAP (banned, LEDGER 4dx).
 ```sh
 npm install
 npm run dev        # http://localhost:4801
-npm run build      # typecheck, then production build into dist/
+npm run build      # production build into dist/ (Vite base ./)
 npm run shots      # 1440 and 375 at scroll 0, 50, 100 into shots/
 npm run fps        # frames per second at three scroll positions
 node tools/check-modes.mjs   # no-WebGL, reduced motion, RTL
@@ -112,12 +112,15 @@ dropping another.
 ## 8. Glyph extrude
 
 ```tsx
-const geo = useGlyph('/fonts/glyph-display.woff', '&',
+const geo = useGlyph(GLYPH_FONT, '&',
   { size: 5, depth: 0.85, bevel: 0.11 });
 ```
 
-Any OFL font in woff, ttf or otf form (not woff2). Holes and counters
-work through winding order. `crease` sets the facet angle for normals.
+Fonts are three.js typeface file (`public/fonts`). Convert any OFL
+font once with `node tools/font-to-typeface.mjs in.ttf out.typeface`
+(needs `npm i --no-save opentype.js@1.3.4`; not a dependency). Holes
+and counters come from `Font.generateShapes`. `crease` sets the facet
+angle for normals.
 Keep each font's licence file beside it in `public/fonts`.
 
 ## 9. Reduced motion
@@ -131,7 +134,7 @@ over the fixed still.
 
 - Black canvas: open the console; check `public/hdr` loads (404s).
 - Slow: add `?quality=low`; if that is fast, the cost is glass or post.
-- Glyph missing: the font URL must be woff, ttf or otf; check Network.
+- Glyph missing: the typeface file must load (Network tab) and contain the char.
 - Type misaligned in Arabic: lines are declared, not measured; edit
   `copy.ts` so each line is short.
 - Software GL (no GPU, CI) gives 1 to 10 fps. Judge fps on real hardware.

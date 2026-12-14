@@ -3,7 +3,7 @@ import type { BufferGeometry } from 'three';
 import { glyphGeometry, loadFont, type GlyphOptions } from './extrudeGlyph';
 import { suspend } from './suspend';
 
-/** Suspends until the font loads, then returns the extruded geometry. */
+/** Suspends until the typeface file loads; returns the geometry. */
 export function useGlyph(
   url: string,
   char: string,

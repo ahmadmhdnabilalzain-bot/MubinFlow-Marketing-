@@ -12,10 +12,10 @@ const CHUNKS: Record<string, string> = {
   '@react-three/postprocessing': 'post',
   postprocessing: 'post',
   motion: 'motion',
-  'opentype.js': 'glyph',
 };
 
 export default defineConfig({
+  base: './',
   plugins: [react()],
   build: {
     target: 'es2022',

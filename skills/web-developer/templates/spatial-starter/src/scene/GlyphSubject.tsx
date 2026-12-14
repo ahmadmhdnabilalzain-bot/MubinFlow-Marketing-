@@ -7,7 +7,8 @@ import { useGlyph } from '../glyph/useGlyph';
 import { useTilt } from '../interaction/useTilt';
 import { isReducedMotion } from '../motion/reduced';
 
-export const GLYPH_FONT = '/fonts/glyph-display.woff';
+export const GLYPH_FONT =
+  `${import.meta.env.BASE_URL}fonts/glyph-display.typeface`;
 
 export function GlyphSubject({ char, position, size = 5, children }: {
   char: string;

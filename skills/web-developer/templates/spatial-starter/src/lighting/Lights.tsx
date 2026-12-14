@@ -11,7 +11,8 @@ import { isReducedMotion } from '../motion/reduced';
 
 const fwd = new Vector3();
 const aim = new Vector3();
-export const HDRI = '/hdr/studio_small_09_1k.hdr';
+export const HDRI =
+  `${import.meta.env.BASE_URL}hdr/studio_small_09_1k.hdr`;
 
 /** Spotlight that trails the pointer across a plane ahead of the camera. */
 export function PointerSpot({ distance = 7 }: { distance?: number }) {

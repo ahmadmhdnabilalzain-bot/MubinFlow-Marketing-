@@ -50,7 +50,7 @@ export function App() {
         </CanvasShell>
       </Suspense>
       <header className="nav">
-        <span className="brand">Studio</span>
+        <span className="brand">{copy.brand}</span>
         <nav>
           {copy.nav.map((label) => (
             <Magnetic key={label} href="#main" className="nav-link">

@@ -1,5 +1,6 @@
-// Placeholder copy. Replace per brief; keep lines short, because each
-// line is one masked row of the split-line reveal.
+// Replace every string per brief before shipping. Keep lines short: each
+// line is one masked row of the split-line reveal. Describe the real
+// subject in stillAlt.
 import type { Locale } from './types';
 
 interface StopCopy {
@@ -12,6 +13,7 @@ interface StopCopy {
 export interface Copy {
   stillAlt: string;
   skip: string;
+  brand: string;
   nav: string[];
   stops: StopCopy[];
   cta: string;
@@ -19,28 +21,27 @@ export interface Copy {
 
 export const COPY: Record<Locale, Copy> = {
   en: {
-    stillAlt: 'A crystal-glass ampersand lit from the side, floating in a '
-      + 'dark field of drifting metal fragments.',
+    stillAlt: 'Describe the composed still: subject, light, setting.',
     skip: 'Skip to content',
-    nav: ['Index', 'Contact'],
+    brand: 'Brand',
+    nav: ['Link one', 'Link two'],
     stops: [
-      { kicker: 'Arrive', lines: ['Light has', 'a shape.'], fit: -1 },
-      { kicker: 'Pass through', lines: ['Move through', 'the work.'],
-        fit: -1 },
-      { kicker: 'Land', lines: ['Make it', 'yours.'], fit: 1 },
+      { kicker: '01', lines: ['Headline', 'one.'], fit: -1 },
+      { kicker: '02', lines: ['Headline', 'two.'], fit: -1 },
+      { kicker: '03', lines: ['Headline', 'three.'], fit: 1 },
     ],
-    cta: 'Start a project',
+    cta: 'Action label',
   },
   ar: {
-    stillAlt: 'رمز "&" من الزجاج البلوري تضيئه إضاءة جانبية، يطفو في '
-      + 'فضاء داكن بين شظايا معدنية.',
+    stillAlt: 'صف الصورة الثابتة: الموضوع والضوء والمكان.',
     skip: 'انتقل إلى المحتوى',
-    nav: ['الفهرس', 'تواصل'],
+    brand: 'العلامة',
+    nav: ['رابط أول', 'رابط ثان'],
     stops: [
-      { kicker: 'الوصول', lines: ['للضوء', 'شكل.'], fit: -1 },
-      { kicker: 'العبور', lines: ['تحرّك عبر', 'العمل.'], fit: -1 },
-      { kicker: 'الاستقرار', lines: ['اجعله', 'لك.'], fit: 1 },
+      { kicker: '01', lines: ['العنوان', 'الأول.'], fit: -1 },
+      { kicker: '02', lines: ['العنوان', 'الثاني.'], fit: -1 },
+      { kicker: '03', lines: ['العنوان', 'الثالث.'], fit: 1 },
     ],
-    cta: 'ابدأ مشروعاً',
+    cta: 'نص الإجراء',
   },
 };
