@@ -2315,7 +2315,7 @@ page was opened.
 - title: Expanding Translations to More Languages (Reels)
 - publisher: Instagram Creators (Meta)
 - url: https://creators.instagram.com/blog/meta-ai-translations
-- published: updated 16 January
+- published: n.d.
 - retrieved: 2026-12-14
 - tier: P
 - supports: Meta AI voice translation and lip sync for reels, toggle

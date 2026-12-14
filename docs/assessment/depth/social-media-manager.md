@@ -26,11 +26,11 @@ Scores of the other files, lowest first:
 - 0>2 frameworks/ai-prompt-cards-social.md - Meta AI label rule unread
 - 0>3 frameworks/bilingual-posting.md - Arabic dub on Meta unread beyond page
 - 0>2 frameworks/content-matrix.md - no platform mix guidance exists
-- 0>2 frameworks/creator-scoring.md - TikTok marketplace page unread; permit terms not read
+- 0>2 frameworks/creator-scoring.md - TikTok marketplace page unread; permit
 - 0>2 frameworks/funnel-content.md - no platform funnel data read
 - 0>2 frameworks/localisation.md - no per-platform Arabic tool read
 - 0>3 frameworks/repurposing.md - TikTok and YouTube Shorts rules unread
-- 0>2 frameworks/staff-authored-content.md - LinkedIn employee posting rules unread
+- 0>2 frameworks/staff-authored-content.md - LinkedIn employee posting rules
 - library/f3/build-platform-presence.md: 0: no source, no Choosing, thin traps
 - library/f3/craft-a-short-post.md: 0: no vendor source, no Choosing, thin traps
 - library/f3/craft-fanar-optics.md: 0: no vendor source, no Choosing, thin traps
@@ -45,7 +45,7 @@ Scores of the other files, lowest first:
 - 0>2 playbooks/content-system-and-batching.md - other schedulers unread
 - playbooks/creator-and-ugc-programme.md: 0: no source, no Choosing, thin traps
 - 0>2 playbooks/listening-to-ideas.md - no vendor listening limits read
-- 0>2 playbooks/live-and-event-coverage.md - TikTok LIVE own page unread; bitrate table unread
+- 0>2 playbooks/live-and-event-coverage.md - TikTok LIVE own page unread;
 - playbooks/production-vendors-and-budget.md: 0: no source, no Choosing, thin tr
 - playbooks/repurposing-flywheel.md: 0: no vendor source, no Choosing
 - 0>2 playbooks/weekly-report.md - other platforms insight windows unread

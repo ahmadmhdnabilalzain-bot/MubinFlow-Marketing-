@@ -18,9 +18,9 @@ Deepened in unit D1 (before to after, re-scored after the edit):
 Scores of the other files, lowest first:
 
 - 0>2 frameworks/affected-families-script.md - no regulator guidance read
-- 0>2 frameworks/holding-statement.md - pin behaviour per platform from older source
+- 0>2 frameworks/holding-statement.md - pin behaviour per platform from older
 - frameworks/incident-conflicting-orders.md: 0: no source, no Choosing, thin tra
-- 0>2 frameworks/patient-enquiries-and-privacy.md - health regulator pages unread
+- 0>2 frameworks/patient-enquiries-and-privacy.md - health regulator pages
 - 0>2 frameworks/reply-faults.md - Facebook scope facts unread
 - 0>2 frameworks/voice-by-brand.md - no vendor voice guidance exists
 - library/j5/code-and-report-comments.md: 0: no source, no Choosing, thin traps
@@ -33,12 +33,12 @@ Scores of the other files, lowest first:
 - 0>2 playbooks/answer-questions.md - Google profile Q and A unread
 - 0>2 playbooks/handle-praise-and-mentions.md - TikTok repost rules unread
 - 0>2 playbooks/log-and-measure.md - tool export limits unread
-- 0>2 playbooks/pass-a-matter-up.md - official emergency numbers set at onboarding
+- 0>2 playbooks/pass-a-matter-up.md - official emergency numbers set at
 - 0>2 playbooks/run-a-comment-crisis.md - Facebook moderation page unread
 - 0>2 playbooks/run-an-advocate-programme.md - permit terms not read
 - 0>2 playbooks/triage-the-shift.md - Facebook Page inbox places unread
 - 0>2 playbooks/turn-comments-into-ideas.md - none further
-- 0>2 playbooks/write-reply-sets-and-holding-line.md - Arabic sets not sampled by readers here
+- 0>2 playbooks/write-reply-sets-and-holding-line.md - Arabic sets not sampled
 - frameworks/cover-budget-and-honest-figure.md: 1: no vendor source, no Choosing
 - frameworks/escalation-speed.md: 1: no vendor source, no Choosing
 - frameworks/holding-lines.md: 1: no vendor source, no Choosing
