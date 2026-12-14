@@ -34,7 +34,7 @@ number are in [the index](index.md).
   fps, p95 frame 33.4 ms.
 - Speed, phone emulation: 26.5 MB in 469 requests; LCP 304 ms, CLS 0.814; canvas
   0.
-- Reduced motion: 1 web animations still running with the setting on (script and
+- Reduced motion: 1 web animation still running with the setting on (script and
   canvas loops are not counted).
 - What makes it stand out: Lifestyle photography, not the car alone: people sell
   a luxury family car.

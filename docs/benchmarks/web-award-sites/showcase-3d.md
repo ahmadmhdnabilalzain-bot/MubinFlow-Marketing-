@@ -100,8 +100,7 @@ number are in [the index](index.md).
   not reported (software graphics).
 - Speed, phone emulation: 13.2 MB in 99 requests; LCP 536 ms, CLS 0.004; canvas
   1.
-- Reduced motion: n/a web animations still running with the setting on (script
-  and canvas loops are not counted).
+- Reduced motion: not measured; the second load with the setting on timed out.
 - What makes it stand out: Seasonal terrain textures (fall and summer file
   names) sell place and time of year; the ten-MB maps show GPU-compressed is not
   small.

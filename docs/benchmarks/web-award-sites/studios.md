@@ -173,7 +173,7 @@ number are in [the index](index.md).
   0.0 MB); FCP 1388 ms, LCP 1388 ms, CLS 0; one fixed screen; frame rate not
   reported (software graphics).
 - Speed, phone emulation: 1.6 MB in 27 requests; LCP 2292 ms, CLS 1; canvas 0.
-- Reduced motion: 1 web animations still running with the setting on (script and
+- Reduced motion: 1 web animation still running with the setting on (script and
   canvas loops are not counted).
 - What makes it stand out: A full custom engine in 0.2 MB of script; the loader
   counter is the brand moment.

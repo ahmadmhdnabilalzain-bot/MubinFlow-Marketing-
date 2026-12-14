@@ -68,8 +68,9 @@ Each page was opened with the pre-installed Playwright and Chromium
   The phone profile of noma.dk got a block page (status 403).
 - A raw fetch got 403 from two car makers while the browser loaded
   them: those two HTML checks are marked not read.
-- Home or landing pages only. A configurator behind a click was
-  not opened.
+- Home or landing pages only, one load each. The sites' robots files
+  were not read; no other path was requested. A configurator behind a
+  click was not opened.
 - Screenshots stayed in the scratch folder; none is committed.
 
 ## How to read one record

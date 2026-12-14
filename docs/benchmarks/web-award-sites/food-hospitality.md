@@ -16,7 +16,7 @@ number are in [the index](index.md).
   fps, p95 frame 16.7 ms.
 - Speed, phone emulation: 31.4 MB in 616 requests; LCP 972 ms, CLS 0.062; canvas
   0.
-- Reduced motion: 1 web animations still running with the setting on (script and
+- Reduced motion: 1 web animation still running with the setting on (script and
   canvas loops are not counted).
 - What makes it stand out: Voice does the work: copy and character art, no 3D. A
   modal on frame one is the cost.
@@ -50,7 +50,7 @@ number are in [the index](index.md).
   59.8 fps, p95 frame 16.7 ms.
 - Speed, phone emulation: not measured: the phone profile got a block page
   (status 403).
-- Reduced motion: 1 web animations still running with the setting on (script and
+- Reduced motion: 1 web animation still running with the setting on (script and
   canvas loops are not counted).
 - What makes it stand out: No 3D at all and the first action (reserve) is in the
   first screen; the weak part is unoptimised photos.
