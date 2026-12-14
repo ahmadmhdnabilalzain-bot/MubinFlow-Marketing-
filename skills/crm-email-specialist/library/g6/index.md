@@ -2,7 +2,7 @@
 
 Verified: 2026-12-13
 
-Twenty-one topic files, two playbooks, two worked examples and one
+Twenty topic files, three playbooks, two worked examples and one
 script. Each topic file holds what the best practitioner knows, each
 method as rule, start, depart and trap, a "Choosing" part, and a
 quality gate. Sources are S6100 to S6122 in the [sources](../../sources.md).
