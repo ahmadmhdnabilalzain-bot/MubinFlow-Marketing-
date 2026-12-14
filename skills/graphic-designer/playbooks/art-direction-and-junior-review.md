@@ -106,7 +106,11 @@ phone number compete (both 28 px). Layer 4: the pale yellow on cream is
 1.6:1. Notes: must fix the pair (darken to pass 4.5:1) and make the
 price the first read; should reduce to two sizes of type; could move
 the logo. Praise: the technician photo crop is strong. The Arabic set
-goes through the automated Arabic chain. The junior fixes; the log
+goes through the automated Arabic chain
+(run `skills/arabic-editor/scripts/text-hygiene.mjs`
+and `dialect-markers.mjs`; steps in
+`skills/arabic-editor/playbooks/run-the-arabic-gate.md`)
+. The junior fixes; the log
 records "hierarchy
 of two numbers" as the repeated fault.
 

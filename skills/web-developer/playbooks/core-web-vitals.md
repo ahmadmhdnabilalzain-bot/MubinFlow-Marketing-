@@ -212,6 +212,8 @@ Ranges seen on marketing pages; measure, do not promise. [judgment]
   rate, cost per lead) is steady or better. [judgment]
 - If a client-required script blocks the target, show its cost in
   milliseconds and let the operations-manager decide.
+- To measure in a sandbox, and to compute contrast ratios, follow
+  [measure in a sandbox](measure-in-sandbox.md).
 - Do not chase Lighthouse points: its weights favour blocking time,
   LCP and CLS (30%, 25%, 25% in version 10). [S4]
 

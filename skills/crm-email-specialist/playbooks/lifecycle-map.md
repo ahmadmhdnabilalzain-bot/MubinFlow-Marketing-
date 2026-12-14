@@ -103,7 +103,11 @@ country code or a guess.
 
 The agent writes the map and the briefs; Arabic subject lines and
 messages come from `copy-deliverable`. Any Arabic the agent drafts
-is never scheduled until the automated Arabic checks pass and are
+is never scheduled until the automated Arabic checks
+(run `skills/arabic-editor/scripts/text-hygiene.mjs`
+and `dialect-markers.mjs`; steps in
+`skills/arabic-editor/playbooks/run-the-arabic-gate.md`)
+pass and are
 logged (see the matrix in [email design](../frameworks/email-design.md));
 see
 [subject lines](../frameworks/subject-lines.md).
