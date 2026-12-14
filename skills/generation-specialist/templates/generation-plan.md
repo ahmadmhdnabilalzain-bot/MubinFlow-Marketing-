@@ -2,7 +2,7 @@
 
 One per generated piece, written after the `production-plan` is signed and
 before any asset is made. It stays inside the agency. Maker:
-`generation-specialist`; reviewers: `quality-reviewer`, `sound-designer`;
+`generation-specialist`; reviewer: `quality-reviewer`;
 signer: `creative-director`. The host allows a paid request only for an
 asset of a signed plan and within its estimate, so a plan that omits an
 asset cannot make it. Fill every field. Where something does not apply
@@ -20,8 +20,7 @@ block heading for heading.
 - Built from: `production-plan` v<n> (signed off, required); also
   `creative-brief`, `brand-guidelines`, `arabic-brand-sheet` v<n> where
   used
-- Reviews: `quality-reviewer`, and `sound-designer` for sound: agree |
-  change | object, YYYY-MM-DD
+- Reviews: `quality-reviewer`: agree | change | object, YYYY-MM-DD
 - Sign-off: `creative-director`, YYYY-MM-DD
 
 ## Assets

@@ -205,6 +205,12 @@ content that makes no such claim does not wait.
   work does meanwhile.
 - Fewer signed assessments than were chosen, or `cost-model` not
   signed: stop; do not send the reviewer a partial draft.
+- Ad spend (LEDGER 4hn) is the client's own budget, never in our
+  prices. At intake ask the monthly ad-spend figure and record it;
+  tell the client to keep that amount available on their card. The
+  quote shows it as its own line, "paid by the client to the
+  platform", apart from the fees. The client sees one "Connect"
+  button per integration and is asked nothing else.
 - The client's media budget is not stated: each tier's total is the
   sum of its lines; the ask includes the budget as a ceiling.
 - Two assessments name the same fix: one programme action, both

@@ -6,8 +6,7 @@
 - Status: signed off
 - Built from: `client-brief` v1, `measurement-plan` v1,
   `research-dossier` v1
-- Reviews: `creative-director`: agree, 2026-12-08;
-  `performance-lead`: agree, 2026-12-08
+- Reviews: `creative-director`: agree, 2026-12-08
 - Sign-off: `account-manager`, 2026-12-09
 - Client approval: Layla, founder, 2026-12-10, signed PDF in the client
   folder

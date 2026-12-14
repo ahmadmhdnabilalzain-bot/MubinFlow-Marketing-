@@ -19,8 +19,7 @@ bridge per scenario. At most three objectives.
 - Status: draft | in review | changes requested | signed off | released
 - Built from: `client-brief` v<n>, `measurement-plan` v1,
   `research-dossier` v<n>
-- Reviews: `creative-director`: agree | change | object, YYYY-MM-DD;
-  `performance-lead`: agree | change | object, YYYY-MM-DD
+- Reviews: `creative-director`: agree | change | object, YYYY-MM-DD
 - Sign-off: `account-manager`, YYYY-MM-DD
 - Approval: `managing-director`, YYYY-MM-DD
 - Client approval: name and role, YYYY-MM-DD, where the proof is
@@ -110,7 +109,8 @@ dependencies. One row each, each with a date.
 
 ## Hand-off
 | To | What they do next | By |
-`creative-director` and `performance-lead`: review (sections named).
+`creative-director`: review (sections named). `performance-lead`:
+budget and KPI sections for the optimisation plan.
 `marketing-analyst`: KPI tree to events, `measurement-plan` v2.
 `project-manager`: roadmap and plan. `social-media-manager`: calendar.
 `seo-specialist`, `ppc-specialist`, `cro-specialist` and

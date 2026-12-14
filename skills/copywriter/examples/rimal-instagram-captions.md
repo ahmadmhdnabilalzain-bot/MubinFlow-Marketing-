@@ -6,7 +6,7 @@
 - Status: in review
 - Built from: `creative-brief` v1, `creative-direction` v1, `content-calendar`
   v1
-- Reviews: `social-media-manager`: agree, 2026-12-06
+- Reviews: `arabic-editor`: agree, 2026-12-06
 - Sign-off: `creative-director`, Not known: date, set when the creative director
   signs off after review
 - Client approval: Not known: Layla, founder, requested with this deliverable;

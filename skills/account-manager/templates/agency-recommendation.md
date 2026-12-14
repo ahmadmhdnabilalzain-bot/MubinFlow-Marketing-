@@ -58,6 +58,13 @@ by the client: plain words. No result is guaranteed.
     after-connection (<the connection>) | not-yet.
 - Each action traces to an assessment opportunity id.
 
+## Ad spend (LEDGER 4hn)
+- Monthly ad spend: AED <figure the client gave at intake> a month,
+  paid by the client to the platform. Never in a tier's price or
+  total; a separate line apart from the fees.
+- One line: keep that amount available on your card; after you
+  Connect, we spend up to it and never above it.
+
 ## Tiers
 - Lean: content AED <sum> a month; boosting AED <sum> a month. Holds
   actions: <which>. Leaves out: <what>.

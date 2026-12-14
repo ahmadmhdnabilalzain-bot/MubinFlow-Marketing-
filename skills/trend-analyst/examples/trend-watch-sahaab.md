@@ -4,8 +4,7 @@
 - Version: v4, 2027-01-10
 - Author: `trend-analyst`
 - Status: signed off
-- Built from: `research-dossier` v2; `content-calendar` v5;
-  `trend-watch` v3
+- Built from: `research-dossier` v2; `trend-watch` v3
 - Reviews: `marketing-strategist`: change, 2027-01-10
 - Sign-off: `account-manager`, 2027-01-11
 
