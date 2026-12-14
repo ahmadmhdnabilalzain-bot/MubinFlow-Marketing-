@@ -158,6 +158,16 @@ the launch or change date, and the question being asked.
 - Google may translate a result's title link and snippet into 21
   languages, Arabic and English among them; the page opens through
   machine translation and Google hosts no translated page [S32604].
+- The 21 (page updated 2025-12-10; read again 2026-12-14) [S38920]:
+  Arabic, Bengali, English, French, German, Gujarati, Hindi,
+  Indonesian, Kannada, Korean, Malayalam, Marathi, Persian,
+  Portuguese, Spanish, Tamil, Telugu, Thai, Turkish, Urdu,
+  Vietnamese. Available on mobile and desktop. Not on the list:
+  Hebrew, Russian, Japanese, Chinese and Italian; a page in those
+  languages is not translated into a listed one by this feature.
+- Check: a UAE reader on Arabic, English, Hindi, Urdu, Malayalam,
+  Tamil or Bengali settings can meet a translated result; name the
+  language before you read the impressions.
 - Measure it with the Search appearance filter in the Performance
   report; do not add it to ordinary clicks without saying so [S32604].
 - Control: nothing to opt in; `notranslate` opts out of every Google

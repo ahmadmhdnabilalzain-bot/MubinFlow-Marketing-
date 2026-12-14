@@ -1,7 +1,7 @@
 # Video metadata messages: AI usage and signing
 
 Verified: 2026-12-14 against H.274 (V4) (01/2026) and H.265 (V11)
-(01/2026) [S35806][S35807]
+(01/2026) [S35806][S35807][S38904]
 
 Read when a client, platform or compliance note asks to mark a video
 as "not for AI training", or to carry a signed origin in the video
@@ -53,19 +53,49 @@ of AI use [S35806]. Values of `aurr_restriction` (Table 35) [S35806]:
 Three messages let a decoder check that coded video came from the
 content provider named in a certificate [S35806]:
 
-- Initialisation (DSCI): hash method, where the key comes from, a
-  content UUID. Hash types: 0 SHA-1, 1 SHA-224, 2 SHA-256, 3 SHA-384,
-  4 SHA-512, 5 SHA-512/224, 6 SHA-512/256 (FIPS 180-4) [S35806]. A
-  signature algorithm to FIPS 186-5 is suggested [S35806].
-- It is required in each random access or gradual refresh access unit
-  of the stream where it is used, and comes before the signed units
-  [S35806].
-- Key source: either a trust record (ISO/IEC 21617-1) whose last
-  manifest holds one hard-binding data hash assertion labelled
-  `c2pa.hash.data`, or a direct certificate URI (register index 0 to
-  1 023) [S35806].
-- Selection (DSCS) marks which units belong to which verification
-  substream; verification (DSCV) carries the signatures [S35806].
+- Initialisation (DSCI, `digitally_signed_content_initialization`)
+  [S38904]. Fields in order: `dsci_id` u(8); `dsci_hash_method_type`
+  u(8); `dsci_key_retrieval_mode_idc` ue(v) (0 trust record, 1
+  certificate; above 1 the decoder ignores the DSCI and its DSCS and
+  DSCV); `dsci_use_key_register_idx_flag` and `dsci_key_register_idx`
+  (0 to 1 023) when mode 1; `dsci_content_uuid_present_flag` and
+  `dsci_content_uuid` u(128) (must be present when mode is 0);
+  `dsci_num_verification_substreams_minus1` (0 to 255);
+  `dsci_ref_substream_flag[i][j]`;
+  `dsci_vss_implicit_association_mode_flag`;
+  `dsci_signed_content_start_flag`; `dsci_sei_signing_flag`;
+  `dsci_key_source_uri` (IETF STD 66 URI).
+- Hash types (Table 34): 0 SHA-1 (block 512, digest 160), 1 SHA-224
+  (512, 224), 2 SHA-256 (512, 256), 3 SHA-384 (1 024, 384), 4
+  SHA-512 (1 024, 512), 5 SHA-512/224 (1 024, 224), 6 SHA-512/256
+  (1 024, 256); FIPS 180-4. Other values are reserved and the
+  decoder ignores the DSCI [S38904]. A signature algorithm to FIPS
+  186-5 is suggested [S38904].
+- Rules: a DSCI with a given `dsci_id` is present in each IRAP or
+  gradual-refresh access unit of the stream where it is used; it
+  precedes all verification inclusion NAL units in its unit; at most
+  one per `dsci_id` per access unit [S38904]. It applies to the
+  verification period: from its access unit until the next DSCI with
+  the same id [S38904].
+- Key source: mode 0, a trust record (ISO/IEC 21617-1) whose last
+  manifest holds exactly one hard-binding data hash assertion
+  labelled `c2pa.hash.data`, with its exclusion range matching the
+  `dsci_key_source_uri` bytes; mode 1, a certificate URI, or a
+  register of certificates and an index [S38904].
+- `dsci_signed_content_start_flag` must be 1 for the first DSCI of an
+  id, after a gap in DSCI units, or after a DSCV with the end flag;
+  then the running digest starts afresh [S38904].
+- Digest initialisation: at each DSCI one digest per substream
+  starts, as FIPS 180-4 sets for the hash type; each digest runs over
+  the concatenated member NAL units in decoding order, in blocks
+  that may span NAL units [S38904].
+- Selection (DSCS, `digitally_signed_content_selection`): two u(8)
+  fields, `dscs_id` and `dscs_verification_substream_id`; it follows
+  the DSCI of the same unit and assigns the unit to a substream
+  [S38904]. With no DSCS in a unit the id is inferred: 0 when
+  implicit association is 0; otherwise MaxNumSubLrs x LayerId +
+  SubLrId [S38904]. No DSCI for an id means no DSCS for it.
+- Verification (DSCV) carries the signatures [S38904].
 
 ## Rules for a grade-pass
 

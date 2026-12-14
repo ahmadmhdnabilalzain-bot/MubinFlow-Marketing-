@@ -72,6 +72,22 @@ it and block the admin. Blocking high volumes of unknown messages is a
 separate advanced setting; it could catch a genuine first message, so
 leave it off for a number that takes new enquiries [S19305][judgment].
 
+Block Users API (Cloud API, Meta page updated 2026-06-26) [S38941]:
+`POST /<API_VERSION>/<PHONE_NUMBER_ID>/block_users`, `DELETE` to
+unblock, `GET` (`limit`, `after`, `before`) to list; synchronous.
+- Only a user who messaged the business in the last 24 hours can be
+  blocked; another WhatsApp account cannot.
+- 1,000 users per request; blocklist capped at 64,000.
+- Errors: `139100` some or all failed (read `failed_users`); `139101`
+  list full; `139102` list changed during paging (version_id);
+  `139103` internal, retry; `130429` rate limit (too many numbers or
+  requests); `131021` own number; `131047` no message in 24 hours or
+  not a valid user; `100` for a BSUID in `user` or an empty entry.
+- Identify by `user` (phone) or `user_id` (BSUID); phone wins if both.
+- Rule: block after the Account Manager's yes (checklist), save the
+  evidence first, and log the blocked IDs; a blocked person cannot be
+  messaged and cannot see the business online.
+
 Failure modes: greeting expected after 14 days but a chat is recent;
 hours unset so the away schedule never fires; quick replies lost on
 delete; personal number used; away message with no time;

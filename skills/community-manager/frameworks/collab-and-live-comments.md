@@ -32,6 +32,16 @@ or after an Instagram Live. The rungs of action are in the
    be sent any more; hide stays unsupported on live media. [S32402]
    [S32403]
 
+Endpoints, owner only (Meta page updated 2026-12-08) [S38942]:
+`POST /<IG_COMMENT_ID>` hides or unhides; `DELETE /<IG_COMMENT_ID>`
+deletes; `POST /<IG_MEDIA_ID>` disables or enables comments;
+`POST /<IG_COMMENT_ID>/replies` replies. Permissions: `instagram_
+manage_comments` (Facebook Login) or `instagram_business_manage_
+comments` (Instagram Login). An accepted collaborator reads through
+`GET /<IG_USER_ID>/collaborative_media_comments` (not with Instagram
+Login) and cannot moderate [S38942]. Boosted post: reads include
+comments on the ad media too [S38942].
+
 ## Who does what on a collab post
 
 | Role | Read | Reply | Hide | Delete |

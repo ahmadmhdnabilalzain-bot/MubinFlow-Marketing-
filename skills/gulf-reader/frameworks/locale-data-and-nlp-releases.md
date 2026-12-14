@@ -33,6 +33,23 @@ you quote one as current.
    Arabic abbreviation is `هـ` [S33403]. Write the era sign only
    with a Hijri date, and spell it as the sheet does.
 
+5. Era code history (supplementalData.xml of each release, read
+   2026-12-14) [S38931]:
+   - Releases 36 to 42: islamic eras carry no `code`; era 0 starts
+     `622-7-15` [S38931].
+   - Releases 43 to 47: era 0 carries `code="islamic"` (or the
+     calendar's own name, such as `islamic-umalqura`) with
+     `aliases="ah"`; start still `622-7-15` (islamic-civil in 47:
+     `622-7-16`) [S38931].
+   - Release 48 (read: 48 and 49 alike): codes `ah` (era 0) and `bh`
+     (era 1); start `622-07-19`, end of `bh` `622-07-18`;
+     islamic-tbla one day earlier (`622-07-18`; `bh` ends
+     `622-07-17`) [S38931].
+   - Rule: an era string read from a tool older than release 48 may
+     show the calendar name, not `ah`; a start day of 15 or 16 July
+     is the old table. Name the CLDR release beside any era code in
+     a finding. Release 43 was the first read with a code.
+
 ## One source for a Hijri string
 
 Method: a Hijri date in copy has one source: the announcing
@@ -57,6 +74,16 @@ computed, not announced: remove the day or hold to the announcement.
   classical 6 GB and 847 million [S33407]. Dialectal text is about
   a third of the Mix corpus and covers many dialects: a model score
   on a Gulf line is weak evidence.
+
+- Gumar (NYU Abu Dhabi): more than 112 million words in about 1 200
+  documents, Gulf Arabic internet novels (the 2016 paper said 110
+  million) [S38930]. Its "Gulf" is the GCC, the genre is romance and
+  drama written by anonymous authors for a mostly young female
+  readership [S38930]. The manually annotated subset, Emirati Arabic,
+  is 200 000 words from eight of the novels (research licence)
+  [S38930]. Rule: 112 million words of novels show that a word was
+  written; they never show it is current or that a brand may use it.
+  Cite the size with its date.
 
 ## Normalisation is mechanical, except for yeh
 

@@ -29,7 +29,20 @@ The finished report, the editor's reply if any, the signed-off sheet.
    piece. Tell the editor the entry and the reason; the editor raises
    it with the Creative Director. Done when the doubt is raised, not
    when it is answered.
-6. **Something the text cannot settle.** Name it for the Account
+6. **A systemic finding** (one fault on three or more lines or
+   pieces, or traced to a sheet entry, a template or a tool). The
+   brief for this pack names no separate register, so file it in the
+   routes above [judgment]: (a) one finding at the top of the report,
+   marked "pattern", with every line listed and the level of the
+   worst line; (b) the editor receives it as a rule change, not as
+   line fixes; (c) if it comes from a sheet entry, send it by step 5;
+   (d) level 1 to 3 also goes to the Creative Director the same day
+   by step 2; (e) the Cleared section names what was checked for it.
+   Done when the pattern is one finding, not a stack of equal ones.
+   Worked case: five posts of a season use `يا هلا` in a condolence
+   line from one template: one pattern finding, five lines listed,
+   level of the worst, route to the editor and to the director.
+7. **Something the text cannot settle.** Name it for the Account
    Manager: the line, its gloss, the audience, the reason. The
    system rewrites it out or leaves it out and tells the client. Done
    when that note is complete enough to send as it stands.

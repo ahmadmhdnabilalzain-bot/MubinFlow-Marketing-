@@ -36,3 +36,7 @@ Run before each moderation action. Stop at the first item that fails.
    suffix, exception and exact-match checks, with the result in the log.
 5. Is a send or hide sent again after a timeout? Read the thread first;
    same key, same body ([retries](../frameworks/idempotency-and-retries.md)).
+6. Is it a block through the WhatsApp API? Only people who wrote in the
+   last 24 hours; 1,000 per request; list cap 64,000; read
+   `failed_users` for each error ([block API](
+   ../library/j5/whatsapp-business-setup.md)).

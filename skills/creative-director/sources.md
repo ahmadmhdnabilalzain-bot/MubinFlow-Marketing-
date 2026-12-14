@@ -1408,3 +1408,47 @@
 - tier: P
 - supports: CRF range and default per codec; default codec by file
   extension; audio codec and container combinations; AV1 limits
+
+## S38910
+- title: UAE Design System 4.0.4, Layout and spacing; Colour system
+- publisher: TDRA
+- url: https://designsystem.gov.ae/guidelines/layout-and-spacing
+- published: 2026
+- retrieved: 2026-12-14
+- tier: P
+- supports: (also the colour page, designsystem.gov.ae/guidelines/colour)
+  breakpoints, container padding and maximum, 6-column grid,
+  gutter, spacing scale, primary and secondary defaults, ministry and
+  authority palette rules, AE Gold component rule, gradient and
+  pattern rules, contrast ratios
+
+## S38911
+- title: UAE Design System, Accessibility guideline (national policy
+  summary, Annex 1 feature table)
+- publisher: TDRA
+- url: https://designsystem.gov.ae/guidelines/accessibility
+- published: 2026
+- retrieved: 2026-12-14
+- tier: P
+- supports: policy scope, articles 1, 3, 4, 6, 8, 10 to 12 and 14,
+  Digital Government Enablers Indicators review, sign language
+  feature mapped to WCAG 1.2.6; the policy PDF itself not opened
+
+## S38912
+- title: National Digital Accessibility Policy (u.ae page)
+- publisher: UAE Government portal
+- url: https://u.ae/en/about-the-uae/strategies-initiatives-and-awards/policies/government-services-and-digital-transformation/national-digital-accessibility-policy
+- published: 2025-05-06
+- retrieved: 2026-12-14
+- tier: P
+- supports: scope of the policy; the PDF link could not be fetched
+
+## S38913
+- title: Understanding Success Criterion 1.2.6 Sign Language
+  (Prerecorded), WCAG 2.2
+- publisher: W3C
+- url: https://www.w3.org/WAI/WCAG22/Understanding/sign-language-prerecorded.html
+- published: 2023
+- retrieved: 2026-12-14
+- tier: P
+- supports: wording of 1.2.6; techniques G54 and G81
