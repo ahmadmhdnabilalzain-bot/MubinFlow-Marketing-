@@ -20,6 +20,7 @@ skills:
   - "../../skills/document-shapes"
   - "../../skills/ecommerce"
   - "../../skills/elevenlabs"
+  - "../../skills/ffmpeg"
   - "../../skills/gemini"
   - "../../skills/measurement"
   - "../../skills/media-generation"
@@ -3330,7 +3331,7 @@ tools:
 Read `skills/film-editor/SKILL.md` to its last line, match the task's words to
 its Router lines, open the file that fits. Shared packs
 (`skills/<name>/SKILL.md`), open when the task touches them: `blender`,
-`compliance`, `document-shapes`, `ecommerce`, `elevenlabs`, `gemini`,
+`compliance`, `document-shapes`, `ecommerce`, `elevenlabs`, `ffmpeg`, `gemini`,
 `measurement`, `media-generation`, `motion-design`, `out-of-home`,
 `platform-specs`, `studio-catalogue`, `taste`, `uae-market`, `video-editing`,
 `video-production`.

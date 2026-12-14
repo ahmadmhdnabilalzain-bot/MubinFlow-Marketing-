@@ -34,10 +34,8 @@ searches, not from every line.
   playbooks/funnel-analysis.md)
 - Conversion counting and event definitions: held
   (frameworks/conversion-counting.md)
-- Segmentation and cohort reading: thin (playbooks/funnel-analysis.md). No
-  segment-by-segment method (device, source, new versus returning)
-- Site search and navigation analysis: missing. Nothing on internal search logs
-  or menu paths
+- Segmentation and cohort reading: held (library/f5/segmentation.md)
+- Site search and navigation analysis: held (library/f5/site-search-analysis.md)
 **Qualitative**
 - Heuristic evaluation: held (playbooks/heuristic-evaluation.md)
 - Session replay, heatmaps and privacy: held
@@ -45,14 +43,16 @@ searches, not from every line.
 - User research and interviews: held (playbooks/user-research.md,
   usability-tests-and-interviews.md)
 - Surveys and on-page polls: held (frameworks/survey-design.md)
-- Card sorting and tree testing: missing. Not taught (web-developer holds one
-  tool line)
-- Jobs-to-be-done and customer language mining: missing. No JTBD interviews or
-  review mining method
-- Five-second and first-click tests: missing. Not taught
+- Card sorting and tree testing: held
+  (library/f5/card-sorting-and-tree-tests.md)
+- Jobs-to-be-done and customer language mining: held
+  (library/f5/jtbd-and-language-mining.md)
+- Five-second and first-click tests: held
+  (library/f5/first-click-and-five-second.md)
 **Frameworks**
-- Research-led CRO model (ResearchXL, Speero): thin (playbooks/cro-audit.md).
-  Audit exists; no named research-to-hypothesis model
+- Research-led CRO model (ResearchXL, Speero): held
+  (library/f5/research-led-model.md,
+  library/f5/research-sprint.md)
 - Behaviour models and evidence limits: held
   (frameworks/behaviour-models-and-evidence.md)
 - Benchmarks and lead quality: held (frameworks/benchmarks-and-lead-quality.md)
@@ -77,17 +77,19 @@ searches, not from every line.
   tables
 - Variance reduction (CUPED) and sample-ratio checks: thin
   (frameworks/test-statistics.md). Few lines; no worked sample-ratio diagnosis
-- Multivariate and multi-armed bandit tests: missing. Not taught
+- Multivariate and multi-armed bandit tests: held
+  (library/f5/multivariate-and-bandits.md)
 - Low-traffic tactics: held (playbooks/low-traffic-pages.md)
 - Marketplace, interference and switchback tests: held
   (frameworks/marketplace-and-interference-tests.md)
 - SEO split tests: held (frameworks/seo-split-tests.md)
 **Engineering**
-- A/B platform set-up and flicker control: thin (tools.md). Tool list; no
-  flicker, caching or CDN-edge test set-up
-- Server-side and feature-flag experimentation: thin (tools.md). Two lines
-- QA of an experiment before launch: thin (checklists/pre-handoff.md). No test
-  QA script across devices and consent states
+- A/B platform set-up and flicker control: held (library/f5/test-engineering.md)
+- Server-side and feature-flag experimentation: held
+  (library/f5/feature-flags.md,
+  library/f5/growthbook-setup.md)
+- QA of an experiment before launch: held (library/f5/experiment-qa.md,
+  library/f5/test-build-and-launch.md)
 - Test readout review: held (checklists/test-readout-review.md)
 
 ### Pages
@@ -96,9 +98,7 @@ searches, not from every line.
   templates/landing-page-spec.md)
 - Message match and first screen: held
   (frameworks/message-match-and-first-screen.md)
-- Ad-to-page scent by channel: thin
-  (frameworks/message-match-and-first-screen.md). One framework; no per-channel
-  (search, social, WhatsApp) rules
+- Ad-to-page scent by channel: held (library/f5/channel-scent.md)
 - Calls to action: held (frameworks/calls-to-action.md)
 - Forms and lead flows: held (frameworks/form-design-evidence.md,
   playbooks/forms-and-lead-flows.md)
@@ -107,11 +107,11 @@ searches, not from every line.
 - Microcopy and UX writing: held (frameworks/microcopy-and-ux-writing.md)
 - Offers, urgency and dark patterns: held
   (frameworks/offers-and-dark-patterns.md)
-- Pricing page design and price presentation: missing. No anchoring, decoy,
-  tiers or price-display tests
-- Headline and value-proposition craft: thin (examples only). No headline method
-  or value-proposition canvas
-- Video and rich media on pages: missing. No video-on-page test rules
+- Pricing page design and price presentation: held
+  (library/f5/pricing-page-tests.md)
+- Headline and value-proposition craft: held
+  (library/f5/headline-and-value-prop.md)
+- Video and rich media on pages: held (library/f5/video-on-page.md)
 - Pop-ups, overlays and prompts: held (frameworks/prompts-and-overlays.md)
 - Gated content decisions: held (frameworks/gated-content-decisions.md)
 - Page speed and mobile: held (frameworks/page-speed-and-mobile.md)
@@ -125,14 +125,13 @@ searches, not from every line.
 - Store conversion (product page, cart, checkout): held
   (playbooks/store-conversion.md, ecommerce/checkout.md)
 - Wallets, BNPL and cash on delivery: held (frameworks/wallet-and-bnpl-tests.md)
-- Category, search and merchandising: thin (ecommerce/store-structure.md). No
-  merchandising or filter-and-sort tests
+- Category, search and merchandising: held (library/f5/merchandising-tests.md)
 - Cart recovery and post-purchase flows: thin (ecommerce/retention.md). Recovery
   by email, not by on-site design
-- Shipping thresholds and delivery messaging: thin
-  (frameworks/business-models-compared.md). One line; no threshold tests
-- Subscription and repeat-purchase flows: thin (ecommerce/retention.md). No
-  subscription page tests
+- Shipping thresholds and delivery messaging: held
+  (library/f5/shipping-and-delivery-messaging.md)
+- Subscription and repeat-purchase flows: held
+  (library/f5/subscription-flows.md)
 **Other models**
 - Lead generation and appointment flows: held
   (playbooks/forms-and-lead-flows.md)
@@ -188,8 +187,8 @@ depth.
 - Hotjar, Contentsquare. Usable: owner. Depth: thin. Paid
 - Optimizely, VWO, AB Tasty, Convert. Usable: owner. Depth: thin. Paid; Google
   Optimize is closed
-- GrowthBook (open-source experimentation). Usable: yes. Depth: missing. Open
-  source, self-hosted
+- GrowthBook (open-source experimentation). Usable: yes. Depth: held
+  (library/f5/growthbook-setup.md). Open source, self-hosted
 - Statsig, PostHog (free tiers). Usable: yes. Depth: missing. Feature flags and
   tests
 - PageSpeed Insights, Lighthouse, WebPageTest. Usable: yes. Depth: held. Free

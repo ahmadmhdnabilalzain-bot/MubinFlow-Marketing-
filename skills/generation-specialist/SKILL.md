@@ -239,12 +239,12 @@ Templates, checklists, examples:
 - [UAE angle](uae.md); [tools](tools.md): driving Higgsfield;
   [sources](sources.md): a fact.
 
-Shared: [media-generation](../media-generation/SKILL.md),
-[video-production](../video-production/SKILL.md),
+Shared: [media](../media-generation/SKILL.md),
+[production](../video-production/SKILL.md),
 [motion-design](../motion-design/SKILL.md), [blender](../blender/SKILL.md),
-[higgsfield](../higgsfield/SKILL.md), [gemini](../gemini/SKILL.md),
-[elevenlabs](../elevenlabs/SKILL.md), [compliance](../compliance/SKILL.md),
-[platform-specs](../platform-specs/SKILL.md),
-[uae-market](../uae-market/SKILL.md). Load [taste](../taste/SKILL.md)
-when making or checking work.
+[ffmpeg](../ffmpeg/SKILL.md), [higgsfield](../higgsfield/SKILL.md),
+[gemini](../gemini/SKILL.md), [elevenlabs](../elevenlabs/SKILL.md),
+[compliance](../compliance/SKILL.md), [specs](../platform-specs/SKILL.md),
+[uae-market](../uae-market/SKILL.md). Load [taste](../taste/SKILL.md) when
+making or checking work.
 - Cities, environments: [playbook](../blender/playbook-city-and-environment.md)

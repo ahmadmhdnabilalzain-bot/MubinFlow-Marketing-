@@ -61,30 +61,28 @@ searches, not from every line.
 - Instagram feed, Reels, Stories, broadcast channels: held
   (playbooks/platform-instagram.md, frameworks/ranking-signals.md,
   reels-scorecard.md)
-- Facebook pages, groups and events: thin (playbooks/platform-facebook.md). No
-  Groups admin, moderation tools or Events; page roles thin
+- Facebook pages, groups and events: held
+  (library/f3/facebook-groups-and-events.md; playbooks/platform-facebook.md)
 - Threads: held (playbooks/platform-threads.md)
-- Meta Business Suite, portfolios and roles: thin (tools.md,
-  platform-facebook.md). One mention each; no asset, role and permission map
+- Meta Business Suite, portfolios and roles: held
+  (library/f3/meta-business-suite-map.md)
 - WhatsApp Business app, API and Channels: held (playbooks/platform-whatsapp.md,
   community-manager frameworks)
 **TikTok**
 - TikTok organic ranking, search and formats: held
   (playbooks/platform-tiktok.md)
-- TikTok Shop and LIVE gifts: thin (playbooks/platform-tiktok.md). Two lines; no
-  UAE availability, seller set-up or LIVE rules
+- TikTok Shop and LIVE gifts: held (library/f3/tiktok-shop-and-live.md)
 **YouTube**
 - Long form, Shorts, community, packaging: held (playbooks/platform-youtube.md)
 **LinkedIn**
-- Pages, personal profiles, newsletters, document posts: thin
-  (playbooks/platform-linkedin.md). Newsletters, document posts, employee
-  advocacy not covered
+- Pages, personal profiles, newsletters, document posts: held
+  (library/f3/platform-linkedin-depth.md; playbooks/platform-linkedin.md)
 **X**
-- Posting, lists, communities, Spaces: thin (playbooks/platform-x.md).
-  Communities, Spaces, premium features missing
+- Posting, lists, communities, Spaces: held (library/f3/platform-x-depth.md;
+  playbooks/platform-x.md)
 **Snapchat**
-- Spotlight, Stories, lenses: thin (playbooks/platform-snapchat.md). Lens design
-  and Lens Studio not taught
+- Spotlight, Stories, lenses: held (library/f3/snap-lenses.md;
+  playbooks/platform-snapchat.md)
 **Pinterest**
 - Pins, boards, Pinterest SEO: held (playbooks/platform-pinterest.md)
 **Local**
@@ -96,32 +94,28 @@ searches, not from every line.
 ### Content
 **Formats**
 - Hooks and the first three seconds: held (frameworks/hooks.md)
-- Short-form video structure and pacing: thin
-  (frameworks/retention-engineering.md, video-production/structure.md). No
-  beat-level pacing models per format
+- Short-form video structure and pacing: held (library/f3/pacing-models.md;
+  frameworks/retention-engineering.md)
 - Carousels and cover craft: held (playbooks/carousel-and-thumbnail-brief.md)
 - Stories sequences and stickers: held (playbooks/stories.md)
 - Live streaming and event coverage: thin
   (playbooks/live-and-event-coverage.md). No per-platform live settings, encoder
   set-up or moderation desk
 - Series and recurring formats: held (frameworks/series.md)
-- Podcast and audio clips: thin (playbooks/repurposing-flywheel.md). Only
-  repurposing lines; no video-podcast or audio-clip method
+- Podcast and audio clips: held (library/f3/audio-clips.md)
 **Craft**
-- Captions and copy for social: thin (frameworks/hooks.md, localisation.md).
-  Copy depth sits in the copywriter pack; no caption-length and line-break rules
-  per platform
+- Captions and copy for social: held (library/f3/caption-rules.md;
+  frameworks/hooks.md, localisation.md)
 - Bilingual posting rules: held (frameworks/bilingual-posting.md)
-- Storytelling and narrative arcs for feed: missing. No story structure for
-  short video or serial posts
-- Humour, memes and culture-jacking: thin (frameworks/trend-forecasting.md). One
-  line; no risk rules or meme-fit test
+- Storytelling and narrative arcs for feed: held (library/f3/story-arcs.md)
+- Humour, memes and culture-jacking: held (library/f3/humour-and-memes.md;
+  frameworks/trend-forecasting.md)
 - Trend monitoring and participation: held (playbooks/trend-monitoring.md,
   frameworks/trend-forecasting.md)
 - Repurposing and the content flywheel: held (playbooks/repurposing-flywheel.md,
   frameworks/repurposing.md)
-- Accessibility on social: thin (playbooks/produce-video-and-graphic.md). Alt
-  text and captions mentioned; no per-platform accessibility settings
+- Accessibility on social: held (library/f3/accessibility-settings.md;
+  playbooks/produce-video-and-graphic.md)
 - Video direction and on-camera coaching: held (playbooks/direct-the-video.md,
   on-camera-direction.md)
 - AI-assisted content and its labelling: held (frameworks/ai-production.md,

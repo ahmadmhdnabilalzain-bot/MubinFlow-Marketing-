@@ -12,24 +12,23 @@ Continues crm-email-specialist.md.
   `crm-email-specialist/playbooks/crm-setup-clean.md`
 - Lead source taxonomy and UTMs in CRM: **held**.
   `crm-email-specialist/frameworks/lead-source-taxonomy.md`
-- HubSpot, Zoho, Salesforce in the UAE: **thin**.
-  `crm-email-specialist/frameworks/crm-platforms-uae.md` (155 lines for three
-  CRMs); no object, property, workflow and permission reference per platform
+- HubSpot, Zoho, Salesforce in the UAE: **held**.
+  `crm-email-specialist/library/g6/hubspot-reference.md`
+  `crm-email-specialist/library/g6/zoho-reference.md`
+  `crm-email-specialist/library/g6/salesforce-reference.md`
 - Klaviyo, Mailchimp, Braze, MoEngage: **held**.
   `crm-email-specialist/frameworks/platform-klaviyo-mailchimp.md`,
   `platform-braze-moengage.md`
 - Platform migration: **held**.
   `crm-email-specialist/playbooks/platform-migration.md`
-- Workflow automation and integrations (Zapier, webhooks): **missing**. No
-  Zapier, Make, n8n and webhook integration method
-- Customer data platforms and identity: **thin**.
-  `crm-email-specialist/frameworks/platform-braze-moengage.md`; no identity
-  resolution and CDP method
+- Workflow automation and integrations (Zapier, webhooks): **held**.
+  `crm-email-specialist/library/g6/integrations.md`
+- Customer data platforms and identity: **held**.
+  `crm-email-specialist/library/g6/identity-and-cdp.md`
 - Conversion feedback to ad platforms: **held**.
   `crm-email-specialist/frameworks/conversions-to-ad-platforms.md`
-- Sales enablement and pipeline reporting: **thin**.
-`crm-email-specialist/frameworks/sales-marketing-sla.md`; no pipeline-stage and
-  forecast reporting
+- Sales enablement and pipeline reporting: **held**.
+  `crm-email-specialist/library/g6/pipeline-reporting.md`
 - Data privacy, consent and preferences: **held**.
   `crm-email-specialist/playbooks/consent-and-preferences.md`,
   `frameworks/privacy-duties.md`
@@ -41,15 +40,13 @@ Continues crm-email-specialist.md.
 
 - Lifecycle reporting and cohorts: **held**.
   `crm-email-specialist/playbooks/lifecycle-report.md`
-- Revenue per recipient and attribution: **thin**.
-  `crm-email-specialist/playbooks/reporting-optimisation.md`; no revenue
-  attribution and last-touch rules for email
+- Revenue per recipient and attribution: **held**.
+  `crm-email-specialist/library/g6/email-attribution.md`
 - Send-log reconciliation: **held**
   (`crm-email-specialist/playbooks/send-log-reconciliation.md`,
   `measurement/SKILL.md`, `document-shapes/optimisation-plan.json`)
-- Incrementality and holdout testing: **thin**.
-  `crm-email-specialist/frameworks/testing-small-lists.md`; holdout design for
-  flows not worked
+- Incrementality and holdout testing: **held**.
+  `crm-email-specialist/library/g6/flow-holdouts.md`
 - Benchmarks for UAE sectors: **thin**. `measurement/benchmarks.md`; no UAE
   email, WhatsApp and SMS benchmark table
 - Governance, mentoring and review: **held**.

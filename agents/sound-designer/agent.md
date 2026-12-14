@@ -18,6 +18,7 @@ skills:
   - "../../skills/document-shapes"
   - "../../skills/ecommerce"
   - "../../skills/elevenlabs"
+  - "../../skills/ffmpeg"
   - "../../skills/measurement"
   - "../../skills/media-generation"
   - "../../skills/platform-specs"
@@ -3317,9 +3318,9 @@ tools:
 Read `skills/sound-designer/SKILL.md` to its last line, match the task's words
 to its Router lines, open the file that fits. Shared packs
 (`skills/<name>/SKILL.md`), open when the task touches them: `blender`,
-`compliance`, `document-shapes`, `ecommerce`, `elevenlabs`, `measurement`,
-`media-generation`, `platform-specs`, `taste`, `uae-market`, `video-editing`,
-`video-production`.
+`compliance`, `document-shapes`, `ecommerce`, `elevenlabs`, `ffmpeg`,
+`measurement`, `media-generation`, `platform-specs`, `taste`, `uae-market`,
+`video-editing`, `video-production`.
 
 Then open the playbook for this task type (the Router line that names it) before
 any framework or checklist; frameworks support a playbook, they do not replace

@@ -234,3 +234,6 @@ Checklists and context:
 - [Sources](sources.md): read to open the source behind a tag.
 - For product page variants, store tests and onboarding drop-off, read
   [app-marketing](../app-marketing/SKILL.md).
+- For fonts, type, spacing, phone layout and page review, read
+  [design-foundations](../design-foundations/SKILL.md).
+- [Research, test, page craft](library/f5/index.md): read for F5 methods.

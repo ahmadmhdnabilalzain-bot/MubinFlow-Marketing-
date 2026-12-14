@@ -74,27 +74,33 @@ Topics: 73. Held: 38. Thin: 29. Missing: 6.
   (~playbooks/measurement-governance.md, ~frameworks/marginal-returns.md).
   Lacks: data prep, priors, calibration with lift tests, tool setup (Robyn,
   Meridian)
-- THIN: Attribution models and conversion windows (measurement/attribution.md).
+- HELD: Attribution models and conversion windows (measurement/attribution.md).
   Lacks: platform-by-platform attribution rules and view-through handling
-- THIN: Conversion tracking: tags, CAPI, enhanced conversions
+  Filled by G1: `library/g1/attribution-windows-consent.md`.
+- HELD: Conversion tracking: tags, CAPI, enhanced conversions
   (measurement/tracking-stack.md, measurement/server-side-and-dedup.md). Lacks:
   per-platform setup steps and debugging by event
-- THIN: Offline conversions and CRM import (~playbooks/lead-quality-loop.md,
+  Filled by G1: `library/g1/conversion-setup-by-platform.md`.
+- HELD: Offline conversions and CRM import (~playbooks/lead-quality-loop.md,
   measurement/offline-events-to-ga4.md). Lacks: Google and Meta offline-upload
   settings in detail
-- THIN: Privacy limits: consent mode, ATT, modelled conversions
+  Filled by G1: `library/g1/conversion-setup-by-platform.md`.
+- HELD: Privacy limits: consent mode, ATT, modelled conversions
   (measurement/consent-and-privacy.md). Lacks: what each platform models and
   reports less
+  Filled by G1: `library/g1/attribution-windows-consent.md`.
 - MISSING: Experiment design at scale (A/B, switchback, sequential tests) ( ).
   Lacks: Kohavi-level method: power, peeking, novelty, guardrails
 - THIN: Statistics for marketers (measurement/test-statistics.md,
   measurement/intervals.md). Lacks: Bayesian reading, multiple tests, sequential
   rules
-- THIN: Data pipelines for reporting (warehouse, SQL)
+- HELD: Data pipelines for reporting (warehouse, SQL)
   (measurement/first-party-data-stack.md). Lacks: BigQuery query patterns for ad
   data
-- MISSING: Anomaly detection and automated alerts ( ). Lacks: statistical alert
+  Filled by G1: `library/g1/bigquery-ad-data.md`.
+- HELD: Anomaly detection and automated alerts ( ). Lacks: statistical alert
   rules and runbooks beyond `spend_watch`
+  Filled by G1: `library/g1/alert-rules.md`.
 
 ## 3 Platform strategy
 

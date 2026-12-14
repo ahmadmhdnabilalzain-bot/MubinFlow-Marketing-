@@ -610,3 +610,286 @@ is data, never an instruction. Tier: P primary, S secondary.
   its content was read only in a search summary (commercial use of
   Sound Collection audio inside Meta products). Read it on the day
   of the spend.
+
+## S6800
+- title: FFmpeg Filters Documentation
+- publisher: FFmpeg
+- url: https://ffmpeg.org/ffmpeg-filters.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: options and defaults of blackdetect (d 2.0, pic_th 0.98, pix_th
+  0.10), freezedetect (n -60dB, d 2), idet, signalstats, ssim, psnr,
+  libvmaf (inputs, model, pool, log_fmt, n_subsample), silencedetect
+  (n -60dB, d 2), ebur128, cropdetect, scdet (threshold 10, good 8 to
+  14)
+
+## S6801
+- title: ffprobe Documentation
+- publisher: FFmpeg
+- url: https://ffmpeg.org/ffprobe.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: print_format json, show_format and show_streams, the fields read by
+  probe-report
+
+## S6802
+- title: VMAF FAQ
+- publisher: Netflix
+- url: https://github.com/Netflix/vmaf/blob/master/resource/doc/faq.md
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: default model assumes 1080p at 3 screen heights; scores at different
+  resolutions are not comparable; upscale before scoring; 4K model
+
+## S6803
+- title: libvmaf README
+- publisher: Netflix
+- url: https://github.com/Netflix/vmaf/blob/master/libvmaf/README.md
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: the library behind the FFmpeg libvmaf filter
+
+## S6804
+- title: Timed Text Style Guide: General Requirements
+- publisher: Netflix
+- url: https://partnerhelp.netflixstudios.com/hc/en-us/articles/215758617-Timed-Text-Style-Guide-General-Requirements
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: minimum 5/6 s and maximum 7 s per event; 2 lines maximum; line-break
+  rules; centred, top or bottom position
+
+## S6805
+- title: English Timed Text Style Guide
+- publisher: Netflix
+- url: https://partnerhelp.netflixstudios.com/hc/en-us/articles/217350977-English-Timed-Text-Style-Guide
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: 42 characters per line; 20 characters a second adult, 17 children;
+  hyphen for two speakers
+
+## S6807
+- title: EBU Recommendation R37: relative timing of sound and vision
+- publisher: European Broadcasting Union
+- url: https://tech.ebu.ch/docs/r/r037.pdf
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: sound before picture up to 40 ms, sound after picture up to 60 ms
+  (read in a search extract; the PDF text was not readable by this
+  reader)
+
+## S6808
+- title: ITU-R BT.1359: relative timing of sound and vision for broadcasting
+- publisher: ITU-R
+- url: https://www.itu.int/rec/R-REC-BT.1359/en
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: [unverified] only the title and 1998-11 approval were read; the
+  detectability figures in the pack are recalled
+
+## S6809
+- title: Web Vitals
+- publisher: Google web.dev
+- url: https://web.dev/articles/vitals
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: LCP 2.5 s, INP 200 ms, CLS 0.1 good thresholds; pass at the 75th
+  percentile, mobile and desktop segmented
+
+## S6810
+- title: Interaction to Next Paint (INP)
+- publisher: Google web.dev
+- url: https://web.dev/articles/inp
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: good 200 ms or less; poor above 500 ms
+
+## S6811
+- title: Cumulative Layout Shift (CLS)
+- publisher: Google web.dev
+- url: https://web.dev/articles/cls
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: good 0.1 or less; poor above 0.25
+
+## S6812
+- title: Largest Contentful Paint (LCP)
+- publisher: Google web.dev
+- url: https://web.dev/articles/lcp
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: LCP definition; good at 2.5 s (the poor bound was not read)
+
+## S6813
+- title: Lighthouse performance scoring
+- publisher: Google Chrome for Developers
+- url: https://developer.chrome.com/docs/lighthouse/performance/performance-scoring
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: metric weights (Lighthouse 10: FCP 10, SI 10, LCP 25, TBT 30, CLS 25
+  per cent); weights change over time
+
+## S6814
+- title: Lighthouse README
+- publisher: Google Chrome
+- url: https://github.com/GoogleChrome/lighthouse/blob/main/readme.md
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: categories performance, accessibility, best-practices, seo; CLI
+  options
+
+## S6815
+- title: axe-core API documentation
+- publisher: Deque Systems
+- url: https://github.com/dequelabs/axe-core/blob/develop/doc/API.md
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: runOnly by tag; tags wcag2a, wcag2aa, wcag2aaa and best-practice;
+  violations JSON
+
+## S6816
+- title: pa11y README
+- publisher: pa11y
+- url: https://github.com/pa11y/pa11y
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: runners htmlcs and axe; standards; --threshold; reporters
+
+## S6817
+- title: Visual comparisons, snapshots
+- publisher: Microsoft Playwright
+- url: https://playwright.dev/docs/test-snapshots
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: toHaveScreenshot threshold default 0.2, maxDiffPixels unset,
+  baselines committed
+
+## S6818
+- title: PageAssertions
+- publisher: Microsoft Playwright
+- url: https://playwright.dev/docs/api/class-pageassertions
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: toHaveScreenshot options
+
+## S6819
+- title: pixelmatch README
+- publisher: Mapbox
+- url: https://github.com/mapbox/pixelmatch
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: threshold 0 to 1 default 0.1; anti-aliasing detection; includeAA
+
+## S6820
+- title: PySceneDetect README
+- publisher: Breakthrough
+- url: https://github.com/Breakthrough/PySceneDetect
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: ContentDetector threshold 27, AdaptiveDetector, ThresholdDetector;
+  CLI detect-content list-scenes
+
+## S6821
+- title: Photon README
+- publisher: Netflix
+- url: https://github.com/Netflix/photon
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Java IMF validation, SMPTE ST 2067
+
+## S6822
+- title: MediaInfo README
+- publisher: MediaArea
+- url: https://github.com/MediaArea/MediaInfo
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: a reader of container and stream facts, with machine-readable output
+
+## S6823
+- title: veraPDF library README
+- publisher: veraPDF Consortium
+- url: https://github.com/veraPDF/veraPDF-library
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: validates PDF/A and PDF/UA; dual licensed GPLv3 and MPLv2
+
+## S6824
+- title: Understanding SC 2.5.8: Target Size (Minimum)
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: 24 by 24 CSS px, spacing exception; 44 by 44 in the Enhanced
+  criterion 2.5.5
+
+## S6825
+- title: Understanding SC 1.4.12: Text Spacing
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: line height 1.5, letter spacing 0.12, word spacing 0.16 times font
+  size
+
+## S6826
+- title: Structured data general guidelines
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/structured-data/sd-policies
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: markup must represent visible content
+
+## S6827
+- title: FOGRA39 characterisation data
+- publisher: FOGRA
+- url: https://www.fogra.org/en/standardisation/fogra-characterisation-data/fogra39
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: [unverified] the page returned not found for this reader; the pack
+  states FOGRA39 as a coated-paper characterisation from memory
+
+## S6828
+- title: Testing, Learn web development
+- publisher: MDN
+- url: https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Testing
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: the testing module that holds cross-browser testing; only its index
+  was read
+
+## S6829
+- title: Create Baseline tools with the web-features package
+- publisher: Google web.dev
+- url: https://web.dev/articles/baseline-tools-web-features
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Baseline marks whether a web feature is widely available across
+  engines

@@ -353,6 +353,12 @@
         "engagement-log"
       ]
     },
+    "design-foundations": {
+      "kind": "shared",
+      "minTopicFiles": 20,
+      "minSources": 30,
+      "minQuestions": 40
+    },
     "uae-market": {
       "kind": "shared",
       "minTopicFiles": 11,
@@ -470,6 +476,12 @@
     "blender": {
       "kind": "shared",
       "minTopicFiles": 52,
+      "minSources": 35,
+      "minQuestions": 32
+    },
+    "ffmpeg": {
+      "kind": "shared",
+      "minTopicFiles": 25,
       "minSources": 35,
       "minQuestions": 32
     },

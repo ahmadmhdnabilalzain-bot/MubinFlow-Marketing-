@@ -16,7 +16,9 @@ model: claude-fable-5-2
 skills:
   - "../../skills/web-developer"
   - "../../skills/ai-search"
+  - "../../skills/blender"
   - "../../skills/compliance"
+  - "../../skills/design-foundations"
   - "../../skills/document-shapes"
   - "../../skills/ecommerce"
   - "../../skills/measurement"
@@ -3316,8 +3318,8 @@ tools:
 Read `skills/web-developer/SKILL.md` to its last line, match the task's words to
 its Router lines, open the file that fits. Shared packs
 (`skills/<name>/SKILL.md`), open when the task touches them: `ai-search`,
-`compliance`, `document-shapes`, `ecommerce`, `measurement`, `platform-specs`,
-`taste`, `uae-market`, `web-library`.
+`blender`, `compliance`, `design-foundations`, `document-shapes`, `ecommerce`,
+`measurement`, `platform-specs`, `taste`, `uae-market`, `web-library`.
 
 Then open the playbook for this task type (the Router line that names it) before
 any framework or checklist; frameworks support a playbook, they do not replace

@@ -216,6 +216,11 @@ performance lead has the sign-off request with checks attached.
   the first minute of an incident
 - [Governance review](checklists/governance-review.md): read each
   quarter for a client account
+- [G6 email build and platforms](library/g6/index.md): read for client
+  rendering, MJML, Arabic email, accessible email, bulk-sender lines,
+  seeds, spam model, IP choice, send time, transactional, attribution,
+  holdouts, HubSpot, Zoho, Salesforce, WhatsApp template fields, CDP,
+  pipeline reports, Zapier, n8n, push, RCS
 
 ### Reference
 

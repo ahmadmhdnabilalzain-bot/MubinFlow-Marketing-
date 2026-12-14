@@ -1178,3 +1178,417 @@ Every source behind a tag in this pack. Retrieved on the date shown.
 - tier: P
 - supports: pre-experiment data reduces variance, Netflix about 40 percent on
   some metrics, Microsoft about 20 percent more traffic equivalent
+
+## S5500
+- title: Card Sorting: Uncover Users' Mental Models
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/card-sorting-definition/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: open sort has no predefined categories; closed and hybrid sorts
+  use predefined categories
+
+## S5501
+- title: Card Sorting: How Many Users to Test
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/card-sorting-how-many-users-to-test/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Tullis and Wood suggest 20 to 30 users; author recommends 15
+
+## S5502
+- title: Tree Testing Part 2: Interpreting the Results
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/interpreting-tree-test-results/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: success rate, directness (right category first, no backtracking)
+  as the tree-test metrics
+
+## S5503
+- title: How to interpret the Task results tab in tree testing
+- publisher: Optimal Workshop support
+- url: http://support.optimalworkshop.com/en/articles/2626846-how-to-interpret-the-task-results-tab-in-tree-testing
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: success score of about 80 percent or more is a good task score
+
+## S5504
+- title: Correct first click leads to 3x higher task success
+- publisher: Optimal Workshop
+- url: https://www.optimalworkshop.com/blog/correct-first-click-lead-to-3x-higher-task-success
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: Bailey and Wolfson 87 versus 46 percent; tree-test data 70 versus
+  24 percent
+
+## S5505
+- title: Five-second testing: how to capture first impressions
+- publisher: Great Question
+- url: https://www.greatquestion.com/ux-research/five-second-testing-guide
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: recall-first questions; 50 or more participants for recall rates;
+  unmoderated
+
+## S5506
+- title: Five-Second Testing: a closer look at first impressions
+- publisher: Smashing Magazine
+- url: https://www.smashingmagazine.com/2023/12/five-second-testing-case-study/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: five seconds is not a fixed rule; complexity and memory change the
+  right time
+
+## S5507
+- title: The Four Forces of Progress
+- publisher: Jobs to be Done (jobstobedone.org)
+- url: https://jobstobedone.org/the-four-forces/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: push, pull, anxiety, habit; switch when push plus pull exceeds
+  anxiety plus habit
+
+## S5508
+- title: Jobs-to-be-done interviews: how to run and analyse them
+- publisher: Skimle
+- url: https://skimle.com/blog/jobs-to-be-done-interviews-methodology-guide
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: switch interview traces a decision; code statements by force;
+  outcome-driven alternative
+
+## S5509
+- title: Search-Log Analysis: the most overlooked opportunity in web UX
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/search-log-analysis/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: search logs show people struggling to find what they need
+
+## S5510
+- title: Ecommerce search UX: 8 query types
+- publisher: Baymard Institute
+- url: https://baymard.com/research-articles/ecommerce-search-query-types
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: 56 percent of sites have issues; exact searches 12 percent have
+  issues
+
+## S5511
+- title: Segment builder
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9304353?hl=en
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: user, session and event segments return different scopes of activity
+
+## S5512
+- title: How to come up with more winning tests using data (ResearchXL)
+- publisher: CXL
+- url: https://cxl.com/blog/how-to-come-up-with-more-winning-tests-using-data/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: heuristic, technical, analytics, mouse tracking, qualitative
+  steps; distrust a map from 34 users
+
+## S5513
+- title: How to create winning tests using the ResearchXL model
+- publisher: Speero
+- url: https://speero.com/post/how-to-create-winning-tests-using-the-researchxl-model
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: eight steps ending in collating insights; analytics gives the
+  what, not the why
+
+## S5514
+- title: Anti-flicker snippets from A/B testing tools and page speed
+- publisher: DebugBear
+- url: https://www.debugbear.com/blog/ab-testing-anti-flicker-body-hiding
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: snippet hides content until the test script applies; options to
+  reduce the cost
+
+## S5515
+- title: Remove A/B test anti-flicker snippets when no tests are running
+- publisher: Shopify developer documentation
+- url: https://shopify.dev/docs/storefronts/themes/best-practices/performance/disable-ab-testing-when-inactive
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: anti-flicker snippet is synchronous and blocks rendering
+
+## S5516
+- title: Feature Flag Experiments
+- publisher: GrowthBook documentation
+- url: https://docs.growthbook.io/features/feature-flag-experiments
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: trackingCallback records exposure; random seed per experiment;
+  hash attribute; exposure percentage
+
+## S5517
+- title: JavaScript SDK
+- publisher: GrowthBook documentation
+- url: https://docs.growthbook.io/lib/js
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: attributes, deterministic hashing, hashAttribute fall-through,
+  secure attribute hashing
+
+## S5518
+- title: Bootstrap Feature Flags
+- publisher: PostHog documentation
+- url: https://posthog.com/docs/feature-flags/bootstrapping
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: bootstrapping prevents flicker from the async flag request
+
+## S5519
+- title: Keeping flag evaluations stable
+- publisher: PostHog documentation
+- url: https://posthog.com/docs/feature-flags/stable-identity-for-flags
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: device bucketing versus experience continuity; bootstrapping works
+  with device bucketing only
+
+## S5520
+- title: Smarter web wins: A/B testing vs multi-armed bandits
+- publisher: Vanguard Technology (Medium)
+- url: https://medium.com/vanguard-technology/smarter-web-wins-a-b-testing-vs-multi-armed-bandits-unpacked-7f5032358513
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: three or fewer variations: plain A/B is faster and simpler;
+  Thompson sampling regret
+
+## S5521
+- title: Multi-Armed Bandit Testing
+- publisher: Wingify (VWO) glossary
+- url: https://wingify.com/glossary/multi-armed-bandit-testing/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: bandit mode mixes epsilon-greedy and Thompson sampling;
+  opportunity cost of A/B
+
+## S5522
+- title: Multi-armed bandits vs A/B tests
+- publisher: DRIP Agency
+- url: https://dripagency.de/blog/multi-armed-bandit-vs-ab-test
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: regret versus learning; bandit suits short campaigns; no usual
+  p-values
+
+## S5523
+- title: Multivariate testing guide
+- publisher: Improvado
+- url: https://improvado.io/blog/multivariate-testing
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: combinations multiply; full versus fractional factorial; aliasing;
+  traffic needs
+
+## S5524
+- title: The decoy effect: the pricing-page tactic that does not replicate
+- publisher: Atticus Li
+- url: https://atticusli.com/replication-crisis/decoy-effect-asymmetric-dominance/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: lab effect narrow; measure end-to-end revenue; anchors, proof and
+  defaults better supported
+
+## S5525
+- title: Compromise, anchoring and decoy effects with SaaS examples
+- publisher: Potio
+- url: https://www.potio.cc/blog/pricing-strategies-compromise-anchoring-decoy
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: distinguishes compromise, anchoring and decoy tactics
+
+## S5526
+- title: How to reduce cart abandonment
+- publisher: Baymard Institute
+- url: https://baymard.com/blog/reduce-cart-abandonment
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: extra costs such as shipping, taxes and fees are the leading
+  cause; 40 percent
+
+## S5527
+- title: Product pages need to show estimated shipping costs
+- publisher: Baymard Institute
+- url: https://baymard.com/research-articles/show-shipping-costs-on-product-pages
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: show shipping cost with free-shipping threshold information
+
+## S5528
+- title: Free shipping should not only be in a site-wide banner
+- publisher: Baymard Institute
+- url: https://baymard.com/research-articles/avoid-banners-only-free-shipping
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: 32 percent get it wrong; surprise fees at cart disappoint users
+
+## S5529
+- title: Product list UX: 8 common pitfalls and best practices
+- publisher: Baymard Institute
+- url: https://baymard.com/research-articles/current-state-product-list-and-filtering
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: 80 percent have serious issues; five essential filters; four
+  essential sorts
+
+## S5530
+- title: What is an ecommerce filter? UI best practices
+- publisher: Baymard Institute
+- url: https://baymard.com/blog/ecommerce-filter-ui
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: multiple values per filter; result counts beside each option
+
+## S5531
+- title: How users read on the web
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/how-users-read-on-the-web/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: people scan, picking out words and sentences
+
+## S5532
+- title: Concise, scannable and objective: how to write for the web
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/concise-scannable-and-objective-how-to-write-for-the-web/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: concise text +58 percent, scannable +47, objective +27 usability
+
+## S5533
+- title: First 2 words: a signal for the scanning eye
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/first-2-words-a-signal-for-scanning/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: scanners see only the start of list items
+
+## S5534
+- title: About Quality Score for Search campaigns
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/6167118?hl=en
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: components ad relevance and landing page experience; 1 to 10 per
+  keyword
+
+## S5535
+- title: 5 ways to use Quality Score to improve performance
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/6167130?hl=en
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: match ad language to search terms; split ad groups into themes
+
+## S5536
+- title: Lazy loading video
+- publisher: web.dev
+- url: https://web.dev/articles/lazy-loading-video
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: preload none with poster; autoplay not best practice; preload the
+  LCP poster
+
+## S5537
+- title: Video performance
+- publisher: web.dev
+- url: https://web.dev/learn/performance/video-performance
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: poster, autoplay, user-initiated playback, loading lazy
+
+## S5538
+- title: Lazy load video and audio
+- publisher: Chrome for Developers
+- url: https://developer.chrome.com/docs/modern-web-guidance/guides/performance/lazy-load-video-and-audio
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: loading lazy defers poster and preload; respect
+  prefers-reduced-motion
+
+## S5539
+- title: Subscription cancellation dark patterns: audit your cancel flow
+- publisher: Chargebee
+- url: https://www.chargebee.com/blog/subscription-cancellation-dark-patterns-5-steps-to-help-audit-your-cancel-flow/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: cancel-flow audit: findable, retention offer skippable, no support
+  call needed; US legal text not used
+
+## S5540
+- title: How to create ads that click to WhatsApp
+- publisher: Meta Business Help Centre
+- url: https://www.facebook.com/business/help/447934475640650
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: click-to-WhatsApp ads open a conversation with the business
+
+## S5541
+- title: Glossary (sample ratio mismatch, assignment, secure attributes)
+- publisher: GrowthBook documentation
+- url: https://docs.growthbook.io/kb/glossary
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: SRM is a health check warning when the observed split differs
+  from the expected split; assignment by consistent hashing
+
+## S5542
+- title: 7 filtering implementations that make Macy's best-in-class
+- publisher: Baymard Institute
+- url: https://baymard.com/research-articles/macys-filtering-experience
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: category-specific filters, 42 percent of sites do not provide
+  them; multiple values of one type, 32 percent do not allow

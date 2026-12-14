@@ -1,0 +1,88 @@
+# Playbook: the free-tool route for a design deliverable
+
+## Trigger
+
+A deliverable must be made without a paid design suite: the agency
+has no licence or the owner has not approved one. Or a client asks
+for editable open files.
+
+## Inputs
+
+`creative-brief`, `brand-guidelines`, the printer's or platform's file
+specification, and the font and asset list (`font-governance.md`).
+
+## Steps
+
+1. Write the deliverable's formats: vector master, raster exports,
+   press PDF, web assets. Done when each has a type and a size.
+2. Pick the tool for each from this table; record why.
+   - Vector shapes, logos, icons:
+     [Inkscape](tools-inkscape.md)
+   - Photo retouch, composites:
+     [GIMP or Krita](tools-krita-gimp.md)
+   - Painted art, textures: Krita
+   - Multi-page layout and press PDF:
+     [Scribus](tools-scribus.md)
+   - Custom glyphs and font fixes:
+     [FontForge](tools-fontforge.md)
+   - Screens, kits, templates:
+     [Figma](tools-figma-depth.md) or
+     [Canva](tools-canva-depth.md)
+   - Batch resize and colour conversion: ImageMagick (`tools.md`)
+   Done when no step names a paid tool without "needs the owner".
+3. Install and version-check each tool before use
+   (`inkscape --version`, `gimp --version`, `krita --version`,
+   `scribus --version`, `fontforge --version`). Done when versions
+   are in the note. Krita and Scribus need a display; a headless
+   session uses `xvfb-run -a` [S5126].
+4. Build in the order vector, raster, layout: draw in Inkscape,
+   retouch in GIMP or Krita, assemble in Scribus. Keep the masters
+   (`.svg`, `.xcf` or `.kra`, `.sla`).
+5. Convert colour at the end: RGB to the printer's CMYK profile with
+   the intent the printer names; GIMP and Krita stay RGB, so convert
+   in Scribus at PDF export or with ImageMagick and the printer's
+   profile ([colour](tools-krita-gimp.md)). Done when a
+   printer's proof or preflight result is back, or the note says a
+   proof is pending.
+6. Export and test: fonts embedded, links intact, bleed present,
+   PDF opens in two viewers, files named per `naming.md`.
+7. Run `scripts/asset-spec-check.mjs` on any asset with a published
+   limit. Done when it exits 0.
+8. Hand in the files, the tool versions, and what the free route
+   cannot do (for the Creative Director and the owner).
+
+## Decision points
+
+- A free tool cannot meet the job (Arabic shaping fails, CMYK
+  separation needed, a printer demands a native file): stop, say so,
+  and ask for the paid tool ("needs the owner"); do not fake it.
+- A client edits files later: Canva or Figma for templates;
+  open formats for the rest.
+- A job under a day: a single tool; do not chain four for one asset.
+
+## Quality gate
+
+- Every tool and version recorded; every paid step marked.
+- The press PDF checked by the tool's preflight and by viewing; the
+  printer's confirmation requested.
+- Arabic lines checked letter by letter for shaping and order.
+- Masters stored in open formats with the fonts list.
+
+## Output
+
+The files, the tool and version list, the hand-in note, and an
+open-items line for the owner.
+
+## Failure modes
+
+- Fonts not embedded in the PDF. Detect: `pdffonts` shows `no`.
+- RGB sent as CMYK. Detect: the viewer's colour separations.
+- A headless run that hangs on a dialog. Detect: no output after
+  a minute.
+- A derivative font shipped against its licence. Detect: no licence
+  line in the note.
+
+## Effort
+
+Learning a tool for the first job costs half a day; a brochure through
+the chain: three days [judgment].

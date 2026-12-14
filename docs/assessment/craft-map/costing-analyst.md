@@ -79,8 +79,8 @@ Topics: 74. Held: 31. Thin: 35. Missing: 8.
   annual-prepay effects
 - THIN: API quota, overage and rate-limit costs (~tools.md). Lacks: quota tiers
   and what a limit breach costs
-- MISSING: Vendor price benchmarking and negotiation ( ). Lacks: how to compare
-  vendors and when to ask for volume terms
+- HELD: Vendor price benchmarking and negotiation
+  (~frameworks/vendor-benchmarking.md)
 - THIN: Currency handling: USD, AED peg, rounding
   (~frameworks/currency-and-rounding.md). Lacks: exposure to other currencies
   and a refresh trigger
@@ -99,20 +99,13 @@ Topics: 74. Held: 31. Thin: 35. Missing: 8.
 - THIN: Pricing strategy methods (value, competitor, cost-plus trade-offs)
   (~frameworks/price-rule.md). Lacks: when cost-plus is wrong and how to test
   price
-- MISSING: Price research: Van Westendorp, Gabor-Granger, conjoint ( ). Lacks:
-  question set, sample need, reading of results
-- THIN: Discount design and approval limits
-  (~frameworks/price-ladder-and-cuts.md). Lacks: discount tiers, approval ladder
-  and floor rules
-- THIN: Break-even, margin and contribution analysis
-  (~frameworks/shared-and-fixed-costs.md). Lacks: break-even and contribution
-  tables for each package
-- THIN: Customer profitability and cost-to-serve
-  (~frameworks/shared-and-fixed-costs.md). Lacks: activity-based cost-to-serve
-  by client
-- THIN: Annual price rises and indexation
-  (~frameworks/terms-and-over-budget-offers.md). Lacks: rise policy and client
-  notice
+- HELD: Price research: Van Westendorp, Gabor-Granger, conjoint
+  (~frameworks/price-research.md)
+- HELD: Discount design and approval limits (~frameworks/discount-ladder.md)
+- HELD: Break-even, margin and contribution analysis
+  (~frameworks/cost-to-serve.md)
+- HELD: Customer profitability and cost-to-serve (~frameworks/cost-to-serve.md)
+- HELD: Annual price rises and indexation (~frameworks/price-rises.md)
 - THIN: Quote validity, terms and change pricing
   (~frameworks/terms-and-over-budget-offers.md). Lacks: validity dates and
   change-order pricing rules
@@ -125,29 +118,26 @@ Topics: 74. Held: 31. Thin: 35. Missing: 8.
 - HELD: Hybrid shoot costing (~frameworks/hybrid-shoot-and-quotes.md,
   ~playbooks/cost-a-hybrid-shoot.md)
 - HELD: Post-production mix (~playbooks/cost-the-post-mix.md)
-- THIN: Film production budget structure (above and below the line)
-  (~frameworks/hybrid-shoot-and-quotes.md). Lacks: a full line-item budget form
-  and UAE crew day-rate ranges
-- THIN: UAE permit and location fee lines
-  (uae-media-buying/rates-and-budgets.md,
-  compliance/outdoor-and-site-permits.md). Lacks: shoot-permit fee tables and
-  who pays
-- MISSING: Talent, usage and buy-out costing ( ). Lacks: usage terms, territory,
-  duration, renewal costs
-- MISSING: Music, stock and font licence costing ( ). Lacks: licence tiers and
-  cost per use
-- THIN: Out-of-home, press and audio rate reading
-  (uae-media-buying/rates-and-budgets.md). Lacks: rate-card-to-net conversion
-  and agency commission lines
-- THIN: Influencer and creator fee benchmarks (~frameworks/field-work-card.md).
-  Lacks: tier-based fee ranges and usage add-ons
-- THIN: Print, packaging and production runs (~checklists/cost-sheet-checks.md).
-  Lacks: print quantity breaks, proofing and wastage
-- THIN: Ad spend budgeting separate from fees
-  (~frameworks/pass-through-lines.md, uae-media-buying/rates-and-budgets.md).
-  Lacks: platform minimums, pacing and unspent-budget rules
-- THIN: Third-party licences and subscriptions at cost
-  (~frameworks/pass-through-lines.md). Lacks: licence-chain costing
+- HELD: Film production budget structure (above and below the line)
+  (~library/g5/production-budget-structure.md); UAE crew day rates stay
+  unsourced, see ~library/g5/uae-crew-and-permit-rates.md
+- HELD: UAE permit and location fee lines
+  (~library/g5/uae-crew-and-permit-rates.md)
+- HELD: Talent, usage and buy-out costing
+  (~library/g5/talent-usage-and-buyouts.md)
+- HELD: Music, stock and font licence costing
+  (~library/g5/music-licence-costing.md,
+  ~library/g5/stock-and-font-licence-costing.md)
+- HELD: Out-of-home, press and audio rate reading
+  (~library/g5/ooh-press-net-from-card.md)
+- HELD: Influencer and creator fee benchmarks
+  (~library/g5/influencer-and-creator-fees.md)
+- HELD: Print, packaging and production runs
+  (~library/g5/print-runs-and-wastage.md)
+- HELD: Ad spend budgeting separate from fees
+  (~library/g5/ad-spend-rules.md)
+- HELD: Third-party licences and subscriptions at cost
+  (~library/g5/licence-chain-costing.md)
 
 ## 5 Control and variance
 
@@ -198,8 +188,8 @@ techniques are never defaults.
   (~playbooks/fit-a-package-to-a-budget.md)
 - HELD: Offering over-budget alternatives
   (~frameworks/terms-and-over-budget-offers.md)
-- THIN: Choosing the model or vendor by cost and quality
-  (~frameworks/token-budgets.md). Lacks: a per-task fit table with why-not
+- HELD: Choosing the model or vendor by cost and quality
+  (~frameworks/vendor-benchmarking.md)
 - THIN: Choosing the price ladder shape for a client
   (~frameworks/price-ladder-and-cuts.md). Lacks: fit rules by client size
 

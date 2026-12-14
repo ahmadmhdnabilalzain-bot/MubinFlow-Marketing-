@@ -29,8 +29,8 @@ Continues copywriter.md.
 - Copy testing (A/B, pre-test, recall): **held**.
   `copywriter/frameworks/testing-copy.md`
 - Sample size and reading results: **held**. `measurement/test-statistics.md`
-- Copy performance reporting and learning logs: **missing**. No link from
-  results back to copy lessons (copy learning log)
+- Copy performance reporting and learning logs: **held**.
+  `copywriter/library/g2/copy-learning-log.md`
 
 **Working practice**
 

@@ -1,0 +1,84 @@
+# TypeScript for client sites
+
+Verified: 2026-12-13 (TSConfig reference read; compiler run here).
+
+Use when: a build has more than a handful of script files, takes data
+from a CMS or API, or will be maintained by someone else; or when a
+client asks "plain JavaScript or TypeScript". Not for: a landing page
+with one inline script (types add a build step and no safety).
+
+Map: settings from "tsconfig starting point"; data edges from "Types
+stop at the network"; the choice from "Choosing".
+
+## tsconfig starting point
+
+- Rule: turn on `strict`. It switches on the whole strict family at
+  once; do not start loose and tighten later, because the first
+  hundred errors are the cheapest. [S5406]
+- Add `noUncheckedIndexedAccess`: it adds `undefined` to any
+  un-declared field and to array reads, so `prices["x"].toFixed()`
+  fails to compile. [S5406]
+- Add `verbatimModuleSyntax`: the import syntax you write is the
+  syntax emitted, so type-only imports use `import { type Foo }` and
+  are erased reliably. [S5406]
+- Set `"moduleResolution": "bundler"` and `"module": "esnext"` when a
+  bundler (Vite, Next, Astro) builds the site; use `nodenext` for code
+  that Node runs directly (a serverless function, a script). [S5406]
+- Set `noEmit: true` when the bundler transpiles; `tsc` then only
+  checks. Run it in CI as `tsc --noEmit`. [judgment]
+- Optional, stricter: `exactOptionalPropertyTypes` separates "missing"
+  from "set to undefined". Worth it for API payload types; noisy for
+  UI props. [S5406][judgment]
+- Ran here (tsc 7.0.2): with `--strict` alone, `o.n` on an optional
+  argument failed, but `prices["b"].toFixed(2)` and `xs[5] + 1`
+  compiled. Adding `noUncheckedIndexedAccess` made both fail
+  (TS2532), which is the bug a CMS lookup hides.
+
+## Types stop at the network
+
+- Rule: a type annotation on `fetch(...).json()` is a promise, not a
+  proof. Anything from a CMS, a form post or a webhook is `unknown`
+  until a runtime check passes. [judgment]
+- Starting point: one schema library (Zod or Valibot) per project.
+  Define the schema once, infer the type from it, parse at the edge:
+  `const order = OrderSchema.parse(await req.json())`. Handle the
+  failure as a 400 with a safe message, never a stack trace.
+- Narrow with discriminated unions, not casts. A `status: "paid" |
+  "failed"` field with a `switch` and a `never` default makes a new
+  status a compile error. [S5407]
+- Trap: `as SomeType` silences the compiler and moves the bug to
+  production. Allow it only after a parse, in a test file, or with a
+  comment that says why it is true.
+- Trap: `any` spreads. Ban it with the lint rule
+  `@typescript-eslint/no-explicit-any` and use `unknown` plus a parse.
+
+## Where it pays and where it does not
+
+- Pays: CMS content models, price and cart maths, form payloads,
+  webhook handlers, shared constants (events in the data layer), and
+  anything two people touch.
+- Does not pay: a one-off animation script; a snippet pasted into a
+  tag manager (which will not run TypeScript anyway).
+- Cost: a type-check step in CI (seconds) and a build step. On a
+  Vite or Astro project there is no extra step: they transpile
+  without checking, so `tsc --noEmit` is the gate. [S5418][judgment]
+
+## Choosing
+
+- TypeScript with strict plus a schema at each edge: fits a store
+  front end, a configurator, a booking flow, anything with money or
+  personal data. Misfit: a static brochure site whose only script
+  toggles a menu.
+- JSDoc types checked by `tsc --checkJs`: fits a small team that wants
+  checks with no build change, or a WordPress theme with a few
+  scripts. Misfit: a large app (types become comments nobody reads).
+- Plain JavaScript: fits a landing page with under about 100 lines of
+  script and no data edge. State it in the hand-over; do not apologise
+  for it. [judgment]
+
+## Quality gate
+
+Done when `tsc --noEmit` passes in CI with `strict`,
+`noUncheckedIndexedAccess` and `verbatimModuleSyntax`; no `any` and no
+unexplained `as`; every external payload is parsed by a schema; and the
+schema file is the single source of the type.

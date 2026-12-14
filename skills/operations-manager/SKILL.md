@@ -221,6 +221,7 @@ read client assurance.
 - [UAE](uae.md): read for freelancers, data, working week, payment.
 - [Tools](tools.md): read for each ops tool and its API.
 - [Sources](sources.md): read to check a cited fact.
+- [Security, AI ops, admin](g12-index.md): [files](library/g12/index.md).
 
 Shared: [uae-market](../uae-market/SKILL.md),
 [compliance](../compliance/SKILL.md), [measurement](../measurement/SKILL.md).

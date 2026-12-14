@@ -156,3 +156,46 @@ the files of the units that cite them.
   as shown on the page; frames and track checked by a person and by
   Gemini; cut times, shot lengths and sound hits measured with ffmpeg
   on 2026-12-13
+
+## S7300
+- title: Climate of Dubai (monthly climate table)
+- publisher: Wikipedia, tabulating Dubai Meteorological Office and NOAA
+- url: https://en.wikipedia.org/wiki/Climate_of_Dubai
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: monthly mean daily maximum and minimum temperature,
+  relative humidity, rain days and sunshine hours for Dubai; the
+  month table in the shoot-windows file
+
+## S7301
+- title: Fountain syntax
+- publisher: Fountain (open specification)
+- url: https://fountain.io/syntax
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Fountain is plain text whose golden rule is to make it
+  look like a screenplay; scene headings start INT or EXT
+
+## S7302
+- title: Daily call sheet
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Call_sheet
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: what a call sheet carries: schedule, scenes, locations,
+  contacts, transport, safety notes, weather, sunrise and sunset,
+  hospital, meals
+
+## S7303
+- title: NOAA Solar Calculator, calculation details
+- publisher: NOAA Global Monitoring Laboratory
+- url: https://gml.noaa.gov/grad/solcalc/calcdetails.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: the sunrise and sunset method (0.833 degrees refraction
+  at the horizon), accuracy within a minute below 72 degrees latitude
+  and the caution that observed values vary

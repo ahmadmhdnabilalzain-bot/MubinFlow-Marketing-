@@ -177,3 +177,6 @@ compliance owner before any render is paid for.
   playbooks: [product](b4-playbook-product.md),
   [liquid](b4-playbook-liquid.md), [loop](b4-playbook-loop.md),
   [logo](b4-playbook-logo.md).
+- [Vehicles and action](library/vehicles-action/index.md): read for cars,
+  chases, destruction, fire, explosions, shooter looks.
+- [Characters](library/characters/index.md): read for rigs, mocap, lip sync.
