@@ -90,3 +90,47 @@ every item. The structure is the fenced block.
 | --- | --- | --- |
 | `marketing-analyst` | check tracking evidence and imports | date |
 ```
+
+## Traps
+
+- **A field filled to look finished.** "Not known:" with a way to find
+  it beats a guess. A guessed bid target or budget is uploaded as fact.
+- **Upload state.** Every campaign leaves paused; the release step
+  turns on, never the author. A sheet that says "enabled" at upload
+  breaks the release rule.
+- **Budget arithmetic.** Add the daily budgets and compare with the
+  plan cap before sign-off. Google may spend up to twice a daily
+  budget on one day, so the monthly cap is the check, not the day
+  [S15900].
+- **Attribution window drift.** Meta sets it per ad set [S173]. One
+  ad set on 1-day click beside others on 7-day click makes the
+  campaign table unreadable; write one window for judging.
+- **Time zone and currency.** Both are fixed when the account is
+  made and cannot be changed later; check them on the first row,
+  before anything is built [judgment].
+- **Primary actions.** Only primary actions drive bidding [S4273]. A
+  page view marked primary trains the bid on traffic, not leads.
+- **Arabic fields.** Each Arabic keyword, negative and headline needs
+  an English gloss, or the reviewer cannot object to it.
+- **Tracking evidence.** A tick without a date, tester and place is
+  not evidence. Hours 4, 24 and 72 are written before launch, not
+  after the first bad day.
+- **Copied rows.** A repeated ad or ad group keeps the previous row's
+  URL by habit. Re-read the final URL on every row.
+
+## Choosing
+
+- **One sheet per platform, not one sheet for all.** Platforms differ
+  in bid and attribution fields; a combined sheet hides the blanks.
+- **Campaign budget or ad set budget (Meta).** Campaign budget when
+  ad sets are alike and the platform may move money; ad set budget
+  when each audience must get a fixed spend, as in a split test
+  [judgment]. Write the reason in the sheet.
+- **Full sheet or short sheet.** Use the short form only for a
+  change to a live account (one campaign, one test); a new account
+  or a new platform always gets the full sheet.
+- **Who releases.** The level of release follows the guardrails: a
+  change within the stated percentages needs the standing release;
+  anything above goes to the performance lead.
+- **What not to put here.** Plan reasoning belongs in the plan; the
+  sheet carries decisions, not arguments.

@@ -70,3 +70,42 @@ test) gets every field on every item. The structure is the fenced block.
 | `performance-lead` | use the figures in the optimisation plan | date |
 | `account-manager` | show the client the signed report | date |
 ```
+
+## Traps
+
+- **Platform value against client records.** A platform that reports
+  more orders than the client counted is the normal case (view and
+  modelled credit are counted by the platform). Show both and the gap;
+  never quietly choose the larger [judgment].
+- **Changing the attribution setting mid-period.** Results before and
+  after are not comparable. Name the setting in the Scorecard and keep
+  it for the period.
+- **Cost per result without spend.** A fall in cost with a fall in
+  spend may mean the account stopped buying the harder results.
+- **Frequency read alone.** Read it with click and cost trend; a high
+  figure with a steady cost is not fatigue.
+- **One target per row.** Two targets in a row hides which one was
+  missed. Split the row.
+- **A learning as a fact.** A test under its sample size is "not
+  decisive", and the report says so ([test sample
+  arithmetic](../frameworks/test-sample-arithmetic.md)).
+- **Waste without an amount.** "Some wasted spend" is not a
+  diagnosis; each line carries AED and the term, placement or
+  creative.
+- **A forecast written as a promise.** Next-period figures are
+  planned ranges, never guaranteed results.
+
+## Choosing
+
+- **Weekly summary or monthly report.** Weekly for a campaign in
+  learning or a launch month: headline, scorecard, changes. Monthly
+  for the full structure with reconciliation. A client who reads one
+  page gets the Headline and Scorecard first.
+- **Return or cost per result as the lead figure.** Return when the
+  client sells goods and has order values; cost per result when
+  value is not tracked (leads, bookings). Use the stage the client
+  pays for, not the cheapest stage to count.
+- **First-sale or long-horizon return.** First sale unless repeat
+  has been observed for this client; then show both, labelled.
+- **Appendix depth.** Put campaign tables in the appendix; the body
+  holds only the lines that changed a decision.

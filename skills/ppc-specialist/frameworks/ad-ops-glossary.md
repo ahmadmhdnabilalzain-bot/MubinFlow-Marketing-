@@ -86,3 +86,25 @@ repeat them; use the rule in the link.
   definition: ask for it in writing.
 - An entry-level exam syllabus as a credential or as proof of
   attribution or incrementality skill. It is neither.
+
+## Traps when reading paperwork
+
+- **Same word, two meanings.** "Impression" is counted at the server
+  call, at begin to render or when viewable; the paper must say which
+  [S314][S309].
+- **Share of voice** means a share of the slot or a share of exposure;
+  ask which before comparing two quotes.
+- **Bonus units** are not free if they displace paid units or run
+  after the flight; write them on the order.
+- **CPM, eCPM, vCPM.** Compare quotes on one basis only
+  ([media maths](media-maths.md)).
+- **Frequency cap scope.** Per user per campaign or per placement
+  changes real exposure; the cap is written with its scope.
+- **Guaranteed against preferred deals.** A preferred deal books
+  nothing; delivery is not owed [S307].
+
+## Choosing a term to use
+
+- With a publisher, quote the publisher's own term and ask for its
+  definition in writing; with a client, use plain words (shown, seen,
+  clicked) and keep the jargon in the traffic sheet.
