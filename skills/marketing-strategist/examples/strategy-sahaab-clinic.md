@@ -266,3 +266,5 @@ replaced by day-60 data.
 | `ppc-specialist` | Search structure from the channel table | 2026-12-21 |
 | `cro-specialist` | Booking page and form review | 2026-12-21 |
 | `crm-email-specialist` | WhatsApp recall flow | 2026-12-21 |
+| `community-manager` | Voice and boundaries for replies | 2026-12-21 |
+| `arabic-editor` | Arabic brand sheet from the signed strategy | 2026-12-21 |
