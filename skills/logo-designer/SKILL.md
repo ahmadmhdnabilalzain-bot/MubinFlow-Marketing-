@@ -207,12 +207,10 @@ Craft (read when the drawing reaches that point):
   read to hold a stacked or side by side lockup at 80 px wide.
 - [Monograms and compact marks](frameworks/monograms.md): read when
   the name is too long for a small space.
-- [Marks that scale](frameworks/marks-that-scale.md): read for the
-  set of marks, optical sizes, minimum sizes, livery and tail; for
-  "favicon", "small master" and an "impressions table".
-- [Marks for making](frameworks/marks-for-making.md): read when the
-  mark is foil, emboss, weave, metal, thread or thermal print; for
-  "add a gap", "keyline", "two tones" and "cost of the change".
+- [Marks that scale](frameworks/marks-that-scale.md): the set of marks,
+  optical and minimum sizes, livery, "favicon", "small master"; and
+  [marks for making](frameworks/marks-for-making.md): foil, emboss,
+  weave, metal, thread or thermal print, "keyline", "two tones".
 - [Motion hand-off](frameworks/motion-hand-off.md): read for motion.
 - [A logo system](frameworks/logo-system.md): the family of forms.
 
@@ -231,16 +229,17 @@ Commercial frame and delivery:
   marks of unknown status; a rival mark missed.
 
 Templates, checklists, examples:
-- [Logo brief](templates/logo-brief.md): read to write the brief.
-- [Logo routes](templates/logo-routes.md): read to present routes.
+- Templates: [Logo brief](templates/logo-brief.md) to write the brief,
+  [Logo routes](templates/logo-routes.md) to present routes.
 - [Test sheet record](templates/review-logo-test-sheet.md): record a sheet.
 - [Pre-hand-off](checklists/pre-handoff.md): read before submitting.
 - [Review check](checklists/review-check.md): review a logo by another.
 - [Roastery routes](examples/rimal-logo-routes.md): the whole method.
-- [Bakery brief](examples/tamar-logo-brief.md): a finished brief.
-- [Bakery routes](examples/tamar-logo-routes.md): shortest routes.
+- Bakery: [brief](examples/tamar-logo-brief.md), a finished one;
+  [routes](examples/tamar-logo-routes.md), the shortest.
 - [Challenge reply](examples/hasad-challenge.md): a mark challenged.
 - [Advisory routes](examples/tharwa-logo-routes.md): a revision job.
+- [Mark in use and risk](library/j7/index.md): signs, sound, screen, type.
 
 Role files: [UAE angle](uae.md), [Tools](tools.md), [Sources](sources.md).
 Shared: [taste](../taste/SKILL.md) (library, defaults, UAE clichés),

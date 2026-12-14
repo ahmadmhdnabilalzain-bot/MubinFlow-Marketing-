@@ -71,10 +71,10 @@ searches, not from every line.
 - Arabic and Latin pairing and matching: held
   (frameworks/arabic-latin-pairing.md, arabic-latin-matching.md)
 - Bilingual lockups at small size: held (frameworks/bilingual-lockup-small.md)
-- Type design and custom typeface for a brand: missing. Not taught
-- Colour choice, meaning and print behaviour: thin
-  (frameworks/colour-and-print.md). Print held; colour meaning and
-  cross-cultural testing absent
+- Type design and custom typeface for a brand: held
+  (library/j7/custom-typeface.md). Unit J7
+- Colour choice, meaning and print behaviour: held
+  (frameworks/colour-and-print.md, library/j7/colour-meaning.md). Unit J7
 - Marks that scale (favicon, avatar, app icon): held
   (frameworks/marks-that-scale.md)
 - Marks for making (embroidery, engraving, stamp, emboss): held
@@ -86,14 +86,18 @@ searches, not from every line.
   (library/j6/brand-elements.md)
 - Signage, vehicle and large-format application: thin
   (frameworks/marks-that-scale.md). Four mentions; no livery or facade method
+- Sonic logos and audio identity: held (library/j7/sonic-logo.md). Unit J7
+- Graphic elements, patterns and brand illustration: missing. Not taught
+- Signage, vehicle and large-format application: held
+  (library/j7/signage-and-livery.md). Unit J7
 - Earlier marks and missed sightings: held
   (frameworks/earlier-marks-and-missed-sightings.md)
 - Learning from the logo library: held (frameworks/what-the-library-teaches.md,
   taste/library/logos)
 - Logo history and genre knowledge: thin (taste/library/logos). Case cards only;
   no history of identity design
-- Cultural sensitivity in Gulf marks: thin (uae.md, taste/gulf-cliches.md).
-  Cliche list; no sensitivity review method
+- Cultural sensitivity in Gulf marks: held
+  (uae.md, library/j7/cultural-review.md). Unit J7
 
 ### Process
 **Delivery**
@@ -118,16 +122,22 @@ searches, not from every line.
   (library/j6/variants-by-background.md)
 - Stationery, social and application mock-ups: thin (playbooks/open-the-job.md).
   Mentions only; no mock-up method
+- Case-study and portfolio writing: missing. Not taught
+- Naming and tagline lockups with the mark: held
+  (library/j7/naming-and-tagline-lockups.md). Unit J7
+- Dark mode, reversed and one-colour variants: thin (frameworks/file-matrix.md,
+  marks-that-scale.md). One line each; no variant rules by background
+- Stationery, social and application mock-ups: held
+  (library/j7/mockups.md). Unit J7
 
 ### Law
 **Law**
 - Rights and fonts: held (frameworks/rights-and-fonts.md)
 - Trade mark hand-over: held (frameworks/trade-mark-hand-over.md)
-- Trade mark searching and classes (UAE and international): thin
-  (frameworks/trade-mark-hand-over.md). Hand-over held; no search method or
-  class guide
-- AI-generated logos: ownership and risk: thin (frameworks/motion-hand-off.md).
-  No rule on AI marks and registrability
+- Trade mark searching and classes (UAE and international): held
+  (frameworks/trade-mark-hand-over.md, library/j7/trade-mark-search.md). Unit J7
+- AI-generated logos: ownership and risk: held (library/j7/ai-marks.md).
+  Unit J7
 **UAE**
 - UAE mark conventions (national symbols, sacred text, licensed trades): held
   (uae.md, compliance/national-symbols-and-sacred-text.md)
@@ -140,7 +150,8 @@ searches, not from every line.
 - Ghostscript and PDF output: held (tools.md)
 - Editable masters and outside tools (Illustrator, Figma, Glyphs): thin
   (tools.md). Listed; no feature teaching
-- Open-source vector tools (Inkscape, FontForge): missing. Not taught
+- Open-source vector tools (Inkscape, FontForge): held
+  (library/j7/tools-open-vector.md). Unit J7
 - Web reader and Gemini reads for research: held (tools.md)
 
 ### Choosing
