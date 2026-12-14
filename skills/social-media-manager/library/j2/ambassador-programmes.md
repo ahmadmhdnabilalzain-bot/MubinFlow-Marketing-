@@ -56,3 +56,35 @@ State in the brief why the choice fits and why the nearest does not.
 
 Tiers with entry and exit rules; reward budget in the budget split; permit
 number per paid member; a 10-member pilot with a stop date.
+
+## Platform rules to check at design (read 2026-12-14)
+
+- Every post carries the paid partnership label where value is given;
+  the brand approves the first tag [S15005], so the programme has a
+  step for it at joining.
+- Paid use of a member's post runs through per-post permission
+  [S15011]; the programme's terms state it and its period.
+
+## Advanced method: the pilot read
+
+At week eight of a ten-member pilot compute, per member, posts made,
+cost (product, commission, time), tracked result and the quality of
+the posts against the brief. Keep the top half, replace the rest, and
+state the criteria to rise or fall before the pilot, not after. A
+programme that cannot state its cost per primary result at week eight
+does not scale.
+
+## Traps
+
+- Opening applications to hundreds.
+- A reward for praise, not for a stated deliverable.
+- Members under pressure to post weekly.
+- A programme with no exit terms.
+- A member who becomes a paid creator with no new contract.
+
+## Choosing (additional)
+
+- Repeat-purchase product with a community: this programme. Not
+  campaign creators.
+- One-off launch: campaign creators. Not an ambassador scheme.
+- A client with no monthly product or time: do not start.
