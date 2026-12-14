@@ -57,7 +57,12 @@ clamps each tap to 1.4 and fades to the backdrop colour by radius
   product photography) [judgment].
 - Contact shadow: res 512 (256 on phones), blur 3, darkness 1.6,
   opacity 0.7 [judgment].
-- Floor: strength 0.32, blur 0.012, mirror target 256 to 512 px.
+- Floor: strength 0.12, blur 0.03, fade to the backdrop by 85% of the
+  radius, mirror target 256 to 512 px. It must read as a soft satin
+  floor; at 0.32 with blur 0.012 a saturated blue object bled a bright
+  sharp column down the page [judgment].
+- Copy never sits over or under an object: fit the objects into the
+  band below the copy block (see portrait fit), at every width.
 
 ## Failure it prevents
 
@@ -67,6 +72,8 @@ clamps each tap to 1.4 and fades to the backdrop colour by radius
 - A visible floor edge: tone mapping on the floor shader changes the
   backdrop colour; leave tone mapping out of that shader.
 - A sparkle trail in the reflection: unclamped taps on small highlights.
+- A hard mirror: strength above about 0.2 or blur under 0.02 repeats
+  every bright object, sharp, on the floor.
 
 ## Phone version
 

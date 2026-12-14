@@ -43,10 +43,13 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg">
   <path d="${d}"/></svg>`;
 const shapes = new SVGLoader().parse(svg).paths
   .flatMap((p) => SVGLoader.createShapes(p));
-const g = new ExtrudeGeometry(shapes, { depth: 0.08,
-  bevelEnabled: true, bevelThickness: 0.02, bevelSize: 0.02,
+// k = size / path extent. Depth and bevel are in SVG units, so divide
+// the scene-unit values by k, or the emblem scales to a flat sheet.
+const g = new ExtrudeGeometry(shapes, { depth: depth / k,
+  bevelEnabled: true, bevelThickness: bevel / k, bevelSize: bevel / k,
   bevelSegments: 4, curveSegments: 24 });
 g.rotateX(Math.PI); // SVG y points down; scale(1,-1) flips winding
+g.scale(k, k, k);   // then centre it and set its depth in scene units
 ```
 
 Tube (ribbon bookmark, cable, strap):
@@ -68,6 +71,10 @@ follows the corners.
   glass reflections still land on it.
 - Bevel everything a viewer sees: slab radius 0.03 to 0.13 in a
   1-unit-wide object; extrude bevel 0.02 to 0.025 [judgment].
+- Emblems are foil, not the cover paint: `m.foil` (gold, metalness 1,
+  roughness 0.3, envMapIntensity 3, faint warm emissive) standing
+  0.02 to 0.05 proud with a 0.01 to 0.018 bevel. A flat mid-grey
+  `satin` star reads as unlit [judgment].
 - Ground each object: `position.y -= new Box3().setFromObject(o)
   .min.y` after `updateMatrixWorld(true)`. A stale matrix floats it.
 - Keep a tube's last point at floor height, or `ground()` lifts the
@@ -80,7 +87,9 @@ follows the corners.
 
 Boxes and planes with printed faces; unlit cards with no shape; star
 or emblem rendered inside-out (negative scale flips winding, rotate
-instead); a blank emboss because the emblem uses the cover colour.
+instead); a blank emboss because the emblem uses the cover colour;
+a grey, flickering emblem because depth and bevel stayed in SVG units
+and the scaled star sits coplanar with the cover.
 
 ## Phone version
 

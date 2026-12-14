@@ -64,21 +64,24 @@ export function roundedPlane(w, h, r) {
 }
 
 // SVG path string -> bevelled extrusion, centred, scaled to `size`.
+// `depth` and `bevel` are scene units (not SVG units), so a 0.8 emblem
+// with depth 0.03 really stands 0.03 proud and its bevel catches light.
 export function fromSvgPath(d, size, depth = 0.08, bevel = 0.02) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg"><path d="${d}"/></svg>`;
   const data = new SVGLoader().parse(svg);
   const shapes = data.paths.flatMap((p) => SVGLoader.createShapes(p));
+  const flat = new ShapeGeometry(shapes);
+  flat.computeBoundingBox();
+  const fb = flat.boundingBox;
+  const k = size / Math.max(fb.max.x - fb.min.x, fb.max.y - fb.min.y);
   const g = new ExtrudeGeometry(shapes, {
-    depth, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel,
-    bevelSegments: 4, curveSegments: 24,
+    depth: depth / k, bevelEnabled: true, bevelThickness: bevel / k,
+    bevelSize: bevel / k, bevelSegments: 4, curveSegments: 24,
   });
-  g.computeBoundingBox();
-  const b = g.boundingBox, k = size / Math.max(b.max.x - b.min.x,
-    b.max.y - b.min.y);
-  g.translate(-(b.max.x + b.min.x) / 2, -(b.max.y + b.min.y) / 2, 0);
+  g.translate(-(fb.max.x + fb.min.x) / 2, -(fb.max.y + fb.min.y) / 2, 0);
   g.rotateX(Math.PI); // SVG y points down; a rotation keeps the winding
   g.scale(k, k, k);
-  g.translate(0, 0, depth * k);
+  g.translate(0, 0, depth);
   return g;
 }
 

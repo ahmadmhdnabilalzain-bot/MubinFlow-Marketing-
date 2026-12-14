@@ -6,7 +6,9 @@ Verified: 2026-12-14
 
 Never hand-place the camera for a phone. Fit the object's bounding box
 into a free band of the viewport: it cannot be cropped and cannot sit
-under text. Demos: `08-phone`, and every demo at 375.
+under text. Copy never sits over or under a 3D object, at any width:
+fit into the band below the copy block. Demos: `08-phone`, and every
+demo at 375.
 
 ## Who uses it
 
