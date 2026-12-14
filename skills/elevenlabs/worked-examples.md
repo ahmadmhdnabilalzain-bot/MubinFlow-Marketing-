@@ -116,12 +116,14 @@ content rules (accurate and dated) apply to anything longer than this clip.
 
 - Which example to copy: the English reel (1) for a short brand line
   with a bed; the Arabic ad read (2) for any Arabic line, which always
-  goes through the reader panel; the advisory explainer (3) for a long
-  read, split in pieces with request-id stitching.
+  goes through the reader panel; the advisory clip (3) for a short,
+  sober line with a pronunciation respelling and no dated claim. A
+  long read is not shown here: see [speech request](speech-request.md)
+  for splitting and stitching.
 - Seeds: three takes at fixed seeds for the choice, then one seed for
   the approved take, written next to the file.
 - Tags or none: tags for a warm consumer line on v4; none for a sober
-  advisory or clinic read.
+  advisory or clinic read, as example 3 does.
 - What not to copy: the figures and claims in the scripts, which belong
   to the fixture clients; a real client's script uses only that
   client's approved facts.
