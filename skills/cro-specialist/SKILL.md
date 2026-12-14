@@ -45,6 +45,12 @@ copywriter, graphic-designer and ppc-specialist.
   page spec](playbooks/landing-page-spec.md), cold-build read.
 - "visitors from other countries", "segments by country", "a plan for
   another market": [UAE specifics](uae.md) scope test first.
+- "ship it safely", "ramp up", "bandit", "holdout", "when do we stop":
+  [safe rollouts](library/f5/growthbook-rollouts-and-ramps.md) and
+  [decisions, bandits, holdouts](
+  library/f5/growthbook-decisions-bandits-holdouts.md).
+- "average order value test", "orders per visitor": [ratio metrics](
+  frameworks/ratio-metrics-delta-method.md).
 - "150 visits a month, can we A/B test": [low-traffic pages](
   playbooks/low-traffic-pages.md); sizing in the measurement pack's
   [small-sample decisions](../measurement/small-sample-decisions.md).
@@ -170,6 +176,8 @@ Frameworks:
   read before shaping an offer, guarantee or urgency.
 - [Test statistics](frameworks/test-statistics.md): read to run a test;
   variance reduction, one decision metric, guardrail thresholds.
+- [Ratio metrics](frameworks/ratio-metrics-delta-method.md): read when
+  the decision metric is a ratio such as average order value.
 - [Marketplace tests](frameworks/marketplace-and-interference-tests.md):
   read when arms share scarce supply (switchback, cluster, windows).
 - [Benchmarks and lead quality](frameworks/benchmarks-and-lead-quality.md):

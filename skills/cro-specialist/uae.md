@@ -72,6 +72,11 @@ specific to conversion craft.
   library to validate: libphonenumber's UAE mobile pattern covers
   prefixes 50, 52, 53, 54, 55, 56 and 58 [S47]; the list changes
   over time, so do not hard-code it.
+- Price display, the dirham sign, date and phone display patterns and
+  country-code fields: the [UAE formats pack](../uae-market/SKILL.md)
+  (dirham sign, phone numbers, dates) holds the current rules; do not
+  restate them in a spec or a test plan. Check a variant's price and
+  phone field against it before launch.
 - Save a number as a contact: show it as text with the `tel:` link.
 
 ## Trust signals that carry weight
