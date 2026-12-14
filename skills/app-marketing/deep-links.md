@@ -42,7 +42,14 @@ available for new iOS 14 and later campaigns.
 ## Build checklist
 
 1. Host the association files on the real domain, no redirect, over
-   https. [S20]
+   https. [S20] Apple: one apple-app-site-association file and one
+   entitlement per subdomain; Apple's CDN fetches it within 24 hours
+   and devices recheck about weekly, so a fix is not instant. [S20000]
+   Android: assetlinks.json under /.well-known with autoVerify in the
+   manifest; wait 20 seconds before testing; on Android 15 and higher
+   a change takes up to seven days, on 14 and lower it lands only at
+   install or update. [S20001] On Android 11 and lower every host in
+   the manifest must verify or the app is not the default. [S20001]
 2. Write one route table: link path to screen, with a web fallback for
    every path. Done when each path has an owner and a test link.
    [judgment]

@@ -22,6 +22,14 @@ Email and WhatsApp flows are in the CRM pack; consent law is in
 
 ## Android permission, read 2026-12-14 [S14436]
 
+Read again 2026-12-14 [S20002]: an app targeting Android 13 or higher
+controls when the dialog shows; one targeting 12L or lower that is
+denied once is not asked again until reinstall. Apple's system asks
+once and records the answer; provisional authorisation sends quiet
+trial notices to notification centre with Keep and Turn Off buttons
+[S20003], so use it when the value is not yet visible, and the full
+prompt after the first success moment [judgment].
+
 On Android 13 and later the app starts with notifications off and must
 request POST_NOTIFICATIONS. A denial blocks all channels except a few
 exempt roles. For an app that targets Android 12L or lower, one tap on

@@ -82,6 +82,18 @@ first-time downloads. [S2]
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
 
+## Google Play listing experiments, read 2026-12-14 [S20004]
+- Per app: one default graphics experiment or up to five localised
+  ones at once, so Arabic can run beside English only as localised
+  experiments. [S20004]
+- Up to two variants; the experiment name is 50 characters or fewer;
+  target metric is install clicks, open clicks or pre-registration
+  clicks. [S20004]
+- Advanced settings (variants, audience share, minimum detectable
+  effect, confidence level) lengthen the run when changed; the
+  defaults give the shortest run. [S20004]
+- Play advises one asset per test. [S20004]
+
 ## Advanced methods
 - **Power before launch.** Estimate the base conversion rate from App
   Analytics; with a base near 30 percent and 1,000 visits a week, a
