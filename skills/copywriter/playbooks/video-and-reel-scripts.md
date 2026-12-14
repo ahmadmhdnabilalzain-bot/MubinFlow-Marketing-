@@ -208,3 +208,12 @@ so treat them as defaults and check the platform's own caption tool.
 Choose by job, placement and where the picture needs the frame.
 
 Sources: [S111], [S14105], [S14106].
+
+### Arabic subtitle figures, read 2026-12-14
+The Netflix Arabic guide gives 42 characters per line, and a reading
+speed of up to 20 characters a second for adult programmes (17 for
+children's; the page also lists a 23 figure in another rule, so read
+the page for which applies) [S14112]. It sets numerals above 10 and
+MSA only for subtitles. This replaces the "unverified" note above for
+broadcast-style subtitles; on a 9:16 phone frame still proof the
+lines with a native reader.

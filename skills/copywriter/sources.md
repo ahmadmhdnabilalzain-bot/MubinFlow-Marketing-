@@ -1436,3 +1436,42 @@
 - tier: P
 - supports: first timestamp 00:00, at least three timestamps in ascending
   order, 10 second minimum chapter, manual chapters override automatic ones
+## S14110
+- title: The Four Dimensions of Tone of Voice
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/tone-of-voice-dimensions/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: formal vs casual, serious vs funny, respectful vs irreverent,
+  matter-of-fact vs enthusiastic; effect sizes 0.5 to 1 point on 5; anti-tone
+  words; vary tone by situation; Likert testing
+## S14111
+- title: Spam policies for Google web search: scaled content abuse
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/essentials/spam-policies
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: scaled content abuse: many pages made to manipulate rankings with
+  little value, however created, including generative tools
+## S14112
+- title: Arabic Timed Text Style Guide
+- publisher: Netflix Partner Help Center
+- url: https://partnerhelp.netflixstudios.com/hc/en-us/articles/215517947-Arabic-Timed-Text-Style-Guide
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: MSA only, 42 characters per line, reading speed 20 characters per
+  second adult and 17 children, numbers above 10 as numerals, gender-neutral
+  identifiers follow the voice heard
+## S14113
+- title: Netflix Games Internationalization Requirements
+- publisher: Netflix Partner Help Center
+- url: https://partnerhelp.netflixstudios.com/hc/en-us/articles/4411631891859-Netflix-Games-Internationalization-Requirements
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: second-person UI strings in gendered languages, prefer nouns over
+  adjectives for neutrality, masculine as hint of neutrality is valid but look
+  for inclusive alternatives

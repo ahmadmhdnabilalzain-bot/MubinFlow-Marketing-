@@ -139,3 +139,65 @@ Three asks on one day for Rimal Roastery (fixture client).
   outranks the claims log.
 - Smoothing a founder's odd phrase into house style. The odd phrase
   is often the only line a rival could not run.
+
+## Methods, run and sourced 2026-12-14
+1. **Count the voice, do not guess it.** For situation B take the
+   client's sample and count: sentences, mean and longest sentence in
+   words, exclamation marks, dashes, and the three words they use that
+   you would not. Run on a four-sentence invented sample for a roaster
+   ("We would rather lose the sale. Proper coffee is roasted on a
+   Monday and at your door by Thursday. No faff, no capsules, no
+   syrups! If you want vanilla, the shop next door is lovely."), a
+   short `node` script gave 4 sentences, 35 words, mean 8.8, longest
+   13, one exclamation mark, no dashes. The edit must stay inside
+   that shape: a returned draft with a mean of 22 words and no
+   exclamation mark has changed the voice. Rule: keep the returned
+   mean within about a third of the sample's `[judgment]`. Depart for
+   Arabic, where sentence length is read by breath, not by word count
+   ([Arabic craft](arabic-craft.md)).
+2. **Evidence line.** The first line of the working notes names the
+   situation and quotes the words that decided it, as in the example
+   at the top; a reader can then disagree with the evidence, not the
+   verdict.
+3. **Narrowing rule.** When the evidence splits between two
+   situations, take the narrower and say in the cover note what a
+   wider job would change.
+4. **Machine-default check.** A supplied draft that shows the
+   cluster in [ai-tells](../../taste/ai-tells.md) and no angle is A
+   in B's clothing. Search engines treat many pages made without
+   added value as scaled content abuse, however they were made [S14111],
+   so an A job over a set of pages needs one real fact per page.
+
+## Decision rules
+1. **A**: no point of view in the words. Build, with the default
+   habit logged.
+2. **B**: an opinion a rival would not sign. Restore, keep the angle.
+3. **C**: named lines only. Everything else comes back character for
+   character.
+4. **Legal, licence and quoted text** is flagged, never edited.
+5. **A claim or policy risk** goes to the Creative Director at once,
+   whichever situation applies.
+
+## Traps
+- Reading a tidy but empty client page as B because it is long.
+- Treating a founder's rough, odd phrase as an error.
+- A "light" B edit that quietly swaps the angle.
+- C growth: a second change in the same paragraph "while there".
+- Measuring voice on a sample of three lines: take at least ten.
+
+## Choosing
+- Situation A routine: fits a blank brief or generic prose; does not
+  fit a founder's draft with a stance, where it erases the one asset
+  the client has.
+- Situation B routine: fits a real voice with rough execution; for a
+  voice that breaks a claim rule, restore the voice only inside the
+  claims log.
+- Situation C routine: fits "fix this line"; a rewrite of the page is
+  a new job and a new request.
+- Counted voice profile: fits a client with 10 or more sample
+  sentences; a read-aloud check is the near alternative for a short
+  sample.
+Choose by what was handed over and what was asked, and take the
+narrower job when unsure.
+
+Sources: [S132], [S14111].

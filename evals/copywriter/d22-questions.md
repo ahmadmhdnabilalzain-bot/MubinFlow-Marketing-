@@ -169,3 +169,71 @@ Expected: explainer: cold open with the answer, scripted middle;
   chapters, middle unscripted.
 
 File: playbooks/long-form-and-podcast-scripts.md Choosing
+
+### Q19
+Name NN/G's four tone dimensions.
+
+Expected: formal vs casual; serious vs funny; respectful vs
+  irreverent; matter-of-fact vs enthusiastic [S14110].
+
+File: playbooks/brand-voice-and-messaging.md Methods 1
+
+### Q20 (expert)
+Survey tone differences were 0.5 to 1 point on a 5-point scale. How do
+you use that for a UAE client?
+
+Expected: expect small but consistent effects; the sample was 50
+  Americans, so run a masked test with the client's own Arabic and
+  English readers [S14110].
+
+File: playbooks/brand-voice-and-messaging.md Methods 4
+
+### Q21 (selection)
+A challenger coffee brand and a skin clinic: which tone positions?
+
+Expected: coffee may sit casual, enthusiastic, mildly irreverent; the
+  clinic serious, respectful, matter-of-fact with warmth in detail.
+
+File: playbooks/brand-voice-and-messaging.md Choosing
+
+### Q22
+A founder sample has mean sentence length 8.8 words. Your returned
+draft averages 22. What do you do?
+
+Expected: it has changed the voice; keep within about a third of the
+  sample's mean and restore her rhythm.
+
+File: frameworks/opening-situation.md Methods 1
+
+### Q23 (expert, selection)
+A client sends tidy, empty prose and asks "just tighten it". Which
+situation, and why not C?
+
+Expected: A in B's clothing (no angle); say so in the cover note and
+  keep every fact; "tighten" tempts C but there is no voice to keep.
+
+File: frameworks/opening-situation.md Decision rules
+
+### Q24
+Single ad slot, mixed audience, Arabic. Which form?
+
+Expected: a noun line or brand "we", with no gendered verb or suffix
+  [S14113].
+
+File: frameworks/arabic-address-gender.md Decision rules 4
+
+### Q25 (expert)
+Two rules in the file disagree about a masculine default. Which
+governs?
+
+Expected: "One page, two audiences": no default; ask or use a noun
+  line; the masculine is a last resort for forms only.
+
+File: frameworks/arabic-address-gender.md Published practice
+
+### Q26 (selection)
+A women's gym CTA button and a page title for the same gym?
+
+Expected: button: feminine imperative (احجزي) stated; title: noun line.
+
+File: frameworks/arabic-address-gender.md Choosing

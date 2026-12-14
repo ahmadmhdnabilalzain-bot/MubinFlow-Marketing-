@@ -7,8 +7,8 @@ Scores come from file signals (Choosing, traps, dated sources, decision
 rules); only the files deepened were read in full. 3 meets the bar; 0 to 1 is
 deepened. Examples, checklists and templates are not scored.
 
-- 0 frameworks/arabic-address-gender.md
-  lacks Choosing,traps,dated src,rules
+- 2 frameworks/arabic-address-gender.md
+  left: Gulf feminine forms unsourced
 - 2 frameworks/arabic-craft.md
   lacks Choosing,rules
 - 1 frameworks/awareness-stages.md
@@ -30,8 +30,8 @@ deepened. Examples, checklists and templates are not scored.
   lacks traps,rules
 - 2 frameworks/machine-text-marks.md
   lacks Choosing,rules
-- 0 frameworks/opening-situation.md
-  lacks Choosing,traps,dated src,rules
+- 2 frameworks/opening-situation.md
+  left: no stylometry source read
 - 1 frameworks/persuasion-and-manipulation.md
   lacks Choosing,traps,rules
 - 1 frameworks/policy-safe-wording.md
@@ -142,8 +142,8 @@ deepened. Examples, checklists and templates are not scored.
   lacks Choosing,dated src,rules
 - 0 playbooks/brand-platform-and-launch-film.md
   lacks Choosing,traps,dated src,rules
-- 0 playbooks/brand-voice-and-messaging.md
-  lacks Choosing,traps,dated src,rules
+- 2 playbooks/brand-voice-and-messaging.md
+  left: Arabic tone research absent
 - 2 playbooks/creator-scripts.md
   left: TikTok disclosure page did not open; Arabic delivery rules
 - 2 playbooks/crisis-and-recall-copy.md
@@ -218,3 +218,9 @@ Still 0 or 1 after this pass: every other file marked 0 or 1 above.
   left: TikTok disclosure page did not open; Arabic delivery rules
 - playbooks/long-form-and-podcast-scripts.md: 0 to 2
   left: podcast platform specs unread
+- playbooks/brand-voice-and-messaging.md: 0 to 2
+  left: Arabic tone research absent
+- frameworks/opening-situation.md: 0 to 2
+  left: no stylometry source read
+- frameworks/arabic-address-gender.md: 0 to 2
+  left: Gulf feminine forms unsourced
