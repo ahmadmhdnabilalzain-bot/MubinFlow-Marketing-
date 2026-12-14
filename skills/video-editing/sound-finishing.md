@@ -76,3 +76,37 @@ returns within the release time.
 - Converting sample rate in several steps.
 - Dithering a file that will be encoded again.
 - Stems that do not sum to the mix.
+
+## Filter settings read from the vendor, and runs (2026-12-14)
+
+FFmpeg's reference [S14510], FFmpeg 6.1.1 here, synthetic tones: show the
+direction, not a verdict on a real mix.
+
+- `deesser`: `i` 0 to 1 (default 0, inactive until raised), `m` 0 to 1
+  (0.5), `f` 0 to 1 (0.5); `s=e` outputs only the removed sibilance, the
+  way to hear what is being cut. The band-limited compressor above is
+  the alternative where the tool has no de-esser.
+- Polarity test: two microphones recording one source can cancel. A 300 Hz
+  tone in a stereo pair read -31.9 LUFS on the mono sum in phase and
+  -70.0 (silence) with one channel inverted, so a mono-sum drop can be
+  total. Flip one microphone's polarity and re-measure.
+- Dither: `aresample=osf=s16:dither_method=triangular`; `dither_scale`
+  0 to INT_MAX (1). A sine 70 dB down read -88.9 dB at 16-bit without
+  dither and -90.0 with triangular dither against -91.1 at 24-bit; the
+  overall RMS is not the test for dither (it moved by 1 dB); the reason
+  is to turn quantisation distortion into steady noise, judged on a
+  spectrum [judgment]. Dither once,
+  at the final 16-bit reduction.
+- `aresample` converts rate once; dither and rate conversion live in
+  the same filter, so write both in one call.
+
+## Choosing
+
+- Stinging "s" on a clean voice: de-esser at 3 to 6 dB; none on a dull
+  voice.
+- Two microphones on one voice: polarity first, then delay (2.9 ms per
+  metre), then tone match; skipping the order hides a cancellation.
+- A deliverable at 16 bit (many web files): dither once at the end; a
+  file going to a lossy encoder gets none.
+- A dubbing request: M&E stem with room tone restored; a plain "no voice"
+  bounce leaves holes where the dialogue sat.

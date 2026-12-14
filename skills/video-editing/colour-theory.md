@@ -157,3 +157,16 @@ define the look as numbers and skin and product pass the checks.
 - A look built from the brand's logo on white and applied to footage
   lit warm: the brand hue shifts; build from the footage's lighting.
 - Every shot saturated: nothing is the accent.
+
+## Choosing
+
+Craft practice [judgment]; confirm against the brief.
+
+- A brand with a primary colour: use it as the anchor and bias the grade
+  toward its complement in shadows only if the brief wants contrast.
+- A premium or calm brief: low saturation, one accent, controlled warm
+  highlights; a dense palette tends to read as sale-price [judgment].
+- A food or health brief: keep skin and product natural; colour meaning
+  claims do not override accuracy.
+- A colour meaning claimed from one source: treat it as a tendency, not
+  a rule; test on the viewer.

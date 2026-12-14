@@ -78,3 +78,17 @@ client releases (release level, LEDGER 4a): the agent drafts.
 - Chaining "simpler" shots: each paid call draws on the one ceiling.
 - Dropping a piece the client's photo could carry.
 - Telling the client about attempts or credits.
+
+## Choosing
+
+- The piece shows the real product and a good photograph exists: go
+  straight to a template; do not spend a generation first.
+- The shot needs hands, a crowd, an exact count or a long take: template
+  or a simpler shot; these are known weak points, not bad luck.
+- Attempt 2 failed but a trim rescues it: accept with the edit; it needs no
+  paid call and is the cheapest fallback.
+- Neither pictures nor an allowed step remain: drop the piece with the
+  plain words above; a weak piece under the client's name costs more than a
+  missing one.
+- Never choose a fallback by what is cheapest alone: the order is by cost
+  but the first that keeps the brief's meaning wins.

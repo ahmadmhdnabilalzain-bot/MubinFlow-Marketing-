@@ -48,3 +48,11 @@ food and drink policy (late 2025) [S10].
 Reseller blogs and exchange sheets (tier X) describe their own markets
 or networks; they show typical ranges only. No foreign code is
 UAE law. The 2019 IAB primer is older and generic [S11].
+
+## Choosing
+
+Craft practice [judgment]; confirm with the media owner.
+
+- A figure older than a year: re-read the source before using it.
+- A source that cannot be opened: mark [unverified] and ask the owner;
+  say what was not read (for example the manual's appendices).

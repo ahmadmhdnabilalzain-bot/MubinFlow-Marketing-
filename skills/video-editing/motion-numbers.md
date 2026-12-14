@@ -90,3 +90,36 @@ the set chosen; the percent sign and "AED" on the correct sides.
   keep it at 0.06 times the size or less.
 - Scaling a title from a 16:9 canvas to 9:16 and leaving it in the
   middle of the interface area.
+
+## Filter settings read from the vendor, and runs (2026-12-14)
+
+FFmpeg's `xfade` and `zoompan` [S14510], FFmpeg 6.1.1, 30 fps 320 x 568
+clips of 3 s each.
+
+- `xfade`: both inputs must share size, pixel format, frame rate and
+  timebase; `duration` is the length of the transition and `offset` is where
+  it starts in the first clip, so the output is offset plus the second
+  clip: `offset=2.5:duration=0.5` gave 5.5 s. Trap: `offset=3` (the end of
+  the first clip) gave 3.07 s, the second clip lost. Keep offset at most
+  the first clip's length minus the duration. The filter lists dozens of
+  transitions (`fade`, `wipeleft`, `slideleft`, `fadeblack`, `circlecrop`
+  and others); a different frame rate on one input is refused.
+- `zoompan`: `z` zoom (1 to 10, default 1), `x` and `y` default 0, `d`
+  frames per input image (default 90), `s` output size (default hd720), `fps`
+  (default 25). Trap: the output is not the input's size or rate: a 320 x
+  568 still came out 1280 x 720 at 25 fps, so a vertical master needs `s`
+  and `fps` written. The zoom of 1.0015 a frame reaches 1.5 after 334
+  frames; set `d` to the shot's frames.
+- Timing rules for a move still come from this file's table; filters only
+  implement them.
+
+## Choosing
+
+- A cut between two shots of one scene: a hard cut; `xfade` only for a
+  time jump.
+- A slow push on a still: `zoompan` with `s` and `fps` written, from a
+  source of at least twice the output size to avoid soft edges.
+- A transition between different looks: `fadeblack` or a dip, 0.3 to 0.5 s;
+  wipes read as a template.
+- A transition that must land on a beat: set `offset` from the beat's
+  time minus half the duration.

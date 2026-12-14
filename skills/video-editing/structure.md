@@ -77,3 +77,18 @@ or a line cannot be used (unsupported claim, wrong number).
 - Two stories in one cut: if the sentence needs "and also", split into
   two videos (repurposing.md in video-production).
 - Every beat the same length: see rhythm-by-format.md.
+
+## Choosing
+
+Craft practice [judgment]; confirm against the brief.
+
+- A script that survived the shoot: build from selects in script order,
+  then cut.
+- A script that did not survive: re-order by the story sentence (the
+  storytelling file), not by the shoot order.
+- An opening: the strongest image or claim in 3 seconds for social; a
+  slower open only where the brand's tone and the platform allow.
+- An ending: the call to action on the last frame for adverts; a held
+  image for films; never both.
+- Two orders change the meaning: choose the one the evidence supports and
+  note it for the client.

@@ -64,3 +64,35 @@ sounds seamless is `viewer-or-check`. Numbers are starting points. [judgment]
 - Music beat dictating every cut: see rhythm-by-format.md.
 - Using a track edit as if it were a new licensed work: an edit of a
   licensed track is still that licence.
+
+## Filter settings read from the vendor, and runs (2026-12-14)
+
+FFmpeg's `acrossfade` and `afade` [S14510], FFmpeg 6.1.1 here.
+
+- `acrossfade`: `d` duration (default set by `ns`, 44100 samples), `c1` and
+  `c2` curves, `o` overlap (on). Trap: the default is a number of
+  samples, not seconds; at 48 kHz it is 0.92 s, and an 8 s pair came out
+  7.08 s long. Write `d=` in seconds.
+- Curve choice matters: two uncorrelated pink-noise clips crossfaded
+  2 s with the default linear `tri` curve dipped 2.5 dB at the midpoint
+  (-24.9 to -27.4 dB RMS); `qsin` (quarter sine) held the level (-24.4).
+  Use `qsin` for two different pieces of music, `tri` only when the two
+  sides are the same material (a loop point cut in the same bar).
+- `afade`: `t` in or out, `st` start, `d` duration, `curve` from 20+
+  names (`tri` default, `qsin`, `exp`, `log`, `hsin`), so write the curve.
+  A fade-out on `tri` sounds as if it lingers; `qsin` or `exp` reaches
+  silence at a more natural rate.
+- Bar arithmetic as above: at 90 bpm in 4/4 a bar is 2.667 s, so a cut that
+  removes 4 bars removes 10.667 s; confirm it lands within one frame.
+
+## Choosing
+
+- Two different music cues joined mid-piece: equal-power (`qsin`)
+  crossfade, one or two beats, under speech.
+- A loop point in the same cue: a short `tri` crossfade, 2 to 8 frames,
+  only on a bar line.
+- A hard stop is right only after a loud last note; a quiet ending needs
+  a fade chosen by ear.
+- A client's track is too short: loop whole bars twice, then end on its
+  button; stretching tempo is the last resort because it smears
+  transients [judgment].

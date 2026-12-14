@@ -114,3 +114,14 @@ header already holds it; otherwise a template render from the client's
 pictures, with the client told in plain words. Pass the sheet to the
 operator if an exception is wanted (fallbacks.md).
 Junior: tries again and breaks the ceiling.
+
+## Choosing
+
+Use these cases as a check, not as templates:
+
+- Does the brief put a printed pack, a price or a person in the picture?
+  Cases 1 and 2 show the route that never generates it.
+- Is the failure a model weakness or a sheet gap? Read the second-attempt
+  prevention note before spending an attempt.
+- Would the client notice the difference? If a real photograph serves,
+  the senior choice is almost always the one that keeps it.

@@ -141,3 +141,30 @@ route the plain words in fallbacks.md.
 - "A few extras to choose from".
 - Retrying an ambiguous network failure with a new key.
 - Adding a repair step after the second attempt failed.
+
+## Re-read against the vendor, 2026-12-14
+
+Higgsfield's "Billing and retention" page [S14521] still says: successful
+generation requests are charged to the balance at a cost set by model and
+parameters; the estimate endpoint takes the same body as the generation
+call and returns a USD figure ("authoritative for your account"); funds
+added to a balance expire one year after they are added. Nothing in the
+rules above changed. The expiry matters for planning: a prepaid balance
+bought for one big campaign is not a store of value, so the plan buys what
+it will use inside the year (the host decides; the agent only reports).
+
+## Choosing
+
+- Two models serve a shot equally: compare their estimates and take the
+  cheaper; the estimate is free and counts as no attempt.
+- First attempt fails one named check: spend attempt 2 on the one change
+  (second-attempt.md). Fails for two independent causes: stop; a retry
+  would be a guess.
+- Response lost on the network: repeat with the same key; a new key is a
+  new, charged attempt.
+- A multi-shot call against several single-shot calls: the multi-shot is
+  one step and one attempt, so it fits a budget that cannot afford six
+  steps, but a failure in one shot costs the whole attempt; choose single
+  shots when one shot is the risky one.
+- A script longer than the model limit: declare every part as a step in the
+  header before the first call; adding a part later is not allowed.

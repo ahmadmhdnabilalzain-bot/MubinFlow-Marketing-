@@ -442,3 +442,23 @@ Every source below was opened on the retrieval date.
 - retrieved: 2026-12-06
 - tier: P
 - supports: motion from a source video applied to an image
+
+## S14520
+- title: FFmpeg Filters Documentation (video analysis filters)
+- publisher: FFmpeg project
+- url: https://ffmpeg.org/ffmpeg-filters.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: freezedetect, signalstats, scdet and ssim options; the runs in
+  judging.md were made with FFmpeg 6.1.1 on synthetic clips
+
+## S14521
+- title: Billing and retention (Higgsfield API Docs)
+- publisher: Higgsfield
+- url: https://docs.higgsfield.ai/docs/concepts/billing-and-retention
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: successful requests charged; estimate endpoint; balance funds
+  expire one year after being added

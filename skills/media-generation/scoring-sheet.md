@@ -147,3 +147,16 @@ Not compared: not scored, and the piece is held.
   scores them.
 - A strong frame does not carry a weak clip: a clip is scored on its
   whole length and on how it fits the cut, lines 9 to 11.
+
+## Choosing
+
+- Gate fail (a hard gate in judging.md): not accepted, whatever the total;
+  do not score to rescue it.
+- High total, one line at 2 (for example the product's truth): the low line
+  rules; fix that line or change route.
+- A line with no input: "not scored"; a guessed score is worse than a gap
+  because it reads as evidence.
+- Two candidates within one point: choose by the product's truth, then by
+  fidelity to the brief; craft and polish break the last ties.
+- Hero piece against a small social still: the panel and the reference
+  comparison for the hero; the measures and one read for the still.

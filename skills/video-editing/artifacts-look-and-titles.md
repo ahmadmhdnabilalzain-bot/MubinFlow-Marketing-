@@ -136,3 +136,12 @@ one; see arabic-titles.md). Bilingual files take the language token `bi`.
 - A title row with no direction per line.
 - Sizes that disagree with arabic-titles.md: Arabic at about 15 per
   cent above its Latin partner in the same row pair.
+
+## Choosing
+
+Craft practice [judgment]; confirm against the brief.
+
+- A series: the grade note names the look once and each shot's offsets.
+- A bilingual title: a title sheet per language with the shared timing.
+- A client revision: update the sheet's version and say what changed;
+  never overwrite a version.

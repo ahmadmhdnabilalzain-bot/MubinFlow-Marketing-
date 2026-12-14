@@ -1,6 +1,6 @@
 # Content flags by category and emirate
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 Use to decide, in the first hour of a brief, whether a job needs a
 stop and the client's decision. The rules themselves live in the
@@ -59,6 +59,34 @@ and the owner [judgment]. Ask whether people in the picture
 Owners may add restrictions for alcohol, cannabis and political
 messaging [S14]. Decline outdoor political or religious messaging in a
 brand job and escalate.
+
+## Road corridors in Dubai: what the manual lists as not to show
+
+From Table 42 of Dubai's OOH Advertising Manual, Edition No. 2, 2024,
+page 51 and 52, read 2026-12-14 [S14500]. A reading, not an approval:
+RTA or Dubai Municipality and the media owner confirm.
+- Anything that imitates a traffic control device or instructs the
+  driver ("Stop", "Give Way", "No Entry"); reflectors; large red areas on
+  a lit sign; colours that confuse traffic signals.
+- Content that could be taken as offensive or objectionable: the
+  authority may order removal even if consent was granted.
+- Religious symbols or signs inconsistent with Islamic Sharia law, and
+  sentences or symbols with non-moral meaning.
+- Encouragement of excessive gambling, online gaming, lottery, explicit
+  sexual imagery, alcohol or tobacco consumption.
+- Medicine, beauty and health-product claims without scientific backing.
+- Placement that blocks bus shelters or other public facilities.
+Rule for the agent: any of these on a brief is a stop; ask the client,
+then the owner, and write the answer in the approval record.
+
+## Choosing
+
+- First-hour triage of a brief: run this file's lists top to bottom
+  by category, then the compliance pack for the claim itself.
+- A roadside idea with a sports or gaming brand: expect a stop under the
+  gambling and gaming line; check the category before creative.
+- Mall or private-property screens: the owner's own policy may be
+  stricter than the manual; ask, do not assume the manual is the ceiling.
 
 ## Stop rules
 

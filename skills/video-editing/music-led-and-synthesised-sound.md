@@ -98,3 +98,16 @@ A sound with no source record does not go in the cut.
 - Reporting a stem measured through a bus.
 - Reading a designed onset as a click and "fixing" it.
 - A sonic asset invented in the edit and not recorded.
+
+## Choosing
+
+Craft practice [judgment]; confirm against the brief.
+
+- A piece with one line of speech: music-led levels from this file, the
+  line first.
+- A piece with no voice at all: synthesised or licensed bed with designed
+  hits; cut to the beat grid.
+- Code-made sound beside licensed music: match level by short-term
+  loudness and key; a synthetic bed in a different key reads as an error.
+- Defaults to write down every time: `sine` amplitude 1/8 and rate 44100,
+  `anoisesrc` amplitude 1.0 (sound-design.md).

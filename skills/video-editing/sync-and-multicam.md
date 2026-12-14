@@ -75,3 +75,31 @@ offset is doubtful leave sound at zero or slightly late, never early.
 - Fixing a drifted clip by moving it once: it will be wrong again later.
 - Different frame rates between cameras and the project: pulldown or
   retiming errors show as judder.
+
+## A measured offset, run here (2026-12-14)
+
+A script check with numpy 2.5 and FFT cross-correlation, 48 kHz, on
+synthetic band-limited noise (not speech): the camera track was built 0.137 s
+late, at 30 per cent level, with added noise at 20 per cent. The found
+offset was 0.137000 s (6,576 samples), exact to the sample; a frame at
+25 fps is 0.040 s, so the method is far finer than the frame. Real speech
+in a noisy room correlates less cleanly: take the peak only if it stands
+well above the next one, and report the ratio.
+
+Drift: a 0.01 per cent clock difference (100 parts per million) moved the
+offset by 0.4 ms in 4 s of audio. Scaled, 100 ppm is 0.36 s an hour, 9
+frames at 25 fps. Measure the offset in the first and last two seconds of
+every long take; a shift over 1 frame (0.04 s at 25 fps) means stretch the
+sound by the ratio, not slide it once.
+
+## Choosing
+
+- Camera scratch audio exists: cross-correlate it with the recorder; a clap
+  is the backup, not the method.
+- No scratch audio: a clap or slate; check the end as well as the start.
+- A take over about 10 minutes from two devices: measure at start and end;
+  re-sync in pieces if drift exceeds 1 frame.
+- Many angles of one event: sync every angle to the one recorder, never
+  angle to angle; errors add otherwise.
+- Phone clips with variable frame rate: convert to constant rate first;
+  syncing a variable-rate file drifts in the edit.

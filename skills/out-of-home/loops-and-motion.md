@@ -1,6 +1,6 @@
 # Loops and motion
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 ## Motion levels
 
@@ -14,8 +14,52 @@ maximum transition time; ask the owner for both and design to them
 
 For the UAE, the Dubai content guidelines address animations and
 promotional displays [S1], and Dubai shopfront signs must be static
-[S4]. The text of the roadside motion rule was not read: ask the owner
-[unverified].
+[S4].
+
+## What Dubai's OOH Advertising Manual asks of digital faces
+
+Read on 2026-12-14 from the manual's pages (Edition No. 2, 2024) [S14500].
+The file is image-only, so the figures below were read from page images:
+tables 35 and 36 (pages 47 to 48), 71 and 72. Who confirms: the owner
+and RTA or Dubai Municipality through the permit; the manual is the
+rule, this file is a reading of it, not an approval.
+
+- Message hold: static digital signs, at least 10 seconds; video or
+  animated signs, at the discretion of RTA or Dubai Municipality.
+- Transition: Table 35 says 1 second between messages; Table 36 lists
+  the transition as instantaneous for electronic signs. The two differ,
+  so design the file to cut cleanly and let the owner state which applies.
+- Animated creative is allowed in pedestrian areas only; a face that
+  only rotates still images may sit wherever the zone rules allow.
+- No story-boarding: consecutive frames may not tell a story or build
+  anticipation. This bans the "frame 1 asks, frame 2 answers" sequence
+  on Dubai roadside faces; keep every frame whole.
+- No movement in a static message: no animation, flashing, scrolling,
+  intermittent light or full-motion video.
+- Colour sequence: bright, dark, bright is not permitted; only dark, dark,
+  dark or bright, bright, bright across consecutive frames.
+- No audio. On a fault, the sign freezes on one still frame.
+- No advertisement dominated by red, yellow or green, and none that
+  copies or resembles a traffic sign, instruction or symbol.
+- For roadside static electronic signs the manual gives a ceiling of 8
+  different messages a day and applies it to roads averaging up to
+  140 km/h; the animated table adds white backgrounds should be avoided.
+
+Do not carry these figures to Abu Dhabi, Sharjah or a private mall:
+each owner and emirate has its own sheet. Say which one the file uses.
+
+## Choosing
+
+- Roadside Dubai face, driver audience: one still, bold frame, brand in
+  it, no sequence. Fits the manual's rules; a motion-led idea does not.
+- Pedestrian precinct or mall (owner permits animation): subtle motion
+  inside a 10-second hold, one reveal at most. A full story spot does
+  not fit a viewer who walks past in 3 seconds.
+- Several frames bought as a sequence: only where the owner confirms
+  in writing that the rule does not apply; otherwise buy frames that
+  each stand alone, which also survives random programmatic play.
+- When the owner cannot name the hold and transition: design to 10
+  seconds and a hard cut, the strictest reading in this file.
 
 ## The seven-second spot (judgment)
 

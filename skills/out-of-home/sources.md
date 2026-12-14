@@ -270,3 +270,18 @@
 - tier: P
 - supports: Mada as official entity issuing permits; manual adherence
 
+
+## S14500
+- title: Dubai Out of Home Advertising Manual, Edition No. 2 (2024)
+- publisher: Roads and Transport Authority, Dubai (with Dubai Municipality
+  and the Department of Economy and Tourism)
+- url: https://www.rta.ae/links/out-of-home-advertising.pdf
+- published: 2024-08-15
+- retrieved: 2026-12-14
+- tier: P
+- supports: digital signage tables 35 to 37 (hold 10 s, transition,
+  no story frames, colour sequence, no audio, luminance limits in cd/m2,
+  night one quarter), content table 42 (Arabic 50 per cent, right and
+  above English, 6 bits per language), animated signs on pedestrian areas
+  only; the PDF has no text layer, so pages 47, 48, 51, 52, 71 and 72
+  were read as page images; the rest of its 112 pages was not read

@@ -87,3 +87,29 @@ agree.
 - Relinking by name when two cards produced the same clip name: use the
   reel id and timecode.
 - Interchange that silently drops speed changes: list them and re-check.
+
+## Rates worked out, and a choice (2026-12-14)
+
+- 24000/1001 is 23.976024 frames a second; 30000/1001 is 29.970030. Playing
+  23.976 material as 24 runs 0.1 per cent fast: 3.6 s over an hour, and
+  one frame in about 41.7 s as written above. Treat a delivery that says
+  "24" and a file that is 23.976 as a mismatch to resolve, not a rounding.
+- A timeline at the wrong rate retimes every clip and shifts the audio
+  unless the audio is stretched the same ratio: measure the audio duration
+  against the picture duration after export; they must match within a frame.
+- Check a file's rate and whether it is constant with
+  `ffprobe -show_entries stream=r_frame_rate,avg_frame_rate`: if the two
+  differ, the clip is variable rate and needs converting first
+  (phones often are).
+
+## Choosing
+
+- Social delivery: one constant rate for the timeline (the platform's
+  usual 25 or 30); convert odd source rates once, at the start.
+- A broadcast spot: the broadcaster's rate, named in the spec; never
+  decide it for them.
+- Mixed sources (24, 25, 30, 60): choose the rate of the majority or of the
+  delivery, and convert the others with frame blending or optical flow only
+  where motion is slow; otherwise accept judder rather than ghosting.
+- Interchange to another editor: XML or EDL with the same rate and
+  timecode base; verify by relinking one clip before sending all.

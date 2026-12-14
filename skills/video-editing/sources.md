@@ -476,3 +476,35 @@
 - tier: P
 - supports: BS.1770-5 (11/2023) is in force; BS.1770-4 (10/2015) is the previous
   version that pyloudnorm implements
+
+## S14510
+- title: FFmpeg Filters Documentation (audio filters)
+- publisher: FFmpeg project
+- url: https://ffmpeg.org/ffmpeg-filters.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: defaults and ranges of acompressor, sidechaincompress, loudnorm,
+  alimiter, highpass, afftdn, adeclick, deesser, anlmdn, arnndn,
+  silenceremove, speechnorm, dynaudnorm; runs with FFmpeg 6.1.1 here
+
+## S14511
+- title: Loudness meters differ: FFmpeg loudnorm against ebur128 on the
+  same file (run here)
+- publisher: this pack (a run, not a publication)
+- url: https://ffmpeg.org/ffmpeg-filters.html#ebur128-1
+- published: 2026-12-14
+- retrieved: 2026-12-14
+- tier: S
+- supports: loudnorm measured -18.14 LUFS where ebur128 read -17.8 on the
+  same file; verify with a second meter
+
+## S14512
+- title: Recommended upload encoding settings (YouTube Help)
+- publisher: Google
+- url: https://support.google.com/youtube/answer/1722171
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: H.264 High, closed GOP half frame rate, CABAC, 4:2:0, AAC-LC or
+  Opus 48 kHz; SDR and HDR bitrate tables; BT.709 colour handling
