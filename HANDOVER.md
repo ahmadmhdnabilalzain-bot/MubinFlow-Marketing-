@@ -198,6 +198,17 @@ the "quick" check passes (about 11 minutes).
 
 ### Progress since hand-over (newest first)
 
+- **14 December, 13:30 UTC (property merged; loop running).**
+  The property unit merged (`353ec4ae`, PR #34): playbooks and copy
+  frameworks restored, a permit guide per emirate, the intake ask for
+  licence and per-property permit, a never item, and ad-build checks
+  that hold a specific-property advert until its permit number (and
+  QR code where the emirate issues one) is on file. The clinic loop
+  run stopped on a harness fault (a document shown to the client was
+  recorded but not delivered); the runners were corrected and the run
+  resumed. Exam items that tested the old refusal are being re-keyed
+  in the private repo. Next: finish and mark the loop, re-sit the
+  agents the property change touches, then the gate.
 - **14 December, 12:45 UTC (loop running; property back in scope).**
   The three loop cases are at about step 120 each; none has reached
   client acceptance yet. The owner put property back in scope
