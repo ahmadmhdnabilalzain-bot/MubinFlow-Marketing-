@@ -88,3 +88,55 @@ you never clear (see [compliance](../../compliance/SKILL.md)).
   means something else in a Gulf dialect.
 - A tagline that is a claim without proof.
 - Ten near-duplicates: the same family ten times.
+
+## Methods and UAE check, read 2026-12-14 [S14124]
+The government portal (page dated 27 October 2026) says Federal Decree
+Law 36 of 2021 on trademarks protects distinctive signs, including
+names, words, letters, drawings, packaging, shapes and colours, and that
+the economy ministry is the authority that registers trademarks, online
+[S14124]. This is a description, not clearance: the client's adviser or
+agent runs the search and the filing, and the agency promises no name is
+free to use.
+1. **Name sheet.** For each finalist: Latin spelling, Arabic spelling
+   chosen once, spoken test (said once, written by a listener), meaning
+   in Arabic and in the client's other audience languages, and any
+   negative or accidental reading found by two native readers.
+2. **Call for a search, never a verdict.** The deliverable lists "needs
+   trademark search and a business-name check by the client's adviser"
+   for every finalist; the pack makes no claim of availability.
+3. **Domain and handle check** is a factual lookup the client can
+   confirm; record the date.
+4. **Tagline pairs.** Write the English line and the Arabic line each
+   from the idea; test each alone, and test them together on a bilingual
+   asset.
+5. **Test with the target.** Ten people from the audience say the name
+   back and write it; count how many get it right the first time.
+
+## Decision rules
+1. No name is called "available" or "safe"; the adviser decides.
+2. Descriptive names are weak signs; prefer a distinctive coinage or a
+   real word in a new use `[judgment]`.
+3. Arabic spelling is fixed once and used everywhere.
+4. A tagline that needs the other language to make sense is rewritten.
+5. A name with an unfortunate reading in either language is dropped.
+6. Finalists are shown with the evidence from the spoken test.
+
+## Traps
+- A name that is a pun in English only.
+- A transliteration that two readers pronounce differently.
+- Treating a free domain as a free name.
+- A tagline that promises an outcome the sector's rules bar.
+- Falling for a name the client's team loves and the audience cannot say.
+
+## Choosing
+- Coined name: fits a new brand that needs distinctiveness and a clean
+  search; a descriptive name fits a local service where discovery by
+  search matters more than protection.
+- Arabic-first name: fits a Gulf consumer brand; a Latin-first name fits
+  an international audience and needs a stable Arabic spelling.
+- Short tagline: fits a brand with a clear promise; no tagline fits a
+  brand whose name already says it.
+Choose by distinctiveness, speakability in both languages and what the
+client's adviser can clear.
+
+Sources: [S14124].

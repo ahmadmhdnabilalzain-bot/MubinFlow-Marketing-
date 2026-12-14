@@ -1575,3 +1575,33 @@
 - tier: P
 - supports: three broad query categories (know, go, do), empirically validated
   on query logs, long-tail term frequency, repeat queries
+## S14124
+- title: Intellectual property (UAE Government portal)
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/business/Business-laws-and-compliance/intellectual-property
+- published: 2026-10-27
+- retrieved: 2026-12-14
+- tier: P
+- supports: Federal Decree Law 36 of 2021 on trademarks, Ministry of Economy
+  and Tourism registers trademarks online, distinctive signs including names,
+  words, shapes and colours
+## S14125
+- title: Employing Emiratis in the private sector (UAE Government portal)
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/jobs/Sector-of-employment/employment-in-the-private-sector/emiratis-employment-in-private-sector
+- published: 2026-11-24
+- retrieved: 2026-12-14
+- tier: P
+- supports: rules for advertising Emiratisation vacancies: no unskilled or
+  misleading ads, no reference to policies or benefits without MoHRE approval,
+  no government incentive benefits in the ad, Nafis platform
+## S14126
+- title: Media regulation (UAE Government portal)
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/media/media-in-the-uae/media-regulation
+- published: 2025-11-12
+- retrieved: 2026-12-14
+- tier: P
+- supports: UAE Media Council regulation, licence or permit requirements,
+  A'men reporting platform with advertising content category for unauthorised
+  or non-compliant ads, TDRA monitors online advertising of medical products

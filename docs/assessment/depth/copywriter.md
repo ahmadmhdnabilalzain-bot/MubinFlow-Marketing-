@@ -119,8 +119,8 @@ deepened. Examples, checklists and templates are not scored.
   lacks traps,dated src,rules
 - 2 library/l8/humour.md
   lacks dated src,rules
-- 1 library/l8/job-ads.md
-  lacks traps,dated src,rules
+- 2 library/l8/job-ads.md
+  left: labour law advert clauses not opened
 - 1 library/l8/l8-board-and-lockup-sahaab.md
   lacks Choosing,traps,dated src,depth
 - 0 library/l8/l8-case-study-najm.md
@@ -164,12 +164,12 @@ deepened. Examples, checklists and templates are not scored.
   lacks Choosing,dated src,rules
 - 1 playbooks/micro-budget-business.md
   lacks Choosing,traps,rules
-- 1 playbooks/names-and-taglines.md
-  lacks Choosing,traps,rules
+- 2 playbooks/names-and-taglines.md
+  left: trademark law text and search tool not opened
 - 1 playbooks/paid-ad-copy.md
   lacks Choosing,traps,rules
-- 1 playbooks/press-and-announcements.md
-  lacks Choosing,traps,rules
+- 2 playbooks/press-and-announcements.md
+  left: media content standards page empty
 - 0 playbooks/product-descriptions.md
   lacks Choosing,traps,dated src,rules
 - 2 playbooks/radio-copy.md
@@ -250,3 +250,9 @@ Still 0 or 1 after this pass: every other file marked 0 or 1 above.
   left: Cartier page blocked
 - frameworks/awareness-stages.md: 1 to 2
   left: Schwartz book not read
+- playbooks/names-and-taglines.md: 1 to 2
+  left: trademark law text and search tool not opened
+- library/l8/job-ads.md: 1 to 2
+  left: labour law advert clauses not opened
+- playbooks/press-and-announcements.md: 1 to 2
+  left: media content standards page empty
