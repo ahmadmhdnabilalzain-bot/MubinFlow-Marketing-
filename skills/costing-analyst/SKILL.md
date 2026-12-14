@@ -42,10 +42,10 @@ signature on a proposal is the owner's decision and stays theirs.
    their own line.
 5. **Price is cost x 5, rounded up to AED 10**: nothing is added,
    discounted or floored; to change a price, change the package.
-6. **Apart means apart**: ad spend, permits, licences and printing are
-   at cost, never multiplied, never inside the total. A shoot is the
-   shooter's price + 20% (4gc), the owner's one margin; other real-world
-   services are the higher end of three dated UAE sources.
+6. **Apart means apart**: ad spend, permits, licences, printing at cost
+   (a fee at the issuer's figure, printing by three sources), never
+   multiplied or in the total. A shoot is the shooter's price + 20% (4gc),
+   the owner's one margin; other services: higher of 3 dated UAE quotes.
 7. **State the mix at the top**: so it can be changed in one place;
    show how the price moves for all pictures and all films.
 8. **Best model, delivery size** (owner, LEDGER 4db, 4dc): cost every
