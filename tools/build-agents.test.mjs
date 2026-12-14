@@ -310,7 +310,7 @@ test('the real files carry the tools and no shell', () => {
       'media_make', 'media_render', 'meeting_call', 'meeting_close',
       'meeting_contribute', 'meeting_read', 'message_send', 'platform_read',
       'public_read', 'release_request', 'reply_send', 'review_record',
-      'signoff_decide', 'site_look', 'site_speed', 'site_survey',
+      'signoff_decide', 'site_check', 'site_look', 'site_speed', 'site_survey',
       'site_workspace',
       'social_report', 'spend_watch', 'targets_project',
       'task_update', 'web_capture', 'web_read']);

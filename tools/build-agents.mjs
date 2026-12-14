@@ -295,7 +295,8 @@ function callersOf(contract) {
   const parts = Object.entries(contract.MARKETING_PARTS_CALLERS)
     .map(([tool, roles]) => ({ tool, roles }));
   const workspace = [{ tool: 'site_workspace',
-    roles: contract.MARKETING_WORKSPACE_CALLERS }];
+    roles: contract.MARKETING_WORKSPACE_CALLERS },
+  { tool: 'site_check', roles: contract.MARKETING_CHECK_CALLERS }];
   return [...parts, ...workspace, ...make];
 }
 
