@@ -1,0 +1,83 @@
+# D38 questions: marketing-strategist depth wave 7
+
+Technical questions with keys (4gs). Core, expert, selection (4gx).
+
+### D38-Q1 (core)
+What does Google Trends show for low-volume terms and what noise does it add?
+
+Expected answer: Low-volume terms show 0; it adds statistical noise clearest on
+low-interest queries.
+File: `playbooks/competitor-analysis.md`
+
+### D38-Q2 (expert)
+When does Auction insights show no rows?
+
+Expected answer: When your impression share is under 10 per cent.
+File: `playbooks/competitor-analysis.md`
+
+### D38-Q3 (selection)
+A niche brand reads 0 in Trends: what do you use instead?
+
+Expected answer: A broader category term or Keyword Planner ranges, and say
+which; plus review velocity.
+File: `playbooks/competitor-analysis.md`
+
+### D38-Q4 (core)
+Is Quality Score an auction input or a target?
+
+Expected answer: Neither: a 1 to 10 diagnostic from expected CTR, ad relevance
+and landing page experience.
+File: `playbooks/budget-forecast.md`
+
+### D38-Q5 (expert)
+How is impression share defined and what does it count?
+
+Expected answer: Impressions over estimated eligible impressions, counting
+auctions where the ad was competitive.
+File: `playbooks/budget-forecast.md`
+
+### D38-Q6 (selection)
+New account with no history: how do you price the search forecast?
+
+Expected answer: Keyword Planner bid ranges, pessimistic end at the top-of-page
+high bid, flagged untested, plus a two-week test.
+File: `playbooks/budget-forecast.md`
+
+### D38-Q7 (expert)
+Which four hallmarks of bad strategy does the Rumelt essay name?
+
+Expected answer: Fluff, failure to face the challenge, mistaking goals for
+strategy, bad strategic objectives.
+File: `frameworks/strategy-kernel.md`
+
+### D38-Q8 (selection)
+A brief that says only "we need Instagram": what do you ask for?
+
+Expected answer: The obstacle; if none, the output is a diagnosis task.
+File: `frameworks/strategy-kernel.md`
+
+### D38-Q9 (expert)
+What is a proximate objective and what does missing the result after meeting it
+mean?
+
+Expected answer: A near goal that tests the policy; if met and the result does
+not move, the diagnosis was wrong.
+File: `frameworks/strategy-kernel.md`
+
+### D38-Q10 (core)
+Why pair every cost KPI with a quality KPI?
+
+Expected answer: So one cannot be improved by damaging the other.
+File: `playbooks/objectives-kpi-tree.md`
+
+### D38-Q11 (selection)
+Client with no baseline: what is the first objective?
+
+Expected answer: Measurement itself: a 30-day baseline with a leading proxy.
+File: `playbooks/objectives-kpi-tree.md`
+
+### D38-Q12 (expert)
+What does it mean when a floor target is missed?
+
+Expected answer: The diagnosis is reopened.
+File: `playbooks/objectives-kpi-tree.md`

@@ -48,21 +48,19 @@ Format: path, score, what is missing.
 - frameworks/seasonality-planning.md: 0: no Choosing, few sources, thin traps
 - frameworks/sequencing-and-refresh.md: 0: no Choosing, few sources
 - frameworks/stp-and-entry-points.md: 0: no Choosing, undated, thin traps
-- frameworks/strategy-kernel.md:
-  0: no Choosing, few sources, undated, traps or rules t
+- 0>2 frameworks/strategy-kernel.md - Rumelt page unreadable today
 - frameworks/thought-leadership-and-partners.md:
   0: no Choosing, few sources, thin traps
 - playbooks/annual-plan-360.md:
   0: no Choosing, few sources, undated, traps or rules t
 - playbooks/audience-segmentation.md:
   0: no Choosing, few sources, undated, traps or rules t
-- playbooks/budget-forecast.md: 0: no Choosing, few sources, undated
+- 0>2 playbooks/budget-forecast.md - Performance Planner unread
 - playbooks/choose-for-a-non-marketer.md:
   0: no Choosing, few sources, undated, traps or rules t
 - playbooks/coaching-note.md:
   0: no Choosing, few sources, undated, traps or rules t
-- playbooks/competitor-analysis.md:
-  0: no Choosing, few sources, undated, traps or rules t
+- 0>2 playbooks/competitor-analysis.md - Meta Ad Library unread
 - playbooks/content-pillars-campaigns.md: 0: no Choosing, few sources, undated
 - playbooks/effectiveness-case.md: 0: no Choosing, few sources, thin traps
 - playbooks/gulf-audience-research.md:
@@ -71,8 +69,7 @@ Format: path, score, what is missing.
 - playbooks/launch-with-uncertain-date.md:
   0: no Choosing, few sources, thin traps
 - playbooks/naming.md: 0: no Choosing, few sources, undated, traps or rules t
-- playbooks/objectives-kpi-tree.md:
-  0: no Choosing, few sources, undated, traps or rules t
+- 0>1 playbooks/objectives-kpi-tree.md - method only, no source read
 - playbooks/positioning-messaging.md:
   0: no Choosing, few sources, undated, traps or rules t
 - playbooks/product-concept.md: 0: no Choosing, few sources, undated
@@ -144,4 +141,3 @@ Format: path, score, what is missing.
 - library/l3/loyalty-design.md: 2: none
 - library/m14/free-strategy-tools.md: 2: none
 - frameworks/market-sizing.md: 0 -> 2 (deepened in D16)
-

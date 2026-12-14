@@ -5,20 +5,16 @@ sources, read date, traps) then a hand read of changed files; the
 script under-reads files with few citations.
 Format: path, score, what is missing.
 
-- frameworks/blended-vs-platform.md: 0: no Choosing, undated, thin traps
-- frameworks/channel-roles.md: 0: no Choosing, few sources, thin traps
-- frameworks/creative-lever.md: 0: no Choosing, few sources, undated
-- frameworks/demand-creation-capture.md:
-  0: no Choosing, few sources, undated, traps or rules t
-- frameworks/guaranteed-buy-pacing.md: 0: no Choosing, few sources, thin traps
-- frameworks/incrementality-and-holdouts.md:
-  0: no Choosing, few sources, thin traps
-- frameworks/ltv-and-payback.md: 0: no Choosing, few sources, thin traps
-- frameworks/marginal-returns.md: 0: no Choosing, few sources, thin traps
-- frameworks/unit-economics.md:
-  0: no Choosing, few sources, undated, traps or rules t
-- frameworks/when-to-call-a-lift-test.md:
-  0: no Choosing, few sources, thin traps
+- 0>2 frameworks/blended-vs-platform.md - Meta windows unread
+- 0>2 frameworks/channel-roles.md - vendor pages per channel unread
+- 0>2 frameworks/creative-lever.md - Meta creative help unread
+- 0>2 frameworks/demand-creation-capture.md - Meta Advantage+ unread
+- 0>2 frameworks/guaranteed-buy-pacing.md - publisher specs unread
+- 0>2 frameworks/incrementality-and-holdouts.md - Meta lift help unreadable
+- 0>2 frameworks/ltv-and-payback.md - no vendor LTV bidding page
+- 0>2 frameworks/marginal-returns.md - Meta budget help unread
+- 0>2 frameworks/unit-economics.md - Meta settings unread
+- 0>2 frameworks/when-to-call-a-lift-test.md - Meta study minimums unread
 - playbooks/board-and-cmo-reporting.md: 0: no Choosing, few sources, thin traps
 - playbooks/launch-funnel-cost-per-sale.md: 0: no Choosing, few sources
 - playbooks/launch-readiness-gate.md: 0: no Choosing, few sources, undated
@@ -84,4 +80,3 @@ Format: path, score, what is missing.
 - library/m14/regulated-advertisers.md: 2: none
 - frameworks/forecasting-ranges.md: 1 -> 3 (deepened in D16)
 - library/g1/alert-rules.md: 3: none
-

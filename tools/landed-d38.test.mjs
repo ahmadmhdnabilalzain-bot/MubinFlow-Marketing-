@@ -1,0 +1,55 @@
+// Proves the D38 depth work landed: Choosing sections, sources, evals.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+
+const rd = (p) => readFileSync(p, 'utf8');
+const FILES = {
+  'cro-specialist': [
+    'frameworks/conversion-counting', 'frameworks/session-replay-and-privacy',
+    'frameworks/trust-and-social-proof', 'frameworks/analytics-for-cro',
+    'frameworks/prompts-and-overlays', 'frameworks/seo-split-tests',
+    'frameworks/accessibility-for-conversion',
+    'frameworks/page-speed-and-mobile', 'frameworks/arabic-rtl-evidence',
+    'playbooks/clarity-settings', 'playbooks/test-platform-statistics',
+  ],
+  'performance-lead': [
+    'frameworks/incrementality-and-holdouts', 'frameworks/unit-economics',
+    'frameworks/blended-vs-platform', 'frameworks/marginal-returns',
+    'frameworks/demand-creation-capture', 'frameworks/creative-lever',
+    'frameworks/ltv-and-payback', 'frameworks/guaranteed-buy-pacing',
+    'frameworks/when-to-call-a-lift-test', 'frameworks/channel-roles',
+  ],
+  'marketing-strategist': [
+    'playbooks/competitor-analysis', 'playbooks/budget-forecast',
+    'frameworks/strategy-kernel', 'playbooks/objectives-kpi-tree',
+  ],
+};
+const IDS = {
+  'cro-specialist': [15700, 15720],
+  'performance-lead': [15708, 15716],
+  'marketing-strategist': [15700, 15703],
+};
+
+test('each deepened file has a Choosing section', () => {
+  for (const [pack, list] of Object.entries(FILES))
+    for (const f of list)
+      assert.match(rd(`skills/${pack}/${f}.md`), /^## Choosing/m, f);
+});
+
+test('own source ids exist in each pack', () => {
+  for (const [pack, [a, b]] of Object.entries(IDS)) {
+    const s = rd(`skills/${pack}/sources.md`);
+    for (let i = a; i <= b; i++)
+      assert.match(s, new RegExp(`^## S${i}$`, 'm'), `${pack} S${i}`);
+  }
+});
+
+test('evals and score tables exist', () => {
+  const n = (p) => (rd(p).match(/^### D38-Q/gm) || []).length;
+  for (const [pack, list] of Object.entries(FILES)) {
+    assert.ok(n(`evals/${pack}/d38-questions.md`) >= list.length * 2, pack);
+    assert.match(rd(`docs/assessment/depth/${pack}.md`), /^- \d>\d /m);
+    assert.ok(existsSync(`docs/assessment/depth/${pack}.md`));
+  }
+});

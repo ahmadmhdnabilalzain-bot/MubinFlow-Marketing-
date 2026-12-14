@@ -10,14 +10,14 @@ Format: path, score, what is missing.
 - frameworks/chat-attribution-and-answered-rate.md:
   0: no Choosing, few sources, undated
 - frameworks/claims-cross-check.md: 0: no Choosing, few sources, undated
-- frameworks/conversion-counting.md: 0: no Choosing, undated
+- 0>2 frameworks/conversion-counting.md - Meta reporting detail unread
 - frameworks/form-design-evidence.md: 1 -> 2 (deepened in D16)
 - frameworks/friction-and-anxiety.md: 0: no Choosing, undated, thin traps
 - frameworks/message-match-and-first-screen.md:
   0: no Choosing, undated, thin traps
 - frameworks/offers-and-dark-patterns.md: 0: no Choosing, undated, thin traps
 - frameworks/survey-design.md: 0: no Choosing, undated, thin traps
-- frameworks/trust-and-social-proof.md: 0: no Choosing, undated, thin traps
+- 0>2 frameworks/trust-and-social-proof.md - NN/g pages refused reads
 - library/examples/cro-tooling-gym.md: 0: no Choosing, few sources, thin traps
 - library/f5/page-craft-brief.md:
   0: no Choosing, few sources, undated, traps or rules t
@@ -56,16 +56,16 @@ Format: path, score, what is missing.
 - playbooks/user-research.md: 0: no Choosing, undated
 - playbooks/wireframe-and-component-rules.md:
   0: no Choosing, few sources, undated, traps or rules t
-- frameworks/accessibility-for-conversion.md: 1: no Choosing, thin traps
-- frameworks/analytics-for-cro.md: 1: no Choosing
-- frameworks/arabic-rtl-evidence.md: 1: no Choosing, thin traps
+- 1>2 frameworks/accessibility-for-conversion.md - no UAE legal read
+- 1>2 frameworks/analytics-for-cro.md - funnel limits not re-read
+- 1>2 frameworks/arabic-rtl-evidence.md - no Arabic conversion data
 - frameworks/benchmarks-and-lead-quality.md: 1: no Choosing, thin traps
 - frameworks/business-models-compared.md: 1: few sources, undated
 - frameworks/gated-content-decisions.md: 1: no Choosing, thin traps
 - frameworks/microcopy-and-ux-writing.md: 1: no Choosing, thin traps
-- frameworks/prompts-and-overlays.md: 1: no Choosing, thin traps
-- frameworks/seo-split-tests.md: 1: no Choosing, thin traps
-- frameworks/session-replay-and-privacy.md: 1: no Choosing, thin traps
+- 1>2 frameworks/prompts-and-overlays.md - no UAE overlay evidence
+- 1>2 frameworks/seo-split-tests.md - no page-group tool settings
+- 1>2 frameworks/session-replay-and-privacy.md - retention limits unread
 - frameworks/wallet-and-bnpl-tests.md: 1: no Choosing, thin traps
 - library/examples/cro-tooling-clinic.md: 1: no Choosing, thin traps
 - library/examples/cro-tooling-shop.md: 1: no Choosing, thin traps
@@ -93,16 +93,16 @@ Format: path, score, what is missing.
 - library/m14/choosing-research-method.md: 1: few sources
 - library/m14/playbook-prototype-round.md: 1: few sources, thin traps
 - library/m14/uae-benchmarks-refresh.md: 1: few sources
-- playbooks/clarity-settings.md: 1: no Choosing
+- 1>2 playbooks/clarity-settings.md - retention limits unverified
 - playbooks/experiment-plan.md: 1: no Choosing, few sources, undated
 - playbooks/low-traffic-pages.md: 1: no Choosing, undated
 - playbooks/small-scale-personalisation.md: 1: no Choosing, thin traps
 - playbooks/store-conversion.md: 1: no Choosing, undated
-- playbooks/test-platform-statistics.md: 1: no Choosing
+- 1>2 playbooks/test-platform-statistics.md - other platforms unread
 - tools.md: 1: no Choosing, thin traps
 - uae.md: 1: no Choosing, thin traps
 - frameworks/marketplace-and-interference-tests.md: 2: no Choosing
-- frameworks/page-speed-and-mobile.md: 2: no Choosing
+- 2>3 frameworks/page-speed-and-mobile.md - none
 - frameworks/test-statistics.md: 2: no Choosing
 - library/f5/card-sorting-and-tree-tests.md: 2: none
 - library/f5/growthbook-setup.md: 2: none
@@ -117,4 +117,3 @@ Format: path, score, what is missing.
 - library/j8/sequential-testing.md: 3: none
 - library/m14/test-platform-reference.md: 1 -> 3 (deepened in D16)
 - playbooks/funnel-analysis.md: 1 -> 3 (deepened in D16)
-
