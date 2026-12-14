@@ -72,3 +72,55 @@ owner; no unflagged provisional data.
 
 ## Effort
 Two to three hours per client per week once the pipeline is automated.
+
+## Settled rules, read 2026-12-14 [S14102]
+1. **Cut-off rule.** Google says processing can take 24 to 48 hours and
+   figures may change in that time; standard intraday data arrives in
+   2 to 6 hours, the daily load in about 12 hours or more [S14102].
+   So a Monday-morning run closes the week at the last day that is
+   48 hours old, shows the two newest days hatched, and never puts
+   them in a verdict. Start the next week's comparison from the
+   revised figures, not from last week's printed ones.
+2. **Restate, do not overwrite.** When last week's number changed after
+   revision, print "was X, now Y" once in the header so a reader who
+   remembers X is not misled.
+3. **Verdict rule per KPI.** Act only when the move is outside the
+   noise band and the change log or mix check gives a cause tagged
+   probable or confirmed. Outside the band with no cause: "watch,
+   cause unknown", with the next test named.
+4. **Three findings, not more.** Findings beyond three go to an
+   appendix list so the owner role can act on the first three.
+5. **Holiday alignment.** Compare to the same week last year only when
+   the UAE holiday or Ramadan position matches by week; otherwise use
+   the four-week mean and say why ([baselines](
+   ../frameworks/baselines-seasonality.md)).
+
+## Traps
+- Closing the week on the calendar edge: the two newest days then
+  drag every rate down and the "fall" is a lag.
+- A bridge table that sums only because a plug row called "other" was
+  added; list the plug and shrink it or call the cause unknown.
+- Reading a platform-reported week against an analytics week with
+  different time zones; set both to Gulf Standard Time before the
+  comparison.
+- Findings that restate last week's recommendation with no check on
+  whether it was done; read the `task-log` first.
+- A weekly run for a client whose counts are tiny: one booking is a
+  25 per cent swing. Use a rolling four-week view for the verdict.
+
+## Choosing
+- Weekly cadence: fits a client with daily spend and over about 30
+  outcomes a week `[judgment]`; does not fit one with a handful of
+  outcomes, where fortnightly or monthly with a rolling view avoids
+  chasing noise.
+- Week against prior week: fits stable accounts; against the same week
+  last year only when holidays align; against the four-week mean for
+  a season shift.
+- Full bridge table: fits a material move; a one-paragraph note fits a
+  quiet week ([Decision points](#decision-points)).
+- Provisional hatching: fits any metric with a lag; a hard stop date
+  fits a client who will not read hatching.
+Choose by outcome volume, lag and holiday position, not by the
+reporting calendar alone.
+
+Sources: [S14102], [S116].

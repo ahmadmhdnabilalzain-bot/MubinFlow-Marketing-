@@ -100,3 +100,72 @@ five passes may reach.
   Switch format or take a break before pass 5 [judgment].
 - Fixing the numbers in one place and not in the Arabic or the
   alt text.
+
+## Methods behind each pass (sources read 2026-12-14)
+
+The passes above stay as the order. Each method below has a rule, a
+starting point, when to depart, and a trap.
+
+1. **Strong verb sweep (pass 2).** Rule: circle every "is", "are",
+   "was", "occurs", "happens" and replace with the verb that does the
+   work: "the error happens when" becomes "the system raises the error
+   when" [S14102]. Start point: one verb per sentence, chosen last.
+   Depart: a form of "be" is sometimes the best verb; keep it where it
+   states identity or a fact. Trap: swapping the verb without naming
+   the actor, which leaves the passive hidden [S14102].
+2. **Remove "there is" and "there are" openers (pass 2).** Find the
+   real subject and verb: "There are three fees" becomes "Three fees
+   apply" [S14102]. Depart: a list introduction in a form that a
+   screen reader announces better with the count first. Trap: a
+   rewrite that moves the subject beyond the reader's first glance.
+3. **Active voice with a named actor (pass 2).** The Google style
+   guide prefers active voice because passive hides who acts, and it
+   accepts passive when the actor is irrelevant or the object is the
+   focus [S14103]. For client copy the question is who the reader
+   must trust: "We call you" over "A call will be made". Trap: the
+   regulated line ("results may vary") where the actor is the
+   regulator, not the client; keep the approved text.
+4. **One idea per sentence (pass 2 and 3).** Split a sentence that
+   carries two thoughts; turn a sentence holding a list into bullets
+   [S14102]. Depart: Arabic, where a longer sentence joined by و or
+   ف is normal; split by sense and read at speaking pace, not by a
+   word count (see [Arabic craft](arabic-craft.md)).
+5. **Numbers over adjectives (pass 3).** Replace "very fast" with the
+   measured time the claims log holds [S14102]. Trap: a precise
+   number the client cannot defend; vague and true beats exact and
+   wrong.
+6. **Tone cut (pass 4).** The style guide's test is a knowledgeable
+   friend, conversational but not slang, no jargon, no culture-bound
+   reference [S14103]. For UAE copy add: no idiom that does not cross
+   the Arabic and English readers.
+7. **Order of passes, in reverse for a short piece.** A caption or a
+   subject line gets structure and numbers first, then one read aloud;
+   five full passes on 12 words waste the day `[judgment]`.
+
+## Traps
+- Running pass 3 (cut) before pass 1 (structure): the cut text may be
+  the part that goes anyway.
+- Replacing every "is": copy turns showy and the reader loses the
+  plain statement.
+- Judging "short" by word count in Arabic, where the clitics make
+  counts lower for the same sense.
+- Treating the Google guide as a law for ads: it governs developer
+  documents; its rules are a reference for clarity, not for voice.
+
+## Choosing
+- Five full passes: fits a landing page, a brochure, a script, a
+  press note; does not fit a caption, a subject line or a button,
+  where two passes (structure, proof) are enough.
+- Heavy rewrite: fits a draft with no centre or wrong stage; does not
+  fit a client draft with a real voice, where a point edit with reasons
+  keeps the voice ([opening situation](opening-situation.md)).
+- Read-aloud pass: fits video, radio and any line that will be spoken;
+  a silent read-back is the near alternative for a form label, where
+  rhythm does not matter.
+- Active-voice sweep: fits service and offer copy; does not fit legal
+  text or an approved regulated line, where the approved wording
+  stays.
+Choose the number of passes by the piece's length, cost of error and
+who owns the voice, not by habit.
+
+Sources: [S14102], [S14103].

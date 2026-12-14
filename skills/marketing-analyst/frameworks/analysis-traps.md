@@ -116,3 +116,67 @@ bridge: hold B's spend split at A's city costs: 8,100/40 + 9,900/45 =
 422.5 jobs, blend AED 42.6. Mix explains +1.69 of the +1.95; the rate
 change explains +0.26. The decision is about the budget split, not
 the ads.
+
+## Decision rules, read 2026-12-14 against the source [S14100]
+1. **Which view is right, pooled or split?** The numbers cannot say.
+   The 2026 revision of the Stanford entry states that data generated
+   by a confounder model and by a mediator model can be identical, so
+   the choice to partition "cannot be based on the probabilities
+   alone" and needs a causal story [S14100]. Rule: before choosing,
+   write one line on how the split variable relates to the action.
+2. **Split variable was there before the action** (city, device,
+   language, new or returning): it is a possible confounder or mix
+   factor, so report the within-segment rates and the mix bridge.
+3. **Split variable is caused by the action** (clicked the pop-up,
+   reached the basket page, opened the email): it is a mediator.
+   Conditioning on it hides part of the effect; for the net effect of
+   the action do not condition on it [S14100]. Trap: slicing a test by
+   "users who engaged" and reading a lift or a loss from it.
+4. **Mix bridge formula.** For total rate R = sum of share_i x rate_i,
+   change = sum of share_A_i x (rate_B_i - rate_A_i) (rate effect)
+   plus sum of (share_B_i - share_A_i) x rate_B_i (mix effect). The
+   two add to the full change with no remainder. State which period
+   weights the rate term; the split moves with that choice, so say
+   so beside the numbers. In the Daleel case above the weights were
+   period A shares for the rate effect.
+5. **Regression to the mean needs a control.** If the control group
+   shows the same rebound, the fix earns nothing; if there is no
+   control, state the long-mean forecast as the comparison and label
+   the claim a read, not a result.
+6. **Stop on triage order**: do not move to the next step in "Triage
+   order" until the earlier one is ruled out in writing.
+
+## Methods to add to the toolkit
+1. **Shapley or order-free bridge.** Where two or more factors move
+   together, the order of the bridge changes the split. Run the bridge
+   in both orders and report the range when they differ by more than
+   a fifth of the change `[judgment]`.
+2. **Counts beside every rate.** Print numerator and denominator with
+   each rate so trap 10 is visible without a request.
+3. **Missing rows check.** Start count, end count, and the count of
+   items dropped in between, before any survivorship claim.
+
+## Traps
+- Telling a client "mix, not performance" when the mix itself is the
+  agency's budget decision: say whose lever it is.
+- Using a bridge on a ratio of sums and a sum of ratios in the same
+  table: pick one definition and keep it.
+- Declaring Simpson's paradox because a rate fell in total only: it
+  needs the within-segment rates to move the other way or hold.
+
+## Choosing
+- Mix bridge: fits a blended rate that moved with flat segment rates;
+  does not fit a case where segments overlap (a user in two
+  segments), where the split double counts.
+- Control comparison: fits a before-and-after claim with a rebound;
+  needs a like-for-like group, otherwise use the long-mean forecast.
+- Median and trimmed view: fits skewed order values (a corporate
+  order); does not fit a revenue total, where the outlier is real
+  money and belongs in the sum.
+- Causal diagram first: fits any slice a client asks for "to find the
+  real answer"; a plain table is enough when no action is being
+  judged.
+Choose by whether an action is being judged and how the split variable
+relates to it, not by which cut looks cleaner.
+
+Sources: [S58], [S59], [S60], [S116], [S14100].

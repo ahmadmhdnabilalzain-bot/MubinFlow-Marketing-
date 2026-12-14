@@ -1340,3 +1340,41 @@
 - tier: P
 - supports: coding, descriptive and interpretive codes, themes across
   sources, software, journaling and affinity methods compared
+## S14100
+- title: Microcontent: How to Write Headlines, Page Titles, and Subject Lines
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/microcontent-how-to-write-headlines-page-titles-and-subject-lines/
+- published: 2017-01-29
+- retrieved: 2026-12-14
+- tier: P
+- supports: page titles 40 to 60 characters, front-loading, no puns, specific
+  headings, teasers erode trust, subject lines as user benefit
+## S14101
+- title: Learn More Links: You Can Do Better
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/learn-more-links/
+- published: 2015-12-13
+- retrieved: 2026-12-14
+- tier: P
+- supports: standalone Learn More has poor information scent, repeated labels,
+  screen-reader link lists
+## S14102
+- title: Technical Writing One: Clear sentences and Short sentences
+- publisher: Google for Developers
+- url: https://developers.google.com/tech-writing/one/clear-sentences
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: strong specific verbs, avoid there is and there are, one idea per
+  sentence, objective numbers over vague adjectives, passive voice signals a
+  missing actor
+## S14103
+- title: Active voice and Voice and tone (Developer documentation style guide)
+- publisher: Google for Developers
+- url: https://developers.google.com/style/voice
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: active voice with named actor, passive acceptable when actor
+  irrelevant, conversational not colloquial, avoid jargon and cultural
+  references

@@ -1461,3 +1461,32 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - tier: P
 - supports: _gl linker parameter, same tag id across domains, subdomain self-
   referrals
+## S14100
+- title: Simpson's Paradox (revised 2026)
+- publisher: Stanford Encyclopedia of Philosophy
+- url: https://plato.stanford.edu/entries/paradox-simpson/
+- published: 2026-06-06
+- retrieved: 2026-12-14
+- tier: P
+- supports: reversal on partitioning; split or pooled view depends on causal
+  structure not data alone; confounder versus mediator; do not condition on a
+  mediator for a net effect
+## S14101
+- title: Collection and configuration limits (Analytics Help)
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9267744
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: distinct events, sessions and events per user per day, event and
+  parameter name and value lengths, user properties, page_location limit, key
+  event name suffix
+## S14102
+- title: Data freshness (Analytics Help)
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/11198161
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: processing 24 to 48 hours, realtime minutes, standard intraday 2
+  to 6 hours, daily 12 hours or more

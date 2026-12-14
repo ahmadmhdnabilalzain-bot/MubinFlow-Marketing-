@@ -7,10 +7,10 @@ Scores come from file signals (Choosing, traps, dated sources, decision
 rules); only the files deepened were read in full. 3 meets the bar; 0 to 1 is
 deepened. Examples, checklists and templates are not scored.
 
-- 1 frameworks/analysis-traps.md
-  lacks Choosing,dated src,rules
-- 1 frameworks/analytics-data-model.md
-  lacks Choosing,traps,rules
+- 2 frameworks/analysis-traps.md
+  left: no worked order-free bridge run
+- 2 frameworks/analytics-data-model.md
+  left: dimension quotas not re-read
 - 2 frameworks/baselines-seasonality.md
   lacks traps,rules
 - 2 frameworks/brand-measurement.md
@@ -141,8 +141,8 @@ deepened. Examples, checklists and templates are not scored.
   lacks Choosing,dated src,rules
 - 1 playbooks/tracking-audit.md
   lacks Choosing,dated src,rules
-- 1 playbooks/weekly-analysis.md
-  lacks Choosing,dated src,rules
+- 2 playbooks/weekly-analysis.md
+  left: no platform-side lag pages read
 - 1 tools.md
   lacks Choosing,traps,rules
 - 1 uae.md
@@ -163,3 +163,11 @@ deepened. Examples, checklists and templates are not scored.
   left: no BigQuery or Tag Manager settings read
 
 Still 0 or 1 after this pass: every other file marked 0 or 1 above.
+
+## Deepened in unit D22 (score before to after)
+- frameworks/analysis-traps.md: 1 to 2
+  left: no worked order-free bridge run
+- frameworks/analytics-data-model.md: 1 to 2
+  left: dimension quotas not re-read
+- playbooks/weekly-analysis.md: 1 to 2
+  left: no platform-side lag pages read

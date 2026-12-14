@@ -22,10 +22,10 @@ deepened. Examples, checklists and templates are not scored.
 - 1 frameworks/copy-rejections.md
   lacks Choosing,traps,rules
 - 3 frameworks/copy-structures.md
-- 1 frameworks/editing-passes.md
-  lacks Choosing,dated src,rules
-- 1 frameworks/headlines-hooks-ctas.md
-  lacks Choosing,dated src,rules
+- 2 frameworks/editing-passes.md
+  left: Arabic editing rules, speech-rate source
+- 2 frameworks/headlines-hooks-ctas.md
+  left: Arabic headline tests, Meta and Google ad limits unread
 - 2 frameworks/localisation-transcreation.md
   lacks traps,rules
 - 2 frameworks/machine-text-marks.md
@@ -204,3 +204,9 @@ deepened. Examples, checklists and templates are not scored.
   left: UAE review-platform rules unread
 
 Still 0 or 1 after this pass: every other file marked 0 or 1 above.
+
+## Deepened in unit D22 (score before to after)
+- frameworks/headlines-hooks-ctas.md: 1 to 2
+  left: Arabic headline tests, Meta and Google ad limits unread
+- frameworks/editing-passes.md: 1 to 2
+  left: Arabic editing rules, speech-rate source
