@@ -5258,3 +5258,16 @@ The owner's words are in
   agent then builds the page fresh. Pages are not iterated up to the
   bar by patching. Applies to mubinflow.ae and the MubinFlow -
   Marketing site.
+
+### 4iu. Keep training until the web agent is a master (owner, 14 Dec)
+
+- **Owner**: "If the agent is not a master in website designs dont stop
+  upgrading him."
+- **Decided**: training under 4it has no round limit and no "good
+  enough" stop. Each exam fail names the missing knowledge, the pack
+  is trained with working techniques, and the agent re-sits on a
+  brief it has not seen. "Master" is measured: the agent passes the
+  build exam on all three briefs (checker gate; three cold reviewers,
+  median 8.5 or more, none below 8; all 21 bar items), then its
+  mubinflow.ae and Marketing builds pass the same bar at 9 or more
+  before the owner sees them. A pass on one brief is not mastery.
