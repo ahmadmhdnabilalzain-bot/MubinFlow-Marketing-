@@ -5300,3 +5300,52 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - supports: OAuth apps share a store quota refreshed every 30 seconds; Growth
   and Core 20k an hour (150 per 30 seconds), Scale 60k an hour (450);
   unlimited rate plan for some Performance clients; quota headers
+## S18907
+- title: Cloudflare Workers limits
+- publisher: Cloudflare Docs
+- url: https://developers.cloudflare.com/workers/platform/limits/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Free: 100,000 requests a day, 10 ms CPU, 50 subrequests; Paid: no
+  request cap, 30 s CPU default up to 5 min, 10,000 subrequests; 128 MB per
+  isolate; 64 MiB size; error 1102; average Worker 2.2 ms
+## S18908
+- title: Cloudflare D1 limits
+- publisher: Cloudflare Docs
+- url: https://developers.cloudflare.com/d1/platform/limits/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 10 GB a database on Paid and 500 MB on Free; 1 TB or 5 GB per
+  account; Time Travel 30 or 7 days; 1000 or 50 queries per invocation; 2 MB
+  row; 100 KB statement
+## S18909
+- title: Row Level Security (Supabase)
+- publisher: Supabase Docs
+- url: https://supabase.com/docs/guides/database/postgres/row-level-security
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Updated 7 December 2026; grants and policies both needed; anon,
+  authenticated and service_role default grants; select auth.uid() form; to
+  anon using (true) risk; views bypass RLS; supabase test db procedure
+## S18910
+- title: Indexes: introduction
+- publisher: PostgreSQL Documentation
+- url: https://www.postgresql.org/docs/current/indexes-intro.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: An index lets the database find rows without scanning the table,
+  and adds overhead to every write
+## S18911
+- title: Caching with Cache Components (Next.js)
+- publisher: Next.js Docs
+- url: https://nextjs.org/docs/app/getting-started/caching
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: cacheComponents: true; use cache on functions, components, files;
+  cacheLife pairing; use cache: private; in-memory entries do not persist
+  across serverless requests; Next.js 16.5 current on the blog
