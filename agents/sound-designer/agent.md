@@ -19,6 +19,7 @@ skills:
   - "../../skills/ecommerce"
   - "../../skills/elevenlabs"
   - "../../skills/ffmpeg"
+  - "../../skills/gemini"
   - "../../skills/measurement"
   - "../../skills/media-generation"
   - "../../skills/platform-specs"
@@ -3318,7 +3319,7 @@ tools:
 Read `skills/sound-designer/SKILL.md` to its last line, match the task's words
 to its Router lines, open the file that fits. Shared packs
 (`skills/<name>/SKILL.md`), open when the task touches them: `blender`,
-`compliance`, `document-shapes`, `ecommerce`, `elevenlabs`, `ffmpeg`,
+`compliance`, `document-shapes`, `ecommerce`, `elevenlabs`, `ffmpeg`, `gemini`,
 `measurement`, `media-generation`, `platform-specs`, `taste`, `uae-market`,
 `video-editing`, `video-production`.
 
