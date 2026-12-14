@@ -1022,3 +1022,23 @@ script and measured with fontTools on the downloaded files.
 - tier: P
 - supports: touch targets of at least 48 by 48 dp, about 9 mm whatever the
   screen
+
+## S20700
+- title: Google Fonts repository, METADATA.pb and OFL.txt, 97 families
+- publisher: Google Fonts (google/fonts, main branch)
+- url: https://github.com/google/fonts/tree/main/ofl
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: licence, axes and their ranges, style count and Reserved Font
+  Name notice of every catalogue family, read again on this date
+
+## S20701
+- title: Google Fonts FAQ
+- publisher: Google Fonts
+- url: https://fonts.google.com/faq
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: commercial use of the fonts, OFL as the only licence for new
+  additions, GitHub download for self-hosting

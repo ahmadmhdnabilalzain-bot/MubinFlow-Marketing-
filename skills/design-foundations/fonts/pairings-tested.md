@@ -6,20 +6,21 @@ the Latin, or when you need the `size-adjust` number for a pair.
 Map: how it was tested from "Test"; the pairs from "Pairs"; picking
 from "Choosing".
 
-Verified: 2026-12-13
+Verified: 2026-12-14
 
 ## Test
 
-Each pair was loaded from the repository files [S3] into one Chromium
-page, with a Latin line and an Arabic line at 24 px, line-height 1.5 for
-Latin and 1.7 for Arabic. The console was clean and every face reported
-`loaded`; frames ran at 60 fps (16.7 ms). Static families used their
-Regular file. The Arabic face carries `size-adjust` = Latin cap ink ÷
-Arabic alef ink [S14], measured from the files. "x match" is Latin x
-ink ÷ Arabic x ink, shown to flag pairs where the two rules disagree:
-trust the alef figure for headings, and look at both for body. Comments
-below are judgment from the screenshot [judgment]. A pair is a start, not
-a verdict: render the client's real strings.
+Each pair was loaded from the repository files [S3] into one Chromium page,
+with a Latin line and an Arabic line at 24 px, line-height 1.5 for Latin and
+1.7 for Arabic. The console was clean and every face reported `loaded`; frames
+ran at 60 fps (16.7 ms). Static families used their Regular file. The Arabic
+face carries `size-adjust` = Latin cap ink ÷ Arabic alef ink [S14], measured
+from the files; ten families were measured again on 2026-12-14 [S20700]
+([read](google-fonts-read.md)). "x match" is Latin x ink ÷ Arabic x ink, shown
+to flag pairs where the two rules disagree: trust the alef figure for
+headings, and look at both for body. Comments below are judgment from the
+screenshot [judgment]. A pair is a start, not a verdict: render the client's
+real strings.
 
 ## Pairs
 

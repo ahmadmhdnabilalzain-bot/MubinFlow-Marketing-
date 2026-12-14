@@ -7,12 +7,13 @@ paid font or a font from a free-font site.
 Map: what OFL allows from "OFL allows"; limits from "OFL limits"; use
 by medium from "By medium"; the process from "Before you ship".
 
-Verified: 2026-12-13
+Verified: 2026-12-14
 
 ## What was read
 
 Every family in the four catalogue files has its `METADATA.pb` and its
-`OFL.txt` read in the Google Fonts repository [S3]. Result: all of them
+`OFL.txt` read in the Google Fonts repository [S3], and read again
+on 2026-12-14 ([read](google-fonts-read.md)) [S20700]. Result: all of them
 are under the SIL Open Font License 1.1 [S1]; none is Apache or UFL.
 Where a licence file is not read, the font is not in this pack. This is
 reading for marketers, not legal advice; confirm with counsel before a
