@@ -5380,3 +5380,21 @@ The owner's words are in
   lists folded in where they touch web work, and an adversarial eval
   of tempting briefs. Then a cold build by the agent itself, audited
   item by item, answers whether it follows them.
+
+### 4jb. No 2D SaaS widgets; the 3D scene is the page (owner, 14 Dec)
+
+- **Owner**: stop generating 2D HTML/CSS dashboard boxes, mock
+  browser windows, pill buttons and flat SaaS widgets. Wanted: a
+  spatial, Awwwards-calibre WebGL experience. Three, React Three
+  Fiber and drei; a full-screen interactive canvas as the centrepiece;
+  a sculptural hero object with GLSL distortion, environment light,
+  specular reflections and mouse-tilt physics; Lenis scroll driving
+  the camera through Z depth; massive editorial type, clamp(3rem,
+  8vw, 9rem), with mix-blend-mode and magnetic cursor over the canvas.
+  Show the live hero first.
+- **Decided**: the 2D widgets are on the never list. The live-demo
+  unit (dashboards, browser mock-ups) is closed. The hero brief
+  carries every requirement above. GSAP stays out per the owner's
+  correction under 4iz; the scroll-to-camera link uses Lenis directly.
+  The hero object is refractive glass typography, not a blob (4ix).
+  The owner gets a live link to the built hero.
