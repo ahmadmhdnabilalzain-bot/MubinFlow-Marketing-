@@ -5143,3 +5143,15 @@ The owner's words are in
   Every other card opens the contact page with that product already
   chosen, and its action reads "Book a demo" (for coming-soon
   products, the request is for early access, no date promised).
+
+### 4im. Trials skip the customer gates (owner, 14 Dec)
+
+- **Owner**: in normal use a customer opens a verified account, pays
+  at checkout, puts the request through the web developer and talks
+  it through in the chat before an agent starts. During the trials
+  all of that is bypassed.
+- **Decided**: in trials the lead stands in for the customer and
+  briefs the agents directly; no account, verification, payment or
+  client chat is needed first. The bypass lives only in how the lead
+  runs trials: no gate is removed or switched off in the product
+  code, and nothing shipped skips payment or verification.
