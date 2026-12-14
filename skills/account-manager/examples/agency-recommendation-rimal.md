@@ -9,11 +9,7 @@
   `assessment-arabic` v1; `assessment-search` v1; `assessment-paid` v1;
   `assessment-conversion` v1; `assessment-lifecycle` v1;
   `assessment-website` v1
-- Reviews: `marketing-strategist`: agree, 2026-12-06;
-  `marketing-analyst`: change, 2026-12-06; `project-manager`: agree,
-  2026-12-06; `creative-director`: agree, 2026-12-06;
-  `performance-lead`: agree, 2026-12-06; `operations-manager`: agree,
-  2026-12-06
+- Reviews: `marketing-strategist`: agree, 2026-12-06
 - Sign-off: `managing-director`, 2026-12-06
 
 ## Summary
@@ -106,6 +102,10 @@
     which a person does; yes for editing what is supplied.
 
 ## Tiers
+- Ad spend (LEDGER 4hn), a line apart from the fees and from every
+  tier's total: AED 3,000 a month, paid by the client to the platform.
+  Keep that amount available on your card; after you Connect, we
+  spend up to it, never above.
 - Lean: content AED 4,000 a month; boosting AED 3,000 a month. Plan,
   Instagram: 3 posts a week, to show the roast and the gift boxes; 1
   reel a week, to reach people who do not yet follow. Holds: the
@@ -175,4 +175,6 @@
 
 ## Hand-off
 - `client`: read and choose, by 2026-12-13.
-- `marketing-strategist`: begin the strategy once the client chooses.
+- `client-onboarding`: ask for access once the client accepts.
+- `marketing-strategist`: the strategy is signed; build the roadmap on
+  the client's choice.

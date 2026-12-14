@@ -50,6 +50,7 @@ const signed = (artifact: string) => ({ artifact: artifact as Id,
   version: 1, status: "signed-off" as const, clientApproved: true,
   period: PERIOD });
 const GIVEN = ["marketing-strategy", "content-pillars", "research-dossier",
+  "agency-recommendation",
   "brand-guidelines", "arabic-brand-sheet"];
 const THE_CHAIN = new Set<string>(["creative-direction",
   ...Object.values(MARKETING_PIECE_DOCUMENTS).flat() as string[]]);

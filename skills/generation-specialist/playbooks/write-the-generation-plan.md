@@ -4,9 +4,13 @@ Verified: 2026-12-06
 
 ## Trigger
 
-A `production-plan` is signed and holds at least one generated part. No
+A `production-plan` is signed and holds at least one generated part. For
+a social-media client this is before the quote: you write the final
+prompt of every asset then, and a month's pieces of one kind are planned
+in one run ([a month in one run](plan-a-month-in-one-run.md)). No
 asset is made, and no paid request is submitted, until the
-`generation-plan` is signed.
+`generation-plan` is signed and the client has accepted
+`agency-recommendation`.
 
 ## Inputs
 
@@ -167,7 +171,7 @@ total within reserve; no asset asks for words.
 ## Output
 
 A `generation-plan`, signed off by the Creative Director agent after the
-Quality Reviewer's review (and the Sound Designer's for sound). After two
+Quality Reviewer's review. After two
 returns the signer decides alone. The final `task_update` `done` carries
 the `ref` of the plan made, never of a brief read, and a `note`. A
 request the product never does (words on screen, a face without consent)

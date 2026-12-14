@@ -251,12 +251,7 @@
         "marketing-strategist"
       ],
       "reviewers": [
-        "marketing-strategist",
-        "marketing-analyst",
-        "project-manager",
-        "creative-director",
-        "performance-lead",
-        "operations-manager"
+        "marketing-strategist"
       ],
       "signOff": "managing-director",
       "approval": null
@@ -299,9 +294,7 @@
       "stage": "strategy",
       "inProduct": true,
       "producer": "marketing-strategist",
-      "reviewers": [
-        "marketing-analyst"
-      ],
+      "reviewers": [],
       "consumers": [
         "social-media-manager",
         "creative-director",
@@ -331,8 +324,7 @@
         "arabic-editor"
       ],
       "reviewers": [
-        "creative-director",
-        "performance-lead"
+        "creative-director"
       ],
       "signOff": "account-manager",
       "approval": {
@@ -482,8 +474,7 @@
       ],
       "signOff": "account-manager",
       "reviewers": [
-        "arabic-editor",
-        "gulf-reader"
+        "arabic-editor"
       ]
     },
     {
@@ -565,12 +556,7 @@
         "film-editor"
       ],
       "reviewers": [
-        "seo-specialist",
-        "ppc-specialist",
-        "crm-email-specialist",
-        "social-media-manager",
-        "arabic-editor",
-        "gulf-reader"
+        "arabic-editor"
       ],
       "signOff": "creative-director"
     },
@@ -611,12 +597,7 @@
         "sound-designer"
       ],
       "signOff": "creative-director",
-      "reviewers": [
-        "social-media-manager",
-        "graphic-designer",
-        "generation-specialist",
-        "film-editor"
-      ]
+      "reviewers": []
     },
     {
       "id": "generation-plan",
@@ -632,8 +613,7 @@
         "colourist"
       ],
       "reviewers": [
-        "quality-reviewer",
-        "sound-designer"
+        "quality-reviewer"
       ],
       "signOff": "creative-director"
     },
@@ -720,10 +700,7 @@
       ],
       "signOff": "account-manager",
       "reviewers": [
-        "creative-director",
-        "arabic-editor",
-        "gulf-reader",
-        "trend-analyst"
+        "creative-director"
       ]
     },
     {

@@ -20,6 +20,7 @@ import {
 } from './lib/completeness.mjs';
 import { checkReservedNames } from './lib/names.mjs';
 import { checkPatches } from './lib/patches.mjs';
+import { checkRivals } from './lib/rivals.mjs';
 
 const HELP = `Usage: node tools/check-org.mjs [--root DIR] [--allow-patches]
 
@@ -45,7 +46,10 @@ export function problems(root, opts = {}) {
   const svcFile = readJson(root, 'services.json');
   const services = svcFile.services;
   const product = readJson(root, 'product.json');
+  const rivals = opts.rivals === false ? []
+    : checkRivals(readJson(root, 'category-rivals.json'), opts.now);
   return [
+    ...rivals,
     ...checkArtifacts(arts, org),
     ...checkTemplates(arts, org, packs),
     ...checkReporting(org),

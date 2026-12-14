@@ -240,7 +240,7 @@ Templates and examples (read the one for the output you write):
 Checklists and other files:
 - [Pre-handoff](checklists/pre-handoff.md): read before any handoff.
 - [Report review](checklists/report-review.md): read to review a report.
-- [Recommendation review](checklists/review-recommendation.md): read to review.
+- [Recommendation consult](checklists/review-recommendation.md): consult only.
 - [Review and coaching](checklists/review-and-coaching.md): read to coach.
 - [UAE specifics](uae.md): read for AED, Gulf time, Ramadan, Arabic.
 - [Tools](tools.md): read for platform limits and pitfalls.

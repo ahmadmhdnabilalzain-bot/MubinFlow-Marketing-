@@ -185,6 +185,7 @@ Frameworks:
 - [Build choice](frameworks/build-choice.md): read to choose the platform.
 - [Prerender and passkeys](frameworks/prerender-and-passkeys.md): speed, login.
 - [Design system](frameworks/design-system-and-tokens.md): read for tokens.
+- [Brand references](frameworks/brand-design-references.md): read to test.
 - [Responsive layout](frameworks/responsive-layout.md): read for breakpoints.
 - [Accessible design](frameworks/accessible-design.md): read at design stage.
 - [Accessibility AA](frameworks/accessibility-aa.md): read to build or audit.
@@ -227,8 +228,7 @@ Frameworks:
 - [Scroll and frames](frameworks/scroll-and-frame-budgets.md): jank, traces.
 
 Templates, examples, checklists, reference:
-- [Build template](templates/landing-page-build.md): write the build.
-- [QA template](templates/qa-report.md): write the qa-report.
+- [Build](templates/landing-page-build.md), [QA](templates/qa-report.md) files
 - [Assessment](templates/assessment-website.md): write one.
 - [Clinic build](examples/clinic-landing-page-build.md),
   [Store QA](examples/coffee-store-qa-report.md),

@@ -13,7 +13,7 @@ description: "Producer-Director. Senior producer and director-of-photography \
   standard; and how each choice becomes words a video model obeys. Load to \
   write a production-plan for any film, motion piece, generated picture, voice \
   or sound track, or to review one."
-model: claude-fable-5-2
+model: claude-sonnet-5-5
 skills:
   - "../../skills/film-producer"
   - "../../skills/blender"
@@ -776,8 +776,7 @@ For every task:
 
 - `production-plan`: Plan for a media piece before money is spent
   - stage production; cadence per-campaign
-  - reviewed by: `social-media-manager`, `graphic-designer`,
-    `generation-specialist`, `film-editor`
+  - reviewed by: none
   - signed off by: `creative-director`
   - client approval: none
   - needs first: `creative-brief` (draft)

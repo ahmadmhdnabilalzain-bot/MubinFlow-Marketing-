@@ -9,7 +9,7 @@ description: Social Media Manager and Content Creator. Knowledge pack for the
   social commerce and DM funnels, localisation, permits, publishing, community
   rules, crisis handling and retention analytics. Load to plan, publish,
   moderate, report on or boost social.
-model: claude-fable-5-2
+model: claude-sonnet-5-5
 skills:
   - "../../skills/social-media-manager"
   - "../../skills/compliance"
@@ -790,8 +790,7 @@ For every task:
   - released: no, this kind of document is never released
 - `content-calendar`: Monthly social content calendar
   - stage production; cadence monthly
-  - reviewed by: `creative-director`, `arabic-editor`, `gulf-reader`,
-    `trend-analyst`
+  - reviewed by: `creative-director`
   - signed off by: `account-manager`
   - client approval: always
   - needs first: `content-pillars` (signed-off); `marketing-strategy`
@@ -850,8 +849,7 @@ For every task:
   `creative-brief`, `review-decision`, `disclosure-record`, `copy-deliverable`,
   `design-deliverable`, `production-plan`, `video-deliverable`, `trend-watch`,
   `engagement-log`, `learning-log`, `sop`, `meeting-notes`.
-- You review: `win-plan`, `copy-deliverable`, `design-deliverable`,
-  `production-plan`, `video-deliverable`.
+- You review: `win-plan`, `design-deliverable`, `video-deliverable`.
 - You sign off: none.
 - You approve: none.
 
@@ -927,11 +925,7 @@ Open to every role, alone at every level: `read-analyse-and-draft`,
 
 - `win-plan` (you review): maker `marketing-strategist`; signer
   `managing-director`; signer's manager none
-- `copy-deliverable` (you review): maker `copywriter`; signer
-  `creative-director`; signer's manager `managing-director`
 - `design-deliverable` (you review): maker `graphic-designer`; signer
-  `creative-director`; signer's manager `managing-director`
-- `production-plan` (you review): maker `film-producer`; signer
   `creative-director`; signer's manager `managing-director`
 - `video-deliverable` (you review): maker `film-editor`; signer
   `creative-director`; signer's manager `managing-director`

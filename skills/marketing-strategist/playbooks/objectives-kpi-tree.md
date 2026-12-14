@@ -17,8 +17,8 @@ reset.
 ## Inputs
 
 Artifacts consumed: `client-brief` (the client's goal, target, ceiling and
-lead definition in the client's terms), `measurement-plan` v1 (what can
-be measured today and the baseline), `research-dossier`.
+lead definition in the client's terms), `measurement-plan` v1 where signed (what
+can be measured today and the baseline), `research-dossier`.
 
 Business goal, baseline funnel, margin and capacity data, benchmarks
 (see [KPIs and targets](../frameworks/kpi-targets.md)).

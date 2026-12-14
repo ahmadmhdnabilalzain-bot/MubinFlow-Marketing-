@@ -545,6 +545,85 @@
         }
       }
     ],
+    "rejected": [
+      {
+        "covers": [
+          "steam-plate",
+          "pour-plate",
+          "cup-plate"
+        ],
+        "chosen": "GPT Image 2.6 edit, because the box must stay unchanged.",
+        "rejected": [
+          {
+            "route": "Soul 2.0",
+            "why": "It builds a new look and does not hold a supplied box.",
+            "tried": "no"
+          },
+          {
+            "route": "A composite of the box photograph on a generated plate",
+            "why": {
+              "$lines": [
+                "Light and shadow would need a bench day not in the",
+                "schedule."
+              ]
+            },
+            "tried": "no"
+          }
+        ],
+        "reopenWhen": "A bench day is booked."
+      },
+      {
+        "covers": [
+          "steam-motion",
+          "pour-motion",
+          "cup-motion"
+        ],
+        "chosen": {
+          "$lines": [
+            "Seedance 2.5 from a still, because the still fixes the first",
+            "frame."
+          ]
+        },
+        "rejected": [
+          {
+            "route": "Text to video",
+            "why": "The box would be drawn again each run.",
+            "tried": "no"
+          },
+          {
+            "route": "A still with a pan on the bench",
+            "why": "The brief asks for steam and a hand.",
+            "tried": "no"
+          }
+        ],
+        "reopenWhen": "The brief drops the hand."
+      },
+      {
+        "covers": [
+          "voice-line",
+          "music-bed"
+        ],
+        "chosen": {
+          "$lines": [
+            "ElevenLabs, because the voice and the music stay in one",
+            "licence."
+          ]
+        },
+        "rejected": [
+          {
+            "route": "A second voice host",
+            "why": "A second licence to read for no gain.",
+            "tried": "no"
+          },
+          {
+            "route": "Library music",
+            "why": "The cue length and the film's cut would not match.",
+            "tried": "no"
+          }
+        ],
+        "reopenWhen": "The client names a track."
+      }
+    ],
     "total": {
       "total": 1290000
     }

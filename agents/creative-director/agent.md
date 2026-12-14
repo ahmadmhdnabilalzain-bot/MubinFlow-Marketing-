@@ -11,7 +11,7 @@ description: Creative Director. Creative Director knowledge pack for a UAE
   and cultural review for the UAE. Load when producing or judging creative
   direction, brand guidelines, creative briefs or review decisions, or when
   signing off copy, design or video briefs.
-model: claude-fable-5-2
+model: claude-sonnet-5-5
 skills:
   - "../../skills/creative-director"
   - "../../skills/compliance"
@@ -787,7 +787,7 @@ For every task:
 
 - `brand-guidelines`: Brand identity guidelines
   - stage production; cadence once
-  - reviewed by: `arabic-editor`, `gulf-reader`
+  - reviewed by: `arabic-editor`
   - signed off by: `account-manager`
   - client approval: always
   - needs first when the client did not buy a logo alone: `marketing-strategy`
@@ -860,8 +860,7 @@ For every task:
   `work-request`, `brand-guidelines`, `disclosure-record`, `copy-deliverable`,
   `production-plan`, `trend-watch`, `learning-log`, `sop`, `agency-scorecard`,
   `logo-brief`, `logo-routes`, `meeting-notes`.
-- You review: `win-plan`, `agency-recommendation`, `marketing-strategy`,
-  `content-calendar`.
+- You review: `win-plan`, `marketing-strategy`, `content-calendar`.
 - You sign off: `arabic-brand-sheet`, `assessment-copy`, `assessment-design`,
   `assessment-arabic`, `copy-deliverable`, `design-deliverable`,
   `production-plan`, `generation-plan`, `rough-cut`, `video-deliverable`,
@@ -925,8 +924,6 @@ Open to every role, alone at every level: `read-analyse-and-draft`,
 - `assessment-arabic` (you sign): maker `arabic-editor`; signer
   `creative-director`; signer's manager `managing-director`
 - `win-plan` (you review): maker `marketing-strategist`; signer
-  `managing-director`; signer's manager none
-- `agency-recommendation` (you review): maker `account-manager`; signer
   `managing-director`; signer's manager none
 - `marketing-strategy` (you review): maker `marketing-strategist`; signer
   `account-manager`; signer's manager `managing-director`

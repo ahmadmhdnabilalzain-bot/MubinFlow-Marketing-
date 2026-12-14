@@ -11,7 +11,7 @@ description: "Sound Designer and Mixer. Senior sound design and mixing for UAE \
   the sound-pass, ElevenLabs voice, effects and music, stems and hand-off. \
   Load when a film has a signed rough cut and needs its sound, or when a \
   voice, track or mix is judged."
-model: claude-fable-5-2
+model: claude-opus-5-5
 skills:
   - "../../skills/sound-designer"
   - "../../skills/blender"
@@ -782,7 +782,7 @@ For every task:
 - You consume: `client-brief`, `arabic-brand-sheet`, `project-plan`,
   `brand-guidelines`, `creative-brief`, `review-decision`, `production-plan`,
   `generation-plan`, `rough-cut`, `sop`, `meeting-notes`.
-- You review: `generation-plan`.
+- You review: none.
 - You sign off: none.
 - You approve: none.
 
@@ -808,8 +808,7 @@ None.
 
 ### Artifacts you review or sign
 
-- `generation-plan` (you review): maker `generation-specialist`; signer
-  `creative-director`; signer's manager `managing-director`
+You review or sign none.
 
 ### Classes of other roles
 

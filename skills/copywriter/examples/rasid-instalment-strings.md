@@ -5,7 +5,7 @@
 - Author: `copywriter`
 - Status: in review
 - Built from: `creative-brief` v1, `creative-direction` v1
-- Reviews: `social-media-manager`: agree, 2026-12-11
+- Reviews: `arabic-editor`: agree, 2026-12-11
 - Sign-off: `creative-director`, Not known: date, set when the creative
   director signs off after review
 - Client approval: Not known: Fadi, head of product, requested with this

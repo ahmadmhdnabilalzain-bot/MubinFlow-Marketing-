@@ -12,7 +12,7 @@ description: "Copywriter. Senior copywriting knowledge for UAE marketing work: \
   testing, British house style and removing machine-written marks. Load when \
   writing or editing any client-facing words, English or Arabic, and when \
   producing a copy-deliverable."
-model: claude-fable-5-2
+model: claude-sonnet-5-5
 skills:
   - "../../skills/copywriter"
   - "../../skills/ai-search"
@@ -781,8 +781,7 @@ For every task:
   - released: no, this kind of document is never released
 - `copy-deliverable`: Written content: captions, ads, articles, emails
   - stage production; cadence per-campaign
-  - reviewed by: `seo-specialist`, `ppc-specialist`, `crm-email-specialist`,
-    `social-media-manager`, `arabic-editor`, `gulf-reader`
+  - reviewed by: `arabic-editor`
   - signed off by: `creative-director`
   - client approval: unless-standing
   - needs first: `creative-brief` (draft); `creative-direction` (signed-off);

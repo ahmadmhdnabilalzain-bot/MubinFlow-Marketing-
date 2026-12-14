@@ -17,6 +17,37 @@ Row: client-brief needs proposal (draft).
 When: the client came by a proposal.
 Holds when in scope: the client's profile says so.
 
+#### `win-plan-needed`
+Row: agency-recommendation needs win-plan (signed-off).
+When: the client bought more than social media.
+Holds when in scope: paid, paid-social, paid-search, search-optimisation,
+search-keywords, email-and-messaging, conversion, website.
+
+#### `assessment-search-sold`
+Row: agency-recommendation needs assessment-search (signed-off).
+When: the client bought search-optimisation.
+Holds when in scope: search-optimisation.
+
+#### `assessment-paid-sold`
+Row: agency-recommendation needs assessment-paid (signed-off).
+When: the client bought paid.
+Holds when in scope: paid, paid-social, paid-search.
+
+#### `assessment-conversion-sold`
+Row: agency-recommendation needs assessment-conversion (signed-off).
+When: the client bought conversion.
+Holds when in scope: conversion.
+
+#### `assessment-lifecycle-sold`
+Row: agency-recommendation needs assessment-lifecycle (signed-off).
+When: the client bought email-and-messaging.
+Holds when in scope: email-and-messaging.
+
+#### `assessment-website-sold`
+Row: agency-recommendation needs assessment-website (signed-off).
+When: the client bought website.
+Holds when in scope: website.
+
 #### `channel-runs-paid`
 Row: performance-report needs paid-report (signed-off).
 When: the client runs that channel.
@@ -252,34 +283,4 @@ Needs: proposal (came-by-proposal).
 Service: always. Cadence: once.
 Client approval: none. Release: yes, by person.
 Screen: setup.
-Needs: client-brief.
-
-#### `onboarding-pack`
-Service: always. Cadence: once.
-Client approval: none. Release: yes, by person.
-Screen: setup.
-Needs: client-brief, access-checklist.
-
-#### `arabic-brand-sheet`
-Service: always. Cadence: once.
-Client approval: always. Release: yes, by person.
-Screen: strategy.
-Needs: client-brief, marketing-strategy (logo-not-sold-alone).
-
-#### `assessment-social`
-Service: always. Cadence: once.
-Client approval: none. Release: no.
-Screen: none.
-Needs: client-brief.
-
-#### `assessment-copy`
-Service: always. Cadence: once.
-Client approval: none. Release: no.
-Screen: none.
-Needs: client-brief.
-
-#### `assessment-design`
-Service: always. Cadence: once.
-Client approval: none. Release: no.
-Screen: none.
 Needs: client-brief.

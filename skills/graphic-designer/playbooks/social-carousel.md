@@ -7,7 +7,11 @@ limits not readable today, [unverified]; slide counts are
 ## Trigger
 
 The Creative Director or Social Media Manager asks for a feed post,
-story, reel cover or carousel in a `content-calendar` slot.
+story, reel cover or carousel in a `content-calendar` slot. For a new
+social-media client the carousels are planned before the quote, and
+their final image prompts written then
+([before the quote](image-prompts-before-the-quote.md)); the build
+itself runs after the client accepts.
 
 ## Inputs
 

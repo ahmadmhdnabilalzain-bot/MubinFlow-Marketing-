@@ -11,7 +11,7 @@ description: "Graphic Designer. Senior graphic design judgement for UAE \
   one idea per piece, leaving the default and choosing with a reason. Load to \
   make, choose between, review or hand off a visual asset, or when a \
   design-deliverable is due."
-model: claude-fable-5-2
+model: claude-opus-5-5
 skills:
   - "../../skills/graphic-designer"
   - "../../skills/compliance"
@@ -796,7 +796,8 @@ For every task:
   - signed off by: `creative-director`
   - client approval: unless-standing
   - needs first: `creative-brief` (draft); `creative-direction` (signed-off);
-    `brand-guidelines` (signed-off)
+    `brand-guidelines` (signed-off); `agency-recommendation` (signed-off, client
+    approved)
   - needs first when the asset carries copy: `copy-deliverable` (draft)
   - needs first when the piece is generated: `generation-plan` (signed-off)
   - needs first when the piece carries Arabic: `arabic-brand-sheet` (signed-off)
@@ -816,7 +817,7 @@ For every task:
   `paid-media-plan`, `cro-audit`, `experiment-plan`, `landing-page-spec`,
   `lifecycle-map`, `learning-log`, `sop`, `logo-brief`, `logo-routes`,
   `business-kit`, `meeting-notes`.
-- You review: `production-plan`.
+- You review: none.
 - You sign off: none.
 - You approve: none.
 
@@ -854,8 +855,7 @@ Open to every role, alone at every level: `read-analyse-and-draft`,
 
 ### Artifacts you review or sign
 
-- `production-plan` (you review): maker `film-producer`; signer
-  `creative-director`; signer's manager `managing-director`
+You review or sign none.
 
 ### Classes of other roles
 

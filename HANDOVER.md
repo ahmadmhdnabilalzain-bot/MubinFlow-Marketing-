@@ -198,6 +198,58 @@ the "quick" check passes (about 11 minutes).
 
 ### Progress since hand-over (newest first)
 
+#### 14 December, 16:20 UTC (quote flow merged; services costed)
+
+- Owner: services costed at full scope on the dearest model (4hm);
+  ad spend is the client's own budget, and every integration is one
+  "Connect" button (4hn). Service prices wait on the owner.
+- Merged into the integration branch: lighter review fix, design
+  references for the web developer, costing (packages, margin flag:
+  standard P2 costs AED 4,227, over half its price), contract drift
+  (CI job `package-tests`), A1 org order and the rivals file.
+- PR #38: CI fails on 28 pack lines and 32 contract tests naming old
+  reviewers. Fix running on `claude/pack-reviewers-4hn`, with the
+  4hn rules for the account manager, ads and onboarding packs.
+- Costing worker: service sheets sent back for fuller quantities and
+  a rework allowance.
+- Rivals pilot (Arabic street food, Dubai) done, outside the repo:
+  engagement and video were not readable logged out. Owner asked for
+  an Instagram business account and Meta app (free data); a paid
+  TikTok source to be priced. Sector fan-out waits on that.
+
+#### 14 December, 15:35 UTC (packages and prices fixed; quote flow)
+
+- Owner: two weekly packages, AED 5,000 and 8,000 a month before VAT
+  (LEDGER 4hi, 4hj); cost on the dearest models, Seedance at USD 1 a
+  second. Estimated cost AED 2,175 and 4,255 a month.
+- Quote-flow rewrite running: A1 org files and tests
+  (claude/qf-a1-org), A2 packs (claude/qf-a2-packs); briefs
+  `docs/briefs/qf-*.md`, map `docs/plan/quote-flow-design.md`.
+- Costing worker (claude/costing-two-part) reworking to 4hi, 4hj.
+- Contract drift (claude/u-contract-drift): contract tests 10 to 0
+  failures; scoping its new CI job to contract, engine, marketing.
+  packages/road has one older failure, to brief as its own unit.
+- PR #38 (lighter review on the quote) waits on a test fix:
+  p2-parts.test.ts still assumed six reviewers.
+- Loop runs paused, not closed. Next: calculator tool `cost_sum`
+  after contract drift lands; one timed lean quote run.
+
+- **14 December, 15:05 UTC (loops paused; quote flow redesign).**
+  The three loop runs are paused (not closed) on cost: about USD 525
+  between them, mostly review circling (one document: 8 versions,
+  45 reviews). Cause: the loop runner did not apply the engine's own
+  review limits; it now calls the engine (exams repo main, 151 tests
+  pass; a clinic replay would have gone signer-only at v3). Owner
+  decisions 4hd to 4hg: a quotation within minutes, the flow to it
+  restated (chat, scan, top five in Dubai, three packages, costing),
+  agents reason with no fixed script or timers, costing in two parts,
+  Sonnet for agents and Opus for final generation prompts. Merged:
+  the onboarding fix (PR #37). In flight: lighter recommendation
+  review (`claude/lighter-reco-review`), contract drift
+  (`claude/u-contract-drift`), costing two-part
+  (`claude/costing-two-part`). Next: the quote-flow pack rewrite
+  (4he, 4hf), then the onboarding re-sit and a lean clinic run, timed.
+
 - **14 December, 14:30 UTC (finish everything first).** The owner
   wants every open issue fixed, then one final confirmation
   (`LEDGER.md` 4hc). The loop runs, stopped in error at 14:24, were

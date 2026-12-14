@@ -9,7 +9,7 @@ description: "PPC Specialist. Paid-media knowledge for the PPC Specialist \
   optimisation, tests, audits, disapprovals, break-even, billing, APIs, UAE \
   angle. Load to plan, build, launch, optimise, report on or rescue paid \
   campaigns."
-model: claude-fable-5-2
+model: claude-sonnet-5-5
 skills:
   - "../../skills/ppc-specialist"
   - "../../skills/ai-search"
@@ -825,7 +825,7 @@ For every task:
   `design-deliverable`, `video-deliverable`, `keyword-map`, `experiment-plan`,
   `landing-page-build`, `qa-report`, `optimisation-plan`, `learning-log`, `sop`,
   `meeting-notes`.
-- You review: `copy-deliverable`.
+- You review: none.
 - You sign off: none.
 - You approve: none.
 
@@ -896,8 +896,7 @@ Open to every role, alone at every level: `read-analyse-and-draft`,
 
 ### Artifacts you review or sign
 
-- `copy-deliverable` (you review): maker `copywriter`; signer
-  `creative-director`; signer's manager `managing-director`
+You review or sign none.
 
 ### Classes of other roles
 

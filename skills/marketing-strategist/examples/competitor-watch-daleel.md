@@ -6,7 +6,6 @@
 - Status: signed off
 - Period: 2027-04
 - Built from: `research-dossier` v1
-- Reviews: `marketing-analyst`: agree, 2027-05-05
 - Sign-off: `account-manager`, 2027-05-06
 
 First watch for a client with a signed-off dossier. All rivals are

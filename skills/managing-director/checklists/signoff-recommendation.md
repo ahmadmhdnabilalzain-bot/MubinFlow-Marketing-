@@ -1,23 +1,23 @@
 # Checklist: sign off an agency-recommendation
 
-You are the signer, after six reviewers (marketing-strategist,
-marketing-analyst, project-manager, creative-director,
-performance-lead, operations-manager). After you sign, the client
-reads it and chooses; nothing starts before then. Each item passes or
+You are the signer, after one reviewer
+(marketing-strategist), and only after `cost-model` is signed. After you
+sign, the client reads it, chooses a package and accepts; that one
+click is the acceptance, and nothing is generated before it. Each item passes or
 fails on evidence. A fail is a row under Open items with owner and due
 date, and the recommendation is returned to the account manager.
 
 ## Every discipline took part
 - [ ] `Built from` lists the signed `client-brief`, the signed
-      `research-dossier` and all the signed assessments chosen for
-      this client, with
-      versions. A draft or unsigned one fails the item.
+      `research-dossier`, the signed `cost-model` and all the signed
+      assessments chosen for this client, with versions. A draft or
+      unsigned one fails the item.
 - [ ] `whatWeSaw` has one row for each assessment chosen for this client
       (of social, copy, design, Arabic, search, paid, conversion,
       lifecycle, website). Each digest says what was
       found and what could not be judged. The host refuses a gap; you
       refuse one too.
-- [ ] Six review notes are on the file, each opening with `agree`,
+- [ ] The strategist's review note is on the file, opening with `agree`,
       `change` or `object`. An `object` is answered in the document or
       recorded as declined, with your reason.
 
@@ -65,7 +65,10 @@ date, and the recommendation is returned to the account manager.
 ## It can be chosen
 - [ ] The summary and the choice, read alone, let the client decide.
 - [ ] The questions are ones only the client can answer.
-- [ ] The recommendation says the strategy follows the choice.
+- [ ] A social-media client has two packages (16 and 24 pieces) at the
+      fixed prices of AED 5,000 and 8,000, the signed `cost-model`
+      checked for margin, and the recommendation says the plans are
+      made and, after the choice, the agency generates.
 
 Sign when all pass; fill the Sign-off line and set the status to
 signed off in one step. Record in the Open items anything you accepted

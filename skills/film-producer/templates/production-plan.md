@@ -22,7 +22,6 @@ heading for heading.
   `arabic-brand-sheet` v<n> (required when the piece carries Arabic,
   signed off); also `creative-direction`, `brand-guidelines` v<n> where
   used
-- Reviews: `social-media-manager`: agree | change | object, YYYY-MM-DD
 - Sign-off: `creative-director`, YYYY-MM-DD
 
 ## Piece

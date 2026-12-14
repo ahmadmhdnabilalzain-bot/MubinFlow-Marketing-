@@ -7,7 +7,7 @@
 - Built from: `brand-guidelines` v1, `creative-brief` v1,
   `creative-direction` v1,
   `paid-media-plan` v1, `keyword-map` v2, `landing-page-spec` v1
-- Reviews: `ppc-specialist`: agree, 2026-12-06
+- Reviews: `arabic-editor`: agree, 2026-12-06
 - Sign-off: `creative-director`, Not known: date, set when the creative
   director signs off after review
 - Client approval: Not known: Khalid, owner, requested with this

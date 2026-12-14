@@ -11,7 +11,7 @@ description: Project Manager. Project Manager knowledge pack for a UAE marketing
   capacity and flow, risk registers and delivery metrics, with UAE calendar,
   permit lead-time and tooling guidance. Load when planning, scheduling,
   tracking, re-planning or delivering any client marketing project.
-model: claude-fable-5-2
+model: claude-sonnet-5-5
 skills:
   - "../../skills/project-manager"
   - "../../skills/compliance"
@@ -831,7 +831,7 @@ For every task:
   `cost-model`, `marketing-strategy`, `roadmap-90d`, `content-pillars`,
   `project-plan`, `work-request`, `change-order`, `content-calendar`,
   `optimisation-plan`, `client-update`, `ops-review`, `sop`, `meeting-notes`.
-- You review: `agency-recommendation`.
+- You review: none.
 - You sign off: none.
 - You approve: none.
 
@@ -869,8 +869,7 @@ None.
 
 ### Artifacts you review or sign
 
-- `agency-recommendation` (you review): maker `account-manager`; signer
-  `managing-director`; signer's manager none
+You review or sign none.
 
 ### Classes of other roles
 

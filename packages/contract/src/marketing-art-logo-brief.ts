@@ -8,6 +8,7 @@ import {
   marketingTable,
 } from "./marketing-fields";
 import { marketingArtifact } from "./marketing-envelope";
+import { MarketingCheckRow } from "./marketing-alternatives";
 
 export const MARKETING_LOGO_USES = [
   "signage", "vehicle", "card", "app-icon", "favicon", "stamp", "social",
@@ -71,6 +72,7 @@ export const MarketingLogoBriefBody = z.strictObject({
   colours: marketingTable(Colour),
   constraints: marketingProse(1200),
   arabic: Arabic,
+  checkPlan: marketingTable(MarketingCheckRow, { min: 1 }),
   tradeMark: TradeMark,
 }).superRefine((b, ctx) => {
   const ar = "attested" in b.arabic;
@@ -96,6 +98,7 @@ export const MARKETING_LOGO_BRIEF_SECTIONS = {
   "Colours the client owns": "colours",
   "Constraints": "constraints",
   "Arabic": "arabic",
+  "Check plan": "checkPlan",
   "Trade mark note": "tradeMark",
 } as const;
 

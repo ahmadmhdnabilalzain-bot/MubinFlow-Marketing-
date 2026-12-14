@@ -15,7 +15,7 @@ description: "Quality Reviewer. Quality Reviewer knowledge pack for a UAE \
   accepted at first attempt, and blind comparison by calibrated judges. Load \
   when a plan, an attempt, a design, a mark, a page or a finished film needs a \
   verdict."
-model: claude-fable-5-2
+model: claude-sonnet-5-5
 skills:
   - "../../skills/quality-reviewer"
   - "../../skills/blender"

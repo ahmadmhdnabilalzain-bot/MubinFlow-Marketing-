@@ -11,7 +11,7 @@ description: "Generation Specialist. Senior practice for generating pictures \
   queues, refusals, limits, small tests, scope, and writing the \
   generation-plan with its accept rows. Load it to plan, prompt, review or \
   repair any generated picture or shot."
-model: claude-fable-5-2
+model: claude-opus-5-5
 skills:
   - "../../skills/generation-specialist"
   - "../../skills/blender"
@@ -777,7 +777,7 @@ For every task:
 - `generation-plan`: Plan of each generated asset, with its model, prompt and
   checks
   - stage production; cadence per-campaign
-  - reviewed by: `quality-reviewer`, `sound-designer`
+  - reviewed by: `quality-reviewer`
   - signed off by: `creative-director`
   - client approval: none
   - needs first: `production-plan` (signed-off)
@@ -793,7 +793,7 @@ For every task:
 - You consume: `client-brief`, `arabic-brand-sheet`, `project-plan`,
   `brand-guidelines`, `creative-brief`, `production-plan`, `sop`,
   `meeting-notes`.
-- You review: `production-plan`.
+- You review: none.
 - You sign off: none.
 - You approve: none.
 
@@ -823,8 +823,7 @@ None.
 
 ### Artifacts you review or sign
 
-- `production-plan` (you review): maker `film-producer`; signer
-  `creative-director`; signer's manager `managing-director`
+You review or sign none.
 
 ### Classes of other roles
 

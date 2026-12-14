@@ -13,19 +13,52 @@ Owner rules: best model for the kind of step (4db); platform delivery
 size, never 4K without a written brief (4dc).
 
 ## Claude (Anthropic API)
-- Claude Fable 5.2, per million tokens: input USD 8, output USD 40,
-  2026-12-14 [S1]; same on 2026-12-10. The model `org/runtime.json`
-  gives every agent. Unchanged in four days.
-- 2026-12-14, reference, not used [S1]: Opus 5.5 4 / 20; Sonnet 5.5
-  2 / 10; Haiku 5.5 0.10 / 0.50 up to 100,000 prompt tokens, 0.50 /
-  2.50 above. Fable cache writes 10 (5 minutes) and 16 (1 hour), cache
-  hit 0.20 (0.025 x); batch 50% off; fast mode at a premium price. None
-  of these is taken: the sheet prices plain input and output.
+- Claude Sonnet 5.5, per million tokens: input USD 2, output USD 10,
+  2026-12-14 [S1]. The model `org/runtime.json` gives every agent
+  except the Managing Director and the three that write generation
+  prompts (LEDGER 4hg).
+- Claude Opus 5.5: input USD 4, output USD 20, 2026-12-14 [S1]. The
+  model of Managing Director, Generation Specialist, Sound
+  Designer, Graphic Designer.
+- Claude Fable 5.2, input USD 8, output USD 40, 2026-12-14 [S1];
+  superseded: no agent runs it after LEDGER 4hg, never priced.
+- 2026-12-14, reference, not used [S1]: Haiku 5.5 0.10 / 0.50 up to
+  100,000 prompt tokens, 0.50 / 2.50 above. Fable cache writes 10 (5
+  minutes) and 16 (1 hour), cache hit 0.20 (0.025 x); batch 50% off;
+  fast mode at a premium price. None of these is taken: the sheet
+  prices plain input and output.
 - 2026-12-10, earlier: Opus 5.5 4 / 20; Sonnet 5.5 2 / 10; cache read
   0.20 and batch 50% off, not taken. Fable 5.1 (10 / 50) is listed as
   an older model; never used.
 
-## Higgsfield film: Seedance 2.5 (API)
+## Seedance 2.5: BytePlus ModelArk (official route), verified
+- 2026-12-14 [S35493], from ByteDance's own price page, Dreamina-
+  Seedance-2.5, 16:9, 5 s, input without video, USD a second: 480p
+  0.103; 720p 0.231; 1080p 0.569; 4K 0.914. Flash: 480p 0.07; 720p
+  0.15 (no 1080p). Verified 2026-12-14, read again by the worker.
+- Formula the page gives: price = token price x tokens; tokens =
+  (input video seconds + output video seconds) x width x height x
+  frame rate / 1024. Only successful videos are billed. Vertical
+  1080 x 1920 has the pixels of 1080p 16:9, so 0.569 holds for
+  it [judgment]; the response's `usage.completion_tokens` governs.
+- This is the published reference and the cheapest official route.
+  Sheets cost at the owner's USD 1 a second (4hi, next section). The
+  Higgsfield lines below are reference (a reseller; its 1080p rate
+  is 0.6518 [unverified] for today). Worked examples dated before
+  2026-12-14 keep 0.6518.
+
+## Costing rates: dearest model of each kind (owner, LEDGER 4hi)
+Sheets cost each kind on its dearest model.
+- Seedance 2.5 footage: USD 1 a second, **the owner's figure**, 2026-12-14,
+  used until the agency has its own ByteDance access; not read from a
+  page. The BytePlus 0.569 line above is the published reference.
+- Nano Banana 3 pictures, 4K: USD 0.113 an image, 2026-12-14 [S35494],
+  dearer than GPT Image 2.6 at 0.098, so used. Also 1K 0.0336, 2K
+  0.0504, 8K 0.3402. Paid standard tier; batch is half.
+- Music: the one published ElevenLabs rate, 0.15 a minute [S4], below.
+- The cheaper Alibaba footage model is not used for costing.
+
+## Higgsfield film: Seedance 2.5 (API), reference
 - 2026-12-14 [S2]: the catalogue lists Seedance 2.5 at USD 0.1177 a
   second, "from" (the 480p rate). The estimate endpoint [S12] refused
   the request ("Invalid credentials"), so the 720p and 1080p tiers
@@ -35,8 +68,8 @@ size, never 4K without a written brief (4dc).
 - Published self-serve rates per video second: 480p USD 0.1177; 720p
   0.2647; 1080p 0.6518, 2026-12-10 [S2][S12]. Total = rate x output
   seconds [S12]. The catalogue's "from 0.1177" is the 480p rate [S2].
-- Sheets use 1080p, USD 0.6518 a second: the vertical delivery size
-  is 1080 x 1920 (4dc). 4K is never priced without the client's brief.
+- Delivery is 1080p, the vertical size 1080 x 1920 (4dc); priced on
+  BytePlus above. 4K is never priced without the client's brief.
 - Other models, per second, 2026-12-14 [S2], reference only: Seedance
   2.0 0.0804 (from); Kling 4.0 0.1257 (from); Kling 4.0 Flash 0.094;
   Genjutsu 0.154; Cinema Studio 4.0 0.2057; Wan 3.0 0.0375. The
@@ -98,6 +131,17 @@ size, never 4K without a written brief (4dc).
   0.20 an hour. Not in the default mix.
 - The page shows a first-month USD 1 offer on plans: introductory, never
   used.
+
+## Search visibility data fees, read 2026-12-14
+- OpenAI web search USD 10 per 1,000 calls plus content tokens at the
+  model rate; gpt-6.3-astra USD 8 in, 40 out per million [S35495].
+- Perplexity web search USD 0.0025 a call [S35496].
+- DataForSEO Google SERP from USD 0.0006 a SERP, AI Mode included;
+  the AI Overview add-on not read `[unverified]` [S35497].
+- Gemini grounding USD 14 per 1,000 after 5,000 free a month [S5].
+- Resend Pro USD 20 a month, 50,000 emails [S35498]; Zernio Inbox
+  10,000 outbound messages a month included, then USD 1 per 10,000
+  [S23]; WhatsApp: Meta's per-message UAE rates not read `[unverified]`.
 
 ## Rivals' films read once
 - A read is Gemini 4 Carbon on the film at 100 tokens a second plus

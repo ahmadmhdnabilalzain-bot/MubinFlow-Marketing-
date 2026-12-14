@@ -71,7 +71,7 @@ describe("marketingCanStart: draft needs", () => {
 });
 
 describe("marketingCanStart: client approval", () => {
-  const id = hasNeed((n) => n.clientApproved === true);
+  const id: MarketingArtifactId = "rough-cut";
   const need = row(id).needs.find((n) => n.clientApproved === true)!;
   const ok = meeting(row(id).needs);
   it("needs the client approval when the row asks for it", () => {

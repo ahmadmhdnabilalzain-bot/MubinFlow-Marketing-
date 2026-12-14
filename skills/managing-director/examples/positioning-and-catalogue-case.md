@@ -58,9 +58,10 @@ shown to buyers); it is sold only inside the package all in one plus
 full rework, itemised on its own sheet x 5. Removals: website builds
 move to a fixed-scope landing-page sprint priced from a new sheet,
 so full site builds are declined or partnered; social content is
-priced from the three packages by counting posts, with one free
-revision, and an AI-assisted package where the approval rate supports it ([AI
-package pricing](../playbooks/ai-package-pricing.md)).
+sold as the two fixed-price packages (16 pieces AED 5,000, 24 pieces
+AED 8,000, before VAT), with one free revision; other AI-assisted
+packages are costed where the approval rate supports it ([AI package
+pricing](../playbooks/ai-package-pricing.md)).
 
 Check: every item has counts, price, hours and an owner; capacity
 covers twice the core retainer's volume; the Account Manager explains

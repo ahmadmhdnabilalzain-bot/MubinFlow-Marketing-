@@ -11,7 +11,7 @@ description: Operations Manager. Senior operations manager for a UAE digital
   leadership and UAE administration dates. Load it when reviewing operations,
   fixing a stuck workflow, writing an SOP, signing off a project plan, landing
   page build or QA report, or handling an outage, suspension or wrong post.
-model: claude-fable-5-2
+model: claude-sonnet-5-5
 skills:
   - "../../skills/operations-manager"
   - "../../skills/compliance"
@@ -779,8 +779,9 @@ For every task:
   - reviewed by: none
   - signed off by: none
   - client approval: none
-  - needs first: `proposal` (draft); `client-brief` (signed-off);
-    `access-checklist` (signed-off); `onboarding-pack` (signed-off)
+  - needs first: `agency-recommendation` (signed-off, client approved);
+    `client-brief` (signed-off); `access-checklist` (signed-off);
+    `onboarding-pack` (signed-off)
   - hands off to: `project-manager`, `account-manager`, `managing-director` (one
     Hand-off row for each, and no other; the signer and reviewers are reached by
     the sign-off route, not a Hand-off row)
@@ -813,7 +814,7 @@ For every task:
   `onboarding-pack`, `project-plan`, `status-report`, `task-log`,
   `change-order`, `landing-page-spec`, `sop`, `agency-scorecard`,
   `service-plan`, `meeting-notes`.
-- You review: `agency-recommendation`, `cost-model`, `service-plan`.
+- You review: `cost-model`, `service-plan`.
 - You sign off: `assessment-website`, `project-plan`, `landing-page-build`,
   `qa-report`.
 - You approve: none.
@@ -901,8 +902,6 @@ Not in the product, so never request them: `freelancer-roster`.
 
 - `assessment-website` (you sign): maker `web-developer`; signer
   `operations-manager`; signer's manager `managing-director`
-- `agency-recommendation` (you review): maker `account-manager`; signer
-  `managing-director`; signer's manager none
 - `cost-model` (you review): maker `costing-analyst`; signer
   `managing-director`; signer's manager none
 - `project-plan` (you sign): maker `project-manager`; signer

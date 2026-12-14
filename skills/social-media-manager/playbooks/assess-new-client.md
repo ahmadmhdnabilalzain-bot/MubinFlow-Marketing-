@@ -79,11 +79,13 @@ shows little) and the web tools (read, never seen).
 
 The assessment reads at most two rivals and one look at each profile.
 When the client takes a plan, the [social study](social-study.md)
-reads the client's own account and five rivals in the same line of
-business in full, post by post, watches every video, and reports
-faults, gaps, repetition and dullness with stills. The plan must beat
-both the client's best and every rival's best on each content type.
-Do not run the study before the plan is bought.
+reads the client's own account in full, post by post, against the
+five stored rivals of its category (`org/category-rivals.json`),
+watches every video, and reports faults, gaps, repetition and
+dullness with stills. The plan must beat both the client's best and
+every rival's best on each content type. The study runs before the
+quote, in parallel with the assessments, so the plan behind the quote
+is already made.
 
 ## Two tracks
 
@@ -266,5 +268,5 @@ boundary of a public read.
 
 - No access yet: a public read with a data request. Not a plan.
 - Access given: the full social study. Not the assessment again.
-- A client with a rival list: five rivals by the study rules. Not the
-  client's favourites.
+- A client with a rival list: the stored five of its category. Not
+  the client's favourites.

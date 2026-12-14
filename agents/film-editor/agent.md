@@ -13,7 +13,7 @@ description: "Film Editor. Senior film editing practice for short vertical \
   optional hand-over to an editing application, archive and close-out, \
   same-day event edits and AI-assisted post. Load to make a rough-cut, to take \
   in the grade, sound and composite passes, or to deliver a video-deliverable."
-model: claude-fable-5-2
+model: claude-sonnet-5-5
 skills:
   - "../../skills/film-editor"
   - "../../skills/blender"
@@ -783,7 +783,8 @@ For every task:
   - reviewed by: none
   - signed off by: `creative-director`
   - client approval: none
-  - needs first: `production-plan` (signed-off)
+  - needs first: `production-plan` (signed-off); `agency-recommendation`
+    (signed-off, client approved)
   - needs first when the piece is generated: `generation-plan` (signed-off)
   - hands off to: `colourist`, `sound-designer`, `compositor`,
     `quality-reviewer` (one Hand-off row for each, and no other; the signer and
@@ -815,7 +816,7 @@ For every task:
   `brand-guidelines`, `creative-brief`, `review-decision`, `copy-deliverable`,
   `production-plan`, `generation-plan`, `grade-pass`, `sound-pass`,
   `composite-pass`, `video-brief`, `sop`, `meeting-notes`.
-- You review: `production-plan`.
+- You review: none.
 - You sign off: none.
 - You approve: none.
 
@@ -841,8 +842,7 @@ None.
 
 ### Artifacts you review or sign
 
-- `production-plan` (you review): maker `film-producer`; signer
-  `creative-director`; signer's manager `managing-director`
+You review or sign none.
 
 ### Classes of other roles
 

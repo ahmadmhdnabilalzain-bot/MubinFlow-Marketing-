@@ -4654,6 +4654,11 @@ The owner's words are in
   each step with a time budget, the parallel steps run together, and
   the top-five list per category stored and refreshed, not researched
   per client. The deeper documents come after the client accepts.
+- **Owner, same day**: every agent the service needs takes part before
+  the proposal. Nothing is generated, but everything is planned: the
+  content, the scripts and the final generation prompts. At the
+  proposal the agency knows everything; after acceptance it only
+  presses generate. (Replaces "the deeper documents come after".)
 
 ### 4hf. The agents reason; no fixed script, no timers (owner, 14 Dec)
 
@@ -4687,8 +4692,146 @@ The owner's words are in
 - **Owner**: every agent runs Sonnet; only the agents that write the
   final prompt sent to a generation model run Opus. This replaces the
   lead's "highest model for every role" (4be, runtime.json).
+- **Owner, same day**: the top senior (the managing director) runs
+  Opus too. So Opus: the managing director and the agents that write
+  the final generation prompt; every other agent Sonnet.
 - **Lead's reading (technical)**: the agents' average is measured
   from run logs of the lean flow (4he), not from the exam-3 loop runs,
   whose extra rounds would inflate it; it is stored, dated and
   refreshed from later logs. The ×5 is arithmetic done by a calculator
   tool the costing agent calls.
+
+### 4hh. Three weekly packages for social media (owner, 14 Dec)
+
+- **Owner**: three packages, each per week: one post, one carousel and
+  one reel; one post, one carousel and two reels; one post, two
+  carousels and two reels. A reel is motion graphics or cinematic AI
+  footage. Price them on the top models.
+- **Decided**: a month counts four weeks: 12, 16 and 20 pieces. This
+  replaces the 9, 17 and 30 of 4ci for the social-media service. The
+  agents plan the largest package once before the quote (4he); the
+  two smaller packages are subsets of it.
+- **Lead's reading (technical)**: the agents that write a final
+  generation prompt run Opus (4hg): the generation-specialist for
+  footage, the graphic-designer for images, the sound-designer for
+  voice and music. With the managing director, four of 31 agents.
+- **Open, owner's**: how cinematic reels are priced, since footage
+  dominates the cost (lower multiplier on footage, or fewer cinematic
+  reels per package). Until the owner says, times five on everything.
+
+### 4hi. Two packages; cost on the dearest model (owner, 14 Dec)
+
+- **Owner**: two packages only, each per week. Package 1: one static
+  post, one carousel, one motion-graphics reel, one cinematic reel.
+  Package 2: one static post, one carousel, two motion-graphics reels,
+  two cinematic reels. Cost always on the dearest model of each kind:
+  Seedance 2.5 for footage, priced at USD 1 a second until the agency
+  has its own ByteDance access; the dearer of GPT Image 2.6 and Nano
+  Banana 3 for pictures; the top music option. The cheaper Alibaba
+  footage model is not used for costing, its physics not yet trusted.
+- **Decided**: this replaces 4hh. A month counts four weeks: 16 and
+  24 pieces. The agents plan package 2 once before the quote; package
+  1 is a subset of it.
+- **Lead's reading (technical)**: a 45-second cinematic reel is about
+  nine shots of five seconds, two and a half takes a shot on average:
+  about 120 seconds generated. Pictures: Nano Banana 3 at 4K (USD
+  0.113) is dearer than GPT Image 2.6 (0.098), so it is used.
+
+### 4hj. Fixed prices for the two packages (owner, 14 Dec)
+
+- **Owner**: package 1 is AED 5,000 a month; package 2 is AED 8,000
+  a month.
+- **Decided**: these are the quoted prices for the two social-media
+  packages of 4hi. They replace times five (4ch) for these packages;
+  the costing analyst still works out the cost of each client's plan,
+  to show the margin, not to set the price.
+- **Lead's reading (technical)**: on the 4hi cost estimate (AED 2,175
+  and 4,255 a month) the prices are about 2.3 and 1.9 times cost. The
+  costing analyst flags any plan whose cost passes half the price, so
+  the owner sees it before the quote goes out. Cinematic footage is
+  most of the cost, so it is the line to watch.
+- **Open, owner's**: whether the prices include VAT. Until the owner
+  says, they are shown before VAT.
+
+### 4hk. Quote on the worst case; test a cheaper footage model (owner, 14 Dec)
+
+- **Owner**: the quote stays on the worst case (Seedance 2.5 at USD 1
+  a second, 4hi). For making the footage, a cheaper Alibaba model may
+  match or beat Seedance. Before choosing, run the same prompt on both
+  (a 15-second sample) and learn where each is stronger; the agency
+  may use a mix.
+- **Decided**: costing and prices stay as 4hi and 4hj. The footage
+  model is chosen per shot after the test, not before. No sample is
+  generated until the owner says go.
+- **Lead's reading (technical)**: the Alibaba model is HappyHorse 1.1,
+  listed at about USD 0.13 to 0.28 a second at 1080p by resellers
+  (no official sheet read yet). One prompt cannot show where each
+  model wins, so the test is a short set: one shot per kind of risk
+  (physics, people and hands, a product from a reference picture,
+  Gulf street and Arabic signage, camera movement, a two-shot scene
+  kept consistent), plus the owner's 15-second piece; two takes each
+  on both models, scored blind against one sheet.
+
+### 4hl. A stored rivals study for every sector; a case study (owner, 14 Dec)
+
+- **Owner**: study the top five of every sector once and save the
+  whole study where every agent can read it, so no one searches again
+  for each client. Dubai is the bar for every sector and every
+  emirate, because its standard is the highest. The exception is a
+  sector where the emirate changes the work, such as legal offices
+  (a different court in each emirate): there, the top five in each
+  emirate. The study is reasoning, not a sum: who leads, why they
+  win, their engagement, their content and hooks, and how our client
+  does better.
+- **Owner**: nothing in a piece is random. Script, picture, caption
+  and hashtags each have a reason; every piece has a hook and aims to
+  spread.
+- **Owner**: a scenario case study to understand the logic: one
+  client taken to the quote, every agent's words shown, nothing
+  generated.
+- **Decided**: the rivals study is made once per sector (per emirate
+  where the emirate matters), refreshed monthly (E7 of the quote-flow
+  map), and read by the agents from the stored study. The case study
+  runs on the new quote flow once it lands, with a fictional client.
+- **Open, owner's**: where the study is kept. It names and judges
+  real businesses, and this repository is public.
+
+### 4hm. The top standard; services costed at full scope (owner, 14 Dec)
+
+- **Owner**: the repository being public is fine while we build; the
+  rivals study is kept in it (answers 4hl's open point).
+- **Owner**: the standard is the best agency in the UAE, if not the
+  world; the website will say "the smartest digital marketing agency
+  in the UAE". No service is simplified:
+  - Search is a monthly service that keeps climbing the client's
+    rank, and covers being found in AI answers, not only Google.
+  - Logo: five routes; the chosen one carries on to the full
+    identity (fonts, colours, everything), made to last for good.
+  - Paid ads: daily monitoring, a dashboard with comparisons,
+    adjustments after three or four days of testing, and its own
+    settings, targeting, placement and link for every post and reel.
+  - Scheduling: one subscription per client at its full price (no
+    volume discount counted), plus the integration work. The owner
+    opens one account and hands over its API key with full
+    permission; the agency does the rest, fully automated.
+- **Owner**: the web developer also uses the "awesome design" brand
+  guideline collection as a reference beside its own knowledge.
+- **Decided**: the costing analyst costs each service at its full
+  scope, every recurring task counted per month, on the dearest model;
+  the owner sets the prices from those costs.
+
+### 4hn. Ad spend is the client's budget; one Connect button (owner, 14 Dec)
+
+- **Owner**: ad spend (paid boosting on any platform, search ads
+  included) is a separate budget, never part of our prices.
+- **Owner**: the agency asks the client for the monthly ad spend,
+  then tells them to keep that amount available on their card. After
+  the client connects, the agency spends it on their behalf.
+- **Owner**: every integration the client sees is one button,
+  "Connect". Nothing else is asked of them afterwards; the agency
+  handles whatever is needed behind it.
+- **Decided**: ad spend is a line on the quote, apart from the fees,
+  marked "paid by the client to the platform". The account manager
+  records the client's monthly figure at intake. The paid-media
+  agent never spends above it, and warns the account manager before
+  the month's budget runs out.

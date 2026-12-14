@@ -137,7 +137,7 @@ describe("marketingArtifact: the catalogue rules", () => {
       "envelope.reviews.0.by");
   });
   it("accepts a review by a catalogue reviewer", () => {
-    const ok = issues(Strategy, doc({ reviews: [{ by: "performance-lead",
+    const ok = issues(Strategy, doc({ reviews: [{ by: "creative-director",
       verdict: "change", date: "2026-12-07", note: "Budget" }] }));
     expect(ok).toEqual([]);
   });
@@ -147,7 +147,7 @@ describe("marketingArtifact: the catalogue rules", () => {
         + "basis", kind: "blocking", ground: "figure", section: "budget" };
       const ok = issues(Strategy, doc({ returns: 1, changed: ["budget"],
         answers: [{ point: "pl-1", done: "Basis added." }],
-        reviews: [{ by: "performance-lead", verdict: "change",
+        reviews: [{ by: "creative-director", verdict: "change",
           date: "2026-12-07", points: [point], touches: ["budget"],
           closes: [{ point: "pl-0", how: "fixed" }] }],
         ledger: [{ ...point, by: "performance-lead", version: 1,
@@ -273,7 +273,7 @@ describe("marketingArtifact: coherence of the frame", () => {
     expect(paths(Strategy, doc({ reviews: [r, { ...r, verdict: "change" }] })))
       .toEqual(["envelope.reviews.1.by"]);
     expect(issues(Strategy, doc({ reviews: [r,
-      { ...r, by: "performance-lead" }] }))).toEqual([]);
+      { ...r, by: MARKETING_ARABIC_REVIEWER }] }))).toEqual([]);
   });
   it.each([
     ["a review", { reviews: [{ by: "creative-director", verdict: "agree",

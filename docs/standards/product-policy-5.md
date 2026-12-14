@@ -41,7 +41,7 @@ Documents: client-brief.
 #### `recommendation`
 Performed by: the client.
 Gesture: choose.
-Choose what to buy: a tier, or none.
+Choose a package; it approves the plan behind it.
 Documents: agency-recommendation.
 
 #### `setup`
@@ -167,14 +167,13 @@ Shows: service-update.
 Always in scope: available.
 Documents: client-brief, access-checklist, onboarding-pack, arabic-brand-sheet,
 assessment-social, assessment-copy, assessment-design, assessment-arabic,
-assessment-search, assessment-paid, assessment-conversion, assessment-lifecycle,
-assessment-website, agency-recommendation, win-plan, research-dossier,
-competitor-watch, marketing-strategy, roadmap-90d, content-pillars,
-measurement-plan, budget-allocation, project-plan, status-report, task-log,
-work-request, change-order, brand-guidelines, creative-direction,
-creative-brief, review-decision, disclosure-record, copy-deliverable,
-design-deliverable, production-plan, generation-plan, rough-cut, grade-pass,
-sound-pass, composite-pass, video-deliverable, optimisation-plan, learning-log,
+agency-recommendation, win-plan, research-dossier, competitor-watch,
+marketing-strategy, roadmap-90d, content-pillars, measurement-plan,
+budget-allocation, project-plan, status-report, task-log, work-request,
+change-order, brand-guidelines, creative-direction, creative-brief,
+review-decision, disclosure-record, copy-deliverable, design-deliverable,
+production-plan, generation-plan, rough-cut, grade-pass, sound-pass,
+composite-pass, video-deliverable, optimisation-plan, learning-log,
 performance-dashboard, performance-report, client-report, client-update,
 escalation, sop, meeting-notes.
 
@@ -186,7 +185,7 @@ publishing-log, engagement-log, social-report.
 #### `paid`
 Paid media: available.
 In scope when any part is: paid-social, paid-search.
-Documents: paid-media-plan, campaign-build, paid-report.
+Documents: assessment-paid, paid-media-plan, campaign-build, paid-report.
 
 #### `paid-social`
 Paid social: available.
@@ -200,7 +199,7 @@ Documents: none.
 
 #### `search-optimisation`
 Search optimisation: not available yet.
-Documents: seo-audit, seo-change-set, ranking-report.
+Documents: assessment-search, seo-audit, seo-change-set, ranking-report.
 
 #### `search-keywords`
 Search keywords: available.
@@ -209,15 +208,16 @@ Documents: keyword-map.
 
 #### `email-and-messaging`
 Email and messaging: not available yet.
-Documents: lifecycle-map, email-campaign, lifecycle-report.
+Documents: assessment-lifecycle, lifecycle-map, email-campaign,
+lifecycle-report.
 
 #### `conversion`
 Conversion: not available yet.
-Documents: cro-audit, experiment-plan, landing-page-spec.
+Documents: assessment-conversion, cro-audit, experiment-plan, landing-page-spec.
 
 #### `website`
 Website: not available yet.
-Documents: landing-page-build, qa-report.
+Documents: assessment-website, landing-page-build, qa-report.
 
 #### `agency-only`
 The agency's own work: not available yet.

@@ -37,9 +37,13 @@ You quote it and set no margin of your own. Models and failure modes:
 6. **Choose the model.** Use the table in [pricing models](
    ../frameworks/pricing-models.md); default to a retainer with a
    three-month minimum.
-7. **Offer the three packages** (twice a week, four times a week,
-   daily), each from its own sheet. Done when the client sees pieces
-   and counts only, never a model, provider or tool.
+7. **Offer the two social-media packages** at their fixed prices
+   (LEDGER 4hi, 4hj): package 1, 16 pieces a month, AED 5,000; package
+   2, 24 pieces, AED 8,000; before VAT. You do not work out a price
+   per client for these; a discount or a change to the fixed price is
+   the owner's. Times five stays for other services. Done when the
+   client sees pieces and counts only, never a model, provider or
+   tool.
 8. **Set payment terms.** Monthly in advance for retainers; 50% at start
    for projects under AED 60,000; milestones above. [judgment]
 9. **Add the change clause.** A new sheet when a rate or the package

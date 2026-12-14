@@ -1,0 +1,77 @@
+# Agent work, stored figures
+
+Read 2026-12-14. Use for part one of a quote
+([two-part costing](two-part-costing.md)). Copy the figures; never
+recount playbook characters per quote (LEDGER 4hg).
+
+## The figures (USD, a month of four weeks)
+**Provisional, dated 2026-12-14. To be replaced by the first
+measured lean-flow log.** Counted, not measured (LEDGER 4he: every
+agent plans everything down to the final prompts before the
+proposal; 4hi: two packages).
+
+| Package | One-off | Planning | After accept | Total |
+|---|---|---|---|---|
+| P1, 16 pieces | 11.29 | 18.01 | 16.48 | 45.78 |
+| P2, 24 pieces | 11.29 | 27.82 | 28.24 | 67.35 |
+
+P1 = 4 posts, 4 carousels, 4 motion reels, 4 cinematic reels.
+P2 = 4 posts, 4 carousels, 8 motion reels, 8 cinematic reels.
+
+## Where the numbers come from
+Section D of `docs/plan/quote-flow-design.md` (the counted runs of
+[token counts](token-budgets.md), repriced to the models of
+`org/runtime.json`: Sonnet 5.5 USD 2 in, 10 out per million; Opus
+5.5 4 / 20 on the Managing Director and the three prompt writers
+[S1]; no cache or batch credit):
+- **One-off per client: 11.29** (36 runs, 320 calls): brief, study,
+  sign-offs, strategy, direction, calendar, cost model, the
+  recommendation and their reviews.
+- **Planning of one piece, run alone**: carousel 1.64 (54 calls),
+  film 2.18 (73 calls). A static post takes the carousel's;
+  a motion or cinematic reel takes the film's [judgment].
+- **After acceptance, a piece**: carousel 0.59 (25 calls), film 1.47
+  (56 calls): finishing, passes, QC, scheduling. A post takes the
+  carousel's. Not batched.
+
+## Batching, assumed [estimate, to be replaced by the first
+lean-flow log]
+The agents plan a month's pieces of one kind in one run, not one run
+a piece. The pack, client digest and calendar are read once for the
+run; only each piece's own text work repeats. Assumed: the first
+piece costs its full figure and each further piece of that kind
+half of it: kind cost = figure x (1 + 0.5 x (n - 1)). P2's month:
+- posts n = 4: 1.64 x 2.5 = 4.10; carousels n = 4: 4.10;
+- motion n = 8: 2.18 x 4.5 = 9.81; cinematic n = 8: 9.81.
+- Planning of P2: 27.82, against 48.00 planned piece by piece.
+
+## Spreading rule
+P2 is planned once, before the quote; P1 is a subset of its pieces
+(LEDGER 4hi). Every chosen package needs the whole one-off work, so
+each carries 11.29. Planning is spread over P2's pieces of each kind
+at its batch cost: posts and carousels 1.025 a piece, reels 1.226 a
+piece. A package takes the pieces it holds: P1 = 8 x 1.025 + 8 x
+1.226 = 18.01; P2 = 27.82. After-acceptance work is each package's
+own: P1 8 x 0.59 + 8 x 1.47 = 16.48; P2 8 x 0.59 + 16 x 1.47 =
+28.24. Total = one-off + planning + after.
+
+## Not counted
+- Web fetch and search results re-read each turn: the real one-off
+  may be higher. The first log decides.
+- Cache hits (0.025 x input), a change order, the exam-3 loop runs.
+- Opus has no counted run of its own; the Fable run is repriced.
+
+## Refresh from run logs
+1. Source: the run log of lean-flow quotes, read by the Operations
+   Manager's cost control ([tools](../tools.md), "Run log").
+2. For each logged package take every agent's input and output
+   tokens, priced at the model that agent ran, at the card rate.
+3. Average the last 20 packages, or all if fewer: one-off, planning
+   per kind in a batch, after acceptance per kind. Keep the old
+   figure, dated, under the new one; replace the batching
+   assumption with the measured saving.
+4. Refresh monthly with the variance check ([monthly check](
+   ../playbooks/monthly-variance-check.md)) and when a model or rate
+   on the card changes.
+5. A measured figure more than 20% from this one goes to the
+   Operations Manager with the date.

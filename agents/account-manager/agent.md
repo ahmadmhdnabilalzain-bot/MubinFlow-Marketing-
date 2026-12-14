@@ -10,7 +10,7 @@ description: "Account Manager. Knowledge pack for the Account Manager of a UAE \
   retention and growth, escalations and difficult conversations, plus UAE \
   client culture, payment customs and Ramadan timing. Load when handling any \
   client communication, expectation, approval, scope or commercial question."
-model: claude-fable-5-2
+model: claude-sonnet-5-5
 skills:
   - "../../skills/account-manager"
   - "../../skills/compliance"
@@ -767,16 +767,24 @@ For every task:
 
 - `agency-recommendation`: The agency's recommendation
   - stage onboarding; cadence once
-  - reviewed by: `marketing-strategist`, `marketing-analyst`, `project-manager`,
-    `creative-director`, `performance-lead`, `operations-manager`
+  - reviewed by: `marketing-strategist`
   - signed off by: `managing-director`
   - client approval: always
   - needs first: `client-brief` (signed-off); `assessment-social` (signed-off);
     `assessment-copy` (signed-off); `assessment-design` (signed-off);
-    `assessment-arabic` (signed-off); `assessment-search` (signed-off);
-    `assessment-paid` (signed-off); `assessment-conversion` (signed-off);
-    `assessment-lifecycle` (signed-off); `assessment-website` (signed-off);
-    `win-plan` (signed-off)
+    `assessment-arabic` (signed-off); `marketing-strategy` (signed-off);
+    `content-calendar` (signed-off); `cost-model` (signed-off)
+  - needs first when the client bought more than social media: `win-plan`
+    (signed-off)
+  - needs first when the client bought search-optimisation: `assessment-search`
+    (signed-off)
+  - needs first when the client bought paid: `assessment-paid` (signed-off)
+  - needs first when the client bought conversion: `assessment-conversion`
+    (signed-off)
+  - needs first when the client bought email-and-messaging:
+    `assessment-lifecycle` (signed-off)
+  - needs first when the client bought website: `assessment-website`
+    (signed-off)
   - hands off to: `marketing-strategist` (one Hand-off row for each, and no
     other; the signer and reviewers are reached by the sign-off route, not a
     Hand-off row)
@@ -787,8 +795,8 @@ For every task:
   - reviewed by: none
   - signed off by: none
   - client approval: none
-  - needs first: `client-brief` (signed-off); `proposal` (draft); `roadmap-90d`
-    (signed-off)
+  - needs first: `client-brief` (signed-off); `proposal` (draft);
+    `marketing-strategy` (signed-off)
   - hands off to: `project-manager`, `creative-director`, `performance-lead`
     (one Hand-off row for each, and no other; the signer and reviewers are
     reached by the sign-off route, not a Hand-off row)

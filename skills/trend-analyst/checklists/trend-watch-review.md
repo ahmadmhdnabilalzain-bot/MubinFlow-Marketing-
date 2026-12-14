@@ -26,6 +26,9 @@ sending. Agree, change or object, with reasons.
 
 ## When the `win-plan` reaches you as a reviewer
 
+A social-media client has no `win-plan` and no reviewer from you; this
+is for the other services.
+
 - [!] "What none of them does" shows by a count of leaders' posts read
   that none does it, and no rising thing you know of contradicts it.
 - [!] A thing the plan will not copy is not a thing the weekly watch has

@@ -1,11 +1,14 @@
 # Template: agency-recommendation
 
-Artifact id `agency-recommendation`. Made by the account-manager. Six
-reviewers: marketing-strategist, marketing-analyst, project-manager,
-creative-director, performance-lead, operations-manager. Signed by the
-managing-director; then the client reads it and chooses. Built from the
-signed `client-brief`, the signed `research-dossier` and the signed
-assessments chosen for this client, all listed in `Built from`. Read
+Artifact id `agency-recommendation`. Made by the account-manager, after
+`cost-model` is signed. One reviewer: marketing-strategist. Signed by
+the managing-director; then the client reads it, chooses a package
+and accepts (the one acceptance). Built from the signed
+`client-brief`, `research-dossier`, `cost-model`, strategy, calendar
+and the signed assessments chosen for this client, all listed in
+`Built from`. A social-media client is offered two packages (16 and 24
+pieces, AED 5,000 and 8,000 a month before VAT), taken from the one
+planned calendar. Read
 by the client: plain words. No result is guaranteed.
 
 ```
@@ -22,10 +25,7 @@ by the client: plain words. No result is guaranteed.
   `assessment-search` v<n>; `assessment-paid` v<n>;
   `assessment-conversion` v<n>; `assessment-lifecycle` v<n>;
   `assessment-website` v<n>
-- Reviews: `marketing-strategist`: agree | change | object, <date>;
-  `marketing-analyst`: ...; `project-manager`: ...;
-  `creative-director`: ...; `performance-lead`: ...;
-  `operations-manager`: ...
+- Reviews: `marketing-strategist`: agree | change | object, <date>
 - Sign-off: `managing-director`, <YYYY-MM-DD>
 - Client choice: <name and role>, <YYYY-MM-DD>, "Tier chosen: lean |
   standard | ambitious | none." and where the proof is
@@ -59,6 +59,10 @@ by the client: plain words. No result is guaranteed.
 - Each action traces to an assessment opportunity id.
 
 ## Tiers
+- Ad spend (LEDGER 4hn), a line apart from the fees and from every
+  tier's total: AED <figure the client gave at intake> a month, paid
+  by the client to the platform. One line: keep that amount available
+  on your card; after you Connect, we spend up to it, never above.
 - Lean: content AED <sum> a month; boosting AED <sum> a month. Holds
   actions: <which>. Leaves out: <what>.
   - Plan: <n> <picture posts | carousels | reels | short films |
@@ -125,5 +129,7 @@ by the client: plain words. No result is guaranteed.
 
 ## Hand-off
 - `client`: read and choose, by <YYYY-MM-DD>.
-- `marketing-strategist`: begin the strategy once the client chooses.
+- `client-onboarding`: ask for access once the client accepts.
+- `marketing-strategist`: the strategy is signed; build the roadmap on
+  the client's choice.
 ```

@@ -2,6 +2,12 @@
 
 Part 8 of 8.
 
+#### `meeting-notes`
+Service: always. Cadence: on-event.
+Client approval: none. Release: no.
+Screen: none.
+Needs: none.
+
 #### `content-calendar`
 Service: organic-social. Cadence: monthly.
 Client approval: always. Release: yes, by person.
@@ -48,6 +54,12 @@ Screen: none.
 Needs: publishing-log, measurement-plan, engagement-log
 (agency-handles-replies).
 
+#### `assessment-paid`
+Service: paid. Cadence: once.
+Client approval: none. Release: no.
+Screen: none.
+Needs: client-brief.
+
 #### `paid-media-plan`
 Service: paid. Cadence: quarterly.
 Client approval: always. Release: yes, by person.
@@ -67,6 +79,12 @@ Service: paid. Cadence: weekly.
 Client approval: none. Release: yes, by show.
 Screen: shown to the client.
 Needs: measurement-plan.
+
+#### `assessment-search`
+Service: search-optimisation. Cadence: once.
+Client approval: none. Release: no.
+Screen: none.
+Needs: client-brief.
 
 #### `seo-audit`
 Service: search-optimisation. Cadence: quarterly.
@@ -92,6 +110,12 @@ Client approval: none. Release: no.
 Screen: none.
 Needs: research-dossier, marketing-strategy.
 
+#### `assessment-lifecycle`
+Service: email-and-messaging. Cadence: once.
+Client approval: none. Release: no.
+Screen: none.
+Needs: client-brief.
+
 #### `lifecycle-map`
 Service: email-and-messaging. Cadence: quarterly.
 Client approval: always. Release: yes, by person.
@@ -113,6 +137,12 @@ Client approval: none. Release: no.
 Screen: none.
 Needs: lifecycle-map, email-campaign.
 
+#### `assessment-conversion`
+Service: conversion. Cadence: once.
+Client approval: none. Release: no.
+Screen: none.
+Needs: client-brief.
+
 #### `cro-audit`
 Service: conversion. Cadence: quarterly.
 Client approval: none. Release: no.
@@ -132,6 +162,12 @@ Screen: queue, with the action it feeds.
 Needs: marketing-strategy, measurement-plan, optimisation-plan
 (page-from-optimisation), cro-audit (page-changes-existing), arabic-brand-sheet
 (piece-carries-arabic).
+
+#### `assessment-website`
+Service: website. Cadence: once.
+Client approval: none. Release: no.
+Screen: none.
+Needs: client-brief.
 
 #### `landing-page-build`
 Service: website. Cadence: per-campaign.
@@ -156,7 +192,7 @@ Needs: none.
 Service: agency-only. Cadence: on-event.
 Client approval: none. Release: no.
 Screen: not in the product.
-Needs: none.
+Needs: generation-plan, production-plan.
 
 #### `security-questionnaire-answers`
 Service: agency-only. Cadence: once.
@@ -168,7 +204,7 @@ Needs: none.
 Service: agency-only. Cadence: once.
 Client approval: none. Release: no.
 Screen: not in the product.
-Needs: proposal, client-brief, access-checklist, onboarding-pack.
+Needs: agency-recommendation, client-brief, access-checklist, onboarding-pack.
 
 #### `ops-review`
 Service: agency-only. Cadence: monthly.

@@ -3,6 +3,7 @@
   "headings": [
     {"heading": "Assets", "key": "assets"},
     {"heading": "Risks", "key": "risks"},
+    {"heading": "Alternatives rejected", "key": "rejected"},
     {"heading": "Total", "key": "total"}
   ],
   "headerKeys": [],
@@ -19,6 +20,11 @@
         "type": "array",
         "items": {"$ref": "#/$defs/__schema26"}
       },
+      "rejected": {
+        "minItems": 1,
+        "type": "array",
+        "items": {"$ref": "#/$defs/__schema27"}
+      },
       "total": {
         "type": "object",
         "properties": {"total": {"$ref": "#/$defs/__schema24"}},
@@ -26,7 +32,7 @@
         "additionalProperties": false
       }
     },
-    "required": ["assets", "risks", "total"],
+    "required": ["assets", "risks", "rejected", "total"],
     "additionalProperties": false,
     "$defs": {
       "__schema0": {
@@ -555,6 +561,61 @@
           "fallback": {"type": "string", "minLength": 1, "maxLength": 300}
         },
         "required": ["risk", "fallback"],
+        "additionalProperties": false
+      },
+      "__schema27": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "covers": {
+                "minItems": 1,
+                "type": "array",
+                "items": {"$ref": "#/$defs/__schema22"}
+              },
+              "chosen": {"type": "string", "minLength": 1, "maxLength": 400},
+              "rejected": {
+                "minItems": 2,
+                "maxItems": 2,
+                "type": "array",
+                "items": {"$ref": "#/$defs/__schema28"}
+              },
+              "reopenWhen": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              }
+            },
+            "required": ["covers", "chosen", "rejected", "reopenWhen"],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "covers": {
+                "minItems": 1,
+                "type": "array",
+                "items": {"$ref": "#/$defs/__schema22"}
+              },
+              "notApplicable": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              }
+            },
+            "required": ["covers", "notApplicable"],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "__schema28": {
+        "type": "object",
+        "properties": {
+          "route": {"type": "string", "minLength": 1, "maxLength": 200},
+          "why": {"type": "string", "minLength": 1, "maxLength": 300},
+          "tried": {"type": "string", "minLength": 1, "maxLength": 120}
+        },
+        "required": ["route", "why", "tried"],
         "additionalProperties": false
       }
     }

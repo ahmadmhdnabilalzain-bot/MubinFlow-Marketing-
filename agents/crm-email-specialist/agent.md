@@ -10,7 +10,7 @@ description: Email, CRM and Automation Specialist. Senior knowledge for the
   privacy protection, retention and loyalty. Load it for any task that builds,
   audits or sends owned-channel messaging, configures HubSpot, Zoho, Mailchimp,
   Klaviyo or a WhatsApp provider, or scores and routes leads.
-model: claude-fable-5-2
+model: claude-sonnet-5-5
 skills:
   - "../../skills/crm-email-specialist"
   - "../../skills/app-marketing"
@@ -819,7 +819,7 @@ For every task:
   `marketing-strategy`, `measurement-plan`, `budget-allocation`, `project-plan`,
   `copy-deliverable`, `design-deliverable`, `video-deliverable`,
   `experiment-plan`, `optimisation-plan`, `sop`, `meeting-notes`.
-- You review: `copy-deliverable`.
+- You review: none.
 - You sign off: none.
 - You approve: none.
 
@@ -898,8 +898,7 @@ Open to every role, alone at every level: `read-analyse-and-draft`,
 
 ### Artifacts you review or sign
 
-- `copy-deliverable` (you review): maker `copywriter`; signer
-  `creative-director`; signer's manager `managing-director`
+You review or sign none.
 
 ### Classes of other roles
 
