@@ -1998,3 +1998,44 @@ Every source used in this pack. Tags such as [S12] point here.
   promotion and sponsorship), UAE.S 5030:2018 on e-cigarettes and
   heated tobacco (ESMA), Cabinet Resolution 2 of 2025 on nicotine
   pouches; the instruments' texts were not opened
+
+## S19921
+- title: Is my data used for model training? (commercial products)
+- publisher: Anthropic Privacy Center
+- url: https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training
+- published: 2026-08-18
+- retrieved: 2026-12-14
+- tier: P
+- supports: commercial products and API not used for training by default;
+  feedback (thumbs up or down) can be, stored up to 5 years
+
+## S19922
+- title: Is my data used for model training? (consumer products)
+- publisher: Anthropic Privacy Center
+- url: https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training
+- published: 2026-03-16
+- retrieved: 2026-12-14
+- tier: P
+- supports: consumer chats used if the user allows it, if flagged for
+  safety review, or by opt-in programmes; incognito chats not used
+
+## S19923
+- title: Gemini API Additional Terms of Service
+- publisher: Google AI for Developers
+- url: https://ai.google.dev/gemini-api/terms
+- published: 2026-03-23
+- retrieved: 2026-12-14
+- tier: P
+- supports: unpaid services used to improve products, human reviewers may
+  read input; EEA, Switzerland and UK get the paid-service data terms
+
+## S19924
+- title: Data controls in the OpenAI platform
+- publisher: OpenAI
+- url: https://platform.openai.com/docs/guides/your-data
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: abuse-monitoring logs up to 30 days; Zero Data Retention and
+  Modified Abuse Monitoring need approval; per-endpoint application
+  state retention; Responses API stores 30 days by default

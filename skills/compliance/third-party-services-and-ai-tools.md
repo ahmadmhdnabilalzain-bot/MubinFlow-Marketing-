@@ -91,25 +91,34 @@ Seven things, in this order. A tool fails if it fails any of 1 to 3.
 6. Are outputs, links or galleries public by default?
 7. What happens to an uploaded voice or face: stored, reused, deleted?
 
-What six vendor pages said on 2026-12-06. These change; reopen the page
-and date the check before relying on a line [judgment].
-- OpenAI: business products (Business, Enterprise, Edu) and the API are
-  not used to train models by default unless the customer opted in
-  [S120][S121]. Individual plans may be used unless the user switches
-  the training setting off [S121]. Workspace admins set retention for
-  Enterprise; deleted conversations leave its systems within 30 days
-  unless the law requires more [S120]. API abuse-monitoring logs are
-  kept up to 30 days by default; zero retention needs prior approval
-  [S125].
-- Anthropic: commercial products are not used for training by default;
-  feedback you submit or data you choose to share can be [S122].
-  Consumer plans use chats when the user allows it, and a thumbs
-  up or down stores the whole conversation for up to five years [S123].
+What the vendor pages said on 2026-12-06, re-read 2026-12-14. These
+change; reopen the page and date the check before relying on a line
+[judgment].
+- OpenAI: business products and the API are not used to train models
+  by default unless the customer opted in [S120][S121]. Individual
+  plans may be used unless the user switches the training setting off
+  [S121]. Abuse-monitoring logs are kept up to 30 days by default;
+  Zero Data Retention or Modified Abuse Monitoring needs prior
+  approval, and the stored-state endpoints (assistants, threads,
+  files, vector stores, batches) are not eligible [S19924]. The
+  Responses API keeps state 30 days unless `store` is false, and
+  Zero Data Retention forces it false [S19924]. A help page adds that
+  some API content may train safety classifiers for customers without
+  modified retention and not managed by sales [S121]. Enterprise: 30
+  days after deletion [S120].
+- Anthropic: commercial products are not used for training by
+  default (page dated 18 August 2026); feedback you submit can be, and
+  a thumbs up or down stores the whole conversation up to five years
+  [S19921]. Consumer plans use chats if the user allows it, if a chat
+  is flagged for safety review, or by opt-in programmes; incognito
+  chats are not used (page dated 16 March 2026) [S19922].
 - Google Gemini API: unpaid use is used to improve products and human
   reviewers may read it; the terms say not to submit sensitive,
-  confidential or personal information there [S124]. Paid use is not
-  used to improve products, and logs are kept for a limited time for
-  abuse checks [S124].
+  confidential or personal information (effective 23 March 2026)
+  [S19923]. The paid-service data terms apply to unpaid use only in
+  the EEA, Switzerland and the UK, so a UAE user gets the unpaid
+  terms [S19923]. Paid use is not used to improve products, and logs
+  are kept for a limited time for abuse checks [S124].
 - Pattern: the free or personal plan is the risky one, and a single
   feedback click can undo a no-training default. [judgment]
 
