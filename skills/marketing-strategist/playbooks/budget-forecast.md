@@ -1,5 +1,8 @@
 # Playbook: budget and forecast model
 
+Verified: 2026-12-14 (Google Ads help pages on impression share, Quality
+Score and Keyword Planner read that day [S15702][S15703][S13532]).
+
 Feeds `marketing-strategy`; the Performance Lead's
 `budget-allocation` builds on it.
 
@@ -123,6 +126,51 @@ benchmark ranges, capacity, seasonality index.
    ([dependency chain](../frameworks/incrementality-and-budget-cuts.md)).
    Done when each change shows start, lag, effect date and the
    nearest peak, and none lands on one.
+
+## Pricing the search part: what the platform numbers mean
+
+- Keyword Planner gives searches and bid ranges, and its forecast
+  depends on your bid, budget, ad quality and landing page: it is a
+  price check, not a promise [S13532].
+- Impression share is impressions over eligible impressions, estimated
+  from your targeting, approvals and quality; it counts auctions where
+  you were competitive, not every auction [S15702]. Use it to size
+  headroom: a campaign at 40 per cent share has room to grow only if
+  the cost per customer at the margin still fits the allowable CPA
+  ([marginal returns](
+  ../../performance-lead/frameworks/marginal-returns.md)).
+- A dash for impression share or Quality Score means low traffic or a
+  new keyword, and data can take 24 to 48 hours to fill [S15702]. Do not
+  read it as zero.
+- Search partners are left out of impression share data [S15702].
+- Quality Score (1 to 10, keyword level) is a diagnostic, not a
+  performance target and not an auction input; it is built from expected
+  click-through rate, ad relevance and landing page experience, each
+  compared with other advertisers on the same searches over 90 days
+  [S15703]. Never put "raise Quality Score" in a forecast as a lever;
+  put the landing page and ad fixes that move its parts.
+
+## Choosing
+
+- Account with 6+ months of history: cost per click, click rate and
+  conversion from the account; ranges from the last two quarters.
+  Does not fit: a tool estimate, which ignores the account's quality.
+- New account, search-led: Keyword Planner bid ranges, the pessimistic
+  end at the top-of-page high bid; flag every rate as untested.
+  Near alternative: a two-week costed test before the budget is final.
+- Local service with a capacity cap: forecast to capacity, not to
+  demand, and say where the cap binds.
+- Peak season: the seasonal index on volume and a higher cost per click
+  in the peak weeks; see [peak budget](../frameworks/forecast-peak-budget.md).
+- No conversion history at all: forecast to qualified leads only, not
+  revenue, and say that revenue is an assumption.
+
+## More traps
+
+- A forecast built on impression share of 100 per cent as the target.
+- One cost per click for the whole year; auctions move with season.
+- Margin and VAT bases mixed in one column (see
+  [unit economics](../../performance-lead/frameworks/unit-economics.md)).
 
 ## Decision points
 

@@ -1080,3 +1080,39 @@
 - tier: P
 - supports: filters, location and language and network settings, date range
   for seasonal trends, breakdown by platform and location
+
+## S15700
+- title: FAQ about Google Trends data
+- publisher: Google Trends Help
+- url: https://support.google.com/trends/answer/4365533
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: filters, noise, relative index, UTC rules
+
+## S15701
+- title: Use auction insights to compare performance
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/2579754
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: six Search statistics; under 10% share hidden
+
+## S15702
+- title: About impression share
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/2497703
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: definition, eligibility, dash meaning, partners
+
+## S15703
+- title: About Quality Score for Search campaigns
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/6167118
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 1 to 10 diagnostic, not an auction input

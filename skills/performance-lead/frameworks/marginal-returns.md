@@ -1,5 +1,8 @@
 # Marginal against average returns
 
+Verified: 2026-12-14 (impression share and Target ROAS help read that day
+[S15710][S15713]).
+
 Use this when deciding where the next dirham goes. Do not use it
 when a channel has fewer than about 30 conversions in the window you
 are reading: the curve is noise. The 30 is the agency's own
@@ -126,6 +129,45 @@ Two rules follow. A channel with no click-based evidence is funded in
 a step the client can wait for and read; it is not tuned weekly. A
 channel whose evidence is only the seller's report is capped at the
 test share ([allocation and pacing](allocation-and-pacing.md)).
+
+## Reading the platform's own signals, read today
+
+- Impression share is impressions over estimated eligible impressions,
+  and only counts auctions where the ad was competitive, for example
+  where it could have shown at twice its current bid; small shifts over
+  time are not a signal to act on [S15713].
+- Google says impression share shows whether more reach is available by
+  raising bid or budget [S15713]. It does not say the extra reach pays:
+  price it with the step method above.
+- A strategy chasing a ROAS target may spend up to 2 times the average
+  daily budget on a day, so one expensive day is not a marginal read
+  [S15710]. Read weekly totals.
+- A dash for impression share means too little data; wait 24 to 48
+  hours before acting [S15713].
+- Meridian fits response curves from history and says so as its second
+  question; treat its curve as a hypothesis until a test calibrates it
+  [S15709].
+
+## Choosing
+
+- Search with lost share to budget: step method, one 20 per cent raise
+  for a full cycle. Does not fit: brand terms above 90 per cent share.
+- Social prospecting: step method plus frequency and new-customer
+  share. Near alternative: a lift study when the minimums are met.
+- A channel under 30 conversions in the window: no curve; hold budget
+  and run a longer window or a geo test.
+- Large, multi-channel account with two years of weekly data: a mix
+  model, calibrated. Does not fit: flat or recent spend.
+- Seasonal peak: compare to the same weeks of last year, not to the
+  prior month; the curve shifts with the auction.
+
+## More traps
+
+- Reading a raise made in the same week as a promotion.
+- Stepping two campaigns that share an audience at once: the effect
+  cannot be split.
+- Using the platform's budget simulator as the answer, not the
+  hypothesis.
 
 ## Is a mix model ready?
 

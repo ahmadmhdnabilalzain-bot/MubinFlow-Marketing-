@@ -1142,3 +1142,12 @@ Every volatile fact in this pack carries a tag from this list.
 - retrieved: 2026-12-14
 - tier: P
 - supports: three GA4 models; direct excluded
+
+## S15713
+- title: About impression share
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/2497703
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: definition; competitive-auction estimate; dash meaning
