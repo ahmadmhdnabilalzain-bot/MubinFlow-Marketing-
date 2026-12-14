@@ -4670,3 +4670,25 @@ The owner's words are in
   the client progress, storing work, and the price arithmetic of 4ch.
   Speed comes from the agents doing only the work a quotation needs,
   in parallel, as their packs describe 4he.
+
+### 4hg. Costing in two parts; Sonnet for agents, Opus for prompts (owner, 14 Dec)
+
+- **Owner**: costing is the simplest part and an agent does it
+  faster than a person. Two parts, then times five (4ch):
+  - The agents' own work (their talk to reach the quote, then to
+    make the package): a rough average from the runs already done,
+    as calls and tokens at the model's rate, fixed per package.
+  - Generation, per piece by its kind (a carousel; an animation or
+    motion-graphics film; a cinematic film with generated
+    characters, 30 to 45 seconds by client): price the footage
+    generated, not delivered (for example two minutes generated for
+    45 seconds clean), plus GPU time (RunPod, Blender), voice and
+    sound (ElevenLabs) and effects.
+- **Owner**: every agent runs Sonnet; only the agents that write the
+  final prompt sent to a generation model run Opus. This replaces the
+  lead's "highest model for every role" (4be, runtime.json).
+- **Lead's reading (technical)**: the agents' average is measured
+  from run logs of the lean flow (4he), not from the exam-3 loop runs,
+  whose extra rounds would inflate it; it is stored, dated and
+  refreshed from later logs. The ×5 is arithmetic done by a calculator
+  tool the costing agent calls.
