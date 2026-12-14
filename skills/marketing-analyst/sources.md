@@ -1158,3 +1158,177 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - tier: X
 - supports: holdouts, lift, variance reduction, sample ratio checks  (listed,
   not read this session `[unverified]`)
+
+## S9600
+- title: Control costs in BigQuery
+- publisher: Google Cloud Documentation
+- url: https://cloud.google.com/bigquery/docs/best-practices-costs
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: dry run, maximum bytes billed, custom quotas, 10 MiB minimum,
+  LIMIT does not cut cost on unclustered tables
+
+## S9601
+- title: BigQuery Export schema
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/7029846
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: events_YYYYMMDD, events_intraday, event_params, user_pseudo_id,
+  3-day late window
+
+## S9602
+- title: BigQuery Export
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9358801
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: daily and streaming export, 1 million events a day limit for
+  standard properties, sandbox, no re-export
+
+## S9603
+- title: Introduction to partitioned tables
+- publisher: Google Cloud Documentation
+- url: https://cloud.google.com/bigquery/docs/partitioned-tables
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: time-unit and ingestion-time partitions, partition expiry
+
+## S9604
+- title: Scheduling queries
+- publisher: Google Cloud Documentation
+- url: https://cloud.google.com/bigquery/docs/scheduling-queries
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: @run_time and @run_date, service account runs, destination table
+
+## S9605
+- title: Configure incremental models
+- publisher: dbt Developer Hub
+- url: https://docs.getdbt.com/docs/build/incremental-models
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: is_incremental(), unique_key, merge strategy
+
+## S9606
+- title: How blends work
+- publisher: Looker Studio (Data Studio) Documentation
+- url: https://support.google.com/looker-studio/answer/9061420
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: up to 5 sources, join operators, metrics become dimensions, blends
+  stay in one report
+
+## S9607
+- title: Clarity setup and installation
+- publisher: Microsoft Learn
+- url: https://learn.microsoft.com/en-us/clarity/setup-and-installation/clarity-setup
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: install script, verify with collect POST, GTM and GA integration,
+  default masking, cookies toggle
+
+## S9608
+- title: Preview and debug containers
+- publisher: Tag Manager Help
+- url: https://support.google.com/tagmanager/answer/6107056
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: preview mode, Tag Assistant
+
+## S9609
+- title: User-defined variable types for web
+- publisher: Tag Manager Help
+- url: https://support.google.com/tagmanager/answer/7683362
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: variable types, consent mode link
+
+## S9610
+- title: Analyst's guide to MMM
+- publisher: Meta Robyn documentation
+- url: https://facebookexperimental.github.io/Robyn/docs/analysts-guide-to-MMM/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: two years weekly data, 1 variable to 10 observations, adstock and
+  Hill bounds, ridge, Nevergrad, calibration
+
+## S9611
+- title: Meridian home
+- publisher: Google for Developers
+- url: https://developers.google.com/meridian
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: open-source MMM, GeoX calibration, reach and frequency, query
+  volume control
+
+## S9612
+- title: Personal Data Protection Law
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/about-the-uae/digital-uae/data/data-protection-laws
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Federal Decree-Law 45 of 2021, in force 2 January 2022, consent,
+  rights, cross-border transfer
+
+## S9613
+- title: pandas documentation
+- publisher: pandas
+- url: https://pandas.pydata.org/docs/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: DataFrame, groupby, resample (listed, not read this session
+  `[unverified]`)
+
+## S9614
+- title: statsmodels documentation
+- publisher: statsmodels
+- url: https://www.statsmodels.org/stable/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: formula OLS and robust covariance (listed, not read this session
+  `[unverified]`)
+
+## S9615
+- title: DuckDB documentation
+- publisher: DuckDB
+- url: https://duckdb.org/docs/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: files, SQL, Parquet (page returned no text this session
+  `[unverified]`)
+
+## S9616
+- title: Meridian source and install notes
+- publisher: GitHub, google/meridian
+- url: https://github.com/google/meridian
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: install and API (refused with 403 this session `[unverified]`)
+
+## S9617
+- title: GA4 ecommerce measurement
+- publisher: Google for Developers
+- url: https://developers.google.com/analytics/devguides/collection/ga4/ecommerce
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: purchase, items, value and currency parameters (listed, not read
+  this session `[unverified]`)

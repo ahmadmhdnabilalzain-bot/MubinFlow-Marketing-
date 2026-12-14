@@ -220,3 +220,4 @@ Checklists and other files:
 - [Tools](tools.md): read for platform limits and pitfalls.
 - [Sources](sources.md): read to check a tagged fact.
 - [Stats and customers](library/g7/index.md): read for stats, segments.
+- [Tooling, UAE reports](library/l7/index.md): read for GTM, BigQuery, MMM.
