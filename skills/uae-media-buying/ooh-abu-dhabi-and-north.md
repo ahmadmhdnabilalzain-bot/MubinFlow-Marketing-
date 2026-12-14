@@ -46,6 +46,18 @@ system: see [outdoor in Dubai](ooh-dubai.md).
   Dubai-bound route. Ask the owner for the commuter share
   [judgment].
 
+## Choosing
+
+- Abu Dhabi arterial screens: fit a metro-wide launch with 10-second
+  creative; not a fit for a message that needs a long read.
+- Abu Dhabi mall networks: fit retail and family categories with a
+  weekend peak; ask who holds the airport network before planning it.
+- Sharjah or northern road faces: fit a commuter route to Dubai and a
+  lower cost per face; not a fit when the owner cannot show a current
+  permit number, since municipalities enforce each their own way.
+- Rule: for a client with one Abu Dhabi outlet, test radio, search and
+  one mall network before any road face [judgment].
+
 ## Checks before ordering outside Dubai
 
 1. Ask for the permit number, issuing body and expiry for each face.

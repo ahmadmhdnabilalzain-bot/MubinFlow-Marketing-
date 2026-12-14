@@ -65,6 +65,19 @@ date of each reach number [judgment].
 - Ask the platform whether impressions are modelled or sensor
   counted, and whether the figure is per spot or per hour [S10].
 
+## Choosing
+
+- Fixed premium face with a sold loop: fits a launch needing
+  guaranteed share of voice; buy direct with the proof-of-play clause.
+- Programmatic screens: fit short flights, day-part or weather
+  triggers and many small screens; not a fit when the seller cannot
+  export a play log or says impressions are modelled only.
+- Sensor-measured network: fits a client who must report audience;
+  check the privacy statement first. Not a fit where the sensor type
+  cannot be named.
+- Rule: if the seller cannot supply the log, buy by the week at a
+  discount equal to the delivery risk, not by modelled impressions.
+
 ## Privacy
 
 - Anonymous sensor counting without personal identifiers is the

@@ -341,3 +341,14 @@ Retrieved 2026-12-10. Quotes are at most 25 words.
 - tier: S
 - supports: Anghami sells audio ads and sponsored mood and activity playlists;
   vendor-reported growth
+
+## S14205
+- title: Advertising content guidelines launched (re-read)
+- publisher: Dubai Municipality
+- url: https://www.dm.gov.ae/advertising-content-guidelines-launched/
+- published: 2026-10-17
+- retrieved: 2026-12-14
+- tier: P
+- supports: scope of the Advertising Content Regulation Guidelines: written
+  content, images, logos, animations, promotional displays,
+  interactive elements, landmarks and symbols
