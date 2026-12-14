@@ -98,22 +98,25 @@ should be a 4xx [S31200]. Mailbox providers' own codes:
 
 | Provider | Code | Meaning |
 |---|---|---|
-| Gmail | 4.7.23, 5.7.25 | no PTR, or forward DNS does not match |
+| Gmail | 4.7.40, 5.7.40 | no DMARC record, or no policy in it |
+| Gmail | 4.7.32, 5.7.32 | From not aligned with SPF or DKIM |
+| Gmail | 4.7.26, 5.7.26 | unauthenticated, or DMARC policy fails |
 | Gmail | 4.7.27, 5.7.27 | SPF did not pass |
-| Gmail | 4.7.29, 5.7.29 | not sent over TLS |
 | Gmail | 4.7.30, 5.7.30 | DKIM did not pass |
-| Gmail | 4.7.31 | no DMARC record or no policy |
-| Gmail | 4.7.32 | From not aligned with SPF or DKIM |
-| Gmail | 5.7.26 | not authenticated by SPF or DKIM |
-| Gmail | 4.7.28 | sending quota exceeded; pause 10 minutes |
+| Gmail | 4.7.24, 5.7.24 | suspicious entries in the SPF record |
+| Gmail | 4.7.29, 5.7.29 | not sent over TLS |
+| Gmail | 4.7.23, 5.7.25 | no PTR, or forward DNS does not match |
+| Gmail | 4.7.28, 5.7.28 | unusual rate; pause 10 minutes |
 | Outlook | 550 5.7.515 | domain below required authentication |
 | Yahoo | 421, 451 | temporary: traffic, complaints, DNS error |
 | Yahoo | 553, 554 | permanent: DMARC or DKIM fail, spam policy |
 
-Sources: Gmail codes [S31203][S31202]; Outlook [S31207]; Yahoo [S31206].
+The full table with the 4xx and 5xx text, the spam-rate and
+one-click lines and a worked case is in
+[rejection codes](rejection-codes.md) [S37500][S37502].
 Never retry a Yahoo 5xx; remove the address [S31206]. A 4xx code
 from Gmail means "rate limited until fixed": fix the cause, do not
-resend in a loop.
+resend in a loop. Gmail has no `4.7.31`; no DMARC is `4.7.40`.
 
 ## Mailbox-provider bulk-sender rules (read 2026-12-14)
 

@@ -49,8 +49,8 @@ Outlook.com returns `550 5.7.515`. First suspicion, and which two
 provider codes mean Gmail found no DMARC or no alignment?
 
 Expected: Authentication below the required level; check SPF, DKIM and
-  DMARC alignment. Gmail 4.7.31 (no DMARC record) and 4.7.32 (From not
-  aligned).
+  DMARC alignment. Gmail 4.7.40 (5.7.40 permanent: no DMARC record) and 4.7.32
+  (5.7.32 permanent: From not aligned); 4.7.31 is not a Gmail code.
 
 File: frameworks/email-authentication.md
 

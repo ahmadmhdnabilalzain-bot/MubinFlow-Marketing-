@@ -170,8 +170,15 @@ performance lead has the sign-off request with checks attached.
   DMARC as now specified (no `pct`; `t=y`), strict or relaxed alignment,
   the DNS query limit, BIMI, Gmail, Yahoo and Outlook rules, rejection
   codes, the DNS order
+- [Rejection codes](frameworks/rejection-codes.md): read at a Gmail or
+  Yahoo bounce, deferral, 4.7.x or 5.7.x code, spam rate, one-click
+- [Header limits](frameworks/header-line-limits.md): read for the 78 and
+  998 character lines, folding, a subject with a prefix, Arabic subjects
+- [BIMI](frameworks/bimi-records.md): read for BIMI record tags, `t=y`,
+  and the DNS change-freeze check before any DNS change
 - [DMARC rollout and reports](frameworks/dmarc-rollout-and-reports.md): read
-  for staged durations, SPF scope, report formats, the report override
+  for report fields, SPF scope, alignment values, durations, the report
+  override
 - [CRM bulk loads and flows](frameworks/crm-bulk-and-flows.md): read for
   batch upsert keys, bulk caps, list-triggered flows and imports, wait
   steps, blocked weekday windows, Gmail dots, pending double opt-in

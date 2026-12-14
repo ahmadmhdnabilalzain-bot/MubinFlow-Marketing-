@@ -20,8 +20,8 @@ publishes one, and a clean sender passes with any normal word.
    address, a valid Message-ID, headers not oversized [S6100][S6102].
 2. **Authentication.** SPF and DKIM pass and align with the From
    domain; DMARC passes [S6100][S6101]. A failure here stops the
-   message before any content is read: Gmail returns 5.7.26, Outlook
-   550 5.7.515.
+   message before any content is read: Gmail returns 5.7.26 (5.7.32
+   for alignment, 5.7.40 for no DMARC), Outlook 550 5.7.515.
 3. **Reputation.** Domain and IP history: complaints, bounces to
    unknown users, spam-trap hits, volume jumps. Gmail tracks volume,
    feedback and limits per domain and per IP [S6100], and shows spam
