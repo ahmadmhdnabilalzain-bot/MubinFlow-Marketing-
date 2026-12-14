@@ -454,3 +454,12 @@ aistudio.google.com.
 - retrieved: 2026-12-14
 - tier: P
 - supports: Omni, Carbon, Transcribe prices, Argon routing, free tier
+
+## S14623
+- title: Image generation (Nano Banana 3)
+- publisher: Google AI Studio
+- url: https://aistudio.google.com/docs/image-generation
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: best-performance languages, sizes, thinking, references
