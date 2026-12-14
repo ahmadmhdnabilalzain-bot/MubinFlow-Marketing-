@@ -49,3 +49,27 @@ to AI Max in stages [S115]; the agency chooses the moment and the baseline.
 keep the other part as it is, so we can see which brings more booked jobs
 at AED 45 or less. If the automation writes anything you do not want said,
 we remove it the same day. Nothing changes your budget."
+
+## Traps in this case
+
+- **Switching on for the whole account.** AI Max starts in one
+  campaign with an arm to compare; Al Ain stays out under 30
+  conversions.
+- **Starting while budget-limited.** A limited campaign confuses the
+  cause of any change; it waits until the limit clears.
+- **Final URL expansion on.** It can send traffic to pages that are
+  not the quote or booking page, and ignores pinned lines [S116].
+- **Generated claims.** Text customisation with no restrictions can
+  write a price or a time promise the client did not approve.
+- **A pass line set after the data.** Written before the start.
+- **Editing in the window.** Only negatives; any other change spoils
+  the comparison.
+
+## Choosing
+
+- **AI Max or classic.** AI Max when conversions and negatives are
+  mature and reach is the limit; classic when control of terms
+  matters more.
+- **Experiment or before and after.** The 50/50 experiment; a before
+  and after cannot separate season from setting.
+- **Length.** The longer of four weeks and two conversion cycles.

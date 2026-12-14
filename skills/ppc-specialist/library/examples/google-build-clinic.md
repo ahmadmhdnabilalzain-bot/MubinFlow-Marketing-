@@ -59,3 +59,26 @@ conversion, "Best dentist in Dubai" as a headline, Display on.
 - "Best" is a claim the clinic cannot show.
 
 Cost to the client: AED 4,500 buys clicks, not consultations.
+
+## Traps in this case
+
+- **Counting the enquiry as the win.** The booked consultation is
+  primary and imported; the form is secondary so bids learn from
+  who booked.
+- **A target too low.** AED 5 against a market far above stops
+  delivery; no target until 30 conversions exist.
+- **Health data in the upload.** The form sends no clinical detail to
+  Google; the booking import carries click ID and time only.
+- **One campaign for both languages.** Budgets, ads and search terms
+  differ by language; one campaign each.
+- **Search partners on a small budget.** Off under AED 3,000.
+- **A superlative headline.** "Best" cannot be shown for a clinic.
+
+## Choosing
+
+- **Phrase and exact or broad.** Phrase and exact until conversions
+  and a negative list exist; broad only then, with a target.
+- **Calls over 60 seconds.** Count them only if the clinic answers
+  calls; otherwise leave them secondary.
+- **Maximise conversions or a target.** No target until 30
+  conversions; then a target near observed cost.

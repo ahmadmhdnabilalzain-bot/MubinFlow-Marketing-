@@ -47,3 +47,26 @@ A 16:9 clip, goal `SWIPES`, `MIN_ROAS` for "return", AED 3 a day.
 
 Cost to the client: nothing delivers, or swipes arrive that never
 become members.
+
+## Traps in this case
+
+- **A deprecated goal.** `MIN_ROAS` cannot be saved; check the goal
+  list in the playbook before building [S4230].
+- **A budget under the minimum.** AED 3 a day is under 5; the ad set
+  will not save.
+- **Reading the bid as a cap.** Target cost is a goal; spend can run
+  above it on some days [S4232].
+- **Landscape video.** 16:9 clips are cropped or rejected; 1080 x 1920.
+- **Two attribution windows.** One window across the campaign, or
+  results cannot be compared.
+- **Member leads counted.** Existing members are excluded; they sign
+  up for nothing.
+
+## Choosing
+
+- **Auto bid or target cost.** Auto bid until a cost is known, then
+  target cost at the observed cost.
+- **Lead form or website.** A lead form when the front desk replies
+  inside minutes; the website when a booking page exists.
+- **Interests or open.** Open: January joiners are broad, and interests
+  narrow a small Snapchat pool.

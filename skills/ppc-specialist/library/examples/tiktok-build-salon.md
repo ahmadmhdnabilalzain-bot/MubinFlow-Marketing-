@@ -48,3 +48,24 @@ night, AED 60 a day, no named person for replies.
 - AED 60 is under 10 times the CPA.
 
 Cost to the client: AED 4,500 buys leads nobody answers in time.
+
+## Traps in this case
+
+- **A long form.** Date of birth and Emirates ID are not needed for a
+  first visit and lower the completion rate; name and phone only.
+- **No named replier.** A lead with no owner goes cold; the reception
+  phone and a named person get the lead within the hour.
+- **Ads at night.** Dayparting to reception hours avoids leads that
+  wait until morning.
+- **Gender as a wall.** Women as a suggestion; narrow only if lead
+  quality is poor.
+- **Budget under 10 x target.** AED 60 a day against a target of 15
+  is under the 150 floor in this case.
+
+## Choosing
+
+- **Instant form or website.** Instant form when the reply is fast;
+  the website when the offer needs reading.
+- **Start open or narrow.** Open, then narrow by age on evidence.
+- **Arabic first.** Arabic ads first for a Sharjah women's studio, with
+  English as a second concept.
