@@ -123,16 +123,16 @@ deepened. Examples, checklists and templates are not scored.
   left: peg page blocked, other warehouse engines unread
 - 2 playbooks/deep-dive.md
   left: no cohort or LTV method page read
-- 1 playbooks/effectiveness-case.md
-  lacks Choosing,traps,rules
+- 2 playbooks/effectiveness-case.md
+  left: awards bodies' rules unread
 - 1 playbooks/experiment-analysis.md
   lacks Choosing,traps,dated src
 - 2 playbooks/forecast-and-pacing.md
   left: other platform budget rules unread
-- 1 playbooks/measurement-method.md
-  lacks Choosing,dated src,rules
-- 1 playbooks/measurement-plan.md
-  lacks Choosing,traps,dated src
+- 2 playbooks/measurement-method.md
+  left: Meta lift page not re-read; peg not re-read
+- 2 playbooks/measurement-plan.md
+  left: tag manager pages unread
 - 2 playbooks/monthly-client-report.md
   left: Arabic report reading studies unread
 - 2 playbooks/monthly-learning-log.md
@@ -229,3 +229,9 @@ Still 0 or 1 after this pass: every other file marked 0 or 1 above.
   left: stat-checks script not re-run
 - library/g7/playbook-customer-analytics.md: 0 to 2
   left: no PDPL profiling page read
+- playbooks/measurement-plan.md: 1 to 2
+  left: tag manager pages unread
+- playbooks/measurement-method.md: 1 to 2
+  left: Meta lift page not re-read; peg not re-read
+- playbooks/effectiveness-case.md: 1 to 2
+  left: awards bodies' rules unread

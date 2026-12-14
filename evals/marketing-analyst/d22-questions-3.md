@@ -209,3 +209,73 @@ Expected: rank only needs discrimination; profit per contact needs
   calibrated probabilities [S14135].
 
 File: library/g7/playbook-customer-analytics.md Choosing
+
+### Q89
+What does Google's user-based Conversion Lift require, and what happens
+to a long-lag study under 14 days?
+
+Expected: at least 1,000 observed conversions a month and a minimum
+  campaign budget of USD 5,000; can lose up to 17 per cent of absolute
+  lift [S14137].
+
+File: playbooks/measurement-method.md Platform lift thresholds
+
+### Q90 (expert)
+A client with 300 conversions a month asks for a platform lift study.
+Reply.
+
+Expected: below the floor; use a holdout or on-off test, or an honest
+  "not shown"; do not promise the platform study.
+
+File: playbooks/measurement-method.md Decision rules 1
+
+### Q91 (selection)
+Several channels, two years of weekly data, geo detail: lift tool, geo
+test or mix model?
+
+Expected: mix model fits several channels with history; a geo test
+  answers one channel question.
+
+File: playbooks/measurement-method.md Choosing
+
+### Q92
+What does the Key events page say about Ads conversions and standard
+reports?
+
+Expected: Ads conversions can be created from key events for the same
+  counts, but appear in the Advertising section, not standard reports
+  [S14136].
+
+File: playbooks/measurement-plan.md Key events
+
+### Q93 (expert)
+Two conversion actions count the same sale in Ads. Fix?
+
+Expected: one source of truth for bidding; remove or set one to
+  secondary; document in the plan.
+
+File: playbooks/measurement-plan.md Traps
+
+### Q94 (selection)
+Phone-led clinic: primary outcome web event or CRM stage?
+
+Expected: CRM stage with a lead source field; web events alone
+  undercount.
+
+File: playbooks/measurement-plan.md Choosing
+
+### Q95
+A lift study ran 10 days with a long conversion lag. Which rung?
+
+Expected: it did not meet its recommended run; treat as rung 3 or 4
+  and write "associated with" unless the floor was met [S14137].
+
+File: playbooks/effectiveness-case.md Methods 1
+
+### Q96 (expert, selection)
+Award entry: before and after alone or with a control?
+
+Expected: with a control or a test; rung 4 alone is "associated with"
+  and weak for an award; client releases the entry.
+
+File: playbooks/effectiveness-case.md Choosing

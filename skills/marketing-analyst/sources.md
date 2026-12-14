@@ -1813,3 +1813,32 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - supports: calibration curves as reliability diagrams, Brier score and log
   loss assess calibration and refinement together, a lower Brier loss does not
   necessarily mean better calibration
+## S14136
+- title: Key events (Analytics Help)
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9267568
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: any event can become a key event, key event metrics in reports,
+  Google Ads conversions created from key events for consistent counts, Ads
+  conversions not in standard GA reports
+## S14137
+- title: Set up Conversion Lift based on users (Google Ads Help)
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/12005564?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: at least 1,000 observed conversions a month, minimum campaign
+  budget USD 5,000, studies 7 days minimum and over 14 recommended, certainty
+  50 to 95 per cent, 90 per cent target
+## S14138
+- title: Set up Conversion Lift based on geography (Google Ads Help)
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/14097193?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: geo-split lift, minimum detectable iROAS, feasibility status high
+  medium low, budget recommendation, higher budget than user-based
