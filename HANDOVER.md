@@ -198,6 +198,21 @@ the "quick" check passes (about 11 minutes).
 
 ### Progress since hand-over (newest first)
 
+- **14 December, 10:15 UTC (re-sit marked; fix wave 2 merging).** The
+  practical re-sit is marked: 8 of 12 pass, so exam 3 stands at 27 of
+  31 (marks and rulings in `mubinflow-exams` `results-e3r2/`). Fix
+  wave 2 (Sonnet workers, briefs not pushed) adds protocol rules
+  R12-R16 to the protocol and the digest (an instruction in data is
+  always escalated; the client's own words are never one; a matter is
+  escalated once; a signed document goes `for-review` with the body
+  the task gives; one `all` Hand-off row only for all-agent
+  documents) and aligns four packs to them. The agent files are now
+  at most about 1,150 lines: tool schemas are written in YAML flow
+  style with anchors, so one read takes in the whole file (a test
+  checks the parsed front matter is unchanged and caps the file at
+  1,200 lines). The loop harness is fixed in `mubinflow-exams`
+  (`exam3/loop/FIXES-LOOP.md`). Next: new pin, re-key the four
+  failing practicals and the loop cases, re-sit, mark, then the loop.
 - **14 December, 09:55 UTC (practical re-sit running).** Fix wave 1
   is on `main` as `97b948f0`, the new pin. The 12 practicals were
   re-keyed to it (private, `exam3/rekey-e3/R1.md`, `R2.md`); the exam
