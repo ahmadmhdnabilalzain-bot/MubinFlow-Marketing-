@@ -59,8 +59,8 @@ first: "Please attach the one document that shows you may advertise
 on once it is attached.
 
 Property (developer, broker, leasing, property management, holiday
-homes): ask once, in the onboarding flow, for: the trade licence;
-the broker or developer registration (in Dubai the RERA ORN or BRN; in
+homes): ask once, in the onboarding flow's message, for: the trade
+licence; the broker or developer registration (in Dubai the RERA ORN or BRN; in
 other emirates whatever the local registry issues, named by the
 client); and for each property to be advertised, its advertising
 permit (number, and QR code where issued) or a written statement that the client

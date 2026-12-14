@@ -34,7 +34,10 @@ legal advice.
 
 ## 2. What the agency asks the client (intake)
 
-Ask once, through the account manager, in one message. Names of
+Ask once, in one message: during onboarding the onboarding agent
+writes it in the onboarding flow's message, and later the account
+manager asks; either way it reaches the client through the account
+manager's inbox item. Names of
 documents are the client's own; do not invent a document name. If the
 client uses a different term, write down theirs.
 
