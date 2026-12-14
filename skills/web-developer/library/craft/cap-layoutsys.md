@@ -3,7 +3,7 @@
 Verified: 2026-12-14
 
 Recipe for a first screen where one canvas is the page. The runnable
-files are the [hero starter](../../templates/hero-glass-starter.md):
+files are the hero starter (`templates/hero-glass-starter`):
 seed a workspace from it with `site_workspace` (seed, install, build,
 preview), check it with `site_check` at eight widths, make extra
 pictures with `media_make`. Technique only; the two references below

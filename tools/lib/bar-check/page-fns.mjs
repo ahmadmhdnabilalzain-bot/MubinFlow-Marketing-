@@ -1,9 +1,13 @@
 // Functions that run inside the page via page.evaluate. Each one is
 // self-contained: it may use only its arguments and browser globals.
 
-// Font sizes of visible text, weighted by characters, plus the h1.
+// Font sizes of visible text, weighted by characters, plus the display
+// size: the text with the largest font size times area in view.
 export function collectText() {
   const sizes = new Map();
+  let display = null;
+  let best = 0;
+  const o = { checkOpacity: true, checkVisibilityCSS: true };
   const walker = document.createTreeWalker(document.body, 4);
   for (let n = walker.nextNode(); n; n = walker.nextNode()) {
     const t = n.nodeValue.trim();
@@ -12,71 +16,27 @@ export function collectText() {
       continue;
     }
     const r = el.getBoundingClientRect();
-    const seen = el.checkVisibility({ checkOpacity: true });
-    if (r.width < 1 || r.height < 1 || !seen) continue;
-    const s = Math.round(parseFloat(getComputedStyle(el).fontSize) * 10) / 10;
+    if (r.width < 1 || r.height < 1 || !el.checkVisibility(o)) continue;
+    const px = parseFloat(getComputedStyle(el).fontSize);
+    const s = Math.round(px * 10) / 10;
     sizes.set(s, (sizes.get(s) || 0) + t.length);
+    const rg = document.createRange();
+    rg.selectNodeContents(n);
+    const b = rg.getBoundingClientRect();
+    const w = Math.min(b.right, innerWidth) - Math.max(b.left, 0);
+    const h = Math.min(b.bottom, innerHeight) - Math.max(b.top, 0);
+    if (w > 0 && h > 0 && px * w * h > best) {
+      best = px * w * h;
+      display = px;
+    }
   }
-  const h1s = [...document.querySelectorAll('h1')]
-    .filter((h) => h.checkVisibility({ checkOpacity: true })
-      && h.getBoundingClientRect().width)
-    .map((h) => parseFloat(getComputedStyle(h).fontSize));
   return {
     entries: [...sizes].map(([size, chars]) => ({ size, chars })),
-    h1: h1s.length ? Math.max(...h1s) : null,
+    display,
     text: document.body.innerText,
     dir: document.documentElement.dir || getComputedStyle(document.body)
       .direction,
   };
-}
-
-// Controls whose centre is in view: is the topmost element theirs?
-export function coverCheck() {
-  const sel = 'a[href], button, [role=button], [role=tab]';
-  const out = [];
-  for (const el of document.querySelectorAll(sel)) {
-    const r = el.getBoundingClientRect();
-    const cx = r.left + r.width / 2;
-    const cy = r.top + r.height / 2;
-    const seen = el.checkVisibility({ checkOpacity: true });
-    if (r.width < 2 || r.height < 2 || !seen || el.closest('[aria-hidden]')) {
-      continue;
-    }
-    if (cx < 0 || cy < 0 || cx >= innerWidth || cy >= innerHeight) continue;
-    if (!el.dataset.bcK) el.dataset.bcK = String(Math.random());
-    const hit = document.elementFromPoint(cx, cy);
-    const link = hit && hit.closest('a[href], button');
-    const same = link && el.href && link.href === el.href;
-    const ok = !hit || el.contains(hit) || hit.contains(el) || same;
-    const by = hit ? `${hit.tagName.toLowerCase()}.${hit.className}` : '';
-    out.push({
-      k: el.dataset.bcK, ok, by: String(by).slice(0, 60),
-      label: (el.innerText || el.ariaLabel || el.tagName).trim().slice(0, 40),
-    });
-  }
-  return out;
-}
-
-// Pick a spread of interactive elements (two per class group).
-export function markTargets(cap) {
-  const sel = 'a[href], button:not([disabled]), [role=tab],'
-    + ' [tabindex]:not([tabindex="-1"])';
-  const seen = {};
-  const picked = [];
-  let total = 0;
-  for (const el of document.querySelectorAll(sel)) {
-    const r = el.getBoundingClientRect();
-    if (r.width < 2 || r.height < 2 || r.right < 0 || r.left < 0) continue;
-    if (!el.checkVisibility({ checkOpacity: true })) continue;
-    total += 1;
-    const g = `${el.tagName}|${el.className}|${el.getAttribute('role')}`;
-    seen[g] = (seen[g] || 0) + 1;
-    if (seen[g] > 2 || picked.length >= cap) continue;
-    el.dataset.bcS = String(picked.length);
-    const label = (el.innerText || el.ariaLabel || el.tagName).trim();
-    picked.push({ id: picked.length, label: label.slice(0, 40), group: g });
-  }
-  return { picked, total };
 }
 
 // Computed styles of a marked element and its first descendants.
