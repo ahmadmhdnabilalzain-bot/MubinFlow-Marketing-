@@ -683,3 +683,13 @@ author. A tag in the pack points to a block here.
 - retrieved: 2026-12-14
 - tier: P
 - supports: CSV export, citation text, not cited with Google Ads
+
+## S12908
+- title: TikTok One creative site navigation
+- publisher: TikTok for Business
+- url: https://ads.tiktok.com/business/creativecenter/inspiration/popular/hashtag/pc/en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: navigation names only (Top Ads, Trends, Commercial Music
+  Library); contents not read

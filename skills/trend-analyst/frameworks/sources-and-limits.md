@@ -69,3 +69,19 @@ source not read with why. A missing source is a gap, not a zero.
 - Large account figures taken as people: social figures are identities
   that can exceed the population and are published as the source
   gives them [S15].
+
+## Read today, 2026-12-14 [S12908]
+
+TikTok's creative site now presents "TikTok One" with Top Ads,
+Trends, Creative Tools and a Commercial Music Library in its
+navigation. The pages behind the navigation need a log-in or a
+browser; this agent read only the navigation, so what each list holds
+for the UAE is not confirmed. The industry list stays "not read".
+
+## Choosing
+
+- Search interest: fits any term with enough volume; not niche
+  Arabic. Near alternative: named accounts.
+- Platform lists: fit a sign; not a rise alone.
+- `public_read`: fits rivals and leaders; not a market sample.
+- A source with unread terms: not read; say it in the note.

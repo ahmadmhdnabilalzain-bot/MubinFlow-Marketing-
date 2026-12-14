@@ -58,3 +58,12 @@ Refuse and write under `passed`:
 ## Effort
 
 10 minutes a row; the alert is immediate.
+
+## Choosing
+
+- A fit fail: `passed` with the test that failed.
+- A screen stop: `passed`, "stopped by the sensitivity screen,
+  question n"; no re-read unless a person clears it.
+- A rights fail with a fix: `adapt`, with the substitute named.
+- A window missed: `pass` with the date; the format-with-a-life
+  option may stay on the watch.
