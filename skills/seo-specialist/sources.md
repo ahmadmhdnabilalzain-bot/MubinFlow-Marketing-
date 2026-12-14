@@ -2450,3 +2450,53 @@
 - supports: no incentives for reviews or review removal; no gating or
   selective solicitation; no pressure on premises; no staff quotas or
   content requests; genuine solicitation allowed
+
+## S14043
+- title: Title [title] and structured title [structured_title]
+- publisher: Google Merchant Center Help
+- url: https://support.google.com/merchants/answer/6324415
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: title 1 to 150 characters; structured_title for titles made
+  with generative AI; avoid all caps, symbols, HTML, promotional text
+
+## S14044
+- title: Description [description]
+- publisher: Google Merchant Center Help
+- url: https://support.google.com/merchants/answer/6324468
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: description 1 to 5,000 characters
+
+## S14045
+- title: Dynamic rendering as a workaround
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/javascript/dynamic-rendering
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: workaround only; prefer server-side or static rendering or
+  hydration; other engines may ignore script
+
+## S14046
+- title: Fix lazy-loaded content
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/javascript/lazy-loading
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: load content when visible in viewport; Google does not
+  scroll or click; do not lazy-load immediately visible content;
+  paginated URLs for infinite scroll
+
+## S14047
+- title: Verifying Googlebot and other Google crawlers
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/verifying-googlebot
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: reverse DNS names crawl-...googlebot.com and geo-crawl-...
+  geo.googlebot.com; forward DNS check; published IP range JSON files

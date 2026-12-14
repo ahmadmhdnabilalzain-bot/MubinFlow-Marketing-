@@ -1,6 +1,6 @@
 # Playbook: log-file analysis
 
-Verified: 2026-12-10.
+Verified: 2026-12-14.
 
 Server logs show what bots actually fetched. Every other tool shows what
 a crawler or a report says. Use logs to settle questions that tools can
@@ -202,6 +202,13 @@ count, verify a sample and the top 20 client addresses. [S115][S147]
 Lookups at scale go through the range files, not live DNS. Report the
 share of claimed Googlebot hits that fail: fakes are removed from the
 waste count and handled by a firewall rule, not by robots.txt.
+
+
+## Read and run, methods and Choosing
+
+Settings read on 2026-12-14, a run on a synthetic log, advanced
+methods and Choosing are in
+[read, run and choose](../library/d21/log-file-analysis-methods.md).
 
 ## Edge (CDN) ruleset design
 
