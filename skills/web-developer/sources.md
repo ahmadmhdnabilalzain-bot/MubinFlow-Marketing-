@@ -7330,3 +7330,38 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - retrieved: 2026-12-14
 - tier: P
 - supports: Pin; Canvas props dpr, frameloop and gl; React 19 peer range
+## S39524
+- title: Observed live: lusion.co first viewport
+- publisher: Lusion (observed, not copied)
+- url: https://lusion.co/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Framed live 3D scene of dense, hard-lit solid objects in
+  three colours; light page ground; nav with small control pills
+## S39525
+- title: Observed live: unicorn.studio first viewport
+- publisher: Unicorn Studio (observed, not copied)
+- url: https://www.unicorn.studio/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Near-black ground, centred headline, five framed shader
+  scenes around it; one white primary action
+## S39526
+- title: Noto Kufi Arabic (OFL) via Fontsource
+- publisher: Fontsource, Noto Project
+- url: https://fontsource.org/fonts/noto-kufi-arabic
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Variable weight Arabic face; static weight 800 file used
+  once to extract the noon outline
+## S39527
+- title: Bricolage Grotesque (OFL) via Fontsource
+- publisher: Fontsource, Mathieu Triay
+- url: https://fontsource.org/fonts/bricolage-grotesque
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Variable face with weight, width and optical-size axes
