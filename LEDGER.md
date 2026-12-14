@@ -5313,3 +5313,18 @@ The owner's words are in
   page transitions (Barba, Taxi, View Transitions, Next.js). Each is
   a capability unit or an addition to one. Spline is not used (paid,
   account-bound); its role is covered by three.js and R3F.
+
+### 4ix. Strict avoid list: no template patterns (owner, 14 Dec)
+
+- **Owner**: a strict avoid list of 12 anti-patterns: generic
+  three-column feature grids, cookie-cutter heroes, alternating rows,
+  boxed-in container monotony; default library looks, cliché AI
+  palettes, generic stock visuals, flat surfaces; static scroll,
+  basic hover fades, abrupt jumps, layout-thrashing animation.
+- **Decided**: `skills/web-developer/checklists/anti-patterns.md` is
+  binding on top of the minimum bar: any item on a page is a fail.
+  It is applied at plan, build and review, given to every running
+  capability unit, and added to the mechanical checker. Readings:
+  reduced motion gets a designed still version; running text keeps a
+  readable measure; the fixed light mubinflow.ae palette (4if) stays,
+  made rich with texture and depth.

@@ -234,7 +234,7 @@ Templates, examples, checklists, reference:
 - [Cut-over](examples/site-migration-cutover-marsa.md): a finished plan.
 - [Pre-handoff](checklists/pre-handoff.md): handing a build over.
 - [Design review](checklists/design-review.md): rendered work.
-- [Minimum bar](checklists/minimum-bar.md): beat the best showcases.
+- [Bar](checklists/minimum-bar.md), [never list](checklists/anti-patterns.md).
 - [Showcase atlas](library/bar/index.md): 100 sites studied, tiers, gaps.
 - [Craft](library/craft/index.md): read when building: tokens, beats, states.
 - [Assessment](checklists/assessment-checks.md), [Review](checklists/review.md).
