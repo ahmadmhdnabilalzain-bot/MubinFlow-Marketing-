@@ -18,6 +18,7 @@ When you need one of these, read from its line:
 - Looks: A mark opens from its start edge, scales 0.9 to 1, then settles.
 - Fits: Opening or closing sting of a 6 to 15 s social post.
 - Not for: A guarded logo that must not be cropped or redrawn.
+- Near alternative: a fade and settle, when the mark has fine detail. [judgment]
 - Numbers: Duration 600 to 1200 ms (default 900); easing out-expo
   cubic-bezier(.16,1,.3,1). That is 18 to 36 frames at 30 fps.
   [judgment][S917]
@@ -51,6 +52,8 @@ duration:700,ease:"outExpo"},200)
   per cent of the time.
 - Fits: Names, titles and prices over footage; every episode the same.
 - Not for: Over the platform caption zone (see platform-specs).
+- Near alternative: a fade-in of the strap, when motion would distract.
+  [judgment]
 - Numbers: Duration 300 to 500 ms (default 400); easing out-quart
   cubic-bezier(.25,1,.5,1). That is 9 to 15 frames at 30 fps. [judgment][S917]
 - Reduced motion: Cut in and out with no slide; hold 3 s. On a page, use a
@@ -84,6 +87,8 @@ ease:"outQuart"},200)
 - Looks: A divider sweeps across and reveals the after state under the before.
 - Fits: Renovations, detailing, grooming, edits of a photo.
 - Not for: Claims the footage cannot support; label it.
+- Near alternative: two stills side by side, or a slider with a visible handle.
+  [judgment]
 - Numbers: Duration 1000 to 1800 ms (default 1400); easing in-out
   cubic-bezier(.65,0,.35,1). That is 30 to 54 frames at 30 fps.
   [judgment][S917]
@@ -117,6 +122,7 @@ duration:1400,ease:"inOutQuad"},600);
 - Looks: The call to action settles, then pulses twice by 4 per cent.
 - Fits: Last 2 s of an ad, with the phone number or booking line.
 - Not for: Endless loops (a renderer rejects them); more than two pulses.
+- Near alternative: a static button with a clear label. [judgment]
 - Numbers: Duration 400 to 900 ms (default 600); easing in-out
   cubic-bezier(.65,0,.35,1). That is 12 to 27 frames at 30 fps.
   [judgment][S917]
@@ -149,6 +155,7 @@ ease:"outExpo"},100)
   frames.
 - Fits: Hook lines of 4 to 6 words in the first 2 s of a reel.
 - Not for: Arabic split by letter; fewer than 9 frames a word (unreadable).
+- Near alternative: a hold on one headline, when the beat is slow. [judgment]
 - Numbers: Duration 200 to 400 ms (default 300); easing out-expo
   cubic-bezier(.16,1,.3,1). That is 6 to 12 frames at 30 fps. [judgment][S917]
 - Reduced motion: A video cannot read the setting: on a page show the end
@@ -182,6 +189,7 @@ const Main = () => {
 - Looks: A caption line stays still while the spoken word lights up.
 - Fits: Talking and voice-over clips; most viewers watch muted.
 - Not for: Moving the line itself; Arabic captions need the RTL word order.
+- Near alternative: a plain caption with the word colour only. [judgment]
 - Numbers: Duration 100 to 200 ms (default 150); easing linear. That is 3 to 6
   frames at 30 fps. [judgment][S917]
 - Reduced motion: The highlight is a colour change only, so the clip needs no
