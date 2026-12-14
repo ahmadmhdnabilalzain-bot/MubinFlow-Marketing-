@@ -239,3 +239,4 @@ Checklists and context:
 - [Statistics, other models, programme](library/j8/index.md): read for
   Bayesian, sequential, CUPED, sample ratio, B2B, SaaS, listings, programme.
 - [Research, test, page craft](library/f5/index.md): read for F5 methods.
+- [M14 index](library/m14/index.md): read for research choice, tools, consent.

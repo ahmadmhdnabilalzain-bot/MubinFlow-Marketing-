@@ -1861,3 +1861,25 @@ Every source behind a tag in this pack. Retrieved on the date shown.
 - supports: A/B tests and other experiments, personalisation and
   AI-allocated variants; works on sites not built in Webflow; help
   pages sat behind a bot check and were not read
+
+## S11311
+- title: Convert help centre, topic list
+- publisher: Convert Experiences
+- url: https://support.convert.com/hc/en-us/articles/4503490640013
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: names of configuration topics (body hiding, blinking
+  variations, SPA testing, split URL, bot filtering, query-string
+  targeting, CSP configuration, async tracking, privacy); the article
+  itself returned not-found, so only the topic names were read
+
+## S11312
+- title: Wingify knowledge base home
+- publisher: Wingify (VWO)
+- url: https://help.wingify.com/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: VWO documentation has moved to help.wingify.com; sections
+  such as Getting Started and Settings; articles not read
