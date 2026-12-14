@@ -80,3 +80,33 @@ Formulas for each metric are in the KPI files:
   and complaint rate as guardrails).
 - Write both before launch. A campaign without a stated primary metric
   cannot be judged and will be judged on whatever looks best.
+
+## Building the funnel in GA4, read 2026-12-14
+
+Google's funnel exploration page [S14328] sets these rules:
+- Up to 10 steps and up to 4 segments; a step is an event or a
+  dimension condition, never a metric; steps can be "directly" or
+  "indirectly followed by", with an optional time limit per step.
+- An open funnel lets a user enter at any step; a closed funnel
+  counts only users who enter at the first step. A user who skips a
+  step drops out and is not counted in later steps.
+- With a breakdown, a user is credited to the first value seen: a
+  person who starts on a phone and finishes on a desktop counts as
+  phone for the whole journey [S14328].
+- "Show elapsed time" gives the average time between steps; only the
+  first of repeated events counts [S14328].
+
+Choosing:
+- Landing page to enquiry on one site: closed funnel, "indirectly
+  followed by", a 1-day limit on the last step.
+- Where do people arrive mid-way (email link to booking page): open
+  funnel, and say that step counts include people who skipped.
+- Device split of a booking funnel: do not trust the breakdown for
+  cross-device journeys; compare step rates by first device only.
+- Funnel between the form and the signed contract: CRM stages in the
+  warehouse, not GA4 [S14328][judgment].
+
+Traps: a closed funnel with the wrong first step shows near-zero
+and gets blamed on the site; a funnel on a custom event with a
+different name per page; reading a step-to-step rate as a
+conversion rate without the open or closed setting stated.

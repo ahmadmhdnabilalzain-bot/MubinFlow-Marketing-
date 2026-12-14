@@ -1,6 +1,7 @@
 # YouTube search, comments, captions and other reads
 
-Verified: 2026-12-10
+Verified: 2026-12-10; search and commentThreads pages re-read 2026-12-14
+[S14351][S14352]
 
 ## Use this when
 
@@ -107,6 +108,42 @@ handle in a client deck.
 - Reading thread `replies` as complete.
 - Comment pulls on a client's film with comments disabled: handle
   `commentsDisabled`, report "comments off".
+
+## Read again on 2026-12-14
+
+- commentThreads.list [S14352]: `maxResults` 1 to 100, default 20;
+  exactly one filter of `allThreadsRelatedToChannelId`, `id`, `postId`
+  or `videoId`; `order` is `time` (default) or `relevance`, and
+  `relevance` is not supported with `allThreadsRelatedToChannelId` or
+  `searchTerms`; `searchTerms` is not supported with `id` or
+  `order=relevance`; `moderationStatus` defaults to published and
+  `heldForReview` needs the channel owner's authorisation; public
+  threads need only an API key. `pageInfo.totalResults` is the count
+  in this response, not the total of matching threads.
+- search.list [S14351]: last updated 2026-12-03; its page still
+  places this method in its own quota bucket (youtube-quota.md).
+
+## Choosing
+
+- Topic discovery for a campaign idea: search once with `regionCode`
+  `AE`, `type` video, then `videos.list` on the ids for facts.
+- Audience language study on one competitor video: `commentThreads`
+  by `videoId`, `order=relevance` for the main themes, `time` for the
+  latest; read as text, store nothing past 30 days.
+- Find a phrase across a channel: `allThreadsRelatedToChannelId` with
+  `searchTerms`, order by time; relevance is not allowed with it.
+- Need a count of comments: use the video's `commentCount` from
+  `videos.list`, not `totalResults`.
+- Need sentiment at scale: not here; this is a sample and an API-data
+  policy limit applies (youtube-terms-errors.md).
+
+## Traps
+
+- Reading `totalResults` as a total: it is the page count here and a
+  placeholder on search.
+- `relevance` with `searchTerms`: an error.
+- Treating replies as top-level: replies come in `comments`, with the
+  parent thread.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.

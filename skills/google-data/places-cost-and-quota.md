@@ -1,6 +1,6 @@
 # Places cost, free caps and quota
 
-Verified: 2026-12-10
+Verified: 2026-12-10; price list re-read 2026-12-14 [S14308]
 
 ## Use this when
 
@@ -89,6 +89,35 @@ used; it refuses a table older than 45 days (adapter-today.md).
   an Enterprise search page that returns 20 for 0.035.
 - A table of prices copied into a quote and left to age: re-read
   the pricing page before a client quote (the page changes).
+
+## Read again on 2026-12-14
+
+The pricing page [S14308] matches the figures above: Nearby and Text
+Search Pro USD 32 per 1,000 (5,000 free), Enterprise 35 (1,000
+free), Enterprise + Atmosphere 40; Details Essentials 5, Pro 17,
+Enterprise 20, with Atmosphere 25; Photos 7. IDs Only SKUs are
+unlimited. Volume bands are 0 to 100,000, 100,001 to 500,000,
+500,001 to 1,000,000, 1,000,001 to 5,000,000 and above; Nearby
+Search Pro falls from 32 to 25.60, 19.20, 9.60 and 2.40.
+New on the page: a no-cost Maps Demo Key for prototypes, with
+daily limits and a personal Google sign-in, and Subscriptions as an
+alternative to pay as you go [S14308]. Do not use a demo key for
+client work. No USD 200 monthly credit appears on the page.
+
+## Choosing
+
+- Under about 500 searches a month: Pro mask, one account, state the
+  free cap; the bill is likely zero.
+- A one-off audit of 50 districts: Text Search IDs only (free) to
+  list, then Details Essentials at USD 0.005 for the few that matter,
+  rather than Enterprise on every place.
+- Rating, hours or phone needed for 2,000 places: price the
+  Enterprise call both ways; one Enterprise search page of 20 costs
+  USD 0.035, 20 Details at Enterprise cost USD 0.40.
+- Recurring monthly tracker: put it on its own project with a daily
+  quota cap, so one loop cannot spend the month.
+- Over 100,000 events a month: ask Google about a subscription
+  before quoting list price [S14308].
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.

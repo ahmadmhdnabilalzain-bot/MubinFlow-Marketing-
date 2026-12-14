@@ -1,6 +1,7 @@
 # PageSpeed metrics, thresholds and the lab versus field gap
 
-Verified: 2026-12-10
+Verified: 2026-12-10; vitals page and CrUX guide re-read 2026-12-14
+[S14310][S14311][S14312]
 
 ## Use this when
 
@@ -113,6 +114,51 @@ extensions and antivirus [S28]. In practice:
 - Reporting a lab INP: none exists; TBT is a proxy [S27].
 - Comparing a page's field data with an origin's.
 - Telling a client "your site passes" from one good lab run.
+
+## Read again on 2026-12-14
+
+- The web.dev vitals page (last updated 31 October 2024) still sets
+  the targets at the 75th percentile: LCP 2.5 s, INP 200 ms, CLS
+  0.1; a page passes only if all three pass; INP is stable and
+  replaced FID in 2024; Lighthouse cannot measure INP and TBT is
+  the lab proxy [S14312].
+- Where the field data comes from: the Chrome UX Report is a 28-day
+  rolling aggregate, refreshed daily at about 04:00 UTC (08:00 in
+  the UAE) with no service level agreement, so a fix shipped today
+  moves the number slowly and repeated calls on one day give the
+  same answer [S14311].
+- `collectionPeriod` always reads 28 days even for a page launched
+  last week; it names the window aggregated, not the span of data
+  [S14311].
+- CrUX splits by form factor (`PHONE`, `TABLET`, `DESKTOP`) and the
+  `form_factors` metric gives the share of loads by device; a UAE
+  site is often 85 to 95 per cent phone, so judge mobile first
+  [S14311][judgment on the UAE share: measure per site].
+- The PageSpeed page (last updated 2025-08-28) says Google plans to
+  stop returning real-world data from this API and recommends the
+  CrUX API and CrUX History API instead [S14310].
+
+## Choosing
+
+- One quick look at a page: PageSpeed Insights, mobile, median of
+  three runs.
+- Is the site passing, for a report: CrUX API field data for the
+  origin and for the page; PageSpeed only for the lab diagnosis.
+- Did the fix work, over weeks: CrUX History API, weekly points,
+  not daily PageSpeed runs.
+- No field data (small site): say so; use lab as directional and
+  do not sell a vitals pass or fail.
+- Competitor comparison: origin field data on both, same form
+  factor; never one site's page against another's origin.
+
+## More traps
+
+- Calling a fix "not working" after three days: the 28-day window
+  still holds 25 days of old loads.
+- Quoting the lab score to a client who has field data that passes.
+- Reading a CrUX origin figure as the page's figure when the
+  page-level record is missing.
+- Using INP from Lighthouse: none exists [S14312].
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.

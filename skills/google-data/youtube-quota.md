@@ -1,6 +1,6 @@
 # YouTube Data API v3: quota and cost planning
 
-Verified: 2026-12-10
+Verified: 2026-12-10; quota page re-read 2026-12-14 [S14309]
 
 ## Use this when
 
@@ -94,6 +94,43 @@ permission to create additional metrics or store statistics
   100.
 - Assuming an unused key is a fresh quota: the quota belongs to the
   Cloud project, shared by every key in it.
+
+## Read again on 2026-12-14
+
+The quota page [S14309] still gives: 10,000 units a day for all
+endpoints except `search.list` and `videos.insert`, each of which has
+its own bucket of 100 calls a day at 1 per call; any request, even an
+invalid one, costs at least 1; each extra page costs again; reset at
+midnight Pacific Time; read-style list methods cost 1; caption
+download costs 200, insert 400, update 450; writes such as comment
+insert or channel update cost 50. The page does not mention
+`videos.batchGetStats`; its limits come from its own reference page
+(above), so re-read that page before relying on them [S14309].
+
+## Choosing
+
+- Many channels, public stats only: `channels.list` with up to 50
+  ids per call (1 unit), then `playlistItems.list`; never search.
+- Channel from a name typed by a client: `channels.list` with
+  `forHandle` (1 unit); `search.list` only when no handle exists and
+  then once per name, from the 100-call bucket.
+- Many video ids: `videos.list` with 50 ids per call, or
+  `videos.batchGetStats` where it fits (own bucket).
+- Comment study of 3 videos: `commentThreads.list` at 100 per page;
+  cost is small, the limit is the terms (youtube-terms-errors.md).
+- Client's own watch time or revenue: not this API; needs the owner's
+  OAuth and the Analytics API, which the product lacks.
+- Need more than 10,000 a day: shrink the job first, then the quota
+  extension form; never spread keys across projects to get round it.
+
+## More traps
+
+- Planning against the midnight-PT reset from Dubai: a morning run
+  after 11:00 or 12:00 UAE time starts on a fresh allowance, one
+  before it does not.
+- Testing with invalid requests: each still costs a unit.
+- Treating 100 search calls as 100 queries: a second page is another
+  call.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.

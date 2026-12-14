@@ -1,6 +1,7 @@
 # Event design limits in GA4: names, case, length, counts
 
-Verified: 2026-12-13 against Google's help pages (sources tagged).
+Verified: 2026-12-13, re-read in full 2026-12-14 [S14302][S14303][S14304];
+against Google's help pages (sources tagged).
 Limits change; read the pages again before a build and before an audit.
 
 Use when a developer or client asks "how should the events be named",
@@ -117,3 +118,61 @@ Event name and parameter name limits cannot be raised by upgrading to
 Other platforms: the limits for Meta and TikTok custom events were not
 opened for this file [unverified]; read each platform's current help
 page before specifying custom events or custom parameters there.
+
+## Read again on 2026-12-14
+
+All collection limits above matched Google's page today [S14302]. New
+points from that read:
+- The page says the platform does not log the 26th user property or
+  an event name over 40 characters; it points to an error-codes page
+  for the error events [S14302].
+- The 100,000 events per user per day cap is for tag or SDK
+  collection; server-to-server requests have their own limits
+  [S14302].
+- Character counts use the encoded URL length, and a double-width
+  letter counts as one [S14302]. An Arabic page URL percent-encodes
+  to six characters per letter (two bytes), so a long Arabic path can pass
+  the 1,000-character `page_location` limit sooner than an English
+  one [judgment, from the encoded-length rule].
+- Configuration limits per property, read today [S14304]: audiences
+  100, key events 30, event-scoped custom dimensions 50, user-scoped
+  25, event-scoped custom metrics 50, saved comparisons 50, saved
+  segments 50, Ads links 400, explorations 200 per user and 500
+  shared, data retention up to 14 months, 10 million events per
+  ad-hoc query before sampling, and 100,000 rows per export. Once a
+  limit is reached nothing more can be configured; some items can be
+  archived to free room [S14304].
+- The naming page repeats the four rules and says a reserved name
+  shows an error in the interface; it states no behaviour for a name
+  with a space, so the DebugView test above stands [S14303].
+
+## Choosing
+
+- Parameter needed in reports? Register it as a custom dimension only
+  if a named report or audience uses it; 50 slots are for the life of
+  the property. Otherwise send it and read it in BigQuery.
+- Value longer than 100 characters (a page title, a free-text
+  answer)? Send a short code or the first 100 characters, and keep
+  the full text in the CRM. Do not send personal text.
+- Near 25 parameters on one event? Split into two events with
+  different meanings, not one fat event.
+- Name already live with the wrong case? Fix at source and report
+  both names for the overlap; rename after collection only for a
+  quick stop-gap, because it does not touch history.
+- Near 500 events on an app stream? The count excludes automatic and
+  enhanced events; audit for names that carry a value (`click_5`).
+  Move the value into a parameter.
+
+## Traps
+
+- Putting a value in an event name (`purchase_AED_250`): every value
+  becomes a new event, and the 500 app limit arrives.
+- A key event name of 39 or 40 characters: the appended `_c` pushes it
+  over and it stops counting as a key event [S14302].
+- Registering a dimension for a one-off campaign: the slot never
+  comes back unless archived.
+- Assuming the 14-month retention covers standard reports: it is for
+  explorations; check the setting (see [data settings](
+  ga4-data-settings.md)).
+- Quoting 360 as a fix for name length: those limits cannot be raised
+  [S14302].

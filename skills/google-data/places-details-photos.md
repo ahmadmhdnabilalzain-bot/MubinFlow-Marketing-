@@ -1,6 +1,7 @@
 # Place Details, Photos and Autocomplete (New)
 
-Verified: 2026-12-10
+Verified: 2026-12-10; Details and Photos pages re-read 2026-12-14
+[S14338][S14339]
 
 ## Use this when
 
@@ -76,6 +77,46 @@ types, or one of `(cities)` or `(regions)`), `locationBias` or
 - Asking for `reviews` to measure sentiment: five reviews, sorted
   by relevance, are not a sample. Do not infer sentiment.
 - Storing `photoUri` or photos: see places-terms.md.
+
+## Read again on 2026-12-14
+
+- Details: asking for `reviews` or `reviewSummary` (an AI-written
+  summary) triggers the Enterprise + Atmosphere SKU, USD 25 per
+  1,000; the response holds up to five reviews [S14338]. Do not add
+  `reviews` to a mask for a count; `userRatingCount` and `rating`
+  are in the cheaper Enterprise group (places-fields-and-skus.md).
+- Photos: each call returns up to 10 photo references per place; a
+  photo name must not be cached and may expire, so always take it
+  from a fresh Details, Text Search or Nearby response; the page
+  points to section 3.2.3(b) of the Maps Terms for no caching
+  [S14339][S14335]. If the element carries `authorAttributions`
+  they must be shown; many photos need none or carry it in the
+  image [S14339].
+- `maxHeightPx` and `maxWidthPx` accept 1 to 4800; an image larger
+  than the limits is scaled to the smaller one with aspect ratio
+  kept; a smaller image comes back as it is [S14339].
+
+## Choosing
+
+- Confirm which listing a client means: Text Search with `pageSize`
+  1 and an IDs mask, then Details with `displayName,formattedAddress`.
+- Refresh stored IDs yearly: Details with `id` only (free); a
+  `NOT_FOUND` means retire the ID [S9].
+- Need rating and count for 30 places: Details Enterprise per place
+  at USD 0.020, or one Text Search page; price both (places-cost-and-
+  quota.md).
+- Want a photo in a client slide: do not; link the place on Google
+  Maps through `googleMapsUri`.
+- Want sentiment: not from five reviews; ask for a review export from
+  the client's own profile, with consent.
+
+## More traps
+
+- A mask with `reviews` added "just in case": the whole call is
+  priced at the Atmosphere tier.
+- Saving photo names for later: they expire and may not be cached.
+- Autocomplete tokens reused after a selection: billed per request
+  [S5].
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.

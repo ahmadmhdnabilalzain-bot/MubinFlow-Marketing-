@@ -1,6 +1,7 @@
 # Heatmap and session-recording: consent patterns
 
-Verified: 2026-12-10
+Verified: 2026-12-10; Clarity settings re-read 2026-12-14 [S14300]
+[S14301].
 
 Read when a client installs Microsoft Clarity, Hotjar or a similar
 tool, or when a CRO test needs recordings. General consent rules are in
@@ -51,6 +52,71 @@ content [judgment].
 - Low traffic: under about 1,000 sessions a month gives few useful
   recordings; use interviews or usability sessions instead
   [judgment].
+
+## Clarity settings, read 2026-12-14
+
+Microsoft's own pages, read today [S14300][S14301]:
+
+- **Consent Mode**: in the project, Settings, Setup, turn the
+  default cookie setting OFF so Clarity sets no first-party or
+  third-party cookie until it receives a valid signal. The page
+  says it is on by default only for visitors from the EEA, the UK
+  and Switzerland, with stricter enforcement from 31 October 2025.
+  UAE visitors are not in that default, so switch it on by hand
+  [S14300].
+- **Passing consent**: a listed consent platform (CookieYes at the
+  time of reading) or Clarity's Consent API from your own banner.
+  The site owner must tell Clarity when a visitor withdraws, so
+  that cookies set earlier are removed [S14300].
+- **Check it**: run `clarity('metadata', ...)` in the console; before
+  a choice the status shows analytics and ad storage as DENIED, after
+  acceptance GRANTED. Then clear cookies, decline, confirm `/collect`
+  calls still fire and that no `_clck` or `_clsk` cookie appears
+  [S14300].
+- **Masking modes**: Strict masks all content; Balanced (the
+  default) masks numbers and email addresses; Relaxed masks no page
+  text. Input boxes and drop-downs are masked in every mode and
+  cannot be changed [S14301].
+- **Overrides**: mask or unmask by CSS selector in Settings,
+  Masking, or with `data-clarity-mask="True"` and
+  `data-clarity-unmask="true"` on an element; the attribute beats
+  the website setting and covers the element's children [S14301].
+- **Only admins** change masking. A change reaches new recordings
+  only, within about an hour, never past ones [S14301].
+- **CSS is not masked**: text inside style sheets or style tags is
+  captured, so keep nothing sensitive there [S14301].
+
+## Choosing
+
+Pick by the page and the question, not by habit [judgment].
+
+- Landing page, one form, no account: Clarity, Balanced, consent
+  gated. Strict hides the copy a CRO review needs.
+- Booking or quote form with phone or ID fields: Strict, or
+  exclude the page. Balanced masks digits, not names or free text.
+- Patient, client or HR portal: no recording; masking misses free
+  text and layout.
+- Under 1,000 sessions a month: interviews and five usability
+  sessions; too few recordings to show a pattern.
+- Need "where do they click", not "why": heatmaps only, so less
+  personal data is held.
+- Client cannot gate scripts by consent: do not install.
+
+Strict first, relax one element at a time with
+`data-clarity-unmask`, never the reverse.
+
+## Traps
+
+- Masking set after a recording began: past sessions keep what
+  they captured; delete them, do not edit the setting [S14301].
+- Banner says "accept" but never calls the Consent API: Clarity
+  stays DENIED and loses sessions, or, with Consent Mode off,
+  records anyway. Test both paths.
+- A selector that matches nothing after a redesign: the masking
+  silently stops. Re-check after every release.
+- Balanced mode masks digits, so a price or AED figure in a
+  heading may be masked too; use `data-clarity-unmask` there.
+- Staff watching recordings of named customers: out of purpose.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.

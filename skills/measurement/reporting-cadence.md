@@ -125,3 +125,31 @@ previous period of the same type.
   provisional, or hold the report until the window has passed.
 - **Moving goalposts**: targets edited to match results. Keep targets
   in the measurement plan with a dated change log.
+
+## What the numbers can bear, read 2026-12-14
+
+Google's freshness page [S14329] gives the clock for a standard
+property: realtime in minutes; intraday in 2 to 6 hours; daily
+processing typically 12 hours, with these usual times for the prior
+day in the property's time zone: BigQuery daily events about noon,
+Explore about 11:30, standard reports about 15:30. Google says these
+are not an SLA. Some data arrives up to 7 days late, and credit for
+key events can change for up to 12 days as modelling improves.
+While intraday only, the paid and organic last click model is used
+and the "(other)" row appears more often [S14329].
+
+Rules that follow [judgment]:
+- Daily report: read yesterday after 16:00 property time, or mark
+  it provisional.
+- Weekly report: run on day 3 or later; label the last two days
+  provisional.
+- Monthly report: freeze on day 12 of the next month, or state that
+  key event credit may still move.
+- Never compare a provisional day with a settled one.
+
+Choosing a cadence by client:
+- Retail with daily promotions: daily pacing from platforms, weekly
+  GA4.
+- Clinic or advisory with a long cycle: weekly leads, monthly CRM
+  outcomes.
+- Under AED 10,000 a month: monthly only, with one mid-month check.

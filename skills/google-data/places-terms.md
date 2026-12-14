@@ -1,6 +1,7 @@
 # Places terms: storing, showing and attributing
 
-Verified: 2026-12-10
+Verified: 2026-12-10; the Maps Platform Terms and Service Specific Terms
+themselves read 2026-12-14 [S14335][S14336]
 
 ## Use this when
 
@@ -106,6 +107,53 @@ lists to third parties is the "redistribute" case the page lists
 - A map built from stored coordinates older than 30 days.
 - Dropping the Google attribution to make a slide cleaner.
 - Paraphrasing reviews: still a copy of user reviews for storage.
+
+## Read in the Terms themselves, 2026-12-14
+
+The Maps Platform Terms, section 3.2.3, say the customer will not
+[S14335]:
+- export, extract or scrape content for use outside the Services, and
+  gives as examples pre-fetching, indexing, storing, resharing,
+  rehosting, bulk downloading places information, and copying and
+  saving business names, addresses or user reviews;
+- cache content except as the Service Specific Terms allow;
+- use latitude and longitude from the Places API as an input for
+  point-in-polygon analysis;
+- use content to improve machine learning and artificial
+  intelligence models, "including to train, test, validate or
+  fine-tune the models". This settles the training question above:
+  not allowed;
+- use the Core Services in a listings or directory service, or to
+  create or augment an advertising product [S14335]. Whether a
+  competitor study for a client is "an advertising product" is for
+  counsel; until answered, keep Places output to the client's own
+  analysis and do not publish it as a directory;
+- display Places content on a non-Google map.
+The Service Specific Terms section 15 allows Places content without a
+map, forbids it with a non-Google map, and allows latitude and
+longitude to be cached for 30 consecutive calendar days; place IDs may
+be cached [S14336]. Places UI Kit may be used with a non-Google map
+[S14336].
+
+## Choosing
+
+- Client wants a competitor map: a Google map with the Places content
+  on it, live from a fresh call, attribution shown; no export.
+- Client wants a spreadsheet of businesses: no. Give place IDs and the
+  analysis (counts by district, gap findings) as findings.
+- Client wants to train a matching model on Places names: no [S14335].
+- Client wants the list for outreach: not a Places use at all; ask
+  counsel, and see the compliance pack on contacting businesses.
+- Need coordinates for a month-long study: cache 30 days at most
+  [S14336].
+
+## More traps
+
+- "Point in polygon" run on Places coordinates against a free-zone
+  boundary: named in the terms as not allowed [S14335].
+- A Places result drawn on a Mapbox or OpenStreetMap map: not allowed.
+- A model-evaluation set built from Places reviews: counts as
+  testing a model [S14335].
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.

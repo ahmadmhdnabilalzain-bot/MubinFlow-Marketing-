@@ -1,6 +1,7 @@
 # Offline events from a CRM into GA4
 
-Verified: 2026-12-13
+Verified: 2026-12-13; Google and Meta upload rules re-read 2026-12-14
+[S14323][S14324][S14325][S14326]
 
 Read when a lead closes in a CRM, on a phone call or in a showroom
 and the client wants that sale or stage visible in GA4 and in the ad
@@ -70,18 +71,52 @@ person uploads weekly. Both only work if the identifier was stored.
     a time zone; upload an extra day each run; 24 to 48 hours to
     show; duplicates are matched on action, time and identifier
     [S4004]. The action's conversion window (1 to 90 days) bounds how
-    long after the click it can count [S4005]; the late-upload
-    outcome is [unverified].
+    long after the click it can count [S4005]. A click older than
+    the window is refused for that row with a partial failure,
+    "click occurred before this conversion's click-through
+    window" [S14323]. Google now steers new imports to Data
+    Manager and calls offline conversion import legacy [S14324].
   - Meta (Conversions API, offline): `event_time` up to 7 days before
     sending; one older event fails the whole request. The page also
     advises uploading store transactions within 62 days; where the
-    two differ plan on 7 days [S4003] [unverified which governs].
+    two differ plan on 7 days [S4003]. The page does not say which governs
+    for store events; the 7 day rule is the one that returns an error [S14325].
     Offline events dedupe only against other offline events, window
     7 days [S4003].
   - TikTok: not opened for this pack; read its Events API page that
     day [unverified].
   See also [server-side](server-side-and-dedup.md) and the PPC pack's
   lead-signals file.
+
+## Choosing
+
+- Walk-in clinic that books by phone: store `client_id` and click
+  ids on the form, then Measurement Protocol events from the CRM
+  within 72 hours, and a Google Ads upload for the click.
+- Weekly sales review by a human: CSV Data Import; set each event's
+  own time; no more than two days back [S155].
+- Sale closes 30 days after the form: GA4 cannot place it on the
+  original session (24 hours) and cannot join it to client-side events
+  after 48 hours; send it as a CRM event and report it apart
+  [S14326].
+- Meta needs the sale: Conversions API offline events, send within 7
+  days of the sale, or the whole batch fails [S14325].
+- Google Ads needs the sale: Data Manager or enhanced conversions
+  for leads, with consent fields set; unset consent may leave the
+  conversion unattributable [S14323].
+
+## Traps
+
+- A batch of events with one stale `event_time`: Meta rejects the
+  whole request and processes none [S14325].
+- Synthetic `session_id` created on the server: starts a server-only
+  session with no source or landing page [S14326].
+- 25 events a request and 130 kB a body: a bulk backfill needs
+  batching [S14326].
+- Unhashed email or phone in a Google Ads upload template, except in
+  a one-time manual upload [S14324].
+- Using the old gclid template while enhanced conversions for leads
+  is on: upload errors [S14324].
 
 Guidance for marketers, not legal advice; confirm with counsel before
 sending personal data.

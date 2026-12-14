@@ -1981,3 +1981,392 @@
 - tier: P
 - supports: Editor role on the property and OWNER on the Cloud project
   to link; project and dataset steps; delete a link; limits and billing
+
+## S14300
+- title: Consent Mode (Microsoft Clarity)
+- publisher: Microsoft Learn, Clarity documentation
+- url: https://learn.microsoft.com/en-us/clarity/setup-and-installation/consent-mode
+- published: 2025-08-14
+- retrieved: 2026-12-14
+- tier: P
+- supports: consent mode default, EEA enforcement, console check, cookies
+  _clck and _clsk
+
+## S14301
+- title: Masking Content (Microsoft Clarity)
+- publisher: Microsoft Learn, Clarity documentation
+- url: https://learn.microsoft.com/en-us/clarity/setup-and-installation/clarity-masking
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Strict, Balanced and Relaxed masking, data-clarity-mask
+  attribute, admin only, up to one hour delay, style sheets not masked
+
+## S14302
+- title: Event collection limits
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9267744
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: name 40 characters, 25 parameters, user property limits,
+  100,000 events per user per day, encoded URL length counting
+
+## S14303
+- title: Event naming rules
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/13316687
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: case sensitive names, letters numbers underscores, reserved
+  prefixes shown as an interface error
+
+## S14304
+- title: Configuration limits
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/12229528
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: audiences 100, key events 30, custom dimension and metric
+  limits, 14 month retention, 10 million events per ad-hoc query
+
+## S14305
+- title: Recommended events (reference)
+- publisher: Google Analytics, developer guides
+- url: https://developers.google.com/analytics/devguides/collection/ga4/reference/events
+- published: 2026-09-16
+- retrieved: 2026-12-14
+- tier: P
+- supports: event lists by group, purchase and lead parameters,
+  transaction_id deduplication, customer_type, location_id
+
+## S14313
+- title: Share sensitive data with data clean rooms (BigQuery)
+- publisher: Google Cloud documentation
+- url: https://cloud.google.com/bigquery/docs/data-clean-rooms
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: analysis rules on views only, query templates, sharing
+  regions only, aggregation threshold rule
+
+## S14314
+- title: Ads Data Hub introduction
+- publisher: Google Ads Data Hub documentation
+- url: https://developers.google.com/ads-data-hub/guides/intro
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: legacy documentation notice, aggregated and privacy checked
+  results written to the client's own Cloud project
+
+## S14315
+- title: Set up Google tag gateway for advertisers
+- publisher: Google for Developers, Tag Platform
+- url: https://developers.google.com/tag-platform/tag-manager/gateway/setup-guide
+- published: 2026-12-01
+- retrieved: 2026-12-14
+- tier: P
+- supports: gateway prerequisites, recommended for durable tags
+
+## S14316
+- title: Google tag gateway with CDN and server-side Tag Manager
+- publisher: Google for Developers, Tag Platform
+- url: https://developers.google.com/tag-platform/tag-manager/gateway/sgtm-and-cdn
+- published: 2026-05-08
+- retrieved: 2026-12-14
+- tier: P
+- supports: three set-up options, same-origin paths, two different
+  paths such as /scripts and /metrics
+
+## S14317
+- title: Robyn features: adstock, saturation and calibration
+- publisher: Meta Marketing Science, Robyn documentation
+- url: https://facebookexperimental.github.io/Robyn/docs/features/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: geometric and Weibull adstock, anecdotal theta ranges, Hill
+  saturation, marginal response, calibration to experiments
+
+## S14318
+- title: An introduction to Meridian
+- publisher: Google Meridian documentation
+- url: https://developers.google.com/meridian/docs/basics/about-the-project
+- published: 2026-07-09
+- retrieved: 2026-12-14
+- tier: P
+- supports: priors, geo-level modelling, reach and frequency, GeoX
+  calibration, ROI and response curves, budget optimisation
+
+## S14319
+- title: Exporting data from Google Analytics 4 properties to BigQuery
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9358801
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: daily, fresh daily and streaming export, USD 0.05 per GB,
+  intraday table, user attribution delay
+
+## S14320
+- title: Set up BigQuery Export
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9823238
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 1 million events a day on standard, pause and no
+  reprocessing, email notice, sandbox limits, failure causes
+
+## S14321
+- title: Data retention
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/7667196
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 2 or 14 months, signals 26 months, Google Ads 36-month
+  window, Large and XL 2 months
+
+## S14322
+- title: Select attribution settings
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/10597962
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: attribution model, channels, lookback windows, deprecated
+  models, model start dates
+
+## S14323
+- title: Upload click conversions (enhanced conversions for leads)
+- publisher: Google Ads API
+- url: https://developers.google.com/google-ads/api/docs/conversions/upload-clicks
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: conversion_date_time rule, consent field, click-through
+  window partial failure message
+
+## S14324
+- title: Import offline conversions
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/7014069
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: offline import is legacy, Data Manager, upload an extra day,
+  24 to 48 hours to process, template and hashing rules
+
+## S14325
+- title: Conversions API offline events
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/ads-commerce/conversions-api/offline-events
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: event_time up to 7 days, whole request fails, 62 days for
+  store events, offline dedup 7 days
+
+## S14326
+- title: Measurement Protocol, send events
+- publisher: Google Analytics developer guides
+- url: https://developers.google.com/analytics/devguides/collection/protocol/ga4/sending-events
+- published: 2026-12-08
+- retrieved: 2026-12-14
+- tier: P
+- supports: 24, 48 and 72 hour windows, 25 events and 130 kB limits,
+  synthetic session_id warning
+
+## S14327
+- title: About attribution models and attribution settings
+- publisher: Meta Business Help Centre
+- url: https://www.facebook.com/business/help/2198119873776795
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: standard and incremental models, click-through 1 or 7 days,
+  view-through 1 day, engage-through 1 day, no comparison across models
+
+## S14328
+- title: Funnel exploration
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9327974
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 10 steps, 4 segments, open and closed funnels, breakdown
+  attribution to first value, elapsed time
+
+## S14329
+- title: Data freshness
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/11198161
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: realtime, intraday 2 to 6 hours, daily timeline, 7 day late
+  data, 12 day key event credit change
+
+## S14330
+- title: Implementing the BG/NBD model for customer base analysis in Excel
+- publisher: Bruce Hardie, London Business School (author's notes)
+- url: https://www.brucehardie.com/notes/004/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: BG/NBD model of Fader, Hardie and Lee, spreadsheet fit
+
+## S14331
+- title: Set up consent mode on websites
+- publisher: Google for Developers, Tag Platform
+- url: https://developers.google.com/tag-platform/security/guides/consent
+- published: 2026-10-13
+- retrieved: 2026-12-14
+- tier: P
+- supports: four consent types, default and update, region scoping,
+  url_passthrough, ads_data_redaction, common issues
+
+## S14332
+- title: Consent mode in Tag Manager
+- publisher: Google Tag Manager Help
+- url: https://support.google.com/tagmanager/answer/10718549
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Consent Initialization trigger, built-in consent checks
+
+## S14333
+- title: About key events
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9267568
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: marking events as key events, Ads conversions from key
+  events, Key events column
+
+## S14334
+- title: Create, edit and archive audiences
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9267572
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 100 audiences, static and dynamic evaluation, sequences,
+  temporary and permanent exclusion, 540 day membership, 30 day
+  prepopulation
+
+## S14340
+- title: Server-side tagging overview
+- publisher: Google for Developers, Tag Platform
+- url: https://developers.google.com/tag-platform/tag-manager/server-side/overview
+- published: 2026-11-06
+- retrieved: 2026-12-14
+- tier: P
+- supports: Cloud Run hosting, 3 instances recommended, free default
+  single server in most cases, USD 30 to 50 per server per month,
+  subdomain for HttpOnly cookies
+
+## S14341
+- title: Handling duplicate pixel and Conversions API events
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/marketing-api/conversions-api/deduplicate-pixel-and-server-events
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: event_id and event name match, 48 hour window, browser first
+  behaviour, single-source events kept
+
+## S14342
+- title: Monitor events in DebugView
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/7201382
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: seconds and minutes streams, device selector, debug mode on
+  one or all devices, limited attribution analysis
+
+## S14343
+- title: User engagement
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/11109416
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: engagement_time_msec, when engaged time is sent
+
+## S14344
+- title: Engagement rate and bounce rate
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/12195621
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: engaged session rules, engagement rate, bounce rate as the
+  inverse, adding metrics to detail reports
+
+## S14345
+- title: CrUX methodology
+- publisher: Chrome for Developers, Chrome UX Report
+- url: https://developer.chrome.com/docs/crux/methodology
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: eligibility, sufficiently popular pages and origins,
+  undisclosed minimum, automatic inclusion and removal
+
+## S14346
+- title: Campaign (resource reference)
+- publisher: Google Ads API
+- url: https://developers.google.com/google-ads/api/reference/rpc/latest/Campaign
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: campaign name must not hold null, line feed or carriage
+  return characters
+
+## S14347
+- title: Default channel group
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9756891
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: manual traffic channel rules, medium regex, shopping and
+  cross-network name tests
+
+## S14348
+- title: WhatsApp Business Platform pricing
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/whatsapp/pricing
+- published: 2026-10-01
+- retrieved: 2026-12-14
+- tier: P
+- supports: charge per delivered message, five categories, 24-hour
+  customer service window, free entry point window up to 7 days, AED
+  rate card
+
+## S14349
+- title: Instagram media insights reference
+- publisher: Meta for Developers, Instagram Platform
+- url: https://developers.facebook.com/docs/instagram-platform/reference/instagram-media/insights
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: impressions deprecated after 2 July 2024, reach estimated,
+  total_ metrics include promoted media, skip rate and watch time
+
+## S14350
+- title: Stripe pricing, United Arab Emirates
+- publisher: Stripe
+- url: https://stripe.com/en-ae/pricing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 2.9 per cent plus AED 1.00 per domestic card transaction,
+  subscription 0.7 per cent, invoicing 0.4 per cent
