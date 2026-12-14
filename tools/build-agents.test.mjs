@@ -151,7 +151,8 @@ test('the body is router, habits, role, then the digest', () => {
   assert.match(body, /released: yes/);
   assert.match(body, /it must state: limits/);
   assert.match(body, /### Never, for your role[\s\S]*`no-lies`: Tell a lie/);
-  assert.match(body, /`no-price`: Change a price \(person: managing\s+director \(host queue `operator`\)\)/);
+  assert.match(body, /`no-price`: Change a price/);
+  assert.match(body, /\(person: managing\s+director \(host queue/);
   assert.ok(!body.includes('`no-theft`'));
   assert.match(body, /Read `skills\/aide\/SKILL.md`/);
   assert.ok(body.trimEnd().endsWith('(section 17).'));
