@@ -30,6 +30,16 @@ deleting content because a tool shows "low traffic"; that is a hunch.
 6. Is it a near-duplicate (suburb pages with the same text)? Consolidate
    to one page that serves the area, redirect the rest. [S26]
 
+## Status codes for removed pages
+
+Google treats 401, 403, 404 and 410 as "the page is not there", and
+does not use 401 or 403 to limit crawling; newly met 404 pages are
+not processed [S12214]. A page that says "not found" but returns 200
+is a soft 404. Choose by intent: 301 where an equivalent page exists,
+410 where the content is gone for good, 404 where unsure; never
+`noindex` plus robots.txt block together, since the bot cannot then
+read the tag [S16].
+
 ## Evidence to gather first
 
 A sheet with, per URL: indexed status, clicks and impressions (12

@@ -13,6 +13,26 @@ and last llms.txt.
 - Avoid changing a page's date unless the content changed
   substantially [S5].
 
+## Sitemap facts read today
+
+- One sitemap holds at most 50,000 URLs or 50 MB uncompressed; use a
+  sitemap index beyond that and compress to save bandwidth [S12211].
+- UTF-8, absolute URLs. Google ignores `priority` and `changefreq`;
+  it uses `lastmod` only when it is consistently and verifiably
+  correct, so set it from the real edit date, never "today" [S12211].
+- Add `Sitemap:` to robots.txt as well as submitting in Search
+  Console [S12211].
+- Split sitemaps by language or section to read indexed counts per
+  part in Search Console [S12211].
+
+## IndexNow, as specified
+
+A key of 8 to 128 characters, hosted as `{key}.txt` in UTF-8 at the
+host root; one URL by GET or up to 10,000 by POST; `200` means
+received. A `keyLocation` in a subfolder restricts the key to that
+folder's URLs [S12213]. It informs participating engines only; Google
+does not take part, so it never replaces the sitemap [judgment].
+
 ## Structured data
 
 The seo-specialist pack owns schema choices and page-level markup; the

@@ -1810,3 +1810,69 @@
   Breadcrumb, Carousel, Course list, Dataset, Discussion forum, Event,
   Job posting, Local business, Movie, Organization, Product, Profile
   page, Q&A and more
+
+## S12209
+- title: Influencing your title links in Google Search
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/title-link
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: title link sources (title element, h1, og:title, prominent
+  text, anchors, WebSite data); no length limit; language and script
+  must match; boilerplate and half-empty titles; recrawl takes days to
+  weeks
+
+## S12210
+- title: Link best practices for Google
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/links-crawlable
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: only a elements with href are reliably crawled; JS-inserted
+  links fine if markup is right; empty alt or text gives no anchor;
+  image link uses alt as anchor; generic anchors poor
+
+## S12211
+- title: Build and submit a sitemap
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 50 MB or 50,000 URLs per sitemap; UTF-8; absolute URLs;
+  priority and changefreq ignored; lastmod used when consistently
+  verifiable; sitemap index files; robots.txt Sitemap line
+
+## S12212
+- title: Featured snippets and your website
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/featured-snippets
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: nosnippet blocks featured and regular snippets and wins
+  over data-nosnippet; shorter max-snippet lowers featured chance,
+  no guaranteed minimum
+
+## S12213
+- title: IndexNow documentation
+- publisher: IndexNow.org
+- url: https://www.indexnow.org/documentation
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: key of 8 to 128 characters hosted as a UTF-8 file; up to
+  10,000 URLs per POST; 200 on success; keyLocation limits scope to
+  the key file's folder
+
+## S12214
+- title: HTTP status codes, network and DNS errors, and Google Search
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/http-network-errors
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 401, 403, 404, 410 all mean not available; do not use 401
+  or 403 to limit crawling; new 404 pages not processed; soft 404

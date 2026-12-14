@@ -557,3 +557,36 @@ S reputable secondary, X practitioner or vendor.
 - retrieved: 2026-12-14
 - tier: P
 - supports: United Arab Emirates listed with AED as currency
+
+## S12211
+- title: Build and submit a sitemap
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 50 MB or 50,000 URLs per sitemap; UTF-8; absolute URLs;
+  priority and changefreq ignored; lastmod used when consistently
+  verifiable; sitemap index files; robots.txt Sitemap line
+
+## S12212
+- title: Featured snippets and your website
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/featured-snippets
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: nosnippet blocks featured and regular snippets and wins
+  over data-nosnippet; shorter max-snippet lowers featured chance,
+  no guaranteed minimum
+
+## S12213
+- title: IndexNow documentation
+- publisher: IndexNow.org
+- url: https://www.indexnow.org/documentation
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: key of 8 to 128 characters hosted as a UTF-8 file; up to
+  10,000 URLs per POST; 200 on success; keyLocation limits scope to
+  the key file's folder

@@ -68,3 +68,10 @@ field, tests fewer than three templates, or has no mobile run.
 
 Per template: field level (page or origin), lab causes, markup test
 result, Bing setup state, with dates.
+
+## IndexNow for Bing, as specified
+
+Host a UTF-8 key file (8 to 128 characters) at the host root; submit
+one URL by GET or up to 10,000 by POST; `200` means received. A key
+file in a subfolder covers only that folder's URLs [S12213]. Google
+does not use it; keep the sitemap as the base.

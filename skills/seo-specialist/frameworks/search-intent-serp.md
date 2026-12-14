@@ -53,6 +53,13 @@ out why a page does not rank. Do this before writing or optimising.
   official sources dominate. Build only if you can add practical
   steps and keep it updated; cite the authority.
 
+## Featured snippets: what you can and cannot do
+
+A page cannot be marked for a featured snippet. To opt out of it only,
+lower `max-snippet` step by step; Google gives no minimum length. To
+opt out of every snippet use `nosnippet`, which also beats
+`data-nosnippet` [S12212].
+
 ## Choosing the page type from what the results show
 
 - Mostly service or product pages (6 or more of the top 10):

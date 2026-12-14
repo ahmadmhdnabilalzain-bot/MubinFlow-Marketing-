@@ -14,6 +14,15 @@ page for each.
 - `nosnippet` blocks all snippets; `max-snippet` lowers the chance
   but gives no guarantee [S51].
 
+## Settings read today
+
+- `nosnippet` blocks featured and regular snippets, and beats
+  `data-nosnippet` if both are on the page [S12212].
+- To keep a regular snippet but drop the featured one, lower
+  `max-snippet` step by step. Google gives no minimum length and no
+  guarantee; the minimum varies by language and device [S12212].
+- Arabic and English queries have their own snippet sets; test both.
+
 ## Steps
 
 1. For each query, search in the UAE (VPN or location setting),
