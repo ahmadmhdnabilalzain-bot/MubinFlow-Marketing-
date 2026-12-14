@@ -115,3 +115,12 @@ Half a day to plan, plus the printer's answers.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+
+- Add or cut a whole signature: a page count that does not divide.
+  Misfit: padding with blank leaves, which wastes the stock.
+- Spine art left unsized until the printer writes a figure: always.
+  Misfit: a guessed spine from a formula.
+- Date against finish arithmetic: a client who wants both. Misfit: a
+  fixed budget with no float; the client chooses one.

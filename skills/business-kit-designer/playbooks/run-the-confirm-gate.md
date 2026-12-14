@@ -75,3 +75,12 @@ date read before acting.
 ## Effort
 
 One hour a round; the wait is the client's.
+
+## Choosing
+
+- Confirm digits in writing from the licence: a number "from the
+  website". Misfit: the website as proof.
+- Show only what is held today: a certificate in renewal. Misfit:
+  implying a pending one.
+- Route to compliance: emblem, flag, a ruler's image or a claim.
+  Misfit: deciding it ourselves.

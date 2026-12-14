@@ -106,3 +106,12 @@ Half a day.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+
+- Cut items and finish first: a halved budget. Misfit: cutting the
+  proof, the revision or the claim rules, which never move.
+- Keep the item that carries the idea: the card or box sticker. Misfit:
+  keeping the cheapest item that carries nothing.
+- Show the arithmetic of each and let the client choose: a client who
+  insists on everything. Misfit: deciding for them.
