@@ -10,6 +10,7 @@ const DEEPENED = [
   "frameworks/performance-budget.md", "playbooks/core-web-vitals.md",
   "frameworks/motion-design.md", "frameworks/3d-asset-rules.md",
   "frameworks/responsive-layout.md", "frameworks/accessibility-aa.md",
+  "frameworks/colour-tokens-oklch.md", "frameworks/html-css-foundations.md",
 ];
 
 test("1 deepened files carry Choosing, today's date and new sources", () => {
@@ -22,10 +23,10 @@ test("1 deepened files carry Choosing, today's date and new sources", () => {
   }
 });
 
-test("1 sources S12300 to S12312 are dated and cited", () => {
+test("1 sources S12300 to S12317 are dated and cited", () => {
   const src = read(join(PACK, "sources.md"));
   const all = DEEPENED.map((f) => read(join(PACK, f))).join("\n");
-  for (let n = 12300; n <= 12312; n++) {
+  for (let n = 12300; n <= 12317; n++) {
     const id = `S${n}`;
     const m = src.split(`## ${id}\n`)[1];
     assert.ok(m, `${id} missing`);

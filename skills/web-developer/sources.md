@@ -4823,3 +4823,48 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - tier: P
 - supports: container-type inline-size or size creates the context; container-
   name targets it; @container applies the rules
+## S12313
+- title: oklch() CSS function
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/oklch
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Baseline widely available since May 2023; absolute and relative
+  syntax, for example oklch(from var(--color) calc(l + 0.1) c h)
+## S12314
+- title: color-mix() CSS function
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/color-mix
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Baseline widely available since May 2023; mixes colours in a named
+  space such as oklab or srgb by given percentages
+## S12315
+- title: @layer CSS at-rule
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/@layer
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Baseline widely available since March 2022; layer order is
+  declared with a statement such as @layer a, b
+## S12316
+- title: :has() CSS pseudo-class
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/:has
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Baseline widely available since December 2023; takes the
+  specificity of its most specific argument
+## S12317
+- title: text-wrap CSS property
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/text-wrap
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: values wrap, nowrap, balance, pretty and stable; widely available
+  since March 2024 with some parts varying

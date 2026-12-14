@@ -32,7 +32,7 @@ Line format: `before>after path - what is missing`.
 - 1>1 frameworks/brand-and-art-direction.md - no Choosing; few sources
 - 2>2 frameworks/build-choice.md - no Choosing
 - 2>2 frameworks/colour-modes-and-status.md - no Choosing
-- 0>0 frameworks/colour-tokens-oklch.md - no Choosing; few sources; thin detail
+- 0>2 frameworks/colour-tokens-oklch.md - vendor table
 - 1>1 frameworks/consent-and-data-layer.md - no Choosing; few sources
 - 1>1 frameworks/consent-and-trust-design.md - no Choosing; few sources
 - 2>2 frameworks/cro-page-design.md - no Choosing
@@ -43,7 +43,7 @@ Line format: `before>after path - what is missing`.
 - 1>1 frameworks/gsap-to-open-map.md - no Choosing; few sources
 - 1>1 frameworks/gulf-commerce.md - no Choosing; few sources
 - 2>2 frameworks/headless-and-spa.md - no Choosing
-- 0>0 frameworks/html-css-foundations.md - no Choosing; few sources; thin detail
+- 0>2 frameworks/html-css-foundations.md - vendor table
 - 2>2 frameworks/media-and-fonts.md - no Choosing
 - 2>3 frameworks/motion-design.md - none
 - 1>1 frameworks/never-ship-may-bend.md - no Choosing; few sources
@@ -189,4 +189,4 @@ Line format: `before>after path - what is missing`.
 - 1>1 tools.md - no Choosing; no traps
 - 1>1 uae.md - no Choosing; no traps
 
-Still at 0 or 1 after D4: 110 files (lines above ending 0 or 1).
+Still at 0 or 1 after D4: 108 files (lines above ending 0 or 1).

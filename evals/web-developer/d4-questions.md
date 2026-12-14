@@ -223,3 +223,56 @@ Expected: Fluid `clamp()` where smooth change is enough; media query for the
   shell; container only with a fallback layout that still works. Check the
   client's analytics first.
 File: frameworks/responsive-layout.md
+
+## Colour and CSS foundations
+
+### Q25 [Expert]
+Write one CSS value that makes a lighter hover colour from `--brand` and
+keeps its hue. Where would it fail?
+
+Expected: `oklch(from var(--brand) calc(l + 0.1) c h)`. Fails in old
+  browsers, email clients and builder exports that do not read relative
+  colour; use fixed values there.
+File: frameworks/colour-tokens-oklch.md
+
+### Q26 [Selection]
+A brand has three colours and the client will hand the file to another
+agency. Hand-written ramps or derived relative colours?
+
+Expected: Hand-written oklch ramps: easy to review and hand over. Derived
+  tokens suit a design system with many states and a developer to own it.
+File: frameworks/colour-tokens-oklch.md
+
+### Q27 [Expert]
+Why mix tints in `oklab` and not `srgb`?
+
+Expected: Mixing in srgb greys the middle of two bright colours; oklab
+  keeps it lively and lightness even. `color-mix(in oklab, ...)`.
+File: frameworks/colour-tokens-oklch.md
+
+### Q28 [Expert]
+A WordPress plugin's CSS overrides your button style despite lower
+specificity on your side. What is the clean fix, and what trap remains?
+
+Expected: Declare `@layer` order and put the plugin CSS in a low layer so
+  your rules win without `!important`. Trap: unlayered rules beat layered
+  ones, so a stray unlayered sheet outranks everything.
+File: frameworks/html-css-foundations.md
+
+### Q29 [Selection]
+A five-section clinic landing page: Tailwind, plain CSS with layers, or a
+preprocessor?
+
+Expected: Plain CSS with layers: fewest moving parts. Tailwind suits a
+  developer-owned design system; a preprocessor only if the team already
+  uses one.
+File: frameworks/html-css-foundations.md
+
+### Q30 [Selection]
+You want balanced headings in English and Arabic. Which property, and what
+do you test?
+
+Expected: `text-wrap: balance` on headings only (`pretty` for body text);
+  test Arabic headings because line breaking differs by script; the page
+  must read the same if it is ignored.
+File: frameworks/html-css-foundations.md
