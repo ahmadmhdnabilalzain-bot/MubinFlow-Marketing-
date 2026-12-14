@@ -83,6 +83,8 @@ properties. Errors exit 1.
   font pair and its `size-adjust`.
 - [Fonts by register](fonts/choose-by-register.md): read when a brief
   names luxury, food, tech, government-style, playful or editorial.
+- [Google Fonts read](fonts/google-fonts-read.md): read when you need
+  the date of the licence and axes check, or the Reserved Font Name list.
 - [Spacing scale](space/spacing-scale.md): read when setting padding,
   margins, gaps and rhythm.
 - [Grids and widths](space/grids-and-widths.md): read when laying out

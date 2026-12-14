@@ -7,12 +7,14 @@ pairs are in [pairings](pairings-tested.md); picks by sector are in
 
 Verified: 2026-12-14
 
-30 families. Each one's METADATA.pb and OFL.txt were read in the Google
-Fonts repository [S3], and every file was downloaded and measured with
-fontTools: x and cap are ink heights of "x" and "H", alef is the ink
-height of ا (U+0627), line box is hhea ascent plus descent plus gap.
-All in em. "Fits" and "Fails" are judgment from rendering [judgment].
-A family marked Reserved Font Name must be renamed if you subset it [S2].
+30 families. Each one's METADATA.pb and OFL.txt were read in the Google Fonts
+repository [S3], read again on 2026-12-14 [S20700], and every file was
+downloaded and measured with fontTools: x and cap are ink heights of "x" and
+"H", alef is the ink height of ا (U+0627), line box is hhea ascent plus
+descent plus gap. All in em. "Fits" and "Fails" are judgment from rendering
+[judgment]. A family marked Reserved Font Name must be renamed if you subset
+it [S2]. Licence, axes and Reserved Font Name notices were re-read on
+2026-12-14 ([read](google-fonts-read.md)).
 
 - **Inter** · Rasmus Andersson · OFL 1.1 [S3]
   Variable: opsz 14–32, wght 100–900. Latin.

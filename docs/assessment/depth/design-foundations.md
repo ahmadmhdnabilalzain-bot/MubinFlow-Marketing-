@@ -43,3 +43,13 @@ Format: path, before -> after, note. `deepened` = rewritten in D6.
 
 Deepened: 17. Raised: 4. Still 0 or 1: 1.
 Still 0 or 1: SKILL.md
+
+D88 (fonts re-read 2026-12-14, S20700, S20701):
+2>3 skills/design-foundations/fonts/choose-by-register.md - read, dated
+2>3 skills/design-foundations/fonts/pairings-tested.md - 10 families measured
+2>3 skills/design-foundations/fonts/catalogue-arabic-sans.md - Cairo slnt fixed
+2>3 skills/design-foundations/fonts/catalogue-arabic-display-serif.md - read
+2>3 skills/design-foundations/fonts/catalogue-latin-sans.md - read
+2>3 skills/design-foundations/fonts/catalogue-latin-serif-display.md - read
+2>3 skills/design-foundations/fonts/licences-in-practice.md - read, dated
+0>3 skills/design-foundations/fonts/google-fonts-read.md - new
