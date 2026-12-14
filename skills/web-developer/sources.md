@@ -2149,3 +2149,419 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - retrieved: 2026-12-13
 - tier: P
 - supports: 4.5:1 text, 3:1 large text (18 point, 14 point bold)
+## S800
+- title: Optimize Largest Contentful Paint
+- publisher: web.dev (Google)
+- url: https://web.dev/articles/optimize-lcp
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: LCP subparts 40, under 10, 40, under 10 percent; discoverable
+## S801
+- title: Optimize resource loading with the Fetch Priority API
+- publisher: web.dev (Google)
+- url: https://web.dev/articles/fetch-priority
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: fetchpriority high and low; boosting the LCP image
+## S802
+- title: Interaction to Next Paint (INP)
+- publisher: web.dev (Google)
+- url: https://web.dev/articles/inp
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: INP bands 200 and 500 ms; all click, tap and key interactions
+## S803
+- title: Optimize Interaction to Next Paint
+- publisher: web.dev (Google)
+- url: https://web.dev/articles/optimize-inp
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: yield to the main thread; input delay, processing, presentation
+## S804
+- title: Optimize long tasks
+- publisher: web.dev (Google)
+- url: https://web.dev/articles/optimize-long-tasks
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: tasks over 50 ms are long; yielding
+## S805
+- title: Optimize Cumulative Layout Shift
+- publisher: web.dev (Google)
+- url: https://web.dev/articles/optimize-cls
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: font-display optional; size-adjust and overrides for fallbacks
+## S806
+- title: Best practices for fonts
+- publisher: web.dev (Google)
+- url: https://web.dev/articles/font-best-practices
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: preload ignores unicode-range; subsetting; crossorigin
+## S807
+- title: Preload critical assets to improve loading speed
+- publisher: web.dev (Google)
+- url: https://web.dev/articles/preload-critical-assets
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: when to preload; cost of over-preloading
+## S808
+- title: Browser-level image lazy loading for the web
+- publisher: web.dev (Google)
+- url: https://web.dev/articles/browser-level-image-lazy-loading
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: eager-load images in the first viewport
+## S809
+- title: The performance effects of too much lazy loading
+- publisher: web.dev (Google)
+- url: https://web.dev/articles/lcp-lazy-loading
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: lazy-loading the LCP image delays LCP
+## S810
+- title: Long animation frames API
+- publisher: Chrome for Developers
+- url: https://developer.chrome.com/docs/web-platform/long-animation-frames
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: LoAF shipped in Chrome 123; script attribution; renderStart
+## S811
+- title: web-vitals README, package version 6.2.3
+- publisher: GoogleChrome, read from the npm package
+- url: https://www.npmjs.com/package/web-vitals
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: attribution build; onLCP, onINP, onCLS; reportAllChanges
+## S812
+- title: OffscreenCanvas: speed up your canvas operations with a web worker
+- publisher: web.dev (Google)
+- url: https://web.dev/articles/offscreen-canvas
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: canvas in a worker; transferControlToOffscreen
+## S813
+- title: OffscreenCanvas
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvas
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: OffscreenCanvas API and use in workers
+## S814
+- title: size-adjust
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/size-adjust
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: scales all metrics of a face by a percentage
+## S815
+- title: font-display
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: swap and optional periods
+## S816
+- title: unicode-range
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/unicode-range
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: a face downloads only when its range is used
+## S817
+- title: prefers-reduced-motion
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: reduce value; user setting
+## S818
+- title: webglcontextlost event
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/webglcontextlost_event
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: context loss event; restore
+## S819
+- title: HTMLImageElement: fetchPriority property
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/API/HTMLImageElement/fetchPriority
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: the attribute on images
+## S820
+- title: NetworkInformation: saveData property
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/API/NetworkInformation/saveData
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: reduced data option; limited availability
+## S821
+- title: Navigator: deviceMemory property
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/API/Navigator/deviceMemory
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: rounded value; secure context; limited availability
+## S822
+- title: Scaling performance, React Three Fiber
+- publisher: pmndrs (React Three Fiber docs)
+- url: https://r3f.docs.pmnd.rs/advanced/scaling-performance
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: frameloop demand and invalidate; PerformanceMonitor; dpr
+## S823
+- title: Performance pitfalls, React Three Fiber
+- publisher: pmndrs (React Three Fiber docs)
+- url: https://r3f.docs.pmnd.rs/advanced/pitfalls
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: reuse geometries and materials; avoid setState in loops
+## S824
+- title: How to dispose of objects
+- publisher: three.js manual
+- url: https://threejs.org/manual/pages/how-to-dispose-of-objects.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: geometries, materials and textures hold GPU memory until disposed
+## S825
+- title: PerformanceMonitor, drei
+- publisher: pmndrs (drei docs)
+- url: https://drei.docs.pmnd.rs/performances/performance-monitor
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: average frame rate; onIncline and onDecline; flipflops
+## S826
+- title: Understand JavaScript SEO basics
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: crawl, render queue, links found in href
+## S827
+- title: Fix Search-related JavaScript problems
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/javascript/fix-search-javascript
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Googlebot does not support WebGL; feature detection
+## S828
+- title: Dynamic rendering as a workaround
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/javascript/dynamic-rendering
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: a workaround, not a recommended solution
+## S829
+- title: Intro to how structured data markup works
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: JSON-LD; required and recommended properties
+## S830
+- title: Local business structured data
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/structured-data/local-business
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: LocalBusiness JSON-LD example and properties
+## S831
+- title: Understanding Core Web Vitals and Google search results
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/core-web-vitals
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: good Core Web Vitals recommended for success in Search
+## S832
+- title: Making links crawlable
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/links-crawlable
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: anchor elements with href are crawled
+## S833
+- title: Fix lazy-loaded content
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/javascript/lazy-loading
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: content must load when visible in the viewport
+## S834
+- title: Menu
+- publisher: schema.org
+- url: https://schema.org/Menu
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Menu, hasMenuSection, hasMenuItem
+## S835
+- title: Understanding SC 2.2.2: Pause, Stop, Hide
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: moving content over five seconds needs a mechanism to pause
+## S836
+- title: Understanding SC 2.3.1: Three Flashes or Below Threshold
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: no more than three flashes in one second
+## S837
+- title: Understanding SC 2.3.3: Animation from Interactions
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: motion animation from interaction can be disabled
+## S838
+- title: Understanding SC 2.1.1: Keyboard
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: all functionality by keyboard
+## S839
+- title: Understanding SC 1.1.1: Non-text Content
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: text alternative for non-text content
+## S840
+- title: Button pattern
+- publisher: W3C WAI-ARIA Authoring Practices Guide
+- url: https://www.w3.org/WAI/ARIA/apg/patterns/button/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: toggle button: aria-pressed; the label does not change with state
+## S841
+- title: 100 Three.js tips
+- publisher: Utsubo (studio write-up)
+- url: https://www.utsubo.com/blog/threejs-best-practices-100-tips
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: budget about 100 draw calls on mobile; WebGPU renderer notes; r186
+## S842
+- title: Best practices for measuring Web Vitals in the field
+- publisher: web.dev (Google)
+- url: https://web.dev/articles/vitals-field-measurement-best-practices
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: 75th percentile; sendBeacon; visibilitychange
+## S843
+- title: content-visibility: the CSS property that boosts rendering
+- publisher: web.dev (Google)
+- url: https://web.dev/articles/content-visibility
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: skip rendering of off-screen content; contain-intrinsic-size
+## S844
+- title: Replace animated GIFs with video for faster page loads
+- publisher: web.dev (Google)
+- url: https://web.dev/articles/replace-gifs-with-videos
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: video is smaller than an animated image
+## S845
+- title: Autoplay policy changes
+- publisher: Chrome for Developers
+- url: https://developer.chrome.com/blog/autoplay
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: muted autoplay is always allowed
+## S846
+- title: Capsize
+- publisher: SEEK (Capsize docs)
+- url: https://seek-oss.github.io/capsize/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: font metrics and fallback sizing
+## S847
+- title: Largest Contentful Paint (LCP)
+- publisher: web.dev (Google)
+- url: https://web.dev/articles/lcp
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: excluded: full-viewport elements and low-entropy placeholder images
+## S848
+- title: npm registry package metadata and licence files
+- publisher: npm, Inc. registry
+- url: https://registry.npmjs.org/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: package versions, licence fields, modified times, licence files
+## S849
+- title: MenuItem
+- publisher: schema.org
+- url: https://schema.org/MenuItem
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: MenuItem with offers and suitableForDiet
+## S850
+- title: Understanding SC 2.5.7: Dragging Movements
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: a single-pointer alternative to dragging
+## S851
+- title: Understanding SC 2.5.8: Target Size (Minimum)
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: targets at least 24 by 24 CSS pixels

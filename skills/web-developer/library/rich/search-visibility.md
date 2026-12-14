@@ -1,12 +1,11 @@
 # Rich sites: search, server rendering and crawlable content
 
-Use when a page's main experience is a 3D scene, a scroll story or a
-single-page app, and the business needs to be found: the restaurant
-whose menu is a rotating scene, the workshop whose configurator is the
-site. It extends [structured data and redirects](
-structured-data-redirects.md) (schema, hreflang) and [headless and
-SPA](headless-and-spa.md) (framework choice); it adds what to do about
-the canvas.
+Use when a page's main experience is a 3D scene, a scroll story or a single-page
+app, and the business needs to be found: the restaurant whose menu is a rotating
+scene, the workshop whose configurator is the site. It extends [structured data
+and redirects](../../frameworks/structured-data-redirects.md) (schema, hreflang)
+and [headless and SPA](../../frameworks/headless-and-spa.md) (framework choice);
+it adds what to do about the canvas.
 
 Decision rule: search sees the HTML, not the scene. Everything a
 visitor needs to decide (what, where, how much, how to buy) is text
@@ -14,11 +13,11 @@ in the first response, on its own URL, with the scene as an addition.
 If deleting the canvas leaves a page that sells, the page will rank;
 if not, it will not, whatever the scene looks like.
 
-Verified: 2026-12-13. Built and run here: a prerendered menu (a small
-Node script writing one HTML file per dish), fetched with no script
-and then opened in Chromium; a React shell rendered on the server.
-This pack does not claim a ranking result; no page was submitted to
-any search engine. Ranking is not promised to clients.
+Verified: 2026-12-13. Built and run here: a prerendered menu (a small Node
+script writing one HTML file per dish), fetched with no script and then opened
+with Playwright in Chromium; a React shell rendered on the server. This pack
+does not claim a ranking result; no page was submitted to any search engine.
+Ranking is not promised to clients.
 
 ## 1. What a crawler gets
 
@@ -71,12 +70,11 @@ separate page. [S826]
 
 ## 3. Server rendering a framework scene
 
-Render the shell on the server and mount the scene on the client.
-Built with React 19, `react-dom/server` and R3F 9.8: the server
-returned 239 bytes (section, poster `img`, `h1`), no canvas; the client
-hydrated with no mismatch error; the scene chunk loaded after
-hydration when the hero was visible ([loading order](
-rich-loading-order.md), section 4).
+Render the shell on the server and mount the scene on the client. Built with
+React 19, `react-dom/server` and R3F 9.8: the server returned 239 bytes
+(section, poster `img`, `h1`), no canvas; the client hydrated with no mismatch
+error; the scene chunk loaded after hydration when the hero was visible
+([loading order](loading-order.md), section 4).
 
 Rules:
 1. The scene component is client-only: a lazy import behind a visibility
@@ -99,7 +97,7 @@ is empty to the first fetch.
 
 JSON-LD is Google's recommended format. [S829] Use the type that fits:
 `Restaurant` with `hasMenu` and `Menu`, `MenuSection`, `MenuItem`
-and `offers` for a menu (schema.org types); `LocalBusiness` or a
+and `offers` for a menu (schema.org types [S834][S849]); `LocalBusiness` or a
 subtype such as `AutoRepair` or `BikeStore` for a workshop. [S830]
 Required properties must be present; supply fewer, accurate ones
 rather than many guesses. [S829]
@@ -108,7 +106,7 @@ Built: the menu JSON-LD parsed on all four pages with `Restaurant`,
 `addressCountry: "AE"`, a `Menu` with one section and three items,
 each with an `Offer` in AED; the workshop page parsed with
 `AutoRepair`, address and hours. The checker in
-[`scripts/rich-site-check.mjs`](scripts/rich-site-check.mjs) parses the
+[`scripts/rich-site-check.mjs`](../../scripts/rich-site-check.mjs) parses the
 JSON-LD blocks and fails a page that has none, or one that does not
 parse.
 
@@ -127,20 +125,20 @@ changes; generate the markup from the same data as the page.
   A hero loop video gets no markup of its own.
 - The headline is HTML text, not a texture. If it appears in the scene
   too, the scene copy is `aria-hidden`.
-- Core Web Vitals are part of Google's page experience advice; Google
-  recommends good values for success in Search. [S831] The metrics
-  are in [performance budget](performance-budget.md); the rich-site
-  method is in [loading order](rich-loading-order.md).
+- - Core Web Vitals are part of Google's page experience advice; Google
+  recommends good values for success in Search. [S831] The metrics are in
+  [performance budget](../../frameworks/performance-budget.md); the rich-site
+  method is in [loading order](loading-order.md).
 
 ## 6. Two languages
 
 Each language has its own URLs and `lang`/`dir` attributes, linked with
-`hreflang` alternates ([structured data and redirects](
-structured-data-redirects.md)). Arabic content in the scene is repeated
-in HTML on the Arabic URL ([scene fallbacks](
-scene-fallbacks-and-rtl.md)). Built: the menu list carried Arabic dish
-names inside `lang="ar" dir="rtl"` spans next to the English names.
-Trap: a language switch that only changes the scene's text and keeps one
+`hreflang` alternates ([structured data and
+redirects](../../frameworks/structured-data-redirects.md)). Arabic content in
+the scene is repeated in HTML on the Arabic URL ([scene
+fallbacks](../../frameworks/scene-fallbacks-and-rtl.md)). Built: the menu list
+carried Arabic dish names inside `lang="ar" dir="rtl"` spans next to the English
+names. Trap: a language switch that only changes the scene's text and keeps one
 URL.
 
 ## 7. Check before launch
@@ -165,8 +163,8 @@ URL.
 
 ## Related
 
-[Structured data and redirects](structured-data-redirects.md),
-[headless and SPA](headless-and-spa.md),
-[loading order](rich-loading-order.md),
-[accessibility of 3D and motion](rich-accessibility-3d-motion.md),
-[UAE specifics](../uae.md).
+[Structured data and redirects](../../frameworks/structured-data-redirects.md),
+[headless and SPA](../../frameworks/headless-and-spa.md),
+[loading order](loading-order.md),
+[accessibility of 3D and motion](accessibility-3d-motion.md),
+[UAE specifics](../../uae.md).

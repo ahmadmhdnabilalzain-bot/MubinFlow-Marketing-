@@ -243,3 +243,4 @@ Templates, examples, checklists, reference:
 - [UAE specifics](uae.md): read for Arabic, phones, VAT, .ae.
 - [Tools](tools.md): read to check what a tool can do.
 - [Sources](sources.md): read when tracing any tag [S..].
+- [Rich sites](w4-index.md) [files](library/rich/index.md) [repos](repos-w4.md)

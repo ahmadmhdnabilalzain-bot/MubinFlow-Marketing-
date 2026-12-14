@@ -1,11 +1,11 @@
 # Rich sites: threads, GPU and memory budgets, phones
 
-Use when a scene or animation costs main-thread time, when a heavy
-page must hold on a mid-range phone, or when a budget for pixels,
-draw calls and texture memory has to be written before building. It
-extends [scroll and frame budgets](scroll-and-frame-budgets.md) (the
-trace and the five-line budget); the ladder is in [scene fallbacks](
-scene-fallbacks-and-rtl.md).
+Use when a scene or animation costs main-thread time, when a heavy page must
+hold on a mid-range phone, or when a budget for pixels, draw calls and texture
+memory has to be written before building. It extends [scroll and frame
+budgets](../../frameworks/scroll-and-frame-budgets.md) (the trace and the
+five-line budget); the ladder is in [scene
+fallbacks](../../frameworks/scene-fallbacks-and-rtl.md).
 
 Decision rule: a frame is paid for in three places: main-thread script,
 GPU fill (pixels drawn) and GPU memory (what stays resident). Name
@@ -35,18 +35,18 @@ count: ratio 3 drew nine times the pixels of ratio 1. A real GPU is far
 faster, but fill-bound scenes (full-screen shaders, large transparent
 layers, post-processing) scale the same way.
 
-Default: `renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5))` on
-the mid tier and 2 on the flagship tier (the tiers are in [scene
-fallbacks](scene-fallbacks-and-rtl.md)); in R3F `dpr={[1, 1.5]}`.
-Depart: a product viewer where a visitor zooms on a surface may go to
-2 while idle and drop to 1.5 while the model moves. Trap: reading the
-device's ratio and drawing at it; phones report 3. [S822]
+Default: `renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5))` on the mid
+tier and 2 on the flagship tier (the tiers are in [scene
+fallbacks](../../frameworks/scene-fallbacks-and-rtl.md)); in R3F `dpr={[1,
+1.5]}`. Depart: a product viewer where a visitor zooms on a surface may go to 2
+while idle and drop to 1.5 while the model moves. Trap: reading the device's
+ratio and drawing at it; phones report 3. [S822]
 
 Adapt at run time: `PerformanceMonitor` from drei averages the frame
 rate and calls `onDecline` and `onIncline`; lower `dpr` or switch off
 post-processing in `onDecline`. [S825] Give it a floor so it cannot
 flip-flop (its `flipflops` option). Built here only as the frame
-sample in [loading order](rich-loading-order.md): median above 33 ms
+sample in [loading order](loading-order.md): median above 33 ms
 in the first second disposes the scene.
 
 ## 2. On-demand rendering
@@ -121,7 +121,7 @@ Rules without code (not built here; [judgment]):
 - Keep the poster as the fallback: a worker that fails to start must
   leave the poster, not a blank block.
 - `@react-three/offscreen` (MIT, version 0.0.8) packages the idea for
-  R3F; study it, version 0.0.x moves ([repos](repos-w4.md)).
+  R3F; study it, version 0.0.x moves ([repos](../../repos-w4.md)).
 
 Trap: a worker hides main-thread cost from the trace you read; read
 the worker's own thread in the trace. [S813]
@@ -146,18 +146,18 @@ The 100-call figure matches published three.js guidance for mobile.
 geometries; built: the knot scene showed 1 call, 7,680 triangles, 1
 geometry; JS heap 5 to 7 MB.
 
-Texture memory is arithmetic, not a guess: bytes are width times
-height times 4 for RGBA, and a full mip chain adds a third. A 2048
-square RGBA texture holds about 22 MB; a 4096 square about 89 MB; ten
-of those is the whole mid-tier budget. GPU-compressed textures (KTX2
-with Basis, W1) stay small on the GPU; a PNG or JPEG decodes to full
-RGBA there whatever its file size. The checker in
-[`scripts/rich-site-check.mjs`](scripts/rich-site-check.mjs) does this
-sum from a manifest and fails a scene over its tier.
+Texture memory is arithmetic, not a guess: bytes are width times height times 4
+for RGBA, and a full mip chain adds a third. A 2048 square RGBA texture holds
+21.3 MiB (mebibytes of 1,048,576 bytes) with its mips; a 4096 square holds 85.3
+MiB, nearly the whole mid-tier budget. GPU-compressed textures (KTX2 with Basis,
+W1) stay small on the GPU; a PNG or JPEG decodes to full RGBA there whatever its
+file size. The checker in
+[`scripts/rich-site-check.mjs`](../../scripts/rich-site-check.mjs) does this sum
+from a manifest and fails a scene over its tier.
 
 Decision rule: write the tier row in the build file; a scene over it
 drops the largest item, not a random one. Trap: judging by file size.
-A 300 KB JPEG at 4096 square is 89 MB resident.
+A 300 KB JPEG at 4096 square is 85.3 MiB resident.
 
 ## 6. Context loss and memory pressure
 
@@ -182,15 +182,15 @@ the old; the second visit loses the context.
 
 ## 7. Phone checks before launch
 
-1. A trace on a real mid-range phone for the heaviest scene ([scroll
-   and frame budgets](scroll-and-frame-budgets.md)); none held: label
-   it "throttled profile, not a phone".
+1. 1. A trace on a real mid-range phone for the heaviest scene ([scroll and
+   frame budgets](../../frameworks/scroll-and-frame-budgets.md)); none held:
+   label it "throttled profile, not a phone".
 2. Ten minutes of use, five route changes: memory flat in the browser's
    task manager; no lost context.
 3. Warm the phone: a scene that runs 60 frames a second for 20 s and
    then 30 is a thermal problem; lower the ratio or the load.
 4. Low-power mode and a data saver set: the page reaches the poster
-   rung ([loading order](rich-loading-order.md)).
+   rung ([loading order](loading-order.md)).
 
 ## Failure modes
 
@@ -202,8 +202,8 @@ the old; the second visit loses the context.
 
 ## Related
 
-[Scroll and frame budgets](scroll-and-frame-budgets.md),
-[scene fallbacks](scene-fallbacks-and-rtl.md),
-[3D asset rules](3d-asset-rules.md),
-[loading order](rich-loading-order.md),
-[field measurement](rich-field-measurement.md).
+[Scroll and frame budgets](../../frameworks/scroll-and-frame-budgets.md),
+[scene fallbacks](../../frameworks/scene-fallbacks-and-rtl.md),
+[3D asset rules](../../frameworks/3d-asset-rules.md),
+[loading order](loading-order.md),
+[field measurement](field-measurement.md).

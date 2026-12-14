@@ -1,11 +1,12 @@
 # Rich sites: keyboard, screen readers and reduced motion for 3D
 
-Use when a page has a canvas a visitor can act on (rotate, pick a
-part, choose a colour), an autoplaying scene, or scroll-driven motion.
-It extends [accessible design](accessible-design.md) and
-[accessibility AA](accessibility-aa.md) (the general checks) and the
-reduced-motion list in [scene fallbacks](scene-fallbacks-and-rtl.md);
-it adds the rules that are specific to a canvas.
+Use when a page has a canvas a visitor can act on (rotate, pick a part, choose a
+colour), an autoplaying scene, or scroll-driven motion. It extends [accessible
+design](../../frameworks/accessible-design.md) and [accessibility
+AA](../../frameworks/accessibility-aa.md) (the general checks) and the
+reduced-motion list in [scene
+fallbacks](../../frameworks/scene-fallbacks-and-rtl.md); it adds the rules that
+are specific to a canvas.
 
 Decision rule: a canvas is a picture, never a control. Every action the
 canvas offers exists as an HTML control that works by keyboard, has a
@@ -69,7 +70,9 @@ Rules:
    `role="status"` element, polite, text replaced on change, never
    written every frame.
 
-Depart: a game-like experience where dragging is the point may keep
+Default: native controls (radio group, button, select, range input) with
+the browser's own keyboard behaviour; a custom widget needs a reason and
+a test. Depart: a game-like experience where dragging is the point may keep
 drag, as long as the same result has a button path. Trap: a custom
 keyboard handler on the canvas (`keydown` on `<canvas tabindex=0>`)
 that captures arrows the page needs for scrolling.
@@ -101,7 +104,7 @@ Built (same configurator, one key press on "Rotate right"): without the
 preference the model eased towards 30 degrees (0.256, 0.309, 0.352
 radians in the first three frames, 0.522 at rest); with it, 0.524
 (30 degrees) in the first frame and nothing after. The hero tier
-([loading order](rich-loading-order.md)) went to the poster rung.
+([loading order](loading-order.md)) went to the poster rung.
 
 Rules:
 1. Reduced motion removes autoplay camera moves, parallax, scroll
@@ -125,7 +128,7 @@ setting mid-visit still gets the old behaviour. Listen for `change`.
 
 - One landmark `main`, one `h1`, headings in order; the scene sits
   inside `main`.
-- The poster has an `alt` ([search](rich-search-visibility.md),
+- The poster has an `alt` ([search](search-visibility.md),
   section 5); the live canvas replaces it by `role="img"` with a label,
   not by a second image name.
 - Announce results, not frames: "Showing Knafeh" (menu), "Colour Teal,
@@ -156,7 +159,7 @@ number is only that audit; it is not a conformance claim.
 3. Emulate `reducedMotion: 'reduce'` and screenshot or sample the
    model; confirm no easing and the poster rung.
 4. Lighthouse accessibility audits and an axe run on each template; fix
-   what they list (axe-core is MPL-2.0; see [repos](repos-w4.md)).
+   what they list (axe-core is MPL-2.0; see [repos](../../repos-w4.md)).
 5. Real screen reader pass on a real device (VoiceOver, TalkBack,
    NVDA) before a client launch; here none was run, so write "not
    run" in the `qa-report`.
@@ -173,8 +176,8 @@ number is only that audit; it is not a conformance claim.
 
 ## Related
 
-[Accessible design](accessible-design.md),
-[accessibility AA](accessibility-aa.md),
-[scene fallbacks](scene-fallbacks-and-rtl.md),
-[search visibility](rich-search-visibility.md),
-[field measurement](rich-field-measurement.md).
+[Accessible design](../../frameworks/accessible-design.md),
+[accessibility AA](../../frameworks/accessibility-aa.md),
+[scene fallbacks](../../frameworks/scene-fallbacks-and-rtl.md),
+[search visibility](search-visibility.md),
+[field measurement](field-measurement.md).

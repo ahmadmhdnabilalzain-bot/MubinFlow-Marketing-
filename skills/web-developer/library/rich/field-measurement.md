@@ -1,11 +1,11 @@
 # Rich sites: measuring frame rate and interaction delay in the field
 
-Use when a 3D or motion-heavy page goes live, when the lab says one
-thing and visitors another, or when a client asks "is it fast for real
-people". It extends [performance budget](performance-budget.md) (the
-thresholds and the lab-against-field rule) and [scroll and frame
-budgets](scroll-and-frame-budgets.md) (reading a trace); it adds what a
-page with a canvas needs on top.
+Use when a 3D or motion-heavy page goes live, when the lab says one thing and
+visitors another, or when a client asks "is it fast for real people". It extends
+[performance budget](../../frameworks/performance-budget.md) (the thresholds and
+the lab-against-field rule) and [scroll and frame
+budgets](../../frameworks/scroll-and-frame-budgets.md) (reading a trace); it
+adds what a page with a canvas needs on top.
 
 Decision rule: a rich page ships with a field beacon that reports, per
 visit, the three Core Web Vitals with their blame, the long frames, the
@@ -82,11 +82,10 @@ and the invoker `event-listener` at 350 ms; 45 frames a second and 2
 slow frames. Without the sent guard the first run sent two beacons.
 The collector was ten lines of Node writing the body to a file.
 
-Decision rule: one beacon per visit, no identifiers, no text the
-visitor typed, no cookies. Send it only where the consent design
-allows measurement ([consent and data layer](consent-and-data-layer.md)).
-Trap: sending on `unload`; it is skipped on phones and breaks the
-back-forward cache. [S842]
+Decision rule: one beacon per visit, no identifiers, no text the visitor typed,
+no cookies. Send it only where the consent design allows measurement ([consent
+and data layer](../../frameworks/consent-and-data-layer.md)). Trap: sending on
+`unload`; it is skipped on phones and breaks the back-forward cache. [S842]
 
 ## 2. Tap to next frame on a canvas
 
@@ -120,9 +119,9 @@ a canvas with no tap targets (an ambient loop) needs neither.
   visits under 30 means one device class is failing; split by
   `deviceMemory` and `hardwareConcurrency` where the browser gives
   them (Chromium only; absent means unknown, never "low"). [S821]
-- **Long frames**: group `loaf[].s` by script URL. The top script is
-  the next fix. A vendor script on top is a [vendor control](
-  ../playbooks/vendor-control-slow-interaction.md) case.
+- - **Long frames**: group `loaf[].s` by script URL. The top script is the next
+  fix. A vendor script on top is a [vendor
+  control](../../playbooks/vendor-control-slow-interaction.md) case.
 - **Who got what**: the share on each rung is a result in itself. A
   scene rung under half the visits on a site sold on its 3D is a
   finding for the client.
@@ -153,7 +152,7 @@ slowdown, not what a phone with a GPU does. Rules:
    100). The field decides.
 
 Lighthouse CI (`@lhci/cli`, Apache-2.0) runs the same audits on every
-build with assertions; use it for the gate ([repos](repos-w4.md)).
+build with assertions; use it for the gate ([repos](../../repos-w4.md)).
 
 ## 5. Shader compile and first frame
 
@@ -175,7 +174,7 @@ configurator; compile the visible set and the first likely change.
 - Scene-rung share falling after a release: a new asset or script moved
   devices down the ladder. Roll back the asset first.
 - Context-loss events (count `webglcontextlost`): any rise is a
-  memory regression ([threads and budgets](rich-threads-and-budgets.md)).
+  memory regression ([threads and budgets](threads-and-budgets.md)).
 - `fps` median under 40 on a rung: lower that rung's pixel ratio.
 
 ## Failure modes
@@ -188,8 +187,8 @@ configurator; compile the visible set and the first likely change.
 
 ## Related
 
-[Performance budget](performance-budget.md),
-[scroll and frame budgets](scroll-and-frame-budgets.md),
-[loading order](rich-loading-order.md),
-[threads and budgets](rich-threads-and-budgets.md),
-[consent and data layer](consent-and-data-layer.md).
+[Performance budget](../../frameworks/performance-budget.md),
+[scroll and frame budgets](../../frameworks/scroll-and-frame-budgets.md),
+[loading order](loading-order.md),
+[threads and budgets](threads-and-budgets.md),
+[consent and data layer](../../frameworks/consent-and-data-layer.md).

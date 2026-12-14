@@ -1,9 +1,9 @@
 # Rich sites: loading order, splitting, posters and priority
 
-Use before building any page with a 3D scene, a scroll scene, a video
-hero or heavy motion, and when such a page has a slow LCP. It extends
-[scroll and frame budgets](scroll-and-frame-budgets.md) (the budget and
-the ladder) and [scene fallbacks](scene-fallbacks-and-rtl.md) (the
+Use before building any page with a 3D scene, a scroll scene, a video hero or
+heavy motion, and when such a page has a slow LCP. It extends [scroll and frame
+budgets](../../frameworks/scroll-and-frame-budgets.md) (the budget and the
+ladder) and [scene fallbacks](../../frameworks/scene-fallbacks-and-rtl.md) (the
 rungs); it does not repeat them.
 
 Decision rule: the page is useful and painted before any scene code is
@@ -53,7 +53,7 @@ Decision rule: split LCP into time to first byte (about 40 percent),
 resource load delay (under 10), resource load duration (about 40) and
 element render delay (under 10) and fix the largest part first. [S800]
 Default: make the headline paint early (section 6 of
-[fonts](rich-fonts-arabic-english.md)) and keep the poster small.
+[fonts](fonts-arabic-english.md)) and keep the poster small.
 Depart when the report shows the image: then section 3 applies.
 Trap: tuning a poster for LCP when the browser is timing the headline.
 
@@ -157,14 +157,14 @@ WebP, 8.2 KB. Rules:
 
 1. Serve AVIF with a WebP fallback in `<picture>`; JPEG last. Cap
    the poster at 90 KB for phone width. The existing weight is in
-   [performance budget](performance-budget.md).
+   [performance budget](../../frameworks/performance-budget.md).
 2. Render the poster from frame zero of the scene (same camera, same
    light), so the swap to the live canvas does not jump. Cross-fade
    with opacity only; with reduced motion, no fade.
 3. Set `width` and `height` on the `img` so no layout shift follows.
 4. A canvas starts `hidden` with a fixed size in CSS; the live scene
    replaces the poster only after the first frame time is measured
-   under 33 ms (see [field measurement](rich-field-measurement.md)).
+   under 33 ms (see [field measurement](field-measurement.md)).
 5. Keep the poster in the DOM under the canvas. If the context is
    lost, remove the canvas and the poster is already there.
 
@@ -175,15 +175,14 @@ measures it. [S847]
 
 ## 7. The video tier
 
-Built: tier `loop` created a `<video>` after `load` with a WebM source
-first and MP4 second, `muted`, `loop`, `playsinline`, `autoplay`; it
-was requested at 495 ms with LCP at 292 ms, and played. Muted
-autoplay is always allowed in Chrome. [S845] A 4 s, 960 by 540 test
-clip was 240 KB as H.264 (CRF 32) and 467 KB as VP9 at CRF 40 with a
-zero bitrate cap; the codec ranking depends on the footage, so encode
-both and ship what is smaller at equal quality. The 1.5 MB cap is in
-[scene fallbacks](scene-fallbacks-and-rtl.md); the encode settings are
-in the FFmpeg pack. Replacing an animated image with video is the
+Built: tier `loop` created a `<video>` after `load` with a WebM source first and
+MP4 second, `muted`, `loop`, `playsinline`, `autoplay`; it was requested at 495
+ms with LCP at 292 ms, and played. Muted autoplay is always allowed in Chrome.
+[S845] A 4 s, 960 by 540 test clip was 240 KB as H.264 (CRF 32) and 467 KB as
+VP9 at CRF 40 with a zero bitrate cap; the codec ranking depends on the footage,
+so encode both and ship what is smaller at equal quality. The 1.5 MB cap is in
+[scene fallbacks](../../frameworks/scene-fallbacks-and-rtl.md); the encode
+settings are in the FFmpeg pack. Replacing an animated image with video is the
 usual large saving. [S844]
 
 Trap: `preload="auto"` on a below-the-fold video; use `preload="none"`
@@ -201,6 +200,37 @@ and set the source on approach.
 - Images below the fold: `loading="lazy"` and `decoding="async"`.
   [S808]
 
+## 9. Choosing the rung at load
+
+Decide by capability, cheapest test first, and never by user agent
+alone. Built (`tier.js`, about 20 lines):
+
+```js
+export function pickTier(w = window, nav = navigator) {
+  const reduce = w.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const saveData = !!nav.connection?.saveData;          // [S820]
+  if (reduce || saveData) return 'poster';              // [S817]
+  const mem = nav.deviceMemory ?? 4;                    // [S821]
+  const cores = nav.hardwareConcurrency ?? 4;
+  if (mem < 4 || cores < 4) return 'reduced';
+  return 'scene';
+}
+```
+
+`saveData` and `deviceMemory` exist in Chromium browsers only [S820][S821];
+an absent value means unknown, so the defaults above assume a mid device and the
+frame probe corrects the guess. Do not probe WebGL with a throwaway
+context: create the canvas context once, test it, and hand the same
+context to the renderer (`new WebGLRenderer({ canvas, context })`). If
+it is null, go to the loop rung before any scene code is requested.
+
+Built, four runs: reduced motion on gave the poster rung and no scene request;
+data saver on gave the poster rung and no scene request; WebGL disabled gave the
+loop rung and no three.js request; a normal run gave the scene. A version that
+tried the context inside the scene module, and one that injected module preloads
+before the probe, each requested three.js on a device with no WebGL; the order
+"probe, then preload, then import" did not.
+
 ## Failure modes
 
 - A scene import in the first script; scene bytes ahead of the poster.
@@ -212,10 +242,10 @@ and set the source on approach.
 
 ## Related
 
-[Scroll and frame budgets](scroll-and-frame-budgets.md),
-[scene fallbacks](scene-fallbacks-and-rtl.md),
-[performance budget](performance-budget.md),
-[media and fonts](media-and-fonts.md),
-[video-led pages](video-led-pages.md),
-[rich-site fonts](rich-fonts-arabic-english.md),
-[threads and budgets](rich-threads-and-budgets.md).
+[Scroll and frame budgets](../../frameworks/scroll-and-frame-budgets.md),
+[scene fallbacks](../../frameworks/scene-fallbacks-and-rtl.md),
+[performance budget](../../frameworks/performance-budget.md),
+[media and fonts](../../frameworks/media-and-fonts.md),
+[video-led pages](../../frameworks/video-led-pages.md),
+[rich-site fonts](fonts-arabic-english.md),
+[threads and budgets](threads-and-budgets.md).

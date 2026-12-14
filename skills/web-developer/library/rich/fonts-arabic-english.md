@@ -1,10 +1,11 @@
 # Rich sites: font loading for Arabic and English
 
-Use when a page has Arabic, English or both, a large display headline,
-text drawn on a canvas for a 3D scene, or a layout shift near the
-headline. It extends [media and fonts](media-and-fonts.md) (formats,
-licences) and the Arabic rules in [scene fallbacks](
-scene-fallbacks-and-rtl.md); it does not repeat them.
+Use when a page has Arabic, English or both, a large display headline, text
+drawn on a canvas for a 3D scene, or a layout shift near the headline. It
+extends [media and fonts](../../frameworks/media-and-fonts.md) (formats,
+licences) and the Arabic rules in [scene
+fallbacks](../../frameworks/scene-fallbacks-and-rtl.md); it does not repeat
+them.
 
 Decision rule: the headline must paint in a readable face at once and
 must not move when the real face arrives. Choose the cheapest way to
@@ -143,8 +144,8 @@ launch and write "emulated, not a device" where it was. [judgment]
 ## 5. Text inside a 3D scene
 
 Words in a scene are a 2D canvas uploaded as a texture ([scene
-fallbacks](scene-fallbacks-and-rtl.md)). The face must be loaded before
-the first draw, or the texture bakes the fallback.
+fallbacks](../../frameworks/scene-fallbacks-and-rtl.md)). The face must be
+loaded before the first draw, or the texture bakes the fallback.
 
 ```js
 const t = 'ورشة دبي للدراجات والسيارات';
@@ -171,7 +172,7 @@ word, so joining is kept.
 4. Everything else in the family loads after `load`.
 
 This is what decides LCP on a full-bleed hero, because the viewport
-covering poster is not counted ([loading order](rich-loading-order.md),
+covering poster is not counted ([loading order](loading-order.md),
 section 2). Depart when the headline is part of the scene and not
 HTML: it must still exist as HTML for readers and search.
 
@@ -196,8 +197,8 @@ HTML: it must still exist as HTML for readers and search.
 
 ## Related
 
-[Media and fonts](media-and-fonts.md),
-[scene fallbacks and RTL](scene-fallbacks-and-rtl.md),
-[loading order](rich-loading-order.md),
-[performance budget](performance-budget.md),
-[Arabic editor pack](../../arabic-editor/SKILL.md) for the words.
+[Media and fonts](../../frameworks/media-and-fonts.md),
+[scene fallbacks and RTL](../../frameworks/scene-fallbacks-and-rtl.md),
+[loading order](loading-order.md),
+[performance budget](../../frameworks/performance-budget.md),
+Arabic editor pack for the words.
