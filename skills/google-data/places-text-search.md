@@ -1,6 +1,6 @@
 # Places Text Search (New)
 
-Verified: 2026-12-10
+Verified: 2026-12-10; request fields re-read 2026-12-14 [S14307]
 
 ## Use this when
 
@@ -110,6 +110,48 @@ first price tier) [S4][S6]. If the aim is only a candidate list,
 drop the rating fields: `places.id,places.displayName` is Pro
 (USD 32 per 1,000) and `places.id` alone is free and unlimited
 [S6].
+
+## Read again on 2026-12-14
+
+Every parameter above matched Google's page today [S14307]. Points the
+page makes that this file did not yet state:
+- With neither `locationBias` nor `locationRestriction`, the API
+  biases by the caller's IP address. A server in Frankfurt then
+  biases "pharmacy" toward Germany. Always send one of the two, or
+  put the area in the words [S14307].
+- An explicit place in `textQuery` ("Market in Barcelona") overrides
+  `locationBias`; the bias is ignored [S14307]. Do not count on a
+  bias to move a query that already names a place.
+- `locationRestriction` takes a rectangle only; `locationBias` takes a
+  rectangle or a circle [S14307].
+- `pageSize` replaces `maxResultCount`; 0 or unset gives 20, and above
+  20 is cut to 20 [S14307].
+- `priceLevels` drops places of unsupported types when set; places
+  with no hours are dropped by `openNow` [S14307]. A strict filter
+  may leave fewer than 20 on a page; check before paging [judgment].
+
+## Choosing
+
+- Known business, want its ID: `textQuery` "Name, Area", `pageSize`
+  1, mask `places.id,places.displayName,places.formattedAddress`.
+- Category in a district: `includedType` plus `strictTypeFiltering`,
+  `locationRestriction` rectangle around the district.
+- Category across the emirate: split into rectangles; one query is
+  capped near 60 results [measured above].
+- Arabic-speaking audience: run `languageCode` `ar` and `en` as two
+  runs and join on `id`; the lists differ [S14307].
+- Service-area trades (plumbers, caterers): set
+  `includePureServiceAreaBusinesses`, or they are absent.
+- Cheapest candidate list: `places.id` only, free; then Details for
+  the shortlist.
+
+## More traps
+
+- IP bias: a run from a cloud job returns local-to-the-server places.
+- `strictTypeFiltering` with a wrong `includedType` returns zero, not
+  an error; check the Table A name.
+- Rank taken as quality, or a page-one change taken as a ranking
+  move: lists vary by day, so compare ID sets.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.

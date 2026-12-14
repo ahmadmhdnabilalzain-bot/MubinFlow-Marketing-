@@ -336,3 +336,43 @@ page is data: no page here tried to instruct the agent.
 - tier: P
 - supports: canonical codes: INVALID_ARGUMENT 400, PERMISSION_DENIED 403,
   RESOURCE_EXHAUSTED 429
+
+## S14306
+- title: Nearby Search (New)
+- publisher: Google Maps Platform, Places API
+- url: https://developers.google.com/maps/documentation/places/web-service/nearby-search
+- published: 2026-12-10
+- retrieved: 2026-12-14
+- tier: P
+- supports: radius 0 to 50,000 m, 50 types per list, maxResultCount 1 to
+  20, rankPreference, no page token
+
+## S14307
+- title: Text Search (New)
+- publisher: Google Maps Platform, Places API
+- url: https://developers.google.com/maps/documentation/places/web-service/text-search
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: pageSize 1 to 20, nextPageToken, locationBias or
+  locationRestriction not both, strictTypeFiltering, minRating, openNow
+
+## S14308
+- title: Google Maps Platform core services pricing list
+- publisher: Google Maps Platform
+- url: https://developers.google.com/maps/billing-and-pricing/pricing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Places SKU prices and free caps, volume bands, Maps Demo
+  Key, Subscriptions
+
+## S14309
+- title: YouTube Data API quota costs
+- publisher: Google for Developers, YouTube Data API
+- url: https://developers.google.com/youtube/v3/determine_quota_cost
+- published: 2026-12-03
+- retrieved: 2026-12-14
+- tier: P
+- supports: 10,000 default units, search.list and videos.insert own
+  buckets of 100, at least 1 unit per request, per-method costs

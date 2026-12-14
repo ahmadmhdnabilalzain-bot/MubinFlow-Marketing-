@@ -1981,3 +1981,63 @@
 - tier: P
 - supports: Editor role on the property and OWNER on the Cloud project
   to link; project and dataset steps; delete a link; limits and billing
+
+## S14300
+- title: Consent Mode (Microsoft Clarity)
+- publisher: Microsoft Learn, Clarity documentation
+- url: https://learn.microsoft.com/en-us/clarity/setup-and-installation/consent-mode
+- published: 2025-08-14
+- retrieved: 2026-12-14
+- tier: P
+- supports: consent mode default, EEA enforcement, console check, cookies
+  _clck and _clsk
+
+## S14301
+- title: Masking Content (Microsoft Clarity)
+- publisher: Microsoft Learn, Clarity documentation
+- url: https://learn.microsoft.com/en-us/clarity/setup-and-installation/clarity-masking
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Strict, Balanced and Relaxed masking, data-clarity-mask
+  attribute, admin only, up to one hour delay, style sheets not masked
+
+## S14302
+- title: Event collection limits
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9267744
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: name 40 characters, 25 parameters, user property limits,
+  100,000 events per user per day, encoded URL length counting
+
+## S14303
+- title: Event naming rules
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/13316687
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: case sensitive names, letters numbers underscores, reserved
+  prefixes shown as an interface error
+
+## S14304
+- title: Configuration limits
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/12229528
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: audiences 100, key events 30, custom dimension and metric
+  limits, 14 month retention, 10 million events per ad-hoc query
+
+## S14305
+- title: Recommended events (reference)
+- publisher: Google Analytics, developer guides
+- url: https://developers.google.com/analytics/devguides/collection/ga4/reference/events
+- published: 2026-09-16
+- retrieved: 2026-12-14
+- tier: P
+- supports: event lists by group, purchase and lead parameters,
+  transaction_id deduplication, customer_type, location_id
