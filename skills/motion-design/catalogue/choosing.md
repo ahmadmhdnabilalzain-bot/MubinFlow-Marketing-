@@ -10,8 +10,9 @@ When you need one of these, read from its line:
 - how much motion one screen can carry: line 50
 - invented UAE examples by business: line 79
 - what works together and what clashes: line 115
-- Arabic and right to left: line 143
-- the review before a motion goes out: line 156
+- Arabic and right to left: line 145
+- no technique is a default: line 158
+- the review before a motion goes out: line 166
 
 Numbers here are [judgment] unless a source tag is given. The catalogue's own
 ranges are in `scripts/catalogue-ranges.mjs` and are what the checker reads.
@@ -153,6 +154,14 @@ Clashes:
   `toLocaleString('ar-AE-u-nu-arab')` printed Arabic-Indic digits in Node
   here; which numerals a brand uses is the client's choice, then set it once.
 - Mirror arrows and progress direction, but not logos, play icons or clocks.
+
+## No technique is a default
+
+Every entry says what briefs it fits and what it does not. When you choose
+one, write two things in the spec: why it fits this brief, and why each near
+alternative does not (reveal on enter against the `view()` reveal; curtain
+wipe against cross-fade; Lottie against video). A choice with no stated
+reason is a habit, not a decision.
 
 ## The review before a motion goes out
 
