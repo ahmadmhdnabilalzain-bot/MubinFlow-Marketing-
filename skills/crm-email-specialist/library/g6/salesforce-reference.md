@@ -13,7 +13,8 @@ is a map, not a configuration guide.
 Use to read a client's Salesforce set-up, brief the admin, or decide
 whether Salesforce is too heavy. Not for the licence price on the day.
 
-## Objects (Lead page re-read 2026-12-14 [S17920])
+## Objects (Lead page re-read 2026-12-14 [S17920]; the rest from
+general knowledge, not re-read)
 
 - **Lead**, **Account**, **Contact**, **Opportunity**: the sales core.
   A lead converts to account, contact and opportunity and keeps

@@ -2105,3 +2105,16 @@
 - supports: a 24-hour customer service window starts when a user messages or
   calls and resets on each new message; inside it free-form service messages
   need no template; outside it only approved templates
+
+## S17933
+- title: WhatsApp setup
+- publisher: Braze
+- url: https://www.braze.com/docs/user_guide/message_building_by_channel/whatsapp/overview
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: WhatsApp is a Braze channel set up from Partner Integrations with
+  Meta embedded signup; availability depends on the Braze package, asked of
+  the account manager; needs a Meta business account, a WhatsApp account and a
+  number that meets Cloud API rules; a business starts a conversation only
+  with an approved template

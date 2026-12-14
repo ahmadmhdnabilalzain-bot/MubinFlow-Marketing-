@@ -2,10 +2,11 @@
 
 Verified: 2026-12-10; limits, pacing, pausing, throughput,
 interactive limits and the API sunset re-read 2026-12-14 [S17900] to
-[S17903], [S17928] to [S17932]. Prices are not read here: see the
-cost model. WhatsApp rules, prices and limits change on fixed
-quarterly dates; re-check the pages in [sources](../sources.md)
-before every new client build and every quarter.
+[S17903], [S17928] to [S17932], over the earlier [S43], [S44],
+[S45]. Prices are not read here: see the cost model. WhatsApp rules,
+prices and limits change on fixed quarterly dates; re-check the pages
+in [sources](../sources.md) before every new client build and every
+quarter.
 
 Trigger: a client wants broadcasts, click-to-WhatsApp follow-up,
 reminders, order updates or a bot. In the UAE it is usually the first

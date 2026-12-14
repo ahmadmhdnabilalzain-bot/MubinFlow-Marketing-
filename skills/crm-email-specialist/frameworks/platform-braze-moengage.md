@@ -1,7 +1,7 @@
 # Framework: Braze and MoEngage set-up, as a person's spec
 
 Verified: 2026-12-10; MoEngage delivery controls re-read
-2026-12-14 [S17904][S17905][S17906][S17907]. Both are enterprise
+2026-12-14 [S17904] to [S17907], [S17933]. Both are enterprise
 customer-engagement platforms sold through a sales team and an
 onboarding manager; they suit a UAE
 retailer, bank or telecom with an app and a data team, not a client
@@ -77,10 +77,12 @@ Journeys and sending
   minutes [S105].
 - Control groups and A/B tests are not rate-limited the same way,
   which biases timing; use conversion windows to correct it [S105].
-- WhatsApp is a supported channel with a bring-your-own connector; the
-  spec states the provider and the template review [S105][unverified:
-  setup page read in part]. Price it with the
-  [WhatsApp cost model](whatsapp-cost-model.md).
+- WhatsApp is a Braze channel set up with Meta's embedded signup from
+  Partner Integrations; whether it is on the client's package is
+  the account manager's answer [S17933]. It needs a Meta business
+  account, a WhatsApp account and a number that meets Cloud API
+  rules. The spec states the number and the template review. Price it
+  with the [WhatsApp cost model](whatsapp-cost-model.md).
 
 ## 4. MoEngage spec
 

@@ -1,7 +1,8 @@
 # WhatsApp template API: fields, limits, categories, errors
 
 Verified: 2026-12-13; fundamentals, limits, pacing, per-user cap and
-quality re-read 2026-12-14 [S16211][S17900][S17901][S17902][S17903]
+quality re-read 2026-12-14 [S16211][S17900] to [S17903][S17928]
+to [S17930]
 
 The WhatsApp Business Platform sends business-started messages only as
 approved templates. This is the field reference behind the pack's
@@ -79,6 +80,19 @@ card). Consent and opt-in come first: see
 - Quality [S17903]: green, yellow, red, unknown; all four can still
   send; read `quality_score` per template. Any status but approved
   cannot send.
+- Pausing [S17928]: a red template is paused 3 hours, then 6, then
+  disabled. A paused template is rejected by the API, not charged and
+  not counted against the limit. One paused by pacing needs a manual
+  unpause (API or WhatsApp Manager); others unpause alone. An edit
+  returns it to review. An appeal needs a sample and is decided
+  within 24 hours.
+- Throughput [S17929]: 80 messages a second a number, 20 if the number
+  is also used on the Business app, up to 1,000 by automatic upgrade;
+  error 130429 over the rate. Webhook servers must take three times
+  the outgoing traffic. Upload media and send media IDs, not URLs.
+- Marketing sends move to the Marketing Messages API: Cloud API stops
+  carrying marketing on 13 October 2027, new accounts from 13 April
+  2027 [S17930].
 - Templates unused for 12 months are archived, then deleted after
   28 days unless restored.
 
