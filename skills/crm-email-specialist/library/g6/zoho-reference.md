@@ -3,7 +3,8 @@
 Verified: 2026-12-13
 
 Zoho CRM is common with UAE firms that already use Zoho One. This file
-holds what a builder checks inside it. Paid editions "need the owner";
+holds what a builder checks inside it. Paid editions "need the managing-director
+agent";
 the free edition is limited to a few users and low API credits.
 
 ## When to use, and when not

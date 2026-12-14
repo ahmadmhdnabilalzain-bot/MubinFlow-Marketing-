@@ -4,7 +4,7 @@ Verified: 2026-12-13
 
 Read before a video or WhatsApp call with a client. Tools in use are
 Google Meet, Zoom, Microsoft Teams and WhatsApp; free tiers are usable
-and paid plans need the owner.
+and paid plans need the managing-director agent.
 
 ## Method
 

@@ -82,7 +82,8 @@ measured. The sheet replaces the benchmark table in every proposal.
 - **Peer comparison inside the agency's own accounts** fits a
   structure question (does this flow type usually convert). It uses no
   client names in a pushed file and never a client's figure for another.
-- **A purchased benchmark report** needs the owner and a UAE sample
+- **A purchased benchmark report** needs the managing-director agent and a UAE
+  sample
   stated; skip when it does not state one.
 
 ## Quality gate

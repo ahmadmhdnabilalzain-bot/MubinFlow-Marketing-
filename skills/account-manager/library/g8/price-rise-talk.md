@@ -24,7 +24,8 @@ this file is how to say it.
 5. Show the value: results since the last rate, in numbers
    ([QBR](qbr.md)).
 6. Offer options: keep the rate with reduced scope; the new rate with
-   more; a longer term at the middle price. Recommend one.
+   more; a later start date or a changed report format at the new rate.
+   Recommend one.
 7. Hold your reservation point; trade in steps
    ([negotiation moves](negotiation-moves.md)).
 8. Put the agreement in writing: new rate, start date, term.

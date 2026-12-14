@@ -82,7 +82,8 @@ It lives in the project tool.
 
 ## Failure modes
 
-- Saying no without an option. Detect: the client escalates to the owner. Fix:
+- Saying no without an option. Detect: the client asks for the managing-director
+  agent. Fix:
   always bring a swap, a price or a date.
 - Silent absorption. Detect: hours burn above plan with no record.
 - Charging for a fix. Detect: the client cites the brief. Fix: step 1 must read

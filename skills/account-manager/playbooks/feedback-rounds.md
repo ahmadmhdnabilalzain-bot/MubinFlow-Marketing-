@@ -105,7 +105,8 @@ criterion; a split test cannot be powered.
 
 Worked case (invented): Najm Bakery has two names for a loaf line, "Hearth"
 and "Saj". Criterion: which reads as home baking to a family buyer. Rule:
-the owner decides by 17:00 on the higher mean; a gap under 0.3 on a five
+the client's decision-maker decides by 17:00 on the higher mean; a gap under 0.3
+on a five
 point sheet is a tie. Panel of 12 buyer personas: Hearth 3.9, Saj 3.7;
 Arabic back-translation clean for both. Gap 0.2, inside noise, so the brief
 (home baking) decides: Hearth. A live test would need about 3,000 views a

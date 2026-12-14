@@ -62,7 +62,7 @@ day 30.
 | Process delay | Call, fix the blocker | A letter hardens |
 | Cash pressure at client | Part-payment plan | Court costs more |
 | Dispute on quality | Pay undisputed, resolve rest | Withholding all stalls |
-| Silence, large sum | Escalate to the owner | Endless reminders fail |
+| Silence, large sum | Managing director settles | Endless reminders fail |
 
 The trap: finishing the work while unpaid. Leverage drops after
 delivery; bill by milestone

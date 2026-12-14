@@ -22,7 +22,7 @@ the escalation steps from "Escalating".
 ## Table
 
 - Owner-run small business: present live, short, one option and a
-  recommendation; escalate by phone to the owner the same day; does
+  recommendation; follow up by phone with the client owner the same day; does
   not fit a long deck.
 - Family group or group company: present to the head first, then the
   team; allow time for the decision to move (see

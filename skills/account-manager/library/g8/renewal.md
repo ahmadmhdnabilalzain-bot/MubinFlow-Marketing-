@@ -86,12 +86,14 @@ silence in meetings. Responses:
 - Quick win: a visible result inside 30 days.
 - Executive reset: meet the new sponsor with a one-page plan.
 - Scope reshape: smaller scope at the same margin to keep the seat.
-- Term trade: longer term for a fixed price.
+- Timing or format trade: a later start, a different payment
+  schedule or a different report format; never a lower rate.
 
 Price discipline: none of the save plays sells below the cost sheet
 price in [account financials](../../frameworks/account-financials.md).
-A term trade holds today's price for a longer term (no rise); it never
-lowers it. Scope or term moves, price floor stays.
+A renewal may trade scope, timing or format; it never trades the
+rate, and a longer term earns no lower fee (4ch: price is cost x 5).
+Scope, timing or format moves; the price floor stays.
 
 ## Choosing
 

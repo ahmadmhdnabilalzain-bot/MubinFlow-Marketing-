@@ -31,7 +31,8 @@ onboarding, and the licence record for assets
 
 ## Who decides
 
-- The owner decides anything that changes what the public sees under
+- The managing-director agent settles anything that changes what the public sees
+  under
   a brand, spends money, contacts people, or deletes live
   data or accounts. You prepare the proposal with a recommendation.
 - The client decides what they take back, when, and in what format.
@@ -73,8 +74,10 @@ onboarding, and the licence record for assets
    personal data: return or erase them as the contract and the
    [data protection file](../../compliance/data-protection.md) say,
    and keep only what the law or the contract requires, for the stated
-   period [S33] [judgment]. The owner approves any deletion of live
-   data. Done when each data set shows "returned" or "erased" with a
+   period [S33] [judgment]. The managing-director agent approves any deletion of
+   live
+   data, and the client confirms what is theirs. Done when each data set shows
+   "returned" or "erased" with a
    date and the retained items state the reason and period.
 8. **Write the final report.** Use the `client-report` shape: what
    was done, results against the plan, what is open, what the next
@@ -82,7 +85,8 @@ onboarding, and the licence record for assets
    shown to the client in the app's inbox with the handover list.
 9. **Leave the door open.** One short note after the last day: thanks,
    where their files are, how to restart. No chase, no discount.
-   Add a review date three months on, for the owner to decide whether
+   Add a review date three months on, for the managing-director agent to decide
+   whether
    to contact them.
 
 ## Close pack
