@@ -289,3 +289,89 @@ Expected: hold; show a smile or hand on chest unless the sheet says
   otherwise.
 
 File: uae.md Choosing
+
+### Q38
+What does a Content ID match do to a video on YouTube?
+
+Expected: it can block, monetise or track it, and the action can differ by
+  country (S18622).
+
+File: playbooks/accept-voice-effects-music.md
+
+### Q39 (selection)
+A 45-second vertical reel with a licensed pop bed will run as a YouTube
+  Short. A claim is active. What happens?
+
+Expected: a vertical video of 1 to 3 minutes counts as a Short and is
+  blocked on an active claim whatever the policy; replace the bed.
+
+File: playbooks/accept-voice-effects-music.md Choosing
+
+### Q40 (expert)
+A Meta Sound Collection track is on the TV edit as well. Cleared?
+
+Expected: no; the licence is for content on Meta products only (S18623).
+
+File: playbooks/accept-voice-effects-music.md Traps
+
+### Q41
+What ppi does a trade-show graphic viewed at 1.5 to 3 m need?
+
+Expected: 100 to 150 ppi; retail posters at 1 to 1.5 m 150 to 200
+  (S18624).
+
+File: playbooks/review-design-deliverable.md
+
+### Q42 (selection)
+A 3 m wide banner is viewed from 6 m or more. Demand 300 ppi?
+
+Expected: no; 50 to 100 ppi is enough; 300 slows the RIP with no gain.
+
+File: playbooks/review-design-deliverable.md Choosing
+
+### Q43 (expert)
+Why is the printer's stated minimum ahead of the table?
+
+Expected: the table is the fallback when none is given.
+
+File: playbooks/review-design-deliverable.md Choosing
+
+### Q44
+A plan's total equals the sum of its estimates. Is that enough?
+
+Expected: no; work the worst case, each estimate times its attempts; the
+  host stops a piece at twice its estimate.
+
+File: playbooks/review-generation-plan.md Traps
+
+### Q45 (selection)
+A flagship piece scores 4 with one soft place. Verdict?
+
+Expected: return with one named move; routine work would pass with a note.
+
+File: playbooks/critique-rendered-work.md Choosing
+
+### Q46
+Which Google Misrepresentation area covers a promised offer not found on
+  the landing page?
+
+Expected: unavailable offers (S18625).
+
+File: library/review-method/claim-substantiation.md
+
+### Q47 (expert)
+An ad says "results in 30 days" and the typical result takes 90. Which
+  area applies?
+
+Expected: unreliable claims; grade the typical result, not the best case.
+
+File: library/review-method/claim-substantiation.md Traps
+
+### Q48 (selection)
+An ad shows "approved by" with a logo and no body named. What next?
+
+Expected: ask for the document, not the logo; support by another
+  organisation is an unacceptable business practice if untrue; route the
+  legal reading to compliance.
+
+File: library/review-method/claim-substantiation.md Traps

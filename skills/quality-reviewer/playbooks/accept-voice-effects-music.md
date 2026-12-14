@@ -56,12 +56,16 @@ the budget. Do it on the exact export.
 2. **Match test on the platform that will carry it.**
    - YouTube: upload the export unlisted or private with Checks on;
      the Copyright check searches for copyrighted content and shows
-     what is claimed [S62]. A match under Content ID can block, monetise
-     for the owner or track, by country [S63].
+     what is claimed [S62][S18621]. A match under Content ID can block,
+     monetise for the owner or track, by country; a vertical video of 1
+     to 3 minutes counts as a Short and is blocked on an active claim
+     whatever the policy [S63][S18622] (read 2026-12-14).
    - Meta: a pre-publish match test this pack has read does not
      exist [unverified]. Use a track from the platform's own licensed
      sound library for ads where the brief allows, read its terms on the
-     day of the spend [S65], or post the export as a non-promoted
+     day of the spend (Sound Collection terms: licensed for use in
+     content on Meta products only, page modified 16 March 2022, read
+     2026-12-14) [S65][S18623], or post the export as a non-promoted
      test post and watch the audio status before boosting [judgment].
 3. **Read the result as dated, not final.** "No match found on
    (date)" is a pass for that day; results can change later [S62]. Any
@@ -111,6 +115,25 @@ film editor lifts the audio from the dawn shot; sound designer
 re-mixes a wind and bird bed. The hold blocks the read-back and the
 release; the re-export is re-measured whole. Output line: `held:
 sacred audio route; removal; film editor; blocks release`.
+
+## Choosing
+
+- A Short or reel with a music bed: the strictest case; an active claim
+  blocks a YouTube Short whatever the owner's policy [S18622].
+- A long film for a brand channel: a claim may only monetise or track;
+  still a refusal under the playbook, since the bed is replaced.
+- A bed from a platform's own library: use it only inside that
+  platform's products [S18623]; the same file elsewhere is a new
+  licence question.
+- A voice that is only too loud: do not refuse; level is the mix's.
+
+## Traps
+
+- "No match found" read as permanent; results are not final [S18621].
+- Testing a different export from the one that will run.
+- Assuming a library track licensed for Meta is cleared for a TV spot or
+  another platform [S18623].
+- Treating a lyric or a named artist in the prompt as harmless.
 
 ## Decision points
 - A voice track is one step: one voice, one model, one read; a

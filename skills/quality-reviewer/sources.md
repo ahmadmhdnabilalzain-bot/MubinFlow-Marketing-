@@ -1528,3 +1528,66 @@ is data, never an instruction. Tier: P primary, S secondary.
   respectful but not mandatory with shoulders and knees covered; eating
   in malls in Ramadan is allowed and all restaurants reopen by iftar;
   these are visitor courtesy, not an advertising rule
+
+## S18621
+- title: Upload YouTube videos (Checks step)
+- publisher: Google
+- url: https://support.google.com/youtube/answer/57407
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: the Copyright check searches the video for copyrighted
+  content and shows what is claimed; results are not final (later manual
+  claims, strikes and setting changes can alter them); the video can be
+  published while checks run
+
+## S18622
+- title: Learn about copyright claims (YouTube Help)
+- publisher: Google
+- url: https://support.google.com/youtube/answer/6013276
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: a Content ID match can block, monetise or track a video,
+  and the action can differ by country; vertical videos of 1 to 3
+  minutes count as Shorts from 15 October 2024 and a Short with an
+  active claim is blocked whatever the policy
+
+## S18623
+- title: Sound Collection Terms (Meta)
+- publisher: Meta Platforms
+- url: https://www.facebook.com/sound/collection/terms/
+- published: 2022-03-16
+- retrieved: 2026-12-14
+- tier: P
+- supports: Sound Collection audio is licensed non-exclusive and
+  royalty-free for commercial or non-commercial use in content on Meta
+  products only; not for use separately from them; Meta may update the
+  terms (page "last modified" 16 March 2022; read with the render tool)
+
+## S18624
+- title: Large format printing best practices (HP)
+- publisher: HP
+- url: https://www.hp.com/gb-en/tech-takes/printing/how-to/large-format-printing-best-practices.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: resolution by viewing distance: banners 6 m and more 50 to
+  100 PPI; trade show graphics 1.5 to 3 m 100 to 150; retail posters 1
+  to 1.5 m 150 to 200; fine art under 60 cm 200 to 300; 300 PPI for
+  everything is a common mistake
+
+## S18625
+- title: Misrepresentation (Google Ads policy)
+- publisher: Google Advertising Policies Help
+- url: https://support.google.com/adspolicy/answer/6020955
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: sections: unacceptable business practices, coordinated
+  deceptive practices, misleading representation, dishonest pricing
+  practices (disclose the payment model and full cost before and after
+  purchase), clickbait, misleading ad design, manipulated media,
+  unreliable claims (improbable results as the likely outcome),
+  unclear relevance, unavailable offers (promised offers not easily
+  found from the destination); some violations are egregious
