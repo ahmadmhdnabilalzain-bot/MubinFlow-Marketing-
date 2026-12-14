@@ -198,6 +198,15 @@ the "quick" check passes (about 11 minutes).
 
 ### Progress since hand-over (newest first)
 
+- **14 December, 10:35 UTC (third practical sitting running).** Fix
+  wave 2 is on `main` as `63a34662`, the new pin ("pin4"). The four
+  failing practicals and the three loop cases are re-keyed to it
+  (private: `exam3/rekey-e3/R3.md`, `exam3/loop/REKEY-PIN4.md`); no
+  practical answer changed, only line references. The four agents
+  (business-kit-designer, client-onboarding, marketing-analyst,
+  marketing-strategist) re-sit the practical from `sit/e3-r3` (two
+  sitter sessions); markers follow `marking/BRIEF-E3R3.md`. Next:
+  mark, rule, fix until 31 pass, then re-run the loop.
 - **14 December, 10:15 UTC (re-sit marked; fix wave 2 merging).** The
   practical re-sit is marked: 8 of 12 pass, so exam 3 stands at 27 of
   31 (marks and rulings in `mubinflow-exams` `results-e3r2/`). Fix
