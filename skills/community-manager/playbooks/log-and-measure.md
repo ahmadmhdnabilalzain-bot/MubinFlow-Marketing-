@@ -82,8 +82,8 @@ Two minutes per item; forty minutes for the weekly summary.
 - Hidden comments stay in the platform's comment count and the author
   is not told [S12020][S37]; the log's count of comments handled will
   therefore differ from the platform's visible count. Record both.
-- Held comments on YouTube are kept for a limited time before they
-  expire [S6][S15050]; log a held item the day it is seen, not at the
+- Held comments on YouTube are kept for 60 days before they
+  expire [S6]; log a held item the day it is seen, not at the
   weekly close.
 - Platform insights keep a limited window (Instagram's reach back 90
   days); export weekly figures into the log rather than rely on them.
