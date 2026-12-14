@@ -1,6 +1,9 @@
 # Procedural buildings and towers
 
-Verified: 2026-12-13 (bpy 5.3.1, run headless; manual 5.3).
+Verified: 2026-12-14 (read in full; bpy 5.3.1 run headless; manual 5.3).
+Pages re-read 2026-12-14: S406 (eight levels, realize, per-unique
+processing all match), S411 (stable id, Poisson Disk), S414 (roof:shape
+list matches).
 
 Read for: building a tower, a block or a skyline from geometry nodes
 and a seed: floors, facades, window grids, roofs, variation, level of
@@ -119,7 +122,10 @@ type` [S40].
   collection of the variants it needs. [judgment]
 - Per frame, geometry nodes can pick by distance: read the active
   camera (`GeometryNodeInputActiveCamera`), take the distance to
-  each point and feed it to **Pick Instance**. Tested: ten points
+  each point and feed it to the **Instance Index** input of Instance
+  on Points with its **Pick Instance** switch on (a switch on that
+  node, not a node of its own; 5.3.1 has no `GeometryNodePickInstance`
+  [S40]). Tested: ten points
   in a line from a camera at the origin, threshold 80 m; the five
   nearer picked the 20-face reference and the five farther the cube.
   Each variant must first be wrapped with Geometry to Instance, or

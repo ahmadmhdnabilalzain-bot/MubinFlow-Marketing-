@@ -1,7 +1,8 @@
 # Combining Blender with generated footage, textures and depth
 
-Verified: 2026-12-13 (Blender 5.3 manual and the pack's own files
-read the same day; no generation model was run here).
+Verified: 2026-12-14 (read in full; bpy 5.3.1 identifiers and FFmpeg
+6.1.1 commands run the same day; no generation model was run here;
+S813 mist page re-read).
 
 Read for: using generated images or clips as inputs to a Blender
 film, and using Blender renders as structure for generation. The
@@ -60,7 +61,10 @@ fits and why the near alternatives do not (4gx).
   Image Texture with source `MOVIE`; set frame start, duration and
   auto-refresh; emissive strength so it reads as a lit screen
   [judgment]. Headless jobs read the file from disk, so use the
-  proxy file, not a URL.
+  proxy file, not a URL. Checked on 5.3.1: the Image Texture's
+  `source` takes `MOVIE`, and its image user has `frame_start`,
+  `frame_duration`, `frame_offset`, `use_cyclic` and
+  `use_auto_refresh` [S40].
 - **Footage as the background plate**: render the CG element with a
   transparent film and a shadow-catcher floor, then composite over
   the plate in the compositor or FFmpeg (`compositor-keying-masks.md`,
@@ -70,7 +74,13 @@ fits and why the near alternatives do not (4gx).
   render.
 - **Trap**: a generated clip drifts in length and speed; conform it
   with FFmpeg first (`-r`, `setpts`) and fix its duration in the job
-  note, or the composite slides.
+  note, or the composite slides. Run on FFmpeg 6.1.1 with a 5 s,
+  30 fps clip (150 frames): `-r 24` alone resamples and drops frames
+  (122 frames, 5.08 s: same speed, fewer frames); `-vf
+  setpts=PTS*1.25 -r 24` keeps all 150 frames and stretches the clip
+  to 6.25 s (slower motion). Choose by whether the action may change
+  speed [S19011]. Shadow catcher: the object flag is
+  `is_shadow_catcher` on 5.3.1 [S40].
 
 ## 4. Depth from generated stills: 2.5D parallax
 
@@ -79,7 +89,9 @@ fits and why the near alternatives do not (4gx).
   move in 3D. Blender does the camera move, light and depth of field.
 - **Build**: a plane subdivided finely with a Displace modifier from
   the depth image (or per-layer planes), UV-projected from the camera
-  so the picture sits on the shape; camera moves about 3 to 5% of the
+  so the picture sits on the shape (the Displace modifier's
+  `texture_coords` offers LOCAL, GLOBAL, OBJECT and UV on 5.3.1
+  [S40]); camera moves about 3 to 5% of the
   image width [judgment].
 - **Better**: split foreground, middle and background into separate
   layers with alpha, and generate or paint the hidden background
@@ -96,7 +108,9 @@ fits and why the near alternatives do not (4gx).
 ## 5. Blender as the director for generation
 
 - Render a structure pass from Blender and give it to the generation
-  step: a clean beauty frame, a depth or mist pass [S813], a normal
+  step: a clean beauty frame, a depth or mist pass [S813] (the mist pass must be on in the View
+  Layer before World ‣ Mist Pass shows Start, Depth and Falloff; the
+  haze is complete beyond Start plus Depth [S813]), a normal
   pass, a line render. The generator restyles within that structure
   [judgment].
 - Enable passes in the view layer and write a multilayer EXR

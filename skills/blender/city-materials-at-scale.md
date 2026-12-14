@@ -1,6 +1,8 @@
 # Materials at city scale
 
-Verified: 2026-12-13 (bpy 5.3.1, run headless; manual 5.3).
+Verified: 2026-12-14 (read in full; bpy 5.3.1 run headless; manual 5.3).
+Pages re-read 2026-12-14: S429, S403, S409, S428; S417, S425, S25 not
+re-read.
 
 Read for: giving thousands of buildings, a street and a skyline
 believable surfaces without a texture per object: trim sheets,
@@ -17,7 +19,9 @@ general PBR rules are in three-d-materials.md.
   object instance, between 0 and 1, for material shading only [S429].
   The Attribute node with type Instancer reads Geometry Nodes
   instance attributes, searching from the innermost instancing layer
-  outward [S429]. Store a tint or a seed with Store Named
+  outward [S429]; only up to 4 layers of Geometry Nodes instancing are
+  searched, so a tower of floors of windows (three layers) is safe
+  and a deeper tree is not [S429]. Store a tint or a seed with Store Named
   Attribute on the instances, read it in the shader.
 - **Default**: base colour in a narrow band (a few concrete, glass and
   stone tints), a per-tower roughness offset of plus or minus 0.1,
@@ -51,7 +55,8 @@ general PBR rules are in three-d-materials.md.
 ## 3. Texture memory
 
 - Out of memory on the GPU: first lower texture resolution; each step
-  from 8K to 4K to 2K to 1K cuts pixels by four times [S409].
+  from 8K to 4K to 2K to 1K cuts pixels by four times; the manual's figures are 256 MB, 64 MB,
+  16 MB and 4 MB per image [S409].
 - The Texture Cache stores images as tiled, mipmapped `.tx` files in
   a `blender_tx/` folder beside the image, so only the tiles and
   resolutions needed are loaded; it reduces memory and start time on
@@ -60,7 +65,9 @@ general PBR rules are in three-d-materials.md.
   `blender scene.blend --command maketx` for every image in the
   file [S403].
 - Cycles limits texture size from a setting: `texture_limit_render`
-  and `texture_resolution_render` exist on 5.3.1 [S40]. Use them to
+  and `texture_resolution_render` exist on 5.3.1; the limit is off by
+  default, takes 128 to 8192 and the resolution scale defaults to 1.0
+  (read 2026-12-14) [S40]. Use them to
   test how a scene looks at half size before committing the art.
 - **Decision rule**: texture memory budget is a number in the job
   note, not a feeling: sum of image width times height times four

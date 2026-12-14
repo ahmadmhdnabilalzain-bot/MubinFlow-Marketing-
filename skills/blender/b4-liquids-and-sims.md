@@ -1,7 +1,14 @@
 # Liquids, smoke, soft bodies and particles for product shots
 
-Verified: 2026-12-13 (Blender 5.3 manual read the same day; no bake
-was run here; figures marked [judgment] are to be timed on the job).
+Verified: 2026-12-14 (read in full; the fluid domain, cache and soft
+body manual pages re-read and 5.3.1 defaults read headless the same
+day; figures marked [judgment] are to be timed on the job).
+
+No bake was run. On the PyPI `bpy` 5.3.1 module, creating the liquid
+domain raised Mantaflow errors (`LevelsetGrid has no attribute
+setConst`, then `can't clean grid cache`), so the solver cannot be
+timed in this build; every time and cost below stays an estimate
+until a job runs it on a full Blender install [S40].
 
 Read for: a pour, a splash, steam, a squashing pack or confetti,
 caches and their cost. Cloth and the first particle timings are in
@@ -54,7 +61,12 @@ fits and why the near alternatives do not (4gx).
 - Doubling the divisions multiplies cells by 8; with the smaller time
   steps it also needs, cost grows by about 16 [judgment].
 - **Starting point**: 96 for look tests, 128 to 192 for a hero cup pour,
-  with upres factor 2 on the mesh [S802]. Depart upwards only if the
+  with upres factor 2 on the mesh [S802]. Defaults on 5.3.1, read
+  2026-12-14: Resolution Divisions 32, Time Scale 1.0, CFL 2.0, time
+  steps 1 to 4, adaptive steps on, FLIP ratio 0.97, Upres Factor 2,
+  smoothing 1 and 1, concavity upper 3.5 and lower 0.4, cache type
+  Replay, volume format OpenVDB, mesh format Binary Object [S40].
+  So "about 0.97" below is the default, not a tuning. Depart upwards only if the
   frame shows stepping on the surface at 100%.
 - **Trap**: a domain filled with empty room wastes cells; fit it to
   the vessel plus the splash, not the whole set.
@@ -94,7 +106,10 @@ fits and why the near alternatives do not (4gx).
 ## 5. Liquid look: mesh, spray, foam, bubbles
 
 - Mesh generator Final gives the best quality; Preview is faster but
-  less smooth [S802].
+  less smooth [S802]. In Python the enum reads `IMPROVED` (default)
+  and `BASIC`; the panel's Final and Preview are the same pair as the
+  manual words them (the mapping is by reading, not by a bake)
+  [S40].
 - Smoothing positive iterations round the surface and can erase small
   drops; negative iterations sharpen and give ragged outlines [S802].
   Concavity upper and lower bounds shape crests: a lower bound above
@@ -149,7 +164,10 @@ fits and why the near alternatives do not (4gx).
   average edge length and lower it if jitter shows [S807]. Raise
   Step Size Min if the body misses a fast collider [S807].
 - **Starting point**: pull 0.6 to 0.8, damp 10, goal 0.5 on a keyed pose
-  for a bounce [judgment].
+  for a bounce [judgment]. Defaults on 5.3.1: goal on at 0.7, pull
+  0.5, push 0.5, damp 0.5, bending 0, error limit 0.1, steps 10 to
+  300, self collision off, edge springs on [S40]. The default pull
+  0.5 is the manual's latex; a jelly wants more [S806].
 - **Trap**: a soft body hitting a collider at speed with default
   steps goes through it; raise the minimum steps first.
 
