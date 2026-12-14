@@ -1809,3 +1809,17 @@
   mark, the words Registered or Copyright); Article 21 ten years from filing,
   renewable; cancellation for five years of non-use; English text is a
   translation hosted by the ministry
+## S20125
+- title: Federal Decree-Law 33 of 2021, employment relationships (English)
+- publisher: Ministry of Human Resources and Emiratisation (mohre.gov.ae)
+- url: https://mohre.gov.ae/assets/download/49ac3bd2/Federal%20Decree-Law%20No.%2033%20of%202021%20Regarding%20the%20Regulation%20of%20Employment%20Relationship%20and%20its%20amendments_638990571068264034.pdf.aspx
+- published: 2021-09-20
+- retrieved: 2026-12-14
+- tier: P
+- supports: Article 4 equality: discrimination on race, colour, sex, religion,
+  national or social origin or disability that impairs equality of opportunity
+  is prohibited, a woman paid the same as a man for the same work or work of
+  equal value, rules that raise citizen participation in the labour market are
+  not discrimination; Article 6 no work or recruitment without a work permit,
+  recruitment or mediation only with a ministry licence, an employer may not
+  charge the worker recruitment fees
