@@ -1,6 +1,6 @@
 # Transcription and alignment
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 Used to check generated audio, to make captions, and to cut film to a
 voice. The product's adapter does not call these endpoints today (see
@@ -78,3 +78,34 @@ Transcription proves the words, not the delivery; the reader panel judges tone
 Align the final script to the final mix, not to the raw voice track.
 Break lines at 32 to 42 characters for English and 28 to 36 for Arabic
 [judgment]; the shared packs hold the format rules.
+
+## Traps
+
+- Sending `keyterms` on every call: each use adds a 20 per cent
+  surcharge, and above 100 terms a 20-second minimum bill; add terms
+  only for brand and place names that the first pass got wrong.
+- `transcript_edit` and `detect_speaker_roles` on a plain caption job:
+  30 and 10 per cent surcharges for work the caption does not need.
+- `use_multi_channel` on a stereo file that is really one mic twice:
+  billed for each channel at full duration.
+- Trusting `loss` as a pass: a low score says the text matches the
+  audio, not that the words are right for the client.
+- Captions timed from the raw voice track: music and effects shift
+  the cut; align to the final mix.
+
+## Choosing
+
+- Check a line made here: scribe_v3 with the right `language_code`,
+  names and numbers as the bar; no diarisation, no surcharges.
+- Captions for a spot made here: speech with timing, since the
+  alignment arrives with the audio (see [speech request](speech-request.md)).
+- Captions for client footage with a known script: forced alignment;
+  without a script: Scribe with `timestamps_granularity: word`.
+- An interview with several speakers: Scribe with `diarize` and the
+  number of speakers if known; roles only if the client wants them.
+- Gulf Arabic captions: transcribe with and without the language code,
+  and have the Arabic editor read the lines; no page promises Gulf
+  accuracy, so do not quote a rate to a client.
+- Medical or regulated speech: `scribe_v2_medical` only after
+  [terms and rights](terms-and-rights.md) and the compliance pack
+  allow the audio to leave; entity redaction does not replace consent.
