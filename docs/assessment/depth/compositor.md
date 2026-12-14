@@ -8,8 +8,7 @@ library/h5/clean-and-screen-job.md | 2 (read, was 1)
   deepened D12: Choosing added
 library/h5/integration-match-job.md | 2 (read, was 1)
   deepened D12: Choosing added
-library/h5/nakhil-screen-and-solve.md | 0
-  needs: Choosing, traps, decision rule, source ids
+0>2 library/h5/nakhil-screen-and-solve.md - dated source ids; run of solve
 library/h5/set-and-elements-job.md | 2 (read, was 1)
   deepened D12: Choosing added
 library/m9/playbook-finish-pass.md | 2 (read, was 1)
@@ -24,18 +23,15 @@ frameworks/licensed-element-log.md | 2 (read, was 1)
   deepened D12: Choosing added
 frameworks/vendor-package-form.md | 2 (read, was 1)
   deepened D12: Choosing added
-library/h5/marsa-sky-and-extension.md | 1
-  needs: Choosing, traps, decision rule
+1>2 library/h5/marsa-sky-and-extension.md - dated source ids
 library/h5/matte-job.md | 2 (read, was 1)
   deepened D12: Choosing added
-library/h5/qamar-matte-and-clean.md | 1
-  needs: Choosing, traps, decision rule
+1>2 library/h5/qamar-matte-and-clean.md - model run (no GPU)
 playbooks/accept-returned-work.md | 2 (was 1, read)
   deepened D12: Choosing, traps, rules
 playbooks/brief-enlarge-and-repair.md | 2 (read, was 1)
   deepened D12: Choosing added
-playbooks/brief-the-desk.md | 1
-  needs: Choosing, decision rule
+1>2 playbooks/brief-the-desk.md - desk vendor settings not re-read
 playbooks/clean-up-and-remove.md | 2 (read, was 1)
   deepened D12: Choosing added
 playbooks/cut-out-a-subject.md | 2 (read, was 1)
@@ -60,14 +56,11 @@ playbooks/turntable-and-3d-jobs.md | 2 (read, was 1)
   deepened D12: Choosing added
 playbooks/when-not-to-composite.md | 3 (was 1, read)
   deepened D12: Choosing, traps, rules
-playbooks/where-a-cut-out-runs.md | 1
-  needs: Choosing, decision rule
+1>2 playbooks/where-a-cut-out-runs.md - price page re-read each quote
 playbooks/write-the-composite-pass.md | 2 (read, was 1)
   deepened D12: Choosing added
-tools.md | 1
-  needs: Choosing, decision rule
-uae.md | 1
-  needs: Choosing, decision rule
+1>2 tools.md - vendor settings not re-read today
+1>2 uae.md - UAE sources not re-read today
 frameworks/alpha-colour-and-bit-depth.md | 2
   needs: Choosing
 frameworks/cinema-delivery-exr-acescg.md | 2
@@ -120,8 +113,7 @@ library/h5/set-extension.md | 3
   needs: nothing found
 library/h5/tools-fusion.md | 3
   needs: nothing found
-library/h5/tools-natron.md | 3
-  needs: nothing found
+3>3 library/h5/tools-natron.md - Natron not run; Blender trip unverified
 library/h5/tools-nuke.md | 3
   needs: nothing found
 library/h5/tools-open-code.md | 3

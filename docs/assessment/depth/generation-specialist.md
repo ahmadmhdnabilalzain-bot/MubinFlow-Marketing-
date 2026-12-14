@@ -4,62 +4,35 @@ Score 0 to 3 against LEDGER 4gt, first pass from the file's
 structure (Choosing, dated read, traps, rule, source ids); files
 re-scored by reading are marked "read".
 
-frameworks/fault-causes-cases-film.md | 0
-  needs: Choosing, traps, decision rule, source ids
+0>2 frameworks/fault-causes-cases-film.md - no vendor re-read
 playbooks/confirm-before-paid.md | 2 (read, was 1)
   deepened D12: Choosing added
-frameworks/accept-rows.md | 1
-  needs: Choosing, decision rule
-frameworks/ai-production-chain.md | 1
-  needs: Choosing, decision rule
-frameworks/automation-and-release-gate.md | 1
-  needs: Choosing, decision rule
-frameworks/camera-and-motion-words.md | 1
-  needs: Choosing, source ids
-frameworks/emirates-dress-settings.md | 1
-  needs: Choosing, decision rule, source ids
-frameworks/fault-catalogue.md | 1
-  needs: Choosing, decision rule
-frameworks/fault-causes-cases-pictures.md | 1
-  needs: Choosing, traps, decision rule
-frameworks/fault-causes-film.md | 1
-  needs: Choosing, decision rule
-frameworks/fault-causes-pictures.md | 1
-  needs: Choosing, traps, decision rule
-frameworks/fault-causes.md | 1
-  needs: Choosing, decision rule
-frameworks/film-lessons.md | 1
-  needs: Choosing, decision rule, source ids
-frameworks/film-prompt-anatomy.md | 1
-  needs: Choosing, decision rule
-frameworks/gulf-method-pictures.md | 1
-  needs: Choosing, source ids
-frameworks/gulf-method-voice-calendar.md | 1
-  needs: Choosing, decision rule, source ids
-frameworks/gulf-method.md | 1
-  needs: Choosing, source ids
-frameworks/higgsfield-cookbook-2.md | 1
-  needs: Choosing, decision rule
-frameworks/higgsfield-cookbook-3.md | 1
-  needs: Choosing, decision rule
-frameworks/higgsfield-cookbook-4.md | 1
-  needs: Choosing, decision rule
-frameworks/higgsfield-index.md | 1
-  needs: Choosing, decision rule
-frameworks/higgsfield-recipe-cinema-kling.md | 1
-  needs: Choosing, decision rule
-frameworks/higgsfield-recipe-happy-wan.md | 1
-  needs: Choosing, decision rule
-frameworks/higgsfield-recipe-other-video.md | 1
-  needs: Choosing, decision rule
-frameworks/higgsfield-recipe-pictures.md | 1
-  needs: Choosing, decision rule
-frameworks/higgsfield-recipe-piece-types.md | 1
-  needs: Choosing, decision rule, source ids
-frameworks/higgsfield-recipe-seedance.md | 1
-  needs: Choosing, decision rule
-frameworks/higgsfield-recipe-tools-edit.md | 1
-  needs: Choosing, decision rule
+1>2 frameworks/accept-rows.md - no vendor re-read
+1>2 frameworks/ai-production-chain.md - no vendor re-read
+1>2 frameworks/automation-and-release-gate.md - no vendor re-read
+1>2 frameworks/camera-and-motion-words.md - needs source ids
+1>2 frameworks/emirates-dress-settings.md - needs source ids
+1>2 frameworks/fault-catalogue.md - no vendor re-read
+1>2 frameworks/fault-causes-cases-pictures.md - no vendor re-read
+1>2 frameworks/fault-causes-film.md - no vendor re-read
+1>2 frameworks/fault-causes-pictures.md - no vendor re-read
+1>2 frameworks/fault-causes.md - no vendor re-read
+1>2 frameworks/film-lessons.md - needs source ids
+1>2 frameworks/film-prompt-anatomy.md - no vendor re-read
+1>2 frameworks/gulf-method-pictures.md - needs source ids
+1>2 frameworks/gulf-method-voice-calendar.md - needs source ids
+1>2 frameworks/gulf-method.md - needs source ids
+1>2 frameworks/higgsfield-cookbook-2.md - no vendor re-read
+1>2 frameworks/higgsfield-cookbook-3.md - no vendor re-read
+1>2 frameworks/higgsfield-cookbook-4.md - no vendor re-read
+1>2 frameworks/higgsfield-index.md - no vendor re-read
+1>2 frameworks/higgsfield-recipe-cinema-kling.md - no vendor re-read
+1>2 frameworks/higgsfield-recipe-happy-wan.md - no vendor re-read
+1>2 frameworks/higgsfield-recipe-other-video.md - no vendor re-read
+1>2 frameworks/higgsfield-recipe-pictures.md - no vendor re-read
+1>2 frameworks/higgsfield-recipe-piece-types.md - needs source ids
+1>2 frameworks/higgsfield-recipe-seedance.md - no vendor re-read
+1>2 frameworks/higgsfield-recipe-tools-edit.md - no vendor re-read
 frameworks/makers-finish-cutout.md | 2 (read, was 0 or 1)
   deepened D12: Choosing added
 frameworks/makers-finish-voice-sync.md | 2 (read, was 0 or 1)
@@ -82,46 +55,26 @@ frameworks/makers-video-kling-minimax.md | 2 (read, was 0 or 1)
   deepened D12: Choosing added
 frameworks/makers-video.md | 2 (was 1, read)
   deepened D12: Choosing by brief
-frameworks/model-facts.md | 1
-  needs: Choosing, traps, decision rule
-frameworks/picture-lessons.md | 1
-  needs: Choosing, source ids
-frameworks/picture-prompt-anatomy.md | 1
-  needs: Choosing, decision rule
-frameworks/prompt-method.md | 1
-  needs: Choosing, decision rule
-frameworks/prompt-reverse.md | 1
-  needs: Choosing, decision rule
-frameworks/ramadan-back-schedule.md | 1
-  needs: Choosing, decision rule, source ids
-frameworks/recipes-cars-fashion.md | 1
-  needs: Choosing, decision rule
-frameworks/recipes-fragrance.md | 1
-  needs: Choosing, decision rule, source ids
-frameworks/reference-roles.md | 1
-  needs: Choosing, decision rule
-frameworks/sample-patterns.md | 1
-  needs: Choosing, decision rule
-frameworks/sound-method-arabic-voice.md | 1
-  needs: Choosing, decision rule
-frameworks/sound-method-beats-and-timing.md | 1
-  needs: Choosing, decision rule
-frameworks/sound-method-loudness.md | 1
-  needs: Choosing, decision rule
-frameworks/sound-method.md | 1
-  needs: Choosing, decision rule
-frameworks/tools-outside-the-route.md | 1
-  needs: Choosing, traps, decision rule
-frameworks/unit-prices.md | 1
-  needs: Choosing, decision rule, source ids
-library/m9/playbook-watch-and-plan.md | 1
-  needs: Choosing, decision rule, source ids
-library/open-generation/conditioning.md | 1
-  needs: Choosing, decision rule
-library/open-generation/open-weights-licences.md | 1
-  needs: Choosing, decision rule
-library/open-generation/playbook-open-generation-run.md | 1
-  needs: Choosing, decision rule, source ids
+1>2 frameworks/model-facts.md - no vendor re-read
+1>2 frameworks/picture-lessons.md - needs source ids
+1>2 frameworks/picture-prompt-anatomy.md - no vendor re-read
+1>2 frameworks/prompt-method.md - no vendor re-read
+1>2 frameworks/prompt-reverse.md - no vendor re-read
+1>2 frameworks/ramadan-back-schedule.md - needs source ids
+1>2 frameworks/recipes-cars-fashion.md - no vendor re-read
+1>2 frameworks/recipes-fragrance.md - needs source ids
+1>2 frameworks/reference-roles.md - no vendor re-read
+1>2 frameworks/sample-patterns.md - no vendor re-read
+1>2 frameworks/sound-method-arabic-voice.md - no vendor re-read
+1>2 frameworks/sound-method-beats-and-timing.md - no vendor re-read
+1>2 frameworks/sound-method-loudness.md - no vendor re-read
+1>2 frameworks/sound-method.md - no vendor re-read
+1>2 frameworks/tools-outside-the-route.md - no vendor re-read
+1>2 frameworks/unit-prices.md - needs source ids
+1>2 library/m9/playbook-watch-and-plan.md - needs source ids
+1>2 library/open-generation/conditioning.md - no vendor re-read
+1>2 library/open-generation/open-weights-licences.md - no vendor re-read
+1>2 library/open-generation/playbook-open-generation-run.md - needs source ids
 playbooks/aerial-drone-and-time-lapse.md | 2 (read, was 1)
   deepened D12: Choosing added
 playbooks/ai-characters-across-shots.md | 2 (read, was 1)
@@ -180,18 +133,15 @@ playbooks/trailer-plates.md | 2 (read, was 1)
   deepened D12: Choosing added
 playbooks/write-the-generation-plan.md | 2 (read, was 1)
   deepened D12: Choosing added
-tools.md | 1
-  needs: Choosing, decision rule
-uae.md | 1
-  needs: Choosing, decision rule
+1>2 tools.md - no vendor re-read
+1>2 uae.md - no vendor re-read
 frameworks/cut-cues-and-carry-over.md | 2
   needs: Choosing
 frameworks/higgsfield-cookbook.md | 2
   needs: Choosing
 frameworks/model-families.md | 2
   needs: Choosing
-frameworks/prompt-method-2.md | 2
-  needs: Choosing
+2>2 frameworks/prompt-method-2.md - Choosing added; evidence rows unchanged
 frameworks/prompt-method-evidence.md | 2
   needs: Choosing
 frameworks/recipes-food-and-interiors.md | 2
@@ -226,3 +176,8 @@ library/m9/sd-flux-workflows.md | 3
   needs: nothing found
 library/m9/tools-outside-the-route.md | 3
   needs: nothing found
+
+## D35 new files (score after)
+
+3 library/d35/vector-animation-lottie.md - no player run
+3 library/d35/code-rendered-video-remotion.md - not installed or rendered
