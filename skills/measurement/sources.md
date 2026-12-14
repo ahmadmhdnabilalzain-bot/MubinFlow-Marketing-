@@ -3008,3 +3008,264 @@
 - tier: P
 - supports: wait_for_update in milliseconds lets an asynchronous banner
   update consent before tags fire; 500 in the example
+
+## S31400
+- title: Default channel group
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9756891
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: channel rules for manual, Google Ads, DV360, CM360, SA360 and
+  Merchant Center traffic; AI Assistant, Mobile Push, Paid Shopping rules;
+  Unassigned; 15 June 2022 note
+
+## S31401
+- title: Engagement rate and bounce rate
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/12195621
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: engaged session: over 10 seconds, a key event or 2 or more views;
+  first_visit, first_open and session_start excluded
+
+## S31402
+- title: Event collection limits
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9267744
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 40 character event name; key event needs the appended _c so a name
+  over 40 is not a key event; parameter and item limits
+
+## S31403
+- title: Measurement Protocol: send events
+- publisher: Google for Developers
+- url: https://developers.google.com/analytics/devguides/collection/protocol/ga4/sending-events
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: no synthetic session_id; 72 hour backdating; 24 hour session
+  window; 48 hour join
+
+## S31404
+- title: Measurement Protocol reference
+- publisher: Google for Developers
+- url: https://developers.google.com/analytics/devguides/collection/protocol/ga4/reference
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 25 events and 25 user properties a request; body under 130 kB;
+  name and value lengths
+
+## S31405
+- title: Measurement Protocol: validate events
+- publisher: Google for Developers
+- url: https://developers.google.com/analytics/devguides/collection/protocol/ga4/validating-events
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: validation server /debug; validation_behavior; api_secret not
+  checked; events not in reports
+
+## S31406
+- title: Import events (Data Import)
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/10325025
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 10 data sources; 4 hours for custom dimensions; 24 hours to
+  reports; unassigned imported; required fields and limits
+
+## S31407
+- title: Manage offline conversions
+- publisher: Google Ads API
+- url: https://developers.google.com/google-ads/api/docs/conversions/upload-offline
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 15 June 2026 Data Manager API rule; allowlist error; identifier
+  precedence; consent; reporting date and delay; expired click error
+
+## S31408
+- title: Manage conversion adjustments
+- publisher: Google Ads API
+- url: https://developers.google.com/google-ads/api/docs/conversions/upload-adjustments
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: adjustments by order_id; gclid and gbraid but not wbraid;
+  restatement value; partial_failure
+
+## S31409
+- title: Limits and quotas
+- publisher: Data Manager API
+- url: https://developers.google.com/data-manager/api/limits
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 100,000 a day and 300 a minute ingestion; 50,000 a day other
+  services; 2,000 events and 10 destinations a request
+
+## S31410
+- title: Events overview
+- publisher: Data Manager API
+- url: https://developers.google.com/data-manager/api/devguides/events
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: event types; 14 day trial for multi-source conversions; store
+  sales and call conversions cannot be adjusted
+
+## S31411
+- title: Send events: Google Ads offline conversions
+- publisher: Data Manager API
+- url: https://developers.google.com/data-manager/api/devguides/events/google-ads/offline/send-events
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: event fields, identifier requirements, lead id and match id not
+  yet attributed, transaction id deduplication
+
+## S31412
+- title: Conversion adjustments
+- publisher: Data Manager API
+- url: https://developers.google.com/data-manager/api/devguides/events/google-ads/conversion-adjustments
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: same transaction id adjusts; value overwritten; user data
+  supplemented only if missing; unmatched becomes new
+
+## S31413
+- title: Import offline conversions
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/7014069
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: legacy label; upload an extra day; 24 to 48 hours; wait 4 to 6
+  hours after a new action; result files kept 30 to 60 days
+
+## S31414
+- title: Formatting requirements
+- publisher: Data Manager API
+- url: https://developers.google.com/data-manager/api/devguides/concepts/formatting
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: email, phone, name normalisation; SHA-256; gmail dot and plus rule
+  only for gmail.com and googlemail.com
+
+## S31415
+- title: Set up consent mode on websites
+- publisher: Google tag platform
+- url: https://developers.google.com/tag-platform/security/guides/consent
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: ads_data_redaction behaviour; url_passthrough parameters; update
+  on the consent page
+
+## S31416
+- title: Data API limits and quotas
+- publisher: Google for Developers
+- url: https://developers.google.com/analytics/devguides/reporting/data/v1/quotas
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: core, realtime and funnel token, concurrency and server error
+  quotas; 120 thresholded requests an hour
+
+## S31417
+- title: ModelSpec
+- publisher: Meridian
+- url: https://developers.google.com/meridian/reference/api/meridian/model/spec/ModelSpec
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: media_prior_type, rf_prior_type, roi_calibration, deprecated
+  calibration period arguments, knots, holdout
+
+## S31418
+- title: CalibrationSpec
+- publisher: Meridian
+- url: https://developers.google.com/meridian/reference/api/meridian/model/spec/CalibrationSpec
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: DateRange or ChannelCalibrationSpec sequences, not mixed
+
+## S31419
+- title: Lift studies
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/marketing-api/guides/lift-studies
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: cells, treatment and control shares, restrictions after start,
+  result fields, buyers metrics cut-off of 13 July 2021
+
+## S31420
+- title: About Conversion Lift
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/12003020
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: user-based and geography-based metric lists; availability by
+  account
+
+## S31421
+- title: Set up Brand Lift
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/9049373
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: up to 3 metrics from the listed seven; ad recall verbs; 48 hour
+  approval; policy limits
+
+## S31422
+- title: Unique Reach: Definition
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/9012727
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: unique users and average impression frequency per user;
+  deduplicated across devices, formats and networks
+
+## S31423
+- title: Set up Conversion Lift based on users
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/12005564
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 1,000 observed conversions a month; 5,000 US dollar budget;
+  holdout up to 50 percent; certainty bands; 7 and 14 day lengths
+
+## S31426
+- title: Conversions vs. key events in Google Analytics
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/13965727
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: causes of key event against conversion gaps; 15 June 2026 consent
+  mode single control; one web and one app conversion per key event; not
+  exported to BigQuery
+
+## S31427
+- title: Google Ads API release notes
+- publisher: Google for Developers
+- url: https://developers.google.com/google-ads/api/docs/release-notes
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: dated versions v24 to v26.3 with conversion, lift and enhanced
+  conversions changes

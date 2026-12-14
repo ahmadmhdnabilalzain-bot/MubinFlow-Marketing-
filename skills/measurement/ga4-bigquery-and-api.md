@@ -172,3 +172,27 @@ needs about 24 hours, so take it from the daily export [S14319].
 - Joining intraday and daily tables for the same date: double rows.
 - Starting the link on the day a report is due: history begins at the
   link, not before.
+
+## Data API quotas, read 2026-12-14
+
+Google Analytics Data API v1 quotas per property [S31416]; the first
+figure is a standard property, the second a 360 property:
+- Core tokens per property a day 200,000 and 2,000,000; an hour
+  40,000 and 400,000; per project per property an hour 14,000 and
+  140,000.
+- Concurrent requests per property 10 and 50.
+- Server errors per project per property an hour 10 and 50: 500, 503
+  and 504 responses are charged, and past the cap the API blocks that
+  project for that property.
+- Realtime and Funnel methods each have their own set of the same
+  numbers; one request charges only one category.
+- Daily quotas refresh at midnight Pacific time; hourly quotas within
+  the hour. A request charges both the per-property and the
+  per-project hourly quota. Most requests cost 10 tokens or fewer;
+  more rows, more columns, complex filters, long date ranges and high
+  cardinality dimensions such as `pagePath` cost more.
+- Potentially thresholded dimensions (`userAgeBracket`, `userGender`,
+  `brandingInterest`, `audienceId`, `audienceName`) allow 120
+  requests an hour per property.
+- Ask for `returnPropertyQuota: true` to see the tokens left. Retry
+  a 429 with backoff; do not retry a 504 in a loop.

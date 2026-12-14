@@ -174,7 +174,8 @@ Frameworks (domain knowledge):
 - [Writing an insight](frameworks/insight-writing.md): read to write up.
 - [Analysis traps](frameworks/analysis-traps.md): read when a result looks odd.
 - [Creative tests](frameworks/creative-test-reading.md): read to call a winner.
-- [Reporting APIs](frameworks/reporting-apis.md): read for API limits.
+- [Reporting APIs](frameworks/reporting-apis.md): read for API limits,
+  Business Profile metrics and Data Manager API quotas.
 - [Personal data](frameworks/personal-data-reports.md): read for names, phones.
 - [Sizing](frameworks/opportunity-sizing.md): read to size a prize, rank.
 - [SQL](frameworks/sql-and-bigquery.md): read to write a query to run.

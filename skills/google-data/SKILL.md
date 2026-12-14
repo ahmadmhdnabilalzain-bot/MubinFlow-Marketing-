@@ -119,4 +119,6 @@ the sample size and the figures' limits.
   client's site or comparing competitors.
 - [The product's adapter today](adapter-today.md): read to know what the
   Google adapter calls, refuses and does not yet support.
+- [Search Console API](search-console-api.md): read when organic query, page,
+  device, branded split, AI feature or Lens figures are asked for.
 - [Sources](sources.md): read when a claim needs checking.

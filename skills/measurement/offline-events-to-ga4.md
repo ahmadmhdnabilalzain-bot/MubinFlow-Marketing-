@@ -34,6 +34,27 @@ platforms. Keep the click identifiers and consent rules in
 Choose the protocol when the CRM can call an endpoint, the CSV when a
 person uploads weekly. Both only work if the identifier was stored.
 
+Limits and validation, read 2026-12-14:
+- Measurement Protocol: up to 25 events and 25 user properties a
+  request; body under 130 kB; event name 40 characters, parameter
+  name 40, parameter value 100 (500 on a 360 property), user
+  property name 24 and value 36 [S31404]. Never invent a
+  `session_id` on the server: it starts a server-only session with no
+  source or landing page [S31403].
+- Validate first: post to the validation server (the URL has
+  `/debug`); events sent there never reach reports. Use
+  `validation_behavior: ENFORCE_RECOMMENDATIONS` while building, and
+  leave it unset in production. It rejects events and user
+  properties older than 72 hours. The server does not check
+  `api_secret` or `firebase_app_id`, and a malformed event can still
+  return HTTP 200, so read `validationMessages` (codes such as
+  `NAME_INVALID`) [S31405][S31404].
+- Data Import (events): up to 10 data sources; custom dimensions need
+  up to 4 hours before an upload can use them; reports may take up
+  to 24 hours; unattributable rows show as "(unassigned imported)",
+  caused by no `session_id` or `session_start`, or no matching online
+  profile; reserved names are rejected [S31406].
+
 ## Method
 
 1. At form submit, capture the GA `client_id`, `session_id`, the
@@ -74,8 +95,10 @@ person uploads weekly. Both only work if the identifier was stored.
     long after the click it can count [S4005]. A click older than
     the window is refused for that row with a partial failure,
     "click occurred before this conversion's click-through
-    window" [S14323]. Google now steers new imports to Data
-    Manager and calls offline conversion import legacy [S14324].
+    window" [S14323]. Since 15 June 2026 new
+    implementations must use the Data Manager API; full rules,
+    precedence and adjustments in [Google Ads conversion upload](
+    google-ads-conversion-upload.md) [S31407].
   - Meta (Conversions API, offline): `event_time` up to 7 days before
     sending; one older event fails the whole request. The page also
     advises uploading store transactions within 62 days; where the
