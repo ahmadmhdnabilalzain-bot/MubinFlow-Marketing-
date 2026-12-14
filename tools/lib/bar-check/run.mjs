@@ -3,6 +3,7 @@ import { createRequire } from 'node:module';
 import { tour } from './tour.mjs';
 import { runStates } from './states.mjs';
 import { ensureArabic, fontCheck, bidiCheck } from './arabic.mjs';
+import { firstFrame } from './page-ui.mjs';
 import * as C from './checks.mjs';
 
 const require = createRequire(import.meta.url);
@@ -43,6 +44,7 @@ async function pass(browser, helper, opts, width) {
   const out = { timing: null, rtl: true };
   if (opts.lang === 'ar') out.rtl = await ensureArabic(page);
   out.timing = await page.evaluate(() => window.__bc);
+  out.first = await page.evaluate(firstFrame);
   out.tour = await tour(page, helper, vp);
   if (width === 1440) await extras(page, opts, out);
   await ctx.close();
@@ -71,6 +73,7 @@ export async function runChecks(opts) {
       C.voidsResult(tours), C.sizesResult(tours), C.ratioResult(tours),
       C.overflowResult(tours), C.statesResult(d.states),
       C.coveredResult(tours), C.placeholderResult(tours),
+      C.firstFrameResult({ 1440: d.first, 375: m.first }),
     ];
     if (opts.lang === 'ar') res.push(C.arabicResult(d.font, d.bidi, d.rtl));
     res.push(C.timingResult(d.timing));

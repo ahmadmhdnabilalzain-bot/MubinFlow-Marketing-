@@ -35,7 +35,7 @@ not build cards, pills, dashboards or browser mock-ups as the subject
 The project builds with Vite base `./`, so it runs from any folder.
 Versions are pinned and GSAP is banned (LEDGER 4dx): scroll is Lenis
 read through a store, reveals are Motion, and the camera is a
-CatmullRom rail [S39600][S39601][S39604][S39605].
+CatmullRom rail [S39630][S39631][S39634][S39635].
 
 ## Swap the subject
 
@@ -44,7 +44,7 @@ CatmullRom rail [S39600][S39601][S39604][S39605].
   (`public/fonts/glyph-display.typeface.json`). Another OFL face
   arrives as a typeface file the agent makes with its own tools, kept
   in `public/fonts` with its licence file and set in `GLYPH_FONT`; if
-  it cannot make one, keep the shipped face [S39606][S39607].
+  it cannot make one, keep the shipped face [S39636][S39637].
 - A logo or a model: replace `GlyphSubject` with a glTF mesh (see
   [glTF assets](3d-gltf-assets.md)) or an `ExtrudeGeometry` from an
   SVG outline; keep the material (`GlassMaterial` or `BrushedMetal`)
@@ -53,13 +53,13 @@ CatmullRom rail [S39600][S39601][S39604][S39605].
 - Another material: `preset="crystal" | "frosted" | "tinted"`; for
   anything else, tune `glassPresets` in `materials/glass.tsx`.
   `applyDisplacement` adds simplex-noise vertex motion to a
-  standard material [S39610].
+  standard material [S39640].
 - Another light: replace the HDRI file and `HDRI` in `Lights.tsx`
-  (Poly Haven, CC0 only) [S39609].
+  (Poly Haven, CC0 only) [S39639].
 - Another language: add a locale to `copy.ts` and `Locale`; the layout
   already uses logical properties, so Arabic needs no overrides. The
   Arabic face is a variable-font slot, `public/fonts/arabic-variable
-  .woff2` [S39608].
+  .woff2` [S39638].
 
 ## Performance budget
 
@@ -101,4 +101,4 @@ Same scene. The rail pulls the camera back on portrait screens
 smooths wheel input only and touch scroll stays native, and the
 quality monitor drops the level on slow devices. Shots at 375 are part
 of the gate. Reduced motion and no-WebGL pages both show a composed
-still, never a blank screen [S39602][S39603].
+still, never a blank screen [S39632][S39633].
