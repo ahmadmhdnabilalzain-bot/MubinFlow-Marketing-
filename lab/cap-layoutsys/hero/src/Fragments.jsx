@@ -1,0 +1,105 @@
+import { useLayoutEffect, useMemo, useRef } from 'react';
+import { useFrame } from '@react-three/fiber';
+import { ConvexGeometry } from 'three/examples/jsm/geometries/ConvexGeometry.js';
+import { Matrix4, Quaternion, Vector3, Euler, MeshPhysicalMaterial,
+  ShaderMaterial, AdditiveBlending, DoubleSide } from 'three';
+import { shaftVert, shaftFrag } from './shaders.js';
+
+// Deterministic pseudo-random so every load is the same picture.
+function rng(seed) {
+  let s = seed;
+  return () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
+}
+
+function shard(rand) {
+  const pts = [];
+  for (let i = 0; i < 9; i += 1) {
+    pts.push(new Vector3((rand() - 0.5) * 0.5, (rand() - 0.5) * 1.1,
+      (rand() - 0.5) * 0.28));
+  }
+  return new ConvexGeometry(pts).toNonIndexed();
+}
+
+const N = 46;
+
+// The second depth layer: small crystal fragments receding in Z.
+export function Fragments() {
+  const mesh = useRef();
+  const data = useMemo(() => {
+    const rand = rng(7);
+    const geos = [shard(rand), shard(rand), shard(rand)];
+    geos.forEach((g) => g.computeVertexNormals());
+    const items = Array.from({ length: N }, (_, i) => {
+      const a = rand() * Math.PI * 2;
+      const r = 1.8 + rand() * 6.5;
+      return {
+        g: i % 3, pos: new Vector3(Math.cos(a) * r, Math.sin(a) * r * 0.7,
+          -6 - rand() * 42),
+        spin: new Vector3(rand() - 0.5, rand() - 0.5, rand() - 0.5),
+        s: 0.35 + rand() * 0.9, phase: rand() * 6,
+      };
+    });
+    return { geos, items };
+  }, []);
+  const mat = useMemo(() => new MeshPhysicalMaterial({
+    color: '#d6ecf5', roughness: 0.06, metalness: 0, clearcoat: 1,
+    transparent: true, opacity: 0.5, flatShading: true,
+    envMapIntensity: 2.2, side: DoubleSide, depthWrite: false,
+  }), []);
+  const meshes = useRef([]);
+  useLayoutEffect(() => { meshes.current = []; }, []);
+  const tmp = useMemo(() => ({ m: new Matrix4(), q: new Quaternion(),
+    e: new Euler(), sc: new Vector3() }), []);
+
+  useFrame(({ clock }) => {
+    const t = clock.elapsedTime;
+    data.items.forEach((it, i) => {
+      const m = meshes.current[i];
+      if (!m) return;
+      m.position.set(it.pos.x, it.pos.y + Math.sin(t * 0.3 + it.phase) * 0.12,
+        it.pos.z);
+      m.rotation.set(it.spin.x * t * 0.35 + it.phase,
+        it.spin.y * t * 0.35, it.spin.z * t * 0.3);
+    });
+  });
+  return (
+    <group ref={mesh}>
+      {data.items.map((it, i) => (
+        <mesh key={i} ref={(el) => { meshes.current[i] = el; }}
+          geometry={data.geos[it.g]} material={mat} scale={it.s} />
+      ))}
+    </group>
+  );
+}
+
+const SHAFTS = [
+  { c: [1.0, 0.5, 0.25], x: -3.5, z: -16, a: 0.5, w: 1.6, al: 0.09 },
+  { c: [0.35, 0.6, 1.0], x: 4.0, z: -20, a: -0.45, w: 1.2, al: 0.08 },
+  { c: [1.0, 0.55, 0.3], x: 1.5, z: -26, a: 0.2, w: 2.2, al: 0.07 },
+  { c: [0.3, 0.55, 1.0], x: -5.0, z: -30, a: -0.3, w: 1.8, al: 0.08 },
+  { c: [1.0, 0.5, 0.28], x: 5.5, z: -34, a: 0.6, w: 2.4, al: 0.06 },
+  { c: [0.4, 0.65, 1.0], x: -1.0, z: -40, a: -0.15, w: 3.0, al: 0.06 },
+];
+
+// Soft beams of light behind the glass, deeper as you scroll.
+export function Shafts() {
+  const mats = useMemo(() => SHAFTS.map((s, i) => new ShaderMaterial({
+    vertexShader: shaftVert, fragmentShader: shaftFrag,
+    transparent: true, depthWrite: false, blending: AdditiveBlending,
+    uniforms: { uColor: { value: s.c }, uAlpha: { value: s.al },
+      uTime: { value: 0 }, uSeed: { value: i / SHAFTS.length } },
+  })), []);
+  useFrame(({ clock }) => mats.forEach((m) => {
+    m.uniforms.uTime.value = clock.elapsedTime;
+  }));
+  return (
+    <group>
+      {SHAFTS.map((s, i) => (
+        <mesh key={i} position={[s.x, 0, s.z]} rotation={[0, 0, s.a]}
+          material={mats[i]} renderOrder={-5}>
+          <planeGeometry args={[s.w, 34]} />
+        </mesh>
+      ))}
+    </group>
+  );
+}
