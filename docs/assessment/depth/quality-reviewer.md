@@ -1,0 +1,170 @@
+# Depth scores: quality-reviewer
+
+Scored 2026-12-14 (unit D19) against LEDGER 4gt and 4gx.
+Score 0 to 3; each entry: score, path, then what is missing.
+The list is the state before this unit; see the last section.
+Scores come from file signals (Choosing, traps, dated sources,
+decision rules); only the files deepened were read in full. 3 meets
+the bar; 0 to 1 is deepened. Examples, checklists and templates are
+not scored.
+
+- 1 frameworks/accept-rows.md
+ lacks Choosing,dated src,rules
+- 1 frameworks/accessibility-rows.md
+ lacks Choosing,dated src,rules
+- 0 frameworks/arabic-edition-rows.md
+ lacks Choosing,traps,dated src,rules
+- 0 frameworks/arabic-letterforms.md
+ lacks Choosing,traps,dated src,rules
+- 0 frameworks/award-entry-hold.md
+ lacks Choosing,traps,dated src
+- 1 frameworks/blind-comparison.md
+ lacks Choosing,dated src,rules
+- 0 frameworks/brand-conformance.md
+ lacks Choosing,traps,dated src
+- 1 frameworks/critique-rubric.md
+ lacks Choosing,dated src,rules
+- 0 frameworks/evidence-and-sampling.md
+ lacks Choosing,traps,dated src,rules
+- 1 frameworks/expected-spend.md
+ lacks Choosing,dated src,rules
+- 0 frameworks/fault-catalogue.md
+ lacks Choosing,traps,dated src,rules
+- 0 frameworks/field-data-after-launch.md
+ lacks Choosing,traps,dated src,rules
+- 0 frameworks/independence.md
+ lacks Choosing,traps,dated src,rules
+- 1 frameworks/judge-calibration.md
+ lacks Choosing,dated src,rules
+- 0 frameworks/marks-through-the-chain.md
+ lacks Choosing,traps,dated src
+- 0 frameworks/named-moves.md
+ lacks Choosing,traps,dated src,rules
+- 0 frameworks/reading-the-viewer.md
+ lacks Choosing,traps,dated src
+- 0 frameworks/reference-sets.md
+ lacks Choosing,traps,dated src,rules
+- 0 frameworks/sampling-power.md
+ lacks Choosing,traps,dated src,rules
+- 0 frameworks/severity-and-the-budget.md
+ lacks Choosing,traps,dated src
+- 1 frameworks/the-bar-at-the-reviewers-desk.md
+ lacks Choosing,dated src,rules
+- 0 frameworks/the-critique.md
+ lacks Choosing,traps,dated src,rules
+- 0 frameworks/voice-and-likeness-stop.md
+ lacks Choosing,traps,dated src,rules
+- 0 frameworks/website-standard.md
+ lacks Choosing,traps,dated src,rules
+- 1 frameworks/words-on-screen-and-captions.md
+ lacks Choosing,dated src
+- 1 library/measured-qc/artefact-guide.md
+ lacks traps,dated src,rules
+- 1 library/measured-qc/design-print-qa.md
+ lacks Choosing,dated src
+- 2 library/measured-qc/measured-qc-run.md
+ lacks dated src,rules
+- 1 library/measured-qc/measured-qc.md
+ lacks Choosing,dated src
+- 1 library/measured-qc/qc-tools-register.md
+ lacks traps,dated src,rules
+- 1 library/measured-qc/timed-text-conformance.md
+ lacks Choosing,dated src
+- 1 library/measured-qc/video-metrics.md
+ lacks Choosing,dated src
+- 2 library/measured-qc/web-qa-run.md
+ lacks dated src,rules
+- 1 library/measured-qc/web-qa.md
+ lacks Choosing,dated src
+- 0 library/review-method/acceptance-sampling.md
+ lacks Choosing,traps,dated src
+- 1 library/review-method/approach-fit.md
+ lacks Choosing,dated src
+- 1 library/review-method/arabic-proof-rows.md
+ lacks Choosing,dated src
+- 1 library/review-method/back-translation-panel.md
+ lacks Choosing,dated src
+- 1 library/review-method/brief-traceability.md
+ lacks Choosing,dated src,rules
+- 0 library/review-method/claim-substantiation.md
+ lacks Choosing,traps,dated src
+- 1 library/review-method/claims-and-provenance-run.md
+ lacks traps,dated src
+- 1 library/review-method/defect-root-cause.md
+ lacks Choosing,dated src
+- 1 library/review-method/gulf-register-rubric.md
+ lacks Choosing,dated src
+- 1 library/review-method/platform-policy-rows.md
+ lacks Choosing,dated src
+- 1 library/review-method/provenance-check.md
+ lacks Choosing,dated src,rules
+- 0 library/review-method/regression-review.md
+ lacks Choosing,traps,dated src
+- 1 library/review-method/review-method-run.md
+ lacks traps,dated src
+- 1 library/review-method/test-case-design.md
+ lacks Choosing,dated src
+- 1 playbooks/accept-a-picture.md
+ lacks Choosing,dated src,rules
+- 0 playbooks/accept-a-shot.md
+ lacks Choosing,traps,dated src,rules
+- 0 playbooks/accept-voice-effects-music.md
+ lacks Choosing,traps,dated src,rules
+- 1 playbooks/audit-finished-film.md
+ lacks Choosing,dated src,rules
+- 1 playbooks/beat-the-field-side-by-side.md
+ lacks Choosing,dated src,rules
+- 1 playbooks/check-contact-points.md
+ lacks Choosing,dated src,rules
+- 0 playbooks/critique-rendered-work.md
+ lacks Choosing,traps,dated src,rules
+- 0 playbooks/first-attempt-share.md
+ lacks Choosing,traps,dated src,rules
+- 1 playbooks/hold-or-release.md
+ lacks Choosing,dated src
+- 0 playbooks/hook-and-journey.md
+ lacks Choosing,traps,dated src,rules
+- 0 playbooks/label-the-piece.md
+ lacks Choosing,traps,dated src
+- 0 playbooks/review-a-website.md
+ lacks Choosing,traps,dated src,rules
+- 0 playbooks/review-cinema-frames.md
+ lacks Choosing,traps,dated src,rules
+- 0 playbooks/review-design-deliverable.md
+ lacks Choosing,traps,dated src,rules
+- 0 playbooks/review-generation-plan.md
+ lacks Choosing,traps,dated src
+- 0 playbooks/review-under-deadline.md
+ lacks Choosing,traps,dated src,rules
+- 0 playbooks/run-a-blind-comparison.md
+ lacks Choosing,traps,dated src,rules
+- 0 playbooks/sample-in-bulk.md
+ lacks Choosing,traps,dated src,rules
+- 0 playbooks/search-for-look-alikes.md
+ lacks Choosing,traps,dated src,rules
+- 1 playbooks/write-a-refusal.md
+ lacks Choosing,dated src,rules
+- 1 tools.md
+ lacks Choosing,dated src,rules
+- 0 uae.md
+ lacks Choosing,traps,dated src
+
+## Deepened in this unit (score before to after)
+- frameworks/judge-calibration.md: 1 to 3
+  left: no UAE-specific panel data
+- frameworks/accessibility-rows.md: 1 to 3
+  left: platform alt-text limits unread
+- frameworks/website-standard.md: 0 to 3
+  left: field data needs the client's site
+- frameworks/sampling-power.md: 0 to 3
+  left: paid ISO 2859 tables unread
+- frameworks/severity-and-the-budget.md: 0 to 3
+  left: UAE cost figures not sourced
+- frameworks/the-critique.md: 0 to 3
+  left: no study of reviewer anchoring read
+- frameworks/independence.md: 0 to 2
+  left: IESBA text itself unread, secondary
+- playbooks/hold-or-release.md: 1 to 2
+  left: cost figures invented, no source
+
+Still 0 or 1 after this pass: every other file marked 0 or 1 above.

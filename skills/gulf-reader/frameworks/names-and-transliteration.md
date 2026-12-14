@@ -63,3 +63,62 @@ line writes `ريمال`, finding level 3: not the sheet's form. Result:
 failed until corrected.
 
 Guidance for marketers; the owner of a name has the last word.
+
+## Why a scheme cannot settle a spelling (read 2026-12-14)
+
+- The machine scheme in the Unicode locale data follows the UN
+  geographic names system, with some ISO 233 forms where two letters
+  would otherwise collide: ج is `j`, ق is `q`, ك is `k`, خ is `kh`,
+  غ is `gh` [S13804]. Its own notes say it does not assimilate the
+  article `al` and does not hyphenate [S13804].
+- Short vowels are not written in a name, so the same letters give
+  `Mansoori`, `Mansouri` and `Mansuri`. All three are the same
+  Arabic; a scheme cannot choose among them and a reader cannot call
+  one wrong. The owner's own form is the only fact. [judgment]
+- Speech differs from the letters: an Emirati speaker may say ج and
+  ق in the local way ([Emirati markers](emirati-markers.md)), so the
+  Latin spelling in a family's papers can differ from what a scheme
+  gives. Do not "restore" it.
+
+## Method: the name trail
+
+Rule: a name is right when every place it appears matches the
+owner's form, and the one place that matters most matches exactly.
+1. Collect the forms: the sheet, the owner's signature or site, the
+   caption, the English post, any tagged handle.
+2. Mark the one form that must match a document (a licence, a
+   booking, an invoice); that form wins over looks.
+3. Compare the others to it letter by letter in both scripts.
+4. Round trip: read the Latin back to Arabic by the owner's rule.
+   If the Arabic you get is not the sheet's, the Latin is a finding.
+5. Settle the article: `Al`, `Al-`, `AL` or joined. Pick the owner's
+   and test it in the handle and the hashtag, where a hyphen breaks.
+
+Departure: where the owner has two forms in public use (a trading
+name and a personal one), the post uses the form the audience knows
+and the sheet records the other; say which in the finding.
+
+## Traps
+
+- Fixing a family name to the commonest spelling: the family may use
+  the rarer one on every document.
+- A brand name in Arabic letters that spells a different word when
+  read fast (a name that reads as a common noun): say both readings
+  and let the owner pick.
+- Tashkeel (short-vowel marks) added to a name to "help": leave it
+  off unless the sheet adds it; a wrong mark is worse than none.
+- Hashtags of names: a joined `Al` can hide a word break. See
+  [hashtags and handles](../library/l10/read-hashtags-and-handles.md).
+
+## Choosing
+
+- A person's name in a caption or credit: the owner's form only, no
+  scheme. Near alternative, a standard scheme: right for a catalogue,
+  wrong for a living person.
+- A new brand name in two scripts: pick the Arabic form first, test
+  the reading with the panel, then set the Latin form to match.
+  Choosing the Latin first yields an Arabic that reads awkwardly.
+- A place name: the client's signage, then the authority's map form;
+  never a scheme.
+- A product name copied from a foreign maker: the maker's registered
+  Arabic form if one exists, otherwise leave the Latin.

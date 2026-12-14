@@ -590,3 +590,54 @@ Every volatile fact in this pack cites one of these.
 - tier: S
 - supports: Latin letters and numerals used for informal dialect; varies by
   dialect; used first by youth and now also in advertising (lead read)
+
+## S13800
+- title: CLDR numbers data for ar-AE (cldr-json)
+- publisher: Unicode Consortium
+- url: https://github.com/unicode-org/cldr-json/blob/main/cldr-json/cldr-numbers-full/main/ar-AE/numbers.json
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: default numbering system for the UAE Arabic locale is Latin digits;
+  Arabic-Indic digits are the native option; percent and currency patterns
+
+## S13801
+- title: CLDR Gregorian calendar data for ar-AE (cldr-json)
+- publisher: Unicode Consortium
+- url: https://github.com/unicode-org/cldr-json/blob/main/cldr-json/cldr-dates-full/main/ar-AE/ca-gregorian.json
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: month names (يناير to ديسمبر), date patterns, day periods (ص, م,
+  مساءً)
+
+## S13802
+- title: CLDR week data (cldr-json)
+- publisher: Unicode Consortium
+- url: https://github.com/unicode-org/cldr-json/blob/main/cldr-json/cldr-core/supplemental/weekData.json
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: UAE week starts Monday in the data; weekend Saturday and Sunday by
+  the default entry
+
+## S13803
+- title: Public holidays (UAE government portal)
+- publisher: UAE government portal (u.ae)
+- url: https://u.ae/en/information-and-services/public-holidays-and-religious-affairs/public-holidays
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Islamic holidays set by moon sighting; Eid Al Fitr 1 to 3 Shawwal,
+  extra day if Ramadan has 30; a holiday is not moved when it meets the weekend;
+  National Day 2 and 3 December
+
+## S13804
+- title: CLDR transform Arabic-Latin (cldr, common/transforms)
+- publisher: Unicode Consortium
+- url: https://github.com/unicode-org/cldr/blob/main/common/transforms/Arabic-Latin.xml
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: machine scheme follows UNGEGN with some ISO 233 forms; no al
+  assimilation and no hyphenation; ج j, ق q, ك k, خ kh, غ gh

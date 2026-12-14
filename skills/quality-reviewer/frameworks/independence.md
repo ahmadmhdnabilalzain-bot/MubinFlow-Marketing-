@@ -68,3 +68,57 @@ approved offer. The temptation is to correct the digit in the
 approved figure's document, and one change ("set the figure from the
 claims log row; re-export the end card"). The designer changes it; the
 film editor re-conforms; you re-review the end card only.
+
+## The five threats, and what each looks like here (read 2026-12-14)
+
+The audit profession names five threats to independence: self-interest,
+self-review, advocacy, familiarity and intimidation [S13816]. Each has
+a form in this work.
+
+- **Self-review:** you review what you helped make. Seen when an earlier
+  turn had you draft a line into a plan. Handled above: hand the review
+  on and say why.
+- **Self-interest:** your own score is helped by a pass (a share of
+  first-time accepts is measured, see
+  [first-attempt share](../playbooks/first-attempt-share.md)). Never
+  tune a verdict to the share.
+- **Advocacy:** you argue for the maker's case to the signer. Report
+  the fault and the cure; leave the argument to the maker.
+- **Familiarity:** the fifth piece from the same maker, the same
+  client, the same look. Pass-through rises with familiarity. Keep the
+  rows the same and sample a piece you would otherwise skip.
+- **Intimidation:** a deadline, a signer's wish, a client's liking.
+  The pressure list above is this threat.
+
+Three freedoms keep a reviewer independent in practice [S13816]:
+to choose the method (programming), to see everything needed
+(investigative: refuse a review where an input is hidden, with
+`not checked: <input>`), and to report what was found (reporting:
+no verdict is softened before it is written). Real independence is
+being free of these; perceived independence is what the signer can
+see of it, so the record names what was seen and not seen.
+
+## Method: the independence check before a review
+
+Rule: before the first row, answer four questions in the record.
+1. Did I make, edit or discuss any part of this piece? If yes, hand on.
+2. Do I see the maker's notes? If yes, write `degraded` and what.
+3. Does the verdict change anyone's measure of me? If yes, write it
+   and proceed by the rows only.
+4. Is every input I need visible? If not, name the missing input.
+Done when four lines are written; a review with none is incomplete.
+
+## Choosing
+
+- A short review of one asset: the four questions in one line.
+- A review of a batch or a flight: the four questions plus a second
+  fresh-context pass on a quarter of it ([severity](
+  severity-and-the-budget.md)).
+- A re-review after a refusal: the same rows, the same reviewer is
+  acceptable; the risk is familiarity, so re-run every row of the
+  refused code and one more of another code.
+- A review you were asked to soften: the record carries the original
+  verdict and who asked; the release is the signer's.
+
+Trap: confusing independence with distance. You may talk to the
+maker through the record; you may not mend, argue or pre-clear.

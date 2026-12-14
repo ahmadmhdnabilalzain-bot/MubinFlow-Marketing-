@@ -104,3 +104,59 @@ lineups; a change in how often it scores 3 or 4 of 4 by a fifth.
 - Calibrating once and never again: the schedule above is the guard.
 - Using the calibration pieces in a lineup for a client: they are
   retired from lineups.
+
+## Method depth (read 2026-12-14)
+
+What the published work on model judges adds to the pass line above.
+
+- Three biases are measured, not guessed: position (a judge favours
+  the first or second answer), verbosity (longer wins even when it is
+  not clearer) and self-enhancement (a judge favours answers its own
+  model wrote) [S13800]. The swap and padding trials above test the
+  first two; the third is handled by assignment: never let a judge
+  score a piece made by its own model family; use the other family
+  [judgment from S13800].
+- Swap rule from the paper: call twice with the order swapped and
+  declare a win only when the same piece wins in both orders; when
+  the orders disagree, record a tie [S13800]. Random positions suit
+  large runs only, because a small run keeps the bias in the result.
+- Consistency is not accuracy. In the paper a strong judge was
+  consistent in 65.0 per cent of swapped pairs, and three worked
+  examples in the prompt lifted that to 77.5 per cent, at about four
+  times the cost per call, and may bring a new bias [S13800]. So:
+  few-shot examples are a tool for the judge that fails the swap
+  line, and the calibration run is run again after adding them.
+- Ceiling to expect: the same paper puts strong-judge agreement with
+  human experts above 80 per cent, 85 per cent when ties are left
+  out, which is about what two humans agree on [S13800]. A judge at
+  97 per cent on your set is a sign the set is easy or has leaked,
+  not a better judge.
+- Kappa and the skew trap. Cohen's kappa is observed agreement
+  minus chance agreement, over one minus chance agreement [S13801].
+  When 93 of 100 lineups pass, chance agreement is already 87 per
+  cent. Worked: two judges agree on 90 of 100 (88 pass both, 2 fail
+  both, 5 and 5 split); chance agreement is 0.93 x 0.93 + 0.07 x
+  0.07 = 0.870; kappa = (0.90 - 0.870) / 0.130 = 0.23, under the 0.4
+  drift line although raw agreement is 90 per cent. Read kappa and
+  the raw split together; when the split is lopsided, the 5 and 5
+  cells matter more than the 88.
+- For the 0 to 20 totals use weighted kappa (linear or quadratic
+  weights) so a 1-point miss counts less than a 9-point miss [S13801].
+  Pass/fail kappa hides how far apart two scores are.
+
+## Choosing
+
+- One-off release gate, 12 pieces: two families, the swap rule, ties
+  held. One judge cannot expose its own self-enhancement.
+- 200-lineup run on one sheet: random positions plus a ringer in one
+  lineup in ten. Swapping every pair doubles cost for little gain.
+- Judge fails the swap line and cost matters: add three examples and
+  re-run the 12. A longer sheet may not raise accuracy.
+- Two judges split on one piece: record a tie and ask a third family.
+  Averaging hides a split that is itself the finding.
+- Pass rate above 90 per cent: read kappa with the split, because raw
+  agreement is inflated by chance.
+
+Traps: a judge that wrote the piece scores it; a calibration set the
+judge has seen; one good run kept for a year; quoting 85 per cent
+agreement without saying ties were left out.
