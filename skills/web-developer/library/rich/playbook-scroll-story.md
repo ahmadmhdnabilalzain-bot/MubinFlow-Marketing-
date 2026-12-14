@@ -120,7 +120,7 @@ Al Wahat Date House, a date farm and shop near Al Ain. Invented.
 - Checks: the plain-text version reads; reduced motion shows every
   chapter; the order link opens WhatsApp with the box name filled in.
 
-## When this playbook fits and when it does not
+## Fits and does not fit
 
 This playbook fits a scroll story; it does not fit a brochure site with a model
 as decoration, or a client who cannot supply the data it starts from. Name the

@@ -118,7 +118,7 @@ Invented figures throughout; replace with the client's.
   (for example, paid social in-app visits), and the ad creative should
   show the loop. No figures are given; any would be invented.
 
-## When this playbook fits and when it does not
+## Fits and does not fit
 
 This playbook fits a configurator; it does not fit a brochure site with a model
 as decoration, or a client who cannot supply the data it starts from. Name the

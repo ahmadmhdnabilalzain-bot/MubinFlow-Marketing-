@@ -230,7 +230,7 @@ tried the context inside the scene module, and one that injected module preloads
 before the probe, each requested three.js on a device with no WebGL; the order
 "probe, then preload, then import" did not.
 
-## Which approach fits which brief
+## Fits and does not fit
 
 None of these is a default for every site. Say why the chosen one fits
 this brief and why the near alternatives do not.

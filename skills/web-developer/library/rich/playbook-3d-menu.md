@@ -105,7 +105,7 @@ Marsa Table, a Levantine restaurant in Abu Dhabi. Invented menu.
   for the client (in-app browsers of delivery and social apps show the
   poster rung), not a defect.
 
-## When this playbook fits and when it does not
+## Fits and does not fit
 
 This playbook fits a 3D menu; it does not fit a brochure site with a model as
 decoration, or a client who cannot supply the data it starts from. Name
