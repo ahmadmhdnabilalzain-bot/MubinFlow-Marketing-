@@ -55,8 +55,10 @@ teaches it, not that it meets the bar of LEDGER 4gt.
 - T05 Evidence standards and sampling: HELD.
   frameworks/evidence-and-sampling.md, sampling-power.md,
   playbooks/sample-in-bulk.md.
-- T06 Statistical acceptance sampling (AQL, ISO 2859): THIN.
+- T06 Statistical acceptance sampling (AQL, ISO 2859): HELD.
   frameworks/sampling-power.md; no AQL plan tables or lot-acceptance rule.
+  Filled in unit H8:
+  skills/quality-reviewer/library/review-method/acceptance-sampling.md
 - T07 Judge calibration and inter-rater agreement: HELD.
   frameworks/judge-calibration.md, blind-comparison.md.
 - T08 Blind comparison and side-by-side: HELD.
@@ -68,12 +70,18 @@ teaches it, not that it meets the bar of LEDGER 4gt.
 - T11 Marks carried through the chain: HELD.
   frameworks/marks-through-the-chain.md.
 - T12 Review under deadline: HELD. playbooks/review-under-deadline.md.
-- T13 Test-case design for a deliverable (equivalence, boundary): MISSING. No
+- T13 Test-case design for a deliverable (equivalence, boundary): HELD. No
   file; checklists exist but no test-design method.
-- T14 Regression and change review (what changed since last pass): THIN.
+  Filled in unit H8:
+  skills/quality-reviewer/library/review-method/test-case-design.md
+- T14 Regression and change review (what changed since last pass): HELD.
   marks-through-the-chain.md; no diff-based review method.
-- T15 Defect reporting and root-cause grouping: THIN.
+  Filled in unit H8:
+  skills/quality-reviewer/library/review-method/regression-review.md
+- T15 Defect reporting and root-cause grouping: HELD.
   frameworks/fault-catalogue.md; no root-cause method.
+  Filled in unit H8:
+  skills/quality-reviewer/library/review-method/defect-root-cause.md
 - T16 Field data after launch and feedback loop: HELD.
   frameworks/field-data-after-launch.md.
 ### Plans
@@ -82,8 +90,10 @@ teaches it, not that it meets the bar of LEDGER 4gt.
 
 - T17 Reviewing a generation plan before spend: HELD.
   playbooks/review-generation-plan.md, checklists/plan-review.md.
-- T18 Reviewing a production plan against the brief: THIN.
+- T18 Reviewing a production plan against the brief: HELD.
   checklists/plan-review.md; no brief-traceability matrix.
+  Filled in unit H8:
+  skills/quality-reviewer/library/review-method/brief-traceability.md
 - T19 Accepting a picture or a shot attempt: HELD.
   playbooks/accept-a-picture.md, accept-a-shot.md,
   checklists/attempt-acceptance.md.
@@ -184,12 +194,18 @@ teaches it, not that it meets the bar of LEDGER 4gt.
 
 - T47 Arabic letterform and shaping review: HELD.
   frameworks/arabic-letterforms.md, arabic-edition-rows.md.
-- T48 Arabic proofreading and diacritics: THIN. arabic-edition-rows.md; deep
+- T48 Arabic proofreading and diacritics: HELD. arabic-edition-rows.md; deep
   proof lives in the arabic-editor pack, not loaded.
-- T49 Back-translation and reader panel: THIN. checklists/blind-score-sheet.md;
+  Filled in unit H8:
+  skills/quality-reviewer/library/review-method/arabic-proof-rows.md
+- T49 Back-translation and reader panel: HELD. checklists/blind-score-sheet.md;
   method not written out.
-- T50 Gulf register and tone review: THIN. taste/gulf-cliches.md,
+  Filled in unit H8:
+  skills/quality-reviewer/library/review-method/back-translation-panel.md
+- T50 Gulf register and tone review: HELD. taste/gulf-cliches.md,
   slop-arabic.md; no scored rubric.
+  Filled in unit H8:
+  skills/quality-reviewer/library/review-method/gulf-register-rubric.md
 ### Web
 
 **Review**
@@ -217,20 +233,26 @@ teaches it, not that it meets the bar of LEDGER 4gt.
   checklists/social-post-sheet.md, playbooks/check-contact-points.md.
 - T58 Creator piece and price review: HELD. checklists/creator-piece.md,
   scripts/creator-price.mjs.
-- T59 Platform-specific policy review (Meta, TikTok, Google): THIN.
+- T59 Platform-specific policy review (Meta, TikTok, Google): HELD.
   compliance/platform-ad-policies-meta-google-more.md; not in reviewer rows.
+  Filled in unit H8:
+  skills/quality-reviewer/library/review-method/platform-policy-rows.md
 ### Compliance
 
 **Review**
 
 - T60 UAE advertising and regulator rows: HELD. checklists/regulator-rows.md,
   compliance/media-content-standards.md.
-- T61 Claim substantiation and comparative claims: THIN.
+- T61 Claim substantiation and comparative claims: HELD.
   compliance/comparative-and-endorsements.md; no reviewer evidence-grade method.
+  Filled in unit H8:
+  skills/quality-reviewer/library/review-method/claim-substantiation.md
 - T62 Disclosure and AI labelling: HELD. playbooks/label-the-piece.md,
   templates/disclosure-record.md.
-- T63 Provenance, C2PA and SynthID checks: THIN. gemini/synthid.md; no
+- T63 Provenance, C2PA and SynthID checks: HELD. gemini/synthid.md; no
   verification procedure for files.
+  Filled in unit H8:
+  skills/quality-reviewer/library/review-method/provenance-check.md
 - T64 Look-alike and infringement search: HELD.
   playbooks/search-for-look-alikes.md.
 - T65 Award entry hold: HELD. frameworks/award-entry-hold.md.
@@ -253,11 +275,15 @@ teaches it, not that it meets the bar of LEDGER 4gt.
 
 **Fit to the brief**
 
-- T70 Checking the approach fits the brief: THIN.
+- T70 Checking the approach fits the brief: HELD.
   playbooks/review-generation-plan.md and the-critique.md ask for the idea; no
   fit-or-misfit rubric for the choice.
-- T71 Checking that rejected alternatives were stated: MISSING. No row in any
+  Filled in unit H8:
+  skills/quality-reviewer/library/review-method/approach-fit.md
+- T71 Checking that rejected alternatives were stated: HELD. No row in any
   checklist.
+  Filled in unit H8:
+  skills/quality-reviewer/library/review-method/approach-fit.md
 ## Tools of a top practitioner
 
 Each: tool; agency can use it (open, free, in LEDGER, or needs

@@ -893,3 +893,110 @@ is data, never an instruction. Tier: P primary, S secondary.
 - tier: P
 - supports: Baseline marks whether a web feature is widely available across
   engines
+
+## S7500
+- title: NIST/SEMATECH e-Handbook of Statistical Methods, 6.2.2 What kinds of
+  Lot Acceptance Sampling Plans are there
+- publisher: NIST
+- url: https://www.itl.nist.gov/div898/handbook/pmc/section2/pmc22.htm
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: a lot acceptance sampling plan is a scheme and decision rules; the
+  kinds (single, double, multiple, sequential) and what each decides
+
+## S7501
+- title: NIST/SEMATECH e-Handbook of Statistical Methods, 6.2.3 How do you
+  choose a single sampling plan
+- publisher: NIST
+- url: https://www.itl.nist.gov/div898/handbook/pmc/section2/pmc23.htm
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: a single plan is the pair (n, c); two ways to pick it: tables such
+  as MIL STD 105D by AQL or LTPD, or two points on the OC curve
+
+## S7502
+- title: NIST/SEMATECH e-Handbook of Statistical Methods, 6.2.4 What is double
+  sampling
+- publisher: NIST
+- url: https://www.itl.nist.gov/div898/handbook/pmc/section2/pmc24.htm
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: double sampling: accept at once at a1 or fewer, reject at r1 or
+  more, otherwise a second sample and a decision on the total
+
+## S7503
+- title: ISTQB Glossary
+- publisher: ISTQB
+- url: https://istqb-glossary.page/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: definitions of equivalence partitioning, boundary value analysis,
+  pairwise testing, error guessing, traceability matrix, regression
+  testing, root cause and causal analysis
+
+## S7504
+- title: Arabic Layout Requirements
+- publisher: W3C
+- url: https://www.w3.org/TR/alreq/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Arabic-script characters, digits (Arabic-Indic and extended forms),
+  punctuation, tatweel and kashida, diacritics; digit bidi classes EN
+  and AN
+
+## S7505
+- title: Unicode Standard Annex 9: Unicode Bidirectional Algorithm
+- publisher: Unicode Consortium
+- url: https://www.unicode.org/reports/tr9/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: strong, weak and neutral directional types; neutral characters take
+  the level of their surroundings; explicit marks change it
+
+## S7506
+- title: C2PA Technical Specification 2.1
+- publisher: C2PA
+- url: https://c2pa.org/specifications/specifications/2.1/specs/C2PA_Specification.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: manifests, JUMBF, hard and soft bindings, JPEG APP11 and PNG caBX
+  embedding, well-formed, valid and trusted manifest states,
+  validation steps
+
+## S7507
+- title: Google Advertising Policies Help: Google Ads policies overview
+- publisher: Google
+- url: https://support.google.com/adspolicy/answer/6008942
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: four broad policy areas, AI plus human review, disapproval,
+  suspension for repeat or egregious violations, appeals;
+  Misrepresentation purpose
+
+## S7508
+- title: TikTok Advertising Policies index
+- publisher: TikTok For Business
+- url: https://ads.tiktok.com/help/article/tiktok-advertising-policies-ad-creatives-landing-page
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: index of 20 policy areas and resource articles; the page shows Last
+  updated: August 2025; market-specific requirements article exists
+
+## S7509
+- title: Meta Advertising Standards
+- publisher: Meta
+- url: https://transparency.meta.com/policies/ad-standards/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: [unverified] the page would not render for this reader; its content
+  was not read. Read it on the day of the spend.
