@@ -940,3 +940,14 @@ Retrieved 2026-12-06. Quotes are at most 25 words.
 - supports: 25 per cent commission shown against a 30 per cent industry
   average; 0 per cent on self-pickup; go-live within 48 hours; 26,000
   partners and 4 million shoppers claimed by noon; document checklist
+
+## S19911
+- title: GITEX GLOBAL 2027 announcement (organiser's post on X, 6 Dec 2026)
+- publisher: GITEX GLOBAL (Dubai World Trade Centre)
+- url: https://x.com/GITEX_GLOBAL/status/2129643936092500174
+- published: 2026-12-06
+- retrieved: 2026-12-14
+- tier: P
+- supports: GITEX GLOBAL 2027 on 6 to 9 December 2027 at Dubai Exhibition
+  Centre, Expo City Dubai; text seen in search results only, the post
+  page was not opened; gitex.com/about, opened, still shows 2026
