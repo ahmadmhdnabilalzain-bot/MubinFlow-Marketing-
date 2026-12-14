@@ -38,15 +38,12 @@ missing is stated.
   `gulf-reader/templates/review-attested-usage-sheet.md`
 - Resident-community Arabic (South Asian, Western residents): **held**.
   `gulf-reader/frameworks/words-that-shift-meaning.md`
-- Spoken Arabic for audio and voice: **thin**.
-  `gulf-reader/frameworks/emirati-markers.md` touches speech; no method for
-  reading how a line sounds (rhythm, stress, accent of a voice-over)
-- Generational language (youth, elders): **thin**. Age appears in
-  `gulf-reader/frameworks/address-and-honorifics.md`; no table of how elders and
-  under-25s read the same line
-- Slang, Arabizi and chat language: **thin**.
-`gulf-reader/playbooks/read-what-a-gulf-audience-says.md` touches chat language;
-  no current slang and Arabizi table with dates
+- Spoken Arabic for audio and voice: **held**.
+  `gulf-reader/library/l10/read-a-voice-over.md`
+- Generational language (youth, elders): **held**.
+  `gulf-reader/library/l10/slang-table.md`
+- Slang, Arabizi and chat language: **held**.
+  `gulf-reader/library/l10/slang-table.md`
 ### Register
 
 **Register**
@@ -115,8 +112,8 @@ missing is stated.
 `gulf-reader/frameworks/address-and-honorifics.md`; no values-and-imagery rules
 - Gender, mixed-audience and modest imagery: **held**.
   `gulf-reader/frameworks/address-and-honorifics.md`
-- Youth culture and online humour: **thin**.
-  `gulf-reader/frameworks/humour-and-wordplay.md`; no youth-platform reading
+- Youth culture and online humour: **held**.
+  `gulf-reader/library/l10/slang-table.md`
 - Sport, car and majlis culture: **held**.
   `gulf-reader/library/g4/heritage-and-identity.md`
 - Health, disability and sensitive subjects: **held**.
@@ -135,9 +132,8 @@ missing is stated.
   `gulf-reader/playbooks/mark-findings-and-unsure.md`
 - Verdicts: passed, failed, unsure: **held**.
   `gulf-reader/playbooks/mark-findings-and-unsure.md`
-- Suggesting fixes without rewriting: **thin**.
-`gulf-reader/frameworks/humour-and-wordplay.md` has a fix step; no general rule
-  for fixes that keep the author's voice
+- Suggesting fixes without rewriting: **held**.
+  `gulf-reader/library/l10/translated-and-light-fixes.md`
 - Working with the editor: **held**.
   `gulf-reader/playbooks/work-with-the-editor.md`
 - Reading replies and crisis sets: **held**.
@@ -146,23 +142,20 @@ missing is stated.
   `gulf-reader/playbooks/read-what-a-gulf-audience-says.md`
 - Reading award entries and long-form: **held**.
   `gulf-reader/examples/anbar-award-entry-read.md`
-- Reading video, reel and audio scripts: **thin**.
-  `gulf-reader/examples/daleel-reel-read.md` is one example; no playbook for
-  scripts, voice-overs and subtitles
-- Reading headlines, hashtags and handles: **thin**.
-  `platform-specs/organic/hashtags-and-handles.md`; no reading of hashtags and
-  handles for double meaning
+- Reading video, reel and audio scripts: **held**.
+  `gulf-reader/library/l10/read-a-voice-over.md`
+- Reading headlines, hashtags and handles: **held**.
+  `gulf-reader/library/l10/read-hashtags-and-handles.md`
 - Reading numerals, dates and currency: **held**.
   `gulf-reader/frameworks/numerals-and-dates.md`
 - Reading humour and wordplay: **held**.
   `gulf-reader/frameworks/humour-and-wordplay.md`
-- Reading visuals with text (lockups, titles): **thin**. No rule for reading
-  titles, lockups and on-screen Arabic as a viewer
-- Reading translated and AI-made Arabic: **thin**. Tells in
-  `taste/slop-arabic.md`; the reader pack has no section on translated-sounding
-  Arabic
-- Panels and second opinions: **thin**. Second-reader idea in
-  `gulf-reader/SKILL.md`; no panel size, disagreement and tie rule
+- Reading visuals with text (lockups, titles): **held**.
+  `gulf-reader/library/l10/read-a-voice-over.md`
+- Reading translated and AI-made Arabic: **held**.
+  `gulf-reader/library/l10/translated-and-light-fixes.md`
+- Panels and second opinions: **held**.
+  `gulf-reader/library/l10/panel-and-split-verdicts.md`
 - Recording attested-usage evidence: **held**.
   `gulf-reader/templates/review-attested-usage-sheet.md`
 ### Sector
@@ -193,22 +186,18 @@ missing is stated.
 
 - Sources for attested usage (news, government, brand sites): **held**.
   `gulf-reader/frameworks/attested-usage.md`
-- Corpora and search-based usage checks: **thin**.
-  `gulf-reader/frameworks/attested-usage.md` names sources; no corpus and
-  search-operator recipes for Arabic usage checks
-- Social listening for Gulf phrasing: **thin**.
-  `social-listening/arabic-query-variants.md`; the reader pack has no recipe for
-  Gulf phrasing
-- Avoiding stereotype and over-correction: **thin**. `taste/gulf-cliches.md`; no
-  over-correction rule in the reader pack
-- Disagreement among Emirati readers: **thin**.
-  `gulf-reader/playbooks/mark-findings-and-unsure.md` has "unsure"; no rule for
-  split verdicts
-- Time and fashion: words that date: **thin**.
-  `gulf-reader/frameworks/attested-usage.md` dates a source; no expiry rule for
-  slang
-- Escalation to a human reader: **thin**. `gulf-reader/SKILL.md`; no escalation
-  ladder
+- Corpora and search-based usage checks: **held**.
+  `gulf-reader/library/l10/usage-check-recipes.md`
+- Social listening for Gulf phrasing: **held**.
+  `gulf-reader/library/l10/usage-check-recipes.md`
+- Avoiding stereotype and over-correction: **held**.
+  `gulf-reader/library/l10/panel-and-split-verdicts.md`
+- Disagreement among Emirati readers: **held**.
+  `gulf-reader/library/l10/panel-and-split-verdicts.md`
+- Time and fashion: **held**.
+  `gulf-reader/library/l10/slang-table.md`
+- Escalation to a human reader: **held**.
+  `gulf-reader/library/l10/panel-and-split-verdicts.md`
 ### Choosing the approach
 
 **Choosing the approach**
@@ -217,10 +206,10 @@ missing is stated.
   `gulf-reader/playbooks/read-a-piece.md`; no rule by risk and channel
 - Choosing when to escalate or call unsure: **held**.
   `gulf-reader/playbooks/mark-findings-and-unsure.md`
-- Weighing alternative wordings in a fix: **thin**. Fix steps exist; no fit and
-  misfit comparison
-- Recording why a verdict was chosen: **thin**. Report template; no why-not
-  field
+- Weighing alternative wordings in a fix: **held**.
+  `gulf-reader/library/l10/translated-and-light-fixes.md`
+- Recording why a verdict was chosen: **held**.
+  `gulf-reader/library/l10/panel-and-split-verdicts.md`
 
 ## Tools of a top practitioner
 
