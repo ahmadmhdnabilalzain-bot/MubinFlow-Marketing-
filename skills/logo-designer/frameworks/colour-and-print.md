@@ -1,6 +1,6 @@
 # Framework: colour and print references
 
-Verified: 2026-12-11
+Verified: 2026-12-14
 
 ## When to use
 
@@ -62,6 +62,25 @@ kit writes "marked PDF/X-3 through Ghostscript" with a named profile;
 no validator has passed it and no claim of conformance is made. A
 flat logo loses nothing in X-3. Inkscape's CMYK export has limits and
 is not used here [S11].
+
+## Reading attempts, 14 Dec 2026
+
+The PDF Association page on the PDF/X standards refused the fetch
+(403), so the paragraph above stays as dated at the first read and
+carries its warning: read ISO 15930 before claiming anything.
+
+## Choosing
+
+- Hex and RGB only: fits a screen-only brand. Does not fit anything
+  printed; why not: a screen colour specifies no ink.
+- CMYK start plus a printer's proof: fits packaging, flyers and
+  stationery. Near alternative, a spot colour: fits one or two
+  colours on a long run or a sign, when the client signs a swatch;
+  why not by default, it adds a plate and a paid library.
+- A named film swatch: fits vinyl, wraps and signs. Why not a hex:
+  a hex cannot specify a film.
+- Flat twin of a gradient: fits any gradient mark that goes to
+  vinyl, embroidery or a favicon.
 
 ## How
 

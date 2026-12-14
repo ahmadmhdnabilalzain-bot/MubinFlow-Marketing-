@@ -1,6 +1,6 @@
 # Framework: a logo system across sizes
 
-Verified: 2026-12-11
+Verified: 2026-12-14
 
 ## When to use
 
@@ -60,6 +60,33 @@ that never bends so the others can.
    the paths with svgo through the kit's `cleanSvg` and render PNGs
    with resvg through `renderPng`.
 8. Hand the signed forms to the brand kit; do not export by hand.
+
+## What the platforms and the practitioners say, read 14 Dec 2026
+
+- Android adaptive icons: layers are 108 by 108 dp; the inner 66 by
+  66 dp is never clipped by the maker's mask; a logo should be at
+  least 48 and at most 66 dp; one monochrome layer serves themed
+  icons [S13406]. So step 5 above has numbers: draw the symbol to fit
+  66 of 108, about 61 per cent of the width.
+- A practitioner's rule: a logo today must come apart into its parts
+  and be rebuilt in other ways without losing its character, and the
+  mark now carries as much weight as the wordmark [S13407]. Draw the
+  family from the start as parts, which is this file's first step.
+- The same source sketches on paper first and chooses the type
+  alongside the sketch, not after it [S13407].
+
+## Choosing
+
+- Full family (all six forms): fits a brand with a site, an app and
+  print. Does not fit a one-sign shop; why not: unused forms cost
+  review time and drift apart.
+- Symbol plus wordmark only: fits a small service brand. Near
+  alternative, a monogram: fits a long name; why not for a short
+  one, the name is already the mark.
+- A hand-drawn optical small form: fits any mark under 24 px. A
+  scaled copy fails because strokes thin out and gaps close.
+- Icon layers (Android, Apple): fits an app job only; supply layers,
+  not rounded corners [S13406].
 
 ## Worked mini-example
 
