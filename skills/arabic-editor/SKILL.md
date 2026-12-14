@@ -155,8 +155,8 @@ Playbooks:
   replies or rules; SMS: [rules](../compliance/electronic-marketing.md).
 - [Transcreated](playbooks/review-transcreated-advert.md):
   read when an advert derives from English.
-- [Crisis statement](playbooks/review-crisis-statement.md):
-  read when a recall, apology or incident statement is due.
+- [Crisis statement](playbooks/review-crisis-statement.md): read for a recall.
+- [Arabic gate](playbooks/run-the-arabic-gate.md): before passing any Arabic.
 - [At volume](playbooks/review-at-volume.md):
   read when hundreds of strings meet a deadline.
 - [Disagreement](playbooks/handle-disagreement-with-author.md):
