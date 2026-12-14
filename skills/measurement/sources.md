@@ -2339,3 +2339,34 @@
 - tier: P
 - supports: manual traffic channel rules, medium regex, shopping and
   cross-network name tests
+
+## S14348
+- title: WhatsApp Business Platform pricing
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/whatsapp/pricing
+- published: 2026-10-01
+- retrieved: 2026-12-14
+- tier: P
+- supports: charge per delivered message, five categories, 24-hour
+  customer service window, free entry point window up to 7 days, AED
+  rate card
+
+## S14349
+- title: Instagram media insights reference
+- publisher: Meta for Developers, Instagram Platform
+- url: https://developers.facebook.com/docs/instagram-platform/reference/instagram-media/insights
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: impressions deprecated after 2 July 2024, reach estimated,
+  total_ metrics include promoted media, skip rate and watch time
+
+## S14350
+- title: Stripe pricing, United Arab Emirates
+- publisher: Stripe
+- url: https://stripe.com/en-ae/pricing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 2.9 per cent plus AED 1.00 per domestic card transaction,
+  subscription 0.7 per cent, invoicing 0.4 per cent
