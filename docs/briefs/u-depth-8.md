@@ -1,6 +1,6 @@
 ROLE: WORKER
 
-# Brief: depth review, eighth wave (units D42 to D64; 4gt, 4gw, 4gx)
+# Brief: depth review, eighth wave (units D42 to D66; 4gt, 4gw, 4gx)
 
 Your kickoff message names your unit. Lead:
 `session_01CnH9wt6XhAcUhHV3HNiWX3`. Branch `claude/u-depth-<d..>`
@@ -21,7 +21,9 @@ table puts at 2 with "no vendor read" or "[judgment]" first, then any
 still at 0 or 1. A file goes to 3 only when its settings are read.
 
 A page that refuses automated reads (bot check, 403, empty render):
-try `node tools/render-text.mjs <url>`, then a plain fetch. If it
+try `node tools/render-text.mjs <url>`, then a plain fetch, then
+the TinyFish `fetch_content` tool if you have it (it reads Adobe
+help pages that refuse the other two). If it
 still fails, the line keeps its earlier reading with that reading's
 date and `[unverified]`, and your report lists the page.
 
@@ -127,6 +129,19 @@ date and `[unverified]`, and your report lists the page.
   uae.md). Meta help pages refused D38; try the render tool.
 - D64 (S18300+): marketing-strategist, continuing D38 the same way
   (the files its D38 lines leave at 0 or 1, library g9, l3, m14).
+
+- D65 (S18400+): compliance, uae-market and uae-media-buying 2s,
+  continuing D49 with the reads it could not do: TikTok, Snap,
+  Google and Microsoft ad-policy pages, the Dubai Municipality
+  guideline text, the media regulator's permit pages and Cabinet
+  41/42 tables. Settle the regulator's name from its own site
+  (packs say National Media Authority; later sources say UAE Media
+  Council) and bring every pack that names it in line.
+- D66 (S18500+): social-media-manager and community-manager 2s
+  (D31 left most at 2): TikTok Ads Manager help (Spark Ads),
+  LIVE eligibility, CapCut terms, X ad pages, Meta and Instagram
+  help. Replace "owner decision" in library/f3 with the
+  managing-director agent.
 
 ## Owner wording (4gi)
 
