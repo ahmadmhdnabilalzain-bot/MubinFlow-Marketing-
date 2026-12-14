@@ -198,9 +198,8 @@ Frameworks, domain knowledge:
 - [Inventory](frameworks/content-inventory-and-authorship.md): read first.
 - [Redesign or not](frameworks/redesign-or-not.md): read for a new site.
 - [Crisis](frameworks/crisis-and-complaint-response.md): read for complaints.
-- [Cuts](frameworks/incrementality-and-budget-cuts.md): read for a
-  requested cut or true return, a start date and retargeting.
-- [Geo tests](frameworks/geo-test-power.md): read to design a test.
+- [Cuts](frameworks/incrementality-and-budget-cuts.md), [geo tests](
+  frameworks/geo-test-power.md): read for a cut, true return, a test.
 - [Micro-business](frameworks/micro-business-plan.md): read for a tiny firm.
 Templates, one per artifact:
 - [research-dossier](templates/research-dossier.md): read to write it.
@@ -244,6 +243,7 @@ Checklists and reference:
 - [Recommendation](checklists/review-recommendation.md): read to review it.
 - [UAE](uae.md): read for segments, calendar, platforms, benchmarks.
 - [Tools](tools.md): research tools; [sources](sources.md): fact origins.
+- [B2B, retail, PR, loyalty](library/l3/index.md): read for L3 methods.
 - [Brand and research toolkit](library/g9/index.md): read for G9 methods.
 
 Load [taste](../taste/SKILL.md) for the category-benchmark method before
