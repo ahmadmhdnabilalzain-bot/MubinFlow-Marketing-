@@ -4970,3 +4970,18 @@ The owner's words are in
   is charged. The template opens in common print-shop software,
   keeps its styles and Arabic shaping, and names its fonts with
   their licence so the client may use them.
+
+### 4hz. Extra card name AED 10; data, footage, Arabic (owner, 14 Dec)
+
+- **Owner**: an extra name on the business cards is AED 10. The
+  client may still edit the template themselves (4hy).
+- **Owner**: competitor data is needed; go ahead with the official
+  Meta route for Instagram and Facebook (business account, page,
+  developer app) and find the official way, and a tool, for TikTok.
+- **Owner**: no paid footage test (the USD 120 test is off); the
+  owner will say later how video footage is tested.
+- **Owner**: there is no native Gulf Arabic reviewer. The lead finds
+  a tool or method to verify Gulf Arabic without one.
+- **Decided**: AED 10 a name when the agency prepares names beyond
+  three. The lead researches TikTok data routes and an automated
+  Gulf Arabic check, and brings the result before any spend.
