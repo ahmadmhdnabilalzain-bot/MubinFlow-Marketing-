@@ -48,10 +48,8 @@ for (const p of pages) {
       const scan = async () =>
         (await new AxeBuilder({ page }).withTags(AXE_TAGS).analyze()).violations;
       expect(await scan()).toEqual([]);
-      await page.locator("label[for=m-payroll]").click();
-      await page.locator("label[for=line-5]").click();
-      await page.locator("label[for=field-4]").click();
-      await page.locator(".switch").click();
+      await page.locator("label[for=marketing-s2]").click();
+      await page.locator("label[for=insurance-s3]").click();
       await page.locator("form[data-contact] button").click();
       expect(await scan()).toEqual([]);
       await page.setViewportSize({ width: 375, height: 800 });
@@ -62,7 +60,6 @@ for (const p of pages) {
       test(`no horizontal scroll at ${width}px`, async ({ page }) => {
         await page.setViewportSize({ width, height: 800 });
         await open(page, p.path);
-        await page.locator(".switch").click();
         const overflow = await page.evaluate(() => {
           const root = document.documentElement;
           const wide = [...document.querySelectorAll("body *")]
@@ -141,51 +138,15 @@ for (const p of pages) {
       }
     });
 
-    test("choosing a payslip line shows that line's working", async ({ page }) => {
-      await open(page, p.path);
-      const shown = page.locator(".work__panel:visible");
-      await expect(shown).toHaveCount(1);
-      await expect(shown).toContainText("104.17");
-      await page.locator("#line-4").focus();
-      await page.keyboard.press("ArrowDown");
-      await expect(page.locator("#line-5")).toBeChecked();
-      await expect(shown).toHaveCount(1);
-      await expect(shown).toContainText("10,000.00 × 60 × 1.5 ÷ (30 × 8 × 60)");
-      await expect(shown).toContainText("62.50");
-    });
-
-    test("keyboard focus is visible on the payslip and the file", async ({ page }) => {
-      await open(page, p.path);
-      for (const id of ["#line-4", "#field-8"]) {
-        await page.locator(id).focus();
-        await page.keyboard.press("ArrowDown");
-        await page.keyboard.press("ArrowUp");
-        const outline = await page
-          .locator(`${id} + label`)
-          .evaluate((el) => getComputedStyle(el).outlineStyle);
-        expect(outline).toBe("solid");
-      }
-    });
-
-    test("the typo switch shows the validator's finding", async ({ page }) => {
-      await open(page, p.path);
-      const report = page.locator(".report__text:visible");
-      await expect(report).toContainText("No errors, 0 warnings");
-      await page.locator(".switch").click();
-      await expect(report).toContainText("IBAN_CHECKSUM");
-      await expect(report).toContainText("Not confirmed by MOHRE or a bank test");
-    });
-
     test("reduced motion removes animation and transition", async ({ page }) => {
       await page.emulateMedia({ reducedMotion: "reduce" });
       await open(page, p.path);
       const motion = await page.evaluate(() => {
-        const panel = document.querySelector(".work__panel--4");
-        const mark = document.querySelector("#line-4 + label");
-        if (panel === null || mark === null) return null;
+        const shot = document.querySelector(".story__shot");
+        if (shot === null) return null;
         return {
-          animation: getComputedStyle(panel).animationName,
-          transition: getComputedStyle(mark, "::before").transitionDuration,
+          animation: getComputedStyle(shot).animationName,
+          transition: getComputedStyle(shot).transitionDuration,
           scroll: getComputedStyle(document.documentElement).scrollBehavior,
         };
       });
@@ -262,7 +223,7 @@ for (const p of pages) {
   });
 }
 
-test("Arabic mirrors the layout and keeps file contents left to right", async ({
+test("Arabic mirrors the layout", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
@@ -273,11 +234,8 @@ test("Arabic mirrors the layout and keeps file contents left to right", async ({
     return b;
   };
   expect((await box(".brand")).x).toBeGreaterThan((await box(".site-header .btn")).x);
-  expect((await box(".slip")).x).toBeGreaterThan((await box(".work")).x);
-  expect((await box(".slip__label")).x).toBeGreaterThan(
-    (await box(".slip__amount")).x,
-  );
-  await expect(page.locator(".sif")).toHaveAttribute("dir", "ltr");
+  expect((await box(".why__plate")).x).toBeGreaterThan((await box(".why__text")).x);
+  expect((await box(".story__stage")).x).toBeLessThan((await box(".story__steps")).x);
   const tracking = await page
     .locator("h1")
     .evaluate((el) => getComputedStyle(el).letterSpacing);
@@ -323,25 +281,24 @@ test("every page: axe clean, one h1, listing meta, hreflang pair, no cookies", a
   expect(await context.cookies()).toEqual([]);
 });
 
-test("header: four anchors, current section marked, phone menu", async ({ page }) => {
+test("header: five anchors, current section marked, phone menu", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await open(page, "/");
   const nav = page.locator(".site-nav a");
-  await expect(nav).toHaveCount(4);
+  await expect(nav).toHaveCount(5);
   const header = await page.locator(".site-header").boundingBox();
   expect(header?.height ?? 999).toBeLessThan(90);
-  await page.locator("#uae").scrollIntoViewIfNeeded();
-  await page.evaluate(() => document.querySelector("#uae")?.scrollIntoView({ block: "center" }));
-  await expect(page.locator('.site-nav a[aria-current="true"]')).toHaveAttribute("href", "#uae");
+  await page.evaluate(() => document.querySelector("#family")?.scrollIntoView({ block: "center" }));
+  await expect(page.locator('.site-nav a[aria-current="true"]')).toHaveAttribute("href", "#family");
 
   await page.setViewportSize({ width: 375, height: 800 });
   await open(page, "/");
   await expect(page.locator(".site-nav")).toBeHidden();
   await expect(page.locator(".site-header .btn--solid")).toBeVisible();
   await page.locator(".menu summary").click();
-  await expect(page.locator(".menu__list a")).toHaveCount(5);
+  await expect(page.locator(".menu__list a")).toHaveCount(6);
   await page.locator(".menu__list a").nth(1).click();
-  await expect(page).toHaveURL(/#fit$/);
+  await expect(page).toHaveURL(/#marketing$/);
   await expect(page.locator(".menu__list")).toBeHidden();
 });
 
@@ -362,8 +319,8 @@ test("footer and legal pages link up in both languages", async ({ page }) => {
     // The terms carry no article numbers; the privacy notice does.
     await expect(page.locator("main")).not.toContainText(/Article \d|المادة \d/);
     // header links on an inner page lead back to the home page
-    await page.locator(".site-footer a").filter({ hasText: /Modules|الوحدات/ }).click();
-    await expect(page).toHaveURL(new RegExp(`${home}#modules$`));
+    await page.locator(".site-footer a").filter({ hasText: /Marketing|التسويق/ }).click();
+    await expect(page).toHaveURL(new RegExp(`${home}#marketing$`));
   }
 });
 
@@ -376,8 +333,8 @@ test("questions: grouped, one open at a time, and the FAQ data equals the page",
     await open(page, path);
     const items = page.locator(".faq details");
     const count = await items.count();
-    expect(count).toBeGreaterThanOrEqual(18);
-    expect(await page.locator(".faq__group > h3").count()).toBeGreaterThanOrEqual(4);
+    expect(count).toBeGreaterThanOrEqual(6);
+    expect(await page.locator(".faq__group > h3").count()).toBeGreaterThanOrEqual(2);
     await expect(items.first().locator("p")).toBeHidden();
     await items.first().locator("summary").click();
     await expect(items.first().locator("p")).toBeVisible();
@@ -419,58 +376,6 @@ test("launch files exist and follow the launch switch", async ({ request }) => {
   const sitemap = await (await request.get("/sitemap.xml")).text();
   for (const path of everyPage) expect(sitemap).toContain(`<loc>${ORIGIN}${path}</loc>`);
   expect((await request.get("/og.png")).ok()).toBe(true);
-});
-
-test("the grid holds every module and opens one description at a time", async ({
-  page,
-}) => {
-  for (const path of ["/", "/ar/"]) {
-    await open(page, path);
-    await expect(page.locator(".tiles .tile")).toHaveCount(23);
-    await expect(page.locator(".tiles .tile svg.micon")).toHaveCount(23);
-    await expect(page.locator(".tiles .panel")).toHaveCount(23);
-    const open1 = page.locator(".tiles .panel:visible");
-    // Nothing is open until the visitor picks a module.
-    await expect(open1).toHaveCount(0);
-    await page.locator("label[for=m-tax]").click();
-    await expect(open1).toHaveCount(1);
-    await expect(open1).toHaveAttribute("id", "module-tax");
-    await expect(page).toHaveURL(/#module-tax$/);
-    // keyboard: arrow keys move between modules
-    await page.locator("#m-tax").focus();
-    await page.keyboard.press("ArrowDown");
-    await expect(open1).toHaveAttribute("id", "module-sales");
-    // "Close" in the panel works on its own, and the address forgets the module.
-    await open1.locator(".panel__close").click();
-    await expect(open1).toHaveCount(0);
-    await expect(page).not.toHaveURL(/#module-/);
-    const thin = await page
-      .locator(".tiles .panel")
-      .evaluateAll(
-        (els) => els.filter((el) => (el.textContent ?? "").trim().length < 60).length,
-      );
-    expect(thin).toBe(0);
-  }
-});
-
-test("a module link opens that module, and a group chip filters the grid", async ({
-  page,
-}) => {
-  await open(page, "/#module-payroll");
-  const shown = page.locator(".tiles .panel:visible");
-  await expect(shown).toHaveAttribute("id", "module-payroll");
-  await expect(shown).toContainText("104.17");
-  await page.locator("label[for=g-finance]").click();
-  await expect(page.locator(".tiles .tile:visible")).toHaveCount(3);
-  // The open module is not in this group, so its panel closes.
-  await expect(shown).toHaveCount(0);
-  await page.locator("label[for=g-all]").click();
-  await expect(page.locator(".tiles .tile:visible")).toHaveCount(23);
-  // "works with" opens the sibling module in place
-  await page.locator("label[for=m-payroll]").click();
-  await page.locator("#module-payroll .with a").first().click();
-  await expect(shown).toHaveCount(1);
-  await expect(shown).toHaveAttribute("id", "module-leave");
 });
 
 test("first screen: the promise and both live actions; all six products on the page", async ({
@@ -549,28 +454,6 @@ test("the language link switches between the two pages", async ({ page }) => {
   await expect(page).toHaveURL(/\/ar\/$/);
   await page.locator(".site-header .lang").click();
   await expect(page).toHaveURL(/127\.0\.0\.1:\d+\/$/);
-});
-
-test("real screens: each has text, and the module hero shows none", async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await open(page, "/");
-  await expect(page.locator(".hero .shot")).toHaveCount(0);
-  for (const img of await page.locator(".shot img").all()) {
-    expect(await img.getAttribute("alt")).toMatch(/fictional demo data/);
-    expect(await img.getAttribute("width")).toBe("1280");
-    expect(await img.getAttribute("height")).toBe("800");
-  }
-  // The chosen module's panel shows its screen under the text.
-  await page.locator('label[for="m-hiring"]').click();
-  const shot = page.locator("#module-hiring .shot img");
-  await shot.scrollIntoViewIfNeeded();
-  await expect
-    .poll(() => shot.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0))
-    .toBe(true);
-  // A module that is not built throughout shows no screen.
-  await expect(page.locator("#module-inventory .shot")).toHaveCount(0);
 });
 
 test("unknown addresses get the not-found page with HTTP 404, in the right language", async ({
@@ -843,60 +726,6 @@ test("the phone menu opens, closes on Escape and returns focus to its button", a
   }
 });
 
-// Owner's defect, 3 December 2026: on a phone the first module's panel was
-// open at load and pushed 21 of the 23 tiles out of sight.
-test("module grid on a phone: nothing open at load, a tile opens and closes its own panel", async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 375, height: 812 });
-  for (const path of ["/", "/ar/"]) {
-    await open(page, path);
-    const open_ = page.locator(".tiles .panel:visible");
-    const layout = () =>
-      page.evaluate(() => {
-        const top = document.querySelector(".suite")?.getBoundingClientRect().top ?? 0;
-        return [...document.querySelectorAll<HTMLElement>(".tiles .tile")]
-          .filter((tile) => tile.offsetParent !== null)
-          .map((tile) => Math.round(tile.getBoundingClientRect().top - top));
-      });
-    await expect(open_).toHaveCount(0);
-    // One quiet line says what the tiles do, since nothing is open yet.
-    await expect(page.locator(".suite__hint")).toHaveText(
-      path === "/" ? "Choose a module to see what it does." : /اختيار وحدة/,
-    );
-    const first = await layout();
-    expect(first).toHaveLength(23);
-    expect(first.filter((y) => y < 1.5 * 812).length).toBeGreaterThanOrEqual(8);
-
-    // A tile opens its panel directly under its own row.
-    const tile = page.locator('label[for="m-leave"]');
-    await tile.click();
-    await expect(open_).toHaveCount(1);
-    const panel = page.locator("#module-leave");
-    await expect(panel).toBeVisible();
-    const [t, p] = await Promise.all([tile.boundingBox(), panel.boundingBox()]);
-    const gap = (p?.y ?? 0) - ((t?.y ?? 0) + (t?.height ?? 0));
-    expect(gap).toBeGreaterThanOrEqual(0);
-    expect(gap).toBeLessThan(48);
-    // The same tile closes it again.
-    await tile.click();
-    await expect(open_).toHaveCount(0);
-    await page.mouse.move(0, 0); // a tile under the pointer lifts by 2 px
-    await page.waitForTimeout(300);
-    expect(await layout()).toEqual(first);
-
-    // A group and back to "All": the same state as at load.
-    await tile.click();
-    await page.locator('label[for="g-pay"]').click();
-    await expect(open_).toHaveCount(0);
-    await page.locator('label[for="g-all"]').click();
-    await expect(open_).toHaveCount(0);
-    await page.mouse.move(0, 0);
-    await page.waitForTimeout(300);
-    expect(await layout()).toEqual(first);
-  }
-});
-
 const allRoutes = [
   ...everyPage,
   "/no-such-page/",
@@ -924,11 +753,8 @@ test("reflow: at 320 px with text at 200% no route scrolls sideways", async ({ p
     });
     expect(await overflow(), path).toBeLessThanOrEqual(0);
     if (path !== "/" && path !== "/ar/") continue;
-    // The home pages also with every module panel and every answer open.
-    const modules = await page.evaluate(() =>
-      [...document.querySelectorAll<HTMLInputElement>('input[name="module"]')].map((i) => i.id),
-    );
-    for (const id of modules) {
+    // The home pages also with each product step and every answer open.
+    for (const id of ["marketing-s2", "marketing-s3", "insurance-s2", "insurance-s3"]) {
       await page.evaluate((x) => {
         (document.getElementById(x) as HTMLInputElement).checked = true;
       }, id);

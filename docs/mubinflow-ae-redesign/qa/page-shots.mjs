@@ -18,10 +18,10 @@ for (const lang of ["en", "ar"]) for (const w of widths) {
   await p.evaluate(() => document.fonts.ready);
   // load the lazy images
   await p.evaluate(async () => {
-    for (let y = 0; y < document.body.scrollHeight; y += 700) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); }
+    for (let y = 0; y < document.body.scrollHeight; y += 500) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 150)); }
     scrollTo(0, 0);
   });
-  await p.waitForTimeout(500);
+  await p.waitForTimeout(1500);
   const overflow = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   const height = await p.evaluate(() => document.documentElement.scrollHeight);
   if (w === 375 || w === 1440) await p.screenshot({ path: `${out}/page-${lang}-${w}.png`, fullPage: true });

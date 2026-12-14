@@ -25,7 +25,7 @@ export function isolate(text: string): string {
 }
 
 /** Keys whose values are codes or addresses, not text to display. */
-const NOT_TEXT = new Set(["lang", "dir", "home", "otherHref", "otherLang"]);
+const NOT_TEXT = new Set(["lang", "dir", "home", "otherHref", "otherLang", "id"]);
 
 function isolateAll<T>(value: T, key = ""): T {
   if (typeof value === "string") {

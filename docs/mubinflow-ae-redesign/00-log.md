@@ -29,3 +29,4 @@ Times are UTC on 14 December 2026, approximate.
 | 00:20 | Marketing accepted as an enquiry product; no VAT anywhere; SEO and GEO naming | none | Reworded the old tax copy to corporate tax only |
 | 00:30 | Rewrote 02, 04 and 05 for the final concept | none | |
 | 4ir, 4is | Eight products (Marketing, Insurance Brokers live; six coming soon). Coming-soon cards: name and mark only, no link. Live lines from the platform capabilities doc, no superlatives. Judgement call: no prices or VAT on the Marketing card (4io), although the 4is message listed them |
+| 4is next | Brand page below the cards rebuilt: two product stories (three real screens each, steps switch with a radio group, no script), why one family (company plate with the licence line), how to begin, short FAQ, contact. Old HR sections, their copy, styles and tests deleted. Nav matches. Names and lines in `src/lib/sectors.ts` only. Overflow 0 at 8 widths x 2 languages; full-page stills in `screens/page/` |

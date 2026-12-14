@@ -48,6 +48,7 @@
 }
 
 .story__set {
+  position: relative;
   border: 0;
   margin: 0;
   padding: 0;
@@ -56,6 +57,7 @@
 
 .story__radio {
   position: absolute;
+  inset: 0 auto auto 0;
   inline-size: 1px;
   block-size: 1px;
   opacity: 0;
@@ -63,6 +65,7 @@
 
 .story__grid {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 28px;
   align-items: start;
 }
@@ -229,6 +232,7 @@
 
 .why__wrap {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(28px, 5vw, 72px);
   align-items: start;
 }
@@ -246,6 +250,8 @@
 
 .why__plate {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
   gap: 6px;
   padding: clamp(20px, 3vw, 32px);
   border-radius: var(--radius-sheet);
@@ -288,6 +294,7 @@
   color: var(--ink);
   font-family: var(--mono);
   font-size: var(--fs-13);
+  overflow-wrap: anywhere;
 }
 
 html[lang="ar"] .why__plate-label {
@@ -396,4 +403,17 @@ html[lang="ar"] .why__plate-label {
   .begin__num {
     grid-row: auto;
   }
+}
+
+.story--ink .sector__brand {
+  color: var(--on-ink-2);
+}
+
+/* A long action label wraps instead of leaving the screen (large text) */
+.hero .btn,
+.product--live .btn,
+.story .btn {
+  white-space: normal;
+  max-inline-size: 100%;
+  text-align: center;
 }

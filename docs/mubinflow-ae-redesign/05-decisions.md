@@ -59,3 +59,16 @@ hardware still needs measuring.
 Marketing address (placeholder); Arabic wording for the defects liability
 period and the Marketing line; whether the scene or another candidate is
 the hero.
+
+## The brand page below the cards
+
+| Section | Why it is there | Proof it shows |
+|---|---|---|
+| Product stories (Marketing, Insurance Brokers) | The two live products need depth, not a card | Three real screens each, one per step; made-up demo data, said so |
+| Why one family | The reason for one brand | The company and licence line, the naming rule, the single form |
+| How to begin | A visitor must know what each click does | Three kinds of click, in words |
+| Questions | Honest answers, no dates | Seven answers, FAQ data equals the page |
+
+Deleted: Suite, Fit, Working, SalaryFile, Uae and the old FAQ (HR and payroll
+positioning), with their copy, styles and tests. Not claimed anywhere: counts,
+clients, prices, VAT, Arabic for Insurance Brokers.

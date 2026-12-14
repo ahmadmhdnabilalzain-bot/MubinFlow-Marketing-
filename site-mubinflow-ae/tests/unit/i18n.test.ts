@@ -50,7 +50,7 @@ describe("dictionaries", () => {
       ...strings(d.products),
       ...strings(d.start),
       ...strings(d.faq),
-      ...strings({ note: d.contact.soonNote }),
+      ...strings({ note: d.contact.soonNote, title: d.contact.title }),
     ]);
     for (const text of [...strings(en), ...strings(ar)]) {
       if (sectorStatus.includes(text)) continue;
@@ -64,7 +64,9 @@ describe("dictionaries", () => {
       "نظام \u2068MubinFlow\u2069 بسعر \u2068AED 10,000.00\u2069.",
     );
     expect(isolate("الوحدات الـ{n} كلها")).toBe("الوحدات الـ{n} كلها");
+    const ids = new Set(["products", "marketing", "insurance", "start"]);
     for (const text of strings({ ...ar, lang: "", dir: "", home: "", nav: {} })) {
+      if (ids.has(text)) continue;
       const bare = text.replace(/\u2068[^\u2069]*\u2069/g, "").replace("{n}", "");
       expect(bare, text).not.toMatch(/[A-Za-z0-9]/);
     }
