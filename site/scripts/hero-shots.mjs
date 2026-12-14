@@ -27,7 +27,11 @@ for (const lang of ["en", "ar"]) for (const [w, h] of SIZES) {
       document.documentElement.scrollWidth - innerWidth);
     log.push(`${lang} ${w} ${motion} overflow ${over}`);
     const tag = motion === "reduce" ? "" : "-mid-motion";
-    await page.screenshot({ path: `${OUT}/hero-${lang}-${w}${tag}.png` });
+    // Crop to the hero when it ends above the fold (no other section).
+    const end = await page.evaluate(() => Math.ceil(document
+      .querySelector(".hero").getBoundingClientRect().bottom));
+    await page.screenshot({ path: `${OUT}/hero-${lang}-${w}${tag}.png`,
+      clip: { x: 0, y: 0, width: w, height: Math.min(h, end) } });
     await ctx.close();
   }
 }

@@ -29,5 +29,6 @@ export const en = {
         + "so customers and AI answers find you." },
       { k: "Instagram", t: "Carousel, ready to post",
         p: "Written, designed and checked for your brand." } ],
+    wait: "Waiting for you",
     ok: "Approve", ask: "Ask for a change", done: "Approved" },
 };

@@ -54,4 +54,13 @@ footer.foot .logo{color:#f4f6f8}
 .foot .w-paper,.family .w-paper{display:block}
 .si{display:none!important}
 @media (min-width:900px){.si{display:inline-flex!important}}
-@media (max-width:420px){.logo small{display:none}}
+
+.family a,.family span,nav.main a,.menu summary{white-space:nowrap}
+@media (max-width:899px){
+  .logo{flex-direction:column;align-items:flex-start;gap:2px}
+  .logo small{border:0;padding:0;font-size:.75rem;line-height:1}
+  .logo svg{height:18px}
+  header.top .wrap{gap:8px}
+  nav.main a.item,.menu summary{padding:0 8px}}
+@media (max-width:480px){.family .wrap>span{display:none}
+  .family .wrap{justify-content:flex-end}}

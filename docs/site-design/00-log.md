@@ -38,3 +38,13 @@ approximate. Format: time, step, pack file that told me to, judgement.
   docs/site-design/screens/hero/. Overflow zero at all sixteen.
 - 18:15 Stopped, per the lead. Not done: cold review, eight-width
   whole-page set, Lighthouse, QA rows, 04-decisions.md.
+- 18:40 Cold review: FIX, 7 items, all addressed. Judgement calls:
+  phone order is headline, action, picture, then the explaining line
+  (visual order only; the action stays early in tab order); the
+  wordmark and the sector name stack on phones so the sector never
+  drops; the front card drops its body line below 600 px to keep the
+  Approve button on the first phone screen; the empty band under the
+  hero in the pictures was the capture, so pictures are cropped to the
+  hero; the approval payoff is a status chip, an outline and a small
+  lift, all CSS, no script. "See the prices" still points at a page
+  that does not exist yet (hero stage).
