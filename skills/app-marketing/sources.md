@@ -380,3 +380,79 @@
 - tier: X
 - supports: method for paywall triggers and screen parts (read for coverage;
   rules and wording ours)
+
+## S14420
+- title: Screenshot specifications (App Store Connect Help)
+- publisher: Apple
+- url: https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: required iPhone and iPad sets and sizes; scaling; no alpha;
+  iPhone Duo sizes and the April 2027 requirement for apps built with
+  the iOS 27.1 SDK or later
+
+## S14421
+- title: Creating your product page
+- publisher: Apple Developer
+- url: https://developer.apple.com/app-store/product-page/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: promotional text 170 characters; 20 in-app purchase items;
+  rating prompt three times in 365 days; keyword field rules; previews
+  30 seconds autoplay muted; up to 10 screenshots
+
+## S14422
+- title: App information (App Store Connect Help)
+- publisher: Apple
+- url: https://developer.apple.com/help/app-store-connect/reference/app-information/app-information
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: name 2 to 30 characters; subtitle 30; privacy policy URL
+  required for iOS; primary language; age rating at app level
+
+## S14423
+- title: Create and set up your store listing (Play Console Help)
+- publisher: Google Play
+- url: https://support.google.com/googleplay/android-developer/answer/13393723
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: title 30; short description 80; full description 4,000; no
+  ranking, award or price claims; no repeated short description
+
+## S14424
+- title: App Store search
+- publisher: Apple Developer
+- url: https://developer.apple.com/app-store/search/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: text relevance and behaviour inputs; keyword field rules;
+  categories indexed; custom product page keywords; promoted in-app
+  purchases and In-App Events in results
+
+## S14430
+- title: Asset types for App campaigns; App campaign best practices
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/9948381
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 5 headlines of 30 characters, 5 descriptions of 90, images
+  5 MB, YouTube video, 100 conversions before changing settings;
+  second page https://support.google.com/google-ads/answer/6247380
+
+## S14431
+- title: Custom product pages, product page optimization, Play listings
+- publisher: Apple App Store Connect Help; Google Play Console Help
+- url: https://developer.apple.com/help/app-store-connect/create-custom-product-pages/configure-multiple-product-page-versions
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 70 custom product pages; five first-time downloads; iOS 18
+  deep link; three treatments; 90-day test; Play 50 custom listings,
+  one default graphics or five localised experiments; foldable
+  screenshots 960 to 3,840 px (Play pages 9867158 and 6227309)

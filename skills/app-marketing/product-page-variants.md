@@ -1,6 +1,6 @@
 # Product page variants and tests
 
-Verified: 2026-12-10.
+Verified: 2026-12-14.
 
 Use when tailoring a store page to an audience or channel, or when
 testing icons, screenshots and text. Events are in
@@ -40,6 +40,13 @@ testing icons, screenshots and text. Events are in
   localised experiments at once; up to 2 variants against the
   current listing; the result can read "More data needed". [S29]
 
+## Re-read 2026-12-14 [S14431]
+The 70-page limit, five-download metric rule, iOS 18 deep link, three
+treatments, 90-day test, no restart and Play's 50 listings and "one
+default graphics experiment or up to five localised" were confirmed
+on the pages. Play foldable screenshots in custom listings: 3 to 8,
+8 MB, each side 960 to 3,840 px [S14431].
+
 ## Decision rules
 
 1. **One page per intent.** Build a CPP or custom listing only where
@@ -74,3 +81,35 @@ first-time downloads. [S2]
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Advanced methods
+- **Power before launch.** Estimate the base conversion rate from App
+  Analytics; with a base near 30 percent and 1,000 visits a week, a
+  10 percent relative lift needs several weeks. If the test would not
+  finish in 90 days, change the hypothesis to a bigger swing
+  [judgment; read the console's confidence rather than a formula].
+- **Sequential rule.** One test at a time per locale on Apple; run
+  Arabic after English finishes, so results do not mix [judgment].
+- **Segment check.** Read the result by source (search, browse, web
+  referrer) in App Analytics; a winner on browse can lose on search
+  [judgment].
+- **Keyword-matched CPP.** Pages for search keywords win by intent
+  match; pages for social links win by message match. Build each from
+  the traffic's wording.
+
+## Choosing
+- Same audience, unsure which first screenshot sells: PPO on Apple,
+  experiment on Play. Not a custom page; custom pages target, they
+  do not test.
+- Different audiences by link (Eid email, partner QR code): custom
+  product page or custom store listing. Not a test.
+- Small app, under 100 visits a week to the page: test one dramatic
+  asset for 90 days, or skip testing and use reviews. Not three
+  small tweaks.
+
+## Traps
+- Starting a test, then releasing a build that changes the tested
+  icon; Apple warns the result can be spoiled [S3].
+- A treatment approved in English and not in Arabic localisation:
+  check each locale was reviewed.
+- Declaring a winner at "More data needed" on Play [S29].

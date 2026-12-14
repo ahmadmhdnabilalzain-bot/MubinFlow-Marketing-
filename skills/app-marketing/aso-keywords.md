@@ -1,12 +1,13 @@
 # Search on the stores: keywords and ranking inputs
 
-Verified: 2026-12-10.
+Verified: 2026-12-14.
 
 Use when choosing keywords, auditing why an app does not rank, or
 planning Arabic search. Field limits are in
 [store-listing](store-listing.md).
 
 ## What the stores say they use
+Re-read 2026-12-14 [S14424]; the list below is unchanged.
 
 - Apple: text relevance (title, subtitle, keywords, primary category)
   and user behaviour such as downloads, ratings and reviews. [S9]
@@ -66,3 +67,39 @@ planning Arabic search. Field limits are in
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Rules read 2026-12-14 [S14424]
+- Do not put plurals of words already in, filler words (the, to),
+  generic terms (app, game) or special characters in the field; Apple
+  counts the plural as a duplicate.
+- Spaces inside a phrase are allowed: `Property,House,Real Estate`.
+- Primary and secondary categories are indexed by search; choose the
+  primary for discovery first, then keywords.
+- The trade-off Apple names: popular terms (jobs, social, seasonal
+  ones such as Christmas) bring traffic and are highly competitive;
+  a niche term ranks more easily and may convert better.
+- In-App Events, promoted in-app purchases and custom product pages
+  appear in search results beside the app; each is another surface
+  for the same keyword.
+- Custom product pages shown for keywords need each keyword given to
+  one page only, and the keyword must match the page's intent.
+
+## Choosing
+- New app, no ratings: target mid-traffic phrases of two or three
+  words with clear intent, reorder, not "food". Not the category head
+  term, which is owned by apps with thousands of ratings.
+- Bilingual market: Arabic and English fields hold 100 characters
+  each, so put Arabic spelling variants there [judgment]. Not a
+  transliterated Arabic in the English field.
+- Several campaigns with different audiences: one custom product page
+  per keyword group. Not one page for all keywords.
+- Little time: do steps 1 to 3 only; a ranking study without a
+  quarterly re-run is wasted.
+
+## Traps
+- A brand name left in the keyword field when it is already the
+  title. It wastes characters.
+- Reading rank change after two days. Wait 14 days.
+- Copying a competitor's keyword list: their field includes terms
+  that fit their app, not yours, and competitor names break 2.3.7
+  [S13].
