@@ -137,4 +137,11 @@ over the fixed still.
 - Glyph missing: the typeface file must load (Network tab) and contain the char.
 - Type misaligned in Arabic: lines are declared, not measured; edit
   `copy.ts` so each line is short.
-- Software GL (no GPU, CI) gives 1 to 10 fps. Judge fps on real hardware.
+- Software GL gives 1 to 10 fps: judge fps on real hardware.
+
+## Known shot artefacts
+
+Speckled or dashed noise on the glass glyph in shots comes from the
+software renderer (SwiftShader): the glass material blends several
+noisy samples per frame and software GL runs too few frames for them to
+settle. It is the likely cause, not proven here; check on a real GPU.

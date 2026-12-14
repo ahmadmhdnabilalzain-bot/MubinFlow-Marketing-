@@ -36,7 +36,7 @@ export function Scene() {
   return (
     <>
       <color attach="background" args={[PALETTE.ink]} />
-      <fogExp2 attach="fog" args={[PALETTE.ink, 0.022]} />
+      <fogExp2 attach="fog" args={[PALETTE.ink, 0.03]} />
       <Lights />
       <GlyphSubject char="&" position={[0, 0, 0]} size={5.2}>
         <GlassMaterial preset="crystal" />

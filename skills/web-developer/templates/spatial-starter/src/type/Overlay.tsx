@@ -10,6 +10,7 @@ import { nearestStop } from '../scroll/stops';
 import { scrollStore } from '../scroll/scrollStore';
 import type { Locale } from '../types';
 import { Magnetic } from '../interaction/Magnetic';
+import { textBox } from '../scene/safeZone';
 import { SplitLines } from './SplitLines';
 
 const SPAN = 0.3;
@@ -35,6 +36,30 @@ export function Overlay({ locale }: { locale: Locale }) {
     update();
     return scrollStore.subscribe(update);
   }, [reduced]);
+
+  // Publish the active copy block's rectangle for the scene's safe zone.
+  useEffect(() => {
+    const measure = () => {
+      const parts = refs.current[active]
+        ?.querySelectorAll('.kicker, .line-mask, .cta');
+      if (!parts?.length) return;
+      let [x0, y0, x1, y1] = [1e9, 1e9, -1e9, -1e9];
+      parts.forEach((el) => {
+        const r = el.getBoundingClientRect();
+        [x0, y0] = [Math.min(x0, r.left), Math.min(y0, r.top)];
+        [x1, y1] = [Math.max(x1, r.right), Math.max(y1, r.bottom)];
+      });
+      textBox.set({ x0, y0, x1, y1, valid: true });
+    };
+    measure();
+    const id = setTimeout(measure, 400);
+    addEventListener('resize', measure);
+    void document.fonts.ready.then(measure);
+    return () => {
+      clearTimeout(id);
+      removeEventListener('resize', measure);
+    };
+  }, [active, locale, reduced]);
 
   return (
     <div className="overlay">
