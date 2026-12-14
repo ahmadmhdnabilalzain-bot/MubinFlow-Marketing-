@@ -4633,3 +4633,24 @@ The owner's words are in
     engine's rules (two returns, then the signer decides).
   - The exam-3 loop runs are re-run against this design, and their
     time to quotation is measured and reported.
+
+### 4he. The flow to a quotation, restated (owner, 14 Dec)
+
+- **Owner** (restating 4q direction-43, 4ci, 4fu, 4gj): any business
+  comes in through the chat and picks a service. It shares its website
+  and profile; the agent asks for what it needs to understand the
+  business. A deep scan of the site and accounts (last 30 posts, what
+  it sells, its past strategy) takes one to two minutes, behind a
+  loading screen ("we're studying your business"). In parallel:
+  competitors are the top five of that category in Dubai, from a
+  standing list the agency keeps (Dubai is the bar even for a client
+  in another emirate), with what they post and why it works; another
+  agent plans the three packages (animation, real footage, the
+  client's own photos); costing; the quotation goes out. The client
+  then finalises. The 31 agents exist to work in parallel.
+- **Lead's reading (technical)**: the built onboarding runs a heavy
+  sequence before any quote (nine assessments, a recommendation, six
+  reviewers). It is replaced by this flow as a fixed pipeline in code,
+  each step with a time budget, the parallel steps run together, and
+  the top-five list per category stored and refreshed, not researched
+  per client. The deeper documents come after the client accepts.
