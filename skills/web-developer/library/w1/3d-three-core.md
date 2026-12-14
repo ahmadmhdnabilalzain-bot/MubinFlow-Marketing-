@@ -278,6 +278,18 @@ and kept in a cache). [judgment]
 - `disposeTree` on leave, proven by memory counts in the build log.
 - Tone mapping chosen on a colour-critical image, not by default.
 
+## Choosing
+
+- **Plain three.js**: one canvas and no shared page state; fewest
+  moving parts. **React Three Fiber**: price, basket or language state
+  drives the scene.
+- **Shadows**: baked first; one real shadow map on a laptop tier with a
+  single object; none on phones.
+- **Transmission and heavy materials**: one hero on a laptop tier, never
+  a menu of many dishes.
+- Decide by whether page state drives the scene, then by the tier.
+  [judgment]
+
 ## Fits and does not fit
 
 Fits: hand-built scenes, one canvas, no React state to share. Does not

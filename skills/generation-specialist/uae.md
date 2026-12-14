@@ -35,8 +35,8 @@ the account manager"), then deliver the UAE clip plan complete.
    marks) and signs it with name and date; no signed proof, no
    delivery [judgment].
 2. Arabic speech to camera takes Route A: the voice is made first and the
-   clip follows it (see speech to camera). The maker's guide treats Chinese
-   as the default dialogue language and shows English and Japanese
+   clip follows it (see speech to camera). The maker's guide gives a
+   default dialogue language that is not Arabic and shows no Arabic
    examples [S7]: Gulf Arabic in the film pass is not found.
 3. Direction is an untested convention, not a rule. It is often said that
    in an Arabic version gaze, motion and walks lead right to left, with

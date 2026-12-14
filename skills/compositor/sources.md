@@ -846,3 +846,177 @@
 - tier: S
 - supports: Fusion free version lacks stereoscopic 3D, network rendering and
   third-party plugin support
+
+## S10800
+- title: OpenEXR technical introduction
+- publisher: OpenEXR (Academy Software Foundation)
+- url: https://openexr.com/en/latest/TechnicalIntroduction.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: display and data windows, half and float types, PIZ, ZIP, ZIPS and
+  DWA compression, multi-part files
+
+## S10801
+- title: Cryptomatte specification and README
+- publisher: Psyop (GitHub)
+- url: https://github.com/Psyop/Cryptomatte
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: MurmurHash3_32 ids, uint32_to_float32 conversion, ranked id and
+  coverage channels, manifest, BSD 3-clause
+
+## S10802
+- title: OpenColorIO: authoring configurations overview
+- publisher: OpenColorIO (Academy Software Foundation)
+- url: https://opencolorio.readthedocs.io/en/latest/guides/authoring/overview.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: roles (scene_linear, compositing_log, data), displays and views,
+  colour spaces
+
+## S10803
+- title: OCIO CG config for ACES
+- publisher: OpenColorIO (Academy Software Foundation)
+- url: https://opencolorio.readthedocs.io/en/latest/configurations/aces_cg.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: built-in CG config, based on ACES 2.1, needs no external LUT files
+
+## S10804
+- title: Nuke Non-commercial
+- publisher: Foundry
+- url: https://www.foundry.com/products/nuke-family/non-commercial
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: free Nuke limited to HD output, no third-party plug-ins, limited
+  Python, encrypted project files
+
+## S10805
+- title: Nuke Python developer's guide
+- publisher: Foundry
+- url: https://learn.foundry.com/nuke/developers/latest/pythondevguide/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: nodes and controls from Python, Write node rendering, init.py and
+  menu.py start-up scripts
+
+## S10806
+- title: What is compositing? (Natron user guide)
+- publisher: Natron documentation
+- url: https://natron.readthedocs.io/en/rb-2.5/guide/intro.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Natron uses premultiplied alpha by default; version 2.5 guide
+
+## S10807
+- title: FFmpeg filters documentation (deband, gradfun, gblur, tmix)
+- publisher: FFmpeg
+- url: https://ffmpeg.org/ffmpeg-filters.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: gradfun for playback only, strength and radius ranges; deband
+  parameters
+
+## S10808
+- title: Gaussian-Splatting licence
+- publisher: Inria and MPII (GitHub)
+- url: https://github.com/graphdeco-inria/gaussian-splatting/blob/main/LICENSE.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: research and evaluation use only, non-commercial
+
+## S10809
+- title: gsplat licence
+- publisher: nerfstudio-project (GitHub)
+- url: https://github.com/nerfstudio-project/gsplat/blob/main/LICENSE
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Apache License 2.0 for the code
+
+## S10810
+- title: nerfstudio licence
+- publisher: nerfstudio-project (GitHub)
+- url: https://github.com/nerfstudio-project/nerfstudio/blob/main/LICENSE
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Apache License 2.0 for the code
+
+## S10811
+- title: COLMAP licence
+- publisher: COLMAP
+- url: https://colmap.github.io/license.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: new BSD licence for COLMAP itself; third-party dependencies may
+  change the build's licence
+
+## S10812
+- title: ComfyUI licence
+- publisher: comfyanonymous (GitHub)
+- url: https://github.com/comfyanonymous/ComfyUI/blob/master/LICENSE
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: GNU General Public License version 3
+
+## S10813
+- title: ComfyUI examples: inpaint and upscale models
+- publisher: ComfyUI_examples
+- url: https://comfyanonymous.github.io/ComfyUI_examples/inpaint/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: alpha as inpaint mask, Pad Image for Outpainting node, upscale
+  model loader nodes
+
+## S10814
+- title: DaVinci Resolve (free and Studio)
+- publisher: Blackmagic Design
+- url: https://www.blackmagicdesign.com/products/davinciresolve
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: free version: 8-bit formats to 60 fps up to UHD; Fusion page node
+  workflow; Studio price on the page
+
+## S10815
+- title: After Effects expression reference
+- publisher: docsforadobe (community, Adobe-staff maintained)
+- url: https://ae-expressions.docsforadobe.dev/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: expressions are JavaScript with After Effects objects; pick whip;
+  the Adobe help page itself returned 403
+
+## S10816
+- title: Real-ESRGAN licence
+- publisher: xinntao (GitHub)
+- url: https://github.com/xinntao/Real-ESRGAN/blob/master/LICENSE
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: BSD 3-clause for the code; the weights' training-data terms not
+  read [unverified]
+
+## S10817
+- title: FLUX.1 [dev] Non-Commercial License v1.1.1
+- publisher: Black Forest Labs (GitHub)
+- url: https://github.com/black-forest-labs/flux/blob/main/model_licenses/LICENSE-FLUX1-dev
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: weights for non-commercial purposes only, covering Fill, Canny,
+  Depth, Redux and Kontext

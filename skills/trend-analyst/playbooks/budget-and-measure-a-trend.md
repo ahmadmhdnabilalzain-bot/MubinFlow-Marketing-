@@ -87,3 +87,20 @@ With a cleared library track at 0, the reserve is 5,075.
 Budget 45 minutes; each read 30 minutes.
 
 Worked example: [Bahar Tea House](../examples/budget-trend-bahar.md).
+
+## Traps
+
+- Counting the client's own reposts as adopters.
+- Moving the success rule after the first week.
+- Spending the reserve on the first miss.
+
+## Choosing
+
+- Small sum, short window: one tranche and a stop point; no tests of
+  creative variants.
+- Larger sum, 4 weeks or more: tranches per called ride and a reserve
+  of at least 5 per cent.
+- No baseline: measure against the client's own median; do not
+  promise a lift.
+- A boosted organic post: re-run the rights check first (a sound
+  cleared for organic may not be for paid).

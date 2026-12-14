@@ -56,3 +56,15 @@ Arabic ad language listed by Google today; see
 
 - Whether citation rates differ by language is not published by any AI
   company; measure per client [judgment].
+
+
+## Choosing
+
+- Brief: English page cited, Arabic absent. Write a real Arabic page
+  with its own facts; do not machine-translate and publish.
+- Brief: Arabic page exists but thin. Expand with the same facts
+  and the Arabic brand name; add local terms people use.
+- Brief: bilingual page on one URL. Split to two URLs with hreflang;
+  one URL per language is easier to cite and measure.
+- Brief: Arabic product unsupported in an engine. Report the fact and
+  skip; do not score it a failure.

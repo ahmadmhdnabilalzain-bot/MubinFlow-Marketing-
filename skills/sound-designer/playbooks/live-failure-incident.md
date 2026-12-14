@@ -118,6 +118,23 @@ change the loudness range or the gap between voice and music.
   voice-only mix.
 - The slot is lost: say so and give the next slot.
 
+## Choosing
+
+- Contain before diagnosing: stop every placement with a doubt about
+  rights or a loud breach, keep the rest. Waiting to measure fits no
+  incident: spend runs while the numbers are read.
+- Music licence breach: replace, never edit; a re-cut track is still
+  the old track. Loudness breach: a remix to the station's written
+  spec fits; a gain drop of the whole file does not if the voice then
+  loses its gap.
+- Which replacement route: a cleared library track when the slot is
+  within two days; a generated track only if the plan's media rights
+  allow the placement; a voice-and-effects master when neither can
+  be cleared in time.
+- Telling the client: facts, times and what is not known, in one
+  message. A promise of a time that depends on a station fits no
+  message.
+
 ## Failure modes
 
 - Fixing loudness and leaving the music.

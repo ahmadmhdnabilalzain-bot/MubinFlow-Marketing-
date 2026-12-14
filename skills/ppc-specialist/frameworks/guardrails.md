@@ -77,3 +77,23 @@ the plan; the client's written limits override them if tighter.
 - Above them the client releases. The performance lead signs the change
   off and the account manager prepares it; above the plan total the
   client's approval is on record first.
+
+## Traps
+
+1. Setting daily budgets at the monthly figure divided by 30.4 and
+   forgetting a day can spend twice that; the sum of doubles breaks
+   the cap.
+2. Making a "small" change daily; ten 20% steps are a 520% change.
+3. Treating a safe stop as a release to restart.
+4. Letting a platform's auto-applied recommendation move a bid.
+
+## Choosing
+
+- Level 1, release per change: fits a new client, a new platform, a
+  sector with rules. Level 2, standing release: fits an account with
+  60 days of clean results and a client who signed the limits.
+- Tighter limits than the defaults: fit a small budget or a launch
+  week. Looser limits are never the agent's call; the client writes
+  them.
+- Pause at once versus ask first: pause for spend over plan, broken
+  tracking or a breached sector rule; ask for everything else.

@@ -67,3 +67,13 @@ HTML signature, install guides, test screenshots, in `design-deliverable`.
 ## Effort
 
 Half a day for the template; minutes per extra person.
+
+## Choosing
+
+- HTML table signature with text contacts: any mail app. Misfit: a
+  client who wants one flattened image; refuse, it is unreadable
+  with images off.
+- Hosted logo: a firm with a stable site. Misfit: a firm about to
+  redesign its site; the logo vanishes then.
+- Banner block: a campaign, as a swap-in. Misfit: a permanent layout.
+- Outlook-safe inline styles: always. Misfit: none.

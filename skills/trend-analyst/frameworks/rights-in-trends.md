@@ -20,7 +20,7 @@ brand's material as part of a ride.
   use was not confirmed on a page read [unverified]. For an Instagram
   Reel, a sound is `not known` until a person shows the business
   library lists it. A music claim
-  in the UAE may differ from one in Europe.
+  in the UAE may differ from one elsewhere: read the UAE setting.
 - Rule: for every sound row, write `cleared` (named in the platform's
   business library), `not cleared` or `not known`. Only `cleared` goes
   to a ride. A `not known` sound is offered with the substitute: a
@@ -123,3 +123,26 @@ cleared sound). The sound is quickest to fix and still last.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Free libraries and the order of checks, read 2026-12-14 [S12902]
+
+- YouTube's Audio Library allows royalty-free music and effects in
+  videos, including monetised ones; Creative Commons tracks need the
+  credit in the description [S12902]. The grant is YouTube's: it does
+  not move to TikTok or Instagram.
+- Check order for a ride: person, then permit, then picture, then
+  sound; the first failure ends it.
+- The UAE copyright statute was not read today on a UAE source; the
+  agent does not state its terms. A UAE adviser confirms any doubtful
+  use [unverified].
+
+## Choosing
+
+- Own recreation: fits any meme or clip; costs make time. Near
+  alternative: a licensed stock clip, which is quicker but looks
+  generic.
+- Library sound: fits ongoing series; does not fit "the sound is the
+  trend".
+- Creator with permit: fits personality-led trends; does not fit a
+  rush with no permit number in hand.
+- Pass: the right answer when a private person's face is the joke.

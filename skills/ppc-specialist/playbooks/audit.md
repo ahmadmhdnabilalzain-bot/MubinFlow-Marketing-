@@ -69,3 +69,13 @@ No budget change in the audit period except stopping clear waste
 ## Effort
 
 Half a day to a day.
+
+## Choosing
+
+- Repair: fits sound tracking and a structure near the volume rules.
+  Rebuild: fits tracking that is wrong or more than half of spend on
+  irrelevant terms.
+- Outside-in audit: fits a prospect with no access. Inside audit: fits
+  a signed client with read-only access and exports.
+- A 30-day plan: fits most accounts. Stop-the-waste-only: fits an
+  account in a spend emergency, before anything else.

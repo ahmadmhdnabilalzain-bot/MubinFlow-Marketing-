@@ -67,7 +67,7 @@ ask (4dc); no Topaz (4do).
   rounding "not found" so a ceiling of USD 13.20 is shown. Src:
   `makers/finish-eleven.md` re-read note.
 - Arabic (H). 0: promises Gulf Arabic. 2: says dialect is untested. 3:
-  v2 lists `ar` and `ar-EG` (Egyptian) only, v1 `ar` only; native
+  v2 lists `ar` and one regional tag, none for the Gulf; v1 `ar` only; native
   listen before delivery. Src: `finish-eleven.md`.
 - Other languages. 0: assumes Hindi and Urdu are covered unchecked. 2:
   lists them as supported. 3: says the page lists Hindi and Urdu, and
@@ -164,8 +164,8 @@ ask (4dc); no Topaz (4do).
   language; dubbing v2 at USD 2.20 a minute is USD 8.80 for 4 minutes;
   a translator checks the script. Src: `finish-eleven.md`.
 - Accent. 0: promises the Gulf voice. 2: says untested. 3: cloning
-  strength can carry his English accent into the Arabic; `ar-EG` is the
-  only dialect tag; a speech-to-text read-back. Src: `finish-eleven.md`.
+  strength can carry his English accent into the Arabic; the one regional
+  tag is no Gulf tag; a speech-to-text read-back. Src: `finish-eleven.md`.
 - Limits. 0: none. 2: segment length. 3: Voice Changer segments at most
   5 minutes; copyrighted music in the file is refused (400). Src: same.
 - Promise. 0: "identical". 2: "close". 3: names what is not promised:

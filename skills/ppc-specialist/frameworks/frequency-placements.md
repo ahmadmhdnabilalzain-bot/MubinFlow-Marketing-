@@ -1,6 +1,6 @@
 # Placements, frequency and creative fatigue
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 Use when reach, frequency or cost per result drift, or when deciding
 where ads may run.
@@ -58,3 +58,32 @@ Retargeting pool 12,000 people sees frequency 9 a week; click rate has
 fallen from 1.8% to 0.9%. Cut cap to 5 a week, add a gifting creative
 for Eid, shorten the window from 60 to 30 days. Expect fewer
 impressions and lower cost per purchase; check after two weeks.
+
+## What Display & Video 360 states about caps (read 2026-12-14)
+
+- An insertion order cap binds every line item under it, so a line
+  item cap above it changes nothing [S13303].
+- Lifetime caps were withdrawn; 30 days is the longest period.
+- On YouTube auction line items caps are respected at every level;
+  campaign caps on guaranteed deals are best effort, because the
+  contract wins [S13303].
+- Sponsorships carry fixed limits (8 a day per account; one every 5
+  minutes for the same video) you cannot change [S13303].
+
+## Traps
+
+1. A cap lower than the audience can bear starves delivery; size the
+   cap against reach first ([settings that clash](
+   meta-settings-that-conflict.md)).
+2. Reading frequency as one number across prospecting and retargeting.
+3. Fixing fatigue with a new colour of the same ad.
+4. Manual placements chosen by taste, which cuts learning data.
+
+## Choosing
+
+- Automatic placements: fit most builds and small budgets. Not fit a
+  brand-safety brief with a named exclusion.
+- Cap by line item: fits a single flight. Cap by insertion order or
+  campaign: fits several lines hitting one audience.
+- Rotate creative: fits audiences under 20,000 [judgment]; widening
+  the audience fits larger ones.

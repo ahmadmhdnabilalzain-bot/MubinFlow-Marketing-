@@ -27,7 +27,7 @@ pack's `sources.md`.
 depth. THIN: present but missing the stated part. MISSING: no text.
 Judged by file names, sizes and text search of the loaded packs.
 
-Topics: 66. Held: 38. Thin: 25. Missing: 3.
+Topics: 66. Held: 58. Thin: 6. Missing: 2.
 
 ## 1 Capacity, flow and improvement
 
@@ -99,6 +99,7 @@ Topics: 66. Held: 38. Thin: 25. Missing: 3.
   ~playbooks/automation-management.md). Lacks: vendor-level node and trigger
   settings, error handling, retries
   Filled in G12: `operations-manager/library/g12/workflow-n8n-settings.md`.
+  Filled in M4: `operations-manager/library/m4/workflow-open-source.md`.
 - HELD: Prompt, model and evaluation operations
   (~frameworks/ai-agent-operations.md, ~frameworks/tool-selection.md). Lacks:
   prompt versioning, regression evals, drift watch, rollback
@@ -113,6 +114,7 @@ Topics: 66. Held: 38. Thin: 25. Missing: 3.
 - HELD: Data backup, restore tests and retention testing ( ). Lacks: RTO and
   RPO targets, restore drills
   Filled in G12: `operations-manager/library/g12/restore-and-recovery-drill.md`.
+  Filled in M4: `operations-manager/library/m4/backup-restic-borg.md`.
 
 ## 4 Security, access and continuity
 
@@ -210,7 +212,8 @@ managing-director map. Pack: generic.
 - Spreadsheet and script models: in-repo `~scripts/`, taught.
 - GRC and policy tools (open-source Eramba, Vanta paid): paid needs the
 owner. Pack: none.
-- Status pages and uptime (Uptime Kuma open-source): usable. Pack: none.
+- Status pages and uptime (Uptime Kuma open-source): usable. Pack:
+`~library/m4/status-uptime.md` (Uptime Kuma and Gatus).
 
 ## Ranked gaps and units of work
 

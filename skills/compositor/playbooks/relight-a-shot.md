@@ -46,6 +46,20 @@ person. See [who does the work](../frameworks/who-does-the-work.md).
 6. Compare with the next and previous shots at normal speed; the light
    must not jump at the cut.
 
+## Choosing
+
+- Local correction under a soft mask (bench): fits a window of light, a
+  darker corner, a lifted face on a still subject; does not fit a
+  moving subject or a change of key direction.
+- Painted highlight or edge light on a cut-out: fits a still or slow
+  subject whose key side is clear; does not fit a hair edge in motion.
+- Service or person: fits a moving subject that needs a new light
+  direction; costs a paid task, so it needs an estimate first.
+- New shot: fits a hard shadow across a face in a generated shot; it
+  is cheaper than any repair.
+- Near alternative: a grade (Colourist) when the whole piece needs the
+  mood; a relight cannot do that, and a grade cannot move one light.
+
 ## Decision points
 
 - The change is a mood for the whole piece: it is a grade (Colourist),

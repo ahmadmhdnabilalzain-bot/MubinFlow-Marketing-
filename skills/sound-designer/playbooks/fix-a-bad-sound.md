@@ -38,6 +38,18 @@ or your own check fails.
 - A seam or click: the join's fade, the loop length.
 - A track that fights the cut: the grid; the editor's list.
 
+## Choosing
+
+- Cure from the cheapest step: input, setting, mix, edit. A mix move
+  for a script fault fits no brief: the fault returns on the next line.
+- A reviewer note naming a band: carve the band on the one stem
+  responsible; do not shelve the whole mix.
+- A generated sound with a fault: ask for a remake only with the fault
+  name and the input change; a blind remake spends credit and often
+  returns the same fault.
+- A note from a client: the client-feedback playbook first, then this
+  one; this file starts from a measure, not a feeling.
+
 ## Failure modes
 
 - Fixing by loudness: everything louder, nothing clearer.

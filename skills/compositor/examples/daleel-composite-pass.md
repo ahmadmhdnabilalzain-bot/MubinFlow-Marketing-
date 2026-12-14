@@ -71,6 +71,30 @@ Labels and records:
 - Source of truth for the product: supplied photographs `P-0112` to
   `P-0114` (van and service panel).
 
+## Alternatives rejected
+
+- S3: Chosen: planar track with a van-photograph texture, because the
+  panel is flat and the track slipped 2.0 px at worst (limit 2).
+  - Rejected 1: regenerate the unit. Why: three runs earlier gave
+    another brand mark each time. Tried: yes (3 runs).
+  - Rejected 2: place Daleel artwork on the panel. Why: Daleel does not
+    make or service that unit; the mark would be a false claim. Tried:
+    no.
+  - Reopen when: Daleel names a unit brand it services.
+- S4: Chosen: still-plate patch, because the wall is plain plaster.
+  - Rejected 1: clone from the next frame. Why: the cable crosses the
+    seam, so the copy repeats it. Tried: yes (2 frames).
+  - Rejected 2: reshoot the wall. Why: no shoot day is booked. Tried:
+    no.
+  - Reopen when: a reshoot day is booked.
+- S6: Chosen: enlargement service, because a re-run was judged dearer
+  than its 3000000 USD micros estimate.
+  - Rejected 1: plain resize. Why: it softened the van-door text below
+    a legible edge at 1080 x 1920. Tried: yes (2 s span).
+  - Rejected 2: re-run the generation. Why: the first run took four
+    attempts to hold the face. Tried: no.
+  - Reopen when: the re-run estimate falls under the enlargement's.
+
 ## Open items
 | Item | Owner | Due |
 |------|-------|-----|

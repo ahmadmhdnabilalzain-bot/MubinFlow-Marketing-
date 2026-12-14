@@ -238,6 +238,8 @@ Reference:
 - [Sector terms](library/g4/index.md): read when a piece is finance, takaful,
   health, property, retail, tech or a notice; lists, claim ladders, a review
   playbook and a claims scan.
+- [Editor depth](library/m1/index.md): read for formal grammar, scoring,
+  tools, strings, print, speech hints, greetings, titles, slang, names.
 Facts not restated here: [UAE market](../uae-market/SKILL.md),
 [compliance](../compliance/SKILL.md),
 [platform specs](../platform-specs/SKILL.md),

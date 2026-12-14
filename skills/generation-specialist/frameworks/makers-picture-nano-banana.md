@@ -60,7 +60,7 @@ date. A fact the pages do not state is "not found". Back to
 
 - Stated: legible stylised text for menus, infographics, diagrams and
   marketing assets; write the wording as text first, then ask for the
-  image. Best-performing languages include ar-EG (Egyptian Arabic).
+  image. Best-performing languages include one non-Gulf locale (ar-EG).
 - Gulf dialect and right-to-left quality: not found. Treat Arabic in the
   picture as unproven and proof by eye.
 
@@ -91,3 +91,43 @@ date. A fact the pages do not state is "not found". Back to
 How Arabic lettering renders (no test figure); input tokens one
 reference costs in a generation; whether the `api-revision` header
 used by older Gemini image models applies to 3.
+
+## Re-read 2026-12-14 [S13101]
+
+- The guide lists the family: Nano Banana 3 (8K, hard mask, alpha, layer
+  and SVG tasks), 2.1 (1K to 4K, fast), 2 Lite (fastest, cheapest, not
+  tuned for several references or multi-turn editing), 2 and Pro. The
+  legacy first model points to 2 Lite as its migration path.
+- Alpha and the hard mask are stated for Nano Banana 3 only on `v1beta`;
+  a plan that names a cheaper family member must not use either.
+- Every output carries a SynthID watermark, on all members.
+- The limits list repeats the language note (EN and ar-EG among the best
+  performing) and says the model will not always give the count of
+  images asked for.
+
+## Settings by brief
+
+Rule: take the lowest `image_size` and `thinking_level` that pass the
+accept rows; go up one step at a time.
+Start: 2K, `thinking_level` medium for a clean pack shot; `high` for a
+dense infographic; 1K and `minimal` for a first test.
+Depart when: the edge must be 4K or 8K (set the 300 second timeout, and
+reach 8K by 2K then upscale); a cut-out must keep alpha (`background`
+transparent, PNG only, check the decoded alpha).
+Trap: sending a JPEG type with transparency (400). Trap: a negative
+prompt ("no cars"); say "an empty street". Trap: the 8K upscale from a
+small input; the guide needs a 2K-class input. Trap: counting on the
+exact number of pictures asked.
+
+## Choosing
+
+- Fits: a pack shot edit that must leave the rest alone (hard mask), a
+  cut-out with true alpha, a layered vector draft, an infographic with
+  Latin wording given first, a very large print picture (8K upscale).
+- Does not fit: Gulf Arabic lettering (not found), a plan with a free
+  tier or a set count of images, a Veo call on this key.
+- Near alternative and why not: GPT Image 2.6 markup edit when the
+  change is a circled area and no hard mask exists; Seedream 5.5 when
+  the lowest price per 2K shot decides and no mask is needed. Side by
+  side: [makers-picture.md](makers-picture.md).
+

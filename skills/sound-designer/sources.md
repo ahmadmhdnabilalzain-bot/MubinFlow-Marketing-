@@ -904,3 +904,55 @@ figures stay from S17 and S18.
 - tier: P
 - supports: an axml chunk is defined as a supplement to the Broadcast Wave
   Format specification; its contents were not read in detail
+## S12800
+- title: EBU R 128-2023, audio loudness normalisation and permitted maximum
+  level
+- publisher: European Broadcasting Union
+- url: https://tech.ebu.ch/docs/r/r128.pdf
+- published: 2023
+- retrieved: 2026-12-14
+- tier: P
+- supports: programme loudness target -23.0 LUFS, plus or minus 1.0 LU for
+  live programmes, 0.2 LU quality-control tolerance, true peak at most -1
+  dBTP with 0.3 dB meter tolerance, a lower target on purpose must be
+  flagged; a technical standard, not a UAE rule
+## S12801
+- title: EBU R 128 s1, loudness parameters for short-form content
+- publisher: European Broadcasting Union
+- url: https://tech.ebu.ch/docs/r/r128s1.pdf
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: -23.0 LUFS, maximum short-term loudness -18.0 LUFS (+5 LU),
+  maximum true peak -1 dBTP; no loudness-range limit for short spots
+## S12802
+- title: Loudness normalization (Spotify for Artists)
+- publisher: Spotify
+- url: https://support.spotify.com/us/artists/article/loudness-normalization/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: -14 LUFS by ITU 1770, true peak at most -1 dB or -2 dB when
+  louder than -14, positive gain leaves 1 dB headroom, listener settings
+  -11, -14 and -19, no normalisation on the web player or third-party devices
+## S12803
+- title: Models (speech, sound effects, music, deprecations)
+- publisher: ElevenLabs
+- url: https://elevenlabs.io/docs/overview/models
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: model ids and language counts for eleven_v4, v4_turbo, v3,
+  multilingual_v2, flash_v2_5; Turbo models match Flash apart from latency
+  and Flash is recommended over Turbo
+## S12804
+- title: Eleven Music terms
+- publisher: ElevenLabs
+- url: https://elevenlabs.io/music-terms
+- published: 2026-10-09
+- retrieved: 2026-12-14
+- tier: P
+- supports: per-plan eligibility, monthly generation and download minutes,
+  streaming distribution, media rights excluding film, TV, radio and studio
+  games on every plan but the last, "Enterprise Music"; model resale
+  prohibited on self-serve plans

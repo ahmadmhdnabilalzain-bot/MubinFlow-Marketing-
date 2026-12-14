@@ -47,3 +47,51 @@ Arabic and English; the season.
 ## Effort
 
 30 minutes a client for the first build; 10 minutes to refresh.
+
+## Settings and limits, read 2026-12-14 [S12900][S12901]
+
+- Data is a sample of real Google searches, anonymised, categorised
+  and scaled 0 to 100 against all searches of that place and time
+  [S12900]. Two regions with equal scores can differ in raw volume.
+- Low-volume terms show 0. Queries with apostrophes and special
+  characters are dropped; repeat searches by one person in a short
+  span count once; searches made by Google's own products, including
+  AI Mode and AI Overviews, are left out [S12900].
+- Noise is added on purpose. It is most visible on low-interest
+  queries, so a lone spike there is not a search event [S12900].
+- Up to 8 groups per comparison and 50 terms per group. There is no
+  match for misspellings, synonyms, plural or singular: list each
+  [S12901].
+- A term typed in Arabic script returns places that use Arabic script.
+  To cover Arabic and Latin spelling of one idea in one group, join
+  them with `+` [S12901].
+- The tool is not a poll: a spike says many people searched, not that
+  a topic is liked [S12900].
+- The reading above was of the global help pages; a UAE-specific
+  setting was not shown there. Run the query with region UAE and
+  record the region in the saved row.
+
+- Export a chart as CSV from the chart's Download button; credit
+  reused data "Data source: Google Trends" and never cite it with
+  Google Ads data [S12907].
+
+## Traps
+
+- Arabic dialect spellings (for example one word written two ways)
+  split one interest into two series. Sum them in one `+` group.
+- A rising index with a falling base: when the whole region's
+  searches surge (a national event), every term moves; compare with
+  the anchor term.
+- Hourly charts cover 7 days or less and use the viewer's time zone.
+
+## Choosing
+
+- New client, no history: build the groups above with a 90-day
+  daily series. Not a 5-year view, which smooths away the week.
+- A fixed season (Ramadan, back to school): same dates last year,
+  plus the moon offset. Not the last 7 days alone.
+- A niche Arabic term near 0: this tool cannot read it. Use
+  [named accounts](read-named-accounts.md) or
+  [replies](listen-to-replies.md) instead.
+- A brand's own name: use it to see lift after a campaign, not to
+  size a category.

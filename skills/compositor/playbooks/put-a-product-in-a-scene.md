@@ -52,6 +52,20 @@ a clip); the shot's camera move; `brand-guidelines`.
     sharpest, best lit thing in the shot unless the brief says
     otherwise.
 
+## Choosing
+
+- Still cut-out on a locked plate: fits a product at rest on a clear
+  surface with a known light; does not fit a rotating or held product.
+- Tracked placement: fits a moving camera; costs the track and its
+  slip measure (see [track and attach](track-and-attach.md)).
+- Generated product reference: fits a plain shape with no print; never
+  for a label, a logo or Arabic print.
+- Reshoot the plate: fits a plate with no readable light or no clear
+  surface; cheaper than a repair that shows.
+- Near alternative: image to video from the photograph; no composite
+  pass, but the label can drift; see the generation specialist's
+  composite or generate ladder.
+
 ## Decision points
 
 - Hand holding the product: the hand must be real or well made; a

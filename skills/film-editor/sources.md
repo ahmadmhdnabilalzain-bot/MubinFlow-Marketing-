@@ -596,3 +596,92 @@ Every source used in this pack. Tags in the pack are source ids.
 - supports: U+202B is the right-to-left embedding (RLE) and U+202C its
   terminator (PDF); the explicit embedding controls exist for text whose
   base direction the renderer would otherwise take as left to right
+
+## S10900
+- title: FFmpeg filters documentation
+- publisher: FFmpeg
+- url: https://ffmpeg.org/ffmpeg-filters.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: afftdn noise_reduction 0.01 to 97 dB default 12 and noise_floor
+  -80 to -20 default -50; adeclick window 10 to 100 ms default 55; atempo
+  range 0.5 to 100 and above 2 skips samples; acrossfade; silencedetect;
+  minterpolate modes and framerate filter; scale flags
+
+## S10901
+- title: WCAG 2.2 Understanding Success Criterion 2.3.1, Three Flashes or
+  Below Threshold
+- publisher: W3C
+- url: https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: no more than three flashes in any one second, or below the general
+  and red flash thresholds
+
+## S10902
+- title: WCAG 2.2, definition: general flash and red flash thresholds
+- publisher: W3C
+- url: https://www.w3.org/TR/WCAG22/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: general flash is a pair of opposing luminance changes of 10 per
+  cent or more with the darker image below 0.80; area 0.006 steradians in a 10
+  degree field, 25 per cent; 341x256 pixels at 1024x768; saturated red
+  R/(R+G+B) at least 0.8 and change over 0.2
+
+## S10903
+- title: ITU-R BT.1702, Guidance for the reduction of photosensitive epileptic
+  seizures caused by television
+- publisher: ITU
+- url: https://www.itu.int/rec/R-REC-BT.1702/en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: version 3 (11/2023) is in force; earlier versions are superseded;
+  the text itself was not read
+
+## S10904
+- title: C2PA Technical Specification (Content Credentials)
+- publisher: Coalition for Content Provenance and Authenticity
+- url: https://spec.c2pa.org/specifications/specifications/2.1/specs/C2PA_Specification.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: the first action is c2pa.created or c2pa.opened; one hard binding
+  (c2pa.hash.*) per manifest; trainedAlgorithmicMedia as digital source type
+  in an example
+
+## S12700
+- title: FFmpeg Filters Documentation (minterpolate, framerate, fps,
+  atempo)
+- publisher: FFmpeg
+- url: https://ffmpeg.org/ffmpeg-filters.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: option names, defaults and ranges for minterpolate,
+  framerate, fps and atempo; the frame counts in speed-and-time were
+  run with FFmpeg 6.1.1 on a test clip
+
+## S12701
+- title: English Timed Text Style Guide
+- publisher: Netflix Partner Help Center
+- url: https://partnerhelp.netflixstudios.com/hc/en-us/articles/217350977-English-Timed-Text-Style-Guide
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 42 characters per line; adult reading speed up to 20
+  characters per second, children's up to 17; single ellipsis character
+
+## S12702
+- title: Timed Text Style Guide: General Requirements
+- publisher: Netflix Partner Help Center
+- url: https://partnerhelp.netflixstudios.com/hc/en-us/articles/215758617-Timed-Text-Style-Guide-General-Requirements
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: event duration 5/6 s minimum and 7 s maximum, two lines at
+  most, line-break rules, positioning, currency and brand-name rules

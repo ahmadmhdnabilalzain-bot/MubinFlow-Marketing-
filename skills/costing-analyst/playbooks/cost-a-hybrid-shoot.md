@@ -20,7 +20,8 @@ The quotes in hand (supplier, figure, validity); the shot list; the
    validity, lapse date. Done when none is inside the total.
 5. Ask the Account Manager to reconfirm each quote the day the
    proposal goes out. Done when the ask is written.
-6. Add no contingency. Done when an overrun is described as a change
+6. Add no contingency to the sheet or proposal (a kept-apart shoot
+   budget may hold one). Done when an overrun is described as a change
    order against its quote.
 7. Add no handling fee and work out no figure for one (4ch). Done
    when no fee line or number is on the sheet.
@@ -46,3 +47,12 @@ hidden contingency; a fee added without the owner's say.
 
 ## Effort
 About an hour with the quotes in hand.
+
+## Choosing
+- Fits: a piece with a shoot plus generated plates. Does not fit: a
+  piece with no shoot (the post mix) or a shoot only (field-work
+  playbook).
+- Supplier quotes stay at cost; the agency's work is x 5; the shoot
+  adds 20% to the shooter's price (4gc). A shoot budget kept apart
+  may hold a contingency line sized by the P80 range
+  ([contingency](../library/m5/contingency-sizing.md)).

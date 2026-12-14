@@ -74,3 +74,16 @@ pack and counsel, not this file. A blank `ai-input` value means
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+
+## Choosing
+
+- Brief: any site. Sitemap and clean crawling first; they serve every
+  engine.
+- Brief: site with facts shown on page (hours, price, address).
+  Add structured data that matches the page; skip markup for facts
+  not shown.
+- Brief: catalogue. Feeds (Merchant Center) before anything else.
+- Brief: "add llms.txt". Cheap, harmless, but Google Search ignores
+  it [S12201]; do it last and promise nothing.
+- Brief: frequent changes (news, stock). Add IndexNow for Bing [S28].

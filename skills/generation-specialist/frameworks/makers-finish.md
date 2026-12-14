@@ -8,7 +8,7 @@ promises a Gulf-quality result: every Arabic claim below is untested.
 - Dubbing, voice changer, isolator and lip-sync:
   [makers-finish-voice-sync.md](makers-finish-voice-sync.md).
 
-## Choose by the job
+## Choosing (by the job)
 
 - Product cut-out with alpha: Bria RMBG 3.0 via its API (USD 0.018 a
   picture per Bria's blog, an estimate) or Photoroom `/v1/segment`
@@ -17,7 +17,7 @@ promises a Gulf-quality result: every Arabic claim below is untested.
   Leonardo `remove-bg` has those fields.
 - Dub into another language: ElevenLabs dubbing v2 project flow, USD
   2.20 per source minute per language. Avoid it as proof of a Gulf
-  accent: only Egyptian (`ar-EG`) is tagged.
+  accent: only one non-Gulf locale (`ar-EG`) is tagged.
 - Make a voice sound like another: ElevenLabs voice changer v2. Avoid
   promising an Arabic or Gulf accent: none is offered.
 - Match mouths to new audio: Sync, `sync-3` for hard shots, `lipsync-2`

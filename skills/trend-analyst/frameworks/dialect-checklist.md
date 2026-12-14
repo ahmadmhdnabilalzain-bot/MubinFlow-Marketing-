@@ -120,3 +120,12 @@ rules which form the caption uses; the analyst reports all forms.
 - One "Arabic" series that mixes regions: run the Gulf spellings.
 - Calling a line read before the editor read it.
 - A marker table used to write the caption instead of to flag it.
+
+## Choosing
+
+- Gulf audience, a Levantine or Egyptian caption: translate, do not
+  copy; ask the Arabic editor.
+- Arabizi in a trend: read as Arabic; add the spellings to the term
+  list.
+- Doubt on a phrase: avoid or limit to places where the read is
+  clear; never clear on silence.

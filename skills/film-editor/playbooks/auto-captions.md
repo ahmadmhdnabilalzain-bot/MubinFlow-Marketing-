@@ -1,6 +1,6 @@
 # Playbook: auto-captions, the speech-to-timed-words route
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 ## Trigger
 
@@ -83,6 +83,47 @@ all, errors about 3 in 100 before the check and 1 in 100 after it. The
 saving is 13 minutes, not 15; the error left is the same, so the
 automatic route wins unless the audio is too poor to align. Two
 languages: repeat the sum for the second one.
+
+## Limits to check a caption file against (read 2026-12-14)
+
+Netflix's own timed-text guides, the strictest public numbers, read
+today [S12701] [S12702]. The short-form figures above are tighter on
+purpose; these are the ceiling for a long film or a broadcast hand-off.
+
+- English: 42 characters a line, two lines at most, up to 20
+  characters a second for adults and 17 for children's programmes.
+- Every event: at least 5/6 of a second (20 frames at 24 fps), at most
+  7 seconds.
+- Line breaks after punctuation, before a conjunction or a preposition;
+  never between a noun and its article or adjective, a first name and a
+  last, a verb and its subject pronoun, auxiliary or negation.
+- Centre-justified, top or bottom; move to the top when on-screen text
+  sits at the bottom. Ellipsis is the single character U+2026.
+- Do not convert currency in the caption; brand names keep the form the
+  territory uses, or a generic term; never swap one brand for another.
+- Arabic follows its own guide [S3]; run both guides' checks, and the
+  attested-usage check, on every Arabic line.
+
+A check that a senior runs before hand-off, per event: characters per
+second = characters / (out - in seconds), flag above the limit; flag
+duration under 20 frames at 24 fps; flag a gap under 2 frames between
+events [judgment]; flag a line over the limit. Run it on the sidecar
+file, not on the burned layer.
+
+## Choosing the route by the brief
+
+- **Generated voice with the script (route 1)** fits any film whose
+  voice we made. Not a recorded interview: there is no script to align.
+- **Forced alignment (route 2)** fits a recorded read of approved
+  copy: the text is right and only the times are wanted. Not a
+  free-speaking founder: the text differs and the loss score rises.
+- **Transcription (route 3)** fits a film with no script. Not a film
+  with claims on screen unless every line is read against the claims
+  log; near alternative route 2, rejected because no script exists.
+- **A client's app (route 4)** fits a person who edits in their own
+  seat. Not a deadline the agency owns: the return time is theirs.
+- **Silence gaps (route 5)** fits a one-hour wait and a phrase-level
+  caption. Not a film that needs word pops.
 
 ## Steps
 

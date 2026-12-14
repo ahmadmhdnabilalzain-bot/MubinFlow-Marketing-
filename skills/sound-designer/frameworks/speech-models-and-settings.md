@@ -33,6 +33,13 @@ differ, the adapter's refusal wins and the difference goes in your note.
   the attested-usage check (see the spoken-Arabic playbook); the first
   paid call is the delivery line. [judgment]
 
+Re-read 2026-12-14 on the models page: the id list agrees with the
+above (`eleven_v4`, `eleven_v4_turbo` 90+ languages; `eleven_v3` 70+;
+`eleven_multilingual_v2`, `eleven_flash_v2_5`). The page now says the
+Turbo models match the Flash ones apart from latency and recommends
+Flash over Turbo in every use case. [S12803] Nothing here changes
+for a finished film.
+
 ## Choosing
 
 1. Default to `eleven_v4` for a brand voice that must sound alive:
@@ -43,7 +50,15 @@ differ, the adapter's refusal wins and the difference goes in your note.
 3. Do not use `language_code` with `eleven_multilingual_v2`: the page
    says it is not supported there. With the others, send `ar` or `en`
    to fix the language of a mixed line. [S4]
-4. Record the model, voice id, seed and settings in the `sound-pass`.
+4. A phone-call or live agent, not a film: Flash. A finished film:
+   never Flash or Turbo; they trade polish for latency. [S12803]
+5. A short line that carries a price, a phone number or a date: set
+   the numbers as words in Arabic or English yourself, use v4 or
+   multilingual v2, and read the transcript back. Do not rely on
+   normalisation alone. Near alternative: `text_normalization: on`,
+   which spells numbers but may spell them in the wrong register.
+   [judgment]
+6. Record the model, voice id, seed and settings in the `sound-pass`.
    A remake with another model is a new voice, not a repair.
 
 ## Settings

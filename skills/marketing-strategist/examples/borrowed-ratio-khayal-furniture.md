@@ -15,7 +15,7 @@ entry.
 
 ## 2. Grade
 
-Benchmarked, never measured here. UK data, from award entries.
+Benchmarked, never measured here. Data from award entries outside the UAE.
 
 ## 3. Confounders it cannot rule out
 
@@ -43,7 +43,6 @@ brand search up beyond its 4-week range in the on areas. Stage 2 only if it
 passes: 70 : 30.
 
 ## The line in the plan
-
-"The split starts at 80 : 20, a step from today's 90 : 10. The 60:40
-figure is a benchmark from UK award entries, graded benchmarked, and
-not claimed for Khayal; we test each step and read on 10 May."
+ "The split starts at 80 : 20, a step from today's 90 : 10. The 60:40 figure is
+a benchmark from award entries outside the UAE, graded benchmarked, and not
+claimed for Khayal; we test each step and read on 10 May."

@@ -25,7 +25,7 @@ summed cost can differ by up to AED 10 a month and is shown only as a
 note ([multi-month](../playbooks/cost-a-multi-month-package.md)).
 
 ## Worked
-USD 119.78 x 3.6725 = AED 439.88. x 5 = 2,199.40. Rounded up:
+USD 119.78 x 3.6725 = AED 439.89. x 5 = 2,199.45. Rounded up:
 AED 2,200.
 
 ## Failure modes
@@ -39,3 +39,12 @@ AED 2,200.
 ## When the rate cannot be read
 Use the last read figure, tag `[unverified]`, and tell the Managing
 Director. A peg moving would be a major event; escalate.
+
+## Choosing
+- Rate: the Central Bank page, stated with its date. When the page is
+  unreadable (the request was refused on 2026-12-14, so the 10 December
+  reading holds) use the last reading, tagged `[unverified]`.
+- Round: up, once, on the total; never per line. Near alternative,
+  rounding to AED 5 or 1: finer, but the owner rule is AED 10 (4ch).
+- Monthly check against quote: compare in AED; the sheet shows both
+  USD and AED so neither is re-derived.

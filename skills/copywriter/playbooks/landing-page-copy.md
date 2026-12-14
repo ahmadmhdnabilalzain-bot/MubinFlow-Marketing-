@@ -137,3 +137,63 @@ CRO Specialist with your variants labelled by variable.
 ## Effort
 
 A full page in two languages: one to two days with revisions.
+
+## Reading evidence and how to use it (read 2026-12-14)
+- Of the users the Nielsen Norman Group watched on new pages, 79 per
+  cent always scanned and 16 per cent read word by word [S12415]. The
+  study is of English pages on a screen; whether the same holds for
+  Arabic right-to-left pages is not shown there, so test both
+  languages and do not assume the pattern mirrors `[unverified]`.
+- On usability tests of the same facts written four ways, concise text
+  (half the words) scored 58 per cent better, a scannable layout 47,
+  objective language 27, and all three together 124 per cent better
+  [S12415]. The study measured task usability, not sales; treat it as
+  the reason to cut words and boasts, not as a promised lift.
+- Eyetracking of 232 users gave an F-shaped pattern: two horizontal
+  sweeps then a vertical scan down the left edge. The first two
+  paragraphs must carry the message, and each subhead or bullet should
+  start with the information-carrying word [S12416].
+- Readers disliked promotional language with boastful subjective
+  claims; credibility falls when a page visibly exaggerates [S12415].
+
+## Methods
+1. **Front-load by line.** Write the headline, then read only the first
+   two words of every subhead and bullet; they must carry the sense.
+   Rule: if the skim of first words tells no story, rewrite. Depart in
+   Arabic: read down the right edge and test with a native reader.
+2. **One idea per paragraph.** The reader skips a second idea that the
+   first words did not catch [S12415]. Split, do not join.
+3. **Replace each boast by a fact.** "Best", "leading", "premium" go
+   unless the claims log holds a proof ([specificity and proof](
+   ../frameworks/specificity-proof-claims.md)).
+4. **Layer by doubt.** Hero for the decided, proof for the unsure, FAQ
+   for the objecting; every layer opens with its claim so a scanner
+   still gets the case. Trap: a long page where every layer opens with
+   a vague title.
+5. **Cut by half, then restore.** Cut the draft to half its words; put
+   back only what a stated doubt demands. Trap: cutting the delivery
+   or price condition, which the UAE reader needs.
+
+## Traps
+- Applying the F-pattern as a layout law: it is a rough shape that
+  moves with images and price boxes [S12416].
+- Short copy on a high-doubt purchase (treatment, property, finance):
+  length follows the doubt.
+- A hero that is clever and a subhead that says the fact: swap them.
+- Testing headline wording while the offer is the problem.
+
+## Choosing
+- Short page: fits a low-cost, familiar, ad-matched action; does not
+  fit a high-risk decision with several objections.
+- Layered long page: fits a considered purchase or a regulated
+  service; does not fit an impulse buy where layers delay the button.
+- Objective plain wording: fits most UAE service and retail pages;
+  claims-led luxury copy fits only where the brand voice and the proof
+  hold ([luxury sector](../frameworks/sector-luxury.md)).
+- Separate Arabic and English pages: fit bilingual audiences with
+  different questions; one translated page does not fit, since doubts
+  differ by language.
+Choose by the cost of a wrong decision to the reader, the traffic
+stage and the language, not by a house habit.
+
+Sources: [S12415], [S12416].

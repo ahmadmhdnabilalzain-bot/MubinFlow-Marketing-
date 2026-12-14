@@ -120,3 +120,12 @@ open slots; the re-read dates that fall in the month.
 ## Sign-off
 `account-manager`, YYYY-MM-DD
 ```
+
+## Choosing
+
+- Post under 7 days: read only reach and early retention; no verdict.
+- Fewer than five comparable posts: no median; report the figures and
+  say so.
+- A beaten median once: a note, not a rule; three of a kind to widen
+  a type.
+- Monthly page: lead with the decision, not the chart.

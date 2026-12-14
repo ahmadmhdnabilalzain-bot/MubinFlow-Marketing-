@@ -147,3 +147,34 @@ not write a licensed field's details from a feed or a post.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Dates the screen depends on, read 2026-12-14 [S12905]
+
+- The UAE government's public-holiday page (updated 29 Oct 2026)
+  lists New Year, Eid Al Fitr (1 to 3 Shawwal, 4 days if Ramadan has
+  30 days counted), Arafah Day, Eid Al Adha (10 to 12 Dhu al-Hijjah),
+  Hijri New Year, the Prophet's birthday (12 Rabi' Al-Awwal) and
+  National Day (2 and 3 December). It says Islamic dates follow moon
+  sighting, and that under Cabinet Resolution 27 of 2024 a public
+  holiday is not moved when it meets another holiday or the weekend
+  [S12905].
+- Use: a "light" ride on any of these dates needs question 1 or 2 of
+  the screen answered by a person; no joke on a moon date before the
+  announcement.
+
+## Traps
+
+- Clearing a phrase because the panel was silent.
+- Running the screen on the sound's name and not its lyrics.
+- Lifting a hold because the news "went quiet".
+
+## Choosing
+
+- Seven questions: fits every candidate before fit and risk; there is
+  no cheaper route. Near alternative: none for faith or state.
+- Reader panel: fits a dialect or tone doubt; does not clear a faith
+  or state matter. Near alternative: avoid the phrase.
+- Hold-and-phone route: fits tragedy and national mourning; a brand
+  pile-on needs the shorter 24-hour pause.
+- Second screen: fits creator, health and finance fields; skip it
+  only when the row touches none.

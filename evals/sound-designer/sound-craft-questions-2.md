@@ -6,7 +6,8 @@ Answer from the pack alone. Each shows the expected answer and file.
 ### Q25
 What are the EBU R 128 programme target, tolerance and true-peak limit?
 
-Expected: -23 LUFS, plus or minus 0.5 LU (not live), true peak -1 dBTP.
+Expected: -23.0 LUFS, plus or minus 1.0 LU only where not reachable (live),
+0.2 LU for meter error, true peak -1 dBTP (R 128 of 2023).
 
 File: library/sound-craft/mastering-chain.md
 
@@ -98,14 +99,14 @@ Which WCAG success criterion is audio description at Level AA?
 Expected: 1.2.5 (prerecorded); 1.2.3 at Level A allows a media
 alternative; extended description is technique G8.
 
-File: library/sound-craft/audio-description.md
+File: library/hearing-accessibility/audio-description.md
 
 ### Q37
 How many words fit a 4.2 s description gap?
 
 Expected: (4.2 - 0.4) x 2.5 = 9 words, rounded down.
 
-File: library/sound-craft/audio-description.md
+File: library/hearing-accessibility/audio-description.md
 
 ### Q38 (expert)
 Which duck reached an 8 LU gap for a description line, and what is the
@@ -114,7 +115,7 @@ rule?
 Expected: threshold 0.005 ratio 20, programme -30.3 under a -22.2 line
 (an 18 dB duck); rule: programme 10 LU under the line, measured per line.
 
-File: library/sound-craft/audio-description.md
+File: library/hearing-accessibility/audio-description.md
 
 ### Q39
 What annual tariff range is published for a cafe, and what is its

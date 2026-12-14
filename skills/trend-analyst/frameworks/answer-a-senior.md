@@ -75,3 +75,12 @@ both rules; ride it by Tue 15:00 Gulf. I re-read the cold brew reel Thu
 - Quoting a ratio without its counts.
 - "Monitor": a reply with no hour.
 - A sum named by the analyst.
+
+## Choosing
+
+- A short question ("is it rising?"): figures, stage, call and "by"
+  in one block; not an essay.
+- A request for a view on a person or brand: read the screen and the
+  rights file first; answer with the decision and the check.
+- A question the sources cannot answer: say "not read" and name the
+  nearest thing that can be read today.

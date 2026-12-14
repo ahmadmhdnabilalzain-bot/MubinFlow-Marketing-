@@ -58,6 +58,33 @@ page, and Google lists no special markup for its AI features. [S30]
 - Check the changelog and the supported-features gallery before promising
   any rich result; the list changes. [S36][S60]
 
+## What Google supports today
+
+The supported-features gallery read on 2026-12-14 groups types by
+site kind: Ecommerce (Product, merchant listing), Organizations
+(Organization, Local business), News and Generic (Article,
+Breadcrumb, Carousel), Entertainment (Event, Movie), Jobs (Job
+posting, Employer aggregate rating), Education (Course list, Dataset,
+Discussion forum, Q&A, Math solver) and more [S12208]. Pick only
+types whose real page you have. There is no AI-specific type [S12203].
+
+## Choosing the markup
+
+- Brief: online shop. Product with Offer in AED, plus the Merchant
+  Center feed; Organization on the home page. Why not Review markup
+  without shown reviews: it breaks the guidelines [S59].
+- Brief: clinic or service firm with one or more branches.
+  LocalBusiness (or the exact subtype) per location page,
+  Organization once. Why not FAQ markup: no rich result now.
+- Brief: publisher or blog. Article with author and dates,
+  Breadcrumb. Do not mark up thin posts to look credible.
+- Brief: job board. Job posting; the page must carry the real
+  listing and expiry.
+- Brief: "add schema everywhere". Decline; markup for invisible
+  content is the policy breach, and unused types waste maintenance.
+- Brief: WordPress with two SEO plugins. Pick one plugin to emit;
+  disable the other's schema, or Product blocks duplicate.
+
 ## Procedure for a template
 
 1. Pick the schema type that matches the page's main entity.

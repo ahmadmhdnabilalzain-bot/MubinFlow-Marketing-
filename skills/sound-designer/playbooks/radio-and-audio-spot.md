@@ -81,6 +81,25 @@ voice, bed, mix, one master per destination, spec line, rights line.
 - A bilingual spot: one language per breath, the brand name in the
   language the client uses on the shop front.
 
+## Choosing
+
+- UAE radio (FM or DAB station): fill the spec intake first; the
+  station's sheet sets file and loudness. A single streaming master
+  does not fit, because stations differ and some check peaks harder.
+- Spotify or other streaming audio ad: use the platform's sheet
+  (stereo, -16 plus or minus 1.5, -2 dBTP); a -14 social master does
+  not fit and is turned down.
+- Podcast host read: the host's voice sells; script as bullets, not
+  a word-for-word read, and take the loudness from the show's own
+  chain (see the podcast chain file). A produced spot fits only when
+  the client wants the same ad across shows.
+- In-store loop: no loudness target from a platform exists; mix quiet
+  and even, 12 dB gap, check it in the room, and loop at a pause.
+- A film's voice-over lifted unchanged: only if it makes sense with
+  no picture; otherwise rewrite, since "as you can see" fails.
+- Bilingual: two spots, not one with a language switch, unless the
+  audience mixes languages in one breath.
+
 ## Quality gate
 
 - Words counted, time measured on the export.

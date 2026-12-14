@@ -56,3 +56,22 @@ Each idea names its thing, pillar, language, make time and difference.
 ## Effort
 
 30 minutes a week.
+
+## Traps and method
+
+- A slot filled by the nearest rising thing, not the best fit: fit
+  is checked first, rise second.
+- Two slots with one idea in two languages is one idea, not two.
+- Record why a slot stayed open; unused open slots are the evidence
+  for the 20 per cent rule, not a failure.
+- Reserve before the week: tag slots "held for rising" so the
+  planned content does not take them.
+
+## Choosing
+
+- A client posting 3 times a week: hold one slot, not a fifth.
+- A client posting daily: hold a fifth; the rule holds.
+- A client with a long approval chain: hold slots two days later than
+  the chain, or only calendar-lane things fit.
+- A thing needing a person on camera: only if one has agreed; else
+  pick the text or still near alternative.
