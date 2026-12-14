@@ -14,5 +14,5 @@ export default defineConfig({
   },
   server: { host: '127.0.0.1', fs: { allow: [resolve('.')] } },
   base: './',
-  build: { outDir: '../dist', emptyOutDir: true },
+  build: { outDir: '../static', emptyOutDir: true },
 });

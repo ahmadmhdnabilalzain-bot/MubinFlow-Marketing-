@@ -53,6 +53,10 @@ function fit(root, lines) {
       line.style.fontSize = `${parseFloat(line.style.fontSize) * room / h}px`;
     });
   }
+  // The heading itself carries the largest size, for readers and tools.
+  root.style.fontSize = `${Math.max(...lines.map(
+    (l) => parseFloat(l.style.fontSize)))}px`;
+  root.classList.add('fitted');
 }
 
 export default function Headline() {

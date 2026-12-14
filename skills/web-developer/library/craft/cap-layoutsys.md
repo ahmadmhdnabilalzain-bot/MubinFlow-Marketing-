@@ -1,223 +1,183 @@
-# Layout and visual systems: bento, rhyme, optical
+# Immersive hero: glass glyph, kinetic type, scroll flight
 
 Verified: 2026-12-14
 
-Lab: `lab/cap-layoutsys/` (Vite; pages `1-bento`, `2-rhyme`,
-`3-optical`; each takes `?lang=ar`). Shots in its `shots/` at 1440 and
-375, English and Arabic. Technique only; nothing copied. [S39520]
-[S39521][S39522]
+Working hero for a Dubai studio, in `lab/cap-layoutsys/` (Vite, React
+Three Fiber, drei, postprocessing, Lenis). Page: `hero/`. Static build:
+`lab/cap-layoutsys/static/` (relative paths, runs from any folder over
+http). Shots and a session video: `lab/cap-layoutsys/shots/`.
+Technique only; the references are never copied. [S39524][S39525]
 
-## What the references do
+## What it is
 
-- Pitch: one hue in tints, cards of mixed spans, big radii, one large
-  card beside several small ones. [S39520]
-- Teenage Engineering: four columns of square tiles, hairline gaps,
-  a single 2 by 2 tile to close, one material throughout. [S39521]
-- Netlify: copy and screen alternate sides inside one big panel; a
-  three-tile stat strip; two-up call cards. [S39522]
-- Stripe Press was refused by the capture tool: no evidence. [S39523]
-- Shared: every tile has a reason for its span; the grid is strict,
-  the content is not. No section repeats the one before.
+One full-viewport canvas is the page. A refractive glass noon (ن) turns
+toward the cursor; the headline "Brands with gravity." fills the width
+and blends against the live scene; scrolling flies the camera past the
+glyph into a field of glass shards and light shafts. A hairline nav and
+a cursor follower sit on top. Arabic (`?lang=ar`) mirrors it all.
 
-## 1. Bento that is not a template
+## Stack and files
 
-Four patterns, four grids. Use one per section, never two alike.
+Fonts, both OFL and self-hosted: Bricolage Grotesque (weight, width,
+optical size) [S39527] and Noto Kufi Arabic (weight) [S39526].
 
-### A. Named areas (hero bento)
-
-```css
-.areas { display: grid; gap: var(--gap);
-  grid-template-columns: repeat(8, 1fr);
-  grid-template-areas:
-    'hero hero hero hero stat stat art art'
-    'hero hero hero hero quote quote art art'
-    'chip chip log log quote quote art art'; }
-.hero { grid-area: hero; }
-@media (max-width: 760px) { .areas { grid-template-columns: 1fr 1fr;
-  grid-template-areas: 'hero hero' 'stat art' 'quote art'
-    'chip log'; } }
-```
-
-Every named area must be a rectangle: an L shape voids the whole
-property and all items fall into one cell (hit in the lab). Remap the
-areas on phones, do not let them reflow.
-
-### B. Dense auto-flow
-
-`grid-auto-flow: dense` with `repeat(6, 1fr)` and `grid-auto-rows:
-8.2rem`; tiles take `span 2`, `span 3`, `row span 2`. Check the last
-row: the spans must sum to the column count or a hole shows at the
-end (the lab fixed one by widening the last tile). Dense reorders
-visually only; keep source order meaningful for readers and tab order.
-
-### C. Subgrid, aligned card insides
-
-```css
-.rows { display: grid; grid-template-columns: repeat(3, 1fr);
-  row-gap: .7rem; }
-.sg { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
-.sg h3 { align-self: end; }  .sg .btn { align-self: end; }
-```
-
-Figure, title, copy and button each own a shared row, so a long
-paragraph in one card pushes its neighbours' buttons level. On one
-column the same markup still works (each card spans its own rows).
-
-### D. Container queries, module re-lays by its own width
-
-```css
-.slot { container: slot / inline-size; }
-@container slot (min-width: 44rem) { .mod { grid-template-columns:
-  1.1fr 1fr; } .mod .fig { clip-path: var(--clip-arch); } }
-@container slot (max-width: 26rem) { .mod { grid-template-columns:
-  auto 1fr; } .mod p, .mod .btn { display: none; } }
-```
-
-Same markup in 1341, 775, 548 and 204 px slots gives a split row,
-a smaller split row, a stack and a compact chip. Size type with `cqi`
-(`clamp(1.2rem, 4cqi, 2.3rem)`) so it follows the slot. A debug badge
-(`ResizeObserver` writing `data-w`, shown by `::after`) makes the rule
-testable by eye. Never use `container-type: size` on a slot whose
-height comes from content.
-
-Never-a-template rules used: change the ground colour per section;
-mix flat colour, art and type-only tiles; one shaped tile (arch or
-bite) per grid; no two grids share a column count and gap pattern.
-
-Subgrid is not three equal cards. The lab runs it on 12 columns with
-spans 3, 5 and 4, three grounds (paper, clay, ink), three figure
-shapes (arch, rectangle, sun) and one tab-radius card. The shared rows
-still align the buttons. Give the figure row a fixed minimum height
-(`min-block-size: 13rem`) and position the image absolutely, or the
-tallest image sets every row.
-
-## 2. Visual rhyming from the mark
-
-Draw the mark once (`src/mark.js`: an arch with a sun). Name its
-parts and make each a token:
-
-```css
---r-arch: 50% 50% 0 0 / 38% 38% 0 0;   /* the arch */
---r-tab:  1.6rem 1.6rem .3rem .3rem;   /* arch lean: buttons, chips */
---clip-arch: inset(0 round var(--r-arch));
---clip-sun:  circle(50%);
---clip-bite: url(#clip-bite);          /* objectBoundingBox clipPath */
-```
-
-| Part of the page | Reads the token |
+| File | Job |
 |---|---|
-| Hero image, product shot | `--clip-arch` |
-| Avatar, badge, step number | `--clip-sun` |
-| One card per grid | `--clip-bite` |
-| Buttons, chips, tags | `--r-tab` |
-| Section divider | arch path as repeated `mask` |
-| List bullets | the arch at .7 by .9rem |
+| `glyph.js`, `noon.json` | extruded noon from the real outline |
+| `Glyph.jsx` | glass material, spring, vertex ripple |
+| `Backdrop.jsx`, `shaders.js` | full-screen light, haze, grain |
+| `Fragments.jsx` | shards and light shafts (second depth layer) |
+| `Scene.jsx` | camera flight, lights, HDRI, postprocessing |
+| `Headline.jsx` | fit-to-width type, per-letter axes, split reveal |
+| `Nav.jsx`, `magnet.js`, `Cursor.jsx` | magnetic links, follower |
+| `scroll.js`, `clock.js` | Lenis progress, intro clock, pointer |
 
-`inset(0 round ...)` takes the same radius syntax as `border-radius`,
-so the image mask and the button radius come from one number. Define
-SVG clip paths in `objectBoundingBox` units so they scale to any box.
-The divider is a mask (`mask: url(data:...) 0 100% / 2.2rem 100%
-repeat-x`) so its colour is a variable. Test: cover the logo; the page
-should still read as the same brand. Keep one rule: a shape appears at
-most once per component, or the page turns into a pattern.
+## The glyph from a real outline
 
-## 3. Optical alignment
+`tools/extract-glyph.mjs` parses Noto Kufi Arabic weight 800 with
+opentype.js and writes the noon's commands to `hero/src/noon.json`
+(43 commands, two contours: body and dot, no holes). At runtime the
+commands become a `ShapePath`, `toShapes()`, then `ExtrudeGeometry`:
 
-Left is raw, right is tuned (`3-optical.html`).
+```js
+{ depth: 70, bevelEnabled: true, bevelThickness: 34, bevelSize: 26,
+  bevelSegments: 2, curveSegments: 9 }   // font units; scaled to 1 tall
+```
 
-| Problem | Fix |
-|---|---|
-| Headline strands one word | `text-wrap: balance` on h1 to h3 |
-| Paragraph ends on a short word | `text-wrap: pretty` on body copy |
-| Opening quote pushes text in | `text-indent: -.42em` on the quote |
-| Big letters sit inside the edge | `::first-letter` margin -.045em |
-| Play triangle looks off centre | `translate: 8% 0` on the glyph |
-| Arrow beside label sits high | flex centre, `translate: 0 .03em` |
-| One leading and tracking for all | size, tracking, leading per role |
+Few curve and bevel segments plus `flatShading` give the cut-crystal
+facets; 28 and 10 gave a smooth bead that read as plastic. Never use a
+sphere, torus or box as the subject.
 
-Context table used (Latin): label .78rem caps +.16em tracking; display
-leading .95, tracking -.03em; body leading 1.65, tracking 0.
+## Glass
 
-`hanging-punctuation` is not in Chromium; the negative indent works
-everywhere and mirrors because indent is inline-start. Per-glyph offsets
-depend on the font: measure the side bearing of the first letter
-against the dotted column edge and keep a short table per face
-(Fraunces: T about -.045em; others near 0). Hang only a mark that
-opens the block, never one inside a line.
+`MeshTransmissionMaterial`: samples 6, resolution 640, thickness 1.0,
+roughness .03, ior 1.5, chromaticAberration .22, anisotropy .3,
+distortion .18, flatShading, envMapIntensity 3.2, white colour, faint
+warm attenuation over 9 units. Lit by the CC0 Poly Haven studio HDRI
+(`studio_small_09_1k.hdr`) plus: a warm spot that follows the cursor in
+3D (intensity 520 after the intro), a cool rim point, and two narrow
+white spots that put crisp highlights on the bevels. The glass looks
+dull when the ground behind it is a mid-brown haze: keep the backdrop
+dark where the glyph sits, and let the key light be the only warm area.
 
-## Never-list rules for this capability (LEDGER 4ix)
+Custom ripple, injected into drei's own material (it already uses
+`onBeforeCompile`, so chain it, never replace it):
 
-Every demo page, chrome included, meets the owner's never list.
+```js
+const orig = mat.onBeforeCompile;
+mat.onBeforeCompile = (shader, r) => {
+  orig?.call(mat, shader, r);
+  shader.uniforms.uDispT = uniforms.t;   // time
+  shader.uniforms.uDispP = uniforms.p;   // pointer
+  shader.vertexShader = shader.vertexShader.replace(
+    '#include <begin_vertex>', `#include <begin_vertex>
+     float w = sin(position.y*11.+uDispT*1.3+uDispP.x*5.)
+       * cos(position.x*8.-uDispT*.9+uDispP.y*4.);
+     transformed += normal * w * 0.007;`); // plus the uniform decls
+};
+```
 
-- Grounds: grain and tonal light on every section and card. One tiny
-  `noise.svg` (feTurbulence) as a `::after` at 7 to 14 percent, plus a
-  corner radial highlight in `::before`. Use `multiply` on light
-  grounds and `screen` on dark ones. Flat colour only as a deliberate
-  contrast beat.
-- First paint: `.enter` rises 1.4rem and fades, staggered by `--i`
-  (90 ms steps). Transform and opacity only.
-- Scroll: `animation-timeline: view()` with `animation-range: entry 0%
-  entry 55%` runs a `reveal` keyframe on tiles: translate, scale .97,
-  opacity, and a `clip-path: inset(14% 6% 0 6% round var(--r-card))`
-  that opens. Tiles that already carry a clip-path (arch, bite) use the
-  lite keyframe without clip-path, or the two clip-paths fight.
-- Gate it twice: `@media (prefers-reduced-motion: no-preference)` and
-  `@supports (animation-timeline: view())`. Outside both, the page is
-  the finished composition (checked: reduce gives opacity 1, no
-  transform, no animation on a below-the-fold tile).
-- `html.still` (from `?still=1`) cancels every animation so full-page
-  stills show the end state; the shoot script also takes a four-frame
-  filmstrip with motion on (`FILM=1`).
-- Comparisons are not boxed: a heading column, a hairline above each
-  row and one vertical rule between before and after. No card, no
-  shadow, no repeated rounded wrapper.
-- Frame variety: one section full-bleed, one offset by a wide start
-  gutter, the rest normal; never every section in one centred wrapper.
-- Never animate width, height, top, left, margin or padding. Hover is
-  a transform lift; nothing here fades colour or opacity alone.
+Amplitude .007 of a 1-unit glyph is the ceiling: more tears the facets.
 
-## Arabic and 375
+## Spring tilt
 
-- `?lang=ar` sets `dir="rtl"`; every rule above uses logical
-  properties, so grids, tiles, guides and hanging indents mirror free.
-- Arabic never gets letter-spacing (it breaks joining) or caps:
-  `:root[dir='rtl'] * { letter-spacing: 0 }` and drop the label caps.
-  Display leading 1.15, not .95: Arabic ascenders and marks clip.
-- Hang `«` with `text-indent: -.5em`; arrow icons mirror with
-  `scaleX(-1)`; the play triangle does not.
-- Arabic strings run about 10 percent shorter than English in tiles
-  but taller in line height: check card heights after switching.
-- 375: areas remap to two columns, dense drops to two columns with
-  `w3` spans clamped to 2, subgrid to one column, and container
-  slots to full width so the cards stack, shrink to a chip only at
-  204 px. Optical pairs stack before and after.
+Damped spring per axis, not a lerp, so it overshoots a little:
+`v += ((target - r) * 34 - v * 5.2) * dt; r += v * dt`, with `dt`
+clamped to .033. Targets: pointer x 1.1 rad, y .8 rad across the
+screen. Idle drift adds a slow sine to y, tilt and roll.
 
-## Reduced motion and low tier
+## Backdrop shader
 
-Motion is the entrance, the scroll reveal and a 350 ms hover lift, all
-inside `prefers-reduced-motion: no-preference`. Reduced motion, or a
-browser without scroll timelines, shows the finished, grained page.
-JS only sets strings, inserts the mark, tags grounds and the debug
-badge: with scripts off the grid and shapes remain, only the grain and
-entrance tagging are lost.
+Full-screen quad (clip-space vertex shader, `depthTest` off, render
+order -10) so the glass refracts it. Near-black warm ground
+(.02,.014,.013, never pure black); haze from 4-octave noise warped once;
+warm key `exp(-d^2*14)` core plus `exp(-d*3)` bloom plus angular shafts
+around the cursor; cool rim along the top-right; vignette; grain
+re-seeded every frame (`hash(gl_FragCoord + fract(t)*91.7)`). Two nested
+fbm calls cost too much on a phone: one warp with a single noise is
+enough.
+
+## The type
+
+A real DOM `h1`, so it stays selectable and readable by a screen reader,
+above the canvas with `mix-blend-mode: difference`: over the dark ground
+it is warm white, over bright glass it inverts to blue and olive. That
+inversion where the glyph crosses the letters is the signature moment.
+
+- Fit by measuring: set each line to 100px with the resting axes, read
+  its width, scale to `innerWidth * (1 - 2 * .022)`. A resize listener
+  repeats it. Wait for `document.fonts.load()` of the exact face first:
+  `fonts.ready` fires before a face used only in text is fetched and
+  the line is then measured in the fallback (hit this).
+- Latin: one span per letter; weight and width follow the pointer by
+  `exp(-d^2)` over .17 of the width, smoothed .16 per frame. Resting
+  wght 400, wdth 100; nearest letters go wght 800, wdth 84. Thicker
+  and narrower cancel, so the line keeps its length.
+- Arabic: letters of a word must stay joined, so the unit is the word
+  and only weight moves (430 to 830). No letter-spacing, no caps.
+  Lines share one size (the smallest fit) so two lines do not differ by
+  a factor of two; Latin lines each fill the width.
+- Block never above .74 of the viewport height: scale back if it is.
+- Split-line reveal: each line is a clipping mask (`overflow: hidden`)
+  holding a block that starts at `translateY(135%)` and animates to 0
+  (transform only), delayed .45s + .14s per line.
+- Magnetic words: each word drifts toward the pointer inside .3 of the
+  width, at most 16px, spring .16.
+
+## Scroll flight
+
+Body is 400vh (about 300vh of travel). Lenis (lerp .085) reports
+`progress`; a second damped value (`1 - exp(-dt*4)`) feeds the camera:
+`z = 10 - ease(progress) * 36`, drifting left 2.2 and up .6, looking
+ahead; the glyph also spins by `progress * 2.6` rad so it sweeps past.
+The headline fades and rises 9vh over the first .28. Shards (80 convex
+hulls of 9 random points, flat shaded, pale glass) and six additive
+light shafts sit at z -5 to -45, fade in from progress .03 to .23 so
+the first screen is clean, and fog (`FogExp2` .03) darkens them with
+depth. Faint point lights at z -12, -24, -36 give them highlights;
+hot ones turned the shards into white paper (hit this).
+
+## Nav and cursor
+
+Hairline 1px bottom border, `backdrop-filter: blur(14px)`, no pill and
+no box. Links are magnetic (radius 110 to 150px, pull .3 to .4, cap 12
+to 16px). Underline is a pseudo-element on `scaleX`, origin by
+direction. "Start a project" keeps its underline at 45 percent, an
+arrow that slides on hover (mirrored in Arabic). The follower: 6px dot
+exact, 38px ring trailing .16, both `mix-blend-mode: difference`; the
+ring scales 2.6 over links and words; none on touch or reduced motion.
+
+## Intro (1.8 s, one clock)
+
+0 to 1.3 s a black veil fades (opacity); backdrop light, HDRI strength
+and the cursor spot ease in over 1.2 s; the glyph rises over .15 to
+1.55 s; lines reveal from .45 s, nav at 1.15 s, sub line at 1.3 s. A
+`?t=` value freezes the clock and pauses the CSS animations at the same
+time (negative delay) so any frame can be shot; `?mouse=x,y` fixes the
+cursor; `?scroll=p` fixes the scroll.
+
+## Phone and reduced motion
+
+- 375 is composed, not shrunk: glyph above (36 percent of the height,
+  centred at 20 percent), headline in three lines below each fitted to
+  the width, sub line under. Nav keeps only the wordmark and the action.
+  The idle light wanders on its own (no pointer on touch).
+- Reduced motion (or `?still`): intro clock jumps to the end, frame
+  loop `demand`, no veil, no spring, no cursor, no Lenis; the composed
+  frame is the poster. Hidden tab: frame loop `never`.
+- Device pixel ratio `[1, 2]`; antialias off (bloom and noise hide it);
+  postprocessing: bloom .55 (threshold .62), noise .05, vignette,
+  ACES tone mapping last.
 
 ## Pitfalls hit
 
-- A non-rectangular `grid-template-areas` drops all placement.
-- A flex child `.btn` stretches in a column card: `align-self:
-  flex-start`.
-- Dark section colour leaks into light cards: set `color` on every
-  tile colour class.
-- `.shape-row` with wrap pushed the third mask under the first:
-  use `flex: 1 1 0` and a max width.
-- Image mask needs its own aspect ratio: a 3:4 box clips the sun
-  into an egg; give the sun `aspect-ratio: 1`.
-
-## Honest verdict against the references
-
-Bento: near Pitch for variety and radius discipline, but flatter:
-the references carry real product screens and photography in the
-tiles, ours hold drawn SVG. Teenage Engineering's lit relief material
-is not attempted here (see the 3D recipes). Rhyme and optical: no
-reference showed these as visible traits; the proof is the
-before and after pair, not a match to a site.
+- A layout effect that clears a ref array after children attached their
+  refs left every shard at the origin.
+- The mask clipped descenders until each line got .2em bottom padding.
+- Uppercase `NAKHLA` wordmark with tracking is fine; tracking in
+  Arabic is not (breaks joining): the rule is per language.
+- Fontsource deep imports need a Vite alias and `server.fs.allow` set
+  to an absolute path, or the font returns 403 and the page falls back
+  silently.
+- Software GL (SwiftShader) cannot show frame rate: stills are right,
+  the 60 fps gate needs a real GPU and is unmeasured here.

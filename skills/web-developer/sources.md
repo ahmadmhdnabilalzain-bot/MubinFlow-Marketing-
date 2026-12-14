@@ -7036,40 +7036,38 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - tier: P
 - supports: File list, sizes and authors for Camera_01 and
   studio_small_09 (1k hdr 1,615,248 bytes)
-## S39520
-- title: Observed live: pitch.com bento toolkit grid
-- publisher: Pitch (observed, not copied)
-- url: https://pitch.com/
+## S39524
+- title: Observed live: lusion.co first viewport
+- publisher: Lusion (observed, not copied)
+- url: https://lusion.co/
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: X
-- supports: Tonal single-hue cards of mixed spans in a feature grid
-  (one large, several small, large radii); full-page capture at 1440
-## S39521
-- title: Observed live: teenage.engineering tile grid
-- publisher: Teenage Engineering (observed, not copied)
-- url: https://teenage.engineering/
+- supports: Framed live 3D scene of dense, hard-lit solid objects in
+  three colours; light page ground; nav with small control pills
+## S39525
+- title: Observed live: unicorn.studio first viewport
+- publisher: Unicorn Studio (observed, not copied)
+- url: https://www.unicorn.studio/
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: X
-- supports: Four-column grid of square tiles with hairline gaps, one
-  2 by 2 feature tile closing the grid, one material for every tile
-## S39522
-- title: Observed live: netlify.com section layouts
-- publisher: Netlify (observed, not copied)
-- url: https://www.netlify.com/
+- supports: Near-black ground, centred headline, five framed shader
+  scenes around it; one white primary action
+## S39526
+- title: Noto Kufi Arabic (OFL) via Fontsource
+- publisher: Fontsource, Noto Project
+- url: https://fontsource.org/fonts/noto-kufi-arabic
 - published: n.d.
 - retrieved: 2026-12-14
-- tier: X
-- supports: Alternating copy and screen rows inside one large rounded
-  panel, a three-tile stat strip, two-up call cards, oversized
-  wordmark footer
-## S39523
-- title: Capture refused: press.stripe.com
-- publisher: Stripe Press (not studied)
-- url: https://press.stripe.com/
+- tier: P
+- supports: Variable weight Arabic face; static weight 800 file used
+  once to extract the noon outline
+## S39527
+- title: Bricolage Grotesque (OFL) via Fontsource
+- publisher: Fontsource, Mathieu Triay
+- url: https://fontsource.org/fonts/bricolage-grotesque
 - published: n.d.
 - retrieved: 2026-12-14
-- tier: X
-- supports: Capture tool refused the page ("left the client's own
-  site"); no layout evidence was taken from it
+- tier: P
+- supports: Variable face with weight, width and optical-size axes

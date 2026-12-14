@@ -30,6 +30,7 @@ body {
 }
 :root[lang='ar'] .headline { letter-spacing: 0; line-height: 1.12;
   font-weight: 700; }
+.headline:not(.fitted) { visibility: hidden; }
 .line { display: block; overflow: hidden; white-space: nowrap;
   padding-block: .04em .2em; margin-block: -.04em -.16em; }
 .line-in { display: block; width: max-content;
