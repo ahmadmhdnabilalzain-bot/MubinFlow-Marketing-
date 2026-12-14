@@ -31,7 +31,7 @@ Re-read 2026-12-14 [S14424]; the list below is unchanged.
    Third-party ASO tools estimate traffic; treat their numbers as
    relative ranks, not volumes. [judgment]
 3. Assign terms: highest relevance and winnable difficulty to name
-   and subtitle; the next tier to the 100-character field; the rest
+   and subtitle; the next tier to the 100-byte field [S20005]; the rest
    to custom product pages (Apple) or the description (Google).
    Done when no word appears twice across name, subtitle and field. [S9]
 4. Ship, then read rank and impressions after 14 days. A rank change
@@ -48,7 +48,11 @@ Re-read 2026-12-14 [S14424]; the list below is unchanged.
   ta marbuta and ha). Store both forms of a high-value term when the
   field allows. [judgment]
 - The Arabic keyword field is separate from the English one, so it
-  holds its own 100 characters on Apple. [S9][S8]
+  holds its own 100 bytes on Apple. [S9][S8] Apple states the limit in
+  bytes, each term over two characters, and no other app or company
+  names. [S20005] Arabic letters take two bytes each in UTF-8
+  [judgment], so expect about half the characters of Latin text; test
+  the field in App Store Connect, which rejects an overlong entry.
 
 ## When the standard move is wrong
 
@@ -88,8 +92,8 @@ date read before acting.
 - New app, no ratings: target mid-traffic phrases of two or three
   words with clear intent, reorder, not "food". Not the category head
   term, which is owned by apps with thousands of ratings.
-- Bilingual market: Arabic and English fields hold 100 characters
-  each, so put Arabic spelling variants there [judgment]. Not a
+- Bilingual market: Arabic and English fields hold 100 bytes
+  each [S20005], so put Arabic spelling variants there [judgment]. Not a
   transliterated Arabic in the English field.
 - Several campaigns with different audiences: one custom product page
   per keyword group. Not one page for all keywords.

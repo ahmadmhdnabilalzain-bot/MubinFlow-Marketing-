@@ -10,7 +10,10 @@ request; get the client's own rate card before modelling.
   ([checkout](checkout.md)). [judgment]
 - **Shopify Payments** is available for UAE merchants with card rates
   from 2.9 per cent plus AED 1 on Basic, 2.8 on Grow, 2.7 on Advanced
-  and 2.5 on Plus. [S1][S2]
+  and 2.5 on Plus. [S1][S2] Stripe's UAE page lists 2.9 per cent plus
+  AED 1.00 per successful domestic card payment, subscriptions 0.7 per
+  cent of volume and paid invoices 0.4 per cent (read 2026-12-14).
+  [S20010]
 - **Local and regional gateways**: no gateway is named or rated here
   because settlement time, 3-D Secure handling and plugin support were
   not confirmed on each provider's own page. Shortlist from the client's

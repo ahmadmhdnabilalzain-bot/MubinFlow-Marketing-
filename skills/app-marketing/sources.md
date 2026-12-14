@@ -611,3 +611,70 @@
 - retrieved: 2026-12-14
 - tier: P
 - supports: list of storefronts; United Arab Emirates listed
+
+## S20000
+- title: Supporting associated domains
+- publisher: Apple
+- url: https://developer.apple.com/documentation/xcode/supporting-associated-domains
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: apple-app-site-association at /.well-known, https with no
+  redirects, Apple CDN fetch within 24 hours, devices recheck about
+  weekly, one file and entitlement per subdomain
+
+## S20001
+- title: Verify Android App Links
+- publisher: Android Developers
+- url: https://developer.android.com/training/app-links/verify-android-applinks
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: autoVerify, assetlinks.json at /.well-known, wait at least 20
+  seconds to test, Android 15 re-verifies in the background and
+  changes take up to seven days, Android 14 and lower only at
+  install or update
+
+## S20002
+- title: Notification runtime permission
+- publisher: Android Developers
+- url: https://developer.android.com/develop/ui/views/notifications/notification-permission
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: POST_NOTIFICATIONS on Android 13 and higher, notifications off by
+  default, a deny on an app targeting 12L or lower is not re-
+  prompted until reinstall
+
+## S20003
+- title: Asking permission to use notifications
+- publisher: Apple
+- url: https://developer.apple.com/documentation/usernotifications/asking-permission-to-use-notifications
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: system prompts once and records the answer, provisional
+  authorisation delivers quietly to notification centre history with
+  Keep and Turn Off buttons
+
+## S20004
+- title: Run store listing experiments
+- publisher: Play Console Help
+- url: https://support.google.com/googleplay/android-developer/answer/6227309
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: one default graphics experiment or up to five localised
+  experiments at once, up to 2 variants, name 50 characters, target
+  metrics, audience percentage, minimum detectable effect and
+  confidence level settings
+
+## S20005
+- title: Platform version information (App Store Connect)
+- publisher: Apple
+- url: https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: keywords: each over two characters, up to 100 bytes, no other apps
+  or companies, app name and company name already searchable

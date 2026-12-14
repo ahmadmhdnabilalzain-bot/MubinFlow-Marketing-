@@ -732,3 +732,24 @@
 - retrieved: 2026-12-14
 - tier: P
 - supports: rel sponsored for ads and paid placements; rel ugc; rel nofollow
+
+## S20010
+- title: Stripe pricing (United Arab Emirates)
+- publisher: Stripe
+- url: https://stripe.com/en-ae/pricing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: payments 2.9% + AED 1.00 per successful domestic card transaction;
+  Billing subscriptions 0.7% of volume; invoicing 0.4% per paid
+  invoice
+
+## S20011
+- title: Product data specification
+- publisher: Google Merchant Center Help
+- url: https://support.google.com/merchants/answer/7052112
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: title plain text up to 150 characters; description up to 5000
+  characters

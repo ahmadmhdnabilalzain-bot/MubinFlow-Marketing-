@@ -12,7 +12,7 @@ variants and tests are in
 
 - App name: 2 to 30 characters, localisable. Subtitle: up to 30
   characters, shown under the name. [S8]
-- Keyword field: 100 characters in total, terms separated by commas
+- Keyword field: 100 bytes in total [S20005], terms separated by commas
   with no spaces; do not repeat words already in the name, subtitle or
   category. [S9]
 - Guideline 2.3.7: no trademarked terms, popular app names or prices
