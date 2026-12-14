@@ -2498,3 +2498,76 @@ page was opened.
 - tier: P
 - supports: marketing site still says four categories, service and reply
   utility free, and 72 hours; it lags the developer page, which governs
+
+
+## S18500
+- title: About Spark Ads
+- publisher: TikTok Ads Manager Help Center
+- url: https://ads.tiktok.com/resources/help/article/spark-ads?lang=en
+- published: 2026-06
+- retrieved: 2026-12-14
+- tier: P
+- supports: Spark Ads use organic posts, so views, comments, shares,
+  likes and follows stay on the organic post; own posts or other
+  creators' posts with authorisation; authorisation duration is
+  customisable; objectives under Auction (reach, traffic, video views,
+  community interaction, app promotion, conversions, lead generation,
+  sales) and Reach and Frequency (reach, traffic, video views); no
+  restriction on ratio, resolution, file type, bitrate or size; 10
+  minute maximum; a video must be un-authorised before deleting;
+  10,000 Spark Ads per account; name and text of the organic post
+  cannot be edited in Ads Manager; paid likes, shares, comments and
+  followers count within 1 day of a paid view
+
+## S18501
+- title: CapCut Terms of Service (United States users)
+- publisher: CapCut
+- url: https://www.capcut.com/clause/terms-of-service
+- published: 2026-04-15
+- retrieved: 2026-12-14
+- tier: P
+- supports: this version applies to United States users and names
+  TikTok USDS Joint Venture LLC as the contracting party; minimum age
+  13, under 18 needs a parent or guardian; whether Company Content
+  may be used commercially depends on the product and is set by the
+  CapCut Materials License Agreement; Pippit may use Company Content
+  commercially under that agreement; the user grants a royalty-free
+  licence over User Content; a UAE user's version was not shown
+
+## S18502
+- title: CapCut Materials License Agreement
+- publisher: CapCut
+- url: https://www.capcut.com/clause/materials-license-agreement
+- published: 2026-01-22
+- retrieved: 2026-12-14
+- tier: P
+- supports: materials are non-commercial or dual use; dual use ones
+  carry a "commercial use" mark; content mixing both is non-commercial
+  only; licence term and territory differ per material and are shown
+  in the app; licence is per exported file, so a re-edit of a paid
+  material is paid again; music is licensed only from the library
+  and other music needs the user's own rights; no music rights pass
+  through the terms
+
+## S18503
+- title: Reel size and aspect ratios on Instagram
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/1038071743007909
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: reels between 1.91:1 and 9:16; minimum 30 frames a second
+  and 720 pixels; cover 420 by 654 pixels (1:1.55) and not editable
+  after upload; Upload at highest quality is under Menu, Your app and
+  media, Media quality
+
+## S18504
+- title: Image resolution of photos you share on Instagram
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/1631821640426723
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: photos are kept at their size from 320 to 1080 pixels wide
+  and scaled to 1080 above that; supported ratio 1.91:1 to 3:4 (height
+  566 to 1440 at 1080 wide), others are cropped

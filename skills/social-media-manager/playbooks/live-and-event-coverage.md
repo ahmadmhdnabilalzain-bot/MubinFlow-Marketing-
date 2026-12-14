@@ -28,9 +28,11 @@ film; say so in the plan.
    differ by account and country; check each platform's current help
    page on the day. Instagram: a public account with 1,000 followers
    or more can start a Live, and Practice mode rehearses without
-   notifying anyone [S15008]. TikTok LIVE thresholds were not read
-   from TikTok's own page; third-party sources disagree on age, so
-   ask the host to show the Go LIVE option in the app first.
+   notifying anyone [S15008]. TikTok LIVE thresholds: its help
+   centre and Creator Academy LIVE pages returned errors or empty
+   pages on 2026-12-14 (four routes tried), so age and follower
+   minimums stay [unverified]; third-party sources disagree, so ask
+   the host to show the Go LIVE option in the app first.
 2. Plan: goal and metric (peak concurrent viewers, minutes watched,
    questions answered, leads), run of show in minutes, three prompts
    to restart conversation, the call to action, the plan B.
