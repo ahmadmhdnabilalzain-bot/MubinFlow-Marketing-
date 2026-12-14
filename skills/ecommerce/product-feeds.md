@@ -1,6 +1,6 @@
 # Product feeds for shopping ads and catalogues
 
-Verified: 2026-12-06 against Google Merchant Center. Sizes and
+Verified: 2026-12-14 against Google Merchant Center. Sizes and
 limits have their home in [platform-specs](../platform-specs/SKILL.md);
 the feed limits below come from Google's specification page and yield
 to that pack if it differs. Re-check the page before a client audit.
@@ -25,6 +25,15 @@ to that pack if it differs. Re-check the page before a client audit.
   and cost are the most common reasons shoppers abandon. [S10]
 - Submit shipping promotions through the promotions data source, not by
   changing the price. Do not put duties in the shipping cost. [S10]
+
+## Re-read 2026-12-14 [S14453]
+
+Merchant Center's product data specification still gives title 150
+characters, description 5,000, additional_image_link up to 10 images,
+and the image minimum of 500 x 500 pixels enforced from 31 January
+2027. The shipping page defines handling time (order to carrier
+hand-off) and transit time (hand-off to delivery), both in business
+days, with min and max sub-attributes.
 
 ## Title formula
 
@@ -74,3 +83,31 @@ variants: submit each as its own item with an `item_group_id`.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Advanced methods
+1. **Custom labels as the control surface.** Use custom_label_0 for
+   margin tier, 1 for lifecycle (new, best seller, clearance), 2 for
+   season (Ramadan, summer), 3 for price band, 4 for stock depth;
+   campaigns and bids follow labels, not product names [judgment].
+2. **Title tests.** Change titles for 20 products with high
+   impressions and low clicks, hold 20 as control, and read
+   click-through after four weeks [judgment].
+3. **Supplemental feeds.** Keep promotions, labels and Arabic titles
+   in supplemental sources so the main feed can be re-exported
+   without losing them [judgment; confirm in Merchant Center help].
+4. **Image audit before 31 January 2027:** list every item under 500
+   x 500 pixels and replace before the date [S14453].
+
+## Choosing
+- Under 100 products: platform integration feed, manual label
+  work. Not a feed tool with a monthly fee.
+- Large catalogue with price changes: scheduled feed fetch at least
+  daily plus stock events. Not a manual upload.
+- Arabic store: a separate Arabic feed or language feed with Arabic
+  titles; do not paste translated titles over the English ones.
+
+## Traps
+- A feed price that excludes VAT while the page includes it
+  (the UAE shows prices with 5 per cent VAT).
+- Invented GTINs; use the manufacturer's real code or none.
+- Promotional text in titles ("sale", "free delivery").

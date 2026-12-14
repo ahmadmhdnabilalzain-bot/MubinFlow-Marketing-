@@ -486,3 +486,45 @@
 - tier: X
 - supports: method for referral and affiliate programme design (read for
   coverage; numbers and wording ours)
+
+## S14450
+- title: Shopify UAE pricing; WooCommerce pricing
+- publisher: Shopify; WooCommerce
+- url: https://www.shopify.com/ae/pricing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: plan prices, card rates from 2.9 to 2.5 per cent plus AED 1,
+  trial, 1 per cent credits (0.5 with a third-party gateway);
+  WooCommerce page https://woocommerce.com/pricing/
+
+## S14451
+- title: Tabby and Tamara merchant pages
+- publisher: Tabby; Tamara
+- url: https://tabby.ai/en-AE/business
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Tabby four payments or 12 months, paid upfront, vendor claims
+  of +33 and +18 per cent; Tamara up to 24 payments, upfront payment
+  (page https://tamara.co/en-ae/bnpl-for-businesses)
+
+## S14452
+- title: Web Vitals thresholds; cart abandonment list
+- publisher: Google web.dev; Baymard Institute
+- url: https://web.dev/articles/vitals
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: LCP 2.5 s, INP 200 ms, CLS 0.1 at the 75th percentile
+
+## S14453
+- title: Product data specification; shipping attribute
+- publisher: Google Merchant Center Help
+- url: https://support.google.com/merchants/answer/7052112
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: title 150, description 5,000; 500 x 500 image minimum from
+  2027-01-31; up to 10 additional images; handling and transit time in
+  business days (page https://support.google.com/merchants/answer/6324484)
