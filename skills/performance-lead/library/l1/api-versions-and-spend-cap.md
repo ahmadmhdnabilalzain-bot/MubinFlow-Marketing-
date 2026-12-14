@@ -4,6 +4,12 @@ Verified: 2026-12-14. Read when a plan, report build or data pipeline
 names an API version, when a client's tooling stops returning data, or
 when a Meta account stops spending with budget left.
 
+Shared facts (the limit's overspend rule, both Meta version tables
+with their own expiry dates) are kept in the platform-specs pack: [Meta
+delivery limits](../../../platform-specs/ads/meta-delivery-limits.md).
+Open it before you state either to a client; the lines below are the
+lead's working summary.
+
 ## Google Ads API (read 2026-12-14) [S39007]
 
 Latest: v26 (released 14 October 2026); minor release v26.3 on 9
