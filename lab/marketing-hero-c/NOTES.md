@@ -94,3 +94,48 @@ Type: IBM Plex Sans and IBM Plex Sans Arabic, self-hosted.
    layout (the three beats are listed under the hero).
 5. No JavaScript: the page is the poster plus all text and both buttons.
 
+
+## Measured numbers (round two)
+
+Lighthouse 12.6.1, emulated phone, 4x CPU, slow 4G, headless Chromium,
+`vite preview` on localhost, three runs each.
+
+- `/en/` poster path: LCP 1367, 1309, 1321 ms. CLS 0.0000.
+  TBT 288, 170, 408 ms.
+- `/ar/` poster path: LCP 1737, 1810, 1737 ms. CLS 0.0003, 0.0003,
+  0.0000. TBT 115, 416, 789 ms.
+- `/en/?scene=force` (scene running): LCP 1300 ms, CLS 0.0000, one run.
+  TBT 157 ms is a software renderer drawing on the CPU, not a GPU
+  figure.
+- The LCP element is the paragraph under the headline in every run:
+  text, never the canvas. Gate: LCP within 2.5 s, CLS at most 0.1.
+- Horizontal overflow: 0 px at 320, 375, 414, 768, 1024, 1280, 1440
+  and 1920, English and Arabic, at three scroll positions each
+  (`node scripts/overflow.mjs`).
+- Lines: every file in `src/` and `scripts/` is at most 80 characters
+  wide and under 300 lines.
+- Arabic: `text-hygiene.mjs` CLEAN; `dialect-markers.mjs` no blocking
+  marker, over every Arabic string including the 31 role names.
+- No VAT text anywhere. No GSAP: the scroll chunk is Lenis only.
+
+## Files
+
+- `shots/en-<w>.jpg` and `shots/ar-<w>.jpg` for the 8 widths.
+- Tours with the approve click: `shots/motion-1440.webm` (24 s),
+  `shots/motion-375.webm` (18 s), `shots/motion-375-ar.webm` (15 s).
+  Recorded on a software renderer, so they run slow.
+- `scripts/shots.mjs`, `scripts/states.mjs`, `scripts/overflow.mjs`.
+
+## Honest weak points
+
+- Never run on a real GPU or a real phone; frame time, heat and
+  battery are unknown.
+- The reference sites could not be captured: `tools/capture.mjs`
+  needs the workspace dependencies, which this worktree lacks. No
+  comparison to them is claimed.
+- The glass is a signed-distance slab with offset refraction, not a
+  true transmission material.
+- Card art is drawn in code, flat and schematic, not real work.
+- The poster does not show the deliverable cards.
+- The tours are long because software rendering is slow.
+- The sign-up URL is a placeholder.
