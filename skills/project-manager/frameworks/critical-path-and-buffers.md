@@ -31,6 +31,37 @@ full method for a single-owner task list; a due-date order is enough.
 - Soft links (preference, not need) are not dependencies. Drawing them
   as hard links hides real slack.
 
+## Reviewing a draft network
+
+An overlap already in a draft is not by itself a fault. A lead (the
+successor starts before the predecessor finishes) or a lag (a gap
+between them) is allowed if it is explained; the guide's tests are
+"minimised and justified" and "never used to manipulate dates"
+[S37900]. Do not strike an overlap for being an overlap. Check, in
+order:
+
+1. Trigger: the successor starts on a named, observable event (outline
+   approved), not on a hope. No event, no overlap.
+2. Size: the lead or lag is written in working days. A lag over 22
+   working days needs a written reason in the guide [S37900]; for an
+   agency plan treat over 5 [judgment].
+3. Reason: a lag stands for a real wait (platform review, curing,
+   a supplier). Where it hides a task, show the task as a line.
+4. Risk: a lead states its rework risk in days and who accepted it.
+5. Date test: remove the overlap. If the plan then misses the date,
+   the overlap is compression: list it under compressing, with cost.
+6. Never overlap a regulator, platform or client approval with the
+   work it approves.
+7. Logic: every task has a predecessor and a successor; a hard date
+   limit sits only on the end date [S37900].
+
+Worked case. Draft: "design starts 2 days after copy starts". Fails
+step 1, no event. Rewritten: "design starts the day the copy outline
+is approved (day 2); rework risk 1 day if the outline moves; accepted
+by the Creative Director". Steps 1 to 4 pass. Removing it adds 2 days
+to a 21-day path with a 23-day limit: still fits, so step 5 passes and
+it is not compression.
+
 ## Buffers
 
 Owners hide safety in each task estimate; you take it out and pool it.

@@ -17,6 +17,8 @@ fails on evidence; write the evidence (task id, date, link).
 ## Schedule
 
 - [ ] Every task except starts has a predecessor.
+- [ ] Every overlap and lag passes the seven checks in [reviewing a
+      draft network](../frameworks/critical-path-and-buffers.md).
 - [ ] Critical path listed with total days; near-critical tasks marked.
 - [ ] Project buffer, feeding buffers and calendar buffers are visible
       lines; sizes follow the rule.
