@@ -138,6 +138,35 @@ LinkedIn ad: 25 is under 30, so no change. Nothing is converted.
 Case: a 50 fps clip for the LinkedIn ad. 50 is over the limit, so
 export that one file at 25 (an exact halving), and keep 50 elsewhere.
 
+## 2c. Conform a variable or non-standard frame rate
+
+Applies when a file is outside a destination's range (Reels and Story
+video by API: 23 to 60 FPS [S39400]) or is variable frame rate (a phone
+screen recording, a screen capture, a game clip).
+
+1. Read the rate: `ffprobe -show_streams` gives `r_frame_rate` and
+   `avg_frame_rate`; they differ in a variable file.
+2. Conform to a constant rate once, at the final export. FFmpeg's `fps`
+   filter will "Convert the video to specified constant frame rate by
+   duplicating or dropping" frames [S39418]. With `-fps_mode cfr`
+   "Frames will be duplicated and dropped to achieve exactly the
+   requested constant frame rate" [S39419]. Example for a 15 fps
+   source that must be 30: `ffmpeg -i in.mp4 -vf fps=30 -c:v libx264
+   -c:a copy out.mp4`.
+3. Choose the target: the nearest accepted rate that divides cleanly
+   (15 to 30 repeats each frame; 120 to 60 drops every second frame).
+   Do not interpolate unless the editor asks; repeating frames keeps
+   the motion honest, dropping frames loses it.
+4. A file already inside the range and constant needs no conforming;
+   a re-mux (`-c copy`) changes the container only, never the rate.
+   Remove edit lists in the same pass (see the Reel container rules in
+   [Instagram](organic/instagram.md)).
+
+Steps 1, 3 and 4 are the pack's method [judgment]. Done when
+`ffprobe` shows equal `r_frame_rate` and `avg_frame_rate` and
+the rate is inside the range. Moving a delivered file again compounds
+loss (rule in section 2b).
+
 ## 3. Frame rate of a piece drawn in code
 
 No camera means no recorded rate to keep; the platforms' advice to

@@ -2751,3 +2751,276 @@
 - retrieved: 2026-12-14
 - tier: P
 - supports: Business Manager, ad account and Page roles
+
+## S39400
+- title: Instagram User Media reference
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Story container fields, caption parameter, Reel and Story frame rate
+  Verbatim: "Frame rate: 23-60 FPS." / "A caption for the image, video, or
+  carousel." / "Not supported on images or videos in carousels." / "POST
+  https://graph.facebook.com/v27.0/<YOUR_APP_USERS_INSTAGRAM_USER_ID>/media
+  ?image_url=<IMAGE_URL> &media_type=STORIES
+  &user_tags=<ARRAY_OF_USERS_FOR_TAGGING>"
+
+
+## S39401
+- title: Instagram content publishing guide
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/instagram-platform/content-publishing/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Story posts via media_type STORIES; Instagram Platform page updated
+  20 Oct 2026 Verbatim: "To publish a reel, create a container for the media
+  object and include the media_type parameter set to STORIES." / "Accounts are
+  limited to 50 published posts within a 24-hour period."
+
+
+## S39402
+- title: Graph API versions table
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/graph-api/changelog/versions
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Graph API v25.0 expiry 29 July 2028; v20.0 24 Sep 2026; table lists
+  v26.0 as newest Verbatim: "v25.0 February 18, 2026 July 29,2028" / "v26.0 July
+  29, 2026 [expiry cell not set]"
+
+
+## S39403
+- title: Marketing API version history
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/marketing-api/marketing-api-changelog/versions
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Marketing API expiry dates differ from the Graph table Verbatim:
+  "v27.0 November 4, 2026 [expiry cell not set]" /
+  "v25.0 February 18, 2026 February 23, 2027" /
+  "v24.0 October 8, 2025 November 10, 2026"
+
+
+## S39404
+- title: Graph API versioning guide
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/graph-api/guides/versioning
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: latest Graph version v27.0; two-year rule Verbatim: "The latest
+  Graph API version is v27.0" / "A version will no longer be usable two years
+  after the date that the subsequent version is released."
+
+
+## S39405
+- title: Marketing API rate limiting
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/marketing-api/overview/rate-limiting/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: spend field change cap, insights quota, ad set budget changes
+  Verbatim: "We limit you to changing your account spending limits 10 times per
+  day to ensure the Ads delivery performance." / "ads_insights - For each ad
+  account in a one-hour time period: (190000 if your app is in the Ads API Full
+  access or 600 if your app is in the Dev tier) + 400 * Number of Active ads -
+  0.001 * User Errors."
+
+
+## S39406
+- title: Insights limits and best practices
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/marketing-api/insights/best-practices/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: async reach quota; inline attribution windows; report run id expiry
+  Verbatim: "To apply breakdowns and still retrieve >13-month-old reach values,
+  you can use asynchronous jobs to make up to 10 requests per Ad Account per
+  day." / "After this change, standalone inline attribution window data will no
+  longer be returned." / "Do not store the report_run_id for long term use, it
+  expires after 30 days."
+
+
+## S39407
+- title: Ad account insights reference
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/marketing-api/reference/ad-account/insights
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: action_attribution_windows enum Verbatim: "list<enum{1d_view,
+  7d_view, 28d_view, 1d_click, 7d_click, 28d_click, 1d_ev, dda, default,"
+
+
+## S39408
+- title: About ad account spending limits
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/141820733085330
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: what happens at the limit; no overshoot figure stated Verbatim:
+  "when spending reaches the limit, your ads pause, and the account stops
+  spending." / "you'll receive a notification about the pause, but ads will
+  still be listed as active in Meta Ads Manager."
+
+
+## S39409
+- title: Insights Feature Settings API
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/ads-commerce/marketing-api/insights/feature-settings
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: feature-settings edge: four breakdown features, no disable Verbatim:
+  "Four breakdown features are currently available." / "The API does not support
+  disabling a feature." / "No metric features are available yet."
+
+
+## S39410
+- title: Generative AI features (creative_features_spec)
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/ads-commerce/marketing-api/creative/generative-ai-features
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: creative enhancements are set per ad with enroll_status Verbatim:
+  "Opt-in to the feature only applies to the ad or creative created in the
+  current request." / "'enroll_status': 'OPT_IN'"
+
+
+## S39411
+- title: LinkedIn Page admin roles
+- publisher: LinkedIn Help
+- url: https://www.linkedin.com/help/linkedin/answer/a541981
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Page admin and paid media roles, as spelled Verbatim: "Super admin -
+  Gives access to every Page admin permission available" / "Content admin –
+  Gives permission to create and manage Page content, including posts (as well
+  as boosting posts), and events." / "Analyst – Gives permission to monitor the
+  Page’s performance through analytics" / "Sponsored Content poster – Gives
+  permission to create Sponsored Content ads on behalf of an organization" /
+  "Lead Gen Forms manager – Gives permission to download leads received from
+  Lead Gen Forms" / "Landing Pages manager – Gives permission to create and edit
+  Landing Pages"
+
+
+## S39412
+- title: LinkedIn Lead Gen Form specifications
+- publisher: LinkedIn Marketing Solutions Help
+- url: https://www.linkedin.com/help/lms/answer/a423364
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: form field limits, hidden fields Verbatim: "Select up to 12 profile
+  demographic question fields." / "Add up to three Custom questions. Each field
+  has a maximum of 100 characters." / "Add up to five disclosure checkboxes" /
+  "Add up to 20 additional fields to your form for tracking purposes." / "Use up
+  to 300 characters to write a thank you message"
+
+
+## S39413
+- title: LinkedIn audience size and Matched Audiences
+- publisher: LinkedIn Marketing Solutions Help
+- url: https://www.linkedin.com/help/lms/answer/a423690
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: audience minimums, lookalike end Verbatim: "The minimum audience
+  size required for an ad set is 300 member accounts, but we suggest a minimum
+  of 50,000 to drive results." / "On February 29, 2024, LinkedIn’s lookalike
+  audiences were discontinued."
+
+
+## S39414
+- title: LinkedIn company list audiences
+- publisher: LinkedIn Marketing Solutions Help
+- url: https://www.linkedin.com/help/lms/answer/a423102
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: company list limits Verbatim: "Your list must have at least 300 rows
+  for a successful upload." / "The maximum list size is 20 MB or 300,000
+  companies." / "it'll expire if it isn't used in an active or draft ad set
+  within 90 days."
+
+
+## S39415
+- title: TikTok About Custom Audiences
+- publisher: TikTok Business Help
+- url: https://ads.tiktok.com/help/article/custom-audiences
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: custom audience minimum Verbatim: "There is a requirement to have
+  1,000 total matched users in a Custom Audience to use it in an ad group."
+
+
+## S39416
+- title: TikTok lead generation audience
+- publisher: TikTok Business Help
+- url: https://ads.tiktok.com/help/article/lead-generation-audience
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: custom audience cap per account Verbatim: "You can have up to 400
+  Custom Audiences at one time within your account." / "A minimum audience size
+  of 1,000 is required to target Custom Audiences in an ad group."
+
+
+## S39417
+- title: TikTok Instant Form layout
+- publisher: TikTok Business Help
+- url: https://ads.tiktok.com/help/article/about-the-blank-form-template
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: lead form component limits Verbatim: "Display name: recommended
+  character limit < 60" / "Company name: character limit <50" / "Carousel: max
+  of 5 sets of images and texts"
+
+
+## S39418
+- title: FFmpeg filters: fps
+- publisher: FFmpeg documentation
+- url: https://ffmpeg.org/ffmpeg-filters.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: fps filter conforms frame rate by duplicating or dropping Verbatim:
+  "Convert the video to specified constant frame rate by duplicating or
+  dropping"
+
+
+## S39419
+- title: FFmpeg: fps_mode and -r
+- publisher: FFmpeg documentation
+- url: https://ffmpeg.org/ffmpeg.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: cfr duplicates and drops; vfr drops duplicates of timestamp
+  Verbatim: "Frames will be duplicated and dropped to achieve exactly the
+  requested" / "constant frame rate."
+
+
+## S39420
+- title: X API: Build a query
+- publisher: X Developer Platform
+- url: https://docs.x.com/x-api/posts/search/integrate/build-a-query
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: reposts in search, query lengths, OR before AND Verbatim: "Repost
+  matching is the exception: a Repost is matched on its own shortened RT @user:
+  text, so words that appear only further into the original Post do not match
+  the Repost." / "Self-serve512 characters1,024 characters" / "Without them, OR
+  is applied before AND."

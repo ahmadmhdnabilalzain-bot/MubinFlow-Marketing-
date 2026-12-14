@@ -31,6 +31,13 @@ and the joined query returns posts you can read.
   [S37221].
 - Negation cannot stand alone and groups cannot be negated on the X
   API; write `-a -b -c`, not `-(a OR b OR c)` [S6].
+- Reposts on X (re-read 2026-12-14 [S39420]): decide in the query
+  whether reposts count. A repost "is matched on its own shortened
+  RT @user: text", so words deep in a long original do not match it.
+  Write the query for the original post; add `-is:retweet` when the
+  report counts original voices, and leave it off when reach of a
+  message is the question. State the choice in the query log, and
+  test both ways in [query testing](query-testing.md), Step 0.
 - Language filter: the X API has `lang:` [S6]. Filter by language
   last, after the query works; language labels on short or mixed posts
   are unreliable [judgment].
