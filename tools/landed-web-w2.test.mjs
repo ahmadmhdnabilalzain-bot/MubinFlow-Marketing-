@@ -152,7 +152,7 @@ test('at least thirty questions, a third at expert depth', () => {
   assert.doesNotMatch(t, /render a clip|build a page/i);
 });
 
-test('the index links every new file and the router line is in the Router', () => {
+test('the index links every new file; the router line exists', () => {
   const idx = read('w2-index.md');
   const group = read('library/w2/index.md');
   for (const f of [...METHODS, ...PLAYBOOKS, REPOS]) {
