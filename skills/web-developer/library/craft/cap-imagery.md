@@ -100,8 +100,8 @@ Pitfalls: IntersectionObserver ignores clip-path, so a clipped-to-zero
 element never fires; the revealed class needs equal specificity.
 Never-list check of the demo: no icon grids, no centred hero, no
 alternating rows, custom layered shadows, one accent on ink and paper,
-grain on every ground, scroll choreographed. Sections 02 and 03 are mosaics: one dominant image,
-varied spans, offset rhythm; on phone varied ratios and insets.
+grain on every ground, scroll choreographed. Sections 02 and 03 are
+mosaics: one dominant image, varied spans, offset rhythm; on phone varied ratios and insets.
 Section 03 shows seeded grounds only behind real screen crops, never
 as label-only tiles.
 
