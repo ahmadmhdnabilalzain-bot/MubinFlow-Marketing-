@@ -61,3 +61,32 @@ cent complaints or 1 per cent bounces. Read the answer as a verdict
 with its counts:
 "stopped: complaints 0.34 per cent of 2,900 delivered". Quote the
 counts. A verdict with no counts is not yet evidence.
+
+## Settings read today
+
+Google's sender guidance (read 2026-12-14) says to keep the spam rate
+in Postmaster Tools under 0.30 per cent and names no hard bounce
+figure [S15101]. The 2 per cent bounce stop is therefore our rule,
+set from practice, and is quoted as ours.
+
+## Choosing
+
+- Send to 40,000 with complaints at 0.12 per cent: hold growth, read
+  the source, do not stop. Not a stop: stopping at the watch line
+  teaches the team to ignore the stop line.
+- 3 complaints in a 600-delivered send: stop on the count rule, not
+  the rate.
+- Bounces 2.4 per cent, all from one imported file: suppress that
+  file, pause the send, resend only after a clean read. Not a domain
+  change: the domain did nothing wrong.
+- Flow, not a campaign, trips the line: pause the flow's entry, not
+  the whole domain, unless the rate is domain-wide.
+- Client wants to restart the same day: only through the ramp, one
+  step back, and only the authorised user releases.
+
+## Traps
+
+- Quoting complaint rate on sent, not delivered.
+- Reading Postmaster as same-day; it lags by up to a day.
+- "Fixing" by deleting the complaints from the report.
+- A stop with no evidence saved: nobody can find the cause later.

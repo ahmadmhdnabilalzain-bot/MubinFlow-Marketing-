@@ -39,3 +39,27 @@ A decision list first, a base with each percentage, and a score read
 with its comments, not alone.
 
 Not legal advice.
+
+## Choosing
+
+- This shape fits a client with a clear numeric goal and a single
+  decision-maker. For a client with no target, set one first
+  ([goal and ceiling](../../../client-onboarding/frameworks/goal-and-ceiling.md)
+  is the onboarding method); a QBR without a goal is a report.
+- Fewer than 10 survey answers: show the comments and drop the score
+  as a headline. A score of 40 from five people moves with one answer.
+- The upsell belongs in the QBR only when the result proves it; if the
+  quarter missed, fix first and propose later.
+
+## Traps
+
+- Quoting the 25% without the three-month window and the 361 base.
+- Letting a detractor's comment (late invoices) wait for the next
+  quarter: it is the cheapest fix in the pack.
+- Spend and cost per booking taken from different date ranges.
+
+## Method check
+
+Recompute before sending: 1,218 bookings on AED 70,500 is AED 57.9 a
+booking over the quarter; the AED 52 is the last month only, so label
+both with their period.

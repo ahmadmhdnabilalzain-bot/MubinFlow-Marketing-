@@ -1486,3 +1486,24 @@
 - tier: P
 - supports: default graymail suppression; 11 and 16 email thresholds;
   subscription needed to change default; clone to resend
+
+## S15100
+- title: Assign and rotate record owners using workflows
+- publisher: HubSpot Knowledge Base
+- url: https://knowledge.hubspot.com/workflows/assign-tickets-using-workflows
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Rotate record to owner action; load balanced, round robin
+  and random options; seat requirements; fallback; away users; one
+  object at a time; Salesforce owner sync caveat
+
+## S15101
+- title: Email sender guidelines
+- publisher: Google Workspace Admin Help
+- url: https://support.google.com/a/answer/81126
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: bulk sender rules above 5,000 a day; spam rate under 0.30
+  per cent; DMARC alignment; PTR; TLS; one-click unsubscribe headers

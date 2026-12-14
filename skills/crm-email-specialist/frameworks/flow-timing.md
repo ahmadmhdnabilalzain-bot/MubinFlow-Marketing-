@@ -49,3 +49,38 @@ unsubscribes: keep, but exclude contacts who bought in 30 days.
 - Delays set in the platform's default time zone.
 - Static offers expiring while still in the flow: use relative
   deadlines.
+
+## Settings to set on purpose (platform-neutral)
+
+- Time zone: the flow's own (Asia/Dubai, UTC+4, no daylight saving),
+  not the account default. Trigger-based delays count from the event.
+- Send-window: "wait until" a clock time holds a message until the next
+  window; a 1-hour basket reminder created at 23:00 waits until the
+  morning window, so the stated delay is a minimum.
+- Smart or per-profile send time: use only above a few thousand
+  profiles a month; below that it has too little history [judgment].
+- Exit conditions: purchase, reply or unsubscribe exits the flow at
+  once; check the exit is evaluated before each step, not only at entry.
+- Frequency cap: flows count against the same cap as campaigns, or
+  bypass it; know which, and set the flow's priority.
+
+## Choosing
+
+- Under 200 entrants a month: linear. Not splits: each branch would
+  hold a handful of people.
+- Basket flow, high-value basket: add a third message with a human
+  touch (WhatsApp, if opted in). Not a deeper discount first.
+- Low-price repeat product: replenishment by product life, not a fixed
+  30 days.
+- Lead flow for a clinic or advisory firm: shorter, call-led; the
+  email supports a phone call, it does not replace it.
+- Ramadan: shift the window (see above), do not pause evergreen
+  transactional flows.
+
+## Traps
+
+- A delay of "1 day" that a platform reads as 24 hours from entry but
+  sends at the next window.
+- Two flows firing for one event (welcome and a purchase thank-you).
+- Offers with absolute dates inside a flow.
+- Testing flow timing on 50 contacts and reading a winner.
