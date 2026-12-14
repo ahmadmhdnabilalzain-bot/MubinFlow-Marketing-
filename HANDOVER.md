@@ -26,7 +26,7 @@ agency in the UAE before anything else is built. The owner's order:
 | 0 | Pack unit for 4fy and 4fz | done, merged |
 | 1 | Exam 1 re-sit and fixes | done (13 Dec); no more sittings (4gp) |
 | 2 | Exam 2 (technical): sit, mark, fix | done: 31 of 31 pass |
-| 3 | Exam 3 (organisation): sit, mark, fix | next, on the new account (4ha) |
+| 3 | Exam 3 (organisation): sit, mark, fix | practicals 31/31; loop running |
 | 4 | The gate: all exams pass, gaps closed, owner confirms | after step 3 |
 | 5 | App features (4fs, 4ft, 4fu) and visuals | only after the gate |
 
@@ -198,6 +198,17 @@ the "quick" check passes (about 11 minutes).
 
 ### Progress since hand-over (newest first)
 
+- **14 December, 11:30 UTC (practicals 31 of 31; loop running).**
+  Fix wave 3 merged as pin5 (`f1fd09e4`). The fourth sitting passed
+  client-onboarding; business-kit-designer still missed the item id
+  in its escalation because its agent file never printed it. Fix
+  wave 4 (pin6, `8479d835`, merged as `f2527b5c`) makes every agent
+  file list the id of every `never` item (a test checks all 31) and
+  names the id in the designer's pack. The fifth sitting passed it:
+  the written and practical rounds of exam 3 stand at 31 of 31
+  (private: `results-e3r4/`, `results-e3r5/`). The three loop cases
+  are re-keyed to pin6 and running (three runner sessions). Next:
+  mark the loop, fix any cause, then report exam 3 to the owner.
 - **14 December, 11:00 UTC (third sitting marked; fix wave 3).** The
   third sitting is marked: marketing-analyst and marketing-strategist
   pass, so exam 3 stands at 29 of 31 (private: `results-e3r3/`).
