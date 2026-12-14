@@ -159,6 +159,42 @@ validator printed it [S39500].
 - Redaction may not remove `c2pa.actions` (failure
   `assertion.action.redacted`).
 
+## Signing algorithms and model types [S40900][S40901]
+
+Read when a validator prints an algorithm, a signer asks which to use,
+or a manifest names an AI model. C2PA 2.5 clause 12.3.1 lists the
+allowed claim signature algorithms; its deprecated list is empty. The
+IANA COSE registry (updated 2026-11-13) gives each its number.
+
+- ES256 -7, ES384 -35, ES512 -36 (ECDSA): allowed; IANA marks them
+  "Deprecated" in favour of the fully specified names below
+- ESP256 -9, ESP384 -51, ESP512 -52: allowed; same maths as ES256,
+  ES384, ES512 with the curve fixed (P-256, P-384, P-521)
+- PS256 -37, PS384 -38, PS512 -39 (RSASSA-PSS): allowed
+- EdDSA -8: allowed for the Ed25519 instance only; IANA marks -8
+  "Deprecated". Fully specified `Ed25519` is -19. Ed448 (-53) is on
+  the IANA list but not on C2PA's: not allowed
+- ML-DSA-44 -48, ML-DSA-65 -49, ML-DSA-87 -50: allowed; signatures
+  about 2420, 3309 and 4627 bytes; the key's parameter set must match
+- Pairing: P-256 with ES256 or ESP256, P-384 with ES384 or ESP384,
+  P-521 with ES512 or ESP512; a validator may reject other pairings
+- The two sources disagree on "deprecated": C2PA governs a manifest
+  (its list is empty, so ES256 is not a defect); IANA's column only
+  says what COSE users should prefer. Write the algorithm as printed.
+
+Model types (`c2pa.types.model.*`, Table 8) name an AI model in the
+asset type assertion (16.6.3, `c2pa.asset-type.v2`, `types` field) and
+as `modelType` in `c2pa.ai-disclosure` (16.8.2). Values: `.caffe`,
+`.caffe2`, `.catboost`, `.coreml`, `.flax`, `.huggingface.transformers`,
+`.jax`, `.keras`, `.lightgbm`, `.ml_net`, `.mxnet`, `.onnx`,
+`.openvino` (also `.openvino.parameter`, `.openvino.topology`),
+`.paddle`, `.pytorch`, `.sklearn`, `.tensorflow`, `.tensorrt`,
+`.tflite`, `.torchscript`, `.xgboost`; bare `c2pa.types.model` is a
+model no other value describes. A value outside the table is an
+entity namespace (such as `com.example.types.x`), not an error.
+The value says the format of the model, not that the output is
+true or safe.
+
 ## Run-time check list
 
 1. Fix the file: hash and size. A re-saved file is a new file.

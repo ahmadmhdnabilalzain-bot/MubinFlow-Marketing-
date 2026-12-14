@@ -15,7 +15,8 @@ benchmarks. Method: [build playbook](../../playbooks/meta-campaign-build.md).
 ## Every setting chosen
 
 - Objective: Leads, goal: conversations (the chat is the outcome [S110]).
-- Structure: 1 campaign, 1 ad set (100 x 7 / 12 = 58 results a week).
+- Structure: 1 campaign, 1 ad set (100 x 7 / 12 = 58 results a
+  week, on the AED 12 cost goal, not an actual).
 - Budget: daily, ad set level (steady weekend demand).
 - Bid: highest volume (under 50 results a week to start [S146]).
 - Audience: Advantage+, brunch-goers who engaged as hints (wide pool [S176]).

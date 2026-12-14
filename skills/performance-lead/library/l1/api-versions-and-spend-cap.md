@@ -75,9 +75,11 @@ Rules:
    only; compare `amount_spent` with the plan, not with the
    invoice [S39009].
 3. Monthly control: diarise a reset on the first of each month if the
-   client wants a monthly ceiling, or set the cap at cumulative plan
-   plus margin and raise it monthly. Put the owner and date in the
-   optimisation plan.
+   client wants a monthly ceiling, or set the cap at the cumulative
+   plan itself and raise it monthly. Add no margin: Meta's own example
+   sets the limit equal to the monthly budget [S40500]. The plus 10%
+   rule belongs to lowering a lifetime budget [S40501]. Put the owner
+   and date in the optimisation plan.
 4. A zero-spend alert with budget left: read `spend_cap` and
    `amount_spent` first, before touching bids or creative.
 5. How far spend can run past the limit before the pause is not

@@ -36,7 +36,10 @@ belong to the platform files are linked, not copied.
    that subject inside the box of the strictest placement.
 5. Arabic and English lines: check the box mirrored for right to left
    text; a caption sits in the same box in both languages.
-6. Frame rate: probe the source and apply the conform rule below
+6. Cover per Reel placement: a `cover_url` image designed for the grid
+   square and the Reels tab, not only a `thumb_offset`. Done when
+   each Reel has a named cover file or the plan lists the gap.
+7. Frame rate: probe the source and apply the conform rule below
    before any cut-down is exported.
 
 Worked case, a juice bar, 40 s master, 1080 x 1920, Reel, Story and
@@ -46,6 +49,22 @@ and the Story; 8 s for a Story card. Safe box: x 65 to 1015, y 269
 to 1248, so 950 x 979 px (1920 minus 672 is 1248). The price line at
 y 1500 sits in the bottom 35%: move it to y 1100 or cut it from the
 Reel. The 8 s cut-down is longer than 3 s, so Story accepts it.
+
+## Reel cover: set `cover_url` for the crop [S40902]
+
+A Reel shows in the profile grid and the feed in different crops.
+`thumb_offset` only picks a frame (milliseconds, default 0, the first
+frame), which may be mid-motion or carry text outside the crop. When
+the cover must suit those crops, set `cover_url`, an image designed
+for the crop (JPEG up to 8 MB; middle 1:1 for the grid, middle 9:16
+for the Reels tab; see the
+[Instagram specs](../../platform-specs/organic/instagram.md)).
+"If you specify both cover_url and thumb_offset, we use cover_url and
+ignore thumb_offset." Sending both is harmless but the offset does
+nothing. Issue to list: a plan that buys a Reel and names no cover
+image, or only a frame offset, where the client approved a designed
+cover. Check the safe box (step 3) for the cover too: the face, logo
+and title stay inside the middle square.
 
 ## Story caption through the API
 

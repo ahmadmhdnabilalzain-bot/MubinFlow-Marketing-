@@ -52,7 +52,8 @@ Never property (4gk).
 - Budget rule: daily budget at least 10 times the average daily CPA of
   the last 7 days [S4202][S4221]. At a CPA of AED 12 that is AED 120.
 - Default: one campaign, one ad group, one budget, until 25 results a
-  week are met; check `daily x 7 / target CPA >= 25` first.
+  week are met; check `daily x 7 / target CPA >= 25` first, and write
+  which cost it is (goal, estimate or last month's actual).
 - Depart when: two languages or an offer limit need separate budgets;
   fund each to the 10 times rule or merge them.
 - Trap: three ad groups at AED 74 each; none leaves learning.

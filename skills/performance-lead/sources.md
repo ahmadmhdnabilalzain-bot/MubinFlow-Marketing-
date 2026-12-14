@@ -2099,3 +2099,41 @@ Every volatile fact in this pack carries a tag from this list.
   for paying, after adjustments"; "Any adjustments that your account
   receives are reflected on your Billing summary or Transactions page
   but not on your Campaign tab"
+
+## S40500
+- title: About ad account spending limits
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/141820733085330
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: account spending limit is set to the budget figure itself
+  Verbatim: "at the start of the month, you set a USD 100 spending limit
+  to match your monthly budget"; "a flexible lifetime cap on the total
+  money that your ad account can spend"; "ads will still be listed
+  as active in Meta Ads Manager"
+
+## S40501
+- title: Best practices for minimum budgets
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/203183363050448
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: the plus 10% rule belongs to lowering a lifetime budget
+  Verbatim: "If you lower your lifetime budget, keep the new amount
+  equal to or more than how much you've spent so far, plus 10% of the
+  amount that you've spent over the past two days."
+
+## S40502
+- title: About seasonality adjustments
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/10369906
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: enter the expected conversion-rate change itself
+  Verbatim: "if you're expecting conversion rates to increase by 50%
+  during a 3-day sale, you can create a seasonality adjustment that
+  increases the conversion rate by up to 50% for those 3 days"; "ideal
+  for short events of 1-7 days"

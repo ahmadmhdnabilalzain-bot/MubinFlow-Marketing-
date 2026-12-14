@@ -49,7 +49,10 @@ location, client approver for claims.
    keeps the master's frame rate. Done when no cut-down needs a shoot
    the master did not plan.
    Cut-down lengths: state each in seconds and check it against the
-   placement table in vertical cutdowns. Reels conform: probe first;
+   placement table in vertical cutdowns. Each Reel gets a cover image
+   (`cover_url`) designed for the grid and feed crops, not only a
+   frame offset; list a missing cover as an issue (vertical cutdowns,
+   "Reel cover"). Reels conform: probe first;
    re-mux (`-c copy`) only when the rate is already 23 to 60 and
    constant and the container is wrong; repeat or drop frames
    (re-encode) when the rate is variable or outside 23 to 60.

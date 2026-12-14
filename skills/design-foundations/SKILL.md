@@ -115,7 +115,8 @@ properties. Errors exit 1.
   when naming colours, adding dark mode or fixing focus.
 - [UAE Design System](interface/uae-design-system.md): read when the
   client is a federal entity or names the UAE Design System: fonts,
-  scales, tokens, breakpoints, grid, assessment.
+  scales, tokens, breakpoints, grid, assessment, component fill
+  `#90702a` (not AE Gold), pattern tint, Roboto weights.
 - [Heuristics](experience/heuristics.md): read when reviewing a page
   or explaining a choice to a client.
 - [Architecture and flows](experience/architecture-and-flows.md): read

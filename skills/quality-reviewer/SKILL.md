@@ -103,7 +103,7 @@ name the move.
 - [Owner terms](owner-terms.md): "client says", "one more round",
   "refund", "cancel", "we will not pay", a third look.
 - [C2PA check](library/review-method/c2pa-validation.md): "content
-  credentials", "provenance", "manifest": clauses, codes, check list.
+  credentials", "provenance", "signing algorithm", "model type": codes.
 
 Playbooks, one per job:
 - [Critique rendered work](playbooks/critique-rendered-work.md): read

@@ -15,7 +15,7 @@ Figures are invented for teaching, not benchmarks. Method:
 
 - Objective: Lead generation, instant form [S4220].
 - Structure: 1 ad group at AED 150 a day; 150 >= 10 x 15 [S4221].
-  150 x 7 / 15 = 70 leads a week.
+  150 x 7 / 15 = 70 leads a week on the AED 15 cost goal.
 - Form: name and phone, privacy policy linked [S4213]. No other fields.
 - Audience: women are a suggestion only; start open, 18+, then narrow
   by age only if lead quality is poor [S4221]. Written reason: a

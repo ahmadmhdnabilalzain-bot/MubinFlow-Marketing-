@@ -1142,3 +1142,42 @@ script and measured with fontTools on the downloaded files.
 - retrieved: 2026-12-14
 - tier: P
 - supports: mandatory fixed government contact block (Tawasul) in the footer
+
+## S40800
+- title: Colour system guidelines
+- publisher: UAE Design System (TDRA)
+- url: https://designsystem.gov.ae/guidelines/colour
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: component fill colour, tint pairs, gradients, pattern tint;
+  verbatim: "the brand colour is not to be used as the background
+  colour for components. Instead, the primary colour for components
+  must be #90702a"; "a background repeating pattern that is 8% darker
+  than the background of the section"; "not darker than #EBEBEB";
+  "you must not create a gradient between UAE Green and UAE Gold"
+
+## S40801
+- title: Typography guidelines
+- publisher: UAE Design System (TDRA)
+- url: https://designsystem.gov.ae/guidelines/typography
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Roboto weights; verbatim: "7 sizes, 5 weights"; "Roboto
+  is not loaded in a 600 weight, so use font-medium or font-bold
+  instead on English content"; "font-normal, which relates to the
+  weight of 400, is considered regular for both body typefaces"
+
+## S40802
+- title: Button component and stylesheet app.css
+- publisher: UAE Design System (TDRA)
+- url: https://designsystem.gov.ae/docs/components/button
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: button variants and appearances; verbatim: "These buttons
+  cannot be branded. Their colour remains fixed."; "Avoid having more
+  than one primary (high emphasis) button on a screen"; stylesheet
+  https://designsystem.gov.ae/build/assets/app-B95dXK_c.css declares
+  "font-family:Roboto;...font-weight:100 900"

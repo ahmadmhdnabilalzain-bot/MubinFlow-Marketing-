@@ -37,6 +37,15 @@ data: spend without tracking is lost learning.
    target time; out-of-hours handling exists; spam filtering is
    configured.
 
+## Rank of a fail
+
+Rank a fail by what it breaks and flag as blocking only what stops a
+safe launch: money first (who pays, the bid or cost control), then
+measurement (each event once, the server-side conversion feed), then
+policy and follow-up. Budget split and audience exclusions are notes
+with an owner and a date. The full order is in the
+[checklist](../checklists/launch-readiness.md).
+
 ## Steps
 
 1. Ask the specialist for the evidence per item (screenshot,
@@ -45,7 +54,8 @@ data: spend without tracking is lost learning.
    run**: confirm the daily budget and shared budget settings.
 3. **Mark each item** pass, fail or waived. A waiver needs your name,
    the reason and a date to close it.
-4. **Hold** if any tracking, policy or follow-up item fails. Other
+4. **Hold** if any money, measurement, policy or follow-up item
+   fails. Other
    fails may launch with a dated fix and a lower budget.
 5. **Launch at a reduced budget** (about 50 to 70 per cent) for the
    first week for any new automated campaign [judgment].

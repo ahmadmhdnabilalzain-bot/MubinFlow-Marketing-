@@ -51,7 +51,8 @@ copywriter, graphic-designer and ppc-specialist.
   library/f5/growthbook-decisions-bandits-holdouts.md).
 - "read the test result", "can we ship the winner", "the decision":
   [read-out review](checklists/test-readout-review.md): `adopt`,
-  `repeat`, `drop`, `park`; GrowthBook SRM default p 0.001.
+  `repeat`, `drop`, `park`; SRM p 0.001; "ships now?" no: keep
+  control, never "other"; [plan](playbooks/experiment-plan.md) step 10.
 - "review the form", "the form test won", "required marks": [form
   design evidence](frameworks/form-design-evidence.md), design-system
   form rules, then [forms playbook](playbooks/forms-and-lead-flows.md).

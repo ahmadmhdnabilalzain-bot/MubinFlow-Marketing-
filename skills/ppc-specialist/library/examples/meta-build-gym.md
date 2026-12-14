@@ -15,7 +15,7 @@ benchmarks. Method: [build playbook](../../playbooks/meta-campaign-build.md).
 ## Every setting chosen
 
 - Objective: Traffic, goal: Instagram profile visits (83 x 7 / 1.6 = 363 a
-  week).
+  week on the AED 1.6 cost goal).
 - Structure: 1 campaign, 1 ad set; later a retargeting set.
 - Audience: Advantage+, suggestion: followers and engagers.
 - Location: radius 5 km from the studio, Ajman and nearby Sharjah (catchment 4

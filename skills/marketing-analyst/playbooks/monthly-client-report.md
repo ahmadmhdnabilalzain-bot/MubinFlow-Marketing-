@@ -78,6 +78,12 @@ Account Manager has the cover note.
 ## Output
 `client-report`, [template](../templates/client-report.md).
 
+## Local profile section
+Report only the metrics the Business Profile performance view shows
+for the client (12 exist, names in [tool limits](
+../frameworks/reporting-tool-limits.md), "Business Profile
+performance"); a metric not shown is "not available", never 0.
+
 ## Failure modes
 - Activity report: lists posts and spend without outcomes.
 - Vanity lead: impressions or followers on page one.

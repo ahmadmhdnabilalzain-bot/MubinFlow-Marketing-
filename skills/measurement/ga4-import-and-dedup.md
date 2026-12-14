@@ -55,6 +55,11 @@ row of the import source; it lists the history of each upload.
   data, the share of rows joined to Analytics data, over the most
   recent 2 years of the file.
 
+- Quote the labels as the interface spells them: "% imported" and
+  "Match rate" [S40701]. Which import shows what: cost, item and
+  custom event data show both; user data and event data show
+  neither. Campaign (cost) data also has the "Campaign data import
+  validation" report [S39221].
 - 100% imported means every row was read. 100% match rate means every
   key was found or joined.
 - **User data import and event data import show neither number.**

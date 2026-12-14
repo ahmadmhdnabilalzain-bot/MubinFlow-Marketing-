@@ -1,7 +1,11 @@
 # Email client feature data: every client, each signature feature
 
 Verified: 2026-12-14. Source: the Can I email data file
-(`last_update_date` 2026-09-16 13:05 +0000), read today as JSON [S40000].
+(`last_update_date` 2026-09-16 13:05 +0000), read today as JSON, every
+cell below rebuilt from it today [S40000]; layout and styling features
+(flex, grid, media queries, border radius, web fonts, position, gap,
+background) are in [layout and styling data](
+email-client-feature-data-css.md).
 Each feature below carries its own test date, the date of the last test
 in the data, not the date of the file. The data is community
 maintained and no mail client was run here: where a result decides a
@@ -21,20 +25,22 @@ heading below, named as the data names it ("html-dir", "css-direction").
 
 ## How to read
 
-Letters, as the data gives them: y supported, a partial, n not
-supported, u unknown [S40000]. `^n` points to the note n printed under
-the feature. Platforms, shortened: web desktop webmail; mweb mobile
-webmail; app desktop app; ios; and Android; win Outlook for Windows (a
-version range, e.g. 2013-2019); wmail Windows Mail; mac macOS; com
-Outlook.com. Each line gives the latest result for each platform and
+Letters, as the data file spells them: `y` (Supported), `a` (the
+data's "mitigated", shown by the site as "Partially supported"), `n`
+(Not supported), `u` (Support unknown) [S40000]. A cell the data
+marks with a note (`a #3`) is printed `a^3`; `^n` points to the note n
+printed under the feature. Platforms, shortened: web desktop webmail;
+mweb mobile webmail; app desktop app; ios; and Android; win Outlook for
+Windows (a version range, e.g. 2013-2019); wmail Windows Mail; mac
+macOS; com Outlook.com. Each line gives the latest result for each platform and
 then, after "=>", the clients that share that result. The 22 client
 families the data lists: Gmail, Outlook, Yahoo! Mail, Apple Mail, AOL,
 Mozilla Thunderbird, Microsoft, Samsung Email, SFR, Orange, ProtonMail,
 HEY, Mail.ru, Fastmail, LaPoste.net, T-online.de, Free.fr, GMX, WEB.DE,
 1&1, RainLoop, WP.pl. "no data" means the data file holds no test for
 that client and the feature: test it, do not assume [S40000].
-Features not tabulated (css-background-color, html-svg, html-lang and
-the rest of the 308 in the data) are read from the data file by their
+Features not tabulated (css-background-color, html-svg and the rest of
+the 308 in the data) are read from the data file by their
 slug [S40000]; the older lines in [support tables](
 email-client-support-tables.md) give Gmail, Outlook and Apple Mail.
 Reading rule: for a client not named by the client's staff, build for
@@ -46,8 +52,7 @@ the weakest row of the feature, usually Outlook for Windows 2013 to
 ### html-table: <table> element, tested 2019-09-15
 - web:y; ios:y; and:y; mweb:y => Gmail
 - win 2003-2019:y; wmail:y; mac:y; com:y; ios:y; and:y => Outlook
-- web:y; ios:y; and:y => Yahoo! Mail, AOL, SFR, Orange, ProtonMail, GMX,
-    WEB.DE
+- web:y; ios:y; and:y => Yahoo! Mail, AOL, SFR, Orange, ProtonMail, GMX, WEB.DE
 - mac:y; ios:y => Apple Mail
 - mac:y => Mozilla Thunderbird
 - and:y => Samsung Email
@@ -67,8 +72,7 @@ the weakest row of the feature, usually Outlook for Windows 2013 to
 - no data: Microsoft, 1&1, RainLoop, WP.pl
 ### html-dir: dir attribute, tested 2021-11-01
 - web:y; ios:y; and:y; mweb:a^1 => Gmail
-- win 2007:a^3^4 2010-2019:a^3; wmail:a^3; mac:y; com:y; ios:y; and:y =>
-    Outlook
+- win 2007:a^3^4 2010-2019:a^3; wmail:a^3; mac:y; com:y; ios:y; and:y => Outlook
 - web:y; ios:y; and:y => Yahoo! Mail, AOL, SFR, ProtonMail
 - mac:y; ios:y => Apple Mail
 - mac:y => Mozilla Thunderbird
@@ -120,8 +124,7 @@ the weakest row of the feature, usually Outlook for Windows 2013 to
 ### css-direction: direction, tested 2021-10-05
 - web:y; ios:y; and:y; mweb:a^1 => Gmail
 - win 2007-2019:y; wmail:y; mac:y; com:y; ios:y; and:y => Outlook
-- web:y; ios:y; and:y => Yahoo! Mail, AOL, SFR, Orange, ProtonMail, GMX,
-    WEB.DE
+- web:y; ios:y; and:y => Yahoo! Mail, AOL, SFR, Orange, ProtonMail, GMX, WEB.DE
 - mac:y; ios:y => Apple Mail
 - mac:y => Mozilla Thunderbird
 - and:y => Samsung Email
@@ -152,8 +155,7 @@ the weakest row of the feature, usually Outlook for Windows 2013 to
 - web:y; ios:y; and:y; mweb:y => Gmail
 - win 2003:a^2 2007-2016:n 2019:a^1; wmail:a^1; mac:y; com:y; ios:y; and:y =>
     Outlook
-- web:y; ios:y; and:y => Yahoo! Mail, AOL, SFR, Orange, ProtonMail, GMX,
-    WEB.DE
+- web:y; ios:y; and:y => Yahoo! Mail, AOL, SFR, Orange, ProtonMail, GMX, WEB.DE
 - mac:y; ios:y => Apple Mail
 - mac:y => Mozilla Thunderbird
 - and:y => Samsung Email
@@ -161,8 +163,7 @@ the weakest row of the feature, usually Outlook for Windows 2013 to
 - web:y; and:y => 1&1
 - no data: Microsoft, T-online.de, Free.fr, RainLoop, WP.pl
   ^1 Partial. Only works on `<table>` elements.
-  ^2 Partial. Doesn't work on `<table>` elements, as per CSS 2.1
-    specification.
+  ^2 Partial. Doesn't work on `<table>` elements, as per CSS 2.1 specification.
 ### css-background-image: background-image, tested 2023-07-24
 - web:y; ios:y; and:y; mweb:y => Gmail
 - win 2007-2019:n^5; wmail:n; mac:y; com:y; ios:y; and:y => Outlook
@@ -176,8 +177,8 @@ the weakest row of the feature, usually Outlook for Windows 2013 to
 - web:a^3; ios:y; and:y => GMX, WEB.DE
 - web:y; and:y => 1&1
 - no data: Microsoft, RainLoop, WP.pl
-  ^3 Partial. Does not support multiple values. The comma between two values
-    is removed.
+  ^3 Partial. Does not support multiple values. The comma between two values is
+    removed.
   ^5 Background images can be used in VML. See backgrounds.cm and VML
     documentation.
 ### css-at-media-prefers-color-scheme: @media (prefers-color-scheme), tested
@@ -198,11 +199,11 @@ the weakest row of the feature, usually Outlook for Windows 2013 to
 - web:n; ios:y; and:y => GMX, WEB.DE
 - web:y; and:y => 1&1
 - no data: Microsoft, RainLoop, WP.pl
-  ^1 Not supported. `@media (prefers-color-scheme)` is transformed into
-    `@media ( _filtered_a )`.
-  ^3 Additional custom `data` attributes (`data-ogsc`, `data-ogac`,
-    `data-ogsb`, `data-ogab`) are added when viewing an email in dark mode.
-    See this article for examples.
+  ^1 Not supported. `@media (prefers-color-scheme)` is transformed into `@media
+    ( _filtered_a )`.
+  ^3 Additional custom `data` attributes (`data-ogsc`, `data-ogac`, `data-ogsb`,
+    `data-ogab`) are added when viewing an email in dark mode. See this article
+    for examples.
   ^4 `@media (prefers-color-scheme:dark)` is transformed into `@media all` at
     run time if it applies.
   ^5 Not supported. `@media (prefers-color-scheme:dark)` is transformed into
@@ -225,8 +226,8 @@ the weakest row of the feature, usually Outlook for Windows 2013 to
 - web:u; and:u => 1&1
 - no data: Microsoft, RainLoop, WP.pl
   ^1 Works only the html/root element
-  ^2 Buggy. The property is supported but does not work due to a prefix added
-    by the webmail on the rule selector.
+  ^2 Buggy. The property is supported but does not work due to a prefix added by
+    the webmail on the rule selector.
 ### html-meta-color-scheme: color-scheme meta tag, tested 2026-09-16
 - web:n; ios:a^1; and:a^1; mweb:n => Gmail
 - win 2003-2013:u 2016-2019:n; wmail:n; mac:n; com:n; ios:n; and:n => Outlook
@@ -262,8 +263,7 @@ the weakest row of the feature, usually Outlook for Windows 2013 to
 ### image-png: PNG image format, tested 2020-02-06
 - web:y; ios:y; and:y; mweb:y => Gmail
 - win 2003-2019:y; wmail:y; mac:y; com:y; ios:y; and:y => Outlook
-- web:y; ios:y; and:y => Yahoo! Mail, AOL, SFR, Orange, ProtonMail, GMX,
-    WEB.DE
+- web:y; ios:y; and:y => Yahoo! Mail, AOL, SFR, Orange, ProtonMail, GMX, WEB.DE
 - mac:y; ios:y => Apple Mail
 - win:y; mac:y => Mozilla Thunderbird
 - and:y => Samsung Email
@@ -273,8 +273,7 @@ the weakest row of the feature, usually Outlook for Windows 2013 to
 ### image-gif: GIF image format, tested 2020-02-06
 - web:y; ios:y; and:y; mweb:y => Gmail
 - win 2007-2016:a^1 2019:a^1^2; wmail:y; mac:y; com:y; ios:y; and:y => Outlook
-- web:y; ios:y; and:y => Yahoo! Mail, AOL, SFR, Orange, ProtonMail, GMX,
-    WEB.DE
+- web:y; ios:y; and:y => Yahoo! Mail, AOL, SFR, Orange, ProtonMail, GMX, WEB.DE
 - mac:y; ios:y => Apple Mail
 - win:y; mac:y => Mozilla Thunderbird
 - and:y => Samsung Email
@@ -287,8 +286,7 @@ the weakest row of the feature, usually Outlook for Windows 2013 to
 ### image-svg: SVG image format, tested 2026-09-16
 - web:a^2; ios:a^2; and:a^2; mweb:a^2 => Gmail
 - win 2007-2016:n 2019:y; wmail:y; mac:y; com:y; ios:y; and:y => Outlook
-- web:y; ios:y; and:y => Yahoo! Mail, AOL, SFR, Orange, ProtonMail, GMX,
-    WEB.DE
+- web:y; ios:y; and:y => Yahoo! Mail, AOL, SFR, Orange, ProtonMail, GMX, WEB.DE
 - mac:y; ios:y => Apple Mail
 - win:y; mac:y => Mozilla Thunderbird
 - and:y => Samsung Email

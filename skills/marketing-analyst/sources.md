@@ -2107,3 +2107,44 @@ Sources behind tagged facts. Retrieved 2026-12-06.
   BigQuery 1 to 50 minutes Verbatim: "refresh every 12 hours. That rate
   can't be changed."; "BigQuery Minutes: Every 1 to 50 minutes Hours: Every
   1 to 12 hours"
+
+## S40700
+- title: About Google Analytics dashboard
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/17217303
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: GA4 dashboard card cap Verbatim: "Standard properties are
+  limited to a maximum of 15 cards per dashboard, while premium
+  properties support up to 30 cards."; "API support, segments, and
+  card-level comparisons are currently not supported."
+
+## S40701
+- title: About Data Import
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/10071301
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: the two figures shown for a data import source Verbatim: "%
+  imported: The number of rows successfully imported divided by the
+  number of rows in the import file."; "Match rate"; "% imported and
+  match rate are relevant to cost, item, and custom event data import,
+  but are not applicable to user data import or event data import."
+
+## S40702
+- title: Understand your Business Profile performance and insights
+- publisher: Google Business Profile Help
+- url: https://support.google.com/business/answer/9918094
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: the performance metrics the interface shows Verbatim: "Only
+  metrics that apply to your business appear. Not all metrics are
+  available to you."; "Interactions: A summary of all your total
+  interactions."; "Views: How many people viewed your Business Profile
+  on Search and Maps."; "Booking clicks: ... This metric only applies
+  for hotels."; "Menus: The number of times people clicked on the menu
+  content per user per day."; "The searches metric is updated at the
+  start of each month."

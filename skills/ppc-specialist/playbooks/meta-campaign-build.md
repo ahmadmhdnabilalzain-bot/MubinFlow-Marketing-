@@ -53,7 +53,8 @@ fitness, education, home services, events. Never property (4gk).
   midday, so the first day is a full day [judgment].
 - Learning: about 50 results in the week after the last significant
   edit ends it [S2]. Edits to targeting, creative, optimisation event
-  or bid strategy reset it [S4]. Check: daily x 7 / target cost >= 50.
+  or bid strategy reset it [S4]. Check: daily x 7 / target cost >= 50;
+  write which cost it is (goal, estimate or last month's actual).
 - Default: one campaign, one ad set, one budget, until 50 results a
   week are reached; a goal-based cost needs daily >= 5 x goal [S155].
 - Depart when: two languages need separate budgets, or an offer is
@@ -176,7 +177,8 @@ fitness, education, home services, events. Never property (4gk).
   reach buys ([frequency](../frameworks/frequency-placements.md)).
 - Attribution: write it (7-day click is the default) and judge with it
   all campaign; it is set per ad set [S5][S173].
-- Spend limit: account limit = monthly cap + 10%, reset diarised [S156].
+- Spend limit: account limit = the agreed cap itself; reset diarised
+  [S156][S40500].
 - Depart when: 50 or more results a week; then a cost goal.
 - Trap: a cost goal set from a hunch; delivery shrinks the next day.
 

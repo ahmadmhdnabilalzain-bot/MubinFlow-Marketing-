@@ -58,6 +58,20 @@ the page under test, `performance-report` for the baseline, and
     decision as `adopt`, `repeat`, `drop` or `park`, never a
     paraphrase ([decision field](
     ../checklists/test-readout-review.md#decision-field)).
+    GrowthBook defaults for the other health checks [S40803]:
+    - SRM: chi-squared test, warns below p 0.001 (organisation
+      setting). Trust nothing: fix the cause, restart the test.
+    - Pre-exposure bias check: significance threshold 0.001, from a
+      two-sample t-test on the absolute difference in pre-exposure
+      means, sequential testing off. Bonferroni-corrected over all
+      goal and guardrail metric-arm pairs (2 goals, 2 guardrails,
+      2 variation arms: 8 tests); secondary metrics, slices and
+      quantile metrics are left out. Check SRM and multiple
+      exposures first; then outliers (cap the metric), timestamps
+      of daily data, exposure lag (metric delay), and unit mismatch.
+    - Multiple exposures: a unit seen with two variation ids; fix the
+      hashing id or the assignment query. No threshold is stated in
+      the docs read; do not quote one.
 11. Quality gate: [test read-out review](../checklists/test-readout-review.md)
     (a form test: also the form files named in step 8)
     and the pre-handoff checklist. Send to performance-lead.

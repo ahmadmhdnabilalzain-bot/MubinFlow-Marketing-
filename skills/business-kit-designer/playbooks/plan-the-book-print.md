@@ -77,7 +77,8 @@ and whether it includes VAT, the event date, the language editions.
    client's or the owner's: set them out, do not decide.
 10. Contract proof. Ask which characterisation data the printer prints
    to for this stock, and whether it prints to ISO 12647-2 [S75]. Ask
-   for a colour-binding proof with a control strip and the measured
+   for a colour-binding proof with the Fogra Media Wedge CMYK V3.0 on
+   it (required on every contract proof [S40605]) and the measured
    report, tied to that data set. A plain inkjet print without strip
    and report is a layout proof, not a contract proof [S76][S77]. Supply
    files with the output intent the printer names. Say "marked" or

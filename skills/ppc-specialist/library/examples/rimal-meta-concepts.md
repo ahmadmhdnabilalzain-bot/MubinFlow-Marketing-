@@ -9,8 +9,8 @@ Goal: more first orders at a return above break-even 2.58 on contribution
 Meta sales budget AED 250 a day. Target return 3.47, which leaves 10%
 profit over break-even 2.58, gives a target cost per purchase of AED 40
 (138 / 3.47). Daily budget times 7 divided by target cost: 250 x 7 / 40 =
-44. Below 50, so one ad set, not two [S3]. Three to four concepts at
-AED 150 to 500 a day [judgment].
+44 on that cost goal. Below 50, so one ad set, not two [S3]. Three to
+four concepts at AED 150 to 500 a day [judgment].
 
 ## Concepts (each differs in at least two ways)
 

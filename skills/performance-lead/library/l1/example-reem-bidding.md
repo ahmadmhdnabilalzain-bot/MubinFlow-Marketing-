@@ -22,8 +22,9 @@ AED 210 and one in seven sells.
   CRM import is live; before that, Maximize Clicks with a cap. Target
   CPA at AED 210 then tightened by 10 per cent a step.
 - Meta: one lead campaign, one ad set at AED 100 a day. The script
-  says NO: about 16 results a week against the 50 learning needs, so
-  the daily budget would have to be AED 322 [S4004]. Accepted as
+  says NO: about 16 results a week at the AED 45 estimate (100 x 7 /
+  45) against the 50 learning needs, so the daily budget would have to
+  be AED 322 [S4004]. Accepted as
   "learning limited" with edits frozen for two weeks, judged on sold
   leads, not on form fills.
 - TikTok: not started. The script returns NO at AED 40 a day against a

@@ -13,7 +13,8 @@ benchmarks. Method: [build playbook](../../playbooks/meta-campaign-build.md).
 
 ## Every setting chosen
 
-- Objective: Leads, goal: conversations (300 x 7 / 40 = 52 a week [S110]).
+- Objective: Leads, goal: conversations (300 x 7 / 40 = 52 a week on the AED 40
+  cost goal [S110]).
 - Structure: 1 campaign, 1 ad set; Arabic and English ads inside it (300 x
   7 / 40 = 52 a week, one pool funded to 50 [S2]).
 - Audience: Advantage+, suggestion: engagers (wide pool).

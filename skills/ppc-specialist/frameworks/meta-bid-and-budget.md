@@ -6,6 +6,9 @@ Use to pick a Meta bid strategy, to choose between campaign and ad set
 budgets, to read what daily and lifetime budgets really allow, and to
 set an account spending limit that does not stop delivery by surprise.
 Learning volumes live in [bidding](bidding.md); do not restate them.
+Any projection of results a week per ad set names its cost basis: the
+cost goal, an estimate, or last month's actual; give the figure on that
+basis and mark which it is [judgment].
 
 ## The bid strategy ladder
 
@@ -73,7 +76,8 @@ spend a set minimum charged on impressions before other choices open
   at midnight on Wednesday and the rest of that week cannot pass 212.50
   [S154]. Expect a day or two of uneven spend after any change.
 - Lowering a lifetime budget: the new figure cannot fall below spend so
-  far plus 10% of the last two days' spend [S155].
+  far plus 10% of the last two days' spend [S155]. This is not the
+  account spending limit, which is set to the cap itself [S40500].
 - Scheduling: the ad is reviewed first, so a start time can pass without
   delivery; see [launch](../playbooks/launch-72h.md) [S160].
 
@@ -135,8 +139,10 @@ Operating rules for campaign budget [S150]:
   spent, or removes or changes the limit; the reset takes about 15
   minutes. Some accounts may be offered an automatic reset on the 1st of
   each month [S157][S156].
-- Set it to the plan's monthly cap plus 10% and diarise the reset: at
-  each month start, check it first, because a missed reset stops every
+- Set it to the agreed cap itself, with no margin, and diarise the
+  reset [S40500]. The plus 10% rule is for lowering a lifetime budget
+  only [S40501][S155], never for this limit. At each month start, check it
+  first, because a missed reset stops every
   campaign ([guardrails](guardrails.md) rule 2) [judgment].
 - If ads stop with budget left, check four things in order: the account
   spending limit, a Meta daily spending limit on the account, a failed
