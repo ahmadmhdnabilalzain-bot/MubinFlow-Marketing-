@@ -98,6 +98,44 @@ def sand_material(rocky=False):
     return mat
 
 
+def normal_material(rocky=False):
+    """Emits the camera-space normal (rgb = n * 0.5 + 0.5), bump included.
+
+    Rendered with the Standard view transform this is a normal map the
+    browser can relight with a pointer-driven lamp."""
+    mat = bpy.data.materials.new("normal")
+    mat.use_nodes = True
+    nt = mat.node_tree
+    nt.nodes.clear()
+    coord = nt.nodes.new("ShaderNodeTexCoord")
+    noise = nt.nodes.new("ShaderNodeTexNoise")
+    noise.inputs["Scale"].default_value = 30 if rocky else 160
+    noise.inputs["Detail"].default_value = 12
+    nt.links.new(coord.outputs["Object"], noise.inputs["Vector"])
+    add = nt.nodes.new("ShaderNodeMath")
+    nt.links.new(noise.outputs["Fac"], add.inputs[1])
+    if not rocky:
+        nt.links.new(_ripples(nt, coord).outputs["Fac"], add.inputs[0])
+    bump = nt.nodes.new("ShaderNodeBump")
+    bump.inputs["Distance"].default_value = 0.4
+    bump.inputs["Strength"].default_value = 0.1  # keep dune shape dominant
+    nt.links.new(add.outputs["Value"], bump.inputs["Height"])
+    vt = nt.nodes.new("ShaderNodeVectorTransform")
+    vt.vector_type, vt.convert_from, vt.convert_to = (
+        "NORMAL", "WORLD", "CAMERA")
+    nt.links.new(bump.outputs["Normal"], vt.inputs["Vector"])
+    half = nt.nodes.new("ShaderNodeVectorMath")
+    half.operation = "MULTIPLY_ADD"
+    half.inputs[1].default_value = (0.5, 0.5, 0.5)
+    half.inputs[2].default_value = (0.5, 0.5, 0.5)
+    nt.links.new(vt.outputs["Vector"], half.inputs[0])
+    emit = nt.nodes.new("ShaderNodeEmission")
+    nt.links.new(half.outputs["Vector"], emit.inputs["Color"])
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    nt.links.new(emit.outputs["Emission"], out.inputs["Surface"])
+    return mat
+
+
 def make_floor(mount):
     """Huge low plane behind everything: gaps between bands show sand,
     not sky. It is part of the mount plate (the deepest ground)."""
@@ -198,6 +236,23 @@ def main():
             o.visible_camera = True
         bpy.context.scene.render.film_transparent = False
         render(out / "preview.png")
+    elif mode == "normal":
+        for k, o in objs.items():
+            o.data.materials.clear()
+            o.data.materials.append(normal_material(k == "mount"))
+            o.visible_camera = True
+        sc = bpy.context.scene
+        sc.world.node_tree.nodes["Background"].inputs[
+            "Color"].default_value = (0.5, 0.5, 1.0, 1)
+        for n in list(sc.world.node_tree.nodes):
+            if n.type == "TEX_SKY":
+                sc.world.node_tree.nodes.remove(n)
+        setup_render(1920, 1080, 8)
+        sc.view_settings.view_transform = "Standard"
+        sc.view_settings.look = "None"
+        sc.view_settings.exposure = 0.0
+        sc.render.film_transparent = False
+        render(out / "normal.png")
     elif mode == "plates":
         setup_render(1920, 1080, 64)
         show_only(objs, "__none__", True)

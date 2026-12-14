@@ -4,12 +4,12 @@ Verified: 2026-12-14
 
 When you need X, read from the line of Y. Lab: `lab/cap-depth/`
 (Astro 5, three r187, R3F 9, drei 10, postprocessing 6.39). Pages:
-`/css-depth`, `/r3f-depth`, `/tilt`. Shots in `lab/cap-depth/shots/`.
+`/css-depth`, `/r3f-depth`, `/relight`. Shots in `lab/cap-depth/shots/`.
 
 ## Choose: CSS or WebGL
 
 - CSS is enough when planes only move and scale: layered art, text at
-  different depths, tilt cards. Zero script for the base layout.
+  different depths. Zero script for the base layout.
 - WebGL is needed when depth must change the picture: blur by
   distance (depth of field), real lighting, 3D objects, shaders.
   Lusion's first frame is lit 3D objects overlapping at several
@@ -38,7 +38,6 @@ art. The plates are now Blender (bpy, `pip install bpy`) renders:
   (mount 62 percent to fore 0), writes WebP: six plates 14-114 KB
   each at 1920x1080. Total render time on 4 CPUs: about 6 minutes at
   64 samples with the denoiser.
-- Tilt card art is four crops of the same full render.
 - Tuned: sun 8.5 degrees up, backlit from the left (rotation -25),
   exposure -0.55, AgX Punchy. A sun near 6 degrees flattened the
   sand to one tone: raking shadows need about 8-12 degrees.
@@ -99,24 +98,35 @@ never empty; the canvas fades in on `onCreated`.
 - Camera near 1, far 70: a wide near/far range wrecks depth precision
   and the blur steps.
 
-## Technique 3: tilt cards with moving light (`/tilt`)
+## Technique 3: pointer-lit render with a normal map (`/relight`)
 
-See `tilt.css` and `tilt.js`. A critically damped spring per card
-writes `--rx --ry --mx --my --sx --sy`; a radial-gradient sheen sits at
-`var(--mx) var(--my)`, an edge ring is the same gradient cut by a mask;
-inner layers sit at 8, 14, 34 and 58px translateZ. Max tilt 12deg,
-perspective 900px, spring omega 14, loop stops once settled.
+Owner rule 4jb bans rounded content cards, so the "dynamic light"
+demo is a lit scene, not a card. Blender renders a second image from
+the same camera: the camera-space normal of every pixel
+(`scene.py normal`: emission shader, rgb = n * 0.5 + 0.5, Standard
+view transform, bump at strength 0.1 so the dune shape dominates).
+A 40-line fragment shader (`relightShader.ts`) lights the beauty
+render again: ambient 0.42, diffuse `max(n . l, 0)`, Blinn specular
+(power 48, warm), falloff `1 / (1 + d^2 * 5)`, lamp height 0.35.
+The lamp follows the pointer, damped (rate 6). The result is
+visibly dynamic: ripples flare under the lamp and dune shadows stay.
+
+- Phone (`hover: none`): no pointer; scroll progress carries the lamp
+  across the frame. Reduced motion: no canvas, the lit render stays
+  as a poster and the text switches to the dark ink.
+- Cost: one quad, two textures (143 KB and 99 KB), no geometry.
+- Pitfall: a ripple bump at full strength turned the whole sand
+  normal into noise: keep ripples at a tenth of the dune normal.
 
 ## Phone and reduced motion
 
 - Phone (`hover: none`): no gyroscope, no pointer. Depth is scroll
   only: CSS dolly works as is; R3F skips DoF, uses dpr 1, 1024 px
   textures and `antialias: true` (no composer means no MSAA).
-  Tilt cards animate registered `@property` values with
-  `animation-timeline: view()`.
+  The lamp is driven by scroll progress.
 - Reduced motion: CSS stack flattens (`transform: none`, 100svh, no
   animation) and stays designed; R3F does not mount the canvas at
-  all, the poster remains. Tilt cards are flat with a fixed sheen.
+  all, the poster remains. 
 - No `animation-timeline` support: the stage stays at its rest pose.
 
 ## Pitfalls hit
@@ -136,9 +146,11 @@ perspective 900px, spring omega 14, loop stops once settled.
 
 ## Never-list notes
 
-Grain overlay on every ground; no icon grids; staggered, non-identical
-tilt cards; motion is transform and opacity only; hover is a lit
-highlight with tilt, not a fade.
+Grain overlay on every ground; no cards, pills or dashboards; motion
+is transform and opacity only; hover is a moving light, not a fade.
+Rule 4jb: only `/r3f-depth` and `/relight` are real spatial depth.
+`/css-depth` is layered divs under a perspective camera: use it as
+the no-WebGL fallback, not as the headline effect.
 
 ## Evidence and honest gap
 

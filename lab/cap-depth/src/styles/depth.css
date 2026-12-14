@@ -27,7 +27,8 @@
 .copy { position: absolute; inset: 0; transform-style: preserve-3d; }
 .title {
   position: absolute; left: var(--gutter); right: var(--gutter);
-  bottom: 18svh; margin: 0; padding-left: 3vw; font-weight: 700; letter-spacing: -0.045em;
+  bottom: 18svh; margin: 0; padding-left: 3vw; font-weight: 700;
+  letter-spacing: -0.045em;
   font-size: clamp(44px, 9.4vw, 160px); line-height: 0.86;
   color: var(--on-art); transform: translateZ(70px);
 }

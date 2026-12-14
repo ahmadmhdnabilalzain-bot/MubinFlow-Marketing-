@@ -1,5 +1,5 @@
 // Stills and scroll filmstrips: node tools/shoot.mjs <page> [<page>...]
-// Pages: css-depth r3f-depth tilt. Needs the dev server on :4731.
+// Pages: css-depth r3f-depth relight. Needs the dev server on :4731.
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 

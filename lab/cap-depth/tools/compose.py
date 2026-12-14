@@ -1,7 +1,7 @@
 """Grade and haze the raw Blender plates, write web-ready WebP files.
 
 In:  art/_raw/{sky,mount,far,mid,near,fore}.png   (git-ignored)
-Out: public/art/<name>.webp, public/art/full.webp, public/art/crop-*.webp
+Out: public/art/<name>.webp, full.webp, normal.webp
 Run: python3 tools/compose.py
 """
 from pathlib import Path
@@ -57,23 +57,6 @@ def save(arr, path, alpha=True):
     print(path, path.stat().st_size // 1024, "KB")
 
 
-# Card crops: centre x, centre y, height in a 1920x1080 frame (4:5).
-CROPS = [(520, 640, 900), (1000, 330, 560), (1350, 800, 760),
-         (1500, 420, 640)]
-
-
-def crops(full):
-    img = Image.fromarray((np.clip(full, 0, 1) * 255).astype(np.uint8))
-    for i, (cx, cy, h) in enumerate(CROPS, 1):
-        w = int(h * 0.8)
-        x0 = int(np.clip(cx - w / 2, 0, 1920 - w))
-        y0 = int(np.clip(cy - h / 2, 0, 1080 - h))
-        tile = img.crop((x0, y0, x0 + w, y0 + h)).resize((640, 800))
-        path = OUT / f"card-{i}.webp"
-        tile.save(path, "WEBP", quality=86, method=6)
-        print(path, path.stat().st_size // 1024, "KB")
-
-
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     layers = {}
@@ -92,7 +75,9 @@ def main():
         full = layers[name][..., :3] * a + full * (1 - a)
     save(np.concatenate([full, np.ones_like(full[..., :1])], 2),
          OUT / "full.webp")
-    crops(full)
+    nm = Image.open(RAW / "normal.png").convert("RGB")
+    nm.save(OUT / "normal.webp", "WEBP", quality=94, method=6)
+    print(OUT / "normal.webp", (OUT / "normal.webp").stat().st_size // 1024)
 
 
 if __name__ == "__main__":

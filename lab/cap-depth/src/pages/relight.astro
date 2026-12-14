@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import Relight from '../components/Relight';
+import '../styles/r3f.css';
+---
+<Base title="Pointer-lit render">
+  <main>
+    <section class="r3f-scene" id="relight-scene">
+      <div class="r3f-stage">
+        <img class="poster-img" src="/art/full.webp" alt="" />
+        <Relight client:only="react" section="relight-scene" />
+        <div class="r3f-copy r3f-copy--light">
+          <p class="mono">Dynamic light / normal map</p>
+          <h1>Lamp light</h1>
+          <p>Move the pointer: a lamp sweeps the dunes and catches
+            every ripple. On a phone, scrolling carries the lamp.</p>
+        </div>
+      </div>
+    </section>
+    <section class="after">
+      <p class="mono">Why a normal map</p>
+      <h2>The light moves, the picture knows its shape.</h2>
+      <p>A second render stores which way every pixel faces. The
+        browser lights it again, live, at no extra download cost.</p>
+    </section>
+  </main>
+</Base>
