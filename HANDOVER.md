@@ -56,6 +56,14 @@ step is done (4fo).
 
 ### Progress since hand-over (newest first)
 
+- **14 December, 05:30 UTC (overnight, 4gy).** Exam 2 re-sit
+  e2-r3 marked: 10 of 17 pass, 7 fail (the practical round). Third
+  fix wave (`docs/briefs/u-fix-e2r3.md`, `u-fix-e2r3-agents.md`):
+  14 units, all merged to the integration branch after the lead's
+  checks, including a new exact-value lookup rule in every agent.
+  Exam keys corrected in the private repo. Next: pull request to
+  main, then re-sit the 7 (e2-r4, practical only).
+
 - **14 December, 05:00 UTC (overnight, 4gy).** PR #20 (second fix
   wave, 22 units) merged to main at 0b1de72c. Exam keys corrected in
   the private repo. Exam 2 re-sit e2-r3 of the 17 agents that failed
