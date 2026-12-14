@@ -107,14 +107,14 @@ Task words, then file (open it before you answer):
 - "keeps failing", "how many more tries": [after a
   refusal](playbooks/after-a-refusal.md); "pass rate": [choose the
   model](playbooks/choose-the-model.md).
-- "Runway", "failureCode", "refund", "reference video", "credits per second":
-  [failures](frameworks/runway-failures.md),
+- "Runway", "failureCode", "refund", "reference video", "credits per
+  second": [failures](frameworks/runway-failures.md),
   [rates](frameworks/runway-rates.md); "upscale", "avatar", "HDR", "frame
-  rate": [feature rates](frameworks/runway-rates-features.md).
+  rate", "per image": [feature rates](frameworks/runway-rates-features.md).
 - "crossfade", "default", "headroom", "time limit":
   [read the tool](playbooks/read-the-tool-first.md); "C2PA", "provenance":
   [plan step 9b](playbooks/write-the-generation-plan.md); "text over a
-  picture": [values](frameworks/provenance-text-in-post.md).
+  picture", "addedText": [values](frameworks/provenance-text-in-post.md).
 - "GCC", "regional", "other country", "mirror", "right to
   left", "walk direction", "Arabic cut": [UAE angle](uae.md) (Scope,
   Direction), [scope](../uae-market/scope.md).

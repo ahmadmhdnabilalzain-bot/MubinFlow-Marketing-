@@ -1293,3 +1293,28 @@ automated reading and are not sources.
 - tier: P
 - supports: definitions of humanEdits and
   compositeWithTrainedAlgorithmicMedia
+
+## S40201
+- title: C2PA Technical Specification 2.5, Table 4 and 16.4.1.4.5
+- publisher: C2PA
+- url: https://spec.c2pa.org/specifications/specifications/2.5/specs/C2PA_Specification.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: text added in post is the c2pa.addedText action; the
+  digitalSourceType key is optional on an action. Verbatim:
+  "c2pa.addedText (visible) Textual content was inserted into the
+  asset, such as on a text layer or as a caption." and "An action may
+  include a digitalSourceType key"
+
+## S40202
+- title: API pricing and costs (per-image lines)
+- publisher: Runway
+- url: https://docs.dev.runwayml.com/guides/pricing/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: per-image charges on video models and picture model rates.
+  Verbatim: "hailuo3 (768P) | 10 credits per second, plus 2 credits per
+  reference image or keyframe" and "gen4_image | 5 credits per 720p
+  image, or 8 credits per 1080p image"

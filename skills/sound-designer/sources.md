@@ -1105,3 +1105,49 @@ figures stay from S17 and S18.
 - tier: P
 - supports: RF64 withdrawn in favour of BS.2088; 18-position channel
   mask removed in BW64; BS.2088-0 published October 2015
+
+## S40203
+- title: EBU R 128 (2023, V5) and R 128 s1 (short form), read in full
+- publisher: EBU
+- url: https://tech.ebu.ch/docs/r/r128.pdf
+- published: 2023-11
+- retrieved: 2026-12-14
+- tier: P
+- supports: loudness QC tolerance. Verbatim R 128 i: "a tolerance of
+  ±0.2 LU is allowed in order to take account of measurement errors";
+  h: "a tolerance of ±1.0 LU is permitted"; history V3: "tolerance
+  changed to ± 0.5 LU (except Live-programmes)"; s1 b as i
+
+## S40204
+- title: ITU-R BS.1770, status page
+- publisher: ITU-R
+- url: https://www.itu.int/rec/R-REC-BS.1770
+- published: 2023-11
+- retrieved: 2026-12-14
+- tier: P
+- supports: current meter revision. Verbatim: "BS.1770-5 (11/2023)
+  Algorithms to measure audio programme loudness and true-peak audio
+  level In force (Main)"; "BS.1770-4 (10/2015) ... Superseded"
+
+## S40205
+- title: EBU Tech 3341 (2023, V4), EBU Mode metering, section 2.10
+- publisher: EBU
+- url: https://tech.ebu.ch/docs/tech/tech3341.pdf
+- published: 2023-11
+- retrieved: 2026-12-14
+- tier: P
+- supports: measurement channels. Verbatim: "ITU-R BS.1770 does not
+  include the LFE channel in the measurement." and "it shall not be
+  included in an 'EBU Mode' loudness meter"
+
+## S40206
+- title: ITU-R BS.2076-3, Audio Definition Model, Table A1-19
+- publisher: ITU-R
+- url: https://www.itu.int/rec/R-REC-BS.2076
+- published: 2025-02
+- retrieved: 2026-12-14
+- tier: P
+- supports: current revision "BS.2076-3 (02/2025) ... In force (Main)";
+  cartesian field. Verbatim: "Shall be set to 0 to indicate that
+  spherical coordinates are used. Shall be set to 1 to indicate that
+  Cartesian coordinates are used."

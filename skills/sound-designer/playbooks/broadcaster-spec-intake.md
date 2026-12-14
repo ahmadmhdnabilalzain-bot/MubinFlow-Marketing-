@@ -53,9 +53,12 @@ the account manager to the venue; the method for the answers is
 - EBU R 128 s1, short-form content (adverts, promos): programme
   loudness -23.0 LUFS, maximum short-term loudness -18.0 LUFS,
   maximum true peak -1 dBTP, loudness range not applicable.
-  Tolerances: pre-recorded plus or minus 0.5 LU on loudness (R 128
-  recommends h, V5), QC adds 0.2 LU for measurement error; 0.3 dB on
-  peak. 0.2 LU alone is not the programme tolerance. [S25][S26][S38702]
+  R 128 s1 b: "a tolerance of ±0.2 LU is allowed" for QC
+  measurement error; true peak ±0.3 dB. The V5 text of R 128 h gives
+  ±1.0 LU only where the target is not practically achievable; a ±0.5
+  LU tolerance is only in its history table, so take it from the
+  broadcaster's sheet, not from R 128 [S40203] [S38702]. Meter: BS.1770-5, LFE
+  not counted ([levels](../frameworks/levels-ducking-and-bands.md)).
   Re-read today on the EBU pages: the same figures stand, and the
   full R 128 (2023) adds the plus or minus 1.0 LU live allowance and
   a lower target "on purpose" flagged. [S12800][S12801]

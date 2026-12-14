@@ -715,3 +715,16 @@
   manipulate dates; negative lags discouraged; constraints only on the
   end deliverable. A US technical standard, used as a method, not a
   UAE rule. The 5-day agency threshold is [judgment].
+
+## S40207
+- title: DOE EVMS Implementation Guide (V2.0), guidelines 7, 12 and 27
+- publisher: US Department of Energy
+- url: https://www.energy.gov/sites/prod/files/2016/08/f33/DOE%20EVMSIH%20V2%200_08302016_FINAL.pdf
+- published: 2016-08-30
+- retrieved: 2026-12-14
+- tier: P
+- supports: two sets of thresholds. G7: "the LOE work should not exceed
+  10 percent"; 12.A.2: "should not exceed 10 percent of the CA BAC";
+  12.A.1: "rather than setting a threshold for the amount of LOE
+  allowed"; G27: "should be within +/-.1 of the CPI"; 27.A: "a .05 and
+  .1 difference is statistically significant"; "within 10% of the CPI"

@@ -64,3 +64,23 @@ plus 36; 208 plus 40. All 4 s minimum, 15 s maximum. `multi_shot_video`
 picture. `product_campaign_image` 36 per 1080p image (4 pictures per
 call). `marketing_stock_image` 8 per call plus 1 to 20 per picture by
 quality (default 4 pictures at high: 88).
+
+## Per-image rates, read 2026-12-14 [S40202]
+
+The page prints these per-image lines (credits; 1 credit = USD 0.01):
+
+| Model | Page wording (verbatim) |
+|---|---|
+| `grok_imagine_1_5` | "plus 1 credit per image or audio reference" |
+| `grok_imagine_1_5_lite` | "plus 1 credit for an image-to-video start frame" |
+| `hailuo3` | "plus 2 credits per reference image or keyframe" |
+| `gemini_omni_flash` | "plus 1 credit for the first-frame image" |
+| `gemini_omni_flash_1.2` | "1 credit per reference image or keyframe" |
+| `seedance2_5` | "reference images and audio are free" |
+| `kling_4_flash` | "Image references have no separate charge." |
+
+Picture models, per image: `gen4_image` "5 credits per 720p image, or 8
+credits per 1080p image"; `gen4_image_turbo` "2 credits per image, any
+resolution"; `muse_image` "1 credit per image, any resolution".
+Worked case (fictional): a 10 s `hailuo3` 768P clip from a start frame
+and two keyframes: 10 x 10 + 3 x 2 = 106 credits (USD 1.06).
