@@ -295,3 +295,21 @@ copy-learning-log, insight-and-tension; l8 brochure-deck-packaging,
 case-study-and-white-paper, defend-and-concede, ghostwriting,
 l8-board-and-lockup-sahaab, l8-case-study-najm. All are worked examples or
 method files with invented data and no vendor setting to read.
+
+## Deepened in unit D82 (score before to after, read 2026-12-14)
+- 2>3 frameworks/headlines-hooks-ctas.md - Meta Facebook, Instagram,
+  LinkedIn field limits read; Arabic headline tests still unread
+- 2>2 frameworks/policy-safe-wording.md - Meta personal-attributes and
+  health pages re-read; UAE location rows, TikTok, Google not re-read
+- 2>3 tools.md - Reels, TikTok in-feed caption, LinkedIn single image
+- 2>2 library/g2/g2-paid-social-rimal.md - Reels 44 now read; TikTok
+  100-character figure on a preview page that did not reread
+  [unverified]
+- 2>3 playbooks/names-and-taglines.md - Decree-Law 36 of 2021 Articles
+  2, 3 and 21 read in the ministry's English text; search tool unopened
+- 2>3 library/l8/job-ads.md - Decree-Law 33 of 2021 Articles 4 and 6
+  read in the ministry's English text
+Pages unreadable: TikTok preview page and Ads Manager text-field page;
+Instagram feed spec page did not render (earlier reading kept).
+Still below 3: arabic-copy-and-transcreation, founder-led-scripts (no
+primary speech-rate page), press-and-announcements, sector files.

@@ -96,7 +96,7 @@
 - publisher: Meta Transparency Center
 - url: https://transparency.meta.com/policies/ad-standards/objectionable-content/privacy-violations-personal-attributes/
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: personal attribute rule for ads
 ## S13
@@ -104,7 +104,7 @@
 - publisher: Meta Transparency Center
 - url: https://transparency.meta.com/policies/ad-standards/restricted-goods-services/health-wellness/
 - published: 2026-07-23
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: appearance, outcome claims, cosmetic before-and-after
 ## S14
@@ -112,7 +112,7 @@
 - publisher: Meta Transparency Center
 - url: https://transparency.meta.com/policies/ad-standards/deceptive-content/prohibited-commercial-practices/
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: deceptive pricing, unauthorised endorsements
 ## S15
@@ -1756,3 +1756,70 @@
   phrases; no !, $, ?, _, {, }, ^ characters; no all capitals; the page's
   own applies-to line read United States, so confirm the category on the
   live form
+## S20120
+- title: Facebook feed image ad specifications (Meta Ads Guide)
+- publisher: Meta
+- url: https://www.facebook.com/business/ads-guide/image/facebook-feed/traffic
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: primary text 50 to 150 characters recommended; headline 27
+  characters; 4:5 image 1440 x 1800
+## S20121
+- title: Single image ads specifications (LinkedIn Marketing Help)
+- publisher: LinkedIn
+- url: https://www.linkedin.com/help/lms/answer/a426534
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: introductory text 150 characters to avoid truncation, 3,000
+  maximum, up to 10 emojis; headline 70 to avoid truncation, 200 maximum;
+  description 100, 300 maximum; description shows only for images under 200
+  pixels wide or off-feed
+## S20122
+- title: Instagram Reels ad specifications (Meta Ads Guide)
+- publisher: Meta
+- url: https://www.facebook.com/business/ads-guide/update/image/instagram-reels
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: primary text 44 characters recommended; 9:16, 1440 x 2560
+## S20123
+- title: TikTok auction in-feed ad specifications (Ads Manager help)
+- publisher: TikTok
+- url: https://ads.us.tiktok.com/help/article/video-ads-specifications
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: a Spark Ad caption comes from the organic caption, 4 lines shown;
+  a non-Spark caption has no clickable links, @ or hashtags; display name one
+  line, 20 characters in languages other than Chinese, Japanese, Korean
+## S20124
+- title: Federal Decree-Law 36 of 2021 on Trademarks (English text)
+- publisher: Ministry of Economy and Tourism (moet.gov.ae)
+- url: https://www.moet.gov.ae/documents/20121/376326/Trademarks.pdf/691876a6-2dbb-90b1-f8b1-c52d4dfce538?t=1645596128927
+- published: 2021-09-20
+- retrieved: 2026-12-14
+- tier: P
+- supports: Article 2 what a mark may be (names, words, letters, numbers,
+  shapes, colours, a sound or smell); Article 3 what cannot be registered (no
+  distinctive character, custom names of goods, flags and emblems, religious
+  symbols, misleading geography, a third party's name or trade name without
+  consent, similar to an earlier mark, copies or translations of a well-known
+  mark, the words Registered or Copyright); Article 21 ten years from filing,
+  renewable; cancellation for five years of non-use; English text is a
+  translation hosted by the ministry
+## S20125
+- title: Federal Decree-Law 33 of 2021, employment relationships (English)
+- publisher: Ministry of Human Resources and Emiratisation (mohre.gov.ae)
+- url: https://mohre.gov.ae/assets/download/49ac3bd2/Federal%20Decree-Law%20No.%2033%20of%202021%20Regarding%20the%20Regulation%20of%20Employment%20Relationship%20and%20its%20amendments_638990571068264034.pdf.aspx
+- published: 2021-09-20
+- retrieved: 2026-12-14
+- tier: P
+- supports: Article 4 equality: discrimination on race, colour, sex, religion,
+  national or social origin or disability that impairs equality of opportunity
+  is prohibited, a woman paid the same as a man for the same work or work of
+  equal value, rules that raise citizen participation in the labour market are
+  not discrimination; Article 6 no work or recruitment without a work permit,
+  recruitment or mediation only with a ministry licence, an employer may not
+  charge the worker recruitment fees

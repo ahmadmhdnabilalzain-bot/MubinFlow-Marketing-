@@ -1,7 +1,8 @@
 # Salesforce reference: objects, limits, flows, when it is too much
 
 Verified: 2026-12-13; duplicate rules, limits, lead object and
-assignment rules re-read 2026-12-14 [S17919][S17920][S17921][S17922]
+assignment rules re-read 2026-12-14 [S17919][S17920][S17921][S17922];
+object pages re-read 2026-12-14 [S20106] to [S20112]
 
 Salesforce suits large or complex firms. The agency usually works
 inside a client's org with an admin; the paid licences are settled
@@ -13,8 +14,7 @@ is a map, not a configuration guide.
 Use to read a client's Salesforce set-up, brief the admin, or decide
 whether Salesforce is too heavy. Not for the licence price on the day.
 
-## Objects (Lead page re-read 2026-12-14 [S17920]; the rest from
-general knowledge, not re-read)
+## Objects (each object page read 2026-12-14)
 
 - **Lead**, **Account**, **Contact**, **Opportunity**: the sales core.
   A lead converts to account, contact and opportunity and keeps
@@ -24,9 +24,21 @@ general knowledge, not re-read)
   the admin agrees; with person accounts a null Company converts to a
   person account. `IsUnreadByOwner` marks a lead its owner has not
   touched: a free first-response signal [S17920].
-- **Campaign** and **CampaignMember**: tie people to marketing
-  activity and give campaign influence reports.
-- **Task** and **Event**: activities. **Case**: service.
+- **Account** [S20106]: Name is required, 255 characters; a person
+  account needs a last name (80) instead. **Contact** [S20107]: sits
+  under an account; changing the account on portal contacts, update
+  50 at a time and after hours. **Opportunity** [S20108]: made by lead
+  conversion or direct create; a trigger that sets Stage but not
+  Forecast Category gets the category tied to the stage, so set both.
+- **Campaign** [S20109]: Name 80 characters; responses after the end
+  date still count. **CampaignMember** [S20110]: links a campaign to a
+  lead or contact, one ID only (both keeps the contact alone); its
+  Status drives the read-only `HasResponded`; a repeat insert of the
+  same person errors, so update by the member's own ID. The object
+  exists only with the marketing feature.
+- **Task** [S20111]: recurring or not is fixed at creation. **Case**
+  [S20112]: Subject 255; with an auto-response rule, API-created cases
+  need `SuppliedEmail`. **Event**: not re-read.
 - Custom objects end in `__c`. Field names have API names; use those.
 
 ## Limits [S6114][S17919]

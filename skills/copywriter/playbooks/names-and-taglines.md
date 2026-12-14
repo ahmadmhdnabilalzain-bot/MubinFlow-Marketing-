@@ -97,6 +97,19 @@ the economy ministry is the authority that registers trademarks, online
 [S14124]. This is a description, not clearance: the client's adviser or
 agent runs the search and the filing, and the agency promises no name is
 free to use.
+
+The law's own text was read 2026-12-14 [S20124] (an English translation
+on the ministry's site). Article 3 bars from registration: a sign with no
+distinctive character or only the customary name of the goods; a
+misleading mark or one with a geographical name that confuses origin; a
+third party's name, nickname or trade name without consent; a sign like
+an earlier mark for the same or related goods; copies, translations or
+sound translations of a well-known mark; and the words "Registered" or
+"Copyright". Protection lasts ten years from filing, renewable, and a
+mark unused for five years can be cancelled on request [S20124]. So the
+name sheet flags each finalist against these heads: descriptive, place
+name, a person's name, an Arabic or English rendering of a known brand.
+The flag is a prompt for the adviser, not a finding.
 1. **Name sheet.** For each finalist: Latin spelling, Arabic spelling
    chosen once, spoken test (said once, written by a listener), meaning
    in Arabic and in the client's other audience languages, and any
@@ -139,4 +152,4 @@ free to use.
 Choose by distinctiveness, speakability in both languages and what the
 client's adviser can clear.
 
-Sources: [S14124].
+Sources: [S14124], [S20124].

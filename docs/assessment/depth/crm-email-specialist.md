@@ -180,3 +180,11 @@ Totals: 1 at 0, 33 at 1, 50 at 2, 2 at 3.
 - uae.md
   score 2: no Choosing section, no traps or failure modes
 
+
+## Deepened in unit D82 (score before to after, read 2026-12-14)
+- 2>3 frameworks/flow-timing.md - HubSpot, Mailchimp and Zoho delay
+  pages read [S20100 to S20105]
+- 2>3 library/g6/salesforce-reference.md - Account, Contact,
+  Opportunity, Campaign, CampaignMember, Task and Case pages read
+  [S20106 to S20112]; Event not re-read; Help assignment-rules screen
+  still unread [unverified]

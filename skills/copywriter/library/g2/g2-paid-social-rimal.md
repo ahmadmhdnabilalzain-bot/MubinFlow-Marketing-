@@ -13,13 +13,13 @@ swap-or-refund trial; no discount.
 
 - Instagram feed: primary text 125 characters, headline 40, read on
   Meta's Ads Guide 14 December 2026 [S17518].
-- Reels: primary text 44 characters, from an earlier reading; the
-  Ads Guide page for Reels did not open on 14 December 2026
-  [unverified].
+- Reels: primary text 44 characters, Ads Guide read 14 December 2026
+  [S20122] (a recommendation, not a hard stop).
 - TikTok: ad text up to 100 English characters, 4 to 60 recommended
-  [S5714]; non-Spark text carries no links or hashtags [S5709]. The
-  TikTok help pages rendered empty on 14 December 2026, so these
-  stay at their 13 December reading [unverified].
+  [S5714]. Non-Spark captions carry no links, @ or hashtags, read
+  14 December 2026 [S20123][S5709]. The 100-character figure is on
+  TikTok's preview page only, which did not reread, so it stays at its
+  13 December reading [unverified].
 
 ## Ads
 

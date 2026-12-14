@@ -2126,3 +2126,136 @@
   the account manager; needs a Meta business account, a WhatsApp account and a
   number that meets Cloud API rules; a business starts a conversation only
   with an approved template
+
+## S20100
+- title: Use delays in workflows
+- publisher: HubSpot Knowledge Base
+- url: https://knowledge.hubspot.com/workflows/use-delays
+- published: 2026-10-26
+- retrieved: 2026-12-14
+- tier: P
+- supports: six delay types; business days only skips Saturday and Sunday and
+  the delay ends at the entry time; time of day and day of week delays;
+  contact or account time zone fixed at entry; deleting a delay releases
+  waiting records at once; an event delay waits only for events that happen
+  while the record is inside it
+## S20101
+- title: Manage workflow settings
+- publisher: HubSpot Knowledge Base
+- url: https://knowledge.hubspot.com/workflows/manage-your-workflow-settings
+- published: 2026-09-28
+- retrieved: 2026-12-14
+- tier: P
+- supports: run actions at specific times only, by account time zone;
+  rescheduled actions land in a 15-minute window; delays and branches are not
+  rescheduled, the next action is; pause dates
+## S20102
+- title: Use Time Delay Rules
+- publisher: Mailchimp Help
+- url: https://mailchimp.com/help/use-time-delay-rules
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: length-of-time delay from the contact's own start, shortest 15
+  minutes, longest 730 days; date-and-time delay holds all contacts and
+  releases them together; a contact arriving after the date passes straight on
+## S20103
+- title: Edit a Marketing Automation Flow
+- publisher: Mailchimp Help
+- url: https://mailchimp.com/help/edit-customer-journey-map
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: contacts do not move while a flow is paused; a contact at a time
+  delay moves on if the pause outlasted the delay; a paused single step keeps
+  queueing contacts
+## S20104
+- title: Configuring Workflow Rules
+- publisher: Zoho CRM Help
+- url: https://help.zoho.com/portal/en/kb/crm/automate-business-processes/workflows/articles/configuring-workflow-rules
+- published: 2024-08-28
+- retrieved: 2026-12-14
+- tier: P
+- supports: scheduled actions set in minutes, hours or days after the trigger;
+  at most 5 scheduled actions per rule and 5 of each action type per scheduled
+  action; the organisation time zone counts days; a delay of a few minutes is
+  possible; email opt-out blocks sends
+## S20105
+- title: FAQs on Workflow
+- publisher: Zoho CRM Help
+- url: https://help.zoho.com/portal/en/kb/crm/faqs/automation/workflow-rules/articles/faqs-workflow
+- published: 2022-01-13
+- retrieved: 2026-12-14
+- tier: P
+- supports: a rule edited while records wait in its scheduled-action queue
+  applies to new records only; queued records follow the old version
+## S20106
+- title: Account object reference
+- publisher: Salesforce Developers
+- url: https://developer.salesforce.com/docs/atlas.en-us.object_reference.meta/object_reference/sforce_api_objects_account.htm
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Name required, 255 characters; person accounts need a last name
+  (80); billing latitude and longitude limits
+## S20107
+- title: Contact object reference
+- publisher: Salesforce Developers
+- url: https://developer.salesforce.com/docs/atlas.en-us.object_reference.meta/object_reference/sforce_api_objects_contact.htm
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: a contact belongs to an account; update at most 50 contacts at a
+  time when changing the account of portal contacts, after hours; merge()
+  supported; Birthdate filters ignore the year
+## S20108
+- title: Opportunity object reference
+- publisher: Salesforce Developers
+- url: https://developer.salesforce.com/docs/atlas.en-us.object_reference.meta/object_reference/sforce_api_objects_opportunity.htm
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: creatable through convertLead(); audit fields need the Set Audit
+  Fields permission; a before trigger that sets Stage without Forecast
+  Category gets the category tied to the stage; fires workflow, validation and
+  triggers when a child product changes
+## S20109
+- title: Campaign object reference
+- publisher: Salesforce Developers
+- url: https://developer.salesforce.com/docs/atlas.en-us.object_reference.meta/object_reference/sforce_api_objects_campaign.htm
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Name required, 80 characters; description 32 KB with 255 shown in
+  reports; responses after the end date still count; counts of leads,
+  responses, won opportunities and a hierarchy roll-up
+## S20110
+- title: CampaignMember object reference
+- publisher: Salesforce Developers
+- url: https://developer.salesforce.com/docs/atlas.en-us.object_reference.meta/object_reference/sforce_api_objects_campaignmember.htm
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: a record needs ContactId or LeadId, never both, or only the
+  ContactId is kept; Status sets the read-only HasResponded flag; an existing
+  member must be updated by its own ID; object exists only with the marketing
+  feature; create needs read access to the campaign
+## S20111
+- title: Task object reference
+- publisher: Salesforce Developers
+- url: https://developer.salesforce.com/docs/atlas.en-us.object_reference.meta/object_reference/sforce_api_objects_task.htm
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: a task cannot change between recurring and non-recurring after
+  creation; a recurring series has a main record and occurrences
+## S20112
+- title: Case object reference
+- publisher: Salesforce Developers
+- url: https://developer.salesforce.com/docs/atlas.en-us.object_reference.meta/object_reference/sforce_api_objects_case.htm
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Subject limit 255 characters; with an active auto-response rule
+  SuppliedEmail is required when creating a case by API; assignment rules
+  apply only when the call sets the header option

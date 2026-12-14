@@ -86,6 +86,18 @@ incentives for UAE nationals in the private sector; employers may
 register on the Nafis platform to advertise vacancies [S14125]. This
 describes the page; the client's adviser confirms what applies.
 
+The labour law's own text, read 2026-12-14 [S20125]: Article 4 bars
+discrimination on race, colour, sex, religion, national or social origin
+or disability where it impairs equality of opportunity, and gives a woman
+the pay of a man for the same work or work of equal value; rules that
+raise citizen participation in the labour market are not discrimination.
+So an advert states the skill, not the person, and a "UAE nationals only"
+line is written only where the client's adviser cites such a rule.
+Article 6 allows recruitment only with a work permit, lets only a licensed
+agency recruit or mediate, and bars an employer from charging the worker
+recruitment fees. So an advert never asks the candidate for a fee, and an
+agency advert names its licence only if the client supplies it [S20125].
+
 ## Methods
 1. **Genuine-vacancy check.** The brief lists role, level, reporting
    line, pay basis and start; an advert with no real vacancy is not
@@ -125,4 +137,4 @@ describes the page; the client's adviser confirms what applies.
 Choose by whether a real vacancy exists, what is in writing and who
 approves.
 
-Sources: [S14125].
+Sources: [S14125], [S20125].
