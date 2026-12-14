@@ -181,7 +181,7 @@ page was opened.
 - publisher: LinkedIn
 - url: https://www.linkedin.com/help/linkedin/answer/a528176
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: post character limit, scheduling
 
@@ -190,36 +190,43 @@ page was opened.
 - publisher: LinkedIn
 - url: https://www.linkedin.com/help/linkedin/answer/a518909
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
-- supports: document (PDF) limits
+- supports: document (PDF) limits ; re-read 2026-12-14: 100 MB, 300 pages, PPT
+  PPTX DOC DOCX PDF; viewers can download the document as a PDF
 
 ## S23
 - title: Share photos on LinkedIn
 - publisher: LinkedIn
 - url: https://www.linkedin.com/help/lms/answer/a527229
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
-- supports: image specs
+- supports: image specs ; re-read 2026-12-14: 5 MB; at least 552 x 276 px,
+  1080 wide advised; aspect 3:1 to 4:5; up to 20 photos; a link or an image,
+  not both
 
 ## S24
 - title: Video specifications for your LinkedIn Pages and Career Pages
 - publisher: LinkedIn
 - url: https://www.linkedin.com/help/linkedin/answer/a1311816
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
-- supports: video limits
+- supports: video limits ; re-read 2026-12-14: 3 s to 10 min; 5 GB; 75 KB
+  minimum; 256x144 to 4096x2304; aspect 1:2.4 to 2.4:1; 10 to 60 fps; 192 kbps
+  to 30 Mbps; AVI, QuickTime, MOV not supported; page last updated 4 years ago
 
 ## S25
 - title: Scheduled posts for LinkedIn Pages
 - publisher: LinkedIn
 - url: https://www.linkedin.com/help/linkedin/answer/a548192
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
-- supports: scheduling limits
+- supports: scheduling limits ; re-read 2026-12-14: super admin or content
+  admin; 1 hour to 3 months; admin removed, posts pass to the remover; jobs
+  and service posts cannot be scheduled either
 
 ## S26
 - title: How LinkedIn Is Improving the Feed to Show More Relevant, Authentic

@@ -33,7 +33,7 @@ agent to open the panel and copy the definition on the day. [judgment]
 - **LinkedIn Page**: content, followers, visitors, page appearances,
   competitors, employer brand and newsletter views for every admin
   role; audience segments, leader and engager insights need a paid
-  Page plan (owner decision) [S10502].
+  Page plan (the managing-director agent approves the spend) [S10502].
 - **YouTube**: the retention report shows intro (share still watching
   at 30 seconds), top moments, spikes and dips; it needs a video of at
   least 60 seconds with at least 100 views [S10501]. Spikes mean
@@ -59,8 +59,8 @@ agent to open the panel and copy the definition on the day. [judgment]
   differ.
 - **A scheduler's analytics** fit a cross-platform table; they do not
   fit a post-level diagnosis, because they pull fewer fields.
-- **Platform API pull** fits a monthly series; it needs the owner's
-  access and the api-limits framework.
+- **Platform API pull** fits a monthly series; it needs the client's
+  access grant and the api-limits framework.
 
 State in the brief why the choice fits and why the nearest does not.
 
