@@ -45,8 +45,9 @@ export function ratioResult(tours) {
     lines.push(`${vp}px: display ${t.text.display} / body ${body}`
       + ` = ${ratio}`);
   }
-  const tail = `min ${MIN_TYPE_RATIO}`;
-  return r('type ratio', ok(pass), `${lines.join('; ')}; ${tail}`);
+  const note = pass ? 'meets' : 'below';
+  const tail = `${note} the ${MIN_TYPE_RATIO}:1 guide (info only)`;
+  return r('type ratio', 'INFO', `${lines.join('; ')}; ${tail}`);
 }
 
 export function firstFrameResult(frames) {

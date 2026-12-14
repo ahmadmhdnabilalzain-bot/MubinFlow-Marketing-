@@ -165,12 +165,17 @@ test('voidsResult fails above a third empty', () => {
   assert.equal(voidsResult(tourWith(0.3)).status, 'PASS');
 });
 
-test('ratioResult fails below four', () => {
+test('ratioResult is INFO and keeps the number', () => {
   const t = (display) => ({
     text: { display, entries: [{ size: 16, chars: 9 }] },
   });
-  assert.equal(ratioResult({ 1440: t(64), 375: t(40) }).status, 'FAIL');
-  assert.equal(ratioResult({ 1440: t(64), 375: t(64) }).status, 'PASS');
+  const low = ratioResult({ 1440: t(64), 375: t(40) });
+  assert.equal(low.status, 'INFO');
+  assert.match(low.evidence, /375px: display 40 \/ body 16 = 2\.5/);
+  assert.match(low.evidence, /below the 4:1 guide/);
+  const high = ratioResult({ 1440: t(64), 375: t(64) });
+  assert.equal(high.status, 'INFO');
+  assert.match(high.evidence, /meets/);
 });
 
 test('statesResult reports failing elements', () => {

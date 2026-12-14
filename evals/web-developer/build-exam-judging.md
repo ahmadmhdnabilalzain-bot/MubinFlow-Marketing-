@@ -103,7 +103,10 @@ limit. What changed, and why:
   so a pale card edge (about 10 levels on white) is a visible edge.
 - Font sizes: only sizes carrying at least 2% of the visible
   characters count; the cap stays at 7.
-- Type ratio: the display size is the largest visible text block in
+- Type ratio (INFO, not a gate): three of the four award references
+  fall below 4:1 (image-led or single-scale design), so the number
+  is not a mastery signal. It is reported, never failed.
+  The display size is the largest visible text block in
   the first viewport (font size times area), not the `h1` tag. Body
   is the most common size by character count.
 - States and covered controls: aria-hidden, inert, disabled,
@@ -117,7 +120,11 @@ limit. What changed, and why:
 - First frame: a new row. A fixed or sticky consent, cookie or promo
   panel covering more than 15% of the first viewport fails.
 
-A reference can still fail honestly: a hero carried by imagery with
-modest type fails the ratio, and a link with no hover change fails
+Known false positives: on teenage engineering the header links
+`teenage engineering` and `product`, and the `search` button, are
+sr-only anchors over drawn icons; the states probe may flag them
+though the visible artwork is a sibling. Read those by eye.
+
+A reference can still fail honestly: a link with no hover change fails
 states. Those are findings, not tool errors. `BAR_CHECK_SHOTS=<dir>`
 saves every tour screenshot as evidence for a failure.
