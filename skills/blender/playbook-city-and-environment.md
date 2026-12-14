@@ -42,9 +42,10 @@ Write four lines in the job file before anything else:
 
 - Build five to twelve tower variants and three mid-rise variants as
   node groups with a seed input (city-buildings-procedural.md).
-- Run the small example to prove the method on the machine:
+- The small example proves the method on the machine; it takes an
+  output folder, seed 7, five towers, night, 24 samples:
 
-```
+```reference
 python -I skills/blender/scripts/build-tower-block.py \
     --out out --seed 7 --towers 5 --night --samples 24
 ```

@@ -24,7 +24,8 @@ from "Dependencies"; size from "Bundle size"; the choice from "Choosing".
   syntax. A missing API still fails. Add the polyfill or drop the
   feature. [judgment]
 - Trap: dev and production differ (dev serves modules unbundled). Always
-  test the built output with `vite preview` before saying a page works.
+  test the built output (`site_workspace`, `act` = build, then
+  preview) before saying a page works.
 - Ran here (Vite 8.4.2): a two-file app built in about 50 ms, and a
   dynamic `import("./big.js")` became its own chunk
   (`big-*.js`, loaded only on demand).
@@ -51,19 +52,20 @@ from "Dependencies"; size from "Bundle size"; the choice from "Choosing".
 
 ## Dependencies
 
-- Rule: install in CI with `npm ci`. It requires a lock file, errors if
-  `package.json` and the lock disagree, never writes either, and
-  removes any existing `node_modules` first. [S5420]
+- Rule: install in CI from the lock file with the clean-install
+  command (see the reference block below). It requires a lock file,
+  errors if `package.json` and the lock disagree, never writes
+  either, and removes any existing `node_modules` first. [S5420]
 - Commit the lock file. Use one package manager per project and state
   it in the README and the `packageManager` field. [judgment]
-- Run `npm audit` and fail the build on `--audit-level=high` for
-  production dependencies; `npm audit fix` applies remediations to the
-  tree, so review the diff. [S5421]
+- Put the dependency audit in the pipeline and fail the build at
+  level `high` for production dependencies; the audit's fix option
+  changes the tree, so review the diff. [S5421]
 - Starting point: pin the Node version (`.nvmrc` or `engines`),
   update dependencies on a schedule (monthly) in one pull request, not
   with every feature.
-- Trap: `npm install` in CI quietly updates the lock and builds
-  something nobody reviewed. Use `npm ci`.
+- Trap: a plain install in CI quietly updates the lock and builds
+  something nobody reviewed. Use the clean install.
 - Trap: a "left-pad" style tiny dependency for a one-line job. Each
   dependency is code you ship and patch. Prefer the platform feature
   (`fetch`, `structuredClone`, `Intl`) first. [judgment]
@@ -100,9 +102,21 @@ from "Dependencies"; size from "Bundle size"; the choice from "Choosing".
   CSS and one JS file. Misfit: a team that needs hot reload and a
   plugin ecosystem.
 
+## Pipeline commands (reference)
+
+The client's pipeline runs these; the agent writes them into the
+workflow file with `site_workspace` and never runs them.
+
+```sh reference
+npm ci
+npm audit --omit=dev --audit-level=high
+npm run build
+```
+
 ## Quality gate
 
-Done when a clean clone builds with `npm ci && npm run build`; the Node
-version is pinned; `npm audit` for production dependencies passes at
-`high`; a grep of `dist/` finds no secret value; and the largest chunk
+Done when `site_workspace` (`act` = install, then build) builds a clean
+copy; the Node version is pinned; the dependency audit for production
+dependencies passes at `high`; a grep of `dist/` finds no secret value; and the
+largest chunk
 is named in the hand-over with its size.

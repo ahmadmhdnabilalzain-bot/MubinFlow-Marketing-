@@ -35,7 +35,7 @@ build from step 5; the gate from "Quality gate"; the note from
    and an idempotency key named.
 4. **Set the rules of the repository.** Strict types
    ([TypeScript](typescript-for-sites.md)), pinned Node,
-   `npm ci`, `.env.example`, CSS layer order
+   a clean install from the lock file, `.env.example`, CSS layer order
    ([modern CSS](modern-css.md)), the
    [build tool](build-tools.md) choice. Done when a clean
    clone builds with two commands.

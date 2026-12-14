@@ -1,0 +1,22 @@
+{
+  "name": "cap-camera-lab",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Cinematic camera choreography with Theatre.js",
+  "scripts": {
+    "dev": "vite --port 4711",
+    "build": "vite build",
+    "shots": "node tools/shoot.mjs"
+  },
+  "dependencies": {
+    "@theatre/core": "0.7.2",
+    "lenis": "1.3.30",
+    "postprocessing": "6.39.6",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@theatre/studio": "0.7.2",
+    "vite": "8.4.3"
+  }
+}

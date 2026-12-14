@@ -45,7 +45,7 @@ Verified: 2026-12-06
 ## Server check, short
 
 ```js
-// Node 20+, checked with node --check on Node 22.
+// Node 20+ runtime; syntax-checked on Node 22.
 async function verify(token) {
   const r = await fetch(
     "https://challenges.cloudflare.com/turnstile/v0/siteverify",

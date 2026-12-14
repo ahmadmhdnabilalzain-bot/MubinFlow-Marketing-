@@ -13,9 +13,10 @@ audit asks for them. Files for each step are in [index](index.md).
 2. Secrets: apply [environments and secrets](secrets-and-config.md);
    list each key with owner, scope and rotation date.
 3. Headers: build the policy in [CSP and hardening](csp-and-hardening.md);
-   run `scripts/csp-check.mjs`; send it report-only.
+   check it by hand against the rules in
+   [CSP and hardening](csp-and-hardening.md); send it report-only.
 4. Caching: write the route table in [edge caching](edge-caching.md);
-   check headers with `curl -sI`.
+   check the response headers of each route.
 5. Assistive technology: run the script in [screen-reader
    tests](screen-reader-tests.md) on each template.
 6. Triage the report-only week; enforce the policy.
@@ -52,5 +53,5 @@ headers: do steps 1, 2 and 5 only and say why the others are skipped.
   tag you did not list; a week of reports shows it.
 - **Award entry**: only after the jury pass; see
   [award jury model](award-jury-model.md).
-- **Trap**: a cache table that does not match live headers; check with
-  `curl -sI` on each route.
+- **Trap**: a cache table that does not match live headers; check the
+  response headers on each route.

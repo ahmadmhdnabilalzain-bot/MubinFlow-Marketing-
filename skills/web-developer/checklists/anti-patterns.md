@@ -1,68 +1,155 @@
-# Never: template and generic patterns
+# The web never list (part 1: Layout, Surface, Imagery)
 
 Verified: 2026-12-14
 
-Owner rule (LEDGER 4ix). A page that shows any item below fails,
-whatever else it does well. Check it at plan time (the beat sheet in
-[beats](../library/craft/layout-beats.md)), at build time, and in
-every review next to the [minimum bar](minimum-bar.md). Each item
-says what to do instead.
+THE single never list for every site, page and lab the web agent
+builds or reviews (LEDGER 4ix, 4iy, 4iz, 4dx, 4ja). One list; no other
+file carries its own copy. A page that shows any item fails, whatever
+else it does well. Step one of every build and every review: read it.
+Part 2 ([motion, copy, tech](anti-patterns-2.md)) is part of the same
+list. Item ids (L1, S1, I1, M1, C1, T1) are quoted in reports.
 
-## Layout and structure
+How each item is checked:
+- Mechanical: the named checks of `site_check` (voids, sizes,
+  ratio, overflow, covered, states, placeholder, timing, arabic). A mechanical
+  pass is necessary, never enough.
+- By eye: the cold reviewer looks at desktop and phone stills and
+  scroll frames, beside the closest atlas reference, and marks each
+  item pass or fail with the frame. Any fail is a page fail.
 
-1. No generic three-column feature grid: identical icon, title and
-   paragraph boxes in rows. Instead: an asymmetric or bento
-   composition with one dominant module, real product evidence in
-   the modules, varying scale ([layoutsys](../library/craft/index.md)).
-2. No cookie-cutter hero: centred headline, subheadline and two
-   buttons over a static image. Instead: the real object or product,
-   lit or live, with the headline on or beside it, one action.
-3. No repetitive alternating rows (image left, text right, then
-   flipped). Instead: the beat sheet; no two neighbouring sections
-   share a structure.
-4. No boxed-in monotony: not every section in the same centred
-   max-width wrapper with uniform padding. Instead: full-bleed
-   grounds, breakouts, offset columns and varied section rhythm.
-   Running text keeps a readable measure (about 60 to 75 characters).
+## Layout
 
-## Visuals and styling
+### L1. Generic three-column feature grid
+- Rule: no row of identical icon, title and paragraph boxes.
+- Why: the first template a visitor has seen on every SaaS site.
+- Instead: one dominant module, real product evidence, varied scale.
+- Checked: by eye: three or more equal sibling cards in one row.
 
-5. No default library look: no unstyled Bootstrap or Material
-   components, no default Tailwind shadows (`shadow`, `shadow-md`,
-   `shadow-lg` as shipped). Instead: shadows and radii from the
-   project's own tokens, tuned to its light direction.
-6. No cliché AI palettes: no dark neon purple-to-blue gradients, no
-   bland white-and-slate SaaS theme. Instead: the brand palette with
-   one accent carrying every action. A light palette is allowed when
-   it has texture, depth and a deliberate accent.
-7. No generic stock visuals: no cheesy stock photos, overused 3D
-   blobs or uncustomised icon packs. Instead: real product screens,
-   modelled objects, art-directed imagery, icons drawn to the brand
-   ([imagery](../library/craft/index.md)).
-8. No flat, lifeless surfaces. Instead: subtle grain, texture,
-   lighting hierarchy and depth on every ground; a flat colour is
-   allowed only as a deliberate contrast beat.
+### L2. Cookie-cutter hero
+- Rule: no centred headline, subline, two buttons over a static image.
+- Why: it says nothing about this client and is read as a template.
+- Instead: the real object or product, lit or live; one action.
+- Checked: by eye: swap the logo; if the hero still works, it fails.
 
-## Motion and interactivity
+### L3. Alternating image and text rows
+- Rule: no image left, text right, then flipped, down the page.
+- Why: a repeat is not a story; the eye stops reading by row three.
+- Instead: the beat sheet; no two neighbours share a structure.
+- Checked: by eye: list each section's structure; any two alike fail.
 
-9. No static scroll: sections do not just sit still as they pass.
-   Instead: choreographed entrances, pins, scrubs or depth. Reduced
-   motion gets a designed still version, never a broken one.
-10. No basic hover fades: no lazy colour swap or opacity change as
-    the only feedback. Instead: the state matrix with light, depth,
-    shape or spring response ([micro](../library/craft/index.md)).
-11. No abrupt jumps: no element appears without choreography, no
-    instant snapping, no hard reload between pages. Instead: staged
-    entrances and seamless page transitions.
-12. No janky animation: never animate width, height, top, left,
-    right, bottom, margin or padding. Animate transform, opacity,
-    clip-path and filters only, with will-change used sparingly.
+### L4. Boxed-in monotony
+- Rule: not every section in one centred wrapper with equal padding.
+- Why: even rhythm is flat; nothing is allowed to be big or close.
+- Instead: full-bleed grounds, breakouts, offset columns; text 55-75ch.
+- Checked: by eye: the same section width and gap down the page fails.
 
-## How to check
+### L5. Stacked flat colour-block bands
+- Rule: no bands of flat colour full of rounded rectangles in a stack.
+- Why: owner ruling 4iz; it reads as a slide deck, not a site.
+- Instead: one canvas with depth, grain and light; sections as scenes.
+- Checked: by eye: three bands of flat fill with rounded boxes fail.
 
-- Mechanical: `tools/site-bar-check.mjs` is being extended to check
-  what code can see (layout-thrashing animations, default shadows,
-  identical card rows, static scroll). Until it does, check by hand.
-  A mechanical pass is necessary, never enough.
-- Cold review: the reviewer marks each of the 12 items pass or fail
-  from stills and frames; any fail is a page fail.
+### L6. Default tiny pill buttons
+- Rule: no small default pill buttons as the main action.
+- Why: owner ruling 4iz; the action is the page's job and looks timid.
+- Instead: a designed action: scale, weight and shape from the brand.
+- Checked: by eye: main action under 44 px high or stock pill fails.
+
+### L7. Voids, filler and covered content
+- Rule: no empty band over half a screen; no section of heading only;
+  nothing covers the headline or the action.
+- Why: gaps and pop-ups hide the offer; a filler adds nothing.
+- Instead: each section adds a new thing; consent and bars never cover.
+- Checked: mechanical: voids, covered; by eye: heading-only sections.
+
+### L8. A page that breaks at some width
+- Rule: no sideways scroll, clipped or overlapping text, off-screen
+  action, or blank first paint at any of the eight widths.
+- Why: most UAE visitors are on phones; a blank first paint loses them.
+- Instead: look at 320 to 1920 px, both languages; text is in the HTML.
+- Checked: mechanical: overflow, timing; by eye: eight-width pictures.
+
+## Surface and colour
+
+### S1. Default library look
+- Rule: no unstyled Bootstrap or Material, no stock Tailwind shadows.
+- Why: shipped defaults make every page the same page.
+- Instead: shadows and radii from the project tokens, one light source.
+- Checked: by eye: stock `shadow-md` or default radius on cards fails.
+
+### S2. Cliché AI palettes
+- Rule: no neon purple-to-blue or rainbow gradients, no bland
+  white-and-slate theme, no gold on black as the premium default.
+- Why: the palette every generated site has; gold on black is the
+  Gulf cliché ([Gulf clichés](../../taste/gulf-cliches.md)).
+- Instead: brand palette, one accent carrying every action.
+- Checked: by eye: purple gradient button or backdrop is a fail.
+
+### S3. Flat, lifeless surfaces
+- Rule: no flat fill with nothing on it as the ground of a section.
+- Why: flat reads as unfinished; depth is how a page feels made.
+- Instead: grain, texture, light hierarchy; flat only as a contrast.
+- Checked: by eye: zoom to 200 percent; a bare fill ground fails.
+
+### S4. Glass with no edge, or ornament by habit
+- Rule: no blurred glass cards without an edge, no tracked caps label
+  over every heading, no 01 / 02 / 03 on a list that is not steps, no
+  one accented word per headline.
+- Why: the tells in [design slop](../../taste/slop-design-sound.md).
+- Instead: a hairline border or solid fill; number true steps only.
+- Checked: by eye: the swap test; one rival logo on it, nothing breaks.
+
+### S5. Text that cannot be read
+- Rule: body under 4.5 to 1, large text and controls under 3 to 1,
+  or text over a picture that fails at either crop.
+- Why: unreadable text is lost copy; it is also an access failure.
+- Instead: darker token, scrim or solid plate; measure the worst crop.
+- Checked: mechanical: ratio (type) and contrast scan; by eye: crops.
+
+### S6. Emoji or stock icons as decoration
+- Rule: no emoji icons, no uncustomised icon packs as the visual.
+- Why: the generic mark; it cannot carry a brand.
+- Instead: a drawn mark, real photography, or no icon.
+- Checked: by eye: the same icon set seen on a rival template fails.
+
+## Imagery
+
+### I1. Hand-drawn placeholder art
+- Rule: no CSS or SVG blobs, arches, suns, waves, star patterns,
+  primitive shapes as the subject, or label-only tiles.
+- Why: owner ruling 4iy: scored 1 out of 10; flat clip-art is no image.
+- Instead: generated photography, Blender render, crafted WebGL, a
+  real product interface, or strong type.
+- Checked: by eye: every visual named with its source; shapes fail.
+
+### I2. Generic stock visuals
+- Rule: no cheesy stock photos, overused 3D blobs or glossy orbs.
+- Why: buyers read it as a page nobody cared about.
+- Instead: product screens, modelled objects, art-directed images.
+- Checked: by eye: reverse image search finds the same picture fails.
+
+### I3. Work that would not sit on the reference page
+- Rule: no visual accepted on its own; each is judged side by side.
+- Why: owner ruling 4iy: a lenient pass was wrong; the bar is relative.
+- Instead: open the closest atlas site at the same viewport; compare.
+- Checked: by eye: the review names the reference and the frame.
+
+### I4. Placeholder, lorem or broken frames
+- Rule: no lorem, empty frame, broken image or "your brand" text in
+  any frame, including the Arabic page.
+- Why: it is proof nobody finished; one frame spoils trust.
+- Instead: real content, or the section is cut.
+- Checked: mechanical: placeholder; by eye: a frame-by-frame look.
+
+### I5. 3D with no job or no light
+- Rule: no unlit flat mesh, no 3D that only decorates.
+- Why: a scene must select, explain or build, or it costs speed for
+  nothing.
+- Instead: lit object with a clear light side; a poster fallback.
+- Checked: by eye: remove the scene; if nothing is lost, it fails.
+
+### I6. Another maker's work
+- Rule: no studied site's composition, artwork, film, model or words.
+- Why: a lift is theft and ends the client's trust.
+- Instead: take the technique, build an original piece for this client.
+- Checked: by eye: put the page beside its source; any copy fails.

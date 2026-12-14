@@ -89,12 +89,12 @@ headers from "Other headers"; the choice from "Choosing".
 
 ## Dependencies
 
-- `npm audit` asks the registry for known vulnerabilities in the
+- The registry audit (npm's) asks for known vulnerabilities in the
   lockfile; it needs a lockfile. By default it exits non-zero if any
   vulnerability is found. [S20623] In CI set `--audit-level` to the
   lowest level that should fail the build; the option changes the exit
   code, not the report. [S8619]
-- `npm audit signatures` checks registry signatures of what you
+- Its signature check covers the registry signatures of what you
   installed. [S8619][S20623]
 - Rule: fix by upgrade; override a transitive package only with a note
   of why and when to remove it. A finding in a dev-only tool that
@@ -103,13 +103,13 @@ headers from "Other headers"; the choice from "Choosing".
 
 ## Ran here
 
-- `scripts/csp-check.mjs` run on a weak policy: it printed `FAIL
+- `scripts/csp-check.mjs`, tried on a weak policy, printed `FAIL
   object-src not 'none'`, `FAIL base-uri missing`, three warnings and
   exit 1. Its test passes (4 cases).
-- An SRI hash made with `openssl dgst -sha384 -binary app.js |
-  openssl base64 -A` gave a `sha384-...` string of the form [S8602]
+- An SRI hash (base64 of the SHA-384 digest of the file) gave a `sha384-...`
+  string of the form [S8602]
   expects; the page allows the prefixes sha256, sha384 and sha512.
-  [S20624] Not run: a live report endpoint; npm audit (no project).
+  [S20624] Not tried: a live report endpoint; the registry audit (no project).
 
 ## Choosing
 

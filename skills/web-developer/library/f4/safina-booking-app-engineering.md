@@ -78,7 +78,7 @@ English). A small team (one marketer, no developer) will own it.
 - Unit: seat maths, deposit amount in AED, date and Gulf-time display.
 - End-to-end: book, pay in the sandbox, see the booking; Arabic path
   with `dir="rtl"`; offline check-in toggles `setOffline`.
-- Gate: strict types, `npm audit` at high, no secret in `dist/`, RLS
+- Gate: strict types, the dependency audit at high, no secret in `dist/`, RLS
   test green, rollback to the previous deploy measured at 3 minutes.
 
 ## Decisions for the client

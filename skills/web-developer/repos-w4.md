@@ -9,7 +9,8 @@ notices.
 Verified: 2026-12-13. Read by the method below. [S848]
 
 How each row was read: the package was downloaded from the npm
-registry with `npm pack` into its own folder, the licence file at the
+registry with the registry's pack command into its own folder, the licence file
+at the
 package root was opened and its heading read, and the registry's
 version, `license` field and last-modified time were taken from `npm
 view`. "Last activity" is therefore the registry's last change, not the

@@ -1,6 +1,6 @@
 # Studied library: company profiles, brochures and reports
 
-Seen 2026-12-11 with `tools/capture.mjs`. Each study was written
+Seen 2026-12-11 with `web_capture`. Each study was written
 from the captured pictures; page text was used only for names,
 credits and print facts, and is marked where it is the source.
 Work belongs to the studios named. We describe and learn; we do
