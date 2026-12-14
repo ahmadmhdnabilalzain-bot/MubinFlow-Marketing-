@@ -822,7 +822,9 @@ Every volatile fact in this pack cites one of these.
 - retrieved: 2026-12-14
 - tier: P
 - supports: dir=rtl on the html element for a right-to-left document; use dir
-  below it only on structures that differ
+  below it only on structures that differ. Excerpts: "Never use CSS to
+  apply the base direction." and "you want the directional information
+  to be available even when the CSS is not."
 
 ## S10015
 - title: The UAE Government (government leaders)
