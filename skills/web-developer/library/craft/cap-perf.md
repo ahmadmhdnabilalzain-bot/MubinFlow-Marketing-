@@ -72,8 +72,8 @@ What blocked the main thread, found with a CPU profile and a trace:
 The bake: the starter ships `public/env/room.bin`; the bake script is
 not delivered and you cannot run it. The file holds mip levels 128 to
 8 px of the prefiltered room lighting, six faces, RGBA half floats.
-Level 0 is rebuilt from level 1 at load. To light with another environment, ask the lead for a new
-bake. `src/lib/env.js` loads the file and `src/scene.js` uses it.
+Level 0 is rebuilt from level 1 at load. To light with another
+environment, ask the lead for a new bake. `src/lib/env.js` loads the file and `src/scene.js` uses it.
 
 Honest reading:
 - Poster-first did not change LCP: Chrome skips low-entropy images
