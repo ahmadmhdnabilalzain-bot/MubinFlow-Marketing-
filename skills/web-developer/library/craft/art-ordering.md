@@ -46,6 +46,18 @@ ask the account manager. Generated art is called "made", never
 Everything here sits under your landing page build task, as
 [GPU studio](gpu-studio.md) explains.
 
+Which picture goes to which model, by case:
+
+| Case | Setting | Model |
+| --- | --- | --- |
+| Photos, products, interiors | `need: site-imagery` | GPT Image 2.6 |
+| Hero and mood pictures | `need: site-imagery` | GPT Image 2.6 |
+| Pictures that carry words | `need: site-imagery` | GPT Image 2.6 |
+| People and faces | `need: people` | Nano Banana 3 |
+| Any of these, first adapter off | the same setting | Studio GPU model, fallback only |
+
+The fallback needs its model listed in the plan, as step 2 says.
+
 1. List every art slot of the page first: name, size, wide and phone
    crop, light direction, palette, what sits over it. One list, all
    slots, before any call.
