@@ -1,6 +1,6 @@
 # Craft: layout, type and motion recipes
 
-Verified: 2026-12-14
+Verified: 2026-12-15
 
 Working recipes, each built as a demo page and measured against
 eight live showcase sites. Read the
@@ -43,6 +43,11 @@ assets: these record technique only. [S39115][S39210]
 - [Techniques](layout-techniques.md): read for diagonal wipes, ground
   colour per chapter, grain over mesh, draggable cards.
 
+- [Anchor positioning](css-anchor-positioning.md): read when a tooltip,
+  menu or mega-nav must sit beside its trigger with no library.
+- [Sizing and text wrap](css-sizing-text.md): read for height to
+  `auto`, a growing textarea, balanced headlines; support and fallback.
+
 ## Arabic
 
 - [Bidi and RTL](layout-bidi.md): read when Latin names or acronyms
@@ -79,6 +84,10 @@ media [S39218][S39219][S39220]. Decide live or baked first.
   passes and load order by device.
 - [Showcase patterns](3d-showcase-patterns.md): read for fanned cards,
   spring books, a wire sphere, frosted panels or clay stills.
+- [Gaussian splats](3d-gaussian-splats.md): read for a captured
+  property or showroom walk-through; budget, poster, file route.
+- [Licence traps](licence-traps.md): read before using any open-weight
+  model (FLUX.2, RMBG, SD 3.5, Hunyuan3D, LTX-2) on a paid job.
 
 ## Capabilities with starters
 
@@ -122,6 +131,8 @@ then replace every copy string and image slot before building.
 - [Scroll sequence](cap-scrollseq.md): read when a product should turn
   or open under scroll from pre-rendered frames; starter
   `cap-scrollseq-starter`.
+- [WebCodecs scrub](cap-scrollseq-webcodecs.md): read when scrubbed
+  video lags on seeks; part of scroll sequence, no own starter.
 - [GPU particles](cap-gpgpu.md): read for tens of thousands of
   morphing points, with field and assemble siblings; starter
   `cap-gpgpu-starter`.
