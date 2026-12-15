@@ -7,6 +7,9 @@ handler-functions, "Payload limits"): 10 MB for /run, 20 MB for
 answer under RESULT_LIMIT and otherwise uploads to a caller's
 `put_urls` or refuses in words.
 
+A `site-film` job (site_film.py) needs no weights: it runs Chromium
+from the image.
+
 Weights and Blender are read from the network volume at STUDIO_ROOT
 (/runpod-volume). If the READY marker is missing, setup.sh installs
 them there once.
@@ -22,6 +25,7 @@ import urllib.request
 from pathlib import Path
 
 import blender_job
+import site_film
 from studio_jobs import JobError, LICENCE, MODEL, validate
 
 ROOT = Path(os.environ.get("STUDIO_ROOT", "/runpod-volume"))
@@ -144,15 +148,18 @@ def run_blender(job, run=None, put=None):
 
 
 def handle(raw, image=run_image, blender=run_blender, ready=check_ready,
-           setup=run_setup):
-    """Validate, check ready, run. Errors come back as {"error": ...}."""
+           setup=run_setup, film=site_film.run_film):
+    """Validate, check ready, run. Errors come back as {"error": ...}.
+    A film needs Chromium only, so it skips the volume check."""
     try:
         job = validate(raw)
         if job["kind"] == "setup":
             return setup()
+        if job["kind"] == "site-film":
+            return film(job)
         ready()
         return image(job) if job["kind"] == "image" else blender(job)
-    except JobError as e:
+    except (JobError, site_film.FilmRefused) as e:
         return {"error": f"refused: {e}"}
     except Exception as e:  # the worker must answer, never crash
         return {"error": f"{type(e).__name__}: {str(e)[:600]}"}

@@ -12,7 +12,8 @@ import tempfile
 from pathlib import Path
 
 KEEP = {".png": "image", ".jpg": "image", ".exr": "image",
-        ".json": "text", ".txt": "text"}
+        ".json": "text", ".txt": "text", ".glb": "binary"}
+MAX_GLB = 20_000_000
 TIMEOUT = int(os.environ.get("STUDIO_BLENDER_TIMEOUT", "1500"))
 
 
@@ -81,5 +82,8 @@ def collect(work, folder):
     for p in sorted((Path(work) / folder).iterdir()):
         kind = KEEP.get(p.suffix.lower())
         if kind and p.is_file():
+            if kind == "binary" and p.stat().st_size > MAX_GLB:
+                raise RuntimeError(f"{p.name} is over 20 MB: a model "
+                                   "file must stay under 20 MB")
             out.append((p.name, kind, p.read_bytes()))
     return out

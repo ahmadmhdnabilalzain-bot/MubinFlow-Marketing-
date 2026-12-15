@@ -94,6 +94,28 @@ class BlenderResult(unittest.TestCase):
                          b"png")
         self.assertEqual(r["files"][1]["text"], "{}")
 
+    def test_glb_comes_back_as_binary(self):
+        w = self._work({"model.glb": b"glTF\x00\xff"})
+        r = handler.run_blender(self._job(), run=lambda j: (w, 1, ""))
+        f = r["files"][0]
+        self.assertEqual((f["name"], f["kind"]), ("model.glb", "binary"))
+        self.assertEqual(base64.b64decode(f["data_b64"]), b"glTF\x00\xff")
+
+    def test_glb_can_be_uploaded(self):
+        w = self._work({"model.glb": b"glTF"})
+        sent = []
+        r = handler.run_blender(
+            self._job(put_urls={"model.glb": "https://h/m"}),
+            run=lambda j: (w, 1, ""), put=lambda u, d: sent.append(d))
+        self.assertTrue(r["files"][0]["uploaded"])
+        self.assertEqual(sent, [b"glTF"])
+
+    def test_glb_over_20_mb_is_refused(self):
+        w = self._work({"big.glb": b"x" * 20_000_001})
+        with self.assertRaises(RuntimeError) as c:
+            blender_job.collect(w, "out")
+        self.assertIn("20 MB", str(c.exception))
+
     def test_put_urls_upload_instead_of_inline(self):
         w = self._work({"frame_0001.png": b"png"})
         sent = []
