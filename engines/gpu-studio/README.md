@@ -84,8 +84,7 @@ local page on a machine with no GPU: the film and four stills came
 back, the stills moved from top to bottom, and `gpu` was false with
 the renderer "SwiftShader". Whether the Vulkan flags give a real GPU
 on a Runpod worker is settled by the first film: its `renderer` and
-`gpu` say. A page that loads over `url` can in principle reach a host
-Service workers are blocked.
+`gpu` say. Service workers are blocked.
 
 **Egress is enforced below the browser** (`egress.py`). Each film
 starts a small filtering proxy on 127.0.0.1 (standard library only)
