@@ -115,6 +115,15 @@
 - Standing release in force: None; Tier 1 fixes are prepared for a
   person's release.
 
+## Grade
+- Level: weekend.
+- Premium: no.
+- Authored 3D: none.
+
+## Review loop
+- Not applicable: weekend grade, not premium; no scroll films were
+  reviewed.
+
 ## Open items
 | Item | Owner | Due |
 |------|-------|-----|
