@@ -9,6 +9,7 @@ import {
   MARKETING_WORKSPACE_LIMITS, type MarketingWorkspaceInput,
 } from "@payroll/contract";
 import { marketingOk } from "../ports";
+import { MARKETING_PUBLIC_PURPOSES } from "../ports/files";
 import { marketingAuditMove } from "./toolhost-moves";
 import {
   marketingToolNo, type MarketingToolAnswer, type MarketingToolEnv,
@@ -68,6 +69,12 @@ async function importBytes(env: MarketingToolEnv, ref: string,
   if (!ref.startsWith(`${client}/`)) {
     return marketingToolNo("other-client", "that file is not this "
       + "client's: name a file the client has");
+  }
+  // Only files made for the public (art, renders): a customer list or
+  // a licence is never copied into a site.
+  if (!MARKETING_PUBLIC_PURPOSES.includes(ref.split("/")[1] ?? "")) {
+    return marketingToolNo("action-refused", "only a picture, film or "
+      + "render made for the client's pages can be imported");
   }
   const f = await env.ports.files.read(client, ref);
   if (!f.ok) {
