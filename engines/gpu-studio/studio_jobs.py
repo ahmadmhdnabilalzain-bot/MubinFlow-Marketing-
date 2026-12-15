@@ -1,13 +1,19 @@
 """Validation of GPU studio jobs. Pure Python: no GPU, no network.
 
-Two kinds of job reach the worker:
+Kinds of job that reach the worker:
 
-  image    {kind, prompt, width, height, seed, steps}
-  blender  {kind, script, args, files, put_urls, collect}
+  image      {kind, prompt, width, height, seed, steps}
+  blender    {kind, script, args, files, put_urls, collect}
+  site-film  {kind, site_b64 | url, width, height, seconds, frames}
 
 `validate` returns a clean copy or raises JobError with one sentence.
 """
+import base64
+import binascii
+import ipaddress
 import re
+import socket
+import urllib.parse
 
 MODEL = "Tongyi-MAI/Z-Image-Turbo"
 # The Hugging Face snapshot the weights are pinned to (setup.sh too).
@@ -23,6 +29,11 @@ DIR_RE = re.compile(r"^[A-Za-z0-9_][A-Za-z0-9_-]{0,39}$")
 URL_RE = re.compile(r"^https://[^\s]{1,2000}$")
 IMAGE_KEYS = {"kind", "prompt", "width", "height", "seed", "steps"}
 BLENDER_KEYS = {"kind", "script", "args", "files", "put_urls", "collect"}
+FILM_KEYS = {"kind", "site_b64", "url", "width", "height", "seconds",
+             "frames"}
+FILM_W, FILM_H = (320, 2560), (480, 1600)
+FILM_SECONDS, FILM_FRAMES = (4, 20), (4, 12)
+MAX_SITE = 8_000_000  # decoded bytes of the site's tar
 
 
 class JobError(ValueError):
@@ -144,7 +155,65 @@ def validate_blender(raw):
             "put_urls": _puts(raw), "collect": collect}
 
 
-def validate(raw):
+def public_https(url, resolve=socket.getaddrinfo):
+    """True for a plain https address on the default port whose host
+    resolves only to public addresses. No login in the address."""
+    try:
+        u = urllib.parse.urlsplit(url)
+        port = u.port
+    except ValueError:
+        return False
+    if (u.scheme != "https" or not u.hostname or u.username
+            or u.password or port not in (None, 443)):
+        return False
+    try:
+        found = resolve(u.hostname, 443)
+    except OSError:
+        return False
+    return bool(found) and all(
+        ipaddress.ip_address(f[4][0]).is_global for f in found)
+
+
+def _site(raw):
+    """The decoded tar of a built site, or JobError."""
+    s = raw["site_b64"]
+    if not isinstance(s, str) or not s:
+        raise JobError("site_b64 must be base64 text")
+    if len(s) > MAX_SITE * 4 // 3 + 8:
+        raise JobError("the site is over 8 MB decoded")
+    try:
+        data = base64.b64decode(s, validate=True)
+    except (binascii.Error, ValueError):
+        raise JobError("site_b64 is not valid base64") from None
+    if not data or len(data) > MAX_SITE:
+        raise JobError("the site must be from 1 byte to 8 MB decoded")
+    return data
+
+
+def validate_site_film(raw, resolve=socket.getaddrinfo):
+    """Exactly one of site_b64 (a gzip tar of a built site) or url (a
+    public https page), plus the film's size, length and stills."""
+    _unknown(raw, FILM_KEYS)
+    if ("site_b64" in raw) == ("url" in raw):
+        raise JobError("give exactly one of site_b64 or url")
+    job = {"kind": "site-film", "site": None, "url": None,
+           "width": _int(raw, "width", *FILM_W),
+           "height": _int(raw, "height", *FILM_H),
+           "seconds": _int(raw, "seconds", *FILM_SECONDS),
+           "frames": _int(raw, "frames", *FILM_FRAMES)}
+    if "site_b64" in raw:
+        job["site"] = _site(raw)
+        return job
+    url = raw["url"]
+    if not isinstance(url, str) or not URL_RE.match(url):
+        raise JobError("url must be an https address")
+    if not public_https(url, resolve):
+        raise JobError("url must be https on a public address")
+    job["url"] = url
+    return job
+
+
+def validate(raw, resolve=socket.getaddrinfo):
     """A clean copy of a job's input, or JobError."""
     if not isinstance(raw, dict):
         raise JobError("the job input must be an object")
@@ -153,7 +222,9 @@ def validate(raw):
         return validate_image(raw)
     if kind == "blender":
         return validate_blender(raw)
+    if kind == "site-film":
+        return validate_site_film(raw, resolve)
     if kind == "setup":
         _unknown(raw, {"kind"})
         return {"kind": "setup"}
-    raise JobError("kind must be image, blender or setup")
+    raise JobError("kind must be image, blender, site-film or setup")
