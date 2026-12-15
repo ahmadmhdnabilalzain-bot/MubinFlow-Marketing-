@@ -376,6 +376,36 @@ the "quick" check passes (about 11 minutes).
 
 ### Progress since hand-over (newest first)
 
+#### 15 December, 02:00 UTC (four fixes, picture models, audit fixes)
+
+- Owner decisions 4ji to 4jl: four fixes to the web agent (art,
+  forced review loop, study set, honest grade) with GPU review spend
+  up to 8 USD; always the latest models; site pictures on GPT Image
+  2.6, people on Nano Banana 3, Z-Image fallback, Midjourney ignored;
+  hand-over to another account with the site build first.
+- Merged (units U1 to U11, P1, P2a, P2b, P3):
+  - `site_workspace` import of ordered media (60 per task, 25 MB,
+    media and preview only); `site_check` films beside up to three
+    reference films on the GPU studio, `film-gpu` check, 8 MB pack;
+  - the GPU studio `site-film` job and its egress proxy (public
+    addresses only, no rebinding); `media_render` mode `model` with a
+    Blender `.glb` export end to end;
+  - the build record's grade and `reviewLoop`; the quality reviewer
+    reviews landing page builds; the web developer reads generation
+    plans; a generation plan may start from a landing page build
+    (either-of need) or a spec that declares generated pictures; a
+    plan asset may name a `fallbackModel`;
+  - make routes: site imagery on GPT Image 2.6 with the studio
+    fallback; people on Nano Banana 3;
+  - packs: the four fixes, study sets, craft pages (gpgpu, perf,
+    anchor positioning, text sizing, splats, WebCodecs, licence
+    traps, Arabic fonts), one page per tool, fixed check ids and
+    links, no pack line asks for a command; real tool notes in the
+    agent file (the build fails on a missing note);
+  - pilot tests updated (old open item 7 closed).
+- Three read-only audits answered the owner's five questions; every
+  finding is fixed or listed in "START HERE", E.
+
 #### 14 December, 23:55 UTC (Taxi removed; mubinflow.ae home built)
 
 - The transitions starter has no Taxi: a 54-line View Transitions
