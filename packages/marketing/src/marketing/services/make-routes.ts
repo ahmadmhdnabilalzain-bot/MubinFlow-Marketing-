@@ -16,6 +16,8 @@ export type MakeRoute = {
   makes: MarketingMediaKind;
   /** The day the row was set, and why. */
   dated: string; reason: string;
+  /** Used only when the adapter above is not connected (LEDGER 4jk). */
+  fallback?: { provider: string; model: string };
 };
 
 const D = "2026-12-07";
@@ -29,14 +31,14 @@ export const MARKETING_MAKE_ROUTES: readonly MakeRoute[] = [
   { kind: "picture", need: "people", provider: "google",
     model: "gemini-nano-banana-3", makes: "image", dated: "2026-12-15",
     reason: "LEDGER 4bg, 4jj: the latest Nano Banana, for people" },
-  // The studio's own worker (engines/gpu-studio). Chosen only when a
-  // plan asks for need "site-imagery"; every other need keeps its row.
-  // Without the operator's studio configuration the adapter refuses
-  // the call in words and nothing is spent.
-  { kind: "picture", need: "site-imagery", provider: "runpod",
-    model: "z-image-turbo", makes: "image", dated: "2026-12-14",
-    reason: "the platform's own GPU worker, apache-2.0 model, for the "
-      + "pictures of a landing page build" },
+  // Site pictures (LEDGER 4jk): GPT Image 2.6, as the `any` row; the
+  // studio's own worker (engines/gpu-studio) only as the fallback,
+  // when the adapter above is not connected. With people, a plan uses
+  // need "people".
+  { kind: "picture", need: "site-imagery", provider: "openai",
+    model: "gpt-image-2.6-sunburst", makes: "image", dated: "2026-12-15",
+    reason: "LEDGER 4jk: site pictures on the best current model",
+    fallback: { provider: "runpod", model: "z-image-turbo" } },
   { kind: "film-from-still", need: "any", provider: "higgsfield",
     model: "bytedance/seedance-2.5/image-to-video", makes: "video",
     dated: D, reason: `${FILM}; first on the image-to-film board` },

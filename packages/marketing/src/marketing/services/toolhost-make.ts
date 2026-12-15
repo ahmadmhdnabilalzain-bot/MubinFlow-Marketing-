@@ -13,6 +13,9 @@ import type { MarketingMediaRequest } from "../ports";
 import { marketingAuditMove } from "./toolhost-moves";
 import { marketingMakeRoute, type MakeRoute } from "./make-routes";
 import {
+  bothModels, noted, planNamesFallback, swapped, type Chosen,
+} from "./make-fallback";
+import {
   marketingMakeProfile, marketingMakeSeed, marketingMakeSheet, settingOf,
 } from "./make-sheet";
 import type { MakeAttempt } from "./make-attempts";
@@ -85,7 +88,7 @@ async function make(env: MarketingToolEnv, i: Input,
   return afterRoute({ env, i, view, asset, route, rows });
 }
 
-type Ctx = { env: MarketingToolEnv; i: Input;
+type Ctx = Chosen & { env: MarketingToolEnv; i: Input;
   view: MarketingGenerationPlanView; asset: MarketingGenerationAsset;
   route: MakeRoute; rows: Rows };
 
@@ -94,8 +97,8 @@ function rule(c: Ctx, estimate: number): MarketingToolAnswer | null {
   const got = marketingGenerationAllows({ request: { piece: c.i.piece,
     stepId: c.asset.id, model: c.route.model }, plan: c.view, estimate,
   history: historyOf(c.rows) });
-  return got.ok ? null : marketingToolNo("plan-refused",
-    `${got.code}: ${got.message}`);
+  return got.ok ? null : bothModels(c, marketingToolNo("plan-refused",
+    `${got.code}: ${got.message}`));
 }
 
 function redoCheck(c: Ctx): { replaces?: number; why?: string }
@@ -122,12 +125,12 @@ function redoCheck(c: Ctx): { replaces?: number; why?: string }
 
 async function afterRoute(c: Ctx): Promise<MarketingToolAnswer> {
   const early = rule(c, 0);
-  if (early) return early;
+  if (early && !planNamesFallback(c, c.asset.model)) return early;
   const redo = redoCheck(c);
   if ("ok" in redo) return redo as MarketingToolAnswer;
   const sheet = await sheetOf(c, redo.replaces !== undefined);
   if ("ok" in sheet) return sheet as MarketingToolAnswer;
-  return ask(c, redo, sheet);
+  return ask(c, redo, sheet, early);
 }
 
 type Sheet = { ref: string; prompt: string; seed: number;
@@ -162,15 +165,18 @@ async function sheetOf(c: Ctx, isRedo: boolean):
 }
 
 async function ask(c: Ctx, redo: { replaces?: number; why?: string },
-  sheet: Sheet): Promise<MarketingToolAnswer> {
+  sheet: Sheet, early: MarketingToolAnswer | null):
+  Promise<MarketingToolAnswer> {
   const { env, i, asset, route } = c;
   const req: MarketingMediaRequest = { piece: i.piece, step: "generate",
     stepId: asset.id, component: asset.kind, kind: route.makes,
     provider: route.provider, model: route.model,
     requestSheet: sheet.ref, asked: marketingMakeProfile(asset, route) };
   const e = await env.ports.media.estimate(env.run.client, req);
+  const fb = e.ok ? null : swapped(c, e.code);
+  if (fb) return noted(fb, await afterRoute({ ...c, ...fb }));
   if (!e.ok) return refusedBy(c, e.code, e.message);
-  const stop = rule(c, e.estimate);
+  const stop = early ?? rule(c, e.estimate);
   if (stop) return stop;
   const spec = specOf(env, { piece: i.piece, asset, provider:
     route.provider, model: route.model, prompt: sheet.prompt,

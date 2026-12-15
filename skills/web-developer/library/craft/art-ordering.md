@@ -51,12 +51,18 @@ Everything here sits under your landing page build task, as
    slots, before any call.
 2. The generation specialist writes and signs the generation plan.
    Each site picture is an asset with the setting
-   `need: site-imagery`; that setting sends it to the studio model.
-   You do not write the plan. If a slot is missing from it, ask for an
+   `need: site-imagery`; that setting sends it to GPT Image 2.6. A
+   site picture with people uses `need: people` instead, which goes to
+   Nano Banana 3. The studio GPU model is only the fallback, used when
+   the first adapter is not connected; the generation plan must list
+   the fallback model for the fallback to be allowed, and without it
+   the call is refused in words naming both models. You do not write
+   the plan. If a slot is missing from it, ask for an
    amended plan; never ask the tool for what the plan does not name.
 3. Write each prompt with the rules in
-   [GPU studio](gpu-studio.md): plain sentences, material, light, lens,
-   palette from the client's brand, no words or logos in the picture.
+   [GPU studio](gpu-studio.md), "Prompt rules for GPT Image 2.6 site
+   pictures": plain sentences, material, light, lens, palette from the
+   client's brand, no words or logos in the picture.
 4. Call `media_make` with `act: make`, one asset of the plan at a
    time, for your own piece only. Make the phone crop as its own
    asset, not a crop of the wide one.
