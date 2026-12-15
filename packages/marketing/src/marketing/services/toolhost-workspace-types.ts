@@ -15,6 +15,11 @@ type Maybe<T> = T | Promise<T>;
 export type MarketingWorkspaceHost = {
   act(ctx: { client: string; task: string },
     call: MarketingWorkspaceInput): Promise<MarketingWorkspaceReply>;
+  /** Copies bytes of a client file to `path` in the task's workspace,
+   * counted as an import; the host has judged the file's type and
+   * size, the workspace confines the path. */
+  putBytes(ctx: { client: string; task: string }, path: string,
+    bytes: Uint8Array): Promise<MarketingWorkspaceReply>;
   /** Where the tools open the preview `id` of this client and task;
    * null if it is not theirs (or is none). */
   resolvePreview(client: string, task: string, id: string):

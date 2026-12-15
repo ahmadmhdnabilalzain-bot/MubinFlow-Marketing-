@@ -3,6 +3,7 @@
 // what one task may use and the shape of each ask are data here. What
 // the tool answers is data, never an instruction.
 import { z } from "zod";
+import { MarketingFileRef } from "./marketing-product-ids";
 
 /** The roles that may call `site_workspace`. */
 export const MARKETING_WORKSPACE_CALLERS = ["web-developer"] as const;
@@ -13,6 +14,10 @@ export const MARKETING_WORKSPACE_LIMITS = {
   buildsPerTask: 20,
   installsPerTask: 8,
   previewsPerTask: 10,
+  /** Client files copied into the workspace by `import`. */
+  importsPerTask: 60,
+  /** The largest client file one `import` may copy, in bytes. */
+  maxImportBytes: 25_000_000,
   maxPathChars: 200,
   /** The longest file one `write` may hold, in characters. */
   maxFileChars: 200_000,
@@ -20,6 +25,11 @@ export const MARKETING_WORKSPACE_LIMITS = {
   /** Characters of one answer (a file, a log) before it is cut. */
   answerChars: 12_000,
 } as const;
+
+/** The file types `import` brings in (art, motion, models, sound). */
+export const MARKETING_IMPORT_EXTENSIONS = ["png", "jpg", "jpeg", "webp",
+  "avif", "svg", "mp4", "webm", "glb", "gltf", "bin", "ktx2", "hdr",
+  "exr", "ogg", "mp3", "wav", "json"] as const;
 
 const Path = z.string().min(1)
   .max(MARKETING_WORKSPACE_LIMITS.maxPathChars);
@@ -43,12 +53,15 @@ const WorkspaceActs = z.discriminatedUnion("act", [
   z.strictObject({ act: z.literal("install"),
     packages: z.array(MarketingWorkspacePackage)
       .max(MARKETING_WORKSPACE_LIMITS.maxInstallPackages) }),
+  /** Copy a client file (made by another tool) into the workspace. */
+  z.strictObject({ act: z.literal("import"), ref: MarketingFileRef,
+    path: Path }),
   z.strictObject({ act: z.literal("build") }),
   z.strictObject({ act: z.literal("preview") }),
 ]);
 
 const WORKSPACE_ACTS = ["write", "read", "list", "remove", "seed",
-  "install", "build", "preview"] as const;
+  "install", "import", "build", "preview"] as const;
 
 /**
  * `site_workspace`: one act on the task's workspace. Agents see this
@@ -61,6 +74,7 @@ export const MarketingWorkspaceInput = z.strictObject({
   content: z.string().max(MARKETING_WORKSPACE_LIMITS.maxFileChars)
     .optional(),
   dir: Path.optional(),
+  ref: MarketingFileRef.optional(),
   from: Path.optional(),
   to: Path.optional(),
   packages: z.array(MarketingWorkspacePackage)
