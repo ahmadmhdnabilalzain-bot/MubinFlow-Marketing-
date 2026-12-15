@@ -35,6 +35,7 @@ function fakeHost(task: () => string, reply?: MarketingWorkspaceReply) {
         data: { content: "x".repeat(15_000) } };
       return { ok: true, n: calls.length, data: { written: "a" } };
     },
+    putBytes: async () => ({ ok: true, n: 1, data: { imported: "a" } }),
     resolvePreview: (client, t, id) => client === CLIENT && t === task()
       && id === ID ? { baseUrl: `${BASE}/${id}/` } : null,
     ownsUrl: (client, t, url) => client === CLIENT && t === task()
@@ -120,6 +121,7 @@ describe("site_workspace", () => {
   it("tells a host that fails, without its detail", async () => {
     const { env } = await direct("web-developer", {
       act: async () => { throw new Error("secret path /data/x"); },
+      putBytes: async () => { throw new Error("secret path /data/x"); },
       resolvePreview: () => null, ownsUrl: () => false });
     const a = ask(await marketingToolWorkspace(env as never,
       { act: "build" }));

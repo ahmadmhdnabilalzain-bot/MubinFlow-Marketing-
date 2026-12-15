@@ -6,14 +6,19 @@ import {
   existsSync, mkdirSync, readFileSync, renameSync, writeFileSync,
 } from "node:fs";
 import path from "node:path";
-import type { MarketingWorkspaceInput } from "@payroll/contract";
+import {
+  MARKETING_IMPORT_EXTENSIONS, type MarketingWorkspaceInput,
+} from "@payroll/contract";
 import {
   checkLockfile, checkManifest, checkPackage, withPackages, type Pkg,
 } from "./allowlist";
 import {
   folderName, resolveIn, WorkspaceRefusal, type RefusalCode,
 } from "./confine";
-import { JOB_SECONDS, WORKSPACE_LIMITS, type TaskLimits } from "./limits";
+import {
+  DEFAULT_IMPORTS, JOB_SECONDS, WORKSPACE_LIMITS, type TaskLimits,
+} from "./limits";
+import { packSite, type PackReply } from "./pack-preview";
 import type { PreviewStore } from "./previews";
 import { tail, type BuildRunner } from "./runner";
 import { seed, type PackSource } from "./seed";
@@ -28,8 +33,10 @@ export type ServiceDeps = { root: string; runner: BuildRunner;
   previews: PreviewStore; packs: PackSource; limits: TaskLimits };
 
 type Used = { calls: number; builds: number; installs: number;
-  previews: number };
-const NONE: Used = { calls: 0, builds: 0, installs: 0, previews: 0 };
+  previews: number; imports: number };
+const NONE: Used = { calls: 0, builds: 0, installs: 0, previews: 0,
+  imports: 0 };
+type Counted = MarketingWorkspaceInput["act"];
 
 export class SiteWorkspace {
   private readonly queue = new Map<string, Promise<unknown>>();
@@ -53,24 +60,60 @@ export class SiteWorkspace {
   }
 
   /** One act, after the previous act on the same workspace is done. */
-  async act(c: Ctx, call: MarketingWorkspaceInput): Promise<Reply> {
+  act(c: Ctx, call: MarketingWorkspaceInput): Promise<Reply> {
+    if (call.act === "import") {
+      return Promise.resolve(refuse(0, new WorkspaceRefusal("bad-input",
+        "an import brings bytes: it goes through putBytes")));
+    }
+    return this.serial(c, call.act, (tree) => this.dispatch(c, tree, call));
+  }
+
+  /** Copies bytes (a client file the host read) to `rel`, counted as
+   * an import. The host has judged the file; the tree confines it. */
+  putBytes(c: Ctx, rel: string, bytes: Uint8Array): Promise<Reply> {
+    return this.serial(c, "import", async (tree) => {
+      const ext = /\.([A-Za-z0-9]+)$/.exec(rel)?.[1]?.toLowerCase();
+      if (!(MARKETING_IMPORT_EXTENSIONS as readonly string[])
+        .includes(ext ?? "")) {
+        throw new WorkspaceRefusal("bad-input", "this file type is not "
+          + `imported: ${MARKETING_IMPORT_EXTENSIONS.join(" ")}`);
+      }
+      tree.writeBytes(rel, bytes);
+      return { imported: rel, bytes: bytes.length, held: tree.usage() };
+    });
+  }
+
+  /** The built folder of a preview of this task as a gzip tar. */
+  packPreview(client: string, task: string, id: string): PackReply {
+    const who = this.d.previews.owner(id);
+    if (who === null) {
+      return { ok: false, code: "not-found", message: "no such preview" };
+    }
+    if (who.client !== client || who.task !== task) {
+      return { ok: false, code: "not-yours", message: "this preview "
+        + "belongs to another task" };
+    }
+    return packSite(this.d.previews.siteDir(id) as string);
+  }
+
+  private serial(c: Ctx, act: Counted, work: (tree: WorkspaceTree) =>
+    Promise<Record<string, unknown>>): Promise<Reply> {
     let home: string;
-    try { home = this.home(c); } catch (e) { return refuse(0, e); }
-    const key = home;
-    const prev = this.queue.get(key) ?? Promise.resolve();
-    const run = prev.then(() => this.one(c, home, call));
-    this.queue.set(key, run.catch(() => undefined));
+    try { home = this.home(c); } catch (e) { return Promise.resolve(
+      refuse(0, e)); }
+    const prev = this.queue.get(home) ?? Promise.resolve();
+    const run = prev.then(() => this.one(home, act, work));
+    this.queue.set(home, run.catch(() => undefined));
     return run;
   }
 
-  private async one(c: Ctx, home: string, call: MarketingWorkspaceInput):
-    Promise<Reply> {
+  private async one(home: string, act: Counted, work: (tree:
+    WorkspaceTree) => Promise<Record<string, unknown>>): Promise<Reply> {
     let n = 0;
     try {
-      n = this.count(home, call.act);
+      n = this.count(home, act);
       const tree = new WorkspaceTree(path.join(home, "files"));
-      const data = await this.dispatch(c, tree, call);
-      return { ok: true, n, data };
+      return { ok: true, n, data: await work(tree) };
     } catch (e) {
       return refuse(n, e);
     }
@@ -93,7 +136,11 @@ export class SiteWorkspace {
     if (act === "build") over("builds", used.builds, l.builds);
     if (act === "install") over("installs", used.installs, l.installs);
     if (act === "preview") over("previews", used.previews, l.previews);
+    if (act === "import") {
+      over("imports", used.imports, l.imports ?? DEFAULT_IMPORTS);
+    }
     used.calls += 1;
+    if (act === "import") used.imports += 1;
     if (act === "build") used.builds += 1;
     if (act === "install") used.installs += 1;
     if (act === "preview") used.previews += 1;
@@ -116,6 +163,8 @@ export class SiteWorkspace {
       case "seed": return { ...seed(tree, this.d.packs, call.from,
         call.to), held: tree.usage() };
       case "install": return this.install(c, tree, call.packages);
+      case "import": throw new WorkspaceRefusal("bad-input", "an import "
+        + "goes through putBytes");
       case "build": return this.build(c, tree);
       case "preview": return this.preview(c, tree);
     }

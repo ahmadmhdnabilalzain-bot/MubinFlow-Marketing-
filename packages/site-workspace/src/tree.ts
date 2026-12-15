@@ -57,10 +57,11 @@ export class WorkspaceTree {
   }
 
   /** Whether this much more would fit; throws if not. */
-  private fit(rel: string, bytes: number, extra = { files: 0, bytes: 0 }) {
-    if (bytes > this.limits.maxFileBytes) {
+  private fit(rel: string, bytes: number, extra = { files: 0, bytes: 0 },
+    maxFile = this.limits.maxFileBytes) {
+    if (bytes > maxFile) {
       throw new WorkspaceRefusal("over-size", `one file holds at most `
-        + `${this.limits.maxFileBytes} bytes`);
+        + `${maxFile} bytes`);
     }
     const all = this.files();
     const had = all.find((f) => f.path === rel);
@@ -85,6 +86,21 @@ export class WorkspaceTree {
     mkdirSync(path.dirname(abs), { recursive: true });
     resolveIn(this.root, rel);
     writeFileSync(abs, content, "utf8");
+  }
+
+  /** Writes one file of bytes (an import), inside the same bounds. */
+  writeBytes(rel: string, data: Uint8Array): void {
+    this.writable(rel);
+    const abs = resolveIn(this.root, rel);
+    const max = this.limits.maxImportBytes;
+    if (data.length > max) {
+      throw new WorkspaceRefusal("over-size", `one import holds at most `
+        + `${max} bytes`);
+    }
+    this.fit(rel, data.length, undefined, max);
+    mkdirSync(path.dirname(abs), { recursive: true });
+    resolveIn(this.root, rel);
+    writeFileSync(abs, data);
   }
 
   /** Writes a set of files, all or none, against the limits. */
