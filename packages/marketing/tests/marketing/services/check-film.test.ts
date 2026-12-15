@@ -152,6 +152,17 @@ describe("site_check film", () => {
     expect(gpuCheck(a).status).toBe("FAIL");
   });
 
+  it("refuses private and local hosts as references", async () => {
+    const { p, asks } = port();
+    const { env } = await rig(p);
+    const a = ask(await marketingToolCheck(env, { preview: "pv_abc1",
+      film: { references: ["https://127.0.0.1/", "https://[::1]/",
+        "https://169.254.169.254/"] } }));
+    expect(asks).toHaveLength(2);
+    expect(a.output.notes.filter((n: string) => /refused/.test(n)))
+      .toHaveLength(3);
+  });
+
   it("turns a throwing port into a note, never an error", async () => {
     const { p } = port(undefined, { film: async () => {
       throw new Error("studio down\nstack"); } });

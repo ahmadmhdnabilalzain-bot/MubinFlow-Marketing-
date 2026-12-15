@@ -5,7 +5,7 @@
 // throws: every failure becomes a note and a FAIL `film-gpu`, so the
 // checks already made are never lost. What the port answers is data.
 import {
-  MARKETING_FILM_CHECK_ID, MARKETING_FILM_LIMITS,
+  MARKETING_FILM_CHECK_ID, MARKETING_FILM_LIMITS, marketingSiteAddressCheck,
   type MarketingSiteCheck, type MarketingSiteCheckFilm,
 } from "@payroll/contract";
 import type { MarketingFilmPort } from "../ports";
@@ -28,13 +28,13 @@ export type FilmStage = { films: MarketingSiteCheckFilm[];
 type Job = { target: "page" | "reference"; address: string;
   site?: Uint8Array; url?: string; width: number; height: number };
 
-/** A reference must be a public https page: no login in the address. */
+/** A reference must be a public https page: no login, no private,
+ * local or IP-literal-to-private host (the contract's address rule).
+ * The studio must still enforce the same on every redirect. */
 export function marketingFilmReference(r: string): string | null {
-  try {
-    const u = new URL(r);
-    if (u.protocol !== "https:" || u.username || u.password) return null;
-    return u.hostname ? u.href.slice(0, 2000) : null;
-  } catch { return null; }
+  const a = marketingSiteAddressCheck(r);
+  if (!a.ok || !a.url.startsWith("https:")) return null;
+  return a.url.slice(0, 2000);
 }
 
 const noFilm = (note: string): FilmStage => ({ films: [], notes: [note],
