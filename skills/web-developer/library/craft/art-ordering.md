@@ -79,7 +79,10 @@ also what decides the page's grade ([grading](study-set.md)).
 2. Render stills with `media_render` route `shot`, mode `stills`
    first, then `draft`, then `final`. A render that is a film goes in
    as a muted looping video with a poster.
-3. Export the glb as [Blender export](cap-blender-export.md) says:
+3. To get the glb itself, call `media_render` route `shot` with mode
+   `model`: it exports an authored .glb, the way you make an
+   agency-scale 3D asset. Then optimise it as
+   [Blender export](cap-blender-export.md) says:
    meshopt, webp textures, a weight you wrote down. A model that
    turns on the page is a glb or gltf; a render is not one.
 4. Keep the glb path: the build record's `grade.authored3d` names it

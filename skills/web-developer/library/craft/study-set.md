@@ -26,7 +26,8 @@ Every build states its grade in the `landing-page-build` record:
   pack, and the Web Audio recipes for sound.
 - **agency-scale** is allowed only when real authored 3D assets exist:
   at least one glb or gltf model, made in the Blender starter or
-  supplied by the client, listed in `authored3d` with its file
+  supplied by the client (`media_render` route `shot`, mode `model`,
+  exports one), listed in `authored3d` with its file
   reference (ending .glb or .gltf) and what it is.
 - A render, a video of 3D, a generated picture of an object or a
   CSS trick is not an authored 3D asset. The grade stays weekend.
