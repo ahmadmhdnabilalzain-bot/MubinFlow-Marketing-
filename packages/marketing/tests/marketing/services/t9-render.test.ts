@@ -10,7 +10,7 @@ describe("media_render: who may call, and when", () => {
     expect(a.ok).toBe(true);
     expect(a.output.asData).toBe(true);
     expect(a.output.frames.map((f: any) => f.atMs)).toEqual([0, 1000]);
-    expect(a.output.left).toEqual({ stills: 5, draft: 3, final: 2 });
+    expect(a.output.left).toEqual({ stills: 5, draft: 3, final: 2, model: 3 });
     expect(a.output.notice).toMatch(/not checked/);
   });
   it("lets the maker of a design deliverable render too", async () => {
