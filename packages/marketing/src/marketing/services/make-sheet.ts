@@ -9,7 +9,7 @@ import type {
 import type { MakeRoute } from "./make-routes";
 
 const FORMAT = { image: "png", video: "mp4", voice: "mp3", music: "mp3",
-  sound: "mp3" } as const;
+  sound: "mp3", model: "glb" } as const;
 const JOBS = ["product-alone", "product-in-scene", "people", "food",
   "interior", "character-across-shots", "film-from-still",
   "film-from-words"];

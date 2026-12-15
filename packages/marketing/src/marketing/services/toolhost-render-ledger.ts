@@ -39,10 +39,11 @@ function bound(env: MarketingToolEnv): MarketingRenderLeft {
   return { ...MARKETING_RENDER_LIMITS.perTask, ...env.opts.renders };
 }
 
-// A model has no format of its own in the product's list yet; its
-// job is written as a still asset, and the file itself is a GLB.
+// A model is its own kind, and its file is a GLB.
 const FORMAT = { stills: "png", draft: "mp4", final: "mp4",
-  model: "png" } as const;
+  model: "glb" } as const;
+const KIND_OF = { stills: "image", draft: "video", final: "video",
+  model: "model" } as const;
 
 /** The job as first written: queued, before the service is asked. */
 function queued(env: MarketingToolEnv, i: MarketingMediaRenderInput,
@@ -53,8 +54,7 @@ function queued(env: MarketingToolEnv, i: MarketingMediaRenderInput,
   return { id: marketingKeyedId("render", run.client, i.piece, stepId),
   client: run.client, piece,
   step: "render" as const, stepId,
-  component: i.route, kind: i.mode === "stills" || i.mode === "model"
-    ? "image" as const : "video" as const, provider: "studio",
+  component: i.route, kind: KIND_OF[i.mode], provider: "studio",
   model: `studio-${i.route}`,
   requestSheet: source, asked: profile, rightSize: profile, attempt: 1,
   task: run.task.id, estimate: 0, state: "queued" as const,
