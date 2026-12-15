@@ -145,6 +145,8 @@ const TOOL_NOTE = {
   reply_send: 'reply under the signed `community-rules`',
   comment_moderate: 'hide or delete a comment under the signed rules',
   hour_to_post: 'read the hours to post on for a platform',
+  site_workspace: 'write, build and preview the files of your site task',
+  site_check: 'run the never-list and minimum-bar checks on a preview',
 };
 
 // The tools and acts only some roles may call, for this role.
@@ -155,6 +157,9 @@ function toolSection(id, callers) {
   for (const c of mine) {
     const key = c.act ? `${c.tool}:${c.act}` : c.tool;
     const act = c.act ? `, act ${code(c.act)}` : '';
+    if (TOOL_NOTE[key] === undefined) {
+      throw new Error(`no one-line note for tool ${key} in TOOL_NOTE`);
+    }
     lines.push(...bullet(`${code(c.tool)}${act}: ${TOOL_NOTE[key]}`));
   }
   return [...lines, ''];

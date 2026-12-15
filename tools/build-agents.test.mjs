@@ -633,6 +633,18 @@ test('a role lists the tools of its own', () => {
   assert.ok(!body.includes('`message_send`'));
 });
 
+test('a tool of its own with no note stops the build', () => {
+  const callers = [{ tool: 'no_such_tool', roles: ['aide'] }];
+  assert.throws(() => generate(fixture(), { ...CTX, callers }),
+    /no one-line note for tool no_such_tool/);
+});
+
+test('every real tool of its own renders a real line', () => {
+  const bad = realAgents().flatMap((p) => fs.readFileSync(p, 'utf8')
+    .split('\n').filter((l) => /^- `\w+`.*: undefined/.test(l)));
+  assert.deepEqual(bad, []);
+});
+
 test('the digest says work the reviewer asked to change goes back', () => {
   const body = generate(fixture(), CTX)['agents/aide/agent.md'];
   assert.match(body, /reviewed\s+and\s+asked\s+to\s+change\s+goes\s+back/);
