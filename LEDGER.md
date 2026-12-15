@@ -5553,3 +5553,30 @@ The owner's words are in
   ships an official interface; then it gets an adapter and a row.
 - **Owner, later**: "Ignore midjourney." Dropped: no route, no
   adapter, and the web developer's pack does not mention it.
+
+### 4jl. Hand-over to the other account; site build first (owner, 15 Dec)
+
+- **Owner**: once the running tasks are green and merged, finish the
+  hand-over for the next session on the owner's other account, with
+  nothing missing from what was discussed and not finished; include
+  the Runpod step for the Dockerfile; the other session starts
+  upgrading the website at once. On the 14 Dec site-v2 home: "3 out
+  of 10 ... I didn't see a website that people will be amazed when
+  they go in and they will feel like, oh, it seems like this
+  marketing agency is so capable and we want to work with."
+- **Decided**:
+  - The next lead's first task is a fresh mubinflow.ae home built by
+    the web-developer agent from its pack (brief
+    `docs/briefs/site-v3.md`), not a fix of site-v2 (4it, 4jd). Exam
+    3 (4ha) waits until the owner has seen it.
+  - The bar is the owner's reaction above: a visitor should think the
+    agency is highly capable. The build runs the forced review loop
+    (4ji, at least three rounds, GPU films beside reference films,
+    a quality-reviewer critique) and states its honest grade; it may
+    claim "agency-scale" only with real authored 3D files (4ji).
+  - The owner creates the Runpod Serverless endpoint from the
+    repository's Dockerfile (steps in `HANDOVER.md`) before the
+    build's first film; the lead runs the one-time volume setup and
+    one test picture and one test film inside the 8 USD GPU cap.
+  - Keys (Runpod, OpenAI, Google) reach the session only through
+    the secure credential form, never chat.
