@@ -5519,3 +5519,14 @@ The owner's words are in
   the Runpod Serverless endpoint for the GPU studio and short GPU
   sessions for review films, inside the 8 USD cap (4jf); each
   billable create still states its hourly price.
+
+### 4jj. Always the latest models (owner, 15 Dec)
+
+- **Owner**: "Nano banana 3 is already there. We always use the
+  latest models."
+- **Decided**: every route of `media_make` names the newest model its
+  provider serves that the platform has an adapter for. The people
+  picture route moves from Nano Banana 2.1 to Nano Banana 3; GPT
+  Image 2.6 stays the general picture route. When a provider ships a
+  newer model, its adapter, prices and route row are updated
+  together; an older adapter stays only as a fallback.

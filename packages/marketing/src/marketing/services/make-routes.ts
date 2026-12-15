@@ -27,8 +27,8 @@ export const MARKETING_MAKE_ROUTES: readonly MakeRoute[] = [
     model: "gpt-image-2.6-sunburst", makes: "image", dated: D,
     reason: "LEDGER 4bg: pictures go to the makers' own interfaces" },
   { kind: "picture", need: "people", provider: "google",
-    model: "gemini-nano-banana-2.1", makes: "image", dated: D,
-    reason: "LEDGER 4bg: the second direct picture adapter, for people" },
+    model: "gemini-nano-banana-3", makes: "image", dated: "2026-12-15",
+    reason: "LEDGER 4bg, 4jj: the latest Nano Banana, for people" },
   // The studio's own worker (engines/gpu-studio). Chosen only when a
   // plan asks for need "site-imagery"; every other need keeps its row.
   // Without the operator's studio configuration the adapter refuses
