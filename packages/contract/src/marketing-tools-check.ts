@@ -30,6 +30,22 @@ export const MARKETING_CHECK_LIMITS = {
   maxAddressChars: 2000,
 } as const;
 
+/** What the films of one check may be: sizes, length, and how many
+ * one task may make. The page is filmed at both sizes, each reference
+ * at the desktop size only. */
+export const MARKETING_FILM_LIMITS = {
+  /** Films one task may make, failed ones counted. */
+  perTask: 24,
+  maxReferences: 3,
+  seconds: 12,
+  frames: 8,
+  page: [{ width: 1440, height: 900 }, { width: 390, height: 844 }],
+  reference: { width: 1440, height: 900 },
+} as const;
+
+/** The check item that says the films were recorded on a real GPU. */
+export const MARKETING_FILM_CHECK_ID = "film-gpu";
+
 /** A preview the agent built, by id: never a free address. */
 export const MarketingPreviewId = z.string()
   .regex(/^pv_[a-z0-9]{4,64}$/);
@@ -52,6 +68,12 @@ export const MarketingSiteCheckInput = z.strictObject({
   lang: z.enum(["en", "ar"]).optional(),
   widths: z.array(Width).min(1).max(MARKETING_SITE_WIDTHS.length)
     .optional(),
+  /** Also film the page, and up to three public https references. */
+  film: z.strictObject({
+    references: z.array(z.string().min(8)
+      .max(MARKETING_CHECK_LIMITS.maxAddressChars))
+      .max(MARKETING_FILM_LIMITS.maxReferences).optional(),
+  }).optional(),
 }).refine((i) => (i.preview === undefined) !== (i.address === undefined), {
   message: "give a preview id or an address of the client's own site, "
     + "not both and not neither", path: ["preview"] })
@@ -96,6 +118,19 @@ export const MarketingSiteCheckPicture = z.strictObject({
 export const MarketingSiteCheckFrame = z.strictObject({
   width: Width, fromTop: count, ref: MarketingFileRef });
 
+/** One scroll film, kept as client files: the webm and its stills.
+ * `gpu` is false when the browser drew on a software renderer. */
+export const MarketingSiteCheckFilm = z.strictObject({
+  target: z.enum(["page", "reference"]),
+  address: marketingData(2000),
+  width: z.number().int().min(200).max(4000),
+  gpu: z.boolean(),
+  renderer: marketingData(200, 0),
+  ref: MarketingFileRef,
+  frames: z.array(MarketingFileRef).max(MARKETING_FILM_LIMITS.frames),
+});
+export type MarketingSiteCheckFilm = z.infer<typeof MarketingSiteCheckFilm>;
+
 /** What the checker answers. */
 export const MarketingSiteCheckOutput = z.strictObject({
   target: z.enum(["preview", "own-site"]),
@@ -105,6 +140,9 @@ export const MarketingSiteCheckOutput = z.strictObject({
   checks: z.array(MarketingSiteCheck).min(1).max(40),
   pictures: z.array(MarketingSiteCheckPicture).max(8),
   frames: z.array(MarketingSiteCheckFrame).max(8 * 4),
+  /** Scroll films, only when `film` was asked. */
+  films: z.array(MarketingSiteCheckFilm).max(2 + MARKETING_FILM_LIMITS
+    .maxReferences).optional(),
   /** Pictures left out (too heavy), said, never hidden. */
   notes: z.array(marketingData(300)).max(20),
 });
@@ -121,6 +159,8 @@ export const MarketingSiteCheckUse = z.strictObject({
   /** The preview id, or the address checked. */
   of: z.string().min(1).max(MARKETING_CHECK_LIMITS.maxAddressChars),
   at: Timestamp,
+  /** Films this check was allowed to make, counted against the task. */
+  films: count.optional(),
   ms: z.number().int().min(0).optional(),
 });
 export type MarketingSiteCheckUse = z.infer<typeof MarketingSiteCheckUse>;
