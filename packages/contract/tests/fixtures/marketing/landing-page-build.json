@@ -401,6 +401,19 @@
         "unit": "minutes"
       }
     },
+    "grade": {
+      "level": "weekend",
+      "premium": false,
+      "authored3d": []
+    },
+    "reviewLoop": {
+      "notApplicable": {
+        "$lines": [
+          "weekend grade, not premium; no scroll films",
+          "were reviewed."
+        ]
+      }
+    },
     "maintenance": {
       "owners": {
         "domain": "client",
