@@ -63,7 +63,7 @@ async function rig(film?: MarketingFilmPort) {
 }
 
 const REF = "https://award.example/";
-const gpuCheck = (a: { output: any }) => a.output.checks
+const gpuCheck = (a: { output?: any }) => a.output.checks
   .find((c: { id: string }) => c.id === "film-gpu");
 
 describe("site_check film", () => {
