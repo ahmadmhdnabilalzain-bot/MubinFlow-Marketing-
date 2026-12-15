@@ -46,7 +46,7 @@ export type MarketingToolReason = (typeof MARKETING_TOOL_REASONS)[number];
 /** The ports the tool host works through. */
 export type MarketingToolPorts = Pick<MarketingPorts,
   "store" | "clock" | "audit" | "notify" | "connector" | "files"
-  | "media" | "viewer" | "site" | "publicFigures" | "people">;
+  | "media" | "viewer" | "site" | "publicFigures" | "people" | "film">;
 
 /** What the host knows of a run, and the input never says. */
 export type MarketingToolRun = {

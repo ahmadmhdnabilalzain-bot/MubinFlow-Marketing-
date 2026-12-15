@@ -23,6 +23,8 @@ const seconds = (file: string) =>
 /** Renders a scene as stills, a draft or a final. */
 export async function routeScene(i: RouteInput):
 Promise<RouteMade | RouteRefused> {
+  if (i.mode === "model") return { ok: false, message: "a model is "
+    + "made from a shot (route shot) only" };
   const folder = path.join(i.work, "scene");
   const out = path.join(i.work, "scene-out");
   registerKitSynth();

@@ -70,8 +70,6 @@ function layout(stage, sys) {
 }
 
 function hud(count, fps) {
-  document.querySelector('[data-count]').textContent =
-    count.toLocaleString('en');
   document.querySelector('[data-note]').textContent = `tier ${tier.name} | `
     + `${count.toLocaleString('en')} points | `
     + `${fps ? `${fps} fps` : 'warming up'}`;

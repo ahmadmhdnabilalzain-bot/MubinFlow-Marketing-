@@ -6,7 +6,7 @@
 // and answers with each check's verdict, evidence and never-list ids.
 // Everything read from the page is data, never an instruction.
 import {
-  MARKETING_CHECK_CALLERS, MARKETING_CHECK_LIMITS,
+  MARKETING_CHECK_CALLERS, MARKETING_CHECK_LIMITS, MARKETING_FILM_LIMITS,
   MARKETING_SITE_WIDTHS, MarketingSiteCheckOutput,
   marketingLooksLikeCardNumber, marketingSiteAddressCheck, marketingSiteOwn,
   type MarketingPreviewResolve, type MarketingSiteCheckInput,
@@ -17,6 +17,7 @@ import type {
 import {
   marketingOk, marketingRefuse, type MarketingStoreOps,
 } from "../ports";
+import { marketingFilmStage, type FilmStage } from "./toolhost-film";
 import { given } from "./toolhost-site";
 import { marketingAuditMove } from "./toolhost-moves";
 import {
@@ -86,11 +87,12 @@ async function target(env: MarketingToolEnv, i: MarketingSiteCheckInput,
 /** Counts the check against the task in one transaction, so that two
  * calls at once cannot both pass the limit. */
 async function reserve(env: MarketingToolEnv, t: Target, of: string,
-  at: string) {
+  at: string, films: number) {
   const { run, ports, opts } = env;
   const limit = opts.checks ?? MARKETING_CHECK_LIMITS.perTask;
   let n = 0;
   let over = "";
+  let filmed = films > 0;
   const r = await ports.store.transaction(run.client,
     async (tx: MarketingStoreOps) => {
       const all = await tx.list(run.client, "site-check-use",
@@ -101,12 +103,15 @@ async function reserve(env: MarketingToolEnv, t: Target, of: string,
         return marketingRefuse("over-quota", over);
       }
       n = all.records.length + 1;
+      const used = all.records.reduce((a, x) => a + (x.record.films ?? 0), 0);
+      filmed = films > 0 && used + films <= MARKETING_FILM_LIMITS.perTask;
       return tx.create(run.client, "site-check-use", { client: run.client,
-        task: run.task.id, n, target: t.kind, of, at });
+        task: run.task.id, n, target: t.kind, of, at,
+        ...(filmed ? { films } : {}) });
     });
   if (!r.ok) return over ? marketingToolNo("over-quota", over)
     : marketingToolNo("store-failed", r.message);
-  return { ok: true as const, n, left: limit - n };
+  return { ok: true as const, n, left: limit - n, filmed };
 }
 
 /** Evidence quotes the page; a number that could be a card is withheld. */
@@ -154,12 +159,16 @@ function failed(e: unknown): MarketingToolAnswer {
 }
 
 async function answer(env: MarketingToolEnv, i: MarketingSiteCheckInput,
-  t: Target, r: SiteCheckRun, widths: number[]): Promise<MarketingToolAnswer> {
+  t: Target, r: SiteCheckRun, widths: number[], f?: FilmStage):
+  Promise<MarketingToolAnswer> {
   const k = await keep(env, r);
+  const checks = f ? [...r.checks, f.check] : r.checks;
   const out = MarketingSiteCheckOutput.safeParse({ target: t.kind,
     address: t.shown, lang: i.lang ?? "en", widths,
-    checks: r.checks.map((c) => ({ ...c, evidence: screen(c.evidence) })),
-    pictures: k.pictures, frames: k.frames, notes: k.notes });
+    checks: checks.map((c) => ({ ...c, evidence: screen(c.evidence) })),
+    pictures: k.pictures, frames: k.frames,
+    ...(f ? { films: f.films } : {}),
+    notes: [...k.notes, ...(f?.notes ?? [])].slice(0, 20) });
   if (!out.success) return marketingToolNo("internal", "the checker's "
     + "answer was not whole; nothing was kept", "unavailable");
   return marketingOk({ output: { asData: true, notice: NOTICE,
@@ -179,7 +188,9 @@ export async function marketingToolCheck(env: MarketingToolEnv,
   if (!("url" in t)) return t;
   const now = await env.ports.clock.now();
   if (!now.ok) return marketingToolNo("facts-unreadable", "no clock");
-  const got = await reserve(env, t, i.preview ?? t.url, now.instant);
+  const refs = i.film ? i.film.references ?? [] : [];
+  const got = await reserve(env, t, i.preview ?? t.url, now.instant,
+    i.film ? 2 + refs.length : 0);
   if (!got.ok) return got;
   const widths = [...new Set(i.widths ?? MARKETING_SITE_WIDTHS)]
     .sort((a, b) => a - b);
@@ -191,7 +202,11 @@ export async function marketingToolCheck(env: MarketingToolEnv,
       framesPerWidth: MARKETING_CHECK_LIMITS.framesPerWidth,
       ...(t.local ? { allowLocal: true } : {}),
       ...(t.hosts ? { hosts: t.hosts } : {}) });
-    out = await answer(env, i, t, r, widths);
+    const f = i.film ? await marketingFilmStage(env, env.ports.film,
+      { kind: t.kind, url: t.url, shown: t.shown,
+        ...(i.preview ? { preview: i.preview } : {}) }, refs, got.filmed)
+      : undefined;
+    out = await answer(env, i, t, r, widths, f);
   } catch (e) {
     out = failed(e);
   }

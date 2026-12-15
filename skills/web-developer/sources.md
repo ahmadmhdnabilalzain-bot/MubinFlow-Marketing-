@@ -7821,3 +7821,403 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - tier: P
 - supports: document.startViewTransition, update callback, finished
   promise, view-transition-name, root snapshot pseudo-elements
+## S41101
+- title: Family home page, studied for technique
+- publisher: Family (family.co site owner)
+- url: https://family.co
+- published: n.d.
+- retrieved: 2026-12-15
+- tier: X
+- supports: counted canvas 0, video tags 0, svg 92, img 74, keyframes 6
+
+## S41102
+- title: Money in Check home page, studied for technique
+- publisher: Money in Check (moneyincheck.org site owner)
+- url: https://moneyincheck.org
+- published: n.d.
+- retrieved: 2026-12-15
+- tier: X
+- supports: read bundle: 4 mp4 loops, webp stills, 3 keyframes, 3 fonts
+
+## S41103
+- title: Marble home page, studied for technique
+- publisher: Marble (withmarble.com site owner)
+- url: https://withmarble.com
+- published: n.d.
+- retrieved: 2026-12-15
+- tier: X
+- supports: counted 1 canvas, 3 video tags, 47 keyframes, 6 mp4 files
+
+## S41104
+- title: Hilos home page, studied for technique
+- publisher: Hilos (hilos.sh site owner)
+- url: https://hilos.sh
+- published: n.d.
+- retrieved: 2026-12-15
+- tier: X
+- supports: counted canvas 0, 1 video tag, 20 svg, 53 img, 27 portraits
+## S41105
+- title: Format podcasts page, studied for technique
+- publisher: Format
+- url: https://useformat.ai/podcasts
+- published: n.d.
+- retrieved: 2026-12-15
+- tier: X
+- supports: Counted 4 video tags, 3 mp4 loops, no canvas; seen in markup
+
+## S41106
+- title: Paul Kalkbrenner home page, studied for technique
+- publisher: Paul Kalkbrenner
+- url: https://www.paulkalkbrenner.net
+- published: n.d.
+- retrieved: 2026-12-15
+- tier: X
+- supports: Scripts listed (animation kit, smooth scroll); no canvas/video
+
+## S41107
+- title: Agentcard home page, studied for technique
+- publisher: Agentcard
+- url: https://www.agentcard.sh
+- published: n.d.
+- retrieved: 2026-12-15
+- tier: X
+- supports: 11 canvas tags; phone capture; gaze hero not seen
+
+## S41108
+- title: Max Milkin home page, studied for technique
+- publisher: Max Milkin
+- url: https://www.maxmilkin.com
+- published: n.d.
+- retrieved: 2026-12-15
+- tier: X
+- supports: Bundle has WebGL, shaders, scroll kit; phone capture
+
+## S41109
+- title: Teamwork Graph home page, studied for technique
+- publisher: Atlassian
+- url: https://teamworkgraph.com
+- published: n.d.
+- retrieved: 2026-12-15
+- tier: X
+- supports: Bundle has canvas, observers; page text; no capture
+## S41110
+- title: Locomotive Dynasty home page, studied for technique
+- publisher: Locomotive
+- url: https://six.locomotive.ca
+- published: n.d.
+- retrieved: 2026-12-15
+- tier: X
+- supports: Counted 5 video, 29 scroll attributes, 4 font files
+
+## S41111
+- title: Lando Norris home page, studied for technique
+- publisher: Lando Norris
+- url: https://landonorris.com
+- published: n.d.
+- retrieved: 2026-12-15
+- tier: X
+- supports: Counted 21 canvases, 12 Lenis hits, marquee blocks
+
+## S41112
+- title: Josh Comeau home page, studied for technique
+- publisher: Josh Comeau
+- url: https://joshwcomeau.com
+- published: n.d.
+- retrieved: 2026-12-15
+- tier: X
+- supports: Counted 45 SVG, 0 canvas, 0 video; spring string found
+
+## S41113
+- title: Jacquelyn Yakira home page, studied for technique
+- publisher: Jacquelyn Yakira
+- url: https://www.jacquelynyakira.com
+- published: n.d.
+- retrieved: 2026-12-15
+- tier: X
+- supports: Rendered text and bundle string counts, no canvas
+
+## S41114
+- title: Stripe home page, studied for technique
+- publisher: Stripe
+- url: https://stripe.com
+- published: n.d.
+- retrieved: 2026-12-15
+- tier: X
+- supports: Wave fallback images, WebGL gating messages, 1 canvas
+## S41115
+- title: Igloo Inc home page, studied for technique
+- publisher: Igloo Inc
+- url: https://igloo.inc
+- published: n.d.
+- retrieved: 2026-12-15
+- tier: X
+- supports: Counted Draco meshes, KTX2 textures, .ogg cues at load
+
+## S41116
+- title: Scale & Form home page, studied for technique
+- publisher: Scale & Form
+- url: https://scfo.de
+- published: n.d.
+- retrieved: 2026-12-15
+- tier: X
+- supports: Found knight.glb, logo.glb, HDR maps and bloom in code
+
+## S41117
+- title: Connected Earth home page, studied for technique
+- publisher: Connected Earth
+- url: https://www.connected.earth
+- published: n.d.
+- retrieved: 2026-12-15
+- tier: X
+- supports: Counted mp3 clips, one globe canvas, Web Audio calls
+
+## S41118
+- title: Active Theory home page, studied for technique
+- publisher: Active Theory
+- url: https://activetheory.net
+- published: n.d.
+- retrieved: 2026-12-15
+- tier: X
+- supports: Read script names and sizes; scene not seen (refused)
+
+## S41119
+- title: Bruno Simon home page, studied for technique
+- publisher: Bruno Simon
+- url: https://bruno-simon.com
+- published: n.d.
+- retrieved: 2026-12-15
+- tier: X
+- supports: Counted glb files and sizes; found Three, Rapier, Howler
+
+## S41120
+- title: Trionn home page, studied for technique
+- publisher: Trionn
+- url: https://trionn.com
+- published: n.d.
+- retrieved: 2026-12-15
+- tier: X
+- supports: Found Three shaders, scroll libs, mp4 and mp3 files
+## S41121
+- title: The best animated websites: 20 examples and why they work
+- publisher: Vanta
+- url: https://vanta.supply/articles/best-animated-websites
+- published: n.d.
+- retrieved: 2026-12-15
+- tier: X
+- supports: the list of 20 animated sites, grouped by what motion does,
+  with an effort grade for each
+## S41122
+- title: Firefox 159.0 release notes
+- publisher: Mozilla
+- url: https://www.mozilla.org/en-US/firefox/159.0/releasenotes/
+- published: 2026-10-27
+- retrieved: 2026-12-15
+- tier: P
+- supports: Lists scroll-driven animations under Web Platform; first offered
+  27 Oct 2026
+
+## S41123
+- title: @mdn/browser-compat-data 8.1.13 (data.json)
+- publisher: MDN Web Docs
+- url: https://www.npmjs.com/package/@mdn/browser-compat-data
+- published: n.d.
+- retrieved: 2026-12-15
+- tier: P
+- supports: Per-browser versions for animation-timeline, anchor, position-
+  area, interpolate-size, field-sizing, text-wrap, VideoDecoder, view-
+  transition; release dates
+
+## S41124
+- title: anchor-name
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/anchor-name
+- published: n.d.
+- retrieved: 2026-12-15
+- tier: P
+- supports: Baseline 2026 newly available since January 2026
+
+## S41125
+- title: position-area
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/position-area
+- published: n.d.
+- retrieved: 2026-12-15
+- tier: P
+- supports: Baseline 2026 newly available since January 2026; area keywords
+
+## S41126
+- title: interpolate-size
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/interpolate-size
+- published: n.d.
+- retrieved: 2026-12-15
+- tier: P
+- supports: Limited availability, not Baseline; allow-keywords value
+
+## S41127
+- title: field-sizing
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/field-sizing
+- published: n.d.
+- retrieved: 2026-12-15
+- tier: P
+- supports: Baseline 2026 newly available since June 2026; content value
+
+## S41128
+- title: text-wrap-style
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/text-wrap-style
+- published: n.d.
+- retrieved: 2026-12-15
+- tier: P
+- supports: Baseline 2024 newly available; balance and pretty
+
+## S41129
+- title: Spark LICENSE
+- publisher: World Labs Technologies, Inc.
+- url: https://raw.githubusercontent.com/sparkjsdev/spark/main/LICENSE
+- published: n.d.
+- retrieved: 2026-12-15
+- tier: P
+- supports: MIT licence text, copyright 2025
+
+## S41130
+- title: Spark README, package.json and performance guide
+- publisher: World Labs Technologies, Inc.
+- url: https://github.com/sparkjsdev/spark
+- published: n.d.
+- retrieved: 2026-12-15
+- tier: P
+- supports: Three.js peer 0.180 or later; formats; splat budgets by device;
+  maxStdDev; antialias
+
+## S41131
+- title: three.js GaussianSplat addon and docs
+- publisher: three.js authors
+- url: https://github.com/mrdoob/three.js/blob/dev/examples/jsm/objects/GaussianSplat.js
+- published: n.d.
+- retrieved: 2026-12-15
+- tier: P
+- supports: Addon needs WebGPURenderer; SPZ, SPLAT, KSPLAT, PLY loaders;
+  KHR_gaussian_splatting extension
+
+## S41132
+- title: spz: compressed Gaussian splat format
+- publisher: Niantic Labs
+- url: https://github.com/nianticlabs/spz
+- published: n.d.
+- retrieved: 2026-12-15
+- tier: P
+- supports: About 10x smaller than the matching ply
+
+## S41133
+- title: VideoDecoder
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/API/VideoDecoder
+- published: n.d.
+- retrieved: 2026-12-15
+- tier: P
+- supports: Limited availability; secure context only; decode, configure,
+  isConfigSupported
+
+## S41134
+- title: mp4box.js LICENSE
+- publisher: GPAC project
+- url: https://github.com/gpac/mp4box.js
+- published: n.d.
+- retrieved: 2026-12-15
+- tier: P
+- supports: BSD-style licence; MP4 demuxer for the browser
+
+## S41135
+- title: FLUX [dev] Non-Commercial License v2.0
+- publisher: Black Forest Labs
+- url: https://github.com/black-forest-labs/flux2/blob/main/model_licenses/LICENSE-FLUX-DEV
+- published: n.d.
+- retrieved: 2026-12-15
+- tier: P
+- supports: Non-commercial purposes only; revenue-generating use excluded;
+  outputs clause
+
+## S41136
+- title: FLUX.2 README
+- publisher: Black Forest Labs
+- url: https://github.com/black-forest-labs/flux2
+- published: n.d.
+- retrieved: 2026-12-15
+- tier: P
+- supports: Table of licences: klein 4B Apache 2.0; 9B and dev non-commercial
+
+## S41137
+- title: RMBG-2.0 model card
+- publisher: BRIA AI
+- url: https://huggingface.co/briaai/RMBG-2.0
+- published: n.d.
+- retrieved: 2026-12-15
+- tier: P
+- supports: CC BY-NC 4.0 weights; commercial use by agreement or API
+
+## S41138
+- title: Stability AI licence and FAQ
+- publisher: Stability AI
+- url: https://stability.ai/license
+- published: n.d.
+- retrieved: 2026-12-15
+- tier: P
+- supports: Community licence free under USD 1M annual revenue; enterprise above
+
+## S41139
+- title: Tencent Hunyuan 3D 2.0 Community License
+- publisher: Tencent
+- url: https://github.com/Tencent-Hunyuan/Hunyuan3D-2/blob/main/LICENSE
+- published: 2025-01-21
+- retrieved: 2026-12-15
+- tier: P
+- supports: Territory excludes EU, UK, South Korea; 1 million MAU clause
+
+## S41140
+- title: Tencent Hunyuan 3D 2.1 Community License
+- publisher: Tencent
+- url: https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1/blob/main/LICENSE
+- published: 2025-06-13
+- retrieved: 2026-12-15
+- tier: P
+- supports: Same territory exclusion
+
+## S41141
+- title: LTX-2 Community License Agreement
+- publisher: Lightricks
+- url: https://github.com/Lightricks/LTX-2/blob/main/LICENSE-2
+- published: 2026-01-05
+- retrieved: 2026-12-15
+- tier: P
+- supports: USD 10M annual revenue needs a paid licence; affiliates counted;
+  use restrictions
+
+## S41142
+- title: Readex Pro (Google Fonts metadata and OFL.txt)
+- publisher: Google Fonts and The Readex Pro Project Authors
+- url: https://github.com/google/fonts/tree/main/ofl/readexpro
+- published: n.d.
+- retrieved: 2026-12-15
+- tier: P
+- supports: OFL; Arabic and Latin; axes HEXP and wght 160 to 700; Reserved
+  Font Name
+
+## S41143
+- title: Almarai (Google Fonts metadata)
+- publisher: Google Fonts
+- url: https://github.com/google/fonts/tree/main/ofl/almarai
+- published: n.d.
+- retrieved: 2026-12-15
+- tier: P
+- supports: OFL; Arabic and Latin; static weights 300, 400, 700, 800
+
+## S41144
+- title: Vazirmatn (OFL.txt, README, Google Fonts metadata)
+- publisher: Saber Rastikerdar
+- url: https://github.com/rastikerdar/vazirmatn
+- published: n.d.
+- retrieved: 2026-12-15
+- tier: P
+- supports: OFL 1.1; described as a Persian and Arabic font; wght 100 to 900

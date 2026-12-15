@@ -10,8 +10,10 @@ export {
 } from "./docker-runner";
 export { FakeRunner, plainSite } from "./fake-runner";
 export {
-  JOB_SECONDS, WORKSPACE_LIMITS, type TaskLimits,
+  DEFAULT_IMPORTS, JOB_SECONDS, WORKSPACE_LIMITS, type TaskLimits,
 } from "./limits";
+export { packSite, type PackReply } from "./pack-preview";
+export { tarOf, type TarFile } from "./tar";
 export { previewServer, type PreviewServer } from "./preview-server";
 export { PreviewStore, type PreviewStoreConfig } from "./previews";
 export {

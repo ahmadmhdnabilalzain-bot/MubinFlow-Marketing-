@@ -31,6 +31,7 @@ import {
 } from "./capabilities";
 import { hostClock, type HostClock } from "./clock";
 import { openClient } from "./open-client";
+import { filmPart } from "./film-part";
 import { workspacePart } from "./workspace-part";
 import { parseWorkspaceConfig } from "./workspace-config";
 import { toolParts } from "./tool-parts";
@@ -289,6 +290,9 @@ async function core(config: HostConfig, d: Ctx, db: SqlRunner,
   const ws = workspacePart(config.workspace
     ?? parseWorkspaceConfig(undefined),
   { ...(d.root ? { root: d.root } : {}) });
+  const film = filmPart({ config, vault, parts, workspace: ws,
+    ...(d.http?.media ? { http: d.http.media } : {}) });
+  if (film) ports.film = film;
   const queue = buildQueue({ config, db, ports, cap: pg.capabilities,
     tools: { ...toolParts(config, d, db, ports, pg, vendors),
       ...(ws ? { workspace: ws.host } : {}) },

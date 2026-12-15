@@ -1,0 +1,164 @@
+// Scroll films from our own RunPod Serverless worker
+// (`engines/gpu-studio`, job kind "site-film"). Same endpoint, key and
+// polling rules as the picture client (`runpod-studio.ts`): POST
+// /run once and never again, GET /status/{id} with a growing wait,
+// POST /cancel/{id} when the wait runs out. RunPod's docs
+// (serverless/endpoints/send-requests, serverless/workers/
+// handler-functions "Payload limits"): 10 MB for /run, so the worker
+// keeps its answer under 9 MB of base64 and refuses in words past it.
+// The endpoint id and the key are the host's; nothing here reads the
+// environment. Costs are not computed here: the host's money check
+// runs before this is called.
+import type { Http } from "./types";
+
+const BASE = "https://api.runpod.ai/v2";
+const END = ["COMPLETED", "FAILED", "CANCELLED", "TIMED_OUT"];
+const MAX_SITE = 8_000_000;
+const RANGE = { width: [320, 2560], height: [480, 1600],
+  seconds: [4, 20], frames: [4, 12] } as const;
+
+export type FilmAsk = { site?: Uint8Array | undefined;
+  url?: string | undefined; width: number;
+  height: number; seconds: number; frames: number };
+export type FilmCode = "not-configured" | "too-big" | "refused"
+  | "failed";
+export type FilmAnswer =
+  | { ok: true; video: Uint8Array; frames: Uint8Array[];
+    renderer: string; gpu: boolean; seconds: number }
+  | { ok: false; code: FilmCode; message: string };
+export type FilmDeps = {
+  endpointId?: string | undefined; key?: string | undefined; http: Http;
+  sleep?: (ms: number) => Promise<void>;
+  /** Most milliseconds to wait for the film; 600,000 if unset. */
+  maxWaitMs?: number;
+};
+
+const no = (code: FilmCode, message: string): FilmAnswer =>
+  ({ ok: false, code, message });
+const text = (b: Uint8Array) => new TextDecoder().decode(b);
+const json = (b: Uint8Array): any => {
+  try { return JSON.parse(text(b)); } catch { return null; }
+};
+
+/** The words that say why an ask is refused before anything is sent. */
+export function askProblem(a: FilmAsk): FilmAnswer | undefined {
+  if ((a.site === undefined) === (a.url === undefined)) return no(
+    "refused", "give exactly one of a built site or a page address");
+  if (a.site && (a.site.length === 0 || a.site.length > MAX_SITE)) {
+    return no(a.site.length ? "too-big" : "refused", a.site.length
+      ? "the built site is over 8 MB" : "the built site is empty");
+  }
+  if (a.url !== undefined && !/^https:\/\/[^\s]{1,2000}$/.test(a.url)) {
+    return no("refused", "the page address must be https");
+  }
+  for (const k of ["width", "height", "seconds", "frames"] as const) {
+    const [lo, hi] = RANGE[k];
+    if (!Number.isInteger(a[k]) || a[k] < lo || a[k] > hi) {
+      return no("refused", `${k} must be a whole number from ${lo} `
+        + `to ${hi}`);
+    }
+  }
+  return undefined;
+}
+
+/** The worker's job input for an ask. */
+export function filmInput(a: FilmAsk): object {
+  return { kind: "site-film",
+    ...(a.site ? { site_b64: Buffer.from(a.site).toString("base64") }
+      : { url: a.url }),
+    width: a.width, height: a.height, seconds: a.seconds,
+    frames: a.frames };
+}
+
+const head = (k: string) => ({ authorization: `Bearer ${k}`,
+  "content-type": "application/json" });
+const scrub = (s: string, key: string) => key ? s.split(key)
+  .join("[key]") : s;
+
+/** The worker's refusal words mapped to a code. */
+export function codeOf(words: string): FilmCode {
+  if (/answer limit|over 8 MB|too big/i.test(words)) return "too-big";
+  return /^refused: /.test(words) ? "refused" : "failed";
+}
+
+async function get(d: FilmDeps, key: string, url: string) {
+  let last = "";
+  for (let i = 0; i < 3; i++) {
+    try {
+      const r = await d.http({ method: "GET", url, headers: head(key) });
+      if (r.status < 500) return r;
+      last = `HTTP ${r.status}`;
+    } catch (e) { last = String((e as Error)?.message ?? e); }
+    await (d.sleep ?? ((ms) => new Promise((x) => setTimeout(x, ms))))(
+      500 * 2 ** i);
+  }
+  throw new Error(last);
+}
+
+async function waitFor(d: FilmDeps, key: string, base: string,
+  id: string): Promise<any | FilmAnswer> {
+  const sleep = d.sleep ?? ((ms) => new Promise((r) => setTimeout(r, ms)));
+  let spent = 0, gap = 1000;
+  for (;;) {
+    let r;
+    try { r = await get(d, key, `${base}/status/${id}`); } catch (e) {
+      return no("failed", scrub(`runpod film ${id}: status unreadable `
+        + `(${(e as Error).message})`, key));
+    }
+    const j = json(r.body);
+    if (r.status >= 400 || !j) return no("failed",
+      `runpod film ${id}: status answered HTTP ${r.status}`);
+    if (END.includes(j.status)) return j;
+    if (spent >= (d.maxWaitMs ?? 600_000)) {
+      await d.http({ method: "POST", url: `${base}/cancel/${id}`,
+        headers: head(key) }).catch(() => undefined);
+      return no("failed", `runpod film ${id} did not finish in time `
+        + "and was cancelled; the time it ran may be charged");
+    }
+    await sleep(gap); spent += gap; gap = Math.min(gap * 2, 8000);
+  }
+}
+
+function answerOf(s: any, id: string, key: string): FilmAnswer {
+  const o = s.output;
+  if (s.status === "COMPLETED" && o?.ok && typeof o.video_b64 === "string"
+    && Array.isArray(o.frames_b64)) {
+    return { ok: true,
+      video: new Uint8Array(Buffer.from(o.video_b64, "base64")),
+      frames: o.frames_b64.map((f: string) =>
+        new Uint8Array(Buffer.from(f, "base64"))),
+      renderer: String(o.renderer ?? ""), gpu: o.gpu === true,
+      seconds: Number(o.seconds) };
+  }
+  const words = scrub(String(o?.error ?? s.error ?? s.status), key)
+    .slice(0, 400);
+  return no(codeOf(words), `runpod film ${id} ended ${s.status}: ${words}`);
+}
+
+/** Films a built site or a public page on the GPU studio. */
+export async function filmSite(ask: FilmAsk, deps: FilmDeps):
+Promise<FilmAnswer> {
+  if (!deps.endpointId || !deps.key) return no("not-configured",
+    "the GPU studio endpoint or key is not set");
+  const problem = askProblem(ask);
+  if (problem) return problem;
+  const base = `${BASE}/${deps.endpointId}`;
+  let sub;
+  try {
+    sub = await deps.http({ method: "POST", url: `${base}/run`,
+      headers: head(deps.key), body: JSON.stringify({
+        input: filmInput(ask), policy: { executionTimeout: 600_000,
+          ttl: 1_800_000 } }) });
+  } catch (e) {
+    return no("failed", scrub("runpod film: the submit went out and no "
+      + `answer came; it may have been accepted (${
+        (e as Error)?.message ?? e})`, deps.key));
+  }
+  if (sub.status === 401 || sub.status === 403) return no("refused",
+    "runpod did not accept the key");
+  const j = json(sub.body);
+  if (sub.status > 299 || !j?.id) return no("failed",
+    `runpod film: the submit answered HTTP ${sub.status}`);
+  const done = await waitFor(deps, deps.key, base, String(j.id));
+  return "ok" in done ? done : answerOf(done, String(j.id), deps.key);
+}

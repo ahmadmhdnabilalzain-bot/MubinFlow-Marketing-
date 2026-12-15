@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
-  MARKETING_CHECK_CALLERS, MARKETING_SITE_WIDTHS, MarketingSiteCheckInput,
+  MARKETING_CHECK_CALLERS, MARKETING_FILM_LIMITS, MARKETING_SITE_WIDTHS,
+  MarketingSiteCheckFilm, MarketingSiteCheckInput, MarketingSiteCheckOutput,
   MarketingSiteLookInput, MarketingWebCaptureInput,
 } from "../src";
 
@@ -66,5 +67,41 @@ describe("widths on web_capture and site_look", () => {
       widths: [768] }).success).toBe(true);
     expect(MarketingSiteLookInput.safeParse({ address: a, view: "desktop",
       widths: [100] }).success).toBe(false);
+  });
+});
+
+describe("site_check film", () => {
+  const ok = (film: unknown) => MarketingSiteCheckInput.safeParse(
+    { preview: "pv_abc1", film }).success;
+
+  it("takes none, or up to three references", () => {
+    expect(ok({})).toBe(true);
+    expect(ok({ references: ["https://a.example/"] })).toBe(true);
+    const four = Array.from({ length: 4 }, (_, k) =>
+      `https://r${k}.example/`);
+    expect(ok({ references: four })).toBe(false);
+    expect(ok({ references: four.slice(0, 3) })).toBe(true);
+    expect(ok({ extra: 1 })).toBe(false);
+  });
+
+  it("keeps 24 films a task, 12 seconds and 8 frames", () => {
+    expect(MARKETING_FILM_LIMITS).toMatchObject({ perTask: 24,
+      seconds: 12, frames: 8 });
+  });
+
+  it("describes a film as a webm ref, its stills and the renderer", () => {
+    const film = { target: "page", address: "pv_abc1/", width: 1440,
+      gpu: true, renderer: "NVIDIA", ref: "evidence/a.webm",
+      frames: ["evidence/a1.jpeg"] };
+    expect(MarketingSiteCheckFilm.safeParse(film).success).toBe(true);
+    expect(MarketingSiteCheckFilm.safeParse({ ...film, gpu: "yes" })
+      .success).toBe(false);
+    expect(MarketingSiteCheckFilm.safeParse({ ...film,
+      ref: "/etc/passwd" }).success).toBe(false);
+    const out = MarketingSiteCheckOutput.safeParse({ target: "preview",
+      address: "pv_abc1/", lang: "en", widths: [375],
+      checks: [{ id: "film-gpu", status: "PASS", evidence: "ok",
+        never: [] }], pictures: [], frames: [], films: [film], notes: [] });
+    expect(out.success).toBe(true);
   });
 });

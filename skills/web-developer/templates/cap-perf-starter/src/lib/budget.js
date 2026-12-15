@@ -4,7 +4,7 @@
 export function createBudget(stage, tier, opts = {}) {
   const o = { targetMs: 1000 / 60, slack: 1.3, window: 30, upWindow: 120,
     down: 0.85, up: 1.08, floor: 0.75, ...opts };
-  const max = Math.max(o.floor, stage.dpr);
+  const max = Math.max(o.floor, stage.max ?? stage.dpr);
   let dts = [], calm = 0, flaps = 0, locked = false, lastDir = 0;
   const trace = [];
   const apply = (v, why) => {

@@ -1,4 +1,5 @@
 """Job validation tests. No GPU, no network."""
+import base64
 import unittest
 
 from studio_jobs import JobError, round16, validate
@@ -112,3 +113,80 @@ class PathArgs(unittest.TestCase):
                     "--o{work}=1"):
             with self.assertRaises(JobError, msg=bad):
                 validate(blend(args=[bad]))
+
+
+def pub(host, port=443):
+    return [(2, 1, 6, "", ("93.184.216.34", port))]
+
+
+def priv(host, port=443):
+    return [(2, 1, 6, "", ("10.0.0.5", port))]
+
+
+def film(**o):
+    return {"kind": "site-film", "width": 1440, "height": 900,
+            "seconds": 10, "frames": 6, **o}
+
+
+class SiteFilmJobs(unittest.TestCase):
+    def good(self, **o):
+        return validate(film(url="https://example.com/", **o), pub)
+
+    def test_url_job(self):
+        j = self.good()
+        self.assertEqual((j["kind"], j["site"], j["url"]),
+                         ("site-film", None, "https://example.com/"))
+        self.assertEqual((j["width"], j["frames"]), (1440, 6))
+
+    def test_site_job_decodes(self):
+        b = base64.b64encode(b"tar bytes").decode()
+        j = validate(film(site_b64=b), pub)
+        self.assertEqual((j["site"], j["url"]), (b"tar bytes", None))
+
+    def test_exactly_one_source(self):
+        b = base64.b64encode(b"x").decode()
+        for bad in (film(), film(site_b64=b, url="https://e.com/")):
+            with self.assertRaises(JobError):
+                validate(bad, pub)
+
+    def test_url_rules(self):
+        for bad in ("http://example.com/", "https://u:p@example.com/",
+                    "https://example.com:8443/", "ftp://example.com/",
+                    "https://", 7, "https://a b/"):
+            with self.assertRaises(JobError, msg=str(bad)):
+                validate(film(url=bad), pub)
+
+    def test_url_must_resolve_public(self):
+        with self.assertRaises(JobError):
+            validate(film(url="https://intranet.example/"), priv)
+        def boom(*a):
+            raise OSError("no dns")
+        with self.assertRaises(JobError):
+            validate(film(url="https://nowhere.example/"), boom)
+
+    def test_ranges(self):
+        for k, bad in (("width", 319), ("width", 2561), ("height", 479),
+                       ("height", 1601), ("seconds", 3),
+                       ("seconds", 21), ("frames", 3), ("frames", 13),
+                       ("frames", "6"), ("seconds", True)):
+            with self.assertRaises(JobError, msg=f"{k}={bad}"):
+                self.good(**{k: bad})
+        self.good(width=320, height=480, seconds=4, frames=4)
+        self.good(width=2560, height=1600, seconds=20, frames=12)
+
+    def test_missing_size_is_refused(self):
+        with self.assertRaises(JobError):
+            validate({"kind": "site-film", "url": "https://e.com/"}, pub)
+
+    def test_site_size_and_base64(self):
+        big = base64.b64encode(b"x" * 8_000_001).decode()
+        for bad in (big, "!!!not base64", "", 5):
+            with self.assertRaises(JobError):
+                validate(film(site_b64=bad), pub)
+        ok = base64.b64encode(b"x" * 8_000_000).decode()
+        self.assertEqual(len(validate(film(site_b64=ok), pub)["site"]),
+                         8_000_000)
+
+    def test_unknown_field(self):
+        with self.assertRaises(JobError):
+            self.good(put_urls={})

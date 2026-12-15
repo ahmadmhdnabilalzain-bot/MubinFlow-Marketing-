@@ -1047,7 +1047,13 @@ export const MARKETING_LIFECYCLE = {
   },
   "generation-plan": {
     stage: "production",
-    needs: [{ artifact: "production-plan", status: "signed-off" }],
+    needs: [
+      {
+        artifact: "production-plan",
+        status: "signed-off",
+        anyOf: [{ artifact: "landing-page-build", status: "draft" }],
+      },
+    ],
     needsWhen: [
       {
         artifact: "arabic-brand-sheet",
@@ -1656,7 +1662,14 @@ export const MARKETING_PIECE_STARTS_WHEN = {
 /** What a document that has reached a status starts, by its key. */
 export const MARKETING_STARTS_ON = {
   "landing-page-build": [{ when: "submitted", starts: ["qa-report"] }],
-  "landing-page-spec": [{ when: "signed-off", starts: ["landing-page-build"] }],
+  "landing-page-spec": [
+    { when: "signed-off", starts: ["landing-page-build"] },
+    {
+      when: "signed-off",
+      starts: ["generation-plan"],
+      declares: { path: ["firstScreen", "declares"], is: "piece-is-generated" },
+    },
+  ],
   "lifecycle-map": [
     {
       when: "signed-off",

@@ -20,6 +20,10 @@ export const WORKSPACE_LIMITS = {
   maxLogChars: 6_000,
   /** The most files `list` names. */
   maxListed: 500,
+  /** One file brought in by `import`. */
+  maxImportBytes: 25_000_000,
+  /** The gzip tar `packPreview` may answer. */
+  maxPackBytes: 8_000_000,
 } as const;
 
 export type WorkspaceLimits = { -readonly [K in keyof typeof
@@ -27,7 +31,10 @@ export type WorkspaceLimits = { -readonly [K in keyof typeof
 
 /** What one task may do: counted by the workspace, failed ones too. */
 export type TaskLimits = { calls: number; builds: number;
-  installs: number; previews: number };
+  installs: number; previews: number; imports?: number };
+
+/** Imports a task may make when its limits name none. */
+export const DEFAULT_IMPORTS = 60;
 
 /** Seconds a job may run, by phase. */
 export const JOB_SECONDS = { install: 300, ci: 300, build: 240 } as const;

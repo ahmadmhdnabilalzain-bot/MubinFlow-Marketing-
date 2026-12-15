@@ -130,19 +130,19 @@ Playbooks, one per job:
   number missing", "hold the clean ones", "cannot place the attempt");
   "disagree", "known failure", "bleed" (readers disagree).
 - [Label the piece](playbooks/label-the-piece.md): an AI tool touched it.
-- [Hook and journey](playbooks/hook-and-journey.md): opening, promise,
-  action, results.
+  [Hook and journey](playbooks/hook-and-journey.md): opening to results.
 - [Contact points](playbooks/check-contact-points.md): phone, URL,
   handle, QR code.
 - [Review a website](playbooks/review-a-website.md): any site, landing
   page or app interface, ours included.
   [Blind comparison](playbooks/run-a-blind-comparison.md): leaders.
-- [Cinema frames](playbooks/review-cinema-frames.md): a big screen.
-  [Look-alikes](playbooks/search-for-look-alikes.md): a near mark.
+- [Cinema](playbooks/review-cinema-frames.md): a big screen;
+  [look-alikes](playbooks/search-for-look-alikes.md): a near mark.
 - [Under a deadline](playbooks/review-under-deadline.md): big lots, and
   after a re-render ("one fix and a re-render", "only the end card
   changed", "last-minute change"): re-measure the whole file.
 - [Beat the field](playbooks/beat-the-field-side-by-side.md): beside rivals.
+- [Scroll films](library/film-review/side-by-side-films.md): vs references.
 
 Frameworks, by topic:
 - [Critique](frameworks/the-critique.md): director's questions, then checks.

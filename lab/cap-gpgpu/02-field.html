@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Instanced field</title>
+<title>Cones that lean away</title>
 <link rel="stylesheet" href="/src/style.css">
 </head>
 <body>
@@ -15,12 +15,11 @@
 </picture>
 <canvas class="stage" id="c" aria-hidden="true"></canvas>
 <div class="scrim"></div>
-<div class="copy">
-  <div class="tag">02 / Instanced field</div>
-  <h1><span data-count>14,400</span> lit objects, one draw call.</h1>
-  <p>Each cone reads its own spring state from a texture, tilts away
-    from the pointer and settles back. Real lights, real shading.</p>
-</div>
+<main class="copy">
+  <h1>Cones that lean away.</h1>
+  <p>Move the pointer across the field. Each cone tilts away from it,
+    then springs back into line.</p>
+</main>
 <div class="hud" data-note></div>
 <script type="module" src="/src/demos/02-field.js"></script>
 </body>

@@ -62,7 +62,7 @@ export async function text(n, lines, width, seed = 3) {
   ctx.font = `800 ${size}px system-ui, "Helvetica Neue", Arial, sans-serif`;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillStyle = '#fff';
+  ctx.fillStyle = '#f4efe6';
   lines.forEach((ln, i) => ctx.fillText(ln, 700, 20 + size * 0.55
     + i * size * 1.05));
   const widest = Math.max(...lines.map((l) => ctx.measureText(l).width));

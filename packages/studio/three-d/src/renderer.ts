@@ -1,6 +1,7 @@
 // One interface for both engines: a shot description in, a numbered
 // PNG sequence (RGBA) out.
 import type { Tracks } from "./compile";
+import type { ModelResult } from "./glb";
 import type { ShotInput } from "./schema";
 
 export interface RenderOptions {
@@ -34,6 +35,9 @@ export interface ShotRenderer {
   readonly name: "blender" | "three";
   available(): Promise<Availability>;
   render(shot: ShotInput, opts: RenderOptions): Promise<RenderResult>;
+  /** The shot as a GLB (`model.glb`, `model.json`) in `outDir`, where
+   * the engine can: absent when it has no model path. */
+  model?(shot: ShotInput, outDir: string): Promise<ModelResult>;
 }
 
 export const framePath = (dir: string, n: number) =>

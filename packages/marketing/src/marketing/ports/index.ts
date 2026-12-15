@@ -11,6 +11,7 @@ export * from "./store";
 export * from "./identity";
 export * from "./audit";
 export * from "./files";
+export * from "./film";
 export * from "./secrets";
 export * from "./notify";
 export * from "./clock";

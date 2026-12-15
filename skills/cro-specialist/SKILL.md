@@ -211,7 +211,7 @@ Templates:
 - [cro-audit](templates/cro-audit.md): read before writing it.
 - [experiment-plan](templates/experiment-plan.md): read before writing it.
 - [landing-page-spec](templates/landing-page-spec.md): read before
-  writing it.
+  writing it; set `piece-is-generated` for made pictures.
 - [assessment-conversion](templates/assessment-conversion.md): read before
   writing it.
 

@@ -1,12 +1,24 @@
 # Craft: layout, type and motion recipes
 
-Verified: 2026-12-14
+Verified: 2026-12-15
 
 Working recipes, each built as a demo page and measured against
 eight live showcase sites. Read the
 recipe for the problem in front of you; each ends with its phone and
 right-to-left version. Never copy a named site's code, design or
 assets: these record technique only. [S39115][S39210]
+
+## Premium pages: art, review, study
+
+- [Art ordering](art-ordering.md): read before a slot needs a picture,
+  loop, texture, model or sound; `site_workspace` import.
+- [Review loop](review-loop.md): read for a premium page; films,
+  references, critique, three rounds, the `reviewLoop` record.
+- [Study set](study-set.md): read for the 20 award-level sites, the
+  grade rule (weekend or agency-scale), and which to use as references;
+  entries: [art-led](study-set-art.md),
+  [type and idea](study-set-type.md),
+  [shader, 3D, engine](study-set-3d.md).
 
 ## Layout
 
@@ -30,6 +42,11 @@ assets: these record technique only. [S39115][S39210]
   scrub, hand-off and reduced motion.
 - [Techniques](layout-techniques.md): read for diagonal wipes, ground
   colour per chapter, grain over mesh, draggable cards.
+
+- [Anchor positioning](css-anchor-positioning.md): read when a tooltip,
+  menu or mega-nav must sit beside its trigger with no library.
+- [Sizing and text wrap](css-sizing-text.md): read for height to
+  `auto`, a growing textarea, balanced headlines; support and fallback.
 
 ## Arabic
 
@@ -67,6 +84,10 @@ media [S39218][S39219][S39220]. Decide live or baked first.
   passes and load order by device.
 - [Showcase patterns](3d-showcase-patterns.md): read for fanned cards,
   spring books, a wire sphere, frosted panels or clay stills.
+- [Gaussian splats](3d-gaussian-splats.md): read for a captured
+  property or showroom walk-through; budget, poster, file route.
+- [Licence traps](licence-traps.md): read before using any open-weight
+  model (FLUX.2, RMBG, SD 3.5, Hunyuan3D, LTX-2) on a paid job.
 
 ## Capabilities with starters
 
@@ -110,6 +131,8 @@ then replace every copy string and image slot before building.
 - [Scroll sequence](cap-scrollseq.md): read when a product should turn
   or open under scroll from pre-rendered frames; starter
   `cap-scrollseq-starter`.
+- [WebCodecs scrub](cap-scrollseq-webcodecs.md): read when scrubbed
+  video lags on seeks; part of scroll sequence, no own starter.
 - [GPU particles](cap-gpgpu.md): read for tens of thousands of
   morphing points, with field and assemble siblings; starter
   `cap-gpgpu-starter`.

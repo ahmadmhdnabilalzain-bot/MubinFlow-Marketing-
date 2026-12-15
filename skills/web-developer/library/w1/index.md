@@ -48,10 +48,9 @@ In the code listings the lines that set `window.__report` and
 ## Tools, libraries, questions
 
 - [Open-source libraries and verdicts](repos-w1.md)
-- Script: `scripts/check-glb-budget.mjs` (budget check for a .glb; test
-  beside it). Read it and apply its checks to every model before it
-  reaches a page.
-- Questions with keys: `evals/web-developer/w1-questions.md`.
+- Script: `scripts/check-glb-budget.mjs` (budget check for a .glb).
+  You cannot run it: read it for the limits and apply them by hand to
+  every model before it reaches a page.
 - Sources S500 to S532 in [sources](../../sources.md).
 
 ## Reference: the check script that ran

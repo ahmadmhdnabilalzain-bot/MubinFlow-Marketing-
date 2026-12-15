@@ -12,24 +12,32 @@ needs no library, and the page reads correctly when the property is
 ignored. [S617][S612] Script only for what CSS cannot say: a stagger
 with logic, a sequence with labels, a callback.
 
-Verified: 2026-12-13. Every block below was run in Chromium 158 with
-Playwright, motion allowed and reduced, no console error.
+Verified: 2026-12-13.
+Support lines rechecked: 2026-12-15.
 
-Map: scroll timelines, line 36; same-page
-transitions, line 93; across pages,
-line 147; failures, line
-212.
+Every block below was run in Chromium 158 with Playwright, motion allowed
+and reduced, no console error.
+
+Map: scroll timelines, line 44; same-page
+transitions, line 101; across pages,
+line 155; failures, line
+232.
 
 ## Support, as published
 
 - `animation-timeline` is marked Baseline 2026, newly available,
   working across the latest browsers since October 2026. [S611]
+  The compatibility data behind MDN lists Chrome and Edge 115, Safari
+  and iPhone 26 and Firefox 159, with no flag; Firefox 159 was
+  released on 27 October 2026, so current Firefox needs no script
+  fallback for scroll timelines; older Firefox still lacks them.
+  See [scroll sequence](../craft/cap-scrollseq.md) for the source.
 - `document.startViewTransition()` is Baseline 2025, newly available.
   [S613]
-- Cross-document transitions are documented by Chrome for same-origin
-  navigations only; check the support table of the day before you
-  promise them for Safari or Firefox, and build them as an
-  enhancement. [S618][S612]
+- Cross-document transitions (`@view-transition`) list Chrome and
+  Edge 126, Safari and iPhone 18.2 and Firefox 162 (released 8
+  December 2026). Firefox is a week old: build them as an enhancement and a
+  plain link must still work. [S618][S612]
 - Newly available means visitors on older phones lack it. The page
   must read correctly with the property ignored. [judgment]
 

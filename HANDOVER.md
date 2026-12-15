@@ -1,6 +1,185 @@
 # Handover
 
-## START HERE (14 December 2026: the work moves to another account, 4gz)
+## START HERE (15 December 2026: second move to another account, 4jl)
+
+You are the new **lead** (`CLAUDE.md`, "Lead"). The owner started
+you on a different Claude account; nothing from the old account's
+sessions, connectors or scheduled checks carries over. Everything you
+need is in this repository. Read, in this order:
+
+1. this section in full;
+2. `CLAUDE.md`;
+3. `LEDGER.md` 4ji to 4jl (they govern the work now; older entries
+   still bind where these do not override them).
+
+Then do section B at once. Do not ask the owner anything these answer.
+
+### A. Where things stand
+
+- `main` holds everything: the merge of the 15 Dec pull request from
+  `claude/ecstatic-sagan-pzwc9n` (see "15 December" under Progress).
+  Make your own integration branch from `main`.
+- The web-developer agent now has (all usable through
+  `packages/runner`):
+  - art: it orders pictures (GPT Image 2.6; Nano Banana 3 for people;
+    studio Z-Image fallback), loops, textures and 3D models
+    (`media_render` mode `model` gives a `.glb`) and imports them into
+    its site (`site_workspace` act `import`);
+  - a forced review loop for premium pages (three rounds at least,
+    GPU films beside reference films, a quality-reviewer critique
+    that arrives as a review on the build record);
+  - a study set of 20 showcase sites in its own words
+    (`library/craft/study-set*.md`);
+  - an honest grade: "weekend" by default, "agency-scale" only with
+    real authored `.glb` or `.gltf` files;
+  - one reference page per tool (`library/tools/`), the install
+    allowlist, the 3D shot format with a validated example, and new
+    technique pages (anchor positioning, text sizing, splats,
+    WebCodecs scroll video, licence traps, Arabic fonts).
+- The owner's verdict on the 14 Dec home (`site-v2/`): 3 out of 10.
+  Not a page that makes a visitor think the agency is highly capable.
+- Nothing GPU-side has ever run: the Runpod endpoint does not exist
+  yet. The owner creates it (section C).
+
+### B. First task: the site build (start it now)
+
+1. Connect what the build needs (ask the owner only for what is
+   missing; keys never in chat):
+   - this repo on the account (GitHub app installed, repo added as a
+     session source);
+   - the Runpod endpoint (section C). Put its id in the cloud
+     environment's variables as `RUNPOD_STUDIO_ENDPOINT_ID`;
+   - keys through the secure credential form (`request_credential`):
+     `api.runpod.ai` (Runpod API key), `api.openai.com` (GPT Image
+     2.6), `generativelanguage.googleapis.com` (Nano Banana 3). The
+     form also opens those hosts to the session's network.
+2. When the endpoint is built: run the one-time volume setup (C, step
+   9), then one test picture and one test film. Read `renderer` and
+   `gpu` in the film's answer: `gpu` true proves the films are real.
+   Record the seconds per picture in
+   `packages/media-gen` (`runpodStudioSecondsPerImage`) through a
+   worker unit. Total GPU spend inside 8 USD (4ji).
+3. Start one worker on `docs/briefs/site-v3.md` (Sonnet, in this
+   environment so it inherits the keys; tag `site-v3`). Check it every
+   5 minutes. Do not start it before the endpoint passes its test
+   film: without GPU films the review loop cannot count a round, and
+   the result would repeat site-v2.
+4. While it runs, fold the open items in E that do not touch
+   `site-v3/` into small worker units.
+5. Review it as the brief says (read `REVIEW.md`, re-run site-bar-check
+   in both languages, look at the films yourself). Then show the owner
+   the page as a link that opens: publish `site-v3/dist` as a private
+   Artifact (multi-file), open it yourself on a phone-width viewport
+   first, then send the link with the films. The 14 Dec link did not
+   open for the owner; do not repeat that.
+6. If the owner is not amazed, the cause is in the pack, not the page
+   (4it): name what the critique and the owner saw missing, fix the
+   pack through worker units, and build again fresh.
+
+### C. The Runpod endpoint (the owner does this on the laptop)
+
+Read on 15 Dec against Runpod's "Deploy workers from GitHub" page.
+1. Runpod console, Settings, Connections: GitHub card, Connect; allow
+   the repository `ahmadmhdnabilalzain-bot/MubinFlow-Marketing-`.
+2. Serverless, New Endpoint, Import Git Repository: pick that repo.
+   Branch `main`. Dockerfile Path `engines/gpu-studio/Dockerfile`.
+   Next. The Dockerfile copies from the repository root
+   (`engines/...`, `packages/...`); if the build fails on a `COPY`
+   line, the build context is not the root: tell the lead.
+3. Name `gpu-studio`; type Queue.
+4. GPU: the 24 GB class. Tick both L4 (0.75 USD/h) and RTX 4090
+   (1.34 USD/h), as read in EU-RO-1 on 15 Dec; stock changes.
+5. Advanced: Network volumes, select the 60 GB volume in EU-RO-1
+   (this pins the endpoint to that data centre). Its id lives only in
+   the console and platform config: never write it in the repo.
+6. Workers: active 0, max 1. Execution timeout 3600 s for the setup
+   job (it downloads about 33 GB); lower it to 600 s afterwards.
+7. Environment variable `STUDIO_ALLOW_SETUP=1` (setup only).
+8. Deploy. Wait for the Builds tab to say Completed (a large image:
+   CUDA, PyTorch, Chromium). Copy the endpoint id and give it to the
+   new session (an id, not a key; the API key goes only into the
+   session's secure form).
+9. The lead sends one `{"kind": "setup"}` job. When it answers, the
+   owner removes `STUDIO_ALLOW_SETUP` (Manage, Edit endpoint) and sets
+   the timeout to 600 s.
+10. Later code changes reach the endpoint only through a new GitHub
+    release of the repository; the Builds tab can roll back.
+
+### D. Owner decisions open
+
+- 4jm: the picture budget for site-v3 (GPT Image 2.6 and Nano Banana
+  3, paid per picture). Until set, the brief caps it at 25 pictures.
+
+### E. Open items (nothing discussed is dropped; newest first)
+
+GPU and media (need the endpoint first):
+1. Never yet run on a GPU: the setup job, a picture, a Blender render,
+   a `.glb` export (Draco untested), a site film. The first film
+   settles whether the Vulkan flags give a hardware renderer.
+2. The perf starter's blocking time (115 to 181 ms) was measured on
+   software drawing only; re-measure on the GPU.
+3. GPU models to add only after the endpoint works and each licence
+   is read at the source: TRELLIS.2 (image to 3D), BiRefNet (cut-out),
+   Real-ESRGAN (upscale), FLUX.2 klein 4B, Wan2.2 (video). Do not add
+   the traps listed in `library/craft/licence-traps.md`.
+
+Platform gaps:
+4. `site_workspace` import has no splat extensions (`.splat`, `.ply`,
+   `.spz`, `.ksplat`), so the splat page cannot be used yet: add them
+   with tests, then tell the owner splat pages are possible.
+5. The `site_check` guide group is not built (contrast, pure black and
+   white, measure, nav links, `transition: all`, touch cursor, audio
+   autoplay). The pack now says to check these by reading the code;
+   building the checks makes them measured.
+6. Security before previews go live: narrow `allowLocal` in
+   `packages/site-look/src/proxy.ts` to the preview's host and port; a
+   size-limited volume per workspace; count directories in the
+   preview copy.
+7. The production host for `site_workspace` (Docker, node:22-slim, an
+   npm-only network) has never run end to end; `site_speed` takes no
+   `pv_` id; site-look may refuse the 127.0.0.1 preview host.
+8. The cold build through `packages/runner` itself (Managed Agents,
+   host config, vault) has not run end to end; site-v3 uses a worker
+   acting as the agent with the same code paths. Run the runner path
+   once the host is up.
+9. Agent files list restricted tools for every role; list them only
+   for their callers. `tools/check-lines.mjs` does not scan `.js`.
+
+Pack text:
+10. The web picture path (spec declares `piece-is-generated`,
+    generation plan starts, `media_make` accepted) is proven step by
+    step in tests, not yet in one live orchestrator run; the critique
+    travels as a plain review (no film-specific fields).
+11. Three `frameworks/*.md` pages and `checklists/pre-handoff.md` in
+    the web pack cite `run-the-arabic-gate.md` and
+    `packages/arabic-check`, which the agent cannot read or run;
+    point them at what it can (the `arabic` check of `site_check`).
+
+Not web:
+12. Exam 3 for all 31 agents, after the owner has seen site-v3 (4jl):
+    preparation and process in "Earlier start (14 Dec)", sections 4,
+    6 and 7. Needs the private exams repo on this account.
+13. The small pack follow-ups in "Earlier start", section 6.
+14. Open owner questions from 14 Dec (card names in the logo package,
+    footage test, Meta accounts for the rivals study, a paid TikTok
+    data source) and the SEO and GEO service still `available:
+    false`: raise them when the site is shown, not before.
+
+### F. How to run a fix wave, a sitting and the lead checks
+
+As in "Earlier start (14 Dec)" below, sections 4 and 5: briefs with
+`ROLE: WORKER`, Sonnet workers (never Opus, never fast mode, up to
+20), additions as addenda in the brief file (a worker acts on the
+brief, not on a message), check every 5 minutes, re-run every check
+before accepting. Lead checks after every merge:
+`node tools/check-lines.mjs`, `node --test tools/*.test.mjs` (0
+fail), `node tools/validate-pack.mjs skills/<pack>`, `npm run gen`
+(no diff), and the touched packages' `tsc` (including
+`tsconfig.node.json`) and vitest. In a fresh container run `npm
+install` first. A background `npm run check` can exit 0 through a
+wrapper: grep its log for `ERR` before calling it green.
+
+## Earlier start (14 December 2026: exam process, still valid for exam 3)
 
 You are the new **lead** (`CLAUDE.md`, "Lead"). The owner started
 you; there is no `ROLE: WORKER` line. Read, in this order:
@@ -197,6 +376,36 @@ the "quick" check passes (about 11 minutes).
 3. The gate: report to the owner for confirmation (4fj).
 
 ### Progress since hand-over (newest first)
+
+#### 15 December, 02:00 UTC (four fixes, picture models, audit fixes)
+
+- Owner decisions 4ji to 4jl: four fixes to the web agent (art,
+  forced review loop, study set, honest grade) with GPU review spend
+  up to 8 USD; always the latest models; site pictures on GPT Image
+  2.6, people on Nano Banana 3, Z-Image fallback, Midjourney ignored;
+  hand-over to another account with the site build first.
+- Merged (units U1 to U11, P1, P2a, P2b, P3):
+  - `site_workspace` import of ordered media (60 per task, 25 MB,
+    media and preview only); `site_check` films beside up to three
+    reference films on the GPU studio, `film-gpu` check, 8 MB pack;
+  - the GPU studio `site-film` job and its egress proxy (public
+    addresses only, no rebinding); `media_render` mode `model` with a
+    Blender `.glb` export end to end;
+  - the build record's grade and `reviewLoop`; the quality reviewer
+    reviews landing page builds; the web developer reads generation
+    plans; a generation plan may start from a landing page build
+    (either-of need) or a spec that declares generated pictures; a
+    plan asset may name a `fallbackModel`;
+  - make routes: site imagery on GPT Image 2.6 with the studio
+    fallback; people on Nano Banana 3;
+  - packs: the four fixes, study sets, craft pages (gpgpu, perf,
+    anchor positioning, text sizing, splats, WebCodecs, licence
+    traps, Arabic fonts), one page per tool, fixed check ids and
+    links, no pack line asks for a command; real tool notes in the
+    agent file (the build fails on a missing note);
+  - pilot tests updated (old open item 7 closed).
+- Three read-only audits answered the owner's five questions; every
+  finding is fixed or listed in "START HERE", E.
 
 #### 14 December, 23:55 UTC (Taxi removed; mubinflow.ae home built)
 

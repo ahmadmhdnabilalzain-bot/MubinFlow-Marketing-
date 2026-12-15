@@ -12,7 +12,7 @@ const tier = detectTier();
 const canvas = document.getElementById('c');
 const pin = document.querySelector('[data-pin]');
 const shot = document.querySelector('[data-screen]');
-const steps = [...document.querySelectorAll('[data-steps] li')];
+const sticky = document.querySelector('.sticky');
 const VIEW_H = 5.2;               // world height visible at z = 0
 const ease = (x) => x * x * (3 - 2 * x);
 const span = (p, a, b) => MathUtils.clamp((p - a) / (b - a), 0, 1);
@@ -50,8 +50,7 @@ function apply(p, sys) {
   sys.points.material.uniforms.uOpacity.value = (0.55 + 0.45 * assemble)
     * (1 - handoff);
   shot.style.opacity = handoff;
-  const at = p < 0.3 ? 0 : p < 0.66 ? 1 : 2;
-  steps.forEach((li, i) => li.classList.toggle('on', i === at));
+  sticky.style.setProperty('--p', p.toFixed(3));
 }
 
 function progress() {
@@ -79,7 +78,6 @@ async function buildSystem(stage, n) {
 
 function hud(n, pic) {
   const count = n.toLocaleString('en');
-  document.querySelector('[data-count]').textContent = count;
   document.querySelector('[data-note]').textContent = `tier ${tier.name} | `
     + `${count} points | ${pic.w} x ${pic.h} cells`;
 }

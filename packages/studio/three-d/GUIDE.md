@@ -196,6 +196,34 @@ shadows on alpha and no set, so the studio supplies the background and
 `alpha: true` keeps it. Text and the call to action go in their own
 clips above the overlay, never inside the render.
 
+## Making a model for the web
+
+A shot can leave as one 3D model file (GLB) instead of pictures. In
+`media_render` use route `shot` and mode `model` (no `times`; a task
+may make 3, a piece 9). The exporter, `engines/blender/export_glb.py`,
+builds the shot's objects and materials with `scene_build.py`, with no
+camera, animation or render, and writes `model.glb` and `model.json`.
+
+- Units are metres, Y up; transforms are applied; PBR materials
+  (base colour, metal, roughness) are kept. Procedural bumps and
+  variation are not baked: give a part a texture or a plain colour
+  if the page must show it.
+- Textures are embedded and never larger than 2048 px a side.
+- Meshes are Draco compressed where the Blender build has the Draco
+  library. The pip `bpy` wheel does not, so there `model.json` says
+  `"draco": false` and the file is plain; never claim compression
+  from the settings, read the flag.
+- `model.json` holds `triangles`, `materials`, `bytes`, `bounds`
+  (min and max, metres) and `draco`. A model over 500,000 triangles
+  or 20 MB is refused in words; lighten the shot (fewer objects or a smaller
+  `count`) and ask again.
+- Load it in a page with the plain `GLTFLoader` and, if `draco` is
+  true, a `DRACOLoader` with its decoder files copied into the page.
+
+Only what the shot holds is exported: the floor, the walls, the lights
+and the backdrop stay behind. A model authored this way is real
+authored 3D; a stock file or a generated one is not what this makes.
+
 ## Run it
 
 ```

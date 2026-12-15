@@ -2,6 +2,7 @@
 import type { MarketingAudit } from "./audit";
 import type { MarketingClock } from "./clock";
 import type { MarketingConnector } from "./connector";
+import type { MarketingFilmPort } from "./film";
 import type { MarketingFiles } from "./files";
 import type { MarketingFinance } from "./finance";
 import type { MarketingIdentity } from "./identity";
@@ -28,4 +29,6 @@ export type MarketingPorts = {
   connector: MarketingConnector; media: MarketingMedia;
   viewer: MarketingViewer; site: MarketingSite;
   publicFigures: MarketingPublicFigures;
+  /** Scroll films; absent means not configured. */
+  film?: MarketingFilmPort;
 };

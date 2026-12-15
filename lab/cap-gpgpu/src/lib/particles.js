@@ -81,7 +81,7 @@ function buildPoints(size, opts) {
   g.setAttribute('position', new BufferAttribute(new Float32Array(n * 3), 3));
   g.setAttribute('aRef', new BufferAttribute(ref, 2));
   const col = (hex) => new Color(hex);
-  const c = opts.colors || ['#ff9a5b', '#6f95ff', '#eaf2ff', '#ffe3c2'];
+  const c = opts.colors || ['#1f7a80', '#5fb3a8', '#cfe3d9', '#f0a58a'];
   const m = new ShaderMaterial({
     vertexShader: vert, fragmentShader: frag, transparent: true,
     depthWrite: false,

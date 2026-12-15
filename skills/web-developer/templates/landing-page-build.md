@@ -93,6 +93,21 @@ than leave a field empty. Event rows answer the rows of the
 - Hand-over notes: where they are and in which languages.
 - Standing release (maintenance mandate) in force, or "None".
 
+## Grade
+- Level: weekend (the default) or agency-scale. Agency-scale only
+  with real authored 3D files.
+- Premium: yes or no. Yes needs the review loop below.
+- Authored 3D: one line each, a stored file ending .glb or .gltf and
+  what it is; none for a weekend grade.
+
+## Review loop
+- Rounds: one line each, numbered 1 to n: scroll films of the page
+  (at least 2), reference films (at least 1), critique by the
+  `quality-reviewer`, verdict fix or accept, fixes made, date
+  (YYYY-MM-DD). Premium needs 3 or more rounds: every round but the
+  last is fix, the last is accept.
+- Not premium: "Not applicable:" and why.
+
 ## Open items
 | Item | Owner | Due |
 |------|-------|-----|

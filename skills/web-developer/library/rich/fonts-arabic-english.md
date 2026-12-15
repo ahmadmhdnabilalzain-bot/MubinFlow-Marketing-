@@ -203,6 +203,34 @@ covers only loading.
   the face must carry the ones used.
 - Test the headline with the real string at 320 px and at 1440 px.
 
+## 8. Three more Arabic faces, licences read
+
+All three are listed with licence "OFL" in the Google Fonts
+repository and carry an OFL text in their own repository, read
+15 Dec 2026 [S41142][S41143][S41144]. The OFL lets you self-host and
+subset them for client work; it does not let you sell the font
+alone, and a subset keeps the licence file beside it.
+
+| Face | Arabic and Latin | Weights | Use |
+| --- | --- | --- | --- |
+| Readex Pro | both | variable 160 to 700, one more axis | headlines, UI |
+| Almarai | both | static 300, 400, 700, 800 | body and headlines |
+| Vazirmatn | both | variable 100 to 900 | headlines, body |
+
+- Readex Pro: its OFL names a Reserved Font Name ("RevReading
+  Lexend"); a modified, renamed subset must not use it [S41142].
+  The extra axis `HEXP` (0 to 100) widens letters; leave it at its
+  default for a headline and measure before you vary it.
+- Almarai: static files, so one file per weight; two weights keep to
+  the budget above [S41143].
+- Vazirmatn: the project calls itself a Persian and Arabic font
+  [S41144]. Check an Arabic proof for the digits and for forms a
+  Persian face draws differently, such as the kaf and yeh, before
+  you choose it for UAE copy [unverified].
+- Subset each by script as in section 1, keep the layout features,
+  and serve woff2. Each is one more face; the two-weight limit still
+  holds. Measure the real file sizes [unverified].
+
 ## Failure modes
 
 - A whole TTF served to the page.

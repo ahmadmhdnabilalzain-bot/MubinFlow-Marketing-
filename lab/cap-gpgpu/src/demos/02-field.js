@@ -18,10 +18,10 @@ function lights(scene, renderer) {
   const pm = new PMREMGenerator(renderer);
   scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
   scene.environmentIntensity = 0.25;
-  const key = new DirectionalLight('#cfd8ff', 1.0);
+  const key = new DirectionalLight('#d9ece8', 1.0);
   key.position.set(-3, 4, 5);
-  const glow = new PointLight('#ffb27a', 90, 7, 2);
-  scene.add(new AmbientLight('#8090c0', 0.12), key, glow);
+  const glow = new PointLight('#f2a083', 60, 7, 2);
+  scene.add(new AmbientLight('#7fa0a0', 0.12), key, glow);
   return glow;
 }
 
@@ -67,7 +67,6 @@ function buildField(stage) {
 
 function hud(field) {
   const n = field.count.toLocaleString('en');
-  document.querySelector('[data-count]').textContent = n;
   note.textContent = `tier ${tier.name} | ${n} instances | `
     + `${field.cols} x ${field.rows}`;
 }

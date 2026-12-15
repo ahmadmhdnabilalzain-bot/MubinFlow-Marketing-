@@ -1,6 +1,8 @@
 // Entry file: no three.js import here, so the poster paints first.
 import { detectTier } from './tier.js';
 import { afterLcp } from './lib/lcp.js';
+import { prefetch } from './lib/preload.js';
+import { ENV } from './assets.js';
 
 const tier = detectTier();
 const hero = document.getElementById('hero');
@@ -22,6 +24,10 @@ async function mount() {
   requestAnimationFrame(() => {
     canvas.classList.add('on');
     poster.classList.add('off');
+    performance.mark('scene-ready');   // first live frame: lab probes
+    window.__ready = true;
+    // Two painted frames at the soft start ratio, then full sharpness.
+    requestAnimationFrame(() => requestAnimationFrame(live.ramp));
   });
 }
 
@@ -37,5 +43,6 @@ export function unmount() {
 
 if (tier.name !== 'poster') {
   await afterLcp();
+  prefetch(ENV, 'fetch');           // downloads while the scene chunk parses
   mount();
 }

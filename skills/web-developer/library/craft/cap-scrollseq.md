@@ -97,6 +97,13 @@ One seek in flight, always chase the latest target. Muted,
 frame from `video.duration`: aiming a 60 frame clip at frame 149
 never settles and seeks without end (we hit 65,751 seeks).
 
+Where `VideoDecoder` exists (Chrome, Edge, Firefox on desktop, Safari
+16.4 and later) a decoder you drive replaces the seek loop and its
+lag: see [WebCodecs scrub](cap-scrollseq-webcodecs.md). The seek loop
+above stays the fallback. Firefox now supports CSS scroll-driven
+timelines too (Firefox 159, 27 Oct 2026 [S41122]), so a pinned reveal
+beside the film needs no script ([CSS scroll](../w2/css-scroll-vt.md)).
+
 ## Numbers (lab, software rendering, 1440x900) [S39362]
 
 Weight of the 150 frame film (flat studio render, so small):

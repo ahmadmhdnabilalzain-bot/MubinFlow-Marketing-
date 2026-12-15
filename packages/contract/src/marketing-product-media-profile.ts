@@ -4,7 +4,7 @@ import { z } from "zod";
 /** The file formats the product makes. */
 export const MarketingFormat = z.enum([
   "mp4", "mov", "webm", "jpg", "png", "webp", "gif", "mp3", "wav", "m4a",
-  "pdf", "srt", "vtt",
+  "pdf", "srt", "vtt", "glb",
 ]);
 export type MarketingFormat = z.infer<typeof MarketingFormat>;
 

@@ -36,11 +36,12 @@ Run each step by passing the starter's script files to `media_render`
 3. `export_baked.py <name>`: writes the model with AO as occlusion.
 4. `stills.py <name>`: the 2048 px poster (80 samples is enough).
 
-Download the model, lightmap and poster into `public/` with
-`site_workspace` (write). Compress the model with meshopt and webp
-textures at 1024 px (Draco and KTX2 are options; sizes below); the
-starter already ships compressed models, so re-run only for new
-products.
+`site_workspace` write takes text only. Render the model with
+`media_render` mode `model`, then bring it into `public/` with
+`site_workspace` act `import`; do the same for the lightmap and
+poster. No tool compresses a model afterwards: optimisation happens in
+the export, by the texture size cap (1024 px, webp); the starter
+already ships compact models, so re-run only for new products.
 
 Bake setup (`bake.py`): `smart_project` (island margin 0.015) then
 `pack_islands` over all baked parts at once, into a second UV layer
@@ -134,8 +135,8 @@ front at 0.82 scale (`src/main.js` in the starter).
 - `toktx` was not available; the Basis encoder (`ktx2-encoder`, wasm,
   MIT) with `sharp` as image decoder made the KTX2 files [S39343].
   Meshopt writing needs its encoder registered first.
-- `gltf-transform optimize` flags: `--compress meshopt|draco`,
-  `--texture-compress webp|ktx2|avif`, `--texture-size`.
+- No tool runs gltf-transform or gltfpack: size is set in the export
+  (texture size cap), not afterwards.
 - Shadow-catcher floor, not a real one, for seamless packshots; keep
   strip lights off the shadow pass or they cast long streaks.
 - Tone map the stills with `Khronos PBR Neutral` to match three's

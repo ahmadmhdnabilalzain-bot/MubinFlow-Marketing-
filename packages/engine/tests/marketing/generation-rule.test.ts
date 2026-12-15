@@ -54,6 +54,20 @@ describe("a paid request belongs to a signed generation plan", () => {
       stepId: "steam-plate", model: "another-model" } })))
       .toBe("model-differs");
   });
+  it("accepts the asset's fallbackModel as the model, checked alike",
+    () => {
+      const withFb = { ...plan, assets: plan.assets.map((a) => ({ ...a,
+        fallbackModel: "fallback-model-1" })) };
+      const ask = (model: string, estimate?: number) => facts("steam-plate",
+        { plan: withFb, request: { piece: PIECE, stepId: "steam-plate",
+          model }, ...(estimate === undefined ? {} : { estimate }) });
+      expect(code(ask("fallback-model-1"))).toBe("ok");
+      expect(code(ask("fallback-model-1", 50001))).toBe("over-estimate");
+      expect(code(ask("another-model"))).toBe("model-differs");
+      expect(code(facts("steam-plate", { request: { piece: PIECE,
+        stepId: "steam-plate", model: "fallback-model-1" } })))
+        .toBe("model-differs");
+    });
   it("refuses a call dearer than one attempt's share of the estimate", () => {
     expect(code(facts("steam-plate", { estimate: 50001 })))
       .toBe("over-estimate");

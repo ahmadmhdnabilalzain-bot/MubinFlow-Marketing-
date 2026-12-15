@@ -8,6 +8,7 @@ export * from "./renderer";
 export * from "./studio-lights";
 export * from "./frames";
 export * from "./blender";
+export * from "./glb";
 export * from "./blender-runpod";
 export * from "./threejs";
 export * from "./sim-rapier";

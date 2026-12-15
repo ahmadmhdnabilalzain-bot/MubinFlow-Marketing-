@@ -5495,3 +5495,88 @@ The owner's words are in
   ratios. The full-screen menu traps focus, closes on Escape and
   returns focus. Looping video plays muted and inline, shows a poster
   and pauses under reduced motion, and has a pause control.
+
+### 4ji. Four fixes to the web agent; GPU review spend approved (owner, 15 Dec)
+
+- **Owner**: "Add these 4 fixes to the agent", after a study of 20
+  award-level animated sites showed the gap is art, review and
+  honest targets, not the library list.
+- **Decided**: (A) the web developer gets the art those sites use:
+  pictures, loops and textures through `media_make` under its
+  landing page build, modelled 3D through the Blender starter and
+  `media_render`, sound by Web Audio synthesis or the sound
+  designer's generation plan, and a `site_workspace` act `import`
+  that copies a client file the task made into the workspace. No
+  outside sound library is added: synthesis needs no licence. (B) A
+  premium page goes through at least three rounds of build, scroll
+  films recorded on the GPU studio, side-by-side films of reference
+  sites, a quality reviewer's critique and fixes; `site_check` makes
+  the films, and the landing page build record cannot be premium
+  without the three rounds. (C) A study set of the 20 sites, in our
+  own words with no copied code, joins the web developer's pack.
+  (D) A build states its grade: "weekend" by default, "agency-scale"
+  only where real authored 3D assets exist. The owner's go covers
+  the Runpod Serverless endpoint for the GPU studio and short GPU
+  sessions for review films, inside the 8 USD cap (4jf); each
+  billable create still states its hourly price.
+
+### 4jj. Always the latest models (owner, 15 Dec)
+
+- **Owner**: "Nano banana 3 is already there. We always use the
+  latest models."
+- **Decided**: every route of `media_make` names the newest model its
+  provider serves that the platform has an adapter for. The people
+  picture route moves from Nano Banana 2.1 to Nano Banana 3; GPT
+  Image 2.6 stays the general picture route. When a provider ships a
+  newer model, its adapter, prices and route row are updated
+  together; an older adapter stays only as a fallback.
+
+### 4jk. Website pictures on the best current models (owner, 15 Dec)
+
+- **Owner**: "Yea switch to the best most recent models."
+- **Decided**: the web developer's site pictures (need
+  `site-imagery`) move from the studio's GPU model to GPT Image 2.6;
+  site pictures with people keep the people route, Nano Banana 3. The
+  studio GPU model (Z-Image) stays as the fallback, used only when the
+  first route's adapter is not connected. Each picture is paid per
+  image, inside the client's approved budget. Keys reach the host
+  through its vault, never through chat.
+- **Owner, later**: "switch to nano banana and gpt 2.6 and mid journey
+  v9 depending on what works best for every case."
+- **Decided, per case**: photos, products, interiors, hero and mood
+  pictures, and pictures that carry words: GPT Image 2.6. People and
+  faces: Nano Banana 3. Studio GPU model: fallback only. Midjourney v9
+  is not routed: as read on 15 Dec it has no official public
+  interface, and driving its chat app by automation is against its
+  terms. It stays a person-run tool from the agent's written brief
+  (generation-specialist, "tools outside the route") until Midjourney
+  ships an official interface; then it gets an adapter and a row.
+- **Owner, later**: "Ignore midjourney." Dropped: no route, no
+  adapter, and the web developer's pack does not mention it.
+
+### 4jl. Hand-over to the other account; site build first (owner, 15 Dec)
+
+- **Owner**: once the running tasks are green and merged, finish the
+  hand-over for the next session on the owner's other account, with
+  nothing missing from what was discussed and not finished; include
+  the Runpod step for the Dockerfile; the other session starts
+  upgrading the website at once. On the 14 Dec site-v2 home: "3 out
+  of 10 ... I didn't see a website that people will be amazed when
+  they go in and they will feel like, oh, it seems like this
+  marketing agency is so capable and we want to work with."
+- **Decided**:
+  - The next lead's first task is a fresh mubinflow.ae home built by
+    the web-developer agent from its pack (brief
+    `docs/briefs/site-v3.md`), not a fix of site-v2 (4it, 4jd). Exam
+    3 (4ha) waits until the owner has seen it.
+  - The bar is the owner's reaction above: a visitor should think the
+    agency is highly capable. The build runs the forced review loop
+    (4ji, at least three rounds, GPU films beside reference films,
+    a quality-reviewer critique) and states its honest grade; it may
+    claim "agency-scale" only with real authored 3D files (4ji).
+  - The owner creates the Runpod Serverless endpoint from the
+    repository's Dockerfile (steps in `HANDOVER.md`) before the
+    build's first film; the lead runs the one-time volume setup and
+    one test picture and one test film inside the 8 USD GPU cap.
+  - Keys (Runpod, OpenAI, Google) reach the session only through
+    the secure credential form, never chat.

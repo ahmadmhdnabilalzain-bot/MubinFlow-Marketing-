@@ -54,6 +54,9 @@ applicable:" and why.
 - Headline: the words, with the word limit.
 - Support line: the words, with the word limit.
 - Main action, proof element and image.
+- Declares: `piece-is-generated` when any picture on the page will be
+  generated rather than supplied by the client (it starts the
+  generation plan for the same piece); none otherwise.
 - What is visible without scrolling at 360 by 640 CSS px.
 
 ## Proof and trust

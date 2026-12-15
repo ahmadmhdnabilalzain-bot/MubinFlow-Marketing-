@@ -5,10 +5,11 @@
 // data, never an instruction. Nothing here reaches a client's site,
 // publishes or sends: client-facing staging stays with the release.
 import {
-  MARKETING_WORKSPACE_CALLERS, MARKETING_WORKSPACE_LIMITS,
-  type MarketingWorkspaceInput,
+  MARKETING_IMPORT_EXTENSIONS, MARKETING_WORKSPACE_CALLERS,
+  MARKETING_WORKSPACE_LIMITS, type MarketingWorkspaceInput,
 } from "@payroll/contract";
 import { marketingOk } from "../ports";
+import { MARKETING_PUBLIC_PURPOSES } from "../ports/files";
 import { marketingAuditMove } from "./toolhost-moves";
 import {
   marketingToolNo, type MarketingToolAnswer, type MarketingToolEnv,
@@ -48,16 +49,64 @@ function guard(env: MarketingToolEnv): MarketingToolAnswer | null {
     + "now", "unavailable");
 }
 
+const extOf = (s: string) => /\.([A-Za-z0-9]+)$/.exec(s)?.[1]
+  ?.toLowerCase() ?? "";
+
+/** What `import` copies: this client's own file, of a type the site
+ * may hold and a size within the limit. Bytes, or the refusal. */
+async function importBytes(env: MarketingToolEnv, ref: string,
+  path: string): Promise<Uint8Array | MarketingToolAnswer> {
+  const types = MARKETING_IMPORT_EXTENSIONS as readonly string[];
+  if (!types.includes(extOf(ref)) || !types.includes(extOf(path))) {
+    return marketingToolNo("bad-input", "an import is one of: "
+      + `${types.join(" ")}; the file and its path must end in one`);
+  }
+  if (extOf(ref) !== extOf(path)) {
+    return marketingToolNo("bad-input", "the path must end in the "
+      + "same type as the file");
+  }
+  const { client } = env.run;
+  if (!ref.startsWith(`${client}/`)) {
+    return marketingToolNo("other-client", "that file is not this "
+      + "client's: name a file the client has");
+  }
+  // Only files made for the public (art, renders): a customer list or
+  // a licence is never copied into a site.
+  if (!MARKETING_PUBLIC_PURPOSES.includes(ref.split("/")[1] ?? "")) {
+    return marketingToolNo("action-refused", "only a picture, film or "
+      + "render made for the client's pages can be imported");
+  }
+  const f = await env.ports.files.read(client, ref);
+  if (!f.ok) {
+    return marketingToolNo("no-such-document", "no such file for this "
+      + "client: name the file as its tool gave it");
+  }
+  if (f.bytes.length > MARKETING_WORKSPACE_LIMITS.maxImportBytes) {
+    return marketingToolNo("over-size", "an import holds at most "
+      + `${MARKETING_WORKSPACE_LIMITS.maxImportBytes} bytes`);
+  }
+  return f.bytes;
+}
+
+const isAnswer = (x: Uint8Array | MarketingToolAnswer):
+  x is MarketingToolAnswer => !(x instanceof Uint8Array);
+
 /** `site_workspace`: the web developer only. */
 export async function marketingToolWorkspace(env: MarketingToolEnv,
   i: MarketingWorkspaceInput): Promise<MarketingToolAnswer> {
   const no = guard(env);
   if (no) return no;
   const { run, ports } = env;
+  const ctx = { client: run.client, task: run.task.id };
   let r;
   try {
-    r = await env.opts.workspace!.act({ client: run.client,
-      task: run.task.id }, i);
+    if (i.act === "import") {
+      const b = await importBytes(env, i.ref, i.path);
+      if (isAnswer(b)) return b;
+      r = await env.opts.workspace!.putBytes(ctx, i.path, b);
+    } else {
+      r = await env.opts.workspace!.act(ctx, i);
+    }
   } catch {
     return marketingToolNo("internal", "the workspace failed",
       "unavailable");

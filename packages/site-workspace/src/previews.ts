@@ -103,6 +103,14 @@ export class PreviewStore {
     return { baseUrl: `${this.c.baseUrl}/${id}/` };
   }
 
+  /** Whether the id is a preview and whose it is (null if none). */
+  owner(id: string): { client: string; task: string } | null {
+    if (this.siteDir(id) === null) return null;
+    const m = JSON.parse(readFileSync(path.join(this.dir(id),
+      "meta.json"), "utf8")) as Meta;
+    return { client: m.client, task: m.task };
+  }
+
   /** Removes previews older than `maxAgeMs`; returns how many. */
   prune(maxAgeMs: number): number {
     let n = 0;

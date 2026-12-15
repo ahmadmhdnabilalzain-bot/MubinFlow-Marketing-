@@ -4,7 +4,8 @@ Verified: 2026-12-14
 
 When you need thousands of real, lit objects that react to the pointer
 and settle back, read from "Technique". Parent recipe:
-[GPU particles](cap-gpgpu.md). The field code is not in the starter:
+[GPU particles](cap-gpgpu.md). The field code is not in the
+starter (the demo is headlined "Cones that lean away."):
 write it from the snippets below with `site_workspace` write.
 
 ## Technique
@@ -94,8 +95,9 @@ Tuned on stills [judgment]:
 - Light: `RoomEnvironment` through `PMREMGenerator` at intensity 0.25, key
   directional 1.0, ambient 0.12, pointer point light 90 cd, range 7,
   decay 2. More environment washed the facets flat.
-- Palette four stops, dark to cyan (`#0d2766` to `#8fe6ff`); the first
-  version used a full rainbow and read as noise.
+- Palette four stops, dark teal to pale aqua (`#0a2636` to `#a4dfe6`),
+  a coral pointer light `#f2a083`; the first version used a full
+  rainbow and read as noise. No pure white, no purple-blue.
 - Field tilted 0.62 rad back; camera raised 2.2 units.
 - Left scrim (gradient to transparent) behind the copy for contrast.
 

@@ -139,3 +139,22 @@ test('needsWhen is left out of the order check', () => {
   assert.deepEqual(run((l) => { l.artifacts.a.needsWhen = [when('b')]; }),
     []);
 });
+
+test('a need that another artifact may meet passes when it is known', () => {
+  assert.deepEqual(run((l) => {
+    l.artifacts.c.needs = [{ ...need('b', 'signed-off'),
+      anyOf: [need('a')] }];
+  }), []);
+});
+
+test('an alternative on an unknown artifact or status fails', () => {
+  has(run((l) => {
+    l.artifacts.c.needs = [{ ...need('b'), anyOf: [need('ghost')] }];
+  }), 'anyOf "ghost" is not an artifact');
+  has(run((l) => {
+    l.artifacts.c.needs = [{ ...need('b'), anyOf: [need('a', 'seen')] }];
+  }), 'anyOf status "seen" is not allowed');
+  has(run((l) => {
+    l.artifacts.c.needs = [{ ...need('b'), anyOf: need('a') }];
+  }), 'anyOf is not a list');
+});

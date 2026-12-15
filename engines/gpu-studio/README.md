@@ -13,6 +13,9 @@ runpod-studio.ts`) and `media_render` (Blender shots, renderer
 | `Dockerfile` | The worker image. Build from the repository root. |
 | `handler.py` | Runpod handler (`runpod.serverless.start`). |
 | `studio_jobs.py` | Job validation. Pure Python, tested without a GPU. |
+| `site_film.py` | The `site-film` job: Chromium on the GPU, a scroll film. |
+| `egress.py` | The film's egress proxy and request guards. |
+| `site_tar.py` | Safe unpacking of a built site's tar; local server. |
 | `zimage.py` | Z-Image-Turbo: bf16, 9 steps, guidance 0. |
 | `blender_job.py` | Headless `blender -b -P script -- args` runner. |
 | `setup.sh` | One-time install of Blender and weights on the volume. |
@@ -30,14 +33,78 @@ would not fit the result limit.
 is a path inside `/app/scripts` (the image copies
 `packages/studio/three-d/engines/blender` to `/app/scripts/three-d`).
 `files` are written into a work folder first; `{work}` in an arg is
-that folder; every `png`, `jpg`, `exr`, `json` and `txt` the script
-leaves in `<work>/<collect>` comes back, as base64 (text as text) or,
+that folder; every `png`, `jpg`, `exr`, `json`, `txt` and `glb` the script
+leaves in `<work>/<collect>`
+comes back, as base64 (text as text; a `.glb` model is kind
+`binary`, at most 20 MB, refused in words above that) or,
 where `put_urls` names it, uploaded by PUT to that https address.
 Uploads are off unless the endpoint env `STUDIO_PUT_HOSTS` lists the
 host (comma separated); the host must resolve to public addresses and
 redirects are not followed. Path args must start with `{work}/` and
 climb nowhere; a job that names a path with `..` is refused. A
 `textureDir` in a `.json` file is pointed at `/app/assets`.
+
+`site-film`: `{kind, site_b64 | url, width, height, seconds, frames}`,
+exactly one of `site_b64` (base64 of a gzip tar of a built site, at most
+8 MB decoded) or `url` (https on the default port, no login, resolving
+only to public addresses). `width` 320 to 2560, `height` 480 to 1600,
+`seconds` 4 to 20, `frames` 4 to 12; all four are required. The worker
+unpacks the tar into a temp folder (plain files and folders only: no
+absolute path, no `..`, no link, no device; at most 5000 entries and
+64 MB unpacked), serves it on `127.0.0.1` at a free port, opens it in
+headless Chromium with a viewport of `width` x `height`, scrolls from
+top to bottom evenly over `seconds` (`window.scrollTo` driven by
+`requestAnimationFrame`), records a webm with Playwright and takes
+`frames` JPEG stills (quality 80) from the top to the bottom. The
+answer: `{ok, kind, width, height, seconds, video_b64, frames_b64,
+renderer, gpu}`. `renderer` is WebGL's unmasked renderer; `gpu` is
+false for SwiftShader, llvmpipe, other software names or no WebGL, so a
+film never claims a GPU it did not use. The page may fetch only its
+own server or public https addresses; anything else is blocked. This
+job needs no weights: it skips the volume check. A film that will not
+fit the 9 MB answer limit is re-encoded at lower bitrates (600, 300,
+150 kbit/s, with `ffmpeg`) and, if still too big, refused in words:
+`site-film` carries no `put_urls`, so ask for a shorter or smaller
+film. Node client: `packages/media-gen/src/runpod-studio-film.ts`
+(`filmSite`).
+
+Chromium flags: `--use-gl=angle --use-angle=vulkan
+--enable-features=Vulkan,DefaultANGLEVulkan,VulkanFromANGLE
+--disable-vulkan-surface --enable-gpu-rasterization
+--ignore-gpu-blocklist --no-sandbox`. The Vulkan backend needs the
+NVIDIA `graphics` driver capability (the Dockerfile sets
+`NVIDIA_DRIVER_CAPABILITIES=all`). Before a film the worker starts
+Chromium on `vulkan`, then on ANGLE `gl-egl`, and uses the first whose
+WebGL reports a hardware renderer. `STUDIO_CHROMIUM` names another
+Chromium binary if one is wanted.
+
+**Not yet run on a GPU.** The image is built later by the lead; this
+unit could not build it. The recording path was run once against a
+local page on a machine with no GPU: the film and four stills came
+back, the stills moved from top to bottom, and `gpu` was false with
+the renderer "SwiftShader". Whether the Vulkan flags give a real GPU
+on a Runpod worker is settled by the first film: its `renderer` and
+`gpu` say. Service workers are blocked.
+
+**Egress is enforced below the browser** (`egress.py`). Each film
+starts a small filtering proxy on 127.0.0.1 (standard library only)
+and launches Chromium with `--proxy-server` and
+`--proxy-bypass-list=<-loopback>`, so every connection, redirect hop,
+WebSocket and worker request goes through it. The proxy allows only
+(a) the job's own site server port on 127.0.0.1 (site jobs only) and
+(b) a public host, which the proxy resolves itself: every answer must
+be a global address (loopback, RFC1918, 169.254/16, CGNAT 100.64/10,
+multicast, reserved, ::1, fc00::/7, fe80::/10, IPv4-mapped and NAT64
+forms are refused), and it connects to the exact address it checked,
+so there is no second lookup to rebind. CONNECT (https, wss) is
+allowed to port 443, plain http to port 80. A refused connection
+gets `403`. As extra layers the page context keeps `request_ok` and
+refuses WebSockets to hosts that are not allowed
+(`route_web_socket`). Each blocked request or hop is listed in the
+answer's `notes`, never a crash; a blocked first page is a refusal.
+Chromium still runs with `--no-sandbox` as root in the container
+(Runpod gives no user namespaces). The worker holds no secrets beyond
+the endpoint's own environment. Tests: `test_egress.py`.
 
 A refusal or failure comes back as `{error: "..."}`, which Runpod
 marks FAILED.
@@ -89,8 +156,11 @@ ceiling from it.
 
 ## Tests
 
-`npm run test:py` (job validation, handler with stand-ins). No test
-touches a GPU, Blender or the network.
+`npm run test:py` (job validation, handler with stand-ins, safe
+unpacking, the film answer, the answer budget). No test touches a GPU,
+Blender, a browser or the network (the unpack test serves on
+`127.0.0.1` only). The Node client: `npx vitest run
+tests/runpod-studio-film.test.ts` in `packages/media-gen`.
 
 ## Sources
 
