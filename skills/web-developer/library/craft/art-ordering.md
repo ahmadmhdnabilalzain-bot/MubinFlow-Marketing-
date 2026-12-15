@@ -46,17 +46,35 @@ ask the account manager. Generated art is called "made", never
 Everything here sits under your landing page build task, as
 [GPU studio](gpu-studio.md) explains.
 
+Which picture goes to which model, by case:
+
+| Case | Setting | Model |
+| --- | --- | --- |
+| Photos, products, interiors | `need: site-imagery` | GPT Image 2.6 |
+| Hero and mood pictures | `need: site-imagery` | GPT Image 2.6 |
+| Pictures that carry words | `need: site-imagery` | GPT Image 2.6 |
+| People and faces | `need: people` | Nano Banana 3 |
+| First adapter off | same setting | Studio GPU, fallback only |
+
+The fallback needs its model listed in the plan, as step 2 says.
+
 1. List every art slot of the page first: name, size, wide and phone
    crop, light direction, palette, what sits over it. One list, all
    slots, before any call.
 2. The generation specialist writes and signs the generation plan.
    Each site picture is an asset with the setting
-   `need: site-imagery`; that setting sends it to the studio model.
-   You do not write the plan. If a slot is missing from it, ask for an
+   `need: site-imagery`; that setting sends it to GPT Image 2.6. A
+   site picture with people uses `need: people` instead, which goes to
+   Nano Banana 3. The studio GPU model is only the fallback, used when
+   the first adapter is not connected; the generation plan must list
+   the fallback model for the fallback to be allowed, and without it
+   the call is refused in words naming both models. You do not write
+   the plan. If a slot is missing from it, ask for an
    amended plan; never ask the tool for what the plan does not name.
 3. Write each prompt with the rules in
-   [GPU studio](gpu-studio.md): plain sentences, material, light, lens,
-   palette from the client's brand, no words or logos in the picture.
+   [GPU studio](gpu-studio.md), "Prompt rules for GPT Image 2.6 site
+   pictures": plain sentences, material, light, lens, palette from the
+   client's brand, no words or logos in the picture.
 4. Call `media_make` with `act: make`, one asset of the plan at a
    time, for your own piece only. Make the phone crop as its own
    asset, not a crop of the wide one.
