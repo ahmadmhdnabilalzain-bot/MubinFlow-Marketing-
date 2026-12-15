@@ -48,10 +48,12 @@ export function workspacePart(c: WorkspaceConfig, d: WorkspaceDeps):
   const L = MARKETING_WORKSPACE_LIMITS;
   const service = new SiteWorkspace({ root: path.resolve(c.root), runner,
     previews, limits: { calls: L.callsPerTask, builds: L.buildsPerTask,
-      installs: L.installsPerTask, previews: L.previewsPerTask },
+      installs: L.installsPerTask, previews: L.previewsPerTask,
+      imports: L.importsPerTask },
     packs: d.packs ?? webDeveloperPacks(d.root ?? process.cwd()) });
   return {
     host: { act: (ctx, call) => service.act(ctx, call),
+      putBytes: (ctx, rel, bytes) => service.putBytes(ctx, rel, bytes),
       resolvePreview: (a, b, id) => service.resolvePreview(a, b, id),
       ownsUrl: (a, b, url) => service.ownsUrl(a, b, url) },
     async start() {
