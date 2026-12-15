@@ -37,7 +37,7 @@ export type MarketingRole = z.infer<typeof MarketingRole>;
 
 /** The kinds of media a provider makes. */
 export const MarketingMediaKind = z.enum([
-  "image", "video", "voice", "sound", "music",
+  "image", "video", "voice", "sound", "music", "model",
 ]);
 export type MarketingMediaKind = z.infer<typeof MarketingMediaKind>;
 

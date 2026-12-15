@@ -57,3 +57,29 @@ limit: 2 hours. Touch nothing outside your file set.
 Finish with a reply in this session: branch and last commit sha;
 files changed; each check you ran with its exact result; anything the
 lead must wire; anything you could not do and why.
+
+## Addendum 1 (lead, 01:35)
+Eval questions live in `evals/web-developer/` at the repo root (the
+validator reads that folder), not `skills/web-developer/evals/`. Put
+your eval file there under a name of your own; it is in your set.
+Also done when: `node --test tools/*.test.mjs` has no failure caused
+by your files (no pack line may name a command, or a `tools/` or
+`lab/` path).
+
+## Addendum 2 (lead, after merge)
+
+Your edit to `library/w2/css-scroll-vt.md` breaks two tests in
+`tools/landed-web-w2.test.mjs` (1286 and 1289 in a full run):
+
+- 1286 needs the literal `Verified: 2026-12-13` in the file. Keep
+  that line as it was and give the new support date on its own line
+  (for example `Support lines rechecked: 2026-12-15.`).
+- 1289 allows only S600 to S658 in the w2 files. Do not cite S41122
+  or later from a w2 file. Put the Firefox support fact in a new or
+  existing craft page with its source, and link that page from
+  `css-scroll-vt.md` instead.
+
+Do not edit the test. Done when `node --test tools/*.test.mjs` shows
+no failure in `landed-web-w2`, plus validate-pack and check-lines.
+Merge `origin/claude/ecstatic-sagan-pzwc9n` into your branch first.
+Push to `claude/fix-techniques` and report the commit.

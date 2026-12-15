@@ -9,6 +9,8 @@
 // before any job is sent.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { compileShot } from "./compile";
+import { ModelRefused, modelOverLimit, type ModelFacts,
+  type ModelResult } from "./glb";
 import { framePath, type RenderOptions, type RenderResult,
   type ShotRenderer } from "./renderer";
 import type { ShotInput } from "./schema";
@@ -82,8 +84,15 @@ export function frameJob(job: object, n: number, samples?: number,
     collect: "out" };
 }
 
-async function oneFrame(d: RunpodShotDeps, input: object, n: number,
-  outDir: string) {
+/** The worker job for the model: one GLB of the compiled shot. */
+export function modelJob(job: object) {
+  return { kind: "blender", script: "three-d/export_glb.py",
+    args: ["{work}/job.json", "{work}/out"],
+    files: { "job.json": JSON.stringify({ ...job, textureDir: "." }) },
+    collect: "out" };
+}
+
+async function submit(d: RunpodShotDeps, input: object): Promise<Out[]> {
   const base = `${BASE}/${d.endpointId}`;
   const sub = await call(d, "POST", `${base}/run`, { input, policy: {
     executionTimeout: 900_000, ttl: 1_800_000 } });
@@ -93,7 +102,33 @@ async function oneFrame(d: RunpodShotDeps, input: object, n: number,
       String(s.output?.error ?? s.error ?? "no reason given")
         .slice(0, 400)}`);
   }
-  const by = new Map((s.output.files ?? []).map((f) => [f.name, f]));
+  return s.output.files ?? [];
+}
+
+/** Sends the model job, checks the facts, and writes both files only
+ * when they are inside the limits. */
+async function oneModel(d: RunpodShotDeps, input: object,
+  outDir: string): Promise<ModelResult> {
+  const by = new Map((await submit(d, input)).map((f) => [f.name, f]));
+  const glb = by.get("model.glb"), json = by.get("model.json");
+  if (!glb?.data_b64 || !json) {
+    throw new ModelRefused("the worker returned no model file");
+  }
+  const raw = json.text ?? (json.data_b64
+    ? Buffer.from(json.data_b64, "base64").toString("utf8") : "null");
+  const facts = JSON.parse(raw) as ModelFacts | null;
+  if (!facts) throw new ModelRefused("the worker returned no model facts");
+  const over = modelOverLimit(facts);
+  if (over) throw new ModelRefused(over);
+  const file = `${outDir}/model.glb`, factsFile = `${outDir}/model.json`;
+  writeFileSync(file, Buffer.from(glb.data_b64, "base64"));
+  writeFileSync(factsFile, JSON.stringify(facts));
+  return { file, factsFile, facts };
+}
+
+async function oneFrame(d: RunpodShotDeps, input: object, n: number,
+  outDir: string) {
+  const by = new Map((await submit(d, input)).map((f) => [f.name, f]));
   const png = by.get(`frame_${String(n).padStart(4, "0")}.png`);
   if (!png?.data_b64) throw new Error("the worker returned no frame");
   const file = framePath(outDir, n);
@@ -110,6 +145,14 @@ export function runpodBlenderRenderer(d: RunpodShotDeps): ShotRenderer {
     async available() {
       return d.endpointId && d.key ? { ok: true } : { ok: false,
         reason: "the RunPod studio endpoint or key is not set" };
+    },
+    async model(input: ShotInput, outDir: string): Promise<ModelResult> {
+      const c = compileShot(validateShot(input));
+      // A model job is one GPU job: priced as one frame.
+      const refused = d.guard(1, (input as any).render?.samples);
+      if (refused) throw new Error(refused);
+      mkdirSync(outDir, { recursive: true });
+      return oneModel(d, modelJob(c), outDir);
     },
     async render(input: ShotInput, o: RenderOptions): Promise<RenderResult> {
       const shot = validateShot(input);

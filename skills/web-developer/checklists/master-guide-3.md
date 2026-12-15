@@ -48,8 +48,9 @@ item binds. Copy items hold in English and Arabic alike.
   (S4). Text on glass still meets 4.5 to 1 (3 to 1 large). Fall back
   to a solid tinted surface under `@supports not (backdrop-filter)` and
   on a low-power phone.
-- Check: `site_check` `text-contrast` on glass text, measured on the
-  brightest crop behind it; the fallback rule exists in the CSS.
+- Check: no `site_check` id measures contrast; compute it for glass
+  text on the brightest crop behind it; the fallback rule exists in the
+  CSS.
 
 ## Navigation and wayfinding
 
@@ -59,7 +60,7 @@ item binds. Copy items hold in English and Arabic alike.
   canvas. A difference-blend header still meets 4.5 to 1 (3 to 1 large)
   over every frame it crosses.
 - Check: count header links in the markup: 7 links fails;
-  `site_check` `text-contrast` over the lightest and darkest sections.
+  compute the contrast over the lightest and darkest sections.
 
 ### G49. Progress or chapter indicator
 - Do: on a long storytelling page, a hairline progress bar, a section

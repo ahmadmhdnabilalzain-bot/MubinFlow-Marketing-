@@ -823,8 +823,9 @@ For every task:
   - needs first: `production-plan` (signed-off)
   - needs first when the piece carries Arabic: `arabic-brand-sheet` (signed-off)
   - hands off to: `film-editor`, `graphic-designer`, `compositor`,
-    `sound-designer`, `colourist` (one Hand-off row for each, and no other; the
-    signer and reviewers are reached by the sign-off route, not a Hand-off row)
+    `sound-designer`, `colourist`, `web-developer` (one Hand-off row for each,
+    and no other; the signer and reviewers are reached by the sign-off route,
+    not a Hand-off row)
   - feeds: `rough-cut`, `design-deliverable`
   - released: no, this kind of document is never released
 
@@ -875,6 +876,12 @@ You work inside none.
 
 - `stop-own-automation`, owned by `operations-manager`: Safe-stop an automation
   we own (protective; level 0: alone)
+- `stop-own-broken-page-or-form`, owned by `web-developer`: Stop a broken page
+  or form we own (protective; level 0: alone)
+- `roll-back-to-last-release`, owned by `web-developer`: Roll a site back to the
+  last released version (protective; level 0: alone)
+- `delete-stored-host-access`, owned by `web-developer`: Delete the stored host
+  access once it is not needed (protective; level 0: alone)
 
 ### Worked call forms
 

@@ -17,7 +17,7 @@ stagger sweeps left to right so the picture assembles as a wave. At the
 end the real `<img>` fades in over the points: the particles are the
 entrance, the image keeps text sharp, selectable and indexable. The
 lab picture is a lit render of a CC0 camera model (Poly Haven
-Camera_01) on a dark teal ground, made by `tools/picture.mjs`; it is
+Camera_01) on a dark teal ground; it is
 not a dashboard or a mock window.
 
 ## Who uses it

@@ -15,7 +15,7 @@ import { routeComposition } from "./route-composition";
 import { routeScene } from "./route-scene";
 import { routeShot } from "./route-shot";
 import { readSource } from "./source";
-import { framesOfFilm, storeAll } from "./store";
+import { framesOfFilm, putFile, storeAll } from "./store";
 import type {
   RouteInput, RouteMade, RouteRefused, StudioMediaOptions,
 } from "./types";
@@ -38,6 +38,9 @@ function badRequest(r: MarketingRenderRequest): string | null {
   if (!MarketingPieceKey.safeParse(r.piece).success) return "the piece key";
   if (!MarketingRenderRoute.safeParse(r.route).success) return "the route";
   if (!MarketingRenderMode.safeParse(r.mode).success) return "the mode";
+  if (r.mode === "model" && r.route !== "shot") {
+    return "a model is made from a shot (route shot) only";
+  }
   const t = r.times;
   if (r.mode !== "stills") return t === undefined ? null
     : "times are for stills only";
@@ -47,8 +50,25 @@ function badRequest(r: MarketingRenderRequest): string | null {
     + `${L.maxSeconds} s`;
 }
 
+/** A model: one GLB, kept as kind model, its facts and size measured. */
+async function afterModel(o: StudioMediaOptions, client: string,
+  m: NonNullable<RouteMade["model"]>) {
+  const limits = limitsOf(o);
+  const r = await putFile(o.files, client, m.file,
+    { purpose: "media", extension: "glb" }, limits.maxFileBytes);
+  if (!r.ok) return r;
+  const measures = { ...measureStills(0, []), model: m.facts,
+    sizeBytes: fs.statSync(m.file).size };
+  const out = MarketingRenderOutput.safeParse(
+    { frames: [], file: r.ref, measures });
+  return out.success ? marketingOk({ rendered: out.data })
+    : marketingRefuse("render-refused", "the model could not be described"
+      + " in the contract's shape");
+}
+
 async function afterRoute(o: StudioMediaOptions, client: string,
   made: RouteMade, work: string) {
+  if (made.model) return afterModel(o, client, made.model);
   const limits = limitsOf(o);
   let frames = made.frames;
   let measures;

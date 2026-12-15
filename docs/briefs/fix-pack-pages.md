@@ -64,3 +64,10 @@ limit: 2 hours. Touch nothing outside your file set.
 Finish with a reply in this session: branch and last commit sha;
 files changed; each check you ran with its exact result; anything the
 lead must wire; anything you could not do and why.
+
+## Addendum 1 (lead, 01:35)
+`node --test tools/*.test.mjs` test "no pack line tells the agent to
+run a command" fails on cap-gpgpu-assemble.md:20, cap-gpgpu-field.md:8
+and cap-perf.md:22, 40, 72, 76 (a command, or a `tools/` or `lab/`
+path). Item 5 covers them: reword so no line names one. Done when,
+added: `node --test tools/*.test.mjs` has 0 failures.

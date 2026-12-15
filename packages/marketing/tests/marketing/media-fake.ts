@@ -76,7 +76,8 @@ export function fakeMedia(files: MarketingFiles,
         : await put(request.mode, isModel ? "glb" : "mp4");
       const facts = isModel && !m.omit ? { model: { materials: 2,
         triangles: m.triangles ?? 12000, bytes: m.bytes ?? 90000,
-        bounds: { min: [-0.1, 0, -0.1], max: [0.1, 0.3, 0.1] } } } : {};
+        bounds: { min: [-0.1, 0, -0.1] as [number, number, number],
+          max: [0.1, 0.3, 0.1] as [number, number, number] } } } : {};
       return marketingOk({ rendered: { ...(file ? { file } : {}), frames,
         measures: { framesWritten: frames.length || 60, jumpsAtMs: [],
           blockedData: [], ...facts, ...(file && !isModel

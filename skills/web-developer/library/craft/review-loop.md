@@ -63,11 +63,11 @@ progress against one yardstick.
    reference films and the stills, each by file reference, with the
    page's one-sentence idea and the grade you claim. Nothing else:
    not your opinion of the result.
-4. **Receive the critique.** The reviewer writes it with the method in
-   [side-by-side film critique](
-   ../../../quality-reviewer/library/film-review/side-by-side-films.md):
-   pace, density, art quality, motion smoothness, type, what to fix
-   first, verdict `fix` or `accept`.
+4. **Receive the critique.** It arrives as the quality reviewer's
+   review on the build record. The reviewer sets the page's films
+   beside the references and writes: pace, density, art quality,
+   motion smoothness, type, what to fix first, verdict `fix` or
+   `accept`.
 5. **Fix** the first item named, then the next, as far as the round
    allows. A fix you disagree with is answered in writing in `fixes`,
    not skipped.

@@ -4,9 +4,10 @@
 import fs from "node:fs";
 import path from "node:path";
 import {
-  blenderRenderer, encode, ShotRefused, threeRenderer, validateShot,
+  encode, ShotRefused, threeRenderer, validateShot,
   type RenderOptions, type ShotInput, type ShotRenderer,
 } from "@payroll/marketing-studio-three-d";
+import { blenderWithModel, routeModel } from "./route-model";
 import { studioRoot } from "./studio-root";
 import type { RouteInput, RouteMade, RouteRefused } from "./types";
 
@@ -20,7 +21,7 @@ function engineOf(i: RouteInput): ShotRenderer {
     return i.opts.runpodBlender;
   }
   return i.opts.blenderInstalled === true && i.opts.shotEngine === "blender"
-    ? blenderRenderer : threeRenderer;
+    ? blenderWithModel(textureDir()) : threeRenderer;
 }
 
 /** A draft is half size and lightly sampled. */
@@ -48,10 +49,14 @@ function checkShot(i: RouteInput): ShotInput | string {
     : shot;
 }
 
-function opts(dir: string, extra: Partial<RenderOptions>): RenderOptions {
+function textureDir(): string | undefined {
   const tex = path.join(studioRoot(), "three-d", "assets");
-  return { outDir: dir, ...(fs.existsSync(tex) ? { textureDir: tex } : {}),
-    ...extra };
+  return fs.existsSync(tex) ? tex : undefined;
+}
+
+function opts(dir: string, extra: Partial<RenderOptions>): RenderOptions {
+  const tex = textureDir();
+  return { outDir: dir, ...(tex ? { textureDir: tex } : {}), ...extra };
 }
 
 async function stills(r: ShotRenderer, shot: ShotInput, i: RouteInput) {
@@ -82,6 +87,7 @@ Promise<RouteMade | RouteRefused> {
   if (!av.ok) return { ok: false, message: `the ${r.name} engine is not `
     + `available: ${av.reason ?? "no reason given"}` };
   try {
+    if (i.mode === "model") return await routeModel(r, checked, i.work);
     if (i.mode === "stills") {
       return { ok: true, blocked: [], frames: await stills(r, checked, i) };
     }

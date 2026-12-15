@@ -1,6 +1,11 @@
 # GPU studio: generated photography and Blender renders
 
-Verified: 2026-12-14
+Verified: 2026-12-15
+
+Site pictures go first to GPT Image 2.6 (people on Nano Banana 3), as
+[Art ordering](art-ordering.md) says. The Z-Image model of this page
+is the fallback, used only when the first adapter is not connected
+and the plan lists it.
 
 When you need a real photograph-grade picture or a real 3D render for
 a page, read "Choose the tool", then the section of the tool you
@@ -46,9 +51,10 @@ The real path, step by step:
 2. A signed generation plan exists for your piece. Today the
    generation specialist writes and signs it, and it lists each site
    picture as an asset of kind `picture` with the setting
-   `need: site-imagery` (that setting is what sends it to the studio
-   model; any other need goes to the other picture makers). You do not
-   write the plan yourself.
+   `need: site-imagery` (that setting sends it to GPT Image 2.6; with
+   people, `need: people` sends it to Nano Banana 3; the studio model
+   is only the fallback, and the plan must list its model for the
+   fallback to be allowed). You do not write the plan yourself.
 3. Inside your landing page build task, call `media_make` with
    `act: make` for an asset of that plan, for your own piece only. You
    never judge: the quality reviewer judges each attempt.
@@ -63,11 +69,27 @@ amended; do not ask the tool for something the plan does not name.
 Draft at 1024 px. The worker rounds sizes to multiples of 16 and
 makes pictures from 256 to 2048 px a side [S39655].
 
-The model is Z-Image-Turbo (apache-2.0): bf16, 9 steps, guidance 0.
+The fallback model is Z-Image-Turbo (apache-2.0): bf16, 9 steps, guidance 0.
 Guidance 0 means a negative prompt does nothing, so say what you want
 and leave out what you do not [S39655].
 
-### Prompt rules for photoreal product and editorial pictures
+### Prompt rules for GPT Image 2.6 site pictures
+
+- Write plain sentences, English: subject, material, light, lens,
+  setting, colour, mood. No keyword lists, no quality tags.
+- Say the material and what the object rests on, the light as a
+  photographer would, and the lens and distance.
+- Name the palette in two or three colours from the client's brand.
+- No words, numbers, logos or signs in the picture: copy lives in
+  HTML. UAE only; people are anonymous and modestly dressed, and a
+  site picture with people uses `need: people`.
+- The phone crop is its own asset in the plan, composed and lit for a
+  3:4 or 9:16 frame, never a crop of the wide one.
+- Judge the result at full size against the reference you were given.
+  This section sets no price and no limit: the plan's money and
+  attempts are the host's.
+
+### Prompt rules for the fallback, Z-Image, photoreal pictures
 
 - Write plain sentences, English, 60 to 150 words: subject, material,
   light, lens, setting, colour, mood, in that order.

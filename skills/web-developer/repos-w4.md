@@ -96,8 +96,8 @@ licence. This is a reading for builders, not legal advice.
   Image resize and AVIF or WebP encoding in a build; it ships a native
   library with its own notices. Verdict: use as a tool.
 - **fonttools (`pyftsubset`)**: 4.69.1, MIT (read). Last activity n.d.
-  (installed here). Gives: The subsetting used in [fonts](frameworks/rich-
-  fonts-arabic-english.md). Verdict: use as a tool.
+  (installed here). Gives: The subsetting used in
+  [fonts](library/rich/fonts-arabic-english.md). Verdict: use as a tool.
 - **glyphhanger**: 7.3.0, MIT (read). Last activity 2026-12-01. Gives: Finds
   the glyphs a site uses to feed a subset. Verdict: use as a tool.
 - **subfont**: 7.3.0, MIT (read). Last activity 2026-09-20. Gives: Subsets

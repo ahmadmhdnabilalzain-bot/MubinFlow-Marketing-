@@ -70,3 +70,11 @@ Time limit: 2 hours. Touch nothing outside your file set.
 Finish with a reply in this session: branch and last commit sha;
 files changed; each check you ran with its exact result; anything
 the lead must wire; anything you could not do and why.
+
+## Addendum 1 (lead, 01:35)
+Your file set also includes `packages/marketing/tests/marketing/
+media-fake.ts` and `tests/marketing/services/check-film.test.ts`
+(types only, done in 6f0fdb8e). Also: in packages/media-studio,
+`npx tsc --noEmit -p tsconfig.node.json` fails at
+tests/shot-model.test.ts(84,7): type the fake fetch properly; change
+nothing else. Done when that command and `npx vitest run` pass there.

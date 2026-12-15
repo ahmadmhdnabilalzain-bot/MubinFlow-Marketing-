@@ -10,8 +10,9 @@ master-guide-2.md)) is the same list. Ids (G1, G2 ...) are quoted in
 reports.
 
 How you check, with your own tools only:
-- `site_workspace`: read your own CSS, markup and scene code, and
-  search them for a value or a property. Most items are checked here.
+- `site_workspace`: read your own CSS, markup and scene code (act
+  `read` or `list`) and look in them for a value or a property. Most
+  items are checked here.
 - `site_check`: measured facts of the built page (contrast, overflow,
   structure, timing).
 - `web_capture` and `site_look`: pictures at desktop and phone size,
@@ -41,8 +42,8 @@ How you check, with your own tools only:
 - Only opaque fills are banned: a translucent highlight (white at 10 to
   15 percent alpha, better a tinted near-white token at that alpha) is
   allowed (G46).
-- Check: `site_check` `pure-black-white`; `site_workspace` search of
-  styles and scene code (`setClearColor`, `scene.background`): zero.
+- Check: no `site_check` id covers it; read the styles and scene code
+  (`setClearColor`, `scene.background`) with `site_workspace`: zero.
 
 ### G3. Tinted neutrals
 - Do: every grey, border and shadow carries 2 to 5 percent of the brand
@@ -54,8 +55,9 @@ How you check, with your own tools only:
 - Do: body text at least 4.5 to 1 against its ground; large text, UI
   icons and control edges at least 3 to 1; measured on the worst crop
   for text over a picture. Say "meets the WCAG contrast ratio".
-- Check: `site_check` `text-contrast` on every pair used; any pair
-  under the ratio fails (3.8 to 1 body text fails). Pictures for text
+- Check: no `site_check` id measures contrast; compute each pair used
+  from the tokens; any pair under the ratio fails (3.8 to 1 body text
+  fails). Check by eye on the stills as well. Pictures for text
   over images, glass (G47) and a difference-blend header (G48).
 
 ### G5. Three text tones
@@ -65,8 +67,8 @@ How you check, with your own tools only:
   or muted text that carries meaning (labels, captions, placeholders,
   metadata) still reaches 4.5 to 1, or 3 to 1 when it counts as large
   text. When a tone falls below that ratio, the ratio wins: raise it.
-- Check: three tokens exist, used by role; `site_check` `text-contrast`
-  on each tone over each surface; a placeholder at 3 to 1 fails.
+- Check: three tokens exist, used by role; compute the ratio of each
+  tone over each surface from the tokens; a placeholder at 3 to 1 fails.
 
 ### G6. Semantic colours only for feedback
 - Do: success emerald or sage, warning amber or warm gold, error
@@ -141,8 +143,8 @@ How you check, with your own tools only:
 ### G15. Paragraph measure
 - Do: running text 55 to 75 characters a line, set with
   `max-inline-size: 65ch` (never above 75ch), in both languages.
-- Check: `site_check` `measure`; CSS: every paragraph container is
-  capped at 75ch or less; a 90ch line fails.
+- Check: no `site_check` id measures it; read the CSS: every paragraph
+  container is capped at 75ch or less; a 90ch line fails.
 
 ### G16. Negative space
 - Do: at least 30 percent of the viewport stays empty (no text, image or

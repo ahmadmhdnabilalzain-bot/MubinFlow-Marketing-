@@ -13,7 +13,7 @@ export type MakeAttemptState = "pending" | "made" | "accepted" | "rejected"
 /** One attempt at one asset. */
 export type MakeAttempt = {
   client: string; piece: string; asset: string; attempt: number;
-  kind: "image" | "video" | "voice" | "music" | "sound";
+  kind: "image" | "video" | "voice" | "music" | "sound" | "model";
   /** The act-once key: a second call with it is the first answer. */
   key: string;
   provider: string; model: string; prompt: string; seed: number;

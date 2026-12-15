@@ -19,8 +19,8 @@ the starter `templates/cap-perf-starter/` (seed it with
 4. `budget.js` trades pixel ratio for frame time while it plays.
 5. `lifecycle.js` stops the loop offscreen and on a hidden tab, and
    frees everything on a route change.
-6. Lighting comes from an environment baked once (`tools/bake-env.mjs`
-   writes `public/env/room.bin`) and uploaded as data, not built by
+6. Lighting comes from an environment baked once (the starter
+   ships `public/env/room.bin`) and uploaded as data, not built by
    `PMREMGenerator.fromScene` at start. See "Bake the environment".
 7. Assets are prepared before they ship as meshopt geometry and KTX2
    textures (see Tuned values); `media_make` makes the posters.
@@ -37,7 +37,7 @@ load nothing heavy before the first paint), not their code.
 
 Chromium with CPU 4x and Slow 4G (1.6 Mbps, 150 ms), phone viewport
 390x844 at DPR 2.625, SwiftShader GL (software, not a real GPU), build
-served with brotli [S39443]. Tool: `lab/cap-perf/tools/measure.mjs`.
+served with brotli [S39443].
 Check your own page the same way with `site_check` (eight widths) and
 `web_capture`. Blocking time is the load phase only: first paint to
 the first live frame.
@@ -69,13 +69,12 @@ What blocked the main thread, found with a CPU profile and a trace:
 - MSAA on a phone at pixel ratio 2 or more: off, the density hides
   edges.
 
-The bake: `NODE_PATH=$(npm root -g) node tools/bake-env.mjs` writes
-`public/env/room.bin`, mip levels 128 to 8 px of the prefiltered room
-lighting, six faces, RGBA half floats. Level 0 is rebuilt from level 1
-at load. It needs Playwright and Chromium once, at build time. To
-light with another environment, change the scene in `tools/bake.js`
-and bake again. `src/lib/env.js` loads the file and `src/scene.js`
-uses it.
+The bake: the starter ships `public/env/room.bin`; the bake script is
+not delivered and you cannot run it. The file holds mip levels 128 to
+8 px of the prefiltered room lighting, six faces, RGBA half floats.
+Level 0 is rebuilt from level 1 at load. To light with another
+environment, ask the lead for a new bake. `src/lib/env.js` loads the
+file and `src/scene.js` uses it.
 
 Honest reading:
 - Poster-first did not change LCP: Chrome skips low-entropy images

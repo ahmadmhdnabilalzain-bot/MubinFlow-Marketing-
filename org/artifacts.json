@@ -610,7 +610,8 @@
         "graphic-designer",
         "compositor",
         "sound-designer",
-        "colourist"
+        "colourist",
+        "web-developer"
       ],
       "reviewers": [
         "quality-reviewer"
@@ -900,7 +901,8 @@
       ],
       "reviewers": [
         "cro-specialist",
-        "seo-specialist"
+        "seo-specialist",
+        "quality-reviewer"
       ],
       "signOff": "operations-manager"
     },
