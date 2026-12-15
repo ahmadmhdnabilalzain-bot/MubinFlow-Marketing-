@@ -13,7 +13,7 @@ import type { MarketingMediaRequest } from "../ports";
 import { marketingAuditMove } from "./toolhost-moves";
 import { marketingMakeRoute, type MakeRoute } from "./make-routes";
 import {
-  bothModels, noted, planNamesFallback, swapped, type Chosen,
+  bothModels, noted, swapped, type Chosen,
 } from "./make-fallback";
 import {
   marketingMakeProfile, marketingMakeSeed, marketingMakeSheet, settingOf,
@@ -125,7 +125,7 @@ function redoCheck(c: Ctx): { replaces?: number; why?: string }
 
 async function afterRoute(c: Ctx): Promise<MarketingToolAnswer> {
   const early = rule(c, 0);
-  if (early && !planNamesFallback(c, c.asset.model)) return early;
+  if (early) return early;
   const redo = redoCheck(c);
   if ("ok" in redo) return redo as MarketingToolAnswer;
   const sheet = await sheetOf(c, redo.replaces !== undefined);

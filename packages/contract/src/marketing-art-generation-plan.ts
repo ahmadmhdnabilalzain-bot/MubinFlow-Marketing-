@@ -49,6 +49,9 @@ export const MarketingGenerationAsset = z.strictObject({
   purpose: text(1, 200),
   kind: z.enum(MARKETING_ASSET_KINDS),
   model: text(1, 120),
+  /** The model of the route's fallback, when the plan allows it: a
+   * request for it is accepted as one for `model` is. */
+  fallbackModel: text(1, 120).optional(),
   why: marketingProse(400),
   promptData: marketingData(4000),
   references: z.array(text(1, 160)),
