@@ -33,8 +33,9 @@ async function rig(puts: Put[], agent = "web-developer") {
   const env = { ports: r.ports, flagger, run: { client: CLIENT,
     agent: agent as never, task: run.task, step: run.step },
   opts: { workspace: host(puts) } };
-  const put = async (client: string, ext: string, bytes: Uint8Array) => {
-    const f = await r.ports.files.put(client, { purpose: "media", bytes,
+  const put = async (client: string, ext: string, bytes: Uint8Array,
+    purpose: "media" | "customer-list" = "media") => {
+    const f = await r.ports.files.put(client, { purpose, bytes,
       extension: ext });
     if (!f.ok) throw new Error("fixture file not stored");
     return f.ref;
@@ -65,6 +66,15 @@ describe("site_workspace import", () => {
     expect(said(a)).toMatch(/^other-client: that file is not this client/);
     expect(puts).toEqual([]);
   });
+  it("refuses a file kept for another purpose, such as a list",
+    async () => {
+      const puts: Put[] = [];
+      const { env, put } = await rig(puts);
+      const ref = await put(CLIENT, "json", PNG, "customer-list");
+      expect(said(ask(await call(env, ref, "a.json"))))
+        .toMatch(/^action-refused: only a picture/);
+      expect(puts).toEqual([]);
+    });
   it("refuses a file that is not there, in words", async () => {
     const puts: Put[] = [];
     const { env } = await rig(puts);
