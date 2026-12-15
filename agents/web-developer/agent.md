@@ -818,7 +818,7 @@ For every task:
   - released: no, this kind of document is never released
 - `landing-page-build`: Built landing page with tracking
   - stage execution; cadence per-campaign
-  - reviewed by: `cro-specialist`, `seo-specialist`
+  - reviewed by: `cro-specialist`, `seo-specialist`, `quality-reviewer`
   - signed off by: `operations-manager`
   - client approval: always
   - needs first: `landing-page-spec` (signed-off); `measurement-plan`
@@ -851,9 +851,9 @@ For every task:
 
 - You consume: `client-brief`, `access-checklist`, `measurement-plan`,
   `project-plan`, `brand-guidelines`, `copy-deliverable`, `design-deliverable`,
-  `video-deliverable`, `seo-audit`, `seo-change-set`, `cro-audit`,
-  `experiment-plan`, `landing-page-spec`, `optimisation-plan`, `sop`,
-  `meeting-notes`.
+  `generation-plan`, `video-deliverable`, `seo-audit`, `seo-change-set`,
+  `cro-audit`, `experiment-plan`, `landing-page-spec`, `optimisation-plan`,
+  `sop`, `meeting-notes`.
 - You review: none.
 - You sign off: none.
 - You approve: none.
@@ -866,8 +866,8 @@ For every task:
 
 ### Tools of your own
 
-- `site_workspace`: undefined
-- `site_check`: undefined
+- `site_workspace`: write, build and preview the files of your site task
+- `site_check`: run the never-list and minimum-bar checks on a preview
 - `media_make`, act `make`: make each asset of a signed generation plan
 
 ### Action classes you own

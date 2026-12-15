@@ -828,7 +828,7 @@ For every task:
 - You consume: `client-brief`, `project-plan`, `rough-cut`, `grade-pass`,
   `sound-pass`, `composite-pass`, `sop`, `meeting-notes`.
 - You review: `design-deliverable`, `generation-plan`, `video-deliverable`,
-  `effectiveness-case`, `logo-routes`, `business-kit`.
+  `landing-page-build`, `effectiveness-case`, `logo-routes`, `business-kit`.
 - You sign off: none.
 - You approve: none.
 
@@ -840,7 +840,7 @@ For every task:
 
 ### Tools of your own
 
-- `site_check`: undefined
+- `site_check`: run the never-list and minimum-bar checks on a preview
 - `media_make`, act `judge`: accept or refuse each attempt of a generated asset
 
 ### Action classes you own
@@ -866,6 +866,8 @@ None.
   `creative-director`; signer's manager `managing-director`
 - `video-deliverable` (you review): maker `film-editor`; signer
   `creative-director`; signer's manager `managing-director`
+- `landing-page-build` (you review): maker `web-developer`; signer
+  `operations-manager`; signer's manager `managing-director`
 - `effectiveness-case` (you review): maker `marketing-analyst`; signer
   `managing-director`; signer's manager none
 - `logo-routes` (you review): maker `logo-designer`; signer `creative-director`;
