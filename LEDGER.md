@@ -5541,3 +5541,13 @@ The owner's words are in
   first route's adapter is not connected. Each picture is paid per
   image, inside the client's approved budget. Keys reach the host
   through its vault, never through chat.
+- **Owner, later**: "switch to nano banana and gpt 2.6 and mid journey
+  v9 depending on what works best for every case."
+- **Decided, per case**: photos, products, interiors, hero and mood
+  pictures, and pictures that carry words: GPT Image 2.6. People and
+  faces: Nano Banana 3. Studio GPU model: fallback only. Midjourney v9
+  is not routed: as read on 15 Dec it has no official public
+  interface, and driving its chat app by automation is against its
+  terms. It stays a person-run tool from the agent's written brief
+  (generation-specialist, "tools outside the route") until Midjourney
+  ships an official interface; then it gets an adapter and a row.
