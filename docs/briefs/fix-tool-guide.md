@@ -64,3 +64,11 @@ limit: 2 hours. Touch nothing outside your file set.
 Finish with a reply in this session: branch and last commit sha;
 files changed; each check you ran with its exact result; anything the
 lead must wire; anything you could not do and why.
+
+## Addendum 1 (lead, 01:35)
+Eval questions live in `evals/web-developer/` at the repo root (the
+validator reads that folder), not `skills/web-developer/evals/`. Put
+your eval file there under a name of your own; it is in your set.
+Also done when: `node --test tools/*.test.mjs` has no failure caused
+by your files (no pack line may name a command, or a `tools/` or
+`lab/` path).

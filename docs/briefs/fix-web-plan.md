@@ -68,3 +68,45 @@ limit: 2 hours. Touch nothing outside your file set.
 Finish with a reply in this session: branch and last commit sha;
 files changed; each check you ran with its exact result; anything the
 lead must wire; anything you could not do and why.
+
+## Addendum 1 (lead, 01:35): decisions 1 and 6, wider file set
+First run `git fetch origin claude/ecstatic-sagan-pzwc9n && git merge
+--no-edit FETCH_HEAD` (your first part, U10 and U11 are merged there).
+
+Your file set now also includes: `tools/gen-policy.mjs`,
+`tools/lib/lifecycle.mjs` and their tests;
+`packages/engine/src/marketing/common.ts`, `gates.ts`,
+`plan-triggers.ts` and their tests; the generation plan body schema
+in `packages/contract` (`MarketingGenerationPlanBody`, its asset
+type) and `marketingGenerationAllows`;
+`packages/marketing/src/marketing/services/make-fallback.ts` and
+`tests/marketing/services/site-imagery-route.test.ts`.
+
+Decision 1, revised: add an either-of need to the lifecycle rows
+(`anyOf: [...]`, met when one listed artifact reaches its status),
+supported by gen-policy, lifecycle.mjs and the engine's `judge`.
+`generation-plan` needs `production-plan` signed-off OR a
+`landing-page-build` for the same piece in progress. Every other row
+keeps its exact rule; prove it with the existing lifecycle tests.
+Trigger: mirror the `piece-is-generated` mechanism. Whatever starts a
+landing page build for a piece carries the same declaration; when it
+is set, `plan-triggers.ts` opens a generation plan task for the
+generation specialist for that piece. If no artifact that starts a
+landing page build can carry the declaration without a new field,
+add the field there (same name, same meaning) and say so.
+
+Decision 6: a plan asset may name an optional `fallbackModel`. The
+engine rule accepts either the asset's model or its fallbackModel,
+with the same estimate and budget checks. `make-fallback.ts` uses it
+when the first route's adapter is not connected; with no
+fallbackModel the fallback is refused in words. Remove the "probe the
+first adapter" workaround if it is no longer needed. Tests: plan with
+fallbackModel and openai not connected makes on runpod; without it,
+refused in words; a model mismatch is still refused.
+
+Extended test: the end-to-end test now starts from the landing page
+build: trigger, generation plan task, plan written and signed, then
+`media_make` accepted.
+
+Done when, added: engine tests pass; `node --test tools/*.test.mjs`
+has no failure caused by your files.
