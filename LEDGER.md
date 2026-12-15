@@ -5495,3 +5495,27 @@ The owner's words are in
   ratios. The full-screen menu traps focus, closes on Escape and
   returns focus. Looping video plays muted and inline, shows a poster
   and pauses under reduced motion, and has a pause control.
+
+### 4ji. Four fixes to the web agent; GPU review spend approved (owner, 15 Dec)
+
+- **Owner**: "Add these 4 fixes to the agent", after a study of 20
+  award-level animated sites showed the gap is art, review and
+  honest targets, not the library list.
+- **Decided**: (A) the web developer gets the art those sites use:
+  pictures, loops and textures through `media_make` under its
+  landing page build, modelled 3D through the Blender starter and
+  `media_render`, sound by Web Audio synthesis or the sound
+  designer's generation plan, and a `site_workspace` act `import`
+  that copies a client file the task made into the workspace. No
+  outside sound library is added: synthesis needs no licence. (B) A
+  premium page goes through at least three rounds of build, scroll
+  films recorded on the GPU studio, side-by-side films of reference
+  sites, a quality reviewer's critique and fixes; `site_check` makes
+  the films, and the landing page build record cannot be premium
+  without the three rounds. (C) A study set of the 20 sites, in our
+  own words with no copied code, joins the web developer's pack.
+  (D) A build states its grade: "weekend" by default, "agency-scale"
+  only where real authored 3D assets exist. The owner's go covers
+  the Runpod Serverless endpoint for the GPU studio and short GPU
+  sessions for review films, inside the 8 USD cap (4jf); each
+  billable create still states its hourly price.
