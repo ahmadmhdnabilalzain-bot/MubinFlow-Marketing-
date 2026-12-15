@@ -20,9 +20,11 @@ export function findBpyPython(): string | undefined {
   return c.find((p) => p && existsSync(p));
 }
 
-function run(py: string, args: string[]): Promise<void> {
+/** Runs one of the Blender scripts headless and waits for it. */
+export function runBlenderScript(py: string, file: string,
+  args: string[]): Promise<void> {
   return new Promise((resolve, reject) => {
-    const p = spawn(py, ["-I", script, "--", ...args],
+    const p = spawn(py, ["-I", file, "--", ...args],
       { stdio: ["ignore", "pipe", "pipe"] });
     let err = "";
     p.stderr.on("data", (d) => (err += d));
@@ -61,7 +63,7 @@ export const blenderRenderer: ShotRenderer = {
       writeFileSync(tf, JSON.stringify(given));
       args.push("--tracks", tf);
     }
-    await run(py, args);
+    await runBlenderScript(py, script, args);
     const timing = JSON.parse(readFileSync(
       path.join(o.outDir, "timing.json"), "utf8"));
     return { engine: "blender",

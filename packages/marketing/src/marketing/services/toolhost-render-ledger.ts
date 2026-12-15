@@ -36,10 +36,13 @@ const isMode = (stepId: string, mode: Mode) =>
 export type MarketingRenderLeft = Record<Mode, number>;
 
 function bound(env: MarketingToolEnv): MarketingRenderLeft {
-  return env.opts.renders ?? MARKETING_RENDER_LIMITS.perTask;
+  return { ...MARKETING_RENDER_LIMITS.perTask, ...env.opts.renders };
 }
 
-const FORMAT = { stills: "png", draft: "mp4", final: "mp4" } as const;
+// A model has no format of its own in the product's list yet; its
+// job is written as a still asset, and the file itself is a GLB.
+const FORMAT = { stills: "png", draft: "mp4", final: "mp4",
+  model: "png" } as const;
 
 /** The job as first written: queued, before the service is asked. */
 function queued(env: MarketingToolEnv, i: MarketingMediaRenderInput,
@@ -50,8 +53,9 @@ function queued(env: MarketingToolEnv, i: MarketingMediaRenderInput,
   return { id: marketingKeyedId("render", run.client, i.piece, stepId),
   client: run.client, piece,
   step: "render" as const, stepId,
-  component: i.route, kind: i.mode === "stills" ? "image" as const
-    : "video" as const, provider: "studio", model: `studio-${i.route}`,
+  component: i.route, kind: i.mode === "stills" || i.mode === "model"
+    ? "image" as const : "video" as const, provider: "studio",
+  model: `studio-${i.route}`,
   requestSheet: source, asked: profile, rightSize: profile, attempt: 1,
   task: run.task.id, estimate: 0, state: "queued" as const,
   createdAt: at };
@@ -163,7 +167,8 @@ export async function marketingRenderReserve(env: MarketingToolEnv,
 async function text(tx: MarketingStoreOps, env: MarketingToolEnv,
   id: string): Promise<string> {
   const l = await left(tx, env, id);
-  return `${l.stills} stills, ${l.draft} drafts, ${l.final} finals`;
+  return `${l.stills} stills, ${l.draft} drafts, ${l.final} finals, `
+    + `${l.model} models`;
 }
 
 /** What is left of the bound after the jobs written so far. */
@@ -179,7 +184,8 @@ async function left(tx: MarketingStoreOps, env: MarketingToolEnv,
       && j.task === env.run.task.id).length,
   MARKETING_RENDER_LIMITS.perPiece[m]
     - rows.filter((j) => isMode(j.stepId, m)).length));
-  return { stills: n("stills"), draft: n("draft"), final: n("final") };
+  return { stills: n("stills"), draft: n("draft"), final: n("final"),
+    model: n("model") };
 }
 
 /** Points the job at the stored source. */

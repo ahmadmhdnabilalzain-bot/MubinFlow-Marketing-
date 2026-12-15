@@ -23,6 +23,8 @@ export type FakeMediaOptions = {
   during?: (() => Promise<void>) | undefined;
   /** Frames and files named under another purpose of the client. */
   foreignRef?: boolean;
+  /** What a model render counts; the defaults are well inside limits. */
+  model?: { triangles?: number; bytes?: number; omit?: boolean };
 };
 
 const enc = (s: string) => new TextEncoder().encode(s);
@@ -68,12 +70,18 @@ export function fakeMedia(files: MarketingFiles,
         times.map(async (t, k) => ({ ref: o.lostFrames
           ? `${client}/media/gone-${k}.png` : await put(`f${k}`, "png"),
         atMs: Math.round(t * 1000) }))) : [];
+      const isModel = request.mode === "model";
+      const m = o.model ?? {};
       const file = request.mode === "stills" ? undefined
-        : await put(request.mode, "mp4");
+        : await put(request.mode, isModel ? "glb" : "mp4");
+      const facts = isModel && !m.omit ? { model: { materials: 2,
+        triangles: m.triangles ?? 12000, bytes: m.bytes ?? 90000,
+        bounds: { min: [-0.1, 0, -0.1], max: [0.1, 0.3, 0.1] } } } : {};
       return marketingOk({ rendered: { ...(file ? { file } : {}), frames,
         measures: { framesWritten: frames.length || 60, jumpsAtMs: [],
-          blockedData: [], ...(file ? { sizeBytes: 2000, frameRate: 30,
-            lengthMs: 2000 } : {}) } } });
+          blockedData: [], ...facts, ...(file && !isModel
+            ? { sizeBytes: 2000, frameRate: 30, lengthMs: 2000 }
+            : isModel ? { sizeBytes: m.bytes ?? 90000 } : {}) } } });
     },
   };
   return { media, log, options: o, renders: () => n };

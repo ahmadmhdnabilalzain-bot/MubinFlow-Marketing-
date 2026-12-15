@@ -62,19 +62,27 @@ export const MARKETING_RENDER_WEB_ROUTE = "shot" as const;
 export const MARKETING_RENDER_LIMITS = {
   maxFileChars: 60000, maxFiles: 12, maxTotalChars: 200000,
   maxStills: 12, maxSeconds: 600,
-  perTask: { stills: 6, draft: 3, final: 2 },
+  perTask: { stills: 6, draft: 3, final: 2, model: 3 },
   /** Over every task of one piece, so revision rounds end. */
-  perPiece: { stills: 24, draft: 12, final: 6 },
+  perPiece: { stills: 24, draft: 12, final: 6, model: 9 },
   /** Renders of one task that failed; then no more are started. */
   failedPerTask: 6,
+} as const;
+
+/** The most a model file may hold: the web must be able to load it. */
+export const MARKETING_MODEL_LIMITS = {
+  maxBytes: 20 * 1024 * 1024, maxTriangles: 500_000,
+  maxTexturePx: 2048,
 } as const;
 
 /** The three routes of the render service. */
 export const MarketingRenderRoute = z.enum(["scene", "composition", "shot"]);
 export type MarketingRenderRoute = z.infer<typeof MarketingRenderRoute>;
 
-/** What a render makes: frames, a half-size draft, or the final. */
-export const MarketingRenderMode = z.enum(["stills", "draft", "final"]);
+/** What a render makes: frames, a half-size draft, the final, or a
+ * 3D model file (GLB; the `shot` route only). */
+export const MarketingRenderMode =
+  z.enum(["stills", "draft", "final", "model"]);
 export type MarketingRenderMode = z.infer<typeof MarketingRenderMode>;
 
 const L = MARKETING_RENDER_LIMITS;
@@ -126,6 +134,12 @@ function checkFiles(v: Draw, ctx: Ctx) {
   }
 }
 
+function checkModel(v: Draw, ctx: Ctx) {
+  if (v.mode === "model" && v.route !== "shot") {
+    fail(ctx, ["mode"], "a model is made from a shot (route shot) only");
+  }
+}
+
 function checkTimes(v: Draw, ctx: Ctx) {
   const t = v.times;
   if (v.mode !== "stills") {
@@ -150,6 +164,7 @@ export const MarketingMediaRenderInput = z.strictObject({
   times: z.array(z.number().min(0).max(L.maxSeconds)).optional(),
 }).superRefine((v, ctx) => {
   checkFiles(v, ctx);
+  checkModel(v, ctx);
   checkTimes(v, ctx);
 });
 export type MarketingMediaRenderInput =
@@ -159,7 +174,23 @@ const ms = z.number().int().min(0);
 
 /** What the render service measured; the words of a refusal about a
  * request are data, listed in `blocked`. */
+/** The facts of a model file, as the exporter counted them. */
+export const MarketingModelFacts = z.strictObject({
+  triangles: z.number().int().min(0),
+  materials: z.number().int().min(0),
+  bytes: z.number().int().min(0),
+  /** Whether the meshes are Draco compressed: some Blender builds
+   * lack the library and the file is then plain, and says so. */
+  draco: z.boolean().optional(),
+  bounds: z.strictObject({
+    min: z.tuple([z.number(), z.number(), z.number()]),
+    max: z.tuple([z.number(), z.number(), z.number()]),
+  }),
+});
+export type MarketingModelFacts = z.infer<typeof MarketingModelFacts>;
+
 export const MarketingRenderMeasures = z.strictObject({
+  model: MarketingModelFacts.optional(),
   framesWritten: z.number().int().min(0),
   jumpsAtMs: z.array(ms).max(200),
   sizeBytes: z.number().int().min(0).optional(),

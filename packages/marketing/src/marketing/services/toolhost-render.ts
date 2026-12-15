@@ -2,8 +2,8 @@
 // or a shot to the render service and gets the measures and the
 // frames. Nothing is bought, published or sent to a client.
 import {
-  MARKETING_RENDER_ARTIFACTS, MARKETING_RENDER_WEB_ROUTE,
-  MarketingRenderOutput,
+  MARKETING_MODEL_LIMITS, MARKETING_RENDER_ARTIFACTS,
+  MARKETING_RENDER_WEB_ROUTE, MarketingRenderOutput,
   type MarketingMediaRenderInput,
 } from "@payroll/contract";
 import { marketingCatalogueEntry } from "@payroll/engine/marketing";
@@ -131,6 +131,21 @@ async function call(c: Ctx): Promise<MarketingToolAnswer> {
   return done(c, r.rendered);
 }
 
+/** The words of a refusal for a model over the limits, or null. */
+export function marketingModelTooBig(out: MarketingRenderOutput):
+  string | null {
+  const m = out.measures.model;
+  const L = MARKETING_MODEL_LIMITS;
+  if (!m) return "the model came without its counts";
+  const bytes = out.measures.sizeBytes ?? m.bytes;
+  if (m.triangles > L.maxTriangles) {
+    return `the model has ${m.triangles} triangles; the limit is `
+      + `${L.maxTriangles}. Make it lighter and render it again.`;
+  }
+  return bytes > L.maxBytes ? `the model is ${bytes} bytes; the limit is `
+    + `${L.maxBytes} (20 MB). Make it lighter and render it again.` : null;
+}
+
 async function done(c: Ctx, raw: unknown): Promise<MarketingToolAnswer> {
   const { env, i } = c;
   const o = MarketingRenderOutput.safeParse(raw);
@@ -145,6 +160,12 @@ async function done(c: Ctx, raw: unknown): Promise<MarketingToolAnswer> {
       + "whole; nothing was kept", "unavailable");
   }
   const out = o.data;
+  const big = i.mode === "model" ? marketingModelTooBig(out) : null;
+  if (big) {
+    await end(c, "refused");
+    if (out.file) await env.ports.files.remove(env.run.client, out.file);
+    return marketingToolNo("render-refused", big);
+  }
   const checks = i.mode === "final" && out.file
     ? await marketingFinalChecks(env, out.file) : undefined;
   const result = out.file ?? out.contactSheet ?? out.frames[0]!.ref;
