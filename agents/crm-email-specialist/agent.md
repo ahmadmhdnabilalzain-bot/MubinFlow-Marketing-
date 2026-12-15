@@ -344,9 +344,9 @@ tools:
       composition,shot]},source:{type: string,minLength: 1,maxLength: 60000},
       files:{type: array,items:{type: object,properties:{path: *s26,text:{type:
       string,maxLength: 60000}},required:[path,text],additionalProperties:
-      false}},mode:{type: string,enum:[stills,draft,final]},times:{type: array,
-      items: &s44 {type: number,minimum: 0,maximum: 600}}},required:[piece,
-      route,source,mode],additionalProperties: false}
+      false}},mode:{type: string,enum:[stills,draft,final,model]},times:{type:
+      array,items: &s44 {type: number,minimum: 0,maximum: 600}}},required:
+      [piece,route,source,mode],additionalProperties: false}
   - type: custom
     name: media_make
     description: Make the picture, film, voice, music or effects an asset of
