@@ -25,7 +25,7 @@ for (const s of SIZES) {
     await page.waitForFunction('window.__ready === true', null,
       { timeout: 90000 });
     await page.evaluate(j.steps);
-    await page.addStyleTag({ content: '.copy,.chips,.hud,.scrim,.steps'
+    await page.addStyleTag({ content: '.copy,.shapes,.hud,.scrim,.progress'
       + '{display:none!important}.poster{display:none}' });
     await page.waitForTimeout(500);
     const file = `public/posters/${j.page}${s.tag}.jpg`;
