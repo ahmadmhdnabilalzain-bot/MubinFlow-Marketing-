@@ -3,13 +3,18 @@
 // drawn so the page still builds and runs.
 import { Mesh, MeshPhysicalMaterial, PerspectiveCamera, Scene,
   TorusKnotGeometry, WebGLRenderer, Color, NeutralToneMapping,
-  SRGBColorSpace, PMREMGenerator } from 'three';
-import { RoomEnvironment } from '@add/environments/RoomEnvironment.js';
+  SRGBColorSpace } from 'three';
+import { ENV } from './assets.js';
+import { loadBakedEnv } from './lib/env.js';
 import { createBudget } from './lib/budget.js';
 import { createLoop, disposeScene, disposeRenderer } from './lib/lifecycle.js';
 import { fitDpr } from './tier.js';
 
 const MODEL = null;  // e.g. '/models/product.glb'
+// The first frame is drawn at this pixel ratio and stepped up to the
+// target by `ramp()` once the canvas is showing: the first draw is the
+// costliest task on a phone, and the poster is still fading out.
+const START_DPR = 0.5;
 
 async function loadModel(renderer) {
   if (!MODEL) {
@@ -30,22 +35,23 @@ async function loadModel(renderer) {
 }
 
 export async function mountScene(canvas, tier, progress) {
-  const renderer = new WebGLRenderer({ canvas, antialias: tier.name === 'high',
-    powerPreference: 'high-performance' });
+  // At a pixel ratio of 2 or more, MSAA costs memory and first-frame
+  // time for edges the density already hides.
+  const renderer = new WebGLRenderer({ canvas, powerPreference:
+    'high-performance', antialias: tier.name === 'high' && devicePixelRatio < 2 });
   renderer.outputColorSpace = SRGBColorSpace;
   renderer.toneMapping = NeutralToneMapping;
   const scene = new Scene();
   scene.background = new Color('#e9edf4');
-  const pm = new PMREMGenerator(renderer);
-  scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
-  pm.dispose();
+  scene.environment = await loadBakedEnv(ENV);
   const camera = new PerspectiveCamera(30, 1, 0.1, 100);
   const model = await loadModel(renderer);
   scene.add(model);
-  const stage = { dpr: 0 };
+  const stage = { dpr: 0, max: 0 };
   const fit = () => {
     const w = canvas.clientWidth, h = canvas.clientHeight;
-    stage.dpr = Math.min(stage.dpr || 9, fitDpr(tier, w, h));
+    stage.max = fitDpr(tier, w, h);
+    stage.dpr = Math.min(stage.dpr || START_DPR, stage.max);
     renderer.setPixelRatio(stage.dpr);
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
@@ -63,7 +69,7 @@ export async function mountScene(canvas, tier, progress) {
     camera.lookAt(0, 0, 0);
     renderer.render(scene, camera);
   }, createBudget(stage, tier));
-  return { renderer, scene, camera,
+  return { renderer, scene, camera, ramp: () => stage.setDpr(stage.max),
     dispose() {
       loop.stop();
       removeEventListener('resize', fit);
