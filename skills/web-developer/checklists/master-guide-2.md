@@ -48,7 +48,7 @@ you report each G id. Every item binds.
   Lenis for smooth scroll on the 3D page only; `IntersectionObserver`
   for step states. Never GSAP ScrollTrigger (T1; [map](
   ../frameworks/gsap-to-open-map.md)).
-- Check: search imports and the lockfile for `gsap`: zero; keyboard,
+- Check: read imports and the lockfile for `gsap`: zero; keyboard,
   find-in-page and anchors still work (M6).
 
 ### G27. Purposeful microinteractions
@@ -56,9 +56,9 @@ you report each G id. Every item binds.
   visitor without slowing the page; CSS transitions and keyframes,
   Motion, View Transitions, `@property` for animated gradients. Name
   the properties moved; never `transition: all` (M7).
-- Check: `site_check` `transition-all` and `layout-animation`: none;
-  each transition lists transform, opacity, clip-path or a registered
-  property.
+- Check: read the CSS (`site_check` has no id for it): no
+  `transition: all`, no animated layout property; each transition
+  lists transform, opacity, clip-path or a registered property.
 
 ### G28. Custom shaders and GPU effects
 - Do: liquid distortion, ripples, custom lighting or particles written
@@ -116,8 +116,8 @@ you report each G id. Every item binds.
   condition, set by script when the custom cursor is live. Never on
   touch or under reduced motion; the native cursor stays on form
   fields and links.
-- Check: `site_check` `touch-cursor`; every `cursor: none` sits inside
-  the media condition; phone picture shows no custom cursor.
+- Check: read the CSS (no `site_check` id): every `cursor: none` sits
+  inside the media condition; phone picture shows no custom cursor.
 
 ### G34. Magnetic controls
 - Do: primary buttons and nav links pull toward the pointer inside a
@@ -132,7 +132,7 @@ you report each G id. Every item binds.
   on the visitor's tap; a visible sound toggle in the header (button,
   `aria-pressed`, a label) that remembers its state; low master gain in
   one named constant; audio persists across page transitions (G32).
-- Check: `site_check` `audio-autoplay`; first-load picture shows the
+- Check: read the code (no `site_check` id): first-load still shows the
   toggle off; no `AudioContext` resume before a user gesture (M5).
 
 ## Loading, pacing and atmosphere

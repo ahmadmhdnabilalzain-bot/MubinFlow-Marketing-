@@ -5,8 +5,8 @@ Use for any site that must reach the level of the best current work: a
 or bike showroom with a configurator, a restaurant with a 3D menu. It
 holds the methods drawn from a teardown of 41 current sites, the
 playbooks, the library list with licences and the probe that read the
-sites. The measured records are in `docs/benchmarks/web-award-sites/`
-(start at its `index.md`); the older studies are in
+sites. The measured records are held by the lead, not in this pack; the
+older studies are in
 [award techniques](../../frameworks/award-techniques.md) and
 [studied sites](../../frameworks/studied-sites.md).
 
