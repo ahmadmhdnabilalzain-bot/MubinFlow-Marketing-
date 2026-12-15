@@ -9,7 +9,7 @@ shapes, read from "Technique". Sibling recipes:
 `templates/cap-gpgpu-starter/`: `site_workspace` act `seed`, then
 `install`, `build`, `preview`. It already holds the system below; edit
 the shapes and the colour ramp (`colors` option) to the client's
-palette, the default blue-violet is a placeholder, not a brand.
+palette, the default teal and coral is a placeholder, not a brand.
 
 ## Technique
 
@@ -20,7 +20,8 @@ particles"); a vertex shader reads the same texels to place one
 target textures (from, to) and a progress uniform; each particle
 springs to `mix(from, to, m)` with its own staggered `m`, while curl
 noise swirls it in flight. Three shapes are baked once: a Fibonacci
-sphere, text pixels from a 2D canvas, and a surface sample of a glTF.
+sphere, text pixels from a 2D canvas, and a surface sample of a glTF
+(a CC0 camera model).
 
 ## Who uses it
 
@@ -109,9 +110,10 @@ Values tuned on 1440 x 900 and 375 x 812 stills [judgment]:
 - Pointer push 5, radius 0.7 world units, in the same pass.
 - Points: additive blending, opacity 0.6, size 0.018 world units on
   desktop; 0.024 x 1.9 on low (a quarter of the points, so bigger).
-  At full opacity 65k additive points saturate to a white blob.
-- Colour ramp by tone: amber `#ff9a5b`, blue `#6f95ff`, pale `#eaf2ff`;
-  speed pushes toward warm `#ffe3c2`.
+  At full opacity 65k additive points saturate to a pale blob.
+- Colour ramp by tone: deep teal `#1f7a80`, sage `#5fb3a8`, pale
+  green `#cfe3d9`; speed pushes toward coral `#f0a58a`. No pure
+  white, no purple-blue.
 - Layout: content box 6.8 x 3.6 desktop, 3.6 x 3.6 portrait; desktop
   scale 0.82 and offset (0.3, -0.45) keep shapes clear of the copy.
 - Memory: 2 variables x 2 ping-pong targets x 256 x 256 x 16 bytes is
@@ -134,15 +136,15 @@ on `IntersectionObserver` and `visibilitychange`. Load three after LCP
 reliably [judgment]; half keeps three decimals below 2 units, enough
 for a spring that returns to a target). Portrait changes the word to two
 lines (FL / OW) with width 3.1 and the camera fits a 3.6 square, so the
-shapes use the full width. Chips are 44 px high. Not run on a physical
-phone: frame times are unmeasured.
+shapes use the full width. Shape buttons are plain underline text,
+44 px high. Not run on a physical phone: frame times are unmeasured.
 
 ## Reduced motion and poster
 
-- `prefers-reduced-motion`: sim noise 0, chip clicks snap (mix = 1),
+- `prefers-reduced-motion`: sim noise 0, button clicks snap (mix = 1),
   150 settle steps, one render, no loop. Still a designed frame.
 - No GL or software GL: a `<picture>` poster (canvas only, 118 KB
-  desktop, 59 KB phone) stays visible; chips hidden. The poster is the
+  desktop, 59 KB phone) stays visible; shape buttons hidden. The poster is the
   LCP element and the canvas fades in over it (0.8 s).
 
 ## Pitfalls hit
@@ -160,7 +162,7 @@ phone: frame times are unmeasured.
 ## Test
 
 Step the simulation with fixed 1/60 s ticks so frames repeat: sphere,
-word, product and a mid-morph, at 375 and 1440 with `site_check` (eight
+word, camera and a mid-morph, at 375 and 1440 with `site_check` (eight
 widths) and `site_look`. Force the tier from the query string, because
 software GL is classed as poster. Real GPU frame time is not measured
 here; check on a mid-range phone before release.

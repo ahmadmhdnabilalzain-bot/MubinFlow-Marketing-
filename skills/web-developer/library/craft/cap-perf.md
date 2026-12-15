@@ -11,13 +11,18 @@ the starter `templates/cap-perf-starter/` (seed it with
 1. `tier.js` classifies the GPU before three.js exists (poster, low,
    high; software GL gets the poster only).
 2. The poster is the first paint. After LCP the scene chunk, the glb
-   and the HDRI download together at low priority.
-3. The canvas is created fresh, compiled with `compileAsync`, then
-   cross-faded over the poster. Same fixed box: no layout shift.
+   and the baked environment download together at low priority.
+3. The canvas is created fresh, compiled with `compileAsync`, drawn
+   once at pixel ratio 0.5, then cross-faded over the poster and
+   stepped up to the tier's ratio two frames later. Same fixed box:
+   no layout shift.
 4. `budget.js` trades pixel ratio for frame time while it plays.
 5. `lifecycle.js` stops the loop offscreen and on a hidden tab, and
    frees everything on a route change.
-6. Assets are prepared before they ship as meshopt geometry and KTX2
+6. Lighting comes from an environment baked once (`tools/bake-env.mjs`
+   writes `public/env/room.bin`) and uploaded as data, not built by
+   `PMREMGenerator.fromScene` at start. See "Bake the environment".
+7. Assets are prepared before they ship as meshopt geometry and KTX2
    textures (see Tuned values); `media_make` makes the posters.
 
 ## Evidence from the reference [S39216][S39218]
@@ -31,23 +36,46 @@ load nothing heavy before the first paint), not their code.
 ## Measured (lab, not field)
 
 Chromium with CPU 4x and Slow 4G (1.6 Mbps, 150 ms), phone viewport
-390x844 at DPR 2.625, median of 3, SwiftShader GL [S39443].
-Check your own page the same way with `site_check` (eight widths)
-and `web_capture`. TBT is the load phase only: first paint to the
-first live frame.
+390x844 at DPR 2.625, SwiftShader GL (software, not a real GPU), build
+served with brotli [S39443]. Tool: `lab/cap-perf/tools/measure.mjs`.
+Check your own page the same way with `site_check` (eight widths) and
+`web_capture`. Blocking time is the load phase only: first paint to
+the first live frame.
 
-| Page | LCP | CLS | TBT | Bytes | Scene live |
-|---|---|---|---|---|---|
-| before, high | 428 ms | 0.517 | 453 ms | 3.1 MB | 26.7 s |
-| after, high | 424 ms | 0.003 | 495 ms | 4.3 MB | 28.8 s |
-| before, low | 408 ms | 0.517 | 321 ms | 2.1 MB | 17.3 s |
-| after, low | 420 ms | 0.003 | 339 ms | 1.8 MB | 16.2 s |
+| Page | Blocking time before | After, three runs |
+|---|---|---|
+| high tier | 2428 ms | 181, 145, 121 ms |
+| low tier | 1823 ms | 128, 130, 115 ms |
 
 Targets: LCP under 2.5 s met (text, 0.42 s). CLS under 0.05 met
-(0.003 against 0.517). TBT under 200 ms NOT met: 320 to 500 ms, one
-long task of about 700 ms at first shader compile under software GL.
-A real GPU compiles faster, so treat these as a worst case and
+(0.003 against 0.517 for a canvas sized by JS). Blocking time under
+200 ms met on all six runs. These are software GL numbers: a real
+GPU compiles faster, but nothing here was timed on one, so
 re-measure on hardware before promising numbers to a client.
+
+Trade-off: the scene goes live at about 4.2 s instead of 2.9 s on
+Slow 4G, because the baked environment (about 213 KB brotli) must
+arrive first. The poster covers that gap; the main thread stays free.
+
+## Bake the environment
+
+What blocked the main thread, found with a CPU profile and a trace:
+- One 1.9 s commit task: `PMREMGenerator.fromScene` compiles the GGX
+  prefilter shaders on first use, and software GL has no parallel
+  compile. A smaller cube size did not help (three never goes below
+  256). Fix: bake the prefiltered cube once and upload it as data.
+- The first draw at full pixel ratio, about 400 ms in one task. Fix:
+  draw at 0.5, step up two frames later.
+- MSAA on a phone at pixel ratio 2 or more: off, the density hides
+  edges.
+
+The bake: `NODE_PATH=$(npm root -g) node tools/bake-env.mjs` writes
+`public/env/room.bin`, mip levels 128 to 8 px of the prefiltered room
+lighting, six faces, RGBA half floats. Level 0 is rebuilt from level 1
+at load. It needs Playwright and Chromium once, at build time. To
+light with another environment, change the scene in `tools/bake.js`
+and bake again. `src/lib/env.js` loads the file and `src/scene.js`
+uses it.
 
 Honest reading:
 - Poster-first did not change LCP: Chrome skips low-entropy images
@@ -57,8 +85,8 @@ Honest reading:
 - The shift came from the naive canvas getting its height from JS.
 - On the high tier the optimised page is heavier (UASTC maps are
   bigger than the jpgs). KTX2 buys GPU memory and no CPU decode of
-  jpg, not bytes. The byte win is the low tier: 512 px assets and a
-  procedural environment, 2.1 MB down to 1.8 MB and 17.3 s to 16.2 s.
+  jpg, not bytes. The byte win is the low tier: 512 px assets (an
+  earlier run measured 2.1 MB down to 1.8 MB).
 - Lighthouse 13.8 mobile ran but is not usable here: SwiftShader
   frames never go idle, so TBT came out at minutes. Not reported.
 
@@ -114,7 +142,7 @@ time: a lost context cannot be reused.
 
 ## Phone and reduced motion
 
-Phone: low tier, a 512 px asset set, RoomEnvironment (0 bytes), no
+Phone: low tier, a 512 px asset set, the baked environment, no
 mirror floor, portrait framing from the bounding box, copy below the
 object. Reduced motion or no WebGL or software GL: poster only, three
 is never downloaded (force the tier in the address to check).
@@ -131,7 +159,10 @@ Intro animation is off under `prefers-reduced-motion`.
   carried 720 KB. Keep the entry file import-free.
 - UASTC without zstd made the glb larger than the source.
 - A flat poster is not an LCP candidate; do not promise LCP gains.
-- Do not measure TBT over steady-state frames on software GL.
+- Do not measure TBT over steady-state frames on software GL: frames
+  after the first live one cost 100 to 150 ms there, a SwiftShader
+  cost, not a page cost.
+- A PMREM bake at start looked free on a laptop and cost 1.9 s here.
 
 ## Never-list and art check
 

@@ -5530,3 +5530,14 @@ The owner's words are in
   Image 2.6 stays the general picture route. When a provider ships a
   newer model, its adapter, prices and route row are updated
   together; an older adapter stays only as a fallback.
+
+### 4jk. Website pictures on the best current models (owner, 15 Dec)
+
+- **Owner**: "Yea switch to the best most recent models."
+- **Decided**: the web developer's site pictures (need
+  `site-imagery`) move from the studio's GPU model to GPT Image 2.6;
+  site pictures with people keep the people route, Nano Banana 3. The
+  studio GPU model (Z-Image) stays as the fallback, used only when the
+  first route's adapter is not connected. Each picture is paid per
+  image, inside the client's approved budget. Keys reach the host
+  through its vault, never through chat.
