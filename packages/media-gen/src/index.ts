@@ -114,6 +114,8 @@ export { elevenTools } from "./route-eleven";
 export type { DubJob, RecordingRef } from "./route-eleven";
 export { RUNPOD_STUDIO_PRICES } from "./prices-runpod-studio";
 export { runpodStudio, studioInput } from "./runpod-studio";
+export { filmSite, type FilmAsk, type FilmAnswer, type FilmDeps }
+  from "./runpod-studio-film";
 export { matteTools } from "./route-matte";
 export type { MatteRoute } from "./route-matte";
 export { cutOut, FILM_LONG_SIDE } from "./matte";

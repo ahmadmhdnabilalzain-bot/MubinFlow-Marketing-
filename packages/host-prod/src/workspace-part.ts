@@ -15,6 +15,8 @@ import type { WorkspaceConfig } from "./workspace-config";
 
 export type WorkspacePart = {
   host: MarketingWorkspaceHost;
+  /** A built preview of a task as a gzip tar, for the film stage. */
+  pack: SiteWorkspace["packPreview"];
   /** Starts the preview server and the pruning of old previews. */
   start(): Promise<{ port: number; close(): Promise<void> }>;
 };
@@ -56,6 +58,7 @@ export function workspacePart(c: WorkspaceConfig, d: WorkspaceDeps):
       putBytes: (ctx, rel, bytes) => service.putBytes(ctx, rel, bytes),
       resolvePreview: (a, b, id) => service.resolvePreview(a, b, id),
       ownsUrl: (a, b, url) => service.ownsUrl(a, b, url) },
+    pack: (client, task, id) => service.packPreview(client, task, id),
     async start() {
       const s = previewServer(previews, c.previewHost, c.previewPort);
       const { port } = await s.listen();
