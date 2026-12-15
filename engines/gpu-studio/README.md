@@ -85,7 +85,13 @@ the renderer "SwiftShader". Whether the Vulkan flags give a real GPU
 on a Runpod worker is settled by the first film: its `renderer` and
 `gpu` say. A page that loads over `url` can in principle reach a host
 that changes its address after the check; the request guard re-checks
-each host the page asks for, once per film.
+each host the page asks for, once per film. Service workers are
+blocked. Known limits, for the lead's egress policy: the guard is in
+the browser, so a WebSocket or a redirect inside a worker is not a
+hard wall, and Chromium runs with `--no-sandbox` as root in the
+container (Runpod gives no user namespaces). The worker holds no
+secrets beyond the endpoint's own environment; a network-level egress
+block of private ranges on the endpoint is the real defence.
 
 A refusal or failure comes back as `{error: "..."}`, which Runpod
 marks FAILED.

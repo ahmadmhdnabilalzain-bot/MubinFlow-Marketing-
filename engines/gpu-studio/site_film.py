@@ -161,6 +161,7 @@ def record(job, target, port, work, pw, resolve):
     try:
         ctx = browser.new_context(
             viewport={"width": w, "height": h},
+            service_workers="block",
             record_video_dir=str(work), record_video_size={
                 "width": w, "height": h})
         _guard(ctx, port, job["url"] is not None, resolve)
