@@ -7821,3 +7821,188 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - tier: P
 - supports: document.startViewTransition, update callback, finished
   promise, view-transition-name, root snapshot pseudo-elements
+## S41101
+- title: Family home page, studied for technique
+- publisher: Family (family.co site owner)
+- url: https://family.co
+- published: n.d.
+- retrieved: 2026-12-15
+- tier: X
+- supports: counted canvas 0, video tags 0, svg 92, img 74, keyframes 6
+
+## S41102
+- title: Money in Check home page, studied for technique
+- publisher: Money in Check (moneyincheck.org site owner)
+- url: https://moneyincheck.org
+- published: n.d.
+- retrieved: 2026-12-15
+- tier: X
+- supports: read bundle: 4 mp4 loops, webp stills, 3 keyframes, 3 fonts
+
+## S41103
+- title: Marble home page, studied for technique
+- publisher: Marble (withmarble.com site owner)
+- url: https://withmarble.com
+- published: n.d.
+- retrieved: 2026-12-15
+- tier: X
+- supports: counted 1 canvas, 3 video tags, 47 keyframes, 6 mp4 files
+
+## S41104
+- title: Hilos home page, studied for technique
+- publisher: Hilos (hilos.sh site owner)
+- url: https://hilos.sh
+- published: n.d.
+- retrieved: 2026-12-15
+- tier: X
+- supports: counted canvas 0, 1 video tag, 20 svg, 53 img, 27 portraits
+## S41105
+- title: Format podcasts page, studied for technique
+- publisher: Format
+- url: https://useformat.ai/podcasts
+- published: n.d.
+- retrieved: 2026-12-15
+- tier: X
+- supports: Counted 4 video tags, 3 mp4 loops, no canvas; seen in markup
+
+## S41106
+- title: Paul Kalkbrenner home page, studied for technique
+- publisher: Paul Kalkbrenner
+- url: https://www.paulkalkbrenner.net
+- published: n.d.
+- retrieved: 2026-12-15
+- tier: X
+- supports: Scripts listed (animation kit, smooth scroll); no canvas/video
+
+## S41107
+- title: Agentcard home page, studied for technique
+- publisher: Agentcard
+- url: https://www.agentcard.sh
+- published: n.d.
+- retrieved: 2026-12-15
+- tier: X
+- supports: 11 canvas tags; phone capture; gaze hero not seen
+
+## S41108
+- title: Max Milkin home page, studied for technique
+- publisher: Max Milkin
+- url: https://www.maxmilkin.com
+- published: n.d.
+- retrieved: 2026-12-15
+- tier: X
+- supports: Bundle has WebGL, shaders, scroll kit; phone capture
+
+## S41109
+- title: Teamwork Graph home page, studied for technique
+- publisher: Atlassian
+- url: https://teamworkgraph.com
+- published: n.d.
+- retrieved: 2026-12-15
+- tier: X
+- supports: Bundle has canvas, observers; page text; no capture
+## S41110
+- title: Locomotive Dynasty home page, studied for technique
+- publisher: Locomotive
+- url: https://six.locomotive.ca
+- published: n.d.
+- retrieved: 2026-12-15
+- tier: X
+- supports: Counted 5 video, 29 scroll attributes, 4 font files
+
+## S41111
+- title: Lando Norris home page, studied for technique
+- publisher: Lando Norris
+- url: https://landonorris.com
+- published: n.d.
+- retrieved: 2026-12-15
+- tier: X
+- supports: Counted 21 canvases, 12 Lenis hits, marquee blocks
+
+## S41112
+- title: Josh Comeau home page, studied for technique
+- publisher: Josh Comeau
+- url: https://joshwcomeau.com
+- published: n.d.
+- retrieved: 2026-12-15
+- tier: X
+- supports: Counted 45 SVG, 0 canvas, 0 video; spring string found
+
+## S41113
+- title: Jacquelyn Yakira home page, studied for technique
+- publisher: Jacquelyn Yakira
+- url: https://www.jacquelynyakira.com
+- published: n.d.
+- retrieved: 2026-12-15
+- tier: X
+- supports: Rendered text and bundle string counts, no canvas
+
+## S41114
+- title: Stripe home page, studied for technique
+- publisher: Stripe
+- url: https://stripe.com
+- published: n.d.
+- retrieved: 2026-12-15
+- tier: X
+- supports: Wave fallback images, WebGL gating messages, 1 canvas
+## S41115
+- title: Igloo Inc home page, studied for technique
+- publisher: Igloo Inc
+- url: https://igloo.inc
+- published: n.d.
+- retrieved: 2026-12-15
+- tier: X
+- supports: Counted Draco meshes, KTX2 textures, .ogg cues at load
+
+## S41116
+- title: Scale & Form home page, studied for technique
+- publisher: Scale & Form
+- url: https://scfo.de
+- published: n.d.
+- retrieved: 2026-12-15
+- tier: X
+- supports: Found knight.glb, logo.glb, HDR maps and bloom in code
+
+## S41117
+- title: Connected Earth home page, studied for technique
+- publisher: Connected Earth
+- url: https://www.connected.earth
+- published: n.d.
+- retrieved: 2026-12-15
+- tier: X
+- supports: Counted mp3 clips, one globe canvas, Web Audio calls
+
+## S41118
+- title: Active Theory home page, studied for technique
+- publisher: Active Theory
+- url: https://activetheory.net
+- published: n.d.
+- retrieved: 2026-12-15
+- tier: X
+- supports: Read script names and sizes; scene not seen (refused)
+
+## S41119
+- title: Bruno Simon home page, studied for technique
+- publisher: Bruno Simon
+- url: https://bruno-simon.com
+- published: n.d.
+- retrieved: 2026-12-15
+- tier: X
+- supports: Counted glb files and sizes; found Three, Rapier, Howler
+
+## S41120
+- title: Trionn home page, studied for technique
+- publisher: Trionn
+- url: https://trionn.com
+- published: n.d.
+- retrieved: 2026-12-15
+- tier: X
+- supports: Found Three shaders, scroll libs, mp4 and mp3 files
+## S41121
+- title: The best animated websites: 20 examples and why they work
+- publisher: Vanta
+- url: https://vanta.supply/articles/best-animated-websites
+- published: n.d.
+- retrieved: 2026-12-15
+- tier: X
+- supports: the list of 20 animated sites, grouped by what motion does,
+  with an effort grade for each
