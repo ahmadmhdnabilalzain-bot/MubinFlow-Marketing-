@@ -20,6 +20,10 @@ function needProblems(at, key, needs, ids) {
     if (n.clientApproved !== undefined && n.clientApproved !== true) {
       out.push(`${at} ${key} clientApproved is not true`);
     }
+    if (n.anyOf !== undefined && !Array.isArray(n.anyOf)) {
+      out.push(`${at} ${key} anyOf is not a list`);
+    }
+    out.push(...needProblems(at, `${key} anyOf`, n.anyOf, ids));
   }
   return out;
 }

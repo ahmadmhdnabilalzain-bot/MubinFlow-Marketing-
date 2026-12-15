@@ -125,3 +125,20 @@ test('refuses a start on a status that does not exist or a target that '
   bad(withRows({ a: art({ perPiece: ['picture', 'video'], startsOn: [{
     when: 'released', starts: ['nope'] }] }) }), /not a keyed document/);
 });
+
+test('carries a start rule that holds where the body declares', () => {
+  const declares = { path: ['first', 'declares'], is: 'is-video' };
+  const rows = { a: art({ perPiece: ['picture', 'video'],
+    startsOn: [{ when: 'released', starts: ['c'], declares }] }),
+  c: art({ needs: [{ artifact: 'a' }], perPiece: ['video'] }) };
+  const p = generatePieces([withRows(rows, ['a', 'b', 'c'])]);
+  assert.deepEqual(p.startsOn, { a: [{ when: 'released', starts: ['c'],
+    declares }] });
+});
+
+test('refuses a start rule whose declaration has no path or no id', () => {
+  const rule = (declares) => ({ a: art({ perPiece: ['picture', 'video'],
+    startsOn: [{ when: 'released', starts: ['b'], declares }] }) });
+  bad(withRows(rule({ path: [], is: 'x' })), /declares has a path/);
+  bad(withRows(rule({ path: ['p'] })), /declares has a path/);
+});

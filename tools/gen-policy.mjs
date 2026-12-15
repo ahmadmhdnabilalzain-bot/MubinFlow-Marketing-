@@ -170,6 +170,11 @@ export function generateLifecycle(catalogue, stages) {
       for (const n of ROW_KEYS.flatMap((k) => list(a[k]))) {
         need(known.has(n.artifact), `lifecycle ${id}: needs `
           + `${n.artifact}, which is not an artifact`);
+        for (const alt of list(n.anyOf)) {
+          need(known.has(alt.artifact), `lifecycle ${id}: needs `
+            + `${n.artifact} anyOf ${alt.artifact}, which is not an `
+            + 'artifact');
+        }
       }
       for (const n of list(a.needsWhen)) {
         need(n.whenId && n.holdsWhen, `lifecycle ${id}: needsWhen `

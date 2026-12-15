@@ -497,6 +497,7 @@
             ]
           },
           "model": {"type": "string", "minLength": 1, "maxLength": 120},
+          "fallbackModel": {"type": "string", "minLength": 1, "maxLength": 120},
           "why": {"type": "string", "minLength": 1, "maxLength": 400},
           "promptData": {"type": "string", "minLength": 1, "maxLength": 4000},
           "references": {

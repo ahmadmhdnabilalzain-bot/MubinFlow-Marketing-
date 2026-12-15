@@ -300,7 +300,11 @@
       "feeds": ["generation-plan", "rough-cut", "video-deliverable"]
     },
     "generation-plan": {
-      "needs": [{ "artifact": "production-plan", "status": "signed-off" }],
+      "needs": [{
+        "artifact": "production-plan",
+        "status": "signed-off",
+        "anyOf": [{ "artifact": "landing-page-build", "status": "draft" }]
+      }],
       "needsWhen": [
         {
           "artifact": "arabic-brand-sheet",

@@ -197,7 +197,12 @@
           "holdsWhen": "plan"
         }
       ],
-      "startsOn": [{ "when": "signed-off", "starts": ["landing-page-build"] }],
+      "startsOn": [
+        { "when": "signed-off", "starts": ["landing-page-build"] },
+        { "when": "signed-off", "starts": ["generation-plan"],
+          "declares": { "path": ["firstScreen", "declares"],
+            "is": "piece-is-generated" } }
+      ],
       "cadence": "per-campaign",
       "perCampaignStart": true,
       "clientApproval": "always",

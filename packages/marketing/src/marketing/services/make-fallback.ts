@@ -28,13 +28,6 @@ export function swapped(c: Chosen, code: string): Chosen | null {
   return route ? { route, from: c.route } : null;
 }
 
-/** Can the plan's refusal be a plan written for the fallback model?
- * Then the first route's adapter is asked about before it stands. */
-export function planNamesFallback(c: Chosen, modelOfAsset: string):
-  boolean {
-  return !c.from && c.route.fallback?.model === modelOfAsset;
-}
-
 /** A refusal of the plan rule, in words naming both models when the
  * fallback is the route. */
 export function bothModels(c: Chosen, got: MarketingToolAnswer):
@@ -43,8 +36,8 @@ export function bothModels(c: Chosen, got: MarketingToolAnswer):
   return marketingToolNo("plan-refused", `${got.message.replace(
     /^plan-refused: /, "")} The first route (${c.from.provider}, `
     + `${c.from.model}) is not connected, and the plan does not allow `
-    + `the fallback (${c.route.provider}, ${c.route.model}); amend the `
-    + "plan to list the fallback model, or connect the first adapter.");
+    + `the fallback (${c.route.provider}, ${c.route.model}); set the `
+    + "asset's fallbackModel in the plan, or connect the first adapter.");
 }
 
 /** Words for an answer made on the fallback. */

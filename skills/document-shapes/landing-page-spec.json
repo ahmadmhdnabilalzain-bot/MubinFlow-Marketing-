@@ -141,6 +141,10 @@
           "mainAction": {"type": "string", "minLength": 1, "maxLength": 500},
           "proofElement": {"type": "string", "minLength": 1, "maxLength": 300},
           "image": {"type": "string", "minLength": 1, "maxLength": 500},
+          "declares": {
+            "type": "array",
+            "items": {"type": "string", "const": "piece-is-generated"}
+          },
           "visibleWithoutScrolling": {
             "minItems": 1,
             "type": "array",

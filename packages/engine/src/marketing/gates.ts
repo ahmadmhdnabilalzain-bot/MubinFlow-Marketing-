@@ -254,7 +254,19 @@ function wideNeed(n: MarketingNeed, a: Ask): boolean {
     && !PIECE.has(n.artifact);
 }
 
+/** A need, with the other documents that meet it as it is: unmet only
+ * when none of them is. An alternative is asked of its own key whatever
+ * its kind of document, so it is the same piece's, not the period's. */
 function unmet(n: MarketingNeed, live: StartIndex, a: Ask) {
+  const { anyOf, ...own } = n;
+  const missing = unmetOne(own, live, a);
+  if (missing === null || !anyOf) return missing;
+  const other = { ...a, piece: false };
+  return anyOf.some((alt) => unmetOne(alt, live, other) === null)
+    ? null : missing;
+}
+
+function unmetOne(n: MarketingNeed, live: StartIndex, a: Ask) {
   const list = counting(n, live, a);
   if (wideNeed(n, a)) {
     // The latest version of each direction stands for it.

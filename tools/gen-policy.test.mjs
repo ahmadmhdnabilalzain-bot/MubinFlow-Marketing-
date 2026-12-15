@@ -325,3 +325,13 @@ test('lifecycle carries waivedBy and omits it when absent', () => {
   const plain = generateLifecycle(ARTS, structuredClone(STAGES));
   assert.doesNotMatch(plain, /waivedBy/);
 });
+
+test('lifecycle: an alternative of a need is carried and checked', () => {
+  const s = structuredClone(STAGES);
+  s[0].artifacts.plan.needs = [{ artifact: 'brief', status: 'signed-off',
+    anyOf: [{ artifact: 'plan', status: 'draft' }] }];
+  assert.match(generateLifecycle(ARTS, s), /anyOf: \[/);
+  assert.doesNotMatch(generateLifecycle(ARTS, STAGES), /anyOf/);
+  s[0].artifacts.plan.needs[0].anyOf[0].artifact = 'ghost';
+  assert.throws(() => generateLifecycle(ARTS, s), /anyOf ghost/);
+});

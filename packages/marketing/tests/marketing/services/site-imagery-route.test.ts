@@ -14,13 +14,15 @@ const route = (need: string) => marketingMakeRoute(
   MARKETING_MAKE_ROUTES, "picture", need);
 
 /** A rig whose plan asks `still-one` for a need, on a model. */
-async function rig(need: string, model: string, o: MkOptions = {}) {
+async function rig(need: string, model: string, o: MkOptions = {},
+  fallbackModel?: string) {
   const r = await mkRig({ ...o, plan: "none" });
   await storeDoc(r, "generation-plan", 1, "signed-off",
     { signOff: { by: "creative-director", date: "2026-12-06" } },
     CLIENT, false, (b: any) => {
       const body = planBody(b);
       body.assets[0].model = model;
+      if (fallbackModel) body.assets[0].fallbackModel = fallbackModel;
       body.assets[0].settings.push({ key: "need", value: need });
       return body;
     });
@@ -60,10 +62,10 @@ describe("media_make: a site picture", () => {
     expect((await go("site-key-2")).ok).toBe(true);
     expect(used()).toEqual(["google:gemini-nano-banana-3"]);
   });
-  it("falls back to the studio when openai is off and the plan "
-    + "lists the studio model", async () => {
-    const { r, go, used } = await rig("site-imagery", STUDIO,
-      { notConnected: ["openai"] });
+  it("falls back to the studio when openai is off and the asset "
+    + "names the studio as its fallbackModel", async () => {
+    const { r, go, used } = await rig("site-imagery", OPENAI,
+      { notConnected: ["openai"] }, STUDIO);
     const a = await go("site-key-3");
     expect(a.ok).toBe(true);
     expect(a.output.fallback).toMatch(/fallback, runpod \(z-image-turbo\)/);
@@ -71,6 +73,20 @@ describe("media_make: a site picture", () => {
     expect(used()).toEqual([`runpod:${STUDIO}`]);
     const rows = await r.attempts.list(CLIENT, "k1");
     expect(rows[0]).toMatchObject({ provider: "runpod", model: STUDIO });
+  });
+  it("makes on openai, not the fallback, when openai is connected "
+    + "and the asset names a fallbackModel", async () => {
+    const { go, used } = await rig("site-imagery", OPENAI, {}, STUDIO);
+    expect((await go("site-key-7")).ok).toBe(true);
+    expect(used()).toEqual([`openai:${OPENAI}`]);
+  });
+  it("still refuses a fallbackModel that is not the route's", async () => {
+    const { go, used } = await rig("site-imagery", OPENAI,
+      { notConnected: ["openai"] }, "some-other-model");
+    const a = await go("site-key-8");
+    expect(said(a)).toMatch(/^plan-refused/);
+    expect(said(a)).toContain("fallbackModel");
+    expect(used()).toEqual([]);
   });
   it("refuses in words naming both models when the plan does not "
     + "allow the fallback", async () => {

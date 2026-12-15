@@ -103,7 +103,7 @@ export function marketingGenerationAllows(f: MarketingGenerationFacts):
   }
   const a = f.plan.assets.find((x) => x.id === f.request.stepId);
   if (!a) return no("not-in-plan", "The plan has no such asset.");
-  if (a.model !== f.request.model) {
+  if (a.model !== f.request.model && a.fallbackModel !== f.request.model) {
     return no("model-differs", "The plan names another model.");
   }
   const open = followed(a, f);
