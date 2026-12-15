@@ -94,6 +94,7 @@ Consents, pictures awaited, clearances, decisions; owner is an agent id,
 | `compositor` | takes its assets | - |
 | `colourist` | takes its assets | - |
 | `sound-designer` | takes its assets | - |
+| `web-developer` | orders site pictures from the plan, imports them | - |
 | `creative-director` | signs the plan | - |
 One row per consumer; `By` is a date or `-`; no condition inside a row.
 ```
