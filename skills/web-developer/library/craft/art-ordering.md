@@ -46,6 +46,11 @@ ask the account manager. Generated art is called "made", never
 Everything here sits under your landing page build task, as
 [GPU studio](gpu-studio.md) explains.
 
+Generated pictures need a signed generation plan. For a web page that
+plan is opened when the signed landing page spec declares
+`piece-is-generated` on its first screen. If the spec lacks it, ask
+the CRO specialist for a revised spec; do not order the pictures.
+
 Which picture goes to which model, by case:
 
 | Case | Setting | Model |

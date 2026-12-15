@@ -76,5 +76,5 @@ from `transform-origin: right`; vertical motion needs no change.
 ## Sources
 
 [S39115] [S39210] `5-choreo.html`, `src/choreo.css`, `src/choreo.js`.
-Browser support of `animation-timeline` is [unverified]; the fallback
-is mandatory.
+Firefox 159 (27 Oct 2026) shipped `animation-timeline` [S41122];
+older browsers still need the fallback, which stays mandatory.

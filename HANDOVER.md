@@ -146,9 +146,10 @@ Platform gaps:
    for their callers. `tools/check-lines.mjs` does not scan `.js`.
 
 Pack text:
-10. `library/craft/layout-motion.md` line 79 still calls scroll-driven
-    animation support "unverified"; Firefox 159 ships it (27 Oct 2026,
-    sourced in `cap-scrollseq.md`).
+10. The web picture path (spec declares `piece-is-generated`,
+    generation plan starts, `media_make` accepted) is proven step by
+    step in tests, not yet in one live orchestrator run; the critique
+    travels as a plain review (no film-specific fields).
 11. Three `frameworks/*.md` pages and `checklists/pre-handoff.md` in
     the web pack cite `run-the-arabic-gate.md` and
     `packages/arabic-check`, which the agent cannot read or run;
