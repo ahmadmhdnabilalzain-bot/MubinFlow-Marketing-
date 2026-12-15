@@ -54,7 +54,7 @@ Which picture goes to which model, by case:
 | Hero and mood pictures | `need: site-imagery` | GPT Image 2.6 |
 | Pictures that carry words | `need: site-imagery` | GPT Image 2.6 |
 | People and faces | `need: people` | Nano Banana 3 |
-| Any of these, first adapter off | the same setting | Studio GPU model, fallback only |
+| First adapter off | same setting | Studio GPU, fallback only |
 
 The fallback needs its model listed in the plan, as step 2 says.
 
