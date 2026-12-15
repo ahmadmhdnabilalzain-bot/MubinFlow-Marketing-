@@ -48,7 +48,6 @@ Verified: 2026-12-13
   page.
 - [Libraries with licences and verdicts](repos-w4.md).
 - Sources S800 to S852 in [sources](sources.md).
-- Questions with keys: `evals/web-developer/w4-questions.md`.
 
 ## The rule that runs through all of it
 

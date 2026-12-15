@@ -5,8 +5,7 @@ Verified: 2026-12-14
 When you need thousands of real, lit objects that react to the pointer
 and settle back, read from "Technique". Parent recipe:
 [GPU particles](cap-gpgpu.md). The field code is not in the
-starter (the lab page is `lab/cap-gpgpu/02-field.html`, headline
-"Cones that lean away."):
+starter (the demo is headlined "Cones that lean away."):
 write it from the snippets below with `site_workspace` write.
 
 ## Technique

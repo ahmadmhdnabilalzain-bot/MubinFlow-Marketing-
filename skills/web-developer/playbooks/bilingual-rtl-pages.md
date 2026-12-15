@@ -146,10 +146,8 @@ Use for any Arabic display line, a kinetic headline or a verse.
    write "tested on iPad" for the third. Check in Safari on iPad and
    Chrome on Windows at
    eight widths, read the verse back letter for letter, and run the
-   automated Arabic check
-   (text hygiene and dialect markers; steps in
-   `skills/arabic-editor/playbooks/run-the-arabic-gate.md`)
-   (read-back and shaping), logged beside the
+   automated Arabic check (text hygiene and dialect markers; the
+   Arabic editor runs it) (read-back and shaping), logged beside the
    string. No native-reader approval is claimed.
 
 ## Decision points
