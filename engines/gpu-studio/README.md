@@ -33,7 +33,8 @@ is a path inside `/app/scripts` (the image copies
 `packages/studio/three-d/engines/blender` to `/app/scripts/three-d`).
 `files` are written into a work folder first; `{work}` in an arg is
 that folder; every `png`, `jpg`, `exr`, `json`, `txt` and `glb` the script
-leaves in `<work>/<collect>` comes back, as base64 (text as text; a `.glb` model is kind
+leaves in `<work>/<collect>`
+comes back, as base64 (text as text; a `.glb` model is kind
 `binary`, at most 20 MB, refused in words above that) or,
 where `put_urls` names it, uploaded by PUT to that https address.
 Uploads are off unless the endpoint env `STUDIO_PUT_HOSTS` lists the
