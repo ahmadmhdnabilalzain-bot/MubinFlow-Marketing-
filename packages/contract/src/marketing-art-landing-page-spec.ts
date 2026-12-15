@@ -62,6 +62,9 @@ const First = marketingSection({
   mainAction: marketingProse(500),
   proofElement: text(1, 300),
   image: marketingProse(500),
+  /** The picture is made by a model: `piece-is-generated`, as a
+   * calendar slot declares it. It starts the page's generation plan. */
+  declares: z.array(z.literal("piece-is-generated")).optional(),
   visibleWithoutScrolling: z.array(text(1, 120)).min(1),
 });
 

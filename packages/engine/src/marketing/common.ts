@@ -22,6 +22,9 @@ export type MarketingNeed = {
   when?: string;
   whenId?: string;
   holdsWhen?: string | readonly string[];
+  /** Other documents that meet this need as it is: the need is met
+   * when it, or any of these, is (each by its own status and key). */
+  anyOf?: readonly MarketingNeed[];
 };
 
 /** One row of `MARKETING_LIFECYCLE`, typed loosely for lookups. */

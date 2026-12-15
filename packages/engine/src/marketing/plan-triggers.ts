@@ -172,7 +172,10 @@ const parsedOf = (docs: readonly MarketingReleasedDoc[]) =>
 
 type Rule = { when: "submitted" | "signed-off" | "released";
   starts: readonly string[];
-  each?: { path: readonly string[]; name: string } };
+  each?: { path: readonly string[]; name: string };
+  /** The rule holds only where the body lists this condition at the
+   * path; the started documents carry it as their own. */
+  declares?: { path: readonly string[]; is: string } };
 const RULES = MARKETING_STARTS_ON as Record<string, readonly Rule[]>;
 const REACHED: Record<Rule["when"], readonly string[]> = {
   submitted: ["in-review", "signed-off", "released"],
@@ -194,12 +197,19 @@ function startedBy(d: z.output<typeof Released>): Row[] {
   const out: Row[] = [];
   for (const rule of RULES[d.artifact] ?? []) {
     if (!REACHED[rule.when].includes(d.status)) continue;
+    const said = rule.declares
+      ? tableAt(d.body, rule.declares.path).includes(rule.declares.is)
+      : true;
+    if (!said) continue;
     const keys = rule.each
       ? tableAt(d.body, rule.each.path).map((r) => slug(String(
         (r as Record<string, unknown> | null)?.[rule.each?.name ?? ""]
         ?? ""))).filter((k) => k.length > 0)
       : d.key === undefined ? [] : [d.key];
-    for (const key of keys) out.push({ key, artifacts: rule.starts });
+    for (const key of keys) {
+      out.push({ key, artifacts: rule.starts, ...(rule.declares
+        ? { conditions: [rule.declares.is] } : {}) });
+    }
   }
   return out;
 }

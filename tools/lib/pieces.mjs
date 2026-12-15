@@ -121,6 +121,19 @@ function startsOf(rows, kinds) {
 
 const WHEN = ['submitted', 'signed-off', 'released'];
 
+// `declares` on a `startsOn` rule: the rule starts its documents only
+// where the body, at `path`, lists the condition `is`, which the
+// started documents then carry as their own (a generation plan for a
+// piece the spec says is generated).
+function declaresOf(id, r) {
+  if (r.declares === undefined) return {};
+  const d = r.declares;
+  need(Array.isArray(d.path) && d.path.length > 0
+    && typeof d.is === 'string', `${id}: startsOn declares has a path `
+    + 'and an "is"');
+  return { declares: { path: [...d.path], is: d.is } };
+}
+
 // `startsOn` on a row: what its document starts, and when. A document of
 // the row that has reached `when` (submitted for review, signed off or
 // released) starts each of `starts`, with its own key, or, with `each`,
@@ -145,7 +158,8 @@ function startsOnOf(rows) {
           && typeof r.each.name === 'string',
         `${id}: startsOn each has a path and a name`);
       }
-      return { when: r.when, starts: [...r.starts],
+      const d = declaresOf(id, r);
+      return { when: r.when, starts: [...r.starts], ...d,
         ...(r.each ? { each: { path: [...r.each.path],
           name: r.each.name } } : {}) };
     });
