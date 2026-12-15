@@ -130,20 +130,49 @@ program can do, pitfalls.
 - Certificates: Let's Encrypt 90 days. [S115]
 - Email: SPF, DKIM, DMARC; DMARC per RFC 9989. [S113]
 
+## The agency's own tools
+
+You call nine tools of the agency. Each has a page with its fields,
+limits, answers and refusal codes in [your tools](library/tools/index.md).
+
+- `site_workspace`: write, install, build, preview;
+  [page](library/tools/site-workspace.md)
+- `site_check`: mechanical checks, films; [page](library/tools/site-check.md)
+- `site_look`: see one page, measured facts;
+  [page](library/tools/site-look.md)
+- `site_survey`: what intake read of the site;
+  [page](library/tools/site-survey.md)
+- `site_speed`: speed of one live page; [page](library/tools/site-speed.md)
+- `web_capture`: pictures of an allowed page;
+  [page](library/tools/web-capture.md)
+- `web_read`: a public page as text; [page](library/tools/web-read.md)
+- `media_make`: pictures and loops from the plan;
+  [page](library/tools/media-make.md)
+- `media_render`: 3D shots, films, GLB models;
+  [page](library/tools/media-render.md)
+
+Two pages teach what the tools take: the
+[shot source](library/tools/shot-source.md) and the
+[install allowlist](library/tools/install-allowlist.md). A preview id
+from `site_workspace` is the address of `site_look` and `web_capture`
+and the `preview` of `site_check`.
+
 ## site_look (the agency's own tool)
 
 - Use: see one page of the client's own site as a visitor does, and
   read facts measured in it (title, headings, links, forms, weight,
   load times, console errors, fonts, colours).
-- Settings: `address` and `view` (`desktop` or `mobile`); nothing else.
-- Limits: twelve looks a task at the client's pages and six at a rival's
+- Settings: `address`, `view` (`desktop` or `mobile`) and, if wanted,
+  `widths` (any of the eight: 320, 375, 414, 768, 1024, 1280, 1440,
+  1920), each adding a picture and a sideways-scroll flag.
+- Limits: 120 looks a task at the client's pages and 30 at a rival's
   own website, a failed look counted; 45 seconds a look; up to four
-  pictures. Only the client's own site, a link given at intake, and a
-  rival's own website that a signed research dossier or competitor
-  watch names. The assessments come before the dossier, so they look at
-  no rival's site. Private and local addresses are refused.
-- Does not: type, log in, send a form or keep a cookie. A page behind a
-  sign-in is refused: write "not seen: behind a sign-in".
+  pictures. Only the client's own site, a link given at intake, your
+  own preview, and a rival's own website that a signed research
+  dossier or competitor watch names. Private and local addresses are
+  refused.
+- Does not: type, log in, send a form or keep a cookie. A page behind
+  a sign-in is refused: write "not seen: behind a sign-in".
 - Pitfall: a load time is one lab reading from one machine; a fact
   that could not be measured says so, and is never filled in.
 
@@ -151,8 +180,8 @@ program can do, pitfalls.
 
 The agent has no editor for any tool below. For each: what a senior
 gets from it, and how this agent gets the same result. The tools it
-does have are `site_look`, `site_survey`, `site_speed`, linked-platform
-reads, web search and fetch, and artifacts.
+does have are the nine above, linked-platform reads, web search and
+fetch, and artifacts.
 
 ### Figma, FigJam and Dev Mode
 - Use: design files, variables as tokens, components, prototypes; Dev
@@ -227,10 +256,10 @@ walk and blind task visitors (`docs/standards/automated-review.md`).
 
 ## Choosing
 
-- **Own tool first, or a vendor tool**: `site_look` and the `site-audit` report
-  for
-  an outside read of a public page; the vendor's own console when the
-  client has granted access and the question is about their account.
+- **Own tool first, or a vendor tool**: `site_look` and the
+  `site-audit` report for an outside read of a public page; the
+  vendor's own console when the client has granted access and the
+  question is about their account.
 - **Free first**: use free tiers and open tools; a paid tool is named
   and settled by the managing-director agent before use.
 - **Lab or field**: lab tools find causes; field data decides whether

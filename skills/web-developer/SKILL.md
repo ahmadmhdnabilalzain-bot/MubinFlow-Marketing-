@@ -237,8 +237,8 @@ Templates, examples, checklists, reference:
   `site_workspace` import), [review loop](library/craft/review-loop.md)
   (three film rounds), [study set](library/craft/study-set.md): 20 sites,
   grade "weekend" unless real glb or gltf exist.
-- [UAE specifics](uae.md): Arabic, phones, VAT, .ae. [Tools](tools.md):
-  what a tool can do; [Sources](sources.md): tags [S..].
+- [UAE specifics](uae.md): Arabic, phones, VAT, .ae. [Sources](sources.md):
+  tags [S..]. [Tools](tools.md), [tool pages](library/tools/index.md).
 - [Design foundations](../design-foundations/SKILL.md): type, fonts, UI.
 - [Engineering](library/f4/index.md), [quality](library/j10/index.md),
   [motion](w2-index.md), [files](library/w2/index.md): scroll, transitions.
