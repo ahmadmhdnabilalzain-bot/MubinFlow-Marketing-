@@ -5551,3 +5551,5 @@ The owner's words are in
   terms. It stays a person-run tool from the agent's written brief
   (generation-specialist, "tools outside the route") until Midjourney
   ships an official interface; then it gets an adapter and a row.
+- **Owner, later**: "Ignore midjourney." Dropped: no route, no
+  adapter, and the web developer's pack does not mention it.
