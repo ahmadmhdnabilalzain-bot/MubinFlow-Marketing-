@@ -8,7 +8,7 @@ import dispFrag from '../shaders/field-disp.glsl?raw';
 import velFrag from '../shaders/field-vel.glsl?raw';
 import rot from '../shaders/field-vertex.glsl?raw';
 
-const PALETTE = ['#0d2766', '#1d58c9', '#1fb8d8', '#8fe6ff'].map(
+const PALETTE = ['#0a2636', '#124d66', '#2796a8', '#a4dfe6'].map(
   (h) => new Color(h));
 
 // cols x rows with the aspect of the plane and about `count` cells.
@@ -93,7 +93,7 @@ export function makeField(renderer, { count, aspect, w, h, half }) {
   dV.material.uniforms.uDt = { value: 1 / 60 };
   initOrThrow(gpu);
   const uni = { tDisp: { value: null }, uTilt: { value: 3.5 } };
-  const material = new MeshStandardMaterial({ color: '#ffffff',
+  const material = new MeshStandardMaterial({ color: '#f4efe6',
     metalness: 0.45, roughness: 0.32, flatShading: true });
   patch(material, uni);
   const mesh = buildMesh(cols, rows, w, h, material);

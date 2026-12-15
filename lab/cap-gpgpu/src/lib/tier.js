@@ -31,6 +31,7 @@ function classify(gpu) {
 // ?tier= forces a tier (tests); ?n= forces the texture side.
 export function detectTier() {
   const q = new URLSearchParams(location.search);
+  if (q.has('debug')) document.documentElement.dataset.debug = '';
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const gpu = gpuName();
   const forced = PRESETS[q.get('tier')] ? q.get('tier') : null;
