@@ -42,6 +42,12 @@ export function runpodShotGuard(c: RunpodShotConfig, frames: number,
     : undefined;
 }
 
+const renderer = (c: RunpodShotConfig, key: string) =>
+  runpodBlenderRenderer({ endpointId: c.endpointId, key,
+    guard: (n, s) => runpodShotGuard(c, n, s),
+    ...(c.fetch ? { fetch: c.fetch } : {}),
+    ...(c.sleep ? { sleep: c.sleep } : {}) });
+
 /** A shot renderer that opens its key at the moment of a render. */
 export function runpodShotEngine(c: RunpodShotConfig): ShotRenderer {
   return {
@@ -51,10 +57,12 @@ export function runpodShotEngine(c: RunpodShotConfig): ShotRenderer {
     async render(shot, o) {
       const key = await c.openKey();
       if (!key) throw new Error("the RunPod key is not stored");
-      return runpodBlenderRenderer({ endpointId: c.endpointId, key,
-        guard: (n, s) => runpodShotGuard(c, n, s),
-        ...(c.fetch ? { fetch: c.fetch } : {}),
-        ...(c.sleep ? { sleep: c.sleep } : {}) }).render(shot, o);
+      return renderer(c, key).render(shot, o);
+    },
+    async model(shot, outDir) {
+      const key = await c.openKey();
+      if (!key) throw new Error("the RunPod key is not stored");
+      return renderer(c, key).model!(shot, outDir);
     },
   };
 }

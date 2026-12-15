@@ -1,4 +1,5 @@
 // The options a caller gives, and the shape the routes answer in.
+import type { MarketingModelFacts } from "@payroll/contract";
 import type {
   MarketingClock, MarketingFiles,
 } from "@payroll/marketing/marketing";
@@ -48,6 +49,8 @@ export type RouteMade = {
   frames: { path: string; atMs: number }[];
   /** The file, for a draft or a final. */
   film?: string;
+  /** A GLB, for a model; its facts and size ride with it. */
+  model?: { file: string; facts: MarketingModelFacts };
   /** Requests the page made that were refused, in words. */
   blocked: string[];
   /** Jumps the route measured itself, if it did. */
@@ -62,7 +65,7 @@ export type RouteInput = {
   work: string;
   source: string;
   files: { path: string; text: string }[];
-  mode: "stills" | "draft" | "final";
+  mode: "stills" | "draft" | "final" | "model";
   times: number[];
   opts: StudioMediaOptions;
   limits: Required<StudioLimits>;
