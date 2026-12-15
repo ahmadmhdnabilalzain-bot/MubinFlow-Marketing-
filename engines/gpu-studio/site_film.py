@@ -28,7 +28,7 @@ import urllib.parse
 from pathlib import Path
 
 import site_tar
-from studio_jobs import public_https
+from egress import Egress, guard, request_ok  # noqa: F401
 
 RESULT_LIMIT = 9_000_000
 SOFTWARE = re.compile(r"swiftshader|llvmpipe|softpipe|software|"
@@ -81,40 +81,15 @@ def still_times(seconds, frames):
     return [round(seconds * i / (frames - 1), 3) for i in range(frames)]
 
 
-def request_ok(url, port, remote, resolve, cache):
-    """May the page fetch this address? Local pages: their own server.
-    Anywhere: https on a public address, resolved once."""
-    u = urllib.parse.urlsplit(url)
-    if u.scheme in ("data", "blob", "about"):
-        return True
-    if (u.scheme == "http" and u.hostname == "127.0.0.1"
-            and u.port == port):
-        return not remote
-    if u.scheme not in ("https", "wss") or not u.hostname:
-        return False
-    host = u.hostname
-    if host not in cache:
-        cache[host] = public_https(f"https://{host}/", resolve)
-    return cache[host]
-
-
-def _guard(page_ctx, port, remote, resolve):
-    cache = {}
-
-    def check(route):
-        if request_ok(route.request.url, port, remote, resolve, cache):
-            route.continue_()
-        else:
-            route.abort("blockedbyclient")
-    page_ctx.route("**/*", check)
-
-
-def _launch(pw, backend):
+def _launch(pw, backend, extra=()):
     """Chromium from Playwright's own install, or the binary named by
-    STUDIO_CHROMIUM (for a machine with another build)."""
+    STUDIO_CHROMIUM (for a machine with another build). `extra` holds
+    the proxy flags of a real film; the backend probe opens only
+    about:blank and needs none."""
     exe = os.environ.get("STUDIO_CHROMIUM") or None
-    return pw.chromium.launch(executable_path=exe,
-                              args=BASE_FLAGS + BACKENDS[backend])
+    return pw.chromium.launch(
+        executable_path=exe,
+        args=BASE_FLAGS + BACKENDS[backend] + list(extra))
 
 
 def pick_backend(pw, order=("vulkan", "egl")):
@@ -154,33 +129,46 @@ def _stills(page, cdp, seconds, frames, t0):
 
 
 def record(job, target, port, work, pw, resolve):
-    """Open `target`, scroll and record. Returns (video_path, stills,
-    renderer)."""
+    """Open `target`, scroll and record, with every connection going
+    through the egress proxy. Returns (video_path, stills, renderer,
+    notes); `notes` lists what the guards blocked."""
+    backend = pick_backend(pw)
+    with Egress(port, job["url"] is not None, resolve) as proxy:
+        browser = _launch(pw, backend, proxy.flags())
+        try:
+            notes = []
+            out, stills, renderer = _film(job, target, port, work,
+                                          browser, resolve, notes)
+            return out, stills, renderer, notes + proxy.notes()
+        finally:
+            browser.close()
+
+
+def _film(job, target, port, work, browser, resolve, notes):
     w, h, secs = job["width"], job["height"], job["seconds"]
-    browser = _launch(pw, pick_backend(pw))
+    ctx = browser.new_context(
+        viewport={"width": w, "height": h}, service_workers="block",
+        record_video_dir=str(work),
+        record_video_size={"width": w, "height": h})
+    guard(ctx, port, job["url"] is not None, resolve, notes)
+    page = ctx.new_page()
     try:
-        ctx = browser.new_context(
-            viewport={"width": w, "height": h},
-            service_workers="block",
-            record_video_dir=str(work), record_video_size={
-                "width": w, "height": h})
-        _guard(ctx, port, job["url"] is not None, resolve)
-        page = ctx.new_page()
         page.goto(target, wait_until="load", timeout=45_000)
-        page.wait_for_timeout(1500)  # first paint and intro motion
-        renderer = page.evaluate(RENDERER_JS)
-        cdp = ctx.new_cdp_session(page)
-        t0 = time.monotonic()
-        page.evaluate(SCROLL_JS, secs * 1000)
-        stills = _stills(page, cdp, secs, job["frames"], t0)
-        page.wait_for_timeout(500)
-        video = page.video
-        ctx.close()
-        out = Path(work) / "film.webm"
-        video.save_as(str(out))  # waits until the file is finished
-        return out, stills, renderer
-    finally:
-        browser.close()
+    except Exception as e:  # a blocked first hop is a refusal
+        raise FilmRefused(notes[0] if notes else
+                          f"the page did not load: {str(e)[:100]}")
+    page.wait_for_timeout(1500)  # first paint and intro motion
+    renderer = page.evaluate(RENDERER_JS)
+    cdp = ctx.new_cdp_session(page)
+    t0 = time.monotonic()
+    page.evaluate(SCROLL_JS, secs * 1000)
+    stills = _stills(page, cdp, secs, job["frames"], t0)
+    page.wait_for_timeout(500)
+    video = page.video
+    ctx.close()
+    out = Path(work) / "film.webm"
+    video.save_as(str(out))  # waits until the file is finished
+    return out, stills, renderer
 
 
 def _ffmpeg():
@@ -215,8 +203,9 @@ def _big():
             "no put_urls, so a long film cannot be delivered")
 
 
-def answer(job, video, stills, renderer):
-    """The result object; FilmRefused when it is over the limit."""
+def answer(job, video, stills, renderer, notes=()):
+    """The result object; FilmRefused when it is over the limit.
+    `notes` lists blocked requests."""
     frames = [base64.b64encode(s).decode("ascii") for s in stills]
     v = base64.b64encode(video).decode("ascii")
     if len(v) + sum(map(len, frames)) > RESULT_LIMIT:
@@ -224,7 +213,7 @@ def answer(job, video, stills, renderer):
     return {"ok": True, "kind": "site-film", "width": job["width"],
             "height": job["height"], "seconds": job["seconds"],
             "video_b64": v, "frames_b64": frames, "renderer": renderer,
-            "gpu": is_gpu(renderer)}
+            "gpu": is_gpu(renderer), "notes": list(notes)}
 
 
 def run_film(job, resolve=None, recorder=record, playwright=None):
@@ -246,10 +235,12 @@ def run_film(job, resolve=None, recorder=record, playwright=None):
                 target = f"http://127.0.0.1:{port}/"
             else:
                 port, target = 0, job["url"]
-            path, stills, renderer = _record(job, target, port, video_dir,
-                                             resolve, recorder, playwright)
+            path, stills, renderer, notes = _record(
+                job, target, port, video_dir, resolve, recorder,
+                playwright)
             budget = RESULT_LIMIT - sum(len(s) * 4 // 3 for s in stills)
-            return answer(job, shrink(path, budget), stills, renderer)
+            return answer(job, shrink(path, budget), stills, renderer,
+                          notes)
         finally:
             if server:
                 server.shutdown()

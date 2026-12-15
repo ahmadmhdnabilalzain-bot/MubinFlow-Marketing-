@@ -154,7 +154,7 @@ class Answer(unittest.TestCase):
                              "ANGLE (NVIDIA, RTX 4090, Vulkan)")
         self.assertEqual(sorted(a), sorted([
             "ok", "kind", "width", "height", "seconds", "video_b64",
-            "frames_b64", "renderer", "gpu"]))
+            "frames_b64", "renderer", "gpu", "notes"]))
         self.assertEqual(base64.b64decode(a["video_b64"]), b"webm")
         self.assertEqual(len(a["frames_b64"]), 2)
         self.assertTrue(a["gpu"] and a["ok"])
@@ -212,7 +212,8 @@ class RunFilm(unittest.TestCase):
                     seen["body"] = r.read()
             p = Path(work) / "v.webm"
             p.write_bytes(b"webm")
-            return p, [b"a", b"b", b"c", b"d"], "NVIDIA RTX 4090"
+            return (p, [b"a", b"b", b"c", b"d"], "NVIDIA RTX 4090",
+                    ["blocked request: http://10.0.0.1/"])
         return recorder
 
     def test_url_job(self):
@@ -222,6 +223,7 @@ class RunFilm(unittest.TestCase):
         self.assertEqual(seen["target"], "https://e.com/")
         self.assertTrue(a["gpu"])
         self.assertEqual(len(a["frames_b64"]), 4)
+        self.assertEqual(a["notes"], ["blocked request: http://10.0.0.1/"])
 
     def test_site_job_serves_the_unpacked_tar(self):
         seen = {}

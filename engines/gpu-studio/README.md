@@ -14,6 +14,7 @@ runpod-studio.ts`) and `media_render` (Blender shots, renderer
 | `handler.py` | Runpod handler (`runpod.serverless.start`). |
 | `studio_jobs.py` | Job validation. Pure Python, tested without a GPU. |
 | `site_film.py` | The `site-film` job: Chromium on the GPU, a scroll film. |
+| `egress.py` | The film's egress proxy and request guards. |
 | `site_tar.py` | Safe unpacking of a built site's tar; local server. |
 | `zimage.py` | Z-Image-Turbo: bf16, 9 steps, guidance 0. |
 | `blender_job.py` | Headless `blender -b -P script -- args` runner. |
@@ -83,15 +84,27 @@ local page on a machine with no GPU: the film and four stills came
 back, the stills moved from top to bottom, and `gpu` was false with
 the renderer "SwiftShader". Whether the Vulkan flags give a real GPU
 on a Runpod worker is settled by the first film: its `renderer` and
-`gpu` say. A page that loads over `url` can in principle reach a host
-that changes its address after the check; the request guard re-checks
-each host the page asks for, once per film. Service workers are
-blocked. Known limits, for the lead's egress policy: the guard is in
-the browser, so a WebSocket or a redirect inside a worker is not a
-hard wall, and Chromium runs with `--no-sandbox` as root in the
-container (Runpod gives no user namespaces). The worker holds no
-secrets beyond the endpoint's own environment; a network-level egress
-block of private ranges on the endpoint is the real defence.
+`gpu` say. Service workers are blocked.
+
+**Egress is enforced below the browser** (`egress.py`). Each film
+starts a small filtering proxy on 127.0.0.1 (standard library only)
+and launches Chromium with `--proxy-server` and
+`--proxy-bypass-list=<-loopback>`, so every connection, redirect hop,
+WebSocket and worker request goes through it. The proxy allows only
+(a) the job's own site server port on 127.0.0.1 (site jobs only) and
+(b) a public host, which the proxy resolves itself: every answer must
+be a global address (loopback, RFC1918, 169.254/16, CGNAT 100.64/10,
+multicast, reserved, ::1, fc00::/7, fe80::/10, IPv4-mapped and NAT64
+forms are refused), and it connects to the exact address it checked,
+so there is no second lookup to rebind. CONNECT (https, wss) is
+allowed to port 443, plain http to port 80. A refused connection
+gets `403`. As extra layers the page context keeps `request_ok` and
+refuses WebSockets to hosts that are not allowed
+(`route_web_socket`). Each blocked request or hop is listed in the
+answer's `notes`, never a crash; a blocked first page is a refusal.
+Chromium still runs with `--no-sandbox` as root in the container
+(Runpod gives no user namespaces). The worker holds no secrets beyond
+the endpoint's own environment. Tests: `test_egress.py`.
 
 A refusal or failure comes back as `{error: "..."}`, which Runpod
 marks FAILED.

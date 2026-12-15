@@ -32,6 +32,7 @@ WORKDIR /app
 COPY engines/gpu-studio/studio_jobs.py engines/gpu-studio/zimage.py \
      engines/gpu-studio/blender_job.py engines/gpu-studio/handler.py \
      engines/gpu-studio/site_film.py engines/gpu-studio/site_tar.py \
+     engines/gpu-studio/egress.py \
      engines/gpu-studio/setup.sh /app/
 COPY packages/studio/three-d/engines/blender/ /app/scripts/three-d/
 COPY packages/studio/three-d/assets/ /app/assets/
