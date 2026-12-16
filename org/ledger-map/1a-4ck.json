@@ -9,8 +9,8 @@
  "counts": {
   "classes": {"rule": 94, "fact": 10, "superseded": 9},
   "rulesByGrade": {
-   "enforced": 39,
-   "partial": 40,
+   "enforced": 42,
+   "partial": 37,
    "text only": 13,
    "missing": 0,
    "conflict": 2
@@ -439,8 +439,8 @@
    ],
    "fix": [
     "Text shown on the set-up page and tested (u05). The figures",
-    "for ticked kinds need the cost table in the set-up data",
-    "(apps/web/src/server/data/mine-setup.ts): not yet."
+    "for ticked kinds need pricing (multiplier, rate) that the",
+    "web host does not hold: left open."
    ]
   },
   {
@@ -1221,14 +1221,14 @@
    "id": "4bm",
    "title": "Arabic content only on one of two grounds",
    "class": "rule",
-   "grade": "partial",
+   "grade": "enforced",
    "evidence": [
     "packages/engine/tests/marketing/brief-routes.test.ts",
-    "test: Arabic content needs a recorded ground (4bm)"
+    "packages/package-plan/tests/plan.test.ts"
    ],
    "fix": [
-    "The ground, box and refusal are tested. No caller yet in",
-    "packages/package-plan/src/plan.ts, which alternates en and ar."
+    "The plan is English only unless the caller passes a ground.",
+    "social-chain passes none, so it stays English."
    ]
   },
   {
@@ -1266,29 +1266,28 @@
    "id": "4bp",
    "title": "The client is not asked what can be found",
    "class": "rule",
-   "grade": "partial",
+   "grade": "enforced",
    "evidence": [
     "packages/engine/tests/marketing/brief-routes.test.ts",
-    "test: the host refuses a question already answered"
+    "packages/marketing/src/marketing/services/toolhost-brief.ts"
    ],
    "fix": [
-    "The refusal is tested and applied in marketingQuestionsView.",
-    "The write path of a brief does not call it yet."
+    "A brief that asks what was read or set is returned",
+    "(recorded-question)."
    ]
   },
   {
    "id": "4bq",
    "title": "The five questions a client is asked",
    "class": "rule",
-   "grade": "partial",
+   "grade": "enforced",
    "evidence": [
-    "packages/contract/src/marketing-product-client.ts",
-    "apps/web/tests/setup-screen.test.ts"
+    "packages/marketing/tests/marketing/services/setup.test.ts",
+    "apps/web/tests/setup-screen.test.ts",
+    "lab/gaps/U05/live-save-out.txt"
    ],
    "fix": [
-    "The five choices and their defaults exist and are shown.",
-    "Saving them (action, store, port) is outside unit U05:",
-    "apps/web/src/app/client/actions.ts and mine-setup.ts."
+    "Saved and held: choices kept in settings, shown on reload."
    ]
   },
   {

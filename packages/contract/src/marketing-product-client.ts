@@ -148,80 +148,6 @@ export const MarketingBrandSheet = z.strictObject({
   { message: "the client owner confirms", path: ["confirmed", "by", "role"] });
 export type MarketingBrandSheet = z.infer<typeof MarketingBrandSheet>;
 
-/** The client's choices that are not the review switch: `replies` is
- * null until chosen, `arabicCheck` is on by default. Key: the client. */
-export const MarketingClientSettings = z.strictObject({
-  client: MarketingClientId,
-  replies: z.enum(["client", "agents"]).nullable(),
-  arabicCheck: z.boolean(),
-  /** After how many hours of silence a piece counts as approved: a
-   * whole number from 1 to 720, or null for never. Absent: 24. */
-  silenceApprovesAfterHours: z.number().int().min(1).max(720)
-    .nullable().optional(),
-  /** The confidence below which the viewer's answer does not clear a
-   * question (0 to 1). Unset: the engine's default. */
-  viewerFloor: z.number().min(0).max(1).optional(),
-  changedAt: Timestamp,
-});
-export type MarketingClientSettings =
-  z.infer<typeof MarketingClientSettings>;
-
-/** A content choice: ticked kinds, or the experts decide. Key: the
- * client. */
-export const MarketingContentChoice = z.discriminatedUnion("mode", [
-  z.strictObject({
-    client: MarketingClientId,
-    mode: z.literal("boxes"),
-    kinds: z.array(MarketingContentKind).min(1).refine(
-      (k) => new Set(k).size === k.length, { message: "no repeats" }),
-  }),
-  z.strictObject({
-    client: MarketingClientId,
-    mode: z.literal("experts"),
-  }),
-]);
-export type MarketingContentChoice = z.infer<typeof MarketingContentChoice>;
-
-/** A service the client has no part in, and why. */
-const OutOfScope = z.strictObject({
-  service: MarketingServiceId,
-  reason: text(1, 300),
-});
-
-/** The services in scope for a period and the reason for each out.
- * Key: the client and the period. */
-export const MarketingScope = z.strictObject({
-  client: MarketingClientId,
-  period: MarketingPeriod,
-  inScope: z.array(MarketingServiceId).min(1),
-  out: z.array(OutOfScope),
-}).superRefine((s, ctx) => {
-  if (!s.inScope.includes("always")) {
-    ctx.addIssue({ code: "custom", path: ["inScope"],
-      message: "the always service is always in scope" });
-  }
-  s.out.forEach((o, i) => {
-    if (s.inScope.includes(o.service)) {
-      ctx.addIssue({ code: "custom", path: ["out", i, "service"],
-        message: "a service is in scope or out, not both" });
-    }
-  });
-});
-export type MarketingScope = z.infer<typeof MarketingScope>;
-
-/** The client owner accepts the terms; the wording shown is hashed.
- * Key: the client and the terms version. */
-export const MarketingTermsAcceptance = z.strictObject({
-  client: MarketingClientId,
-  by: MarketingSigner,
-  at: Timestamp,
-  termsVersion: text(1, 40),
-  wordingHash: MarketingHash,
-}).refine((t) => t.by.role === "client-owner",
-  { message: "the client owner accepts", path: ["by", "role"] });
-export type MarketingTermsAcceptance =
-  z.infer<typeof MarketingTermsAcceptance>;
-
 /** One choice of a set-up setting, in both languages. */
 type SetupChoice = { value: string; en: string; ar: string };
 
@@ -283,18 +209,87 @@ type Setting = (typeof MARKETING_SETUP_SETTINGS)[number];
 const choiceOf = <S extends Setting>(s: S) =>
   z.enum(s.choices.map((c) => c.value) as [string, ...string[]]);
 
-/** What the client ticked: null is not chosen yet. Key: the client. */
-export const MarketingSetupChoices = z.strictObject({
+/** The client's choices that are not the review switch: `replies` is
+ * null until chosen, `arabicCheck` is on by default. Key: the client. */
+export const MarketingClientSettings = z.strictObject({
   client: MarketingClientId,
-  offers: choiceOf(MARKETING_SETUP_SETTINGS[0]).nullable(),
-  leads: choiceOf(MARKETING_SETUP_SETTINGS[1]).nullable(),
-  focus: choiceOf(MARKETING_SETUP_SETTINGS[2]).nullable(),
-  messages: choiceOf(MARKETING_SETUP_SETTINGS[3]).nullable(),
-  comments: choiceOf(MARKETING_SETUP_SETTINGS[4]).nullable(),
-  considerArabic: z.boolean(),
+  replies: z.enum(["client", "agents"]).nullable(),
+  arabicCheck: z.boolean(),
+  /** After how many hours of silence a piece counts as approved: a
+   * whole number from 1 to 720, or null for never. Absent: 24. */
+  silenceApprovesAfterHours: z.number().int().min(1).max(720)
+    .nullable().optional(),
+  /** The confidence below which the viewer's answer does not clear a
+   * question (0 to 1). Unset: the engine's default. */
+  viewerFloor: z.number().min(0).max(1).optional(),
+  /** The five set-up choices and the Arabic box (`LEDGER.md` 4bq,
+   * 4br, 4bm). Absent: not chosen yet; the stated default holds. */
+  offers: choiceOf(MARKETING_SETUP_SETTINGS[0]).optional(),
+  leads: choiceOf(MARKETING_SETUP_SETTINGS[1]).optional(),
+  focus: choiceOf(MARKETING_SETUP_SETTINGS[2]).optional(),
+  messages: choiceOf(MARKETING_SETUP_SETTINGS[3]).optional(),
+  comments: choiceOf(MARKETING_SETUP_SETTINGS[4]).optional(),
+  considerArabic: z.boolean().optional(),
   changedAt: Timestamp,
 });
-export type MarketingSetupChoices = z.infer<typeof MarketingSetupChoices>;
+export type MarketingClientSettings =
+  z.infer<typeof MarketingClientSettings>;
+
+/** A content choice: ticked kinds, or the experts decide. Key: the
+ * client. */
+export const MarketingContentChoice = z.discriminatedUnion("mode", [
+  z.strictObject({
+    client: MarketingClientId,
+    mode: z.literal("boxes"),
+    kinds: z.array(MarketingContentKind).min(1).refine(
+      (k) => new Set(k).size === k.length, { message: "no repeats" }),
+  }),
+  z.strictObject({
+    client: MarketingClientId,
+    mode: z.literal("experts"),
+  }),
+]);
+export type MarketingContentChoice = z.infer<typeof MarketingContentChoice>;
+
+/** A service the client has no part in, and why. */
+const OutOfScope = z.strictObject({
+  service: MarketingServiceId,
+  reason: text(1, 300),
+});
+
+/** The services in scope for a period and the reason for each out.
+ * Key: the client and the period. */
+export const MarketingScope = z.strictObject({
+  client: MarketingClientId,
+  period: MarketingPeriod,
+  inScope: z.array(MarketingServiceId).min(1),
+  out: z.array(OutOfScope),
+}).superRefine((s, ctx) => {
+  if (!s.inScope.includes("always")) {
+    ctx.addIssue({ code: "custom", path: ["inScope"],
+      message: "the always service is always in scope" });
+  }
+  s.out.forEach((o, i) => {
+    if (s.inScope.includes(o.service)) {
+      ctx.addIssue({ code: "custom", path: ["out", i, "service"],
+        message: "a service is in scope or out, not both" });
+    }
+  });
+});
+export type MarketingScope = z.infer<typeof MarketingScope>;
+
+/** The client owner accepts the terms; the wording shown is hashed.
+ * Key: the client and the terms version. */
+export const MarketingTermsAcceptance = z.strictObject({
+  client: MarketingClientId,
+  by: MarketingSigner,
+  at: Timestamp,
+  termsVersion: text(1, 40),
+  wordingHash: MarketingHash,
+}).refine((t) => t.by.role === "client-owner",
+  { message: "the client owner accepts", path: ["by", "role"] });
+export type MarketingTermsAcceptance =
+  z.infer<typeof MarketingTermsAcceptance>;
 
 /** The lines of the access checklist (`LEDGER.md` 4o): everything an
  * agency asks of a client it takes on. */

@@ -15,7 +15,9 @@ import {
 } from "../../../components/client/steps-b";
 import { Refusal } from "../../../components/refusal";
 import { Tick } from "../../../components/client/form";
+import { Button } from "../../../components/ui/button";
 import { Card } from "../../../components/ui/card";
+import { saveChoices } from "../actions";
 import { setupOf } from "../../../server/data/mine-setup";
 import { requireClientPerson } from "../../../server/seat";
 import { cn } from "../../../lib/cn";
@@ -27,10 +29,10 @@ type Step = (typeof STEPS)[number];
 export const generateMetadata = pageTitle("clientSetup");
 
 const WORDS = {
-  en: { choices: "Your choices", connect: "What we ask you to connect",
-    expect: "What to expect" },
-  ar: { choices: "اختياراتك", connect: "ما نطلب ربطه أو تسليمه",
-    expect: "ما يمكن توقعه" },
+  en: { choices: "Your choices", save: "Save your choices",
+    connect: "What we ask you to connect", expect: "What to expect" },
+  ar: { choices: "اختياراتك", save: "حفظ الاختيارات",
+    connect: "ما نطلب ربطه أو تسليمه", expect: "ما يمكن توقعه" },
 } as const;
 
 export default async function Setup({ searchParams }: {
@@ -76,17 +78,20 @@ export default async function Setup({ searchParams }: {
     </Card>
     <Card className="mt-5" data-testid="setup-choices">
       <h2 className="text-lg font-semibold">{w.choices}</h2>
-      <div className="mt-3 grid gap-4">
+      <form action={saveChoices} className="mt-3 grid gap-4">
         {MARKETING_SETUP_SETTINGS.map((x) => <fieldset key={x.id}
           className="grid gap-2" data-testid={`setting-${x.id}`}>
           <legend className="mb-1 text-sm font-medium">{x.legend[lang]}
           </legend>
           {x.choices.map((c) => <Tick key={c.value} type="radio"
-            name={x.id} value={c.value} label={c[lang]} />)}
+            name={x.id} value={c.value} label={c[lang]}
+            checked={v.choices[x.id] === c.value} />)}
         </fieldset>)}
         <Tick name={MARKETING_CONSIDER_ARABIC.id} value="yes"
-          label={MARKETING_CONSIDER_ARABIC[lang]} />
-      </div>
+          label={MARKETING_CONSIDER_ARABIC[lang]}
+          checked={v.choices.considerArabic} />
+        <Button type="submit">{w.save}</Button>
+      </form>
     </Card>
     <Card className="mt-5" data-testid="setup-items">
       <h2 className="text-lg font-semibold">{w.connect}</h2>

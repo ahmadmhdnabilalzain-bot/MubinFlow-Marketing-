@@ -142,3 +142,71 @@ AssertionError: expected 'Tick the kinds of content and enter t…' to match /es
 ```
 - Fault removed: exit 0
 
+
+# Second round (saving, brief write path, plan)
+
+## 4bq: the save drops the Arabic box
+
+File: `packages/marketing/src/marketing/services/setup.ts`. Test: `packages/marketing/tests/marketing/services/setup.test.ts`.
+
+- With the fault: exit 1
+```
+      Tests  1 failed | 7 passed (8)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/marketing/services/setup.test.ts > the set-up steps > keeps the five choices and the Arabic box, one at a time
+AssertionError: expected { client: 'demo-bakery', …(6) } to match object { offers: 'no', …(4) }
+```
+- Fault removed: exit 0
+
+## 4br: a choice accepts free text (offers is any string)
+
+File: `packages/contract/src/marketing-product-client.ts`. Test: `packages/marketing/tests/marketing/services/setup.test.ts`.
+
+- With the fault: exit 1
+```
+      Tests  1 failed | 7 passed (8)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/marketing/services/setup.test.ts > the set-up steps > refuses a choice that is free text
+AssertionError: expected { ok: true, already: false } to match object { ok: false, code: 'bad-input' }
+```
+- Fault removed: exit 0
+
+## 4bq: the page forgets what was saved
+
+File: `apps/web/src/app/client/setup/page.tsx`. Test: `apps/web/tests/setup-screen.test.ts`.
+
+- With the fault: exit 1
+```
+      Tests  1 failed | 5 passed (6)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/setup-screen.test.ts > the set-up screen shows the settings as choices > holds what was saved, and has a Save button
+AssertionError: expected [ 'considerArabic=yes' ] to deeply equal [ 'considerArabic=yes', …(2) ]
+```
+- Fault removed: exit 0
+
+## 4bp: the brief is not returned for a question on a recorded field
+
+File: `packages/engine/src/marketing/brief-review.ts`. Test: `packages/engine/tests/marketing/brief-routes.test.ts`.
+
+- With the fault: exit 1
+```
+      Tests  1 failed | 60 passed (61)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/marketing/brief-routes.test.ts > a brief that asks what was read is returned (4bp) > returns it when the field was read from the licence
+AssertionError: expected [] to deeply equal [ 'recorded-question' ]
+```
+- Fault removed: exit 0
+
+## 4bm: the plan uses Arabic with no ground
+
+File: `packages/package-plan/src/plan.ts`. Test: `packages/package-plan/tests/plan.test.ts`.
+
+- With the fault: exit 1
+```
+      Tests  1 failed | 17 passed (18)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/plan.test.ts > Arabic only on a recorded ground (4bm) > is English only with no ground
+AssertionError: expected [ 'ar', 'en' ] to deeply equal [ 'en' ]
+```
+- Fault removed: exit 0
+

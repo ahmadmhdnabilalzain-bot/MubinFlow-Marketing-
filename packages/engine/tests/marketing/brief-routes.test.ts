@@ -5,6 +5,7 @@ import {
   BRIEF_ROUTES, marketingArabicFault, marketingArabicGround,
   marketingBriefRoute, marketingPlanLanguages,
 } from "../../src/marketing/brief-routes";
+import { marketingBriefReview } from "../../src/marketing/brief-review";
 import {
   marketingQuestionRefusal, marketingQuestionsView,
 } from "../../src/marketing/brief-standing";
@@ -99,6 +100,24 @@ describe("the host refuses a question already answered (4bp)", () => {
     const out = marketingQuestionsView(b, []).flatMap((g) =>
       g.questions.map((x) => x.field));
     expect(out).toEqual(["snapshot.phone"]);
+  });
+});
+
+describe("a brief that asks what was read is returned (4bp)", () => {
+  const NK = { notKnown: "x", askedOf: "owner" };
+  const brief = { snapshot: { phone: NK }, questionsForClient: {
+    questions: [{ field: "snapshot.phone", group: "business",
+      ask: "a", why: "b" }] } };
+  const read = (recorded: string[]) => marketingBriefReview({
+    cameBy: "self-serve", body: brief, stated: "", observed: "",
+    recorded });
+  it("returns it when the field was read from the licence", () => {
+    const r = read(["snapshot.phone"]);
+    expect(r.ok ? [] : r.faults.map((f) => f.code))
+      .toEqual(["recorded-question"]);
+  });
+  it("lets the question through when nothing was read", () => {
+    expect(read([]).ok).toBe(true);
   });
 });
 

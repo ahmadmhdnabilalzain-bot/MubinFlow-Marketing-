@@ -20,9 +20,13 @@ vi.mock("../src/server/seat", () => ({
   requireClientPerson: async () => ({ client: "c-1", session: "s" }),
 }));
 vi.mock("../src/server/data/mine-setup", () => ({
-  setupOf: async () => ({ ok: true, value: { steps: { business: false,
+  setupOf: async () => ({ ok: true, value: { choices: held.choices,
+    steps: { business: false,
     files: false, platforms: false, content: false, budgets: false,
     people: false } } }),
+}));
+vi.mock("../src/app/client/actions", () => ({
+  saveChoices: async () => undefined,
 }));
 vi.mock("../src/components/client/steps-a", () => ({
   Business: () => null, Files: () => null, Platforms: () => null,
@@ -40,6 +44,8 @@ import { MARKETING_EXPECTATION_TEXT } from "@payroll/engine/marketing";
 import Setup from "../src/app/client/setup/page";
 import Questions from "../src/app/client/questions/page";
 
+const { held } = vi.hoisted(() => ({ held: { choices: {
+  considerArabic: false } as Record<string, unknown> } }));
 const page = async () => renderToStaticMarkup(
   await Setup({ searchParams: Promise.resolve({}) }));
 
@@ -68,6 +74,17 @@ describe("the set-up screen shows the settings as choices", () => {
       i.name === "considerArabic");
     expect(box?.type).toBe("checkbox");
     expect(box).not.toHaveProperty("checked");
+  });
+  it("holds what was saved, and has a Save button", async () => {
+    held.choices = { offers: "no", leads: "whatsapp",
+      considerArabic: true };
+    const html = await page();
+    held.choices = { considerArabic: false };
+    const on = inputs(html).filter((i) => "checked" in i)
+      .map((i) => `${i.name}=${i.value}`);
+    expect(on.sort()).toEqual(["considerArabic=yes", "leads=whatsapp",
+      "offers=no"]);
+    expect(html).toMatch(/<button[^>]*type="submit"[^>]*>Save your choices/);
   });
   it("lists one item for each line of the access checklist", async () => {
     const html = await page();
