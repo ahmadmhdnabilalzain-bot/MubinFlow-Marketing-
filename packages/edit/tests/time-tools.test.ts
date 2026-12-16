@@ -27,6 +27,11 @@ run(["-f", "lavfi", "-i", "testsrc2=size=320x240:rate=25:duration=9",
 run(["-f", "lavfi", "-i", "testsrc2=size=320x240:rate=25:duration=6",
   "-c:v", "libx264", "-pix_fmt", "yuv420p", "-g", "15", "-keyint_min",
   "15", "-sc_threshold", "0", gop]);
+const talkGop = p("talkgop.mp4");
+run(["-f", "lavfi", "-i", "testsrc2=size=320x240:rate=25:duration=6",
+  "-f", "lavfi", "-i", TONE.replace("d=9", "d=6"), "-c:v", "libx264",
+  "-pix_fmt", "yuv420p", "-g", "15", "-keyint_min", "15", "-sc_threshold",
+  "0", "-c:a", "aac", talkGop]);
 
 describe("keepRanges", () => {
   const m = { before: 0.15, after: 0.2 };
@@ -116,6 +121,24 @@ describe("smart cut", () => {
     expect(f.data).toHaveLength(115);
     expect(r.checks.firstFrameDiff).toBeLessThan(r.checks.tolerance);
     expect(r.checks.lastFrameDiff).toBeLessThan(r.checks.tolerance);
+  }, 90000);
+
+  it("keeps the sound, in sync, over the whole span", async () => {
+    const out = p("snd.mp4");
+    const r = await smartCut(talkGop, out, 0.2, 4.8);
+    expect(r.sound).toMatchObject({ codec: "aac", rate: 48000 });
+    expect(Math.abs(r.sound!.startOffsetSeconds)).toBeLessThanOrEqual(0.04);
+    expect(Math.abs(r.sound!.endOffsetSeconds)).toBeLessThanOrEqual(0.04);
+    const info = await probeSource(out);
+    expect(info.video!.frames).toBe(115);
+    expect(info.audio).toMatchObject({ rate: 48000, channels: 1 });
+    expect(info.seconds).toBeCloseTo(4.6, 1);
+  }, 90000);
+
+  it("says so when the source has no sound", async () => {
+    const r = await smartCut(gop, p("nosnd.mp4"), 0.2, 4.8);
+    expect(r.sound).toBeNull();
+    expect((await probeSource(p("nosnd.mp4"))).audio).toBeNull();
   }, 90000);
 
   it("has the right first frame of the source", async () => {

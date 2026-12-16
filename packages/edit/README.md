@@ -252,8 +252,8 @@ its checks, and throws with a plain reason. Not yet exported from
   frame count and the first, last and join frames with an accurate
   cut. H.264 only; another codec, a variable rate, a profile it cannot
   match, a span with no whole group of pictures, or a mismatch is
-  refused with the advice to use an accurate cut. Picture only: the
-  result has no sound.
+  refused with the advice to use an accurate cut. The sound of the
+  span is re-encoded (AAC, source rate and layout) and checked in sync.
 - `audiogram.ts`: `makeAudiogram` draws `showwaves` over a colour or a
   still, at 1080x1920, 1080x1080 or 1920x1080. Loudness (`ebur128`)
   must stay within 0.5 LU and the video length within one frame of the

@@ -9,7 +9,11 @@ import path from "node:path";
 import { ff, ffmpeg, ratio, rgbFrames } from "./ff";
 
 export type SmartCutResult = {
-  output: string; frames: number; copiedFrames: number;
+  output: string;
+  /** What the sound is: re-encoded over the whole span, or none. */
+  sound: { codec: "aac"; rate: number; channels: number;
+    startOffsetSeconds: number; endOffsetSeconds: number } | null;
+  frames: number; copiedFrames: number;
   reencodedFrames: number; copyFromFrame: number; copyToFrame: number;
   checks: { frameCount: number; firstFrameDiff: number;
     lastFrameDiff: number; joinsDiff: number; tolerance: number };
@@ -134,8 +138,11 @@ async function build(input: string, output: string, v: Video,
     encodeEnds(input, f, v, p.first, k2.frame, tail, 14));
   fs.writeFileSync(path.join(dir, "list.txt"),
     parts.map((f) => `file '${f}'`).join("\n"));
+  const silent = path.join(dir, "v.mp4");
   await ffmpeg(["-f", "concat", "-safe", "0", "-i", path.join(dir,
-    "list.txt"), "-c", "copy", "-movflags", "+faststart", output]);
+    "list.txt"), "-c", "copy", "-movflags", "+faststart", silent]);
+  const sound = await addSound(input, silent, output, v,
+    { at: p.first + inF / v.fps, frames: outF - inF });
   const ref = path.join(dir, "ref.mp4");
   await encodeEnds(input, ref, v, p.first, inF, outF - inF, 14);
   const n = outF - inF;
@@ -145,8 +152,63 @@ async function build(input: string, output: string, v: Video,
   if (bad) return refuse(`the frames differ from an accurate cut by `
     + `${Math.max(c.first, c.last, c.joins).toFixed(1)} (limit `
     + `${TOLERANCE}); the ends could not be matched to the source`);
-  return { output, frames: n, copiedFrames: mid, reencodedFrames: head + tail,
+  return { output, sound, frames: n, copiedFrames: mid,
+    reencodedFrames: head + tail,
     copyFromFrame: k1.frame, copyToFrame: k2.frame,
     checks: { frameCount: n, firstFrameDiff: c.first, lastFrameDiff: c.last,
       joinsDiff: c.joins, tolerance: TOLERANCE } };
+}
+
+type Span = { at: number; frames: number };
+
+/** Re-encodes the sound of the whole span, sample-exact, at the
+ * source's rate and layout, and joins it to the picture. Without
+ * sound in the source the picture is the output. Throws if the sound
+ * and picture do not start and end within one frame of each other. */
+async function addSound(src: string, picture: string, output: string,
+  v: Video, span: Span): Promise<SmartCutResult["sound"]> {
+  const a = await audioOf(src);
+  if (!a) { fs.copyFileSync(picture, output); return null; }
+  const secs = span.frames / v.fps;
+  const wav = `${picture}.m4a`;
+  await ffmpeg(["-i", src, "-vn", "-af", `atrim=start=${span.at}:`
+    + `end=${span.at + secs},asetpts=PTS-STARTPTS`, "-c:a", "aac", "-ar",
+  String(a.rate), "-ac", String(a.channels), "-b:a", "192k", wav]);
+  await ffmpeg(["-i", picture, "-i", wav, "-map", "0:v", "-map", "1:a",
+    "-c", "copy", "-movflags", "+faststart", output]);
+  const t = await timing(output);
+  const startOff = t.audioStart - t.videoStart;
+  const endOff = t.audioEnd - t.videoEnd;
+  const limit = 1 / v.fps;
+  if (Math.abs(startOff) > limit || Math.abs(endOff) > limit) {
+    return refuse(`sound and picture are ${startOff.toFixed(3)} s apart at `
+      + `the start and ${endOff.toFixed(3)} s at the end (limit `
+      + `${limit.toFixed(3)} s)`);
+  }
+  return { codec: "aac", rate: a.rate, channels: a.channels,
+    startOffsetSeconds: startOff, endOffsetSeconds: endOff };
+}
+
+async function audioOf(file: string) {
+  const r = await ff("ffprobe", ["-v", "error", "-select_streams", "a:0",
+    "-show_entries", "stream=sample_rate,channels", "-of", "json", file]);
+  const s = (JSON.parse(r.out) as { streams: Record<string, string>[] })
+    .streams[0];
+  return s ? { rate: Number(s.sample_rate), channels: Number(s.channels) }
+    : null;
+}
+
+async function timing(file: string) {
+  const r = await ff("ffprobe", ["-v", "error", "-show_entries",
+    "stream=codec_type,start_time,duration", "-of", "json", file]);
+  const st = (JSON.parse(r.out) as { streams: Record<string, string>[] })
+    .streams;
+  const pick = (type: string) => {
+    const s = st.find((x) => x.codec_type === type);
+    const start = Number(s?.start_time ?? 0);
+    return { start, end: start + Number(s?.duration ?? 0) };
+  };
+  const v = pick("video"), a = pick("audio");
+  return { videoStart: v.start, videoEnd: v.end, audioStart: a.start,
+    audioEnd: a.end };
 }
