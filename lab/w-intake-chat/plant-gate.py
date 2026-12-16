@@ -23,6 +23,9 @@ FAULTS = [
  ("an unconfirmed existing brand passes", "tools/lib/intake-gate.mjs",
   "if (!b.logo || !(b.colours?.length > 0) || b.confirmedByClient !== true) {",
   "if (false) {"),
+ ("an upgrade with no logo found is signed with brand none",
+  "tools/lib/intake-gate.mjs", "&& s.websiteStudy?.logoFound !== 'no') {",
+  "&& false) {"),
  ("a step runs on an order with no intake", "tools/visual-flow.mjs",
   "if (!order.intake) {", "if (false) {"),
 ]

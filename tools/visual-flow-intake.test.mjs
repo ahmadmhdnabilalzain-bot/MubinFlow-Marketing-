@@ -84,11 +84,19 @@ test('an intake missing a gate is refused', () => {
   bad(signedIntake({ brandSource: { source: 'existing', logo: 'a',
     colours: ['gold'], confirmedByClient: false } }),
   /existing brand needs the logo/);
+  const lg = signedIntake({ scenario: 'upgrade', websiteStudy: { read: true,
+    logoFound: 'unknown', findings: [] }, review: { ...signedIntake().review,
+    scenario: 'upgrade' } });
+  bad(lg, /an upgrade has a logo on its site/);
+  assert.deepEqual(signedIntakeProblems({ ...lg, websiteStudy: {
+    ...lg.websiteStudy, logoFound: 'no' } }), []);
   assert.deepEqual(signedIntakeProblems(signedIntake({ brandSource: {
     source: 'existing', logo: 'a.png', colours: ['gold'],
     confirmedByClient: true } })), []);
   const up = signedIntake({ scenario: 'upgrade', websiteStudy: { read: true },
-    review: { ...signedIntake().review, scenario: 'upgrade' } });
+    brandSource: { source: 'existing', logo: 'a.png', colours: ['gold'],
+      confirmedByClient: true }, review: { ...signedIntake().review,
+      scenario: 'upgrade' } });
   assert.deepEqual(signedIntakeProblems(up), []);
   const f = put('bad.json', s);
   assert.match(intakeProblems({ intake: f, job: 'client' }).join(),

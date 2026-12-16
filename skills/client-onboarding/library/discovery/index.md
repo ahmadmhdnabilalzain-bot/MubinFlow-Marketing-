@@ -54,7 +54,10 @@ allows, and write down what the client said, including "I will check".
 - Brand (LEDGER 4lu): find out whether the client has one. If it does
   (a logo file, colours, fonts, a tone), collect them from the uploads
   and the current site, read them back, and have the client confirm
-  them: we keep an existing brand and never change it. Record it with
+  them (on an upgrade, read the brand from the current site and have
+  the client confirm it; never ask "do you have a logo?", that is for a
+  new site only): we keep an existing brand and never change it. Record
+  it with
   `brandSource` `existing` (logo, colours, fonts, tone, confirmed). If
   there is no logo, say plainly that the logo service comes first and
   the website is built from the delivered logo, and record `none`. The

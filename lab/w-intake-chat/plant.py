@@ -33,6 +33,9 @@ FAULTS = [
   "if (st.brandSource === undefined) out.push(", "if (false) out.push("),
  ("an unconfirmed existing brand is accepted", "intake-chat-apply.ts",
   "if (!p.success) return", "if (false) return"),
+ ("an upgrade may record no brand and ask for a logo",
+  "intake-chat-fields.ts", "&& st.brandSource?.source === \"none\"",
+  "&& false"),
  ("records before the client speaks are accepted", "intake-chat-apply.ts",
   "if (!spoke(st)) problems.push(", "if (false) problems.push("),
 ]

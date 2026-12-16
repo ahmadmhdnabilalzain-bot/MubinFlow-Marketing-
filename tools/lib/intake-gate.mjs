@@ -47,6 +47,11 @@ export function signedIntakeProblems(s) {
         + "client's confirmation");
     }
   } else if (b?.source !== 'none') out.push('the brand source is not recorded');
+  if (s.scenario === 'upgrade' && b?.source === 'none'
+    && s.websiteStudy?.logoFound !== 'no') {
+    out.push('an upgrade has a logo on its site: the brand source is '
+      + 'existing unless the survey found no logo');
+  }
   const r = s.review;
   if (!r || r.enough !== true || r.by !== FIELDS.reviewer) {
     out.push('no recorded yes of the reviewer');

@@ -61,6 +61,13 @@ string[] {
   }
   if (st.brandSource === undefined) out.push("whether the client has a "
     + "brand is not recorded");
+  if (marketingChatScenario(st) === "upgrade"
+    && st.brandSource?.source === "none"
+    && !(st.study?.read === true && st.study.logoFound === "no")) {
+    out.push("a client with a site has a logo: read the brand from the "
+      + "site and have the client confirm it (brandSource existing); "
+      + "none only if the survey found no logo");
+  }
   if (Object.keys(st.brief).length === 0) out.push("the brief is empty");
   return out;
 }

@@ -263,6 +263,22 @@ describe("the brand source (LEDGER 4lu)", () => {
     expect(rig.seen[2]!.notice).toMatch(/brandSource: existing needs/);
     expect(rig.reviews).toHaveLength(0);
   });
+  it("is never none on an upgrade unless the survey found no logo",
+    async () => {
+      const give = [NEW_FLOOR[0]!, NEW_FLOOR[1]!, { field: "site",
+        value: SITE }];
+      const rig = await chatRig([ask("Site?"), () => ({ say: "Looking.",
+        floor: give, brief: BRIEF }), ask("I see your site."),
+      () => ({ say: "Do you have a logo?", brandSource: BRAND_NONE,
+        ready: true }), ask("Is that your logo on the site?")]);
+      await rig.chat.start(OPEN);
+      await rig.chat.reply(CLIENT, SITE);
+      const r = await rig.chat.reply(CLIENT, "no logo, I think");
+      expect(r.ok && r.state.ready).toBe(false);
+      expect(rig.seen.at(-1)!.notice ?? "").toMatch(
+        /a client with a site has a logo/);
+      expect(rig.reviews).toHaveLength(0);
+    });
   it("is carried by the signed intake, existing or none", async () => {
     for (const b of [BRAND_NONE, BRAND_OWN]) {
       const rig = await chatRig([ask("x"), () => ({ ...fin,

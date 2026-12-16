@@ -61,6 +61,10 @@ export const MarketingWebsiteStudy = z.discriminatedUnion("read", [
     homeTitle: marketingData(300, 0), homeWords: z.number().int().min(0),
     homeHeadings: z.array(marketingData(200)).max(12),
     linkedAccounts: z.number().int().min(0),
+    /** Whether the survey found a logo on the site. The survey's cheap
+     * read holds no picture, so today this is `unknown`; `no` needs
+     * the survey to look for one (LEDGER 4lx). */
+    logoFound: z.enum(["yes", "no", "unknown"]).default("unknown"),
     findings: z.array(MarketingSiteFinding) }),
   z.strictObject({
     read: z.literal(false), address: marketingData(400), at: Timestamp,
