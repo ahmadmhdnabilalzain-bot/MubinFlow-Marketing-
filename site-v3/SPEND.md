@@ -77,3 +77,7 @@ for a 4090; the lead reads the real bill.
 | passes wide (blender) | 12-16 | 92 s | 0.029 |
 | passes wide (blender) | 12-16 | 107 s | 0.033 |
 | passes phone (blender) | 12-16 | 123 s | 0.038 |
+| picture hero-wide-en (nb3 2K) | 12-16 | 1 call | 0.063257 |
+| picture hero-wide-ar (nb3 2K) | 12-16 | 1 call | 0.069414 |
+| picture hero-phone (nb3 2K) | 12-16 | 1 call | 0.074901 |
+| gemini review pictures r1 (CD, kit picture) | 12-16 | 1 call | 0.1860 |
