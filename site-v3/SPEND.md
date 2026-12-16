@@ -15,3 +15,7 @@ for a 4090; the lead reads the real bill.
 | station glb (retry ok) | 12-16 | 32 s | 0.010 |
 | film r2-page-390 390x844 | 12-16 | 122 s | 0.038 |
 | film r2-page-1440 1440x900 | 12-16 | 147 s | 0.045 |
+| film r3-ar-390 390x844 | 12-16 | 366 s | 0.114 |
+| film r3-ar-1440 1440x900 | 12-16 | 391 s | 0.121 |
+| film r3-page-390 390x844 | 12-16 | 415 s | 0.129 |
+| film r3-page-1440 1440x900 | 12-16 | 439 s | 0.136 |
