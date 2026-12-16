@@ -84,6 +84,9 @@ Then do section B at once. Do not ask the owner anything these answer.
   air, smart cut, audiogram). The lead wires the exports into
   `packages/edit/src/index.ts` on merge; agent tool contract and
   pack lines are a follow-up unit.
+- 16 Dec: owner asked to build three ideas from the repo vetting
+  (4ju): `docs/briefs/w-motion-checks.md`, `w-shot-recipes.md`,
+  `w-voice-retime.md`, one worker each.
 
 ### B. First task: the site build (start it now)
 

@@ -5681,3 +5681,12 @@ The owner's words are in
   straightening, a flat view from 360 video, deinterlacing,
   automatic dead-air removal, a smart cut and audiograms. Our own
   code from FFmpeg's documentation; nothing copied or installed.
+
+### 4ju. Build three ideas from the second repo vetting (owner, 16 Dec)
+
+- **Owner**: "Build the three ideas", after the lead's vetting of 13
+  open repositories (6 already covered, 3 not relevant, 1 avoided).
+- **Decided**: measured motion checks with a 36-frame sheet; a shot
+  recipe library picked by job, with right-to-left variants; and
+  the film re-timing itself to a new voice. Our own code and
+  wording; the repositories are named as idea sources only.
