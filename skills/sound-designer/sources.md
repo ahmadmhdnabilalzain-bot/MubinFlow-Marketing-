@@ -1156,3 +1156,13 @@ figures stay from S17 and S18.
   cartesian field. Verbatim: "Shall be set to 0 to indicate that
   spherical coordinates are used. Shall be set to 1 to indicate that
   Cartesian coordinates are used."
+
+## S40300
+- title: soundbox README (idea source only; no code or wording used)
+- publisher: mirli-ai on GitHub (MIT licence)
+- url: https://github.com/mirli-ai/soundbox
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: S
+- supports: the idea that every render is checked as it is saved for
+  silence, clipping and level, and speech against its script.
