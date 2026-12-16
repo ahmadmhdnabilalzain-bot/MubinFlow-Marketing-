@@ -8,9 +8,10 @@ lead asked for concept art (LEDGER 4jw, 4jx).
 ## Output form and cost (for every call below)
 
 - Provider: Nano Banana 3 through mf-gemini-relay (owner decision).
-- Cost per call: not in the pack and not read from the relay; unverified.
-  The lead's money check names it before any call; none is made now.
-- Layers: each concept is asked for as PNG layers (background, thread,
+- Cost per call (lead, from the maker benchmark page): the 2K tier is
+  0.0504 USD a picture plus a small input allowance. A is about 0.21 USD.
+- Layers (for when the adapter can send them; a worker is adding it, so
+  for now each concept is asked for whole): PNG layers (background, thread,
   stations, panels), the hidden background filled in. The panels layer
   is also asked for as layered SVG with no text, so its shapes can be
   placed and edited alone. Page text stays real HTML; the art holds no
@@ -142,10 +143,10 @@ richer material and light, grain; keep every ring, panel and thread where the
 pass puts them; no letters, no people. |
 | B2 hero, desktop AR | 2560x1440 | as B1, passes from the right-to-left
 camera | As B1, composed right to left from the Arabic pass. |
-| B3 poster, phone EN | 1170x2532 | chosen concept, phone beauty pass | Finish
+| B3 poster, phone EN | 1152x2048 | chosen concept, phone beauty pass | Finish
 this vertical render as the chosen concept; one lit station large in the upper
 third; no letters, no people. |
-| B4 poster, phone AR | 1170x2532 | as B3, Arabic pass | As B3, from the
+| B4 poster, phone AR | 1152x2048 | as B3, Arabic pass | As B3, from the
 Arabic pass. |
 
 Each B slot may be redone once if the reviewer refuses it (the rule
