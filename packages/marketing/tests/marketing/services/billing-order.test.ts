@@ -53,6 +53,28 @@ describe("service order: estimate", () => {
   });
 });
 
+describe("service order: its job", () => {
+  it("the estimate opens the job; pay and a retry keep it", async () => {
+    const { est, pay, order, r } = await setup();
+    const st = r.host.ports.store;
+    await st.create("operator-own", "client-number", { client:
+      "operator-own", n: 7, owner: r.client, at: "2026-12-16T09:00:00Z" });
+    await st.create(r.client, "client-file", { client: r.client,
+      number: "C-0007", strict: false, createdAt: "2026-12-16T09:00:00Z" });
+    const a: any = await est();
+    expect(a.order).toMatchObject({ jobNumber: "C-0007-J001",
+      title: "Logo" });
+    expect(await est()).toMatchObject({ already: true });
+    const price = a.order.estimate.price;
+    await pay({ expectedPrice: price });
+    await pay({ expectedPrice: price });
+    expect(await order()).toMatchObject({ state: "paid",
+      jobNumber: "C-0007-J001" });
+    const jobs: any = await st.list(r.client, "job");
+    expect(jobs.records).toHaveLength(1);
+  });
+});
+
 describe("service order: pay in full first", () => {
   it("takes the estimate once, with one invoice, order paid", async () => {
     const { est, pay, order, r, billing } = await setup();

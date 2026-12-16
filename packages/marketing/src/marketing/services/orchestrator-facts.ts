@@ -116,21 +116,28 @@ export function marketingPaidOf(p: Parameters<typeof marketingMayAdvertise>[0]):
   return marketingMayAdvertise(p) ? "allowed" : "prohibited";
 }
 
+const BOUGHT = ["paid", "working", "delivered", "closed"];
+
 /** The scope the engine works out from the client's stored records:
  * the services in scope and each service out with its reason. */
 export async function marketingScopeOf(ops: MarketingStoreOps,
   client: string, period: string,
   paidAdvertising: "allowed" | "prohibited" | "unknown") {
-  const [b, c, conn, caps] = await Promise.all([
+  const [b, c, conn, caps, orders] = await Promise.all([
     ops.get(client, "period-budget", period),
     ops.get(client, "content-choice", client),
-    ops.list(client, "connection"), ops.list(client, "capability")]);
+    ops.list(client, "connection"), ops.list(client, "capability"),
+    ops.list(client, "service-order")]);
   // No budget stored is a state of its own, never a budget of zero.
   const none = !b.ok && b.code === "not-found";
-  if ((!b.ok && !none) || !c.ok || !conn.ok || !caps.ok) return null;
+  if ((!b.ok && !none) || !c.ok || !conn.ok || !caps.ok
+    || !orders.ok) return null;
   const connections = conn.records.map((r) => ({
     platform: r.record.platform, state: r.record.state }));
-  const s = marketingScope({ client, period, paidAdvertising,
+  // The purchase is the fact: a website order the client has paid for.
+  const website = orders.records.some((r) => r.record.route === "website"
+    && BOUGHT.includes(r.record.state));
+  const s = marketingScope({ client, period, paidAdvertising, website,
     ...(b.ok ? { budgets: b.record.budgets } : {}),
     ticked: connections.map((x) => x.platform), connections,
     capabilities: caps.records.map((r) => ({ platform: r.record.platform,
