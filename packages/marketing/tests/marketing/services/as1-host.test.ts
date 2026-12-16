@@ -10,6 +10,9 @@ import {
 import {
   CLIENT, PERIOD, m2aRig, said, storeDoc, submission,
 } from "./m2a-kit";
+import { marketingRecommendCheck }
+  from "../../../src/marketing/services/toolhost-recommend";
+import { calendarBody } from "./w1-kit";
 
 const ask = (a: unknown) => a as { ok: boolean; message: string;
   output?: any };
@@ -163,7 +166,7 @@ describe("the host and the recommendation", () => {
       const a = ask(await host.call("artifact_submit", recommendation((b) => {
         b.tiers[1].plan[1].reason = "Films made with Seedance 2.0.";
       })));
-      expect(said(a)).toMatch(/names "seedance"/);
+      expect(said(a)).toMatch(/says "seedance"/);
     });
   it("is not available for a real client on demonstration costs",
     async () => {
@@ -178,8 +181,8 @@ describe("the host and the recommendation", () => {
       expect(size.output.sizing.why).toMatch(
         /the cost of \w+ for [\w-]+ is not yet set by the operator/);
     });
-  it("takes a plan with prices to follow where a real client's costs "
-    + "are not yet set", async () => {
+  it("refuses a tier that cannot be priced, and shows no prices to "
+    + "follow (4bo)", async () => {
     const r = await rig("50000.00");
     await signAll(r);
     const pr: any = await r.ports.store.get(CLIENT, "profile", CLIENT);
@@ -189,7 +192,7 @@ describe("the host and the recommendation", () => {
     const priced = ask(await host.call("artifact_submit", recommendation()));
     expect(said(priced)).toMatch(
       /sizing is not available: the cost of \w+ for/);
-    expect(said(priced)).toMatch(/prices are to follow/);
+    expect(said(priced)).toMatch(/not written until it can be priced/);
     const a = ask(await host.call("artifact_submit", recommendation((b) => {
       for (const t of b.tiers.slice(1)) {
         t.pricesToFollow = true; t.monthlyContent = "0.00";
@@ -197,19 +200,35 @@ describe("the host and the recommendation", () => {
         for (const x of t.services) delete x.priceMonthly;
       }
     })));
-    expect(a.ok, a.message).toBe(true);
+    expect(a.ok).toBe(false);
   });
-  it("refuses prices to follow where the costs are set", async () => {
+  it("refuses prices to follow even where the costs are set (4bo)",
+    async () => {
+      const r = await rig("50000.00");
+      await signAll(r);
+      const host = await r.run("account-manager", "agency-recommendation");
+      const a = ask(await host.call("artifact_submit", recommendation((b) => {
+        const t = b.tiers[1];
+        t.pricesToFollow = true; t.monthlyContent = "0.00";
+        for (const p of t.plan) delete p.priceEach;
+        for (const x of t.services) delete x.priceMonthly;
+      })));
+      expect(a.ok).toBe(false);
+    });
+  it("refuses a client document that says how many agents worked "
+    + "or what it cost the agency (4bn)", async () => {
     const r = await rig("50000.00");
     await signAll(r);
     const host = await r.run("account-manager", "agency-recommendation");
-    const a = ask(await host.call("artifact_submit", recommendation((b) => {
-      const t = b.tiers[1];
-      t.pricesToFollow = true; t.monthlyContent = "0.00";
-      for (const p of t.plan) delete p.priceEach;
-      for (const x of t.services) delete x.priceMonthly;
-    })));
-    expect(said(a)).toMatch(/standard tier can be priced now/);
+    for (const [say, hit] of [["Six agents worked on this plan.",
+      /says "Six agents worked"/], ["It cost us AED 40 to make.",
+      /says "cost us"/], ["Machine time was 12 minutes.",
+      /says "Machine time"/]] as const) {
+      const a = ask(await host.call("artifact_submit", recommendation((b) => {
+        b.tiers[1].plan[1].reason = say;
+      })));
+      expect(said(a)).toMatch(hit);
+    }
   });
   it("is not available, naming the part, when a cost part is missing",
     async () => {
@@ -397,4 +416,53 @@ describe("the tiers follow a budget the client entered", () => {
     const a = ask(await host.call("artifact_submit", recommendation()));
     expect(a.ok, a.message).toBe(true);
   });
+});
+
+describe("an offer in copy or a calendar is the client's own (4ba)", () => {
+  const env = async () => { const r = await m2aRig(); return { r, e: {
+    ports: r.ports, flagger: {} as never, opts: {} as never,
+    run: { client: CLIENT, agent: "copywriter", task: { period: PERIOD,
+      client: CLIENT, agent: "copywriter" }, step: {} } } as any }; };
+  const calendar = (message: string) => {
+    const b: any = calendarBody();
+    b.postMessage[0].message = message;
+    return { as: "for-review", document: { envelope: {
+      artifact: "content-calendar" }, body: b } } as any;
+  };
+  const copy = (words: string) => ({ as: "for-review", document: {
+    envelope: { artifact: "copy-deliverable" }, body: { assets: [{
+      headline: [{ words, count: 4, limit: 40 }],
+      body: [{ words: "Fresh every day.", count: 3, limit: 90 }],
+      callToAction: { label: "Order now" } }] } } }) as any;
+  it("lets a calendar with no offer in it through", async () => {
+    const { r, e } = await env();
+    expect(await marketingRecommendCheck(e, r.ports.store,
+      calendar("Roasted Sunday, at your door Thursday."))).toBeNull();
+  });
+  it("refuses a calendar post that makes up an offer", async () => {
+    const { r, e } = await env();
+    const x = await marketingRecommendCheck(e, r.ports.store,
+      calendar("50% off every loaf this week only!"));
+    expect(x?.message).toMatch(/offer the client has not entered/);
+  });
+  it("refuses copy that makes up an offer", async () => {
+    const { r, e } = await env();
+    const x = await marketingRecommendCheck(e, r.ports.store,
+      copy("Free delivery on every order"));
+    expect(x?.message).toMatch(/offer the client has not entered/);
+  });
+  it("takes an offer the client entered with its terms and end date",
+    async () => {
+      const { r, e } = await env();
+      const day: any = await r.ports.clock.localDate();
+      const end = `${Number(day.date.slice(0, 4)) + 1}-01-31`;
+      await storeDoc(r, "client-brief", 9, "signed-off", { signOff: {
+        by: "account-manager", date: "2026-12-06" } }, CLIENT, false,
+        (b) => { b.offerAndSalesProcess.offerTerms = {
+          eligibility: "All customers", limits: `Ends ${end}`,
+          commercialTerms: "One per order, free over AED 100" }; return b; });
+      const x = await marketingRecommendCheck(e, r.ports.store,
+        copy("Free delivery on orders over AED 100"));
+      expect(x?.message).toBeUndefined();
+    });
 });

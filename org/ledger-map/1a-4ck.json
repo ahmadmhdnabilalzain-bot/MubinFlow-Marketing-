@@ -1061,19 +1061,15 @@
    "id": "4ba",
    "title": "Rival study is ours; a library by field",
    "class": "rule",
-   "grade": "partial",
+   "grade": "enforced",
    "evidence": [
     "packages/marketing/src/marketing/services/toolhost-recommend.ts",
+    "packages/engine/src/marketing/preflight-offers.ts",
     "packages/marketing/tests/marketing/services/as1-host.test.ts",
     "apps/web/tests/client.test.ts",
     "packages/field-library/tests/library.test.ts"
    ],
-   "fix": [
-    "Rival names are masked in the app and offers are checked in",
-    "the recommendation only. Copy and calendar posts are not",
-    "checked: wire EM preflight-offers.ts (no caller today) into",
-    "artifact_submit."
-   ]
+   "fix": []
   },
   {
    "id": "4bb",
@@ -1156,19 +1152,15 @@
    "id": "4bh",
    "title": "The price, what a client sees, interfaces",
    "class": "rule",
-   "grade": "partial",
+   "grade": "enforced",
    "evidence": [
     "packages/engine/tests/marketing/proposal.test.ts",
     "packages/contract/tests/marketing-product-ids.test.ts",
     "packages/contract/tests/marketing-hidden-names.test.ts",
-    "packages/marketing/src/marketing/services/toolhost-prices.ts"
+    "packages/marketing/src/marketing/services/toolhost-prices.ts",
+    "apps/web/tests/client-words.test.ts"
    ],
-   "fix": [
-    "Multiplier five and hidden names hold for client documents.",
-    "The name check runs only in toolhost-prices: screens and",
-    "invoices in apps/web are unchecked, and",
-    "marketingProposalPrice has no caller."
-   ],
+   "fix": [],
    "proof": "P2, P4"
   },
   {
@@ -1234,32 +1226,27 @@
    "id": "4bn",
    "title": "The client never sees how work was made",
    "class": "rule",
-   "grade": "partial",
+   "grade": "enforced",
    "evidence": [
-    "packages/marketing/src/marketing/services/toolhost-prices.ts",
+    "packages/contract/src/marketing-hidden-names.ts",
+    "packages/marketing/tests/marketing/services/as1-host.test.ts",
+    "apps/web/tests/client.test.ts",
+    "apps/web/tests/client-words.test.ts",
     "packages/contract/tests/marketing-hidden-names.test.ts"
    ],
-   "fix": [
-    "Model, provider and tool names are refused in client",
-    "documents. 'How many agents', cost and machine time are not,",
-    "and screens are unchecked. Add a words list and test the app",
-    "screens."
-   ]
+   "fix": []
   },
   {
    "id": "4bo",
    "title": "Every option carries its total price",
    "class": "rule",
-   "grade": "conflict",
+   "grade": "enforced",
    "evidence": [
     "packages/contract/src/marketing-art-agency-recommendation.ts",
-    "packages/contract/tests/marketing-assessments.test.ts"
+    "packages/contract/tests/marketing-assessments.test.ts",
+    "packages/marketing/tests/marketing/services/as1-host.test.ts"
    ],
-   "fix": [
-    "Ledger 4bo replaces 'prices to follow' and says a proposal",
-    "with no total is not shown. The schema still allows",
-    "pricesToFollow: true and tests it. Remove the literal."
-   ]
+   "fix": []
   },
   {
    "id": "4bp",

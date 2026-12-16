@@ -50,7 +50,8 @@ export function marketingPreflightOffers(input: unknown):
     marketingStripClientQuotes(p.data.text));
   const words = marketingPreflightScan(text, MARKETING_OFFER_WORDS)
     .filter((w) => !(w.entry.term === "save"
-      && marketingSaveIsKeep(text, w.place.end)));
+      && (marketingSaveIsKeep(text, w.place.end)
+        || text.slice(w.place.end).trim() === "")));
   const first = words[0];
   const tf = marketingPreflightTermsCheck(text, today,
     p.data.terms ?? [], ["refund", "returns"]);
@@ -80,4 +81,15 @@ export function marketingPreflightOffers(input: unknown):
     "earlier-price-not-recorded", "An earlier price is named and no "
     + "record of when it was charged is attached.");
   return marketingPreflightResult("offers", holds, reads);
+}
+
+/** The reasons an offer piece holds, as one line for a submit
+ * refusal, or null when it holds none. A piece that carries no offer
+ * word holds nothing here. */
+export function marketingOffersHold(input: unknown): string | null {
+  const r = marketingPreflightOffers(input);
+  if (!r.ok) return r.message;
+  const holds = r.findings.filter((f) => r.outcome === "hold");
+  return holds.length === 0 ? null
+    : holds.map((f) => f.reason).join(" ");
 }

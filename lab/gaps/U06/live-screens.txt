@@ -1,0 +1,30 @@
+quotation stored: yes
+200 en /client chars=257 how-made-word=none
+200 en /client/waiting chars=406 how-made-word=none
+  /client/waiting: M العربية What waits for me Newest first. Approve with one touch, or say no with a comment. A piece Instagram 8 Dec 2026, 10:00 Swipe: 3 pictures Fresh from the oven at seven. Come early, they go fast. Approve Say no, with a comment Open the preview A piece Instagram 8 Dec 2026, 10:00 مخبزنا يفتح أبوابه كل صباح. تفضلوا بزيارتنا. Approve Say no, with a comment Open the preview Home Waiting Figures Set-up
+200 en /client/questions chars=1707 how-made-word=none
+200 en /client/setup?step=business chars=353 how-made-word=none
+200 en /client/setup?step=files chars=444 how-made-word=none
+200 en /client/setup?step=platforms chars=374 how-made-word=none
+200 en /client/setup?step=content chars=425 how-made-word=none
+200 en /client/setup?step=budgets chars=397 how-made-word=none
+200 en /client/setup?step=people chars=483 how-made-word=none
+200 en /client/plan chars=1091 how-made-word=none
+  /client/plan: M العربية Your plan What each tier buys, line by line, and what you have chosen. You have not chosen a tier yet. Choose on the waiting page The tiers on offer From recommendation 1 Lean Boosting of published pieces AED 200.00 Passed on at cost; tax treatment is for your accountant. Total a month AED 200.00 Standard Picture post on Instagram AED 96.36 12 a month at AED 8.03 each Reel on Instagram, 15 seconds AED 603.76 8 a month at AED 75.47 each Boosting of published pieces AED 400.00 Passed on at cost; tax treatment is for your accountant. SEO and GEO AED 137.72 SEO: search engine optimisation. GEO: being named and cited in AI answers. Total a month AED 1,237.84 Ambitious Picture post on Instagram AED 136.51 17 a month at AED 8.03 each Reel on Instagram, 15 seconds AED 603.76 8 a month at AED 75.47 each Boosting of published pieces AED 800.00 Passed on at cost; tax treatment is for your
+200 en /client/orders chars=160 how-made-word=none
+200 en /client/figures chars=4298 how-made-word=none
+200 en /client/piece/00000000-0000-4000-8000-000000b00001 chars=422 how-made-word=none
+200 ar /client chars=208 how-made-word=none
+200 ar /client/waiting chars=365 how-made-word=none
+200 ar /client/questions chars=1655 how-made-word=none
+200 ar /client/setup?step=business chars=322 how-made-word=none
+200 ar /client/setup?step=files chars=425 how-made-word=none
+200 ar /client/setup?step=platforms chars=335 how-made-word=none
+200 ar /client/setup?step=content chars=439 how-made-word=none
+200 ar /client/setup?step=budgets chars=417 how-made-word=none
+200 ar /client/setup?step=people chars=423 how-made-word=none
+200 ar /client/plan chars=1059 how-made-word=none
+200 ar /client/orders chars=147 how-made-word=none
+200 ar /client/figures chars=4056 how-made-word=none
+200 ar /client/piece/00000000-0000-4000-8000-000000b00001 chars=394 how-made-word=none
+screens with a how-made word: 0
