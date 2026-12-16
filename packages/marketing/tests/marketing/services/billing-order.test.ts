@@ -53,6 +53,21 @@ describe("service order: estimate", () => {
   });
 });
 
+describe("service order: no revision line (4gg)", () => {
+  it("the price carries no revision cost and no line is added",
+    async () => {
+      const { est } = await setup();
+      const a: any = await est({ id: uid(11), sheet:
+        { ...sheet, roundsMicros: 0 } });
+      const b: any = await est({ id: uid(12), sheet:
+        { ...sheet, roundsMicros: 90_000_000 } });
+      expect(b.order.estimate.price).toBe(a.order.estimate.price);
+      expect(b.order.estimate.lines).toEqual(sheet.lines);
+      expect(JSON.stringify(a.order.estimate.lines)).not.toMatch(
+        /revis/i);
+    });
+});
+
 describe("service order: its job", () => {
   it("the estimate opens the job; pay and a retry keep it", async () => {
     const { est, pay, order, r } = await setup();

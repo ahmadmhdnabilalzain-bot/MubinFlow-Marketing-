@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { MARKETING_COST_PARTS } from "@payroll/contract";
 import {
   marketingCostFault, marketingPartsTotal,
 } from "../../src/marketing/cost-parts";
@@ -69,5 +70,15 @@ describe("the price of a piece", () => {
     // a film is its cost for each second
     expect(marketingPiecePriceFils(TABLE.rows[0]!, 10, 5, rate))
       .toBe(Math.round(120000 * 10 * 5 * 3.6725 / 10000));
+  });
+});
+
+describe("no revision in a cost (4gg)", () => {
+  it("has no revision part, and a row carries none", () => {
+    expect(MARKETING_COST_PARTS.join(" ")).not.toMatch(/revis/i);
+    for (const row of TABLE.rows) {
+      expect(row.parts.map((p) => p.part).join(" "))
+        .not.toMatch(/revis/i);
+    }
   });
 });

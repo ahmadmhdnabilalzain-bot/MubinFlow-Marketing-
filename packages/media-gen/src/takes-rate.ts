@@ -9,6 +9,16 @@ export const AIM = 0.9;
 export const ALARM = 0.8;
 export const MIN_ASSETS = 20;
 
+/** The most a cost line may carry of its unit cost: one over the aim,
+ * about 1.11, not 1.5 or 2.0 (LEDGER 4de). */
+export const MAX_LINE_FACTOR = 1 / AIM;
+
+/** The most a line may generate to deliver `units` of finished work:
+ * `units` over the aim. A measured rate below the aim never lifts it. */
+export function lineCap(units: number, rate: number = AIM): number {
+  return units / Math.max(rate, AIM);
+}
+
 export type Rate = { assets: number; passed: number; share: number;
   status: "meets-aim" | "below-aim" | "alarm" | "too-few" };
 export type Report = Rate & { byKind: Record<string, Rate>;
