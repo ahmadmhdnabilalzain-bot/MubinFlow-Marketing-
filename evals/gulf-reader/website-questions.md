@@ -92,3 +92,16 @@ Expected answer: Yes: the UAE pattern uses a first name in a greeting
 only once the user has given or confirmed it (signed in); the finding is
 ranked on the Arabic editor's scale.
 File: `frameworks/website-culture-and-trust-cues.md`
+
+### QG13 [expert]
+The client's own line reads `متخصصو الذكاء الاصطناعي يعدّون عملك`, and
+the client says no human team is claimed. How is it handled?
+Expected answer: A level 2 wrong-meaning finding (it reads as people),
+raised as usual but routed through the Account Manager as the client's
+line; the word is settled by the attested-usage check and the client.
+File: `playbooks/read-a-business-website.md`
+
+### QG14 [factual]
+A blessing sits beside a delivery promise and a button. Which level?
+Expected answer: Level 1, `refused-risky`: a blessing used as a sales tag.
+File: `frameworks/website-culture-and-trust-cues.md`

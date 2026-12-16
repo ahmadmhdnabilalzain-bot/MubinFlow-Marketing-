@@ -115,3 +115,11 @@ signed off. What does the copywriter do about the Arabic pages?
 Expected answer: Do not write Arabic against a guess; the Arabic waits
 for the sheet while English proceeds; raise it with the Account Manager.
 File: `playbooks/website-order-copy-run.md`
+
+### QW16 [selection]
+The Arabic form errors must address a mixed business audience. The sheet
+is silent. What forms does the copywriter use, and what is avoided?
+Expected answer: Noun forms and `يرجى` with the verbal noun; the
+government default is the masculine form for everyone or `يرجى` with the
+verbal noun; no slash forms; one choice kept across the site.
+File: `frameworks/website-system-copy.md`

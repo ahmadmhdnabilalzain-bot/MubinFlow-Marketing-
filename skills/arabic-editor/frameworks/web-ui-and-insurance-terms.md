@@ -13,7 +13,8 @@ and no regulator acceptance.
 
 - Where a word may come from, line 18; menu and navigation words, 34.
 - Buttons, forms and system words, 59; software terms, 89.
-- Insurance words, 99; open items, 126; traps, 133.
+- Insurance words, 99; terms a broker site meets, 126; open items, 142.
+- Traps, 149.
 
 ## Where a word may come from
 
@@ -122,6 +123,22 @@ Rules:
 5. **Figures.** A premium needs its period (per month, per year) and whether
    VAT is included, in both languages
    ([bilingual](../playbooks/review-bilingual-equivalence.md)).
+
+## Terms a software and insurance-broker site meets
+
+Proposed forms for the term base. Each is [unverified] until the product or
+sheet confirms it; the editor offers them, never applies them [unverified]:
+
+- AI agents `وكلاء الذكاء الاصطناعي` (not `الوكلاء الذكية`: smart is not AI,
+  and the human plural takes the human-plural adjective).
+- SEO: `تحسين الظهور في محركات البحث (SEO)`, spelled out on first use.
+- GEO: no settled Arabic; describe it in plain words and keep (GEO).
+- Demo: `عرض توضيحي` (a demonstration) against `عرض تجريبي` (a trial); ask
+  which the product means. Never `ديمو`.
+- Quotation `عرض سعر`; commission `العمولة`; reminder `تذكير`; broker `وسيط
+  تأمين`; claim `المطالبة`; renewal `التجديد`.
+- Post `منشور`, logo `شعار`, system `نظام`: not the Arabizi forms.
+- Customer of a broker `عميل`; do not borrow `المتعامل`.
 
 ## Open items
 

@@ -13,8 +13,8 @@ governs; this playbook is the order of work for a whole site, where
 ## Map
 
 - Inputs, line 19; the register: a newspaper's standard Arabic, 27.
-- Steps, 60; elements beyond the page text, 100.
-- Verdict and hand-off, 120; traps, 134.
+- Steps, 62; elements beyond the page text, 102.
+- Verdict and hand-off, 122; traps, 136.
 
 ## Inputs
 
@@ -37,7 +37,9 @@ Tests, run line by line:
 
 1. **Marker test.** No dialect marker from the
    [registers](../frameworks/registers.md) table (`أبي`, `وايد`, `الحين`, `شو`,
-   the `بـ` future). A marker is a finding, whatever the English says.
+   the `بـ` future). Also colloquial words the table lacks, judged by the
+   newspaper test: `شي`, `نسوي`, `يلا`, `أحسن`, `زباين`, `الشغلات`. A marker is
+   a finding, whatever the English says.
 2. **Over-ornate test.** A line that sounds like an old text or an exam, with
    rare words and stacked clauses, fails as surely as a dialect line. The
    guidance calls this over-elaborate standard Arabic, hard for a modern reader

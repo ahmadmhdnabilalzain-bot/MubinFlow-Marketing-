@@ -12,7 +12,7 @@ client's own adviser, and the agency claims no compliance.
 
 - Trust, line 17; Arabic as a first-class language, 48.
 - Pictures, 67; words of respect, 93; titles and leaders, 113.
-- Forms and local details, 122; levels, 141; traps, 153.
+- Forms and local details, 122; levels, 141; traps, 162.
 
 ## Trust: four things the reader looks for
 
@@ -140,15 +140,24 @@ same goes for a leader's picture.
 
 ## Levels, for a website
 
-- Level 1: a leader, flag, royal or religious claim; a legal or health line
-  presented as settled.
-- Level 2: a religious phrase tied to a promise; a cold or demeaning line about
-  a group; an image that breaches the sector's dress or family norms.
+- Level 1: a leader, flag (including a flag redrawn as decoration), royal or
+  religious claim; a blessing tied to a promise, deadline or button (a sales
+  tag, `refused-risky`; this file and `sensitivities.md` agree); a legal or
+  health line presented as settled.
+- Level 2: a cold or demeaning line about a group; an image that breaches the
+  sector's dress or family norms.
 - Level 3: Arabic missing or thin on a key page; no licence or contact line
   where the sector needs one; a form that breaks a UAE pattern in a way that
   blocks use.
 - Level 4: a dialect marker, an old-fashioned or chatty register, a
-  non-preferred word, a missing language switcher label.
+  non-preferred word, a missing language switcher label; a stock picture with a
+  foreign sign; a retail endearment (`زبوننا الغالي`) or a segmenting welcome
+  (`المقيمين الأجانب`) on a business page; a promise that runs ahead of what is
+  live ("a system for every sector" beside two live products), raised as a
+  trust gap.
+- Greeting a visitor by first name before sign-in is level 3.
+- A Ramadan banner shown before the moon-sighting announcement, or a greeting
+  that leads straight into a discount, is level 4.
 
 ## Traps
 

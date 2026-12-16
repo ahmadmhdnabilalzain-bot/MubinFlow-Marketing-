@@ -112,3 +112,23 @@ gulf-reader and the Creative Director; the editor does not settle a
 religious phrase alone; the plain line `نسلّم طلبك خلال يومين` with the
 client's confirmation of the promise is the offered fix.
 File: `playbooks/review-website-arabic.md`
+
+### QA16 [expert]
+A page's CSS matches `:root[lang="ar"]` exactly and the developer plans
+`ar-AE`. What does the editor warn?
+Expected answer: Change the selectors to match `ar-` too, or the Arabic
+typography silently stops applying.
+File: `frameworks/arabic-web-typography.md`
+
+### QA17 [selection]
+Arabic footer headings are set at 13.6 pixels. What does the editor say?
+Expected answer: The 16-pixel floor is for body text; ask for 1rem on
+labels and report anything below about 14 pixels as a note, a judgment.
+File: `frameworks/arabic-web-typography.md`
+
+### QA18 [expert]
+A text names its sector `القانون` for "Legal" beside trade names. What is
+the right handling?
+Expected answer: It means "the law"; propose `الخدمات القانونية`, record an
+open item, and let the client say what the product serves.
+File: `frameworks/web-ui-and-insurance-terms.md`

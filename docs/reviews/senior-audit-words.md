@@ -69,13 +69,6 @@ Arabic as a newspaper writes it, with no dialect (4ke).
   `../industry-playbooks/website-order.md`; two start-here bullets
   merged and three paragraphs rewrapped to stay at 250 lines.
 
-### Still thin
-
-- No measured UAE conversion data for any rule; the evidence is
-  usability studies and official guidance, tagged as such.
-- Arabic headline and card lengths have no formula; the copy deck
-  carries real counts instead.
-- Privacy and terms pages: wording only, left to the compliance reader.
 
 ## Arabic editor
 
@@ -135,15 +128,6 @@ Arabic as a newspaper writes it, with no dialect (4ke).
   `../industry-playbooks/website-order.md`; three sections rewrapped to
   stay at 250 lines.
 
-### Still thin
-
-- Conventional insurance words beyond the base set are marked
-  unverified until a policy schedule confirms them; the regulator's own
-  Arabic pages could not be read today.
-- Common web words (dashboard, cart, checkout, quote) are unverified
-  until the client's product shows its own Arabic.
-- Sound and shaping on the live page need the built site; the editor
-  reports, the designer decides.
 
 ## Gulf reader
 
@@ -196,20 +180,14 @@ Arabic as a newspaper writes it, with no dialect (4ke).
 - `SKILL.md`: start-here line and router lines for the two files and
   `../industry-playbooks/website-order.md`.
 
-### Still thin
 
-- The government design guidance is written for federal sites; the pack
-  uses it as the nearest official statement, tagged as such, not as a
-  rule for private firms.
-- No official page read today states image rules for private business
-  sites; imagery rules rest on that guidance and the media law pages
-  already cited.
-- A model reads text, not pictures it is not shown; image reads stay
-  `unsure` without screenshots.
+## Live runs
+
+One run per role on the site-v3 order, filed in `lab/senior-audit/words/`
+(copywriter.md, arabic-editor.md, gulf-reader.md), with the pack fixes
+they led to.
 
 ## Checks
 
-See the worker report: validate-pack for the three roles, check-lines,
-tool tests and `gen:check`. The router line to
-`../industry-playbooks/website-order.md` resolves once the website
-order file lands from the other worker.
+validate-pack for the three roles, check-lines, the tool tests and
+`gen:check` all pass on this branch after merging the integration branch.

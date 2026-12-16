@@ -13,7 +13,8 @@ direction see [mixed-direction lines](mixed-direction-lines.md).
 
 - What the editor can and cannot judge, line 18; the rules, 27.
 - Line length on a phone, 60; headings, 74; strings that grow, 84.
-- Checks on the built page, 93; choosing, 109; traps, 118.
+- Checks on the built page, 93; labels, fonts and attributes, 109.
+- Choosing, 130; traps, 139.
 
 ## What the editor can and cannot judge
 
@@ -105,6 +106,27 @@ page, with the user's text enlarged once.
   font showing Arabic
   ([UI strings](../library/m1/ui-strings-and-print-proof.md)).
 - Alt text and link text visible to a screen reader as Arabic.
+
+## Labels, fonts and attributes
+
+- **Small labels.** The 16-pixel floor is for body text [S40202]. Ask for
+  Arabic labels, tags and footer headings at 1rem too, and report any below
+  about 14 pixels as a note [judgment].
+- **Latin runs in an Arabic page** (brand, acronyms, a name): ask for the Latin
+  face first in the Arabic font stack, Arabic glyphs falling through, sizes
+  matched by eye; and `<bdi>` around the run
+  ([mixed-direction lines](mixed-direction-lines.md)).
+- **Font features copied from the English page** (width axes, tracking) may do
+  nothing or harm in Arabic; ask the designer to scope them to the English
+  page.
+- **Separators and arrows made by CSS** (a slash between chips, an arrow glyph)
+  can be read out and can start a wrapped row; ask for them to be hidden from
+  screen readers.
+- **Language tag.** `ar` is enough; if the page moves to `ar-AE`, every CSS
+  selector that matches `lang="ar"` exactly must be changed to match `ar-` too,
+  or the Arabic typography silently stops applying.
+- **Re-capture first.** A comparison screenshot with older copy is not evidence
+  for the current text; ask for a fresh one.
 
 ## Choosing
 

@@ -13,7 +13,8 @@ or reel use [read a piece](read-a-piece.md).
 ## Map
 
 - What this read is, line 18; inputs, 38; steps, 50.
-- What you do not judge, 102; a worked case, 116; traps, 129.
+- What you do not judge, 102; a worked case, 116; client-owned lines, 130.
+- Traps, 153.
 
 ## What this read is
 
@@ -117,14 +118,38 @@ uses it as the nearest official statement, not as a rule for private firms
 
 A dental clinic site, `/ar/book`. The deck shows `بإذن الله موعدك خلال ساعة`
 beside the booking button. Step 7: a blessing attached to a service commitment;
-the page promises a time. Finding level 2, reader: an Emirati patient who takes
-the phrase as sincere and a resident who reads it as a hedge. Reason and
-source: the government's own content guidance keeps such phrases out of
-procedural messages and service deadlines [S40303]. Fix: `سنؤكد موعدك خلال
-ساعة` ("we will confirm your appointment within an hour"), if the clinic keeps
-that promise; the editor decides. Same page, step 6: no licence line near the
-button; finding level 3 against the trust cues, passed to the Account Manager
-for the client's licence text.
+the page promises a time. Finding level 1, `refused-risky` (a blessing used as
+a sales tag, per [sensitivities](../frameworks/sensitivities.md)); reader: an
+Emirati patient who takes the phrase as sincere and a resident who reads it as
+a hedge. Reason and source: the government's own content guidance keeps such
+phrases out of procedural messages and service deadlines [S40303]. Fix: `سنؤكد
+موعدك خلال ساعة` ("we will confirm your appointment within an hour"), if the
+clinic keeps that promise; the editor decides. Same page, step 6: no licence
+line near the button; finding level 3 against the trust cues, passed to the
+Account Manager for the client's licence text.
+
+## Client-owned lines, art and open questions
+
+- **A line the client supplied** (copied from its own source): raise the
+  finding as usual, but route it through the Account Manager for the client's
+  choice, not back to the copywriter. Say it is the client's line and do not
+  re-argue it.
+- **A word that reads as people** (`متخصصو الذكاء الاصطناعي` can mean human
+  specialists) where the client says no human team is claimed: level 2, a
+  wrong-meaning finding for the reader. The word is settled by the
+  attested-usage check and the client's choice.
+- **Mirrored art on the Arabic page**: ask whether marks, arrows and
+  directional motion read forward for a right-to-left reader; without a
+  screenshot this is `unsure`. Pictures with no lettering and no people need no
+  cultural fix.
+- **A sector label that is a bare noun** (`القانون`, "the law") beside trade
+  names reads abstract: level 4, the client picks the label.
+- **Latin brand and acronyms in Arabic lines**: the Arabic editor settles the
+  spelling and isolation; you note only if the reader cannot tell how to say
+  the name.
+- **Phone, WhatsApp, address, hours**: whether a UAE business reader expects
+  one named channel is [judgment]; read the contact page and say what is
+  missing, never invent proof.
 
 ## Traps
 
