@@ -5835,3 +5835,16 @@ The owner's words are in
   only when every reviewer has closed its blocking points (all agree).
   After two returns the signer decides, then the signer's lead, then
   the owner. Every point, answer and return is in the step record.
+
+### 4kg. Everything built is tested live on the spot (owner, 16 Dec)
+
+- **Owner**: "whenever you build any function or loop ... you have to
+  test it on spot", "tested by code straight away", "come up with a
+  scenario ... ping those agents ... check is it functioning properly
+  or not. This applies to everything."
+- **Decided**: no unit is done on unit tests alone. Every function,
+  flow, loop or agent change is proved by a live scenario run the same
+  day: the real tool called, the real agents pinged with a realistic
+  case, the result checked against what should happen, and the run's
+  output (and cost) filed with the unit. The lead re-runs a live
+  scenario before accepting a unit, not only the worker's checks.
