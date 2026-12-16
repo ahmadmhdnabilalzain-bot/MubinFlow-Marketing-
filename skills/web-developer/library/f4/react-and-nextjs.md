@@ -12,7 +12,9 @@ crawling (see [headless and SPA](../../frameworks/headless-and-spa.md)).
 
 Map: component rules from "React rules that matter"; Next.js from
 "Server and client"; caching from "Caching"; security from "Server
-functions are public"; the choice from "Choosing".
+functions are public"; streaming, metadata, images and fonts from
+"Streaming, metadata, images, fonts"; styling and headless libraries
+from "Styling and component libraries"; the choice from "Choosing".
 
 ## React rules that matter
 
@@ -94,6 +96,56 @@ functions are public"; the choice from "Choosing".
 - Trap: environment variables without the public prefix stay on the
   server; those with it ship to the browser (see
   [build tools](build-tools.md)).
+
+## Streaming, metadata, images, fonts
+
+- Suspense and streaming: a `loading` file wraps its page in a
+  Suspense boundary, so a shell shows at once and slow data streams
+  in. It does not cover runtime data read in the layout: move that
+  read into the page or its own boundary. [S45709]
+- Stream only what is slow and below the fold. The fallback has the
+  final size (skeleton in the same box) so nothing shifts. Keep the
+  hero and the main text out of a fallback. [judgment]
+- Errors: model expected errors (a failed form check) as return
+  values; let unexpected ones reach an `error` boundary with a
+  retry button, and use `not-found` for a missing record. [S45710]
+- Metadata API: export `metadata` or `generateMetadata` from a Server
+  Component page for title, description, canonical and social tags.
+  Streamed metadata is switched off for known bots, so social
+  previews and crawlers read it in the head. [S45706]
+- Open Graph images: a static `opengraph-image` file per route, or a
+  generated one with `ImageResponse`; load the Arabic font file into
+  it, or Arabic text renders as boxes. Check the result in a
+  preview, one per language. [S45706]
+- `next/image`: always give `width` and `height` (or import the file)
+  so the box is reserved; mark the hero image `priority`; list remote
+  hosts narrowly in the config allowlist. Set `sizes` for fluid
+  images. [S45707]
+- `next/font`: self-hosts the file, so no request to the font host
+  and no layout shift; prefer a variable font; apply it in the root
+  layout. Load the Arabic subset with the Latin one. [S45708]
+
+## Styling and component libraries
+
+- One primary styling approach per build, named in the hand-over:
+  utility classes, CSS Modules or plain CSS with layers. Do not mix
+  three. [judgment]
+- CSS Modules scope class names per file, so the same name in two
+  components never collides. Fits React builds with a few authors.
+  [S45713]
+- CSS-in-JS that injects styles at run time costs script and needs
+  care with Server Components; avoid it in a new build unless the
+  client's code already uses it. [S45713][judgment]
+- Layers (see [modern CSS](modern-css.md)) put a library's styles
+  below your own so overrides need no `!important`.
+- Headless libraries (Radix, React Aria, Headless UI, shadcn-style
+  copied components) give keyboard, focus and ARIA behaviour with no
+  look. Use them as the foundation for menus, dialogs, tabs and
+  selects, then restyle to the art direction with the project's
+  tokens. Never ship a library's default look as the identity.
+  [judgment]
+- Check each library: bundle weight, last release, licence, RTL
+  support and `lang` handling, and whether it renders on the server.
 
 ## Choosing
 

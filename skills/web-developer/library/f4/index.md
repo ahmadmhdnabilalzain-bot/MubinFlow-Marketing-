@@ -47,6 +47,8 @@ fits this brief and why the near ones do not.
   signatures, idempotency and lost or doubled events.
 - [Serverless and databases](serverless-and-databases.md): read for
   functions, choosing a database, row-level security, indexes.
+- [File upload](file-upload.md): read for formats, size limits, checks,
+  private storage and scanning of visitor files.
 - [Auth](auth.md): read for passwords, sessions, OAuth, passkeys and
   UAE PASS.
 - [Email templates](email-templates.md): read for MJML, rendering in

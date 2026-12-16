@@ -3,6 +3,10 @@
 Use when starting a site or page and choosing the technology. Skip when
 the client's platform is fixed by contract or existing store.
 
+Map: the pick from "Decision rule"; other platforms from "Choice table";
+re-reading sources from "Currentness"; the written choice from "Decision
+record"; costs from "Costs to name to the client".
+
 Verified: 2026-12-10
 
 ## Decision rule
@@ -42,6 +46,42 @@ requirement cannot be met inside the plan. [judgment]
   and the developer team.
 - BigCommerce: mid-size, multi-channel. Check the shared API quota.
 - Framework app: custom front end. Read [Headless](headless-and-spa.md).
+
+## Currentness
+
+At the start of every build, before choosing or coding, re-read the
+primary pages and record the date read in the build file. [judgment]
+
+- The official docs and release notes of each chosen framework and
+  library: current version, migration notes, deprecations, licence and
+  last release. A named library is an option, not a default.
+- Browser support: check the feature on Baseline, then the client's
+  own analytics for the oldest browser they must serve. [S45716]
+- The W3C WCAG 2.2 pages and their Understanding notes, the Core Web
+  Vitals pages, Google Search Central guidance, and security advisories
+  for each dependency and the platform.
+- Code in this pack shows a principle; refresh its syntax from the
+  primary docs before copying it.
+- Anything not re-read is marked UNVERIFIED in the build file.
+
+## Decision record
+
+When the stack choice is not the obvious row of the rule above, write
+one record into the build file. [S45715][judgment]
+
+- Decision: one sentence.
+- Context and requirements: what the brief needs (pages, editors,
+  personalisation, traffic, languages, budget).
+- Options: the two nearest, and why each lost.
+- Choice and trade-offs: what we accept.
+- Implications: security, performance, operations and cost.
+- Risks and owner: who carries them.
+- Revisit when: the conditions that would change the choice (editor
+  count passes a number, traffic or catalogue outgrows the plan, a
+  vendor ends support, the client's team changes).
+
+Repository and lockfile inspection applies only when the host gives
+workspace access; otherwise say the build was not inspected.
 
 ## Acceptance test for a platform the client already owns
 
