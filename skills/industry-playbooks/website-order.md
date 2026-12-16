@@ -43,11 +43,15 @@ Each step needs the one before it signed off. Nothing starts early.
    the record. Reviewer:
    marketing-strategist. Sign-off: creative-director. The client approves
    the idea, page map and words; the picture look is step 3's.
+   Once five are approved, the job's client (the owner for our own site)
+   sees them, each with its idea, screens or world and prompt, and a
+   one-page sheet, and gives a recorded go (LEDGER 4ld); comments go back
+   into the loop, a dropped concept is replaced and feeds the lessons.
 3. **Concept pictures** (LEDGER 4kp). No picture call before five
-   concepts are approved. The generation-specialist, who makes them and
-   does not sign, turns each approved concept into a prompt and reviews
-   it before a paid call. One picture per approved concept, made directly
-   by the picture model.
+   concepts are approved and the client's go is on them. The
+   generation-specialist, who makes them and does not sign, turns each
+   approved concept into a prompt and reviews it before a paid call. One
+   picture per approved concept, made directly by the picture model.
    Blender only where a real object must keep its exact shape. The
    creative-director ranks the pictures against the owner's or the
    client's references, each `premium` or `not premium` (a `not premium`

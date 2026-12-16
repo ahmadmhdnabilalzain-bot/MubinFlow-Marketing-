@@ -9,7 +9,8 @@ import { loadLifecycle } from './lib/split.mjs';
 import {
   doneProblems, decider, startProblems, approvalProblems,
   conceptProblems, chosenProblems, conceptLoopProblems, chainProblems,
-  citeProblems, openPoints, selfSignProblems, CHAIN,
+  citeProblems, openPoints, selfSignProblems, CHAIN, clientGoProblems,
+  conceptFingerprint,
 } from './lib/step-loop.mjs';
 import { refusals } from './visual-flow.mjs';
 
@@ -223,6 +224,8 @@ test('fewer than five concepts, or shared ones, are refused', () => {
 });
 
 const FULL = [...CHAIN, 'website-concept'];
+const CITED_ALL = ['marketing-strategy', 'creative-direction',
+  'product-screen-inventory'].map((source) => ({ source }));
 
 test('the flow tool refuses a step out of sequence', () => {
   const order = { signed: CHAIN };
@@ -341,4 +344,49 @@ test('a point of the creative director left unanswered blocks the next', () => {
   assert.deepEqual(openPoints(fixed), []);
   assert.deepEqual(openPoints([{ artifact: 'x', points: [point({
     raisedBy: 'quality-reviewer' })] }]), []);
+});
+
+const five = () => written(8).slice(0, 5).map((c) => ({ ...c,
+  status: 'approved', promptData: `prompt ${c.id}` }));
+const goOf = (list, over = {}) => ({ set: list.map((c) => c.id),
+  fingerprint: conceptFingerprint(list), by: { role: 'owner' }, ...over });
+
+test('no picture call before the client\'s go on the five (LEDGER 4ld)', () => {
+  const list = five();
+  assert.deepEqual(clientGoProblems({ landingConcepts: list }),
+    ['website-concept: no client go on the five concepts']);
+  assert.deepEqual(clientGoProblems({ landingConcepts: list,
+    clientGo: goOf(list) }), []);
+});
+
+test('a go on another set, or after a change, is refused', () => {
+  const list = five();
+  const other = clientGoProblems({ landingConcepts: list,
+    clientGo: goOf(list, { set: ['w0', 'w1', 'w2', 'w3', 'zz'] }) });
+  assert.match(other[0], /set other than the five/);
+  const go = goOf(list);
+  const changed = list.map((c, i) => (i === 0 ? { ...c,
+    device: 'a new device' } : c));
+  assert.match(clientGoProblems({ landingConcepts: changed,
+    clientGo: go })[0], /changed after the go/);
+  assert.match(clientGoProblems({ landingConcepts: list,
+    clientGo: goOf(list, { by: { role: 'creative-director' } }) })[0],
+  /owner or the client/);
+});
+
+test('the go is on concepts; the owner may still not approve pictures', () => {
+  const list = five();
+  const sign = { ...DONE, artifact: 'website-concept' };
+  const doc = { body: { landingConcepts: written(8), conceptComments: [],
+    business: { software: false }, clientGo: goOf(written(8)),
+    sourcesRead: CITED_ALL } };
+  assert.deepEqual(refusals({ signed: CHAIN }, sign, doc,
+    ['website-brief'], 'creative-director').filter((p) =>
+    /owner or the client/.test(p)), []);
+  const pics = { ...DONE, artifact: 'website-concept-pictures',
+    decidedBy: 'owner' };
+  assert.ok(refusals({ signed: FULL }, pics, { body: { concepts:
+    concepts(5), ...body() } }, ['website-concept'], 'generation-specialist')
+    .some((p) => /owner or the client is not an approver/.test(p)));
+  assert.equal(list.length, 5);
 });

@@ -16,8 +16,8 @@ import { fileURLToPath } from 'node:url';
 import { loadLifecycle } from './lib/split.mjs';
 import {
   PICTURE_STEPS, approvalProblems, chainProblems, chosenProblems,
-  citeProblems, conceptLoopProblems, conceptProblems, doneProblems,
-  openPoints, selfSignProblems, sendProblems, startProblems,
+  citeProblems, clientGoProblems, conceptLoopProblems, conceptProblems,
+  doneProblems, openPoints, selfSignProblems, sendProblems, startProblems,
 } from './lib/step-loop.mjs';
 import { readMark } from './lib/watermark.mjs';
 
@@ -38,7 +38,8 @@ export function refusals(order, rec, doc, needs, producer) {
   if (rec.kind !== 'sign-off') return out;
   out.push(...doneProblems(rec));
   if (rec.artifact === 'website-concept') {
-    out.push(...conceptLoopProblems(doc?.body), ...citeProblems(doc?.body));
+    out.push(...conceptLoopProblems(doc?.body), ...citeProblems(doc?.body),
+      ...clientGoProblems(doc?.body));
   }
   if (rec.artifact === 'website-concept-pictures') {
     out.push(...conceptProblems(doc?.body?.concepts),

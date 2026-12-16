@@ -76,6 +76,7 @@ the swap test. Product-led: not applicable, no software.
 | drum-glow | Show a plate with a batch number | done | Plate added, checked |
 | cup-layers | Make the cup white | refused | Cream is the brand ground |
 | roast-clock | Show the beans too | open | Concept rejected |
+| quoz-map | Add the street name (client) | done | In the prompt |
 
 ## Page map
 
@@ -115,6 +116,14 @@ the swap test. Product-led: not applicable, no software.
 - Fallback: Not applicable: no 3D on the page.
 - Weight limit: Home stays under 1.5 MB on first load, pictures
   included.
+
+## Client go
+
+- Sheet: `sheets/five-concepts.pdf`
+- Set: bean-path, drum-glow, quoz-map, cup-layers, sack-skyline
+- Fingerprint: 14c6852179817b
+- By: Hadi, owner of the roastery, client
+- Date: 2026-12-19
 
 ## Open items
 

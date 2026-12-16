@@ -51,7 +51,8 @@ approve it, and the rejected concept stays in the record.
 
 ## Landing concepts
 At least eight written, reviewed one by one, until five are approved
-(`LEDGER.md` 4kz). Each concept: id; status (approved | rejected); a
+(`LEDGER.md` 4kz). Each concept: id; status (approved | rejected |
+dropped by the client); the picture prompt it would be made from; a
 central idea, a device, a composition and a world (no two approved share
 an idea, a device or a composition; a medium or a world may repeat); the
 sector file and whether it passed its checks (for software,
@@ -91,6 +92,24 @@ imagery); the look is chosen in `website-concept-pictures`.
 3D: "Not applicable:" unless a real object must keep its exact shape.
 Fallback: what shows where 3D cannot load, or "Not applicable:".
 Weight limit: the page weight the visuals must stay within.
+
+## Client go
+Once five are approved, and before any picture call, the job's client sees
+them (the owner for our own site, an agency-only job; the client for any
+other): each concept with its idea, the screens or world it uses and its
+prompt, and a one-page sheet of all five. The client's comments go back
+into the loop (the maker fixes, `creative-director` approves again, the set
+is shown again); a concept the client drops is replaced through the loop
+and, like a rejection, feeds the lessons. The go records the sheet, the
+five ids, a fingerprint of the five, who gave it and when. It is a
+sight-and-go on concepts only; `creative-director` still approves the
+pictures. A go on any other set, or a concept changed after it, needs a new
+go; with no go, no picture call.
+Sheet: the path of the one-page sheet.
+Set: the five concept ids.
+Fingerprint: of the five as shown.
+By: name and role, owner or client.
+Date: YYYY-MM-DD.
 
 ## Open items
 | Item | Owner | Due |

@@ -20,8 +20,12 @@ Limits: the concept records were written by the subagents for this run;
 the product-led flags describe the plan (screens placed in code), not
 pictures already made.
 
+Part A also shows the client go (LEDGER 4ld): no go is recorded on the real
+set, so the flow would refuse it even if five were approved.
+
 **Part B, the mechanics on the contract's fictional valid fixtures.**
-Accepted: eight written, five approved, sources cited. Refused: the maker
+Accepted: eight written, five approved, sources cited, the client's go on
+the five. Refused: no go; a concept changed after the go. Refused: the maker
 signing its own picture step; the web-developer signing; a decision by the
 owner; an open point of the creative director blocking the next step;
 motion before an approved set; a set before the chosen picture. Recorded:

@@ -27,8 +27,9 @@ byte budget.
    eight concepts in `website-concept` and approves five (the loop, the
    fit gate and the product floor are in [the concept
    loop](../../creative-director/playbooks/website-concept-pictures.md));
-   you make no picture before five are approved and the signed chain is
-   in the job folder. You are the maker of `website-concept-pictures`:
+   you make no picture before five are approved, the client has seen the
+   five and given a recorded go (`LEDGER.md` 4ld), and the signed chain
+   is in the job folder. You are the maker of `website-concept-pictures`:
    turn each approved concept into one prompt ([prompt
    method](../frameworks/prompt-method.md)), review it, and record a
    verdict; the last is `agree` before a paid call. One picture per

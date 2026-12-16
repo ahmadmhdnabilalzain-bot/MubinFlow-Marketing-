@@ -40,6 +40,14 @@ describe("website-concept", () => {
       "body.landingConcepts.5.rejectedWhy"],
     ["a concept that cites no strategy", "body.sourcesRead",
       good.body.sourcesRead.slice(1), "body.sourcesRead"],
+    ["a go on a set other than the five approved", "body.clientGo.set",
+      ["bean-path", "drum-glow", "quoz-map", "cup-layers", "roast-clock"],
+      "body.clientGo.set"],
+    ["a concept changed after the go",
+      "body.landingConcepts.0.promptData", "a different prompt",
+      "body.clientGo.fingerprint"],
+    ["a go given by the agency", "body.clientGo.by.role",
+      "creative-director", "body.clientGo.by.role"],
     ["lessons shown that are not listed", "body.lessonsShown",
       undefined, "body.lessonsShown"],
     ["a software business with no product-led concept",
@@ -80,5 +88,27 @@ describe("the product-led floor of a software business", () => {
       { led: true, screens: "placed-by-edit", sampleDataLabelled: false });
     expect(firstIssuePath(MarketingWebsiteConcept, bad2))
       .toBe("body.landingConcepts.0.product");
+  });
+});
+
+describe("the client's go on the five (LEDGER 4ld)", () => {
+  it("is needed once the concept is signed off", () => {
+    const bare = structuredClone(good) as Record<string, any>;
+    delete bare.body.clientGo;
+    expect(firstIssuePath(MarketingWebsiteConcept, bare))
+      .toBe("body.clientGo");
+    bare.envelope.status = "in-review";
+    delete bare.envelope.signOff;
+    expect(MarketingWebsiteConcept.safeParse(bare).success).toBe(true);
+  });
+  it("lets the client drop a concept, kept with its reason", () => {
+    const dropped = withPath(withPath(good,
+      "body.landingConcepts.5.status", "dropped"),
+    "body.landingConcepts.5.rejectedWhy", "The client does not like it.");
+    expect(MarketingWebsiteConcept.safeParse(dropped).success).toBe(true);
+    const noReason = withPath(good, "body.landingConcepts.5.rejectedWhy",
+      undefined);
+    expect(firstIssuePath(MarketingWebsiteConcept, noReason))
+      .toBe("body.landingConcepts.5.rejectedWhy");
   });
 });

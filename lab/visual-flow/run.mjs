@@ -63,8 +63,15 @@ console.log('# B. the mechanics on the fictional valid fixtures\n');
 const concept = fixture('website-concept');
 const pics = fixture('website-concept-pictures');
 init(CHAIN);
-run('B1 concept signed: eight written, five approved, sources cited',
+run('B1 concept signed with the client go: eight written, five approved, sources cited',
   rec('website-concept'), concept);
+run('B1a the concept signed with no client go (fresh order)',
+  rec('website-concept'), (() => { const c = structuredClone(concept);
+    delete c.body.clientGo; return c; })());
+run('B1b the concept signed with a concept changed after the go',
+  rec('website-concept'), (() => { const c = structuredClone(concept);
+    c.body.landingConcepts[0].promptData = 'changed after the go';
+    return c; })());
 run('B2 concept-pictures signed by the maker (generation-specialist)',
   rec('website-concept-pictures', { role: 'generation-specialist' }), pics);
 run('B3 concept-pictures signed by the web-developer',

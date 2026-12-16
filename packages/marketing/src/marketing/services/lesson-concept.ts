@@ -2,7 +2,9 @@
 // already exists (LEDGER 4dt, 4lb); this is no second loop. A concept the
 // creative director rejects, or returns with a comment, becomes a lesson
 // candidate under the existing store: proposed, then decided by the named
-// role through `lesson_decide`. The candidate's rule is the fixed
+// role through `lesson_decide`. A concept the client drops after seeing the
+// five (LEDGER 4ld) feeds it as a client amend, proposed by the account
+// manager. The candidate's rule is the fixed
 // template of its ground; the concept, the director's comments and why it
 // failed are kept only as quoted evidence. A client's lessons are shown
 // only to that client's tasks; the store and the matcher keep it so.
@@ -20,7 +22,8 @@ const WRITER = "creative-director";
 /** Why a concept failed: a failed sector check is a rule, a lack of fit
  * is the brief. */
 const groundOf = (c: MarketingWrittenConcept) =>
-  c.sectorCheck.passed ? "brief" as const : "rule" as const;
+  c.status === "dropped" ? "taste" as const
+    : c.sectorCheck.passed ? "brief" as const : "rule" as const;
 
 const quotesOf = (c: MarketingWrittenConcept,
   comments: readonly MarketingConceptComment[]) => [
@@ -30,12 +33,13 @@ const quotesOf = (c: MarketingWrittenConcept,
       ? ` -> ${m.answer}` : ""}`),
 ].map((q) => q.slice(0, 300)).slice(0, 10);
 
-/** The concepts that teach something: rejected, or approved only after a
- * comment was answered (what changed, and why it passed). */
+/** The concepts that teach something: rejected, dropped by the client, or
+ * approved only after a comment was answered (what changed, and why it
+ * passed). */
 export const marketingLessonConcepts = (
   list: readonly MarketingWrittenConcept[],
   comments: readonly MarketingConceptComment[]) => list.filter((c) =>
-  c.status === "rejected"
+  c.status !== "approved"
   || comments.some((m) => m.concept === c.id && m.status !== "open"));
 
 /** Files a lesson candidate for each concept that teaches something, or
@@ -60,12 +64,14 @@ export function marketingConceptLessons(store: MarketingLessonStore,
       if (r.ok) out.push(r.lesson);
       continue;
     }
+    const dropped = c.status === "dropped";
     const rule = marketingTemplateRule(ground, ART);
     const evidence = `${ART}-${c.id}`;
     const w = store.put({ id: marketingKeyedId("lesson", client, "return",
       evidence, rule), client, scope: "client", roles: [WRITER],
-    artifacts: [ART], trigger: "return", ground, rule, evidence, quotes,
-    status: "proposed", proposedBy: WRITER, createdAt: at, hits: 0,
+    artifacts: [ART], trigger: dropped ? "client-amend" : "return", ground,
+    rule, evidence, quotes, status: "proposed",
+    proposedBy: dropped ? "account-manager" : WRITER, createdAt: at, hits: 0,
     repeats: 0, held: 0 });
     if (w.ok) out.push(w.lesson);
   }

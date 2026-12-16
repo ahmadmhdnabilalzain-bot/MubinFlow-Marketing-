@@ -7,6 +7,7 @@
     {"heading": "Lessons shown", "key": "lessonsShown"},
     {"heading": "Landing concepts", "key": "landingConcepts"},
     {"heading": "Concept comments", "key": "conceptComments"},
+    {"heading": "Client go", "key": "clientGo"},
     {"heading": "Page map", "key": "pageMap"},
     {"heading": "Look and motion", "key": "lookAndMotion"},
     {"heading": "Tone and Arabic", "key": "toneAndArabic"},
@@ -61,7 +62,7 @@
           "type": "object",
           "properties": {
             "concept": {"$ref": "#/$defs/__schema24"},
-            "by": {"type": "string", "const": "creative-director"},
+            "by": {"type": "string", "enum": ["creative-director", "client"]},
             "point": {"type": "string", "minLength": 1, "maxLength": 300},
             "status": {"type": "string", "enum": ["open", "done", "refused"]},
             "answer": {"type": "string", "minLength": 1, "maxLength": 300}
@@ -69,6 +70,26 @@
           "required": ["concept", "by", "point", "status"],
           "additionalProperties": false
         }
+      },
+      "clientGo": {
+        "type": "object",
+        "properties": {
+          "sheet": {"type": "string", "minLength": 1, "maxLength": 200},
+          "set": {"type": "array", "items": {"$ref": "#/$defs/__schema24"}},
+          "fingerprint": {"type": "string", "minLength": 1, "maxLength": 40},
+          "by": {
+            "type": "object",
+            "properties": {
+              "name": {"type": "string", "minLength": 1, "maxLength": 80},
+              "role": {"type": "string", "enum": ["owner", "client"]}
+            },
+            "required": ["name", "role"],
+            "additionalProperties": false
+          },
+          "date": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"}
+        },
+        "required": ["sheet", "set", "fingerprint", "by", "date"],
+        "additionalProperties": false
       },
       "pageMap": {
         "minItems": 1,
@@ -604,7 +625,11 @@
           "device": {"type": "string", "minLength": 1, "maxLength": 200},
           "composition": {"type": "string", "minLength": 1, "maxLength": 200},
           "world": {"type": "string", "minLength": 1, "maxLength": 200},
-          "status": {"type": "string", "enum": ["approved", "rejected"]},
+          "promptData": {"type": "string", "minLength": 1, "maxLength": 2000},
+          "status": {
+            "type": "string",
+            "enum": ["approved", "rejected", "dropped"]
+          },
           "rejectedWhy": {"type": "string", "minLength": 1, "maxLength": 300},
           "sectorFile": {"type": "string", "minLength": 1, "maxLength": 200},
           "sectorCheck": {
@@ -638,6 +663,7 @@
           "device",
           "composition",
           "world",
+          "promptData",
           "status",
           "sectorFile",
           "sectorCheck",

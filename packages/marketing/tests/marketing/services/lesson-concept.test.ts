@@ -17,7 +17,7 @@ import { CLIENT, PERIOD } from "./lesson-kit";
 const AT = "2026-12-16T10:00:00.000Z";
 const OTHER = "other-client";
 const concept = (id: string, o: object = {}): MarketingWrittenConcept => ({
-  id, centralIdea: `idea ${id}`, device: `device ${id}`,
+  promptData: "a prompt", id, centralIdea: `idea ${id}`, device: `device ${id}`,
   composition: `comp ${id}`, world: "w", status: "approved",
   sectorFile: "creative-director/frameworks/sector-technology.md",
   sectorCheck: { passed: true, note: "ok" }, fit: "fit",
@@ -65,6 +65,19 @@ describe("a rejected concept becomes a lesson candidate", () => {
     expect(marketingConceptLessons(store, CLIENT, [concept("a")],
       [comment("a", { status: "done", answer: "Added." })], AT))
       .toHaveLength(1);
+  });
+});
+
+describe("a concept the client drops feeds the loop too", () => {
+  it("files a client-amend candidate, proposed by the account manager", () => {
+    const store = marketingMemoryLessonStore();
+    const dropped = concept("sky", { status: "dropped",
+      rejectedWhy: "The client does not like the skyline." });
+    const made = marketingConceptLessons(store, CLIENT, [dropped], [], AT);
+    expect(made).toHaveLength(1);
+    expect(made[0]).toMatchObject({ trigger: "client-amend",
+      proposedBy: "account-manager", ground: "taste", status: "proposed" });
+    expect((made[0]!.quotes ?? []).join(" ")).toContain("skyline");
   });
 });
 
