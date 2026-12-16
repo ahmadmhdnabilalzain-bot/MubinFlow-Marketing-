@@ -31,3 +31,5 @@ for a 4090; the lead reads the real bill.
 | picture a2 (nb3 2K) | 12-16 | 1 call | 0.055529 |
 | picture a3 (nb3 2K) | 12-16 | 1 call | 0.054638 |
 | picture a4 (nb3 2K) | 12-16 | 1 call | 0.055649 |
+| picture r1 (nb3 2K) | 12-16 | 1 call | 0.059357 |
+| picture r2 (nb3 2K) | 12-16 | 1 call | 0.054755 |

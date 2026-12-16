@@ -49,7 +49,9 @@ prompts are in git (commit 8fa75d06). They count in the cap.
 - Refinements are instruction edits of the chosen picture (keep the rest,
   change one part). Each edit counts as a picture.
 
-## Four routes (skills/creative-director/frameworks/concept-routes.md)
+## Four routes (R3 and R4 dropped by the review)
+
+Source: skills/creative-director/frameworks/concept-routes.md
 
 Each route differs from the others on at least two levers: role of the
 product, feeling sought, device, format world.
@@ -65,20 +67,23 @@ software'. Kill test: a visitor says what each screen does in five seconds.
 Risk: screens read as generic dashboards; keep them to the two products'
 actual jobs.
 
-Prompt, verbatim (R1):
+Prompt, verbatim (R1, new text of the review, docs/reviews/
+site-v3-route-review.md section 3):
 > Wide 16:9 picture, 2048 by 1152. A dark ink-blue ground (close to #10151c)
-> and two large product screens floating at a slight angle in a clean studio.
-> The left screen is the Marketing workspace: a grid of blank post cards, a
-> banner shape, a website page outline and a queue of drafts, each with a
-> plain tick-mark control for approval. The right screen is the Insurance
-> Brokers workspace: a client record list of blank rows, a renewal calendar
-> block, three side-by-side insurer quotation cards of unequal height and a
-> claims column. A small round agent marker, a soft warm yellow dot (close to
-> #f5d442) with a thin trail, moves between the cards on the left screen,
-> completing work. Six smaller dark panels in a row behind, matte charcoal and
-> switched off. Every surface is made of plain blank bars and shapes. Soft
-> off-white (close to #f4f6f8) highlights. Matte surfaces, crisp edges, a calm
-> studio light. No people and no lettering anywhere.
+> and two large product screens standing side by side in a clean studio, each
+> turned a few degrees toward the viewer. The left screen is the Marketing
+> workspace: a grid of blank post cards, a banner shape, a website page
+> outline and a queue of drafts. Finished cards carry a lit square tick-mark
+> control in warm yellow (close to #f5d442); waiting cards carry an unlit one.
+> A small round agent marker, a soft warm yellow dot with a thin trail, moves
+> between the cards and ends each trail on a tick. The right screen is the
+> Insurance Brokers workspace: a client record list of blank rows, a renewal
+> calendar block, three side-by-side insurer quotation cards of unequal
+> height and a claims column, all calm and still. Six smaller dark panels
+> stand in a row behind, matte charcoal and unlit. Every surface is made of
+> plain blank bars and shapes. Soft off-white (close to #f4f6f8) highlights.
+> Matte surfaces, crisp edges, a calm studio light. No people and no
+> lettering anywhere.
 
 ### R2: The AI team
 
@@ -93,15 +98,16 @@ specific.
 
 Prompt, verbatim (R2):
 > Wide 16:9 picture, 2048 by 1152. A deep ink-blue ground (close to #10151c)
-> holding a three-dimensional network of small rounded agent nodes joined by
-> fine warm yellow lines (close to #f5d442), seen from a slightly raised
-> angle. Two large hubs glow warm and busy, each ringed by many small nodes
-> passing small blank cards along the lines: the first hub's cards are
-> post-card shapes and a banner shape, the second hub's cards are folder tabs,
-> a calendar block and a shield outline. Six more hubs stand dark and quiet in
-> the distance, matte cool charcoal, with a few idle nodes. Soft depth of
-> field, fine grain, off-white (close to #f4f6f8) only as small highlights. No
-> people and no lettering anywhere.
+> holding a tidy layout of small rounded agent nodes that travel along fine
+> warm yellow lanes (close to #f5d442), seen from a slightly raised angle.
+> Two large hubs stand lit and busy. Each hub sends its finished cards along
+> a lane to a small square gate with a tick-mark shape, and a short stack of
+> approved cards rests beyond it. The first hub's cards are post-card shapes
+> and a banner shape. The second hub's cards are folder tabs, a calendar
+> block and a shield outline, and it is served by plain round workers.
+> Six more hubs stand quiet in the distance, matte cool charcoal and unlit.
+> Straight lanes, clear spacing and soft depth of field. Off-white (close to
+> #f4f6f8) only as small highlights. No people and no lettering anywhere.
 
 ### R3: The owner's city
 
@@ -115,17 +121,8 @@ the skyline cliché; use a top-down grid of blocks and roads, with no tower
 silhouette.
 
 Prompt, verbatim (R3):
-> Wide 16:9 picture, 2048 by 1152. An aerial top-down view of a night city
-> seen as a map of blocks, roads and a waterfront, in deep ink-blue (close to
-> #10151c). Eight districts are set out as rounded plots. Two districts are
-> alive: warm yellow light (close to #f5d442) runs along their roads and
-> across their rooftops as fine glowing lines, and each holds a small floating
-> translucent panel, the first with blank post cards and a banner shape, the
-> second with blank list rows, a calendar block and a shield outline. The
-> other six districts are dark, matte, quietly waiting, with a faint cool
-> outline only. A single thin yellow route joins all eight. Gentle haze, soft
-> off-white (close to #f4f6f8) highlights on the water. No people and no
-> lettering anywhere.
+> Dropped by the creative director's review (LEDGER 4kb).
+> Not generated.
 
 ### R4: One crafted object
 
@@ -139,17 +136,8 @@ open'. Risk: reads as furniture or jewellery; the glowing open compartments
 must show software, not objects.
 
 Prompt, verbatim (R4):
-> Wide 16:9 picture, 2048 by 1152. A single precise modular cabinet in matte
-> dark metal with a satin edge, set on a clean ink-blue studio floor (close to
-> #10151c), seen from slightly above and to the side. Eight square
-> compartments in two rows of four. Two compartments stand open and glow warm
-> yellow (close to #f5d442) from inside; each reveals a small flat screen of
-> plain blank shapes, the first a grid of post cards with a banner shape, the
-> second list rows with a calendar block and a shield outline. The other six
-> compartments are closed, matte and dark, each with a single thin satin
-> handle. Soft studio key light, a cool rim light, a gentle contact shadow,
-> off-white (close to #f4f6f8) highlights on the edges. No people and no
-> lettering anywhere.
+> Dropped by the creative director's review (LEDGER 4kb).
+> Not generated.
 
 Accept rows for each of R1 to R4 (the reviewer looks for these):
 1. It reads as software and AI at work for a business, in five seconds.
@@ -185,10 +173,11 @@ fails review. Each B slot may be redone once (two attempts).
 ## Count against the cap of 25
 
 - Round 0 (made): 4 calls.
-- Round 1 routes R1 to R4: 4 calls, one attempt each.
+- Round 1 routes: R1 and R2 only (R3 and R4 dropped by the review, LEDGER
+  4kb): 2 calls, one attempt each.
 - Spare for an edit or redo of the chosen route: 4.
 - B: 2 slots, at most 4 calls with one redo each.
-- Total at most 16 of 25.
+- Total at most 14 of 25.
 
 ## Plan review (skills/generation-specialist/checklists/plan-review.md)
 
