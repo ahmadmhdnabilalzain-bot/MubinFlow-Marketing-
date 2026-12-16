@@ -3,9 +3,8 @@
 Verified: 2026-12-16. Read when a site order has a premium hero (a 3D
 scene, scroll-linked story, looping motion) and someone asks whether it
 helps or hurts enquiries, or when a hero is to be changed. The build and
-fallback rules are the web-developer's ([scene fallbacks](
-../../web-developer/frameworks/scene-fallbacks-and-rtl.md)); this file
-decides how to judge the hero by evidence. Counting rules are in
+fallback rules are the web-developer's (its scene fallbacks file); this
+file decides how to judge the hero by evidence. Counting rules are in
 [conversion counting](conversion-counting.md); stats in [test statistics](
 test-statistics.md).
 

@@ -1,5 +1,95 @@
 # Sources
 Pages opened and read on the retrieval date; n.d. = no date shown.
+## S46112
+- title: Accept-Language used for locale setting
+- publisher: W3C Internationalization
+- url: https://www.w3.org/International/questions/qa-accept-lang-locales
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: Accept-Language is a starting point only; let people change language
+  and store the choice
+## S46113
+- title: Tell Google about localized versions of your page
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/specialty/international/localized-versions
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: hreflang return links, x-default, fully-qualified alternates; page
+  updated 2026-09-21
+## S46114
+- title: Managing multi-regional and multilingual sites
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: separate URLs per language, no automatic redirects by presumed
+  language, no IP-based content, URL structure options; page updated 2026-12-07
+## S46115
+- title: Language plural rules (CLDR chart)
+- publisher: Unicode CLDR
+- url: https://www.unicode.org/cldr/charts/latest/supplemental/language_plural_rules.html
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: Arabic cardinal plural categories zero, one, two, few, many, other
+  and their ranges
+## S46116
+- title: Intl.PluralRules
+- publisher: MDN Web Docs (Mozilla)
+- url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/PluralRules
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: select() returns zero, one, two, few, many or other; Arabic example
+## S46117
+- title: Back/forward cache
+- publisher: web.dev (Google)
+- url: https://web.dev/articles/bfcache
+- published: 2023-05-25
+- retrieved: 2026-12-16
+- tier: P
+- supports: bfcache eligibility, unload and no-store guidance, DevTools test,
+  effect on Web Vitals; page updated 2026-10-16
+## S46118
+- title: Speculation Rules API
+- publisher: MDN Web Docs (Mozilla)
+- url: https://developer.mozilla.org/en-US/docs/Web/API/Speculation_Rules_API
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: prefetch and prerender rules, Sec-Purpose header,
+  document.prerendering and prerenderingchange; page modified 2026-11-13
+## S46119
+- title: web-vitals (GitHub README and LICENSE, Apache-2.0)
+- publisher: GoogleChrome on GitHub
+- url: https://github.com/GoogleChrome/web-vitals
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: S
+- supports: small library for LCP, INP and CLS field measurement, attribution
+  build, navigation types after bfcache restore or prerender; LICENSE file read,
+  Apache-2.0
+## S46120
+- title: Send messages (service messages and customer service windows)
+- publisher: Meta for Developers, WhatsApp Cloud API
+- url: https://developers.facebook.com/docs/whatsapp/cloud-api/guides/send-messages
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: 24-hour customer service window, templates outside it, opt-in
+  reminder; page updated 2026-11-04
+## S46121
+- title: WhatsApp Business Messaging Policy
+- publisher: WhatsApp Business
+- url: https://business.whatsapp.com/policy
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: contact only after number given and opt-in received; opt-in best
+  practices; page updated 2026-09-23
 ## S1
 - title: Web Vitals
 - publisher: web.dev (Google)
@@ -9099,93 +9189,3 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - tier: P
 - supports: without a licence the default copyright applies: no one may
   reproduce, distribute or make derivative works
-## S46112
-- title: Accept-Language used for locale setting
-- publisher: W3C Internationalization
-- url: https://www.w3.org/International/questions/qa-accept-lang-locales
-- published: n.d.
-- retrieved: 2026-12-16
-- tier: P
-- supports: Accept-Language is a starting point only; let people change language
-  and store the choice
-## S46113
-- title: Tell Google about localized versions of your page
-- publisher: Google Search Central
-- url: https://developers.google.com/search/docs/specialty/international/localized-versions
-- published: n.d.
-- retrieved: 2026-12-16
-- tier: P
-- supports: hreflang return links, x-default, fully-qualified alternates; page
-  updated 2026-09-21
-## S46114
-- title: Managing multi-regional and multilingual sites
-- publisher: Google Search Central
-- url: https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites
-- published: n.d.
-- retrieved: 2026-12-16
-- tier: P
-- supports: separate URLs per language, no automatic redirects by presumed
-  language, no IP-based content, URL structure options; page updated 2026-12-07
-## S46115
-- title: Language plural rules (CLDR chart)
-- publisher: Unicode CLDR
-- url: https://www.unicode.org/cldr/charts/latest/supplemental/language_plural_rules.html
-- published: n.d.
-- retrieved: 2026-12-16
-- tier: P
-- supports: Arabic cardinal plural categories zero, one, two, few, many, other
-  and their ranges
-## S46116
-- title: Intl.PluralRules
-- publisher: MDN Web Docs (Mozilla)
-- url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/PluralRules
-- published: n.d.
-- retrieved: 2026-12-16
-- tier: P
-- supports: select() returns zero, one, two, few, many or other; Arabic example
-## S46117
-- title: Back/forward cache
-- publisher: web.dev (Google)
-- url: https://web.dev/articles/bfcache
-- published: 2023-05-25
-- retrieved: 2026-12-16
-- tier: P
-- supports: bfcache eligibility, unload and no-store guidance, DevTools test,
-  effect on Web Vitals; page updated 2026-10-16
-## S46118
-- title: Speculation Rules API
-- publisher: MDN Web Docs (Mozilla)
-- url: https://developer.mozilla.org/en-US/docs/Web/API/Speculation_Rules_API
-- published: n.d.
-- retrieved: 2026-12-16
-- tier: P
-- supports: prefetch and prerender rules, Sec-Purpose header,
-  document.prerendering and prerenderingchange; page modified 2026-11-13
-## S46119
-- title: web-vitals (GitHub README and LICENSE, Apache-2.0)
-- publisher: GoogleChrome on GitHub
-- url: https://github.com/GoogleChrome/web-vitals
-- published: n.d.
-- retrieved: 2026-12-16
-- tier: S
-- supports: small library for LCP, INP and CLS field measurement, attribution
-  build, navigation types after bfcache restore or prerender; LICENSE file read,
-  Apache-2.0
-## S46120
-- title: Send messages (service messages and customer service windows)
-- publisher: Meta for Developers, WhatsApp Cloud API
-- url: https://developers.facebook.com/docs/whatsapp/cloud-api/guides/send-messages
-- published: n.d.
-- retrieved: 2026-12-16
-- tier: P
-- supports: 24-hour customer service window, templates outside it, opt-in
-  reminder; page updated 2026-11-04
-## S46121
-- title: WhatsApp Business Messaging Policy
-- publisher: WhatsApp Business
-- url: https://business.whatsapp.com/policy
-- published: n.d.
-- retrieved: 2026-12-16
-- tier: P
-- supports: contact only after number given and opt-in received; opt-in best
-  practices; page updated 2026-09-23

@@ -2,6 +2,50 @@
 
 Every source behind a tag in this pack. Retrieved on the date shown.
 
+## S40804
+- title: Animation for Attention and Comprehension
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/animation-usability/
+- published: 2014-09
+- retrieved: 2026-12-16
+- tier: S
+- supports: questions to ask of an animation: attention, goal, frequency,
+  mechanics; peripheral motion pulls attention
+## S40805
+- title: Scrolljacking 101
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/scrolljacking-101/
+- published: 2023-08-06
+- retrieved: 2026-12-16
+- tier: S
+- supports: usability study of altered scrolling: disorientation, worse on
+  phones, task-oriented users, sticky navigation as escape
+## S40806
+- title: Efficiently load third-party JavaScript
+- publisher: web.dev (Google)
+- url: https://web.dev/articles/efficiently-load-third-party-javascript
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: async and defer, lazy loading, preconnect to few origins for third-
+  party scripts
+## S40807
+- title: Experiment Results
+- publisher: GrowthBook Documentation
+- url: https://docs.growthbook.io/app/experiment-results
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: X
+- supports: dimensions and false-positive caution, SRM check and health tab
+## S40808
+- title: Multiple Testing Corrections
+- publisher: GrowthBook Documentation
+- url: https://docs.growthbook.io/statistics/multiple-corrections
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: X
+- supports: Holm-Bonferroni for family-wise error, Benjamini-Hochberg for false
+  discovery rate
 ## S1
 - title: Google Optimize sunset notice
 - publisher: Google Analytics Help
@@ -3059,47 +3103,3 @@ Every source behind a tag in this pack. Retrieved on the date shown.
   mean imbalance using a two-sample t-test on the absolute difference
   in means"; "we would correct for a total of (2 goal x 2 arms + 2
   guardrail x 2 arms) = 8 total tests"
-## S40804
-- title: Animation for Attention and Comprehension
-- publisher: Nielsen Norman Group
-- url: https://www.nngroup.com/articles/animation-usability/
-- published: 2014-09
-- retrieved: 2026-12-16
-- tier: S
-- supports: questions to ask of an animation: attention, goal, frequency,
-  mechanics; peripheral motion pulls attention
-## S40805
-- title: Scrolljacking 101
-- publisher: Nielsen Norman Group
-- url: https://www.nngroup.com/articles/scrolljacking-101/
-- published: 2023-08-06
-- retrieved: 2026-12-16
-- tier: S
-- supports: usability study of altered scrolling: disorientation, worse on
-  phones, task-oriented users, sticky navigation as escape
-## S40806
-- title: Efficiently load third-party JavaScript
-- publisher: web.dev (Google)
-- url: https://web.dev/articles/efficiently-load-third-party-javascript
-- published: n.d.
-- retrieved: 2026-12-16
-- tier: P
-- supports: async and defer, lazy loading, preconnect to few origins for third-
-  party scripts
-## S40807
-- title: Experiment Results
-- publisher: GrowthBook Documentation
-- url: https://docs.growthbook.io/app/experiment-results
-- published: n.d.
-- retrieved: 2026-12-16
-- tier: X
-- supports: dimensions and false-positive caution, SRM check and health tab
-## S40808
-- title: Multiple Testing Corrections
-- publisher: GrowthBook Documentation
-- url: https://docs.growthbook.io/statistics/multiple-corrections
-- published: n.d.
-- retrieved: 2026-12-16
-- tier: X
-- supports: Holm-Bonferroni for family-wise error, Benjamini-Hochberg for false
-  discovery rate
