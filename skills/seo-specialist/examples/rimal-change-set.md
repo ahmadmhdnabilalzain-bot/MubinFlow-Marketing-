@@ -18,12 +18,21 @@
 - Test or rollout: test
 
 ## Changes
-| Id | Page | Change | Priority | Effort |
-|----|------|--------|----------|--------|
-| CR-01 | /collections/whole-bean-coffee | Title, H1, intro | 1 | 2 h |
-| CR-02 | /collections/gift-boxes | Title, dates, sitemap | 2 | 2 h |
-| CR-03 | Product template | Title pattern, markup | 3 | 6 h |
-| CR-04 | robots.txt | Disallow filter parameters | 4 | 1 h |
+| Id | Strand | Page | Change | Priority | Effort |
+|----|--------|------|--------|----------|--------|
+| CR-01 | SEO | /collections/whole-bean-coffee | Title, H1, intro | 1 | 2 h |
+| CR-02 | SEO | /collections/gift-boxes | Title, dates, sitemap | 2 | 2 h |
+| CR-03 | SEO | Product template | Title pattern, markup | 3 | 6 h |
+| CR-04 | SEO | robots.txt | Disallow filter parameters | 4 | 1 h |
+| CR-05 | AEO | /guides/how-to-brew | Answer block under question | 5 | 2 h |
+| CR-06 | SXO | /collections/gift-boxes | Order button, first screen | 6 | 3 h |
+
+## Strands
+| Strand | Changes | Check before | Check after | Report line |
+|--------|---------|--------------|-------------|-------------|
+| SEO | CR-01 to CR-04 | Titles, index | Live page | Non-brand clicks |
+| AEO | CR-05 | No answer block | 45-word answer | Answer pages |
+| SXO | CR-06 | Button on 3rd screen | Button on 1st, phone | Orders per visit |
 
 ## Field changes
 - CR-01 title: "Whole Bean Coffee – Rimal Roastery" to "Fresh Roasted
@@ -38,6 +47,10 @@
   K-02.
 - CR-02 title: "Gift boxes" to "Coffee Gift Box Dubai and UAE | Rimal
   Roastery"; K-05.
+- CR-05 body: none to a 45-word answer under "How much coffee per cup?",
+  then the guide; no claim in it needs the client's checker; K-02.
+- CR-06 body: order button after the third screen to a button on the
+  first screen of a phone, with delivery dates beside it; K-05.
 - CR-02 body: no dates to Eid and December delivery dates; K-05.
 - CR-03 title: "{Product}" to "{Product} {Roast} Coffee {Weight} |
   Rimal"; finding F-03.

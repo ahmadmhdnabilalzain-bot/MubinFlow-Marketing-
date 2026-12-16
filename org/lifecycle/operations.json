@@ -1,8 +1,8 @@
 {
   "note": "Needs, cadence and order of work; rules: hand-offs.md s4.",
   "stage": "operations",
-  "order": ["escalation", "sop", "ops-review", "agency-scorecard",
-    "meeting-notes"],
+  "order": ["escalation", "sop", "usage-report", "ops-review",
+    "agency-scorecard", "meeting-notes"],
   "artifacts": {
     "escalation": {
       "needs": [],
@@ -16,6 +16,13 @@
       "cadence": "on-event",
       "clientApproval": "none",
       "release": false
+    },
+    "usage-report": {
+      "needs": [],
+      "cadence": "on-event",
+      "clientApproval": "none",
+      "release": false,
+      "feeds": ["website-launch"]
     },
     "ops-review": {
       "needs": [

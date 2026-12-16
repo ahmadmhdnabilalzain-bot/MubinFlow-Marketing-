@@ -54,6 +54,15 @@
 | Corporate tax (English) | 16 | 2 | 7 | +1 |
 | Bookkeeping (English) | 10 | 1 | 4 | 0 |
 
+## Strands
+| Strand | Measure | This month | Last month | Source | Reading |
+|--------|---------|------------|------------|--------|---------|
+| SEO | Non-brand clicks | 410 | 331 | Search Console | New guide, titles |
+| GEO | Prompts naming firm | Not known: 12 Dec | Not known | Log | No run |
+| AEO | Pages holding a snippet | 2 | 1 | Search Console | Guide answer block |
+| AIO | AI feature clicks | 14 | 9 | Search Console | Cause not known |
+| SXO | Enquiries per 100 visits | 3 | 2 | GA4 | Button on first screen |
+
 ## Local and links
 - Business Profile views: Not known: tracking set up by 2026-12-10.
 - Calls: Not known: tracking set up by 2026-12-10.

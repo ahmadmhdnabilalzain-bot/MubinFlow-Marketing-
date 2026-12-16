@@ -175,7 +175,7 @@ review-decision, disclosure-record, copy-deliverable, design-deliverable,
 production-plan, generation-plan, rough-cut, grade-pass, sound-pass,
 composite-pass, video-deliverable, optimisation-plan, learning-log,
 performance-dashboard, performance-report, client-report, client-update,
-escalation, sop, meeting-notes.
+escalation, sop, usage-report, meeting-notes.
 
 #### `organic-social`
 Organic social: available.
@@ -198,7 +198,7 @@ Part of: paid.
 Documents: none.
 
 #### `search-optimisation`
-SEO and GEO: not available yet.
+Search (SEO, GEO, AEO, AIO, SXO): not available yet.
 Documents: assessment-search, seo-audit, seo-change-set, ranking-report.
 
 #### `search-keywords`

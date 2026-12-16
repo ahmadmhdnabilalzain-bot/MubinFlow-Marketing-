@@ -1,0 +1,18 @@
+### setup
+INT-usage-ledger-lab: cap USD 0.1
+INT-usage-ledger-tiny: cap USD 0.0001
+lab/usage-ledger/jobs/internal: usage lines INT-usage-ledger-lab=0, INT-usage-ledger-tiny=0
+### no-job
+usage refused: a paid call needs a job number (C-0001-J001 or INT-<name>); got none
+call with no job: usage refused: a paid call needs a job number (C-0001-J001 or INT-<name>); got none
+lab/usage-ledger/jobs/internal: usage lines INT-usage-ledger-lab=0, INT-usage-ledger-tiny=0
+### tiny
+usage refused: job INT-usage-ledger-tiny: this call is about USD 0.0400, USD 0.0000 is spent and the cap is USD 0.0001
+call over a tiny cap: usage refused: job INT-usage-ledger-tiny: this call is about USD 0.0400, USD 0.0000 is spent and the cap is USD 0.0001
+lab/usage-ledger/jobs/internal: usage lines INT-usage-ledger-lab=0, INT-usage-ledger-tiny=0
+### bad-model
+bad model name: sent, HTTP 404
+lab/usage-ledger/jobs/internal: usage lines INT-usage-ledger-lab=1, INT-usage-ledger-tiny=0
+### voice
+elevenlabs smallest: sent, HTTP 200
+lab/usage-ledger/jobs/internal: usage lines INT-usage-ledger-lab=2, INT-usage-ledger-tiny=0

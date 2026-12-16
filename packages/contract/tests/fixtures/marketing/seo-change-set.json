@@ -86,6 +86,7 @@
     "changes": [
       {
         "id": "CR-01",
+        "strand": "SEO",
         "page": "/collections/whole-bean-coffee",
         "change": "Title, H1, intro",
         "priority": 1,
@@ -96,6 +97,7 @@
       },
       {
         "id": "CR-02",
+        "strand": "SEO",
         "page": "/collections/gift-boxes",
         "change": "Title, dates, sitemap",
         "priority": 2,
@@ -106,6 +108,7 @@
       },
       {
         "id": "CR-03",
+        "strand": "SEO",
         "page": "Product template",
         "change": "Title pattern, markup",
         "priority": 3,
@@ -116,6 +119,7 @@
       },
       {
         "id": "CR-04",
+        "strand": "SEO",
         "page": "robots.txt",
         "change": "Disallow filter parameters",
         "priority": 4,
@@ -123,6 +127,60 @@
           "value": 1,
           "unit": "hours"
         }
+      },
+      {
+        "id": "CR-05",
+        "strand": "AEO",
+        "page": "/guides/how-to-brew",
+        "change": "Answer block under question",
+        "priority": 5,
+        "effort": {
+          "value": 2,
+          "unit": "hours"
+        }
+      },
+      {
+        "id": "CR-06",
+        "strand": "SXO",
+        "page": "/collections/gift-boxes",
+        "change": "Order button, first screen",
+        "priority": 6,
+        "effort": {
+          "value": 3,
+          "unit": "hours"
+        }
+      }
+    ],
+    "strands": [
+      {
+        "strand": "SEO",
+        "changeIds": [
+          "CR-01",
+          "CR-02",
+          "CR-03",
+          "CR-04"
+        ],
+        "checkBefore": "Titles and index state",
+        "checkAfter": "Same, on the live page",
+        "reportLine": "Non-brand clicks"
+      },
+      {
+        "strand": "AEO",
+        "changeIds": [
+          "CR-05"
+        ],
+        "checkBefore": "No answer block",
+        "checkAfter": "A 45-word dated answer",
+        "reportLine": "Pages with an answer block"
+      },
+      {
+        "strand": "SXO",
+        "changeIds": [
+          "CR-06"
+        ],
+        "checkBefore": "Button on the third screen",
+        "checkAfter": "Button on the first phone screen",
+        "reportLine": "Orders per organic visit"
       }
     ],
     "fieldChanges": [
@@ -183,6 +241,20 @@
         "current": "allows filters",
         "new": "disallow sort_by, filter. and q=",
         "reason": "finding F-03"
+      },
+      {
+        "changeId": "CR-05",
+        "field": "body",
+        "current": "none",
+        "new": "a 45-word answer under the question heading",
+        "reason": "cluster K-02"
+      },
+      {
+        "changeId": "CR-06",
+        "field": "body",
+        "current": "order button after the third screen",
+        "new": "order button on the first phone screen",
+        "reason": "K-05"
       }
     ],
     "templateRules": {

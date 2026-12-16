@@ -1,0 +1,1551 @@
+{
+ "range": ["1a", "4ck"],
+ "note": [
+  "One row per LEDGER.md entry from 1a to 4ck.",
+  "fix and quote are lists of lines: join with a space.",
+  "grade: enforced, partial, text only, missing,",
+  "conflict, or n/a for a fact or a superseded entry."
+ ],
+ "counts": {
+  "classes": {"rule": 94, "fact": 10, "superseded": 9},
+  "rulesByGrade": {
+   "enforced": 34,
+   "partial": 40,
+   "text only": 13,
+   "missing": 3,
+   "conflict": 4
+  }
+ },
+ "rows": [
+  {
+   "id": "1a",
+   "title": "Session and repository rules",
+   "class": "rule",
+   "grade": "text only",
+   "evidence": ["CLAUDE.md"],
+   "fix": [
+    "tools/check-briefs.mjs: fail a brief with no ROLE: WORKER",
+    "line, branch or report target; add to check:a. Rule 6 (20",
+    "sessions) has moved on: 4bd, 4bz, 4dj, 4fn."
+   ]
+  },
+  {
+   "id": "1b",
+   "title": "Direction for the module",
+   "class": "rule",
+   "grade": "partial",
+   "evidence": [
+    "org/org.json",
+    "org/lifecycle/onboarding.json",
+    "tools/check-org.mjs",
+    "tools/lifecycle.test.mjs",
+    "tools/validate-pack.mjs"
+   ],
+   "fix": [
+    "Roster, hand-offs and flow are checked. 'Equal to a senior",
+    "expert' is judged only by hand-run evals: add a graded-eval",
+    "floor (packages/eval-run) to check:all."
+   ]
+  },
+  {
+   "id": "3a",
+   "title": "Repository was empty; main created",
+   "class": "fact",
+   "grade": "n/a",
+   "evidence": [],
+   "fix": []
+  },
+  {
+   "id": "3b",
+   "title": "Roster of 17 agents",
+   "class": "superseded",
+   "grade": "n/a",
+   "evidence": ["org/org.json", "tools/check-org.test.mjs"],
+   "fix": [
+    "Count replaced. Placements still stand and check-org keeps",
+    "reportsTo and manages in step."
+   ],
+   "supersededBy": "4bf",
+   "quote": ["Eight new agents, twenty-six in all"]
+  },
+  {
+   "id": "3c",
+   "title": "Public repository rules applied here",
+   "class": "rule",
+   "grade": "text only",
+   "evidence": ["CLAUDE.md"],
+   "fix": [
+    "tools/check-public.mjs in check:a: scan tracked files for",
+    "key patterns and a hashed list of client names."
+   ]
+  },
+  {
+   "id": "3d",
+   "title": "No pull requests",
+   "class": "superseded",
+   "grade": "n/a",
+   "evidence": [".github/workflows/check.yml"],
+   "fix": [],
+   "supersededBy": "4bb",
+   "quote": [
+    "This replaces the earlier rule that a pull request waits for",
+    "the owner's word."
+   ]
+  },
+  {
+   "id": "3e",
+   "title": "Knowledge packs are Agent Skills",
+   "class": "rule",
+   "grade": "enforced",
+   "evidence": [
+    "tools/validate-pack.mjs",
+    "tools/validate-pack.test.mjs",
+    "tools/lib/frontmatter.mjs",
+    "tools/lib/links.mjs"
+   ],
+   "fix": [
+    "One hole: validate-pack --all exits 0 when a pack named in",
+    "org/packs.json is absent (checked with a temporary root).",
+    "Return 1 when absent.length > 0 and add a test."
+   ]
+  },
+  {
+   "id": "3f",
+   "title": "Eight shared packs beside role packs",
+   "class": "rule",
+   "grade": "partial",
+   "evidence": [
+    "org/packs.json",
+    "tools/validate-pack.mjs",
+    "tools/check-org.test.mjs"
+   ],
+   "fix": [
+    "A missing role pack fails check-org, but a missing shared",
+    "pack passes validate-pack --all (exit 0, ABSENT). Same fix",
+    "as 3e. The count of eight is long out of date."
+   ]
+  },
+  {
+   "id": "3g",
+   "title": "Every changeable fact carries its source",
+   "class": "rule",
+   "grade": "partial",
+   "evidence": [
+    "tools/lib/sources.mjs",
+    "tools/lib/citations.mjs",
+    "tools/validate-pack.test.mjs"
+   ],
+   "fix": [
+    "Checked: source records are complete and every [S#]",
+    "resolves. Not checked: that a limit, price or law statement",
+    "has a citation or a [judgment] tag. Add a lint for numbers",
+    "with no tag."
+   ]
+  },
+  {
+   "id": "3h",
+   "title": "Agents act within limits a person sets",
+   "class": "rule",
+   "grade": "enforced",
+   "evidence": [
+    "org/release-policy/all.json",
+    "tools/release.test.mjs",
+    "packages/engine/tests/marketing/release-rules.test.ts",
+    "packages/contract/tests/marketing-policy.test.ts"
+   ],
+   "fix": []
+  },
+  {
+   "id": "3i",
+   "title": "Reference material, read only",
+   "class": "superseded",
+   "grade": "n/a",
+   "evidence": ["tools/check-external-skills.mjs", "org/external-deny.json"],
+   "fix": [
+    "Reading rule stands for research; bringing skills in is now",
+    "allowed under a gate (see 4ak)."
+   ],
+   "supersededBy": "4ak",
+   "quote": [
+    "Their text is kept; a short note of our own says which",
+    "product tool stands for each command they name."
+   ]
+  },
+  {
+   "id": "3j",
+   "title": "Corrections after an independent check",
+   "class": "rule",
+   "grade": "partial",
+   "evidence": [
+    "org/release-policy/",
+    "tools/check-org.mjs",
+    "docs/standards/knowledge-pack.md"
+   ],
+   "fix": [
+    "Release data per agent is checked. 'Acting alone' sections",
+    "sit in 61 pack files but no check requires one: add it to",
+    "tools/lib/structure.mjs."
+   ]
+  },
+  {
+   "id": "3k",
+   "title": "Rate limit: no helper agents",
+   "class": "rule",
+   "grade": "text only",
+   "evidence": ["docs/standards/knowledge-pack.md", "CLAUDE.md"],
+   "fix": ["Session behaviour; nothing in the repo can fail. Keep as", "text."]
+  },
+  {
+   "id": "3l",
+   "title": "No line limit on a pack's source list",
+   "class": "rule",
+   "grade": "enforced",
+   "evidence": [
+    "tools/check-lines.mjs",
+    "tools/check-lines.test.mjs",
+    "tools/lib/files.mjs"
+   ],
+   "fix": [],
+   "proof": "P5"
+  },
+  {
+   "id": "3m",
+   "title": "One agency: hand-off rules after cross-check",
+   "class": "rule",
+   "grade": "partial",
+   "evidence": [
+    "docs/standards/hand-offs.md",
+    "packages/engine/tests/marketing/major.test.ts",
+    "packages/engine/tests/marketing/kpi-tree.test.ts",
+    "packages/contract/tests/marketing-envelope.test.ts",
+    "tools/check-org.test.mjs"
+   ],
+   "fix": [
+    "Enforced: sign-off and review fields, major strategy, KPI",
+    "tree. Text only: the five defined words and 'one home for",
+    "each fact'. Add a words check for the five terms."
+   ]
+  },
+  {
+   "id": "3n",
+   "title": "Fixture clients carry cost assumptions",
+   "class": "rule",
+   "grade": "text only",
+   "evidence": ["docs/standards/fixture-clients.md"],
+   "fix": [
+    "No test reads the fixture table. Add a test that pack",
+    "examples use the figures in fixture-clients.md."
+   ]
+  },
+  {
+   "id": "3o",
+   "title": "A shallow pack is rewritten, not patched",
+   "class": "fact",
+   "grade": "n/a",
+   "evidence": [],
+   "fix": []
+  },
+  {
+   "id": "3p",
+   "title": "Stage 2 design calls",
+   "class": "rule",
+   "grade": "enforced",
+   "evidence": [
+    "package.json",
+    ".github/workflows/check.yml",
+    "tools/gen-org.test.mjs",
+    "tools/gen-policy.test.mjs",
+    "tools/build-agents.test.mjs",
+    "packages/contract/tests/marketing-tools-check.test.ts"
+   ],
+   "fix": []
+  },
+  {
+   "id": "3q",
+   "title": "Rulings while packs met the standard",
+   "class": "rule",
+   "grade": "enforced",
+   "evidence": [
+    "org/release-policy/ppc-specialist.json",
+    "org/release-policy/crm-email-specialist.json",
+    "org/release-policy/web-developer.json",
+    "packages/marketing/tests/marketing/services/p6-tools.test.ts",
+    "packages/engine/tests/marketing/conditions.test.ts"
+   ],
+   "fix": []
+  },
+  {
+   "id": "3r",
+   "title": "A schema is the test of an example",
+   "class": "rule",
+   "grade": "enforced",
+   "evidence": [
+    "packages/contract/tests/marketing-example-map.test.ts",
+    "tools/lib/examples.mjs",
+    "tools/lib/patches.mjs",
+    "tools/check-org.test.mjs"
+   ],
+   "fix": []
+  },
+  {
+   "id": "3s",
+   "title": "What the reviews of stage 2 changed",
+   "class": "fact",
+   "grade": "n/a",
+   "evidence": ["packages/engine/tests/marketing/major.test.ts"],
+   "fix": ["Record of fixes; each carries its own test."]
+  },
+  {
+   "id": "3t",
+   "title": "Released documents are read from templates",
+   "class": "rule",
+   "grade": "enforced",
+   "evidence": ["tools/lib/release-flag.mjs", "tools/release-flag.test.mjs"],
+   "fix": []
+  },
+  {
+   "id": "3u",
+   "title": "Agents are given the shape of what they submit",
+   "class": "rule",
+   "grade": "enforced",
+   "evidence": [
+    "tools/lib/build-shapes.mjs",
+    "tools/build-agents.test.mjs",
+    "package.json"
+   ],
+   "fix": []
+  },
+  {
+   "id": "3v",
+   "title": "Stage 2 closed",
+   "class": "rule",
+   "grade": "enforced",
+   "evidence": [
+    "tools/build-agents.test.mjs",
+    "packages/contract/src/marketing-org.ts",
+    "tools/lib/build-role.mjs"
+   ],
+   "fix": []
+  },
+  {
+   "id": "4a",
+   "title": "Lead's reading: levels, person, review button",
+   "class": "rule",
+   "grade": "enforced",
+   "evidence": [
+    "packages/engine/src/marketing/level.ts",
+    "packages/engine/tests/marketing/level.test.ts",
+    "packages/engine/tests/marketing/release-rules.test.ts",
+    "packages/marketing/src/marketing/services/queue-list.ts"
+   ],
+   "fix": []
+  },
+  {
+   "id": "4b",
+   "title": "Payment, platforms and route",
+   "class": "rule",
+   "grade": "enforced",
+   "evidence": [
+    "packages/marketing/tests/marketing/card.test.ts",
+    "packages/marketing/tests/marketing/secrets-never.test.ts",
+    "packages/engine/tests/marketing/scope.test.ts",
+    "packages/marketing/tests/marketing/capabilities-demo.test.ts"
+   ],
+   "fix": ["One bullet was changed by 4d (platforms invoice the client)."]
+  },
+  {
+   "id": "4c",
+   "title": "The content selection box",
+   "class": "rule",
+   "grade": "partial",
+   "evidence": [
+    "packages/contract/src/marketing-product-ids.ts",
+    "packages/engine/tests/marketing/scope.test.ts",
+    "packages/contract/tests/marketing-product-media.test.ts",
+    "packages/connect-linkedin/tests/publish.test.ts"
+   ],
+   "fix": [
+    "Twelve kinds, ticked-and-linked and customer-content",
+    "permission are checked. 'Shoppable needs a linked catalogue'",
+    "appears nowhere in code: add it to EM scope.ts with a test."
+   ]
+  },
+  {
+   "id": "4d",
+   "title": "Two budgets, and who invoices",
+   "class": "rule",
+   "grade": "partial",
+   "evidence": [
+    "packages/contract/tests/marketing-product-billing.test.ts",
+    "packages/engine/tests/marketing/round2.test.ts",
+    "packages/engine/tests/marketing/proof-outward.test.ts"
+   ],
+   "fix": [
+    "Two budgets and the boosting cap are tested. 'The module",
+    "never holds boosting money' rests on absence: add a test",
+    "that the payments port refuses a charge for ad spend."
+   ]
+  },
+  {
+   "id": "4e",
+   "title": "Editing skills for the content agents",
+   "class": "rule",
+   "grade": "partial",
+   "evidence": [
+    "skills/video-editing/SKILL.md",
+    "org/packs.json",
+    "agents/social-media-manager/agent.md",
+    "tools/build-agents.test.mjs"
+   ],
+   "fix": [
+    "The pack exists and validates. Nothing fails if it is",
+    "detached from the four named agents: assert it in",
+    "org/packs.json tests."
+   ]
+  },
+  {
+   "id": "4f",
+   "title": "Content pricing and providers",
+   "class": "rule",
+   "grade": "enforced",
+   "evidence": [
+    "packages/engine/tests/marketing/attempts.test.ts",
+    "packages/contract/tests/marketing-product-media.test.ts",
+    "packages/marketing/tests/marketing/services/meter.test.ts",
+    "packages/marketing/tests/marketing/secrets-never.test.ts"
+   ],
+   "fix": ["Multiplier of two replaced (4g, 4bh). The rest stands."]
+  },
+  {
+   "id": "4g",
+   "title": "Boosting money and the margin",
+   "class": "superseded",
+   "grade": "n/a",
+   "evidence": ["packages/engine/tests/marketing/agency-margin.test.ts"],
+   "fix": ["Margin reporting stands. Only the multiplier moved."],
+   "supersededBy": "4bh",
+   "quote": ["The multiplier of three is replaced by five"]
+  },
+  {
+   "id": "4h",
+   "title": "What the client is shown to expect",
+   "class": "rule",
+   "grade": "partial",
+   "evidence": [
+    "packages/engine/src/marketing/expectation.ts",
+    "packages/engine/tests/marketing/expectation.test.ts",
+    "packages/contract/tests/marketing-product-money.test.ts"
+   ],
+   "fix": [
+    "The pure rule is tested and stored, but no engine caller",
+    "outside tests and no apps/web screen shows it. Render it on",
+    "the set-up page and test that."
+   ]
+  },
+  {
+   "id": "4i",
+   "title": "The right output for each platform",
+   "class": "rule",
+   "grade": "partial",
+   "evidence": [
+    "packages/engine/src/marketing/right-size.ts",
+    "packages/engine/tests/marketing/right-size.test.ts",
+    "packages/contract/src/marketing-product-media.ts",
+    "packages/contract/tests/marketing-product-media.test.ts"
+   ],
+   "fix": [
+    "A job above the supplied right size is refused, but",
+    "marketingRightSize has no caller: the agent supplies",
+    "rightSize. Compute it in toolhost-render-ledger and test the",
+    "mismatch."
+   ]
+  },
+  {
+   "id": "4j",
+   "title": "Charging, VAT and the pilot",
+   "class": "rule",
+   "grade": "enforced",
+   "evidence": [
+    "packages/marketing/tests/marketing/services/billing-claim.test.ts",
+    "packages/engine/tests/marketing/billing-rules.test.ts",
+    "apps/web/tests/priced-no-vat.test.tsx"
+   ],
+   "fix": [
+    "The 'budget does not carry over' words in the terms are not",
+    "checked."
+   ]
+  },
+  {
+   "id": "4k",
+   "title": "Buy at cost, and two attempts at most",
+   "class": "rule",
+   "grade": "enforced",
+   "evidence": [
+    "packages/engine/src/marketing/attempts.ts",
+    "packages/engine/tests/marketing/attempts.test.ts",
+    "packages/engine/tests/marketing/funding.test.ts",
+    "packages/engine/tests/marketing/generation-rule.test.ts",
+    "packages/marketing/src/marketing/services/meter-ledger.ts"
+   ],
+   "fix": [],
+   "proof": "P1"
+  },
+  {
+   "id": "4l",
+   "title": "A scheduling platform where needed",
+   "class": "rule",
+   "grade": "partial",
+   "evidence": [
+    "packages/contract/src/marketing-product-connection.ts",
+    "skills/zernio/SKILL.md"
+   ],
+   "fix": [
+    "The connection record allows wayIn scheduling-platform, but",
+    "no adapter package exists and 'never for boosting' is",
+    "untested. Build the adapter or record that 4az made it a",
+    "stopgap."
+   ]
+  },
+  {
+   "id": "4m",
+   "title": "The client's own keys",
+   "class": "rule",
+   "grade": "enforced",
+   "evidence": [
+    "packages/contract/src/marketing-product-connection.ts",
+    "packages/marketing/tests/marketing/secrets.test.ts",
+    "packages/marketing/tests/marketing/secrets-never.test.ts",
+    "packages/contract/tests/marketing-product-connection.test.ts"
+   ],
+   "fix": []
+  },
+  {
+   "id": "4n",
+   "title": "Full access on each platform",
+   "class": "rule",
+   "grade": "partial",
+   "evidence": [
+    "packages/connect-meta/tests/ads-hard.test.ts",
+    "packages/connect-google/tests/gads-build.test.ts",
+    "packages/connect-linkedin/tests/ads-read.test.ts",
+    "packages/connect-tiktok/tests/ads-read.test.ts",
+    "packages/contract/tests/marketing-tools.test.ts"
+   ],
+   "fix": [
+    "Campaign building exists for Meta and Google. LinkedIn,",
+    "TikTok and Snapchat have read-only ads tests. Add write",
+    "adapters or state the limit."
+   ]
+  },
+  {
+   "id": "4o",
+   "title": "Everything an agency needs from a client",
+   "class": "rule",
+   "grade": "partial",
+   "evidence": [
+    "packages/contract/tests/marketing-art-access-checklist.test.ts",
+    "apps/web/src/app/client/setup/page.tsx"
+   ],
+   "fix": [
+    "No test ties the set-up screen to the checklist lines:",
+    "compare the screen's items with the template in a test."
+   ]
+  },
+  {
+   "id": "4p",
+   "title": "Who handles comments and replies",
+   "class": "rule",
+   "grade": "enforced",
+   "evidence": [
+    "packages/engine/tests/marketing/release-rules.test.ts",
+    "packages/contract/src/marketing-product-client.ts",
+    "packages/pilot/src/seed.ts"
+   ],
+   "fix": []
+  },
+  {
+   "id": "4q",
+   "title": "Competitor study and monthly watch",
+   "class": "rule",
+   "grade": "partial",
+   "evidence": [
+    "packages/contract/tests/marketing-art-competitor-watch.test.ts",
+    "org/lifecycle/strategy.json"
+   ],
+   "fix": [
+    "The document, its cadence and readers are enforced. 'Public",
+    "sources only, contacts no one' is text: see 4aw."
+   ]
+  },
+  {
+   "id": "4r",
+   "title": "No one will review the Arabic",
+   "class": "rule",
+   "grade": "enforced",
+   "evidence": [
+    "packages/engine/tests/marketing/arabic-ready.test.ts",
+    "packages/engine/tests/marketing/release-rules.test.ts",
+    "packages/arabic-check/tests/check.test.ts",
+    "packages/contract/src/marketing-product-client.ts"
+   ],
+   "fix": []
+  },
+  {
+   "id": "4s",
+   "title": "What the media agents must master",
+   "class": "rule",
+   "grade": "partial",
+   "evidence": [
+    "packages/contract/tests/marketing-taste-score-sheet.test.ts",
+    "tools/lib/evals.mjs",
+    "protocol/operating-protocol.md"
+   ],
+   "fix": [
+    "Score sheet is tested; packs need 8 scenarios, not the ten",
+    "worked decisions asked. Raise MIN_SCENARIOS or add a",
+    "ten-decision check for the media packs."
+   ]
+  },
+  {
+   "id": "4t",
+   "title": "Applied, and better than the best",
+   "class": "rule",
+   "grade": "text only",
+   "evidence": [
+    "docs/standards/quality-bar.md",
+    "packages/eval-run/package.json"
+   ],
+   "fix": [
+    "No check fails if a pack was never run or graded. Add",
+    "tools/check-assessed.mjs: a dated graded run per pack."
+   ]
+  },
+  {
+   "id": "4u",
+   "title": "A way to watch and to listen",
+   "class": "rule",
+   "grade": "enforced",
+   "evidence": [
+    "packages/engine/src/marketing/viewer-hold.ts",
+    "packages/viewer-av/tests/watch.test.ts",
+    "packages/engine/tests/marketing/release-rules.test.ts",
+    "packages/marketing/tests/marketing/services/hv-review-viewer.test.ts"
+   ],
+   "fix": []
+  },
+  {
+   "id": "4v",
+   "title": "A preview of every approved piece",
+   "class": "rule",
+   "grade": "partial",
+   "evidence": [
+    "packages/contract/tests/marketing-product-kept.test.ts",
+    "packages/media-gen/tests/retain.test.ts",
+    "packages/contract/tests/marketing-product-ids.test.ts"
+   ],
+   "fix": [
+    "Retention days and kept copies are tested. The library",
+    "screen by month, platform and kind is absent: no 'library'",
+    "in apps/web/src."
+   ]
+  },
+  {
+   "id": "4w",
+   "title": "An Arabic expert among the agents",
+   "class": "rule",
+   "grade": "enforced",
+   "evidence": [
+    "packages/engine/src/marketing/reviewers-when.ts",
+    "packages/engine/tests/marketing/reviewers-when.test.ts",
+    "packages/engine/tests/marketing/arabic-review.test.ts",
+    "org/org.json"
+   ],
+   "fix": []
+  },
+  {
+   "id": "4x",
+   "title": "The media creator blueprint",
+   "class": "rule",
+   "grade": "partial",
+   "evidence": [
+    "packages/contract/src/marketing-art-review-decision-release.ts",
+    "packages/contract/tests/marketing-art-review-decision.test.ts"
+   ],
+   "fix": [
+    "Pass marks 85 and 90 and the critical failures are in the",
+    "schema. The six practical tests are process only: record",
+    "each as a dated run file and check it."
+   ]
+  },
+  {
+   "id": "4y",
+   "title": "Which approvals a standing release waives",
+   "class": "rule",
+   "grade": "conflict",
+   "evidence": ["tools/waived.test.mjs", "org/lifecycle/production.json"],
+   "fix": [
+    "Ledger: 'a video deliverable needs the client's approval",
+    "every time'. Data: video-deliverable is clientApproval",
+    "unless-standing and waivedBy released-content-calendar. Set",
+    "it to always, or log the owner's answer."
+   ]
+  },
+  {
+   "id": "4z",
+   "title": "Charging, as the first billing review settled",
+   "class": "rule",
+   "grade": "enforced",
+   "evidence": [
+    "packages/marketing/tests/marketing/services/billing-claim.test.ts",
+    "packages/engine/tests/marketing/billing-rules.test.ts",
+    "packages/contract/tests/marketing-product-billing.test.ts"
+   ],
+   "fix": []
+  },
+  {
+   "id": "4aa",
+   "title": "Rules the second round of reviews settled",
+   "class": "rule",
+   "grade": "enforced",
+   "evidence": [
+    "packages/engine/tests/marketing/plan-triggers.test.ts",
+    "packages/engine/tests/marketing/no-plan.test.ts",
+    "packages/engine/tests/marketing/regulated.test.ts",
+    "packages/engine/tests/marketing/arabic-round3.test.ts",
+    "packages/engine/tests/marketing/carry-out.test.ts"
+   ],
+   "fix": []
+  },
+  {
+   "id": "4ab",
+   "title": "Publishable by the leader of the category",
+   "class": "superseded",
+   "grade": "n/a",
+   "evidence": [],
+   "fix": [],
+   "supersededBy": "4ad",
+   "quote": [
+    "This replaces \"the leader of the category\" in 4ab with the",
+    "wider and harder form."
+   ]
+  },
+  {
+   "id": "4ac",
+   "title": "A full toolbox for making video",
+   "class": "superseded",
+   "grade": "n/a",
+   "evidence": ["skills/motion-design/SKILL.md"],
+   "fix": [],
+   "supersededBy": "4ae",
+   "quote": [
+    "the rule of 4ab and 4ac is withdrawn where it says a product",
+    "must come from real or photoreal picture material"
+   ]
+  },
+  {
+   "id": "4ad",
+   "title": "The studio inside the product, and top five",
+   "class": "rule",
+   "grade": "partial",
+   "evidence": [
+    "packages/site-workspace/tests/allowlist.test.ts",
+    "tools/check-external-skills.test.mjs",
+    "packages/studio/tests/families.test.ts"
+   ],
+   "fix": [
+    "Pinned installs and the studio library are tested. 'Top five",
+    "of the field' is judged only by people: require a comparison",
+    "record naming five references in the review decision."
+   ]
+  },
+  {
+   "id": "4ae",
+   "title": "The craft of the render itself",
+   "class": "rule",
+   "grade": "partial",
+   "evidence": [
+    "packages/studio/tests/core/settle.test.ts",
+    "packages/studio/tests/families/finish/optics.test.ts",
+    "packages/studio/tests/families/finish/grade.test.ts",
+    "packages/edit/tests/blender.test.ts"
+   ],
+   "fix": [
+    "Components are tested one by one. Nothing fails when a",
+    "finished piece lacks depth or motion blur: that waits for",
+    "the viewer."
+   ]
+  },
+  {
+   "id": "4af",
+   "title": "Repository public for the whole build",
+   "class": "rule",
+   "grade": "text only",
+   "evidence": ["CLAUDE.md"],
+   "fix": ["Same fix as 3c: a public-safety scan in check:a."]
+  },
+  {
+   "id": "4ag",
+   "title": "A new lead, and standing rules restated",
+   "class": "rule",
+   "grade": "text only",
+   "evidence": ["CLAUDE.md"],
+   "fix": [
+    "Lead behaviour (frames looked at, 'not judged'). Viewer",
+    "holds cover the product side (4u)."
+   ]
+  },
+  {
+   "id": "4ah",
+   "title": "The lead's calls on taking over",
+   "class": "rule",
+   "grade": "partial",
+   "evidence": [
+    "tools/gen-studio.test.mjs",
+    "package.json",
+    "tools/build-agents.test.mjs"
+   ],
+   "fix": [
+    "The generated studio catalogue is checked (gen:chks). Family",
+    "folders, order of work and the no-PR line are process; the",
+    "no-PR line is replaced by 4bb."
+   ]
+  },
+  {
+   "id": "4ai",
+   "title": "Text over a picture: the plate is withdrawn",
+   "class": "rule",
+   "grade": "partial",
+   "evidence": [
+    "packages/studio/tests/contrast.test.ts",
+    "packages/studio/tests/layout-check.test.ts",
+    "packages/studio/src/components/lowerthird.ts",
+    "packages/studio/src/components/textmask.ts"
+   ],
+   "fix": [
+    "A contrast floor is measured. Components still lay a plate",
+    "(lowerthird panel, textmask plateOpacity) and nothing fails:",
+    "add a catalogue test that bans plate props over pictures."
+   ]
+  },
+  {
+   "id": "4aj",
+   "title": "The agents hold the skills; module proves it",
+   "class": "rule",
+   "grade": "partial",
+   "evidence": [
+    "packages/runner/tests/packs.test.ts",
+    "org/external-skills.json",
+    "tools/check-external-skills.mjs",
+    "packages/marketing/tests/marketing/audit-tamper.test.ts"
+   ],
+   "fix": [
+    "Skills come in by data and the run is audited. 'The lead",
+    "touches none of it' is text: stamp hand edits in the run",
+    "record."
+   ]
+  },
+  {
+   "id": "4ak",
+   "title": "Shared skills read; scene route; GSAP",
+   "class": "rule",
+   "grade": "enforced",
+   "evidence": [
+    "tools/check-external-skills.mjs",
+    "tools/check-external-skills.test.mjs",
+    "org/external-deny.json",
+    "packages/site-workspace/tests/allowlist.test.ts"
+   ],
+   "fix": []
+  },
+  {
+   "id": "4al",
+   "title": "The path of one piece through the module",
+   "class": "rule",
+   "grade": "enforced",
+   "evidence": [
+    "packages/engine/tests/marketing/piece-triggers.test.ts",
+    "packages/engine/tests/marketing/conditions.test.ts",
+    "packages/contract/tests/marketing-tools.test.ts",
+    "packages/engine/tests/marketing/chain.test.ts"
+   ],
+   "fix": []
+  },
+  {
+   "id": "4am",
+   "title": "The media maker runs on Fable 5.2",
+   "class": "superseded",
+   "grade": "n/a",
+   "evidence": ["org/runtime.json"],
+   "fix": [
+    "runtime.json now holds claude-opus-5-5 for graphic-designer.",
+    "4hg lists Opus only for the MD and prompt writers: check it."
+   ],
+   "supersededBy": "4hg",
+   "quote": [
+    "Opus: the managing director and the agents that write the",
+    "final generation prompt; every other agent Sonnet."
+   ]
+  },
+  {
+   "id": "4an",
+   "title": "The first run: expert decides, one week",
+   "class": "fact",
+   "grade": "n/a",
+   "evidence": [],
+   "fix": ["One-off run direction."]
+  },
+  {
+   "id": "4ao",
+   "title": "Speed, and content that earns attention",
+   "class": "rule",
+   "grade": "enforced",
+   "evidence": [
+    "packages/contract/tests/marketing-attention-case.test.ts",
+    "packages/marketing/tests/marketing/services/hv-attention-hold.test.ts",
+    "packages/engine/tests/marketing/release-rules.test.ts"
+   ],
+   "fix": []
+  },
+  {
+   "id": "4ap",
+   "title": "Stronger than any agency in Dubai",
+   "class": "rule",
+   "grade": "enforced",
+   "evidence": [
+    "packages/contract/tests/marketing-attention-case.test.ts",
+    "packages/marketing/tests/marketing/services/hv-review-viewer.test.ts",
+    "org/lifecycle/strategy.json"
+   ],
+   "fix": []
+  },
+  {
+   "id": "4aq",
+   "title": "No outside workflow tool in the product",
+   "class": "rule",
+   "grade": "text only",
+   "evidence": ["docs/plan/stronger-than-any-agency.md"],
+   "fix": [
+    "Nothing fails if n8n or a like tool is added: add a deny",
+    "list of workflow tools to a package.json check."
+   ]
+  },
+  {
+   "id": "4ar",
+   "title": "Model for made media chosen on quality",
+   "class": "rule",
+   "grade": "partial",
+   "evidence": [
+    "packages/media-gen/tests/settings.test.ts",
+    "packages/contract/tests/marketing-product-media.test.ts",
+    "packages/reader-panel/tests/blind.test.ts"
+   ],
+   "fix": [
+    "Model as a setting and the call record are tested. The blind",
+    "test 'on a schedule' has no check: record a dated test per",
+    "kind."
+   ]
+  },
+  {
+   "id": "4as",
+   "title": "The bar for film is a studio's trailer",
+   "class": "rule",
+   "grade": "partial",
+   "evidence": [
+    "packages/engine/src/marketing/flags-routes.ts",
+    "packages/engine/tests/marketing/flags.test.ts",
+    "packages/contract/src/marketing-art-disclosure-record.ts"
+   ],
+   "fix": [
+    "A real person generated is flagged. Known characters and",
+    "studio property are not blocked: add a prompt guard in",
+    "media-gen."
+   ]
+  },
+  {
+   "id": "4at",
+   "title": "The whole agency recommends before content",
+   "class": "rule",
+   "grade": "enforced",
+   "evidence": [
+    "packages/contract/tests/marketing-assessments.test.ts",
+    "packages/marketing/tests/marketing/services/as1-recommendation.test.ts",
+    "org/lifecycle/onboarding.json"
+   ],
+   "fix": []
+  },
+  {
+   "id": "4au",
+   "title": "Film is edited, not only generated",
+   "class": "rule",
+   "grade": "enforced",
+   "evidence": [
+    "packages/edit/tests/film.test.ts",
+    "packages/edit/tests/refuse-route.test.ts",
+    "packages/edit/tests/time-tools.test.ts"
+   ],
+   "fix": []
+  },
+  {
+   "id": "4av",
+   "title": "More agents; editing software of first rank",
+   "class": "superseded",
+   "grade": "n/a",
+   "evidence": ["org/org.json"],
+   "fix": ["The six agents are in the roster. The software line moved."],
+   "supersededBy": "4bv",
+   "quote": [
+    "Resolve Studio and Adobe are not bought; free Resolve stays",
+    "in reserve"
+   ]
+  },
+  {
+   "id": "4aw",
+   "title": "A client's papers; a study of rivals",
+   "class": "rule",
+   "grade": "partial",
+   "evidence": [
+    "packages/intake-reader/tests/read.test.ts",
+    "packages/marketing/tests/marketing/services/intake-licence.test.ts",
+    "packages/ig-study/tests/study-limit.test.ts"
+   ],
+   "fix": [
+    "Papers and licences are read. 'No tool that breaks a",
+    "platform's terms' is text: add a deny test for platform",
+    "scrapers."
+   ]
+  },
+  {
+   "id": "4ax",
+   "title": "Rivals: five leaders in the city",
+   "class": "rule",
+   "grade": "enforced",
+   "evidence": [
+    "packages/marketing/tests/marketing/services/coverage.test.ts",
+    "packages/marketing/tests/marketing/services/p1-leaders.test.ts",
+    "packages/road/tests/leaders.test.ts"
+   ],
+   "fix": [
+    "The line about the client confirming the five is withdrawn",
+    "by 4az."
+   ]
+  },
+  {
+   "id": "4ay",
+   "title": "Film judged by watching and hearing it",
+   "class": "rule",
+   "grade": "enforced",
+   "evidence": [
+    "packages/viewer-av/tests/watch.test.ts",
+    "packages/contract/tests/marketing-art-review-decision-viewer.test.ts",
+    "packages/marketing/tests/marketing/services/hv-review-viewer.test.ts"
+   ],
+   "fix": []
+  },
+  {
+   "id": "4az",
+   "title": "Client's part is set-up only; full control",
+   "class": "rule",
+   "grade": "conflict",
+   "evidence": [
+    "apps/web/src/app/client/questions/page.tsx",
+    "packages/contract/src/marketing-art-client-brief.ts"
+   ],
+   "fix": [
+    "Ledger: 'The client's whole part is the one-time set-up'.",
+    "Code: a 'Questions for me' page and brief section 13 ask",
+    "free-text questions. Remove them or record the owner's",
+    "leave."
+   ]
+  },
+  {
+   "id": "4ba",
+   "title": "Rival study is ours; a library by field",
+   "class": "rule",
+   "grade": "partial",
+   "evidence": [
+    "packages/marketing/src/marketing/services/toolhost-recommend.ts",
+    "packages/marketing/tests/marketing/services/as1-host.test.ts",
+    "apps/web/tests/client.test.ts",
+    "packages/field-library/tests/library.test.ts"
+   ],
+   "fix": [
+    "Rival names are masked in the app and offers are checked in",
+    "the recommendation only. Copy and calendar posts are not",
+    "checked: wire EM preflight-offers.ts (no caller today) into",
+    "artifact_submit."
+   ]
+  },
+  {
+   "id": "4bb",
+   "title": "The repository is the lead's to set up",
+   "class": "rule",
+   "grade": "partial",
+   "evidence": [".github/workflows/check.yml"],
+   "fix": [
+    "CI runs on every pull request. The 'no client names, figures",
+    "or secrets' half is text only (see 3c)."
+   ]
+  },
+  {
+   "id": "4bc",
+   "title": "A field is a speciality and a grade",
+   "class": "rule",
+   "grade": "partial",
+   "evidence": [
+    "tools/rivals.test.mjs",
+    "tools/lib/rivals.mjs",
+    "packages/field-library/tests/library.test.ts"
+   ],
+   "fix": [
+    "Five accounts per leaf are checked. 'Never a sector' is not:",
+    "add a test that no category id is a bare sector."
+   ]
+  },
+  {
+   "id": "4bd",
+   "title": "Six phases, a proof at each, best tools",
+   "class": "rule",
+   "grade": "partial",
+   "evidence": [
+    "docs/plan/phases.md",
+    "packages/media-gen/tests/higgsfield.test.ts",
+    "packages/marketing/tests/marketing/services/mk-first-shot.test.ts"
+   ],
+   "fix": [
+    "Parts are built and tested. Whether each phase proof exists",
+    "lives only in HANDOVER.md: add a phase-proof record check."
+   ]
+  },
+  {
+   "id": "4be",
+   "title": "The lead's calls on 4bd",
+   "class": "rule",
+   "grade": "enforced",
+   "evidence": [
+    "packages/contract/tests/marketing-targets.test.ts",
+    "packages/engine/tests/marketing/silence.test.ts",
+    "packages/engine/tests/marketing/regulated.test.ts"
+   ],
+   "fix": [
+    "Resolve, Apify and 'highest model' lines were replaced by",
+    "4bv, 4bu and 4hg."
+   ]
+  },
+  {
+   "id": "4bf",
+   "title": "Eight specialists; path of a generated film",
+   "class": "rule",
+   "grade": "enforced",
+   "evidence": [
+    "packages/engine/src/marketing/generation-rule.ts",
+    "packages/engine/tests/marketing/generation-rule.test.ts",
+    "org/lifecycle/production.json",
+    "org/org.json"
+   ],
+   "fix": []
+  },
+  {
+   "id": "4bg",
+   "title": "What the connections found, and what follows",
+   "class": "fact",
+   "grade": "n/a",
+   "evidence": [],
+   "fix": ["Findings of 2026-12-06."]
+  },
+  {
+   "id": "4bh",
+   "title": "The price, what a client sees, interfaces",
+   "class": "rule",
+   "grade": "partial",
+   "evidence": [
+    "packages/engine/tests/marketing/proposal.test.ts",
+    "packages/contract/tests/marketing-product-ids.test.ts",
+    "packages/contract/tests/marketing-hidden-names.test.ts",
+    "packages/marketing/src/marketing/services/toolhost-prices.ts"
+   ],
+   "fix": [
+    "Multiplier five and hidden names hold for client documents.",
+    "The name check runs only in toolhost-prices: screens and",
+    "invoices in apps/web are unchecked, and",
+    "marketingProposalPrice has no caller."
+   ],
+   "proof": "P2, P4"
+  },
+  {
+   "id": "4bi",
+   "title": "Search work is priced apart",
+   "class": "rule",
+   "grade": "enforced",
+   "evidence": [
+    "packages/contract/src/marketing-product-records.ts",
+    "packages/contract/tests/marketing-product-services.test.ts",
+    "packages/contract/tests/marketing-product-service-order.test.ts"
+   ],
+   "fix": []
+  },
+  {
+   "id": "4bj",
+   "title": "The example client, and no waiting for keys",
+   "class": "rule",
+   "grade": "text only",
+   "evidence": ["HANDOVER.md"],
+   "fix": ["Process. The client-name half needs the scan in 3c."]
+  },
+  {
+   "id": "4bk",
+   "title": "Build to the end without stopping",
+   "class": "rule",
+   "grade": "text only",
+   "evidence": ["HANDOVER.md"],
+   "fix": ["Process; nothing in code can fail."]
+  },
+  {
+   "id": "4bl",
+   "title": "Phase 1 is not accepted as it stands",
+   "class": "rule",
+   "grade": "enforced",
+   "evidence": [
+    "packages/marketing/tests/marketing/services/coverage.test.ts",
+    "packages/marketing/tests/marketing/services/survey.test.ts",
+    "packages/marketing/src/marketing/services/toolhost-five.ts",
+    "packages/marketing/src/marketing/services/survey-accounts.ts"
+   ],
+   "fix": [
+    "Holds inside artifact_submit (the coded flow) only. A",
+    "hand-written brief that skips the tool host skips these",
+    "checks."
+   ],
+   "proof": "P3"
+  },
+  {
+   "id": "4bm",
+   "title": "Arabic content only on one of two grounds",
+   "class": "rule",
+   "grade": "missing",
+   "evidence": ["packages/contract/src/marketing-product-client.ts"],
+   "fix": [
+    "No 'Consider Arabic' box, no ground record and no",
+    "English-only rule. packages/package-plan/src/plan.ts",
+    "alternates en and ar for every package. Add the setting, the",
+    "ground and a refusal."
+   ]
+  },
+  {
+   "id": "4bn",
+   "title": "The client never sees how work was made",
+   "class": "rule",
+   "grade": "partial",
+   "evidence": [
+    "packages/marketing/src/marketing/services/toolhost-prices.ts",
+    "packages/contract/tests/marketing-hidden-names.test.ts"
+   ],
+   "fix": [
+    "Model, provider and tool names are refused in client",
+    "documents. 'How many agents', cost and machine time are not,",
+    "and screens are unchecked. Add a words list and test the app",
+    "screens."
+   ]
+  },
+  {
+   "id": "4bo",
+   "title": "Every option carries its total price",
+   "class": "rule",
+   "grade": "conflict",
+   "evidence": [
+    "packages/contract/src/marketing-art-agency-recommendation.ts",
+    "packages/contract/tests/marketing-assessments.test.ts"
+   ],
+   "fix": [
+    "Ledger 4bo replaces 'prices to follow' and says a proposal",
+    "with no total is not shown. The schema still allows",
+    "pricesToFollow: true and tests it. Remove the literal."
+   ]
+  },
+  {
+   "id": "4bp",
+   "title": "The client is not asked what can be found",
+   "class": "rule",
+   "grade": "missing",
+   "evidence": [
+    "packages/engine/src/marketing/brief-routes.ts",
+    "apps/web/src/app/client/questions/page.tsx"
+   ],
+   "fix": [
+    "No host check refuses a question whose answer was read. The",
+    "brief still routes name, licence, address and phone as",
+    "set-up fields. Add the refusal in brief-standing and test",
+    "it."
+   ]
+  },
+  {
+   "id": "4bq",
+   "title": "The five questions a client is asked",
+   "class": "rule",
+   "grade": "missing",
+   "evidence": [
+    "packages/contract/src/marketing-product-client.ts",
+    "packages/engine/src/marketing/brief-routes.ts"
+   ],
+   "fix": [
+    "Settings hold replies, arabicCheck and silence only. The",
+    "offers, WhatsApp or platform, emirate or UAE, messages and",
+    "comments choices do not exist. BRIEF_ONE_QUESTION is still",
+    "asked."
+   ]
+  },
+  {
+   "id": "4br",
+   "title": "The five are tick boxes",
+   "class": "rule",
+   "grade": "conflict",
+   "evidence": [
+    "packages/engine/tests/marketing/brief-routes.test.ts",
+    "packages/contract/src/marketing-art-client-brief.ts",
+    "apps/web/src/app/client/questions/page.tsx"
+   ],
+   "fix": [
+    "Ledger: 'no questions document is made for a client'. Code:",
+    "brief section 13 and the 'Questions for me' page. Remove, or",
+    "log leave."
+   ]
+  },
+  {
+   "id": "4bs",
+   "title": "Monthly terms, sign-up, the app's place",
+   "class": "rule",
+   "grade": "partial",
+   "evidence": [
+    "packages/engine/tests/marketing/billing-rules.test.ts",
+    "packages/signup/tests/proof.test.ts",
+    "apps/web/tests/e2e/signup.test.ts"
+   ],
+   "fix": [
+    "Monthly renewal reminder and the email code are tested. A",
+    "mobile number is not collected and 'design follows",
+    "MubinFlow' is text."
+   ]
+  },
+  {
+   "id": "4bt",
+   "title": "Keys for media providers, and no test spend",
+   "class": "rule",
+   "grade": "partial",
+   "evidence": [
+    "packages/marketing/tests/marketing/secrets-never.test.ts",
+    "packages/media-gen/tests/route-guard.test.ts"
+   ],
+   "fix": [
+    "Keys never log. 'No test spend' is text: refuse a paid job",
+    "with no client brief id and test it."
+   ]
+  },
+  {
+   "id": "4bu",
+   "title": "Apify dropped; rivals through Firecrawl",
+   "class": "rule",
+   "grade": "partial",
+   "evidence": [
+    "packages/public-provider/tests/provider.test.ts",
+    "packages/public-provider/src/endpoints.ts"
+   ],
+   "fix": [
+    "Apify is gone and ScrapeCreators is tested. Nothing blocks",
+    "its return: add Apify to a dependency deny check."
+   ]
+  },
+  {
+   "id": "4bv",
+   "title": "Editing: Blender on rented machines",
+   "class": "rule",
+   "grade": "partial",
+   "evidence": [
+    "packages/edit/tests/blender.test.ts",
+    "packages/edit-remote/tests/remote.test.ts",
+    "packages/media-studio/tests/shot-runpod.test.ts"
+   ],
+   "fix": [
+    "Engine paths are tested. 'One real test per film type,",
+    "judged by the viewer' is not recorded: add a per-type proof",
+    "file check."
+   ]
+  },
+  {
+   "id": "4bw",
+   "title": "The lead builds nothing; workers do",
+   "class": "rule",
+   "grade": "text only",
+   "evidence": ["CLAUDE.md"],
+   "fix": [
+    "No .claude/settings.json exists. Add a PreToolUse hook that",
+    "blocks lead edits outside LEDGER, HANDOVER and briefs."
+   ]
+  },
+  {
+   "id": "4bx",
+   "title": "Each agent masters its step's platforms",
+   "class": "rule",
+   "grade": "partial",
+   "evidence": [
+    "skills/higgsfield/SKILL.md",
+    "skills/elevenlabs/SKILL.md",
+    "skills/blender/SKILL.md",
+    "org/packs.json"
+   ],
+   "fix": [
+    "The six packs exist and validate. Nothing ties a provider",
+    "adapter to a pack: test that each adapter has one."
+   ]
+  },
+  {
+   "id": "4by",
+   "title": "Every agent masters its job at the top",
+   "class": "rule",
+   "grade": "partial",
+   "evidence": [
+    "tools/skill-matrix.test.mjs",
+    "docs/standards/skill-matrix-app.md"
+   ],
+   "fix": [
+    "Matrix shape is tested. Whether the gaps closed is judged by",
+    "hand: link each row to an eval."
+   ]
+  },
+  {
+   "id": "4bz",
+   "title": "Up to 15 sub-sessions, checked every 5 min",
+   "class": "superseded",
+   "grade": "n/a",
+   "evidence": ["CLAUDE.md"],
+   "fix": [],
+   "supersededBy": "4fn",
+   "quote": ["Opus writes exams 2 and 3; up to 20 sessions"]
+  },
+  {
+   "id": "4ca",
+   "title": "Each agent compared with a 20-year senior",
+   "class": "fact",
+   "grade": "n/a",
+   "evidence": ["docs/assessment/"],
+   "fix": ["One-off assessment; results are filed."]
+  },
+  {
+   "id": "4cb",
+   "title": "The assessment may sit in the repository",
+   "class": "fact",
+   "grade": "n/a",
+   "evidence": ["docs/assessment/"],
+   "fix": ["A permission, not a rule of work."]
+  },
+  {
+   "id": "4cc",
+   "title": "The minimum bar is a senior capability list",
+   "class": "rule",
+   "grade": "partial",
+   "evidence": ["docs/assessment/bars/", "tools/skill-matrix.test.mjs"],
+   "fix": [
+    "28 bars for 31 agents: film-producer, logo-designer and",
+    "business-kit-designer have none. Add a test that every org",
+    "agent has docs/assessment/bars/<id>.md."
+   ]
+  },
+  {
+   "id": "4cd",
+   "title": "The lead writes to Higgsfield itself",
+   "class": "fact",
+   "grade": "n/a",
+   "evidence": ["skills/higgsfield/terms-and-ownership.md"],
+   "fix": ["Email sent; later corrected by 4ck."]
+  },
+  {
+   "id": "4ce",
+   "title": "Build the Gulf Arabic reader as an agent",
+   "class": "rule",
+   "grade": "enforced",
+   "evidence": [
+    "org/org.json",
+    "org/release-policy/gulf-reader.json",
+    "packages/engine/tests/marketing/arabic-ready.test.ts"
+   ],
+   "fix": []
+  },
+  {
+   "id": "4cf",
+   "title": "ScrapeCreators key on the free tier",
+   "class": "fact",
+   "grade": "n/a",
+   "evidence": [],
+   "fix": ["Key state. 'Free credits only on real work' is text."]
+  },
+  {
+   "id": "4cg",
+   "title": "The trial runs on the owner's own website",
+   "class": "rule",
+   "grade": "text only",
+   "evidence": [
+    "packages/marketing/tests/marketing/services/lesson-loop.test.ts"
+   ],
+   "fix": [
+    "Corrections can be filed, but nothing stops client work",
+    "before the build ends. Add a run-start gate on an owner-site",
+    "flag."
+   ]
+  },
+  {
+   "id": "4ch",
+   "title": "A costing agent; price is five times cost",
+   "class": "rule",
+   "grade": "partial",
+   "evidence": [
+    "packages/engine/tests/marketing/proposal.test.ts",
+    "packages/engine/src/marketing/proposal-price.ts",
+    "packages/contract/tests/marketing-product-ids.test.ts",
+    "skills/costing-analyst/SKILL.md"
+   ],
+   "fix": [
+    "Two price paths: marketingProposalPrice (5, tested, no",
+    "caller) and the plan multiplier setting (default 5). Wire",
+    "one and add a test that both agree."
+   ],
+   "proof": "P2"
+  },
+  {
+   "id": "4ci",
+   "title": "Three content packages, by frequency",
+   "class": "rule",
+   "grade": "partial",
+   "evidence": [
+    "packages/package-plan/tests/plan.test.ts",
+    "packages/social-chain/tests/make.test.ts",
+    "packages/contract/src/marketing-product-signup.ts"
+   ],
+   "fix": [
+    "9, 17 and 30 posts are tested in package-plan. The product",
+    "record takes any tier text (text 1 to 40). Make tier an enum",
+    "of three."
+   ]
+  },
+  {
+   "id": "4cj",
+   "title": "Paid services and commercial use",
+   "class": "rule",
+   "grade": "text only",
+   "evidence": [
+    "skills/higgsfield/terms-and-ownership.md",
+    "packages/media-gen/tests/route-guard.test.ts"
+   ],
+   "fix": [
+    "'Not cleared for client work' is a rule with no gate. Add a",
+    "cleared flag per provider and refuse client jobs without it.",
+    "Higgsfield is cleared by 4ck."
+   ]
+  },
+  {
+   "id": "4ck",
+   "title": "Confirm the app can serve a global brand",
+   "class": "fact",
+   "grade": "n/a",
+   "evidence": ["docs/assessment/enterprise/"],
+   "fix": ["Audit and rehearsal record."]
+  }
+ ]
+}

@@ -21,6 +21,7 @@ export const MARKETING_LIFECYCLE = {
     needs: [
       { artifact: "website-build", status: "signed-off" },
       { artifact: "qa-report", status: "signed-off" },
+      { artifact: "usage-report", status: "signed-off" },
     ],
     cadence: "once",
     clientApproval: "always",
@@ -595,6 +596,14 @@ export const MARKETING_LIFECYCLE = {
     clientApproval: "none",
     release: false,
     feeds: [],
+  },
+  "usage-report": {
+    stage: "operations",
+    needs: [],
+    cadence: "on-event",
+    clientApproval: "none",
+    release: false,
+    feeds: ["website-launch"],
   },
   "ops-review": {
     stage: "operations",
@@ -1655,6 +1664,7 @@ export const MARKETING_ORDER = {
   operations: [
     "escalation",
     "sop",
+    "usage-report",
     "ops-review",
     "agency-scorecard",
     "meeting-notes",

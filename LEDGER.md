@@ -6025,9 +6025,148 @@ The owner's words are in
   generation will depend on where the pictures will be used and how
   many element is animated".
 - **Decided**: amends 4kt. First, five distinct concepts for the
-  landing page, one hero picture each (the owner's R1 picture counts
-  as one of the five; owner: "the concept is basically for the
-  landing page"). The creative director approves one. Only then is the
-  rest planned: the picture list follows where each picture is used
-  on the page and how many elements move (each moving element gets
-  its own layer, made by edits on the same base so they line up).
+  landing page, one hero picture each (owner: "the concept is
+  basically for the landing page"; asked "4? why not 5?", so five new
+  concepts; the owner's R1 picture is ranked beside them as the
+  benchmark, not counted as one). The creative director approves
+  one. Only then is the rest planned: the picture list follows where
+  each picture is used on the page and how many elements move (each
+  moving element gets its own layer, made by edits on the same base
+  so they line up).
+- **Owner, same day**: "i need new concepts. it doesnt have to follow what i
+  shared", "otherwise i cant test the creativity". The five concepts are free
+  in idea, style, palette and light; the owner's pictures are only a bar for
+  finish in the ranking, never a style to copy (this narrows 4kn).
+
+### 4kv. Client concept pictures carry a watermark (owner, 16 Dec)
+
+- **Owner**: "later for customers, when we generated these pictures
+  for concept, we will add a water mark so they dont download them
+  and use them somewhere else".
+- **Decided**: every concept picture shown to a client (and every
+  other picture shown before it is paid for and approved) is a
+  watermarked preview: a visible repeated "MubinFlow · Concept
+  preview" mark across the picture in English and Arabic, at reduced
+  size (longest side 1600 px), with no clean copy sent. The clean
+  original stays in the job's folder and is released only when the
+  order is paid and the picture approved. Our own site's pictures
+  carry no watermark.
+- **Owner, same day**: "those water mark should be done in a very
+  smart way so that they cant just use a simple water mark removal
+  and remove them. and if we can keep them un downloadable as well".
+- **Decided**: no mark is impossible to remove and no page shown on a
+  screen is impossible to capture, so the aim is to make reuse not
+  worth it and leaks traceable. (1) The visible mark covers the whole
+  picture, crosses the subject, and varies per copy (angle, spacing,
+  offset, size), so a remover has no single pattern to learn; it
+  carries the client and job number. (2) An invisible mark with the
+  client and job number is hidden in every preview, so a leaked copy
+  names its source. (3) Previews are small and slightly degraded. (4)
+  The client sees previews in a viewer, never as a plain file: no
+  direct link, links that expire, no right-click or drag save, the
+  picture drawn in tiles. Screenshots stay possible; the marks are
+  what protects.
+
+### 4kw. Search work adds AEO, AIO and SXO (owner, 16 Dec)
+
+- **Owner**: "also for the seo and geo. i think we need to add AEO,
+  AIO and SXO".
+- **Decided**: the search service covers five strands, each with its
+  own checks, deliverable sections and report lines: SEO (ranking in
+  search results), GEO (being cited by generative assistants), AEO
+  (being the direct answer: featured snippets, people-also-ask, voice
+  and assistant answers), AIO (being included in search engines' own
+  generated answers, such as Google's AI Overviews and AI Mode) and
+  SXO (search experience: the page a searcher lands on answers the
+  intent, loads fast, reads well on a phone and leads to the next
+  step). Internal names may use the acronyms; client-facing words on
+  our own site follow 4kl (no "AI"), so the strands are described in
+  plain words there. No ranking, citation or inclusion is promised.
+
+### 4kx. No more pictures until the concept fault is fixed (owner, 16 Dec)
+
+- **Owner**: "wait before we generate more. i am sure there is a major
+  problem in the workflow or knowledge. how did we end up with these?"
+- **Decided**: picture spend is paused. Cause found: concepts were
+  checked for difference only, never for fit, before money was
+  spent; the sector knowledge (software: show the real product) was
+  in the creative director's pack but not loaded; the creative
+  director's request for a product-screen concept was not acted on;
+  and the brief's demand for five different media left room for at
+  most one right answer. The fix goes into the code: a fit gate per
+  concept, at least three product-led concepts for software, binding
+  creative-director feedback, distinctness on idea and composition
+  (not medium), and a cheap sketch round before full pictures.
+
+### 4ky. Our own site goes through our own chain (owner, 16 Dec)
+
+- **Owner**: "whoever made these concepts and designed these
+  definetely didnt [know] what is the project about".
+- **Decided**: true. The lifecycle needs a signed client brief,
+  research, strategy, brand and creative direction before any website
+  concept; our own site skipped all of it. MubinFlow is opened as
+  client zero with its own job folder, and the real agents make the
+  chain from the real product screens. The flow tool refuses a
+  concept without that chain for every job, ours included. Facts not
+  in the repo go to the owner as questions, never invented.
+
+### 4kz. Concepts are approved before any generation (owner, 16 Dec)
+
+- **Owner**: "the concepts themselves have to be checked. so we make
+  more than 5 ... the agent keeps preparing until he land with 5
+  approved concepts after rectifying whatever comments come in from
+  the creative director. and after that the generation can be
+  approved."
+- **Decided**: the maker writes more than five concepts. The
+  creative director reviews each one. The maker fixes or replaces
+  each one until five are approved, answering every comment. Only
+  then may any picture call run. The flow refuses a generation step
+  with fewer than five approved concepts.
+
+### 4la. Every paid call is recorded to final delivery (owner, 16 Dec)
+
+- **Owner**: "there should be someone recording the api usage
+  through the whole process all the way up to the final delivery."
+- **Decided**: every paid call goes through one metered gateway,
+  which writes it to the job's usage file. A failed call is recorded
+  too, with its cost marked unknown. A call with no job number, or
+  one over the job's cap, is refused. The operations manager is the
+  recorder: a usage report at each signed step and at delivery, and
+  no delivery without it.
+
+### 4lb. Rejected concepts feed the learning loop (owner, 16 Dec)
+
+- **Owner**: "rejected ones are kept for a reason. cause this will
+  assist the loop of learning for the app".
+- **Decided**: every concept the creative director rejects or
+  returns is kept in the job record and becomes a lesson candidate
+  in the existing learning loop (4dt): the concept, the comments,
+  what changed, why it failed. Once approved, lessons are shown to
+  the concept writer at the start of the next concept task and
+  cited. One client's lessons stay with that client. The sketch
+  round proposed under 4kx is dropped: it would breach 4db, and the
+  concept loop (4kz) is the filter before any picture.
+
+### 4lc. Owner rules must be enforced in the code (owner, 16 Dec)
+
+- **Owner**: "if such mistakes are happening then maybe you are not
+  fixing the code as per my instructions".
+- **Decided**: partly true. The coded flow held the rules, but the
+  lead ran our own site through hand-written briefs that skipped it.
+  From now on, no deliverable is made outside the coded flow, our
+  own site included (CLAUDE.md, Lead rule 8). Every ledger entry is
+  being audited: enforced by a failing test or check, partial, text
+  only, missing, or in conflict. The gaps found are then closed
+  with tests, and a map from each rule to its test is kept in
+  `org/ledger-map/`.
+
+### 4ld. The client sees the approved five before generation (owner, 16 Dec)
+
+- **Owner**: "I wanna see the final approved 5 before generation".
+- **Decided**: once the creative director has approved five
+  concepts, they are shown to the job's client before any picture
+  call. For our own site the client is the owner. Generation needs
+  the client's recorded go on exactly those five. The client's
+  comments return to the concept loop; a concept the client drops
+  is replaced through the loop and becomes a lesson (4lb). The
+  creative director still approves the pictures (4kq).

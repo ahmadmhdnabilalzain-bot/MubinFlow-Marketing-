@@ -151,6 +151,14 @@ Then do section B at once. Do not ask the owner anything these answer.
   flow in `org/` (`w-website-flow.md`), senior audits for words,
   build and visuals (`w-senior-audit-*.md`), copy review, creative
   director upgrade, site-v3 Blender build.
+- PR 48 merged to main 16 Dec (45d4876e): billing opens the job in
+  one transaction with the order; website scope from a paid website
+  order; ledger 4kl to 4ku (contact form, own legal pages, "smart"
+  not "AI", picture model first, five landing-page concepts, the
+  creative director approves, motion after pictures, the old site-v3
+  look retired). Running: w-hero-redo (five concepts), w-visual-flow
+  (the workflow in code, old rules removed). apps/web e2e browser
+  tests time out in the container; a worker to look at them later.
 - Merged 16 Dec: the site-v3 copy review
   (`docs/reviews/site-v3-copy-review.md`; owner approved its ten
   client lines, 4kj; G6 and G7 closed by 4kl: contact form, no

@@ -72,6 +72,7 @@ export const MARKETING_SERVICES = [
       "client-update",
       "escalation",
       "sop",
+      "usage-report",
       "meeting-notes",
     ],
   },
@@ -116,7 +117,7 @@ export const MARKETING_SERVICES = [
   },
   {
     id: "search-optimisation",
-    name: "SEO and GEO",
+    name: "Search (SEO, GEO, AEO, AIO, SXO)",
     available: false,
     artifacts: [
       "assessment-search",

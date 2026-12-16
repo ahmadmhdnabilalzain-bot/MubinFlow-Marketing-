@@ -47,7 +47,19 @@ then like a crawler, and say which you were.
 8. Choose the three opportunities the client would feel first: a
    visible change in the results page or on the site within weeks,
    not a report. Done when each has `canStart` set honestly.
-9. Fill `notAssessed` from the fixed list below, then add anything
+9. Write the Strands section: one line each for SEO, GEO, AEO, AIO and
+   SXO, with what you looked at, what it showed, the finding ids and
+   the report line. From outside, read: for GEO the robots rules for the
+   assistants' crawlers and the brand name across the site's own pages;
+   for AEO whether any page opens with a short direct answer
+   ([AEO](../frameworks/answer-engine-optimisation.md)); for AIO one
+   look at a head term for a generated answer and who is linked
+   ([AIO](../frameworks/ai-overviews-ai-mode.md)); for SXO the first
+   phone screen of a money page
+   ([SXO](../frameworks/search-experience-sxo.md)). What needs access
+   (prompt sets, Search Console AI report, field data) goes to
+   `notAssessed`. Done when all five lines exist.
+9b. Fill `notAssessed` from the fixed list below, then add anything
    else you could not judge. Done when each line says why and what
    would let it be judged.
 10. Run the [pre-handoff checklist](../checklists/pre-handoff.md) and

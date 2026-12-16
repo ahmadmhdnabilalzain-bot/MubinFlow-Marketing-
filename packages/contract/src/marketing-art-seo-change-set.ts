@@ -10,11 +10,13 @@ import {
 } from "./marketing-fields";
 import { marketingHasArabic } from "./marketing-fields-b5";
 import { marketingArtifact } from "./marketing-envelope";
+import { MarketingStrand } from "./marketing-strands";
 
 const ChangeId = z.string().regex(/^CR-\d{2}$/);
 
 const Change = z.strictObject({
   id: ChangeId,
+  strand: MarketingStrand,
   page: text(1, 200),
   change: text(1, 200),
   priority: z.number().int().min(1),
@@ -102,10 +104,20 @@ const Measurement = marketingSection({
   }
 });
 
+/** One strand the change set touches: its checks and its report line. */
+const StrandRow = z.strictObject({
+  strand: MarketingStrand,
+  changeIds: z.array(ChangeId).min(1),
+  checkBefore: text(1, 300),
+  checkAfter: text(1, 300),
+  reportLine: text(1, 300),
+});
+
 /** The body of the SEO change set, one key per template section. */
 export const MarketingSeoChangeSetBody = z.strictObject({
   scopeAndPurpose: Scope,
   changes: marketingTable(Change, { min: 1 }),
+  strands: marketingTable(StrandRow, { min: 1, max: 5 }),
   fieldChanges: marketingTable(Field, { min: 1 }),
   templateRules: Rules,
   redirects: z.union([
@@ -138,6 +150,26 @@ export const MarketingSeoChangeSet = marketingArtifact(
         path: ["body", "fieldChanges", i, "changeId"] });
     }
   });
+  const { strands } = doc.body;
+  const named = strands.map((r) => r.strand);
+  if (new Set(named).size !== named.length) {
+    ctx.addIssue({ code: "custom", path: ["body", "strands"],
+      message: "each strand appears once" });
+  }
+  changes.forEach((c, i) => {
+    const row = strands.find((r) => r.strand === c.strand);
+    if (row === undefined || !row.changeIds.includes(c.id)) {
+      ctx.addIssue({ code: "custom", path: ["body", "changes", i, "strand"],
+        message: "a strand row of Strands lists the change" });
+    }
+  });
+  strands.forEach((r, i) => r.changeIds.forEach((id, j) => {
+    if (!ids.includes(id)) {
+      ctx.addIssue({ code: "custom",
+        path: ["body", "strands", i, "changeIds", j],
+        message: "a change of the list" });
+    }
+  }));
   if (!Array.isArray(redirects)) return;
   const olds = new Set(redirects.map((r) => r.oldUrl));
   redirects.forEach((r, i) => {
@@ -153,6 +185,7 @@ export type MarketingSeoChangeSet = z.infer<typeof MarketingSeoChangeSet>;
 export const MARKETING_SEO_CHANGE_SET_SECTIONS = {
   "Scope and purpose": "scopeAndPurpose",
   "Changes": "changes",
+  "Strands": "strands",
   "Field changes": "fieldChanges",
   "Template rules": "templateRules",
   "Redirects": "redirects",

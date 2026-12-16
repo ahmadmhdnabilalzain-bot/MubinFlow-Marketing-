@@ -4,7 +4,8 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import {
-  FORMAT_NOTE, buildSystem, kitFiles, parseArgs, reviewFile, systemText,
+  FORMAT_NOTE, buildSystem, checkPremium, kitFiles, parseArgs,
+  premiumNote, premiumVerdict, reviewFile, systemText,
   wrapLong,
 } from "./gemini-review.mjs";
 
@@ -106,4 +107,46 @@ test("reviewFile ends with model, tokens and cost", () => {
     thoughtTokens: 0 }, "m", "0", ["skills/a.md", "skills/b.md"]);
   assert.match(g, /Files sent \(2\):\n- skills\/a\.md\n- skills\/b\.md\n/);
   assert.match(FORMAT_NOTE, /80 characters/);
+});
+
+test("parseArgs reads --refs apart from --media", () => {
+  const a = parseArgs(["--role", "r", "--task", "t", "--out", "o",
+    "--kit", "picture", "--media", "a.jpg", "--refs", "r1.png", "r2.png",
+    "r3.png"]);
+  assert.deepEqual(a.media, ["a.jpg"]);
+  assert.deepEqual(a.refs, ["r1.png", "r2.png", "r3.png"]);
+});
+
+test("kit picture needs 3 to 5 reference shots", () => {
+  assert.throws(() => checkPremium("picture", []), /needs 3 to 5/);
+  assert.throws(() => checkPremium("picture", ["a", "b"]), /got 2/);
+  assert.throws(() => checkPremium("picture", "abcdef".split("")),
+    /got 6/);
+  assert.equal(checkPremium("picture", ["a", "b", "c"]), true);
+  assert.equal(checkPremium("picture", "abcde".split("")), true);
+  assert.equal(checkPremium("web", []), false);
+  assert.throws(() => checkPremium("web", ["a"]), /belongs to kit/);
+});
+
+test("the premium note names the work and the references", () => {
+  const n = premiumNote(["d/w.png"], ["r/a.jpg", "r/b.jpg", "r/c.jpg"]);
+  assert.match(n, /first files are the work:\n- w\.png/);
+  assert.match(n, /- a\.jpg\n- b\.jpg\n- c\.jpg/);
+  assert.match(n, /Premium verdict <file name>: not premium/);
+  assert.match(n, /returned whatever else passes/);
+});
+
+test("a not-premium verdict, or none, returns the work", () => {
+  const work = ["x/one.png", "x/two.png"];
+  const ok = premiumVerdict("Notes.\nPremium verdict one.png: premium\n"
+    + "Premium verdict two.png: premium\n", work);
+  assert.equal(ok.returned, false);
+  const no = premiumVerdict("Premium verdict one.png: premium\n"
+    + "**Premium verdict two.png: not premium**\n", work);
+  assert.equal(no.returned, true);
+  assert.deepEqual(no.verdicts[1], ["two.png", "not premium"]);
+  const gap = premiumVerdict("Premium verdict one.png: premium\n", work);
+  assert.equal(gap.returned, true);
+  assert.deepEqual(gap.verdicts[1], ["two.png", "missing"]);
+  assert.equal(premiumVerdict("It is lovely.", work).returned, true);
 });

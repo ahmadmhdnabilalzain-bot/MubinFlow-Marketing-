@@ -1,0 +1,737 @@
+{
+ "currency": "USD",
+ "unit": "micros",
+ "rows": {
+  "elevenlabs/dubbing_v1": {
+   "micros": 500000,
+   "unit": "minute",
+   "readAt": "2026-12-11"
+  },
+  "elevenlabs/dubbing_v1_watermark": {
+   "micros": 330000,
+   "unit": "minute",
+   "readAt": "2026-12-11"
+  },
+  "elevenlabs/dubbing_v2": {
+   "micros": 2200000,
+   "unit": "minute",
+   "readAt": "2026-12-11"
+  },
+  "elevenlabs/eleven_text_to_sound_v3": {
+   "micros": 120000,
+   "unit": "minute",
+   "readAt": "2026-12-06"
+  },
+  "elevenlabs/eleven_v4": {
+   "micros": 80,
+   "unit": "character",
+   "readAt": "2026-12-06"
+  },
+  "elevenlabs/eleven_v4_turbo": {
+   "micros": 40,
+   "unit": "character",
+   "readAt": "2026-12-06"
+  },
+  "elevenlabs/music": {
+   "micros": 150000,
+   "unit": "minute",
+   "readAt": "2026-12-06"
+  },
+  "elevenlabs/voice_changer": {
+   "micros": 120000,
+   "unit": "minute",
+   "readAt": "2026-12-11"
+  },
+  "elevenlabs/voice_isolation": {
+   "micros": 120000,
+   "unit": "minute",
+   "readAt": "2026-12-11"
+  },
+  "fal/alibaba/happy-wan/text-to-video": {
+   "micros": 100000,
+   "unit": "second",
+   "readAt": "2026-12-06"
+  },
+  "fal/alibaba/wan-3.0-prime/image-to-video": {
+   "micros": 140000,
+   "unit": "second",
+   "readAt": "2026-12-06"
+  },
+  "fal/alibaba/wan-3.0-prime/text-to-video": {
+   "micros": 140000,
+   "unit": "second",
+   "readAt": "2026-12-06"
+  },
+  "fal/alibaba/wan-3.0/image-to-video": {
+   "micros": 100000,
+   "unit": "second",
+   "readAt": "2026-12-06"
+  },
+  "fal/alibaba/wan-3.0/text-to-video": {
+   "micros": 100000,
+   "unit": "second",
+   "readAt": "2026-12-06"
+  },
+  "fal/bria/video/background-removal": {
+   "micros": 140000,
+   "unit": "second",
+   "readAt": "2026-12-06"
+  },
+  "fal/bytedance/seedance-2.0/fast/text-to-video": {
+   "micros": 241900,
+   "unit": "second",
+   "readAt": "2026-12-06"
+  },
+  "fal/bytedance/seedance-2.0/text-to-video": {
+   "micros": 303400,
+   "unit": "second",
+   "readAt": "2026-12-06"
+  },
+  "fal/bytedance/seedance-2.5/flash/text-to-video": {
+   "micros": 302400,
+   "unit": "second",
+   "readAt": "2026-12-06"
+  },
+  "fal/bytedance/seedance-2.5/image-to-video": {
+   "micros": 473000,
+   "unit": "second",
+   "readAt": "2026-12-06"
+  },
+  "fal/bytedance/seedance-2.5/reference-to-video": {
+   "micros": 473000,
+   "unit": "second",
+   "readAt": "2026-12-06"
+  },
+  "fal/bytedance/seedance-2.5/us/text-to-video": {
+   "micros": 473000,
+   "unit": "second",
+   "readAt": "2026-12-06"
+  },
+  "fal/bytedance/seedream/v5.5/text-to-image": {
+   "micros": 30000,
+   "unit": "picture",
+   "readAt": "2026-12-06"
+  },
+  "fal/fal-ai/bria/background/remove": {
+   "micros": 18000,
+   "unit": "picture",
+   "readAt": "2026-12-06"
+  },
+  "fal/fal-ai/kling-video/v3/pro/text-to-video": {
+   "micros": 168000,
+   "unit": "second",
+   "readAt": "2026-12-06"
+  },
+  "fal/fal-ai/seedvr/upscale/video": {
+   "micros": 1000,
+   "unit": "megapixel of film (width x height x frames)",
+   "readAt": "2026-12-06"
+  },
+  "fal/fal-ai/sync-lipsync/v2": {
+   "micros": 50000,
+   "unit": "second",
+   "readAt": "2026-12-06"
+  },
+  "fal/fal-ai/sync-lipsync/v3/image-to-video": {
+   "micros": 133300,
+   "unit": "second",
+   "readAt": "2026-12-06"
+  },
+  "fal/fal-ai/veo3.1": {
+   "micros": 400000,
+   "unit": "second",
+   "readAt": "2026-12-06"
+  },
+  "fal/fal-ai/veo3.1/fast": {
+   "micros": 150000,
+   "unit": "second",
+   "readAt": "2026-12-06"
+  },
+  "fal/fal-ai/veo3.1/lite": {
+   "micros": 50000,
+   "unit": "second",
+   "readAt": "2026-12-06"
+  },
+  "fal/google/nano-banana-3:in": {
+   "micros": 1.764,
+   "unit": "input token",
+   "readAt": "2026-12-06"
+  },
+  "fal/google/nano-banana-3:out-image": {
+   "micros": 35.294,
+   "unit": "image output token",
+   "readAt": "2026-12-06"
+  },
+  "fal/google/nano-banana-3:out-text": {
+   "micros": 8.823,
+   "unit": "text or thinking token",
+   "readAt": "2026-12-06"
+  },
+  "fal/kling/v4/text-to-video": {
+   "micros": 157000,
+   "unit": "second",
+   "readAt": "2026-12-06"
+  },
+  "fal/minimax/h3-max/text-to-video": {
+   "micros": 80000,
+   "unit": "second",
+   "readAt": "2026-12-06"
+  },
+  "google/gemini-3.8-flash:in": {
+   "micros": 1.5,
+   "unit": "input token",
+   "readAt": "2026-12-16"
+  },
+  "google/gemini-3.8-flash:out": {
+   "micros": 7.5,
+   "unit": "output token",
+   "readAt": "2026-12-16"
+  },
+  "google/gemini-4-carbon:in": {
+   "micros": 4,
+   "unit": "input token",
+   "readAt": "2026-12-16"
+  },
+  "google/gemini-4-carbon:out": {
+   "micros": 20,
+   "unit": "output token",
+   "readAt": "2026-12-16"
+  },
+  "google/gemini-4-neon:in": {
+   "micros": 3,
+   "unit": "input token",
+   "readAt": "2026-12-16"
+  },
+  "google/gemini-4-neon:out": {
+   "micros": 15,
+   "unit": "output token",
+   "readAt": "2026-12-16"
+  },
+  "google/nano-banana-2.1:in": {
+   "micros": 1.5,
+   "unit": "input token",
+   "readAt": "2026-12-16"
+  },
+  "google/nano-banana-2.1:out-image": {
+   "micros": 30,
+   "unit": "image token",
+   "readAt": "2026-12-16"
+  },
+  "google/nano-banana-2.1:out-text": {
+   "micros": 7.5,
+   "unit": "text or thinking token",
+   "readAt": "2026-12-16"
+  },
+  "google/nano-banana-3:in": {
+   "micros": 1.5,
+   "unit": "input token",
+   "readAt": "2026-12-16"
+  },
+  "google/nano-banana-3:out-image": {
+   "micros": 30,
+   "unit": "image token",
+   "readAt": "2026-12-16"
+  },
+  "google/nano-banana-3:out-text": {
+   "micros": 7.5,
+   "unit": "text or thinking token",
+   "readAt": "2026-12-16"
+  },
+  "google/omni-1.2-flash:in": {
+   "micros": 1.5,
+   "unit": "input token",
+   "readAt": "2026-12-06"
+  },
+  "google/omni-1.2-flash:out-text": {
+   "micros": 9,
+   "unit": "text or thinking token",
+   "readAt": "2026-12-06"
+  },
+  "google/omni-1.2-flash:out-video": {
+   "micros": 12,
+   "unit": "video token",
+   "readAt": "2026-12-06"
+  },
+  "google/veo-3.1-fast:video-audio-1080p": {
+   "micros": 120000,
+   "unit": "count",
+   "readAt": "2026-12-11"
+  },
+  "google/veo-3.1-fast:video-audio-720p": {
+   "micros": 100000,
+   "unit": "count",
+   "readAt": "2026-12-11"
+  },
+  "google/veo-3.1-lite:video-audio-720p": {
+   "micros": 50000,
+   "unit": "count",
+   "readAt": "2026-12-11"
+  },
+  "google/veo-3.1:video-audio-4k": {
+   "micros": 600000,
+   "unit": "count",
+   "readAt": "2026-12-11"
+  },
+  "google/veo-3.1:video-audio-720p": {
+   "micros": 400000,
+   "unit": "count",
+   "readAt": "2026-12-11"
+  },
+  "higgsfield/alibaba/happy-horse/image-to-video": {
+   "micros": 140000,
+   "unit": "second",
+   "readAt": "2026-12-06",
+   "floor": true
+  },
+  "higgsfield/alibaba/happy-horse/reference-to-video": {
+   "micros": 140000,
+   "unit": "second",
+   "readAt": "2026-12-06",
+   "floor": true
+  },
+  "higgsfield/alibaba/happy-horse/text-to-video": {
+   "micros": 140000,
+   "unit": "second",
+   "readAt": "2026-12-06",
+   "floor": true
+  },
+  "higgsfield/alibaba/happy-horse/v1.1/image-to-video": {
+   "micros": 140000,
+   "unit": "second",
+   "readAt": "2026-12-06",
+   "floor": true
+  },
+  "higgsfield/alibaba/happy-horse/v1.1/reference-to-video": {
+   "micros": 140000,
+   "unit": "second",
+   "readAt": "2026-12-06",
+   "floor": true
+  },
+  "higgsfield/alibaba/happy-horse/v1.1/text-to-video": {
+   "micros": 140000,
+   "unit": "second",
+   "readAt": "2026-12-06",
+   "floor": true
+  },
+  "higgsfield/alibaba/happy-wan-prime/text-to-video": {
+   "micros": 68000,
+   "unit": "second",
+   "readAt": "2026-12-06",
+   "floor": true
+  },
+  "higgsfield/alibaba/happy-wan/text-to-video": {
+   "micros": 50000,
+   "unit": "second",
+   "readAt": "2026-12-06",
+   "floor": true
+  },
+  "higgsfield/alibaba/qwen-image-3/edit": {
+   "micros": 40000,
+   "unit": "picture",
+   "readAt": "2026-12-06",
+   "floor": true
+  },
+  "higgsfield/alibaba/qwen-image-3/text-to-image": {
+   "micros": 40000,
+   "unit": "picture",
+   "readAt": "2026-12-06",
+   "floor": true
+  },
+  "higgsfield/alibaba/wan-3.0-prime/image-to-video": {
+   "micros": 51000,
+   "unit": "second",
+   "readAt": "2026-12-06",
+   "floor": true
+  },
+  "higgsfield/alibaba/wan-3.0-prime/reference-to-video": {
+   "micros": 51000,
+   "unit": "second",
+   "readAt": "2026-12-06",
+   "floor": true
+  },
+  "higgsfield/alibaba/wan-3.0-prime/text-to-video": {
+   "micros": 51000,
+   "unit": "second",
+   "readAt": "2026-12-06",
+   "floor": true
+  },
+  "higgsfield/alibaba/wan-3.0/image-to-video": {
+   "micros": 37500,
+   "unit": "second",
+   "readAt": "2026-12-06",
+   "floor": true
+  },
+  "higgsfield/alibaba/wan-3.0/reference-to-video": {
+   "micros": 37500,
+   "unit": "second",
+   "readAt": "2026-12-06",
+   "floor": true
+  },
+  "higgsfield/alibaba/wan-3.0/text-to-video": {
+   "micros": 37500,
+   "unit": "second",
+   "readAt": "2026-12-06",
+   "floor": true
+  },
+  "higgsfield/bytedance/seedance-2.0/image-to-video": {
+   "micros": 80400,
+   "unit": "second",
+   "readAt": "2026-12-06",
+   "floor": true
+  },
+  "higgsfield/bytedance/seedance-2.0/reference-to-video": {
+   "micros": 80400,
+   "unit": "second",
+   "readAt": "2026-12-06",
+   "floor": true
+  },
+  "higgsfield/bytedance/seedance-2.0/text-to-video": {
+   "micros": 80400,
+   "unit": "second",
+   "readAt": "2026-12-06",
+   "floor": true
+  },
+  "higgsfield/bytedance/seedance-2.5/image-to-video": {
+   "micros": 117700,
+   "unit": "second",
+   "readAt": "2026-12-06",
+   "floor": true
+  },
+  "higgsfield/bytedance/seedance-2.5/reference-to-video": {
+   "micros": 117700,
+   "unit": "second",
+   "readAt": "2026-12-06",
+   "floor": true
+  },
+  "higgsfield/bytedance/seedance-2.5/text-to-video": {
+   "micros": 117700,
+   "unit": "second",
+   "readAt": "2026-12-06",
+   "floor": true
+  },
+  "higgsfield/bytedance/seedance-2.5/video-edit": {
+   "micros": 117700,
+   "unit": "second",
+   "readAt": "2026-12-06",
+   "floor": true
+  },
+  "higgsfield/bytedance/seedance-2.5/video-extend": {
+   "micros": 117700,
+   "unit": "second",
+   "readAt": "2026-12-06",
+   "floor": true
+  },
+  "higgsfield/higgsfield-ai/soul/standard": {
+   "micros": 93800,
+   "unit": "picture",
+   "readAt": "2026-12-06",
+   "floor": true
+  },
+  "higgsfield/higgsfield-ai/soul/v2/standard": {
+   "micros": 3200,
+   "unit": "picture",
+   "readAt": "2026-12-06",
+   "floor": true
+  },
+  "higgsfield/higgsfield/ads-studio/v1.0": {
+   "micros": 84000,
+   "unit": "picture",
+   "readAt": "2026-12-06",
+   "floor": true
+  },
+  "higgsfield/higgsfield/cinema-studio/4.0": {
+   "micros": 205700,
+   "unit": "second",
+   "readAt": "2026-12-06",
+   "floor": true
+  },
+  "higgsfield/higgsfield/genjutsu/motion-transfer/v1.0": {
+   "micros": 318000,
+   "unit": "second",
+   "readAt": "2026-12-06",
+   "floor": true
+  },
+  "higgsfield/higgsfield/genjutsu/object-swap/v1.0": {
+   "micros": 318000,
+   "unit": "second",
+   "readAt": "2026-12-06",
+   "floor": true
+  },
+  "higgsfield/higgsfield/genjutsu/restyle/v1.0": {
+   "micros": 318000,
+   "unit": "second",
+   "readAt": "2026-12-06",
+   "floor": true
+  },
+  "higgsfield/ideogram/v4.0": {
+   "micros": 30000,
+   "unit": "picture",
+   "readAt": "2026-12-06"
+  },
+  "higgsfield/kling-video/o3/first-last-frame": {
+   "micros": 68300,
+   "unit": "second",
+   "readAt": "2026-12-06",
+   "floor": true
+  },
+  "higgsfield/kling-video/o3/image-reference": {
+   "micros": 68300,
+   "unit": "second",
+   "readAt": "2026-12-06",
+   "floor": true
+  },
+  "higgsfield/kling-video/o3/video-edit": {
+   "micros": 68300,
+   "unit": "second",
+   "readAt": "2026-12-06",
+   "floor": true
+  },
+  "higgsfield/kling-video/o3/video-reference": {
+   "micros": 68300,
+   "unit": "second",
+   "readAt": "2026-12-06",
+   "floor": true
+  },
+  "higgsfield/kling-video/omni/first-last-frame": {
+   "micros": 63200,
+   "unit": "second",
+   "readAt": "2026-12-06",
+   "floor": true
+  },
+  "higgsfield/kling-video/omni/image-reference": {
+   "micros": 63200,
+   "unit": "second",
+   "readAt": "2026-12-06",
+   "floor": true
+  },
+  "higgsfield/kling-video/omni/video-edit": {
+   "micros": 63200,
+   "unit": "second",
+   "readAt": "2026-12-06",
+   "floor": true
+  },
+  "higgsfield/kling-video/omni/video-reference": {
+   "micros": 63200,
+   "unit": "second",
+   "readAt": "2026-12-06",
+   "floor": true
+  },
+  "higgsfield/kling-video/v2.5-turbo/pro/image-to-video": {
+   "micros": 31500,
+   "unit": "second",
+   "readAt": "2026-12-06",
+   "floor": true
+  },
+  "higgsfield/kling-video/v2.5-turbo/pro/text-to-video": {
+   "micros": 31500,
+   "unit": "second",
+   "readAt": "2026-12-06",
+   "floor": true
+  },
+  "higgsfield/kling-video/v2.5-turbo/standard/image-to-video": {
+   "micros": 31500,
+   "unit": "second",
+   "readAt": "2026-12-06"
+  },
+  "higgsfield/kling-video/v2.6/pro/image-to-video": {
+   "micros": 66600,
+   "unit": "second",
+   "readAt": "2026-12-06",
+   "floor": true
+  },
+  "higgsfield/kling-video/v2.6/pro/text-to-video": {
+   "micros": 66600,
+   "unit": "second",
+   "readAt": "2026-12-06",
+   "floor": true
+  },
+  "higgsfield/kling-video/v3.0/4k/image-to-video": {
+   "micros": 71400,
+   "unit": "second",
+   "readAt": "2026-12-06",
+   "floor": true
+  },
+  "higgsfield/kling-video/v3.0/4k/text-to-video": {
+   "micros": 71400,
+   "unit": "second",
+   "readAt": "2026-12-06",
+   "floor": true
+  },
+  "higgsfield/kling-video/v3.0/pro/image-to-video": {
+   "micros": 71400,
+   "unit": "second",
+   "readAt": "2026-12-06",
+   "floor": true
+  },
+  "higgsfield/kling-video/v3.0/pro/text-to-video": {
+   "micros": 71400,
+   "unit": "second",
+   "readAt": "2026-12-06",
+   "floor": true
+  },
+  "higgsfield/kling-video/v3.0/std/image-to-video": {
+   "micros": 71400,
+   "unit": "second",
+   "readAt": "2026-12-06",
+   "floor": true
+  },
+  "higgsfield/kling-video/v3.0/std/text-to-video": {
+   "micros": 71400,
+   "unit": "second",
+   "readAt": "2026-12-06",
+   "floor": true
+  },
+  "higgsfield/lightricks/ltx-2.5/image-to-video/fast": {
+   "micros": 90000,
+   "unit": "second",
+   "readAt": "2026-12-06",
+   "floor": true
+  },
+  "higgsfield/lightricks/ltx-2.5/image-to-video/pro": {
+   "micros": 120000,
+   "unit": "second",
+   "readAt": "2026-12-06",
+   "floor": true
+  },
+  "higgsfield/lightricks/ltx-2.5/text-to-video/fast": {
+   "micros": 90000,
+   "unit": "second",
+   "readAt": "2026-12-06",
+   "floor": true
+  },
+  "higgsfield/lightricks/ltx-2.5/text-to-video/pro": {
+   "micros": 120000,
+   "unit": "second",
+   "readAt": "2026-12-06",
+   "floor": true
+  },
+  "higgsfield/marketing-studio/image": {
+   "micros": 16200,
+   "unit": "picture",
+   "readAt": "2026-12-06",
+   "floor": true
+  },
+  "higgsfield/marketing-studio/image/flare": {
+   "micros": 16200,
+   "unit": "picture",
+   "readAt": "2026-12-06",
+   "floor": true
+  },
+  "higgsfield/marketing-studio/image/sunburst": {
+   "micros": 16200,
+   "unit": "picture",
+   "readAt": "2026-12-06",
+   "floor": true
+  },
+  "higgsfield/minimax/hailuo-2.3/standard/image-to-video": {
+   "micros": 46700,
+   "unit": "second",
+   "readAt": "2026-12-06",
+   "floor": true
+  },
+  "higgsfield/minimax/hailuo-2.3/standard/text-to-video": {
+   "micros": 46700,
+   "unit": "second",
+   "readAt": "2026-12-06",
+   "floor": true
+  },
+  "higgsfield/pixverse/v6/image-to-video": {
+   "micros": 25000,
+   "unit": "second",
+   "readAt": "2026-12-06",
+   "floor": true
+  },
+  "higgsfield/pixverse/v6/text-to-video": {
+   "micros": 25000,
+   "unit": "second",
+   "readAt": "2026-12-06",
+   "floor": true
+  },
+  "higgsfield/recraft/v4.1/pro/text-to-image": {
+   "micros": 35000,
+   "unit": "picture",
+   "readAt": "2026-12-06",
+   "floor": true
+  },
+  "higgsfield/recraft/v4.1/text-to-image": {
+   "micros": 35000,
+   "unit": "picture",
+   "readAt": "2026-12-06"
+  },
+  "higgsfield/recraft/v4.1/utility/pro/text-to-image": {
+   "micros": 35000,
+   "unit": "picture",
+   "readAt": "2026-12-06",
+   "floor": true
+  },
+  "higgsfield/recraft/v4.1/utility/text-to-image": {
+   "micros": 35000,
+   "unit": "picture",
+   "readAt": "2026-12-06",
+   "floor": true
+  },
+  "higgsfield/wan/v2.6/image-to-video": {
+   "micros": 75200,
+   "unit": "second",
+   "readAt": "2026-12-06",
+   "floor": true
+  },
+  "higgsfield/wan/v2.6/reference-to-video": {
+   "micros": 75200,
+   "unit": "second",
+   "readAt": "2026-12-06",
+   "floor": true
+  },
+  "higgsfield/wan/v2.6/text-to-video": {
+   "micros": 75200,
+   "unit": "second",
+   "readAt": "2026-12-06",
+   "floor": true
+  },
+  "higgsfield/wan/v2.7/image-to-video": {
+   "micros": 75000,
+   "unit": "second",
+   "readAt": "2026-12-06",
+   "floor": true
+  },
+  "higgsfield/wan/v2.7/reference-to-video": {
+   "micros": 75000,
+   "unit": "second",
+   "readAt": "2026-12-06",
+   "floor": true
+  },
+  "higgsfield/wan/v2.7/text-to-video": {
+   "micros": 75000,
+   "unit": "second",
+   "readAt": "2026-12-06",
+   "floor": true
+  },
+  "higgsfield/xai/grok-imagine-image-2.0": {
+   "micros": 40000,
+   "unit": "picture",
+   "readAt": "2026-12-06",
+   "floor": true
+  },
+  "higgsfield/xai/grok-imagine-video/v1.5/reference-to-video": {
+   "micros": 80000,
+   "unit": "second",
+   "readAt": "2026-12-06",
+   "floor": true
+  },
+  "higgsfield/z-image/turbo": {
+   "micros": 15000,
+   "unit": "picture",
+   "readAt": "2026-12-06"
+  },
+  "runpod/serverless:gpu-24gb-pro-second": {
+   "micros": 372.22222222222223,
+   "unit": "second of a 24 GB PRO serverless GPU (RTX 4090 class)",
+   "readAt": "2026-12-14"
+  },
+  "runpod/serverless:gpu-24gb-second": {
+   "micros": 208.33333333333334,
+   "unit": "second of a 24 GB serverless GPU (L4, A5000, 3090)",
+   "readAt": "2026-12-10"
+  }
+ }
+}

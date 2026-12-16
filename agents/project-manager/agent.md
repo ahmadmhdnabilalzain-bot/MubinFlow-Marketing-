@@ -65,16 +65,16 @@ tools:
       website-motion,website-build,website-launch,lifecycle-map,email-campaign,
       optimisation-plan,learning-log,performance-dashboard,performance-report,
       social-report,ranking-report,paid-report,lifecycle-report,client-report,
-      effectiveness-case,client-update,account-plan,escalation,ops-review,sop,
-      agency-scorecard,service-plan,service-update,logo-brief,logo-routes,
-      business-kit,meeting-notes]},version: &s4 {type: integer,minimum: 1,
-      maximum: 9007199254740991},part:{type: object,properties:{kind:{type:
-      string,enum:[sections,reviews,ledger,answers,openItems,handOff,effort,
-      capacity,hot-list]},names:{minItems: 1,maxItems: 20,type: array,items:
-      &s5 {type: string,pattern: "^[A-Za-z][A-Za-z0-9_]{0,59}$"}},by: &s6 {type:
-      string,enum:[managing-director,account-manager,client-onboarding,
-      marketing-strategist,project-manager,operations-manager,creative-director,
-      copywriter,graphic-designer,arabic-editor,gulf-reader,
+      effectiveness-case,client-update,account-plan,escalation,ops-review,
+      usage-report,sop,agency-scorecard,service-plan,service-update,logo-brief,
+      logo-routes,business-kit,meeting-notes]},version: &s4 {type: integer,
+      minimum: 1,maximum: 9007199254740991},part:{type: object,properties:{kind:
+      {type: string,enum:[sections,reviews,ledger,answers,openItems,handOff,
+      effort,capacity,hot-list]},names:{minItems: 1,maxItems: 20,type: array,
+      items: &s5 {type: string,pattern: "^[A-Za-z][A-Za-z0-9_]{0,59}$"}},by:
+      &s6 {type: string,enum:[managing-director,account-manager,
+      client-onboarding,marketing-strategist,project-manager,operations-manager,
+      creative-director,copywriter,graphic-designer,arabic-editor,gulf-reader,
       social-media-manager,performance-lead,seo-specialist,ppc-specialist,
       cro-specialist,crm-email-specialist,costing-analyst,web-developer,
       marketing-analyst,generation-specialist,film-producer,film-editor,
@@ -840,7 +840,8 @@ For every task:
   - reviewed by: none
   - signed off by: `operations-manager`
   - client approval: always
-  - needs first: `website-build` (signed-off); `qa-report` (signed-off)
+  - needs first: `website-build` (signed-off); `qa-report` (signed-off);
+    `usage-report` (signed-off)
   - hands off to: `account-manager`, `web-developer`, `seo-specialist`,
     `marketing-analyst`, `performance-lead` (one Hand-off row for each, and no
     other; the signer and reviewers are reached by the sign-off route, not a
@@ -885,7 +886,7 @@ For every task:
   `cost-model`, `marketing-strategy`, `roadmap-90d`, `content-pillars`,
   `project-plan`, `work-request`, `change-order`, `content-calendar`,
   `qa-report`, `website-build`, `optimisation-plan`, `client-update`,
-  `ops-review`, `sop`, `meeting-notes`.
+  `ops-review`, `usage-report`, `sop`, `meeting-notes`.
 - You review: none.
 - You sign off: none.
 - You approve: none.

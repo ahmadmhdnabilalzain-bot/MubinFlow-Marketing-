@@ -1290,6 +1290,23 @@
       "signOff": "managing-director"
     },
     {
+      "id": "usage-report",
+      "name": "Usage report: what a job's paid calls cost",
+      "stage": "operations",
+      "inProduct": true,
+      "producer": "operations-manager",
+      "consumers": [
+        "managing-director",
+        "project-manager",
+        "costing-analyst",
+        "account-manager"
+      ],
+      "reviewers": [
+        "quality-reviewer"
+      ],
+      "signOff": "managing-director"
+    },
+    {
       "id": "sop",
       "name": "Standard operating procedure",
       "stage": "operations",

@@ -18,8 +18,25 @@ describe("the nine assessments", () => {
 });
 
 const good = loadFixture("assessment-search");
+const { strands: _strands, ...sharedBody } = good.body;
 const bodyPath = (p: string, v: unknown) =>
-  firstIssuePath(MarketingAssessmentBody, withPath(good.body, p, v));
+  firstIssuePath(MarketingAssessmentBody, withPath(sharedBody, p, v));
+
+describe("the search assessment's strands", () => {
+  const path = (p: string, v: unknown) => firstIssuePath(
+    marketingSchemaFor("assessment-search") as any, withPath(good, p, v));
+  it("needs the five strands, one row each", () => {
+    expect(path("body.strands.4.strand", "SEO")).toBe("body.strands");
+  });
+  it("refuses a strand row citing no finding", () => {
+    expect(path("body.strands.0.findings", ["zzz"]))
+      .toBe("body.strands.0.findings.0");
+  });
+  it("refuses a report line that promises a result", () => {
+    expect(path("body.strands.0.reportLine", "We guarantee page one."))
+      .toBe("body.strands.0.reportLine");
+  });
+});
 
 describe("an assessment body", () => {
   it("needs three findings", () => {

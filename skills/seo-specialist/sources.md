@@ -1,3 +1,77 @@
+## S46130
+- title: Google's guide to optimizing for generative AI features on Google
+  Search
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: AI features rest on core ranking; retrieval-augmented generation
+  and query fan-out; page indexed and snippet-eligible and included in the
+  Search generative AI control; no llms.txt, chunking, rewriting for AI,
+  inauthentic mentions or special schema needed; separate pages per fan-out
+  variant risk scaled content abuse; Search Console Generative AI report
+  and Insights report (query groups, impression share)
+
+## S46131
+- title: Attribution and factuality in Search generative AI features
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/fundamentals/gen-ai-attribution-factuality
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: sources come from ranked index results plus related searches,
+  then grounding and corroboration, then display; no answer shown where it
+  could be unsafe or lacks reliable consensus (for example sensitive
+  topics, thin breaking news); fix a page's wording on the page, send
+  feedback for a wrong attribution; do not change a page date without a
+  real change
+
+## S46132
+- title: Control how your content is used for generative AI at Google
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/fundamentals/gen-ai-controls
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: separate controls: Search generative AI control in Search
+  Console, Google-Extended in robots.txt, GoogleOther, nosnippet and
+  max-snippet, noindex; the Search control does not affect model training
+  and is not a ranking signal
+
+## S46133
+- title: Featured snippets and your website (re-read)
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/featured-snippets
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: a page cannot be marked as a featured snippet; Google's systems
+  choose; a click scrolls to the quoted section; related questions group
+  (People Also Ask) shows a featured snippet when a question is opened; no
+  published minimum length
+
+## S46134
+- title: Speakable (BETA) schema markup
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/structured-data/speakable
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: speakable marks article sections for text-to-speech on Google
+  Assistant devices for topical news queries; beta; limited use
+
+## S46135
+- title: Visual elements gallery of Google Search
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/visual-elements-gallery
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: related questions group (People Also Ask) is a cluster of
+  questions that expands to a featured snippet; looks differ by device,
+  country and language of the query
+
 ## S38923
 - title: Understand JavaScript SEO basics
 - publisher: Google Search Central

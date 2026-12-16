@@ -47,6 +47,29 @@
 - F7 (observed, low): The home page loaded in 1.9 seconds, measured once, in a
   lab. Evidence: Facts for row 2; says nothing of real visitors.
 
+## Strands
+- SEO: Checked: title, headings and sitemap, and the first results for
+  two head terms. Showed: one Services page for three tax topics and a
+  brand-only home title. Findings: F1, F2, F5, F6. Report line: non-brand
+  clicks and indexed pages, from Search Console once verified.
+- GEO: Checked: whether the robots file blocks the assistants' search
+  crawlers, and how the firm is named across its own pages. Showed: no
+  block; the name is written two ways. Findings: none. Report line:
+  prompt set run in English, mention and accuracy as ranges, once agreed.
+- AEO: Checked: whether any page answers one tax question in a short
+  block under a question heading. Showed: none does; the guides rank
+  above the firm. Findings: F1, F5. Report line: pages with a direct
+  answer block, and snippet wins from Search Console.
+- AIO: Checked: whether the VAT query shows a generated answer and who
+  is cited in it, one look from the UAE. Showed: an answer is shown and
+  cites official guides. Findings: F5. Report line: Search Console
+  generative AI impressions and clicks, once verified.
+- SXO: Checked: the Services page on a phone, above the first screen.
+  Showed: no date of last check and no next step before the third
+  screen; home load 1.9 s, measured once, in a lab. Findings: F4, F7.
+  Report line: booked discovery calls from organic visits, once call
+  tracking is set up.
+
 ## Opportunities
 - O1: Give VAT registration, corporate tax and bookkeeping a page each, with a
   plain answer first and a date of last check. Because: F1, F4, F5, F6. Effect:

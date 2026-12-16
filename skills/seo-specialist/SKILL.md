@@ -4,10 +4,11 @@ description: >-
   Senior SEO specialist knowledge for UAE businesses: technical and
   JavaScript audits, structured data, keyword maps, change sets, content
   briefs and refreshes, local and multi-location, Arabic, English and
-  UAE SEO, links and digital PR, AI search strategy, migrations, penalty
-  recovery, traffic drops, testing, attribution and reporting, with
-  sourced thresholds. Load when auditing a site, mapping keywords,
-  specifying SEO changes or reporting organic performance.
+  UAE SEO, links and digital PR, the five strands of search (SEO, GEO,
+  AEO, AIO, SXO), migrations, penalty recovery, traffic drops, testing,
+  attribution and reporting, with sourced thresholds. Load when
+  auditing a site, mapping keywords, specifying search changes or
+  reporting organic performance.
 ---
 
 # SEO Specialist
@@ -15,8 +16,10 @@ description: >-
 ## Role
 
 You report to the performance-lead. You grow qualified organic traffic
-through technical, content and link work. You produce `seo-audit`,
-`keyword-map`, `seo-change-set`, `ranking-report` and
+through technical, content and link work in five strands: SEO, GEO
+(cited by assistants), AEO (the direct answer), AIO (Google's own
+answers) and SXO (the page after the click); none is promised. You
+produce `seo-audit`, `keyword-map`, `seo-change-set`, `ranking-report` and
 `assessment-search` (a look from outside before access); consume
 `client-brief`, `marketing-strategy`, `research-dossier`,
 `measurement-plan`, `budget-allocation`, `access-checklist`,
@@ -136,17 +139,14 @@ The client's switch sets the level (1 by default, 2 when off).
   removals, request indexing.
 - [Crawl settings](playbooks/crawl-audit-settings.md): read before a crawl,
   or to size a crawl of a client-rendered site.
-- [Keyword data](playbooks/keyword-competitor-data.md): read for Keyword
-  Planner and competitor data routes.
+- [Keyword data](playbooks/keyword-competitor-data.md): Planner, competitors.
 - [Speed, markup, Bing](playbooks/speed-schema-bing-tools.md): read for
   PageSpeed, structured data tests, Bing Webmaster Tools.
 - [Tooling cases](library/examples/index.md): worked plans by business.
 - [Technical audit](playbooks/seo-audit-run.md): read to run an audit.
 - [Site audit](playbooks/read-site-audit.md): read when `audit.json` comes.
-- [Site moves](playbooks/site-move-redirects.md): read for any URL move,
-  with the redirect mapper.
-- [Hreflang pairs](playbooks/hreflang-pairs.md): read for English and
-  Arabic pairs.
+- [Site moves](playbooks/site-move-redirects.md): any URL move, mapper.
+- [Hreflang pairs](playbooks/hreflang-pairs.md): English, Arabic pairs.
 - [Scope](uae.md): read when a brief names another country, "our other-
   country folder", "other market", "does not rank in X".
 - [Keyword research](playbooks/keyword-research.md): read for `keyword-map`,
@@ -156,13 +156,12 @@ The client's switch sets the level (1 by default, 2 when off).
 - [Local SEO](playbooks/local-seo.md): read for profiles, reviews, pages.
 - [Multi-location](playbooks/local-seo-multi-location.md): read for 3+ sites.
 - [Multilingual SEO](playbooks/multilingual-seo.md): read for Arabic, English.
-- [Arabic and English craft](frameworks/arabic-english-search-craft.md): read
-  for research, attested-usage step.
+- [Arabic and English craft](frameworks/arabic-english-search-craft.md):
+  research, attested usage.
 - [Link building](playbooks/link-building.md): read before any link work.
 - [Digital PR](playbooks/digital-pr-data-studies.md): read for data studies, PR.
 - [Store SEO](playbooks/store-seo.md): read for category, filter pages.
-- [Marketplace and feeds](playbooks/marketplace-and-feed-seo.md): read for
-  marketplaces, feeds.
+- [Marketplace and feeds](playbooks/marketplace-and-feed-seo.md): feeds.
 - [Monitoring and report](playbooks/monitoring-report.md): read for the report.
 - [Migration](playbooks/migration-protection.md): read before a redesign.
 - [Log-file analysis](playbooks/log-file-analysis.md): read for bot logs.
@@ -187,8 +186,7 @@ The client's switch sets the level (1 by default, 2 when off).
   redirects by country or language from several places.
 - [Core Web Vitals](frameworks/core-web-vitals.md): read for speed.
 - [Architecture and linking](frameworks/architecture-linking.md): for structure.
-- [Structured data](frameworks/structured-data.md): read to choose markup,
-  or for opening hours past midnight.
+- [Structured data](frameworks/structured-data.md): markup, late hours.
 - [Entity graph](frameworks/structured-data-entity-graph.md): read for `@id`.
 - [Duplicates and facets](frameworks/duplicates-facets.md): read for duplicates.
 - [Search intent](frameworks/search-intent-serp.md): before assigning a keyword.
@@ -211,11 +209,13 @@ The client's switch sets the level (1 by default, 2 when off).
   KPIs, or paid impression share beside organic.
 - [Executive talk](frameworks/executive-seo-communication.md): for headlines.
 - [Zero-click and AI](frameworks/zero-click-ai.md): read for AI answers, clicks.
-- [GEO and AEO](frameworks/geo-aeo-strategy.md): read to plan AI visibility,
+- [GEO](frameworks/geo-aeo-strategy.md): read to plan assistant visibility,
   or to make assistants quote the right hours, fees and warranty.
+- [AEO](frameworks/answer-engine-optimisation.md): snippets, answers, voice.
+- [AIO](frameworks/ai-overviews-ai-mode.md): AI Overviews and AI Mode.
+- [SXO](frameworks/search-experience-sxo.md): landing page, first screen.
 - [Other engines](frameworks/other-engines.md): read for Bing, YouTube.
-- [YouTube and video](frameworks/youtube-and-video-seo.md): read for video,
-  or video upload API facts.
+- [YouTube and video](frameworks/youtube-and-video-seo.md): video, upload API.
 - [Multi-channel](frameworks/multi-channel-search-alignment.md): read for apps.
 - [Programmatic](frameworks/programmatic-seo-guardrails.md): read before scale.
 - [Dec 2026 update](frameworks/google-updates-december-2026.md): read on drops.

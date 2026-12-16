@@ -9,6 +9,7 @@ import {
   marketingTable,
 } from "./marketing-fields";
 import { marketingArtifact } from "./marketing-envelope";
+import { MarketingStrand, marketingHasEveryStrand } from "./marketing-strands";
 
 const Rating = z.enum(["red", "amber", "green"]);
 const Line = z.strictObject({ rating: Rating, reason: text(1, 400) });
@@ -60,6 +61,7 @@ const FindingId = z.string().regex(/^F-\d{2}$/);
 
 const Finding = z.strictObject({
   id: FindingId,
+  strand: MarketingStrand,
   finding: text(1, 200),
   urlsAffected: MarketingMeasure,
   shareOfSite: MarketingMeasure,
@@ -92,6 +94,15 @@ const Findings = marketingSection({
   evidence: marketingTable(Evidence, { min: 1 }),
 });
 
+/** One strand of the search service: its checks, rating and report line. */
+const StrandRow = z.strictObject({
+  strand: MarketingStrand,
+  rating: Rating,
+  checksRun: text(1, 400),
+  notRead: text(1, 300),
+  reportLine: text(1, 300),
+});
+
 const Appendix = marketingSection({
   crawlUserAgent: text(1, 120),
   crawlRenderingMode: z.enum(["raw", "rendered", "both"]),
@@ -112,6 +123,7 @@ export const MarketingSeoAuditBody = z.strictObject({
   verdict: Verdict,
   baseline: marketingTable(BaselineRow),
   findings: Findings,
+  strands: marketingTable(StrandRow, { min: 5, max: 5 }),
   quickWins: marketingTable(z.strictObject({
     page: text(1, 120),
     exactEdit: text(1, 300),
@@ -147,6 +159,10 @@ export const MarketingSeoAudit = marketingArtifact(
       }
     }
   });
+  if (!marketingHasEveryStrand(doc.body.strands)) {
+    ctx.addIssue({ code: "custom", path: ["body", "strands"],
+      message: "one row for each of SEO, GEO, AEO, AIO and SXO" });
+  }
   const ids = findings.findings.map((f) => f.id).sort().join();
   for (const key of ["fixes", "effectAndConfidence", "evidence"] as const) {
     const got = findings[key].map((f) => f.id).sort().join();
@@ -172,6 +188,7 @@ export const MARKETING_SEO_AUDIT_SECTIONS = {
   "Verdict": "verdict",
   "Baseline": "baseline",
   "Findings": "findings",
+  "Strands": "strands",
   "Quick wins": "quickWins",
   "Not an issue": "notAnIssue",
   "Appendix": "appendix",

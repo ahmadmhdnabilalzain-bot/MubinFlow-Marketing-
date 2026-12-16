@@ -8,6 +8,7 @@
 // the environment, and `guard` is the host's money check, asked once
 // before any job is sent.
 import { mkdirSync, writeFileSync } from "node:fs";
+import { gatedFetch } from "../../../../tools/lib/usage.mjs";
 import { compileShot } from "./compile";
 import { ModelRefused, modelOverLimit, type ModelFacts,
   type ModelResult } from "./glb";
@@ -39,7 +40,7 @@ type Status = { status?: string; output?: { ok?: boolean; error?: string;
 
 async function call(d: RunpodShotDeps, method: string, url: string,
   body?: object): Promise<any> {
-  const f = d.fetch ?? fetch;
+  const f = d.fetch ?? gatedFetch;
   const res = await f(url, { method, headers: {
     authorization: `Bearer ${d.key}`, "content-type": "application/json" },
   ...(body ? { body: JSON.stringify(body) } : {}) });
