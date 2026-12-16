@@ -177,6 +177,26 @@ arithmetic ([product-and-hook-frame.md](product-and-hook-frame.md),
   70 per cent of the width; the card meets its arithmetic with the
   options applied in order.
 
+## Reading the contact sheet
+
+`contactSheet` in `packages/video-tools` (`contact-sheet.ts`) writes
+one PNG of 36 frames, 6 by 6, evenly spaced from the first frame to the
+last, with the time under each, and for every cut a strip of four
+frames: the two before it and the two after it. A clip under 36 frames
+is refused.
+
+- Read the sheet left to right, top to bottom: the story order, the
+  first frame (cover test), the last (end card) and any cell that is
+  empty, cut off or off-brand. Cells are 6 to 20 frames apart, so a
+  sheet shows layout and pacing and never smoothness.
+- Read a join strip as two pairs. Frames 1 and 2 should differ only by
+  motion; frames 2 and 3 are the cut; frames 3 and 4 should differ only
+  by motion. A hard change inside a pair is a pop or a second cut.
+- The three measures of `measuring-a-render.md` feed lines 3 and 8:
+  a pop or a dead stop caps line 3 at 5, stepping caps line 8 at 5,
+  and a measure `held for machine check` keeps its line provisional.
+  [judgment]
+
 ## Not scored: feel
 
 Smoothness, weight, snap and charm cannot be scored from stills,
