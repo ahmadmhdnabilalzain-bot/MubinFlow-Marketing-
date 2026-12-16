@@ -37,12 +37,14 @@ const sit = (model: string, signal: AbortSignal, exe?: string):
   ModelSession => ({ run: (r) => sdkSession(exe).run({ ...r, model,
   signal: AbortSignal.any([r.signal, signal]) }) });
 
-/** The text of the agent's last message of a run. */
-const lastMessage = (events: RunEvent[]): string => {
-  const said = events.filter((e) => e.kind === "message"
-    && e.role === "assistant").map((e) => e.kind === "message"
-    ? e.text : "");
-  return said.at(-1) ?? "";
+/** The agent's answer: the last of its messages that holds a JSON
+ * object (it may say more after the object, in a later message), else
+ * its last message. */
+export const lastMessage = (events: RunEvent[]): string => {
+  const said = events.flatMap((e) => e.kind === "message"
+    && e.role === "assistant" ? [e.text] : []);
+  const held = said.filter((t) => /\{\s*"/.test(t));
+  return held.at(-1) ?? said.at(-1) ?? "";
 };
 
 const PAGE = 20_000;

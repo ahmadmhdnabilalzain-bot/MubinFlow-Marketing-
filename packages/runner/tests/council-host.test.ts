@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import path from "node:path";
-import { host, pages } from "../src/council-member";
+import { host, lastMessage, pages } from "../src/council-member";
 import { toolNamesFor } from "../src/subsets";
 
 const root = path.resolve(__dirname, "../../..");
@@ -35,5 +35,19 @@ describe("the tools a council member is shown", () => {
     const t = { step: "loop-council", artifact: "consult" as never };
     expect(toolNamesFor(root, "creative-director", t).sort())
       .toEqual(["artifact_read", "task_update"]);
+  });
+});
+
+describe("the answer of a council member", () => {
+  const say = (text: string) => ({ kind: "message" as const, at: "t",
+    role: "assistant" as const, text });
+  it("is the last message that holds the JSON object", () => {
+    const events = [say("start"), say('{"backs":["D1"],"comment":"x"}'),
+      say("Files opened: none.")];
+    expect(lastMessage(events)).toBe('{"backs":["D1"],"comment":"x"}');
+  });
+  it("is the last message when none holds an object", () => {
+    expect(lastMessage([say("a"), say("b")])).toBe("b");
+    expect(lastMessage([])).toBe("");
   });
 });
