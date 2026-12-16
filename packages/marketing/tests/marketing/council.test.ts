@@ -3,10 +3,14 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   MarketingCouncilRecord, MarketingCouncilRun, MARKETING_COUNCIL_LIMIT_MS,
+  type MarketingCouncilDraft,
 } from "@payroll/contract";
 import {
   marketingCouncilConcepts, marketingCouncilRecordBody, marketingRunCouncil,
 } from "../../src/marketing";
+import {
+  choose, similar,
+} from "../../src/marketing/services/council-gates";
 import {
   brandProblems, conceptProblems, councilConcepts,
 } from "../../src/marketing/services/council-concepts";
@@ -191,16 +195,15 @@ describe("the blind bench", () => {
     expect(r.status).toBe("accepted");
     expect(r.bench?.result).toBe("tied");
   });
-  it("judges whichever order the sets are shown in", async () => {
-    const seen = new Set<string>();
-    for (let k = 0; k < 8; k += 1) {
+  it("shows the sets in the order chance gives, either way", async () => {
+    const first = async (rng: () => number) => {
       const m = three();
-      await marketingRunCouncil(input, m);
-      for (const c of m[0]!.calls.filter((x) => x.phase === "bench")) {
-        seen.add(c.prompt.slice(0, 16));
-      }
-    }
-    expect(seen.size).toBeGreaterThan(1);
+      await marketingRunCouncil(input, m, { rng });
+      return m[0]!.calls.find((x) => x.phase === "bench")!.prompt
+        .split("\n")[1]!;
+    };
+    expect(await first(() => 0.1)).toContain(REF_MARK);
+    expect(await first(() => 0.9)).not.toContain(REF_MARK);
   });
 });
 
@@ -420,5 +423,64 @@ describe("the brand of the signed intake (LEDGER 4lu)", () => {
       brandSource: { kind: "none" } }, three());
     expect(r.status).toBe("refused");
     expect(r.refusedWhy).toMatch(/logo job comes first/);
+  });
+});
+
+describe("five totally different concepts (the owner's rule)", () => {
+  const raw = JSON.parse(readFileSync(path.resolve(__dirname,
+    "fixtures-council-twins.json"), "utf8")) as Record<string, unknown>[];
+  /** The two drafts of the first live run (concepts 4 and 5), in full. */
+  const twins = raw.map((d, i) => ({ layout: [`a${i}`, "b", "c"],
+    palette: [], screenIds: [], heroTreatment: `hero ${i}`,
+    ...Object.fromEntries(Object.entries(d).map(
+      ([k, v]) => [k, Array.isArray(v) ? v.join(" ") : v])) }) as
+    unknown as MarketingCouncilDraft);
+  const rank = (d: MarketingCouncilDraft, n: number) => ({ draft: d,
+    backers: ["x"], score: 10 - n });
+  it("takes only one of two concepts that share a statement and a gate",
+    () => {
+      const got = choose(twins.map(rank));
+      expect(got).toHaveLength(1);
+    });
+  it("takes one of two that share only a statement", () => {
+    const [a, b] = twins as [MarketingCouncilDraft, MarketingCouncilDraft];
+    const far = { ...b, leadBelief: "Prices printed on a wall build trust",
+      heroTreatment: "A wall of prices",
+      message: "Every service has one fixed AED price",
+      centralIdea: "A long wall of engraved prices", headline: "Wall" };
+    expect(choose([rank(a, 0), rank(far, 1)])).toHaveLength(1);
+  });
+  it("takes one of two that share only a near-identical belief", () => {
+    const [a, b] = twins as [MarketingCouncilDraft, MarketingCouncilDraft];
+    const other = { ...b, statement: "S9" };
+    expect(choose([rank(a, 0), rank(other, 1)])).toHaveLength(1);
+  });
+  it("takes both when nothing is shared", () => {
+    const [a, b] = twins as [MarketingCouncilDraft, MarketingCouncilDraft];
+    const far = { ...b, statement: "S9", headline: "Wall",
+      heroTreatment: "A wall of prices", layout: ["wall", "tariff", "start"],
+      leadBelief: "Prices printed on a wall build trust",
+      message: "Every service has one fixed AED price",
+      centralIdea: "A long wall of engraved prices" };
+    expect(choose([rank(a, 0), rank(far, 1)])).toHaveLength(2);
+  });
+  it("sees the lead beliefs of the twins as nearly the same", () => {
+    expect(similar(twins[0]!.leadBelief, twins[1]!.leadBelief)).toBe(true);
+  });
+  it("does not call two different ideas alike", () => {
+    expect(similar("A lit wall of engraved AED prices the camera walks",
+      "An architectural drafting table with a spine into eight bays"))
+      .toBe(false);
+  });
+  it("refuses a council whose drafts carry fewer than five statements",
+    async () => {
+      const few = { ...input, statements: input.statements.slice(0, 4) };
+      const r = await marketingRunCouncil(few, three());
+      expect(r.status).toBe("refused");
+      expect(r.refusedWhy).toMatch(/at least five are needed/);
+    });
+  it("picks five with five different statements", async () => {
+    const r = await run();
+    expect(new Set(r.picks.map((p) => p.draft.statement)).size).toBe(5);
   });
 });

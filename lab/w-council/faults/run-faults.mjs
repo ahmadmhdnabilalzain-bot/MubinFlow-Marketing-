@@ -95,6 +95,13 @@ const faults = [
     file: "packages/runner/src/council-members.ts",
     from: 'model: "claude-sonnet-5-5"', to: 'model: "claude-haiku-5-5"',
     vt: "tests/council-members.test.ts", cwd: "packages/runner" },
+  { id: "F33-two-concepts-may-share-a-statement", file: `${S}/council-gates.ts`,
+    from: "|| c.statement === d.statement", to: "" },
+  { id: "F34-near-identical-beliefs-allowed", file: `${S}/council-gates.ts`,
+    from: "|| similar(c.leadBelief, d.leadBelief)", to: "" },
+  { id: "F35-fewer-than-five-statements-allowed", file: `${S}/council-run.ts`,
+    from: "if (input.statements.length < MARKETING_COUNCIL_PICKS) {",
+    to: "if (false) {" },
 ];
 
 const test = (flow = false, vt = "tests/marketing/council.test.ts",

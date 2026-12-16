@@ -223,6 +223,10 @@ export async function marketingRunCouncil(input: MarketingCouncilInput,
   try {
     if (!coreHolds(input.core)) stop("the core's hash is not the hash of "
       + "its text");
+    if (input.statements.length < MARKETING_COUNCIL_PICKS) {
+      stop(`${input.statements.length} strategy statements: the five `
+        + "share none, so at least five are needed");
+    }
     const cheap = members.filter((m) => CHEAP.test(m.model));
     if (CLIENT_JOB.test(input.job) && cheap.length > 0) {
       stop(`a client job takes no cheap seat (LEDGER 4db): `

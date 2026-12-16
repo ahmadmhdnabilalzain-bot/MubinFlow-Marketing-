@@ -62,9 +62,10 @@ export const MarketingCouncilInput = z.strictObject({
   brief: marketingData(60_000),
   /** What the study of the client's current website found, if any. */
   websiteStudy: marketingData(30_000).optional(),
-  /** The strategy statements a concept may carry. */
+  /** The strategy statements a concept may carry: each of the five
+   * carries a different one, so there are at least five. */
   statements: z.array(z.strictObject({ id: z.string()
-    .regex(/^S\d{1,2}$/), text: Para })).min(3),
+    .regex(/^S\d{1,2}$/), text: Para })).min(MARKETING_COUNCIL_PICKS),
   /** The ids of the real product screens or outputs that may be shown. */
   screens: z.array(marketingData(80)).max(60),
   core: MarketingCouncilCore,
