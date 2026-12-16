@@ -6420,3 +6420,18 @@ The owner's words are in
   call (4la) carries its order id, so the margin is shown per order:
   price, each cost line, margin and per cent. A cost with no order is
   shown as unassigned, never hidden.
+
+### 4lu. Keep an existing brand; no logo, logo first (owner, 16 Dec)
+
+- **Owner**: if the client has a brand, we maintain it: logo,
+  colours and the rest carry on; we never change an existing brand.
+  If the client has no logo, we direct them to the logo service
+  first, and the website is built from that logo.
+- **Decided by the lead**: the intake records the brand source:
+  "existing" (logo file, colours, fonts, tone taken from the client
+  and their current site, confirmed by the client) or "none". With
+  "none" the website job cannot reach concepts until a logo job is
+  delivered and approved. Every concept and design must use the
+  recorded logo and brand colours; a concept that changes them is
+  refused. A full brand-guidelines document is required only when
+  the client bought one.
