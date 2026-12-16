@@ -1,0 +1,171 @@
+// The concept council (LEDGER 4lm steps 3 and 4, 4lj): members on
+// different model vendors brainstorm, draft whole-page concepts and
+// cross-review, and the council returns five. The record is the proof:
+// who sat, who drafted and who backed each of the five, how long it
+// took and what it cost. A record that took more than five minutes is
+// a refusal, whatever else it holds (the rule is in the schema, so no
+// code path can accept one). The words are the members'; code holds
+// only order, limits and gates (LEDGER 4le, 4lc).
+import { z } from "zod";
+import { marketingData } from "./marketing-product-ids";
+
+/** At least three members sit, on at least two vendors. */
+export const MARKETING_COUNCIL_MEMBERS_MIN = 3;
+export const MARKETING_COUNCIL_VENDORS_MIN = 2;
+/** The aim and the hard limit of the whole council, in milliseconds. */
+export const MARKETING_COUNCIL_TARGET_MS = 120_000;
+export const MARKETING_COUNCIL_LIMIT_MS = 300_000;
+/** The council returns five whole-page concepts. */
+export const MARKETING_COUNCIL_PICKS = 5;
+/** Each reviewer backs this many drafts (fewer if there are fewer), so
+ * that the five can be taken after a drafter's own back is set aside. */
+export const MARKETING_COUNCIL_BACKS = 6;
+/** Each member drafts at least two and at most three. */
+export const MARKETING_COUNCIL_DRAFTS_MIN = 2;
+export const MARKETING_COUNCIL_DRAFTS_MAX = 3;
+
+const Slug = z.string().regex(/^[a-z0-9][a-z0-9-]{0,39}$/);
+const Line = marketingData(200);
+const Para = marketingData(600);
+const Long = marketingData(1500);
+
+export const MARKETING_COUNCIL_PHASES =
+  ["brainstorm", "draft", "review", "bench"] as const;
+export const MarketingCouncilPhase = z.enum(MARKETING_COUNCIL_PHASES);
+export type MarketingCouncilPhase = z.infer<typeof MarketingCouncilPhase>;
+
+/** What the council is given (the signed intake, as data). */
+export const MarketingCouncilInput = z.strictObject({
+  /** A job number (C-0001-J001) or an internal job (INT-council). */
+  job: z.string().regex(/^(C-\d{4}-J\d{3}|INT-[a-z0-9][a-z0-9-]*)$/),
+  /** The signed client brief, as text. */
+  brief: marketingData(60_000),
+  /** What the study of the client's current website found, if any. */
+  websiteStudy: marketingData(30_000).optional(),
+  /** The strategy statements a concept may carry. */
+  statements: z.array(z.strictObject({ id: z.string()
+    .regex(/^S\d{1,2}$/), text: Para })).min(3),
+  /** The ids of the real product screens or outputs that may be shown. */
+  screens: z.array(marketingData(80)).max(60),
+  /** A software business shows its real product in three of five. */
+  software: z.boolean(),
+  /** The owner's five, as text: the blind bench's reference. */
+  benchReference: marketingData(20_000),
+});
+export type MarketingCouncilInput = z.infer<typeof MarketingCouncilInput>;
+
+/** Round 1: one member's brainstorm. */
+export const MarketingCouncilNote = z.strictObject({
+  member: Slug, sector: Long, attractive: Long, extraValue: Long,
+});
+export type MarketingCouncilNote = z.infer<typeof MarketingCouncilNote>;
+
+/** Round 2: one whole-page concept (LEDGER 4lj), as a member wrote it. */
+export const MarketingCouncilConceptBody = z.strictObject({
+  headline: Line, message: Line, idea: Line,
+  layout: Line, sections: z.array(marketingData(40)).min(3).max(10),
+  type: Line, colour: Line, hero: Line, productAndWork: Line,
+  motion: Line, statement: z.string().regex(/^S\d{1,2}$/),
+  shows: z.enum(["product", "output", "none"]),
+  screenIds: z.array(marketingData(80)).max(6),
+  sampleLabelled: z.boolean(),
+});
+export type MarketingCouncilConceptBody =
+  z.infer<typeof MarketingCouncilConceptBody>;
+
+/** A draft: the concept, its id (made by code) and its drafter. */
+export const MarketingCouncilDraft = MarketingCouncilConceptBody.extend({
+  id: Slug, drafter: Slug,
+});
+export type MarketingCouncilDraft = z.infer<typeof MarketingCouncilDraft>;
+
+/** Round 3: a member's cross-review: the drafts it backs, best first. */
+export const MarketingCouncilReview = z.strictObject({
+  member: Slug, backs: z.array(Slug).max(MARKETING_COUNCIL_BACKS),
+  comment: Long,
+});
+export type MarketingCouncilReview = z.infer<typeof MarketingCouncilReview>;
+
+/** One of the five, with who drafted it and who backed it. */
+export const MarketingCouncilPick = z.strictObject({
+  draft: MarketingCouncilDraft, backers: z.array(Slug),
+});
+export type MarketingCouncilPick = z.infer<typeof MarketingCouncilPick>;
+
+/** The blind bench: the five and the owner's five, judged unlabelled. */
+export const MarketingCouncilBench = z.strictObject({
+  judges: z.array(z.strictObject({ member: Slug,
+    verdict: z.enum(["council", "reference", "tie"]), why: Para })),
+  result: z.enum(["won", "tied", "lost"]),
+});
+export type MarketingCouncilBench = z.infer<typeof MarketingCouncilBench>;
+
+/** A member as it sat: its vendor, its model, its time and cost. */
+export const MarketingCouncilSeat = z.strictObject({
+  id: Slug, vendor: marketingData(40), model: marketingData(80),
+  ms: z.number().int().min(0), costUsd: z.number().min(0),
+  failures: z.array(z.strictObject({ phase: MarketingCouncilPhase,
+    why: Para })),
+});
+export type MarketingCouncilSeat = z.infer<typeof MarketingCouncilSeat>;
+
+const Ms = z.number().int().min(0);
+
+/** The whole council, accepted or refused. */
+export const MarketingCouncilRecord = z.strictObject({
+  job: marketingData(40),
+  status: z.enum(["accepted", "refused"]),
+  refusedWhy: Para.optional(),
+  seats: z.array(MarketingCouncilSeat),
+  notes: z.array(MarketingCouncilNote),
+  drafts: z.array(MarketingCouncilDraft),
+  dropped: z.array(z.strictObject({ id: marketingData(60),
+    drafter: Slug, why: Para })),
+  reviews: z.array(MarketingCouncilReview),
+  picks: z.array(MarketingCouncilPick),
+  bench: MarketingCouncilBench.optional(),
+  elapsedMs: Ms, targetMs: z.literal(MARKETING_COUNCIL_TARGET_MS),
+  limitMs: z.number().int().min(1).max(MARKETING_COUNCIL_LIMIT_MS),
+  withinTarget: z.boolean(),
+  phaseMs: z.strictObject({ brainstorm: Ms, draft: Ms, review: Ms,
+    bench: Ms }),
+  costUsd: z.number().min(0),
+}).superRefine((r, ctx) => {
+  const bad = (message: string) => ctx.addIssue({ code: "custom", message });
+  if (r.status === "refused" && r.refusedWhy === undefined) {
+    bad("a refused council says why");
+  }
+  if (r.withinTarget !== (r.elapsedMs <= r.targetMs)) {
+    bad("withinTarget does not match the time taken");
+  }
+  if (r.status === "accepted") acceptedProblems(r).forEach(bad);
+});
+export type MarketingCouncilRecord = z.infer<typeof MarketingCouncilRecord>;
+
+/** Why a record may not be accepted; [] when it may. */
+function acceptedProblems(r: MarketingCouncilRecord): string[] {
+  const out: string[] = [];
+  if (r.elapsedMs > r.limitMs) {
+    out.push(`the council took ${r.elapsedMs} ms, past the limit of `
+      + `${r.limitMs} ms: refused`);
+  }
+  if (r.picks.length !== MARKETING_COUNCIL_PICKS) {
+    out.push(`the council returns ${MARKETING_COUNCIL_PICKS}, not `
+      + `${r.picks.length}`);
+  }
+  const sat = r.seats.filter((s) => s.failures.length === 0);
+  if (sat.length < MARKETING_COUNCIL_MEMBERS_MIN
+    || new Set(sat.map((s) => s.vendor)).size
+      < MARKETING_COUNCIL_VENDORS_MIN) {
+    out.push("at least three members on two vendors sat every round");
+  }
+  if (r.bench === undefined || r.bench.result === "lost") {
+    out.push("the set has not beaten or matched the owner's five");
+  }
+  for (const p of r.picks) {
+    if (p.backers.length === 0) {
+      out.push(`${p.draft.id} has no backer besides its drafter`);
+    }
+  }
+  return out;
+}
