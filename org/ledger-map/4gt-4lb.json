@@ -22,12 +22,13 @@
   {
     "id": "4gv",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
-      "tools/landed-web-w1.test.mjs",
-      "packages/site-check/src/bar/checks.mjs"
+      "packages/site-check/src/bar/checks.mjs",
+      "tools/site-bar-check.test.mjs",
+      "tools/landed-web-w1.test.mjs"
     ],
-    "fix": "Add a reduced-motion/static-fallback check to site_check"
+    "fix": "None needed"
   },
   {
     "id": "4gw",
@@ -350,11 +351,14 @@
   {
     "id": "4if",
     "class": "rule",
-    "grade": "text only",
+    "grade": "enforced",
     "evidence": [
-      "docs/briefs/site-v3-client/palette.css"
-    ],
-    "fix": "site_check: compare used colours with palette.css"
+      "packages/site-check/src/never.ts",
+      "packages/site-check/tests/never.test.ts",
+      "lab/gaps/U24/proofs.md",
+      "docs/briefs/site-v3-client/palette.css",
+      "never.test.ts: fails a colour outside palette.css (4if)"
+    ]
   },
   {
     "id": "4ig",
@@ -429,12 +433,14 @@
   {
     "id": "4in",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
       "packages/site-check/src/bar/checks.mjs",
-      "tools/site-bar-check.test.mjs"
+      "packages/site-check/src/bar/index.mjs",
+      "tools/site-bar-check.test.mjs",
+      "tools/site-bar-check-page.test.mjs"
     ],
-    "fix": "site_check: fail a brand page with no canvas"
+    "fix": "None needed"
   },
   {
     "id": "4io",
@@ -464,9 +470,10 @@
     "evidence": [
       "skills/web-developer/library/bar/showcase-study.md",
       "skills/website-guide/minimum-bar.md",
-      "tools/site-bar-check.test.mjs"
+      "tools/site-bar-check.test.mjs",
+      "packages/site-check/src/bar/index.mjs"
     ],
-    "fix": "Make the cold-review score a gate on website-build"
+    "fix": "Wire buildGateProblems into the website-build gate"
   },
   {
     "id": "4ir",
@@ -513,40 +520,44 @@
   {
     "id": "4iv",
     "class": "rule",
-    "grade": "text only",
+    "grade": "enforced",
     "evidence": [
-      "lab/cap-shaders/README.md"
-    ],
-    "fix": "Index lab/cap-* with a reference-pair file; test it exists"
+      "tools/site-rounds.test.mjs: each lab/cap-* has a pair",
+      "lab/premium-bar/reference-pairs.md"
+    ]
   },
   {
     "id": "4iw",
     "class": "rule",
-    "grade": "text only",
+    "grade": "enforced",
     "evidence": [
-      "lab/premium-bar"
-    ],
-    "fix": "None beyond 4iv"
+      "tools/site-rounds.test.mjs: each lab/cap-* has a pair",
+      "lab/premium-bar/reference-pairs.md"
+    ]
   },
   {
     "id": "4ix",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
-      "skills/website-guide/anti-patterns.md",
       "packages/site-check/src/never.ts",
-      "packages/site-check/tests/never.test.ts"
-    ],
-    "fix": "Add checks for L1-L3 grids and I-series imagery"
+      "packages/site-check/tests/never.test.ts",
+      "lab/gaps/U24/proofs.md",
+      "docs/briefs/site-v3-client/palette.css",
+      "never.test.ts: fails three-column grids and card grids (L1, 4ix)"
+    ]
   },
   {
     "id": "4iy",
     "class": "rule",
-    "grade": "text only",
+    "grade": "enforced",
     "evidence": [
-      "skills/website-guide/anti-patterns.md"
-    ],
-    "fix": "site_check: flag SVG-shape-only imagery"
+      "packages/site-check/src/never.ts",
+      "packages/site-check/tests/never.test.ts",
+      "lab/gaps/U24/proofs.md",
+      "docs/briefs/site-v3-client/palette.css",
+      "never.test.ts: fails SVG-only imagery (I1, 4iy)"
+    ]
   },
   {
     "id": "4iz",
@@ -572,11 +583,14 @@
   {
     "id": "4jb",
     "class": "rule",
-    "grade": "text only",
+    "grade": "enforced",
     "evidence": [
-      "skills/website-guide/anti-patterns.md"
-    ],
-    "fix": "site_check: flag mock-browser and card-grid patterns"
+      "packages/site-check/src/never.ts",
+      "packages/site-check/tests/never.test.ts",
+      "lab/gaps/U24/proofs.md",
+      "docs/briefs/site-v3-client/palette.css",
+      "never.test.ts: fails mock browsers and pill buttons (4jb)"
+    ]
   },
   {
     "id": "4jc",
@@ -615,33 +629,35 @@
   {
     "id": "4jg",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
-      "packages/site-workspace/tests/allowlist.test.ts",
-      "skills/website-guide/master-guide.md"
+      "packages/site-check/src/bar/checks.mjs",
+      "tools/site-bar-check.test.mjs",
+      "tools/site-bar-check-page.test.mjs",
+      "skills/website-guide/minimum-bar.md"
     ],
-    "fix": "site_check: pure black/white, preloader and cursor checks"
+    "fix": "None needed"
   },
   {
     "id": "4jh",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
       "packages/site-check/src/never.ts",
-      "skills/website-guide/master-guide-3.md"
-    ],
-    "fix": "copy-lint: ban \"Learn more\" and \"Click here\""
+      "packages/site-check/tests/never.test.ts",
+      "lab/gaps/U24/proofs.md",
+      "docs/briefs/site-v3-client/palette.css",
+      "never.test.ts: fails Learn more and Click here, both languages (4jh)"
+    ]
   },
   {
     "id": "4ji",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
-      "packages/site-workspace/src/service.ts",
-      "packages/site-check/src/frames.ts",
-      "skills/web-developer/library/bar/showcase-study.md"
-    ],
-    "fix": "Add rounds and grade; refuse premium under 3"
+      "packages/site-check/tests/rounds.test.ts: 4ji",
+      "packages/contract/src/marketing-art-landing-page-build.ts"
+    ]
   },
   {
     "id": "4jj",
@@ -677,11 +693,12 @@
   {
     "id": "4jn",
     "class": "rule",
-    "grade": "text only",
+    "grade": "partial",
     "evidence": [
-      "skills/website-guide/master-guide-3.md"
+      "tools/site-rounds.test.mjs: manual rule to heading",
+      "lab/premium-bar/manual-coverage.md"
     ],
-    "fix": "Coverage table, rule to pack line, checked by a test"
+    "fix": "Link rules from judging packs (outside U25)"
   },
   {
     "id": "4jo",

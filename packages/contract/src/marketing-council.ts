@@ -63,8 +63,6 @@ export const MarketingCouncilInput = z.strictObject({
     .regex(/^S\d{1,2}$/), text: Para })).min(3),
   /** The ids of the real product screens or outputs that may be shown. */
   screens: z.array(marketingData(80)).max(60),
-  /** A software business shows its real product in three of five. */
-  software: z.boolean(),
   core: MarketingCouncilCore,
   /** The owner's five, as text: the blind bench's reference. */
   benchReference: marketingData(20_000),
@@ -77,16 +75,25 @@ export const MarketingCouncilNote = z.strictObject({
 });
 export type MarketingCouncilNote = z.infer<typeof MarketingCouncilNote>;
 
-/** Round 2: one whole-page concept (LEDGER 4lj), as a member wrote it. */
+/** Round 2: one whole-page concept (LEDGER 4lj), as a member wrote it.
+ * The fields are those of the concept contract (marketing-landing-
+ * concepts.ts), so a pick becomes a written concept without a guess. */
 export const MarketingCouncilConceptBody = z.strictObject({
-  headline: Line, message: Line, idea: Line,
-  layout: Line, sections: z.array(marketingData(40)).min(3).max(10),
-  type: Line, colour: Line, hero: Line,
-  productAndWork: marketingData(300), motion: marketingData(300),
+  headline: Line, message: Line, leadBelief: Line,
+  centralIdea: marketingData(300),
+  layout: z.array(marketingData(80)).min(3).max(20),
+  palette: z.array(z.string().regex(/^[0-9A-F]{6}$/)).min(2).max(8),
+  lookAndFeel: marketingData(400),
+  type: z.strictObject({ families: Line, scale: Line }),
+  heroTreatment: marketingData(400),
+  suite: z.strictObject({ live: z.array(marketingData(60)).min(2).max(8),
+    coming: z.array(marketingData(60)).max(12), how: marketingData(400) }),
+  productAndWork: marketingData(400), motion: marketingData(400),
   statement: z.string().regex(/^S\d{1,2}$/),
   shows: z.enum(["product", "output", "none"]),
   screenIds: z.array(marketingData(80)).max(6),
   sampleLabelled: z.boolean(),
+  pagePicturePrompt: marketingData(1500),
   /** The ids of the core's items this concept meets or avoids. */
   cites: z.array(marketingData(8)).min(1).max(12),
 });

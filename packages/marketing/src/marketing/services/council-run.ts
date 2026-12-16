@@ -127,11 +127,11 @@ async function review(r: CouncilRun, i: MarketingCouncilInput, w: Work) {
   quorum(r, "round 3");
   const ranked = tally(w.drafts, w.reviews)
     .filter((x) => x.backers.length > 0);
-  const five = choose(ranked, i.software);
+  const five = choose(ranked);
   if (five.length < MARKETING_COUNCIL_PICKS) stop("the backed drafts "
     + "cannot make five that meet the floors");
   w.picks = five.map((f) => ({ draft: f.draft, backers: f.backers }));
-  const bad = conceptProblems(councilConcepts(w.picks), i.software);
+  const bad = conceptProblems(councilConcepts(w.picks));
   if (bad.length > 0) stop(`the concept contract refuses: ${bad[0]}`);
 }
 

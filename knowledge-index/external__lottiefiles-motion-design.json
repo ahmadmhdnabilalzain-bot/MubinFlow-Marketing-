@@ -1,0 +1,379 @@
+{"pack":"external/lottiefiles-motion-design","dirs":[
+ {"dir":"","files":[
+  {"file":
+   "PROVENANCE.md",
+   "hash":"0d99fc3384",
+   "tags":[
+   "service","hosted","line","file","note","skills","bracketed",
+   "published"
+  ],"sections":[
+   [1,1,"Provenance: lottiefiles-motion-design"],
+   [12,2,"What was changed, and why"],
+   [22,2,"What was left out"],
+   [28,2,"Notes"],
+   [33,2,"The rest"]
+  ]},
+  {"file":
+   "SKILL.md",
+   "hash":"1cb2215d26",
+   "tags":[
+   "reference","motion","director","easing","duration","patterns",
+   "animations","scale"
+  ],"sections":[
+   [15,1,"Motion Design Skill"],
+   [17,2,"When to Apply"],
+   [36,2,"Rendered File Exports"],
+   [41,2,"Quick Reference: 8-Step Checklist"],
+   [56,2,"Three Pillars (CRITICAL)"],
+   [75,2,"Motion Personality"],
+   [97,2,"Property Selection"],
+   [116,2,"Duration Table"],
+   [142,2,"Easing Selection"],
+   [177,2,"Common Patterns"],
+   [179,3,"Button Press (Playful)"],
+   [186,3,"Card Entrance (Premium)"],
+   [194,3,"Success State (Playful)"],
+   [201,3,"Error Shake (Corporate)"],
+   [212,2,"Choreography Essentials"],
+   [238,2,"Emotion-to-Motion Map"],
+   [256,2,"Weight Classification"],
+   [266,2,"Quality Rules"],
+   [268,3,"CRITICAL — never break"],
+   [274,3,"HIGH — strongly follow"],
+   [284,2,"Troubleshooting Quick Reference"],
+   [298,2,"File Reference"]
+  ]}
+ ]},
+ {"dir":"director","files":[
+  {"file":
+   "choreography.md",
+   "hash":"be16407968",
+   "tags":[
+   "elements","motion","hero","stagger","direction","fade","speed",
+   "starts"
+  ],"sections":[
+   [1,1,"Choreography"],
+   [3,2,"Coordinated Entry Rules"],
+   [5,3,"1. Lead with the Hero"],
+   [9,3,"2. Spatial Origin Consistency"],
+   [12,3,"3. Counter-Motion"],
+   [21,2,"Sequence Structure"],
+   [31,2,"The 1/3 Rules"],
+   [37,2,"Stagger Patterns"],
+   [51,2,"Shared Motion Events"],
+   [58,2,"Attention Direction"],
+   [67,3,"Depth Through Speed"],
+   [75,2,"Common Recipes"],
+   [77,3,"Dashboard Load"],
+   [84,3,"Modal Open"],
+   [90,3,"List Update (item added)"]
+  ]},
+  {"file":
+   "context-adaptation.md",
+   "hash":"836192ed0c",
+   "tags":[
+   "motion","opacity","width","stagger","types","animation","avoid",
+   "duration"
+  ],"sections":[
+   [1,1,"Context Adaptation"],
+   [3,2,"Platform Scaling"],
+   [16,2,"Accessibility"],
+   [18,3,"prefers-reduced-motion"],
+   [31,3,"Vestibular Triggers (avoid or provide alternatives)"],
+   [35,3,"Cognitive Accessibility"],
+   [40,2,"Performance Budgets"],
+   [54,2,"Content Type Adaptation"],
+   [67,2,"Responsive Motion"],
+   [80,2,"Dark Mode"]
+  ]},
+  {"file":
+   "core-philosophy.md",
+   "hash":"8087191dd3",
+   "tags":[
+   "motion","ambient","pillars","secondary","action","curves","direct",
+   "easing"
+  ],"sections":[
+   [1,1,"Core Philosophy"],
+   [3,2,"Three Pillars"],
+   [5,3,"Pillar 1: Emotional Intent"],
+   [17,3,"Pillar 2: Visual Narrative"],
+   [27,3,"Pillar 3: Motion Craft"],
+   [34,2,"Three Motion Layers"],
+   [46,2,"The 1/3 Screen Rule"],
+   [49,2,"The Attention Budget"]
+  ]},
+  {"file":
+   "decision-framework.md",
+   "hash":"12ae17d589",
+   "tags":[
+   "motion","level","purpose","scale","ambient","attention","decision",
+   "dramatic"
+  ],"sections":[
+   [1,1,"Decision Framework"],
+   [3,2,"The First Questions"],
+   [5,3,"1. Purpose?"],
+   [16,3,"2. Audience?"],
+   [21,3,"3. Context?"],
+   [26,2,"4-Level Decision Hierarchy"],
+   [28,3,"Level 1: Motion Category"],
+   [39,3,"Level 2: Motion Personality"],
+   [42,3,"Level 3: Motion Direction"],
+   [55,3,"Level 4: Implementation Properties"],
+   [58,2,"Decision Quick-Path"],
+   [81,2,"Evaluation Before Delivery"]
+  ]},
+  {"file":
+   "disney-principles.md",
+   "hash":"d67db28962",
+   "tags":[
+   "timing","action","slow","appeal","elements","exaggeration","pose",
+   "primary"
+  ],"sections":[
+   [1,1,"Disney's 12 Principles — UI Adapted"],
+   [3,2,"1. Squash and Stretch"],
+   [10,2,"2. Anticipation"],
+   [17,2,"3. Staging"],
+   [23,2,"4. Straight Ahead vs. Pose to Pose"],
+   [30,2,"5. Follow Through and Overlapping Action"],
+   [36,2,"6. Slow In and Slow Out"],
+   [47,2,"7. Arcs"],
+   [53,2,"8. Secondary Action"],
+   [59,2,"9. Timing"],
+   [71,2,"10. Exaggeration"],
+   [82,2,"11. Solid Drawing"],
+   [88,2,"12. Appeal"],
+   [94,2,"Combining Principles"]
+  ]},
+  {"file":
+   "emotion-mapping.md",
+   "hash":"91a4a65647",
+   "tags":[
+   "calm","confidence","curved","color","emotion","path","smooth",
+   "transitions"
+  ],"sections":[
+   [1,1,"Emotion-to-Motion Mapping"],
+   [3,2,"Core Table"],
+   [18,2,"Path as Emotional Language"],
+   [32,2,"Emotional Intensity"],
+   [40,2,"Color Psychology"],
+   [52,3,"Color Transition Rules"],
+   [58,2,"Context-Based Emotion Defaults"]
+  ]},
+  {"file":
+   "motion-personality.md",
+   "hash":"0a00efebcf",
+   "tags":[
+   "corporate","playful","energetic","premium","duration","easing",
+   "overshoot","signature"
+  ],"sections":[
+   [1,1,"Motion Personality"],
+   [3,2,"Four Archetypes"],
+   [5,3,"Playful"],
+   [18,3,"Premium / Luxury"],
+   [31,3,"Corporate / Professional"],
+   [44,3,"Energetic / Dynamic"],
+   [57,2,"Keyword Matching"],
+   [68,2,"Brand Motion Identity"],
+   [72,3,"1. Signature Easing (80% of animations)"],
+   [75,3,"2. Duration Palette"],
+   [83,3,"3. Entrance Pattern"],
+   [86,2,"Mixing Archetypes"]
+  ]},
+  {"file":
+   "narrative-structure.md",
+   "hash":"2fa8ad54fa",
+   "tags":[
+   "action","primary","settle","settling","skip","anticipation",
+   "direction","gathering"
+  ],"sections":[
+   [1,1,"Narrative Structure"],
+   [3,2,"Four-Act Structure"],
+   [5,3,"Act 1: Anticipation (10-20%)"],
+   [11,3,"Act 2: Action (30-50%)"],
+   [18,3,"Act 3: Reaction (10-20%)"],
+   [25,3,"Act 4: Resolution (20-30%)"],
+   [30,2,"Scaling to Duration"],
+   [39,2,"Multi-Beat Narratives"],
+   [48,2,"By Personality"],
+   [57,2,"Common Patterns"]
+  ]}
+ ]},
+ {"dir":"patterns","files":[
+  {"file":
+   "ambient-continuous.md",
+   "hash":"af48a34ad0",
+   "tags":[
+   "element","opacity","ambient","background","cycle","gradient",
+   "floating","layered"
+  ],"sections":[
+   [1,1,"Ambient & Continuous Patterns"],
+   [5,2,"Breathing / Pulse"],
+   [19,2,"Floating / Hovering"],
+   [29,2,"Gradient Shift"],
+   [35,2,"Parallax"],
+   [47,2,"Continuous Rotation"],
+   [58,2,"Shimmer / Gleam"],
+   [65,2,"Particle Ambient"],
+   [67,3,"Snow/Falling: 10-20 elements, 20-60px/s down, ±10-20px …"],
+   [68,3,"Dust/Motes: 5-10 elements, 10-30px/s mixed, 2-5px, 20-5…"],
+   [69,3,"Sparkle/Stars: 8-15 elements, opacity pulse 0→100%→0, 5…"],
+   [73,2,"Combining Ambient Layers"]
+  ]},
+  {"file":
+   "entrance-exit.md",
+   "hash":"2dafc3ee2e",
+   "tags":[
+   "opacity","exit","entrance","scale","best","ease-in","ease-out",
+   "direct"
+  ],"sections":[
+   [1,1,"Entrance & Exit Patterns"],
+   [3,2,"Entrance Strategies"],
+   [5,3,"1. Direct Entrance (Slide In)"],
+   [18,3,"2. Emergent Entrance (Scale In)"],
+   [31,3,"3. Reveal Entrance (Clip/Mask)"],
+   [35,3,"4. Assembled Entrance (Multi-Part)"],
+   [39,2,"Exit Strategies"],
+   [43,3,"1. Direct Exit (Slide Out)"],
+   [46,3,"2. Dissolve Exit (Fade Out)"],
+   [50,3,"3. Collapse Exit (Shrink Out)"],
+   [54,3,"4. Transfer Exit (Move Away)"],
+   [58,2,"Entrance-Exit Continuity"],
+   [64,2,"Common Recipes"],
+   [66,3,"Notification Slide-In"],
+   [71,3,"Toast Dismiss"],
+   [75,3,"Dropdown Open"],
+   [79,3,"Page Transition (Forward)"]
+  ]},
+  {"file":
+   "multi-element.md",
+   "hash":"c6e82b6bf0",
+   "tags":[
+   "stagger","fade","content","ease-out","hero","ambient","delay","drop"
+  ],"sections":[
+   [1,1,"Multi-Element Patterns"],
+   [3,2,"Stagger Recipes"],
+   [5,3,"List Items"],
+   [15,3,"Grid Cards"],
+   [19,3,"Navigation Items"],
+   [22,3,"Dashboard Widgets"],
+   [32,2,"Coordinated Sequences"],
+   [34,3,"Modal with Content"],
+   [37,3,"Tab Switch"],
+   [40,3,"Accordion"],
+   [43,3,"Page Transition"],
+   [46,3,"Drag and Drop"],
+   [49,2,"Choreography Rules"],
+   [51,3,"Timing Overlap"],
+   [54,3,"Group Rules"],
+   [58,3,"Shared Origin"],
+   [61,3,"Counter-Motion"]
+  ]},
+  {"file":
+   "state-feedback.md",
+   "hash":"c9f171b466",
+   "tags":[
+   "scale","optional","overshoot","color","error","delay","ease-in-out",
+   "opacity"
+  ],"sections":[
+   [1,1,"State & Feedback Patterns"],
+   [3,2,"Button Press"],
+   [5,3,"Playful"],
+   [9,3,"Premium"],
+   [13,3,"Corporate"],
+   [17,2,"Hover States"],
+   [29,2,"Toggle / Switch"],
+   [34,2,"Success State"],
+   [36,3,"Checkmark Success"],
+   [42,3,"Confirmation Badge"],
+   [47,3,"Payment Success"],
+   [52,2,"Error State"],
+   [54,3,"Error Shake"],
+   [58,3,"Inline Validation"],
+   [63,3,"Form Submission Error"],
+   [69,2,"Loading States"],
+   [71,3,"Spinner"],
+   [74,3,"Skeleton"],
+   [77,3,"Progress Bar"],
+   [80,3,"Indeterminate"],
+   [83,2,"Warning State"],
+   [88,2,"Disabled / Enabled"],
+   [93,2,"Focus States"]
+  ]}
+ ]},
+ {"dir":"reference","files":[
+  {"file":
+   "property-selection.md",
+   "hash":"7ce1478321",
+   "tags":[
+   "scale","position","opacity","color","rotation","meaning","property",
+   "selection"
+  ],"sections":[
+   [1,1,"Property Selection"],
+   [3,2,"Position"],
+   [14,2,"Scale"],
+   [23,2,"Rotation"],
+   [32,2,"Opacity"],
+   [42,2,"Color"],
+   [53,2,"Combined Properties"],
+   [66,2,"Property Selection by Goal"],
+   [83,2,"Performance"]
+  ]},
+  {"file":
+   "quality-checklist.md",
+   "hash":"8bcf320fe1",
+   "tags":[
+   "elements","quality","animated","duration","missing","layers","motion",
+   "same"
+  ],"sections":[
+   [1,1,"Quality Checklist"],
+   [3,2,"Visual Quality"],
+   [12,2,"Technical Quality"],
+   [22,2,"Emotional Quality"],
+   [30,2,"Performance Quality"],
+   [37,2,"Accessibility Quality"],
+   [44,2,"Severity Tiers"],
+   [46,3,"CRITICAL"],
+   [54,3,"HIGH"],
+   [62,3,"MEDIUM"]
+  ]},
+  {"file":
+   "timing-easing-tables.md",
+   "hash":"25d21d285d",
+   "tags":[
+   "exit","standard","duration","easing","damping","dramatic","enter",
+   "entrance"
+  ],"sections":[
+   [1,1,"Timing & Easing Tables"],
+   [3,2,"Duration by Element Type"],
+   [16,2,"Distance-Duration Scaling"],
+   [20,2,"Enter vs. Exit"],
+   [23,2,"Interactive Feedback"],
+   [34,2,"Duration by Personality"],
+   [43,2,"Easing: Directional Rules"],
+   [47,2,"Easing: Industry Standards"],
+   [62,2,"Material-Based Easing"],
+   [73,2,"Spring Parameters"],
+   [85,2,"Stagger Patterns"],
+   [98,2,"Overshoot Budget"]
+  ]},
+  {"file":
+   "troubleshooting.md",
+   "hash":"3ea495e252",
+   "tags":[
+   "easing","duration","elements","feels","consistent","ease-out",
+   "motion","overshoot"
+  ],"sections":[
+   [1,1,"Troubleshooting"],
+   [3,2,"Looks Robotic"],
+   [10,2,"Feels Too Slow"],
+   [17,2,"Feels Too Fast / Jarring"],
+   [23,2,"Feels Cheap / Flat"],
+   [30,2,"Too Distracting"],
+   [37,2,"No Personality"],
+   [43,2,"Inconsistent Feel"],
+   [49,2,"Performance (Dropped Frames)"],
+   [56,2,"Quick Diagnostic"],
+   [69,2,"Personality Mistakes"]
+  ]}
+ ]}
+]}

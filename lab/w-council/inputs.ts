@@ -43,7 +43,7 @@ export const clientZero = (job: string) => ({ job,
     "competitors", "offerAndSalesProcess", "brandAndAssets"]),
   websiteStudy: body("assessment-website", ["looked", "opportunities",
     "topThree"]),
-  statements: statements(), screens: screens(), software: true,
+  statements: statements(), screens: screens(),
   core: core("software: marketing and insurance broker systems"),
   benchReference: read(REF) });
 
@@ -69,7 +69,7 @@ const STUDY = [
 ].join(" ");
 
 export const invented = (job: string) => ({ job, brief: BRIEF,
-  websiteStudy: STUDY, software: false, screens: [],
+  websiteStudy: STUDY, screens: [],
   core: core("health: physiotherapy clinic"),
   statements: [
     { id: "S1", text: "Palm Courtyard is the calm, expert physio for "

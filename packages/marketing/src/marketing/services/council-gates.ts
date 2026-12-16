@@ -2,8 +2,7 @@
 // facts are checked on a draft, never taste. Then the pick of five:
 // by backers, within the floors the concept contract sets.
 import {
-  MARKETING_COUNCIL_PICKS, MARKETING_PRODUCT_LED_MIN,
-  MARKETING_SCREEN_MAX, MARKETING_STATEMENTS_MIN,
+  MARKETING_COUNCIL_PICKS, MARKETING_SCREEN_MAX, MARKETING_STATEMENTS_MIN,
   type MarketingCouncilDraft, type MarketingCouncilInput,
   type MarketingCouncilReview,
 } from "@payroll/contract";
@@ -66,39 +65,42 @@ export function tally(drafts: MarketingCouncilDraft[],
     || a.draft.id.localeCompare(b.draft.id));
 }
 
-const led = (d: MarketingCouncilDraft) => d.shows !== "none";
-
-/** Whether `chosen` can still grow into a set that meets the floors. */
-function feasible(chosen: MarketingCouncilDraft[], software: boolean):
-  boolean {
+/** Whether `chosen` can still grow into a set that meets the floor of
+ * three different statements. */
+function feasible(chosen: MarketingCouncilDraft[]): boolean {
   const left = MARKETING_COUNCIL_PICKS - chosen.length;
-  const said = new Set(chosen.map((d) => d.statement)).size;
-  const shown = chosen.filter(led).length;
-  return said + left >= MARKETING_STATEMENTS_MIN
-    && (!software || shown + left >= MARKETING_PRODUCT_LED_MIN);
+  return new Set(chosen.map((d) => d.statement)).size + left
+    >= MARKETING_STATEMENTS_MIN;
 }
 
-/** Whether `d` repeats a headline or message, or a screen too often. */
+const design = (d: MarketingCouncilDraft) =>
+  `${d.layout.map(norm).join(">")}|${[...d.palette].sort().join(",")}`;
+
+/** Whether `d` repeats a headline, message, belief, idea, hero or whole
+ * design of one chosen, or a screen too often. */
 function clashes(chosen: MarketingCouncilDraft[], d: MarketingCouncilDraft):
   boolean {
   if (chosen.some((c) => norm(c.headline) === norm(d.headline)
     || norm(c.message) === norm(d.message)
-    || norm(c.idea) === norm(d.idea) || norm(c.hero) === norm(d.hero)
-    || norm(c.layout) === norm(d.layout))) return true;
+    || norm(c.leadBelief) === norm(d.leadBelief)
+    || norm(c.centralIdea) === norm(d.centralIdea)
+    || norm(c.heroTreatment) === norm(d.heroTreatment)
+    || design(c) === design(d))) return true;
   return d.screenIds.some((s) => chosen.filter((c) =>
     c.screenIds.map(norm).includes(norm(s))).length >= MARKETING_SCREEN_MAX);
 }
 
 /** The five, taken in rank order, skipping a draft that repeats one
- * chosen or would make the floors out of reach. Fewer than five when
- * the drafts cannot make a set: the council then refuses. */
-export function choose(ranked: Ranked[], software: boolean): Ranked[] {
+ * chosen or would make the floor out of reach. Fewer than five when the
+ * drafts cannot make a set: the council then refuses. */
+export function choose(ranked: Ranked[]): Ranked[] {
   const out: Ranked[] = [];
   for (const r of ranked) {
     if (out.length === MARKETING_COUNCIL_PICKS) break;
     const next = [...out.map((o) => o.draft), r.draft];
-    if (!clashes(out.map((o) => o.draft), r.draft)
-      && feasible(next, software)) out.push(r);
+    if (!clashes(out.map((o) => o.draft), r.draft) && feasible(next)) {
+      out.push(r);
+    }
   }
   return out;
 }

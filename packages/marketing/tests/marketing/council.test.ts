@@ -8,7 +8,7 @@ import {
   conceptProblems, councilConcepts,
 } from "../../src/marketing/services/council-concepts";
 import {
-  core, FILES, input, member, REF_MARK, three,
+  core, draftOf, FILES, input, member, REF_MARK, three,
 } from "./council-kit";
 import { marketingBuildCouncilCore } from "../../src/marketing";
 
@@ -33,7 +33,7 @@ describe("the council's happy path", () => {
     const r = await run();
     const list = marketingCouncilConcepts(r.picks);
     expect(new Set(list.map((c) => c.headline)).size).toBe(5);
-    expect(list.filter((c) => c.product.led).length).toBeGreaterThan(2);
+    expect(list.every((c) => c.fitBy === "creative-director")).toBe(true);
   });
   it("shows reviewers no drafter and no draft id", async () => {
     const m = three();
@@ -140,12 +140,9 @@ describe("the gates on a draft and on the five", () => {
   });
   it("refuses a draft naming a screen that was not given", async () => {
     const m = three();
-    m[0] = member("alpha", { text: (p) => p === "draft" ? JSON.stringify({
-      concepts: [1, 2, 3].map((n) => ({ headline: `h${n}`, message: `m${n}`,
-        idea: `i${n}`, layout: `l${n}`, sections: ["a", "b", "c"],
-        type: "t", colour: "c", hero: "h", productAndWork: "p",
-        motion: "m", statement: "S1", shows: "product",
-        screenIds: ["invented"], sampleLabelled: true, cites: ["L1"] })) })
+    m[0] = member("alpha", { text: (p) => p === "draft"
+      ? JSON.stringify({ concepts: [1, 2, 3].map((n) => ({
+        ...JSON.parse(draftOf("alpha", n)), screenIds: ["invented"] })) })
       : undefined });
     const r = await run(m);
     expect(r.dropped.map((d) => d.why).join()).toMatch(/not a given/);
@@ -190,22 +187,14 @@ describe("the concept contract on the five", () => {
     + "statements", async () => {
     const r = await run();
     const five = councilConcepts(r.picks);
-    expect(conceptProblems(five, true)).toEqual([]);
+    expect(conceptProblems(five)).toEqual([]);
     const same = five.map((c) => ({ ...c, headline: "One",
+      leadBelief: "B", heroTreatment: "H",
       message: "Two", statement: "S1" }));
-    const bad = conceptProblems(same, true).join(" | ");
+    const bad = conceptProblems(same).join(" | ");
     expect(bad).toMatch(/share the headline/);
     expect(bad).toMatch(/share the message/);
     expect(bad).toMatch(/strategy statements/);
-  });
-  it("refuses a software business with fewer than three led", async () => {
-    const r = await run();
-    const five = councilConcepts(r.picks).map((c, i) => i < 3 ? {
-      ...c, product: { ...c.product, led: false, shows: "none" as const,
-        screenIds: [], screens: "none" as const,
-        sampleDataLabelled: false } } : c);
-    expect(conceptProblems(five, true).join()).toMatch(/at least 3/);
-    expect(conceptProblems(five, false)).toEqual([]);
   });
 });
 

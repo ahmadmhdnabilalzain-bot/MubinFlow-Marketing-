@@ -43,3 +43,16 @@ describe("the direction's headline is advisory (LEDGER 4ku)", () => {
         .toBe("body.theIdea.headlineBinding");
     });
 });
+
+describe("the direction fixes no words for the concepts (LEDGER 4ll)", () => {
+  it.each(["The headline as written on every page", "Real unaltered "
+    + "screens only", "Quote the line verbatim"])(
+    "refuses a fixed row: %s", (row) => {
+      expect(path("body.fixedAndFlexible.fixed.0", row))
+        .toBe("body.fixedAndFlexible.fixed.0");
+    });
+  it("lets a fixed row name a colour or a logo", () => {
+    expect(path("body.fixedAndFlexible.fixed.0",
+      "The logo and its clear space")).toBe("");
+  });
+});

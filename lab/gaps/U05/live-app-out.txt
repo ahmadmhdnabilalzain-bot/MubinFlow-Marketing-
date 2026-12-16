@@ -1,0 +1,17 @@
+radio choices for the five settings: 10
+consider-arabic box: 1 checked: false
+textareas in the choices card: 0
+items: [
+  'Pages and profiles',
+  'Advertising accounts',
+  'Analytics and tags',
+  'Search console',
+  'Website and domain',
+  'Store and product feed',
+  'Customer list and email',
+  'CRM and messaging platforms',
+  "The brand's own files"
+]
+expectation shown: true
+ticked and left: offers true
+questions page lands on: /client/setup | textareas: 1

@@ -1,0 +1,51 @@
+{"pack":"external/sound-effects","dirs":[
+ {"dir":"","files":[
+  {"file":
+   "LICENSES.md",
+   "hash":"bf8507bd2e",
+   "tags":[
+   "kenney","https","source","freesound","credited","optional","sound",
+   "people"
+  ],"sections":[
+   [1,1,"Licences"],
+   [3,2,"Code and docs"],
+   [6,2,"Bundled sound effects (sfx/): all CC0 1.0 (public domai…"],
+   [125,2,"Runtime-only sources (NOT bundled)"],
+   [128,2,"Sources checked but not bundled"]
+  ]},
+  {"file":
+   "PROVENANCE.md",
+   "hash":"e974b63501",
+   "tags":[
+   "download","line","note","says","because","bracketed","stands","taken"
+  ],"sections":[
+   [1,1,"Provenance: sound-effects"],
+   [12,2,"What was changed, and why"],
+   [39,2,"What was left out"],
+   [45,2,"Notes"],
+   [50,2,"The rest"]
+  ]},
+  {"file":
+   "SKILL.md",
+   "hash":"16bf7f5302",
+   "tags":[
+   "sound","checks","music","licence","list","source","credit","beat"
+  ],"sections":[
+   [6,1,"Sound effects"],
+   [12,2,"Default kit (use this first)"],
+   [27,2,"Rules"],
+   [38,2,"0. Licence check (during the edit, before you export)"],
+   [54,2,"1. Set up"],
+   [57,2,"2. Build the cue list"],
+   [79,2,"3. Beat grid, and check it"],
+   [82,2,"4. Put the big moves on the beat"],
+   [85,2,"5. Place SFX and mix"],
+   [93,2,"6. Prove it"],
+   [96,2,"Original-quality files"],
+   [99,2,"Find more sounds"],
+   [102,2,"Script"],
+   [108,2,"7. Swap report"],
+   [111,2,"Report to the user"]
+  ]}
+ ]}
+]}

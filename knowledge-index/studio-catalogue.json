@@ -1,0 +1,217 @@
+{"pack":"studio-catalogue","dirs":[
+ {"dir":"","files":[
+  {"file":
+   "SKILL.md",
+   "hash":"a330d787db",
+   "tags":[
+   "picture","frame","line","camera","clips","move","word","depth"
+  ],"sections":[
+   [10,1,"Studio catalogue"],
+   [16,2,"What the studio is"],
+   [24,2,"The composition"],
+   [87,2,"Where things sit, and when"],
+   [116,2,"Fonts"],
+   [131,2,"Easing names"],
+   [137,2,"Rules the studio enforces, and rules it leaves to you"],
+   [155,2,"Families"],
+   [160,3,"Type in motion"],
+   [201,3,"Transitions and joins"],
+   [235,3,"Camera and depth"],
+   [271,3,"Picture"],
+   [307,3,"Finish"],
+   [331,3,"Graphics and data"],
+   [350,3,"Brand"],
+   [358,3,"Recipes"]
+  ]},
+  {"file":
+   "brand.md",
+   "hash":"2c6b5e5e64",
+   "tags":[
+   "text","colour","default","lang","rrggbb","card","number","required"
+  ],"sections":[
+   [1,1,"Studio catalogue: Brand"],
+   [6,2,"lower-third"],
+   [52,2,"end-card"]
+  ]},
+  {"file":
+   "camera.md",
+   "hash":"975492b867",
+   "tags":[
+   "default","move","depth","number","camera","tracks","plane","push"
+  ],"sections":[
+   [1,1,"Studio catalogue: Camera and depth"],
+   [6,2,"push (camera move)"],
+   [52,2,"shot (camera move)"],
+   [95,2,"parallax (camera move)"],
+   [134,2,"dolly-zoom (camera move)"],
+   [174,2,"handheld (camera move)"],
+   [225,2,"focus-pull (camera move)"]
+  ]},
+  {"file":
+   "finish-2.md",
+   "hash":"5146a51e22",
+   "tags":[
+   "number","default","bands","burst","frames","whole","clean","part"
+  ],"sections":[
+   [1,1,"Studio catalogue: Finish (part 2)"],
+   [6,2,"glitch (finish)"]
+  ]},
+  {"file":
+   "finish.md",
+   "hash":"a1bb4597bb",
+   "tags":[
+   "default","number","colour","finish","light","banding","frame",
+   "brightness"
+  ],"sections":[
+   [1,1,"Studio catalogue: Finish"],
+   [6,2,"vignette (finish)"],
+   [36,2,"grade (finish)"],
+   [82,2,"grain (finish)"],
+   [115,2,"bloom (finish)"],
+   [151,2,"halation (finish)"],
+   [186,2,"optics (finish)"],
+   [214,2,"light-sweep (finish)"]
+  ]},
+  {"file":
+   "graphics-2.md",
+   "hash":"9c4e53006a",
+   "tags":[
+   "default","number","text","colour","figure","frames","whole","burst"
+  ],"sections":[
+   [1,1,"Studio catalogue: Graphics and data (part 2)"],
+   [6,2,"gfx-badge"],
+   [66,2,"gfx-counter"]
+  ]},
+  {"file":
+   "graphics.md",
+   "hash":"5456844e6c",
+   "tags":[
+   "default","number","colour","mark","frames","text","whole","label"
+  ],"sections":[
+   [1,1,"Studio catalogue: Graphics and data"],
+   [6,2,"gfx-stroke"],
+   [82,2,"gfx-chart"],
+   [160,2,"gfx-callout"]
+  ]},
+  {"file":
+   "joins-2.md",
+   "hash":"d7881f102b",
+   "tags":[
+   "matte","number","picture","shape","frame","required","joins","cloud"
+  ],"sections":[
+   [1,1,"Studio catalogue: Transitions and joins (part 2)"],
+   [6,2,"luma-matte-wipe (join)"],
+   [50,2,"shape-match (join)"]
+  ]},
+  {"file":
+   "joins.md",
+   "hash":"18f3580740",
+   "tags":[
+   "default","number","joins","frame","picture","clip-a","clip-b",
+   "forward"
+  ],"sections":[
+   [1,1,"Studio catalogue: Transitions and joins"],
+   [6,2,"dissolve (join)"],
+   [36,2,"whip-blur-push (join)"],
+   [76,2,"shape-wipe (join)"],
+   [124,2,"zoom-through (join)"],
+   [173,2,"cover-reveal-slide (join)"],
+   [219,2,"flash-and-leak (join)"]
+  ]},
+  {"file":
+   "picture-2.md",
+   "hash":"7ea7d6519d",
+   "tags":[
+   "default","number","source","frame","frames","tile","picture","whole"
+  ],"sections":[
+   [1,1,"Studio catalogue: Picture (part 2)"],
+   [6,2,"split-grid"],
+   [58,2,"speed-ramp"],
+   [118,2,"text-matte"],
+   [180,2,"cutout-in-scene"]
+  ]},
+  {"file":
+   "picture.md",
+   "hash":"9dd2084a63",
+   "tags":[
+   "default","number","picture","frames","edge","source","clip","opens"
+  ],"sections":[
+   [1,1,"Studio catalogue: Picture"],
+   [6,2,"picture"],
+   [66,2,"overlay"],
+   [113,2,"glow"],
+   [159,2,"mask-reveal"]
+  ]},
+  {"file":
+   "recipes-2.md",
+   "hash":"4a29a26630",
+   "tags":[
+   "text","lang","required","example","frames","line","terms","action"
+  ],"sections":[
+   [1,1,"Studio catalogue: Recipes (part 2)"],
+   [6,2,"recipe-close-card"],
+   [58,2,"recipe-name-strap"],
+   [91,2,"recipe-bilingual-line"]
+  ]},
+  {"file":
+   "recipes.md",
+   "hash":"3aece42827",
+   "tags":[
+   "text","lang","frames","example","lines","number","required","default"
+  ],"sections":[
+   [1,1,"Studio catalogue: Recipes"],
+   [6,2,"recipe-hook-rise"],
+   [37,2,"recipe-hook-cascade"],
+   [68,2,"recipe-price-count"],
+   [104,2,"recipe-offer-badge"],
+   [139,2,"recipe-list-reveal"],
+   [180,2,"recipe-proof-figure"],
+   [214,2,"recipe-key-word"]
+  ]},
+  {"file":
+   "type-in-motion-2.md",
+   "hash":"8d0fae2463",
+   "tags":[
+   "default","text","number","words","colour","frames","lang","none"
+  ],"sections":[
+   [1,1,"Studio catalogue: Type in motion (part 2)"],
+   [6,2,"bilingual-pair"],
+   [56,2,"caption"],
+   [125,2,"fact-list"],
+   [194,2,"text-mask"]
+  ]},
+  {"file":
+   "type-in-motion-3.md",
+   "hash":"af1096b1fe",
+   "tags":[
+   "default","text","words","number","lines","colour","frames","whole"
+  ],"sections":[
+   [1,1,"Studio catalogue: Type in motion (part 3)"],
+   [6,2,"line-rise"],
+   [63,2,"word-cascade"],
+   [120,2,"phrase-stack"],
+   [174,2,"active-caption"]
+  ]},
+  {"file":
+   "type-in-motion-4.md",
+   "hash":"b952df39d0",
+   "tags":[
+   "default","number","text","window","unit","words","covers","percent"
+  ],"sections":[
+   [1,1,"Studio catalogue: Type in motion (part 4)"],
+   [6,2,"text-range"]
+  ]},
+  {"file":
+   "type-in-motion.md",
+   "hash":"fa4cacfcc2",
+   "tags":[
+   "default","text","number","colour","word","frames","line","none"
+  ],"sections":[
+   [1,1,"Studio catalogue: Type in motion"],
+   [6,2,"headline"],
+   [63,2,"kinetic-line"],
+   [117,2,"highlight"],
+   [173,2,"counter"]
+  ]}
+ ]}
+]}

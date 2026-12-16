@@ -27,3 +27,12 @@ describe("the brief fixes no headline (LEDGER 4ku)", () => {
     expect(path(p, "You approve every piece.")).toBeTruthy();
   });
 });
+
+describe("the brief pins no wording for the concepts (LEDGER 4ll)", () => {
+  it.each(["Headline set by the brief", "Use the brand line VERBATIM",
+    "Screens as written, unaltered"])("refuses an out-of-scope row: %s",
+    (row) => {
+      expect(path("body.limits.outOfScope.0", row))
+        .toBe("body.limits.outOfScope.0");
+    });
+});

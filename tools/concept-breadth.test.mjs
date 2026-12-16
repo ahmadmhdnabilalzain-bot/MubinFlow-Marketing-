@@ -1,140 +1,236 @@
-// The breadth gates of the five concepts (LEDGER 4ku), each with a
-// planted fault; the taste review on the concept step (LEDGER 4kc).
+// The breadth gates of the five concepts (LEDGER 4ku, 4lj, 4ll), each
+// with a planted fault; the taste review (LEDGER 4kc) on the concept step;
+// the blind bench (LEDGER 4lk); the page picture.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { conceptLoopProblems } from './lib/step-loop.mjs';
-import { breadthProblems, productProblems }
-  from './lib/concept-breadth.mjs';
+import { fileURLToPath } from 'node:url';
+import { conceptLoopProblems, pagePictureProblems, CHAIN, CITED }
+  from './lib/step-loop.mjs';
+import { breadthProblems, overlap } from './lib/concept-breadth.mjs';
 import { refusals } from './visual-flow.mjs';
+import { loadLifecycle } from './lib/split.mjs';
 
-const five = (over = (c) => c) => Array.from({ length: 8 }, (_x, i) => over({
-  id: `c${i}`, centralIdea: `idea ${i}`, device: `device ${i}`,
-  composition: `comp ${i}`, world: 'w', status: i < 5 ? 'approved'
-    : 'rejected', rejectedWhy: 'no', sectorFile: 's.md',
-  sectorCheck: { passed: true }, fit: 'fit', headline: `headline ${i}`,
-  message: `message ${i}`, statement: `S${i % 3 + 1}`,
-  product: { led: true, shows: 'product', screenIds: [`screen ${i}`],
-    screens: 'placed-in-code' } }, i));
-const loop = (list) => ({ landingConcepts: list, conceptComments: [],
-  business: { software: true } });
+const W = ['amber', 'birch', 'cedar', 'dune', 'ember', 'fjord', 'glade',
+  'harbor'];
+const design = (i, over = {}) => ({ id: `c${i}`, centralIdea: `idea ${W[i]}`,
+  headline: `headline ${W[i]}`, message: `message ${W[i]}`,
+  leadBelief: `belief ${W[i]}`, statement: `S${i % 3 + 1}`,
+  lookAndFeel: `look ${W[i]}`, layout: [`top ${W[i]}`, 'middle', 'end'],
+  type: { families: 'f', scale: 's' }, palette: [`AA00${i}0`, '112233'],
+  heroTreatment: `hero ${W[i]}`, suite: { live: ['A', 'B'], coming: [],
+    how: 'x' }, productAndWork: 'shown', motion: 'm',
+  screenIds: [`screen ${W[i]}`], pagePicture: { target: 'full landing page',
+    prompt: 'p' }, fit: 'fit', status: i < 5 ? 'approved' : 'rejected',
+  rejectedWhy: 'no', ...over });
+const eight = (over = () => ({})) => Array.from({ length: 8 },
+  (_x, i) => design(i, over(i)));
+const loop = (list) => ({ landingConcepts: list, conceptComments: [] });
+const bad = (list, o = { job: 'client' }) => conceptLoopProblems(loop(list),
+  o).join('\n');
+const five = (over) => eight(over).slice(0, 5);
 
-test('five different headlines: the rejected set is refused', () => {
-  const same = five((c) => ({ ...c, headline: 'You approve every piece.' }));
-  const bad = conceptLoopProblems(loop(same));
-  assert.ok(bad.some((b) => b.includes('concepts c0, c1, c2, c3, c4: '
-    + 'share the headline "you approve every piece"')), bad.join());
-  assert.deepEqual(conceptLoopProblems(loop(five())), []);
+test('the clean set passes', () => {
+  assert.deepEqual(conceptLoopProblems(loop(eight()), { job: 'client' }), []);
 });
 
-test('a headline differing only in case or marks is still shared', () => {
+test('five different headlines: the rejected set is refused', () => {
+  const same = eight(() => ({ headline: 'You approve every piece.' }));
+  assert.match(bad(same),
+    /concepts c0, c1: share the headline "you approve every piece"/);
+});
+
+test('a headline, message or belief reworded is still the same', () => {
   const list = five();
   list[1].headline = ' YOU approve  every piece! ';
   list[0].headline = 'You approve every piece.';
-  assert.deepEqual(breadthProblems(list.slice(0, 5)), [
-    'concepts c0, c1: share the headline "you approve every piece"; five '
-    + 'concepts say five different things']);
+  assert.match(breadthProblems(list).join(),
+    /concepts c0, c1: share the headline "you approve every piece"/);
+  const near = five();
+  near[2].message = 'Every piece waits for your approval today';
+  near[3].message = 'every piece waits for your approval, today!';
+  assert.match(breadthProblems(near).join(), /c2, c3: share the message/);
+  const belief = five((i) => ({ leadBelief: i < 2 ? 'you decide first'
+    : `belief ${W[i]}` }));
+  assert.match(breadthProblems(belief).join(),
+    /concepts c0, c1: share the lead belief "you decide first"/);
+  assert.ok(overlap('one two three four five', 'six seven eight nine') < 0.8);
+  assert.equal(overlap('same words here', 'same words here'), 1);
 });
 
-test('five different one-line messages', () => {
-  const list = five();
-  list[3].message = list[2].message.toUpperCase();
-  assert.match(breadthProblems(list.slice(0, 5)).join(),
-    /concepts c2, c3: share the message/);
-});
-
-test('a concept with no headline or message is refused', () => {
-  const list = five();
-  list[4].headline = '';
-  delete list[4].message;
-  assert.deepEqual(breadthProblems(list.slice(0, 5)), [
-    'concept c4: no headline', 'concept c4: no message']);
+test('five concepts sharing one lead belief or one lead screen', () => {
+  const b = five(() => ({ leadBelief: 'You approve every piece' }));
+  assert.equal(breadthProblems(b).filter((p) => /lead belief/.test(p))
+    .length, 10);
+  const s = five(() => ({ screenIds: ['approval card'] }));
+  const out = breadthProblems(s).filter((p) => /screen/.test(p));
+  assert.equal(out.length, 1);
+  assert.ok(out[0].includes('c0, c1, c2, c3, c4: share the screen '
+    + '"approval card"; no screen is in more than 2'), out[0]);
 });
 
 test('no screen in more than two concepts', () => {
-  const list = five((c) => ({ ...c, product: { ...c.product,
-    screenIds: ['approval card'] } }));
-  const bad = breadthProblems(list.slice(0, 5));
-  assert.equal(bad.length, 1);
-  assert.ok(bad[0].includes('c0, c1, c2, c3, c4: share the screen '
-    + '"approval card"; no screen is in more than 2'), bad[0]);
-  const two = five();
-  two[0].product.screenIds = ['approval card'];
-  two[1].product.screenIds = ['Approval  Card'];
-  assert.deepEqual(breadthProblems(two.slice(0, 5)), []);
-  two[2].product.screenIds = ['approval card', 'other'];
-  assert.equal(breadthProblems(two.slice(0, 5)).length, 1);
+  const two = five((i) => ({ screenIds: i < 2 ? ['approval card']
+    : [`screen ${W[i]}`] }));
+  assert.deepEqual(breadthProblems(two), []);
+  two[2].screenIds = ['Approval  Card', 'other'];
+  assert.equal(breadthProblems(two).length, 1);
 });
 
-test('the five cover at least three strategy statements', () => {
-  const two = five((c, i) => ({ ...c, statement: `S${i % 2 + 1}` }));
-  assert.deepEqual(breadthProblems(two.slice(0, 5)), [
+test('one layout order with one palette is one design twice (D)', () => {
+  const g = five();
+  g[3].layout = g[1].layout;
+  g[3].palette = [...g[1].palette].reverse();
+  assert.match(breadthProblems(g).join(), /concepts c1, c3: share the lay/);
+  const layoutOnly = five();
+  layoutOnly[3].layout = layoutOnly[1].layout;
+  assert.deepEqual(breadthProblems(layoutOnly), []);
+  const paletteOnly = five();
+  paletteOnly[3].palette = paletteOnly[1].palette;
+  assert.deepEqual(breadthProblems(paletteOnly), []);
+});
+
+test('the hero treatment must differ', () => {
+  const h = five((i) => ({ heroTreatment: 'a glowing core in a dark room' }));
+  assert.match(breadthProblems(h).join(), /share the hero treatment/);
+});
+
+test('the five carry at least three strategy statements', () => {
+  const two = five((i) => ({ statement: `S${i % 2 + 1}` }));
+  assert.deepEqual(breadthProblems(two), [
     'concepts: the five carry 2 strategy statements, at least 3']);
-  const none = five((c) => ({ ...c, statement: undefined }));
-  assert.match(breadthProblems(none.slice(0, 5))[0], /carry 0 strategy/);
 });
 
-test('product-led is the product or real output, not an app screen', () => {
-  const output = five((c) => ({ ...c, product: { ...c.product,
-    shows: 'output', screenIds: [`real post ${c.id}`] } }));
-  assert.deepEqual(conceptLoopProblems(loop(output)), []);
+test('a concept with a piece of the design missing is refused', () => {
+  const list = eight();
+  list[4].layout = [];
+  assert.match(bad(list), /concept c4: no layout; a concept is a whole page/);
 });
 
-test('a concept that shows neither is refused, and not counted', () => {
-  const neither = { id: 'x', product: { led: true, shows: 'none',
-    screenIds: [] } };
-  assert.match(productProblems(neither)[0], /shows neither/);
-  assert.match(productProblems({ id: 'y', product: { led: false,
-    shows: 'product', screenIds: ['a'] } })[0], /shows neither/);
-  assert.match(productProblems({ id: 'z', product: { led: true,
-    shows: 'output', screenIds: [] } })[0], /names none/);
-  const list = five();
-  for (const i of [0, 1, 2]) {
-    list[i].product = { led: false, shows: 'none', screenIds: [],
-      screens: 'none' };
-  }
-  assert.match(conceptLoopProblems(loop(list)).join('\n'),
-    /software shows the product in 2 of five, at least 3/);
-  list[0].product.led = true;
-  assert.match(conceptLoopProblems(loop(list)).join('\n'), /shows neither/);
+// --- the page picture ---
+const pic = (o = {}) => ({ concept: 'c0', target: 'full landing page',
+  page: { width: 1440, height: 3600 }, ...o });
+
+test('the concept picture is the whole landing page, not a hero', () => {
+  assert.deepEqual(pagePictureProblems([pic()]), []);
+  assert.match(pagePictureProblems([pic({ page: { width: 2400,
+    height: 1350 } })])[0], /not a long page; a hero-only picture is refused/);
+  assert.match(pagePictureProblems([pic({ target: 'hero scene' })])[0],
+    /"hero scene", not the full landing page/);
+  assert.equal(pagePictureProblems([pic({ page: undefined })]).length, 1);
+});
+
+// --- the order: no creative-direction before the concept (A) ---
+const top = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
+  '..');
+const json = (f) => JSON.parse(fs.readFileSync(path.join(top, f), 'utf8'));
+test('the lifecycle: the concept needs strategy and brand, not direction',
+  () => {
+    const life = loadLifecycle(top, json('org/org.json')).data.artifacts;
+    const needs = life['website-concept'].needs.map((n) => n.artifact);
+    assert.deepEqual(needs.sort(), ['assessment-website', 'client-brief']);
+    const site = json('org/services.json').services
+      .find((x) => x.id === 'website');
+    assert.ok(!site.artifacts.includes('creative-direction'));
+    // Other services keep their own direction first (the change is scoped).
+    const other = life['creative-direction'].needs.map((n) => n.artifact);
+    assert.ok(other.includes('marketing-strategy'));
+    assert.ok(life['website-concept-pictures'].needs.some((n) =>
+      n.artifact === 'website-concept'));
+  });
+
+test('the concept is written from strategy and brand, no direction', () => {
+  assert.ok(!CHAIN.includes('creative-direction'));
+  assert.ok(!CITED.includes('creative-direction'));
+  for (const k of ['client-brief', 'assessment-website',
+    'product-screen-inventory']) assert.ok(CITED.includes(k), k);
+  assert.ok(!CITED.includes('marketing-strategy'));
+});
+
+test('a concept job with the website study unsigned is refused', () => {
+  const r = (signed) => refusals({ ...order, signed },
+    rec({ kind: 'make' }), undefined, ['client-brief', 'assessment-website'],
+    'creative-director');
+  assert.deepEqual(r(['client-brief']).filter((p) =>
+    /assessment-website/.test(p)), [
+    'website-concept: assessment-website is not signed off',
+    'website-concept: the signed chain lacks assessment-website']);
+  assert.deepEqual(r(['client-brief', 'assessment-website']), []);
+});
+
+test('no creative-direction, strategy or brand is needed at all', () => {
+  const out = refusals({ ...order, signed: ['client-brief',
+    'assessment-website'] }, rec({ kind: 'make' }), undefined,
+  ['client-brief', 'assessment-website'], 'creative-director');
+  assert.deepEqual(out, []);
 });
 
 // --- the taste review (LEDGER 4kc) on the concept step ---
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname),
-  '..');
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const GOOD = 'lab/gaps/U03/review.md';
-const order = { signed: ['client-brief', 'research-dossier',
-  'marketing-strategy', 'brand-guidelines', 'creative-direction',
-  'assessment-website', 'website-brief'], orderVersion: 1, job: 'client',
-businessRead: { file: 'b.md', version: 1, writtenBy: 'strategist',
-  signedBy: 'creative-director' } };
+const order = { signed: CHAIN, orderVersion: 1, job: 'client',
+  businessRead: { file: 'b.md', version: 1, writtenBy: 'strategist',
+    signedBy: 'creative-director' } };
 const rec = (o) => ({ artifact: 'website-concept', role: 'creative-director',
   kind: 'make', orderFileVersion: 1, points: [], ...o });
-const judged = (r) => refusals(order, rec(r), undefined, [],
+const judged = (r, doc) => refusals(order, rec(r), doc, [],
   'creative-director').filter((p) => /judgement/.test(p));
 
 test('the concept step runs the review gate (planted: no review)', () => {
   assert.deepEqual(judged({ kind: 'sign-off', reviewFile: GOOD }), []);
-  assert.deepEqual(judged({ kind: 'sign-off' }), [
-    'website-concept: the judgement has no gemini-review file']);
-  assert.deepEqual(judged({ verdict: 'approved' }), [
-    'website-concept: the judgement has no gemini-review file']);
+  const none = 'website-concept: the judgement has no gemini-review file';
+  assert.deepEqual(judged({ kind: 'sign-off' }), [none]);
+  assert.deepEqual(judged({ verdict: 'approved' }), [none]);
   assert.deepEqual(judged({}), []);
+  const awaiting = { body: { conceptReview: { awaitingGo: true } } };
+  assert.deepEqual(judged({}, awaiting), [none]);
 });
 
 test('a missing or non-Gemini review file does not stand', () => {
   assert.match(judged({ kind: 'sign-off', reviewFile: 'nope.md' })[0],
     /nope.md does not exist/);
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'rev-'));
-  const bad = path.join(tmp, 'review.md');
-  fs.writeFileSync(bad, 'Model: some-other-model\nCost: USD 0.01\n');
-  const rel = path.relative(root, bad);
-  assert.match(judged({ kind: 'sign-off', reviewFile: rel })[0],
-    /is not a Gemini 4 Carbon review with its cost/);
+  const badFile = path.join(tmp, 'review.md');
+  fs.writeFileSync(badFile, 'Model: some-other-model\nCost: USD 0.01\n');
+  assert.match(judged({ kind: 'sign-off',
+    reviewFile: path.relative(root, badFile) })[0],
+  /is not a Gemini 4 Carbon review with its cost/);
 });
 
 test('an approval by a role other than the director needs it too', () => {
   assert.equal(judged({ role: 'copywriter', kind: 'sign-off' }).length, 1);
+});
+
+// --- the whole record through the flow tool ---
+const doc = (over = {}) => ({ body: { landingConcepts: eight(),
+  conceptComments: [], sourcesRead: CITED.map((source) => ({ source })),
+  conceptReview: { job: 'client', shownToClient: false }, ...over } });
+const flow = (d, r = {}) => refusals(order, rec({ kind: 'sign-off',
+  reviewFile: GOOD, ...r }), d, [], 'creative-director');
+
+test('the clean set is signed through the flow tool', () => {
+  assert.deepEqual(flow(doc()), []);
+});
+
+test('a stored round with none approved is not refused as a make', () => {
+  const none = doc({ landingConcepts: eight(() => ({ status: 'rejected' })) });
+  assert.deepEqual(refusals(order, rec({ reviewFile: GOOD }), none, [],
+    'creative-director'), []);
+  assert.match(flow(none).join(), /0 approved, 5 needed/);
+});
+
+test('awaiting the owner\'s go needs the bench, and a whole five', () => {
+  const own = { ...order, job: 'agency-only' };
+  const d = doc({ conceptReview: { job: 'agency-only', awaitingGo: true } });
+  const out = refusals(own, rec({ reviewFile: GOOD }), d, [],
+    'creative-director').join('\n');
+  assert.match(out, /the blind bench is not recorded/);
+  assert.doesNotMatch(out, /no owner go/);
+  const four = doc({ landingConcepts: eight((i) => (i === 4
+    ? { status: 'rejected' } : {})), conceptReview:
+    { job: 'agency-only', awaitingGo: true } });
+  assert.match(refusals(own, rec({ reviewFile: GOOD }), four, [],
+    'creative-director').join(), /4 approved, 5 needed/);
 });

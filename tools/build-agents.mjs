@@ -13,7 +13,8 @@ import { Flow, AnchorPool } from './lib/build-flow.mjs';
 import {
   habitLines, ownerLines, roleLines, routerLines,
 } from './lib/build-role.mjs';
-import { digestLines } from './lib/build-digest.mjs';
+import { coreLines, digestLines, hardRuleLines } from './lib/build-digest.mjs';
+import { INDEX_DIR, indexFiles } from './lib/knowledge-index.mjs';
 import { checkNotes } from './lib/build-notes.mjs';
 import {
   bodySchema, shapeFile, SHAPES_DIR, SHAPES_SKILL,
@@ -189,7 +190,7 @@ function fileText(id, data, ctx, root) {
   const lines = [...front, '',
     ...routerLines(id, shared), '', ...habitLines(), '', ...ownerLines(), '',
     ...roleLines(id, { ...data, callers: ctx.callers ?? [] }), '',
-    ...digestLines(), ''];
+    ...coreLines(), '', ...hardRuleLines(), '', ...digestLines(), ''];
   return withStartLine(lines).join('\n');
 }
 
@@ -222,6 +223,18 @@ function shapeFiles(shapes) {
   return out;
 }
 
+const SKILL_LINE = /^ +- "?\.\.\/\.\.\/skills\/(\S+?)"?$/gm;
+
+// The packs the generated agent files list, for the knowledge index.
+function packsHeld(files) {
+  const held = new Set();
+  for (const [rel, text] of Object.entries(files)) {
+    if (!rel.startsWith('agents/')) continue;
+    for (const m of text.matchAll(SKILL_LINE)) held.add(m[1]);
+  }
+  return [...held].sort();
+}
+
 // Every generated file's text, keyed by its path from the root.
 export function generate(root, ctx) {
   const data = loadData(root);
@@ -233,6 +246,7 @@ export function generate(root, ctx) {
     if (data.packs[a.id]?.awaitingPack === true) continue;
     out[`agents/${a.id}/agent.md`] = fileText(a.id, data, ctx, root);
   }
+  Object.assign(out, indexFiles(root, packsHeld(out), out));
   for (const [rel, text] of Object.entries(out)) checkWidth(rel, text);
   return out;
 }
@@ -248,7 +262,7 @@ function listFiles(root, rel) {
 
 // Files in the generated folders that the generator does not write.
 function strays(root, wanted) {
-  return ['agents', SHAPES_DIR].flatMap((d) => listFiles(root, d))
+  return ['agents', SHAPES_DIR, INDEX_DIR].flatMap((d) => listFiles(root, d))
     .filter((f) => !wanted.includes(f));
 }
 

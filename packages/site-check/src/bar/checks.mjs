@@ -134,3 +134,177 @@ export function arabicResult(font, bidi, rtl) {
   return r('arabic', ok(pass),
     `${head}; ${bidi.runs} Latin run(s): ${bidiMsg}`);
 }
+
+// ---- Design gates: canvas (4in), static fallback (4gv), pure black or
+// white, preloader and cursor (4jg). The scans run inside the page.
+
+/** Page init script: remember WebGL canvases, clear colours, draws. */
+export const GL_INIT = () => {
+  const w = window;
+  w.__gl = new WeakSet(); w.__clear = []; w.__draws = 0;
+  const getContext = HTMLCanvasElement.prototype.getContext;
+  HTMLCanvasElement.prototype.getContext = function ctx(type, ...rest) {
+    const c = getContext.call(this, type, ...rest);
+    if (c && /webgl/.test(String(type))) w.__gl.add(this);
+    return c;
+  };
+  for (const K of [w.WebGLRenderingContext, w.WebGL2RenderingContext]) {
+    if (!K) continue;
+    const clear = K.prototype.clearColor;
+    K.prototype.clearColor = function cc(r, g, b, a) {
+      w.__clear.push([r, g, b, a]);
+      return clear.call(this, r, g, b, a);
+    };
+    for (const n of ['drawArrays', 'drawElements', 'drawArraysInstanced',
+      'drawElementsInstanced']) {
+      const f = K.prototype[n];
+      if (!f) continue;
+      K.prototype[n] = function d(...a) {
+        w.__draws += 1;
+        return f.apply(this, a);
+      };
+    }
+  }
+};
+
+export function shown(el) {
+  const s = getComputedStyle(el);
+  const b = el.getBoundingClientRect();
+  return s.display !== 'none' && s.visibility !== 'hidden'
+    && Number(s.opacity) > 0.05 && b.width > 0 && b.height > 0;
+}
+
+export function rgbaOf(c) {
+  const m = String(c).match(/[\d.]+/g);
+  if (!m || m.length < 3) return null;
+  return [+m[0], +m[1], +m[2], m.length > 3 ? +m[3] : 1];
+}
+
+export const SCAN_HELPERS = [shown, rgbaOf];
+
+// Large visible canvases, whether WebGL drew them, and large stills.
+export function scanCanvas() {
+  const big = (e) => {
+    const b = e.getBoundingClientRect();
+    return shown(e) && b.width >= 200 && b.height >= 150;
+  };
+  const canvases = [...document.querySelectorAll('canvas')].filter(big)
+    .map((c) => ({ w: Math.round(c.getBoundingClientRect().width),
+      gl: window.__gl ? window.__gl.has(c) : false }));
+  const stills = [...document.querySelectorAll(
+    'img,picture,svg,video[poster]')].filter(big).length;
+  const running = document.getAnimations().filter((a) => a.playState
+    === 'running' && a.effect && a.effect.getComputedTiming().iterations
+    === Infinity).length;
+  return { canvases, stills, running, draws: window.__draws || 0 };
+}
+
+// Opaque pure black or white in CSS, and in WebGL clear colours.
+export function scanColours() {
+  const hits = [];
+  const pure = (c) => {
+    const v = rgbaOf(c);
+    if (!v || v[3] < 0.99) return '';
+    if (v[0] + v[1] + v[2] <= 2) return 'black';
+    return v[0] + v[1] + v[2] >= 763 ? 'white' : '';
+  };
+  const els = [...document.querySelectorAll('body *')].slice(0, 3000);
+  for (const el of [document.documentElement, document.body, ...els]) {
+    if (!shown(el) && el !== document.body) continue;
+    const s = getComputedStyle(el);
+    const text = [...el.childNodes].some((n) => n.nodeType === 3
+      && n.textContent.trim());
+    const found = [[text ? s.color : '', 'text'], [s.backgroundColor, 'fill'],
+      [parseFloat(s.borderTopWidth) > 0 ? s.borderTopColor : '', 'border']];
+    for (const [c, what] of found) {
+      const p = c && pure(c);
+      if (p) hits.push(`${p} ${what} on ${el.tagName.toLowerCase()}`);
+    }
+  }
+  for (const [r, g, b, a] of window.__clear || []) {
+    const sum = r + g + b;
+    if ((a === undefined || a >= 0.99) && (sum <= 0.006 || sum >= 2.994)) {
+      hits.push('pure clear colour in WebGL');
+    }
+  }
+  return [...new Set(hits)];
+}
+
+// A preloader-like cover still over the page; run at the LCP budget.
+export function scanCover() {
+  const name = /pre-?load|loader|loading|splash|curtain|intro-screen/i;
+  const area = innerWidth * innerHeight;
+  const out = [];
+  for (const el of document.querySelectorAll('body *')) {
+    const tag = `${el.id} ${String(el.className)}`;
+    if (!name.test(tag) || !shown(el)) continue;
+    const s = getComputedStyle(el);
+    const b = el.getBoundingClientRect();
+    const cover = Math.min(b.width, innerWidth) * Math.min(b.height,
+      innerHeight);
+    if (s.position !== 'fixed' && s.position !== 'absolute') continue;
+    if (cover >= 0.8 * area) out.push(tag.trim().slice(0, 60));
+  }
+  return out;
+}
+
+// A custom cursor that hides the native one, or its follower element.
+export function scanCursor() {
+  const els = [document.documentElement, document.body,
+    ...[...document.querySelectorAll('body *')].slice(0, 3000)];
+  const hidden = els.filter((e) => getComputedStyle(e).cursor === 'none');
+  const dot = els.filter((e) => {
+    const s = getComputedStyle(e);
+    const b = e.getBoundingClientRect();
+    return /cursor/i.test(`${e.id} ${String(e.className)}`) && shown(e)
+      && s.position === 'fixed' && b.width <= 120 && b.height <= 120;
+  });
+  return { hidden: hidden.length, followers: dot.length };
+}
+
+const list = (a, n = 3) => a.slice(0, n).join('; ');
+
+/** 4in: a brand page needs a large canvas that WebGL draws on. */
+export function canvasResult(scan, brand = true) {
+  const gl = scan.canvases.filter((c) => c.gl);
+  const ev = `${scan.canvases.length} large canvas(es), ${gl.length} WebGL`;
+  if (!brand) return r('canvas', 'INFO', `${ev}; not a brand page`);
+  return r('canvas', ok(gl.length > 0), gl.length ? ev
+    : `${ev}; a brand page needs a WebGL scene (4in)`);
+}
+
+/** 4gv: under reduced motion the scene stops and a still stays. */
+export function staticFallbackResult(normal, calm) {
+  const moving = calm.canvases.length > 0 && calm.draws > 3;
+  const still = calm.stills > 0 || calm.canvases.length > 0;
+  const bad = [moving ? `canvas still drawing (${calm.draws} draws)` : '',
+    calm.running ? `${calm.running} endless animation(s) still run` : '',
+    normal.canvases.length && !still ? 'no still image replaces the scene'
+      : ''].filter(Boolean);
+  return r('static fallback', ok(bad.length === 0),
+    bad.length ? list(bad) : 'reduced motion stops the scene; a still shows');
+}
+
+/** 4jg: no opaque pure black or white, in CSS or WebGL. */
+export function pureColourResult(hits) {
+  return r('pure black or white', ok(hits.length === 0),
+    hits.length ? `${hits.length} kind(s): ${list(hits)}`
+      : 'no opaque pure black or white');
+}
+
+/** 4jg: a preloader may not hold first paint past the LCP budget. */
+export function preloaderResult(covers, at = 2500) {
+  return r('preloader', ok(covers.length === 0),
+    covers.length ? `still covering at ${at} ms: ${list(covers)}`
+      : `no cover left at ${at} ms`);
+}
+
+/** 4jg: a custom cursor never replaces the native one on touch or
+ *  under reduced motion. `seen` maps a context name to a cursor scan. */
+export function cursorResult(seen) {
+  const bad = Object.entries(seen).filter(([, c]) => c.hidden || c.followers)
+    .map(([k, c]) => `${k}: ${c.hidden} hide the pointer, ${c.followers}`
+      + ' follower(s)');
+  return r('cursor', ok(bad.length === 0),
+    bad.length ? list(bad) : 'native pointer kept on touch and reduced motion');
+}

@@ -21,8 +21,8 @@ export function referenceItems(text: string): string[] {
 
 /** One of the council's concepts in the form of the owner's lines. */
 export function councilItems(picks: MarketingCouncilPick[]): string[] {
-  return picks.map(({ draft: d }) => `${d.headline}. ${d.idea}. `
-    + `${d.hero}. ${d.motion}. For: ${d.message}`);
+  return picks.map(({ draft: d }) => `${d.headline}. ${d.centralIdea}. `
+    + `${d.heroTreatment}. ${d.motion}. For: ${d.message}`);
 }
 
 const SYSTEM = [

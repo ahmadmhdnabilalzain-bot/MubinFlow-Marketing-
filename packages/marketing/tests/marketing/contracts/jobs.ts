@@ -85,8 +85,8 @@ export function jobsContract(make: () => Promise<MarketingStore>) {
     it("keeps the history in order, once, and ends at close", async () => {
       const store = await make();
       const w = await world(store);
-      const j = await marketingOpenJob(w.env, { client: C, kind: "website",
-        title: "Website", by });
+      const j = await marketingOpenJob(w.env, { client: C, kind: "logo",
+        title: "Logo", by });
       const n = j.ok ? j.job.number : "";
       for (const kind of ["sign-off", "client-approval", "delivered"] as
         const) {

@@ -17,3 +17,6 @@ Four custom GLSL demos, one page each. Recipe:
 - Screens for demo 2: `node tools/make-screens.mjs`.
 - Query: `tier=high|low|poster`, `still=1`, `t=SECONDS`, `bare=1`.
 - Licences: `LICENCE.md`.
+
+All lab/cap-* demos and their reference sites:
+`lab/premium-bar/reference-pairs.md`.

@@ -14,11 +14,15 @@ describe("the prompt and tools", () => {
       const { host } = fakeHost();
       await runner.run(TASK.client, { task: TASK, tools: host });
       const r = s.seen[0]!;
-      expect(r.system).toContain("## Protocol digest");
-      expect(r.system).toContain("## Skills available to you");
+      // the lean prompt (LEDGER 4lp): role, protocol, hard rules
+      expect(r.system).toContain("## Your role");
+      expect(r.system).toContain("## Core protocol");
+      expect(r.system).toContain("## Hard rules");
+      expect(r.system).toContain("### Never, for your role");
+      expect(r.system).not.toContain("### Artifacts you produce");
       for (const id of ["client-onboarding", "compliance",
         "document-shapes", "uae-market"]) {
-        expect(r.system).toContain(`- ${id}:`);
+        expect(r.system).toContain(`\`${id}\``);
       }
       expect(r.system).not.toMatch(/CLAUDE\.md|Claude Code|HANDOVER/);
       // The model is the one the agent's file names (LEDGER 4hg).
@@ -41,7 +45,7 @@ describe("the prompt and tools", () => {
       .map((m) => m[1]);
     expect(custom).toHaveLength(41);
     expect(r.tools.map((t) => t.name)).toEqual(["read", "glob", "grep",
-      ...custom]);
+      "knowledge_search", ...custom]);
     expect(r.native).toEqual(["web_search", "web_fetch"]);
     expect(JSON.stringify(r.tools.find((t) => t.name === "task_update")
       ?.inputSchema)).toContain("started");

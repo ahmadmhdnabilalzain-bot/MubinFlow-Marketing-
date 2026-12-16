@@ -30,7 +30,7 @@ export const input: MarketingCouncilInput = {
   websiteStudy: "The current site is one long page with one product.",
   statements: [1, 2, 3, 4, 5].map((n) => ({ id: `S${n}`,
     text: `Strategy statement number ${n}.` })),
-  screens: SCREENS, software: true,
+  screens: SCREENS,
   benchReference: [1, 2, 3, 4, 5].map((n) =>
     `${n}. **${REF_MARK} ${n}.** A bold rival design number ${n}.`)
     .join("\n") + "\n\nNote: guesses.",
@@ -47,13 +47,20 @@ export type Script = {
 
 const concept = (id: string, n: number, s: Script) => ({
   headline: s.headline?.(n) ?? `Headline of ${id} ${n}`,
-  message: `Message of ${id} ${n}`, idea: `Idea of ${id} ${n}`,
-  layout: `Layout of ${id} ${n}`,
-  sections: ["hero", "products", "work", "contact"],
-  type: `Type ${id}`, colour: `Colour ${id} ${n}`, hero: `Hero ${id} ${n}`,
+  message: `Message of ${id} ${n}`, leadBelief: `Belief of ${id} ${n}`,
+  centralIdea: `Idea of ${id} ${n}`,
+  layout: ["hero", `story ${id} ${n}`, "work", "contact"],
+  palette: ["0A0A0A", `${(n * 17 + id.length * 31).toString(16)
+    .padStart(2, "0").toUpperCase()}8844`],
+  lookAndFeel: `Look ${id} ${n}`, type: { families: `Type ${id}`,
+    scale: "Large" },
+  heroTreatment: `Hero ${id} ${n}`,
+  suite: { live: ["Marketing", "Insurance Brokers"], coming: ["Legal"],
+    how: "As a row" },
   productAndWork: "Real screens shown", motion: "Slow scroll",
   statement: `S${((n + id.length) % 5) + 1}`, shows: "product" as const,
   screenIds: [SCREENS[(n + id.length) % 6]], sampleLabelled: true,
+  pagePicturePrompt: `A whole page ${id} ${n}`,
   cites: s.cites ?? ["L1", "G1"] });
 
 /** Five labels with as many different statements as there are. */
@@ -114,3 +121,7 @@ export function member(id: string, s: Script = {}): MarketingCouncilMember
 
 export const three = (s: Script = {}) => [member("alpha", s),
   member("beta", s), member("gamma", { ...s, vendor: "alpha" })];
+
+/** One scripted draft, as JSON text, for a test to change. */
+export const draftOf = (id: string, n: number): string =>
+  JSON.stringify(concept(id, n, {}));

@@ -36,7 +36,9 @@ Three territories, each with a name, a one-line truth, a tone, a score
 of 0 to 3 on each gate, and why it was kept or dropped.
 
 ## The idea
-Headline: the line.
+Headline: the line. It is advisory: a website concept writes its own
+headline and is not bound to this one. Fixed elements name no headline,
+wording or screen that every concept must use.
 Repeating device: what repeats in every execution.
 Swap test: the result, in one sentence.
 Fixed elements: see Fixed and flexible.

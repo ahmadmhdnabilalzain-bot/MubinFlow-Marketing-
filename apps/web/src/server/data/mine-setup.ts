@@ -51,6 +51,12 @@ export async function setupOf(seat: Seat, client: string):
     budgets: { contentCreating: bu.ok
       ? bu.record.budgets.contentCreating : "",
     boostingAndOthers: bu.ok ? bu.record.budgets.boostingAndOthers : "" },
+    choices: { ...(set?.offers ? { offers: set.offers } : {}),
+      ...(set?.leads ? { leads: set.leads } : {}),
+      ...(set?.focus ? { focus: set.focus } : {}),
+      ...(set?.messages ? { messages: set.messages } : {}),
+      ...(set?.comments ? { comments: set.comments } : {}),
+      considerArabic: set?.considerArabic === true },
     replies: set?.replies ?? null,
     silence: set?.silenceApprovesAfterHours === undefined ? 24
       : set.silenceApprovesAfterHours };

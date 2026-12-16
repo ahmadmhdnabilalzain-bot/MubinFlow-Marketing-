@@ -124,3 +124,15 @@ describe("marketing-strategy", () => {
     });
   });
 });
+
+describe("the strategy gives a set to lead with (LEDGER 4ll)", () => {
+  const lead = (n: number) => Array.from({ length: n }, (_x, i) => ({
+    belief: `belief ${i}`, moment: `moment ${i}`, proof: `proof ${i}` }));
+  const p = "body.audienceAndPositioning.landingLeads";
+  it("accepts several beliefs with their moments", () => {
+    expect(path(p, lead(3))).toBe("");
+  });
+  it("refuses one belief for every concept", () => {
+    expect(path(p, lead(1))).toBe(p);
+  });
+});

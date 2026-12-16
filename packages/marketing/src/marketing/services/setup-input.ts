@@ -1,7 +1,8 @@
 // What the set-up steps take. Names, sector and place are free text
 // and carry the card rule; the rest are contract shapes.
 import {
-  Lang, MarketingBilingualName, MarketingClientId, MarketingContentKind,
+  Lang, MarketingBilingualName, MarketingClientId, MarketingClientSettings,
+  MarketingContentKind,
   MarketingPlatformId, Money, marketingData, marketingLooksLikeCardNumber,
 } from "@payroll/contract";
 import { z } from "zod";
@@ -54,3 +55,10 @@ export const MarketingSetupSilenceIn = z.strictObject({
   session, client,
   hours: z.number().int().min(1).max(720).nullable(),
 });
+
+/** The five choices and the Arabic box (`LEDGER.md` 4br, 4bm). A
+ * choice left out is left as it was; none is free text. */
+export const MarketingSetupChoicesIn = MarketingClientSettings.pick({
+  offers: true, leads: true, focus: true, messages: true, comments: true,
+  considerArabic: true,
+}).extend({ session, client });

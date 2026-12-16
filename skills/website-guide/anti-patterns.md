@@ -23,7 +23,8 @@ How each item is checked:
 - Rule: no row of identical icon, title and paragraph boxes.
 - Why: the first template a visitor has seen on every SaaS site.
 - Instead: one dominant module, real product evidence, varied scale.
-- Checked: by eye: three or more equal sibling cards in one row.
+- Checked: mechanical: `lintNever` (three or more equal columns, card
+  grids); by eye: three or more equal sibling cards in one row.
 
 ### L2. Cookie-cutter hero
 - Rule: no centred headline, subline, two buttons over a static image.
@@ -55,7 +56,8 @@ How each item is checked:
 - Rule: no small default pill buttons as the main action.
 - Why: owner ruling 4iz; the action is the page's job and looks timid.
 - Instead: a designed action: scale, weight and shape from the brand.
-- Checked: by eye: main action under 44 px high or stock pill fails.
+- Checked: mechanical: `lintNever` (pill radius on a button, mock
+  browser or window widget); by eye: main action under 44 px fails.
 
 ### L7. Voids, filler and covered content
 - Rule: no empty band over half a screen; no section of heading only;
@@ -87,7 +89,8 @@ How each item is checked:
 - Why: the palette every generated site has; gold on black is the
   Gulf cliché ([Gulf clichés](../taste/gulf-cliches.md)).
 - Instead: brand palette, one accent carrying every action.
-- Checked: by eye: purple gradient button or backdrop is a fail.
+- Checked: mechanical: `lintNever` (any colour not in `palette.css`,
+  4if); by eye: purple gradient button or backdrop is a fail.
 - Also fail: a framework's default indigo or violet as the accent
   (Tailwind's `#6366f1`, `#4f46e5`, `#8b5cf6`, `#7c3aed`), and any
   two-stop hero gradient such as purple to blue or blue to cyan.
@@ -134,7 +137,8 @@ How each item is checked:
 - Why: owner ruling 4iy: scored 1 out of 10; flat clip-art is no image.
 - Instead: generated photography, Blender render, crafted WebGL, a
   real product interface, or strong type.
-- Checked: by eye: every visual named with its source; shapes fail.
+- Checked: mechanical: `lintNever` (an SVG of bare shapes with no
+  image or text); by eye: every visual named with its source.
 
 ### I2. Generic stock visuals
 - Rule: no cheesy stock photos, overused 3D blobs or glossy orbs.

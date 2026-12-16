@@ -71,6 +71,12 @@ the idea needs it; record the reason ([Gulf clichés](
 
 ## Judging a software hero
 
+Run on the chosen design and its pictures (`website-concept-pictures`,
+`choice.heroCheck`), not on a concept idea (`LEDGER.md` 4ll): at the idea
+stage glass, orbs, monoliths and floating cards are allowed, and only
+fixed facts and the suite are checked. A chosen design that has not
+passed these seven is not approved.
+
 Run the [critique order](critique-method.md), with these questions in
 step 1 and 6:
 

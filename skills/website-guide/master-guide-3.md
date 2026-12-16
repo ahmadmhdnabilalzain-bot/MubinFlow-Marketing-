@@ -27,8 +27,8 @@ item binds. Copy items hold in English and Arabic alike.
   written for this page, as in "Scroll to explore", "Selected Works
   [04]", "Initiate Project". Never "Learn more", "Click here", "Read
   more", or "اكتشف المزيد", "اضغط هنا", "اقرأ المزيد".
-- Check: search the markup for those labels: zero; a link's name says
-  where it goes.
+- Check: `lintNever` in `site_check` searches link and button names and
+  aria labels for those labels: zero; a link's name says where it goes.
 
 ## Light, depth and glass
 

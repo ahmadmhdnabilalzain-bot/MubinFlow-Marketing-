@@ -45,9 +45,8 @@
   "artifacts": {
     "website-concept": {
       "needs": [
-        { "artifact": "website-brief", "status": "signed-off" },
-        { "artifact": "brand-guidelines", "status": "signed-off" },
-        { "artifact": "creative-direction", "status": "signed-off" }
+        { "artifact": "client-brief", "status": "signed-off" },
+        { "artifact": "assessment-website", "status": "signed-off" }
       ],
       "cadence": "once",
       "clientApproval": "always",

@@ -15,9 +15,7 @@ const root = path.join(here, '..', '..');
 const tool = path.join(root, 'tools', 'visual-flow.mjs');
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'vflow-'));
 const order = path.join(tmp, 'order.json');
-const CHAIN = ['client-brief', 'research-dossier', 'marketing-strategy',
-  'brand-guidelines', 'creative-direction', 'assessment-website',
-  'website-brief'];
+const CHAIN = ['client-brief', 'assessment-website', 'brand-guidelines'];
 const join = (v) => Array.isArray(v) ? v.map(join) : v && typeof v ===
   'object' ? (v.$lines ? v.$lines.map(join).join(' ') : Object.fromEntries(
     Object.entries(v).map(([k, x]) => [k, join(x)]))) : v;
@@ -59,9 +57,9 @@ const real = JSON.parse(fs.readFileSync(path.join(here, 'concepts.json'),
 const realDoc = { body: { landingConcepts: real, conceptComments: [],
   business: { software: true },
   conceptReview: { job: 'agency-only' },
-  sourcesRead: [{ source: 'marketing-strategy' }] } };
-init(CHAIN.slice(0, 6), 'agency-only');
-run('A1 concept with the chain incomplete (no website-brief)',
+  sourcesRead: [{ source: 'client-brief' }] } };
+init(CHAIN.slice(0, 1), 'agency-only');
+run('A1 concept with the chain incomplete (no website study)',
   rec('website-concept', { kind: 'make' }));
 init(CHAIN, 'agency-only');
 run('A2 sign-off with three approved of eight, one source cited',
@@ -108,12 +106,17 @@ run('B9b the next step is blocked by it',
 // ---- C: our own site, with the owner's go ----
 console.log('# C. our own site (agency-only): the owner reviews\n');
 const own = structuredClone(concept);
-own.body.conceptReview = { job: 'agency-only' };
+const SUITE = { live: ['Marketing', 'Insurance Brokers'], coming: [
+  'Projects Management', 'Legal', 'F&B', 'Event Management',
+  'Facilities Management', 'Factories'], how: 'one wall of the suite' };
+for (const c of own.body.landingConcepts) c.suite = SUITE;
+own.body.conceptReview = { job: 'agency-only',
+  bench: 'lab/visual-flow/bench-fixture.json' };
 init(CHAIN, 'agency-only');
 run('C1 concept signed with no owner go', rec('website-concept'), own);
 own.body.conceptReview.ownerGo = { sheet: 'sheets/five-concepts.pdf',
   set: ['bean-path', 'drum-glow', 'quoz-map', 'cup-layers', 'sack-skyline'],
-  fingerprint: 'b6ba9ab60d6d5', by: { name: 'The owner', role: 'owner' },
+  fingerprint: '7746eb63a07fd', by: { name: 'The owner', role: 'owner' },
   date: '2026-12-19' };
 run('C2 concept signed with the owner\'s go on the five',
   rec('website-concept'), own);

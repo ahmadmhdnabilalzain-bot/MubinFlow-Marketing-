@@ -6394,3 +6394,15 @@ The owner's words are in
 - **Owner**: on the old branch `claude/w-client-zero`: "if it's not
   needed, delete it. Why you're asking me?" Deleting a branch the
   lead's work no longer needs is the lead's technical call.
+
+### 4ls. New site and upgrade are two scenarios (owner, 16 Dec)
+
+- **Owner**: some clients have no website; then the job is a new
+  site, not an upgrade, and the questions differ.
+- **Decided by the lead**: the intake records the scenario, "upgrade"
+  or "new". An upgrade runs the site survey and asks from it; a new
+  site asks about the business, customers, pages, words and photos
+  held, and domain and hosting still to buy. The hand-over reviewer
+  judges against the scenario, and the hosting step covers "none
+  yet" (the client buys the domain and host; we give the steps).
+  Each case has a test and a live run.

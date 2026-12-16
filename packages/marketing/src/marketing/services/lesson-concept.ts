@@ -19,11 +19,11 @@ import { marketingLessonKey, type MarketingLessonStore }
 const ART = "website-concept";
 const WRITER = "creative-director";
 
-/** Why a concept failed: a failed sector check is a rule, a lack of fit
- * is the brief. */
+/** Why a concept failed: one the client or owner dropped is taste; one
+ * the creative director returned is the brief. A sector rule is no ground
+ * at the idea stage (LEDGER 4ll). */
 const groundOf = (c: MarketingWrittenConcept) =>
-  c.status === "dropped" ? "taste" as const
-    : c.sectorCheck.passed ? "brief" as const : "rule" as const;
+  c.status === "dropped" ? "taste" as const : "brief" as const;
 
 const quotesOf = (c: MarketingWrittenConcept,
   comments: readonly MarketingConceptComment[]) => [

@@ -61,8 +61,8 @@ const Business = marketingSection({
 
 /** What the concept writer read and cites: the signed strategy and
  * direction and the product's screens (LEDGER, the signed chain). */
-export const MARKETING_CONCEPT_SOURCES = ["marketing-strategy",
-  "creative-direction", "product-screen-inventory"] as const;
+export const MARKETING_CONCEPT_SOURCES = ["client-brief",
+  "assessment-website", "product-screen-inventory"] as const;
 const SourceRead = z.strictObject({
   source: z.enum(MARKETING_CONCEPT_SOURCES),
   cited: marketingProse(300),
@@ -77,10 +77,12 @@ export const MarketingWebsiteConceptBody = z.strictObject({
   landingConcepts: marketingTable(MarketingWrittenConcept, { min: 1 }),
   conceptComments: marketingTable(MarketingConceptComment),
   conceptReview: MarketingConceptReview,
-  pageMap: marketingTable(Page, { min: 1 }),
-  lookAndMotion: Look,
-  toneAndArabic: Tone,
-  visualAndThreeDDirection: Visual,
+  // The site-wide sections come from the chosen concept, after it is
+  // chosen (LEDGER 4ll): they are written when the concept is signed.
+  pageMap: marketingTable(Page, { min: 1 }).optional(),
+  lookAndMotion: Look.optional(),
+  toneAndArabic: Tone.optional(),
+  visualAndThreeDDirection: Visual.optional(),
 });
 export type MarketingWebsiteConceptBody =
   z.infer<typeof MarketingWebsiteConceptBody>;
@@ -89,19 +91,37 @@ export type MarketingWebsiteConceptBody =
 export const MarketingWebsiteConcept = marketingArtifact(
   "website-concept", MarketingWebsiteConceptBody,
 ).superRefine((doc, ctx) => {
+  const signed = ["signed-off", "released"].includes(doc.envelope.status);
+  const rv = doc.body.conceptReview;
+  const whole = signed || (rv.job === "agency-only"
+    && rv.awaitingGo === true);
   checkConceptLoop(doc.body.landingConcepts, doc.body.conceptComments,
-    doc.body.business.software, ["landingConcepts"], ctx);
-  checkConceptReview(doc.body.landingConcepts, doc.body.conceptReview,
-    ["signed-off", "released"].includes(doc.envelope.status),
+    whole, ["landingConcepts"], ctx);
+  checkConceptReview(doc.body.landingConcepts, rv, signed,
     ["conceptReview"], ctx);
+  if (whole && rv.job === "agency-only" && rv.bench === undefined) {
+    ctx.addIssue({ code: "custom", path: ["body", "conceptReview", "bench"],
+      message: "the five are judged blind beside the owner's five before "
+        + "the owner sees them" });
+  }
+  if (signed) {
+    for (const k of ["pageMap", "lookAndMotion", "toneAndArabic",
+      "visualAndThreeDDirection"] as const) {
+      if (doc.body[k] === undefined) {
+        ctx.addIssue({ code: "custom", path: ["body", k],
+          message: "a signed concept has the site-wide sections, from "
+            + "the chosen concept" });
+      }
+    }
+  }
   for (const need of MARKETING_CONCEPT_SOURCES) {
     if (!doc.body.sourcesRead.some((r) => r.source === need)) {
       ctx.addIssue({ code: "custom", path: ["body", "sourcesRead"],
         message: `the concept cites the ${need}` });
     }
   }
-  requireBuiltFrom(doc, ctx, ["website-brief", "brand-guidelines",
-    "creative-direction"], "a website concept");
+  requireBuiltFrom(doc, ctx, ["client-brief", "assessment-website"],
+    "a website concept");
 });
 export type MarketingWebsiteConcept =
   z.infer<typeof MarketingWebsiteConcept>;

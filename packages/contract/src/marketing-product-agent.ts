@@ -12,12 +12,17 @@ import {
   marketingData,
 } from "./marketing-product-ids";
 
+/** The job a task is billed to: a client job, or an internal job
+ * `INT-<name>` of the agency's own work (LEDGER 4la). */
+export const MarketingTaskJobNumber = z.union([MarketingJobNumber,
+  z.string().regex(/^INT-[a-z0-9][a-z0-9-]{0,59}$/)]);
+
 /** One thing an agent is asked to make, built from named versions:
  * its step, artifact, period, key and version are fields. */
 export const MarketingTask = z.strictObject({
   id: MarketingId,
   client: MarketingClientId,
-  jobNumber: MarketingJobNumber.optional(),
+  jobNumber: MarketingTaskJobNumber.optional(),
   agent: MarketingAgentId,
   artifact: z.union([MarketingArtifactId, z.literal("consult")]),
   step: z.string().regex(/^[a-z0-9][a-z0-9-]{0,59}$/),

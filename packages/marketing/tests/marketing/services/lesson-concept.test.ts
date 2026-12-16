@@ -18,17 +18,16 @@ import { CLIENT, PERIOD } from "./lesson-kit";
 const AT = "2026-12-16T10:00:00.000Z";
 const OTHER = "other-client";
 const concept = (id: string, o: object = {}): MarketingWrittenConcept => ({
-  promptData: "a prompt", id, centralIdea: `idea ${id}`, device: `device ${id}`,
-  composition: `comp ${id}`, world: "w", status: "approved",
-  headline: `headline ${id}`, message: `message ${id}`, statement: "S1",
-  sectorFile: "creative-director/frameworks/sector-technology.md",
-  sectorCheck: { passed: true, note: "ok" }, fit: "fit",
-  fitBy: "creative-director",
-  product: { led: true, shows: "product", screenIds: [`screen ${id}`],
-    screens: "placed-in-code", sampleDataLabelled: true }, ...o });
+  id, centralIdea: `idea ${id}`, headline: `headline ${id}`,
+  message: `message ${id}`, leadBelief: `belief ${id}`, statement: "S1",
+  lookAndFeel: "look", layout: ["hero", "suite", "order"],
+  palette: ["112233", "AABBCC"], type: { families: "f", scale: "s" },
+  heroTreatment: "hero", suite: { live: ["A", "B"], coming: [], how: "x" },
+  productAndWork: "shown", screenIds: [`screen ${id}`], motion: "m",
+  pagePicture: { target: "full landing page", prompt: "a page" },
+  status: "approved", fit: "fit", fitBy: "creative-director", ...o });
 const rejected = concept("glass-cube", { status: "rejected",
-  rejectedWhy: "Stock tech look; no real screen.",
-  sectorCheck: { passed: false, note: "fails swap test" }, fit: "not fit" });
+  rejectedWhy: "Stock tech look; no real screen.", fit: "not fit" });
 const comment = (concept: string, o: object = {}): MarketingConceptComment => ({
   concept, by: "creative-director", point: "Show a real screen.",
   status: "open", ...o } as MarketingConceptComment);

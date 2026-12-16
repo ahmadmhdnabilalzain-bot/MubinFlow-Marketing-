@@ -1,0 +1,4 @@
+lower-third ink boxes at rest: [[116.8125,898.203125,437.34375,94],[116.8125,986.140625,333.09375,66]]
+census: {"under":2,"lt":5}
+PLATE SCAN lower-third f30: pixels outside card box 1846755, changed vs bare picture 0 (inside box 226845)
+MOTION BLUR SCAN headline rise f5: hard horizontal edges (step >40) blur off 20191, blur on 20071
