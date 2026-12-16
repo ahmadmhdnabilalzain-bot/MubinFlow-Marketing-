@@ -5,7 +5,8 @@
 // judgement, and the lifecycle replaces it.
 import {
   checkConceptBreadth, checkFiveDistinct, MarketingWrittenConcept,
-  MARKETING_PAGE_PICTURE_TARGET, type MarketingCouncilPick,
+  marketingConceptBrandProblems, MARKETING_PAGE_PICTURE_TARGET,
+  type MarketingBrandKept, type MarketingCouncilPick,
 } from "@payroll/contract";
 import { z } from "zod";
 
@@ -14,7 +15,7 @@ import { z } from "zod";
 export function councilConcept(p: MarketingCouncilPick, n: number):
   MarketingWrittenConcept {
   const { id: _i, drafter: _d, sampleLabelled: _s, cites: _c,
-    pagePicturePrompt, ...d } = p.draft;
+    logo: _l, pagePicturePrompt, ...d } = p.draft;
   return MarketingWrittenConcept.parse({ ...d, id: `council-${n}`,
     pagePicture: { target: MARKETING_PAGE_PICTURE_TARGET,
       prompt: pagePicturePrompt },
@@ -24,6 +25,13 @@ export function councilConcept(p: MarketingCouncilPick, n: number):
 /** The five as written concepts. */
 export const councilConcepts = (picks: MarketingCouncilPick[]) =>
   picks.map((p, i) => councilConcept(p, i + 1));
+
+/** Why the five do not keep the brand: a concept that drops the
+ * recorded logo or a brand colour (LEDGER 4lu). [] when all keep it. */
+export const brandProblems = (picks: MarketingCouncilPick[],
+  kept: MarketingBrandKept): string[] => picks.flatMap((p, i) =>
+  marketingConceptBrandProblems({ id: `council-${i + 1}`,
+    palette: p.draft.palette, logo: p.draft.logo }, kept));
 
 /** What the concept contract says against the five; [] when none. */
 export function conceptProblems(list: MarketingWrittenConcept[]): string[] {
