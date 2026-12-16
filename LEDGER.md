@@ -5949,3 +5949,20 @@ The owner's words are in
   is the base of the English wide hero. The picture model edits it to
   fix its few text faults and makes the Arabic wide and the phone
   poster from it, inside the three calls of 4km.
+
+### 4kp. Concept, then prompt, then picture, then design (owner, 16 Dec)
+
+- **Owner**: "then we need to proceed with concepts. once approved,
+  they get converted into image generation prompts. and since they
+  are editable, we use them for the design."
+- **Decided**: the standing way for every website and visual order.
+  (1) Concepts in words, approved. (2) Each becomes a picture prompt;
+  pictures are made from it directly, with no Blender layout first
+  (Blender only when a real object must keep its exact shape). (3)
+  The approved picture is changed by edit prompts, never redrawn
+  from zero. (4) The page is designed around it: words a visitor
+  reads or clicks (headline, buttons, prices, legal lines) are live
+  text in code, not pixels; the picture can be split into layers
+  (background, objects) for depth and motion. The creative director
+  judges each step against the approved concept and the owner's
+  references.
