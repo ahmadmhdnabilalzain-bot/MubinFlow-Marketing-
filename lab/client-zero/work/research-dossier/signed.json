@@ -1,0 +1,1585 @@
+{
+ "envelope": {
+  "artifact": "research-dossier",
+  "client": "mubinflow-9491a4",
+  "version": 1,
+  "date": "2026-12-16",
+  "author": "marketing-strategist",
+  "status": "signed-off",
+  "builtFrom": [
+   {
+    "artifact": "client-brief",
+    "version": 1
+   }
+  ],
+  "reviews": [],
+  "openItems": [
+   {
+    "item": "Owner answers the 35 open brief questions: target, date, budget, price of Insurance Brokers, Arabic share, claim signer",
+    "owner": "client",
+    "due": "2026-12-18"
+   },
+   {
+    "item": "Give access to analytics, Search Console and sign-up records, then rebuild the baseline",
+    "owner": "marketing-analyst",
+    "due": "2026-12-21"
+   },
+   {
+    "item": "Read the leaders' figures (Instagram, TikTok, LinkedIn) when a source is connected",
+    "owner": "marketing-strategist",
+    "due": "2026-12-23"
+   },
+   {
+    "item": "Open Meta Ad Library and Google Ads Transparency for the five agencies; read 30 reviews each",
+    "owner": "marketing-strategist",
+    "due": "2026-12-23"
+   },
+   {
+    "item": "Confirm Arabic term demand with a second source (most Arabic terms returned no figure)",
+    "owner": "seo-specialist",
+    "due": "2026-12-23"
+   },
+   {
+    "item": "Size the UAE broker and SME segments from official counts",
+    "owner": "marketing-strategist",
+    "due": "2026-12-23"
+   },
+   {
+    "item": "Owner states MubinFlow's minimum term and cancellation for monthly packages (not in the repo)",
+    "owner": "client",
+    "due": "2026-12-18"
+   },
+   {
+    "item": "Make a feature and quality comparison of Insurance Brokers against Zarina, Cortix and BrokerageLoop once the product is demonstrable",
+    "owner": "marketing-strategist",
+    "due": "2026-12-23"
+   },
+   {
+    "item": "Re-read Google Ads volumes in 90 days to check the one-year seasonality",
+    "owner": "seo-specialist",
+    "due": "2027-03-16"
+   }
+  ],
+  "handOff": [
+   {
+    "to": "creative-director",
+    "by": "2026-12-18",
+    "next": "Read Audience, Competitors and Voice of customer; use approval of every piece and the shown price as the lead."
+   },
+   {
+    "to": "performance-lead",
+    "by": "2026-12-18",
+    "next": "Read Funnel baseline and Market and demand; baseline is empty until access is given."
+   },
+   {
+    "to": "seo-specialist",
+    "by": "2026-12-18",
+    "next": "Read Keywords and Market and demand; confirm Arabic demand with a second source."
+   },
+   {
+    "to": "ppc-specialist",
+    "by": "2026-12-18",
+    "next": "Read Keywords: per-term paid competition, CPC and bid range sit in the rivalPresence column (USD, Google Ads, 2026-12-16); no budget is set."
+   },
+   {
+    "to": "copywriter",
+    "by": "2026-12-18",
+    "next": "Read Voice of customer and Claims limits; smart, never AI; no superlatives."
+   },
+   {
+    "to": "trend-analyst",
+    "by": "2026-12-18",
+    "next": "Read Audience and Competitors; judge what fits, including the March swing."
+   }
+  ],
+  "signOff": {
+   "by": "account-manager",
+   "date": "2026-12-16"
+  }
+ },
+ "body": {
+  "summary": {
+   "goalArithmetic": {
+    "goal": "Assumed, owner to confirm: contact-form demo requests and Marketing sign-ups from mubinflow.ae. The requirement (client-brief v1) is that a visitor concludes the company is highly capable and is one to work with.",
+    "date": {
+     "notKnown": "The owner has set no target date (brief question 11).",
+     "askedOf": "Owner of MubinFlow"
+    },
+    "monthlyBudget": {
+     "notKnown": "No paid-media budget stated (brief question 18).",
+     "askedOf": "Owner of MubinFlow"
+    },
+    "runRate": {
+     "notKnown": "No analytics, form log or sign-up record has been read, so there is no baseline (brief question 9)."
+    },
+    "gap": {
+     "notKnown": "Gap needs a target and a baseline; neither exists yet."
+    }
+   },
+   "bindingLimit": {
+    "notKnown": "Not known whether demand, conversion or capacity binds first: no target, baseline or capacity ceiling exists. Measured search demand is small (see Market and demand), so demand is the first thing to test.",
+    "askedOf": "Owner of MubinFlow"
+   },
+   "findings": [
+    {
+     "finding": "A shown fixed price is normal among UAE social agencies, and MubinFlow's price per piece sits higher (about 310 to 330 against 100 to 170 at Si3 and Pro Web, level with GCC Corporate), so price cannot be the argument; approval of every piece and the kind of piece must be.",
+     "evidence": "Seven of eight agency pages read show prices (AED 1,099 to 10,000 a month). Package 1 (5,000) holds 16 pieces and package 2 (8,000) 24, zip, no posting (LEDGER 4hi, 4gl): 312.50 and 333.33 a piece; Si3 5,000 (30 pieces) 167, Pro Web 5,000 (30) 167, GCC Corporate 5,000 (16) 312.50, Digital Arab 9,500 (24) 396. Read 2026-12-16."
+    },
+    {
+     "finding": "Measured UAE search demand sits in agency head terms, not in MubinFlow's own words; Insurance Brokers terms are almost silent, so that page cannot count on search.",
+     "evidence": "Google Ads averages, UAE, Dec 2025 to Nov 2026: digital marketing agency dubai 3,600 a month; seo company dubai 4,400; marketing agency dubai 1,300; insurance broker software 10; ai marketing agency dubai 30. Arabic broker terms: no figure. sources.md section 5."
+    },
+    {
+     "finding": "UAE insurance-broker software is a crowded field that mostly hides its price: one vendor in eight shows one. A visible price would be a real difference, if the owner allows it.",
+     "evidence": "Zarina CRM shows USD 2,900 to 4,640 one-time; Cortix, Vaatun, SAIBAOnline, Analyst, eVitalyst, Voxtron publish none; BrokerageLoop states its price is not published. Read 2026-12-16; sources.md section 3."
+    }
+   ],
+   "diagnosis": "A UAE owner or broker can already buy a priced agency package, a cheap scheduler or a broker system, so MubinFlow wins only if the page shows quickly what the others do not: the client approves every piece, prices are fixed and shown, and the product can be seen working (example data, labelled). The page must also carry proof without inventing any (no reviews, clients or results exist), name Marketing and Insurance Brokers in place of the HR and payroll wording of the live page, and plan for small measured search demand."
+  },
+  "companyOffer": {
+   "products": [
+    {
+     "product": "Social media package 1 (a month)",
+     "priceAed": "5000.00",
+     "contributionAed": {
+      "notKnown": "Contribution needs the costing sheet; the 4hi estimate is a planning figure, not a sheet.",
+      "askedOf": "costing-analyst"
+     }
+    },
+    {
+     "product": "Social media package 2 (a month)",
+     "priceAed": "8000.00",
+     "contributionAed": {
+      "notKnown": "As package 1.",
+      "askedOf": "costing-analyst"
+     }
+    },
+    {
+     "product": "SEO and GEO (a month)",
+     "priceAed": "1500.00",
+     "contributionAed": {
+      "notKnown": "Held by the costing analyst; margin figure not in the brief.",
+      "askedOf": "costing-analyst"
+     }
+    },
+    {
+     "product": "Scheduling (a month)",
+     "priceAed": "800.00",
+     "contributionAed": {
+      "notKnown": "Held by the costing analyst.",
+      "askedOf": "costing-analyst"
+     }
+    },
+    {
+     "product": "Paid ads management with daily replies (a month)",
+     "priceAed": "3000.00",
+     "contributionAed": {
+      "notKnown": "Held by the costing analyst; ad spend is the client's own.",
+      "askedOf": "costing-analyst"
+     }
+    },
+    {
+     "product": "Logo package with cards and stamp (one-off)",
+     "priceAed": "1500.00",
+     "contributionAed": {
+      "notKnown": "Held by the costing analyst.",
+      "askedOf": "costing-analyst"
+     }
+    },
+    {
+     "product": "Website (one-off, this job's service)",
+     "priceAed": "2000.00",
+     "contributionAed": {
+      "notKnown": "Held by the costing analyst; charge to this own job not decided (brief question 19).",
+      "askedOf": "costing-analyst"
+     }
+    },
+    {
+     "product": "Hosting on Cloudflare (a year)",
+     "priceAed": "500.00",
+     "contributionAed": {
+      "notKnown": "Held by the costing analyst.",
+      "askedOf": "costing-analyst"
+     }
+    },
+    {
+     "product": "MubinFlow - Insurance Brokers system",
+     "priceAed": {
+      "notKnown": "The repo holds no price and the site shows none (brief question 22).",
+      "askedOf": "Owner of MubinFlow"
+     },
+     "contributionAed": {
+      "notKnown": "No price, so no contribution.",
+      "askedOf": "Owner of MubinFlow"
+     }
+    }
+   ],
+   "capacityLimits": [
+    {
+     "kind": "delivery",
+     "limit": {
+      "notKnown": "Most demos or new Marketing clients a month that can be served is not recorded; agent work is limited by cost and queue, not people (brief).",
+      "askedOf": "Owner of MubinFlow"
+     },
+     "basis": "client-brief v2, goalTargetCeilingLeadDefinition.capacityCeiling"
+    },
+    {
+     "kind": "staff",
+     "limit": {
+      "notKnown": "Who answers contact-form requests and how many a month they can take is not known (brief question 23).",
+      "askedOf": "Owner of MubinFlow"
+     },
+     "basis": "client-brief v2, offerAndSalesProcess.whoAnswers"
+    }
+   ],
+   "salesProcess": {
+    "answeredBy": "Insurance Brokers and coming-soon cards lead to the contact form; the site says it replies by e-mail. Who replies is not known (brief question 23). Marketing is self-serve: sign-up, tier, order, payment, invoice.",
+    "responseTime": {
+     "notKnown": "No reply time stated; the site promises an e-mail reply without a time (brief question 25)."
+    },
+    "hours": {
+     "notKnown": "Hours in which requests are answered are not stated (brief question 24)."
+    }
+   },
+   "strengths": [
+    "[Repo decision] Fixed AED prices already decided, shown before any work, with no VAT line (LEDGER 4hj, 4ho, 4hq, 4io).",
+    "[Example screen, not a client] The client approves every piece before it is used: a 'What waits for me' screen with one-touch Approve.",
+    "[Example screens] A working product exists: 25 captured screens from sign-up to invoice, English and Arabic; example data, not a client's results.",
+    "[Stated by owner, unchecked] Company plate and trade licence line in the footer; legal name and zone unconfirmed."
+   ],
+   "weaknesses": [
+    "No reviews, named clients, results or testimonials exist to show (brief: reputation not known); the site must show none and nothing may be invented.",
+    "The live page at mubinflow.ae read on 2026-12-16 describes HR, payroll and finance; the new site must name Marketing and Insurance Brokers.",
+    "The site-v3 look was retired on 16 Dec (HANDOVER; LEDGER 4ks); the new home is built fresh.",
+    "Insurance Brokers has no price and no named customer; six sectors are named only, with no description (LEDGER 4is).",
+    "The content package is delivered as a zip and the agency does not post (LEDGER 4gl); GCC Marketing lists 'Publishing & Scheduling' inside its tiers, and MubinFlow sells scheduling apart at AED 800."
+   ]
+  },
+  "funnelBaseline": {
+   "stages": [
+    {
+     "stage": "Visits to mubinflow.ae",
+     "volume": {
+      "notKnown": "No analytics read.",
+      "askedOf": "Owner of MubinFlow"
+     },
+     "rate": {
+      "notKnown": "No analytics read.",
+      "askedOf": "Owner of MubinFlow"
+     },
+     "source": "none: analytics not given",
+     "grade": "assumed",
+     "date": "2026-12-16"
+    },
+    {
+     "stage": "Contact-form requests",
+     "volume": {
+      "notKnown": "No form log read.",
+      "askedOf": "Owner of MubinFlow"
+     },
+     "rate": {
+      "notKnown": "Needs visits and requests.",
+      "askedOf": "Owner of MubinFlow"
+     },
+     "source": "none: form log not given",
+     "grade": "assumed",
+     "date": "2026-12-16"
+    },
+    {
+     "stage": "Marketing sign-ups",
+     "volume": {
+      "notKnown": "No product record read.",
+      "askedOf": "Owner of MubinFlow"
+     },
+     "rate": {
+      "notKnown": "Needs visits and sign-ups.",
+      "askedOf": "Owner of MubinFlow"
+     },
+     "source": "none: records not read",
+     "grade": "assumed",
+     "date": "2026-12-16"
+    },
+    {
+     "stage": "Sign-ups that pay for a plan",
+     "volume": {
+      "notKnown": "No order record read.",
+      "askedOf": "Owner of MubinFlow"
+     },
+     "rate": {
+      "notKnown": "Close rate not known (brief question 16).",
+      "askedOf": "Owner of MubinFlow"
+     },
+     "source": "none: orders not read",
+     "grade": "assumed",
+     "date": "2026-12-16"
+    }
+   ],
+   "rebuilt": {
+    "notApplicable": "Not rebuilt: no tracking exists to rebuild from; the brief says the site tracks no event (confirm, question 31). The marketing-analyst takes the baseline once access is given."
+   },
+   "ownedChannels": [
+    {
+     "channel": "mubinflow.ae (Cloudflare Pages)",
+     "numbers": {
+      "notKnown": "Last 90 days of visits and requests not read; no access given (brief question 9)."
+     }
+    },
+    {
+     "channel": "Instagram, LinkedIn, TikTok, YouTube, Facebook accounts linked from the site",
+     "numbers": {
+      "notKnown": "Not read: addresses come from the site and ownership is unconfirmed (brief question 30); no source is connected to read followers or posts."
+     }
+    }
+   ]
+  },
+  "marketDemand": {
+   "servedMarket": "UAE businesses buying social media, search, logo and website work as a monthly or one-off service, and UAE insurance brokers needing one system for client records, renewals, quotations and claims.",
+   "size": {
+    "notKnown": "No sourced count of UAE businesses or insurance brokers was read for this dossier. To be found from official licence and register counts, then a bottom-up range; no figure is guessed."
+   },
+   "searchDemand": [
+    {
+     "term": "digital marketing agency dubai",
+     "language": "en",
+     "low": 2400,
+     "high": 6600,
+     "source": "Google Ads, dataforseo, 2026-12-16"
+    },
+    {
+     "term": "marketing agency dubai",
+     "language": "en",
+     "low": 1000,
+     "high": 1300,
+     "source": "Google Ads, dataforseo, 2026-12-16"
+    },
+    {
+     "term": "seo company dubai",
+     "language": "en",
+     "low": 2900,
+     "high": 8100,
+     "source": "Google Ads, dataforseo, 2026-12-16"
+    },
+    {
+     "term": "website design dubai",
+     "language": "en",
+     "low": 1600,
+     "high": 4400,
+     "source": "Google Ads, dataforseo, 2026-12-16"
+    },
+    {
+     "term": "logo design dubai",
+     "language": "en",
+     "low": 390,
+     "high": 1000,
+     "source": "Google Ads, dataforseo, 2026-12-16"
+    },
+    {
+     "term": "social media agency dubai",
+     "language": "en",
+     "low": 320,
+     "high": 880,
+     "source": "Google Ads, dataforseo, 2026-12-16"
+    },
+    {
+     "term": "social media marketing dubai",
+     "language": "en",
+     "low": 110,
+     "high": 720,
+     "source": "Google Ads, dataforseo, 2026-12-16"
+    },
+    {
+     "term": "social media management dubai",
+     "language": "en",
+     "low": 40,
+     "high": 590,
+     "source": "Google Ads, dataforseo, 2026-12-16"
+    },
+    {
+     "term": "google ads agency dubai",
+     "language": "en",
+     "low": 140,
+     "high": 390,
+     "source": "Google Ads, dataforseo, 2026-12-16"
+    },
+    {
+     "term": "content calendar",
+     "language": "en",
+     "low": 170,
+     "high": 260,
+     "source": "Google Ads, dataforseo, 2026-12-16"
+    },
+    {
+     "term": "generative engine optimization",
+     "language": "en",
+     "low": 90,
+     "high": 140,
+     "source": "Google Ads, dataforseo, 2026-12-16"
+    },
+    {
+     "term": "social media manager dubai",
+     "language": "en",
+     "low": 30,
+     "high": 70,
+     "source": "Google Ads, dataforseo, 2026-12-16"
+    },
+    {
+     "term": "social media packages dubai",
+     "language": "en",
+     "low": 0,
+     "high": 30,
+     "source": "Google Ads, dataforseo, 2026-12-16"
+    },
+    {
+     "term": "social media scheduling tool",
+     "language": "en",
+     "low": 10,
+     "high": 40,
+     "source": "Google Ads, dataforseo, 2026-12-16"
+    },
+    {
+     "term": "geo seo",
+     "language": "en",
+     "low": 70,
+     "high": 140,
+     "source": "Google Ads, dataforseo, 2026-12-16"
+    },
+    {
+     "term": "ai marketing agency",
+     "language": "en",
+     "low": 30,
+     "high": 70,
+     "source": "Google Ads, dataforseo, 2026-12-16"
+    },
+    {
+     "term": "insurance broker software",
+     "language": "en",
+     "low": 0,
+     "high": 10,
+     "source": "Google Ads, dataforseo, 2026-12-16"
+    },
+    {
+     "term": "insurance crm",
+     "language": "en",
+     "low": 0,
+     "high": 20,
+     "source": "Google Ads, dataforseo, 2026-12-16"
+    },
+    {
+     "term": "insurance broker crm",
+     "language": "en",
+     "low": 0,
+     "high": 10,
+     "source": "Google Ads, dataforseo, 2026-12-16"
+    },
+    {
+     "term": "تصميم شعار",
+     "language": "ar",
+     "low": 70,
+     "high": 140,
+     "source": "Google Ads, dataforseo, 2026-12-16"
+    },
+    {
+     "term": "شركة تصميم مواقع",
+     "language": "ar",
+     "low": 70,
+     "high": 210,
+     "source": "Google Ads, dataforseo, 2026-12-16"
+    },
+    {
+     "term": "تسويق رقمي",
+     "language": "ar",
+     "low": 10,
+     "high": 30,
+     "source": "Google Ads, dataforseo, 2026-12-16"
+    },
+    {
+     "term": "ادارة حسابات التواصل الاجتماعي",
+     "language": "ar",
+     "low": 10,
+     "high": 20,
+     "source": "Google Ads, dataforseo, 2026-12-16"
+    },
+    {
+     "term": "شركة تسويق الكتروني دبي",
+     "language": "ar",
+     "low": {
+      "notKnown": "Google returned no figure: below its reporting floor, not zero demand"
+     },
+     "high": {
+      "notKnown": "Google returned no figure: below its reporting floor, not zero demand"
+     },
+     "source": "Google Ads, dataforseo, 2026-12-16"
+    },
+    {
+     "term": "وكالة تسويق دبي",
+     "language": "ar",
+     "low": {
+      "notKnown": "Google returned no figure: below its reporting floor, not zero demand"
+     },
+     "high": {
+      "notKnown": "Google returned no figure: below its reporting floor, not zero demand"
+     },
+     "source": "Google Ads, dataforseo, 2026-12-16"
+    },
+    {
+     "term": "شركة سوشيال ميديا دبي",
+     "language": "ar",
+     "low": {
+      "notKnown": "Google returned no figure: below its reporting floor, not zero demand"
+     },
+     "high": {
+      "notKnown": "Google returned no figure: below its reporting floor, not zero demand"
+     },
+     "source": "Google Ads, dataforseo, 2026-12-16"
+    },
+    {
+     "term": "برنامج وسطاء التأمين",
+     "language": "ar",
+     "low": {
+      "notKnown": "Google returned no figure: below its reporting floor, not zero demand"
+     },
+     "high": {
+      "notKnown": "Google returned no figure: below its reporting floor, not zero demand"
+     },
+     "source": "Google Ads, dataforseo, 2026-12-16"
+    },
+    {
+     "term": "برنامج ادارة التأمين",
+     "language": "ar",
+     "low": {
+      "notKnown": "Google returned no figure: below its reporting floor, not zero demand"
+     },
+     "high": {
+      "notKnown": "Google returned no figure: below its reporting floor, not zero demand"
+     },
+     "source": "Google Ads, dataforseo, 2026-12-16"
+    },
+    {
+     "term": "insurance broker software uae",
+     "language": "en",
+     "low": {
+      "notKnown": "No figure returned"
+     },
+     "high": {
+      "notKnown": "No figure returned"
+     },
+     "source": "Google Ads, dataforseo, 2026-12-16"
+    }
+   ],
+   "seasonality": {
+    "monthlyIndex": [
+     1.05,
+     1.2,
+     1.73,
+     1.08,
+     0.98,
+     0.88,
+     0.94,
+     0.71,
+     0.82,
+     0.76,
+     0.95,
+     0.92
+    ],
+    "peakMonths": [
+     3,
+     2
+    ]
+   },
+   "categoryTrend": {
+    "direction": "flat",
+    "why": "One 12-month window only (Dec 2025 to Nov 2026); index is in calendar order January to December, each from the window's month of that name. March peaks in 8 of 11 terms; Nov 2026 reading of 6,600 for the head term is a single month. Inferred."
+   }
+  },
+  "audience": {
+   "segments": [
+    {
+     "segment": "Owners and managers of UAE small and mid-sized businesses buying social, search, logo or website work",
+     "size": {
+      "notKnown": "No sourced count (see Market and demand)."
+     },
+     "valueAed": {
+      "notKnown": "Customer value not known (brief questions 14 and 15)."
+     },
+     "evidence": "Brief v2 ideal customer (assumed); agencies read all sell to this buyer",
+     "choice": "chosen"
+    },
+    {
+     "segment": "UAE insurance brokers (owners and operations heads)",
+     "size": {
+      "notKnown": "No sourced count of UAE brokers."
+     },
+     "valueAed": {
+      "notKnown": "No price, so no value (brief question 22)."
+     },
+     "evidence": "Brief v2 second segment; eight broker-software vendors read sell to this buyer",
+     "choice": "chosen"
+    },
+    {
+     "segment": "Owners of businesses in the six coming-soon sectors",
+     "size": {
+      "notKnown": "Not studied; products are not built."
+     },
+     "valueAed": {
+      "notKnown": "None: no product, no price."
+     },
+     "evidence": "LEDGER 4is: name only, no promise",
+     "choice": "excluded"
+    },
+    {
+     "segment": "Large multi-brand firms wanting a named relationship manager",
+     "size": {
+      "notKnown": "Not studied."
+     },
+     "valueAed": {
+      "notKnown": "Not known."
+     },
+     "evidence": "Inferred: the highest agency rows read sell a relationship manager (GCC Marketing, Corporate)",
+     "choice": "excluded"
+    },
+    {
+     "segment": "Buyers outside the UAE",
+     "size": {
+      "notKnown": "Out of scope."
+     },
+     "valueAed": {
+      "notKnown": "Out of scope."
+     },
+     "evidence": "LEDGER 4fq: UAE only",
+     "choice": "excluded"
+    }
+   ],
+   "jobsToBeDone": [
+    {
+     "segment": "UAE business owners (Marketing)",
+     "situation": "Assumed, to test: an owner with little time wants steady posts, ads and a site, but fears work going out unseen (copy review).",
+     "motivation": "Keep control of what appears under the brand while handing the making to someone else.",
+     "outcome": "Approves each piece in minutes, knows the monthly price in advance, sees the work done."
+    },
+    {
+     "segment": "UAE insurance brokers",
+     "situation": "Assumed, to test: a broker keeps clients, renewal dates, quotes and claims in sheets or several tools (Cortix page lists broker system, CRM, accounts and spreadsheets).",
+     "motivation": "Never miss a renewal and see the book in one place.",
+     "outcome": "One system for records, renewals, quotations, premiums, commissions and claims (site line, LEDGER 4ih)."
+    }
+   ],
+   "entryPoints": [
+    {
+     "entryPoint": "'digital marketing agency dubai' and 'marketing agency dubai'",
+     "evidence": "3,600 and 1,300 monthly searches (Google Ads, UAE, 2026-12-16)"
+    },
+    {
+     "entryPoint": "'seo company dubai' (also seo agency, seo services)",
+     "evidence": "4,400 monthly searches, high cost per click (about USD 31.7)"
+    },
+    {
+     "entryPoint": "'website design dubai' and 'logo design dubai'",
+     "evidence": "2,900 and 590 monthly searches"
+    },
+    {
+     "entryPoint": "'social media agency dubai' and 'social media marketing dubai'",
+     "evidence": "480 and 260 monthly searches"
+    },
+    {
+     "entryPoint": "'insurance broker software' and 'insurance crm'",
+     "evidence": "About 10 monthly searches each; search is a weak entry"
+    }
+   ],
+   "languageBehaviour": "English dominates the measured demand: every Arabic agency term returned a figure of 210 a month at most, or none, against thousands in English. That is Google Ads coverage, not proof Arabic buyers are absent. Rivals show Arabic as a feature (GCC Marketing: English and Arabic content from its Corporate tier; BrokerageLoop: Arabic right-to-left first), so Modern Standard Arabic at the same standard is a fair match. The share of buyers reading Arabic is not known (brief question 5)."
+  },
+  "competitors": {
+   "set": [
+    {
+     "name": "Si3 Digital",
+     "whyIncluded": "Agency; first in the web search for Dubai social packages",
+     "offer": "Three monthly social packages (9 to 20 posts, 3 to 10 reels); 3-month minimum billing",
+     "priceSignal": "AED 1,249 / 2,499 / 5,000 a month (read 2026-12-16)",
+     "website": "https://www.si3.ae/social-media-marketing-agency-dubai/"
+    },
+    {
+     "name": "GCC Marketing",
+     "whyIncluded": "Agency; four tiers, English and Arabic",
+     "offer": "Start Up to Enterprise: 10 to 16 or more posts, 2 to 4 networks, monthly report",
+     "priceSignal": "AED 1,500 / 2,500 / 5,000 / 10,000 a month, plus 5% VAT",
+     "website": "https://www.gcc-marketing.com/social-media-marketing-pricing-packages-dubai/"
+    },
+    {
+     "name": "Pro Web (Unisys Technologies)",
+     "whyIncluded": "Dubai web and app agency with a social price table",
+     "offer": "Startup, Gold, Enterprise: 12 to 30 posts or reels, 5 to 20 stories a month",
+     "priceSignal": "AED 2,500 / 4,000 / 5,000 a month",
+     "website": "https://www.prowebtechnos.com/smm-packages"
+    },
+    {
+     "name": "OneDigitech",
+     "whyIncluded": "Agency; fixed-price social, website and SEO bundles",
+     "offer": "Starter to Ultimate; ads and website added in higher tiers",
+     "priceSignal": "AED 1,099 / 2,499 / 3,999 / 4,999 a month",
+     "website": "https://1digitech.com/package"
+    },
+    {
+     "name": "Digital Arab",
+     "whyIncluded": "Agency; publishes its own market price guide",
+     "offer": "Starter, Growth, Premium: 12 to 24 posts, English or Arabic captions",
+     "priceSignal": "AED 2,000 / 4,500 / 9,500 a month; ad spend separate",
+     "website": "https://digitalarab.agency/social-media-marketing/social-media-marketing-cost-dubai/"
+    },
+    {
+     "name": "Leads Dubai",
+     "whyIncluded": "Agency; managed ads and pay-per-lead",
+     "offer": "Managed social, Google and SEO plans; reach bundles; pay per lead",
+     "priceSignal": "From AED 2,500 a month, 3 months; ads need AED 5,000 a month",
+     "website": "https://www.leadsdubai.com/digital-marketing-package-pricing/"
+    },
+    {
+     "name": "Media87",
+     "whyIncluded": "Low-price, dollar-priced social and site work",
+     "offer": "Social management, ads management, websites",
+     "priceSignal": "Social from USD 350 a month; ads AED 1,800; sites from AED 1,800",
+     "website": "https://media87.com/pricing/"
+    },
+    {
+     "name": "Hussaini IT Services",
+     "whyIncluded": "Agency; shows no package prices",
+     "offer": "Written fixed quote after a call",
+     "priceSignal": "Not published; its guide states AED 3,000 to 8,000 for small agencies",
+     "website": "https://www.hussainiitservices.com/cost/social-media-management-cost-dubai"
+    },
+    {
+     "name": "Freelancers (category)",
+     "whyIncluded": "Named in the order file as an alternative",
+     "offer": "One person managing posts; direct control, limited scale",
+     "priceSignal": "AED 1,000 to 4,000 a month in one vendor guide; not a survey"
+    },
+    {
+     "name": "Buffer",
+     "whyIncluded": "Do-it-yourself scheduler with a free plan",
+     "offer": "Queue posts, per-channel pricing; approvals on the Team plan",
+     "priceSignal": "Free; USD 5 and USD 10 per channel a month, billed yearly",
+     "website": "https://buffer.com/pricing"
+    },
+    {
+     "name": "Hootsuite",
+     "whyIncluded": "Do-it-yourself scheduler with a team focus",
+     "offer": "Scheduling, inbox, analytics, per user",
+     "priceSignal": "USD 69 / 99 / 199 / 399 per user a month, billed yearly",
+     "website": "https://www.hootsuite.com/plans"
+    },
+    {
+     "name": "Later",
+     "whyIncluded": "Do-it-yourself scheduler, visual",
+     "offer": "Scheduling for several platforms; faster approvals on Growth",
+     "priceSignal": "USD 18.75 / 37.50 / 82.50 a month, billed yearly",
+     "website": "https://later.com/pricing/"
+    },
+    {
+     "name": "Metricool",
+     "whyIncluded": "Do-it-yourself scheduler and analytics",
+     "offer": "Scheduling, analytics, automations",
+     "priceSignal": "Plan prices not captured; Flows add-on USD 12 per 2,500 runs",
+     "website": "https://metricool.com/pricing/"
+    },
+    {
+     "name": "Zarina CRM",
+     "whyIncluded": "UAE broker software with a price on its page",
+     "offer": "Policies, renewals, commission, claims; installed on own server",
+     "priceSignal": "One-time USD 2,900 / 3,480 / 4,640 (about AED 10,650 to 17,040)",
+     "website": "https://www.zarinacrm.ae/insurance-brokerage-crm-software/"
+    },
+    {
+     "name": "Cortix (Logos Technologies)",
+     "whyIncluded": "UAE broker software, hosted in the UAE",
+     "offer": "Sales to accounting on one record; three steps by firm size",
+     "priceSignal": "Not published; Book a demo",
+     "website": "https://cortix.world/insurance-broker-software-uae/"
+    },
+    {
+     "name": "BrokerageLoop",
+     "whyIncluded": "UAE broker software, Arabic and English",
+     "offer": "Lead to counterparty statement, eleven stages; Azure UAE North",
+     "priceSignal": "Not published; stated: ask at demo",
+     "website": "https://brokerageloop.com/uae-insurance-broker-software"
+    },
+    {
+     "name": "Vaatun Vantage",
+     "whyIncluded": "UAE broker software",
+     "offer": "Quotations, policies, claims, renewals, reconciliation",
+     "priceSignal": "Not published",
+     "website": "https://www.vaatun.com/insurance-broking-software-uae"
+    },
+    {
+     "name": "SAIBAOnline (Simson)",
+     "whyIncluded": "UAE broker software",
+     "offer": "CRM, quotation, policy and finance modules for brokers",
+     "priceSignal": "Not published",
+     "website": "https://www.simson.ae/insurance-broker-management-software"
+    },
+    {
+     "name": "Analyst (eBusiness Applications)",
+     "whyIncluded": "UAE broker software, older style",
+     "offer": "Brokerage activities and financial accounting",
+     "priceSignal": "Not published",
+     "website": "https://www.ebapplications.com/Insurance_Brokers_Management_Software.html"
+    },
+    {
+     "name": "eVitalyst",
+     "whyIncluded": "UAE broker ERP with a named case",
+     "offer": "Cover notes, policies, commissions, documents",
+     "priceSignal": "Not published; Book a demo",
+     "website": "https://evitalyst.com/insurance-broker/"
+    },
+    {
+     "name": "Voxtron insurance CRM",
+     "whyIncluded": "UAE insurance CRM, general",
+     "offer": "Customer view and automation for agencies",
+     "priceSignal": "Not published",
+     "website": "https://www.voxtronme.com/crm-software-for-insurance/"
+    }
+   ],
+   "leaders": {
+    "field": "Social media agencies selling fixed monthly packages in Dubai",
+    "widened": "No widening. The field library and public-account readers are not available to this maker; the five were found on the web by their price pages.",
+    "table": [],
+    "found": [
+     {
+      "name": "Si3 Digital",
+      "foundBy": "web",
+      "siteShows": "Three priced social packages, 3-month minimum, sample posts labelled with brand names; no approval step described.",
+      "looked": [
+       "https://www.si3.ae/social-media-marketing-agency-dubai/"
+      ]
+     },
+     {
+      "name": "GCC Marketing",
+      "foundBy": "web",
+      "siteShows": "Four priced tiers plus VAT, bilingual content from the third tier, dedicated manager on higher tiers.",
+      "looked": [
+       "https://www.gcc-marketing.com/social-media-marketing-pricing-packages-dubai/"
+      ]
+     },
+     {
+      "name": "Leads Dubai",
+      "foundBy": "web",
+      "siteShows": "Managed plans with a 3-month term, pay-per-lead option, minimum ad budget.",
+      "looked": [
+       "https://www.leadsdubai.com/digital-marketing-package-pricing/"
+      ]
+     },
+     {
+      "name": "OneDigitech",
+      "foundBy": "web",
+      "siteShows": "Four fixed-price bundles from social to website and SEO; contact through a chat link.",
+      "looked": [
+       "https://1digitech.com/package"
+      ]
+     },
+     {
+      "name": "Digital Arab",
+      "foundBy": "web",
+      "siteShows": "Three priced packages and a market price guide; English or Arabic captions.",
+      "looked": [
+       "https://digitalarab.agency/social-media-marketing/social-media-marketing-cost-dubai/"
+      ]
+     }
+    ],
+    "trail": [
+     {
+      "name": "Si3 Digital",
+      "step": "web",
+      "status": "confirmed",
+      "why": "Priced social packages read in full; Dubai agency."
+     },
+     {
+      "name": "GCC Marketing",
+      "step": "web",
+      "status": "confirmed",
+      "why": "Priced tiers read in full after a browser render."
+     },
+     {
+      "name": "Leads Dubai",
+      "step": "web",
+      "status": "confirmed",
+      "why": "Priced plans read in full; UAE clients stated."
+     },
+     {
+      "name": "OneDigitech",
+      "step": "web",
+      "status": "confirmed",
+      "why": "Fixed prices read in full."
+     },
+     {
+      "name": "Digital Arab",
+      "step": "web",
+      "status": "confirmed",
+      "why": "Own packages and prices read in full."
+     },
+     {
+      "name": "Pro Web (Unisys Technologies)",
+      "step": "web",
+      "status": "set-aside",
+      "why": "Web and app agency first; social is one of many menu items."
+     },
+     {
+      "name": "Media87",
+      "step": "web",
+      "status": "set-aside",
+      "why": "Priced in dollars; reads as one consultant's studio."
+     },
+     {
+      "name": "Hussaini IT Services",
+      "step": "web",
+      "status": "set-aside",
+      "why": "No package prices published."
+     },
+     {
+      "name": "LeadVy",
+      "step": "web",
+      "status": "set-aside",
+      "why": "Seen in search only; page not opened, so not cited."
+     },
+     {
+      "name": "Luxe Marketing",
+      "step": "web",
+      "status": "set-aside",
+      "why": "A comparison guide, not a seller's package page."
+     },
+     {
+      "name": "Arenagency",
+      "step": "web",
+      "status": "set-aside",
+      "why": "Page answered 403; not read."
+     },
+     {
+      "name": "socialmediamarketingdubai.ae",
+      "step": "web",
+      "status": "set-aside",
+      "why": "Guide with unedited 'VERIFY' notes; unreliable."
+     }
+    ],
+    "notRead": [
+     {
+      "platform": "instagram",
+      "line": "figures not read: no source connected"
+     },
+     {
+      "platform": "tiktok",
+      "line": "figures not read: no source connected"
+     },
+     {
+      "platform": "linkedin",
+      "line": "figures not read: no source connected"
+     }
+    ]
+   },
+   "positioningMap": {
+    "xAxis": "Price per delivered piece (AED): about 55 at OneDigitech Starter to about 396 at Digital Arab Premium; MubinFlow 313 to 333 (counted from tier lists)",
+    "yAxis": "Who decides what goes out: the agency or tool default (low) to the client approving every piece before use (high)",
+    "openSpace": "Upper price per piece, justified by pieces made as motion and cinematic reels, with approval of every piece built into the order, in English and Arabic, and the product shown working.",
+    "whyOpen": "Agency pages read sell hours, posts counted and reports; approval sits in onboarding or in dearer tool plans (Buffer Team, Hootsuite Advanced, Later Growth). No page read describes a per-piece approval inside a fixed-price service. Evidence is the pages read only; rivals may do it unseen. Quality of MubinFlow pieces against a rival's is untested, so the upper price needs proof (open item)."
+   },
+   "shareOfSearch": [
+    {
+     "name": "Leads Dubai (brand term; 320 a month)",
+     "share": {
+      "value": 56.1,
+      "unit": "percent"
+     },
+     "direction": "flat"
+    },
+    {
+     "name": "Digital Arab (brand term, generic words; 110)",
+     "share": {
+      "value": 19.3,
+      "unit": "percent"
+     },
+     "direction": "up"
+    },
+    {
+     "name": "Si3 Digital (brand term; 90 a month)",
+     "share": {
+      "value": 15.8,
+      "unit": "percent"
+     },
+     "direction": "down"
+    },
+    {
+     "name": "GCC Marketing (brand term; 50 a month)",
+     "share": {
+      "value": 8.8,
+      "unit": "percent"
+     },
+     "direction": "down"
+    }
+   ],
+   "themes": [
+    {
+     "rival": "Si3 Digital",
+     "liveAdThemes": {
+      "notKnown": "Meta Ad Library and Google Ads Transparency not opened; need a browser session."
+     },
+     "reviewThemes": {
+      "notKnown": "Reviews not read; 30 per rival are needed."
+     }
+    },
+    {
+     "rival": "GCC Marketing",
+     "liveAdThemes": {
+      "notKnown": "Ad libraries not opened."
+     },
+     "reviewThemes": {
+      "notKnown": "Reviews not read."
+     }
+    },
+    {
+     "rival": "Leads Dubai",
+     "liveAdThemes": {
+      "notKnown": "Ad libraries not opened."
+     },
+     "reviewThemes": {
+      "notKnown": "Reviews not read."
+     }
+    },
+    {
+     "rival": "Zarina CRM",
+     "liveAdThemes": {
+      "notKnown": "Ad libraries not opened."
+     },
+     "reviewThemes": {
+      "notKnown": "Reviews not read."
+     }
+    },
+    {
+     "rival": "BrokerageLoop",
+     "liveAdThemes": {
+      "notKnown": "Ad libraries not opened."
+     },
+     "reviewThemes": {
+      "notKnown": "Reviews not read."
+     }
+    }
+   ],
+   "searchPresenceGrid": "Google result pages could not be read (the tool met its unusual-traffic page). A web index, not Google, listed on 2026-12-16 for 'social media management packages pricing AED per month Dubai agency': si3.ae, gcc-marketing.com, leadvy.com, leadsdubai.com, 1digitech.com, prowebtechnos.com, media87.com in that order. For broker software: simson.ae, cortix.world, vaatun.com, ebapplications.com, teksalah.com, zarinacrm.ae, voxtronme.com, evitalyst.com, brokerageloop.com. Business Profile ratings not read."
+  },
+  "keywords": {
+   "terms": [
+    {
+     "term": "digital marketing agency dubai",
+     "language": "en",
+     "intent": "commercial, agency",
+     "low": 2400,
+     "high": 6600,
+     "rivalPresence": "Paid LOW 31, CPC 10.12, bid 3.69-16.95",
+     "page": "Marketing"
+    },
+    {
+     "term": "marketing agency dubai",
+     "language": "en",
+     "intent": "commercial, agency",
+     "low": 1000,
+     "high": 1300,
+     "rivalPresence": "Paid HIGH 74, CPC 11.20, bid 3.50-15.47",
+     "page": "Marketing"
+    },
+    {
+     "term": "seo company dubai",
+     "language": "en",
+     "intent": "commercial, search",
+     "low": 2900,
+     "high": 8100,
+     "rivalPresence": "Paid MED 37, CPC 31.71, bid 8.17-39.62",
+     "page": "Marketing: SEO and GEO"
+    },
+    {
+     "term": "website design dubai",
+     "language": "en",
+     "intent": "commercial, website",
+     "low": 1600,
+     "high": 4400,
+     "rivalPresence": "Paid MED 47, CPC 10.34, bid 3.66-14.12",
+     "page": "Marketing: website"
+    },
+    {
+     "term": "logo design dubai",
+     "language": "en",
+     "intent": "commercial, logo",
+     "low": 390,
+     "high": 1000,
+     "rivalPresence": "Paid LOW 19, CPC 5.48, bid 1.39-3.94",
+     "page": "Marketing: logo"
+    },
+    {
+     "term": "social media agency dubai",
+     "language": "en",
+     "intent": "commercial, social",
+     "low": 320,
+     "high": 880,
+     "rivalPresence": "Paid MED 67, CPC 23.16, bid 4.08-22.77",
+     "page": "Marketing"
+    },
+    {
+     "term": "social media marketing dubai",
+     "language": "en",
+     "intent": "commercial, social",
+     "low": 110,
+     "high": 720,
+     "rivalPresence": "Paid MED 46, CPC 6.18, bid 3.94-12.25",
+     "page": "Marketing"
+    },
+    {
+     "term": "social media management dubai",
+     "language": "en",
+     "intent": "commercial, social",
+     "low": 40,
+     "high": 590,
+     "rivalPresence": "Paid HIGH 73, CPC 11.93, bid 3.31-10.44",
+     "page": "Marketing"
+    },
+    {
+     "term": "google ads agency dubai",
+     "language": "en",
+     "intent": "commercial, paid",
+     "low": 140,
+     "high": 390,
+     "rivalPresence": "Paid MED 36, CPC 8.40, bid 2.60-9.24",
+     "page": "Marketing: paid ads"
+    },
+    {
+     "term": "content calendar",
+     "language": "en",
+     "intent": "informational",
+     "low": 170,
+     "high": 260,
+     "rivalPresence": "Paid MED 41, CPC 6.84, bid 1.69-9.31",
+     "page": "Marketing: content"
+    },
+    {
+     "term": "generative engine optimization",
+     "language": "en",
+     "intent": "informational, new",
+     "low": 90,
+     "high": 140,
+     "rivalPresence": "Paid MED 44, CPC 4.51, bid 2.57-8.21",
+     "page": "Marketing: SEO and GEO"
+    },
+    {
+     "term": "social media manager dubai",
+     "language": "en",
+     "intent": "hire",
+     "low": 30,
+     "high": 70,
+     "rivalPresence": "Paid MED 55, CPC 2.75, bid 1.42-4.68",
+     "page": "Marketing"
+    },
+    {
+     "term": "social media packages dubai",
+     "language": "en",
+     "intent": "commercial, price",
+     "low": 0,
+     "high": 30,
+     "rivalPresence": "Paid MED 54, CPC 3.18, bid 2.57-7.07",
+     "page": "Pricing"
+    },
+    {
+     "term": "social media scheduling tool",
+     "language": "en",
+     "intent": "tool",
+     "low": 10,
+     "high": 40,
+     "rivalPresence": "Paid MED 47, CPC 15.28, bid 3.02-25.83",
+     "page": "Marketing"
+    },
+    {
+     "term": "geo seo",
+     "language": "en",
+     "intent": "informational, new",
+     "low": 70,
+     "high": 140,
+     "rivalPresence": "Not read",
+     "page": "Marketing: SEO and GEO"
+    },
+    {
+     "term": "ai marketing agency",
+     "language": "en",
+     "intent": "commercial",
+     "low": 30,
+     "high": 70,
+     "rivalPresence": "Paid MED 42, CPC 4.47, bid 1.78-7.97",
+     "page": "Not used on the site (4kl)"
+    },
+    {
+     "term": "insurance broker software",
+     "language": "en",
+     "intent": "commercial, software",
+     "low": 0,
+     "high": 10,
+     "rivalPresence": "Paid: no data returned",
+     "page": "Insurance Brokers"
+    },
+    {
+     "term": "insurance crm",
+     "language": "en",
+     "intent": "commercial, software",
+     "low": 0,
+     "high": 20,
+     "rivalPresence": "Paid HIGH 86, CPC 4.81, no bid range",
+     "page": "Insurance Brokers"
+    },
+    {
+     "term": "insurance broker crm",
+     "language": "en",
+     "intent": "commercial, software",
+     "low": 0,
+     "high": 10,
+     "rivalPresence": "Paid HIGH 86, CPC 9.11, no bid range",
+     "page": "Insurance Brokers"
+    },
+    {
+     "term": "تصميم شعار",
+     "language": "ar",
+     "intent": "commercial, logo",
+     "low": 70,
+     "high": 140,
+     "rivalPresence": "Paid MED 39, CPC 1.44, bid 0.05-1.39",
+     "page": "Marketing: logo"
+    },
+    {
+     "term": "شركة تصميم مواقع",
+     "language": "ar",
+     "intent": "commercial, website",
+     "low": 70,
+     "high": 210,
+     "rivalPresence": "Paid MED 42, CPC 4.90, bid 2.34-8.58",
+     "page": "Marketing: website"
+    },
+    {
+     "term": "تسويق رقمي",
+     "language": "ar",
+     "intent": "informational",
+     "low": 10,
+     "high": 30,
+     "rivalPresence": "Paid LOW 14, no CPC",
+     "page": "Marketing"
+    },
+    {
+     "term": "ادارة حسابات التواصل الاجتماعي",
+     "language": "ar",
+     "intent": "commercial, social",
+     "low": 10,
+     "high": 20,
+     "rivalPresence": "Paid LOW 29, CPC 4.99, no bid range",
+     "page": "Marketing"
+    },
+    {
+     "term": "شركة تسويق الكتروني دبي",
+     "language": "ar",
+     "intent": "commercial",
+     "low": {
+      "notKnown": "Google returned no figure: below its reporting floor, not zero demand"
+     },
+     "high": {
+      "notKnown": "Google returned no figure: below its reporting floor, not zero demand"
+     },
+     "rivalPresence": "Paid: no data returned",
+     "page": "Marketing"
+    },
+    {
+     "term": "وكالة تسويق دبي",
+     "language": "ar",
+     "intent": "commercial",
+     "low": {
+      "notKnown": "Google returned no figure: below its reporting floor, not zero demand"
+     },
+     "high": {
+      "notKnown": "Google returned no figure: below its reporting floor, not zero demand"
+     },
+     "rivalPresence": "Paid: no data returned",
+     "page": "Marketing"
+    },
+    {
+     "term": "شركة سوشيال ميديا دبي",
+     "language": "ar",
+     "intent": "commercial",
+     "low": {
+      "notKnown": "Google returned no figure: below its reporting floor, not zero demand"
+     },
+     "high": {
+      "notKnown": "Google returned no figure: below its reporting floor, not zero demand"
+     },
+     "rivalPresence": "Paid: no data returned",
+     "page": "Marketing"
+    },
+    {
+     "term": "برنامج وسطاء التأمين",
+     "language": "ar",
+     "intent": "commercial",
+     "low": {
+      "notKnown": "Google returned no figure: below its reporting floor, not zero demand"
+     },
+     "high": {
+      "notKnown": "Google returned no figure: below its reporting floor, not zero demand"
+     },
+     "rivalPresence": "Paid: no data returned",
+     "page": "Insurance Brokers"
+    },
+    {
+     "term": "برنامج ادارة التأمين",
+     "language": "ar",
+     "intent": "commercial",
+     "low": {
+      "notKnown": "Google returned no figure: below its reporting floor, not zero demand"
+     },
+     "high": {
+      "notKnown": "Google returned no figure: below its reporting floor, not zero demand"
+     },
+     "rivalPresence": "Paid: no data returned",
+     "page": "Insurance Brokers"
+    }
+   ],
+   "gaps": [
+    "'generative engine optimization' read 110 a month in the UAE (range 90-140), same figure on a re-run 2026-12-16; 'optimisation' 10, 'geo seo' 90, 'seo and geo' 40. Use the full words beside SEO and GEO (LEDGER 4ip, 4kw): a clarity gain, not a traffic source.",
+    "'social media packages dubai' (about 20) and 'digital marketing packages dubai' (about 10) are tiny, yet five agencies price against them: package pages win by being clear, not by volume.",
+    "'content calendar' (about 210 a month, UAE) fits a free guide page; a rival tool page was not read for it.",
+    "Broker software terms are near silent (10 a month); reach comes from direct demo requests, not search. Volume in Arabic broker terms: no figure."
+   ],
+   "negatives": [
+    {
+     "term": "social media manager salary",
+     "reason": "Searcher is pricing a job, not buying a service."
+    },
+    {
+     "term": "free social media scheduler",
+     "reason": "Wants a free tool; MubinFlow sells fixed-price services."
+    },
+    {
+     "term": "insurance broker licence",
+     "reason": "Seeks a licence, not software; also near a regulator claim MubinFlow must not make."
+    },
+    {
+     "term": "ai marketing agency",
+     "reason": "Site copy says smart, not AI (LEDGER 4kl); about 50 searches a month."
+    }
+   ],
+   "localModifiers": [
+    "Dubai (every volume read was UAE-wide with Dubai in the term)",
+    "UAE",
+    "Abu Dhabi and Sharjah: not measured; emirates served beyond Dubai not stated"
+   ],
+   "seasonalTerms": [
+    "Ramadan and Eid offers (the March 2026 swing in the head terms fits the Ramadan 2026 window; one year only, judgment)",
+    "UAE National Day (2 December)",
+    "Back to school (August to September, judgment)"
+   ]
+  },
+  "voiceOfCustomer": {
+   "phrases": [
+    {
+     "phrase": "Fear that automated work goes out without the owner's say.",
+     "kind": "anxiety",
+     "source": "client-brief v2, ideal customer objection; copy review (observed, not a customer quote)"
+    },
+    {
+     "phrase": "Minimum 03 Month's Billing Cycle",
+     "kind": "anxiety",
+     "source": "Si3 Digital package page, 2026-12-16 (vendor wording of a lock-in buyers meet)"
+    },
+    {
+     "phrase": "ad budget, which is where most agency quotes get vague",
+     "kind": "anxiety",
+     "source": "Leads Dubai pricing page, 2026-12-16 (vendor wording of a buyer worry)"
+    },
+    {
+     "phrase": "Do not judge a social media agency by followers or likes alone.",
+     "kind": "deciding-factor",
+     "source": "Digital Arab guide, 2026-12-16 (vendor advice)"
+    },
+    {
+     "phrase": "the renewal you must not miss",
+     "kind": "trigger",
+     "source": "Zarina CRM insurance page, 2026-12-16 (vendor headline for brokers)"
+    }
+   ],
+   "arabicWords": [
+    "تسويق رقمي",
+    "تصميم شعار",
+    "تصميم مواقع",
+    "شركة تصميم مواقع",
+    "ادارة حسابات التواصل الاجتماعي",
+    "تحسين محركات البحث"
+   ],
+   "englishWords": [
+    "digital marketing agency",
+    "marketing agency",
+    "seo company",
+    "website design",
+    "logo design",
+    "social media agency",
+    "social media packages"
+   ],
+   "avoidedWords": [
+    "AI and its Arabic: site rule (LEDGER 4kl); use smart (ذكي)",
+    "Superlatives such as smartest, best, leading (LEDGER 4ii)",
+    "Words buyers avoid are not known: no customer was heard; see open items"
+   ]
+  },
+  "diagnosis": {
+   "obstacles": [
+    {
+     "obstacle": "Proof must be shown without invention: no reviews, named clients or results exist, while rivals show brand work (Si3), a customer quote from a UAE broker (eVitalyst) or years in business (Cortix, since 1999).",
+     "evidence": "client-brief v2 reputation 'not known'; pages read 2026-12-16."
+    },
+    {
+     "obstacle": "The first screen must tell a visitor that MubinFlow sells Marketing and Insurance Brokers.",
+     "evidence": "mubinflow.ae read 2026-12-16 describes HR, payroll, finance."
+    },
+    {
+     "obstacle": "Small measured search demand: the page cannot rely on search to bring buyers, least of all brokers.",
+     "evidence": "Google Ads figures: insurance broker software about 10 a month; social media packages dubai about 20."
+    }
+   ],
+   "match": [
+    "Show prices as agencies do, in AED, with the includes line by line.",
+    "Offer English and Arabic at the same standard, as GCC Marketing and BrokerageLoop show.",
+    "Say plainly what the package does not do (it does not post), because rivals list posting inside the price.",
+    "Show a working product, as broker vendors show screens."
+   ],
+   "differ": [
+    "Versus a freelancer (AED 1,000-4,000, vendor guide): MubinFlow wins on a fixed shown price, approval of every piece and one standard in English and Arabic; concede price, a person to talk to and posting. Quality against one person is untested.",
+    "Versus free Buffer (or USD 5 a channel): Buffer queues posts the owner makes; MubinFlow makes them. Wins for an owner with no time to make content; concede cost, and that posting is not in the package (scheduling AED 800).",
+    "Versus mid agencies (Si3, GCC, Pro Web, OneDigitech): concede about half the pieces per dirham and no posting; MubinFlow wins only if its motion and cinematic reels and per-piece approval are shown and prove better. No track record yet.",
+    "Versus higher agencies (Digital Arab Premium, GCC Enterprise): they sell a shoot day or a relationship manager; MubinFlow has neither in the repo; it wins on fixed price and speed of approval, which are unproven claims.",
+    "Versus Zarina CRM and other broker software: concede price and ownership (Zarina one-time, own server) and years (Cortix since 1999); MubinFlow has no shown price, feature table or customer yet. A shown price and a demo are the only candidate differences.",
+    "Say the client approves every piece (words already approved: 'You approve every piece.').",
+    "No VAT line and ad spend kept as the client's own budget (LEDGER 4hn, 4io), against GCC Marketing's +5% VAT. MubinFlow's minimum term and cancellation for monthly packages are not known (owner asked); Si3 and Leads Dubai state 3 months.",
+    "For Insurance Brokers, a shown price if the owner allows it: one vendor in eight shows one."
+   ],
+   "avoid": [
+    "Any claim of results, ranking or citation (LEDGER 4kw).",
+    "Compliance, certification or regulator wording that broker rivals use (UAE hosting, regulatory controls); MubinFlow makes none.",
+    "Describing coming-soon products, or example screen data as a client's results."
+   ],
+   "actions": [
+    "Strategy: lead with approval of every piece and the shown fixed price, not 'smartest'.",
+    "Site: a price table for Marketing and a clear first screen for each live product; real screens, labelled example data.",
+    "SEO and GEO: answer-style pages for SEO and GEO, 'generative engine optimization' in plain words, logo and website pages; no AI wording.",
+    "Measurement: get analytics, Search Console and sign-up records first (brief question 9), then set targets.",
+    "Insurance Brokers: owner decides whether to show a price (brief question 22)."
+   ]
+  },
+  "claimsLimits": {
+   "allowed": [
+    {
+     "claim": "Fixed prices in AED, shown before any work, no VAT line.",
+     "proof": "[Real: owner decisions] LEDGER 4hj, 4ho, 4hq, 4hs, 4io; org price list"
+    },
+    {
+     "claim": "You approve every piece before it is used.",
+     "proof": "[Real: repo rule] org/product.json batch and plan screens; [example data] the 'What waits for me' screen; approved wording in the copy review"
+    },
+    {
+     "claim": "Two products are live; six more are coming soon (names only).",
+     "proof": "LEDGER 4ir, 4is"
+    },
+    {
+     "claim": "Made by QuotesDone Technologies, Dubai; the trade licence line as the footer shows it, no regulator wording.",
+     "proof": "Stated by the owner, unchecked: legal name and zone unconfirmed (brief questions 1, 2). Use only the footer text."
+    },
+    {
+     "claim": "Ad spend is the client's own budget and never in the fee.",
+     "proof": "LEDGER 4hn"
+    }
+   ],
+   "barred": [
+    {
+     "claim": "Any compliance, certification or regulator-acceptance claim (including UAE hosting or regulatory controls as rivals state them).",
+     "ruleSource": "CLAUDE.md; agent rules; brief forbiddenClaims"
+    },
+    {
+     "claim": "The word AI or its Arabic in site copy; say smart.",
+     "ruleSource": "LEDGER 4kl"
+    },
+    {
+     "claim": "Smartest, best, leading or any superlative.",
+     "ruleSource": "LEDGER 4ii"
+    },
+    {
+     "claim": "A promised result, ranking, citation or inclusion in search.",
+     "ruleSource": "LEDGER 4kw; agent rule: never promise a result"
+    },
+    {
+     "claim": "Reviews, clients, figures or example screen data presented as real results.",
+     "ruleSource": "Order file rules; brief claimsRestrictions"
+    },
+    {
+     "claim": "A human review team, a phone or WhatsApp line, a description of coming-soon products.",
+     "ruleSource": "LEDGER 4in, 4kl, 4is"
+    }
+   ],
+   "approval": {
+    "route": "Inside the agency: copywriter, Arabic editor and Gulf reader review words; the creative director approves concept, pictures and motion; the operations manager signs off, then the owner for what the public first sees or spend (LEDGER 4kf, 4kq).",
+    "regulator": "None named: the site makes no regulator claim. Whether a sector document applies to Insurance Brokers wording is not known (brief question 32).",
+    "leadTime": {
+     "notKnown": "Approver turnaround in working days not given (brief question 7).",
+     "askedOf": "Owner of MubinFlow"
+    }
+   },
+   "claimSignOff": {
+    "notKnown": "No named person signs claims (brief question 6).",
+    "askedOf": "Owner of MubinFlow"
+   },
+   "complianceOwner": {
+    "notKnown": "No named compliance owner (brief question 6).",
+    "askedOf": "Owner of MubinFlow"
+   }
+  },
+  "methodLimits": {
+   "methods": [
+    "Read the signed brief, order file, ledger entries, price list, product inventory and the live page.",
+    "Read 24 public pages: 8 agency pages, 2 guides set aside, 4 scheduling-tool pages, 9 broker-software pages (8 vendors), the live site; 2 more were unreadable (both answered 403).",
+    "Pulled Google Ads search volumes for 70 UAE terms (English and Arabic) through one data provider, four calls on one day.",
+    "Computed a monthly index from 11 head terms by dividing each month by that term's average."
+   ],
+   "sampleSize": {
+    "value": 24,
+    "unit": "count"
+   },
+   "dateRange": {
+    "from": "2026-12-16",
+    "to": "2026-12-16"
+   },
+   "toolLimits": [
+    {
+     "tool": "tools/web.mjs and tools/render-text.mjs",
+     "limits": "Public pages only; one page needed a browser render; two failed (403, sign-in wall); Google result pages were refused."
+    },
+    {
+     "tool": "Google Ads volumes via dataforseo",
+     "limits": "Rounded monthly averages, UAE-wide, 12 months to Nov 2026; terms below the floor return nothing; Arabic coverage thin; one year cannot show a trend."
+    },
+    {
+     "tool": "Share of search basis",
+     "limits": "Four agency brand terms, Google Ads UAE, 2026-12-16: share = 12-month average over the 570 total. Direction: mean Jun-Nov 2026 against Dec 2025-May 2026, over 15% is up or down. Leads 348 to 318 flat; Si3 110 to 73 down; GCC 63 to 45 down; Digital Arab 13 to 190 up (Oct, Nov only). Not market share."
+    },
+    {
+     "tool": "Web search tool",
+     "limits": "Used to find addresses only; its order is not Google's; no snippet is cited."
+    },
+    {
+     "tool": "Ad libraries, reviews, public accounts",
+     "limits": "Not opened: no source connected; themes and follower figures are not known."
+    }
+   ],
+   "estimated": [
+    "Seasonality index: calendar order January to December, Dec taken from 2025 and Jan to Nov from 2026; each term divided by its own 12-month average, the 11 results averaged; one year, inferred; the March 2026 swing and the single Nov 2026 reading (6,600) are one reading each.",
+    "Freelancer prices: one vendor guide's range, not a survey.",
+    "Positioning map: from pages read only.",
+    "Voice of customer: vendor wording and the brief's observation; no customer was heard."
+   ],
+   "wouldChange": [
+    "Analytics, Search Console and sign-up records would replace the empty baseline.",
+    "Ad-library and review reads could change the claims comparison.",
+    "A second year of volumes or a second tool could move the head-term figures and the index.",
+    "The owner's answers on target, budget, price of Insurance Brokers and Arabic share."
+   ]
+  }
+ }
+}

@@ -1,0 +1,12 @@
+{
+  "client": "mubinflow-6903df",
+  "kind": "website",
+  "n": 1,
+  "number": "C-0001-J001",
+  "openedAt": "2026-12-16T19:04:11.248Z",
+  "openedBy": {
+    "id": "owner",
+    "kind": "person"
+  },
+  "title": "Website for MubinFlow (client zero)"
+}

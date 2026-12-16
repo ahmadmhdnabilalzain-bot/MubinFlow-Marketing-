@@ -1,0 +1,84 @@
+[
+  {
+    "artifact": "website-concept",
+    "client": "mubinflow-6903df",
+    "costUsd": 0,
+    "decidedBy": null,
+    "done": true,
+    "files": [],
+    "findings": 0,
+    "finished": "2026-12-16T19:04:27.076Z",
+    "jobNumber": "C-0001-J001",
+    "kind": "make",
+    "model": "claude-sonnet-5-5",
+    "orderFileVersion": 1,
+    "points": [],
+    "returns": 0,
+    "role": "creative-director",
+    "round": 1,
+    "started": "2026-12-16T19:04:27.059Z",
+    "verdict": "approved"
+  },
+  {
+    "artifact": "website-concept",
+    "client": "mubinflow-6903df",
+    "costUsd": 0,
+    "decidedBy": null,
+    "done": true,
+    "files": [],
+    "findings": 1,
+    "finished": "2026-12-16T19:04:27.100Z",
+    "jobNumber": "C-0001-J001",
+    "kind": "review",
+    "model": "claude-sonnet-5-5",
+    "orderFileVersion": 1,
+    "points": [
+      {
+        "id": "P1",
+        "kind": "note",
+        "raisedBy": "creative-director",
+        "round": 1,
+        "rule": "Scrub rules 1, 2, 4: nothing else may change",
+        "section": "whole document",
+        "status": "open",
+        "text": "Field diff of v2 against clean v1: only version resets, one rule-2 rewrite (c3 rejectedWhy), one rule-1 wording (comment 7) and 'v2' wording resets. Nothing lost or invented; all rows, questions, citations kept."
+      }
+    ],
+    "returns": 0,
+    "role": "creative-director",
+    "round": 1,
+    "started": "2026-12-16T19:04:27.086Z",
+    "verdict": "approved"
+  },
+  {
+    "artifact": "website-concept",
+    "client": "mubinflow-6903df",
+    "costUsd": 0,
+    "decidedBy": null,
+    "done": true,
+    "files": [],
+    "findings": 1,
+    "finished": "2026-12-16T19:04:27.097Z",
+    "jobNumber": "C-0001-J001",
+    "kind": "review",
+    "model": "claude-sonnet-5-5",
+    "orderFileVersion": 1,
+    "points": [
+      {
+        "id": "P1",
+        "kind": "note",
+        "raisedBy": "marketing-strategist",
+        "round": 1,
+        "rule": "Scrub rules 1 to 4: nothing else changes",
+        "section": "whole document",
+        "status": "open",
+        "text": "Field diff v2 vs clean v1 shows only the version resets, one rule-2 rewrite (c3 rejectedWhy), one rule-2 edit (comment 7) and wording resets; nothing lost, weakened or invented."
+      }
+    ],
+    "returns": 0,
+    "role": "marketing-strategist",
+    "round": 1,
+    "started": "2026-12-16T19:04:27.078Z",
+    "verdict": "approved"
+  }
+]

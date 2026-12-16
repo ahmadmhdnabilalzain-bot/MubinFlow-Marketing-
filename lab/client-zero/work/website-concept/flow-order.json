@@ -1,0 +1,48 @@
+{
+  "client": "mubinflow-6903df",
+  "signed": [
+    "client-brief",
+    "research-dossier",
+    "marketing-strategy",
+    "brand-guidelines",
+    "creative-direction",
+    "assessment-website",
+    "website-brief"
+  ],
+  "paid": false,
+  "job": "agency-only",
+  "pictures": 0,
+  "records": [
+    {
+      "artifact": "website-concept",
+      "orderFileVersion": 1,
+      "points": [],
+      "done": true,
+      "role": "creative-director",
+      "kind": "make",
+      "round": 1,
+      "verdict": "approved"
+    },
+    {
+      "artifact": "website-concept",
+      "orderFileVersion": 1,
+      "points": [],
+      "done": true,
+      "role": "creative-director",
+      "kind": "review",
+      "round": 1,
+      "verdict": "approved"
+    },
+    {
+      "artifact": "website-concept",
+      "orderFileVersion": 1,
+      "points": [],
+      "done": true,
+      "role": "marketing-strategist",
+      "kind": "review",
+      "round": 1,
+      "verdict": "approved"
+    }
+  ],
+  "sent": []
+}
