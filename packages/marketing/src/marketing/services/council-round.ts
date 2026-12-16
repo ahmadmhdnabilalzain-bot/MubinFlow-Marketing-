@@ -1,0 +1,94 @@
+// The state of one council run and the one way a member is asked: the
+// time limit, the cost and the failure of every call are written down
+// here, so no member's trouble is ever left out of the record.
+import {
+  MARKETING_COUNCIL_LIMIT_MS, type MarketingCouncilPhase,
+  type MarketingCouncilSeat,
+} from "@payroll/contract";
+import type {
+  MarketingCouncilAnswer, MarketingCouncilMember,
+  MarketingCouncilOptions,
+} from "./council-types";
+
+type Seat = Omit<MarketingCouncilSeat, "core" | "cited">;
+
+export type CouncilRun = {
+  members: MarketingCouncilMember[]; now: () => number;
+  rng: () => number; limitMs: number; start: number;
+  ctl: AbortController;
+  seats: Map<string, Seat>;
+  /** The core hash each member has said back, and the pack files each
+   * has read. */
+  acked: Map<string, string>; read: Map<string, Set<string>>;
+  phaseMs: Record<MarketingCouncilPhase, number>;
+};
+
+/** A run, with its clock and its limit of at most five minutes. */
+export function startRun(members: MarketingCouncilMember[],
+  o: MarketingCouncilOptions): CouncilRun {
+  const now = o.now ?? Date.now;
+  const limitMs = Math.min(o.limitMs ?? MARKETING_COUNCIL_LIMIT_MS,
+    MARKETING_COUNCIL_LIMIT_MS);
+  return { members, now, acked: new Map(), read: new Map(),
+    rng: o.rng ?? Math.random, limitMs,
+    start: now(), ctl: new AbortController(),
+    phaseMs: { brainstorm: 0, draft: 0, review: 0, bench: 0 },
+    seats: new Map(members.map((m) => [m.id, { id: m.id, vendor: m.vendor,
+      model: m.model, ms: 0, costUsd: 0, failures: [] }])) };
+}
+
+export const elapsed = (r: CouncilRun) => r.now() - r.start;
+export const overLimit = (r: CouncilRun) =>
+  r.ctl.signal.aborted || elapsed(r) > r.limitMs;
+
+/** Notes a call's cost and time against the member's seat. */
+export function spend(r: CouncilRun, id: string,
+  a: MarketingCouncilAnswer): void {
+  const s = r.seats.get(id);
+  if (s) s.costUsd += a.costUsd;
+}
+
+/** Notes that a member failed in a phase, and why. */
+export function failed(r: CouncilRun, id: string,
+  phase: MarketingCouncilPhase, why: string): void {
+  r.seats.get(id)?.failures.push({ phase, why: why.slice(0, 600) });
+}
+
+const late = (signal: AbortSignal) => new Promise<never>((_, reject) => {
+  const stop = () => reject(new Error("the council ran out of time"));
+  if (signal.aborted) stop();
+  else signal.addEventListener("abort", stop, { once: true });
+});
+
+/** Asks every member that has not failed; each answer is read by
+ * `read`, which throws on a wrong shape. Members run at the same time.
+ * Returns what was read, with the member. */
+export async function each<T>(r: CouncilRun, phase: MarketingCouncilPhase,
+  system: string, prompt: (m: MarketingCouncilMember) => string,
+  read: (m: MarketingCouncilMember, a: MarketingCouncilAnswer) => T):
+  Promise<{ member: MarketingCouncilMember; value: T }[]> {
+  const t0 = r.now();
+  const out = await Promise.all(r.members.filter((m) =>
+    r.seats.get(m.id)?.failures.length === 0).map(async (member) => {
+    const m0 = r.now();
+    try {
+      const a = await Promise.race([member.ask({ phase, system,
+        prompt: prompt(member), signal: r.ctl.signal }),
+      late(r.ctl.signal)]);
+      spend(r, member.id, a);
+      const files = r.read.get(member.id) ?? new Set<string>();
+      (a.filesRead ?? []).forEach((f) => files.add(f));
+      r.read.set(member.id, files);
+      return { member, value: read(member, a) };
+    } catch (e) {
+      failed(r, member.id, phase, e instanceof Error ? e.message
+        : "no answer");
+      return null;
+    } finally {
+      const s = r.seats.get(member.id);
+      if (s) s.ms += r.now() - m0;
+    }
+  }));
+  r.phaseMs[phase] += r.now() - t0;
+  return out.filter((x) => x !== null);
+}

@@ -360,3 +360,5 @@ export type {
 } from "./take-check";
 export { FAILED_CHECK, checkedTake } from "./take-retry";
 export type { CheckedAsk, CheckedTake, Generate } from "./take-retry";
+export { marketingGeminiCouncilMember } from "./council-member";
+export type { MarketingGeminiMemberConfig } from "./council-member";

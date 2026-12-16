@@ -938,9 +938,10 @@
         "out-of-home",
         "platform-specs",
         "uae-market",
+        "website-guide",
         "zernio"
       ],
-      "websiteGuide": false
+      "websiteGuide": true
     },
     "client-onboarding": {
       "agentFile": "agents/client-onboarding/agent.md",
@@ -955,9 +956,10 @@
         "industry-playbooks",
         "measurement",
         "platform-specs",
-        "uae-market"
+        "uae-market",
+        "website-guide"
       ],
-      "websiteGuide": false
+      "websiteGuide": true
     },
     "copywriter": {
       "agentFile": "agents/copywriter/agent.md",
@@ -976,9 +978,10 @@
         "platform-specs",
         "taste",
         "uae-market",
-        "video-editing"
+        "video-editing",
+        "website-guide"
       ],
-      "websiteGuide": false
+      "websiteGuide": true
     },
     "creative-director": {
       "agentFile": "agents/creative-director/agent.md",
@@ -1003,6 +1006,7 @@
         "uae-media-buying",
         "video-editing",
         "video-production",
+        "website-guide",
         "external/_bridge",
         "external/explainer-default",
         "external/explainer-engaging",
@@ -1011,7 +1015,7 @@
         "external/product-launch-motion",
         "external/sound-effects"
       ],
-      "websiteGuide": false
+      "websiteGuide": true
     },
     "generation-specialist": {
       "agentFile": "agents/generation-specialist/agent.md",
@@ -1035,6 +1039,7 @@
         "taste",
         "uae-market",
         "video-production",
+        "website-guide",
         "external/_bridge",
         "external/explainer-default",
         "external/explainer-engaging",
@@ -1043,7 +1048,7 @@
         "external/product-launch-motion",
         "external/sound-effects"
       ],
-      "websiteGuide": false
+      "websiteGuide": true
     },
     "graphic-designer": {
       "agentFile": "agents/graphic-designer/agent.md",
@@ -1067,6 +1072,7 @@
         "uae-market",
         "video-editing",
         "video-production",
+        "website-guide",
         "external/_bridge",
         "external/explainer-default",
         "external/explainer-engaging",
@@ -1075,7 +1081,7 @@
         "external/product-launch-motion",
         "external/sound-effects"
       ],
-      "websiteGuide": false
+      "websiteGuide": true
     },
     "marketing-strategist": {
       "agentFile": "agents/marketing-strategist/agent.md",
@@ -1095,9 +1101,10 @@
         "taste",
         "uae-market",
         "uae-media-buying",
-        "video-production"
+        "video-production",
+        "website-guide"
       ],
-      "websiteGuide": false
+      "websiteGuide": true
     },
     "operations-manager": {
       "agentFile": "agents/operations-manager/agent.md",
@@ -1147,9 +1154,10 @@
         "platform-specs",
         "taste",
         "uae-market",
-        "web-library"
+        "web-library",
+        "website-guide"
       ],
-      "websiteGuide": false
+      "websiteGuide": true
     }
   },
   "packs": {
@@ -1828,6 +1836,21 @@
         }
       }
     },
+    "website-guide": {
+      "id": "website-guide",
+      "path": "skills/website-guide",
+      "exists": true,
+      "validation": "PASS",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 0,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
     "zernio": {
       "id": "zernio",
       "path": "skills/zernio",
@@ -2011,55 +2034,6 @@
       ]
     },
     {
-      "role": "account-manager",
-      "gap": [
-        "account-manager does not carry the shared website-guide",
-        "pack (4lp): it is not listed or not built"
-      ]
-    },
-    {
-      "role": "client-onboarding",
-      "gap": [
-        "client-onboarding does not carry the shared",
-        "website-guide pack (4lp): it is not listed or not built"
-      ]
-    },
-    {
-      "role": "copywriter",
-      "gap": [
-        "copywriter does not carry the shared website-guide pack",
-        "(4lp): it is not listed or not built"
-      ]
-    },
-    {
-      "role": "creative-director",
-      "gap": [
-        "creative-director does not carry the shared",
-        "website-guide pack (4lp): it is not listed or not built"
-      ]
-    },
-    {
-      "role": "generation-specialist",
-      "gap": [
-        "generation-specialist does not carry the shared",
-        "website-guide pack (4lp): it is not listed or not built"
-      ]
-    },
-    {
-      "role": "graphic-designer",
-      "gap": [
-        "graphic-designer does not carry the shared website-guide",
-        "pack (4lp): it is not listed or not built"
-      ]
-    },
-    {
-      "role": "marketing-strategist",
-      "gap": [
-        "marketing-strategist does not carry the shared",
-        "website-guide pack (4lp): it is not listed or not built"
-      ]
-    },
-    {
       "role": "operations-manager",
       "gap": [
         "operations-manager does not carry the shared",
@@ -2070,13 +2044,6 @@
       "role": "project-manager",
       "gap": [
         "project-manager does not carry the shared website-guide",
-        "pack (4lp): it is not listed or not built"
-      ]
-    },
-    {
-      "role": "web-developer",
-      "gap": [
-        "web-developer does not carry the shared website-guide",
         "pack (4lp): it is not listed or not built"
       ]
     }

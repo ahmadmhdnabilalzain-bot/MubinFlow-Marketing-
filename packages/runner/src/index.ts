@@ -9,7 +9,11 @@ export {
 } from "./sorter";
 export { cleanEnv } from "./env";
 export {
+  marketingClaudeCouncilMember, type MarketingClaudeMemberConfig,
+} from "./council-member";
+export { marketingReadCouncilCore } from "./council-core";
+export {
   INTAKE_CHAT_TOOLS, INTAKE_CHAT_TOOLSET, newStats, runnerIntakeAgent,
   runnerIntakeReviewer,
-  type IntakeAgentStats, type IntakeAgentsConfig,
+  type IntakeAgentsConfig, type IntakeAgentStats,
 } from "./intake-agents";

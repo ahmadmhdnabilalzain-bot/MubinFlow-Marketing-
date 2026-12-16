@@ -102,6 +102,8 @@ export const RULES: Record<MarketingToolName, Rule> = {
 export const LOOPS: Record<string, readonly MarketingToolName[]> = {
   "intake-chat": ["intake_read", "site_survey", "site_look", "web_read",
     "web_capture", "artifact_read", "artifact_submit", "escalate"],
-  council: ["artifact_read", "lesson_list", "web_read", "site_survey",
-    "site_look", "consult", "meeting_read", "meeting_contribute"],
+  // What a council member really calls: the packet (`artifact_read`),
+  // and the start and end (`task_update`, in ALWAYS). Its packs it
+  // reads with the local reads.
+  council: ["artifact_read"],
 };

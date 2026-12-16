@@ -8,7 +8,7 @@ const read = (f) => readFileSync(f, "utf8");
 const rows = (f) => read(f).split("\n").filter((l) => / \| /.test(l))
   .map((l) => l.split(" | ").map((c) => c.trim()));
 const CRAFT = "skills/web-developer/library/craft";
-const GUIDE = "skills/web-developer/checklists";
+const GUIDE = "skills/website-guide";
 
 test("4iv/4iw: each lab/cap-* has a reference pair", () => {
   const caps = readdirSync("lab").filter((d) => d.startsWith("cap-"));

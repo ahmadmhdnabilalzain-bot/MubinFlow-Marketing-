@@ -148,7 +148,8 @@ describe("a step that is not a lifecycle step", () => {
     }
     expect(loopOf({ step: "loop-nothing" })).toBeUndefined();
     expect(LOOPS["intake-chat"]).toContain("intake_read");
-    expect(LOOPS["council"]).toContain("meeting_contribute");
+    expect([...ALWAYS, ...LOOPS["council"]!].sort()).toEqual(
+      ["artifact_read", "task_update"]);
   });
 });
 

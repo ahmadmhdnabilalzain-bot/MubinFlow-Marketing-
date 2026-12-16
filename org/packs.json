@@ -530,6 +530,12 @@
       "minTopicFiles": 4,
       "minSources": 5,
       "minQuestions": 15
+    },
+    "website-guide": {
+      "kind": "shared",
+      "minTopicFiles": 7,
+      "minSources": 2,
+      "minQuestions": 15
     }
   }
 }

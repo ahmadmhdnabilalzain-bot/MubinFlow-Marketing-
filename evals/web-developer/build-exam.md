@@ -3,7 +3,7 @@
 A written exam shows what the agent knows. This exam shows what it can
 build. Four sites built without it scored 5 to 6 out of 10 against the
 21-item minimum bar
-(`skills/web-developer/checklists/minimum-bar.md`). Nothing caught that
+(`skills/website-guide/minimum-bar.md`). Nothing caught that
 before the owner saw them. This exam does.
 
 ## The task
