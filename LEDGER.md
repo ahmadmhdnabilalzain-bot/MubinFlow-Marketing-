@@ -6574,3 +6574,11 @@ The owner's words are in
 - **Decided by the lead**: the unit's live cap becomes 4.50 (2.17
   spent). The rerun waits for the distinctness gate to land in code;
   the invented client's rerun uses what is left.
+
+### 4md. No spending caps until the work is done (owner, 16 Dec)
+
+- **Owner**: "dont put limits till we are done".
+- **Decided by the lead**: the units now running (council, delivery
+  wiring, chart, adjustments and guides) carry no USD cap. Every paid
+  call still goes through `tools/lib/usage.mjs` and is metered, and
+  each report states what was spent. The owner is told the total.

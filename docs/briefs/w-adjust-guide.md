@@ -99,5 +99,6 @@ domain-connect's signing.
 
 ## Budget
 
-Live paid calls: cap USD 1.50, internal job, through usage.mjs.
+Live paid calls: no cap (LEDGER 4md); internal job, metered through
+usage.mjs; report the spend.
 Branch: claude/w-adjust-guide.
