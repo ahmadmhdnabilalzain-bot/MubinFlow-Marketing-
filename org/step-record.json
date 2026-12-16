@@ -1,0 +1,32 @@
+{
+  "note": [
+    "One record per step of a website order, written by the agent that",
+    "did the step, so a report can show each agent's work and its",
+    "efficiency. A reviewed step has one record per review round."
+  ],
+  "flow": "website",
+  "steps": [
+    "website-brief",
+    "website-concept",
+    "website-copy",
+    "website-visuals",
+    "website-build",
+    "qa-report",
+    "website-launch"
+  ],
+  "fields": {
+    "artifact": "string: the step's artifact id",
+    "role": "string: the agent that did the work (a maker or a reviewer)",
+    "kind": "string: make, review or sign-off",
+    "model": "string: the model id the agent ran on",
+    "round": "integer from 1: the build or review round",
+    "started": "string: ISO 8601 time, UAE time offset +04:00",
+    "finished": "string: ISO 8601 time, UAE time offset +04:00",
+    "files": "list of strings: paths made or changed",
+    "verdict": "string: approved, changes-asked or rejected",
+    "costUsd": "number: what the step cost in US dollars, 0 if free",
+    "findings": "integer: findings a reviewer raised, 0 for a maker"
+  },
+  "verdicts": ["approved", "changes-asked", "rejected"],
+  "kinds": ["make", "review", "sign-off"]
+}

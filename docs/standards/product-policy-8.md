@@ -1,6 +1,12 @@
 # The product policy map, part 8
 
-Part 8 of 8.
+Part 8 of 9.
+
+#### `sop`
+Service: always. Cadence: on-event.
+Client approval: none. Release: no.
+Screen: none.
+Needs: none.
 
 #### `meeting-notes`
 Service: always. Cadence: on-event.
@@ -180,7 +186,44 @@ Needs: landing-page-spec, measurement-plan, copy-deliverable
 Service: website. Cadence: per-campaign.
 Client approval: none. Release: no.
 Screen: none.
-Needs: landing-page-build, landing-page-spec, measurement-plan.
+Needs: landing-page-build, measurement-plan, landing-page-spec
+(qa-covers-landing-page).
+
+#### `website-brief`
+Service: website. Cadence: once.
+Client approval: none. Release: no.
+Screen: none.
+Needs: assessment-website, client-brief, marketing-strategy.
+
+#### `website-concept`
+Service: website. Cadence: once.
+Client approval: none. Release: no.
+Screen: none.
+Needs: website-brief, brand-guidelines, creative-direction.
+
+#### `website-copy`
+Service: website. Cadence: once.
+Client approval: none. Release: no.
+Screen: none.
+Needs: website-concept, arabic-brand-sheet.
+
+#### `website-visuals`
+Service: website. Cadence: once.
+Client approval: none. Release: no.
+Screen: none.
+Needs: website-concept, brand-guidelines.
+
+#### `website-build`
+Service: website. Cadence: once.
+Client approval: none. Release: no.
+Screen: none.
+Needs: website-copy, website-visuals, measurement-plan.
+
+#### `website-launch`
+Service: website. Cadence: once.
+Client approval: always. Release: yes, by person.
+Screen: queue, with the action it feeds.
+Needs: website-build, qa-report.
 
 #### `proposal`
 Service: agency-only. Cadence: once.
@@ -241,22 +284,3 @@ Service: logo-identity. Cadence: once.
 Client approval: always. Release: yes, by person.
 Screen: concepts.
 Needs: logo-brief, arabic-brand-sheet (mark-carries-arabic).
-
-#### `business-kit`
-Service: logo-identity. Cadence: once.
-Client approval: unless-standing, waived by template-reexport-rules. Release:
-yes, by person.
-Screen: queue, with the action it feeds.
-Needs: brand-guidelines, logo-routes.
-
-#### `service-plan`
-Service: standalone. Cadence: once.
-Client approval: always. Release: yes, by person.
-Screen: order.
-Needs: client-brief.
-
-#### `service-update`
-Service: standalone. Cadence: weekly.
-Client approval: none. Release: yes, by show.
-Screen: shown to the client.
-Needs: service-plan.

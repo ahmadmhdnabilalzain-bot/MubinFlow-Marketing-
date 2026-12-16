@@ -34,9 +34,43 @@
     "review-decision",
     "disclosure-record",
     "logo-routes",
-    "business-kit"
+    "business-kit",
+    "website-concept",
+    "website-copy",
+    "website-visuals"
   ],
   "artifacts": {
+    "website-concept": {
+      "needs": [
+        { "artifact": "website-brief", "status": "signed-off" },
+        { "artifact": "brand-guidelines", "status": "signed-off" },
+        { "artifact": "creative-direction", "status": "signed-off" }
+      ],
+      "cadence": "once",
+      "clientApproval": "none",
+      "release": false,
+      "feeds": ["website-copy", "website-visuals"]
+    },
+    "website-copy": {
+      "needs": [
+        { "artifact": "website-concept", "status": "signed-off" },
+        { "artifact": "arabic-brand-sheet", "status": "signed-off" }
+      ],
+      "cadence": "once",
+      "clientApproval": "none",
+      "release": false,
+      "feeds": ["website-build"]
+    },
+    "website-visuals": {
+      "needs": [
+        { "artifact": "website-concept", "status": "signed-off" },
+        { "artifact": "brand-guidelines", "status": "signed-off" }
+      ],
+      "cadence": "once",
+      "clientApproval": "none",
+      "release": false,
+      "feeds": ["website-build"]
+    },
     "logo-routes": {
       "needs": [{ "artifact": "logo-brief", "status": "signed-off" }],
       "needsWhen": [

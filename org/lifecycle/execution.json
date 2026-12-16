@@ -16,10 +16,33 @@
     "landing-page-spec",
     "landing-page-build",
     "qa-report",
+    "website-build",
+    "website-launch",
     "lifecycle-map",
     "email-campaign"
   ],
   "artifacts": {
+    "website-build": {
+      "needs": [
+        { "artifact": "website-copy", "status": "signed-off" },
+        { "artifact": "website-visuals", "status": "signed-off" },
+        { "artifact": "measurement-plan", "status": "signed-off" }
+      ],
+      "cadence": "once",
+      "clientApproval": "none",
+      "release": false,
+      "feeds": ["website-launch"]
+    },
+    "website-launch": {
+      "needs": [
+        { "artifact": "website-build", "status": "signed-off" },
+        { "artifact": "qa-report", "status": "signed-off" }
+      ],
+      "cadence": "once",
+      "clientApproval": "always",
+      "release": true,
+      "releasedBy": "person"
+    },
     "trend-watch": {
       "needs": [{ "artifact": "research-dossier", "status": "signed-off" }],
       "cadence": "weekly",
@@ -238,9 +261,18 @@
     },
     "qa-report": {
       "needs": [
-        { "artifact": "landing-page-build", "status": "draft" },
-        { "artifact": "landing-page-spec", "status": "signed-off" },
+        { "artifact": "landing-page-build", "status": "draft",
+          "anyOf": [{ "artifact": "website-build", "status": "draft" }] },
         { "artifact": "measurement-plan", "status": "signed-off" }
+      ],
+      "needsWhen": [
+        {
+          "artifact": "landing-page-spec",
+          "status": "signed-off",
+          "when": "the page is a campaign landing page",
+          "whenId": "qa-covers-landing-page",
+          "holdsWhen": "agent"
+        }
       ],
       "cadence": "per-campaign",
       "clientApproval": "none",

@@ -1,6 +1,11 @@
 # The product policy map, part 6
 
-Part 6 of 8.
+Part 6 of 9.
+
+#### `email-carries-copy`
+Row: email-campaign needs copy-deliverable (signed-off).
+When: the email carries a piece's copy.
+Holds when in scope: the producing agent only.
 
 #### `email-carries-designs`
 Row: email-campaign needs design-deliverable (signed-off).
@@ -278,9 +283,3 @@ Service: always. Cadence: once.
 Client approval: always. Release: yes, by person.
 Screen: intake.
 Needs: proposal (came-by-proposal).
-
-#### `access-checklist`
-Service: always. Cadence: once.
-Client approval: none. Release: yes, by person.
-Screen: setup.
-Needs: client-brief.

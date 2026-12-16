@@ -3,6 +3,30 @@
 // This file may pass 300 lines: it is data, and is never split.
 /** For each artifact: stage, needs, cadence, release flag. */
 export const MARKETING_LIFECYCLE = {
+  "website-build": {
+    stage: "execution",
+    needs: [
+      { artifact: "website-copy", status: "signed-off" },
+      { artifact: "website-visuals", status: "signed-off" },
+      { artifact: "measurement-plan", status: "signed-off" },
+    ],
+    cadence: "once",
+    clientApproval: "none",
+    release: false,
+    feeds: ["website-launch"],
+  },
+  "website-launch": {
+    stage: "execution",
+    needs: [
+      { artifact: "website-build", status: "signed-off" },
+      { artifact: "qa-report", status: "signed-off" },
+    ],
+    cadence: "once",
+    clientApproval: "always",
+    release: true,
+    releasedBy: "person",
+    feeds: [],
+  },
   "trend-watch": {
     stage: "execution",
     needs: [{ artifact: "research-dossier", status: "signed-off" }],
@@ -228,9 +252,21 @@ export const MARKETING_LIFECYCLE = {
   "qa-report": {
     stage: "execution",
     needs: [
-      { artifact: "landing-page-build", status: "draft" },
-      { artifact: "landing-page-spec", status: "signed-off" },
+      {
+        artifact: "landing-page-build",
+        status: "draft",
+        anyOf: [{ artifact: "website-build", status: "draft" }],
+      },
       { artifact: "measurement-plan", status: "signed-off" },
+    ],
+    needsWhen: [
+      {
+        artifact: "landing-page-spec",
+        status: "signed-off",
+        when: "the page is a campaign landing page",
+        whenId: "qa-covers-landing-page",
+        holdsWhen: "agent",
+      },
     ],
     cadence: "per-campaign",
     clientApproval: "none",
@@ -774,6 +810,40 @@ export const MARKETING_LIFECYCLE = {
     release: true,
     releasedBy: "person",
     feeds: [],
+  },
+  "website-concept": {
+    stage: "production",
+    needs: [
+      { artifact: "website-brief", status: "signed-off" },
+      { artifact: "brand-guidelines", status: "signed-off" },
+      { artifact: "creative-direction", status: "signed-off" },
+    ],
+    cadence: "once",
+    clientApproval: "none",
+    release: false,
+    feeds: ["website-copy", "website-visuals"],
+  },
+  "website-copy": {
+    stage: "production",
+    needs: [
+      { artifact: "website-concept", status: "signed-off" },
+      { artifact: "arabic-brand-sheet", status: "signed-off" },
+    ],
+    cadence: "once",
+    clientApproval: "none",
+    release: false,
+    feeds: ["website-build"],
+  },
+  "website-visuals": {
+    stage: "production",
+    needs: [
+      { artifact: "website-concept", status: "signed-off" },
+      { artifact: "brand-guidelines", status: "signed-off" },
+    ],
+    cadence: "once",
+    clientApproval: "none",
+    release: false,
+    feeds: ["website-build"],
   },
   "logo-routes": {
     stage: "production",
@@ -1371,6 +1441,18 @@ export const MARKETING_LIFECYCLE = {
     release: false,
     feeds: [],
   },
+  "website-brief": {
+    stage: "strategy",
+    needs: [
+      { artifact: "assessment-website", status: "signed-off" },
+      { artifact: "client-brief", status: "signed-off" },
+      { artifact: "marketing-strategy", status: "signed-off" },
+    ],
+    cadence: "once",
+    clientApproval: "none",
+    release: false,
+    feeds: [],
+  },
   "measurement-plan": {
     stage: "strategy",
     needs: [
@@ -1522,6 +1604,8 @@ export const MARKETING_ORDER = {
     "landing-page-spec",
     "landing-page-build",
     "qa-report",
+    "website-build",
+    "website-launch",
     "lifecycle-map",
     "email-campaign",
   ],
@@ -1586,6 +1670,9 @@ export const MARKETING_ORDER = {
     "disclosure-record",
     "logo-routes",
     "business-kit",
+    "website-concept",
+    "website-copy",
+    "website-visuals",
   ],
   reporting: [
     "paid-report",
@@ -1607,6 +1694,7 @@ export const MARKETING_ORDER = {
     "measurement-plan",
     "budget-allocation",
     "roadmap-90d",
+    "website-brief",
   ],
 } as const;
 
