@@ -172,8 +172,8 @@
           "id": "intake-site",
           "ledger": "4lm 2",
           "text": [
-            "the current site is opened and studied in the",
-            "chat"
+            "an upgrade cannot be handed over without the",
+            "survey of the client's site"
           ],
           "proven": true,
           "probes": [
@@ -2601,8 +2601,8 @@
             "id": "intake-site",
             "ledger": "4lm 2",
             "text": [
-              "the current site is opened and studied in the",
-              "chat"
+              "an upgrade cannot be handed over without the",
+              "survey of the client's site"
             ],
             "proven": true,
             "probes": [

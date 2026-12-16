@@ -26,17 +26,17 @@ are listed under Caveats.
 ## 2 intake (partial)
 
 - BUILT [4lm 1, 4lq] a chat that asks until the brief is enough, handed over only with the reviewer's yes
-  - packages/marketing/src/marketing/services/intake-chat-fields.ts:marketingChatProblems:packages/marketing/tests/marketing/services/,intake-chat.test.ts
-  - packages/marketing/src/marketing/services/intake-chat-sign.ts:marketingSignIntake:packages/marketing/tests/marketing/services/,intake-chat.test.ts
+  - packages/marketing/src/marketing/services/intake-chat-fields.ts:marketingChatProblems:packages/marketing/tests/marketing/services/intake-chat.test.ts
+  - packages/marketing/src/marketing/services/intake-chat-sign.ts:marketingSignIntake:packages/marketing/tests/marketing/services/intake-chat.test.ts
 - BUILT [4lq] the chat agent runs with the intake tool set and the full packs
   - packages/runner/src/intake-agents.ts:runnerIntakeAgent:packages/runner/tests/intake-agents.test.ts
 - BUILT [4lq] a second agent reads the draft brief cold and judges it enough or not
   - packages/runner/src/intake-agents.ts:runnerIntakeReviewer:packages/runner/tests/intake-agents.test.ts
   - tools/lib/intake-gate.mjs:signedIntakeProblems:tools/visual-flow-intake.test.mjs
-- BUILT [4lm 2] the current site is opened and studied in the chat
-  - packages/marketing/src/marketing/services/intake-chat-fields.ts:marketingChatProblems:packages/marketing/tests/marketing/services/,intake-chat.test.ts
+- BUILT [4lm 2] an upgrade cannot be handed over without the survey of the client's site
+  - packages/marketing/src/marketing/services/intake-chat-fields.ts:marketingChatProblems:packages/marketing/tests/marketing/services/intake-chat.test.ts
 - BUILT [4ls] the intake records upgrade or new and the reviewer judges that scenario
-  - packages/marketing/src/marketing/services/intake-chat-fields.ts:marketingChatProblems:packages/marketing/tests/marketing/services/,intake-chat.test.ts
+  - packages/marketing/src/marketing/services/intake-chat-fields.ts:marketingChatProblems:packages/marketing/tests/marketing/services/intake-chat.test.ts
   - tools/lib/intake-gate.mjs:intakeProblems:tools/visual-flow-intake.test.mjs
 - BUILT [4lu] the brand source is recorded: an existing brand confirmed by the client, or none
   - tools/lib/intake-gate.mjs:signedIntakeProblems:tools/visual-flow-intake.test.mjs
@@ -54,7 +54,7 @@ are listed under Caveats.
 
 - BUILT [4lm 3] a council of at least three members on two vendors
   - tools/lib/order-wiring.mjs:councilProblems:tools/order-wiring.test.mjs
-  - packages/contract/src/marketing-art-council-record.ts:MarketingCouncilRecord:packages/contract/tests/,marketing-art-council-record.test.ts
+  - packages/contract/src/marketing-art-council-record.ts:MarketingCouncilRecord:packages/contract/tests/marketing-art-council-record.test.ts
 - MISSING [4lm 3] code that runs the council: one call per member on its own model, from the chat's brief
   - why: 4lm 3: no code runs the council; the record is checked after the fact (councilProblems) but nothing makes the calls
 - MISSING [4lp] every member carries the shared website pack
@@ -88,7 +88,7 @@ are listed under Caveats.
 
 - BUILT [4lm 6, 4lo] the client chooses static, 3D or animated after the pick
   - tools/lib/order-wiring.mjs:motionChoiceProblems:tools/order-wiring.test.mjs
-  - packages/contract/src/marketing-art-website-motion-choice.ts:MarketingWebsiteMotionChoice:packages/contract/tests/,marketing-art-website-motion-choice.test.ts
+  - packages/contract/src/marketing-art-website-motion-choice.ts:MarketingWebsiteMotionChoice:packages/contract/tests/marketing-art-website-motion-choice.test.ts
 
 ## 9 payment (partial)
 
