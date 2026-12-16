@@ -13,7 +13,7 @@ Service: logo-identity. Cadence: once.
 Client approval: unless-standing, waived by template-reexport-rules. Release:
 yes, by person.
 Screen: queue, with the action it feeds.
-Needs: brand-guidelines, logo-routes.
+Needs: brand-guidelines, logo-routes, usage-report.
 
 #### `service-plan`
 Service: standalone. Cadence: once.

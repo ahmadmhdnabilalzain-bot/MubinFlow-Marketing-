@@ -83,7 +83,7 @@ research-dossier, keyword-map (campaign-is-search).
 Service: paid. Cadence: per-campaign.
 Client approval: none. Release: yes, by person.
 Screen: campaign.
-Needs: paid-media-plan, copy-deliverable, design-deliverable
+Needs: paid-media-plan, copy-deliverable, usage-report, design-deliverable
 (campaign-uses-media), keyword-map (campaign-is-search).
 
 #### `paid-report`
@@ -108,7 +108,7 @@ Needs: client-brief, access-checklist, measurement-plan.
 Service: search-optimisation. Cadence: monthly.
 Client approval: none. Release: yes, by person.
 Screen: queue, with the action it feeds.
-Needs: seo-audit, keyword-map.
+Needs: seo-audit, keyword-map, usage-report.
 
 #### `ranking-report`
 Service: search-optimisation. Cadence: monthly.
@@ -139,9 +139,9 @@ Service: email-and-messaging. Cadence: per-campaign.
 Client approval: unless-standing, waived by approved-message-flow. Release: yes,
 by person.
 Screen: queue, with the action it feeds.
-Needs: marketing-strategy, measurement-plan, lifecycle-map, copy-deliverable
-(email-carries-copy), design-deliverable (email-carries-designs),
-arabic-brand-sheet (piece-carries-arabic).
+Needs: marketing-strategy, measurement-plan, lifecycle-map, usage-report,
+copy-deliverable (email-carries-copy), design-deliverable
+(email-carries-designs), arabic-brand-sheet (piece-carries-arabic).
 
 #### `lifecycle-report`
 Service: email-and-messaging. Cadence: monthly.
@@ -185,7 +185,7 @@ Needs: client-brief.
 Service: website. Cadence: per-campaign.
 Client approval: always. Release: yes, by person.
 Screen: queue, with the action it feeds.
-Needs: landing-page-spec, measurement-plan, copy-deliverable
+Needs: landing-page-spec, measurement-plan, usage-report, copy-deliverable
 (page-carries-copy), design-deliverable (page-carries-designs).
 
 #### `qa-report`

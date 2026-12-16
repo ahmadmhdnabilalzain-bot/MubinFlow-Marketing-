@@ -836,7 +836,8 @@ For every task:
   - reviewed by: `marketing-analyst`
   - signed off by: `performance-lead`
   - client approval: none
-  - needs first: `paid-media-plan` (signed-off); `copy-deliverable` (signed-off)
+  - needs first: `paid-media-plan` (signed-off); `copy-deliverable`
+    (signed-off); `usage-report` (signed-off)
   - needs first when the campaign uses image or video assets:
     `design-deliverable` (signed-off)
   - needs first when the campaign is a search campaign: `keyword-map`

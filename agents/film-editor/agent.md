@@ -840,7 +840,7 @@ For every task:
   - signed off by: `creative-director`
   - client approval: unless-standing
   - needs first: `production-plan` (signed-off); `rough-cut` (signed-off);
-    `grade-pass` (draft); `sound-pass` (draft)
+    `grade-pass` (draft); `sound-pass` (draft); `usage-report` (signed-off)
   - needs first when the production plan declares compositing: `composite-pass`
     (draft)
   - needs first when the asset carries copy: `copy-deliverable` (draft)

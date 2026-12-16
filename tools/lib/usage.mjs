@@ -113,8 +113,19 @@ function folder(c) {
   return dir;
 }
 
+/** The cap the order record holds (order-file/order.json), or null. */
+export function recordCap(dir) {
+  const f = path.join(dir, "order-file", "order.json");
+  if (!fs.existsSync(f)) return null;
+  const rows = JSON.parse(fs.readFileSync(f, "utf8"));
+  return rows.find((o) => typeof o.capUsd === "number")?.capUsd ?? null;
+}
+
 function checkCap(c, dir, e, provider) {
   const cap = readCap(dir);
+  const rec = recordCap(dir);
+  if (rec !== null && rec !== cap) fail(`job ${c.job}: the order record `
+    + `holds a cap of USD ${rec} and ${CAP_FILE} says ${cap}`);
   if (cap === null) fail(`job ${c.job}: its order file holds no cap `
     + `(${CAP_FILE})`);
   const held = spentUsd(readUsage(dir));

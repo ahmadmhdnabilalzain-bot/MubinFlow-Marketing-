@@ -249,7 +249,8 @@ describe("a piece's documents share a key, the direction does not", () => {
     scope: FULL_SCOPE, period: "2026-12", key,
     conditions: ["piece-is-video", "asset-carries-copy"] });
   const base = ["marketing-strategy", "content-pillars", "research-dossier",
-    "agency-recommendation", "brand-guidelines", "content-calendar"]
+    "agency-recommendation", "brand-guidelines",
+    "usage-report", "content-calendar"]
     .map((a) => have(a));
   it("meets a need on the direction by the direction of any key", () => {
     const docs = [...base, have("creative-brief", "a"),
@@ -302,6 +303,7 @@ describe("a piece's design waits for its copy when the asset carries it",
       key: "a" });
     const docs = [...["marketing-strategy", "content-pillars",
       "research-dossier", "agency-recommendation", "brand-guidelines",
+    "usage-report",
       "content-calendar", "creative-direction"]
       .map((a) => ({ ...have(a), key: undefined })),
     have("creative-brief", "draft")];
@@ -330,7 +332,8 @@ describe("a brief asked for by a client's request waits for the request",
     const done = (artifact: string, status = "signed-off") => ({ artifact,
       version: 1, status, clientApproved: true, period: "2026-12" });
     const base = ["marketing-strategy", "content-pillars",
-      "research-dossier", "brand-guidelines"].map((a) => done(a));
+      "research-dossier", "brand-guidelines",
+    "usage-report"].map((a) => done(a));
     const run = (have: object[], from: object) => marketingNextSteps(
       have as never, { client: "c-1" as never, period: "2026-12",
         today: "2026-12-05", level: 1, scope: FULL_SCOPE, major: false,
@@ -377,7 +380,8 @@ describe("a piece needs the creative direction of its period, signed",
       period = "2026-12") => ({ artifact, version: 1, status,
       clientApproved: true, period, ...(key ? { key } : {}) });
     const base = [...["marketing-strategy", "content-pillars",
-      "research-dossier", "brand-guidelines", "content-calendar"]
+      "research-dossier", "brand-guidelines",
+    "usage-report", "content-calendar"]
       .map((a) => have(a, "signed-off", undefined)),
     have("creative-brief", "draft", "a")];
     const copy = (docs: object[]) => marketingCanStart(
@@ -442,7 +446,8 @@ describe("the ruling that a calendar's slot is the request (LEDGER 4al)",
       expect(from).toEqual({ document: { artifact: "content-calendar",
         version: 1 } });
       const have = ["marketing-strategy", "content-pillars",
-        "research-dossier", "brand-guidelines", "content-calendar"]
+        "research-dossier", "brand-guidelines",
+    "usage-report", "content-calendar"]
         .map((a) => ({ artifact: a,
         version: 1, status: a === "content-calendar" ? "released"
           : "signed-off", clientApproved: true, period: "2026-12" }));

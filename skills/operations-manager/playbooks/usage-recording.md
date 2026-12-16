@@ -11,8 +11,9 @@ delivery goes out without a `usage-report` you wrote from the record.
 ## Inputs
 
 The job's `usage.jsonl` in its folder (`LEDGER.md` 4ki), the cap in
-`order-file/cap.json`, the price file `tools/lib/usage-prices.json`,
-and, where a provider shows one, its balance.
+the order record (`capUsd`, mirrored in `order-file/cap.json`), the
+price file `tools/lib/usage-prices.json`, and, where a provider shows
+one, its balance.
 
 ## How the record is made
 

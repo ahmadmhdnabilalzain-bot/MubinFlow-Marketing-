@@ -844,7 +844,8 @@ For every task:
   - reviewed by: none
   - signed off by: `performance-lead`
   - client approval: none
-  - needs first: `seo-audit` (signed-off); `keyword-map` (signed-off)
+  - needs first: `seo-audit` (signed-off); `keyword-map` (signed-off);
+    `usage-report` (signed-off)
   - hands off to: `web-developer`, `copywriter` (one Hand-off row for each, and
     no other; the signer and reviewers are reached by the sign-off route, not a
     Hand-off row)

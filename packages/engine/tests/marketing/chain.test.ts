@@ -51,7 +51,7 @@ const signed = (artifact: string) => ({ artifact: artifact as Id,
   period: PERIOD });
 const GIVEN = ["marketing-strategy", "content-pillars", "research-dossier",
   "agency-recommendation",
-  "brand-guidelines", "arabic-brand-sheet"];
+  "brand-guidelines", "arabic-brand-sheet", "usage-report"];
 const THE_CHAIN = new Set<string>(["creative-direction",
   ...Object.values(MARKETING_PIECE_DOCUMENTS).flat() as string[]]);
 const agent = (x: MarketingStep) => x.by !== "person" && x.by !== "client";
@@ -273,7 +273,7 @@ describe("what a document starts when it reaches a status", () => {
   const sign = (artifact: string, status: string, key?: string) => ({
     artifact, version: 1, status, clientApproved: true, period: PERIOD,
     ...(key ? { key } : {}) });
-  const base = ["marketing-strategy", "measurement-plan"]
+  const base = ["marketing-strategy", "measurement-plan", "usage-report"]
     .map((a) => sign(a, "signed-off"));
   const startsOf = (docs: object[], bodies: object[] = []) => {
     const triggers = marketingPlanTriggers(bodies as never);
