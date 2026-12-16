@@ -1,15 +1,26 @@
 # A. the real eight concepts (the loop is not finished)
 
-order opened: /tmp/vflow-KBVI3G/order.json
+order opened: /tmp/vflow-rrKt5O/order.json
 
 ## A1 concept with the chain incomplete (no website-brief)
 REFUSED website-concept: website-brief is not signed off
 REFUSED website-concept: the signed chain lacks website-brief
 
-order opened: /tmp/vflow-KBVI3G/order.json
+order opened: /tmp/vflow-rrKt5O/order.json
 
 ## A2 sign-off with three approved of eight, one source cited
 REFUSED concepts: 3 approved, 5 needed
+REFUSED concept sector-windows: product-led shows the real product or real output; a concept that shows neither is not product-led
+REFUSED concept owner-morning-brief: product-led shows the real product or real output; a concept that shows neither is not product-led
+REFUSED concept mirrored-pair: product-led shows the real product or real output; a concept that shows neither is not product-led
+REFUSED concept sector-windows: no headline
+REFUSED concept owner-morning-brief: no headline
+REFUSED concept mirrored-pair: no headline
+REFUSED concept sector-windows: no message
+REFUSED concept owner-morning-brief: no message
+REFUSED concept mirrored-pair: no message
+REFUSED concepts: the five carry 0 strategy statements, at least 3
+REFUSED concepts: software shows the product in 0 of five, at least 3
 REFUSED website-concept: it does not cite creative-direction
 REFUSED website-concept: it does not cite product-screen-inventory
 REFUSED website-concept: no owner go on the five concepts
@@ -20,7 +31,7 @@ REFUSED no picture call before the owner's go on the five concepts
 
 # B. the mechanics on the fictional valid fixtures
 
-order opened: /tmp/vflow-KBVI3G/order.json
+order opened: /tmp/vflow-rrKt5O/order.json
 
 ## B1 concept signed with the client go: eight written, five approved, sources cited
 RECORDED website-concept sign-off by creative-director
@@ -53,7 +64,7 @@ REFUSED website-motion: website-visuals is not signed off
 ## B8 the set after the chosen concept picture
 RECORDED website-visuals make by generation-specialist
 
-order opened: /tmp/vflow-KBVI3G/order.json
+order opened: /tmp/vflow-rrKt5O/order.json
 
 ## B9 an open point of the creative director, then the next step
 RECORDED website-concept make by creative-director
@@ -64,7 +75,7 @@ REFUSED website-concept: point P1 of the creative director is unanswered
 
 # C. our own site (agency-only): the owner reviews
 
-order opened: /tmp/vflow-KBVI3G/order.json
+order opened: /tmp/vflow-rrKt5O/order.json
 
 ## C1 concept signed with no owner go
 REFUSED website-concept: no owner go on the five concepts

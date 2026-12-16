@@ -64,6 +64,7 @@
         "type": "object",
         "properties": {
           "headline": {"type": "string", "minLength": 1, "maxLength": 200},
+          "headlineBinding": {"type": "string", "const": "advisory"},
           "repeatingDevice": {
             "type": "string",
             "minLength": 1,

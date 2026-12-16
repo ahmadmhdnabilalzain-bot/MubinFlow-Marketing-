@@ -27,10 +27,24 @@ export const MarketingLandingConcept = z.strictObject({
 });
 export type MarketingLandingConcept = z.infer<typeof MarketingLandingConcept>;
 
-/** Whether a concept shows the real product, and how the screen gets in:
- * placed by an edit or in code, never invented by the picture model. */
+/** The floor between five concepts (LEDGER 4ku): no product screen in
+ * more than this many, and the five carry at least this many of the
+ * strategy's statements. */
+export const MARKETING_SCREEN_MAX = 2;
+export const MARKETING_STATEMENTS_MIN = 3;
+
+/** What a product-led concept shows: the real product, or real output
+ * made with it (a post, ad, site or report). An app screen is not
+ * required. `screenIds` names each screen or output it shows. */
+export const MARKETING_PRODUCT_SHOWS = ["product", "output", "none"] as const;
+
+/** Whether a concept shows the real product or real output made with it,
+ * and how it gets in: placed by an edit or in code, never invented by the
+ * picture model. */
 const Product = z.strictObject({
   led: z.boolean(),
+  shows: z.enum(MARKETING_PRODUCT_SHOWS),
+  screenIds: z.array(text(1, 80)).max(6),
   screens: z.enum(["placed-by-edit", "placed-in-code", "none"]),
   sampleDataLabelled: z.boolean(),
 });
@@ -41,6 +55,9 @@ const Product = z.strictObject({
  * (LEDGER 4ld). */
 export const MarketingWrittenConcept = MarketingLandingConcept.extend({
   promptData: marketingData(2000),
+  headline: text(1, 200),
+  message: text(1, 200),
+  statement: z.string().regex(/^S\d{1,2}$/),
   status: z.enum(["approved", "rejected", "dropped"]),
   rejectedWhy: marketingProse(300).optional(),
   sectorFile: text(1, 200),
@@ -109,6 +126,14 @@ function checkOne(c: MarketingWrittenConcept, i: number, at: Path,
     fail(ctx, [...here, "status"], "an approved concept has no comment "
       + "unanswered: each is done or refused with a reason");
   }
+  if (c.product.led !== (c.product.shows !== "none")) {
+    fail(ctx, [...here, "product"], "a product-led concept shows the real "
+      + "product or real output; one that shows neither is not product-led");
+  }
+  if (c.product.shows !== "none" && c.product.screenIds.length === 0) {
+    fail(ctx, [...here, "product", "screenIds"],
+      "a concept that shows the product or its output names what it shows");
+  }
   if (c.product.led && c.product.screens === "none") {
     fail(ctx, [...here, "product"], "a product-led concept says how the "
       + "screen is placed, by an edit or in code");
@@ -116,6 +141,40 @@ function checkOne(c: MarketingWrittenConcept, i: number, at: Path,
   if (c.product.led && !c.product.sampleDataLabelled) {
     fail(ctx, [...here, "product"], "sample data on a screen is labelled "
       + "as an example");
+  }
+}
+
+/** The five approved differ in what they say (LEDGER 4ku): five headlines
+ * and five one-line messages, no product screen in more than two, and
+ * at least three different strategy statements between them. */
+export function checkConceptBreadth(approved: MarketingWrittenConcept[],
+  at: Path, ctx: Ctx) {
+  for (const k of ["headline", "message"] as const) {
+    const seen = new Set<string>();
+    approved.forEach((c, i) => {
+      if (seen.has(norm(c[k]))) {
+        fail(ctx, [...at, i, k], `concepts share the ${k}: five concepts `
+          + `say five different things`);
+      }
+      seen.add(norm(c[k]));
+    });
+  }
+  const uses = new Map<string, number>();
+  for (const c of approved) {
+    for (const id of new Set(c.product.screenIds.map(norm))) {
+      uses.set(id, (uses.get(id) ?? 0) + 1);
+    }
+  }
+  for (const [id, n] of uses) {
+    if (n > MARKETING_SCREEN_MAX) {
+      fail(ctx, at, `the screen ${id} is in ${n} concepts, at most `
+        + `${MARKETING_SCREEN_MAX}`);
+    }
+  }
+  const said = new Set(approved.map((c) => c.statement));
+  if (said.size < MARKETING_STATEMENTS_MIN) {
+    fail(ctx, at, `the five carry ${said.size} strategy statements, at `
+      + `least ${MARKETING_STATEMENTS_MIN}`);
   }
 }
 
@@ -136,6 +195,7 @@ export function checkConceptLoop(list: MarketingWrittenConcept[],
   });
   const approved = list.filter((c) => c.status === "approved");
   checkFiveDistinct(approved, at, ctx);
+  checkConceptBreadth(approved, at, ctx);
   comments.forEach((m, i) => {
     if (!list.some((c) => c.id === m.concept)) {
       fail(ctx, ["conceptComments", i, "concept"],
@@ -159,7 +219,8 @@ export function marketingConceptFingerprint(
   list: readonly MarketingWrittenConcept[]): string {
   const text = list.filter((c) => c.status === "approved")
     .sort((a, b) => a.id.localeCompare(b.id)).map((c) => [c.id,
-      c.centralIdea, c.device, c.composition, c.world, c.promptData]
+      c.centralIdea, c.device, c.composition, c.world, c.promptData,
+      c.headline, c.message, c.statement]
       .join("|")).join("\n");
   let h1 = 0xdeadbeef;
   let h2 = 0x41c6ce57;

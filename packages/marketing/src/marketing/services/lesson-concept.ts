@@ -42,6 +42,29 @@ export const marketingLessonConcepts = (
   c.status !== "approved"
   || comments.some((m) => m.concept === c.id && m.status !== "open"));
 
+/** The owner drops concepts after seeing the five (LEDGER 4ld, 4lb):
+ * each named concept stays in the record as `dropped`, with the owner's
+ * reason, and the owner's comment is recorded so the lesson carries it.
+ * Nothing is deleted. A concept that is not in the list is an error. */
+export function marketingOwnerDrop(
+  list: readonly MarketingWrittenConcept[],
+  comments: readonly MarketingConceptComment[],
+  ids: readonly string[], reason: string) {
+  const missing = ids.filter((id) => !list.some((c) => c.id === id));
+  if (missing.length > 0) {
+    throw new Error(`not concepts of this job: ${missing.join(", ")}`);
+  }
+  if (reason.trim() === "") throw new Error("the owner's reason is needed");
+  const why = reason.slice(0, 300);
+  return {
+    list: list.map((c) => ids.includes(c.id)
+      ? { ...c, status: "dropped" as const, rejectedWhy: why } : c),
+    comments: [...comments, ...ids.map((id) => ({ concept: id,
+      by: "owner" as const, point: why, status: "done" as const,
+      answer: "Dropped; the concept stays in the record." }))],
+  };
+}
+
 /** Files a lesson candidate for each concept that teaches something, or
  * adds to the open one under the same key. Returns the lessons proposed
  * or extended. Nothing is deleted: a rejected concept stays in the job

@@ -7,7 +7,7 @@ import type {
   MarketingConceptComment, MarketingWrittenConcept,
 } from "@payroll/contract";
 import {
-  marketingConceptLessons, marketingLostRejections,
+  marketingConceptLessons, marketingLostRejections, marketingOwnerDrop,
   marketingPictureLessons,
   marketingMemoryLessonStore, marketingUncitedLessons,
 } from "../../../src/marketing";
@@ -20,11 +20,12 @@ const OTHER = "other-client";
 const concept = (id: string, o: object = {}): MarketingWrittenConcept => ({
   promptData: "a prompt", id, centralIdea: `idea ${id}`, device: `device ${id}`,
   composition: `comp ${id}`, world: "w", status: "approved",
+  headline: `headline ${id}`, message: `message ${id}`, statement: "S1",
   sectorFile: "creative-director/frameworks/sector-technology.md",
   sectorCheck: { passed: true, note: "ok" }, fit: "fit",
   fitBy: "creative-director",
-  product: { led: true, screens: "placed-in-code",
-    sampleDataLabelled: true }, ...o });
+  product: { led: true, shows: "product", screenIds: [`screen ${id}`],
+    screens: "placed-in-code", sampleDataLabelled: true }, ...o });
 const rejected = concept("glass-cube", { status: "rejected",
   rejectedWhy: "Stock tech look; no real screen.",
   sectorCheck: { passed: false, note: "fails swap test" }, fit: "not fit" });
@@ -149,5 +150,28 @@ describe("the record keeps what was learned from", () => {
       [concept("a")])).toEqual(["glass-cube"]);
     expect(marketingLostRejections([rejected], [rejected, concept("a")]))
       .toEqual([]);
+  });
+});
+
+describe("the owner drops concepts (LEDGER 4ld, 4lb)", () => {
+  it("keeps them as dropped with the reason, and feeds the loop", () => {
+    const list = [concept("a"), concept("b"), concept("c")];
+    const r = marketingOwnerDrop(list, [], ["a", "b"], "One headline.");
+    expect(r.list.map((c) => c.status)).toEqual(["dropped", "dropped",
+      "approved"]);
+    expect(r.list[0]!.rejectedWhy).toBe("One headline.");
+    expect(r.comments.map((m) => m.by)).toEqual(["owner", "owner"]);
+    const store = marketingMemoryLessonStore();
+    const made = marketingConceptLessons(store, CLIENT, r.list, r.comments,
+      AT);
+    expect(made[0]).toMatchObject({ trigger: "client-amend",
+      proposedBy: "account-manager", ground: "taste" });
+    expect((made[0]!.quotes ?? []).join(" ")).toContain("One headline.");
+  });
+  it("refuses a concept that is not there and an empty reason", () => {
+    expect(() => marketingOwnerDrop([concept("a")], [], ["z"], "x"))
+      .toThrow("not concepts of this job: z");
+    expect(() => marketingOwnerDrop([concept("a")], [], ["a"], " "))
+      .toThrow("reason is needed");
   });
 });

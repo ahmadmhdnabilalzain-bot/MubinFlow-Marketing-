@@ -113,7 +113,7 @@ init(CHAIN, 'agency-only');
 run('C1 concept signed with no owner go', rec('website-concept'), own);
 own.body.conceptReview.ownerGo = { sheet: 'sheets/five-concepts.pdf',
   set: ['bean-path', 'drum-glow', 'quoz-map', 'cup-layers', 'sack-skyline'],
-  fingerprint: '14c6852179817b', by: { name: 'The owner', role: 'owner' },
+  fingerprint: 'b6ba9ab60d6d5', by: { name: 'The owner', role: 'owner' },
   date: '2026-12-19' };
 run('C2 concept signed with the owner\'s go on the five',
   rec('website-concept'), own);

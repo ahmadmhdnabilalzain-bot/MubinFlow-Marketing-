@@ -38,6 +38,11 @@ const readText = (f) => (fs.existsSync(path.join(root, f))
 
 const STEPS = ['website-concept', ...PICTURE_STEPS];
 
+// The concept step's approval, by anyone, is a judgement (LEDGER 4kc):
+// it needs the creative director's Gemini review file in the record.
+const approves = (rec) => rec.artifact === 'website-concept'
+  && (rec.kind === 'sign-off' || rec.verdict === 'approved');
+
 /** Every reason a record is refused for this order; [] when it stands. */
 export function refusals(order, rec, doc, needs, producer) {
   const other = (order.records ?? []).filter((r) =>
@@ -45,7 +50,8 @@ export function refusals(order, rec, doc, needs, producer) {
   const out = [...gateProblems(rec, { orderVersion: order.orderVersion,
     businessRead: order.businessRead, agents,
     businessVersion: order.businessRead?.version }),
-  ...judgementProblems(rec, readText),
+  ...judgementProblems(approves(rec) ? { ...rec, judgement: true } : rec,
+    readText),
   ...startProblems(rec.artifact, order.signed, needs),
     ...chainProblems(rec.artifact, order.signed),
     ...openPoints(other), ...approvalProblems(rec),
