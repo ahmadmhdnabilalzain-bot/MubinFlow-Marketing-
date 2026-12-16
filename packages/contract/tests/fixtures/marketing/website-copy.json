@@ -1,0 +1,335 @@
+{
+  "_from": "skills/copywriter/examples/bayan-website-copy.md",
+  "envelope": {
+    "artifact": "website-copy",
+    "client": "Bayan Bookkeeping (fictional)",
+    "version": 1,
+    "date": "2026-12-16",
+    "author": "copywriter",
+    "status": "in-review",
+    "builtFrom": [
+      {
+        "artifact": "website-concept",
+        "version": 1
+      },
+      {
+        "artifact": "arabic-brand-sheet",
+        "version": 1
+      }
+    ],
+    "reviews": [
+      {
+        "by": "arabic-editor",
+        "verdict": "agree",
+        "date": "2026-12-16"
+      },
+      {
+        "by": "gulf-reader",
+        "verdict": "agree",
+        "date": "2026-12-16"
+      }
+    ],
+    "openItems": [
+      {
+        "item": "Supply the 8-week inbox reply log for c5",
+        "owner": {
+          "person": "Hanan, founder"
+        },
+        "due": "2026-12-23"
+      },
+      {
+        "item": "Confirm AED 750 still holds in January",
+        "owner": {
+          "person": "Hanan, founder"
+        },
+        "due": "2026-12-23"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "web-developer",
+        "next": "Set lang, direction, links and titles",
+        "by": "2026-12-23"
+      },
+      {
+        "to": "seo-specialist",
+        "next": "Check titles and descriptions",
+        "by": "2026-12-23"
+      },
+      {
+        "to": "cro-specialist",
+        "next": "Read the calls to action",
+        "by": "2026-12-23"
+      },
+      {
+        "to": "graphic-designer",
+        "next": "Lay out to the lengths and order",
+        "by": "2026-12-23"
+      },
+      {
+        "to": "creative-director",
+        "next": "Sign off or return",
+        "by": "2026-12-20"
+      }
+    ]
+  },
+  "body": {
+    "brief": {
+      "concept": {
+        "$lines": [
+          "a bookkeeper who makes the books quiet, so the owner can run",
+          "the shop."
+        ]
+      },
+      "reader": {
+        "$lines": [
+          "a small-business owner in Dubai who keeps receipts in a",
+          "drawer and reads the site on a phone between customers."
+        ]
+      },
+      "singleAction": "book the free call",
+      "arabic": {
+        "register": "msa",
+        "digits": "western",
+        "address": {
+          "$lines": [
+            "the masculine singular address, chosen once, with no",
+            "gendered wording about the reader."
+          ]
+        }
+      }
+    },
+    "pages": [
+      {
+        "heading": "Home",
+        "path": "/",
+        "purpose": {
+          "$lines": [
+            "tell the owner in one screen what Bayan does and what it",
+            "costs to start."
+          ]
+        },
+        "english": {
+          "$lines": [
+            "Your books, in order. Bayan keeps the books for small",
+            "businesses in Dubai: one fixed monthly fee, one named",
+            "bookkeeper and a plain summary every month."
+          ]
+        },
+        "arabic": {
+          "$lines": [
+            "دفاترك مرتبة. تتولى بيان مسك الدفاتر للمنشآت الصغيرة في",
+            "دبي: رسم شهري ثابت، ومحاسب باسمه يتابع حسابك، وملخص واضح",
+            "كل شهر."
+          ]
+        },
+        "gloss": {
+          "$lines": [
+            "Your books, in order. Bayan keeps the books for small",
+            "businesses in Dubai: a fixed monthly fee, a named",
+            "bookkeeper who follows your account, and a clear summary",
+            "every month."
+          ]
+        },
+        "callsToAction": [
+          {
+            "label": {
+              "en": "Book a free 20-minute call",
+              "ar": "احجز مكالمة مجانية مدتها 20 دقيقة"
+            },
+            "destination": "/contact"
+          }
+        ],
+        "seo": {
+          "titleEn": "Bookkeeping for Small Businesses in Dubai | Bayan",
+          "descriptionEn": {
+            "$lines": [
+              "Fixed monthly bookkeeping for Dubai small businesses.",
+              "One named bookkeeper and a clear monthly summary. Book a",
+              "free call."
+            ]
+          },
+          "titleAr": "مسك الدفاتر للمنشآت الصغيرة في دبي | بيان",
+          "descriptionAr": {
+            "$lines": [
+              "مسك دفاتر برسم شهري ثابت للمنشآت الصغيرة في دبي. محاسب",
+              "مخصص وملخص شهري واضح. احجز مكالمة مجانية."
+            ]
+          }
+        },
+        "evidence": [
+          "c1",
+          "c2",
+          "c4"
+        ]
+      },
+      {
+        "heading": "Services and prices",
+        "path": "/services",
+        "purpose": "show what the monthly fee covers and where it starts.",
+        "english": {
+          "$lines": [
+            "What we do. We record your supplier and customer invoices,",
+            "match your bank account to your records and send you a",
+            "summary each month. Fees start from AED 750 a month."
+          ]
+        },
+        "arabic": {
+          "$lines": [
+            "ما نقوم به. نسجّل فواتير الموردين والعملاء، ونطابق حسابك",
+            "البنكي مع سجلاتك، ونرسل لك ملخصاً كل شهر. تبدأ الرسوم من",
+            "750 درهماً في الشهر."
+          ]
+        },
+        "gloss": {
+          "$lines": [
+            "What we do. We record supplier and customer invoices,",
+            "match your bank account with your records, and send you a",
+            "summary every month. Fees start from AED 750 a month."
+          ]
+        },
+        "callsToAction": [
+          {
+            "label": {
+              "en": "See what fits your business",
+              "ar": "اعرف ما يناسب نشاطك"
+            },
+            "destination": "/contact"
+          }
+        ],
+        "seo": {
+          "titleEn": "Bookkeeping Services and Prices | Bayan",
+          "descriptionEn": {
+            "$lines": [
+              "What monthly bookkeeping covers and what it costs in",
+              "Dubai, from AED 750 a month. Ask for a free 20-minute",
+              "call."
+            ]
+          },
+          "titleAr": "خدمات مسك الدفاتر وأسعارها | بيان",
+          "descriptionAr": {
+            "$lines": [
+              "ما تشمله خدمة مسك الدفاتر الشهرية وكلفتها في دبي،",
+              "ابتداءً من 750 درهماً في الشهر. اطلب مكالمة مجانية."
+            ]
+          }
+        },
+        "evidence": [
+          "c1",
+          "c3",
+          "c4"
+        ]
+      },
+      {
+        "heading": "Contact",
+        "path": "/contact",
+        "purpose": "let the owner ask for the call in one step.",
+        "english": {
+          "$lines": [
+            "Tell us about your business.",
+            "We reply within one working day."
+          ]
+        },
+        "arabic": "حدّثنا عن نشاطك التجاري، وسنرد عليك خلال يوم عمل واحد.",
+        "gloss": {
+          "$lines": [
+            "Tell us about your business, and we will reply within one",
+            "working day."
+          ]
+        },
+        "callsToAction": [
+          {
+            "label": {
+              "en": "Send your request",
+              "ar": "أرسل طلبك"
+            },
+            "destination": "the contact form"
+          }
+        ],
+        "seo": {
+          "titleEn": "Contact Bayan | Free Call",
+          "descriptionEn": {
+            "$lines": [
+              "Tell us about your business and book a free 20-minute",
+              "call. We reply within one working day."
+            ]
+          },
+          "titleAr": "تواصل مع بيان | مكالمة مجانية",
+          "descriptionAr": {
+            "$lines": [
+              "حدّثنا عن نشاطك التجاري واحجز مكالمة مجانية مدتها 20",
+              "دقيقة. نرد خلال يوم عمل واحد."
+            ]
+          }
+        },
+        "evidence": [
+          "c4",
+          "c5"
+        ]
+      }
+    ],
+    "claimsList": [
+      {
+        "id": "c1",
+        "claim": "One fixed monthly fee",
+        "type": "fact",
+        "evidence": "engagement letter, clause 3",
+        "checked": "2026-12-16",
+        "confidence": "confirmed",
+        "status": "supported",
+        "approver": "Hanan, founder"
+      },
+      {
+        "id": "c2",
+        "claim": "A named bookkeeper for each client",
+        "type": "fact",
+        "evidence": "staffing sheet, December 2026",
+        "checked": "2026-12-16",
+        "confidence": "confirmed",
+        "status": "supported",
+        "approver": "Hanan, founder"
+      },
+      {
+        "id": "c3",
+        "claim": "From AED 750 a month",
+        "type": "price",
+        "evidence": "price list, November 2026",
+        "checked": "2026-12-16",
+        "confidence": "confirmed",
+        "status": "supported",
+        "approver": "Hanan, founder"
+      },
+      {
+        "id": "c4",
+        "claim": "Free 20-minute call",
+        "type": "offer",
+        "evidence": "founder's email, 2026-12-10",
+        "checked": "2026-12-16",
+        "confidence": "confirmed",
+        "status": "supported",
+        "approver": "Hanan, founder"
+      },
+      {
+        "id": "c5",
+        "claim": "Reply within one working day",
+        "type": "fact",
+        "evidence": {
+          "notKnown": "inbox reply log, asked of the founder"
+        },
+        "checked": "2026-12-16",
+        "confidence": "uncertain",
+        "status": "needs-document",
+        "approver": "Hanan, founder"
+      }
+    ],
+    "selfCheck": {
+      "preHandoffChecklistResult": {
+        "$lines": [
+          "passed except the reply-time claim c5, which waits for the",
+          "inbox log. Do not publish the Contact page line until it",
+          "arrives."
+        ]
+      }
+    }
+  }
+}

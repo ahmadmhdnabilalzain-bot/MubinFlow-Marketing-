@@ -1,0 +1,242 @@
+{
+  "_from": "skills/creative-director/examples/qahwa-hadi-website-concept.md",
+  "envelope": {
+    "artifact": "website-concept",
+    "client": "Qahwa Hadi Roastery (fictional), Al Quoz, Dubai",
+    "version": 1,
+    "date": "2026-12-14",
+    "author": "creative-director",
+    "status": "signed-off",
+    "builtFrom": [
+      {
+        "artifact": "website-brief",
+        "version": 1
+      },
+      {
+        "artifact": "brand-guidelines",
+        "version": 1
+      },
+      {
+        "artifact": "creative-direction",
+        "version": 1
+      }
+    ],
+    "reviews": [],
+    "signOff": {
+      "by": "creative-director",
+      "date": "2026-12-18"
+    },
+    "openItems": [
+      {
+        "item": "Client approval of the idea and page map",
+        "owner": {
+          "person": "Hadi, owner"
+        },
+        "due": "2027-01-08"
+      },
+      {
+        "item": "Confirm the batch dates may be public",
+        "owner": {
+          "person": "Hadi, owner"
+        },
+        "due": "2027-01-08"
+      },
+      {
+        "item": "Risk: 3D slows old phones",
+        "owner": "cro-specialist",
+        "due": "2027-01-22"
+      },
+      {
+        "item": "Risk: too few photographs",
+        "owner": "generation-specialist",
+        "due": "2027-01-12"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "copywriter",
+        "next": "Write every page, English and Arabic",
+        "by": "2027-01-15"
+      },
+      {
+        "to": "graphic-designer",
+        "next": "Build the grid, labels and icons",
+        "by": "2027-01-15"
+      },
+      {
+        "to": "generation-specialist",
+        "next": "Plan the bean model and image prompts",
+        "by": "2027-01-12"
+      },
+      {
+        "to": "web-developer",
+        "next": "Plan the build from the page map",
+        "by": "2027-01-19"
+      },
+      {
+        "to": "cro-specialist",
+        "next": "Review the page map for the order path",
+        "by": "2027-01-12"
+      }
+    ]
+  },
+  "body": {
+    "theIdea": {
+      "bigIdea": {
+        "$lines": [
+          "\"From the roaster to your cup\", a site that follows",
+          "one bean through roasting, so the visitor ends at",
+          "the shop or the order form."
+        ]
+      },
+      "whyItFits": {
+        "$lines": [
+          "the brief asks for more online bean orders and more",
+          "visits to the Al Quoz shop; a story told in order",
+          "leads to both."
+        ]
+      },
+      "swapTest": {
+        "$lines": [
+          "passed; another roastery cannot use the page order",
+          "without the roasting drum and the dated batches that",
+          "only this client has."
+        ]
+      }
+    },
+    "pageMap": [
+      {
+        "page": "Home",
+        "purpose": "State the idea",
+        "mainSections": "Hero, three beans, shop",
+        "languages": [
+          "en",
+          "ar"
+        ],
+        "visitorAction": "Choose a bean"
+      },
+      {
+        "page": "Beans",
+        "purpose": "Compare and order",
+        "mainSections": "Grid, tasting notes",
+        "languages": [
+          "en",
+          "ar"
+        ],
+        "visitorAction": "Add to basket"
+      },
+      {
+        "page": "Roastery",
+        "purpose": "Build trust",
+        "mainSections": "Drum, batch dates",
+        "languages": [
+          "en",
+          "ar"
+        ],
+        "visitorAction": "Read, go to Beans"
+      },
+      {
+        "page": "Visit",
+        "purpose": "Bring people in",
+        "mainSections": "Map, hours",
+        "languages": [
+          "en",
+          "ar"
+        ],
+        "visitorAction": "Get directions"
+      },
+      {
+        "page": "Contact",
+        "purpose": "Answer questions",
+        "mainSections": "Form, WhatsApp",
+        "languages": [
+          "en",
+          "ar"
+        ],
+        "visitorAction": "Send a message"
+      }
+    ],
+    "lookAndMotion": {
+      "typography": {
+        "$lines": [
+          "IBM Plex Sans and IBM Plex Sans Arabic, one scale",
+          "for both scripts, Arabic one step larger."
+        ]
+      },
+      "colourUse": [
+        {
+          "name": "roast brown",
+          "hex": "3B2A20",
+          "use": "text"
+        },
+        {
+          "name": "cream",
+          "hex": "F4EBDD",
+          "use": "ground"
+        },
+        {
+          "name": "copper",
+          "hex": "B5651D",
+          "use": "accent"
+        }
+      ],
+      "imagery": {
+        "$lines": [
+          "the client's own photographs of the drum and the",
+          "beans in window light; no stock images, no people's",
+          "faces."
+        ]
+      },
+      "motion": {
+        "$lines": [
+          "one slow scroll story on Home, 600 ms fades",
+          "elsewhere; with reduced motion set, the story is a",
+          "still sequence."
+        ]
+      }
+    },
+    "toneAndArabic": {
+      "tone": {
+        "$lines": [
+          "warm, exact, unhurried; say the roast date, never",
+          "\"the best\"."
+        ]
+      },
+      "arabicNote": {
+        "$lines": [
+          "Modern Standard Arabic, no dialect, written by the",
+          "copywriter and checked by the arabic-editor; Arabic",
+          "is the first view for Arabic browsers; layouts",
+          "mirror, numbers stay Western."
+        ]
+      },
+      "never": {
+        "$lines": [
+          "superlatives without a fact, health claims, discount",
+          "shouting."
+        ]
+      }
+    },
+    "visualAndThreeDDirection": {
+      "direction": {
+        "$lines": [
+          "close, warm, tactile images of beans, steam and the",
+          "drum."
+        ]
+      },
+      "threeD": {
+        "$lines": [
+          "one slowly turning bean made in Blender for the Home",
+          "hero, exported as a small web model."
+        ]
+      },
+      "fallback": "a still image of the same bean where 3D cannot load.",
+      "weightLimit": {
+        "$lines": [
+          "Home stays under 1.5 MB on first load, the 3D model",
+          "included."
+        ]
+      }
+    }
+  }
+}

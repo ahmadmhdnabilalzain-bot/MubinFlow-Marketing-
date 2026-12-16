@@ -9,9 +9,20 @@
     "arabic-brand-sheet",
     "measurement-plan",
     "budget-allocation",
-    "roadmap-90d"
+    "roadmap-90d",
+    "website-brief"
   ],
   "artifacts": {
+    "website-brief": {
+      "needs": [
+        { "artifact": "assessment-website", "status": "signed-off" },
+        { "artifact": "client-brief", "status": "signed-off" },
+        { "artifact": "marketing-strategy", "status": "signed-off" }
+      ],
+      "cadence": "once",
+      "clientApproval": "none",
+      "release": false
+    },
     "measurement-plan": {
       "needs": [
         {

@@ -140,11 +140,17 @@
     {
       "id": "website",
       "name": "Website",
-      "available": false,
+      "available": true,
       "artifacts": [
         "assessment-website",
         "landing-page-build",
-        "qa-report"
+        "qa-report",
+        "website-brief",
+        "website-concept",
+        "website-copy",
+        "website-visuals",
+        "website-build",
+        "website-launch"
       ]
     },
     {
