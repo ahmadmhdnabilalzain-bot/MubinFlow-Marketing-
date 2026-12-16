@@ -6355,3 +6355,20 @@ The owner's words are in
   pictures reach the client. Payment gates the build, not the start
   of the job. 4lm and 4lo must hold in code (4lc): each step is a
   gate that refuses a skip, with a test.
+
+### 4lp. Every council member carries the full website knowledge (owner, 16 Dec)
+
+- **Owner**: whoever brainstorms or drafts must have the knowledge,
+  the do's and don'ts and the website guidelines the owner sent, not
+  one agent only; all our knowledge must be fully reachable, and the
+  agents must use it smartly.
+- **Found by the lead**: the master web guide (4jg, 4jh) binds only
+  the web-developer pack; the creative director's agent file does not
+  list it, and a member on another vendor gets no pack at all.
+- **Decided by the lead**: one shared website knowledge pack (the
+  master guide, avoid lists, minimum bar, premium-site checklist,
+  concept lessons, the owner's benchmark) is listed for every role on
+  the website path, and the council gives every member, on any
+  vendor, the same core: the full do's-and-don'ts list always, plus
+  the sections that match the job's sector and stage, chosen by code.
+  A member whose run shows no core read is refused (test).
