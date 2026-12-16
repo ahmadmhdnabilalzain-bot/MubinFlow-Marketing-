@@ -46,8 +46,9 @@ export const YES: MarketingIntakeVerdict = { enough: true, gaps: [] };
 
 export async function chatRig(steps: Script[],
   v: (MarketingIntakeVerdict | Error)[] = [YES],
-  o: { reader?: boolean } = {}) {
-  const r = await t9Rig({ site: { world: worldAnswers(worldPages()) } });
+  o: { reader?: boolean; logos?: Parameters<typeof worldAnswers>[1] } = {}) {
+  const r = await t9Rig({ site: { world: worldAnswers(worldPages(),
+    o.logos ?? {}) } });
   const s = scripted(...steps);
   const rv = verdicts(...v);
   const chat = marketingIntakeChat({ ports: r.ports, agent: s.agent,

@@ -1,0 +1,10 @@
+FAULT: the header image with logo in its class is not found
+  tests failed: 1
+    × finds the logo hints of a page: header image, icon, og:image; an empty list when it looked and found none 1518ms
+FAULT: the site icon is not found
+  tests failed: 1
+    × finds the logo hints of a page: header image, icon, og:image; an empty list when it looked and found none 1443ms
+FAULT: a page with no hint is given the page's own address as a hint
+  tests failed: 1
+    × finds the logo hints of a page: header image, icon, og:image; an empty list when it looked and found none 1504ms
+RESTORED: failing tests = 0

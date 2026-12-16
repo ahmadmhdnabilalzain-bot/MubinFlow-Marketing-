@@ -40,6 +40,19 @@ d("the cheap read of pages", () => {
       expect(Object.keys(a.read)).not.toContain("pictures");
     });
 
+  it("finds the logo hints of a page: header image, icon, og:image; "
+    + "an empty list when it looked and found none", async () => {
+    const r: any = await port().read("c1", { allowed: [site.host],
+      addresses: [`${site.url}/logo`, `${site.url}/cheap`] });
+    expect(r.ok, r.message).toBe(true);
+    const hints = r.reads[0].read.logos.map((l: any) =>
+      [l.hint, l.address.replace(site.url, "")]);
+    expect(hints).toEqual(expect.arrayContaining([
+      ["header-image", "/logo.svg"], ["icon", "/fav.png"],
+      ["og-image", "/share.png"]]));
+    expect(r.reads[1].read.logos).toEqual([]);
+  });
+
   it("refuses a page off the client's own site, and marks a wall",
     async () => {
       const r: any = await port().read("c1", { allowed: [site.host],
