@@ -6372,3 +6372,25 @@ The owner's words are in
   vendor, the same core: the full do's-and-don'ts list always, plus
   the sections that match the job's sector and stage, chosen by code.
   A member whose run shows no core read is refused (test).
+
+### 4lq. The intake agent converses freely (owner, 16 Dec)
+
+- **Owner**: the owner cannot list every question; the intake chat
+  must be a real conversation with the same capabilities as the
+  owner's chat with the lead, and better, since the agent holds all
+  our knowledge and guidelines.
+- **Decided by the lead**: no scripted question list in code. The
+  intake agent runs the top model (4lf) with its full packs, the
+  shared website guide (4lp), web reading and the site survey, and
+  decides what to ask from the client's answers and site. The owner's
+  examples (keep or replace text, legal pages) are coverage the agent
+  must reach, not a script. Code holds only gates: the chat hands
+  over when a second agent, reading the draft brief cold, judges it
+  enough to write concepts and build; otherwise its gaps go back into
+  the chat as the agent's own next questions.
+
+### 4lr. Branch clean-up is the lead's call (owner, 16 Dec)
+
+- **Owner**: on the old branch `claude/w-client-zero`: "if it's not
+  needed, delete it. Why you're asking me?" Deleting a branch the
+  lead's work no longer needs is the lead's technical call.
