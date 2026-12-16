@@ -4,6 +4,7 @@
     {"heading": "The idea", "key": "theIdea"},
     {"heading": "Business", "key": "business"},
     {"heading": "Sources read", "key": "sourcesRead"},
+    {"heading": "Lessons shown", "key": "lessonsShown"},
     {"heading": "Landing concepts", "key": "landingConcepts"},
     {"heading": "Concept comments", "key": "conceptComments"},
     {"heading": "Page map", "key": "pageMap"},
@@ -44,17 +45,22 @@
         "type": "array",
         "items": {"$ref": "#/$defs/__schema21"}
       },
+      "lessonsShown": {
+        "maxItems": 5,
+        "type": "array",
+        "items": {"$ref": "#/$defs/__schema22"}
+      },
       "landingConcepts": {
         "minItems": 1,
         "type": "array",
-        "items": {"$ref": "#/$defs/__schema22"}
+        "items": {"$ref": "#/$defs/__schema23"}
       },
       "conceptComments": {
         "type": "array",
         "items": {
           "type": "object",
           "properties": {
-            "concept": {"$ref": "#/$defs/__schema23"},
+            "concept": {"$ref": "#/$defs/__schema24"},
             "by": {"type": "string", "const": "creative-director"},
             "point": {"type": "string", "minLength": 1, "maxLength": 300},
             "status": {"type": "string", "enum": ["open", "done", "refused"]},
@@ -67,7 +73,7 @@
       "pageMap": {
         "minItems": 1,
         "type": "array",
-        "items": {"$ref": "#/$defs/__schema24"}
+        "items": {"$ref": "#/$defs/__schema25"}
       },
       "lookAndMotion": {
         "type": "object",
@@ -76,7 +82,7 @@
           "colourUse": {
             "minItems": 1,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema26"}
+            "items": {"$ref": "#/$defs/__schema27"}
           },
           "imagery": {"type": "string", "minLength": 1, "maxLength": 600},
           "motion": {"type": "string", "minLength": 1, "maxLength": 600}
@@ -110,6 +116,7 @@
       "theIdea",
       "business",
       "sourcesRead",
+      "lessonsShown",
       "landingConcepts",
       "conceptComments",
       "pageMap",
@@ -588,10 +595,11 @@
         "required": ["source", "cited"],
         "additionalProperties": false
       },
-      "__schema22": {
+      "__schema22": {"type": "string", "minLength": 1, "maxLength": 40},
+      "__schema23": {
         "type": "object",
         "properties": {
-          "id": {"$ref": "#/$defs/__schema23"},
+          "id": {"$ref": "#/$defs/__schema24"},
           "centralIdea": {"type": "string", "minLength": 1, "maxLength": 200},
           "device": {"type": "string", "minLength": 1, "maxLength": 200},
           "composition": {"type": "string", "minLength": 1, "maxLength": 200},
@@ -639,8 +647,8 @@
         ],
         "additionalProperties": false
       },
-      "__schema23": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,39}$"},
-      "__schema24": {
+      "__schema24": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,39}$"},
+      "__schema25": {
         "type": "object",
         "properties": {
           "page": {"type": "string", "minLength": 1, "maxLength": 80},
@@ -649,7 +657,7 @@
           "languages": {
             "minItems": 1,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema25"}
+            "items": {"$ref": "#/$defs/__schema26"}
           },
           "visitorAction": {"type": "string", "minLength": 1, "maxLength": 200}
         },
@@ -662,8 +670,8 @@
         ],
         "additionalProperties": false
       },
-      "__schema25": {"type": "string", "enum": ["en", "ar"]},
-      "__schema26": {
+      "__schema26": {"type": "string", "enum": ["en", "ar"]},
+      "__schema27": {
         "type": "object",
         "properties": {
           "name": {"type": "string", "minLength": 1, "maxLength": 60},

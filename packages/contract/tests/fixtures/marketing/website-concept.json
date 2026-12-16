@@ -143,6 +143,9 @@
         }
       }
     ],
+    "lessonsShown": [
+      "a1b2c3d4"
+    ],
     "landingConcepts": [
       {
         "id": "bean-path",

@@ -1,12 +1,12 @@
 # A. the real eight concepts (the loop is not finished)
 
-order opened: /tmp/vflow-yB0iBn/order.json
+order opened: /tmp/vflow-Yb4FNS/order.json
 
 ## A1 concept with the chain incomplete (no website-brief)
 REFUSED website-concept: website-brief is not signed off
 REFUSED website-concept: the signed chain lacks website-brief
 
-order opened: /tmp/vflow-yB0iBn/order.json
+order opened: /tmp/vflow-Yb4FNS/order.json
 
 ## A2 sign-off with three approved of eight, one source cited
 REFUSED concepts: 3 approved, 5 needed
@@ -18,7 +18,7 @@ REFUSED website-concept-pictures: website-concept is not signed off
 
 # B. the mechanics on the fictional valid fixtures
 
-order opened: /tmp/vflow-yB0iBn/order.json
+order opened: /tmp/vflow-Yb4FNS/order.json
 
 ## B1 concept signed: eight written, five approved, sources cited
 RECORDED website-concept sign-off by creative-director
@@ -42,7 +42,7 @@ REFUSED website-motion: website-visuals is not signed off
 ## B8 the set after the chosen concept picture
 RECORDED website-visuals make by generation-specialist
 
-order opened: /tmp/vflow-yB0iBn/order.json
+order opened: /tmp/vflow-Yb4FNS/order.json
 
 ## B9 an open point of the creative director, then the next step
 RECORDED website-concept make by creative-director

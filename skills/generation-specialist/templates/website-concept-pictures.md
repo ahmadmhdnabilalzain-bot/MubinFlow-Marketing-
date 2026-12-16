@@ -33,18 +33,9 @@ composition; a medium or a world may repeat.
 | Id | Central idea | Device | Composition | World |
 |----|--------------|--------|-------------|-------|
 
-## Sketches
-One cheap draft for each approved concept: 1K, low thinking, made before
-any 2K picture. `creative-director` judges each for fit and premium
-potential. A client sees the watermarked preview, never the original.
-| Concept | Draft | Preview | Fit | Potential |
-|---------|-------|---------|-----|-----------|
-Fit: fit | not fit. Potential: premium | not premium. A 2K picture is made
-only for a draft that is fit and premium.
-
 ## Pictures
-One block per fit, premium draft, made directly by the picture model.
-Fields, in order:
+One block per approved concept, one picture each, made directly by the
+picture model. Fields, in order:
 
 ### Picture <concept id>
 - concept: the id from Concepts.
@@ -66,7 +57,7 @@ Fields, in order:
 
 ## Prompt review
 One row per review of a prompt by `generation-specialist`, before any paid
-call. Every picture has a row; the last row of a concept is `agree`.
+call. Every concept has a row; the last row of a concept is `agree`.
 | Concept | Verdict | Note | Date |
 |---------|---------|------|------|
 

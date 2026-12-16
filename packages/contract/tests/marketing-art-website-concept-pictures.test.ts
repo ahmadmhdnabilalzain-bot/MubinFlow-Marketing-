@@ -25,17 +25,9 @@ describe("website-concept-pictures", () => {
       "body.pictures.1.spellingChecked"],
     ["Blender with no exact shape named", "body.pictures.0.route",
       "blender-exact-shape", "body.pictures.0.exactShapeOf"],
-    ["a 2K picture for a draft that was not fit", "body.sketches.3.fit",
-      "not fit", "body.pictures.2.concept"],
-    ["a picture before its concept's draft", "body.sketches",
-      good.body.sketches.slice(1), "body.sketches"],
-    ["a draft that is not 1K", "body.sketches.0.size", "2K",
-      "body.sketches.0.size"],
-    ["a client shown the clean original", "body.pictures.0.previewFile",
-      "concepts/bean-path.png", "body.pictures.0.previewFile"],
-    ["a clay layout route", "body.pictures.0.route", "clay-layout",
-      "body.pictures.0.route"],
-    ["a winner that is not ranked", "body.choice.winner", "quoz-map",
+    ["a concept with no picture", "body.pictures",
+      good.body.pictures.slice(1), "body.pictures"],
+    ["a winner that is not premium", "body.choice.winner", "quoz-map",
       "body.choice.winner"],
     ["a client approval", "envelope.clientApproval", {
       name: "Hadi", role: "owner", date: "2026-12-23", proof: "mail" },
@@ -51,6 +43,6 @@ describe("website-concept-pictures", () => {
       date: "2026-12-20" }])).toBe("body.promptReview");
   });
   it("rejects a ranking with a gap", () => {
-    expect(run("body.ranking.2.rank", 5)).toBe("body.ranking");
+    expect(run("body.ranking.4.rank", 4)).toBe("body.ranking");
   });
 });

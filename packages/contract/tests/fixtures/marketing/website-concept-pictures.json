@@ -98,63 +98,6 @@
         "world": "the quay at dawn"
       }
     ],
-    "sketches": [
-      {
-        "concept": "bean-path",
-        "file": "sketches/bean-path.png",
-        "previewFile": "sketches/bean-path-preview.jpg",
-        "size": "1K",
-        "thinking": "low",
-        "by": "creative-director",
-        "fit": "fit",
-        "potential": "premium",
-        "note": "Clean; the thread works; go on"
-      },
-      {
-        "concept": "drum-glow",
-        "file": "sketches/drum-glow.png",
-        "previewFile": "sketches/drum-glow-preview.jpg",
-        "size": "1K",
-        "thinking": "low",
-        "by": "creative-director",
-        "fit": "fit",
-        "potential": "premium",
-        "note": "Rich light and depth; go on"
-      },
-      {
-        "concept": "quoz-map",
-        "file": "sketches/quoz-map.png",
-        "previewFile": "sketches/quoz-map-preview.jpg",
-        "size": "1K",
-        "thinking": "low",
-        "by": "creative-director",
-        "fit": "fit",
-        "potential": "not premium",
-        "note": "Flat glass; stop"
-      },
-      {
-        "concept": "cup-layers",
-        "file": "sketches/cup-layers.png",
-        "previewFile": "sketches/cup-layers-preview.jpg",
-        "size": "1K",
-        "thinking": "low",
-        "by": "creative-director",
-        "fit": "fit",
-        "potential": "premium",
-        "note": "Close to the bar; go on"
-      },
-      {
-        "concept": "sack-skyline",
-        "file": "sketches/sack-skyline.png",
-        "previewFile": "sketches/sack-skyline-preview.jpg",
-        "size": "1K",
-        "thinking": "low",
-        "by": "creative-director",
-        "fit": "not fit",
-        "potential": "not premium",
-        "note": "Reads as clip art; stop"
-      }
-    ],
     "pictures": [
       {
         "concept": "bean-path",
@@ -169,10 +112,10 @@
         },
         "model": "GPT Image 2.6, high quality",
         "file": "concepts/bean-path.png",
+        "previewFile": "previews/bean-path.jpg",
         "size": "16:9, 2400 px long edge",
         "words": [],
-        "spellingChecked": false,
-        "previewFile": "previews/bean-path.jpg"
+        "spellingChecked": false
       },
       {
         "concept": "drum-glow",
@@ -188,12 +131,30 @@
         },
         "model": "GPT Image 2.6, high quality",
         "file": "concepts/drum-glow.png",
+        "previewFile": "previews/drum-glow.jpg",
         "size": "16:9, 2400 px long edge",
         "words": [
           "BATCH 07"
         ],
-        "spellingChecked": true,
-        "previewFile": "previews/drum-glow.jpg"
+        "spellingChecked": true
+      },
+      {
+        "concept": "quoz-map",
+        "route": "picture-model",
+        "promptData": {
+          "$lines": [
+            "a floating map of a Dubai district at dusk made of",
+            "glass tiles, small glowing pins for batches, a",
+            "faint skyline, copper and indigo, no words, wide",
+            "framing with calm ground on the left"
+          ]
+        },
+        "model": "GPT Image 2.6, high quality",
+        "file": "concepts/quoz-map.png",
+        "previewFile": "previews/quoz-map.jpg",
+        "size": "16:9, 2400 px long edge",
+        "words": [],
+        "spellingChecked": false
       },
       {
         "concept": "cup-layers",
@@ -208,10 +169,38 @@
         },
         "model": "GPT Image 2.6, high quality",
         "file": "concepts/cup-layers.png",
+        "previewFile": "previews/cup-layers.jpg",
         "size": "16:9, 2400 px long edge",
         "words": [],
-        "spellingChecked": false,
-        "previewFile": "previews/cup-layers.jpg"
+        "spellingChecked": false
+      },
+      {
+        "concept": "sack-skyline",
+        "route": "blender-exact-shape",
+        "exactShapeOf": {
+          "$lines": [
+            "the roastery's own 60 kg jute sack with its sewn",
+            "seam"
+          ]
+        },
+        "promptData": {
+          "$lines": [
+            "the supplied sack model stacked into a skyline on",
+            "a quay at dawn, pale sea light, small gulls, no",
+            "words, wide framing with calm ground on the left"
+          ]
+        },
+        "model": {
+          "$lines": [
+            "Blender 4.2 render of the client's sack, then the",
+            "picture model for the sky only"
+          ]
+        },
+        "file": "concepts/sack-skyline.png",
+        "previewFile": "previews/sack-skyline.jpg",
+        "size": "16:9, 2400 px long edge",
+        "words": [],
+        "spellingChecked": false
       }
     ],
     "promptReview": [
@@ -237,10 +226,24 @@
         "date": "2026-12-21"
       },
       {
+        "concept": "quoz-map",
+        "by": "generation-specialist",
+        "verdict": "agree",
+        "note": "Clear and within the plan",
+        "date": "2026-12-20"
+      },
+      {
         "concept": "cup-layers",
         "by": "generation-specialist",
         "verdict": "agree",
         "note": "Clear and within the plan",
+        "date": "2026-12-20"
+      },
+      {
+        "concept": "sack-skyline",
+        "by": "generation-specialist",
+        "verdict": "agree",
+        "note": "Sack shape is the client's; Blender kept",
         "date": "2026-12-20"
       }
     ],
@@ -275,6 +278,20 @@
         "rank": 3,
         "bar": "premium",
         "note": "Clean; the thread is thin"
+      },
+      {
+        "concept": "quoz-map",
+        "by": "creative-director",
+        "rank": 4,
+        "bar": "not premium",
+        "note": "Flat glass; returns"
+      },
+      {
+        "concept": "sack-skyline",
+        "by": "creative-director",
+        "rank": 5,
+        "bar": "not premium",
+        "note": "Sacks read as clip art; returns"
       }
     ],
     "choice": {

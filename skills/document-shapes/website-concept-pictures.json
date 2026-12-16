@@ -2,7 +2,6 @@
   "artifact": "website-concept-pictures",
   "headings": [
     {"heading": "Concepts", "key": "concepts"},
-    {"heading": "Sketches", "key": "sketches"},
     {"heading": "Pictures", "key": "pictures"},
     {"heading": "Prompt review", "key": "promptReview"},
     {"heading": "References", "key": "references"},
@@ -19,30 +18,25 @@
         "type": "array",
         "items": {"$ref": "#/$defs/__schema21"}
       },
-      "sketches": {
+      "pictures": {
         "minItems": 1,
         "type": "array",
         "items": {"$ref": "#/$defs/__schema23"}
       },
-      "pictures": {
-        "minItems": 1,
-        "type": "array",
-        "items": {"$ref": "#/$defs/__schema24"}
-      },
       "promptReview": {
         "minItems": 1,
         "type": "array",
-        "items": {"$ref": "#/$defs/__schema26"}
+        "items": {"$ref": "#/$defs/__schema25"}
       },
       "references": {
         "minItems": 1,
         "type": "array",
-        "items": {"$ref": "#/$defs/__schema27"}
+        "items": {"$ref": "#/$defs/__schema26"}
       },
       "ranking": {
         "minItems": 1,
         "type": "array",
-        "items": {"$ref": "#/$defs/__schema28"}
+        "items": {"$ref": "#/$defs/__schema27"}
       },
       "choice": {
         "type": "object",
@@ -60,7 +54,7 @@
           {
             "minItems": 1,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema29"}
+            "items": {"$ref": "#/$defs/__schema28"}
           },
           {
             "type": "object",
@@ -79,7 +73,6 @@
     },
     "required": [
       "concepts",
-      "sketches",
       "pictures",
       "promptReview",
       "references",
@@ -559,32 +552,6 @@
         "type": "object",
         "properties": {
           "concept": {"$ref": "#/$defs/__schema22"},
-          "file": {"type": "string", "minLength": 1, "maxLength": 200},
-          "previewFile": {"type": "string", "minLength": 1, "maxLength": 200},
-          "size": {"type": "string", "const": "1K"},
-          "thinking": {"type": "string", "const": "low"},
-          "by": {"type": "string", "const": "creative-director"},
-          "fit": {"type": "string", "enum": ["fit", "not fit"]},
-          "potential": {"type": "string", "enum": ["premium", "not premium"]},
-          "note": {"type": "string", "minLength": 1, "maxLength": 300}
-        },
-        "required": [
-          "concept",
-          "file",
-          "previewFile",
-          "size",
-          "thinking",
-          "by",
-          "fit",
-          "potential",
-          "note"
-        ],
-        "additionalProperties": false
-      },
-      "__schema24": {
-        "type": "object",
-        "properties": {
-          "concept": {"$ref": "#/$defs/__schema22"},
           "route": {
             "type": "string",
             "enum": ["picture-model", "blender-exact-shape"]
@@ -598,7 +565,7 @@
           "words": {
             "maxItems": 20,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema25"}
+            "items": {"$ref": "#/$defs/__schema24"}
           },
           "spellingChecked": {"type": "boolean"}
         },
@@ -615,8 +582,8 @@
         ],
         "additionalProperties": false
       },
-      "__schema25": {"type": "string", "minLength": 1, "maxLength": 80},
-      "__schema26": {
+      "__schema24": {"type": "string", "minLength": 1, "maxLength": 80},
+      "__schema25": {
         "type": "object",
         "properties": {
           "concept": {"$ref": "#/$defs/__schema22"},
@@ -628,7 +595,7 @@
         "required": ["concept", "by", "verdict", "note", "date"],
         "additionalProperties": false
       },
-      "__schema27": {
+      "__schema26": {
         "type": "object",
         "properties": {
           "file": {"type": "string", "minLength": 1, "maxLength": 200},
@@ -637,7 +604,7 @@
         "required": ["file", "from"],
         "additionalProperties": false
       },
-      "__schema28": {
+      "__schema27": {
         "type": "object",
         "properties": {
           "concept": {"$ref": "#/$defs/__schema22"},
@@ -649,7 +616,7 @@
         "required": ["concept", "by", "rank", "bar", "note"],
         "additionalProperties": false
       },
-      "__schema29": {
+      "__schema28": {
         "type": "object",
         "properties": {
           "look": {"type": "string", "minLength": 1, "maxLength": 200},

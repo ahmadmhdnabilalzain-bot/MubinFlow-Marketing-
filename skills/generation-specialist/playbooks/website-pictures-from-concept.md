@@ -23,7 +23,7 @@ byte budget.
 
 ## Steps
 
-1. **Sketches, then pictures.** The Creative Director writes at least
+1. **Five concept pictures.** The Creative Director writes at least
    eight concepts in `website-concept` and approves five (the loop, the
    fit gate and the product floor are in [the concept
    loop](../../creative-director/playbooks/website-concept-pictures.md));
@@ -31,13 +31,11 @@ byte budget.
    in the job folder. You are the maker of `website-concept-pictures`:
    turn each approved concept into one prompt ([prompt
    method](../frameworks/prompt-method.md)), review it, and record a
-   verdict; the last is `agree` before a paid call. First five 1K drafts
-   at low thinking (USD 0.0336 each, 0.168 for the five at the model's
-   list price). The Creative Director judges each for fit and premium
-   potential. Only a draft that is fit and premium gets a 2K picture
-   (USD 0.0504 each). For a software business the screen is placed by an
-   edit or in code from our own UI, sample data labelled as example;
-   the model makes the world around it, never the screen.
+   verdict; the last is `agree` before a paid call. One picture per
+   concept at the plan's size, five in all; no draft or low-tier pass on
+   client work (`LEDGER.md` 4db). For a software business the screen is
+   placed by an edit or in code from our own UI, sample data labelled as
+   example; the model makes the world around it, never the screen.
 2. **Words stay out.** Words a visitor reads or clicks (headline,
    buttons, prices, legal lines) are live text in code, never pixels. A
    picture may carry a decorative word (a brass plate, a label); list

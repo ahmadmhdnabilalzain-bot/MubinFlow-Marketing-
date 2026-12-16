@@ -41,6 +41,14 @@ The concept writer reads, and cites, all three before writing:
 | Source | Cited |
 |--------|-------|
 
+## Lessons shown
+The ids of the approved lessons the task was shown at its start (up to
+five; the host's learning loop, `LEDGER.md` 4dt, 4lb): this client's own
+only, never another client's. The concept cites each one it was shown, or
+writes "Not applicable:" and why none was shown. Every concept you reject
+or return becomes a lesson candidate; it waits for the named role to
+approve it, and the rejected concept stays in the record.
+
 ## Landing concepts
 At least eight written, reviewed one by one, until five are approved
 (`LEDGER.md` 4kz). Each concept: id; status (approved | rejected); a

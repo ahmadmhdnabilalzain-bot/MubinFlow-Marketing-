@@ -37,16 +37,18 @@ Each step needs the one before it signed off. Nothing starts early.
    stays in the record. Distinct means a different idea, device and
    composition; a medium may repeat. For a software business at least
    three of the five show the real product, the screens placed by an edit
-   or in code, never invented by the picture model. Reviewer:
+   or in code, never invented by the picture model. The writer is shown
+   the client's approved lessons and cites them; each rejected or
+   returned concept becomes a lesson candidate (LEDGER 4lb) and stays in
+   the record. Reviewer:
    marketing-strategist. Sign-off: creative-director. The client approves
    the idea, page map and words; the picture look is step 3's.
 3. **Concept pictures** (LEDGER 4kp). No picture call before five
    concepts are approved. The generation-specialist, who makes them and
    does not sign, turns each approved concept into a prompt and reviews
-   it before a paid call. First five 1K drafts at low thinking; the
-   creative-director judges each for fit and premium potential; only a
-   fit, premium draft gets a 2K picture, made directly by the picture
-   model. Blender only where a real object must keep its exact shape. The
+   it before a paid call. One picture per approved concept, made directly
+   by the picture model.
+   Blender only where a real object must keep its exact shape. The
    creative-director ranks the pictures against the owner's or the
    client's references, each `premium` or `not premium` (a `not premium`
    picture returns), and approves one. Artifact:

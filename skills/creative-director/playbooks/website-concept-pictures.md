@@ -22,6 +22,13 @@ included. The concept writer reads, and cites in `website-concept`, the
 `product-screen-inventory`, and the sector file of the pack (for
 software, [sector-technology](../frameworks/sector-technology.md)).
 
+The concept writer is also shown, at the start of the task, this client's
+approved lessons (the host's learning loop, `LEDGER.md` 4dt, 4lb) and
+cites each in `website-concept`. Every concept you reject or return
+becomes a lesson candidate, decided by the named role; one client's
+lessons never reach another client. A rejected concept is never deleted
+from the job record.
+
 ## Steps
 
 1. **Fit before difference.** Each concept records its sector file and
@@ -45,11 +52,10 @@ software, [sector-technology](../frameworks/sector-technology.md)).
    makes the world around the screens; the screen is placed by an edit or
    in code, never invented by the model. A concept that drops the product
    for a metaphor needs a reason in the record.
-5. **Cheap sketches first.** The `generation-specialist` makes five 1K
-   drafts at low thinking (about USD 0.03 each in the model's list
-   price, 0.17 for the five), and you judge each for fit and premium
-   potential. Only a draft that is fit and premium gets a 2K picture
-   (about USD 0.05 each). A client sees previews, never the originals.
+5. **No drafts on client work.** The concept loop above is the cheap
+   filter (`LEDGER.md` 4db): no draft or low-tier pass is made. Each
+   approved concept gets one picture at the plan's size, and a client sees
+   previews, never the originals.
 6. **Rank and choose.** Send the pictures and the references to Gemini 4
    Carbon (`tools/gemini-review.mjs`, kit `picture`) and file the answer
    as it is: `premium` or `not premium` each, rank from 1, each once. A

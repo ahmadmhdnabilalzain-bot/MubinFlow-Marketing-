@@ -40,6 +40,8 @@ describe("website-concept", () => {
       "body.landingConcepts.5.rejectedWhy"],
     ["a concept that cites no strategy", "body.sourcesRead",
       good.body.sourcesRead.slice(1), "body.sourcesRead"],
+    ["lessons shown that are not listed", "body.lessonsShown",
+      undefined, "body.lessonsShown"],
     ["a software business with no product-led concept",
       "body.business.software", true, "body.landingConcepts"],
     ["a missing big idea", "body.theIdea.bigIdea", undefined, undefined],

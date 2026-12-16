@@ -35,6 +35,11 @@
 | creative-direction | warm, exact tone |
 | product-screen-inventory | the order form, the bean grid |
 
+## Lessons shown
+
+- a1b2c3d4: the approved lesson of this client on keeping the product
+  in a concept; cited in the sources above.
+
 ## Landing concepts
 
 Eight written; five approved. Sector file for all: `sector-hospitality.md`.
