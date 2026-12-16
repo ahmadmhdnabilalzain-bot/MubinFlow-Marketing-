@@ -5794,3 +5794,12 @@ The owner's words are in
   verbatim with its real cost. A Sonnet worker only runs the call and
   files the answer (4ge still holds for Claude sessions). Price read
   16 Dec: $4 in, $20 out per million tokens.
+
+### 4kd. R1 goes to the Blender build (owner, 16 Dec)
+
+- **Owner**: "Build R1 product screens". The site-v3 hero is R1, the
+  product screens, built in Blender to the creative director's fix
+  lists (`docs/reviews/site-v3-picture-review.md` and its Gemini
+  twin), then rendered by Nano Banana 3 from the scene passes (4jx).
+  The creative director (Gemini 4 Carbon, 4kc) reviews the Blender
+  render and the finals before the owner sees them.
