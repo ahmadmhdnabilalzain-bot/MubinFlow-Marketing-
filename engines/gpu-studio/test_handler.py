@@ -103,6 +103,23 @@ class FilmThread(unittest.TestCase):
 
 
 class BlenderResult(unittest.TestCase):
+    def test_default_runner_uses_the_executable_inside(self):
+        seen = []
+
+        def fake(blender, scripts, job):
+            seen.append(Path(blender))
+            return Path(tempfile.mkdtemp()), 1, ""
+
+        orig = blender_job.run
+        blender_job.run = fake
+        try:
+            with self.assertRaises(Exception):
+                handler.run_blender({"collect": "out"})
+        finally:
+            blender_job.run = orig
+        self.assertEqual(seen[0], handler.ROOT / "blender" / "blender")
+        self.assertEqual(handler.BLENDER_BIN, seen[0])
+
     def _work(self, files):
         d = Path(tempfile.mkdtemp())
         (d / "out").mkdir()
