@@ -111,6 +111,15 @@ Then do section B at once. Do not ask the owner anything these answer.
   the store before site-v3 asks for a layer split.
   `packages/road` tests fail in this container on the base too;
   CI passes them.
+- Merged: layer store (every layer kept), plan checker, sound packs
+  (studio exports and sound-designer routing added; packs measured,
+  not yet heard), creative director route review
+  (`docs/reviews/site-v3-route-review.md`).
+- 16 Dec: owner rules 4jz (know the business first), 4ka (the agents,
+  not the lead, give the creative view), 4kb (route pictures after
+  the review). The review kept R1 and R2; the site-v3 worker is
+  generating those two. Open with the owner: may Insurance Brokers
+  be called AI-driven (until then, AI shown on Marketing only).
 
 ### B. First task: the site build (start it now)
 
