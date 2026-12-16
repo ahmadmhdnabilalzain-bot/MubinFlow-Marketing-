@@ -18,6 +18,11 @@ Verified: 2026-12-14.
 2. For each page, read the live results page for its head term and the
    page itself. Done when you can name what is missing against the page
    type that ranks.
+2b. Tag each change with its strand (SEO, GEO, AEO, AIO or SXO) and
+   fill the Strands section: the changes of each, the check before, the
+   check after and the report line. Answer blocks follow
+   [AEO](../frameworks/answer-engine-optimisation.md); first-screen and
+   phone changes follow [SXO](../frameworks/search-experience-sxo.md).
 3. Write the title, description and H1
    ([titles](../frameworks/titles-media.md)),
    one set per language. Done when each has a before and after.

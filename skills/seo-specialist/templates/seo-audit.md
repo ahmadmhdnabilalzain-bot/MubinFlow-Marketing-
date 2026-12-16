@@ -40,10 +40,11 @@ pages, organic conversions. Counts are numbers. A cell that cannot be
 filled reads "Not known:" and how it will be found.
 
 ## Findings
-| Id | Finding | URLs affected | Share of site | Priority |
-|----|---------|---------------|---------------|----------|
-One row per finding; Id F-01 upward; counts are numbers, share is a
-percentage, priority is impact times confidence over effort in days.
+| Id | Strand | Finding | URLs affected | Share of site | Priority |
+|----|--------|---------|---------------|---------------|----------|
+One row per finding; Id F-01 upward; strand is SEO, GEO, AEO, AIO or
+SXO; counts are numbers, share is a percentage, priority is impact times
+confidence over effort in days.
 
 | Id | Fix | Owner | Effort | Effect | Confidence |
 |----|-----|-------|--------|--------|------------|
@@ -57,6 +58,18 @@ estimate; confidence high, medium or low.
 
 - Evidence: one bullet per finding id with three sample URLs and the
   crawl field or report that shows it.
+
+## Strands
+| Strand | Rating | Checks run | Not read | Report line |
+|--------|--------|------------|----------|-------------|
+Five rows: SEO (ranking in results), GEO (cited by generative
+assistants), AEO (the direct answer: snippets, people-also-ask, voice),
+AIO (included in a search engine's own generated answer) and SXO (the
+page a searcher lands on: intent, speed, phone, next step). Rating red,
+amber or green. Checks run: what was opened and measured. Not read: what
+could not be seen, never empty without "nothing". Report line: the
+measure the ranking report will carry for the strand; no rank, citation
+or inclusion is promised.
 
 ## Quick wins
 | Page | Exact edit | Effort |

@@ -42,12 +42,12 @@
 | Organic conversions | Not known: add call tracking | Not known: same | GA4 |
 
 ## Findings
-| Id | Finding | URLs affected | Share of site | Priority |
-|----|---------|---------------|---------------|----------|
-| F-01 | Parameter URLs indexed | 310 | 26% | 9.0 |
-| F-02 | Money pages lack inlinks | 12 | 1% | 8.0 |
-| F-03 | City pages are near clones | 2 | 0.2% | 5.0 |
-| F-04 | Arabic pages copy English | 38 | 3% | 4.0 |
+| Id | Strand | Finding | URLs affected | Share of site | Priority |
+|----|--------|---------|---------------|---------------|----------|
+| F-01 | SEO | Parameter URLs indexed | 310 | 26% | 9.0 |
+| F-02 | SEO | Money pages lack inlinks | 12 | 1% | 8.0 |
+| F-03 | SXO | City pages are near clones | 2 | 0.2% | 5.0 |
+| F-04 | AEO | Arabic pages copy English | 38 | 3% | 4.0 |
 
 | Id | Fix | Owner | Effort |
 |----|-----|-------|--------|
@@ -71,6 +71,15 @@
   92 per cent of text shared.
 - F-04 evidence: `/ar/ac-servicing/`, `/ar/plumbing/`, `/ar/`; titles in
   English on Arabic pages.
+
+## Strands
+| Strand | Rating | Checks run | Not read | Report line |
+|--------|--------|------------|----------|-------------|
+| SEO | amber | Index, crawl, links | Server logs | Clicks, indexed |
+| GEO | amber | Assistant crawler rules | No prompt run | Mentions, range |
+| AEO | amber | Answer blocks, 6 guides | Snippet history | Answer pages |
+| AIO | amber | 5 head terms, one look | Search Console AI | AI clicks |
+| SXO | red | City pages on a phone | Field data | Taps per visit |
 
 ## Quick wins
 | Page | Exact edit | Effort |

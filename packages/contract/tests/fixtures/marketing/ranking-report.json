@@ -311,6 +311,76 @@
         "change": 0
       }
     ],
+    "strands": [
+      {
+        "strand": "SEO",
+        "measure": "Non-brand clicks",
+        "thisMonth": {
+          "value": 410,
+          "unit": "count"
+        },
+        "lastMonth": {
+          "value": 331,
+          "unit": "count"
+        },
+        "source": "Search Console",
+        "reading": "New guide and titles"
+      },
+      {
+        "strand": "GEO",
+        "measure": "Prompts naming the firm",
+        "thisMonth": {
+          "notKnown": "First run 2026-12-12"
+        },
+        "lastMonth": {
+          "notKnown": "None run before"
+        },
+        "source": "Prompt log",
+        "reading": "No run yet"
+      },
+      {
+        "strand": "AEO",
+        "measure": "Pages holding a snippet",
+        "thisMonth": {
+          "value": 2,
+          "unit": "count"
+        },
+        "lastMonth": {
+          "value": 1,
+          "unit": "count"
+        },
+        "source": "Search Console",
+        "reading": "Guide answer block"
+      },
+      {
+        "strand": "AIO",
+        "measure": "AI feature clicks",
+        "thisMonth": {
+          "value": 14,
+          "unit": "count"
+        },
+        "lastMonth": {
+          "value": 9,
+          "unit": "count"
+        },
+        "source": "Search Console AI report",
+        "reading": "Cause not established"
+      },
+      {
+        "strand": "SXO",
+        "measure": "Enquiries per 100 visits",
+        "thisMonth": {
+          "value": 3,
+          "unit": "count"
+        },
+        "lastMonth": {
+          "value": 2,
+          "unit": "count"
+        },
+        "source": "GA4",
+        "reading": "Button on first screen"
+      }
+    ],
     "localAndLinks": {
       "views": {
         "notKnown": "tracking set up by 2026-12-10"
