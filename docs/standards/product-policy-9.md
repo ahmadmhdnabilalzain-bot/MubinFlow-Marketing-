@@ -25,7 +25,7 @@ Service: logo-identity. Cadence: once.
 Client approval: unless-standing, waived by template-reexport-rules. Release:
 yes, by person.
 Screen: queue, with the action it feeds.
-Needs: brand-guidelines, logo-routes.
+Needs: brand-guidelines, logo-routes, usage-report.
 
 #### `service-plan`
 Service: standalone. Cadence: once.
@@ -37,4 +37,4 @@ Needs: client-brief.
 Service: standalone. Cadence: weekly.
 Client approval: none. Release: yes, by show.
 Screen: shown to the client.
-Needs: service-plan.
+Needs: service-plan, usage-report.

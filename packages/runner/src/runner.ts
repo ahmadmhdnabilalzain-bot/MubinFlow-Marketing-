@@ -3,6 +3,7 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { MarketingAgentRun, MarketingTask } from "@payroll/contract";
+import { withUsage } from "../../../tools/lib/usage.mjs";
 import {
   marketingGuard, marketingOk, marketingParse, marketingRefuse,
   type MarketingClock, type MarketingRunner,
@@ -21,6 +22,9 @@ export type RunnerConfig = {
   /** The repository root that holds `agents/` and `skills/`. */
   root: string; session: ModelSession; sink: RunSink;
   limits: RunLimits; clock: MarketingClock; ids: () => string;
+  /** The jobs folder of the usage gateway (LEDGER 4la): every paid
+   * call a run makes is metered under the task's job and step. */
+  jobsRoot?: string;
 };
 
 const EPOCH = "1970-01-01T00:00:00.000Z";
@@ -100,7 +104,9 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
     now: () => new Date().toISOString() });
   let end: SessionEnd;
   try {
-    end = await cfg.session.run({ system, first, model: agent.model,
+    end = await withUsage({ job: t.jobNumber, step: t.artifact,
+      role: t.agent, root: cfg.jobsRoot }, () => cfg.session.run({
+      system, first, model: agent.model,
       tools, native, limits: cfg.limits, signal: ctl.signal, dispatch,
       emit: (e) => {
         if (e.kind === "message") {
@@ -120,7 +126,7 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
             accepted: true, ms: 0, images: [] });
         } else if (e.turns > cfg.limits.maxTurns
           || e.costMicros > cfg.limits.maxCostMicros) ctl.abort();
-      } });
+      } }));
   } catch (e) {
     end = { reason: "error", turns: 0, costMicros: 0,
       usage: { inputTokens: 0, outputTokens: 0, cachedTokens: 0 },

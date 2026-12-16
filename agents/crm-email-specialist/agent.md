@@ -831,7 +831,7 @@ For every task:
   - signed off by: `performance-lead`
   - client approval: unless-standing
   - needs first: `marketing-strategy` (signed-off); `measurement-plan`
-    (signed-off); `lifecycle-map` (signed-off)
+    (signed-off); `lifecycle-map` (signed-off); `usage-report` (signed-off)
   - needs first when the email carries a piece's copy: `copy-deliverable`
     (signed-off)
   - needs first when the email carries designed assets: `design-deliverable`

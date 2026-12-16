@@ -113,7 +113,8 @@
     "seo-change-set": {
       "needs": [
         { "artifact": "seo-audit", "status": "signed-off" },
-        { "artifact": "keyword-map", "status": "signed-off" }
+        { "artifact": "keyword-map", "status": "signed-off" },
+        { "artifact": "usage-report", "status": "signed-off" }
       ],
       "cadence": "monthly",
       "clientApproval": "none",
@@ -148,7 +149,8 @@
     "campaign-build": {
       "needs": [
         { "artifact": "paid-media-plan", "status": "signed-off" },
-        { "artifact": "copy-deliverable", "status": "signed-off" }
+        { "artifact": "copy-deliverable", "status": "signed-off" },
+        { "artifact": "usage-report", "status": "signed-off" }
       ],
       "needsWhen": [
         {
@@ -237,7 +239,8 @@
     "landing-page-build": {
       "needs": [
         { "artifact": "landing-page-spec", "status": "signed-off" },
-        { "artifact": "measurement-plan", "status": "signed-off" }
+        { "artifact": "measurement-plan", "status": "signed-off" },
+        { "artifact": "usage-report", "status": "signed-off" }
       ],
       "needsWhen": [
         {
@@ -297,7 +300,8 @@
       "needs": [
         { "artifact": "marketing-strategy", "status": "signed-off" },
         { "artifact": "measurement-plan", "status": "signed-off" },
-        { "artifact": "lifecycle-map", "status": "signed-off" }
+        { "artifact": "lifecycle-map", "status": "signed-off" },
+        { "artifact": "usage-report", "status": "signed-off" }
       ],
       "needsWhen": [
         {

@@ -42,6 +42,9 @@ const KindRow = z.strictObject({
 export const HostConfigSchema = z.strictObject({
   /** The web developer's site workspace; off when absent. */
   workspace: WorkspaceConfigSchema.optional(),
+  /** Where the jobs' folders are on disk (LEDGER 4ki). A step that can
+   * make a paid call is metered by its job and step (LEDGER 4la). */
+  jobs: z.strictObject({ root: z.string().min(1) }).optional(),
   /** A name for this deployment, shown on the operator's screen. */
   name: z.string().min(1).max(60).default("marketing"),
   database: z.strictObject({
