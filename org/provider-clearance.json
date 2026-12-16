@@ -17,9 +17,9 @@
       "why": "written answer on commercial rights is awaited"
     },
     "google": {
-      "cleared": false,
-      "by": "none",
-      "why": "no ledger entry clears it for client work yet"
+      "cleared": true,
+      "by": "4jw, 4kr",
+      "why": "site imagery (4jw); paid prepay (4kr); site spend ok"
     },
     "openai": {
       "cleared": false,

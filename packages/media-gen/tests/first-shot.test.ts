@@ -184,15 +184,18 @@ describe("a provider not cleared is refused for a client (4cj)", () => {
     .admit(CLIENT, spec({ provider }));
   it("refuses ElevenLabs and an unlisted provider by the real file",
     async () => {
-      for (const p of ["elevenlabs", "google", "nobody"]) {
+      for (const p of ["elevenlabs", "openai", "nobody"]) {
         const a: any = await go(p);
         expect(said(a), p).toMatch(/not cleared for client work/);
       }
     });
-  it("passes Higgsfield, cleared by 4ck, from the real file", async () => {
-    const a: any = await go("higgsfield");
-    expect(a.ok, said(a)).toBe(true);
-  });
+  it("passes Higgsfield (4ck) and Google (4jw, 4kr) by the real file",
+    async () => {
+      for (const p of ["higgsfield", "google"]) {
+        const a: any = await go(p);
+        expect(a.ok, said(a)).toBe(true);
+      }
+    });
 });
 
 describe("a paid job with no client brief id is refused (4bt)", () => {

@@ -54,6 +54,9 @@ export type HostDeps = {
   /** `false` leaves the migrations to the migrate command. */
   migrate?: boolean;
   http?: Record<string, any>;
+  /** For a test only: the first-shot gate's state and brief. The real
+   * host gives none, so it reads `org/gate.json` (closed). */
+  shotDeps?: import("./first-shot").HostShotExtras["deps"];
   /** Applies a payment call-back once (the application's sign-up
    * service owns the book it applies to); without it the kind
    * `payment-callback` ends as "not connected". */
@@ -207,6 +210,7 @@ async function parties(c: HostConfig, d: Ctx, db: SqlRunner,
     prices: await operatorService(base, db, d.time.iso).prices(), db,
     cap: pg.capabilities, clock: base.clock, time: d.time,
     ...(d.http ? { http: d.http } : {}),
+    ...(d.shotDeps ? { shotDeps: d.shotDeps } : {}),
     ...(built.publicFigures ? { meta: built.publicFigures } : {}) });
   return { built, vendors };
 }
