@@ -231,11 +231,12 @@ Templates, checklists, examples:
 - [Pre-hand-off](checklists/pre-handoff.md): read before every submission.
 - [Review check](checklists/review-check.md): reviewing others' work.
 - Examples: [assessment](examples/assessment-design-tharwa.md),
-  [live fault](examples/incident-qahwa.md),
-  [bilingual](examples/rimal-carousel.md),
+  [fault](examples/incident-qahwa.md), [bilingual](examples/rimal-carousel.md),
   [regulated set](examples/sahaab-variations.md),
   [animated banners](examples/daleel-banners.md),
-  [chart graphic](examples/tharwa-data-post.md).
+  [chart graphic](examples/tharwa-data-post.md),
+  [website design](examples/najma-website-design.md),
+  [its template](templates/website-design.md).
 Role files: [UAE angle](uae.md) (RTL, season), [Tools](tools.md),
 [Sources](sources.md). Shared: [specs](../platform-specs/SKILL.md),
 [uae-market](../uae-market/SKILL.md), [compliance](../compliance/SKILL.md),

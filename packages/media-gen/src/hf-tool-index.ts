@@ -20,6 +20,14 @@ export const HF_TOOLS = {
   "genjutsu-restyle": GENJUTSU_RESTYLE,
 } as const;
 
+/** The connector's name for each tool that has an adapter above. */
+export const HF_ADAPTER_CONNECTOR_NAMES:
+  Record<string, keyof typeof HF_TOOLS> = {
+  hf_mult_motion_control: "genjutsu-motion-transfer",
+  motion_control: "genjutsu-motion-transfer",
+  hf_mult_replace_object: "genjutsu-object-swap",
+};
+
 export type HfConnectorOnly = {
   /** The tool's name in the connector catalogue. */
   name: string; does: string; readAt: string;
@@ -51,6 +59,17 @@ export const HF_CONNECTOR_ONLY: readonly HfConnectorOnly[] = [
   s("videoshop_edit", "Editing Room: changes part of a clip by prompt"),
   s("videoshop_relight", "Editing Room: relights a clip"),
   s("videoshop_camera_move", "Editing Room: moves the camera"),
+  s("upscale_image", "enlarges a picture (engine chosen by the app)"),
+  s("upscale_video", "enlarges a video (engine chosen by the app)"),
+  s("outpaint_image", "extends a picture beyond its edges"),
+  s("reframe", "changes the ratio of a picture or video"),
+  s("remove_background", "removes the background of a picture"),
+  s("create_voice", "makes a voice from confirmed audio"),
+  s("search_sound_effects", "searches Higgsfield's sound effects"),
+  s("download_sound_effect", "downloads one sound effect"),
+  s("generate_3d", "makes a 3D model from a picture"),
+  s("editing_room_get_prices", "Editing Room: the prices of its modes"),
+  s("export_editing_room", "Editing Room: exports the edited video"),
   s("videoshop_genjutsu", "Editing Room: swaps an object in a clip"),
 ];
 

@@ -1,0 +1,122 @@
+{
+  "_from": "skills/graphic-designer/examples/najma-website-design.md",
+  "envelope": {
+    "artifact": "website-design",
+    "client": "Najma Dental Clinic (fictional)",
+    "version": 1,
+    "date": "2027-06-18",
+    "author": "graphic-designer",
+    "status": "signed-off",
+    "builtFrom": [
+      {
+        "artifact": "website-visuals",
+        "version": 1
+      },
+      {
+        "artifact": "website-copy",
+        "version": 1
+      }
+    ],
+    "reviews": [
+      {
+        "by": "quality-reviewer",
+        "verdict": "agree",
+        "date": "2027-06-19"
+      },
+      {
+        "by": "cro-specialist",
+        "verdict": "agree",
+        "date": "2027-06-19"
+      }
+    ],
+    "signOff": {
+      "by": "creative-director",
+      "date": "2027-06-19"
+    },
+    "openItems": [
+      {
+        "item": "Check the Arabic page width",
+        "owner": "web-developer",
+        "due": "2027-06-30"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "web-developer",
+        "next": "Build the pages from the design"
+      },
+      {
+        "to": "creative-director",
+        "next": "Approve the animation concepts later"
+      },
+      {
+        "to": "copywriter",
+        "next": "Read the words in place",
+        "by": "2027-06-30"
+      }
+    ]
+  },
+  "body": {
+    "pages": [
+      {
+        "page": "home",
+        "pictures": [
+          "home-hero-ring",
+          "home-hero-cards"
+        ],
+        "words": "live-text",
+        "layout": "Hero left",
+        "layers": "Two layers"
+      },
+      {
+        "page": "services",
+        "pictures": [
+          "home-hero-cards"
+        ],
+        "words": "live-text",
+        "layout": "Three cards",
+        "layers": "One layer"
+      }
+    ],
+    "checks": [
+      {
+        "page": "home",
+        "by": "quality-reviewer",
+        "verdict": "agree",
+        "note": "Words stay sharp",
+        "date": "2027-06-19"
+      },
+      {
+        "page": "home",
+        "by": "cro-specialist",
+        "verdict": "agree",
+        "note": "Button is above the fold",
+        "date": "2027-06-19"
+      },
+      {
+        "page": "services",
+        "by": "quality-reviewer",
+        "verdict": "agree",
+        "note": "Cards align",
+        "date": "2027-06-19"
+      },
+      {
+        "page": "services",
+        "by": "cro-specialist",
+        "verdict": "agree",
+        "note": "Prices are readable",
+        "date": "2027-06-19"
+      }
+    ],
+    "approval": {
+      "why": {
+        "$lines": [
+          "the pages keep the approved pictures as the centre and put every",
+          "word in live text."
+        ]
+      },
+      "approvedBy": "creative-director",
+      "date": "2027-06-19"
+    }
+  }
+}

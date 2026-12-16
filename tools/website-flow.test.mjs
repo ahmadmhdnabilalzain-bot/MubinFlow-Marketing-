@@ -54,7 +54,9 @@ test('the steps force the order: each needs the one before', () => {
   assert.ok(needs('website-copy').includes('website-concept'));
   assert.ok(needs('website-concept-pictures').includes('website-concept'));
   assert.ok(needs('website-visuals').includes('website-concept-pictures'));
-  assert.ok(needs('website-motion').includes('website-visuals'));
+  assert.ok(needs('website-design').includes('website-visuals'));
+  assert.ok(needs('website-design').includes('website-copy'));
+  assert.ok(needs('website-motion').includes('website-design'));
   assert.ok(needs('website-build').includes('website-motion'));
   assert.ok(needs('website-build').includes('website-copy'));
   assert.ok(needs('website-build').includes('website-visuals'));
@@ -162,13 +164,14 @@ test('the order file holds the sections the owner named', () => {
 
 // The picture steps (LEDGER 4kp, 4kq, 4ku): the order is enforced.
 const PICTURE = ['website-concept-pictures', 'website-visuals',
-  'website-motion'];
+  'website-design', 'website-motion'];
 
 test('the steps run concepts, pictures, motion, then the build', () => {
   const at = (id) => record.steps.indexOf(id);
   assert.ok(at('website-concept') < at('website-concept-pictures'));
   assert.ok(at('website-concept-pictures') < at('website-visuals'));
-  assert.ok(at('website-visuals') < at('website-motion'));
+  assert.ok(at('website-visuals') < at('website-design'));
+  assert.ok(at('website-design') < at('website-motion'));
   assert.ok(at('website-motion') < at('website-build'));
 });
 
@@ -206,7 +209,7 @@ test('no set before a chosen concept picture', () => {
 test('no motion before an approved set', () => {
   const needs = life['website-motion'].needs.map((n) => n.artifact);
   assert.deepEqual(startProblems('website-motion', [], needs),
-    ['website-motion: website-visuals is not signed off']);
+    ['website-motion: website-design is not signed off']);
 });
 
 test('no approval by anyone but the creative director', () => {

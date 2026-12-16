@@ -681,14 +681,12 @@
    "id": "4y",
    "title": "Which approvals a standing release waives",
    "class": "rule",
-   "grade": "conflict",
-   "evidence": ["tools/waived.test.mjs", "org/lifecycle/production.json"],
-   "fix": [
-    "Ledger: 'a video deliverable needs the client's approval",
-    "every time'. Data: video-deliverable is clientApproval",
-    "unless-standing and waivedBy released-content-calendar. Set",
-    "it to always, or log the owner's answer."
-   ]
+   "grade": "enforced",
+   "evidence": [
+    "tools/lifecycle-order.test.mjs",
+    "org/lifecycle/production.json"
+   ],
+   "fix": "None needed"
   },
   {
    "id": "4z",
@@ -937,12 +935,14 @@
    "evidence": [
     "packages/media-gen/tests/settings.test.ts",
     "packages/contract/tests/marketing-product-media.test.ts",
-    "packages/reader-panel/tests/blind.test.ts"
+    "packages/reader-panel/tests/blind.test.ts",
+    "tools/media-proofs.test.mjs"
    ],
    "fix": [
-    "Model as a setting and the call record are tested. The blind",
-    "test 'on a schedule' has no check: record a dated test per",
-    "kind."
+    "Setting, call record and the dated-record check are tested",
+    "(tools/media-proofs.test.mjs). Open: only the picture kind has",
+    "a record, by the blind model reader; the bake-off by native",
+    "Gulf readers is not run, and five kinds have none."
    ]
   },
   {
@@ -1355,9 +1355,9 @@
     "packages/media-studio/tests/shot-runpod.test.ts"
    ],
    "fix": [
-    "Engine paths are tested. 'One real test per film type,",
-    "judged by the viewer' is not recorded: add a per-type proof",
-    "file check."
+    "Engine paths and the per-type proof-file check",
+    "(tools/media-proofs.test.mjs) are tested. Open: none of the four",
+    "film types has a proof file; each needs a paid film."
    ]
   },
   {

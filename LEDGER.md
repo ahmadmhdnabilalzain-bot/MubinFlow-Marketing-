@@ -6299,3 +6299,98 @@ The owner's words are in
   stage checks fixed facts only and the suite (4lk); hero and build
   checks run on the chosen design. The blind check against the
   owner's five (4lk) stays.
+
+### 4lm. The website job flow, client case and test case (owner, 16 Dec)
+
+- **Owner, client case**, in order:
+  (1) the client signs up, picks the service, and the intake chat
+  starts; the agent asks until it has the required information;
+  (2) during that chat the agent opens the client's current website,
+  if there is one, and builds its questions from what is there: keep
+  or replace the text, who drafts the legal pages; with nothing
+  special, the standard legal pages and terms under UAE rules are
+  included;
+  (3) the chat's collected information goes to a council of agents,
+  each on a different model, which brainstorms: the sector, what makes
+  the site attractive, what extra value we can give;
+  (4) the council drafts the five concepts together, quickly: about
+  1 to 2 minutes, 5 at most;
+  (5) the generation specialist turns each concept into prompts; the
+  pictures are made and shown to the client, who picks one;
+  (6) the client is asked: static, 3D or animated; we do that;
+  (7) banners, buttons and like details: the agency leads, to suit
+  the theme;
+  (8) then the website is built.
+- **Owner, test case (our own site)**: the same, except sign-up, the
+  intake chat with the owner, and payment are skipped. The lead's
+  written brief stands in for the chat.
+- **Lead's reading**: the website study is part of intake (step 2),
+  before any concept, not after creative direction as in the
+  client-zero run. 4ld stands: on our own site the owner sees the five
+  before pictures are paid for.
+
+### 4ln. Show how the agents really communicate (owner, 16 Dec)
+
+- **Owner**: once the code is sure to match 4lm, show one chart of
+  how work moves between the agents, from sign-up to payment, and in
+  the same chart prove that each agent can reach its knowledge, rules
+  and do's and don'ts.
+- **Decided by the lead**: the chart is generated from the code
+  (lifecycle files, agent files, packs), never drawn by hand, and a
+  test fails when the chart and the code differ. The knowledge proof
+  is a live run in which each agent on the path answers from its own
+  pack, with the files it read recorded.
+
+### 4lo. Pay after the pick; build, adjust, then deploy live (owner, 16 Dec)
+
+- **Owner**: after the pictures the order is: the client selects one
+  picture; the client chooses static, 3D or animated; the client
+  pays; only then is the website built. During the build we ask where
+  the site is hosted (Cloudflare, a UAE registrar, GoDaddy or other)
+  and find a way to connect and host it there. The client asks for
+  minor adjustments in the chat; the agent fixes them. When the final
+  version is agreed we deploy it live: we do not only hand over files.
+- **Lead's reading**: the client's pick is binding (it chooses the
+  design), not advisory; the creative director still gates which
+  pictures reach the client. Payment gates the build, not the start
+  of the job. 4lm and 4lo must hold in code (4lc): each step is a
+  gate that refuses a skip, with a test.
+
+### 4lp. Every council member carries the full website knowledge (owner, 16 Dec)
+
+- **Owner**: whoever brainstorms or drafts must have the knowledge,
+  the do's and don'ts and the website guidelines the owner sent, not
+  one agent only; all our knowledge must be fully reachable, and the
+  agents must use it smartly.
+- **Found by the lead**: the master web guide (4jg, 4jh) binds only
+  the web-developer pack; the creative director's agent file does not
+  list it, and a member on another vendor gets no pack at all.
+- **Decided by the lead**: one shared website knowledge pack (the
+  master guide, avoid lists, minimum bar, premium-site checklist,
+  concept lessons, the owner's benchmark) is listed for every role on
+  the website path, and the council gives every member, on any
+  vendor, the same core: the full do's-and-don'ts list always, plus
+  the sections that match the job's sector and stage, chosen by code.
+  A member whose run shows no core read is refused (test).
+
+### 4lq. The intake agent converses freely (owner, 16 Dec)
+
+- **Owner**: the owner cannot list every question; the intake chat
+  must be a real conversation with the same capabilities as the
+  owner's chat with the lead, and better, since the agent holds all
+  our knowledge and guidelines.
+- **Decided by the lead**: no scripted question list in code. The
+  intake agent runs the top model (4lf) with its full packs, the
+  shared website guide (4lp), web reading and the site survey, and
+  decides what to ask from the client's answers and site. The owner's
+  examples (keep or replace text, legal pages) are coverage the agent
+  must reach, not a script. Code holds only gates: the chat hands
+  over when a second agent, reading the draft brief cold, judges it
+  enough to write concepts and build; otherwise its gaps go back into
+  the chat as the agent's own next questions.
+
+### 4lr. Branch clean-up is the lead's call (owner, 16 Dec)
+
+- **Owner**: on the old branch `claude/w-client-zero`: "if it's not
+  needed, delete it. Why you're asking me?" Deleting a branch the
+  lead's work no longer needs is the lead's technical call.

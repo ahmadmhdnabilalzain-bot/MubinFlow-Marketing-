@@ -219,7 +219,7 @@ Documents: assessment-conversion, cro-audit, experiment-plan, landing-page-spec.
 Website: available.
 Documents: assessment-website, landing-page-build, qa-report, website-brief,
 website-concept, website-concept-pictures, website-copy, website-visuals,
-website-motion, website-build, website-launch.
+website-design, website-motion, website-build, website-launch.
 
 #### `agency-only`
 The agency's own work: not available yet.

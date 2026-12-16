@@ -197,8 +197,8 @@ Needs: landing-page-build, measurement-plan, landing-page-spec
 
 #### `website-brief`
 Service: website. Cadence: once.
-Client approval: none. Release: no.
-Screen: none.
+Client approval: always. Release: yes, by person.
+Screen: queue, with the action it feeds.
 Needs: assessment-website, client-brief, marketing-strategy.
 
 #### `website-concept`
@@ -225,17 +225,24 @@ Client approval: none. Release: no.
 Screen: none.
 Needs: website-concept-pictures, brand-guidelines.
 
+#### `website-design`
+Service: website. Cadence: once.
+Client approval: none. Release: no.
+Screen: none.
+Needs: website-visuals, website-copy.
+
 #### `website-motion`
 Service: website. Cadence: once.
 Client approval: none. Release: no.
 Screen: none.
-Needs: website-visuals.
+Needs: website-design.
 
 #### `website-build`
 Service: website. Cadence: once.
 Client approval: none. Release: no.
 Screen: none.
-Needs: website-copy, website-visuals, website-motion, measurement-plan.
+Needs: website-copy, website-visuals, website-motion, measurement-plan,
+website-brief.
 
 #### `website-launch`
 Service: website. Cadence: once.
@@ -278,9 +285,3 @@ Service: agency-only. Cadence: monthly.
 Client approval: none. Release: no.
 Screen: not in the product.
 Needs: client-report, ops-review.
-
-#### `account-plan`
-Service: agency-only. Cadence: quarterly.
-Client approval: none. Release: no.
-Screen: not in the product.
-Needs: client-report, agency-scorecard, engagement-log (agency-handles-replies).
