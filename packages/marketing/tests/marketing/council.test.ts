@@ -95,6 +95,25 @@ describe("the time limit", () => {
 });
 
 describe("who sits", () => {
+  const client = { ...input, job: "C-0001-J001" };
+  it("refuses a cheap seat on a client job, and says which", async () => {
+    const m = three();
+    m[1] = { ...member("beta", { vendor: "google" }),
+      model: "claude-haiku-5-5" };
+    const r = await marketingRunCouncil(client, m);
+    expect(r.status).toBe("refused");
+    expect(r.refusedWhy).toMatch(/no cheap seat.*beta on claude-haiku/);
+    expect(m[1]!.calls).toHaveLength(0);
+  });
+  it("lets an internal job sit a cheap model, and a client job a "
+    + "strong one", async () => {
+    const m = three();
+    m[1] = { ...member("beta", { vendor: "google" }),
+      model: "claude-haiku-5-5" };
+    expect((await run(m)).status).toBe("accepted");
+    expect((await marketingRunCouncil(client, three())).status)
+      .toBe("accepted");
+  });
   it("refuses fewer than three members", async () => {
     const r = await run([member("a"), member("b", { vendor: "v" })]);
     expect(r.status).toBe("refused");

@@ -37,6 +37,10 @@ type Work = { notes: MarketingCouncilNote[];
   reviews: MarketingCouncilReview[]; picks: MarketingCouncilPick[];
   bench?: MarketingCouncilBench };
 
+/** Models that are a cheap seat: not allowed on a client job (LEDGER 4db). */
+const CHEAP = /haiku|flash|lite|mini|nano/i;
+const CLIENT_JOB = /^C-\d{4}-J\d{3}$/;
+
 class Refused extends Error {}
 const stop = (why: string): never => { throw new Refused(why); };
 
@@ -186,6 +190,11 @@ export async function marketingRunCouncil(input: MarketingCouncilInput,
   try {
     if (!coreHolds(input.core)) stop("the core's hash is not the hash of "
       + "its text");
+    const cheap = members.filter((m) => CHEAP.test(m.model));
+    if (CLIENT_JOB.test(input.job) && cheap.length > 0) {
+      stop(`a client job takes no cheap seat (LEDGER 4db): `
+        + cheap.map((m) => `${m.id} on ${m.model}`).join(", "));
+    }
     quorum(r, "the call to sit");
     await brainstorm(r, input, w);
     await draft(r, input, w);
