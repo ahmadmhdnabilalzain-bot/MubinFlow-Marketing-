@@ -178,8 +178,8 @@ Service: always. Cadence: per-campaign.
 Client approval: unless-standing, waived by released-content-calendar,
 approved-message-flow, released-paid-plan. Release: yes, by person.
 Screen: batch.
-Needs: creative-brief, creative-direction, brand-guidelines, usage-report,
-arabic-brand-sheet (piece-carries-arabic).
+Needs: creative-brief, creative-direction, brand-guidelines, arabic-brand-sheet
+(piece-carries-arabic).
 
 #### `design-deliverable`
 Service: always. Cadence: per-campaign.
@@ -187,9 +187,9 @@ Client approval: unless-standing, waived by released-content-calendar,
 released-paid-plan. Release: yes, by person.
 Screen: batch, handover.
 Needs: creative-brief, creative-direction, brand-guidelines,
-agency-recommendation, usage-report, copy-deliverable (asset-carries-copy),
-generation-plan (piece-is-generated), arabic-brand-sheet (piece-carries-arabic),
-logo-routes (logo-sold-alone).
+agency-recommendation, copy-deliverable (asset-carries-copy), generation-plan
+(piece-is-generated), arabic-brand-sheet (piece-carries-arabic), logo-routes
+(logo-sold-alone).
 
 #### `production-plan`
 Service: always. Cadence: per-campaign.
@@ -234,8 +234,8 @@ Service: always. Cadence: per-campaign.
 Client approval: unless-standing, waived by released-content-calendar,
 released-paid-plan. Release: yes, by person.
 Screen: batch.
-Needs: production-plan, rough-cut, grade-pass, sound-pass, usage-report,
-composite-pass (piece-needs-compositing), copy-deliverable (asset-carries-copy),
+Needs: production-plan, rough-cut, grade-pass, sound-pass, composite-pass
+(piece-needs-compositing), copy-deliverable (asset-carries-copy),
 arabic-brand-sheet (piece-carries-arabic).
 
 #### `optimisation-plan`

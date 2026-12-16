@@ -17,7 +17,10 @@ const { services } = json("org/services.json");
 // What leaves the agency as the client's finished work.
 const FINAL = ["website-launch", "campaign-build", "seo-change-set",
   "email-campaign", "landing-page-build", "business-kit",
-  "copy-deliverable", "design-deliverable", "video-deliverable"];
+  "service-update"];
+// A piece of a calendar is covered by the report of its cycle: the
+// weekly service-update needs a signed usage-report for the cycle.
+const COVERED = "covered by the cycle report";
 // Released, but not a delivery: an input to later work, or paper.
 const NOT_FINAL = {
   "client-brief": "input", "access-checklist": "input",
@@ -30,7 +33,8 @@ const NOT_FINAL = {
   "website-concept": "input", "website-copy": "input",
   "logo-brief": "input", "logo-routes": "input", "service-plan": "input",
   "change-order": "commercial paper", "client-update": "status note",
-  "service-update": "weekly status note", "client-report": "report",
+  "copy-deliverable": COVERED, "design-deliverable": COVERED,
+  "video-deliverable": COVERED, "client-report": "report",
   "paid-report": "report", "ranking-report": "report",
 };
 const needsReport = (id) => (life[id]?.needs ?? [])

@@ -25,4 +25,4 @@ Needs: client-brief.
 Service: standalone. Cadence: weekly.
 Client approval: none. Release: yes, by show.
 Screen: shown to the client.
-Needs: service-plan.
+Needs: service-plan, usage-report.

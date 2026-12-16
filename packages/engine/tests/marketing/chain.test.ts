@@ -51,7 +51,7 @@ const signed = (artifact: string) => ({ artifact: artifact as Id,
   period: PERIOD });
 const GIVEN = ["marketing-strategy", "content-pillars", "research-dossier",
   "agency-recommendation",
-  "brand-guidelines", "arabic-brand-sheet", "usage-report"];
+  "brand-guidelines", "arabic-brand-sheet"];
 const THE_CHAIN = new Set<string>(["creative-direction",
   ...Object.values(MARKETING_PIECE_DOCUMENTS).flat() as string[]]);
 const agent = (x: MarketingStep) => x.by !== "person" && x.by !== "client";

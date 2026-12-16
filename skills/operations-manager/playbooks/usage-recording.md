@@ -31,7 +31,10 @@ gateway `tools/lib/usage.mjs`. Nobody logs spend by hand. The gateway:
   answer, because the provider may still have charged it; the cap holds
   such a call at its estimate until a person resolves it.
 
-The file is only ever appended to. Lab and test runs use a named
+The host hands the gateway each step's job number, step and role (the
+runner wraps every task, with `jobs.root` in the host configuration),
+and writes the order record's `capUsd` into the job folder before the
+step starts. The file is only ever appended to. Lab and test runs use a named
 internal job (`INT-<name>`), never no job.
 
 ## Steps

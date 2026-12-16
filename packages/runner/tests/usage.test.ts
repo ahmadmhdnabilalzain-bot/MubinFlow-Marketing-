@@ -1,0 +1,65 @@
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync }
+  from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { gatedFetch, readUsage } from "../../../tools/lib/usage.mjs";
+import { createRunner } from "../src";
+import { ROOT, TASK, clock, fakeHost, scripted } from "./kit";
+
+const URL = "https://api.elevenlabs.io/v1/text-to-speech/v1?output_format="
+  + "mp3_22050_32";
+const JOB = "C-0001-J001";
+const real = globalThis.fetch;
+let jobs: string, dir: string, sent: number;
+
+const call = () => gatedFetch(URL, { method: "POST", body: JSON.stringify(
+  { text: "Hi", model_id: "eleven_v4_turbo" }) });
+const run = (task = { ...TASK, jobNumber: JOB }, root: string | undefined =
+  jobs) => {
+  const session = scripted(async () => { await call(); });
+  const runner = createRunner({ root: ROOT, session, clock,
+    limits: { maxTurns: 10, maxSeconds: 30, maxCostMicros: 5_000_000 },
+    sink: { event: () => undefined }, ids: () => TASK.id,
+    ...(root ? { jobsRoot: root } : {}) });
+  return runner.run(task.client, { task, tools: fakeHost().host });
+};
+
+beforeEach(() => {
+  jobs = mkdtempSync(path.join(tmpdir(), "jobs-"));
+  dir = path.join(jobs, "clients", "C-0001", "jobs", `${JOB}-website`);
+  mkdirSync(path.join(dir, "order-file"), { recursive: true });
+  writeFileSync(path.join(dir, "order-file", "cap.json"),
+    JSON.stringify({ capUsd: 0.05 }));
+  sent = 0;
+  globalThis.fetch = (async () => {
+    sent++;
+    return new Response("x", { status: 200, headers: {
+      "character-cost": "2" } });
+  }) as typeof fetch;
+});
+afterEach(() => { globalThis.fetch = real; });
+
+describe("a step's paid call and the usage gateway", () => {
+  it("reaches the gateway with the job, the step, the role", async () => {
+    const r = await run();
+    expect(r.ok).toBe(true);
+    expect(sent).toBe(1);
+    const [l] = readUsage(dir);
+    expect(l).toMatchObject({ job: JOB, step: "access-checklist",
+      role: "client-onboarding", provider: "elevenlabs", outcome: "ok" });
+    expect(readFileSync(path.join(dir, "usage.jsonl"), "utf8"))
+      .toContain(JOB);
+  });
+  it("is refused over the cap of the job's folder", async () => {
+    writeFileSync(path.join(dir, "order-file", "cap.json"),
+      JSON.stringify({ capUsd: 0.0000001 }));
+    await run();
+    expect(sent).toBe(0);
+    expect(readUsage(dir)).toEqual([]);
+  });
+  it("is refused when the task names no job", async () => {
+    await run({ ...TASK } as never);
+    expect(sent).toBe(0);
+  });
+});
