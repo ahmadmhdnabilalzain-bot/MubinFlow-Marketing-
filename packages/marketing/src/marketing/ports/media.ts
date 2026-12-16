@@ -21,6 +21,14 @@ export type MarketingMediaRequest = {
   requestSheet: string; asked: MarketingOutputProfile;
   /** True only when the client's brief asks for 4K in writing. */
   fourK?: boolean;
+  /** How long the model thinks before a picture, where it takes it. */
+  thinking?: "minimal" | "medium" | "high";
+  /** A picture's background, where the model takes it. */
+  background?: "auto" | "transparent" | "opaque";
+  /** A special job: upscale, a layered SVG or a split into layers. */
+  task?: "upscale" | "svg_layering" | "layer_split";
+  /** The pictures a layer split or a layered SVG is asked to hold. */
+  layers?: number;
 };
 
 /** One render by the studio: nothing is bought. `source` is the file
