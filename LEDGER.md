@@ -6223,3 +6223,14 @@ The owner's words are in
   (4) social media content, last. Zernio and Meta spend waits for
   phase 4 and is not asked again before then. Gap units that serve a
   later phase wait unless the current phase needs them.
+
+### 4li. Picture spend for our site is approved (owner, 16 Dec)
+
+- **Owner**: "regarding the image generation, yeah, I mean, I'm fine.
+  I already said that I charged the model, but you didn't show me
+  the concept till now."
+- **Decided**: the five pictures for our own site may be generated
+  from the Google prepay (4kr), once the owner has seen the five
+  concepts the creative director approved and given the go (4ld).
+  The lead caps that job at 3 USD through the usage gateway (4la).
+  4kx's pause ends at the owner's go, not before.
