@@ -28,8 +28,10 @@ const claude = (id: string, agent: string, model: string) =>
   marketingClaudeCouncilMember({ id, agent: agent as never, model,
     root: path.resolve("."), client: "mubinflow-council",
     clock: marketingTestClock().port, ids: () => randomUUID(),
-    maxTurns: 20, maxCostUsd: 0.2, maxSeconds: 150,
-    onEvent: (m, e) => log(`agent-events/${m}.jsonl`, e) });
+    maxTurns: 20, maxCostUsd: 0.35, maxSeconds: 150,
+    onEvent: (m, e) => log(`agent-events/${m}.jsonl`, e.kind === "start"
+      ? { ...e, system: `[${e.system.length} chars: the agent file]` }
+      : e) });
 
 /** Files every question and answer of a member as it happens. */
 const tap = (m: MarketingCouncilMember): MarketingCouncilMember => ({

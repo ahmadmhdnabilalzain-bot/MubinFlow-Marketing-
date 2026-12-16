@@ -1,0 +1,27 @@
+import { describe, expect, it } from "vitest";
+import { host, pages } from "../src/council-member";
+
+describe("the packet a council member reads", () => {
+  it("is cut in pages no longer than a tool answer can carry", () => {
+    const p = pages("x".repeat(45_000));
+    expect(p.map((x) => x.length)).toEqual([20_000, 20_000, 5_000]);
+    expect(pages("")).toEqual([""]);
+  });
+  it("gives one page a call, by cursor, and says which is last", async () => {
+    const h = host("a".repeat(25_000));
+    const first = await h.call("artifact_read", {});
+    const second = await h.call("artifact_read", { cursor: 1 });
+    const out = (r: unknown) => (r as { output: Record<string, unknown> })
+      .output;
+    expect(out(first)["cursor"]).toBe(1);
+    expect(String(out(first)["next"])).toMatch(/cursor 1/);
+    expect(out(second)["cursor"]).toBeUndefined();
+    expect(out(second)["next"]).toBe("that was the last page");
+  });
+  it("refuses any page that is not there and any other tool", async () => {
+    const h = host("short");
+    expect((await h.call("artifact_read", { cursor: 5 })).ok).toBe(false);
+    expect((await h.call("media_make", {})).ok).toBe(false);
+    expect((await h.call("task_update", {})).ok).toBe(true);
+  });
+});

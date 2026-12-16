@@ -45,20 +45,39 @@ const lastMessage = (events: RunEvent[]): string => {
   return said.at(-1) ?? "";
 };
 
-/** A host that answers the first `artifact_read` with the council's
- * packet, any later one with "nothing more", and a `task_update` with
- * a bare yes. Nothing else is given to a council member. */
-function host(packet: string): MarketingToolHost {
-  let given = false;
-  return { call: async (name) => {
+const PAGE = 20_000;
+
+/** The packet in pages a tool answer can carry whole: a longer answer
+ * is saved to a file the agent cannot open. */
+export function pages(packet: string): string[] {
+  const out: string[] = [];
+  for (let at = 0; at < packet.length; at += PAGE) {
+    out.push(packet.slice(at, at + PAGE));
+  }
+  return out.length === 0 ? [""] : out;
+}
+
+/** A host that answers `artifact_read` with the council's packet, a
+ * page at a time by `cursor`, and a `task_update` with a bare yes.
+ * Nothing else is given to a council member. */
+export function host(packet: string): MarketingToolHost {
+  const all = pages(packet);
+  return { call: async (name, input) => {
     if (name === "task_update") return marketingOk({ output: { ok: true } });
     if (name !== "artifact_read") {
       return marketingRefuse("refused", `the council gives no ${name}`);
     }
-    const facts = given ? "Nothing more: the packet was complete."
-      : packet;
-    given = true;
-    return marketingOk({ output: { facts } });
+    const raw = (input as { cursor?: unknown } | null)?.cursor;
+    const at = typeof raw === "number" && raw >= 1 ? Math.floor(raw) : 0;
+    const page = all[at];
+    if (page === undefined) {
+      return marketingRefuse("refused", "there is no such page");
+    }
+    return marketingOk({ output: { facts: page, page: at + 1,
+      pages: all.length, ...(at + 1 < all.length ? { cursor: at + 1,
+        next: `page ${at + 2} of ${all.length}: call artifact_read again `
+          + `with cursor ${at + 1}` } : { next: "that was the last page" })
+    } });
   } };
 }
 
@@ -107,8 +126,9 @@ const abortOn = (s: AbortSignal) => {
 const PREFACE = [
   "You are a member of a council; this is not a client job.",
   "The council's packet is what `artifact_read` returns for the",
-  "artifact client-brief: read it once, with no part; it is whole and",
-  "holds the rules and the website knowledge core. Before you answer,",
+  "artifact client-brief: read it page by page, with no part, until",
+  "it says it was the last page; it holds the rules and the website",
+  "knowledge core. Before you answer,",
   "read `website-guide/anti-patterns.md` and `website-guide/",
   "minimum-bar.md` with `read`; you may open one more playbook. Write",
   "and submit nothing. Your last message is your answer: the one JSON",

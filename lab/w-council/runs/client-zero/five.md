@@ -1,3 +1,3 @@
 # client-zero: refused
-the backed drafts cannot make five that meet the floors
+after round 2 only 2 members are left, at least 3 are needed
 
