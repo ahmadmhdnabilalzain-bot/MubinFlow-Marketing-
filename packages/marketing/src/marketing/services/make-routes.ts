@@ -31,13 +31,12 @@ export const MARKETING_MAKE_ROUTES: readonly MakeRoute[] = [
   { kind: "picture", need: "people", provider: "google",
     model: "gemini-nano-banana-3", makes: "image", dated: "2026-12-15",
     reason: "LEDGER 4bg, 4jj: the latest Nano Banana, for people" },
-  // Site pictures (LEDGER 4jk): GPT Image 2.6, as the `any` row; the
-  // studio's own worker (engines/gpu-studio) only as the fallback,
-  // when the adapter above is not connected. With people, a plan uses
-  // need "people".
-  { kind: "picture", need: "site-imagery", provider: "openai",
-    model: "gpt-image-2.6-sunburst", makes: "image", dated: "2026-12-15",
-    reason: "LEDGER 4jk: site pictures on the best current model",
+  // Site pictures (LEDGER 4jk, 4jw): Nano Banana 3, for its editing;
+  // the studio's own worker (engines/gpu-studio) only as the fallback,
+  // when the adapter above is not connected.
+  { kind: "picture", need: "site-imagery", provider: "google",
+    model: "gemini-nano-banana-3", makes: "image", dated: "2026-12-16",
+    reason: "LEDGER 4jw: site pictures on Nano Banana 3, for its editing",
     fallback: { provider: "runpod", model: "z-image-turbo" } },
   { kind: "film-from-still", need: "any", provider: "higgsfield",
     model: "bytedance/seedance-2.5/image-to-video", makes: "video",
