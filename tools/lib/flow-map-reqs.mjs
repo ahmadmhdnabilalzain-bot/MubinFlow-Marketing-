@@ -1,0 +1,188 @@
+// What 4lm, 4lo, 4lp, 4lq, 4ls, 4lt and 4lu ask of each step, and the
+// code that does it (LEDGER 4ln). A requirement with no probe is a
+// gap and carries the wording of the ledger line. A probe names a
+// file and an exported name (or a lifecycle row key) and the test
+// file that proves it; tools/flow-map.mjs checks each one exists.
+const MK = 'packages/marketing/src/marketing/services/';
+const MT = 'packages/marketing/tests/marketing/';
+const OW = 'tools/lib/order-wiring.mjs';
+const OWT = 'tools/order-wiring.test.mjs';
+const LOOP = 'tools/lib/step-loop.mjs';
+const WFT = 'tools/website-flow.test.mjs';
+const CHAT = `${MT}services/intake-chat.test.ts`;
+const fn = (file, name, test) => ({ file, fn: name, test });
+
+export const REQS = {
+  'sign-up': [
+    { id: 'signup-mobile', ledger: '4lm 1', text: 'the client signs ' +
+      'up with a mobile number', probes: [fn('packages/signup/src/' +
+      'flow.ts', 'normalMobile', 'packages/signup/tests/' +
+      'mobile-gate.test.ts')] },
+    { id: 'signup-order', ledger: '4lm 1, 4lt', text: 'sign-up turns ' +
+      'the choice into an order with lines and a price',
+    probes: [fn('packages/signup/src/order.ts', 'buildOrder',
+      'packages/signup/tests/parts.test.ts')] },
+    { id: 'signup-service', ledger: '4lm 1', text: 'the client picks ' +
+      'the service', gap: '4lm 1: the service pick is a list of one ' +
+      '("website") in the contract; no test proves a pick' },
+  ],
+  intake: [
+    { id: 'intake-chat', ledger: '4lm 1, 4lq', text: 'a chat that ' +
+      'asks until the brief is enough, handed over only with the ' +
+      'reviewer\'s yes', probes: [fn(`${MK}intake-chat-fields.ts`,
+      'marketingChatProblems', CHAT), fn(`${MK}intake-chat-sign.ts`,
+      'marketingSignIntake', CHAT)] },
+    { id: 'intake-agent', ledger: '4lq', text: 'the chat agent runs ' +
+      'with the intake tool set and the full packs', probes: [
+      fn('packages/runner/src/intake-agents.ts', 'runnerIntakeAgent',
+        'packages/runner/tests/intake-agents.test.ts')] },
+    { id: 'intake-reviewer', ledger: '4lq', text: 'a second agent ' +
+      'reads the draft brief cold and judges it enough or not',
+    probes: [fn('packages/runner/src/intake-agents.ts',
+      'runnerIntakeReviewer',
+      'packages/runner/tests/intake-agents.test.ts'),
+    fn('tools/lib/intake-gate.mjs', 'signedIntakeProblems',
+      'tools/visual-flow-intake.test.mjs')] },
+    { id: 'intake-site', ledger: '4lm 2', text: 'the current site is ' +
+      'opened and studied in the chat', probes: [fn(`${MK}intake-chat-` +
+      'fields.ts', 'marketingChatProblems', CHAT)] },
+    { id: 'intake-scenario', ledger: '4ls', text: 'the intake records ' +
+      'upgrade or new and the reviewer judges that scenario',
+    probes: [fn(`${MK}intake-chat-fields.ts`, 'marketingChatProblems',
+      CHAT), fn('tools/lib/intake-gate.mjs', 'intakeProblems',
+      'tools/visual-flow-intake.test.mjs')] },
+    { id: 'intake-brand', ledger: '4lu', text: 'the brand source is ' +
+      'recorded: an existing brand confirmed by the client, or none',
+    probes: [fn('tools/lib/intake-gate.mjs', 'signedIntakeProblems',
+      'tools/visual-flow-intake.test.mjs')] },
+    { id: 'intake-logo-first', ledger: '4lu', text: 'with no brand, ' +
+      'no concept until a logo job is delivered and approved',
+    gap: '4lu: no gate holds the website job until a logo job is ' +
+      'delivered' },
+    { id: 'intake-own-site', ledger: '4lm', text: 'our own site skips ' +
+      'the chat only with a recorded stand-in brief', probes: [
+      fn('tools/lib/intake-gate.mjs', 'intakeProblems',
+        'tools/visual-flow-intake.test.mjs')] },
+  ],
+  'strategy-chain': [
+    { id: 'chain-signed', ledger: '4lc', text: 'strategy, brand and ' +
+      'direction are signed before the concepts', probes: [
+      fn(LOOP, 'chainProblems', WFT)] },
+  ],
+  council: [
+    { id: 'council-mix', ledger: '4lm 3', text: 'a council of at ' +
+      'least three members on two vendors', probes: [
+      fn(OW, 'councilProblems', OWT), fn('packages/contract/src/' +
+      'marketing-art-council-record.ts', 'MarketingCouncilRecord',
+      'packages/contract/tests/marketing-art-council-record.test.ts')] },
+    { id: 'council-run', ledger: '4lm 3', text: 'code that runs the ' +
+      'council: one call per member on its own model, from the chat\'s ' +
+      'brief', gap: '4lm 3: no code runs the council; the record is ' +
+      'checked after the fact (councilProblems) but nothing makes the ' +
+      'calls' },
+    { id: 'council-knowledge', ledger: '4lp', soft: true,
+    text: 'every member ' +
+      'carries the shared website pack', probes: [
+      { pack: 'website-guide', test: 'tools/flow-map.test.mjs' }] },
+  ],
+  concepts: [
+    { id: 'concepts-five', ledger: '4lm 4', text: 'five distinct ' +
+      'concepts, each cited and reviewed', probes: [
+      fn(LOOP, 'conceptProblems', WFT),
+      fn(LOOP, 'conceptReviewProblems', WFT)] },
+    { id: 'concepts-time', ledger: '4lm 4', text: 'a council run recorded ' +
+      'as longer than 300 seconds is refused (the time is recorded by ' +
+      'the caller; no timer runs in code)', probes: [
+      fn(OW, 'councilProblems', OWT)] },
+  ],
+  pictures: [
+    { id: 'pictures-make', ledger: '4lm 5', text: 'the generation ' +
+      'specialist turns each concept into a picture and each call is ' +
+      'metered', probes: [fn('tools/lib/usage.mjs', 'gatedFetch',
+      'tools/usage.test.mjs')] },
+    { id: 'pictures-director', ledger: '4lo', text: 'the creative ' +
+      'director shortlists; only the shortlist reaches the client',
+    probes: [fn(OW, 'shortlistOf', OWT),
+      fn(LOOP, 'sendProblems', 'tools/visual-flow-send.test.mjs')] },
+  ],
+  'client-pick': [
+    { id: 'pick-binding', ledger: '4lo', text: 'the client\'s pick ' +
+      'is binding: every later design step builds it', probes: [
+      fn(LOOP, 'pickProblems', WFT),
+      fn(OW, 'designBuildProblems', OWT)] },
+  ],
+  'motion-choice': [
+    { id: 'motion-choice', ledger: '4lm 6, 4lo', text: 'the client ' +
+      'chooses static, 3D or animated after the pick', probes: [
+      fn(OW, 'motionChoiceProblems', OWT), fn('packages/contract/src/' +
+      'marketing-art-website-motion-choice.ts',
+      'MarketingWebsiteMotionChoice', 'packages/contract/tests/' +
+      'marketing-art-website-motion-choice.test.ts')] },
+  ],
+  payment: [
+    { id: 'pay-gate', ledger: '4lo', text: 'the build is refused ' +
+      'until the order is paid', probes: [fn(OW, 'payProblems', OWT)] },
+    { id: 'pay-link', ledger: '4lo', text: 'the order\'s real payment ' +
+      'opens the build gate', gap: '4lo: the build gate reads a paid ' +
+      'flag that `visual-flow paid` sets by hand; no code connects a ' +
+      'paid service order (marketingOrderPay) to it' },
+    { id: 'pay-order', ledger: '4lt', text: 'payment and every cost ' +
+      'carry an order id, so each order shows its margin',
+    gap: '4lt: metered calls carry a job number, not an order id, and ' +
+      'the margin report is per piece and per client; no margin per ' +
+      'order yet' },
+  ],
+  details: [
+    { id: 'details-agency', ledger: '4lm 7', text: 'the agency leads ' +
+      'banners, buttons and details; the client is not asked',
+    probes: [{ row: 'website-design', key: 'clientApproval',
+      value: 'none', test: 'tools/lifecycle-order.test.mjs' }] },
+  ],
+  motion: [
+    { id: 'motion-build', ledger: '4lm 6', text: 'motion is built only ' +
+      'when the client chose 3D or animated', probes: [
+      fn(OW, 'onlyWhenProblems', OWT)] },
+  ],
+  build: [
+    { id: 'build-done', ledger: '4lm 8', text: 'the build starts ' +
+      'only after the signed steps and ends on a finished record',
+    probes: [fn(LOOP, 'doneProblems', WFT),
+      fn(LOOP, 'startProblems', WFT)] },
+  ],
+  hosting: [
+    { id: 'hosting-ask', ledger: '4lo', text: 'where the site is ' +
+      'hosted is asked and recorded on the job', probes: [fn(
+      `${MK}job-launch.ts`, 'marketingRecordHosting',
+      `${MT}job-launch.test.ts`)] },
+    { id: 'hosting-connect', ledger: '4lo', text: 'a way to connect ' +
+      'and host on Cloudflare, a UAE registrar, GoDaddy or other',
+    probes: [fn('packages/site-deploy/src/connect.ts', 'connectPath',
+      'packages/site-deploy/tests/connect.test.ts')] },
+  ],
+  adjustments: [
+    { id: 'adjust-record', ledger: '4lo', text: 'each adjustment ' +
+      'round is asked and done on a record', probes: [fn(
+      `${MK}job-launch.ts`, 'marketingAskAdjustment',
+      `${MT}job-launch.test.ts`)] },
+    { id: 'adjust-chat', ledger: '4lo', text: 'the client asks in ' +
+      'the chat and the agent fixes it', gap: '4lo: no chat code ' +
+      'takes a client\'s adjustment request and has an agent fix it; ' +
+      'rounds are recorded by hand' },
+  ],
+  'live-deploy': [
+    { id: 'live-approval', ledger: '4lo', text: 'the final version ' +
+      'needs the client\'s recorded approval and a live check',
+    probes: [{ row: 'website-launch', key: 'needsRecords',
+      value: 'final-approval', test: 'tools/host-deploy.test.mjs' },
+    fn(`${MK}job-launch.ts`, 'marketingFileLiveCheck',
+      `${MT}job-launch.test.ts`)] },
+    { id: 'live-check', ledger: '4lo', text: 'the live site is ' +
+      'checked after the deploy', probes: [fn('packages/site-deploy/' +
+      'src/live-check.ts', 'liveCheck', 'packages/site-deploy/tests/' +
+      'live.test.ts')] },
+    { id: 'live-publish', ledger: '4lo', text: 'the site is deployed ' +
+      'live, not only files handed over', probes: [fn('packages/' +
+      'site-deploy/src/golive.ts', 'goLive', 'packages/site-deploy/' +
+      'tests/golive.test.ts')] },
+  ],
+};

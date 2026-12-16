@@ -9,10 +9,22 @@ export function mapProblems(map) {
     for (const a of s.artifacts.filter((x) => !x.inCatalogue)) {
       out.push(`${at}: artifact ${a.id} is not in the catalogue`);
     }
-    if (s.inCode && s.gates.length === 0) {
-      out.push(`${at}: no gate in code refuses it when skipped`);
+    if (s.requirements.length === 0) {
+      out.push(`${at}: no requirement of the ledger is listed`);
     }
-    if (!s.inCode && !s.reason) out.push(`${at}: not in code, no reason`);
+    for (const r of s.requirements) {
+      if (!r.proven && r.probes.length === 0 && !r.gap) {
+        out.push(`${at}: requirement ${r.id} has no probe and no gap text`);
+      }
+      for (const p of r.probes.filter(() => !r.soft)) {
+        for (const why of p.problems) {
+          out.push(`${at}: requirement ${r.id}: ${why}`);
+        }
+      }
+    }
+    if (s.inCode && !s.requirements.every((r) => r.proven)) {
+      out.push(`${at}: marked in code but a requirement is not proven`);
+    }
     for (const g of s.gates.filter((x) => !x.found)) {
       out.push(`${at}: gate ${g.fn} is not exported by ${g.file}`);
     }
