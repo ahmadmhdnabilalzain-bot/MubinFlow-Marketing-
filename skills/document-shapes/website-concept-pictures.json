@@ -22,32 +22,42 @@
       "pictures": {
         "minItems": 1,
         "type": "array",
-        "items": {"$ref": "#/$defs/__schema23"}
+        "items": {"$ref": "#/$defs/__schema25"}
       },
       "promptReview": {
         "minItems": 1,
         "type": "array",
-        "items": {"$ref": "#/$defs/__schema25"}
+        "items": {"$ref": "#/$defs/__schema27"}
       },
       "references": {
         "minItems": 1,
         "type": "array",
-        "items": {"$ref": "#/$defs/__schema26"}
+        "items": {"$ref": "#/$defs/__schema28"}
       },
       "ranking": {
         "minItems": 1,
         "type": "array",
-        "items": {"$ref": "#/$defs/__schema27"}
+        "items": {"$ref": "#/$defs/__schema29"}
       },
       "choice": {
         "type": "object",
         "properties": {
           "winner": {"$ref": "#/$defs/__schema22"},
+          "heroCheck": {
+            "type": "object",
+            "properties": {
+              "file": {"type": "string", "minLength": 1, "maxLength": 200},
+              "passed": {"type": "boolean"},
+              "note": {"type": "string", "minLength": 1, "maxLength": 300}
+            },
+            "required": ["file", "passed", "note"],
+            "additionalProperties": false
+          },
           "why": {"type": "string", "minLength": 1, "maxLength": 600},
           "approvedBy": {"type": "string", "const": "creative-director"},
           "date": {"$ref": "#/$defs/__schema2"}
         },
-        "required": ["winner", "why", "approvedBy", "date"],
+        "required": ["winner", "heroCheck", "why", "approvedBy", "date"],
         "additionalProperties": false
       },
       "clientPick": {
@@ -92,7 +102,7 @@
           {
             "minItems": 1,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema28"}
+            "items": {"$ref": "#/$defs/__schema30"}
           },
           {
             "type": "object",
@@ -579,19 +589,49 @@
         "type": "object",
         "properties": {
           "id": {"$ref": "#/$defs/__schema22"},
-          "centralIdea": {"type": "string", "minLength": 1, "maxLength": 200},
-          "device": {"type": "string", "minLength": 1, "maxLength": 200},
-          "composition": {"type": "string", "minLength": 1, "maxLength": 200},
-          "world": {"type": "string", "minLength": 1, "maxLength": 200}
+          "centralIdea": {"type": "string", "minLength": 1, "maxLength": 300},
+          "headline": {"type": "string", "minLength": 1, "maxLength": 200},
+          "layout": {
+            "minItems": 3,
+            "maxItems": 20,
+            "type": "array",
+            "items": {"$ref": "#/$defs/__schema23"}
+          },
+          "palette": {
+            "minItems": 2,
+            "maxItems": 8,
+            "type": "array",
+            "items": {"$ref": "#/$defs/__schema24"}
+          }
         },
-        "required": ["id", "centralIdea", "device", "composition", "world"],
+        "required": ["id", "centralIdea", "headline", "layout", "palette"],
         "additionalProperties": false
       },
       "__schema22": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,39}$"},
-      "__schema23": {
+      "__schema23": {"type": "string", "minLength": 1, "maxLength": 80},
+      "__schema24": {"type": "string", "pattern": "^[0-9A-F]{6}$"},
+      "__schema25": {
         "type": "object",
         "properties": {
           "concept": {"$ref": "#/$defs/__schema22"},
+          "target": {"type": "string", "const": "full landing page"},
+          "page": {
+            "type": "object",
+            "properties": {
+              "width": {
+                "type": "integer",
+                "minimum": 320,
+                "maximum": 9007199254740991
+              },
+              "height": {
+                "type": "integer",
+                "minimum": 320,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": ["width", "height"],
+            "additionalProperties": false
+          },
           "route": {
             "type": "string",
             "enum": ["picture-model", "blender-exact-shape"]
@@ -605,12 +645,14 @@
           "words": {
             "maxItems": 20,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema24"}
+            "items": {"$ref": "#/$defs/__schema26"}
           },
           "spellingChecked": {"type": "boolean"}
         },
         "required": [
           "concept",
+          "target",
+          "page",
           "route",
           "promptData",
           "model",
@@ -622,8 +664,8 @@
         ],
         "additionalProperties": false
       },
-      "__schema24": {"type": "string", "minLength": 1, "maxLength": 80},
-      "__schema25": {
+      "__schema26": {"type": "string", "minLength": 1, "maxLength": 80},
+      "__schema27": {
         "type": "object",
         "properties": {
           "concept": {"$ref": "#/$defs/__schema22"},
@@ -635,7 +677,7 @@
         "required": ["concept", "by", "verdict", "note", "date"],
         "additionalProperties": false
       },
-      "__schema26": {
+      "__schema28": {
         "type": "object",
         "properties": {
           "file": {"type": "string", "minLength": 1, "maxLength": 200},
@@ -644,7 +686,7 @@
         "required": ["file", "from"],
         "additionalProperties": false
       },
-      "__schema27": {
+      "__schema29": {
         "type": "object",
         "properties": {
           "concept": {"$ref": "#/$defs/__schema22"},
@@ -656,7 +698,7 @@
         "required": ["concept", "by", "rank", "bar", "note"],
         "additionalProperties": false
       },
-      "__schema28": {
+      "__schema30": {
         "type": "object",
         "properties": {
           "look": {"type": "string", "minLength": 1, "maxLength": 200},

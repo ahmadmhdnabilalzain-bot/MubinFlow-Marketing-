@@ -17,7 +17,7 @@
         "version": 1
       },
       {
-        "artifact": "creative-direction",
+        "artifact": "marketing-strategy",
         "version": 1
       }
     ],
@@ -115,8 +115,12 @@
         "cited": "the strategy's focus on online bean orders"
       },
       {
-        "source": "creative-direction",
-        "cited": "the direction's warm, exact tone"
+        "source": "brand-guidelines",
+        "cited": "the brand's warm, exact tone"
+      },
+      {
+        "source": "website-brief",
+        "cited": "the pages and the order action"
       },
       {
         "source": "product-screen-inventory",
@@ -134,172 +138,370 @@
     "landingConcepts": [
       {
         "id": "bean-path",
-        "centralIdea": "a bean to the cup",
-        "device": "a thread of light",
-        "composition": "a low wide line",
-        "world": "the roastery floor",
-        "status": "approved",
-        "sectorFile": "creative-director/frameworks/sector-hospitality.md",
-        "sectorCheck": {
-          "passed": true,
-          "note": "Passes the hospitality checks"
+        "centralIdea": "A bean travels down one long page to the cup.",
+        "headline": "From bean to cup",
+        "layout": [
+          "Hero",
+          "Roast story",
+          "Beans",
+          "Order",
+          "Visit"
+        ],
+        "palette": [
+          "2B1A12",
+          "C8773A",
+          "F4E9D8"
+        ],
+        "message": "From bean to cup: message 0",
+        "leadBelief": "Every bean has a path",
+        "statement": "S1",
+        "lookAndFeel": "Warm, slow, tactile",
+        "type": {
+          "families": "Cormorant and Inter",
+          "scale": "large display, small body"
         },
-        "fit": "fit",
-        "fitBy": "creative-director",
-        "product": {
-          "led": false,
-          "screens": "none",
-          "sampleDataLabelled": false
-        },
-        "promptData": {
+        "heroTreatment": {
           "$lines": [
-            "one roasted bean on a dark concrete floor, a thin",
-            "thread of warm light running towards a cup, copper",
-            "and cream, calm ground on the left, no words"
+            "Hero 0: A bean travels down one long",
+            "page to the cup."
           ]
-        }
+        },
+        "suite": {
+          "live": [
+            "Roasted beans",
+            "Cold brew"
+          ],
+          "coming": [
+            "Tea"
+          ],
+          "how": "Each product has its own band on the page."
+        },
+        "productAndWork": "The order form and the bean grid are shown whole.",
+        "screenIds": [
+          "order-form"
+        ],
+        "motion": "The page scrolls in layers; reduced motion shows it still.",
+        "pagePicture": {
+          "target": "full landing page",
+          "prompt": {
+            "$lines": [
+              "the whole landing page, A bean travels",
+              "down one long page to the cup."
+            ]
+          }
+        },
+        "status": "approved",
+        "fit": "fit",
+        "fitBy": "creative-director"
       },
       {
         "id": "drum-glow",
-        "centralIdea": "roasting is heat",
-        "device": "a cut-open drum",
-        "composition": "one centred cut-away",
-        "world": "inside the drum",
-        "status": "approved",
-        "sectorFile": "creative-director/frameworks/sector-hospitality.md",
-        "sectorCheck": {
-          "passed": true,
-          "note": "Passes the hospitality checks"
+        "centralIdea": "The roasting drum is the light source of the page.",
+        "headline": "Roasted in Al Quoz",
+        "layout": [
+          "Drum hero",
+          "Batch plate",
+          "Menu",
+          "Order",
+          "Map"
+        ],
+        "palette": [
+          "1B1B1B",
+          "E8A33D",
+          "FFFFFF"
+        ],
+        "message": "Roasted in Al Quoz: message 1",
+        "leadBelief": "Roasted today, sent today",
+        "statement": "S2",
+        "lookAndFeel": "Dark, glowing, industrial",
+        "type": {
+          "families": "Archivo and Inter",
+          "scale": "heavy display"
         },
-        "fit": "fit",
-        "fitBy": "creative-director",
-        "product": {
-          "led": false,
-          "screens": "none",
-          "sampleDataLabelled": false
-        },
-        "promptData": {
+        "heroTreatment": {
           "$lines": [
-            "a roasting drum cut open to show a glowing bed of",
-            "beans, copper glass, dark room, a brass plate",
-            "reading BATCH 07, calm ground on the left"
+            "Hero 1: The roasting drum is the light",
+            "source of the page."
           ]
-        }
+        },
+        "suite": {
+          "live": [
+            "Roasted beans",
+            "Cold brew"
+          ],
+          "coming": [
+            "Tea"
+          ],
+          "how": "Each product has its own band on the page."
+        },
+        "productAndWork": "The order form and the bean grid are shown whole.",
+        "screenIds": [
+          "order-form"
+        ],
+        "motion": "The page scrolls in layers; reduced motion shows it still.",
+        "pagePicture": {
+          "target": "full landing page",
+          "prompt": {
+            "$lines": [
+              "the whole landing page, The roasting drum",
+              "is the light source of the page."
+            ]
+          }
+        },
+        "status": "approved",
+        "fit": "fit",
+        "fitBy": "creative-director"
       },
       {
         "id": "quoz-map",
-        "centralIdea": "the district's own",
-        "device": "a map with pins",
-        "composition": "a map seen from above",
-        "world": "Al Quoz at dusk",
-        "status": "approved",
-        "sectorFile": "creative-director/frameworks/sector-hospitality.md",
-        "sectorCheck": {
-          "passed": true,
-          "note": "Passes the hospitality checks"
+        "centralIdea": "The page is a map you walk, stop by stop.",
+        "headline": "Find us in Al Quoz",
+        "layout": [
+          "Map hero",
+          "Stops",
+          "Beans",
+          "Order"
+        ],
+        "palette": [
+          "0F3D3E",
+          "F2C94C",
+          "F7F3EA"
+        ],
+        "message": "Find us in Al Quoz: message 2",
+        "leadBelief": "You can visit us",
+        "statement": "S3",
+        "lookAndFeel": "Bright, illustrated, local",
+        "type": {
+          "families": "Recoleta and Inter",
+          "scale": "medium display"
         },
-        "fit": "fit",
-        "fitBy": "creative-director",
-        "product": {
-          "led": false,
-          "screens": "none",
-          "sampleDataLabelled": false
-        },
-        "promptData": {
+        "heroTreatment": {
           "$lines": [
-            "a floating map of a Dubai district at dusk made of",
-            "glass tiles, glowing batch pins, copper and",
-            "indigo, no words, calm ground on the left"
+            "Hero 2: The page is a map you walk,",
+            "stop by stop."
           ]
-        }
+        },
+        "suite": {
+          "live": [
+            "Roasted beans",
+            "Cold brew"
+          ],
+          "coming": [
+            "Tea"
+          ],
+          "how": "Each product has its own band on the page."
+        },
+        "productAndWork": "The order form and the bean grid are shown whole.",
+        "screenIds": [
+          "bean-grid"
+        ],
+        "motion": "The page scrolls in layers; reduced motion shows it still.",
+        "pagePicture": {
+          "target": "full landing page",
+          "prompt": {
+            "$lines": [
+              "the whole landing page, The page is",
+              "a map you walk, stop by stop."
+            ]
+          }
+        },
+        "status": "approved",
+        "fit": "fit",
+        "fitBy": "creative-director"
       },
       {
         "id": "cup-layers",
-        "centralIdea": "a cup as landscape",
-        "device": "orbiting notes",
-        "composition": "a cup low left, notes orbiting",
-        "world": "a dark studio table",
-        "status": "approved",
-        "sectorFile": "creative-director/frameworks/sector-hospitality.md",
-        "sectorCheck": {
-          "passed": true,
-          "note": "Passes the hospitality checks"
+        "centralIdea": "A cup in section view; each layer is a section.",
+        "headline": "Taste in layers",
+        "layout": [
+          "Cup hero",
+          "Layers",
+          "Origins",
+          "Order",
+          "Visit",
+          "FAQ"
+        ],
+        "palette": [
+          "F2E6D8",
+          "6B3E26",
+          "D9A441"
+        ],
+        "message": "Taste in layers: message 3",
+        "leadBelief": "Taste has layers",
+        "statement": "S1",
+        "lookAndFeel": "Cream, editorial, calm",
+        "type": {
+          "families": "Playfair and Inter",
+          "scale": "fine scale"
         },
-        "fit": "fit",
-        "fitBy": "creative-director",
-        "product": {
-          "led": false,
-          "screens": "none",
-          "sampleDataLabelled": false
-        },
-        "promptData": {
+        "heroTreatment": {
           "$lines": [
-            "one white cup on a dark table, slim rings of light",
-            "and floating cards of tasting notes orbiting it,",
-            "copper rim light, no words"
+            "Hero 3: A cup in section view; each",
+            "layer is a section."
           ]
-        }
+        },
+        "suite": {
+          "live": [
+            "Roasted beans",
+            "Cold brew"
+          ],
+          "coming": [
+            "Tea"
+          ],
+          "how": "Each product has its own band on the page."
+        },
+        "productAndWork": "The order form and the bean grid are shown whole.",
+        "screenIds": [
+          "bean-grid"
+        ],
+        "motion": "The page scrolls in layers; reduced motion shows it still.",
+        "pagePicture": {
+          "target": "full landing page",
+          "prompt": {
+            "$lines": [
+              "the whole landing page, A cup in",
+              "section view; each layer is a section."
+            ]
+          }
+        },
+        "status": "approved",
+        "fit": "fit",
+        "fitBy": "creative-director"
       },
       {
         "id": "sack-skyline",
-        "centralIdea": "origin arrives by sea",
-        "device": "sacks as skyline",
-        "composition": "a row on the horizon",
-        "world": "the quay at dawn",
-        "status": "approved",
-        "sectorFile": "creative-director/frameworks/sector-hospitality.md",
-        "sectorCheck": {
-          "passed": true,
-          "note": "Passes the hospitality checks"
+        "centralIdea": "Burlap sacks stacked as a skyline of origins.",
+        "headline": "Sacks of the world",
+        "layout": [
+          "Skyline hero",
+          "Origins",
+          "Roast",
+          "Order"
+        ],
+        "palette": [
+          "3B2F2F",
+          "A67B5B",
+          "EDE0D0"
+        ],
+        "message": "Sacks of the world: message 4",
+        "leadBelief": "Every origin has a name",
+        "statement": "S4",
+        "lookAndFeel": "Rough, printed, honest",
+        "type": {
+          "families": "Space Grotesk and Inter",
+          "scale": "compact scale"
         },
-        "fit": "fit",
-        "fitBy": "creative-director",
-        "product": {
-          "led": false,
-          "screens": "none",
-          "sampleDataLabelled": false
-        },
-        "promptData": {
+        "heroTreatment": {
           "$lines": [
-            "the supplied sack model stacked into a skyline on",
-            "a quay at dawn, pale sea light, no words, calm",
-            "ground on the left"
+            "Hero 4: Burlap sacks stacked as a",
+            "skyline of origins."
           ]
-        }
+        },
+        "suite": {
+          "live": [
+            "Roasted beans",
+            "Cold brew"
+          ],
+          "coming": [
+            "Tea"
+          ],
+          "how": "Each product has its own band on the page."
+        },
+        "productAndWork": "The order form and the bean grid are shown whole.",
+        "screenIds": [],
+        "motion": "The page scrolls in layers; reduced motion shows it still.",
+        "pagePicture": {
+          "target": "full landing page",
+          "prompt": {
+            "$lines": [
+              "the whole landing page, Burlap sacks",
+              "stacked as a skyline of origins."
+            ]
+          }
+        },
+        "status": "approved",
+        "fit": "fit",
+        "fitBy": "creative-director"
       },
       {
         "id": "roast-clock",
         "centralIdea": "time is flavour",
-        "device": "a clock face",
-        "composition": "a ring with the bean in it",
-        "world": "a white studio",
+        "headline": "Rejected roast-clock",
+        "layout": [
+          "Hero",
+          "Story",
+          "Order"
+        ],
+        "palette": [
+          "111111",
+          "EEEEEE"
+        ],
+        "message": "rejected message 5",
+        "leadBelief": "rejected belief 5",
+        "statement": "S1",
+        "lookAndFeel": "plain",
+        "type": {
+          "families": "Inter",
+          "scale": "one"
+        },
+        "heroTreatment": "rejected hero 5",
+        "suite": {
+          "live": [
+            "Roasted beans",
+            "Cold brew"
+          ],
+          "coming": [],
+          "how": "a band each"
+        },
+        "productAndWork": "none",
+        "screenIds": [],
+        "motion": "none",
+        "pagePicture": {
+          "target": "full landing page",
+          "prompt": "whole page roast-clock"
+        },
         "status": "rejected",
         "rejectedWhy": "Reads as a watch advert and hides the beans.",
-        "sectorFile": "creative-director/frameworks/sector-hospitality.md",
-        "sectorCheck": {
-          "passed": true,
-          "note": "Passes, but the idea is not the client's"
-        },
         "fit": "not fit",
-        "fitBy": "creative-director",
-        "product": {
-          "led": false,
-          "screens": "none",
-          "sampleDataLabelled": false
-        },
-        "promptData": {
-          "$lines": [
-            "a clock face made of roasted beans on a white",
-            "studio floor"
-          ]
-        }
+        "fitBy": "creative-director"
       },
       {
         "id": "origin-globe",
         "centralIdea": "coffee is a journey",
-        "device": "a spinning globe",
-        "composition": "a globe in the centre",
-        "world": "space",
+        "headline": "Rejected origin-globe",
+        "layout": [
+          "Hero",
+          "Story",
+          "Order"
+        ],
+        "palette": [
+          "111111",
+          "EEEEEE"
+        ],
+        "message": "rejected message 6",
+        "leadBelief": "rejected belief 6",
+        "statement": "S1",
+        "lookAndFeel": "plain",
+        "type": {
+          "families": "Inter",
+          "scale": "one"
+        },
+        "heroTreatment": "rejected hero 6",
+        "suite": {
+          "live": [
+            "Roasted beans",
+            "Cold brew"
+          ],
+          "coming": [],
+          "how": "a band each"
+        },
+        "productAndWork": "none",
+        "screenIds": [],
+        "motion": "none",
+        "pagePicture": {
+          "target": "full landing page",
+          "prompt": "whole page origin-globe"
+        },
         "status": "rejected",
         "rejectedWhy": {
           "$lines": [
@@ -307,26 +509,46 @@
             "importer."
           ]
         },
-        "sectorFile": "creative-director/frameworks/sector-hospitality.md",
-        "sectorCheck": {
-          "passed": false,
-          "note": "Fails the swap test"
-        },
         "fit": "not fit",
-        "fitBy": "creative-director",
-        "product": {
-          "led": false,
-          "screens": "none",
-          "sampleDataLabelled": false
-        },
-        "promptData": "a spinning globe of coffee beans in space"
+        "fitBy": "creative-director"
       },
       {
         "id": "steam-poster",
         "centralIdea": "warmth",
-        "device": "rising steam",
-        "composition": "steam over a mug, flat",
-        "world": "a pale kitchen",
+        "headline": "Rejected steam-poster",
+        "layout": [
+          "Hero",
+          "Story",
+          "Order"
+        ],
+        "palette": [
+          "111111",
+          "EEEEEE"
+        ],
+        "message": "rejected message 7",
+        "leadBelief": "rejected belief 7",
+        "statement": "S1",
+        "lookAndFeel": "plain",
+        "type": {
+          "families": "Inter",
+          "scale": "one"
+        },
+        "heroTreatment": "rejected hero 7",
+        "suite": {
+          "live": [
+            "Roasted beans",
+            "Cold brew"
+          ],
+          "coming": [],
+          "how": "a band each"
+        },
+        "productAndWork": "none",
+        "screenIds": [],
+        "motion": "none",
+        "pagePicture": {
+          "target": "full landing page",
+          "prompt": "whole page steam-poster"
+        },
         "status": "rejected",
         "rejectedWhy": {
           "$lines": [
@@ -334,19 +556,8 @@
             "cafe."
           ]
         },
-        "sectorFile": "creative-director/frameworks/sector-hospitality.md",
-        "sectorCheck": {
-          "passed": true,
-          "note": "Passes, but the swap test fails"
-        },
         "fit": "not fit",
-        "fitBy": "creative-director",
-        "product": {
-          "led": false,
-          "screens": "none",
-          "sampleDataLabelled": false
-        },
-        "promptData": "steam rising from a mug in a pale kitchen"
+        "fitBy": "creative-director"
       }
     ],
     "conceptComments": [

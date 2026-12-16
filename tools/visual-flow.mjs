@@ -19,12 +19,14 @@ import { fileURLToPath } from 'node:url';
 import { loadLifecycle } from './lib/split.mjs';
 import {
   PICTURE_STEPS, approvalProblems, chainProblems, chosenProblems,
+  pagePictureProblems,
   citeProblems, conceptLoopProblems, conceptProblems,
   conceptReviewProblems, doneProblems, openPoints, pickProblems,
   selfSignProblems, sendProblems, startProblems,
 } from './lib/step-loop.mjs';
 import { gateProblems } from './lib/step-gates.mjs';
 import { judgementProblems } from './gemini-review.mjs';
+import { benchProblems } from './lib/concept-bench.mjs';
 import { readMark } from './lib/watermark.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -38,6 +40,12 @@ const readText = (f) => (fs.existsSync(path.join(root, f))
 
 const STEPS = ['website-concept', ...PICTURE_STEPS];
 
+// The concept step's approval, by anyone, is a judgement (LEDGER 4kc):
+// it needs the creative director's Gemini review file in the record.
+const approves = (rec, doc) => rec.artifact === 'website-concept'
+  && (rec.kind === 'sign-off' || rec.verdict === 'approved'
+    || doc?.body?.conceptReview?.awaitingGo === true);
+
 /** Every reason a record is refused for this order; [] when it stands. */
 export function refusals(order, rec, doc, needs, producer) {
   const other = (order.records ?? []).filter((r) =>
@@ -45,7 +53,8 @@ export function refusals(order, rec, doc, needs, producer) {
   const out = [...gateProblems(rec, { orderVersion: order.orderVersion,
     businessRead: order.businessRead, agents,
     businessVersion: order.businessRead?.version }),
-  ...judgementProblems(rec, readText),
+  ...judgementProblems(approves(rec, doc) ? { ...rec, judgement: true } : rec,
+    readText),
   ...startProblems(rec.artifact, order.signed, needs),
     ...chainProblems(rec.artifact, order.signed),
     ...openPoints(other), ...approvalProblems(rec),
@@ -53,14 +62,21 @@ export function refusals(order, rec, doc, needs, producer) {
     ...(PICTURE_STEPS.includes(rec.artifact) && order.job === 'agency-only'
       && !order.ownerGo ? ['no picture call before the owner\'s go on '
       + 'the five concepts'] : [])];
-  if (rec.kind !== 'sign-off') return out;
+  const awaiting = doc?.body?.conceptReview?.awaitingGo === true;
+  if (rec.kind !== 'sign-off' && !(awaiting
+    && rec.artifact === 'website-concept')) return out;
   out.push(...doneProblems(rec));
   if (rec.artifact === 'website-concept') {
-    out.push(...conceptLoopProblems(doc?.body), ...citeProblems(doc?.body),
-      ...conceptReviewProblems(doc?.body, order.job));
+    out.push(...conceptLoopProblems(doc?.body, { whole: true,
+      job: order.job }), ...citeProblems(doc?.body),
+    ...conceptReviewProblems(doc?.body, order.job, awaiting));
+    if (order.job === 'agency-only') {
+      out.push(...benchProblems(doc?.body?.conceptReview?.bench, readText));
+    }
   }
   if (rec.artifact === 'website-concept-pictures') {
     out.push(...conceptProblems(doc?.body?.concepts),
+      ...pagePictureProblems(doc?.body?.pictures),
       ...chosenProblems(doc?.body));
   }
   return out;

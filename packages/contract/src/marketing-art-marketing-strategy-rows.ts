@@ -73,6 +73,14 @@ export const MarketingStrategyAudience = marketingSection({
     reason: text(1, 300),
   })),
   positioningStatement: marketingProse(600),
+  /** For a landing page the strategy gives a SET to lead with, never one
+   * belief for every concept (LEDGER 4ll): several beliefs, each with the
+   * moment it lands and its proof. */
+  landingLeads: marketingTable(z.strictObject({
+    belief: text(1, 200),
+    moment: text(1, 200),
+    proof: text(1, 200),
+  }), { min: 2 }).optional(),
   messageHierarchy: marketingTable(z.strictObject({
     level: text(1, 60),
     message: text(1, 200),

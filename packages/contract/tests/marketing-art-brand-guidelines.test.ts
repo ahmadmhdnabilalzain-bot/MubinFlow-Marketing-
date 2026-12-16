@@ -28,3 +28,11 @@ describe("brand-guidelines", () => {
     expect(path(p, value)).toBe(p);
   });
 });
+
+describe("the approved line is a candidate (LEDGER 4ll)", () => {
+  const p = "body.purposeAndPersonality.positioningLineUse";
+  it("may be marked a candidate, never a rule", () => {
+    expect(path(p, "candidate")).toBe("");
+    expect(path(p, "verbatim")).toBe(p);
+  });
+});

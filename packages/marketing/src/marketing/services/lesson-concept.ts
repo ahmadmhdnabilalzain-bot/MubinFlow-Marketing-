@@ -19,11 +19,11 @@ import { marketingLessonKey, type MarketingLessonStore }
 const ART = "website-concept";
 const WRITER = "creative-director";
 
-/** Why a concept failed: a failed sector check is a rule, a lack of fit
- * is the brief. */
+/** Why a concept failed: one the client or owner dropped is taste; one
+ * the creative director returned is the brief. A sector rule is no ground
+ * at the idea stage (LEDGER 4ll). */
 const groundOf = (c: MarketingWrittenConcept) =>
-  c.status === "dropped" ? "taste" as const
-    : c.sectorCheck.passed ? "brief" as const : "rule" as const;
+  c.status === "dropped" ? "taste" as const : "brief" as const;
 
 const quotesOf = (c: MarketingWrittenConcept,
   comments: readonly MarketingConceptComment[]) => [
@@ -41,6 +41,29 @@ export const marketingLessonConcepts = (
   comments: readonly MarketingConceptComment[]) => list.filter((c) =>
   c.status !== "approved"
   || comments.some((m) => m.concept === c.id && m.status !== "open"));
+
+/** The owner drops concepts after seeing the five (LEDGER 4ld, 4lb):
+ * each named concept stays in the record as `dropped`, with the owner's
+ * reason, and the owner's comment is recorded so the lesson carries it.
+ * Nothing is deleted. A concept that is not in the list is an error. */
+export function marketingOwnerDrop(
+  list: readonly MarketingWrittenConcept[],
+  comments: readonly MarketingConceptComment[],
+  ids: readonly string[], reason: string) {
+  const missing = ids.filter((id) => !list.some((c) => c.id === id));
+  if (missing.length > 0) {
+    throw new Error(`not concepts of this job: ${missing.join(", ")}`);
+  }
+  if (reason.trim() === "") throw new Error("the owner's reason is needed");
+  const why = reason.slice(0, 300);
+  return {
+    list: list.map((c) => ids.includes(c.id)
+      ? { ...c, status: "dropped" as const, rejectedWhy: why } : c),
+    comments: [...comments, ...ids.map((id) => ({ concept: id,
+      by: "owner" as const, point: why, status: "done" as const,
+      answer: "Dropped; the concept stays in the record." }))],
+  };
+}
 
 /** Files a lesson candidate for each concept that teaches something, or
  * adds to the open one under the same key. Returns the lessons proposed

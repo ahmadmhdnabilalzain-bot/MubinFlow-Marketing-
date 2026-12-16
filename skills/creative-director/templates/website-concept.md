@@ -1,11 +1,14 @@
 # Template: website-concept
 
-The concept of a whole website: the idea, the page map, the look, the
-tone and the 3D direction. The marketing strategist reads it for the
-fit to the client's business; the creative director signs it off; the
-client approves the idea, page map and tone before copy starts;
-the picture look is the creative director's choice in
-`website-concept-pictures`, not the client's. Length: three to five
+The concept of a whole website: five landing-page designs, then, from
+the chosen one, the page map, the look, the tone and the 3D direction.
+Each landing concept is a whole page design (`LEDGER.md` 4lj, 4ll): it
+is written from the signed strategy and brand, before any route is
+fixed. The marketing strategist reads it for the fit to the client's
+business; the creative director signs it off; the client approves the
+idea, page map and tone before copy starts; the picture look is the
+creative director's choice in `website-concept-pictures`, not the
+client's. Length: three to five
 pages. Each field line says what a senior fills in; write "Not known:"
 and how it will be found where a fact is missing, or "Not applicable:"
 and why.
@@ -19,7 +22,7 @@ and why.
 - Status: draft | in review | changes requested | signed off | released |
   superseded
 - Built from: `website-brief` v<n>, `brand-guidelines` v<n>,
-  `creative-direction` v<n>
+  `marketing-strategy` v<n>
 - Sign-off: `creative-director`, YYYY-MM-DD
 - Client approval: name and role, YYYY-MM-DD, where the proof is
 - Release: who, YYYY-MM-DD, level <n>, standing release name
@@ -31,13 +34,17 @@ Swap test: the result, in one sentence.
 
 ## Business
 Sector: the client's sector, and its file in the pack.
-Software: yes or no. For a software business at least three of the five
-approved concepts show the real product.
+Software: yes or no. No concept is refused for showing or not showing
+the product at the idea stage; the hero judgement runs on the chosen
+design (see `website-concept-pictures`).
 Reaction wanted: the business read's "reaction wanted", in one line.
 
 ## Sources read
-The concept writer reads, and cites, all three before writing:
-`marketing-strategy`, `creative-direction` and `product-screen-inventory`.
+The concept writer reads, and cites, all four before writing:
+`marketing-strategy`, `brand-guidelines`, `website-brief` and
+`product-screen-inventory`. The strategy and the brand give a set to lead
+with (several beliefs and moments); none gives one headline, belief or
+screen that every concept must use.
 | Source | Cited |
 |--------|-------|
 
@@ -50,17 +57,27 @@ or return becomes a lesson candidate; it waits for the named role to
 approve it, and the rejected concept stays in the record.
 
 ## Landing concepts
-At least eight written, reviewed one by one, until five are approved
-(`LEDGER.md` 4kz). Each concept: id; status (approved | rejected |
-dropped by the client); the picture prompt it would be made from; a
-central idea, a device, a composition and a world (no two approved share
-an idea, a device or a composition; a medium or a world may repeat); the
-sector file and whether it passed its checks (for software,
-`sector-technology.md`'s seven); fit, signed by `creative-director`;
-product-led or not and how the screen is placed (by an edit or in code,
-never invented by the picture model, sample data labelled as example);
-for a rejected concept, why. A rejected concept stays in the record. The
-`generation-specialist` makes pictures only after five are approved.
+At least eight written once the set is whole, reviewed one by one, until
+five are approved (`LEDGER.md` 4kz). A stored round may hold fewer than
+five approved; five are needed to wait for the owner's go. Each concept
+is a whole page design: id; status (approved | rejected | dropped); the
+central idea; the message (what it says about the business); the
+headline; the lead belief; the strategy statement it carries (S1 ...);
+the look and feel; the layout and section order (a list); the type
+(families and scale); the palette (HEX); the hero treatment; how the
+suite is shown (the live products and the coming ones, by name, and how);
+how the product and our real work are shown, and the screens it uses; what
+moves; and one picture prompt aimed at the full landing page. No two
+approved share a headline, message, lead belief or hero treatment (nor say
+them in other words), nor the same layout order with the same palette; no
+screen is in more than two; the five carry at least three statements.
+Fit is signed by `creative-director`. At this stage only fixed facts are
+checked (true product names and status, UAE only, no claims, no "AI" in
+page copy) and the suite; build rules (a real screen, the swap test,
+stock looks, a sector file's hero judgement) are run on the chosen design
+and its pictures, not on the idea. For a rejected concept, why. A rejected
+concept stays in the record. The `generation-specialist` makes pictures
+only after five are approved.
 
 ## Concept comments
 Every point of `creative-director` on a concept, and the answer: done, or
@@ -69,6 +86,7 @@ refused with a reason. An approved concept has no comment open.
 |---------|-------|--------|--------|
 
 ## Page map
+Written from the chosen concept, after it is chosen.
 | Page | Purpose | Main sections | Languages | Visitor action |
 |---|---|---|---|---|
 One row per page; languages: en, ar or both; the action is the one thing

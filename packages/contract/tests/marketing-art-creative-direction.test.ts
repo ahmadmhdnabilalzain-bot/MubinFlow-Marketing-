@@ -30,3 +30,29 @@ describe("creative-direction", () => {
     expect(path(p, value)).toBe(p);
   });
 });
+
+describe("the direction's headline is advisory (LEDGER 4ku)", () => {
+  it("accepts a headline marked advisory", () => {
+    expect(firstIssuePath(MarketingCreativeDirection,
+      withPath(good, "body.theIdea.headlineBinding", "advisory")))
+      .toBe("");
+  });
+  it.each(["fixed", "required", "every-concept"])(
+    "refuses a headline that binds the concepts (%s)", (v) => {
+      expect(path("body.theIdea.headlineBinding", v))
+        .toBe("body.theIdea.headlineBinding");
+    });
+});
+
+describe("the direction fixes no words for the concepts (LEDGER 4ll)", () => {
+  it.each(["The headline as written on every page", "Real unaltered "
+    + "screens only", "Quote the line verbatim"])(
+    "refuses a fixed row: %s", (row) => {
+      expect(path("body.fixedAndFlexible.fixed.0", row))
+        .toBe("body.fixedAndFlexible.fixed.0");
+    });
+  it("lets a fixed row name a colour or a logo", () => {
+    expect(path("body.fixedAndFlexible.fixed.0",
+      "The logo and its clear space")).toBe("");
+  });
+});

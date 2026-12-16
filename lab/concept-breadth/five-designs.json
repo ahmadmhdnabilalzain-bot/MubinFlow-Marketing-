@@ -1,0 +1,442 @@
+{
+  "body": {
+    "landingConcepts": [
+      {
+        "id": "one-company",
+        "centralIdea": "A single long page built as a tower of floors, one per sector",
+        "headline": "One company, a family of systems",
+        "message": "MubinFlow is a family of systems for UAE sectors",
+        "leadBelief": "A business can start with one system and add the rest",
+        "statement": "S1",
+        "lookAndFeel": "Tall, calm, architectural",
+        "layout": [
+          "Hero tower",
+          "Marketing floor",
+          "Insurance floor",
+          "Coming floors",
+          "Company"
+        ],
+        "palette": [
+          "0E2A47",
+          "F2B544",
+          "F5F1E8"
+        ],
+        "type": {
+          "families": "Inter and Noto Naskh Arabic",
+          "scale": "display 72, body 18"
+        },
+        "heroTreatment": "A cutaway tower, two floors lit, six floors dark",
+        "suite": {
+          "live": [
+            "Marketing",
+            "Insurance Brokers"
+          ],
+          "coming": [
+            "Projects Management",
+            "Legal",
+            "F&B",
+            "Event Management",
+            "Facilities Management",
+            "Factories"
+          ],
+          "how": "Each sector is a floor; the lit floors are live"
+        },
+        "productAndWork": "Real screens and real posts, placed whole.",
+        "screenIds": [
+          "marketing-work",
+          "insurance-renewals"
+        ],
+        "motion": "Floors light up as you scroll",
+        "pagePicture": {
+          "target": "full landing page",
+          "prompt": "The whole landing page, A single long page built as a tower of floors, one per sector"
+        },
+        "status": "approved",
+        "fit": "fit",
+        "fitBy": "creative-director"
+      },
+      {
+        "id": "approval-desk",
+        "centralIdea": "The page is one long desk with pieces arriving to be signed",
+        "headline": "A desk where your approval is the last step",
+        "message": "Everything you see here waits for your word",
+        "leadBelief": "You decide before anything goes out",
+        "statement": "S6",
+        "lookAndFeel": "Warm paper, ink, one yellow mark",
+        "layout": [
+          "Desk hero",
+          "Waiting pieces",
+          "Your change",
+          "Insurance desk",
+          "Soon"
+        ],
+        "palette": [
+          "1B1B1B",
+          "FFD23F",
+          "FAF6EE"
+        ],
+        "type": {
+          "families": "Fraunces and Noto Kufi Arabic",
+          "scale": "display 88, body 17"
+        },
+        "heroTreatment": "A desk edge with three pieces waiting for a hand",
+        "suite": {
+          "live": [
+            "Marketing",
+            "Insurance Brokers"
+          ],
+          "coming": [
+            "Projects Management",
+            "Legal",
+            "F&B",
+            "Event Management",
+            "Facilities Management",
+            "Factories"
+          ],
+          "how": "Two live desks; six empty desks with names"
+        },
+        "productAndWork": "Real screens and real posts, placed whole.",
+        "screenIds": [
+          "client-waiting-card"
+        ],
+        "motion": "Pieces slide in and stack",
+        "pagePicture": {
+          "target": "full landing page",
+          "prompt": "The whole landing page, The page is one long desk with pieces arriving to be signed"
+        },
+        "status": "approved",
+        "fit": "fit",
+        "fitBy": "creative-director"
+      },
+      {
+        "id": "bilingual-page",
+        "centralIdea": "The page splits down the middle and mirrors as you scroll",
+        "headline": "One page, two languages, side by side",
+        "message": "Arabic and English are equal on every screen",
+        "leadBelief": "Arabic is written first, not translated",
+        "statement": "S2",
+        "lookAndFeel": "Bright, graphic, bold type",
+        "layout": [
+          "Split hero",
+          "Arabic first",
+          "English first",
+          "Both live",
+          "Coming"
+        ],
+        "palette": [
+          "0F5C4B",
+          "F7EFE0",
+          "D9472B"
+        ],
+        "type": {
+          "families": "Inter and Noto Naskh Arabic",
+          "scale": "display 72, body 18"
+        },
+        "heroTreatment": "A page that flips from right to left on a hinge",
+        "suite": {
+          "live": [
+            "Marketing",
+            "Insurance Brokers"
+          ],
+          "coming": [
+            "Projects Management",
+            "Legal",
+            "F&B",
+            "Event Management",
+            "Facilities Management",
+            "Factories"
+          ],
+          "how": "Both live systems appear in both languages"
+        },
+        "productAndWork": "Real screens and real posts, placed whole.",
+        "screenIds": [
+          "piece-ar",
+          "piece-en"
+        ],
+        "motion": "The whole layout mirrors on a toggle",
+        "pagePicture": {
+          "target": "full landing page",
+          "prompt": "The whole landing page, The page splits down the middle and mirrors as you scroll"
+        },
+        "status": "approved",
+        "fit": "fit",
+        "fitBy": "creative-director"
+      },
+      {
+        "id": "work-wall",
+        "centralIdea": "A masonry wall of real finished pieces that opens into systems",
+        "headline": "A wall of real work",
+        "message": "Posts, ads and sites made with MubinFlow, shown as made",
+        "leadBelief": "What we make is the proof",
+        "statement": "S5",
+        "lookAndFeel": "Dense, bright, editorial",
+        "layout": [
+          "Wall hero",
+          "Posts",
+          "Ads",
+          "Sites",
+          "Insurance",
+          "Coming"
+        ],
+        "palette": [
+          "FFFFFF",
+          "2E3A59",
+          "FF6B6B"
+        ],
+        "type": {
+          "families": "Fraunces and Noto Kufi Arabic",
+          "scale": "display 88, body 17"
+        },
+        "heroTreatment": "A wall of finished pieces, each a doorway",
+        "suite": {
+          "live": [
+            "Marketing",
+            "Insurance Brokers"
+          ],
+          "coming": [
+            "Projects Management",
+            "Legal",
+            "F&B",
+            "Event Management",
+            "Facilities Management",
+            "Factories"
+          ],
+          "how": "The wall ends in two live doors and six covered ones"
+        },
+        "productAndWork": "Real screens and real posts, placed whole.",
+        "screenIds": [
+          "real-post",
+          "real-ad"
+        ],
+        "motion": "Pieces tilt toward the cursor",
+        "pagePicture": {
+          "target": "full landing page",
+          "prompt": "The whole landing page, A masonry wall of real finished pieces that opens into systems"
+        },
+        "status": "approved",
+        "fit": "fit",
+        "fitBy": "creative-director"
+      },
+      {
+        "id": "one-ledger",
+        "centralIdea": "A ledger page that gains a column for each new system",
+        "headline": "One ledger for the whole business",
+        "message": "Every sector writes to the same book",
+        "leadBelief": "Growing never splits your records",
+        "statement": "S3",
+        "lookAndFeel": "Quiet, ruled, numbers first",
+        "layout": [
+          "Ledger hero",
+          "Columns",
+          "Marketing column",
+          "Insurance column",
+          "Next columns"
+        ],
+        "palette": [
+          "F4EFE6",
+          "4A2C2A",
+          "C58B3C"
+        ],
+        "type": {
+          "families": "Inter and Noto Naskh Arabic",
+          "scale": "display 72, body 18"
+        },
+        "heroTreatment": "An open ledger with two columns filled and six ruled",
+        "suite": {
+          "live": [
+            "Marketing",
+            "Insurance Brokers"
+          ],
+          "coming": [
+            "Projects Management",
+            "Legal",
+            "F&B",
+            "Event Management",
+            "Facilities Management",
+            "Factories"
+          ],
+          "how": "Two filled columns, six ruled and named"
+        },
+        "productAndWork": "Real screens and real posts, placed whole.",
+        "screenIds": [
+          "insurance-renewals"
+        ],
+        "motion": "New columns slide in from the edge",
+        "pagePicture": {
+          "target": "full landing page",
+          "prompt": "The whole landing page, A ledger page that gains a column for each new system"
+        },
+        "status": "approved",
+        "fit": "fit",
+        "fitBy": "creative-director"
+      },
+      {
+        "id": "glass-monolith",
+        "centralIdea": "A glass monolith",
+        "headline": "A glass monolith",
+        "message": "A monolith of glass",
+        "leadBelief": "Glass is the future",
+        "statement": "S1",
+        "lookAndFeel": "Dark glass",
+        "layout": [
+          "Hero",
+          "Monolith",
+          "End"
+        ],
+        "palette": [
+          "111111",
+          "EEEEEE"
+        ],
+        "type": {
+          "families": "Fraunces and Noto Kufi Arabic",
+          "scale": "display 88, body 17"
+        },
+        "heroTreatment": "A glass monolith in fog",
+        "suite": {
+          "live": [
+            "Marketing",
+            "Insurance Brokers"
+          ],
+          "coming": [
+            "Projects Management",
+            "Legal",
+            "F&B",
+            "Event Management",
+            "Facilities Management",
+            "Factories"
+          ],
+          "how": "One slab"
+        },
+        "productAndWork": "Real screens and real posts, placed whole.",
+        "screenIds": [],
+        "motion": "None",
+        "pagePicture": {
+          "target": "full landing page",
+          "prompt": "The whole landing page, A glass monolith"
+        },
+        "status": "rejected",
+        "fit": "not fit",
+        "fitBy": "creative-director",
+        "rejectedWhy": "Not chosen: the set already has a tower."
+      },
+      {
+        "id": "orb-core",
+        "centralIdea": "A glowing orb",
+        "headline": "A glowing orb",
+        "message": "An orb of light",
+        "leadBelief": "The core powers everything",
+        "statement": "S3",
+        "lookAndFeel": "Dark glow",
+        "layout": [
+          "Hero",
+          "Orb",
+          "End"
+        ],
+        "palette": [
+          "0A0A12",
+          "7B5CFF"
+        ],
+        "type": {
+          "families": "Inter and Noto Naskh Arabic",
+          "scale": "display 72, body 18"
+        },
+        "heroTreatment": "An orb of light in a dark room",
+        "suite": {
+          "live": [
+            "Marketing",
+            "Insurance Brokers"
+          ],
+          "coming": [
+            "Projects Management",
+            "Legal",
+            "F&B",
+            "Event Management",
+            "Facilities Management",
+            "Factories"
+          ],
+          "how": "One orb"
+        },
+        "productAndWork": "Real screens and real posts, placed whole.",
+        "screenIds": [],
+        "motion": "Pulse",
+        "pagePicture": {
+          "target": "full landing page",
+          "prompt": "The whole landing page, A glowing orb"
+        },
+        "status": "rejected",
+        "fit": "not fit",
+        "fitBy": "creative-director",
+        "rejectedWhy": "Not chosen: close to the tower in feel."
+      },
+      {
+        "id": "floating-cards",
+        "centralIdea": "Floating cards",
+        "headline": "Floating cards",
+        "message": "Cards in the air",
+        "leadBelief": "Cards show the work",
+        "statement": "S5",
+        "lookAndFeel": "Pale float",
+        "layout": [
+          "Hero",
+          "Cards",
+          "End"
+        ],
+        "palette": [
+          "F0F0F5",
+          "334455"
+        ],
+        "type": {
+          "families": "Fraunces and Noto Kufi Arabic",
+          "scale": "display 88, body 17"
+        },
+        "heroTreatment": "Cards floating in space",
+        "suite": {
+          "live": [
+            "Marketing",
+            "Insurance Brokers"
+          ],
+          "coming": [
+            "Projects Management",
+            "Legal",
+            "F&B",
+            "Event Management",
+            "Facilities Management",
+            "Factories"
+          ],
+          "how": "Cards in the air"
+        },
+        "productAndWork": "Real screens and real posts, placed whole.",
+        "screenIds": [],
+        "motion": "Drift",
+        "pagePicture": {
+          "target": "full landing page",
+          "prompt": "The whole landing page, Floating cards"
+        },
+        "status": "rejected",
+        "fit": "not fit",
+        "fitBy": "creative-director",
+        "rejectedWhy": "Not chosen: the work wall shows the work better."
+      }
+    ],
+    "conceptComments": [],
+    "sourcesRead": [
+      {
+        "source": "marketing-strategy"
+      },
+      {
+        "source": "brand-guidelines"
+      },
+      {
+        "source": "website-brief"
+      },
+      {
+        "source": "product-screen-inventory"
+      }
+    ],
+    "conceptReview": {
+      "job": "agency-only",
+      "awaitingGo": true,
+      "bench": "lab/concept-breadth/bench-fixture.json"
+    }
+  }
+}

@@ -20,3 +20,19 @@ describe("website-brief", () => {
     expect(path(p, value)).toBe(p);
   });
 });
+
+describe("the brief fixes no headline (LEDGER 4ku)", () => {
+  it.each(["body.headline", "body.pages.0.headline",
+    "body.limits.requiredHeadline"])("refuses a headline at %s", (p) => {
+    expect(path(p, "You approve every piece.")).toBeTruthy();
+  });
+});
+
+describe("the brief pins no wording for the concepts (LEDGER 4ll)", () => {
+  it.each(["Headline set by the brief", "Use the brand line VERBATIM",
+    "Screens as written, unaltered"])("refuses an out-of-scope row: %s",
+    (row) => {
+      expect(path("body.limits.outOfScope.0", row))
+        .toBe("body.limits.outOfScope.0");
+    });
+});

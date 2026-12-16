@@ -51,6 +51,9 @@ bridge per scenario. At most three objectives.
 ## Audience and positioning
 - Target segments and excluded segments, each excluded one with a reason.
 - Positioning statement: target, frame, benefit and proof in one line.
+- Landing leads (for a website): a set of at least two beliefs, each with
+  the moment it lands and its proof. The concepts choose from the set;
+  no one belief is fixed for every concept.
 - Message hierarchy table: Level | Message | Proof. Levels: promise,
   reason 1 to 3, call to action per journey stage.
 - Language approach: Arabic, English and others, per segment.

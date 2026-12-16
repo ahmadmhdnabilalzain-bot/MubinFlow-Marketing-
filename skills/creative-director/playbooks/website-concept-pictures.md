@@ -15,12 +15,14 @@ public sees at launch still go to the owner.
 ## Inputs
 
 The signed chain: `client-brief`, `research-dossier`, `marketing-strategy`,
-`brand-guidelines`, `creative-direction`, `assessment-website`,
-`website-brief`. No concept and no picture starts without it, ours
-included. The concept writer reads, and cites in `website-concept`, the
-`marketing-strategy`, the `creative-direction` and the
-`product-screen-inventory`, and the sector file of the pack (for
-software, [sector-technology](../frameworks/sector-technology.md)).
+`brand-guidelines`, `assessment-website`, `website-brief`. No concept and
+no picture starts without it, ours included. `creative-direction` is not
+in it: for a website it follows the chosen concept (`LEDGER.md` 4ll). The
+concept writer reads, and cites in `website-concept`, the
+`marketing-strategy`, the `brand-guidelines`, the `website-brief` and the
+`product-screen-inventory`. The sector file of the pack (for software,
+[sector-technology](../frameworks/sector-technology.md)) is for the review
+of the chosen design, not the idea.
 
 The concept writer is also shown, at the start of the task, this client's
 approved lessons (the host's learning loop, `LEDGER.md` 4dt, 4lb) and
@@ -31,11 +33,13 @@ from the job record.
 
 ## Steps
 
-1. **Fit before difference.** Each concept records its sector file and
-   passes its checks (for software, the seven of sector-technology) and
-   the business read's "reaction wanted". You sign fit per concept. A
-   concept with no sector check, or a failed one, is refused. Beauty
-   that hides the product has failed.
+1. **Fit, at the idea stage.** Each concept is a whole landing-page
+   design that fits the business read's "reaction wanted" and shows the
+   suite. You sign fit per concept. Only fixed facts are checked on an
+   idea: true product names and status, UAE only, no claims, no "AI" in
+   page copy. Glass, orbs, monoliths and floating cards are allowed here;
+   the sector file's hero judgement and the stock-look list run on the
+   chosen design and its pictures (step 6), not before.
 2. **The loop, before any picture.** The writer writes at least eight
    concepts. You review each: every point you raise is answered in the
    next version, done or refused with a reason; an unanswered point
@@ -54,15 +58,15 @@ from the job record.
    never sees or approves a concept: your approval of the five is final
    and generation follows it. The client then sees the five pictures and
    selects from them; a picture the client turns down feeds the lessons.
-3. **Distinct means a different idea, device and composition.** A
-   medium or a world may repeat; making every concept use its own medium
-   leaves room for one right answer. Never five outfits for one idea.
-4. **The product stays.** For a software business at least three of the
-   five show the real product: screens built from our own UI, or a
-   faithful render, sample data labelled as example. The picture model
-   makes the world around the screens; the screen is placed by an edit or
-   in code, never invented by the model. A concept that drops the product
-   for a metaphor needs a reason in the record.
+3. **Distinct means a different whole design.** The five differ in
+   headline, message, lead belief, hero treatment, and layout and section
+   order with palette, not only in wording. Never five outfits for one
+   idea.
+4. **The product and our work are shown, as the concept chooses.** Each
+   concept says how it shows the product and our real work. The build
+   rules (a real screen, sample data labelled as example, a screen placed
+   by an edit or in code, never invented by the model) are applied to the
+   chosen design and its pictures.
 5. **No drafts on client work.** The concept loop above is the cheap
    filter (`LEDGER.md` 4db): no draft or low-tier pass is made. Each
    approved concept gets one picture at the plan's size, and a client sees
