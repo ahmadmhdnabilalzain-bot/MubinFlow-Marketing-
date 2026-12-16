@@ -12,6 +12,12 @@
 //     output, LEDGER 4lm) or, for our own site (--job agency-only)
 //     only, --stand-in-brief <file> (the recorded stand-in for the
 //     chat); neither: refused
+//     [--brand existing|none --brand-file source.json --guidelines yes
+//     --logo-order id]   (LEDGER 4lu: the signed intake's brandSource;
+//     with none, a linked logo order is recorded and the job waits)
+//   node tools/visual-flow.mjs logo <order.json> <logo.json>
+//     (the logo job delivered and approved by the client)
+//   node tools/visual-flow.mjs next <order.json>
 //   node tools/visual-flow.mjs step <order.json> <record.json>
 //     [--doc <document.json>]
 //   node tools/visual-flow.mjs pick <order.json> <pick.json>
@@ -41,6 +47,10 @@ import { intakeProblems, intakeRecord } from './lib/intake-gate.mjs';
 import { judgementProblems } from './gemini-review.mjs';
 import { benchProblems } from './lib/concept-bench.mjs';
 import { readMark } from './lib/watermark.mjs';
+import {
+  brandKept, brandStartProblems, designBrandProblems, logoJobProblems,
+  nextStep, sourceShapeProblems,
+} from './lib/brand-source.mjs';
 import {
   councilProblems, designBuildProblems, heldNeeds, motionChoiceProblems,
   onlyWhenProblems, orderIsPaid, payProblems, shortlistOf,
@@ -76,6 +86,7 @@ export function refusals(order, rec, doc, needs, producer, row) {
     ...(rec.artifact === 'council-record' ? []
       : chainProblems(rec.artifact, order.signed, order.scenario)),
     ...onlyWhenProblems(rec.artifact, row, order),
+    ...brandStartProblems(rec.artifact, row, order),
     ...(rec.artifact === 'council-record'
       ? councilProblems(doc?.body) : []),
     ...designBuildProblems(rec.artifact, rec, order),
@@ -90,11 +101,15 @@ export function refusals(order, rec, doc, needs, producer, row) {
   out.push(...doneProblems(rec));
   if (rec.artifact === 'website-concept') {
     out.push(...conceptLoopProblems(doc?.body, { whole: true,
-      job: order.job }), ...citeProblems(doc?.body, order.signed),
+      job: order.job, brand: brandKept(order) }),
+    ...citeProblems(doc?.body, order.signed),
     ...conceptReviewProblems(doc?.body, order.job, awaiting));
     if (order.job === 'agency-only') {
       out.push(...benchProblems(doc?.body?.conceptReview?.bench, readText));
     }
+  }
+  if (rec.artifact === 'website-design') {
+    out.push(...designBrandProblems(doc?.body, brandKept(order)));
   }
   if (rec.artifact === 'website-concept-pictures') {
     out.push(...conceptProblems(doc?.body?.concepts),
@@ -114,6 +129,18 @@ function needsOf(step, order) {
     producer: made?.producer };
 }
 
+function brandOf(opts) {
+  if (!opts.brand) return {};
+  const file = opts['brand-file'];
+  const src = opts.brand === 'none' ? { kind: 'none' }
+    : file ? read(file) : { kind: opts.brand };
+  const bad = sourceShapeProblems(src);
+  if (bad.length > 0) throw new Error(bad.join('; '));
+  return { brand: src, guidelinesOrdered: opts.guidelines === 'yes',
+    logoOrder: src.kind === 'none' ? { id: opts['logo-order']
+      ?? 'logo-order-linked', status: 'waiting' } : undefined };
+}
+
 function init(file, opts) {
   const intake = { intake: opts.intake,
     standIn: opts['stand-in-brief'] ?? opts['stand-in'],
@@ -124,7 +151,7 @@ function init(file, opts) {
     process.exitCode = 1;
     return;
   }
-  write(file, { client: opts.client ?? 'fictional', signed:
+  write(file, { ...brandOf(opts), client: opts.client ?? 'fictional', signed:
     (opts.signed ?? '').split(',').filter(Boolean),
     orderId: opts['order-id'] ?? `${opts.client ?? 'fictional'}-site`,
     payments: [],
@@ -170,6 +197,23 @@ function step(file, recFile, opts) {
   }
   write(file, order);
   console.log(`RECORDED ${rec.artifact} ${rec.kind} by ${rec.role}`);
+}
+
+function logo(file, recFile) {
+  const order = read(file);
+  const rec = read(recFile);
+  const bad = logoJobProblems(rec, order);
+  if (bad.length > 0) {
+    for (const b of bad) console.log(`REFUSED ${b}`);
+    process.exitCode = 1;
+    return;
+  }
+  order.logoJob = { delivered: true, approved: true, file: rec.file,
+    colours: rec.colours, approvedBy: rec.approvedBy };
+  order.logoOrder = { ...order.logoOrder, status: 'delivered' };
+  order.signed = [...new Set([...order.signed, 'logo-routes'])];
+  write(file, order);
+  console.log(`RECORDED the approved logo ${rec.file}`);
 }
 
 function pick(file, pickFile) {
@@ -250,12 +294,14 @@ async function send(file, picture, opts) {
 async function main(argv) {
   const [cmd, file, rec, ...rest] = argv;
   const opts = {};
-  const args = ['init', 'paid'].includes(cmd) ? [rec, ...rest] : rest;
+  const args = ['init', 'paid', 'next'].includes(cmd) ? [rec, ...rest] : rest;
   for (let i = 0; i < args.length; i += 2) {
     if (args[i]?.startsWith('--')) opts[args[i].slice(2)] = args[i + 1];
   }
   if (cmd === 'init') init(file, opts);
   else if (cmd === 'step') step(file, rec, opts);
+  else if (cmd === 'logo') logo(file, rec);
+  else if (cmd === 'next') console.log(JSON.stringify(nextStep(read(file))));
   else if (cmd === 'pick') pick(file, rec);
   else if (cmd === 'motion') motion(file, rec);
   else if (cmd === 'build') build(file, rec);

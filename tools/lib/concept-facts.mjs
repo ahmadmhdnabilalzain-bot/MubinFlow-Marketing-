@@ -69,3 +69,7 @@ export function factProblems(c) {
   }
   return out;
 }
+
+/** Why a concept changes the client's brand (LEDGER 4lu): it carries
+ * the recorded logo and keeps every brand colour in its palette. */
+export { conceptBrandProblems as brandProblems } from './brand-source.mjs';

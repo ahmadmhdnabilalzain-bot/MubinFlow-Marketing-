@@ -59,6 +59,9 @@ export function marketingConditions(input: MarketingConditionsInput):
 const JobFacts = z.object({
   scenario: z.enum(["new", "upgrade"]).optional(),
   motion: z.enum(["static", "3d", "animated"]).optional(),
+  brand: z.enum(["existing", "none"]).optional(),
+  brandConfirmed: z.boolean().optional(),
+  brandGuidelinesOrdered: z.boolean().optional(),
 });
 
 /** What the website job itself says (LEDGER 4lm, 4lo): whether it
@@ -66,6 +69,12 @@ const JobFacts = z.object({
 export type MarketingJobFacts = {
   scenario?: "new" | "upgrade";
   motion?: "static" | "3d" | "animated";
+  /** The signed intake's brand source (LEDGER 4lu): an existing brand
+   * (and whether the client confirmed it) or none; and whether the
+   * order includes a brand-guidelines document. */
+  brand?: "existing" | "none";
+  brandConfirmed?: boolean;
+  brandGuidelinesOrdered?: boolean;
 };
 
 /** The facts of a client that conditions read, from its languages, how
@@ -79,7 +88,12 @@ export function marketingClientFacts(languages: readonly string[],
     ...(cameBy === "proposal" ? ["came-by-proposal"] : []),
     ...(f.scenario === "upgrade" ? ["site-is-upgrade"] : []),
     ...(f.motion === "3d" || f.motion === "animated"
-      ? ["motion-is-moving"] : [])];
+      ? ["motion-is-moving"] : []),
+    ...(f.brand === "existing" && f.brandConfirmed === true
+      ? ["brand-is-existing"] : []),
+    ...(f.brand === "none" ? ["brand-is-none"] : []),
+    ...(f.brandGuidelinesOrdered === true
+      ? ["brand-guidelines-ordered"] : [])];
 }
 
 /** Services sold as a route of their own, not part of the marketing

@@ -8,6 +8,8 @@ import {
 import { marketingArtifact } from "./marketing-envelope";
 import { requireBuiltFrom } from "./marketing-attention-case";
 import { MarketingStepId } from "./marketing-product-ids";
+import { MarketingBrandKept, marketingDesignBrandProblems }
+  from "./marketing-brand-source";
 
 /** Who checks a page design before the creative director approves. */
 export const MARKETING_DESIGN_REVIEWERS = ["quality-reviewer",
@@ -39,6 +41,11 @@ const Approval = marketingSection({
 
 /** The body of the website design, one key per template section. */
 export const MarketingWebsiteDesignBody = z.strictObject({
+  /** The recorded logo and the brand colours the design carries, with
+   * the brand it must keep from the signed intake (LEDGER 4lu). */
+  brand: z.strictObject({ logo: text(1, 200),
+    colours: z.array(z.string().regex(/^[0-9A-F]{6}$/)).min(1).max(12),
+    kept: MarketingBrandKept.optional() }).optional(),
   pages: marketingTable(Page, { min: 1 }),
   checks: marketingTable(Check, { min: 2 }),
   approval: Approval,
@@ -77,6 +84,12 @@ export const MarketingWebsiteDesign = marketingArtifact(
   "website-design", MarketingWebsiteDesignBody,
 ).superRefine((doc, ctx) => {
   checkPages(doc.body, ctx);
+  const b = doc.body.brand;
+  if (b?.kept !== undefined) {
+    for (const m of marketingDesignBrandProblems(b, b.kept)) {
+      ctx.addIssue({ code: "custom", path: ["body", "brand"], message: m });
+    }
+  }
   requireBuiltFrom(doc, ctx, ["website-visuals", "website-copy"],
     "the website design");
   for (const k of ["clientApproval", "release"] as const) {
@@ -97,4 +110,4 @@ export const MARKETING_WEBSITE_DESIGN_SECTIONS = {
 } as const;
 
 /** Body keys that hold header facts and have no `## ` heading. */
-export const MARKETING_WEBSITE_DESIGN_HEADER = [] as const;
+export const MARKETING_WEBSITE_DESIGN_HEADER = ["brand"] as const;

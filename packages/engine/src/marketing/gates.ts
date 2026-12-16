@@ -17,6 +17,7 @@ import { MARKETING_TRIGGERED } from "./triggers";
 import type { OrderPayment } from "./pay-gate";
 import { marketingCited, marketingPayRefusal, marketingSkipRefusal }
   from "./gates-order";
+import { marketingBrandRefusal } from "./gates-brand";
 
 /** Every reason a start is refused. */
 export const MARKETING_GATE_CODES = [
@@ -27,6 +28,7 @@ export const MARKETING_GATE_CODES = [
   "needs-missing",
   "not-applicable",
   "unpaid",
+  "no-brand-source",
 ] as const;
 /** A reason a start is refused. */
 export type MarketingGateCode = (typeof MARKETING_GATE_CODES)[number];
@@ -387,14 +389,18 @@ function judge(
 ): MarketingStartResult {
   const skipped = marketingSkipRefusal(row, o);
   if (skipped !== null) return skipped;
-  const when = (row.needsWhen ?? []).filter((n) => inScope(n.artifact));
+  const unbranded = marketingBrandRefusal(row, o.conditions);
+  if (unbranded !== null) return unbranded;
+  const here = (n: MarketingNeed) => n.linked === true
+    || inScope(n.artifact);
+  const when = (row.needsWhen ?? []).filter(here);
   const held = (n: MarketingNeed) => n.whenId !== undefined
     && o.conditions.includes(n.whenId);
   const gates = [
     ...row.needs,
     ...(o.version === 2 ? (row.needsV2 ?? []) : []),
     ...when.filter(held),
-  ].filter((n) => inScope(n.artifact));
+  ].filter(here);
   const advice = when.filter((n) => !held(n));
   const missing = gates.flatMap((n) => unmet(n, live, o) ?? []);
   if (missing.length === 0) {
