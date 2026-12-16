@@ -1906,3 +1906,135 @@
 - supports: text pinned to headline 1, headline 2 or description 1
   always shows; on the Display Network headline 2 may not show; text
   that must be in every ad goes in headline 1 or description 1
+
+## S40101
+- title: Scrolling and Attention
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/scrolling-and-attention/
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: X
+- supports: in a 2018 eyetracking study (120 participants, over 130,000
+  fixations) people spent about 57 per cent of viewing time above the
+  fold and about 74 per cent in the first two screenfuls; the share
+  above the fold was 80 per cent in 2010; attention falls sharply
+  after the fold, and more than 42 per cent of viewing time fell in
+  the top fifth of general web pages
+
+## S40102
+- title: Cards: UI-Component Definition
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/cards-component/
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: X
+- supports: a card groups a few related pieces of information, gives a
+  summary with a link to the details, usually links from anywhere on
+  the card, and may carry a secondary action
+
+## S40103
+- title: Designing Empty States in Complex Applications: 3 Guidelines
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/empty-state-interface-design/
+- published: 2021-09-19
+- retrieved: 2026-12-16
+- tier: X
+- supports: an empty state should say system status, teach what the
+  space is for, and give a direct way to start the task; a false "no
+  records" shown while content still loads damages trust
+
+## S40104
+- title: URL structure best practices for Google Search
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/url-structure
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: use descriptive words in the audience's language in URLs;
+  percent-encode non-ASCII characters in links; separate words with
+  hyphens, not underscores; avoid long ID numbers
+
+## S40105
+- title: Link best practices for Google Search
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/links-crawlable
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: Google crawls links that are `a` elements with an `href`;
+  anchor text should be descriptive, concise and relevant; an image
+  link uses its alt text as anchor text
+
+## S40106
+- title: Google Images best practices (alt text and file names)
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/google-images
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: alt text is the most important image attribute; write
+  useful, information-rich alt text and do not stuff keywords; use
+  short descriptive file names; translate file names when images are
+  localised, keeping the URL encoding rules
+
+## S40107
+- title: An alt Decision Tree
+- publisher: W3C Web Accessibility Initiative
+- url: https://www.w3.org/WAI/tutorials/images/decision-tree/
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: choose alt text by the image's purpose in context:
+  informative, decorative (empty alt), functional (describe the
+  action), text in an image (repeat the text), complex (short alt
+  plus a long text)
+
+## S40108
+- title: Cookie banner (GOV.UK Design System component)
+- publisher: GOV.UK Design System
+- url: https://design-system.service.gov.uk/components/cookie-banner/
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: offer equal accept and reject buttons for non-essential
+  cookies; after the choice, show a confirmation with a hide button;
+  do not make the banner sticky so it cannot cover focused content;
+  not legal advice
+
+## S40109
+- title: Error message (GOV.UK Design System component)
+- publisher: GOV.UK Design System
+- url: https://design-system.service.gov.uk/components/error-message/
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: say what went wrong and how to fix it in plain, positive
+  language; be specific to the situation; do not use "please" because
+  it implies a choice; do not use an error for a problem the user
+  cannot fix
+
+## S40110
+- title: Content (UAE Design System guidelines)
+- publisher: Telecommunications and Digital Government Regulatory
+  Authority, UAE Design System
+- url: https://designsystem.gov.ae/guidelines/content
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: voice stays the same and tone adapts to the situation; we
+  and you; spell out acronyms once; keep contractions to a minimum;
+  avoid wit and idioms except widely known greetings; navigation
+  labels are formal or semi-formal and never mixed; avoid the word
+  "eservices"; the guidance is written for federal government sites
+
+## S40111
+- title: Actions and input (UAE Design System guidelines)
+- publisher: Telecommunications and Digital Government Regulatory
+  Authority, UAE Design System
+- url: https://designsystem.gov.ae/guidelines/actions
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: one solid primary button per view; repeated cards use
+  outline or link buttons; a button label states exactly what will
+  happen; priority is shown by appearance, not by colour

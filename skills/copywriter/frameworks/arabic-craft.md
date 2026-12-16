@@ -30,7 +30,9 @@ Arabic text in this pack is written for natural Gulf reading; items marked
 3. **The middle path** for most brands: light MSA with Gulf vocabulary
    and rhythm. Avoid forms tied to one community or city unless the
    brief names that audience in the UAE; the UAE audience is mixed, so
-   check the nationality mix in the brief.
+   check the nationality mix in the brief. Not for a website: website
+   Arabic is standard Arabic as a newspaper writes it, with no dialect
+   and no accent (ledger 4ke).
 4. **Rules about dialect**: a 2013 report said ad language had to be
    MSA or the local Emirati dialect, which the 2018 media guide I read
    does not repeat, so treat it as unverified [unverified]. A 2025
