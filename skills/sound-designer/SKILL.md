@@ -167,6 +167,9 @@ Frameworks:
   voice-over replaces one and the scenes, captions and cues must move.
 - [Effects vocabulary](frameworks/effects-vocabulary.md):
   read for effect types and prompts.
+  Meanings and brand packs (tap, success, swipe, logo in calm,
+  crisp, warm or bold) are there too; a person listens to tap,
+  success and logo before a pack reaches a client.
 - [Music and licensing](frameworks/music-and-licensing.md):
   read for music routes and rights.
 - [Beat grid and sync](frameworks/beat-grid-and-sync.md): read for tempo
