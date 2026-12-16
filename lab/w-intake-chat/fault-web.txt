@@ -1,0 +1,4 @@
+     × cannot be confirmed or handed over with a field empty 22ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/chat.test.ts > the chat page's hand-over gate > cannot be confirmed or handed over with a field empty
+      Tests  1 failed | 2 passed (3)

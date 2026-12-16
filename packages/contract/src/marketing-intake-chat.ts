@@ -1,0 +1,142 @@
+// The intake chat of a service order (LEDGER 4lm, 4lq, 4ls): a web
+// agency's discovery meeting held by an agent. The agent decides what
+// to ask and writes the draft brief in its own headings; the code
+// holds only gates: a tiny floor of facts the business cannot run
+// without, the site survey for an upgrade, a second agent's recorded
+// "enough" on the current brief, and the client's own confirmation.
+import { z } from "zod";
+import { MarketingClientId, marketingData } from "./marketing-product-ids";
+import { Timestamp } from "./primitives";
+
+/** The services a client may pick at sign-up. */
+export const MARKETING_SIGNUP_SERVICES = ["website"] as const;
+export const MarketingSignupService = z.enum(MARKETING_SIGNUP_SERVICES);
+export type MarketingSignupService = z.infer<typeof MarketingSignupService>;
+
+/** `upgrade`: the client has a site, which is surveyed. `new`: it has
+ * none; no survey, and the conversation differs (LEDGER 4ls). */
+export const MARKETING_INTAKE_SCENARIOS = ["upgrade", "new"] as const;
+export const MarketingIntakeScenario = z.enum(MARKETING_INTAKE_SCENARIOS);
+export type MarketingIntakeScenario = z.infer<typeof MarketingIntakeScenario>;
+
+/** The floor: facts the business cannot run without. The service is
+ * the order's. `site` is an address, or `none`. Nothing else is
+ * required by code. */
+export const MARKETING_INTAKE_FLOOR = ["contact", "language", "site"] as const;
+export type MarketingIntakeFloorField =
+  (typeof MARKETING_INTAKE_FLOOR)[number];
+
+/** The brand the client has (LEDGER 4lu). PLACEHOLDER: w-brand-source
+ * defines the real type in marketing-brand-source.ts; replace this one
+ * with it when that lands. `existing`: the logo, colours, fonts and
+ * tone are the client's, taken from uploads and its current site and
+ * confirmed by the client; we never change them. `none`: no logo, so
+ * the logo service comes first. */
+export const MarketingIntakeBrandSource = z.discriminatedUnion("source", [
+  z.strictObject({ source: z.literal("existing"),
+    logo: marketingData(200), colours: z.array(marketingData(40)).min(1),
+    fonts: z.array(marketingData(80)), tone: marketingData(300, 0),
+    confirmedByClient: z.literal(true) }),
+  z.strictObject({ source: z.literal("none"),
+    logoServiceExplained: z.literal(true) }),
+]);
+export type MarketingIntakeBrandSource =
+  z.infer<typeof MarketingIntakeBrandSource>;
+
+const At = z.strictObject({ value: marketingData(600), at: Timestamp });
+
+/** A fact of the client's own site, from the survey. */
+export const MarketingSiteFinding = z.strictObject({
+  id: marketingData(40), fact: marketingData(400) });
+export type MarketingSiteFinding = z.infer<typeof MarketingSiteFinding>;
+
+/** What the survey of the client's own site gave, kept short. */
+export const MarketingWebsiteStudy = z.discriminatedUnion("read", [
+  z.strictObject({
+    read: z.literal(true), address: marketingData(400), at: Timestamp,
+    pages: z.number().int().min(0), pagesRead: z.number().int().min(0),
+    languages: z.array(marketingData(12)),
+    byKind: z.array(z.strictObject({ kind: marketingData(20),
+      of: z.number().int().min(0), read: z.number().int().min(0) })),
+    homeTitle: marketingData(300, 0), homeWords: z.number().int().min(0),
+    homeHeadings: z.array(marketingData(200)).max(12),
+    linkedAccounts: z.number().int().min(0),
+    findings: z.array(MarketingSiteFinding) }),
+  z.strictObject({
+    read: z.literal(false), address: marketingData(400), at: Timestamp,
+    why: marketingData(400), findings: z.array(MarketingSiteFinding) }),
+]);
+export type MarketingWebsiteStudy = z.infer<typeof MarketingWebsiteStudy>;
+
+const Turn = z.strictObject({
+  from: z.enum(["agent", "client"]), text: marketingData(4000),
+  at: Timestamp });
+export type MarketingIntakeTurn = z.infer<typeof Turn>;
+
+/** A file the client handed over in the chat, read to text. */
+export const MarketingIntakeUpload = z.strictObject({
+  name: marketingData(120), ref: marketingData(200),
+  read: z.boolean(), summary: marketingData(1000, 0), at: Timestamp });
+export type MarketingIntakeUpload = z.infer<typeof MarketingIntakeUpload>;
+
+/** The second agent's judgement of the draft brief, read cold. */
+export const MarketingIntakeReview = z.strictObject({
+  enough: z.boolean(), gaps: z.array(marketingData(400)).max(20),
+  by: z.literal("account-manager"), briefVersion: z.number().int().min(0),
+  scenario: MarketingIntakeScenario, at: Timestamp });
+export type MarketingIntakeReview = z.infer<typeof MarketingIntakeReview>;
+
+/** The chat of one order. Key: the client. */
+export const MarketingIntakeChatState = z.strictObject({
+  client: MarketingClientId,
+  order: marketingData(100),
+  service: MarketingSignupService,
+  status: z.enum(["open", "confirmed", "handed-over"]),
+  /** Set when the site fact is known: an address is `upgrade`. */
+  scenario: MarketingIntakeScenario.nullable(),
+  turns: z.array(Turn).max(500),
+  floor: z.record(marketingData(20), At),
+  /** The draft brief: the agent's own headings, its own words. */
+  brief: z.record(marketingData(60), marketingData(2000)),
+  /** Rises each time the brief changes; a review is of one version. */
+  briefVersion: z.number().int().min(0),
+  uploads: z.array(MarketingIntakeUpload).max(40),
+  /** Whether the client has a brand; absent until the agent records it. */
+  brandSource: MarketingIntakeBrandSource.optional(),
+  study: MarketingWebsiteStudy.nullable(),
+  /** The latest review of the brief, if any. */
+  review: MarketingIntakeReview.optional(),
+  /** The current brief has the reviewer's yes: the client may confirm. */
+  ready: z.boolean(),
+  /** Why the agent's last try was refused, for its next turn. */
+  notice: marketingData(1200, 0).optional(),
+  confirmedAt: Timestamp.optional(),
+  startedAt: Timestamp,
+});
+export type MarketingIntakeChatState =
+  z.infer<typeof MarketingIntakeChatState>;
+
+/** The signed intake: the client brief of the website service with
+ * the website study attached, the reviewer's yes and the transcript's
+ * hash. */
+export const MarketingSignedIntake = z.strictObject({
+  artifact: z.literal("client-brief"),
+  service: MarketingSignupService,
+  scenario: MarketingIntakeScenario,
+  client: MarketingClientId,
+  order: marketingData(100),
+  version: z.literal(2),
+  signedBy: z.literal("client-onboarding"),
+  signedAt: Timestamp,
+  clientConfirmedAt: Timestamp,
+  floor: z.record(marketingData(20), At),
+  brief: z.record(marketingData(60), marketingData(2000)),
+  uploads: z.array(MarketingIntakeUpload),
+  brandSource: MarketingIntakeBrandSource,
+  websiteStudy: MarketingWebsiteStudy.nullable(),
+  review: MarketingIntakeReview.extend({ enough: z.literal(true) }),
+  transcript: z.strictObject({
+    turns: z.number().int().min(1),
+    sha256: z.string().regex(/^[0-9a-f]{64}$/) }),
+});
+export type MarketingSignedIntake = z.infer<typeof MarketingSignedIntake>;

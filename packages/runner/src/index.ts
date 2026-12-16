@@ -8,3 +8,8 @@ export {
   modelSorter, readKinds, sdkAsk, sorterPrompt, type AskModel,
 } from "./sorter";
 export { cleanEnv } from "./env";
+export {
+  INTAKE_CHAT_TOOLS, INTAKE_CHAT_TOOLSET, newStats, runnerIntakeAgent,
+  runnerIntakeReviewer,
+  type IntakeAgentStats, type IntakeAgentsConfig,
+} from "./intake-agents";

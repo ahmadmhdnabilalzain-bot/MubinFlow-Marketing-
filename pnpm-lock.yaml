@@ -47,9 +47,15 @@ importers:
       '@payroll/marketing-host-prod':
         specifier: workspace:*
         version: link:../../packages/host-prod
+      '@payroll/marketing-intake-reader':
+        specifier: workspace:*
+        version: link:../../packages/intake-reader
       '@payroll/marketing-pay-stripe':
         specifier: workspace:*
         version: link:../../packages/pay-stripe
+      '@payroll/marketing-runner':
+        specifier: workspace:*
+        version: link:../../packages/runner
       '@payroll/marketing-signup':
         specifier: workspace:*
         version: link:../../packages/signup

@@ -1366,7 +1366,7 @@
   ]},
   {"file":
    "website-system-copy.md",
-   "hash":"3483ebb13c",
+   "hash":"3f2151156e",
    "tags":[
    "pages","text","words","arabic","search","errors","form","not-found"
   ],"sections":[
@@ -1380,7 +1380,8 @@
    [97,2,"Arabic pages"],
    [114,2,"Choosing"],
    [122,2,"Traps"],
-   [130,2,"Quality gate"]
+   [130,2,"Quality gate"],
+   [139,2,"Legal pages"]
   ]},
   {"file":
    "writing-for-screen.md",

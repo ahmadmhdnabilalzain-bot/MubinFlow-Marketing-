@@ -1,0 +1,105 @@
+{
+  "profile": "lawfirm-upgrade",
+  "scenario": "upgrade",
+  "score": {
+    "of": "draft brief",
+    "found": [
+      "arabic",
+      "bios",
+      "areas",
+      "consult",
+      "confidential",
+      "domain",
+      "photos"
+    ],
+    "missed": [
+      "privacy"
+    ]
+  },
+  "cost": {
+    "agentAndReviewerUsd": 0.295063,
+    "sideModelsUsd": 0.008079,
+    "totalUsd": 0.303142,
+    "agentCalls": 7,
+    "failedCalls": 0,
+    "maxCallUsd": 0.062241,
+    "sideCalls": 7,
+    "packFilesRead": [
+      "client-onboarding/library/discovery/index.md",
+      "client-onboarding/library/discovery/upgrade.md"
+    ],
+    "knowledgeHits": [
+      "client-onboarding/frameworks/data-protection-at-intake.md",
+      "client-onboarding/library/discovery/site-types.md",
+      "compliance/healthcare-advertising.md",
+      "compliance/media-content-standards.md"
+    ],
+    "verdicts": [],
+    "perCall": [
+      {
+        "agent": "client-onboarding",
+        "costMicros": 13131,
+        "turns": 3,
+        "inputTokens": 6,
+        "outputTokens": 442,
+        "cachedTokens": 11731,
+        "usd": 0.013131
+      },
+      {
+        "agent": "client-onboarding",
+        "costMicros": 30055,
+        "turns": 4,
+        "inputTokens": 8,
+        "outputTokens": 1281,
+        "cachedTokens": 17967,
+        "usd": 0.030055
+      },
+      {
+        "agent": "client-onboarding",
+        "costMicros": 37994,
+        "turns": 4,
+        "inputTokens": 8,
+        "outputTokens": 1723,
+        "cachedTokens": 19668,
+        "usd": 0.037994
+      },
+      {
+        "agent": "client-onboarding",
+        "costMicros": 45021,
+        "turns": 3,
+        "inputTokens": 6,
+        "outputTokens": 2126,
+        "cachedTokens": 15554,
+        "usd": 0.045021
+      },
+      {
+        "agent": "client-onboarding",
+        "costMicros": 48203,
+        "turns": 3,
+        "inputTokens": 6,
+        "outputTokens": 2039,
+        "cachedTokens": 17472,
+        "usd": 0.048203
+      },
+      {
+        "agent": "client-onboarding",
+        "costMicros": 62241,
+        "turns": 4,
+        "inputTokens": 6,
+        "outputTokens": 2563,
+        "cachedTokens": 20113,
+        "usd": 0.062241
+      },
+      {
+        "agent": "client-onboarding",
+        "costMicros": 58418,
+        "turns": 3,
+        "inputTokens": 6,
+        "outputTokens": 2266,
+        "cachedTokens": 21114,
+        "usd": 0.058418
+      }
+    ]
+  },
+  "stopped": "stopped: cost 0.301553 over 0.25"
+}

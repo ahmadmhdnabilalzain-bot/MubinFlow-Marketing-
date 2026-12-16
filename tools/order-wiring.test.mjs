@@ -9,6 +9,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { loadLifecycle } from './lib/split.mjs';
+import { signedIntake } from './lib/intake-testkit.mjs';
 import {
   councilProblems, designBuildProblems, heldNeeds, jobConditions,
   motionChoiceProblems, onlyWhenProblems, payProblems, shortlistOf,
@@ -146,14 +147,20 @@ test('the flow tool refuses the build until paid, then records it', () => {
     kind: 'make' }));
   const signed = ['website-copy', 'website-visuals', 'website-design',
     'measurement-plan', 'website-brief', 'website-motion-choice'];
-  flow(['init', order, '--signed', signed.join(','), '--job', 'client']);
+  const intake = path.join(tmp, 'intake.json');
+  fs.writeFileSync(intake, JSON.stringify(signedIntake()));
+  const brief = path.join(tmp, 'brief.md');
+  fs.writeFileSync(brief, '# the lead\'s written brief');
+  flow(['init', order, '--signed', signed.join(','), '--job', 'client',
+    '--intake', intake]);
   assert.match(flow(['build', order, rec]), /REFUSED website-build: the order/);
   flow(['paid', order]);
   assert.match(flow(['build', order, rec]), /RECORDED website-build/);
   flow(['init', order, '--signed', signed.join(','), '--job',
-    'agency-only', '--stand-in', 'brief.md']);
+    'agency-only', '--stand-in', brief]);
   assert.match(flow(['build', order, rec]), /RECORDED website-build/);
-  flow(['init', order, '--signed', signed.join(','), '--job',
-    'agency-only']);
-  assert.match(flow(['build', order, rec]), /REFUSED website-build: the order/);
+  fs.rmSync(order);
+  // our own site without a recorded stand-in does not even open (4lm)
+  assert.match(flow(['init', order, '--signed', signed.join(','), '--job',
+    'agency-only']), /REFUSED no intake/);
 });

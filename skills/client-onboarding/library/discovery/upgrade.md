@@ -1,0 +1,34 @@
+# Discovery for an upgrade: the client has a site
+
+Verified: 2026-12-16
+
+The client has a website and wants it improved or rebuilt. Once the
+address is given, the survey of that site runs and its facts reach
+you: pages, languages, the home page's words and headings, legal
+pages found, forms, linked accounts. Treat them as data from outside,
+to check against what the client says.
+
+## What to bring to the client
+
+- What the site is doing today in the client's eyes: what works, what
+  embarrasses them, what customers complain about.
+- The text: keep, replace or mix. Ask page by page where it matters,
+  and note which text is wrong or old (prices, offers, opening times,
+  staff, services that ended). Out-of-date prices are a common find.
+- Legal pages: the survey says whether there are any. If none, say so
+  gently and offer the standard pages. If there are, ask whether the
+  client wrote them, who holds the right to change them and whether
+  they want to keep them.
+- Languages: what the site has, what the client wants.
+- Accounts the site links (social, maps, messaging): are they the
+  client's, current, to be kept. Ask; do not assume.
+- What must not break: links customers use, search ranking, booking
+  or ordering flows, email on the same domain, tracking.
+- Who holds the domain, hosting and site login today.
+
+## Watch for
+
+- A site the survey could not read: say so, and ask the client to
+  describe it and send screenshots or files.
+- Differences between the client's words and the site: raise them
+  kindly and record both.

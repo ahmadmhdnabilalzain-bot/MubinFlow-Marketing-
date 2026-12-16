@@ -237,13 +237,13 @@ Templates, examples, checklists, reference:
   `site_workspace` import), [review loop](library/craft/review-loop.md)
   (three film rounds), [study set](library/craft/study-set.md): 20 sites,
   grade "weekend" unless real glb or gltf exist.
-- [UAE specifics](uae.md): Arabic, phones, VAT, .ae. [Sources](sources.md):
-  tags [S..]. [Tools](tools.md), [tool pages](library/tools/index.md).
+- [UAE](uae.md): Arabic, phones, VAT, .ae. [Sources](sources.md): tags [S..].
+  [Tools](tools.md), [tool pages](library/tools/index.md),
+  [legal pages](library/legal/index.md): standard text, client reviews.
 - [Design foundations](../design-foundations/SKILL.md): type, fonts, UI.
 - [Engineering](library/f4/index.md), [quality](library/j10/index.md),
   [motion](w2-index.md), [files](library/w2/index.md): scroll, transitions.
-- [Real-time 3D](library/w1/index.md), [teardowns](library/w3/index.md),
-  [codecs](library/w1/3d-compression-2026.md).
+- [Real-time 3D](library/w1/index.md), [teardowns](library/w3/index.md).
 - [Rich sites](w4-index.md), [files](library/rich/index.md),
   [repos](repos-w4.md), [interactive features](library/m13/index.md).
 - Website: [t](templates/website-build.md) [e](examples/zahra-website-build.md),

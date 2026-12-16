@@ -116,3 +116,29 @@ describe("the tiers of a client", () => {
     expect((await w.flow.choose(c.client, "lean")).ok).toBe(true);
   });
 });
+
+describe("the service picked at sign-up (LEDGER 4lm step 1)", () => {
+  it("records the website service on the order", async () => {
+    const w = world();
+    await w.ready;
+    const { client } = await signedUp(w);
+    const o = await w.flow.choose(client, "standard", "website");
+    if (!o.ok) throw new Error(o.message);
+    expect(o.order.service).toBe("website");
+    expect((await w.book.order(client, o.order.id))?.service)
+      .toBe("website");
+  });
+  it("records no service when none is picked", async () => {
+    const w = world();
+    await w.ready;
+    const { order } = await signedUp(w);
+    expect(order.service).toBeUndefined();
+  });
+  it("refuses a service the agency does not offer", async () => {
+    const w = world();
+    await w.ready;
+    const { client } = await signedUp(w);
+    const o = await w.flow.choose(client, "standard", "pigeon-post");
+    expect(o).toMatchObject({ ok: false, code: "bad-service" });
+  });
+});

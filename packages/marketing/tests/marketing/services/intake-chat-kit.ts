@@ -1,0 +1,72 @@
+// The rig of the intake chat tests: the made-up site of the survey
+// tests behind a fake viewer, an agent that plays a script and a
+// reviewer that plays a list of verdicts; both keep what they got.
+import {
+  marketingIntakeChat, type MarketingIntakeAgent,
+  type MarketingIntakeAgentInput, type MarketingIntakeAgentTurn,
+  type MarketingIntakeReviewer, type MarketingIntakeReviewerInput,
+  type MarketingIntakeVerdict,
+} from "../../../src/marketing";
+import { t9Rig } from "./t9-kit";
+import { ORIGIN, worldAnswers, worldPages } from "../site-world";
+
+export const CLIENT = "demo-bakery";
+export const SITE = `${ORIGIN}/`;
+
+export type Script = (i: MarketingIntakeAgentInput) =>
+  MarketingIntakeAgentTurn;
+
+/** An agent that answers each call from the next script entry. */
+export function scripted(...steps: Script[]) {
+  const seen: MarketingIntakeAgentInput[] = [];
+  let n = 0;
+  const agent: MarketingIntakeAgent = async (i) => {
+    seen.push(i);
+    const s = steps[Math.min(n++, steps.length - 1)];
+    if (!s) throw new Error("no script");
+    return s(i);
+  };
+  return { agent, seen };
+}
+
+/** A reviewer that gives each verdict in turn, then the last again. */
+export function verdicts(...v: (MarketingIntakeVerdict | Error)[]) {
+  const seen: MarketingIntakeReviewerInput[] = [];
+  let n = 0;
+  const reviewer: MarketingIntakeReviewer = async (i) => {
+    seen.push(i);
+    const x = v[Math.min(n++, v.length - 1)]!;
+    if (x instanceof Error) throw x;
+    return x;
+  };
+  return { reviewer, seen };
+}
+
+export const YES: MarketingIntakeVerdict = { enough: true, gaps: [] };
+
+export async function chatRig(steps: Script[],
+  v: (MarketingIntakeVerdict | Error)[] = [YES],
+  o: { reader?: boolean } = {}) {
+  const r = await t9Rig({ site: { world: worldAnswers(worldPages()) } });
+  const s = scripted(...steps);
+  const rv = verdicts(...v);
+  const chat = marketingIntakeChat({ ports: r.ports, agent: s.agent,
+    reviewer: rv.reviewer,
+    ...(o.reader ? { reader: async ({ bytes }) => ({ ok: true as const,
+      text: new TextDecoder().decode(bytes) }) } : {}) });
+  return { r, chat, seen: s.seen, reviews: rv.seen };
+}
+
+/** The floor of a client with no site, and a brief in the agent's own
+ * headings. */
+export const NEW_FLOOR = [{ field: "contact", value: "Mariam, 0501234567" },
+  { field: "language", value: "English and Arabic" },
+  { field: "site", value: "none" }];
+export const BRIEF = [{ heading: "The business",
+  text: "A home bakery selling custom cakes in Dubai." },
+{ heading: "Pages wanted", text: "Home, shop, about, contact." }];
+
+export const BRAND_NONE = { source: "none", logoServiceExplained: true };
+export const BRAND_OWN = { source: "existing", logo: "logo.png",
+  colours: ["gold", "cream"], fonts: ["Georgia"], tone: "warm",
+  confirmedByClient: true };

@@ -1,0 +1,5 @@
+ ❯ tests/parts.test.ts (12 tests | 1 failed) 62ms
+     × refuses a service the agency does not offer 7ms
+ FAIL  tests/parts.test.ts > the service picked at sign-up (LEDGER 4lm step 1) > refuses a service the agency does not offer
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 passed (12)

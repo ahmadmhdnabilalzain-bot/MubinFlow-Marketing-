@@ -1,0 +1,54 @@
+"use server";
+// The acts of the client's intake chat. Each goes through the chat
+// service with the signed-in person's own client, so the gates of the
+// service hold here; the answer comes back as a note in the address.
+import { redirect } from "next/navigation";
+import { withoutBase } from "../../../lib/base-path";
+import { runChat } from "../../../server/chat";
+import { requireClientPerson } from "../../../server/seat";
+
+const text = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
+
+function back(said: { ok: boolean; code?: string; message?: string }):
+never {
+  const u = new URL("/client/chat", "http://x");
+  if (said.ok) u.searchParams.set("r", "ok");
+  else {
+    u.searchParams.set("e", said.code ?? "other");
+    u.searchParams.set("m", String(said.message ?? "").slice(0, 200));
+  }
+  redirect(withoutBase(u.pathname) + u.search);
+}
+
+export async function startChat(f: FormData) {
+  const seat = await requireClientPerson();
+  back(await runChat({ kind: "start", client: seat.client,
+    order: text(f, "order") }));
+}
+
+export async function sendChat(f: FormData) {
+  const seat = await requireClientPerson();
+  back(await runChat({ kind: "reply", client: seat.client,
+    text: text(f, "text") }));
+}
+
+/** The client sends files, with words if it likes (at most 5, 8 MB). */
+export async function uploadChat(f: FormData) {
+  const seat = await requireClientPerson();
+  const files = await Promise.all(f.getAll("files")
+    .filter((x): x is File => typeof x !== "string" && x.size > 0)
+    .slice(0, 5).map(async (x) => ({ name: x.name,
+      bytes: new Uint8Array(await x.arrayBuffer()) })));
+  back(await runChat({ kind: "upload", client: seat.client,
+    text: text(f, "text"), files }));
+}
+
+export async function confirmChat() {
+  const seat = await requireClientPerson();
+  back(await runChat({ kind: "confirm", client: seat.client }));
+}
+
+export async function handOverChat() {
+  const seat = await requireClientPerson();
+  back(await runChat({ kind: "hand-over", client: seat.client }));
+}
