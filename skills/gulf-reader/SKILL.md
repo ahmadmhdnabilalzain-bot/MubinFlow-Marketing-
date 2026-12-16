@@ -41,6 +41,9 @@ description: >-
   many standards": [sensitivities](frameworks/sensitivities.md),
   "Three published rules", and [Ramadan and Eid](
   frameworks/ramadan-and-eid-tone.md).
+- "A website", "the Arabic pages of a site", "make the site more Emirati":
+  no dialect on a site; a culture and trust read instead, in
+  [read a business website](playbooks/read-a-business-website.md).
 - "Round trip", "unvowelled", "diacritics", "OCR read-back",
   "reader panel": [tools](tools.md).
 - "The pun is odd in a clinic, a bank, a property ad": [sector
@@ -143,6 +146,10 @@ Playbooks:
   read when writing a finding or deciding the verdict.
 - [Work with the editor](playbooks/work-with-the-editor.md): read when
   returning a read, or when an author disputes a finding.
+- [Website order](../industry-playbooks/website-order.md): read first on a
+  website order.
+- [Read a business website](playbooks/read-a-business-website.md): read
+  for the order of passes over a site's Arabic pages.
 - [Read a crisis reply set](playbooks/read-a-crisis-reply-set.md): read
   when replies to a recall, fault or public complaint need a read;
   holds claims, retorts and accent mimicry. Example:
@@ -155,6 +162,8 @@ Frameworks:
   finished and a word's use must be shown; with the panel it is the
   check, and no person is in the loop. Fill
   [its sheet](templates/review-attested-usage-sheet.md).
+- [Culture and trust cues](frameworks/website-culture-and-trust-cues.md):
+  read for a site's pictures, trust lines, respect words, forms.
 - [Audience and channel](frameworks/register-by-audience-and-channel.md):
   read first, to fix the reader and the register wanted.
 - [Emirati markers](frameworks/emirati-markers.md): read when a line
