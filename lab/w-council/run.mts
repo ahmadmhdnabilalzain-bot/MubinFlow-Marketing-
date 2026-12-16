@@ -11,6 +11,8 @@ import { marketingGeminiCouncilMember } from
 import { fetchHttp } from "../../packages/media-gen/src/http";
 import { marketingClaudeCouncilMember } from
   "../../packages/runner/src/council-member";
+import { marketingCheckCouncilSeats } from
+  "../../packages/runner/src/council-seats";
 import { marketingTestClock, marketingRunCouncil,
   type MarketingCouncilMember } from "../../packages/marketing/src/marketing";
 import { MarketingCouncilInput } from "../../packages/contract/src";
@@ -50,12 +52,16 @@ const tap = (m: MarketingCouncilMember): MarketingCouncilMember => ({
     }
   } });
 
-const members = [
-  claude("claude-sonnet", "creative-director", "claude-sonnet-5-5"),
-  marketingGeminiCouncilMember({ id: "gemini", http: fetchHttp,
-    relay: RELAY, job: JOB }),
-  claude("claude-haiku", "marketing-strategist", "claude-haiku-5-5"),
-].map(tap);
+// The creative director's seat is the Gemini member on gemini-4-carbon
+// (LEDGER 4ly); the Claude seats are Sonnet, never a cheap model (4db).
+const seats = [
+  marketingGeminiCouncilMember({ id: "gemini-creative-director",
+    http: fetchHttp, relay: RELAY, job: JOB }),
+  claude("claude-sonnet", "marketing-strategist", "claude-sonnet-5-5"),
+  claude("claude-sonnet-web", "web-developer", "claude-sonnet-5-5"),
+];
+marketingCheckCouncilSeats(seats);
+const members = seats.map(tap);
 
 const input = MarketingCouncilInput.parse(
   which === "client-zero" ? clientZero(JOB) : invented(JOB));
