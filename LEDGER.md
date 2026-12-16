@@ -5774,3 +5774,9 @@ The owner's words are in
   (concept routes, idea evaluation, critique method), written in the
   work's record. The lead checks that the process ran and reports the
   agent's view as the agent's, with no ranking of its own.
+
+### 4kb. Route pictures after the creative director's review (owner, 16 Dec)
+
+- **Owner**: "Generate after review". The website agent generates the
+  site-v3 route pictures (about $0.22) once the creative director's
+  route review is in, using the routes and prompt wording it keeps.
