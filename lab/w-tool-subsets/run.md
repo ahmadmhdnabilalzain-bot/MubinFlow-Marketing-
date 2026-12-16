@@ -97,13 +97,13 @@ read 28,899 and 33,311. Turn costs (script estimate): 0.0152, 0.0256,
 
 | run | USD |
 |---|---|
-| after, six Sonnet roles | 0.7876 |
+| after, six Sonnet roles | 0.7293 |
 | before, project-manager | 0.2251 |
 | three-turn run | 0.0613 |
 | debug re-run, copywriter | 0.0208 |
 | client-onboarding first attempt, stopped by my limit (estimate, not an SDK figure) | about 0.17 |
 | four Opus roles | 0.7553 |
-| total | about 2.02 |
+| total | about 1.96 |
 
 The 1.50 USD cap in the brief was passed on the owner's instruction
 to see the actual cost; the stop in the first Opus attempt came from a
