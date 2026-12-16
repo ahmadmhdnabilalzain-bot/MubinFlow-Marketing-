@@ -58,6 +58,20 @@ Never fake a film, a picture or a model, and never fall back silently.
 - Spend: GPU jobs inside 8 USD in total; pictures inside the amount
   in LEDGER 4jm (if 4jm is absent, at most 25 pictures). Log every
   paid job with its cost in `site-v3/SPEND.md`.
+- Concept first (LEDGER 4jp): before any build, write
+  `site-v3/CONCEPT.md` (idea patterns, step 4): the one-sentence
+  idea in English and Arabic; who it is for and the reaction wanted;
+  the pattern chosen and its cost tier; each section in order with
+  its headline in both languages and what it shows or does; the
+  look (palette, type, mood) with the reference sites from the
+  study sets; the signature motion or interaction; 3D or not; the
+  pictures it will need in outline; the grade you aim to claim.
+  Plain words a business owner reads in five minutes. A rough still
+  is allowed only if drawn in code; no paid job. Push it,
+  `send_message` the lead "concept ready" with the commit sha, and
+  end your turn. Build nothing until the lead's reply says the
+  owner approved; follow any changes it names, and if the owner
+  rejects it, write a new concept and stop again.
 - Picture plan first (LEDGER 4jo): once the layout is settled and
   before any paid picture, write `site-v3/PICTURES.md`: one row per
   slot with the slot, what it shows, size and crop, language, the
@@ -65,8 +79,8 @@ Never fake a film, a picture or a model, and never fall back silently.
   total count. Push it, `send_message` the lead "picture plan ready"
   with the commit sha, and end your turn. Order no picture until the
   lead's reply says the owner approved; follow any changes it names.
-  Keep building what needs no picture meanwhile. Waiting time does
-  not count against the time limit.
+  Keep building what needs no picture meanwhile. Waiting time at
+  either stop does not count against the time limit.
 - No GSAP (View Transitions, three, Web Audio instead). No Spline.
 
 ## Files

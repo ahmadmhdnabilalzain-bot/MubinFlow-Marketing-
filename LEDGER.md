@@ -5616,3 +5616,15 @@ The owner's words are in
   owner; no paid picture is ordered until the owner approves it, with
   any changes. The 25 ceiling (4jm) still applies.
 
+### 4jp. Owner approves the site-v3 concept before the build (owner, 16 Dec)
+
+- **Owner**: "even before the design build. i wanna know the concept
+  he will have".
+- **Decided**: site-v3 first writes its concept in
+  `site-v3/CONCEPT.md` (the one-sentence idea, who it is for, each
+  section and its headline in both languages, the look, the
+  references, the signature motion, 3D or not, the pictures in
+  outline, the grade aimed at) and stops. The lead brings it to the
+  owner in plain words; nothing is built until the owner approves,
+  with any changes. The picture plan stop (4jo) follows later.
+
