@@ -69,6 +69,17 @@ export async function councilRecord(run, order, input) {
   return { rec, doc: { body: marketingCouncilRecordBody(run) } };
 }
 
+/** The seats: a module named by --members (for a trial), else the
+ * product's own (Gemini creative director and two Sonnet seats). */
+async function seatsFor(job, opts) {
+  if (opts.members) {
+    return (await import(path.resolve(opts.members))).councilMembers(job);
+  }
+  const { marketingCouncilMembers } = await import(
+    '../../packages/runner/src/council-members.ts');
+  return marketingCouncilMembers(job, { root, dir: opts['run-dir'] });
+}
+
 /** The whole step. `deps`: refusals, needsOf (the flow's gates), write,
  * members (the configured list, or a module path in opts.members) and
  * runCouncil (for a test). Returns the run. */
@@ -85,8 +96,7 @@ export async function councilCommand(file, opts, deps) {
   }
   const input = await councilInput(order, opts);
   if (!input.job) return fail(['a client job needs --job-number C-NNNN-JNNN']);
-  const members = deps.members
-    ?? (await import(path.resolve(opts.members))).councilMembers(input.job);
+  const members = deps.members ?? await seatsFor(input.job, opts);
   const { marketingRunCouncil } = await import(
     '../../packages/marketing/src/marketing/index.ts');
   const run = await (deps.runCouncil ?? marketingRunCouncil)(input, members);

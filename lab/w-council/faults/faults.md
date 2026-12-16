@@ -267,3 +267,38 @@ not ok 1 - the roles on the website path are the owner's fifteen
 # pass 2
 # fail 1
 fault removed: TESTS PASS
+
+## F28-refused-council-filed-on-the-host
+file: packages/marketing/src/marketing/services/council-step.ts
+planted: if (run.status !== "accepted") { -> if (false) {
+with the fault: TESTS FAIL
+Tests  1 failed | 2 passed (3)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+FAIL  tests/marketing/council-step.test.ts > the council step on the host > files nothing for a refused council
+fault removed: TESTS PASS
+
+## F29-council-may-run-twice-on-the-host
+file: packages/marketing/src/marketing/services/council-step.ts
+planted: if (had.records.length > 0) { -> if (false) {
+with the fault: TESTS FAIL
+Tests  1 failed | 2 passed (3)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+FAIL  tests/marketing/council-step.test.ts > the council step on the host > files the council-record of an accepted run, once
+fault removed: TESTS PASS
+
+## F30-input-of-another-job-accepted
+file: packages/marketing/src/marketing/services/council-step.ts
+planted: if (i.input.job !== i.jobNumber) { -> if (false) {
+with the fault: TESTS FAIL
+Tests  1 failed | 2 passed (3)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+FAIL  tests/marketing/council-step.test.ts > the council step on the host > refuses an input made for another job
+fault removed: TESTS PASS
+
+## F31-a-cheap-seat-in-the-product-list
+file: packages/runner/src/council-members.ts
+planted: model: "claude-sonnet-5-5" -> model: "claude-haiku-5-5"
+with the fault: TESTS FAIL
+Tests  no tests
+FAIL  tests/council-members.test.ts [ tests/council-members.test.ts ]
+fault removed: TESTS PASS
