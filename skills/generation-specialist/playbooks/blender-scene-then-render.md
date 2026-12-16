@@ -85,15 +85,16 @@ so they line up with the beauty render pixel for pixel.
    left, right, back, top, low angle, detail), `turntable` for a spin,
    a `pose` view for one fixed camera. Done when the manifest lists
    one row per view the plan names.
-3. Where it runs: on our GPU studio, through `media_render` route
-   `shot` for a build task (gpu-studio page, "Blender with
-   `media_render`"); whether that route returns the depth, normal and
-   mask files is not found in that page, so read the tool first
-   ([read the tool](read-the-tool-first.md)) and ask the lead if it
-   returns only the beauty frame. The passes cost no model call and
-   count nothing against the picture cap. The worker's seconds belong
-   to the studio's own GPU cap, which the gpu-studio page's budget
-   section describes.
+3. Where it runs: `renderSceneRemote(spec, outDir, { endpointId,
+   key })` in `packages/scene-kit` sends the scene to our GPU studio
+   as a `blender` job and writes the same files and `manifest.json`
+   as a local `renderScene` (no local Blender needed). It refuses
+   model files and hdri backgrounds, and a failed job fails with the
+   studio's words. The `media_render` route `shot` is the route for
+   a build task; it is not this runner. The passes cost no model
+   call and count nothing against the picture cap. The worker's
+   seconds belong to the studio's own GPU cap, which the gpu-studio
+   page's budget section describes.
 4. A render comes back as JSON under 10 MB; keep stills at delivery
    size, never very large (same page).
 
