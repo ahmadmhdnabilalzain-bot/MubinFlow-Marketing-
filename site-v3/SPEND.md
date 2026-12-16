@@ -101,3 +101,16 @@ for a 4090; the lead reads the real bill.
 | film f3-en-1440 1440x900 | 12-16 | 138 s | 0.043 |
 | gemini film review r1 (CD film) | 12-16 | 1 call | 0.1825 |
 | gemini film review r2 (CD film) | 12-16 | 1 call | 0.1796 |
+| r2 passes wide (blender) | 12-16 | 322 s | 0.100 |
+| r2 passes wide (blender) | 12-16 | 8 s | 0.002 |
+| gemini review, old pictures, premium bar | 12-16 | 1 call | 0.1779 |
+| r2 passes wide (blender) | 12-16 | 47 s | 0.015 |
+| r2 passes wide-ar (blender) | 12-16 | 46 s | 0.014 |
+| r2 passes phone (blender) | 12-16 | 31 s | 0.010 |
+| gemini concepts check (CD, kit route) | 12-16 | 1 call | 0.1765 |
+| gemini review, old pictures vs owner's four | 12-16 | 1 call | 0.18 |
+| picture concept D2 (nb3 2K) | 12-16 | 1 call | 0.067356 |
+| picture concept D3 (nb3 2K) | 12-16 | 1 call | 0.064745 |
+| picture concept D4 (nb3 2K) | 12-16 | 1 call | 0.064262 |
+| picture concept D5 (nb3 2K) | 12-16 | 1 call | 0.079773 |
+| gemini ranking five concepts (CD, premium bar) | 12-16 | 1 call | 0.1869 |

@@ -350,3 +350,226 @@ claims no Arabic product screen.
 - Not run: the signed production plan and the risk screen (the
   generation specialist's own steps). NOT RUN.
 - tools/check-picture-plan.mjs (from the integration branch): plan ok.
+
+## D. Five hero concepts for the landing page (LEDGER 4kn to 4ku)
+
+The owner judged the B pictures cheap and shared four Gemini heroes as the
+bar (docs/references/owner-heroes). The old route (Blender layout copied
+by the model) is retired: the picture model composes the scene freely, in
+the manner of owner-1 (glass lattice) and owner-3 (metal ribbon), as one
+premium object carrying a few glass product cards. Five concepts, one
+landing hero each; the owner's own R1 picture is concept 1. The CD checks
+the five are distinct before any call, and ranks the pictures against the
+owner's four (premium bar), approving one. Brand tokens for every prompt:
+ink ground close to #10151c, warm yellow close to #f5d442 for light and
+threads (no green), off-white close to #f4f6f8 for highlights. Words in a
+picture are few and short, never a claim; the quality check reads every
+word. No "AI" anywhere (4kl). Wide, quiet side for the live headline
+(left 45 per cent and top 30 per cent in English; the Arabic and phone
+editions follow only for the winner, by edit).
+
+Concept lever lines (different central idea, device and world each):
+
+| # | Central idea | Device | World |
+| --- | --- | --- | --- |
+| 1 | Two live workspaces | Demonstration | A product page |
+| 2 | One loop of work | Mechanism | A metal ribbon track |
+| 3 | A platform of sectors | Map | An architect's table model |
+| 4 | One tap decides | Close-up detail | A product macro shot |
+| 5 | Done by morning | Timeline | A night to day arc |
+
+### D1: Two live workspaces (the owner's R1 picture)
+
+Central idea: show the real working surfaces of the two live products side
+by side, with the work moving between cards. Role of product: hero.
+Feeling: confidence. Source: docs/references/owner-heroes/owner-r1.jpg
+(made by the owner in Gemini from the R1 prompt of section A). No call.
+Known faults, fixed by edit only if it wins: "In rpelnel", a garbled
+calendar row, "Nams". Kill test: a visitor says what each window does in
+five seconds. Risk: dense small text.
+
+### D2: One loop of work (ribbon)
+
+Central idea: the work of a business is one continuous loop; a post or a
+renewal goes round and comes back approved. Role of product: the track
+the work rides. Feeling: flow and calm. Device: mechanism. World: a
+precision metal track in a dark studio. Why it fits: the Marketing line is
+approved work; the platform is a system, not a screen. Kill test: a
+visitor says "the work keeps moving and I approve it". Risk: reads as a
+decorative knot; the two named cards keep it about software.
+
+Prompt, verbatim (D2):
+> Hero picture. A dark ink ground (close to #10151c). One looping band of
+> dark brushed metal in a smooth figure of eight, seen from a slight three-
+> quarter angle, with a thin channel of warm yellow light (close to #f5d442)
+> running along it and a few fine yellow light threads and soft light dots
+> leaving the channel. Two glass product cards ride the band: one titled
+> "Marketing" with a small tick, one titled "Insurance Brokers" with a small
+> calendar mark. Cool off-white (close to #f4f6f8) rim light on the metal edges,
+> a soft reflection in a polished floor, a shallow depth of field and fine
+> grain. The left 45 per cent of the frame and the top 30 per cent of the frame
+> are calm deep ink with a soft falloff of light only, steady in tone. The
+> subject stays inside the lower right block of the frame, from 45 to 98 per
+> cent of the width and 32 to 95 per cent of the height, and the deep ink ground
+> and floor continue across the rest. Apart from the quoted labels, every line
+> on a card is a plain soft grey bar. The only colours are ink, warm yellow and
+> off-white; images 1 and 2 supply material finish, depth and light quality
+> only, and nothing else from them is taken. Only the quoted labels appear; no
+> faces and no flags.
+
+### D3: A platform of sectors (table model)
+
+Central idea: one platform with a system for each UAE sector; two are
+live and the rest are on their way. Role of product: the model of the whole.
+Feeling: order and ambition. Device: map. World: an architect's table
+model in glass. Why it fits: the page sells one system per sector. Kill
+test: a visitor says "two live, more coming". Risk: reads as a chip or a
+city block; the two titled modules keep it about software.
+
+Prompt, verbatim (D3):
+> Hero picture. A dark ink ground (close to #10151c). A low slab of frosted
+> dark glass with polished edges, seen from a high three-quarter angle, carries
+> a grid of glass modules like an architect's table model. Two modules in the
+> front row are taller and lit from within with warm yellow light (close to
+> #f5d442): one shows a small calendar and a tick and is titled "Marketing", the
+> other shows a small shield and a quote card and is titled "Insurance Brokers".
+> Fine yellow light threads run along the slab between them. The other modules
+> are shorter, dark and matte, and one single long plate reading "Coming soon"
+> runs along their front edge. Cool off-white (close to #f4f6f8) rim light on
+> the glass edges, soft contact shadows, a shallow depth of field on the back
+> row and fine grain. The left 45 per cent of the frame and the top 30 per cent
+> of the frame are calm deep ink with a soft falloff of light only, steady in
+> tone. The subject stays inside the lower right block of the frame, from 45 to
+> 98 per cent of the width and 32 to 95 per cent of the height, and the deep ink
+> ground and floor continue across the rest. Apart from the quoted labels, every
+> line on a card is a plain soft grey bar. The only colours are ink, warm yellow
+> and off-white; images 1 and 2 supply material finish, depth and light quality
+> only, and nothing else from them is taken. Only the quoted labels appear; no
+> faces and no flags.
+
+### D4: One tap decides (macro)
+
+Central idea: the whole service comes down to one calm decision: the
+client approves. Role of product: one card, in close-up. Feeling:
+control and ease. Device: close-up detail. World: a product macro shot,
+the system soft in the distance. Why it fits: the Marketing promise is
+that the client approves every piece. Kill test: a visitor says "I just
+approve". Risk: too small a claim for the platform; the soft cards behind
+show the second product.
+
+Prompt, verbatim (D4):
+> Hero picture, a product macro shot with a shallow depth of field. A dark
+> ink ground (close to #10151c). One thick glass card floats at a slight angle
+> in sharp focus, close to the viewer: it is titled "Marketing", shows a small
+> post preview as a soft warm gradient, and carries a button reading "Approve"
+> with a small tick lit from within in warm yellow (close to #f5d442), the
+> yellow glow spilling softly onto the glass edge. Behind it and slightly
+> recessed, in clear readable focus, a second glass card titled "Insurance
+> Brokers" with a small calendar mark, joined to the first by a fine yellow
+> light thread that runs off into the dark. Cool off-white (close to #f4f6f8)
+> rim light on the card edges, fine dust-like light dots and fine grain. The
+> left 45 per cent of the frame and the top 30 per cent of the frame are calm
+> deep ink with a soft falloff of light only, steady in tone. The subject stays
+> inside the lower right block of the frame, from 45 to 98 per cent of the width
+> and 32 to 95 per cent of the height, and the deep ink ground and floor
+> continue across the rest. Apart from the quoted labels, every line on a card
+> is a plain soft grey bar. The only colours are ink, warm yellow and off-white;
+> images 1 and 2 supply material finish, depth and light quality only, and
+> nothing else from them is taken. Only the quoted labels appear; no faces and
+> no flags.
+
+### D5: Done by morning (timeline)
+
+Central idea: the work is done while the owner is away; the night turns
+to morning with the approvals waiting. Role of product: the time it
+saves. Feeling: relief. Device: timeline. World: an arc from night to
+day, in glass. Why it fits: owners of small businesses buy back hours.
+Kill test: a visitor says "my work is waiting for me to approve". Risk: a vague
+mood; the two named cards on the thread keep it about the products.
+
+Prompt, verbatim (D5):
+> Hero picture from a low eye-level side-on camera. A dark ink ground
+> (close to #10151c). Three tall glass panels stand in a gentle arc, like a
+> night turning into morning: the first is dark and cool and shows a small clock
+> mark, the second carries a warm yellow glow (close to #f5d442), is titled
+> "Marketing" and shows a small post preview, the third is bright, is titled
+> "Insurance Brokers" and shows a small renewal calendar. One fine yellow light
+> thread passes through all three panels and ends at a small glass card reading
+> "08:00" with a button reading "Approve" and a tick lit warm yellow. Cool off-
+> white (close to #f4f6f8) rim light on the glass edges, a soft reflection in a
+> polished floor, a shallow depth of field and fine grain. The left 45 per cent
+> of the frame and the top 30 per cent of the frame are calm deep ink with a
+> soft falloff of light only, steady in tone. The subject stays inside the lower
+> right block of the frame, from 45 to 98 per cent of the width and 32 to 95 per
+> cent of the height, and the deep ink ground and floor continue across the
+> rest. Apart from the quoted labels, every line on a card is a plain soft grey
+> bar. The only colours are ink, warm yellow and off-white; images 1 and 2
+> supply material finish, depth and light quality only, and nothing else from
+> them is taken. Only the quoted labels appear; no faces and no flags.
+
+Settings, as pairs, for D2 to D5: aspect_ratio 16:9 (a settings field,
+never in the prompt); image_size 2K; thinking_level medium; mime_type
+image/png; background auto; no task. References, in order, untagged, no
+base image and no mask: image 1 the lattice object of owner-1, image 2
+the ribbon object of owner-3, both cropped to the object with their cards
+blurred (reviews/picture-media/style-lattice.jpg and style-ribbon.jpg), so
+no page chrome, flag or payroll word reaches the model. One call per
+concept, once each; no redo without the lead's word. Host estimate for the
+2K tier: 0.0504 USD plus a small input allowance, about 0.07 USD a call
+(measured 0.055 to 0.075 in earlier calls). Pre-submit waiver: the cards
+carry a few quoted words (the plan's pre-submit rule expects none);
+accepted here because the picture is the concept itself and the quality
+check reads every word; the live headline stays real HTML.
+
+Accept rows for D2 to D5 (looked at, or measured as stated):
+1. It reads as software working for a business within five seconds
+   (the CD says so).
+2. "Marketing" and "Insurance Brokers" are both legible, or both absent
+   by design; D3 shows a "Coming soon" plate; D4 and D5 show "Approve".
+3. Object bounds, from a dark-versus-lit mask, sit inside 45 to 98 per
+   cent of the width and 32 to 95 per cent of the height; ground brightness
+   in the quiet box varies under 6 per cent.
+4. Every word is spelled right, few and short, none a claim; every other
+   line on a card is a grey bar, not letters.
+5. Palette: ink, yellow and off-white; under 0.1 per cent of pixels in the
+   green hue range (90 to 170 degrees).
+6. No person, face, flag or avatar; no "AI" on any card.
+7. The CD's premium bar says "premium" against the owner's four.
+8. Nothing leaked: no lattice, no ribbon outside D2, no payroll or "WPS"
+   word, no page layout.
+9. Output 2720 by 1530 (2K tier, 16:9).
+10. The five silhouettes differ at thumbnail size.
+
+Cost: four calls at about 0.07 USD each (about 0.28 USD). Round 0 and B
+spend is in SPEND.md; the Google cap for this site is 5 USD in total.
+
+### D results (16 Dec)
+
+Made: D2 to D5, one call each (0.0674, 0.0647, 0.0643, 0.0798 USD; 2720 by
+1530), stills in reviews/picture-media/concept-d2.jpg to concept-d5.jpg;
+D1 is the owner's picture (concept-d1.jpg). Reviews: the CD's distinctness
+check (reviews/concepts-d-cd.md: revise, all applied), the specialist's
+prompt loop (reviews/prompt-review-d.md: two rounds, approved), the CD's
+ranking with the premium bar against the owner's four (reviews/
+concepts-rank-cd.md) and the quality reviewer (reviews/concepts-qa.md).
+
+CD ranking: 1 D5, 2 D4, 3 D1, 4 D3, 5 D2. Premium bar: "not premium" for
+all five, so none is approved (per the lead: report, no loop). D5 scored
+highest (6 of 10 on brief fit, finish, distinctiveness, clarity); words in
+D2 to D5 are spelled right; D1 carries the text slips and a green pill.
+The CD's main reason for "not premium" on D2 to D5 is that the cards hold
+grey placeholder bars, not dense crisp interface. That follows from the
+grey-bar rule the specialist asked for (to stop invented small text); the
+owner's references carry dense readable detail. A next prompt should name
+the real lines of each card (a short, spelled list) in place of bars.
+
+The old B pictures under the same bar, against the owner's four: all three
+"not premium" (reviews/premium-review-old.md); the bar works.
+
+Quality reviewer (reviews/concepts-qa.md, measured): all four RETURN on row
+3 (subject top edge at 24 to 29 per cent against 32; D3 left edge 40 and D5
+44.4 against 45; D4's thread runs to the right edge; quiet-box spread 2.7
+for D2, 6.8 to 11.7 for the others). Spelling right in all four; D3 has a
+faint mirrored ghost of "Coming soon"; D5 adds the unlisted words "Post"
+and "Renewal". Green share about zero; sizes 2720 by 1530. Fewest fixes by
+edit: D2, D5, D4, D3.

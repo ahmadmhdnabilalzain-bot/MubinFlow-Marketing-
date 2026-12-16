@@ -2,7 +2,11 @@
 //   node --import tsx tools/gemini-review.mjs --role creative-director
 //     --task task.md [--kit route|picture|render|film|sound|web]
 //     [--business read.md] [--frameworks a.md,b.md] [--media f1 f2 ...]
-//     --out review.md
+//     [--refs r1 r2 r3 ...] --out review.md
+// Kit picture also needs --refs: 3 to 5 reference hero shots of
+// high-end software products. Each picture in --media is judged side
+// by side with them and gets "premium" or "not premium"; "not
+// premium", or no verdict, returns the work (exit code 3).
 // The system text is the role's SKILL.md plus, in this order: the
 // business read (--business), the files of a kit (--kit; the lists
 // are in skills/<role>/review-kits.md, paths relative to skills/)
@@ -21,12 +25,13 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DEFAULT_RELAY = "https://mf-gemini-relay.mubinflow.workers.dev";
 
 export function parseArgs(argv) {
-  const a = { media: [], frameworks: [] };
+  const a = { media: [], refs: [], frameworks: [] };
   for (let i = 0; i < argv.length; i++) {
     const k = argv[i];
-    if (k === "--media") {
+    if (k === "--media" || k === "--refs") {
+      const to = k === "--media" ? a.media : a.refs;
       while (i + 1 < argv.length && !argv[i + 1].startsWith("--")) {
-        a.media.push(argv[++i]);
+        to.push(argv[++i]);
       }
     } else if (k === "--frameworks") {
       a.frameworks = (argv[++i] ?? "").split(",").filter(Boolean);
@@ -112,6 +117,59 @@ export function systemText(role, frameworks, extra = {}) {
   return buildSystem(role, { frameworks, ...extra }).text;
 }
 
+export const PREMIUM_MIN = 3;
+export const PREMIUM_MAX = 5;
+
+/** Kit picture needs 3 to 5 reference hero shots; others need none. */
+export function checkPremium(kit, refs = []) {
+  if (kit !== "picture") {
+    if (refs.length) throw new Error("--refs belongs to kit picture");
+    return false;
+  }
+  if (refs.length < PREMIUM_MIN || refs.length > PREMIUM_MAX) {
+    throw new Error(`kit picture needs ${PREMIUM_MIN} to ${PREMIUM_MAX} `
+      + `reference hero shots (--refs), got ${refs.length}`);
+  }
+  return true;
+}
+
+/** The premium-bar text added to the task: which files are the work,
+ * which are the references, and the answer lines that are required. */
+export function premiumNote(work, refs) {
+  const list = (a) => a.map((f) => `- ${path.basename(f)}`).join("\n");
+  return "\n\n---\nPremium bar (required, decides the verdict). The "
+    + "first files are the work:\n" + list(work) + "\nThe last files "
+    + "are reference hero shots of high-end software products:\n"
+    + list(refs) + "\nFor each work picture, put it side by side with "
+    + "every reference and judge, in this order: how the product "
+    + "screens read (real interface, crisp, not blank blocks); finish "
+    + "of frames and glass; light and reflections; depth and shadow; "
+    + "colour restraint; whether it looks like a render of a toy or a "
+    + "premium software product shot. Say plainly where it falls short "
+    + "of the references. Then, as the last lines of the answer, one "
+    + "line for each work picture, exactly: Premium verdict "
+    + "<file name>: premium  or  Premium verdict <file name>: not "
+    + "premium. A picture that is not premium is returned whatever else "
+    + "passes.\n";
+}
+
+/** The verdict lines of an answer. `returned` is true when any is
+ * "not premium", when a work picture has none, or when none is found. */
+export function premiumVerdict(text, work) {
+  const found = {};
+  const re = new RegExp("^\\W*Premium verdict\\s+(.+?)\\s*:\\s*"
+    + "(premium|not premium)\\W*$", "gim");
+  for (const m of text.matchAll(re)) {
+    found[path.basename(m[1].trim().replace(/[*`_]/g, ""))] = m[2]
+      .toLowerCase();
+  }
+  const names = work.map((f) => path.basename(f));
+  const verdicts = names.map((n) => [n, found[n] ?? "missing"]);
+  const returned = verdicts.length === 0
+    || verdicts.some(([, v]) => v !== "premium");
+  return { verdicts, returned };
+}
+
 // Appended to every task: the repository keeps lines to 80 characters.
 export const FORMAT_NOTE = "\n\n---\nFormat of your answer: plain "
   + "Markdown, no tables, every line at most 80 characters (break long "
@@ -152,12 +210,15 @@ async function main() {
   const { fetchHttp, geminiRelay, geminiReview } = await import(
     "../packages/media-gen/src/index.ts");
   const a = parseArgs(process.argv.slice(2));
+  const bar = checkPremium(a.kit, a.refs);
   const { text: system, sent } = buildSystem(a.role, {
     frameworks: a.frameworks, kit: a.kit, business: a.business });
   console.log(`system text: ${sent.length} files, about `
     + `${Math.round(system.length / 4)} tokens (characters / 4)`);
-  const task = fs.readFileSync(a.task, "utf8") + FORMAT_NOTE;
-  const files = a.media.map((f) => ({ name: path.basename(f),
+  const task = fs.readFileSync(a.task, "utf8")
+    + (bar ? premiumNote(a.media, a.refs) : "") + FORMAT_NOTE;
+  const sendNames = [...a.media, ...(bar ? a.refs : [])];
+  const files = sendNames.map((f) => ({ name: path.basename(f),
     bytes: new Uint8Array(fs.readFileSync(f)) }));
   const relay = geminiRelay() ?? DEFAULT_RELAY;
   const r = await geminiReview({ http: fetchHttp, key: "", relay },
@@ -169,9 +230,17 @@ async function main() {
   }
   const usd = r.costUsd.toFixed(4);
   fs.mkdirSync(path.dirname(path.resolve(a.out)), { recursive: true });
-  fs.writeFileSync(a.out, reviewFile(r, r.model, usd, sent));
+  const pv = bar ? premiumVerdict(r.text, a.media) : null;
+  const tail = pv ? `\nPremium bar: ${pv.returned ? "RETURNED" : "passed"} `
+    + `(${pv.verdicts.map(([n, v]) => `${n} ${v}`).join("; ")})\n` : "";
+  fs.writeFileSync(a.out, reviewFile(r, r.model, usd, sent)
+    + wrapLong(tail));
   console.log(`wrote ${a.out}; cost USD ${usd} (${r.inputTokens} in, `
     + `${r.outputTokens + r.thoughtTokens} out)`);
+  if (pv?.returned) {
+    console.error("premium bar: RETURNED (not premium or no verdict)");
+    process.exit(3);
+  }
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
