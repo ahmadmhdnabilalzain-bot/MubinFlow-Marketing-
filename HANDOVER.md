@@ -88,6 +88,10 @@ Then do section B at once. Do not ask the owner anything these answer.
   (4ju): `docs/briefs/w-motion-checks.md`, `w-shot-recipes.md`,
   `w-voice-retime.md`, one worker each.
 - PR #45 merged (8163f68c): GPU Blender fix and the briefs above.
+- 16 Dec: owner asked to build three sound ideas (4jv):
+  `docs/briefs/w-voice-candidate.md`, `w-take-check.md`,
+  `w-sound-packs.md`. The lead adds their routing lines to
+  `skills/sound-designer/SKILL.md` and studio exports on merge.
 
 ### B. First task: the site build (start it now)
 

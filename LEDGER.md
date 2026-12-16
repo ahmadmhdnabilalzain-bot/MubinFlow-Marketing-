@@ -5690,3 +5690,14 @@ The owner's words are in
   recipe library picked by job, with right-to-left variants; and
   the film re-timing itself to a new voice. Our own code and
   wording; the repositories are named as idea sources only.
+
+### 4jv. Build three sound ideas from the third repo vetting (owner, 16 Dec)
+
+- **Owner**: "Build the sound ideas", after the lead's vetting of 15
+  open repositories.
+- **Decided**: test an open Emirati voice (Audar-TTS Flash) against
+  our ElevenLabs shortlist, blind, for the owner to judge, only if
+  its licence allows client advertising (at most 1 USD of
+  ElevenLabs use); every generated sound checks itself and retries
+  once; brand sound packs with labelled effects. Our own code;
+  repositories are named as idea sources only.
