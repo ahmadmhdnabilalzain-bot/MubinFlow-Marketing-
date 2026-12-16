@@ -6175,3 +6175,19 @@ The owner's words are in
   generation the client sees the five pictures and selects. A
   concept dropped by the owner or a picture turned down by a client
   becomes a lesson (4lb).
+
+### 4le. Agents adapt case by case; code holds the gates (owner, 16 Dec)
+
+- **Owner**: "Yes, because it's case to case. I cannot put an exact
+  script ... the agent who is communicating with the client need to
+  adapt. That's why it cannot be a fixed rule."
+- **Decided**: settles 4hf against 4kp, 4lc and 4ky. The agents
+  decide the content: what the business is, what to ask and how,
+  ideas, words, designs. No fixed script, question list or timer.
+  The code enforces only the gates: the order of steps, who approves,
+  no skipped step, spend recorded and capped, and the rules that must
+  never break (prices, no "AI" on our site, UAE only, no claims). A
+  gap fix that would script what an agent says or asks is out.
+- **Open with the owner**: the owner assumes the agent that talks to
+  clients is as capable as the lead. Under 4hg it runs Sonnet; the
+  lead runs Opus.
