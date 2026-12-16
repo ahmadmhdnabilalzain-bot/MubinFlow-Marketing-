@@ -5927,3 +5927,16 @@ The owner's words are in
   director's picture check gains a premium bar: side by side with
   reference shots, "premium" or "not premium", and "not premium"
   returns the work whatever else passes.
+
+### 4kn. The owner's own Gemini heroes are the bar (owner, 16 Dec)
+
+- **Owner**: "i meant still the random pictures i shared from gemini
+  look much better."
+- **Decided**: the hero redo (4km) is judged against the owner's four
+  pictures (`docs/references/owner-heroes/`), not only against
+  outside references. The picture model composes a premium object
+  scene in that manner (a glass or metal object carrying floating
+  product cards, light threads, rich light) for Marketing and
+  Insurance Brokers; it no longer copies a grey clay layout. The site
+  stays dark, so the dark pictures (1 and 3) lead. The same three
+  calls (4km) apply.

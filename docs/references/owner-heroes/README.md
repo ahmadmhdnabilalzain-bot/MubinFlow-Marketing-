@@ -1,0 +1,16 @@
+# Owner's reference heroes
+
+Four hero pictures the owner made with Gemini and shared on 16 Dec
+as the bar for site-v3 art (LEDGER 4jw, 4kn). Lines that claimed
+compliance or regulator readiness are blurred out: such claims are
+never made (CLAUDE.md). Use them for style, finish and composition
+only; their words and their HR and payroll subject are not ours.
+
+- owner-1.jpg: dark, a glass lattice cube with floating module cards
+  and green and gold light threads.
+- owner-2.jpg: light, a frosted glass tray with raised white cards
+  and soft connecting lines.
+- owner-3.jpg: dark, a looping metal ribbon with light trails and
+  glass cards.
+- owner-4.jpg: light, stacked glass layers, one module per layer,
+  joined by glass columns.
