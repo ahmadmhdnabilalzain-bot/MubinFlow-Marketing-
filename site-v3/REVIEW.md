@@ -88,3 +88,22 @@ Headline now "One flow. Eight sectors." (Arabic: "مسار واحد. ثماني�
 and six dim; thread tail fades to a dim line, not black; the hero
 sector row sits on a plate so nothing runs under the links; header
 solid behind the text; hero sizes for phone.
+
+## Round 5 (English and Arabic, desktop and phone)
+
+- Films: EN 1440, EN 390, AR 1440, AR 390; gpu true (RTX 4090).
+- Grade claimed: agency-scale (authored station.glb exists; reviewer:
+  met as a file, not as a level).
+- Verdict: fix, rubric level 3 (idea above the finish).
+- Critique, five defects: (1) one station cloned, eight never shown at
+  once (the pull-back showed five); (2) art finish below the reference:
+  bloom blob, olive unlit rings, glossy orb; (3) gold on dark is the
+  Gulf default (S2); (4) one composition every beat, no scale moment;
+  (5) collisions: label on the station base, mesh under list rows,
+  phone void, Arabic headline orphan, "SEO and GEO" bidi glue.
+
+## Status
+
+Five rounds recorded, all `fix`. No round ended `accept`. By the
+lead's instruction (no more scene-polish rounds) the loop stops here;
+the art direction moves to concept pictures (PICTURES.md).
