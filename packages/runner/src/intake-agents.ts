@@ -57,6 +57,7 @@ const Turn = z.object({
     .optional(),
   brief: z.array(z.object({ heading: z.string(), text: z.string() }))
     .optional(),
+  brandSource: z.unknown().optional(),
   ready: z.boolean().optional(),
 });
 const Verdict = z.object({ enough: z.boolean(),
@@ -72,6 +73,9 @@ const REPLY: SessionTool = { name: "reply", description: "Your turn in "
         "site"] }, value: str } } },
     brief: { type: "array", items: { type: "object", required: ["heading",
       "text"], properties: { heading: str, text: str } } },
+    brandSource: { description: "Once known: {source:\"existing\", "
+      + "logo, colours[], fonts[], tone, confirmedByClient:true} or "
+      + "{source:\"none\", logoServiceExplained:true}." },
     ready: { type: "boolean" } } } };
 
 const VERDICT: SessionTool = { name: "verdict", description: "Your "

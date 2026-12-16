@@ -27,6 +27,14 @@ FAULT: a missing floor fact passes
   file: tools/lib/intake-gate.mjs
   tests failed: 1
     not ok 4 - an intake missing a gate is refused
+FAULT: an unrecorded brand source passes
+  file: tools/lib/intake-gate.mjs
+  tests failed: 1
+    not ok 4 - an intake missing a gate is refused
+FAULT: an unconfirmed existing brand passes
+  file: tools/lib/intake-gate.mjs
+  tests failed: 1
+    not ok 4 - an intake missing a gate is refused
 FAULT: a step runs on an order with no intake
   file: tools/visual-flow.mjs
   tests failed: 1

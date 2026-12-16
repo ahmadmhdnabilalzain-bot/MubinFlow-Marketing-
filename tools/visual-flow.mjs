@@ -112,7 +112,8 @@ function needsOf(step, order) {
 }
 
 function init(file, opts) {
-  const intake = { intake: opts.intake, standIn: opts['stand-in-brief'],
+  const intake = { intake: opts.intake,
+    standIn: opts['stand-in-brief'] ?? opts['stand-in'],
     job: opts.job ?? 'client' };
   const bad = intakeProblems(intake);
   if (bad.length > 0) {

@@ -9,6 +9,7 @@ export function signedIntake(change = {}) {
     signedBy: 'client-onboarding', signedAt: at, clientConfirmedAt: at,
     floor: { contact: f('Mariam'), language: f('en'), site: f('none') },
     brief: { 'The business': 'A home bakery.' }, uploads: [],
+    brandSource: { source: 'none', logoServiceExplained: true },
     websiteStudy: null, review: { enough: true, gaps: [],
       by: 'account-manager', briefVersion: 1, scenario: 'new', at },
     transcript: { turns: 6, sha256: 'a'.repeat(64) }, ...change };

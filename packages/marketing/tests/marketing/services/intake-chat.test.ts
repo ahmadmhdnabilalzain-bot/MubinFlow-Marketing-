@@ -9,13 +9,13 @@ import {
   marketingChatProblems, marketingSignIntake,
 } from "../../../src/marketing";
 import {
-  BRIEF, CLIENT, NEW_FLOOR, SITE, YES, chatRig,
+  BRAND_NONE, BRAND_OWN, BRIEF, CLIENT, NEW_FLOOR, SITE, YES, chatRig,
 } from "./intake-chat-kit";
 
 const OPEN = { client: CLIENT, order: "o-1", service: "website" as const };
 const ask = (say: string) => () => ({ say });
 const fin = { say: "Shall I send this?", floor: NEW_FLOOR, brief: BRIEF,
-  ready: true };
+  brandSource: BRAND_NONE, ready: true };
 
 async function ready(rig: Awaited<ReturnType<typeof chatRig>>) {
   await rig.chat.start(OPEN);
@@ -88,7 +88,8 @@ describe("an upgrade (the site is surveyed)", () => {
     + "facts; the study is in the signed intake", async () => {
     const rig = await chatRig([ask("Do you have a site?"),
       () => ({ say: "Looking.", floor: give, brief: BRIEF }),
-      () => ({ say: "Confirm?", ready: true, brief: BRIEF })]);
+      () => ({ say: "Confirm?", ready: true, brief: BRIEF,
+        brandSource: BRAND_OWN })]);
     const st = await ready(rig);
     expect(st.scenario).toBe("upgrade");
     expect(st.study?.read).toBe(true);
@@ -239,5 +240,37 @@ describe("the signing refuses what the gates did not pass", () => {
     expect(a.ok && a.state.study?.read).toBe(true);
     const b = await rig.chat.reply(CLIENT, "sorry, no site");
     expect(b.ok && b.state).toMatchObject({ scenario: "new", study: null });
+  });
+});
+
+describe("the brand source (LEDGER 4lu)", () => {
+  it("is needed before the brief goes to the reviewer", async () => {
+    const rig = await chatRig([ask("x"), () => ({ ...fin,
+      brandSource: undefined }), ask("Do you have a logo?")]);
+    await rig.chat.start(OPEN);
+    const r = await rig.chat.reply(CLIENT, "all");
+    expect(r.ok && r.state.ready).toBe(false);
+    expect(rig.seen[2]!.notice).toMatch(/brand is not recorded/);
+    expect(rig.reviews).toHaveLength(0);
+  });
+  it("refuses an existing brand the client did not confirm, or with no "
+    + "logo", async () => {
+    const bad = { ...BRAND_OWN, confirmedByClient: false };
+    const rig = await chatRig([ask("x"), () => ({ ...fin,
+      brandSource: bad }), ask("Can you confirm the logo?")]);
+    await rig.chat.start(OPEN);
+    await rig.chat.reply(CLIENT, "all");
+    expect(rig.seen[2]!.notice).toMatch(/brandSource: existing needs/);
+    expect(rig.reviews).toHaveLength(0);
+  });
+  it("is carried by the signed intake, existing or none", async () => {
+    for (const b of [BRAND_NONE, BRAND_OWN]) {
+      const rig = await chatRig([ask("x"), () => ({ ...fin,
+        brandSource: b })]);
+      await ready(rig);
+      await rig.chat.confirm(CLIENT);
+      const h = await rig.chat.handOver(CLIENT);
+      expect(h.ok && h.signed.brandSource).toMatchObject(b);
+    }
   });
 });

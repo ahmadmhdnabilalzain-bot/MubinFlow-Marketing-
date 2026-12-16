@@ -32,7 +32,8 @@ export function marketingSignIntake(st: MarketingIntakeChatState,
     client: st.client, order: st.order, version: 2,
     signedBy: "client-onboarding", signedAt: at,
     clientConfirmedAt: st.confirmedAt, floor: st.floor, brief: st.brief,
-    uploads: st.uploads, websiteStudy: st.study, review: st.review,
+    uploads: st.uploads, brandSource: st.brandSource,
+    websiteStudy: st.study, review: st.review,
     transcript: { turns: st.turns.length, sha256: createHash("sha256")
       .update(JSON.stringify(st.turns)).digest("hex") } });
   return parsed.success ? { ok: true, signed: parsed.data }

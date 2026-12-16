@@ -15,6 +15,7 @@ import {
 const C = "demo-bakery";
 const FLOOR = [{ field: "contact", value: "Mariam 0501234567" },
   { field: "language", value: "en" }, { field: "site", value: "none" }];
+const BRAND = { source: "none", logoServiceExplained: true };
 const BRIEF = [{ heading: "Business", text: "A home bakery in Dubai." }];
 
 const agentOf = (...turns: Awaited<ReturnType<MarketingIntakeAgent>>[]) => {
@@ -36,7 +37,7 @@ describe("the chat page's hand-over gate", () => {
       const ports = world();
       const who = { reviewer: says(false), agent: agentOf(
         { say: "Tell me about it." }, { say: "Done?", ready: true,
-          floor: FLOOR, brief: BRIEF },
+          floor: FLOOR, brief: BRIEF, brandSource: BRAND },
         { say: "Do you have photos?" }) };
       await act(ports, who, { kind: "start", client: C, order: "o-1" });
       await act(ports, who, { kind: "reply", client: C, text: "all" });
@@ -52,7 +53,7 @@ describe("the chat page's hand-over gate", () => {
       const ports = world();
       const who = { reviewer: says(true), agent: agentOf(
         { say: "Tell me about it." }, { say: "Send this?", ready: true,
-          floor: FLOOR, brief: BRIEF }) };
+          floor: FLOOR, brief: BRIEF, brandSource: BRAND }) };
       await act(ports, who, { kind: "start", client: C, order: "o-1" });
       await act(ports, who, { kind: "reply", client: C, text: "all" });
       expect((await chatView(ports, C))?.ready).toBe(true);
@@ -73,7 +74,7 @@ describe("the chat page's hand-over gate", () => {
       expect(a.message).toMatch(/not connected/);
       const ports = world();
       const who = { agent: agentOf({ say: "Hi" }, { say: "Ready",
-        ready: true, floor: FLOOR, brief: BRIEF }),
+        ready: true, floor: FLOOR, brief: BRIEF, brandSource: BRAND }),
       reviewer: noChatReviewer };
       await act(ports, who, { kind: "start", client: C, order: "o-1" });
       const r = await act(ports, who, { kind: "reply", client: C,

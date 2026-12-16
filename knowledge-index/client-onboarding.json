@@ -860,15 +860,15 @@
  {"dir":"library/discovery","files":[
   {"file":
    "index.md",
-   "hash":"620cc57b08",
+   "hash":"6f7db37d18",
    "tags":[
-   "client","site","need","read","types","upgrade","holds","reach"
+   "client","site","logo","read","need","types","upgrade","brief"
   ],"sections":[
    [1,1,"Website discovery: the meeting, held by you"],
    [13,2,"What the code holds, and nothing else"],
    [28,2,"Coverage you must reach"],
-   [54,2,"Uploads"],
-   [62,2,"Site types"]
+   [60,2,"Uploads"],
+   [68,2,"Site types"]
   ]},
   {"file":
    "new-site.md",

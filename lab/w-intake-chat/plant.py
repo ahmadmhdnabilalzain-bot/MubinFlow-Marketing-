@@ -29,6 +29,10 @@ FAULTS = [
  ("hand-over without the client's confirmation", "intake-chat.ts",
   "marketingSignIntake(held.record, at)",
   "marketingSignIntake({ ...held.record, status: \"confirmed\",\n        confirmedAt: at }, at)"),
+ ("ready needs no recorded brand source", "intake-chat-fields.ts",
+  "if (st.brandSource === undefined) out.push(", "if (false) out.push("),
+ ("an unconfirmed existing brand is accepted", "intake-chat-apply.ts",
+  "if (!p.success) return", "if (false) return"),
  ("records before the client speaks are accepted", "intake-chat-apply.ts",
   "if (!spoke(st)) problems.push(", "if (false) problems.push("),
 ]

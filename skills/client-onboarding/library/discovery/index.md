@@ -36,8 +36,14 @@ allows, and write down what the client said, including "I will check".
   they need.
 - Words and pictures the client holds, and what must be written or
   made: see [uploads](#uploads).
-- Brand: logo, colours, fonts, tone, anything the client must not
-  change.
+- Brand (LEDGER 4lu): find out whether the client has one. If it does
+  (a logo file, colours, fonts, a tone), collect them from the uploads
+  and the current site, read them back, and have the client confirm
+  them: we keep an existing brand and never change it. Record it with
+  `brandSource` `existing` (logo, colours, fonts, tone, confirmed). If
+  there is no logo, say plainly that the logo service comes first and
+  the website is built from the delivered logo, and record `none`. The
+  brief cannot go to review without one or the other.
 - Legal pages: who drafts them. With no special need the agency
   supplies the standard privacy, terms and cookies pages as a
   starting text the client reviews (see the web-developer pack's

@@ -40,6 +40,13 @@ export function signedIntakeProblems(s) {
   if (s.scenario === 'upgrade' && !s.websiteStudy) {
     out.push('an upgrade needs the website study');
   }
+  const b = s.brandSource;
+  if (b?.source === 'existing') {
+    if (!b.logo || !(b.colours?.length > 0) || b.confirmedByClient !== true) {
+      out.push('an existing brand needs the logo, colours and the '
+        + "client's confirmation");
+    }
+  } else if (b?.source !== 'none') out.push('the brand source is not recorded');
   const r = s.review;
   if (!r || r.enough !== true || r.by !== FIELDS.reviewer) {
     out.push('no recorded yes of the reviewer');

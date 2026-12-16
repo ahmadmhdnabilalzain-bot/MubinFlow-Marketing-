@@ -65,3 +65,8 @@ export const NEW_FLOOR = [{ field: "contact", value: "Mariam, 0501234567" },
 export const BRIEF = [{ heading: "The business",
   text: "A home bakery selling custom cakes in Dubai." },
 { heading: "Pages wanted", text: "Home, shop, about, contact." }];
+
+export const BRAND_NONE = { source: "none", logoServiceExplained: true };
+export const BRAND_OWN = { source: "existing", logo: "logo.png",
+  colours: ["gold", "cream"], fonts: ["Georgia"], tone: "warm",
+  confirmedByClient: true };

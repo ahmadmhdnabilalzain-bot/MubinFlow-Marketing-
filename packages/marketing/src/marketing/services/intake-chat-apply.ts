@@ -3,8 +3,10 @@
 // headings; the code checks only the floor facts and the honesty of
 // the turn, and refuses with the reason when it must. A refused turn
 // changes nothing.
-import type { MarketingIntakeChatState } from "@payroll/contract";
-import { MARKETING_INTAKE_FLOOR } from "@payroll/contract";
+import {
+  MARKETING_INTAKE_FLOOR, MarketingIntakeBrandSource,
+  type MarketingIntakeChatState,
+} from "@payroll/contract";
 import {
   marketingChatAddress, marketingChatClean, marketingChatKeep,
   marketingChatScenario,
@@ -18,6 +20,8 @@ export type MarketingIntakeAgentTurn = {
   floor?: { field: string; value: string }[] | undefined;
   /** The draft brief: a heading and the agent's text under it. */
   brief?: { heading: string; text: string }[] | undefined;
+  /** Whether the client has a brand (LEDGER 4lu). */
+  brandSource?: unknown;
   /** The agent holds that the brief is enough to be reviewed. */
   ready?: boolean | undefined;
 };
@@ -67,6 +71,18 @@ function briefOf(st: MarketingIntakeChatState,
   return { brief, changed, problems };
 }
 
+function brandOf(st: MarketingIntakeChatState,
+  t: MarketingIntakeAgentTurn) {
+  if (t.brandSource === undefined) {
+    return { value: st.brandSource, problems: [] as string[] };
+  }
+  const p = MarketingIntakeBrandSource.safeParse(t.brandSource);
+  if (!p.success) return { value: st.brandSource, problems: [
+    "brandSource: existing needs the logo, colours and the client's "
+    + "confirmation; none needs the logo service explained"] };
+  return { value: p.data, problems: [] as string[] };
+}
+
 /** Applies a turn to the state, or says why it is refused. The turn's
  * words are not added to the transcript here. `site` is set when the
  * client gave an address the survey has not read. */
@@ -77,13 +93,15 @@ export function marketingChatApply(st: MarketingIntakeChatState,
 | { ok: false; problems: string[] } {
   const f = floorOf(st, t, at);
   const b = briefOf(st, t);
+  const bs = brandOf(st, t);
   const problems = [...(marketingChatClean(t.say, 4000) === ""
-    ? ["say is empty"] : []), ...f.problems, ...b.problems];
+    ? ["say is empty"] : []), ...f.problems, ...b.problems, ...bs.problems];
   if (problems.length > 0) return { ok: false, problems };
   const scenario = marketingChatScenario({ floor: f.floor });
   const none = scenario === "new";
   const next: MarketingIntakeChatState = { ...st, floor: f.floor,
     brief: b.brief, scenario, ready: false,
+    ...(bs.value ? { brandSource: bs.value } : {}),
     briefVersion: st.briefVersion + (b.changed ? 1 : 0),
     study: none || f.site !== null ? null : st.study };
   return { ok: true, state: next, site: f.site,

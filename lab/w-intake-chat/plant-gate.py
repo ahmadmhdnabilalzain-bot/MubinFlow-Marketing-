@@ -18,6 +18,11 @@ FAULTS = [
   "if (s.scenario === 'upgrade' && !s.websiteStudy) {", "if (false) {"),
  ("a missing floor fact passes", "tools/lib/intake-gate.mjs",
   "if (!s.floor?.[f]?.value)", "if (false)"),
+ ("an unrecorded brand source passes", "tools/lib/intake-gate.mjs",
+  "} else if (b?.source !== 'none') out.push(", "} else if (false) out.push("),
+ ("an unconfirmed existing brand passes", "tools/lib/intake-gate.mjs",
+  "if (!b.logo || !(b.colours?.length > 0) || b.confirmedByClient !== true) {",
+  "if (false) {"),
  ("a step runs on an order with no intake", "tools/visual-flow.mjs",
   "if (!order.intake) {", "if (false) {"),
 ]

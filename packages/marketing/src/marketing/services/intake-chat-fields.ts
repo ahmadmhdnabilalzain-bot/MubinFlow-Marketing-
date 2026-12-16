@@ -59,6 +59,8 @@ string[] {
   if (marketingChatScenario(st) === "upgrade" && st.study === null) {
     out.push("an upgrade needs the survey of the client's site");
   }
+  if (st.brandSource === undefined) out.push("whether the client has a "
+    + "brand is not recorded");
   if (Object.keys(st.brief).length === 0) out.push("the brief is empty");
   return out;
 }

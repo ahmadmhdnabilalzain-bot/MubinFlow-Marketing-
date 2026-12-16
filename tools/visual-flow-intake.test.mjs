@@ -80,6 +80,13 @@ test('an intake missing a gate is refused', () => {
     /an upgrade needs the website study/);
   bad(signedIntake({ scenario: 'later' }), /scenario is not/);
   bad(signedIntake({ brief: {} }), /brief is empty/);
+  bad(signedIntake({ brandSource: undefined }), /brand source is not/);
+  bad(signedIntake({ brandSource: { source: 'existing', logo: 'a',
+    colours: ['gold'], confirmedByClient: false } }),
+  /existing brand needs the logo/);
+  assert.deepEqual(signedIntakeProblems(signedIntake({ brandSource: {
+    source: 'existing', logo: 'a.png', colours: ['gold'],
+    confirmedByClient: true } })), []);
   const up = signedIntake({ scenario: 'upgrade', websiteStudy: { read: true },
     review: { ...signedIntake().review, scenario: 'upgrade' } });
   assert.deepEqual(signedIntakeProblems(up), []);

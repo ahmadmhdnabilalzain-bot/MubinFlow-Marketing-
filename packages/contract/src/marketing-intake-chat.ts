@@ -26,6 +26,23 @@ export const MARKETING_INTAKE_FLOOR = ["contact", "language", "site"] as const;
 export type MarketingIntakeFloorField =
   (typeof MARKETING_INTAKE_FLOOR)[number];
 
+/** The brand the client has (LEDGER 4lu). PLACEHOLDER: w-brand-source
+ * defines the real type in marketing-brand-source.ts; replace this one
+ * with it when that lands. `existing`: the logo, colours, fonts and
+ * tone are the client's, taken from uploads and its current site and
+ * confirmed by the client; we never change them. `none`: no logo, so
+ * the logo service comes first. */
+export const MarketingIntakeBrandSource = z.discriminatedUnion("source", [
+  z.strictObject({ source: z.literal("existing"),
+    logo: marketingData(200), colours: z.array(marketingData(40)).min(1),
+    fonts: z.array(marketingData(80)), tone: marketingData(300, 0),
+    confirmedByClient: z.literal(true) }),
+  z.strictObject({ source: z.literal("none"),
+    logoServiceExplained: z.literal(true) }),
+]);
+export type MarketingIntakeBrandSource =
+  z.infer<typeof MarketingIntakeBrandSource>;
+
 const At = z.strictObject({ value: marketingData(600), at: Timestamp });
 
 /** A fact of the client's own site, from the survey. */
@@ -84,6 +101,8 @@ export const MarketingIntakeChatState = z.strictObject({
   /** Rises each time the brief changes; a review is of one version. */
   briefVersion: z.number().int().min(0),
   uploads: z.array(MarketingIntakeUpload).max(40),
+  /** Whether the client has a brand; absent until the agent records it. */
+  brandSource: MarketingIntakeBrandSource.optional(),
   study: MarketingWebsiteStudy.nullable(),
   /** The latest review of the brief, if any. */
   review: MarketingIntakeReview.optional(),
@@ -113,6 +132,7 @@ export const MarketingSignedIntake = z.strictObject({
   floor: z.record(marketingData(20), At),
   brief: z.record(marketingData(60), marketingData(2000)),
   uploads: z.array(MarketingIntakeUpload),
+  brandSource: MarketingIntakeBrandSource,
   websiteStudy: MarketingWebsiteStudy.nullable(),
   review: MarketingIntakeReview.extend({ enough: z.literal(true) }),
   transcript: z.strictObject({
