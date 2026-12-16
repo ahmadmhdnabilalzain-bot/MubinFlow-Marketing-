@@ -120,8 +120,7 @@ Read on 15 Dec against Runpod's "Deploy workers from GitHub" page.
 
 ### D. Owner decisions open
 
-- 4jm: the picture budget for site-v3 (GPT Image 2.6 and Nano Banana
-  3, paid per picture). Until set, the brief caps it at 25 pictures.
+- None. 4jm settled on 16 Dec: at most 25 paid pictures for site-v3.
 
 ### E. Open items (nothing discussed is dropped; newest first)
 

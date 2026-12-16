@@ -5581,6 +5581,13 @@ The owner's words are in
   - Keys (Runpod, OpenAI, Google) reach the session only through
     the secure credential form, never chat.
 
+### 4jm. Picture budget for site-v3: 25 (owner, 16 Dec)
+
+- **Owner**: "Keep 25 picture cap", on the lead's recommendation.
+- **Decided**: site-v3 may order at most 25 paid pictures (GPT Image
+  2.6 and Nano Banana 3 together). Raise it only on the owner's word,
+  if the review shows the page needs more.
+
 ### 4jn. The website designer manual joins the web packs (owner, 16 Dec)
 
 - **Owner**: supplied "The Ultimate Website Designer Agent" manual
