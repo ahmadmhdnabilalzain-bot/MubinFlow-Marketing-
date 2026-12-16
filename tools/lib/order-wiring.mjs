@@ -2,6 +2,7 @@
 // and the council before the concept, the client's pick that is binding,
 // the client's choice of motion, payment before the build. Each rule
 // returns the reasons a move is refused; [] when it stands.
+import { brandConditions } from './brand-source.mjs';
 const list = (v) => (Array.isArray(v) ? v : []);
 export const COUNCIL_LIMIT_SECONDS = 300;
 export const MOTIONS = ['static', '3d', 'animated'];
@@ -10,7 +11,8 @@ export const BUILT_ON_PICK = ['website-visuals', 'website-design',
 
 /** The conditions of a job that the lifecycle's `whenId`s read. */
 export function jobConditions(order) {
-  return [...(order?.scenario === 'upgrade' ? ['site-is-upgrade'] : []),
+  return [...brandConditions(order),
+    ...(order?.scenario === 'upgrade' ? ['site-is-upgrade'] : []),
     ...(['3d', 'animated'].includes(order?.motion?.motion)
       ? ['motion-is-moving'] : [])];
 }
@@ -95,11 +97,24 @@ export function motionChoiceProblems(choice, order) {
   return out;
 }
 
-/** Why the build is refused for payment: the order is paid, or the job
- * is our own site with its stand-in recorded. */
+/** Whether the job's own order is paid (LEDGER 4lt): payment is by
+ * order, so only a payment recorded for this job's order id counts; the
+ * payment of another order does not. */
+export function orderIsPaid(order) {
+  const id = order?.orderId;
+  return typeof id === 'string' && id !== ''
+    && list(order?.payments).some((p) => p.order === id && p.paid === true);
+}
+
+/** Why the build is refused for payment: the job's own order is paid,
+ * or the job is our own site with its stand-in recorded. */
 export function payProblems(row, order) {
   if (row?.needsPaid !== true) return [];
   const exempt = order?.ownSite === true && Boolean(order?.standIn?.file);
-  return order?.paid === true || exempt ? []
-    : ['website-build: the order is not paid; the build waits for payment'];
+  if (orderIsPaid(order) || exempt) return [];
+  return [order?.orderId
+    ? `website-build: order ${order.orderId} is not paid; the build waits `
+      + 'for its payment'
+    : 'website-build: the job has no order; the build waits for an order '
+      + 'and its payment'];
 }

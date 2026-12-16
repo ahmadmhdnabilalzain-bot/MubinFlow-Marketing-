@@ -139,6 +139,11 @@ function lifecycleRow(stage, a, id) {
     need(a.needsPaid === true, `lifecycle ${id}: needsPaid is not true`);
     row.needsPaid = true;
   }
+  if (a.needsBrandSource !== undefined) {
+    need(a.needsBrandSource === true, `lifecycle ${id}: `
+      + 'needsBrandSource is not true');
+    row.needsBrandSource = true;
+  }
   if (a.needsRecords !== undefined) {
     need(Array.isArray(a.needsRecords) && a.needsRecords.every((f) =>
       RECORDS.includes(f)), `lifecycle ${id}: needsRecords is not a `

@@ -839,7 +839,11 @@ For every task:
   - reviewed by: `quality-reviewer`, `marketing-strategist`
   - signed off by: `creative-director`
   - client approval: none
-  - needs first: `website-concept` (signed-off); `brand-guidelines` (signed-off)
+  - needs first: `website-concept` (signed-off)
+  - needs first when the client has no brand, so the logo job comes first:
+    `logo-routes` (signed-off, client approved)
+  - needs first when the order includes a brand-guidelines document:
+    `brand-guidelines` (signed-off)
   - hands off to: `creative-director`, `graphic-designer`, `web-developer`,
     `copywriter`, `account-manager` (one Hand-off row for each, and no other;
     the signer and reviewers are reached by the sign-off route, not a Hand-off
@@ -851,8 +855,11 @@ For every task:
   - reviewed by: `creative-director`, `quality-reviewer`
   - signed off by: `creative-director`
   - client approval: none
-  - needs first: `website-concept-pictures` (signed-off); `brand-guidelines`
-    (signed-off)
+  - needs first: `website-concept-pictures` (signed-off)
+  - needs first when the client has no brand, so the logo job comes first:
+    `logo-routes` (signed-off, client approved)
+  - needs first when the order includes a brand-guidelines document:
+    `brand-guidelines` (signed-off)
   - hands off to: `web-developer`, `graphic-designer`, `seo-specialist` (one
     Hand-off row for each, and no other; the signer and reviewers are reached by
     the sign-off route, not a Hand-off row)

@@ -6435,3 +6435,92 @@ The owner's words are in
   recorded logo and brand colours; a concept that changes them is
   refused. A full brand-guidelines document is required only when
   the client bought one.
+
+### 4lv. The chart matches the code exactly (owner, 16 Dec)
+
+- **Owner**: the chart has to be as perfect as the code; until it
+  is, the job is not done.
+- **Found by the lead**: the chart was generated, but whether a step
+  was "in code" was hand-written in `tools/lib/flow-map-spec.mjs`
+  and went stale after the day's merges with no test failing.
+- **Decided by the lead**: every requirement on the chart names the
+  file, export and test that do it; the generator checks each one
+  and marks a step built or missing by itself. A test fails when a
+  named file, export or test is gone, or when the chart file is
+  older than the code. The page is drawn from the chart file only.
+
+### 4lw. No per-website budget is set (owner, 16 Dec)
+
+- **Owner**: there is no budget per website; a figure of 100 USD
+  quoted in a worker report was a guess, not a decision.
+- **Decided by the lead**: no budget figure is recorded or enforced
+  per website. Per-run caps for live tests stay the lead's call.
+
+### 4lx. The chart is a flowchart of the real paths (owner, 16 Dec)
+
+- **Owner**: like an organisation chart, with arrows: inquiry, intake
+  chat, then a split: has a website or not. With a website, every
+  step after it, to payment, final delivery and the domain connected.
+  Without one, a second split: has a logo or not. No logo: we send
+  the client to the logo service (a link) first; with a logo the
+  chat carries on, then the council and the rest, to payment and
+  delivery. Every step is labelled with the agent doing it; every
+  loop is drawn, and every approval shows who it goes to. It is not
+  a picture: it is the code.
+- **Decided by the lead**: each split, loop and approval on the chart
+  is read from the code that makes it (the lifecycle's conditions,
+  the loops' gates, the sign-off fields), never drawn by hand; a
+  path the code lacks is drawn red as missing (4lv).
+- **Owner, later**: a client with a website already has a logo; do
+  not read the owner's words literally where logic fills the gap.
+- **Decided by the lead**: on an upgrade the brand is read from the
+  current site (logo, colours, fonts) and the client confirms it;
+  the logo question is asked only on a new site. An upgrade recorded
+  with no brand is refused unless the site survey itself found no
+  logo on the site.
+
+### 4ly. The creative director runs on Google's strongest model (owner, 16 Dec)
+
+- **Owner**: the creative director cannot be on Sonnet; it must run
+  on Google's strongest Gemini model, because it checks visually.
+- **Decided by the lead**: the creative director's runtime model is
+  `gemini-4-carbon` (the strongest Gemini model per
+  `skills/gemini/platform-map.md`, read 16 Dec), called through the
+  Google relay and metered, with the same lean prompt, pack search
+  and step tools as any agent. In the council its seat is the Gemini
+  member. No Haiku seat on client work (4db). A test fails when the
+  runtime file names another model for the role.
+
+### 4lz. "Do you have a website?" is the first question (owner, 16 Dec)
+
+- **Owner**: whether the client has a website is asked at the start
+  of the chat, before any requirements, because everything after
+  depends on it.
+- **Decided by the lead**: the intake records "has a website" (and
+  its address) before any other brief item; the chat refuses to
+  record requirements, run the survey or read the scenario until it
+  is recorded. Everything after branches on it (4ls, 4lx).
+
+### 4lz-a. On an upgrade, ask for the logo file (owner, 16 Dec)
+
+- **Owner**: with a website the logo is there, but we still ask the
+  client for the logo file; it is easier than pulling it off the site.
+- **Decided by the lead**: on an upgrade the chat asks the client to
+  upload the original logo file (vector or large picture), and reads
+  the colours and fonts from the site for the client to confirm. The
+  copy pulled from the site is kept only as a fallback, recorded as
+  such, when the client has no file; the brand source says which.
+
+### 4ma. Cache shared material; batch what is not live (owner, 16 Dec)
+
+- **Owner**: cache the brand material and tool definitions every
+  agent of a client shares (90-95% cheaper reads on Claude and
+  Gemini); run deliverables that need no live answer (monthly SEO
+  audits, keyword clustering, content calendars) through the batch
+  endpoints (about half the price).
+- **Decided by the lead**: every agent's system prompt and tool list
+  stay byte-identical per step, with the client's shared material in
+  that cached prefix, on Claude and on Gemini; a test fails when a
+  run's prefix changes between runs of a step. A step marked "not
+  live" in the lifecycle runs through the batch endpoint when its
+  work is a single request, and its cost line says so.

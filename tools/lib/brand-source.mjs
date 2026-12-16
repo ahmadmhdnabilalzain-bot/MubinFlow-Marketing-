@@ -1,0 +1,141 @@
+// The brand source of a website job in code (LEDGER 4lu, 4lc). If the
+// client has a brand we keep it: logo, colours, fonts and tone carry on
+// and no concept or design changes them. With none, a logo job comes
+// first: the website job records a linked logo order and waits for the
+// logo to be delivered and approved. The twin of the contract's
+// `marketing-brand-source.ts`.
+const list = (v) => (Array.isArray(v) ? v : []);
+const HEX = /^[0-9A-F]{6}$/;
+const FROM = ['client-upload', 'current-site'];
+const up = (h) => String(h).replace(/^#/, '').toUpperCase();
+
+/** Why a recorded brand source is not one; [] when it is. */
+export function sourceShapeProblems(src) {
+  if (src?.kind === 'none') return [];
+  if (src?.kind !== 'existing') {
+    return ['brand source: it is not "existing" or "none"'];
+  }
+  const out = [];
+  if (!src.logo?.file || !FROM.includes(src.logo?.from)) {
+    out.push('brand source: the logo has no file or no origin');
+  }
+  const cols = list(src.colours);
+  if (cols.length === 0 || cols.some((c) => !HEX.test(c.hex)
+    || !FROM.includes(c.from))) {
+    out.push('brand source: the colours are not hex with an origin');
+  }
+  for (const k of ['fonts', 'tone']) {
+    if (list(src[k]).some((x) => !FROM.includes(x.from))) {
+      out.push(`brand source: a ${k} entry has no origin`);
+    }
+  }
+  return out;
+}
+
+/** The conditions of the job that the brand source gives. */
+export function brandConditions(order) {
+  const s = order?.brand;
+  return [...(s?.kind === 'existing' && s.confirmedByClient === true
+    ? ['brand-is-existing'] : []),
+  ...(s?.kind === 'none' ? ['brand-is-none'] : []),
+  ...(order?.guidelinesOrdered === true
+    ? ['brand-guidelines-ordered'] : [])];
+}
+
+/** The brand every concept and design keeps: the recorded one, or the
+ * approved logo of the logo job; null while there is none. */
+export function brandKept(order) {
+  const s = order?.brand;
+  if (s?.kind === 'existing') {
+    return { logo: s.logo.file, colours: s.colours.map((c) => up(c.hex)) };
+  }
+  const l = order?.logoJob;
+  if (s?.kind === 'none' && l?.approved === true && l.file) {
+    return { logo: l.file, colours: list(l.colours).map(up) };
+  }
+  return null;
+}
+
+/** Why a step with `needsBrandSource` is refused: no source recorded,
+ * an existing brand the client has not confirmed, or none with no
+ * logo delivered and approved (the logo job comes first). */
+export function brandStartProblems(step, row, order) {
+  if (row?.needsBrandSource !== true) return [];
+  const s = order?.brand;
+  if (!s) return [`${step}: no brand source is recorded`];
+  const bad = sourceShapeProblems(s);
+  if (bad.length) return bad.map((b) => `${step}: ${b}`);
+  if (s.kind === 'existing' && s.confirmedByClient !== true) {
+    return [`${step}: the client has not confirmed the existing brand`];
+  }
+  if (s.kind === 'none' && !brandKept(order)) {
+    return [`${step}: there is no brand, so the logo job comes first; `
+      + 'its logo is not delivered and approved'];
+  }
+  return [];
+}
+
+/** Why a logo job's result is refused as the brand: delivered, and
+ * approved by the client. */
+export function logoJobProblems(rec, order) {
+  const out = [];
+  if (order?.brand?.kind !== 'none') {
+    out.push('logo job: the brand source is not "none"');
+  }
+  if (!rec?.file || list(rec.colours).length === 0
+    || list(rec.colours).some((c) => !HEX.test(up(c)))) {
+    out.push('logo job: no logo file or brand colours delivered');
+  }
+  if (rec?.approvedBy?.role !== 'client') {
+    out.push('logo job: the client has not approved the logo');
+  }
+  return out;
+}
+
+/** Why a concept does not keep the brand (LEDGER 4lu): it carries the
+ * recorded logo and every brand colour is in its palette. */
+export function conceptBrandProblems(c, kept) {
+  if (!kept) return [];
+  const out = [];
+  const have = new Set(list(c.palette).map(up));
+  for (const h of kept.colours.filter((x) => !have.has(x))) {
+    out.push(`concept ${c.id}: the brand colour ${h} is not in its `
+      + 'palette; an existing brand is kept');
+  }
+  if (c.logo !== kept.logo) {
+    out.push(c.logo ? `concept ${c.id}: it replaces the logo; an `
+      + 'existing brand is kept' : `concept ${c.id}: it does not carry `
+      + 'the recorded logo');
+  }
+  return out;
+}
+
+/** Why the website design does not keep the brand. */
+export function designBrandProblems(body, kept) {
+  if (!kept) return [];
+  const b = body?.brand;
+  const out = [];
+  if (b?.logo !== kept.logo) {
+    out.push(b?.logo ? 'website-design: it replaces the logo; an '
+      + 'existing brand is kept' : 'website-design: it does not carry '
+      + 'the recorded logo');
+  }
+  const have = new Set(list(b?.colours).map(up));
+  for (const h of kept.colours.filter((x) => !have.has(x))) {
+    out.push(`website-design: the brand colour ${h} is not in its `
+      + 'palette; an existing brand is kept');
+  }
+  return out;
+}
+
+/** What the website job does next while its brand is not settled: the
+ * logo job (a linked order, recorded at intake) or the concepts. */
+export function nextStep(order) {
+  const s = order?.brand;
+  if (!s) return { step: 'intake', why: 'the brand source is not recorded' };
+  if (s.kind === 'none' && !brandKept(order)) {
+    return { step: 'logo-job', order: order.logoOrder?.id,
+      why: 'no brand: the logo job is delivered and approved first' };
+  }
+  return { step: 'council-record', why: 'the brand is settled' };
+}

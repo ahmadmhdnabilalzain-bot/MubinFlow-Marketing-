@@ -51,6 +51,9 @@ function entryProblems(id, e, ids) {
   if (e.needsPaid !== undefined && e.needsPaid !== true) {
     out.push(`${at}: needsPaid is not true`);
   }
+  if (e.needsBrandSource !== undefined && e.needsBrandSource !== true) {
+    out.push(`${at}: needsBrandSource is not true`);
+  }
   if (!CADENCES.includes(e.cadence)) {
     out.push(`${at}: cadence "${e.cadence}" is not allowed`);
   }

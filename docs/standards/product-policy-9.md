@@ -2,6 +2,43 @@
 
 Part 9 of 9.
 
+#### `website-design`
+Service: website. Cadence: once.
+Client approval: none. Release: no.
+Screen: none.
+Needs: website-visuals, website-copy.
+
+#### `website-motion`
+Service: website. Cadence: once.
+Client approval: none. Release: no.
+Screen: none.
+Needs: website-design, website-motion-choice.
+
+#### `website-build`
+Service: website. Cadence: once.
+Client approval: none. Release: no.
+Screen: none.
+Needs: website-copy, website-visuals, website-design, measurement-plan,
+website-brief, website-motion-choice, website-motion (motion-is-moving).
+
+#### `website-launch`
+Service: website. Cadence: once.
+Client approval: always. Release: yes, by person.
+Screen: queue, with the action it feeds.
+Needs: website-build, qa-report, usage-report.
+
+#### `proposal`
+Service: agency-only. Cadence: once.
+Client approval: always. Release: yes, by person.
+Screen: not in the product.
+Needs: none.
+
+#### `cost-model`
+Service: agency-only. Cadence: on-event.
+Client approval: none. Release: no.
+Screen: not in the product.
+Needs: generation-plan, production-plan.
+
 #### `security-questionnaire-answers`
 Service: agency-only. Cadence: once.
 Client approval: always. Release: yes, by person.

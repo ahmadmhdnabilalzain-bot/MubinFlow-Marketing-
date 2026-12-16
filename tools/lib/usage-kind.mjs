@@ -1,0 +1,22 @@
+// What a metered call is for, in the margin of an order (LEDGER 4lt):
+// models, pictures, video, voice, hosting or other. Read from the
+// provider and the model the gateway recorded; a call that fits no
+// rule is "other", shown as such, never dropped.
+const VIDEO = /video|veo|seedance|kling|wan-|lipsync|happy-wan/i;
+const PICTURE = /image|banana|seedream|imagen|background|upscale|soul/i;
+
+/** The kind of cost of one usage line. */
+export function kindOf(line) {
+  const model = String(line?.model ?? '');
+  switch (line?.provider) {
+    case 'elevenlabs': return 'voice';
+    case 'runpod': return 'hosting';
+    case 'google':
+      return VIDEO.test(model) ? 'video'
+        : PICTURE.test(model) ? 'pictures' : 'models';
+    case 'fal': case 'higgsfield':
+      return VIDEO.test(model) ? 'video'
+        : PICTURE.test(model) ? 'pictures' : 'other';
+    default: return 'other';
+  }
+}
