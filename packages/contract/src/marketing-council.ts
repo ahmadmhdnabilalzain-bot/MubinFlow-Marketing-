@@ -28,6 +28,7 @@ const Slug = z.string().regex(/^[a-z0-9][a-z0-9-]{0,39}$/);
 const Line = marketingData(200);
 const Para = marketingData(600);
 const Long = marketingData(1500);
+const Note400 = marketingData(400);
 
 export const MARKETING_COUNCIL_PHASES =
   ["brainstorm", "draft", "review", "bench"] as const;
@@ -71,7 +72,8 @@ export type MarketingCouncilInput = z.infer<typeof MarketingCouncilInput>;
 
 /** Round 1: one member's brainstorm. */
 export const MarketingCouncilNote = z.strictObject({
-  member: Slug, sector: Long, attractive: Long, extraValue: Long,
+  member: Slug, sector: Note400, attractive: Note400,
+  extraValue: Note400,
 });
 export type MarketingCouncilNote = z.infer<typeof MarketingCouncilNote>;
 
@@ -145,7 +147,7 @@ export type MarketingCouncilSeat = z.infer<typeof MarketingCouncilSeat>;
 const Ms = z.number().int().min(0);
 
 /** The whole council, accepted or refused. */
-export const MarketingCouncilRecord = z.strictObject({
+export const MarketingCouncilRun = z.strictObject({
   job: marketingData(40),
   status: z.enum(["accepted", "refused"]),
   refusedWhy: Para.optional(),
@@ -174,10 +176,10 @@ export const MarketingCouncilRecord = z.strictObject({
   }
   if (r.status === "accepted") acceptedProblems(r).forEach(bad);
 });
-export type MarketingCouncilRecord = z.infer<typeof MarketingCouncilRecord>;
+export type MarketingCouncilRun = z.infer<typeof MarketingCouncilRun>;
 
 /** Why a record may not be accepted; [] when it may. */
-function acceptedProblems(r: MarketingCouncilRecord): string[] {
+function acceptedProblems(r: MarketingCouncilRun): string[] {
   const out: string[] = [];
   if (r.elapsedMs > r.limitMs) {
     out.push(`the council took ${r.elapsedMs} ms, past the limit of `

@@ -42,7 +42,7 @@ export function packet(i: MarketingCouncilInput): string {
 /** Round 1: sector, what makes the site attractive, extra value. */
 export const brainstormPrompt = (i: MarketingCouncilInput) => [
   packet(i), "", "Round 1, brainstorm. Answer as JSON with four keys;",
-  "three are paragraphs of at most 80 words:",
+  "three are paragraphs of at most 400 characters:",
   '{"sector": what this client\'s sector and',
   'its buyers want from a website, "attractive": what would make',
   'this client\'s site attractive, "extraValue": what extra value we',

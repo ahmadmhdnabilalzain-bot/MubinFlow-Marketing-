@@ -1,9 +1,12 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
-  MarketingCouncilRecord, MARKETING_COUNCIL_LIMIT_MS,
+  MarketingCouncilRecord, MarketingCouncilRun, MARKETING_COUNCIL_LIMIT_MS,
 } from "@payroll/contract";
-import { marketingCouncilConcepts, marketingRunCouncil } from
-  "../../src/marketing";
+import {
+  marketingCouncilConcepts, marketingCouncilRecordBody, marketingRunCouncil,
+} from "../../src/marketing";
 import {
   conceptProblems, councilConcepts,
 } from "../../src/marketing/services/council-concepts";
@@ -25,8 +28,9 @@ describe("the council's happy path", () => {
       expect(p.backers.length).toBeGreaterThan(0);
       expect(p.backers).not.toContain(p.draft.drafter);
     }
-    expect(MarketingCouncilRecord.safeParse(r).success).toBe(true);
-    expect(r.seats.map((s) => s.vendor)).toEqual(["alpha", "beta", "alpha"]);
+    expect(MarketingCouncilRun.safeParse(r).success).toBe(true);
+    expect(r.seats.map((s) => s.vendor)).toEqual(
+      ["anthropic", "google", "anthropic"]);
     expect(r.bench?.result).toBe("won");
   });
   it("passes the concept contract's breadth gates", async () => {
@@ -81,7 +85,7 @@ describe("the time limit", () => {
       targetMs: 120_000, limitMs: 300_000, withinTarget: false,
       phaseMs: { brainstorm: 0, draft: 0, review: 0, bench: 0 },
       costUsd: 0 };
-    const e = MarketingCouncilRecord.safeParse(base);
+    const e = MarketingCouncilRun.safeParse(base);
     expect(e.success).toBe(false);
     expect(JSON.stringify(e.error?.issues)).toMatch(/past the limit/);
   });
@@ -284,13 +288,41 @@ describe("the website knowledge core", () => {
     const r = await run();
     const bad = { ...r, seats: r.seats.map((s, i) => i === 0 ? { ...s,
       core: { hash: "", readsPacks: false, filesRead: [] } } : s) };
-    const e = MarketingCouncilRecord.safeParse(bad);
+    const e = MarketingCouncilRun.safeParse(bad);
     expect(e.success).toBe(false);
     expect(JSON.stringify(e.error?.issues)).toMatch(/does not carry/);
     const bare = { ...r, seats: r.seats.map((s, i) => i === 0 ? { ...s,
       core: { hash: core.hash, readsPacks: true, filesRead: ["taste/x.md"] }
     } : s) };
-    expect(JSON.stringify(MarketingCouncilRecord.safeParse(bare).error
+    expect(JSON.stringify(MarketingCouncilRun.safeParse(bare).error
       ?.issues)).toMatch(/read no file of the website-guide/);
+  });
+});
+
+describe("the council-record artifact of the order", () => {
+  const fixture = JSON.parse(readFileSync(path.resolve(__dirname,
+    "../../../contract/tests/fixtures/marketing/council-record.json"),
+  "utf8"));
+  const doc = async () => {
+    const r = await run();
+    return { envelope: fixture.envelope, body: marketingCouncilRecordBody(r) };
+  };
+  it("is the body the order's gates accept", async () => {
+    const out = MarketingCouncilRecord.safeParse(await doc());
+    expect(out.success ? [] : out.error.issues).toEqual([]);
+  });
+  it("names the five as the written concepts are named", async () => {
+    const r = await run();
+    expect(marketingCouncilRecordBody(r).five).toEqual(
+      marketingCouncilConcepts(r.picks).map((c) => c.id));
+  });
+  it("says another model of the same vendor when only two vendors sit",
+    async () => {
+      expect((await doc()).body.timing.thirdVendor)
+        .toBe("another-model-same-vendor");
+    });
+  it("refuses to make a record from a refused council", async () => {
+    const r = await run(three({ bench: "reference" }));
+    expect(() => marketingCouncilRecordBody(r)).toThrow(/refused/);
   });
 });

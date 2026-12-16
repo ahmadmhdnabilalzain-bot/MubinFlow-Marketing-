@@ -7,7 +7,7 @@
 // timed against a limit of five minutes it cannot raise; a run past
 // it, or one that fails any gate, comes back as a refused record.
 import {
-  MarketingCouncilRecord, MARKETING_COUNCIL_BACKS, MARKETING_COUNCIL_PACK,
+  MarketingCouncilRun, MARKETING_COUNCIL_BACKS, MARKETING_COUNCIL_PACK,
   MARKETING_COUNCIL_MEMBERS_MIN, MARKETING_COUNCIL_PICKS,
   MARKETING_COUNCIL_TARGET_MS, MARKETING_COUNCIL_VENDORS_MIN,
   type MarketingCouncilBench, type MarketingCouncilDraft,
@@ -163,7 +163,7 @@ function record(r: CouncilRun, i: MarketingCouncilInput, w: Work,
   why?: string) {
   const ms = Math.round(elapsed(r));
   const seats = seatsOf(r, w);
-  return MarketingCouncilRecord.parse({ job: i.job, coreHash: i.core.hash,
+  return MarketingCouncilRun.parse({ job: i.job, coreHash: i.core.hash,
     status: why === undefined ? "accepted" : "refused",
     ...(why === undefined ? {} : { refusedWhy: why.slice(0, 600) }),
     seats, ...w, elapsedMs: ms, targetMs: MARKETING_COUNCIL_TARGET_MS,
@@ -178,7 +178,7 @@ function record(r: CouncilRun, i: MarketingCouncilInput, w: Work,
  * lost, a gate broken, the bench lost). */
 export async function marketingRunCouncil(input: MarketingCouncilInput,
   members: MarketingCouncilMember[], options: MarketingCouncilOptions = {}):
-  Promise<MarketingCouncilRecord> {
+  Promise<MarketingCouncilRun> {
   const r = startRun(members, options);
   const timer = setTimeout(() => r.ctl.abort(), r.limitMs);
   const w: Work = { notes: [], drafts: [], dropped: [], reviews: [],
