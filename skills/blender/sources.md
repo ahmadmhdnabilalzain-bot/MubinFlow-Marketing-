@@ -2368,3 +2368,53 @@
 - tier: P
 - supports: tracing method Light Probe or Screen-Trace; Screen-Trace falls
   back to light probes when a ray leaves the view; off by default on 5.3.1
+
+## S20201
+- title: Cameras (lens shift)
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/render/cameras.html
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: lens shift moves the vanishing points; horizontal lines stay
+  horizontal with shift but skew when the camera is rotated. Verbatim:
+  "Using lens shift is equivalent to rendering an image with a larger
+  FOV and cropping it off-center."
+
+## S20202
+- title: glTF 2.0 (import and export manual page)
+- publisher: Blender Manual 4.5
+- url: https://docs.blender.org/manual/en/4.5/addons/import_export/scene_gltf2.html
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: the exporter writes a single .glb with meshes, textures and
+  data; options for +Y up, applying modifiers and Draco mesh
+  compression. Verbatim: "Y Up Export using glTF convention, +Y up."
+  Read on the 4.5 page; the latest-version page was not served
+
+## S20203
+- title: glTF Transform (site and command-line page)
+- publisher: Don McCurdy, glTF Transform project
+- url: https://gltf-transform.dev/
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: S
+- supports: a glTF 2.0 toolkit for JavaScript; functions to prune unused
+  data, remove duplicates, compress meshes with Draco and convert
+  textures to WebP; its `optimize` command takes `--compress draco` and
+  `--texture-compress webp`. The README carries an MIT licence badge;
+  the LICENSE file and repository activity could not be read (the
+  GitHub API was closed to this session). Use: ideas and commands only
+
+## S20204
+- title: glTF-Blender-IO (README)
+- publisher: Khronos Group on GitHub
+- url: https://github.com/KhronosGroup/glTF-Blender-IO
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: the official Khronos Blender glTF 2.0 importer and exporter,
+  bundled and enabled by default in Blender 2.80 and later; mesh,
+  animation and texture compression happens in the export step. The
+  LICENSE file was not read; nothing is copied from it
