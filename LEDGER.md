@@ -5880,3 +5880,13 @@ The owner's words are in
   reviews, live test runs, media, costs, and an append-only history of
   what happened, when and by whom. Nothing about a job is stored
   without its job number.
+
+### 4kj. The site-v3 copy changes are approved (owner, 16 Dec)
+
+- **Owner**: "Approve all ten", on the ten client-line changes in
+  `docs/reviews/site-v3-copy-review.md` (CP-1, CP-9 to CP-11, AR-7,
+  AR-11, AR-15 to AR-18), two of them marked optional.
+- **Decided**: all ten apply, optional ones included, with every other
+  closed point in that review. Still open with the owner: a phone or
+  WhatsApp line near the buttons (G6) and what "Legal" covers (G7);
+  nothing is invented for either.
