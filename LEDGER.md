@@ -5940,3 +5940,12 @@ The owner's words are in
   Insurance Brokers; it no longer copies a grey clay layout. The site
   stays dark, so the dark pictures (1 and 3) lead. The same three
   calls (4km) apply.
+
+### 4ko. The owner's R1 picture is the base (owner, 16 Dec)
+
+- **Owner**: ran the lead's R1 prompt in Gemini and shared the result
+  ("thats what i got").
+- **Decided**: that picture (`docs/references/owner-heroes/owner-r1.jpg`)
+  is the base of the English wide hero. The picture model edits it to
+  fix its few text faults and makes the Arabic wide and the phone
+  poster from it, inside the three calls of 4km.

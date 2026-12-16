@@ -14,3 +14,7 @@ only; their words and their HR and payroll subject are not ours.
   glass cards.
 - owner-4.jpg: light, stacked glass layers, one module per layer,
   joined by glass columns.
+- owner-r1.jpg: the owner's own Gemini run of the lead's R1 prompt
+  (16 Dec): glass Marketing and Insurance Brokers windows, the agent
+  trail, six "Coming soon" panels. Small text faults to fix: "In
+  rpelnel" (In review), a garbled calendar row, "Nams" (Name).
