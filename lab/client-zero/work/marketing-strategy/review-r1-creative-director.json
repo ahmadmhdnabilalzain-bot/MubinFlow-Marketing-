@@ -1,0 +1,73 @@
+{
+ "role": "creative-director",
+ "artifact": "marketing-strategy",
+ "version": 1,
+ "round": 1,
+ "verdict": "change",
+ "points": [
+  {
+   "id": "P1",
+   "text": "S6 says 'a working system that makes the marketing work'. Proof today is a made-up bakery on scripted agents; no real client, payment page is a stand-in. It reads as a result, and any agency could say it. Believe instead: you see and approve every piece first.",
+   "rule": "Never publish-claim-without-proof (agent.md); LEDGER 4kj approved line; HANDOVER: no real client; plain-statements.md S6",
+   "kind": "blocking",
+   "section": "pageOne.guidingPolicy (S6)"
+  },
+  {
+   "id": "P2",
+   "text": "S4 versus agencies lists 'price shown in AED' as a win. The dossier says seven of eight UAE agencies show fixed prices and MubinFlow is dearer per piece (312.50 to 333.33 against 167), so price cannot be the argument. Same for Arabic: rivals show it.",
+   "rule": "research-dossier v2 diagnosis.differ; strategy-brand-review.md step 3 (swap test)",
+   "kind": "blocking",
+   "section": "audienceAndPositioning.messageHierarchy: S4, Reason 1"
+  },
+  {
+   "id": "P3",
+   "text": "Insurance Brokers cannot be designed from this: no promise, reason, screen or belief. S1 and S5 state its six functions as fact while S5 says 'stated, unchecked'. S3 and S6 are Marketing only, yet every concept must show them.",
+   "rule": "LEDGER 4is (fair, only what the product does today); inventory sections 8, 9: no Brokers screen",
+   "kind": "blocking",
+   "section": "pageOne.situation; claimsRegister (Insurance row)"
+  },
+  {
+   "id": "P4",
+   "text": "Order screen is the proof for 'fixed price, line by line' but shows Lean/Standard/Ambitious, not the two packages, AED 1,237.84 for 20 pieces plus boost against 5,000 real, and an SEO and GEO line (not open) with 'AI'. A visitor would anchor on it.",
+   "rule": "LEDGER 4hi, 4hj, 4kl; org/services.json search-optimisation available:false; checkout-order-desktop.png",
+   "kind": "blocking",
+   "section": "messageHierarchy: Reason 1; pageOne S3 second moment"
+  },
+  {
+   "id": "P5",
+   "text": "'You approve every piece' and S6 'approve first' sit beside 'do not claim nothing goes out without a touch' (silence approves after 48 hours). Designers need the rule: use the approved line verbatim and keep the silence line in the same view.",
+   "rule": "LEDGER 4ft; docs/reviews/site-v3-copy-review.md CP-1; client-piece-returned-desktop.png",
+   "kind": "note",
+   "section": "messageHierarchy: Promise; imageAndWordingRules"
+  },
+  {
+   "id": "P6",
+   "text": "S1 is six sentences, opens on 'a family of business systems', and 'smart agents' reads in the UAE as property or insurance agents, worse beside Brokers. A stranger cannot repeat it. Needs two plain sentences, one per live product.",
+   "rule": "LEDGER 4ir, 4is, 4kl; strategy-brand-review.md step 1 (restate in one sentence)",
+   "kind": "note",
+   "section": "pageOne.situation (S1)"
+  },
+  {
+   "id": "P7",
+   "text": "S3 tied to client-waiting-desktop.png checks out: one-touch Approve, a change request quoted, one Arabic caption. But the picture is flat blue and tan blocks and the app is English; 'in English or Arabic' and 'one standard' outrun the screens.",
+   "rule": "product-screen-inventory.md sections 3, 8, 9; invoice-desktop.png shows only a link label",
+   "kind": "note",
+   "section": "messageHierarchy: Reason 2; S3 moment of value"
+  },
+  {
+   "id": "P8",
+   "text": "Creative lens is thin. No site tone beyond one line for the community manager, nothing on how plain screens meet the owner's premium bar. Never-show list lacks logo walls, counters, testimonials, team photos implying people, robots or brains, flags.",
+   "rule": "LEDGER 4in, 4km, 4kn; frameworks/sector-technology.md; checklists/cultural-review.md",
+   "kind": "note",
+   "section": "audienceAndPositioning.imageAndWordingRules; handOff"
+  },
+  {
+   "id": "P9",
+   "text": "Hand-off asks every first screen to show S3 and S6, plus S1, two products and two buttons. S6 is a belief, so 'cannot show S6' is untestable. Give an order and a test: a cold reader states the belief; approval screen and Start lead.",
+   "rule": "frameworks/web-hero-direction.md; strategy testAndLearnAgenda test 1; LEDGER 4in (LCP 2.5 s)",
+   "kind": "note",
+   "section": "pageOne.actions; handOff creative-director"
+  }
+ ],
+ "summary": "Change. Strength to keep: honest limits, a clear never-claim list and S3 tied to a real screen. But S6 is generic and not believable from today's proof, S4 counts price shown as a win the dossier calls parity, Insurance Brokers has no belief or proof to design from, and the order screen would anchor a false price. Fix these four, then the rest are notes."
+}

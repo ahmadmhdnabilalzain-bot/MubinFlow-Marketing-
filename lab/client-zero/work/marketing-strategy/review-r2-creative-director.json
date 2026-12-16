@@ -1,0 +1,64 @@
+{
+ "role": "creative-director",
+ "artifact": "marketing-strategy",
+ "version": 2,
+ "round": 2,
+ "verdict": "change",
+ "closes": [
+  {
+   "id": "P1",
+   "how": "fixed",
+   "reason": "S6 now says you see every piece first and decide; the result and working-system claims are gone. New fault P10 on its wording."
+  },
+  {
+   "id": "P2",
+   "how": "fixed",
+   "reason": "S4 shows price and Arabic as parity and concedes dearer per piece, as the dossier says. The approval-screen win is marked unproven."
+  },
+  {
+   "id": "P3",
+   "how": "fixed",
+   "reason": "Brokers gets one plain sentence, the approved line and Book a demo only; must-not rows added; S3 and S6 are Marketing's."
+  },
+  {
+   "id": "P4",
+   "how": "fixed",
+   "reason": "checkout-order is withdrawn as proof; prices appear only as the owner's text table, as 4hj and 4hi set them."
+  },
+  {
+   "id": "P5",
+   "how": "fixed",
+   "reason": "The promise is used verbatim with the silence line in the same view, per 4ft and CP-1."
+  },
+  {
+   "id": "P6",
+   "how": "fixed",
+   "reason": "S1 is three short sentences, Marketing first, no 'family' or 'agents'."
+  },
+  {
+   "id": "P7",
+   "how": "fixed",
+   "reason": "S3 and Reason 2 now claim only what the screens show; the invoice claim is dropped."
+  },
+  {
+   "id": "P8",
+   "how": "fixed",
+   "reason": "Tone, a premium-from-light-and-motion rule and a never-show list are added."
+  },
+  {
+   "id": "P9",
+   "how": "fixed",
+   "reason": "First-screen order and a cold-reader test are set."
+  }
+ ],
+ "points": [
+  {
+   "id": "P10",
+   "text": "S6 says 'nothing made for you is used until you approve it'. LEDGER 4ft: no reply in 48 hours is approval and the piece goes out. The same document bars 'nothing goes out without a touch'. Reword to 'you see every piece first and decide'.",
+   "rule": "LEDGER 4ft; plain-statements.md S5 MUST NOT CLAIM row; never publish-claim-without-proof (agent.md)",
+   "kind": "blocking",
+   "section": "pageOne.guidingPolicy (S6)"
+  }
+ ],
+ "summary": "Change. Nine of nine round-1 points are closed. One new blocking point: S6 now says nothing is used until you approve it, which silence-as-approval (4ft, 48 hours) and the document's own must-not-claim row contradict. Delete that clause and keep 'you see every piece first and you decide'; then I agree."
+}

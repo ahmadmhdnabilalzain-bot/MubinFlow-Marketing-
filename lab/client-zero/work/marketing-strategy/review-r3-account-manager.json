@@ -1,0 +1,46 @@
+{
+ "role": "account-manager",
+ "artifact": "marketing-strategy",
+ "version": 3,
+ "round": 3,
+ "verdict": "change",
+ "points": [
+  {
+   "id": "P11",
+   "text": "Rejected-channels row says paid search costs 'AED 10 to 32 a click (dossier)'. The dossier gives USD (CPC 10.12; about USD 31.7 for seo terms, Google Ads, 2026-12-16). The currency is wrong and understates the cost. Write USD, or convert and date it.",
+   "rule": "Fault of fact; checklist Evidence: every number has a source; research-dossier v2 keywords (USD)",
+   "kind": "blocking",
+   "section": "journeyAndChannelPlan.rejectedChannels: Paid search"
+  },
+  {
+   "id": "P12",
+   "text": "The owner is asked twice. Action 1 and the open item ask all 35 brief questions by 18 Dec; later items re-ask Q22 (prices), Q23 to 25 (who answers, hours) and terms by 23 Dec. One date, one list: say these are inside the 35.",
+   "rule": "Task rule: open owner questions listed once; strategy-review.md Presentability (decision wanted on page one); LEDGER 4gi",
+   "kind": "blocking",
+   "section": "openItems; pageOne.actions"
+  },
+  {
+   "id": "P13",
+   "text": "Nothing says the strategy needs the owner's approval before it is final. Add one line on page one: provisional, awaiting the owner's approval on the strategy screen (client approval always); makers' dates hold until then.",
+   "rule": "strategy-review.md: client approval after sign-off; org/lifecycle/planning.json clientApproval always; hand-offs.md section 1",
+   "kind": "note",
+   "section": "pageOne; envelope.status"
+  },
+  {
+   "id": "P14",
+   "text": "ceilingCheck says paid media is 'AED 0.00 by decision'. No owner decision is on file; 0.00 means none authorised until the owner states a budget (Q18). Say 'none authorised yet', as the guardrail row does.",
+   "rule": "LEDGER 4hn; envelope.provisional totalMonthlyBudget; no claim without a source",
+   "kind": "note",
+   "section": "objectivesAndKpiTree.ceilingCheck"
+  },
+  {
+   "id": "P15",
+   "text": "Open item 'org/services.json marks SEO and GEO not open' is owned by me. It is the owner's call (public offer, price). Name the owner as decider; until then no SEO and GEO page may offer the service.",
+   "rule": "CLAUDE.md owner decisions; agent.md Owner rules (4gi); org/services.json search-optimisation available:false",
+   "kind": "note",
+   "section": "openItems; channels: plain-word search pages"
+  }
+ ],
+ "signedOff": false,
+ "summary": "Change. The six plain statements hold against the repo (org/product.json, org/services.json, LEDGER 4ft, 4hi, 4il, 4io, 4kj, 4kl, dossier). No invented client, review or figure; UAE only; 'smart' not AI; no compliance claim; 0.00 is not a forecast; MUST NOT CLAIM rows are honest. Two blocking points are small: a USD figure labelled AED (P11) and owner questions listed twice with two dates (P12). Notes P13 to P15 follow. Sign off once P11 and P12 are fixed."
+}
