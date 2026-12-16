@@ -105,13 +105,11 @@ test('no pack line says the content package posts', () => {
   assert.match(hand, /does not post/);
 });
 
-test('campaign work is x 20 inside the bundle sum (4gr)', () => {
+test('campaigns are the fixed ads service, not x 20 (4gr, 4hq)', () => {
+  const skill = flat(read('skills/costing-analyst/SKILL.md'));
+  assert.match(skill, /paid ads management is one service at aed 3,000/);
+  assert.doesNotMatch(skill, /campaign work is cost x 20/);
   const bundle = flat(read(
     'skills/costing-analyst/playbooks/estimate-a-package.md'));
-  assert.match(bundle, /campaigns are x 20, not x 5/);
-  assert.match(bundle, /campaigns line sits at x 20 inside the bundle/);
   assert.match(bundle, /never appears on the agency's invoice/);
-  const lines = flat(read(
-    'skills/costing-analyst/frameworks/service-route-lines.md'));
-  assert.match(lines, /total x 20, rounded up to aed 10/);
 });

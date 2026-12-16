@@ -125,9 +125,27 @@ export function checkPlan(text, table) {
   return findings.sort((a, b) => a.line - b.line);
 }
 
+/** The adapter's ratio table, read from its source file. */
+export const adapterRatios = () =>
+  readRatios(fs.readFileSync(ADAPTER, 'utf8'));
+
+/** Findings for one asset of a generation plan, as the route reads it:
+ * its model, its `size` setting and its prompt (LEDGER 4jy). */
+export function checkAsset({ model, size, prompt }, table) {
+  const findings = [];
+  if (!/nano[ -]banana[ -]3/i.test(model)) {
+    findings.push({ line: 1, why: `model "${model}" is not Nano Banana 3; `
+      + 'no size table is known for any other model' });
+  } else if (!size) {
+    findings.push({ line: 1, why: 'the asset states no size' });
+  } else checkSizes([size], table, findings);
+  checkPrompt({ line: 1, text: prompt }, findings);
+  return findings;
+}
+
 function main(file) {
   if (!file) throw new Error('usage: check-picture-plan.mjs <plan.md>');
-  const table = readRatios(fs.readFileSync(ADAPTER, 'utf8'));
+  const table = adapterRatios();
   const findings = checkPlan(fs.readFileSync(file, 'utf8'), table);
   for (const f of findings) console.log(`${file}: line ${f.line}: ${f.why}`);
   if (findings.length) process.exit(1);

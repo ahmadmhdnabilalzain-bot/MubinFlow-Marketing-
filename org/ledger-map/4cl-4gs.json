@@ -348,23 +348,21 @@
   {
     "id": "4du",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
-      "apps/web/tests/base-path.test.ts",
-      "apps/web/src/messages/en.json"
-    ],
-    "fix": "test brand string"
+      "apps/web/tests/brand.test.ts",
+      "apps/web/src/messages/en.json",
+      "apps/web/src/messages/ar.json"
+    ]
   },
   {
     "id": "4dv",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
-      "tools/landed-web-w1.test.mjs",
-      "packages/site-deploy/tests/credential.test.ts",
+      "tools/services.test.mjs",
       "org/services.json"
-    ],
-    "fix": "test service approval routes"
+    ]
   },
   {
     "id": "4dw",
@@ -400,13 +398,13 @@
   {
     "id": "4dz",
     "class": "rule",
-    "grade": "conflict",
+    "grade": "enforced",
     "evidence": [
-      "packages/contract/src/marketing-product.ts",
+      "tools/services.test.mjs",
+      "apps/web/tests/plain-words.test.ts",
       "org/services.json",
-      "apps/web/src/messages/en.json"
-    ],
-    "fix": "align service names"
+      "packages/contract/src/marketing-product.ts"
+    ]
   },
   {
     "id": "4ea",

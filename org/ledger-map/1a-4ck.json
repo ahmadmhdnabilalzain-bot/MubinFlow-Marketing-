@@ -9,8 +9,8 @@
  "counts": {
   "classes": {"rule": 94, "fact": 10, "superseded": 9},
   "rulesByGrade": {
-   "enforced": 38,
-   "partial": 41,
+   "enforced": 39,
+   "partial": 40,
    "text only": 13,
    "missing": 0,
    "conflict": 2
@@ -1491,17 +1491,10 @@
    "id": "4ch",
    "title": "A costing agent; price is five times cost",
    "class": "rule",
-   "grade": "partial",
+   "grade": "enforced",
    "evidence": [
-    "packages/engine/tests/marketing/proposal.test.ts",
-    "packages/engine/src/marketing/proposal-price.ts",
-    "packages/contract/tests/marketing-product-ids.test.ts",
-    "skills/costing-analyst/SKILL.md"
-   ],
-   "fix": [
-    "Two price paths: marketingProposalPrice (5, tested, no",
-    "caller) and the plan multiplier setting (default 5). Wire",
-    "one and add a test that both agree."
+    "packages/engine/tests/marketing/proposal.test.ts: one multiplier",
+    "packages/contract/tests/marketing-product-ids.test.ts: default"
    ],
    "proof": "P2"
   },

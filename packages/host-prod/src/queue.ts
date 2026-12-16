@@ -25,6 +25,7 @@ import type { AlertBook, HealthPort, Notifier } from "@payroll/marketing-watch";
 import type { MarketingOperatorSettings } from "@payroll/contract";
 import { DEFAULT_KINDS, type HostConfig } from "./config";
 import { agentHandler, kindHandlers } from "./handlers";
+import { withJobCap } from "./job-usage";
 import type { KindBounds } from "./health";
 import type { PartBook } from "./parts";
 
@@ -118,10 +119,13 @@ const noRun = { call: async () => ({ ok: false as const,
 
 /** The handler of `agent-run`, over the real runner. */
 function agentOf(d: QueueDeps, inner: Inner): Handler {
-  const real: MarketingRunner = createRunner({ root: d.root ?? ROOT,
+  const jobsRoot = d.config.jobs?.root;
+  const made: MarketingRunner = createRunner({ root: d.root ?? ROOT,
     limits: { maxTurns: 60, maxSeconds: 900, maxCostMicros:
       d.config.queue.runCeilingMicros }, clock: d.ports.clock, ids: d.ids,
-    session: d.session, sink: { event: () => undefined } });
+    session: d.session, sink: { event: () => undefined },
+    ...(jobsRoot ? { jobsRoot } : {}) });
+  const real = jobsRoot ? withJobCap(made, d.ports.store, jobsRoot) : made;
   const model = d.config.vendors.model;
   const tools = (u: { payload: unknown }) => {
     const run = (u.payload as { run?: RunOf } | null)?.run;

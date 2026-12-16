@@ -864,7 +864,7 @@ For every task:
   - reviewed by: none
   - signed off by: none
   - client approval: none
-  - needs first: `service-plan` (signed-off)
+  - needs first: `service-plan` (signed-off); `usage-report` (signed-off)
   - hands off to: `account-manager` (one Hand-off row for each, and no other;
     the signer and reviewers are reached by the sign-off route, not a Hand-off
     row)

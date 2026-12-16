@@ -95,7 +95,50 @@
     },
     {
       "id": "search-optimisation",
-      "name": "Search (SEO, GEO, AEO, AIO, SXO)",
+      "name": "SEO, GEO, AEO, AIO and SXO",
+      "nameAr": "SEO وGEO وAEO وAIO وSXO",
+      "description": [
+        [
+          "SEO: Ranking in Google search results."
+        ],
+        [
+          "GEO: Being named in the answers that chat",
+          "assistants give."
+        ],
+        [
+          "AEO: Your answer shown directly when people ask",
+          "a question."
+        ],
+        [
+          "AIO: Appearing in the summary Google shows above",
+          "its results."
+        ],
+        [
+          "SXO: The page people land on answers them and",
+          "leads them to get in touch."
+        ]
+      ],
+      "descriptionAr": [
+        [
+          "SEO: الظهور في نتائج بحث Google."
+        ],
+        [
+          "GEO: أن يُذكر اسمك في الإجابات التي تقدمها",
+          "المساعدات الذكية."
+        ],
+        [
+          "AEO: أن تظهر إجابتك مباشرة عندما يطرح الناس",
+          "سؤالهم."
+        ],
+        [
+          "AIO: الظهور في الملخص الذي يعرضه Google أعلى",
+          "نتائجه."
+        ],
+        [
+          "SXO: أن تجيب الصفحة التي يصل إليها الزائر عن",
+          "سؤاله وتقوده إلى التواصل."
+        ]
+      ],
       "available": false,
       "artifacts": [
         "assessment-search",
@@ -220,7 +263,13 @@
     },
     {
       "id": "logo",
-      "name": "Logo and identity",
+      "name": "Logo & Brand Identity",
+      "nameAr": "الشعار والهوية البصرية",
+      "approvers": [
+        "account-manager",
+        "creative-director",
+        "managing-director"
+      ],
       "lead": "logo-designer",
       "available": true,
       "services": [
@@ -282,7 +331,13 @@
     },
     {
       "id": "website",
-      "name": "Website design and build",
+      "name": "Website Design & Build",
+      "nameAr": "تصميم وبناء المواقع",
+      "approvers": [
+        "account-manager",
+        "creative-director",
+        "managing-director"
+      ],
       "lead": "web-developer",
       "available": false,
       "services": [
@@ -337,7 +392,13 @@
     },
     {
       "id": "profile",
-      "name": "Company profile and business kit",
+      "name": "Company Profile & Business Kit",
+      "nameAr": "ملف الشركة وأدوات الأعمال",
+      "approvers": [
+        "account-manager",
+        "creative-director",
+        "managing-director"
+      ],
       "available": false,
       "services": [
         "always",
