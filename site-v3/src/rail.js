@@ -32,6 +32,6 @@ export function pinChooser() {
   const watch = (el, key, th) => new IntersectionObserver(([e]) => {
     state[key] = e.isIntersecting; sync();
   }, { threshold: th }).observe(el);
-  watch(hero, "hero", 0.35);
+  watch(hero, "hero", 0.02);
   watch(document.querySelector(".company"), "end", 0.05);
 }

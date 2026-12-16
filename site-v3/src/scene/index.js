@@ -63,10 +63,13 @@ export async function startScene(canvas, opts) {
     bottom: -30, near: 1, far: 140 });
   key.target.position.set(60, 0, 0);
   scene.add(key, key.target);
+  const rim = new THREE.DirectionalLight(0x8fb4ff, 0.9);
+  rim.position.set(40, 10, -30);
+  scene.add(rim);
   const composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
   if (!phone && !location.search.includes("nobloom")) composer.addPass(new UnrealBloomPass(
-    new THREE.Vector2(innerWidth, innerHeight), 0.16, 0.3, 1.15));
+    new THREE.Vector2(innerWidth, innerHeight), 0.1, 0.25, 1.2));
   composer.addPass(new OutputPass());
   const air = dust(phone ? 250 : 700, curve);
   scene.add(air.points);

@@ -15,7 +15,7 @@ main, .company { position: relative; z-index: 1; }
   position: fixed; inset-block-start: 0; inset-inline: 0; z-index: 20;
   display: flex; justify-content: space-between; align-items: center;
   padding: 1.1rem var(--gutter) 1.6rem;
-  background: linear-gradient(var(--ink) 55%, transparent);
+  background: linear-gradient(oklch(0.194 0.016 256.8 / 0.96) 70%, transparent);
 }
 .mark img { width: clamp(8.5rem, 14vw, 10.75rem); height: auto; }
 .lang {

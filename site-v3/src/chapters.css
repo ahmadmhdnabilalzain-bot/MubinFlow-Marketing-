@@ -25,10 +25,11 @@
 @media (max-width: 700px) {
   .rail ul { grid-template-columns: 1fr 1fr; }
   .rail li { padding-inline-end: 0.8rem; }
-  .beat { min-height: 120svh; align-content: end; padding-block: 12svh 8svh;
+  :root { --step-3: clamp(3.1rem, 14vw, 4.4rem); }
+  .beat { min-height: 100svh; align-content: end; padding-block: 12svh 8svh;
     }
   .beat > * { max-inline-size: none; }
-  .hero { padding-block-start: 38svh; }
+  .hero { padding-block-start: 50svh; }
   body::after {
     content: ""; position: fixed; inset-inline: 0; inset-block-end: 0;
     height: 62svh; z-index: 0; pointer-events: none;

@@ -6,8 +6,8 @@ export const COUNT = 8;
 export const SPACING = 17;
 
 export function stationPoint(i) {
-  return new THREE.Vector3(i * SPACING, 1.5 * Math.sin(i * 0.7),
-    6 * Math.sin(i * 0.85));
+  return new THREE.Vector3(i * SPACING, 2.6 * Math.sin(i * 0.9),
+    10 * Math.sin(i * 1.05));
 }
 
 export function makeCurve() {
@@ -30,8 +30,9 @@ void main(){
   float pulse = 0.5 + 0.5 * sin((vU * 60.0 - uTime * 2.4) * 3.14159);
   vec3 warm = vec3(0.96, 0.83, 0.26) * (0.7 + 0.5 * pulse * pulse);
   float shim = 0.75 + 0.25 * sin(vU * 90.0 - uTime * 0.8);
-  vec3 cool = vec3(0.5, 0.45, 0.2) * 0.55 * shim;
-  gl_FragColor = vec4(mix(cool, warm, lit), 1.0);
+  vec3 cool = vec3(0.5, 0.45, 0.2) * 0.4 * shim;
+  float tail = 1.0 - smoothstep(uLive + 0.05, uLive + 0.4, vU);
+  gl_FragColor = vec4(mix(cool * tail, warm, lit), 1.0);
 }`;
 
 export function makeThread(curve, uLive) {

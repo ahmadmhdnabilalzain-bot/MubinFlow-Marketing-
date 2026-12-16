@@ -39,3 +39,23 @@ path, phone scrim. Not fixed: no product evidence exists to show.
   (5) the pinned chooser covers list rows, two sections on screen.
 - Grade note from the reviewer: the claim half-holds; the file is
   authored but the visible finish reads level 3.
+
+### Fixes after round 2 (made for round 3)
+Poster re-captured without text (it had held a picture of the
+footer); bloom lowered; unlit stations and thread recoloured from the
+lit material; the "more sectors" list that repeated the hero row cut;
+chooser moved to the bottom corner; soft text scrim on desktop.
+
+## Round 3 (English and Arabic, desktop and phone)
+
+- Films: EN 1440, EN 390, AR 1440, AR 390; gpu true (RTX 4090);
+  references the same three.
+- Grade claimed: agency-scale.
+- Verdict: fix, rubric level 3 (high end).
+- Critique, five defects: (1) "you choose where it lands" is told, not
+  shown: straight thread, eight identical stations; (2) bloom clips the
+  lit station, unlit rings olive and faceted; (3) dead beats and the
+  chooser shown three times; (4) text under the thread, header
+  translucent so text overprints the wordmark; (5) phone is a squeezed
+  desktop, timid headline, empty phone beats.
+- Reviewer on Arabic: composed, not mirrored; no stop seen.
