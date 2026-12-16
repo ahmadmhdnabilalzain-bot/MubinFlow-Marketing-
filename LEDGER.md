@@ -5822,3 +5822,16 @@ The owner's words are in
   (who, what, rounds, time, cost) so each agent's work and efficiency
   can be read. Each role on it is audited against a senior bar for
   website work and its gaps filled from vetted sources.
+
+### 4kf. Work moves in loops until everyone agrees (owner, 16 Dec)
+
+- **Owner**: "this feels like a real company. It's not just one-way
+  communication ... sometimes it takes back and forth communication.
+  So it should be like a loop. Everyone need to agree."
+- **Decided**: every step of a website order (and any order) runs the
+  review loop of `docs/standards/hand-offs.md` ("Points, rounds and
+  returns"): reviewers raise points; the maker fixes each or answers
+  with a reason; the reviewer closes it or holds it; the step closes
+  only when every reviewer has closed its blocking points (all agree).
+  After two returns the signer decides, then the signer's lead, then
+  the owner. Every point, answer and return is in the step record.
