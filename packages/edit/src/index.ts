@@ -55,3 +55,16 @@ export type { Refused as MarketingEditRefused, Rendered
 export { normaliseLoudness as marketingEditNormaliseLoudness }
   from "./loudnorm";
 export type { Normalised as MarketingEditNormalised } from "./loudnorm";
+export { redact as marketingEditRedact } from "./redact";
+export type { RedactOptions as MarketingEditRedactOptions,
+  RedactResult as MarketingEditRedacted } from "./redact";
+export { straighten as marketingEditStraighten } from "./straighten";
+export type { StraightenOptions as MarketingEditStraightenOptions,
+  StraightenResult as MarketingEditStraightened } from "./straighten";
+export { sphereView as marketingEditSphereView } from "./sphere";
+export type { SphereOptions as MarketingEditSphereOptions,
+  SphereResult as MarketingEditSphereViewed } from "./sphere";
+export { deinterlace as marketingEditDeinterlace, detectInterlace
+  as marketingEditDetectInterlace } from "./deinterlace";
+export type { DeinterlaceOptions as MarketingEditDeinterlaceOptions,
+  DeinterlaceResult as MarketingEditDeinterlaced } from "./deinterlace";
