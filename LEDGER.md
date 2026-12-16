@@ -5898,3 +5898,19 @@ The owner's words are in
   poster, after the generation specialist approved the prompts.
 - **Decided**: the three calls run once each; the creative director
   and the quality reviewer review the results before any page use.
+
+### 4kl. Contact form, our own legal pages, "smart" not "AI" (owner, 16 Dec)
+
+- **Owner**: "the site doesnt show. there is a contact page with a
+  form to fill." "legal should be written by you." "which links?"
+  "try to avoid AI and mention smart."
+- **Decided**: no phone or WhatsApp line on the site (G6 closed). A
+  contact page in both languages carries a form; the buttons and
+  "Contact" lead to it. The team writes the terms and privacy pages
+  (G7 closed), with no claim of compliance, certification or
+  regulator acceptance; the privacy notice covers what the form
+  collects. Site copy avoids the word "AI" and its Arabic; where a
+  word is needed, "smart" (ذكي). This answers the Insurance Brokers
+  question: it is not called AI-driven, and neither is Marketing.
+  Every link on the page leads to a built page: contact, about,
+  marketing, terms and privacy, in English and Arabic.
