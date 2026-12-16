@@ -884,9 +884,10 @@
     "evidence": [
       "site-v2/tests/site.test.mjs",
       "test: 4kl: copy has no AI, in either language",
-      "test: 4kl: footer links lead to built pages"
+      "test: 4kl: footer links lead to built pages",
+      "test: 4kl: after the build, every internal link has a built file"
     ],
-    "fix": "Open: contact, terms, privacy pages unbuilt (todo tests)"
+    "fix": "Open: contact, terms, privacy pages (4ky job); todo test"
   },
   {
     "id": "4km",

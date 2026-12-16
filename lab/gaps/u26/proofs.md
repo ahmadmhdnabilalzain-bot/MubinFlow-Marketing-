@@ -31,3 +31,19 @@
 
 ## all faults removed
     (no failures)
+
+# Round 2: header, tour, rest widened; dist crawl test
+
+## fault: link to unbuilt page in site-v2/src/render/rest.js
+    not ok 3 - 4kl: after the build, every internal link has a built file
+
+## fault: link to unbuilt page in site-v2/src/render/header.js
+    not ok 3 - 4kl: after the build, every internal link has a built file
+
+## fault: link to unbuilt page in site-v2/src/render/tour.js
+    not ok 3 - 4kl: after the build, every internal link has a built file
+
+## faults removed
+    # pass 8
+    # fail 0
+    # todo 1

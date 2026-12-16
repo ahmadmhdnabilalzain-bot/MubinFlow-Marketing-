@@ -1,6 +1,10 @@
 // Proof tests for LEDGER 4kl, 4ih, 4ii, 4il, 4ir, 4is (gap unit U26).
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { execSync } from "node:child_process";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { page } from "../src/render/page.js";
 import { footer } from "../src/render/footer.js";
 import { family } from "../src/render/family.js";
@@ -9,7 +13,7 @@ import { ar } from "../src/content/ar.js";
 import { PRODUCTS, hrefFor } from "../src/content/products.js";
 
 const LANGS = [en, ar];
-// Pages render.mjs writes. A link must lead to one of these.
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const BUILT = ["/", "/en/", "/ar/"];
 
 const links = (html) =>
@@ -42,20 +46,36 @@ test("4kl: footer links lead to built pages", () => {
   }
 });
 
-test("4kl: every link on the page leads to a built page", {
-  todo: "blocked: header.js, tour.js, rest.js (off limits) and "
-    + "products.js link to /contact/ and /marketing/, not built",
-}, () => {
-  for (const t of LANGS) {
-    const html = page(t);
+test("4kl: after the build, every internal link has a built file", () => {
+  execSync("npm run build", { cwd: ROOT, stdio: "pipe" });
+  const dist = join(ROOT, "dist");
+  const pages = [];
+  const walk = (d) => readdirSync(d, { withFileTypes: true }).forEach((e) =>
+    (e.isDirectory() ? walk(join(d, e.name))
+      : e.name.endsWith(".html") && pages.push(join(d, e.name))));
+  walk(dist);
+  assert.ok(pages.length >= 3);
+  const missing = [];
+  for (const f of pages) {
+    const html = readFileSync(f, "utf8");
     for (const h of links(html).filter(internal)) {
-      assert.ok(leads(h, html), `${t.lang}: ${h} has no page`);
+      assert.notEqual(h, "null");
+      if (h.startsWith("#")) {
+        if (!ids(html).has(h.slice(1))) missing.push(`${f} ${h}`);
+        continue;
+      }
+      const path = h.split(/[?#]/)[0];
+      const file = path.endsWith("/") ? join(dist, path, "index.html")
+        : join(dist, path);
+      if (!existsSync(file)) missing.push(`${f} ${h}`);
     }
   }
+  assert.deepEqual(missing, []);
 });
 
 test("4kl: contact, terms, privacy pages exist in both languages", {
-  todo: "blocked: no page is built; the brief forbids inventing one",
+  todo: "LEDGER 4ky: these pages come through our own site job in "
+    + "the coded flow, not built here",
 }, () => {
   for (const p of ["contact", "terms", "privacy"]) {
     for (const pre of ["/en", "/ar"]) {

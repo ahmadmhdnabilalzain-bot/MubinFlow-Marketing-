@@ -1,0 +1,12 @@
+phone en: AI in text=false
+  / -> 200 html
+  /ar/ -> 200 html
+phone ar: AI in text=false
+  /ar/ -> 200 html
+  /en/ -> 200 html
+desktop en: AI in text=false
+  / -> 200 html
+  /ar/ -> 200 html
+desktop ar: AI in text=false
+  /ar/ -> 200 html
+  /en/ -> 200 html
