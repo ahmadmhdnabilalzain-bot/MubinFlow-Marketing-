@@ -5701,3 +5701,16 @@ The owner's words are in
   ElevenLabs use); every generated sound checks itself and retries
   once; brand sound packs with labelled effects. Our own code;
   repositories are named as idea sources only.
+
+### 4jw. Concept art from a picture model first (owner, 16 Dec)
+
+- **Owner**: four picture-model concepts beat round 3 of site-v3 on
+  art; "if this method will always get us better work, then why
+  don't we use it?"
+- **Decided**: site-v3 stops polishing a primitive scene. It makes
+  concept art with a picture model first (four directions of the
+  approved idea, owner picks one), then turns the chosen art into
+  the 3D station by image-to-3D and builds to match it. The picture
+  plan still comes to the owner before generation (4jo). Lesson for
+  every website: a concept is shown as pictures, not words (as 4jr
+  already decided for clients).
