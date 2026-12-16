@@ -6,6 +6,7 @@ import { marketingSchemaFor } from "./marketing-registry";
 import { MarketingPeriod, MarketingWeek } from "./marketing-fields";
 import { MARKETING_LIFECYCLE } from "./marketing-lifecycle";
 import { MarketingClientId } from "./marketing-product-ids";
+import { MarketingJobNumber } from "./marketing-product-job";
 
 type Path = (string | number)[];
 
@@ -23,6 +24,7 @@ export type MarketingDocumentIdentity = {
 };
 
 type Identified = {
+  jobNumber?: string | undefined;
   envelope: { artifact: string; version: number };
   period?: string | undefined; key?: string | undefined;
 };
@@ -38,7 +40,8 @@ MarketingDocumentIdentity {
  * keys documents by it, under the client. */
 export function marketingDocumentStorageKey(d: Identified): string {
   const i = marketingDocumentIdentity(d);
-  return [i.artifact, i.period ?? "-", i.key ?? "-",
+  return [...(d.jobNumber ? [`j:${d.jobNumber}`] : []), i.artifact,
+    i.period ?? "-", i.key ?? "-",
     `v${d.envelope.version}`].join("/");
 }
 
@@ -76,6 +79,7 @@ function checkIdentity(d: {
 
 export const MarketingStoredDocument = z.strictObject({
   client: MarketingClientId,
+  jobNumber: MarketingJobNumber.optional(),
   envelope: MarketingEnvelope,
   period: MarketingPeriod.optional(),
   key: z.string().regex(KEY).optional(),

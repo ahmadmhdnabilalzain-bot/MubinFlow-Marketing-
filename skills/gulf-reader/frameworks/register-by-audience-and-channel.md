@@ -30,7 +30,11 @@ silent; the sheet always wins.
 
 - **Government, legal, health, finance, tax**: Modern Standard. A Gulf
   word reads as careless to the reader and may read as a promise.
-- **Website body and formal print**: Modern Standard or white dialect.
+- **Website body and formal print**: Modern Standard as an Arabic
+  newspaper writes it; no dialect, no accent (ledger 4ke). Dialect is
+  each client's social media decision. On a website page a dialect
+  marker is a finding, and the read is for culture, not dialect: see
+  [read a business website](../playbooks/read-a-business-website.md).
 - **Social caption, reel text**: white dialect; one or two Gulf words
   where the persona is Gulf and the sheet lists them.
 - **Replies and WhatsApp**: warm white dialect; a Gulf greeting is
@@ -48,8 +52,9 @@ its reason.
 
 1. **Would a person say it?** Read it aloud in your head in a majlis,
    a WhatsApp group and an office. If it sounds like a notice in the
-   wrong place, it is MSA where dialect is wanted. If it sounds like a
-   friend in a place that needs a brochure, it is the reverse.
+   wrong place, it is MSA where dialect is wanted (never on a website).
+   If it sounds like a friend in a place that needs a brochure, it is the
+   reverse.
 2. **Whose voice?** Each marker is tabled Emirati, in the sheet, or
    untabled (see [Emirati markers](emirati-markers.md)). An Emirati
    marker in a line the sheet sets to white dialect is a finding.

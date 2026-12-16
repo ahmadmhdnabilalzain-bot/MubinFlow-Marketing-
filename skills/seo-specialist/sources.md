@@ -1,3 +1,92 @@
+## S38923
+- title: Understand JavaScript SEO basics
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: evergreen Chromium rendering queue, SSR advice, soft 404 handling,
+  JavaScript-injected canonical; page updated 2026-03-04
+## S38924
+- title: Fix lazy-loaded content
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/javascript/lazy-loading
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: load content when visible in the viewport, Google does not interact
+  with the page, paged URLs for infinite scroll
+## S38925
+- title: Spam policies for Google web search (cloaking)
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/essentials/spam-policies
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: cloaking defined as different content for users and search engines;
+  make script and image content accessible instead
+## S38926
+- title: Software app (SoftwareApplication) structured data
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/structured-data/software-app
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: required name, offers.price and a rating or review; validate,
+  deploy, inspect; page updated 2026-09-08
+## S38927
+- title: Organization structured data
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/structured-data/organization
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: place on the home page or one about page, recommended properties
+  such as sameAs and logo; page updated 2026-09-08
+## S38928
+- title: AI features and your website
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/ai-features
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: indexed and snippet-eligible pages qualify; no special markup or
+  llms.txt needed; page updated 2026-12-02
+## S38929
+- title: Robots meta tag, data-nosnippet and X-Robots-Tag specifications
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: nosnippet, max-snippet and data-nosnippet rules
+## S38930
+- title: Overview of OpenAI crawlers
+- publisher: OpenAI Platform documentation
+- url: https://platform.openai.com/docs/bots
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: OAI-SearchBot for search, GPTBot for training, ChatGPT-User for user
+  actions
+## S38931
+- title: Tell Google about localized versions of your page
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/specialty/international/localized-versions
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: hreflang return links, x-default, fully-qualified alternates; page
+  updated 2026-09-21
+## S38932
+- title: Managing multi-regional and multilingual sites
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: separate URLs per language, no automatic language redirects, no IP-
+  based content, language read from visible text; page updated 2026-12-07
 ## S2
 - title: How Google interprets the robots.txt specification
 - publisher: Google Search Central

@@ -2,6 +2,7 @@
 import { z } from "zod";
 import { Timestamp, text } from "./primitives";
 import { MarketingId } from "./marketing-id";
+import { MarketingJobNumber } from "./marketing-product-job";
 import { MarketingPeriod, MarketingRef, marketingProse }
   from "./marketing-fields";
 import { MarketingAgentId, MarketingArtifactId } from "./marketing-org";
@@ -16,6 +17,7 @@ import {
 export const MarketingTask = z.strictObject({
   id: MarketingId,
   client: MarketingClientId,
+  jobNumber: MarketingJobNumber.optional(),
   agent: MarketingAgentId,
   artifact: z.union([MarketingArtifactId, z.literal("consult")]),
   step: z.string().regex(/^[a-z0-9][a-z0-9-]{0,59}$/),
@@ -60,6 +62,7 @@ export type MarketingTask = z.infer<typeof MarketingTask>;
 export const MarketingAgentRun = z.strictObject({
   id: MarketingId,
   client: MarketingClientId,
+  jobNumber: MarketingJobNumber.optional(),
   task: MarketingId,
   agent: MarketingAgentId,
   model: text(1, 80),

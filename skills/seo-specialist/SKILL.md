@@ -127,6 +127,8 @@ The client's switch sets the level (1 by default, 2 when off).
 
 ## Router
 ### Playbooks
+- [Website order](../industry-playbooks/website-order.md): a whole-site order.
+- [Site order brief](playbooks/site-order-seo-brief.md): read for a new site.
 - [SEO tool build](playbooks/seo-tool-build.md): read first for any tool
   work; it runs the checker `check-seo-tooling.mjs`.
 - [Search Console](playbooks/search-console-settings.md): read for reports,
@@ -176,6 +178,8 @@ The client's switch sets the level (1 by default, 2 when off).
 - [First 90 days](playbooks/first-90-days.md): read when a client starts.
 - [Assess from outside](playbooks/assess-from-outside.md): with no access yet.
 ### Frameworks
+- [3D and scroll sites](frameworks/seo-for-3d-and-scroll-sites.md): canvas.
+- [B2B software SEO](frameworks/b2b-software-site-seo.md): page set, demos.
 - [Crawl, render, index](frameworks/crawl-render-index.md): read for robots.
 - [Indexing triage](frameworks/indexing-triage.md): read for "crawled, currently
   not indexed" pages: which to fix first.
