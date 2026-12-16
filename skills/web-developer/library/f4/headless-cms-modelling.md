@@ -90,6 +90,15 @@ access from "Access and hooks"; the choice from "Choosing".
   CDN with resized variants (see
   [media and fonts](../../frameworks/media-and-fonts.md)).
 
+## Asset library
+
+- Rule: one folder per type (photo, logo, document, video); every
+  asset has required alt text in both languages and a rights field
+  (owner, licence, end date); pages reference an asset by id, never by
+  copied file. [judgment]
+- Before delete, run a usage check: list every page that references
+  the asset; block the delete while any remain.
+
 ## Choosing
 
 - Payload, Strapi or Directus (self-hosted, code-first): fits a client with a

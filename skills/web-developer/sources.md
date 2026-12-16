@@ -8259,3 +8259,149 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - retrieved: 2026-12-16
 - tier: S
 - supports: a tree test needs only the text tree and the tasks, no layout
+## S45700
+- title: OWASP File Upload Cheat Sheet
+- publisher: OWASP Cheat Sheet Series
+- url: https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: allowlisted extensions; Content-Type and signature checks not
+  enough alone; generated filenames; size limits; storage off the webroot;
+  antivirus or CDR; least-privilege permissions
+## S45701
+- title: Web Frontend Security Cheat Sheet
+- publisher: OWASP Cheat Sheet Series
+- url: https://cheatsheetseries.owasp.org/cheatsheets/Web_Frontend_Security_Cheat_Sheet.html
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: all data untrusted; innerHTML risk; textContent for text;
+  DOMPurify for user HTML
+## S45702
+- title: OWASP Top 10:2025
+- publisher: OWASP
+- url: https://top10.owasp.org/2025/
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: the 2025 list A01 to A10 is the current edition
+## S45703
+- title: Window: postMessage() method
+- publisher: MDN
+- url: https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: always give a specific targetOrigin, not *
+## S45704
+- title: Trusted Types API
+- publisher: MDN
+- url: https://developer.mozilla.org/en-US/docs/Web/API/Trusted_Types_API
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: injection sinks: HTML, JavaScript and script URL sinks; policy-
+  based guard against DOM XSS
+## S45705
+- title: accept attribute (input type file)
+- publisher: MDN
+- url: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/accept
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: accept lists file types the input should offer; a type hint
+## S45706
+- title: Metadata and OG images
+- publisher: Next.js documentation
+- url: https://nextjs.org/docs/app/getting-started/metadata-and-og-images
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: metadata object, generateMetadata, opengraph-image files,
+  ImageResponse with custom fonts, streaming metadata off for bots
+## S45707
+- title: Image Optimization
+- publisher: Next.js documentation
+- url: https://nextjs.org/docs/app/getting-started/images
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: next/image sizing, layout-shift prevention, remote patterns
+  allowlist
+## S45708
+- title: Font Optimization
+- publisher: Next.js documentation
+- url: https://nextjs.org/docs/app/getting-started/fonts
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: next/font self-hosts fonts, no layout shift, variable fonts advised
+## S45709
+- title: loading.js
+- publisher: Next.js documentation
+- url: https://nextjs.org/docs/app/api-reference/file-conventions/loading
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: loading file wraps the page in Suspense; layout runtime data is
+  not covered
+## S45710
+- title: Error Handling
+- publisher: Next.js documentation
+- url: https://nextjs.org/docs/app/getting-started/error-handling
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: expected errors as return values; error boundaries for uncaught
+  exceptions; not-found
+## S45711
+- title: Server islands
+- publisher: Astro documentation
+- url: https://docs.astro.build/en/guides/server-islands/
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: server:defer, fallback content, serialisable props, adapter needed
+## S45712
+- title: Images
+- publisher: Astro documentation
+- url: https://docs.astro.build/en/guides/images/
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: Image and Picture components; src images processed; remote sources
+  need authorisation
+## S45713
+- title: CSS (Next.js)
+- publisher: Next.js documentation
+- url: https://nextjs.org/docs/app/getting-started/css
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: CSS Modules scope class names; Tailwind; CSS-in-JS guide
+## S45714
+- title: Styling (Astro)
+- publisher: Astro documentation
+- url: https://docs.astro.build/en/guides/styling/
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: style rules scoped by default; low-specificity selectors safe
+## S45715
+- title: Architecture Decision Records
+- publisher: adr.github.io
+- url: https://adr.github.io/
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: an architectural decision is a justified design choice; ADR
+  capture practice
+## S45716
+- title: Baseline
+- publisher: web.dev
+- url: https://web.dev/baseline
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: Baseline states which web features are ready to use across browsers

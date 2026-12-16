@@ -9,7 +9,8 @@ client-side data from an API or CMS. Types are held in
 the client cache.
 
 Map: modules from "Modules"; async from "Async"; cache from "Client
-data cache"; the choice from "Choosing".
+data cache"; components and state from "Components and state"; the
+choice from "Choosing".
 
 ## Modules
 
@@ -66,6 +67,38 @@ async function load(url) {
   shows the wrong list; put all inputs in the key.
 - Trap: client fetching for content a crawler must read; render it on
   the server or at build time instead.
+
+## Components and state
+
+- One responsibility per component or module: if its name needs
+  "and", split it. Its inputs are explicit (props or arguments with
+  named types); it reads no hidden global, DOM id or parent's state.
+  [judgment]
+- Avoid coupling: a component never reaches into another's markup or
+  store; they meet through props, events or one small shared module.
+  [judgment]
+- Abstract only when behaviour and meaning are shared, not when two
+  things merely look alike. Copy twice, abstract on the third use.
+  Two buttons that look the same but mean "buy" and "delete" stay
+  two components. [judgment]
+- Testable in isolation: it renders from props alone, with the
+  network and time passed in or stubbed.
+- State: keep it local to the component that uses it; lift it to the
+  nearest common parent only when two siblings need it; use a shared
+  store only for app-wide facts (session, cart, language). [judgment]
+- Server state (data that lives on a server: lists, prices, stock) is
+  not UI state (open menu, selected tab, input text). Server state
+  goes in the query cache above; UI state stays in the component.
+  Never copy one into the other. [judgment]
+- Derive, do not store: a count, a total or a filtered list is
+  computed from the source, not held as a second copy that can drift.
+  [judgment]
+- Listeners: attach once on a parent (delegation) for lists, and
+  remove them with an `AbortController` signal when a widget is
+  torn down, or a long page leaks memory. [judgment]
+- A failed image or media file falls back to a reserved box and a
+  text alternative, never a collapsed gap. Upload rules live in
+  [file upload](../f4/file-upload.md).
 
 ## Choosing
 
