@@ -48,7 +48,7 @@ RECORDED website-concept-pictures sign-off by creative-director
 RECORDED the client's pick drum-glow
 
 ## B7 motion before an approved set
-REFUSED website-motion: website-visuals is not signed off
+REFUSED website-motion: website-design is not signed off
 
 ## B8 the set after the chosen concept picture
 RECORDED website-visuals make by generation-specialist

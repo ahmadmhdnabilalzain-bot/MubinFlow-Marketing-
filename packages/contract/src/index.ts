@@ -100,6 +100,7 @@ export * from "./marketing-art-website-build";
 export * from "./marketing-art-website-concept";
 export * from "./marketing-art-website-concept-pictures";
 export * from "./marketing-art-website-copy";
+export * from "./marketing-art-website-design";
 export * from "./marketing-art-website-launch";
 export * from "./marketing-art-website-motion";
 export * from "./marketing-art-website-visuals";

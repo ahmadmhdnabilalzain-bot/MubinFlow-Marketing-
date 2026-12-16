@@ -39,6 +39,7 @@
     "website-concept-pictures",
     "website-copy",
     "website-visuals",
+    "website-design",
     "website-motion"
   ],
   "artifacts": {
@@ -83,11 +84,21 @@
       "cadence": "once",
       "clientApproval": "none",
       "release": false,
+      "feeds": ["website-design"]
+    },
+    "website-design": {
+      "needs": [
+        { "artifact": "website-visuals", "status": "signed-off" },
+        { "artifact": "website-copy", "status": "signed-off" }
+      ],
+      "cadence": "once",
+      "clientApproval": "none",
+      "release": false,
       "feeds": ["website-motion"]
     },
     "website-motion": {
       "needs": [
-        { "artifact": "website-visuals", "status": "signed-off" }
+        { "artifact": "website-design", "status": "signed-off" }
       ],
       "cadence": "once",
       "clientApproval": "none",

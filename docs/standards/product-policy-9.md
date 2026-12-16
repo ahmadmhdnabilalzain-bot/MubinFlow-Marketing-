@@ -2,6 +2,12 @@
 
 Part 9 of 9.
 
+#### `account-plan`
+Service: agency-only. Cadence: quarterly.
+Client approval: none. Release: no.
+Screen: not in the product.
+Needs: client-report, agency-scorecard, engagement-log (agency-handles-replies).
+
 #### `effectiveness-case`
 Service: agency-only. Cadence: quarterly.
 Client approval: none. Release: no.

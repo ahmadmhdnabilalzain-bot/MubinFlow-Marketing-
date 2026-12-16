@@ -118,7 +118,8 @@
       "minSources": 22,
       "templates": [
         "design-deliverable",
-        "assessment-design"
+        "assessment-design",
+        "website-design"
       ]
     },
     "arabic-editor": {

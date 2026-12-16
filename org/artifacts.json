@@ -1016,6 +1016,16 @@
       "signOff": "creative-director"
     },
     {
+      "id": "website-design",
+      "name": "Website page design, built around the approved pictures",
+      "stage": "production",
+      "inProduct": true,
+      "producer": "graphic-designer",
+      "consumers": ["web-developer", "creative-director", "copywriter"],
+      "reviewers": ["quality-reviewer", "cro-specialist"],
+      "signOff": "creative-director"
+    },
+    {
       "id": "website-motion",
       "name": "Website motion: concepts, previews, the choice",
       "stage": "production",

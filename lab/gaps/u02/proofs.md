@@ -12,6 +12,7 @@ Fault planted in `org/lifecycle/execution.json`. Result: FAILS
 Fault planted in `org/lifecycle/production.json`. Result: FAILS
 - not ok 4 - 4kp: concept, then prompt and picture, then the set, then motion, then the build
 - not ok 7 - 4kq: animation concepts come after the pictures and the creative director approves them, not the owner or the client
+- not ok 9 - 4kp: the page is designed around the approved pictures, by the creative director's sign-off, the client has none
 
 ## 4kp/4jq/4jr: the set can start without the mock-ups
 Fault planted in `org/lifecycle/production.json`. Result: FAILS
@@ -26,10 +27,40 @@ Fault planted in `org/lifecycle/production.json`. Result: FAILS
 Fault planted in `org/lifecycle/execution.json`. Result: FAILS
 - not ok 4 - 4kp: concept, then prompt and picture, then the set, then motion, then the build
 - not ok 7 - 4kq: animation concepts come after the pictures and the creative director approves them, not the owner or the client
+- not ok 9 - 4kp: the page is designed around the approved pictures, by the creative director's sign-off, the client has none
+
+## 4kp: motion can start without the page design
+Fault planted in `org/lifecycle/production.json`. Result: FAILS
+- not ok 4 - 4kp: concept, then prompt and picture, then the set, then motion, then the build
+- not ok 7 - 4kq: animation concepts come after the pictures and the creative director approves them, not the owner or the client
+- not ok 9 - 4kp: the page is designed around the approved pictures, by the creative director's sign-off, the client has none
+
+## 4kp: the page design can start before the pictures are signed
+Fault planted in `org/lifecycle/production.json`. Result: FAILS
+- not ok 4 - 4kp: concept, then prompt and picture, then the set, then motion, then the build
+- not ok 7 - 4kq: animation concepts come after the pictures and the creative director approves them, not the owner or the client
+- not ok 9 - 4kp: the page is designed around the approved pictures, by the creative director's sign-off, the client has none
+
+## 4kp: the client approves the page design
+Fault planted in `org/lifecycle/production.json`. Result: FAILS
+- not ok 9 - 4kp: the page is designed around the approved pictures, by the creative director's sign-off, the client has none
 
 ## 4kq: motion signed off by the web developer
 Fault planted in `org/artifacts.json`. Result: FAILS
 - not ok 7 - 4kq: animation concepts come after the pictures and the creative director approves them, not the owner or the client
+
+## 4jq: approved proposal before build, not closed
+website-build needing {proposal, draft, clientApproved} was tried and
+reverted: marketingCanStart skips needs on a service out of scope, and
+proposal is agency-only, so the gate never bites and engine gates.test.ts
+(draft needs) fails. Left open.
+
+## 4he: held, graded open
+The proposal prerequisites were tried and reverted. Adding research-dossier
+or cost-model as needs of proposal makes this cycle: client-brief (needsWhen
+proposal, came-by-proposal) > proposal > research-dossier > client-brief.
+The engine's assumed-path test also failed (client-brief carried the
+strategy fields). Left as found, on the lead's ruling.
 
 ## Faults removed
 Result: ALL PASS

@@ -225,11 +225,17 @@ Client approval: none. Release: no.
 Screen: none.
 Needs: website-concept-pictures, brand-guidelines.
 
+#### `website-design`
+Service: website. Cadence: once.
+Client approval: none. Release: no.
+Screen: none.
+Needs: website-visuals, website-copy.
+
 #### `website-motion`
 Service: website. Cadence: once.
 Client approval: none. Release: no.
 Screen: none.
-Needs: website-visuals.
+Needs: website-design.
 
 #### `website-build`
 Service: website. Cadence: once.
@@ -278,9 +284,3 @@ Service: agency-only. Cadence: monthly.
 Client approval: none. Release: no.
 Screen: not in the product.
 Needs: client-report, ops-review.
-
-#### `account-plan`
-Service: agency-only. Cadence: quarterly.
-Client approval: none. Release: no.
-Screen: not in the product.
-Needs: client-report, agency-scorecard, engagement-log (agency-handles-replies).

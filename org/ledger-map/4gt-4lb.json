@@ -695,8 +695,8 @@
       "tools/website-flow.test.mjs"
     ],
     "fix": [
-      "Open: payment and the approved proposal before build need",
-      "a lifecycle row outside the U02 files"
+      "Approved proposal before build: the engine skips needs on a",
+      "service out of scope (proposal is agency-only); needs a ruling"
     ]
   },
   {
@@ -928,7 +928,10 @@
       "tools/lifecycle-order.test.mjs",
       "tools/website-flow.test.mjs"
     ],
-    "fix": "Open: no separate page-design step between the set and motion"
+    "fix": [
+      "Add website-design to PICTURE_STEPS in tools/lib/step-loop.mjs",
+      "so the flow tool also refuses it out of order"
+    ]
   },
   {
     "id": "4kq",

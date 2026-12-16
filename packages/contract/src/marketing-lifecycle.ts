@@ -870,11 +870,22 @@ export const MARKETING_LIFECYCLE = {
     cadence: "once",
     clientApproval: "none",
     release: false,
+    feeds: ["website-design"],
+  },
+  "website-design": {
+    stage: "production",
+    needs: [
+      { artifact: "website-visuals", status: "signed-off" },
+      { artifact: "website-copy", status: "signed-off" },
+    ],
+    cadence: "once",
+    clientApproval: "none",
+    release: false,
     feeds: ["website-motion"],
   },
   "website-motion": {
     stage: "production",
-    needs: [{ artifact: "website-visuals", status: "signed-off" }],
+    needs: [{ artifact: "website-design", status: "signed-off" }],
     cadence: "once",
     clientApproval: "none",
     release: false,
@@ -1713,6 +1724,7 @@ export const MARKETING_ORDER = {
     "website-concept-pictures",
     "website-copy",
     "website-visuals",
+    "website-design",
     "website-motion",
   ],
   reporting: [

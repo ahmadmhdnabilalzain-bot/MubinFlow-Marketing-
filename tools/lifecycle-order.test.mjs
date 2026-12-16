@@ -62,7 +62,7 @@ test('4kp: concept, then prompt and picture, then the set, then motion, '
   + 'then the build', () => {
   const at = (id) => steps.indexOf(id);
   const chain = ['website-concept', 'website-concept-pictures',
-    'website-visuals', 'website-motion', 'website-build'];
+    'website-visuals', 'website-design', 'website-motion', 'website-build'];
   chain.forEach((id, i) => {
     assert.ok(at(id) >= 0, `${id} is a step`);
     if (i) assert.ok(at(chain[i - 1]) < at(id), `${chain[i - 1]} < ${id}`);
@@ -97,6 +97,7 @@ test('4kp: the picture step holds the concepts, the prompt review and the '
 
 test('4kq: animation concepts come after the pictures and the creative '
   + 'director approves them, not the owner or the client', () => {
+  assert.ok(closure('website-motion').has('website-design'));
   assert.ok(closure('website-motion').has('website-visuals'));
   assert.equal(arts.get('website-motion').signOff, 'creative-director');
   assert.equal(life['website-motion'].clientApproval, 'none');
@@ -121,4 +122,18 @@ test('4jq, 4jr: the picture mock-ups are made, and the client picks one, '
   assert.ok(shape('website-concept-pictures').includes('clientPick'));
   assert.equal(arts.get('website-concept-pictures').producer,
     'generation-specialist');
+});
+
+test('4kp: the page is designed around the approved pictures, by the '
+  + 'creative director\'s sign-off, the client has none', () => {
+  const d = life['website-design'];
+  const needs = d.needs.map((n) => n.artifact);
+  for (const n of ['website-visuals', 'website-copy']) {
+    assert.ok(needs.includes(n), `design needs ${n}`);
+  }
+  assert.equal(arts.get('website-design').signOff, 'creative-director');
+  assert.equal(d.clientApproval, 'none');
+  assert.equal(d.release, false);
+  assert.ok(shape('website-design').includes('pages'));
+  assert.ok(closure('website-build').has('website-design'));
 });
