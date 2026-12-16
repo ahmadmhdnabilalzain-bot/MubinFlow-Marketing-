@@ -457,8 +457,7 @@
       ],
       "cadence": "per-campaign",
       "perPiece": ["video"],
-      "clientApproval": "unless-standing",
-      "waivedBy": ["released-content-calendar", "released-paid-plan"],
+      "clientApproval": "always",
       "release": true,
       "releasedBy": "person",
       "feeds": ["social-report"]

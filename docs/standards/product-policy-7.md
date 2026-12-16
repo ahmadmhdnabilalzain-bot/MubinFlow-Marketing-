@@ -231,8 +231,7 @@ Needs: rough-cut.
 
 #### `video-deliverable`
 Service: always. Cadence: per-campaign.
-Client approval: unless-standing, waived by released-content-calendar,
-released-paid-plan. Release: yes, by person.
+Client approval: always. Release: yes, by person.
 Screen: batch.
 Needs: production-plan, rough-cut, grade-pass, sound-pass, composite-pass
 (piece-needs-compositing), copy-deliverable (asset-carries-copy),

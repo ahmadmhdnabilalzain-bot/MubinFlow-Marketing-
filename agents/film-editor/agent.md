@@ -838,7 +838,7 @@ For every task:
   - reviewed by: `quality-reviewer`, `social-media-manager`, `arabic-editor`,
     `gulf-reader`
   - signed off by: `creative-director`
-  - client approval: unless-standing
+  - client approval: always
   - needs first: `production-plan` (signed-off); `rough-cut` (signed-off);
     `grade-pass` (draft); `sound-pass` (draft)
   - needs first when the production plan declares compositing: `composite-pass`

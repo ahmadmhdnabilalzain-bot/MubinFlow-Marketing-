@@ -681,14 +681,12 @@
    "id": "4y",
    "title": "Which approvals a standing release waives",
    "class": "rule",
-   "grade": "conflict",
-   "evidence": ["tools/waived.test.mjs", "org/lifecycle/production.json"],
-   "fix": [
-    "Ledger: 'a video deliverable needs the client's approval",
-    "every time'. Data: video-deliverable is clientApproval",
-    "unless-standing and waivedBy released-content-calendar. Set",
-    "it to always, or log the owner's answer."
-   ]
+   "grade": "enforced",
+   "evidence": [
+    "tools/lifecycle-order.test.mjs",
+    "org/lifecycle/production.json"
+   ],
+   "fix": "None needed"
   },
   {
    "id": "4z",

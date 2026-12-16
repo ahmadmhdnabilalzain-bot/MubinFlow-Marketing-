@@ -321,9 +321,12 @@
   {
     "id": "4ib",
     "class": "rule",
-    "grade": "text only",
-    "evidence": [],
-    "fix": "Gate our launch on website-launch approval"
+    "grade": "enforced",
+    "evidence": [
+      "tools/lifecycle-order.test.mjs",
+      "org/lifecycle/execution.json"
+    ],
+    "fix": "None needed"
   },
   {
     "id": "4ic",
@@ -690,19 +693,20 @@
     "class": "rule",
     "grade": "partial",
     "evidence": [
-      "tools/website-flow.test.mjs",
-      "org/lifecycle/production.json",
-      "packages/signup/src/gate.ts",
-      "packages/site-deploy/src/form.ts"
+      "tools/lifecycle-order.test.mjs",
+      "tools/website-flow.test.mjs"
     ],
-    "fix": "Add theme, layout and payment needs to the website lifecycle"
+    "fix": [
+      "Open: payment and the approved proposal before build need",
+      "a lifecycle row outside the U02 files"
+    ]
   },
   {
     "id": "4jr",
     "class": "rule",
-    "grade": "text only",
-    "evidence": [],
-    "fix": "Same fix as 4jq"
+    "grade": "enforced",
+    "evidence": ["tools/lifecycle-order.test.mjs"],
+    "fix": "None needed for the mock-ups before build"
   },
   {
     "id": "4js",
@@ -916,20 +920,22 @@
   {
     "id": "4kp",
     "class": "rule",
-    "grade": "text only",
+    "grade": "partial",
     "evidence": [
-      "skills/generation-specialist/playbooks/product-and-place-fidelity.md"
+      "tools/lifecycle-order.test.mjs",
+      "tools/website-flow.test.mjs"
     ],
-    "fix": "Add the step order to the website lifecycle and test it"
+    "fix": "Open: no separate page-design step between the set and motion"
   },
   {
     "id": "4kq",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
+      "tools/lifecycle-order.test.mjs",
       "tools/website-flow.test.mjs"
     ],
-    "fix": "Add website-motion artifact; sign-off by creative-director"
+    "fix": "None needed"
   },
   {
     "id": "4kr",

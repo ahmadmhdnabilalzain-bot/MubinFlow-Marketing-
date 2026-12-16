@@ -1,0 +1,35 @@
+# U02 proofs: each fault, then the failing test
+
+## 4y: a standing release may waive a video deliverable
+Fault planted in `org/lifecycle/production.json`. Result: FAILS
+- not ok 1 - 4y: a video deliverable always needs the client, no standing waiver
+
+## 4ib: the launch has no client approval
+Fault planted in `org/lifecycle/execution.json`. Result: FAILS
+- not ok 3 - 4ib: the launch needs the build, the check, the usage report, and the client approval by a person
+
+## 4kp/4kq: motion no longer needs the picture set
+Fault planted in `org/lifecycle/production.json`. Result: FAILS
+- not ok 4 - 4kp: concept, then prompt and picture, then the set, then motion, then the build
+- not ok 7 - 4kq: animation concepts come after the pictures and the creative director approves them, not the owner or the client
+
+## 4kp/4jq/4jr: the set can start without the mock-ups
+Fault planted in `org/lifecycle/production.json`. Result: FAILS
+- not ok 4 - 4kp: concept, then prompt and picture, then the set, then motion, then the build
+- not ok 8 - 4jq, 4jr: the picture mock-ups are made, and the client picks one, before the build
+
+## 4kq: the client, not the creative director, is the approver of motion
+Fault planted in `org/lifecycle/production.json`. Result: FAILS
+- not ok 7 - 4kq: animation concepts come after the pictures and the creative director approves them, not the owner or the client
+
+## 4kq: the build can start before the animation is approved
+Fault planted in `org/lifecycle/execution.json`. Result: FAILS
+- not ok 4 - 4kp: concept, then prompt and picture, then the set, then motion, then the build
+- not ok 7 - 4kq: animation concepts come after the pictures and the creative director approves them, not the owner or the client
+
+## 4kq: motion signed off by the web developer
+Fault planted in `org/artifacts.json`. Result: FAILS
+- not ok 7 - 4kq: animation concepts come after the pictures and the creative director approves them, not the owner or the client
+
+## Faults removed
+Result: ALL PASS
