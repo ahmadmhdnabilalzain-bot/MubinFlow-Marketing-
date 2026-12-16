@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { loadPacks } from './config.mjs';
 import { validatePack } from './pack.mjs';
-import { RULE_FOLDERS, RULE_NAME } from './flow-map-spec.mjs';
+import { RULE_FOLDERS, RULE_NAME, WEBSITE_GUIDE } from './flow-map-spec.mjs';
 
 /** The model and pack ids in the header of agents/<role>/agent.md. */
 export function agentHeader(root, role) {
@@ -68,5 +68,7 @@ export function roleInfo(root, role, cache) {
   for (const id of h.skills) {
     cache.packs[id] ??= packInfo(root, id, known);
   }
-  return { agentFile: h.file, model: h.model, packs: h.skills };
+  return { agentFile: h.file, model: h.model, packs: h.skills,
+    websiteGuide: h.skills.includes(WEBSITE_GUIDE)
+      && fs.existsSync(path.join(root, 'skills', WEBSITE_GUIDE)) };
 }

@@ -24,7 +24,7 @@
     {
       "order": 2,
       "id": "intake",
-      "title": "Intake chat gathers the brief",
+      "title": "Intake chat gathers the brief, site studied",
       "inCode": true,
       "actors": [],
       "artifacts": [
@@ -39,11 +39,27 @@
           "needs": [],
           "clientApproval": "always",
           "release": true
+        },
+        {
+          "id": "assessment-website",
+          "inCatalogue": true,
+          "name": "Website assessment of a new client",
+          "stage": "onboarding",
+          "producer": "web-developer",
+          "signOff": "operations-manager",
+          "reviewers": [],
+          "needs": [
+            "client-brief (signed-off)"
+          ],
+          "clientApproval": "none",
+          "release": false
         }
       ],
       "roles": [
         "account-manager",
-        "client-onboarding"
+        "client-onboarding",
+        "operations-manager",
+        "web-developer"
       ],
       "clientSees": "the intake questions; approves the brief",
       "inStepLoop": false,
@@ -80,38 +96,7 @@
           "runners": [
             "tools/visual-flow.mjs"
           ]
-        }
-      ]
-    },
-    {
-      "order": 3,
-      "id": "website-study",
-      "title": "The current website is studied",
-      "inCode": true,
-      "actors": [],
-      "artifacts": [
-        {
-          "id": "assessment-website",
-          "inCatalogue": true,
-          "name": "Website assessment of a new client",
-          "stage": "onboarding",
-          "producer": "web-developer",
-          "signOff": "operations-manager",
-          "reviewers": [],
-          "needs": [
-            "client-brief (signed-off)"
-          ],
-          "clientApproval": "none",
-          "release": false
-        }
-      ],
-      "roles": [
-        "operations-manager",
-        "web-developer"
-      ],
-      "clientSees": "nothing until the brief is shown",
-      "inStepLoop": false,
-      "gates": [
+        },
         {
           "file": "tools/lib/step-loop.mjs",
           "fn": "startProblems",
@@ -136,13 +121,18 @@
         }
       ],
       "note": [
-        "4lm 2 asks the agent to open the site during the chat;",
-        "the code makes it a signed assessment that the brief",
-        "needs"
+        "4lm 2: the site is studied in the chat; the code makes",
+        "it a signed assessment that the website brief needs"
+      ],
+      "notInCode": [
+        [
+          "the intake chat itself: no chat code in this repository;",
+          "the brief is a document an agent writes"
+        ]
       ]
     },
     {
-      "order": 4,
+      "order": 3,
       "id": "strategy-chain",
       "title": "Strategy, brand and direction signed",
       "inCode": true,
@@ -258,7 +248,7 @@
       "note": "in code, not named in 4lm"
     },
     {
-      "order": 5,
+      "order": 4,
       "id": "council",
       "title": "A council of agents on different models brainstorms",
       "inCode": false,
@@ -274,7 +264,7 @@
       ]
     },
     {
-      "order": 6,
+      "order": 5,
       "id": "concepts",
       "title": "Five landing concepts drafted",
       "inCode": true,
@@ -378,7 +368,7 @@
       ]
     },
     {
-      "order": 7,
+      "order": 6,
       "id": "pictures",
       "title": "Prompts, then the five pictures made",
       "inCode": true,
@@ -480,7 +470,7 @@
       ]
     },
     {
-      "order": 8,
+      "order": 7,
       "id": "client-pick",
       "title": "The client picks one picture",
       "inCode": true,
@@ -506,7 +496,7 @@
       ]
     },
     {
-      "order": 9,
+      "order": 8,
       "id": "motion-choice",
       "title": "Static, 3D or animated asked",
       "inCode": false,
@@ -521,6 +511,38 @@
       "reason": [
         "4lm 6: website-motion is a make step; no question to the",
         "client and no static, 3D or animated choice is recorded"
+      ]
+    },
+    {
+      "order": 9,
+      "id": "payment",
+      "title": "The client pays, then the build starts",
+      "inCode": false,
+      "actors": [
+        "client"
+      ],
+      "artifacts": [],
+      "roles": [],
+      "clientSees": "the invoice and the payment page",
+      "inStepLoop": false,
+      "gates": [
+        {
+          "file": "tools/lib/step-loop.mjs",
+          "fn": "sendProblems",
+          "found": true,
+          "calledBy": [
+            "tools/visual-flow.mjs"
+          ],
+          "runners": [
+            "tools/visual-flow.mjs"
+          ]
+        }
+      ],
+      "reason": [
+        "4lo: no payment code and no gate refuses the build or",
+        "the set before payment; only the order.paid flag of",
+        "tools/visual-flow.mjs, read by sendProblems for clean",
+        "pictures"
       ]
     },
     {
@@ -765,8 +787,58 @@
     },
     {
       "order": 13,
-      "id": "launch",
-      "title": "QA, then launch",
+      "id": "hosting",
+      "title": "Where the site is hosted is asked and connected",
+      "inCode": false,
+      "actors": [
+        "client"
+      ],
+      "artifacts": [],
+      "roles": [],
+      "clientSees": "the hosting question",
+      "inStepLoop": false,
+      "gates": [],
+      "reason": [
+        "4lo: no hosting question, no connection code and no",
+        "record of the host (Cloudflare, a UAE registrar,",
+        "GoDaddy)"
+      ]
+    },
+    {
+      "order": 14,
+      "id": "adjustments",
+      "title": "Minor adjustments asked in the chat",
+      "inCode": false,
+      "actors": [
+        "client"
+      ],
+      "artifacts": [],
+      "roles": [],
+      "clientSees": "the fixes, in the chat",
+      "inStepLoop": false,
+      "gates": [
+        {
+          "file": "tools/lib/step-gates.mjs",
+          "fn": "patchProblems",
+          "found": true,
+          "calledBy": [
+            "tools/lib/step-gates.mjs"
+          ],
+          "runners": [
+            "tools/visual-flow.mjs"
+          ]
+        }
+      ],
+      "reason": [
+        "4lo: no adjustment loop in the chat; patch rounds are",
+        "logged on a step record (patchProblems) and change-order",
+        "is a scope change, not a chat fix"
+      ]
+    },
+    {
+      "order": 15,
+      "id": "live-deploy",
+      "title": "QA, final approval, then deployed live",
       "inCode": true,
       "actors": [],
       "artifacts": [
@@ -843,37 +915,12 @@
             "tools/check-org.mjs"
           ]
         }
-      ]
-    },
-    {
-      "order": 14,
-      "id": "invoice-payment",
-      "title": "Invoice and payment",
-      "inCode": false,
-      "actors": [
-        "client"
       ],
-      "artifacts": [],
-      "roles": [],
-      "clientSees": "the invoice",
-      "inStepLoop": false,
-      "gates": [
-        {
-          "file": "tools/lib/step-loop.mjs",
-          "fn": "sendProblems",
-          "found": true,
-          "calledBy": [
-            "tools/visual-flow.mjs"
-          ],
-          "runners": [
-            "tools/visual-flow.mjs"
-          ]
-        }
-      ],
-      "reason": [
-        "4ln: no invoice artifact, no payment code; only the",
-        "order.paid flag of tools/visual-flow.mjs, which",
-        "sendProblems reads to hold back clean pictures"
+      "notInCode": [
+        [
+          "the deploy itself: nothing in tools/ publishes the site;",
+          "website-launch is a signed record"
+        ]
       ]
     }
   ],
@@ -892,7 +939,8 @@
         "platform-specs",
         "uae-market",
         "zernio"
-      ]
+      ],
+      "websiteGuide": false
     },
     "client-onboarding": {
       "agentFile": "agents/client-onboarding/agent.md",
@@ -908,7 +956,8 @@
         "measurement",
         "platform-specs",
         "uae-market"
-      ]
+      ],
+      "websiteGuide": false
     },
     "copywriter": {
       "agentFile": "agents/copywriter/agent.md",
@@ -928,7 +977,8 @@
         "taste",
         "uae-market",
         "video-editing"
-      ]
+      ],
+      "websiteGuide": false
     },
     "creative-director": {
       "agentFile": "agents/creative-director/agent.md",
@@ -960,7 +1010,8 @@
         "external/lottiefiles-motion-design",
         "external/product-launch-motion",
         "external/sound-effects"
-      ]
+      ],
+      "websiteGuide": false
     },
     "generation-specialist": {
       "agentFile": "agents/generation-specialist/agent.md",
@@ -991,7 +1042,8 @@
         "external/lottiefiles-motion-design",
         "external/product-launch-motion",
         "external/sound-effects"
-      ]
+      ],
+      "websiteGuide": false
     },
     "graphic-designer": {
       "agentFile": "agents/graphic-designer/agent.md",
@@ -1022,7 +1074,8 @@
         "external/lottiefiles-motion-design",
         "external/product-launch-motion",
         "external/sound-effects"
-      ]
+      ],
+      "websiteGuide": false
     },
     "marketing-strategist": {
       "agentFile": "agents/marketing-strategist/agent.md",
@@ -1043,7 +1096,8 @@
         "uae-market",
         "uae-media-buying",
         "video-production"
-      ]
+      ],
+      "websiteGuide": false
     },
     "operations-manager": {
       "agentFile": "agents/operations-manager/agent.md",
@@ -1058,7 +1112,8 @@
         "measurement",
         "platform-specs",
         "uae-market"
-      ]
+      ],
+      "websiteGuide": false
     },
     "project-manager": {
       "agentFile": "agents/project-manager/agent.md",
@@ -1073,7 +1128,8 @@
         "out-of-home",
         "platform-specs",
         "uae-market"
-      ]
+      ],
+      "websiteGuide": false
     },
     "web-developer": {
       "agentFile": "agents/web-developer/agent.md",
@@ -1092,7 +1148,8 @@
         "taste",
         "uae-market",
         "web-library"
-      ]
+      ],
+      "websiteGuide": false
     }
   },
   "packs": {
@@ -1798,12 +1855,12 @@
     {
       "step": "intake",
       "gap": [
-        "tools/visual-flow.mjs does not run this step through the",
-        "step loop; only static checks apply"
+        "the intake chat itself: no chat code in this repository;",
+        "the brief is a document an agent writes"
       ]
     },
     {
-      "step": "website-study",
+      "step": "intake",
       "gap": [
         "tools/visual-flow.mjs does not run this step through the",
         "step loop; only static checks apply"
@@ -1838,6 +1895,15 @@
       ]
     },
     {
+      "step": "payment",
+      "gap": [
+        "4lo: no payment code and no gate refuses the build or",
+        "the set before payment; only the order.paid flag of",
+        "tools/visual-flow.mjs, read by sendProblems for clean",
+        "pictures"
+      ]
+    },
+    {
       "step": "details",
       "gap": [
         "tools/visual-flow.mjs does not run this step through the",
@@ -1852,18 +1918,33 @@
       ]
     },
     {
-      "step": "launch",
+      "step": "hosting",
       "gap": [
-        "tools/visual-flow.mjs does not run this step through the",
-        "step loop; only static checks apply"
+        "4lo: no hosting question, no connection code and no",
+        "record of the host (Cloudflare, a UAE registrar,",
+        "GoDaddy)"
       ]
     },
     {
-      "step": "invoice-payment",
+      "step": "adjustments",
       "gap": [
-        "4ln: no invoice artifact, no payment code; only the",
-        "order.paid flag of tools/visual-flow.mjs, which",
-        "sendProblems reads to hold back clean pictures"
+        "4lo: no adjustment loop in the chat; patch rounds are",
+        "logged on a step record (patchProblems) and change-order",
+        "is a scope change, not a chat fix"
+      ]
+    },
+    {
+      "step": "live-deploy",
+      "gap": [
+        "the deploy itself: nothing in tools/ publishes the site;",
+        "website-launch is a signed record"
+      ]
+    },
+    {
+      "step": "live-deploy",
+      "gap": [
+        "tools/visual-flow.mjs does not run this step through the",
+        "step loop; only static checks apply"
       ]
     },
     {
@@ -1927,6 +2008,76 @@
       "gap": [
         "a role loads skills/external/sound-effects, which",
         "org/packs.json does not list: not validated"
+      ]
+    },
+    {
+      "role": "account-manager",
+      "gap": [
+        "account-manager does not carry the shared website-guide",
+        "pack (4lp): it is not listed or not built"
+      ]
+    },
+    {
+      "role": "client-onboarding",
+      "gap": [
+        "client-onboarding does not carry the shared",
+        "website-guide pack (4lp): it is not listed or not built"
+      ]
+    },
+    {
+      "role": "copywriter",
+      "gap": [
+        "copywriter does not carry the shared website-guide pack",
+        "(4lp): it is not listed or not built"
+      ]
+    },
+    {
+      "role": "creative-director",
+      "gap": [
+        "creative-director does not carry the shared",
+        "website-guide pack (4lp): it is not listed or not built"
+      ]
+    },
+    {
+      "role": "generation-specialist",
+      "gap": [
+        "generation-specialist does not carry the shared",
+        "website-guide pack (4lp): it is not listed or not built"
+      ]
+    },
+    {
+      "role": "graphic-designer",
+      "gap": [
+        "graphic-designer does not carry the shared website-guide",
+        "pack (4lp): it is not listed or not built"
+      ]
+    },
+    {
+      "role": "marketing-strategist",
+      "gap": [
+        "marketing-strategist does not carry the shared",
+        "website-guide pack (4lp): it is not listed or not built"
+      ]
+    },
+    {
+      "role": "operations-manager",
+      "gap": [
+        "operations-manager does not carry the shared",
+        "website-guide pack (4lp): it is not listed or not built"
+      ]
+    },
+    {
+      "role": "project-manager",
+      "gap": [
+        "project-manager does not carry the shared website-guide",
+        "pack (4lp): it is not listed or not built"
+      ]
+    },
+    {
+      "role": "web-developer",
+      "gap": [
+        "web-developer does not carry the shared website-guide",
+        "pack (4lp): it is not listed or not built"
       ]
     }
   ]

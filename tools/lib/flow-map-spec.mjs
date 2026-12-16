@@ -17,18 +17,17 @@ export const STEPS = [
     reason: '4lm 1: no sign-up or service-pick code exists; the ' +
       'website service is only a row in org/services.json',
     clientSees: 'the sign-up page', gates: [] },
-  { id: 'intake', title: 'Intake chat gathers the brief',
-    artifacts: ['client-brief'], inCode: true,
+  { id: 'intake', title: 'Intake chat gathers the brief, site studied',
+    artifacts: ['client-brief', 'assessment-website'], inCode: true,
+    note: '4lm 2: the site is studied in the chat; the code makes it ' +
+      'a signed assessment that the website brief needs',
+    notInCode: ['the intake chat itself: no chat code in this ' +
+      'repository; the brief is a document an agent writes'],
     clientSees: 'the intake questions; approves the brief',
     gates: [{ file: GATES, fn: 'orderFileProblems' },
       { file: READ, fn: 'businessReadProblems' },
-      { file: READ, fn: 'ownerQuestionProblems' }] },
-  { id: 'website-study', title: 'The current website is studied',
-    artifacts: ['assessment-website'], inCode: true,
-    note: '4lm 2 asks the agent to open the site during the chat; ' +
-      'the code makes it a signed assessment that the brief needs',
-    clientSees: 'nothing until the brief is shown',
-    gates: [needs, { file: LIFE, fn: 'checkLifecycle' }] },
+      { file: READ, fn: 'ownerQuestionProblems' }, needs,
+      { file: LIFE, fn: 'checkLifecycle' }] },
   { id: 'strategy-chain', title: 'Strategy, brand and direction signed',
     artifacts: ['research-dossier', 'marketing-strategy',
       'brand-guidelines', 'creative-direction', 'website-brief'],
@@ -63,6 +62,13 @@ export const STEPS = [
     reason: '4lm 6: website-motion is a make step; no question to ' +
       'the client and no static, 3D or animated choice is recorded',
     clientSees: 'the question', gates: [] },
+  { id: 'payment', title: 'The client pays, then the build starts',
+    artifacts: [], actors: ['client'], inCode: false,
+    reason: '4lo: no payment code and no gate refuses the build or ' +
+      'the set before payment; only the order.paid flag of ' +
+      'tools/visual-flow.mjs, read by sendProblems for clean pictures',
+    clientSees: 'the invoice and the payment page',
+    gates: [sl('sendProblems')] },
   { id: 'details', title: 'Copy, visual set and design details',
     artifacts: ['website-copy', 'website-visuals', 'website-design'],
     inCode: true,
@@ -78,19 +84,31 @@ export const STEPS = [
     clientSees: 'a staging link',
     gates: [needs, sl('doneProblems'),
       { file: GATES, fn: 'patchProblems' }] },
-  { id: 'launch', title: 'QA, then launch',
+  { id: 'hosting', title: 'Where the site is hosted is asked and ' +
+    'connected', artifacts: [], actors: ['client'], inCode: false,
+    reason: '4lo: no hosting question, no connection code and no ' +
+      'record of the host (Cloudflare, a UAE registrar, GoDaddy)',
+    clientSees: 'the hosting question', gates: [] },
+  { id: 'adjustments', title: 'Minor adjustments asked in the chat',
+    artifacts: [], actors: ['client'], inCode: false,
+    reason: '4lo: no adjustment loop in the chat; patch rounds are ' +
+      'logged on a step record (patchProblems) and change-order is ' +
+      'a scope change, not a chat fix',
+    clientSees: 'the fixes, in the chat',
+    gates: [{ file: GATES, fn: 'patchProblems' }] },
+  { id: 'live-deploy', title: 'QA, final approval, then deployed live',
     artifacts: ['qa-report', 'website-launch'], inCode: true,
+    notInCode: ['the deploy itself: nothing in tools/ publishes the ' +
+      'site; website-launch is a signed record'],
     clientSees: 'approves the launch',
     gates: [needs, sl('doneProblems'),
       { file: LIFE, fn: 'checkLifecycle' }] },
-  { id: 'invoice-payment', title: 'Invoice and payment',
-    artifacts: [], actors: ['client'], inCode: false,
-    reason: '4ln: no invoice artifact, no payment code; only the ' +
-      'order.paid flag of tools/visual-flow.mjs, which sendProblems ' +
-      'reads to hold back clean pictures',
-    clientSees: 'the invoice', gates: [sl('sendProblems')] },
 ];
 
 // Rules files by folder or name, counted per pack.
 export const RULE_FOLDERS = ['checklists', 'frameworks', 'playbooks'];
 export const RULE_NAME = /rule|ban|never|dont|do-/i;
+
+// The shared website pack every role on the path should carry
+// (LEDGER 4lp).
+export const WEBSITE_GUIDE = 'website-guide';

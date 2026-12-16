@@ -15,8 +15,9 @@ test('the flow map on disk is what the code gives, with no problem', () => {
 
 test('the map holds the steps of the website job, in order', () => {
   const ids = map.steps.map((s) => s.id);
-  for (const id of ['sign-up', 'intake', 'website-study', 'concepts',
-    'pictures', 'client-pick', 'build', 'launch', 'invoice-payment']) {
+  for (const id of ['sign-up', 'intake', 'concepts',
+    'pictures', 'client-pick', 'payment', 'build', 'hosting',
+    'adjustments', 'live-deploy']) {
     assert.ok(ids.includes(id), id);
   }
   assert.deepEqual(map.steps.map((s) => s.order),
@@ -32,8 +33,8 @@ test('every step in code has a gate that exists', () => {
 
 test('what 4lm describes and the code lacks is marked, not hidden', () => {
   const out = map.steps.filter((s) => !s.inCode).map((s) => s.id);
-  for (const id of ['sign-up', 'council', 'motion-choice',
-    'invoice-payment']) assert.ok(out.includes(id), id);
+  for (const id of ['sign-up', 'council', 'motion-choice', 'payment',
+    'hosting', 'adjustments']) assert.ok(out.includes(id), id);
   for (const s of map.steps.filter((x) => !x.inCode)) {
     assert.ok(s.reason, `${s.id} says why`);
   }
@@ -82,4 +83,11 @@ test('a step left out of the code needs its reason', () => {
   const bad = clone(map);
   delete bad.steps.find((s) => s.id === 'council').reason;
   assert.match(mapProblems(bad)[0], /not in code, no reason/);
+});
+
+test('a role without the shared website pack is marked, 4lp', () => {
+  for (const [role, r] of Object.entries(map.roles)) {
+    const marked = map.gaps.some((g) => g.role === role);
+    assert.equal(marked, !r.websiteGuide, role);
+  }
 });

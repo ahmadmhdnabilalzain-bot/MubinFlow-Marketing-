@@ -9,7 +9,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadLifecycle } from './lib/split.mjs';
 import { PICTURE_STEPS, PICTURE_APPROVER } from './lib/step-loop.mjs';
-import { STEPS } from './lib/flow-map-spec.mjs';
+import { STEPS, WEBSITE_GUIDE } from './lib/flow-map-spec.mjs';
 import { roleInfo } from './lib/flow-map-roles.mjs';
 import { mapProblems, staleProblems } from './lib/flow-map-check.mjs';
 
@@ -109,6 +109,13 @@ export function packGaps(packs) {
     `${p.path}, which org/packs.json does not list: not validated` }));
 }
 
+/** Roles on the path that do not carry the shared website pack (4lp). */
+export function guideGaps(roles) {
+  return Object.entries(roles).filter(([, r]) => !r.websiteGuide)
+    .map(([role]) => ({ role, gap: `${role} does not carry the shared ` +
+      `${WEBSITE_GUIDE} pack (4lp): it is not listed or not built` }));
+}
+
 /** The whole map, as the code gives it now. */
 export function buildFlowMap(root = HERE) {
   const org = json(root, 'org/org.json');
@@ -124,7 +131,8 @@ export function buildFlowMap(root = HERE) {
   return { flow: 'website', source: 'LEDGER 4lm, 4ln',
     note: 'text over 56 characters is a list of lines',
     steps, roles, packs: sorted(cache.packs),
-    gaps: [...gapsOf(steps), ...packGaps(cache.packs)] };
+    gaps: [...gapsOf(steps), ...packGaps(cache.packs),
+      ...guideGaps(roles)] };
 }
 
 const sorted = (o) => Object.fromEntries(Object.entries(o)
