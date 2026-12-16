@@ -1,4 +1,5 @@
 import { esc, isolate } from "./util.js";
+import { built } from "../content/products.js";
 
 export function company(t) {
   const c = t.company;
@@ -28,6 +29,18 @@ export function faq(t) {
 </section>`;
 }
 
+// Buttons only where their page is built (LEDGER 4kl).
+function acts(t) {
+  const contact = built(`${t.prefix}/contact/`);
+  const second = built(`${t.prefix}/marketing/`);
+  const a = [];
+  if (contact) a.push(`<a class="btn" href="${contact}" data-magnet>
+        <span>${esc(t.cta)}</span></a>`);
+  if (second) a.push(`<a class="link" href="${second}">
+        ${esc(t.close.second)}</a>`);
+  return a.length ? `<p class="closer__acts">${a.join("")}</p>` : "";
+}
+
 export function closer(t) {
   const c = t.close;
   return `
@@ -38,11 +51,7 @@ export function closer(t) {
   <div class="closer__body reveal">
     <h2 id="h-close">${esc(c.h)}</h2>
     <p>${esc(c.line)}</p>
-    <p class="closer__acts">
-      <a class="btn" href="${t.prefix}/contact/" data-magnet>
-        <span>${esc(t.cta)}</span></a>
-      <a class="link" href="${t.prefix}/marketing/">${esc(c.second)}</a>
-    </p>
+    ${acts(t)}
   </div>
 </section>`;
 }

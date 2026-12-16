@@ -808,7 +808,8 @@ For every task:
   - reviewed by: `arabic-editor`, `gulf-reader`, `quality-reviewer`
   - signed off by: `creative-director`
   - client approval: unless-standing
-  - needs first: `brand-guidelines` (signed-off); `logo-routes` (signed-off)
+  - needs first: `brand-guidelines` (signed-off); `logo-routes` (signed-off);
+    `usage-report` (signed-off)
   - hands off to: `account-manager`, `graphic-designer` (one Hand-off row for
     each, and no other; the signer and reviewers are reached by the sign-off
     route, not a Hand-off row)

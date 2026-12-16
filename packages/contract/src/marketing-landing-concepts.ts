@@ -6,7 +6,7 @@
 import { z } from "zod";
 import { text } from "./primitives";
 import { marketingProse } from "./marketing-fields";
-import { MarketingStepId } from "./marketing-product-ids";
+import { MarketingStepId, marketingData } from "./marketing-product-ids";
 
 /** Five approved concepts for the landing page (LEDGER 4ku). */
 export const MARKETING_CONCEPT_COUNT = 5;
@@ -35,9 +35,13 @@ const Product = z.strictObject({
   sampleDataLabelled: z.boolean(),
 });
 
-/** A concept as written, reviewed and judged for fit. */
+/** A concept as written, reviewed and judged for fit. On our own site a
+ * concept the owner drops after seeing the five is `dropped` and is
+ * replaced through the loop; it stays in the record like a rejected one
+ * (LEDGER 4ld). */
 export const MarketingWrittenConcept = MarketingLandingConcept.extend({
-  status: z.enum(["approved", "rejected"]),
+  promptData: marketingData(2000),
+  status: z.enum(["approved", "rejected", "dropped"]),
   rejectedWhy: marketingProse(300).optional(),
   sectorFile: text(1, 200),
   sectorCheck: z.strictObject({ passed: z.boolean(),
@@ -51,7 +55,7 @@ export type MarketingWrittenConcept = z.infer<typeof MarketingWrittenConcept>;
 /** A point of the creative director on one concept, and the answer. */
 export const MarketingConceptComment = z.strictObject({
   concept: MarketingStepId,
-  by: z.literal("creative-director"),
+  by: z.enum(["creative-director", "owner"]),
   point: marketingProse(300),
   status: z.enum(["open", "done", "refused"]),
   answer: marketingProse(300).optional(),
@@ -92,8 +96,9 @@ export function checkFiveDistinct(list: MarketingLandingConcept[],
 function checkOne(c: MarketingWrittenConcept, i: number, at: Path,
   comments: MarketingConceptComment[], ctx: Ctx) {
   const here = [...at, i];
-  if (c.status === "rejected" && c.rejectedWhy === undefined) {
-    fail(ctx, [...here, "rejectedWhy"], "a rejected concept keeps its reason");
+  if (c.status !== "approved" && c.rejectedWhy === undefined) {
+    fail(ctx, [...here, "rejectedWhy"], "a rejected or dropped concept "
+      + "keeps its reason");
   }
   if (c.status !== "approved") return;
   if (c.fit !== "fit" || !c.sectorCheck.passed) {
@@ -145,5 +150,76 @@ export function checkConceptLoop(list: MarketingWrittenConcept[],
   if (software && led < MARKETING_PRODUCT_LED_MIN) {
     fail(ctx, at, `a software business shows the real product in at least `
       + `${MARKETING_PRODUCT_LED_MIN} of the five, not ${led}`);
+  }
+}
+
+/** A fingerprint of the approved set: any change of a concept after the
+ * client's go changes it (cyrb53, so the tools compute the same). */
+export function marketingConceptFingerprint(
+  list: readonly MarketingWrittenConcept[]): string {
+  const text = list.filter((c) => c.status === "approved")
+    .sort((a, b) => a.id.localeCompare(b.id)).map((c) => [c.id,
+      c.centralIdea, c.device, c.composition, c.world, c.promptData]
+      .join("|")).join("\n");
+  let h1 = 0xdeadbeef;
+  let h2 = 0x41c6ce57;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text.charCodeAt(i);
+    h1 = Math.imul(h1 ^ ch, 2654435761);
+    h2 = Math.imul(h2 ^ ch, 1597334677);
+  }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507)
+    ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507)
+    ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16);
+}
+
+/** The owner's recorded go on the five approved concepts, for our own
+ * site (an agency-only job). The owner reviews everything on our own site
+ * and generation needs this go. */
+export const MarketingOwnerGo = z.strictObject({
+  sheet: text(1, 200),
+  set: z.array(MarketingStepId),
+  fingerprint: text(1, 40),
+  by: z.strictObject({ name: text(1, 80), role: z.literal("owner") }),
+  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+});
+export type MarketingOwnerGo = z.infer<typeof MarketingOwnerGo>;
+
+/** Who sees the five concepts (LEDGER 4ld). Our own site: the owner sees
+ * them and gives a go. A client job: the client never sees or approves a
+ * concept; the creative director's approval is final and generation
+ * follows it. The client sees the pictures afterwards. */
+export const MarketingConceptReview = z.discriminatedUnion("job", [
+  z.strictObject({ job: z.literal("agency-only"),
+    ownerGo: MarketingOwnerGo.optional() }),
+  z.strictObject({ job: z.literal("client"),
+    shownToClient: z.literal(false) }),
+]);
+export type MarketingConceptReview = z.infer<typeof MarketingConceptReview>;
+
+/** On our own site the go is on the five approved and on no other set,
+ * and no concept changed after it; a signed concept has the go before any
+ * picture. A client job needs no go and shows no concept to the client. */
+export function checkConceptReview(list: MarketingWrittenConcept[],
+  review: MarketingConceptReview, signed: boolean, at: Path, ctx: Ctx) {
+  if (review.job === "client") return;
+  const go = review.ownerGo;
+  if (go === undefined) {
+    if (signed) {
+      fail(ctx, at, "no picture call before the owner's go on the five");
+    }
+    return;
+  }
+  const ids = list.filter((c) => c.status === "approved").map((c) => c.id)
+    .sort();
+  if (ids.join() !== [...go.set].sort().join()) {
+    fail(ctx, [...at, "ownerGo", "set"], "the go is on the five approved "
+      + "concepts and on no other set");
+  }
+  if (go.fingerprint !== marketingConceptFingerprint(list)) {
+    fail(ctx, [...at, "ownerGo", "fingerprint"], "a concept changed after "
+      + "the go: the owner sees the set again and gives a new go");
   }
 }

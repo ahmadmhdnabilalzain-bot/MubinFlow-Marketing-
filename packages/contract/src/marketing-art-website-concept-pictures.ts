@@ -69,6 +69,19 @@ const Retired = z.strictObject({
   carriedOver: marketingProse(300),
 });
 
+/** On a client job the client sees the five pictures and selects: the
+ * pick, the order, the comments, and each picture turned down with its
+ * reason (LEDGER 4ld). A turned-down picture feeds the lessons. */
+const ClientPick = z.strictObject({
+  pick: MarketingStepId,
+  order: z.array(MarketingStepId).length(MARKETING_CONCEPT_COUNT),
+  turnedDown: z.array(z.strictObject({ concept: MarketingStepId,
+    why: marketingProse(300) })),
+  comments: marketingProse(600),
+  by: z.strictObject({ name: text(1, 80), role: z.literal("client") }),
+  date: IsoDate,
+});
+
 /** The body of the concept pictures, one key per template section. */
 export const MarketingWebsiteConceptPicturesBody = z.strictObject({
   concepts: marketingTable(MarketingLandingConcept, { min: 1 }),
@@ -77,6 +90,7 @@ export const MarketingWebsiteConceptPicturesBody = z.strictObject({
   references: marketingTable(Reference, { min: 1 }),
   ranking: marketingTable(Rank, { min: 1 }),
   choice: Choice,
+  clientPick: ClientPick.optional(),
   retired: marketingOrNotApplicable(marketingTable(Retired, { min: 1 })),
 });
 export type MarketingWebsiteConceptPicturesBody =
@@ -142,6 +156,31 @@ function checkRanking(b: Body, ctx: Ctx) {
   }
 }
 
+function checkClientPick(b: Body, ctx: Ctx) {
+  const p = b.clientPick;
+  if (!p) return;
+  const have = b.pictures.map((x) => x.concept);
+  if (have.length !== MARKETING_CONCEPT_COUNT
+    || [...p.order].sort().join() !== [...have].sort().join()) {
+    fail(ctx, ["clientPick", "order"], "the client puts the five pictures "
+      + "in order, and only once all five exist");
+  }
+  if (p.pick !== p.order[0]) {
+    fail(ctx, ["clientPick", "pick"], "the pick is first in the order");
+  }
+  const bar = b.ranking.find((r) => r.concept === p.pick)?.bar;
+  if (bar !== "premium") {
+    fail(ctx, ["clientPick", "pick"], "the client picks among pictures "
+      + "the creative director passed as premium");
+  }
+  p.turnedDown.forEach((t, i) => {
+    if (t.concept === p.pick || !have.includes(t.concept)) {
+      fail(ctx, ["clientPick", "turnedDown", i, "concept"],
+        "a turned-down picture is one of the five and not the pick");
+    }
+  });
+}
+
 /** The whole concept pictures: frame and body. */
 export const MarketingWebsiteConceptPictures = marketingArtifact(
   "website-concept-pictures", MarketingWebsiteConceptPicturesBody,
@@ -149,6 +188,7 @@ export const MarketingWebsiteConceptPictures = marketingArtifact(
   checkFiveDistinct(doc.body.concepts, ["concepts"], ctx);
   checkPictures(doc.body, ctx);
   checkRanking(doc.body, ctx);
+  checkClientPick(doc.body, ctx);
   requireBuiltFrom(doc, ctx, ["website-concept", "brand-guidelines"],
     "the concept pictures");
   for (const k of ["clientApproval", "release"] as const) {
@@ -170,6 +210,7 @@ export const MARKETING_WEBSITE_CONCEPT_PICTURES_SECTIONS = {
   "References": "references",
   "Ranking": "ranking",
   "Choice": "choice",
+  "Client pick": "clientPick",
   "Retired looks": "retired",
 } as const;
 

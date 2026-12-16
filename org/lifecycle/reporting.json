@@ -14,7 +14,10 @@
   ],
   "artifacts": {
     "service-update": {
-      "needs": [{ "artifact": "service-plan", "status": "signed-off" }],
+      "needs": [
+        { "artifact": "service-plan", "status": "signed-off" },
+        { "artifact": "usage-report", "status": "signed-off" }
+      ],
       "cadence": "weekly",
       "clientApproval": "none",
       "release": true,

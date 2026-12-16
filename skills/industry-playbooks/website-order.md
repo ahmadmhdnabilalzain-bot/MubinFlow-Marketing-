@@ -43,19 +43,28 @@ Each step needs the one before it signed off. Nothing starts early.
    the record. Reviewer:
    marketing-strategist. Sign-off: creative-director. The client approves
    the idea, page map and words; the picture look is step 3's.
+   Our own site: the owner sees the five approved, each with its idea,
+   screens or world and prompt, and a one-page sheet, and gives a recorded
+   go (LEDGER 4ld); the owner's comments go back into the loop, a dropped
+   concept is replaced and feeds the lessons. A client job: the client
+   never sees or approves a concept; the creative-director's approval of
+   the five is final.
 3. **Concept pictures** (LEDGER 4kp). No picture call before five
-   concepts are approved. The generation-specialist, who makes them and
-   does not sign, turns each approved concept into a prompt and reviews
-   it before a paid call. One picture per approved concept, made directly
-   by the picture model.
+   concepts are approved and, on our own site, the owner's go is on them. The
+   generation-specialist, who makes them and does not sign, turns each
+   approved concept into a prompt and reviews it before a paid call. One
+   picture per approved concept, made directly by the picture model.
    Blender only where a real object must keep its exact shape. The
    creative-director ranks the pictures against the owner's or the
    client's references, each `premium` or `not premium` (a `not premium`
    picture returns), and approves one. Artifact:
    `website-concept-pictures`. Reviewers: quality-reviewer (spelling,
    artefacts), marketing-strategist (fit to the business read).
-   Sign-off: creative-director. The owner and the client are not
-   approvers here. A picture shown to a client is a watermarked preview
+   Sign-off: creative-director. On a client job the client then sees the
+   five pictures and selects: the pick, the order and comments are
+   recorded, and a picture turned down feeds the lessons. The owner and
+   the client do not approve the pictures themselves. A picture shown to a
+   client is a watermarked preview
    (LEDGER 4kv); the clean original is released only when the order is
    paid and the picture approved. A rejected look is retired, not
    polished: words, logic and legal text carry over.

@@ -1,7 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { checkPlan, readRatios, pickSize } from './check-picture-plan.mjs';
+import {
+  adapterRatios, checkAsset, checkPlan, pickSize, readRatios,
+} from './check-picture-plan.mjs';
 
 const SRC = new URL(
   '../packages/media-gen/src/google-current-rules.ts', import.meta.url);
@@ -59,4 +61,22 @@ test('a table row prompt is checked', () => {
   const t = plan() + '\n\n| Slot | Size | Prompt |\n| --- | --- | --- |\n'
     + '| B1 | 2560x1440 | Show a logo\nnear the ring. |\n';
   assert.match(whys(t)[0], /"logo"/);
+});
+
+const asset = (o = {}) => checkAsset({ model: 'gemini-nano-banana-3',
+  size: '1080x1920', prompt: 'A glowing ring on a dark floor.', ...o },
+adapterRatios()).map((f) => f.why);
+
+test('an asset that passes has no findings', () => {
+  assert.deepEqual(asset(), []);
+});
+
+test('an asset fails on another model, a bad size, negatives', () => {
+  assert.match(asset({ model: 'gpt-image-2.6-sunburst' })[0],
+    /not Nano Banana 3/);
+  assert.match(asset({ size: '9000x9000' })[0], /9000x9000/);
+  assert.match(asset({ size: undefined })[0], /no size/);
+  assert.match(asset({ prompt: 'No a, not b, without c.' })[0],
+    /3 negative/);
+  assert.match(asset({ prompt: 'A man beside the ring.' })[0], /"man"/);
 });

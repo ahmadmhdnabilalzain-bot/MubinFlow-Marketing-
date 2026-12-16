@@ -7,6 +7,7 @@
     {"heading": "References", "key": "references"},
     {"heading": "Ranking", "key": "ranking"},
     {"heading": "Choice", "key": "choice"},
+    {"heading": "Client pick", "key": "clientPick"},
     {"heading": "Retired looks", "key": "retired"}
   ],
   "headerKeys": [],
@@ -47,6 +48,43 @@
           "date": {"$ref": "#/$defs/__schema2"}
         },
         "required": ["winner", "why", "approvedBy", "date"],
+        "additionalProperties": false
+      },
+      "clientPick": {
+        "type": "object",
+        "properties": {
+          "pick": {"$ref": "#/$defs/__schema22"},
+          "order": {
+            "minItems": 5,
+            "maxItems": 5,
+            "type": "array",
+            "items": {"$ref": "#/$defs/__schema22"}
+          },
+          "turnedDown": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "concept": {"$ref": "#/$defs/__schema22"},
+                "why": {"type": "string", "minLength": 1, "maxLength": 300}
+              },
+              "required": ["concept", "why"],
+              "additionalProperties": false
+            }
+          },
+          "comments": {"type": "string", "minLength": 1, "maxLength": 600},
+          "by": {
+            "type": "object",
+            "properties": {
+              "name": {"type": "string", "minLength": 1, "maxLength": 80},
+              "role": {"type": "string", "const": "client"}
+            },
+            "required": ["name", "role"],
+            "additionalProperties": false
+          },
+          "date": {"$ref": "#/$defs/__schema2"}
+        },
+        "required": ["pick", "order", "turnedDown", "comments", "by", "date"],
         "additionalProperties": false
       },
       "retired": {

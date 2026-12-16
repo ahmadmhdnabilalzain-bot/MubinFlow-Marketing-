@@ -6200,3 +6200,37 @@ The owner's words are in
 - **Decided**: account-manager and client-onboarding run Opus, so
   they can adapt each conversation case by case (4le). This extends
   4hg; every other role is unchanged.
+
+### 4lg. The search line names all five parts (owner, 16 Dec)
+
+- **Owner**: "No they all has to be mentioned. "Search" is not
+  enough", to the lead's proposal of "Search" as the public name.
+- **Decided**: wherever the search service is named to the public or
+  a client (site, catalogue, order screens, quotes, reports), all
+  five parts are named: SEO, GEO, AEO, AIO and SXO, each with a plain
+  line on what it does. No shorter umbrella name stands alone. Arabic
+  pages carry the same five, with the plain lines in MSA.
+
+### 4lh. Work in phases: website, search, kit, then social (owner, 16 Dec)
+
+- **Owner**: "now we are in the phase of website. We want to finish
+  it, then we'll move to the SEO and stuff related ... Then we will
+  finish the business cards and the business kit in general ... the
+  last thing we'll move to is the social media content because it's
+  the biggest." Zernio and Meta "will be done later".
+- **Decided**: the order of work is (1) the website, (2) search (SEO,
+  GEO, AEO, AIO, SXO, 4lg), (3) business cards and the business kit,
+  (4) social media content, last. Zernio and Meta spend waits for
+  phase 4 and is not asked again before then. Gap units that serve a
+  later phase wait unless the current phase needs them.
+
+### 4li. Picture spend for our site is approved (owner, 16 Dec)
+
+- **Owner**: "regarding the image generation, yeah, I mean, I'm fine.
+  I already said that I charged the model, but you didn't show me
+  the concept till now."
+- **Decided**: the five pictures for our own site may be generated
+  from the Google prepay (4kr), once the owner has seen the five
+  concepts the creative director approved and given the go (4ld).
+  The lead caps that job at 3 USD through the usage gateway (4la).
+  4kx's pause ends at the owner's go, not before.

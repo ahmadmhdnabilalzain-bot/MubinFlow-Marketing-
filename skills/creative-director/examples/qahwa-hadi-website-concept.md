@@ -116,6 +116,12 @@ the swap test. Product-led: not applicable, no software.
 - Weight limit: Home stays under 1.5 MB on first load, pictures
   included.
 
+## Concept review
+
+- Job: client
+- Shown to the client: no. The creative director's approval of the five is
+  final; the client sees the pictures, not the concepts.
+
 ## Open items
 
 | Item | Owner | Due |

@@ -51,7 +51,8 @@ approve it, and the rejected concept stays in the record.
 
 ## Landing concepts
 At least eight written, reviewed one by one, until five are approved
-(`LEDGER.md` 4kz). Each concept: id; status (approved | rejected); a
+(`LEDGER.md` 4kz). Each concept: id; status (approved | rejected |
+dropped by the client); the picture prompt it would be made from; a
 central idea, a device, a composition and a world (no two approved share
 an idea, a device or a composition; a medium or a world may repeat); the
 sector file and whether it passed its checks (for software,
@@ -91,6 +92,22 @@ imagery); the look is chosen in `website-concept-pictures`.
 3D: "Not applicable:" unless a real object must keep its exact shape.
 Fallback: what shows where 3D cannot load, or "Not applicable:".
 Weight limit: the page weight the visuals must stay within.
+
+## Concept review
+Who sees the five approved concepts (`LEDGER.md` 4ld).
+Job: agency-only (our own site) or client.
+- Our own site: the owner sees the five, each with its idea, the screens or
+  world it uses and its prompt, and a one-page sheet of all five. The owner
+  reviews everything on our own site: comments go back into the loop (the
+  maker fixes, `creative-director` approves again, the set is shown again);
+  a concept the owner drops is replaced through the loop and feeds the
+  lessons. Generation needs the owner's recorded go: Sheet, Set (the five
+  ids), Fingerprint (of the five as shown), By (name, owner), Date. A go on
+  another set, or a concept changed after it, needs a new go.
+- A client job: the client never sees or approves a concept. The creative
+  director's approval of the five is final and generation follows it.
+  Shown to the client: no. The client sees the pictures later and selects
+  among them, in `website-concept-pictures`.
 
 ## Open items
 | Item | Owner | Due |
