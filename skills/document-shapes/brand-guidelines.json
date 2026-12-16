@@ -36,6 +36,7 @@
             "minLength": 1,
             "maxLength": 300
           },
+          "positioningLineUse": {"type": "string", "const": "candidate"},
           "provenance": {
             "minItems": 1,
             "type": "array",

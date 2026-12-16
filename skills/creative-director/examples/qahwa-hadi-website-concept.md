@@ -5,7 +5,7 @@
 - Author: `creative-director`
 - Status: signed off
 - Built from: `website-brief` v1, `brand-guidelines` v1,
-  `creative-direction` v1
+  `marketing-strategy` v1
 - Sign-off: `creative-director`, 2026-12-18
 - Client approval: Not known: Hadi, owner, due 2027-01-08; proof will be
   his written reply in the account folder
@@ -32,7 +32,8 @@
 | Source | Cited |
 |--------|-------|
 | marketing-strategy | online bean orders |
-| creative-direction | warm, exact tone |
+| brand-guidelines | warm, exact tone |
+| website-brief | the pages and the order action |
 | product-screen-inventory | the order form, the bean grid |
 
 ## Lessons shown
@@ -42,31 +43,26 @@
 
 ## Landing concepts
 
-Eight written; five approved. Sector file for all: `sector-hospitality.md`.
+Eight written; five approved. Each is a whole page design: headline,
+message, lead belief, statement, look and feel, layout and section order,
+type, palette, hero, how the suite is shown, how the work is shown, what
+moves, and one full-landing-page picture prompt (the fields are in the
+template).
 
-One line each: id, status, idea; device; composition; world.
+- bean-path, approved: "From bean to cup"; a bean travels down one long
+  page to the cup; layout: hero, roast story, beans, order, visit.
+- drum-glow, approved: "Roasted in Al Quoz"; the roasting drum is the
+  light of the page; layout: drum hero, batch plate, menu, order, map.
+- quoz-map, approved: "Find us in Al Quoz"; the page is a map walked stop
+  by stop; layout: map hero, stops, beans, order.
+- cup-layers, approved: "Taste in layers"; a cup in section view, each
+  layer a section; layout: cup hero, layers, origins, order, visit, FAQ.
+- sack-skyline, approved: "Sacks of the world"; sacks stacked as a
+  skyline of origins; layout: skyline hero, origins, roast, order.
+- roast-clock, origin-globe, steam-poster: rejected, with their reasons.
 
-- bean-path, approved: a bean to the cup; a thread of light; a low wide
-  line; the roastery floor.
-- drum-glow, approved: roasting is heat; a cut-open drum; one centred
-  cut-away; inside the drum.
-- quoz-map, approved: the district's own; a map with pins; a map from
-  above; Al Quoz at dusk.
-- cup-layers, approved: a cup as landscape; orbiting notes; cup low
-  left; a dark studio table.
-- sack-skyline, approved: origin arrives by sea; sacks as skyline; a row
-  on the horizon; the quay at dawn.
-- roast-clock, rejected: time is flavour; a clock face; a ring; a white
-  studio.
-- origin-globe, rejected: a journey; a spinning globe; a globe, centred;
-  space.
-- steam-poster, rejected: warmth; rising steam; steam over a mug; a pale
-  kitchen.
-
-Fit and sector check, by `creative-director`: fit and passed for the five
-approved. Rejected: roast-clock reads as a watch advert; origin-globe
-fails the sector check (the importer's stock globe); steam-poster fails
-the swap test. Product-led: not applicable, no software.
+Fit by `creative-director` for the five approved. Fixed facts and the
+suite checked: the roastery's products are shown as a band each.
 
 ## Concept comments
 

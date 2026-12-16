@@ -205,7 +205,7 @@ Needs: assessment-website, client-brief, marketing-strategy.
 Service: website. Cadence: once.
 Client approval: always. Release: yes, by person.
 Screen: queue, with the action it feeds.
-Needs: website-brief, brand-guidelines, creative-direction.
+Needs: marketing-strategy, brand-guidelines, website-brief.
 
 #### `website-concept-pictures`
 Service: website. Cadence: once.

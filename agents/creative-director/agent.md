@@ -900,8 +900,8 @@ For every task:
   - reviewed by: `marketing-strategist`
   - signed off by: `creative-director`
   - client approval: always
-  - needs first: `website-brief` (signed-off); `brand-guidelines` (signed-off);
-    `creative-direction` (signed-off)
+  - needs first: `marketing-strategy` (signed-off); `brand-guidelines`
+    (signed-off); `website-brief` (signed-off)
   - hands off to: `copywriter`, `graphic-designer`, `generation-specialist`,
     `web-developer`, `cro-specialist` (one Hand-off row for each, and no other;
     the signer and reviewers are reached by the sign-off route, not a Hand-off

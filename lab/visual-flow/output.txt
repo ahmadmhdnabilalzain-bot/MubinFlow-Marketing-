@@ -1,29 +1,81 @@
 # A. the real eight concepts (the loop is not finished)
 
-order opened: /tmp/vflow-rrKt5O/order.json
+order opened: /tmp/vflow-8EAbtL/order.json
 
 ## A1 concept with the chain incomplete (no website-brief)
 REFUSED website-concept: website-brief is not signed off
 REFUSED website-concept: the signed chain lacks website-brief
 
-order opened: /tmp/vflow-rrKt5O/order.json
+order opened: /tmp/vflow-8EAbtL/order.json
 
 ## A2 sign-off with three approved of eight, one source cited
 REFUSED concepts: 3 approved, 5 needed
-REFUSED concept sector-windows: product-led shows the real product or real output; a concept that shows neither is not product-led
-REFUSED concept owner-morning-brief: product-led shows the real product or real output; a concept that shows neither is not product-led
-REFUSED concept mirrored-pair: product-led shows the real product or real output; a concept that shows neither is not product-led
+REFUSED concept sector-windows: no headline; a concept is a whole page design
+REFUSED concept sector-windows: no message; a concept is a whole page design
+REFUSED concept sector-windows: no leadBelief; a concept is a whole page design
+REFUSED concept sector-windows: no lookAndFeel; a concept is a whole page design
+REFUSED concept sector-windows: no layout; a concept is a whole page design
+REFUSED concept sector-windows: no type; a concept is a whole page design
+REFUSED concept sector-windows: no palette; a concept is a whole page design
+REFUSED concept sector-windows: no heroTreatment; a concept is a whole page design
+REFUSED concept sector-windows: no suite; a concept is a whole page design
+REFUSED concept sector-windows: no productAndWork; a concept is a whole page design
+REFUSED concept sector-windows: no motion; a concept is a whole page design
+REFUSED concept sector-windows: no pagePicture; a concept is a whole page design
+REFUSED concept sector-windows: it shows 0 of 2 live products; the suite is shown whole, not one product
+REFUSED concept sector-windows: it shows 0 of 6 coming products; the suite is shown whole, not one product
+REFUSED concept owner-morning-brief: no headline; a concept is a whole page design
+REFUSED concept owner-morning-brief: no message; a concept is a whole page design
+REFUSED concept owner-morning-brief: no leadBelief; a concept is a whole page design
+REFUSED concept owner-morning-brief: no lookAndFeel; a concept is a whole page design
+REFUSED concept owner-morning-brief: no layout; a concept is a whole page design
+REFUSED concept owner-morning-brief: no type; a concept is a whole page design
+REFUSED concept owner-morning-brief: no palette; a concept is a whole page design
+REFUSED concept owner-morning-brief: no heroTreatment; a concept is a whole page design
+REFUSED concept owner-morning-brief: no suite; a concept is a whole page design
+REFUSED concept owner-morning-brief: no productAndWork; a concept is a whole page design
+REFUSED concept owner-morning-brief: no motion; a concept is a whole page design
+REFUSED concept owner-morning-brief: no pagePicture; a concept is a whole page design
+REFUSED concept owner-morning-brief: it shows 0 of 2 live products; the suite is shown whole, not one product
+REFUSED concept owner-morning-brief: it shows 0 of 6 coming products; the suite is shown whole, not one product
+REFUSED concept mirrored-pair: no headline; a concept is a whole page design
+REFUSED concept mirrored-pair: no message; a concept is a whole page design
+REFUSED concept mirrored-pair: no leadBelief; a concept is a whole page design
+REFUSED concept mirrored-pair: no lookAndFeel; a concept is a whole page design
+REFUSED concept mirrored-pair: no layout; a concept is a whole page design
+REFUSED concept mirrored-pair: no type; a concept is a whole page design
+REFUSED concept mirrored-pair: no palette; a concept is a whole page design
+REFUSED concept mirrored-pair: no heroTreatment; a concept is a whole page design
+REFUSED concept mirrored-pair: no suite; a concept is a whole page design
+REFUSED concept mirrored-pair: no productAndWork; a concept is a whole page design
+REFUSED concept mirrored-pair: no motion; a concept is a whole page design
+REFUSED concept mirrored-pair: no pagePicture; a concept is a whole page design
+REFUSED concept mirrored-pair: it shows 0 of 2 live products; the suite is shown whole, not one product
+REFUSED concept mirrored-pair: it shows 0 of 6 coming products; the suite is shown whole, not one product
 REFUSED concept sector-windows: no headline
 REFUSED concept owner-morning-brief: no headline
 REFUSED concept mirrored-pair: no headline
 REFUSED concept sector-windows: no message
 REFUSED concept owner-morning-brief: no message
 REFUSED concept mirrored-pair: no message
+REFUSED concept sector-windows: no leadBelief
+REFUSED concept owner-morning-brief: no leadBelief
+REFUSED concept mirrored-pair: no leadBelief
+REFUSED concept sector-windows: no heroTreatment
+REFUSED concept owner-morning-brief: no heroTreatment
+REFUSED concept mirrored-pair: no heroTreatment
+REFUSED concept sector-windows: no layout order
+REFUSED concept sector-windows: no palette
+REFUSED concept owner-morning-brief: no layout order
+REFUSED concept owner-morning-brief: no palette
+REFUSED concept mirrored-pair: no layout order
+REFUSED concept mirrored-pair: no palette
 REFUSED concepts: the five carry 0 strategy statements, at least 3
-REFUSED concepts: software shows the product in 0 of five, at least 3
-REFUSED website-concept: it does not cite creative-direction
+REFUSED website-concept: it does not cite brand-guidelines
+REFUSED website-concept: it does not cite website-brief
 REFUSED website-concept: it does not cite product-screen-inventory
 REFUSED website-concept: no owner go on the five concepts
+REFUSED website-concept: the blind bench is not recorded; the five are judged beside the owner's five before the owner sees them
 
 ## A3 a picture step before the concepts are approved
 REFUSED website-concept-pictures: website-concept is not signed off
@@ -31,7 +83,7 @@ REFUSED no picture call before the owner's go on the five concepts
 
 # B. the mechanics on the fictional valid fixtures
 
-order opened: /tmp/vflow-rrKt5O/order.json
+order opened: /tmp/vflow-8EAbtL/order.json
 
 ## B1 concept signed with the client go: eight written, five approved, sources cited
 RECORDED website-concept sign-off by creative-director
@@ -64,7 +116,7 @@ REFUSED website-motion: website-visuals is not signed off
 ## B8 the set after the chosen concept picture
 RECORDED website-visuals make by generation-specialist
 
-order opened: /tmp/vflow-rrKt5O/order.json
+order opened: /tmp/vflow-8EAbtL/order.json
 
 ## B9 an open point of the creative director, then the next step
 RECORDED website-concept make by creative-director
@@ -75,7 +127,7 @@ REFUSED website-concept: point P1 of the creative director is unanswered
 
 # C. our own site (agency-only): the owner reviews
 
-order opened: /tmp/vflow-rrKt5O/order.json
+order opened: /tmp/vflow-8EAbtL/order.json
 
 ## C1 concept signed with no owner go
 REFUSED website-concept: no owner go on the five concepts

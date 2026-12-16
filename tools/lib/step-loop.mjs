@@ -1,9 +1,10 @@
 // The review loop of a website step (LEDGER 4kf): a step is done only
 // when every blocking point is closed by a reviewer, with an answer,
 // and its record names the order file version it read (LEDGER 4kh).
-import { breadthProblems, productLed, productProblems }
-  from './concept-breadth.mjs';
+import { designProblems } from './concept-breadth.mjs';
+export { conceptLoopProblems, WRITTEN_MIN } from './concept-loop.mjs';
 const list = (v) => (Array.isArray(v) ? v : []);
+const list_ = list;
 
 /** Why a step record cannot be marked done; empty when it can. */
 export function doneProblems(rec) {
@@ -68,11 +69,11 @@ export function approvalProblems(rec) {
 
 const norm = (v) => String(v).toLowerCase().replace(/\s+/g, ' ').trim();
 
-/** Why a list is not distinct: no two share an id, an idea, a device or
- * a composition. A medium or a world may repeat (LEDGER 4kz). */
+/** Why a list is not distinct: no two share an id, a headline or an
+ * idea, and none the same layout with the same palette (LEDGER 4lj). */
 export function distinctProblems(list) {
   const out = [];
-  for (const k of ['id', 'centralIdea', 'device', 'composition']) {
+  for (const k of ['id', 'headline', 'centralIdea']) {
     const seen = new Set();
     for (const c of list) {
       const v = norm(c[k] ?? '');
@@ -81,7 +82,7 @@ export function distinctProblems(list) {
       seen.add(v);
     }
   }
-  return out;
+  return [...out, ...designProblems(list)];
 }
 
 /** Why a set of concepts is not five distinct ones; [] otherwise. */
@@ -95,54 +96,13 @@ export function conceptProblems(concepts) {
   return [...out, ...distinctProblems(items)];
 }
 
-export const WRITTEN_MIN = 8;
-export const PRODUCT_LED_MIN = 3;
-
-function approvedProblems(c, comments) {
-  const at = `concept ${c.id}`;
-  const out = [];
-  if (c.fit !== 'fit') out.push(`${at}: approved but not fit`);
-  if (!c.sectorFile || c.sectorCheck?.passed !== true) {
-    out.push(`${at}: approved with no passed sector check`);
-  }
-  for (const m of comments.filter((x) => x.concept === c.id)) {
-    if (m.status === 'open') out.push(`${at}: a comment is unanswered`);
-    else if (!m.answer) out.push(`${at}: a comment has no answer`);
-  }
-  return out;
-}
-
-/** The concept loop (LEDGER 4kz): eight written, five approved, each
- * fit and checked for its sector, no comment unanswered, distinct, and
- * for software the real product in three. [] when it holds. */
-export function conceptLoopProblems(body) {
-  const all = list(body?.landingConcepts);
-  const comments = list(body?.conceptComments);
-  const approved = all.filter((c) => c.status === 'approved');
-  const out = [];
-  if (all.length < WRITTEN_MIN) {
-    out.push(`concepts: ${all.length} written, at least ${WRITTEN_MIN}`);
-  }
-  if (approved.length !== CONCEPT_COUNT) {
-    out.push(`concepts: ${approved.length} approved, ${CONCEPT_COUNT} needed`);
-  }
-  for (const c of approved) {
-    out.push(...approvedProblems(c, comments), ...productProblems(c));
-  }
-  out.push(...distinctProblems(approved), ...breadthProblems(approved));
-  const led = productLed(approved).length;
-  if (body?.business?.software && led < PRODUCT_LED_MIN) {
-    out.push(`concepts: software shows the product in ${led} of five, ` +
-      `at least ${PRODUCT_LED_MIN}`);
-  }
-  return out;
-}
-
+// The concept is written from the signed strategy and brand, before any
+// route is fixed (LEDGER 4ll): no creative-direction in the chain.
 export const CHAIN = ['client-brief', 'research-dossier',
-  'marketing-strategy', 'brand-guidelines', 'creative-direction',
-  'assessment-website', 'website-brief'];
-export const CITED = ['marketing-strategy', 'creative-direction',
-  'product-screen-inventory'];
+  'marketing-strategy', 'brand-guidelines', 'assessment-website',
+  'website-brief'];
+export const CITED = ['marketing-strategy', 'brand-guidelines',
+  'website-brief', 'product-screen-inventory'];
 
 /** No concept and no picture without the signed chain, ours included. */
 export function chainProblems(step, signed) {
@@ -184,6 +144,10 @@ export function chosenProblems(body) {
   const out = [];
   if (!win) return ['choice: the winner is not a ranked concept'];
   if (win.rank !== 1) out.push('choice: the winner is not rank 1');
+  if (body.choice.heroCheck?.passed !== true) {
+    out.push('choice: the chosen design has not passed the hero '
+      + 'judgement of its sector file (the build-stage check)');
+  }
   if (win.bar !== 'premium') {
     out.push('choice: not premium returns; it cannot be chosen');
   }
@@ -214,9 +178,9 @@ export function sendProblems({ to, marked, ownSite, paid, approved }) {
 export function conceptFingerprint(list) {
   const text = [...list].filter((c) => c.status === 'approved')
     .sort((a, b) => a.id.localeCompare(b.id)).map((c) => [c.id,
-      c.centralIdea, c.device, c.composition, c.world, c.promptData,
-      c.headline, c.message, c.statement]
-      .join('|')).join('\n');
+      c.centralIdea, c.headline, c.message, c.leadBelief, c.statement,
+      c.lookAndFeel, list_(c.layout).join('>'), list_(c.palette).join(','),
+      c.heroTreatment, c.pagePicture?.prompt].join('|')).join('\n');
   let h1 = 0xdeadbeef;
   let h2 = 0x41c6ce57;
   for (let i = 0; i < text.length; i++) {
@@ -236,7 +200,7 @@ export function conceptFingerprint(list) {
  * changed after it. A client job: the client never sees or approves a
  * concept; the creative director's approval is final. No go, no picture
  * call on our own site. */
-export function conceptReviewProblems(body, job) {
+export function conceptReviewProblems(body, job, awaiting = false) {
   const rv = body?.conceptReview;
   if (!rv) return ['website-concept: no concept review (who sees the five)'];
   if (rv.job !== job) {
@@ -247,6 +211,7 @@ export function conceptReviewProblems(body, job) {
       : ['website-concept: a client job shows no concept to the client'];
   }
   const go = rv.ownerGo;
+  if (!go && awaiting) return [];
   if (!go) return ['website-concept: no owner go on the five concepts'];
   const all = list(body.landingConcepts);
   const ids = all.filter((c) => c.status === 'approved').map((c) => c.id)
@@ -279,6 +244,26 @@ export function pickProblems(pick, job, pictures) {
   const order = list(pick?.order);
   if (order.length !== CONCEPT_COUNT || pick?.pick !== order[0]) {
     out.push('pick: the client puts the five in order, the pick first');
+  }
+  return out;
+}
+
+/** Why the concept pictures are not page pictures (LEDGER 4lj): one for
+ * each concept, each the full landing page, as tall as a long page. A
+ * hero-only picture is refused. */
+export const PAGE_TALL = 1.5;
+export function pagePictureProblems(pictures) {
+  const out = [];
+  for (const p of list(pictures)) {
+    const at = `picture ${p.concept}`;
+    if (p.target !== 'full landing page') {
+      out.push(`${at}: it is "${p.target}", not the full landing page`);
+    }
+    const { width: w, height: h } = p.page ?? {};
+    if (!(w > 0 && h >= w * PAGE_TALL)) {
+      out.push(`${at}: ${w}x${h} is not a long page; a hero-only `
+        + `picture is refused`);
+    }
   }
   return out;
 }

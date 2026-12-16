@@ -15,7 +15,7 @@
     "evidence": "website-concept-c1-lit-card",
     "status": "proposed",
     "proposedBy": "account-manager",
-    "createdAt": "2026-12-16T19:23:31.440Z",
+    "createdAt": "2026-12-16T19:46:15.653Z",
     "hits": 0,
     "repeats": 0,
     "held": 0,
@@ -54,32 +54,7 @@
     "evidence": "website-concept-c3-in-tray",
     "status": "proposed",
     "proposedBy": "creative-director",
-    "createdAt": "2026-12-16T19:23:31.440Z",
-    "hits": 0,
-    "repeats": 0,
-    "held": 0,
-    "quotes": [
-      "c3-in-tray: rejected - Duplicates c1 (dark slab, rim light, first-card crop, piece waits) and c5 (things wait for you). The in-tray is an office cliche, and a tray of cards must also stay distinct from the light-hero references, which set a finish bar, not a style.",
-      "c3-in-tray point (done): Lesson: do not turn the product's own screen into an office object. The tray adds a cliche the screen already beats. -> Accepted as a lesson. The concept is rejected and kept in the record; nothing to fix."
-    ]
-  },
-  {
-    "id": "97770168-4025-4984-8d43-f788e47ae358",
-    "client": "mubinflow-6903df",
-    "scope": "client",
-    "roles": [
-      "creative-director"
-    ],
-    "artifacts": [
-      "website-concept"
-    ],
-    "trigger": "return",
-    "ground": "rule",
-    "rule": "Do check the website concept against the protocol's rules for it before it goes to review.",
-    "evidence": "website-concept-c4-one-gate",
-    "status": "proposed",
-    "proposedBy": "creative-director",
-    "createdAt": "2026-12-16T19:23:31.440Z",
+    "createdAt": "2026-12-16T19:46:15.653Z",
     "hits": 0,
     "repeats": 0,
     "held": 0,
@@ -96,6 +71,7 @@
       "c12-both-languages point (done): Lesson: two different pieces are not one piece in two languages. The English interface stays; an Arabic caption on it is no Arabic product. -> Accepted as a lesson. The concept is rejected and kept in the record; nothing to fix."
     ],
     "also": [
+      "website-concept-c4-one-gate",
       "website-concept-c7-hours-ruler",
       "website-concept-c8-proof-sheet",
       "website-concept-c9-empty-frame",

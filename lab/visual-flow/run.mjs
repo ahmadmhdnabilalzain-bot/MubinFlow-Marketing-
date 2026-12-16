@@ -108,12 +108,17 @@ run('B9b the next step is blocked by it',
 // ---- C: our own site, with the owner's go ----
 console.log('# C. our own site (agency-only): the owner reviews\n');
 const own = structuredClone(concept);
-own.body.conceptReview = { job: 'agency-only' };
+const SUITE = { live: ['Marketing', 'Insurance Brokers'], coming: [
+  'Projects Management', 'Legal', 'F&B', 'Event Management',
+  'Facilities Management', 'Factories'], how: 'one wall of the suite' };
+for (const c of own.body.landingConcepts) c.suite = SUITE;
+own.body.conceptReview = { job: 'agency-only',
+  bench: 'lab/visual-flow/bench-fixture.json' };
 init(CHAIN, 'agency-only');
 run('C1 concept signed with no owner go', rec('website-concept'), own);
 own.body.conceptReview.ownerGo = { sheet: 'sheets/five-concepts.pdf',
   set: ['bean-path', 'drum-glow', 'quoz-map', 'cup-layers', 'sack-skyline'],
-  fingerprint: 'b6ba9ab60d6d5', by: { name: 'The owner', role: 'owner' },
+  fingerprint: '7746eb63a07fd', by: { name: 'The owner', role: 'owner' },
   date: '2026-12-19' };
 run('C2 concept signed with the owner\'s go on the five',
   rec('website-concept'), own);

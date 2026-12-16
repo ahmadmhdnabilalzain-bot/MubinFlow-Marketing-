@@ -183,11 +183,12 @@ test('the creative director signs every picture step, the client none', () => {
 const DONE = { role: 'creative-director', kind: 'sign-off',
   orderFileVersion: 2, points: [] };
 const concepts = (n) => Array.from({ length: n }, (_x, i) => ({
-  id: `c${i}`, centralIdea: `idea ${i}`, device: `device ${i}`,
-  composition: `composition ${i}`, world: `world ${i}` }));
-const body = (bar = 'premium', rank = 1) => ({
+  id: `c${i}`, centralIdea: `idea ${i}`, headline: `headline ${i}`,
+  layout: [`a${i}`, `b${i}`, `c${i}`], palette: [`AA00${i}0`, `BB00${i}0`] }));
+const body = (bar = 'premium', rank = 1, heroPassed = true) => ({
   ranking: [{ concept: 'c0', rank, bar }],
-  choice: { winner: 'c0', approvedBy: 'creative-director' } });
+  choice: { winner: 'c0', approvedBy: 'creative-director',
+    heroCheck: { file: 'sector-technology.md', passed: heroPassed } } });
 
 test('no set before a chosen concept picture', () => {
   const needs = life['website-visuals'].needs.map((n) => n.artifact);
@@ -198,6 +199,8 @@ test('no set before a chosen concept picture', () => {
   assert.deepEqual(chosenProblems(body()), []);
   assert.equal(chosenProblems(body('not premium')).length, 1);
   assert.equal(chosenProblems(body('premium', 2)).length, 1);
+  assert.match(chosenProblems(body('premium', 1, false))[0],
+    /has not passed the hero judgement/);
 });
 
 test('no motion before an approved set', () => {
@@ -227,12 +230,12 @@ test('fewer than five concepts, or shared ones, are refused', () => {
       `concepts: ${n}, a landing page has 5`);
   }
   const twin = concepts(5);
-  twin[3].device = ' Device 0 ';
-  assert.deepEqual(conceptProblems(twin), ['concept c3: device is shared']);
+  twin[3].headline = ' Headline 0 ';
+  assert.deepEqual(conceptProblems(twin), ['concept c3: headline is shared']);
 });
 
 const FULL = [...CHAIN, 'website-concept'];
-const CITED_ALL = ['marketing-strategy', 'creative-direction',
+const CITED_ALL = ['marketing-strategy', 'brand-guidelines', 'website-brief',
   'product-screen-inventory'].map((source) => ({ source }));
 
 test('the flow tool refuses a step out of sequence', () => {
@@ -276,21 +279,26 @@ test('no concept and no picture without the signed chain, ours too', () => {
   }
   const rec = { artifact: 'website-concept', role: 'creative-director',
     kind: 'make' };
-  const bad = refusals({ signed: CHAIN.slice(0, 6) }, rec, undefined, [],
+  const bad = refusals({ signed: CHAIN.slice(0, 5) }, rec, undefined, [],
     'creative-director');
   assert.deepEqual(bad, ['website-concept: the signed chain lacks '
     + 'website-brief']);
 });
 
+const W = ['amber', 'birch', 'cedar', 'dune', 'ember', 'fjord', 'glade',
+  'harbor'];
 const written = (n, over = {}) => Array.from({ length: n }, (_x, i) => ({
-  id: `w${i}`, centralIdea: `idea ${i}`, device: `device ${i}`,
-  composition: `comp ${i}`, world: 'same world',
+  id: `w${i}`, centralIdea: `idea ${W[i]}`, headline: `headline ${W[i]}`,
+  message: `message ${W[i]}`, leadBelief: `belief ${W[i]}`, statement:
+    `S${i % 4 + 1}`, lookAndFeel: `look ${W[i]}`,
+    layout: [`a${W[i]}`, `b${W[i]}`,
+    'c'], type: { families: 'f', scale: 's' }, palette: [`AA00${i}0`,
+    '112233'], heroTreatment: `hero ${W[i]}`, suite: { live: ['A', 'B'],
+    coming: [], how: 'a band each' }, productAndWork: 'shown', motion:
+    'm', screenIds: [`screen ${W[i]}`], pagePicture: { target:
+    'full landing page', prompt: `page ${W[i]}` }, fit: 'fit',
   status: i < 5 ? 'approved' : 'rejected', rejectedWhy: 'no fit',
-  sectorFile: 'sector-technology.md', sectorCheck: { passed: true },
-  fit: 'fit', headline: `headline ${i}`, message: `message ${i}`,
-  statement: `S${i % 4 + 1}`, product: { led: i < 3,
-    shows: i < 3 ? 'product' : 'none', screenIds: i < 3 ? [`screen ${i}`]
-      : [], screens: 'placed-in-code' }, ...over }));
+  ...over }));
 const loop = (list, extra = {}) => ({ landingConcepts: list,
   conceptComments: [], business: { software: false }, ...extra });
 
@@ -308,36 +316,85 @@ test('eight written, five approved, none with a comment open', () => {
     ['concept w1: a comment is unanswered']);
 });
 
-test('fit and the sector check are needed; the medium may repeat', () => {
+test('a stored round may hold fewer than five approved (E)', () => {
+  const none = written(8, { status: 'rejected' });
+  assert.deepEqual(conceptLoopProblems(loop(none), { whole: false }), []);
+  assert.deepEqual(conceptLoopProblems(loop(written(3)), { whole: false }),
+    []);
+  assert.equal(conceptLoopProblems(loop(none), { whole: true })[0],
+    'concepts: 0 approved, 5 needed');
+  const twin = written(8);
+  twin[1].headline = twin[0].headline;
+  assert.match(conceptLoopProblems(loop(twin), { whole: false })[0],
+    /share the headline/);
+});
+
+test('fit is needed; no sector check, no product floor (LEDGER 4ll)', () => {
   const list = written(8);
-  list[0].sectorCheck.passed = false;
   list[1].fit = 'not fit';
-  assert.equal(conceptLoopProblems(loop(list)).length, 2);
-  assert.deepEqual(conceptLoopProblems(loop(written(8))), []);
-  const same = written(8);
-  same[2].composition = 'comp 1';
-  assert.deepEqual(conceptLoopProblems(loop(same)),
-    ['concept w2: composition is shared']);
+  assert.deepEqual(conceptLoopProblems(loop(list)),
+    ['concept w1: approved but not fit']);
+  const bare = written(8, { screenIds: [] });
+  assert.deepEqual(conceptLoopProblems(loop(bare)), []);
+  const glass = written(8);
+  glass[0].heroTreatment = 'Glass orbs and floating cards, a monolith';
+  assert.deepEqual(conceptLoopProblems(loop(glass)), []);
 });
 
-test('a software business shows the real product in three of five', () => {
-  const sw = { business: { software: true } };
-  assert.deepEqual(conceptLoopProblems(loop(written(8), sw)), []);
-  const two = written(8);
-  two[2].product = { ...two[2].product, led: false, shows: 'none',
-    screenIds: [] };
-  assert.deepEqual(conceptLoopProblems(loop(two, sw)),
-    ['concepts: software shows the product in 2 of five, at least 3']);
+test('a concept is a whole page design: each piece is required', () => {
+  for (const k of ['lookAndFeel', 'layout', 'type', 'palette',
+    'heroTreatment', 'suite', 'productAndWork', 'motion', 'pagePicture']) {
+    const list = written(8);
+    delete list[0][k];
+    assert.match(conceptLoopProblems(loop(list)).join(), new RegExp(
+      `concept w0: no ${k}; a concept is a whole page design`), k);
+  }
+  const hero = written(8);
+  hero[0].pagePicture.target = 'hero scene';
+  assert.match(conceptLoopProblems(loop(hero))[0], /full landing page/);
 });
 
-test('the concept cites the strategy, the direction and the screens', () => {
+test('the idea stage checks the fixed facts only', () => {
+  const list = written(8);
+  list[0].headline = 'Certified in Riyadh, with AI';
+  const bad = conceptLoopProblems(loop(list)).join('\n');
+  assert.match(bad, /names "riyadh"; UAE only/);
+  assert.match(bad, /makes a claim \("Certified"\)/);
+  assert.match(bad, /has "AI" in page copy/);
+});
+
+test('our own site shows the suite as the site has it', () => {
+  const live = ['Marketing', 'Insurance Brokers'];
+  const coming = ['Projects Management', 'Legal', 'F&B', 'Event Management',
+    'Facilities Management', 'Factories'];
+  const good = written(8, { suite: { live, coming, how: 'a wall' } });
+  assert.deepEqual(conceptLoopProblems(loop(good), { job: 'agency-only' }),
+    []);
+  const one = written(8, { suite: { live: ['Marketing'], coming,
+    how: 'x' } });
+  assert.match(conceptLoopProblems(loop(one), { job: 'agency-only' })[0],
+    /1 of 2 live products; the suite is shown whole/);
+  const swap = written(8, { suite: { live: [...live, 'Legal'], coming,
+    how: 'x' } });
+  assert.match(conceptLoopProblems(loop(swap),
+    { job: 'agency-only' }).join(), /Legal is coming, listed as live/);
+  const fake = written(8, { suite: { live, coming: [...coming, 'Payroll'],
+    how: 'x' } });
+  assert.match(conceptLoopProblems(loop(fake),
+    { job: 'agency-only' }).join(), /"Payroll" is not a MubinFlow product/);
+  const single = written(8, { suite: { live: ['A'], coming: [], how: 'x' } });
+  assert.match(conceptLoopProblems(loop(single), { job: 'client' })[0],
+    /covers a single product/);
+});
+
+test('the concept cites strategy, brand, brief and screens', () => {
   const src = (...s) => ({ sourcesRead: s.map((source) => ({ source })) });
   assert.deepEqual(citeProblems(src('marketing-strategy',
-    'creative-direction', 'product-screen-inventory')), []);
-  assert.equal(citeProblems(src()).length, 3);
+    'brand-guidelines', 'website-brief', 'product-screen-inventory')), []);
+  assert.equal(citeProblems(src()).length, 4);
   assert.deepEqual(citeProblems(src('marketing-strategy',
-    'creative-direction')), ['website-concept: it does not cite '
-    + 'product-screen-inventory']);
+    'brand-guidelines', 'website-brief')), ['website-concept: it does not '
+    + 'cite product-screen-inventory']);
 });
 
 test('a point of the creative director left unanswered blocks the next', () => {
@@ -358,7 +415,7 @@ test('a point of the creative director left unanswered blocks the next', () => {
 });
 
 const five = () => written(8).slice(0, 5).map((c) => ({ ...c,
-  status: 'approved', promptData: `prompt ${c.id}` }));
+  status: 'approved' }));
 const goOf = (list, over = {}) => ({ set: list.map((c) => c.id),
   fingerprint: conceptFingerprint(list), by: { role: 'owner' }, ...over });
 const own = (list, go) => ({ landingConcepts: list, conceptReview: {
@@ -381,7 +438,7 @@ test('our own site: a go on another set or after a change is refused', () => {
   assert.match(other[0], /set other than the five/);
   const go = goOf(list);
   const changed = list.map((c, i) => (i === 0 ? { ...c,
-    device: 'a new device' } : c));
+    headline: 'a new headline' } : c));
   assert.match(conceptReviewProblems(own(changed, go),
     'agency-only')[0], /changed after the go/);
   assert.match(conceptReviewProblems(own(list, goOf(list, { by: {

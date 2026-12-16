@@ -42,7 +42,7 @@
         "additionalProperties": false
       },
       "sourcesRead": {
-        "minItems": 3,
+        "minItems": 4,
         "type": "array",
         "items": {"$ref": "#/$defs/__schema21"}
       },
@@ -77,6 +77,8 @@
             "type": "object",
             "properties": {
               "job": {"type": "string", "const": "agency-only"},
+              "awaitingGo": {"type": "boolean"},
+              "bench": {"type": "string", "minLength": 1, "maxLength": 200},
               "ownerGo": {
                 "type": "object",
                 "properties": {
@@ -129,7 +131,7 @@
       "pageMap": {
         "minItems": 1,
         "type": "array",
-        "items": {"$ref": "#/$defs/__schema26"}
+        "items": {"$ref": "#/$defs/__schema30"}
       },
       "lookAndMotion": {
         "type": "object",
@@ -138,7 +140,7 @@
           "colourUse": {
             "minItems": 1,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema28"}
+            "items": {"$ref": "#/$defs/__schema32"}
           },
           "imagery": {"type": "string", "minLength": 1, "maxLength": 600},
           "motion": {"type": "string", "minLength": 1, "maxLength": 600}
@@ -175,11 +177,7 @@
       "lessonsShown",
       "landingConcepts",
       "conceptComments",
-      "conceptReview",
-      "pageMap",
-      "lookAndMotion",
-      "toneAndArabic",
-      "visualAndThreeDDirection"
+      "conceptReview"
     ],
     "additionalProperties": false,
     "$defs": {
@@ -644,7 +642,8 @@
             "type": "string",
             "enum": [
               "marketing-strategy",
-              "creative-direction",
+              "brand-guidelines",
+              "website-brief",
               "product-screen-inventory"
             ]
           },
@@ -658,82 +657,111 @@
         "type": "object",
         "properties": {
           "id": {"$ref": "#/$defs/__schema24"},
-          "centralIdea": {"type": "string", "minLength": 1, "maxLength": 200},
-          "device": {"type": "string", "minLength": 1, "maxLength": 200},
-          "composition": {"type": "string", "minLength": 1, "maxLength": 200},
-          "world": {"type": "string", "minLength": 1, "maxLength": 200},
-          "promptData": {"type": "string", "minLength": 1, "maxLength": 2000},
+          "centralIdea": {"type": "string", "minLength": 1, "maxLength": 300},
           "headline": {"type": "string", "minLength": 1, "maxLength": 200},
+          "layout": {
+            "minItems": 3,
+            "maxItems": 20,
+            "type": "array",
+            "items": {"$ref": "#/$defs/__schema25"}
+          },
+          "palette": {
+            "minItems": 2,
+            "maxItems": 8,
+            "type": "array",
+            "items": {"$ref": "#/$defs/__schema26"}
+          },
           "message": {"type": "string", "minLength": 1, "maxLength": 200},
+          "leadBelief": {"type": "string", "minLength": 1, "maxLength": 200},
           "statement": {"type": "string", "pattern": "^S\\d{1,2}$"},
+          "lookAndFeel": {"type": "string", "minLength": 1, "maxLength": 400},
+          "type": {
+            "type": "object",
+            "properties": {
+              "families": {"type": "string", "minLength": 1, "maxLength": 200},
+              "scale": {"type": "string", "minLength": 1, "maxLength": 200}
+            },
+            "required": ["families", "scale"],
+            "additionalProperties": false
+          },
+          "heroTreatment": {"type": "string", "minLength": 1, "maxLength": 400},
+          "suite": {
+            "type": "object",
+            "properties": {
+              "live": {
+                "minItems": 2,
+                "maxItems": 8,
+                "type": "array",
+                "items": {"$ref": "#/$defs/__schema27"}
+              },
+              "coming": {
+                "maxItems": 12,
+                "type": "array",
+                "items": {"$ref": "#/$defs/__schema28"}
+              },
+              "how": {"type": "string", "minLength": 1, "maxLength": 400}
+            },
+            "required": ["live", "coming", "how"],
+            "additionalProperties": false
+          },
+          "productAndWork": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 400
+          },
+          "screenIds": {
+            "maxItems": 6,
+            "type": "array",
+            "items": {"$ref": "#/$defs/__schema29"}
+          },
+          "motion": {"type": "string", "minLength": 1, "maxLength": 400},
+          "pagePicture": {
+            "type": "object",
+            "properties": {
+              "target": {"type": "string", "const": "full landing page"},
+              "prompt": {"type": "string", "minLength": 1, "maxLength": 2000}
+            },
+            "required": ["target", "prompt"],
+            "additionalProperties": false
+          },
           "status": {
             "type": "string",
             "enum": ["approved", "rejected", "dropped"]
           },
           "rejectedWhy": {"type": "string", "minLength": 1, "maxLength": 300},
-          "sectorFile": {"type": "string", "minLength": 1, "maxLength": 200},
-          "sectorCheck": {
-            "type": "object",
-            "properties": {
-              "passed": {"type": "boolean"},
-              "note": {"type": "string", "minLength": 1, "maxLength": 300}
-            },
-            "required": ["passed", "note"],
-            "additionalProperties": false
-          },
           "fit": {"type": "string", "enum": ["fit", "not fit"]},
-          "fitBy": {"type": "string", "const": "creative-director"},
-          "product": {
-            "type": "object",
-            "properties": {
-              "led": {"type": "boolean"},
-              "shows": {
-                "type": "string",
-                "enum": ["product", "output", "none"]
-              },
-              "screenIds": {
-                "maxItems": 6,
-                "type": "array",
-                "items": {"$ref": "#/$defs/__schema25"}
-              },
-              "screens": {
-                "type": "string",
-                "enum": ["placed-by-edit", "placed-in-code", "none"]
-              },
-              "sampleDataLabelled": {"type": "boolean"}
-            },
-            "required": [
-              "led",
-              "shows",
-              "screenIds",
-              "screens",
-              "sampleDataLabelled"
-            ],
-            "additionalProperties": false
-          }
+          "fitBy": {"type": "string", "const": "creative-director"}
         },
         "required": [
           "id",
           "centralIdea",
-          "device",
-          "composition",
-          "world",
-          "promptData",
           "headline",
+          "layout",
+          "palette",
           "message",
+          "leadBelief",
           "statement",
+          "lookAndFeel",
+          "type",
+          "heroTreatment",
+          "suite",
+          "productAndWork",
+          "screenIds",
+          "motion",
+          "pagePicture",
           "status",
-          "sectorFile",
-          "sectorCheck",
           "fit",
-          "fitBy",
-          "product"
+          "fitBy"
         ],
         "additionalProperties": false
       },
       "__schema24": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,39}$"},
       "__schema25": {"type": "string", "minLength": 1, "maxLength": 80},
-      "__schema26": {
+      "__schema26": {"type": "string", "pattern": "^[0-9A-F]{6}$"},
+      "__schema27": {"type": "string", "minLength": 1, "maxLength": 60},
+      "__schema28": {"type": "string", "minLength": 1, "maxLength": 60},
+      "__schema29": {"type": "string", "minLength": 1, "maxLength": 80},
+      "__schema30": {
         "type": "object",
         "properties": {
           "page": {"type": "string", "minLength": 1, "maxLength": 80},
@@ -742,7 +770,7 @@
           "languages": {
             "minItems": 1,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema27"}
+            "items": {"$ref": "#/$defs/__schema31"}
           },
           "visitorAction": {"type": "string", "minLength": 1, "maxLength": 200}
         },
@@ -755,8 +783,8 @@
         ],
         "additionalProperties": false
       },
-      "__schema27": {"type": "string", "enum": ["en", "ar"]},
-      "__schema28": {
+      "__schema31": {"type": "string", "enum": ["en", "ar"]},
+      "__schema32": {
         "type": "object",
         "properties": {
           "name": {"type": "string", "minLength": 1, "maxLength": 60},
