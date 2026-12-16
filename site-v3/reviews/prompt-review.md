@@ -102,3 +102,8 @@ in writing; no point is open that blocks a first call. The reviewer's
 fourth verdict was changes-asked for P27 only, fixed in the file; I did
 not run a fifth pass (it would only re-read the one-line fix). The
 signer may overrule.
+
+## Round 5: approved
+
+P27 closed; no contradiction remains in section B; no new point blocks a
+paid call. The loop ends with the reviewer's own "approved" (LEDGER 4kf).
