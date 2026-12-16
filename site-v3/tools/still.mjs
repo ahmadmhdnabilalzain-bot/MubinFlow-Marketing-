@@ -13,7 +13,8 @@ p.on("console", (m) => m.type() === "error" && console.log("ERR", m.text()));
 p.on("pageerror", (e) => console.log("PAGEERR", e.message));
 await p.goto(url, { waitUntil: "load" });
 if (process.env.HIDE) {
-  await p.addStyleTag({ content: "main,header,footer,.skip{display:none}" });
+  await p.addStyleTag({ content: "main,.company,.bar,.pin,.skip"
+    + "{visibility:hidden!important}" });
 }
 await p.waitForTimeout(4000);
 for (const y of ys.split(",")) {

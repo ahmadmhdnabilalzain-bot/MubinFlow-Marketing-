@@ -35,7 +35,7 @@ main, .company { position: relative; z-index: 1; }
   display: grid; align-content: end; gap: 1.4rem;
 }
 .eyebrow {
-  font-size: 1rem; font-weight: 600; color: var(--mark);
+  font-size: 1rem; font-weight: 600; color: var(--on-ink-2);
 }
 h1 {
   font-size: var(--step-3); line-height: 0.98; font-weight: 700;
@@ -109,7 +109,7 @@ h2 { font-size: var(--step-2); line-height: 1.05; font-weight: 650;
   font-size: var(--step-1); }
 
 .pin {
-  position: fixed; inset-block-end: 1.1rem; inset-inline-start: var(--gutter);
+  position: fixed; inset-block-end: 1.1rem; inset-inline-end: var(--gutter);
   z-index: 15; display: flex; gap: 0.2rem 1.4rem; flex-wrap: wrap;
   padding: 0.6rem 1rem; background: oklch(0.194 0.016 256.8 / 0.88);
   border: 1px solid var(--line); transform: translateY(160%);
@@ -122,3 +122,16 @@ h2 { font-size: var(--step-2); line-height: 1.05; font-weight: 650;
 :root[lang="ar"] .pin a::after { content: " \2196"; }
 .pin a:hover, .pin a[aria-current] { text-decoration: underline 2px;
   text-underline-offset: 6px; }
+
+.beat { position: relative; isolation: isolate; }
+.beat::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  pointer-events: none; inset-inline-end: 38%;
+  background: linear-gradient(to right, oklch(0.194 0.016 256.8 / 0.78),
+    transparent);
+}
+:root[lang="ar"] .beat::before {
+  background: linear-gradient(to left, oklch(0.194 0.016 256.8 / 0.78),
+    transparent);
+}
+@media (max-width: 700px) { .beat::before { display: none; } }

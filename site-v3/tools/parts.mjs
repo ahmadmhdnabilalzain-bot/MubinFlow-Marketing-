@@ -5,9 +5,6 @@ const li = (items, esc) => items.map((t) => `<li>${esc(t)}</li>`).join("");
 
 export function sections(lang, c, s, rail, esc) {
   const m = s.sectors.marketing, i = s.sectors.insurance;
-  const soon = ORDER.filter((id) => !LIVE[id]).map((id) =>
-    `<li><span>${esc(s.sectors[id].name)}</span>`
-    + `<small>${esc(c.soon)}</small></li>`).join("\n      ");
   return `<section class="hero" id="top" data-cam="hero">
   <p class="eyebrow">${esc(c.heroEyebrow)}</p>
   <h1>${esc(c.heroH1)}</h1>
@@ -35,9 +32,6 @@ export function sections(lang, c, s, rail, esc) {
 </section>
 <section class="beat more" id="more" data-cam="more">
   <h2>${esc(c.moreH)}</h2>
-  <ul class="names">
-      ${soon}
-  </ul>
 </section>`;
 }
 

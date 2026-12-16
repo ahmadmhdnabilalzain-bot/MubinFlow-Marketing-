@@ -12,7 +12,8 @@ const opt = (k) => rest[rest.indexOf(k) + 1];
 const url = rest.includes("--url") ? opt("--url") : undefined;
 let site;
 if (!url) {
-  const r = packSite("dist");
+  const dir = rest.includes("--dir") ? opt("--dir") : "dist";
+  const r = packSite(dir);
   if (!r.ok) throw new Error(r.message);
   site = r.tgz;
 }
@@ -30,7 +31,7 @@ a.frames.forEach((f, i) => writeFileSync(`${out}/still-${i}.jpg`, f));
 writeFileSync(`${out}/film.json`, JSON.stringify({
   gpu: a.gpu,
   renderer: a.renderer.slice(0, 60), seconds: a.seconds, width: +w, height: +h,
-  url: url ?? "dist", date: new Date().toISOString() }, null, 2));
+  url: url ?? opt("--dir") ?? "dist", date: new Date().toISOString() }, null, 2));
 appendFileSync("SPEND.md", `| film ${out.split("/").pop()} ${w}x${h} | `
   + `${new Date().toISOString().slice(5, 10)} | ${s.toFixed(0)} s | `
   + `${(s * 0.00031).toFixed(3)} |\n`);

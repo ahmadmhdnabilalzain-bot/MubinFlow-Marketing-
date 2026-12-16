@@ -29,8 +29,8 @@ void main(){
   float lit = 1.0 - smoothstep(uLive - 0.02, uLive + 0.02, vU);
   float pulse = 0.5 + 0.5 * sin((vU * 60.0 - uTime * 2.4) * 3.14159);
   vec3 warm = vec3(0.96, 0.83, 0.26) * (0.7 + 0.5 * pulse * pulse);
-  float dash = step(0.35, fract(vU * 140.0 - uTime * 0.2));
-  vec3 cool = vec3(0.23, 0.29, 0.38) * (0.5 + 0.5 * dash);
+  float shim = 0.75 + 0.25 * sin(vU * 90.0 - uTime * 0.8);
+  vec3 cool = vec3(0.5, 0.45, 0.2) * 0.55 * shim;
   gl_FragColor = vec4(mix(cool, warm, lit), 1.0);
 }`;
 

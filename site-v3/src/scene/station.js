@@ -56,14 +56,14 @@ export function materials() {
     plate: std({ color: 0x10151c, metalness: 0.9, roughness: 0.18,
       clearcoat: 1, clearcoatRoughness: 0.1 }),
     liveBand: std({ color: YELLOW, emissive: YELLOW,
-      emissiveIntensity: 0.6, roughness: 0.4 }),
-    dimBand: std({ color: 0x1b2330, emissive: 0x3a4a60,
-      emissiveIntensity: 0.35, roughness: 0.5, metalness: 0.4 }),
+      emissiveIntensity: 0.4, roughness: 0.55 }),
+    dimBand: std({ color: 0x2a2615, emissive: 0xf5d442,
+      emissiveIntensity: 0.07, roughness: 0.5, metalness: 0.5 }),
     silver: std({ color: 0xc9d2dd, metalness: 0.9, roughness: 0.3 }),
     liveCore: std({ color: YELLOW, emissive: YELLOW,
       emissiveIntensity: 1.4, roughness: 0.2 }),
-    dimCore: std({ color: 0x2b3544, emissive: 0x3a4a60,
-      emissiveIntensity: 0.5, roughness: 0.4 }),
+    dimCore: std({ color: 0x2a2615, emissive: 0xf5d442,
+      emissiveIntensity: 0.1, roughness: 0.4 }),
   };
 }
 

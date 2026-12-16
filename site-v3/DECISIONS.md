@@ -1,0 +1,55 @@
+# Decisions, each with the pack page behind it
+
+Pack paths are under `skills/web-developer/` unless stated.
+
+- Top of the scene ladder. A brand site that sells on feel. Page:
+  frameworks/premium-brand-sites.md.
+- Idea: one thread, eight stations. Pattern 1 (one object) with a verb; the
+  client sells a family. Page: library/w3/idea-patterns-from-the-best.md.
+- Real three.js scene, lazy loaded. Required by the client; shell stays light.
+  Page: frameworks/premium-brand-sites.md.
+- Poster for calm, saver, weak, no GL. Designed poster is a capture of the
+  scene. Page: library/craft/3d-poster-fallback.md.
+- Posters captured from the scene. No hand-drawn placeholder art. Page:
+  library/craft/art-ordering.md.
+- Station is a Blender glb. Authored 3D asset made on the GPU studio. Page:
+  library/craft/cap-blender-model.md, gpu-studio.md.
+- No GSAP: Lenis, CSS, three. T1 of the never list. Page:
+  frameworks/open-motion-stack.md.
+- Two URLs, `/` and `/ar/`, hreflang. One page per language. Page:
+  playbooks/bilingual-rtl-pages.md steps 1, 8.
+- `dir` in HTML, logical CSS. Never flip with a transform. Page:
+  playbooks/bilingual-rtl-pages.md steps 2, 3.
+- Arabic camera path mirrored in the scene. The Arabic page is composed right
+  to left. Page: checklists/premium-brand-site.md "Arabic hero".
+- Bricolage Grotesque and Noto Kufi Arabic. Allowlisted pair, chosen together.
+  Page: frameworks/media-and-fonts.md.
+- Palette fixed by client, yellow for thread and actions. One accent, one job.
+  Page: frameworks/style-materials.md.
+- Coming-soon items inert, no link or hover. Client rule. Page:
+  docs/briefs/site-v3-client/README.md.
+- Rectangular large actions. L6 and D3 of the never list. Page:
+  checklists/anti-patterns.md.
+- Hairline lists, no numbering, sentence-case labels. S4. Page:
+  checklists/anti-patterns.md.
+- Pinned chooser after the hero. Keeps "choose a sector" alive. Page:
+  library/craft/layout-motion.md.
+- Review loop, GPU films, cold reviewer. Premium forces it. Page:
+  library/craft/review-loop.md.
+
+## Copy decisions (logged, the owner is not asked)
+
+- Tagline "One flow. Every UAE sector.": short, true, no superlative.
+- No figures, no client names, no invented proof: none supplied (C3).
+- "SEO and GEO" is spelled out in the client's own product line.
+
+## Open: link targets
+
+The client material gives no addresses for "Start" (Marketing site),
+the contact page, about, privacy and terms. The build uses `/marketing/`,
+`/contact/?sector=insurance`, `/about/`, `/privacy/`, `/terms/`. The
+operator must point them at the real pages before launch.
+
+## Grade claimed
+
+See the end of REVIEW.md for the final claim and why.

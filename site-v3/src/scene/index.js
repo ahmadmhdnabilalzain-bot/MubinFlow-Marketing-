@@ -66,7 +66,7 @@ export async function startScene(canvas, opts) {
   const composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
   if (!phone && !location.search.includes("nobloom")) composer.addPass(new UnrealBloomPass(
-    new THREE.Vector2(innerWidth, innerHeight), 0.28, 0.35, 1.05));
+    new THREE.Vector2(innerWidth, innerHeight), 0.16, 0.3, 1.15));
   composer.addPass(new OutputPass());
   const air = dust(phone ? 250 : 700, curve);
   scene.add(air.points);
