@@ -1,0 +1,16 @@
+site-bar-check http://127.0.0.1:8766/index.html
+PASS  voids             largest empty 0% at 375px, scroll y=0 (limit 33.3%)
+PASS  font sizes        375px: 5 sizes [13, 14, 16, 48, 127]; 1440px: 5 sizes [13, 14, 16, 115, 521]; max 7
+INFO  type ratio        375px: display 48 / body 13 = 3.69; 1440px: display 115.2 / body 13 = 8.86; below the 4:1 guide (info only)
+PASS  overflow          no sideways scroll in 22 stops
+PASS  states            all 2 tested of 3 change on hover and focus
+PASS  covered controls  6 controls reachable at their centre point
+PASS  placeholders      no placeholder text
+PASS  first frame       panel cover 375px: 0%; 1440px: 0%; limit 15%
+INFO  timing            LCP 172 ms; CLS 0
+PASS  canvas            1 large canvas(es), 1 WebGL
+FAIL  static fallback   canvas still drawing (47 draws)
+FAIL  pure black or white 6 kind(s): white text on span; white text on a; white text on p
+PASS  preloader         no cover left at 2500 ms
+FAIL  cursor            reduced motion: 47 hide the pointer, 0 follower(s)
+result: FAIL (9 pass, 3 fail)
