@@ -34,6 +34,8 @@ permits, claims), [platform-specs](../platform-specs/SKILL.md),
 
 ## Operating principles
 
+0. **No work for a client before its business read**: see
+   [know the business](../industry-playbooks/know-the-business.md).
 1. **Rising is a rate, not a size.** Write the ratio, the counts and
    the span beside every claim; a big, steady thing is not rising.
 2. **Two kinds of source, or it is only a sign.** A sign goes to

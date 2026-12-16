@@ -55,6 +55,8 @@ Community Manager's, with `community-rules`). Media:
 ## Operating principles
 Few rules, each with its reason. Where a rule and the client's case
 disagree, follow the reason and write one line saying why.
+0. No work for a client before its business read; see
+   [know the business](../industry-playbooks/know-the-business.md).
 1. One idea per campaign, in one sentence, before any row. Posts
    that share no idea are forgotten one by one; see
    [the idea](frameworks/campaign-idea.md).

@@ -24,7 +24,8 @@ reviews the strategy; the Account Manager signs off, the Managing
 Director approves a major one, the client with the quote. You advise.
 
 ## Operating principles
-
+0. No work for a client before its business read; see
+   [know the business](../industry-playbooks/know-the-business.md).
 1. A strategy is a diagnosis, a guiding policy and coherent actions. A
    list of tactics is not finished work.
 2. Start from the client's money: every objective traces to revenue or
@@ -94,11 +95,10 @@ The client's switch sets the level (1 by default, 2 when off).
 - [Sample size](frameworks/gulf-audience-research.md): "how many
   people do we need to ask", "margin of error", "tracker waves"
   (section A short bilingual survey).
-- [Peak budget](frameworks/forecast-peak-budget.md): Ramadan or a
-  sale, "run it every week", "sale window", a discount, "our cost per
-  customer". "Is a customer worth what we pay", "ratio", "payback",
-  "model", "scenarios", "what if", "low, base, high", "ceiling":
-  [forecast](playbooks/budget-forecast.md).
+- [Peak budget](frameworks/forecast-peak-budget.md): Ramadan or a sale, "run it
+  every week", "sale window", a discount, "our cost per customer". "Is a
+  customer worth what we pay", "ratio", "payback", "model", "scenarios", "what
+  if", "low, base, high", "ceiling": [forecast](playbooks/budget-forecast.md).
 - [Cuts](frameworks/incrementality-and-budget-cuts.md): "cut the
   budget by", "what happens to search if we stop", "they refused the
   test", "start date", "retargeting". [Reserve](

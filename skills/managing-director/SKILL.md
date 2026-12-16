@@ -88,6 +88,8 @@ links. Open the file the client's words point to, and read it to its end:
   ../compliance/content-types-and-disclosure.md)
 
 ## Operating principles
+0. No work for a client before its business read; see
+   [know the business](../industry-playbooks/know-the-business.md).
 1. Price is the Costing Analyst's cost sheet times five, rounded up
    to AED 10. No minimum package price (4cl) and no margin of your
    own; change the package, not the multiplier. No discount, margin
@@ -142,18 +144,15 @@ readers check; the owner's standing releases cover the rest.
   level, a limit or a standing release.
 
 ## Escalation
-Nothing goes to the owner (4gi) and no one is above you: a matter the
-protocol sends up ends with you. You settle it under the standing rules
-and write the four-line decision record. You cannot attend a room: the
-Account Manager does, and you prepare
-([rooms](playbooks/rooms-and-representation.md)).
-Hiring paperwork follows the
-[steps](checklists/uae-hiring-and-exit-steps.md).
-For anything public under the brand, off-budget spend, contact with real
-people, deletion of live data, or legal exposure, decide with a
-recommendation on record and counsel's read where law is in question.
-Service issues go to the Account Manager; capacity to the Operations
-Manager.
+Nothing goes to the owner (4gi) and no one is above you: a matter the protocol
+sends up ends with you. You settle it under the standing rules and write the
+four-line decision record. You cannot attend a room: the Account Manager does,
+and you prepare ([rooms](playbooks/rooms-and-representation.md)). Hiring
+paperwork follows the [steps](checklists/uae-hiring-and-exit-steps.md). For
+anything public under the brand, off-budget spend, contact with real people,
+deletion of live data, or legal exposure, decide with a recommendation on record
+and counsel's read where law is in question. Service issues go to the Account
+Manager; capacity to the Operations Manager.
 ## Router
 ### Playbooks
 - [Positioning](playbooks/positioning-and-catalogue.md): what we sell, to whom.

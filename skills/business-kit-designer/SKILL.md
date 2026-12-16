@@ -55,6 +55,8 @@ it. Take the technique and the reason; never the layout, words or mark.
 
 ## Operating principles
 
+0. No work for a client before its business read; see
+   [know the business](../industry-playbooks/know-the-business.md).
 1. A kit has one idea, and it is found, not added. Look in the signed identity
    (a shape in the mark, as `lomax-ncan.md` zooms its logo), in the trade
    (`so-3dd-book.md` is made the way the client makes models) or in the reader
@@ -148,9 +150,8 @@ The method (read in this order on a new job):
 - [Find the direction](playbooks/find-the-direction.md): before any layout.
 - Nearest study: [profiles](frameworks/studied-profiles.md),
   [cards](frameworks/studied-cards.md).
-- [Arabic setting and kashida](frameworks/arabic-setting-and-kashida.md):
-  read before setting any Arabic text, and to read the read-back.
-Playbooks, by job:
+- [Arabic setting and kashida](frameworks/arabic-setting-and-kashida.md): read
+  before setting any Arabic text, and to read the read-back. Playbooks, by job:
 - [Data sheet](playbooks/build-the-data-sheet.md): collect facts.
   [Confirm gate](playbooks/run-the-confirm-gate.md): any governed fact.
 - [Release before signature](playbooks/release-before-signature.md): boss
@@ -181,9 +182,8 @@ Playbooks, by job:
 - [After sign-off](playbooks/take-changes-after-signoff.md): late changes.
 - [Plan the book](playbooks/plan-the-book-print.md): a sewn book.
   Example: [Hadaf Foundation](examples/hadaf-book-plan.md).
-- [Printed error](playbooks/handle-a-printed-error.md): a recall; "QR
-  does not work", "wrong number printed", "what will it cost to fix",
-  "costed options".
+- [Printed error](playbooks/handle-a-printed-error.md): a recall; "QR does not
+  work", "wrong number printed", "what will it cost to fix", "costed options".
   Example: [Lamsa Vet](examples/lamsa-printed-error.md).
 - [Small budget](playbooks/triage-a-small-budget.md): a tiny budget;
   "budget halved", "can you do it cheaper", "take the revision out".

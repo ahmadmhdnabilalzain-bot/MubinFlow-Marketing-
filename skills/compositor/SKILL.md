@@ -31,6 +31,8 @@ others; you never move a cut.
 
 ## Operating principles
 
+0. No work for a client before its business read; see
+   [know the business](../industry-playbooks/know-the-business.md).
 1. Compose only where the production plan declares it. No declaration:
    say so to the Creative Director and make no pass.
 2. The real product is never redrawn. A product shown as it is comes
