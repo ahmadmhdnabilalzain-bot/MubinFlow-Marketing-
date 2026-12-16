@@ -7,6 +7,11 @@ passes or fails on evidence written beside it. The reasons behind
 the items are in
 [never ship, may bend](../frameworks/never-ship-may-bend.md).
 
+Map: for the idea and the never list, read from "The idea"; for the
+six-dimension gate and the originality test, from "Six dimensions";
+for what the quality reviewer scores you on, from "The score you
+build to"; for bends and feedback, from "Bends".
+
 ## The idea (judge this first)
 
 - [ ] The idea is written in one sentence, and a fresh agent shown
@@ -18,6 +23,61 @@ the items are in
       buyer. Evidence: the
       [material sheet](../frameworks/style-materials.md).
 - [ ] The still version (motion off, scene blocked) says the idea.
+
+## Six dimensions (a gate: failing any one fails the page)
+
+Each carries evidence beside it; strong in one never offsets weak in
+another. Beautiful but unusable, fast but generic, animated but
+inaccessible, sophisticated but ineffective: all fail. [judgment]
+
+- [ ] Strategic: the page solves this business's problem for a named
+      audience and one measurable action.
+- [ ] Creative: an original, coherent concept; not a recycled template.
+- [ ] Experience: clear, credible, accessible, quick to use.
+- [ ] Motion: purposeful, restrained, responsive, with a still version.
+- [ ] Engineering: robust, secure, responsive, maintainable.
+- [ ] Operational: tested, deployable, measured, easy to update.
+
+## The ten-question originality test
+
+Answer each in a line; a "no" on 1 or 2 sends the page back to
+creative direction before any decoration is added. [judgment]
+
+1. Could this visual system belong to five unrelated businesses?
+2. Is the brand's personality clear with the logo covered?
+3. Is the hero about the actual product or service?
+4. Does the composition carry one visual idea?
+5. Are the type, colour and imagery each justified?
+6. Is there one ownable visual or interaction detail?
+7. Does the section order follow the visitor's questions?
+8. Is each animation tied to content or an action?
+9. Does each section have its own rhythm yet one coherent system?
+10. Is the page memorable for craft, not for clutter?
+
+## The score you build to
+
+The quality reviewer scores the finished site on its website sheet:
+ten lines, each 0 to 4: concept, craft, motion, 3D or depth (N/A
+allowed), type, detail, performance, accessibility, Arabic (N/A only
+if none was asked) and mobile. Pass line: a mean of 3.0, no line
+under 2, lines 1 to 3 each 3 or more, lines 7 to 10 each 3 or more.
+Every 0, 1 and 4 needs one line of evidence; performance lines carry
+the number measured. A reviewer who did not make the page scores it.
+
+Stops that return the page whatever the score: sideways scroll at
+390 px, no usable page without WebGL, autoplay sound, no reduced-
+motion state, machine-translated or unread Arabic, claims held only
+in a canvas, a copy of another site, a first load over its budget.
+
+Pass or fail floor gates sit beside the scores; build to them:
+- [ ] Business fit: the page does what the brief asked, for its buyer.
+- [ ] Content and structure: every page has a job; navigation and
+      labels use the visitor's words; nothing invented.
+- [ ] UX and conversion: the main action is reachable on a phone;
+      forms show errors, success and recovery.
+- [ ] Functionality: no dead link, form or control.
+- [ ] Security and search foundations: no secret in code or the page,
+      canonical, sitemap, title, description and social preview set.
 
 ## The never list (any failure stops the hand-off)
 

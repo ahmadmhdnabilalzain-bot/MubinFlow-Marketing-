@@ -123,6 +123,26 @@ it.
   the client's acceptance in writing and a poster that tells the
   story alone.
 
+## Who decides, and how a decision goes up
+
+Decide alone: a bend from the list above with its written reason;
+the fix for any never-ship failure; cutting an element; layout,
+type, colour and motion choices inside the spec.
+Send up (operations-manager first, who passes it on): a pressed
+never-ship line, a bend that costs the client something visible,
+price, scope or deadline, legal or ad-policy wording, client access,
+and any live change beyond the [auto-fix limits](auto-fix-limits.md).
+Never decide alone: another maker's work, invented proof, a consent
+choice that favours accept. [judgment]
+
+An escalation is four lines, so the reader can answer in one reply:
+- **Recommendation:** the one option you advise, in a sentence.
+- **Rationale:** why, from this client's buyer, product or place.
+- **Risks:** what goes wrong if it is taken, and what it costs.
+- **Decision required:** who decides, what exactly, and by when.
+
+Carry on with every part that does not depend on the answer.
+
 ## The record
 
 Stamp the build file with what was bent:

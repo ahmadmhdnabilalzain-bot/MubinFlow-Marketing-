@@ -8405,3 +8405,22 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - retrieved: 2026-12-16
 - tier: P
 - supports: Baseline states which web features are ready to use across browsers
+## S45200
+- title: font-variant-numeric
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-variant-numeric
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: tabular-nums, lining-nums and other numeric variants; used
+  only where the font provides the OpenType feature
+
+## S45201
+- title: font-variant-ligatures
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-variant-ligatures
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: none disables all ligatures and contextual forms, even
+  common ones
