@@ -1,22 +1,19 @@
-// Signing in with Supabase Auth: an e-mail link, by the PKCE flow.
-// Written from the provider's own published description of its Auth
-// server (read 2026-12-07):
+// Signing in with Supabase Auth: an e-mail address and a one-time
+// code sent to it, never a link, no password (LEDGER 4ft). Written
+// from the provider's own published description of its Auth server
+// (read 2026-12-07):
 //   https://raw.githubusercontent.com/supabase/auth/master/openapi.yaml
-// and the guides it points to:
 //   https://supabase.com/docs/guides/auth/auth-email-passwordless
-//   https://supabase.com/docs/guides/auth/sessions/pkce-flow
 // What those pages show, and is built: `POST {project}/auth/v1/otp`
-// with the address and a code challenge (method s256), the key in the
-// `apikey` header (no word before it, never in an address); then
-// `POST {project}/auth/v1/token?grant_type=pkce` with the code that
-// came back and the verifier; the answer holds the person's id and
-// address. What they do NOT show, and is refused here, never guessed:
-// a field of `/otp` for the address the link returns to (so the
-// project's own "Site URL" setting must be this application's
-// `/auth/callback`), and the code challenge on `/authorize` (so
-// Google's sign-in is not offered). The product's own records decide
-// who a verified address is: role and client never come from the token.
-import { createHash, randomBytes } from "node:crypto";
+// with the address only (no code challenge and no redirect, so the
+// message carries the one-time code of the project's template, not a
+// magic link), the key in the `apikey` header (no word before it,
+// never in an address); then `POST {project}/auth/v1/verify` with
+// type `email`, the address and the code; the answer holds the
+// person's id and address. The project's own "Magic Link" e-mail
+// template must show `{{ .Token }}` and no link. The product's own
+// records decide who a verified address is: role and client never
+// come from the token.
 import type { MarketingSigner } from "@payroll/contract";
 
 /** A person Supabase has verified: only an address and an id. */
@@ -26,12 +23,10 @@ type Failed = { ok: false; message: string };
 
 /** The provider, behind a seam so a test can script it. */
 export interface AuthProvider {
-  /** Sends the link; answers the verifier to keep until the code
-   * comes back (in this browser only). */
-  sendLink(email: string):
-  Promise<{ ok: true; verifier: string } | Failed>;
-  /** Exchanges the code that came back for a verified person. */
-  verify(code: string, verifier: string):
+  /** Sends the one-time code to the address. */
+  sendCode(email: string): Promise<{ ok: true } | Failed>;
+  /** Exchanges the code for a verified person. */
+  verifyCode(email: string, code: string):
   Promise<{ ok: true; who: Verified } | Failed>;
 }
 
@@ -52,12 +47,6 @@ const fetchHttp: AuthHttp = async (r) => {
   return { status: x.status, json: await x.json().catch(() => null) };
 };
 
-const pkce = () => {
-  const verifier = randomBytes(48).toString("base64url");
-  return { verifier, challenge: createHash("sha256").update(verifier)
-    .digest("base64url") };
-};
-
 /** The provider's own words for a refusal, or ours, short. */
 const said = (j: unknown, status: number): string => {
   const o = (j ?? {}) as Record<string, unknown>;
@@ -73,19 +62,16 @@ export function supabaseProvider(o: { url: string; anonKey: string;
   const http = o.http ?? fetchHttp;
   const headers = { apikey: o.anonKey, "content-type": "application/json" };
   return {
-    async sendLink(email) {
-      const p = pkce();
+    async sendCode(email) {
       const r = await http({ method: "POST", url: `${base}/otp`, headers,
-        body: JSON.stringify({ email, create_user: false,
-          code_challenge: p.challenge, code_challenge_method: "s256" }) });
-      return r.status === 200 ? { ok: true, verifier: p.verifier }
+        body: JSON.stringify({ email, create_user: false }) });
+      return r.status === 200 ? { ok: true }
         : { ok: false, message: said(r.json, r.status) };
     },
-    async verify(code, verifier) {
-      const r = await http({ method: "POST",
-        url: `${base}/token?grant_type=pkce`, headers,
-        body: JSON.stringify({ auth_code: code,
-          code_verifier: verifier }) });
+    async verifyCode(email, code) {
+      const r = await http({ method: "POST", url: `${base}/verify`,
+        headers, body: JSON.stringify({ type: "email", email,
+          token: code }) });
       const u = ((r.json ?? {}) as { user?: Record<string, unknown> }).user;
       if (r.status !== 200 || !u) return { ok: false,
         message: said(r.json, r.status) };

@@ -10,7 +10,9 @@ async function signUp(w: W, email: string, business: string) {
   const s = await w.flow.start(email);
   if (!s.ok) throw new Error(s.message);
   await w.flow.confirm(s.proof, w.proof.sent.at(-1)!.code);
-  const c = await w.flow.complete({ email, business,
+  const c = await w.flow.complete({
+    mobile: "0500000001",
+    email, business,
     terms: w.texts.terms.version, privacy: w.texts.privacy.version });
   if (!c.ok) throw new Error(c.message);
   return c;

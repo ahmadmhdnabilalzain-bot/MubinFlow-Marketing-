@@ -415,11 +415,12 @@
   {
     "id": "4im",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
-      "packages/signup/src/gate.ts"
+      "packages/signup/src/gate.ts",
+      "packages/signup/tests/proof.test.ts: operator mark gate"
     ],
-    "fix": "Test that only the operator mark opens the gate"
+    "fix": "none"
   },
   {
     "id": "4in",

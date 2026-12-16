@@ -1307,16 +1307,17 @@
    "id": "4bs",
    "title": "Monthly terms, sign-up, the app's place",
    "class": "rule",
-   "grade": "partial",
+   "grade": "enforced",
    "evidence": [
     "packages/engine/tests/marketing/billing-rules.test.ts",
     "packages/signup/tests/proof.test.ts",
+    "packages/signup/tests/mobile-gate.test.ts",
     "apps/web/tests/e2e/signup.test.ts"
    ],
    "fix": [
-    "Monthly renewal reminder and the email code are tested. A",
-    "mobile number is not collected and 'design follows",
-    "MubinFlow' is text."
+    "Sign-up refuses a missing or non-UAE mobile number and stores",
+    "it as +971 5xxxxxxxx (mobile-gate.test.ts). 'Design follows",
+    "MubinFlow' stays text."
    ]
   },
   {

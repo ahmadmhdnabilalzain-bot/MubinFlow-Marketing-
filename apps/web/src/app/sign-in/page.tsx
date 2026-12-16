@@ -1,12 +1,12 @@
 import { getTranslations } from "next-intl/server";
-import { withBase } from "../../lib/base-path";
 import { redirect } from "next/navigation";
-import { devSignIn, sendSignInLink } from "../auth-actions";
+import { devSignIn } from "../auth-actions";
+import { sendSignInCode, verifySignInCode } from "./actions";
 import { Button } from "../../components/ui/button";
 import { Card } from "../../components/ui/card";
 import { LangSwitch } from "../../components/lang-switch";
 import { config, ConfigError, kit } from "../../server/host";
-import { authOf, scriptedLink } from "../../server/auth";
+import { authOf, scriptedCode } from "../../server/auth";
 import { currentSeat } from "../../server/seat";
 import { pageTitle } from "../../lib/page-title";
 
@@ -18,7 +18,8 @@ export default async function SignIn({ searchParams }:
   if (await currentSeat()) redirect("/");
   const t = await getTranslations("signIn");
   const { error, sent, for: who } = await searchParams;
-  const link = who ? scriptedLink(who) : undefined;
+  const code = who ? scriptedCode(who) : undefined;
+  const brand = (await getTranslations("shell"))("brand");
   let dev: { key: string; label: string }[] = [];
   let connected = false;
   let problem: string | null = null;
@@ -44,7 +45,7 @@ export default async function SignIn({ searchParams }:
           "grid size-9 place-items-center rounded-lg bg-accent "
           + "text-accent-ink"
         }>M</span>
-        MubinFlow
+        {brand}
       </div>
       <LangSwitch />
     </div>
@@ -62,15 +63,22 @@ export default async function SignIn({ searchParams }:
       : null}
     {auth ? <Card>
       <h2 className="mb-1 text-base font-semibold">{t("emailTitle")}</h2>
-      {sent ? <div role="status" data-testid="link-sent">
+      {sent && who ? <form action={verifySignInCode} data-testid="code-sent"
+        className="flex flex-col gap-3">
         <p className="font-medium">{t("sentTitle")}</p>
-        <p className="mt-1 text-sm text-ink-2">{t("sentLead")}</p>
-        {auth.scripted ? <p className="mt-3 text-xs text-ink-3"
-          data-testid="scripted-link">{t("scriptedNote")}{" "}
-          {link ? <a className="underline" dir="ltr"
-            href={withBase(link)}>{link}</a> : null}
-        </p> : null}</div>
-        : <form action={sendSignInLink} className="flex flex-col gap-3">
+        <p className="text-sm text-ink-2">{t("sentLead")}</p>
+        <input type="hidden" name="email" value={who} />
+        <label className="text-sm" htmlFor="code">{t("code")}</label>
+        <input id="code" name="code" required inputMode="numeric"
+          autoComplete="one-time-code" dir="ltr" pattern="[0-9]{6,8}"
+          className="min-h-11 rounded-xl border border-line bg-card px-3"
+        />
+        {auth.scripted && code ? <p className="text-xs text-ink-3"
+          data-testid="scripted-code">{t("scriptedNote", { code })}</p>
+          : null}
+        <Button type="submit">{t("check")}</Button>
+      </form>
+        : <form action={sendSignInCode} className="flex flex-col gap-3">
           <p className="text-sm text-ink-2">{t("emailLead")}</p>
           <label className="text-sm" htmlFor="email">{t("email")}</label>
           <input id="email" name="email" type="email" required

@@ -53,7 +53,9 @@ describe("e-mail proof", () => {
 describe("sign-up refusals", () => {
   it("needs the proved e-mail and the current texts", async () => {
     const w = world();
-    expect(await w.flow.complete({ email: "x@y.test", business: "Co",
+    expect(await w.flow.complete({
+      mobile: "0500000001",
+      email: "x@y.test", business: "Co",
       terms: "placeholder-0", privacy: "placeholder-0" }))
       .toMatchObject({ code: "email-not-proved" });
     const { client } = await signedUp(w);
@@ -61,7 +63,9 @@ describe("sign-up refusals", () => {
     const s = await w.flow.start("n@y.test");
     if (!s.ok) throw new Error();
     await w.flow.confirm(s.proof, w.proof.sent.at(-1)!.code);
-    expect(await w.flow.complete({ email: "n@y.test", business: "Co Two",
+    expect(await w.flow.complete({
+      mobile: "0500000001",
+      email: "n@y.test", business: "Co Two",
       terms: "old", privacy: "placeholder-0" }))
       .toMatchObject({ code: "terms-not-accepted" });
   });
@@ -99,7 +103,9 @@ describe("the tiers of a client", () => {
     const s = await w.flow.start("z@example.test");
     if (!s.ok) throw new Error();
     await w.flow.confirm(s.proof, w.proof.sent.at(-1)!.code);
-    const c = await w.flow.complete({ email: "z@example.test",
+    const c = await w.flow.complete({
+      mobile: "0500000001",
+      email: "z@example.test",
       business: "Zed Shop", terms: w.texts.terms.version,
       privacy: w.texts.privacy.version });
     if (!c.ok) throw new Error();

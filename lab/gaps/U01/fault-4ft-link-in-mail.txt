@@ -1,0 +1,6 @@
+     × mails 6 digits and no address to open 5ms
+     × has no link method, challenge or callback route 3ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected 'Open https://app.example/auth/callbac…' not to match /https?:|www\.|\/a…/auth|callback|href|\
+AssertionError: expected [ Array(1) ] to deeply equal []
+      Tests  2 failed | 3 passed (5)

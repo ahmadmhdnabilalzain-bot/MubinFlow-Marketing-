@@ -8,7 +8,9 @@ export async function signUp(r: Road) {
   if (!p.ok) throw new Error(p.message);
   expect((await s.flow.confirm(p.proof, s.proof.sent.at(-1)!.code)).ok)
     .toBe(true);
-  const c = await s.flow.complete({ email: "owner@example.test",
+  const c = await s.flow.complete({
+    mobile: "0500000001",
+    email: "owner@example.test",
     business: "Rimal Cafe", terms: s.texts.terms.version,
     privacy: s.texts.privacy.version });
   if (!c.ok) throw new Error(c.message);
