@@ -1,8 +1,8 @@
 // Who holds a domain's DNS, read from its name servers, and the
 // simplest grant route for each (LEDGER 4mb). The suffixes are the
 // providers' own published name-server domains; an unlisted holder is
-// "other" and gets the manual steps. Only GoDaddy has a delegate
-// invite we know of; the others get manual steps until one is read.
+// "other" and gets a guide or "guide needed". GoDaddy's delegate
+// invite is the one read from its help page; no other is claimed.
 export type ProviderId =
   | "cloudflare" | "godaddy" | "ionos" | "namecheap" | "tasjeel"
   | "aeserver" | "other";

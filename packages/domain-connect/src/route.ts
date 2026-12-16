@@ -3,7 +3,7 @@
 // it; else Cloudflare's scoped token from a pre-filled link; else the
 // provider's delegate-access invite; else the manual steps, written for
 // that provider. The client never pastes a password. Facts: see
-// SOURCES.md (what was read, and what was written from memory).
+// SOURCES.md (what was read, and what was left out).
 import type { MarketingGrantMethod } from "@payroll/contract";
 import { registrarSteps } from "@payroll/marketing-site-deploy";
 import type { Discovery } from "./discover";
@@ -44,18 +44,19 @@ function cloudflareToken(i: RouteInput): Route {
     "Set an end date (24 hours is enough), then create the token.",
     "Paste the token into our secure form, never into the chat."],
     guide: guideOf(i.discovery),
-    note: "OAuth needs an app we have not registered; the token is the "
-      + "simplest grant until then" };
+    note: "OAuth is not built; the token is the simplest grant now" };
 }
 
 function delegate(i: RouteInput): Route {
   const p = i.discovery.provider.name;
   return { method: "delegate-invite", provider: p,
-    steps: [`Sign in to ${p} yourself and open its account sharing `
-      + "(delegate or team access) page.",
-    `Invite ${i.inviteTo} with access to this domain's DNS only.`,
-    "Set an end date if the page allows one.",
-    "Tell us in the chat when it is sent."],
+    steps: [`Sign in to ${p} yourself and open the Delegate Access page `
+      + "(account.godaddy.com/access).",
+    "Under People who can access my account, select Invite to Access.",
+    `Enter our name and this email: ${i.inviteTo}.`,
+    "Choose an access level, then select Invite. GoDaddy emails us.",
+    "Tell us in the chat when it is sent. You can change our access or "
+      + "remove us at any time."],
     guide: guideOf(i.discovery),
     note: "GoDaddy Delegate Access (help page read 16 Dec 2026)" };
 }
