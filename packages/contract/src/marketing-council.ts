@@ -23,9 +23,9 @@ export const MARKETING_COUNCIL_PICKS = 5;
 /** Each reviewer backs this many drafts (fewer if there are fewer), so
  * that the five can be taken after a drafter's own back is set aside. */
 export const MARKETING_COUNCIL_BACKS = 6;
-/** Each member drafts at least two and at most three. */
+/** Each member drafts two. */
 export const MARKETING_COUNCIL_DRAFTS_MIN = 2;
-export const MARKETING_COUNCIL_DRAFTS_MAX = 3;
+export const MARKETING_COUNCIL_DRAFTS_MAX = 2;
 
 const Slug = z.string().regex(/^[a-z0-9][a-z0-9-]{0,39}$/);
 const Line = marketingData(200);

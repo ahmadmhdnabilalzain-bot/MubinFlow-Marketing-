@@ -119,9 +119,10 @@ describe("who sits", () => {
     expect(r.status).toBe("refused");
   });
   it("refuses three members of one vendor", async () => {
-    const r = await run([member("a", { vendor: "v" }),
-      member("b", { vendor: "v" }), member("c", { vendor: "v" })]);
+    const r = await run(["alpha", "beta", "gamma"].map((id) =>
+      member(id, { vendor: "v" })));
     expect(r.status).toBe("refused");
+    expect(r.refusedWhy).toMatch(/one vendor/);
   });
   it("records a member that failed, and refuses below three", async () => {
     const m = three();
@@ -147,7 +148,7 @@ describe("the gates on a draft and on the five", () => {
     const m = three();
     m[0] = member("alpha", { headline: ai });
     const r = await run(m);
-    expect(r.dropped.filter((d) => d.drafter === "alpha")).toHaveLength(3);
+    expect(r.dropped.filter((d) => d.drafter === "alpha")).toHaveLength(2);
     expect(r.dropped[0]!.why).toMatch(/AI/);
     expect(r.drafts.some((d) => d.drafter === "alpha")).toBe(false);
   });
@@ -164,7 +165,7 @@ describe("the gates on a draft and on the five", () => {
   it("refuses a draft naming a screen that was not given", async () => {
     const m = three();
     m[0] = member("alpha", { text: (p) => p === "draft"
-      ? JSON.stringify({ concepts: [1, 2, 3].map((n) => ({
+      ? JSON.stringify({ concepts: [1, 2].map((n) => ({
         ...JSON.parse(draftOf("alpha", n)), screenIds: ["invented"] })) })
       : undefined });
     const r = await run(m);
@@ -280,15 +281,39 @@ describe("the website knowledge core", () => {
     expect(r.status).toBe("refused");
     expect(r.seats[0]!.failures[0]!.why).toMatch(/read no file of the web/);
   });
-  it("accepts a pack-reading member that read the website guide",
+  const wholeFiles = core.files.map((f) => f.replace(/^skills\//, ""));
+  it("accepts a pack-reading member that read every whole file of the "
+    + "core", async () => {
+    const m = three();
+    m[0] = member("alpha", { vendor: "anthropic", reads: true,
+      files: wholeFiles });
+    const r = await run(m);
+    expect(r.status).toBe("accepted");
+    expect(r.seats[0]!.core?.filesRead).toEqual(wholeFiles);
+  });
+  it("refuses a pack-reading member that read only part of the core",
     async () => {
       const m = three();
-      m[0] = member("alpha", { reads: true,
-        files: ["website-guide/anti-patterns.md"] });
+      m[0] = member("alpha", { vendor: "anthropic", reads: true,
+        files: wholeFiles.slice(0, 1) });
       const r = await run(m);
-      expect(r.status).toBe("accepted");
-      expect(r.seats[0]!.core?.filesRead).toEqual(
-        ["website-guide/anti-patterns.md"]);
+      expect(r.status).toBe("refused");
+      expect(r.seats[0]!.failures[0]!.why).toMatch(/whole files.*minimum-bar/);
+    });
+  it("tells a pack-reading member where to read the core, not the text",
+    async () => {
+      const m = three();
+      m[0] = member("alpha", { vendor: "anthropic", reads: true,
+        files: wholeFiles });
+      await run(m);
+      for (const c of m[0]!.calls.filter((k) => k.phase !== "bench")) {
+        expect(c.prompt).toContain("Read these files of your pack");
+        expect(c.prompt).toContain("- website-guide/anti-patterns.md".replace(
+          "website-guide", "skills/website-guide"));
+        expect(c.prompt).not.toContain("### L1. Item L1");
+      }
+      const other = m[1]!.calls.find((k) => k.phase === "draft")!.prompt;
+      expect(other).toContain("### L1. Item L1");
     });
   it("refuses a core whose hash is not the hash of its text", async () => {
     const bad = { ...input, core: { ...core, text: `${core.text} x` } };
@@ -300,7 +325,7 @@ describe("the website knowledge core", () => {
     const m = three();
     m[0] = member("alpha", { cites: ["Z99"] });
     const r = await run(m);
-    expect(r.dropped.filter((d) => d.drafter === "alpha")).toHaveLength(3);
+    expect(r.dropped.filter((d) => d.drafter === "alpha")).toHaveLength(2);
     expect(r.dropped[0]!.why).toMatch(/Z99 is not an item/);
   });
   it("is never accepted by the record when a seat lacks the core", async () => {

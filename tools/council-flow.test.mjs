@@ -48,7 +48,7 @@ function member(id, vendor, bench = 'council') {
           core: /website knowledge core, id (\w{16})/.exec(p)?.[1] });
       }
       if (a.phase === 'draft') {
-        return out({ concepts: [1, 2, 3].map((n) => concept(id, n, logo,
+        return out({ concepts: [1, 2].map((n) => concept(id, n, logo,
           cols, ids[(n + id.length) % ids.length], p)) });
       }
       if (a.phase === 'review') {

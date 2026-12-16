@@ -103,7 +103,7 @@ function answer(id: string, s: Script, a: MarketingCouncilAsk): string {
     extraValue: `value ${id}`,
     core: s.noCore ? "none" : core.hash.slice(0, 16) });
   if (a.phase === "draft") return JSON.stringify({ concepts:
-    [1, 2, 3].map((n) => concept(id, n, s)) });
+    [1, 2].map((n) => concept(id, n, s)) });
   if (a.phase === "review") {
     const l = labelsOf(a.prompt);
     return JSON.stringify({ backs: (s.backs ?? ((x) => x.slice(0, 6)))(l),
