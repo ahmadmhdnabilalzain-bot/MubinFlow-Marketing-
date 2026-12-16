@@ -97,6 +97,22 @@ import {
 // content-calendar, video-brief, production-plan, generation-plan,
 // rough-cut, grade-pass, sound-pass, composite-pass, video-deliverable.
 /** Artifact id -> its entry (schema, sections, header) for this stage. */
+import {
+  MARKETING_WEBSITE_CONCEPT_HEADER,
+  MARKETING_WEBSITE_CONCEPT_SECTIONS,
+  MarketingWebsiteConcept,
+} from "./marketing-art-website-concept";
+import {
+  MARKETING_WEBSITE_COPY_HEADER,
+  MARKETING_WEBSITE_COPY_SECTIONS,
+  MarketingWebsiteCopy,
+} from "./marketing-art-website-copy";
+import {
+  MARKETING_WEBSITE_VISUALS_HEADER,
+  MARKETING_WEBSITE_VISUALS_SECTIONS,
+  MarketingWebsiteVisuals,
+} from "./marketing-art-website-visuals";
+
 export const MARKETING_STAGE_PRODUCTION = {
   "business-kit": {
     schema: MarketingBusinessKit,
@@ -187,5 +203,20 @@ export const MARKETING_STAGE_PRODUCTION = {
     schema: MarketingVideoDeliverable,
     sections: MARKETING_VIDEO_DELIVERABLE_SECTIONS,
     header: MARKETING_VIDEO_DELIVERABLE_HEADER,
+  },
+  "website-concept": {
+    schema: MarketingWebsiteConcept,
+    sections: MARKETING_WEBSITE_CONCEPT_SECTIONS,
+    header: MARKETING_WEBSITE_CONCEPT_HEADER,
+  },
+  "website-copy": {
+    schema: MarketingWebsiteCopy,
+    sections: MARKETING_WEBSITE_COPY_SECTIONS,
+    header: MARKETING_WEBSITE_COPY_HEADER,
+  },
+  "website-visuals": {
+    schema: MarketingWebsiteVisuals,
+    sections: MARKETING_WEBSITE_VISUALS_SECTIONS,
+    header: MARKETING_WEBSITE_VISUALS_HEADER,
   },
 } as const satisfies Partial<Record<MarketingArtifactId, MarketingEntry>>;

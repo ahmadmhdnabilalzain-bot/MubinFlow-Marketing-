@@ -1,6 +1,6 @@
 # The product policy map, part 4
 
-Part 4 of 8.
+Part 4 of 9.
 
 #### `send-reply-in-listed-classes`
 Send a reply of a listed class
