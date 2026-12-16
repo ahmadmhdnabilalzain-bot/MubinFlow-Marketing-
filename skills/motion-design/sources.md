@@ -1532,3 +1532,13 @@ pages refused automated access; every Adobe fact is tagged
 - retrieved: 2026-12-14
 - tier: P
 - supports: linear() and animation-timing-function widely available
+
+## S17818
+- title: cinetic
+- publisher: Leonxlnx (GitHub, MIT licence)
+- url: https://github.com/Leonxlnx/cinetic
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: X
+- supports: the idea of measured motion checks and a 36-frame contact
+  sheet; idea source only, no code or wording copied

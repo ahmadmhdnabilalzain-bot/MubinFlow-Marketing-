@@ -65,6 +65,45 @@ For a render at 30 fps, `d[k]` is the score between frame `k` and `k+1`.
   against the typical `d`.
 - **Determinism**: the same frame rendered twice differs by exactly 0.
 
+## Measures for pops, dead stops and stepping
+
+Three faults a viewer sees in motion and a still never shows. The
+tool is `motionChecks` in `packages/video-tools` (`motion-checks.ts`);
+it reads every frame as stored, none repeated or dropped, as a grey
+thumbnail 96 by 54, and reports frame numbers and seconds. The
+thresholds are named constants in that file; change them there, not in
+a note. The idea of measured motion checks and a sheet of 36 frames
+comes from an open repository [S17818]; the code and the thresholds
+are ours. [judgment]
+
+- **Pop**: fails when one frame is far from both neighbours while they
+  are close to each other. This is the studio's `findJumps`: both steps
+  over 6 times the median step and over 0.012.
+- **Dead stop**: fails when a move's last step is at least 0.008
+  (`DEAD_MIN_STEP`) and at least half its fastest step
+  (`DEAD_PEAK_SHARE`), and the picture is then still for 5 frames.
+- **Stepping**: fails when, in a move of 6 frames or more, at least 15
+  per cent of the steps repeat (`STEP_REPEAT_SHARE`; a repeat is a step of
+  0.001 or under). Still runs up to 4 frames (`GAP_MAX`) belong to the
+  move.
+
+- A cut is one big step that stays; it is never a pop. A planned hold
+  longer than 4 frames ends a move; it is not stepping.
+- A stepped move reports its effective rate: the frame rate times the
+  share of steps that move. 24 to 30 pulldown repeats a fifth of the
+  frames and fails the 15 per cent line on purpose.
+- A move that ends with its last step under 0.008 is too slow to read
+  as a stop; the measure passes it and the burst (above) judges it.
+- Verdicts are `pass`, `fail` or `held for machine check`. A clip under
+  12 frames, a clip with no motion, or a move under 6 frames is held
+  with a stated reason; it is never `pass`. [judgment]
+- Run these on the lossless or high-quality master. A heavy
+  re-encode adds noise to still frames and can hide repeats.
+
+A fail goes into the report line as `F07  f45  logo  pop  steps 5.5%
+in, 5.6% out  fail`. The sheet that shows the frames is in
+[scoring-sheet.md](scoring-sheet.md), "Reading the contact sheet".
+
 ## Measures from a burst
 
 A burst is `N + 6` consecutive frames of an event: 2 before its `in`
