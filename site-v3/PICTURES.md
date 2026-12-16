@@ -78,12 +78,12 @@ site-v3-route-review.md section 3):
 > A small round agent marker, a soft warm yellow dot with a thin trail, moves
 > between the cards and ends each trail on a tick. The right screen is the
 > Insurance Brokers workspace: a client record list of blank rows, a renewal
-> calendar block, three side-by-side insurer quotation cards of unequal
-> height and a claims column, all calm and still. Six smaller dark panels
-> stand in a row behind, matte charcoal and unlit. Every surface is made of
-> plain blank bars and shapes. Soft off-white (close to #f4f6f8) highlights.
-> Matte surfaces, crisp edges, a calm studio light. No people and no
-> lettering anywhere.
+> calendar block, three side-by-side insurer quotation cards of unequal height
+> and a claims column, all calm and still. Six smaller dark panels stand in a
+> row behind, matte charcoal and unlit. Every surface is made of plain blank
+> bars and shapes. Soft off-white (close to #f4f6f8) highlights. Matte
+> surfaces, crisp edges, a calm studio light. No people and no lettering
+> anywhere.
 
 ### R2: The AI team
 
@@ -99,15 +99,15 @@ specific.
 Prompt, verbatim (R2):
 > Wide 16:9 picture, 2048 by 1152. A deep ink-blue ground (close to #10151c)
 > holding a tidy layout of small rounded agent nodes that travel along fine
-> warm yellow lanes (close to #f5d442), seen from a slightly raised angle.
-> Two large hubs stand lit and busy. Each hub sends its finished cards along
-> a lane to a small square gate with a tick-mark shape, and a short stack of
+> warm yellow lanes (close to #f5d442), seen from a slightly raised angle. Two
+> large hubs stand lit and busy. Each hub sends its finished cards along a
+> lane to a small square gate with a tick-mark shape, and a short stack of
 > approved cards rests beyond it. The first hub's cards are post-card shapes
-> and a banner shape. The second hub's cards are folder tabs, a calendar
-> block and a shield outline, and it is served by plain round workers.
-> Six more hubs stand quiet in the distance, matte cool charcoal and unlit.
-> Straight lanes, clear spacing and soft depth of field. Off-white (close to
-> #f4f6f8) only as small highlights. No people and no lettering anywhere.
+> and a banner shape. The second hub's cards are folder tabs, a calendar block
+> and a shield outline, and it is served by plain round workers. Six more hubs
+> stand quiet in the distance, matte cool charcoal and unlit. Straight lanes,
+> clear spacing and soft depth of field. Off-white (close to #f4f6f8) only as
+> small highlights. No people and no lettering anywhere.
 
 ### R3: The owner's city
 
@@ -121,8 +121,7 @@ the skyline cliché; use a top-down grid of blocks and roads, with no tower
 silhouette.
 
 Prompt, verbatim (R3):
-> Dropped by the creative director's review (LEDGER 4kb).
-> Not generated.
+> Dropped by the creative director's review (LEDGER 4kb). Not generated.
 
 ### R4: One crafted object
 
@@ -136,8 +135,7 @@ open'. Risk: reads as furniture or jewellery; the glowing open compartments
 must show software, not objects.
 
 Prompt, verbatim (R4):
-> Dropped by the creative director's review (LEDGER 4kb).
-> Not generated.
+> Dropped by the creative director's review (LEDGER 4kb). Not generated.
 
 Accept rows for each of R1 to R4 (the reviewer looks for these):
 1. It reads as software and AI at work for a business, in five seconds.
@@ -146,29 +144,186 @@ Accept rows for each of R1 to R4 (the reviewer looks for these):
 4. No figure of a person, no lettering, no numerals; palette is the ink
    ground and yellow.
 
-## B. After the owner picks one route
+## B. After the owner picks one route (step D, R1 chosen, passes made)
 
-Order (LEDGER 4jx): (B) the chosen look is built in Blender (station glb
-or the route's own parts) with a real camera and clay materials; (C)
-scene-kit passes are rendered free on the GPU studio with renderScene:
-beauty, depth, normal and object-mask passes; (D) Nano Banana 3 makes the
-final hero and the poster from the passes, with the chosen route as the
-style reference.
+Route R1 was picked (LEDGER 4kd). Order (LEDGER 4jx): Blender built the
+scene; scene-kit passes are made (site-v3/passes, free); Nano Banana 3
+finishes the look. Three calls, one attempt each and one redo at most,
+as edits of the beauty pass. The generation specialist's review points
+are answered in site-v3/reviews/prompt-review.md.
 
-| Slot | Size | References | Prompt |
+Text-safe box (the headline and buttons are live HTML, never pixels),
+measured on the object mask: wide English, the left 45 per cent of the
+width and the top 30 per cent of the height hold no object; wide
+Arabic, the same on the right side, from its own Blender layout (windows,
+lights and camera flipped in Blender; each window's own layout and the
+check marks are not flipped); phone: the copy sits in HTML above the
+picture, the top eighth of the poster holds no object, no box needed.
+The wide ground has a horizon at about half height; the prompts keep it
+as image 1 shows it, and the Web Developer confirms text contrast at
+build.
+
+| Slot | Ratio | References, in order | Passes |
 | --- | --- | --- | --- |
-| B1 hero, desktop | 2560x1440 | chosen route (style), beauty pass, depth pass
-| Finish this render as the chosen route. Keep the camera, the eight parts,
-the panels and the lines exactly where the passes place them. Richer material
-and light, fine grain. No people and no lettering anywhere. |
-| B3 poster, phone | 1152x2048 | chosen route, phone beauty pass | Finish this
-vertical render as the chosen route. One lit part large in the upper third,
-the yellow line running down the picture. No people and no lettering anywhere.
-|
+| B1 hero, wide EN | 16:9 | beauty, depth, mask, r1.jpg | passes/wide |
+| B1 hero, wide AR | 16:9 | as B1, Arabic passes | passes/wide-ar |
+| B3 poster, phone | 9:16 | beauty, depth, mask, r1.jpg | passes/phone |
 
-The Arabic hero and poster are the English ones mirrored (the art holds
-no lettering). A separate Arabic call is made only if a mirrored picture
-fails review. Each B slot may be redone once (two attempts).
+Settings, as pairs, for every call: ratio 16:9 or 9:16 (a settings field,
+never in the prompt); image_size 2K; thinking_level medium (a dense
+layout, the adapter default is minimal); mime_type image/png; background
+auto; no task. The output follows the clay's ratio and comes back at the
+2K size of the ratio (about 2720 by 1530 wide, 1530 by 2720 phone). Four
+references, well inside the limit of 14. The normal pass is not sent; it
+can be added if a drift check fails.
+
+Second attempt, only after a failed drift check (an object moved,
+resized or dropped against its mask edge): a hard-mask edit, specified in
+one place, the second-attempt block below: the base is the first render,
+the mask is the drifted parts only, the clay and the style reference go
+untagged. A third attempt is never made: the shot or the layout changes.
+The thin parts at risk are the trail, the lit check marks, the dot and
+the panel edges.
+
+### B1 prompt, verbatim (wide English)
+
+> Image 1 is the clay layout of the finished picture: keep every window, card,
+> check mark, the agent dot and its trail, the six waiting panels, the horizon
+> and the camera exactly where image 1 places them. Image 2 is its depth:
+> nearer parts stay nearer. Image 3 marks each part with its own flat region;
+> the region colours are labels for parts only, and every part stays inside
+> its own region. Image 4 supplies surface finish and light only: satin metal
+> frames, soft contact shadows, a low key light and fine grain; every shape
+> comes from image 1. Render image 1 as the finished picture. Two large
+> software windows float side by side with thin satin frames and deep ink
+> faces; their cards and bars are soft grey and off-white blocks. Yellow
+> (close to #f5d442) is limited to the check marks, the agent dot and its
+> trail in the left window, the trail ending on a lit check mark beside the
+> dot. The right window is calm and still, with client rows, a calendar grid,
+> three quote cards of unequal height and a claims list, and the thin dark
+> seam between the tallest quote card and the calendar grid stays as image 1
+> draws it. Six smaller matte dark panels wait in one level row below, unlit.
+> The ink-blue ground (close to #10151c) continues across the left 45 per cent
+> of the frame and the top 30 per cent of the frame as image 1 shows it,
+> steady in tone and smooth. The key light falls from the upper left. No
+> people and no lettering anywhere.
+
+### B1 prompt, verbatim (wide Arabic)
+
+> Image 1 is the clay layout of the finished picture: keep every window, card,
+> check mark, the agent dot and its trail, the six waiting panels, the horizon
+> and the camera exactly where image 1 places them. Image 2 is its depth:
+> nearer parts stay nearer. Image 3 marks each part with its own flat region;
+> the region colours are labels for parts only, and every part stays inside
+> its own region. Image 4 supplies surface finish and light only: satin metal
+> frames, soft contact shadows, a low key light and fine grain; every shape
+> comes from image 1. Render image 1 as the finished picture. Two large
+> software windows float side by side with thin satin frames and deep ink
+> faces; their cards and bars are soft grey and off-white blocks. Yellow
+> (close to #f5d442) is limited to the check marks, the agent dot and its
+> trail in the right window, the trail ending on a lit check mark beside the
+> dot. The left window is calm and still, with client rows, a calendar grid,
+> three quote cards of unequal height and a claims list, and the thin dark
+> seam between the tallest quote card and the calendar grid stays as image 1
+> draws it. Six smaller matte dark panels wait in one level row below, unlit.
+> The ink-blue ground (close to #10151c) continues across the right 45 per
+> cent of the frame and the top 30 per cent of the frame as image 1 shows it,
+> steady in tone and smooth. The key light falls from the upper right. No
+> people and no lettering anywhere.
+
+### B3 prompt, verbatim (phone poster)
+
+> Image 1 is the clay layout of the finished picture: keep every window, card,
+> check mark, the agent dot and its trail, the six waiting panels, the horizon
+> and the camera exactly where image 1 places them. Image 2 is its depth:
+> nearer parts stay nearer. Image 3 marks each part with its own flat region;
+> the region colours are labels for parts only, and every part stays inside
+> its own region. Image 4 supplies surface finish and light only: satin metal
+> frames, soft contact shadows, a low key light and fine grain; every shape
+> comes from image 1. Render image 1 as the finished picture. Two large
+> software windows are stacked, the second above the first, with thin satin
+> frames and deep ink faces; their cards and bars are soft grey and off-white
+> blocks. Yellow (close to #f5d442) is limited to the check marks, the agent
+> dot and its trail in the lower window, the trail ending on a lit check mark
+> beside the dot. The upper window is calm and still, with a thin dark seam
+> between the tallest quote card and the calendar grid as image 1 draws it.
+> Six smaller matte dark panels wait in a grid of three by two below, unlit.
+> The ink-blue ground (close to #10151c) continues across the top eighth of
+> the frame as image 1 shows it, steady in tone and smooth. The key light
+> falls from the upper left. No people and no lettering anywhere.
+
+The phone poster is one picture for both languages: the stacked layout
+does not flip, and the copy sits above it in HTML. That makes 3 model
+calls for 4 page slots (wide EN, wide AR, phone EN, phone AR share one).
+
+### Second-attempt prompt, verbatim (any slot, hard-mask edit)
+
+> Image 1 is the first render: keep every pixel outside the white mask of
+> image 2 exactly as it is. Image 3 is the clay layout: inside the white mask,
+> put each part back at the place, size and shape image 3 shows, finished in
+> the look of image 1. Image 4 supplies surface finish and light only; every
+> shape comes from image 3. Yellow (close to #f5d442) is limited to the check
+> marks, the agent dot and its trail in the window that carries them in image
+> 3. The key light falls from the same side as in image 1. No people and no
+> lettering anywhere.
+
+What is white: only the parts that drifted (their object ids from the
+object masks, grown by 12 pixels); everything else, the ground included,
+is kept from the first render, so the delivered file is one render.
+Settings, as pairs: base first, mask a same-size binary PNG (the size of
+the first render, 2K at most), ratio as the slot, image_size 2K,
+thinking_level medium, mime_type image/png, background auto, no task. The
+clay and the style reference go untagged.
+
+Final-picture rows: the text-safe box is empty in the final of every
+slot, measured with the overlay (object edges, 1.5 points of tolerance);
+the Web Developer's confirmation above exists before the first paid call.
+Open question for the Web Developer: whether AVIF or WebP keeps the
+content credentials is not found; the PNG masters keep them.
+
+Accept rows added by the review: counts hold at 100 per cent (two large
+windows, six waiting panels, five lit check marks including the end
+mark); yellow is inside the band below, measured, and none lies
+outside the marketing window (the left window in English, the right in
+Arabic, the lower on phone); the trail still reads at phone size; no panel
+is cropped at its edge (the Web Developer keeps the right edge on wide
+English, the left edge on wide Arabic and the bottom edge on phone).
+
+Web Developer's confirmation (before any paid call): the widest slot is
+the wide hero at up to 1920 CSS pixels across; the 2K output (about 2720
+pixels wide) serves it at 1.4 times density, the smallest tier that does.
+Delivered files are AVIF or WebP made at build at 1920 and 1280 pixels
+wide with a byte budget of 250 KB each for the hero and 120 KB for the
+phone poster; the PNG masters are sources only. Layout facts the
+pictures are built for: the headline column is 43 per cent of the width
+or less; the picture is pinned to its object side (right in English,
+left in Arabic, bottom on phone) with object-fit cover, so a narrower
+viewport crops the empty side and never the objects. The phone poster
+slot is up to 480 CSS pixels wide, delivered at 828 and 1152 pixels wide
+(its 1530 pixel master serves 3 times density).
+
+Drift and box tolerances: the box check uses the object edges on the
+mask, with 1.5 points of width as the tolerance; the drift overlay scales
+the clay and its masks to the output size (1920 by 1080 to about 2720 by
+1530; 1152 by 2048 to about 1530 by 2720) before the edge check.
+
+Yellow band (a judgment value, to be measured on the first picture): the
+clay's lit yellow is about 0.014 per cent of the frame; the accept row is
+between 0.005 and 0.1 per cent, so the trail cannot vanish and a large
+yellow glow from the style reference cannot leak in. Face tone stays deep
+ink against the brand sheet, and no kiosk or card shape from image 4
+appears.
+
+Delivery facts (no picture is wired into the page yet): the masters are
+2K PNG; the hero is the likely LCP element, so it gets
+fetchpriority high and no lazy load.
+
+Alt text source (for the Copywriter): both editions show two software
+windows, the first with marketing work and an agent marker at a check
+mark, the second a still insurance workspace, and six waiting panels. It
+is a content picture, not decorative. No lettering or claim beyond the
+client's lines. The Arabic edition shows no Arabic interface text, so it
+claims no Arabic product screen.
 
 ## Count against the cap of 25
 
@@ -176,8 +331,9 @@ fails review. Each B slot may be redone once (two attempts).
 - Round 1 routes: R1 and R2 only (R3 and R4 dropped by the review, LEDGER
   4kb): 2 calls, one attempt each.
 - Spare for an edit or redo of the chosen route: 4.
-- B: 2 slots, at most 4 calls with one redo each.
-- Total at most 14 of 25.
+- B (step D): 3 slots (wide English, wide Arabic, phone), 3 calls, one
+  redo each at most (6).
+- Total at most 16 of 25 (4 + 2 made; 4 spare; 6 for B).
 
 ## Plan review (skills/generation-specialist/checklists/plan-review.md)
 

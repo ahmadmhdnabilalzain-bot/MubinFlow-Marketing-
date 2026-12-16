@@ -1,4 +1,4 @@
-// node --import tsx tools/r1/render.mjs <wide|phone> <outdir> <w> <h>
+// node --import tsx tools/r1/render.mjs <wide|wide-ar|phone> <outdir> <w> <h>
 //   <passes, comma list>
 import { appendFileSync } from "node:fs";
 import { renderSceneRemote } from

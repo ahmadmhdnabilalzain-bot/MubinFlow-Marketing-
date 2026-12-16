@@ -1,0 +1,31 @@
+{
+ "name": "r1-wide-ar",
+ "frames": [
+  {
+   "label": "wide-ar",
+   "pose": {
+    "position": [
+     2.56,
+     -4,
+     0.62
+    ],
+    "lookAt": [
+     2.56,
+     0,
+     0.55
+    ],
+    "label": "wide-ar"
+   },
+   "files": {
+    "depth": "wide-ar_depth.png",
+    "normal": "wide-ar_normal.png"
+   }
+  }
+ ],
+ "depth": {
+  "near": 2.291960397313364,
+  "far": 6.340976397313364,
+  "encoding": "16-bit grey, 0 = near, 1 = far"
+ },
+ "seconds": 1.2
+}

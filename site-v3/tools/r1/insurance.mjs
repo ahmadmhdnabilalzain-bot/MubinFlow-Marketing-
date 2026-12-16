@@ -12,10 +12,10 @@ export function insurance(c, yaw, out) {
   }
   for (let r = 0; r < 4; r++) for (let q = 0; q < 5; q++) {
     const on = (r * 5 + q) % 4 === 0;
-    w.box("day", -0.02 + q * 0.065, 0.24 - r * 0.065, 0.02, 0.052, 0.052,
+    w.box("day", -0.02 + q * 0.065, 0.27 - r * 0.065, 0.02, 0.052, 0.052,
       on ? SOFT : INK2, { d: 0.006 });
   }
-  const heights = [0.17, 0.25, 0.33];
+  const heights = [0.15, 0.22, 0.29];
   heights.forEach((h, i) => {
     const x = i * 0.12, top = -0.32 + h;
     w.box("quote", x, -0.32 + h / 2, 0.02, 0.105, h, CARD, { d: 0.008 });
