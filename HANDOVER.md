@@ -104,6 +104,11 @@ Then do section B at once. Do not ask the owner anything these answer.
   model from scene-kit passes (4jx); brief
   `docs/briefs/w-blender-render-route.md`, one worker. site-v3 still
   owes the owner the concept prompts before any picture is made.
+- Merged: shot recipes, Blender route playbook, scene passes on the
+  GPU studio (image rebuild needed), Nano Banana 3 adapter options.
+  Follow-up: the media store keeps only the first picture of a
+  multi-picture answer (layers); widen `Made` in media-gen types and
+  the store before site-v3 asks for a layer split.
   `packages/road` tests fail in this container on the base too;
   CI passes them.
 
