@@ -7,7 +7,8 @@
     {"heading": "Not assessed", "key": "notAssessed"},
     {"heading": "Do not", "key": "doNot"},
     {"heading": "Top three", "key": "topThree"},
-    {"heading": "Coverage", "key": "coverage"}
+    {"heading": "Coverage", "key": "coverage"},
+    {"heading": "Strands", "key": "strands"}
   ],
   "headerKeys": [],
   "body": {
@@ -19,7 +20,8 @@
       "notAssessed": {"$ref": "#/$defs/__schema28"},
       "doNot": {"$ref": "#/$defs/__schema31"},
       "topThree": {"$ref": "#/$defs/__schema32"},
-      "coverage": {"$ref": "#/$defs/__schema34"}
+      "coverage": {"$ref": "#/$defs/__schema34"},
+      "strands": {"$ref": "#/$defs/__schema37"}
     },
     "required": [
       "looked",
@@ -27,7 +29,8 @@
       "opportunities",
       "notAssessed",
       "doNot",
-      "topThree"
+      "topThree",
+      "strands"
     ],
     "additionalProperties": false,
     "$defs": {
@@ -667,6 +670,30 @@
         "type": "integer",
         "minimum": 0,
         "maximum": 9007199254740991
+      },
+      "__schema37": {
+        "minItems": 5,
+        "maxItems": 5,
+        "type": "array",
+        "items": {"$ref": "#/$defs/__schema38"}
+      },
+      "__schema38": {
+        "type": "object",
+        "properties": {
+          "strand": {
+            "type": "string",
+            "enum": ["SEO", "GEO", "AEO", "AIO", "SXO"]
+          },
+          "checked": {"type": "string", "minLength": 1, "maxLength": 400},
+          "shown": {"type": "string", "minLength": 1, "maxLength": 500},
+          "findings": {
+            "type": "array",
+            "items": {"type": "string", "minLength": 1, "maxLength": 40}
+          },
+          "reportLine": {"type": "string", "minLength": 1, "maxLength": 300}
+        },
+        "required": ["strand", "checked", "shown", "findings", "reportLine"],
+        "additionalProperties": false
       }
     }
   }

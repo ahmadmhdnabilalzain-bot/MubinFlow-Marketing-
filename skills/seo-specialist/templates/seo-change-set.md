@@ -29,11 +29,24 @@ the body-copy rows. Any change to a live site is a release by the client
 - Test or rollout: one of test, rollout with monitoring.
 
 ## Changes
-| Id | Page | Change | Priority | Effort |
-|----|------|--------|----------|--------|
-One row per page or template; Id CR-01 upward; page a path or the
+| Id | Strand | Page | Change | Priority | Effort |
+|----|--------|------|--------|----------|--------|
+One row per page or template; Id CR-01 upward; strand SEO, GEO, AEO,
+AIO or SXO; page a path or the
 template and its rule; change in a few words; priority 1 is first;
 effort in hours.
+
+## Strands
+| Strand | Changes | Check before | Check after | Report line |
+|--------|---------|--------------|-------------|-------------|
+One row for each strand a change touches, none for a strand it does
+not. Changes: ids of its rows above, each listed in exactly one row.
+Check before and after: what is read on the live page (for AEO the
+answer block and its markup; for AIO the page's snippet eligibility; for
+SXO the first screen on a phone, speed and the next step; for GEO the
+crawler rules and the facts; for SEO title, index and links). Report
+line: the measure the ranking report reads it by. No rank, citation or
+inclusion is promised.
 
 ## Field changes
 - One bullet per field changed: change id, field, current value, new

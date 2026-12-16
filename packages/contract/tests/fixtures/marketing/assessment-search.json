@@ -162,6 +162,43 @@
       "o2",
       "o3"
     ],
+    "strands": [
+      {
+        "strand": "SEO",
+        "checked": "Title, headings, sitemap and robots file.",
+        "shown": "A brand-only home title; a sitemap is present.",
+        "findings": ["f1", "f2"],
+        "reportLine": "Non-brand clicks and indexed pages."
+      },
+      {
+        "strand": "GEO",
+        "checked": "Whether the robots file blocks assistant crawlers.",
+        "shown": "No block was seen; no prompt set has been run.",
+        "findings": [],
+        "reportLine": "Mention and accuracy of a prompt set, as ranges."
+      },
+      {
+        "strand": "AEO",
+        "checked": "Whether any page answers a question near its top.",
+        "shown": "No page opens with a short direct answer.",
+        "findings": ["f3"],
+        "reportLine": "Pages with a direct answer block."
+      },
+      {
+        "strand": "AIO",
+        "checked": "One look at a head term for a generated answer.",
+        "shown": "Not read: the look needs a UAE location.",
+        "findings": [],
+        "reportLine": "Generative answer impressions, once verified."
+      },
+      {
+        "strand": "SXO",
+        "checked": "The home page on a phone, above the first screen.",
+        "shown": "The first screen holds no next step.",
+        "findings": [],
+        "reportLine": "Orders from organic visits."
+      }
+    ],
     "coverage": [
       { "kind": "home", "read": 1, "of": 1 },
       { "kind": "service", "read": 6, "of": 6 },

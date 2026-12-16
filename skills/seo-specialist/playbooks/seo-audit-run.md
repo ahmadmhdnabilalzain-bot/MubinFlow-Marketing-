@@ -53,7 +53,14 @@ logs if obtainable, staging access if a build is planned.
     [trust](../frameworks/clusters-eeat.md)).
 11. For multilingual or local sites, add the audits in
     [multilingual](multilingual-seo.md) and [local](local-seo.md).
-12. Prioritise and write up (below). Done when the pre-handoff
+12. Fill the Strands section: for each of SEO, GEO, AEO, AIO and SXO
+    a rating, the checks run, what was not read and the report line
+    ([GEO](../frameworks/geo-aeo-strategy.md),
+    [AEO](../frameworks/answer-engine-optimisation.md),
+    [AIO](../frameworks/ai-overviews-ai-mode.md),
+    [SXO](../frameworks/search-experience-sxo.md)); tag every finding
+    with its strand. Done when five rows exist and no finding is untagged.
+13. Prioritise and write up (below). Done when the pre-handoff
     checklist passes ([checklist](../checklists/pre-handoff.md)).
 
 ## Prioritisation rule

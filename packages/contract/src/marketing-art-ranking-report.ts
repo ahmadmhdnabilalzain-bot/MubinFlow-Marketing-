@@ -11,6 +11,7 @@ import {
   marketingTable,
 } from "./marketing-fields";
 import { marketingArtifact } from "./marketing-envelope";
+import { MarketingStrand, marketingHasEveryStrand } from "./marketing-strands";
 
 const Kpi = z.strictObject({
   kpi: text(1, 80),
@@ -56,6 +57,16 @@ const Link = z.strictObject({
   pageLifted: text(1, 200),
 });
 
+/** One strand: the measure it is read by, this month and last. */
+const StrandLine = z.strictObject({
+  strand: MarketingStrand,
+  measure: text(1, 160),
+  thisMonth: marketingKnown(MarketingQuantity),
+  lastMonth: marketingKnown(MarketingQuantity),
+  source: text(1, 200),
+  reading: marketingProse(400),
+});
+
 const Local = marketingOptionalSection({
   views: marketingKnown(MarketingMeasure),
   calls: marketingKnown(MarketingMeasure),
@@ -74,6 +85,7 @@ export const MarketingRankingReportBody = z.strictObject({
   whatChangedAndWhy: marketingTable(Movement),
   workShipped: marketingTable(Shipped),
   rankings: marketingTable(Cluster, { min: 1 }),
+  strands: marketingTable(StrandLine, { min: 5, max: 5 }),
   localAndLinks: Local,
   methodNote: marketingSection({
     dataSources: z.array(text(1, 200)).min(1),
@@ -97,7 +109,13 @@ export type MarketingRankingReportBody =
 
 /** The whole monthly ranking and traffic report: frame and body. */
 export const MarketingRankingReport =
-  marketingArtifact("ranking-report", MarketingRankingReportBody);
+  marketingArtifact("ranking-report", MarketingRankingReportBody)
+    .superRefine((doc, ctx) => {
+      if (!marketingHasEveryStrand(doc.body.strands)) {
+        ctx.addIssue({ code: "custom", path: ["body", "strands"],
+          message: "one row for each of SEO, GEO, AEO, AIO and SXO" });
+      }
+    });
 export type MarketingRankingReport = z.infer<typeof MarketingRankingReport>;
 
 /** Template heading -> body key (the header block is the frame). */
@@ -107,6 +125,7 @@ export const MARKETING_RANKING_REPORT_SECTIONS = {
   "What changed and why": "whatChangedAndWhy",
   "Work shipped": "workShipped",
   "Rankings": "rankings",
+  "Strands": "strands",
   "Local and links": "localAndLinks",
   "Method note": "methodNote",
 } as const;

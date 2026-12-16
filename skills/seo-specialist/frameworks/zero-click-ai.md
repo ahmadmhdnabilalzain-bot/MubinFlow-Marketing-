@@ -1,11 +1,16 @@
 # Framework: zero-click results and AI answers
 
-Verified: 2026-12-14.
+Verified: 2026-12-16.
 
 Use when: a client asks why clicks fell while rankings held, whether to
 chase AI answers, or how to forecast informational traffic. The craft
 of being cited by AI assistants is in the shared
 [ai-search](../../ai-search/SKILL.md) pack; read it for tactics.
+This file is the click-loss and measurement view across strands: the
+craft of being the direct answer is [AEO](answer-engine-optimisation.md),
+of being in Google's generated answers [AIO](ai-overviews-ai-mode.md),
+of being cited by outside assistants [GEO](geo-aeo-strategy.md), and of
+turning the visit that remains into a result [SXO](search-experience-sxo.md).
 
 ## What the evidence says
 

@@ -45,6 +45,19 @@ on a row of Looked), inferred (a reading of facts, reasoning in
 Evidence) or assumed. Weight: high, medium or low. Every finding
 graded observed rests on a row.
 
+## Strands
+Five lines, one per strand of the search service, in the form
+`- SEO: Checked: what was looked at from outside. Showed: what it
+showed. Findings: F1, F2. Report line: the line the ranking report will
+carry for it.`
+Strands: SEO (ranking in results), GEO (being cited by generative
+assistants), AEO (being the direct answer: snippets, people-also-ask,
+voice), AIO (being in a search engine's own generated answer) and SXO
+(the page a searcher lands on: intent, speed, phone, next step). A
+strand with nothing seen says so in Showed and names a "Not assessed"
+line. Findings may be none for a strand. The report line promises no
+rank, citation or inclusion.
+
 ## Opportunities
 In the form `- O1: action. Because: F1. Effect: in words. Effort: small.
 Needs: what it waits on. Can start: now.`
