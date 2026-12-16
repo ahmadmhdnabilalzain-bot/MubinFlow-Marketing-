@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { gateProblems } from '../../../tools/lib/step-loop.mjs';
+import { gateProblems } from '../../../tools/lib/step-gates.mjs';
 import { judgementProblems } from '../../../tools/gemini-review.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));

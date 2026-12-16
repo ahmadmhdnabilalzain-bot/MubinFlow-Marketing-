@@ -15,5 +15,5 @@ paid call through the usage gateway.
 - `proofs.md`: fault planted, test failed, fault removed.
 
 The business read is the one from the visual-flow live run
-(`business-read.md`). The gates are not yet called from
-`tools/visual-flow.mjs` (not a U03 file); see the report.
+(`business-read.md`). The gates are called from
+`tools/visual-flow.mjs` (refusals), gates in `tools/lib/step-gates.mjs`.

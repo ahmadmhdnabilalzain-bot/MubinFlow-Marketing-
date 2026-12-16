@@ -8,10 +8,11 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   orderFileProblems, recommendProblems, patchProblems, gateProblems,
-} from './lib/step-loop.mjs';
+} from './lib/step-gates.mjs';
 import {
   businessReadProblems, ownerQuestionProblems,
 } from './lib/business-read.mjs';
+import { refusals } from './visual-flow.mjs';
 import { judgementProblems, reviewFile } from './gemini-review.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -117,4 +118,19 @@ test('the record fields are listed for every gate', () => {
     'patches', 'patchFlagged', 'ownerQuestions', 'flaggedQuestions']) {
     assert.ok(f[k], k);
   }
+});
+
+test('the flow tool refuses a step with no gate context (wired)', () => {
+  const sign = { artifact: 'website-concept', role: 'creative-director',
+    kind: 'make', points: [] };
+  const has = (order, r, re) => refusals(order, r, undefined, [], 'x')
+    .some((m) => re.test(m));
+  const order = { signed: [], orderVersion: 1, businessRead: read };
+  assert.ok(has(order, sign, /no order file version/));
+  assert.ok(has({ ...order, orderVersion: 3 }, { ...sign,
+    orderFileVersion: 2 }, /order is at v3/));
+  assert.ok(has({ signed: [] }, { ...sign, orderFileVersion: 1 },
+    /no business read/));
+  assert.ok(!has(order, { ...sign, orderFileVersion: 1 },
+    /order file|business read/));
 });

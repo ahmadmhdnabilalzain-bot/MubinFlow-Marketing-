@@ -394,6 +394,7 @@
     "grade": "enforced",
     "evidence": [
       "tools/lib/business-read.mjs",
+      "tools/visual-flow.mjs",
       "tools/flow-gates.test.mjs",
       "lab/gaps/U03/proofs.md",
       "lab/gaps/U03/output.txt"
@@ -489,7 +490,8 @@
     "class": "rule",
     "grade": "enforced",
     "evidence": [
-      "tools/lib/step-loop.mjs",
+      "tools/lib/step-gates.mjs",
+      "tools/visual-flow.mjs",
       "tools/flow-gates.test.mjs",
       "lab/gaps/U03/proofs.md",
       "lab/gaps/U03/output.txt"
@@ -782,6 +784,7 @@
     "grade": "enforced",
     "evidence": [
       "tools/lib/business-read.mjs",
+      "tools/visual-flow.mjs",
       "tools/flow-gates.test.mjs",
       "lab/gaps/U03/proofs.md",
       "lab/gaps/U03/output.txt"
@@ -793,7 +796,8 @@
     "class": "rule",
     "grade": "enforced",
     "evidence": [
-      "tools/lib/step-loop.mjs",
+      "tools/lib/step-gates.mjs",
+      "tools/visual-flow.mjs",
       "tools/flow-gates.test.mjs",
       "lab/gaps/U03/proofs.md",
       "lab/gaps/U03/output.txt"
@@ -813,6 +817,7 @@
     "grade": "enforced",
     "evidence": [
       "tools/gemini-review.mjs",
+      "tools/visual-flow.mjs",
       "tools/flow-gates.test.mjs",
       "lab/gaps/U03/proofs.md",
       "lab/gaps/U03/output.txt"
@@ -863,7 +868,8 @@
     "class": "rule",
     "grade": "enforced",
     "evidence": [
-      "tools/lib/step-loop.mjs",
+      "tools/lib/step-gates.mjs",
+      "tools/visual-flow.mjs",
       "org/step-record.json",
       "tools/flow-gates.test.mjs",
       "lab/gaps/U03/proofs.md",

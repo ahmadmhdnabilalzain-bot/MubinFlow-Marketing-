@@ -3,7 +3,9 @@
 // set, no approval by anyone but the creative director, five distinct
 // concepts. It records each step and refuses one out of sequence.
 //   node tools/visual-flow.mjs init <order.json> [--client n]
-//     [--signed a,b] [--job agency-only|client]
+//     [--signed a,b] [--job agency-only|client] [--order-version n]
+//     [--read file --read-by role --read-signed-by role]
+//     (the business read of the order, LEDGER 4jz; without it no step)
 //   node tools/visual-flow.mjs step <order.json> <record.json>
 //     [--doc <document.json>]
 //   node tools/visual-flow.mjs pick <order.json> <pick.json>
@@ -21,11 +23,18 @@ import {
   conceptReviewProblems, doneProblems, openPoints, pickProblems,
   selfSignProblems, sendProblems, startProblems,
 } from './lib/step-loop.mjs';
+import { gateProblems } from './lib/step-gates.mjs';
+import { judgementProblems } from './gemini-review.mjs';
 import { readMark } from './lib/watermark.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 const write = (p, v) => fs.writeFileSync(p, JSON.stringify(v, null, 2) + '\n');
+
+const agents = read(path.join(root, 'org', 'org.json')).agents
+  .map((a) => a.id);
+const readText = (f) => (fs.existsSync(path.join(root, f))
+  ? fs.readFileSync(path.join(root, f), 'utf8') : null);
 
 const STEPS = ['website-concept', ...PICTURE_STEPS];
 
@@ -33,7 +42,11 @@ const STEPS = ['website-concept', ...PICTURE_STEPS];
 export function refusals(order, rec, doc, needs, producer) {
   const other = (order.records ?? []).filter((r) =>
     r.artifact !== rec.artifact);
-  const out = [...startProblems(rec.artifact, order.signed, needs),
+  const out = [...gateProblems(rec, { orderVersion: order.orderVersion,
+    businessRead: order.businessRead, agents,
+    businessVersion: order.businessRead?.version }),
+  ...judgementProblems(rec, readText),
+  ...startProblems(rec.artifact, order.signed, needs),
     ...chainProblems(rec.artifact, order.signed),
     ...openPoints(other), ...approvalProblems(rec),
     ...selfSignProblems(rec, producer),
@@ -66,7 +79,11 @@ function needsOf(step) {
 function init(file, opts) {
   write(file, { client: opts.client ?? 'fictional', signed:
     (opts.signed ?? '').split(',').filter(Boolean), paid: false,
-    job: opts.job ?? 'client', pictures: 0, records: [], sent: [] });
+    job: opts.job ?? 'client', orderVersion: Number(
+      opts['order-version'] ?? 1), businessRead: opts.read ? {
+      file: opts.read, version: 1, writtenBy: opts['read-by'],
+      signedBy: opts['read-signed-by'] } : undefined, pictures: 0,
+    records: [], sent: [] });
   console.log(`order opened: ${file}`);
 }
 
