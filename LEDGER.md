@@ -6299,3 +6299,32 @@ The owner's words are in
   stage checks fixed facts only and the suite (4lk); hero and build
   checks run on the chosen design. The blind check against the
   owner's five (4lk) stays.
+
+### 4lm. The website job flow, client case and test case (owner, 16 Dec)
+
+- **Owner, client case**, in order:
+  (1) the client signs up, picks the service, and the intake chat
+  starts; the agent asks until it has the required information;
+  (2) during that chat the agent opens the client's current website,
+  if there is one, and builds its questions from what is there: keep
+  or replace the text, who drafts the legal pages; with nothing
+  special, the standard legal pages and terms under UAE rules are
+  included;
+  (3) the chat's collected information goes to a council of agents,
+  each on a different model, which brainstorms: the sector, what makes
+  the site attractive, what extra value we can give;
+  (4) the council drafts the five concepts together, quickly: about
+  1 to 2 minutes, 5 at most;
+  (5) the generation specialist turns each concept into prompts; the
+  pictures are made and shown to the client, who picks one;
+  (6) the client is asked: static, 3D or animated; we do that;
+  (7) banners, buttons and like details: the agency leads, to suit
+  the theme;
+  (8) then the website is built.
+- **Owner, test case (our own site)**: the same, except sign-up, the
+  intake chat with the owner, and payment are skipped. The lead's
+  written brief stands in for the chat.
+- **Lead's reading**: the website study is part of intake (step 2),
+  before any concept, not after creative direction as in the
+  client-zero run. 4ld stands: on our own site the owner sees the five
+  before pictures are paid for.
