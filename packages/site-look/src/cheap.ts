@@ -29,7 +29,7 @@ export const readCheap = () => {
     } catch { return ""; }
   };
   const logos: { address: string; hint: "header-image" | "header-svg"
-    | "icon" | "og-image" }[] = [];
+    | "header-background" | "icon" | "og-image" }[] = [];
   const hint = (address: string, h: (typeof logos)[number]["hint"]) => {
     if (address !== "" && logos.length < 10
       && !logos.some((l) => l.address === address && l.hint === h)) {
@@ -67,6 +67,19 @@ export const readCheap = () => {
     } else if (a.querySelector("svg")) {
       hint(`${location.href}#inline-svg-logo`, "header-svg");
     }
+  }
+  // a logo drawn as a CSS background of the brand link or of an element
+  // named logo or brand in the header
+  const bg = (e: Element) => /url\((["']?)(.*?)\1\)/.exec(
+    getComputedStyle(e).backgroundImage)?.[2];
+  for (const e of document.querySelectorAll("header *, nav *, "
+    + "[role=banner] *")) {
+    const named = `${e.id} ${(e as HTMLElement).className} `
+      + `${e.getAttribute("aria-label")}`;
+    const link = e.closest("a");
+    if (!BRAND.test(named) && !(link && goesHome(link))) continue;
+    const u = bg(e);
+    if (u) hint(url(u), "header-background");
   }
   for (const e of document.querySelectorAll(
     "link[rel~=icon],link[rel=apple-touch-icon]")) {

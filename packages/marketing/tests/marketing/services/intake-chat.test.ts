@@ -392,19 +392,21 @@ describe("the logo the survey found (LEDGER 4lx, 4lz-a)", () => {
         .toMatch(/logo.svg/);
     });
   it("lets an upgrade have brand none only when the survey looked and "
-    + "found no logo", async () => {
-    const run = async (logos: { address: string; hint: "icon" }[]) => {
+    + "found no logo AND the client said so in the chat", async () => {
+    const run = async (logos: { address: string; hint: "icon" }[],
+      noLogo: boolean) => {
       const rig = await chatRig([ask("Site?"), () => ({ say: "Looking.",
         floor: give, brief: BRIEF }), ask("I see."), () => ({ ...fin,
-        floor: [], brandSource: BRAND_NONE }), ask("Is that your logo?")],
-      [YES], { logos: { logos } });
+        floor: [], brandSource: BRAND_NONE, noLogo }),
+      ask("Is that your logo?")], [YES], { logos: { logos } });
       await rig.chat.start(OPEN);
       await rig.chat.reply(CLIENT, SITE);
       const r = await rig.chat.reply(CLIENT, "I have no logo");
       return r.ok && r.state.ready;
     };
-    expect(await run([])).toBe(true);
-    expect(await run([{ address: `${SITE}fav.png`, hint: "icon" }]))
+    expect(await run([], true)).toBe(true);
+    expect(await run([], false)).toBe(false);
+    expect(await run([{ address: `${SITE}fav.png`, hint: "icon" }], true))
       .toBe(false);
   });
 });

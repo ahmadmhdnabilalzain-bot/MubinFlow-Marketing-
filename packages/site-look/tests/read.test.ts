@@ -69,6 +69,14 @@ d("the cheap read of pages", () => {
       expect(r.reads[1].read.logos).toEqual([]);
     });
 
+  it("finds a logo drawn as a CSS background in the brand link",
+    async () => {
+      const r: any = await port().read("c1", { allowed: [site.host],
+        addresses: [`${site.url}/bg`] });
+      expect(r.reads[0].read.logos).toEqual([{ hint: "header-background",
+        address: `${site.url}/media/mark.png` }]);
+    });
+
   it("refuses a page off the client's own site, and marks a wall",
     async () => {
       const r: any = await port().read("c1", { allowed: [site.host],

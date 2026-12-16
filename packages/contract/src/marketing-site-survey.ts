@@ -35,9 +35,9 @@ const address = marketingData(400);
 /** Where a logo hint came from: strong ones are a logo in the header
  * or navigation and the site's icons; an og:image is a weak hint. */
 export const MARKETING_LOGO_HINTS = ["header-image", "header-svg",
-  "icon", "og-image"] as const;
+  "header-background", "icon", "og-image"] as const;
 export const MARKETING_STRONG_LOGO_HINTS = ["header-image", "header-svg",
-  "icon"] as const;
+  "header-background", "icon"] as const;
 
 /** A page of the site's list. Key: its address. */
 export const MarketingSitePage = z.strictObject({

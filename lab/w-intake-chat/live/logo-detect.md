@@ -16,6 +16,7 @@ Run on 16 Dec 2026 with the local Chromium, the cheap read of `packages/site-loo
 
 - logoFound: yes (https://alsuwaidi.ae/wp-content/uploads/2021/03/logo-full-300x15.jpg)
 - hint header-image: https://alsuwaidi.ae/wp-content/uploads/2021/03/logo-full-300x15.jpg
+- hint header-background: https://alsuwaidi.ae/wp-content/uploads/2021/05/logo-site-1.jpg
 - hint icon: https://alsuwaidi.ae/wp-content/uploads/2021/03/fav.png
 - hint og-image: https://alsuwaidi.ae/wp-content/uploads/2021/03/Mohammed-R-Alsuwaidi-new.jpg
 
@@ -66,8 +67,10 @@ the automated load with an HTTP error and was replaced by emaar.com):
   svg gives a hint; the study also prefers a header logo to an icon
   (tests `finds a brand link holding an svg, and not a plain text link`
   and `prefers a logo in the header to the site's icon`).
-- Known limit: a logo drawn as a CSS background image is not found. The
-  survey then says `no`, and the chat code allows brand `none` on that
-  upgrade, which sends a client who has a logo to the logo service.
-  That is the unsafe side; background-image detection, or a second look,
-  would close it. Open for the lead.
+- CSS background logo (lead's follow-up): the read now also takes the
+  computed `background-image` of elements named logo or brand in the
+  header or inside the home link as a `header-background` hint (test
+  with a served page; the live pass found one extra on alsuwaidi.ae, a
+  second logo file in a header background). An upgrade may carry brand
+  `none` only if the survey looked and found no hint AND the client
+  said in the chat it has no logo (`noLogoConfirmedAt`, signed intake).

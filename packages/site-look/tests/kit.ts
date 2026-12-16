@@ -104,6 +104,12 @@ function route(req: IncomingMessage, seen: Site["seen"],
 <head><title>Plain page</title></head><body><header><a href="/">Home</a>
 <a href="/menu">Menu <svg viewBox="0 0 4 4"></svg></a></header>
 <h1>Plain</h1></body></html>` };
+  if (u === "/bg") return { type: "text/html", body: `<html lang="en">
+<head><title>Background page</title><style>
+.mark { display:block; width:80px; height:30px;
+ background-image:url("/media/mark.png"); }</style></head><body>
+<header><a class="brand" href="/"><span class="mark"></span></a></header>
+<h1>Bg</h1></body></html>` };
   void base;
   return { type: "text/html", status: 404, body: "<h1>Not found</h1>" };
 }

@@ -57,7 +57,7 @@ const Turn = z.object({
     .optional(),
   brief: z.array(z.object({ heading: z.string(), text: z.string() }))
     .optional(),
-  brandSource: z.unknown().optional(),
+  brandSource: z.unknown().optional(), noLogo: z.boolean().optional(),
   ready: z.boolean().optional(),
 });
 const Verdict = z.object({ enough: z.boolean(),
@@ -78,6 +78,8 @@ const REPLY: SessionTool = { name: "reply", description: "Your turn in "
       + "tone:[{note,from}], confirmedByClient:true} (`from` is "
       + "client-upload or current-site; hex is 6 capital digits) or "
       + "{kind:\"none\"}." },
+    noLogo: { type: "boolean", description: "True when the client has "
+      + "said, in the chat, that it has no logo." },
     ready: { type: "boolean" } } } };
 
 const VERDICT: SessionTool = { name: "verdict", description: "Your "
