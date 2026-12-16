@@ -6582,3 +6582,20 @@ The owner's words are in
   wiring, chart, adjustments and guides) carry no USD cap. Every paid
   call still goes through `tools/lib/usage.mjs` and is metered, and
   each report states what was spent. The owner is told the total.
+
+### 4me. No human Arabic reviewer; the agents own Arabic quality (owner, 16 Dec)
+
+- **Owner**: "there wont be an arabic reviewer. you have to sort it
+  out".
+- **Decided by the lead**: no Arabic a client sees waits on, or is
+  said to need, a native human reader. Every fixed Arabic text (set-up
+  guides, plain "what is still wrong" sentences, job and checkout page
+  strings, site copy) is served only with a passing Arabic record:
+  the engine's Arabic checks (`marketingCheckArabicText`, bilingual
+  equivalence by `arabic-compare`), then the arabic-editor agent's
+  review, then a second review by a model of the other family
+  (gemini-4-carbon beside a Claude seat); a failed review goes back
+  to the writer, and a text with no passing record is not served.
+  Live chat replies pass the engine checks before they are sent.
+  Modern Standard Arabic; provider screen labels are quoted as the
+  provider's own screen shows them.

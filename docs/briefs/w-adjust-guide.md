@@ -89,6 +89,39 @@ else, and an agent make the change.
   example a .ae registrar with a public help page on DNS records),
   through the flow, both agents real.
 
+## Goal 3: Arabic quality without a human reader (LEDGER 4me)
+
+The owner will not supply a native Arabic reviewer. Make the agents
+own it, in code:
+
+- A function `marketingArabicApproved(...)` (engine or marketing,
+  your call) that runs on a fixed Arabic text with its English
+  source: the engine checks (`marketingCheckArabicText`, the
+  bilingual comparison in packages/engine/src/marketing/
+  arabic-compare.ts), then the arabic-editor agent (skills/
+  arabic-editor) reviews it, then a second reviewer on the other
+  model family (gemini-4-carbon if the editor seat is Claude, and the
+  reverse) reviews it. Each review returns pass or a list of faults
+  with the line; faults go back to the writer (at most 2 rounds,
+  then held). The record (texts, reviewers, models, verdicts, date)
+  is filed beside the text.
+- `marketingSetupGuide` serves Arabic only when its record passes;
+  otherwise it serves English with a plain Arabic line that the
+  Arabic guide is being prepared. Same gate for the plain
+  "what is still wrong" sentences.
+- Run it live on the four guides that exist (Cloudflare, GoDaddy,
+  Tasjeel, AEserver) and on `apps/web/src/messages/ar.json` strings
+  for the checkout and client job pages; fix what it finds; file the
+  records. Live chat replies: engine checks only, before sending.
+- Remove every "needs native review" note it settles; leave none
+  that says a human must read it.
+- Tests and planted faults: unreviewed Arabic not served; a failing
+  second review blocks; a fault list goes back to the writer; record
+  missing means not served.
+- Add `org/ledger-map/4me.json` (same shape as
+  `org/ledger-map/4lt-order-pay.json`) pointing at the tests and lab
+  proofs.
+
 ## Out of scope
 
 The hosting seam in packages/domain-connect/src/hosting-next.ts and
