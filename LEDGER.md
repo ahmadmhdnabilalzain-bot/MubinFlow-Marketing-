@@ -5780,3 +5780,17 @@ The owner's words are in
 - **Owner**: "Generate after review". The website agent generates the
   site-v3 route pictures (about $0.22) once the creative director's
   route review is in, using the routes and prompt wording it keeps.
+
+### 4kc. The creative director judges with Gemini's top model (owner, 16 Dec)
+
+- **Owner**: "change it to gemini top model"; "a model that actually
+  sees visuals and listen to sounds", on the creative director agent.
+- **Decided**: the creative director's judgements (routes, pictures,
+  films, sound) are made by Google's most capable model, Gemini 4
+  Carbon (`gemini-4-carbon`, "our most capable reasoning model", takes
+  text, image, video and audio), through mf-gemini-relay. The model is
+  sent the creative director pack's frameworks, the business read and
+  the work itself (pictures, clips, audio), and its answer is recorded
+  verbatim with its real cost. A Sonnet worker only runs the call and
+  files the answer (4ge still holds for Claude sessions). Price read
+  16 Dec: $4 in, $20 out per million tokens.
