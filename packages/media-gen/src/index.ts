@@ -327,8 +327,12 @@ export {
   pickNb3Size,
 } from "./google-current-image";
 export type {
-  Nb3Options, Thinking as Nb3Thinking,
+  Nb3Made, Nb3Options, Thinking as Nb3Thinking,
 } from "./google-current-image";
+export { nb3Images } from "./google-current-out";
+export type { Nb3Image } from "./google-current-out";
+export { nb3Outputs } from "./google-current-rules";
+export type { Nb3Task } from "./google-current-rules";
 export { VEO_FACTS, veoRefusal } from "./google-current-veo";
 export type { VeoAsk, VeoFacts, VeoId } from "./google-current-veo";
 export {

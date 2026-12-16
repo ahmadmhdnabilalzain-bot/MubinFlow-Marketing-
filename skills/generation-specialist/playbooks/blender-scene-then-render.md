@@ -189,25 +189,37 @@ Two ways, said plainly by what the code can do today.
 
 Read from `google-current-image.ts` on 2026-12-16. Never promise more.
 
-- `generate` sends: the prompt, the ratio and tier from the canvas
-  size, png or jpeg, and the plan's references. It does not set
-  `thinking_level` (the body then sends "minimal", where the page
-  default is medium), `background`, or `task`. So today: no
-  transparent output, no high thinking, no upscale, no layered SVG
-  through the adapter. The body builder (`nb3Body`) can write those
-  fields; no path in `generate` passes them. Asking for them is an
-  adapter change for the lead.
-- A reference with role `mask` is the hard-mask. When one is present
-  the code tags every other picture `base_image`. So a masked call
-  holds one base (or several bases) and the mask; send style and
-  guidance in the prompt words, not as extra roles. Other role names
-  change nothing in the request; the prompt carries the mapping.
-- `svg_layering` with any reference is refused ("a layered svg is made
-  from words alone here"). A layered SVG of a Blender-referenced
-  picture is therefore not possible; do not promise it.
-- Layer decomposition (3 to 6 raster layers): the page lists it; the
-  adapter has no field for it and the request spelling is not found
-  in the pack. Not available through the adapter today.
+- The request carries `thinking` (minimal, medium, high), `background`
+  (auto, transparent, opaque), `task` (`upscale`, `svg_layering`,
+  `layer_split`) and `layers`; `generate` passes them. Without
+  `thinking` the body still sends "minimal" (the page default is
+  medium): ask for `high` on a layer split. A transparent picture is
+  png only. An option the pages do not give for a task is refused with
+  its reason, never dropped: no thinking or background on an upscale,
+  no background on a layered SVG.
+- Masked edit: a reference with role `mask` is the hard mask (png, one
+  only, 2K at most, no `task` with it). The base is the reference with
+  role `base`, else the first other picture, and is the only one
+  tagged `base_image`; further pictures go as untagged references, as
+  the Cloud page states. The sheet cannot yet name the `base` role
+  (`refs.ts`, `sheet.ts`): put the base first.
+- Layer split: `task` `layer_split`, `layers` 3 to 6, one source
+  picture, png, words that name each layer, background unset or auto,
+  a call time limit of 300000 ms. There is no task field on the wire:
+  the page makes it a request of words. The answer's pictures all come
+  back, in order (layer 0, the inpainted background, first), each with
+  its mime type, in `made.images` beside the usual first picture; the
+  estimate counts one picture a layer. Storing every layer is the
+  caller's work: the store path keeps only the first picture today.
+- Layered SVG: `task` `svg_layering` with `layers` (the raster layers
+  asked, each billed as a picture), words alone, 1K or 2K, call time
+  limit 300000 ms; the answer is the svg then its png preview. With a
+  reference picture it is refused: the Interactions spelling is not
+  found (the Cloud page shows it for generateContent only), so a
+  layered SVG of a Blender-referenced picture is not possible; do not
+  promise it.
+- Upscale: `task` `upscale`, 1 to 14 pictures, no words, no ratio, 2K
+  or above; one picture back per input, each counted in the estimate.
 - 4K only when the brief asks in writing, with a call time limit of
   300000 ms; 8K is never picked by the adapter.
 - Every picture carries a SynthID watermark. The announcement also

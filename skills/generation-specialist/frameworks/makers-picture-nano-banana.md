@@ -47,13 +47,23 @@ date. A fact the pages do not state is "not found". Back to
   to 4 characters for resemblance. Video input for image generation is
   supported.
 - Hard mask (v1beta): tag one input `base_image` and add a same-size
-  binary PNG mask. Edits stay inside white; black is kept.
+  binary PNG mask. Edits stay inside white; black is kept. One base and
+  one mask a call; with 2 or more other pictures only the base is
+  tagged, the rest are untagged references (Cloud page, read
+  2026-12-16). 2K at most; no task with it.
 - Alpha: true RGBA PNG only; JPEG with transparent returns 400.
 - Upscale: 1 to 14 images, image only (words give a 400), no ratio;
   sides 16 to 16,384 px, at most 8192x8192. Reaching 8K needs a 2K-class
   input, so go to 2K first from smaller. Each input costs 1,120 tokens.
 - Layer decomposition (3 to 6 layers), object segmentation, depth and
   surface-normal maps, layered SVG (live text plus a flat PNG preview).
+  A layer split has no task field: one source picture, the same ratio,
+  `mime_type` png, background unset or auto, the layers named in the
+  words, thinking high for tight registration; it returns one image per
+  layer, layer 0 the inpainted background, each billed as a picture.
+  A layered SVG (`task` `svg_layering`) is 1K or 2K, single turn, svg
+  then PNG preview. The adapter sends both, and a layered SVG from a
+  picture is refused: the Interactions spelling for it is not found.
 - Every image carries a SynthID watermark.
 
 ## Text and Arabic
