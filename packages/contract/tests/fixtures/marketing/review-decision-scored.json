@@ -230,6 +230,28 @@
           "points": 4.5
         }
       ],
+      "references": [
+        {
+          "company": "Reference company one",
+          "comparison": "Set beside its own page: our hook lands as fast."
+        },
+        {
+          "company": "Reference company two",
+          "comparison": "Lettering weight and pacing sit within its range."
+        },
+        {
+          "company": "Reference company three",
+          "comparison": "Product framing matches its standard of care."
+        },
+        {
+          "company": "Reference company four",
+          "comparison": "Colour finish is as consistent across the set."
+        },
+        {
+          "company": "Reference company five",
+          "comparison": "Sound mix is as clear on a phone speaker."
+        }
+      ],
       "feedersNotScored": [],
       "total": 86.0
     },
