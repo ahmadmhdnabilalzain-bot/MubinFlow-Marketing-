@@ -1,0 +1,31 @@
+// Connecting the client's domain with one link (LEDGER 4mb): discover
+// who holds the DNS and whether Domain Connect works there, build the
+// link the client presses, fall back per provider, gate every change
+// on the recorded grant, and check the live site before closing it.
+// The template in templates/ is not submitted to any provider.
+export { dohLookup } from "./doh";
+export type { Lookup } from "./doh";
+export { PROVIDERS, providerOf } from "./providers";
+export type { Provider, ProviderId } from "./providers";
+export {
+  MARKETING_TEMPLATE, MARKETING_TEMPLATE_FILE,
+} from "./template";
+export type { MarketingTemplate } from "./template";
+export { marketingDiscover } from "./discover";
+export type { DcSettings, Discovery, TemplateState } from "./discover";
+export { marketingCheckReturn, marketingGrantLink } from "./link";
+export type {
+  GrantLink, LinkContext, PendingGrant, ReturnCheck,
+} from "./link";
+export { marketingRoute } from "./route";
+export type { Route, RouteInput } from "./route";
+export {
+  marketingAuthorise, marketingGrantState, marketingOpenGrant,
+  marketingRecordChange, marketingRevoke,
+} from "./grant";
+export type {
+  ChangeRequest, Decision, GrantInput, GrantState,
+} from "./grant";
+export { marketingCloseGrant, marketingSiteCheck } from "./check";
+export type { Closing, SiteCheck, SiteExpect } from "./check";
+export { marketingLiveHttp } from "./http";

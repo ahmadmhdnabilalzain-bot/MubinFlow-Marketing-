@@ -1,0 +1,170 @@
+### node tools/domain-connect.mjs discover thenationalnews.com
+{
+ "zone": "thenationalnews.com",
+ "nameServers": [
+  "ns05.domaincontrol.com",
+  "ns06.domaincontrol.com"
+ ],
+ "provider": "godaddy",
+ "domainConnect": {
+  "offered": true,
+  "settings": {
+   "providerId": "godaddy.com",
+   "urlAPI": "https://domainconnect.api.godaddy.com",
+   "urlSyncUX": "https://dcc.godaddy.com/manage"
+  },
+  "template": "not-onboarded",
+  "note": "the provider offers Domain Connect, but our template is not onboarded there"
+ }
+}
+### node tools/domain-connect.mjs discover noon.com
+{
+ "zone": "noon.com",
+ "nameServers": [
+  "grace.ns.cloudflare.com",
+  "darwin.ns.cloudflare.com"
+ ],
+ "provider": "cloudflare",
+ "domainConnect": {
+  "offered": true,
+  "settings": {
+   "providerId": "cloudflare.com",
+   "urlAPI": "https://api.cloudflare.com/client/v4/dns/domainconnect",
+   "urlSyncUX": "https://dash.cloudflare.com/domainconnect"
+  },
+  "template": "not-onboarded",
+  "note": "the provider offers Domain Connect, but our template is not onboarded there"
+ }
+}
+### node tools/domain-connect.mjs discover tasjeel.ae
+{
+ "zone": "tasjeel.ae",
+ "nameServers": [
+  "kanye.ns.cloudflare.com",
+  "athena.ns.cloudflare.com"
+ ],
+ "provider": "cloudflare",
+ "domainConnect": {
+  "offered": true,
+  "settings": {
+   "providerId": "cloudflare.com",
+   "urlAPI": "https://api.cloudflare.com/client/v4/dns/domainconnect",
+   "urlSyncUX": "https://dash.cloudflare.com/domainconnect"
+  },
+  "template": "not-onboarded",
+  "note": "the provider offers Domain Connect, but our template is not onboarded there"
+ }
+}
+### node tools/domain-connect.mjs discover du.ae
+{
+ "zone": "du.ae",
+ "nameServers": [
+  "dxbns3.duhosting.ae",
+  "dxbns1.duhosting.ae",
+  "dxbns2.duhosting.ae"
+ ],
+ "provider": "other",
+ "domainConnect": {
+  "offered": false,
+  "template": "unknown",
+  "note": "no _domainconnect record on the zone"
+ }
+}
+### node tools/domain-connect.mjs discover bayut.com
+{
+ "zone": "bayut.com",
+ "nameServers": [
+  "ns-458.awsdns-57.com",
+  "ns-1636.awsdns-12.co.uk",
+  "ns-527.awsdns-01.net"
+ ],
+ "provider": "other",
+ "domainConnect": {
+  "offered": false,
+  "template": "unknown",
+  "note": "no _domainconnect record on the zone"
+ }
+}
+### node tools/domain-connect.mjs discover ionos.com
+{
+ "zone": "ionos.com",
+ "nameServers": [
+  "ns-1and1.ui-dns.com",
+  "ns-1and1.ui-dns.biz",
+  "ns-1and1.ui-dns.de"
+ ],
+ "provider": "ionos",
+ "domainConnect": {
+  "offered": true,
+  "settings": {
+   "providerId": "ionos.com",
+   "urlAPI": "https://api.domainconnect.ionos.com",
+   "urlSyncUX": "https://domainconnect.ionos.es/sync"
+  },
+  "template": "not-onboarded",
+  "note": "the provider offers Domain Connect, but our template is not onboarded there"
+ }
+}
+### node tools/domain-connect.mjs link tasjeel.ae --ip 192.0.2.10 --cname site.host.example
+{
+ "method": "scoped-token",
+ "provider": "Cloudflare",
+ "url": "https://dash.cloudflare.com/profile/api-tokens?permissionGroupKeys=%5B%7B%22key%22%3A%22dns%22%2C%22type%22%3A%22edit%22%7D%5D&accountId=*&zoneId=all&name=Website+hosting+%28expires%29",
+ "steps": [
+  "Press the link: Cloudflare opens a token form already filled in with DNS edit only.",
+  "In the form, pick only tasjeel.ae as the zone.",
+  "Set an end date (24 hours is enough), then create the token.",
+  "Paste the token into our secure form, never into the chat."
+ ],
+ "note": "OAuth needs an app we have not registered; the token is the simplest grant until then"
+}
+### node tools/domain-connect.mjs link thenationalnews.com --ip 192.0.2.10 --cname site.host.example
+{
+ "method": "delegate-invite",
+ "provider": "GoDaddy",
+ "steps": [
+  "Sign in to GoDaddy yourself and open its account sharing (delegate or team access) page.",
+  "Invite operations@example.invalid with access to this domain's DNS only.",
+  "Set an end date if the page allows one.",
+  "Tell us in the chat when it is sent."
+ ],
+ "note": "wording to be re-read at the provider before the first use"
+}
+### node lab/w-domain-connect/apply-link.mjs  (built, never opened)
+https://dcc.godaddy.com/manage/v2/domainTemplates/providers/mubinflow.ae/services/site-host/apply?domain=thenationalnews.com&host=www&redirect_uri=https%3A%2F%2Fapp.mubinflow.ae%2Fdomain%2Fback&state=46bac6f05d08667cafadb94326e8b324&ip=192.0.2.10&cname=site.host.example
+state expires 2026-12-16T23:34:23.006Z
+### node tools/domain-connect.mjs check du.ae --a 94.206.168.161
+{
+  "domain": "du.ae",
+  "at": "2026-12-16T22:34:24.476Z",
+  "mode": "answers-only",
+  "https": true,
+  "pages": [
+    {
+      "path": "/",
+      "status": 200
+    }
+  ],
+  "dnsPointsAtHost": true,
+  "passed": true,
+  "problems": []
+}
+### node tools/domain-connect.mjs check tasjeel.ae --a 192.0.2.10   (wrong on purpose: must fail)
+{
+  "domain": "tasjeel.ae",
+  "at": "2026-12-16T22:34:32.012Z",
+  "mode": "answers-only",
+  "https": false,
+  "pages": [
+    {
+      "path": "/",
+      "status": 403
+    }
+  ],
+  "dnsPointsAtHost": false,
+  "passed": false,
+  "problems": [
+    "A tasjeel.ae gives 172.66.43.120, 172.66.40.136, not 192.0.2.10",
+    "HTTPS did not answer 200 on every path"
+  ]
+}
