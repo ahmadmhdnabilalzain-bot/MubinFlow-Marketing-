@@ -22,12 +22,13 @@
   {
     "id": "4gv",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
-      "tools/landed-web-w1.test.mjs",
-      "packages/site-check/src/bar/checks.mjs"
+      "packages/site-check/src/bar/checks.mjs",
+      "tools/site-bar-check.test.mjs",
+      "tools/landed-web-w1.test.mjs"
     ],
-    "fix": "Add a reduced-motion/static-fallback check to site_check"
+    "fix": "None needed"
   },
   {
     "id": "4gw",
@@ -421,12 +422,14 @@
   {
     "id": "4in",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
       "packages/site-check/src/bar/checks.mjs",
-      "tools/site-bar-check.test.mjs"
+      "packages/site-check/src/bar/index.mjs",
+      "tools/site-bar-check.test.mjs",
+      "tools/site-bar-check-page.test.mjs"
     ],
-    "fix": "site_check: fail a brand page with no canvas"
+    "fix": "None needed"
   },
   {
     "id": "4io",
@@ -456,9 +459,10 @@
     "evidence": [
       "skills/web-developer/library/bar/showcase-study.md",
       "skills/web-developer/checklists/minimum-bar.md",
-      "tools/site-bar-check.test.mjs"
+      "tools/site-bar-check.test.mjs",
+      "packages/site-check/src/bar/index.mjs"
     ],
-    "fix": "Make the cold-review score a gate on website-build"
+    "fix": "Wire buildGateProblems into the website-build gate"
   },
   {
     "id": "4ir",
@@ -601,12 +605,14 @@
   {
     "id": "4jg",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
-      "packages/site-workspace/tests/allowlist.test.ts",
-      "skills/web-developer/checklists/master-guide.md"
+      "packages/site-check/src/bar/checks.mjs",
+      "tools/site-bar-check.test.mjs",
+      "tools/site-bar-check-page.test.mjs",
+      "skills/web-developer/checklists/minimum-bar.md"
     ],
-    "fix": "site_check: pure black/white, preloader and cursor checks"
+    "fix": "None needed"
   },
   {
     "id": "4jh",
