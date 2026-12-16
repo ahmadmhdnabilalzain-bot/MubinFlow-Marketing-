@@ -102,6 +102,13 @@ test('a package no flow code reaches does not make a function wired', () => {
   assert.deepEqual(probeProblems(pkgTree(true), probe, {}), []);
 });
 
+test('a re-export list over several lines is not a use', () => {
+  const root = tree(GOOD, USES, false);
+  fs.writeFileSync(path.join(root, 'tools/barrel.mjs'),
+    "export {\n  other,\n  gateProblems,\n} from '../lib/a.mjs';\n");
+  assert.match(probeProblems(root, probe, {})[0], /no code of the flow/);
+});
+
 test('exports are found in lists, types and consts', () => {
   assert.ok(exportsName('export const A = 1;', 'A'));
   assert.ok(exportsName('export { x as B, C };', 'C'));

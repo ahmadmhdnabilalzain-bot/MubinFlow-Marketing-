@@ -44,8 +44,8 @@ o += `
 - pictures-prompts proves the plan checker, not that agents write plans.
 - row probes are proved by tools/flow-rows.test.mjs, which asserts each row.
 - agents of client-only nodes (pay, hosting) are not read from code: red.
-- 4lp and the council: built and called by the council step (visual-flow-council);
-  seats come from a members module the caller passes; none is fixed in code.
+- 4lp and the council: built, called by tools/lib/visual-flow-council.mjs;
+  the seats are read by running marketingCouncilMembers (lib/flow-seats.mjs).
 - 4mb: domain-connect is built and tested, but only its own command line
   calls it; no flow code does, so it is red. Guides, client steps: no code.
 `;

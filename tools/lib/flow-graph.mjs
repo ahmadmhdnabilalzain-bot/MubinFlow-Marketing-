@@ -56,10 +56,12 @@ function agentsFor(node, ctx) {
       if (r) roles.add(r);
     }
   }
+  const seats = node.seats === true ? ctx.seats?.seats ?? [] : [];
   const actors = [...new Set([...(step?.actors ?? []), ...(node.actors
     ?? []), ...approvers.filter((r) => CLIENT_SIDE.includes(r))])];
-  return { actors, agents: [...roles].sort().map((role) => ({ role,
-    model: modelOf(ctx.root, role) })) };
+  return { actors, agents: [...[...roles].sort().map((role) => ({ role,
+    model: modelOf(ctx.root, role) })), ...seats.map((x) => ({
+    role: `council seat ${x.id}`, model: x.model }))] };
 }
 
 /** The graph: nodes with agents, artifacts and proof; edges with
@@ -70,6 +72,11 @@ export function buildGraph(root, ctx0) {
     const who = n.kind === 'approval' ? { actors: [], agents: [] }
       : agentsFor(n, ctx);
     const proof = proofOf(n.reqs ?? [], ctx);
+    if (n.seats === true && ctx.seats?.error) {
+      proof.push({ id: 'seats', ledger: '4ly', proven: false, probes: [],
+        text: 'the council seats are read from code',
+        gap: `the council seats cannot be read: ${ctx.seats.error}` });
+    }
     if (['step', 'decision'].includes(n.kind) && who.agents.length === 0) {
       proof.push({ id: 'agents', ledger: '4lx', proven: false,
         text: 'every agent of the node is read from code', probes: [],
@@ -80,6 +87,7 @@ export function buildGraph(root, ctx0) {
       ...(n.step ? { step: n.step } : {}),
       ...(n.col ? { col: n.col } : {}),
       ...(n.beside ? { beside: n.beside } : {}),
+      ...(n.seats ? { seats: true } : {}),
       actors: who.actors,
       artifacts: n.artifacts ?? (ctx.steps.find((s) => s.id === n.step)
         ?.artifacts.map((a) => a.id) ?? []),

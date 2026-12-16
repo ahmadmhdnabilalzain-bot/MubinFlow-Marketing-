@@ -50,7 +50,8 @@ export const GREQS = [
     'packages/domain-connect/tests/grant.test.ts')] },
   { id: 'verify-loop', ledger: '4mb', text: 'records or site wrong: the ' +
     'client is told what is wrong and does the step again',
-  gap: '4mb: nothing sends the findings back to the client yet' },
+  probes: [fn('packages/domain-connect/src/plain.ts',
+    'marketingPlainProblems', 'packages/domain-connect/tests/plain.test.ts')] },
   { id: 'ok-brief-client', ledger: '4lm 1', text: 'the client confirms ' +
     'the brief', probes: [fn(INTAKE, 'signedIntakeProblems', INTAKET)] },
   { id: 'ok-brief-reviewer', ledger: '4lq', text: 'the reviewer\'s ' +

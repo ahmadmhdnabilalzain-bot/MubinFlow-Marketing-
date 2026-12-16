@@ -5,10 +5,21 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
+const texts = new Map();
+
+/** A file's text, read once per run; null when it is not a file. */
 const read = (root, f) => {
   const p = path.join(root, f);
-  return fs.existsSync(p) && fs.statSync(p).isFile()
-    ? fs.readFileSync(p, 'utf8') : null;
+  if (!texts.has(p)) {
+    texts.set(p, fs.existsSync(p) && fs.statSync(p).isFile()
+      ? fs.readFileSync(p, 'utf8') : null);
+  }
+  return texts.get(p);
+};
+
+/** Forget what was read (a test that changes files under a root). */
+export const forgetFiles = () => {
+  texts.clear(); cache.clear(); consumedMemo.clear(); codeOf.clear();
 };
 
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -24,8 +35,8 @@ export function exportsName(text, name) {
   return decl.test(text) || list.test(text);
 }
 
-const SKIP = new Set(['node_modules', 'tests', 'dist', '.next', 'lab']);
 const cache = new Map();
+const SKIP = new Set(['node_modules', 'tests', 'dist', '.next', 'lab']);
 
 /** The source files of the flow: tools, packages and apps, no tests. */
 function sources(root) {
@@ -48,7 +59,21 @@ function sources(root) {
 }
 
 const NOT_CODE = /^\s*(import|export\s*(\*|type)?\s*[{*]|\/\/|\*|\/\*)/;
-const codeLines = (t) => t.split('\n').filter((l) => !NOT_CODE.test(l));
+const FROM = /\bfrom\s*["'][^"']+["'];?/;
+const MODULE_LISTS = new RegExp(
+  `(^|\\n)\\s*(import|export)\\s[^;]*?${FROM.source}`, 'g');
+const EXPORT_LISTS = /(^|\n)\s*export\s*(type\s*)?\{[^}]*\};?/g;
+
+/** The lines of code: no import, re-export list (even over several
+ * lines), comment. */
+const codeOf = new Map();
+const codeLines = (t) => {
+  if (!codeOf.has(t)) {
+    codeOf.set(t, t.replace(MODULE_LISTS, '\n').replace(EXPORT_LISTS, '\n')
+      .split('\n').filter((l) => !NOT_CODE.test(l)).join('\n'));
+  }
+  return codeOf.get(t);
+};
 
 /** The source files, apart from its own, that use a probe's export
  * in code (not in an import, a re-export or a comment). */
@@ -64,7 +89,16 @@ const isRoot = (f) => f.startsWith('tools/') || f.startsWith('apps/');
  * the package names it (by package name or folder) and is itself
  * reached: a tool or an app, or code of a package that is. A tool
  * written only to run one package is not the flow. */
-function consumed(root, files, pkg, seen = new Set()) {
+const consumedMemo = new Map();
+
+function consumed(root, files, pkg, seen) {
+  if (seen === undefined) {
+    const k = `${root}\0${pkg}`;
+    if (!consumedMemo.has(k)) {
+      consumedMemo.set(k, consumed(root, files, pkg, new Set()));
+    }
+    return consumedMemo.get(k);
+  }
   if (seen.has(pkg)) return false;
   seen.add(pkg);
   const pj = read(root, `${pkg}/package.json`);
@@ -89,11 +123,13 @@ export function usedBy(root, p) {
     'tools/lib/flow-') && !/(^|\/)cli\.(ts|mjs)$/.test(f));
   // a name re-exported under another (`fn as alias`) is used by the alias
   const alias = new RegExp(`\\b${esc(p.fn)}\\s+as\\s+(\\w+)`, 'g');
-  const names = [p.fn, ...files.flatMap((f) => [...(read(root, f) ?? '')
+  const withFn = files.filter((f) => (read(root, f) ?? '').includes(p.fn));
+  const names = [p.fn, ...withFn.flatMap((f) => [...(read(root, f) ?? '')
     .matchAll(alias)].map((m) => m[1]))];
   const w = new RegExp(`\\b(${names.map(esc).join('|')})\\b`);
-  const hit = (f) => codeLines(read(root, f) ?? '').filter((l) =>
-    w.test(l)).length;
+  const hit = (f) => (names.some((n) => (read(root, f) ?? '').includes(n))
+    ? codeLines(read(root, f) ?? '').split('\n').filter((l) =>
+      w.test(l)).length : 0);
   const others = files.filter((f) => f !== p.file && hit(f) > 0
     && reached(root, files, f));
   if (others.length > 0 || hit(p.file) < 2) return others;

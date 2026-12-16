@@ -39,8 +39,9 @@ export const NODES = [
     agents: [INTAKE_FIELDS.reviewer], reqs: ['enough-decision'] }),
   n('strategy', 'Strategy, brand and direction', { step:
     'strategy-chain', reqs: ['chain-signed'] }),
-  n('council', 'Council on different models', { step: 'council',
-    reqs: ['council-mix', 'council-run', 'council-knowledge'] }),
+  n('council', 'Council on different models', { step: 'council', seats: true,
+    reqs: ['council-mix', 'council-run', 'council-seats',
+      'council-knowledge'] }),
   n('concepts', 'Five concepts, drafted fast', { step: 'concepts',
     reqs: ['concepts-five', 'concepts-time'] }),
   n('pictures', 'Prompts and the five pictures', { step: 'pictures',

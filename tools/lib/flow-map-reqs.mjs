@@ -99,6 +99,11 @@ export const REQS = {
       'one call per member on its own model, held to the time limit',
     probes: [fn(`${MK}council-run.ts`, 'marketingRunCouncil',
       `${MT}council.test.ts`)] },
+    { id: 'council-seats', ledger: '4ly', text: 'the seats are a Gemini ' +
+      'creative director and two Sonnet agents, none cheap',
+    probes: [fn('packages/runner/src/council-members.ts',
+      'marketingCouncilMembers',
+      'packages/runner/tests/council-members.test.ts')] },
     { id: 'council-knowledge', ledger: '4lp', text: 'every member ' +
       'carries the shared website pack and the core do\'s and don\'ts',
     probes: [{ pack: 'website-guide', test: 'tools/flow-map.test.mjs' },
@@ -201,15 +206,18 @@ export const REQS = {
     { id: 'guide-have', ledger: '4mb', text: 'the provider is found from ' +
       'the domain\'s name servers and the route and steps are chosen ' +
       'for it', probes: [fn(`${DC}src/discover.ts`, 'marketingDiscover',
-      `${DC}tests/discover.test.ts`), fn(`${DC}src/route.ts`,
-      'marketingRoute', `${DC}tests/route.test.ts`)] },
+      `${DC}tests/discover.test.ts`), fn(`${DC}src/guide.ts`,
+      'marketingGuideByNameServers', `${DC}tests/guide.test.ts`),
+    fn(`${DC}src/route.ts`, 'marketingRoute',
+      `${DC}tests/route.test.ts`)] },
     { id: 'guide-build', ledger: '4mb', text: 'a provider with no guide ' +
       'gets one built from its help pages, checked and kept',
     gap: '4mb: no code builds, checks or keeps a provider guide yet' },
     { id: 'host-guide', ledger: '4mb', text: 'until providers approve us, ' +
       'the client gets that provider\'s guide (English and Arabic, ' +
-      'their exact records, a picture per step)',
-    gap: '4mb: no code produces or sends a provider set-up guide yet' },
+      'their exact records, a picture per step)', probes: [fn(
+      `${DC}src/guide.ts`, 'marketingSetupGuide',
+      `${DC}tests/guide.test.ts`)] },
     { id: 'host-steps', ledger: '4mb', text: 'the client does the steps ' +
       'and says when done', gap: '4mb: no code records the client\'s ' +
       'set-up steps or their completion' },

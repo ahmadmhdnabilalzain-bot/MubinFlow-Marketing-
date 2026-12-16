@@ -12,6 +12,7 @@ import { PICTURE_STEPS, PICTURE_APPROVER } from './lib/step-loop.mjs';
 import { STEPS, WEBSITE_GUIDE } from './lib/flow-map-spec.mjs';
 import { REQS } from './lib/flow-map-reqs.mjs';
 import { buildGraph } from './lib/flow-graph.mjs';
+import { councilSeats } from './lib/flow-seats.mjs';
 import { requirementInfo } from './lib/flow-map-probe.mjs';
 import { roleInfo, modelOf, carriesGuide } from './lib/flow-map-roles.mjs';
 import { mapProblems, staleProblems } from './lib/flow-map-check.mjs';
@@ -169,7 +170,8 @@ export function buildFlowMap(root = HERE) {
   return { flow: 'website', source: 'LEDGER 4lm, 4lo, 4lu, 4ln',
     note: 'text over 48 characters is a list of lines',
     steps, graph: buildGraph(root, { steps, life: ctx.life,
-      arts: ctx.arts, extra: ctx.extra }), roles, packs: sorted(cache.packs),
+      arts: ctx.arts, extra: ctx.extra,
+      seats: councilSeats(root) }), roles, packs: sorted(cache.packs),
     gaps: [...gapsOf(steps), ...packGaps(cache.packs),
       ...guideGaps(roles)] };
 }

@@ -811,6 +811,27 @@
           ]
         },
         {
+          "id": "council-seats",
+          "ledger": "4ly",
+          "text": [
+            "the seats are a Gemini creative director and two",
+            "Sonnet agents, none cheap"
+          ],
+          "proven": true,
+          "probes": [
+            {
+              "file": "packages/runner/src/council-members.ts",
+              "fn": "marketingCouncilMembers",
+              "test": "packages/runner/tests/council-members.test.ts",
+              "label": [
+                "packages/runner/src/council-members.ts",
+                "marketingCouncilMembers"
+              ],
+              "problems": []
+            }
+          ]
+        },
+        {
           "id": "council-knowledge",
           "ledger": "4lp",
           "text": [
@@ -2075,15 +2096,26 @@
             "a way to connect and host on Cloudflare, a UAE",
             "registrar, GoDaddy or other"
           ],
-          "proven": true,
+          "proven": false,
           "probes": [
             {
               "file": "packages/site-deploy/src/connect.ts",
               "fn": "connectPath",
               "test": "packages/site-deploy/tests/connect.test.ts",
               "label": "packages/site-deploy/src/connect.ts connectPath",
-              "problems": []
+              "problems": [
+                [
+                  "packages/site-deploy/src/connect.ts connectPath:",
+                  "no code of the flow calls it, only tests"
+                ]
+              ]
             }
+          ],
+          "gap": [
+            "a way to connect and host on Cloudflare, a UAE",
+            "registrar, GoDaddy or other:",
+            "packages/site-deploy/src/connect.ts connectPath:",
+            "no code of the flow calls it, only tests"
           ]
         },
         {
@@ -2212,6 +2244,16 @@
               ]
             },
             {
+              "file": "packages/domain-connect/src/guide.ts",
+              "fn": "marketingGuideByNameServers",
+              "test": "packages/domain-connect/tests/guide.test.ts",
+              "label": [
+                "packages/domain-connect/src/guide.ts",
+                "marketingGuideByNameServers"
+              ],
+              "problems": []
+            },
+            {
               "file": "packages/domain-connect/src/route.ts",
               "fn": "marketingRoute",
               "test": "packages/domain-connect/tests/route.test.ts",
@@ -2261,10 +2303,31 @@
             "exact records, a picture per step)"
           ],
           "proven": false,
-          "probes": [],
+          "probes": [
+            {
+              "file": "packages/domain-connect/src/guide.ts",
+              "fn": "marketingSetupGuide",
+              "test": "packages/domain-connect/tests/guide.test.ts",
+              "label": [
+                "packages/domain-connect/src/guide.ts",
+                "marketingSetupGuide"
+              ],
+              "problems": [
+                [
+                  "packages/domain-connect/src/guide.ts",
+                  "marketingSetupGuide: no code of the flow calls",
+                  "it, only tests"
+                ]
+              ]
+            }
+          ],
           "gap": [
-            "4mb: no code produces or sends a provider set-up",
-            "guide yet"
+            "until providers approve us, the client gets that",
+            "provider's guide (English and Arabic, their",
+            "exact records, a picture per step):",
+            "packages/domain-connect/src/guide.ts",
+            "marketingSetupGuide: no code of the flow calls",
+            "it, only tests"
           ]
         },
         {
@@ -3301,6 +3364,7 @@
         "kind": "step",
         "label": "Council on different models",
         "step": "council",
+        "seats": true,
         "actors": [],
         "artifacts": [
           "council-record"
@@ -3316,6 +3380,18 @@
           },
           {
             "role": "quality-reviewer",
+            "model": "claude-sonnet-5-5"
+          },
+          {
+            "role": "council seat gemini-creative-director",
+            "model": "gemini-4-carbon"
+          },
+          {
+            "role": "council seat claude-sonnet",
+            "model": "claude-sonnet-5-5"
+          },
+          {
+            "role": "council seat claude-sonnet-web",
             "model": "claude-sonnet-5-5"
           }
         ],
@@ -3367,6 +3443,25 @@
                   "packages/marketing/tests/marketing/",
                   "council.test.ts"
                 ],
+                "problems": []
+              }
+            ]
+          },
+          {
+            "id": "council-seats",
+            "ledger": "4ly",
+            "text": [
+              "the seats are a Gemini creative director and two",
+              "Sonnet agents, none cheap"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": [
+                  "packages/runner/src/council-members.ts",
+                  "marketingCouncilMembers"
+                ],
+                "test": "packages/runner/tests/council-members.test.ts",
                 "problems": []
               }
             ]
@@ -3961,13 +4056,24 @@
               "a way to connect and host on Cloudflare, a UAE",
               "registrar, GoDaddy or other"
             ],
-            "proven": true,
+            "proven": false,
             "probes": [
               {
                 "label": "packages/site-deploy/src/connect.ts connectPath",
                 "test": "packages/site-deploy/tests/connect.test.ts",
-                "problems": []
+                "problems": [
+                  [
+                    "packages/site-deploy/src/connect.ts connectPath:",
+                    "no code of the flow calls it, only tests"
+                  ]
+                ]
               }
+            ],
+            "gap": [
+              "a way to connect and host on Cloudflare, a UAE",
+              "registrar, GoDaddy or other:",
+              "packages/site-deploy/src/connect.ts connectPath:",
+              "no code of the flow calls it, only tests"
             ]
           },
           {
@@ -4013,6 +4119,14 @@
                     "only tests"
                   ]
                 ]
+              },
+              {
+                "label": [
+                  "packages/domain-connect/src/guide.ts",
+                  "marketingGuideByNameServers"
+                ],
+                "test": "packages/domain-connect/tests/guide.test.ts",
+                "problems": []
               },
               {
                 "label": [
@@ -4105,10 +4219,29 @@
               "exact records, a picture per step)"
             ],
             "proven": false,
-            "probes": [],
+            "probes": [
+              {
+                "label": [
+                  "packages/domain-connect/src/guide.ts",
+                  "marketingSetupGuide"
+                ],
+                "test": "packages/domain-connect/tests/guide.test.ts",
+                "problems": [
+                  [
+                    "packages/domain-connect/src/guide.ts",
+                    "marketingSetupGuide: no code of the flow calls",
+                    "it, only tests"
+                  ]
+                ]
+              }
+            ],
             "gap": [
-              "4mb: no code produces or sends a provider set-up",
-              "guide yet"
+              "until providers approve us, the client gets that",
+              "provider's guide (English and Arabic, their",
+              "exact records, a picture per step):",
+              "packages/domain-connect/src/guide.ts",
+              "marketingSetupGuide: no code of the flow calls",
+              "it, only tests"
             ]
           },
           {
@@ -5392,6 +5525,14 @@
               },
               {
                 "label": [
+                  "packages/domain-connect/src/guide.ts",
+                  "marketingGuideByNameServers"
+                ],
+                "test": "packages/domain-connect/tests/guide.test.ts",
+                "problems": []
+              },
+              {
+                "label": [
                   "packages/domain-connect/src/route.ts",
                   "marketingRoute"
                 ],
@@ -5450,6 +5591,14 @@
                     "only tests"
                   ]
                 ]
+              },
+              {
+                "label": [
+                  "packages/domain-connect/src/guide.ts",
+                  "marketingGuideByNameServers"
+                ],
+                "test": "packages/domain-connect/tests/guide.test.ts",
+                "problems": []
               },
               {
                 "label": [
@@ -5543,10 +5692,28 @@
               "is wrong and does the step again"
             ],
             "proven": false,
-            "probes": [],
+            "probes": [
+              {
+                "label": [
+                  "packages/domain-connect/src/plain.ts",
+                  "marketingPlainProblems"
+                ],
+                "test": "packages/domain-connect/tests/plain.test.ts",
+                "problems": [
+                  [
+                    "packages/domain-connect/src/plain.ts",
+                    "marketingPlainProblems: no code of the flow",
+                    "calls it, only tests"
+                  ]
+                ]
+              }
+            ],
             "gap": [
-              "4mb: nothing sends the findings back to the",
-              "client yet"
+              "records or site wrong: the client is told what",
+              "is wrong and does the step again:",
+              "packages/domain-connect/src/plain.ts",
+              "marketingPlainProblems: no code of the flow",
+              "calls it, only tests"
             ]
           }
         ],
@@ -6955,6 +7122,17 @@
     },
     {
       "step": "hosting",
+      "requirement": "hosting-connect",
+      "ledger": "4lo",
+      "gap": [
+        "a way to connect and host on Cloudflare, a UAE",
+        "registrar, GoDaddy or other:",
+        "packages/site-deploy/src/connect.ts connectPath:",
+        "no code of the flow calls it, only tests"
+      ]
+    },
+    {
+      "step": "hosting",
       "requirement": "host-grant",
       "ledger": "4mb",
       "gap": [
@@ -7009,8 +7187,12 @@
       "requirement": "host-guide",
       "ledger": "4mb",
       "gap": [
-        "4mb: no code produces or sends a provider set-up",
-        "guide yet"
+        "until providers approve us, the client gets that",
+        "provider's guide (English and Arabic, their",
+        "exact records, a picture per step):",
+        "packages/domain-connect/src/guide.ts",
+        "marketingSetupGuide: no code of the flow calls",
+        "it, only tests"
       ]
     },
     {

@@ -65,6 +65,8 @@ Models come from org/runtime.json. I read each BUILT probe by hand.
   - packages/contract/src/marketing-art-council-record.ts:MarketingCouncilRecord:packages/contract/tests/marketing-art-council-record.test.ts
 - BUILT [4lm 3] code runs the council: one call per member on its own model, held to the time limit
   - packages/marketing/src/marketing/services/council-run.ts:marketingRunCouncil:packages/marketing/tests/marketing/council.test.ts
+- BUILT [4ly] the seats are a Gemini creative director and two Sonnet agents, none cheap
+  - packages/runner/src/council-members.ts:marketingCouncilMembers:packages/runner/tests/council-members.test.ts
 - BUILT [4lp] every member carries the shared website pack and the core do's and don'ts
   - pack:skills/website-guide:tools/flow-map.test.mjs
   - packages/runner/src/council-core.ts:marketingReadCouncilCore:packages/runner/tests/council-core.test.ts
@@ -130,8 +132,8 @@ Models come from org/runtime.json. I read each BUILT probe by hand.
 
 - BUILT [4lo] where the site is hosted is asked and recorded on the job
   - packages/marketing/src/marketing/services/job-launch.ts:marketingRecordHosting:packages/marketing/tests/marketing/job-launch.test.ts
-- BUILT [4lo] a way to connect and host on Cloudflare, a UAE registrar, GoDaddy or other
-  - packages/site-deploy/src/connect.ts:connectPath:packages/site-deploy/tests/connect.test.ts
+- MISSING [4lo] a way to connect and host on Cloudflare, a UAE registrar, GoDaddy or other
+  - why: a way to connect and host on Cloudflare, a UAE registrar, GoDaddy or other: packages/site-deploy/src/connect.ts connectPath: no code of the flow calls it, only tests
 - MISSING [4mb] the client presses one link and grants access (Domain Connect, OAuth, scoped token, invite or manual steps), with a scope and an expiry
   - why: the client presses one link and grants access (Domain Connect, OAuth, scoped token, invite or manual steps), with a scope and an expiry: packages/domain-connect/src/link.ts marketingGrantLink: no code of the flow calls it, only tests; packages/domain-connect/src/grant.ts marketingOpenGrant: no code of the flow calls it, only tests
 - MISSING [4mb] the agent changes DNS and hosting only through an active grant, every change logged
@@ -141,7 +143,7 @@ Models come from org/runtime.json. I read each BUILT probe by hand.
 - MISSING [4mb] a provider with no guide gets one built from its help pages, checked and kept
   - why: 4mb: no code builds, checks or keeps a provider guide yet
 - MISSING [4mb] until providers approve us, the client gets that provider's guide (English and Arabic, their exact records, a picture per step)
-  - why: 4mb: no code produces or sends a provider set-up guide yet
+  - why: until providers approve us, the client gets that provider's guide (English and Arabic, their exact records, a picture per step): packages/domain-connect/src/guide.ts marketingSetupGuide: no code of the flow calls it, only tests
 - MISSING [4mb] the client does the steps and says when done
   - why: 4mb: no code records the client's set-up steps or their completion
 - BUILT [4mb] the agent checks the DNS records and the live site and says what is wrong
@@ -173,7 +175,7 @@ Models come from org/runtime.json. I read each BUILT probe by hand.
 
 - step start: signup-service, agents
 - step pay: agents
-- step hosting: agents
+- step hosting: hosting-connect, agents
 - decision guide-have: guide-have, agents
 - step guide-build: guide-build, agents
 - step host-guide: host-guide, agents
@@ -194,7 +196,7 @@ Models come from org/runtime.json. I read each BUILT probe by hand.
 - pictures-prompts proves the plan checker, not that agents write plans.
 - row probes are proved by tools/flow-rows.test.mjs, which asserts each row.
 - agents of client-only nodes (pay, hosting) are not read from code: red.
-- 4lp and the council: built and called by the council step (visual-flow-council);
-  seats come from a members module the caller passes; none is fixed in code.
+- 4lp and the council: built, called by tools/lib/visual-flow-council.mjs;
+  the seats are read by running marketingCouncilMembers (lib/flow-seats.mjs).
 - 4mb: domain-connect is built and tested, but only its own command line
   calls it; no flow code does, so it is red. Guides, client steps: no code.
