@@ -8,7 +8,7 @@ managing director's seat, shown as host queue `operator`.
 `In product: no` is the agency's own sales, staffing, tooling and
 billing, which the product does not do.
 
-Part 1 of 8.
+Part 1 of 9.
 
 ## Action classes
 

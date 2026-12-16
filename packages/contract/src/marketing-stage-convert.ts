@@ -47,6 +47,17 @@ import {
 // landing-page-spec, landing-page-build, qa-report, lifecycle-map,
 // email-campaign.
 /** Artifact id -> its entry (schema, sections, header) for this stage. */
+import {
+  MARKETING_WEBSITE_BUILD_HEADER,
+  MARKETING_WEBSITE_BUILD_SECTIONS,
+  MarketingWebsiteBuild,
+} from "./marketing-art-website-build";
+import {
+  MARKETING_WEBSITE_LAUNCH_HEADER,
+  MARKETING_WEBSITE_LAUNCH_SECTIONS,
+  MarketingWebsiteLaunch,
+} from "./marketing-art-website-launch";
+
 export const MARKETING_STAGE_CONVERT = {
   "lifecycle-map": {
     schema: MarketingLifecycleMap,
@@ -92,5 +103,15 @@ export const MARKETING_STAGE_CONVERT = {
     schema: MarketingQaReport,
     sections: MARKETING_QA_REPORT_SECTIONS,
     header: MARKETING_QA_REPORT_HEADER,
+  },
+  "website-build": {
+    schema: MarketingWebsiteBuild,
+    sections: MARKETING_WEBSITE_BUILD_SECTIONS,
+    header: MARKETING_WEBSITE_BUILD_HEADER,
+  },
+  "website-launch": {
+    schema: MarketingWebsiteLaunch,
+    sections: MARKETING_WEBSITE_LAUNCH_SECTIONS,
+    header: MARKETING_WEBSITE_LAUNCH_HEADER,
   },
 } as const satisfies Partial<Record<MarketingArtifactId, MarketingEntry>>;

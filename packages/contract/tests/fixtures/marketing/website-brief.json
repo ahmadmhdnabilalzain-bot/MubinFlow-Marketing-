@@ -1,0 +1,252 @@
+{
+  "_from": "skills/account-manager/examples/najma-website-brief.md",
+  "envelope": {
+    "artifact": "website-brief",
+    "client": "Najma Dental Clinic (fictional)",
+    "version": 1,
+    "date": "2026-12-14",
+    "author": "account-manager",
+    "status": "signed-off",
+    "builtFrom": [
+      {
+        "artifact": "assessment-website",
+        "version": 1
+      },
+      {
+        "artifact": "client-brief",
+        "version": 1
+      },
+      {
+        "artifact": "marketing-strategy",
+        "version": 1
+      }
+    ],
+    "reviews": [
+      {
+        "by": "marketing-strategist",
+        "verdict": "agree",
+        "date": "2026-12-15",
+        "note": "The goals follow the business read."
+      }
+    ],
+    "signOff": {
+      "by": "operations-manager",
+      "date": "2026-12-16"
+    },
+    "openItems": [
+      {
+        "item": "Baseline of monthly bookings",
+        "owner": "marketing-analyst",
+        "due": "2026-12-20"
+      },
+      {
+        "item": "Team photos and licence numbers",
+        "owner": {
+          "person": "Dr Huda, clinic director"
+        },
+        "due": "2026-12-22"
+      },
+      {
+        "item": "Eight patient reviews with permission",
+        "owner": {
+          "person": "Hessa, front desk lead"
+        },
+        "due": "2026-12-28"
+      },
+      {
+        "item": "Risk: appointment system link not confirmed",
+        "owner": "web-developer",
+        "due": "2026-12-21"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "marketing-strategist",
+        "next": "Note the brief against the strategy",
+        "by": "2026-12-17"
+      },
+      {
+        "to": "creative-director",
+        "next": "Build the concept from goals and page map",
+        "by": "2026-12-21"
+      },
+      {
+        "to": "web-developer",
+        "next": "Confirm the appointment system link",
+        "by": "2026-12-21"
+      },
+      {
+        "to": "seo-specialist",
+        "next": "Read the page map for search intent",
+        "by": "2026-12-21"
+      },
+      {
+        "to": "cro-specialist",
+        "next": "Read the goals and the one action per page",
+        "by": "2026-12-21"
+      }
+    ]
+  },
+  "body": {
+    "goals": [
+      {
+        "goal": {
+          "$lines": [
+            "Online booking requests: the site takes bookings by",
+            "form and WhatsApp."
+          ]
+        },
+        "measure": "booking requests a month",
+        "target": {
+          "value": 60,
+          "unit": "count"
+        },
+        "baseline": {
+          "notKnown": {
+            "$lines": [
+              "the old site has no tracking; marketing-analyst",
+              "reads the phone log by 2026-12-20"
+            ]
+          }
+        },
+        "primary": true
+      },
+      {
+        "goal": {
+          "$lines": [
+            "Trust: a visitor sees the dentists and their",
+            "licences."
+          ]
+        },
+        "measure": "share of visitors who open the team page",
+        "target": {
+          "value": 25,
+          "unit": "percent"
+        },
+        "baseline": {
+          "notKnown": "no analytics today; set after the first month"
+        },
+        "primary": false
+      }
+    ],
+    "pages": [
+      {
+        "name": "Home",
+        "purpose": "say what the clinic does and where",
+        "action": "book a visit",
+        "priority": "must"
+      },
+      {
+        "name": "Services",
+        "purpose": "each treatment in plain words",
+        "action": "book that treatment",
+        "priority": "must"
+      },
+      {
+        "name": "Team",
+        "purpose": "the dentists and their licences",
+        "action": "book with a named dentist",
+        "priority": "must"
+      },
+      {
+        "name": "Prices and insurance",
+        "purpose": "what is covered",
+        "action": "send a question",
+        "priority": "should"
+      },
+      {
+        "name": "Contact and map",
+        "purpose": "Dubai Healthcare City address, hours",
+        "action": "WhatsApp",
+        "priority": "must"
+      },
+      {
+        "name": "Blog",
+        "purpose": "patient guides",
+        "action": "read one more",
+        "priority": "later"
+      }
+    ],
+    "audienceAndProof": {
+      "audiences": [
+        {
+          "who": "Families in Dubai, parents aged 30 to 45",
+          "need": "a Saturday slot",
+          "device": "phone"
+        },
+        {
+          "who": "Expatriate professionals",
+          "need": "English and a quick booking",
+          "device": "laptop at work"
+        },
+        {
+          "who": "Arabic-speaking residents",
+          "need": "the full site in Modern Standard Arabic",
+          "device": "phone"
+        }
+      ],
+      "proof": [
+        {
+          "item": "team photos",
+          "bringer": {
+            "person": "Dr Huda, clinic director"
+          },
+          "arrives": "2026-12-22"
+        },
+        {
+          "item": "licence numbers shown as the clinic's own",
+          "bringer": {
+            "person": "Dr Huda, clinic director"
+          },
+          "arrives": "2026-12-22"
+        },
+        {
+          "item": "eight patient reviews with written permission",
+          "bringer": {
+            "person": "Hessa, front desk lead"
+          },
+          "arrives": "2026-12-28"
+        }
+      ]
+    },
+    "languages": {
+      "languages": [
+        "English",
+        "Modern Standard Arabic"
+      ],
+      "bothOn": {
+        "$lines": [
+          "Every page carries both, with a switch on every",
+          "page."
+        ]
+      },
+      "defaultLanguage": "English"
+    },
+    "limits": {
+      "budget": "38000.00",
+      "deliveryWeeks": 8,
+      "tech": {
+        "$lines": [
+          "The clinic keeps its domain; the booking form links",
+          "to the existing appointment system; hosting on the",
+          "clinic's current plan."
+        ]
+      },
+      "outOfScope": [
+        "a patient portal",
+        "online payment"
+      ]
+    },
+    "launchAndApproval": {
+      "launchDate": "2027-03-01",
+      "approver": {
+        "name": "Dr Huda",
+        "role": "clinic director"
+      },
+      "delegate": {
+        "name": "Hessa",
+        "role": "front desk lead"
+      }
+    }
+  }
+}

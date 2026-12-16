@@ -1,0 +1,62 @@
+# Template: website-launch
+
+Artifact id `website-launch`. Producer: Project Manager. Sign-off:
+Operations Manager. The client approves it, and only a person releases it:
+the site goes live on no one else's say. Needs `website-build` and
+`qa-report` signed off first. Times are UAE time (GST, UTC+4).
+
+```
+# Website launch: go-live sign-off and client approval (`website-launch`)
+
+- Client: client name
+- Version: v<n> (a whole number), YYYY-MM-DD
+- Author: `project-manager`
+- Status: draft | in review | changes requested | signed off | released |
+  superseded
+- Built from: `website-build` v<n>, `qa-report` v<n>
+- Sign-off: `operations-manager`, YYYY-MM-DD
+- Client approval: name and role, YYYY-MM-DD, where the proof is
+- Release: who, YYYY-MM-DD, level <n>
+
+## Go-live
+- When: YYYY-MM-DD HH:MM (UAE time)
+- What goes live: the pages, forms and features, in a few lines
+- Released by: the named person who switches it live
+
+## Signed versions
+- Build: `website-build` v<n>
+- QA: `qa-report` v<n>
+
+## Checklist
+| Check | What is confirmed | Ready |
+|-------|-------------------|-------|
+| domain | DNS, certificate, www and non-www | yes or no |
+| redirects | Old addresses and where each goes | yes or no |
+| tracking | Tags and events fire on the live site | yes or no |
+| backups | Copy of the old site taken, where it is kept | yes or no |
+| rollback | Return point, who decides, how long it takes | yes or no |
+
+## Client approval line
+- The sentence the client approves, quoted, with version and time
+
+## Post-launch watch
+| When | What is checked | Owner |
+|------|-----------------|-------|
+| First hour | What is checked | agent id |
+- Rows cover the first 48 hours; at least three
+
+## Open items
+| Item | Owner | Due |
+|------|-------|-----|
+- One row per open item; Owner is an agent id or a named person with
+  a role; Due is YYYY-MM-DD
+
+## Hand-off
+| To | What they do next | By |
+|----|-------------------|----|
+| `account-manager` | tell the client the site is live | YYYY-MM-DD |
+| `web-developer` | keep the rollback point for 48 hours | YYYY-MM-DD |
+| `seo-specialist` | watch indexing after go-live | YYYY-MM-DD |
+| `marketing-analyst` | confirm tracking on the live site | YYYY-MM-DD |
+| `performance-lead` | read the first 48 hours | YYYY-MM-DD |
+```

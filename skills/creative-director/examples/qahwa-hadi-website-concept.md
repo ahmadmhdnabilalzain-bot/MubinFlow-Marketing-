@@ -1,0 +1,79 @@
+# Website concept (`website-concept`)
+
+- Client: Qahwa Hadi Roastery (fictional), Al Quoz, Dubai
+- Version: v1, 2026-12-14
+- Author: `creative-director`
+- Status: signed off
+- Built from: `website-brief` v1, `brand-guidelines` v1,
+  `creative-direction` v1
+- Sign-off: `creative-director`, 2026-12-18
+- Client approval: Not known: Hadi, owner, due 2027-01-08; proof will be
+  his written reply in the account folder
+- Release: Not known: the client releases after its own approval (release
+  level 1, LEDGER 4a)
+
+## The idea
+
+- Big idea: "From the roaster to your cup", a site that follows one bean
+  through roasting, so the visitor ends at the shop or the order form.
+- Why it fits: the brief asks for more online bean orders and more
+  visits to the Al Quoz shop; a story told in order leads to both.
+- Swap test: passed; another roastery cannot use the page order without
+  the roasting drum and the dated batches that only this client has.
+
+## Page map
+
+| Page | Purpose | Main sections | Languages | Visitor action |
+|---|---|---|---|---|
+| Home | State the idea | Hero, three beans, shop | en, ar | Choose a bean |
+| Beans | Compare and order | Grid, tasting notes | en, ar | Add to basket |
+| Roastery | Build trust | Drum, batch dates | en, ar | Read, go to Beans |
+| Visit | Bring people in | Map, hours | en, ar | Get directions |
+| Contact | Answer questions | Form, WhatsApp | en, ar | Send a message |
+
+## Look and motion
+
+- Typography: IBM Plex Sans and IBM Plex Sans Arabic, one scale for both
+  scripts, Arabic one step larger.
+- Colour use: roast brown 3B2A20 for text, cream F4EBDD as the ground,
+  copper B5651D as the accent.
+- Imagery: the client's own photographs of the drum and the beans in
+  window light; no stock images, no people's faces.
+- Motion: one slow scroll story on Home, 600 ms fades elsewhere; with
+  reduced motion set, the story is a still sequence.
+
+## Tone and Arabic
+
+- Tone: warm, exact, unhurried; say the roast date, never "the best".
+- Arabic note: Modern Standard Arabic, no dialect, written by the
+  copywriter and checked by the arabic-editor; Arabic is the first view
+  for Arabic browsers; layouts mirror, numbers stay Western.
+- Never: superlatives without a fact, health claims, discount shouting.
+
+## Visual and 3D direction
+
+- Direction: close, warm, tactile images of beans, steam and the drum.
+- 3D: one slowly turning bean made in Blender for the Home hero,
+  exported as a small web model.
+- Fallback: a still image of the same bean where 3D cannot load.
+- Weight limit: Home stays under 1.5 MB on first load, the 3D model
+  included.
+
+## Open items
+
+| Item | Owner | Due |
+|---|---|---|
+| Client approval of the idea and page map | Hadi, owner | 2027-01-08 |
+| Confirm the batch dates may be public | Hadi, owner | 2027-01-08 |
+| Risk: 3D slows old phones | `cro-specialist` | 2027-01-22 |
+| Risk: too few photographs | `generation-specialist` | 2027-01-12 |
+
+## Hand-off
+
+| To | What they do next | By |
+|---|---|---|
+| `copywriter` | Write every page, English and Arabic | 2027-01-15 |
+| `graphic-designer` | Build the grid, labels and icons | 2027-01-15 |
+| `generation-specialist` | Plan the bean model and image prompts | 2027-01-12 |
+| `web-developer` | Plan the build from the page map | 2027-01-19 |
+| `cro-specialist` | Review the page map for the order path | 2027-01-12 |

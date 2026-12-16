@@ -1,0 +1,130 @@
+{
+  "_from": "skills/web-developer/examples/zahra-website-build.md",
+  "envelope": {
+    "artifact": "website-build",
+    "client": "Zahra Home Furnishing (fictional)",
+    "version": 2,
+    "date": "2026-12-12",
+    "author": "web-developer",
+    "status": "signed-off",
+    "builtFrom": [
+      { "artifact": "website-copy", "version": 2 },
+      { "artifact": "website-visuals", "version": 1 },
+      { "artifact": "measurement-plan", "version": 1 },
+      { "artifact": "website-build", "version": 1 }
+    ],
+    "reviews": [
+      { "by": "quality-reviewer", "verdict": "agree",
+        "date": "2026-12-13" },
+      { "by": "cro-specialist", "verdict": "agree",
+        "date": "2026-12-13" },
+      { "by": "seo-specialist", "verdict": "agree",
+        "date": "2026-12-13" },
+      { "by": "creative-director", "verdict": "agree",
+        "date": "2026-12-14" }
+    ],
+    "signOff": { "by": "operations-manager", "date": "2026-12-15" },
+    "openItems": [
+      { "item": "Arabic 404 page text", "owner": "copywriter",
+        "due": "2026-12-18" },
+      { "item": "Final image weights", "owner": "generation-specialist",
+        "due": "2026-12-19" }
+    ],
+    "handOff": [
+      { "to": "seo-specialist",
+        "next": "check the search basics on staging",
+        "by": "2026-12-17" },
+      { "to": "cro-specialist",
+        "next": "read the page set before the next test",
+        "by": "2026-12-18" },
+      { "to": "marketing-analyst",
+        "next": "confirm each event reaches its system",
+        "by": "2026-12-17" },
+      { "to": "performance-lead",
+        "next": "read the build before the campaign",
+        "by": "2026-12-19" }
+    ]
+  },
+  "body": {
+    "round": {
+      "round": 2,
+      "stagingUrl": "https://staging.zahra.example/ (password, noindex)",
+      "buildReference": { "ref": "commit 7be41d2", "date": "2026-12-12" },
+      "pages": [
+        { "path": "/", "lang": "en", "dir": "ltr", "state": "changed" },
+        { "path": "/ar/", "lang": "ar", "dir": "rtl", "state": "changed" },
+        { "path": "/collections/", "lang": "en", "dir": "ltr",
+          "state": "unchanged" },
+        { "path": "/ar/collections/", "lang": "ar", "dir": "rtl",
+          "state": "unchanged" },
+        { "path": "/contact/", "lang": "en", "dir": "ltr",
+          "state": "new" },
+        { "path": "/ar/contact/", "lang": "ar", "dir": "rtl",
+          "state": "new" }
+      ],
+      "changedSinceLastRound": {
+        "$lines": [
+          "hero image recompressed and the mobile menu fixed after",
+          "round 1; contact pages added from the signed copy"
+        ]
+      }
+    },
+    "buildAndTests": {
+      "checks": [
+        { "check": "Links on all six pages", "result": "pass",
+          "evidence": "crawler report, 0 broken" },
+        { "check": "Keyboard pass, both languages", "result": "pass",
+          "evidence": "notes in the build folder" },
+        { "check": "Contact form delivers", "result": "pass",
+          "evidence": "3 test sends reached the mailbox" },
+        { "check": "Phone at 360 px, Arabic", "result": "pass",
+          "evidence": "screenshot r2-ar-360.png" }
+      ],
+      "lab": {
+        "lcp": { "value": 2300, "unit": "milliseconds" },
+        "cls": 0.03,
+        "weight": { "value": 410, "unit": "kilobytes" },
+        "method": "throttled mobile profile",
+        "date": "2026-12-12"
+      }
+    },
+    "tracking": {
+      "events": [
+        { "event": "view_item", "trigger": "collection page load",
+          "system": "analytics", "testMethod": "preview, debug",
+          "result": "once" },
+        { "event": "generate_lead", "trigger": "server accepts form",
+          "system": "analytics, Ads", "testMethod": "test lead",
+          "result": "once" },
+        { "event": "click_whatsapp", "trigger": "tap on chat link",
+          "system": "analytics", "testMethod": "preview",
+          "result": "once" }
+      ],
+      "publishedVersionName": "zahra-site v4 2026-12-12"
+    },
+    "findingsOfTheLastRound": {
+      "points": [
+        { "point": "p1", "by": "quality-reviewer", "kind": "blocking",
+          "words": "mobile menu hides the language switch",
+          "answer": "switch moved into the menu, checked at 360 px",
+          "closedBy": "quality-reviewer" },
+        { "point": "p2", "by": "seo-specialist", "kind": "blocking",
+          "words": "Arabic home has no canonical",
+          "answer": "canonical added, hreflang pair checked",
+          "closedBy": "seo-specialist" },
+        { "point": "p3", "by": "cro-specialist", "kind": "note",
+          "words": "phone number below the fold",
+          "answer": "kept, the brief puts the form first",
+          "closedBy": "cro-specialist" },
+        { "point": "p4", "by": "creative-director", "kind": "note",
+          "words": "hero crop loses the sofa",
+          "answer": "crop moved up 8 percent",
+          "closedBy": "creative-director" }
+      ]
+    },
+    "whatIsLeft": [
+      "Arabic 404 page text waits for the copywriter.",
+      "Final image weights wait for website-visuals v2."
+    ]
+  }
+}
