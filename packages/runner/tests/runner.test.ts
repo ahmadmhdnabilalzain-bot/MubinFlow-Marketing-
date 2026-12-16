@@ -33,23 +33,34 @@ describe("the prompt and tools", () => {
       expect(r.first).toContain(TASK.id);
       expect(r.first).toContain("to do: Take the start step");
     });
-  it("gives exactly the tools the file enables", async () => {
-    const s = scripted(async () => undefined);
-    const { runner } = make(s);
-    await runner.run(TASK.client, { task: TASK, tools: fakeHost().host });
-    const r = s.seen[0]!;
-    // The custom tools are the ones the agent file lists, in its order.
-    const file = readFileSync(new URL(
-      "../../../agents/client-onboarding/agent.md", import.meta.url), "utf8");
-    const custom = [...file.matchAll(/^ {4}name: (\w+)$/gm)]
-      .map((m) => m[1]);
-    expect(custom).toHaveLength(41);
-    expect(r.tools.map((t) => t.name)).toEqual(["read", "glob", "grep",
-      "knowledge_search", ...custom]);
-    expect(r.native).toEqual(["web_search", "web_fetch"]);
-    expect(JSON.stringify(r.tools.find((t) => t.name === "task_update")
-      ?.inputSchema)).toContain("started");
-  });
+  it("gives the step its own tools, from the file, in its order",
+    async () => {
+      const s = scripted(async () => undefined);
+      const { runner } = make(s);
+      await runner.run(TASK.client, { task: TASK, tools: fakeHost().host });
+      const r = s.seen[0]!;
+      // The file lists 41 custom tools; the step gets its subset of
+      // them (tool-rules.ts), in the file's order, plus the local reads.
+      const file = readFileSync(new URL(
+        "../../../agents/client-onboarding/agent.md", import.meta.url),
+      "utf8");
+      const custom = [...file.matchAll(/^ {4}name: (\w+)$/gm)]
+        .map((m) => m[1]);
+      expect(custom).toHaveLength(41);
+      const got = r.tools.map((t) => t.name);
+      expect(got.slice(0, 4)).toEqual(["read", "glob", "grep",
+        "knowledge_search"]);
+      expect(got.slice(4)).toEqual(custom.filter((n) => [
+        "artifact_read", "artifact_submit", "release_request", "task_update",
+        "escalate", "consult", "platform_read", "intake_read", "web_read",
+        "site_look", "site_survey", "lesson_propose", "lesson_list",
+      ].includes(n!)));
+      expect(got).not.toContain("ad_build");
+      expect(got.length).toBeLessThan(20);
+      expect(r.native).toEqual(["web_search", "web_fetch"]);
+      expect(JSON.stringify(r.tools.find((t) => t.name === "task_update")
+        ?.inputSchema)).toContain("started");
+    });
   it("refuses a tool outside the list, and records it", async () => {
     const s = scripted(async (r) => {
       const a = await r.dispatch("bash", { command: "ls" });
@@ -125,6 +136,32 @@ describe("the run", () => {
       usage: { inputTokens: 10, outputTokens: 5, cachedTokens: 3 } });
     expect(events.map((e) => e.kind)).toEqual(["start", "end"]);
   });
+  it("reports the cache reads and writes of the run", async () => {
+    const { runner, events } = make(scripted(async () => ({
+      usage: { inputTokens: 10, outputTokens: 5, cachedTokens: 900 },
+      cacheWriteTokens: 40 })));
+    await runner.run(TASK.client, { task: TASK, tools: fakeHost().host });
+    expect(events.find((e) => e.kind === "end")).toMatchObject({
+      cacheReadTokens: 900, cacheWriteTokens: 40 });
+  });
+  it("sends the same system prompt and tool list on every run of a step",
+    async () => {
+      const s = scripted(async () => undefined);
+      const { runner } = make(s);
+      for (let i = 0; i < 2; i += 1) {
+        await runner.run(TASK.client, { task: { ...TASK,
+          id: `00000000-0000-4000-8000-00000000010${i}`,
+          createdAt: `2026-12-0${6 + i}T09:00:00.000Z` },
+        tools: fakeHost().host });
+      }
+      const [a, b] = s.seen as [typeof s.seen[0], typeof s.seen[0]];
+      expect(b.system).toBe(a.system);
+      expect(JSON.stringify(b.tools)).toBe(JSON.stringify(a.tools));
+      // the date, the task id and the other changing facts are in the
+      // first message, after the cached prefix
+      expect(a.system).not.toMatch(/\d{4}-\d{2}-\d{2}|00000000-0000/);
+      expect(b.first).not.toBe(a.first);
+    });
   it("records the prompt, task, messages, calls and pack files",
     async () => {
       const s = scripted(async (r) => {
