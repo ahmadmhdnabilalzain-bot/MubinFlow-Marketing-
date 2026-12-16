@@ -12,6 +12,9 @@ const p = await b.newPage({ viewport: { width: +w, height: +h },
 p.on("console", (m) => m.type() === "error" && console.log("ERR", m.text()));
 p.on("pageerror", (e) => console.log("PAGEERR", e.message));
 await p.goto(url, { waitUntil: "load" });
+if (process.env.HIDE) {
+  await p.addStyleTag({ content: "main,header,footer,.skip{display:none}" });
+}
 await p.waitForTimeout(4000);
 for (const y of ys.split(",")) {
   await p.evaluate((v) => scrollTo(0, v), +y);

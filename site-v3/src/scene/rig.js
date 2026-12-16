@@ -11,11 +11,11 @@ function at(i, back, up, side, ahead) {
 }
 
 export function poseFor(kind, phone) {
-  const k = phone ? 1.35 : 1;
+  const k = phone ? 1.05 : 1;
   switch (kind) {
-    case "hero": return at(0, 30 * k, 7, 21 * k, 12);
+    case "hero": return at(0, 28 * k, 9, 20 * k, 10);
     case "0": return at(0, 11 * k, 2.4, 15 * k, 3);
-    case "1": return at(1, 11 * k, 2.4, 15 * k, 3);
+    case "1": return at(1, 14 * k, 4, 20 * k, 8);
     case "more0": return at(2, 11 * k, 2.4, 15 * k, 3);
     case "more1": return at(7, 11 * k, 2.4, 15 * k, 3);
     default: return at(4, 20, 70, 20, 0);

@@ -10,6 +10,7 @@ const saver = navigator.connection?.saveData === true;
 const weak = (navigator.deviceMemory ?? 8) <= 2
   || (navigator.hardwareConcurrency ?? 8) <= 2;
 const forced = params.get("scene") === "force";
+const off = params.get("scene") === "off";
 const lang = doc.lang;
 
 function hasWebGL() {
@@ -19,7 +20,7 @@ function hasWebGL() {
 }
 
 async function boot() {
-  if (!forced && (calm || saver || weak)) return poster();
+  if (off || (!forced && (calm || saver || weak))) return poster();
   if (!hasWebGL()) return poster();
   const stage = document.getElementById("stage");
   try {
@@ -42,4 +43,4 @@ function poster() {
 
 poster();
 requestAnimationFrame(() => setTimeout(boot, 0));
-import("./rail.js").then((m) => m.watchRail());
+import("./rail.js").then((m) => { m.watchRail(); m.pinChooser(); });

@@ -8,6 +8,13 @@ import { loadStationSource, materials, dress } from "./station.js";
 import { loadMark, markMesh } from "./mark.js";
 import { sectionKeys, poseAt } from "./rig.js";
 import { glowSprite, dust } from "./air.js";
+import { EffectComposer } from
+  "three/examples/jsm/postprocessing/EffectComposer.js";
+import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
+import { UnrealBloomPass } from
+  "three/examples/jsm/postprocessing/UnrealBloomPass.js";
+import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
+import { wirePicking } from "./pick.js";
 
 const LIVE = new Set([0, 1]);
 
@@ -16,11 +23,13 @@ export async function startScene(canvas, opts) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: !phone,
     powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(devicePixelRatio, phone ? 1.5 : 2));
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
-  renderer.setClearColor(0x10151c, 1);
+  renderer.toneMapping = THREE.NeutralToneMapping;
+  renderer.toneMappingExposure = 1.0;
+  renderer.setClearColor(0x0b0f14, 1);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   const scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x10151c, phone ? 0.014 : 0.011);
+  scene.fog = new THREE.FogExp2(0x0b0f14, phone ? 0.014 : 0.011);
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   scene.environmentIntensity = 0.35;
@@ -41,9 +50,24 @@ export async function startScene(canvas, opts) {
     stations.push(placeStation(scene, src, M, markGeo, curve, us[i], i));
   }
   scene.add(new THREE.AmbientLight(0x8fa2c0, 0.25));
+  for (const i of LIVE) {
+    const l = new THREE.PointLight(0xf5d442, 900, 22, 1.6);
+    l.position.copy(stationPoint(i)).add(new THREE.Vector3(0, 4, 3));
+    scene.add(l);
+  }
   const key = new THREE.DirectionalLight(0xfff1dc, 1.4);
   key.position.set(-20, 30, 24);
-  scene.add(key);
+  key.castShadow = true;
+  key.shadow.mapSize.set(2048, 2048);
+  Object.assign(key.shadow.camera, { left: -30, right: 150, top: 30,
+    bottom: -30, near: 1, far: 140 });
+  key.target.position.set(60, 0, 0);
+  scene.add(key, key.target);
+  const composer = new EffectComposer(renderer);
+  composer.addPass(new RenderPass(scene, camera));
+  if (!phone && !location.search.includes("nobloom")) composer.addPass(new UnrealBloomPass(
+    new THREE.Vector2(innerWidth, innerHeight), 0.28, 0.35, 1.05));
+  composer.addPass(new OutputPass());
   const air = dust(phone ? 250 : 700, curve);
   scene.add(air.points);
 
@@ -53,6 +77,7 @@ export async function startScene(canvas, opts) {
   const resize = () => {
     const w = innerWidth, h = innerHeight;
     renderer.setSize(w, h, false);
+    composer.setSize(w, h);
     camera.aspect = w / h;
     const side = document.documentElement.dir === "rtl" ? 1 : -1;
     camera.setViewOffset(w, h, phone ? 0 : side * 0.27 * w,
@@ -65,6 +90,7 @@ export async function startScene(canvas, opts) {
     pointer = { x: e.clientX / innerWidth - 0.5,
       y: e.clientY / innerHeight - 0.5 };
   });
+  const picking = wirePicking(canvas, camera, stations, thread.mat);
   const clock = new THREE.Clock();
   let last = 0;
   const frame = () => {
@@ -80,7 +106,8 @@ export async function startScene(canvas, opts) {
     thread.mat.uniforms.uReveal.value = reveal;
     thread.mat.uniforms.uTime.value = quiet ? 0 : t;
     air.update(quiet ? 0 : t);
-    renderer.render(scene, camera);
+    picking.update(t);
+    composer.render();
     if (!quiet) requestAnimationFrame(frame);
   };
   frame();
@@ -104,6 +131,8 @@ function placeStation(scene, src, M, markGeo, curve, u, i) {
   mark.position.set(0, 2.75, 0);
   g.add(mark);
   const p = curve.getPointAt(u), tan = curve.getTangentAt(u);
+  body.scale.y *= 0.8 + 0.12 * ((i * 5) % 4);
+  g.userData.id = i;
   g.position.copy(p).add(new THREE.Vector3(0, -3.4 * 0.38, 0));
   g.rotation.y = -Math.atan2(tan.z, tan.x);
   if (LIVE.has(i)) g.add(glowSprite(new THREE.Vector3(0, 3.4 * 0.38, 0)));

@@ -7,3 +7,9 @@ for a 4090; the lead reads the real bill.
 | --- | --- | --- | --- |
 | station glb, 2 tries, failed | 12-16 | 10 s each | 0.01 |
 | film f0 1440x900 (page, GPU) | 12-16 | 33 s | 0.010 |
+| film r1-page-1440 1440x900 | 12-16 | 41 s | 0.013 |
+| film ref-milkin 1440x900 | 12-16 | 65 s | 0.020 |
+| film ref-lusion 1440x900 | 12-16 | 89 s | 0.028 |
+| film r1-page-390 390x844 | 12-16 | 114 s | 0.035 |
+| film ref-stripe 1440x900 | 12-16 | 138 s | 0.043 |
+| station glb (retry ok) | 12-16 | 32 s | 0.010 |

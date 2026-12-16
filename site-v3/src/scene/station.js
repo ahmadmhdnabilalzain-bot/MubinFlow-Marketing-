@@ -48,13 +48,15 @@ export async function loadStationSource() {
   } finally { draco.dispose(); }
 }
 
-const std = (o) => new THREE.MeshStandardMaterial(o);
+const std = (o) => new THREE.MeshPhysicalMaterial(o);
 export function materials() {
   return {
-    steel: std({ color: 0x2b3544, metalness: 0.85, roughness: 0.38 }),
-    plate: std({ color: 0x10151c, metalness: 0.9, roughness: 0.22 }),
+    steel: std({ color: 0x2b3544, metalness: 0.85, roughness: 0.34,
+      clearcoat: 0.6, clearcoatRoughness: 0.25 }),
+    plate: std({ color: 0x10151c, metalness: 0.9, roughness: 0.18,
+      clearcoat: 1, clearcoatRoughness: 0.1 }),
     liveBand: std({ color: YELLOW, emissive: YELLOW,
-      emissiveIntensity: 0.85, roughness: 0.4 }),
+      emissiveIntensity: 0.6, roughness: 0.4 }),
     dimBand: std({ color: 0x1b2330, emissive: 0x3a4a60,
       emissiveIntensity: 0.35, roughness: 0.5, metalness: 0.4 }),
     silver: std({ color: 0xc9d2dd, metalness: 0.9, roughness: 0.3 }),
@@ -68,6 +70,7 @@ export function materials() {
 export function dress(group, live, M) {
   group.traverse((o) => {
     if (!o.isMesh) return;
+    o.castShadow = o.receiveShadow = true;
     const n = o.name || o.parent?.name || "";
     if (n.startsWith("band")) o.material = live ? M.liveBand : M.dimBand;
     else if (n.startsWith("inner")) o.material = M.silver;

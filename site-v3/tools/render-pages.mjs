@@ -71,12 +71,12 @@ function wrap(html) {
     const out = [];
     let rest = line;
     while (rest.length > 80) {
-      let cut = Math.max(rest.lastIndexOf(" ", 80),
-        rest.lastIndexOf("><", 79) + 1);
-      if (cut < 1) cut = rest.indexOf(" ", 80);
-      if (cut < 1) break;
+      const sp = rest.lastIndexOf(" ", 80);
+      const tg = rest.lastIndexOf("><", 79) + 1;
+      if (sp < 1 && tg < 1) break;
+      const cut = Math.max(sp, tg);
       out.push(rest.slice(0, cut));
-      rest = rest.slice(cut + 1);
+      rest = rest.slice(cut === sp ? cut + 1 : cut);
     }
     out.push(rest);
     return out.join("\n");

@@ -4,7 +4,7 @@
   display: grid; gap: 2.5rem;
 }
 .company .eyebrow { color: var(--text-2); }
-.company .name { font-size: var(--step-3); line-height: 1; font-weight: 700;
+.company .name { font-size: var(--step-2); line-height: 1.1; font-weight: 700;
   margin-block: 0.4rem; }
 .company .plate p { color: var(--text-2); }
 .company .plate .name { color: var(--ink); }
@@ -23,8 +23,10 @@
 .made, .copy { color: var(--text-2); font-size: 0.9rem; }
 .company :focus-visible { outline-color: var(--ink); }
 @media (max-width: 700px) {
+  .rail ul { grid-template-columns: 1fr 1fr; }
+  .rail li { padding-inline-end: 0.8rem; }
   .beat { min-height: 120svh; align-content: end; padding-block: 12svh 8svh;
-    background: linear-gradient(transparent, var(--ink) 38%); }
+    background: linear-gradient(transparent 30%, var(--ink) 62%); }
   .beat > * { max-inline-size: none; }
   .hero { background: linear-gradient(transparent 8%, var(--ink) 52%);
     padding-block-start: 38svh; }

@@ -15,3 +15,23 @@ export function watchRail() {
     if (t) io.observe(t);
   }
 }
+
+// A pinned chooser: the live sectors stay one tap away after the hero.
+export function pinChooser() {
+  const src = document.querySelectorAll(".rail a");
+  const nav = document.createElement("nav");
+  nav.className = "pin";
+  nav.setAttribute("aria-label", document.querySelector(".rail")
+    .getAttribute("aria-label"));
+  for (const a of src) nav.append(a.cloneNode(true));
+  document.body.append(nav);
+  const hero = document.querySelector(".hero");
+  const state = { hero: true, end: false };
+  const sync = () => nav.classList.toggle("show",
+    !state.hero && !state.end);
+  const watch = (el, key, th) => new IntersectionObserver(([e]) => {
+    state[key] = e.isIntersecting; sync();
+  }, { threshold: th }).observe(el);
+  watch(hero, "hero", 0.35);
+  watch(document.querySelector(".company"), "end", 0.05);
+}
