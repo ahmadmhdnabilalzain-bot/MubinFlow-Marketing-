@@ -31,23 +31,7 @@ FAULT: an unconfirmed existing brand passes
   file: tools/lib/intake-gate.mjs
   tests failed: 1
     not ok 19 - an intake missing a gate is refused
-FAULT: an upgrade with no logo found is signed with brand none
-  file: tools/lib/intake-gate.mjs
-  tests failed: 1
-    not ok 19 - an intake missing a gate is refused
-FAULT: init takes the brand from the options, not the intake
-  file: tools/lib/visual-flow-init.mjs
-  tests failed: 1
-    not ok 15 - --brand is a cross-check: it cannot contradict the intake
-FAULT: a contradicting --brand is accepted
-  file: tools/lib/visual-flow-init.mjs
-  tests failed: 1
-    not ok 15 - --brand is a cross-check: it cannot contradict the intake
-FAULT: a contradicting --brand-file is accepted
-  file: tools/lib/visual-flow-init.mjs
-  tests failed: 1
-    not ok 15 - --brand is a cross-check: it cannot contradict the intake
-FAULT: an intake brand that is not the contract's shape passes
+FAULT: an upgrade with brand none passes without the client's word
   file: tools/lib/intake-gate.mjs
   tests failed: 1
     not ok 19 - an intake missing a gate is refused

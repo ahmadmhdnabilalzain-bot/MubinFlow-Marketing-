@@ -89,8 +89,11 @@ test('an intake missing a gate is refused', () => {
     logoFound: 'unknown', findings: [] }, review: { ...signedIntake().review,
     scenario: 'upgrade' } });
   bad(lg, /an upgrade has a logo on its site/);
-  assert.deepEqual(signedIntakeProblems({ ...lg, websiteStudy: {
-    ...lg.websiteStudy, logoFound: 'no' } }), []);
+  const no = { ...lg, websiteStudy: { ...lg.websiteStudy,
+    logoFound: 'no' } };
+  bad(no, /an upgrade has a logo on its site/);
+  assert.deepEqual(signedIntakeProblems({ ...no, noLogoConfirmedAt:
+    '2026-12-16T09:00:00.000Z' }), []);
   assert.deepEqual(signedIntakeProblems(signedIntake({
     brandSource: EXISTING_BRAND })), []);
   const up = signedIntake({ scenario: 'upgrade', websiteStudy: { read: true },
