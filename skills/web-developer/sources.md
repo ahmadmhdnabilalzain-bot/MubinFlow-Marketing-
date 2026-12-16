@@ -8221,6 +8221,34 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - retrieved: 2026-12-15
 - tier: P
 - supports: OFL 1.1; described as a Persian and Arabic font; wght 100 to 900
+## S45100
+- title: Tree Testing: Evaluate Menu Labels and Categories
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/tree-testing/
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: S
+- supports: a tree test needs only the text tree and the tasks, no layout
+
+## S45200
+- title: font-variant-numeric
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-variant-numeric
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: tabular-nums, lining-nums and other numeric variants; used
+  only where the font provides the OpenType feature
+
+## S45201
+- title: font-variant-ligatures
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-variant-ligatures
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: none disables all ligatures and contextual forms, even
+  common ones
 
 ## S45400
 - title: Understanding Success Criterion 4.1.3: Status Messages
@@ -8242,82 +8270,6 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - tier: P
 - supports: details and summary give a native disclosure widget; a
   shared name attribute makes an accordion with one open at a time
-## S45800
-## S45900
-- title: Critical rendering path
-- publisher: MDN Web Docs
-- url: https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/Critical_rendering_path
-- published: n.d.
-- retrieved: 2026-12-16
-- tier: P
-- supports: order of DOM, CSSOM, render tree, layout, paint; CSS is render
-  blocking; more nodes slow later steps Verbatim: "Measure first. Optimize as
-  needed."
-## S45901
-- title: Lazy loading
-- publisher: MDN Web Docs
-- url: https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/Lazy_loading
-- published: n.d.
-- retrieved: 2026-12-16
-- tier: P
-- supports: lazy loading shortens the critical rendering path; code splitting;
-  loading attribute on img, iframe, video, audio; CSS and fonts are blocking by
-  default
-## S45902
-- title: Google Search Essentials
-- publisher: Google Search Central
-- url: https://developers.google.com/search/docs/essentials
-- published: n.d.
-- retrieved: 2026-12-16
-- tier: P
-- supports: technical requirements, spam policies, key best practices; meeting
-  them does not mean Google will crawl, index or serve a page; helpful people-
-  first content; crawlable links
-## S45903
-- title: SEO Starter Guide: The Basics
-- publisher: Google Search Central
-- url: https://developers.google.com/search/docs/fundamentals/seo-starter-guide
-- published: n.d.
-- retrieved: 2026-12-16
-- tier: P
-- supports: Verbatim: "There are no secrets here that'll automatically rank your
-  site first in Google"; changes can take hours to months; descriptive URLs and
-  link text; title links
-## S45904
-- title: Breadcrumb structured data (BreadcrumbList)
-- publisher: Google Search Central
-- url: https://developers.google.com/search/docs/appearance/structured-data/breadcrumb?hl=en
-- published: n.d.
-- retrieved: 2026-12-16
-- tier: P
-- supports: a breadcrumb trail shows a page's position in the site hierarchy;
-  BreadcrumbList items carry a position
-## S45905
-- title: Spam policies for Google web search
-- publisher: Google Search Central
-- url: https://developers.google.com/search/docs/essentials/spam-policies
-- published: n.d.
-- retrieved: 2026-12-16
-- tier: P
-- supports: doorway abuse: pages made to rank for similar queries that lead to
-  less useful intermediate pages
-## S45906
-- title: The Open Graph protocol
-- publisher: ogp.me
-- url: https://ogp.me/
-- published: n.d.
-- retrieved: 2026-12-16
-- tier: P
-- supports: required properties og:title, og:type, og:image, og:url as
-  meta tags in the page head
-## S45100
-- title: Tree Testing: Evaluate Menu Labels and Categories
-- publisher: Nielsen Norman Group
-- url: https://www.nngroup.com/articles/tree-testing/
-- published: n.d.
-- retrieved: 2026-12-16
-- tier: S
-- supports: a tree test needs only the text tree and the tasks, no layout
 ## S45700
 - title: OWASP File Upload Cheat Sheet
 - publisher: OWASP Cheat Sheet Series
@@ -8464,25 +8416,80 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - retrieved: 2026-12-16
 - tier: P
 - supports: Baseline states which web features are ready to use across browsers
-## S45200
-- title: font-variant-numeric
-- publisher: MDN Web Docs
-- url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-variant-numeric
+## S45800
+- title: The Open Graph protocol
+- publisher: ogp.me
+- url: https://ogp.me/
 - published: n.d.
 - retrieved: 2026-12-16
 - tier: P
-- supports: tabular-nums, lining-nums and other numeric variants; used
-  only where the font provides the OpenType feature
-
-## S45201
-- title: font-variant-ligatures
+- supports: required properties og:title, og:type, og:image, og:url as
+  meta tags in the page head
+## S45900
+- title: Critical rendering path
 - publisher: MDN Web Docs
-- url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-variant-ligatures
+- url: https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/Critical_rendering_path
 - published: n.d.
 - retrieved: 2026-12-16
 - tier: P
-- supports: none disables all ligatures and contextual forms, even
-  common ones
+- supports: order of DOM, CSSOM, render tree, layout, paint; CSS is render
+  blocking; more nodes slow later steps Verbatim: "Measure first. Optimize as
+  needed."
+## S45901
+- title: Lazy loading
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/Lazy_loading
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: lazy loading shortens the critical rendering path; code splitting;
+  loading attribute on img, iframe, video, audio; CSS and fonts are blocking by
+  default
+## S45902
+- title: Google Search Essentials
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/essentials
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: technical requirements, spam policies, key best practices; meeting
+  them does not mean Google will crawl, index or serve a page; helpful people-
+  first content; crawlable links
+## S45903
+- title: SEO Starter Guide: The Basics
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/fundamentals/seo-starter-guide
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: Verbatim: "There are no secrets here that'll automatically rank your
+  site first in Google"; changes can take hours to months; descriptive URLs and
+  link text; title links
+## S45904
+- title: Breadcrumb structured data (BreadcrumbList)
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/structured-data/breadcrumb?hl=en
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: a breadcrumb trail shows a page's position in the site hierarchy;
+  BreadcrumbList items carry a position
+## S45905
+- title: Spam policies for Google web search
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/essentials/spam-policies
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: doorway abuse: pages made to rank for similar queries that lead to
+  less useful intermediate pages
+## S45906
+- title: The Open Graph protocol
+- publisher: ogp.me
+- url: https://ogp.me/
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
 - supports: og:title, og:type, og:image and og:url are the four required
   properties, set as meta tags in the head
 ## S45907
