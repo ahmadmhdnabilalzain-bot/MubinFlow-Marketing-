@@ -33,3 +33,17 @@ for a 4090; the lead reads the real bill.
 | picture a4 (nb3 2K) | 12-16 | 1 call | 0.055649 |
 | picture r1 (nb3 2K) | 12-16 | 1 call | 0.059357 |
 | picture r2 (nb3 2K) | 12-16 | 1 call | 0.054755 |
+| passes wide, all four at once (failed: over 10 MB) | 12-16 | ~120 s | 0.04 |
+| passes wide (blender) | 12-16 | 145 s | 0.045 |
+| passes wide (blender) | 12-16 | 48 s | 0.015 |
+| passes wide (blender) | 12-16 | 154 s | 0.048 |
+| passes wide (blender) | 12-16 | 214 s | 0.066 |
+| passes wide (blender) | 12-16 | 47 s | 0.014 |
+| passes phone (blender) | 12-16 | 62 s | 0.019 |
+| passes phone (blender) | 12-16 | 853 s | 0.264 |
+| passes wide (blender) | 12-16 | 854 s | 0.265 |
+| passes phone (blender) | 12-16 | 46 s | 0.014 |
+| passes phone (blender) | 12-16 | 46 s | 0.014 |
+| passes wide (blender) | 12-16 | 47 s | 0.015 |
+| passes wide (blender) | 12-16 | 47 s | 0.014 |
+| gemini review blender (creative-director) | 12-16 | 1 call | 0.0517 |

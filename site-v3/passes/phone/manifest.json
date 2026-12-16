@@ -1,0 +1,31 @@
+{
+ "name": "r1-phone",
+ "frames": [
+  {
+   "label": "phone",
+   "pose": {
+    "position": [
+     0,
+     -3.2,
+     1.15
+    ],
+    "lookAt": [
+     0,
+     0,
+     1.15
+    ],
+    "label": "phone"
+   },
+   "files": {
+    "depth": "phone_depth.png",
+    "normal": "phone_normal.png"
+   }
+  }
+ ],
+ "depth": {
+  "near": 1.9447908775746283,
+  "far": 5.912456477574628,
+  "encoding": "16-bit grey, 0 = near, 1 = far"
+ },
+ "seconds": 0.6
+}
