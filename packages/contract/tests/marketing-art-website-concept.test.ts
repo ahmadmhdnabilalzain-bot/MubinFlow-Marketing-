@@ -120,6 +120,15 @@ describe("who sees the five concepts (LEDGER 4ld)", () => {
     expect(good.body.conceptReview).toEqual({ job: "client",
       shownToClient: false });
   });
+  it("a client job records no go and no client comment on concepts", () => {
+    const go = withPath(good, "body.conceptReview", { job: "client",
+      shownToClient: false, ownerGo: { sheet: "s", set: [], fingerprint: "x",
+        by: { name: "n", role: "client" }, date: "2026-12-19" } });
+    expect(firstIssuePath(MarketingWebsiteConcept, go)).toBeTruthy();
+    const comment = withPath(good, "body.conceptComments.0.by", "client");
+    expect(firstIssuePath(MarketingWebsiteConcept, comment))
+      .toBe("body.conceptComments.0.by");
+  });
   it("lets the owner drop a concept, kept with its reason", () => {
     const dropped = withPath(withPath(good,
       "body.landingConcepts.5.status", "dropped"),
