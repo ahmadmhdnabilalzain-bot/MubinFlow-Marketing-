@@ -4,8 +4,8 @@
 - Version: v1, 2026-12-14
 - Author: `creative-director`
 - Status: signed off
-- Built from: `website-brief` v1, `brand-guidelines` v1,
-  `marketing-strategy` v1
+- Built from: `client-brief` v1, `assessment-website` v1, `brand-guidelines`
+  v1
 - Sign-off: `creative-director`, 2026-12-18
 - Client approval: Not known: Hadi, owner, due 2027-01-08; proof will be
   his written reply in the account folder
@@ -31,9 +31,8 @@
 
 | Source | Cited |
 |--------|-------|
-| marketing-strategy | online bean orders |
-| brand-guidelines | warm, exact tone |
-| website-brief | the pages and the order action |
+| client-brief | online bean orders and visits |
+| assessment-website | the current site and what it keeps |
 | product-screen-inventory | the order form, the bean grid |
 
 ## Lessons shown

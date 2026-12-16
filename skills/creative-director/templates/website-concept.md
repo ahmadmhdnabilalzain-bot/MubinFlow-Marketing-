@@ -21,8 +21,8 @@ and why.
 - Author: `creative-director`
 - Status: draft | in review | changes requested | signed off | released |
   superseded
-- Built from: `website-brief` v<n>, `brand-guidelines` v<n>,
-  `marketing-strategy` v<n>
+- Built from: `client-brief` v<n>, `assessment-website` v<n> (the
+  strategy and brand sheet too, when they exist)
 - Sign-off: `creative-director`, YYYY-MM-DD
 - Client approval: name and role, YYYY-MM-DD, where the proof is
 - Release: who, YYYY-MM-DD, level <n>, standing release name
@@ -35,16 +35,16 @@ Swap test: the result, in one sentence.
 ## Business
 Sector: the client's sector, and its file in the pack.
 Software: yes or no. No concept is refused for showing or not showing
-the product at the idea stage; the hero judgement runs on the chosen
-design (see `website-concept-pictures`).
+the product at the idea stage (it may record what it shows); the hero
+judgement runs on the chosen design (see `website-concept-pictures`).
 Reaction wanted: the business read's "reaction wanted", in one line.
 
 ## Sources read
-The concept writer reads, and cites, all four before writing:
-`marketing-strategy`, `brand-guidelines`, `website-brief` and
-`product-screen-inventory`. The strategy and the brand give a set to lead
-with (several beliefs and moments); none gives one headline, belief or
-screen that every concept must use.
+The concept writer reads, and cites, all three before writing:
+`client-brief`, `assessment-website` (the study of the current site) and
+`product-screen-inventory`. A strategy or brand sheet, when it exists, is
+read too but is never required. None gives one headline, belief or screen
+that every concept must use.
 | Source | Cited |
 |--------|-------|
 

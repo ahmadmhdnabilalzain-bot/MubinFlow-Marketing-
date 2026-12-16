@@ -23,17 +23,17 @@ Each step needs the one before it signed off. Nothing starts early.
    Reviewer: marketing-strategist, who checks it against the business
    read. Sign-off: operations-manager.
 2. **Concept** (LEDGER 4ku, 4kz). Nothing starts without the signed
-   chain in the job folder, ours included: `client-brief`,
-   `research-dossier`, `marketing-strategy`, `brand-guidelines`,
-   `assessment-website`, `website-brief`. The `creative-direction` of a
+   `client-brief` and `assessment-website` in the job folder, ours
+   included (the study of the current site is part of intake, LEDGER
+   4lm). The `creative-direction` of a
    website follows the chosen concept (LEDGER 4ll). The
    creative-director writes `website-concept`: five whole landing-page
    designs, each with its message, headline, look and feel, layout and
    section order, type, palette, hero, suite, work shown, motion and a
    full-page picture prompt; the page map, tone and look of the site come
-   from the chosen one. The writer reads and cites the `marketing-strategy`,
-   the `brand-guidelines`, the `website-brief` and the
-   `product-screen-inventory`. At least eight concepts are written before
+   from the chosen one. The writer reads and cites the `client-brief`,
+   the `assessment-website` and the `product-screen-inventory`. At least
+   eight concepts are written before
    the owner sees five; the creative-director reviews each for fit and
    the business read's reaction wanted; every point is answered, done or
    refused with a reason; each is fixed or replaced until five are

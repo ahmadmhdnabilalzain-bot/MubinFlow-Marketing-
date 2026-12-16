@@ -61,8 +61,8 @@ const Business = marketingSection({
 
 /** What the concept writer read and cites: the signed strategy and
  * direction and the product's screens (LEDGER, the signed chain). */
-export const MARKETING_CONCEPT_SOURCES = ["marketing-strategy",
-  "brand-guidelines", "website-brief", "product-screen-inventory"] as const;
+export const MARKETING_CONCEPT_SOURCES = ["client-brief",
+  "assessment-website", "product-screen-inventory"] as const;
 const SourceRead = z.strictObject({
   source: z.enum(MARKETING_CONCEPT_SOURCES),
   cited: marketingProse(300),
@@ -72,7 +72,7 @@ const SourceRead = z.strictObject({
 export const MarketingWebsiteConceptBody = z.strictObject({
   theIdea: Idea,
   business: Business,
-  sourcesRead: marketingTable(SourceRead, { min: 4 }),
+  sourcesRead: marketingTable(SourceRead, { min: 3 }),
   lessonsShown: z.array(text(1, 40)).max(5),
   landingConcepts: marketingTable(MarketingWrittenConcept, { min: 1 }),
   conceptComments: marketingTable(MarketingConceptComment),
@@ -120,8 +120,8 @@ export const MarketingWebsiteConcept = marketingArtifact(
         message: `the concept cites the ${need}` });
     }
   }
-  requireBuiltFrom(doc, ctx, ["website-brief", "brand-guidelines",
-    "marketing-strategy"], "a website concept");
+  requireBuiltFrom(doc, ctx, ["client-brief", "assessment-website"],
+    "a website concept");
 });
 export type MarketingWebsiteConcept =
   z.infer<typeof MarketingWebsiteConcept>;

@@ -97,13 +97,12 @@ export function conceptProblems(concepts) {
   return [...out, ...distinctProblems(items)];
 }
 
-// The concept is written from the signed strategy and brand, before any
-// route is fixed (LEDGER 4ll): no creative-direction in the chain.
-export const CHAIN = ['client-brief', 'research-dossier',
-  'marketing-strategy', 'brand-guidelines', 'assessment-website',
-  'website-brief'];
-export const CITED = ['marketing-strategy', 'brand-guidelines',
-  'website-brief', 'product-screen-inventory'];
+// The concept is written from the signed client brief and the website
+// study, before any route is fixed (LEDGER 4ll, 4lm): no creative-direction.
+// Strategy and brand are inputs when present, never required.
+export const CHAIN = ['client-brief', 'assessment-website'];
+export const CITED = ['client-brief', 'assessment-website',
+  'product-screen-inventory'];
 
 /** No concept and no picture without the signed chain, ours included. */
 export function chainProblems(step, signed) {
