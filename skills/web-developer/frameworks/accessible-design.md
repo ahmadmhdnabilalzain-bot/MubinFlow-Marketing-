@@ -4,7 +4,10 @@ Use at design stage, before the markup exists. The build checks and the
 audit order live in [Accessibility to WCAG 2.2 AA](accessibility-aa.md);
 this file sets what the design must contain so that the build can pass.
 
-Verified: 2026-12-10
+Verified: 2026-12-16
+
+Map: "Order a senior works in" is the design list; then Arabic
+specifics, tools, overlays, failure modes, and Choosing last.
 
 ## Order a senior works in
 
@@ -39,6 +42,17 @@ Verified: 2026-12-10
 10. **Design authentication and help.** No puzzle-only login (3.3.8);
     help or a contact route in the same place on every page (3.2.6);
     do not ask for the same data twice (3.3.7). [S10]
+11. **Plan media alternatives.** Every video with speech gets captions,
+    every audio clip a transcript, and a film whose pictures carry
+    meaning the sound lacks an audio description; budget them in the
+    plan, not at launch. Rules in
+    [accessibility AA](accessibility-aa.md). [S45601][S45602][S45603]
+12. **Keep cognitive load low.** One task per screen, plain words, one
+    primary action, no timer on a form, no motion beside a field,
+    nothing to remember between steps. [S45609][judgment]
+13. **Design for forced colours.** Borders, icons and focus rings must
+    survive a limited palette: use `currentColor` and real borders,
+    not background-only cues. [S252][S265][judgment]
 
 ## Arabic and bilingual specifics
 
@@ -60,6 +74,9 @@ Verified: 2026-12-10
   such as headings, links, forms and colours.
 - Contrast checkers and Figma plugins: the designer runs them from
   the agent's token table.
+- The full testing mix (axe-core, keyboard, zoom, reduced motion,
+  forced colours, cognitive read) and what each catches is in
+  [accessibility AA](accessibility-aa.md).
 - Screen readers (VoiceOver, TalkBack, NVDA): no tool here runs them, so no
   screen-reader pass is claimed. The agent writes the test script: five tasks,
   read aloud, with the

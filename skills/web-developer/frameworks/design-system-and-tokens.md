@@ -5,7 +5,12 @@ more than one person editing, or an inherited look that has drifted.
 Do not use for a single campaign page: a short style note in the
 `landing-page-build` is enough. [judgment]
 
-Verified: 2026-12-10
+Verified: 2026-12-16
+
+Map: "What a senior owns" and "Order of work" are the method; "The
+numbers" are starting values; "Layers and mapping", "Component rules"
+and "Styling approach and libraries" are the rules of the system;
+"Tokens as data" and the checks come last.
 
 ## What a senior owns, decides and refuses
 
@@ -27,9 +32,11 @@ Verified: 2026-12-10
    text colours, background colours, font sizes, spacing values,
    button styles. More than 12 distinct greys, 8 font sizes or 3
    button looks means drift. [judgment]
-2. **Set tokens in three tiers.** Primitive (`blue-600: #1d4ed8`),
+2. **Set tokens in four layers.** Primitive (`blue-600: #1d4ed8`),
    semantic (`color-action`, `color-text-muted`), component
-   (`button-bg`). Pages use only semantic and component tokens.
+   (`button-bg`), and theme override (dark, Arabic mode, high
+   contrast). Pages use only semantic and component tokens. An
+   override changes semantic tokens only, never a component's rules.
    Done when no page rule holds a raw value. [judgment]
 3. **Validate pairs before naming them.** Every text and background
    pair that the system allows is checked at 4.5:1 (3:1 for large
@@ -37,8 +44,9 @@ Verified: 2026-12-10
 4. **Define components with states.** Each component has anatomy,
    variants, and the states default, hover, focus, active, disabled,
    error, loading. Done when focus is drawn for every control.
-5. **Document use and the Arabic behaviour.** One page per component:
-   when to use, when not, content limits, RTL behaviour, a11y notes.
+5. **Document use and the Arabic behaviour.** One page per component
+   with the spec fields below, including when to use and not, content
+   limits and RTL behaviour.
 6. **Map to the platform.** See
    [no-code and CMS builds](../playbooks/no-code-and-cms-builds.md).
    Done when each token has a named home in the build (a `theme.json`
@@ -61,6 +69,52 @@ All are starting points; change with reason. [judgment]
   the layout breaks. See [responsive layout](responsive-layout.md).
 - Target size at least 24 by 24 CSS px (WCAG 2.2 AA), 44 px for the
   main button on phones. [S10]
+
+## Layers and mapping
+
+- Name by role, not value: `color-action`, never `color-blue`. A
+  primitive is read only by a semantic token. [judgment]
+- Keep a written map, one row per token: design variable (Figma
+  collection and name), code variable (`--color-action`), home in the
+  build, and the layers it feeds. Done when a new designer or developer
+  finds any token in either place by its name alone. [judgment]
+- A theme override sits in its own block (`[data-theme="dark"]`,
+  `:lang(ar)`), listing only the semantic tokens that change.
+
+## Component rules
+
+- Small and single-purpose: one job, named props with types, no hidden
+  coupling to a parent or to global state, testable alone. [judgment]
+- No premature abstraction: build the first use inline, copy for the
+  second, extract on the third when behaviour and semantics match, not
+  only looks. Less code that does the job is the better code.
+  [judgment]
+- A one-off editorial section may break the system for a named reason
+  (the idea needs it); it still uses the tokens. Record the reason in
+  the hand-over notes. [judgment]
+- Each new dependency is vetted first:
+  [vet an app or plugin](../playbooks/vet-app-or-plugin.md).
+- Spec fields, one block per component: purpose; semantics (element,
+  role, name); states; keyboard keys; responsive behaviour; validation
+  rules and messages in both languages; tokens used. Done when no field
+  is blank or marked "n/a" without a reason. [judgment]
+- Controls with a state change (a switch, a toggle) move the knob and
+  the colour together, in 120 to 150 ms, and the target never moves.
+  [judgment]
+- A date or time field takes Arabic digits, works in RTL and by
+  keyboard, and shows its format as a hint. [judgment]
+
+## Styling approach and libraries
+
+- One primary styling approach per project: utility classes (Tailwind),
+  CSS modules, scoped component styles, or plain CSS with tokens. Mixing
+  two doubles the places a value can live. CSS-in-JS only for a stated
+  reason (runtime theming, a library constraint). [judgment]
+- A component library (Radix, React Aria, Headless UI, shadcn-style
+  copied components) gives behaviour and keyboard handling, not design.
+  Restyle it to the tokens, rerun the keyboard and screen-reader
+  checks, and test RTL (the library's direction provider). [judgment]
+  Check its licence and support before use.
 
 ## Tokens as data
 

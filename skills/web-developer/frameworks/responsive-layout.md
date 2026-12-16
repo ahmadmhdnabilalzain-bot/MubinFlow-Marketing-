@@ -4,7 +4,12 @@ Use when designing or reviewing layouts across phone, tablet and
 desktop, in both directions of text. The markup and CSS rules live in
 [HTML and CSS](html-css-foundations.md); this file decides the layout.
 
-Verified: 2026-12-14
+Verified: 2026-12-14; additions sourced 2026-12-16
+
+Map: "What a senior decides" is the order of work; "Numbers" are pass
+or fail; "Phone and tablet specifics" covers test ranges, safe areas,
+keyboard, hover and crops; then patterns, container queries, Choosing,
+failure modes.
 
 ## What a senior decides, in order
 
@@ -30,6 +35,13 @@ Verified: 2026-12-14
 7. **Look at eight widths.** Render and look at 320 to 1920 px in
    both languages ([eight widths](../playbooks/eight-widths.md));
    add 200% text and landscape on a phone.
+8. **Keep one navigation.** Same items, same order, same labels at
+   every breakpoint; only the form changes (bar to menu button).
+   A site that reorders or renames items between widths loses
+   returning visitors. [judgment] Task flows (checkout, forms, menus)
+   stay familiar; be unconventional only in the sections that carry the
+   idea. See [familiar patterns](
+   ../../design-foundations/interface/navigation-cards-tables.md).
 
 ## Numbers that decide pass or fail
 
@@ -43,6 +55,42 @@ Verified: 2026-12-14
 - Layout shift 0.1 or less: reserve image and banner space. [S1]
 - Line length 60 to 75 characters; Arabic reads best near the shorter
   end [judgment].
+
+## Phone and tablet specifics
+
+- Test ranges: phone 320 to 480, tablet portrait 768, tablet landscape
+  1024, small laptop 1280, desktop 1440 to 1920; also each value just
+  either side of a breakpoint, and a phone held in landscape.
+  [judgment]
+- Safe areas: with `viewport-fit=cover` in the viewport meta, pad fixed
+  bars with `env(safe-area-inset-bottom)` and the side insets so a
+  notch or home bar never covers the action. [S45606][S45605]
+- On-screen keyboard: it can cover a fixed bottom bar or the focused
+  field. Test each form with the keyboard open; `interactive-widget=
+  resizes-content` in the viewport meta makes the layout shrink to the
+  free space, and `env(keyboard-inset-height)` exists where the
+  VirtualKeyboard API is on. [S45606][S45605]
+- Browser chrome: size full-screen sections with `svh`, not `vh`
+  (see Failure modes). [S12311]
+- Hover: nothing essential waits behind hover. Gate hover-only
+  decoration with `@media (hover: hover)`; where `hover: none`, show
+  the state at rest. Size by `pointer: coarse` (44 px) against `fine`.
+  [S45607][S45608]
+- Art-directed crops: `srcset` and `sizes` only change size; use
+  `<picture>` with `<source media>` to give the phone a different crop
+  with the subject kept, not a shrunk desktop frame. [S45616]
+- Intrinsic sizing: let content set size with `min-content`,
+  `fit-content()` and `minmax(0, 1fr)`; a grid item with `1fr` and long
+  content overflows because its minimum is `auto`. [S45626]
+- Overflow: set `min-width: 0` on flex and grid children that hold long
+  text, and `overflow-wrap: anywhere` for long Arabic words, URLs and
+  codes; `anywhere` counts the break in sizing, `break-word` does not.
+  [S45625][S45626]
+- Page length: a long phone page needs chunks, anchor links to the
+  parts and a short summary first; scroll fatigue loses the action.
+  [judgment]
+- Battery and heat: no continuous full-screen blur, parallax or video
+  loop on phones; give the phone a still. [judgment]
 
 ## Layout patterns that work
 
