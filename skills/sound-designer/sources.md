@@ -7,6 +7,11 @@ Read 2026-12-14 for unit A16 (S35000 to S35010). ITU-R BS.2088
 and BS.2076 were read in full on 2026-12-14 for unit B15 [S38700]
 [S38701]. SMPTE ST 2098 and Dolby pages were not opened.
 
+Idea source, not read (2026-12-16): the open repository
+Moh4696/cinematic-skill (MIT) gave the idea that a film re-times to its
+voice. Its page answered 403 behind a sign-in, so nothing of it was
+read, copied or run; the rules in voice-led timing are our own.
+
 Not read, stated plainly (2026-12-11): the SMPTE calibration
 standards (85 dBC reference, sub offset) and the distributors' trailer
 loudness sheets (the UAE 82 dB Leq(m) figure is read second hand, from
