@@ -6028,7 +6028,7 @@ The owner's words are in
   landing page, one hero picture each (owner: "the concept is
   basically for the landing page"; asked "4? why not 5?", so five new
   concepts; the owner's R1 picture is ranked beside them as the
-  benchmark, not counted as one). The creative director approves one. Only then is the
-  rest planned: the picture list follows where each picture is used
+  benchmark, not counted as one). The creative director approves
+  one. Only then is the rest planned: the picture list follows where each picture is used
   on the page and how many elements move (each moving element gets
   its own layer, made by edits on the same base so they line up).
