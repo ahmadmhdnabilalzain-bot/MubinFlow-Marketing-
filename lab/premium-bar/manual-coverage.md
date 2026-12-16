@@ -5,7 +5,7 @@ numbered item (`### Gn.`) in the master guide files, which
 `skills/web-developer/SKILL.md` links. GSAP mentions are ignored (4dx).
 Test: `tools/site-rounds.test.mjs`.
 
-Columns: rule | pack file in `skills/web-developer/checklists` |
+Columns: rule | pack file in `skills/website-guide` |
 heading.
 
 G1 | master-guide.md | 60-30-10 balance

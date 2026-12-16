@@ -131,7 +131,7 @@ test('new files keep to 80 columns and about 300 lines', () => {
 });
 
 test('the minimum bar names the gates the code runs (4gv, 4iq)', async () => {
-  const bar = read('skills/web-developer/checklists/minimum-bar.md');
+  const bar = read('skills/website-guide/minimum-bar.md');
   const idx = await import('../packages/site-check/src/bar/index.mjs');
   const items = bar.match(/^\d+\. /gm) || [];
   assert.equal(items.length, idx.BAR_ITEMS);

@@ -53,7 +53,9 @@ const codeLines = (t) => t.split('\n').filter((l) => !NOT_CODE.test(l));
 /** The source files, apart from its own, that use a probe's export
  * in code (not in an import, a re-export or a comment). */
 export const UNWIRED = 'no code of the flow calls it, only tests';
-export const isUnwired = (why) => why.endsWith(UNWIRED);
+export const NOT_CARRIED = 'roles on the path do not list it: ';
+export const isUnwired = (why) => why.endsWith(UNWIRED)
+  || why.includes(NOT_CARRIED);
 
 export function usedBy(root, p) {
   const w = new RegExp(`\\b${esc(p.fn)}\\b`);
@@ -123,7 +125,7 @@ function rowProblems(p, life) {
 
 /** Why a probe fails: [] when the code it names exists and a test
  * file names it. `life` is the lifecycle rows by artifact id. */
-export function probeProblems(root, p, life, cat) {
+export function probeProblems(root, p, life, cat, extra = {}) {
   if (p.catalogue) return [...(cat?.get(p.catalogue)?.[p.key] === p.value
     ? [] : [`${probeLabel(p)}: the catalogue does not hold it`]),
   ...[`'${p.catalogue}'`, p.key, p.value].flatMap((n) =>
@@ -133,8 +135,10 @@ export function probeProblems(root, p, life, cat) {
       testProblems(root, p, n))];
   if (p.pack) {
     const dir = path.join(root, 'skills', p.pack);
+    const miss = extra.guideMissing ?? [];
     return [...(fs.existsSync(dir) ? [] : [`${probeLabel(p)}: not built`]),
-      ...testProblems(root, p, p.pack)];
+      ...(miss.length > 0 ? [`${probeLabel(p)}: ${NOT_CARRIED}`
+        + miss.join(', ')] : []), ...testProblems(root, p, p.pack)];
   }
   const text = read(root, p.file);
   if (text === null) return [`${probeLabel(p)}: file ${p.file} is missing`];
@@ -149,9 +153,10 @@ export function probeProblems(root, p, life, cat) {
  * probes and none fails. The gap is the ledger wording, or the
  * failing probes. A soft requirement names code still being built
  * elsewhere: its failing probes are a gap, not a problem. */
-export function requirementInfo(root, r, life, cat) {
+export function requirementInfo(root, r, life, cat, extra) {
   const probes = (r.probes ?? []).map((p) => ({
-    ...p, label: probeLabel(p), problems: probeProblems(root, p, life, cat) }));
+    ...p, label: probeLabel(p),
+    problems: probeProblems(root, p, life, cat, extra) }));
   const bad = probes.flatMap((p) => p.problems);
   const proven = probes.length > 0 && bad.length === 0;
   const out = { id: r.id, ledger: r.ledger, text: r.text, proven,

@@ -6478,3 +6478,49 @@ The owner's words are in
   the logo question is asked only on a new site. An upgrade recorded
   with no brand is refused unless the site survey itself found no
   logo on the site.
+
+### 4ly. The creative director runs on Google's strongest model (owner, 16 Dec)
+
+- **Owner**: the creative director cannot be on Sonnet; it must run
+  on Google's strongest Gemini model, because it checks visually.
+- **Decided by the lead**: the creative director's runtime model is
+  `gemini-4-carbon` (the strongest Gemini model per
+  `skills/gemini/platform-map.md`, read 16 Dec), called through the
+  Google relay and metered, with the same lean prompt, pack search
+  and step tools as any agent. In the council its seat is the Gemini
+  member. No Haiku seat on client work (4db). A test fails when the
+  runtime file names another model for the role.
+
+### 4lz. "Do you have a website?" is the first question (owner, 16 Dec)
+
+- **Owner**: whether the client has a website is asked at the start
+  of the chat, before any requirements, because everything after
+  depends on it.
+- **Decided by the lead**: the intake records "has a website" (and
+  its address) before any other brief item; the chat refuses to
+  record requirements, run the survey or read the scenario until it
+  is recorded. Everything after branches on it (4ls, 4lx).
+
+### 4lz-a. On an upgrade, ask for the logo file (owner, 16 Dec)
+
+- **Owner**: with a website the logo is there, but we still ask the
+  client for the logo file; it is easier than pulling it off the site.
+- **Decided by the lead**: on an upgrade the chat asks the client to
+  upload the original logo file (vector or large picture), and reads
+  the colours and fonts from the site for the client to confirm. The
+  copy pulled from the site is kept only as a fallback, recorded as
+  such, when the client has no file; the brand source says which.
+
+### 4ma. Cache shared material; batch what is not live (owner, 16 Dec)
+
+- **Owner**: cache the brand material and tool definitions every
+  agent of a client shares (90-95% cheaper reads on Claude and
+  Gemini); run deliverables that need no live answer (monthly SEO
+  audits, keyword clustering, content calendars) through the batch
+  endpoints (about half the price).
+- **Decided by the lead**: every agent's system prompt and tool list
+  stay byte-identical per step, with the client's shared material in
+  that cached prefix, on Claude and on Gemini; a test fails when a
+  run's prefix changes between runs of a step. A step marked "not
+  live" in the lifecycle runs through the batch endpoint when its
+  work is a single request, and its cost line says so.

@@ -82,3 +82,10 @@ export function roleInfo(root, role, cache) {
     websiteGuide: h.skills.includes(WEBSITE_GUIDE)
       && fs.existsSync(path.join(root, 'skills', WEBSITE_GUIDE)) };
 }
+
+/** Does the role's agent file list the shared website pack, and does
+ * the pack exist? */
+export function carriesGuide(root, role) {
+  return agentHeader(root, role).skills.includes(WEBSITE_GUIDE)
+    && fs.existsSync(path.join(root, 'skills', WEBSITE_GUIDE));
+}

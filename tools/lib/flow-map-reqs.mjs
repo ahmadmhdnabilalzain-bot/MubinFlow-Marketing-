@@ -91,15 +91,15 @@ export const REQS = {
       fn(OW, 'councilProblems', OWT), fn('packages/contract/src/' +
       'marketing-art-council-record.ts', 'MarketingCouncilRecord',
       'packages/contract/tests/marketing-art-council-record.test.ts')] },
-    { id: 'council-run', ledger: '4lm 3', text: 'code that runs the ' +
-      'council: one call per member on its own model, from the chat\'s ' +
-      'brief', gap: '4lm 3: no code runs the council; the record is ' +
-      'checked after the fact (councilProblems) but nothing makes the ' +
-      'calls' },
-    { id: 'council-knowledge', ledger: '4lp', soft: true,
-    text: 'every member ' +
-      'carries the shared website pack', probes: [
-      { pack: 'website-guide', test: 'tools/flow-map.test.mjs' }] },
+    { id: 'council-run', ledger: '4lm 3', text: 'code runs the council: ' +
+      'one call per member on its own model, held to the time limit',
+    probes: [fn(`${MK}council-run.ts`, 'marketingRunCouncil',
+      `${MT}council.test.ts`)] },
+    { id: 'council-knowledge', ledger: '4lp', text: 'every member ' +
+      'carries the shared website pack and the core do\'s and don\'ts',
+    probes: [{ pack: 'website-guide', test: 'tools/flow-map.test.mjs' },
+      fn('packages/runner/src/council-core.ts', 'marketingReadCouncilCore',
+        'packages/runner/tests/council-core.test.ts')] },
   ],
   concepts: [
     { id: 'concepts-five', ledger: '4lm 4', text: 'five distinct ' +

@@ -1,0 +1,87 @@
+// Plants one fault at a time in the council's code, runs the council
+// tests, files what fails, then restores the file and runs them again.
+// Usage: node lab/w-council/faults/run-faults.mjs
+import { execFileSync } from "node:child_process";
+import fs from "node:fs";
+
+const S = "packages/marketing/src/marketing/services";
+const C = "packages/contract/src/marketing-council.ts";
+const faults = [
+  { id: "F1-schema-accepts-over-limit", file: C,
+    from: "  if (r.elapsedMs > r.limitMs) {", to: "  if (false) {" },
+  { id: "F2-no-time-check-between-rounds", file: `${S}/council-run.ts`,
+    from: "  if (overLimit(r)) stop(`past the limit of ${r.limitMs} ms in "
+      + "${round}`);", to: "" },
+  { id: "F3-limit-can-be-raised", file: `${S}/council-round.ts`,
+    from: "const limitMs = Math.min(o.limitMs ?? MARKETING_COUNCIL_LIMIT_MS,\n    MARKETING_COUNCIL_LIMIT_MS);",
+    to: "const limitMs = o.limitMs ?? MARKETING_COUNCIL_LIMIT_MS;" },
+  { id: "F4-no-timeout-abort", file: `${S}/council-run.ts`,
+    from: "setTimeout(() => r.ctl.abort(), r.limitMs)",
+    to: "setTimeout(() => undefined, r.limitMs)" },
+  { id: "F5-ai-gate-removed", file: `${S}/council-gates.ts`,
+    from: 'if (AI.test(d[k])) out.push(`the ${k} says AI`);', to: "" },
+  { id: "F6-bench-loss-not-refused", file: `${S}/council-run.ts`,
+    from: 'if (w.bench.result === "lost") stop(',
+    to: 'if (false) stop(' },
+  { id: "F7-self-back-counted", file: `${S}/council-gates.ts`,
+    from: "if (!hit || hit.draft.drafter === r.member) return;",
+    to: "if (!hit) return;" },
+  { id: "F8-drafter-shown-to-reviewers", file: `${S}/council-prompts.ts`,
+    from: "draft: { id: _i, drafter: _d, ...c } }) =>",
+    to: "draft: c }) =>" },
+  { id: "F9-bench-prompt-names-the-set", file: `${S}/council-bench.ts`,
+    from: '"You judge two sets of five landing-page concepts for a UAE business",',
+    to: '"You judge the council\'s set against the owner\'s set for a UAE business",' },
+  { id: "F10-concept-contract-not-run", file: `${S}/council-concepts.ts`,
+    from: "    checkConceptBreadth(l, [], ctx);\n", to: "" },
+  { id: "F11-one-vendor-allowed", file: `${S}/council-run.ts`,
+    from: "  if (new Set(left.map((s) => s.vendor)).size\n    < MARKETING_COUNCIL_VENDORS_MIN) {",
+    to: "  if (false) {" },
+  { id: "F13-core-hash-not-required", file: `${S}/council-run.ts`,
+    from: "if (note.core !== coreId(i)) {", to: "if (false) {" },
+  { id: "F14-pack-read-not-required", file: `${S}/council-run.ts`,
+    from: "if (m.readsPacks === true && !files.some((f) =>",
+    to: "if (false && !files.some((f) =>" },
+  { id: "F15-record-accepts-seat-without-core", file: C,
+    from: "if (s.core?.hash !== r.coreHash) {", to: "if (false) {" },
+  { id: "F16-record-accepts-no-guide-read", file: C,
+    from: "} else if (s.core.readsPacks && !s.core.filesRead.some((f) =>",
+    to: "} else if (false && !s.core.filesRead.some((f) =>" },
+  { id: "F17-core-hash-not-checked", file: `${S}/council-run.ts`,
+    from: "if (!coreHolds(input.core)) stop(", to: "if (false) stop(" },
+  { id: "F18-unknown-cite-allowed", file: `${S}/council-gates.ts`,
+    from: "if (!i.core.ruleIds.includes(c)) {", to: "if (false) {" },
+  { id: "F19-core-left-out-of-the-prompt", file: `${S}/council-prompts.ts`,
+    from: "item ids are cited\", i.core.text),",
+    to: "item ids are cited\", \"\"),", },
+];
+
+const test = () => {
+  try {
+    const o = execFileSync("npx", ["vitest", "run",
+      "tests/marketing/council.test.ts", "--testTimeout=2500"],
+    { cwd: "packages/marketing", encoding: "utf8",
+      stdio: ["ignore", "pipe", "pipe"] });
+    return { pass: true, out: o };
+  } catch (e) { return { pass: false, out: `${e.stdout}${e.stderr}` }; }
+};
+const lines = (o) => o.split("\n").filter((l) => /FAIL|Tests /.test(l))
+  .map((l) => l.trim()).join("\n");
+
+const out = [];
+for (const f of faults) {
+  const src = fs.readFileSync(f.file, "utf8");
+  if (!src.includes(f.from)) { out.push(`${f.id}: PLANT FAILED (text gone)`);
+    continue; }
+  fs.writeFileSync(f.file, src.replace(f.from, f.to));
+  const broken = test();
+  fs.writeFileSync(f.file, src);
+  const fixed = test();
+  out.push(`## ${f.id}\nfile: ${f.file}\nplanted: ${f.from.slice(0, 70)}`
+    + ` -> ${f.to.slice(0, 40)}\nwith the fault: ${broken.pass
+      ? "TESTS PASSED (no test catches it)" : "TESTS FAIL"}\n`
+    + `${lines(broken.out)}\nfault removed: ${fixed.pass ? "TESTS PASS"
+      : "STILL FAILING"}\n`);
+}
+fs.writeFileSync("lab/w-council/faults/faults.md", out.join("\n"));
+console.log(out.join("\n"));

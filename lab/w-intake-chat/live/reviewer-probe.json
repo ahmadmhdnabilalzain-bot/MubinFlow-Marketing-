@@ -1,0 +1,85 @@
+{
+ "cases": [
+  {
+   "name": "sound brief, open items recorded",
+   "wantEnough": true,
+   "got": true,
+   "ok": true,
+   "gaps": [],
+   "later": [
+    "Price list and Instagram photos come from Noor by Friday 20 Dec. The brief names the owner and the date, so this is acceptable.",
+    "Say who at the agency checks that the price list and photos arrived.",
+    "Name the services in the list, for example hair, beauty and bridal packages.",
+    "Give the Arabic and English content plan, including who supplies the Arabic copy.",
+    "Give the WhatsApp number the booking form sends to. The contact number may be the same one, but the brief doesn't say so.",
+    "Add any style preferences or example sites.",
+    "Add the domain and hosting."
+   ]
+  },
+  {
+   "name": "missing the business",
+   "wantEnough": false,
+   "got": false,
+   "ok": true,
+   "gaps": [
+    "The brief doesn't say what the business is and does. The word 'salon' appears only in the Booking line, and the services and bridal pages hint at it. There is no outright statement of the business type, its offer or its location. Add a plain description, such as the kind of salon, its main services and where it is."
+   ],
+   "later": [
+    "The salon's name and Noor's role are not stated.",
+    "Tone, style and example sites the client likes.",
+    "Which language is the default, and whether the Arabic and English pages mirror each other.",
+    "Whether the price list and photos can arrive by Friday 20 Dec. The brief names Noor as owner and gives a date, so this is acceptable as it stands. Note that 20 Dec 2026 is a Sunday, so the date should be confirmed.",
+    "Domain, hosting, and the WhatsApp number the booking form will send to.",
+    "Brand colours, fonts and the logo service timeline."
+   ]
+  },
+  {
+   "name": "missing the audience",
+   "wantEnough": false,
+   "got": false,
+   "ok": true,
+   "gaps": [
+    "Audience is not stated. The brief never says who the site is for, such as the clients' age, whether they are residents or visitors, or what they are looking for. 'Ladies-only' describes the salon, and the audience can only be guessed from it. Add an explicit audience line."
+   ],
+   "later": [
+    "Price list and photos are open items. Noor owns them and both are due Friday 20 Dec, so they are acceptable as they stand.",
+    "Booking is a form that sends a WhatsApp message. Confirm the WhatsApp number and what the form fields are.",
+    "No tone, style or competitor references. The logo service will set the brand direction.",
+    "Arabic and English are both wanted. Say which is the default language and who supplies the Arabic copy.",
+    "Add the salon's address and opening hours for the contact page."
+   ]
+  },
+  {
+   "name": "missing the pages",
+   "wantEnough": false,
+   "got": false,
+   "ok": true,
+   "gaps": [
+    "Pages wanted are not stated. The brief has no page list, such as home, services and prices, gallery, booking or contact. The creative director can't write concepts, and the web developer can't scope the build, without one."
+   ],
+   "later": [
+    "Open items are acceptable: Noor sends the price list and Instagram photos by Friday 20 Dec. Both name who and when. Add who checks them on the agency side.",
+    "Audience could be sharper, for example the languages each group uses and the areas within Abu Dhabi.",
+    "The booking form to WhatsApp is noted. Confirm the WhatsApp number and consent wording later.",
+    "Tone and style preferences, and Arabic and English content ownership, are not given."
+   ]
+  },
+  {
+   "name": "missing the brand",
+   "wantEnough": false,
+   "got": false,
+   "ok": true,
+   "gaps": [
+    "Brand source is not stated. The brief doesn't say whether Noor Salon has an existing brand (logo, colours, fonts, guidelines) or has none, in which case the logo service would come first. Concepts and the build both depend on this."
+   ],
+   "later": [
+    "Which services the salon offers, and a sample of the price list. Noor sends the list by Fri 20 Dec, so this is recorded and not blocking.",
+    "Photos: Noor sends Instagram highlights by Fri 20 Dec, which is recorded. Check that the images are usable, and that the women-only setting is respected in any images of clients.",
+    "Booking form detail: which WhatsApp number receives it, and which fields the form asks for.",
+    "Arabic and English: say who supplies or checks the Arabic copy, and which language is the default.",
+    "Domain and hosting, and any tone or style references."
+   ]
+  }
+ ],
+ "costUsd": 0.076794
+}

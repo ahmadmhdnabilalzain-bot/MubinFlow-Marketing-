@@ -1,0 +1,240 @@
+{
+ "job": "INT-council",
+ "status": "refused",
+ "refusedWhy": "after round 2 only 2 members are left, at least 3 are needed",
+ "seats": [
+  {
+   "id": "claude-sonnet",
+   "vendor": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "ms": 35657,
+   "costUsd": 0.21372799999999997,
+   "failures": []
+  },
+  {
+   "id": "gemini",
+   "vendor": "google",
+   "model": "gemini-4-carbon",
+   "ms": 43077,
+   "costUsd": 0.1619,
+   "failures": []
+  },
+  {
+   "id": "claude-haiku",
+   "vendor": "anthropic",
+   "model": "claude-haiku-5-5",
+   "ms": 58148,
+   "costUsd": 0.008334,
+   "failures": [
+    {
+     "phase": "draft",
+     "why": "claude-haiku: the run ended as failed: limit: 120 seconds"
+    }
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "member": "claude-sonnet",
+   "sector": "MubinFlow sells business software and an agency service to UAE owners, managers and insurance brokers. These buyers want a quick answer to what it does, for whom, at what fixed AED price, and how to start. They want real product screens, honest example-data labels, English and Arabic of equal quality, and proof that nothing goes out without their approval. Brokers want to see renewals, quotes and claims in use. Premium craft signals capability.",
+   "attractive": "Make the site a pinned, scroll-driven tour in which one calm approval gesture carries through every scene. Real 3D belongs in a single hero object, with a still fallback. Show the two live products as full-width doors, then six coming-soon names as quiet silhouettes with no promises. Use level statements, Arabic set with the same typographic care as English, and fast phone loads. Add one bold idea: the page asks you to approve it.",
+   "extraValue": "Offer an Arabic-first reading mode with a one-touch language flip that keeps the scroll position. Add a plain-words 'what happens after you press start' strip for Marketing, covering sign-up, order, payment and plan. Add a printable one-page sheet for brokers to pass to a colleague. Add a built-in event list so requests and sign-ups can be counted from day one. Add a privacy-first, cookie-free contact flow that states reply time only once the owner confirms it."
+  },
+  {
+   "member": "gemini",
+   "sector": "UAE business owners and insurance brokers are fatigued by opaque agency retainers, slow sales calls, and the fear of automated tools publishing unchecked work. They want transparent, fixed AED pricing, proof of editorial control, and real software screens rather than vague promises. For MubinFlow - Marketing, buyers want to see how smart software works while they approve every piece; for MubinFlow - Insurance Brokers, brokers need immediate visual proof of client records, renewals, quotations, and claims.",
+   "attractive": "Stage MubinFlow as kinetic precision architecture in fast WebGL, built to stand beside Lusion and Obys with an instant static fallback. Scrolling rotates a sculpted 3D core that opens into live chambers for MubinFlow - Marketing and MubinFlow - Insurance Brokers, flanked by six sealed monoliths bearing names only: Projects Management, Legal, F&B, Event Management, Facilities Management, and Factories. Choreographing Modern Standard Arabic and English with equal typographic authority makes the family look unmistakably Dubai-made and expensive.",
+   "extraValue": "Embed a tactile, zero-login Approval Micro-Sandbox and a fixed-AED Service Composer right on the landing page. Visitors can physically tap to approve or request a revision on a clearly captioned example piece, dissolving their core objection through action rather than copy. Beside it, an interactive composer lets owners tally fixed AED monthly and one-off packages—from social media and paid ads to a website or logo—turning passive browsing into confident sign-up intent."
+  },
+  {
+   "member": "claude-haiku",
+   "sector": "MubinFlow sells two things to UAE buyers: marketing run by smart agents at fixed AED prices, and a system for UAE insurance brokers. Owners fear automated work going out without their say, so they want to see who approves what, what it costs and who answers. Brokers want to know the system handles client records, renewals, quotations and claims. Both buyers read English and Arabic, mostly on phones, and want a short path to a demo or sign-up without writing a message first.",
+   "attractive": "Premium through restraint: a pinned, scroll-led walk through the real approval flow, where each step waits for the visitor's own tap, shown with honestly captioned example data. The two live products get equal weight, with six coming-soon names and no dates. Fixed AED prices appear with no VAT line. Arabic is a full right-to-left page at the same standard. The phone view loads fast and stays calm, with a static fallback for any motion.",
+   "extraValue": "A plain 'what happens after you ask' timeline: the reply route and who answers, with a response time shown only once the owner confirms it. A one-page checklist for UAE brokers on what a renewal and quotation system should hold, with no compliance claim. A short smart-software glossary in both languages, so Arabic and English readers meet the same terms. Each extra is a draft for the owner to approve before anything is published."
+  }
+ ],
+ "drafts": [
+  {
+   "headline": "Eight business systems. One Dubai licence.",
+   "message": "One family of UAE business systems, a system for each sector, from one maker.",
+   "idea": "A family-tree page: MubinFlow is the parent, each sector system is a branch. Two are live and six are coming soon, so the page shows what exists and what is on the way.",
+   "layout": "Single column with a branching diagram as the spine: hero, family of systems, Marketing, Insurance Brokers, coming soon, maker, contact.",
+   "sections": [
+    "Hero",
+    "The family",
+    "MubinFlow - Marketing",
+    "MubinFlow - Insurance Brokers",
+    "Coming soon",
+    "Made in Dubai",
+    "Start"
+   ],
+   "type": "Arabic-ready geometric sans for headlines, calm text sans for body; large numerals for the live and coming counts.",
+   "colour": "Warm off-white ground, deep ink text, one desert-amber accent for the live branches, grey for the coming-soon ones.",
+   "hero": "A tree drawing itself from one trunk into eight named branches. Two branches light up as live, six stay outlined and show their names only.",
+   "productAndWork": "Marketing and Insurance Brokers each get a card with a plain description and one action. No screens are shown, because none are confirmed for use.",
+   "motion": "Branches draw in on scroll and the live ones light up. Reduced-motion users get a static diagram.",
+   "statement": "S1",
+   "shows": "none",
+   "screenIds": [],
+   "sampleLabelled": false,
+   "id": "claude-sonnet-1",
+   "drafter": "claude-sonnet"
+  },
+  {
+   "headline": "You approve every piece. Smart software does the rest.",
+   "message": "Smart software does the marketing work, and you decide what goes out.",
+   "idea": "A page built around the approval moment. Each section is a piece waiting for a client's yes, so control is the product.",
+   "layout": "Vertical timeline of one piece moving from brief to approved, then fixed prices, then sign-up, then the sister product.",
+   "sections": [
+    "Hero",
+    "How a piece gets approved",
+    "What you get",
+    "Fixed AED prices",
+    "Sign up",
+    "Also from MubinFlow",
+    "Coming soon"
+   ],
+   "type": "Bold display sans for the headline, mono-spaced labels for stages, readable body sans in English and Arabic.",
+   "colour": "Near-black and cream with a single approval-green used only on the Approve action.",
+   "hero": "A large Approve button resting on a card that is waiting for a decision, with the headline above it.",
+   "productAndWork": "A staged sequence of the approval flow. Any sample piece in it is clearly labelled as an example.",
+   "motion": "The card slides through each stage when you press Approve. Nothing moves on its own.",
+   "statement": "S1",
+   "shows": "none",
+   "screenIds": [],
+   "sampleLabelled": true,
+   "id": "claude-sonnet-2",
+   "drafter": "claude-sonnet"
+  },
+  {
+   "headline": "Built for how UAE sectors actually work.",
+   "message": "Business systems made for each UAE sector, starting with insurance brokers.",
+   "idea": "Lead with the sector, not the software. A sector selector reframes the page around the visitor's trade, and a sector that is not live yet shows as coming soon.",
+   "layout": "Sector picker at the top that rewrites the page below it: hero, picker, live sector, coming-soon sectors, maker, demo or sign-up.",
+   "sections": [
+    "Hero",
+    "Pick your sector",
+    "Insurance Brokers",
+    "Marketing",
+    "Coming soon",
+    "Why one maker",
+    "Book a demo"
+   ],
+   "type": "Editorial serif headlines with a clean sans for body. Arabic uses a matching calligraphic-leaning face with equal weight.",
+   "colour": "Deep Gulf teal with sand neutrals and a brass accent.",
+   "hero": "Eight sector tiles in a skyline silhouette of Dubai. Two are bright and six are quiet.",
+   "productAndWork": "Each sector gets a text panel. The Insurance Brokers panel has a Book a demo button. Marketing links to sign-up and checkout.",
+   "motion": "Tiles rise like a skyline on load. The picker cross-fades the panels.",
+   "statement": "S1",
+   "shows": "none",
+   "screenIds": [],
+   "sampleLabelled": false,
+   "id": "claude-sonnet-3",
+   "drafter": "claude-sonnet"
+  },
+  {
+   "headline": "You approve every piece.",
+   "message": "Smart software makes your monthly marketing at fixed AED prices, and nothing leaves until you decide; UAE insurance brokers run records, renewals, quotations and claims in one system.",
+   "idea": "The page itself waits for your approval: a tactile, zero-login stamp mechanic unlocks the tour, dissolving the buyer's core fear through action rather than persuasion.",
+   "layout": "Pinned full-bleed viewport sequence: interactive approval gate hero, live Marketing sandbox, fixed-AED composer, Insurance Brokers demo chamber, six non-clickable coming-soon monoliths, footer.",
+   "sections": [
+    "Approval Gate Hero",
+    "MubinFlow - Marketing Live Screen",
+    "Silence Rule and Revision Terms",
+    "Fixed-AED Package Composer",
+    "MubinFlow - Insurance Brokers Chamber",
+    "Six Coming-Soon Sectors",
+    "Contact and Demo Form"
+   ],
+   "type": "Architectural display grotesque paired with crisp Modern Standard Arabic of matched x-height, stroke weight and tight, authoritative grid alignment.",
+   "colour": "Obsidian shades from the fixed brand palette with brushed-slate surfaces and one high-contrast approval accent reserved strictly for decision buttons.",
+   "hero": "A sculpted WebGL glass approval seal hovering over the real waiting screen; tapping Approve or Request Change physically shifts the lighting and opens the tour.",
+   "productAndWork": "Real Marketing approval and returned-piece screens sit inside interactive frames marked Example (made-up bakery), with the 48h/24h silence rule and download-zip delivery stated plainly.",
+   "motion": "Scroll-pinned camera glides with spring-damped approval taps targeting Lusion-grade fluidity, backed by an instant static fallback keeping phone LCP under 2.5s.",
+   "statement": "S6",
+   "shows": "product",
+   "screenIds": [
+    "client-waiting",
+    "client-piece-returned",
+    "client-plan"
+   ],
+   "sampleLabelled": true,
+   "id": "gemini-1",
+   "drafter": "gemini"
+  },
+  {
+   "headline": "Two live systems for UAE business. Six more in the family.",
+   "message": "MubinFlow - Marketing delivers 16 or 24 approved pieces a month at fixed AED prices; MubinFlow - Insurance Brokers organises client records, renewals, quotations and claims.",
+   "idea": "Kinetic precision architecture: a rotating 3D core representing QuotesDone Technologies splits into two open, walkable live chambers flanked by six sealed, silent sector monoliths.",
+   "layout": "Asymmetric split-screen showroom: central 3D family spine on desktop (stacked clean cards on phone) leading into two deep product wings, six name-only plinths, and an enquiry band.",
+   "sections": [
+    "Dubai Sector Spine Hero",
+    "MubinFlow - Marketing Wing",
+    "How Monthly Zip Delivery Works",
+    "Fixed AED Price Ledger",
+    "MubinFlow - Insurance Brokers Wing",
+    "Six Sealed Sector Plinths",
+    "Direct Sign-Up and Demo Desk"
+   ],
+   "type": "Editorial neo-grotesque with tabular numerals for AED price lines, mirrored into full right-to-left Modern Standard Arabic without monospace fallbacks.",
+   "colour": "Deep tonal shades of the fixed palette for the family core, opening into crisp light tints inside the two live product wings for effortless screen legibility.",
+   "hero": "A precision-milled 3D core with two illuminated apertures—MubinFlow - Marketing and MubinFlow - Insurance Brokers—and six matte-dark nameplates that do not click.",
+   "productAndWork": "Shows client-home, client-waiting and cropped invoice screens captioned Example, alongside a clear fixed-AED ledger (no VAT line) and an honest note that we do not post for you.",
+   "motion": "Obys-inspired typographic curtain reveals and smooth WebGL chamber transitions tied to scroll velocity, degrading gracefully to crisp CSS transforms on low-power phones.",
+   "statement": "S1",
+   "shows": "product",
+   "screenIds": [
+    "client-home",
+    "client-waiting",
+    "invoice"
+   ],
+   "sampleLabelled": true,
+   "id": "gemini-2",
+   "drafter": "gemini"
+  },
+  {
+   "headline": "See the piece waiting. One touch decides.",
+   "message": "Look inside the real approval screen before you sign up for fixed-AED marketing, or book a private walkthrough of MubinFlow - Insurance Brokers.",
+   "idea": "Radical software candour: strip away agency theatre and open directly inside a life-size, inspectable product viewport with an instant English/Arabic flip that keeps scroll position.",
+   "layout": "Single-column swiss inspection table: oversized live screen stage first, line-by-line fixed AED price board second, Insurance Brokers walkthrough dossier third, quiet sector index last.",
+   "sections": [
+    "Live Screen Inspection Stage",
+    "One-Touch Approval and Change Flow",
+    "Fixed AED Prices Without Surprises",
+    "What Happens After You Sign Up",
+    "MubinFlow - Insurance Brokers Dossier",
+    "Coming Soon Sector Index",
+    "Email-First Demo Request"
+   ],
+   "type": "High-contrast geometric sans and matching Arabic UI Naskh-grotesque hybrid, giving equal typographic dignity to product captions, price tables and legal licence plates.",
+   "colour": "Warm stone tints from the fixed palette with deep ink typography, framing the real software screens like archival prints on an inspection table.",
+   "hero": "No abstract artwork: a floating WebGL glass loupe glides across client-waiting and client-piece-returned, magnifying the one-touch approve button and Arabic caption.",
+   "productAndWork": "Pairs client-waiting, client-piece-returned and sign-up screens (all tagged Example) with a four-step post-checkout timeline and a plain broker capabilities sheet.",
+   "motion": "Tactile optical-loupe refraction in WebGL on pointer/gyroscope move with zero layout shift (CLS under 0.01) and a fast static crop on phones.",
+   "statement": "S3",
+   "shows": "product",
+   "screenIds": [
+    "client-waiting",
+    "client-piece-returned",
+    "sign-up"
+   ],
+   "sampleLabelled": true,
+   "id": "gemini-3",
+   "drafter": "gemini"
+  }
+ ],
+ "dropped": [],
+ "reviews": [],
+ "picks": [],
+ "elapsedMs": 63762,
+ "targetMs": 120000,
+ "limitMs": 300000,
+ "withinTarget": true,
+ "phaseMs": {
+  "brainstorm": 24832,
+  "draft": 38927,
+  "review": 0,
+  "bench": 0
+ },
+ "costUsd": 0.38396199999999997
+}

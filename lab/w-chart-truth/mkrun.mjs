@@ -44,8 +44,8 @@ o += `
 - pictures-prompts proves the plan checker, not that agents write plans.
 - row probes are proved by tools/flow-rows.test.mjs, which asserts each row.
 - agents of client-only nodes (pay, hosting) are not read from code: red.
-- 4lp (website-guide) and the council runner (w-council) are not merged:
-  their requirements stay missing until keen-hawking holds them.
+- 4lp: the pack exists; seven roles on the path do not list it;
+  the council runner and core reader exist and are tested, but no flow code calls them.
 - 4lz (website question first) and the upgrade-brand refusal are not in
   code yet: missing.
 `;

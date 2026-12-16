@@ -61,10 +61,10 @@ Models come from org/runtime.json. I read each BUILT probe by hand.
 - BUILT [4lm 3] a council of at least three members on two vendors
   - tools/lib/order-wiring.mjs:councilProblems:tools/order-wiring.test.mjs
   - packages/contract/src/marketing-art-council-record.ts:MarketingCouncilRecord:packages/contract/tests/marketing-art-council-record.test.ts
-- MISSING [4lm 3] code that runs the council: one call per member on its own model, from the chat's brief
-  - why: 4lm 3: no code runs the council; the record is checked after the fact (councilProblems) but nothing makes the calls
-- MISSING [4lp] every member carries the shared website pack
-  - why: every member carries the shared website pack: pack skills/website-guide: not built
+- MISSING [4lm 3] code runs the council: one call per member on its own model, held to the time limit
+  - why: code runs the council: one call per member on its own model, held to the time limit: packages/marketing/src/marketing/services/council-run.ts marketingRunCouncil: no code of the flow calls it, only tests
+- MISSING [4lp] every member carries the shared website pack and the core do's and don'ts
+  - why: every member carries the shared website pack and the core do's and don'ts: pack skills/website-guide: roles on the path do not list it: arabic-editor, cro-specialist, gulf-reader, operations-manager, project-manager, quality-reviewer, seo-specialist; packages/runner/src/council-core.ts marketingReadCouncilCore: no code of the flow calls it, only tests
 
 ## 5 concepts (proven)
 
@@ -165,7 +165,7 @@ Models come from org/runtime.json. I read each BUILT probe by hand.
 - pictures-prompts proves the plan checker, not that agents write plans.
 - row probes are proved by tools/flow-rows.test.mjs, which asserts each row.
 - agents of client-only nodes (pay, hosting) are not read from code: red.
-- 4lp (website-guide) and the council runner (w-council) are not merged:
-  their requirements stay missing until keen-hawking holds them.
+- 4lp: the pack exists; seven roles on the path do not list it;
+  the council runner and core reader exist and are tested, but no flow code calls them.
 - 4lz (website question first) and the upgrade-brand refusal are not in
   code yet: missing.

@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { A11Y_NEVER, BAR_NEVER, lintNever } from "../src/never";
 
-const dir = join(__dirname, "../../../skills/web-developer/checklists");
+const dir = join(__dirname, "../../../skills/website-guide");
 const listed = new Set(["anti-patterns.md", "anti-patterns-2.md"]
   .flatMap((f) => [...readFileSync(join(dir, f), "utf8")
     .matchAll(/^### ([A-Z]\d+)\./gm)].map((m) => m[1]!)));

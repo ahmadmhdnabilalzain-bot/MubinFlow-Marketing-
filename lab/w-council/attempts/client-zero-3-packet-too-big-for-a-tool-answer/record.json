@@ -1,0 +1,89 @@
+{
+ "job": "INT-council",
+ "status": "refused",
+ "refusedWhy": "after round 1 only 1 members are left, at least 3 are needed",
+ "coreHash": "5f37802d03552d0c9f127c6615cf1ef05e1224ea0b441ebc4577eb8f09e476c9",
+ "seats": [
+  {
+   "id": "claude-sonnet",
+   "vendor": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "ms": 13565,
+   "costUsd": 0.121542,
+   "core": {
+    "hash": "",
+    "readsPacks": false,
+    "filesRead": [
+     "website-guide/anti-patterns.md",
+     "website-guide/minimum-bar.md"
+    ]
+   },
+   "cited": [],
+   "failures": [
+    {
+     "phase": "brainstorm",
+     "why": "the answer does not carry the website knowledge core"
+    }
+   ]
+  },
+  {
+   "id": "gemini",
+   "vendor": "google",
+   "model": "gemini-4-carbon",
+   "ms": 25412,
+   "costUsd": 0.103756,
+   "core": {
+    "hash": "5f37802d03552d0c9f127c6615cf1ef05e1224ea0b441ebc4577eb8f09e476c9",
+    "readsPacks": false,
+    "filesRead": []
+   },
+   "cited": [],
+   "failures": []
+  },
+  {
+   "id": "claude-haiku",
+   "vendor": "anthropic",
+   "model": "claude-haiku-5-5",
+   "ms": 25400,
+   "costUsd": 0.009177,
+   "core": {
+    "hash": "",
+    "readsPacks": false,
+    "filesRead": [
+     "website-guide/anti-patterns.md",
+     "website-guide/minimum-bar.md"
+    ]
+   },
+   "cited": [],
+   "failures": [
+    {
+     "phase": "brainstorm",
+     "why": "the answer does not carry the website knowledge core"
+    }
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "member": "gemini",
+   "sector": "UAE business owners and insurance brokers are tired of opaque retainers, erratic freelancers, and clumsy legacy tools. Owners fear automated work publishing unchecked, so they want unmistakable editorial control—knowing they approve every piece—paired with upfront, fixed AED pricing. Insurance brokers want dependable visibility over client records, quotations, renewals, and claims. Across English and Arabic alike, buyers look for real software screens, plain commercial terms, and a verifiable Dubai DET licence rather than agency theatre.",
+   "attractive": "Rejecting flat SaaS cards and mock browser frames, the page becomes a lit WebGL architectural stage built with physical metal and glass materials. Eight precision monoliths represent the sector family: two stand open and illuminated—revealing full-bleed real interfaces for MubinFlow - Marketing and MubinFlow - Insurance Brokers—while Projects Management, Legal, F&B, Event Management, Facilities Management, and Factories rest in quiet rim-lit shadow by name alone. Extreme editorial type and spatial camera scroll signal high capability.",
+   "extraValue": "We can build an interactive Approval Gate right on the 3D canvas: visitors scrub an example marketing deliverable from smart software draft to client sign-off, experiencing 'You approve every piece' firsthand. Beside it, a clean editorial AED ledger lets buyers combine fixed-price services—such as AED 1,500 SEO and GEO or AED 5,000 social packages—straight into sign-up, backed by retaken native Arabic product screens so Arabic readers never meet English-only interfaces."
+  }
+ ],
+ "drafts": [],
+ "dropped": [],
+ "reviews": [],
+ "picks": [],
+ "elapsedMs": 25413,
+ "targetMs": 120000,
+ "limitMs": 300000,
+ "withinTarget": true,
+ "phaseMs": {
+  "brainstorm": 25413,
+  "draft": 0,
+  "review": 0,
+  "bench": 0
+ },
+ "costUsd": 0.234475
+}

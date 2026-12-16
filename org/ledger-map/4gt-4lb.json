@@ -469,7 +469,7 @@
     "grade": "partial",
     "evidence": [
       "skills/web-developer/library/bar/showcase-study.md",
-      "skills/web-developer/checklists/minimum-bar.md",
+      "skills/website-guide/minimum-bar.md",
       "tools/site-bar-check.test.mjs",
       "packages/site-check/src/bar/index.mjs"
     ],
@@ -634,7 +634,7 @@
       "packages/site-check/src/bar/checks.mjs",
       "tools/site-bar-check.test.mjs",
       "tools/site-bar-check-page.test.mjs",
-      "skills/web-developer/checklists/minimum-bar.md"
+      "skills/website-guide/minimum-bar.md"
     ],
     "fix": "None needed"
   },

@@ -19,7 +19,8 @@ function proofOf(ids, ctx) {
     const r = ctx.reqs.get(id);
     if (!r) return { id, proven: false, probes: [],
       gap: `no requirement ${id} is defined` };
-    ctx.seen[id] ??= requirementInfo(ctx.root, r, ctx.life, ctx.arts);
+    ctx.seen[id] ??= requirementInfo(ctx.root, r, ctx.life, ctx.arts,
+      ctx.extra);
     const i = ctx.seen[id];
     return { id: i.id, ledger: i.ledger, text: i.text, proven: i.proven,
       ...(i.soft ? { soft: true } : {}),

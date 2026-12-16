@@ -6,7 +6,7 @@
 import { describe, expect, it } from "vitest";
 import { MarketingSignedIntake } from "@payroll/contract";
 import {
-  marketingChatProblems, marketingSignIntake,
+  marketingChatProblems, marketingChatTurnShape, marketingSignIntake,
 } from "../../../src/marketing";
 import {
   BRAND_NONE, BRAND_OWN, BRIEF, CLIENT, NEW_FLOOR, SITE, YES, chatRig,
@@ -272,5 +272,29 @@ describe("the brand source (LEDGER 4lu)", () => {
       const h = await rig.chat.handOver(CLIENT);
       expect(h.ok && h.signed.brandSource).toMatchObject(b);
     }
+  });
+});
+
+describe("the reviewer's list and the length of a turn", () => {
+  it("keeps at most three blocking gaps and a later list that does "
+    + "not block", async () => {
+    const rig = await chatRig([ask("x"), () => fin, () => ({
+      say: "One thing.", brief: BRIEF }), () => fin],
+    [{ enough: false, gaps: ["a", "b", "c", "d"], later: ["e"] }, {
+      enough: true, gaps: [], later: ["nice photos"] }]);
+    await rig.chat.start(OPEN);
+    await rig.chat.reply(CLIENT, "all");
+    const rev = rig.seen.at(-1)!.state.review!;
+    expect(rev.gaps).toHaveLength(3);
+    expect(rev.later).toEqual(["e"]);
+    const r = await rig.chat.reply(CLIENT, "ok");
+    expect(r.ok && r.state.review?.later).toEqual(["nice photos"]);
+    expect(r.ok && r.state.ready).toBe(true);
+  });
+  it("measures sentences and questions", () => {
+    expect(marketingChatTurnShape("Hello. What is your name? And your "
+      + "site?")).toEqual({ sentences: 3, questions: 2 });
+    expect(marketingChatTurnShape("")).toEqual({ sentences: 0,
+      questions: 0 });
   });
 });

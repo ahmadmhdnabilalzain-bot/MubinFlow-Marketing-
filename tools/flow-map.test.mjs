@@ -36,7 +36,8 @@ test('what the ledger asks and the code lacks is a gap, not hidden', () => {
   const open = map.gaps.filter((g) => g.requirement)
     .map((g) => g.requirement);
   for (const id of ['signup-service', 'intake-site-first',
-    'intake-upgrade-brand', 'council-run', 'pay-link', 'adjust-chat']) {
+    'intake-upgrade-brand', 'council-run', 'council-knowledge', 'pay-link',
+    'adjust-chat']) {
     assert.ok(open.includes(id), id);
   }
   for (const s of map.steps) {
@@ -106,8 +107,8 @@ test('a gate that is no longer exported is refused', () => {
 
 test('a requirement with no probe needs its gap text', () => {
   const bad = clone(map);
-  const r = bad.steps.find((x) => x.id === 'council').requirements
-    .find((x) => x.id === 'council-run');
+  const r = bad.steps.find((x) => x.id === 'adjustments').requirements
+    .find((x) => x.id === 'adjust-chat');
   delete r.gap;
   assert.match(mapProblems(bad).join('\n'), /no probe and no gap text/);
 });

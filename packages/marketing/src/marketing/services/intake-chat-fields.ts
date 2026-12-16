@@ -72,3 +72,14 @@ boolean {
   return r !== undefined && r.enough && r.briefVersion === st.briefVersion
     && r.scenario === marketingChatScenario(st);
 }
+
+/** How long an agent turn is: sentences and questions, for the
+ * brevity check of the guidance (one topic, about 5 sentences, 3
+ * questions). Counted, never enforced by the chat. */
+export function marketingChatTurnShape(say: string):
+{ sentences: number; questions: number } {
+  const t = say.replace(/\s+/g, " ").trim();
+  return { sentences: (t.match(/[^.!?\u061f]+[.!?\u061f]+(?=\s|$)/g)
+    ?? (t ? [t] : [])).length,
+  questions: (t.match(/[?\u061f]/g) ?? []).length };
+}
