@@ -42,13 +42,14 @@ describe("a generation plan starts from a build in progress", () => {
   });
 });
 
-describe("only the generation plan has an alternative", () => {
-  it("lists one `anyOf` in the whole lifecycle", () => {
+describe("only two documents have an alternative", () => {
+  // qa-report may start from a landing-page-build or a website-build.
+  it("lists two `anyOf` in the whole lifecycle", () => {
     const rows = Object.entries(MARKETING_LIFECYCLE) as unknown as
       [string, { needs: { anyOf?: unknown }[] }][];
     const withAny = rows.filter(([, r]) => r.needs.some((n) => n.anyOf))
       .map(([id]) => id);
-    expect(withAny).toEqual(["generation-plan"]);
+    expect(withAny.sort()).toEqual(["generation-plan", "qa-report"]);
   });
 });
 
