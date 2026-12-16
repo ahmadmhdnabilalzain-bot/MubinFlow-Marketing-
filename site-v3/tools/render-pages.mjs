@@ -4,6 +4,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { SOURCE } from "../src/source.js";
 import { COPY, ORDER, LIVE } from "../src/copy.js";
 import { sections, footer, preloads } from "./parts.mjs";
+import { socialMeta, jsonLd } from "./meta.mjs";
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 
@@ -18,6 +19,8 @@ function head(lang, c, base) {
 <title>${esc(c.title)}</title>
 <meta name="description" content="${esc(c.description)}">
 <meta name="color-scheme" content="dark light">
+${socialMeta(lang, c, url)}
+${jsonLd(url)}
 <link rel="canonical" href="${url(lang)}">
 <link rel="alternate" hreflang="en" href="${url("en")}">
 <link rel="alternate" hreflang="ar" href="${url("ar")}">

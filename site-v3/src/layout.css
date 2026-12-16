@@ -148,7 +148,7 @@ h2 { font-size: var(--step-2); line-height: 1.05; font-weight: 650;
 }
 :root[lang="ar"] .shot img { object-position: 0% 50%; }
 .made-note {
-  position: absolute; inset-block-start: 5.5rem;
+  position: absolute; inset-block-start: 66%;
   inset-inline-end: var(--gutter);
   font-size: 0.8rem; color: var(--on-ink-2); max-inline-size: 18rem;
   text-align: end;
@@ -172,5 +172,8 @@ h2 { font-size: var(--step-2); line-height: 1.05; font-weight: 650;
   .shot img { height: auto; aspect-ratio: 1152 / 2048; }
   .made-note { position: static; margin-block-start: 0.6rem;
     text-align: start; max-inline-size: none; }
-  .rail { order: 3; margin-block-start: 0; }
+  .rail { order: 1; margin-block-start: 0.6rem; }
+  .shot { order: 2; margin-block-start: 1rem; }
+  .rail li:has(a) { min-height: 3rem; }
+  .rail a { display: block; padding-block: 0.5rem; }
 }

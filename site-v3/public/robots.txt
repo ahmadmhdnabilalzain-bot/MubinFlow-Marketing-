@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mubinflow.ae/sitemap.xml
