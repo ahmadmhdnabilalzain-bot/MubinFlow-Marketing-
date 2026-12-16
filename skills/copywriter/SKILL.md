@@ -20,8 +20,7 @@ description: >-
   then the [copy run](playbooks/website-order-copy-run.md).
 - "Which number goes in the headline", "we get less than the plan", "the small
   print is on another asset": [instalment copy](
-  playbooks/fintech-instalment-copy.md), the two sections after "Decision
-  points".
+  playbooks/fintech-instalment-copy.md), two sections after "Decision points".
 - "The proofreader sent forty marks", "how many mistakes were there", "spelling
   or taste": [marks and the error count](
   frameworks/proofreader-marks-and-error-count.md).
@@ -177,10 +176,11 @@ Frameworks:
   for fake scarcity, fake reviews or invented reasons.
 - [Screen writing](frameworks/writing-for-screen.md): read for voice-over.
   [Kit patterns](frameworks/copy-patterns-at-scale.md): modular kits.
-- [Website kit](frameworks/website-copy-kit.md): read for a value line,
-  first screen, cards, CTA ladder.
+- [Website kit](frameworks/website-copy-kit.md): read for a value line, first
+  screen, cards, CTA ladder.
 - [Website system copy](frameworks/website-system-copy.md): read for form
   errors, a not-found page, cookie notice, titles, alt text.
+- Website: [t](templates/website-copy.md) [e](examples/bayan-website-copy.md)
 - [Readability](frameworks/readability-scanning-microcopy.md): read for
   pages and forms. [Persuasion](frameworks/persuasion-and-manipulation.md):
   urgency or scarcity.
@@ -248,4 +248,3 @@ Facts not restated here: [UAE market](../uae-market/SKILL.md),
 Load [taste](../taste/SKILL.md) when making or checking work: slop lists, Gulf
 clichés, benchmark and score sheet; [defaults](../taste/defaults.md) before a
 direction, [ai-tells](../taste/ai-tells.md) for the final pass.
-- Website: [t](templates/website-copy.md) [e](examples/bayan-website-copy.md)
