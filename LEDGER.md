@@ -6551,3 +6551,11 @@ The owner's words are in
   delegate invite or plain steps are the working path, and the chat
   offers the best of those per provider. Submission waits for the
   owner once the product is live.
+- **Owner, later**: until providers approve us, the client gets a
+  set-up guide document with pictures.
+- **Decided by the lead**: the hosting step sends a per-provider
+  set-up guide (English and Arabic), filled with the client's exact
+  records and values, each step with its picture of the provider's
+  screen; the agent then checks the records and the live site and
+  tells the client what is still wrong. The pictures are taken from
+  our own provider accounts, never invented.
