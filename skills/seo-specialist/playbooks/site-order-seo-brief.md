@@ -30,13 +30,16 @@ before any page is designed, and say what search needs from each.
 ## 3. URL plan, both languages
 
 - One URL per language version, and each version names the others with
-  hreflang that points back; add `x-default` for the fallback page.
+  hreflang that points back; `x-default` goes on a selector or fallback
+  page; when the bare URL is simply the English page, follow [hreflang
+  pairs](hreflang-pairs.md) and record the choice.
   Alternate URLs are fully qualified. [S38931]
 - Google recommends separate URLs per language over cookies or browser
   settings, advises against automatic redirects by presumed language,
   and does not use IP location to adapt content. [S38932]
 - Default for a UAE business: one domain, `/en/` and `/ar/`
-  subdirectories ([multilingual SEO](multilingual-seo.md)); a country
+  subdirectories ([multilingual SEO](multilingual-seo.md)); English at
+  the root with `/ar/` is as sound, one rule recorded; a country
   domain or subdomain is a client decision with its costs written down.
 - Slugs in the page's language; Arabic slugs are allowed, in UTF-8 and
   escaped in links. [S38932]

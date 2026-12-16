@@ -10,9 +10,10 @@ Website Arabic is Modern Standard Arabic (LEDGER 4ke).
 ## One URL per language
 
 - Give each language its own URL: `/en/...` and `/ar/...` on one host
-  is the default for a UAE business site. Google recommends separate
-  URLs per language over cookies or browser settings that swap the text
-  on one URL. [S46114]
+  is the default for a UAE business site; English at the root with
+  Arabic under `/ar/` is as sound if one rule is recorded. Google recommends
+  separate URLs per language over cookies or browser settings that swap
+  the text on one URL. [S46114]
 - Query parameters such as `?lang=ar` are the weakest option: Google
   lists them as not recommended for locale URLs. [S46114]
 - A country domain (`.ae`) or a subdomain is a client or SEO decision,

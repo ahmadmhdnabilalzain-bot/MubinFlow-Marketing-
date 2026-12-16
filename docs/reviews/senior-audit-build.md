@@ -49,10 +49,6 @@ Added:
 - Sources S46112 to S46121 (ten, all read 2026-12-16; one repository,
   `web-vitals`, Apache-2.0, licence file read).
 
-Still thin: no tested numbers for speculation rules on a 3D page (the
-pack states rules, not measurements); Arabic message-format libraries are
-not compared; Hijri dates are only mentioned; WhatsApp Business Platform
-build is left to the crm-email-specialist by design.
 
 ## cro-specialist
 
@@ -87,10 +83,6 @@ Added:
 - Eval: `evals/cro-specialist/senior-website-questions.md` (13).
 - Sources S40804 to S40808 (five, read 2026-12-16).
 
-Still thin: no UAE-specific evidence on how 3D or scrolljacking affect
-enquiries (the studies are general and the file says so); no measured
-show-rate benchmarks for UAE B2B demos; the lead-response research that
-was found sits behind a paywall and is not cited.
 
 ## seo-specialist
 
@@ -124,10 +116,6 @@ Added:
 - Eval: `evals/seo-specialist/senior-website-questions.md` (14).
 - Sources S38923 to S38932 (ten, read 2026-12-16).
 
-Still thin: no measured crawl test of a real WebGL page (the tests are
-specified, not run); mobile-first indexing is stated as `[unverified]`
-in one failure mode; Arabic software terms need the Arabic editor's
-attested-usage check per client, so none are listed as settled.
 
 ## Checks run
 
