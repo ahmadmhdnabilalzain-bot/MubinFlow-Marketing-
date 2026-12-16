@@ -97,7 +97,13 @@ Then do section B at once. Do not ask the owner anything these answer.
   commercial use. Owner will upgrade later; until then no client
   voice-over through ElevenLabs.
 - Merged into the integration branch: voice re-timing, picture
-  tools, time tools (exports wired in `packages/edit/src/index.ts`).
+  tools, time tools (exports wired in `packages/edit/src/index.ts`),
+  motion checks, take check (routed in sound-designer).
+- 16 Dec: owner chose Nano Banana 3 with layered output for site
+  pictures (4jw) and Blender-built scenes rendered by the picture
+  model from scene-kit passes (4jx); brief
+  `docs/briefs/w-blender-render-route.md`, one worker. site-v3 still
+  owes the owner the concept prompts before any picture is made.
   `packages/road` tests fail in this container on the base too;
   CI passes them.
 
