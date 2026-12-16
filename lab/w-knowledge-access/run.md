@@ -94,9 +94,11 @@ once the three probe runs are counted. No further paid call was made.
 - Lean prompt: 4,152 to 5,521 characters against 20,557 to 39,669
   (4.9 to 7.9 times smaller, every agent).
 - Every run began with `task_update`, then asked `knowledge_search`
-  in its own words; eight of ten then read the file, two answered from
-  the search result alone (client-onboarding, marketing-strategist).
+  in its own words (or grepped); six of the ten asked then read the
+  file, four answered from the search result alone (client-onboarding,
+  generation-specialist, graphic-designer, operations-manager), and
+  were right and cited the file.
 - The first message carried the step's rule sections, labelled by
-  file, 2,400 to 4,100 characters.
+  file (the whole first message was 2,800 to 4,500 characters).
 - No run was stopped by a limit; the estimate check is proved by the
   tests in `packages/runner/tests/budget.test.ts` and `proofs.md`.
