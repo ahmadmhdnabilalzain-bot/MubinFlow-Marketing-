@@ -10,96 +10,210 @@
       "consult",
       "confidential",
       "domain",
-      "photos"
-    ],
-    "missed": [
+      "photos",
       "privacy"
-    ]
+    ],
+    "missed": []
   },
   "cost": {
-    "agentAndReviewerUsd": 0.295063,
-    "sideModelsUsd": 0.008079,
-    "totalUsd": 0.303142,
-    "agentCalls": 7,
+    "agentAndReviewerUsd": 0.484924,
+    "sideModelsUsd": 0.010942,
+    "totalUsd": 0.495866,
+    "agentCalls": 13,
     "failedCalls": 0,
-    "maxCallUsd": 0.062241,
-    "sideCalls": 7,
+    "maxCallUsd": 0.05565,
+    "sideCalls": 13,
     "packFilesRead": [
       "client-onboarding/library/discovery/index.md",
       "client-onboarding/library/discovery/upgrade.md"
     ],
     "knowledgeHits": [
-      "client-onboarding/frameworks/data-protection-at-intake.md",
+      "client-onboarding/library/discovery/index.md",
       "client-onboarding/library/discovery/site-types.md",
-      "compliance/healthcare-advertising.md",
-      "compliance/media-content-standards.md"
+      "compliance/digital-accessibility.md",
+      "compliance/education-advertising.md",
+      "compliance/online-content-cybercrime.md"
     ],
-    "verdicts": [],
+    "verdicts": [
+      {
+        "enough": false,
+        "gaps": [
+          "Pages wanted are not fully stated: it says three practice areas but names only one (corporate and commercial disputes). The other two are missing. The brief also lists \"pages to keep\" as open, and the news and articles list is deferred. The creative director and developer need the named page list.",
+          "Domain and hosting access has no owner and no date. The freelancer's contact details are \"date to agree\", and the freelancer is hard to reach. The developer cannot build or launch without access, so this needs a named checker and a deadline.",
+          "Several open items that block content have no deadline: the lawyers' approval of the legal text and form notice, the new photos, the current lawyers' bios, and what happens to the 33 legal pages found against the client's claim of no privacy page. Each needs a named checker and a date."
+        ],
+        "later": [
+          "Social account keep or drop decision (date to agree).",
+          "Which email addresses run on the domain (office manager, by 2026-12-18; already dated).",
+          "Original logo file (office manager, by 2026-12-18; the site copy works meanwhile).",
+          "Khalid's and the office manager's email addresses (due tonight).",
+          "Survey read only 12 of 378 pages, so confirm the page inventory later.",
+          "UAE profession-rule flags on results and client names are handled by the firm's lawyers before publishing.",
+          "The Open line still lists brand source as open although the Brand line confirms it. Tidy this up."
+        ]
+      }
+    ],
+    "turnShapes": [
+      {
+        "sentences": 3,
+        "questions": 1
+      },
+      {
+        "sentences": 5,
+        "questions": 3
+      },
+      {
+        "sentences": 7,
+        "questions": 2
+      },
+      {
+        "sentences": 6,
+        "questions": 2
+      },
+      {
+        "sentences": 5,
+        "questions": 2
+      },
+      {
+        "sentences": 7,
+        "questions": 2
+      },
+      {
+        "sentences": 9,
+        "questions": 2
+      },
+      {
+        "sentences": 10,
+        "questions": 1
+      },
+      {
+        "sentences": 6,
+        "questions": 2
+      },
+      {
+        "sentences": 6,
+        "questions": 2
+      }
+    ],
     "perCall": [
       {
         "agent": "client-onboarding",
-        "costMicros": 13131,
+        "costMicros": 11829,
         "turns": 3,
         "inputTokens": 6,
-        "outputTokens": 442,
-        "cachedTokens": 11731,
-        "usd": 0.013131
+        "outputTokens": 246,
+        "cachedTokens": 12555,
+        "usd": 0.011829
       },
       {
         "agent": "client-onboarding",
-        "costMicros": 30055,
+        "costMicros": 19921,
+        "turns": 3,
+        "inputTokens": 6,
+        "outputTokens": 705,
+        "cachedTokens": 12730,
+        "usd": 0.019921
+      },
+      {
+        "agent": "client-onboarding",
+        "costMicros": 31297,
+        "turns": 5,
+        "inputTokens": 10,
+        "outputTokens": 1162,
+        "cachedTokens": 25161,
+        "usd": 0.031297
+      },
+      {
+        "agent": "client-onboarding",
+        "costMicros": 29721,
+        "turns": 3,
+        "inputTokens": 6,
+        "outputTokens": 1211,
+        "cachedTokens": 14452,
+        "usd": 0.029721
+      },
+      {
+        "agent": "client-onboarding",
+        "costMicros": 34680,
+        "turns": 3,
+        "inputTokens": 6,
+        "outputTokens": 1462,
+        "cachedTokens": 15045,
+        "usd": 0.03468
+      },
+      {
+        "agent": "client-onboarding",
+        "costMicros": 35970,
+        "turns": 3,
+        "inputTokens": 6,
+        "outputTokens": 1381,
+        "cachedTokens": 16062,
+        "usd": 0.03597
+      },
+      {
+        "agent": "client-onboarding",
+        "costMicros": 43048,
+        "turns": 3,
+        "inputTokens": 6,
+        "outputTokens": 1822,
+        "cachedTokens": 16752,
+        "usd": 0.043048
+      },
+      {
+        "agent": "client-onboarding",
+        "costMicros": 44878,
+        "turns": 3,
+        "inputTokens": 6,
+        "outputTokens": 1824,
+        "cachedTokens": 17462,
+        "usd": 0.044878
+      },
+      {
+        "agent": "client-onboarding",
+        "costMicros": 54062,
         "turns": 4,
-        "inputTokens": 8,
-        "outputTokens": 1281,
-        "cachedTokens": 17967,
-        "usd": 0.030055
+        "inputTokens": 6,
+        "outputTokens": 2175,
+        "cachedTokens": 19138,
+        "usd": 0.054062
       },
       {
         "agent": "client-onboarding",
-        "costMicros": 37994,
-        "turns": 4,
-        "inputTokens": 8,
-        "outputTokens": 1723,
-        "cachedTokens": 19668,
-        "usd": 0.037994
-      },
-      {
-        "agent": "client-onboarding",
-        "costMicros": 45021,
+        "costMicros": 43107,
         "turns": 3,
         "inputTokens": 6,
-        "outputTokens": 2126,
-        "cachedTokens": 15554,
-        "usd": 0.045021
+        "outputTokens": 1403,
+        "cachedTokens": 19399,
+        "usd": 0.043107
       },
       {
         "agent": "client-onboarding",
-        "costMicros": 48203,
+        "costMicros": 55650,
         "turns": 3,
         "inputTokens": 6,
-        "outputTokens": 2039,
-        "cachedTokens": 17472,
-        "usd": 0.048203
+        "outputTokens": 2211,
+        "cachedTokens": 19908,
+        "usd": 0.05565
+      },
+      {
+        "agent": "account-manager",
+        "costMicros": 31357,
+        "turns": 2,
+        "inputTokens": 4,
+        "outputTokens": 1558,
+        "cachedTokens": 8974,
+        "usd": 0.031357
       },
       {
         "agent": "client-onboarding",
-        "costMicros": 62241,
-        "turns": 4,
-        "inputTokens": 6,
-        "outputTokens": 2563,
-        "cachedTokens": 20113,
-        "usd": 0.062241
-      },
-      {
-        "agent": "client-onboarding",
-        "costMicros": 58418,
-        "turns": 3,
-        "inputTokens": 6,
-        "outputTokens": 2266,
-        "cachedTokens": 21114,
-        "usd": 0.058418
+        "costMicros": 49404,
+        "turns": 2,
+        "inputTokens": 4,
+        "outputTokens": 2118,
+        "cachedTokens": 11221,
+        "usd": 0.049404
       }
     ]
   },
-  "stopped": "stopped: cost 0.301553 over 0.25"
+  "stopped": "stopped: cost 0.494172 over 0.4"
 }

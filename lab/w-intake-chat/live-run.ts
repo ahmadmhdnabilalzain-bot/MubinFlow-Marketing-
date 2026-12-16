@@ -20,6 +20,8 @@ import {
 import {
   createIntakeReader, sdkSee,
 } from "../../packages/intake-reader/src";
+import { marketingChatTurnShape } from
+  "../../packages/marketing/src/marketing";
 import { signedIntakeProblems } from "../../tools/lib/intake-gate.mjs";
 import { liveSite } from "./live-site.mjs";
 import { PROFILES, type Profile } from "./profiles";
@@ -43,7 +45,7 @@ const side = { costMicros: 0, calls: 0 };
 
 /** One answer of a small model through one tool. */
 async function askSide<T>(system: string, first: string, name: string,
-  shape: z.ZodType<T>, again = 1): Promise<T> {
+  shape: z.ZodType<T>, again = 3): Promise<T> {
   try { return await askSideOnce(system, first, name, shape); } catch (e) {
     if (again <= 0) throw e;
     return askSide(system, first, name, shape, again - 1);
@@ -64,7 +66,9 @@ async function askSideOnce<T>(system: string, first: string, name: string,
   } });
   side.costMicros += end.costMicros;
   const p = shape.safeParse(got);
-  if (!p.success) throw new Error(`side model: ${end.reason} ${end.error ?? ""} got=${JSON.stringify(got)}`);
+  if (!p.success) {
+    throw new Error(`side model: ${end.reason} ${end.error ?? ""}`);
+  }
   return p.data;
 }
 
@@ -171,6 +175,8 @@ const cost = { agentAndReviewerUsd: stats.costMicros / 1e6,
   maxCallUsd: stats.maxCallMicros / 1e6, sideCalls: side.calls,
   packFilesRead: [...stats.packFilesRead].sort(),
   knowledgeHits: [...stats.knowledgeHits].sort(), verdicts,
+  turnShapes: state.turns.filter((t) => t.from === "agent").map((t) =>
+    marketingChatTurnShape(t.text)),
   perCall: stats.perCall.map((c) => ({ ...c,
     usd: c.costMicros / 1e6 })) };
 out.push(`cost: ${JSON.stringify(cost)}`);

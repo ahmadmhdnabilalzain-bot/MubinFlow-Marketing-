@@ -48,7 +48,8 @@ export type MarketingIntakeReviewerInput = {
   uploads: { name: string; summary: string }[];
 };
 /** "Enough to write concepts and build: yes or no, and the gaps." */
-export type MarketingIntakeVerdict = { enough: boolean; gaps: string[] };
+export type MarketingIntakeVerdict = { enough: boolean; gaps: string[];
+  /** Nice to have; never blocks. */ later?: string[] | undefined };
 export type MarketingIntakeReviewer =
   (i: MarketingIntakeReviewerInput) => Promise<MarketingIntakeVerdict>;
 
@@ -101,7 +102,9 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
     if (v instanceof Error) return { error: v.message };
     const r: MarketingIntakeReview = { enough: v.enough,
       gaps: v.gaps.map((g) => marketingChatClean(g, 400)).filter(Boolean)
-        .slice(0, 20), by: "account-manager",
+        .slice(0, 3), later: (v.later ?? []).map((g) =>
+        marketingChatClean(g, 400)).filter(Boolean).slice(0, 20),
+      by: "account-manager",
       briefVersion: st.briefVersion,
       scenario: marketingChatScenario(st) ?? "new", at };
     return { state: { ...st, review: r, ready: r.enough } };

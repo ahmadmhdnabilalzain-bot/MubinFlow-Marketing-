@@ -78,3 +78,26 @@ site), salon new with bookings, portfolio new.
 grep, and `reply` or `verdict`; no tool-host tools, the survey is run
 by the chat's code). Offline test: `packages/runner/tests/
 intake-agents.test.ts` (fault: `fault-runner.txt`). 
+
+## Second round (reviewer capped at 3 gaps, short turns), 16 Dec
+
+Spend 0.99 USD of 1.00: reviewer probe 0.18 (two rounds), salon 0.29
+(+ about 0.02 for a side-model failure), law firm 0.50.
+
+- `live/reviewer-probe.json` (`reviewer-probe.ts`): the cold reviewer
+  gives YES to a sound brief with recorded open items and NO to a brief
+  missing, each in turn, the business, the audience, the pages or the
+  brand source (5 of 5 after tightening its rule: the first round let
+  a missing business and a missing audience through because it guessed
+  them from other lines).
+- `live/salon-new/`: SIGNED. Reviewer yes at the first ask (6 "later"
+  items that did not block). 4 of 8 hidden facts in the signed intake
+  (missed bookings, deposit, hours, branch). Shorter turns surface fewer
+  facts: the first-round run found 8 of 8 on 0.33 USD but never signed.
+- `live/lawfirm-upgrade/`: not signed, stopped by the guard at 0.494
+  USD after 13 agent calls (the real survey ran); 8 of 8 hidden facts
+  in the draft brief; the reviewer was asked once: NO with 3 blocking
+  gaps (and 7 "later"), then the guard stopped the run.
+- Turn length (counted by `marketingChatTurnShape`, in
+  `score.json` `turnShapes`): salon turns 4 to 8 sentences with 1 to 2
+  questions, the read-back 14 sentences. Not enforced by code.
