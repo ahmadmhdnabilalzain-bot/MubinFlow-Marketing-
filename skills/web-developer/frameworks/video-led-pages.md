@@ -17,6 +17,13 @@ about 20 MB on desktop and 8.7 MB when reduced motion was on.
 [open motion stack](open-motion-stack.md) when the object does not
 need to be turned by the visitor.
 
+Know when not to use a clip: a still or a poster beats a loop when the
+point is one fact, when the clip would run over about 6 s, or when
+reduced motion or Save-Data is on. Captions, transcript, no autoplay
+sound and the fallback chain are in
+[media and fonts](media-and-fonts.md). Video is never the only route
+to a key fact. [judgment]
+
 ## The techniques, each with its open tool and test of done
 
 1. **Poster first, then video.** A still of the first frame paints as

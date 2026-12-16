@@ -48,6 +48,18 @@ Verified: 2026-12-14
    pack is used only after the owner allows it. Client-made or
    team-made assets carry no such question. [judgment]
 
+10. **UVs for the web.** Every baked map sits on its own non-overlapping
+    UV layout (shared islands for tiled materials only); islands keep
+    the same texel density across the object, so a large part is not
+    blurry beside a small one; leave a few pixels of padding so
+    compression does not bleed colour across seams. [judgment]
+11. **Load in stages.** Show the poster first, then a low-resolution
+    model (a small mesh and 512 px textures), then swap to the full one
+    when the connection and tier allow; never block the first paint on
+    the model. The poster stays if the model fails. See
+    [3D poster fallback](../library/craft/3d-poster-fallback.md).
+    [judgment]
+
 ## The build step
 
 Run `@gltf-transform/cli` (MIT) in the build, never by hand on the

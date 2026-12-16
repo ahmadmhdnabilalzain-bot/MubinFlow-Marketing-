@@ -8784,3 +8784,217 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - retrieved: 2026-12-16
 - tier: P
 - supports: values high, low, auto; a hint that complements preload
+
+## S45500
+- title: MDN: viewBox attribute
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Attribute/viewBox
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: viewBox sets the coordinate system the content is drawn in; units
+  resolve against it; preserveAspectRatio changes its effect
+
+## S45501
+- title: SVG as an image
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/SVG/Guides/SVG_as_an_image
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: in image contexts (img, CSS background) JavaScript is disabled and
+  external resources are not loaded; not so for iframe, object, embed or
+  direct view
+
+## S45502
+- title: MDN: SVG title element
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/title
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: title gives the accessible name; reference visible text with aria-
+  labelledby where it exists; title first child
+
+## S45503
+- title: SVGO: preset-default
+- publisher: SVGO
+- url: https://svgo.dev/docs/preset-default/
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: default plugin preset; plugins can be disabled with overrides in the
+  config
+
+## S45504
+- title: MDN: stroke-dasharray
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/stroke-dasharray
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: alternating dash and gap lengths; an odd count is repeated
+
+## S45505
+- title: MDN: pathLength attribute
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Attribute/pathLength
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: pathLength sets a total length in user units so dash values can be
+  written against it
+
+## S45506
+- title: MDN: mask element
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/mask
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: mask-type alpha or luminance; default luminance
+
+## S45507
+- title: MDN: use element
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/use
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: use references and draws another element again
+
+## S45508
+- title: MDN: symbol element
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/symbol
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: symbol defines reusable graphics with its own viewBox, drawn through
+  use
+
+## S45509
+- title: MDN: d CSS property
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/d
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: the path data can be set and animated from CSS with path()
+
+## S45510
+- title: MDN: filter CSS property
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/filter
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: filter functions such as blur() and drop-shadow() apply graphical
+  effects to an element
+
+## S45511
+- title: Cross Site Scripting Prevention Cheat Sheet
+- publisher: OWASP
+- url: https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: untrusted markup needs a maintained sanitiser, not hand-written
+  filtering; prefer APIs that treat data as text
+
+## S45512
+- title: MDN: Window.devicePixelRatio
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/API/Window/devicePixelRatio
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: a canvas looks blurry on high-density screens unless sized with
+  devicePixelRatio
+
+## S45513
+- title: MDN: Optimizing canvas
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Optimizing_canvas
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: avoid scaling images in drawImage; CSS transforms are faster;
+  layered canvases and off-screen rendering
+
+## S45514
+- title: MDN: webglcontextrestored event
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/webglcontextrestored_event
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: after restore, textures and buffers made before the loss are invalid
+  and must be recreated
+
+## S45515
+- title: three.js docs: AnimationMixer
+- publisher: three.js
+- url: https://threejs.org/docs/pages/AnimationMixer.html
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: mixer plays clips through clipAction, advances with update(deltaTime
+  in seconds), frees with uncacheClip and uncacheAction
+
+## S45516
+- title: Understanding SC 1.2.2 Captions (Prerecorded)
+- publisher: W3C
+- url: https://www.w3.org/WAI/WCAG22/Understanding/captions-prerecorded.html
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: captions are required for prerecorded audio in synchronised media
+
+## S45517
+- title: Understanding SC 1.4.2 Audio Control
+- publisher: W3C
+- url: https://www.w3.org/WAI/WCAG22/Understanding/audio-control.html
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: audio that plays automatically for more than 3 seconds needs a
+  pause, stop or independent volume control
+
+## S45518
+- title: Understanding SC 1.2.1 Audio-only and Video-only (Prerecorded)
+- publisher: W3C
+- url: https://www.w3.org/WAI/WCAG22/Understanding/audio-only-and-video-only-prerecorded.html
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: audio-only and video-only content needs an equivalent alternative
+  such as a transcript
+
+## S45519
+- title: MDN: Save-Data header
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Save-Data
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: Save-Data: on signals a reduced-data preference
+
+## S45520
+- title: MDN: video element
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/video
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: poster, width and height, track for captions; autoplay with sound is
+  blocked
+
+## S45521
+- title: MDN: addEventListener
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: a signal option removes the listener when its AbortController aborts
