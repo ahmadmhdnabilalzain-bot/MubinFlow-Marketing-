@@ -24,8 +24,15 @@ export const FILES = [guide("anti-patterns.md", "L1 L2 S1"),
 export const core = marketingBuildCouncilCore(FILES,
   { sector: "software", stage: "concept" });
 
+export const BRAND = {
+  kind: "existing" as const,
+  logo: { file: "logo.svg", from: "client-upload" as const },
+  colours: [{ hex: "0A0A0A", from: "client-upload" as const }],
+  fonts: [], tone: [{ note: "Calm and exact",
+    from: "current-site" as const }], confirmedByClient: true };
+
 export const input: MarketingCouncilInput = {
-  core,
+  core, brandSource: BRAND,
   job: "INT-council-test", brief: "A UAE software suite for businesses.",
   websiteStudy: "The current site is one long page with one product.",
   statements: [1, 2, 3, 4, 5].map((n) => ({ id: `S${n}`,
@@ -41,7 +48,8 @@ export type Script = {
   bench?: "council" | "reference" | "tie"; ms?: number;
   fail?: "draft" | "review"; headline?: (n: number) => string;
   costUsd?: number; hang?: boolean; tick?: () => void;
-  noCore?: boolean; reads?: boolean; files?: string[]; cites?: string[];
+  noCore?: boolean; logo?: string; palette?: string[];
+  reads?: boolean; files?: string[]; cites?: string[];
   text?: (phase: string) => string | undefined;
 };
 
@@ -50,7 +58,8 @@ const concept = (id: string, n: number, s: Script) => ({
   message: `Message of ${id} ${n}`, leadBelief: `Belief of ${id} ${n}`,
   centralIdea: `Idea of ${id} ${n}`,
   layout: ["hero", `story ${id} ${n}`, "work", "contact"],
-  palette: ["0A0A0A", `${(n * 17 + id.length * 31).toString(16)
+  logo: s.logo ?? "logo.svg",
+  palette: s.palette ?? ["0A0A0A", `${(n * 17 + id.length * 31).toString(16)
     .padStart(2, "0").toUpperCase()}8844`],
   lookAndFeel: `Look ${id} ${n}`, type: { families: `Type ${id}`,
     scale: "Large" },

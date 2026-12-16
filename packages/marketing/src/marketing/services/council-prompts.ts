@@ -8,6 +8,7 @@ import {
   type MarketingCouncilConceptBody as Body, type MarketingCouncilInput,
   type MarketingCouncilNote as Note, type MarketingCouncilDraft,
 } from "@payroll/contract";
+import type { MarketingBrandKept } from "@payroll/contract";
 import { z } from "zod";
 import { coreItemsText, coreNeverText } from "./council-core";
 
@@ -31,17 +32,30 @@ const data = (name: string, text: string) =>
 export const coreId = (i: MarketingCouncilInput) => i.core.hash.slice(0, 16);
 
 /** The intake and the website knowledge core, as the members see it. */
-export function packet(i: MarketingCouncilInput): string {
+export function packet(i: MarketingCouncilInput,
+  kept: MarketingBrandKept): string {
   return [data(`website knowledge core, id ${coreId(i)}: the owner's `
     + "do's and don'ts; item ids are cited", i.core.text),
+  data("the brand to keep: no concept changes it", `logo file: ${
+    kept.logo}\ncolours: ${kept.colours.join(", ")}\n${brandRest(i)}`),
   data("signed client brief", i.brief),
   data("study of the client's website", i.websiteStudy
       ?? "There is no current website.")].join("\n\n");
 }
 
+/** The fonts and tone of an existing brand, as the intake recorded them. */
+function brandRest(i: MarketingCouncilInput): string {
+  const b = i.brandSource;
+  return b.kind !== "existing" ? "" : [`fonts: ${b.fonts.map((f) =>
+    f.name).join(", ") || "none recorded"}`,
+  `tone: ${b.tone.map((t) => t.note).join("; ") || "none recorded"}`]
+    .join("\n");
+}
+
 /** Round 1: sector, what makes the site attractive, extra value. */
-export const brainstormPrompt = (i: MarketingCouncilInput) => [
-  packet(i), "", "Round 1, brainstorm. Answer as JSON with four keys;",
+export const brainstormPrompt = (i: MarketingCouncilInput,
+  kept: MarketingBrandKept) => [
+  packet(i, kept), "", "Round 1, brainstorm. Answer as JSON with four keys;",
   "three are paragraphs of at most 400 characters:",
   '{"sector": what this client\'s sector and',
   'its buyers want from a website, "attractive": what would make',
@@ -51,11 +65,11 @@ export const brainstormPrompt = (i: MarketingCouncilInput) => [
 
 /** Round 2: whole-page concepts, after reading every note. */
 export function draftPrompt(i: MarketingCouncilInput,
-  notes: Note[]): string {
+  kept: MarketingBrandKept, notes: Note[]): string {
   const ids = i.statements.map((s) => `${s.id}: ${s.text}`).join("\n");
   const screens = i.screens.length === 0 ? "none given"
     : i.screens.join(", ");
-  return [packet(i), "", data("round 1 notes of every member",
+  return [packet(i, kept), "", data("round 1 notes of every member",
     JSON.stringify(notes, null, 1)), "",
   data("strategy statements a concept may carry", ids), "",
   `Real product screens or outputs that may be shown: ${screens}.`, "",
@@ -73,7 +87,9 @@ export function draftPrompt(i: MarketingCouncilInput,
   '({"families", "scale"}), "heroTreatment", "suite" ({"live": at least',
   '2 live product names, "coming": coming names, "how": how the suite',
   'is shown}), "productAndWork" (how the product and our work are shown),',
-  '"motion", "pagePicturePrompt" (the whole page as one picture prompt),',
+  '"logo" (exactly the recorded logo file; every brand colour is in',
+  '"palette"), "motion", "pagePicturePrompt" (the whole page as one',
+  'picture prompt),',
   '"cites" (1 to 12 item ids of the website knowledge core your concept',
   'meets or avoids, such as L2 or G18), "statement" (one id above),',
   '"shows" ("product", "output" or "none"), "screenIds" (the screens or',

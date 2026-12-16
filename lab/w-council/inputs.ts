@@ -38,6 +38,18 @@ function screens(): string[] {
     f.replace(/-(desktop|phone)\.png$/, "")))];
 }
 
+/** The recorded brands of the two cases (LEDGER 4lu). */
+const BRAND_ZERO = { kind: "existing" as const,
+  logo: { file: "mubinflow-logo.svg", from: "current-site" as const },
+  colours: [{ hex: "0B1F3A", from: "current-site" as const }], fonts: [],
+  tone: [], confirmedByClient: true };
+const BRAND_INVENTED = { kind: "existing" as const,
+  logo: { file: "palm-courtyard-logo.svg", from: "client-upload" as const },
+  colours: [{ hex: "1F6F5C", from: "client-upload" as const },
+    { hex: "F4EFE6", from: "client-upload" as const }], fonts: [],
+  tone: [{ note: "Calm, expert, warm", from: "client-upload" as const }],
+  confirmedByClient: true };
+
 export const clientZero = (job: string) => ({ job,
   brief: body("client-brief", ["snapshot", "businessGoal", "customers",
     "competitors", "offerAndSalesProcess", "brandAndAssets"]),
@@ -45,6 +57,7 @@ export const clientZero = (job: string) => ({ job,
     "topThree"]),
   statements: statements(), screens: screens(),
   core: core("software: marketing and insurance broker systems"),
+  brandSource: BRAND_ZERO,
   benchReference: read(REF) });
 
 const BRIEF = [
@@ -71,6 +84,7 @@ const STUDY = [
 export const invented = (job: string) => ({ job, brief: BRIEF,
   websiteStudy: STUDY, screens: [],
   core: core("health: physiotherapy clinic"),
+  brandSource: BRAND_INVENTED,
   statements: [
     { id: "S1", text: "Palm Courtyard is the calm, expert physio for "
       + "people who sit, run and ageing parents, in English and Arabic." },
