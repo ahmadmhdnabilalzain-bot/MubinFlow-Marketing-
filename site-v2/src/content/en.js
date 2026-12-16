@@ -4,9 +4,13 @@ const S = SOURCE.en;
 // LEDGER 4kl: no "AI" in site copy; "smart" where a word is needed.
 // This line replaces the source line, which still says "AI".
 const MARKETING_LINE = [
-  "Smart agents make your social posts, ads, logos, websites and SEO ",
-  "and GEO content (being found on Google and named in the answers ",
-  "search tools give). You approve every piece before it is used.",
+  "Smart agents make your social posts, ads, logos and websites, and run ",
+  "your search work. SEO: ranking in Google search results. GEO: being ",
+  "named in the answers that chat assistants give. AEO: your answer shown ",
+  "directly when people ask a question. AIO: appearing in the summary ",
+  "Google shows above its results. SXO: the page people land on answers ",
+  "them and leads them to get in touch. You approve every piece before it ",
+  "is used.",
 ].join("");
 export const en = {
   lang: "en", dir: "ltr", prefix: "",

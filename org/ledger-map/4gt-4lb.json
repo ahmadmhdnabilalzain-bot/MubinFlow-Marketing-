@@ -443,12 +443,13 @@
   {
     "id": "4ip",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
-      "apps/web/src/components/client/seo-geo-note.tsx",
-      "apps/web/tests/plain-words.test.ts"
-    ],
-    "fix": "copy-lint rule: \"AI search\" in client words fails"
+      "tools/services.test.mjs",
+      "apps/web/tests/plain-words.test.ts",
+      "site-v2/tests/site.test.mjs",
+      "org/services.json"
+    ]
   },
   {
     "id": "4iq",
@@ -746,12 +747,14 @@
   {
     "id": "4jw",
     "class": "rule",
-    "grade": "conflict",
+    "grade": "enforced",
     "evidence": [
       "packages/marketing/src/marketing/services/make-routes.ts",
-      "packages/marketing/tests/marketing/services/site-imagery-route.test.ts"
+      "packages/marketing/tests/marketing/services/site-imagery-route.test.ts",
+      "test: names Nano Banana 3 for site imagery",
+      "lab/gaps/U04/proofs.md"
     ],
-    "fix": "Change the row to Nano Banana 3; update the test"
+    "fix": "None"
   },
   {
     "id": "4jx",
@@ -763,12 +766,15 @@
   {
     "id": "4jy",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
       "tools/check-picture-plan.mjs",
-      "tools/check-picture-plan.test.mjs"
+      "tools/check-picture-plan.test.mjs",
+      "packages/marketing/tests/marketing/services/site-imagery-route.test.ts",
+      "test: media_make: a site picture plan is checked first (4jy)",
+      "lab/gaps/U04/proofs.md"
     ],
-    "fix": "Make the media_make route call the plan check first"
+    "fix": "None"
   },
   {
     "id": "4jz",
@@ -985,12 +991,13 @@
   {
     "id": "4kw",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
-      "skills/seo-specialist/playbooks/competitive-gap-analysis.md",
-      "packages/ai-visibility"
-    ],
-    "fix": "Merge w-search-strands; validate-pack: five strand headings"
+      "tools/services.test.mjs",
+      "apps/web/tests/plain-words.test.ts",
+      "site-v2/tests/site.test.mjs",
+      "org/services.json"
+    ]
   },
   {
     "id": "4kx",
@@ -1035,5 +1042,16 @@
       "packages/contract/src/marketing-lesson.ts"
     ],
     "fix": "Rejected concept to lesson candidate, with a test"
+  },
+  {
+    "id": "4lg",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/services.test.mjs",
+      "apps/web/tests/plain-words.test.ts",
+      "site-v2/tests/site.test.mjs",
+      "org/services.json"
+    ]
   }
 ]

@@ -138,3 +138,15 @@ test("4io: no VAT line and no price on the page", () => {
     assert.doesNotMatch(text(page(t)), /VAT|ضريبة القيمة المضافة/);
   }
 });
+
+test("4lg: the built page names all five search parts, both languages", () => {
+  execSync("npm run build", { cwd: ROOT, stdio: "pipe" });
+  const FIVE = ["SEO", "GEO", "AEO", "AIO", "SXO"];
+  for (const [t, file] of [[en, "en"], [ar, "ar"]]) {
+    const html = text(readFileSync(join(ROOT, "dist", file, "index.html"),
+      "utf8"));
+    for (const part of FIVE) {
+      assert.ok(html.includes(part), `${t.lang}: ${part} is missing`);
+    }
+  }
+});
