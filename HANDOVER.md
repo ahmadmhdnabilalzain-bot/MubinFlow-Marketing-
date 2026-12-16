@@ -120,6 +120,11 @@ Then do section B at once. Do not ask the owner anything these answer.
   the review). The review kept R1 and R2; the site-v3 worker is
   generating those two. Open with the owner: may Insurance Brokers
   be called AI-driven (until then, AI shown on Marketing only).
+- GPU studio image 39e7f07d is live on template 4bleoj1ov2; scene
+  passes proved live (512px packshot: beauty, depth, normal, mask in
+  47 s wall). r1 and r2 made; the creative director's picture review
+  (`docs/reviews/site-v3-picture-review.md`) takes R1 to Blender with
+  R2 as alternate. Waiting on the owner's pick.
 
 ### B. First task: the site build (start it now)
 
