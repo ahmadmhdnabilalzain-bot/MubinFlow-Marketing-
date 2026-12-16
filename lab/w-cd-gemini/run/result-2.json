@@ -1,0 +1,20 @@
+{
+ "ok": true,
+ "run": {
+  "id": "00000000-0000-4000-8000-0000000000c1",
+  "client": "mubinflow-internal",
+  "task": "00000000-0000-4000-8000-0000000000c1",
+  "agent": "creative-director",
+  "model": "gemini-4-carbon",
+  "state": "failed",
+  "usage": {
+   "inputTokens": 7601,
+   "outputTokens": 1927,
+   "cachedTokens": 82167
+  },
+  "actualCost": 397612,
+  "startedAt": "2026-12-06T09:00:00.000Z",
+  "endedAt": "2026-12-06T09:00:00.000Z",
+  "errorData": "limit: cost estimate (spent 397612, next turn 118024, limit 400000 micro-USD)"
+ }
+}

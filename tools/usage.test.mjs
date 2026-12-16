@@ -126,3 +126,14 @@ test("the usage file only grows", async () => {
   assert.ok(after.startsWith(before));
   assert.equal(after.split("\n").filter(Boolean).length, 2);
 });
+
+test("cached prompt tokens are priced at the cached row (4ly)", async () => {
+  globalThis.fetch = async () => new Response(JSON.stringify({
+    usageMetadata: { promptTokenCount: 1000, cachedContentTokenCount: 600,
+      candidatesTokenCount: 100 } }),
+  { status: 200, headers: { "content-type": "application/json" } });
+  await as(() => call());
+  const [l] = readUsage(dir);
+  // 400 x 4 + 600 x 0.2 + 100 x 20 micros, rounded up
+  assert.equal(l.costUsd, 0.003720);
+});

@@ -5685,7 +5685,7 @@
     },
     "creative-director": {
       "agentFile": "agents/creative-director/agent.md",
-      "model": "claude-sonnet-5-5",
+      "model": "gemini-4-carbon",
       "packs": [
         "creative-director",
         "blender",
