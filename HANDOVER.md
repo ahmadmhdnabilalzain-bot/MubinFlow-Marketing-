@@ -129,6 +129,9 @@ Then do section B at once. Do not ask the owner anything these answer.
   allows commercial use; no samples yet. Blocked on a paid ElevenLabs
   plan (owner, deferred), a Hugging Face sign-in to accept the free
   codec terms, and a consented Emirati reference clip.
+- Know the business (4jz) merged: `industry-playbooks/know-the-business.md`
+  and `technology-and-software.md`; every role pack links the read
+  (checked by validate-pack, `tools/lib/business-read.mjs`).
 
 ### B. First task: the site build (start it now)
 

@@ -141,7 +141,8 @@ Playbooks:
 - [Pitch](playbooks/pitch-and-defend-an-idea.md): read to pitch or price.
 - [Ideas session](playbooks/meeting-ideas.md): read to chair a session.
 - [Creative review](playbooks/meeting-creative-review.md): read to chair a
-  creative review meeting. Frameworks:
+  creative review meeting.
+Frameworks:
 - [Proposition](frameworks/single-minded-proposition.md): read to write one.
 - [Idea evaluation](frameworks/idea-evaluation.md): read to choose ideas.
 - [Ownable idea](frameworks/ownable-idea-and-hero-story.md): read to test
