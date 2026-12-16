@@ -7,7 +7,7 @@ import { NODES, EDGES } from './flow-graph-spec.mjs';
 import { GREQS } from './flow-graph-reqs.mjs';
 import { REQS } from './flow-map-reqs.mjs';
 import { requirementInfo } from './flow-map-probe.mjs';
-import { agentHeader } from './flow-map-roles.mjs';
+import { modelOf } from './flow-map-roles.mjs';
 
 const allReqs = () => new Map([...Object.values(REQS).flat(), ...GREQS]
   .map((r) => [r.id, r]));
@@ -32,18 +32,33 @@ const stateOf = (proof) => (proof.length === 0 ? 'unproven'
   : proof.every((p) => p.proven) ? 'proven'
     : proof.some((p) => p.proven) ? 'partial' : 'missing');
 
+const CLIENT_SIDE = ['client', 'owner'];
+
+/** Every role of a node, read from the code: the step's roles, the
+ * maker, reviewers and sign-off of its artifacts, the roles named by
+ * the gates, and the approvers drawn on it. Client and owner approvers
+ * are people, kept apart as actors. */
 function agentsFor(node, ctx) {
   const step = node.step ? ctx.steps.find((s) => s.id === node.step) : null;
+  const approvers = NODES.filter((x) => x.parent === node.id)
+    .map((x) => x.by);
   const roles = new Set([...(step?.agents ?? []).map((a) => a.role),
-    ...(node.agents ?? [])]);
+    ...(node.agents ?? []), ...approvers.filter((r) =>
+      !CLIENT_SIDE.includes(r))]);
+  for (const id of node.makers ?? []) {
+    const a = ctx.arts.get(id);
+    if (a?.producer) roles.add(a.producer);
+  }
   for (const id of node.artifacts ?? []) {
     const a = ctx.arts.get(id);
     for (const r of [a?.producer, a?.signOff, ...(a?.reviewers ?? [])]) {
       if (r) roles.add(r);
     }
   }
-  return [...roles].sort().map((role) => ({ role,
-    model: agentHeader(ctx.root, role).model }));
+  const actors = [...new Set([...(step?.actors ?? []), ...(node.actors
+    ?? []), ...approvers.filter((r) => CLIENT_SIDE.includes(r))])];
+  return { actors, agents: [...roles].sort().map((role) => ({ role,
+    model: modelOf(ctx.root, role) })) };
 }
 
 /** The graph: nodes with agents, artifacts and proof; edges with
@@ -51,17 +66,23 @@ function agentsFor(node, ctx) {
 export function buildGraph(root, ctx0) {
   const ctx = { ...ctx0, root, reqs: allReqs(), seen: {} };
   const nodes = NODES.map((n) => {
+    const who = n.kind === 'approval' ? { actors: [], agents: [] }
+      : agentsFor(n, ctx);
     const proof = proofOf(n.reqs ?? [], ctx);
+    if (['step', 'decision'].includes(n.kind) && who.agents.length === 0) {
+      proof.push({ id: 'agents', ledger: '4lx', proven: false,
+        text: 'every agent of the node is read from code', probes: [],
+        gap: 'no agent of this node is read from code' });
+    }
     const out = { id: n.id, kind: n.kind, label: n.label,
       ...(n.parent ? { parent: n.parent, by: n.by } : {}),
       ...(n.step ? { step: n.step } : {}),
       ...(n.col ? { col: n.col } : {}),
       ...(n.beside ? { beside: n.beside } : {}),
-      actors: ctx.steps.find((s) => s.id === n.step)?.actors
-        ?? n.actors ?? [],
+      actors: who.actors,
       artifacts: n.artifacts ?? (ctx.steps.find((s) => s.id === n.step)
         ?.artifacts.map((a) => a.id) ?? []),
-      agents: n.kind === 'approval' ? [] : agentsFor(n, ctx),
+      agents: who.agents,
       state: n.kind === 'end' ? 'proven' : stateOf(proof), proof };
     return out;
   });

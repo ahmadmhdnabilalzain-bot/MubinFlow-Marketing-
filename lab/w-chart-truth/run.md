@@ -1,18 +1,15 @@
 # Live run: chart from probes and the flowchart (4ln, 4lv, 4lx)
 
-Run 2026-12-16, branch claude/w-chart-truth, cost 0 USD (no paid call).
-Commands: `node tools/flow-map.mjs`, `node tools/flow-map-html.mjs`,
-`npm run gen:check`. Pictures: `chart.png` (the flowchart), `desktop.png`,
-`phone.png` (the whole page; Playwright on the file, because
-`tools/capture.mjs` refuses file:// and local addresses). Fault proofs:
-`faults.sh`, output `faults.txt`.
+Run 2026-12-16, branch claude/w-chart-truth (keen-hawking merged), cost 0
+USD. Commands: node tools/flow-map.mjs, node tools/flow-map-html.mjs,
+npm run gen:check. Pictures: chart.png (the flowchart), desktop.png,
+phone.png (Playwright on the file; tools/capture.mjs refuses file:// and
+local addresses). Faults: faults.sh, faults.txt.
 
-Rules applied: a requirement is built only when its probe finds the export,
-a test that imports and calls it (itself or through one kit file), and code
-in tools/packages/apps, other than tests, that uses it. A function that is
-exported and tested but called by nothing is a gap ("unwired").
-I read each proven probe against the code by hand; the known weak spots
-are listed under Caveats.
+A requirement is BUILT only when its probe finds the export, a test that
+imports and calls it (itself or through one kit file), and non-test code
+that uses it. Exported and tested but called by nothing is MISSING.
+Models come from org/runtime.json. I read each BUILT probe by hand.
 
 ## 1 sign-up (partial)
 
@@ -39,9 +36,18 @@ are listed under Caveats.
   - packages/marketing/src/marketing/services/intake-chat-fields.ts:marketingChatProblems:packages/marketing/tests/marketing/services/intake-chat.test.ts
   - tools/lib/intake-gate.mjs:intakeProblems:tools/visual-flow-intake.test.mjs
 - BUILT [4lu] the brand source is recorded: an existing brand confirmed by the client, or none
+  - tools/lib/brand-source.mjs:sourceShapeProblems:tools/brand-source.test.mjs
+  - tools/lib/brand-source.mjs:brandConditions:tools/brand-source.test.mjs
   - tools/lib/intake-gate.mjs:signedIntakeProblems:tools/visual-flow-intake.test.mjs
-- MISSING [4lu] with no brand, no concept until a logo job is delivered and approved
-  - why: 4lu: no gate holds the website job until a logo job is delivered
+- BUILT [4lu] with no brand, no concept starts until a logo job is delivered and approved
+  - tools/lib/brand-source.mjs:brandStartProblems:tools/brand-source.test.mjs
+  - tools/lib/brand-source.mjs:nextStep:tools/brand-source.test.mjs
+- MISSING [4lu] every concept and design keeps the recorded logo and colours
+  - why: every concept and design keeps the recorded logo and colours: tools/lib/brand-source.mjs conceptBrandProblems: no code of the flow calls it, only tests
+- MISSING [4lz] the chat asks whether there is a website before it gathers requirements
+  - why: 4lz: no code gate makes the chat ask the website question first; the intake worker is adding it
+- MISSING [4lx] an upgrade recorded with no brand is refused unless the survey found no logo on the site
+  - why: 4lx: no gate refuses an upgrade with no brand yet; the intake worker is adding it
 - BUILT [4lm] our own site skips the chat only with a recorded stand-in brief
   - tools/lib/intake-gate.mjs:intakeProblems:tools/visual-flow-intake.test.mjs
 
@@ -92,12 +98,13 @@ are listed under Caveats.
 
 ## 9 payment (partial)
 
-- BUILT [4lo] the build is refused until the order is paid
+- BUILT [4lo, 4lt] the build is refused until the job's own order is paid; another order's payment does not count
   - tools/lib/order-wiring.mjs:payProblems:tools/order-wiring.test.mjs
 - MISSING [4lo] the order's real payment opens the build gate
-  - why: 4lo: the build gate reads a paid flag that `visual-flow paid` sets by hand; no code connects a paid service order (marketingOrderPay) to it
-- MISSING [4lt] payment and every cost carry an order id, so each order shows its margin
-  - why: 4lt: metered calls carry a job number, not an order id, and the margin report is per piece and per client; no margin per order yet
+  - why: 4lo: the build gate reads payments that `visual-flow paid` records by hand; no code connects a paid service order (marketingOrderPay) to it
+- BUILT [4lt] each metered call carries its order id and the margin is shown per order
+  - tools/lib/usage.mjs:writeOrderId:tools/usage-order.test.mjs
+  - tools/lib/order-usage.mjs:orderUsage:tools/order-margin.test.mjs
 
 ## 10 details (proven)
 
@@ -142,20 +149,23 @@ are listed under Caveats.
 
 ## Flowchart elements drawn red
 
-- step start: signup-service
-- step logo-job: intake-logo-first
+- step start: signup-service, agents
+- decision site: intake-site-first
+- step brand: intake-brand-kept, intake-upgrade-brand
 - step council: council-run, council-knowledge
-- step pay: pay-link, pay-order
-- step hosting: hosting-ask
+- step pay: pay-link, agents
+- step hosting: hosting-ask, agents
 - step adjust: adjust-record, adjust-chat
 - step live: live-record-calls, live-check
 - approval ok-final: ok-final-client
-- no logo to logo-job: intake-logo-first
 
 ## Caveats
 
-- intake agents run on a runtime-configured model; the chart shows the model of the agent file.
-- the 300 s council limit checks a time the caller records; no timer runs in code.
-- pictures-prompts proves the picture-plan checker, not that agents produce plans.
-- row probes (approvals, details) are proved by tools/flow-rows.test.mjs, which asserts each row.
-- 4lp (website-guide), 4lt (order pay) and 4lu (brand source) are not on this branch yet; their requirements stay gaps until keen-hawking is merged here.
+- the 300 s council limit checks a time the caller records; no timer runs.
+- pictures-prompts proves the plan checker, not that agents write plans.
+- row probes are proved by tools/flow-rows.test.mjs, which asserts each row.
+- agents of client-only nodes (pay, hosting) are not read from code: red.
+- 4lp (website-guide) and the council runner (w-council) are not merged:
+  their requirements stay missing until keen-hawking holds them.
+- 4lz (website question first) and the upgrade-brand refusal are not in
+  code yet: missing.

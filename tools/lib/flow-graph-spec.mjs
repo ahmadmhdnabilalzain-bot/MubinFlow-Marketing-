@@ -1,32 +1,42 @@
 // The shape of the flowchart the owner described (LEDGER 4lm, 4lo,
-// 4lx): nodes, decisions and the arrows between them. Only the shape
-// is written here. Agents and models are read from the agent files,
-// each node's proof from its requirements (flow-map-reqs.mjs and
-// flow-graph-reqs.mjs); a node, split, loop or approval with no
-// proven requirement is drawn red, "missing". Positions are computed
-// from this graph by the page writer, never written.
+// 4lx, 4lz): nodes, decisions and the arrows between them. Only the
+// shape is written here. Every agent of a node is read from the code
+// (the artifacts' maker, reviewers and sign-off in the catalogue, the
+// approvers in `ok-` nodes, constants in the gates); its model from
+// org/runtime.json. Each node's proof is its requirements, probed
+// (flow-map-reqs.mjs, flow-graph-reqs.mjs). A node with no proven
+// requirement, or no agent read from code, is drawn red, "missing".
+// Positions are computed from this graph by the page writer.
+import { PICTURE_APPROVER } from './step-loop.mjs';
+import { INTAKE_FIELDS } from './intake-gate.mjs';
+
 const n = (id, label, o = {}) => ({ id, kind: 'step', label, ...o });
 const d = (id, label, o = {}) => ({ id, kind: 'decision', label, ...o });
 const ap = (id, parent, by, label, reqs) => ({ id, kind: 'approval',
   parent, by, label, reqs });
 const e = (from, to, kind = 'next', o = {}) => ({ from, to, kind, ...o });
+const BRIEF = ['client-brief'];
 
 export const NODES = [
   n('start', 'Inquiry and sign-up', { step: 'sign-up',
     reqs: ['signup-mobile', 'signup-order', 'signup-service'] }),
-  n('intake', 'Intake chat', { step: 'intake', reqs: ['intake-chat',
-    'intake-agent', 'intake-reviewer', 'intake-own-site'] }),
-  d('enough', 'Reviewer: enough to build?', { agents: ['account-manager'],
-    reqs: ['enough-decision'] }),
-  d('site', 'Has a website?', { agents: ['client-onboarding'],
-    reqs: ['site-decision', 'intake-scenario'] }),
-  n('survey', 'Site survey and assessment', { artifacts:
-    ['assessment-website'], reqs: ['intake-site'] }),
-  d('logo', 'Has a logo?', { col: 1, agents: ['client-onboarding'],
-  reqs: ['logo-decision', 'intake-brand'] }),
-  n('logo-job', 'Logo service: brief, routes, final logo',
+  n('open', 'Intake chat opens', { artifacts: BRIEF,
+    reqs: ['intake-chat', 'intake-agent'] }),
+  d('site', 'Has a website?', { artifacts: BRIEF,
+    reqs: ['site-decision', 'intake-scenario', 'intake-site-first'] }),
+  n('brand', 'Brand read from the site; client confirms', { artifacts:
+    ['assessment-website'], agents: [INTAKE_FIELDS.reviewer],
+  reqs: ['intake-site', 'intake-brand-kept', 'intake-upgrade-brand'] }),
+  d('logo', 'Has a logo?', { col: 1, artifacts: BRIEF,
+    reqs: ['logo-decision', 'intake-brand'] }),
+  n('logo-job', 'Logo service first: brief, routes, final logo',
     { col: 1, artifacts: ['logo-brief', 'logo-routes'],
       reqs: ['intake-logo-first'] }),
+  n('gather', 'Intake chat gathers the requirements', { artifacts:
+    BRIEF, agents: [INTAKE_FIELDS.reviewer], reqs: ['intake-reviewer',
+      'intake-own-site'] }),
+  d('enough', 'Reviewer: enough to build?', { artifacts: BRIEF,
+    agents: [INTAKE_FIELDS.reviewer], reqs: ['enough-decision'] }),
   n('strategy', 'Strategy, brand and direction', { step:
     'strategy-chain', reqs: ['chain-signed'] }),
   n('council', 'Council on different models', { step: 'council',
@@ -35,14 +45,15 @@ export const NODES = [
     reqs: ['concepts-five', 'concepts-time'] }),
   n('pictures', 'Prompts and the five pictures', { step: 'pictures',
     reqs: ['pictures-prompts', 'pictures-make'] }),
-  d('premium', 'Director: premium?', { agents: ['creative-director'],
+  d('premium', 'Director: premium?', { agents: [PICTURE_APPROVER],
     reqs: ['pictures-loop'] }),
-  n('shortlist', 'Shortlist to the client', { agents:
-    ['creative-director'], reqs: ['pictures-director'] }),
-  n('pick', 'Client picks one', { step: 'client-pick',
-    reqs: ['pick-binding'] }),
-  n('motion-choice', 'Static, 3D or animated', { step: 'motion-choice',
-    reqs: ['motion-choice'] }),
+  n('shortlist', 'Shortlist to the client', { agents: [PICTURE_APPROVER],
+    reqs: ['pictures-director'] }),
+  n('pick', 'Client picks one', { agents: [PICTURE_APPROVER],
+    step: 'client-pick', reqs: ['pick-binding'] }),
+  n('motion-choice', 'Static, 3D or animated', { artifacts:
+    ['website-motion-choice'], step: 'motion-choice',
+  reqs: ['motion-choice'] }),
   n('pay', 'Client pays the order', { step: 'payment',
     reqs: ['pay-gate', 'pay-link', 'pay-order'] }),
   n('details', 'Copy, visuals, design details', { step: 'details',
@@ -52,21 +63,23 @@ export const NODES = [
   n('hosting', 'Hosting question and connection', { step: 'hosting',
     reqs: ['hosting-ask', 'hosting-connect'] }),
   d('changes', 'Client wants changes?', { actors: ['client'],
-    reqs: ['changes-loop'] }),
+    makers: ['website-build'], reqs: ['changes-loop'] }),
   n('adjust', 'Adjustment through the chat', { beside: 'changes',
-    step: 'adjustments',
+    makers: ['website-build'], step: 'adjustments',
     reqs: ['adjust-record', 'adjust-chat'] }),
   n('live', 'QA, deploy live, live check', { step: 'live-deploy',
     reqs: ['live-needs', 'live-record-calls', 'live-check',
       'live-publish'] }),
   { id: 'end', kind: 'end', label: 'Delivered', reqs: [] },
-  ap('ok-brief', 'intake', 'client', 'Client confirms the brief',
+  ap('ok-brief', 'gather', 'client', 'Client confirms the brief',
     ['ok-brief-client']),
-  ap('ok-review', 'enough', 'account-manager', 'Reviewer\'s yes',
+  ap('ok-brand', 'brand', 'client', 'Client confirms the brand',
+    ['ok-brand-client']),
+  ap('ok-review', 'enough', INTAKE_FIELDS.reviewer, 'Reviewer\'s yes',
     ['ok-brief-reviewer']),
   ap('ok-logo', 'logo-job', 'client', 'Client approves the logo',
     ['ok-logo-client']),
-  ap('ok-pictures', 'pictures', 'creative-director',
+  ap('ok-pictures', 'pictures', PICTURE_APPROVER,
     'Director approves pictures', ['ok-pictures-director']),
   ap('ok-pick', 'pick', 'client', 'Client picks (binding)',
     ['ok-pick-client']),
@@ -81,20 +94,22 @@ export const NODES = [
 ];
 
 export const EDGES = [
-  e('start', 'intake'), e('intake', 'enough'),
-  e('enough', 'intake', 'loop', { label: 'reviewer says no: its gaps ' +
-    'go back to the chat', reqs: ['enough-loop'] }),
-  e('enough', 'site', 'yes', { label: 'yes', reqs: ['enough-decision'] }),
-  e('site', 'survey', 'yes', { label: 'yes: upgrade',
+  e('start', 'open'), e('open', 'site'),
+  e('site', 'brand', 'yes', { label: 'yes: upgrade',
     reqs: ['site-decision'] }),
   e('site', 'logo', 'no', { label: 'no: new site',
     reqs: ['site-decision'] }),
-  e('survey', 'strategy'),
-  e('logo', 'strategy', 'yes', { label: 'yes: keep the brand',
+  e('brand', 'gather'),
+  e('logo', 'gather', 'yes', { label: 'yes: keep the brand',
     reqs: ['logo-decision'] }),
   e('logo', 'logo-job', 'no', { label: 'no logo: logo first',
     reqs: ['intake-logo-first'] }),
-  e('logo-job', 'strategy'),
+  e('logo-job', 'gather'),
+  e('gather', 'enough'),
+  e('enough', 'gather', 'loop', { label: 'reviewer says no: its gaps ' +
+    'go back to the chat', reqs: ['enough-loop'] }),
+  e('enough', 'strategy', 'yes', { label: 'yes',
+    reqs: ['enough-decision'] }),
   e('strategy', 'council'), e('council', 'concepts'),
   e('concepts', 'council', 'loop', { label: 'concept refused: redraft',
     reqs: ['concepts-loop'] }),
@@ -108,8 +123,8 @@ export const EDGES = [
   e('details', 'build'), e('build', 'hosting'), e('hosting', 'changes'),
   e('changes', 'adjust', 'yes', { label: 'yes',
     reqs: ['changes-loop'] }),
-  e('adjust', 'changes', 'loop', { label: 'patch round done: ' +
-    'client looks again', reqs: ['changes-loop'] }),
+  e('adjust', 'changes', 'loop', { label: 'patch round done: client ' +
+    'looks again', reqs: ['changes-loop'] }),
   e('changes', 'live', 'no', { label: 'no: final version agreed',
     reqs: ['changes-loop'] }),
   e('live', 'end'),

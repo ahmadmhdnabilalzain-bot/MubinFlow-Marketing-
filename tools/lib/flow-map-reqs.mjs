@@ -8,6 +8,8 @@ const MT = 'packages/marketing/tests/marketing/';
 const OW = 'tools/lib/order-wiring.mjs';
 const OWT = 'tools/order-wiring.test.mjs';
 const LOOP = 'tools/lib/step-loop.mjs';
+const BR = 'tools/lib/brand-source.mjs';
+const BRT = 'tools/brand-source.test.mjs';
 const WFT = 'tools/website-flow.test.mjs';
 const CHAT = `${MT}services/intake-chat.test.ts`;
 const fn = (file, name, test) => ({ file, fn: name, test });
@@ -54,12 +56,25 @@ export const REQS = {
       'tools/visual-flow-intake.test.mjs')] },
     { id: 'intake-brand', ledger: '4lu', text: 'the brand source is ' +
       'recorded: an existing brand confirmed by the client, or none',
-    probes: [fn('tools/lib/intake-gate.mjs', 'signedIntakeProblems',
-      'tools/visual-flow-intake.test.mjs')] },
+    probes: [fn(BR, 'sourceShapeProblems', BRT), fn(BR,
+      'brandConditions', BRT), fn('tools/lib/intake-gate.mjs',
+      'signedIntakeProblems', 'tools/visual-flow-intake.test.mjs')] },
     { id: 'intake-logo-first', ledger: '4lu', text: 'with no brand, ' +
-      'no concept until a logo job is delivered and approved',
-    gap: '4lu: no gate holds the website job until a logo job is ' +
-      'delivered' },
+      'no concept starts until a logo job is delivered and approved',
+    probes: [fn(BR, 'brandStartProblems', BRT), fn(BR, 'nextStep',
+      BRT)] },
+    { id: 'intake-brand-kept', ledger: '4lu', text: 'every concept and ' +
+      'design keeps the recorded logo and colours', probes: [fn(BR,
+      'conceptBrandProblems', BRT), fn(BR, 'designBrandProblems',
+      BRT)] },
+    { id: 'intake-site-first', ledger: '4lz', text: 'the chat asks ' +
+      'whether there is a website before it gathers requirements',
+    gap: '4lz: no code gate makes the chat ask the website question ' +
+      'first; the intake worker is adding it' },
+    { id: 'intake-upgrade-brand', ledger: '4lx', text: 'an upgrade ' +
+      'recorded with no brand is refused unless the survey found no ' +
+      'logo on the site', gap: '4lx: no gate refuses an upgrade with ' +
+      'no brand yet; the intake worker is adding it' },
     { id: 'intake-own-site', ledger: '4lm', text: 'our own site skips ' +
       'the chat only with a recorded stand-in brief', probes: [
       fn('tools/lib/intake-gate.mjs', 'intakeProblems',
@@ -125,17 +140,18 @@ export const REQS = {
       'marketing-art-website-motion-choice.test.ts')] },
   ],
   payment: [
-    { id: 'pay-gate', ledger: '4lo', text: 'the build is refused ' +
-      'until the order is paid', probes: [fn(OW, 'payProblems', OWT)] },
+    { id: 'pay-gate', ledger: '4lo, 4lt', text: 'the build is ' +
+      'refused until the job\'s own order is paid; another order\'s ' +
+      'payment does not count', probes: [fn(OW, 'payProblems', OWT)] },
     { id: 'pay-link', ledger: '4lo', text: 'the order\'s real payment ' +
-      'opens the build gate', gap: '4lo: the build gate reads a paid ' +
-      'flag that `visual-flow paid` sets by hand; no code connects a ' +
-      'paid service order (marketingOrderPay) to it' },
-    { id: 'pay-order', ledger: '4lt', text: 'payment and every cost ' +
-      'carry an order id, so each order shows its margin',
-    gap: '4lt: metered calls carry a job number, not an order id, and ' +
-      'the margin report is per piece and per client; no margin per ' +
-      'order yet' },
+      'opens the build gate', gap: '4lo: the build gate reads payments ' +
+      'that `visual-flow paid` records by hand; no code connects a paid ' +
+      'service order (marketingOrderPay) to it' },
+    { id: 'pay-order', ledger: '4lt', text: 'each metered call carries ' +
+      'its order id and the margin is shown per order', probes: [fn(
+      'tools/lib/usage.mjs', 'writeOrderId', 'tools/usage-order.test.mjs'),
+      fn('tools/lib/order-usage.mjs', 'orderUsage',
+        'tools/order-margin.test.mjs')] },
   ],
   details: [
     { id: 'details-agency', ledger: '4lm 7', text: 'the agency leads ' +

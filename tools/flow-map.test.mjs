@@ -3,6 +3,7 @@
 // (LEDGER 4ln). Faults are planted on a copy of the built map.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import { buildFlowMap, flowMapProblems, render } from './flow-map.mjs';
 import { mapProblems, staleProblems } from './lib/flow-map-check.mjs';
 
@@ -34,8 +35,10 @@ test('every gate a step names is exported', () => {
 test('what the ledger asks and the code lacks is a gap, not hidden', () => {
   const open = map.gaps.filter((g) => g.requirement)
     .map((g) => g.requirement);
-  for (const id of ['signup-service', 'intake-logo-first', 'council-run',
-    'pay-link', 'pay-order', 'adjust-chat']) assert.ok(open.includes(id), id);
+  for (const id of ['signup-service', 'intake-site-first',
+    'intake-upgrade-brand', 'council-run', 'pay-link', 'adjust-chat']) {
+    assert.ok(open.includes(id), id);
+  }
   for (const s of map.steps) {
     for (const r of s.requirements) {
       assert.equal(r.proven, r.probes.length > 0
@@ -121,13 +124,18 @@ test('the graph has the split, loops and approvals of 4lx', () => {
   const g = map.graph;
   const ids = g.nodes.map((n) => n.id);
   for (const id of ['site', 'logo', 'enough', 'premium', 'changes',
-    'council', 'pay', 'hosting', 'live']) assert.ok(ids.includes(id), id);
+    'council', 'pay', 'hosting', 'live', 'open', 'brand', 'gather']) {
+    assert.ok(ids.includes(id), id);
+  }
   const kinds = new Set(g.edges.map((e) => e.kind));
   for (const k of ['next', 'yes', 'no', 'loop', 'approval']) {
     assert.ok(kinds.has(k), k);
   }
   assert.ok(g.edges.some((e) => e.from === 'site' && e.kind === 'no'
     && e.to === 'logo'));
+  assert.ok(g.edges.some((e) => e.from === 'site' && e.kind === 'yes'
+    && e.to === 'brand'));
+  assert.ok(!g.edges.some((e) => e.from === 'brand' && e.to === 'logo'));
   for (const by of ['client', 'creative-director', 'account-manager',
     'operations-manager']) {
     assert.ok(g.nodes.some((n) => n.kind === 'approval' && n.by === by),
@@ -135,11 +143,15 @@ test('the graph has the split, loops and approvals of 4lx', () => {
   }
 });
 
-test('every node carries agents with a model, or an actor', () => {
-  for (const n of map.graph.nodes.filter((x) => x.kind !== 'end'
-    && x.kind !== 'approval')) {
-    assert.ok(n.agents.length + n.actors.length > 0, n.id);
+test('every agent has a model; none read from code is red', () => {
+  for (const n of map.graph.nodes.filter((x) => x.kind === 'step'
+    || x.kind === 'decision')) {
     for (const a of n.agents) assert.ok(a.model, `${n.id} ${a.role}`);
+    if (n.agents.length === 0) assert.notEqual(n.state, 'proven', n.id);
+  }
+  const rt = JSON.parse(fs.readFileSync('org/runtime.json', 'utf8')).models;
+  for (const s of map.steps) {
+    for (const a of s.agents) assert.equal(a.model, rt[a.role], a.role);
   }
 });
 
@@ -150,8 +162,8 @@ test('a node, split, loop or approval is red unless every proof holds', () => {
       assert.equal(el.state === 'proven', all, el.id ?? el.from);
     }
   }
-  const logo = map.graph.nodes.find((n) => n.id === 'logo-job');
-  assert.notEqual(logo.state, 'proven');
+  const council = map.graph.nodes.find((n) => n.id === 'council');
+  assert.notEqual(council.state, 'proven');
   assert.ok(map.graph.edges.filter((e) => e.kind === 'loop')
     .every((e) => e.proof.length > 0));
 });

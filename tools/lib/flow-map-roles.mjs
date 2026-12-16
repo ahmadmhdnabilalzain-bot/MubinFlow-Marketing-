@@ -6,6 +6,16 @@ import { loadPacks } from './config.mjs';
 import { validatePack } from './pack.mjs';
 import { RULE_FOLDERS, RULE_NAME, WEBSITE_GUIDE } from './flow-map-spec.mjs';
 
+/** The model of a role as the runtime table gives it (org/runtime.json,
+ * which the agent files are generated from); the agent file only when
+ * the table has no row. */
+export function modelOf(root, role) {
+  const f = path.join(root, 'org', 'runtime.json');
+  const table = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8'))
+    .models ?? {} : {};
+  return table[role] ?? agentHeader(root, role).model;
+}
+
 /** The model and pack ids in the header of agents/<role>/agent.md. */
 export function agentHeader(root, role) {
   const file = path.join(root, 'agents', role, 'agent.md');
@@ -68,7 +78,7 @@ export function roleInfo(root, role, cache) {
   for (const id of h.skills) {
     cache.packs[id] ??= packInfo(root, id, known);
   }
-  return { agentFile: h.file, model: h.model, packs: h.skills,
+  return { agentFile: h.file, model: modelOf(root, role), packs: h.skills,
     websiteGuide: h.skills.includes(WEBSITE_GUIDE)
       && fs.existsSync(path.join(root, 'skills', WEBSITE_GUIDE)) };
 }

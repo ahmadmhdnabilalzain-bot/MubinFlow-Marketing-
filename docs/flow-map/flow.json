@@ -239,6 +239,20 @@
           "proven": true,
           "probes": [
             {
+              "file": "tools/lib/brand-source.mjs",
+              "fn": "sourceShapeProblems",
+              "test": "tools/brand-source.test.mjs",
+              "label": "tools/lib/brand-source.mjs sourceShapeProblems",
+              "problems": []
+            },
+            {
+              "file": "tools/lib/brand-source.mjs",
+              "fn": "brandConditions",
+              "test": "tools/brand-source.test.mjs",
+              "label": "tools/lib/brand-source.mjs brandConditions",
+              "problems": []
+            },
+            {
               "file": "tools/lib/intake-gate.mjs",
               "fn": "signedIntakeProblems",
               "test": "tools/visual-flow-intake.test.mjs",
@@ -251,14 +265,89 @@
           "id": "intake-logo-first",
           "ledger": "4lu",
           "text": [
-            "with no brand, no concept until a logo job is",
-            "delivered and approved"
+            "with no brand, no concept starts until a logo",
+            "job is delivered and approved"
+          ],
+          "proven": true,
+          "probes": [
+            {
+              "file": "tools/lib/brand-source.mjs",
+              "fn": "brandStartProblems",
+              "test": "tools/brand-source.test.mjs",
+              "label": "tools/lib/brand-source.mjs brandStartProblems",
+              "problems": []
+            },
+            {
+              "file": "tools/lib/brand-source.mjs",
+              "fn": "nextStep",
+              "test": "tools/brand-source.test.mjs",
+              "label": "tools/lib/brand-source.mjs nextStep",
+              "problems": []
+            }
+          ]
+        },
+        {
+          "id": "intake-brand-kept",
+          "ledger": "4lu",
+          "text": [
+            "every concept and design keeps the recorded logo",
+            "and colours"
+          ],
+          "proven": false,
+          "probes": [
+            {
+              "file": "tools/lib/brand-source.mjs",
+              "fn": "conceptBrandProblems",
+              "test": "tools/brand-source.test.mjs",
+              "label": "tools/lib/brand-source.mjs conceptBrandProblems",
+              "problems": [
+                [
+                  "tools/lib/brand-source.mjs conceptBrandProblems:",
+                  "no code of the flow calls it, only tests"
+                ]
+              ]
+            },
+            {
+              "file": "tools/lib/brand-source.mjs",
+              "fn": "designBrandProblems",
+              "test": "tools/brand-source.test.mjs",
+              "label": "tools/lib/brand-source.mjs designBrandProblems",
+              "problems": []
+            }
+          ],
+          "gap": [
+            "every concept and design keeps the recorded logo",
+            "and colours: tools/lib/brand-source.mjs",
+            "conceptBrandProblems: no code of the flow calls",
+            "it, only tests"
+          ]
+        },
+        {
+          "id": "intake-site-first",
+          "ledger": "4lz",
+          "text": [
+            "the chat asks whether there is a website before",
+            "it gathers requirements"
           ],
           "proven": false,
           "probes": [],
           "gap": [
-            "4lu: no gate holds the website job until a logo",
-            "job is delivered"
+            "4lz: no code gate makes the chat ask the website",
+            "question first; the intake worker is adding it"
+          ]
+        },
+        {
+          "id": "intake-upgrade-brand",
+          "ledger": "4lx",
+          "text": [
+            "an upgrade recorded with no brand is refused",
+            "unless the survey found no logo on the site"
+          ],
+          "proven": false,
+          "probes": [],
+          "gap": [
+            "4lx: no gate refuses an upgrade with no brand",
+            "yet; the intake worker is adding it"
           ]
         },
         {
@@ -575,10 +664,7 @@
         },
         {
           "artifact": "brand-guidelines",
-          "to": [
-            "pictures",
-            "details"
-          ]
+          "to": []
         },
         {
           "artifact": "creative-direction",
@@ -1299,8 +1385,11 @@
       "requirements": [
         {
           "id": "pay-gate",
-          "ledger": "4lo",
-          "text": "the build is refused until the order is paid",
+          "ledger": "4lo, 4lt",
+          "text": [
+            "the build is refused until the job's own order",
+            "is paid; another order's payment does not count"
+          ],
           "proven": true,
           "probes": [
             {
@@ -1319,8 +1408,8 @@
           "proven": false,
           "probes": [],
           "gap": [
-            "4lo: the build gate reads a paid flag that",
-            "`visual-flow paid` sets by hand; no code",
+            "4lo: the build gate reads payments that",
+            "`visual-flow paid` records by hand; no code",
             "connects a paid service order",
             "(marketingOrderPay) to it"
           ]
@@ -1329,15 +1418,25 @@
           "id": "pay-order",
           "ledger": "4lt",
           "text": [
-            "payment and every cost carry an order id, so",
-            "each order shows its margin"
+            "each metered call carries its order id and the",
+            "margin is shown per order"
           ],
-          "proven": false,
-          "probes": [],
-          "gap": [
-            "4lt: metered calls carry a job number, not an",
-            "order id, and the margin report is per piece and",
-            "per client; no margin per order yet"
+          "proven": true,
+          "probes": [
+            {
+              "file": "tools/lib/usage.mjs",
+              "fn": "writeOrderId",
+              "test": "tools/usage-order.test.mjs",
+              "label": "tools/lib/usage.mjs writeOrderId",
+              "problems": []
+            },
+            {
+              "file": "tools/lib/order-usage.mjs",
+              "fn": "orderUsage",
+              "test": "tools/order-margin.test.mjs",
+              "label": "tools/lib/order-usage.mjs orderUsage",
+              "problems": []
+            }
           ]
         }
       ],
@@ -2341,18 +2440,24 @@
               "(\"website\") in the contract; no test proves a",
               "pick"
             ]
+          },
+          {
+            "id": "agents",
+            "ledger": "4lx",
+            "proven": false,
+            "text": "every agent of the node is read from code",
+            "probes": [],
+            "gap": "no agent of this node is read from code"
           }
         ]
       },
       {
-        "id": "intake",
+        "id": "open",
         "kind": "step",
-        "label": "Intake chat",
-        "step": "intake",
+        "label": "Intake chat opens",
         "actors": [],
         "artifacts": [
-          "client-brief",
-          "assessment-website"
+          "client-brief"
         ],
         "agents": [
           {
@@ -2362,14 +2467,6 @@
           {
             "role": "client-onboarding",
             "model": "claude-opus-5-5"
-          },
-          {
-            "role": "operations-manager",
-            "model": "claude-sonnet-5-5"
-          },
-          {
-            "role": "web-developer",
-            "model": "claude-sonnet-5-5"
           }
         ],
         "state": "proven",
@@ -2425,89 +2522,6 @@
                 "problems": []
               }
             ]
-          },
-          {
-            "id": "intake-reviewer",
-            "ledger": "4lq",
-            "text": [
-              "a second agent reads the draft brief cold and",
-              "judges it enough or not"
-            ],
-            "proven": true,
-            "probes": [
-              {
-                "label": [
-                  "packages/runner/src/intake-agents.ts",
-                  "runnerIntakeReviewer"
-                ],
-                "test": "packages/runner/tests/intake-agents.test.ts",
-                "problems": []
-              },
-              {
-                "label": "tools/lib/intake-gate.mjs signedIntakeProblems",
-                "test": "tools/visual-flow-intake.test.mjs",
-                "problems": []
-              }
-            ]
-          },
-          {
-            "id": "intake-own-site",
-            "ledger": "4lm",
-            "text": [
-              "our own site skips the chat only with a recorded",
-              "stand-in brief"
-            ],
-            "proven": true,
-            "probes": [
-              {
-                "label": "tools/lib/intake-gate.mjs intakeProblems",
-                "test": "tools/visual-flow-intake.test.mjs",
-                "problems": []
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "enough",
-        "kind": "decision",
-        "label": "Reviewer: enough to build?",
-        "actors": [],
-        "artifacts": [],
-        "agents": [
-          {
-            "role": "account-manager",
-            "model": "claude-opus-5-5"
-          }
-        ],
-        "state": "proven",
-        "proof": [
-          {
-            "id": "enough-decision",
-            "ledger": "4lq",
-            "text": [
-              "a second agent's yes or no on the brief decides",
-              "whether the chat hands over"
-            ],
-            "proven": true,
-            "probes": [
-              {
-                "label": [
-                  "packages/marketing/src/marketing/services/",
-                  "intake-chat.ts marketingIntakeChat"
-                ],
-                "test": [
-                  "packages/marketing/tests/marketing/services/",
-                  "intake-chat.test.ts"
-                ],
-                "problems": []
-              },
-              {
-                "label": "tools/lib/intake-gate.mjs signedIntakeProblems",
-                "test": "tools/visual-flow-intake.test.mjs",
-                "problems": []
-              }
-            ]
           }
         ]
       },
@@ -2516,14 +2530,20 @@
         "kind": "decision",
         "label": "Has a website?",
         "actors": [],
-        "artifacts": [],
+        "artifacts": [
+          "client-brief"
+        ],
         "agents": [
+          {
+            "role": "account-manager",
+            "model": "claude-opus-5-5"
+          },
           {
             "role": "client-onboarding",
             "model": "claude-opus-5-5"
           }
         ],
-        "state": "proven",
+        "state": "partial",
         "proof": [
           {
             "id": "site-decision",
@@ -2572,18 +2592,38 @@
                 "problems": []
               }
             ]
+          },
+          {
+            "id": "intake-site-first",
+            "ledger": "4lz",
+            "text": [
+              "the chat asks whether there is a website before",
+              "it gathers requirements"
+            ],
+            "proven": false,
+            "probes": [],
+            "gap": [
+              "4lz: no code gate makes the chat ask the website",
+              "question first; the intake worker is adding it"
+            ]
           }
         ]
       },
       {
-        "id": "survey",
+        "id": "brand",
         "kind": "step",
-        "label": "Site survey and assessment",
-        "actors": [],
+        "label": "Brand read from the site; client confirms",
+        "actors": [
+          "client"
+        ],
         "artifacts": [
           "assessment-website"
         ],
         "agents": [
+          {
+            "role": "account-manager",
+            "model": "claude-opus-5-5"
+          },
           {
             "role": "operations-manager",
             "model": "claude-sonnet-5-5"
@@ -2593,7 +2633,7 @@
             "model": "claude-sonnet-5-5"
           }
         ],
-        "state": "proven",
+        "state": "partial",
         "proof": [
           {
             "id": "intake-site",
@@ -2616,6 +2656,52 @@
                 "problems": []
               }
             ]
+          },
+          {
+            "id": "intake-brand-kept",
+            "ledger": "4lu",
+            "text": [
+              "every concept and design keeps the recorded logo",
+              "and colours"
+            ],
+            "proven": false,
+            "probes": [
+              {
+                "label": "tools/lib/brand-source.mjs conceptBrandProblems",
+                "test": "tools/brand-source.test.mjs",
+                "problems": [
+                  [
+                    "tools/lib/brand-source.mjs conceptBrandProblems:",
+                    "no code of the flow calls it, only tests"
+                  ]
+                ]
+              },
+              {
+                "label": "tools/lib/brand-source.mjs designBrandProblems",
+                "test": "tools/brand-source.test.mjs",
+                "problems": []
+              }
+            ],
+            "gap": [
+              "every concept and design keeps the recorded logo",
+              "and colours: tools/lib/brand-source.mjs",
+              "conceptBrandProblems: no code of the flow calls",
+              "it, only tests"
+            ]
+          },
+          {
+            "id": "intake-upgrade-brand",
+            "ledger": "4lx",
+            "text": [
+              "an upgrade recorded with no brand is refused",
+              "unless the survey found no logo on the site"
+            ],
+            "proven": false,
+            "probes": [],
+            "gap": [
+              "4lx: no gate refuses an upgrade with no brand",
+              "yet; the intake worker is adding it"
+            ]
           }
         ]
       },
@@ -2625,8 +2711,14 @@
         "label": "Has a logo?",
         "col": 1,
         "actors": [],
-        "artifacts": [],
+        "artifacts": [
+          "client-brief"
+        ],
         "agents": [
+          {
+            "role": "account-manager",
+            "model": "claude-opus-5-5"
+          },
           {
             "role": "client-onboarding",
             "model": "claude-opus-5-5"
@@ -2638,14 +2730,14 @@
             "id": "logo-decision",
             "ledger": "4lu",
             "text": [
-              "the intake records the brand source: existing or",
-              "none"
+              "the brand source is existing or none, and none",
+              "sets the brand-is-none condition"
             ],
             "proven": true,
             "probes": [
               {
-                "label": "tools/lib/intake-gate.mjs signedIntakeProblems",
-                "test": "tools/visual-flow-intake.test.mjs",
+                "label": "tools/lib/brand-source.mjs brandConditions",
+                "test": "tools/brand-source.test.mjs",
                 "problems": []
               }
             ]
@@ -2660,6 +2752,16 @@
             "proven": true,
             "probes": [
               {
+                "label": "tools/lib/brand-source.mjs sourceShapeProblems",
+                "test": "tools/brand-source.test.mjs",
+                "problems": []
+              },
+              {
+                "label": "tools/lib/brand-source.mjs brandConditions",
+                "test": "tools/brand-source.test.mjs",
+                "problems": []
+              },
+              {
                 "label": "tools/lib/intake-gate.mjs signedIntakeProblems",
                 "test": "tools/visual-flow-intake.test.mjs",
                 "problems": []
@@ -2671,9 +2773,11 @@
       {
         "id": "logo-job",
         "kind": "step",
-        "label": "Logo service: brief, routes, final logo",
+        "label": "Logo service first: brief, routes, final logo",
         "col": 1,
-        "actors": [],
+        "actors": [
+          "client"
+        ],
         "artifacts": [
           "logo-brief",
           "logo-routes"
@@ -2700,20 +2804,140 @@
             "model": "claude-sonnet-5-5"
           }
         ],
-        "state": "missing",
+        "state": "proven",
         "proof": [
           {
             "id": "intake-logo-first",
             "ledger": "4lu",
             "text": [
-              "with no brand, no concept until a logo job is",
-              "delivered and approved"
+              "with no brand, no concept starts until a logo",
+              "job is delivered and approved"
             ],
-            "proven": false,
-            "probes": [],
-            "gap": [
-              "4lu: no gate holds the website job until a logo",
-              "job is delivered"
+            "proven": true,
+            "probes": [
+              {
+                "label": "tools/lib/brand-source.mjs brandStartProblems",
+                "test": "tools/brand-source.test.mjs",
+                "problems": []
+              },
+              {
+                "label": "tools/lib/brand-source.mjs nextStep",
+                "test": "tools/brand-source.test.mjs",
+                "problems": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "gather",
+        "kind": "step",
+        "label": "Intake chat gathers the requirements",
+        "actors": [
+          "client"
+        ],
+        "artifacts": [
+          "client-brief"
+        ],
+        "agents": [
+          {
+            "role": "account-manager",
+            "model": "claude-opus-5-5"
+          },
+          {
+            "role": "client-onboarding",
+            "model": "claude-opus-5-5"
+          }
+        ],
+        "state": "proven",
+        "proof": [
+          {
+            "id": "intake-reviewer",
+            "ledger": "4lq",
+            "text": [
+              "a second agent reads the draft brief cold and",
+              "judges it enough or not"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": [
+                  "packages/runner/src/intake-agents.ts",
+                  "runnerIntakeReviewer"
+                ],
+                "test": "packages/runner/tests/intake-agents.test.ts",
+                "problems": []
+              },
+              {
+                "label": "tools/lib/intake-gate.mjs signedIntakeProblems",
+                "test": "tools/visual-flow-intake.test.mjs",
+                "problems": []
+              }
+            ]
+          },
+          {
+            "id": "intake-own-site",
+            "ledger": "4lm",
+            "text": [
+              "our own site skips the chat only with a recorded",
+              "stand-in brief"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": "tools/lib/intake-gate.mjs intakeProblems",
+                "test": "tools/visual-flow-intake.test.mjs",
+                "problems": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "enough",
+        "kind": "decision",
+        "label": "Reviewer: enough to build?",
+        "actors": [],
+        "artifacts": [
+          "client-brief"
+        ],
+        "agents": [
+          {
+            "role": "account-manager",
+            "model": "claude-opus-5-5"
+          },
+          {
+            "role": "client-onboarding",
+            "model": "claude-opus-5-5"
+          }
+        ],
+        "state": "proven",
+        "proof": [
+          {
+            "id": "enough-decision",
+            "ledger": "4lq",
+            "text": [
+              "a second agent's yes or no on the brief decides",
+              "whether the chat hands over"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": [
+                  "packages/marketing/src/marketing/services/",
+                  "intake-chat.ts marketingIntakeChat"
+                ],
+                "test": [
+                  "packages/marketing/tests/marketing/services/",
+                  "intake-chat.test.ts"
+                ],
+                "problems": []
+              },
+              {
+                "label": "tools/lib/intake-gate.mjs signedIntakeProblems",
+                "test": "tools/visual-flow-intake.test.mjs",
+                "problems": []
+              }
             ]
           }
         ]
@@ -3062,7 +3286,12 @@
           "client"
         ],
         "artifacts": [],
-        "agents": [],
+        "agents": [
+          {
+            "role": "creative-director",
+            "model": "claude-sonnet-5-5"
+          }
+        ],
         "state": "proven",
         "proof": [
           {
@@ -3096,8 +3325,23 @@
         "actors": [
           "client"
         ],
-        "artifacts": [],
-        "agents": [],
+        "artifacts": [
+          "website-motion-choice"
+        ],
+        "agents": [
+          {
+            "role": "account-manager",
+            "model": "claude-opus-5-5"
+          },
+          {
+            "role": "creative-director",
+            "model": "claude-sonnet-5-5"
+          },
+          {
+            "role": "operations-manager",
+            "model": "claude-sonnet-5-5"
+          }
+        ],
         "state": "proven",
         "proof": [
           {
@@ -3144,8 +3388,11 @@
         "proof": [
           {
             "id": "pay-gate",
-            "ledger": "4lo",
-            "text": "the build is refused until the order is paid",
+            "ledger": "4lo, 4lt",
+            "text": [
+              "the build is refused until the job's own order",
+              "is paid; another order's payment does not count"
+            ],
             "proven": true,
             "probes": [
               {
@@ -3162,8 +3409,8 @@
             "proven": false,
             "probes": [],
             "gap": [
-              "4lo: the build gate reads a paid flag that",
-              "`visual-flow paid` sets by hand; no code",
+              "4lo: the build gate reads payments that",
+              "`visual-flow paid` records by hand; no code",
               "connects a paid service order",
               "(marketingOrderPay) to it"
             ]
@@ -3172,16 +3419,30 @@
             "id": "pay-order",
             "ledger": "4lt",
             "text": [
-              "payment and every cost carry an order id, so",
-              "each order shows its margin"
+              "each metered call carries its order id and the",
+              "margin is shown per order"
             ],
-            "proven": false,
-            "probes": [],
-            "gap": [
-              "4lt: metered calls carry a job number, not an",
-              "order id, and the margin report is per piece and",
-              "per client; no margin per order yet"
+            "proven": true,
+            "probes": [
+              {
+                "label": "tools/lib/usage.mjs writeOrderId",
+                "test": "tools/usage-order.test.mjs",
+                "problems": []
+              },
+              {
+                "label": "tools/lib/order-usage.mjs orderUsage",
+                "test": "tools/order-margin.test.mjs",
+                "problems": []
+              }
             ]
+          },
+          {
+            "id": "agents",
+            "ledger": "4lx",
+            "proven": false,
+            "text": "every agent of the node is read from code",
+            "probes": [],
+            "gap": "no agent of this node is read from code"
           }
         ]
       },
@@ -3190,7 +3451,9 @@
         "kind": "step",
         "label": "Copy, visuals, design details",
         "step": "details",
-        "actors": [],
+        "actors": [
+          "client"
+        ],
         "artifacts": [
           "website-copy",
           "website-visuals",
@@ -3387,6 +3650,14 @@
                 "problems": []
               }
             ]
+          },
+          {
+            "id": "agents",
+            "ledger": "4lx",
+            "proven": false,
+            "text": "every agent of the node is read from code",
+            "probes": [],
+            "gap": "no agent of this node is read from code"
           }
         ]
       },
@@ -3398,7 +3669,12 @@
           "client"
         ],
         "artifacts": [],
-        "agents": [],
+        "agents": [
+          {
+            "role": "web-developer",
+            "model": "claude-sonnet-5-5"
+          }
+        ],
         "state": "proven",
         "proof": [
           {
@@ -3429,7 +3705,12 @@
           "client"
         ],
         "artifacts": [],
-        "agents": [],
+        "agents": [
+          {
+            "role": "web-developer",
+            "model": "claude-sonnet-5-5"
+          }
+        ],
         "state": "missing",
         "proof": [
           {
@@ -3488,7 +3769,9 @@
         "kind": "step",
         "label": "QA, deploy live, live check",
         "step": "live-deploy",
-        "actors": [],
+        "actors": [
+          "client"
+        ],
         "artifacts": [
           "qa-report",
           "website-launch"
@@ -3645,7 +3928,7 @@
         "id": "ok-brief",
         "kind": "approval",
         "label": "Client confirms the brief",
-        "parent": "intake",
+        "parent": "gather",
         "by": "client",
         "actors": [],
         "artifacts": [],
@@ -3661,6 +3944,35 @@
               {
                 "label": "tools/lib/intake-gate.mjs signedIntakeProblems",
                 "test": "tools/visual-flow-intake.test.mjs",
+                "problems": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ok-brand",
+        "kind": "approval",
+        "label": "Client confirms the brand",
+        "parent": "brand",
+        "by": "client",
+        "actors": [],
+        "artifacts": [],
+        "agents": [],
+        "state": "proven",
+        "proof": [
+          {
+            "id": "ok-brand-client",
+            "ledger": "4lx",
+            "text": [
+              "an existing brand counts only when the client",
+              "confirmed it"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": "tools/lib/brand-source.mjs brandConditions",
+                "test": "tools/brand-source.test.mjs",
                 "problems": []
               }
             ]
@@ -3903,94 +4215,21 @@
     "edges": [
       {
         "from": "start",
-        "to": "intake",
+        "to": "open",
         "kind": "next",
         "proof": [],
         "state": "proven"
       },
       {
-        "from": "intake",
-        "to": "enough",
-        "kind": "next",
-        "proof": [],
-        "state": "proven"
-      },
-      {
-        "from": "enough",
-        "to": "intake",
-        "kind": "loop",
-        "label": "reviewer says no: its gaps go back to the chat",
-        "reqs": [
-          "enough-loop"
-        ],
-        "proof": [
-          {
-            "id": "enough-loop",
-            "ledger": "4lq",
-            "text": [
-              "on a no, the reviewer's gaps go back to the chat",
-              "agent, which asks again"
-            ],
-            "proven": true,
-            "probes": [
-              {
-                "label": [
-                  "packages/marketing/src/marketing/services/",
-                  "intake-chat.ts marketingIntakeChat"
-                ],
-                "test": [
-                  "packages/marketing/tests/marketing/services/",
-                  "intake-chat.test.ts"
-                ],
-                "problems": []
-              }
-            ]
-          }
-        ],
-        "state": "proven"
-      },
-      {
-        "from": "enough",
+        "from": "open",
         "to": "site",
-        "kind": "yes",
-        "label": "yes",
-        "reqs": [
-          "enough-decision"
-        ],
-        "proof": [
-          {
-            "id": "enough-decision",
-            "ledger": "4lq",
-            "text": [
-              "a second agent's yes or no on the brief decides",
-              "whether the chat hands over"
-            ],
-            "proven": true,
-            "probes": [
-              {
-                "label": [
-                  "packages/marketing/src/marketing/services/",
-                  "intake-chat.ts marketingIntakeChat"
-                ],
-                "test": [
-                  "packages/marketing/tests/marketing/services/",
-                  "intake-chat.test.ts"
-                ],
-                "problems": []
-              },
-              {
-                "label": "tools/lib/intake-gate.mjs signedIntakeProblems",
-                "test": "tools/visual-flow-intake.test.mjs",
-                "problems": []
-              }
-            ]
-          }
-        ],
+        "kind": "next",
+        "proof": [],
         "state": "proven"
       },
       {
         "from": "site",
-        "to": "survey",
+        "to": "brand",
         "kind": "yes",
         "label": "yes: upgrade",
         "reqs": [
@@ -4055,15 +4294,15 @@
         "state": "proven"
       },
       {
-        "from": "survey",
-        "to": "strategy",
+        "from": "brand",
+        "to": "gather",
         "kind": "next",
         "proof": [],
         "state": "proven"
       },
       {
         "from": "logo",
-        "to": "strategy",
+        "to": "gather",
         "kind": "yes",
         "label": "yes: keep the brand",
         "reqs": [
@@ -4074,14 +4313,14 @@
             "id": "logo-decision",
             "ledger": "4lu",
             "text": [
-              "the intake records the brand source: existing or",
-              "none"
+              "the brand source is existing or none, and none",
+              "sets the brand-is-none condition"
             ],
             "proven": true,
             "probes": [
               {
-                "label": "tools/lib/intake-gate.mjs signedIntakeProblems",
-                "test": "tools/visual-flow-intake.test.mjs",
+                "label": "tools/lib/brand-source.mjs brandConditions",
+                "test": "tools/brand-source.test.mjs",
                 "problems": []
               }
             ]
@@ -4102,24 +4341,111 @@
             "id": "intake-logo-first",
             "ledger": "4lu",
             "text": [
-              "with no brand, no concept until a logo job is",
-              "delivered and approved"
+              "with no brand, no concept starts until a logo",
+              "job is delivered and approved"
             ],
-            "proven": false,
-            "probes": [],
-            "gap": [
-              "4lu: no gate holds the website job until a logo",
-              "job is delivered"
+            "proven": true,
+            "probes": [
+              {
+                "label": "tools/lib/brand-source.mjs brandStartProblems",
+                "test": "tools/brand-source.test.mjs",
+                "problems": []
+              },
+              {
+                "label": "tools/lib/brand-source.mjs nextStep",
+                "test": "tools/brand-source.test.mjs",
+                "problems": []
+              }
             ]
           }
         ],
-        "state": "missing"
+        "state": "proven"
       },
       {
         "from": "logo-job",
-        "to": "strategy",
+        "to": "gather",
         "kind": "next",
         "proof": [],
+        "state": "proven"
+      },
+      {
+        "from": "gather",
+        "to": "enough",
+        "kind": "next",
+        "proof": [],
+        "state": "proven"
+      },
+      {
+        "from": "enough",
+        "to": "gather",
+        "kind": "loop",
+        "label": "reviewer says no: its gaps go back to the chat",
+        "reqs": [
+          "enough-loop"
+        ],
+        "proof": [
+          {
+            "id": "enough-loop",
+            "ledger": "4lq",
+            "text": [
+              "on a no, the reviewer's gaps go back to the chat",
+              "agent, which asks again"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": [
+                  "packages/marketing/src/marketing/services/",
+                  "intake-chat.ts marketingIntakeChat"
+                ],
+                "test": [
+                  "packages/marketing/tests/marketing/services/",
+                  "intake-chat.test.ts"
+                ],
+                "problems": []
+              }
+            ]
+          }
+        ],
+        "state": "proven"
+      },
+      {
+        "from": "enough",
+        "to": "strategy",
+        "kind": "yes",
+        "label": "yes",
+        "reqs": [
+          "enough-decision"
+        ],
+        "proof": [
+          {
+            "id": "enough-decision",
+            "ledger": "4lq",
+            "text": [
+              "a second agent's yes or no on the brief decides",
+              "whether the chat hands over"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": [
+                  "packages/marketing/src/marketing/services/",
+                  "intake-chat.ts marketingIntakeChat"
+                ],
+                "test": [
+                  "packages/marketing/tests/marketing/services/",
+                  "intake-chat.test.ts"
+                ],
+                "problems": []
+              },
+              {
+                "label": "tools/lib/intake-gate.mjs signedIntakeProblems",
+                "test": "tools/visual-flow-intake.test.mjs",
+                "problems": []
+              }
+            ]
+          }
+        ],
         "state": "proven"
       },
       {
@@ -4376,8 +4702,15 @@
         "state": "proven"
       },
       {
-        "from": "intake",
+        "from": "gather",
         "to": "ok-brief",
+        "kind": "approval",
+        "proof": [],
+        "state": "proven"
+      },
+      {
+        "from": "brand",
+        "to": "ok-brand",
         "kind": "approval",
         "proof": [],
         "state": "proven"
@@ -5551,11 +5884,31 @@
     },
     {
       "step": "intake",
-      "requirement": "intake-logo-first",
+      "requirement": "intake-brand-kept",
       "ledger": "4lu",
       "gap": [
-        "4lu: no gate holds the website job until a logo",
-        "job is delivered"
+        "every concept and design keeps the recorded logo",
+        "and colours: tools/lib/brand-source.mjs",
+        "conceptBrandProblems: no code of the flow calls",
+        "it, only tests"
+      ]
+    },
+    {
+      "step": "intake",
+      "requirement": "intake-site-first",
+      "ledger": "4lz",
+      "gap": [
+        "4lz: no code gate makes the chat ask the website",
+        "question first; the intake worker is adding it"
+      ]
+    },
+    {
+      "step": "intake",
+      "requirement": "intake-upgrade-brand",
+      "ledger": "4lx",
+      "gap": [
+        "4lx: no gate refuses an upgrade with no brand",
+        "yet; the intake worker is adding it"
       ]
     },
     {
@@ -5596,20 +5949,10 @@
       "requirement": "pay-link",
       "ledger": "4lo",
       "gap": [
-        "4lo: the build gate reads a paid flag that",
-        "`visual-flow paid` sets by hand; no code",
+        "4lo: the build gate reads payments that",
+        "`visual-flow paid` records by hand; no code",
         "connects a paid service order",
         "(marketingOrderPay) to it"
-      ]
-    },
-    {
-      "step": "payment",
-      "requirement": "pay-order",
-      "ledger": "4lt",
-      "gap": [
-        "4lt: metered calls carry a job number, not an",
-        "order id, and the margin report is per piece and",
-        "per client; no margin per order yet"
       ]
     },
     {

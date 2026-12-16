@@ -25,9 +25,10 @@ export const GREQS = [
     'upgrade or new, and the lifecycle holds the survey for an upgrade',
   probes: [fn(OW, 'jobConditions', OWT),
     fn(INTAKE, 'signedIntakeProblems', INTAKET)] },
-  { id: 'logo-decision', ledger: '4lu', text: 'the intake records the ' +
-    'brand source: existing or none', probes: [fn(INTAKE,
-    'signedIntakeProblems', INTAKET)] },
+  { id: 'logo-decision', ledger: '4lu', text: 'the brand source is ' +
+    'existing or none, and none sets the brand-is-none condition',
+  probes: [fn('tools/lib/brand-source.mjs', 'brandConditions',
+    'tools/brand-source.test.mjs')] },
   { id: 'concepts-loop', ledger: '4kz', text: 'a concept set with ' +
     'unfit concepts, open comments or fewer than five approved is ' +
     'refused until fixed or replaced',
@@ -39,6 +40,10 @@ export const GREQS = [
     'logged patch round, flagged past the limit', probes: [
     fn('tools/lib/step-gates.mjs', 'patchProblems',
       'tools/flow-gates.test.mjs')] },
+  { id: 'ok-brand-client', ledger: '4lx', text: 'an existing brand ' +
+    'counts only when the client confirmed it', probes: [fn(
+    'tools/lib/brand-source.mjs', 'brandConditions',
+    'tools/brand-source.test.mjs')] },
   { id: 'ok-brief-client', ledger: '4lm 1', text: 'the client confirms ' +
     'the brief', probes: [fn(INTAKE, 'signedIntakeProblems', INTAKET)] },
   { id: 'ok-brief-reviewer', ledger: '4lq', text: 'the reviewer\'s ' +

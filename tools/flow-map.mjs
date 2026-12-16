@@ -13,7 +13,7 @@ import { STEPS, WEBSITE_GUIDE } from './lib/flow-map-spec.mjs';
 import { REQS } from './lib/flow-map-reqs.mjs';
 import { buildGraph } from './lib/flow-graph.mjs';
 import { requirementInfo } from './lib/flow-map-probe.mjs';
-import { roleInfo, agentHeader } from './lib/flow-map-roles.mjs';
+import { roleInfo, modelOf } from './lib/flow-map-roles.mjs';
 import { mapProblems, staleProblems } from './lib/flow-map-check.mjs';
 
 const HERE = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
@@ -81,7 +81,7 @@ function agentsOf(root, spec, artifacts) {
     a.signOff, ...(a.reviewers ?? [])]), ...(spec.agents ?? [])]
     .filter(Boolean))].sort();
   return roles.map((role) => ({ role,
-    model: agentHeader(root, role).model }));
+    model: modelOf(root, role) }));
 }
 
 /** What a step hands on: for each artifact, the later steps whose
