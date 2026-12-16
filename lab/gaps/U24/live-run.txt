@@ -1,0 +1,13 @@
+Live scenario (16 Dec 2026): lintNever on a real page,
+skills/web-developer/templates/spatial-starter/index.html, as it is and
+with one fault added at a time. palette.css as the palette.
+
+none (real page as is)   S2:#07080b   <- a real hit: the starter's dark
+                                          ground is not in palette.css
+3-col grid               L1:grid-template-columns:repeat(3
+svg shapes               I1:<svg viewBox="0 0 9 9"><circle/><path/>
+mock browser             L6:class="mock-browser
+Learn more               C7:Learn more
+Click here               C7:Click here
+off-palette              S2:#6366f1 (and the real #07080b)
+(every fault row also shows the real #07080b hit.)

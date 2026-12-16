@@ -346,11 +346,14 @@
   {
     "id": "4if",
     "class": "rule",
-    "grade": "text only",
+    "grade": "enforced",
     "evidence": [
-      "docs/briefs/site-v3-client/palette.css"
-    ],
-    "fix": "site_check: compare used colours with palette.css"
+      "packages/site-check/src/never.ts",
+      "packages/site-check/tests/never.test.ts",
+      "lab/gaps/U24/proofs.md",
+      "docs/briefs/site-v3-client/palette.css",
+      "never.test.ts: fails a colour outside palette.css (4if)"
+    ]
   },
   {
     "id": "4ig",
@@ -517,22 +520,26 @@
   {
     "id": "4ix",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
-      "skills/web-developer/checklists/anti-patterns.md",
       "packages/site-check/src/never.ts",
-      "packages/site-check/tests/never.test.ts"
-    ],
-    "fix": "Add checks for L1-L3 grids and I-series imagery"
+      "packages/site-check/tests/never.test.ts",
+      "lab/gaps/U24/proofs.md",
+      "docs/briefs/site-v3-client/palette.css",
+      "never.test.ts: fails three-column grids and card grids (L1, 4ix)"
+    ]
   },
   {
     "id": "4iy",
     "class": "rule",
-    "grade": "text only",
+    "grade": "enforced",
     "evidence": [
-      "skills/web-developer/checklists/anti-patterns.md"
-    ],
-    "fix": "site_check: flag SVG-shape-only imagery"
+      "packages/site-check/src/never.ts",
+      "packages/site-check/tests/never.test.ts",
+      "lab/gaps/U24/proofs.md",
+      "docs/briefs/site-v3-client/palette.css",
+      "never.test.ts: fails SVG-only imagery (I1, 4iy)"
+    ]
   },
   {
     "id": "4iz",
@@ -558,11 +565,14 @@
   {
     "id": "4jb",
     "class": "rule",
-    "grade": "text only",
+    "grade": "enforced",
     "evidence": [
-      "skills/web-developer/checklists/anti-patterns.md"
-    ],
-    "fix": "site_check: flag mock-browser and card-grid patterns"
+      "packages/site-check/src/never.ts",
+      "packages/site-check/tests/never.test.ts",
+      "lab/gaps/U24/proofs.md",
+      "docs/briefs/site-v3-client/palette.css",
+      "never.test.ts: fails mock browsers and pill buttons (4jb)"
+    ]
   },
   {
     "id": "4jc",
@@ -611,12 +621,14 @@
   {
     "id": "4jh",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
       "packages/site-check/src/never.ts",
-      "skills/web-developer/checklists/master-guide-3.md"
-    ],
-    "fix": "copy-lint: ban \"Learn more\" and \"Click here\""
+      "packages/site-check/tests/never.test.ts",
+      "lab/gaps/U24/proofs.md",
+      "docs/briefs/site-v3-client/palette.css",
+      "never.test.ts: fails Learn more and Click here, both languages (4jh)"
+    ]
   },
   {
     "id": "4ji",
