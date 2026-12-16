@@ -20,6 +20,7 @@ function hasWebGL() {
 }
 
 async function boot() {
+  if (phone) return; // phone: the hero picture only, no 3D behind sections
   if (off || (!forced && (calm || saver || weak))) return poster();
   if (!hasWebGL()) return poster();
   const stage = document.getElementById("stage");
@@ -37,6 +38,7 @@ async function boot() {
 }
 
 function poster() {
+  if (phone) return;
   document.body.style.setProperty("--poster",
     `url(/posters/hero-${lang}${phone ? "-phone" : ""}.webp)`);
 }
