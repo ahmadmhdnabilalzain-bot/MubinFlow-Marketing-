@@ -1,0 +1,656 @@
+{"pack":"industry-playbooks","dirs":[
+ {"dir":"","files":[
+  {"file":
+   "SKILL.md",
+   "hash":"4202ad90ee",
+   "tags":[
+   "read","sector","client","first","playbooks","portals","services",
+   "booking"
+  ],"sections":[
+   [17,1,"Industry playbooks"],
+   [24,2,"How to use the pack"],
+   [39,2,"Router"],
+   [93,2,"Rules that apply in every sector"]
+  ]},
+  {"file":
+   "automotive.md",
+   "hash":"4d86d4dd36",
+   "tags":[
+   "cent","enquiry","sales","service","dealers","stock","rental",
+   "portals"
+  ],"sections":[
+   [1,1,"Automotive: dealers, rental and servicing"],
+   [5,2,"Who buys, the trigger, the decision time"],
+   [20,2,"The journey"],
+   [29,2,"Channels that carry the load, and the ones that waste m…"],
+   [48,2,"Named players and what they do to the funnel"],
+   [72,2,"How each business makes money, and what that allows per…"],
+   [106,2,"Offers that work and the usual mistakes"],
+   [115,2,"Creative angles and proof buyers want"],
+   [122,2,"The funnel and its KPIs"],
+   [129,2,"Seasonality"],
+   [141,2,"Regulatory flags"],
+   [167,2,"What a monthly budget buys [judgment]"],
+   [185,2,"Worked adaptation: aged used stock [judgment]"],
+   [195,2,"The first 90 days"],
+   [203,2,"How it goes wrong"],
+   [220,2,"Lead platforms"]
+  ]},
+  {"file":
+   "b2b-professional-services.md",
+   "hash":"86a7cef0ae",
+   "tags":[
+   "lead","judgment","clients","cent","companies","compliance",
+   "qualified","search"
+  ],"sections":[
+   [1,1,"B2B professional services"],
+   [6,2,"Who buys, the trigger, the decision time"],
+   [21,2,"Named players and what they do to the funnel"],
+   [42,2,"Free zone against mainland: what changes in the marketi…"],
+   [78,2,"Procurement and panel routes"],
+   [100,2,"The journey"],
+   [108,2,"Channels that carry the load, and the ones that waste m…"],
+   [116,2,"Offers that work and the usual mistakes"],
+   [125,2,"Creative angles and proof buyers want"],
+   [133,2,"The funnel and its KPIs"],
+   [162,2,"Seasonality"],
+   [187,2,"Regulatory flags"],
+   [204,2,"What a monthly budget buys [judgment]"],
+   [220,2,"The first 90 days"],
+   [229,2,"Benchmarks"],
+   [239,2,"How it goes wrong"],
+   [253,2,"Lead platforms"]
+  ]},
+  {"file":
+   "beauty-spa-fitness.md",
+   "hash":"d4c940afb3",
+   "tags":[
+   "cent","booking","judgment","leads","rebooking","salons","week",
+   "joining"
+  ],"sections":[
+   [1,1,"Beauty salons, spas and fitness"],
+   [7,2,"Who buys, the trigger, the decision time"],
+   [22,2,"Named players and what they do to the funnel"],
+   [48,2,"The journey"],
+   [56,2,"Channels that carry the load, and the ones that waste m…"],
+   [65,2,"Offers that work and the usual mistakes"],
+   [73,2,"Creative angles and proof buyers want"],
+   [80,2,"The funnel and its KPIs"],
+   [117,2,"Seasonality"],
+   [136,2,"Regulatory flags"],
+   [165,2,"What a monthly budget buys [judgment]"],
+   [187,2,"The first 90 days"],
+   [196,2,"Benchmarks"],
+   [210,2,"How it goes wrong"],
+   [226,2,"Lead platforms"]
+  ]},
+  {"file":
+   "choosing-a-playbook.md",
+   "hash":"afcca6dd8f",
+   "tags":[
+   "cent","base","sectors","clinic","client","order","shop","compliance"
+  ],"sections":[
+   [1,1,"Choosing and adapting a playbook"],
+   [6,2,"Step 1: classify by how the client makes money"],
+   [17,2,"Step 2: pick base plus overlay"],
+   [33,2,"Step 3: test against the client's data"],
+   [42,2,"Worked adaptations, in numbers"],
+   [53,3,"A clinic that also sells a membership"],
+   [85,3,"A dental clinic with an online skincare shop"],
+   [117,2,"Step 4: when no sector fits"],
+   [130,2,"Step 5: adapt for the channel mix"],
+   [141,2,"Stop and escalate when"],
+   [147,2,"Choosing, and traps in the choice"]
+  ]},
+  {"file":
+   "education-training.md",
+   "hash":"94e18adc90",
+   "tags":[
+   "schools","judgment","compliance","tours","cent","lead","enquiry",
+   "parents"
+  ],"sections":[
+   [1,1,"Education and training"],
+   [6,2,"Who buys, the trigger, the decision time"],
+   [24,2,"Named players and what they do to the funnel"],
+   [40,2,"The journey"],
+   [49,2,"Channels that carry the load, and the ones that waste m…"],
+   [57,2,"Offers that work and the usual mistakes"],
+   [64,2,"Creative angles and proof buyers want"],
+   [71,2,"Ratings: the terms, and what an advertiser may say"],
+   [96,2,"The funnel by stage, with the school-year dates"],
+   [119,2,"Worked case: cost per enrolment against a first-year fee"],
+   [145,2,"Seasonality"],
+   [160,2,"Regulatory flags"],
+   [175,2,"What a monthly budget buys [judgment]"],
+   [188,2,"Training centres, separately from schools"],
+   [229,2,"The first 90 days"],
+   [237,2,"Benchmarks"],
+   [248,2,"How it goes wrong"],
+   [262,2,"Lead platforms"]
+  ]},
+  {"file":
+   "events-entertainment.md",
+   "hash":"461d5d1c0b",
+   "tags":[
+   "tickets","events","permit","cent","weeks","compliance","dhabi",
+   "lists"
+  ],"sections":[
+   [1,1,"Events and entertainment"],
+   [6,2,"Who buys, the trigger, the decision time"],
+   [21,2,"The journey"],
+   [28,2,"Who issues the permit and who sells the ticket"],
+   [67,2,"Channels that carry the load, and the ones that waste m…"],
+   [76,2,"Offers that work and the usual mistakes"],
+   [84,2,"Creative angles and proof buyers want"],
+   [91,2,"The funnel and its KPIs"],
+   [100,2,"Worked case (fictional): Marina Nights open-air concert"],
+   [123,2,"Seasonality"],
+   [149,2,"Regulatory flags"],
+   [179,2,"What a monthly budget buys [judgment]"],
+   [191,2,"The first 90 days"],
+   [199,2,"How it goes wrong"],
+   [216,2,"Benchmarks"],
+   [227,2,"Lead platforms"]
+  ]},
+  {"file":
+   "financial-services.md",
+   "hash":"0e27960ddb",
+   "tags":[
+   "rate","compliance","judgment","cards","clicks","activation",
+   "approval","cent"
+  ],"sections":[
+   [1,1,"Financial services and fintech"],
+   [6,2,"Who buys, the trigger, the decision time"],
+   [17,2,"The journey"],
+   [27,2,"Named players and what they do to the funnel"],
+   [50,2,"Channels that carry the load, and the ones that waste m…"],
+   [66,2,"Offers that work and the usual mistakes"],
+   [78,2,"Creative angles and proof buyers want"],
+   [85,2,"The funnel and its KPIs"],
+   [114,2,"What a monthly budget buys [judgment]"],
+   [131,2,"Seasonality"],
+   [143,2,"Regulatory flags"],
+   [182,2,"The first 90 days"],
+   [192,2,"How it goes wrong"],
+   [206,2,"Lead platforms"]
+  ]},
+  {"file":
+   "fmcg.md",
+   "hash":"4af59b080c",
+   "tags":[
+   "cent","retail","ramadan","sampling","judgment","sale","buyers",
+   "media"
+  ],"sections":[
+   [1,1,"FMCG: packaged food, drink, household and personal care"],
+   [7,2,"Who buys, and how it is sold"],
+   [26,2,"Shelf, retail media and quick commerce"],
+   [42,2,"Ramadan as the peak"],
+   [64,2,"Sampling and in-store activation"],
+   [75,2,"Many-language audiences"],
+   [87,2,"Measures and benchmarks"],
+   [105,2,"Rules to check"],
+   [118,2,"Worked case (fictional): Hayat Dairy Labneh"],
+   [135,2,"What a budget buys [judgment]"],
+   [143,2,"The first 90 days"],
+   [150,2,"How it goes wrong"],
+   [162,2,"Hand-offs"]
+  ]},
+  {"file":
+   "food-and-delivery.md",
+   "hash":"25810400f1",
+   "tags":[
+   "ordering","cent","first","delivery","direct","judgment","food","rate"
+  ],"sections":[
+   [1,1,"Restaurants, cafes, cloud kitchens and food delivery"],
+   [6,2,"Who buys, the trigger, the decision time"],
+   [17,2,"The journey"],
+   [27,2,"Named players and what they cost"],
+   [52,2,"Channels that carry the load, and the ones that waste m…"],
+   [64,2,"Offers that work and the usual mistakes"],
+   [73,2,"Creative angles and proof buyers want"],
+   [81,2,"The funnel and its KPIs"],
+   [92,2,"Worked case (fictional): Zaatar Corner Kitchen"],
+   [116,2,"Seasonality"],
+   [142,2,"Regulatory flags"],
+   [176,2,"What a monthly budget buys [judgment]"],
+   [187,2,"The first 90 days"],
+   [197,2,"How it goes wrong"],
+   [215,2,"Benchmarks"],
+   [227,2,"Lead platforms"]
+  ]},
+  {"file":
+   "government.md",
+   "hash":"a95320be14",
+   "tags":[
+   "entity","service","national","renewal","federal","frameworks","weeks",
+   "campaign"
+  ],"sections":[
+   [1,1,"Government and semi-government: federal, emirate and en…"],
+   [7,2,"Who buys, the trigger, the decision time"],
+   [26,2,"How agencies get on the list"],
+   [52,2,"The journey: approval chains and lead times"],
+   [66,2,"Channels and their roles"],
+   [80,2,"Accessibility and Arabic first"],
+   [90,2,"National occasions and seasons"],
+   [104,2,"Measures and benchmarks"],
+   [119,2,"Rules to check"],
+   [132,2,"Worked case (fictional): Wadi Roads Authority renewal d…"],
+   [148,2,"What a budget buys [judgment]"],
+   [157,2,"The first 90 days"],
+   [165,2,"How it goes wrong"],
+   [175,2,"Hand-offs"]
+  ]},
+  {"file":
+   "healthcare-aesthetics.md",
+   "hash":"70a71daa62",
+   "tags":[
+   "booked","judgment","cent","patient","reviews","compliance","treated",
+   "consultation"
+  ],"sections":[
+   [1,1,"Healthcare and aesthetics clinics"],
+   [6,2,"Who buys, the trigger, the decision time"],
+   [21,2,"The journey"],
+   [29,2,"Named players and what they do to the funnel"],
+   [45,2,"Channels that carry the load, and the ones that waste m…"],
+   [56,2,"Offers that work and the usual mistakes"],
+   [64,2,"Creative angles and proof buyers want"],
+   [74,2,"The funnel and its KPIs"],
+   [111,2,"Seasonality"],
+   [126,2,"Regulatory flags"],
+   [161,2,"What a monthly budget buys [judgment]"],
+   [179,2,"The first 90 days"],
+   [188,2,"How it goes wrong"],
+   [202,2,"Lead platforms"]
+  ]},
+  {"file":
+   "home-services.md",
+   "hash":"d53d417470",
+   "tags":[
+   "cent","jobs","booked","cleaning","judgment","contract","leads","call"
+  ],"sections":[
+   [1,1,"Home services: maintenance, cleaning and moving"],
+   [6,2,"Who buys, the trigger, the decision time"],
+   [22,2,"The journey"],
+   [32,2,"Channels that carry the load, and the ones that waste m…"],
+   [54,2,"Booking apps and marketplaces"],
+   [74,2,"Offers that work and the usual mistakes"],
+   [82,2,"Creative angles and proof buyers want"],
+   [89,2,"The funnel and its KPIs"],
+   [99,2,"Seasonality"],
+   [112,2,"Regulatory flags"],
+   [144,2,"Unit economics: cost per booked job [judgment]"],
+   [171,2,"What a monthly budget buys [judgment]"],
+   [184,2,"The first 90 days"],
+   [195,2,"How it goes wrong"],
+   [208,2,"Worked adaptation: pausing at capacity [judgment]"],
+   [220,2,"Lead platforms"]
+  ]},
+  {"file":
+   "hospitality-tourism.md",
+   "hash":"dae4eb257e",
+   "tags":[
+   "booking","hotels","cent","direct","cost","rate","rooms","judgment"
+  ],"sections":[
+   [1,1,"Hospitality and tourism: hotels, tours and attractions"],
+   [6,2,"Who buys, the trigger, the decision time"],
+   [22,2,"The journey"],
+   [30,2,"Segments and star classes"],
+   [51,2,"Classification, who sets the star and where"],
+   [75,2,"Channels that carry the load, and the ones that waste m…"],
+   [86,2,"Online travel agents against direct"],
+   [104,2,"Offers that work and the usual mistakes"],
+   [113,2,"Creative angles and proof buyers want"],
+   [120,2,"The funnel and its KPIs"],
+   [129,2,"Worked case (fictional): Marina Palms Hotel"],
+   [155,2,"Seasonality"],
+   [173,2,"Regulatory flags"],
+   [192,2,"What a monthly budget buys [judgment]"],
+   [204,2,"The first 90 days"],
+   [213,2,"How it goes wrong"],
+   [229,2,"Benchmarks"],
+   [240,2,"Lead platforms"]
+  ]},
+  {"file":
+   "know-the-business.md",
+   "hash":"2bb1422a4f",
+   "tags":[
+   "fields","work","client","buyer","read","booking","date","event"
+  ],"sections":[
+   [1,1,"Know the business: the business read"],
+   [8,2,"When you need it"],
+   [16,2,"The fields"],
+   [40,2,"Where each answer comes from"],
+   [55,2,"A field you do not know"],
+   [64,2,"Keeping it current"],
+   [73,2,"Worked example: Sahaab Skin Clinic"],
+   [96,2,"Worked example: Rimal Roastery"]
+  ]},
+  {"file":
+   "lead-platforms-car.md",
+   "hash":"23c305e3aa",
+   "tags":[
+   "lead","portals","price","cent","sale","dealer","reports","automotive"
+  ],"sections":[
+   [1,1,"Lead platforms: car portals"],
+   [7,2,"What could and could not be read on 2026-12-10"],
+   [16,2,"Car portals: DubiCars, YallaMotor, dubizzle motors"],
+   [18,3,"What the client buys"],
+   [37,3,"Stock feed hygiene"],
+   [53,3,"Judging car portal spend: worked example (fictional)"],
+   [69,3,"Failure modes"],
+   [80,2,"Which pointer goes where"]
+  ]},
+  {"file":
+   "lead-platforms-property.md",
+   "hash":"18383d9657",
+   "tags":[
+   "lead","listing","portals","view","property","judgment","permit",
+   "cent"
+  ],"sections":[
+   [1,1,"Lead platforms: property portals"],
+   [7,2,"What could and could not be read"],
+   [20,2,"Property portals: Property Finder, Bayut, dubizzle"],
+   [22,3,"What the client buys"],
+   [42,3,"The listing scorecard"],
+   [62,3,"Judging portal spend: worked example (fictional)"],
+   [85,3,"Off-plan launches"],
+   [94,3,"Failure modes"],
+   [105,2,"Which pointer goes where"]
+  ]},
+  {"file":
+   "lead-platforms-travel-jobs-clinics.md",
+   "hash":"6e7f608f01",
+   "tags":[
+   "booking","hotels","links","platforms","direct","judgment","check",
+   "cost"
+  ],"sections":[
+   [1,1,"Lead platforms: hotels, jobs and clinic booking"],
+   [7,2,"Hotels: where a booking can start"],
+   [15,3,"Google hotel results"],
+   [41,3,"Paid hotel ads: a change under way"],
+   [59,3,"Online travel agents"],
+   [81,3,"Metasearch"],
+   [94,3,"Fictional case: Marsa Bay Hotel"],
+   [111,2,"Job boards: hiring is a lead platform too"],
+   [143,2,"Clinic booking platforms"],
+   [161,3,"When an aggregator is worth it [judgment]"],
+   [173,3,"Judging it: worked example on Sahaab (fictional numbers)"],
+   [192,3,"Failure modes"]
+  ]},
+  {"file":
+   "lead-platforms.md",
+   "hash":"b78aaaaa2c",
+   "tags":[
+   "lead","portals","platforms","number","listing","cost","time",
+   "booking"
+  ],"sections":[
+   [1,1,"Lead platforms: renting someone else's demand"],
+   [9,2,"What a lead platform is, and why it changes the maths"],
+   [29,2,"Which platforms for which sector"],
+   [51,2,"Before the client signs: the rate-card questions"],
+   [71,2,"The speed-to-lead rule"],
+   [93,2,"CRM routing of portal leads: the procedure"],
+   [122,2,"Judging a platform after 90 days"],
+   [136,2,"What to check first when portal results are bad"],
+   [146,2,"Failure modes"],
+   [159,2,"Data and consent"]
+  ]},
+  {"file":
+   "luxury.md",
+   "hash":"1f6975fc76",
+   "tags":[
+   "appointment","cent","branded","list","luxury","gifting","judgment",
+   "discount"
+  ],"sections":[
+   [1,1,"Luxury and premium: maisons, boutiques and premium reta…"],
+   [7,2,"Who buys, the trigger, the decision time"],
+   [28,2,"The journey"],
+   [40,2,"Channels and their roles"],
+   [54,2,"Events and private sales"],
+   [64,2,"The Gulf luxury calendar"],
+   [85,2,"Measures beyond clicks"],
+   [104,2,"No discount language"],
+   [112,2,"Rules to check"],
+   [148,2,"Worked case (fictional): Maison Noor Jewellery"],
+   [164,2,"What a budget buys [judgment]"],
+   [172,2,"The first 90 days"],
+   [179,2,"How it goes wrong"],
+   [188,2,"Hand-offs"]
+  ]},
+  {"file":
+   "real-estate.md",
+   "hash":"d0ee0795d7",
+   "tags":[
+   "lead","permit","judgment","viewing","cent","costs","listing",
+   "off-plan"
+  ],"sections":[
+   [1,1,"Real estate: brokerages and developers"],
+   [7,2,"Who buys, the trigger, the decision time"],
+   [22,2,"Who pays for the marketing, and how"],
+   [41,2,"Off-plan: registration and escrow, as they shape market…"],
+   [65,2,"The portals and what they do to the funnel"],
+   [84,2,"The journey"],
+   [95,2,"Channels that carry the load, and the ones that waste m…"],
+   [114,2,"Offers that work and the usual mistakes"],
+   [123,2,"Creative angles and proof buyers want"],
+   [133,2,"The funnel and its KPIs"],
+   [175,2,"What a monthly budget buys [judgment]"],
+   [193,2,"Seasonality"],
+   [209,2,"Regulatory flags"],
+   [246,2,"The first 90 days"],
+   [258,2,"How it goes wrong"],
+   [275,2,"Lead platforms"]
+  ]},
+  {"file":
+   "retail-and-online-stores.md",
+   "hash":"5b397c0813",
+   "tags":[
+   "order","cent","judgment","delivery","ecommerce","gift","reorder",
+   "skill"
+  ],"sections":[
+   [1,1,"Retail and online stores"],
+   [6,2,"Who buys, the trigger, the decision time"],
+   [21,2,"The journey"],
+   [32,2,"Channels that carry the load, and the ones that waste m…"],
+   [53,2,"Named players and what each does to the funnel"],
+   [94,2,"Offers that work and the usual mistakes"],
+   [103,2,"Creative angles and proof buyers want"],
+   [110,2,"The funnel and its KPIs"],
+   [122,2,"Seasonality"],
+   [141,2,"Regulatory flags"],
+   [160,2,"Unit economics and what a monthly budget buys [judgment]"],
+   [199,2,"The first 90 days"],
+   [208,2,"How it goes wrong"],
+   [226,2,"Worked adaptation: a pick-up counter for Rimal [judgmen…"],
+   [237,2,"Lead platforms"]
+  ]},
+  {"file":
+   "sector-benchmarks.md",
+   "hash":"1096cc5b84",
+   "tags":[
+   "page","cent","health","education","sample","states","care","costs"
+  ],"sections":[
+   [1,1,"Sector benchmarks and UAE market facts"],
+   [5,2,"How to use these numbers"],
+   [23,2,"Search ads by sector [S1]"],
+   [47,2,"What the pattern says"],
+   [55,2,"UAE counter-figures: what exists"],
+   [97,2,"UAE market facts used across the pack"],
+   [115,2,"Calendar facts"]
+  ]},
+  {"file":
+   "sources.md",
+   "hash":"d1a4a79459",
+   "tags":[
+   "supports","https","published","publisher","retrieved","tiers","title",
+   "dubai"
+  ],"sections":[
+   [1,1,"Sources"],
+   [7,2,"S1"],
+   [18,2,"S2"],
+   [27,2,"S3"],
+   [36,2,"S4"],
+   [45,2,"S5"],
+   [54,2,"S6"],
+   [63,2,"S7"],
+   [72,2,"S9"],
+   [81,2,"S10"],
+   [90,2,"S11"],
+   [99,2,"S12"],
+   [108,2,"S13"],
+   [117,2,"S14"],
+   [126,2,"S15"],
+   [135,2,"S16"],
+   [144,2,"S17"],
+   [153,2,"S18"],
+   [162,2,"S19"],
+   [171,2,"S20"],
+   [180,2,"S21"],
+   [190,2,"S22"],
+   [199,2,"S23"],
+   [208,2,"S24"],
+   [217,2,"S25"],
+   [226,2,"S26"],
+   [235,2,"S27"],
+   [244,2,"S28"],
+   [253,2,"S29"],
+   [262,2,"S30"],
+   [271,2,"S31"],
+   [280,2,"S32"],
+   [289,2,"S33"],
+   [298,2,"S34"],
+   [307,2,"S35"],
+   [316,2,"S36"],
+   [325,2,"S37"],
+   [334,2,"S38"],
+   [343,2,"S39"],
+   [352,2,"S40"],
+   [361,2,"S71"],
+   [371,2,"S72"],
+   [381,2,"S73"],
+   [391,2,"S74"],
+   [401,2,"S75"],
+   [411,2,"S76"],
+   [421,2,"S77"],
+   [431,2,"S78"],
+   [440,2,"S79"],
+   [449,2,"S80"],
+   [458,2,"S81"],
+   [467,2,"S82"],
+   [476,2,"S83"],
+   [485,2,"S84"],
+   [495,2,"S85"],
+   [504,2,"S86"],
+   [513,2,"S87"],
+   [522,2,"S88"],
+   [531,2,"S89"],
+   [540,2,"S90"],
+   [549,2,"S91"],
+   [558,2,"S92"],
+   [567,2,"S93"],
+   [576,2,"S111"],
+   [586,2,"S112"],
+   [595,2,"S113"],
+   [605,2,"S114"],
+   [615,2,"S115"],
+   [626,2,"S116"],
+   [636,2,"S117"],
+   [646,2,"S118"],
+   [656,2,"S119"],
+   [665,2,"S120"],
+   [675,2,"S121"],
+   [685,2,"S122"],
+   [695,2,"S123"],
+   [706,2,"S151"],
+   [715,2,"S152"],
+   [724,2,"S153"],
+   [733,2,"S154"],
+   [742,2,"S155"],
+   [751,2,"S156"],
+   [760,2,"S157"],
+   [769,2,"S158"],
+   [778,2,"S159"],
+   [787,2,"S160"],
+   [796,2,"S161"],
+   [805,2,"S162"],
+   [814,2,"S163"],
+   [823,2,"S164"],
+   [832,2,"S165"],
+   [841,2,"S166"],
+   [850,2,"S167"],
+   [859,2,"S168"],
+   [868,2,"S169"],
+   [877,2,"S170"],
+   [886,2,"S171"],
+   [895,2,"S172"],
+   [904,2,"S173"],
+   [913,2,"S174"],
+   [922,2,"S175"],
+   [931,2,"S176"],
+   [940,2,"S177"],
+   [949,2,"S178"],
+   [958,2,"S179"],
+   [967,2,"S180"],
+   [976,2,"S181"],
+   [985,2,"S182"],
+   [994,2,"S183"],
+   [1003,2,"S184"],
+   [1012,2,"S185"],
+   [1021,2,"S186"],
+   [1031,2,"S187"],
+   [1041,2,"S188"],
+   [1051,2,"S189"],
+   [1061,2,"S190"],
+   [1072,2,"S191"],
+   [1082,2,"S192"],
+   [1091,2,"S193"],
+   [1101,2,"S194"],
+   [1111,2,"S195"],
+   [1121,2,"S196"],
+   [1130,2,"S197"],
+   [1140,2,"S39304"],
+   [1150,2,"S39306"],
+   [1159,2,"S39307"],
+   [1169,2,"S39308"]
+  ]},
+  {"file":
+   "technology-and-software.md",
+   "hash":"843be7563c",
+   "tags":[
+   "lead","trial","page","data","judgment","price","buyer","month"
+  ],"sections":[
+   [1,1,"Technology and software"],
+   [8,2,"Who buys, the trigger, the decision time"],
+   [25,2,"Named players and what they do to the funnel"],
+   [44,2,"What a visitor expects to see"],
+   [62,2,"The journey"],
+   [71,2,"Channels that carry the load, and the ones that waste m…"],
+   [81,2,"Offers that work and the usual mistakes"],
+   [90,2,"Creative angles and proof buyers want"],
+   [100,2,"The funnel and its KPIs"],
+   [125,2,"Seasonality"],
+   [135,2,"Regulatory flags"],
+   [154,2,"What a monthly budget buys [judgment]"],
+   [167,2,"The first 90 days"],
+   [176,2,"Benchmarks"],
+   [183,2,"How it goes wrong"],
+   [197,2,"Lead platforms"]
+  ]},
+  {"file":
+   "website-order.md",
+   "hash":"935e8b8187",
+   "tags":[
+   "approved","picture","concept","reads","steps","client","point",
+   "record"
+  ],"sections":[
+   [1,1,"The website order: who makes, who reviews, what done me…"],
+   [7,2,"The rule that comes first"],
+   [16,2,"The steps, in order"],
+   [105,2,"The order file (LEDGER 4kh)"],
+   [120,2,"The loop: back and forth until everyone agrees (LEDGER …"],
+   [154,2,"What \"done\" means"],
+   [165,2,"The record"],
+   [178,2,"Common mistakes"]
+  ]}
+ ]}
+]}

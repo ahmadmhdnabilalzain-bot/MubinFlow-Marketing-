@@ -1,0 +1,35 @@
+{"pack":"external/explainer-engaging","dirs":[
+ {"dir":"","files":[
+  {"file":
+   "PROVENANCE.md",
+   "hash":"274c05f90c",
+   "tags":[
+   "file","line","published","skills","barty-bart","because","bracketed",
+   "download"
+  ],"sections":[
+   [1,1,"Provenance: explainer-engaging"],
+   [12,2,"What was changed, and why"],
+   [19,2,"What was left out"],
+   [23,2,"The rest"]
+  ]},
+  {"file":
+   "SKILL.md",
+   "hash":"c51678c414",
+   "tags":[
+   "stations","hero","const","rendered","page","return","await","time"
+  ],"sections":[
+   [6,1,"Engaging explainer"],
+   [14,2,"Step 1: Get the brief (one message, then go)"],
+   [36,2,"Step 2: Design the course, then build"],
+   [38,3,"1. Choose the hero"],
+   [42,3,"2. Map the workflow onto stations"],
+   [59,3,"3. Lay out the world"],
+   [63,3,"4. Script the hero's path"],
+   [75,3,"5. The camera"],
+   [85,3,"Look"],
+   [92,3,"Sound"],
+   [96,2,"How the page must be built"],
+   [153,2,"Step 3: Check, render, deliver"]
+  ]}
+ ]}
+]}

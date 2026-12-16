@@ -15,7 +15,10 @@ export function withJobCap(runner: MarketingRunner,
   store: MarketingStoreOps, jobsRoot: string): MarketingRunner {
   return { run: async (client, ask) => {
     const job = ask.task.jobNumber;
-    if (job === undefined) return runner.run(client, ask);
+    // an internal job (INT-<name>) has no client folder to read
+    if (job === undefined || job.startsWith("INT-")) {
+      return runner.run(client, ask);
+    }
     const tree = await marketingJobFolder(store, client, job);
     if (!tree.ok) {
       return marketingRefuse("unavailable", `job folder: ${tree.message}`);

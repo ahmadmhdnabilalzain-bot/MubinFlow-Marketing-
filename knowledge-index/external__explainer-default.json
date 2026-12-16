@@ -1,0 +1,31 @@
+{"pack":"external/explainer-default","dirs":[
+ {"dir":"","files":[
+  {"file":
+   "PROVENANCE.md",
+   "hash":"0e69997c52",
+   "tags":[
+   "file","line","skills","font","licence","note","published","taken"
+  ],"sections":[
+   [1,1,"Provenance: explainer-default"],
+   [12,2,"What was changed, and why"],
+   [19,2,"What was left out"],
+   [25,2,"Notes"],
+   [30,2,"The rest"]
+  ]},
+  {"file":
+   "SKILL.md",
+   "hash":"a67c872492",
+   "tags":[
+   "const","await","page","math","rendered","camera","time","fonts"
+  ],"sections":[
+   [6,1,"Default explainer"],
+   [12,2,"Step 1: Get the brief (one message, then go)"],
+   [40,2,"Step 2: Write the script, then build"],
+   [42,3,"The structure"],
+   [59,3,"Rules that make it feel premium"],
+   [70,3,"Sound"],
+   [74,2,"How the page must be built"],
+   [131,2,"Step 3: Check, render, deliver"]
+  ]}
+ ]}
+]}
