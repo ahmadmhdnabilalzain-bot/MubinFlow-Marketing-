@@ -68,3 +68,12 @@ export { deinterlace as marketingEditDeinterlace, detectInterlace
   as marketingEditDetectInterlace } from "./deinterlace";
 export type { DeinterlaceOptions as MarketingEditDeinterlaceOptions,
   DeinterlaceResult as MarketingEditDeinterlaced } from "./deinterlace";
+export { removeDeadAir as marketingEditRemoveDeadAir, keepRanges
+  as marketingEditKeepRanges } from "./dead-air";
+export type { DeadAirOptions as MarketingEditDeadAirOptions,
+  DeadAirResult as MarketingEditDeadAirRemoved } from "./dead-air";
+export { smartCut as marketingEditSmartCut } from "./smart-cut";
+export type { SmartCutResult as MarketingEditSmartCut } from "./smart-cut";
+export { makeAudiogram as marketingEditAudiogram } from "./audiogram";
+export type { AudiogramOptions as MarketingEditAudiogramOptions,
+  AudiogramResult as MarketingEditAudiogramMade } from "./audiogram";

@@ -92,6 +92,14 @@ Then do section B at once. Do not ask the owner anything these answer.
   `docs/briefs/w-voice-candidate.md`, `w-take-check.md`,
   `w-sound-packs.md`. The lead adds their routing lines to
   `skills/sound-designer/SKILL.md` and studio exports on merge.
+- ElevenLabs is on the free plan: library voices (our Emirati
+  shortlist) return 402 over the API and free output is not for
+  commercial use. Owner will upgrade later; until then no client
+  voice-over through ElevenLabs.
+- Merged into the integration branch: voice re-timing, picture
+  tools, time tools (exports wired in `packages/edit/src/index.ts`).
+  `packages/road` tests fail in this container on the base too;
+  CI passes them.
 
 ### B. First task: the site build (start it now)
 
