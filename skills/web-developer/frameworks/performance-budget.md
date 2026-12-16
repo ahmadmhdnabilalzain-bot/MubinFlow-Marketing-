@@ -6,6 +6,11 @@ ads or search.
 
 Verified: 2026-12-14 (vendor pages re-read the same day)
 
+Map: for the thresholds, read from "What the thresholds are"; to set a
+budget, "Budget to set on every build" and "Record the budget in the
+build file"; to fix a slow LCP, "Spend the LCP budget by subpart";
+for a rich page, "Where a rich 3D or motion page spends its budget".
+
 ## What the thresholds are
 
 - Core Web Vitals "good": LCP 2.5 s or less, INP 200 ms or less, CLS
@@ -34,7 +39,10 @@ numbers are starting points for a paid landing page on mobile
 |------|--------------|------------|
 | HTML (compressed) | 30 KB | 80 KB |
 | CSS (compressed) | 30 KB | 80 KB |
-| JavaScript (compressed) | 100 KB | 300 KB |
+| JavaScript, initial (compressed) | 100 KB | 300 KB |
+| JavaScript, total after load | 250 KB | 600 KB |
+| Video on the first screen | poster only | poster only |
+| Total requests | 30 | 60 |
 | Hero image | 100 KB | 150 KB |
 | Fonts | 60 KB | 100 KB |
 | Third-party requests | 5 | 12 |
@@ -44,8 +52,40 @@ The public starting point for the critical path is under 170 KB of
 compressed, minified resources, written for a 3G baseline; treat it as
 a floor to beat, not a target. [S41]
 
+The two JavaScript rows, the video row and the request row are
+starting points [judgment]: initial is what runs before first input,
+total is everything fetched once the page settles. Video plays only
+after the first paint, from a poster, under its own byte cap (see
+[video-led pages](video-led-pages.md)). Count requests in the network
+panel of a throttled load; `site_check` timing and `site_look` weight
+give the totals without a panel.
+
 If a table row is cut off by your reader, read each row as
 "item: landing page figure, store page figure".
+
+## Record the budget in the build file
+
+Open every budget with these lines, so a later reader can repeat it:
+
+- Routes covered; one budget per route type, not one per site.
+- Device class and network profile each figure was measured on, for
+  example mid-range phone on a throttled mobile profile. State
+  "emulated" when it is not a real handset. [judgment]
+- Lab method (Lighthouse, WebPageTest results the client supplies, a
+  `site_speed` read) and the field-monitoring method: which field
+  source, which 28-day window, which URL or origin level. [S5]
+- For each figure, three numbers: baseline (measured now), target
+  (what the build must hit) and the escalation threshold (the figure
+  at which you stop and hand to the operations-manager). [judgment]
+- Exceptions: each names the user value, the measured cost and the
+  fallback. No exception without all three. [judgment]
+- Regression owner: an agent id, never a person, who re-measures
+  after each release and after any tag change.
+
+Before quoting any threshold, re-read the official Core Web Vitals
+page; the metric set evolves, and the page defines "good" as the
+recommended target at the 75th percentile, mobile and desktop
+segmented. Quote it with the date you read it. [S1]
 
 ## Spend the LCP budget by subpart
 

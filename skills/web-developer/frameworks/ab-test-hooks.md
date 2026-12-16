@@ -59,6 +59,16 @@ let the cro-specialist and the client choose.
 
 ## Limits you should state
 
+- No variant may undermine accessibility, privacy or trust: none
+  lowers contrast or text size below the AA target, removes a focus
+  state or label, hides or pre-ticks a consent choice, hides a price
+  or fee, or adds a countdown, scarcity claim or false urgency. Check
+  each variant against [accessible design](accessible-design.md) and
+  [consent and trust](consent-and-trust-design.md) before launch, and
+  stop the test the day one does. [judgment]
+- Record the result with its limits: sample size, dates, segments
+  read, device split, and any tag or cache fault met. A result
+  without them is not handed over. [judgment]
 - A test needs traffic. Do not build a variant for a page with a few
   dozen visits a month; tell the cro-specialist to test sequentially or
   to use a larger change. [judgment]

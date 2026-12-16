@@ -281,3 +281,7 @@ restart.
 3. Guardrails and the SRM check.
 4. Result: lift, interval, p-value, decision rule outcome.
 5. Decision: ship, not shown (run longer or bigger), or stop; owner.
+6. Limits recorded with the result: sample, dates, segments read,
+   faults met (tag, cache, bot filter). No variant may have lowered
+   accessibility, hidden a consent choice or used a dark pattern;
+   if one did, the result is void. [judgment]
