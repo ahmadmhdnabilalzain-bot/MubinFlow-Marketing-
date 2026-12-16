@@ -234,6 +234,54 @@ what does it, what an adapter takes and returns, and what to do today.
 FFmpeg has `minterpolate`; it tears on real footage and is not offered.
 Scout SE prices these services.
 
+## Picture tools
+
+Four functions, each a single FFmpeg run through `src/ff.ts`, each
+measuring its own output. Export wiring is the lead's.
+
+- `redact(in, out, { box, mode })`: blur, `pixelate` or `delogo` a
+  box the caller gives (x, y, w, h, optional `from`, `to` seconds). A
+  box outside the frame or empty is refused. Checks: the inside of
+  the box changed and the outside did not. Nothing finds faces.
+- `straighten(in, out, { degrees, fit, colour })`: rotate -45 to 45;
+  `crop` zooms just enough to hide the corners, `pad` keeps the whole
+  picture on a colour (RRGGBB). Size and frame rate are kept.
+- `sphereView(in, out, { yaw, pitch, roll, hFov, vFov, width, height })`:
+  a flat view from a 2:1 equirectangular video (`v360`). No tracking.
+- `deinterlace(in, out, { mode, force })`: `idet` measures first
+  (`detectInterlace`); `bwdif` in `frame` mode keeps the rate, `field`
+  doubles it. A source that measures progressive is refused unless
+  `force`. `idet` reads smooth synthetic footage as undetermined, and
+  very fine synthetic detail as interlaced; real footage is the aim.
+
+A missing filter in the host FFmpeg throws naming it. FFmpeg 6.1 is
+the floor. Tests: `tests/picture-tools.test.ts`.
+
+## Time tools: dead air, smart cut, audiogram
+
+Each takes an input and an output path, returns a typed result with
+its checks, and throws with a plain reason. Not yet exported from
+`index.ts`.
+
+- `dead-air.ts`: `removeDeadAir` finds pauses with `silencedetect`
+  (defaults -35 dB, 0.6 s), `keepRanges` keeps speech with 0.15 s
+  before and 0.2 s after, and the caller's `fillerIndices` into
+  `words` drop those words (nothing guesses fillers). The join is
+  re-encoded, ranges snapped to frames; it returns the kept ranges, a
+  source-to-output time map and the measured length, which must match
+  the kept total within one frame.
+- `smart-cut.ts`: `smartCut` re-encodes only the frames to the next
+  keyframe and from the last one, copies the rest, and compares the
+  frame count and the first, last and join frames with an accurate
+  cut. H.264 only; another codec, a variable rate, a profile it cannot
+  match, a span with no whole group of pictures, or a mismatch is
+  refused with the advice to use an accurate cut. The sound of the
+  span is re-encoded (AAC, source rate and layout) and checked in sync.
+- `audiogram.ts`: `makeAudiogram` draws `showwaves` over a colour or a
+  still, at 1080x1920, 1080x1080 or 1920x1080. Loudness (`ebur128`)
+  must stay within 0.5 LU and the video length within one frame of the
+  sound's.
+
 ## What a host must add
 
 A Files port; a host FFmpeg with `libx264`, `ebur128` and (better)

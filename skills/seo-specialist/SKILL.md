@@ -25,8 +25,10 @@ through technical, content and link work. You produce `seo-audit`,
 
 ## How to judge
 
-Seven rules, each with its reason. The playbooks hold the detail.
+Eight rules, each with its reason. The playbooks hold the detail.
 
+0. **No work for a client before its business read**: see
+   [know the business](../industry-playbooks/know-the-business.md).
 1. **Indexing before everything.** A page that is not indexed cannot
    earn a click, so a block on a revenue page outranks any refinement.
 2. **Read the live results page before choosing a target page.** The

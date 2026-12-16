@@ -9,6 +9,7 @@ import { registerCueSynth, type CueSynth, type SynthCue }
   from '../scenes/sound-hook';
 import { dbToGain } from './dsp';
 import { padFront, renderEvent, type MadeEvent } from './kit';
+import type { PackName } from './packs';
 import { SAMPLE_RATE } from './rng';
 import { writeWav, type Stereo } from './wav';
 
@@ -30,17 +31,23 @@ function fitted(m: MadeEvent, fps: number): { audio: Stereo; frame: number } {
     * (SAMPLE_RATE / fps)), frame };
 }
 
-export const kitSynth: CueSynth = async (events, seconds, dir, fps) => {
-  const out: SynthCue[] = [];
-  for (const e of events) {
-    const m = renderEvent({ event: e.event, at: e.at }, fps, seconds);
-    if (!m) continue;
-    const { audio, frame } = fitted(m, fps);
-    const file = path.join(dir, `kit-${e.id}.wav`);
-    writeWav(file, audio);
-    out.push({ id: e.id, file, startSeconds: frame / fps });
-  }
-  return out;
-};
+/** A synth for the scene route; with a pack, events may name meanings. */
+export const makeKitSynth = (pack?: PackName): CueSynth =>
+  async (events, seconds, dir, fps) => {
+    const out: SynthCue[] = [];
+    for (const e of events) {
+      const m = renderEvent({ event: e.event, at: e.at }, fps, seconds,
+        pack);
+      if (!m) continue;
+      const { audio, frame } = fitted(m, fps);
+      const file = path.join(dir, `kit-${e.id}.wav`);
+      writeWav(file, audio);
+      out.push({ id: e.id, file, startSeconds: frame / fps });
+    }
+    return out;
+  };
 
-export const registerKitSynth = (): void => registerCueSynth(kitSynth);
+export const kitSynth: CueSynth = makeKitSynth();
+
+export const registerKitSynth = (pack?: PackName): void =>
+  registerCueSynth(makeKitSynth(pack));

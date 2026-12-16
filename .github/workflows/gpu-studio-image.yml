@@ -6,6 +6,7 @@ on:
       - engines/gpu-studio/**
       - packages/studio/three-d/engines/blender/**
       - packages/studio/three-d/assets/**
+      - packages/scene-kit/src/render/blender/**
       - .github/workflows/gpu-studio-image.yml
   workflow_dispatch:
 permissions:

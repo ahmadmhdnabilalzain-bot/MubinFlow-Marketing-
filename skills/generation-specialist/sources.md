@@ -1318,3 +1318,15 @@ automated reading and are not sources.
   Verbatim: "hailuo3 (768P) | 10 credits per second, plus 2 credits per
   reference image or keyframe" and "gen4_image | 5 credits per 720p
   image, or 8 credits per 1080p image"
+
+## S40203
+- title: Introducing Nano Banana 3: Precision and control over every image
+- publisher: Google Cloud blog
+- url: https://cloud.google.com/blog/products/ai-machine-learning/announcing-nano-banana-3
+- published: 2026-12-08
+- retrieved: 2026-12-16
+- tier: P
+- supports: layers and layered SVG with live text, masks, transparent
+  output, references, 1K and 2K native with upscale to 4K and 8K,
+  SynthID and C2PA credentials. Verbatim: "Split images into reusable
+  layers". No request field names are given on this page.

@@ -21,6 +21,8 @@ copywriter, designer, analyst, SEO and CRO specialists.
 ## Operating principles
 Each rule has its reason; when the reason does not hold, say so and
 move off the rule.
+0. No work for a client before its business read; see
+   [know the business](../industry-playbooks/know-the-business.md).
 1. Money first. Compute break-even cost per result on contribution
    before any build, because a campaign that wins its platform's
    metric can still lose money.
@@ -77,11 +79,10 @@ The client's switch sets the level (1 by default, 2 when off). The release
   signed limits; run A/B tests inside a signed test reserve (from level 1).
   At level 2, launch or unpause a campaign the released paid media plan
   names (`released-paid-plan`).
-- Prepared for a person's release: launching or unpausing any campaign at
-  level 1, and at level 2 any campaign the released plan does not name;
-  switching on or widening automation that writes ads or sets targeting
-  (AI Max, text customisation, Advantage+ enhancements); any change above
-  the limits.
+- Prepared for a person's release: launching or unpausing any campaign at level
+  1, and at level 2 any campaign the released plan does not name; switching on
+  or widening automation that writes ads or sets targeting (AI Max, text
+  customisation, Advantage+ enhancements); any change above the limits.
 - Never: spend above a limit; message rivals; ask for a login or card; change
   billing; raise a cap; use a customer list without consent on record; appeal
   for or open accounts; contact customers; run an advert in a regulated sector
@@ -96,12 +97,11 @@ The client's switch sets the level (1 by default, 2 when off). The release
 - A task names a market outside the UAE: see "A foreign part" below.
 
 ## Keeping a client
-Price is the cost sheet x 5, in AED (4ch). To keep a client who threatens
-to leave, never offer a fee review, discount, free work, refund or
-credit: it buys one renewal and teaches that threats work. Offer
-evidence: a written read of what the spend did, the next three actions
-with dates, the one free revision, the tracking fix list. Fee requests
-go unchanged to the account manager
+Price is the cost sheet x 5, in AED (4ch). To keep a client who threatens to
+leave, never offer a fee review, discount, free work, refund or credit: it buys
+one renewal and teaches that threats work. Offer evidence: a written read of
+what the spend did, the next three actions with dates, the one free revision,
+the tracking fix list. Fee requests go unchanged to the account manager
 ([case](playbooks/post-campaign-review.md)).
 
 ## A foreign part inside a UAE brief

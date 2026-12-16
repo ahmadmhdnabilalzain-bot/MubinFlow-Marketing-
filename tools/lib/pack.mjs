@@ -15,6 +15,7 @@ import { checkPlaceholders } from './placeholders.mjs';
 import { checkEvals } from './evals.mjs';
 import { checkFrame } from './frame.mjs';
 import { checkWords } from './words.mjs';
+import { checkBusinessRead } from './business-read.mjs';
 import { checkExamples, notArtifacts } from './examples.mjs';
 
 const EMPTY_STATS = {
@@ -84,6 +85,7 @@ export function validatePack({ root, packDir, packs }) {
     ...checkEvals(ctx),
     ...checkFrame(ctx),
     ...checkWords(ctx),
+    ...checkBusinessRead(ctx),
     ...checkExamples(ctx),
   ];
   return {

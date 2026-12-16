@@ -24,3 +24,9 @@ export { composeSoundEvents as marketingStudioComposeSoundEvents }
   from './sound/compose';
 export { registerKitSynth as marketingStudioRegisterKitSynth }
   from './sound/synth';
+export {
+  MEANINGS as MARKETING_STUDIO_SOUND_MEANINGS,
+  PACK_NAMES as MARKETING_STUDIO_SOUND_PACKS,
+  labelsOf as marketingStudioSoundLabels,
+  renderMeaning as marketingStudioRenderMeaning,
+} from './sound/pack-sound';

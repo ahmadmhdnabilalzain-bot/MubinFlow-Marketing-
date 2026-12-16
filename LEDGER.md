@@ -5664,3 +5664,142 @@ The owner's words are in
   the reference the build must match; the agent leaves out of a
   mockup anything the build cannot honour.
 
+
+### 4js. site-v3 concept approved, with the 3D model now (owner, 16 Dec)
+
+- **Owner**: "Approve with 3D model", on the lead's recommendation.
+- **Decided**: the concept in `site-v3/CONCEPT.md` (da740c20) is
+  approved: one thread of light through eight sector stations. The
+  Blender `.glb` station is made from the start, so the page may
+  claim "agency-scale"; GPU spend stays inside 8 USD.
+
+### 4jt. Add the missing video tools (owner, 16 Dec)
+
+- **Owner**: "fine add the missing stuff", after the lead compared
+  an open FFmpeg agent skill with the edit suite.
+- **Decided**: the edit suite gains box blur and redaction, horizon
+  straightening, a flat view from 360 video, deinterlacing,
+  automatic dead-air removal, a smart cut and audiograms. Our own
+  code from FFmpeg's documentation; nothing copied or installed.
+
+### 4ju. Build three ideas from the second repo vetting (owner, 16 Dec)
+
+- **Owner**: "Build the three ideas", after the lead's vetting of 13
+  open repositories (6 already covered, 3 not relevant, 1 avoided).
+- **Decided**: measured motion checks with a 36-frame sheet; a shot
+  recipe library picked by job, with right-to-left variants; and
+  the film re-timing itself to a new voice. Our own code and
+  wording; the repositories are named as idea sources only.
+
+### 4jv. Build three sound ideas from the third repo vetting (owner, 16 Dec)
+
+- **Owner**: "Build the sound ideas", after the lead's vetting of 15
+  open repositories.
+- **Decided**: test an open Emirati voice (Audar-TTS Flash) against
+  our ElevenLabs shortlist, blind, for the owner to judge, only if
+  its licence allows client advertising (at most 1 USD of
+  ElevenLabs use); every generated sound checks itself and retries
+  once; brand sound packs with labelled effects. Our own code;
+  repositories are named as idea sources only.
+
+### 4jw. Concept art from a picture model first (owner, 16 Dec)
+
+- **Owner**: four picture-model concepts beat round 3 of site-v3 on
+  art; "if this method will always get us better work, then why
+  don't we use it?"
+- **Decided**: site-v3 stops polishing a primitive scene. It makes
+  concept art with a picture model first (four directions of the
+  approved idea, owner picks one), then turns the chosen art into
+  the 3D station by image-to-3D and builds to match it. The picture
+  plan still comes to the owner before generation (4jo). Lesson for
+  every website: a concept is shown as pictures, not words (as 4jr
+  already decided for clients).
+- **Owner, same day**: website pictures use Nano Banana 3, not GPT
+  Image 2.6, for its editing: refinements are instruction edits of
+  the chosen picture, each counted against the cap.
+
+### 4jx. Blender builds the scene, the picture model renders it (owner, 16 Dec)
+
+- **Owner**: building the design in Blender and then rendering it
+  with Nano Banana, using the Blender scene as the reference, "is a
+  very strong combination", for pictures now and films later.
+- **Decided** (lead agrees): Blender owns shape, camera and layout;
+  the picture or film model owns the look. Our scene kit renders the
+  passes free on the GPU studio (clay, depth, normals, object masks,
+  pixel-aligned); Nano Banana 3 takes them as references (up to 14)
+  with the chosen concept as the style reference, then splits the
+  result into layers. Films: the Blender camera move gives the start
+  and end frames or the reference clip. site-v3 order: four concept
+  pictures (owner picks), the chosen look built in Blender, the
+  final stills rendered from its passes, so the live 3D scene and
+  the pictures match. Each model call counts against the cap.
+
+### 4jy. Four concepts approved; plans checked first (owner, 16 Dec)
+
+- **Owner**: "yea" to the lead's three fixes and to generating the four
+  site-v3 concept pictures (about 0.21 USD); then asked why the
+  reviewing agent did not catch the mistakes the lead caught.
+- **Why**: the site worker wrote the picture plan itself and sent it
+  straight on; no generation-specialist plan review ran, and that
+  checklist had no line for a size the model offers or the maker's
+  wording rules (Nano Banana: positive wording).
+- **Decided**: every picture plan passes a mechanical check and the
+  generation specialist's plan review before the owner sees it; the
+  checklist gains both lines.
+
+### 4jz. Know the business before any work (owner, 16 Dec)
+
+- **Owner**: the four site-v3 concepts were one idea, and none spoke
+  to MubinFlow being a technology company. "If they don't understand
+  the type of business, then they will always come up with random
+  concepts and thoughts." A person asked to redesign a website first
+  asks what business it serves; every agent must do the same, for
+  anything it does.
+- **Decided**: a rule for every agent. Before any work for a client
+  (strategy, copy, design, pictures, film, sound, ads, sites), the
+  agent writes a short business read: category, what is sold, to
+  whom, how money is made, how the category's leaders present
+  themselves, and what the work must make true. No business read,
+  no work. Concept sets start from it, and at least one route sits
+  in the category's own world (for a technology company, the
+  technology). The pack checker enforces the link in every role
+  pack. The site-v3 concepts are redone this way.
+
+### 4ka. The agents give the creative view, not the lead (owner, 16 Dec)
+
+- **Owner**: "why your view again? one of the agents should do that
+  job", on the lead ranking the four site-v3 routes.
+- **Decided**: a creative recommendation (which route, which picture)
+  comes from the creative director agent, using its own frameworks
+  (concept routes, idea evaluation, critique method), written in the
+  work's record. The lead checks that the process ran and reports the
+  agent's view as the agent's, with no ranking of its own.
+
+### 4kb. Route pictures after the creative director's review (owner, 16 Dec)
+
+- **Owner**: "Generate after review". The website agent generates the
+  site-v3 route pictures (about $0.22) once the creative director's
+  route review is in, using the routes and prompt wording it keeps.
+
+### 4kc. The creative director judges with Gemini's top model (owner, 16 Dec)
+
+- **Owner**: "change it to gemini top model"; "a model that actually
+  sees visuals and listen to sounds", on the creative director agent.
+- **Decided**: the creative director's judgements (routes, pictures,
+  films, sound) are made by Google's most capable model, Gemini 4
+  Carbon (`gemini-4-carbon`, "our most capable reasoning model", takes
+  text, image, video and audio), through mf-gemini-relay. The model is
+  sent the creative director pack's frameworks, the business read and
+  the work itself (pictures, clips, audio), and its answer is recorded
+  verbatim with its real cost. A Sonnet worker only runs the call and
+  files the answer (4ge still holds for Claude sessions). Price read
+  16 Dec: $4 in, $20 out per million tokens.
+
+### 4kd. R1 goes to the Blender build (owner, 16 Dec)
+
+- **Owner**: "Build R1 product screens". The site-v3 hero is R1, the
+  product screens, built in Blender to the creative director's fix
+  lists (`docs/reviews/site-v3-picture-review.md` and its Gemini
+  twin), then rendered by Nano Banana 3 from the scene passes (4jx).
+  The creative director (Gemini 4 Carbon, 4kc) reviews the Blender
+  render and the finals before the owner sees them.

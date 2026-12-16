@@ -1155,3 +1155,22 @@ practitioner or vendor.
 - retrieved: 2026-12-14
 - tier: P
 - supports: ADGM advertising permit for Al Maryah and Al Reem
+
+## S39307
+- title: Data protection laws
+- publisher: The Official Platform of the UAE Government (u.ae)
+- url: https://u.ae/en/about-the-uae/digital-uae/data/data-protection-laws
+- published: 2025-12-04
+- retrieved: 2026-12-16
+- tier: P
+- supports: Federal Decree Law 45 of 2021 on personal data, in force
+  2 January 2022
+
+## S39308
+- title: UAE National Strategy for Artificial Intelligence 2031
+- publisher: Artificial Intelligence Office, UAE
+- url: https://ai.gov.ae/strategy/
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: the goal of the most prepared country for AI

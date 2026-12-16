@@ -19,6 +19,9 @@ const PACKS = {
       kind: 'shared', minTopicFiles: 1, minSources: 2, minQuestions: 15,
     },
     'uae-market': { kind: 'shared', minTopicFiles: 1, minSources: 1 },
+    'industry-playbooks': {
+      kind: 'shared', minTopicFiles: 1, minSources: 2, minQuestions: 15,
+    },
     'absent-pack': { kind: 'shared' },
   },
 };
@@ -61,6 +64,8 @@ const skill = (id, links) => [
   '---', `name: ${id}`, 'description: >-', '  A pack used only by tests.',
   '  Load it when a test needs it.', '---', '', `# ${id}`, '',
   ...links.map((l) => `- [${l}](${l}): read when testing`), '',
+  'Business read: [know the business]('
+    + '../industry-playbooks/know-the-business.md).', '',
 ].join('\n');
 
 const ROLE_FILES = ['playbooks/one.md', 'playbooks/two.md',
@@ -107,6 +112,12 @@ export function build() {
   write('skills/shared-pack/topic.md', '# Topic\n\nA fact. [S1] [S2]\n');
   write('skills/shared-pack/sources.md', sources());
   write('evals/shared-pack/questions.md', questions(15));
+  write('skills/industry-playbooks/SKILL.md', skill('industry-playbooks',
+    ['know-the-business.md', 'sources.md']));
+  write('skills/industry-playbooks/know-the-business.md',
+    '# Know the business\n\nA fact. [S1] [S2]\n');
+  write('skills/industry-playbooks/sources.md', sources());
+  write('evals/industry-playbooks/questions.md', questions(15));
   const run = (args) => spawnSync(process.execPath,
     [VALIDATOR, ...args, '--root', root], { encoding: 'utf8' });
   const check = (id) => run([`skills/${id}`]);
