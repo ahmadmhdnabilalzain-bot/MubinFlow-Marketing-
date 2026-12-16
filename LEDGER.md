@@ -5914,3 +5914,16 @@ The owner's words are in
   question: it is not called AI-driven, and neither is Marketing.
   Every link on the page leads to a built page: contact, about,
   marketing, terms and privacy, in English and Arabic.
+
+### 4km. Redo the hero pictures with real product screens (owner, 16 Dec)
+
+- **Owner**: "they look pretty cheap. what prompt was used?", then
+  "yea" to the lead's plan: real product screens on the windows of
+  the 3D scene, richer light, a prompt that asks for a premium
+  product shot, and the creative director judging against premium
+  references before page use; three picture calls, about 0.21 USD.
+- **Decided**: the three hero pictures are redone that way, once each
+  (one redo at most per slot inside the same sum). The creative
+  director's picture check gains a premium bar: side by side with
+  reference shots, "premium" or "not premium", and "not premium"
+  returns the work whatever else passes.
