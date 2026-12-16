@@ -1,0 +1,2084 @@
+{
+  "flow": "website",
+  "source": "LEDGER 4lm, 4ln",
+  "note": "text over 56 characters is a list of lines",
+  "steps": [
+    {
+      "order": 1,
+      "id": "sign-up",
+      "title": "Client signs up and picks the service",
+      "inCode": false,
+      "actors": [
+        "client"
+      ],
+      "artifacts": [],
+      "roles": [],
+      "clientSees": "the sign-up page",
+      "inStepLoop": false,
+      "gates": [],
+      "reason": [
+        "4lm 1: no sign-up or service-pick code exists; the",
+        "website service is only a row in org/services.json"
+      ]
+    },
+    {
+      "order": 2,
+      "id": "intake",
+      "title": "Intake chat gathers the brief, site studied",
+      "inCode": true,
+      "actors": [],
+      "artifacts": [
+        {
+          "id": "client-brief",
+          "inCatalogue": true,
+          "name": "Structured client brief with baseline",
+          "stage": "onboarding",
+          "producer": "client-onboarding",
+          "signOff": "account-manager",
+          "reviewers": [],
+          "needs": [],
+          "clientApproval": "always",
+          "release": true
+        },
+        {
+          "id": "assessment-website",
+          "inCatalogue": true,
+          "name": "Website assessment of a new client",
+          "stage": "onboarding",
+          "producer": "web-developer",
+          "signOff": "operations-manager",
+          "reviewers": [],
+          "needs": [
+            "client-brief (signed-off)"
+          ],
+          "clientApproval": "none",
+          "release": false
+        }
+      ],
+      "roles": [
+        "account-manager",
+        "client-onboarding",
+        "operations-manager",
+        "web-developer"
+      ],
+      "clientSees": "the intake questions; approves the brief",
+      "inStepLoop": false,
+      "gates": [
+        {
+          "file": "tools/lib/step-gates.mjs",
+          "fn": "orderFileProblems",
+          "found": true,
+          "calledBy": [
+            "tools/lib/step-gates.mjs"
+          ],
+          "runners": [
+            "tools/visual-flow.mjs"
+          ]
+        },
+        {
+          "file": "tools/lib/business-read.mjs",
+          "fn": "businessReadProblems",
+          "found": true,
+          "calledBy": [
+            "tools/lib/step-gates.mjs"
+          ],
+          "runners": [
+            "tools/visual-flow.mjs"
+          ]
+        },
+        {
+          "file": "tools/lib/business-read.mjs",
+          "fn": "ownerQuestionProblems",
+          "found": true,
+          "calledBy": [
+            "tools/lib/step-gates.mjs"
+          ],
+          "runners": [
+            "tools/visual-flow.mjs"
+          ]
+        },
+        {
+          "file": "tools/lib/step-loop.mjs",
+          "fn": "startProblems",
+          "found": true,
+          "calledBy": [
+            "tools/visual-flow.mjs"
+          ],
+          "runners": [
+            "tools/visual-flow.mjs"
+          ]
+        },
+        {
+          "file": "tools/lib/lifecycle.mjs",
+          "fn": "checkLifecycle",
+          "found": true,
+          "calledBy": [
+            "tools/check-org.mjs"
+          ],
+          "runners": [
+            "tools/check-org.mjs"
+          ]
+        }
+      ],
+      "note": [
+        "4lm 2: the site is studied in the chat; the code makes",
+        "it a signed assessment that the website brief needs"
+      ],
+      "notInCode": [
+        [
+          "the intake chat itself: no chat code in this repository;",
+          "the brief is a document an agent writes"
+        ]
+      ]
+    },
+    {
+      "order": 3,
+      "id": "strategy-chain",
+      "title": "Strategy, brand and direction signed",
+      "inCode": true,
+      "actors": [],
+      "artifacts": [
+        {
+          "id": "research-dossier",
+          "inCatalogue": true,
+          "name": "Market, competitor, audience and keyword research",
+          "stage": "strategy",
+          "producer": "marketing-strategist",
+          "signOff": "account-manager",
+          "reviewers": [],
+          "needs": [
+            "client-brief (signed-off)"
+          ],
+          "clientApproval": "none",
+          "release": false
+        },
+        {
+          "id": "marketing-strategy",
+          "inCatalogue": true,
+          "name": "Marketing strategy: channels, messaging, KPIs",
+          "stage": "strategy",
+          "producer": "marketing-strategist",
+          "signOff": "account-manager",
+          "reviewers": [],
+          "needs": [
+            "client-brief (signed-off)",
+            "research-dossier (signed-off)"
+          ],
+          "clientApproval": "always",
+          "release": true
+        },
+        {
+          "id": "brand-guidelines",
+          "inCatalogue": true,
+          "name": "Brand identity guidelines",
+          "stage": "production",
+          "producer": "creative-director",
+          "signOff": "account-manager",
+          "reviewers": [],
+          "needs": [],
+          "clientApproval": "always",
+          "release": true
+        },
+        {
+          "id": "creative-direction",
+          "inCatalogue": true,
+          "name": "Campaign concepts and creative direction",
+          "stage": "production",
+          "producer": "creative-director",
+          "signOff": "account-manager",
+          "reviewers": [],
+          "needs": [
+            "marketing-strategy (signed-off)",
+            "content-pillars (signed-off)",
+            "research-dossier (signed-off)",
+            "brand-guidelines (signed-off)"
+          ],
+          "clientApproval": "always",
+          "release": true
+        },
+        {
+          "id": "website-brief",
+          "inCatalogue": true,
+          "name": "Website brief: goals, pages, audience, proof, limits",
+          "stage": "strategy",
+          "producer": "account-manager",
+          "signOff": "operations-manager",
+          "reviewers": [],
+          "needs": [
+            "assessment-website (signed-off)",
+            "client-brief (signed-off)",
+            "marketing-strategy (signed-off)"
+          ],
+          "clientApproval": "always",
+          "release": true
+        }
+      ],
+      "roles": [
+        "account-manager",
+        "creative-director",
+        "marketing-strategist",
+        "operations-manager"
+      ],
+      "clientSees": "strategy and brand are shown for approval",
+      "inStepLoop": false,
+      "gates": [
+        {
+          "file": "tools/lib/step-loop.mjs",
+          "fn": "chainProblems",
+          "found": true,
+          "calledBy": [
+            "tools/visual-flow.mjs"
+          ],
+          "runners": [
+            "tools/visual-flow.mjs"
+          ]
+        },
+        {
+          "file": "tools/lib/lifecycle.mjs",
+          "fn": "checkLifecycle",
+          "found": true,
+          "calledBy": [
+            "tools/check-org.mjs"
+          ],
+          "runners": [
+            "tools/check-org.mjs"
+          ]
+        }
+      ],
+      "note": "in code, not named in 4lm"
+    },
+    {
+      "order": 4,
+      "id": "council",
+      "title": "A council of agents on different models brainstorms",
+      "inCode": false,
+      "actors": [],
+      "artifacts": [],
+      "roles": [],
+      "clientSees": "nothing",
+      "inStepLoop": false,
+      "gates": [],
+      "reason": [
+        "4lm 3: one agent (the creative director, one model)",
+        "writes the concepts; no council or model mix exists"
+      ]
+    },
+    {
+      "order": 5,
+      "id": "concepts",
+      "title": "Five landing concepts drafted",
+      "inCode": true,
+      "actors": [],
+      "artifacts": [
+        {
+          "id": "website-concept",
+          "inCatalogue": true,
+          "name": "Website concept: idea, page map, look and tone",
+          "stage": "production",
+          "producer": "creative-director",
+          "signOff": "creative-director",
+          "reviewers": [],
+          "needs": [
+            "website-brief (signed-off)",
+            "brand-guidelines (signed-off)",
+            "creative-direction (signed-off)"
+          ],
+          "clientApproval": "always",
+          "release": true
+        }
+      ],
+      "roles": [
+        "creative-director"
+      ],
+      "clientSees": "no concept on a client job (the director approves)",
+      "inStepLoop": true,
+      "gates": [
+        {
+          "file": "tools/lib/step-loop.mjs",
+          "fn": "chainProblems",
+          "found": true,
+          "calledBy": [
+            "tools/visual-flow.mjs"
+          ],
+          "runners": [
+            "tools/visual-flow.mjs"
+          ]
+        },
+        {
+          "file": "tools/lib/step-loop.mjs",
+          "fn": "conceptProblems",
+          "found": true,
+          "calledBy": [
+            "tools/visual-flow.mjs"
+          ],
+          "runners": [
+            "tools/visual-flow.mjs"
+          ]
+        },
+        {
+          "file": "tools/lib/step-loop.mjs",
+          "fn": "conceptLoopProblems",
+          "found": true,
+          "calledBy": [
+            "tools/visual-flow.mjs"
+          ],
+          "runners": [
+            "tools/visual-flow.mjs"
+          ]
+        },
+        {
+          "file": "tools/lib/step-loop.mjs",
+          "fn": "citeProblems",
+          "found": true,
+          "calledBy": [
+            "tools/visual-flow.mjs"
+          ],
+          "runners": [
+            "tools/visual-flow.mjs"
+          ]
+        },
+        {
+          "file": "tools/lib/step-loop.mjs",
+          "fn": "conceptReviewProblems",
+          "found": true,
+          "calledBy": [
+            "tools/visual-flow.mjs"
+          ],
+          "runners": [
+            "tools/visual-flow.mjs"
+          ]
+        },
+        {
+          "file": "tools/lib/step-loop.mjs",
+          "fn": "conceptFingerprint",
+          "found": true,
+          "calledBy": [
+            "tools/lib/step-loop.mjs"
+          ],
+          "runners": [
+            "tools/visual-flow.mjs"
+          ]
+        }
+      ],
+      "notInCode": [
+        [
+          "the 1 to 2 minute (5 at most) limit of 4lm 4: no timer",
+          "or limit on the concept step"
+        ]
+      ]
+    },
+    {
+      "order": 6,
+      "id": "pictures",
+      "title": "Prompts, then the five pictures made",
+      "inCode": true,
+      "actors": [],
+      "artifacts": [
+        {
+          "id": "website-concept-pictures",
+          "inCatalogue": true,
+          "name": "Website concept pictures: five concepts, one chosen",
+          "stage": "production",
+          "producer": "generation-specialist",
+          "signOff": "creative-director",
+          "reviewers": [
+            "creative-director"
+          ],
+          "needs": [
+            "website-concept (signed-off)",
+            "brand-guidelines (signed-off)"
+          ],
+          "clientApproval": "none",
+          "release": false
+        }
+      ],
+      "roles": [
+        "creative-director",
+        "generation-specialist"
+      ],
+      "clientSees": "a watermarked preview only, until paid and approved",
+      "inStepLoop": true,
+      "gates": [
+        {
+          "file": "tools/lib/step-loop.mjs",
+          "fn": "startProblems",
+          "found": true,
+          "calledBy": [
+            "tools/visual-flow.mjs"
+          ],
+          "runners": [
+            "tools/visual-flow.mjs"
+          ]
+        },
+        {
+          "file": "tools/lib/step-loop.mjs",
+          "fn": "approvalProblems",
+          "found": true,
+          "calledBy": [
+            "tools/lib/frame-lines.mjs",
+            "tools/visual-flow.mjs"
+          ],
+          "runners": [
+            "tools/visual-flow.mjs"
+          ]
+        },
+        {
+          "file": "tools/lib/step-loop.mjs",
+          "fn": "selfSignProblems",
+          "found": true,
+          "calledBy": [
+            "tools/visual-flow.mjs"
+          ],
+          "runners": [
+            "tools/visual-flow.mjs"
+          ]
+        },
+        {
+          "file": "tools/lib/step-loop.mjs",
+          "fn": "chosenProblems",
+          "found": true,
+          "calledBy": [
+            "tools/visual-flow.mjs"
+          ],
+          "runners": [
+            "tools/visual-flow.mjs"
+          ]
+        },
+        {
+          "file": "tools/lib/step-loop.mjs",
+          "fn": "sendProblems",
+          "found": true,
+          "calledBy": [
+            "tools/visual-flow.mjs"
+          ],
+          "runners": [
+            "tools/visual-flow.mjs"
+          ]
+        },
+        {
+          "file": "tools/lib/watermark.mjs",
+          "fn": "makePreview",
+          "found": true,
+          "calledBy": [
+            "tools/watermark.mjs"
+          ],
+          "runners": [
+            "tools/visual-flow.mjs",
+            "tools/watermark.mjs"
+          ]
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "id": "client-pick",
+      "title": "The client picks one picture",
+      "inCode": true,
+      "actors": [
+        "client"
+      ],
+      "artifacts": [],
+      "roles": [],
+      "clientSees": "the five previews, puts them in order",
+      "inStepLoop": false,
+      "gates": [
+        {
+          "file": "tools/lib/step-loop.mjs",
+          "fn": "pickProblems",
+          "found": true,
+          "calledBy": [
+            "tools/visual-flow.mjs"
+          ],
+          "runners": [
+            "tools/visual-flow.mjs"
+          ]
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "id": "motion-choice",
+      "title": "Static, 3D or animated asked",
+      "inCode": false,
+      "actors": [
+        "client"
+      ],
+      "artifacts": [],
+      "roles": [],
+      "clientSees": "the question",
+      "inStepLoop": false,
+      "gates": [],
+      "reason": [
+        "4lm 6: website-motion is a make step; no question to the",
+        "client and no static, 3D or animated choice is recorded"
+      ]
+    },
+    {
+      "order": 9,
+      "id": "payment",
+      "title": "The client pays, then the build starts",
+      "inCode": false,
+      "actors": [
+        "client"
+      ],
+      "artifacts": [],
+      "roles": [],
+      "clientSees": "the invoice and the payment page",
+      "inStepLoop": false,
+      "gates": [
+        {
+          "file": "tools/lib/step-loop.mjs",
+          "fn": "sendProblems",
+          "found": true,
+          "calledBy": [
+            "tools/visual-flow.mjs"
+          ],
+          "runners": [
+            "tools/visual-flow.mjs"
+          ]
+        }
+      ],
+      "reason": [
+        "4lo: no payment code and no gate refuses the build or",
+        "the set before payment; only the order.paid flag of",
+        "tools/visual-flow.mjs, read by sendProblems for clean",
+        "pictures"
+      ]
+    },
+    {
+      "order": 10,
+      "id": "details",
+      "title": "Copy, visual set and design details",
+      "inCode": true,
+      "actors": [],
+      "artifacts": [
+        {
+          "id": "website-copy",
+          "inCatalogue": true,
+          "name": [
+            "Website copy: every page, English and Modern Standard",
+            "Arabic"
+          ],
+          "stage": "production",
+          "producer": "copywriter",
+          "signOff": "creative-director",
+          "reviewers": [],
+          "needs": [
+            "website-concept (signed-off)",
+            "arabic-brand-sheet (signed-off)"
+          ],
+          "clientApproval": "always",
+          "release": true
+        },
+        {
+          "id": "website-visuals",
+          "inCatalogue": true,
+          "name": "Website visuals: picture plan and set",
+          "stage": "production",
+          "producer": "generation-specialist",
+          "signOff": "creative-director",
+          "reviewers": [
+            "creative-director"
+          ],
+          "needs": [
+            "website-concept-pictures (signed-off)",
+            "brand-guidelines (signed-off)"
+          ],
+          "clientApproval": "none",
+          "release": false
+        },
+        {
+          "id": "website-design",
+          "inCatalogue": true,
+          "name": "Website page design, built around the approved pictures",
+          "stage": "production",
+          "producer": "graphic-designer",
+          "signOff": "creative-director",
+          "reviewers": [
+            "creative-director"
+          ],
+          "needs": [
+            "website-visuals (signed-off)",
+            "website-copy (signed-off)"
+          ],
+          "clientApproval": "none",
+          "release": false
+        }
+      ],
+      "roles": [
+        "copywriter",
+        "creative-director",
+        "generation-specialist",
+        "graphic-designer"
+      ],
+      "clientSees": "copy is approved by the client; the rest is not",
+      "inStepLoop": false,
+      "gates": [
+        {
+          "file": "tools/lib/step-loop.mjs",
+          "fn": "startProblems",
+          "found": true,
+          "calledBy": [
+            "tools/visual-flow.mjs"
+          ],
+          "runners": [
+            "tools/visual-flow.mjs"
+          ]
+        },
+        {
+          "file": "tools/lib/step-loop.mjs",
+          "fn": "approvalProblems",
+          "found": true,
+          "calledBy": [
+            "tools/lib/frame-lines.mjs",
+            "tools/visual-flow.mjs"
+          ],
+          "runners": [
+            "tools/visual-flow.mjs"
+          ]
+        },
+        {
+          "file": "tools/lib/step-loop.mjs",
+          "fn": "openPoints",
+          "found": true,
+          "calledBy": [
+            "tools/visual-flow.mjs"
+          ],
+          "runners": [
+            "tools/visual-flow.mjs"
+          ]
+        },
+        {
+          "file": "tools/lib/lifecycle.mjs",
+          "fn": "checkLifecycle",
+          "found": true,
+          "calledBy": [
+            "tools/check-org.mjs"
+          ],
+          "runners": [
+            "tools/check-org.mjs"
+          ]
+        }
+      ]
+    },
+    {
+      "order": 11,
+      "id": "motion",
+      "title": "Motion built on the approved design",
+      "inCode": true,
+      "actors": [],
+      "artifacts": [
+        {
+          "id": "website-motion",
+          "inCatalogue": true,
+          "name": "Website motion: concepts, previews, the choice",
+          "stage": "production",
+          "producer": "web-developer",
+          "signOff": "creative-director",
+          "reviewers": [
+            "creative-director"
+          ],
+          "needs": [
+            "website-design (signed-off)"
+          ],
+          "clientApproval": "none",
+          "release": false
+        }
+      ],
+      "roles": [
+        "creative-director",
+        "web-developer"
+      ],
+      "clientSees": "nothing until the build",
+      "inStepLoop": true,
+      "gates": [
+        {
+          "file": "tools/lib/step-loop.mjs",
+          "fn": "startProblems",
+          "found": true,
+          "calledBy": [
+            "tools/visual-flow.mjs"
+          ],
+          "runners": [
+            "tools/visual-flow.mjs"
+          ]
+        },
+        {
+          "file": "tools/lib/step-loop.mjs",
+          "fn": "approvalProblems",
+          "found": true,
+          "calledBy": [
+            "tools/lib/frame-lines.mjs",
+            "tools/visual-flow.mjs"
+          ],
+          "runners": [
+            "tools/visual-flow.mjs"
+          ]
+        }
+      ]
+    },
+    {
+      "order": 12,
+      "id": "build",
+      "title": "The website is built",
+      "inCode": true,
+      "actors": [],
+      "artifacts": [
+        {
+          "id": "website-build",
+          "inCatalogue": true,
+          "name": "Built website, one record per build round",
+          "stage": "execution",
+          "producer": "web-developer",
+          "signOff": "operations-manager",
+          "reviewers": [],
+          "needs": [
+            "website-copy (signed-off)",
+            "website-visuals (signed-off)",
+            "website-motion (signed-off)",
+            "measurement-plan (signed-off)",
+            "website-brief (signed-off)"
+          ],
+          "clientApproval": "none",
+          "release": false
+        }
+      ],
+      "roles": [
+        "operations-manager",
+        "web-developer"
+      ],
+      "clientSees": "a staging link",
+      "inStepLoop": false,
+      "gates": [
+        {
+          "file": "tools/lib/step-loop.mjs",
+          "fn": "startProblems",
+          "found": true,
+          "calledBy": [
+            "tools/visual-flow.mjs"
+          ],
+          "runners": [
+            "tools/visual-flow.mjs"
+          ]
+        },
+        {
+          "file": "tools/lib/step-loop.mjs",
+          "fn": "doneProblems",
+          "found": true,
+          "calledBy": [
+            "tools/visual-flow.mjs"
+          ],
+          "runners": [
+            "tools/visual-flow.mjs"
+          ]
+        },
+        {
+          "file": "tools/lib/step-gates.mjs",
+          "fn": "patchProblems",
+          "found": true,
+          "calledBy": [
+            "tools/lib/step-gates.mjs"
+          ],
+          "runners": [
+            "tools/visual-flow.mjs"
+          ]
+        }
+      ]
+    },
+    {
+      "order": 13,
+      "id": "hosting",
+      "title": "Where the site is hosted is asked and connected",
+      "inCode": false,
+      "actors": [
+        "client"
+      ],
+      "artifacts": [],
+      "roles": [],
+      "clientSees": "the hosting question",
+      "inStepLoop": false,
+      "gates": [],
+      "reason": [
+        "4lo: no hosting question, no connection code and no",
+        "record of the host (Cloudflare, a UAE registrar,",
+        "GoDaddy)"
+      ]
+    },
+    {
+      "order": 14,
+      "id": "adjustments",
+      "title": "Minor adjustments asked in the chat",
+      "inCode": false,
+      "actors": [
+        "client"
+      ],
+      "artifacts": [],
+      "roles": [],
+      "clientSees": "the fixes, in the chat",
+      "inStepLoop": false,
+      "gates": [
+        {
+          "file": "tools/lib/step-gates.mjs",
+          "fn": "patchProblems",
+          "found": true,
+          "calledBy": [
+            "tools/lib/step-gates.mjs"
+          ],
+          "runners": [
+            "tools/visual-flow.mjs"
+          ]
+        }
+      ],
+      "reason": [
+        "4lo: no adjustment loop in the chat; patch rounds are",
+        "logged on a step record (patchProblems) and change-order",
+        "is a scope change, not a chat fix"
+      ]
+    },
+    {
+      "order": 15,
+      "id": "live-deploy",
+      "title": "QA, final approval, then deployed live",
+      "inCode": true,
+      "actors": [],
+      "artifacts": [
+        {
+          "id": "qa-report",
+          "inCatalogue": true,
+          "name": "Pre-launch QA: tracking, links, speed, access",
+          "stage": "execution",
+          "producer": "web-developer",
+          "signOff": "operations-manager",
+          "reviewers": [],
+          "needs": [
+            "landing-page-build (draft)",
+            "measurement-plan (signed-off)"
+          ],
+          "clientApproval": "none",
+          "release": false
+        },
+        {
+          "id": "website-launch",
+          "inCatalogue": true,
+          "name": "Website launch: go-live sign-off and client approval",
+          "stage": "execution",
+          "producer": "project-manager",
+          "signOff": "operations-manager",
+          "reviewers": [],
+          "needs": [
+            "website-build (signed-off)",
+            "qa-report (signed-off)",
+            "usage-report (signed-off)"
+          ],
+          "clientApproval": "always",
+          "release": true
+        }
+      ],
+      "roles": [
+        "operations-manager",
+        "project-manager",
+        "web-developer"
+      ],
+      "clientSees": "approves the launch",
+      "inStepLoop": false,
+      "gates": [
+        {
+          "file": "tools/lib/step-loop.mjs",
+          "fn": "startProblems",
+          "found": true,
+          "calledBy": [
+            "tools/visual-flow.mjs"
+          ],
+          "runners": [
+            "tools/visual-flow.mjs"
+          ]
+        },
+        {
+          "file": "tools/lib/step-loop.mjs",
+          "fn": "doneProblems",
+          "found": true,
+          "calledBy": [
+            "tools/visual-flow.mjs"
+          ],
+          "runners": [
+            "tools/visual-flow.mjs"
+          ]
+        },
+        {
+          "file": "tools/lib/lifecycle.mjs",
+          "fn": "checkLifecycle",
+          "found": true,
+          "calledBy": [
+            "tools/check-org.mjs"
+          ],
+          "runners": [
+            "tools/check-org.mjs"
+          ]
+        }
+      ],
+      "notInCode": [
+        [
+          "the deploy itself: nothing in tools/ publishes the site;",
+          "website-launch is a signed record"
+        ]
+      ]
+    }
+  ],
+  "roles": {
+    "account-manager": {
+      "agentFile": "agents/account-manager/agent.md",
+      "model": "claude-opus-5-5",
+      "packs": [
+        "account-manager",
+        "compliance",
+        "document-shapes",
+        "ecommerce",
+        "industry-playbooks",
+        "measurement",
+        "out-of-home",
+        "platform-specs",
+        "uae-market",
+        "zernio"
+      ],
+      "websiteGuide": false
+    },
+    "client-onboarding": {
+      "agentFile": "agents/client-onboarding/agent.md",
+      "model": "claude-opus-5-5",
+      "packs": [
+        "client-onboarding",
+        "ai-search",
+        "compliance",
+        "document-shapes",
+        "ecommerce",
+        "google-data",
+        "industry-playbooks",
+        "measurement",
+        "platform-specs",
+        "uae-market"
+      ],
+      "websiteGuide": false
+    },
+    "copywriter": {
+      "agentFile": "agents/copywriter/agent.md",
+      "model": "claude-sonnet-5-5",
+      "packs": [
+        "copywriter",
+        "ai-search",
+        "compliance",
+        "document-shapes",
+        "ecommerce",
+        "elevenlabs",
+        "industry-playbooks",
+        "measurement",
+        "media-generation",
+        "out-of-home",
+        "platform-specs",
+        "taste",
+        "uae-market",
+        "video-editing"
+      ],
+      "websiteGuide": false
+    },
+    "creative-director": {
+      "agentFile": "agents/creative-director/agent.md",
+      "model": "claude-sonnet-5-5",
+      "packs": [
+        "creative-director",
+        "blender",
+        "compliance",
+        "design-foundations",
+        "document-shapes",
+        "ecommerce",
+        "ffmpeg",
+        "industry-playbooks",
+        "measurement",
+        "media-generation",
+        "motion-design",
+        "out-of-home",
+        "platform-specs",
+        "studio-catalogue",
+        "taste",
+        "uae-market",
+        "uae-media-buying",
+        "video-editing",
+        "video-production",
+        "external/_bridge",
+        "external/explainer-default",
+        "external/explainer-engaging",
+        "external/explainer-high-energy",
+        "external/lottiefiles-motion-design",
+        "external/product-launch-motion",
+        "external/sound-effects"
+      ],
+      "websiteGuide": false
+    },
+    "generation-specialist": {
+      "agentFile": "agents/generation-specialist/agent.md",
+      "model": "claude-opus-5-5",
+      "packs": [
+        "generation-specialist",
+        "blender",
+        "compliance",
+        "document-shapes",
+        "ecommerce",
+        "elevenlabs",
+        "ffmpeg",
+        "gemini",
+        "higgsfield",
+        "industry-playbooks",
+        "measurement",
+        "media-generation",
+        "motion-design",
+        "platform-specs",
+        "studio-catalogue",
+        "taste",
+        "uae-market",
+        "video-production",
+        "external/_bridge",
+        "external/explainer-default",
+        "external/explainer-engaging",
+        "external/explainer-high-energy",
+        "external/lottiefiles-motion-design",
+        "external/product-launch-motion",
+        "external/sound-effects"
+      ],
+      "websiteGuide": false
+    },
+    "graphic-designer": {
+      "agentFile": "agents/graphic-designer/agent.md",
+      "model": "claude-opus-5-5",
+      "packs": [
+        "graphic-designer",
+        "compliance",
+        "design-foundations",
+        "document-shapes",
+        "ecommerce",
+        "ffmpeg",
+        "higgsfield",
+        "industry-playbooks",
+        "measurement",
+        "media-generation",
+        "motion-design",
+        "out-of-home",
+        "platform-specs",
+        "studio-catalogue",
+        "taste",
+        "uae-market",
+        "video-editing",
+        "video-production",
+        "external/_bridge",
+        "external/explainer-default",
+        "external/explainer-engaging",
+        "external/explainer-high-energy",
+        "external/lottiefiles-motion-design",
+        "external/product-launch-motion",
+        "external/sound-effects"
+      ],
+      "websiteGuide": false
+    },
+    "marketing-strategist": {
+      "agentFile": "agents/marketing-strategist/agent.md",
+      "model": "claude-sonnet-5-5",
+      "packs": [
+        "marketing-strategist",
+        "ai-search",
+        "app-marketing",
+        "compliance",
+        "document-shapes",
+        "ecommerce",
+        "industry-playbooks",
+        "measurement",
+        "out-of-home",
+        "platform-specs",
+        "social-listening",
+        "taste",
+        "uae-market",
+        "uae-media-buying",
+        "video-production"
+      ],
+      "websiteGuide": false
+    },
+    "operations-manager": {
+      "agentFile": "agents/operations-manager/agent.md",
+      "model": "claude-sonnet-5-5",
+      "packs": [
+        "operations-manager",
+        "compliance",
+        "document-shapes",
+        "ecommerce",
+        "elevenlabs",
+        "industry-playbooks",
+        "measurement",
+        "platform-specs",
+        "uae-market"
+      ],
+      "websiteGuide": false
+    },
+    "project-manager": {
+      "agentFile": "agents/project-manager/agent.md",
+      "model": "claude-sonnet-5-5",
+      "packs": [
+        "project-manager",
+        "compliance",
+        "document-shapes",
+        "ecommerce",
+        "industry-playbooks",
+        "measurement",
+        "out-of-home",
+        "platform-specs",
+        "uae-market"
+      ],
+      "websiteGuide": false
+    },
+    "web-developer": {
+      "agentFile": "agents/web-developer/agent.md",
+      "model": "claude-sonnet-5-5",
+      "packs": [
+        "web-developer",
+        "ai-search",
+        "blender",
+        "compliance",
+        "design-foundations",
+        "document-shapes",
+        "ecommerce",
+        "industry-playbooks",
+        "measurement",
+        "platform-specs",
+        "taste",
+        "uae-market",
+        "web-library"
+      ],
+      "websiteGuide": false
+    }
+  },
+  "packs": {
+    "account-manager": {
+      "id": "account-manager",
+      "path": "skills/account-manager",
+      "exists": true,
+      "validation": "PASS",
+      "rules": {
+        "checklists": 12,
+        "frameworks": 17,
+        "playbooks": 22,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
+    "ai-search": {
+      "id": "ai-search",
+      "path": "skills/ai-search",
+      "exists": true,
+      "validation": "PASS",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 4,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
+    "app-marketing": {
+      "id": "app-marketing",
+      "path": "skills/app-marketing",
+      "exists": true,
+      "validation": "PASS",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 0,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
+    "blender": {
+      "id": "blender",
+      "path": "skills/blender",
+      "exists": true,
+      "validation": "PASS",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 0,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
+    "client-onboarding": {
+      "id": "client-onboarding",
+      "path": "skills/client-onboarding",
+      "exists": true,
+      "validation": "PASS",
+      "rules": {
+        "checklists": 4,
+        "frameworks": 26,
+        "playbooks": 16,
+        "named": {
+          "count": 1,
+          "files": [
+            "frameworks/question-banks.md"
+          ]
+        }
+      }
+    },
+    "compliance": {
+      "id": "compliance",
+      "path": "skills/compliance",
+      "exists": true,
+      "validation": "PASS",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 0,
+        "named": {
+          "count": 5,
+          "files": [
+            "central-bank-exact-clauses.md",
+            "central-bank-outsourcing-and-op-risk.md",
+            "minors-capacity-and-age-rules.md",
+            "stop-rules.md",
+            "vat-core-rules.md"
+          ]
+        }
+      }
+    },
+    "copywriter": {
+      "id": "copywriter",
+      "path": "skills/copywriter",
+      "exists": true,
+      "validation": "PASS",
+      "rules": {
+        "checklists": 7,
+        "frameworks": 34,
+        "playbooks": 24,
+        "named": {
+          "count": 1,
+          "files": [
+            "examples/fragrance-test-rule.md"
+          ]
+        }
+      }
+    },
+    "creative-director": {
+      "id": "creative-director",
+      "path": "skills/creative-director",
+      "exists": true,
+      "validation": "PASS",
+      "rules": {
+        "checklists": 6,
+        "frameworks": 50,
+        "playbooks": 18,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
+    "design-foundations": {
+      "id": "design-foundations",
+      "path": "skills/design-foundations",
+      "exists": true,
+      "validation": "PASS",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 0,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
+    "document-shapes": {
+      "id": "document-shapes",
+      "path": "skills/document-shapes",
+      "exists": true,
+      "validation": "not-in-packs-json",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 0,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
+    "ecommerce": {
+      "id": "ecommerce",
+      "path": "skills/ecommerce",
+      "exists": true,
+      "validation": "PASS",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 0,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
+    "elevenlabs": {
+      "id": "elevenlabs",
+      "path": "skills/elevenlabs",
+      "exists": true,
+      "validation": "PASS",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 0,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
+    "external/_bridge": {
+      "id": "external/_bridge",
+      "path": "skills/external/_bridge",
+      "exists": true,
+      "validation": "not-in-packs-json",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 0,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
+    "external/explainer-default": {
+      "id": "external/explainer-default",
+      "path": "skills/external/explainer-default",
+      "exists": true,
+      "validation": "not-in-packs-json",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 0,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
+    "external/explainer-engaging": {
+      "id": "external/explainer-engaging",
+      "path": "skills/external/explainer-engaging",
+      "exists": true,
+      "validation": "not-in-packs-json",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 0,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
+    "external/explainer-high-energy": {
+      "id": "external/explainer-high-energy",
+      "path": "skills/external/explainer-high-energy",
+      "exists": true,
+      "validation": "not-in-packs-json",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 0,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
+    "external/lottiefiles-motion-design": {
+      "id": "external/lottiefiles-motion-design",
+      "path": "skills/external/lottiefiles-motion-design",
+      "exists": true,
+      "validation": "not-in-packs-json",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 0,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
+    "external/product-launch-motion": {
+      "id": "external/product-launch-motion",
+      "path": "skills/external/product-launch-motion",
+      "exists": true,
+      "validation": "not-in-packs-json",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 0,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
+    "external/sound-effects": {
+      "id": "external/sound-effects",
+      "path": "skills/external/sound-effects",
+      "exists": true,
+      "validation": "not-in-packs-json",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 0,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
+    "ffmpeg": {
+      "id": "ffmpeg",
+      "path": "skills/ffmpeg",
+      "exists": true,
+      "validation": "PASS",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 0,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
+    "gemini": {
+      "id": "gemini",
+      "path": "skills/gemini",
+      "exists": true,
+      "validation": "PASS",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 0,
+        "named": {
+          "count": 1,
+          "files": [
+            "nano-banana.md"
+          ]
+        }
+      }
+    },
+    "generation-specialist": {
+      "id": "generation-specialist",
+      "path": "skills/generation-specialist",
+      "exists": true,
+      "validation": "PASS",
+      "rules": {
+        "checklists": 2,
+        "frameworks": 64,
+        "playbooks": 40,
+        "named": {
+          "count": 1,
+          "files": [
+            "frameworks/makers-picture-nano-banana.md"
+          ]
+        }
+      }
+    },
+    "google-data": {
+      "id": "google-data",
+      "path": "skills/google-data",
+      "exists": true,
+      "validation": "PASS",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 0,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
+    "graphic-designer": {
+      "id": "graphic-designer",
+      "path": "skills/graphic-designer",
+      "exists": true,
+      "validation": "PASS",
+      "rules": {
+        "checklists": 2,
+        "frameworks": 48,
+        "playbooks": 28,
+        "named": {
+          "count": 2,
+          "files": [
+            "examples/daleel-banners.md",
+            "playbooks/banners.md"
+          ]
+        }
+      }
+    },
+    "higgsfield": {
+      "id": "higgsfield",
+      "path": "skills/higgsfield",
+      "exists": true,
+      "validation": "PASS",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 0,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
+    "industry-playbooks": {
+      "id": "industry-playbooks",
+      "path": "skills/industry-playbooks",
+      "exists": true,
+      "validation": "PASS",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 0,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
+    "marketing-strategist": {
+      "id": "marketing-strategist",
+      "path": "skills/marketing-strategist",
+      "exists": true,
+      "validation": "PASS",
+      "rules": {
+        "checklists": 5,
+        "frameworks": 49,
+        "playbooks": 23,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
+    "measurement": {
+      "id": "measurement",
+      "path": "skills/measurement",
+      "exists": true,
+      "validation": "PASS",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 1,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
+    "media-generation": {
+      "id": "media-generation",
+      "path": "skills/media-generation",
+      "exists": true,
+      "validation": "PASS",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 0,
+        "named": {
+          "count": 1,
+          "files": [
+            "never-in-a-request.md"
+          ]
+        }
+      }
+    },
+    "motion-design": {
+      "id": "motion-design",
+      "path": "skills/motion-design",
+      "exists": true,
+      "validation": "PASS",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 0,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
+    "operations-manager": {
+      "id": "operations-manager",
+      "path": "skills/operations-manager",
+      "exists": true,
+      "validation": "PASS",
+      "rules": {
+        "checklists": 9,
+        "frameworks": 16,
+        "playbooks": 25,
+        "named": {
+          "count": 1,
+          "files": [
+            "playbooks/watch-rules.md"
+          ]
+        }
+      }
+    },
+    "out-of-home": {
+      "id": "out-of-home",
+      "path": "skills/out-of-home",
+      "exists": true,
+      "validation": "PASS",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 0,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
+    "platform-specs": {
+      "id": "platform-specs",
+      "path": "skills/platform-specs",
+      "exists": true,
+      "validation": "PASS",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 0,
+        "named": {
+          "count": 1,
+          "files": [
+            "ads/display-banners.md"
+          ]
+        }
+      }
+    },
+    "project-manager": {
+      "id": "project-manager",
+      "path": "skills/project-manager",
+      "exists": true,
+      "validation": "PASS",
+      "rules": {
+        "checklists": 6,
+        "frameworks": 18,
+        "playbooks": 22,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
+    "social-listening": {
+      "id": "social-listening",
+      "path": "skills/social-listening",
+      "exists": true,
+      "validation": "PASS",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 0,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
+    "studio-catalogue": {
+      "id": "studio-catalogue",
+      "path": "skills/studio-catalogue",
+      "exists": true,
+      "validation": "not-in-packs-json",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 0,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
+    "taste": {
+      "id": "taste",
+      "path": "skills/taste",
+      "exists": true,
+      "validation": "PASS",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 0,
+        "named": {
+          "count": 1,
+          "files": [
+            "library/cards/erik-penser-bank.md"
+          ]
+        }
+      }
+    },
+    "uae-market": {
+      "id": "uae-market",
+      "path": "skills/uae-market",
+      "exists": true,
+      "validation": "PASS",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 0,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
+    "uae-media-buying": {
+      "id": "uae-media-buying",
+      "path": "skills/uae-media-buying",
+      "exists": true,
+      "validation": "PASS",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 0,
+        "named": {
+          "count": 1,
+          "files": [
+            "public-space-rules.md"
+          ]
+        }
+      }
+    },
+    "video-editing": {
+      "id": "video-editing",
+      "path": "skills/video-editing",
+      "exists": true,
+      "validation": "PASS",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 0,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
+    "video-production": {
+      "id": "video-production",
+      "path": "skills/video-production",
+      "exists": true,
+      "validation": "PASS",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 0,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
+    "web-developer": {
+      "id": "web-developer",
+      "path": "skills/web-developer",
+      "exists": true,
+      "validation": "PASS",
+      "rules": {
+        "checklists": 11,
+        "frameworks": 50,
+        "playbooks": 37,
+        "named": {
+          "count": 2,
+          "files": [
+            "frameworks/3d-asset-rules.md",
+            "frameworks/never-ship-may-bend.md"
+          ]
+        }
+      }
+    },
+    "web-library": {
+      "id": "web-library",
+      "path": "skills/web-library",
+      "exists": true,
+      "validation": "PASS",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 0,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
+    "zernio": {
+      "id": "zernio",
+      "path": "skills/zernio",
+      "exists": true,
+      "validation": "PASS",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 0,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    }
+  },
+  "gaps": [
+    {
+      "step": "sign-up",
+      "gap": [
+        "4lm 1: no sign-up or service-pick code exists; the",
+        "website service is only a row in org/services.json"
+      ]
+    },
+    {
+      "step": "intake",
+      "gap": [
+        "the intake chat itself: no chat code in this repository;",
+        "the brief is a document an agent writes"
+      ]
+    },
+    {
+      "step": "intake",
+      "gap": [
+        "tools/visual-flow.mjs does not run this step through the",
+        "step loop; only static checks apply"
+      ]
+    },
+    {
+      "step": "strategy-chain",
+      "gap": [
+        "tools/visual-flow.mjs does not run this step through the",
+        "step loop; only static checks apply"
+      ]
+    },
+    {
+      "step": "council",
+      "gap": [
+        "4lm 3: one agent (the creative director, one model)",
+        "writes the concepts; no council or model mix exists"
+      ]
+    },
+    {
+      "step": "concepts",
+      "gap": [
+        "the 1 to 2 minute (5 at most) limit of 4lm 4: no timer",
+        "or limit on the concept step"
+      ]
+    },
+    {
+      "step": "motion-choice",
+      "gap": [
+        "4lm 6: website-motion is a make step; no question to the",
+        "client and no static, 3D or animated choice is recorded"
+      ]
+    },
+    {
+      "step": "payment",
+      "gap": [
+        "4lo: no payment code and no gate refuses the build or",
+        "the set before payment; only the order.paid flag of",
+        "tools/visual-flow.mjs, read by sendProblems for clean",
+        "pictures"
+      ]
+    },
+    {
+      "step": "details",
+      "gap": [
+        "tools/visual-flow.mjs does not run this step through the",
+        "step loop; only static checks apply"
+      ]
+    },
+    {
+      "step": "build",
+      "gap": [
+        "tools/visual-flow.mjs does not run this step through the",
+        "step loop; only static checks apply"
+      ]
+    },
+    {
+      "step": "hosting",
+      "gap": [
+        "4lo: no hosting question, no connection code and no",
+        "record of the host (Cloudflare, a UAE registrar,",
+        "GoDaddy)"
+      ]
+    },
+    {
+      "step": "adjustments",
+      "gap": [
+        "4lo: no adjustment loop in the chat; patch rounds are",
+        "logged on a step record (patchProblems) and change-order",
+        "is a scope change, not a chat fix"
+      ]
+    },
+    {
+      "step": "live-deploy",
+      "gap": [
+        "the deploy itself: nothing in tools/ publishes the site;",
+        "website-launch is a signed record"
+      ]
+    },
+    {
+      "step": "live-deploy",
+      "gap": [
+        "tools/visual-flow.mjs does not run this step through the",
+        "step loop; only static checks apply"
+      ]
+    },
+    {
+      "pack": "document-shapes",
+      "gap": [
+        "a role loads skills/document-shapes, which",
+        "org/packs.json does not list: not validated"
+      ]
+    },
+    {
+      "pack": "studio-catalogue",
+      "gap": [
+        "a role loads skills/studio-catalogue, which",
+        "org/packs.json does not list: not validated"
+      ]
+    },
+    {
+      "pack": "external/_bridge",
+      "gap": [
+        "a role loads skills/external/_bridge, which",
+        "org/packs.json does not list: not validated"
+      ]
+    },
+    {
+      "pack": "external/explainer-default",
+      "gap": [
+        "a role loads skills/external/explainer-default, which",
+        "org/packs.json does not list: not validated"
+      ]
+    },
+    {
+      "pack": "external/explainer-engaging",
+      "gap": [
+        "a role loads skills/external/explainer-engaging, which",
+        "org/packs.json does not list: not validated"
+      ]
+    },
+    {
+      "pack": "external/explainer-high-energy",
+      "gap": [
+        "a role loads skills/external/explainer-high-energy,",
+        "which org/packs.json does not list: not validated"
+      ]
+    },
+    {
+      "pack": "external/lottiefiles-motion-design",
+      "gap": [
+        "a role loads skills/external/lottiefiles-motion-design,",
+        "which org/packs.json does not list: not validated"
+      ]
+    },
+    {
+      "pack": "external/product-launch-motion",
+      "gap": [
+        "a role loads skills/external/product-launch-motion,",
+        "which org/packs.json does not list: not validated"
+      ]
+    },
+    {
+      "pack": "external/sound-effects",
+      "gap": [
+        "a role loads skills/external/sound-effects, which",
+        "org/packs.json does not list: not validated"
+      ]
+    },
+    {
+      "role": "account-manager",
+      "gap": [
+        "account-manager does not carry the shared website-guide",
+        "pack (4lp): it is not listed or not built"
+      ]
+    },
+    {
+      "role": "client-onboarding",
+      "gap": [
+        "client-onboarding does not carry the shared",
+        "website-guide pack (4lp): it is not listed or not built"
+      ]
+    },
+    {
+      "role": "copywriter",
+      "gap": [
+        "copywriter does not carry the shared website-guide pack",
+        "(4lp): it is not listed or not built"
+      ]
+    },
+    {
+      "role": "creative-director",
+      "gap": [
+        "creative-director does not carry the shared",
+        "website-guide pack (4lp): it is not listed or not built"
+      ]
+    },
+    {
+      "role": "generation-specialist",
+      "gap": [
+        "generation-specialist does not carry the shared",
+        "website-guide pack (4lp): it is not listed or not built"
+      ]
+    },
+    {
+      "role": "graphic-designer",
+      "gap": [
+        "graphic-designer does not carry the shared website-guide",
+        "pack (4lp): it is not listed or not built"
+      ]
+    },
+    {
+      "role": "marketing-strategist",
+      "gap": [
+        "marketing-strategist does not carry the shared",
+        "website-guide pack (4lp): it is not listed or not built"
+      ]
+    },
+    {
+      "role": "operations-manager",
+      "gap": [
+        "operations-manager does not carry the shared",
+        "website-guide pack (4lp): it is not listed or not built"
+      ]
+    },
+    {
+      "role": "project-manager",
+      "gap": [
+        "project-manager does not carry the shared website-guide",
+        "pack (4lp): it is not listed or not built"
+      ]
+    },
+    {
+      "role": "web-developer",
+      "gap": [
+        "web-developer does not carry the shared website-guide",
+        "pack (4lp): it is not listed or not built"
+      ]
+    }
+  ]
+}
