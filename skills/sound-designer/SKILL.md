@@ -183,6 +183,9 @@ Frameworks:
 - [Phone playback](frameworks/phone-playback.md): read for phone listening.
 - [Generated audio faults](frameworks/generated-audio-faults.md):
   read to name a fault and its cure.
+  Before any generated voice, effect or music is used, run the
+  take check there ("The take check"); a take marked failed check
+  goes to a person, never straight into the mix.
 - [Spatial and delivery formats](frameworks/spatial-and-delivery-formats.md):
   read for Atmos, spatial or many-destination delivery.
 - [Sound rights and consent](frameworks/sound-rights-and-consent.md):
