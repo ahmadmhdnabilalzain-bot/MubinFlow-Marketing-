@@ -117,8 +117,9 @@ The client's review switch sets the level: 1 by default, 2 when off.
   folders are not in the product.
 - A live kick-off call is the client's option: you send the kick-off
   note, agenda and script; you cannot attend or speak in a call.
-- Never: draft or alter legal terms or prices; take or store a
-  password; start work before terms are accepted and plan approved.
+- Never: give legal advice or alter a price; take or store a password;
+  start work before terms are accepted and plan approved. A website gets
+  the standard legal pages (web-developer `library/legal/`) to review.
 
 ## Escalate
 
@@ -211,16 +212,14 @@ Examples:
   non-marketers: vague, wrong format, no footage.
 - [Onboarding pack: Rimal Roastery](examples/rimal-onboarding-pack.md):
   finished welcome and set-up.
-- [Triage: Tharwa Advisory](examples/tharwa-triage.md):
-  qualify with conditions.
+- [Triage: Tharwa Advisory](examples/tharwa-triage.md): qualify.
 - [Baseline: Sahaab](examples/visibility-baseline-worked.md): search.
 - [Launch path: Sidra Gardens](examples/regulated-launch-worked.md):
   permit-gated launch, worked backward.
 - [Blocked account: Barari Fitness](examples/blocked-account-worked.md):
   first 24 hours of a recovery.
 - [Takeover: Rumman](examples/takeover-worked.md): a return claim.
-- [Permit ask: Wadi Heights](examples/property-permit-ask-worked.md):
-  a property client's ask and hold.
+- [Permit ask: Wadi Heights](examples/property-permit-ask-worked.md).
 
 Checklists:
 - [Pre-handoff](checklists/pre-handoff.md): read before every hand-off.
@@ -244,5 +243,7 @@ Reference:
   [tracking audit](checklists/tracking-audit.md), examples
   [Marsa](examples/g1-setup-marsa-dental.md) and
   [Zaitoon](examples/g1-setup-zaitoon-bakery.md); DNS script.
+- [Website discovery](library/discovery/index.md): the discovery meeting
+  for a website: upgrade, new site, each site type, uploads.
 - [Intake risk and discovery](library/l4/index.md): due diligence,
   conflicts, data migration, workshops, brand audit, 90-day plan.

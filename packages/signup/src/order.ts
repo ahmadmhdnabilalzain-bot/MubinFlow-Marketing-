@@ -5,8 +5,9 @@
 // passed to a platform for boosting is its own line, passed on at
 // cost: it is left out of the VAT base until the owner's accountant
 // says how it is treated.
-import type { MarketingSignupLine, MarketingSignupOrder }
-  from "@payroll/contract";
+import type {
+  MarketingSignupLine, MarketingSignupOrder, MarketingSignupService,
+} from "@payroll/contract";
 import { taxOn, toFils } from "./money";
 
 /** A month of a line: its pieces a week times 30/7, floored (the
@@ -28,7 +29,8 @@ export type TierLines = {
 
 /** An order before it is stored: lines, VAT, sums. */
 export type OrderDraft = Pick<MarketingSignupOrder,
-  "tier" | "lines" | "netFils" | "vat" | "grossFils">;
+  "tier" | "lines" | "netFils" | "vat" | "grossFils">
+  & { service?: MarketingSignupService };
 
 const PRESENT = {
   "picture-post": "picture post", "carousel": "carousel post",

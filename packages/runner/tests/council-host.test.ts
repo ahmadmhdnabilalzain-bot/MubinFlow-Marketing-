@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
+import path from "node:path";
 import { host, pages } from "../src/council-member";
+import { toolNamesFor } from "../src/subsets";
+
+const root = path.resolve(__dirname, "../../..");
 
 describe("the packet a council member reads", () => {
   it("is cut in pages no longer than a tool answer can carry", () => {
@@ -23,5 +27,13 @@ describe("the packet a council member reads", () => {
     expect((await h.call("artifact_read", { cursor: 5 })).ok).toBe(false);
     expect((await h.call("media_make", {})).ok).toBe(false);
     expect((await h.call("task_update", {})).ok).toBe(true);
+  });
+});
+
+describe("the tools a council member is shown", () => {
+  it("are what it really calls: the packet and the start and end", () => {
+    const t = { step: "loop-council", artifact: "consult" as never };
+    expect(toolNamesFor(root, "creative-director", t).sort())
+      .toEqual(["artifact_read", "task_update"]);
   });
 });

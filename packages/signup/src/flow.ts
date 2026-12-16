@@ -1,6 +1,7 @@
 // The flow of a new client: prove an e-mail, give the business name
 // and accept the terms, choose a tier, pay on the hosted page. The
 // client is made in the Store; its owner's session is the host's.
+import { MARKETING_SIGNUP_SERVICES } from "@payroll/contract";
 import type { Book, Order } from "./book";
 import type { EmailProof } from "./email-proof";
 import { ensureInvoice, type Supplier } from "./invoice";
@@ -35,6 +36,14 @@ export function normalMobile(raw: string): string | null {
   const d = raw.trim().replace(/[\s\-().]/g, "");
   const m = /^(?:\+971|00971|971|0)?(5\d{8})$/.exec(d);
   return m ? `+971${m[1]}` : null;
+}
+
+/** The service a client picked at sign-up: none, one of the
+ * services on offer, or "bad". */
+function serviceOf(s: string | undefined) {
+  if (s === undefined) return undefined;
+  const hit = MARKETING_SIGNUP_SERVICES.find((x) => x === s);
+  return hit ?? "bad";
 }
 
 /** The owner a new client gets; the host opens its session. */
@@ -123,8 +132,11 @@ export function createFlow(d: FlowDeps) {
     },
     /** The order of a chosen tier for this month; not once it is
      * paid. A paid study fee is credited to the first order. */
-    async choose(client: string, tier: string):
+    async choose(client: string, tier: string, service?: string):
     Promise<R<{ order: Order }>> {
+      const picked = serviceOf(service);
+      if (picked === "bad") return refuse("bad-service",
+        "That service cannot be ordered.");
       if (!(await d.book.account(client))) {
         return refuse("no-client", "No such client.");
       }
@@ -145,8 +157,8 @@ export function createFlow(d: FlowDeps) {
       const creditFils = free ? Math.min(study.grossFils,
         draft.grossFils) : 0;
       const order: Order = { ...draft, id, client, month: month(),
-        creditFils, ...(creditFils > 0 && study
-          ? { creditFrom: study.id } : {}),
+        ...(picked ? { service: picked } : {}), creditFils,
+        ...(creditFils > 0 && study ? { creditFrom: study.id } : {}),
         state: "awaiting-payment", notices: [],
         createdAt: d.now().toISOString() };
       await d.book.saveOrder(order);

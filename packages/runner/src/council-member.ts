@@ -143,7 +143,7 @@ function council(c: MarketingClaudeMemberConfig, todo: string,
   if (text.length > 2000) throw new Error(`${c.id}: the question is `
     + `${text.length} characters, a task holds 2000`);
   return { id: c.ids(), client: c.client, agent: c.agent,
-    artifact: "consult", step: `council-${a.phase}`, todo: text,
+    artifact: "consult", step: "loop-council", todo: text,
     builtFrom: [], period, version: 1, state: "running", createdAt: at };
 }
 

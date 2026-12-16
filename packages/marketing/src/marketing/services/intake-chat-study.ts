@@ -1,0 +1,85 @@
+// The website study of the intake chat (LEDGER 4lm step 2): when the
+// client gives an address, the existing survey of the site
+// (`survey.ts`) runs, and what it found becomes findings that the chat
+// must put to the client. The study only states facts of the survey;
+// what to ask, and in what words, is the agent's.
+import {
+  marketingAddressKey, type MarketingSiteFinding,
+  type MarketingSiteReading, type MarketingWebsiteStudy,
+} from "@payroll/contract";
+import type { MarketingPorts } from "../ports";
+import { marketingKeepRecord } from "./survey-keep";
+import { marketingSiteSurvey, type SurveyOptions } from "./survey";
+import { marketingChatClean } from "./intake-chat-fields";
+
+type Ports = Pick<MarketingPorts, "store" | "site" | "clock"
+  | "publicFigures">;
+type Survey = Extract<Awaited<ReturnType<typeof marketingSiteSurvey>>,
+  { ok: true }>;
+
+/** Keeps the address as the client's website, which the survey reads. */
+async function saveWebsite(ports: Ports, client: string, address: string,
+  at: string) {
+  return ports.store.transaction(client, async (tx) => {
+    const held = await tx.get(client, "intake", client);
+    const base = held.ok ? held.record : { client, files: [],
+      socialLinks: [], notesData: "", submittedAt: at };
+    return marketingKeepRecord(tx, client, "intake",
+      { ...base, website: address, submittedAt: at }, client);
+  });
+}
+
+const find = (id: string, fact: string): MarketingSiteFinding =>
+  ({ id, fact: marketingChatClean(fact, 400) });
+
+/** The facts of a finished survey, as findings. */
+export function marketingStudyFindings(s: Survey,
+  home: MarketingSiteReading | undefined,
+  forms: number): MarketingSiteFinding[] {
+  const legal = s.survey.byKind.find((k) => k.kind === "legal")?.of ?? 0;
+  const langs = s.survey.languages.join(", ") || "unknown";
+  const title = home?.title ? `"${home.title}"` : "no title";
+  return [
+    find("text-plan", `The site has ${s.survey.total} pages `
+      + `(${s.survey.read} read), in ${langs}; its home page is `
+      + `${title} with ${home?.words ?? 0} words.`),
+    find("legal-pages", legal > 0 ? `${legal} legal page(s) found.`
+      : "No legal page found."),
+    find("languages", `The site's languages are ${langs}.`),
+    find("contact-form", forms > 0 ? `${forms} page(s) carry a form.`
+      : "No page of the site carries a form."),
+    find("accounts", `${s.accounts.linked} social account(s) are linked `
+      + "from the site."),
+  ];
+}
+
+/** Saves the address, runs the survey and answers the study: read, or
+ * not read with the survey's own words. Never throws. */
+export async function marketingStudyOf(ports: Ports, client: string,
+  address: string, opts: SurveyOptions = {}): Promise<MarketingWebsiteStudy> {
+  const now = await ports.clock.now();
+  const at = now.ok ? now.instant : new Date(0).toISOString();
+  const why = (m: string): MarketingWebsiteStudy => ({ read: false,
+    address, at, why: marketingChatClean(m, 400),
+    findings: [find("site-unread", `The site could not be read: ${
+      marketingChatClean(m, 300)}`)] });
+  const w = await saveWebsite(ports, client, address, at);
+  if (!w.ok) return why(w.message);
+  const s = await marketingSiteSurvey(ports, client, opts);
+  if (!s.ok) return why(s.message);
+  const r = await ports.store.list(client, "site-reading");
+  const readings = r.ok ? r.records.map((x) => x.record) : [];
+  const key = marketingAddressKey(address);
+  const home = readings.find((x) => marketingAddressKey(x.address) === key)
+    ?? readings[0];
+  const forms = readings.filter((x) => x.forms > 0).length;
+  return { read: true, address, at, pages: s.survey.total,
+    pagesRead: s.survey.read, languages: s.survey.languages,
+    byKind: s.survey.byKind.map((k) => ({ ...k })),
+    homeTitle: marketingChatClean(home?.title ?? "", 300),
+    homeWords: home?.words ?? 0,
+    homeHeadings: (home?.headings ?? []).slice(0, 12)
+      .map((h) => marketingChatClean(h.text, 200)).filter(Boolean),
+    linkedAccounts: s.accounts.linked,
+    findings: marketingStudyFindings(s, home, forms) };
+}

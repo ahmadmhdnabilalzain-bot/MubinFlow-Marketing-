@@ -45,6 +45,14 @@ describe("following the client's messages", () => {
     expect(events.map((e) => e.kind)).toEqual(["message", "turn",
       "native"]);
   });
+  it("keeps the cache reads and writes of the result", () => {
+    const { f } = rig();
+    f.result({ subtype: "success", num_turns: 3, total_cost_usd: 0.1,
+      usage: { input_tokens: 4, output_tokens: 9,
+        cache_read_input_tokens: 700, cache_creation_input_tokens: 300 } });
+    expect(f.end.usage.cachedTokens).toBe(700);
+    expect(f.end.cacheWriteTokens).toBe(300);
+  });
   it("maps the result to a reason", () => {
     const { f } = rig();
     f.result({ subtype: "error_max_turns", num_turns: 5,

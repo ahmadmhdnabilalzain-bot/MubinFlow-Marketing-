@@ -6,6 +6,7 @@ import type { MarketingToolHost } from "@payroll/marketing/marketing";
 import type { AgentFile } from "./definition";
 import { Knowledge, KnowledgeRefusal } from "./knowledge";
 import { PackAccess, PackRefusal } from "./packs";
+import { compactSchema } from "./schema-compact";
 import { asData } from "./prompt";
 import { scrub, scrubText } from "./scrub";
 import type { RunEvent, SessionTool, ToolReply } from "./types";
@@ -41,14 +42,20 @@ const LOCAL: Record<string, SessionTool> = {
 };
 
 /** The tools the model is shown: local reads the file lists, then its
- * custom tools by name, description and schema. */
-export function sessionTools(a: AgentFile): SessionTool[] {
+ * custom tools by name, description and schema. `only`: the names of
+ * the custom tools of this step (`toolNamesFor`); none given, all the
+ * file lists. A custom tool's schema is written without its repeats
+ * (`compactSchema`), and the order is the file's, the same each turn. */
+export function sessionTools(a: AgentFile, only?: readonly string[]):
+  SessionTool[] {
   // knowledge_search is every agent's, whatever its file lists
   const local = ["read", "glob", "grep", "knowledge_search"].filter((n) =>
     n === "knowledge_search" || a.builtIn.includes(n))
     .map((n) => LOCAL[n] as SessionTool);
-  return [...local, ...a.custom.map((c) => ({ name: c.name,
-    description: c.description, inputSchema: c.inputSchema }))];
+  const shown = a.custom.filter((c) => !only || only.includes(c.name));
+  return [...local, ...shown.map((c) => ({ name: c.name,
+    description: c.description,
+    inputSchema: compactSchema(c.inputSchema) }))];
 }
 
 /** The web tools the file enables, handled by the vendor client. */
@@ -60,6 +67,8 @@ export function nativeTools(a: AgentFile): ("web_search" | "web_fetch")[] {
 type Deps = {
   agent: AgentFile; packs: PackAccess; knowledge: Knowledge;
   host: MarketingToolHost;
+  /** The custom tools of this step; none given, all the file lists. */
+  only?: readonly string[];
   now: () => string; record: (e: RunEvent) => void;
 };
 
@@ -118,7 +127,7 @@ function local(d: Deps, name: string, input: unknown): string {
 
 /** The one door from the model's call to anything. */
 export function makeDispatch(d: Deps) {
-  const listed = new Set(sessionTools(d.agent).map((t) => t.name));
+  const listed = new Set(sessionTools(d.agent, d.only).map((t) => t.name));
   const customNames = new Set(d.agent.custom.map((c) => c.name));
   let id = 0;
   return async (name: string, input: unknown): Promise<ToolReply> => {
