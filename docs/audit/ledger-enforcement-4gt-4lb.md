@@ -281,11 +281,11 @@ Conventions:
 
 ### 4hg Costing in two parts; Sonnet, Opus prompts (rule, partial)
 
-- Evidence: org/runtime.json (Opus: four agents, rest Sonnet)
+- Evidence: org/runtime.json (Opus: six agents, rest Sonnet; 4lf)
 - Evidence: tools/lib/completeness.mjs (every agent has a model)
 - Evidence: packages/spec-cost/tests/spec-cost.test.ts (generated not delivered)
 - Gap: Nothing fails if another agent is set to Opus.
-- Fix: check-org: Opus set must equal the four named agents
+- Fix: check-org: Opus set = six agents (tools/runtime-models.test.mjs)
 
 ### 4hh Three weekly packages for social media (superseded, n/a)
 

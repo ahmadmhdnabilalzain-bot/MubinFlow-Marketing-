@@ -6191,3 +6191,12 @@ The owner's words are in
 - **Open with the owner**: the owner assumes the agent that talks to
   clients is as capable as the lead. Under 4hg it runs Sonnet; the
   lead runs Opus.
+
+### 4lf. The client-facing agents run the top model (owner, 16 Dec)
+
+- **Owner**: "Yea", to the lead's question of whether the account
+  manager and the client-onboarding agent, which talk to clients,
+  should run the same top model as the lead.
+- **Decided**: account-manager and client-onboarding run Opus, so
+  they can adapt each conversation case by case (4le). This extends
+  4hg; every other role is unchanged.

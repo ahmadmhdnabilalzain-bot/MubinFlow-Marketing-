@@ -129,7 +129,7 @@
       "tools/lib/completeness.mjs",
       "packages/spec-cost/tests/spec-cost.test.ts"
     ],
-    "fix": "check-org: Opus set must equal the four named agents"
+    "fix": "check-org: Opus set = six agents (tools/runtime-models.test.mjs)"
   },
   {
     "id": "4hh",
