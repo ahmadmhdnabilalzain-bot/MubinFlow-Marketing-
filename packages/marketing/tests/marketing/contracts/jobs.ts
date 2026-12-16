@@ -2,9 +2,10 @@ import { describe, expect, it } from "vitest";
 import {
   marketingAnswerPoint, marketingClientFolder, marketingClosePoint,
   marketingCloseStep, marketingFileCost, marketingFileReview,
-  marketingFileTest, marketingFolderTree, marketingJobFolder,
+  marketingFileOrderFile, marketingFileTest, marketingFolderTree,
+  marketingJobFolder,
   marketingLogEvent, marketingOpenJob, marketingRaisePoint,
-  marketingSaveVersion, marketingStartStep,
+  marketingSaveVersion, marketingStartJobStep,
   type MarketingJobEnv, type MarketingStore,
 } from "../../../src/marketing";
 import { fx, uid } from "../kit";
@@ -123,7 +124,10 @@ export function jobsContract(make: () => Promise<MarketingStore>) {
         const rev = { kind: "agent", id: "quality-reviewer" } as const;
         const ok = async (r: Promise<{ ok: boolean }>) =>
           expect((await r).ok).toBe(true);
-        await ok(marketingStartStep(w.env, k, rev, "model-a"));
+        await ok(marketingFileOrderFile(w.env, { client: C,
+          jobNumber: n, version: 1, sections: { "client-brief": ["b1"] },
+          at: w.now(), by }));
+        await ok(marketingStartJobStep(w.env, k, rev, "model-a", 1));
         await ok(marketingRaisePoint(w.env, k, rev, POINT));
         expect(await marketingCloseStep(w.env, k, rev, "approved"))
           .toMatchObject({ ok: false, code: "refused" });
@@ -138,7 +142,8 @@ export function jobsContract(make: () => Promise<MarketingStore>) {
           { ...doc, jobNumber: n }));
         const kinds = (await store.list(C, "job-history") as any).records
           .map((x: any) => x.record.kind);
-        expect(kinds).toEqual(["opened", "step-started", "point-raised",
+        expect(kinds).toEqual(["opened", "order-file", "step-started",
+          "point-raised",
           "point-answered", "point-closed", "step-closed",
           "version-saved"]);
         await ok(marketingFileReview(w.env, { id: uid(20), client: C,
@@ -157,6 +162,7 @@ export function jobsContract(make: () => Promise<MarketingStore>) {
         expect(paths).toEqual(expect.arrayContaining([
           `${base}/history.jsonl`, `${base}/costs.json`,
           `${base}/steps/creative-brief/record.json`,
+          `${base}/order-file/v1/order-file.json`,
           `${base}/steps/onboarding-pack/v1/document.json`,
           `${base}/order-file/onboarding-pack.json`,
           `${base}/reviews/creative-brief-${uid(20)}.json`,
@@ -182,7 +188,9 @@ export async function jobScenario(store: MarketingStore) {
   const rev = { kind: "agent", id: "quality-reviewer" } as const;
   const k = { client: C, job: n, artifact: "creative-brief",
     kind: "review", role: "quality-reviewer", round: 1 } as const;
-  await marketingStartStep(w.env, k, rev, "model-a");
+  await marketingFileOrderFile(w.env, { client: C, jobNumber: n,
+    version: 1, sections: { "client-brief": ["b1"] }, at: w.now(), by });
+  await marketingStartJobStep(w.env, k, rev, "model-a", 1);
   await marketingRaisePoint(w.env, k, rev, { id: "P1", text: "Vague.",
     rule: "brief", kind: "blocking", section: "offer",
     raisedBy: "quality-reviewer", round: 1 });

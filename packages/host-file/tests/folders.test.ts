@@ -30,7 +30,8 @@ describe("folders on the file host", () => {
         "steps", "tests"]);
       const hist = (await readFile(join(base, "history.jsonl"), "utf8"))
         .trim().split("\n").map((l) => JSON.parse(l).kind);
-      expect(hist).toEqual(["opened", "step-started", "point-raised",
+      expect(hist).toEqual(["opened", "order-file", "step-started",
+        "point-raised",
         "point-answered", "point-closed", "step-closed", "version-saved",
         "cost"]);
       await r.host.close();

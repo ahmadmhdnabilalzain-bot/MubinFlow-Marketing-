@@ -7,7 +7,7 @@ import {
   marketingJobNumberShown, marketingStepRecordKey,
   type MarketingCostEntry, type MarketingJob, type MarketingJobBy,
   type MarketingJobEvent, type MarketingJobEventKind,
-  type MarketingJobReview, type MarketingJobTest,
+  type MarketingJobReview, type MarketingJobTest, type MarketingOrderFile,
   type MarketingStepPoint, type MarketingStepRecord,
 } from "@payroll/contract";
 import { marketingOk, marketingRefuse, type MarketingAnswer }
@@ -125,6 +125,14 @@ export async function marketingSaveVersion(env: Env, by: By,
   return r.ok ? marketingOk({ key }) : r;
 }
 
+/** Files a new version of the job's order file. */
+export function marketingFileOrderFile(env: Env, o: MarketingOrderFile):
+  A<object> {
+  return fileWith(env, "order-file", o, { client: o.client,
+    job: o.jobNumber, by: o.by, kind: "order-file",
+    ref: `v${o.version}`, what: `Order file version ${o.version}` });
+}
+
 /** Files a review of a version. */
 export function marketingFileReview(env: Env, r: MarketingJobReview):
   A<object> {
@@ -157,12 +165,14 @@ type Change = { next: MarketingStepRecord; kind: MarketingJobEventKind;
   ref?: string; what: string } | { refuse: string };
 
 /** Starts a step: its record, and its first event. */
-export function marketingStartStep(env: Env, k: Key, by: By,
-  model: string): A<{ record: MarketingStepRecord }> {
+export function marketingStartJobStep(env: Env, k: Key, by: By,
+  model: string, orderFileVersion: number):
+  A<{ record: MarketingStepRecord }> {
   return env.store.transaction(k.client, async (tx) => {
     const record: MarketingStepRecord = { client: k.client,
       jobNumber: k.job, artifact: k.artifact, role: k.role, kind: k.kind,
-      model, round: k.round, started: env.now(), files: [], costUsd: 0,
+      model, orderFileVersion, round: k.round, started: env.now(), files: [],
+      costUsd: 0,
       findings: 0, points: [], returns: 0, decidedBy: null, done: false };
     const made = await tx.create(k.client, "step-record", record);
     if (!made.ok) return made;
