@@ -6033,7 +6033,7 @@ The owner's words are in
   each picture is used on the page and how many elements move (each
   moving element gets its own layer, made by edits on the same base
   so they line up).
-- **Owner, same day**: "i need new concepts. it doesnt have to follow
-  what i shared", "otherwise i cant test the creativity". The five
-  concepts are free in idea, style, palette and light; the owner's pictures are only a bar for finish in the
-  ranking, never a style to copy (this narrows 4kn).
+- **Owner, same day**: "i need new concepts. it doesnt have to follow what i
+  shared", "otherwise i cant test the creativity". The five concepts are free
+  in idea, style, palette and light; the owner's pictures are only a bar for
+  finish in the ranking, never a style to copy (this narrows 4kn).
