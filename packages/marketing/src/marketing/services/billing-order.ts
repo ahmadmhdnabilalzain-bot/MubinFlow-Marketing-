@@ -10,7 +10,10 @@ import {
   marketingChangePrice, marketingInquiryGaps, marketingRevisionCheck,
   marketingServiceAmountOk, marketingServicePrice, marketingTermsGate,
 } from "@payroll/engine/marketing";
-import { marketingOk, type MarketingStoreOps } from "../ports";
+import {
+  marketingOk, type MarketingAnswer, type MarketingStoreOps,
+} from "../ports";
+import { marketingOpenJobIn } from "./job";
 import {
   marketingAuditNow, marketingDoor, marketingNow, marketingTellUser,
 } from "./common";
@@ -27,7 +30,7 @@ import {
 
 type Order = MarketingServiceOrder;
 type Held = { record: Order; version: number };
-type Who = { signer: import("@payroll/contract").MarketingSigner;
+export type Who = { signer: import("@payroll/contract").MarketingSigner;
   now: string };
 const COLLECTION = "service-order" as const;
 
@@ -82,9 +85,35 @@ export async function marketingOrderEstimate(e: Env, input: unknown):
   if (!rec.success) {
     return marketingBillingRefuse("bad-input", "the estimate is not whole");
   }
-  const made = await e.ports.store.create(i.client, COLLECTION, rec.data);
+  const made = await e.ports.store.transaction(i.client, (tx) =>
+    marketingCreateOrderIn(tx, rec.data, w));
   if (!made.ok) return marketingBillingRefuse("store-failed", made.message);
-  return marketingOk({ order: rec.data, already: false });
+  return marketingOk({ order: made.order, already: false });
+}
+
+const TITLE: Record<Order["route"], string> = { website: "Website",
+  logo: "Logo", profile: "Company profile" };
+
+/** The order and its job, in one transaction: both are kept or neither,
+ * so a crash leaves no job without its order and a retry of the same
+ * order finds it already made. A client from before folders has no
+ * folder; its order is made with no job, as it always was. */
+export async function marketingCreateOrderIn(tx: MarketingStoreOps,
+  o: Order, w: Who):
+  Promise<MarketingAnswer<{ order: Order }, string>> {
+  const had = await tx.get(o.client, COLLECTION, o.id);
+  if (had.ok) return marketingOk({ order: had.record });
+  const folder = await tx.get(o.client, "client-file", o.client);
+  let order = o;
+  if (folder.ok) {
+    const job = await marketingOpenJobIn(tx, () => w.now, { client: o.client,
+      kind: o.route, title: TITLE[o.route], order: o.id,
+      by: { kind: "client", id: w.signer.userId } });
+    if (!job.ok) return job;
+    order = { ...o, jobNumber: job.job.number, title: TITLE[o.route] };
+  }
+  const made = await tx.create(o.client, COLLECTION, order);
+  return made.ok ? marketingOk({ order }) : made;
 }
 
 function judgeOrder(e: Env, o: Order, i: { expectedPrice: string;

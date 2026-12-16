@@ -102,8 +102,20 @@ number. `createFlow` takes `strictJobs` (default off).
   media) does not open jobs yet, so `strictJobs` is off in sign-up
   until it does (a monthly plan could be one job a month). The lead
   decides when to flip it.
-- `billing-order` creates service orders without a job; it should call
-  `marketingOpenJob` first.
+- **Billing opens the job (done).** `marketingOrderEstimate` creates
+  the order and its job in one transaction (`marketingOpenJobIn`, then
+  the order with `jobNumber` and `title`): both are kept or neither, so
+  a crash leaves nothing half made, and a retry finds the order and
+  opens no second job. A client with no folder record (from before
+  folders) gets its order with no job, as before. The job opens at the
+  estimate, so a client who never pays still holds a job for it.
+- **The purchase is the fact (done).** `marketingScopeOf` sets
+  `website` from the store: true when the client holds a website order
+  that is paid, working, delivered or closed; estimated, inquiry and
+  refunded orders do not count. There is no host flag.
+- **To flip strict on:** the monthly flow must open a job (one a
+  month) for its tasks, documents and costs; then pass `strictJobs:
+  true` in `createFlow`. Nothing else changes.
 - A job's step name is the document's artifact id; a task's `step` is
   a finer name and appears under its artifact in `tasks.json`.
 - Number and folder are made in two writes (registry, then folder

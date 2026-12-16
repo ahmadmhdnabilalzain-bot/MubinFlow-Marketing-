@@ -10,4 +10,6 @@ signupContract(async () => {
   return { store: h.ports.store, billing: h.capabilities.billing };
 });
 import { jobsContract } from "./contracts/jobs";
+import { billingJobsContract } from "./contracts/billing-jobs";
 jobsContract(async () => marketingMemoryStore());
+billingJobsContract(async () => marketingMemoryStore());

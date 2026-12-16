@@ -5890,3 +5890,144 @@ The owner's words are in
   closed point in that review. Still open with the owner: a phone or
   WhatsApp line near the buttons (G6) and what "Legal" covers (G7);
   nothing is invented for either.
+
+### 4kk. Hero pictures for R1 are approved (owner, 16 Dec)
+
+- **Owner**: "Approve hero pictures": three picture-model calls (about
+  0.18 USD) for the R1 hero wide in English and Arabic and the phone
+  poster, after the generation specialist approved the prompts.
+- **Decided**: the three calls run once each; the creative director
+  and the quality reviewer review the results before any page use.
+
+### 4kl. Contact form, our own legal pages, "smart" not "AI" (owner, 16 Dec)
+
+- **Owner**: "the site doesnt show. there is a contact page with a
+  form to fill." "legal should be written by you." "which links?"
+  "try to avoid AI and mention smart."
+- **Decided**: no phone or WhatsApp line on the site (G6 closed). A
+  contact page in both languages carries a form; the buttons and
+  "Contact" lead to it. The team writes the terms and privacy pages
+  (G7 closed), with no claim of compliance, certification or
+  regulator acceptance; the privacy notice covers what the form
+  collects. Site copy avoids the word "AI" and its Arabic; where a
+  word is needed, "smart" (ذكي). This answers the Insurance Brokers
+  question: it is not called AI-driven, and neither is Marketing.
+  Every link on the page leads to a built page: contact, about,
+  marketing, terms and privacy, in English and Arabic.
+
+### 4km. Redo the hero pictures with real product screens (owner, 16 Dec)
+
+- **Owner**: "they look pretty cheap. what prompt was used?", then
+  "yea" to the lead's plan: real product screens on the windows of
+  the 3D scene, richer light, a prompt that asks for a premium
+  product shot, and the creative director judging against premium
+  references before page use; three picture calls, about 0.21 USD.
+- **Decided**: the three hero pictures are redone that way, once each
+  (one redo at most per slot inside the same sum). The creative
+  director's picture check gains a premium bar: side by side with
+  reference shots, "premium" or "not premium", and "not premium"
+  returns the work whatever else passes.
+
+### 4kn. The owner's own Gemini heroes are the bar (owner, 16 Dec)
+
+- **Owner**: "i meant still the random pictures i shared from gemini
+  look much better."
+- **Decided**: the hero redo (4km) is judged against the owner's four
+  pictures (`docs/references/owner-heroes/`), not only against
+  outside references. The picture model composes a premium object
+  scene in that manner (a glass or metal object carrying floating
+  product cards, light threads, rich light) for Marketing and
+  Insurance Brokers; it no longer copies a grey clay layout. The site
+  stays dark, so the dark pictures (1 and 3) lead. The same three
+  calls (4km) apply.
+
+### 4ko. The owner's R1 picture is the base (owner, 16 Dec)
+
+- **Owner**: ran the lead's R1 prompt in Gemini and shared the result
+  ("thats what i got").
+- **Decided**: that picture (`docs/references/owner-heroes/owner-r1.jpg`)
+  is the base of the English wide hero. The picture model edits it to
+  fix its few text faults and makes the Arabic wide and the phone
+  poster from it, inside the three calls of 4km.
+
+### 4kp. Concept, then prompt, then picture, then design (owner, 16 Dec)
+
+- **Owner**: "then we need to proceed with concepts. once approved,
+  they get converted into image generation prompts. and since they
+  are editable, we use them for the design."
+- **Decided**: the standing way for every website and visual order.
+  (1) Concepts in words, approved. (2) Each becomes a picture prompt;
+  pictures are made from it directly, with no Blender layout first
+  (Blender only when a real object must keep its exact shape). (3)
+  The approved picture is changed by edit prompts, never redrawn
+  from zero. (4) The page is designed around it: words a visitor
+  reads or clicks (headline, buttons, prices, legal lines) are live
+  text in code, not pixels; the picture can be split into layers
+  (background, objects) for depth and motion. The creative director
+  judges each step against the approved concept and the owner's
+  references.
+
+### 4kq. The creative director approves; animation follows (owner, 16 Dec)
+
+- **Owner**: "i dont approve, the creative director. and once the
+  image generation with the edits are done, the animation concepts
+  come in, then they get checked and approved then applied".
+- **Decided**: amends 4kp. The creative director (Gemini 4 Carbon,
+  4kc), not the owner, approves the concept, the pictures and their
+  edits. Then a second round: animation concepts for the approved
+  pictures (how the layers move, scroll and enter), written and shown
+  as short previews, checked by the reviewers and approved by the
+  creative director, then applied to the page. Spend and anything
+  that changes what the public sees at launch still come to the owner
+  (CLAUDE.md).
+
+### 4kr. Google prepay 10 USD; ElevenLabs on Starter (owner, 16 Dec)
+
+- **Owner**: "google api charged to 10 usd"; "eleven labs upgraded to
+  starter package".
+- **Decided**: the Google relay prepay holds 10 USD more for Gemini
+  reviews and Nano Banana pictures, spent only on approved work and
+  logged per job. ElevenLabs is on Starter (the deferred upgrade is
+  done): its commercial licence and instant voice cloning are open
+  to the sound work. A cloned voice still needs a consented reference
+  clip (open with the owner). The service key cannot read the plan
+  (no user_read permission); the plan is taken as the owner states.
+
+### 4ks. The current site-v3 design is retired (owner, 16 Dec)
+
+- **Owner**: "what is the agent building. we already said what is
+  done already is bad".
+- **Decided**: no more work on the current site-v3 look (the live 3D
+  scene, its films and its layout). Kept and carried over: the words
+  already approved (4kj, 4kl), the contact form logic, the terms,
+  privacy, about and marketing text, the link map and the bar checks.
+  The page is designed again by 4kp and 4kq: the hero pictures from
+  the owner's R1 picture (4ko) are approved by the creative director,
+  the page design is built around them, then animation concepts are
+  approved and applied. Only the hero worker runs until then.
+
+### 4kt. As many pictures as the site needs (owner, 16 Dec)
+
+- **Owner**: "not only three. whatever is needed to have the perfect
+  looking website".
+- **Decided**: the picture set covers the whole site, not only the
+  hero: hero (English, Arabic, phone), one picture per section and
+  page where the design calls for one (Marketing, Insurance Brokers,
+  the coming sectors, about, contact), share images, and the layers
+  the animation needs. Each follows 4kp and 4kq (prompt from the
+  approved concept, edits, creative director approves). Spend is
+  drawn from the Google prepay (4kr); the lead holds it to 5 USD for
+  this site and reports every call; more comes back to the owner.
+
+### 4ku. Five concepts, five pictures, then the set (owner, 16 Dec)
+
+- **Owner**: "5 concept = 5 images. once approved, then the
+  generation will depend on where the pictures will be used and how
+  many element is animated".
+- **Decided**: amends 4kt. First, five distinct concepts for the
+  landing page, one hero picture each (the owner's R1 picture counts
+  as one of the five; owner: "the concept is basically for the
+  landing page"). The creative director approves one. Only then is the
+  rest planned: the picture list follows where each picture is used
+  on the page and how many elements move (each moving element gets
+  its own layer, made by edits on the same base so they line up).

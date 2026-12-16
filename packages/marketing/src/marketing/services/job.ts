@@ -66,29 +66,37 @@ async function appendIn(ops: MarketingStoreOps, now: () => string,
   return made.ok ? marketingOk({ event }) : made;
 }
 
+type OpenIn = { client: string; kind: string; title: string;
+  order?: string; by: By };
+
+/** Opens a job inside a transaction the caller holds, so the caller
+ * can write a record that names it in the same transaction. */
+export async function marketingOpenJobIn(tx: MarketingStoreOps,
+  now: () => string, i: OpenIn): A<{ job: MarketingJob }> {
+  const file = await tx.get(i.client, "client-file", i.client);
+  if (!file.ok) return marketingRefuse("no-folder", "no folder yet");
+  const all = await tx.list(i.client, "job");
+  if (!all.ok) return all;
+  const n = all.records.reduce((m, x) => Math.max(m, x.record.n), 0) + 1;
+  const job: MarketingJob = { client: i.client,
+    number: marketingJobNumberShown(file.record.number, n), n,
+    kind: i.kind, title: i.title,
+    ...(i.order ? { order: i.order } : {}), openedBy: i.by,
+    openedAt: now() };
+  const made = await tx.create(i.client, "job", job);
+  if (!made.ok) return made;
+  const ev = await appendIn(tx, now, { client: i.client,
+    job: job.number, by: i.by, kind: "opened",
+    what: `Job opened: ${i.title}` });
+  return ev.ok ? marketingOk({ job }) : ev;
+}
+
 /** Opens a job for a client: the next number under the client's
  * number, and its first history entry. */
-export function marketingOpenJob(env: Env, i: { client: string; kind: string;
-  title: string; order?: string; by: By }):
+export function marketingOpenJob(env: Env, i: OpenIn):
   A<{ job: MarketingJob }> {
-  return env.store.transaction(i.client, async (tx) => {
-    const file = await tx.get(i.client, "client-file", i.client);
-    if (!file.ok) return marketingRefuse("no-folder", "no folder yet");
-    const all = await tx.list(i.client, "job");
-    if (!all.ok) return all;
-    const n = all.records.reduce((m, x) => Math.max(m, x.record.n), 0) + 1;
-    const job: MarketingJob = { client: i.client,
-      number: marketingJobNumberShown(file.record.number, n), n,
-      kind: i.kind, title: i.title,
-      ...(i.order ? { order: i.order } : {}), openedBy: i.by,
-      openedAt: env.now() };
-    const made = await tx.create(i.client, "job", job);
-    if (!made.ok) return made;
-    const ev = await appendIn(tx, env.now, { client: i.client,
-      job: job.number, by: i.by, kind: "opened",
-      what: `Job opened: ${i.title}` });
-    return ev.ok ? marketingOk({ job }) : ev;
-  });
+  return env.store.transaction(i.client,
+    (tx) => marketingOpenJobIn(tx, env.now, i));
 }
 
 /** Writes one event to a job's history. */
