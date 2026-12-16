@@ -5714,3 +5714,6 @@ The owner's words are in
   plan still comes to the owner before generation (4jo). Lesson for
   every website: a concept is shown as pictures, not words (as 4jr
   already decided for clients).
+- **Owner, same day**: website pictures use Nano Banana 3, not GPT
+  Image 2.6, for its editing: refinements are instruction edits of
+  the chosen picture, each counted against the cap.
