@@ -85,3 +85,13 @@ describe("a run past its limit is stopped before the turn", () => {
       state: "done", reason: "finished" });
   });
 });
+
+describe("the price of a Gemini model", () => {
+  it("is the gateway's table, not Claude's top price", () => {
+    expect(priceOf("gemini-4-carbon")).toMatchObject({ input: 4,
+      output: 20 });
+    expect(priceOf("gemini-4-carbon").cacheRead).toBe(0.2);
+    expect(priceOf("gemini-4-carbon").output).toBeLessThan(
+      priceOf("claude-opus-5-5").output);
+  });
+});

@@ -1,0 +1,39 @@
+{
+ "end": {
+  "reason": "finished",
+  "turns": 2,
+  "usage": {
+   "inputTokens": 1369,
+   "outputTokens": 59,
+   "cachedTokens": 0
+  },
+  "costMicros": 6656,
+  "cacheWriteTokens": 0
+ },
+ "events": [
+  {
+   "kind": "turn",
+   "turns": 1,
+   "usage": {
+    "inputTokens": 108,
+    "outputTokens": 13,
+    "cachedTokens": 0
+   },
+   "costMicros": 692
+  },
+  {
+   "kind": "message",
+   "text": "Carved stone channels guide flowing water into two of eight recessed oval basins.\nThe palette features warm sand-colored stone contrasted with clear turquoise water and soft grey shadows.\nThere is no visible text anywhere in the image."
+  },
+  {
+   "kind": "turn",
+   "turns": 2,
+   "usage": {
+    "inputTokens": 1369,
+    "outputTokens": 59,
+    "cachedTokens": 0
+   },
+   "costMicros": 6656
+  }
+ ]
+}

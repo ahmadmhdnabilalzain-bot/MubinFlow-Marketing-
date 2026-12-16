@@ -8,7 +8,7 @@
     "project-manager": "claude-sonnet-5-5",
     "operations-manager": "claude-sonnet-5-5",
     "costing-analyst": "claude-sonnet-5-5",
-    "creative-director": "claude-sonnet-5-5",
+    "creative-director": "gemini-4-carbon",
     "copywriter": "claude-sonnet-5-5",
     "graphic-designer": "claude-opus-5-5",
     "arabic-editor": "claude-sonnet-5-5",
