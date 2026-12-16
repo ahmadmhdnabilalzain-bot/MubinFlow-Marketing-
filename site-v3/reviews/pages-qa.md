@@ -23,3 +23,9 @@ src/source.js changed (no "AI").
   shows the thank-you and posts nothing.
 - The form posts nowhere (see src/contact.js TODO); delivery waits for
   the owner's inbox. The thank-you promises nothing.
+
+## Round 2 (quality reviewer): PASS
+Thank-you hidden at load, errors, ?sector= kept on the language switch,
+email left-to-right, no promise of a reply, no AI wording, no phone, no
+sideways scroll, 14 URLs 200. Notes: kicker clip in a full-page capture
+is the sticky header, not a viewport fault.
