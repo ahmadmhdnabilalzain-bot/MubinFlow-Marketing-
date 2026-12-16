@@ -24,7 +24,8 @@ const join = (v) => Array.isArray(v) ? v.map(join) : v && typeof v ===
 const fixture = (id) => join(JSON.parse(fs.readFileSync(path.join(root,
   `packages/contract/tests/fixtures/marketing/${id}.json`), 'utf8')));
 const rec = (artifact, o = {}) => ({ artifact, role: 'creative-director',
-  kind: 'sign-off', orderFileVersion: 1, points: [], costUsd: 0, ...o });
+  kind: 'sign-off', orderFileVersion: 1, points: [], costUsd: 0,
+  reviewFile: 'lab/gaps/U03/review.md', ...o });
 
 function run(label, record, doc) {
   const rf = path.join(tmp, 'rec.json');
@@ -46,7 +47,9 @@ function pick(label) {
   console.log(`## ${label}\n${r.stdout.trim()}${r.stderr.trim()}\n`);
 }
 const init = (signed, job = 'client') => console.log(spawnSync('node', [tool,
-  'init', order, '--signed', signed.join(','), '--job', job],
+  'init', order, '--signed', signed.join(','), '--job', job, '--read',
+  'lab/visual-flow/business-read.md', '--read-by', 'strategist',
+  '--read-signed-by', 'creative-director'],
 { encoding: 'utf8' }).stdout.trim() + '\n');
 
 // ---- A: the real case, MubinFlow's landing page ----

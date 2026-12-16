@@ -33,7 +33,25 @@
     "returns": "integer: how many times the work went back to the maker",
     "decidedBy": "string or null: signer, signer-lead or owner",
     "done": "boolean: true only when no blocking point is open",
-    "orderFileVersion": "integer from 1: the order file version read"
+    "orderFileVersion": "integer from 1: the order file version read",
+    "businessRead": [
+      "object or absent: file, version,",
+      "writtenBy, signedBy (4jz)"
+    ],
+    "recommendation": "string or absent: a creative recommendation (4ka)",
+    "recommendedBy": "string: the agent id that gave it, never the lead (4ka)",
+    "judgement": [
+      "string or absent: route, picture, render, film,",
+      "sound, web (4kc)"
+    ],
+    "reviewFile": "string: the gemini-review file of a judgement (4kc)",
+    "patches": "list: each patch round {round, what}, logged (4it)",
+    "patchFlagged": "boolean: true once there are more than two patches (4it)",
+    "ownerQuestions": "list of {text, kind} sent to the owner (4ik)",
+    "flaggedQuestions": [
+      "list of {text, kind} refused as a copy or",
+      "design choice (4ik)"
+    ]
   },
   "verdicts": [
     "approved",
@@ -75,5 +93,14 @@
       "signer-lead",
       "owner"
     ]
+  },
+  "gates": {
+    "note": "Code holds gates only (LEDGER 4le); tools/flow-gates.test.mjs",
+    "4kh": "orderFileProblems",
+    "4jz": "businessReadProblems",
+    "4kc": "judgementProblems",
+    "4ka": "recommendProblems",
+    "4it": "patchProblems, limit 2",
+    "4ik": "ownerQuestionProblems"
   }
 }

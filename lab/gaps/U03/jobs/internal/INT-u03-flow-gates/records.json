@@ -1,0 +1,20 @@
+[
+  {
+    "artifact": "website-concept",
+    "role": "creative-director",
+    "kind": "review",
+    "model": "gemini-4-carbon",
+    "judgement": "route",
+    "reviewFile": "lab/gaps/U03/review.md",
+    "recommendation": "Route 1",
+    "recommendedBy": "creative-director",
+    "points": [],
+    "orderFileVersion": 3,
+    "businessRead": {
+      "file": "lab/gaps/U03/business-read.md",
+      "version": 2,
+      "writtenBy": "strategist",
+      "signedBy": "creative-director"
+    }
+  }
+]
