@@ -86,7 +86,7 @@ describe("the studio picture fallback", () => {
   const route = (need: string) => marketingMakeRoute(
     MARKETING_MAKE_ROUTES, "picture", need);
   it("is the fallback of site imagery, not its first route", () => {
-    expect(route("site-imagery")).toMatchObject({ provider: "openai",
+    expect(route("site-imagery")).toMatchObject({ provider: "google",
       fallback: { provider: "runpod", model: "z-image-turbo" } });
   });
   it("leaves every other need on its own row", () => {
