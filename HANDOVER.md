@@ -75,6 +75,9 @@ Then do section B at once. Do not ask the owner anything these answer.
   Setup is off (`STUDIO_ALLOW_SETUP` removed), timeout 600 s. The
   ceiling `runpodStudioSecondsPerImage` is host config: use 8.
   Runpod balance read 8.76 USD on 16 Dec. PR #44 merged (d03ba660).
+- 16 Dec 11:04Z: the site-v3 worker started (Sonnet, session
+  `session_013JoX2dmMfRiwFnzu16TUBH`, branch `claude/site-v3`). Its
+  first stop is CONCEPT.md for the owner.
 
 ### B. First task: the site build (start it now)
 
