@@ -5966,3 +5966,17 @@ The owner's words are in
   (background, objects) for depth and motion. The creative director
   judges each step against the approved concept and the owner's
   references.
+
+### 4kq. The creative director approves; animation comes after pictures (owner, 16 Dec)
+
+- **Owner**: "i dont approve, the creative director. and once the
+  image generation with the edits are done, the animation concepts
+  come in, then they get checked and approved then applied".
+- **Decided**: amends 4kp. The creative director (Gemini 4 Carbon,
+  4kc), not the owner, approves the concept, the pictures and their
+  edits. Then a second round: animation concepts for the approved
+  pictures (how the layers move, scroll and enter), written and shown
+  as short previews, checked by the reviewers and approved by the
+  creative director, then applied to the page. Spend and anything
+  that changes what the public sees at launch still come to the owner
+  (CLAUDE.md).
