@@ -127,7 +127,7 @@ with the fault: TESTS FAIL
 Tests  1 failed | 38 passed (39)
 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
 FAIL  tests/marketing/council.test.ts > the website knowledge core > is never accepted by the record when a seat lacks the core
-fault removed: STILL FAILING
+fault removed: TESTS PASS
 
 ## F16-record-accepts-no-guide-read
 file: packages/contract/src/marketing-council.ts
