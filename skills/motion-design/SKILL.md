@@ -141,27 +141,20 @@ Judgement (read these first, in this order on a new job):
 
 Craft, once an idea is chosen:
 - [Method](method.md): read for the five layers and their order.
-- [Kinetic type method](method-type.md): read to time and lay out
-  type beats.
+- [Kinetic type method](method-type.md): read to time and lay out type beats.
 - [Routes and faults](method-routes-and-faults.md): read to pick a
   route and trace a fault to its layer.
 - [Arabic and Gulf motion](method-arabic-and-gulf.md): read for
   right-to-left motion and Arabic type.
 - [Principles as numbers](principles-as-numbers.md): read for
   frames, ladders and step sizes.
-- [Easing and springs](easing-and-springs.md): read to choose a
-  curve.
-- [Choreography](choreography.md): read when more than one thing
-  moves.
+- [Easing and springs](easing-and-springs.md): read to choose a curve.
+- [Choreography](choreography.md): read when more than one thing moves.
 - [Kinetic typography](kinetic-type.md): read when type moves.
-- [Type-led pieces](type-led-pieces.md): read when words are the
-  hero.
-- [Logo reveals and stings](logo-reveals.md): read when a mark
-  appears.
-- [Animated data](animated-data.md): read when a chart or counter
-  moves.
-- [Callouts](callouts-and-highlights.md): read when pointing at a
-  part.
+- [Type-led pieces](type-led-pieces.md): read when words are the hero.
+- [Logo reveals and stings](logo-reveals.md): read when a mark appears.
+- [Animated data](animated-data.md): read when a chart or counter moves.
+- [Callouts](callouts-and-highlights.md): read when pointing at a part.
 - [Interface animation](interface-animation.md): read for
   walkthroughs.
 - [Device frames](device-frames.md): read when a screen sits in a
@@ -177,6 +170,13 @@ Craft, once an idea is chosen:
 - [Transitions](transitions.md): read when joining scenes.
 - [Templates and systems](templates-and-systems.md): read for
   tokens and reusable motion.
+- [Shot recipes](recipes.md): read to pick a worked recipe by job.
+- [Hook and product recipes](recipes-hook-product.md): read for the
+  first seconds and a product shown.
+- [Proof, list and offer recipes](recipes-proof-list-offer.md): read
+  for a figure, a list, a price or an offer.
+- [Join, end and Arabic recipes](recipes-transition-end-arabic.md):
+  read for a transition, the last card or Arabic type.
 - [Code or generation](code-or-generation.md): read when a shot
   could be drawn in code or generated.
 - [Reduced motion and Lottie weight](reduced-motion-and-lottie-weight.md):
@@ -238,8 +238,8 @@ After the piece exists:
   [scroll-1](catalogue/scroll-1.md), [scroll-2](catalogue/scroll-2.md),
   [scroll-3](catalogue/scroll-3.md), [type-1](catalogue/type-1.md),
   [type-2](catalogue/type-2.md), [3d-1](catalogue/canvas-and-3d-1.md),
-  [3d-2](catalogue/canvas-and-3d-2.md),
-  [video-1](catalogue/video-1.md), [video-2](catalogue/video-2.md),
+  [3d-2](catalogue/canvas-and-3d-2.md), [video-1](catalogue/video-1.md),
+  [video-2](catalogue/video-2.md),
   [vendor-reads](catalogue/vendor-reads.md): browser support, by kind.
 
 Pointed to, never restated: title timing and Arabic lettering

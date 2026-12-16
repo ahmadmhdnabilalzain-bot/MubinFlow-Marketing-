@@ -1532,3 +1532,17 @@ pages refused automated access; every Adobe fact is tagged
 - retrieved: 2026-12-14
 - tier: P
 - supports: linear() and animation-timing-function widely available
+
+## S17818
+- title: Shot recipe libraries (idea sources: video-shotcraft, Apache-2.0;
+  cinetic, MIT)
+- publisher: github.com/Vincentwei1021/video-shotcraft and
+  github.com/Leonxlnx/cinetic
+- url: https://github.com/Vincentwei1021/video-shotcraft
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: X
+- supports: only the idea of a library of named shot recipes picked by job;
+  `[unverified]` the repositories were not readable from the build
+  container, so no wording, number or code of theirs is used; every recipe
+  is written for this studio from its own components
