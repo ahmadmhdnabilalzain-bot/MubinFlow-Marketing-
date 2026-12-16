@@ -79,3 +79,7 @@ fault is removed, and the same tests run again and must pass.
 - with the fault: exit 1, # pass 5 | # fail 1
   - website-launch needs the hosting record, approval, live check
 - fault removed: exit 0, # pass 6 | # fail 0
+
+## a job with no domain or host launches
+- file: `packages/marketing/src/marketing/services/job-launch-gate.ts`
+- with the fault (none-yet check removed): the none-yet test failed (1 failed); fault removed: 17 passed

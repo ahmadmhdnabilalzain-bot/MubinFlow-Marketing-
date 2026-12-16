@@ -14,8 +14,13 @@ type Ops = MarketingStoreOps;
 
 async function hosting(s: Ops, c: string, job: string) {
   const r = await s.get(c, "job-hosting", job);
-  return r.ok ? [] : ["no hosting record: where the site is hosted, "
+  if (!r.ok) return ["no hosting record: where the site is hosted, "
     + "its registrar and who holds its DNS"];
+  if (r.record.host === "none-yet" || !r.record.domain) {
+    return ["no domain and host recorded yet: the client buys them and "
+      + "we record them before launch"];
+  }
+  return [];
 }
 
 async function buildVersion(s: Ops, c: string, job: string):

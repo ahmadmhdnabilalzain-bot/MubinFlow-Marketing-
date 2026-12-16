@@ -7,7 +7,7 @@
 import { HOSTS, HOST_PURPOSE, type HostType } from "./hosts";
 
 export const HOST_ANSWERS = ["cloudflare", "uae-registrar", "godaddy",
-  "cpanel", "other"] as const;
+  "cpanel", "other", "none-yet"] as const;
 export type HostAnswer = (typeof HOST_ANSWERS)[number];
 export const DNS_HOLDERS = ["cloudflare", "godaddy", "uae-registrar",
   "host", "unknown"] as const;
@@ -35,6 +35,8 @@ export type ConnectPath = {
   dns: DnsPath; asks: Ask[];
   /** True when no adapter fits: DNS records are all we can set. */
   fallback: boolean; notes: string[];
+  /** The client buys a domain and host themselves; we never buy. */
+  clientBuys: boolean; clientSteps: string[];
 };
 
 const FILE_HOST: Record<HostAnswer, HostType | null> = {
@@ -42,6 +44,7 @@ const FILE_HOST: Record<HostAnswer, HostType | null> = {
   // [unverified] shared hosting at these two is cPanel or an FTP
   // account; the probe (adapter.probe) confirms before anything is set.
   godaddy: "cpanel", "uae-registrar": "sftp", other: null,
+  "none-yet": null,
 };
 
 const GODADDY_ASK: Ask = {
@@ -70,8 +73,27 @@ const RECORDS_ASK: Ask = {
   fields: [], where: "your registrar's DNS settings",
   via: "client-hand" };
 
+const BUY_STEPS = [
+  "Choose a domain name and a host; we recommend options in the chat.",
+  "Buy the domain and the hosting yourself, in your own account.",
+  "Tell us the domain and the host, then give access as asked.",
+  "We never buy anything for you and never hold your payment."];
+
+/** No domain or host yet (LEDGER 4lo): the client buys; we give the
+ * steps. Spending by us is the owner's decision, so none is coded. */
+function noneYet(h: HostingAnswer): ConnectPath {
+  return { host: h.host, hostType: null, dns: dnsPath(h),
+    asks: [{ what: "a domain and a host that you buy yourself",
+      fields: [], where: "your chosen registrar and host",
+      via: "client-hand" }],
+    fallback: true, clientBuys: true, clientSteps: BUY_STEPS,
+    notes: ["the site cannot launch until a domain and host are "
+      + "recorded"] };
+}
+
 /** The connect path for one hosting answer; a pure choice, no call. */
 export function connectPath(h: HostingAnswer): ConnectPath {
+  if (h.host === "none-yet") return noneYet(h);
   const hostType = FILE_HOST[h.host];
   const dns = dnsPath(h);
   const asks: Ask[] = [];
@@ -89,5 +111,5 @@ export function connectPath(h: HostingAnswer): ConnectPath {
       + "check that they resolve");
   }
   return { host: h.host, hostType, dns, asks, notes,
-    fallback: hostType === null };
+    fallback: hostType === null, clientBuys: false, clientSteps: [] };
 }

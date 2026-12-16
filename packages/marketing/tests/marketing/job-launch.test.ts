@@ -47,6 +47,7 @@ async function build(w: W, version: number) {
 }
 const hosting = (w: W) => marketingRecordHosting(w.env, { client: C,
   jobNumber: w.job, host: "cpanel", registrar: "A UAE registrar",
+  domain: "rimal.example",
   dnsHolder: "uae-registrar", at: w.now(), by: agent });
 const approve = (w: W, version: number) => marketingFinalApproval(w.env,
   client, { client: C, jobNumber: w.job, version, at: w.now(),
@@ -119,6 +120,21 @@ describe("the launch does not close", () => {
   });
 });
 
+describe("a client with no domain or host yet", () => {
+  const none = (w: W) => marketingRecordHosting(w.env, { client: C,
+    jobNumber: w.job, host: "none-yet", registrar: "none",
+    dnsHolder: "unknown", at: w.now(), by: agent });
+  it("cannot reach launch until a domain and host are recorded",
+    async () => {
+      const w = await world();
+      await build(w, V1); await none(w); await approve(w, V1);
+      await live(w, V1);
+      expect(await reason(w)).toContain("no domain and host recorded");
+      await hosting(w);
+      expect((await close(w)).ok).toBe(true);
+    });
+});
+
 describe("the launch closes", () => {
   it("when all four hold, and then the job may close", async () => {
     const w = await world();
@@ -188,7 +204,7 @@ describe("what is recorded is checked", () => {
       done: true });
     expect(r).toMatchObject({ ok: false, code: "invalid-record" });
   });
-  it("the host answer is one of the five", async () => {
+  it("the host answer is one of the six", async () => {
     const w = await world();
     const r = await w.store.create(C, "job-hosting", { client: C,
       jobNumber: w.job, host: "godaddy-shared", registrar: "x",

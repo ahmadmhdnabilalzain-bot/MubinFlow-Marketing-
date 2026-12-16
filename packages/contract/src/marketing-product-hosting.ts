@@ -12,7 +12,7 @@ import { MarketingJobBy, MarketingJobNumber }
 
 /** Where the client says the site is hosted. */
 export const MARKETING_HOST_ANSWERS = ["cloudflare", "uae-registrar",
-  "godaddy", "cpanel", "other"] as const;
+  "godaddy", "cpanel", "other", "none-yet"] as const;
 export const MarketingHostAnswer = z.enum(MARKETING_HOST_ANSWERS);
 export type MarketingHostAnswer = z.infer<typeof MarketingHostAnswer>;
 
@@ -33,6 +33,8 @@ export const MarketingJobHosting = z.strictObject({
   jobNumber: MarketingJobNumber,
   host: MarketingHostAnswer,
   registrar: text(1, 120),
+  /** The client's domain; absent while the host is `none-yet`. */
+  domain: text(3, 253).optional(),
   dnsHolder: MarketingDnsHolder,
   at: Timestamp,
   by: MarketingJobBy,

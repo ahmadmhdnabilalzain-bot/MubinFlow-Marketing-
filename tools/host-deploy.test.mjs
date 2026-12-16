@@ -64,5 +64,5 @@ test('the host answers are the same in the contract and in connect', () => {
     list(s, 'HOST_ANSWERS'));
   assert.deepEqual(list(c, 'MARKETING_DNS_HOLDERS'),
     list(s, 'DNS_HOLDERS'));
-  assert.equal(list(s, 'HOST_ANSWERS').length, 5);
+  assert.equal(list(s, "HOST_ANSWERS").length, 6);
 });

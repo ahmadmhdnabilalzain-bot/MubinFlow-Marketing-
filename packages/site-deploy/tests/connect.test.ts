@@ -44,6 +44,13 @@ describe("the connect path of each answer", () => {
     expect(p.hostType).toBeNull();
     expect(p.asks.every((a) => a.via === "client-hand")).toBe(true);
   });
+  it("none yet: the client buys, we give steps and never buy", () => {
+    const p = connectPath(ans({ host: "none-yet" }));
+    expect(p.clientBuys).toBe(true);
+    expect(p.clientSteps.join(" ")).toContain("never buy");
+    expect(p.asks.every((a) => a.via === "client-hand")).toBe(true);
+    expect(p.hostType).toBeNull();
+  });
   it("never asks for more than the path needs", () => {
     for (const host of HOST_ANSWERS) for (const dnsHolder of DNS_HOLDERS) {
       const p = connectPath(ans({ host, dnsHolder }));
