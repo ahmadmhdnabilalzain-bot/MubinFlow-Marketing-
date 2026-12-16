@@ -5648,6 +5648,11 @@ The owner's words are in
   product already has are reused; the missing ones are built after
   site-v3 proves the web developer agent. The service stays
   unavailable to clients until then.
+- **Owner, later**: the order is the test, then the agent rebuilds
+  the owner's site, then this journey is built exactly as described;
+  the owner connects Stripe and gives the payment details then.
+- **Decided**: the journey is built to 4jq as written, in that
+  order; Stripe is the first payment route for the website proposal.
 
 ### 4jr. Website options as AI picture mockups (owner, 16 Dec)
 
