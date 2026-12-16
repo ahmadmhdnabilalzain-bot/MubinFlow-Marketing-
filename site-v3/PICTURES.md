@@ -1,168 +1,207 @@
-# Picture plan (owner approved the four concepts, LEDGER 4jy)
+# Picture plan, round 1 of art (after the business read, LEDGER 4jz)
 
 Nothing is generated until the lead says go. Model: Nano Banana 3 through
 mf-gemini-relay. Every model call counts against the cap of 25 (4jm).
 
+## Business read: MubinFlow
+
+- Category: B2B software and AI platform for UAE businesses. Not an agency,
+  not a brand, not a luxury object: a technology company that ships software.
+- What is sold: AI agent modules, one system per UAE sector. Live today:
+  Marketing (AI specialists make posts, ads, logos, websites and SEO and GEO
+  content; the client approves every piece) and Insurance Brokers (client
+  records, renewal reminders, quotations from several insurers, premiums,
+  commissions, claims). Six more sectors are coming and carry a name only
+  (source.js, the client README).
+- To whom: owners and managers of UAE businesses, first on a phone, in Arabic
+  or English; today insurance brokers and any business that needs marketing
+  work done.
+- How money is made: not supplied by the client and not in the brief, so not
+  stated here and never invented. The two actions the page can sell are Start
+  (Marketing) and Book a demo (Insurance Brokers); where a price ever appears
+  it is plain AED with no VAT line.
+- How leaders present themselves (pack: skills/taste/library/websites,
+  content-software.md, rasa-mantle.md, airtix.md, cat-labs.md; read for
+  judgement only): the product is the hero, shown as itself and in use; the
+  diagram or interface is the picture; one clear claim a screen; evidence
+  beside the promise; calm dark or light ground; the AI is shown doing a task,
+  never as a glowing brain or a robot.
+- What the hero must make true: this is a serious technology company; its AI
+  agents do real work in the two live products; it is one platform with a
+  system for each UAE sector, and more are on the way.
+- What would look wrong: abstract decoration that says nothing about software
+  (round 0 made this error: rings and a thread read as a jewellery or lighting
+  brand); gold on black as luxury; people or faces; invented figures, ratings
+  or compliance marks; the stock UAE skyline; lettering the model must spell;
+  any claim of the smartest or the best.
+
+Round 0 (made, kept for the record): A1 to A4, concept-ring pictures, in
+site-v3/concepts/a1.jpg to a4.jpg; cost 0.2207 USD for 4 calls. Their
+prompts are in git (commit 8fa75d06). They count in the cap.
+
 ## Output form and cost
 
-- Cost (lead, maker benchmark page): the 2K tier is 0.0504 USD a picture plus
-  a small input allowance. A is about 0.21 USD.
-- Each concept is asked for whole, one call each, 2048 by 1152. Layers (PNG
-  layers, panels also as layered SVG) come when the adapter can send them.
-  Page text stays real HTML; the art holds no lettering.
+- Cost per picture (lead, maker benchmark page): the 2K tier is 0.0504 USD
+  plus a small input allowance (real cost in round 0: about 0.055 USD).
+- Each route is asked for whole, one call each, 16:9 at the 2K tier (2048 by
+  1152 asked; the model returns 2720 by 1530). Layers come when the adapter
+  can send them. Page text stays real HTML; the art holds no lettering.
 - Refinements are instruction edits of the chosen picture (keep the rest,
   change one part). Each edit counts as a picture.
 
-## A. Four concept pictures
+## Four routes (skills/creative-director/frameworks/concept-routes.md)
 
-The two live products are shown only by what the client's lines say they do.
-Marketing makes posts, ads, logos, websites and search content. Insurance
-Brokers holds client records, renewal reminders, quotations from several
-insurers, premiums, commissions and claims. Coming-soon stations show nothing
-of their sector.
+Each route differs from the others on at least two levers: role of the
+product, feeling sought, device, format world.
 
-Pack pages: library/craft/art-ordering.md, library/craft/gpu-studio.md,
-frameworks/makers-picture-nano-banana.md (generation-specialist).
+### R1: The product is the hero
 
-### A1: prompt, verbatim
+Central idea: Show the real working surface of the two live products, with an
+AI agent visibly at work.
+Role of product: hero. Feeling: confidence. Device: demonstration. World: a
+software product page.
+Why it fits: the leaders put the product on screen; it answers 'is this real
+software'. Kill test: a visitor says what each screen does in five seconds.
+Risk: screens read as generic dashboards; keep them to the two products'
+actual jobs.
 
-> Wide 16:9 picture, 2048 by 1152. One continuous thread of warm yellow light
-> (colour close to #f5d442) travels across the picture and passes through
-> eight round ring-shaped stations set in a row, receding in depth. The first
-> two stations are lit and warm. The other six are dark, switched off, cool
-> charcoal with a plain matte surface. The ground is a clean dark ink-blue
-> (close to #10151c), with soft off-white (close to #f4f6f8) only as small
-> highlights. Every panel and surface is made of plain blank shapes. Style A,
-> night studio, photographic. Brushed dark steel rings with a clear coat, a
-> glass bead on the thread, soft contact shadows on a matte black floor, a low
-> warm key light and a cool rim light, shallow depth of field, fine film
-> grain. The two lit stations each hold a floating flat glass panel facing the
-> viewer. The first panel shows a grid of small blank rounded post cards, a
-> banner shape and a plain website page outline. The second panel shows rows
-> of blank list lines, a calendar-like block, three side-by-side quote cards
-> of unequal height and a small shield outline. No people and no lettering
-> anywhere.
+Prompt, verbatim (R1):
+> Wide 16:9 picture, 2048 by 1152. A dark ink-blue ground (close to #10151c)
+> and two large product screens floating at a slight angle in a clean studio.
+> The left screen is the Marketing workspace: a grid of blank post cards, a
+> banner shape, a website page outline and a queue of drafts, each with a
+> plain tick-mark control for approval. The right screen is the Insurance
+> Brokers workspace: a client record list of blank rows, a renewal calendar
+> block, three side-by-side insurer quotation cards of unequal height and a
+> claims column. A small round agent marker, a soft warm yellow dot (close to
+> #f5d442) with a thin trail, moves between the cards on the left screen,
+> completing work. Six smaller dark panels in a row behind, matte charcoal and
+> switched off. Every surface is made of plain blank bars and shapes. Soft
+> off-white (close to #f4f6f8) highlights. Matte surfaces, crisp edges, a calm
+> studio light. No people and no lettering anywhere.
 
-Asked whole for now. When the adapter can send layers: background, thread,
-stations, panels as PNG layers, and the panels also as layered SVG.
+### R2: The AI team
 
-### A2: prompt, verbatim
+Central idea: A network of agents passing work along, with the two live
+products as busy hubs.
+Role of product: the team behind it. Feeling: curiosity and pride. Device:
+mechanism. World: a system diagram made physical.
+Why it fits: the Marketing line is about AI specialists; the platform is
+agents. Kill test: a visitor says 'the agents do the work, I approve'. Risk:
+reads as a generic network graphic; the two hubs and the six dim nodes keep it
+specific.
 
-> Wide 16:9 picture, 2048 by 1152. One continuous thread of warm yellow light
-> (colour close to #f5d442) travels across the picture and passes through
-> eight round ring-shaped stations set in a row, receding in depth. The first
-> two stations are lit and warm. The other six are dark, switched off, cool
-> charcoal with a plain matte surface. The ground is a clean dark ink-blue
-> (close to #10151c), with soft off-white (close to #f4f6f8) only as small
-> highlights. Every panel and surface is made of plain blank shapes. Style B,
-> editorial paper and light. A matte paper-textured dark scene with large soft
-> shadows. The rings are thick folded off-white card with clean edges, and the
-> thread is a thin glowing wire. The two lit stations carry layered paper-cut
-> panels in yellow, ink and off-white. The first panel is a set of stacked
-> post-card shapes, a speech-bubble shape and a browser-frame outline. The
-> second is a stack of file-folder tabs, a renewal clock face with plain ticks
-> and a row of three comparison sheets. No people and no lettering anywhere.
+Prompt, verbatim (R2):
+> Wide 16:9 picture, 2048 by 1152. A deep ink-blue ground (close to #10151c)
+> holding a three-dimensional network of small rounded agent nodes joined by
+> fine warm yellow lines (close to #f5d442), seen from a slightly raised
+> angle. Two large hubs glow warm and busy, each ringed by many small nodes
+> passing small blank cards along the lines: the first hub's cards are
+> post-card shapes and a banner shape, the second hub's cards are folder tabs,
+> a calendar block and a shield outline. Six more hubs stand dark and quiet in
+> the distance, matte cool charcoal, with a few idle nodes. Soft depth of
+> field, fine grain, off-white (close to #f4f6f8) only as small highlights. No
+> people and no lettering anywhere.
 
-Asked whole for now. When the adapter can send layers: background, thread,
-stations, panels as PNG layers, and the panels also as layered SVG.
+### R3: The owner's city
 
-### A3: prompt, verbatim
+Central idea: A UAE business owner's world: the city at night from above, two
+districts alive, the rest waiting.
+Role of product: the light in the city. Feeling: belonging. Device: story of a
+place. World: an aerial night view.
+Why it fits: the client sells to UAE businesses by sector; each district is a
+sector. Kill test: a visitor says 'a system for each part of my city'. Risk:
+the skyline cliché; use a top-down grid of blocks and roads, with no tower
+silhouette.
 
-> Wide 16:9 picture, 2048 by 1152. One continuous thread of warm yellow light
-> (colour close to #f5d442) travels across the picture and passes through
-> eight round ring-shaped stations set in a row, receding in depth. The first
-> two stations are lit and warm. The other six are dark, switched off, cool
-> charcoal with a plain matte surface. The ground is a clean dark ink-blue
-> (close to #10151c), with soft off-white (close to #f4f6f8) only as small
-> highlights. Every panel and surface is made of plain blank shapes. Style C,
-> architectural and quiet. A vast dark hall seen from low and wide in
-> symmetrical perspective, with a polished black stone floor that holds a long
-> reflection of the thread. The rings stand like tall gates. Colour comes only
-> from the yellow thread and the two lit gates, with soft haze and volumetric
-> light. Each lit gate frames a tall translucent panel. The first panel is an
-> abstract layout of image tiles and a plain video frame shape. The second is
-> columns of blank ledger rows and a stack of document sheets. No people and
-> no lettering anywhere.
+Prompt, verbatim (R3):
+> Wide 16:9 picture, 2048 by 1152. An aerial top-down view of a night city
+> seen as a map of blocks, roads and a waterfront, in deep ink-blue (close to
+> #10151c). Eight districts are set out as rounded plots. Two districts are
+> alive: warm yellow light (close to #f5d442) runs along their roads and
+> across their rooftops as fine glowing lines, and each holds a small floating
+> translucent panel, the first with blank post cards and a banner shape, the
+> second with blank list rows, a calendar block and a shield outline. The
+> other six districts are dark, matte, quietly waiting, with a faint cool
+> outline only. A single thin yellow route joins all eight. Gentle haze, soft
+> off-white (close to #f4f6f8) highlights on the water. No people and no
+> lettering anywhere.
 
-Asked whole for now. When the adapter can send layers: background, thread,
-stations, panels as PNG layers, and the panels also as layered SVG.
+### R4: One crafted object
 
-### A4: prompt, verbatim
+Central idea: A precise modular cabinet of eight compartments, two open and
+working.
+Role of product: the object itself. Feeling: pride in craft. Device: ritual of
+opening. World: a studio product shot.
+Why it fits: the family idea in one object; an eight-compartment cabinet says
+one platform, many sectors. Kill test: a visitor says 'eight modules, two
+open'. Risk: reads as furniture or jewellery; the glowing open compartments
+must show software, not objects.
 
-> Wide 16:9 picture, 2048 by 1152. One continuous thread of warm yellow light
-> (colour close to #f5d442) travels across the picture and passes through
-> eight round ring-shaped stations set in a row, receding in depth. The first
-> two stations are lit and warm. The other six are dark, switched off, cool
-> charcoal with a plain matte surface. The ground is a clean dark ink-blue
-> (close to #10151c), with soft off-white (close to #f4f6f8) only as small
-> highlights. Every panel and surface is made of plain blank shapes. Style D,
-> abstract data-sculpture. Matte ceramic-white and ink rings on a gradient ink
-> background, geometric and precise, like a scientific instrument. The thread
-> splits into fine parallel filaments near the first two stations and gathers
-> again. The lit stations show solid panels made of simple geometric blocks.
-> The first panel uses circles, squares and a bar of blocks that suggest
-> posts, ads and a logo mark. The second uses a ladder of blocks that suggests
-> records, renewals and claims. No people and no lettering anywhere.
+Prompt, verbatim (R4):
+> Wide 16:9 picture, 2048 by 1152. A single precise modular cabinet in matte
+> dark metal with a satin edge, set on a clean ink-blue studio floor (close to
+> #10151c), seen from slightly above and to the side. Eight square
+> compartments in two rows of four. Two compartments stand open and glow warm
+> yellow (close to #f5d442) from inside; each reveals a small flat screen of
+> plain blank shapes, the first a grid of post cards with a banner shape, the
+> second list rows with a calendar block and a shield outline. The other six
+> compartments are closed, matte and dark, each with a single thin satin
+> handle. Soft studio key light, a cool rim light, a gentle contact shadow,
+> off-white (close to #f4f6f8) highlights on the edges. No people and no
+> lettering anywhere.
 
-Asked whole for now. When the adapter can send layers: background, thread,
-stations, panels as PNG layers, and the panels also as layered SVG.
+Accept rows for each of R1 to R4 (the reviewer looks for these):
+1. It reads as software and AI at work for a business, in five seconds.
+2. Two live parts and six waiting ones are plain at a glance.
+3. Both live panels show their product's job and nothing else.
+4. No figure of a person, no lettering, no numerals; palette is the ink
+   ground and yellow.
 
-### Accept rows for each of A1 to A4 (the reviewer looks for these)
+## B. After the owner picks one route
 
-1. Eight stations on one thread, two lit and six dark, readable at a glance.
-2. Both lit panels show their product's job and nothing else, with blank
-   shapes only.
-3. No lettering, no figures of people, no numerals anywhere in the picture.
-4. The ink ground and yellow thread match the palette; the look fits its style
-   line.
+Order (LEDGER 4jx): (B) the chosen look is built in Blender (station glb
+or the route's own parts) with a real camera and clay materials; (C)
+scene-kit passes are rendered free on the GPU studio with renderScene:
+beauty, depth, normal and object-mask passes; (D) Nano Banana 3 makes the
+final hero and the poster from the passes, with the chosen route as the
+style reference.
 
-## B. After the owner picks one look
-
-Order (LEDGER 4jx): (B) the chosen look is built in Blender as the
-station glb with a real camera and clay materials; (C) scene-kit passes
-are rendered free on the GPU studio with renderScene: beauty, depth,
-normal and object-mask passes of the hero camera; (D) Nano Banana 3
-makes the final hero and the poster from the passes, with the chosen
-concept as the style reference.
-
-| Slot | Size | References given | Prompt |
+| Slot | Size | References | Prompt |
 | --- | --- | --- | --- |
-| B1 hero, desktop EN | 2560x1440 | chosen concept (style), beauty pass, depth
-pass | Finish this render as the chosen concept. Keep the camera, the eight
-stations, the panels and the thread exactly where the passes place them.
-Richer material and light, fine grain. No people and no lettering anywhere. |
-| B3 poster, phone EN | 1152x2048 (9:16) | chosen concept, phone beauty pass |
-Finish this vertical render as the chosen concept. One lit station large in
-the upper third, the thread running down the picture. No people and no
-lettering anywhere. |
+| B1 hero, desktop | 2560x1440 | chosen route (style), beauty pass, depth pass
+| Finish this render as the chosen route. Keep the camera, the eight parts,
+the panels and the lines exactly where the passes place them. Richer material
+and light, fine grain. No people and no lettering anywhere. |
+| B3 poster, phone | 1152x2048 | chosen route, phone beauty pass | Finish this
+vertical render as the chosen route. One lit part large in the upper third,
+the yellow line running down the picture. No people and no lettering anywhere.
+|
 
-The Arabic hero and poster are the English ones mirrored (the art
-holds no lettering). A separate Arabic call is made only if a mirrored
-picture fails review. Each B slot may be redone once (two attempts).
+The Arabic hero and poster are the English ones mirrored (the art holds
+no lettering). A separate Arabic call is made only if a mirrored picture
+fails review. Each B slot may be redone once (two attempts).
 
 ## Count against the cap of 25
 
-- A: 4 calls, one attempt each.
-- Spare for owner-requested redo or edit of A: 4.
+- Round 0 (made): 4 calls.
+- Round 1 routes R1 to R4: 4 calls, one attempt each.
+- Spare for an edit or redo of the chosen route: 4.
 - B: 2 slots, at most 4 calls with one redo each.
-- Total at most 12 of 25.
+- Total at most 16 of 25.
 
 ## Plan review (skills/generation-specialist/checklists/plan-review.md)
 
-- Coverage: the owner's four concepts and two final slots are all served;
-  no asset serves nothing. PASS.
-- Each asset: model named (Nano Banana 3, 2K tier, mf-gemini-relay);
-  no words on screen, nothing to place; accept rows are four each and
-  checkable by looking; attempts 1 (A) and at most 2 (B); no person
-  shown, so no consent id is needed. PASS.
-- Reference roles: B takes passes (layout, camera) and the chosen
-  concept (style only); nothing else. PASS.
-- The whole: first wave has no dependency; B waits on the pick, the
-  Blender build and the passes; the fall-back for a failed B is the
-  captured poster of the live scene. PASS.
-- Money: A about 0.21 USD plus allowance; the total is the worst case
-  of 12 calls, about 0.61 USD plus allowance, inside the cap of 25.
-  PASS (cost basis: the lead's figure above, dated 2026-12-11).
+- Business read written first (LEDGER 4jz): done above. PASS.
+- Coverage: the four routes serve the lead's brief; no asset serves
+  nothing. PASS.
+- Each asset: Nano Banana 3, 2K tier, relay; prompts positive with one
+  closing line; no lettering to place; four accept rows; attempts 1 (R)
+  and at most 2 (B); no person shown, so no consent id. PASS.
+- Routes differ on at least two levers each (see the lever lines). PASS.
+- Money: round 1 about 0.22 USD; the whole plan at most 16 calls, about
+  0.9 USD worst case at the 2K rate, inside the cap. PASS.
 - No result is promised; lines are at most 80 characters. PASS.
-- Not checked: a signed production plan and the risk screen are the
-  generation specialist's own steps, not run here. NOT RUN.
+- Not run: the signed production plan and the risk screen (the
+  generation specialist's own steps). NOT RUN.
+- tools/check-picture-plan.mjs (from the integration branch): plan ok.
