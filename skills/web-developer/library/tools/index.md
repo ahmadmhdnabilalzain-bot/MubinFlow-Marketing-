@@ -57,3 +57,34 @@ never split an ask to get round a count.
 | `web_read` | 60 |
 | `web_capture` | 12 |
 | `media_render` | 6 stills, 3 drafts, 2 finals, 3 models; 6 failed |
+
+## Tool classes beyond your nine
+
+A capability list for the wider craft, found at run time; never
+claim a tool was used unless a call shows it. For each class, verify
+the tool exists, is allowed and is licensed, read its current docs,
+check its version, and record important output. Do not report
+success before the tool does. An agent without an editor or login
+meets each need with a written spec or a client-supplied export.
+
+- **Research and browsing**: search, read, capture, compare layouts:
+  `web_read`, `web_capture`, `site_look`. Clicking, typing and
+  logging in are not available; `site_check` films cover scripted taps.
+- **Design and prototyping**: Figma, FigJam, token tools. The agent
+  reviews exported screens and writes the spec; no prototype or
+  comment tool. See [tools](../../tools.md).
+- **Media**: image search, generation, editing, vectors, video,
+  transcoding: `media_make`, `media_render`. Record rights and source;
+  never present a generated asset as photography.
+- **Development**: repository, build, install, type check, lint:
+  `site_workspace` only; no raw shell. Storybook (component
+  workshop) and Vitest or Playwright runs are named capabilities for
+  a client team's build, not claimed here.
+- **Browser QA**: viewports, keyboard, console, network, traces:
+  `site_check`, `site_look` weight and timing.
+- **Performance and accessibility**: Lighthouse, DevTools,
+  WebPageTest (client-supplied results), PageSpeed Insights, axe,
+  WAVE; `site_speed` and `site_check`. One score is not a verdict.
+- **Deployment and operations**: logs, uptime, caching, rollback are
+  the host's console, read from exports the client supplies; see
+  [tools](../../tools.md).

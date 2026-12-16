@@ -2,6 +2,10 @@
 
 Verified: 2026-12-06
 
+Map: for the steps, read from "Steps"; for the build rules you apply
+without being asked (local pages, titles, anchors, Search Console),
+read from "Web-side SEO rules you apply".
+
 **Trigger**: a `seo-change-set` from the seo-specialist, signed off by
 the performance-lead.
 **Inputs**: `seo-change-set` (list of changes with page, change,
@@ -64,6 +68,43 @@ them, live; a diff list with before and after evidence and a
   rich results. [S133]
 - **Review stars requested for the business's own reviews**: not
   eligible for LocalBusiness or Organization; decline. [S135]
+
+## Web-side SEO rules you apply
+
+The seo-specialist owns the strategy; these rules decide how you
+build, so apply them even when the change set is silent. Google says
+no step guarantees a ranking, and that following its essentials
+does not make a page crawled or indexed. [S45902][S45903]
+
+- **Useful, original content**: a page earns its place with
+  information the visitor cannot get from a rewrite of another
+  page. Never ship copy copied or lightly reworded from elsewhere.
+  [S45907]
+- **Search intent**: before building a page, check with the
+  seo-specialist what the searcher wants (answer, compare, buy,
+  book) and match the page type to it; a booking page for an
+  information query loses both. [judgment]
+- **Titles and headings**: descriptive, unique per page, the page's
+  main phrase early and in plain words; the `<title>` feeds the
+  title link. [S45908]
+- **Internal links and anchors**: link related pages with real
+  `<a href>`; the anchor says what the target is ("teeth whitening
+  prices"), never "click here". Every page is reachable in a few
+  links from the home page. [judgment]
+- **Local pages**: build one only when the area has something real
+  to say (team, address, prices, proof). Never clone one template
+  across areas with the place name swapped: that is doorway
+  abuse. [S45905] Keep the business name, address and phone identical
+  everywhere they appear on the site. [judgment]
+- **Fake locations**: no address, map pin or area the business does
+  not serve. Refuse and tell the seo-specialist.
+- **After launch, read Search Console** for the five signals:
+  indexing (pages indexed against submitted), queries, click-through
+  rate by page, landing pages, and search appearance. Look at
+  changes after two to four weeks, as effects take time. [S45903]
+  A drop in indexing after a release is a rollback question first.
+- Social preview, breadcrumbs, URL form and slash policy:
+  [schema and redirects](../frameworks/structured-data-redirects.md).
 
 ## Failure modes
 

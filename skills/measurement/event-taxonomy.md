@@ -9,13 +9,12 @@ duplication is in [server-side events](server-side-and-dedup.md).
 
 ## Map
 
-- Lines 20-46: rules for every event.
-- Lines 47-67: what counts as a conversion.
-- Lines 68-82: what value to give a lead.
-- Lines 83-116: lead generation events.
-- Lines 117-166: e-commerce events.
-- Lines 167-179: mapping to ad platforms.
-- Lines 180-189: how to audit events.
+- Lines 20-54: rules for every event, including the plan fields.
+- Lines 55-90: what counts as a conversion; what value to give a lead.
+- Lines 91-124: lead generation events.
+- Lines 125-174: e-commerce events.
+- Lines 175-193: mapping to ad platforms.
+- Lines 194-204: how to audit events.
 
 ## Rules for every event
 
@@ -36,7 +35,15 @@ duplication is in [server-side events](server-side-and-dedup.md).
    sent only through the sanctioned hashed fields, after consent (see
    [consent and privacy](consent-and-privacy.md)).
 7. Every event and parameter is in the measurement plan with an owner;
-   an event not in the plan is removed at the next audit.
+   an event not in the plan is removed at the next audit. Each plan row
+   carries these fields [judgment]:
+   - trigger: the exact user or system action that fires it;
+   - page or component: where it fires, in both languages;
+   - consent condition: the consent state that must hold, and what
+     happens when it does not (no fire, or cookieless ping);
+   - success and failure state: what proof counts as success, and
+     what is sent or logged when the outcome fails;
+   - owner.
 8. Analytics limits on a standard property [S125][S82]: 30 key events
    (mark far fewer); 50 event-scoped custom dimensions and 25
    user-scoped ones [S125]; 25 parameters per event, each parameter

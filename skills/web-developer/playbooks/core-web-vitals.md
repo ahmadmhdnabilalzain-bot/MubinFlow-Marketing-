@@ -2,6 +2,10 @@
 
 Verified: 2026-12-14
 
+Map: for the steps, read from "Steps"; for a lab and field
+mismatch, "Field gaps"; for one vital, "LCP", "INP" or "CLS"; for
+the render order, "Critical path in four lines".
+
 **Trigger**: a field report shows a vital outside "good", a client
 complains of slowness (Sahaab's mobile site), or an ad page's bounce is high.
 **Inputs**: URL list, analytics, field data (Search Console, PageSpeed
@@ -17,6 +21,21 @@ LCP 2.5 s or less, INP 200 ms or less, CLS 0.1 or less at the 75th
 percentile of real visits, mobile and desktop separately. [S1][S2] Search
 Console's report uses real-user data and lets you start a 28-day
 validation after a fix. [S145]
+
+Lab tools: Lighthouse and the DevTools Performance panel run here;
+WebPageTest is a second lab tool the agent may cite but cannot run,
+so read results the client or platform supplies and label them lab
+([tools](../tools.md)). A lab score is evidence, not a verdict.
+
+## Critical path in four lines
+
+HTML becomes the DOM; CSS becomes the CSSOM; the two make the render
+tree; then layout, paint and composite. CSS blocks rendering and
+scripts can block parsing, so the first screen needs little of both.
+A larger DOM slows every later step. [S45900] Lazy-load what the
+first screen does not need, but never the LCP image. [S45901][S12301]
+Runtime upkeep (listeners, re-renders, layers) is in
+[runtime hygiene](../frameworks/scroll-and-frame-budgets.md).
 
 ## Steps
 

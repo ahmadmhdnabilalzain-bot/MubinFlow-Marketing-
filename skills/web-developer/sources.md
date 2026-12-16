@@ -8243,6 +8243,65 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - supports: details and summary give a native disclosure widget; a
   shared name attribute makes an accordion with one open at a time
 ## S45800
+## S45900
+- title: Critical rendering path
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/Critical_rendering_path
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: order of DOM, CSSOM, render tree, layout, paint; CSS is render
+  blocking; more nodes slow later steps Verbatim: "Measure first. Optimize as
+  needed."
+## S45901
+- title: Lazy loading
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/Lazy_loading
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: lazy loading shortens the critical rendering path; code splitting;
+  loading attribute on img, iframe, video, audio; CSS and fonts are blocking by
+  default
+## S45902
+- title: Google Search Essentials
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/essentials
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: technical requirements, spam policies, key best practices; meeting
+  them does not mean Google will crawl, index or serve a page; helpful people-
+  first content; crawlable links
+## S45903
+- title: SEO Starter Guide: The Basics
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/fundamentals/seo-starter-guide
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: Verbatim: "There are no secrets here that'll automatically rank your
+  site first in Google"; changes can take hours to months; descriptive URLs and
+  link text; title links
+## S45904
+- title: Breadcrumb structured data (BreadcrumbList)
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/structured-data/breadcrumb?hl=en
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: a breadcrumb trail shows a page's position in the site hierarchy;
+  BreadcrumbList items carry a position
+## S45905
+- title: Spam policies for Google web search
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/essentials/spam-policies
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: doorway abuse: pages made to rank for similar queries that lead to
+  less useful intermediate pages
+## S45906
 - title: The Open Graph protocol
 - publisher: ogp.me
 - url: https://ogp.me/
@@ -8424,3 +8483,31 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - tier: P
 - supports: none disables all ligatures and contextual forms, even
   common ones
+- supports: og:title, og:type, og:image and og:url are the four required
+  properties, set as meta tags in the head
+## S45907
+- title: Creating helpful, reliable, people-first content
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/fundamentals/creating-helpful-content
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: original information or analysis; avoid copying or rewriting other
+  sources without added value; people-first, not for rankings
+## S45908
+- title: Influence your title links in search results
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/title-link
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: title element is a source of the title link; descriptive, unique
+  titles
+## S45909
+- title: URL structure best practices
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/url-structure
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: use descriptive URLs: readable words rather than long ID numbers
