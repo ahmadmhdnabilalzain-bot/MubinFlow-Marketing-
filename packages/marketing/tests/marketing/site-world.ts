@@ -89,7 +89,8 @@ export function worldFiles(pages = worldPages()): Record<string, string> {
 }
 
 /** The viewer's answers for the world: pages, profiles, files. */
-export function worldAnswers(pages = worldPages()) {
+export function worldAnswers(pages = worldPages(),
+  o: { logos?: MarketingPageRead["logos"] } = {}) {
   const files = worldFiles(pages);
   const byAddress = new Map(pages.map((p) => [`${ORIGIN}${p.path}`, p]));
   return {
@@ -100,7 +101,11 @@ export function worldAnswers(pages = worldPages()) {
         "the page left the client's own site" };
       const w = byAddress.get(address) ?? byAddress.get(`${address}/`)
         ?? byAddress.get(address.replace(/\/$/, ""));
-      if (w) return { address, read: readOf(w, pages) };
+      if (w) {
+        const r = readOf(w, pages);
+        return { address, read: w.kind === "home" && o.logos
+          ? { ...r, logos: o.logos } : r };
+      }
       const p = profileRead(address);
       return p ? { address, read: { ...p, address } }
         : { address, refused: "no such page" };

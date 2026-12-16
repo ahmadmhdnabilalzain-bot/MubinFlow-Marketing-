@@ -32,6 +32,13 @@ export type MarketingPageKind = z.infer<typeof MarketingPageKind>;
 const count = z.number().int().min(0);
 const address = marketingData(400);
 
+/** Where a logo hint came from: strong ones are a logo in the header
+ * or navigation and the site's icons; an og:image is a weak hint. */
+export const MARKETING_LOGO_HINTS = ["header-image", "header-svg",
+  "icon", "og-image"] as const;
+export const MARKETING_STRONG_LOGO_HINTS = ["header-image", "header-svg",
+  "icon"] as const;
+
 /** A page of the site's list. Key: its address. */
 export const MarketingSitePage = z.strictObject({
   client: MarketingClientId,
@@ -67,6 +74,10 @@ export const MarketingSiteReading = z.strictObject({
   links: z.array(MarketingPageLink).max(120),
   forms: count,
   canonical: address.nullable(),
+  /** Logo hints the cheap read found (LEDGER 4lz-a). Absent: the viewer
+   * did not look; empty: it looked and found none. */
+  logos: z.array(z.strictObject({ address, hint: z.enum(
+    MARKETING_LOGO_HINTS) })).max(10).optional(),
   hreflang: z.array(z.strictObject({ language: marketingData(12),
     address })).max(20),
 });

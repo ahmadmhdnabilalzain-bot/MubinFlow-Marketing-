@@ -86,6 +86,11 @@ function route(req: IncomingMessage, seen: Site["seen"],
 <footer><a href="https://www.instagram.com/sand.cafe/">Instagram</a>
 <a href="https://wa.me/971500000000">WhatsApp</a></footer>
 </body></html>` };
+  if (u === "/logo") return { type: "text/html", body: `<html lang="en">
+<head><title>Logo page</title><link rel="icon" href="/fav.png">
+<meta property="og:image" content="/share.png"></head><body>
+<header><a href="/"><img class="site-logo" src="/logo.svg" alt="Sand">
+</a></header><h1>Logo</h1><p>Words here.</p></body></html>` };
   void base;
   return { type: "text/html", status: 404, body: "<h1>Not found</h1>" };
 }
