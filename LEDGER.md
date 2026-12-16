@@ -6005,3 +6005,16 @@ The owner's words are in
   the owner's R1 picture (4ko) are approved by the creative director,
   the page design is built around them, then animation concepts are
   approved and applied. Only the hero worker runs until then.
+
+### 4kt. As many pictures as the site needs (owner, 16 Dec)
+
+- **Owner**: "not only three. whatever is needed to have the perfect
+  looking website".
+- **Decided**: the picture set covers the whole site, not only the
+  hero: hero (English, Arabic, phone), one picture per section and
+  page where the design calls for one (Marketing, Insurance Brokers,
+  the coming sectors, about, contact), share images, and the layers
+  the animation needs. Each follows 4kp and 4kq (prompt from the
+  approved concept, edits, creative director approves). Spend is
+  drawn from the Google prepay (4kr); the lead holds it to 5 USD for
+  this site and reports every call; more comes back to the owner.
