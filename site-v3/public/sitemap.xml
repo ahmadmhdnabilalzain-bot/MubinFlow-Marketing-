@@ -9,4 +9,44 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://mubinflow.ae/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://mubinflow.ae/ar/"/>
   </url>
+  <url><loc>https://mubinflow.ae/about/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mubinflow.ae/about/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mubinflow.ae/ar/about/"/>
+  </url>
+  <url><loc>https://mubinflow.ae/ar/about/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mubinflow.ae/about/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mubinflow.ae/ar/about/"/>
+  </url>
+  <url><loc>https://mubinflow.ae/marketing/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mubinflow.ae/marketing/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mubinflow.ae/ar/marketing/"/>
+  </url>
+  <url><loc>https://mubinflow.ae/ar/marketing/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mubinflow.ae/marketing/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mubinflow.ae/ar/marketing/"/>
+  </url>
+  <url><loc>https://mubinflow.ae/contact/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mubinflow.ae/contact/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mubinflow.ae/ar/contact/"/>
+  </url>
+  <url><loc>https://mubinflow.ae/ar/contact/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mubinflow.ae/contact/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mubinflow.ae/ar/contact/"/>
+  </url>
+  <url><loc>https://mubinflow.ae/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mubinflow.ae/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mubinflow.ae/ar/privacy/"/>
+  </url>
+  <url><loc>https://mubinflow.ae/ar/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mubinflow.ae/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mubinflow.ae/ar/privacy/"/>
+  </url>
+  <url><loc>https://mubinflow.ae/terms/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mubinflow.ae/terms/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mubinflow.ae/ar/terms/"/>
+  </url>
+  <url><loc>https://mubinflow.ae/ar/terms/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mubinflow.ae/terms/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mubinflow.ae/ar/terms/"/>
+  </url>
 </urlset>

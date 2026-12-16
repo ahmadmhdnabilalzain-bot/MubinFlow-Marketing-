@@ -1,5 +1,8 @@
 // The body sections, shared by both languages.
-import { LIVE, ORDER } from "../src/copy.js";
+import { ORDER } from "../src/copy.js";
+import { hrefOf } from "./shell.mjs";
+
+const demo = (lang) => `${hrefOf(lang, "contact")}?sector=insurance`;
 
 const rich = (s, esc) => (s.includes("<bdi") ? s : esc(s));
 const li = (items, esc) => items.map((t) => `<li>${rich(t, esc)}</li>`)
@@ -53,7 +56,7 @@ export function sections(lang, c, s, rail, esc) {
   <h2>${esc(c.marketingH)}</h2>
   <p>${rich(m.line, esc)}</p>
   <ul class="tags">${li(c.marketingMakes, esc)}</ul>
-  <a class="cta" href="${LIVE.marketing.href}"
+  <a class="cta" href="${hrefOf(lang, "marketing")}"
     aria-label="${esc(c.ctaMarketing)}">${esc(m.action)}</a>
 </section>
 <section class="beat" id="insurance" data-cam="1">
@@ -61,7 +64,7 @@ export function sections(lang, c, s, rail, esc) {
   <h2>${esc(c.insuranceH)}</h2>
   <p>${rich(i.line, esc)}</p>
   <ul class="ledger">${li(c.insuranceHas, esc)}</ul>
-  <a class="cta" href="${LIVE.insurance.href}"
+  <a class="cta" href="${demo(lang)}"
     aria-label="${esc(c.ctaInsurance)}">${esc(i.action)}</a>
 </section>
 <section class="beat more" id="more" data-cam="more">
@@ -84,15 +87,16 @@ export function footer(lang, c, s, esc, accounts) {
   <p class="tagline">${esc(f.tagline)}</p>
   <div class="cols">
     <nav aria-label="${esc(f.product)}"><h3>${esc(f.product)}</h3>
-      <ul><li><a href="${LIVE.marketing.href}">${nm("marketing")}</a></li>
-      <li><a href="${LIVE.insurance.href}">${nm("insurance")}</a></li></ul>
+      <ul><li><a href="${hrefOf(lang, "marketing")}">${nm("marketing")}</a></li>
+      <li><a href="${demo(lang)}">${nm("insurance")}</a></li></ul>
     </nav>
     <nav aria-label="${esc(f.company)}"><h3>${esc(f.company)}</h3>
-      <ul><li><a href="/about/">${esc(f.about)}</a></li>
-      <li><a href="/contact/">${esc(f.contact)}</a></li></ul></nav>
+      <ul><li><a href="${hrefOf(lang, "about")}">${esc(f.about)}</a></li>
+      <li><a href="${hrefOf(lang, "contact")}">${esc(f.contact)}</a>
+      </li></ul></nav>
     <nav aria-label="${esc(f.legal)}"><h3>${esc(f.legal)}</h3>
-      <ul><li><a href="/privacy/">${esc(f.privacy)}</a></li>
-      <li><a href="/terms/">${esc(f.terms)}</a></li></ul></nav>
+      <ul><li><a href="${hrefOf(lang, "privacy")}">${esc(f.privacy)}</a></li>
+      <li><a href="${hrefOf(lang, "terms")}">${esc(f.terms)}</a></li></ul></nav>
     <nav aria-label="${esc(c.social)}"><h3>${esc(c.social)}</h3>
       <ul>${social.join("")}</ul></nav>
   </div>

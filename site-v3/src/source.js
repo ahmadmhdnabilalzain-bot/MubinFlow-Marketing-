@@ -28,10 +28,10 @@ export const SOURCE = {
       "marketing": {
         "name": "Marketing",
         "line": [
-          "AI agents make your social posts, ads, logos, websit",
-          "es and SEO and GEO content (being found on Google an",
-          "d named in AI answers). You approve every piece befo",
-          "re it is used.",
+          "Smart agents make your social posts, ads, logos, web",
+          "sites and SEO and GEO content (being found on Google",
+          " and in the answers that search tools give). You app",
+          "rove every piece before it is used.",
         ].join(""),
         "action": "Start",
       },
@@ -97,12 +97,11 @@ export const SOURCE = {
       "marketing": {
         "name": "التسويق",
         "line": [
-          "وكلاء ذكاء اصطناعي متخصصون يعدّون لك منشورات التواصل",
-          " الاجتماعي والإعلانات والشعارات والمواقع الإلكترونية",
-          " ومحتوى <bdi lang=\"en\">SEO</bdi> و<bdi lang=\"en\"",
-          ">GEO</bdi> (أي ظهورك في نتائج جوجل وذكر اسمك في إجاب",
-          "ات الذكاء الاصطناعي). وأنت تعتمد كل عمل قبل استخدامه",
-          ".",
+          "وكلاء أذكياء يعدّون لك منشورات التواصل الاجت",
+          "ماعي والإعلانات والشعارات والمواقع الإلكترونية ومحتو",
+          "ى <bdi lang=\"en\">SEO</bdi> و<bdi lang=\"en\">GEO</bdi>",
+          " (أي ظهورك في نتائج جوجل وفي الإجابات التي تقدمها أد",
+          "وات البحث). وأنت تعتمد كل عمل قبل استخدامه.",
         ].join(""),
         "action": "ابدأ",
       },

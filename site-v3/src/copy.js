@@ -67,5 +67,4 @@ export const COPY = {
 };
 export const ORDER = ["marketing", "insurance", "projects", "legal",
   "fnb", "events", "facilities", "factories"];
-export const LIVE = { marketing: { href: "/marketing/" },
-  insurance: { href: "/contact/?sector=insurance" } };
+export const LIVE = { marketing: true, insurance: true };
