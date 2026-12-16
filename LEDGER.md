@@ -6146,3 +6146,16 @@ The owner's words are in
   cited. One client's lessons stay with that client. The sketch
   round proposed under 4kx is dropped: it would breach 4db, and the
   concept loop (4kz) is the filter before any picture.
+
+### 4lc. Owner rules must be enforced in the code (owner, 16 Dec)
+
+- **Owner**: "if such mistakes are happening then maybe you are not
+  fixing the code as per my instructions".
+- **Decided**: partly true. The coded flow held the rules, but the
+  lead ran our own site through hand-written briefs that skipped it.
+  From now on, no deliverable is made outside the coded flow, our
+  own site included (CLAUDE.md, Lead rule 8). Every ledger entry is
+  being audited: enforced by a failing test or check, partial, text
+  only, missing, or in conflict. The gaps found are then closed
+  with tests, and a map from each rule to its test is kept in
+  `org/ledger-map/`.

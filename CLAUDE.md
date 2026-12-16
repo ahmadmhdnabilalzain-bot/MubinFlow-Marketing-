@@ -85,6 +85,11 @@ apply the tasks.
    (`LEDGER.md` 4bb). Update `HANDOVER.md` in the same commit as any
    change of state, and `LEDGER.md` whenever the owner decides or
    instructs anything.
+8. **No side doors.** Any deliverable, our own site included, is made
+   through the coded flow (order, lifecycle, step loop, flow tools),
+   never through a hand-written brief that skips it (`LEDGER.md`
+   4lc). Every owner rule lands as a test or check that fails when it
+   is broken, mapped in `org/ledger-map/`; text alone is not done.
 
 ## Worker
 
