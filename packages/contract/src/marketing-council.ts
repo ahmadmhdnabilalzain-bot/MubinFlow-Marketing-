@@ -34,6 +34,22 @@ export const MARKETING_COUNCIL_PHASES =
 export const MarketingCouncilPhase = z.enum(MARKETING_COUNCIL_PHASES);
 export type MarketingCouncilPhase = z.infer<typeof MarketingCouncilPhase>;
 
+/** The website knowledge every member is given (LEDGER 4lp): the never
+ * list and the minimum bar whole, and the sections that match the job,
+ * chosen by code. `hash` is the SHA-256 of `text`; a member must carry
+ * it. `ruleIds` are the item ids a concept may cite. */
+export const MarketingCouncilCore = z.strictObject({
+  hash: z.string().regex(/^[a-f0-9]{64}$/),
+  text: marketingData(120_000),
+  files: z.array(marketingData(200)).min(1),
+  sections: z.array(z.strictObject({ file: marketingData(200),
+    heading: marketingData(120) })),
+  ruleIds: z.array(z.string().regex(/^[A-Z]\d{1,2}$/)).min(1),
+});
+export type MarketingCouncilCore = z.infer<typeof MarketingCouncilCore>;
+/** The pack a Claude member must have read a file of. */
+export const MARKETING_COUNCIL_PACK = "website-guide";
+
 /** What the council is given (the signed intake, as data). */
 export const MarketingCouncilInput = z.strictObject({
   /** A job number (C-0001-J001) or an internal job (INT-council). */
@@ -49,6 +65,7 @@ export const MarketingCouncilInput = z.strictObject({
   screens: z.array(marketingData(80)).max(60),
   /** A software business shows its real product in three of five. */
   software: z.boolean(),
+  core: MarketingCouncilCore,
   /** The owner's five, as text: the blind bench's reference. */
   benchReference: marketingData(20_000),
 });
@@ -69,6 +86,8 @@ export const MarketingCouncilConceptBody = z.strictObject({
   shows: z.enum(["product", "output", "none"]),
   screenIds: z.array(marketingData(80)).max(6),
   sampleLabelled: z.boolean(),
+  /** The ids of the core's items this concept meets or avoids. */
+  cites: z.array(marketingData(8)).min(1).max(8),
 });
 export type MarketingCouncilConceptBody =
   z.infer<typeof MarketingCouncilConceptBody>;
@@ -104,6 +123,12 @@ export type MarketingCouncilBench = z.infer<typeof MarketingCouncilBench>;
 export const MarketingCouncilSeat = z.strictObject({
   id: Slug, vendor: marketingData(40), model: marketingData(80),
   ms: z.number().int().min(0), costUsd: z.number().min(0),
+  /** The core hash the member carried (said back to the council) and,
+   * for a member that reads packs, the pack files it read. */
+  core: z.strictObject({ hash: z.string(), readsPacks: z.boolean(),
+    filesRead: z.array(marketingData(200)) }).optional(),
+  /** The item ids the member cited in the concepts it drafted. */
+  cited: z.array(marketingData(8)),
   failures: z.array(z.strictObject({ phase: MarketingCouncilPhase,
     why: Para })),
 });
@@ -116,6 +141,7 @@ export const MarketingCouncilRecord = z.strictObject({
   job: marketingData(40),
   status: z.enum(["accepted", "refused"]),
   refusedWhy: Para.optional(),
+  coreHash: z.string().regex(/^[a-f0-9]{64}$/),
   seats: z.array(MarketingCouncilSeat),
   notes: z.array(MarketingCouncilNote),
   drafts: z.array(MarketingCouncilDraft),
@@ -161,6 +187,14 @@ function acceptedProblems(r: MarketingCouncilRecord): string[] {
   }
   if (r.bench === undefined || r.bench.result === "lost") {
     out.push("the set has not beaten or matched the owner's five");
+  }
+  for (const s of sat) {
+    if (s.core?.hash !== r.coreHash) {
+      out.push(`${s.id} does not carry the website knowledge core`);
+    } else if (s.core.readsPacks && !s.core.filesRead.some((f) =>
+      f.startsWith(`${MARKETING_COUNCIL_PACK}/`))) {
+      out.push(`${s.id} read no file of the ${MARKETING_COUNCIL_PACK} pack`);
+    }
   }
   for (const p of r.picks) {
     if (p.backers.length === 0) {

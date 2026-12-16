@@ -11,7 +11,11 @@ export type MarketingCouncilAsk = {
 };
 
 /** A member's answer: its words and what the call cost, in USD. */
-export type MarketingCouncilAnswer = { text: string; costUsd: number };
+export type MarketingCouncilAnswer = {
+  text: string; costUsd: number;
+  /** The pack files the member read to answer, as `<pack>/<file>`. */
+  filesRead?: string[];
+};
 
 /** A member of the council. `ask` throws when the model does not
  * answer; the council records that as a failure, never hides it. */
@@ -19,6 +23,9 @@ export interface MarketingCouncilMember {
   readonly id: string;
   readonly vendor: string;
   readonly model: string;
+  /** True for a member that reaches the agency's packs by itself: the
+   * council then requires it to have read the website guide. */
+  readonly readsPacks?: boolean;
   ask(a: MarketingCouncilAsk): Promise<MarketingCouncilAnswer>;
 }
 

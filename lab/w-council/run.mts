@@ -11,7 +11,7 @@ import { marketingGeminiCouncilMember } from
 import { fetchHttp } from "../../packages/media-gen/src/http";
 import { marketingClaudeCouncilMember } from
   "../../packages/runner/src/council-member";
-import { marketingTestClock, runMarketingCouncil,
+import { marketingTestClock, marketingRunCouncil,
   type MarketingCouncilMember } from "../../packages/marketing/src/marketing";
 import { MarketingCouncilInput } from "../../packages/contract/src";
 import { clientZero, invented } from "./inputs";
@@ -57,7 +57,7 @@ const members = [
 
 const input = MarketingCouncilInput.parse(
   which === "client-zero" ? clientZero(JOB) : invented(JOB));
-const record = await runMarketingCouncil(input, members);
+const record = await marketingRunCouncil(input, members);
 fs.writeFileSync(path.join(out, "record.json"),
   JSON.stringify(record, null, 1));
 const five = record.picks.map((p, i) => `## ${i + 1}. ${p.draft.headline}\n`

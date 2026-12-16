@@ -30,6 +30,12 @@ const GENERATED = [SHAPES, CATALOGUE];
 // The packs that hold the homes of facts: every agent has all five.
 export const HOME_PACKS = ['compliance', 'uae-market', 'measurement',
   'platform-specs', 'ecommerce'];
+// The shared website knowledge (LEDGER 4lp): held by every role on the
+// website path, whether or not its own pack links to it.
+export const WEBSITE_PACK = 'website-guide';
+export const WEBSITE_ROLES = ['creative-director', 'graphic-designer',
+  'copywriter', 'generation-specialist', 'web-developer',
+  'marketing-strategist', 'account-manager', 'client-onboarding'];
 const BUILT_IN = ['read', 'glob', 'grep', 'web_search', 'web_fetch'];
 const NOT_LISTED = ['$schema'];
 
@@ -130,7 +136,8 @@ function sharedPacks(id, data, root) {
   const kinds = Object.fromEntries(Object.entries(data.packs)
     .map(([k, v]) => [k, v.kind]));
   const shared = [...new Set([...linkedPacks(root, id, kinds),
-    ...HOME_PACKS, SHAPES])];
+    ...HOME_PACKS, SHAPES,
+    ...(WEBSITE_ROLES.includes(id) ? [WEBSITE_PACK] : [])])];
   // An agent that holds the motion-design pack also gets the studio.
   if (id === 'motion-design' || shared.includes('motion-design')) {
     shared.push(CATALOGUE);

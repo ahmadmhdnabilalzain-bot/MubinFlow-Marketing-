@@ -1,9 +1,13 @@
 // The council's entry: the one function, the concept mapping and the
 // seam types a member adapter needs.
-export { runMarketingCouncil } from "./council-run";
+export { marketingRunCouncil } from "./council-run";
 export { councilConcepts as marketingCouncilConcepts } from
   "./council-concepts";
 export type {
   MarketingCouncilAnswer, MarketingCouncilAsk, MarketingCouncilMember,
   MarketingCouncilOptions,
 } from "./council-types";
+export { buildCouncilCore as marketingBuildCouncilCore } from
+  "./council-core";
+export type { MarketingCoreFile, MarketingCoreJob } from
+  "./council-core";

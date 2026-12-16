@@ -26,6 +26,11 @@ export function draftProblems(d: Omit<MarketingCouncilDraft, "id"
   if (!i.statements.some((s) => s.id === d.statement)) {
     out.push(`${d.statement} is not a statement of the strategy`);
   }
+  for (const c of d.cites) {
+    if (!i.core.ruleIds.includes(c)) {
+      out.push(`${c} is not an item of the core`);
+    }
+  }
   const known = new Set(i.screens.map(norm));
   if (d.shows !== "none") {
     if (d.screenIds.length === 0) out.push("it shows the product and "

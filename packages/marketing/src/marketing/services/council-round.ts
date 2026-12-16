@@ -10,11 +10,16 @@ import type {
   MarketingCouncilOptions,
 } from "./council-types";
 
+type Seat = Omit<MarketingCouncilSeat, "core" | "cited">;
+
 export type CouncilRun = {
   members: MarketingCouncilMember[]; now: () => number;
   rng: () => number; limitMs: number; start: number;
   ctl: AbortController;
-  seats: Map<string, MarketingCouncilSeat>;
+  seats: Map<string, Seat>;
+  /** The core hash each member has said back, and the pack files each
+   * has read. */
+  acked: Map<string, string>; read: Map<string, Set<string>>;
   phaseMs: Record<MarketingCouncilPhase, number>;
 };
 
@@ -24,7 +29,8 @@ export function startRun(members: MarketingCouncilMember[],
   const now = o.now ?? Date.now;
   const limitMs = Math.min(o.limitMs ?? MARKETING_COUNCIL_LIMIT_MS,
     MARKETING_COUNCIL_LIMIT_MS);
-  return { members, now, rng: o.rng ?? Math.random, limitMs,
+  return { members, now, acked: new Map(), read: new Map(),
+    rng: o.rng ?? Math.random, limitMs,
     start: now(), ctl: new AbortController(),
     phaseMs: { brainstorm: 0, draft: 0, review: 0, bench: 0 },
     seats: new Map(members.map((m) => [m.id, { id: m.id, vendor: m.vendor,
@@ -59,7 +65,7 @@ const late = (signal: AbortSignal) => new Promise<never>((_, reject) => {
  * Returns what was read, with the member. */
 export async function each<T>(r: CouncilRun, phase: MarketingCouncilPhase,
   system: string, prompt: (m: MarketingCouncilMember) => string,
-  read: (m: MarketingCouncilMember, text: string) => T):
+  read: (m: MarketingCouncilMember, a: MarketingCouncilAnswer) => T):
   Promise<{ member: MarketingCouncilMember; value: T }[]> {
   const t0 = r.now();
   const out = await Promise.all(r.members.filter((m) =>
@@ -70,7 +76,10 @@ export async function each<T>(r: CouncilRun, phase: MarketingCouncilPhase,
         prompt: prompt(member), signal: r.ctl.signal }),
       late(r.ctl.signal)]);
       spend(r, member.id, a);
-      return { member, value: read(member, a.text) };
+      const files = r.read.get(member.id) ?? new Set<string>();
+      (a.filesRead ?? []).forEach((f) => files.add(f));
+      r.read.set(member.id, files);
+      return { member, value: read(member, a) };
     } catch (e) {
       failed(r, member.id, phase, e instanceof Error ? e.message
         : "no answer");

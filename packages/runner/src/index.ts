@@ -11,3 +11,4 @@ export { cleanEnv } from "./env";
 export {
   marketingClaudeCouncilMember, type MarketingClaudeMemberConfig,
 } from "./council-member";
+export { marketingReadCouncilCore } from "./council-core";

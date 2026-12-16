@@ -2,15 +2,18 @@ import { describe, expect, it } from "vitest";
 import {
   MarketingCouncilRecord, MARKETING_COUNCIL_LIMIT_MS,
 } from "@payroll/contract";
-import { marketingCouncilConcepts, runMarketingCouncil } from
+import { marketingCouncilConcepts, marketingRunCouncil } from
   "../../src/marketing";
 import {
   conceptProblems, councilConcepts,
 } from "../../src/marketing/services/council-concepts";
-import { input, member, REF_MARK, three } from "./council-kit";
+import {
+  core, FILES, input, member, REF_MARK, three,
+} from "./council-kit";
+import { marketingBuildCouncilCore } from "../../src/marketing";
 
 const seeded = () => { let n = 0; return () => ((n += 1) * 0.37) % 1; };
-const run = (m = three(), o = {}) => runMarketingCouncil(input, m,
+const run = (m = three(), o = {}) => marketingRunCouncil(input, m,
   { rng: seeded(), ...o });
 
 describe("the council's happy path", () => {
@@ -72,7 +75,8 @@ describe("the time limit", () => {
     expect(m[0]!.calls[0]!.signal.aborted).toBe(true);
   });
   it("is never accepted by the record's own rule", () => {
-    const base = { job: "x", status: "accepted", seats: [], notes: [],
+    const base = { job: "x", status: "accepted", coreHash: core.hash,
+      seats: [], notes: [],
       drafts: [], dropped: [], reviews: [], picks: [], elapsedMs: 300_001,
       targetMs: 120_000, limitMs: 300_000, withinTarget: false,
       phaseMs: { brainstorm: 0, draft: 0, review: 0, bench: 0 },
@@ -141,7 +145,7 @@ describe("the gates on a draft and on the five", () => {
         idea: `i${n}`, layout: `l${n}`, sections: ["a", "b", "c"],
         type: "t", colour: "c", hero: "h", productAndWork: "p",
         motion: "m", statement: "S1", shows: "product",
-        screenIds: ["invented"], sampleLabelled: true })) })
+        screenIds: ["invented"], sampleLabelled: true, cites: ["L1"] })) })
       : undefined });
     const r = await run(m);
     expect(r.dropped.map((d) => d.why).join()).toMatch(/not a given/);
@@ -164,7 +168,7 @@ describe("the blind bench", () => {
     const seen = new Set<string>();
     for (let k = 0; k < 8; k += 1) {
       const m = three();
-      await runMarketingCouncil(input, m);
+      await marketingRunCouncil(input, m);
       for (const c of m[0]!.calls.filter((x) => x.phase === "bench")) {
         seen.add(c.prompt.slice(0, 16));
       }
@@ -202,5 +206,99 @@ describe("the concept contract on the five", () => {
         sampleDataLabelled: false } } : c);
     expect(conceptProblems(five, true).join()).toMatch(/at least 3/);
     expect(conceptProblems(five, false)).toEqual([]);
+  });
+});
+
+describe("the website knowledge core", () => {
+  it("holds the never list and the bar whole, always", () => {
+    const c = marketingBuildCouncilCore(FILES, { sector: "x",
+      stage: "build" });
+    expect(c.files).toEqual(["skills/website-guide/anti-patterns-2.md",
+      "skills/website-guide/anti-patterns.md",
+      "skills/website-guide/minimum-bar.md"].sort());
+    expect(c.ruleIds).toEqual(expect.arrayContaining(["L1", "M1", "T1"]));
+  });
+  it("chooses sections by stage and sector, with a stable hash", () => {
+    const heads = (sector: string, stage: "concept" | "build") =>
+      marketingBuildCouncilCore(FILES, { sector, stage }).sections
+        .map((s) => s.heading);
+    expect(heads("x", "concept")).toEqual(["Colour", "Typography",
+      "Concept"]);
+    expect(heads("x", "build")).toEqual(["Performance gates"]);
+    expect(marketingBuildCouncilCore(FILES, { sector: "software",
+      stage: "concept" }).hash).toBe(core.hash);
+    expect(core.hash).toMatch(/^[a-f0-9]{64}$/);
+  });
+  it("refuses a root without the never list", () => {
+    expect(() => marketingBuildCouncilCore(FILES.slice(0, 2),
+      { sector: "x", stage: "concept" })).toThrow(/not all there/);
+  });
+  it("records the core hash of every member, and what each cited", async () => {
+    const r = await run();
+    expect(r.coreHash).toBe(core.hash);
+    for (const s of r.seats) {
+      expect(s.core?.hash).toBe(core.hash);
+      expect(s.cited).toEqual(["L1", "G1"]);
+    }
+  });
+  it("sends every member the core in its prompt", async () => {
+    const m = three();
+    await run(m);
+    for (const x of m) {
+      for (const c of x.calls.filter((k) => k.phase !== "bench")) {
+        expect(c.prompt).toContain(core.hash.slice(0, 16));
+        expect(c.prompt).toContain("### L1. Item L1");
+      }
+    }
+  });
+  it("refuses a member that does not carry the core hash", async () => {
+    const m = three();
+    m[1] = member("beta", { noCore: true });
+    const r = await run(m);
+    expect(r.status).toBe("refused");
+    expect(r.seats[1]!.failures[0]!.why).toMatch(/does not carry/);
+  });
+  it("refuses a pack-reading member that read no website guide", async () => {
+    const m = three();
+    m[0] = member("alpha", { reads: true, files: ["taste/SKILL.md"] });
+    const r = await run(m);
+    expect(r.status).toBe("refused");
+    expect(r.seats[0]!.failures[0]!.why).toMatch(/read no file of the web/);
+  });
+  it("accepts a pack-reading member that read the website guide",
+    async () => {
+      const m = three();
+      m[0] = member("alpha", { reads: true,
+        files: ["website-guide/anti-patterns.md"] });
+      const r = await run(m);
+      expect(r.status).toBe("accepted");
+      expect(r.seats[0]!.core?.filesRead).toEqual(
+        ["website-guide/anti-patterns.md"]);
+    });
+  it("refuses a core whose hash is not the hash of its text", async () => {
+    const bad = { ...input, core: { ...core, text: `${core.text} x` } };
+    const r = await marketingRunCouncil(bad, three());
+    expect(r.status).toBe("refused");
+    expect(r.refusedWhy).toMatch(/hash/);
+  });
+  it("drops a draft that cites an item the core does not hold", async () => {
+    const m = three();
+    m[0] = member("alpha", { cites: ["Z99"] });
+    const r = await run(m);
+    expect(r.dropped.filter((d) => d.drafter === "alpha")).toHaveLength(3);
+    expect(r.dropped[0]!.why).toMatch(/Z99 is not an item/);
+  });
+  it("is never accepted by the record when a seat lacks the core", async () => {
+    const r = await run();
+    const bad = { ...r, seats: r.seats.map((s, i) => i === 0 ? { ...s,
+      core: { hash: "", readsPacks: false, filesRead: [] } } : s) };
+    const e = MarketingCouncilRecord.safeParse(bad);
+    expect(e.success).toBe(false);
+    expect(JSON.stringify(e.error?.issues)).toMatch(/does not carry/);
+    const bare = { ...r, seats: r.seats.map((s, i) => i === 0 ? { ...s,
+      core: { hash: core.hash, readsPacks: true, filesRead: ["taste/x.md"] }
+    } : s) };
+    expect(JSON.stringify(MarketingCouncilRecord.safeParse(bare).error
+      ?.issues)).toMatch(/read no file of the website-guide/);
   });
 });

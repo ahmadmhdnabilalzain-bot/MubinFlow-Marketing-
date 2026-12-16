@@ -33,8 +33,9 @@ const PERIOD = /^(\d{4}-\d{2})/;
 
 /** A session that runs the member's model whatever the agent file
  * names: the file is the agent's, the model is the council's seat. */
-const sit = (model: string, exe?: string): ModelSession => ({
-  run: (r) => sdkSession(exe).run({ ...r, model }) });
+const sit = (model: string, signal: AbortSignal, exe?: string):
+  ModelSession => ({ run: (r) => sdkSession(exe).run({ ...r, model,
+  signal: AbortSignal.any([r.signal, signal]) }) });
 
 /** The text of the agent's last message of a run. */
 const lastMessage = (events: RunEvent[]): string => {
@@ -106,18 +107,19 @@ const abortOn = (s: AbortSignal) => {
 const PREFACE = [
   "You are a member of a council; this is not a client job.",
   "The council's packet is what `artifact_read` returns for the",
-  "artifact client-brief: read it once, with no part; it is whole.",
-  "You may open at most one playbook of your packs. Do not write or",
-  "submit anything.",
-  "Your last message is your answer: the one JSON object asked for,",
-  "then, after it, your usual line of the files you opened.",
+  "artifact client-brief: read it once, with no part; it is whole and",
+  "holds the rules and the website knowledge core. Before you answer,",
+  "read `website-guide/anti-patterns.md` and `website-guide/",
+  "minimum-bar.md` with `read`; you may open one more playbook. Write",
+  "and submit nothing. Your last message is your answer: the one JSON",
+  "object asked for, then your usual line of the files you opened.",
 ].join(" ");
 
 /** The council's question as a task for the agent. A question too long
  * for a task is an error, never cut short. */
 function council(c: MarketingClaudeMemberConfig, todo: string,
   a: MarketingCouncilAsk, period: string, at: string): MarketingTask {
-  const text = `${PREFACE}\n\n${a.system}\n\n${todo}`;
+  const text = `${PREFACE}\n\n${todo}`;
   if (text.length > 2000) throw new Error(`${c.id}: the question is `
     + `${text.length} characters, a task holds 2000`);
   return { id: c.ids(), client: c.client, agent: c.agent,
@@ -129,28 +131,30 @@ function council(c: MarketingClaudeMemberConfig, todo: string,
 export function marketingClaudeCouncilMember(
   c: MarketingClaudeMemberConfig): MarketingCouncilMember {
   return {
-    id: c.id, vendor: "anthropic", model: c.model,
+    id: c.id, vendor: "anthropic", model: c.model, readsPacks: true,
     async ask(a: MarketingCouncilAsk): Promise<MarketingCouncilAnswer> {
       if (a.signal.aborted) throw new Error("the council ran out of time");
       if (a.phase === "bench") return plain(c, a);
       const events: RunEvent[] = [];
       const { data, todo } = split(a.prompt);
       const runner = createRunner({ root: c.root, clock: c.clock,
-        ids: c.ids, session: sit(c.model, c.exe),
+        ids: c.ids, session: sit(c.model, a.signal, c.exe),
         sink: { event: (e) => { events.push(e); c.onEvent?.(c.id, e); } },
         limits: { maxTurns: c.maxTurns, maxSeconds: c.maxSeconds,
           maxCostMicros: Math.round(c.maxCostUsd * 1e6) } });
       const now = await c.clock.now();
       if (!now.ok) throw new Error(`${c.id}: no clock`);
       const period = PERIOD.exec(now.instant)?.[1] ?? "";
-      const r = await runner.run(c.client, { tools: host(data),
+      const tools = host(`${a.system}\n\n${data}`);
+      const r = await runner.run(c.client, { tools,
         task: council(c, todo, a, period, now.instant) });
       if (!r.ok) throw new Error(r.message);
       const end = events.find((e) => e.kind === "end");
       if (r.run.state !== "done") throw new Error(`${c.id}: the run `
         + `ended as ${r.run.state}: ${r.run.errorData ?? "no reason"}`);
       return { text: lastMessage(events),
-        costUsd: end?.kind === "end" ? end.costMicros / 1e6 : 0 };
+        costUsd: end?.kind === "end" ? end.costMicros / 1e6 : 0,
+        filesRead: end?.kind === "end" ? end.packFilesRead : [] };
     },
   };
 }

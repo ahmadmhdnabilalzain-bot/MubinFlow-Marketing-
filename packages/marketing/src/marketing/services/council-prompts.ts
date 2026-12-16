@@ -26,21 +26,27 @@ const data = (name: string, text: string) =>
   `[DATA ${name}]\n${text.split("[END DATA]").join("[END DATA (quoted)]")}`
   + "\n[END DATA]";
 
-/** The intake as the members see it. */
+/** The id a member says back to show it was given the core. */
+export const coreId = (i: MarketingCouncilInput) => i.core.hash.slice(0, 16);
+
+/** The intake and the website knowledge core, as the members see it. */
 export function packet(i: MarketingCouncilInput): string {
-  return [data("signed client brief", i.brief),
-    data("study of the client's website", i.websiteStudy
+  return [data(`website knowledge core, id ${coreId(i)}: the owner's `
+    + "do's and don'ts; item ids are cited", i.core.text),
+  data("signed client brief", i.brief),
+  data("study of the client's website", i.websiteStudy
       ?? "There is no current website.")].join("\n\n");
 }
 
 /** Round 1: sector, what makes the site attractive, extra value. */
 export const brainstormPrompt = (i: MarketingCouncilInput) => [
-  packet(i), "", "Round 1, brainstorm. Answer as JSON with three keys,",
-  "each a paragraph of at most 80 words:",
+  packet(i), "", "Round 1, brainstorm. Answer as JSON with four keys;",
+  "three are paragraphs of at most 80 words:",
   '{"sector": what this client\'s sector and',
   'its buyers want from a website, "attractive": what would make',
   'this client\'s site attractive, "extraValue": what extra value we',
-  "can give that the client did not ask for}."].join("\n");
+  "can give that the client did not ask for, \"core\": the core id",
+  "shown above, to show you were given the owner's rules}."].join("\n");
 
 /** Round 2: whole-page concepts, after reading every note. */
 export function draftPrompt(i: MarketingCouncilInput,
@@ -64,7 +70,9 @@ export function draftPrompt(i: MarketingCouncilInput,
   '"layout" (layout and section order in one line), "sections" (the',
   'section names in order, 3 to 10), "type", "colour", "hero",',
   '"productAndWork" (how the product and our work are shown),',
-  '"motion", "statement" (one id above), "shows" ("product", "output"',
+  '"motion", "cites" (1 to 8 item ids of the website knowledge core',
+  'your concept meets or avoids, such as L2 or G18), "statement" (one',
+  'id above), "shows" ("product", "output"',
   'or "none"), "screenIds" (the screens or outputs it shows, from the',
   'list), "sampleLabelled" (true when any sample data is marked as an',
   "example). Each text value is one line of at most 200 characters."]
@@ -72,11 +80,12 @@ export function draftPrompt(i: MarketingCouncilInput,
 }
 
 /** A draft as the reviewers see it: a neutral label, no drafter. */
-export function reviewPrompt(shown: { label: string;
+export function reviewPrompt(i: MarketingCouncilInput, shown: { label: string;
   draft: MarketingCouncilDraft }[], backs: number): string {
   const rows = shown.map(({ label, draft: { id: _i, drafter: _d, ...c } }) =>
     ({ label, ...c }));
-  return [data("drafts, drafter hidden", JSON.stringify(rows, null, 1)),
+  return [data(`website knowledge core, id ${coreId(i)}`, i.core.text), "",
+    data("drafts, drafter hidden", JSON.stringify(rows, null, 1)),
     "", `Round 3, cross-review. Back the best ${backs} drafts, best`,
     `first. The council keeps ${MARKETING_COUNCIL_PICKS} of the backed`,
     "ones as a set: whole designs that differ from each other, bold,",
@@ -86,7 +95,8 @@ export function reviewPrompt(shown: { label: string;
     "80 words}."].join("\n");
 }
 
-const Notes = MarketingCouncilNote.omit({ member: true });
+const Notes = MarketingCouncilNote.omit({ member: true })
+  .extend({ core: z.string() });
 const Concepts = z.strictObject({ concepts: z.array(
   MarketingCouncilConceptBody).min(MARKETING_COUNCIL_DRAFTS_MIN)
   .max(MARKETING_COUNCIL_DRAFTS_MAX) });

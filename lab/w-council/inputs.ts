@@ -2,6 +2,11 @@
 // (lab/client-zero/work) and an invented UAE client.
 import fs from "node:fs";
 import path from "node:path";
+import { marketingReadCouncilCore } from
+  "../../packages/runner/src/council-core";
+
+const core = (sector: string) => marketingReadCouncilCore(
+  path.resolve("."), { sector, stage: "concept" });
 
 const WORK = "lab/client-zero/work";
 const read = (f: string) => fs.readFileSync(path.resolve(f), "utf8");
@@ -39,6 +44,7 @@ export const clientZero = (job: string) => ({ job,
   websiteStudy: body("assessment-website", ["looked", "opportunities",
     "topThree"]),
   statements: statements(), screens: screens(), software: true,
+  core: core("software: marketing and insurance broker systems"),
   benchReference: read(REF) });
 
 const BRIEF = [
@@ -64,6 +70,7 @@ const STUDY = [
 
 export const invented = (job: string) => ({ job, brief: BRIEF,
   websiteStudy: STUDY, software: false, screens: [],
+  core: core("health: physiotherapy clinic"),
   statements: [
     { id: "S1", text: "Palm Courtyard is the calm, expert physio for "
       + "people who sit, run and ageing parents, in English and Arabic." },

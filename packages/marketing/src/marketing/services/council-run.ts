@@ -1,5 +1,5 @@
 // The concept council (LEDGER 4lm steps 3 and 4). One entry point:
-// `runMarketingCouncil(input, members, options)`. Round 1 each member
+// `marketingRunCouncil(input, members, options)`. Round 1 each member
 // brainstorms; round 2 each sees every note and drafts whole-page
 // concepts; round 3 each cross-reviews, drafter hidden, and the code
 // takes the five by backers within the contract's floors. The five
@@ -7,7 +7,7 @@
 // timed against a limit of five minutes it cannot raise; a run past
 // it, or one that fails any gate, comes back as a refused record.
 import {
-  MarketingCouncilRecord, MARKETING_COUNCIL_BACKS,
+  MarketingCouncilRecord, MARKETING_COUNCIL_BACKS, MARKETING_COUNCIL_PACK,
   MARKETING_COUNCIL_MEMBERS_MIN, MARKETING_COUNCIL_PICKS,
   MARKETING_COUNCIL_TARGET_MS, MARKETING_COUNCIL_VENDORS_MIN,
   type MarketingCouncilBench, type MarketingCouncilDraft,
@@ -17,16 +17,18 @@ import {
 import { benchPrompt, benchResult, BENCH_SYSTEM, councilItems,
   readVerdict, referenceItems } from "./council-bench";
 import { conceptProblems, councilConcepts } from "./council-concepts";
+import { coreHolds } from "./council-core";
 import { choose, draftProblems, tally } from "./council-gates";
 import {
-  brainstormPrompt, COUNCIL_SYSTEM, draftPrompt, readBacks,
+  brainstormPrompt, COUNCIL_SYSTEM, coreId, draftPrompt, readBacks,
   readConcepts, readNote, reviewPrompt,
 } from "./council-prompts";
 import {
   each, elapsed, overLimit, startRun, type CouncilRun,
 } from "./council-round";
 import type {
-  MarketingCouncilMember, MarketingCouncilOptions,
+  MarketingCouncilAnswer, MarketingCouncilMember,
+  MarketingCouncilOptions,
 } from "./council-types";
 
 type Work = { notes: MarketingCouncilNote[];
@@ -55,16 +57,34 @@ function quorum(r: CouncilRun, round: string): void {
   }
 }
 
+/** A round-1 note, if its member carries the core: it says the core's
+ * id back and, when it reaches packs by itself, has read the guide. */
+function carried(r: CouncilRun, i: MarketingCouncilInput,
+  m: MarketingCouncilMember, a: MarketingCouncilAnswer) {
+  const note = readNote(a.text);
+  if (note.core !== coreId(i)) {
+    throw new Error("the answer does not carry the website knowledge core");
+  }
+  const files = [...(r.read.get(m.id) ?? [])];
+  if (m.readsPacks === true && !files.some((f) =>
+    f.startsWith(`${MARKETING_COUNCIL_PACK}/`))) {
+    throw new Error(`read no file of the ${MARKETING_COUNCIL_PACK} pack`);
+  }
+  r.acked.set(m.id, i.core.hash);
+  return note;
+}
+
 async function brainstorm(r: CouncilRun, i: MarketingCouncilInput, w: Work) {
   const got = await each(r, "brainstorm", COUNCIL_SYSTEM,
-    () => brainstormPrompt(i), (_m, t) => readNote(t));
-  w.notes = got.map((g) => ({ member: g.member.id, ...g.value }));
+    () => brainstormPrompt(i), (m, a) => carried(r, i, m, a));
+  w.notes = got.map(({ member, value: { core: _c, ...n } }) =>
+    ({ member: member.id, ...n }));
   quorum(r, "round 1");
 }
 
 async function draft(r: CouncilRun, i: MarketingCouncilInput, w: Work) {
   const got = await each(r, "draft", COUNCIL_SYSTEM,
-    () => draftPrompt(i, w.notes), (_m, t) => readConcepts(t));
+    () => draftPrompt(i, w.notes), (_m, a) => readConcepts(a.text));
   for (const { member, value } of got) {
     value.forEach((c, n) => {
       const id = `${member.id}-${n + 1}`;
@@ -93,8 +113,8 @@ async function review(r: CouncilRun, i: MarketingCouncilInput, w: Work) {
   const labels = new Map(shown.map((s) => [s.label, s.draft.id]));
   const count = Math.min(MARKETING_COUNCIL_BACKS, shown.length);
   const got = await each(r, "review", COUNCIL_SYSTEM,
-    () => reviewPrompt(shown, count), (_m, t) => {
-      const b = readBacks(t);
+    () => reviewPrompt(i, shown, count), (_m, a) => {
+      const b = readBacks(a.text);
       if (b.backs.some((l) => !labels.has(l))
         || new Set(b.backs).size !== count || b.backs.length !== count) {
         throw new Error(`backs are not ${count} different drafts shown`);
@@ -121,8 +141,8 @@ async function judge(r: CouncilRun, i: MarketingCouncilInput, w: Work) {
   const flips = new Map(r.members.map((m) => [m.id, r.rng() < 0.5]));
   const got = await each(r, "bench", BENCH_SYSTEM, (m) =>
     benchPrompt(ours, theirs, flips.get(m.id) === true),
-  (m, t) => ({ member: m.id,
-    ...readVerdict(t, flips.get(m.id) === true) }));
+  (m, a) => ({ member: m.id,
+    ...readVerdict(a.text, flips.get(m.id) === true) }));
   if (got.length === 0) stop("no member gave a verdict on the bench");
   w.bench = benchResult(got.map((g) => g.value));
   quorum(r, "the bench");
@@ -130,11 +150,20 @@ async function judge(r: CouncilRun, i: MarketingCouncilInput, w: Work) {
     + "to the owner's five");
 }
 
-function record(r: CouncilRun, job: string, w: Work, why?: string) {
+function seatsOf(r: CouncilRun, w: Work) {
+  return [...r.seats.values()].map((s) => ({ ...s, ms: Math.round(s.ms),
+    core: { hash: r.acked.get(s.id) ?? "", filesRead: [...(r.read.get(s.id)
+      ?? [])], readsPacks: r.members.find((m) => m.id === s.id)
+      ?.readsPacks === true },
+    cited: [...new Set(w.drafts.filter((d) => d.drafter === s.id)
+      .flatMap((d) => d.cites))] }));
+}
+
+function record(r: CouncilRun, i: MarketingCouncilInput, w: Work,
+  why?: string) {
   const ms = Math.round(elapsed(r));
-  const seats = [...r.seats.values()].map((s) => ({ ...s,
-    ms: Math.round(s.ms) }));
-  return MarketingCouncilRecord.parse({ job,
+  const seats = seatsOf(r, w);
+  return MarketingCouncilRecord.parse({ job: i.job, coreHash: i.core.hash,
     status: why === undefined ? "accepted" : "refused",
     ...(why === undefined ? {} : { refusedWhy: why.slice(0, 600) }),
     seats, ...w, elapsedMs: ms, targetMs: MARKETING_COUNCIL_TARGET_MS,
@@ -147,7 +176,7 @@ function record(r: CouncilRun, job: string, w: Work, why?: string) {
 /** Runs the council. Always returns a record: `accepted` with the
  * five, or `refused` with the reason (past five minutes, a member
  * lost, a gate broken, the bench lost). */
-export async function runMarketingCouncil(input: MarketingCouncilInput,
+export async function marketingRunCouncil(input: MarketingCouncilInput,
   members: MarketingCouncilMember[], options: MarketingCouncilOptions = {}):
   Promise<MarketingCouncilRecord> {
   const r = startRun(members, options);
@@ -155,14 +184,16 @@ export async function runMarketingCouncil(input: MarketingCouncilInput,
   const w: Work = { notes: [], drafts: [], dropped: [], reviews: [],
     picks: [] };
   try {
+    if (!coreHolds(input.core)) stop("the core's hash is not the hash of "
+      + "its text");
     quorum(r, "the call to sit");
     await brainstorm(r, input, w);
     await draft(r, input, w);
     await review(r, input, w);
     await judge(r, input, w);
-    return record(r, input.job, w);
+    return record(r, input, w);
   } catch (e) {
-    if (e instanceof Refused) return record(r, input.job, w, e.message);
+    if (e instanceof Refused) return record(r, input, w, e.message);
     throw e;
   } finally {
     clearTimeout(timer);

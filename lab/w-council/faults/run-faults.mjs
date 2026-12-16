@@ -40,6 +40,23 @@ const faults = [
   { id: "F12-product-floor-removed", file: `${S}/council-concepts.ts`,
     from: "if (software && led < MARKETING_PRODUCT_LED_MIN) {",
     to: "if (false) {" },
+  { id: "F13-core-hash-not-required", file: `${S}/council-run.ts`,
+    from: "if (note.core !== coreId(i)) {", to: "if (false) {" },
+  { id: "F14-pack-read-not-required", file: `${S}/council-run.ts`,
+    from: "if (m.readsPacks === true && !files.some((f) =>",
+    to: "if (false && !files.some((f) =>" },
+  { id: "F15-record-accepts-seat-without-core", file: C,
+    from: "if (s.core?.hash !== r.coreHash) {", to: "if (false) {" },
+  { id: "F16-record-accepts-no-guide-read", file: C,
+    from: "} else if (s.core.readsPacks && !s.core.filesRead.some((f) =>",
+    to: "} else if (false && !s.core.filesRead.some((f) =>" },
+  { id: "F17-core-hash-not-checked", file: `${S}/council-run.ts`,
+    from: "if (!coreHolds(input.core)) stop(", to: "if (false) stop(" },
+  { id: "F18-unknown-cite-allowed", file: `${S}/council-gates.ts`,
+    from: "if (!i.core.ruleIds.includes(c)) {", to: "if (false) {" },
+  { id: "F19-core-left-out-of-the-prompt", file: `${S}/council-prompts.ts`,
+    from: "item ids are cited\", i.core.text),",
+    to: "item ids are cited\", \"\"),", },
 ];
 
 const test = () => {

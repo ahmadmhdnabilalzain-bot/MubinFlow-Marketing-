@@ -1,5 +1,5 @@
 // Which item of the web never list each check serves. The ids are
-// those of `skills/web-developer/checklists/anti-patterns*.md`; a test
+// those of `skills/website-guide/anti-patterns*.md`; a test
 // reads those files and fails if one named here is not there.
 
 /** Bar check id (as `bar/checks.mjs` names it) to never-list items. */

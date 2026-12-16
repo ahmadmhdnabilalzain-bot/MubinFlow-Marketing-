@@ -1,13 +1,31 @@
 // A scripted council: members that answer each phase from the prompt,
 // the way a model would, with nothing paid. Used by the council tests.
-import type {
-  MarketingCouncilAsk, MarketingCouncilInput, MarketingCouncilMember,
+import type { MarketingCouncilInput } from "@payroll/contract";
+import {
+  marketingBuildCouncilCore, type MarketingCouncilAsk,
+  type MarketingCouncilMember,
 } from "../../src/marketing";
 
 export const REF_MARK = "REFERENCE-ITEM";
 const SCREENS = ["home", "plan", "figures", "orders", "invoice", "tiers"];
 
+const guide = (name: string, ids: string, extra = "") => ({
+  path: `skills/website-guide/${name}`,
+  text: `# ${name}\n${ids.split(" ").map((i) => `### ${i}. Item ${i}\n`)
+    .join("")}${extra}` });
+
+export const FILES = [guide("anti-patterns.md", "L1 L2 S1"),
+  guide("anti-patterns-2.md", "M1 C1 T1"), guide("minimum-bar.md", ""),
+  guide("master-guide.md", "", "## Colour\n### G1. Balance\n"
+    + "## Spacing\n### G11. Scale\n## Typography\n### G18. Scale\n"),
+  guide("premium-brand-site.md", "", "## Concept\n- [ ] one\n"
+    + "## Performance gates\n- [ ] two\n")];
+
+export const core = marketingBuildCouncilCore(FILES,
+  { sector: "software", stage: "concept" });
+
 export const input: MarketingCouncilInput = {
+  core,
   job: "INT-council-test", brief: "A UAE software suite for businesses.",
   websiteStudy: "The current site is one long page with one product.",
   statements: [1, 2, 3, 4, 5].map((n) => ({ id: `S${n}`,
@@ -23,6 +41,7 @@ export type Script = {
   bench?: "council" | "reference" | "tie"; ms?: number;
   fail?: "draft" | "review"; headline?: (n: number) => string;
   costUsd?: number; hang?: boolean; tick?: () => void;
+  noCore?: boolean; reads?: boolean; files?: string[]; cites?: string[];
   text?: (phase: string) => string | undefined;
 };
 
@@ -34,12 +53,14 @@ const concept = (id: string, n: number, s: Script) => ({
   type: `Type ${id}`, colour: `Colour ${id} ${n}`, hero: `Hero ${id} ${n}`,
   productAndWork: "Real screens shown", motion: "Slow scroll",
   statement: `S${((n + id.length) % 5) + 1}`, shows: "product" as const,
-  screenIds: [SCREENS[(n + id.length) % 6]], sampleLabelled: true });
+  screenIds: [SCREENS[(n + id.length) % 6]], sampleLabelled: true,
+  cites: s.cites ?? ["L1", "G1"] });
 
 /** Five labels with as many different statements as there are. */
 function labelsOf(prompt: string): string[] {
-  const a = prompt.indexOf("\n[") + 1;
-  const b = prompt.lastIndexOf("]\n[END DATA]");
+  const from = prompt.indexOf("[DATA drafts");
+  const a = prompt.indexOf("\n[\n", from) + 1;
+  const b = prompt.indexOf("\n]\n[END DATA]", a) + 2;
   const rows = JSON.parse(prompt.slice(a, b + 1)) as
     { label: string; statement: string }[];
   const first = new Map<string, string>();
@@ -63,7 +84,8 @@ function answer(id: string, s: Script, a: MarketingCouncilAsk): string {
   if (s.text?.(a.phase) !== undefined) return s.text(a.phase)!;
   if (a.phase === "brainstorm") return JSON.stringify({
     sector: `sector ${id}`, attractive: `attractive ${id}`,
-    extraValue: `value ${id}` });
+    extraValue: `value ${id}`,
+    core: s.noCore ? "none" : core.hash.slice(0, 16) });
   if (a.phase === "draft") return JSON.stringify({ concepts:
     [1, 2, 3].map((n) => concept(id, n, s)) });
   if (a.phase === "review") {
@@ -79,12 +101,14 @@ export function member(id: string, s: Script = {}): MarketingCouncilMember
   & { calls: MarketingCouncilAsk[] } {
   const calls: MarketingCouncilAsk[] = [];
   return { id, calls, vendor: s.vendor ?? id, model: `${id}-model`,
+    ...(s.reads === undefined ? {} : { readsPacks: s.reads }),
     async ask(a) {
       calls.push(a);
       s.tick?.();
       if (s.hang) return new Promise(() => undefined);
       if (s.fail === a.phase) throw new Error(`${id} did not answer`);
-      return { text: answer(id, s, a), costUsd: s.costUsd ?? 0.01 };
+      return { text: answer(id, s, a), costUsd: s.costUsd ?? 0.01,
+        ...(s.files === undefined ? {} : { filesRead: s.files }) };
     } };
 }
 

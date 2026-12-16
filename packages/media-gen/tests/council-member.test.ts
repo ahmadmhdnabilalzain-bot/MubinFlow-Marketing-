@@ -1,0 +1,41 @@
+// The council's Gemini member against a scripted stand-in: no live
+// call, no key.
+import { describe, expect, it } from "vitest";
+import { marketingGeminiCouncilMember } from "../src";
+import { json, scripted } from "./kit";
+
+const RELAY = "https://relay.example.test";
+const ask = (signal = new AbortController().signal) => ({
+  phase: "draft" as const, system: "role", prompt: "question", signal });
+const reply = json(200, { candidates: [{ content: { parts: [
+  { text: '{"ok":true}' }] }, finishReason: "STOP" }],
+usageMetadata: { promptTokenCount: 1000, candidatesTokenCount: 200 } });
+
+describe("the Gemini council member", () => {
+  it("answers through the relay and reports its cost and vendor", async () => {
+    const s = scripted(() => reply);
+    const m = marketingGeminiCouncilMember({ id: "gemini", http: s.http,
+      relay: RELAY, job: "INT-council" });
+    const a = await m.ask(ask());
+    expect(a.text).toBe('{"ok":true}');
+    expect(a.costUsd).toBeGreaterThan(0);
+    expect([m.vendor, m.readsPacks]).toEqual(["google", undefined]);
+    expect(s.seen[0]!.url).toContain(`${RELAY}/generativelanguage`);
+    expect(s.seen[0]!.headers["x-goog-api-key"]).toBeUndefined();
+  });
+  it("throws with the provider's words when no answer comes", async () => {
+    const s = scripted(() => json(401, {}));
+    const m = marketingGeminiCouncilMember({ id: "gemini", http: s.http,
+      relay: RELAY, job: "INT-council" });
+    await expect(m.ask(ask())).rejects.toThrow(/did not accept the key/);
+  });
+  it("does not call once the council has run out of time", async () => {
+    const s = scripted(() => reply);
+    const m = marketingGeminiCouncilMember({ id: "gemini", http: s.http,
+      relay: RELAY, job: "INT-council" });
+    const ctl = new AbortController();
+    ctl.abort();
+    await expect(m.ask(ask(ctl.signal))).rejects.toThrow(/ran out of time/);
+    expect(s.seen).toHaveLength(0);
+  });
+});
