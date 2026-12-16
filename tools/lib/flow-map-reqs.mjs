@@ -44,8 +44,9 @@ export const REQS = {
     fn('tools/lib/intake-gate.mjs', 'signedIntakeProblems',
       'tools/visual-flow-intake.test.mjs')] },
     { id: 'intake-site', ledger: '4lm 2', text: 'an upgrade cannot ' +
-      'be handed over without the survey of the client\'s site', probes: [fn(`${MK}intake-chat-` +
-      'fields.ts', 'marketingChatProblems', CHAT)] },
+      'be handed over without the survey of the client\'s site',
+    probes: [fn(`${MK}intake-chat-fields.ts`, 'marketingChatProblems',
+      CHAT)] },
     { id: 'intake-scenario', ledger: '4ls', text: 'the intake records ' +
       'upgrade or new and the reviewer judges that scenario',
     probes: [fn(`${MK}intake-chat-fields.ts`, 'marketingChatProblems',
