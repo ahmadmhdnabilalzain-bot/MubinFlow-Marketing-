@@ -17,7 +17,7 @@ reading it and asking what the model would judge worse without it.
 ## route
 
 Concepts, territories and prompts, before anything is made. About
-24k tokens.
+25k tokens.
 
 - creative-director/SKILL.md
 - industry-playbooks/know-the-business.md
@@ -38,7 +38,7 @@ Concepts, territories and prompts, before anything is made. About
 
 ## picture
 
-Stills and AI pictures: finished or near-final. About 30k tokens.
+Stills and AI pictures: finished or near-final. About 26k tokens.
 
 - creative-director/SKILL.md
 - industry-playbooks/know-the-business.md
@@ -60,7 +60,7 @@ Stills and AI pictures: finished or near-final. About 30k tokens.
 ## render
 
 A Blender or CG render, before it goes to the picture model. About
-28k tokens.
+25k tokens.
 
 - creative-director/SKILL.md
 - industry-playbooks/know-the-business.md
@@ -80,7 +80,7 @@ A Blender or CG render, before it goes to the picture model. About
 
 ## film
 
-Cuts, clips and motion, with their sound as heard. About 30k tokens.
+Cuts, clips and motion, with their sound as heard. About 26k tokens.
 
 - creative-director/SKILL.md
 - industry-playbooks/know-the-business.md
@@ -117,7 +117,7 @@ Voice, music and effects, judged by listening. About 16k tokens.
 ## web
 
 A page or hero as built: judged on screenshots at phone and desktop
-width, in both directions. About 32k tokens.
+width, in both directions. About 23k tokens.
 
 - creative-director/SKILL.md
 - industry-playbooks/know-the-business.md
