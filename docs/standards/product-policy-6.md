@@ -2,6 +2,11 @@
 
 Part 6 of 9.
 
+#### `qa-covers-landing-page`
+Row: qa-report needs landing-page-spec (signed-off).
+When: the page is a campaign landing page.
+Holds when in scope: the producing agent only.
+
 #### `email-carries-copy`
 Row: email-campaign needs copy-deliverable (signed-off).
 When: the email carries a piece's copy.
@@ -102,6 +107,16 @@ Holds when in scope: email-and-messaging.
 Row: change-order needs service-plan (signed-off).
 When: the client bought one service alone.
 Holds when in scope: standalone.
+
+#### `site-is-upgrade`
+Row: council-record needs assessment-website (signed-off).
+When: the job upgrades an existing website.
+Holds when in scope: the client's profile says so.
+
+#### `site-is-upgrade`
+Row: website-concept needs assessment-website (signed-off).
+When: the job upgrades an existing website.
+Holds when in scope: the client's profile says so.
 
 #### `mark-carries-arabic`
 Row: logo-routes needs arabic-brand-sheet (signed-off).
@@ -269,17 +284,3 @@ Holds when in scope: email-and-messaging.
 Row: account-plan needs engagement-log (draft).
 When: the agency handles the replies.
 Holds when in scope: the released plan says so.
-
-#### `logo-not-sold-alone`
-Row: arabic-brand-sheet needs marketing-strategy (signed-off).
-When: the client did not buy a logo alone.
-Holds when in scope: organic-social, paid, paid-social, paid-search,
-search-optimisation, search-keywords, email-and-messaging, conversion, website.
-
-## Lifecycle
-
-#### `client-brief`
-Service: always. Cadence: once.
-Client approval: always. Release: yes, by person.
-Screen: intake.
-Needs: proposal (came-by-proposal).

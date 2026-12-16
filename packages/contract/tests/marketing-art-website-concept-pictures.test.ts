@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { MarketingWebsiteConceptPictures }
-  from "../src/marketing-art-website-concept-pictures";
+import {
+  MarketingWebsiteConceptPictures,
+  marketingChosenDesign,
+} from "../src/marketing-art-website-concept-pictures";
 import { firstIssuePath, loadFixture, withPath } from "./marketing-fixture";
 
 const good = loadFixture("website-concept-pictures");
@@ -59,5 +61,49 @@ describe("website-concept-pictures", () => {
   });
   it("rejects a ranking with a gap", () => {
     expect(run("body.ranking.4.rank", 4)).toBe("body.ranking");
+  });
+  it("rejects a shortlist with a picture that is not premium", () => {
+    expect(run("body.shortlist", ["drum-glow", "quoz-map"]))
+      .toBe("body.shortlist.1");
+  });
+  it("rejects a pick that is not on the director's shortlist", () => {
+    const first = ["cup-layers", "drum-glow", "bean-path", "quoz-map",
+      "sack-skyline"];
+    const at = withPath(withPath(good, "body.clientPick.pick",
+      "cup-layers"), "body.clientPick.order", first);
+    expect(MarketingWebsiteConceptPictures.safeParse(at).success)
+      .toBe(false);
+    const heroed = withPath(at, "body.clientPick.heroCheck",
+      { ...good.body.choice.heroCheck });
+    expect(MarketingWebsiteConceptPictures.safeParse(heroed).success)
+      .toBe(true);
+    expect(firstIssuePath(MarketingWebsiteConceptPictures,
+      withPath(heroed, "body.shortlist", ["drum-glow"])))
+      .toBe("body.clientPick.pick");
+  });
+  it("lets the client pick past the winner, with its hero check", () => {
+    const heroCheck = { ...good.body.choice.heroCheck };
+    const other = withPath(good, "body.clientPick.pick", "cup-layers");
+    const order = ["cup-layers", "drum-glow", "bean-path", "quoz-map",
+      "sack-skyline"];
+    const base = withPath(other, "body.clientPick.order", order);
+    expect(firstIssuePath(MarketingWebsiteConceptPictures, base))
+      .toBe("body.clientPick.heroCheck");
+    const ok = withPath(base, "body.clientPick.heroCheck", heroCheck);
+    expect(MarketingWebsiteConceptPictures.safeParse(ok).success)
+      .toBe(true);
+  });
+  it("builds the client's pick on a client job, not the winner", () => {
+    const body = withPath(good, "body.clientPick.pick", "cup-layers").body;
+    expect(marketingChosenDesign(body, "client")).toBe("cup-layers");
+    expect(body.choice.winner).toBe("drum-glow");
+  });
+  it("has no design before a pick, and none from the wrong chooser", () => {
+    const none = { ...good.body, clientPick: undefined };
+    expect(marketingChosenDesign(none, "client")).toBeNull();
+    expect(marketingChosenDesign(good.body, "agency-only")).toBeNull();
+    const owner = withPath(good, "body.clientPick.by.role", "owner").body;
+    expect(marketingChosenDesign(owner, "agency-only")).toBe("drum-glow");
+    expect(marketingChosenDesign(owner, "client")).toBeNull();
   });
 });

@@ -56,13 +56,30 @@ export function marketingConditions(input: MarketingConditionsInput):
   return { ok: true, held: held.sort() };
 }
 
-/** The facts of a client that conditions read, from its languages and
- * how it came (`proposal` or `self-serve`). */
+const JobFacts = z.object({
+  scenario: z.enum(["new", "upgrade"]).optional(),
+  motion: z.enum(["static", "3d", "animated"]).optional(),
+});
+
+/** What the website job itself says (LEDGER 4lm, 4lo): whether it
+ * upgrades a site that exists, and the motion the client chose. */
+export type MarketingJobFacts = {
+  scenario?: "new" | "upgrade";
+  motion?: "static" | "3d" | "animated";
+};
+
+/** The facts of a client that conditions read, from its languages, how
+ * it came (`proposal` or `self-serve`) and the website job's facts. */
 export function marketingClientFacts(languages: readonly string[],
-  cameBy?: string): string[] {
+  cameBy?: string, job: MarketingJobFacts = {}): string[] {
   const r = marketingParse(z.array(z.string()), languages);
+  const j = marketingParse(JobFacts, job);
+  const f = j.ok ? j.data : {};
   return [...(r.ok && r.data.includes("ar") ? ["client-writes-arabic"] : []),
-    ...(cameBy === "proposal" ? ["came-by-proposal"] : [])];
+    ...(cameBy === "proposal" ? ["came-by-proposal"] : []),
+    ...(f.scenario === "upgrade" ? ["site-is-upgrade"] : []),
+    ...(f.motion === "3d" || f.motion === "animated"
+      ? ["motion-is-moving"] : [])];
 }
 
 /** Services sold as a route of their own, not part of the marketing

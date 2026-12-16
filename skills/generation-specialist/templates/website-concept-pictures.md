@@ -79,13 +79,20 @@ Winner: the concept id; it is rank 1 and `premium`.
 Why: the reason, against the references.
 Approved by: `creative-director`, YYYY-MM-DD.
 
+## Shortlist
+The pictures `creative-director` lets through to the client (a list of
+concept ids, each `premium`). The director's Choice above is a
+recommendation; the shortlist gates what the client sees (`LEDGER.md` 4lo).
+
 ## Client pick
-A client job only: the client sees the five pictures (previews, never
-originals) and selects. Pick: the concept id, among those `creative-director`
-passed as `premium`. Order: all five ids, the pick first. Turned down: each
+The pick is binding: it chooses the design every later step builds. The
+client sees the shortlisted pictures (previews, never originals) and
+selects. Pick: the concept id, on the shortlist. Hero check: when the pick
+is not the director's winner, the sector file's hero judgement of the pick
+(file, passed, note). Order: all five ids, the pick first. Turned down: each
 picture the client rejects with the reason; it feeds the lessons. Comments:
-the client's words. By: name, client. Date: YYYY-MM-DD. Not applicable on our
-own site, where the owner reviews the concepts and the pictures.
+the client's words. By: name, client (on our own site: the owner, role
+owner). Date: YYYY-MM-DD.
 
 ## Retired looks
 A look the creative director rejected is retired, not polished (`LEDGER.md`

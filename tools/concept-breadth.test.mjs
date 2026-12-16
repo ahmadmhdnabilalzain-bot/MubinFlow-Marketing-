@@ -126,11 +126,14 @@ test('the concept picture is the whole landing page, not a hero', () => {
 const top = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..');
 const json = (f) => JSON.parse(fs.readFileSync(path.join(top, f), 'utf8'));
-test('the lifecycle: the concept needs strategy and brand, not direction',
+test('the lifecycle: the concept needs intake and council, not direction',
   () => {
     const life = loadLifecycle(top, json('org/org.json')).data.artifacts;
     const needs = life['website-concept'].needs.map((n) => n.artifact);
-    assert.deepEqual(needs.sort(), ['assessment-website', 'client-brief']);
+    assert.deepEqual(needs.sort(), ['client-brief', 'council-record']);
+    const cites = life['website-concept'].cites.map((n) => n.artifact);
+    assert.deepEqual(cites.sort(), ['brand-guidelines',
+      'marketing-strategy', 'website-brief']);
     const site = json('org/services.json').services
       .find((x) => x.id === 'website');
     assert.ok(!site.artifacts.includes('creative-direction'));
@@ -146,24 +149,26 @@ test('the concept is written from strategy and brand, no direction', () => {
   assert.ok(!CITED.includes('creative-direction'));
   for (const k of ['client-brief', 'assessment-website',
     'product-screen-inventory']) assert.ok(CITED.includes(k), k);
-  assert.ok(!CITED.includes('marketing-strategy'));
+  assert.deepEqual(CHAIN, ['client-brief', 'council-record']);
+  assert.ok(!CITED.includes('creative-direction'));
 });
 
-test('a concept job with the website study unsigned is refused', () => {
-  const r = (signed) => refusals({ ...order, signed },
-    rec({ kind: 'make' }), undefined, ['client-brief', 'assessment-website'],
-    'creative-director');
-  assert.deepEqual(r(['client-brief']).filter((p) =>
+test('an upgrade job with the website study unsigned is refused', () => {
+  const r = (signed) => refusals({ ...order, signed, scenario: 'upgrade' },
+    rec({ kind: 'make' }), undefined, ['client-brief', 'council-record',
+      'assessment-website'], 'creative-director');
+  assert.deepEqual(r(['client-brief', 'council-record']).filter((p) =>
     /assessment-website/.test(p)), [
     'website-concept: assessment-website is not signed off',
     'website-concept: the signed chain lacks assessment-website']);
-  assert.deepEqual(r(['client-brief', 'assessment-website']), []);
+  assert.deepEqual(r(['client-brief', 'council-record',
+    'assessment-website']), []);
 });
 
-test('no creative-direction, strategy or brand is needed at all', () => {
+test('a new site needs no study, strategy, brand or direction', () => {
   const out = refusals({ ...order, signed: ['client-brief',
-    'assessment-website'] }, rec({ kind: 'make' }), undefined,
-  ['client-brief', 'assessment-website'], 'creative-director');
+    'council-record'] }, rec({ kind: 'make' }), undefined,
+  ['client-brief', 'council-record'], 'creative-director');
   assert.deepEqual(out, []);
 });
 

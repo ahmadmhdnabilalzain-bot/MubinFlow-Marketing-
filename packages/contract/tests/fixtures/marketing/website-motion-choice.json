@@ -1,0 +1,66 @@
+{
+  "_from": "skills/account-manager/examples/motion-choice.md",
+  "envelope": {
+    "artifact": "website-motion-choice",
+    "client": "Najma Dental Clinic (fictional)",
+    "version": 1,
+    "date": "2027-06-08",
+    "author": "account-manager",
+    "status": "released",
+    "builtFrom": [
+      {
+        "artifact": "website-concept-pictures",
+        "version": 1
+      }
+    ],
+    "reviews": [
+      {
+        "by": "creative-director",
+        "verdict": "agree",
+        "date": "2027-06-08"
+      }
+    ],
+    "signOff": {
+      "by": "operations-manager",
+      "date": "2027-06-09"
+    },
+    "openItems": [],
+    "handOff": [
+      {
+        "to": "web-developer",
+        "next": "plans the build for the choice"
+      },
+      {
+        "to": "creative-director",
+        "next": "makes the motion if 3D or animated"
+      },
+      {
+        "to": "graphic-designer",
+        "next": "keeps the design to the choice"
+      }
+    ],
+    "clientApproval": {
+      "name": "Dr Najma",
+      "role": "owner",
+      "date": "2027-06-08",
+      "proof": "the chat reply"
+    },
+    "release": {
+      "by": "account-manager",
+      "date": "2027-06-09",
+      "level": 0
+    }
+  },
+  "body": {
+    "choice": {
+      "motion": "animated",
+      "job": "client",
+      "decidedBy": {
+        "name": "Dr Najma",
+        "role": "client"
+      },
+      "date": "2027-06-08",
+      "note": "Gentle movement, nothing that distracts from booking."
+    }
+  }
+}

@@ -79,20 +79,20 @@ tools:
       seo-change-set,paid-media-plan,campaign-build,cro-audit,experiment-plan,
       landing-page-spec,landing-page-build,qa-report,website-brief,
       website-concept,website-copy,website-concept-pictures,website-visuals,
-      website-design,website-motion,website-build,website-launch,lifecycle-map,
-      email-campaign,optimisation-plan,learning-log,performance-dashboard,
-      performance-report,social-report,ranking-report,paid-report,
-      lifecycle-report,client-report,effectiveness-case,client-update,
-      account-plan,escalation,ops-review,usage-report,sop,agency-scorecard,
-      service-plan,service-update,logo-brief,logo-routes,business-kit,
-      meeting-notes]},version: &s4 {type: integer,minimum: 1,maximum:
-      9007199254740991},part:{type: object,properties:{kind:{type: string,enum:
-      [sections,reviews,ledger,answers,openItems,handOff,effort,capacity,
-      hot-list]},names:{minItems: 1,maxItems: 20,type: array,items: &s5 {type:
-      string,pattern: "^[A-Za-z][A-Za-z0-9_]{0,59}$"}},by: &s6 {type: string,
-      enum:[managing-director,account-manager,client-onboarding,
-      marketing-strategist,project-manager,operations-manager,creative-director,
-      copywriter,graphic-designer,arabic-editor,gulf-reader,
+      website-design,council-record,website-motion-choice,website-motion,
+      website-build,website-launch,lifecycle-map,email-campaign,
+      optimisation-plan,learning-log,performance-dashboard,performance-report,
+      social-report,ranking-report,paid-report,lifecycle-report,client-report,
+      effectiveness-case,client-update,account-plan,escalation,ops-review,
+      usage-report,sop,agency-scorecard,service-plan,service-update,logo-brief,
+      logo-routes,business-kit,meeting-notes]},version: &s4 {type: integer,
+      minimum: 1,maximum: 9007199254740991},part:{type: object,properties:{kind:
+      {type: string,enum:[sections,reviews,ledger,answers,openItems,handOff,
+      effort,capacity,hot-list]},names:{minItems: 1,maxItems: 20,type: array,
+      items: &s5 {type: string,pattern: "^[A-Za-z][A-Za-z0-9_]{0,59}$"}},by:
+      &s6 {type: string,enum:[managing-director,account-manager,
+      client-onboarding,marketing-strategist,project-manager,operations-manager,
+      creative-director,copywriter,graphic-designer,arabic-editor,gulf-reader,
       social-media-manager,performance-lead,seo-specialist,ppc-specialist,
       cro-specialist,crm-email-specialist,costing-analyst,web-developer,
       marketing-analyst,generation-specialist,film-producer,film-editor,
@@ -816,7 +816,7 @@ For every task:
   `sound-designer`, `compositor`, `logo-designer`, `business-kit-designer`
 - Your pack: `skills/creative-director/SKILL.md`
 - You make: `brand-guidelines`, `creative-direction`, `creative-brief`,
-  `review-decision`, `website-concept`
+  `review-decision`, `website-concept`, `council-record`
 - You must never do these yourself (a person decides, or no-one does):
   `publish-ai-imagery-of-real-people`. Detail under "Never, for your role"
   below.
@@ -901,13 +901,28 @@ For every task:
   - reviewed by: `marketing-strategist`
   - signed off by: `creative-director`
   - client approval: always
-  - needs first: `client-brief` (signed-off); `assessment-website` (signed-off)
+  - needs first: `client-brief` (signed-off); `council-record` (signed-off)
+  - needs first when the job upgrades an existing website: `assessment-website`
+    (signed-off)
   - hands off to: `copywriter`, `graphic-designer`, `generation-specialist`,
     `web-developer`, `cro-specialist` (one Hand-off row for each, and no other;
     the signer and reviewers are reached by the sign-off route, not a Hand-off
     row)
   - feeds: `website-copy`, `website-concept-pictures`
   - released: yes, a person releases this kind of document
+- `council-record`: Concept council: members, notes, drafts, the five, timing
+  - stage production; cadence once
+  - reviewed by: `quality-reviewer`
+  - signed off by: `operations-manager`
+  - client approval: none
+  - needs first: `client-brief` (signed-off)
+  - needs first when the job upgrades an existing website: `assessment-website`
+    (signed-off)
+  - hands off to: `generation-specialist`, `marketing-strategist`,
+    `quality-reviewer` (one Hand-off row for each, and no other; the signer and
+    reviewers are reached by the sign-off route, not a Hand-off row)
+  - feeds: `website-concept`
+  - released: no, this kind of document is never released
 
 ### What else you handle
 
@@ -915,10 +930,11 @@ For every task:
   `research-dossier`, `competitor-watch`, `marketing-strategy`,
   `content-pillars`, `project-plan`, `work-request`, `brand-guidelines`,
   `disclosure-record`, `copy-deliverable`, `production-plan`, `trend-watch`,
-  `website-brief`, `website-concept-pictures`, `website-design`, `learning-log`,
-  `sop`, `agency-scorecard`, `logo-brief`, `logo-routes`, `meeting-notes`.
+  `website-brief`, `website-concept-pictures`, `website-design`,
+  `website-motion-choice`, `learning-log`, `sop`, `agency-scorecard`,
+  `logo-brief`, `logo-routes`, `meeting-notes`.
 - You review: `win-plan`, `marketing-strategy`, `content-calendar`,
-  `website-visuals`, `website-build`.
+  `website-visuals`, `website-motion-choice`, `website-build`.
 - You sign off: `arabic-brand-sheet`, `assessment-copy`, `assessment-design`,
   `assessment-arabic`, `copy-deliverable`, `design-deliverable`,
   `production-plan`, `generation-plan`, `rough-cut`, `video-deliverable`,
@@ -1013,6 +1029,8 @@ Open to every role, alone at every level: `read-analyse-and-draft`,
   `creative-director`; signer's manager `managing-director`
 - `website-design` (you sign): maker `graphic-designer`; signer
   `creative-director`; signer's manager `managing-director`
+- `website-motion-choice` (you review): maker `account-manager`; signer
+  `operations-manager`; signer's manager `managing-director`
 - `website-motion` (you sign): maker `web-developer`; signer
   `creative-director`; signer's manager `managing-director`
 - `website-build` (you review): maker `web-developer`; signer

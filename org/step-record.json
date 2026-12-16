@@ -7,8 +7,10 @@
   "flow": "website",
   "steps": [
     "website-brief",
+    "council-record",
     "website-concept",
     "website-concept-pictures",
+    "website-motion-choice",
     "website-copy",
     "website-visuals",
     "website-design",
