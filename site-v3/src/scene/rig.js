@@ -13,6 +13,12 @@ function at(i, back, up, side, ahead) {
     look: p.clone().add(V(ahead, 0.2, 0)) };
 }
 
+function wide(phone) {
+  const c = stationPoint(3.5), d = phone ? 150 : 105;
+  return { pos: c.clone().add(V(0, phone ? 40 : 30, DIR * d)),
+    look: c.clone().add(V(0, 0, 0)) };
+}
+
 export function poseFor(kind, phone) {
   const k = phone ? 1.05 : 1;
   switch (kind) {
@@ -20,7 +26,7 @@ export function poseFor(kind, phone) {
     case "0": return at(0, 11 * k, 2.4, 15 * k, 3);
     case "1": return at(1, 14 * k, 4, 20 * k, 8);
     case "more0": return at(2, 11 * k, 2.4, 15 * k, 3);
-    case "more1": return at(7, 11 * k, 2.4, 15 * k, 3);
+    case "more1": return wide(phone);
     default: return at(4, 20, 70, 20, 0);
   }
 }

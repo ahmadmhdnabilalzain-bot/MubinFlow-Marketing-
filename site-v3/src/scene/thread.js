@@ -32,7 +32,7 @@ void main(){
   float shim = 0.75 + 0.25 * sin(vU * 90.0 - uTime * 0.8);
   vec3 cool = vec3(0.5, 0.45, 0.2) * 0.4 * shim;
   float tail = 1.0 - smoothstep(uLive + 0.05, uLive + 0.4, vU);
-  gl_FragColor = vec4(mix(cool * tail, warm, lit), 1.0);
+  gl_FragColor = vec4(mix(cool * (0.3 + 0.7 * tail), warm, lit), 1.0);
 }`;
 
 export function makeThread(curve, uLive) {

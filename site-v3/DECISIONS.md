@@ -39,7 +39,8 @@ Pack paths are under `skills/web-developer/` unless stated.
 
 ## Copy decisions (logged, the owner is not asked)
 
-- Tagline "One flow. Every UAE sector.": short, true, no superlative.
+- Tagline "One flow. Eight sectors." (four words, C7); the UAE
+  is carried by the subline. The concept draft had a five-word line.
 - No figures, no client names, no invented proof: none supplied (C3).
 - "SEO and GEO" is spelled out in the client's own product line.
 

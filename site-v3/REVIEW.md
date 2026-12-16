@@ -59,3 +59,32 @@ chooser moved to the bottom corner; soft text scrim on desktop.
   translucent so text overprints the wordmark; (5) phone is a squeezed
   desktop, timid headline, empty phone beats.
 - Reviewer on Arabic: composed, not mirrored; no stop seen.
+
+### Fixes after round 3 (made for round 4)
+Curved thread that fades after the two live stations; bloom lowered;
+near-solid header; chooser only after the hero; larger phone
+headline, shorter phone beats; unlit stations recoloured.
+
+## Round 4 (English and Arabic, desktop and phone)
+
+- Films: EN 1440, EN 390, AR 1440, AR 390; gpu true (RTX 4090);
+  same references.
+- Grade claimed: agency-scale.
+- Verdict: fix, rubric level 3 with a stop on phone.
+- Critique, five defects: (1) phone: the station sat over the live
+  links in the hero grid (covered content); (2) the payoff is missing:
+  the six unlit stations are never seen together, the thread tail
+  fades to near-black; (3) the five-word headline breaks the four-word
+  limit and wraps badly; (4) headline glyphs ghost under the header,
+  thread crosses the chooser row, Arabic beat copy over bright mesh;
+  (5) beats 2 to 4 share one composition. (The reviewer judged the
+  action buttons 28 px high from reduced stills; they are 56 px.)
+- Reviewer on Arabic: hero is the best frame of either language;
+  composed right to left, not mirrored.
+
+### Fixes after round 4 (made for round 5)
+Headline now "One flow. Eight sectors." (Arabic: "مسار واحد. ثمانية
+قطاعات."); last beat pulls back to show all eight stations, two lit
+and six dim; thread tail fades to a dim line, not black; the hero
+sector row sits on a plate so nothing runs under the links; header
+solid behind the text; hero sizes for phone.

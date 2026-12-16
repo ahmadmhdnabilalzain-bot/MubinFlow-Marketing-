@@ -57,13 +57,13 @@ export function materials() {
       clearcoat: 1, clearcoatRoughness: 0.1 }),
     liveBand: std({ color: YELLOW, emissive: YELLOW,
       emissiveIntensity: 0.3, roughness: 0.6 }),
-    dimBand: std({ color: 0x2a2615, emissive: 0xf5d442,
-      emissiveIntensity: 0.07, roughness: 0.7, metalness: 0.3 }),
+    dimBand: std({ color: 0x4a4222, emissive: 0xf5d442,
+      emissiveIntensity: 0.16, roughness: 0.7, metalness: 0.3 }),
     silver: std({ color: 0xc9d2dd, metalness: 0.9, roughness: 0.3 }),
     liveCore: std({ color: YELLOW, emissive: YELLOW,
       emissiveIntensity: 1.4, roughness: 0.2 }),
-    dimCore: std({ color: 0x2a2615, emissive: 0xf5d442,
-      emissiveIntensity: 0.1, roughness: 0.4 }),
+    dimCore: std({ color: 0x4a4222, emissive: 0xf5d442,
+      emissiveIntensity: 0.2, roughness: 0.4 }),
   };
 }
 

@@ -15,7 +15,7 @@ main, .company { position: relative; z-index: 1; }
   position: fixed; inset-block-start: 0; inset-inline: 0; z-index: 20;
   display: flex; justify-content: space-between; align-items: center;
   padding: 1.1rem var(--gutter) 1.6rem;
-  background: linear-gradient(oklch(0.194 0.016 256.8 / 0.96) 70%, transparent);
+  background: linear-gradient(oklch(0.194 0.016 256.8) 72%, transparent);
 }
 .mark img { width: clamp(8.5rem, 14vw, 10.75rem); height: auto; }
 .lang {
@@ -135,3 +135,6 @@ h2 { font-size: var(--step-2); line-height: 1.05; font-weight: 650;
     transparent);
 }
 @media (max-width: 700px) { .beat::before { display: none; } }
+
+.rail { background: oklch(0.194 0.016 256.8 / 0.86);
+  padding: 0.9rem 1rem 0; margin-inline: -1rem; }
