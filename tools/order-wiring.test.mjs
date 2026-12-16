@@ -124,8 +124,18 @@ test('the motion choice follows the pick and its chooser', () => {
 test('payment gates the build, our own site only by its stand-in', () => {
   const row = life['website-build'];
   assert.equal(row.needsPaid, true);
-  assert.match(payProblems(row, { paid: false })[0], /not paid/);
-  assert.deepEqual(payProblems(row, { paid: true }), []);
+  const mine = { orderId: 'acme-site' };
+  assert.match(payProblems(row, { ...mine, payments: [] })[0],
+    /order acme-site is not paid/);
+  assert.deepEqual(payProblems(row, { ...mine, payments: [
+    { order: 'acme-site', paid: true }] }), []);
+  // another order's payment does not count (LEDGER 4lt)
+  assert.match(payProblems(row, { ...mine, payments: [
+    { order: 'bolt-site', paid: true }] })[0], /order acme-site is not paid/);
+  assert.match(payProblems(row, { payments: [{ order: 'acme-site',
+    paid: true }] })[0], /no order/);
+  assert.match(payProblems(row, { ...mine, payments: [
+    { order: 'acme-site', paid: false }] })[0], /not paid/);
   assert.equal(payProblems(row, { ownSite: true }).length, 1);
   assert.deepEqual(payProblems(row, { ownSite: true,
     standIn: { file: 'brief.md' } }), []);
@@ -147,7 +157,11 @@ test('the flow tool refuses the build until paid, then records it', () => {
   const signed = ['website-copy', 'website-visuals', 'website-design',
     'measurement-plan', 'website-brief', 'website-motion-choice'];
   flow(['init', order, '--signed', signed.join(','), '--job', 'client']);
-  assert.match(flow(['build', order, rec]), /REFUSED website-build: the order/);
+  assert.match(flow(['build', order, rec]),
+    /REFUSED website-build: order fictional-site is not paid/);
+  flow(['paid', order, '--order', 'bolt-site']);
+  assert.match(flow(['build', order, rec]), /REFUSED website-build: order/,
+    'another order paid does not release this build');
   flow(['paid', order]);
   assert.match(flow(['build', order, rec]), /RECORDED website-build/);
   flow(['init', order, '--signed', signed.join(','), '--job',
@@ -155,5 +169,5 @@ test('the flow tool refuses the build until paid, then records it', () => {
   assert.match(flow(['build', order, rec]), /RECORDED website-build/);
   flow(['init', order, '--signed', signed.join(','), '--job',
     'agency-only']);
-  assert.match(flow(['build', order, rec]), /REFUSED website-build: the order/);
+  assert.match(flow(['build', order, rec]), /REFUSED website-build: order/);
 });

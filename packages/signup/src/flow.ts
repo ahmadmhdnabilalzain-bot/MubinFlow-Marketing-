@@ -1,6 +1,7 @@
 // The flow of a new client: prove an e-mail, give the business name
 // and accept the terms, choose a tier, pay on the hosted page. The
 // client is made in the Store; its owner's session is the host's.
+import { marketingMonthOrderId } from "@payroll/contract";
 import type { Book, Order } from "./book";
 import type { EmailProof } from "./email-proof";
 import { ensureInvoice, type Supplier } from "./invoice";
@@ -134,7 +135,7 @@ export function createFlow(d: FlowDeps) {
         && buildOrder({ ...t, services }, d.vatBp);
       if (!draft) return refuse("bad-tier",
         "That tier cannot be ordered.");
-      const id = `${client}-${month()}`;
+      const id = marketingMonthOrderId(client, month());
       const had = await d.book.order(client, id);
       if (had?.state === "paid") {
         return refuse("already-paid", "This month is paid.");

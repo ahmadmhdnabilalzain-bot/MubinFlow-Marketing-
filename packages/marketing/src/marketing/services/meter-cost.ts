@@ -24,6 +24,8 @@ export type MarketingCostInput = {
   piece?: string;
   /** Where a run belongs, so its cost is summed by role and document. */
   task?: string; agent?: string; artifact?: string; version?: number;
+  /** The order the cost belongs to and what it is for (LEDGER 4lt). */
+  order?: string; kind?: string;
 };
 
 type In = ReturnType<typeof MarketingCostIn.parse>;
@@ -110,7 +112,7 @@ async function complete(p: MarketingMeterPorts, client: string,
 function replay(old: MarketingCostEntry, now: MarketingCostEntry):
   MarketingMeterAnswer<{ entry: MarketingCostEntry; already: boolean }> {
   const same = old.cost === now.cost && old.provider === now.provider
-    && old.piece === now.piece;
+    && old.piece === now.piece && old.order === now.order;
   return same ? marketingOk({ entry: old, already: true })
     : marketingRefuse("conflict", "that source was recorded otherwise");
 }
@@ -135,6 +137,8 @@ async function build(
     ...(i.agent === undefined ? {} : { agent: i.agent }),
     ...(i.artifact === undefined ? {} : { artifact: i.artifact }),
     ...(i.version === undefined ? {} : { version: i.version }),
+    ...(i.order === undefined ? {} : { order: i.order }),
+    ...(i.kind === undefined ? {} : { kind: i.kind }),
     provider: i.provider, source: { type: i.source.type, id: i.source.id },
     cost: i.cost, rate: r.rate, costAed: aed, recordedAt: now.instant });
   return parsed.success ? marketingOk({ value: parsed.data })

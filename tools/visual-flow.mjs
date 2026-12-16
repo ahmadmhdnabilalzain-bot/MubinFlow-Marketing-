@@ -4,7 +4,8 @@
 // concepts. It records each step and refuses one out of sequence.
 //   node tools/visual-flow.mjs init <order.json> [--client n]
 //     [--signed a,b] [--job agency-only|client] [--order-version n]
-//     [--scenario new|upgrade] [--stand-in file --stand-in-by role]
+//     [--scenario new|upgrade] [--order-id id]
+//     [--stand-in file --stand-in-by role]
 //     [--read file --read-by role --read-signed-by role]
 //     (the business read of the order, LEDGER 4jz; without it no step)
 //   node tools/visual-flow.mjs step <order.json> <record.json>
@@ -14,7 +15,9 @@
 //     (LEDGER 4lo: static, 3d or animated, after the pick)
 //   node tools/visual-flow.mjs build <order.json> <record.json>
 //     (refused unpaid unless our own site, stand-in recorded)
-//   node tools/visual-flow.mjs paid <order.json>
+//   node tools/visual-flow.mjs paid <order.json> [--order id]
+//     (LEDGER 4lt: payment is by order; only the job's own order pays
+//     its build)
 //   node tools/visual-flow.mjs send <order.json> <picture> --job <id>
 //     [--to client] [--own-site yes]   (LEDGER 4kv: a client gets only
 //     the watermarked preview until the order is paid and approved)
@@ -35,7 +38,7 @@ import { benchProblems } from './lib/concept-bench.mjs';
 import { readMark } from './lib/watermark.mjs';
 import {
   councilProblems, designBuildProblems, heldNeeds, motionChoiceProblems,
-  onlyWhenProblems, payProblems, shortlistOf,
+  onlyWhenProblems, orderIsPaid, payProblems, shortlistOf,
 } from './lib/order-wiring.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -108,7 +111,9 @@ function needsOf(step, order) {
 
 function init(file, opts) {
   write(file, { client: opts.client ?? 'fictional', signed:
-    (opts.signed ?? '').split(',').filter(Boolean), paid: false,
+    (opts.signed ?? '').split(',').filter(Boolean),
+    orderId: opts['order-id'] ?? `${opts.client ?? 'fictional'}-site`,
+    payments: [],
     job: opts.job ?? 'client', scenario: opts.scenario ?? 'new',
     ownSite: opts.job === 'agency-only',
     standIn: opts['stand-in'] ? { file: opts['stand-in'],
@@ -193,12 +198,22 @@ function build(file, recFile) {
   console.log(`RECORDED website-build ${rec.kind} by ${rec.role}`);
 }
 
+/** Records a payment: of the job's own order, or with --order of the
+ * order named (which does not pay this job's build). */
+function pay(file, opts) {
+  const o = read(file);
+  const id = opts.order ?? o.orderId;
+  write(file, { ...o, payments: [...(o.payments ?? []),
+    { order: id, paid: true }] });
+  console.log(`PAID order ${id}`);
+}
+
 async function send(file, picture, opts) {
   const order = read(file);
   const to = opts.to ?? 'client';
   const marked = (await readMark(picture)) === opts.job;
   const bad = sendProblems({ to, marked, ownSite: opts['own-site'] === 'yes',
-    paid: order.paid === true,
+    paid: orderIsPaid(order),
     approved: order.signed.includes('website-concept-pictures') });
   if (bad.length > 0) {
     for (const b of bad) console.log(`REFUSED ${b}`);
@@ -224,7 +239,7 @@ async function main(argv) {
   else if (cmd === 'pick') pick(file, rec);
   else if (cmd === 'motion') motion(file, rec);
   else if (cmd === 'build') build(file, rec);
-  else if (cmd === 'paid') write(file, { ...read(file), paid: true });
+  else if (cmd === 'paid') pay(file, opts);
   else if (cmd === 'send') await send(file, rec, opts);
   else throw new Error('usage: visual-flow.mjs init|step <order.json> ...');
 }

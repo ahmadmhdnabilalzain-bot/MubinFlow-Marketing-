@@ -3,6 +3,7 @@
 // sign-up package computes it; a page shows it as dirhams.
 import { z } from "zod";
 import { Timestamp, text } from "./primitives";
+import { MarketingOrderId } from "./marketing-order-id";
 import { MarketingClientId } from "./marketing-product-ids";
 
 const Fils = z.number().int().min(0).max(99_999_999_999);
@@ -28,7 +29,7 @@ const Vat = z.strictObject({
 
 /** The order of one client for one month. Key: its id. */
 export const MarketingSignupOrder = z.strictObject({
-  id: text(1, 100),
+  id: MarketingOrderId,
   client: MarketingClientId,
   month: z.string().regex(/^\d{4}-\d{2}$/),
   tier: text(1, 40),
@@ -73,7 +74,7 @@ export type MarketingSignupOrder = z.infer<typeof MarketingSignupOrder>;
 export const MarketingSignupPayment = z.strictObject({
   id: text(1, 120),
   client: MarketingClientId,
-  order: text(1, 100),
+  order: MarketingOrderId,
   kind: z.enum(["paid", "failed", "expired"]),
   amountFils: Fils,
   at: Timestamp,
@@ -93,7 +94,7 @@ const Party = z.strictObject({
 export const MarketingSignupInvoice = z.strictObject({
   number: text(1, 80),
   client: MarketingClientId,
-  order: text(1, 100),
+  order: MarketingOrderId,
   issuedOn: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   supplier: Party.extend({ issuer: text(1, 63),
     placeholder: z.boolean() }),
