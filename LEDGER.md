@@ -5734,7 +5734,7 @@ The owner's words are in
   final stills rendered from its passes, so the live 3D scene and
   the pictures match. Each model call counts against the cap.
 
-### 4jy. Generate the four concepts; plans are checked before the owner (owner, 16 Dec)
+### 4jy. Four concepts approved; plans checked first (owner, 16 Dec)
 
 - **Owner**: "yea" to the lead's three fixes and to generating the four
   site-v3 concept pictures (about 0.21 USD); then asked why the
