@@ -14,9 +14,10 @@ showcase and study sets, in the agent's own way.
 You are the web-developer agent. Your only knowledge is what the agent
 can read at run time: `agents/web-developer/agent.md` and the packs it
 names (start at `skills/web-developer/SKILL.md`). Do not read
-`site-v2/`, `lab/`, `docs/` (except this brief), other briefs, or the
-lead's notes. Do not use your own taste where a pack page decides: the
-pack decides, and `DECISIONS.md` names the page for each choice.
+`site-v2/`, `lab/`, `docs/` (except this brief and its client
+folder), other briefs, `LEDGER.md`, or the lead's notes. Do not use
+your own taste where a pack page decides: the pack decides, and
+`DECISIONS.md` names the page for each choice.
 
 Your tools are the agent's tools. In this session you reach them
 through the same code the platform runs:
@@ -42,6 +43,10 @@ Never fake a film, a picture or a model, and never fall back silently.
   Broker and Marketing live; the others "Coming soon"; one trade
   licence; no HR product; no "smartest" line; prices before VAT, no
   VAT shown (4io). Arabic is a real Arabic page, not a mirror.
+- Client material: `docs/briefs/site-v3-client/` (its README, the
+  logo files, the palette, `source.js`). Read it as a client's
+  intake; it is the only source of client facts. Copy footer,
+  licence, product lines and social links from `source.js`.
 - Grade: `premium` is true, so the review loop is forced (4ji,
   `library/craft/review-loop.md`): at least three rounds; each round
   is build, GPU films of the page at 1440x900 and 390x844 beside

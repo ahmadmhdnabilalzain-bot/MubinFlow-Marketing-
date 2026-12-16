@@ -1,0 +1,13 @@
+/* The fixed MubinFlow palette (LEDGER 4if), as OKLCH.
+   Neutrals carry the brand hue 257 (G3). The paper tint is the
+   palette's near-white; opaque pure white is never used (G2). */
+:root {
+  --ink: oklch(0.194 0.016 256.8);
+  --ink-2: oklch(0.286 0.023 256.4);
+  --paper: oklch(0.972 0.003 247.9);
+  --text-2: oklch(0.414 0.025 257.5);
+  --text-3: oklch(0.5 0.024 257.5);
+  --on-ink-2: oklch(0.776 0.021 257.5);
+  --mark: oklch(0.854 0.15 88.7);
+
+}
