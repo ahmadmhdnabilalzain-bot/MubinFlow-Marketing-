@@ -53,6 +53,22 @@ d("the cheap read of pages", () => {
     expect(r.reads[1].read.logos).toEqual([]);
   });
 
+  it("names the real file behind a Next.js image address", async () => {
+    const r: any = await port().read("c1", { allowed: [site.host],
+      addresses: [`${site.url}/next`] });
+    expect(r.reads[0].read.logos).toEqual([{ hint: "header-image",
+      address: `${site.url}/media/logo-blue.svg` }]);
+  });
+
+  it("finds a brand link holding an svg, and not a plain text link",
+    async () => {
+      const r: any = await port().read("c1", { allowed: [site.host],
+        addresses: [`${site.url}/brand`, `${site.url}/plain`] });
+      expect(r.reads[0].read.logos).toEqual([{ hint: "header-svg",
+        address: `${site.url}/brand#inline-svg-logo` }]);
+      expect(r.reads[1].read.logos).toEqual([]);
+    });
+
   it("refuses a page off the client's own site, and marks a wall",
     async () => {
       const r: any = await port().read("c1", { allowed: [site.host],

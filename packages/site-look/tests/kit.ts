@@ -91,6 +91,19 @@ function route(req: IncomingMessage, seen: Site["seen"],
 <meta property="og:image" content="/share.png"></head><body>
 <header><a href="/"><img class="site-logo" src="/logo.svg" alt="Sand">
 </a></header><h1>Logo</h1><p>Words here.</p></body></html>` };
+  if (u === "/next") return { type: "text/html", body: `<html lang="en">
+<head><title>Next page</title></head><body><header><img alt="Brand logo"
+ src="/_next/image?url=%2Fmedia%2Flogo-blue.svg&w=96&q=75"></header>
+<h1>Next</h1></body></html>` };
+  if (u === "/brand") return { type: "text/html", body: `<html lang="en">
+<head><title>Brand page</title></head><body><header>
+<a id="header-brand" aria-label="Sand" href="/en"><svg viewBox="0 0 9 9">
+<use href="#g"></use></svg></a><nav><a href="/menu">Menu</a></nav></header>
+<h1>Brand</h1></body></html>` };
+  if (u === "/plain") return { type: "text/html", body: `<html lang="en">
+<head><title>Plain page</title></head><body><header><a href="/">Home</a>
+<a href="/menu">Menu <svg viewBox="0 0 4 4"></svg></a></header>
+<h1>Plain</h1></body></html>` };
   void base;
   return { type: "text/html", status: 404, body: "<h1>Not found</h1>" };
 }

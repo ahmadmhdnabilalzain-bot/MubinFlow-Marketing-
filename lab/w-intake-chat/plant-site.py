@@ -4,6 +4,8 @@ P = "packages/site-look/src/cheap.ts"
 FAULTS = [
  ("the header image with logo in its class is not found", "header img, nav img", "header imgx, nav imgx"),
  ("the site icon is not found", "link[rel~=icon],link[rel=apple-touch-icon]", "link[rel~=iconx]"),
+ ("the brand link with an svg is not found", "header a[href], nav a[href]", "header ax[href]"),
+ ("a Next.js image address is not unwrapped", "u.pathname === \"/_next/image\"", "false"),
  ("a page with no hint is given the page's own address as a hint",
   "if (!v || v.trim() === \"\") return \"\";", ""),
 ]

@@ -370,6 +370,13 @@ describe("the logo the survey found (LEDGER 4lx, 4lz-a)", () => {
       hint: "header-image" }]))).toEqual({ logoFound: "yes",
       logoUrl: "https://a/logo.svg" });
   });
+  it("prefers a logo in the header to the site's icon, whatever the "
+    + "order", () => {
+    expect(marketingLogoFound(home([{ address: "https://a/fav.png",
+      hint: "icon" }, { address: "https://a/logo.svg",
+      hint: "header-image" }]))).toEqual({ logoFound: "yes",
+      logoUrl: "https://a/logo.svg" });
+  });
   const give = [NEW_FLOOR[0]!, NEW_FLOOR[1]!, { field: "site",
     value: SITE }];
   it("is in the study with its address, and a finding for the agent",

@@ -1,10 +1,18 @@
 FAULT: the header image with logo in its class is not found
   tests failed: 1
-    × finds the logo hints of a page: header image, icon, og:image; an empty list when it looked and found none 1518ms
+    × names the real file behind a Next.js image address 767ms
 FAULT: the site icon is not found
   tests failed: 1
-    × finds the logo hints of a page: header image, icon, og:image; an empty list when it looked and found none 1443ms
-FAULT: a page with no hint is given the page's own address as a hint
+    × finds the logo hints of a page: header image, icon, og:image; an empty list when it looked and found none 1421ms
+FAULT: the brand link with an svg is not found
   tests failed: 1
-    × finds the logo hints of a page: header image, icon, og:image; an empty list when it looked and found none 1504ms
+    × finds a brand link holding an svg, and not a plain text link 1445ms
+FAULT: a Next.js image address is not unwrapped
+  tests failed: 1
+    × names the real file behind a Next.js image address 782ms
+FAULT: a page with no hint is given the page's own address as a hint
+  tests failed: 3
+    × finds the logo hints of a page: header image, icon, og:image; an empty list when it looked and found none 1431ms
+    × names the real file behind a Next.js image address 770ms
+    × finds a brand link holding an svg, and not a plain text link 1451ms
 RESTORED: failing tests = 0
