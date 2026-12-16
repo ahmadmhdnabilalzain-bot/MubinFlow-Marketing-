@@ -1,0 +1,21 @@
+{
+  "name": "mubinflow-site-v3",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "pages": "node tools/render-pages.mjs",
+    "dev": "vite --port 4830",
+    "build": "node tools/render-pages.mjs && vite build",
+    "preview": "vite preview --port 4831"
+  },
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "5.2.5",
+    "@fontsource-variable/noto-kufi-arabic": "5.2.5",
+    "lenis": "1.3.30",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "vite": "7.2.2"
+  }
+}

@@ -1,0 +1,48 @@
+@import "./palette.css";
+@import "@fontsource-variable/bricolage-grotesque/index.css";
+@import "@fontsource-variable/noto-kufi-arabic/index.css";
+
+:root {
+  --font-latin: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --font-arabic: "Noto Kufi Arabic Variable", system-ui, sans-serif;
+  --font: var(--font-latin);
+  --step-0: clamp(1rem, 0.95rem + 0.25vw, 1.15rem);
+  --step-1: clamp(1.25rem, 1.1rem + 0.7vw, 1.7rem);
+  --step-2: clamp(1.9rem, 1.4rem + 2.4vw, 3.6rem);
+  --step-3: clamp(2.6rem, 1.4rem + 5.5vw, 7.4rem);
+  --gutter: clamp(1.25rem, 4vw, 4.5rem);
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --live: var(--mark);
+  --line: oklch(0.776 0.021 257.5 / 0.22);
+}
+:root[lang="ar"] {
+  --font: var(--font-arabic);
+  --step-0: clamp(1rem, 0.92rem + 0.3vw, 1.12rem);
+  --step-2: clamp(1.7rem, 1.25rem + 2.1vw, 3.1rem);
+  --step-3: clamp(2.2rem, 1.2rem + 4.6vw, 6rem);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--ink); color-scheme: dark; }
+body {
+  margin: 0; background: var(--ink); color: var(--paper);
+  font: 400 var(--step-0) / 1.6 var(--font);
+  -webkit-font-smoothing: antialiased; overflow-x: clip;
+}
+:root[lang="ar"] body { line-height: 1.9; letter-spacing: 0; }
+h1, h2, h3, p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+a { color: inherit; }
+img { display: block; max-width: 100%; height: auto; }
+:focus-visible {
+  outline: 2px solid var(--mark); outline-offset: 4px; border-radius: 2px;
+}
+.skip {
+  position: fixed; inset-block-start: 0.5rem; inset-inline-start: 0.5rem;
+  z-index: 50; padding: 0.6rem 1rem; background: var(--paper);
+  color: var(--ink); transform: translateY(-200%);
+}
+.skip:focus { transform: none; }
+.sr {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
