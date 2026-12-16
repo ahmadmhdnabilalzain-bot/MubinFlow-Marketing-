@@ -1,6 +1,12 @@
 # The product policy map, part 7
 
-Part 7 of 8.
+Part 7 of 9.
+
+#### `access-checklist`
+Service: always. Cadence: once.
+Client approval: none. Release: yes, by person.
+Screen: setup.
+Needs: client-brief.
 
 #### `onboarding-pack`
 Service: always. Cadence: once.
@@ -275,12 +281,6 @@ Screen: shown to the client.
 Needs: status-report, performance-report.
 
 #### `escalation`
-Service: always. Cadence: on-event.
-Client approval: none. Release: no.
-Screen: none.
-Needs: none.
-
-#### `sop`
 Service: always. Cadence: on-event.
 Client approval: none. Release: no.
 Screen: none.

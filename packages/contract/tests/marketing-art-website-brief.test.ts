@@ -1,0 +1,22 @@
+import { describe, expect, it } from "vitest";
+import { MarketingWebsiteBrief } from "../src/marketing-art-website-brief";
+import { firstIssuePath, loadFixture, withPath } from "./marketing-fixture";
+
+const good = loadFixture("website-brief");
+const path = (p: string, v: unknown) =>
+  firstIssuePath(MarketingWebsiteBrief, withPath(good, p, v));
+
+describe("website-brief", () => {
+  it("accepts the pack's example", () => {
+    const r = MarketingWebsiteBrief.safeParse(good);
+    expect(r.success ? [] : r.error.issues).toEqual([]);
+  });
+  it.each([
+    ["a page priority outside the three", "body.pages.0.priority", "now"],
+    ["a launch date in words", "body.launchAndApproval.launchDate", "March"],
+    ["a budget that is a number", "body.limits.budget", 38000],
+    ["no default language", "body.languages.defaultLanguage", undefined],
+  ])("rejects %s, at its path", (_n, p, value) => {
+    expect(path(p, value)).toBe(p);
+  });
+});

@@ -5803,3 +5803,90 @@ The owner's words are in
   twin), then rendered by Nano Banana 3 from the scene passes (4jx).
   The creative director (Gemini 4 Carbon, 4kc) reviews the Blender
   render and the finals before the owner sees them.
+
+### 4ke. Website orders use the whole team of seniors (owner, 16 Dec)
+
+- **Owner**: the agents that our process names for a website (copy,
+  Arabic, cultural read, pictures, CRO, SEO, quality, sign-off) "need
+  to be" linked into the process, "otherwise how we will know their
+  efficiency and what they are doing exactly"; verify each one's
+  knowledge is sufficient, add from GitHub or elsewhere if needed,
+  "they need to be seniors in their positions", with knowledge and
+  logic linked so they can use it.
+- **Owner**: website Arabic is authentic Modern Standard Arabic, as
+  any Arabic newspaper is written: no dialect, no accent. The Gulf
+  reader and dialect voice depend on each client's social media
+  content later, not on websites.
+- **Decided**: a website order is a defined flow in `org/` with a
+  producer, reviewers and sign-off per step, and a record per step
+  (who, what, rounds, time, cost) so each agent's work and efficiency
+  can be read. Each role on it is audited against a senior bar for
+  website work and its gaps filled from vetted sources.
+
+### 4kf. Work moves in loops until everyone agrees (owner, 16 Dec)
+
+- **Owner**: "this feels like a real company. It's not just one-way
+  communication ... sometimes it takes back and forth communication.
+  So it should be like a loop. Everyone need to agree."
+- **Decided**: every step of a website order (and any order) runs the
+  review loop of `docs/standards/hand-offs.md` ("Points, rounds and
+  returns"): reviewers raise points; the maker fixes each or answers
+  with a reason; the reviewer closes it or holds it; the step closes
+  only when every reviewer has closed its blocking points (all agree).
+  After two returns the signer decides, then the signer's lead, then
+  the owner. Every point, answer and return is in the step record.
+
+### 4kg. Everything built is tested live on the spot (owner, 16 Dec)
+
+- **Owner**: "whenever you build any function or loop ... you have to
+  test it on spot", "tested by code straight away", "come up with a
+  scenario ... ping those agents ... check is it functioning properly
+  or not. This applies to everything."
+- **Decided**: no unit is done on unit tests alone. Every function,
+  flow, loop or agent change is proved by a live scenario run the same
+  day: the real tool called, the real agents pinged with a realistic
+  case, the result checked against what should happen, and the run's
+  output (and cost) filed with the unit. The lead re-runs a live
+  scenario before accepting a unit, not only the worker's checks.
+
+### 4kh. One shared order file every agent reads (owner, 16 Dec)
+
+- **Owner**: steps are not only review and approval; when a client
+  shares details and asks for a website, what the first agents found
+  (scraping and analysing the site and everything) "has to be a shared
+  knowledge as well with them all, because otherwise how can they
+  review stuff that they don't know what is it exactly".
+- **Decided**: every order has one shared order file: the client's
+  intake and brief, the business read, the website assessment and the
+  other onboarding assessments, the research dossier, competitor
+  watch, captures of the current site, and every signed-off step so
+  far. Every producer and every reviewer on every step is given the
+  order file before working, and the step record names the version
+  they read. A step without it does not start.
+
+### 4ki. Every client and every job has its own folder (owner, 16 Dec)
+
+- **Owner**: every request or project needs "a folder where everything
+  gets there, all results or tests or reviews or ... the whole
+  history ... with a job ID", "linked ... with the sign up of the
+  account itself": a client signs up before anything proceeds, has
+  "his own folder that has subfolders for every job"; today a website,
+  tomorrow another service; "everything should be organized". The lead
+  designs how.
+- **Decided**: sign-up creates the client and its folder. Each request
+  opens a job with a readable number under that client. Everything the
+  job produces is filed under it: the order file, every step record
+  with its points and answers, every version of every deliverable,
+  reviews, live test runs, media, costs, and an append-only history of
+  what happened, when and by whom. Nothing about a job is stored
+  without its job number.
+
+### 4kj. The site-v3 copy changes are approved (owner, 16 Dec)
+
+- **Owner**: "Approve all ten", on the ten client-line changes in
+  `docs/reviews/site-v3-copy-review.md` (CP-1, CP-9 to CP-11, AR-7,
+  AR-11, AR-15 to AR-18), two of them marked optional.
+- **Decided**: all ten apply, optional ones included, with every other
+  closed point in that review. Still open with the owner: a phone or
+  WhatsApp line near the buttons (G6) and what "Legal" covers (G7);
+  nothing is invented for either.

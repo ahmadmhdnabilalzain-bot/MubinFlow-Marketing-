@@ -1305,3 +1305,62 @@
   before `RateLimitError`; attributes `status_code`, `type`,
   `api_message`, `error_code`, `details`, `request_id`; a stream error
   event arrives as `APIStatusError` with `error_code`
+
+## S38603
+- title: Site moves with URL changes
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: map old URLs to new, update internal links, make a new
+  sitemap, use server-side permanent redirects (301 or 308) without
+  chains, keep the redirects for at least a year, watch Search Console
+  and analytics, then fix noindex and robots blocks. Verbatim: "use HTTP
+  permanent redirects if possible, such as 301"
+
+## S38604
+- title: Introduction to robots.txt
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/robots/intro
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: robots.txt is not a way to keep a page out of Google; to
+  keep a page out, block indexing with `noindex`. Verbatim: "not a
+  mechanism for keeping a web page out of Google"
+
+## S38605
+- title: Localized versions of your page (hreflang)
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/specialty/international/localized-versions
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: `link rel="alternate" hreflang` elements tell Google about
+  each language version; `x-default` for unmatched languages; each
+  version lists itself and the others
+
+## S38606
+- title: Strict-Transport-Security header
+- publisher: MDN Web Docs (Mozilla)
+- url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Strict-Transport-Security
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: HSTS makes browsers use HTTPS only for the host for
+  `max-age` seconds; `includeSubDomains` is optional; `preload` needs
+  max-age of at least 31536000 and includeSubDomains. Verbatim: "the
+  max-age directive must be at least 31536000 (1 year)"
+
+## S38607
+- title: Content Security Policy (CSP) guide
+- publisher: MDN Web Docs (Mozilla)
+- url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: a policy can be deployed in report-only mode through the
+  `Content-Security-Policy-Report-Only` header: violations are sent to a
+  reporting endpoint but not enforced. Verbatim: "CSP can be deployed in
+  report-only mode."

@@ -1,7 +1,11 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import {
-  FORMAT_NOTE, parseArgs, reviewFile, systemText, wrapLong,
+  FORMAT_NOTE, buildSystem, kitFiles, parseArgs, reviewFile, systemText,
+  wrapLong,
 } from "./gemini-review.mjs";
 
 test("parseArgs reads media until the next flag", () => {
@@ -27,6 +31,63 @@ test("systemText joins the pack and the named frameworks", () => {
   assert.throws(() => systemText("no-such-role", []), /no pack/);
 });
 
+test("parseArgs reads --kit and --business", () => {
+  const a = parseArgs(["--role", "creative-director", "--task", "t.md",
+    "--kit", "picture", "--business", "b.md", "--out", "o.md"]);
+  assert.equal(a.kit, "picture");
+  assert.equal(a.business, "b.md");
+});
+
+test("every kit in the pack lists files that exist", () => {
+  for (const k of ["route", "picture", "render", "film", "sound", "web"]) {
+    const { sent } = buildSystem("creative-director", { kit: k });
+    assert.ok(sent.length > 5, k);
+    assert.equal(sent[0], "skills/creative-director/SKILL.md");
+    assert.equal(new Set(sent).size, sent.length, `${k}: no repeats`);
+  }
+});
+
+test("a kit sends its files, the business read second", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "kit-"));
+  const biz = path.join(dir, "business.md");
+  fs.writeFileSync(biz, "Category: invented test case\n");
+  const { text, sent } = buildSystem("creative-director",
+    { kit: "picture", business: biz, frameworks: ["critique-method.md"] });
+  const root = path.resolve(import.meta.dirname, "..");
+  assert.equal(sent[1], path.relative(root, biz));
+  assert.match(text, /# Business read: /);
+  assert.match(text, /invented test case/);
+  assert.match(text, /# File: skills\/taste\/great-visual\.md/);
+  assert.equal(sent.filter((f) => f.endsWith("critique-method.md"))
+    .length, 1, "a file named twice is sent once");
+});
+
+test("an unknown kit, a missing business read: refused", () => {
+  assert.throws(() => kitFiles("creative-director", "nope"),
+    /unknown kit nope \(known: route, picture/);
+  assert.throws(() => buildSystem("creative-director",
+    { kit: "picture", business: "/no/such/read.md" }),
+  /business read not found/);
+  assert.throws(() => kitFiles("no-such-role", "picture"),
+    /no review kits/);
+});
+
+test("a kit that names a missing file is refused", () => {
+  // The tool reads packs under the repository; use a temporary pack.
+  const pack = path.join(import.meta.dirname, "..", "skills",
+    "zz-kit-test");
+  fs.mkdirSync(pack, { recursive: true });
+  try {
+    fs.writeFileSync(path.join(pack, "SKILL.md"), "# T\n");
+    fs.writeFileSync(path.join(pack, "review-kits.md"),
+      "## bad\n\n- zz-kit-test/gone.md\n");
+    assert.throws(() => buildSystem("zz-kit-test", { kit: "bad" }),
+      /kit file missing: zz-kit-test\/gone\.md/);
+  } finally {
+    fs.rmSync(pack, { recursive: true, force: true });
+  }
+});
+
 test("wrapLong breaks at spaces and loses no word", () => {
   const line = "- " + "word ".repeat(40).trim();
   const out = wrapLong(`short\n${line}`);
@@ -41,5 +102,8 @@ test("reviewFile ends with model, tokens and cost", () => {
     outputTokens: 2, thoughtTokens: 1 }, "gemini-4-carbon", "0.0001");
   assert.match(f, /^Answer\.\n\n---\n\nModel: gemini-4-carbon\n/);
   assert.match(f, /Tokens: 5 in, 2 out, 1 thinking\nCost: USD 0\.0001\n$/);
+  const g = reviewFile({ text: "A.\n", inputTokens: 1, outputTokens: 1,
+    thoughtTokens: 0 }, "m", "0", ["skills/a.md", "skills/b.md"]);
+  assert.match(g, /Files sent \(2\):\n- skills\/a\.md\n- skills\/b\.md\n/);
   assert.match(FORMAT_NOTE, /80 characters/);
 });

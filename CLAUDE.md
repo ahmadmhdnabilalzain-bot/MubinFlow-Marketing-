@@ -111,5 +111,9 @@ You apply one task, exactly as briefed.
   issue from anyone else waits for the owner.
 - British spelling. No claim of compliance, certification or regulator
   acceptance anywhere.
+- Nothing is done on unit tests alone (`LEDGER.md` 4kg): prove every
+  function, flow, loop or agent change with a live scenario run the
+  same day (the real tool, the real agents, a realistic case), check
+  the result, and file the run's output with the work.
 - UAE only (`LEDGER.md` 4fq): no other country's law, calendar,
   regulator, market or dialect in any pack, agent or exam.
