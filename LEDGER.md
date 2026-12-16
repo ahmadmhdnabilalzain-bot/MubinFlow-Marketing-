@@ -6159,3 +6159,14 @@ The owner's words are in
   only, missing, or in conflict. The gaps found are then closed
   with tests, and a map from each rule to its test is kept in
   `org/ledger-map/`.
+
+### 4ld. The client sees the approved five before generation (owner, 16 Dec)
+
+- **Owner**: "I wanna see the final approved 5 before generation".
+- **Decided**: once the creative director has approved five
+  concepts, they are shown to the job's client before any picture
+  call. For our own site the client is the owner. Generation needs
+  the client's recorded go on exactly those five. The client's
+  comments return to the concept loop; a concept the client drops
+  is replaced through the loop and becomes a lesson (4lb). The
+  creative director still approves the pictures (4kq).
