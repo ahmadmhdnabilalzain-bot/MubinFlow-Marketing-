@@ -2,10 +2,10 @@
 // returns them (layer 0 first for a layer split; the svg, then its png
 // preview, for a layered svg).
 import type { Content, Interaction } from "./google-common";
+import type { MadeImage } from "./types";
 
 /** One picture of an answer, with its mime type. */
-export type Nb3Image = { bytes: Uint8Array; mime: string;
-  extension: string };
+export type Nb3Image = MadeImage;
 
 const EXT: Record<string, string> = { "image/png": "png",
   "image/jpeg": "jpg", "image/webp": "webp", "image/svg+xml": "svg" };
