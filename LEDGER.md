@@ -6018,3 +6018,15 @@ The owner's words are in
   approved concept, edits, creative director approves). Spend is
   drawn from the Google prepay (4kr); the lead holds it to 5 USD for
   this site and reports every call; more comes back to the owner.
+
+### 4ku. Five concepts, five pictures, then the set (owner, 16 Dec)
+
+- **Owner**: "5 concept = 5 images. once approved, then the
+  generation will depend on where the pictures will be used and how
+  many element is animated".
+- **Decided**: amends 4kt. First, five distinct concepts for the
+  site, one picture each (the owner's R1 picture counts as one of
+  the five). The creative director approves one. Only then is the
+  rest planned: the picture list follows where each picture is used
+  on the page and how many elements move (each moving element gets
+  its own layer, made by edits on the same base so they line up).
