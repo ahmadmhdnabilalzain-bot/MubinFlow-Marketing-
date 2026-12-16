@@ -90,7 +90,7 @@ let n = 0;
 let spent = 0;
 const rows: string[] = [];
 for (const q of jobs) {
-  if (spent + LIMIT > TOTAL) { rows.push(`| ${q.role} | not run: cap |`);
+  if (spent > TOTAL) { rows.push(`| ${q.role} | not run: cap |`);
     continue; }
   const events: RunEvent[] = [];
   const turns: Turn[] = [];
