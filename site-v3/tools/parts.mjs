@@ -5,9 +5,39 @@ const rich = (s, esc) => (s.includes("<bdi") ? s : esc(s));
 const li = (items, esc) => items.map((t) => `<li>${rich(t, esc)}</li>`)
   .join("");
 
+const NARROW = "(max-width: 700px), (max-aspect-ratio: 3/2)";
+const WIDE = "(min-width: 701px) and (min-aspect-ratio: 3/2)";
+const set = (n, ws, e) => ws.map((w) => `/hero/${n}-${w}.${e} ${w}w`)
+  .join(", ");
+
+function shot(lang, c, esc) {
+  const w = [1920, 1280], p = [1152, 828], n = `hero-${lang}`;
+  const src = (m, name, ws, sz) => ["avif", "webp"].map((e) =>
+    `<source media="${m}" type="image/${e}" sizes="${sz}"
+      srcset="${set(name, ws, e)}">`).join("\n    ");
+  return `<figure class="shot">
+  <picture>
+    ${src(NARROW, "hero-phone", p, "100vw")}
+    ${src(WIDE, n, w, "100vw")}
+    <img src="/hero/${n}-1920.webp" width="1920" height="1080"
+      alt="${esc(c.shotAlt)}" fetchpriority="high" decoding="async">
+  </picture>
+  <figcaption class="made-note">${esc(c.madeNote)}</figcaption>
+</figure>`;
+}
+
+export function preloads(lang) {
+  const one = (m, n, ws) => `<link rel="preload" as="image" media="${m}"
+  type="image/avif" imagesrcset="${set(n, ws, "avif")}" imagesizes="100vw"
+  fetchpriority="high">`;
+  return [one(NARROW, "hero-phone", [1152, 828]),
+    one(WIDE, `hero-${lang}`, [1920, 1280])].join("\n");
+}
+
 export function sections(lang, c, s, rail, esc) {
   const m = s.sectors.marketing, i = s.sectors.insurance;
   return `<section class="hero" id="top" data-cam="hero">
+  ${shot(lang, c, esc)}
   <p class="eyebrow">${esc(c.heroEyebrow)}</p>
   <h1>${esc(c.heroH1)}</h1>
   <p class="lede">${esc(c.heroSub)}</p>

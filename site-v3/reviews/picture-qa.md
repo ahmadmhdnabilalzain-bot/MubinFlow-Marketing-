@@ -20,3 +20,9 @@ Verdict at review: fixes-needed (Q1 blocking, Q2-Q7 notes).
 - Passed: no fake text, no people, six waiting panels, two
   windows, EN and phone five checks, AR flip of windows and light
   correct, edges clean.
+
+## Re-run on the fixed Arabic picture
+Verdict: pass, with notes. Five lit checks counted (trail start,
+corner, end, two list). No fake text, people or seams at 3x. Notes:
+start check slightly larger and cleaner than English; corner check a
+little crowded where the trail overlaps it.

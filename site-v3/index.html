@@ -14,8 +14,16 @@ are coming.">
 <link rel="alternate" hreflang="x-default" href="https://mubinflow.ae/">
 <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/brand/app-icon-180.png">
-<link rel="preload" as="image" href="/posters/hero-en.webp"
-  media="(max-width: 700px)" fetchpriority="high">
+<link rel="preload" as="image" media="(max-width: 700px), (max-aspect-ratio:
+3/2)"
+  type="image/avif" imagesrcset="/hero/hero-phone-1152.avif 1152w,
+/hero/hero-phone-828.avif 828w" imagesizes="100vw"
+  fetchpriority="high">
+<link rel="preload" as="image" media="(min-width: 701px) and (min-aspect-ratio:
+3/2)"
+  type="image/avif" imagesrcset="/hero/hero-en-1920.avif 1920w,
+/hero/hero-en-1280.avif 1280w" imagesizes="100vw"
+  fetchpriority="high">
 <script type="module" src="/src/main.js"></script>
 </head>
 <body data-lang="en">
@@ -33,6 +41,28 @@ are coming.">
 </header>
 <main id="main">
 <section class="hero" id="top" data-cam="hero">
+  <figure class="shot">
+  <picture>
+    <source media="(max-width: 700px), (max-aspect-ratio: 3/2)"
+type="image/avif" sizes="100vw"
+      srcset="/hero/hero-phone-1152.avif 1152w, /hero/hero-phone-828.avif 828w">
+    <source media="(max-width: 700px), (max-aspect-ratio: 3/2)"
+type="image/webp" sizes="100vw"
+      srcset="/hero/hero-phone-1152.webp 1152w, /hero/hero-phone-828.webp 828w">
+    <source media="(min-width: 701px) and (min-aspect-ratio: 3/2)"
+type="image/avif" sizes="100vw"
+      srcset="/hero/hero-en-1920.avif 1920w, /hero/hero-en-1280.avif 1280w">
+    <source media="(min-width: 701px) and (min-aspect-ratio: 3/2)"
+type="image/webp" sizes="100vw"
+      srcset="/hero/hero-en-1920.webp 1920w, /hero/hero-en-1280.webp 1280w">
+    <img src="/hero/hero-en-1920.webp" width="1920" height="1080"
+      alt="An illustration of two software windows: one with marketing work and
+a yellow thread running through it, one with an insurance workspace, and six
+panels waiting below." fetchpriority="high" decoding="async">
+  </picture>
+  <figcaption class="made-note">An illustration made for MubinFlow, not a
+photograph.</figcaption>
+</figure>
   <p class="eyebrow">Systems for UAE businesses</p>
   <h1>One family. Eight UAE sectors.</h1>
   <p class="lede">Marketing and Insurance Brokers are open today. Six more

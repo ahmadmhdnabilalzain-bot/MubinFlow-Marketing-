@@ -29,7 +29,7 @@
   .beat { min-height: 100svh; align-content: end; padding-block: 12svh 8svh;
     }
   .beat > * { max-inline-size: none; }
-  .hero { padding-block-start: 44svh; }
+
   body::after {
     content: ""; position: fixed; inset-inline: 0; inset-block-end: 0;
     height: 62svh; z-index: 0; pointer-events: none;

@@ -138,3 +138,39 @@ h2 { font-size: var(--step-2); line-height: 1.05; font-weight: 650;
 
 .rail { background: oklch(0.194 0.016 256.8 / 0.86);
   padding: 0.9rem 1rem 0; margin-inline: -1rem; }
+
+/* hero picture: wide pins to its object side, narrow stacks */
+.hero { position: relative; isolation: isolate; background: var(--ink); }
+.shot { position: absolute; inset: 0; z-index: -1; margin: 0; }
+.shot img {
+  width: 100%; height: 100%; display: block;
+  object-fit: cover; object-position: 100% 50%;
+}
+:root[lang="ar"] .shot img { object-position: 0% 50%; }
+.made-note {
+  position: absolute; inset-block-start: 5.5rem;
+  inset-inline-end: var(--gutter);
+  font-size: 0.8rem; color: var(--on-ink-2); max-inline-size: 18rem;
+  text-align: end;
+}
+@media (min-width: 701px) and (min-aspect-ratio: 3/2) {
+  .hero > .eyebrow, .hero > h1, .hero > .lede {
+    max-inline-size: min(36vw, 34rem); }
+  .hero > h1 { font-size: clamp(2.6rem, 4.6vw, 4.8rem); }
+}
+@media (max-width: 700px), (max-aspect-ratio: 3/2) {
+  .hero { align-content: start; padding-block-start: 6.5rem; }
+  .shot { position: static; order: 2; max-inline-size: 34rem;
+    justify-self: center; width: calc(100% + 2 * var(--gutter));
+    -webkit-mask-image: linear-gradient(transparent, #000 15%, #000 88%,
+      transparent), linear-gradient(90deg, transparent, #000 12%, #000 88%,
+      transparent);
+    -webkit-mask-composite: source-in; mask-composite: intersect;
+    mask-image: linear-gradient(transparent, #000 15%, #000 88%,
+      transparent), linear-gradient(90deg, transparent, #000 12%, #000 88%,
+      transparent); }
+  .shot img { height: auto; aspect-ratio: 1152 / 2048; }
+  .made-note { position: static; margin-block-start: 0.6rem;
+    text-align: start; max-inline-size: none; }
+  .rail { order: 3; margin-block-start: 0; }
+}

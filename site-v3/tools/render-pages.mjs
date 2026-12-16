@@ -3,7 +3,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { SOURCE } from "../src/source.js";
 import { COPY, ORDER, LIVE } from "../src/copy.js";
-import { sections, footer } from "./parts.mjs";
+import { sections, footer, preloads } from "./parts.mjs";
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 
@@ -24,8 +24,7 @@ function head(lang, c, base) {
 <link rel="alternate" hreflang="x-default" href="${url("en")}">
 <link rel="icon" href="${base}brand/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${base}brand/app-icon-180.png">
-<link rel="preload" as="image" href="${base}posters/hero-${lang}.webp"
-  media="(max-width: 700px)" fetchpriority="high">
+${preloads(lang)}
 <script type="module" src="${base}src/main.js"></script>
 </head>`;
 }

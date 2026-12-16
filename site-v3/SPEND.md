@@ -82,3 +82,4 @@ for a 4090; the lead reads the real bill.
 | picture hero-phone (nb3 2K) | 12-16 | 1 call | 0.074901 |
 | gemini review pictures r1 (CD, kit picture) | 12-16 | 1 call | 0.1860 |
 | gemini review pictures r2 (CD, kit picture) | 12-16 | 1 call | 0.1787 |
+| gemini review pictures r3 (CD, Q2/Q3) | 12-16 | 1 call | 0.3355 |

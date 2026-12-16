@@ -23,6 +23,10 @@ export const COPY = {
     moreH: "More sectors are coming.",
     scene: "Screens from the Marketing system, showing work waiting "
       + "for your approval.",
+    shotAlt: "An illustration of two software windows: one with "
+      + "marketing work and a yellow thread running through it, one with "
+      + "an insurance workspace, and six panels waiting below.",
+    madeNote: "An illustration made for MubinFlow, not a photograph.",
     ctaMarketing: "Start with Marketing",
     ctaInsurance: "Book a demo for Insurance Brokers",
     social: "Follow",
@@ -51,6 +55,10 @@ export const COPY = {
       "المطالبات"],
     moreH: "المزيد من القطاعات قادم.",
     scene: "شاشات من نظام التسويق تعرض أعمالاً بانتظار اعتمادك.",
+    shotAlt: "رسم توضيحي لنافذتي برنامج: الأولى فيها أعمال تسويق "
+      + "يمرّ بها خيط أصفر، والثانية مساحة عمل للتأمين، وتحتهما ستة "
+      + "ألواح بانتظار الاعتماد.",
+    madeNote: "رسم توضيحي أُعدّ لـ MubinFlow وليس صورة فوتوغرافية.",
     ctaMarketing: "ابدأ باستخدام نظام التسويق",
     ctaInsurance: "طلب عرض توضيحي لنظام وسطاء التأمين",
     social: "تابعنا",
