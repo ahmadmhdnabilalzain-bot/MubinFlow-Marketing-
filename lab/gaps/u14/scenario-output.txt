@@ -1,0 +1,27 @@
+{
+ "case": "gate closed (real org/gate.json)",
+ "admitted": false,
+ "why": "first-shot: nothing was sent; missing: the paid-generation gate is closed until the owner confirms it (4fj): nothing was sent",
+ "generateOk": false,
+ "generateWhy": "first-shot: no confirmed ticket for this google call; nothing was sent",
+ "providerCalls": 0,
+ "ticketsOpen": 0
+}
+{
+ "case": "provider not cleared (elevenlabs)",
+ "admitted": false,
+ "why": "first-shot: nothing was sent; missing: elevenlabs is not cleared for client work (4cj): nothing was sent",
+ "generateOk": false,
+ "generateWhy": "first-shot: no confirmed ticket for this google call; nothing was sent",
+ "providerCalls": 0,
+ "ticketsOpen": 0
+}
+{
+ "case": "no client brief id",
+ "admitted": false,
+ "why": "first-shot: nothing was sent; missing: a paid job needs a client brief id; a test or a sample is not paid for (4bt): nothing was sent",
+ "generateOk": false,
+ "generateWhy": "first-shot: no confirmed ticket for this google call; nothing was sent",
+ "providerCalls": 0,
+ "ticketsOpen": 0
+}

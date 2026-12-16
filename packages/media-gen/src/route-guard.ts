@@ -6,6 +6,9 @@
 import {
   marketingOk, marketingRefuse,
 } from "@payroll/marketing/marketing";
+import gateFile from "../../../org/gate.json" with { type: "json" };
+import clearanceFile from "../../../org/provider-clearance.json"
+  with { type: "json" };
 import { priceAgeDays, type PriceTable } from "./prices";
 import { openKey } from "./keys";
 import type { GeneratingMediaOptions, ProviderId } from "./types";
@@ -70,4 +73,40 @@ export function clientWorkGuard(u: RouteUse, writtenAsk4k = false) {
   if (SIZE_4K.test(text) && !writtenAsk4k) return refuse(
     `4K needs the client's written ask first: ${u.model}`);
   return undefined;
+}
+
+/** The gate file as `org/gate.json` holds it. */
+export type GateFile = { paidGeneration: string };
+
+/** Whether the owner has opened the paid-generation gate (4fj, 4hc).
+ * Anything but the exact word "open" counts as closed. */
+export function gateIsOpen(f: GateFile = gateFile): boolean {
+  return f.paidGeneration === "open";
+}
+
+/** Refuses every paid generation while the gate is closed (4fj). */
+export function gateGuard(open: boolean = gateIsOpen()) {
+  return open ? undefined : refuse("the paid-generation gate is closed "
+    + "until the owner confirms it (4fj): nothing was sent");
+}
+
+/** The clearance file: each provider's flag for client work. */
+export type ClearanceFile = { providers: Record<string,
+  { cleared: boolean }> };
+
+/** Refuses a provider not cleared for client work (4cj). A provider
+ * the file does not list is not cleared. */
+export function clearanceGuard(provider: string,
+  f: ClearanceFile = clearanceFile) {
+  return f.providers[provider]?.cleared === true ? undefined
+    : refuse(`${provider} is not cleared for client work (4cj): `
+      + "nothing was sent");
+}
+
+/** Refuses a paid job with no client brief id: the first paid
+ * generation is a real brief, never a test (4bt). */
+export function briefGuard(briefId: string | undefined) {
+  return briefId !== undefined && briefId.trim() !== "" ? undefined
+    : refuse("a paid job needs a client brief id; a test or a sample "
+      + "is not paid for (4bt): nothing was sent");
 }

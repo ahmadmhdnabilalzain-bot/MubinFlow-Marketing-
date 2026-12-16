@@ -146,13 +146,13 @@
   {
     "id": "4da",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
-      "tools/landed-generation-specialist.test.mjs",
+      "packages/media-gen/tests/first-shot.test.ts",
+      "packages/media-gen/src/film-plan.ts",
       "tools/landed-film-producer.test.mjs",
-      "packages/media-gen/tests/first-shot.test.ts"
-    ],
-    "fix": "test product ref in film plan"
+      "tools/landed-generation-specialist.test.mjs"
+    ]
   },
   {
     "id": "4db",
@@ -256,12 +256,10 @@
   {
     "id": "4dl",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
-      "packages/media-gen/tests/route-guard.test.ts",
-      "apps/web/tests/auth.test.ts"
-    ],
-    "fix": "secret scan in checks"
+      "tools/secret-scan.test.mjs"
+    ]
   },
   {
     "id": "4dm",
@@ -687,9 +685,10 @@
   {
     "id": "4fb",
     "class": "rule",
-    "grade": "missing",
-    "evidence": [],
-    "fix": "held-out leak check"
+    "grade": "enforced",
+    "evidence": [
+      "tools/heldout-leak.test.mjs"
+    ]
   },
   {
     "id": "4fc",
@@ -758,11 +757,11 @@
   {
     "id": "4fj",
     "class": "rule",
-    "grade": "missing",
+    "grade": "enforced",
     "evidence": [
-      "HANDOVER.md"
-    ],
-    "fix": "exam gate in first-shot"
+      "packages/media-gen/tests/first-shot.test.ts",
+      "org/gate.json"
+    ]
   },
   {
     "id": "4fk",
