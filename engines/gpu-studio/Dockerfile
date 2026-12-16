@@ -17,6 +17,10 @@ RUN apt-get update -qq && apt-get install -y -qq --no-install-recommends \
       ffmpeg \
     && rm -rf /var/lib/apt/lists/*
 
+# The base image ships a Debian-owned cryptography that pip cannot
+# uninstall; newer runpod releases need a newer one, so install it
+# over the Debian copy first.
+RUN pip install --no-cache-dir --ignore-installed cryptography
 RUN pip install --no-cache-dir "runpod>=1.7" "diffusers>=0.43" \
       transformers accelerate safetensors sentencepiece \
       "huggingface_hub>=0.30" pillow
