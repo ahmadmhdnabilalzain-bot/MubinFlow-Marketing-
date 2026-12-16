@@ -76,7 +76,9 @@ function costFile(base: string, costs: Row[]): MarketingFolderFile {
 
 /** `order-file/cap.json`, the mirror of the order's cap that the usage
  * gateway reads; written only when the order holds a cap. */
-export function capMirror(base: string, orders: Row[]): MarketingFolderFile[] {
+export function marketingCapMirror(
+  base: string, orders: Row[],
+): MarketingFolderFile[] {
   const cap = orders.find((o) => typeof o.capUsd === "number")?.capUsd;
   return cap === undefined ? []
     : [{ path: `${base}/order-file/cap.json`,
@@ -105,7 +107,7 @@ async function jobFiles(s: MarketingStoreOps, client: string,
     { path: `${base}/order-file/` },
     ...(orders!.length ? [{ path: `${base}/order-file/order.json`,
       content: json(orders) }] : []),
-    ...capMirror(base, orders!),
+    ...marketingCapMirror(base, orders!),
     ...ofiles!.map((o) => ({
       path: `${base}/order-file/v${o.version}/order-file.json`,
       content: json(o) })),
