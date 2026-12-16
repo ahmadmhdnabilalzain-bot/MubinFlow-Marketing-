@@ -34,6 +34,8 @@ export type MarketingLifecycleRow = {
   needsWhen?: readonly MarketingNeed[];
   /** Brief fields the document needs known before it may start. */
   needsFields?: readonly string[];
+  /** Job records the document needs before it closes (LEDGER 4lo). */
+  needsRecords?: readonly string[];
   clientApproval: "always" | "none" | "unless-standing";
   release: boolean;
   cadence?: string;

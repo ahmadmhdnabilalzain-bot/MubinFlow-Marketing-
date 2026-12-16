@@ -82,7 +82,7 @@ export const MarketingJobEventKind = z.enum([
   "opened", "step-started", "point-raised", "point-answered",
   "point-closed", "step-closed", "version-saved", "order-file", "review-filed",
   "test-run", "cost", "sign-off", "client-approval", "delivered",
-  "closed",
+  "hosting-recorded", "adjustment", "live-check", "closed",
 ]);
 export type MarketingJobEventKind = z.infer<typeof MarketingJobEventKind>;
 
@@ -238,4 +238,5 @@ export type MarketingJobTest = z.infer<typeof MarketingJobTest>;
 export const MARKETING_JOB_COLLECTIONS = [
   "order-file", "service-order", "task", "agent-run", "document", "media-asset",
   "cost-entry", "step-record", "job-review", "job-test",
+  "job-hosting", "job-adjustment", "job-approval", "job-live-check",
 ] as const;

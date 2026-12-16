@@ -1,0 +1,16 @@
+[
+  {
+    "id": "4lo",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "packages/marketing/tests/marketing/job-launch.test.ts",
+      "packages/site-deploy/tests/connect.test.ts",
+      "packages/site-deploy/tests/godaddy.test.ts",
+      "packages/site-deploy/tests/live.test.ts",
+      "tools/host-deploy.test.mjs",
+      "lab/w-host-deploy/live-run.md"
+    ],
+    "fix": "Payment before website-build is another unit"
+  }
+]
