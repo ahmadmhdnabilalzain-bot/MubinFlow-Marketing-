@@ -62,7 +62,7 @@ string[] {
   if (st.brandSource === undefined) out.push("whether the client has a "
     + "brand is not recorded");
   if (marketingChatScenario(st) === "upgrade"
-    && st.brandSource?.source === "none"
+    && st.brandSource?.kind === "none"
     && !(st.study?.read === true && st.study.logoFound === "no")) {
     out.push("a client with a site has a logo: read the brand from the "
       + "site and have the client confirm it (brandSource existing); "

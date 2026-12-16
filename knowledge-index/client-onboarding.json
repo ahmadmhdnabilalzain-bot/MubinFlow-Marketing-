@@ -860,7 +860,7 @@
  {"dir":"library/discovery","files":[
   {"file":
    "index.md",
-   "hash":"536da7e33e",
+   "hash":"1150903d85",
    "tags":[
    "client","site","brief","logo","read","upgrade","check","need"
   ],"sections":[
@@ -869,8 +869,8 @@
    [28,2,"How long a turn is"],
    [35,2,"Open items"],
    [43,2,"Coverage you must reach"],
-   [78,2,"Uploads"],
-   [86,2,"Site types"]
+   [79,2,"Uploads"],
+   [87,2,"Site types"]
   ]},
   {"file":
    "new-site.md",

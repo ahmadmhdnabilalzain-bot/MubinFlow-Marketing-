@@ -4,7 +4,7 @@
 // the turn, and refuses with the reason when it must. A refused turn
 // changes nothing.
 import {
-  MARKETING_INTAKE_FLOOR, MarketingIntakeBrandSource,
+  MARKETING_INTAKE_FLOOR, MarketingBrandSource,
   type MarketingIntakeChatState,
 } from "@payroll/contract";
 import {
@@ -76,10 +76,12 @@ function brandOf(st: MarketingIntakeChatState,
   if (t.brandSource === undefined) {
     return { value: st.brandSource, problems: [] as string[] };
   }
-  const p = MarketingIntakeBrandSource.safeParse(t.brandSource);
-  if (!p.success) return { value: st.brandSource, problems: [
+  const p = MarketingBrandSource.safeParse(t.brandSource);
+  const unsure = p.success && p.data.kind === "existing"
+    && !p.data.confirmedByClient;
+  if (!p.success || unsure) return { value: st.brandSource, problems: [
     "brandSource: existing needs the logo, colours and the client's "
-    + "confirmation; none needs the logo service explained"] };
+    + "confirmation (confirmedByClient true); none is {kind: none}"] };
   return { value: p.data, problems: [] as string[] };
 }
 

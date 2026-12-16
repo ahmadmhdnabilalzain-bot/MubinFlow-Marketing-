@@ -58,7 +58,8 @@ allows, and write down what the client said, including "I will check".
   the client confirm it; never ask "do you have a logo?", that is for a
   new site only): we keep an existing brand and never change it. Record
   it with
-  `brandSource` `existing` (logo, colours, fonts, tone, confirmed). If
+  `brandSource` kind `existing` (logo, colours, fonts, tone, each with
+  where it came from, client-upload or current-site; confirmed). If
   there is no logo, say plainly that the logo service comes first and
   the website is built from the delivered logo, and record `none`. The
   brief cannot go to review without one or the other.

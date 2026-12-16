@@ -5,6 +5,7 @@
 // (org/intake-fields.json; a test holds it equal to the contract).
 import fs from 'node:fs';
 import path from 'node:path';
+import { sourceShapeProblems } from './brand-source.mjs';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
@@ -41,13 +42,11 @@ export function signedIntakeProblems(s) {
     out.push('an upgrade needs the website study');
   }
   const b = s.brandSource;
-  if (b?.source === 'existing') {
-    if (!b.logo || !(b.colours?.length > 0) || b.confirmedByClient !== true) {
-      out.push('an existing brand needs the logo, colours and the '
-        + "client's confirmation");
-    }
-  } else if (b?.source !== 'none') out.push('the brand source is not recorded');
-  if (s.scenario === 'upgrade' && b?.source === 'none'
+  out.push(...sourceShapeProblems(b));
+  if (b?.kind === 'existing' && b.confirmedByClient !== true) {
+    out.push("an existing brand needs the client's confirmation");
+  }
+  if (s.scenario === 'upgrade' && b?.kind === 'none'
     && s.websiteStudy?.logoFound !== 'no') {
     out.push('an upgrade has a logo on its site: the brand source is '
       + 'existing unless the survey found no logo');

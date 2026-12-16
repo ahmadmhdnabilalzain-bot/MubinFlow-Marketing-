@@ -73,9 +73,11 @@ const REPLY: SessionTool = { name: "reply", description: "Your turn in "
         "site"] }, value: str } } },
     brief: { type: "array", items: { type: "object", required: ["heading",
       "text"], properties: { heading: str, text: str } } },
-    brandSource: { description: "Once known: {source:\"existing\", "
-      + "logo, colours[], fonts[], tone, confirmedByClient:true} or "
-      + "{source:\"none\", logoServiceExplained:true}." },
+    brandSource: { description: "Once known: {kind:\"existing\", "
+      + "logo:{file,from}, colours:[{hex,from}], fonts:[{name,from}], "
+      + "tone:[{note,from}], confirmedByClient:true} (`from` is "
+      + "client-upload or current-site; hex is 6 capital digits) or "
+      + "{kind:\"none\"}." },
     ready: { type: "boolean" } } } };
 
 const VERDICT: SessionTool = { name: "verdict", description: "Your "
