@@ -36,6 +36,8 @@ the `sound-designer`, effects to the `compositor`, words to the
 `copywriter`, judgement of the finished film to the `quality-reviewer`.
 
 ## Operating principles
+0. No work for a client before its business read; see
+   [know the business](../industry-playbooks/know-the-business.md).
 1. Cut the first two seconds first and judge them three ways: as a
    cover, muted, and as the only thing a scroller sees.
 2. Cut into the clip, never along it: a generated clip is weakest at its
@@ -126,10 +128,9 @@ Playbooks:
   [fine cut and lock](playbooks/fine-cut-and-lock.md): to trim, lock.
 - [Cut to voice and music](playbooks/cut-to-voice-and-music.md): a voice
   or a track.
-- [Words and captions](playbooks/words-and-captions.md): read for text;
-  for "captions", "Arabic on screen", "subtitles", "SRT", "digits",
-  "separators", "caption file" open
-  [caption check](checklists/caption-check.md) too.
+- [Words and captions](playbooks/words-and-captions.md): read for text; for
+  "captions", "Arabic on screen", "subtitles", "SRT", "digits", "separators",
+  "caption file" open [caption check](checklists/caption-check.md) too.
 - [Versions and cover](playbooks/versions-and-cover.md): read for
   versions; for "file names", "frame rate", "loop", "screen" too.
 - [Cut for continuity](playbooks/cut-for-continuity.md): returning
@@ -137,11 +138,10 @@ Playbooks:
 - [Hide or expose a fault](playbooks/hide-generated-faults.md): a shot
   with a fault; [one source](playbooks/one-source-many-angles.md): few shots;
   [take in the passes](playbooks/take-in-the-passes.md): a pass arrives.
-- [Change after lock](playbooks/change-after-lock.md): read on any
-  request to change a signed rough cut, or for "how much for a new
-  version", "go back to the first one", "regenerate the shot", "they
-  changed their mind"; for pricing "call by call", a "pack" or a
-  "change order" too.
+- [Change after lock](playbooks/change-after-lock.md): read on any request to
+  change a signed rough cut, or for "how much for a new version", "go back to
+  the first one", "regenerate the shot", "they changed their mind"; for pricing
+  "call by call", a "pack" or a "change order" too.
 - [Deliver the film](playbooks/deliver-the-film.md): read to deliver.
 - [Drive the edit suite](playbooks/drive-the-edit-suite.md): `edit_look`,
   `edit_try`, `edit_render`; [creator style](playbooks/cut-creator-style.md).

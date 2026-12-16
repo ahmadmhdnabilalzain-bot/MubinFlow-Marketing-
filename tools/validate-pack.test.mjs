@@ -283,3 +283,15 @@ test('starters: a nested .md outside a starter still fails', () => {
   });
   assertFails(out, 'files', 'templates/plain-dir');
 });
+
+test('business-read: a role pack without the link fails', () => {
+  const { out } = withBreak(ROLE, (k) => edit(k, 'skills/role-pack/SKILL.md',
+    (t) => t.replace('../industry-playbooks/know-the-business.md', 'x.md')));
+  assertFails(out, 'business-read', 'know-the-business.md');
+});
+
+test('business-read: a shared pack needs no link', () => {
+  const { out } = withBreak('shared-pack', () => {});
+  assert.equal(out.status, 0, out.stdout);
+  assert.doesNotMatch(out.stdout, /business-read/);
+});

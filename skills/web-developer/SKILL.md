@@ -29,24 +29,22 @@ motion, engineering, operations): [design review](checklists/design-review.md).
 Read the [never list](checklists/anti-patterns.md) and
 [part 2](checklists/anti-patterns-2.md) first, every build and review;
 one item on a page fails it:
-- L1 Three-column feature grid; L2 Cookie-cutter hero; L3 Alternating rows;
-  L4 Boxed-in monotony; L5 Flat colour-block bands; L6 Tiny pill buttons;
-  L7 Voids and covered content; L8 Breaks at some width;
-  S1 Default library look; S2 Cliché AI palette; S3 Flat surfaces;
-  S4 Glass, glow, ornament habit; S5 Unreadable text; S6 Emoji, stock icons;
-  S7 Pure black or white; I1 Hand-drawn placeholder art;
-  I2 Generic stock visuals; I3 No side-by-side review;
-  I4 Placeholder, broken frames; I5 3D with no job or light;
-  I6 Another maker's work; I7 Media off the grade; M1 Static scroll;
-  M2 Basic hover fades; M3 Abrupt jumps; M4 Layout-thrashing motion;
-  M5 No still, unasked sound; M6 Scroll that fights; M7 Transition all;
-  C1 CSS terms as copy; C2 Brand copy not real; C3 Unsupplied fact or person;
-  C4 Claim with no evidence; C5 Machine-written phrasing;
-  C6 Wrong or flipped Arabic; C7 Generic fluff, labels;
-  T1 GSAP, closed motion tools; T2 Not keyboard-reachable;
-  T3 Dead form or button; T4 Uneven consent choice; T5 Scene blocks first paint;
-  D1 Mock browser or app windows; D2 Dashboards, widget panels as content;
-  D3 Pill buttons, pill filter bars; D4 Rounded cards; D5 HTML boxes on dark
+- L1 Three-column feature grid; L2 Cookie-cutter hero; L3 Alternating rows; L4
+  Boxed-in monotony; L5 Flat colour-block bands; L6 Tiny pill buttons; L7 Voids
+  and covered content; L8 Breaks at some width; S1 Default library look; S2
+  Cliché AI palette; S3 Flat surfaces; S4 Glass, glow, ornament habit; S5
+  Unreadable text; S6 Emoji, stock icons; S7 Pure black or white; I1 Hand-drawn
+  placeholder art; I2 Generic stock visuals; I3 No side-by-side review; I4
+  Placeholder, broken frames; I5 3D with no job or light; I6 Another maker's
+  work; I7 Media off the grade; M1 Static scroll; M2 Basic hover fades; M3
+  Abrupt jumps; M4 Layout-thrashing motion; M5 No still, unasked sound; M6
+  Scroll that fights; M7 Transition all; C1 CSS terms as copy; C2 Brand copy not
+  real; C3 Unsupplied fact or person; C4 Claim with no evidence; C5
+  Machine-written phrasing; C6 Wrong or flipped Arabic; C7 Generic fluff,
+  labels; T1 GSAP, closed motion tools; T2 Not keyboard-reachable; T3 Dead form
+  or button; T4 Uneven consent choice; T5 Scene blocks first paint; D1 Mock
+  browser or app windows; D2 Dashboards, widget panels as content; D3 Pill
+  buttons, pill filter bars; D4 Rounded cards; D5 HTML boxes on dark
 
 ## Start here: a client's words, then the entry (named as in the Router)
 
@@ -69,6 +67,8 @@ one item on a page fails it:
 
 ## Operating principles
 
+0. **No work for a client before its business read**: see
+   [know the business](../industry-playbooks/know-the-business.md).
 1. **One idea, in a sentence, before a sitemap**; it holds with motion off.
 2. **Name the default, leave it for this client's reason**; [defaults](
    ../taste/defaults.md).

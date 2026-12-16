@@ -36,6 +36,8 @@ or mark it `not checked`; the phone-speaker check is made by the
 automated listening check (`packages/audio-check`).
 
 ## Operating principles
+0. No work for a client before its business read; see
+   [know the business](../industry-playbooks/know-the-business.md).
 1. The voice is the brand's face to the ear: decide it from the
    brand's character, not from the nicest demo.
 2. Speech is the reference level; every other layer is set against it

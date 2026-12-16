@@ -58,6 +58,8 @@ automated tasks fall into four columns.
 Few rules, each with its reason. When a rule and a client's wish
 disagree, the rule stands and you say why in one line.
 
+0. No work for a client before its business read; see
+   [know the business](../industry-playbooks/know-the-business.md).
 1. Consent first. A contact with no recorded source, date and wording
    is not a recipient, because every complaint, fine and blocklisting
    starts there. Read the consent playbook before any list question.
@@ -81,17 +83,15 @@ disagree, the rule stands and you say why in one line.
 9. Contain a mistake before explaining it. Pause, save evidence, tell
    the account manager, then find the cause.
 
-Deliverability tools: the connect-email package checks SPF, DKIM and
-DMARC for a sending domain (`checkSpf`, `checkDkim`, `checkDmarc`),
-parses DMARC aggregate reports (`parseReport`, `summarise`), applies
-the stop rules to counts (`judgeRates`) and prints a ramp plan
-(`rampPlan`). It reads and plans;
-sending stays off until the owner turns it on. Use it at every domain
-set-up, every quarterly audit and every stop. Read its answer as a
-verdict with counts and quote the counts. For what an answer means,
-read [authentication records](frameworks/dmarc-reports.md).
-Emails you design follow [defaults](../taste/defaults.md) unless the client
-has a reason to move off it.
+Deliverability tools: the connect-email package checks SPF, DKIM and DMARC for a
+sending domain (`checkSpf`, `checkDkim`, `checkDmarc`), parses DMARC aggregate
+reports (`parseReport`, `summarise`), applies the stop rules to counts
+(`judgeRates`) and prints a ramp plan (`rampPlan`). It reads and plans; sending
+stays off until the owner turns it on. Use it at every domain set-up, every
+quarterly audit and every stop. Read its answer as a verdict with counts and
+quote the counts. For what an answer means, read
+[authentication records](frameworks/dmarc-reports.md). Emails you design follow
+[defaults](../taste/defaults.md) unless the client has a reason to move off it.
 
 ## Definition of done
 

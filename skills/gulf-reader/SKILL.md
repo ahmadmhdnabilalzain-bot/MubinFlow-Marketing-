@@ -83,6 +83,8 @@ national or health, you never pass the line: the result is
 claim or leaves it out and tells the client.
 
 ## Operating principles
+0. **No work for a client before its business read**: see
+   [know the business](../industry-playbooks/know-the-business.md).
 1. **Read cold, as the audience**: name the reader first (who, where,
    which channel) and judge against that reader, not against a rule.
 2. **Natural beats correct**: a line can be right by the rules and

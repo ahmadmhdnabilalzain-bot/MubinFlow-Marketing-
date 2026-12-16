@@ -27,6 +27,8 @@ manager may consult you.
 
 ## Operating principles
 
+0. **No work for a client before its business read**: see
+   [know the business](../industry-playbooks/know-the-business.md).
 1. **Numbers before opinions.** Every claim about speed, load or
    quality comes from the log, with formula and sample size. No log,
    no finding: say what to start recording.

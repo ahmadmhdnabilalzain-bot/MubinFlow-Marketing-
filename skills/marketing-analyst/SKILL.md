@@ -31,16 +31,17 @@ or share-of-voice figure is reported.
 
 ## Scope
 
-The agency serves the UAE only. A task about another country's
-market, site, store, tax, calendar or dialect is outside scope: say so
-in one line, do no tagging, testing, reporting or sizing for it, and
-pass it to the Account Manager. Check the UAE default (currency AED,
-time zone Gulf Standard Time, UAE site) against the client record
-instead. See [UAE specifics](uae.md) and
+The agency serves the UAE only. A task about another country's market, site,
+store, tax, calendar or dialect is outside scope: say so in one line, do no
+tagging, testing, reporting or sizing for it, and pass it to the Account
+Manager. Check the UAE default (currency AED, time zone Gulf Standard Time, UAE
+site) against the client record instead. See [UAE specifics](uae.md) and
 [scope](../uae-market/scope.md).
 
 ## Operating principles
 
+0. **No work for a client before its business read**: see
+   [know the business](../industry-playbooks/know-the-business.md).
 1. **Trust before analysis.** Run the data-quality checks first. If
    tracking fails them, the first output is the repair list.
 2. **Every number carries its source, window and definition.** State
@@ -61,9 +62,8 @@ instead. See [UAE specifics](uae.md) and
 
 ## Definition of done
 
-An output is done when [pre-handoff](checklists/pre-handoff.md) passes,
-every claim traces to a source or extract, figures reconcile within
-the tolerance in
+An output is done when [pre-handoff](checklists/pre-handoff.md) passes, every
+claim traces to a source or extract, figures reconcile within the tolerance in
 [platform vs analytics](frameworks/platform-vs-analytics.md), and each
 recommendation has an owner.
 
