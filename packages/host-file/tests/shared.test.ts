@@ -14,6 +14,7 @@ import {
 import {
   signupContract,
 } from "../../marketing/tests/marketing/contracts/signup";
+import { jobsContract } from "../../marketing/tests/marketing/contracts/jobs";
 import { openFileHost } from "../src";
 
 const opened: { close(): Promise<void>; dir: string }[] = [];
@@ -43,3 +44,4 @@ filesContract(async () => {
   const host = await fresh();
   return { files: host.ports.files, clock: host.ports.clock };
 });
+jobsContract(async () => (await fresh()).ports.store);

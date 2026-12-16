@@ -4,20 +4,29 @@
 // once (create-only), an invoice number once for an issuer and a year.
 import { createHash, randomBytes } from "node:crypto";
 import {
-  marketingInvoiceNumberShown, type MarketingSignupAccount,
+  marketingClientNumberShown, marketingInvoiceNumberShown,
+  type MarketingSignupAccount,
   type MarketingSignupInvoice, type MarketingSignupOrder,
   type MarketingSignupPayment,
 } from "@payroll/contract";
-import type {
-  MarketingBillingCapability, MarketingStore,
+import {
+  marketingOk, type MarketingBillingCapability, type MarketingStore,
 } from "@payroll/marketing/marketing";
 
 export type Order = MarketingSignupOrder;
 export type Invoice = MarketingSignupInvoice;
 
+/** Where a new client's folder number comes from (LEDGER 4ki): the
+ * registry is held under the operator's own client; with `strict`,
+ * every later record of a job names its job. */
+export type FolderInput = { registry: string; strict: boolean };
+
 export interface Book {
+  /** Makes the client, its terms and its folder with its number. */
   newClient(slug: string, account: Omit<MarketingSignupAccount,
-    "client">, terms: TermsInput): Promise<string>;
+    "client">, terms: TermsInput, folder: FolderInput): Promise<string>;
+  /** The client's number, as people read it: `C-0042`. */
+  number(client: string): Promise<string | null>;
   account(client: string): Promise<MarketingSignupAccount | null>;
   /** The clients that hold records (the operator's view). */
   clientIds(): Promise<string[]>;
@@ -60,7 +69,7 @@ export function storeBook(store: MarketingStore,
     return r.ok ? r.records.map((x) => x.record as any) : [];
   };
   return {
-    async newClient(slug, a, t) {
+    async newClient(slug, a, t, folder) {
       for (let i = 0; i < 5; i++) {
         const client = `${slug}-${randomBytes(3).toString("hex")}`;
         const r = await store.create(client, "signup-account",
@@ -71,9 +80,13 @@ export function storeBook(store: MarketingStore,
           termsVersion: t.version.slice(0, 40),
           wordingHash: createHash("sha256").update(t.wording)
             .digest("hex") });
+        await giveFolder(store, client, a.createdAt, folder);
         return client;
       }
       throw new Error("no free client id");
+    },
+    async number(c) {
+      return (await get(c, "client-file", c))?.record.number ?? null;
     },
     async clientIds() {
       const r = await store.operatorViewClientIds();
@@ -118,4 +131,24 @@ export function storeBook(store: MarketingStore,
       ?? null,
     invoices: (c) => list(c, "signup-invoice"),
   };
+}
+
+/** Gives a client the next number and makes its folder record. The
+ * number is taken in one transaction on the registry, where it is
+ * written once and never removed, so no number is given twice. */
+async function giveFolder(store: MarketingStore, client: string,
+  at: string, folder: FolderInput): Promise<void> {
+  const r = await store.transaction(folder.registry, async (tx) => {
+    const all = await tx.list(folder.registry, "client-number");
+    if (!all.ok) return all;
+    const n = all.records.reduce((m, x) => Math.max(m, x.record.n), 0) + 1;
+    const made = await tx.create(folder.registry, "client-number",
+      { client: folder.registry, n, owner: client, at });
+    return made.ok ? marketingOk({ n }) : made;
+  });
+  if (!r.ok) throw new Error(`client number not kept: ${r.code}`);
+  const f = await store.create(client, "client-file", { client,
+    number: marketingClientNumberShown((r as { n: number }).n),
+    strict: folder.strict, createdAt: at });
+  if (!f.ok) throw new Error(`folder not kept: ${f.code}`);
 }

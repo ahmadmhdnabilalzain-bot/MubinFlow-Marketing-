@@ -143,6 +143,7 @@ export * from "./marketing-product-hash";
 export * from "./marketing-product-ids";
 export * from "./marketing-product-inbox";
 export * from "./marketing-product-invoice-number";
+export * from "./marketing-product-job";
 export * from "./marketing-product-kept";
 export * from "./marketing-product-lettering";
 export * from "./marketing-product-media";

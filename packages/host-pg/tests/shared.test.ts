@@ -11,6 +11,7 @@ import {
 import {
   signupContract,
 } from "../../marketing/tests/marketing/contracts/signup";
+import { jobsContract } from "../../marketing/tests/marketing/contracts/jobs";
 import { freshHost } from "./kit";
 
 storeContract(async () => (await freshHost()).host.ports.store);
@@ -24,3 +25,4 @@ filesContract(async () => {
   const { host } = await freshHost();
   return { files: host.ports.files, clock: host.ports.clock };
 });
+jobsContract(async () => (await freshHost()).host.ports.store);

@@ -5,6 +5,7 @@
 import { z } from "zod";
 import { IsoDate, Timestamp, text } from "./primitives";
 import { MarketingId } from "./marketing-id";
+import { MarketingJobNumber } from "./marketing-product-job";
 import {
   MarketingClientId, MarketingHash, MarketingPositiveMoney,
   MarketingSigner,
@@ -63,6 +64,9 @@ export type MarketingServiceChange =
 export const MarketingServiceOrder = z.strictObject({
   id: MarketingId,
   client: MarketingClientId,
+  /** The job this order is, and its title (LEDGER 4ki). */
+  jobNumber: MarketingJobNumber.optional(),
+  title: text(1, 80).optional(),
   route: MarketingServiceRoute,
   state: MarketingServiceOrderState,
   /** Names the stored inquiry (the first part of the client brief). */
