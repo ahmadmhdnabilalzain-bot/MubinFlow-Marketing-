@@ -72,8 +72,11 @@ export function marketingLogoFound(home: MarketingSiteReading | undefined):
 { logoFound: "yes" | "no" | "unknown"; logoUrl?: string } {
   const hints = home?.logos;
   if (hints === undefined) return { logoFound: "unknown" };
-  const strong = hints.find((h) => (MARKETING_STRONG_LOGO_HINTS as
-    readonly string[]).includes(h.hint));
+  const isStrong = (h: { hint: string }) =>
+    (MARKETING_STRONG_LOGO_HINTS as readonly string[]).includes(h.hint);
+  // a logo in the header is the better copy; the icon is the fallback
+  const strong = hints.find((h) => isStrong(h) && h.hint !== "icon")
+    ?? hints.find(isStrong);
   if (strong) return { logoFound: "yes", logoUrl: strong.address };
   const weak = hints[0];
   return weak ? { logoFound: "unknown", logoUrl: weak.address }

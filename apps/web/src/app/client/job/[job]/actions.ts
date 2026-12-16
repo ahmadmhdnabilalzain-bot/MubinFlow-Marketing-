@@ -1,0 +1,23 @@
+"use server";
+// The acts of the client on a website job: the hosting answer, a
+// change asked for, the final approval. Each goes to the same
+// functions the command line calls, with the signed-in owner's seat.
+import { redirect } from "next/navigation";
+import { jobAct } from "../../../../server/data/mine-job";
+import { requireClientPerson } from "../../../../server/seat";
+
+async function act(job: string, what: Parameters<typeof jobAct>[3],
+  f: FormData) {
+  const seat = await requireClientPerson();
+  const r = await jobAct(seat, seat.client, job, what, f);
+  const u = new URLSearchParams(r.ok ? { r: "ok" } : { e: r.code ?? "other",
+    m: String(r.message ?? "").slice(0, 200) });
+  redirect(`/client/job/${job}?${u}`);
+}
+
+export const saveHosting = async (f: FormData) =>
+  act(String(f.get("job")), "saveHosting", f);
+export const askChange = async (f: FormData) =>
+  act(String(f.get("job")), "askChange", f);
+export const approveFinal = async (f: FormData) =>
+  act(String(f.get("job")), "approveFinal", f);

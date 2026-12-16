@@ -1,0 +1,61 @@
+{
+ "domain": "thenationalnews.com",
+ "recordedAt": "2026-12-16T22:29:25.882Z",
+ "http": [
+  {
+   "status": 200,
+   "bodyLines": [
+    "{\"Status\":0,\"TC\":false,\"RD\":true,\"RA\":true,\"AD\":false,\"CD\":f",
+    "alse,\"Question\":[{\"name\":\"thenationalnews.com.\",\"type\":2}],\"",
+    "Answer\":[{\"name\":\"thenationalnews.com.\",\"type\":2,\"TTL\":3600,",
+    "\"data\":\"ns05.domaincontrol.com.\"},{\"name\":\"thenationalnews.c",
+    "om.\",\"type\":2,\"TTL\":3600,\"data\":\"ns06.domaincontrol.com.\"}],",
+    "\"Comment\":\"Response from 97.74.102.3.\"}"
+   ],
+   "urlParts": [
+    "https://dns.google/resolve?name=thenationalnews.com&type=NS"
+   ]
+  },
+  {
+   "status": 200,
+   "bodyLines": [
+    "{\"Status\":0,\"TC\":false,\"RD\":true,\"RA\":true,\"AD\":false,\"CD\":f",
+    "alse,\"Question\":[{\"name\":\"_domainconnect.thenationalnews.com",
+    ".\",\"type\":16}],\"Answer\":[{\"name\":\"_domainconnect.thenational",
+    "news.com.\",\"type\":5,\"TTL\":3600,\"data\":\"_domainconnect.gd.dom",
+    "aincontrol.com.\"},{\"name\":\"_domainconnect.gd.domaincontrol.c",
+    "om.\",\"type\":16,\"TTL\":3600,\"data\":\"domainconnect.api.godaddy.",
+    "com\"}],\"Comment\":\"Response from 193.108.91.245.\"}"
+   ],
+   "urlParts": [
+    "https://dns.google/resolve?name=_domainconnect.thenationalne",
+    "ws.com&type=TXT"
+   ]
+  },
+  {
+   "status": 200,
+   "bodyLines": [
+    "{\"nameServers\":[\"ns05.domaincontrol.com\",\"ns06.domaincontrol",
+    ".com\"],\"providerDisplayName\":\"GoDaddy\",\"providerId\":\"godaddy",
+    ".com\",\"providerName\":\"GoDaddy\",\"urlAPI\":\"https://domainconne",
+    "ct.api.godaddy.com\",\"urlAsyncUX\":\"https://dcc.godaddy.com/ma",
+    "nage\",\"urlControlPanel\":\"https://dcc.godaddy.com/manage/dns\"",
+    ",\"urlSyncUX\":\"https://dcc.godaddy.com/manage\"}\n"
+   ],
+   "urlParts": [
+    "https://domainconnect.api.godaddy.com/v2/thenationalnews.com",
+    "/settings"
+   ]
+  },
+  {
+   "status": 404,
+   "bodyLines": [
+    "{\"code\":\"NOT_FOUND\",\"message\":\"Not Found\"}\n"
+   ],
+   "urlParts": [
+    "https://domainconnect.api.godaddy.com/v2/domainTemplates/pro",
+    "viders/mubinflow.ae/services/site-host"
+   ]
+  }
+ ]
+}

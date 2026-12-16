@@ -52,10 +52,11 @@ function haveOf(d: MarketingStoredDocument): MarketingHaveDoc {
 
 async function documentEntries(r: Reads, client: string, today: string,
   seat: Seat): Promise<MarketingQueueEntry[]> {
-  const [docs, sw, sc, st, pr] = await Promise.all([
+  const [docs, sw, sc, st, pr, book] = await Promise.all([
     r.list(client, "document"), r.get(client, "switch", client),
     r.get(client, "scope", today.slice(0, 7)),
-    r.list(client, "standing-release"), r.get(client, "profile", client)]);
+    r.list(client, "standing-release"), r.get(client, "profile", client),
+    r.list(client, "signup-order")]);
   if (!docs.ok || !sw.ok || !sc.ok || !st.ok) return [];
   const lvl = marketingLevel({ review: sw.record.review,
     planApproved: sw.record.planApproved, pauses: sw.record.pauses });
@@ -69,6 +70,9 @@ async function documentEntries(r: Reads, client: string, today: string,
     level: lvl.level, scope: sc.record.inScope, conditions: held.held,
     major: marketingMajorOf(docs.records.map((x) => x.record)),
     standing: st.records.map((x) => x.record),
+    // each order's payment, read from the sign-up book (LEDGER 4lt)
+    orders: book.ok ? book.records.map((x) => ({ id: x.record.id,
+      paid: x.record.state === "paid" })) : [],
     briefUnknown: marketingBriefUnknownOf(docs.records.map((x) =>
       x.record)),
     ...marketingAssumedFactsOf(docs.records.map((x) => x.record)),

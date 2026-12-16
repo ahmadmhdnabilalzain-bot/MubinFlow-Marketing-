@@ -49,4 +49,5 @@ export type { DnsAccess } from "./dns-access";
 export { recordProblems, systemResolver } from "./resolve-check";
 export type { Expected, Resolver } from "./resolve-check";
 export { liveCheck } from "./live-check";
+export { marketingCheckLiveAndFile, type FileLiveInput } from "./live-file";
 export type { BuiltPage, LiveInput, LiveResult } from "./live-check";

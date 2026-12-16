@@ -1,0 +1,42 @@
+// The client's job page and its acts: the seat's own client only; the
+// Identity port decides (owner to act, owner or member to read).
+import { loadServer } from "../load";
+import type { Seat } from "../seat";
+import { no, seatFor, yes, type Result } from "./common";
+
+type Delivery = typeof import("../job-delivery");
+const delivery = () => loadServer<Delivery>("job-delivery.ts");
+export type JobView = NonNullable<Awaited<ReturnType<
+  Delivery["jobView"]>>>;
+
+/** The job's state for its page. */
+export async function jobOf(seat: Seat, client: string, job: string):
+Promise<Result<JobView>> {
+  const s = await seatFor(seat, client, ["client-owner", "client-member"]);
+  if (!s.ok) return s;
+  const v = await (await delivery()).jobView(s.value, client, job);
+  return v ? yes(v) : no("no-job", "there is no such job");
+}
+
+type Act = "saveHosting" | "askChange" | "approveFinal";
+type Done = { ok: boolean; code?: string; message?: string };
+
+/** One of the client owner's acts on the job. */
+export async function jobAct(seat: Seat, client: string, job: string,
+  act: Act, f: FormData): Promise<Done> {
+  const s = await seatFor(seat, client, ["client-owner"]);
+  if (!s.ok) return s;
+  const d = await delivery();
+  const r = act === "approveFinal"
+    ? await d.approveFinal(s.value, seat, client, job)
+    : await d[act](s.value, seat, client, job, f);
+  return r.ok ? { ok: true } : r;
+}
+
+/** The agency's live check of the deployed site (operator only). */
+export async function jobLiveCheck(seat: Seat, client: string, job: string,
+  f: FormData): Promise<Done & { passed?: boolean }> {
+  const s = await seatFor(seat, client, ["operator"]);
+  if (!s.ok) return s;
+  return (await delivery()).runLiveCheck(s.value, client, job, f);
+}

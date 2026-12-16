@@ -1,0 +1,58 @@
+{
+ "domain": "tasjeel.ae",
+ "recordedAt": "2026-12-16T22:29:36.025Z",
+ "http": [
+  {
+   "status": 200,
+   "bodyLines": [
+    "{\"Status\":0,\"TC\":false,\"RD\":true,\"RA\":true,\"AD\":false,\"CD\":f",
+    "alse,\"Question\":[{\"name\":\"tasjeel.ae.\",\"type\":2}],\"Answer\":[",
+    "{\"name\":\"tasjeel.ae.\",\"type\":2,\"TTL\":21600,\"data\":\"kanye.ns.",
+    "cloudflare.com.\"},{\"name\":\"tasjeel.ae.\",\"type\":2,\"TTL\":21600",
+    ",\"data\":\"athena.ns.cloudflare.com.\"}],\"Comment\":\"Response fr",
+    "om 172.64.33.189.\"}"
+   ],
+   "urlParts": [
+    "https://dns.google/resolve?name=tasjeel.ae&type=NS"
+   ]
+  },
+  {
+   "status": 200,
+   "bodyLines": [
+    "{\"Status\":0,\"TC\":false,\"RD\":true,\"RA\":true,\"AD\":false,\"CD\":f",
+    "alse,\"Question\":[{\"name\":\"_domainconnect.tasjeel.ae.\",\"type\"",
+    ":16}],\"Answer\":[{\"name\":\"_domainconnect.tasjeel.ae.\",\"type\":",
+    "16,\"TTL\":3600,\"data\":\"api.cloudflare.com/client/v4/dns/domai",
+    "nconnect\"}],\"Comment\":\"Response from 173.245.58.72.\"}"
+   ],
+   "urlParts": [
+    "https://dns.google/resolve?name=_domainconnect.tasjeel.ae&ty",
+    "pe=TXT"
+   ]
+  },
+  {
+   "status": 200,
+   "bodyLines": [
+    "{\n    \"providerId\": \"cloudflare.com\",\n    \"providerName\": \"c",
+    "loudflare\",\n    \"providerDisplayName\": \"Cloudflare\",\n    \"ur",
+    "lSyncUX\": \"https://dash.cloudflare.com/domainconnect\",\n    \"",
+    "urlAPI\": \"https://api.cloudflare.com/client/v4/dns/domaincon",
+    "nect\"\n}\n"
+   ],
+   "urlParts": [
+    "https://api.cloudflare.com/client/v4/dns/domainconnect/v2/ta",
+    "sjeel.ae/settings"
+   ]
+  },
+  {
+   "status": 404,
+   "bodyLines": [
+    "{\"error\":\"unknown template\"}"
+   ],
+   "urlParts": [
+    "https://api.cloudflare.com/client/v4/dns/domainconnect/v2/do",
+    "mainTemplates/providers/mubinflow.ae/services/site-host"
+   ]
+  }
+ ]
+}
