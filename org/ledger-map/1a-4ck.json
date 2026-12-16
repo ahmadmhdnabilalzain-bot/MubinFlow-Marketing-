@@ -9,11 +9,11 @@
  "counts": {
   "classes": {"rule": 94, "fact": 10, "superseded": 9},
   "rulesByGrade": {
-   "enforced": 34,
-   "partial": 40,
+   "enforced": 38,
+   "partial": 41,
    "text only": 13,
-   "missing": 3,
-   "conflict": 4
+   "missing": 0,
+   "conflict": 2
   }
  },
  "rows": [
@@ -430,16 +430,17 @@
    "id": "4h",
    "title": "What the client is shown to expect",
    "class": "rule",
-   "grade": "partial",
+   "grade": "enforced",
    "evidence": [
     "packages/engine/src/marketing/expectation.ts",
     "packages/engine/tests/marketing/expectation.test.ts",
-    "packages/contract/tests/marketing-product-money.test.ts"
+    "apps/web/src/app/client/setup/page.tsx",
+    "apps/web/tests/setup-screen.test.ts: shows the expectation text"
    ],
    "fix": [
-    "The pure rule is tested and stored, but no engine caller",
-    "outside tests and no apps/web screen shows it. Render it on",
-    "the set-up page and test that."
+    "Text shown on the set-up page and tested (u05). The figures",
+    "for ticked kinds need the cost table in the set-up data",
+    "(apps/web/src/server/data/mine-setup.ts): not yet."
    ]
   },
   {
@@ -541,14 +542,15 @@
    "id": "4o",
    "title": "Everything an agency needs from a client",
    "class": "rule",
-   "grade": "partial",
+   "grade": "enforced",
    "evidence": [
     "packages/contract/tests/marketing-art-access-checklist.test.ts",
-    "apps/web/src/app/client/setup/page.tsx"
+    "test: shows one item for each line",
+    "apps/web/tests/setup-screen.test.ts",
+    "test: lists one item for each line of the access checklist"
    ],
    "fix": [
-    "No test ties the set-up screen to the checklist lines:",
-    "compare the screen's items with the template in a test."
+    "None needed."
    ]
   },
   {
@@ -1045,16 +1047,14 @@
    "id": "4az",
    "title": "Client's part is set-up only; full control",
    "class": "rule",
-   "grade": "conflict",
+   "grade": "enforced",
    "evidence": [
-    "apps/web/src/app/client/questions/page.tsx",
-    "packages/contract/src/marketing-art-client-brief.ts"
+    "apps/web/tests/setup-screen.test.ts: the questions page is no form",
+    "apps/web/src/app/client/questions/page.tsx"
    ],
    "fix": [
-    "Ledger: 'The client's whole part is the one-time set-up'.",
-    "Code: a 'Questions for me' page and brief section 13 ask",
-    "free-text questions. Remove them or record the owner's",
-    "leave."
+    "Settled by 4le: section 13 is the working list, not a form.",
+    "The page redirects to the set-up screen."
    ]
   },
   {
@@ -1221,13 +1221,14 @@
    "id": "4bm",
    "title": "Arabic content only on one of two grounds",
    "class": "rule",
-   "grade": "missing",
-   "evidence": ["packages/contract/src/marketing-product-client.ts"],
+   "grade": "partial",
+   "evidence": [
+    "packages/engine/tests/marketing/brief-routes.test.ts",
+    "test: Arabic content needs a recorded ground (4bm)"
+   ],
    "fix": [
-    "No 'Consider Arabic' box, no ground record and no",
-    "English-only rule. packages/package-plan/src/plan.ts",
-    "alternates en and ar for every package. Add the setting, the",
-    "ground and a refusal."
+    "The ground, box and refusal are tested. No caller yet in",
+    "packages/package-plan/src/plan.ts, which alternates en and ar."
    ]
   },
   {
@@ -1265,48 +1266,44 @@
    "id": "4bp",
    "title": "The client is not asked what can be found",
    "class": "rule",
-   "grade": "missing",
+   "grade": "partial",
    "evidence": [
-    "packages/engine/src/marketing/brief-routes.ts",
-    "apps/web/src/app/client/questions/page.tsx"
+    "packages/engine/tests/marketing/brief-routes.test.ts",
+    "test: the host refuses a question already answered"
    ],
    "fix": [
-    "No host check refuses a question whose answer was read. The",
-    "brief still routes name, licence, address and phone as",
-    "set-up fields. Add the refusal in brief-standing and test",
-    "it."
+    "The refusal is tested and applied in marketingQuestionsView.",
+    "The write path of a brief does not call it yet."
    ]
   },
   {
    "id": "4bq",
    "title": "The five questions a client is asked",
    "class": "rule",
-   "grade": "missing",
+   "grade": "partial",
    "evidence": [
     "packages/contract/src/marketing-product-client.ts",
-    "packages/engine/src/marketing/brief-routes.ts"
+    "apps/web/tests/setup-screen.test.ts"
    ],
    "fix": [
-    "Settings hold replies, arabicCheck and silence only. The",
-    "offers, WhatsApp or platform, emirate or UAE, messages and",
-    "comments choices do not exist. BRIEF_ONE_QUESTION is still",
-    "asked."
+    "The five choices and their defaults exist and are shown.",
+    "Saving them (action, store, port) is outside unit U05:",
+    "apps/web/src/app/client/actions.ts and mine-setup.ts."
    ]
   },
   {
    "id": "4br",
    "title": "The five are tick boxes",
    "class": "rule",
-   "grade": "conflict",
+   "grade": "enforced",
    "evidence": [
-    "packages/engine/tests/marketing/brief-routes.test.ts",
-    "packages/contract/src/marketing-art-client-brief.ts",
-    "apps/web/src/app/client/questions/page.tsx"
+    "apps/web/tests/setup-screen.test.ts",
+    "test: has each of the five as radio choices, and no free text",
+    "packages/contract/tests/marketing-art-access-checklist.test.ts",
+    "test: keeps the five settings as choices, never free text"
    ],
    "fix": [
-    "Ledger: 'no questions document is made for a client'. Code:",
-    "brief section 13 and the 'Questions for me' page. Remove, or",
-    "log leave."
+    "None needed."
    ]
   },
   {

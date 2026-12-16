@@ -221,3 +221,111 @@ export const MarketingTermsAcceptance = z.strictObject({
   { message: "the client owner accepts", path: ["by", "role"] });
 export type MarketingTermsAcceptance =
   z.infer<typeof MarketingTermsAcceptance>;
+
+/** One choice of a set-up setting, in both languages. */
+type SetupChoice = { value: string; en: string; ar: string };
+
+/** The five settings of the set-up screen (`LEDGER.md` 4bq, 4br):
+ * each is a choice the client ticks, never a typed answer. `default`
+ * is what holds until a choice is made, and it holds nothing up. */
+export const MARKETING_SETUP_SETTINGS = [
+  { id: "offers", default: "no",
+    legend: { en: "Prices or special offers in the campaign",
+      ar: "الأسعار أو العروض الخاصة في الحملة" },
+    choices: [
+      { value: "yes", en: "Yes, show them", ar: "نعم، تُعرض" },
+      { value: "no", en: "No, leave them out", ar: "لا، لا تُعرض" },
+    ] },
+  { id: "leads", default: "platform",
+    legend: { en: "Where interested people are sent",
+      ar: "وجهة المهتمين" },
+    choices: [
+      { value: "whatsapp", en: "My WhatsApp", ar: "واتساب الخاص بي" },
+      { value: "platform", en: "Messages kept on the platform",
+        ar: "الرسائل على المنصة نفسها" },
+    ] },
+  { id: "focus", default: "uae",
+    legend: { en: "Where to focus", ar: "نطاق الاستهداف" },
+    choices: [
+      { value: "emirate", en: "The emirate of my trade licence",
+        ar: "الإمارة المذكورة في رخصتي التجارية" },
+      { value: "uae", en: "The whole UAE",
+        ar: "دولة الإمارات العربية المتحدة كاملة" },
+    ] },
+  { id: "messages", default: "client",
+    legend: { en: "Messages", ar: "الرسائل" },
+    choices: [
+      { value: "agency", en: "The agency replies",
+        ar: "تتولى الوكالة الرد" },
+      { value: "client", en: "I reply", ar: "أتولى الرد بنفسي" },
+    ] },
+  { id: "comments", default: "client",
+    legend: { en: "Comments from the audience",
+      ar: "تعليقات الجمهور" },
+    choices: [
+      { value: "agency", en: "The agency replies",
+        ar: "تتولى الوكالة الرد" },
+      { value: "client", en: "I reply", ar: "أتولى الرد بنفسي" },
+    ] },
+] as const satisfies readonly {
+  id: string; default: string; legend: { en: string; ar: string };
+  choices: readonly SetupChoice[];
+}[];
+
+/** The box beside the five (`LEDGER.md` 4bm): unticked by default. */
+export const MARKETING_CONSIDER_ARABIC = {
+  id: "considerArabic",
+  en: "Consider Arabic for content creation",
+  ar: "النظر في إنتاج محتوى باللغة العربية",
+} as const;
+
+type Setting = (typeof MARKETING_SETUP_SETTINGS)[number];
+const choiceOf = <S extends Setting>(s: S) =>
+  z.enum(s.choices.map((c) => c.value) as [string, ...string[]]);
+
+/** What the client ticked: null is not chosen yet. Key: the client. */
+export const MarketingSetupChoices = z.strictObject({
+  client: MarketingClientId,
+  offers: choiceOf(MARKETING_SETUP_SETTINGS[0]).nullable(),
+  leads: choiceOf(MARKETING_SETUP_SETTINGS[1]).nullable(),
+  focus: choiceOf(MARKETING_SETUP_SETTINGS[2]).nullable(),
+  messages: choiceOf(MARKETING_SETUP_SETTINGS[3]).nullable(),
+  comments: choiceOf(MARKETING_SETUP_SETTINGS[4]).nullable(),
+  considerArabic: z.boolean(),
+  changedAt: Timestamp,
+});
+export type MarketingSetupChoices = z.infer<typeof MarketingSetupChoices>;
+
+/** The lines of the access checklist (`LEDGER.md` 4o): everything an
+ * agency asks of a client it takes on. */
+export const MARKETING_ACCESS_LINES = [
+  "pages-and-profiles", "advertising-accounts", "analytics-and-tags",
+  "search-console", "website-and-domain", "store-and-product-feed",
+  "customer-list-and-email", "crm-and-messaging", "brand-files",
+] as const;
+export type MarketingAccessLine = (typeof MARKETING_ACCESS_LINES)[number];
+
+/** The items the set-up screen shows to connect or hand over: one for
+ * each line of the access checklist, no more and no fewer. */
+export const MARKETING_SETUP_ITEMS: readonly {
+  line: MarketingAccessLine; en: string; ar: string;
+}[] = [
+  { line: "pages-and-profiles", en: "Pages and profiles",
+    ar: "الصفحات والحسابات" },
+  { line: "advertising-accounts", en: "Advertising accounts",
+    ar: "الحسابات الإعلانية" },
+  { line: "analytics-and-tags", en: "Analytics and tags",
+    ar: "التحليلات والوسوم" },
+  { line: "search-console", en: "Search console",
+    ar: "أداة بحث الموقع" },
+  { line: "website-and-domain", en: "Website and domain",
+    ar: "الموقع الإلكتروني والنطاق" },
+  { line: "store-and-product-feed", en: "Store and product feed",
+    ar: "المتجر وقائمة المنتجات" },
+  { line: "customer-list-and-email", en: "Customer list and email",
+    ar: "قائمة العملاء والبريد الإلكتروني" },
+  { line: "crm-and-messaging", en: "CRM and messaging platforms",
+    ar: "أنظمة إدارة العملاء ومنصات المراسلة" },
+  { line: "brand-files", en: "The brand's own files",
+    ar: "ملفات العلامة التجارية" },
+];

@@ -1,7 +1,8 @@
 // Where each open field of a client brief is answered. A "not known"
 // is never left without a way to its answer: a field of the set-up
-// screen, a tick box (`LEDGER.md` 4br), the one question, or a field
-// the agency works out once its own inputs are in.
+// screen, a tick box (`LEDGER.md` 4br), a point the agents take up
+// with the client as the case needs (4le), or a field the agency
+// works out once its own inputs are in.
 // A field of a goal or budget may also be assumed (see brief-assumed).
 
 /** How a field is answered. */
@@ -17,12 +18,6 @@ const TB = (label: string): BriefRoute => ({ kind: "tick-box", label });
 const ONE = (label: string): BriefRoute =>
   ({ kind: "one-question", label });
 const G = "goalTargetCeilingLeadDefinition";
-
-/** The one question the client is asked, in plain words, and the
- * fields its answer fills. */
-export const BRIEF_ONE_QUESTION = "In a few lines: how does an enquiry "
-  + "become a sale, what have you tried before, and what results were "
-  + "you told to expect?";
 
 /** Every open field of the brief and its route; `*` is a row. */
 export const BRIEF_ROUTES: readonly (readonly [string, BriefRoute])[] = [
@@ -97,4 +92,35 @@ function matches(pattern: string, path: string): boolean {
  * routed field (`people.approver.turnaroundWorkingDays`) follows it. */
 export function marketingBriefRoute(path: string): BriefRoute | undefined {
   return BRIEF_ROUTES.find(([p]) => matches(p, path))?.[1];
+}
+
+/** The ground for Arabic content (`LEDGER.md` 4bm), or none. A site
+ * that has Arabic pages is not a ground, so it is not an input. */
+export type ArabicGround =
+  | { ground: "existing-posts"; evidence: readonly string[] }
+  | { ground: "ticked-box" };
+
+/** The ground, from the posts observed on the client's own social
+ * accounts and the set-up box; `null` means English only. */
+export function marketingArabicGround(i: {
+  observedArabicPosts: readonly string[]; considerArabic: boolean;
+}): ArabicGround | null {
+  if (i.observedArabicPosts.length > 0) {
+    return { ground: "existing-posts", evidence: i.observedArabicPosts };
+  }
+  return i.considerArabic ? { ground: "ticked-box" } : null;
+}
+
+/** The languages a plan may use: English, and Arabic on a ground. */
+export function marketingPlanLanguages(ground: ArabicGround | null):
+readonly ("en" | "ar")[] {
+  return ground === null ? ["en"] : ["en", "ar"];
+}
+
+/** Why a plan's languages are refused, or null: Arabic with no ground
+ * recorded. */
+export function marketingArabicFault(languages: readonly string[],
+  ground: ArabicGround | null): string | null {
+  return languages.includes("ar") && ground === null
+    ? "Arabic content has no recorded ground: English only" : null;
 }

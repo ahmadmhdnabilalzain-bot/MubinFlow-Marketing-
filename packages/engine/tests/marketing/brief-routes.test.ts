@@ -2,8 +2,12 @@ import { describe, expect, it } from "vitest";
 import { z } from "zod";
 import { MarketingClientBriefBody } from "@payroll/contract";
 import {
-  BRIEF_ONE_QUESTION, BRIEF_ROUTES, marketingBriefRoute,
+  BRIEF_ROUTES, marketingArabicFault, marketingArabicGround,
+  marketingBriefRoute, marketingPlanLanguages,
 } from "../../src/marketing/brief-routes";
+import {
+  marketingQuestionRefusal, marketingQuestionsView,
+} from "../../src/marketing/brief-standing";
 
 /* The open fields of the brief, found from its own schema: a field
  * whose value may be "not known". A new one without a route fails. */
@@ -40,11 +44,8 @@ describe("every open field of the brief has a route to its answer", () => {
       expect(fields.includes(p), p).toBe(true);
     }
   });
-  it("asks one question, not seven: the rest are boxes and fields", () => {
+  it("keeps every kind of route, with no fixed question text", () => {
     const kinds = fields.map((f) => marketingBriefRoute(f)?.kind);
-    expect(kinds.filter((k) => k === "one-question").length)
-      .toBeLessThanOrEqual(3);
-    expect(BRIEF_ONE_QUESTION.split("?").length).toBe(2);
     expect(new Set(kinds)).toEqual(new Set(
       ["setup-field", "tick-box", "one-question", "follows"]));
   });
@@ -68,5 +69,59 @@ describe("every open field of the brief has a route to its answer", () => {
       "budget.vatBasis", "customers.buyerVersusUser"]) {
       expect(marketingBriefRoute(f)?.kind).toBe("tick-box");
     }
+  });
+});
+
+describe("the host refuses a question already answered (4bp)", () => {
+  const body = { snapshot: { legalName: "Sample Trading LLC",
+    phone: { notKnown: "x", askedOf: "owner" } } };
+  it("refuses a field recorded from the site, profiles or licence", () => {
+    expect(marketingQuestionRefusal("snapshot.address", body,
+      ["snapshot.address"])).toMatch(/recorded/);
+  });
+  it("refuses a field the brief already holds", () => {
+    expect(marketingQuestionRefusal("snapshot.legalName", body))
+      .toMatch(/known/);
+  });
+  it("refuses a field set on the set-up screen", () => {
+    for (const f of ["settings.offers", "settings.considerArabic"]) {
+      expect(marketingQuestionRefusal(f, body), f).toMatch(/set-up/);
+    }
+  });
+  it("lets a field nothing has answered through", () => {
+    expect(marketingQuestionRefusal("snapshot.phone", body)).toBeNull();
+  });
+  it("leaves a refused question out of the view", () => {
+    const q = (field: string) => ({ field, group: "business",
+      ask: "a", why: "b" });
+    const b = { ...body, questionsForClient: { questions:
+      [q("snapshot.legalName"), q("snapshot.phone")] } };
+    const out = marketingQuestionsView(b, []).flatMap((g) =>
+      g.questions.map((x) => x.field));
+    expect(out).toEqual(["snapshot.phone"]);
+  });
+});
+
+describe("Arabic content needs a recorded ground (4bm)", () => {
+  it("has none by default: English only", () => {
+    const g = marketingArabicGround({ observedArabicPosts: [],
+      considerArabic: false });
+    expect(g).toBeNull();
+    expect(marketingPlanLanguages(g)).toEqual(["en"]);
+    expect(marketingArabicFault(["en", "ar"], g)).toMatch(/no recorded/);
+  });
+  it("takes existing Arabic posts, with their evidence", () => {
+    const g = marketingArabicGround({
+      observedArabicPosts: ["https://example.ae/p/1"],
+      considerArabic: false });
+    expect(g?.ground).toBe("existing-posts");
+    expect(marketingPlanLanguages(g)).toEqual(["en", "ar"]);
+    expect(marketingArabicFault(["en", "ar"], g)).toBeNull();
+  });
+  it("takes the Consider Arabic box", () => {
+    const g = marketingArabicGround({ observedArabicPosts: [],
+      considerArabic: true });
+    expect(g?.ground).toBe("ticked-box");
+    expect(marketingArabicFault(["ar"], g)).toBeNull();
   });
 });

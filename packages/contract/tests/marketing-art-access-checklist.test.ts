@@ -2,6 +2,10 @@ import { describe, expect, it } from "vitest";
 import {
   MarketingAccessChecklist,
 } from "../src/marketing-art-access-checklist";
+import {
+  MARKETING_ACCESS_LINES, MARKETING_SETUP_ITEMS,
+  MarketingSetupChoices,
+} from "../src/marketing-product-client";
 import { firstIssuePath, loadFixture, withPath } from "./marketing-fixture";
 
 const good = loadFixture("access-checklist");
@@ -39,5 +43,29 @@ describe("access-checklist: the client's own people may be not known", () => {
     "body.platformAccess.0.owner",
   ])("takes not known, with who is asked, at %s", (p) => {
     expect(path(p, nk)).toBe("");
+  });
+});
+
+describe("the set-up screen is the access checklist (4o)", () => {
+  it("shows one item for each line, no more and no fewer", () => {
+    const shown = MARKETING_SETUP_ITEMS.map((i) => i.line);
+    expect([...shown].sort()).toEqual([...MARKETING_ACCESS_LINES].sort());
+    expect(new Set(shown).size).toBe(shown.length);
+  });
+  it("names every item in English and in Arabic", () => {
+    for (const i of MARKETING_SETUP_ITEMS) {
+      expect(i.en.length, i.line).toBeGreaterThan(2);
+      expect(i.ar, i.line).toMatch(/[؀-ۿ]/);
+    }
+  });
+  it("keeps the five settings as choices, never free text (4br)", () => {
+    const ok = { client: "c-1", offers: "yes", leads: "whatsapp",
+      focus: "uae", messages: null, comments: "client",
+      considerArabic: false, changedAt: "2026-12-16T08:00:00Z" };
+    expect(MarketingSetupChoices.safeParse(ok).success).toBe(true);
+    for (const k of ["offers", "leads", "focus", "messages", "comments"]) {
+      const free = { ...ok, [k]: "tell me more about it" };
+      expect(MarketingSetupChoices.safeParse(free).success, k).toBe(false);
+    }
   });
 });

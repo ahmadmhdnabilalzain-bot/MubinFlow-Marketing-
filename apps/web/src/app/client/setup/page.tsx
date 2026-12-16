@@ -1,4 +1,9 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import {
+  MARKETING_CONSIDER_ARABIC, MARKETING_SETUP_ITEMS,
+  MARKETING_SETUP_SETTINGS,
+} from "@payroll/contract";
+import { MARKETING_EXPECTATION_TEXT } from "@payroll/engine/marketing";
 import Link from "next/link";
 import { Check } from "lucide-react";
 import { Notice } from "../../../components/client/notice";
@@ -9,6 +14,7 @@ import {
   Budgets, Content, People,
 } from "../../../components/client/steps-b";
 import { Refusal } from "../../../components/refusal";
+import { Tick } from "../../../components/client/form";
 import { Card } from "../../../components/ui/card";
 import { setupOf } from "../../../server/data/mine-setup";
 import { requireClientPerson } from "../../../server/seat";
@@ -20,11 +26,20 @@ const STEPS = ["business", "files", "platforms", "content", "budgets",
 type Step = (typeof STEPS)[number];
 export const generateMetadata = pageTitle("clientSetup");
 
+const WORDS = {
+  en: { choices: "Your choices", connect: "What we ask you to connect",
+    expect: "What to expect" },
+  ar: { choices: "اختياراتك", connect: "ما نطلب ربطه أو تسليمه",
+    expect: "ما يمكن توقعه" },
+} as const;
+
 export default async function Setup({ searchParams }: {
   searchParams: Promise<Record<string, string | undefined>> }) {
   const seat = await requireClientPerson();
   const q = await searchParams;
   const t = await getTranslations("me.setup");
+  const lang = (await getLocale()) === "ar" ? "ar" : "en";
+  const w = WORDS[lang];
   const r = await setupOf(seat, seat.client);
   if (!r.ok) return <Refusal code={r.code} message={r.message} />;
   const v = r.value;
@@ -58,6 +73,32 @@ export default async function Setup({ searchParams }: {
       <p className="mb-4 mt-1 text-sm text-ink-2">{t(`stepLead.${step}`)}</p>
       <Notice q={q} />
       {await body({ v })}
+    </Card>
+    <Card className="mt-5" data-testid="setup-choices">
+      <h2 className="text-lg font-semibold">{w.choices}</h2>
+      <div className="mt-3 grid gap-4">
+        {MARKETING_SETUP_SETTINGS.map((x) => <fieldset key={x.id}
+          className="grid gap-2" data-testid={`setting-${x.id}`}>
+          <legend className="mb-1 text-sm font-medium">{x.legend[lang]}
+          </legend>
+          {x.choices.map((c) => <Tick key={c.value} type="radio"
+            name={x.id} value={c.value} label={c[lang]} />)}
+        </fieldset>)}
+        <Tick name={MARKETING_CONSIDER_ARABIC.id} value="yes"
+          label={MARKETING_CONSIDER_ARABIC[lang]} />
+      </div>
+    </Card>
+    <Card className="mt-5" data-testid="setup-items">
+      <h2 className="text-lg font-semibold">{w.connect}</h2>
+      <ul className="mt-3 grid gap-1 text-sm">
+        {MARKETING_SETUP_ITEMS.map((i) => <li key={i.line}
+          data-line={i.line}>{i[lang]}</li>)}
+      </ul>
+    </Card>
+    <Card className="mt-5" data-testid="setup-expectation">
+      <h2 className="text-lg font-semibold">{w.expect}</h2>
+      <p className="mt-2 text-sm text-ink-2">
+        {MARKETING_EXPECTATION_TEXT[lang]}</p>
     </Card>
     <div className="mt-4 flex justify-between text-sm">
       {at > 0 ? <Link className="min-h-11 py-3 text-ink-2"

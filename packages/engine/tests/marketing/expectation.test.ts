@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 import fc from "fast-check";
-import { marketingExpectation } from "../../src/marketing/expectation";
+import {
+  MARKETING_EXPECTATION_TEXT, marketingExpectation,
+  marketingExpectationLines,
+} from "../../src/marketing/expectation";
 import type {
   MarketingExpectationInput,
 } from "../../src/marketing/expectation";
@@ -168,5 +171,19 @@ describe("marketingExpectation", () => {
         expect(r.leftFils).toBe(fils - spent);
         expect(r.leftFils).toBeGreaterThanOrEqual(0);
       }));
+  });
+});
+
+describe("the expectation text the set-up page shows (4h)", () => {
+  it("says it is an estimate and that the plan is final, both ways", () => {
+    expect(MARKETING_EXPECTATION_TEXT.en).toMatch(/estimate/);
+    expect(MARKETING_EXPECTATION_TEXT.en).toMatch(/final numbers/);
+    expect(MARKETING_EXPECTATION_TEXT.ar.length).toBeGreaterThan(40);
+  });
+  it("has a line for each kind, with the length of a video", () => {
+    const r = run();
+    const lines = marketingExpectationLines(r.perKind);
+    expect(lines).toHaveLength(r.perKind.length);
+    expect(lines.some((l) => /seconds each/.test(l))).toBe(true);
   });
 });
