@@ -21,3 +21,19 @@ The template is `templates/mubinflow.ae.site-host.json`. It is NOT
 submitted to any provider: that is the owner's call. Until it is, the
 discovery says "not onboarded" and the route falls back. Sources and
 gaps: `SOURCES.md`.
+
+## Set-up guides (until a provider accepts our template)
+
+`marketingSetupGuide(provider, domain, records, lang, opts)` returns one
+printable HTML page (English or Arabic) for the client's own provider:
+Cloudflare, GoDaddy, Tasjeel.ae (client area, or hosting cPanel) and
+AEserver, each from that provider's own help pages. Each step has a
+picture slot naming the screen it shows (`marketingScreensManifest`; the
+real screenshots are to be captured from our own accounts). A provider
+with no checked guide gets `guide needed for <provider>`, never a generic
+guide. `node tools/domain-connect.mjs guide-build <id> <name> <url>...`
+drafts a guide from help pages, saved unchecked in `guides/`.
+`marketingPlainProblems` tells the client, after "done", what is still
+wrong in plain words. `discover` says what the chat offers now and what
+changes once our template is accepted. Links are signed
+(`marketingSignLink`); the private key is never in the repository.

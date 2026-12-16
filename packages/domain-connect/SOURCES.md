@@ -14,9 +14,24 @@ Read on 16 Dec 2026:
   Domain Connect settings, and all three answered "not found" for our
   template, because it is not onboarded.
 
+Read on 16 Dec 2026 for the set-up guides (each step cites its page in
+`src/guide-*.ts`): Cloudflare "Manage DNS records"; GoDaddy "Add an A
+record", "Add a CNAME record" and "Invite a delegate to access my GoDaddy
+account"; Tasjeel.ae "Add or edit DNS records" and "Where to edit your DNS";
+AEserver "DNS Management Tool". Tasjeel.ae and AEserver are on the .ae
+registry's accredited-registrar list (tdra.gov.ae/en/aeda/accredited-
+registrars). The Arabic text of every guide is ours, written from the
+English steps; it needs a native review before it is relied on.
+
+No official help page was found for du or e& (Etisalat): their business
+pages are generic, robots-blocked or 404. Those two have no guide: the
+code answers "guide needed for <provider>" and the `guide-build` tool
+makes a draft once a real help page is named. Not used: third-party
+walkthroughs.
+
 Not re-read, written from knowledge and to be checked before first use:
 
-- GoDaddy's delegate-access page wording (`route.ts`, `delegate`).
+- GoDaddy's DNS API (not used: its terms for small accounts not checked).
 - That IONOS and Namecheap have no delegate invite we can use: they get
   manual steps until someone reads their help pages.
 - Cloudflare OAuth: needs an app registered by the owner; not built.

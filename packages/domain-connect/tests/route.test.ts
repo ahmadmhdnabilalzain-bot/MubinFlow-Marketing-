@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { marketingDiscover } from "../src/discover";
 import { marketingRoute } from "../src/route";
+import { marketingNewSigningKey } from "../src/sign";
 import { fixture, lookupOf, NOW, scripted } from "./kit";
 
 const GD = "https://domainconnect.api.godaddy.com/v2/domainTemplates/"
@@ -12,7 +13,8 @@ const input = async (name: string, extra = {}) => {
   return { discovery, records: { ip: "192.0.2.10", cname: "site.host.test" },
     inviteTo: "ops@agency.test",
     link: { settings: {}, redirectUri: "https://app.mubinflow.ae/back",
-      now: NOW, validForMinutes: 30 } };
+      now: NOW, validForMinutes: 30,
+      signing: { privatePem: marketingNewSigningKey().privatePem } } };
 };
 
 describe("the route per provider", () => {

@@ -1,0 +1,137 @@
+{
+ "id": "namecheap",
+ "checked": false,
+ "read": "2026-12-16",
+ "provider": {
+  "en": "Namecheap",
+  "ar": ""
+ },
+ "root": {
+  "en": "@",
+  "ar": ""
+ },
+ "nameServers": [],
+ "steps": [
+  {
+   "id": "p1-s1",
+   "source": 0,
+   "screen": {
+    "~": [
+     "to be decided by the reviewer, for: Sign into your Namecheap",
+     " account (The Sign In option is available in the header "
+    ]
+   },
+   "text": {
+    "en": {
+     "~": [
+      "Sign into your Namecheap account (The Sign In option is avai",
+      "lable in the header of the page)."
+     ]
+    },
+    "ar": ""
+   }
+  },
+  {
+   "id": "p1-s2",
+   "source": 0,
+   "screen": {
+    "~": [
+     "to be decided by the reviewer, for: Select Domain List from ",
+     "the left sidebar and click on the Manage button next to "
+    ]
+   },
+   "text": {
+    "en": {
+     "~": [
+      "Select Domain List from the left sidebar and click on the Ma",
+      "nage button next to your domain:"
+     ]
+    },
+    "ar": ""
+   }
+  },
+  {
+   "id": "p1-s3",
+   "source": 0,
+   "screen": {
+    "~": [
+     "to be decided by the reviewer, for: Navigate to the Advanced",
+     " DNS tab at the top of the page:"
+    ]
+   },
+   "text": {
+    "en": "Navigate to the Advanced DNS tab at the top of the page:",
+    "ar": ""
+   }
+  },
+  {
+   "id": "p1-s4",
+   "source": 0,
+   "screen": {
+    "~": [
+     "to be decided by the reviewer, for: Find the Host records se",
+     "ction and click on the Add New Record button (not able t"
+    ]
+   },
+   "text": {
+    "en": {
+     "~": [
+      "Find the Host records section and click on the Add New Recor",
+      "d button (not able to edit Host Records?):"
+     ]
+    },
+    "ar": ""
+   }
+  },
+  {
+   "id": "p1-s5",
+   "source": 0,
+   "screen": {
+    "~": [
+     "to be decided by the reviewer, for: Select A Record for Type",
+     " and enter the Host you would like to point to an IP add"
+    ]
+   },
+   "text": {
+    "en": {
+     "~": [
+      "Select A Record for Type and enter the Host you would like t",
+      "o point to an IP address:"
+     ]
+    },
+    "ar": ""
+   }
+  },
+  {
+   "id": "p1-s6",
+   "source": 0,
+   "screen": {
+    "~": [
+     "to be decided by the reviewer, for: Once all details are ins",
+     "erted, save them using the Save changes green icon."
+    ]
+   },
+   "text": {
+    "en": {
+     "~": [
+      "Once all details are inserted, save them using the Save chan",
+      "ges green icon."
+     ]
+    },
+    "ar": ""
+   }
+  }
+ ],
+ "sources": [
+  {
+   "url": {
+    "~": [
+     "https://www.namecheap.com/support/knowledgebase/article.aspx",
+     "/319/2237/how-can-i-set-up-an-a-address-record-for-my-domain",
+     "/"
+    ]
+   },
+   "about": "help page"
+  }
+ ]
+}

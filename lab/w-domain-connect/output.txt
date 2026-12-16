@@ -168,3 +168,49 @@ state expires 2026-12-16T23:34:23.006Z
     "HTTPS did not answer 200 on every path"
   ]
 }
+
+### After the owner's decisions: discover now says what the chat offers
+## thenationalnews.com
+{
+ "now": [
+  {
+   "method": "delegate-invite",
+   "note": "GoDaddy's Delegate Access: you invite us, and can remove us"
+  },
+  {
+   "method": "guide",
+   "guide": "godaddy",
+   "note": "set-up guide with your exact values"
+  }
+ ],
+ "afterTemplate": "GoDaddy offers Domain Connect: one link and one approval"
+}
+## tasjeel.ae
+{
+ "now": [
+  {
+   "method": "scoped-token",
+   "note": "a token you create from our pre-filled link, DNS edit, expiring"
+  },
+  {
+   "method": "guide",
+   "guide": "cloudflare",
+   "note": "set-up guide with your exact values"
+  }
+ ],
+ "afterTemplate": "Cloudflare offers Domain Connect: one link and one approval"
+}
+## du.ae
+{
+ "now": [
+  {
+   "method": "guide",
+   "guide": "guide needed for dxbns2.duhosting.ae",
+   "note": "no checked guide yet: one is built from the provider's help pages"
+  }
+ ],
+ "afterTemplate": "your DNS provider has no Domain Connect: the methods above stay"
+}
+### node lab/w-domain-connect/apply-link.mjs (signed, built, never opened)
+https://dcc.godaddy.com/manage/v2/domainTemplates/providers/mubinflow.ae/services/site-host/apply?domain=thenationalnews.com&host=www&redirect_uri=https%3A%2F%2Fapp.mubinflow.ae%2Fdomain%2Fback&state=83a9f380cb0df72cd49712ac36c6cb9a&ip=192.0.2.10&cname=site.host.example&sig=BtPO6GSsymOObh5zJPDg5pmF7SSMuERiExw6tdIK8lTyTJnqqU4DOf22P6p2AEPhkXJSAtjSg63QmriT69BI0VWKWsfgjZbWyC0HChwXg%2BWGQXa5Kz%2B7urtV%
+state expires 2026-12-16T23:57:54.480Z
