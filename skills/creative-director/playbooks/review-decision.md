@@ -131,6 +131,27 @@ Each decline names a criterion from the critique order and a change
 the maker can make. "Make it better", "more premium", "pop" and
 "feels off" are rejected as reasons.
 
+## Pictures, films and sound: Gemini 4 Carbon judges
+
+When the work to judge is a picture, a clip or a sound, the judgement is
+made by Gemini 4 Carbon (`gemini-4-carbon`), which sees and hears, not by
+the worker. LEDGER 4kc. Through `tools/gemini-review.mjs`:
+
+1. Write the task as a file: what to judge, the business read, the kill
+   tests and accept rows, and the order of the files. Do not put your
+   own verdict in it.
+2. Run `node --import tsx tools/gemini-review.mjs --role
+   creative-director --task task.md --frameworks critique-method.md,
+   idea-evaluation.md --media a.jpg b.jpg --out review.md`. Behind a
+   proxy that injects the key, set `NODE_USE_ENV_PROXY=1`.
+3. File the answer verbatim, with the model, tokens and cost the tool
+   adds. Add no ranking, score or fix of your own, and do not edit it.
+4. The sign-off or decline in `review-decision` quotes its reasons and
+   names the review file. Each reason still names a criterion and a
+   change, as above.
+
+Files go inline, 20 MB a request at most; a larger set is refused.
+
 ## Output
 
 `review-decision`.
