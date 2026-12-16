@@ -1,0 +1,29 @@
+FAULT fault2-launch-without-live-check: in packages/marketing/src/marketing/services/job-launch-gate.ts, '"live-check": live };' replaced by '"live-check": async () => [] };'
+--- run with the fault planted
+     × with nothing recorded, and says what is missing 15ms
+     × on handed-over files alone: hosting and approval, no live 12ms
+     × when the live check failed 9ms
+     × when the live site is not the approved version 3ms
+     × the launch stays refused without a live check 10ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/marketing/job-delivery.test.ts > hosting, adjustments, approval, live check > the launch stays refused without a live check
+AssertionError: expected 'not live: the client approved version…' to contain 'not checked live'
+Expected: "not checked live"
+Received: "not live: the client approved version 1, the build is at version 0"
+ FAIL  tests/marketing/job-launch.test.ts > the launch does not close > with nothing recorded, and says what is missing
+AssertionError: expected 'not live: no hosting record: where th…' to contain 'handing over files does not close the…'
+Expected: "handing over files does not close the job"
+Received: "not live: no hosting record: where the site is hosted, its registrar and who holds its DNS; the client has not approved the final version"
+ FAIL  tests/marketing/job-launch.test.ts > the launch does not close > on handed-over files alone: hosting and approval, no live
+AssertionError: expected '' to contain 'not checked live'
+- Expected
++ Received
+ FAIL  tests/marketing/job-launch.test.ts > the launch does not close > when the live check failed
+AssertionError: expected '' to contain 'live check of rimal.example failed'
+- Expected
++ Received
+ FAIL  tests/marketing/job-launch.test.ts > the launch does not close > when the live site is not the approved version
+AssertionError: expected '' to contain 'live site is version 10'
+- Expected
+--- run with the fault removed
+      Tests  25 passed (25)

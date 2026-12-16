@@ -1,0 +1,23 @@
+FAULT fault3-hosting-skipped: in packages/marketing/src/marketing/services/job-launch-gate.ts, 'const CHECKS: Record<string, (s: Ops, c: string, j: string) =>
+Promise<string[]>> = { "hosting-record": hosting,' replaced by 'const CHECKS: Record<string, (s: Ops, c: string, j: string) =>
+Promise<string[]>> = { "hosting-record": async () => [],'
+--- run with the fault planted
+     × with nothing recorded, and says what is missing 14ms
+     × cannot reach launch until a domain and host are recorded 3ms
+     × none yet files no domain and gives the steps to buy 15ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/marketing/job-delivery.test.ts > hosting, adjustments, approval, live check > none yet files no domain and gives the steps to buy
+AssertionError: expected 'not live: the client has not approved…' to contain 'no domain and host recorded'
+Expected: "no domain and host recorded"
+Received: "not live: the client has not approved the final version; the site was not checked live on the client's domain: handing over files does not close the job"
+ FAIL  tests/marketing/job-launch.test.ts > the launch does not close > with nothing recorded, and says what is missing
+AssertionError: expected 'not live: the client has not approved…' to contain 'no hosting record'
+Expected: "no hosting record"
+Received: "not live: the client has not approved the final version; the site was not checked live on the client's domain: handing over files does not close the job"
+ FAIL  tests/marketing/job-launch.test.ts > a client with no domain or host yet > cannot reach launch until a domain and host are recorded
+AssertionError: expected '' to contain 'no domain and host recorded'
+- Expected
++ Received
+      Tests  3 failed | 22 passed (25)
+--- run with the fault removed
+      Tests  25 passed (25)

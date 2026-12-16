@@ -1,0 +1,11 @@
+FAULT fault6-cli-launch-without-live-check: in packages/marketing/src/marketing/services/job-launch-gate.ts, '"live-check": live };' replaced by '"live-check": async () => [] };'
+--- run with the fault planted
+not ok 1 - our own site opens a job; launch lists every open record
+  name: 'AssertionError'
+not ok 4 - a failed live check is filed and keeps the launch refused
+  name: 'AssertionError'
+# pass 2
+# fail 2
+--- run with the fault removed
+# pass 4
+# fail 0

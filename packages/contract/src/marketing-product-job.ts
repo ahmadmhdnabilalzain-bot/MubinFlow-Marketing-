@@ -6,6 +6,7 @@
 import { z } from "zod";
 import { Timestamp, text } from "./primitives";
 import { MarketingId } from "./marketing-id";
+import { MarketingOrderId } from "./marketing-order-id";
 import { MarketingClientId } from "./marketing-product-ids";
 
 /** A client's number, as people read it: `C-0042`. */
@@ -70,8 +71,9 @@ export const MarketingJob = z.strictObject({
   /** The kind of work, as the folder is named: `website`. */
   kind: z.string().regex(/^[a-z0-9][a-z0-9-]{0,39}$/),
   title: text(1, 80),
-  /** The service order this job is, when it is one. */
-  order: MarketingId.optional(),
+  /** The order this job is, when it is one: a sign-up order or a
+   * service order (LEDGER 4lt); payment is by this id. */
+  order: MarketingOrderId.optional(),
   openedBy: MarketingJobBy,
   openedAt: Timestamp,
 });
