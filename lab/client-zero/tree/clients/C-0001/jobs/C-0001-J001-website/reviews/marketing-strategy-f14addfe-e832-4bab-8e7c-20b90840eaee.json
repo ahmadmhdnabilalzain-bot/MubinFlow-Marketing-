@@ -1,0 +1,11 @@
+{
+  "artifact": "marketing-strategy",
+  "at": "2026-12-16T18:01:17.591Z",
+  "client": "mubinflow-9bd83d",
+  "id": "f14addfe-e832-4bab-8e7c-20b90840eaee",
+  "jobNumber": "C-0001-J001",
+  "reviewer": "managing-director",
+  "summary": "Agree, approved internally; the owner's approval stays awaited. Field diff v4 to v5 touches only positioningStatement, claimsRegister[2], first30Days, answers and version; nothing new is introduced. P16 to P18 are fixed and match the repo (LEDGER 4ft). The app's own quoted line 'hours you set' stays in the wording rules as screen text, with the register now barring the implication.",
+  "verdict": "approved",
+  "version": 5
+}

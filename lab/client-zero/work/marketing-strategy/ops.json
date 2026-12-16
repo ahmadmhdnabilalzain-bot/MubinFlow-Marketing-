@@ -1,0 +1,1163 @@
+[
+ {
+  "op": "start",
+  "artifact": "marketing-strategy",
+  "kind": "make",
+  "role": "marketing-strategist",
+  "round": 1,
+  "orderFileVersion": 3
+ },
+ {
+  "op": "save",
+  "maker": "marketing-strategist",
+  "file": "lab/client-zero/work/marketing-strategy/v1.json"
+ },
+ {
+  "op": "closestep",
+  "artifact": "marketing-strategy",
+  "kind": "make",
+  "role": "marketing-strategist",
+  "round": 1,
+  "verdict": "approved"
+ },
+ {
+  "op": "start",
+  "artifact": "marketing-strategy",
+  "kind": "make",
+  "role": "marketing-strategist",
+  "round": 2,
+  "orderFileVersion": 3
+ },
+ {
+  "op": "save",
+  "maker": "marketing-strategist",
+  "file": "lab/client-zero/work/marketing-strategy/v2.json"
+ },
+ {
+  "op": "closestep",
+  "artifact": "marketing-strategy",
+  "kind": "make",
+  "role": "marketing-strategist",
+  "round": 2,
+  "verdict": "approved"
+ },
+ {
+  "op": "start",
+  "artifact": "marketing-strategy",
+  "kind": "make",
+  "role": "marketing-strategist",
+  "round": 3,
+  "orderFileVersion": 3
+ },
+ {
+  "op": "save",
+  "maker": "marketing-strategist",
+  "file": "lab/client-zero/work/marketing-strategy/v3.json"
+ },
+ {
+  "op": "closestep",
+  "artifact": "marketing-strategy",
+  "kind": "make",
+  "role": "marketing-strategist",
+  "round": 3,
+  "verdict": "approved"
+ },
+ {
+  "op": "start",
+  "artifact": "marketing-strategy",
+  "kind": "make",
+  "role": "marketing-strategist",
+  "round": 4,
+  "orderFileVersion": 3
+ },
+ {
+  "op": "save",
+  "maker": "marketing-strategist",
+  "file": "lab/client-zero/work/marketing-strategy/v4.json"
+ },
+ {
+  "op": "closestep",
+  "artifact": "marketing-strategy",
+  "kind": "make",
+  "role": "marketing-strategist",
+  "round": 4,
+  "verdict": "approved"
+ },
+ {
+  "op": "start",
+  "artifact": "marketing-strategy",
+  "kind": "make",
+  "role": "marketing-strategist",
+  "round": 5,
+  "orderFileVersion": 3
+ },
+ {
+  "op": "save",
+  "maker": "marketing-strategist",
+  "file": "lab/client-zero/work/marketing-strategy/v5.json"
+ },
+ {
+  "op": "closestep",
+  "artifact": "marketing-strategy",
+  "kind": "make",
+  "role": "marketing-strategist",
+  "round": 5,
+  "verdict": "approved"
+ },
+ {
+  "op": "start",
+  "artifact": "marketing-strategy",
+  "kind": "make",
+  "role": "marketing-strategist",
+  "round": 6,
+  "orderFileVersion": 3
+ },
+ {
+  "op": "save",
+  "maker": "marketing-strategist",
+  "file": "lab/client-zero/work/marketing-strategy/signed.json"
+ },
+ {
+  "op": "closestep",
+  "artifact": "marketing-strategy",
+  "kind": "make",
+  "role": "marketing-strategist",
+  "round": 6,
+  "verdict": "approved"
+ },
+ {
+  "op": "start",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "creative-director",
+  "round": 1,
+  "orderFileVersion": 3
+ },
+ {
+  "op": "point",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "creative-director",
+  "round": 1,
+  "id": "P1",
+  "text": "S6 says 'a working system that makes the marketing work'. Proof today is a made-up bakery on scripted agents; no real client, payment page is a stand-in. It reads as a result, and any agency could say it. Believe instead: you see and approve every piece first.",
+  "rule": "Never publish-claim-without-proof (agent.md); LEDGER 4kj approved line; HANDOVER: no real client; plain-statements.md S6",
+  "pkind": "blocking",
+  "section": "pageOne.guidingPolicy (S6)",
+  "raisedBy": "creative-director",
+  "pround": 1
+ },
+ {
+  "op": "point",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "creative-director",
+  "round": 1,
+  "id": "P2",
+  "text": "S4 versus agencies lists 'price shown in AED' as a win. The dossier says seven of eight UAE agencies show fixed prices and MubinFlow is dearer per piece (312.50 to 333.33 against 167), so price cannot be the argument. Same for Arabic: rivals show it.",
+  "rule": "research-dossier v2 diagnosis.differ; strategy-brand-review.md step 3 (swap test)",
+  "pkind": "blocking",
+  "section": "audienceAndPositioning.messageHierarchy: S4, Reason 1",
+  "raisedBy": "creative-director",
+  "pround": 1
+ },
+ {
+  "op": "point",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "creative-director",
+  "round": 1,
+  "id": "P3",
+  "text": "Insurance Brokers cannot be designed from this: no promise, reason, screen or belief. S1 and S5 state its six functions as fact while S5 says 'stated, unchecked'. S3 and S6 are Marketing only, yet every concept must show them.",
+  "rule": "LEDGER 4is (fair, only what the product does today); inventory sections 8, 9: no Brokers screen",
+  "pkind": "blocking",
+  "section": "pageOne.situation; claimsRegister (Insurance row)",
+  "raisedBy": "creative-director",
+  "pround": 1
+ },
+ {
+  "op": "point",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "creative-director",
+  "round": 1,
+  "id": "P4",
+  "text": "Order screen is the proof for 'fixed price, line by line' but shows Lean/Standard/Ambitious, not the two packages, AED 1,237.84 for 20 pieces plus boost against 5,000 real, and an SEO and GEO line (not open) with 'AI'. A visitor would anchor on it.",
+  "rule": "LEDGER 4hi, 4hj, 4kl; org/services.json search-optimisation available:false; checkout-order-desktop.png",
+  "pkind": "blocking",
+  "section": "messageHierarchy: Reason 1; pageOne S3 second moment",
+  "raisedBy": "creative-director",
+  "pround": 1
+ },
+ {
+  "op": "point",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "creative-director",
+  "round": 1,
+  "id": "P5",
+  "text": "'You approve every piece' and S6 'approve first' sit beside 'do not claim nothing goes out without a touch' (silence approves after 48 hours). Designers need the rule: use the approved line verbatim and keep the silence line in the same view.",
+  "rule": "LEDGER 4ft; docs/reviews/site-v3-copy-review.md CP-1; client-piece-returned-desktop.png",
+  "pkind": "note",
+  "section": "messageHierarchy: Promise; imageAndWordingRules",
+  "raisedBy": "creative-director",
+  "pround": 1
+ },
+ {
+  "op": "point",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "creative-director",
+  "round": 1,
+  "id": "P6",
+  "text": "S1 is six sentences, opens on 'a family of business systems', and 'smart agents' reads in the UAE as property or insurance agents, worse beside Brokers. A stranger cannot repeat it. Needs two plain sentences, one per live product.",
+  "rule": "LEDGER 4ir, 4is, 4kl; strategy-brand-review.md step 1 (restate in one sentence)",
+  "pkind": "note",
+  "section": "pageOne.situation (S1)",
+  "raisedBy": "creative-director",
+  "pround": 1
+ },
+ {
+  "op": "point",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "creative-director",
+  "round": 1,
+  "id": "P7",
+  "text": "S3 tied to client-waiting-desktop.png checks out: one-touch Approve, a change request quoted, one Arabic caption. But the picture is flat blue and tan blocks and the app is English; 'in English or Arabic' and 'one standard' outrun the screens.",
+  "rule": "product-screen-inventory.md sections 3, 8, 9; invoice-desktop.png shows only a link label",
+  "pkind": "note",
+  "section": "messageHierarchy: Reason 2; S3 moment of value",
+  "raisedBy": "creative-director",
+  "pround": 1
+ },
+ {
+  "op": "point",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "creative-director",
+  "round": 1,
+  "id": "P8",
+  "text": "Creative lens is thin. No site tone beyond one line for the community manager, nothing on how plain screens meet the owner's premium bar. Never-show list lacks logo walls, counters, testimonials, team photos implying people, robots or brains, flags.",
+  "rule": "LEDGER 4in, 4km, 4kn; frameworks/sector-technology.md; checklists/cultural-review.md",
+  "pkind": "note",
+  "section": "audienceAndPositioning.imageAndWordingRules; handOff",
+  "raisedBy": "creative-director",
+  "pround": 1
+ },
+ {
+  "op": "point",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "creative-director",
+  "round": 1,
+  "id": "P9",
+  "text": "Hand-off asks every first screen to show S3 and S6, plus S1, two products and two buttons. S6 is a belief, so 'cannot show S6' is untestable. Give an order and a test: a cold reader states the belief; approval screen and Start lead.",
+  "rule": "frameworks/web-hero-direction.md; strategy testAndLearnAgenda test 1; LEDGER 4in (LCP 2.5 s)",
+  "pkind": "note",
+  "section": "pageOne.actions; handOff creative-director",
+  "raisedBy": "creative-director",
+  "pround": 1
+ },
+ {
+  "op": "review",
+  "artifact": "marketing-strategy",
+  "version": 1,
+  "reviewer": "creative-director",
+  "verdict": "changes-asked",
+  "summary": "Change. Strength to keep: honest limits, a clear never-claim list and S3 tied to a real screen. But S6 is generic and not believable from today's proof, S4 counts price shown as a win the dossier calls parity, Insurance Brokers has no belief or proof to design from, and the order screen would anchor a false price. Fix these four, then the rest are notes."
+ },
+ {
+  "op": "start",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "creative-director",
+  "round": 2,
+  "orderFileVersion": 3
+ },
+ {
+  "op": "point",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "creative-director",
+  "round": 2,
+  "id": "P10",
+  "text": "S6 says 'nothing made for you is used until you approve it'. LEDGER 4ft: no reply in 48 hours is approval and the piece goes out. The same document bars 'nothing goes out without a touch'. Reword to 'you see every piece first and decide'.",
+  "rule": "LEDGER 4ft; plain-statements.md S5 MUST NOT CLAIM row; never publish-claim-without-proof (agent.md)",
+  "pkind": "blocking",
+  "section": "pageOne.guidingPolicy (S6)",
+  "raisedBy": "creative-director",
+  "pround": 2
+ },
+ {
+  "op": "review",
+  "artifact": "marketing-strategy",
+  "version": 2,
+  "reviewer": "creative-director",
+  "verdict": "changes-asked",
+  "summary": "Change. Nine of nine round-1 points are closed. One new blocking point: S6 now says nothing is used until you approve it, which silence-as-approval (4ft, 48 hours) and the document's own must-not-claim row contradict. Delete that clause and keep 'you see every piece first and you decide'; then I agree."
+ },
+ {
+  "op": "start",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "creative-director",
+  "round": 3,
+  "orderFileVersion": 3
+ },
+ {
+  "op": "review",
+  "artifact": "marketing-strategy",
+  "version": 3,
+  "reviewer": "creative-director",
+  "verdict": "approved",
+  "summary": "Agree. P10 is closed: S6 no longer says nothing is used until approved, and no line implies that. The promise is verbatim with the silence rule in view (4ft, 48 hours), and the must-not-claim row stands. All ten points across three rounds are closed; no new blocking fault found."
+ },
+ {
+  "op": "start",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "creative-director",
+  "round": 4,
+  "orderFileVersion": 3
+ },
+ {
+  "op": "review",
+  "artifact": "marketing-strategy",
+  "version": 4,
+  "reviewer": "creative-director",
+  "verdict": "approved",
+  "summary": "Agree. I diffed v4 against v3: S1 to S6, the message hierarchy, image and wording rules and the must-not-claim rows are unchanged, so tone, what to show and what never to show still hold. v4 changes only the owner list, paid-search CPC in USD, the SEO and GEO rule (no page offers it until the owner decides, which matches services.json), a provisional line and the ceiling wording. Nothing new is wrong."
+ },
+ {
+  "op": "start",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "creative-director",
+  "round": 5,
+  "orderFileVersion": 3
+ },
+ {
+  "op": "point",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "creative-director",
+  "round": 5,
+  "id": "P19",
+  "text": "The positioning statement still says 'Proof today: the real approval and order screens'. Since v2 the order screen is withdrawn as proof (example tiers, AED 1,237.84, SEO line, AI text). A copywriter could lift this line onto the page.",
+  "rule": "plain-statements.md S3 and S5 (order screen not used); LEDGER 4hj, 4kl; checkout-order-desktop.png",
+  "pkind": "blocking",
+  "section": "audienceAndPositioning.positioningStatement",
+  "raisedBy": "creative-director",
+  "pround": 5
+ },
+ {
+  "op": "point",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "creative-director",
+  "round": 5,
+  "id": "P20",
+  "text": "Silence rule now has two wordings: claims row says a fixed 48 and 24 hour window; image rules still say use 'the hours you set' verbatim beside the promise. Maker should state which line designers place, and what the retaken screen says.",
+  "rule": "LEDGER 4ft; plain-statements.md Image and wording rules; client-piece-returned-desktop.png",
+  "pkind": "note",
+  "section": "claimsRegister[2]; imageAndWordingRules",
+  "raisedBy": "creative-director",
+  "pround": 5
+ },
+ {
+  "op": "review",
+  "artifact": "marketing-strategy",
+  "version": 5,
+  "reviewer": "creative-director",
+  "verdict": "changes-asked",
+  "summary": "Change, narrowly. The v5 edits are sound: Brokers functions marked unchecked, the silence window stated, 'approved internally' wording. The creative lens, S1 to S6 and the never-show list hold. But the positioning statement still names the order screen as proof, which v2 withdrew, so one blocking fix is needed. Note: align the silence wording between the claims row and the image rules."
+ },
+ {
+  "op": "start",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "creative-director",
+  "round": 6,
+  "orderFileVersion": 3
+ },
+ {
+  "op": "review",
+  "artifact": "marketing-strategy",
+  "version": 6,
+  "reviewer": "creative-director",
+  "verdict": "approved",
+  "summary": "Agree. P19 and P20 are closed. The positioning names only the approval screen as proof, and no remaining line uses the order screen as proof; the order-lines test and price-table test are future tests after the retake. Designers have one silence wording. S1 to S6 and the creative lens are unchanged. No new fault of fact or rule."
+ },
+ {
+  "op": "start",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "account-manager",
+  "round": 3,
+  "orderFileVersion": 3
+ },
+ {
+  "op": "point",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "account-manager",
+  "round": 3,
+  "id": "P11",
+  "text": "Rejected-channels row says paid search costs 'AED 10 to 32 a click (dossier)'. The dossier gives USD (CPC 10.12; about USD 31.7 for seo terms, Google Ads, 2026-12-16). The currency is wrong and understates the cost. Write USD, or convert and date it.",
+  "rule": "Fault of fact; checklist Evidence: every number has a source; research-dossier v2 keywords (USD)",
+  "pkind": "blocking",
+  "section": "journeyAndChannelPlan.rejectedChannels: Paid search",
+  "raisedBy": "account-manager",
+  "pround": 3
+ },
+ {
+  "op": "point",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "account-manager",
+  "round": 3,
+  "id": "P12",
+  "text": "The owner is asked twice. Action 1 and the open item ask all 35 brief questions by 18 Dec; later items re-ask Q22 (prices), Q23 to 25 (who answers, hours) and terms by 23 Dec. One date, one list: say these are inside the 35.",
+  "rule": "Task rule: open owner questions listed once; strategy-review.md Presentability (decision wanted on page one); LEDGER 4gi",
+  "pkind": "blocking",
+  "section": "openItems; pageOne.actions",
+  "raisedBy": "account-manager",
+  "pround": 3
+ },
+ {
+  "op": "point",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "account-manager",
+  "round": 3,
+  "id": "P13",
+  "text": "Nothing says the strategy needs the owner's approval before it is final. Add one line on page one: provisional, awaiting the owner's approval on the strategy screen (client approval always); makers' dates hold until then.",
+  "rule": "strategy-review.md: client approval after sign-off; org/lifecycle/planning.json clientApproval always; hand-offs.md section 1",
+  "pkind": "note",
+  "section": "pageOne; envelope.status",
+  "raisedBy": "account-manager",
+  "pround": 3
+ },
+ {
+  "op": "point",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "account-manager",
+  "round": 3,
+  "id": "P14",
+  "text": "ceilingCheck says paid media is 'AED 0.00 by decision'. No owner decision is on file; 0.00 means none authorised until the owner states a budget (Q18). Say 'none authorised yet', as the guardrail row does.",
+  "rule": "LEDGER 4hn; envelope.provisional totalMonthlyBudget; no claim without a source",
+  "pkind": "note",
+  "section": "objectivesAndKpiTree.ceilingCheck",
+  "raisedBy": "account-manager",
+  "pround": 3
+ },
+ {
+  "op": "point",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "account-manager",
+  "round": 3,
+  "id": "P15",
+  "text": "Open item 'org/services.json marks SEO and GEO not open' is owned by me. It is the owner's call (public offer, price). Name the owner as decider; until then no SEO and GEO page may offer the service.",
+  "rule": "CLAUDE.md owner decisions; agent.md Owner rules (4gi); org/services.json search-optimisation available:false",
+  "pkind": "note",
+  "section": "openItems; channels: plain-word search pages",
+  "raisedBy": "account-manager",
+  "pround": 3
+ },
+ {
+  "op": "review",
+  "artifact": "marketing-strategy",
+  "version": 3,
+  "reviewer": "account-manager",
+  "verdict": "changes-asked",
+  "summary": "Change. The six plain statements hold against the repo (org/product.json, org/services.json, LEDGER 4ft, 4hi, 4il, 4io, 4kj, 4kl, dossier). No invented client, review or figure; UAE only; 'smart' not AI; no compliance claim; 0.00 is not a forecast; MUST NOT CLAIM rows are honest. Two blocking points are small: a USD figure labelled AED (P11) and owner questions listed twice with two dates (P12). Notes P13 to P15 follow. Sign off once P11 and P12 are fixed."
+ },
+ {
+  "op": "start",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "account-manager",
+  "round": 4,
+  "orderFileVersion": 3
+ },
+ {
+  "op": "review",
+  "artifact": "marketing-strategy",
+  "version": 4,
+  "reviewer": "account-manager",
+  "verdict": "approved",
+  "summary": "Agree. All five round-3 points are fixed and checked against the dossier and repo, not the answers. No new fault of fact or rule came in with v4. The strategy stays provisional and awaiting the owner's approval on the strategy screen (client approval always); our sign-off is not approval. Open owner questions are one list, one date. No invented figures, clients or reviews; UAE only; smart not AI; no compliance claim."
+ },
+ {
+  "op": "start",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "account-manager",
+  "round": 5,
+  "orderFileVersion": 3
+ },
+ {
+  "op": "review",
+  "artifact": "marketing-strategy",
+  "version": 5,
+  "reviewer": "account-manager",
+  "verdict": "approved",
+  "summary": "Agree; v5 signed. I diffed v4 to v5 field by field: only positioningStatement, claimsRegister[2] and first30Days changed, plus the envelope answers and version. The Brokers functions are marked the owner's words, unchecked (matches the claims row). The silence claim states the fixed window, 48 hours first preview and 24 final (LEDGER 4ft), and bars implying the client picks one. Page one says approved internally, awaiting the owner's approval. Nothing wrong introduced; validator VALID. Client approval stays with the owner."
+ },
+ {
+  "op": "start",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "account-manager",
+  "round": 6,
+  "orderFileVersion": 3
+ },
+ {
+  "op": "review",
+  "artifact": "marketing-strategy",
+  "version": 6,
+  "reviewer": "account-manager",
+  "verdict": "approved",
+  "summary": "Agree; v6 signed. I diffed v5 to v6: only positioningStatement, claimsRegister[2].proof, imageAndWordingRules and messageHierarchy[0].proof changed, plus envelope answers and version. Proof today now names the approval screen only, not the order screen, as the order screen is withdrawn. The silence line is the register's fixed window (48 hours first preview, 24 final, LEDGER 4ft), and the app's 'hours you set' wording is logged as product work. Nothing wrong introduced; validator VALID. Client approval stays with the owner."
+ },
+ {
+  "op": "start",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "managing-director",
+  "round": 4,
+  "orderFileVersion": 3
+ },
+ {
+  "op": "point",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "managing-director",
+  "round": 4,
+  "id": "P16",
+  "text": "Positioning statement lists six Insurance Brokers functions as fact; the claims register says they are the owner's words, unchecked. Before any page uses the line, check it against the platform or mark it unchecked.",
+  "rule": "LEDGER 4is: Brokers description only what the product does today; claimsRegister row 6",
+  "pkind": "note",
+  "section": "audienceAndPositioning.positioningStatement",
+  "raisedBy": "managing-director",
+  "pround": 4
+ },
+ {
+  "op": "point",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "managing-director",
+  "round": 4,
+  "id": "P17",
+  "text": "Silence rule says 'after the hours you set'. LEDGER 4ft fixes 48 hours (24 on a final preview). The words are the app's own text, but the page must not imply the client picks a window until the product allows it.",
+  "rule": "LEDGER 4ft; product-screen-inventory (screen text)",
+  "pkind": "note",
+  "section": "audienceAndPositioning.claimsRegister row 2",
+  "raisedBy": "managing-director",
+  "pround": 4
+ },
+ {
+  "op": "point",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "managing-director",
+  "round": 4,
+  "id": "P18",
+  "text": "Approval line is ours, not the owner's: the page-one provisional line is clear. When recorded, write 'approved internally; awaiting the owner's approval on the strategy screen', never 'approved' alone.",
+  "rule": "docs/standards/hand-offs.md section 1; org/lifecycle clientApproval always",
+  "pkind": "note",
+  "section": "pageOne.first30Days",
+  "raisedBy": "managing-director",
+  "pround": 4
+ },
+ {
+  "op": "review",
+  "artifact": "marketing-strategy",
+  "version": 4,
+  "reviewer": "managing-director",
+  "verdict": "approved",
+  "summary": "Agree, approved internally; clientApproval stays the owner's. Six facts checked (4ft, 4hi/4hj, 4il, 4io, 4kj/4kl, services.json): they hold. No invented proof, compliance claim, price release, result promise, AI wording or foreign market. Spend, public wording, contact and SEO/GEO offer stay with the owner. Three non-blocking notes."
+ },
+ {
+  "op": "start",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "managing-director",
+  "round": 5,
+  "orderFileVersion": 3
+ },
+ {
+  "op": "review",
+  "artifact": "marketing-strategy",
+  "version": 5,
+  "reviewer": "managing-director",
+  "verdict": "approved",
+  "summary": "Agree, approved internally; the owner's approval stays awaited. Field diff v4 to v5 touches only positioningStatement, claimsRegister[2], first30Days, answers and version; nothing new is introduced. P16 to P18 are fixed and match the repo (LEDGER 4ft). The app's own quoted line 'hours you set' stays in the wording rules as screen text, with the register now barring the implication."
+ },
+ {
+  "op": "start",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "managing-director",
+  "round": 6,
+  "orderFileVersion": 3
+ },
+ {
+  "op": "review",
+  "artifact": "marketing-strategy",
+  "version": 6,
+  "reviewer": "managing-director",
+  "verdict": "approved",
+  "summary": "Agree, approved internally; the owner's approval on the strategy screen is still awaited. Diff v5 to v6 touches only the four named fields and the version. Each change narrows a claim: proof is now the approval screen alone, and the silence line is the fixed 48 and 24 hours (LEDGER 4ft). Nothing new is claimed; no price, spend, compliance or AI wording introduced."
+ },
+ {
+  "op": "answer",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "creative-director",
+  "round": 1,
+  "maker": "marketing-strategist",
+  "id": "P1",
+  "answer": "Done. S6 is now 'you see every piece first and you decide', checkable on the page by the approval screen with the silence rule beside it. No working-system or result claim; proof is today's screens only."
+ },
+ {
+  "op": "close",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "creative-director",
+  "round": 1,
+  "by": "creative-director",
+  "id": "P1",
+  "how": "fixed"
+ },
+ {
+  "op": "answer",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "creative-director",
+  "round": 1,
+  "maker": "marketing-strategist",
+  "id": "P2",
+  "answer": "Done. Re-read the dossier: 7 of 8 agencies show prices, GCC and Digital Arab offer Arabic. Price and Arabic are now parity rows. The only difference kept is a per-piece approval screen, marked unproven; concessions widened."
+ },
+ {
+  "op": "close",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "creative-director",
+  "round": 1,
+  "by": "creative-director",
+  "id": "P2",
+  "how": "fixed"
+ },
+ {
+  "op": "answer",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "creative-director",
+  "round": 1,
+  "maker": "marketing-strategist",
+  "id": "P3",
+  "answer": "Done. S1 gives Brokers one plain sentence; the card carries the owner's approved line and Book a demo only; S3 and S6 are Marketing's. Must-not rows added; owner question (real screens, confirm functions, belief, price) is an open item."
+ },
+ {
+  "op": "close",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "creative-director",
+  "round": 1,
+  "by": "creative-director",
+  "id": "P3",
+  "how": "fixed"
+ },
+ {
+  "op": "answer",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "creative-director",
+  "round": 1,
+  "maker": "marketing-strategist",
+  "id": "P4",
+  "answer": "Done. Re-opened checkout-order: example Lean/Standard/Ambitious, AED 1,237.84, an SEO line and AI text. It is no longer proof or anchor; prices show only as the owner's text table. Retake with the owner's packages is a product work item."
+ },
+ {
+  "op": "close",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "creative-director",
+  "round": 1,
+  "by": "creative-director",
+  "id": "P4",
+  "how": "fixed"
+ },
+ {
+  "op": "answer",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "creative-director",
+  "round": 1,
+  "maker": "marketing-strategist",
+  "id": "P5",
+  "answer": "Done. The promise is used verbatim and the silence line must sit in the same view (Promise proof, claims row, image rules). The 'nothing goes out without a touch' claim stays barred."
+ },
+ {
+  "op": "close",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "creative-director",
+  "round": 1,
+  "by": "creative-director",
+  "id": "P5",
+  "how": "fixed"
+ },
+ {
+  "op": "answer",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "creative-director",
+  "round": 1,
+  "maker": "marketing-strategist",
+  "id": "P6",
+  "answer": "Done. S1 is now three short sentences, Marketing first, Brokers second, no 'family' opener and no 'agents'; it says smart software, to avoid the property and insurance agent reading."
+ },
+ {
+  "op": "close",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "creative-director",
+  "round": 1,
+  "by": "creative-director",
+  "id": "P6",
+  "how": "fixed"
+ },
+ {
+  "op": "answer",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "creative-director",
+  "round": 1,
+  "maker": "marketing-strategist",
+  "id": "P7",
+  "answer": "Done. Re-checked: the app is English, one Arabic caption, colour-block pictures, invoice is a link label only. S3 and Reason 2 now claim no more; Arabic is parity; the invoice claim is dropped and its retake stays open."
+ },
+ {
+  "op": "close",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "creative-director",
+  "round": 1,
+  "by": "creative-director",
+  "id": "P7",
+  "how": "fixed"
+ },
+ {
+  "op": "answer",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "creative-director",
+  "round": 1,
+  "maker": "marketing-strategist",
+  "id": "P8",
+  "answer": "Done. Added tone, the premium-from-light-and-motion rule and a never-show list (logo walls, counters, testimonials, team photos, robots, brains, flags, skylines). Claims limits moved to MUST NOT CLAIM rows."
+ },
+ {
+  "op": "close",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "creative-director",
+  "round": 1,
+  "by": "creative-director",
+  "id": "P8",
+  "how": "fixed"
+ },
+ {
+  "op": "answer",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "creative-director",
+  "round": 1,
+  "maker": "marketing-strategist",
+  "id": "P9",
+  "answer": "Done. First-screen order is set (S1 line, approval screen, promise with silence line, two buttons) and the test is a cold reader restating S6 and finding both buttons; test 1 and the creative-director hand-off now say so."
+ },
+ {
+  "op": "close",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "creative-director",
+  "round": 1,
+  "by": "creative-director",
+  "id": "P9",
+  "how": "fixed"
+ },
+ {
+  "op": "closestep",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "creative-director",
+  "round": 1,
+  "by": "creative-director",
+  "verdict": "changes-asked"
+ },
+ {
+  "op": "answer",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "creative-director",
+  "round": 2,
+  "maker": "marketing-strategist",
+  "id": "P10",
+  "answer": "Done. LEDGER 4ft confirmed: no reply in 48 hours is approval. S6 is now 'you see every piece first and you decide'. Also fixed S1, the positioning line and the claims row; no line implies nothing goes out without approval."
+ },
+ {
+  "op": "close",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "creative-director",
+  "round": 2,
+  "by": "creative-director",
+  "id": "P10",
+  "how": "fixed"
+ },
+ {
+  "op": "closestep",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "creative-director",
+  "round": 2,
+  "by": "creative-director",
+  "verdict": "changes-asked"
+ },
+ {
+  "op": "closestep",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "creative-director",
+  "round": 3,
+  "by": "creative-director",
+  "verdict": "approved"
+ },
+ {
+  "op": "closestep",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "creative-director",
+  "round": 4,
+  "by": "creative-director",
+  "verdict": "approved"
+ },
+ {
+  "op": "answer",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "creative-director",
+  "round": 5,
+  "maker": "marketing-strategist",
+  "id": "P19",
+  "answer": "Done. The positioning statement now says 'Proof today: the real approval screen (Example data)'. Searched v5 and the statements: no other line names the order screen as proof; the rest say it is withdrawn, retaken, or a test."
+ },
+ {
+  "op": "close",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "creative-director",
+  "round": 5,
+  "by": "creative-director",
+  "id": "P19",
+  "how": "fixed"
+ },
+ {
+  "op": "answer",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "creative-director",
+  "round": 5,
+  "maker": "marketing-strategist",
+  "id": "P20",
+  "answer": "Done. Designers place the claims-register line (48 hours first preview, 24 final, LEDGER 4ft) beside the promise. The app screen says 'the hours you set': logged as a product work item to match 4ft, not a page line. Promise proof and image rules updated."
+ },
+ {
+  "op": "close",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "creative-director",
+  "round": 5,
+  "by": "creative-director",
+  "id": "P20",
+  "how": "fixed"
+ },
+ {
+  "op": "closestep",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "creative-director",
+  "round": 5,
+  "by": "creative-director",
+  "verdict": "changes-asked"
+ },
+ {
+  "op": "closestep",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "creative-director",
+  "round": 6,
+  "by": "creative-director",
+  "verdict": "approved"
+ },
+ {
+  "op": "answer",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "account-manager",
+  "round": 3,
+  "maker": "marketing-strategist",
+  "id": "P11",
+  "answer": "Done. Re-checked the dossier keywords: cost per click is in USD (10.12 to 31.71, Google Ads, UAE, read 2026-12-16). The row now says USD 10 to 32 a click and names the currency and date; I did not convert."
+ },
+ {
+  "op": "close",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "account-manager",
+  "round": 3,
+  "by": "account-manager",
+  "id": "P11",
+  "how": "fixed"
+ },
+ {
+  "op": "answer",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "account-manager",
+  "round": 3,
+  "maker": "marketing-strategist",
+  "id": "P12",
+  "answer": "Done. One list, one date: the 35 brief questions plus three named additions (prices on page, Brokers screens and functions, minimum term), due 2026-12-18. The repeat items are removed; terms is now a copywriter task after answers 1 to 3."
+ },
+ {
+  "op": "close",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "account-manager",
+  "round": 3,
+  "by": "account-manager",
+  "id": "P12",
+  "how": "fixed"
+ },
+ {
+  "op": "answer",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "account-manager",
+  "round": 3,
+  "maker": "marketing-strategist",
+  "id": "P13",
+  "answer": "Done. Page one (first 30 days) now says: provisional until the owner approves on the strategy screen; makers' dates hold meanwhile."
+ },
+ {
+  "op": "close",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "account-manager",
+  "round": 3,
+  "by": "account-manager",
+  "id": "P13",
+  "how": "fixed"
+ },
+ {
+  "op": "answer",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "account-manager",
+  "round": 3,
+  "maker": "marketing-strategist",
+  "id": "P14",
+  "answer": "Done. ceilingCheck now says paid media is AED 0.00, none authorised yet, matching the guardrail row; no owner decision is claimed."
+ },
+ {
+  "op": "close",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "account-manager",
+  "round": 3,
+  "by": "account-manager",
+  "id": "P14",
+  "how": "fixed"
+ },
+ {
+  "op": "answer",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "account-manager",
+  "round": 3,
+  "maker": "marketing-strategist",
+  "id": "P15",
+  "answer": "Done. The SEO and GEO, logo and standalone question is now the owner's to decide (public offer and price), due 2026-12-23. Until then no page offers them; the channel row and the seo-specialist hand-off say so."
+ },
+ {
+  "op": "close",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "account-manager",
+  "round": 3,
+  "by": "account-manager",
+  "id": "P15",
+  "how": "fixed"
+ },
+ {
+  "op": "closestep",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "account-manager",
+  "round": 3,
+  "by": "account-manager",
+  "verdict": "changes-asked"
+ },
+ {
+  "op": "closestep",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "account-manager",
+  "round": 4,
+  "by": "account-manager",
+  "verdict": "approved"
+ },
+ {
+  "op": "closestep",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "account-manager",
+  "round": 5,
+  "by": "account-manager",
+  "verdict": "approved"
+ },
+ {
+  "op": "closestep",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "account-manager",
+  "round": 6,
+  "by": "account-manager",
+  "verdict": "approved"
+ },
+ {
+  "op": "answer",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "managing-director",
+  "round": 4,
+  "maker": "marketing-strategist",
+  "id": "P16",
+  "answer": "Done. The positioning statement now marks the Insurance Brokers functions as the owner's words, unchecked against the platform. The claims row already said so; the owner question to confirm them stays on the one list."
+ },
+ {
+  "op": "close",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "managing-director",
+  "round": 4,
+  "by": "managing-director",
+  "id": "P16",
+  "how": "fixed"
+ },
+ {
+  "op": "answer",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "managing-director",
+  "round": 4,
+  "maker": "marketing-strategist",
+  "id": "P17",
+  "answer": "Done. The silence claim now states the fixed window (48 hours first preview, 24 final, LEDGER 4ft) and says the page must not imply the client picks a window until the product allows it. Quoted app text elsewhere is unchanged."
+ },
+ {
+  "op": "close",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "managing-director",
+  "round": 4,
+  "by": "managing-director",
+  "id": "P17",
+  "how": "fixed"
+ },
+ {
+  "op": "answer",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "managing-director",
+  "round": 4,
+  "maker": "marketing-strategist",
+  "id": "P18",
+  "answer": "Done. Page one now reads 'approved internally; awaiting the owner's approval on the strategy screen', not 'approved' alone."
+ },
+ {
+  "op": "close",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "managing-director",
+  "round": 4,
+  "by": "managing-director",
+  "id": "P18",
+  "how": "fixed"
+ },
+ {
+  "op": "closestep",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "managing-director",
+  "round": 4,
+  "by": "managing-director",
+  "verdict": "approved"
+ },
+ {
+  "op": "closestep",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "managing-director",
+  "round": 5,
+  "by": "managing-director",
+  "verdict": "approved"
+ },
+ {
+  "op": "closestep",
+  "artifact": "marketing-strategy",
+  "kind": "review",
+  "role": "managing-director",
+  "round": 6,
+  "by": "managing-director",
+  "verdict": "approved"
+ },
+ {
+  "op": "start",
+  "artifact": "marketing-strategy",
+  "kind": "sign-off",
+  "role": "account-manager",
+  "round": 6,
+  "orderFileVersion": 3
+ },
+ {
+  "op": "closestep",
+  "artifact": "marketing-strategy",
+  "kind": "sign-off",
+  "role": "account-manager",
+  "round": 6,
+  "verdict": "approved"
+ },
+ {
+  "op": "log",
+  "kind": "sign-off",
+  "by": "account-manager",
+  "step": "marketing-strategy",
+  "what": "account-manager signed off marketing-strategy v6"
+ },
+ {
+  "op": "log",
+  "kind": "sign-off",
+  "by": "managing-director",
+  "step": "marketing-strategy",
+  "what": "managing-director approved marketing-strategy v6 (internal; client approval awaited)"
+ }
+]

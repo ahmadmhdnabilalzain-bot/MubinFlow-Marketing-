@@ -1,0 +1,894 @@
+{
+ "envelope": {
+  "artifact": "marketing-strategy",
+  "client": "mubinflow-9491a4",
+  "version": 6,
+  "date": "2026-12-16",
+  "author": "marketing-strategist",
+  "status": "signed-off",
+  "builtFrom": [
+   {
+    "artifact": "client-brief",
+    "version": 2
+   },
+   {
+    "artifact": "research-dossier",
+    "version": 2
+   },
+   {
+    "artifact": "assessment-website",
+    "version": 2
+   }
+  ],
+  "reviews": [
+   {
+    "by": "creative-director",
+    "verdict": "agree",
+    "date": "2026-12-16",
+    "note": "Agree. P19 and P20 are closed. The positioning names only the approval screen as proof, and no remaining line uses the order screen as proof; the order-lines test and price-table test are future tests after the retake. Designers have one silence wording. S1 to S6 and the creative lens are unchanged. No new fault of fact or rule."
+   }
+  ],
+  "answers": [
+   {
+    "point": "p19",
+    "done": "Done. The positioning statement now says 'Proof today: the real approval screen (Example data)'. Searched v5 and the statements: no other line names the order screen as proof; the rest say it is withdrawn, retaken, or a test."
+   },
+   {
+    "point": "p20",
+    "done": "Done. Designers place the claims-register line (48 hours first preview, 24 final, LEDGER 4ft) beside the promise. The app screen says 'the hours you set': logged as a product work item to match 4ft, not a page line. Promise proof and image rules updated."
+   }
+  ],
+  "openItems": [
+   {
+    "item": "ONE LIST, one date: the 35 questions in client-brief v2 open-questions.md plus three additions: prices on the page, Brokers real screens and functions confirmed, minimum term and cancellation",
+    "owner": "client",
+    "due": "2026-12-18"
+   },
+   {
+    "item": "Product work: retake the order screen with the owner's packages, with no AI wording and no SEO and GEO line unless open",
+    "owner": "web-developer",
+    "due": "2027-01-04"
+   },
+   {
+    "item": "Give access to analytics, Search Console, sign-up records and Cloudflare Pages; read the baseline",
+    "owner": "marketing-analyst",
+    "due": "2026-12-21"
+   },
+   {
+    "item": "Owner decides whether SEO and GEO, logo and standalone services are offered publicly and at what price (org/services.json says not open; the approved line names them); until then no page offers them",
+    "owner": "client",
+    "due": "2026-12-23"
+   },
+   {
+    "item": "Retake approval and piece screens as viewport shots; no Arabic app screen and no Insurance Brokers screen exist",
+    "owner": "web-developer",
+    "due": "2026-12-23"
+   },
+   {
+    "item": "Terms and privacy still describe the HR system; write them for both live products once answers 1 to 3 are in",
+    "owner": "copywriter",
+    "due": "2026-12-23"
+   },
+   {
+    "item": "Read ad libraries and 30 reviews per rival; compare Insurance Brokers with broker software once demonstrable",
+    "owner": "marketing-strategist",
+    "due": "2026-12-23"
+   },
+   {
+    "item": "NOT DOING: paid media, email or WhatsApp sends, cold messages, creators; reread 2027-02-01",
+    "owner": "marketing-strategist",
+    "due": "2027-02-01"
+   },
+   {
+    "item": "NOT DOING: any figure, client or review we cannot prove; reread when the first real client is served",
+    "owner": "marketing-strategist",
+    "due": "2027-03-16"
+   }
+  ],
+  "handOff": [
+   {
+    "to": "project-manager",
+    "next": "Build the plan from page one actions and the first 30 days; hold every date on the approval days the owner gives (question 7).",
+    "by": "2026-12-21"
+   },
+   {
+    "to": "creative-director",
+    "next": "Review all sections; make S1 to S6 page one of each brief; first screen order is in the actions; reject a concept whose cold reader cannot restate S6.",
+    "by": "2026-12-23"
+   },
+   {
+    "to": "performance-lead",
+    "next": "Read budget and KPI sections; no paid media until the owner states budget and ceiling.",
+    "by": "2026-12-23"
+   },
+   {
+    "to": "social-media-manager",
+    "next": "Plan posts for the five accounts once ownership is confirmed; use Example screens only.",
+    "by": "2027-01-04"
+   },
+   {
+    "to": "seo-specialist",
+    "next": "Plain-word pages and answer-style copy; spell out SEO and GEO; no promised rank; no page offers SEO and GEO until the owner decides; confirm Arabic term demand.",
+    "by": "2026-12-23"
+   },
+   {
+    "to": "ppc-specialist",
+    "next": "Nothing to build now: paid channels are rejected until budget and ceiling exist.",
+    "by": "2027-02-01"
+   },
+   {
+    "to": "cro-specialist",
+    "next": "Plan the first three tests after the baseline read; sums before the test.",
+    "by": "2027-01-25"
+   },
+   {
+    "to": "crm-email-specialist",
+    "next": "No lifecycle or WhatsApp sends are planned (LEDGER 4ho, 4hr); confirm and record the form-reply route only.",
+    "by": "2027-01-04"
+   },
+   {
+    "to": "marketing-analyst",
+    "next": "Turn the KPI tree into events and measurement-plan v2; read the baseline once access is given.",
+    "by": "2027-01-04"
+   },
+   {
+    "to": "community-manager",
+    "next": "Voice: short, plain, level; no superlatives; replies to comments only if the owner buys it.",
+    "by": "2027-01-04"
+   },
+   {
+    "to": "arabic-editor",
+    "next": "Write the Arabic brand sheet from the signed strategy: Modern Standard Arabic; spelling of MubinFlow awaits question 26.",
+    "by": "2027-01-04"
+   }
+  ],
+  "provisional": [
+   {
+    "field": "businessGoal",
+    "basis": "Assumed goal (ways in of 2); owner has set no target, number or date (brief questions 8, 10, 11)"
+   },
+   {
+    "field": "businessGoal.date",
+    "basis": "Day 90 from 2026-12-16; owner has set no date (question 11)"
+   },
+   {
+    "field": "totalMonthlyBudget",
+    "basis": "AED 0.00 means no paid media authorised, not a forecast (question 18)"
+   },
+   {
+    "field": "kpiTree baselines",
+    "basis": "Visits, requests, sign-ups not read; no analytics access (question 9)"
+   },
+   {
+    "field": "targets",
+    "basis": "Only counts of ways in and events; demand targets wait for questions 10 and 11"
+   },
+   {
+    "field": "claimsRegister.signedOffBy",
+    "basis": "No named claim signer (question 6); client placeholder until named"
+   },
+   {
+    "field": "brandAndActivationBalance",
+    "basis": "30:70 effort split is assumed; no spend or evidence decides it"
+   },
+   {
+    "field": "budgetAndForecast.funnel",
+    "basis": "Rates not known; close rates asked (question 16)"
+   },
+   {
+    "field": "budgetAndForecast unit economics",
+    "basis": "Contribution, ceiling, term not known (questions 12, 14, 15)"
+   },
+   {
+    "field": "revenueBridge",
+    "basis": "No baseline or target; every amount not known"
+   },
+   {
+    "field": "journeyMap",
+    "basis": "Only two steps are measurable today; later drops need analytics"
+   },
+   {
+    "field": "dates after 2026-12-23",
+    "basis": "Planning dates; approval days unknown (question 7); Ramadan 2027 about 8 Feb, estimated"
+   }
+  ],
+  "signOff": {
+   "by": "account-manager",
+   "date": "2026-12-16"
+  },
+  "approval": {
+   "by": "managing-director",
+   "date": "2026-12-16"
+  }
+ },
+ "body": {
+  "pageOne": {
+   "situation": "S1 WHAT MUBINFLOW IS: MubinFlow - Marketing is a marketing service for UAE businesses: smart software makes the posts, ads and website, and you see and approve each piece, at fixed AED prices. MubinFlow - Insurance Brokers is a system for UAE insurance brokers, shown by demo. MubinFlow, made by QuotesDone Technologies in Dubai, has six more sectors coming soon, name only. Key number: not known. No visit, request or sign-up has been counted yet (client-brief v2).",
+   "diagnosis": "The obstacle: a visitor cannot yet tell what MubinFlow is, or believe it works. Cause 1: the live page still describes HR, payroll and finance, a product that does not exist (LEDGER 4ii), and the owner scored the 14 Dec home 3 out of 10. Cause 2: no proof exists to show (no client, review or result); the screens are a made-up bakery. Cause 3: nothing counts visits, requests or sign-ups, and measured search demand is small (insurance broker software about 10 a month), so the plan cannot be steered or rely on search. S4 is in Audience and positioning.",
+   "guidingPolicy": "S6 THE ONE THING THE LANDING PAGE MUST MAKE A VISITOR BELIEVE: you see every piece first and you decide. A visitor can check it on the page: the approval screen is shown, with the silence rule beside it. Policy: open on the real product (the approval screen, with its silence rule), say in one plain line what each live product is, give each a way in (Start; Book a demo), show prices only as the owner's text table if released, never an example screen's figures, and count every way in before any spend. We will not: claim a client, review, result or ranking; use a superlative; write the word AI; describe the six coming sectors; show operator, empty, placeholder or test screens; buy media before the owner sets a budget and ceiling.",
+   "actions": [
+    {
+     "action": "Owner answers the one list of owner questions: the 35 in the brief plus three additions (open items); one date",
+     "owner": "client",
+     "date": "2026-12-18"
+    },
+    {
+     "action": "Make S1 to S6 page one of each brief. First screen, in order: S1 line, S3 approval screen, promise with silence line, Start and Book a demo. Test: cold reader restates S6",
+     "owner": "creative-director",
+     "date": "2026-12-23"
+    },
+    {
+     "action": "Retake approval and piece screens as viewport shots; the product retakes the order screen with the owner's packages",
+     "owner": "web-developer",
+     "date": "2026-12-23"
+    },
+    {
+     "action": "Write the event list (form sent, sign-up started and finished), consent wording and header change; ask for release",
+     "owner": "marketing-analyst",
+     "date": "2027-01-04"
+    },
+    {
+     "action": "Build the page: Start and Book a demo lead to built pages, approved words only, both languages, phone LCP 2.5 s",
+     "owner": "web-developer",
+     "date": "2027-01-18"
+    }
+   ],
+   "totalMonthlyBudget": "0.00",
+   "first30Days": "Provisional: approved internally; awaiting the owner's approval on the strategy screen; makers' dates hold meanwhile. Starts Monday 2026-12-21. Foundations: access, event list, three screen retakes, claims text, who answers requests. Growth from week one (needs no access, no unproved claim): S1 to S6 go to every maker; plain-word pages on what an agency package holds, line by line; a page on how approval works using Example screens. Posts on the five accounts wait for ownership proof (question 30)."
+  },
+  "objectivesAndKpiTree": {
+   "businessGoal": {
+    "amount": 2,
+    "unit": "of the 2 live products can be started or booked from mubinflow.ae (today 0 of 2)",
+    "date": "2027-03-16",
+    "source": "Assumed goal; client-brief v2 questions 8, 10, 11 unanswered"
+   },
+   "objectives": [
+    {
+     "objective": "Make the page say what MubinFlow is",
+     "stage": "Understand",
+     "directionAndSize": "S1 to S6 on the first screens, English and Arabic",
+     "date": "2027-01-18"
+    },
+    {
+     "objective": "Give each live product a way in",
+     "stage": "Start",
+     "directionAndSize": "from 0 of 2 to 2 of 2 ways in",
+     "date": "2027-01-18"
+    },
+    {
+     "objective": "Count requests and sign-ups",
+     "stage": "Measure",
+     "directionAndSize": "baseline read: events counted from 0",
+     "date": "2027-01-25"
+    }
+   ],
+   "kpiTree": [
+    {
+     "kpi": "Goal results a month: demo requests plus finished sign-ups",
+     "parent": "goal",
+     "kind": "lagging",
+     "unit": "count",
+     "baseline": {
+      "notKnown": "No count exists; read by marketing-analyst once access is given (question 9)"
+     },
+     "measureName": "goal results"
+    },
+    {
+     "kpi": "Contact-form requests a month",
+     "parent": "Goal results",
+     "kind": "lagging",
+     "unit": "count",
+     "baseline": {
+      "notKnown": "Form log not read; asked of the owner (questions 9, 23)"
+     },
+     "measureName": "leads"
+    },
+    {
+     "kpi": "Finished Marketing sign-ups a month",
+     "parent": "Goal results",
+     "kind": "lagging",
+     "unit": "count",
+     "baseline": {
+      "notKnown": "Product sign-up records not read (question 9)"
+     },
+     "measureName": "sign-ups finished"
+    },
+    {
+     "kpi": "Visits to mubinflow.ae a month",
+     "parent": "Goal results",
+     "kind": "leading",
+     "unit": "count",
+     "baseline": {
+      "notKnown": "No analytics read (question 9)"
+     },
+     "measureName": "sessions"
+    },
+    {
+     "kpi": "Visit-to-result rate",
+     "parent": "Goal results",
+     "kind": "leading",
+     "unit": "percent",
+     "baseline": {
+      "notKnown": "Needs visits and results"
+     },
+     "measureName": "conversion rate"
+    },
+    {
+     "kpi": "Live products with a way in that starts or books it",
+     "parent": "Visit-to-result rate",
+     "kind": "leading",
+     "unit": "count",
+     "baseline": 0,
+     "measureName": "ways in"
+    },
+    {
+     "kpi": "Goal events counted on the page (none on 16 Dec, inferred)",
+     "parent": "Goal results",
+     "kind": "leading",
+     "unit": "count",
+     "baseline": 0,
+     "measureName": "key events"
+    },
+    {
+     "kpi": "Owner's verdict on the home page, out of 10",
+     "parent": "goal",
+     "kind": "lagging",
+     "unit": "count",
+     "baseline": 3,
+     "measureName": "owner verdict"
+    }
+   ],
+   "targets": [
+    {
+     "kpi": "Live products with a way in that starts or books it",
+     "floor": 1,
+     "target": 2,
+     "stretch": 2,
+     "date": "2027-01-18",
+     "basis": "LEDGER 4il, 4is: each live card leads in; plan decision"
+    },
+    {
+     "kpi": "Goal events counted on the page",
+     "floor": 2,
+     "target": 3,
+     "stretch": 5,
+     "date": "2027-01-25",
+     "basis": "plan decision, not a forecast; measurement-plan v2 fixes it"
+    }
+   ],
+   "ceilingCheck": "Cannot run: no target, ceiling, baseline or media budget is known (brief questions 9 to 12, 18), and paid media is AED 0.00: none authorised yet, so no cost per result is computed. No target is set for requests, sign-ups or the owner's verdict: a number now would be moved silently later. When questions 10, 11, 12 and 18 are answered: media divided by ceiling gives results bought; target less baseline gives results needed; the gap names the action.",
+   "guardrails": [
+    {
+     "guardrail": "Phone largest paint",
+     "limit": "2.5 s",
+     "why": "Owner gate, LEDGER 4in"
+    },
+    {
+     "guardrail": "Phone layout shift",
+     "limit": "0.1",
+     "why": "Owner gate, LEDGER 4in"
+    },
+    {
+     "guardrail": "Claims without proof",
+     "limit": "0",
+     "why": "Order file; LEDGER 4ii, 4kw"
+    },
+    {
+     "guardrail": "Paid media",
+     "limit": "AED 0.00 until stated",
+     "why": "Ad spend is the client's budget, LEDGER 4hn"
+    },
+    {
+     "guardrail": "Cost per request or sign-up",
+     "limit": "not set",
+     "why": "Ceiling asked of the owner, question 12"
+    }
+   ]
+  },
+  "audienceAndPositioning": {
+   "targetSegments": [
+    "S2 WHO BUYS IT, Marketing: owners and managers of UAE businesses who want their marketing made for them but want the last word on everything that goes out under their name. Assumed from the copy review; no customer has been heard yet.",
+    "S2 WHO BUYS IT, Insurance Brokers: owners and operations heads of UAE insurance brokers who keep clients, renewals and claims in sheets or several tools. Assumed; no broker has been heard yet."
+   ],
+   "excludedSegments": [
+    {
+     "segment": "Owners in the six coming-soon sectors",
+     "reason": "No product, no description, no price (LEDGER 4is); the page names them only"
+    },
+    {
+     "segment": "Large firms wanting a named relationship manager",
+     "reason": "Rivals sell it; we do not, and nothing in the repo supports it (research-dossier v2)"
+    },
+    {
+     "segment": "Buyers wanting email or WhatsApp marketing",
+     "reason": "Not offered (LEDGER 4ho, 4hr)"
+    },
+    {
+     "segment": "Buyers outside the UAE",
+     "reason": "UAE only (LEDGER 4fq)"
+    }
+   ],
+   "positioningStatement": "For owners and managers of UAE businesses who want their marketing made for them, MubinFlow - Marketing is a smart agency service where you see every piece first and decide, at fixed AED prices shown before you pay, in English and Arabic. Proof today: the real approval screen (Example data); no client results yet. For UAE insurance brokers, MubinFlow - Insurance Brokers is one system for records, renewals, quotations, premiums, commissions and claims (the owner's words, unchecked against the platform); a demo on request.",
+   "messageHierarchy": [
+    {
+     "level": "Promise",
+     "message": "You approve every piece.",
+     "proof": "Approved verbatim (4kj); keep the claims-register silence line beside it"
+    },
+    {
+     "level": "Reason 1 (parity)",
+     "message": "Prices are fixed in AED, no VAT line. Rivals show prices too: not a win.",
+     "proof": "LEDGER 4hj, 4io; dossier: 7 of 8 agencies show prices; no example screen as proof"
+    },
+    {
+     "level": "Reason 2 (parity)",
+     "message": "English and Modern Standard Arabic. Rivals offer Arabic too: not a win.",
+     "proof": "Arabic switch and one caption in client-waiting-desktop.png (Example)"
+    },
+    {
+     "level": "Reason 3",
+     "message": "You can ask for a change and get a new version back.",
+     "proof": "client-piece-returned-desktop.png (Example); one free revision (LEDGER 4gg)"
+    },
+    {
+     "level": "S3 Moment of value",
+     "message": "A piece waits; one touch approves it or says no.",
+     "proof": "client-waiting-desktop.png (Example)"
+    },
+    {
+     "level": "S4 Versus agencies",
+     "message": "Wins (unproven): a per-piece approval screen you can look at; no rival page read shows one. Concedes: price per piece (313 to 333 against 167), shown prices and Arabic (parity), no posting, no record.",
+     "proof": "research-dossier v2 diagnosis.differ, positioningMap; seven of eight agency pages show prices; read 2026-12-16"
+    },
+    {
+     "level": "S4 Versus freelancers",
+     "message": "Wins: an approval screen and a stated change allowance, unproven. Concedes: price (AED 1,000 to 4,000 in one guide), a person to talk to, posting, and untested quality.",
+     "proof": "research-dossier v2 diagnosis.differ and competitors.set (one vendor guide, not a survey)"
+    },
+    {
+     "level": "S4 Versus do-it-yourself tools",
+     "message": "Wins for an owner with no time: we make the pieces, tools only queue yours. Concedes: cost (Buffer is free), approvals (on tool team plans) and posting, which our package does not do.",
+     "proof": "research-dossier v2: Buffer, Hootsuite, Later pages read 2026-12-16; LEDGER 4gl (a zip, no posting)"
+    },
+    {
+     "level": "S4 Versus sector software",
+     "message": "Wins: nothing proven yet. Concedes price and ownership (Zarina is one-time, own server), years (Cortix since 1999) and customers. Only candidate: a shown price and a demo, if allowed.",
+     "proof": "research-dossier v2: Zarina, Cortix, BrokerageLoop, eVitalyst pages read 2026-12-16; client-brief v2 question 22"
+    },
+    {
+     "level": "CTA, Marketing",
+     "message": "Start",
+     "proof": "Approved button (copy review CP-7)"
+    },
+    {
+     "level": "CTA, Insurance Brokers",
+     "message": "Book a demo",
+     "proof": "Approved button (copy review CP-8); form replies by e-mail"
+    }
+   ],
+   "languageApproach": "English and Modern Standard Arabic (LEDGER 4ke); no dialect on the site. Which language opens first, and the share of Arabic readers, are not known (brief questions 4 and 5), so both pages are built together; neither is claimed as better than rivals who also offer Arabic. The Arabic spelling of MubinFlow is undecided (question 26): Latin letters until the owner decides. The app has an Arabic switch and one Arabic caption; the invoice shows a link label only; retake Arabic screens. Each Arabic line carries the automated check (model-reader panel, round-trip read); residual risk: no native-speaker read, a dialect nuance may pass.",
+   "claimsRegister": [
+    {
+     "claim": "S5 PROOF WE CAN SHOW TODAY: the approval screen and the piece with its change request, labelled Example (a made-up bakery).",
+     "proof": "client-waiting and client-piece-returned PNGs; what is missing is in the last rows; product-screen-inventory.md section 6",
+     "signedOffBy": "client"
+    },
+    {
+     "claim": "You approve every piece (approved words, silence rule beside it).",
+     "proof": "LEDGER 4kj (approved words); org/product.json batch; client-waiting-desktop.png (Example)",
+     "signedOffBy": "client"
+    },
+    {
+     "claim": "Silence counts as approval after a fixed window: 48 hours on a first preview, 24 on a final one.",
+     "proof": "LEDGER 4ft; the screen says 'the hours you set': a product work item to match; the page must not imply the client picks a window",
+     "signedOffBy": "client"
+    },
+    {
+     "claim": "Fixed AED prices, no VAT line; ad spend is your own budget.",
+     "proof": "LEDGER 4hj, 4ho, 4hq, 4io, 4hn; the owner's packages, in text only until the order screen is retaken",
+     "signedOffBy": "client"
+    },
+    {
+     "claim": "Two products are open; six more are coming soon, named only.",
+     "proof": "LEDGER 4ir, 4is; client-brief v2 snapshot.business",
+     "signedOffBy": "client"
+    },
+    {
+     "claim": "Insurance Brokers: only the owner's approved line, and Book a demo.",
+     "proof": "LEDGER 4ih, 4is; no screen, price or customer in this repo; the six functions are the owner's words, unchecked",
+     "signedOffBy": "client"
+    },
+    {
+     "claim": "Made by QuotesDone Technologies, Dubai; licence line as the footer prints it.",
+     "proof": "Stated by the owner, unchecked; legal name, zone, address not known (brief questions 1 to 3)",
+     "signedOffBy": "client"
+    },
+    {
+     "claim": "S5 NOT CLAIMABLE YET: any client, review, result, finished real piece or published post.",
+     "proof": "Missing proof: client-brief v2 reputation not known; product-screen-inventory.md section 9",
+     "signedOffBy": "client"
+    },
+    {
+     "claim": "S5 REAL SCREENS DO NOT YET SHOW: the packages and a price line by line, a real payment page, a linked account, a figure, Arabic app screens.",
+     "proof": "product-screen-inventory.md sections 8 and 9; invoice shows a link label only; no Insurance Brokers screen exists",
+     "signedOffBy": "client"
+    },
+    {
+     "claim": "MUST NOT CLAIM: a result, ranking, citation or customer; a superlative; compliance, certification or regulator acceptance.",
+     "proof": "Order file; LEDGER 4ii, 4kw; agent rule: never promise a result",
+     "signedOffBy": "client"
+    },
+    {
+     "claim": "MUST NOT CLAIM: a human review team, a phone or WhatsApp line, a reply time, hours, minimum term or cancellation not given.",
+     "proof": "LEDGER 4in, 4kl; brief questions 7, 23 to 25",
+     "signedOffBy": "client"
+    },
+    {
+     "claim": "MUST NOT CLAIM: an Insurance Brokers price, feature, figure or customer beyond the approved line; the six coming sectors; HR.",
+     "proof": "LEDGER 4is, 4ii; no Brokers proof in the repo",
+     "signedOffBy": "client"
+    },
+    {
+     "claim": "MUST NOT CLAIM: example data as a client's work; that we post for you; that nothing goes out without a touch.",
+     "proof": "LEDGER 4gl, 4ft; client-piece-returned-desktop.png",
+     "signedOffBy": "client"
+    }
+   ],
+   "imageAndWordingRules": "Use 'You approve every piece.' verbatim, with the 'Silence counts as approval' line of the claims register (48 hours first preview, 24 final) in the same view; the app screen says 'the hours you set': a product work item, not a page line. Never write AI or its Arabic: say smart (ذكي). Pictures: real screens in a device frame, captioned Example, no operator, empty, placeholder or test screens; premium comes from light, depth and motion around plain screens, never from invented content. Never show: logo walls, counters, testimonials, team photos implying people, robots, brains, flags, stock skylines. Tone: short, plain, level; no hype. Claims limits: see the MUST NOT CLAIM rows. Creative director and owner decide."
+  },
+  "journeyAndChannelPlan": {
+   "journeyMap": [
+    {
+     "step": "Visitor lands on the mubinflow.ae home page",
+     "days": 0,
+     "dropPercent": 0,
+     "evidenceGrade": "inferred"
+    },
+    {
+     "step": "Visitor who wants Marketing starts it from the page (no link reaches sign-up today)",
+     "days": 0,
+     "dropPercent": 100,
+     "evidenceGrade": "measured"
+    }
+   ],
+   "weakestStep": "Weakest step: from reading to starting. Marketing has no way in from the page today (measured 2026-12-16), so a visitor who wants it is lost. S3 THE MOMENT THE BUYER FEELS THE VALUE: a finished piece is waiting and one touch approves it, or says no with a comment (client-waiting-desktop.png; Example; the app is in English, one caption is Arabic, the pictures are colour blocks). The price line by line (checkout-order-desktop.png) is not used until the product retakes it with the owner's packages.",
+   "channels": [
+    {
+     "channel": "mubinflow.ae home page, English and Arabic (owned)",
+     "job": "Convince, then convert",
+     "segment": "Both segments",
+     "message": "You approve every piece; the price is shown in AED",
+     "kpi": "Goal results a month",
+     "aedPerMonth": "0.00",
+     "owner": "web-developer"
+    },
+    {
+     "channel": "Contact page and form, replies by e-mail (owned)",
+     "job": "Convert to a demo",
+     "segment": "UAE insurance brokers",
+     "message": "Book a demo",
+     "kpi": "Contact-form requests a month",
+     "aedPerMonth": "0.00",
+     "owner": "client"
+    },
+    {
+     "channel": "Plain-word search pages: SEO and GEO, packages (owned)",
+     "job": "Capture demand",
+     "segment": "UAE business owners",
+     "message": "What a package holds, line by line; no offer of SEO and GEO",
+     "kpi": "Search clicks a month",
+     "aedPerMonth": "0.00",
+     "owner": "seo-specialist"
+    },
+    {
+     "channel": "Organic posts on the five linked accounts (owned)",
+     "job": "Reach",
+     "segment": "Both segments",
+     "message": "The approval screen, labelled Example",
+     "kpi": "Tagged visits from social",
+     "aedPerMonth": "0.00",
+     "owner": "social-media-manager"
+    }
+   ],
+   "rejectedChannels": [
+    {
+     "channel": "Paid search (Google Ads)",
+     "ruleItFailed": "(b) budget funds enough volume; (d) tracking credits it",
+     "reason": "No media budget, no counting; agency terms cost USD 10 to 32 a click (dossier, USD, read 2026-12-16); revisit when the owner sets budget and ceiling."
+    },
+    {
+     "channel": "Paid social and boosting",
+     "ruleItFailed": "(b) and (d)",
+     "reason": "Same: no budget stated (question 18), no events counted."
+    },
+    {
+     "channel": "Email and WhatsApp marketing",
+     "ruleItFailed": "Owner rule (LEDGER 4ho, 4hr)",
+     "reason": "Not offered; no consented list exists."
+    },
+    {
+     "channel": "Cold messages to brokers or owners",
+     "ruleItFailed": "Owner decision: contacting real people",
+     "reason": "Needs consent and the owner's release; no list exists."
+    },
+    {
+     "channel": "Creators, press, bought links or reviews",
+     "ruleItFailed": "Never-list: contact creators; buy links or reviews",
+     "reason": "Out of the agency's rules; no proof to show them yet."
+    },
+    {
+     "channel": "Events and sponsorship",
+     "ruleItFailed": "(b) budget",
+     "reason": "Spend with no stated budget; reread at day 90."
+    }
+   ]
+  },
+  "brandAndActivationBalance": {
+   "reachPercent": 30,
+   "conversionPercent": 70,
+   "reasoning": "A split of effort, not spend: media is AED 0.00. Conversion leads because a visitor today cannot start Marketing and the page does not say what it sells; reach gets less because there is no proof to carry it and search demand is small. No borrowed ratio is used. The evidence does not decide the split; the day-45 read of counted events does.",
+   "evidenceGrade": "assumed"
+  },
+  "budgetAndForecast": {
+   "funnel": [
+    {
+     "stage": "Visit to contact-form request",
+     "rate": {
+      "notKnown": "No analytics or form log read",
+      "askedOf": "Owner of MubinFlow"
+     },
+     "source": "none: access not given",
+     "grade": "assumed"
+    },
+    {
+     "stage": "Visit to finished sign-up",
+     "rate": {
+      "notKnown": "No sign-up record read",
+      "askedOf": "Owner of MubinFlow"
+     },
+     "source": "none: records not read",
+     "grade": "assumed"
+    },
+    {
+     "stage": "Request to demo held",
+     "rate": {
+      "notKnown": "Close rate not stated (question 16)",
+      "askedOf": "Owner of MubinFlow"
+     },
+     "source": "none",
+     "grade": "assumed"
+    },
+    {
+     "stage": "Sign-up to paid order",
+     "rate": {
+      "notKnown": "Not stated (question 16)",
+      "askedOf": "Owner of MubinFlow"
+     },
+     "source": "none",
+     "grade": "assumed"
+    }
+   ],
+   "contributionPerSale": {
+    "notKnown": "Needs the costing sheet and a customer term (questions 14, 15)",
+    "askedOf": "costing-analyst; Owner of MubinFlow"
+   },
+   "firstSaleContribution": {
+    "notKnown": "Needs the costing sheet (question 14)",
+    "askedOf": "costing-analyst"
+   },
+   "breakEvenReturnOnAdSpend": {
+    "value": {
+     "notKnown": "Needs contribution; no paid media is planned",
+     "askedOf": "costing-analyst"
+    },
+    "basis": "Not computed: AED 0.00 paid media"
+   },
+   "targetCostPerCustomer": {
+    "notKnown": "Needs the ceiling (question 12)",
+    "askedOf": "Owner of MubinFlow"
+   },
+   "paybackMonths": {
+    "notKnown": "Needs cost per customer and contribution",
+    "askedOf": "Owner of MubinFlow"
+   },
+   "basisOfTheUnitEconomics": "No figure is assumed. Prices are fixed (package 1 5,000, package 2 8,000 a month) but contribution, term, close rates and ceiling are not in the repo, so every unit-economics line carries not known and who is asked. Paid media is AED 0.00, so return on ad spend and payback are not computed.",
+   "revenueBridge": [
+    {
+     "scenario": "pessimistic",
+     "line": "Contact-form demo requests a month",
+     "unit": "bookings",
+     "amount": {
+      "notKnown": "No baseline or target (questions 9, 10)",
+      "askedOf": "Owner of MubinFlow"
+     }
+    },
+    {
+     "scenario": "pessimistic",
+     "line": "Finished Marketing sign-ups a month",
+     "unit": "bookings",
+     "amount": {
+      "notKnown": "No baseline or target (questions 9, 10)",
+      "askedOf": "Owner of MubinFlow"
+     }
+    },
+    {
+     "scenario": "pessimistic",
+     "line": "Total results a month",
+     "unit": "bookings",
+     "amount": {
+      "notKnown": "No baseline or target (questions 9, 10)",
+      "askedOf": "Owner of MubinFlow"
+     }
+    },
+    {
+     "scenario": "base",
+     "line": "Contact-form demo requests a month",
+     "unit": "bookings",
+     "amount": {
+      "notKnown": "No baseline or target (questions 9, 10)",
+      "askedOf": "Owner of MubinFlow"
+     }
+    },
+    {
+     "scenario": "base",
+     "line": "Finished Marketing sign-ups a month",
+     "unit": "bookings",
+     "amount": {
+      "notKnown": "No baseline or target (questions 9, 10)",
+      "askedOf": "Owner of MubinFlow"
+     }
+    },
+    {
+     "scenario": "base",
+     "line": "Total results a month",
+     "unit": "bookings",
+     "amount": {
+      "notKnown": "No baseline or target (questions 9, 10)",
+      "askedOf": "Owner of MubinFlow"
+     }
+    },
+    {
+     "scenario": "optimistic",
+     "line": "Contact-form demo requests a month",
+     "unit": "bookings",
+     "amount": {
+      "notKnown": "No baseline or target (questions 9, 10)",
+      "askedOf": "Owner of MubinFlow"
+     }
+    },
+    {
+     "scenario": "optimistic",
+     "line": "Finished Marketing sign-ups a month",
+     "unit": "bookings",
+     "amount": {
+      "notKnown": "No baseline or target (questions 9, 10)",
+      "askedOf": "Owner of MubinFlow"
+     }
+    },
+    {
+     "scenario": "optimistic",
+     "line": "Total results a month",
+     "unit": "bookings",
+     "amount": {
+      "notKnown": "No baseline or target (questions 9, 10)",
+      "askedOf": "Owner of MubinFlow"
+     }
+    }
+   ],
+   "bindingConstraint": "LIVE VERSUS COMING. What limits results is proof: nothing is yet proved on a real client (HANDOVER). Built and answering in the app, on scripted agents and platforms only: sign-up, a priced order in AED, invoices in English and Arabic, the client's screens. Not yet real: the payment page (a scripted stand-in), platform links (each waits for a key), terms and privacy for these products, SEO and GEO, logo and standalone services (priced, not open in org/services.json), the six coming sectors (name only).",
+   "decisionTriggers": [
+    {
+     "trigger": "No goal event counted by the baseline date",
+     "number": "0 events by 2027-01-25",
+     "action": "hold; fix counting"
+    },
+    {
+     "trigger": "Phone paint or layout shift over the owner gate at release",
+     "number": "2.5 s or 0.1",
+     "action": "stop release"
+    },
+    {
+     "trigger": "A claim without proof in any draft",
+     "number": "1",
+     "action": "remove"
+    },
+    {
+     "trigger": "Owner states media budget and ceiling",
+     "number": "both given",
+     "action": "reopen paid channels"
+    }
+   ]
+  },
+  "offerAndPricing": {
+   "offerChange": "Open now: Marketing at the owner's fixed AED prices, no VAT line (package 1 5,000 and package 2 8,000 a month; others in the price list). Proposal, for the owner to release: a price table on the page, each line saying what it includes and that it does not post. Insurance Brokers price: owner decides if it may be shown (question 22). Coming sectors: name only.",
+   "costInForecast": "No cost in the forecast: no media is added; the effect on results is unknown without a baseline.",
+   "test": "Price table against a button to the order screen; metric: Start clicks per visit; runs only after the baseline read and its power sum, stop 2027-03-16."
+  },
+  "testAndLearnAgenda": {
+   "assumptions": [
+    {
+     "assumption": "Buyers are UAE owners and managers; no customer heard",
+     "grade": "assumed",
+     "impact": 5,
+     "uncertainty": 5
+    },
+    {
+     "assumption": "Approval of every piece is what a buyer values most",
+     "grade": "inferred",
+     "impact": 5,
+     "uncertainty": 4
+    },
+    {
+     "assumption": "Prices shown lift sign-ups, as most agencies show theirs",
+     "grade": "benchmarked",
+     "impact": 4,
+     "uncertainty": 4
+    },
+    {
+     "assumption": "Search is a weak entry (small measured volumes)",
+     "grade": "benchmarked",
+     "impact": 4,
+     "uncertainty": 3
+    },
+    {
+     "assumption": "Arabic readers are a real share of buyers",
+     "grade": "assumed",
+     "impact": 3,
+     "uncertainty": 5
+    },
+    {
+     "assumption": "Demand peaks in the Ramadan month (one year of data; 2027 starts about 8 Feb)",
+     "grade": "inferred",
+     "impact": 3,
+     "uncertainty": 4
+    },
+    {
+     "assumption": "No events are counted today",
+     "grade": "inferred",
+     "impact": 4,
+     "uncertainty": 2
+    }
+   ],
+   "firstFiveTests": [
+    {
+     "test": "First-screen comprehension, model readers",
+     "hypothesis": "A cold model reader shown only the first screen can state S6 and find Start and Book a demo",
+     "metric": "readers who can say it (count)",
+     "stopDate": "2027-01-18"
+    },
+    {
+     "test": "Counting works",
+     "hypothesis": "Every way in fires one event, checked by a scripted walk of both languages",
+     "metric": "ways in with an event (count)",
+     "stopDate": "2027-01-25"
+    },
+    {
+     "test": "Approval screen first or order lines first",
+     "hypothesis": "Showing the approval screen first gets more Start clicks; runs only if visits allow",
+     "metric": "Start clicks per visit",
+     "stopDate": "2027-03-01"
+    },
+    {
+     "test": "Price table or a button to the order screen",
+     "hypothesis": "A shown price table lifts started sign-ups",
+     "metric": "Sign-ups started per visit",
+     "stopDate": "2027-03-16"
+    },
+    {
+     "test": "Opening language, English or Arabic",
+     "hypothesis": "Opening in the browser's language lifts requests; runs only if visits allow",
+     "metric": "Requests per visit by language",
+     "stopDate": "2027-03-16"
+    }
+   ]
+  },
+  "reportingRhythm": {
+   "weeklyCheckDay": "Monday",
+   "clientUpdate": "Fortnightly note from the account manager, from 2027-01-04",
+   "day45Review": "2027-02-01",
+   "day90Review": "2027-03-16",
+   "decidedBy": "Owner decides what the public sees, spend and contact; account-manager signs off; targets move only by written reset"
+  }
+ }
+}

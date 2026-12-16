@@ -1,0 +1,11 @@
+{
+  "artifact": "marketing-strategy",
+  "at": "2026-12-16T18:01:17.561Z",
+  "client": "mubinflow-9bd83d",
+  "id": "27e9959b-3e62-40bf-bf0c-b98165857e6b",
+  "jobNumber": "C-0001-J001",
+  "reviewer": "account-manager",
+  "summary": "Agree; v5 signed. I diffed v4 to v5 field by field: only positioningStatement, claimsRegister[2] and first30Days changed, plus the envelope answers and version. The Brokers functions are marked the owner's words, unchecked (matches the claims row). The silence claim states the fixed window, 48 hours first preview and 24 final (LEDGER 4ft), and bars implying the client picks one. Page one says approved internally, awaiting the owner's approval. Nothing wrong introduced; validator VALID. Client approval stays with the owner.",
+  "verdict": "approved",
+  "version": 5
+}

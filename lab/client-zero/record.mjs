@@ -11,7 +11,7 @@ const dir = new URL(`./work/${art}/`, import.meta.url).pathname;
 const rd = (f) => JSON.parse(fs.readFileSync(dir + f, 'utf8'));
 const has = (f) => fs.existsSync(dir + f);
 const reviewers = revs ? revs.split(',') : [];
-const roles = [...new Set([...reviewers, signer])];
+const roles = [...new Set([...reviewers, signer, ...(approver ? [approver] : [])])];
 let rounds = 1;
 while (has(`v${rounds + 1}.json`)) rounds++;
 const ops = [];
@@ -62,6 +62,8 @@ ops.push({ op: 'start', ...k(signer, 'sign-off', rounds), orderFileVersion: +ofv
 ops.push({ op: 'closestep', ...k(signer, 'sign-off', rounds), verdict: 'approved' });
 ops.push({ op: 'log', kind: 'sign-off', by: signer, step: art,
   what: `${signer} signed off ${art} v${rounds}` });
+if (approver) ops.push({ op: 'log', kind: 'sign-off', by: approver, step: art,
+  what: `${approver} approved ${art} v${rounds} (internal; client approval awaited)` });
 fs.writeFileSync(dir + 'ops.json', JSON.stringify(ops, null, 1));
 // the signed version
 const doc = rd(`v${rounds}.json`);
