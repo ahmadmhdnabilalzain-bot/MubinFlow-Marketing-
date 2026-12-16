@@ -27,6 +27,41 @@ Verified: 2026-12-11
 - So the standard is level with the work on lines 1 to 6 and above it
   on lines 7 to 10, where the measures are ours. [judgment]
 
+## The five gates, before any score
+
+Check these first, pass or fail, with no score. One gate failed
+means the page fails and is returned: do not score it. The ten
+lines do not carry these five, so a handsome page can still fail
+here. [judgment]
+
+1. **Business fit.** Evidence: the brief, then the first screen. The
+   page serves the brief's audience and its one action; claims, offers
+   and prices match what the client gave. Fail: a page that could
+   belong to any brand, or an action the brief never named.
+2. **Content and information architecture.** Evidence: the sitemap
+   and the page headings read in order. Every page has one job; the
+   menu names where each link goes; copy says what the thing is and
+   who it is for; no placeholder text. Fail: a visitor cannot say
+   what is sold or where to go next.
+3. **UX and conversion.** Evidence: a scripted walk of the main
+   task. The primary task completes from the first screen to the
+   confirmation; the action is reachable on a phone; a form shows
+   its errors and a way to recover. Fail: the task cannot finish.
+4. **Functionality.** Evidence: the link check, the console and a
+   submitted form. No dead control, broken link or form that loses
+   the entry; no script error that blocks the task. Fail: any one.
+5. **Security and SEO foundations.** Evidence: the response
+   headers, the page source and the rendered text. HTTPS only; the
+   security headers in [the web security
+   basics](../../web-developer/frameworks/security-basics.md) set; no
+   secret in the source; one title and one description per page;
+   canonical, sitemap and social preview present; the claims are text
+   a crawler can read, not only a canvas. Fail: any one.
+
+A gate whose evidence could not be read is `not checked: <input>`
+and holds the review, never a pass. After the five gates pass, score
+the ten lines.
+
 ## The scale, 0 to 4, per line
 
 - 0: broken or harmful. 1: category floor, template look.

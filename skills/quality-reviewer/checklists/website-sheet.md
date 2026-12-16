@@ -3,8 +3,8 @@
 Use for any website, landing page or app interface. Rules and the
 scale are in [the website standard](../frameworks/website-standard.md);
 the steps are in [review a website](../playbooks/review-a-website.md).
-Score 0 to 4 per line. Every 0, 1 and 4 carries one line of evidence;
-lines 7 to 10 carry the number measured.
+Pass the five gates, then score 0 to 4 per line. Every 0, 1 and 4
+carries one line of evidence; lines 7 to 10 carry the number measured.
 
 Verified: 2026-12-11
 
@@ -13,6 +13,19 @@ Verified: 2026-12-11
 - Page or site, address, build version, date, scorer role.
 - The scorer did not make it and read the maker's notes after scoring.
 - Devices: desktop 1440 by 900, phone 390 by 844, throttled profile.
+
+## Gates first
+
+Pass or fail, no score; any fail returns the page unscored. Rules
+and evidence in [the five gates](../frameworks/website-standard.md).
+
+| Gate | Evidence read | Pass |
+|---|---|---|
+| Business fit | brief, first screen | |
+| Content and IA | sitemap, headings | |
+| UX and conversion | scripted main task | |
+| Functionality | link check, console, form | |
+| Security and SEO | headers, source, text | |
 
 ## The sheet
 
@@ -36,6 +49,7 @@ any of the eight widths goes under line 10.
 
 ## Totals
 
+- Gates passed: ___ of 5 (all five, or no score).
 - Scored lines: ___ Mean: ___ (pass line 3.0, no line under 2).
 - Lines 1, 2, 3 each 3 or more: yes / no.
 - Lines 7, 8, 9, 10 each 3 or more: yes / no.
@@ -45,8 +59,8 @@ any of the eight widths goes under line 10.
 
 - `pass`: every test above met, nothing marked `not checked` on lines
   7 to 10.
-- `return`: any test failed or any stop hit. Write, per failed line,
-  the point and the one change that cures it.
+- `return`: any gate failed, any test failed or any stop hit.
+  Write, per failed line, the point and the one change that cures it.
 - `hold`: an automated check could not run (the accessibility walk,
   the throttled phone run). Name which and why. Nothing waits for a
   person; Arabic goes to the machine check and the panel. Only the
