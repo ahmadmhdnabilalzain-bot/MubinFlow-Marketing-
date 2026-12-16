@@ -59,6 +59,9 @@ importers:
       '@payroll/marketing-signup':
         specifier: workspace:*
         version: link:../../packages/signup
+      '@payroll/marketing-site-deploy':
+        specifier: workspace:*
+        version: link:../../packages/site-deploy
       '@payroll/marketing-watch':
         specifier: workspace:*
         version: link:../../packages/watch

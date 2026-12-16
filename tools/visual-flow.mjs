@@ -24,10 +24,24 @@
 //   node tools/visual-flow.mjs motion <order.json> <choice.json>
 //     (LEDGER 4lo: static, 3d or animated, after the pick)
 //   node tools/visual-flow.mjs build <order.json> <record.json>
+//     [--doc <website-build.json>]  (with --doc, run under `--import
+//     tsx`: the build is also filed on the job, so approval and the
+//     live check name its version)
 //     (refused unpaid unless our own site, stand-in recorded)
 //   node tools/visual-flow.mjs paid <order.json> [--order id]
 //     (LEDGER 4lt: payment is by order; only the job's own order pays
 //     its build)
+//   node --import tsx tools/visual-flow.mjs hosting <order.json> <h.json>
+//   node --import tsx tools/visual-flow.mjs adjust <order.json> <a.json>
+//     ({"request": "..."} asks a round; {"round": n, "change": "..."}
+//     records it done)
+//   node --import tsx tools/visual-flow.mjs approve <order.json>
+//     --version n   (the client's final approval, LEDGER 4lo)
+//   node --import tsx tools/visual-flow.mjs live-check <order.json>
+//     --domain d --points-at ip --pages-dir dir [--type A|CNAME]
+//     [--version n]   (the same functions as the web app's job page)
+//   node --import tsx tools/visual-flow.mjs launch <order.json>
+//     (what still stops the website launch closing)
 //   node tools/visual-flow.mjs send <order.json> <picture> --job <id>
 //     [--to client] [--own-site yes]   (LEDGER 4kv: a client gets only
 //     the watermarked preview until the order is paid and approved)
@@ -294,17 +308,28 @@ async function send(file, picture, opts) {
 async function main(argv) {
   const [cmd, file, rec, ...rest] = argv;
   const opts = {};
-  const args = ['init', 'paid', 'next'].includes(cmd) ? [rec, ...rest] : rest;
+  const delivery = ['hosting', 'adjust', 'approve', 'live-check', 'launch'];
+  const args = ['init', 'paid', 'next', 'approve', 'live-check', 'launch']
+    .includes(cmd) ? [rec, ...rest] : rest;
   for (let i = 0; i < args.length; i += 2) {
     if (args[i]?.startsWith('--')) opts[args[i].slice(2)] = args[i + 1];
   }
-  if (cmd === 'init') init(file, opts);
+  if (delivery.includes(cmd)) {
+    const { deliveryCommand } = await import('./lib/delivery-cli.mjs');
+    await deliveryCommand(cmd, file, rec, opts);
+  } else if (cmd === 'init') init(file, opts);
   else if (cmd === 'step') step(file, rec, opts);
   else if (cmd === 'logo') logo(file, rec);
   else if (cmd === 'next') console.log(JSON.stringify(nextStep(read(file))));
   else if (cmd === 'pick') pick(file, rec);
   else if (cmd === 'motion') motion(file, rec);
-  else if (cmd === 'build') build(file, rec);
+  else if (cmd === 'build') {
+    build(file, rec);
+    if (opts.doc && !process.exitCode) {
+      const { deliveryCommand } = await import('./lib/delivery-cli.mjs');
+      await deliveryCommand('file-build', file, opts.doc, opts);
+    }
+  }
   else if (cmd === 'paid') pay(file, opts);
   else if (cmd === 'send') await send(file, rec, opts);
   else throw new Error('usage: visual-flow.mjs init|step <order.json> ...');

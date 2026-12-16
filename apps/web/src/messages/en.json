@@ -144,6 +144,18 @@
       "health": "Health",
       "costs": "Costs",
       "firstShot": "First shot"
+    },
+    "job": {
+      "title": "Live check",
+      "domain": "Domain",
+      "pointsAt": "Address the domain points at",
+      "build": "Build folder",
+      "version": "Version of the build",
+      "run": "Check the live site",
+      "result": {
+        "passed": "Passed and filed.",
+        "failed": "Did not pass; filed."
+      }
     }
   },
   "docKeys": {
@@ -616,6 +628,60 @@
       "fullHint": "Say the new idea, or what new footage you want.",
       "sendFull": "Ask for a full rework",
       "fullUsed": "No full rework is left here. More needs a change order."
+    },
+    "job": {
+      "saved": "Saved.",
+      "pay": {
+        "title": "Payment",
+        "ask": "Your website is built once this order is paid.",
+        "noOrder": "This job has no order yet; we will add one.",
+        "link": "Pay this order",
+        "paid": "This order is paid."
+      },
+      "build": {
+        "ready": "The build can start.",
+        "unpaid": "The build starts when this order is paid.",
+        "waiting": "The build waits for earlier steps."
+      },
+      "hosting": {
+        "title": "Where is the site hosted?",
+        "host": "Host",
+        "registrar": "Registrar",
+        "domain": "Domain",
+        "save": "Save",
+        "done": "Recorded: {host}."
+      },
+      "host": {
+        "cloudflare": "Cloudflare",
+        "uae-registrar": "A UAE registrar",
+        "godaddy": "GoDaddy",
+        "other": "Other",
+        "none-yet": "None yet"
+      },
+      "steps": {
+        "pick-registrar": "Pick a registrar: a UAE one suits .ae.",
+        "buy-domain": "Buy the domain in your business's name; keep the login.",
+        "pick-host": "Pick the host: Cloudflare, your registrar's, or another.",
+        "send-details": "Tell us domain, host and DNS; we connect it."
+      },
+      "changes": {
+        "title": "Changes",
+        "round": "Change {n}",
+        "done": "done",
+        "open": "in progress",
+        "ask": "What should change?",
+        "send": "Ask for this change"
+      },
+      "approve": {
+        "title": "Final approval",
+        "button": "Approve this version",
+        "done": "You approved version {v}."
+      },
+      "live": {
+        "none": "The live site has not been checked yet.",
+        "passed": "{domain} was checked live and passed.",
+        "failed": "{domain} was checked live and did not pass."
+      }
     }
   },
   "services": {
@@ -938,6 +1004,8 @@
     "checkoutClient": "Choose and pay",
     "checkoutHostedSession": "Payment page",
     "clientOrders": "Orders and invoices",
+    "clientJob": "Your website job",
+    "operatorJob": "Live check of a site",
     "clientPlan": "Your plan",
     "clientConnectId": "Connect",
     "clientFigures": "My figures",

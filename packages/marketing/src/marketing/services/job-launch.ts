@@ -35,7 +35,7 @@ type Ask = Pick<MarketingAdjustmentRound, "client" | "jobNumber"
 
 /** A client asks for a change: the next round, not yet done. */
 export function marketingAskAdjustment(env: Env, by: MarketingJobBy,
-  a: Ask): A {
+  a: Ask): Promise<MarketingAnswer<{ round: number }, string>> {
   return env.store.transaction(a.client, async (tx) => {
     const all = await tx.list(a.client, "job-adjustment",
       (x) => x.jobNumber === a.jobNumber);

@@ -1,0 +1,153 @@
+
+## 1 order unpaid: the build is refused
+{
+  "order": "kestrel-bakery-2026-12",
+  "paid": false,
+  "build": {
+    "ok": false,
+    "code": "unpaid",
+    "waiting": []
+  }
+}
+
+## 2 another order paid: still refused
+{
+  "order": "kestrel-bakery-2026-12",
+  "paid": false,
+  "build": {
+    "ok": false,
+    "code": "unpaid",
+    "waiting": []
+  }
+}
+
+## 3 its own order paid: the build may start
+{
+  "order": "kestrel-bakery-2026-12",
+  "paid": true,
+  "build": {
+    "ok": true,
+    "code": null,
+    "waiting": []
+  }
+}
+
+## 4 the build is filed (a fixture stands in for the developer)
+{
+  "ok": true
+}
+
+## 5 hosting none yet: steps shown
+{
+  "saved": {
+    "ok": true
+  },
+  "steps": [
+    "pick-registrar",
+    "buy-domain",
+    "pick-host",
+    "send-details"
+  ]
+}
+
+## 6 hosting Cloudflare recorded
+{
+  "saved": {
+    "ok": true
+  },
+  "hosting": {
+    "client": "kestrel-bakery",
+    "jobNumber": "C-0012-J001",
+    "host": "cloudflare",
+    "registrar": "Cloudflare",
+    "domain": "www.visitdubai.com",
+    "dnsHolder": "cloudflare",
+    "at": "2026-12-16T22:40:08.212Z",
+    "by": {
+      "kind": "client",
+      "id": "u-owner-9"
+    }
+  }
+}
+
+## 7 one adjustment asked
+{
+  "ok": true
+}
+
+## 8 adjustment done
+[
+  {
+    "client": "kestrel-bakery",
+    "jobNumber": "C-0012-J001",
+    "round": 1,
+    "request": "Make the phone number larger",
+    "askedAt": "2026-12-16T22:40:08.215Z",
+    "change": "Larger phone number",
+    "done": true,
+    "doneAt": "2026-12-16T22:40:08.219Z"
+  }
+]
+
+## 9 final approval
+{
+  "member": {
+    "ok": false,
+    "code": "wrong-role",
+    "message": "not a role asked for"
+  },
+  "owner": {
+    "ok": true
+  }
+}
+
+## 10 launch before the live check
+[
+  "the site was not checked live on the client's domain: handing over files does not close the job"
+]
+
+## 11 stand-in site read (GET only)
+{
+  "domain": "www.visitdubai.com",
+  "status": 200,
+  "bytes": 2001,
+  "a": [
+    "23.193.200.92",
+    "23.193.200.77"
+  ]
+}
+
+## 12 live check run and filed
+{
+  "ok": true,
+  "passed": true,
+  "problems": []
+}
+
+## 13 launch problems after the live check
+[]
+
+## 14 launch close
+{
+  "ok": true,
+  "record": {
+    "client": "kestrel-bakery",
+    "jobNumber": "C-0012-J001",
+    "artifact": "website-launch",
+    "role": "operations-manager",
+    "kind": "sign-off",
+    "model": "sonnet",
+    "orderFileVersion": 1,
+    "round": 1,
+    "started": "2026-12-16T22:40:08.492Z",
+    "files": [],
+    "costUsd": 0,
+    "findings": 0,
+    "points": [],
+    "returns": 0,
+    "decidedBy": null,
+    "done": true,
+    "verdict": "approved",
+    "finished": "2026-12-16T22:40:08.495Z"
+  }
+}
