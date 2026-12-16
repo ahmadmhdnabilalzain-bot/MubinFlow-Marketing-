@@ -161,7 +161,8 @@ h2 { font-size: var(--step-2); line-height: 1.05; font-weight: 650;
 @media (max-width: 700px), (max-aspect-ratio: 3/2) {
   .hero { align-content: start; padding-block-start: 6.5rem; }
   .shot { position: static; order: 2; max-inline-size: 34rem;
-    justify-self: center; width: calc(100% + 2 * var(--gutter));
+    justify-self: center; width: calc(100% + 2 * var(--gutter)); }
+  .shot picture { display: block;
     -webkit-mask-image: linear-gradient(transparent, #000 15%, #000 88%,
       transparent), linear-gradient(90deg, transparent, #000 12%, #000 88%,
       transparent);
@@ -171,6 +172,8 @@ h2 { font-size: var(--step-2); line-height: 1.05; font-weight: 650;
       transparent); }
   .shot img { height: auto; aspect-ratio: 1152 / 2048; }
   .made-note { position: static; margin-block-start: 0.6rem;
+    padding-inline: var(--gutter); font-size: 0.875rem;
+    color: var(--on-ink-2);
     text-align: start; max-inline-size: none; }
   .rail { order: 1; margin-block-start: 0.6rem; }
   .shot { order: 2; margin-block-start: 1rem; }

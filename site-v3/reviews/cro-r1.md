@@ -11,3 +11,7 @@ is the owner's. Flag.
 C6 note: no proof or captioned screen per live sector; do not invent
 figures. Flag.
 C7 note: illustration note sat apart from the image. Fixed: now under it.
+
+## Round 2 (subagent): PASS
+C1, C2 (42-46px, note), C7 fixed. Note: the hero picture now sits below
+the first phone screen; route to the sectors comes first.

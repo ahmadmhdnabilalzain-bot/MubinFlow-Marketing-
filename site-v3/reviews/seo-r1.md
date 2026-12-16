@@ -9,3 +9,8 @@ source.js facts only (name, Dubai/UAE, five social links).
 S5 note: Arabic title/description to be signed by the copywriter.
 S6 note: img 1920x1080 attributes vs phone crop: CSS aspect-ratio
 1152/2048 holds the ratio on narrow layouts (CLS 0 to 0.019 measured).
+
+## Round 2 (subagent): PASS
+S1, S3, S4 fixed and correct, nothing new broke. Notes: og:image URLs
+resolve after launch (S2, owner); only twitter:card is set, X falls
+back to og.
