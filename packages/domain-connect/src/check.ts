@@ -19,6 +19,10 @@ export type SiteCheck = {
   domain: string; at: string; mode: "as-built" | "answers-only";
   https: boolean; dnsPointsAtHost: boolean;
   pages: { path: string; status: number }[];
+  /** What DNS answered for the expected record type. */
+  found: string[];
+  /** Set when DNS could not be read at all. */
+  dnsError?: string;
   passed: boolean; problems: string[];
 };
 export type Closing = {
@@ -41,11 +45,17 @@ async function status(http: Http, url: string): Promise<number> {
   catch { return 0; }
 }
 
-async function dnsProblems(lk: Lookup, e: SiteExpect): Promise<string[]> {
+async function dnsRead(lk: Lookup, e: SiteExpect) {
   try {
-    return await recordProblems(lk, [{ name: e.domain, ...e.pointsAt }]);
+    const problems = await recordProblems(lk,
+      [{ name: e.domain, ...e.pointsAt }]);
+    const found = e.pointsAt.type === "A" ? await lk.a(e.domain)
+      : await lk.cname(e.domain);
+    return { problems, found, error: undefined };
   } catch (err) {
-    return [`DNS could not be read: ${(err as Error).message}`];
+    const error = (err as Error).message;
+    return { problems: [`DNS could not be read: ${error}`],
+      found: [] as string[], error };
   }
 }
 
@@ -59,7 +69,9 @@ export async function marketingSiteCheck(
     const r = await liveCheck(http, lk, { domain: e.domain,
       pointsAt: e.pointsAt, version: 1, at, pages: e.pages
         .map((p) => ({ path: p.path, bytes: p.bytes as Uint8Array })) });
+    const dns = await dnsRead(lk, e);
     return { domain: e.domain, at, mode: "as-built", https: r.https,
+      found: dns.found, ...(dns.error ? { dnsError: dns.error } : {}),
       dnsPointsAtHost: r.dnsPointsAtHost, passed: r.passed,
       pages: r.pages.map((p) => ({ path: p.path, status: p.status })),
       problems: r.problems };
@@ -69,12 +81,13 @@ export async function marketingSiteCheck(
     pages.push({ path: p.path,
       status: await status(http, `https://${e.domain}${p.path}`) });
   }
-  const dns = await dnsProblems(lk, e);
-  const problems = [...dns];
+  const dns = await dnsRead(lk, e);
+  const problems = [...dns.problems];
   const https = pages.length > 0 && pages.every((p) => p.status === 200);
   if (!https) problems.push("HTTPS did not answer 200 on every path");
   return { domain: e.domain, at, mode: "answers-only", https, pages,
-    dnsPointsAtHost: dns.length === 0,
+    dnsPointsAtHost: dns.problems.length === 0, found: dns.found,
+    ...(dns.error ? { dnsError: dns.error } : {}),
     passed: https && problems.length === 0, problems };
 }
 

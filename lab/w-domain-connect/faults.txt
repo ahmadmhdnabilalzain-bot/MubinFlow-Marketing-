@@ -1,12 +1,12 @@
 ## fault: the link is built without a state
   file: packages/domain-connect/src/link.ts
   broken: tests fail
-          Tests  2 failed | 9 passed (11)
+          Tests  2 failed | 11 passed (13)
     ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
      FAIL  tests/link.test.ts > the apply link > follows the spec's path and carries every parameter
      FAIL  tests/link.test.ts > the apply link > always carries a state, fresh each time
   restored: tests pass
-          Tests  11 passed (11)
+          Tests  13 passed (13)
 
 ## fault: a grant is still used after it expired
   file: packages/domain-connect/src/grant.ts
@@ -59,47 +59,47 @@
 ## fault: a return with another state is accepted
   file: packages/domain-connect/src/link.ts
   broken: tests fail
-          Tests  1 failed | 10 passed (11)
+          Tests  1 failed | 12 passed (13)
     ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
      FAIL  tests/link.test.ts > the return check > refuses another state
   restored: tests pass
-          Tests  11 passed (11)
+          Tests  13 passed (13)
 
 ## fault: a late return is accepted
   file: packages/domain-connect/src/link.ts
   broken: tests fail
-          Tests  1 failed | 10 passed (11)
+          Tests  1 failed | 12 passed (13)
     ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
      FAIL  tests/link.test.ts > the return check > refuses a late return
   restored: tests pass
-          Tests  11 passed (11)
+          Tests  13 passed (13)
 
 ## fault: a return can be used twice
   file: packages/domain-connect/src/link.ts
   broken: tests fail
-          Tests  1 failed | 10 passed (11)
+          Tests  1 failed | 12 passed (13)
     ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
      FAIL  tests/link.test.ts > the return check > accepts the state we issued, once
   restored: tests pass
-          Tests  11 passed (11)
+          Tests  13 passed (13)
 
 ## fault: a return to another address is accepted
   file: packages/domain-connect/src/link.ts
   broken: tests fail
-          Tests  1 failed | 10 passed (11)
+          Tests  1 failed | 12 passed (13)
     ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
      FAIL  tests/link.test.ts > the return check > refuses another address
   restored: tests pass
-          Tests  11 passed (11)
+          Tests  13 passed (13)
 
 ## fault: a return address outside the template domain is accepted
   file: packages/domain-connect/src/link.ts
   broken: tests fail
-          Tests  1 failed | 10 passed (11)
+          Tests  1 failed | 12 passed (13)
     ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
      FAIL  tests/link.test.ts > the apply link > refuses a return address outside the template's domain
   restored: tests pass
-          Tests  11 passed (11)
+          Tests  13 passed (13)
 
 ## fault: the check passes with wrong DNS
   file: packages/domain-connect/src/check.ts
@@ -124,11 +124,11 @@
 ## fault: a failed DNS lookup reads as "no such name"
   file: packages/domain-connect/src/doh.ts
   broken: tests fail
-          Tests  1 failed | 8 passed (9)
+          Tests  1 failed | 9 passed (10)
     ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
      FAIL  tests/discover.test.ts > discovery from recorded answers > a failed DNS request is an error, never an empty answer
   restored: tests pass
-          Tests  9 passed (9)
+          Tests  10 passed (10)
 
 ## fault: the template gains a mail record
   file: packages/domain-connect/templates/mubinflow.ae.site-host.json
@@ -138,6 +138,91 @@
      FAIL  tests/template.test.ts > the template file we would give a provider > writes only A and CNAME, so mail cannot be touched
   restored: tests pass
           Tests  3 passed (3)
+
+## fault: a record gets no step in the guide
+  file: packages/domain-connect/src/guide-render.ts
+  broken: tests fail
+          Tests  1 failed | 20 passed (21)
+    ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+     FAIL  tests/guide.test.ts > a guide per provider > every record has a step carrying its exact values
+  restored: tests pass
+          Tests  21 passed (21)
+
+## fault: a provider with no guide gets a generic one
+  file: packages/domain-connect/src/guide.ts
+  broken: tests fail
+          Tests  4 failed | 17 passed (21)
+    ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+     FAIL  tests/guide.test.ts > a provider with no guide > du: refused, never a generic guide
+     FAIL  tests/guide.test.ts > a provider with no guide > e&: refused, never a generic guide
+  restored: tests pass
+          Tests  21 passed (21)
+
+## fault: an unchecked guide is served
+  file: packages/domain-connect/src/guide.ts
+  broken: tests fail
+          Tests  1 failed | 20 passed (21)
+    ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+     FAIL  tests/guide.test.ts > a provider with no guide > an unchecked draft is not served
+  restored: tests pass
+          Tests  21 passed (21)
+
+## fault: a step has no picture slot
+  file: packages/domain-connect/src/guide-render.ts
+  broken: tests fail
+          Tests  5 failed | 16 passed (21)
+    ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+     FAIL  tests/guide.test.ts > a guide per provider > cloudflare: both languages, every step has a screen slot and a source
+     FAIL  tests/guide.test.ts > a guide per provider > godaddy: both languages, every step has a screen slot and a source
+  restored: tests pass
+          Tests  21 passed (21)
+
+## fault: the Arabic guide shows English text
+  file: packages/domain-connect/src/guide-render.ts
+  broken: tests fail
+          Tests  5 failed | 16 passed (21)
+    ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+     FAIL  tests/guide.test.ts > a guide per provider > cloudflare: both languages, every step has a screen slot and a source
+     FAIL  tests/guide.test.ts > a guide per provider > godaddy: both languages, every step has a screen slot and a source
+  restored: tests pass
+          Tests  21 passed (21)
+
+## fault: the wrong provider's guide is chosen by name servers
+  file: packages/domain-connect/src/guide.ts
+  broken: tests fail
+          Tests  1 failed | 20 passed (21)
+    ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+     FAIL  tests/guide.test.ts > choosing the guide > picks by name servers, and splits Tasjeel's two guides
+  restored: tests pass
+          Tests  21 passed (21)
+
+## fault: a link is built without a signature
+  file: packages/domain-connect/src/link.ts
+  broken: tests fail
+          Tests  1 failed | 12 passed (13)
+    ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+     FAIL  tests/link.test.ts > the apply link > refuses to build a link that is not signed
+  restored: tests pass
+          Tests  13 passed (13)
+
+## fault: the check says "all right" when the record is wrong
+  file: packages/domain-connect/src/plain.ts
+  broken: tests fail
+          Tests  2 failed | 3 passed (5)
+    ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+     FAIL  tests/plain.test.ts > what is still wrong, in plain words > names the old value and the one it must be
+     FAIL  tests/plain.test.ts > what is still wrong, in plain words > says when DNS is right but the site does not answer
+  restored: tests pass
+          Tests  5 passed (5)
+
+## fault: a draft guide is marked checked
+  file: packages/domain-connect/src/guide-draft.ts
+  broken: tests fail
+          Tests  1 failed | 3 passed (4)
+    ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+     FAIL  tests/sign-draft.test.ts > a draft guide from a help page > is unchecked, has no Arabic, and is never served
+  restored: tests pass
+          Tests  4 passed (4)
 
 ## fault: a grant may have an end and be open-ended
   file: packages/contract/src/marketing-host-grant.ts

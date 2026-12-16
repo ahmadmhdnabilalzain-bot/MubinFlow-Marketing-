@@ -29,3 +29,19 @@ export type {
 export { marketingCloseGrant, marketingSiteCheck } from "./check";
 export type { Closing, SiteCheck, SiteExpect } from "./check";
 export { marketingLiveHttp } from "./http";
+export {
+  marketingNewSigningKey, marketingPublicKeyTxt, marketingSignLink,
+  marketingVerifyLink, MARKETING_KEY_LABEL,
+} from "./sign";
+export {
+  marketingGuideByNameServers, marketingProviderId, marketingScreensManifest,
+  marketingSetupGuide, MARKETING_GUIDES,
+} from "./guide";
+export type { GuideOptions, GuideResult } from "./guide";
+export type { Guide, GuideRecord, GuideStep, Lang } from "./guide-types";
+export { marketingOffer } from "./offer";
+export type { MarketingOffer, Offer } from "./offer";
+export { marketingPlainProblems } from "./plain";
+export {
+  marketingDraftFromJson, marketingDraftGuide, marketingDraftToJson,
+} from "./guide-draft";
