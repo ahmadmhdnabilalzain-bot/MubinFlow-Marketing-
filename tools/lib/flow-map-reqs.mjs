@@ -6,6 +6,7 @@
 const MK = 'packages/marketing/src/marketing/services/';
 const MT = 'packages/marketing/tests/marketing/';
 const OW = 'tools/lib/order-wiring.mjs';
+const DC = 'packages/domain-connect/';
 const OWT = 'tools/order-wiring.test.mjs';
 const LOOP = 'tools/lib/step-loop.mjs';
 const BR = 'tools/lib/brand-source.mjs';
@@ -185,16 +186,19 @@ export const REQS = {
     { id: 'host-grant', ledger: '4mb', text: 'the client presses one ' +
       'link and grants access (Domain Connect, OAuth, scoped token, ' +
       'invite or manual steps), with a scope and an expiry',
-    gap: '4mb: no code makes the grant link or records the grant; ' +
-      'w-domain-connect is building it' },
-    { id: 'host-set', ledger: '4mb', text: 'the agent sets the DNS ' +
-      'records and the hosting link through the grant, every change ' +
-      'logged', gap: '4mb: no code sets DNS or hosting through a grant ' +
-      'and logs it yet' },
-    { id: 'guide-have', ledger: '4mb', text: 'the guide is chosen by ' +
-      'the provider the client names, or the one found from the ' +
-      'domain\'s name servers', gap: '4mb: no code chooses a guide by ' +
-      'provider or finds the provider from the name servers yet' },
+    probes: [fn(`${DC}src/link.ts`, 'marketingGrantLink',
+      `${DC}tests/link.test.ts`), fn(`${DC}src/grant.ts`,
+      'marketingOpenGrant', `${DC}tests/grant.test.ts`)] },
+    { id: 'host-set', ledger: '4mb', text: 'the agent changes DNS and ' +
+      'hosting only through an active grant, every change logged',
+    probes: [fn(`${DC}src/grant.ts`, 'marketingAuthorise',
+      `${DC}tests/grant.test.ts`), fn(`${DC}src/grant.ts`,
+      'marketingRecordChange', `${DC}tests/grant.test.ts`)] },
+    { id: 'guide-have', ledger: '4mb', text: 'the provider is found from ' +
+      'the domain\'s name servers and the route and steps are chosen ' +
+      'for it', probes: [fn(`${DC}src/discover.ts`, 'marketingDiscover',
+      `${DC}tests/discover.test.ts`), fn(`${DC}src/route.ts`,
+      'marketingRoute', `${DC}tests/route.test.ts`)] },
     { id: 'guide-build', ledger: '4mb', text: 'a provider with no guide ' +
       'gets one built from its help pages, checked and kept',
     gap: '4mb: no code builds, checks or keeps a provider guide yet' },
@@ -212,8 +216,10 @@ export const REQS = {
     fn('packages/site-deploy/src/live-check.ts', 'liveCheck',
       'packages/site-deploy/tests/live.test.ts')] },
     { id: 'host-revoke', ledger: '4mb', text: 'the grant is revoked or ' +
-      'left to expire when the job is delivered', gap: '4mb: no code ' +
-      'revokes a grant on delivery yet' },
+      'left to expire when the job is delivered', probes: [fn(
+      `${DC}src/grant.ts`, 'marketingRevoke', `${DC}tests/grant.test.ts`),
+    fn(`${DC}src/check.ts`, 'marketingCloseGrant',
+      `${DC}tests/check.test.ts`)] },
   ],
   adjustments: [
     { id: 'adjust-record', ledger: '4lo', text: 'each adjustment ' +

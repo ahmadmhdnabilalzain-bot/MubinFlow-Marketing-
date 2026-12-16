@@ -82,10 +82,10 @@ summary.bad{color:var(--bad)}
 <body>
 <main>
 <h1>Website job flow</h1>
-<p class="sub">LEDGER 4lm, 4lo, 4lu, 4ln. 9 of 15 steps proven by code and
+<p class="sub">LEDGER 4lm, 4lo, 4lu, 4ln. 10 of 15 steps proven by code and
 tests. Generated from flow.json; nothing here is written by hand.</p>
 <p class="key">Red and dashed: no proof (missing). Dotted back-arrows are
-loops; pills are approvals. 22 elements are red.</p>
+loops; pills are approvals. 21 elements are red.</p>
 <svg class="chart" viewBox="0 0 1330 4526" role="img" aria-label="Flowchart of
 the website job">
 <defs>
@@ -311,7 +311,7 @@ operations-manager</text>
 proven</text>
 </g>
 <g id="n-council">
-<rect class="shape bad" x="250" y="1437" width="250" height="84" rx="8"/>
+<rect class="shape ok" x="250" y="1437" width="250" height="84" rx="8"/>
 <text x="375" y="1456" class="t" text-anchor="middle">Council on different
 models</text>
 <text x="375" y="1470" class="s" text-anchor="middle">creative-director
@@ -320,8 +320,8 @@ models</text>
 (sonnet-5-5),</text>
 <text x="375" y="1496" class="s" text-anchor="middle">quality-reviewer
 (sonnet-5-5)</text>
-<text x="375" y="1513" class="p bad" text-anchor="middle">missing: council-run,
-council-knowledge</text>
+<text x="375" y="1513" class="p ok" text-anchor="middle">proof: 3 requirements
+proven</text>
 </g>
 <g id="n-concepts">
 <rect class="shape ok" x="250" y="1581" width="250" height="71" rx="8"/>
@@ -909,7 +909,7 @@ concepts<br>
 </ul>
 </details>
 <details>
-<summary class="bad">step: Council on different models &mdash; partial</summary>
+<summary class="">step: Council on different models &mdash; proven</summary>
 <ul>
 <li class="ok">4lm 3: a council of at least three members on two vendors<br>
 <code>tools/lib/order-wiring.mjs</code>
@@ -924,24 +924,16 @@ concepts<br>
 <br>
 <code>test: packages/contract/tests/marketing-art-council-record.test.ts</code>
 </li>
-<li class="no">4lm 3: code runs the council: one call per member on its own
-model, held to the time limit &mdash; code runs the council: one call per member
-on its own model, held to the time limit:
-packages/marketing/src/marketing/services/council-run.ts marketingRunCouncil: no
-code of the flow calls it, only tests<br>
+<li class="ok">4lm 3: code runs the council: one call per member on its own
+model, held to the time limit<br>
 <code>packages/marketing/src/marketing/services/council-run.ts</code>
 <br>
 <code>export: marketingRunCouncil</code>
 <br>
 <code>test: packages/marketing/tests/marketing/council.test.ts</code>
 </li>
-<li class="no">4lp: every member carries the shared website pack and the core
-do's and don'ts &mdash; every member carries the shared website pack and the
-core do's and don'ts: pack skills/website-guide: roles on the path do not list
-it: arabic-editor, cro-specialist, gulf-reader, operations-manager,
-project-manager, quality-reviewer, seo-specialist;
-packages/runner/src/council-core.ts marketingReadCouncilCore: no code of the
-flow calls it, only tests<br>
+<li class="ok">4lp: every member carries the shared website pack and the core
+do's and don'ts<br>
 <code>pack</code>
 <br>
 <code>export: skills/website-guide</code>
@@ -1176,9 +1168,24 @@ of this node is read from code</li>
 <summary class="bad">decision: Guide for this provider? &mdash;
 missing</summary>
 <ul>
-<li class="no">4mb: the guide is chosen by the provider the client names, or the
-one found from the domain's name servers &mdash; 4mb: no code chooses a guide by
-provider or finds the provider from the name servers yet</li>
+<li class="no">4mb: the provider is found from the domain's name servers and the
+route and steps are chosen for it &mdash; the provider is found from the
+domain's name servers and the route and steps are chosen for it:
+packages/domain-connect/src/discover.ts marketingDiscover: no code of the flow
+calls it, only tests; packages/domain-connect/src/route.ts marketingRoute: no
+code of the flow calls it, only tests<br>
+<code>packages/domain-connect/src/discover.ts</code>
+<br>
+<code>export: marketingDiscover</code>
+<br>
+<code>test: packages/domain-connect/tests/discover.test.ts</code>
+<br>
+<code>packages/domain-connect/src/route.ts</code>
+<br>
+<code>export: marketingRoute</code>
+<br>
+<code>test: packages/domain-connect/tests/route.test.ts</code>
+</li>
 <li class="no">4lx: every agent of the node is read from code &mdash; no agent
 of this node is read from code</li>
 </ul>
@@ -1241,8 +1248,23 @@ missing</summary>
 <ul>
 <li class="no">4mb: the client presses one link and grants access (Domain
 Connect, OAuth, scoped token, invite or manual steps), with a scope and an
-expiry &mdash; 4mb: no code makes the grant link or records the grant;
-w-domain-connect is building it</li>
+expiry &mdash; the client presses one link and grants access (Domain Connect,
+OAuth, scoped token, invite or manual steps), with a scope and an expiry:
+packages/domain-connect/src/link.ts marketingGrantLink: no code of the flow
+calls it, only tests; packages/domain-connect/src/grant.ts marketingOpenGrant:
+no code of the flow calls it, only tests<br>
+<code>packages/domain-connect/src/link.ts</code>
+<br>
+<code>export: marketingGrantLink</code>
+<br>
+<code>test: packages/domain-connect/tests/link.test.ts</code>
+<br>
+<code>packages/domain-connect/src/grant.ts</code>
+<br>
+<code>export: marketingOpenGrant</code>
+<br>
+<code>test: packages/domain-connect/tests/grant.test.ts</code>
+</li>
 <li class="no">4lx: every agent of the node is read from code &mdash; no agent
 of this node is read from code</li>
 </ul>
@@ -1251,9 +1273,23 @@ of this node is read from code</li>
 <summary class="bad">step: Agent sets the DNS and hosting &mdash;
 missing</summary>
 <ul>
-<li class="no">4mb: the agent sets the DNS records and the hosting link through
-the grant, every change logged &mdash; 4mb: no code sets DNS or hosting through
-a grant and logs it yet</li>
+<li class="no">4mb: the agent changes DNS and hosting only through an active
+grant, every change logged &mdash; the agent changes DNS and hosting only
+through an active grant, every change logged:
+packages/domain-connect/src/grant.ts marketingRecordChange: no code of the flow
+calls it, only tests<br>
+<code>packages/domain-connect/src/grant.ts</code>
+<br>
+<code>export: marketingAuthorise</code>
+<br>
+<code>test: packages/domain-connect/tests/grant.test.ts</code>
+<br>
+<code>packages/domain-connect/src/grant.ts</code>
+<br>
+<code>export: marketingRecordChange</code>
+<br>
+<code>test: packages/domain-connect/tests/grant.test.ts</code>
+</li>
 <li class="no">4lx: every agent of the node is read from code &mdash; no agent
 of this node is read from code</li>
 </ul>
@@ -1276,7 +1312,22 @@ liveCheck: no code of the flow calls it, only tests<br>
 <summary class="bad">step: Grant revoked or expired &mdash; missing</summary>
 <ul>
 <li class="no">4mb: the grant is revoked or left to expire when the job is
-delivered &mdash; 4mb: no code revokes a grant on delivery yet</li>
+delivered &mdash; the grant is revoked or left to expire when the job is
+delivered: packages/domain-connect/src/grant.ts marketingRevoke: no code of the
+flow calls it, only tests; packages/domain-connect/src/check.ts
+marketingCloseGrant: no code of the flow calls it, only tests<br>
+<code>packages/domain-connect/src/grant.ts</code>
+<br>
+<code>export: marketingRevoke</code>
+<br>
+<code>test: packages/domain-connect/tests/grant.test.ts</code>
+<br>
+<code>packages/domain-connect/src/check.ts</code>
+<br>
+<code>export: marketingCloseGrant</code>
+<br>
+<code>test: packages/domain-connect/tests/check.test.ts</code>
+</li>
 <li class="no">4lx: every agent of the node is read from code &mdash; no agent
 of this node is read from code</li>
 </ul>
@@ -1452,7 +1503,15 @@ it<br>
 <summary class="bad">approval: Client grants access &mdash; missing</summary>
 <ul>
 <li class="no">4mb: the client's grant is recorded with its scope and expiry
-&mdash; 4mb: no grant record exists yet</li>
+&mdash; the client's grant is recorded with its scope and expiry:
+packages/domain-connect/src/grant.ts marketingOpenGrant: no code of the flow
+calls it, only tests<br>
+<code>packages/domain-connect/src/grant.ts</code>
+<br>
+<code>export: marketingOpenGrant</code>
+<br>
+<code>test: packages/domain-connect/tests/grant.test.ts</code>
+</li>
 </ul>
 </details>
 <details>
@@ -1634,18 +1693,48 @@ returns<br>
 <summary class="bad">next: hosting to guide-have: today: until then &mdash;
 missing</summary>
 <ul>
-<li class="no">4mb: the guide is chosen by the provider the client names, or the
-one found from the domain's name servers &mdash; 4mb: no code chooses a guide by
-provider or finds the provider from the name servers yet</li>
+<li class="no">4mb: the provider is found from the domain's name servers and the
+route and steps are chosen for it &mdash; the provider is found from the
+domain's name servers and the route and steps are chosen for it:
+packages/domain-connect/src/discover.ts marketingDiscover: no code of the flow
+calls it, only tests; packages/domain-connect/src/route.ts marketingRoute: no
+code of the flow calls it, only tests<br>
+<code>packages/domain-connect/src/discover.ts</code>
+<br>
+<code>export: marketingDiscover</code>
+<br>
+<code>test: packages/domain-connect/tests/discover.test.ts</code>
+<br>
+<code>packages/domain-connect/src/route.ts</code>
+<br>
+<code>export: marketingRoute</code>
+<br>
+<code>test: packages/domain-connect/tests/route.test.ts</code>
+</li>
 </ul>
 </details>
 <details>
 <summary class="bad">yes: guide-have to host-guide: yes: send it &mdash;
 missing</summary>
 <ul>
-<li class="no">4mb: the guide is chosen by the provider the client names, or the
-one found from the domain's name servers &mdash; 4mb: no code chooses a guide by
-provider or finds the provider from the name servers yet</li>
+<li class="no">4mb: the provider is found from the domain's name servers and the
+route and steps are chosen for it &mdash; the provider is found from the
+domain's name servers and the route and steps are chosen for it:
+packages/domain-connect/src/discover.ts marketingDiscover: no code of the flow
+calls it, only tests; packages/domain-connect/src/route.ts marketingRoute: no
+code of the flow calls it, only tests<br>
+<code>packages/domain-connect/src/discover.ts</code>
+<br>
+<code>export: marketingDiscover</code>
+<br>
+<code>test: packages/domain-connect/tests/discover.test.ts</code>
+<br>
+<code>packages/domain-connect/src/route.ts</code>
+<br>
+<code>export: marketingRoute</code>
+<br>
+<code>test: packages/domain-connect/tests/route.test.ts</code>
+</li>
 </ul>
 </details>
 <details>
@@ -1920,10 +2009,10 @@ aria-hidden="true">
 <path d="M10 0v16M4 10l6 8 6-8" fill="none" stroke="currentColor"
 stroke-width="2"/>
 </svg>
-<section class="lane partial">
+<section class="lane proven">
 <h2>
 <span class="n">4</span>A council of agents on different models brainstorms<span
-class="badge partial">partial</span>
+class="badge proven">proven</span>
 </h2>
 <div class="client">client sees: nothing</div>
 <div class="cols">
@@ -1935,18 +2024,16 @@ class="badge partial">partial</span>
 <code>packages/contract/src/marketing-art-council-record.ts
 MarketingCouncilRecord</code>
 </li>
-<li class="no">4lm 3: code runs the council: one call per member on its own
-model, held to the time limit &mdash; code runs the council: one call per member
-on its own model, held to the time limit:
-packages/marketing/src/marketing/services/council-run.ts marketingRunCouncil: no
-code of the flow calls it, only tests</li>
-<li class="no">4lp: every member carries the shared website pack and the core
-do's and don'ts &mdash; every member carries the shared website pack and the
-core do's and don'ts: pack skills/website-guide: roles on the path do not list
-it: arabic-editor, cro-specialist, gulf-reader, operations-manager,
-project-manager, quality-reviewer, seo-specialist;
-packages/runner/src/council-core.ts marketingReadCouncilCore: no code of the
-flow calls it, only tests</li>
+<li class="ok">4lm 3: code runs the council: one call per member on its own
+model, held to the time limit<br>
+<code>packages/marketing/src/marketing/services/council-run.ts
+marketingRunCouncil</code>
+</li>
+<li class="ok">4lp: every member carries the shared website pack and the core
+do's and don'ts<br>
+<code>pack skills/website-guide</code> <code>packages/runner/src/council-core.ts
+marketingReadCouncilCore</code>
+</li>
 </ul>
 </div>
 <div>
@@ -2338,14 +2425,22 @@ GoDaddy or other<br>
 </li>
 <li class="no">4mb: the client presses one link and grants access (Domain
 Connect, OAuth, scoped token, invite or manual steps), with a scope and an
-expiry &mdash; 4mb: no code makes the grant link or records the grant;
-w-domain-connect is building it</li>
-<li class="no">4mb: the agent sets the DNS records and the hosting link through
-the grant, every change logged &mdash; 4mb: no code sets DNS or hosting through
-a grant and logs it yet</li>
-<li class="no">4mb: the guide is chosen by the provider the client names, or the
-one found from the domain's name servers &mdash; 4mb: no code chooses a guide by
-provider or finds the provider from the name servers yet</li>
+expiry &mdash; the client presses one link and grants access (Domain Connect,
+OAuth, scoped token, invite or manual steps), with a scope and an expiry:
+packages/domain-connect/src/link.ts marketingGrantLink: no code of the flow
+calls it, only tests; packages/domain-connect/src/grant.ts marketingOpenGrant:
+no code of the flow calls it, only tests</li>
+<li class="no">4mb: the agent changes DNS and hosting only through an active
+grant, every change logged &mdash; the agent changes DNS and hosting only
+through an active grant, every change logged:
+packages/domain-connect/src/grant.ts marketingRecordChange: no code of the flow
+calls it, only tests</li>
+<li class="no">4mb: the provider is found from the domain's name servers and the
+route and steps are chosen for it &mdash; the provider is found from the
+domain's name servers and the route and steps are chosen for it:
+packages/domain-connect/src/discover.ts marketingDiscover: no code of the flow
+calls it, only tests; packages/domain-connect/src/route.ts marketingRoute: no
+code of the flow calls it, only tests</li>
 <li class="no">4mb: a provider with no guide gets one built from its help pages,
 checked and kept &mdash; 4mb: no code builds, checks or keeps a provider guide
 yet</li>
@@ -2359,7 +2454,10 @@ what is wrong &mdash; the agent checks the DNS records and the live site and
 says what is wrong: packages/site-deploy/src/live-check.ts liveCheck: no code of
 the flow calls it, only tests</li>
 <li class="no">4mb: the grant is revoked or left to expire when the job is
-delivered &mdash; 4mb: no code revokes a grant on delivery yet</li>
+delivered &mdash; the grant is revoked or left to expire when the job is
+delivered: packages/domain-connect/src/grant.ts marketingRevoke: no code of the
+flow calls it, only tests; packages/domain-connect/src/check.ts
+marketingCloseGrant: no code of the flow calls it, only tests</li>
 </ul>
 </div>
 <div>
@@ -2470,7 +2568,7 @@ liveCheck: no code of the flow calls it, only tests</li>
 </details>
 </div>
 <section class="gaps">
-<h2>Gaps the code reports (38)</h2>
+<h2>Gaps the code reports (29)</h2>
 <ul>
 <li class="no">sign-up: 4lm 1: the service pick is a list of one
 (&quot;website&quot;) in the contract; no test proves a pick</li>
@@ -2478,16 +2576,6 @@ liveCheck: no code of the flow calls it, only tests</li>
 step loop; only static checks apply</li>
 <li class="no">strategy-chain: tools/visual-flow.mjs does not run this step
 through the step loop; only static checks apply</li>
-<li class="no">council: code runs the council: one call per member on its own
-model, held to the time limit:
-packages/marketing/src/marketing/services/council-run.ts marketingRunCouncil: no
-code of the flow calls it, only tests</li>
-<li class="no">council: every member carries the shared website pack and the
-core do's and don'ts: pack skills/website-guide: roles on the path do not list
-it: arabic-editor, cro-specialist, gulf-reader, operations-manager,
-project-manager, quality-reviewer, seo-specialist;
-packages/runner/src/council-core.ts marketingReadCouncilCore: no code of the
-flow calls it, only tests</li>
 <li class="no">payment: 4lo: the build gate reads payments that `visual-flow
 paid` records by hand; no code connects a paid service order (marketingOrderPay)
 to it</li>
@@ -2498,12 +2586,19 @@ step loop; only static checks apply</li>
 <li class="no">hosting: where the site is hosted is asked and recorded on the
 job: packages/marketing/src/marketing/services/job-launch.ts
 marketingRecordHosting: no code of the flow calls it, only tests</li>
-<li class="no">hosting: 4mb: no code makes the grant link or records the grant;
-w-domain-connect is building it</li>
-<li class="no">hosting: 4mb: no code sets DNS or hosting through a grant and
-logs it yet</li>
-<li class="no">hosting: 4mb: no code chooses a guide by provider or finds the
-provider from the name servers yet</li>
+<li class="no">hosting: the client presses one link and grants access (Domain
+Connect, OAuth, scoped token, invite or manual steps), with a scope and an
+expiry: packages/domain-connect/src/link.ts marketingGrantLink: no code of the
+flow calls it, only tests; packages/domain-connect/src/grant.ts
+marketingOpenGrant: no code of the flow calls it, only tests</li>
+<li class="no">hosting: the agent changes DNS and hosting only through an active
+grant, every change logged: packages/domain-connect/src/grant.ts
+marketingRecordChange: no code of the flow calls it, only tests</li>
+<li class="no">hosting: the provider is found from the domain's name servers and
+the route and steps are chosen for it: packages/domain-connect/src/discover.ts
+marketingDiscover: no code of the flow calls it, only tests;
+packages/domain-connect/src/route.ts marketingRoute: no code of the flow calls
+it, only tests</li>
 <li class="no">hosting: 4mb: no code builds, checks or keeps a provider guide
 yet</li>
 <li class="no">hosting: 4mb: no code produces or sends a provider set-up guide
@@ -2513,7 +2608,10 @@ completion</li>
 <li class="no">hosting: the agent checks the DNS records and the live site and
 says what is wrong: packages/site-deploy/src/live-check.ts liveCheck: no code of
 the flow calls it, only tests</li>
-<li class="no">hosting: 4mb: no code revokes a grant on delivery yet</li>
+<li class="no">hosting: the grant is revoked or left to expire when the job is
+delivered: packages/domain-connect/src/grant.ts marketingRevoke: no code of the
+flow calls it, only tests; packages/domain-connect/src/check.ts
+marketingCloseGrant: no code of the flow calls it, only tests</li>
 <li class="no">adjustments: each adjustment round is asked and done on a record:
 packages/marketing/src/marketing/services/job-launch.ts marketingAskAdjustment:
 no code of the flow calls it, only tests</li>
@@ -2554,20 +2652,6 @@ validated</li>
 <li class="no">external/sound-effects: a role loads
 skills/external/sound-effects, which org/packs.json does not list: not
 validated</li>
-<li class="no">arabic-editor: arabic-editor does not carry the shared
-website-guide pack (4lp): it is not listed or not built</li>
-<li class="no">cro-specialist: cro-specialist does not carry the shared
-website-guide pack (4lp): it is not listed or not built</li>
-<li class="no">gulf-reader: gulf-reader does not carry the shared website-guide
-pack (4lp): it is not listed or not built</li>
-<li class="no">operations-manager: operations-manager does not carry the shared
-website-guide pack (4lp): it is not listed or not built</li>
-<li class="no">project-manager: project-manager does not carry the shared
-website-guide pack (4lp): it is not listed or not built</li>
-<li class="no">quality-reviewer: quality-reviewer does not carry the shared
-website-guide pack (4lp): it is not listed or not built</li>
-<li class="no">seo-specialist: seo-specialist does not carry the shared
-website-guide pack (4lp): it is not listed or not built</li>
 </ul>
 </section>
 </main>

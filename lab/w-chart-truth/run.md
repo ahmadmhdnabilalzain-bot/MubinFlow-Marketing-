@@ -58,15 +58,16 @@ Models come from org/runtime.json. I read each BUILT probe by hand.
 - BUILT [4lc] strategy, brand and direction are signed before the concepts
   - tools/lib/step-loop.mjs:chainProblems:tools/website-flow.test.mjs
 
-## 4 council (partial)
+## 4 council (proven)
 
 - BUILT [4lm 3] a council of at least three members on two vendors
   - tools/lib/order-wiring.mjs:councilProblems:tools/order-wiring.test.mjs
   - packages/contract/src/marketing-art-council-record.ts:MarketingCouncilRecord:packages/contract/tests/marketing-art-council-record.test.ts
-- MISSING [4lm 3] code runs the council: one call per member on its own model, held to the time limit
-  - why: code runs the council: one call per member on its own model, held to the time limit: packages/marketing/src/marketing/services/council-run.ts marketingRunCouncil: no code of the flow calls it, only tests
-- MISSING [4lp] every member carries the shared website pack and the core do's and don'ts
-  - why: every member carries the shared website pack and the core do's and don'ts: pack skills/website-guide: roles on the path do not list it: arabic-editor, cro-specialist, gulf-reader, operations-manager, project-manager, quality-reviewer, seo-specialist; packages/runner/src/council-core.ts marketingReadCouncilCore: no code of the flow calls it, only tests
+- BUILT [4lm 3] code runs the council: one call per member on its own model, held to the time limit
+  - packages/marketing/src/marketing/services/council-run.ts:marketingRunCouncil:packages/marketing/tests/marketing/council.test.ts
+- BUILT [4lp] every member carries the shared website pack and the core do's and don'ts
+  - pack:skills/website-guide:tools/flow-map.test.mjs
+  - packages/runner/src/council-core.ts:marketingReadCouncilCore:packages/runner/tests/council-core.test.ts
 
 ## 5 concepts (proven)
 
@@ -131,11 +132,11 @@ Models come from org/runtime.json. I read each BUILT probe by hand.
 - BUILT [4lo] a way to connect and host on Cloudflare, a UAE registrar, GoDaddy or other
   - packages/site-deploy/src/connect.ts:connectPath:packages/site-deploy/tests/connect.test.ts
 - MISSING [4mb] the client presses one link and grants access (Domain Connect, OAuth, scoped token, invite or manual steps), with a scope and an expiry
-  - why: 4mb: no code makes the grant link or records the grant; w-domain-connect is building it
-- MISSING [4mb] the agent sets the DNS records and the hosting link through the grant, every change logged
-  - why: 4mb: no code sets DNS or hosting through a grant and logs it yet
-- MISSING [4mb] the guide is chosen by the provider the client names, or the one found from the domain's name servers
-  - why: 4mb: no code chooses a guide by provider or finds the provider from the name servers yet
+  - why: the client presses one link and grants access (Domain Connect, OAuth, scoped token, invite or manual steps), with a scope and an expiry: packages/domain-connect/src/link.ts marketingGrantLink: no code of the flow calls it, only tests; packages/domain-connect/src/grant.ts marketingOpenGrant: no code of the flow calls it, only tests
+- MISSING [4mb] the agent changes DNS and hosting only through an active grant, every change logged
+  - why: the agent changes DNS and hosting only through an active grant, every change logged: packages/domain-connect/src/grant.ts marketingRecordChange: no code of the flow calls it, only tests
+- MISSING [4mb] the provider is found from the domain's name servers and the route and steps are chosen for it
+  - why: the provider is found from the domain's name servers and the route and steps are chosen for it: packages/domain-connect/src/discover.ts marketingDiscover: no code of the flow calls it, only tests; packages/domain-connect/src/route.ts marketingRoute: no code of the flow calls it, only tests
 - MISSING [4mb] a provider with no guide gets one built from its help pages, checked and kept
   - why: 4mb: no code builds, checks or keeps a provider guide yet
 - MISSING [4mb] until providers approve us, the client gets that provider's guide (English and Arabic, their exact records, a picture per step)
@@ -145,7 +146,7 @@ Models come from org/runtime.json. I read each BUILT probe by hand.
 - MISSING [4mb] the agent checks the DNS records and the live site and says what is wrong
   - why: the agent checks the DNS records and the live site and says what is wrong: packages/site-deploy/src/live-check.ts liveCheck: no code of the flow calls it, only tests
 - MISSING [4mb] the grant is revoked or left to expire when the job is delivered
-  - why: 4mb: no code revokes a grant on delivery yet
+  - why: the grant is revoked or left to expire when the job is delivered: packages/domain-connect/src/grant.ts marketingRevoke: no code of the flow calls it, only tests; packages/domain-connect/src/check.ts marketingCloseGrant: no code of the flow calls it, only tests
 
 ## 14 adjustments (gap)
 
@@ -168,7 +169,6 @@ Models come from org/runtime.json. I read each BUILT probe by hand.
 ## Flowchart elements drawn red
 
 - step start: signup-service, agents
-- step council: council-run, council-knowledge
 - step pay: pay-link, agents
 - step hosting: hosting-ask, agents
 - decision guide-have: guide-have, agents
@@ -196,7 +196,7 @@ Models come from org/runtime.json. I read each BUILT probe by hand.
 - pictures-prompts proves the plan checker, not that agents write plans.
 - row probes are proved by tools/flow-rows.test.mjs, which asserts each row.
 - agents of client-only nodes (pay, hosting) are not read from code: red.
-- 4lp: the pack exists; seven roles on the path do not list it;
-  the council runner and core reader exist and are tested, but no flow code calls them.
-- 4mb (one-link grant, DNS set through it, revoke) is not in code yet:
-  red until w-domain-connect lands.
+- 4lp and the council: built and called by the council step (visual-flow-council);
+  seats come from a members module the caller passes; none is fixed in code.
+- 4mb: domain-connect is built and tested, but only its own command line
+  calls it; no flow code does, so it is red. Guides, client steps: no code.

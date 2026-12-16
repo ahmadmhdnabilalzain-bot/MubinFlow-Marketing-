@@ -744,8 +744,8 @@
         "A council of agents on different models",
         "brainstorms"
       ],
-      "inCode": false,
-      "status": "partial",
+      "inCode": true,
+      "status": "proven",
       "actors": [],
       "requirements": [
         {
@@ -790,7 +790,7 @@
             "code runs the council: one call per member on",
             "its own model, held to the time limit"
           ],
-          "proven": false,
+          "proven": true,
           "probes": [
             {
               "file": [
@@ -806,21 +806,8 @@
                 "packages/marketing/src/marketing/services/",
                 "council-run.ts marketingRunCouncil"
               ],
-              "problems": [
-                [
-                  "packages/marketing/src/marketing/services/",
-                  "council-run.ts marketingRunCouncil: no code of",
-                  "the flow calls it, only tests"
-                ]
-              ]
+              "problems": []
             }
-          ],
-          "gap": [
-            "code runs the council: one call per member on",
-            "its own model, held to the time limit: packages/",
-            "marketing/src/marketing/services/council-run.ts",
-            "marketingRunCouncil: no code of the flow calls",
-            "it, only tests"
           ]
         },
         {
@@ -830,21 +817,13 @@
             "every member carries the shared website pack and",
             "the core do's and don'ts"
           ],
-          "proven": false,
+          "proven": true,
           "probes": [
             {
               "pack": "website-guide",
               "test": "tools/flow-map.test.mjs",
               "label": "pack skills/website-guide",
-              "problems": [
-                [
-                  "pack skills/website-guide: roles on the path do",
-                  "not list it: arabic-editor, cro-specialist,",
-                  "gulf-reader, operations-manager,",
-                  "project-manager, quality-reviewer,",
-                  "seo-specialist"
-                ]
-              ]
+              "problems": []
             },
             {
               "file": "packages/runner/src/council-core.ts",
@@ -854,26 +833,8 @@
                 "packages/runner/src/council-core.ts",
                 "marketingReadCouncilCore"
               ],
-              "problems": [
-                [
-                  "packages/runner/src/council-core.ts",
-                  "marketingReadCouncilCore: no code of the flow",
-                  "calls it, only tests"
-                ]
-              ]
+              "problems": []
             }
-          ],
-          "gap": [
-            "every member carries the shared website pack and",
-            "the core do's and don'ts: pack",
-            "skills/website-guide: roles on the path do not",
-            "list it: arabic-editor, cro-specialist,",
-            "gulf-reader, operations-manager,",
-            "project-manager, quality-reviewer,",
-            "seo-specialist;",
-            "packages/runner/src/council-core.ts",
-            "marketingReadCouncilCore: no code of the flow",
-            "calls it, only tests"
           ]
         }
       ],
@@ -2114,39 +2075,147 @@
             "manual steps), with a scope and an expiry"
           ],
           "proven": false,
-          "probes": [],
+          "probes": [
+            {
+              "file": "packages/domain-connect/src/link.ts",
+              "fn": "marketingGrantLink",
+              "test": "packages/domain-connect/tests/link.test.ts",
+              "label": [
+                "packages/domain-connect/src/link.ts",
+                "marketingGrantLink"
+              ],
+              "problems": [
+                [
+                  "packages/domain-connect/src/link.ts",
+                  "marketingGrantLink: no code of the flow calls",
+                  "it, only tests"
+                ]
+              ]
+            },
+            {
+              "file": "packages/domain-connect/src/grant.ts",
+              "fn": "marketingOpenGrant",
+              "test": "packages/domain-connect/tests/grant.test.ts",
+              "label": [
+                "packages/domain-connect/src/grant.ts",
+                "marketingOpenGrant"
+              ],
+              "problems": [
+                [
+                  "packages/domain-connect/src/grant.ts",
+                  "marketingOpenGrant: no code of the flow calls",
+                  "it, only tests"
+                ]
+              ]
+            }
+          ],
           "gap": [
-            "4mb: no code makes the grant link or records the",
-            "grant; w-domain-connect is building it"
+            "the client presses one link and grants access",
+            "(Domain Connect, OAuth, scoped token, invite or",
+            "manual steps), with a scope and an expiry:",
+            "packages/domain-connect/src/link.ts",
+            "marketingGrantLink: no code of the flow calls",
+            "it, only tests;",
+            "packages/domain-connect/src/grant.ts",
+            "marketingOpenGrant: no code of the flow calls",
+            "it, only tests"
           ]
         },
         {
           "id": "host-set",
           "ledger": "4mb",
           "text": [
-            "the agent sets the DNS records and the hosting",
-            "link through the grant, every change logged"
+            "the agent changes DNS and hosting only through",
+            "an active grant, every change logged"
           ],
           "proven": false,
-          "probes": [],
+          "probes": [
+            {
+              "file": "packages/domain-connect/src/grant.ts",
+              "fn": "marketingAuthorise",
+              "test": "packages/domain-connect/tests/grant.test.ts",
+              "label": [
+                "packages/domain-connect/src/grant.ts",
+                "marketingAuthorise"
+              ],
+              "problems": []
+            },
+            {
+              "file": "packages/domain-connect/src/grant.ts",
+              "fn": "marketingRecordChange",
+              "test": "packages/domain-connect/tests/grant.test.ts",
+              "label": [
+                "packages/domain-connect/src/grant.ts",
+                "marketingRecordChange"
+              ],
+              "problems": [
+                [
+                  "packages/domain-connect/src/grant.ts",
+                  "marketingRecordChange: no code of the flow calls",
+                  "it, only tests"
+                ]
+              ]
+            }
+          ],
           "gap": [
-            "4mb: no code sets DNS or hosting through a grant",
-            "and logs it yet"
+            "the agent changes DNS and hosting only through",
+            "an active grant, every change logged:",
+            "packages/domain-connect/src/grant.ts",
+            "marketingRecordChange: no code of the flow calls",
+            "it, only tests"
           ]
         },
         {
           "id": "guide-have",
           "ledger": "4mb",
           "text": [
-            "the guide is chosen by the provider the client",
-            "names, or the one found from the domain's name",
-            "servers"
+            "the provider is found from the domain's name",
+            "servers and the route and steps are chosen for",
+            "it"
           ],
           "proven": false,
-          "probes": [],
+          "probes": [
+            {
+              "file": "packages/domain-connect/src/discover.ts",
+              "fn": "marketingDiscover",
+              "test": "packages/domain-connect/tests/discover.test.ts",
+              "label": [
+                "packages/domain-connect/src/discover.ts",
+                "marketingDiscover"
+              ],
+              "problems": [
+                [
+                  "packages/domain-connect/src/discover.ts",
+                  "marketingDiscover: no code of the flow calls it,",
+                  "only tests"
+                ]
+              ]
+            },
+            {
+              "file": "packages/domain-connect/src/route.ts",
+              "fn": "marketingRoute",
+              "test": "packages/domain-connect/tests/route.test.ts",
+              "label": [
+                "packages/domain-connect/src/route.ts",
+                "marketingRoute"
+              ],
+              "problems": [
+                [
+                  "packages/domain-connect/src/route.ts",
+                  "marketingRoute: no code of the flow calls it,",
+                  "only tests"
+                ]
+              ]
+            }
+          ],
           "gap": [
-            "4mb: no code chooses a guide by provider or",
-            "finds the provider from the name servers yet"
+            "the provider is found from the domain's name",
+            "servers and the route and steps are chosen for",
+            "it: packages/domain-connect/src/discover.ts",
+            "marketingDiscover: no code of the flow calls it,",
+            "only tests; packages/domain-connect/src/route.ts",
+            "marketingRoute: no code of the flow calls it,",
+            "only tests"
           ]
         },
         {
@@ -2238,8 +2307,49 @@
             "job is delivered"
           ],
           "proven": false,
-          "probes": [],
-          "gap": "4mb: no code revokes a grant on delivery yet"
+          "probes": [
+            {
+              "file": "packages/domain-connect/src/grant.ts",
+              "fn": "marketingRevoke",
+              "test": "packages/domain-connect/tests/grant.test.ts",
+              "label": [
+                "packages/domain-connect/src/grant.ts",
+                "marketingRevoke"
+              ],
+              "problems": [
+                [
+                  "packages/domain-connect/src/grant.ts",
+                  "marketingRevoke: no code of the flow calls it,",
+                  "only tests"
+                ]
+              ]
+            },
+            {
+              "file": "packages/domain-connect/src/check.ts",
+              "fn": "marketingCloseGrant",
+              "test": "packages/domain-connect/tests/check.test.ts",
+              "label": [
+                "packages/domain-connect/src/check.ts",
+                "marketingCloseGrant"
+              ],
+              "problems": [
+                [
+                  "packages/domain-connect/src/check.ts",
+                  "marketingCloseGrant: no code of the flow calls",
+                  "it, only tests"
+                ]
+              ]
+            }
+          ],
+          "gap": [
+            "the grant is revoked or left to expire when the",
+            "job is delivered:",
+            "packages/domain-connect/src/grant.ts",
+            "marketingRevoke: no code of the flow calls it,",
+            "only tests; packages/domain-connect/src/check.ts",
+            "marketingCloseGrant: no code of the flow calls",
+            "it, only tests"
+          ]
         }
       ],
       "agents": [],
@@ -3248,7 +3358,7 @@
             "model": "claude-sonnet-5-5"
           }
         ],
-        "state": "partial",
+        "state": "proven",
         "proof": [
           {
             "id": "council-mix",
@@ -3285,7 +3395,7 @@
               "code runs the council: one call per member on",
               "its own model, held to the time limit"
             ],
-            "proven": false,
+            "proven": true,
             "probes": [
               {
                 "label": [
@@ -3296,21 +3406,8 @@
                   "packages/marketing/tests/marketing/",
                   "council.test.ts"
                 ],
-                "problems": [
-                  [
-                    "packages/marketing/src/marketing/services/",
-                    "council-run.ts marketingRunCouncil: no code of",
-                    "the flow calls it, only tests"
-                  ]
-                ]
+                "problems": []
               }
-            ],
-            "gap": [
-              "code runs the council: one call per member on",
-              "its own model, held to the time limit: packages/",
-              "marketing/src/marketing/services/council-run.ts",
-              "marketingRunCouncil: no code of the flow calls",
-              "it, only tests"
             ]
           },
           {
@@ -3320,20 +3417,12 @@
               "every member carries the shared website pack and",
               "the core do's and don'ts"
             ],
-            "proven": false,
+            "proven": true,
             "probes": [
               {
                 "label": "pack skills/website-guide",
                 "test": "tools/flow-map.test.mjs",
-                "problems": [
-                  [
-                    "pack skills/website-guide: roles on the path do",
-                    "not list it: arabic-editor, cro-specialist,",
-                    "gulf-reader, operations-manager,",
-                    "project-manager, quality-reviewer,",
-                    "seo-specialist"
-                  ]
-                ]
+                "problems": []
               },
               {
                 "label": [
@@ -3341,26 +3430,8 @@
                   "marketingReadCouncilCore"
                 ],
                 "test": "packages/runner/tests/council-core.test.ts",
-                "problems": [
-                  [
-                    "packages/runner/src/council-core.ts",
-                    "marketingReadCouncilCore: no code of the flow",
-                    "calls it, only tests"
-                  ]
-                ]
+                "problems": []
               }
-            ],
-            "gap": [
-              "every member carries the shared website pack and",
-              "the core do's and don'ts: pack",
-              "skills/website-guide: roles on the path do not",
-              "list it: arabic-editor, cro-specialist,",
-              "gulf-reader, operations-manager,",
-              "project-manager, quality-reviewer,",
-              "seo-specialist;",
-              "packages/runner/src/council-core.ts",
-              "marketingReadCouncilCore: no code of the flow",
-              "calls it, only tests"
             ]
           }
         ]
@@ -3953,15 +4024,49 @@
             "id": "guide-have",
             "ledger": "4mb",
             "text": [
-              "the guide is chosen by the provider the client",
-              "names, or the one found from the domain's name",
-              "servers"
+              "the provider is found from the domain's name",
+              "servers and the route and steps are chosen for",
+              "it"
             ],
             "proven": false,
-            "probes": [],
+            "probes": [
+              {
+                "label": [
+                  "packages/domain-connect/src/discover.ts",
+                  "marketingDiscover"
+                ],
+                "test": "packages/domain-connect/tests/discover.test.ts",
+                "problems": [
+                  [
+                    "packages/domain-connect/src/discover.ts",
+                    "marketingDiscover: no code of the flow calls it,",
+                    "only tests"
+                  ]
+                ]
+              },
+              {
+                "label": [
+                  "packages/domain-connect/src/route.ts",
+                  "marketingRoute"
+                ],
+                "test": "packages/domain-connect/tests/route.test.ts",
+                "problems": [
+                  [
+                    "packages/domain-connect/src/route.ts",
+                    "marketingRoute: no code of the flow calls it,",
+                    "only tests"
+                  ]
+                ]
+              }
+            ],
             "gap": [
-              "4mb: no code chooses a guide by provider or",
-              "finds the provider from the name servers yet"
+              "the provider is found from the domain's name",
+              "servers and the route and steps are chosen for",
+              "it: packages/domain-connect/src/discover.ts",
+              "marketingDiscover: no code of the flow calls it,",
+              "only tests; packages/domain-connect/src/route.ts",
+              "marketingRoute: no code of the flow calls it,",
+              "only tests"
             ]
           },
           {
@@ -4151,10 +4256,46 @@
               "manual steps), with a scope and an expiry"
             ],
             "proven": false,
-            "probes": [],
+            "probes": [
+              {
+                "label": [
+                  "packages/domain-connect/src/link.ts",
+                  "marketingGrantLink"
+                ],
+                "test": "packages/domain-connect/tests/link.test.ts",
+                "problems": [
+                  [
+                    "packages/domain-connect/src/link.ts",
+                    "marketingGrantLink: no code of the flow calls",
+                    "it, only tests"
+                  ]
+                ]
+              },
+              {
+                "label": [
+                  "packages/domain-connect/src/grant.ts",
+                  "marketingOpenGrant"
+                ],
+                "test": "packages/domain-connect/tests/grant.test.ts",
+                "problems": [
+                  [
+                    "packages/domain-connect/src/grant.ts",
+                    "marketingOpenGrant: no code of the flow calls",
+                    "it, only tests"
+                  ]
+                ]
+              }
+            ],
             "gap": [
-              "4mb: no code makes the grant link or records the",
-              "grant; w-domain-connect is building it"
+              "the client presses one link and grants access",
+              "(Domain Connect, OAuth, scoped token, invite or",
+              "manual steps), with a scope and an expiry:",
+              "packages/domain-connect/src/link.ts",
+              "marketingGrantLink: no code of the flow calls",
+              "it, only tests;",
+              "packages/domain-connect/src/grant.ts",
+              "marketingOpenGrant: no code of the flow calls",
+              "it, only tests"
             ]
           },
           {
@@ -4180,14 +4321,40 @@
             "id": "host-set",
             "ledger": "4mb",
             "text": [
-              "the agent sets the DNS records and the hosting",
-              "link through the grant, every change logged"
+              "the agent changes DNS and hosting only through",
+              "an active grant, every change logged"
             ],
             "proven": false,
-            "probes": [],
+            "probes": [
+              {
+                "label": [
+                  "packages/domain-connect/src/grant.ts",
+                  "marketingAuthorise"
+                ],
+                "test": "packages/domain-connect/tests/grant.test.ts",
+                "problems": []
+              },
+              {
+                "label": [
+                  "packages/domain-connect/src/grant.ts",
+                  "marketingRecordChange"
+                ],
+                "test": "packages/domain-connect/tests/grant.test.ts",
+                "problems": [
+                  [
+                    "packages/domain-connect/src/grant.ts",
+                    "marketingRecordChange: no code of the flow calls",
+                    "it, only tests"
+                  ]
+                ]
+              }
+            ],
             "gap": [
-              "4mb: no code sets DNS or hosting through a grant",
-              "and logs it yet"
+              "the agent changes DNS and hosting only through",
+              "an active grant, every change logged:",
+              "packages/domain-connect/src/grant.ts",
+              "marketingRecordChange: no code of the flow calls",
+              "it, only tests"
             ]
           },
           {
@@ -4272,8 +4439,45 @@
               "job is delivered"
             ],
             "proven": false,
-            "probes": [],
-            "gap": "4mb: no code revokes a grant on delivery yet"
+            "probes": [
+              {
+                "label": [
+                  "packages/domain-connect/src/grant.ts",
+                  "marketingRevoke"
+                ],
+                "test": "packages/domain-connect/tests/grant.test.ts",
+                "problems": [
+                  [
+                    "packages/domain-connect/src/grant.ts",
+                    "marketingRevoke: no code of the flow calls it,",
+                    "only tests"
+                  ]
+                ]
+              },
+              {
+                "label": [
+                  "packages/domain-connect/src/check.ts",
+                  "marketingCloseGrant"
+                ],
+                "test": "packages/domain-connect/tests/check.test.ts",
+                "problems": [
+                  [
+                    "packages/domain-connect/src/check.ts",
+                    "marketingCloseGrant: no code of the flow calls",
+                    "it, only tests"
+                  ]
+                ]
+              }
+            ],
+            "gap": [
+              "the grant is revoked or left to expire when the",
+              "job is delivered:",
+              "packages/domain-connect/src/grant.ts",
+              "marketingRevoke: no code of the flow calls it,",
+              "only tests; packages/domain-connect/src/check.ts",
+              "marketingCloseGrant: no code of the flow calls",
+              "it, only tests"
+            ]
           },
           {
             "id": "agents",
@@ -4756,8 +4960,28 @@
               "and expiry"
             ],
             "proven": false,
-            "probes": [],
-            "gap": "4mb: no grant record exists yet"
+            "probes": [
+              {
+                "label": [
+                  "packages/domain-connect/src/grant.ts",
+                  "marketingOpenGrant"
+                ],
+                "test": "packages/domain-connect/tests/grant.test.ts",
+                "problems": [
+                  [
+                    "packages/domain-connect/src/grant.ts",
+                    "marketingOpenGrant: no code of the flow calls",
+                    "it, only tests"
+                  ]
+                ]
+              }
+            ],
+            "gap": [
+              "the client's grant is recorded with its scope",
+              "and expiry: packages/domain-connect/src/grant.ts",
+              "marketingOpenGrant: no code of the flow calls",
+              "it, only tests"
+            ]
           }
         ]
       },
@@ -5247,15 +5471,49 @@
             "id": "guide-have",
             "ledger": "4mb",
             "text": [
-              "the guide is chosen by the provider the client",
-              "names, or the one found from the domain's name",
-              "servers"
+              "the provider is found from the domain's name",
+              "servers and the route and steps are chosen for",
+              "it"
             ],
             "proven": false,
-            "probes": [],
+            "probes": [
+              {
+                "label": [
+                  "packages/domain-connect/src/discover.ts",
+                  "marketingDiscover"
+                ],
+                "test": "packages/domain-connect/tests/discover.test.ts",
+                "problems": [
+                  [
+                    "packages/domain-connect/src/discover.ts",
+                    "marketingDiscover: no code of the flow calls it,",
+                    "only tests"
+                  ]
+                ]
+              },
+              {
+                "label": [
+                  "packages/domain-connect/src/route.ts",
+                  "marketingRoute"
+                ],
+                "test": "packages/domain-connect/tests/route.test.ts",
+                "problems": [
+                  [
+                    "packages/domain-connect/src/route.ts",
+                    "marketingRoute: no code of the flow calls it,",
+                    "only tests"
+                  ]
+                ]
+              }
+            ],
             "gap": [
-              "4mb: no code chooses a guide by provider or",
-              "finds the provider from the name servers yet"
+              "the provider is found from the domain's name",
+              "servers and the route and steps are chosen for",
+              "it: packages/domain-connect/src/discover.ts",
+              "marketingDiscover: no code of the flow calls it,",
+              "only tests; packages/domain-connect/src/route.ts",
+              "marketingRoute: no code of the flow calls it,",
+              "only tests"
             ]
           }
         ],
@@ -5274,15 +5532,49 @@
             "id": "guide-have",
             "ledger": "4mb",
             "text": [
-              "the guide is chosen by the provider the client",
-              "names, or the one found from the domain's name",
-              "servers"
+              "the provider is found from the domain's name",
+              "servers and the route and steps are chosen for",
+              "it"
             ],
             "proven": false,
-            "probes": [],
+            "probes": [
+              {
+                "label": [
+                  "packages/domain-connect/src/discover.ts",
+                  "marketingDiscover"
+                ],
+                "test": "packages/domain-connect/tests/discover.test.ts",
+                "problems": [
+                  [
+                    "packages/domain-connect/src/discover.ts",
+                    "marketingDiscover: no code of the flow calls it,",
+                    "only tests"
+                  ]
+                ]
+              },
+              {
+                "label": [
+                  "packages/domain-connect/src/route.ts",
+                  "marketingRoute"
+                ],
+                "test": "packages/domain-connect/tests/route.test.ts",
+                "problems": [
+                  [
+                    "packages/domain-connect/src/route.ts",
+                    "marketingRoute: no code of the flow calls it,",
+                    "only tests"
+                  ]
+                ]
+              }
+            ],
             "gap": [
-              "4mb: no code chooses a guide by provider or",
-              "finds the provider from the name servers yet"
+              "the provider is found from the domain's name",
+              "servers and the route and steps are chosen for",
+              "it: packages/domain-connect/src/discover.ts",
+              "marketingDiscover: no code of the flow calls it,",
+              "only tests; packages/domain-connect/src/route.ts",
+              "marketingRoute: no code of the flow calls it,",
+              "only tests"
             ]
           }
         ],
@@ -5639,9 +5931,10 @@
         "measurement",
         "platform-specs",
         "taste",
-        "uae-market"
+        "uae-market",
+        "website-guide"
       ],
-      "websiteGuide": false
+      "websiteGuide": true
     },
     "client-onboarding": {
       "agentFile": "agents/client-onboarding/agent.md",
@@ -5731,9 +6024,10 @@
         "industry-playbooks",
         "measurement",
         "platform-specs",
-        "uae-market"
+        "uae-market",
+        "website-guide"
       ],
-      "websiteGuide": false
+      "websiteGuide": true
     },
     "generation-specialist": {
       "agentFile": "agents/generation-specialist/agent.md",
@@ -5814,9 +6108,10 @@
         "platform-specs",
         "social-listening",
         "taste",
-        "uae-market"
+        "uae-market",
+        "website-guide"
       ],
-      "websiteGuide": false
+      "websiteGuide": true
     },
     "marketing-strategist": {
       "agentFile": "agents/marketing-strategist/agent.md",
@@ -5853,9 +6148,10 @@
         "industry-playbooks",
         "measurement",
         "platform-specs",
-        "uae-market"
+        "uae-market",
+        "website-guide"
       ],
-      "websiteGuide": false
+      "websiteGuide": true
     },
     "project-manager": {
       "agentFile": "agents/project-manager/agent.md",
@@ -5869,9 +6165,10 @@
         "measurement",
         "out-of-home",
         "platform-specs",
-        "uae-market"
+        "uae-market",
+        "website-guide"
       ],
-      "websiteGuide": false
+      "websiteGuide": true
     },
     "quality-reviewer": {
       "agentFile": "agents/quality-reviewer/agent.md",
@@ -5893,9 +6190,10 @@
         "taste",
         "uae-market",
         "video-editing",
-        "video-production"
+        "video-production",
+        "website-guide"
       ],
-      "websiteGuide": false
+      "websiteGuide": true
     },
     "seo-specialist": {
       "agentFile": "agents/seo-specialist/agent.md",
@@ -5912,9 +6210,10 @@
         "measurement",
         "platform-specs",
         "taste",
-        "uae-market"
+        "uae-market",
+        "website-guide"
       ],
-      "websiteGuide": false
+      "websiteGuide": true
     },
     "web-developer": {
       "agentFile": "agents/web-developer/agent.md",
@@ -6755,35 +7054,6 @@
       ]
     },
     {
-      "step": "council",
-      "requirement": "council-run",
-      "ledger": "4lm 3",
-      "gap": [
-        "code runs the council: one call per member on",
-        "its own model, held to the time limit: packages/",
-        "marketing/src/marketing/services/council-run.ts",
-        "marketingRunCouncil: no code of the flow calls",
-        "it, only tests"
-      ]
-    },
-    {
-      "step": "council",
-      "requirement": "council-knowledge",
-      "ledger": "4lp",
-      "gap": [
-        "every member carries the shared website pack and",
-        "the core do's and don'ts: pack",
-        "skills/website-guide: roles on the path do not",
-        "list it: arabic-editor, cro-specialist,",
-        "gulf-reader, operations-manager,",
-        "project-manager, quality-reviewer,",
-        "seo-specialist;",
-        "packages/runner/src/council-core.ts",
-        "marketingReadCouncilCore: no code of the flow",
-        "calls it, only tests"
-      ]
-    },
-    {
       "step": "payment",
       "requirement": "pay-link",
       "ledger": "4lo",
@@ -6824,8 +7094,15 @@
       "requirement": "host-grant",
       "ledger": "4mb",
       "gap": [
-        "4mb: no code makes the grant link or records the",
-        "grant; w-domain-connect is building it"
+        "the client presses one link and grants access",
+        "(Domain Connect, OAuth, scoped token, invite or",
+        "manual steps), with a scope and an expiry:",
+        "packages/domain-connect/src/link.ts",
+        "marketingGrantLink: no code of the flow calls",
+        "it, only tests;",
+        "packages/domain-connect/src/grant.ts",
+        "marketingOpenGrant: no code of the flow calls",
+        "it, only tests"
       ]
     },
     {
@@ -6833,8 +7110,11 @@
       "requirement": "host-set",
       "ledger": "4mb",
       "gap": [
-        "4mb: no code sets DNS or hosting through a grant",
-        "and logs it yet"
+        "the agent changes DNS and hosting only through",
+        "an active grant, every change logged:",
+        "packages/domain-connect/src/grant.ts",
+        "marketingRecordChange: no code of the flow calls",
+        "it, only tests"
       ]
     },
     {
@@ -6842,8 +7122,13 @@
       "requirement": "guide-have",
       "ledger": "4mb",
       "gap": [
-        "4mb: no code chooses a guide by provider or",
-        "finds the provider from the name servers yet"
+        "the provider is found from the domain's name",
+        "servers and the route and steps are chosen for",
+        "it: packages/domain-connect/src/discover.ts",
+        "marketingDiscover: no code of the flow calls it,",
+        "only tests; packages/domain-connect/src/route.ts",
+        "marketingRoute: no code of the flow calls it,",
+        "only tests"
       ]
     },
     {
@@ -6889,7 +7174,15 @@
       "step": "hosting",
       "requirement": "host-revoke",
       "ledger": "4mb",
-      "gap": "4mb: no code revokes a grant on delivery yet"
+      "gap": [
+        "the grant is revoked or left to expire when the",
+        "job is delivered:",
+        "packages/domain-connect/src/grant.ts",
+        "marketingRevoke: no code of the flow calls it,",
+        "only tests; packages/domain-connect/src/check.ts",
+        "marketingCloseGrant: no code of the flow calls",
+        "it, only tests"
+      ]
     },
     {
       "step": "adjustments",
@@ -7012,62 +7305,6 @@
         "a role loads skills/external/sound-effects,",
         "which org/packs.json does not list: not",
         "validated"
-      ]
-    },
-    {
-      "role": "arabic-editor",
-      "gap": [
-        "arabic-editor does not carry the shared",
-        "website-guide pack (4lp): it is not listed or",
-        "not built"
-      ]
-    },
-    {
-      "role": "cro-specialist",
-      "gap": [
-        "cro-specialist does not carry the shared",
-        "website-guide pack (4lp): it is not listed or",
-        "not built"
-      ]
-    },
-    {
-      "role": "gulf-reader",
-      "gap": [
-        "gulf-reader does not carry the shared",
-        "website-guide pack (4lp): it is not listed or",
-        "not built"
-      ]
-    },
-    {
-      "role": "operations-manager",
-      "gap": [
-        "operations-manager does not carry the shared",
-        "website-guide pack (4lp): it is not listed or",
-        "not built"
-      ]
-    },
-    {
-      "role": "project-manager",
-      "gap": [
-        "project-manager does not carry the shared",
-        "website-guide pack (4lp): it is not listed or",
-        "not built"
-      ]
-    },
-    {
-      "role": "quality-reviewer",
-      "gap": [
-        "quality-reviewer does not carry the shared",
-        "website-guide pack (4lp): it is not listed or",
-        "not built"
-      ]
-    },
-    {
-      "role": "seo-specialist",
-      "gap": [
-        "seo-specialist does not carry the shared",
-        "website-guide pack (4lp): it is not listed or",
-        "not built"
       ]
     }
   ]

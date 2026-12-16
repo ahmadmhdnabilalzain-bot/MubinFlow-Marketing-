@@ -15,6 +15,10 @@
 //     [--brand existing|none --brand-file source.json --guidelines yes
 //     --logo-order id]   (LEDGER 4lu: the signed intake's brandSource;
 //     with none, a linked logo order is recorded and the job waits)
+//   node tools/visual-flow.mjs council <order.json> --members <module>
+//     [--job-number C-NNNN-JNNN] [--screens file] [--out run.json]
+//     (LEDGER 4lm 3-4: runs the council; only an accepted run is
+//     recorded as the council-record, and no concept starts without it)
 //   node tools/visual-flow.mjs logo <order.json> <logo.json>
 //     (the logo job delivered and approved by the client)
 //   node tools/visual-flow.mjs next <order.json>
@@ -44,6 +48,7 @@ import {
 } from './lib/step-loop.mjs';
 import { gateProblems } from './lib/step-gates.mjs';
 import { init } from './lib/visual-flow-init.mjs';
+import { councilCommand } from './lib/visual-flow-council.mjs';
 import { judgementProblems } from './gemini-review.mjs';
 import { benchProblems } from './lib/concept-bench.mjs';
 import { readMark } from './lib/watermark.mjs';
@@ -119,7 +124,7 @@ export function refusals(order, rec, doc, needs, producer, row) {
   return out;
 }
 
-function needsOf(step, order) {
+export function needsOf(step, order) {
   const org = read(path.join(root, 'org', 'org.json'));
   const life = loadLifecycle(root, org).data.artifacts[step];
   if (!life) throw new Error(`${step} is not in the lifecycle`);
@@ -257,13 +262,17 @@ async function send(file, picture, opts) {
 async function main(argv) {
   const [cmd, file, rec, ...rest] = argv;
   const opts = {};
-  const args = ['init', 'paid', 'next'].includes(cmd) ? [rec, ...rest] : rest;
+  const args = ['init', 'paid', 'next', 'council'].includes(cmd)
+    ? [rec, ...rest] : rest;
   for (let i = 0; i < args.length; i += 2) {
     if (args[i]?.startsWith('--')) opts[args[i].slice(2)] = args[i + 1];
   }
   if (cmd === 'init') init(file, opts);
   else if (cmd === 'step') step(file, rec, opts);
   else if (cmd === 'logo') logo(file, rec);
+  else if (cmd === 'council') {
+    await councilCommand(file, opts, { read, write, needsOf, refusals });
+  }
   else if (cmd === 'next') console.log(JSON.stringify(nextStep(read(file))));
   else if (cmd === 'pick') pick(file, rec);
   else if (cmd === 'motion') motion(file, rec);

@@ -22,6 +22,9 @@ export type MarketingIntakeAgentTurn = {
   brief?: { heading: string; text: string }[] | undefined;
   /** Whether the client has a brand (LEDGER 4lu). */
   brandSource?: unknown;
+  /** The client said it has no logo (needed for brand none on an
+   * upgrade). */
+  noLogo?: boolean | undefined;
   /** The agent holds that the brief is enough to be reviewed. */
   ready?: boolean | undefined;
 };
@@ -118,6 +121,9 @@ export function marketingChatApply(st: MarketingIntakeChatState,
   const next: MarketingIntakeChatState = { ...st, floor: f.floor,
     brief: b.brief, scenario, ready: false,
     ...(bs.value ? { brandSource: bs.value } : {}),
+    ...(t.noLogo === true && spoke(st) ? { noLogoConfirmedAt: at }
+      : st.noLogoConfirmedAt ? { noLogoConfirmedAt: st.noLogoConfirmedAt }
+        : {}),
     briefVersion: st.briefVersion + (b.changed ? 1 : 0),
     study: none || f.site !== null ? null : st.study };
   return { ok: true, state: next, site: f.site,

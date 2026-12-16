@@ -20,11 +20,16 @@ export const readCheap = () => {
   const LOGO = /logo/i;
   const url = (v: string | null | undefined) => {
     if (!v || v.trim() === "") return "";
-    try { return new URL(v ?? "", location.href).href.slice(0, 400); }
-    catch { return ""; }
+    try {
+      const u = new URL(v, location.href);
+      // a Next.js image proxy address names the real file in `url`
+      const real = u.pathname === "/_next/image" ? u.searchParams.get("url")
+        : null;
+      return (real ? new URL(real, location.href) : u).href.slice(0, 400);
+    } catch { return ""; }
   };
   const logos: { address: string; hint: "header-image" | "header-svg"
-    | "icon" | "og-image" }[] = [];
+    | "header-background" | "icon" | "og-image" }[] = [];
   const hint = (address: string, h: (typeof logos)[number]["hint"]) => {
     if (address !== "" && logos.length < 10
       && !logos.some((l) => l.address === address && l.hint === h)) {
@@ -44,6 +49,37 @@ export const readCheap = () => {
       + `${e.closest("a")?.className ?? ""}`;
     if (LOGO.test(c) || e.querySelector("title")?.textContent
       ?.match(LOGO)) hint(`${location.href}#inline-svg-logo`, "header-svg");
+  }
+  // the brand link: a header link named logo or brand, or the one that
+  // goes to the site's own home, holding an image or an svg
+  const BRAND = /logo|brand/i;
+  const goesHome = (a: HTMLAnchorElement) => a.origin === location.origin
+    && /^(\/|\/[a-z]{2}(-[a-z]{2})?\/?)$/i.test(a.pathname);
+  for (const e of document.querySelectorAll(
+    "header a[href], nav a[href], [role=banner] a[href]")) {
+    const a = e as HTMLAnchorElement;
+    const named = `${a.id} ${a.className} ${a.getAttribute("aria-label")} `
+      + `${a.getAttribute("data-testid")}`;
+    if (!BRAND.test(named) && !goesHome(a)) continue;
+    const img = a.querySelector("img");
+    if (img && (img.currentSrc || img.src)) {
+      hint(url(img.currentSrc || img.src), "header-image");
+    } else if (a.querySelector("svg")) {
+      hint(`${location.href}#inline-svg-logo`, "header-svg");
+    }
+  }
+  // a logo drawn as a CSS background of the brand link or of an element
+  // named logo or brand in the header
+  const bg = (e: Element) => /url\((["']?)(.*?)\1\)/.exec(
+    getComputedStyle(e).backgroundImage)?.[2];
+  for (const e of document.querySelectorAll("header *, nav *, "
+    + "[role=banner] *")) {
+    const named = `${e.id} ${(e as HTMLElement).className} `
+      + `${e.getAttribute("aria-label")}`;
+    const link = e.closest("a");
+    if (!BRAND.test(named) && !(link && goesHome(link))) continue;
+    const u = bg(e);
+    if (u) hint(url(u), "header-background");
   }
   for (const e of document.querySelectorAll(
     "link[rel~=icon],link[rel=apple-touch-icon]")) {

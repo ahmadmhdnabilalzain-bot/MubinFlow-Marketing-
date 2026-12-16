@@ -1,0 +1,15 @@
+{
+  "providerId": "mubinflow.ae",
+  "providerName": "MubinFlow",
+  "serviceId": "site-host",
+  "serviceName": "MubinFlow website hosting",
+  "version": 1,
+  "description": "Points the client's site address at the host we use.",
+  "variableDescription": "ip is the host's address; cname is its name.",
+  "syncRedirectDomain": "mubinflow.ae",
+  "hostRequired": false,
+  "records": [
+    { "type": "A", "host": "@", "pointsTo": "%ip%", "ttl": 3600 },
+    { "type": "CNAME", "host": "www", "pointsTo": "%cname%", "ttl": 3600 }
+  ]
+}

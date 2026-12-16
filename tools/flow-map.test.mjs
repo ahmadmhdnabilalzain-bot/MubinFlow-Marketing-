@@ -36,7 +36,7 @@ test('what the ledger asks and the code lacks is a gap, not hidden', () => {
   const open = map.gaps.filter((g) => g.requirement)
     .map((g) => g.requirement);
   for (const id of ['signup-service', 'host-grant', 'host-set',
-    'host-revoke', 'council-run', 'council-knowledge', 'pay-link',
+    'host-revoke', 'guide-build', 'host-guide', 'pay-link',
     'adjust-chat']) {
     assert.ok(open.includes(id), id);
   }
@@ -88,7 +88,7 @@ test('a role whose pack fails validate-pack is refused', () => {
 
 test('a step marked in code with an unproven requirement is refused', () => {
   const bad = clone(map);
-  bad.steps.find((s) => s.id === 'council').inCode = true;
+  bad.steps.find((s) => s.id === 'payment').inCode = true;
   assert.match(mapProblems(bad).join('\n'), /marked in code but/);
 });
 
@@ -165,8 +165,8 @@ test('a node, split, loop or approval is red unless every proof holds', () => {
       assert.equal(el.state === 'proven', all, el.id ?? el.from);
     }
   }
-  const council = map.graph.nodes.find((n) => n.id === 'council');
-  assert.notEqual(council.state, 'proven');
+  const pay = map.graph.nodes.find((n) => n.id === 'pay');
+  assert.notEqual(pay.state, 'proven');
   assert.ok(map.graph.edges.filter((e) => e.kind === 'loop')
     .every((e) => e.proof.length > 0));
 });

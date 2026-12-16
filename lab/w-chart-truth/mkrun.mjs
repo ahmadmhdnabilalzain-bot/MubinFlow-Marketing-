@@ -44,9 +44,9 @@ o += `
 - pictures-prompts proves the plan checker, not that agents write plans.
 - row probes are proved by tools/flow-rows.test.mjs, which asserts each row.
 - agents of client-only nodes (pay, hosting) are not read from code: red.
-- 4lp: the pack exists; seven roles on the path do not list it;
-  the council runner and core reader exist and are tested, but no flow code calls them.
-- 4mb (one-link grant, DNS set through it, revoke) is not in code yet:
-  red until w-domain-connect lands.
+- 4lp and the council: built and called by the council step (visual-flow-council);
+  seats come from a members module the caller passes; none is fixed in code.
+- 4mb: domain-connect is built and tested, but only its own command line
+  calls it; no flow code does, so it is red. Guides, client steps: no code.
 `;
 fs.writeFileSync('lab/w-chart-truth/run.md', o);

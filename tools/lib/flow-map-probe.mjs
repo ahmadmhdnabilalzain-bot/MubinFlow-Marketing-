@@ -57,9 +57,36 @@ export const NOT_CARRIED = 'roles on the path do not list it: ';
 export const isUnwired = (why) => why.endsWith(UNWIRED)
   || why.includes(NOT_CARRIED);
 
+const pkgOf = (f) => /^packages\/[^/]+/.exec(f)?.[0] ?? null;
+const isRoot = (f) => f.startsWith('tools/') || f.startsWith('apps/');
+
+/** Is code of this package reached from the flow? Some source outside
+ * the package names it (by package name or folder) and is itself
+ * reached: a tool or an app, or code of a package that is. A tool
+ * written only to run one package is not the flow. */
+function consumed(root, files, pkg, seen = new Set()) {
+  if (seen.has(pkg)) return false;
+  seen.add(pkg);
+  const pj = read(root, `${pkg}/package.json`);
+  const name = pj ? JSON.parse(pj).name : null;
+  const wrapper = `tools/${path.basename(pkg)}.mjs`;
+  return files.some((f) => {
+    if (f.startsWith(`${pkg}/`) || f === wrapper) return false;
+    const t = read(root, f) ?? '';
+    if (!((name && t.includes(`"${name}"`)) || t.includes(`${pkg}/`))) {
+      return false;
+    }
+    return isRoot(f) || consumed(root, files, pkgOf(f), seen);
+  });
+}
+
+const reached = (root, files, f) => isRoot(f)
+  || consumed(root, files, pkgOf(f));
+
 export function usedBy(root, p) {
+  // a tool's own command line is not the flow calling it
   const files = sources(root).filter((f) => !f.startsWith(
-    'tools/lib/flow-'));
+    'tools/lib/flow-') && !/(^|\/)cli\.(ts|mjs)$/.test(f));
   // a name re-exported under another (`fn as alias`) is used by the alias
   const alias = new RegExp(`\\b${esc(p.fn)}\\s+as\\s+(\\w+)`, 'g');
   const names = [p.fn, ...files.flatMap((f) => [...(read(root, f) ?? '')
@@ -67,12 +94,13 @@ export function usedBy(root, p) {
   const w = new RegExp(`\\b(${names.map(esc).join('|')})\\b`);
   const hit = (f) => codeLines(read(root, f) ?? '').filter((l) =>
     w.test(l)).length;
-  const others = files.filter((f) => f !== p.file && hit(f) > 0);
+  const others = files.filter((f) => f !== p.file && hit(f) > 0
+    && reached(root, files, f));
   if (others.length > 0 || hit(p.file) < 2) return others;
-  // used inside its own file: counts when another file imports it
+  // used inside its own file: counts when another reached file imports it
   const base = path.basename(p.file).replace(/\.[^.]+$/, '');
   return files.filter((f) => f !== p.file
-    && (read(root, f) ?? '').includes(`/${base}`));
+    && (read(root, f) ?? '').includes(`/${base}`) && reached(root, files, f));
 }
 
 /** What a probe names, for words: the file and name or row key. */

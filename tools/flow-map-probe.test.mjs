@@ -84,6 +84,24 @@ test('built and tested but called by nothing is a gap, not a pass', () => {
   assert.deepEqual(probeProblems(tree(GOOD, USES), probe, {}), []);
 });
 
+function pkgTree(withUser) {
+  const root = tree(GOOD, USES, false);
+  const pkg = path.join(root, 'packages/lib-a');
+  fs.mkdirSync(path.join(pkg, 'src'), { recursive: true });
+  fs.writeFileSync(path.join(pkg, 'package.json'),
+    JSON.stringify({ name: '@x/lib-a' }));
+  fs.writeFileSync(path.join(pkg, 'src/caller.ts'), CALLER);
+  if (withUser) fs.writeFileSync(path.join(root, 'tools/use.mjs'),
+    'import "@x/lib-a";\n');
+  return root;
+}
+
+test('a package no flow code reaches does not make a function wired', () => {
+  assert.match(probeProblems(pkgTree(false), probe, {})[0],
+    /no code of the flow/);
+  assert.deepEqual(probeProblems(pkgTree(true), probe, {}), []);
+});
+
 test('exports are found in lists, types and consts', () => {
   assert.ok(exportsName('export const A = 1;', 'A'));
   assert.ok(exportsName('export { x as B, C };', 'C'));

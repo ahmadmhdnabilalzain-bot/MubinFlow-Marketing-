@@ -96,6 +96,9 @@ export const MarketingIntakeChatState = z.strictObject({
   uploads: z.array(MarketingIntakeUpload).max(40),
   /** Whether the client has a brand; absent until the agent records it. */
   brandSource: MarketingBrandSource.optional(),
+  /** On an upgrade, the client said in the chat it has no logo; needed
+   * for brand `none`, beside the survey finding none (LEDGER 4lx). */
+  noLogoConfirmedAt: Timestamp.optional(),
   study: MarketingWebsiteStudy.nullable(),
   /** The latest review of the brief, if any. */
   review: MarketingIntakeReview.optional(),
@@ -126,6 +129,7 @@ export const MarketingSignedIntake = z.strictObject({
   brief: z.record(marketingData(60), marketingData(2000)),
   uploads: z.array(MarketingIntakeUpload),
   brandSource: MarketingBrandSource,
+  noLogoConfirmedAt: Timestamp.optional(),
   websiteStudy: MarketingWebsiteStudy.nullable(),
   review: MarketingIntakeReview.extend({ enough: z.literal(true) }),
   transcript: z.strictObject({
