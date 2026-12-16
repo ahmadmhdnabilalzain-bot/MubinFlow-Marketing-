@@ -6340,3 +6340,35 @@ The owner's words are in
   test fails when the chart and the code differ. The knowledge proof
   is a live run in which each agent on the path answers from its own
   pack, with the files it read recorded.
+
+### 4lo. Pay after the pick; build, adjust, then deploy live (owner, 16 Dec)
+
+- **Owner**: after the pictures the order is: the client selects one
+  picture; the client chooses static, 3D or animated; the client
+  pays; only then is the website built. During the build we ask where
+  the site is hosted (Cloudflare, a UAE registrar, GoDaddy or other)
+  and find a way to connect and host it there. The client asks for
+  minor adjustments in the chat; the agent fixes them. When the final
+  version is agreed we deploy it live: we do not only hand over files.
+- **Lead's reading**: the client's pick is binding (it chooses the
+  design), not advisory; the creative director still gates which
+  pictures reach the client. Payment gates the build, not the start
+  of the job. 4lm and 4lo must hold in code (4lc): each step is a
+  gate that refuses a skip, with a test.
+
+### 4lp. Every council member carries the full website knowledge (owner, 16 Dec)
+
+- **Owner**: whoever brainstorms or drafts must have the knowledge,
+  the do's and don'ts and the website guidelines the owner sent, not
+  one agent only; all our knowledge must be fully reachable, and the
+  agents must use it smartly.
+- **Found by the lead**: the master web guide (4jg, 4jh) binds only
+  the web-developer pack; the creative director's agent file does not
+  list it, and a member on another vendor gets no pack at all.
+- **Decided by the lead**: one shared website knowledge pack (the
+  master guide, avoid lists, minimum bar, premium-site checklist,
+  concept lessons, the owner's benchmark) is listed for every role on
+  the website path, and the council gives every member, on any
+  vendor, the same core: the full do's-and-don'ts list always, plus
+  the sections that match the job's sector and stage, chosen by code.
+  A member whose run shows no core read is refused (test).
