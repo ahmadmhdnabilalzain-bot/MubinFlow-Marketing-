@@ -114,3 +114,6 @@ AssertionError: aioNote: expected 'الدخول في الملخصات التي �
 fault removed:
       Tests  23 passed (23)
 ```
+
+## 4lg: priced item keeps the old name
+fault: org/prices.json seo-geo name set back to "SEO and GEO": `not ok 19 - 4lg: the priced search item carries the five-part name`; fault removed: tools tests pass 1911, fail 0.

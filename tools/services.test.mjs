@@ -198,3 +198,11 @@ test('4lg: the search service names all five parts in both languages', () => {
   }
   for (const part of FIVE) assert.ok(CONTRACT.includes(`${part}:`), part);
 });
+
+test('4lg: the priced search item carries the five-part name', () => {
+  const prices = JSON.parse(fs.readFileSync('org/prices.json', 'utf8'));
+  const item = prices.items.find((x) => x.id === 'seo-geo');
+  const svc = DATA.services.find((x) => x.id === 'search-optimisation');
+  assert.equal(item.name, svc.name);
+  assert.equal(item.price, 1500);
+});
