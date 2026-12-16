@@ -14,12 +14,13 @@ describe("website-concept", () => {
     expect(r.success ? [] : r.error.issues).toEqual([]);
   });
   it.each([
-    ["a missing big idea", "body.theIdea.bigIdea", undefined],
+    ["a missing big idea", "body.theIdea.bigIdea", undefined, undefined],
     ["a colour that is not HEX", "body.lookAndMotion.colourUse.0.hex",
-      "brown"],
+      "brown", undefined],
     ["a page language that is not listed", "body.pageMap.0.languages",
       ["fr"], "body.pageMap.0.languages.0"],
-  ])("rejects %s, at its path", (_n, p, value, at) => {
+  ] as [string, string, string | string[] | undefined,
+    string | undefined][])("rejects %s, at its path", (_n, p, value, at) => {
     expect(path(p, value)).toBe(at ?? p);
   });
 });
