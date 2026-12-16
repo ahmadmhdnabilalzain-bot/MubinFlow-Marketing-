@@ -1,6 +1,9 @@
 // The Higgsfield tool adapters against a scripted provider. No live
 // call, no key, no paid generation.
 import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { HF_ADAPTER_CONNECTOR_NAMES } from "../src/hf-tool-index";
 import {
   estimateHfTool, GENJUTSU_MOTION, GENJUTSU_RESTYLE, GENJUTSU_SWAP,
   HF_CONNECTOR_ONLY, HF_TOOLS, isConnectorOnly, listRestylePresets,
@@ -117,5 +120,38 @@ describe("the tool index", () => {
       .toBe(false);
     const ids = HF_CONNECTOR_ONLY.map((t) => t.name);
     expect(new Set(ids).size).toBe(ids.length);
+  });
+});
+
+// 4dh: every tool the study lists is in the index, as an adapter or as
+// connector only. Names are the backticked ones in the study's section
+// on editing and finishing tools; not tools: a wildcard, the generic
+// generation call, and a model.
+const NOT_TOOLS = new Set(["editing_room_*", "generate_video",
+  "nano_banana_2_relight"]);
+const listed = (md: string) => {
+  const a = md.indexOf("## Editing and finishing tools");
+  const b = md.indexOf("## Quality against what we build");
+  return [...new Set([...md.slice(a, b).matchAll(/`([a-z][a-z0-9_*]*)`/g)]
+    .map((m) => m[1] as string))].filter((n) => !NOT_TOOLS.has(n));
+};
+const covered = (n: string) => n in HF_ADAPTER_CONNECTOR_NAMES
+  || isConnectorOnly(n);
+const STUDY = join(__dirname, "../../../docs/benchmarks/higgsfield-tools.md");
+
+describe("the index covers every Higgsfield tool listed (4dh)", () => {
+  it("names each tool of the study", () => {
+    const names = listed(readFileSync(STUDY, "utf8"));
+    expect(names.length).toBeGreaterThan(15);
+    expect(names.filter((n) => !covered(n))).toEqual([]);
+  });
+  it("finds a tool the index lacks", () => {
+    const md = "## Editing and finishing tools\n`brand_new_tool` `reframe`\n"
+      + "## Quality against what we build";
+    expect(listed(md).filter((n) => !covered(n))).toEqual(["brand_new_tool"]);
+  });
+  it("maps each adapter's connector name to a real adapter", () => {
+    for (const a of Object.values(HF_ADAPTER_CONNECTOR_NAMES))
+      expect(Object.keys(HF_TOOLS)).toContain(a);
   });
 });

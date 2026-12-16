@@ -1,0 +1,11 @@
+node --import tsx ../../lab/gaps/U17/live.ts   (2026-12-16, packages/reader-panel)
+{
+ "clear": false,
+ "verdict": "stop",
+ "why": "Picture 1 has visible faults: garbled, warped micro-text under \"VERIFIED\" on the WPS·SIF card, smeared small text on the PAYROLL and HR & PEOPLE cards, and muddled glass edges. Picture 2 looks clean at normal size, but both pictures must be fault-free for `clear`.",
+ "model": "claude-sonnet-5-5",
+ "at": "2026-12-16T19:12:22.914Z",
+ "costMicros": 24259
+}
+Pictures: docs/references/owner-heroes/owner-1.jpg and owner-2.jpg
+(existing files; no media made; the reader is a model call, 0.024 USD).

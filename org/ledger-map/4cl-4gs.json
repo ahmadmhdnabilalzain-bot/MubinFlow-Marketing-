@@ -217,12 +217,11 @@
   {
     "id": "4dh",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
       "packages/media-gen/tests/hf-tool.test.ts",
       "packages/media-gen/src/hf-tool-index.ts"
-    ],
-    "fix": "test index covers tools"
+    ]
   },
   {
     "id": "4di",
@@ -285,13 +284,12 @@
   {
     "id": "4do",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
+      "tools/media-proofs.test.mjs",
       "packages/media-gen/src/hf-tool-index.ts",
-      "packages/media-gen/tests/hf-tool.test.ts",
       "skills/generation-specialist/library/m9/tools-outside-the-route.md"
-    ],
-    "fix": "drop Topaz study file"
+    ]
   },
   {
     "id": "4dp",
