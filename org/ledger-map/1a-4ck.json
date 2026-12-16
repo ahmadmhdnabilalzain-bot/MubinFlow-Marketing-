@@ -669,12 +669,14 @@
    "grade": "partial",
    "evidence": [
     "packages/contract/src/marketing-art-review-decision-release.ts",
-    "packages/contract/tests/marketing-art-review-decision.test.ts"
+    "packages/contract/tests/marketing-art-review-decision.test.ts",
+    "tools/lib/practical-tests.mjs",
+    "tools/practical-tests.test.mjs"
    ],
    "fix": [
-    "Pass marks 85 and 90 and the critical failures are in the",
-    "schema. The six practical tests are process only: record",
-    "each as a dated run file and check it."
+    "Gate built, runs pending: a release is refused until each of",
+    "the six practical tests (lab/practical-tests/manifest.json)",
+    "has a dated run file. No run has been made yet."
    ]
   },
   {
@@ -746,17 +748,15 @@
    "id": "4ad",
    "title": "The studio inside the product, and top five",
    "class": "rule",
-   "grade": "partial",
+   "grade": "enforced",
    "evidence": [
     "packages/site-workspace/tests/allowlist.test.ts",
     "tools/check-external-skills.test.mjs",
-    "packages/studio/tests/families.test.ts"
+    "packages/studio/tests/families.test.ts",
+    "packages/contract/src/marketing-art-review-decision-release.ts",
+    "packages/contract/tests/marketing-art-review-decision.test.ts"
    ],
-   "fix": [
-    "Pinned installs and the studio library are tested. 'Top five",
-    "of the field' is judged only by people: require a comparison",
-    "record naming five references in the review decision."
-   ]
+   "fix": []
   },
   {
    "id": "4ae",

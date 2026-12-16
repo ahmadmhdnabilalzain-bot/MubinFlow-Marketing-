@@ -31,10 +31,20 @@ const AreaScore = z.strictObject({
   ]),
 });
 
-/** The release scorecard: ten areas, what was not scored, the total. */
+const Reference = z.strictObject({
+  company: text(1, 160),
+  comparison: marketingProse(400),
+});
+
+/** LEDGER 4ad: the top five of the field a piece is set beside. */
+export const MARKETING_REFERENCE_COUNT = 5;
+
+/** The release scorecard: ten areas, the five references (4ad), what
+ * was not scored, the total. */
 export const MarketingReleaseScorecard = marketingOptionalSection({
   passMark: z.union([z.literal(85), z.literal(90)]),
   areas: marketingTable(AreaScore),
+  references: marketingTable(Reference, { min: 5, max: 5 }),
   feedersNotScored: z.array(text(1, 300)),
   total: z.number().min(0).max(100),
 });
@@ -100,6 +110,12 @@ function checkScorecard(b: Rec, ctx: Ctx, signs: boolean) {
         "points do not pass the weight");
     }
   });
+  const refs = new Set(s.references.map((r) => r.company.trim()
+    .toLowerCase()));
+  if (refs.size !== MARKETING_REFERENCE_COUNT) {
+    fail(ctx, ["releaseScorecard", "references"],
+      "the comparison names five distinct reference companies");
+  }
   const sum = s.areas.reduce((n, a) =>
     n + (typeof a.points === "number" ? a.points : 0), 0);
   if (Math.abs(sum - s.total) > 0.05) {
