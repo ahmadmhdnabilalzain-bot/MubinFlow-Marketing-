@@ -1,6 +1,9 @@
 import { getTranslations } from "next-intl/server";
 import { Button } from "../../../components/ui/button";
 import { Card } from "../../../components/ui/card";
+import { OrderMargins } from "../../../components/operator/order-margins";
+import { Refusal } from "../../../components/refusal";
+import { orderMarginsView } from "../../../server/data/order-margin";
 import { requireOperator } from "../../../server/seat";
 import { signupWorld } from "../../../server/signup";
 import { markPaid } from "./actions";
@@ -9,13 +12,14 @@ import { pageTitle } from "../../../lib/page-title";
 export const generateMetadata = pageTitle("operatorOrders");
 
 export default async function Orders() {
-  await requireOperator();
+  const seat = await requireOperator();
   const w = await signupWorld();
   const t = await getTranslations("signup.operator");
   const ids = await w.book.clientIds();
   const orders = (await Promise.all(ids.map((c) => w.book.orders(c))))
     .flat();
   const fee = await w.studyFee();
+  const margins = await orderMarginsView(seat, w.book, w.fromFils);
   return <div className="rise">
     <h1 className="text-2xl font-semibold tracking-tight">{t("title")}</h1>
     <p className="mt-1 text-ink-2">{t("lead")}</p>
@@ -41,5 +45,7 @@ export default async function Orders() {
           <Button size="sm" variant="outline">{t("markPaid")}</Button>
         </form> : null}</Card>)}
     </div>
+    {margins.ok ? <OrderMargins view={margins.value} />
+      : <Refusal code={margins.code} message={margins.message} />}
   </div>;
 }

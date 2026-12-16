@@ -6,13 +6,14 @@
 // five differ. Build rules are not checked here: they belong to the
 // review of the chosen design and its pictures (conceptPictureProblems).
 import { breadthProblems, wholeDesignProblems } from './concept-breadth.mjs';
-import { factProblems, suiteProblems } from './concept-facts.mjs';
+import { brandProblems, factProblems, suiteProblems }
+  from './concept-facts.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 export const WRITTEN_MIN = 8;
 const COUNT = 5;
 
-function approvedProblems(c, comments, job) {
+function approvedProblems(c, comments, job, kept) {
   const at = `concept ${c.id}`;
   const out = [];
   if (c.fit !== 'fit') out.push(`${at}: approved but not fit`);
@@ -20,7 +21,8 @@ function approvedProblems(c, comments, job) {
     if (m.status === 'open') out.push(`${at}: a comment is unanswered`);
     else if (!m.answer) out.push(`${at}: a comment has no answer`);
   }
-  out.push(...wholeDesignProblems(c), ...factProblems(c));
+  out.push(...wholeDesignProblems(c), ...factProblems(c),
+    ...brandProblems(c, kept));
   // Our own site shows MubinFlow's suite as the site has it; another
   // business shows more than one of its own products (the schema).
   if (job === 'agency-only') out.push(...suiteProblems(c));
@@ -32,7 +34,8 @@ function approvedProblems(c, comments, job) {
 
 /** Why the concepts of a document do not hold; [] when they do.
  * `whole`: the set is complete (awaiting the go, or signed off). */
-export function conceptLoopProblems(body, { whole = true, job } = {}) {
+export function conceptLoopProblems(body, { whole = true, job, brand }
+  = {}) {
   const all = list(body?.landingConcepts);
   const comments = list(body?.conceptComments);
   const approved = all.filter((c) => c.status === 'approved');
@@ -43,7 +46,9 @@ export function conceptLoopProblems(body, { whole = true, job } = {}) {
   if (whole && approved.length !== COUNT) {
     out.push(`concepts: ${approved.length} approved, ${COUNT} needed`);
   }
-  for (const c of approved) out.push(...approvedProblems(c, comments, job));
+  for (const c of approved) {
+    out.push(...approvedProblems(c, comments, job, brand));
+  }
   out.push(...breadthProblems(approved));
   return whole ? out : out.filter((p) => !/strategy statements/.test(p));
 }

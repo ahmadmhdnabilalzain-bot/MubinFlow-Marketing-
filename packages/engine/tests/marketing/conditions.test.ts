@@ -84,7 +84,8 @@ describe("marketingConditions", () => {
     const all = held({ inScope: [...MarketingServiceId.options],
       planIds: [...planned, "made-up"], declared: [...declared, "x"],
       clientFacts: ["client-writes-arabic", "came-by-proposal",
-        "site-is-upgrade", "motion-is-moving", "made-up"] });
+        "site-is-upgrade", "motion-is-moving", "brand-is-existing",
+        "brand-is-none", "brand-guidelines-ordered", "made-up"] });
     const routeOnly = [...MARKETING_CONDITIONS].filter(([, r]) =>
       Array.isArray(r) && r.every((x) => ["logo-identity", "standalone"]
         .includes(x))).map(([id]) => id);

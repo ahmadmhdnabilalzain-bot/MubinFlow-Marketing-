@@ -14,7 +14,10 @@ export type PayLine = { description: string; quantity: number;
   unit: Fils };
 
 export type CheckoutInput = {
-  client: string; period: string; email: string;
+  client: string; email: string;
+  /** The id of the order paid (LEDGER 4lt); a monthly plan is one
+   * order per month. Providers carry it as their "period". */
+  period: string;
   /** One key for one period: a repeat makes no second page. */
   idempotencyKey: string; amount: Fils; lines: PayLine[];
   successUrl: string; cancelUrl: string;

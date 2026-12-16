@@ -10,6 +10,8 @@ import { z } from "zod";
 import { text } from "./primitives";
 import { marketingProse } from "./marketing-fields";
 import { MarketingStepId, marketingData } from "./marketing-product-ids";
+import { marketingConceptBrandProblems } from "./marketing-brand-source";
+import type { MarketingBrandKept } from "./marketing-brand-source";
 
 /** Five approved concepts for the landing page (LEDGER 4ku). */
 export const MARKETING_CONCEPT_COUNT = 5;
@@ -33,6 +35,8 @@ export const MarketingLandingConcept = z.strictObject({
   headline: text(1, 200),
   layout: z.array(text(1, 80)).min(3).max(20),
   palette: z.array(Hex).min(2).max(8),
+  /** The recorded logo the concept keeps (LEDGER 4lu). */
+  logo: text(1, 200).optional(),
 });
 export type MarketingLandingConcept = z.infer<typeof MarketingLandingConcept>;
 
@@ -183,7 +187,7 @@ export function checkConceptBreadth(approved: MarketingWrittenConcept[],
  * five approved. The idea stage checks no build rule. */
 export function checkConceptLoop(list: MarketingWrittenConcept[],
   comments: MarketingConceptComment[], whole: boolean, at: Path,
-  ctx: Ctx) {
+  ctx: Ctx, kept?: MarketingBrandKept) {
   if (whole && list.length < MARKETING_CONCEPTS_WRITTEN_MIN) {
     fail(ctx, at, `at least ${MARKETING_CONCEPTS_WRITTEN_MIN} concepts are `
       + `written, not ${list.length}`);
@@ -198,6 +202,14 @@ export function checkConceptLoop(list: MarketingWrittenConcept[],
   if (whole) checkFiveDistinct(approved, at, ctx);
   else checkDesignsDistinct(approved, at, ctx);
   checkConceptBreadth(approved, at, ctx, whole);
+  if (kept !== undefined) {
+    list.forEach((c, i) => {
+      if (c.status !== "approved") return;
+      for (const m of marketingConceptBrandProblems(c, kept)) {
+        fail(ctx, [...at, i, "palette"], m);
+      }
+    });
+  }
   comments.forEach((m, i) => {
     if (!list.some((c) => c.id === m.concept)) {
       fail(ctx, ["conceptComments", i, "concept"],

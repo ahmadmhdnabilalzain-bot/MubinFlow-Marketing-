@@ -14,8 +14,10 @@ import {
 } from "./common";
 import type { MarketingNeed } from "./common";
 import { MARKETING_TRIGGERED } from "./triggers";
+import type { OrderPayment } from "./pay-gate";
 import { marketingCited, marketingPayRefusal, marketingSkipRefusal }
   from "./gates-order";
+import { marketingBrandRefusal } from "./gates-brand";
 
 /** Every reason a start is refused. */
 export const MARKETING_GATE_CODES = [
@@ -26,6 +28,7 @@ export const MARKETING_GATE_CODES = [
   "needs-missing",
   "not-applicable",
   "unpaid",
+  "no-brand-source",
 ] as const;
 /** A reason a start is refused. */
 export type MarketingGateCode = (typeof MARKETING_GATE_CODES)[number];
@@ -57,8 +60,10 @@ export type MarketingStartOptions = {
    * event): a need of the same triggered cadence is met only by a
    * version carrying it. */
   key?: string;
-  /** The order is paid (the host reads it from the client's payment). */
-  paid?: boolean;
+  /** The job's order and the payment of each order (LEDGER 4lt): the
+   * host reads them from the book. */
+  order?: string;
+  orders?: readonly OrderPayment[];
   /** The job is our own site, recorded as such: payment is exempt. */
   ownSite?: boolean;
 };
@@ -99,7 +104,11 @@ export const MarketingStartOptionsShape = z.object({
   version: z.union([z.literal(1), z.literal(2)]).optional(),
   week: z.string().regex(/^\d{4}-W\d{2}$/).optional(),
   key: z.string().min(1).max(80).optional(),
-  paid: z.boolean().optional(),
+  /** The job's order (LEDGER 4lt) and the payment of each order: the
+   * build waits for its own order's payment. */
+  order: z.string().optional(),
+  orders: z.array(z.strictObject({ id: z.string(), paid: z.boolean(),
+    note: z.string().optional() })).optional(),
   ownSite: z.boolean().optional(),
 });
 
@@ -320,8 +329,8 @@ export function marketingCanStart(
   if (!row || !entry) {
     return refuse("unknown-artifact", "The artifact has no lifecycle row.");
   }
-  const { scope, period, conditions, version, week, key, paid, ownSite } =
-    o.data;
+  const { scope, period, conditions, version, week, key, order, orders,
+    ownSite } = o.data;
   const inScope = (id: MarketingArtifactId) => {
     const s = marketingServiceOf(id);
     return s !== undefined && scope.includes(s);
@@ -333,7 +342,7 @@ export function marketingCanStart(
     return refuse("not-in-product", "The product does not make this.");
   }
   return judge(row, marketingStartIndex(h.data as MarketingHave[]),
-    { period, conditions, version, week, key, paid, ownSite,
+    { period, conditions, version, week, key, order, orders, ownSite,
       consumer: row.cadence, piece: PIECE.has(artifact) }, inScope);
 }
 
@@ -362,8 +371,8 @@ export function marketingStartCheck(
       return refuse("not-in-product", "The product does not make this.");
     }
     return judge(row, index, { period: o.period, conditions: o.conditions,
-      version: o.version, week: o.week, key: o.key, paid: o.paid,
-      ownSite: o.ownSite, consumer: row.cadence,
+      version: o.version, week: o.week, key: o.key, order: o.order,
+      orders: o.orders, ownSite: o.ownSite, consumer: row.cadence,
       piece: PIECE.has(artifact) }, inScope);
   } catch {
     return refuse("invalid-input", "The start input is not valid.");
@@ -374,19 +383,24 @@ function judge(
   row: NonNullable<ReturnType<typeof marketingLifecycleRow>>,
   live: StartIndex,
   o: Ask & { conditions: readonly string[]; version?: 1 | 2 | undefined;
-    paid?: boolean | undefined; ownSite?: boolean | undefined },
+    order?: string | undefined; orders?: readonly OrderPayment[] | undefined;
+    ownSite?: boolean | undefined },
   inScope: (id: MarketingArtifactId) => boolean,
 ): MarketingStartResult {
   const skipped = marketingSkipRefusal(row, o);
   if (skipped !== null) return skipped;
-  const when = (row.needsWhen ?? []).filter((n) => inScope(n.artifact));
+  const unbranded = marketingBrandRefusal(row, o.conditions);
+  if (unbranded !== null) return unbranded;
+  const here = (n: MarketingNeed) => n.linked === true
+    || inScope(n.artifact);
+  const when = (row.needsWhen ?? []).filter(here);
   const held = (n: MarketingNeed) => n.whenId !== undefined
     && o.conditions.includes(n.whenId);
   const gates = [
     ...row.needs,
     ...(o.version === 2 ? (row.needsV2 ?? []) : []),
     ...when.filter(held),
-  ].filter((n) => inScope(n.artifact));
+  ].filter(here);
   const advice = when.filter((n) => !held(n));
   const missing = gates.flatMap((n) => unmet(n, live, o) ?? []);
   if (missing.length === 0) {

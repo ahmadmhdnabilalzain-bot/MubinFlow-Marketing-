@@ -65,13 +65,21 @@
       "needsWhen": [
         { "artifact": "assessment-website", "status": "signed-off",
           "when": "the job upgrades an existing website",
-          "whenId": "site-is-upgrade", "holdsWhen": "client" }
+          "whenId": "site-is-upgrade", "holdsWhen": "client" },
+        { "artifact": "logo-routes", "status": "signed-off",
+          "clientApproved": true, "linked": true,
+          "when": "the client has no brand, so the logo job comes first",
+          "whenId": "brand-is-none", "holdsWhen": "client" },
+        { "artifact": "brand-guidelines", "status": "signed-off",
+          "when": "the order includes a brand-guidelines document",
+          "whenId": "brand-guidelines-ordered", "holdsWhen": "client" }
       ],
       "cites": [
         { "artifact": "marketing-strategy", "status": "signed-off" },
         { "artifact": "brand-guidelines", "status": "signed-off" },
         { "artifact": "website-brief", "status": "signed-off" }
       ],
+      "needsBrandSource": true,
       "cadence": "once",
       "clientApproval": "always",
       "release": true,
@@ -80,9 +88,18 @@
     },
     "website-concept-pictures": {
       "needs": [
-        { "artifact": "website-concept", "status": "signed-off" },
-        { "artifact": "brand-guidelines", "status": "signed-off" }
+        { "artifact": "website-concept", "status": "signed-off" }
       ],
+      "needsWhen": [
+        { "artifact": "logo-routes", "status": "signed-off",
+          "clientApproved": true, "linked": true,
+          "when": "the client has no brand, so the logo job comes first",
+          "whenId": "brand-is-none", "holdsWhen": "client" },
+        { "artifact": "brand-guidelines", "status": "signed-off",
+          "when": "the order includes a brand-guidelines document",
+          "whenId": "brand-guidelines-ordered", "holdsWhen": "client" }
+      ],
+      "needsBrandSource": true,
       "cadence": "once",
       "clientApproval": "none",
       "release": false,
@@ -111,9 +128,18 @@
     },
     "website-visuals": {
       "needs": [
-        { "artifact": "website-concept-pictures", "status": "signed-off" },
-        { "artifact": "brand-guidelines", "status": "signed-off" }
+        { "artifact": "website-concept-pictures", "status": "signed-off" }
       ],
+      "needsWhen": [
+        { "artifact": "logo-routes", "status": "signed-off",
+          "clientApproved": true, "linked": true,
+          "when": "the client has no brand, so the logo job comes first",
+          "whenId": "brand-is-none", "holdsWhen": "client" },
+        { "artifact": "brand-guidelines", "status": "signed-off",
+          "when": "the order includes a brand-guidelines document",
+          "whenId": "brand-guidelines-ordered", "holdsWhen": "client" }
+      ],
+      "needsBrandSource": true,
       "cadence": "once",
       "clientApproval": "none",
       "release": false,

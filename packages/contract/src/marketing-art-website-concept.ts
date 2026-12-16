@@ -6,6 +6,7 @@ import {
   marketingTable,
 } from "./marketing-fields";
 import { marketingArtifact } from "./marketing-envelope";
+import { MarketingBrandKept } from "./marketing-brand-source";
 import { requireBuiltFrom } from "./marketing-attention-case";
 import {
   MarketingConceptComment,
@@ -74,6 +75,8 @@ export const MarketingWebsiteConceptBody = z.strictObject({
   business: Business,
   sourcesRead: marketingTable(SourceRead, { min: 3 }),
   lessonsShown: z.array(text(1, 40)).max(5),
+  /** The brand every concept keeps, from the signed intake (4lu). */
+  brand: MarketingBrandKept.optional(),
   landingConcepts: marketingTable(MarketingWrittenConcept, { min: 1 }),
   conceptComments: marketingTable(MarketingConceptComment),
   conceptReview: MarketingConceptReview,
@@ -96,7 +99,7 @@ export const MarketingWebsiteConcept = marketingArtifact(
   const whole = signed || (rv.job === "agency-only"
     && rv.awaitingGo === true);
   checkConceptLoop(doc.body.landingConcepts, doc.body.conceptComments,
-    whole, ["landingConcepts"], ctx);
+    whole, ["landingConcepts"], ctx, doc.body.brand);
   checkConceptReview(doc.body.landingConcepts, rv, signed,
     ["conceptReview"], ctx);
   if (whole && rv.job === "agency-only" && rv.bench === undefined) {
@@ -142,4 +145,4 @@ export const MARKETING_WEBSITE_CONCEPT_SECTIONS = {
 } as const;
 
 /** Body keys that hold header facts and have no `## ` heading. */
-export const MARKETING_WEBSITE_CONCEPT_HEADER = [] as const;
+export const MARKETING_WEBSITE_CONCEPT_HEADER = ["brand"] as const;
