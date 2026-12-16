@@ -87,6 +87,7 @@ Then do section B at once. Do not ask the owner anything these answer.
 - 16 Dec: owner asked to build three ideas from the repo vetting
   (4ju): `docs/briefs/w-motion-checks.md`, `w-shot-recipes.md`,
   `w-voice-retime.md`, one worker each.
+- PR #45 merged (8163f68c): GPU Blender fix and the briefs above.
 
 ### B. First task: the site build (start it now)
 
