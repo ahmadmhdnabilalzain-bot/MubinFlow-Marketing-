@@ -52,7 +52,11 @@ Then do section B at once. Do not ask the owner anything these answer.
   nothing installed; their licence traps are in
   `library/craft/licence-traps.md`.
 - Nothing GPU-side has ever run: the Runpod endpoint does not exist
-  yet. The owner creates it (section C).
+  yet. The owner creates it (section C). 16 Dec: Runpod's GraphQL
+  API (`api.runpod.io`) answers through the session proxy; it shows
+  the 60 GB volume in EU-RO-1 and no endpoint. The lead reads the new
+  endpoint's id and settings there; no one copies it by hand. The
+  browser cannot be driven from the cloud session.
 
 ### B. First task: the site build (start it now)
 
