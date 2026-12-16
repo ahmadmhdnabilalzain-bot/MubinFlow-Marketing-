@@ -770,9 +770,10 @@
     "packages/edit/tests/blender.test.ts"
    ],
    "fix": [
-    "Components are tested one by one. Nothing fails when a",
-    "finished piece lacks depth or motion blur: that waits for",
-    "the viewer."
+    "settle.test.ts holds a finish check (finishGaps) that fails",
+    "a piece without blurSamples 2+ or a camera focus and aperture.",
+    "It lives in the test only: no src gate runs it before a render,",
+    "and no shipped sample passes both. Needs a src file (lead)."
    ]
   },
   {
@@ -814,18 +815,14 @@
    "id": "4ai",
    "title": "Text over a picture: the plate is withdrawn",
    "class": "rule",
-   "grade": "partial",
+   "grade": "enforced",
    "evidence": [
     "packages/studio/tests/contrast.test.ts",
-    "packages/studio/tests/layout-check.test.ts",
+    "packages/studio/tests/layout-check.test.ts: no plate over a picture (4ai)",
     "packages/studio/src/components/lowerthird.ts",
     "packages/studio/src/components/textmask.ts"
    ],
-   "fix": [
-    "A contrast floor is measured. Components still lay a plate",
-    "(lowerthird panel, textmask plateOpacity) and nothing fails:",
-    "add a catalogue test that bans plate props over pictures."
-   ]
+   "fix": []
   },
   {
    "id": "4aj",

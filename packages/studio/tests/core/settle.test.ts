@@ -151,3 +151,41 @@ describe('bounce', () => {
     expect(() => bounceHeight({ strength: 0.5, bounces: 0 }, 0.5)).toThrow();
   });
 });
+
+// LEDGER 4ae: a finished piece carries depth of field and motion blur.
+// The check reads a composition and names what is missing.
+interface Piece {
+  render?: { blurSamples?: number };
+  camera?: { moves?: { aperture?: number; focus?: number }[] };
+}
+
+function finishGaps(piece: Piece): string[] {
+  const gaps: string[] = [];
+  if ((piece.render?.blurSamples ?? 1) < 2) {
+    gaps.push('no motion blur: set render.blurSamples to 2 or more');
+  }
+  const dof = (piece.camera?.moves ?? []).some((m) =>
+    (m.aperture ?? 0) > 0 && m.focus !== undefined);
+  if (!dof) gaps.push('no depth of field: a camera move needs focus '
+    + 'and aperture');
+  return gaps;
+}
+
+describe('the finish check: depth of field and motion blur', () => {
+  const done: Piece = { render: { blurSamples: 4 },
+    camera: { moves: [{ focus: 1.8, aperture: 8 }] } };
+
+  it('passes a piece with both', () => {
+    expect(finishGaps(done)).toEqual([]);
+  });
+
+  it('fails a piece without motion blur', () => {
+    expect(finishGaps({ ...done, render: { blurSamples: 1 } }))
+      .toEqual([expect.stringContaining('motion blur')]);
+  });
+
+  it('fails a piece without depth of field', () => {
+    expect(finishGaps({ ...done, camera: { moves: [] } }))
+      .toEqual([expect.stringContaining('depth of field')]);
+  });
+});

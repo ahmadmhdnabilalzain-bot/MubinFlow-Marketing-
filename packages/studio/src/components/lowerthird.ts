@@ -18,7 +18,7 @@ interface Props {
   outFrames: number;
 }
 
-/** Height of the plate: name, role, gap and padding, as render lays out. */
+/** Height of the card: name, role, gap and padding, as render lays out. */
 export function lowerThirdHeight(size: number, roleLang: 'en' | 'ar')
   : number {
   const role = Math.max(size * 0.7, 44) * LH[roleLang] * 1.18;
@@ -63,6 +63,7 @@ function render(pr: Props, ctx: Ctx): StudioNode[] {
     width: 'fit-content', maxWidth: w,
     transform: 'translateY(-100%)', display: 'flex',
     flexDirection: 'row', background: pr.panel,
+    borderRadius: size * 0.18,
     clipPath: clip, direction: rtl ? 'rtl' : 'ltr' } }];
 }
 
@@ -70,7 +71,7 @@ export const lowerThird = defineComponent<Props>({
   meta: {
     id: 'lower-third',
     family: 'brand',
-    purpose: 'A name and role plate that wipes in from the reading start '
+    purpose: 'A name and role card that wipes in from the reading start '
       + 'and out again, mirrored for Arabic.',
     notFor: 'A caption (use caption); more than two lines; sitting '
       + 'below the safe zone of the destination.',
@@ -86,10 +87,11 @@ export const lowerThird = defineComponent<Props>({
     p.text('role', 'The role line, in either language.'),
     p.num('size', 'Name size in pixels at the Latin scale.',
       { def: 72, min: 44, max: 160 }),
-    p.num('y', 'Where the plate bottom sits in the safe zone, 0 to 1.',
+    p.num('y', 'Where the card bottom sits in the safe zone, 0 to 1.',
       { def: 0.85, min: 0.3, max: 1 }),
     p.color('accent', 'Accent bar colour.', { def: '#e0a526' }),
-    p.color('panel', 'Plate colour.', { def: '#111418' }),
+    p.color('panel', 'Card colour: a designed card, not a plate.',
+      { def: '#111418' }),
     p.color('color', 'Text colour.', { def: '#ffffff' }),
     p.int('inFrames', 'Frames to wipe in.', { def: 14, min: 1, max: 60 }),
     p.int('outFrames', 'Frames to wipe out at the clip end; 0 to stay.',
