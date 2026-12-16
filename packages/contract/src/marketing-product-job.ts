@@ -147,6 +147,31 @@ export const MarketingStepRecord = z.strictObject({
   returns: z.number().int().min(0),
   decidedBy: z.enum(["signer", "signer-lead", "owner"]).nullable(),
   done: z.boolean(),
+  /** The business read the agent worked from (LEDGER 4jz). */
+  businessRead: z.strictObject({
+    file: text(1, 200),
+    version: z.number().int().min(1),
+    writtenBy: text(1, 80),
+    signedBy: text(1, 80),
+  }).optional(),
+  /** A recommendation and the agent that gave it, never the lead
+   * (LEDGER 4ka). */
+  recommendation: text(1, 400).optional(),
+  recommendedBy: text(1, 80).optional(),
+  /** The gemini-review file behind a creative judgement (LEDGER 4kc). */
+  judgement: z.enum(["route", "picture", "render", "film", "sound",
+    "web"]).optional(),
+  reviewFile: text(1, 200).optional(),
+  /** Patch rounds, and the flag once there are more than two (4it). */
+  patches: z.array(z.strictObject({ round: z.number().int().min(1),
+    what: text(1, 300) })).max(20).optional(),
+  patchFlagged: z.boolean().optional(),
+  /** Questions sent to the owner, and those refused as a copy or
+   * design choice (LEDGER 4ik). */
+  ownerQuestions: z.array(z.strictObject({ text: text(1, 300),
+    kind: text(1, 40) })).max(20).optional(),
+  flaggedQuestions: z.array(z.strictObject({ text: text(1, 300),
+    kind: text(1, 40) })).max(20).optional(),
 }).superRefine((r, ctx) => {
   const blocking = r.points.some((p) => p.kind === "blocking"
     && p.status !== "closed");

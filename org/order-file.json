@@ -32,5 +32,13 @@
   "grows-with": "signed-steps",
   "captures": "node --import tsx tools/capture.mjs <url> --out <dir>",
   "readBy": "every producer and every reviewer, before work",
-  "recordedAs": "orderFileVersion in each step record"
+  "recordedAs": "orderFileVersion in each step record",
+  "startsOnlyWith": [
+    "orderFileVersion in the step record, not older",
+    "than the order's version (4kh)"
+  ],
+  "businessReadSigned": [
+    "no production artifact without a signed,",
+    "current business read (4jz)"
+  ]
 }

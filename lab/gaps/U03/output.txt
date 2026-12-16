@@ -1,0 +1,25 @@
+## 1. no order file version
+REFUSED website-concept: no order file version in its record; it does not start
+
+## 2. a stale order file (v2, the order is at v3)
+REFUSED website-concept: read order file v2, the order is at v3; it does not start
+
+## 3. no signed business read
+REFUSED website-concept: no business read; no work
+
+## 4. no gemini-review file
+REFUSED website-concept: the judgement has no gemini-review file
+
+## 5. the lead named as the recommender
+REFUSED website-concept: the recommendation is by lead, not an agent of the roster
+
+## 6. a third patch, unflagged
+REFUSED website-concept: patch 3 is past 2 and the step is not flagged
+
+## 7. the owner asked to choose a tagline
+REFUSED owner question refused, a copy or design choice (the creative director decides): Which tagline do you prefer?
+
+## 8. signed: order file v3, signed read, gemini review
+RECORDED website-concept review by creative-director (order file v3)
+
+filed 1 record(s): lab/gaps/U03/jobs/internal/INT-u03-flow-gates/records.json

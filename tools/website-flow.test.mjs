@@ -12,7 +12,15 @@ import {
   citeProblems, openPoints, selfSignProblems, CHAIN, conceptReviewProblems,
   conceptFingerprint, pickProblems,
 } from './lib/step-loop.mjs';
-import { refusals } from './visual-flow.mjs';
+import { refusals as flowRefusals } from './visual-flow.mjs';
+
+// The gates of LEDGER 4kh, 4jz, 4kc hold in these orders and records, so
+// each test shows the rule it is about (the gates have their own tests).
+const GATED = { orderVersion: 1, businessRead: { file: 'b.md', version: 1,
+  writtenBy: 'strategist', signedBy: 'creative-director' } };
+const refusals = (order, rec, ...rest) => flowRefusals({ ...GATED, ...order },
+  { orderFileVersion: 1, reviewFile: 'lab/gaps/U03/review.md', ...rec },
+  ...rest);
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => JSON.parse(fs.readFileSync(path.join(root, p), 'utf8'));

@@ -391,12 +391,15 @@
   {
     "id": "4ik",
     "class": "rule",
-    "grade": "text only",
+    "grade": "enforced",
     "evidence": [
-      "tools/lib/build-role.mjs",
-      "tools/build-agents.test.mjs"
+      "tools/lib/business-read.mjs",
+      "tools/visual-flow.mjs",
+      "tools/flow-gates.test.mjs",
+      "lab/gaps/U03/proofs.md",
+      "lab/gaps/U03/output.txt"
     ],
-    "fix": "Flag an owner-choice question in a step record"
+    "fix": []
   },
   {
     "id": "4il",
@@ -485,9 +488,15 @@
   {
     "id": "4it",
     "class": "rule",
-    "grade": "text only",
-    "evidence": [],
-    "fix": "Log patch rounds in the step record; flag past two"
+    "grade": "enforced",
+    "evidence": [
+      "tools/lib/step-gates.mjs",
+      "tools/visual-flow.mjs",
+      "tools/flow-gates.test.mjs",
+      "lab/gaps/U03/proofs.md",
+      "lab/gaps/U03/output.txt"
+    ],
+    "fix": []
   },
   {
     "id": "4iu",
@@ -772,19 +781,28 @@
   {
     "id": "4jz",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
       "tools/lib/business-read.mjs",
-      "tools/validate-pack.test.mjs"
+      "tools/visual-flow.mjs",
+      "tools/flow-gates.test.mjs",
+      "lab/gaps/U03/proofs.md",
+      "lab/gaps/U03/output.txt"
     ],
-    "fix": "Need a signed business-read before any production artifact"
+    "fix": []
   },
   {
     "id": "4ka",
     "class": "rule",
-    "grade": "text only",
-    "evidence": [],
-    "fix": "Step record field: recommended by (agent id)"
+    "grade": "enforced",
+    "evidence": [
+      "tools/lib/step-gates.mjs",
+      "tools/visual-flow.mjs",
+      "tools/flow-gates.test.mjs",
+      "lab/gaps/U03/proofs.md",
+      "lab/gaps/U03/output.txt"
+    ],
+    "fix": []
   },
   {
     "id": "4kb",
@@ -796,13 +814,15 @@
   {
     "id": "4kc",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
-      "packages/media-gen/src/gemini-review.ts",
       "tools/gemini-review.mjs",
-      "tools/gemini-review.test.mjs"
+      "tools/visual-flow.mjs",
+      "tools/flow-gates.test.mjs",
+      "lab/gaps/U03/proofs.md",
+      "lab/gaps/U03/output.txt"
     ],
-    "fix": "Step record: a judgement needs a gemini-review file"
+    "fix": []
   },
   {
     "id": "4kd",
@@ -846,13 +866,16 @@
   {
     "id": "4kh",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
-      "org/order-file.json",
-      "tools/lib/step-loop.mjs",
-      "packages/contract/src/marketing-product-job.ts"
+      "tools/lib/step-gates.mjs",
+      "tools/visual-flow.mjs",
+      "org/step-record.json",
+      "tools/flow-gates.test.mjs",
+      "lab/gaps/U03/proofs.md",
+      "lab/gaps/U03/output.txt"
     ],
-    "fix": "Engine: refuse a step start with no order file version"
+    "fix": []
   },
   {
     "id": "4ki",

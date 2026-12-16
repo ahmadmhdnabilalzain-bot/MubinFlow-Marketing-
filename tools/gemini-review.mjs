@@ -212,6 +212,24 @@ export function reviewFile(r, model, usd, sent = []) {
     + `${r.thoughtTokens} thinking\nCost: USD ${usd}\n`;
 }
 
+const JUDGED = ["creative-director"];
+
+/** 4kc: a creative judgement needs a gemini-review file in its step
+ * record, made by Gemini 4 Carbon with its cost. `read(path)` gives
+ * the file's text or null. [] when it holds. */
+export function judgementProblems(rec, read) {
+  const judged = rec?.judgement ||
+    (JUDGED.includes(rec?.role) && rec?.kind !== "make");
+  if (!judged) return [];
+  const at = `${rec.artifact}: the judgement`;
+  if (!rec.reviewFile) return [`${at} has no gemini-review file`];
+  const text = read(rec.reviewFile);
+  if (text === null) return [`${at}: ${rec.reviewFile} does not exist`];
+  return /^Model: gemini-4-carbon\s*$/m.test(text) && /^Cost: USD /m
+    .test(text) ? [] : [`${at}: ${rec.reviewFile} is not a Gemini 4 `
+    + "Carbon review with its cost"];
+}
+
 async function main() {
   // Loaded here so the pure parts above run without tsx (tests).
   const { fetchHttp, geminiRelay, geminiReview } = await import(
