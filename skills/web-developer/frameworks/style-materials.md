@@ -3,6 +3,10 @@
 Use when choosing how a site will look and feel, before any layout
 exists, and again when a page looks competent but anonymous.
 
+Map: principle, 16; sources of materials, 32; type, 49; colour, 78;
+texture, 101; motion, 118; image, 141; the material sheet, 161;
+when the standard move is wrong, 197; choosing, 208.
+
 Studied pieces are named by file in the shared taste library:
 the file named in the
 [websites index](../../taste/library/websites/index.md). Open the file before
@@ -102,7 +106,7 @@ panels over nothing.
 
 - A frame is texture with a job. An arch (`factura.md`), a train
   window (`nether.md`), a gilt frame in the dark (`estheet.md`), an
-  inset rounded panel (`descycle.md`) each give depth before anything
+  inset panel (`descycle.md`, square-edged here) each give depth before anything
   moves.
 - Glass needs something rich behind it, a light edge and large text
   on it (`wf-glassmorphism.md`); it dates fast, so it goes on one
@@ -167,7 +171,19 @@ Motion: what moves and what that says; the still version
 Image: the family, how it is shot, what never appears
 Taken from: the client's product, place or buyer, per line
 Studied pieces leaned on: file, and what was taken (technique only)
+Signature moment: the one memorable thing, or "none" with the reason
+Composition: the grid, the density, the first-screen layout
+Phone: what changes at 390 px, not just what shrinks
+Performance: the weight and timing limits this sheet must keep
+Avoid: the defaults and never-list items this page will not use
 ```
+
+The signature moment must not hide the main message or break the
+budget; not every site needs one. [judgment] The moodboard that feeds
+the sheet is built per
+[brand design references](brand-design-references.md); personality
+words become behaviour through
+[brand and art direction](brand-and-art-direction.md).
 
 Worked mini-example, Rimal Roastery (fictional fixture): idea "the
 roast is today's". Type: a wide display face with one Arabic

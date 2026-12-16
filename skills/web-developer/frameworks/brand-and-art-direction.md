@@ -6,6 +6,11 @@ visual work before it goes into a build.
 
 Verified: 2026-12-10
 
+Map: who owns what, 14; guidelines to digital rules, 27; personality
+to behaviour, 53; icon brief, 74; judging visual work, 92; art
+direction outputs, 101; recognition without the logo, 113; failure
+modes, 141.
+
 ## Who owns what
 
 - The `graphic-designer` produces brand assets, iconography and the
@@ -45,6 +50,27 @@ Verified: 2026-12-10
 7. **Write the digital story of each page:** the one promise in the
    headline, the proof, the offer, the action, in that order.
 
+## Turn personality into behaviour
+
+A word like "premium" is a behaviour on the page, never a look.
+Write each brand attribute as what the page does, then check the
+page does it. [judgment]
+
+- **Precise**: a strong grid, clear data hierarchy, one typeface
+  held to a scale. Not decorative rules everywhere.
+- **Approachable**: warmer colour, plain words, friendly feedback.
+  Not cartoon icons or slang.
+- **Premium**: restraint, tactile imagery, excellent type and
+  spacing. Not black and gold or glow.
+- **Innovative**: an original interaction or data view that shows
+  capability. Not neon or random futuristic effects.
+- **Industrial**: confident structure, technical diagrams, real
+  sites, practical data. Not stock factory photos.
+
+Space without hierarchy is not premium. Pair this table with the
+[style materials](style-materials.md) sheet: the attribute is the
+reason, the material is the answer.
+
 ## Brief for icons and illustration
 
 Send the `graphic-designer` a one-page brief:
@@ -71,6 +97,37 @@ never-ship items, then bends. Direction is given as outcome plus
 constraint ("the headline must read in two seconds at 390 px"), never
 taste ("make it pop"). A brand conflict goes to the creative-director,
 not to the client directly. [judgment]
+
+## Art direction outputs
+
+When the site is sold with a brand, or the creative-director is not
+in the loop, the web-developer's art direction is written as five
+things and attached to the spec: the concept in a few sentences;
+the moodboard
+([brand design references](brand-design-references.md)); the
+rationale (why this fits this buyer); the art-direction rules (type,
+colour, imagery, motion, what never appears); and a final critique
+of the built page against all four. A direction that cannot be
+explained by fit is decoration. [judgment]
+
+## Recognition without the logo
+
+The converse of the swap test (move the logo to another client and
+nothing changes): cover the logo and name on the captured page and
+ask whether the page still reads as this client rather than as the
+category. An agent runs it, with no one asked:
+
+1. Capture the client's page and two rivals' pages with
+   `web_capture`, phone and desktop.
+2. Mask each logo and name. Describe each page from type, colour,
+   texture, image family, motion and voice alone, in one line.
+3. Pass when the client's line differs from both rivals' lines on at
+   least three of the six, and each difference is a decision recorded
+   in the material sheet. Fail when the three lines could be swapped.
+
+A pass by the agent shows distinctness on the page only. Whether real
+buyers recognise the brand is UNVERIFIED; the creative-director's
+pre-testing framework is the route if the client pays for it. [judgment]
 
 ## How this agent gets the result
 
