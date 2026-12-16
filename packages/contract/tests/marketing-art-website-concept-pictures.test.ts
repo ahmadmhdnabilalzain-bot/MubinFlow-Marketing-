@@ -63,12 +63,14 @@ describe("website-concept-pictures", () => {
     expect(run("body.ranking.4.rank", 4)).toBe("body.ranking");
   });
   it("rejects a shortlist with a picture that is not premium", () => {
-    expect(run("body.shortlist", ["drum-glow", "quoz-map"]))
+    const two = ["drum-glow", "quoz-map"];
+    const at = withPath(withPath(good, "body.shortlist", two),
+      "body.clientPick.order", two);
+    expect(firstIssuePath(MarketingWebsiteConceptPictures, at))
       .toBe("body.shortlist.1");
   });
   it("rejects a pick that is not on the director's shortlist", () => {
-    const first = ["cup-layers", "drum-glow", "bean-path", "quoz-map",
-      "sack-skyline"];
+    const first = ["cup-layers", "drum-glow", "bean-path"];
     const at = withPath(withPath(good, "body.clientPick.pick",
       "cup-layers"), "body.clientPick.order", first);
     expect(MarketingWebsiteConceptPictures.safeParse(at).success)
@@ -77,15 +79,16 @@ describe("website-concept-pictures", () => {
       { ...good.body.choice.heroCheck });
     expect(MarketingWebsiteConceptPictures.safeParse(heroed).success)
       .toBe(true);
-    expect(firstIssuePath(MarketingWebsiteConceptPictures,
-      withPath(heroed, "body.shortlist", ["drum-glow"])))
+    const narrow = withPath(withPath(heroed, "body.shortlist",
+      ["drum-glow", "bean-path"]), "body.clientPick.order",
+      ["drum-glow", "bean-path"]);
+    expect(firstIssuePath(MarketingWebsiteConceptPictures, narrow))
       .toBe("body.clientPick.pick");
   });
   it("lets the client pick past the winner, with its hero check", () => {
     const heroCheck = { ...good.body.choice.heroCheck };
     const other = withPath(good, "body.clientPick.pick", "cup-layers");
-    const order = ["cup-layers", "drum-glow", "bean-path", "quoz-map",
-      "sack-skyline"];
+    const order = ["cup-layers", "drum-glow", "bean-path"];
     const base = withPath(other, "body.clientPick.order", order);
     expect(firstIssuePath(MarketingWebsiteConceptPictures, base))
       .toBe("body.clientPick.heroCheck");
