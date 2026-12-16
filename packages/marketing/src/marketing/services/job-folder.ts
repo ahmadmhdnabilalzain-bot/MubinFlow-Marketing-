@@ -77,8 +77,9 @@ function costFile(base: string, costs: Row[]): MarketingFolderFile {
 async function jobFiles(s: MarketingStoreOps, client: string,
   base: string, job: MarketingJob): Promise<MarketingFolderFile[]> {
   const n = job.number;
-  const [orders, docs, steps, tasks, runs, reviews, tests, media, costs,
-    events] = await Promise.all(["service-order", "document", "step-record",
+  const [orders, ofiles, docs, steps, tasks, runs, reviews, tests, media, costs,
+    events] = await Promise.all(["service-order", "order-file", "document",
+    "step-record",
     "task", "agent-run", "job-review", "job-test", "media-asset",
     "cost-entry", "job-history"].map(
     (c) => rows(s, client, c as MarketingCollection, n)));
@@ -95,6 +96,9 @@ async function jobFiles(s: MarketingStoreOps, client: string,
     { path: `${base}/order-file/` },
     ...(orders!.length ? [{ path: `${base}/order-file/order.json`,
       content: json(orders) }] : []),
+    ...ofiles!.map((o) => ({
+      path: `${base}/order-file/v${o.version}/order-file.json`,
+      content: json(o) })),
     ...[...latest].map(([id, d]) => ({
       path: `${base}/order-file/${id}.json`, content: json(d) })),
     ...stepFiles(base, docs!, steps!, [...tasks!, ...runs!]),
