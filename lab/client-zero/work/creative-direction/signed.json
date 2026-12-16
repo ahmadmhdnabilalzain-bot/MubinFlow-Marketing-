@@ -1,0 +1,595 @@
+{
+ "envelope": {
+  "artifact": "creative-direction",
+  "client": "mubinflow-9491a4",
+  "version": 1,
+  "date": "2026-12-16",
+  "author": "creative-director",
+  "status": "signed-off",
+  "builtFrom": [
+   {
+    "artifact": "marketing-strategy",
+    "version": 1
+   },
+   {
+    "artifact": "brand-guidelines",
+    "version": 1
+   },
+   {
+    "artifact": "client-brief",
+    "version": 1
+   },
+   {
+    "artifact": "assessment-website",
+    "version": 1
+   },
+   {
+    "artifact": "research-dossier",
+    "version": 1
+   }
+  ],
+  "reviews": [],
+  "openItems": [
+   {
+    "item": "Product retake: approval and piece screens as 390 px and 1440 px viewport shots (no floating tab bar); the silence line on screen must say 48 hours first preview, 24 final (LEDGER 4ft), not 'the hours you set'.",
+    "owner": "web-developer",
+    "due": "2026-12-23"
+   },
+   {
+    "item": "Product retake: an Arabic-interface approval screen (mirrored, Arabic strings). Until it exists the Arabic hero cannot ship with an English screen under an Arabic headline.",
+    "owner": "web-developer",
+    "due": "2026-12-23"
+   },
+   {
+    "item": "Product retake: the order screen with the owner's packages, no AI wording, no SEO and GEO line unless open. Until then the order screen is held and no price proof is a picture.",
+    "owner": "web-developer",
+    "due": "2027-01-04"
+   },
+   {
+    "item": "Owner decides: does the app's teal or the 4if palette govern app screens (LEDGER 4ej, 4if)? Frame treatment of captured screens waits on it.",
+    "owner": "client",
+    "due": "2026-12-18"
+   },
+   {
+    "item": "Owner decides: dark leading ground (4kn) or ink and paper alternating? Proposed: dark hero, paper to read. Concepts are free on ground (4ku); the approved set is not.",
+    "owner": "client",
+    "due": "2026-12-18"
+   },
+   {
+    "item": "Owner decides: may a price table appear on the page (the strategy's added question) and may the Insurance Brokers price show (Q22)? Until then no price in a picture and none for Brokers.",
+    "owner": "client",
+    "due": "2026-12-18"
+   },
+   {
+    "item": "Owner confirms the six Insurance Brokers functions against the platform and whether real Brokers screens may be shown. Until then the slab carries the approved line only.",
+    "owner": "client",
+    "due": "2026-12-18"
+   },
+   {
+    "item": "Arabic brand sheet signed (client approval always) and the Arabic spelling of MubinFlow decided. All Arabic concept lines, captions and the Arabic silence line wait for it.",
+    "owner": "arabic-editor",
+    "due": "2026-12-23"
+   },
+   {
+    "item": "Run the first-screen test on each sketch: a cold model reader states S6 and finds Start and Book a demo (strategy test 1). Run the distinctive-asset proxy test on the first five approved assets.",
+    "owner": "creative-director",
+    "due": "2027-01-18"
+   },
+   {
+    "item": "Account-manager signs this direction; then the five-concept round (4ku) starts from it. Picture spend stays paused (4kx) until the CD approves the sketch round and the lead lifts it.",
+    "owner": "account-manager",
+    "due": "2026-12-18"
+   }
+  ],
+  "handOff": [
+   {
+    "to": "copywriter",
+    "next": "Concept words for five concepts from the six plain statements and the approved lines; Arabic held for the signed sheet. Open with the reading list in Fixed and flexible and your own restatement of S1 to S6.",
+    "by": "2026-12-23"
+   },
+   {
+    "to": "graphic-designer",
+    "next": "Five concept sketches in code from the real PNGs in screens-that-carry-the-page.md, no picture model. Score each on the gates in Look and sound. Until the phone retakes land, use the desktop card crop at its own size in a phone frame; never shrink the desktop file.",
+    "by": "2026-12-23"
+   },
+   {
+    "to": "social-media-manager",
+    "next": "Hold. No post until account ownership is proved. After the concept is approved, a share image of the lit approval screen, captioned Example, for the owned accounts.",
+    "by": "2027-01-18"
+   },
+   {
+    "to": "film-producer",
+    "next": "Hold. No film in this job. If the animation round needs a short preview, it is made in code from the real captures; no generated footage of an interface.",
+    "by": "2027-01-18"
+   }
+  ],
+  "signOff": {
+   "by": "account-manager",
+   "date": "2026-12-16"
+  }
+ },
+ "body": {
+  "summary": {
+   "territory": "The last word: the owner sees every piece first and decides",
+   "idea": "Show the real approval screen, lit and set in depth, and let it carry the page. The page proves one belief (strategy S6): you see every piece first and you decide. A piece waits; one touch approves it, or says no with a comment and a new version comes back. Light, depth and motion go around the plain real screen, never into it. Insurance Brokers gets the owner's approved line in type, with Book a demo. Loaded for this direction: sector-technology.md (technology sector: show the real product, name the job, prove it with something checkable).",
+   "audienceAction": "Start Marketing, or Book a demo for Insurance Brokers.",
+   "goal": {
+    "number": {
+     "value": 2,
+     "unit": "count"
+    },
+    "period": "live products with a way in from the page (Start; Book a demo), by 2027-03-16. AED 0.00 is no paid media authorised (strategy v1), not a ceiling; cost per result not set.",
+    "ceilingCost": "0.00"
+   },
+   "today": {
+    "value": 0,
+    "unit": "count"
+   }
+  },
+  "theProblem": {
+   "objective": "Make a cold visitor say, from the first screen alone, what MubinFlow is and what to press, so each live product has a way in: 2 of 2, today 0 of 2 (strategy v1 objectives, S1 and S6).",
+   "audience": "S2: owners and managers of UAE businesses who want their marketing made for them but want the last word; and owners and operations heads of UAE insurance brokers who keep clients, renewals and claims in sheets or several tools. Both assumed; no customer has been heard (strategy v1).",
+   "obstacle": "The first screen must tell a cold visitor what MubinFlow is and make the product believable: the page must name Marketing and Insurance Brokers and carry no HR or payroll content; no client, review or result exists to show; every concept must be made from the real product. The real screens hold colour-block pictures and an English interface, so light and depth carry the finish.",
+   "insight": "An owner who wants marketing made for them fears work going out under their name without their say (client-brief v1; copy review). The answer exists as a real screen: a piece waits, one touch approves it or says no with a comment. Benchmark read 2026-12-16: agency pages show prices and finished work; no rival page read shows a per-piece approval screen (S4, unproven); software leaders show the real interface and name the job."
+  },
+  "territoriesExplored": [
+   {
+    "name": "The last word",
+    "truth": "I want my marketing made for me, but nothing goes out under my name without my say.",
+    "tone": "Plain, level, certain; the product on show, not described.",
+    "scores": {
+     "fit": 3,
+     "distinct": 2,
+     "legs": 3,
+     "craft": 2
+    },
+    "outcome": "kept",
+    "why": "Serves S6 directly and rests on the one proof we hold: client-waiting and client-piece-returned. Distinct: a rival can say 'you approve' but cannot show this screen (unproven). Legs: first screen, a section, a share image. Craft 2: light and depth must do the lifting around the real screens."
+   },
+   {
+    "name": "One family",
+    "truth": "Eight systems for eight UAE sectors, one maker.",
+    "tone": "Calm, structural, layers of glass.",
+    "scores": {
+     "fit": 1,
+     "distinct": 1,
+     "legs": 2,
+     "craft": 3
+    },
+    "outcome": "dropped",
+    "why": "Fits the family line (S1) but two of eight exist and six are name only (4is); as the lead it makes the page about breadth, not the one belief, and nothing in it is provable. Kept only as page structure: six coming sectors named, never described. Dropped as the lead idea on gate 1."
+   },
+   {
+    "name": "Made for you",
+    "truth": "A busy owner wants finished work, not tools.",
+    "tone": "Showy: a gallery of finished posts and reels.",
+    "scores": {
+     "fit": 0,
+     "distinct": 0,
+     "legs": 2,
+     "craft": 1
+    },
+    "outcome": "dropped",
+    "why": "A gallery needs finished real pieces; none exists and the screens hold colour blocks (S5 not claimable). Any agency page can run it with a logo swap. Out on gates 1 and 2."
+   }
+  ],
+  "theIdea": {
+   "headline": "You approve every piece.",
+   "repeatingDevice": "For the approved set, not the five concepts (free in idea, light and palette, 4ku): the lit edge. In every picture and every motion one thin Mark-yellow edge of light travels to the one thing the owner touches (Approve, or Say no, with a comment) on the real screen and rests there. The screen is always whole, unaltered, in a device frame, captioned Example. Nothing else glows. The same light marks the page's two buttons, so the eye learns that light means your touch.",
+   "swapTest": "Pass, with a limit. A rival agency's logo on the first screen fails: the proof is MubinFlow's own approval screen, and no rival page read shows one (S4, unproven). Remove-the-brand test not yet run: no asset exists, so no recognition claim is made until the proxy test on the first five assets.",
+   "fixedElements": "See Fixed and flexible: the belief, S1 to S6, real unaltered screens, live-text words, two buttons."
+  },
+  "theStory": [
+   {
+    "startSecond": 0,
+    "endSecond": 3,
+    "beat": "First frame, complete with no motion (this is the poster): eyebrow, the S1 line naming the two open products, the lit approval card (version 2 with its quoted request), 'You approve every piece.' with the silence line (48 hours first preview, 24 final) beside it, then Start and Book a demo."
+   },
+   {
+    "startSecond": 3,
+    "endSecond": 8,
+    "beat": "The camera eases to the real card. The lit edge travels to Approve and rests. 'Show the blue cup, not the white one.' stays readable. Nothing is added to the screen."
+   },
+   {
+    "startSecond": 8,
+    "endSecond": 14,
+    "beat": "On scroll the card tilts away and the piece view rises (client-piece-returned, cropped): Say no, with a comment; the change box; version 1 gives way to version 2. Proves: you ask, a new version comes back."
+   },
+   {
+    "startSecond": 14,
+    "endSecond": 20,
+    "beat": "Marketing band: Start. Fixed AED prices as a live-text table only if the owner releases it, each line saying what it holds and that it does not post. No order screen until retaken."
+   },
+   {
+    "startSecond": 20,
+    "endSecond": 26,
+    "beat": "Insurance Brokers band: a glass slab carrying only the owner's approved line in live type, 'Renewals, quotations, claims.', and nothing else. No screen, no function list, no figure, no price. Book a demo."
+   },
+   {
+    "startSecond": 26,
+    "endSecond": 30,
+    "beat": "Family and maker: six panels, names and 'Coming soon' only, not clickable; made by QuotesDone Technologies, Dubai; licence line as the footer prints it. Ends on a complete still."
+   }
+  ],
+  "executionsByChannel": [
+   {
+    "assetId": "C0001-J001-H1",
+    "channel": "mubinflow.ae home, hero, English",
+    "type": "img",
+    "ratio": "16x9",
+    "language": [
+     "en"
+    ],
+    "hook": "The lit approval card (client-waiting, first card, cropped) beside 'You approve every piece.'; Example caption in frame.",
+    "callToAction": "Start (Marketing); Book a demo (Insurance Brokers)"
+   },
+   {
+    "assetId": "C0001-J001-H2",
+    "channel": "mubinflow.ae home, hero, Arabic",
+    "type": "img",
+    "ratio": "16x9",
+    "language": [
+     "ar"
+    ],
+    "hook": "Mirrored composition, words right, screen left. Headline 'كل عمل يمرّ باعتمادك.' (AR-6). Needs the Arabic-interface retake; held until then.",
+    "callToAction": "ابدأ ; طلب عرض توضيحي"
+   },
+   {
+    "assetId": "C0001-J001-H3",
+    "channel": "mubinflow.ae home, phone poster, English",
+    "type": "img",
+    "ratio": "9x16",
+    "language": [
+     "en"
+    ],
+    "hook": "Phone viewport capture of the card above the copy; Approve visible; both buttons in the first 844 px.",
+    "callToAction": "Start; Book a demo"
+   },
+   {
+    "assetId": "C0001-J001-H4",
+    "channel": "mubinflow.ae home, phone poster, Arabic",
+    "type": "img",
+    "ratio": "9x16",
+    "language": [
+     "ar"
+    ],
+    "hook": "Same, mirrored, with the Arabic-interface capture; held for the retake and the sheet.",
+    "callToAction": "ابدأ ; طلب عرض توضيحي"
+   },
+   {
+    "assetId": "C0001-J001-S1",
+    "channel": "Hero scroll sequence (animation round, 4kq)",
+    "type": "vid",
+    "ratio": "16x9",
+    "language": [
+     "en",
+     "ar"
+    ],
+    "hook": "The lit edge moves to Approve; version 1 gives way to version 2. Built in code from the real captures; no generated footage.",
+    "callToAction": "Start; Book a demo"
+   },
+   {
+    "assetId": "C0001-J001-M1",
+    "channel": "Marketing band, the change loop",
+    "type": "img",
+    "ratio": "4x5",
+    "language": [
+     "en",
+     "ar"
+    ],
+    "hook": "Piece view cropped to the change box: 'What part should we change?' and Send the change (chips and counts cropped out).",
+    "callToAction": "Start"
+   },
+   {
+    "assetId": "C0001-J001-I1",
+    "channel": "Insurance Brokers band",
+    "type": "img",
+    "ratio": "16x9",
+    "language": [
+     "en",
+     "ar"
+    ],
+    "hook": "Glass slab with only the approved line in live type: 'Renewals, quotations, claims.' No screen, no function list.",
+    "callToAction": "Book a demo"
+   },
+   {
+    "assetId": "C0001-J001-F1",
+    "channel": "Family panel, six coming sectors",
+    "type": "img",
+    "ratio": "16x9",
+    "language": [
+     "en",
+     "ar"
+    ],
+    "hook": "Six glass panels: sector name and Coming soon, nothing else.",
+    "callToAction": "None: name only, not clickable (LEDGER 4is)"
+   },
+   {
+    "assetId": "C0001-J001-SH1",
+    "channel": "Share image, link previews",
+    "type": "img",
+    "ratio": "16x9",
+    "language": [
+     "en",
+     "ar"
+    ],
+    "hook": "The lit approval card with the Example caption; designed after the concept is approved.",
+    "callToAction": "Start"
+   }
+  ],
+  "arabicAndEnglish": {
+   "howWritten": "English: short, plain, level; buttons are the verb (Start, Book a demo); prices and rules exact. Arabic: Modern Standard, no dialect (4ke), written for the page and not translated, same level register, no idiom or pun carried over; smart is ذكي. The brand name stays Latin (bdi, lang en) until the owner fixes the Arabic spelling. Western digits. No letter-spacing in Arabic, motion splits by word. Dependency: every Arabic line, caption and the Arabic silence line waits for the signed Arabic brand sheet (client approval always); until then Arabic concept words are marked held. Each Arabic line gets the model-reader check; no native-speaker read exists.",
+   "whereArabicLeads": "On the Arabic address the layout is its own: words on the right, screen on the left, eye path right to left, progress and arrows mirrored; captured screens, the wordmark and numbers are never mirrored. Which language opens first for a visitor is not known, so both pages are built together. The Arabic hero needs an Arabic-interface screen; an English screen under an Arabic headline is refused (sector-technology check 7).",
+   "lockups": "Latin wordmark only, never mirrored; 'MubinFlow - Marketing' set in brand type, not drawn; no Arabic logotype until the owner decides."
+  },
+  "lookAndSound": {
+   "imagery": "The real approval screen is the hero object: whole, unaltered, in a device frame, captioned Example, lit by a cool key with one warm Mark edge light, set in depth (layers, glass, soft shadow, a slow camera) on Ink handing over to Paper where the visitor reads. Any generated art is empty material and light with blank slabs; the real capture is placed on it in code. The owner's Gemini heroes are the finish bar, not a style (4ku).",
+   "imageryRules": [
+    {
+     "rule": "MAY SHOW: the real captured screens named in screens-that-carry-the-page.md, unaltered (crop, scale, device frame, perspective as a texture); material, light, depth, glass, shadow; the M tile; the names of the six coming sectors as live text.",
+     "reason": "Software proof is the real product (sector-technology); premium comes from around the screen, never from invented content (strategy image rules)."
+    },
+    {
+     "rule": "MAY NOT SHOW: any invented interface, row, chart, figure, name, face, logo, claim or wording on a screen or in a picture. No text drawn inside a generated picture: every word a visitor reads or clicks is live text (4kp).",
+     "reason": "Invented content invents proof (4km)."
+    },
+    {
+     "rule": "NEVER: robots, brains, circuits, binary, glowing node networks, blue-purple swooshes, floating icon cards, empty glass panels, flags, emblems, skylines, towers, logo walls, counters, testimonials, stars, team photos, generated faces or people, galleries of finished posts, grey clay primitives.",
+     "reason": "The stock look of smart software (sector-technology tells); strategy never-list; the site-v3 look is retired (4ks)."
+    },
+    {
+     "rule": "INSURANCE BROKERS: type on glass only, the owner's approved line and nothing else; no function list, no screen, no dashboard, no row, no figure, no price, no customer.",
+     "reason": "No Brokers proof exists in the repo (4is); a drawn interface would be invented proof."
+    },
+    {
+     "rule": "HELD, never on the page: operator screens, sign-in and sign-up details, payment page, empty plan, figures, questions, setup, tiers, order lines, platform list, orders, invoices with the test number.",
+     "reason": "Internal, empty, placeholder, test or overclaiming (inventory section 7); the order screen is held until retaken."
+    },
+    {
+     "rule": "LABEL: 'Example' inside the frame for the whole shot, in the viewer's language. A generated plate is an illustration; a screen on a plate is a simulation of our own product, labelled.",
+     "reason": "Honest picture rule: the viewer knows the kind of picture without the caption."
+    },
+    {
+     "rule": "The screen's Approve and Say no are pictures, never controls. The page's buttons are separate live text, styled apart, and only Start and Book a demo.",
+     "reason": "A look-alike control that does nothing is a fake; the visitor must not press the picture."
+    },
+    {
+     "rule": "Never recolour a captured screen. Frame it in Ink or Paper neutrals so the product's own teal reads as the product's, not ours.",
+     "reason": "Teal is outside the owner's palette (4if) and inside the product; the owner's choice is an open item."
+    },
+    {
+     "rule": "Crop to one job and keep the key text readable at 390 px. Colour-block pictures stay as captured and small; never swapped for invented photos.",
+     "reason": "Dense screens read as noise; the colour blocks are honest example data."
+    },
+    {
+     "rule": "JUDGE C1 Cold reader: Show only the first frame to a cold model reader with nothing else. They must say what MubinFlow is, who it is for, state S6 in their own words and point to both buttons. Fail on any miss.",
+     "reason": "Every concept must pass this test."
+    },
+    {
+     "rule": "JUDGE C2 Fit before money: Score fit, distinct, legs, craft 0 to 3 in writing; a 0 on any gate is out. No picture or build cost before this is filed (4kx).",
+     "reason": "Concepts are checked for fit as well as difference."
+    },
+    {
+     "rule": "JUDGE C3 Real screen is the hero: A named screen from the carrier list is the largest object, whole and readable at 390 px. Run sector-technology checks 1 to 7 (task, real product, phone legibility, swap, one focus, proof within a scroll, Arabic).",
+     "reason": "Beauty that hides the product has failed."
+    },
+    {
+     "rule": "JUDGE C4 Silence line beside the promise: 'You approve every piece.' and the silence line (48 hours first preview, 24 final) sit in one view. No 'hours you set'. No hint that the owner picks a window.",
+     "reason": "Strategy rule; LEDGER 4ft."
+    },
+    {
+     "rule": "JUDGE C5 Distinct on idea and composition: Pairwise: two concepts must differ on two of tension, role of the product, feeling, device, composition. Concepts that differ only in medium, colour or light merge. At least three of five are product-led.",
+     "reason": "4kx: the five concepts must differ in idea, not only in medium."
+    },
+    {
+     "rule": "JUDGE C6 Claims scan: None of: a client, review, result, ranking, superlative, compliance word, 'AI' or its Arabic, example data as a client's work, 'we post for you', 'nothing goes out without a touch', a price not released.",
+     "reason": "Strategy MUST NOT CLAIM rows."
+    },
+    {
+     "rule": "JUDGE C7 Premium, side by side: Put the sketch or picture beside the owner's heroes and a named showcase site (4iq); write 'premium' or 'not premium'. 'Not premium' returns it whatever else passes. Judge finish only after fit.",
+     "reason": "4km, 4iq."
+    },
+    {
+     "rule": "JUDGE C8 Arabic and phone: Judge the 390 px portrait first, then wide; Arabic mirrored in composition not content; the retake dependency named.",
+     "reason": "Web hero checks 2 and 3."
+    },
+    {
+     "rule": "JUDGE C9 Remove-the-brand and swap: Write both results. If a rival's logo fits, it is out.",
+     "reason": "Idea evaluation."
+    },
+    {
+     "rule": "JUDGE P1 Screen untouched: Compare the placed screen to the capture: only crop, scale, frame, perspective.",
+     "reason": "No faked screens."
+    },
+    {
+     "rule": "JUDGE P2 Nothing invented: Read every word and number in the picture. Each is on the approved list or in the capture. Any generated text fails.",
+     "reason": "4kp, 4km."
+    },
+    {
+     "rule": "JUDGE P3 Room for words, contrast measured: Mark the quiet zone first; measure text against the real pixels at the worst point on the phone crop: 4.5 to 1 body, 3 to 1 large.",
+     "reason": "Web hero checks 1 and 4."
+    },
+    {
+     "rule": "JUDGE P4 Cliche list: None of the NEVER rule appears.",
+     "reason": "Sector-technology tells."
+    },
+    {
+     "rule": "JUDGE P5 Weight and poster: A file size per crop and a still poster stated; LCP 2.5 s and CLS 0.1 on phone measured, not 'fast'.",
+     "reason": "Owner gate (4in)."
+    },
+    {
+     "rule": "JUDGE P6 Layers line up: Each moving element is its own layer made by edits on the same base (4ku).",
+     "reason": "Animation needs aligned layers."
+    },
+    {
+     "rule": "JUDGE A1 Motion shows the work: Every move shows where the owner's touch is or what changed; the screen's words are never hidden; it reads fully at rest after each move.",
+     "reason": "Brand motion principle."
+    },
+    {
+     "rule": "JUDGE A2 One move, scroll-led: One move at a time, no loop; the first frame is a complete hero; no auto motion over 5 s without a pause control.",
+     "reason": "Web hero check 5."
+    },
+    {
+     "rule": "JUDGE A3 Fallback: Reduced motion or no WebGL gives a designed still, same content (4in). WebGL is off the critical path on phone.",
+     "reason": "Weight rule."
+    },
+    {
+     "rule": "JUDGE A4 Arabic motion: Split by word, no letter-spacing, direction follows the reading direction; screens and wordmark never mirror.",
+     "reason": "Brand sheet."
+    },
+    {
+     "rule": "JUDGE A5 Silent, real textures: No sound. Screens appear only as real captures; no generated footage of an interface.",
+     "reason": "Brand sheet; honest picture."
+    }
+   ],
+   "colourUse": [
+    {
+     "name": "Ink",
+     "hex": "10151C",
+     "use": "Approved set only, not concepts: hero ground; text on Paper"
+    },
+    {
+     "name": "Paper",
+     "hex": "F4F6F8",
+     "use": "Reading ground; text on Ink; never pure white"
+    },
+    {
+     "name": "Ink 2",
+     "hex": "232B36",
+     "use": "Panels and glass slabs on Ink; never a text pair"
+    },
+    {
+     "name": "Mark",
+     "hex": "F7C948",
+     "use": "The lit edge, buttons, focus; never text on Paper"
+    },
+    {
+     "name": "On-ink 2",
+     "hex": "AEB7C4",
+     "use": "Secondary text on Ink"
+    },
+    {
+     "name": "Mark deep",
+     "hex": "7A5F06",
+     "use": "Proposed: links and alerts on Paper only"
+    },
+    {
+     "name": "Product teal",
+     "hex": "0B6E63",
+     "use": "Inside captured screens only; never recoloured or reused"
+    }
+   ],
+   "typography": "Montserrat for Latin (800 and 600 headings, 400 body) and IBM Plex Sans Arabic for Arabic (600, 400): proposed, Montserrat licence text unread. Screens keep their own face. Words stay live text.",
+   "motion": "Scroll-led, one move at a time: the camera eases to the real screen, the Mark edge light travels to Approve, version 2 replaces 1. Enter 280 ms, exit 200 ms, ease (.2,.7,.2,1). No loop. Reduced motion or no WebGL: the poster, same content.",
+   "musicOrSonicDevice": "None. The site is silent; no autoplay sound. A source is not known and none is asked for."
+  },
+  "fixedAndFlexible": {
+   "fixed": [
+    "The belief (S6) and the six plain statements S1 to S6 in work/marketing-strategy/plain-statements.md, as written. Headline 'You approve every piece.' verbatim, silence line (48 h first preview, 24 final) in the same view.",
+    "First screen order: S1 line, the approval screen, the promise with its silence line, then the two buttons. Phone 390 by 844: both buttons in view; if all cannot fit, shrink the screen crop, never the words.",
+    "Real screens only, whole, in a device frame, captioned Example, from the carrier list. The held list never appears. Retakes first where the screens file says so.",
+    "Two live products, two buttons: Start (Marketing), Book a demo (Insurance Brokers). Six coming sectors: name only, not clickable. No third button, no HR, no price for Brokers.",
+    "Words a visitor reads or clicks are live text in code, never inside a generated picture (4kp). Site wording: smart, never AI or its Arabic; no compliance, certification or regulator claim; no client, review, figure, result or superlative; British spelling; UAE only; Arabic is Modern Standard.",
+    "The owner's logo and palette; the wordmark never altered; Mark never text on Paper. Insurance Brokers: the approved line only, no function list.",
+    "MANDATORY READING for every concept writer, designer and picture maker, in order: lab/client-zero/order-file.md; work/marketing-strategy/plain-statements.md; work/product-screen-inventory.md; this direction; screens-that-carry-the-page.md.",
+    "Then read: brand-guidelines v1, client-brief v1, docs/reviews/site-v3-copy-review.md, docs/references/owner-heroes/README.md, LEDGER 4in, 4iq and 4kn to 4kx. LOOK at the carrier PNGs before writing a word.",
+    "Each return opens with S1 to S6 restated in the writer's own words and names the screen the concept builds on; a return that cannot is refused unread. A bans list alone is never a brief.",
+    "UNDERSTANDING CHECK first: each writer answers the ten questions in work/creative-direction/understanding-check.md from S1 to S6; the CD grades them against the repo sources named there; a wrong answer returns the writer.",
+    "CONCEPT ROUND (4ku, 4kx): five concepts; each first screen carries the real approval screen and the S6 line; at least three are product-led (the screen is the hero object); fit scored before any picture.",
+    "Sketch round in code, no picture model, before any picture. Picture spend stays paused until the CD approves the sketches and the lead lifts it (4kx)."
+   ],
+   "flexible": [
+    "Idea, composition, camera, scene, material, light, palette and style of each concept are free (4ku); only finish is judged against the owner's bar. The approved picture set then follows the brand colour and light rules.",
+    "How the real screen is staged: scale, angle, depth, layers, one hero crop and at most one supporting crop from the carrier list.",
+    "Which language opens first: both pages are built together.",
+    "The motion logic, set in the animation round after the pictures are approved (4kq).",
+    "Whether a price table appears and where, once released.",
+    "Tone of lines beyond the approved words: short, plain, level; the copywriter chooses; Arabic follows the signed sheet.",
+    "After approval: the picture list by use and by moving element, layers made by edits on one base (4ku)."
+   ]
+  },
+  "rightsAndCulturalRecord": {
+   "assetRights": [
+    {
+     "assetType": "Captured product screens (client-waiting, client-piece-returned)",
+     "licenceStatus": "Made by us from our own product on 16 Dec 2026 with example data (a made-up bakery). No third-party content. Never presented as a client's work."
+    },
+    {
+     "assetType": "Logo, wordmark, M tile, palette",
+     "licenceStatus": "Owner's own files, fixed by the owner (4if), in the repo. Print files not known."
+    },
+    {
+     "assetType": "Fonts: Montserrat, IBM Plex Sans Arabic",
+     "licenceStatus": "Plex is Open Font Licence in the pack. Montserrat text not read: unverified. Self-host; read both texts before files ship."
+    },
+    {
+     "assetType": "Generated plates and layers",
+     "licenceStatus": "None exist. No picture-model call in this job; spend paused (4kx). Later plates are labelled illustration."
+    },
+    {
+     "assetType": "Owner's reference heroes (owner-1 to owner-4, owner-r1)",
+     "licenceStatus": "The owner's own Gemini pictures; a finish bar only, never placed on the page."
+    },
+    {
+     "assetType": "People, faces, stock, music, client logos",
+     "licenceStatus": "None used; none pictured; no client exists to show."
+    }
+   ],
+   "expertReview": {
+    "reviewer": "arabic-editor and gulf-reader for Arabic lines, still to read; no outside or human reviewer",
+    "approvalRoute": "CD authors; account-manager signs; the CD approves concepts, pictures and animation (4kq); the owner approves what the public first sees under the brand (CLAUDE.md).",
+    "authority": "No outside authority is involved. No compliance, certification or regulator claim is made anywhere."
+   },
+   "culturalChecks": [
+    {
+     "check": "No flag, emblem, skyline, religious text or symbol, no people",
+     "reviewer": "creative-director, cultural-review checklist, maker's pass",
+     "date": "2026-12-16",
+     "outcome": "Pass on paper: none is used and the rules forbid them. Run again on every concept and picture."
+    },
+    {
+     "check": "Arabic written not translated, Modern Standard, brand name Latin, direction",
+     "reviewer": "arabic-editor and gulf-reader, to come",
+     "date": "2026-12-16",
+     "outcome": "Not done: Arabic waits for the signed sheet. No native-speaker read exists; residual risk of a dialect nuance."
+    },
+    {
+     "check": "Calendar: remove-the-month test",
+     "reviewer": "creative-director",
+     "date": "2026-12-16",
+     "outcome": "Pass: the idea has no season or date in it."
+    },
+    {
+     "check": "Escalation triggers: religion, national symbol, public figure, real-looking person",
+     "reviewer": "creative-director",
+     "date": "2026-12-16",
+     "outcome": "None touched; none to escalate."
+    }
+   ]
+  },
+  "productionAndBudget": {
+   "plan": "Concept round first (4ku): five concepts in words, then cheap sketches in code using the real PNGs and no picture model; fit gate scored before any spend; the CD approves one. Then the picture list by use and moving layer; plates from blank-slab prompts only; real screens placed in code as textures; animation previews (4kq); then the build with a designed still as fallback.",
+   "outputs": "Five concept cards and sketches; one approved concept; a picture list; layered plates; animation previews; a poster per crop.",
+   "estimate": {
+    "notKnown": "Cost in AED not priced: it waits for the approved concept. Picture spend is capped at USD 5 for the site set (4kt) and paused (4kx); the costing-analyst prices the build."
+   },
+   "options": [
+    {
+     "name": "Full: scene with depth and motion (recommended)",
+     "scope": "WebGL scene (4in) with the real screens as textures, scroll-led motion, poster first. Needs the retakes and approved plates."
+    },
+    {
+     "name": "Still: the same composition as a layered still",
+     "scope": "The reduced-motion and weak-device version; ships first; no WebGL; same words and screens."
+    }
+   ]
+  },
+  "testingPlan": {
+   "hypothesis": "A cold model reader shown only the first screen of the approved concept can state S6 and find Start and Book a demo.",
+   "variable": "The first-screen composition only (screen crop and order); words held.",
+   "primaryMetric": "Readers who state S6 and name both buttons, as a count; target: every reader in a panel whose size the marketing-strategist sets (not known).",
+   "guardrail": "Phone LCP 2.5 s and CLS 0.1 (4in); claims without proof stay at 0.",
+   "stopDate": "2027-01-18"
+  }
+ }
+}

@@ -1,0 +1,942 @@
+{
+  "body": {
+    "business": {
+      "reactionWanted": "A cold visitor says what MubinFlow is, sees the approval screen, believes they see every piece first and decide, and presses Start or Book a demo.",
+      "sector": "Technology and software: a smart marketing service and a system for insurance brokers, sold to UAE businesses",
+      "software": true
+    },
+    "conceptComments": [
+      {
+        "answer": "Done. The plate has no yellow line; the Mark edge is a code layer on the real Approve. The slab is sized to the first-card crop (about 4:5) and the screen is placed whole, not cropped further.",
+        "by": "creative-director",
+        "concept": "c1-lit-card",
+        "point": "Answer in this version: the Mark edge on Approve is a code layer placed on the real button, never drawn in the plate. The plate holds a blank slab sized to the first-card crop's aspect; the screen is placed whole, uncropped further.",
+        "status": "done"
+      },
+      {
+        "answer": "Done. None of c2, c5, c6, c10 to c13 uses an ink ground with a Mark hairline: c2, c6, c10, c12, c13 are light; c5 is blue-grey fog with no edge; c11 is graphite with no yellow. Recorded.",
+        "by": "creative-director",
+        "concept": "c1-lit-card",
+        "point": "Answer in this version: only this concept may use ink ground plus a Mark hairline. State in the record that no other approved concept shares that light device.",
+        "status": "done"
+      },
+      {
+        "answer": "Done. A large soft key at low intensity rakes the bezel and floor only. The room sits about two stops below the card, no bloom or haze across the slab face, so the bright card stays the one focus.",
+        "by": "creative-director",
+        "concept": "c1-lit-card",
+        "point": "Answer in this version: the card face is bright on a dark room. Say how the key light is balanced so the card stays the focus and the room does not wash it.",
+        "status": "done"
+      },
+      {
+        "answer": "Done. The rear sheet is gone; no earlier version is shown. Only crops of the one real screen (client-piece-returned) appear.",
+        "by": "creative-director",
+        "concept": "c2-quoted-request",
+        "point": "Honesty fault: the rear sheet is the first card, which is already version 2, so it would pass as version 1. No real version-1 screen exists. Drop the rear sheet; do not show an earlier version.",
+        "status": "done"
+      },
+      {
+        "answer": "Done. The quote band is a separate real crop floating nearest the camera, in front of the preview crop. Two or three real crops of one screen, nothing invented.",
+        "by": "creative-director",
+        "concept": "c2-quoted-request",
+        "point": "Keep the idea, change the device: lift the real quoted-request band out of the same screen as a separate real crop floating in front of the preview crop. Two real crops of one screen, nothing invented.",
+        "status": "done"
+      },
+      {
+        "answer": "Done. The right panel carries crop B ('What part should we change?' and 'Send the change'). The voice and music chips, the '1 left' counts and the silence line are cut. Example in frame.",
+        "by": "creative-director",
+        "concept": "c2-quoted-request",
+        "point": "This must show a different real crop from c1: use the 'What part should we change? / Send the change' form (crop B) with the band. Cut the voice and music chips, the 1 left counts and the silence line.",
+        "status": "done"
+      },
+      {
+        "answer": "Done by dropping it. There is no thread in the plate or in code. The device is now two or three real crops at different depths.",
+        "by": "creative-director",
+        "concept": "c2-quoted-request",
+        "point": "The light thread cannot be baked into the plate: its ends depend on where code places the crops. Make it a code layer, or drop it. Own it in this version.",
+        "status": "done"
+      },
+      {
+        "answer": "Done. Frosted glass is gone: warm-grey matt seamless studio, paper-edged panels, no caustics. What is ours: the real quote band is the sharpest, only legible element.",
+        "by": "creative-director",
+        "concept": "c2-quoted-request",
+        "point": "Frosted stacked glass in daylight sits close to the light-hero references and the stock glass-card look. Name what makes this plate ours: the real quote band must be the one legible thing.",
+        "status": "done"
+      },
+      {
+        "answer": "Accepted as a lesson. The concept is rejected and kept in the record; nothing to fix.",
+        "by": "creative-director",
+        "concept": "c3-in-tray",
+        "point": "Lesson: do not turn the product's own screen into an office object. The tray adds a cliche the screen already beats.",
+        "status": "done"
+      },
+      {
+        "answer": "Accepted as a lesson. The concept is rejected and kept in the record; nothing to fix.",
+        "by": "creative-director",
+        "concept": "c4-one-gate",
+        "point": "Lesson: a metaphor hero with no screen fails check 2 and check 6. No waiver: the page's first screen must show the real card.",
+        "status": "done"
+      },
+      {
+        "answer": "Done. No yellow hairline. The device is now a cool vertical haze and depth falloff in a blue-grey fog; separate light and world from c1.",
+        "by": "creative-director",
+        "concept": "c5-queue",
+        "point": "Drop the Mark hairline on the front slab: it is c1's device. Separate by light and world: a cool vertical haze and depth falloff only. State the changed device in this version.",
+        "status": "done"
+      },
+      {
+        "answer": "Done. Front: quoted version 2 card. Behind: plain 'Fresh from the oven' card, then the Arabic-caption card. The Arabic card is support only, never the Arabic hero; the Arabic editor reads the caption.",
+        "by": "creative-director",
+        "concept": "c5-queue",
+        "point": "Make the three cards three different real cards from the waiting screen (quoted version, plain piece, Arabic-caption piece). The Arabic card is support only; say so, and never present it as the Arabic hero.",
+        "status": "done"
+      },
+      {
+        "answer": "Done. No count, badge or heading. Rear cards are evenly lit by the haze with only a gentle falloff, not blurred so far that their text looks hidden.",
+        "by": "creative-director",
+        "concept": "c5-queue",
+        "point": "No count, badge or heading that reads as a to-do list or volume claim. Rear cards are lit softly, never blurred so far that their text is unreadable or looks hidden.",
+        "status": "done"
+      },
+      {
+        "answer": "Done. Phone: only the front card is legible. No retake exists (tab bar across card 1), so the fallback is the desktop card at its own size in a frame, nothing shrunk, until a viewport retake is filed.",
+        "by": "creative-director",
+        "concept": "c5-queue",
+        "point": "Phone: the portrait cascade shows one legible card; the others are depth only. Specify the 390 px crop, and use the retaken viewport shot once it exists, never a shrunk desktop card.",
+        "status": "done"
+      },
+      {
+        "answer": "Done. The rear two cards are cut above their Approve rows. Only the front card shows an Approve, so it reads as one picture, not three controls.",
+        "by": "creative-director",
+        "concept": "c5-queue",
+        "point": "Three Approve buttons read as one repeated picture, not three controls. Crop the rear cards above their Approve rows.",
+        "status": "done"
+      },
+      {
+        "answer": "Done. The window is sized to one whole real card (second card, with Approve). The line saying the crop must keep Approve visible is removed; Approve is always inside the window.",
+        "by": "creative-director",
+        "concept": "c6-window-in-type",
+        "point": "The window must show a screen whole, not a part. Size it to a full real crop; do not cut into the card. Remove the risk line that says the crop must keep Approve visible: it must always show it.",
+        "status": "done"
+      },
+      {
+        "answer": "Done. At 390 px the type sits above in three lines and the window runs full width below with the card at its own size, never shrunk.",
+        "by": "creative-director",
+        "concept": "c6-window-in-type",
+        "point": "Phone fails: a small window at lower right makes the card unreadable at 390 px. Specify the phone layout: type above, window full width below, the card at its own size, never shrunk.",
+        "status": "done"
+      },
+      {
+        "answer": "Done. c6 uses the plain second card of client-waiting, whole. c1 uses the first card, c5 the cascade, c2 and c11 the piece view, c10 the phone first card, c12 cards 2 and 3.",
+        "by": "creative-director",
+        "concept": "c6-window-in-type",
+        "point": "Use a different real crop from c1 and c5 (the plain second card, or crop B of the returned piece). Today six concepts show the same first-card crop; the set must show at least two screens.",
+        "status": "done"
+      },
+      {
+        "answer": "Done. Paper-stock panel, Ink type, no yellow rim. The plate adds the card stock, grain, bevel and depth of the cut. The type and the card are code.",
+        "by": "creative-director",
+        "concept": "c6-window-in-type",
+        "point": "Move to Paper ground with Ink type, no Mark rim light on the window: that separates it from c1. The plate is then a cut panel with light and grain; say what the picture model adds beyond the code.",
+        "status": "done"
+      },
+      {
+        "answer": "Done. Latin display tracking -0.04em, English only (brand-guidelines v1). Arabic: no tracking, split by word, window on the left; no Arabic headline is given here, its wording waits for the Arabic brand sheet.",
+        "by": "creative-director",
+        "concept": "c6-window-in-type",
+        "point": "Type at huge scale: Latin display tracking applies to English only, Arabic none, split by word. Give the three-line break at 390 px and the Arabic line width.",
+        "status": "done"
+      },
+      {
+        "answer": "Accepted as a lesson. The concept is rejected and kept in the record; nothing to fix.",
+        "by": "creative-director",
+        "concept": "c7-hours-ruler",
+        "point": "Lesson: do not make a concession the hero. Lead with the belief (S6); the silence rule sits beside it in live text, as the claims register says.",
+        "status": "done"
+      },
+      {
+        "answer": "Accepted as a lesson. The concept is rejected and kept in the record; nothing to fix.",
+        "by": "creative-director",
+        "concept": "c8-proof-sheet",
+        "point": "Lesson: a print-craft proof sheet for software is an agency cliche. The writer's own self-check fails checks 2 and 6; no waiver is given.",
+        "status": "done"
+      },
+      {
+        "answer": "Accepted as a lesson. The concept is rejected and kept in the record; nothing to fix.",
+        "by": "creative-director",
+        "concept": "c9-empty-frame",
+        "point": "Lesson: the first frame must be a complete hero with the product present. A bare glowing frame reads as a loading skeleton, and an empty state implies nothing is there.",
+        "status": "done"
+      },
+      {
+        "answer": "Done. Counted on the PNG: first card with heading is about 735 by 900 px. The slab is built to those pixels (4:5) and never scaled; the hero runs about 960 px, text left. Retake item: first card at a narrow viewport, size stated. Fallback: the native card.",
+        "by": "creative-director",
+        "concept": "c1-lit-card",
+        "point": "Native fit: the first card with heading is about 735 by 900 px in the capture, taller than a 16:9 hero. Recapture the first card at a narrow viewport so it fits the slab at its own pixels; state the size. Never scale it down.",
+        "status": "done"
+      },
+      {
+        "answer": "Done. No depth-of-field blur on any panel. Depth by size and soft shadow only; every panel is sharp edge to edge, and Approve and Say no on the preview stay sharp.",
+        "by": "creative-director",
+        "concept": "c2-quoted-request",
+        "point": "No depth-of-field blur on any panel that carries a screen: a blurred edge round a sharp screen looks fake. Depth by shadow and size only. Approve and Say no on the preview stay sharp.",
+        "status": "done"
+      },
+      {
+        "answer": "Done. The band crop is taken with the real 'Version 2' and 'New version' tags above it, one contiguous region of the same screen, so the request and its answer read without a caption.",
+        "by": "creative-director",
+        "concept": "c2-quoted-request",
+        "point": "Show the real 'Version 2 / New version' tags with the quote band (same screen, real crop), so the request-and-answer reads without explanation.",
+        "status": "done"
+      },
+      {
+        "answer": "Done. Each crop is placed at its own pixels (container about 448 px, preview 300 px), none scaled, so no recapture is needed. At 390 px the order is: band with tags, preview, change form.",
+        "by": "creative-director",
+        "concept": "c2-quoted-request",
+        "point": "Each crop at its own pixels, none scaled; recapture at the display width if needed. At 390 px stack band, preview, form in one column; name the order.",
+        "status": "done"
+      },
+      {
+        "answer": "Done. No retake is cited as existing: the phone file has a tab bar across card 1. Fallback until it is filed: the desktop front card at its own size in a frame, nothing shrunk. The retake is a product item.",
+        "by": "creative-director",
+        "concept": "c5-queue",
+        "point": "The answer says the phone card comes from a retaken viewport shot. None exists: the phone file has a tab bar across card 1. Write the fallback: the desktop card at its own size, until the retake is filed.",
+        "status": "done"
+      },
+      {
+        "answer": "Done. No blur or falloff over any real card; only slab edges may soften. Rear cards are as sharp as the front; depth comes from size and shadow. Rear cards are depth only and carry no reading task.",
+        "by": "creative-director",
+        "concept": "c5-queue",
+        "point": "No depth-of-field blur or falloff over the real cards: only the slab edges may soften, never the screen text. Rear cards stay as sharp as the front; depth comes from size and shadow.",
+        "status": "done"
+      },
+      {
+        "answer": "Done. In motion the cards rise one at a time and the front one is approved before the next rises. No count, no list heading, no badge: a flow of single decisions, never a backlog.",
+        "by": "creative-director",
+        "concept": "c5-queue",
+        "point": "Risk to answer: it must not read as a backlog. In motion, cards rise one at a time and the front one is approved; no stacking count, no list heading.",
+        "status": "done"
+      },
+      {
+        "answer": "Done. The Arabic headline is removed. Only the layout rule remains: no tracking, split by word, window on the left. The wording waits for the Arabic brand sheet and the Arabic editor.",
+        "by": "creative-director",
+        "concept": "c6-window-in-type",
+        "point": "Remove the Arabic headline from the concept: its wording is held for the Arabic brand sheet and the Arabic editor. Keep only the layout rule (no tracking, split by word, window on the left).",
+        "status": "done"
+      },
+      {
+        "answer": "Done. Latin display tracking is -0.04em, English only, as in brand-guidelines v1. The -0.02em figure is withdrawn. Arabic has no tracking, ever.",
+        "by": "creative-director",
+        "concept": "c6-window-in-type",
+        "point": "Tracking: brand-guidelines set Latin display at -0.04em, English only. -0.02em is not in the guidelines; use -0.04em or record why.",
+        "status": "done"
+      },
+      {
+        "answer": "Done. Card 2 is 735 by 747 px. The window is sized to it (about 51 percent of 1440), card at its own pixels. Retake item: card 2 at 576 px width for a 40 percent window; until then the 51 percent window stands.",
+        "by": "creative-director",
+        "concept": "c6-window-in-type",
+        "point": "Window is about 40 percent of 1440 px, so the 735 px card would shrink by a fifth. Recapture the second card at the window's width and place it at its own pixels.",
+        "status": "done"
+      },
+      {
+        "answer": "Done. The plate adds only card stock, fibre grain, bevel and the depth of the cut. If it cannot beat a CSS cut panel at the picture step, the CSS panel is used and the plate dropped.",
+        "by": "creative-director",
+        "concept": "c6-window-in-type",
+        "point": "Say what the model plate adds beyond a CSS cut panel: stock, grain, bevel. If the plate cannot beat the code, the picture step shows it.",
+        "status": "done"
+      },
+      {
+        "answer": "Accepted as a lesson. The concept is rejected and kept in the record; nothing to fix.",
+        "by": "creative-director",
+        "concept": "c10-in-your-hand",
+        "point": "Lesson: a phone standing on a surface is the stock mock-up every software page runs; a warm sand tone with low sun leans on the Gulf look.",
+        "status": "done"
+      },
+      {
+        "answer": "Accepted as a lesson. The concept is rejected and kept in the record; nothing to fix.",
+        "by": "creative-director",
+        "concept": "c11-three-stations",
+        "point": "Lesson: the waiting card and the piece preview are the same blue-cup piece, so two of three stations repeat one image. Do not stage a walk-through the screens do not show.",
+        "status": "done"
+      },
+      {
+        "answer": "Accepted as a lesson. The concept is rejected and kept in the record; nothing to fix.",
+        "by": "creative-director",
+        "concept": "c12-both-languages",
+        "point": "Lesson: two different pieces are not one piece in two languages. The English interface stays; an Arabic caption on it is no Arabic product.",
+        "status": "done"
+      },
+      {
+        "answer": "Done. The piece screen is recaptured at device scale 3 (a product retake item); the lens shows real 3x pixels, never an upscaled 1x capture.",
+        "by": "creative-director",
+        "concept": "c13-the-loupe",
+        "point": "The magnified crop must be real pixels at 2x or 3x: recapture the piece screen at device scale 3. Scaling the 1x capture up would blur. Say the capture scale.",
+        "status": "done"
+      },
+      {
+        "answer": "Done. The piece phone file has the tab bar over the area above Approve; no retake exists. Fallback until filed: desktop crop A (preview, Approve, Say no) at its own size in a phone frame, nothing shrunk.",
+        "by": "creative-director",
+        "concept": "c13-the-loupe",
+        "point": "Phone retake missing: the piece phone file has the tab bar across the area above Approve. Until it is retaken, state the fallback (desktop crop A at its own size in a phone frame).",
+        "status": "done"
+      },
+      {
+        "answer": "Done. The lens never covers Approve or the headline and shows only real pixels: no icon, no search cue. The plate draws ring, handle and shadow; code draws the lens (SVG displacement), never text.",
+        "by": "creative-director",
+        "concept": "c13-the-loupe",
+        "point": "The lens must not cover Approve or the headline, and shows only real pixels, no icon, no search cue. The glass is code or plate, not drawn text; say which layer draws the refraction.",
+        "status": "done"
+      },
+      {
+        "answer": "Done. The lens inspects the buyer's own quoted request only: no magnifier icon, no result, no checkmark. The risk line is closed.",
+        "by": "creative-director",
+        "concept": "c13-the-loupe",
+        "point": "Close the search-cliche risk: the lens inspects the owner's own quoted request, never a magnifier icon, a result or a checkmark.",
+        "status": "done"
+      },
+      {
+        "answer": "Done. The first scene is pinned so Approve is in view at the first frame; the 735 by 900 px card is never scaled. Build sets the pin length at 1440 by 800; the concept holds either way.",
+        "by": "creative-director",
+        "concept": "c1-lit-card",
+        "point": "Build note: at 1440 by 800 the 900 px card puts Approve below the fold; plan the pinned scene",
+        "status": "done"
+      },
+      {
+        "answer": "Done. Counted on the PNG: the preview crop runs from the post mock to the end of Say no, about 448 by 592 px (3:4). The slab is now 3:4 and Say no is whole. One column at 390 px: band with tags, preview, change form.",
+        "by": "creative-director",
+        "concept": "c2-quoted-request",
+        "point": "Fix the slab: preview crop is about 448 by 600 px, not 520; Say no is cut",
+        "status": "done"
+      },
+      {
+        "answer": "Done. The line is removed. Motion only lifts the cards one by one on scroll; no approved state, tick, banner or changed state is drawn, since none exists.",
+        "by": "creative-director",
+        "concept": "c5-queue",
+        "point": "Remove 'the front one is approved': no approved-state screen exists",
+        "status": "done"
+      },
+      {
+        "answer": "Done. The plate holds only the studio and the blank slab. Ring, handle and shadow are a separate transparent layer above the screen, made by edits on the same base. Lens content is a clipped scaled clone; refraction is extra.",
+        "by": "creative-director",
+        "concept": "c13-the-loupe",
+        "point": "Ring, handle and shadow must be a layer above the code-placed screen",
+        "status": "done"
+      },
+      {
+        "answer": "Done. First frame, live text: the S1 line (Marketing and Insurance Brokers open today, six more coming) sits above the headline; the silence line beside it; Start and Book a demo below. Stated in the prompt.",
+        "by": "creative-director",
+        "concept": "c1-lit-card",
+        "point": "Strategist P1: state where the S1 line sits on the first frame",
+        "status": "done"
+      },
+      {
+        "answer": "Done. First frame, live text: the S1 line (Marketing and Insurance Brokers open today, six more coming) sits above the headline; the silence line beside it; Start and Book a demo below. Stated in the prompt.",
+        "by": "creative-director",
+        "concept": "c2-quoted-request",
+        "point": "Strategist P1: state where the S1 line sits on the first frame",
+        "status": "done"
+      },
+      {
+        "answer": "Done. First frame, live text: the S1 line (Marketing and Insurance Brokers open today, six more coming) sits above the headline; the silence line beside it; Start and Book a demo below. Stated in the prompt.",
+        "by": "creative-director",
+        "concept": "c5-queue",
+        "point": "Strategist P1: state where the S1 line sits on the first frame",
+        "status": "done"
+      },
+      {
+        "answer": "Done. First frame, live text: the S1 line (Marketing and Insurance Brokers open today, six more coming) sits above the headline; the silence line beside it; Start and Book a demo below. Stated in the prompt.",
+        "by": "creative-director",
+        "concept": "c6-window-in-type",
+        "point": "Strategist P1: state where the S1 line sits on the first frame",
+        "status": "done"
+      },
+      {
+        "answer": "Done. First frame, live text: the S1 line (Marketing and Insurance Brokers open today, six more coming) sits above the headline; the silence line beside it; Start and Book a demo below. Stated in the prompt.",
+        "by": "creative-director",
+        "concept": "c13-the-loupe",
+        "point": "Strategist P1: state where the S1 line sits on the first frame",
+        "status": "done"
+      },
+      {
+        "answer": "Done. The first frame carries the S1 line, the silence line (48 hours first preview, 24 final) and both buttons. The idea is cards waiting for the buyer and never claims that nothing goes out without a touch.",
+        "by": "creative-director",
+        "concept": "c5-queue",
+        "point": "Strategist P2: carry the silence line and both buttons; do not read as 'nothing goes out without a touch'",
+        "status": "done"
+      },
+      {
+        "answer": "Done. The first frame names both buttons, Start and Book a demo. Insurance Brokers sits in the band under the first screen as the approved line 'Renewals, quotations, claims.' in type, no screen, with Book a demo.",
+        "by": "creative-director",
+        "concept": "c2-quoted-request",
+        "point": "Strategist P3: name Book a demo and the Insurance Brokers placement",
+        "status": "done"
+      },
+      {
+        "answer": "Done. The first frame names both buttons, Start and Book a demo. Insurance Brokers sits in the band under the first screen as the approved line 'Renewals, quotations, claims.' in type, no screen, with Book a demo.",
+        "by": "creative-director",
+        "concept": "c6-window-in-type",
+        "point": "Strategist P3: name Book a demo and the Insurance Brokers placement",
+        "status": "done"
+      },
+      {
+        "answer": "Done. The first frame names both buttons, Start and Book a demo. Insurance Brokers sits in the band under the first screen as the approved line 'Renewals, quotations, claims.' in type, no screen, with Book a demo.",
+        "by": "creative-director",
+        "concept": "c13-the-loupe",
+        "point": "Strategist P3: name Book a demo and the Insurance Brokers placement",
+        "status": "done"
+      },
+      {
+        "answer": "Done. Open items now say the concept is not buildable as drawn until its retakes land; the stated fallback is used meanwhile and no promise rests on a missing retake.",
+        "by": "creative-director",
+        "concept": "c6-window-in-type",
+        "point": "Strategist P4: no promise may rest on retakes that do not exist",
+        "status": "done"
+      },
+      {
+        "answer": "Done. Open items now say the concept is not buildable as drawn until its retakes land; the stated fallback is used meanwhile and no promise rests on a missing retake.",
+        "by": "creative-director",
+        "concept": "c13-the-loupe",
+        "point": "Strategist P4: no promise may rest on retakes that do not exist",
+        "status": "done"
+      },
+      {
+        "answer": "Done. The record now reads fit 'not fit', matching the failed sector check and the reason: a twin of c2 with an invented three-step flow.",
+        "by": "creative-director",
+        "concept": "c11-three-stations",
+        "point": "Strategist P5: record fit 'fit' beside a failed sector check",
+        "status": "done"
+      },
+      {
+        "answer": "Done. The person who approves is called the buyer in the concept text, never the owner. 'Owner' stays only for MubinFlow's own owner (the go).",
+        "by": "creative-director",
+        "concept": "c2-quoted-request",
+        "point": "Strategist P6: do not call the buyer the owner",
+        "status": "done"
+      },
+      {
+        "answer": "Done. The person who approves is called the buyer in the concept text, never the owner. 'Owner' stays only for MubinFlow's own owner (the go).",
+        "by": "creative-director",
+        "concept": "c13-the-loupe",
+        "point": "Strategist P6: do not call the buyer the owner",
+        "status": "done"
+      }
+    ],
+    "conceptReview": {
+      "job": "agency-only"
+    },
+    "landingConcepts": [
+      {
+        "centralIdea": "The buyer's touch is where the light goes: one approval card in a dark room, with one thin Mark edge resting on its Approve button.",
+        "composition": "Card right of centre at its own 735 by 900 px, slight three-quarter view; quiet dark space left for the words.",
+        "device": "A Mark-yellow edge of light, a code layer placed on the real Approve button, that rests there. The plate holds no line.",
+        "fit": "fit",
+        "fitBy": "creative-director",
+        "id": "c1-lit-card",
+        "product": {
+          "led": true,
+          "sampleDataLabelled": true,
+          "screens": "placed-in-code"
+        },
+        "promptData": "Premium product-theatre plate, 16:9 plus 9:16. A near-black ink room (#10151C), matt, no horizon. One upright blank matt slab with rounded corners, right of centre, sized to the real first-card crop at its own pixels: about 735 by 900 px (aspect 0.82, 4:5), heading to the Approve row, top bar cut. The hero is taller than 16:9: about 960 px, text left, card right; the card is never scaled down. Retake item: recapture the first card at a narrow viewport, size stated, same pixels. Turned about 12 degrees, thin glass bezel catching a cool key light from upper left. The key is a large soft source at low intensity raking bezel and floor only; the room sits about two stops below the card, no bloom or haze across the slab face. NO yellow line or glow in the plate: the Mark edge is a code layer on the real Approve. No blur on or around the screen. Pinned first scene: Approve in view at the first frame, card never scaled. Left 45 percent calm dark tone for live text. In code: the real card is placed whole, Example in frame; live headline, silence line, Start and Book a demo left. No text, letters, numbers, logos, faces, people, flags or interface are drawn in the picture. Screens are blank matt slabs. First frame in live text: S1 line (Marketing and Insurance Brokers open today, six more coming) above the headline; silence line (48 hours first preview, 24 final) beside it; Start and Book a demo below. 'Renewals, quotations, claims.' sits in the Insurance Brokers band under the first screen, type only.",
+        "sectorCheck": {
+          "note": "Real first card whole at its own 735 by 900 px, placed in code; the edge is code on Approve; Arabic page waits for an Arabic-interface retake. Only ink-plus-Mark-hairline concept.",
+          "passed": true
+        },
+        "sectorFile": "skills/creative-director/frameworks/sector-technology.md",
+        "status": "approved",
+        "world": "A dark matt room, one cool key light kept low, soft floor reflection, a little dust in the beam."
+      },
+      {
+        "centralIdea": "Your own words come back as a new version: the buyer's quoted request is lifted out of the screen and set in front of the preview it changed.",
+        "composition": "Preview crop centred back, change-form crop right and lower, quote band floating forward left; words top.",
+        "device": "Two real crops of one screen floating at different depths: the quote band in front of the preview crop and the change form. No thread, no earlier version.",
+        "fit": "fit",
+        "fitBy": "creative-director",
+        "id": "c2-quoted-request",
+        "product": {
+          "led": true,
+          "sampleDataLabelled": true,
+          "screens": "placed-in-code"
+        },
+        "promptData": "Light studio plate on a warm-grey seamless wall (#E6E8EB) and floor, 16:9 plus 9:16. Three thin blank matt panels with rounded corners and slim paper-white edges at three depths, depth by size and soft contact shadow only: NO depth-of-field blur, every panel sharp edge to edge. Back panel (preview crop from the post mock to the end of Say no, about 448 by 592 px, 3:4), right panel lower (form, about 448 by 150 px), a wide band nearest the camera on the left (about 448 by 95 px). Window light from the upper left, long gentle falloff, grain. No glass, caustics, thread, glow or yellow. Top 30 percent calm for live text. In code, each real crop of client-piece-returned at its own pixels, none scaled: the band with the real 'Version 2' and 'New version' tags and the buyer's quoted request 'Show the blue cup, not the white one.'; the preview with Approve and Say no, sharp; crop B ('What part should we change?', 'Send the change'). Chips, counts and the silence-hours line cut. Example in frame. At 390 px one column: band with tags, preview, form. Live headline and silence line top. No text, letters, numbers, logos, faces, people, flags or interface are drawn in the picture. Screens are blank matt slabs. First frame in live text: S1 line (Marketing and Insurance Brokers open today, six more coming) above the headline; silence line (48 hours first preview, 24 final) beside it; Start and Book a demo below. 'Renewals, quotations, claims.' sits in the Insurance Brokers band under the first screen, type only.",
+        "sectorCheck": {
+          "note": "Real crops of one screen at their own pixels, sharp, with the Version 2 tags; no earlier version. One column at 390 px. Arabic page waits for the retake.",
+          "passed": true
+        },
+        "sectorFile": "skills/creative-director/frameworks/sector-technology.md",
+        "status": "approved",
+        "world": "A pale warm-grey matt studio, a seamless wall, soft window light and crisp contact shadows. No glass."
+      },
+      {
+        "centralIdea": "Everything waits for you in order: three different real cards in a cascade, one legible, the others depth, each yours to approve or send back.",
+        "composition": "Portrait-first cascade, front card large and low, two cards behind rising and shrinking; words above.",
+        "device": "A tall cascade of cards receding in depth, lit by a cool vertical haze and depth falloff; no edge light. Only the front card is whole.",
+        "fit": "fit",
+        "fitBy": "creative-director",
+        "id": "c5-queue",
+        "product": {
+          "led": true,
+          "sampleDataLabelled": true,
+          "screens": "placed-in-code"
+        },
+        "promptData": "Portrait-led plate (9:16 first, then 16:9). Mid-tone cool blue-grey fog (#2B3441 deepening below to #AEB7C4 haze above), soft vertical gradient, no horizon. Three thin blank matt slabs with rounded corners in a vertical cascade: front slab large and low, two behind smaller and higher; depth by size and soft shadow only, no depth-of-field blur or falloff over any slab face (only the slab edges may soften); rear slabs as sharp as the front. No yellow, no hairline, no glow. Top 30 percent calm for live text. In code, three different real cards of client-waiting: front, the quoted version 2 card with Approve, whole; behind, the plain 'Fresh from the oven' card, then the Arabic-caption card (support only, never the Arabic hero), both cut above their Approve rows. Fallback until a phone viewport retake is filed (the phone file has a tab bar across card 1): the desktop card at its own size in a frame, nothing shrunk. In motion the cards are only lifted one by one on scroll: no approved state, tick, banner or changed state is drawn (none exists); no count, badge or list heading. The idea is cards waiting for the buyer, never a claim that nothing goes out without a touch. Example in frame. No text, letters, numbers, logos, faces, people, flags or interface are drawn in the picture. Screens are blank matt slabs. First frame in live text: S1 line (Marketing and Insurance Brokers open today, six more coming) above the headline; silence line (48 hours first preview, 24 final) beside it; Start and Book a demo below. 'Renewals, quotations, claims.' sits in the Insurance Brokers band under the first screen, type only.",
+        "sectorCheck": {
+          "note": "Three different real cards, one Approve visible, no blur, no count. Arabic card is support only. Phone retake missing: fallback is the desktop card at its own size.",
+          "passed": true
+        },
+        "sectorFile": "skills/creative-director/frameworks/sector-technology.md",
+        "status": "approved",
+        "world": "A mid-tone blue-grey fog, bright at the top and deeper below, soft and cool."
+      },
+      {
+        "centralIdea": "The promise is the picture: the headline in huge type on a cut paper panel, with the second real card showing whole through a window cut for it.",
+        "composition": "Three stacked type lines above and a full-size window below on a phone; type left and window right on desktop.",
+        "device": "A window cut through a thick paper-stock panel, sized to one whole real card; live type fills the rest. No rim light.",
+        "fit": "fit",
+        "fitBy": "creative-director",
+        "id": "c6-window-in-type",
+        "product": {
+          "led": true,
+          "sampleDataLabelled": true,
+          "screens": "placed-in-code"
+        },
+        "promptData": "Editorial plate on Paper (#F4F6F8), 16:9 plus 9:16. A thick panel of warm Paper card stock fills the frame over a slightly darker pale ground, fine fibre grain, soft raking light from the upper left, gentle shadow under the panel. One clean rounded-rectangle window cut through the panel with a visible inner bevel; behind it a blank pale matt slab sized to the real second card at its own pixels, 735 by 747 px (about 51 percent of 1440). No yellow, no rim light, no glow, no blur. The plate adds only stock, grain, bevel and depth of the cut; if it cannot beat a CSS cut panel at the picture step, the CSS panel is used. Type zones are empty. Desktop: type three lines left, window right. Phone 390 px: type above in three lines, window full width (about 358 px) below at the card's own size. In code: the real client-waiting second card, whole with Approve, Example in frame; headline in Ink, Latin display tracking -0.04em, English only; silence line beside it. Arabic page: window on the left, no tracking, split by word; its wording waits for the Arabic brand sheet. Retake item: card 2 at 576 px width for a 40 percent window. No text, letters, numbers, logos, faces, people, flags or interface are drawn in the picture. Screens are blank matt slabs. First frame in live text: S1 line (Marketing and Insurance Brokers open today, six more coming) above the headline; silence line (48 hours first preview, 24 final) beside it; Start and Book a demo below. 'Renewals, quotations, claims.' sits in the Insurance Brokers band under the first screen, type only.",
+        "sectorCheck": {
+          "note": "Second card whole at its own pixels in a window; Paper ground, no rim light, tracking -0.04em English only, no Arabic wording. Arabic page waits for the sheet and the retake.",
+          "passed": true
+        },
+        "sectorFile": "skills/creative-director/frameworks/sector-technology.md",
+        "status": "approved",
+        "world": "Flat editorial on Paper: a thick Paper card panel, grain, an inner bevel, one soft shadow; Ink type."
+      },
+      {
+        "centralIdea": "You look at every piece first: a clear glass loupe held over the real preview, the buyer's own look made into an object.",
+        "composition": "Close, centred on the phone preview, loupe on the upper half; words to the left on desktop, above on phone.",
+        "device": "A round clear glass loupe with a thin steel ring resting on the preview, scaling the real crop beneath it in code.",
+        "fit": "fit",
+        "fitBy": "creative-director",
+        "id": "c13-the-loupe",
+        "product": {
+          "led": true,
+          "sampleDataLabelled": true,
+          "screens": "placed-in-code"
+        },
+        "promptData": "Phone-first close plate, 9:16 first then 16:9. A pale grey seamless studio (#D9DDE2). One blank matt upright phone-shaped slab, graphite bezel, no brand, centre, large. The plate holds the studio and the blank slab only. The loupe is a separate transparent layer ABOVE the code-placed screen, made by edits on the same base: a thin brushed-steel ring, a short handle to the upper right, a soft rim highlight and a clean shadow, lens interior empty. Lens content is a clipped, scaled clone of the real pixels; refraction is an extra code effect. No tint, no glow, no yellow, no icon. One soft light from the upper left. Lower area calm for live text. In code: the real piece-returned screen on the slab, whole, Example in frame; in the lens the real quoted request and preview as real pixels from a capture at device scale 3 (retake item), never an upscaled 1x. The lens never covers Approve or the headline and inspects the buyer's own quoted request only: no magnifier icon, no result, no checkmark. Fallback until the piece phone retake is filed (tab bar across the area above Approve): desktop crop A at its own size in a phone frame. Live headline above; silence line beside Approve. No text, letters, numbers, logos, faces, people, flags or interface are drawn in the picture. Screens are blank matt slabs. First frame in live text: S1 line (Marketing and Insurance Brokers open today, six more coming) above the headline; silence line (48 hours first preview, 24 final) beside it; Start and Book a demo below. 'Renewals, quotations, claims.' sits in the Insurance Brokers band under the first screen, type only.",
+        "sectorCheck": {
+          "note": "Lens shows real pixels from a scale-3 capture; refraction is code; the lens inspects the buyer's own request only. Phone retake missing: fallback is desktop crop A in a phone frame.",
+          "passed": true
+        },
+        "sectorFile": "skills/creative-director/frameworks/sector-technology.md",
+        "status": "approved",
+        "world": "A pale grey seamless studio with one soft light and a clean reflection."
+      },
+      {
+        "centralIdea": "One piece waits in your in-tray: MubinFlow makes it, the tray holds it, you decide.",
+        "composition": "Isometric three-quarter view from above, tray in the lower right, empty ground upper left for words.",
+        "device": "A physical glass in-tray holding one card; the tray is the metaphor, the card on it is the real screen.",
+        "fit": "fit",
+        "fitBy": "creative-director",
+        "id": "c3-in-tray",
+        "product": {
+          "led": true,
+          "sampleDataLabelled": true,
+          "screens": "placed-in-code"
+        },
+        "promptData": "Premium 3D object render, isometric three-quarter view from above, 16:9 and a cropped 9:16. A single shallow in-tray made of thick smoked glass with a thin brushed-steel rim, sitting on a matt dark slate desktop (#232B36), lower right of frame, its walls soft and thick, its inner floor catching a cool light. Resting upright in the tray, leaning slightly back, is one blank matt card-shaped slab with rounded corners, large enough to read as the hero. A thin warm yellow (#F7C948) edge light runs along the tray rim nearest the camera. Crisp contact shadows, subtle reflections on the slate, deep shadow gradient to the upper left where the ground stays empty and calm for live text. No pens, paper, plants, hands or other objects. In code: the real client-waiting first-card crop is placed on the leaning slab, whole, Example in frame; live headline 'You approve every piece.' and the silence line upper left; Start and Book a demo beneath. No text, letters, numbers, logos, faces, people, flags or interface are drawn in the picture. Screens are blank matt slabs.",
+        "rejectedWhy": "Duplicates c1 (dark slab, rim light, first-card crop, piece waits) and c5 (things wait for you). The in-tray is an office cliche, and a tray of cards must also stay distinct from the light-hero references, which set a finish bar, not a style.",
+        "sectorCheck": {
+          "note": "Round-1/2 check by the creative director: passed. Kept in the record as a lesson.",
+          "passed": true
+        },
+        "sectorFile": "skills/creative-director/frameworks/sector-technology.md",
+        "status": "rejected",
+        "world": "Ink 2 matt desktop with a rim of cool light, a faint grid of soft reflections, no objects but the tray."
+      },
+      {
+        "centralIdea": "A single threshold, and you are the one who opens it: the idea of the final word, without a screen.",
+        "composition": "Symmetrical wide frame, monolith centred and low, an empty dark plain, words in the upper third.",
+        "device": "A tall monolith with one narrow slot of warm light; light passes only through the slot.",
+        "fit": "not fit",
+        "fitBy": "creative-director",
+        "id": "c4-one-gate",
+        "product": {
+          "led": false,
+          "sampleDataLabelled": false,
+          "screens": "none"
+        },
+        "promptData": "Cinematic object plate, 16:9 and a 9:16 crop. A tall monolith of dark polished stone and smoked glass, centred and low, with one narrow vertical slot cut through it, glowing warm yellow (#F7C948) with a thin beam falling across a matt dark plain (#10151C) in a single clean line. Cool pale light on the monolith edges, an extremely soft mist near the ground, deep shadow. Nothing else: no figures, no buildings, no skyline, no sky objects, no symbols, no circuits. The upper third is calm dark tone for live text. In code: the live headline 'You approve every piece.' and the silence line sit in the upper third, the real approval card appears on scroll in the second scene beside the monolith's beam; Start and Book a demo beneath. No text, letters, numbers, logos, faces, people, flags or interface are drawn in the picture. Screens are blank matt slabs.",
+        "rejectedWhy": "Fails the real-product and proof checks in the hero; a glowing slot in a black monolith is the sci-fi cliche the technology file names, and any rival could use it with a logo swap. No waiver.",
+        "sectorCheck": {
+          "note": "Round-1/2 check by the creative director: not passed. Kept in the record as a lesson.",
+          "passed": false
+        },
+        "sectorFile": "skills/creative-director/frameworks/sector-technology.md",
+        "status": "rejected",
+        "world": "A vast matt dark plain under a faint cool sky, with no horizon detail, nothing else in sight."
+      },
+      {
+        "centralIdea": "The time is yours first: a ruler of hours beside the card, with the silence rule stated plainly.",
+        "composition": "Horizontal band low across the frame, the card high left, the words right, the ruler running under both.",
+        "device": "A long ruler of fine ticks across the lower frame; a light dot rests at the start, beside the waiting card.",
+        "fit": "not fit",
+        "fitBy": "creative-director",
+        "id": "c7-hours-ruler",
+        "product": {
+          "led": true,
+          "sampleDataLabelled": true,
+          "screens": "placed-in-code"
+        },
+        "promptData": "Precision-object plate, 16:9 and 9:16. A dark matt drafting table (#10151C) seen from a low angle, with a thin graduated metal rule running along the lower third of the frame, its ticks fine and regular but unnumbered, brushed steel catching soft overhead light. At the far left end of the rule a small warm yellow (#F7C948) light rests, like a bead. Above the rule, left of centre, one upright blank matt slab with rounded corners, large and softly lit, with a thin glass edge. The right half of the frame above the rule is calm dark tone for live text. Shallow depth of field, a gentle reflection in the table. In code: the real client-waiting first-card crop is placed on the slab; the live headline and the silence line 'Silence counts as approval after 48 hours on a first preview, 24 on a final.' sit on the right; the hour figures along the ruler are live text, only 48 and 24. Start and Book a demo beneath. No text, letters, numbers, logos, faces, people, flags or interface are drawn in the picture. Screens are blank matt slabs.",
+        "rejectedWhy": "The idea 'the time is yours first' misstates the rule: silence counts as approval after 48 hours, so time is not the owner's. A ruler makes the silence rule the lead and reads as a countdown. It also contradicts itself (ticks unnumbered, yet 48 and 24 on the ruler).",
+        "sectorCheck": {
+          "note": "Round-1/2 check by the creative director: not passed. Kept in the record as a lesson.",
+          "passed": false
+        },
+        "sectorFile": "skills/creative-director/frameworks/sector-technology.md",
+        "status": "rejected",
+        "world": "A dark drafting-table surface of matt black, thin graduated edge, soft overhead light."
+      },
+      {
+        "centralIdea": "Sign-off is old craft: a proof sheet with crop and registration marks awaits the owner's mark, set in editorial type.",
+        "composition": "Flat top-down sheet centred and slightly turned on a pale desk; the headline block inside the marks.",
+        "device": "Crop marks and registration marks in warm yellow around an empty live-text block, as on a printer's proof.",
+        "fit": "not fit",
+        "fitBy": "creative-director",
+        "id": "c8-proof-sheet",
+        "product": {
+          "led": false,
+          "sampleDataLabelled": false,
+          "screens": "none"
+        },
+        "promptData": "Editorial still, flat top-down, 16:9 and 9:16. A single large sheet of warm Paper-tone card (#F4F6F8) laid slightly rotated on a slightly darker pale desk, soft north light from the left, a very soft shadow, fine paper fibre. Around a large empty central area, thin crop marks at the four corners, small registration targets at the midpoint of each edge and a fine margin ruler on the left, all in warm yellow (#F7C948) and Ink (#10151C) lines, crisp, small. No words, no marks inside the central area. The upper left of the central area is calm space for live text. In code: the live headline 'You approve every piece.' in large Ink type inside the marks, the silence line beneath, Start and Book a demo; a small card crop of the real approval screen on scroll in the next scene; no screen on this plate. No text, letters, numbers, logos, faces, people, flags or interface are drawn in the picture. Screens are blank matt slabs.",
+        "rejectedWhy": "Fails the real-product and proof checks, as the writer records. Crop and registration marks fit any print agency (swap test fails) and say nothing about this product. The light world is wanted, but through a different idea.",
+        "sectorCheck": {
+          "note": "Round-1/2 check by the creative director: not passed. Kept in the record as a lesson.",
+          "passed": false
+        },
+        "sectorFile": "skills/creative-director/frameworks/sector-technology.md",
+        "status": "rejected",
+        "world": "A pale paper desk in soft north light, quiet, with the sheet's shadow the only depth."
+      },
+      {
+        "centralIdea": "The page is a frame waiting for your piece: nothing fills it until the real card arrives on scroll.",
+        "composition": "Wide frame centred in a vast dark field, the headline below it; nothing on the sides.",
+        "device": "A frame drawn in one line of warm light, empty at first; the real card is placed inside it in code.",
+        "fit": "not fit",
+        "fitBy": "creative-director",
+        "id": "c9-empty-frame",
+        "product": {
+          "led": true,
+          "sampleDataLabelled": true,
+          "screens": "placed-in-code"
+        },
+        "promptData": "Minimal light-art plate, 16:9 and 9:16. A near-black ground (#10151C) with a very soft cool radial glow behind the centre. In the middle, a large rounded rectangle drawn as a single hairline of warm yellow light (#F7C948), the shape of a card or a phone screen, perfectly empty inside and slightly darker than the ground, its corners softly glowing, a thin glass bevel on the inside edge. A faint pale floor reflection under it, tiny dust in the air, subtle grain. Nothing else: no lines, no network, no objects. The lower third is calm dark tone for live text. In code: on scroll the real client-waiting first-card crop is placed inside the frame, whole, Example in frame; the live headline 'You approve every piece.' and the silence line sit below it; Start and Book a demo at the base. No text, letters, numbers, logos, faces, people, flags or interface are drawn in the picture. Screens are blank matt slabs.",
+        "rejectedWhy": "First frame is empty, so the hero shows no product until scroll (fails check 2 and the first-frame rule). Same ink ground and Mark hairline as c1, only less. Reads as a wireframe placeholder, not a premium plate.",
+        "sectorCheck": {
+          "note": "Round-1/2 check by the creative director: not passed. Kept in the record as a lesson.",
+          "passed": false
+        },
+        "sectorFile": "skills/creative-director/frameworks/sector-technology.md",
+        "status": "rejected",
+        "world": "A black-blue void with a single bloom of cool light behind the frame and a faint floor line."
+      },
+      {
+        "centralIdea": "The last word fits in your hand: the whole approval as it looks on a phone, at its own size.",
+        "composition": "Portrait-first: phone centred in the lower two-thirds, long shadow up and left; words above; desktop puts the phone right.",
+        "device": "One phone frame standing upright in raking low sun, its long soft shadow sweeping across a pale stone surface.",
+        "fit": "not fit",
+        "fitBy": "creative-director",
+        "id": "c10-in-your-hand",
+        "product": {
+          "led": true,
+          "sampleDataLabelled": true,
+          "screens": "placed-in-code"
+        },
+        "promptData": "Light, phone-first object plate, 9:16 first then 16:9. A pale matt stone surface (#E4DFD6) with fine pores, a soft, warm low sun from the right raking across it, creating a long soft shadow of one upright blank phone slab sweeping up and to the left. The phone: a generic slim body with rounded corners and a thin graphite bezel, no notch detail, no brand, no logo; its face a blank pale matt slab with a very slight sheen, sized to a 390 by 844 viewport. It stands upright, a few degrees turned, in the lower two-thirds, centred. Crisp contact shadow, soft falloff, subtle grain. Upper third calm for live text. No desert, dunes, skyline, hands or people. In code: the retaken viewport shot of client-waiting (first card with Approve and Say no visible) is placed whole on the slab, at its own size, Example in frame; live headline above, silence line below the phone; Start and Book a demo at the base. Until the retake exists, the desktop first card is shown at its own size in the frame and nothing is shrunk. No text, letters, numbers, logos, faces, people, flags or interface are drawn in the picture. Screens are blank matt slabs.",
+        "rejectedWhy": "A generic phone on a pale warm surface is the stock mock-up (swap test fails on the object); the sand-toned low sun is a Gulf cliche in disguise. 'Approve from wherever' is not a signed claim. The phone retake does not exist.",
+        "sectorCheck": {
+          "note": "Round-1/2 check by the creative director: not passed. Kept in the record as a lesson.",
+          "passed": false
+        },
+        "sectorFile": "skills/creative-director/frameworks/sector-technology.md",
+        "status": "rejected",
+        "world": "A pale limestone-toned plain surface in warm low light; dry, quiet, empty. No landscape, no horizon."
+      },
+      {
+        "centralIdea": "It goes in three steps and you hold each one: it waits, you open it, you decide or ask for a change.",
+        "composition": "Wide panorama arc, centre station largest, side stations turning inward; words above the arc.",
+        "device": "Three real crops on a shallow arc around the viewer, like stations of one path, the lit station moving left to right.",
+        "fit": "not fit",
+        "fitBy": "creative-director",
+        "id": "c11-three-stations",
+        "product": {
+          "led": true,
+          "sampleDataLabelled": true,
+          "screens": "placed-in-code"
+        },
+        "promptData": "Wide panorama plate, 16:9 plus a stacked 9:16 variant. A warm graphite studio (#3A3F46) with a pale glossy floor that carries soft reflections. Three tall blank matt panels with rounded corners stand on a shallow arc facing the camera, left and right panels turned inward by about 20 degrees, centre largest. Soft overhead light, gentle gradient on each panel face, a small even shadow on the floor under each. No yellow line, no glow. Top 25 percent calm for live text. In code: the left panel carries the real waiting first card ('What waits for me'), the centre the real preview of the returned piece with Approve and Say no, the right crop B (the change form). Real crops, whole, Example in frame. On a phone the three stack in one column at their own size. Live headline above; silence line beside it; live words 'It waits', 'You open it', 'You decide' under each, in code. No text, letters, numbers, logos, faces, people, flags or interface are drawn in the picture. Screens are blank matt slabs.",
+        "rejectedWhy": "Near twin of c2 (three floating panels, same preview and form crops). The first waiting card and the preview crop are the same piece, so the 'path' repeats one screen. Glossy graphite triptych is stock; labels invent a three-step flow.",
+        "sectorCheck": {
+          "note": "Round-1/2 check by the creative director: not passed. Kept in the record as a lesson.",
+          "passed": false
+        },
+        "sectorFile": "skills/creative-director/frameworks/sector-technology.md",
+        "status": "rejected",
+        "world": "A mid-tone warm graphite studio with a pale floor reflection and soft overhead light."
+      },
+      {
+        "centralIdea": "One piece, two languages, one decision: an English card and an Arabic-caption card open side by side like a book.",
+        "composition": "Horizontal spread, centred fold, cards equal in size; words above; mirrors on the Arabic page.",
+        "device": "Two real cards hinged at a central fold like an open book, the Arabic one on the right, in a light seam.",
+        "fit": "not fit",
+        "fitBy": "creative-director",
+        "id": "c12-both-languages",
+        "product": {
+          "led": true,
+          "sampleDataLabelled": true,
+          "screens": "placed-in-code"
+        },
+        "promptData": "Light editorial plate on Paper (#F4F6F8), 16:9 plus 9:16 stacked. Two upright blank matt slabs of equal size, with rounded corners, standing side by side with a thin hinge of paper between them, like an open book seen frontally, the pair slightly curved toward camera. Soft side light from the left, thin crisp shadows on the pale wall, a faint reflection on a pale table. No yellow, no glow, no pattern, no Arabic or Latin ornament, no calligraphy, no mosque, no lantern. Top 25 percent calm for live text. In code: the left slab carries the real waiting 'Fresh from the oven' card (English caption), the right the real Arabic-caption card; each cropped above its Approve row, whole, Example in frame. The interface is English; only the caption is Arabic, and the plate never claims an Arabic interface. Live headline above, silence line beside it; Start and Book a demo below. No text, letters, numbers, logos, faces, people, flags or interface are drawn in the picture. Screens are blank matt slabs.",
+        "rejectedWhy": "Claims one piece in two languages, but cards 2 and 3 are different pieces. Both are cut above Approve, so S6 is not shown (check 6). No Arabic interface exists, the Arabic sheet is unsigned, and the book hinge is a cliche. Not the one belief.",
+        "sectorCheck": {
+          "note": "Round-1/2 check by the creative director: not passed. Kept in the record as a lesson.",
+          "passed": false
+        },
+        "sectorFile": "skills/creative-director/frameworks/sector-technology.md",
+        "status": "rejected",
+        "world": "A pale library-light Paper room, soft side light, thin shadows, nothing else."
+      }
+    ],
+    "lessonsShown": [],
+    "lookAndMotion": {
+      "colourUse": [
+        {
+          "hex": "10151C",
+          "name": "Ink",
+          "use": "Dark ground, text on Paper, the M tile"
+        },
+        {
+          "hex": "F4F6F8",
+          "name": "Paper",
+          "use": "Light ground, text on Ink; never pure white"
+        },
+        {
+          "hex": "232B36",
+          "name": "Ink 2",
+          "use": "Second dark ground: panels and bands on Ink"
+        },
+        {
+          "hex": "F7C948",
+          "name": "Mark",
+          "use": "Actions, focus, one edge light; never text on Paper"
+        },
+        {
+          "hex": "AEB7C4",
+          "name": "On-ink 2",
+          "use": "Secondary text on Ink and Ink 2"
+        },
+        {
+          "hex": "434C59",
+          "name": "Text 2",
+          "use": "Secondary text on Paper"
+        },
+        {
+          "hex": "7A5F06",
+          "name": "Mark deep",
+          "use": "Proposed: links and alerts on Paper only"
+        },
+        {
+          "hex": "0B6E63",
+          "name": "Product teal",
+          "use": "Inside captured screens only; never recoloured"
+        }
+      ],
+      "imagery": "The real approval and piece screens are the hero object, whole, unaltered, in a frame, captioned Example. Generated plates are empty material and light with blank slabs; no text, interface, face or logo is drawn. Concepts are free in idea, style, palette and light; the approved set follows the brand colour and light rules.",
+      "motion": "Limits only: UI enter 280 ms, exit 200 ms, one move at a time, scroll-led, no loop, no sound, no auto motion over 5 s without a pause. Reduced motion or no WebGL gives a designed still with the same content. The movement is chosen later in website-motion.",
+      "typography": "Montserrat for Latin (800 and 600 headings, 400 body), IBM Plex Sans Arabic for Arabic (600, 400); Latin display tracking -0.04em, English only, Arabic none. Proposed; licence texts unread. Screens keep their own face."
+    },
+    "pageMap": [
+      {
+        "languages": [
+          "en",
+          "ar"
+        ],
+        "mainSections": "First screen: the S1 line, the approval screen, 'You approve every piece.' with the silence line, both buttons. Then the piece scene, Marketing band, Insurance Brokers band, six coming names, maker.",
+        "page": "Home",
+        "purpose": "Prove one belief: you see every piece first and you decide.",
+        "visitorAction": "Press Start or Book a demo"
+      },
+      {
+        "languages": [
+          "en",
+          "ar"
+        ],
+        "mainSections": "The approval card, the piece with its change request (crops A and B), what a package holds as live text. Prices only if the owner releases a table.",
+        "page": "Marketing",
+        "purpose": "Show what Marketing is and how a piece is approved and changed.",
+        "visitorAction": "Press Start"
+      },
+      {
+        "languages": [
+          "en",
+          "ar"
+        ],
+        "mainSections": "The owner's approved line in type on a calm ground; no screen, function list, price or customer.",
+        "page": "Insurance Brokers",
+        "purpose": "Say what the system does in the approved line only, and invite a demo.",
+        "visitorAction": "Press Book a demo"
+      },
+      {
+        "languages": [
+          "en",
+          "ar"
+        ],
+        "mainSections": "The form with the product chosen, consent tick; no phone, WhatsApp or reply time until given.",
+        "page": "Contact",
+        "purpose": "Take a request by form; reply by e-mail only.",
+        "visitorAction": "Send the form"
+      },
+      {
+        "languages": [
+          "en",
+          "ar"
+        ],
+        "mainSections": "Maker line and licence line as the footer prints it; no team, history, figure or client.",
+        "page": "About",
+        "purpose": "Say who makes MubinFlow: QuotesDone Technologies, Dubai.",
+        "visitorAction": "Go on to Marketing or Contact"
+      },
+      {
+        "languages": [
+          "en",
+          "ar"
+        ],
+        "mainSections": "Plain terms in both languages, written by the team.",
+        "page": "Terms",
+        "purpose": "Terms of use for both live products, no compliance claim.",
+        "visitorAction": "Read, then return"
+      },
+      {
+        "languages": [
+          "en",
+          "ar"
+        ],
+        "mainSections": "What is collected, what loads (nothing from other companies), how to ask about data.",
+        "page": "Privacy",
+        "purpose": "Privacy notice: what the form collects and what loads.",
+        "visitorAction": "Read, then return"
+      }
+    ],
+    "sourcesRead": [
+      {
+        "cited": "v1 plain statements S1 to S6: two products open, six coming; S3 the approval moment; S5 proof we can show and must not claim; S6 the one belief. Headline 'You approve every piece.' with the 48 and 24 hour silence line.",
+        "source": "marketing-strategy"
+      },
+      {
+        "cited": "v1: screens-that-carry-the-page.md (carrier list, crops and cuts, held and never-shown screens), the lit-edge device, MAY and NEVER image rules, live-text rule, Example label, judge rules C1 to C9 and P1 to P6.",
+        "source": "creative-direction"
+      },
+      {
+        "cited": "The real screens client-waiting and client-piece-returned (desktop and phone), their example data (a made-up bakery), pixel sizes counted on the PNGs, the tab-bar artefact on the phone files, and the sections 7 and 9 of what must not show.",
+        "source": "product-screen-inventory"
+      }
+    ],
+    "theIdea": {
+      "bigIdea": "You see every piece first and you decide. The real approval screen is the hero of the page, whole and unaltered in its frame, captioned Example; light, depth and type go around it, never into it. All five concepts carry the approved headline 'You approve every piece.' as live text.",
+      "swapTest": "Pass, with a limit. A rival agency's logo on the first screen fails: the proof is MubinFlow's own approval screen, and no rival page read shows one (S4, unproven). The remove-the-brand test is not run yet: no asset exists to test.",
+      "whyItFits": "The website brief (v1) and strategy S6 give one belief: you see every piece first and you decide. The only proof we hold is the real approval and piece screens (example data). Five ideas serve it differently: the lit touch (c1), your words answered (c2), the cards waiting (c5), the promise in type (c6) and looking closely (c13). No lessons were offered by the learning loop for this client, so none is cited."
+    },
+    "toneAndArabic": {
+      "arabicNote": "Modern Standard Arabic, no dialect, written for the page and not translated. The Arabic layout is its own: words right, screen left, mirrored in order but never the wordmark, numbers or captured screens. No Arabic wording appears in this concept; every Arabic line waits for the Arabic brand sheet and the Arabic editor. No Arabic-interface screen exists yet, so no Arabic hero is shown.",
+      "never": "Never AI or its Arabic: say smart. Never a client, review, figure, result, superlative, compliance or certification claim, 'we post for you', or that nothing goes out without a touch.",
+      "tone": "Short, plain, level. Rule: say what exists, show the real screen, never hype; the buyer's last word comes first."
+    },
+    "visualAndThreeDDirection": {
+      "direction": "Real screens only, whole and at their own pixels, Example in frame; light, depth and material around them. No robots, brains, circuits, glowing networks, floating icon cards, skylines, flags, faces, logo walls, counters or testimonials. No blur on or around a real screen. Words are live text, never pixels.",
+      "fallback": "Reduced motion, a weak device or no WebGL shows a designed still poster with the same content: the first frame is a complete hero.",
+      "threeD": "Not applicable: no real object must keep an exact shape. Any 3D is plate material and light around blank slabs; the real screens are placed in code.",
+      "weightLimit": "Phone largest paint 2.5 s and layout shift 0.1 (LEDGER 4in); a stated file size per crop and a still poster for each scene; 3D off the critical path on phone."
+    }
+  },
+  "client": "mubinflow-6903df",
+  "envelope": {
+    "artifact": "website-concept",
+    "author": "creative-director",
+    "builtFrom": [
+      {
+        "artifact": "website-brief",
+        "version": 1
+      },
+      {
+        "artifact": "brand-guidelines",
+        "version": 1
+      },
+      {
+        "artifact": "creative-direction",
+        "version": 1
+      },
+      {
+        "artifact": "marketing-strategy",
+        "version": 1
+      },
+      {
+        "artifact": "client-brief",
+        "version": 1
+      }
+    ],
+    "client": "mubinflow-6903df",
+    "date": "2026-12-16",
+    "handOff": [
+      {
+        "by": "2026-12-23",
+        "next": "Write each page to the concept; the headline and silence line are the approved words.",
+        "to": "copywriter"
+      },
+      {
+        "by": "2026-12-23",
+        "next": "Make the graphics to the concept.",
+        "to": "graphic-designer"
+      },
+      {
+        "by": "2026-12-23",
+        "next": "Review the five concept prompts; no picture call before the owner's go.",
+        "to": "generation-specialist"
+      },
+      {
+        "by": "2026-12-23",
+        "next": "Plan the build to the page map; make the screen retakes.",
+        "to": "web-developer"
+      },
+      {
+        "by": "2026-12-23",
+        "next": "Read the page map.",
+        "to": "cro-specialist"
+      }
+    ],
+    "openItems": [
+      {
+        "due": "2026-12-18",
+        "item": "Owner's go on the five approved concepts (our own site): no picture call before it",
+        "owner": "client"
+      },
+      {
+        "due": "2026-12-23",
+        "item": "Retake: first card at a narrow viewport, card 2 at 576 px, piece screen at device scale 3, phone viewport shots without the tab bar",
+        "owner": "web-developer"
+      },
+      {
+        "due": "2026-12-23",
+        "item": "Arabic-interface approval screen; Arabic wording and brand sheet",
+        "owner": "arabic-editor"
+      },
+      {
+        "due": "2026-12-23",
+        "item": "c6 and c13 are not buildable as drawn until their retakes land (card 2 at 576 px, scale-3 piece capture, phone shots); fallbacks apply meanwhile",
+        "owner": "web-developer"
+      }
+    ],
+    "reviews": [],
+    "status": "in-review",
+    "version": 1
+  },
+  "jobNumber": "C-0001-J001"
+}

@@ -1,0 +1,11 @@
+{
+  "artifact": "assessment-website",
+  "at": "2026-12-16T19:04:16.458Z",
+  "client": "mubinflow-6903df",
+  "id": "0e32b673-eacc-4580-8ac7-37ca70a7348d",
+  "jobNumber": "C-0001-J001",
+  "reviewer": "operations-manager",
+  "summary": "operations-manager approved the scrubbed assessment-website v1; no owner quote, score or weakness narrative remains.",
+  "verdict": "approved",
+  "version": 1
+}
