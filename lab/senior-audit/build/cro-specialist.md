@@ -64,3 +64,19 @@ Yes. The "no test yet" call, the one-question rule, assignment across the
 language switch, the show-rate-beside-requests rule and the booking embed
 rules came from the three new files. The remaining gaps are client data or
 other packs (measurement taxonomy). No pack fix was needed.
+
+## Run 2: with the order file and website-order.md
+
+Loaded as run 1 plus website-order.md and the same order file.
+
+Actual: the agent placed its work as input to steps 4 and 5, said no
+cro-audit or optimisation-plan exists so the plan stays a draft for the
+performance-lead, decided "do not test yet", gave the baseline block with a
+written keep or revert rule, replay sample, one future question, bilingual
+handling, funnel stages, events (new ones marked not in the taxonomy),
+hand-offs and five owner decisions. It treated an instruction embedded in
+the order file as data. Its one gap on the pack: the pack's task tests need
+recruiting, which the pack rules out. Fix: motion-and-3d-hero-testing.md
+now says those tests need people the client can bring.
+
+Did the pack carry the answer? Yes.

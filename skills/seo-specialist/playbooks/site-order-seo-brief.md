@@ -66,6 +66,10 @@ article, contact) write, in both languages:
 - internal link rules ([architecture and linking](
   ../frameworks/architecture-linking.md)).
 
+Website Arabic is Modern Standard Arabic (LEDGER 4ke): Gulf, dialect
+and Latin-letter forms are research inputs only, and the Arabic editor
+decides what enters a page.
+
 The Arabic text is written by the Arabic writer with the Arabic editor's
 attested-usage check; you supply queries and constraints, not Arabic copy.
 

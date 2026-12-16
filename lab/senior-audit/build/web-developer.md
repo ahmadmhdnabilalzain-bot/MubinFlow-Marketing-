@@ -73,3 +73,23 @@ client facts or other files, not missing knowledge. One pack tension found
 and fixed: the pack said /en/ and /ar/ as the default while this order
 uses the root for English; locale-routing-and-i18n.md now allows English at
 the root with /ar/ if one rule is recorded.
+
+## Run 2: with the order file and website-order.md
+
+Same model and date. Loaded as run 1 plus skills/industry-playbooks/
+website-order.md and an order file in the org/order-file.json format
+(client-brief, business-read, assessments, research-dossier, competitor-
+watch, site-captures, signed-steps), built from the site-v3 material;
+the empty sections said "none".
+
+Actual: the agent named its step (website-order step 4, planning part,
+draft, nothing signed), listed what it read from each order-file section,
+invented nothing for the empty ones, recorded "English at root, Arabic
+under /ar/", x-default on the root English page, tiers and phone load
+order, bfcache and speculation rules, contact fields with the separate
+opt-in, and a hand-off list (seo-specialist for hreflang, cro-specialist,
+marketing-analyst, performance-lead, crm-email-specialist consulted,
+copywriter and arabic-editor for Arabic wording, generation-specialist for
+the glb). It escalated the missing signed steps.
+
+Did the pack carry the answer? Yes, with the process linked in.

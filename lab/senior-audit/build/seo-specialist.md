@@ -59,3 +59,19 @@ files and match the bar. Fixed after the run: the run found hreflang-
 pairs.md and the new site-order brief differing on x-default; the brief now
 says x-default goes on a selector or fallback page and otherwise defers to
 hreflang-pairs.md. It also allows English at the root with /ar/.
+
+## Run 2: with the order file and website-order.md
+
+Loaded as run 1 plus website-order.md and the same order file.
+
+Actual: the agent placed itself before step 4, named outputs (keyword-map,
+URL plan, seo-change-set) and their sign-off by the performance-lead,
+planned the pages and no page for the six sectors, no volumes, Arabic
+approach, root plus /ar/ with one hreflang method, honest @graph markup,
+indexing and AI crawler decisions, the 3D rules, tests, gates and
+measurement. It raised a conflict: the pack's Arabic craft file mentions
+Gulf phrasing while website Arabic is Modern Standard Arabic (LEDGER 4ke).
+Fix: site-order-seo-brief.md now says Gulf, dialect and Latin-letter forms
+are research inputs only and the Arabic editor decides what enters a page.
+
+Did the pack carry the answer? Yes.
