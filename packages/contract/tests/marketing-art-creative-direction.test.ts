@@ -30,3 +30,16 @@ describe("creative-direction", () => {
     expect(path(p, value)).toBe(p);
   });
 });
+
+describe("the direction's headline is advisory (LEDGER 4ku)", () => {
+  it("accepts a headline marked advisory", () => {
+    expect(firstIssuePath(MarketingCreativeDirection,
+      withPath(good, "body.theIdea.headlineBinding", "advisory")))
+      .toBe("");
+  });
+  it.each(["fixed", "required", "every-concept"])(
+    "refuses a headline that binds the concepts (%s)", (v) => {
+      expect(path("body.theIdea.headlineBinding", v))
+        .toBe("body.theIdea.headlineBinding");
+    });
+});

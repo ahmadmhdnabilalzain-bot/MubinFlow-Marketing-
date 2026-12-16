@@ -20,3 +20,10 @@ describe("website-brief", () => {
     expect(path(p, value)).toBe(p);
   });
 });
+
+describe("the brief fixes no headline (LEDGER 4ku)", () => {
+  it.each(["body.headline", "body.pages.0.headline",
+    "body.limits.requiredHeadline"])("refuses a headline at %s", (p) => {
+    expect(path(p, "You approve every piece.")).toBeTruthy();
+  });
+});

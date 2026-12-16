@@ -58,12 +58,16 @@ describe("website-concept", () => {
   });
 });
 
+const LED = (i: number, shows = "product") => ({ led: true, shows,
+  screenIds: [`screen-${i}`], screens: "placed-in-code",
+  sampleDataLabelled: true });
+
 describe("the product-led floor of a software business", () => {
   const led = (n: number) => {
     let doc = withPath(good, "body.business.software", true);
     for (let i = 0; i < n; i++) {
       doc = withPath(doc, `body.landingConcepts.${i}.product`,
-        { led: true, screens: "placed-in-code", sampleDataLabelled: true });
+        LED(i));
     }
     return doc;
   };
@@ -76,17 +80,83 @@ describe("the product-led floor of a software business", () => {
   });
   it("needs the screen placed, and sample data labelled", () => {
     const bad = withPath(led(3), "body.landingConcepts.0.product",
-      { led: true, screens: "none", sampleDataLabelled: true });
+      { ...LED(0), screens: "none" });
     expect(firstIssuePath(MarketingWebsiteConcept, bad))
       .toBe("body.landingConcepts.0.product");
     const bad2 = withPath(led(3), "body.landingConcepts.0.product",
-      { led: true, screens: "placed-by-edit", sampleDataLabelled: false });
+      { ...LED(0), screens: "placed-by-edit", sampleDataLabelled: false });
     expect(firstIssuePath(MarketingWebsiteConcept, bad2))
       .toBe("body.landingConcepts.0.product");
   });
 });
 
-const FP = "14c6852179817b";
+const BREADTH = (doc: typeof good, i: number, k: string, v: unknown) =>
+  withPath(doc, `body.landingConcepts.${i}.${k}`, v);
+const none = { led: false, shows: "none", screenIds: [], screens: "none",
+  sampleDataLabelled: false };
+
+describe("five concepts that say different things (LEDGER 4ku)", () => {
+  it.each([
+    ["one headline in two concepts", "headline", "headline of bean-path"],
+    ["one message in two concepts", "message", "MESSAGE  of bean-path"],
+  ])("rejects %s, at the second", (_n, k, v) => {
+    expect(firstIssuePath(MarketingWebsiteConcept,
+      BREADTH(good, 1, k, v))).toBe(`body.landingConcepts.1.${k}`);
+  });
+  it("rejects five concepts that carry only two statements", () => {
+    let doc = good;
+    for (let i = 0; i < 5; i++) doc = BREADTH(doc, i, "statement", `S${i % 2}`);
+    expect(firstIssuePath(MarketingWebsiteConcept, doc))
+      .toBe("body.landingConcepts");
+  });
+  it("accepts three statements, and rejects a malformed one", () => {
+    let doc = good;
+    for (let i = 0; i < 5; i++) doc = BREADTH(doc, i, "statement", `S${i % 3}`);
+    expect(MarketingWebsiteConcept.safeParse(doc).success).toBe(true);
+    expect(firstIssuePath(MarketingWebsiteConcept,
+      BREADTH(good, 0, "statement", "strategy")))
+      .toBe("body.landingConcepts.0.statement");
+  });
+  it("lets a screen in two concepts, and refuses it in three", () => {
+    const shared = { ...LED(0), screenIds: ["approval-card"] };
+    let doc = good;
+    for (let i = 0; i < 2; i++) doc = BREADTH(doc, i, "product", shared);
+    expect(MarketingWebsiteConcept.safeParse(doc).success).toBe(true);
+    doc = BREADTH(doc, 2, "product", shared);
+    expect(firstIssuePath(MarketingWebsiteConcept, doc))
+      .toBe("body.landingConcepts");
+  });
+});
+
+describe("product-led is the product or real output (LEDGER 4ku)", () => {
+  it("accepts real output with no app screen", () => {
+    const doc = BREADTH(good, 0, "product", { ...LED(0, "output"),
+      screenIds: ["real-post-march"] });
+    expect(MarketingWebsiteConcept.safeParse(doc).success).toBe(true);
+  });
+  it("refuses a concept led by neither", () => {
+    expect(firstIssuePath(MarketingWebsiteConcept, BREADTH(good, 0,
+      "product", { ...none, led: true })))
+      .toBe("body.landingConcepts.0.product");
+    expect(firstIssuePath(MarketingWebsiteConcept, BREADTH(good, 0,
+      "product", { ...LED(0), led: false })))
+      .toBe("body.landingConcepts.0.product");
+  });
+  it("needs what it shows named", () => {
+    expect(firstIssuePath(MarketingWebsiteConcept, BREADTH(good, 0,
+      "product", { ...LED(0), screenIds: [] })))
+      .toBe("body.landingConcepts.0.product.screenIds");
+  });
+  it("counts output towards the software floor of three", () => {
+    let doc = withPath(good, "body.business.software", true);
+    for (let i = 0; i < 3; i++) {
+      doc = BREADTH(doc, i, "product", LED(i, i === 0 ? "output" : "product"));
+    }
+    expect(MarketingWebsiteConcept.safeParse(doc).success).toBe(true);
+  });
+});
+
+const FP = "b6ba9ab60d6d5";
 const own = (go: object | undefined) => withPath(good, "body.conceptReview",
   { job: "agency-only", ...(go ? { ownerGo: go } : {}) });
 const go = (o: object = {}) => ({ sheet: "sheets/five.pdf",

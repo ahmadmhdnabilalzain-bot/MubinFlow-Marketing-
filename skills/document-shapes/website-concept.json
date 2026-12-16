@@ -129,7 +129,7 @@
       "pageMap": {
         "minItems": 1,
         "type": "array",
-        "items": {"$ref": "#/$defs/__schema25"}
+        "items": {"$ref": "#/$defs/__schema26"}
       },
       "lookAndMotion": {
         "type": "object",
@@ -138,7 +138,7 @@
           "colourUse": {
             "minItems": 1,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema27"}
+            "items": {"$ref": "#/$defs/__schema28"}
           },
           "imagery": {"type": "string", "minLength": 1, "maxLength": 600},
           "motion": {"type": "string", "minLength": 1, "maxLength": 600}
@@ -664,6 +664,9 @@
           "composition": {"type": "string", "minLength": 1, "maxLength": 200},
           "world": {"type": "string", "minLength": 1, "maxLength": 200},
           "promptData": {"type": "string", "minLength": 1, "maxLength": 2000},
+          "headline": {"type": "string", "minLength": 1, "maxLength": 200},
+          "message": {"type": "string", "minLength": 1, "maxLength": 200},
+          "statement": {"type": "string", "pattern": "^S\\d{1,2}$"},
           "status": {
             "type": "string",
             "enum": ["approved", "rejected", "dropped"]
@@ -685,13 +688,28 @@
             "type": "object",
             "properties": {
               "led": {"type": "boolean"},
+              "shows": {
+                "type": "string",
+                "enum": ["product", "output", "none"]
+              },
+              "screenIds": {
+                "maxItems": 6,
+                "type": "array",
+                "items": {"$ref": "#/$defs/__schema25"}
+              },
               "screens": {
                 "type": "string",
                 "enum": ["placed-by-edit", "placed-in-code", "none"]
               },
               "sampleDataLabelled": {"type": "boolean"}
             },
-            "required": ["led", "screens", "sampleDataLabelled"],
+            "required": [
+              "led",
+              "shows",
+              "screenIds",
+              "screens",
+              "sampleDataLabelled"
+            ],
             "additionalProperties": false
           }
         },
@@ -702,6 +720,9 @@
           "composition",
           "world",
           "promptData",
+          "headline",
+          "message",
+          "statement",
           "status",
           "sectorFile",
           "sectorCheck",
@@ -712,7 +733,8 @@
         "additionalProperties": false
       },
       "__schema24": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,39}$"},
-      "__schema25": {
+      "__schema25": {"type": "string", "minLength": 1, "maxLength": 80},
+      "__schema26": {
         "type": "object",
         "properties": {
           "page": {"type": "string", "minLength": 1, "maxLength": 80},
@@ -721,7 +743,7 @@
           "languages": {
             "minItems": 1,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema26"}
+            "items": {"$ref": "#/$defs/__schema27"}
           },
           "visitorAction": {"type": "string", "minLength": 1, "maxLength": 200}
         },
@@ -734,8 +756,8 @@
         ],
         "additionalProperties": false
       },
-      "__schema26": {"type": "string", "enum": ["en", "ar"]},
-      "__schema27": {
+      "__schema27": {"type": "string", "enum": ["en", "ar"]},
+      "__schema28": {
         "type": "object",
         "properties": {
           "name": {"type": "string", "minLength": 1, "maxLength": 60},

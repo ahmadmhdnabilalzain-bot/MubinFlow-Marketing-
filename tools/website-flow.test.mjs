@@ -290,8 +290,10 @@ const written = (n, over = {}) => Array.from({ length: n }, (_x, i) => ({
   composition: `comp ${i}`, world: 'same world',
   status: i < 5 ? 'approved' : 'rejected', rejectedWhy: 'no fit',
   sectorFile: 'sector-technology.md', sectorCheck: { passed: true },
-  fit: 'fit', product: { led: i < 3, screens: 'placed-in-code' },
-  ...over }));
+  fit: 'fit', headline: `headline ${i}`, message: `message ${i}`,
+  statement: `S${i % 4 + 1}`, product: { led: i < 3,
+    shows: i < 3 ? 'product' : 'none', screenIds: i < 3 ? [`screen ${i}`]
+      : [], screens: 'placed-in-code' }, ...over }));
 const loop = (list, extra = {}) => ({ landingConcepts: list,
   conceptComments: [], business: { software: false }, ...extra });
 
@@ -325,7 +327,8 @@ test('a software business shows the real product in three of five', () => {
   const sw = { business: { software: true } };
   assert.deepEqual(conceptLoopProblems(loop(written(8), sw)), []);
   const two = written(8);
-  two[2].product.led = false;
+  two[2].product = { ...two[2].product, led: false, shows: 'none',
+    screenIds: [] };
   assert.deepEqual(conceptLoopProblems(loop(two, sw)),
     ['concepts: software shows the product in 2 of five, at least 3']);
 });

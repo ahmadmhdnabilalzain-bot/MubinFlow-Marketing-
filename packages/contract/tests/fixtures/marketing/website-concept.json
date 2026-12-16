@@ -148,6 +148,8 @@
         "fitBy": "creative-director",
         "product": {
           "led": false,
+          "shows": "none",
+          "screenIds": [],
           "screens": "none",
           "sampleDataLabelled": false
         },
@@ -157,7 +159,10 @@
             "thread of warm light running towards a cup, copper",
             "and cream, calm ground on the left, no words"
           ]
-        }
+        },
+        "headline": "Headline of bean-path",
+        "message": "Message of bean-path",
+        "statement": "S1"
       },
       {
         "id": "drum-glow",
@@ -175,6 +180,8 @@
         "fitBy": "creative-director",
         "product": {
           "led": false,
+          "shows": "none",
+          "screenIds": [],
           "screens": "none",
           "sampleDataLabelled": false
         },
@@ -184,7 +191,10 @@
             "beans, copper glass, dark room, a brass plate",
             "reading BATCH 07, calm ground on the left"
           ]
-        }
+        },
+        "headline": "Headline of drum-glow",
+        "message": "Message of drum-glow",
+        "statement": "S2"
       },
       {
         "id": "quoz-map",
@@ -202,6 +212,8 @@
         "fitBy": "creative-director",
         "product": {
           "led": false,
+          "shows": "none",
+          "screenIds": [],
           "screens": "none",
           "sampleDataLabelled": false
         },
@@ -211,7 +223,10 @@
             "glass tiles, glowing batch pins, copper and",
             "indigo, no words, calm ground on the left"
           ]
-        }
+        },
+        "headline": "Headline of quoz-map",
+        "message": "Message of quoz-map",
+        "statement": "S3"
       },
       {
         "id": "cup-layers",
@@ -229,6 +244,8 @@
         "fitBy": "creative-director",
         "product": {
           "led": false,
+          "shows": "none",
+          "screenIds": [],
           "screens": "none",
           "sampleDataLabelled": false
         },
@@ -238,7 +255,10 @@
             "and floating cards of tasting notes orbiting it,",
             "copper rim light, no words"
           ]
-        }
+        },
+        "headline": "Headline of cup-layers",
+        "message": "Message of cup-layers",
+        "statement": "S4"
       },
       {
         "id": "sack-skyline",
@@ -256,6 +276,8 @@
         "fitBy": "creative-director",
         "product": {
           "led": false,
+          "shows": "none",
+          "screenIds": [],
           "screens": "none",
           "sampleDataLabelled": false
         },
@@ -265,7 +287,10 @@
             "a quay at dawn, pale sea light, no words, calm",
             "ground on the left"
           ]
-        }
+        },
+        "headline": "Headline of sack-skyline",
+        "message": "Message of sack-skyline",
+        "statement": "S1"
       },
       {
         "id": "roast-clock",
@@ -284,6 +309,8 @@
         "fitBy": "creative-director",
         "product": {
           "led": false,
+          "shows": "none",
+          "screenIds": [],
           "screens": "none",
           "sampleDataLabelled": false
         },
@@ -292,7 +319,10 @@
             "a clock face made of roasted beans on a white",
             "studio floor"
           ]
-        }
+        },
+        "headline": "Headline of roast-clock",
+        "message": "Message of roast-clock",
+        "statement": "S2"
       },
       {
         "id": "origin-globe",
@@ -316,10 +346,15 @@
         "fitBy": "creative-director",
         "product": {
           "led": false,
+          "shows": "none",
+          "screenIds": [],
           "screens": "none",
           "sampleDataLabelled": false
         },
-        "promptData": "a spinning globe of coffee beans in space"
+        "promptData": "a spinning globe of coffee beans in space",
+        "headline": "Headline of origin-globe",
+        "message": "Message of origin-globe",
+        "statement": "S3"
       },
       {
         "id": "steam-poster",
@@ -343,10 +378,15 @@
         "fitBy": "creative-director",
         "product": {
           "led": false,
+          "shows": "none",
+          "screenIds": [],
           "screens": "none",
           "sampleDataLabelled": false
         },
-        "promptData": "steam rising from a mug in a pale kitchen"
+        "promptData": "steam rising from a mug in a pale kitchen",
+        "headline": "Headline of steam-poster",
+        "message": "Message of steam-poster",
+        "statement": "S4"
       }
     ],
     "conceptComments": [

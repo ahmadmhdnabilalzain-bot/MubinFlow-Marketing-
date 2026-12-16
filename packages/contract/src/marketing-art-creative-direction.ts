@@ -59,8 +59,12 @@ const Problem = marketingSection({
   insight: marketingProse(800),
 });
 
+/** The headline here is the direction's own line. It is advisory: the
+ * website concepts (LEDGER 4ku) each write their own headline, and none
+ * must use this one. A document that calls it fixed is refused. */
 const Idea = marketingSection({
   headline: text(1, 200),
+  headlineBinding: z.literal("advisory").optional(),
   repeatingDevice: marketingProse(800),
   swapTest: marketingProse(600),
   fixedElements: text(1, 200),

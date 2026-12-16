@@ -1,6 +1,8 @@
 // The review loop of a website step (LEDGER 4kf): a step is done only
 // when every blocking point is closed by a reviewer, with an answer,
 // and its record names the order file version it read (LEDGER 4kh).
+import { breadthProblems, productLed, productProblems }
+  from './concept-breadth.mjs';
 const list = (v) => (Array.isArray(v) ? v : []);
 
 /** Why a step record cannot be marked done; empty when it can. */
@@ -125,9 +127,11 @@ export function conceptLoopProblems(body) {
   if (approved.length !== CONCEPT_COUNT) {
     out.push(`concepts: ${approved.length} approved, ${CONCEPT_COUNT} needed`);
   }
-  for (const c of approved) out.push(...approvedProblems(c, comments));
-  out.push(...distinctProblems(approved));
-  const led = approved.filter((c) => c.product?.led).length;
+  for (const c of approved) {
+    out.push(...approvedProblems(c, comments), ...productProblems(c));
+  }
+  out.push(...distinctProblems(approved), ...breadthProblems(approved));
+  const led = productLed(approved).length;
   if (body?.business?.software && led < PRODUCT_LED_MIN) {
     out.push(`concepts: software shows the product in ${led} of five, ` +
       `at least ${PRODUCT_LED_MIN}`);
@@ -211,7 +215,8 @@ export function sendProblems({ to, marked, ownSite, paid, approved }) {
 export function conceptFingerprint(list) {
   const text = [...list].filter((c) => c.status === 'approved')
     .sort((a, b) => a.id.localeCompare(b.id)).map((c) => [c.id,
-      c.centralIdea, c.device, c.composition, c.world, c.promptData]
+      c.centralIdea, c.device, c.composition, c.world, c.promptData,
+      c.headline, c.message, c.statement]
       .join('|')).join('\n');
   let h1 = 0xdeadbeef;
   let h2 = 0x41c6ce57;
