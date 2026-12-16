@@ -69,9 +69,15 @@ progress against one yardstick.
    motion smoothness, type, what to fix first, verdict `fix` or
    `accept`.
 5. **Fix** the first item named, then the next, as far as the round
-   allows. A fix you disagree with is answered in writing in `fixes`,
-   not skipped.
-6. **Record** the round (below), then start the next.
+   allows; the round names at most the five highest-impact defects. A
+   fix you disagree with is answered in writing in `fixes`, not
+   skipped.
+6. **Re-run the checks.** Build, type check, lint, tests, console and
+   network, then film again. Compare the new stills with the previous
+   round's own stills as well as the references: a fix that made
+   another part worse shows here.
+7. **Record** the round (below) and add one line to the lessons
+   register (below), then start the next.
 
 ## How many rounds
 
@@ -111,6 +117,16 @@ date: 2026-12-15
 - With `grade.premium` true: at least three rounds, every round but
   the last `fix`, the last `accept`. The record is checked by the
   host; a premium page without them cannot be signed off.
+
+## Lessons register
+
+One line per round in the build notes, kept with the client's build
+file and read at the start of the next build for the same client:
+what failed, its cause, and the pack rule or check it led to (or
+"no rule yet" and who is told). A lesson names a cause, not a person.
+Two rounds with the same cause means the pack needs a fix: tell the
+lead. Paid waste has its own lesson line in the
+[pre-handoff](../../checklists/pre-handoff.md) "Right first time".
 
 ## Failure it prevents
 

@@ -32,6 +32,13 @@ and any alert.
    average; alert at a drop over 40%. [judgment]
 7. **Search Console**: crawl stats and Core Web Vitals reports.
    [S145][S146]
+8. **Security events**: failed logins, webhook signature failures and
+   new admin users are logged with time and source and alerted to the
+   operations-manager. Done when a test failed login appears in the log.
+9. **Reading logs**: start at the alert time, filter to the failing
+   path, read status codes and the first error, not the last; note the
+   deploy or setting change nearest before it. Quote one line as
+   evidence. [judgment]
 
 ## Weekly routine (30 minutes per site)
 
@@ -44,6 +51,17 @@ and any alert.
 5. Field vitals trend.
 6. Security: failed logins, new admin users, file changes.
 7. Log what you did and found.
+
+## Post-launch review (output format)
+
+Written at 7 and 30 days after release, one page, saved with the
+build file: release date and build version; what was measured then
+and now (events, lead count, vitals in lab and field, errors); defects
+found since release and their retest result; changes made and who
+released them; what the data says to do next
+([iterate from data](iterate-from-data.md)); lessons, one line each
+(cause and rule). Facts only: an unread figure is "Not known:" and
+when it will be. [judgment]
 
 ## Choosing
 

@@ -8242,3 +8242,12 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - tier: P
 - supports: details and summary give a native disclosure widget; a
   shared name attribute makes an accordion with one open at a time
+## S45800
+- title: The Open Graph protocol
+- publisher: ogp.me
+- url: https://ogp.me/
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: required properties og:title, og:type, og:image, og:url as
+  meta tags in the page head

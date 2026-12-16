@@ -32,11 +32,36 @@ the 40 minutes; run in step order, the day grows by 22 minutes.
 
 1. **Freeze.** Note the build version and commit. Done when the report
    names what was tested.
-2. **Devices and browsers.** Test a current iPhone with Safari, a
-   mid-range Android with Chrome, a desktop with Chrome and Safari or
-   Firefox, and 320, 375, 768, 1280 px widths. The test set follows the
-   client's analytics; if none, use that set. [judgment] Done when each
-   row has pass or a logged defect with a screenshot.
+2. **Devices and browsers.** No real handsets are held (LEDGER 4cx).
+   Run an emulated phone profile (Chromium device mode, touch and
+   throttling on) for iPhone-class Safari and mid-range Android
+   Chrome, a desktop Chrome, and a WebKit or Firefox engine run
+   where available, at 320, 375, 768, 1280 px. The set follows the
+   client's analytics; if none, use that set. [judgment] A line not
+   run on the named engine is UNVERIFIED, with its residual risk
+   (for example "iOS Safari toolbar and keyboard behaviour not
+   observed"), per [pre-handoff](../checklists/pre-handoff.md).
+   Done when each row has pass or a logged defect with a screenshot.
+   Responsive pass: tables and complex content at 320 and 375 px
+   scroll inside their own block, never the page [S250]; sticky bars,
+   forms and navigation work at every width.
+   Label each line tested, partly tested, untested or blocked (name
+   the blocker); never a bare "pass" for what was not run.
+2b. **Interactive components.** Reach each by keyboard and by
+   touch at 390 and 1280 px, in both languages: header and footer
+   nav, dropdowns and mega menus (open, close on Escape, no hover
+   trap), the mobile menu (open, close, focus returns), search (empty,
+   no result, Arabic query), filters, sorting and pagination (state
+   kept after back, URL reflects it), tabs, accordions, dialogs and
+   drawers (focus in, focus back, Escape closes), video controls
+   (play, mute, captions, pause), download links (opens, right file,
+   size stated), sign-in and booking states. Each with its empty,
+   loading, success and error case. Done when every control in the
+   [qa-report](../templates/qa-report.md) components table has a
+   result.
+   **Console and network** on first load and after each interaction:
+   no console error, no failed or blocked request, no third-party
+   call outside the script register. Record the counts.
 3. **Links.** Crawl every link and button: internal 200, external
    reachable, `tel:` and `wa.me` open the right app, anchors land
    below the sticky header. Open flagged links by hand because
@@ -74,6 +99,10 @@ the 40 minutes; run in step order, the day grows by 22 minutes.
 9. **Search basics**: one h1, title, description, canonical,
    `noindex` as specified, hreflang pairs reciprocal, sitemap and
    robots unaffected, schema validates if present, redirects tested.
+   Social preview: `og:title`, `og:image` and `og:url` present and
+   the image address resolves, link text matches the page. [S45800]
+   Preview cards cache on the platforms; a live card is not read
+   here, so mark it UNVERIFIED.
    [S137][S138][S140]
 10. **Security and privacy**: HTTPS everywhere, no mixed content,
     headers set as agreed, no secrets in source, consent banner works

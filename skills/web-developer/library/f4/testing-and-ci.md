@@ -12,7 +12,8 @@ Not for: manual pre-launch checks (see
 
 Map: what to test from "The test pyramid for a site"; Playwright from
 "End-to-end with Playwright"; visual tests from "Visual regression";
-the pipeline from "GitHub Actions"; the choice from "Choosing".
+lint and per-stage checks from "Lint, types and every stage"; the
+pipeline from "GitHub Actions"; the choice from "Choosing".
 
 ## The test pyramid for a site
 
@@ -65,6 +66,22 @@ the pipeline from "GitHub Actions"; the choice from "Choosing".
 - Depart when: the flow runs inside a payment provider's hosted page
   or a captcha. Test up to the hand-off and after the return, with a
   sandbox account for the provider; never automate the live checkout.
+
+## Lint, types and every stage
+
+- Rule: run lint and the type check after each build stage, not only in
+  CI at the end; a stage is done when both pass. [judgment]
+- Starting point: one linter config in the repository (the framework's
+  own preset, plus the accessibility rules where the framework ships
+  them); the theme checker for Shopify themes. Fix a warning or write
+  why it stays; never disable a rule file-wide to go green.
+- Git: one branch per task, small commits, a message that says why;
+  never commit to the production branch directly or force-push a shared
+  branch. Where the workspace tool holds the repository, use its
+  restore point in place of a branch. [judgment]
+- Trap: all checks at the end; the failure list is long and the cause
+  is buried. Test after each stage and keep the output as evidence for
+  the `qa-report`.
 
 ## Visual regression
 
