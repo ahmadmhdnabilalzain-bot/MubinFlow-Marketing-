@@ -43,8 +43,8 @@ eight doors, two open.
 Headlines are drafts in both languages; the Arabic is written for
 Arabic readers, not mirrored.
 
-1. **Hero.** EN: "One flow. Every UAE sector." AR: "مسار واحد.
-   كل قطاع في الإمارات." The thread arrives out of the dark, loops
+1. **Hero.** EN: "One family. Eight UAE sectors." AR: "عائلة واحدة. ثمانية
+   قطاعات في الإمارات." The thread arrives out of the dark, loops
    once and settles into the wordmark. Two actions: "Choose your
    sector" and the language switch.
 2. **The family** (pinned, scroll-driven). EN: "Eight systems. One

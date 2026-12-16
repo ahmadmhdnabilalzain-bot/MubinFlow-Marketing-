@@ -1,13 +1,15 @@
 // Our own words, English and Arabic. Client facts live in source.js.
 export const COPY = {
   en: {
-    title: "MubinFlow: one flow, every UAE sector",
-    description: "A family of business systems, one for each UAE "
-      + "sector. Marketing and Insurance Brokers are open today.",
+    title: "MubinFlow: business systems for UAE sectors",
+    description: "MubinFlow is a family of business systems for UAE "
+      + "sectors. Marketing and Insurance Brokers are open today. Six "
+      + "more sectors are coming.",
     skip: "Skip to content",
-    heroEyebrow: "A family of business systems",
-    heroH1: "One flow. Eight sectors.",
-    heroSub: "One system for each UAE sector. Two are open today.",
+    heroEyebrow: "Systems for UAE businesses",
+    heroH1: "One family. Eight UAE sectors.",
+    heroSub: "Marketing and Insurance Brokers are open today. Six more "
+      + "sectors are coming.",
     heroAction: "Choose your sector",
     railLabel: "Sectors",
     soon: "Coming soon",
@@ -19,32 +21,38 @@ export const COPY = {
       "Quotations from several insurers", "Premiums", "Commissions",
       "Claims"],
     moreH: "More sectors are coming.",
-    scene: "Three-dimensional scene: a thread of light passing through "
-      + "eight rings, two of them lit.",
+    scene: "Screens from the Marketing system, showing work waiting "
+      + "for your approval.",
+    ctaMarketing: "Start with Marketing",
+    ctaInsurance: "Book a demo for Insurance Brokers",
     social: "Follow",
     langName: "English",
   },
   ar: {
-    title: "MubinFlow: مسار واحد لكل قطاع في الإمارات",
-    description: "عائلة من أنظمة الأعمال، نظام لكل قطاع في الإمارات. "
-      + "نظاما التسويق ووسطاء التأمين متاحان اليوم.",
+    title: "MubinFlow: أنظمة أعمال لقطاعات الإمارات",
+    description: "MubinFlow عائلة من أنظمة الأعمال لقطاعات الإمارات. "
+      + "نظام التسويق ونظام وسطاء التأمين متاحان اليوم، وستنضم "
+      + "إليهما ستة قطاعات أخرى.",
     skip: "انتقل إلى المحتوى",
-    heroEyebrow: "عائلة من أنظمة الأعمال",
-    heroH1: "مسار واحد. ثمانية قطاعات.",
-    heroSub: "نظام لكل قطاع في الإمارات. اثنان منها متاحان اليوم.",
+    heroEyebrow: "أنظمة للشركات والمؤسسات في الإمارات",
+    heroH1: "عائلة واحدة. ثمانية قطاعات في الإمارات.",
+    heroSub: "نظام التسويق ونظام وسطاء التأمين متاحان اليوم، "
+      + "وستنضم إليهما ستة قطاعات أخرى.",
     heroAction: "اختر قطاعك",
     railLabel: "القطاعات",
     soon: "قريباً",
-    marketingH: "أنت تعتمد كل عمل.",
-    marketingMakes: ["منشورات", "إعلانات", "شعارات", "مواقع",
-      "محتوى SEO وGEO"],
-    insuranceH: "التجديدات والعروض والمطالبات.",
+    marketingH: "كل عمل يمرّ باعتمادك.",
+    marketingMakes: ["منشورات التواصل الاجتماعي", "إعلانات", "شعارات",
+      "مواقع إلكترونية",
+      'محتوى <bdi lang="en">SEO</bdi> و<bdi lang="en">GEO</bdi>'],
+    insuranceH: "التجديدات وعروض الأسعار والمطالبات.",
     insuranceHas: ["سجلات العملاء", "تذكيرات التجديد",
-      "عروض أسعار من عدة شركات تأمين", "الأقساط", "العمولات",
+      "عروض الأسعار من عدة شركات تأمين", "الأقساط", "العمولات",
       "المطالبات"],
-    moreH: "قطاعات أخرى قادمة.",
-    scene: "مشهد ثلاثي الأبعاد: خيط من الضوء يمر عبر ثماني حلقات، "
-      + "اثنتان منها مضاءتان.",
+    moreH: "المزيد من القطاعات قادم.",
+    scene: "شاشات من نظام التسويق تعرض أعمالاً بانتظار اعتمادك.",
+    ctaMarketing: "ابدأ باستخدام نظام التسويق",
+    ctaInsurance: "طلب عرض توضيحي لنظام وسطاء التأمين",
     social: "تابعنا",
     langName: "العربية",
   },

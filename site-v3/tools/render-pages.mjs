@@ -46,7 +46,7 @@ function page(lang) {
 <canvas id="stage" aria-hidden="true"></canvas>
 <div class="poster" aria-hidden="true"></div>
 <header class="bar">
-  <a class="mark" href="${lang === "ar" ? "/ar/" : "/"}"
+  <a class="mark" href="${lang === "ar" ? "/ar/" : "/"}" lang="en"
     aria-label="MubinFlow">
     <img src="${base}brand/mubinflow-wordmark-paper.svg" alt="MubinFlow"
       width="172" height="24"></a>

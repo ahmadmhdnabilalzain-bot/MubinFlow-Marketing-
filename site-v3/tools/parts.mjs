@@ -1,7 +1,9 @@
 // The body sections, shared by both languages.
 import { LIVE, ORDER } from "../src/copy.js";
 
-const li = (items, esc) => items.map((t) => `<li>${esc(t)}</li>`).join("");
+const rich = (s, esc) => (s.includes("<bdi") ? s : esc(s));
+const li = (items, esc) => items.map((t) => `<li>${rich(t, esc)}</li>`)
+  .join("");
 
 export function sections(lang, c, s, rail, esc) {
   const m = s.sectors.marketing, i = s.sectors.insurance;
@@ -19,16 +21,18 @@ export function sections(lang, c, s, rail, esc) {
 <section class="beat" id="marketing" data-cam="0">
   <p class="eyebrow">${esc(m.name)}</p>
   <h2>${esc(c.marketingH)}</h2>
-  <p>${esc(m.line)}</p>
+  <p>${rich(m.line, esc)}</p>
   <ul class="tags">${li(c.marketingMakes, esc)}</ul>
-  <a class="cta" href="${LIVE.marketing.href}">${esc(m.action)}</a>
+  <a class="cta" href="${LIVE.marketing.href}"
+    aria-label="${esc(c.ctaMarketing)}">${esc(m.action)}</a>
 </section>
 <section class="beat" id="insurance" data-cam="1">
   <p class="eyebrow">${esc(i.name)}</p>
   <h2>${esc(c.insuranceH)}</h2>
-  <p>${esc(i.line)}</p>
+  <p>${rich(i.line, esc)}</p>
   <ul class="ledger">${li(c.insuranceHas, esc)}</ul>
-  <a class="cta" href="${LIVE.insurance.href}">${esc(i.action)}</a>
+  <a class="cta" href="${LIVE.insurance.href}"
+    aria-label="${esc(c.ctaInsurance)}">${esc(i.action)}</a>
 </section>
 <section class="beat more" id="more" data-cam="more">
   <h2>${esc(c.moreH)}</h2>
@@ -62,7 +66,7 @@ export function footer(lang, c, s, esc, accounts) {
     <nav aria-label="${esc(c.social)}"><h3>${esc(c.social)}</h3>
       <ul>${social.join("")}</ul></nav>
   </div>
-  <p class="made">${esc(f.made)}</p>
+  <p class="made">${rich(f.made, esc)}</p>
   <p class="copy"><bdi>${esc(f.copyright)}</bdi></p>
 </footer>`;
 }

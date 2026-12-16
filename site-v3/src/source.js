@@ -5,10 +5,10 @@
 export const SOURCE = {
   "en": {
     "footer": {
-      "tagline": "A family of systems, one for each UAE sector.",
+      "tagline": "A family of systems for UAE sectors.",
       "product": "Products",
       "company": "Company",
-      "legal": "Legal",
+      "legal": "Terms and privacy",
       "about": "About the company",
       "follow": "QuotesDone Technologies on {n}",
       "contact": "Contact",
@@ -18,17 +18,20 @@ export const SOURCE = {
         "MubinFlow is made by QuotesDone Technologies, Dubai,",
         " United Arab Emirates.",
       ].join(""),
-      "licence": "DET Dubai Trader Licence No. 1633275",
+      "licence": [
+        "Dubai Department of Economy and Tourism (DET) Trader",
+        " Licence No. 1633275",
+      ].join(""),
       "copyright": "© 2026 QuotesDone Technologies",
     },
     "sectors": {
       "marketing": {
         "name": "Marketing",
         "line": [
-          "AI specialists make your social posts, ads, logos, w",
-          "ebsites and SEO and GEO content (being found on Goog",
-          "le and named in AI answers). You approve every piece",
-          " before it is used.",
+          "AI agents make your social posts, ads, logos, websit",
+          "es and SEO and GEO content (being found on Google an",
+          "d named in AI answers). You approve every piece befo",
+          "re it is used.",
         ].join(""),
         "action": "Start",
       },
@@ -71,22 +74,22 @@ export const SOURCE = {
   },
   "ar": {
     "footer": {
-      "tagline": "عائلة من الأنظمة، نظام لكل قطاع في الإمارات.",
+      "tagline": "عائلة من الأنظمة لقطاعات الإمارات.",
       "product": "المنتجات",
       "company": "الشركة",
       "legal": "الشروط والخصوصية",
       "about": "عن الشركة",
       "follow": "QuotesDone Technologies على {n}",
-      "contact": "التواصل",
+      "contact": "تواصل معنا",
       "privacy": "الخصوصية",
       "terms": "شروط الاستخدام",
       "made": [
-        "MubinFlow من صنع QuotesDone Technologies، دبي، الإما",
-        "رات العربية المتحدة.",
+        "<bdi>MubinFlow</bdi> من تطوير شركة <bdi>QuotesDone T",
+        "echnologies</bdi>، دبي، الإمارات العربية المتحدة.",
       ].join(""),
       "licence": [
-        "رخصة تاجر دبي من دائرة الاقتصاد والسياحة، رقم 163327",
-        "5",
+        "رخصة تاجر دبي الصادرة عن دائرة الاقتصاد والسياحة، رق",
+        "م 1633275",
       ].join(""),
       "copyright": "© 2026 QuotesDone Technologies",
     },
@@ -94,19 +97,21 @@ export const SOURCE = {
       "marketing": {
         "name": "التسويق",
         "line": [
-          "متخصصو الذكاء الاصطناعي يعدّون منشوراتك وإعلاناتك وش",
-          "عاراتك ومواقعك ومحتوى SEO وGEO (الظهور في جوجل وفي إ",
-          "جابات الذكاء الاصطناعي). وأنت تعتمد كل عمل قبل استخد",
-          "امه",
+          "وكلاء ذكاء اصطناعي متخصصون يعدّون لك منشورات التواصل",
+          " الاجتماعي والإعلانات والشعارات والمواقع الإلكترونية",
+          " ومحتوى <bdi lang=\"en\">SEO</bdi> و<bdi lang=\"en\"",
+          ">GEO</bdi> (أي ظهورك في نتائج جوجل وذكر اسمك في إجاب",
+          "ات الذكاء الاصطناعي). وأنت تعتمد كل عمل قبل استخدامه",
+          ".",
         ].join(""),
         "action": "ابدأ",
       },
       "insurance": {
         "name": "وسطاء التأمين",
         "line": [
-          "سجلات العملاء، وتذكيرات التجديد، وعروض الأسعار من عد",
-          "ة شركات تأمين، والأقساط، والعمولات، والمطالبات، في ن",
-          "ظام واحد لوسطاء التأمين في الإمارات",
+          "نظام واحد لوسطاء التأمين في الإمارات يجمع سجلات العم",
+          "لاء، وتذكيرات التجديد، وعروض الأسعار من عدة شركات تأ",
+          "مين، والأقساط، والعمولات، والمطالبات.",
         ].join(""),
         "action": "طلب عرض توضيحي",
       },
