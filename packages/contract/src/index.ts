@@ -113,6 +113,7 @@ export * from "./marketing-assumed-figures";
 export * from "./marketing-attention-case";
 export * from "./marketing-attention-lists";
 export * from "./marketing-attention-rules";
+export * from "./marketing-brand-source";
 export * from "./marketing-consult";
 export * from "./marketing-entry";
 export * from "./marketing-envelope";

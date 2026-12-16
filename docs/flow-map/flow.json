@@ -385,8 +385,7 @@
             "creative-director"
           ],
           "needs": [
-            "website-concept (signed-off)",
-            "brand-guidelines (signed-off)"
+            "website-concept (signed-off)"
           ],
           "clientApproval": "none",
           "release": false
@@ -581,8 +580,7 @@
             "creative-director"
           ],
           "needs": [
-            "website-concept-pictures (signed-off)",
-            "brand-guidelines (signed-off)"
+            "website-concept-pictures (signed-off)"
           ],
           "clientApproval": "none",
           "release": false

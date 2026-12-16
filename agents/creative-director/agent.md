@@ -904,6 +904,10 @@ For every task:
   - needs first: `client-brief` (signed-off); `council-record` (signed-off)
   - needs first when the job upgrades an existing website: `assessment-website`
     (signed-off)
+  - needs first when the client has no brand, so the logo job comes first:
+    `logo-routes` (signed-off, client approved)
+  - needs first when the order includes a brand-guidelines document:
+    `brand-guidelines` (signed-off)
   - hands off to: `copywriter`, `graphic-designer`, `generation-specialist`,
     `web-developer`, `cro-specialist` (one Hand-off row for each, and no other;
     the signer and reviewers are reached by the sign-off route, not a Hand-off

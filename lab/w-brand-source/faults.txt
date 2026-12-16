@@ -1,0 +1,9 @@
+OK  a step needs no brand source: planted -> exit 1, restored -> exit 0
+OK  a concept may drop a brand colour: planted -> exit 1, restored -> exit 0
+OK  a concept may replace the logo: planted -> exit 1, restored -> exit 0
+OK  a design may replace the logo: planted -> exit 1, restored -> exit 0
+OK  a logo the client has not approved passes: planted -> exit 1, restored -> exit 0
+OK  the lifecycle drops the brand source gate: planted -> exit 1, restored -> exit 0
+OK  the engine starts a concept with no brand source: planted -> exit 1, restored -> exit 0
+OK  the logo job is dropped by the order's scope: planted -> exit 1, restored -> exit 0
+OK  a contract concept may drop a brand colour: planted -> exit 1, restored -> exit 0

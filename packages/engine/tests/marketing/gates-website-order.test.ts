@@ -19,23 +19,27 @@ const ask = (id: MarketingArtifactId, h: MarketingHave[],
   conditions, ...more });
 const missing = (r: ReturnType<typeof ask>) => r.missing.map((m) =>
   m.artifact);
+// LEDGER 4lu: a website job records its brand source before concepts.
+const OWN = marketingClientFacts([], undefined, { brand: "existing",
+  brandConfirmed: true });
 
 describe("website-concept needs the intake and a council record", () => {
   const base = signed("client-brief", "council-record");
   it("starts on a new site with the intake and the council record", () => {
-    expect(ask("website-concept", base).ok).toBe(true);
+    expect(ask("website-concept", base, OWN).ok).toBe(true);
   });
   it("is refused with no council record", () => {
-    const r = ask("website-concept", signed("client-brief"));
+    const r = ask("website-concept", signed("client-brief"), OWN);
     expect(r.ok).toBe(false);
     expect(missing(r)).toEqual(["council-record"]);
   });
   it("is refused with no signed intake", () => {
-    const r = ask("website-concept", signed("council-record"));
+    const r = ask("website-concept", signed("council-record"), OWN);
     expect(missing(r)).toEqual(["client-brief"]);
   });
   it("needs the website study when the job is an upgrade", () => {
-    const up = marketingClientFacts([], undefined, { scenario: "upgrade" });
+    const up = marketingClientFacts([], undefined, { scenario: "upgrade",
+      brand: "existing", brandConfirmed: true });
     const r = ask("website-concept", base, up);
     expect(r.ok).toBe(false);
     expect(missing(r)).toEqual(["assessment-website"]);
@@ -43,15 +47,15 @@ describe("website-concept needs the intake and a council record", () => {
       [...base, ...signed("assessment-website")], up).ok).toBe(true);
   });
   it("does not need the study on a new site", () => {
-    const r = ask("website-concept", base, []);
+    const r = ask("website-concept", base, OWN);
     expect(r.advice.map((a) => a.artifact)).toContain("assessment-website");
     expect(r.ok).toBe(true);
   });
   it("cites strategy and brand only when they exist, never needs them",
     () => {
-      expect(ask("website-concept", base).cite).toEqual([]);
+      expect(ask("website-concept", base, OWN).cite).toEqual([]);
       const r = ask("website-concept", [...base,
-        ...signed("marketing-strategy", "brand-guidelines")]);
+        ...signed("marketing-strategy", "brand-guidelines")], OWN);
       expect(r.ok).toBe(true);
       expect(r.cite).toEqual(["marketing-strategy", "brand-guidelines"]);
     });
@@ -125,6 +129,6 @@ describe("payment gates the build", () => {
   it("leaves the job's start unpaid: intake and concepts need no pay",
     () => {
       expect(ask("website-concept", signed("client-brief",
-        "council-record")).ok).toBe(true);
+        "council-record"), OWN).ok).toBe(true);
     });
 });

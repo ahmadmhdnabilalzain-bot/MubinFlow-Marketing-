@@ -2,6 +2,7 @@
 // and the council before the concept, the client's pick that is binding,
 // the client's choice of motion, payment before the build. Each rule
 // returns the reasons a move is refused; [] when it stands.
+import { brandConditions } from './brand-source.mjs';
 const list = (v) => (Array.isArray(v) ? v : []);
 export const COUNCIL_LIMIT_SECONDS = 300;
 export const MOTIONS = ['static', '3d', 'animated'];
@@ -10,7 +11,8 @@ export const BUILT_ON_PICK = ['website-visuals', 'website-design',
 
 /** The conditions of a job that the lifecycle's `whenId`s read. */
 export function jobConditions(order) {
-  return [...(order?.scenario === 'upgrade' ? ['site-is-upgrade'] : []),
+  return [...brandConditions(order),
+    ...(order?.scenario === 'upgrade' ? ['site-is-upgrade'] : []),
     ...(['3d', 'animated'].includes(order?.motion?.motion)
       ? ['motion-is-moving'] : [])];
 }

@@ -1,0 +1,63 @@
+# A. an upgrade: the client has a brand, we keep it
+
+order opened: /tmp/brand-source-X/order.json
+
+## A1 the next step with a confirmed brand
+{"step":"council-record","why":"the brand is settled"}
+
+## A2 the council record
+RECORDED council-record sign-off by creative-director
+
+## A3 a concept that changes the palette and the logo
+REFUSED concept bean-path: the brand colour FF5600 is not in its palette; an existing brand is kept
+REFUSED concept bean-path: the brand colour 525356 is not in its palette; an existing brand is kept
+REFUSED concept bean-path: it does not carry the recorded logo
+REFUSED concept drum-glow: the brand colour FF5600 is not in its palette; an existing brand is kept
+REFUSED concept drum-glow: the brand colour 525356 is not in its palette; an existing brand is kept
+REFUSED concept drum-glow: it does not carry the recorded logo
+REFUSED concept quoz-map: the brand colour FF5600 is not in its palette; an existing brand is kept
+REFUSED concept quoz-map: the brand colour 525356 is not in its palette; an existing brand is kept
+REFUSED concept quoz-map: it does not carry the recorded logo
+REFUSED concept cup-layers: the brand colour FF5600 is not in its palette; an existing brand is kept
+REFUSED concept cup-layers: the brand colour 525356 is not in its palette; an existing brand is kept
+REFUSED concept cup-layers: it does not carry the recorded logo
+REFUSED concept sack-skyline: the brand colour FF5600 is not in its palette; an existing brand is kept
+REFUSED concept sack-skyline: the brand colour 525356 is not in its palette; an existing brand is kept
+REFUSED concept sack-skyline: it does not carry the recorded logo
+
+## A4 a concept that keeps the logo and both brand colours
+RECORDED website-concept sign-off by creative-director
+
+## A5 the design with a new logo and one colour
+REFUSED website-design: no pick is recorded; the pick chooses the design every later step builds
+REFUSED website-design: it replaces the logo; an existing brand is kept
+REFUSED website-design: the brand colour 525356 is not in its palette; an existing brand is kept
+
+order opened: /tmp/brand-source-X/order.json
+
+## A6 the same brand, not yet confirmed by the client
+REFUSED website-concept: the client has not confirmed the existing brand
+
+# B. a new business with no logo: the logo job first
+
+order opened: /tmp/brand-source-X/order.json
+
+## B1 the website job waits on the linked logo order
+{"step":"logo-job","order":"L-0007","why":"no brand: the logo job is delivered and approved first"}
+
+## B2 the concept before any logo
+REFUSED website-concept: logo-routes is not signed off
+REFUSED website-concept: there is no brand, so the logo job comes first; its logo is not delivered and approved
+
+## B3 a logo the client has not approved
+REFUSED logo job: the client has not approved the logo
+
+## B4 the logo job delivered and approved by the client
+RECORDED the approved logo logo-job/final-mark.svg
+
+## B5 the next step once the logo is approved
+{"step":"council-record","why":"the brand is settled"}
+
+## B6 the concept on the approved logo and its colours
+RECORDED website-concept sign-off by creative-director
+
