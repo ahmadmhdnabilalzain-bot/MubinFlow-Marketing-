@@ -42,6 +42,9 @@ const Input = z.object({
    * client's profile. Missing is unknown. */
   paidAdvertising: z.enum(["allowed", "prohibited", "unknown"])
     .default("unknown"),
+  /** The client bought a website. Nothing stores a purchase yet, so the
+   * host sets it; unset, the website service is out. */
+  website: z.boolean().default(false),
 }).superRefine((f, ctx) => {
   const seen = new Set<string>();
   f.connections.forEach((c, i) => {
@@ -126,6 +129,9 @@ function why(s: Service, f: Facts, held: ReadonlySet<string>): string | null {
   if (agencyOnly(s)) return "The agency's own work: no client has it.";
   if (!s.available) return "The product does not offer this service yet.";
   if (f.budgets === undefined) return MARKETING_NO_BUDGET;
+  if (s.id === "website") {
+    return f.website ? null : "The client did not buy a website.";
+  }
   const parts = SERVICES.filter((x) => x.partOf === s.id);
   if (parts.length > 0) {
     return parts.some((p) => held.has(p.id)) ? null
