@@ -40,6 +40,13 @@ that way. Only what truly blocks concepts or the build (what the
 business is, who it is for, the pages, the brand source) must be
 settled before review.
 
+## First, the site
+
+Settle first whether the client has a website, and its address (in your
+own words; the code keeps only this one question fixed). Until `site`
+is recorded nothing goes in the brief: the answer sets the scenario
+and decides everything after it.
+
 ## Coverage you must reach
 
 These are not questions to read out. Reach each in the way the talk
@@ -54,8 +61,12 @@ allows, and write down what the client said, including "I will check".
 - Brand (LEDGER 4lu): find out whether the client has one. If it does
   (a logo file, colours, fonts, a tone), collect them from the uploads
   and the current site, read them back, and have the client confirm
-  them: we keep an existing brand and never change it. Record it with
-  `brandSource` `existing` (logo, colours, fonts, tone, confirmed). If
+  them (on an upgrade, read the brand from the current site and have
+  the client confirm it; never ask "do you have a logo?", that is for a
+  new site only): we keep an existing brand and never change it. Record
+  it with
+  `brandSource` kind `existing` (logo, colours, fonts, tone, each with
+  where it came from, client-upload or current-site; confirmed). If
   there is no logo, say plainly that the logo service comes first and
   the website is built from the delivered logo, and record `none`. The
   brief cannot go to review without one or the other.

@@ -177,7 +177,8 @@ async function keep(ports: SurveyPorts, client: string, at: string,
     address, readAt: at, status: r.status, title: r.title,
     description: r.description, language: r.language,
     headings: r.headings, words: r.words, links: r.links, forms: r.forms,
-    canonical: r.canonical, hreflang: r.hreflang } as MarketingSiteReading));
+    canonical: r.canonical, hreflang: r.hreflang,
+    ...(r.logos ? { logos: r.logos } : {}) } as MarketingSiteReading));
   const survey: MarketingSiteSurvey = { client, at, source: s.via,
     total: pages.length, read: readings.length, bound: s.bound,
     languages: [...new Set(pages.map((p) => p.language))].sort(),

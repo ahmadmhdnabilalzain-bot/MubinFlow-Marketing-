@@ -26,6 +26,18 @@ to check against what the client says.
   or ordering flows, email on the same domain, tracking.
 - Who holds the domain, hosting and site login today.
 
+## The brand comes from the site
+
+A client with a site already has a logo. Do not ask whether they have
+one. Read the logo, colours and fonts from the current site (the
+survey and the pages), say what you found, and have the client confirm
+or correct it. Ask the client to upload the original logo file (a
+vector file or a large picture); if there is none, use the copy taken
+from the site (the survey's `logo` fact gives its address) and record
+where the logo came from: `client-upload` for the file, `current-site`
+for the copy. Record `brandSource` `existing`. Never change it. Only
+if the survey truly found no logo on the site is `none` allowed.
+
 ## Watch for
 
 - A site the survey could not read: say so, and ask the client to

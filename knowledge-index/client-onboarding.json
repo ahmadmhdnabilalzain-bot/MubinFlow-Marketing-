@@ -860,17 +860,18 @@
  {"dir":"library/discovery","files":[
   {"file":
    "index.md",
-   "hash":"e29c501f9d",
+   "hash":"13a36aaace",
    "tags":[
-   "client","site","brief","logo","read","check","need","types"
+   "client","site","brief","logo","read","upgrade","check","need"
   ],"sections":[
    [1,1,"Website discovery: the meeting, held by you"],
    [13,2,"What the code holds, and nothing else"],
    [28,2,"How long a turn is"],
    [35,2,"Open items"],
-   [43,2,"Coverage you must reach"],
-   [75,2,"Uploads"],
-   [83,2,"Site types"]
+   [43,2,"First, the site"],
+   [50,2,"Coverage you must reach"],
+   [86,2,"Uploads"],
+   [94,2,"Site types"]
   ]},
   {"file":
    "new-site.md",
@@ -899,13 +900,14 @@
   ]},
   {"file":
    "upgrade.md",
-   "hash":"23590a5280",
+   "hash":"a1aac1b0c9",
    "tags":[
-   "site","client","pages","client's","linked","survey","wants","whether"
+   "site","client","pages","logo","survey","file","whether","client's"
   ],"sections":[
    [1,1,"Discovery for an upgrade: the client has a site"],
    [11,2,"What to bring to the client"],
-   [29,2,"Watch for"]
+   [29,2,"The brand comes from the site"],
+   [41,2,"Watch for"]
   ]}
  ]},
  {"dir":"library/l4","files":[

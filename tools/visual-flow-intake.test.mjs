@@ -10,7 +10,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { intakeProblems, signedIntakeProblems } from './lib/intake-gate.mjs';
-import { signedIntake } from './lib/intake-testkit.mjs';
+import { EXISTING_BRAND, signedIntake } from './lib/intake-testkit.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const tool = path.join(root, 'tools/visual-flow.mjs');
@@ -80,15 +80,22 @@ test('an intake missing a gate is refused', () => {
     /an upgrade needs the website study/);
   bad(signedIntake({ scenario: 'later' }), /scenario is not/);
   bad(signedIntake({ brief: {} }), /brief is empty/);
-  bad(signedIntake({ brandSource: undefined }), /brand source is not/);
-  bad(signedIntake({ brandSource: { source: 'existing', logo: 'a',
-    colours: ['gold'], confirmedByClient: false } }),
-  /existing brand needs the logo/);
-  assert.deepEqual(signedIntakeProblems(signedIntake({ brandSource: {
-    source: 'existing', logo: 'a.png', colours: ['gold'],
-    confirmedByClient: true } })), []);
+  bad(signedIntake({ brandSource: undefined }), /brand source: it is not/);
+  bad(signedIntake({ brandSource: { ...EXISTING_BRAND,
+    confirmedByClient: false } }), /needs the client's confirmation/);
+  bad(signedIntake({ brandSource: { kind: 'existing', logo: { file: 'a' },
+    colours: [] } }), /brand source: /);
+  const lg = signedIntake({ scenario: 'upgrade', websiteStudy: { read: true,
+    logoFound: 'unknown', findings: [] }, review: { ...signedIntake().review,
+    scenario: 'upgrade' } });
+  bad(lg, /an upgrade has a logo on its site/);
+  assert.deepEqual(signedIntakeProblems({ ...lg, websiteStudy: {
+    ...lg.websiteStudy, logoFound: 'no' } }), []);
+  assert.deepEqual(signedIntakeProblems(signedIntake({
+    brandSource: EXISTING_BRAND })), []);
   const up = signedIntake({ scenario: 'upgrade', websiteStudy: { read: true },
-    review: { ...signedIntake().review, scenario: 'upgrade' } });
+    brandSource: EXISTING_BRAND, review: { ...signedIntake().review,
+      scenario: 'upgrade' } });
   assert.deepEqual(signedIntakeProblems(up), []);
   const f = put('bad.json', s);
   assert.match(intakeProblems({ intake: f, job: 'client' }).join(),

@@ -18,17 +18,30 @@ FAULTS = [
   "if (s.scenario === 'upgrade' && !s.websiteStudy) {", "if (false) {"),
  ("a missing floor fact passes", "tools/lib/intake-gate.mjs",
   "if (!s.floor?.[f]?.value)", "if (false)"),
- ("an unrecorded brand source passes", "tools/lib/intake-gate.mjs",
-  "} else if (b?.source !== 'none') out.push(", "} else if (false) out.push("),
  ("an unconfirmed existing brand passes", "tools/lib/intake-gate.mjs",
-  "if (!b.logo || !(b.colours?.length > 0) || b.confirmedByClient !== true) {",
-  "if (false) {"),
+  "b.confirmedByClient !== true) {", "false) {"),
+ ("an upgrade with no logo found is signed with brand none",
+  "tools/lib/intake-gate.mjs", "&& s.websiteStudy?.logoFound !== 'no') {",
+  "&& false) {"),
+ ("init takes the brand from the options, not the intake",
+  "tools/lib/visual-flow-init.mjs",
+  "const src = signed?.brandSource ?? optionBrand(opts);",
+  "const src = optionBrand(opts) ?? signed?.brandSource;"),
+ ("a contradicting --brand is accepted", "tools/lib/visual-flow-init.mjs",
+  "if (fromOpts.kind !== fromIntake.kind) {", "if (false) {"),
+ ("a contradicting --brand-file is accepted",
+  "tools/lib/visual-flow-init.mjs",
+  "return bare || isDeepStrictEqual(fromOpts, fromIntake) ? []",
+  "return true ? []"),
+ ("an intake brand that is not the contract's shape passes",
+  "tools/lib/intake-gate.mjs", "out.push(...sourceShapeProblems(b));",
+  ""),
  ("a step runs on an order with no intake", "tools/visual-flow.mjs",
   "if (!order.intake) {", "if (false) {"),
 ]
 def run():
     r = subprocess.run("node --test tools/visual-flow-intake.test.mjs "
-      "tools/visual-flow-send.test.mjs 2>&1", shell=True,
+      "tools/visual-flow-send.test.mjs tools/brand-source.test.mjs 2>&1", shell=True,
       capture_output=True, text=True).stdout
     return [l.strip() for l in r.splitlines() if l.startswith("not ok")]
 for name, p, old, new in FAULTS:

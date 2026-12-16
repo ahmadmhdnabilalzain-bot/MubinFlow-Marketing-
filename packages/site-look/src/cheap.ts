@@ -16,6 +16,41 @@ export const readCheap = () => {
     .filter((a) => /^https?:/.test(a.href)).map((a) => ({
       text: say(a.textContent).slice(0, 80), address: a.href.slice(0, 400),
       own: a.hostname.replace(/^www\./, "") === own, place: place(a) }));
+  // logo hints: a logo in the header or navigation, the icons, og:image
+  const LOGO = /logo/i;
+  const url = (v: string | null | undefined) => {
+    if (!v || v.trim() === "") return "";
+    try { return new URL(v ?? "", location.href).href.slice(0, 400); }
+    catch { return ""; }
+  };
+  const logos: { address: string; hint: "header-image" | "header-svg"
+    | "icon" | "og-image" }[] = [];
+  const hint = (address: string, h: (typeof logos)[number]["hint"]) => {
+    if (address !== "" && logos.length < 10
+      && !logos.some((l) => l.address === address && l.hint === h)) {
+      logos.push({ address, hint: h });
+    }
+  };
+  for (const e of document.querySelectorAll(
+    "header img, nav img, [role=banner] img")) {
+    const i = e as HTMLImageElement;
+    if (LOGO.test(`${i.className} ${i.id} ${i.alt} ${i.src}`)) {
+      hint(url(i.currentSrc || i.src), "header-image");
+    }
+  }
+  for (const e of document.querySelectorAll(
+    "header svg, nav svg, [role=banner] svg")) {
+    const c = `${(e as SVGElement).getAttribute("class")} ${e.id} `
+      + `${e.closest("a")?.className ?? ""}`;
+    if (LOGO.test(c) || e.querySelector("title")?.textContent
+      ?.match(LOGO)) hint(`${location.href}#inline-svg-logo`, "header-svg");
+  }
+  for (const e of document.querySelectorAll(
+    "link[rel~=icon],link[rel=apple-touch-icon]")) {
+    hint(url(e.getAttribute("href")), "icon");
+  }
+  hint(url(document.querySelector("meta[property='og:image']")
+    ?.getAttribute("content")), "og-image");
   const seen = new Set<string>();
   const links = [...rows.filter((r) => r.place !== "body"),
     ...rows.filter((r) => r.place === "body")].filter((r) => {
@@ -47,7 +82,7 @@ export const readCheap = () => {
       .filter((h) => h.text !== "").slice(0, 40),
     words: (document.body?.innerText ?? "").split(/\s+/)
       .filter((w) => /[\p{L}\p{N}]/u.test(w)).length,
-    links, forms: document.forms.length,
+    links, forms: document.forms.length, logos,
     canonical: document.querySelector("link[rel=canonical]")
       ?.getAttribute("href")?.slice(0, 400) ?? null,
     hreflang: [...document.querySelectorAll(

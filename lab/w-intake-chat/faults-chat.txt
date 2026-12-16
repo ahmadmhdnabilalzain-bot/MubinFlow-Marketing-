@@ -1,50 +1,54 @@
 FAULT: ready is accepted with a floor fact missing
   file: intake-chat-fields.ts
   tests failed: 1
-    × refuses ready while a floor fact is missing, and does not ask the reviewer 56ms
+    × refuses ready while a floor fact is missing, and does not ask the reviewer 64ms
 FAULT: an upgrade needs no survey
   file: intake-chat-fields.ts
   tests failed: 1
-    × cannot hand over a record that has the site but no survey 10ms
+    × cannot hand over a record that has the site but no survey 13ms
 FAULT: the survey also runs for a new site
   file: intake-chat-apply.ts
   tests failed: 1
-    × drops the survey when the client says there is no site after all 25ms
+    × drops the survey when the client says there is no site after all 34ms
 FAULT: the reviewer is not asked
   file: intake-chat.ts
-  tests failed: 10
-    × refuses ready while a floor fact is missing, and does not ask the reviewer 49ms
-    × hands over with the reviewer's yes and the client's confirm 13ms
-    × runs the survey when the site is given and shows the agent its facts; the study is in the signed intake 26ms
-    × sends its gaps back to the agent, which asks in its own words 8ms
-    × will not hand over or confirm without a recorded yes, and a later change of the brief takes the yes away 6ms
-    × refuses loudly when the reviewer fails 5ms
-    × closes the chat after the client confirms 5ms
-    × signs a confirmed chat that has the yes for this brief 6ms
-    × is needed before the brief goes to the reviewer 5ms
-    × is carried by the signed intake, existing or none 5ms
+  tests failed: 13
+    × refuses ready while a floor fact is missing, and does not ask the reviewer 60ms
+    × hands over with the reviewer's yes and the client's confirm 16ms
+    × runs the survey when the site is given and shows the agent its facts; the study is in the signed intake 33ms
+    × sends its gaps back to the agent, which asks in its own words 11ms
+    × will not hand over or confirm without a recorded yes, and a later change of the brief takes the yes away 9ms
+    × refuses loudly when the reviewer fails 7ms
+    × closes the chat after the client confirms 8ms
+    × signs a confirmed chat that has the yes for this brief 9ms
+    × is needed before the brief goes to the reviewer 7ms
+    × is never none on an upgrade unless the survey found no logo 20ms
+    × is carried by the signed intake, existing or none 8ms
+    × keeps at most three blocking gaps and a later list that does not block 7ms
+    × lets an upgrade have brand none only when the survey looked and found no logo 19ms
 FAULT: a no from the reviewer is treated as yes
   file: intake-chat.ts
-  tests failed: 1
-    × sends its gaps back to the agent, which asks in its own words 11ms
+  tests failed: 2
+    × sends its gaps back to the agent, which asks in its own words 14ms
+    × keeps at most three blocking gaps and a later list that does not block 8ms
 FAULT: confirm needs no reviewer yes
   file: intake-chat.ts
   tests failed: 3
-    × refuses ready while a floor fact is missing, and does not ask the reviewer 90ms
-    × sends its gaps back to the agent, which asks in its own words 17ms
-    × will not hand over or confirm without a recorded yes, and a later change of the brief takes the yes away 12ms
+    × refuses ready while a floor fact is missing, and does not ask the reviewer 65ms
+    × sends its gaps back to the agent, which asks in its own words 10ms
+    × will not hand over or confirm without a recorded yes, and a later change of the brief takes the yes away 7ms
 FAULT: a stale yes (older brief) still counts
   file: intake-chat-fields.ts
   tests failed: 1
-    × refuses a brief changed after the yes, a missing yes and a yes of the other scenario 10ms
+    × refuses a brief changed after the yes, a missing yes and a yes of the other scenario 12ms
 FAULT: the yes of another scenario still counts
   file: intake-chat-fields.ts
   tests failed: 1
-    × refuses a brief changed after the yes, a missing yes and a yes of the other scenario 13ms
+    × refuses a brief changed after the yes, a missing yes and a yes of the other scenario 11ms
 FAULT: hand-over signs without the reviewer's yes
   file: intake-chat-sign.ts
   tests failed: 1
-    × refuses a brief changed after the yes, a missing yes and a yes of the other scenario 12ms
+    × refuses a brief changed after the yes, a missing yes and a yes of the other scenario 9ms
 FAULT: hand-over without the client's confirmation
   file: intake-chat.ts
   tests failed: 1
@@ -52,13 +56,36 @@ FAULT: hand-over without the client's confirmation
 FAULT: ready needs no recorded brand source
   file: intake-chat-fields.ts
   tests failed: 1
-    × is needed before the brief goes to the reviewer 12ms
+    × is needed before the brief goes to the reviewer 19ms
 FAULT: an unconfirmed existing brand is accepted
   file: intake-chat-apply.ts
+  tests failed: 2
+    × refuses an existing brand the client did not confirm, or with no logo 11ms
+    × refuses an upgrade brand whose logo has no origin 27ms
+FAULT: an upgrade may record no brand and ask for a logo
+  file: intake-chat-fields.ts
+  tests failed: 2
+    × is never none on an upgrade unless the survey found no logo 25ms
+    × lets an upgrade have brand none only when the survey looked and found no logo 41ms
+FAULT: a brief item is taken before the site is known
+  file: intake-chat-apply.ts
   tests failed: 1
-    × refuses an existing brand the client did not confirm, or with no logo 10ms
+    × takes no brief item, brand or ready before `site` is recorded 14ms
+FAULT: a brand with no logo origin is accepted
+  file: intake-chat-apply.ts
+  tests failed: 1
+    × refuses an upgrade brand whose logo has no origin 26ms
+FAULT: an empty hint list is read as unknown, not no
+  file: intake-chat-study.ts
+  tests failed: 2
+    × is yes on a strong hint, no when looked and none, unknown when not looked or only og:image 8ms
+    × lets an upgrade have brand none only when the survey looked and found no logo 27ms
+FAULT: an og:image alone counts as a logo found
+  file: intake-chat-study.ts
+  tests failed: 1
+    × is yes on a strong hint, no when looked and none, unknown when not looked or only og:image 6ms
 FAULT: records before the client speaks are accepted
   file: intake-chat-apply.ts
   tests failed: 1
-    × records nothing before the client speaks 17ms
+    × records nothing before the client speaks 15ms
 RESTORED: failing tests = 0

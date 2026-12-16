@@ -6,7 +6,8 @@
 import { describe, expect, it } from "vitest";
 import { MarketingSignedIntake } from "@payroll/contract";
 import {
-  marketingChatProblems, marketingChatTurnShape, marketingSignIntake,
+  marketingChatProblems, marketingChatTurnShape, marketingLogoFound,
+  marketingSignIntake,
 } from "../../../src/marketing";
 import {
   BRAND_NONE, BRAND_OWN, BRIEF, CLIENT, NEW_FLOOR, SITE, YES, chatRig,
@@ -29,12 +30,12 @@ describe("the floor", () => {
     + "the reviewer", async () => {
     const rig = await chatRig([ask("Hello, what do you do?"),
       () => ({ say: "Done?", ready: true, brief: BRIEF,
-        floor: [NEW_FLOOR[0]!] }), ask("And your site?")]);
+        floor: [NEW_FLOOR[0]!, NEW_FLOOR[2]!] }), ask("And the language?")]);
     await rig.chat.start(OPEN);
     const r = await rig.chat.reply(CLIENT, "cakes");
     expect(r.ok && r.state.ready).toBe(false);
     expect(rig.seen[2]!.notice).toMatch(
-      /floor facts not given: language, site/);
+      /floor facts not given: language/);
     expect(rig.reviews).toHaveLength(0);
     expect((await rig.chat.confirm(CLIENT)).ok).toBe(false);
   });
@@ -263,6 +264,22 @@ describe("the brand source (LEDGER 4lu)", () => {
     expect(rig.seen[2]!.notice).toMatch(/brandSource: existing needs/);
     expect(rig.reviews).toHaveLength(0);
   });
+  it("is never none on an upgrade unless the survey found no logo",
+    async () => {
+      const give = [NEW_FLOOR[0]!, NEW_FLOOR[1]!, { field: "site",
+        value: SITE }];
+      const rig = await chatRig([ask("Site?"), () => ({ say: "Looking.",
+        floor: give, brief: BRIEF }), ask("I see your site."),
+      () => ({ say: "Do you have a logo?", brandSource: BRAND_NONE,
+        ready: true }), ask("Is that your logo on the site?")]);
+      await rig.chat.start(OPEN);
+      await rig.chat.reply(CLIENT, SITE);
+      const r = await rig.chat.reply(CLIENT, "no logo, I think");
+      expect(r.ok && r.state.ready).toBe(false);
+      expect(rig.seen.at(-1)!.notice ?? "").toMatch(
+        /a client with a site has a logo/);
+      expect(rig.reviews).toHaveLength(0);
+    });
   it("is carried by the signed intake, existing or none", async () => {
     for (const b of [BRAND_NONE, BRAND_OWN]) {
       const rig = await chatRig([ask("x"), () => ({ ...fin,
@@ -296,5 +313,91 @@ describe("the reviewer's list and the length of a turn", () => {
       + "site?")).toEqual({ sentences: 3, questions: 2 });
     expect(marketingChatTurnShape("")).toEqual({ sentences: 0,
       questions: 0 });
+  });
+});
+
+describe("the site comes first (LEDGER 4lz)", () => {
+  it("takes no brief item, brand or ready before `site` is recorded",
+    async () => {
+      const rig = await chatRig([ask("Hello"), () => ({ say: "Pages?",
+        brief: BRIEF }), () => ({ say: "Ready?", brandSource: BRAND_NONE }),
+      ask("Do you have a website?")]);
+      await rig.chat.start(OPEN);
+      const r = await rig.chat.reply(CLIENT, "I want a shop");
+      expect(r.ok && r.state.brief).toEqual({});
+      expect(rig.seen[2]!.notice).toMatch(/ask first whether the client has a/);
+      expect(rig.seen.at(-1)!.notice).toMatch(/has a website/);
+    });
+  it("lets the same turn record the site and the brief, and runs no "
+    + "survey before the site", async () => {
+    const rig = await chatRig([ask("Do you have a website?"),
+      () => ({ say: "Noted.", floor: [NEW_FLOOR[2]!], brief: BRIEF })]);
+    await rig.chat.start(OPEN);
+    expect((await rig.r.ports.store.get(CLIENT, "site-survey", CLIENT)).ok)
+      .toBe(false);
+    const r = await rig.chat.reply(CLIENT, "No website yet, a bakery");
+    expect(r.ok && r.state).toMatchObject({ scenario: "new" });
+    expect(r.ok && Object.keys(r.state.brief)).toEqual(
+      ["The business", "Pages wanted"]);
+  });
+  it("refuses an upgrade brand whose logo has no origin", async () => {
+    const give = [NEW_FLOOR[0]!, NEW_FLOOR[1]!, { field: "site",
+      value: SITE }];
+    const noOrigin = { ...BRAND_OWN, logo: { file: "logo.svg" } };
+    const rig = await chatRig([ask("Site?"), () => ({ say: "Looking.",
+      floor: give }), ask("I see the site."), () => ({ ...fin, floor: [],
+      brandSource: noOrigin }), ask("Is the logo from you or the site?")]);
+    await rig.chat.start(OPEN);
+    await rig.chat.reply(CLIENT, SITE);
+    const r = await rig.chat.reply(CLIENT, "use my logo");
+    expect(r.ok && r.state.ready).toBe(false);
+    expect(rig.seen.at(-1)!.notice).toMatch(/brandSource: existing needs/);
+  });
+});
+
+describe("the logo the survey found (LEDGER 4lx, 4lz-a)", () => {
+  const home = (logos?: { address: string; hint: string }[]) =>
+    ({ logos }) as never;
+  it("is yes on a strong hint, no when looked and none, unknown when "
+    + "not looked or only og:image", () => {
+    expect(marketingLogoFound(home())).toEqual({ logoFound: "unknown" });
+    expect(marketingLogoFound(home([]))).toEqual({ logoFound: "no" });
+    expect(marketingLogoFound(home([{ address: "https://a/og.png",
+      hint: "og-image" }]))).toEqual({ logoFound: "unknown",
+      logoUrl: "https://a/og.png" });
+    expect(marketingLogoFound(home([{ address: "https://a/og.png",
+      hint: "og-image" }, { address: "https://a/logo.svg",
+      hint: "header-image" }]))).toEqual({ logoFound: "yes",
+      logoUrl: "https://a/logo.svg" });
+  });
+  const give = [NEW_FLOOR[0]!, NEW_FLOOR[1]!, { field: "site",
+    value: SITE }];
+  it("is in the study with its address, and a finding for the agent",
+    async () => {
+      const rig = await chatRig([ask("Site?"), () => ({ say: "Looking.",
+        floor: give }), ask("I see your logo.")], [YES], { logos: {
+        logos: [{ address: `${SITE}logo.svg`, hint: "header-image" }] } });
+      await rig.chat.start(OPEN);
+      const r = await rig.chat.reply(CLIENT, SITE);
+      expect(r.ok && r.state.study).toMatchObject({ logoFound: "yes",
+        logoUrl: `${SITE}logo.svg` });
+      expect(rig.seen.at(-1)!.siteFacts.find((f) => f.id === "logo")!.fact)
+        .toMatch(/logo.svg/);
+    });
+  it("lets an upgrade have brand none only when the survey looked and "
+    + "found no logo", async () => {
+    const run = async (logos: { address: string; hint: "icon" }[]) => {
+      const rig = await chatRig([ask("Site?"), () => ({ say: "Looking.",
+        floor: give, brief: BRIEF }), ask("I see."), () => ({ ...fin,
+        floor: [], brandSource: BRAND_NONE }), ask("Is that your logo?")],
+      [YES], { logos: { logos } });
+      await rig.chat.start(OPEN);
+      await rig.chat.reply(CLIENT, SITE);
+      const r = await rig.chat.reply(CLIENT, "I have no logo");
+      return r.ok && r.state.ready;
+    };
+    expect(await run([])).toBe(true);
+    expect(await run([{ address: `${SITE}fav.png`, hint: "icon" }]))
+      .toBe(false);
   });
 });

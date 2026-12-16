@@ -46,8 +46,9 @@ export const YES: MarketingIntakeVerdict = { enough: true, gaps: [] };
 
 export async function chatRig(steps: Script[],
   v: (MarketingIntakeVerdict | Error)[] = [YES],
-  o: { reader?: boolean } = {}) {
-  const r = await t9Rig({ site: { world: worldAnswers(worldPages()) } });
+  o: { reader?: boolean; logos?: Parameters<typeof worldAnswers>[1] } = {}) {
+  const r = await t9Rig({ site: { world: worldAnswers(worldPages(),
+    o.logos ?? {}) } });
   const s = scripted(...steps);
   const rv = verdicts(...v);
   const chat = marketingIntakeChat({ ports: r.ports, agent: s.agent,
@@ -66,7 +67,8 @@ export const BRIEF = [{ heading: "The business",
   text: "A home bakery selling custom cakes in Dubai." },
 { heading: "Pages wanted", text: "Home, shop, about, contact." }];
 
-export const BRAND_NONE = { source: "none", logoServiceExplained: true };
-export const BRAND_OWN = { source: "existing", logo: "logo.png",
-  colours: ["gold", "cream"], fonts: ["Georgia"], tone: "warm",
+export const BRAND_NONE = { kind: "none" };
+export const BRAND_OWN = { kind: "existing",
+  logo: { file: "logo.svg", from: "current-site" },
+  colours: [{ hex: "C9A227", from: "current-site" }], fonts: [], tone: [],
   confirmedByClient: true };
