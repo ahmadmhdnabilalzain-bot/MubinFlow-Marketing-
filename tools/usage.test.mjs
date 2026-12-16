@@ -95,6 +95,15 @@ test("a 4xx answer holds nothing against the cap", async () => {
   assert.equal(spentUsd(readUsage(dir)), 0);
 });
 
+test("the cap file must agree with the order record", async () => {
+  fs.writeFileSync(path.join(dir, "order-file", "order.json"),
+    JSON.stringify([{ id: "o1", capUsd: 1 }]));
+  assert.equal((await as(call)).status, 200);
+  fs.writeFileSync(path.join(dir, "order-file", "order.json"),
+    JSON.stringify([{ id: "o1", capUsd: 2 }]));
+  await assert.rejects(as(call), /order record holds a cap of USD 2/);
+});
+
 test("a job whose order file holds no cap is refused", async () => {
   fs.rmSync(path.join(dir, "order-file"), { recursive: true });
   await assert.rejects(as(call), /holds no cap/);

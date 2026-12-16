@@ -1,5 +1,8 @@
-// Proposal price. Rules held: the selling price is the estimated API
-// cost times five (LEDGER 4ch); no minimum package price (4cl); one
+// Proposal price. Rules held: items in the fixed price table sell at
+// their fixed AED price (4hj, 4ho, 4hq, 4hs, 4hz, mirrored in
+// org/prices.json); anything not in the table is the estimated API
+// cost times five (LEDGER 4ch); outside talent is its price times 1.2
+// (4hp); no minimum package price (4cl); one
 // piece is made once and resized per platform, each resize at its own
 // unit price (4df). Third-party costs are separate lines at cost, not
 // multiplied (4ch, owner's later words). Figures are computed here from
@@ -12,11 +15,29 @@ import {
   marketingUsdToFils,
 } from "./plan-size";
 
-/** The owner's multiplier on estimated API cost (4ch). */
+/** The owner's multiplier on estimated API cost, for what the fixed
+ * price table does not list (4ch). */
 export const MARKETING_PROPOSAL_MULTIPLIER = 5;
+
+/** Fixed selling prices in whole AED, plain, no VAT (4io). */
+export const MARKETING_FIXED_PRICES = {
+  "social-package-1": 5000, "social-package-2": 8000,
+  "seo-geo": 1500, "scheduling": 800, "paid-ads": 3000,
+  "logo-identity": 1500, "website": 2000, "hosting": 500,
+  "extra-card-name": 10,
+} as const;
+export type MarketingFixedItem = keyof typeof MARKETING_FIXED_PRICES;
+
+/** Services the agency does not sell (4ho, 4hq). */
+export const MARKETING_NOT_OFFERED = [
+  "email-marketing", "whatsapp-marketing",
+] as const;
+
+const FILS_PER_AED = 100;
 
 export const MARKETING_PROPOSAL_CODES = [
   "bad-rate", "bad-piece", "bad-line", "too-large", "no-lines",
+  "bad-price", "not-offered",
 ] as const;
 export type MarketingProposalCode =
   (typeof MARKETING_PROPOSAL_CODES)[number];
@@ -36,10 +57,14 @@ export type MarketingProposalPiece = {
 /** A cost that is billed at what it costs us (ad spend, licences). */
 export type MarketingPassThrough = { label: string; fils: number };
 
+/** Outside talent: what the talent is paid, passed on at x 1.2 (4hp). */
+export type MarketingTalentLine = { label: string; payoutFils: number };
+
 export type MarketingProposalInput = {
   rate: MarketingRate;
   pieces: readonly MarketingProposalPiece[];
   passThrough?: readonly MarketingPassThrough[];
+  talent?: readonly MarketingTalentLine[];
 };
 
 export type MarketingProposalLine = {
@@ -54,6 +79,7 @@ export type MarketingProposalPrice = {
   /** The multiplied part, in fils. */
   apiPriceFils: number;
   passThroughFils: number;
+  talentFils: number;
   totalFils: number;
   total: string;
 };
@@ -61,6 +87,41 @@ export type MarketingProposalPrice = {
 const whole = (n: number) => Number.isSafeInteger(n) && n >= 0;
 const tooLarge = (): Refused => marketingRefuse("too-large",
   "An amount is too large to be money.");
+
+/** Client price of one talent line: payout x 1.2, rounded up to a fil,
+ * the same for every talent type (4hp). Null when not a valid amount. */
+export function marketingTalentPriceFils(payoutFils: number): number | null {
+  if (!whole(payoutFils) || !whole(payoutFils * 12)) return null;
+  const price = Math.ceil(payoutFils * 12 / 10);
+  return Number.isSafeInteger(price) ? price : null;
+}
+
+/** The quote check: an item in the fixed table is quoted at exactly its
+ * fixed price, never at a multiple of its cost; email and WhatsApp are
+ * not offered. Items not in the table go through the x 5 path. */
+export function marketingCheckFixedLine(item: string, priceFils: number):
+  { ok: true } | Refused {
+  if ((MARKETING_NOT_OFFERED as readonly string[]).includes(item)) {
+    return marketingRefuse("not-offered", `${item} is not offered.`);
+  }
+  const fixed = (MARKETING_FIXED_PRICES as Record<string, number>)[item];
+  if (fixed === undefined) return marketingRefuse("bad-price",
+    `${item} is not in the price table: price it at cost x 5.`);
+  if (priceFils !== fixed * FILS_PER_AED) return marketingRefuse(
+    "bad-price", `${item} sells at AED ${fixed}, no other amount.`);
+  return { ok: true };
+}
+
+/** The margin flag (4hj, 4ho): a fixed-price item whose cost passes
+ * half its price is flagged to the Managing Director before the quote
+ * goes out. The price never changes; the flag only warns. */
+export function marketingMarginFlag(item: MarketingFixedItem,
+  costFils: number): { flag: boolean; marginFils: number } | Refused {
+  if (!whole(costFils)) return marketingRefuse("bad-line",
+    "A cost must be a whole number of fils.");
+  const price = MARKETING_FIXED_PRICES[item] * FILS_PER_AED;
+  return { flag: costFils * 2 > price, marginFils: price - costFils };
+}
 
 /** API cost in micros of one piece: one generation plus its resizes. */
 export function marketingPieceApiMicros(p: MarketingProposalPiece):
@@ -78,9 +139,10 @@ export function marketingProposalPrice(input: MarketingProposalInput):
   const rate = marketingRateScaled(input.rate);
   if (rate === null) return marketingRefuse("bad-rate",
     "The exchange rate must be a decimal above zero.");
-  if (input.pieces.length === 0 && !input.passThrough?.length) {
+  if (input.pieces.length === 0 && !input.passThrough?.length
+    && !input.talent?.length) {
     return marketingRefuse("no-lines", "A proposal needs at least one "
-      + "piece or one pass-through line.");
+      + "piece, talent or pass-through line.");
   }
   const lines: MarketingProposalLine[] = [];
   let costFils = 0; let apiPriceFils = 0;
@@ -102,10 +164,17 @@ export function marketingProposalPrice(input: MarketingProposalInput):
       "bad-line", "A pass-through line needs a label and whole fils.");
     passThroughFils += t.fils;
   }
-  const totalFils = apiPriceFils + passThroughFils;
+  let talentFils = 0;
+  for (const t of input.talent ?? []) {
+    const price = marketingTalentPriceFils(t.payoutFils);
+    if (price === null || t.label.trim() === "") return marketingRefuse(
+      "bad-line", "A talent line needs a label and whole fils.");
+    talentFils += price;
+  }
+  const totalFils = apiPriceFils + passThroughFils + talentFils;
   const total = totalFils > MARKETING_MAX_FILS ? null
     : marketingFilsToMoney(totalFils);
   if (total === null) return tooLarge();
   return { ok: true, lines, costFils, apiPriceFils, passThroughFils,
-    totalFils, total };
+    talentFils, totalFils, total };
 }

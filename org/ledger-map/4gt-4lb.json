@@ -151,14 +151,12 @@
   {
     "id": "4hj",
     "class": "rule",
-    "grade": "conflict",
+    "grade": "enforced",
     "evidence": [
-      "packages/engine/src/marketing/proposal-price.ts",
-      "packages/spec-cost/src/sheet.ts",
-      "tools/lib/build-role.mjs",
-      "tools/build-agents.test.mjs"
-    ],
-    "fix": "org/prices.json; quote check refuses any other amount"
+      "org/prices.json",
+      "tools/prices.test.mjs",
+      "packages/engine/tests/marketing/proposal.test.ts: fixed price table"
+    ]
   },
   {
     "id": "4hk",
@@ -181,12 +179,11 @@
   {
     "id": "4hm",
     "class": "rule",
-    "grade": "text only",
+    "grade": "enforced",
     "evidence": [
-      "skills/costing-analyst/frameworks/service-costs.md",
-      "packages/engine/src/marketing/spend-watch.ts"
-    ],
-    "fix": "Service scope list in org/ and a costing completeness check"
+      "org/service-scope.json",
+      "tools/prices.test.mjs: every priced service has a scope list"
+    ]
   },
   {
     "id": "4hn",
@@ -202,32 +199,32 @@
   {
     "id": "4ho",
     "class": "rule",
-    "grade": "conflict",
+    "grade": "enforced",
     "evidence": [
-      "packages/engine/src/marketing/proposal-price.ts",
-      "tools/lib/build-role.mjs"
-    ],
-    "fix": "Same fix as 4hj"
+      "org/prices.json",
+      "tools/prices.test.mjs",
+      "packages/engine/tests/marketing/proposal.test.ts: fixed price table"
+    ]
   },
   {
     "id": "4hp",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
-      "skills/quality-reviewer/scripts/creator-price.mjs",
-      "skills/quality-reviewer/scripts/creator-price.test.mjs"
-    ],
-    "fix": "Add a talent line (x 1.2) to proposal-price.ts with a test"
+      "packages/engine/tests/marketing/proposal.test.ts: talent at x 1.2",
+      "skills/quality-reviewer/scripts/creator-price.test.mjs",
+      "tools/prices.test.mjs: a talent line is price x 1.2"
+    ]
   },
   {
     "id": "4hq",
     "class": "rule",
-    "grade": "text only",
+    "grade": "enforced",
     "evidence": [
-      "tools/lib/build-role.mjs",
-      "tools/build-agents.test.mjs"
-    ],
-    "fix": "Same fix as 4hj"
+      "org/prices.json",
+      "tools/prices.test.mjs",
+      "packages/engine/tests/marketing/proposal.test.ts: fixed price table"
+    ]
   },
   {
     "id": "4hr",
@@ -242,11 +239,12 @@
   {
     "id": "4hs",
     "class": "rule",
-    "grade": "text only",
+    "grade": "enforced",
     "evidence": [
-      "tools/lib/build-role.mjs"
-    ],
-    "fix": "Same fix as 4hj"
+      "org/prices.json",
+      "tools/prices.test.mjs",
+      "packages/engine/tests/marketing/proposal.test.ts: fixed price table"
+    ]
   },
   {
     "id": "4ht",
@@ -303,13 +301,12 @@
   {
     "id": "4hz",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
-      "packages/arabic-check/src/index.ts",
-      "packages/engine/tests/marketing/arabic-review.test.ts",
-      "tools/lib/build-role.mjs"
-    ],
-    "fix": "Price table (see 4hj)"
+      "org/prices.json",
+      "tools/prices.test.mjs",
+      "packages/engine/tests/marketing/proposal.test.ts: fixed price table"
+    ]
   },
   {
     "id": "4ia",

@@ -20,6 +20,7 @@ export function withUsage<T>(c: UsageCaller, fn: () => T): T;
 export function jobDir(root: string, job: string): string | null;
 export function nowUae(d?: Date): string;
 export function readUsage(dir: string): UsageLine[];
+export function recordCap(dir: string): number | null;
 export function readCap(dir: string): number | null;
 export function writeCap(dir: string, capUsd: number): void;
 export function spentUsd(lines: UsageLine[]): number;
