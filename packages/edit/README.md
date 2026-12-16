@@ -234,6 +234,29 @@ what does it, what an adapter takes and returns, and what to do today.
 FFmpeg has `minterpolate`; it tears on real footage and is not offered.
 Scout SE prices these services.
 
+## Picture tools
+
+Four functions, each a single FFmpeg run through `src/ff.ts`, each
+measuring its own output. Export wiring is the lead's.
+
+- `redact(in, out, { box, mode })`: blur, `pixelate` or `delogo` a
+  box the caller gives (x, y, w, h, optional `from`, `to` seconds). A
+  box outside the frame or empty is refused. Checks: the inside of
+  the box changed and the outside did not. Nothing finds faces.
+- `straighten(in, out, { degrees, fit, colour })`: rotate -45 to 45;
+  `crop` zooms just enough to hide the corners, `pad` keeps the whole
+  picture on a colour (RRGGBB). Size and frame rate are kept.
+- `sphereView(in, out, { yaw, pitch, roll, hFov, vFov, width, height })`:
+  a flat view from a 2:1 equirectangular video (`v360`). No tracking.
+- `deinterlace(in, out, { mode, force })`: `idet` measures first
+  (`detectInterlace`); `bwdif` in `frame` mode keeps the rate, `field`
+  doubles it. A source that measures progressive is refused unless
+  `force`. `idet` reads smooth synthetic footage as undetermined, and
+  very fine synthetic detail as interlaced; real footage is the aim.
+
+A missing filter in the host FFmpeg throws naming it. FFmpeg 6.1 is
+the floor. Tests: `tests/picture-tools.test.ts`.
+
 ## What a host must add
 
 A Files port; a host FFmpeg with `libx264`, `ebur128` and (better)
