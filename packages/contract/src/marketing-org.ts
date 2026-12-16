@@ -611,7 +611,7 @@ export const MARKETING_ARTIFACTS = [
     stage: "onboarding",
     producer: "web-developer",
     inProduct: true,
-    consumers: ["account-manager", "marketing-strategist"],
+    consumers: ["account-manager", "marketing-strategist", "creative-director"],
     reviewers: [],
     signOff: "operations-manager",
     approval: null,

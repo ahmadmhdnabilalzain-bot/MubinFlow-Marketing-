@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 export const MAX = 80;
 export const ROOTS = ['engines', 'skills', 'evals', 'org', 'tools', 'agents',
-  'packages', 'apps', 'scripts', 'docs', 'protocol'];
+  'packages', 'apps', 'scripts', 'docs', 'protocol', 'knowledge-index'];
 // The owner's words are kept verbatim: never reflowed, never checked.
 export const SKIP_PATHS = ['docs/direction'];
 // Skills copied from public sources keep their own text; a folder that

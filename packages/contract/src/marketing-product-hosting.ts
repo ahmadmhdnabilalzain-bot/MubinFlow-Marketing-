@@ -1,0 +1,106 @@
+// Hosting, adjustments and the live deploy of a website job (LEDGER
+// 4lo). The agency asks where the site is hosted during the build and
+// records it on the job. After the build the client asks for minor
+// changes, each round recorded. The final version needs the client's
+// recorded approval, and the job closes only once the site is live on
+// the client's own domain: handing over files alone does not close it.
+import { z } from "zod";
+import { Timestamp, text } from "./primitives";
+import { MarketingClientId } from "./marketing-product-ids";
+import { MarketingJobBy, MarketingJobNumber }
+  from "./marketing-product-job";
+
+/** Where the client says the site is hosted. */
+export const MARKETING_HOST_ANSWERS = ["cloudflare", "uae-registrar",
+  "godaddy", "cpanel", "other", "none-yet"] as const;
+export const MarketingHostAnswer = z.enum(MARKETING_HOST_ANSWERS);
+export type MarketingHostAnswer = z.infer<typeof MarketingHostAnswer>;
+
+/** Who holds the domain's DNS records today. */
+export const MARKETING_DNS_HOLDERS = ["cloudflare", "godaddy",
+  "uae-registrar", "host", "unknown"] as const;
+export const MarketingDnsHolder = z.enum(MARKETING_DNS_HOLDERS);
+export type MarketingDnsHolder = z.infer<typeof MarketingDnsHolder>;
+
+export const marketingRoundKey = (r:
+{ jobNumber: string; round: number }) =>
+  `${r.jobNumber}/${String(r.round).padStart(3, "0")}`;
+
+/** The host, registrar and DNS holder, recorded on the job. Key: the
+ * job. The client may correct it, so it is replaced, not created once. */
+export const MarketingJobHosting = z.strictObject({
+  client: MarketingClientId,
+  jobNumber: MarketingJobNumber,
+  host: MarketingHostAnswer,
+  registrar: text(1, 120),
+  /** The client's domain; absent while the host is `none-yet`. */
+  domain: text(3, 253).optional(),
+  dnsHolder: MarketingDnsHolder,
+  at: Timestamp,
+  by: MarketingJobBy,
+});
+export type MarketingJobHosting = z.infer<typeof MarketingJobHosting>;
+
+/** One round of adjustment: what the client asked, what was changed,
+ * and that it is done. Key: job and round. */
+export const MarketingAdjustmentRound = z.strictObject({
+  client: MarketingClientId,
+  jobNumber: MarketingJobNumber,
+  round: z.number().int().min(1),
+  request: text(1, 600),
+  askedAt: Timestamp,
+  change: text(1, 600).optional(),
+  done: z.boolean(),
+  doneAt: Timestamp.optional(),
+}).superRefine((r, ctx) => {
+  if (r.done && !(r.change && r.doneAt)) {
+    ctx.addIssue({ code: "custom", path: ["done"],
+      message: "a round is done only with its change and its time" });
+  }
+  if (!r.done && (r.change || r.doneAt)) {
+    ctx.addIssue({ code: "custom", path: ["done"],
+      message: "a round with a change and a time is done" });
+  }
+});
+export type MarketingAdjustmentRound =
+  z.infer<typeof MarketingAdjustmentRound>;
+
+/** The client's recorded approval of the final version of the build.
+ * Key: job and version. Written once. */
+export const MarketingFinalApproval = z.strictObject({
+  client: MarketingClientId,
+  jobNumber: MarketingJobNumber,
+  /** The version of the website-build the client approved. */
+  version: z.number().int().min(1),
+  approvedBy: z.strictObject({ name: text(1, 80), role: text(1, 120) }),
+  at: Timestamp,
+  /** Where the approval was given: the chat message or the form. */
+  proof: text(1, 300),
+});
+export type MarketingFinalApproval = z.infer<typeof MarketingFinalApproval>;
+
+/** The live check of the deployed site on the client's domain. Key:
+ * job and time. Written once; `passed` is what the three checks give. */
+export const MarketingLiveCheck = z.strictObject({
+  client: MarketingClientId,
+  jobNumber: MarketingJobNumber,
+  domain: text(3, 253),
+  /** The version of the website-build that was served. */
+  version: z.number().int().min(1),
+  at: Timestamp,
+  https: z.boolean(),
+  dnsPointsAtHost: z.boolean(),
+  pages: z.array(z.strictObject({ path: text(1, 200),
+    status: z.number().int().min(0).max(599),
+    matchesBuild: z.boolean() })).max(500),
+  passed: z.boolean(),
+}).superRefine((c, ctx) => {
+  const all = c.https && c.dnsPointsAtHost && c.pages.length > 0
+    && c.pages.every((p) => p.matchesBuild);
+  if (c.passed !== all) {
+    ctx.addIssue({ code: "custom", path: ["passed"],
+      message: "passed is true only when HTTPS answers, DNS points at "
+        + "the host and every built page is served as built" });
+  }
+});
+export type MarketingLiveCheck = z.infer<typeof MarketingLiveCheck>;

@@ -1,0 +1,161 @@
+// Ranked search over the sections of an agent's packs and of its own
+// role file (LEDGER 4lp). The sections come from the generated index
+// (`knowledge-index/<pack>.json`, written by `npm run gen`); the text
+// of each is read from its file, whose hash must match the index.
+import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
+import {
+  Bm25, hashOf, queryTerms, sectionsOf, tagsOf, terms,
+} from "../../../tools/lib/knowledge-search.mjs";
+import { INDEX_DIR, indexPath } from "../../../tools/lib/knowledge-index.mjs";
+import type { AgentPack } from "./definition";
+
+/** The pack that holds the agent's own role file. */
+export const ROLE_PACK = "my-role";
+export const ROLE_FILE = "role.md";
+
+/** A refusal the model reads as data. */
+export class KnowledgeRefusal extends Error {}
+
+/** One searchable section of a pack file. */
+export type Section = {
+  path: string; heading: string; tags: string[]; text: string;
+  start: number; end: number;
+};
+
+type IndexFile = { file: string; hash: string; tags: string[];
+  sections: [number, number, string][] };
+type IndexDoc = { dirs: { dir: string; files: IndexFile[] }[] };
+
+function cut(text: string, entry: IndexFile, at: string): string[] {
+  if (hashOf(text) !== entry.hash) {
+    throw new KnowledgeRefusal(`the knowledge index is out of date for ${
+      at}; run npm run gen`);
+  }
+  const lines = text.split("\n");
+  if (lines.at(-1) === "") lines.pop();
+  return lines;
+}
+
+/** The sections of one pack, from its index and its files. */
+export function packSections(root: string, pack: AgentPack): Section[] {
+  const key = path.relative(path.join(root, "skills"), pack.dir)
+    .split(path.sep).join("/");
+  const file = path.join(root, indexPath(key));
+  if (!existsSync(file)) {
+    throw new KnowledgeRefusal(`no knowledge index for ${pack.id}; run npm `
+      + `run gen (${INDEX_DIR}/)`);
+  }
+  const idx = JSON.parse(readFileSync(file, "utf8")) as IndexDoc;
+  const out: Section[] = [];
+  for (const d of idx.dirs) {
+    for (const f of d.files) {
+      const rel = d.dir === "" ? f.file : `${d.dir}/${f.file}`;
+      const lines = cut(readFileSync(path.join(pack.dir, rel), "utf8"), f,
+        `${pack.id}/${rel}`);
+      const heads = f.sections;
+      const starts = heads[0] && heads[0][0] === 1 ? heads
+        : [[1, 0, ""] as [number, number, string], ...heads];
+      starts.forEach(([start], i) => {
+        const end = (starts[i + 1]?.[0] ?? lines.length + 1) - 1;
+        const text = lines.slice(start - 1, end).join("\n");
+        const heading = lines[start - 1]?.replace(/^#+\s*/, "").trim() ?? "";
+        if (text.trim() !== "") out.push({ path: `${pack.id}/${rel}`,
+          heading: starts[i]?.[1] === 0 ? "" : heading,
+          tags: f.tags, text, start, end });
+      });
+    }
+  }
+  return out;
+}
+
+/** The sections of the agent's role file (its body, as written). */
+export function roleSections(body: string): Section[] {
+  const lines = body.split("\n");
+  return sectionsOf(body).map((s) => ({ path: `${ROLE_PACK}/${ROLE_FILE}`,
+    heading: s.heading, tags: tagsOf(body, 4), start: s.start, end: s.end,
+    text: lines.slice(s.start - 1, s.end).join("\n") }))
+    .filter((s: Section) => s.text.trim() !== "");
+}
+
+// Sections of a pack are read once per process, whatever the agent.
+const CACHE = new Map<string, Section[]>();
+
+/** The searchable knowledge of one agent. */
+export class Knowledge {
+  private readonly docs: Section[];
+  private readonly bm: Bm25<Section>;
+  readonly hits_ = new Set<string>();
+
+  constructor(root: string, packs: AgentPack[], roleBody: string) {
+    const docs = packs.flatMap((p) => {
+      const k = `${root}\u0000${p.dir}`;
+      const got = CACHE.get(k) ?? packSections(root, p);
+      CACHE.set(k, got);
+      return got;
+    });
+    this.docs = [...docs, ...roleSections(roleBody)];
+    this.bm = new Bm25(this.docs);
+  }
+
+  /** The files a search has put in front of the model. */
+  filesHit(): string[] { return [...this.hits_].sort(); }
+
+  /** The best sections that pass `keep`, for the host's own use. */
+  rank(query: string, keep: (s: Section) => boolean, limit: number):
+    Section[] {
+    const docs = this.docs.filter(keep);
+    return new Bm25(docs).search(query, limit).map((h) => {
+      this.hits_.add(h.doc.path);
+      return h.doc;
+    });
+  }
+
+  /** The sections of the role file. */
+  roleOnly(): Section[] {
+    return this.docs.filter((d) => d.path.startsWith(`${ROLE_PACK}/`));
+  }
+
+  /** The `limit` best sections for a question, as text for the model:
+   * path, lines, heading, and the best lines of the three best. */
+  search(query: string, pack?: string, limit = 5): string {
+    const where = pack ? this.docs.filter((d) => d.path
+      .startsWith(`${pack}/`)) : this.docs;
+    if (pack && where.length === 0) {
+      throw new KnowledgeRefusal(`no such skill: ${pack}`);
+    }
+    const hits = (pack ? new Bm25(where) : this.bm).search(query,
+      Math.min(Math.max(limit, 1), 8));
+    if (hits.length === 0) return "(no section matches; try other words)";
+    return hits.map((h, i) => {
+      this.hits_.add(h.doc.path);
+      const head = `${i + 1}. ${h.doc.path}:${h.doc.start}-${h.doc.end}`
+        + `${h.doc.heading ? ` | ${h.doc.heading}` : ""}`;
+      return i < 3 ? `${head}\n${excerpt(h.doc, query)}` : head;
+    }).join("\n\n");
+  }
+}
+
+const MAX_EXCERPT = 900;
+
+/** The lines of a section around the one that fits the query best. */
+export function excerpt(s: Section, query: string): string {
+  const q = queryTerms(query);
+  const lines = s.text.split("\n");
+  if (s.text.length <= MAX_EXCERPT) return s.text;
+  let best = 0;
+  let top = -1;
+  lines.forEach((l, i) => {
+    const low = new Set(terms(l));
+    let n = 0;
+    for (const [t, w] of q) if (low.has(t)) n += w;
+    if (n > top) { top = n; best = i; }
+  });
+  const from = Math.max(0, best - 2);
+  let out = `[excerpt from line ${s.start + from}]`;
+  for (const l of lines.slice(from)) {
+    if (out.length + l.length + 1 > MAX_EXCERPT) break;
+    out += `\n${l}`;
+  }
+  return out;
+}

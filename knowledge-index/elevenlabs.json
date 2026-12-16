@@ -1,0 +1,474 @@
+{"pack":"elevenlabs","dirs":[
+ {"dir":"","files":[
+  {"file":
+   "SKILL.md",
+   "hash":"d48537591a",
+   "tags":[
+   "read","voice","calls","models","audio","every","music","speech"
+  ],"sections":[
+   [16,1,"ElevenLabs"],
+   [18,2,"What this pack is for"],
+   [37,2,"How to use it"],
+   [46,2,"Operating principles"],
+   [72,2,"Router"]
+  ]},
+  {"file":
+   "adapter-and-gaps.md",
+   "hash":"4c6477c195",
+   "tags":[
+   "refused","request","voice","adapter","text","code","music","model"
+  ],"sections":[
+   [1,1,"The product's adapter"],
+   [11,2,"What it does today"],
+   [50,2,"What it also does (code read 2026-12-14)"],
+   [81,2,"What it cannot do yet"],
+   [98,2,"How to plan around the gaps"],
+   [119,2,"Wiring a new feature (for the change request)"],
+   [126,2,"Choosing"],
+   [139,2,"Traps"]
+  ]},
+  {"file":
+   "arabic-and-gulf.md",
+   "hash":"4cb4967d38",
+   "tags":[
+   "arabic","voice","accents","english","read","gulf","words","line"
+  ],"sections":[
+   [1,1,"Arabic and Gulf delivery"],
+   [9,2,"What the platform states"],
+   [31,2,"Which Arabic to write"],
+   [51,2,"Script rules for Arabic speech"],
+   [72,2,"Voice choice for Arabic"],
+   [82,2,"Code-switching"],
+   [89,2,"Review before release (required)"],
+   [101,2,"Calendar and tone"],
+   [108,2,"Checking Arabic output (cheap tells)"],
+   [122,2,"Choosing"]
+  ]},
+  {"file":
+   "audio-isolation-and-effects.md",
+   "hash":"b4885c88cf",
+   "tags":[
+   "voice","changer","accents","audio","effects","speech","isolation",
+   "singing"
+  ],"sections":[
+   [1,1,"Isolation, voice changer and effects"],
+   [9,2,"Audio isolation (voice isolator)"],
+   [32,2,"Voice changer"],
+   [70,2,"Audio effects on speech"],
+   [93,2,"Dubbing"],
+   [97,2,"Traps"],
+   [112,2,"Choosing"]
+  ]},
+  {"file":
+   "dialogue.md",
+   "hash":"510899fdb3",
+   "tags":[
+   "speech","voice","calls","characters","dialogue","line","request",
+   "inputs"
+  ],"sections":[
+   [1,1,"Dialogue"],
+   [8,2,"The endpoint"],
+   [37,2,"Writing a dialogue script"],
+   [54,2,"Settings the reference adds (read 2026-12-14)"],
+   [79,2,"Choosing"],
+   [92,2,"When not to use it"]
+  ]},
+  {"file":
+   "dubbing.md",
+   "hash":"3fc9e382e8",
+   "tags":[
+   "dubbing","language","project","languages","target","transcript",
+   "audio","video"
+  ],"sections":[
+   [1,1,"Dubbing"],
+   [11,2,"Models and what they allow"],
+   [23,2,"The API flow (v2)"],
+   [48,2,"Languages"],
+   [56,2,"Limits and behaviour"],
+   [74,2,"Price"],
+   [81,2,"When to use it"],
+   [93,2,"Traps"],
+   [111,2,"Choosing"]
+  ]},
+  {"file":
+   "errors-and-recovery.md",
+   "hash":"59470def67",
+   "tags":[
+   "retry","invalid","request","report","errors","limit","audio","plan"
+  ],"sections":[
+   [1,1,"Errors and recovery"],
+   [11,2,"Types and what to do"],
+   [39,2,"Codes worth knowing for audio"],
+   [55,2,"Success that is a failure"],
+   [69,2,"When the network drops"],
+   [76,2,"Escalation"],
+   [82,2,"Choosing"]
+  ]},
+  {"file":
+   "judging-output.md",
+   "hash":"40a760ece8",
+   "tags":[
+   "voice","word","checks","file","layer","read","setting","sound"
+  ],"sections":[
+   [1,1,"Judging the output"],
+   [10,2,"Layer 1: what the agent measures"],
+   [32,2,"Layer 2: what the read-back checks"],
+   [53,2,"Cheap tells of synthetic audio"],
+   [71,2,"What the platform does badly (documented or measured)"],
+   [84,2,"Verdict language"],
+   [92,2,"What to check first when results are bad"],
+   [100,2,"Choosing"]
+  ]},
+  {"file":
+   "models-and-limits.md",
+   "hash":"50bab4d301",
+   "tags":[
+   "eleven","models","characters","page","text","music","sound","audio"
+  ],"sections":[
+   [1,1,"Models and limits"],
+   [8,2,"Speech models"],
+   [30,2,"Other audio models"],
+   [43,2,"Defaults that bite"],
+   [50,2,"Where the pages disagree"],
+   [66,2,"What changed recently [S27]"],
+   [78,2,"Choosing a model (rules)"],
+   [95,2,"Regions"]
+  ]},
+  {"file":
+   "music-api.md",
+   "hash":"fc49923fc8",
+   "tags":[
+   "music","plan","chunks","prompt","models","composition","styles",
+   "post"
+  ],"sections":[
+   [1,1,"Music: the API"],
+   [8,2,"Models"],
+   [15,2,"Body fields"],
+   [43,2,"Detailed response"],
+   [50,2,"Composition plans (v2 and v2.5)"],
+   [89,2,"Other music endpoints [S46]"],
+   [124,2,"Audio reference, finetunes, inpainting"],
+   [134,2,"Limits and quotas"],
+   [144,2,"Failure modes"],
+   [154,2,"Choosing"]
+  ]},
+  {"file":
+   "music-craft.md",
+   "hash":"c6b46bd853",
+   "tags":[
+   "prompt","instrumental","track","answers","voice","words","drums",
+   "five"
+  ],"sections":[
+   [1,1,"Music: craft"],
+   [8,2,"The five answers"],
+   [16,2,"Levers that move the result [S20]"],
+   [36,2,"Briefs for marketing pieces [judgment]"],
+   [54,2,"Making room for a voice"],
+   [62,2,"Judging a track (checklist)"],
+   [77,2,"Cheap tells"],
+   [87,2,"Rights and marking"],
+   [93,2,"Audio reference and finetunes"],
+   [101,2,"Choosing"]
+  ]},
+  {"file":
+   "normalisation-and-pronunciation.md",
+   "hash":"4bed5853f3",
+   "tags":[
+   "word","rule","names","version","dictionary","numbers","phoneme",
+   "alias"
+  ],"sections":[
+   [1,1,"Normalisation and pronunciation"],
+   [9,2,"Text normalisation"],
+   [22,2,"House rule: the script is already spoken"],
+   [47,2,"Pause control by model"],
+   [52,2,"Pronunciation of one word"],
+   [66,2,"Pronunciation dictionaries"],
+   [84,2,"Dictionary API"],
+   [112,2,"Procedure for a name list"],
+   [123,2,"Failure modes"],
+   [132,2,"Choosing"]
+  ]},
+  {"file":
+   "pricing-and-quotas.md",
+   "hash":"1675e46c4e",
+   "tags":[
+   "characters","minute","free","voice","priority","billed","limit",
+   "page"
+  ],"sections":[
+   [1,1,"Pricing and quotas"],
+   [10,2,"List prices"],
+   [30,2,"Plans (monthly list)"],
+   [43,2,"Concurrency and priority (requests at the same time)"],
+   [66,2,"Costing a job (worked)"],
+   [80,2,"Cost traps"],
+   [95,2,"Choosing"]
+  ]},
+  {"file":
+   "prompting-and-audio-tags.md",
+   "hash":"1410e4c670",
+   "tags":[
+   "voice","tags","model","break","page","words","delivery","ellipses"
+  ],"sections":[
+   [1,1,"Prompting and audio tags"],
+   [8,2,"What each model family takes"],
+   [19,2,"Audio tags on v4 (and v3)"],
+   [52,2,"Punctuation as direction"],
+   [58,2,"Emotion without tags (older models)"],
+   [65,2,"Pace"],
+   [72,2,"Multi-voice text"],
+   [78,2,"An editing brief for an LLM"],
+   [91,2,"More from the best-practices page (read 2026-12-14) [S1…"],
+   [110,2,"Choosing"],
+   [128,2,"Failure modes"]
+  ]},
+  {"file":
+   "recipes.md",
+   "hash":"02804aa659",
+   "tags":[
+   "route","judgment","voice","check","speech","dialogue","eleven",
+   "prompt"
+  ],"sections":[
+   [1,1,"Recipes by piece"],
+   [10,2,"1. Short reel voice-over (English, 10 to 20 s)"],
+   [20,2,"2. Arabic ad read (MSA, 15 to 30 s)"],
+   [28,2,"3. Phone or IVR prompt"],
+   [39,2,"4. Explainer narration (60 to 180 s)"],
+   [48,2,"5. Two-voice conversation ad"],
+   [54,2,"6. Client testimonial from a phone recording"],
+   [62,2,"7. Brand sting or bed"],
+   [68,2,"8. Ambience loop"],
+   [74,2,"9. UI or product sound set"],
+   [81,2,"10. Voice change for a presenter"],
+   [86,2,"11. Captions for a generated voice-over"],
+   [91,2,"Choosing between routes (decision rules)"],
+   [102,2,"Traps"]
+  ]},
+  {"file":
+   "sound-effects.md",
+   "hash":"2d874643b5",
+   "tags":[
+   "loop","prompt","sound","judgment","effects","clip","count","music"
+  ],"sections":[
+   [1,1,"Sound effects"],
+   [8,2,"Parameters"],
+   [33,2,"What v3 does better"],
+   [40,2,"Prompting"],
+   [56,2,"Recipes for marketing pieces"],
+   [71,2,"Checks"],
+   [81,2,"Failure modes"],
+   [95,2,"Choosing"]
+  ]},
+  {"file":
+   "sources.md",
+   "hash":"afa83c21ab",
+   "tags":[
+   "elevenlabs","retrieved","tier","https","published","publisher",
+   "supports","title"
+  ],"sections":[
+   [1,1,"Sources"],
+   [6,2,"S1"],
+   [15,2,"S2"],
+   [24,2,"S3"],
+   [33,2,"S4"],
+   [42,2,"S5"],
+   [51,2,"S6"],
+   [60,2,"S7"],
+   [69,2,"S8"],
+   [78,2,"S9"],
+   [87,2,"S10"],
+   [96,2,"S11"],
+   [105,2,"S12"],
+   [114,2,"S13"],
+   [123,2,"S14"],
+   [132,2,"S15"],
+   [141,2,"S16"],
+   [150,2,"S17"],
+   [159,2,"S18"],
+   [168,2,"S19"],
+   [177,2,"S20"],
+   [186,2,"S21"],
+   [195,2,"S22"],
+   [204,2,"S23"],
+   [213,2,"S24"],
+   [222,2,"S25"],
+   [231,2,"S26"],
+   [240,2,"S27"],
+   [249,2,"S28"],
+   [258,2,"S29"],
+   [267,2,"S30"],
+   [276,2,"S31"],
+   [285,2,"S32"],
+   [294,2,"S33"],
+   [303,2,"S34"],
+   [312,2,"S35"],
+   [321,2,"S36"],
+   [330,2,"S37"],
+   [339,2,"S38"],
+   [348,2,"S39"],
+   [357,2,"S40"],
+   [366,2,"S41"],
+   [375,2,"S42"],
+   [384,2,"S43"],
+   [393,2,"S44"],
+   [402,2,"S45"],
+   [411,2,"S46"],
+   [420,2,"S47"],
+   [429,2,"S48"],
+   [438,2,"S14607"],
+   [447,2,"S14608"],
+   [456,2,"S14609"],
+   [465,2,"S14610"],
+   [474,2,"S14616"],
+   [483,2,"S14617"],
+   [492,2,"S17400"],
+   [501,2,"S17401"],
+   [510,2,"S17402"],
+   [519,2,"S17403"],
+   [528,2,"S17404"],
+   [537,2,"S17405"],
+   [546,2,"S17406"],
+   [555,2,"S17407"],
+   [564,2,"S17408"]
+  ]},
+  {"file":
+   "speech-request.md",
+   "hash":"56baf759b1",
+   "tags":[
+   "text","request","voice","model","pieces","previous","audio",
+   "characters"
+  ],"sections":[
+   [1,1,"The speech request"],
+   [9,2,"Path and query"],
+   [24,2,"Body"],
+   [58,2,"What the answer is"],
+   [68,2,"Splitting a long script"],
+   [83,2,"Streaming and timestamps"],
+   [91,2,"Checks before a paid call"],
+   [101,2,"Choosing"],
+   [123,2,"Traps"]
+  ]},
+  {"file":
+   "studio-and-agents.md",
+   "hash":"8a9ef7d1ac",
+   "tags":[
+   "projects","studio","auto","chapters","voice","download","client",
+   "convert"
+  ],"sections":[
+   [1,1,"Studio, projects and the agents platform"],
+   [7,2,"What exists"],
+   [21,2,"Would we use them?"],
+   [36,2,"Studio project settings (read 2026-12-14)"],
+   [71,2,"Choosing"],
+   [84,2,"Traps"]
+  ]},
+  {"file":
+   "terms-and-rights.md",
+   "hash":"3c5b2cf82b",
+   "tags":[
+   "music","terms","voice","plan","consent","rights","output","client"
+  ],"sections":[
+   [1,1,"Terms and rights"],
+   [11,2,"Ownership of what you make"],
+   [21,2,"Training and data"],
+   [46,2,"Commercial use"],
+   [68,2,"What may not go in a prompt (music)"],
+   [76,2,"Voices, consent and impersonation"],
+   [97,2,"Disclosure and marking"],
+   [110,2,"Traps"],
+   [125,2,"Choosing"],
+   [138,2,"Operating rules"]
+  ]},
+  {"file":
+   "transcription-and-alignment.md",
+   "hash":"440d28d055",
+   "tags":[
+   "scribe","audio","word","alignment","captions","speech","code",
+   "number"
+  ],"sections":[
+   [1,1,"Transcription and alignment"],
+   [11,2,"Speech to text"],
+   [44,2,"Forced alignment"],
+   [52,2,"Speech with timing"],
+   [61,2,"Checking a generated line (procedure)"],
+   [77,2,"Captions"],
+   [83,2,"Traps"],
+   [97,2,"Choosing"]
+  ]},
+  {"file":
+   "voice-design.md",
+   "hash":"408fb85e80",
+   "tags":[
+   "voice","design","description","previews","default","remix",
+   "generated","consent"
+  ],"sections":[
+   [1,1,"Voice design and remix"],
+   [9,2,"Design: POST /v1/text-to-voice/design"],
+   [34,2,"Remix: POST /v1/text-to-voice/{voiceid}/remix"],
+   [39,2,"From preview to voice"],
+   [56,2,"Use"],
+   [72,2,"Traps"],
+   [84,2,"Choosing"]
+  ]},
+  {"file":
+   "voice-job-router.md",
+   "hash":"d7209ed7a7",
+   "tags":[
+   "voice","dubbing","changer","consent","isolation","recording","right",
+   "file"
+  ],"sections":[
+   [1,1,"Which tool for a voice job: isolation, changer or dubbi…"],
+   [14,2,"Decision"],
+   [32,2,"Choosing, by brief"],
+   [52,2,"Limits that decide it"],
+   [61,2,"Rights, every time"],
+   [77,2,"Output"],
+   [86,2,"Traps"]
+  ]},
+  {"file":
+   "voice-settings.md",
+   "hash":"eb69c35af8",
+   "tags":[
+   "settings","stability","take","voice","similarity","speed","models",
+   "calls"
+  ],"sections":[
+   [1,1,"Voice settings"],
+   [9,2,"The fields"],
+   [34,2,"What v4 means for settings"],
+   [44,2,"Correcting a take (a named cause per call)"],
+   [61,2,"Seed discipline"],
+   [68,2,"Cheap tells that settings caused"],
+   [78,2,"Pace and its causes (best-practice page read 2026-12-14)"],
+   [89,2,"Choosing"]
+  ]},
+  {"file":
+   "voices.md",
+   "hash":"f9f05339ca",
+   "tags":[
+   "voice","clone","line","voices","models","clones","files","library"
+  ],"sections":[
+   [1,1,"Voices"],
+   [9,2,"Kinds of voice"],
+   [22,2,"Instant clones [S18]"],
+   [36,2,"Professional clones [S19][S10]"],
+   [50,2,"v4 accent rule"],
+   [58,2,"Choosing a voice (procedure)"],
+   [77,2,"Consent file for a cloned voice"],
+   [84,2,"Things the voice cannot fix"],
+   [92,2,"Traps"]
+  ]},
+  {"file":
+   "worked-examples.md",
+   "hash":"0994f8c612",
+   "tags":[
+   "voice","take","line","characters","clients","arabic","example",
+   "brand"
+  ],"sections":[
+   [1,1,"Worked examples"],
+   [10,2,"Example 1: Rimal Roastery, 15-second reel voice-over an…"],
+   [52,2,"Example 2: Daleel Home Care, 20-second Arabic ad read (…"],
+   [89,2,"Example 3: Tharwa Advisory, 12-second LinkedIn audio cl…"],
+   [115,2,"Choosing, as the examples show"],
+   [132,2,"Traps"]
+  ]}
+ ]}
+]}

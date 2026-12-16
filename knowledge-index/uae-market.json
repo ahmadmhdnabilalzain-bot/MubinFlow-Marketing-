@@ -1,0 +1,459 @@
+{"pack":"uae-market","dirs":[
+ {"dir":"","files":[
+  {"file":
+   "SKILL.md",
+   "hash":"b1d2457477",
+   "tags":[
+   "read","arabic","date","planning","scope","name","culture","work"
+  ],"sections":[
+   [16,1,"UAE market"],
+   [22,2,"How to use this pack"],
+   [38,2,"Principles"],
+   [51,2,"Router"],
+   [108,2,"Definition of done for UAE-facing work"]
+  ]},
+  {"file":
+   "arabic-address-forms.md",
+   "hash":"2e58e1ae17",
+   "tags":[
+   "names","judgment","feminine","forms","gender","audience","brand",
+   "plural"
+  ],"sections":[
+   [1,1,"Arabic forms of address and gender in Gulf copy"],
+   [12,2,"Gender is in the verb, so choose the \"you\" first"],
+   [35,2,"Titles and names [judgment]"],
+   [54,2,"Templates for CRM and service messages [judgment]"],
+   [64,2,"Review checks"],
+   [77,2,"Choosing"]
+  ]},
+  {"file":
+   "arabic-web-typography.md",
+   "hash":"f9d0282438",
+   "tags":[
+   "arabic","licence","weight","font","file","latin","noto","check"
+  ],"sections":[
+   [1,1,"Arabic web typography: families, licences, set-up"],
+   [10,2,"Free families with a published licence"],
+   [30,2,"Family settings, read today [S14211]"],
+   [52,2,"Choosing the family"],
+   [67,2,"What is not free to embed"],
+   [83,2,"Set-up rules [judgment]"],
+   [106,2,"Review checks"]
+  ]},
+  {"file":
+   "business-landscape.md",
+   "hash":"2a21b0db67",
+   "tags":[
+   "business","buyers","mainland","client","compliance","licence","offer",
+   "above"
+  ],"sections":[
+   [1,1,"Business landscape"],
+   [9,2,"Structure"],
+   [31,2,"How B2B buying works"],
+   [54,2,"Tax facts agents meet"],
+   [60,2,"Corporate tax: small business relief (read 2026-12-14)"],
+   [74,2,"Selling to this market [judgment]"],
+   [80,2,"Choosing"]
+  ]},
+  {"file":
+   "buying-behaviour.md",
+   "hash":"43f6f16ec2",
+   "tags":[
+   "delivery","instalments","offer","payment","source","cash","credit",
+   "data"
+  ],"sections":[
+   [1,1,"Buying behaviour"],
+   [8,2,"Scale"],
+   [17,2,"Payments"],
+   [35,2,"Instalments are regulated credit (read 2026-12-14)"],
+   [53,2,"What to design for [judgment]"],
+   [67,2,"Choosing"]
+  ]},
+  {"file":
+   "calendar-fixed.md",
+   "hash":"fe6b7d9a79",
+   "tags":[
+   "year","break","dates","dubai","list","planning","school","days"
+  ],"sections":[
+   [1,1,"Fixed calendar"],
+   [9,2,"National days and holidays"],
+   [34,2,"The school year"],
+   [50,2,"Summer"],
+   [59,2,"Events and retail seasons (Dubai 2027 calendar [S17])"],
+   [91,2,"Choosing"]
+  ]},
+  {"file":
+   "calendar-moving.md",
+   "hash":"8ca813d66f",
+   "tags":[
+   "holidays","ramadan","date","forecast","announcements","estimate",
+   "year","al-fitr"
+  ],"sections":[
+   [1,1,"Moving calendar"],
+   [8,2,"Why dates move"],
+   [16,2,"Past dates (confirmed)"],
+   [23,2,"Estimates for 2027"],
+   [40,2,"Re-read 2026-12-14"],
+   [53,2,"How announcements actually arrive"],
+   [69,2,"Rules for the holiday itself"],
+   [86,2,"Planning around late confirmation"],
+   [100,2,"Release timing in Ramadan"],
+   [106,2,"Choosing the plan for a moving date"],
+   [118,2,"Case: an offer window against Ramadan and holidays"],
+   [126,2,"Failure modes"],
+   [138,2,"Sentences to quote"]
+  ]},
+  {"file":
+   "calendar-sport-culture.md",
+   "hash":"107c0fa3ff",
+   "tags":[
+   "dates","read","plan","calendar","source","weeks","dubai","judgment"
+  ],"sections":[
+   [1,1,"Sport, culture and community calendar"],
+   [11,2,"How a date is written"],
+   [20,2,"Read from the source"],
+   [22,3,"Dubai Marathon: Sun 17 Jan 2027 (fixed by the organiser)"],
+   [35,3,"Abu Dhabi Grand Prix: 10 to 12 Dec 2027 (announced by t…"],
+   [47,3,"Easter 2027: by rule, worked (a church moment, not a UA…"],
+   [64,3,"Haq Al Laila: by the moon, mid-Shaaban"],
+   [84,2,"To confirm (no date, source not read)"],
+   [115,2,"What a planner does with this file"],
+   [128,2,"Choosing"]
+  ]},
+  {"file":
+   "culture.md",
+   "hash":"355328d10b",
+   "tags":[
+   "compliance","content","ramadan","judgment","standard","rule","media",
+   "avoid"
+  ],"sections":[
+   [1,1,"Culture and values"],
+   [8,2,"Rules with a published basis"],
+   [47,2,"Ramadan etiquette"],
+   [69,2,"Judgment rules [judgment]"],
+   [94,2,"Choosing"]
+  ]},
+  {"file":
+   "dates-phones-print.md",
+   "hash":"acab1e0963",
+   "tags":[
+   "numbers","dates","code","print","s31009","s31010","s31011","country"
+  ],"sections":[
+   [1,1,"Dates, phone numbers, country-code fields and print foo…"],
+   [10,2,"Dates [S31010][S31011]"],
+   [34,2,"Phone numbers: display versus storage [S31009]"],
+   [54,2,"Country-code fields [S31009]"],
+   [72,2,"Print footers"]
+  ]},
+  {"file":
+   "digits-and-bidi.md",
+   "hash":"ecdeb70e6a",
+   "tags":[
+   "digits","number","arabic","sign","text","european","arabic-indic",
+   "left-to-right"
+  ],"sections":[
+   [1,1,"Digits in Arabic layout: three forms, their bidi class,…"],
+   [11,2,"Three digit forms"],
+   [28,2,"The bidi class of each form"],
+   [41,2,"How mixed lines resolve"],
+   [57,2,"Where the signs sit with Arabic-Indic digits [S96]"],
+   [65,2,"What to test, on the exported file"],
+   [81,2,"Choosing"]
+  ]},
+  {"file":
+   "dirham-sign.md",
+   "hash":"12f178defe",
+   "tags":[
+   "s31000","symbol","fonts","text","digit","amount","central","rules"
+  ],"sections":[
+   [1,1,"The dirham sign: code point, Central Bank rules, fonts"],
+   [10,2,"Facts (read today)"],
+   [31,2,"The Central Bank rules, in one place [S31000]"],
+   [69,2,"\"A symbol, not a logo\" [S31000][S31008]"],
+   [100,2,"Choosing: symbol, \"AED\" or \"درهم\" (decision rule)"],
+   [112,2,"Live text with the real code point"],
+   [126,2,"Arabic layouts"]
+  ]},
+  {"file":
+   "geography.md",
+   "hash":"481c2ac097",
+   "tags":[
+   "dubai","city","number","dhabi","judgment","names","codes","fujairah"
+  ],"sections":[
+   [1,1,"Geography"],
+   [10,2,"Emirates and dialling"],
+   [24,2,"Abu Dhabi emirate"],
+   [36,2,"Dubai and the northern emirates"],
+   [53,2,"Addresses"],
+   [70,2,"Choosing the location target"]
+  ]},
+  {"file":
+   "languages.md",
+   "hash":"936567399d",
+   "tags":[
+   "arabic","english","language","first","signs","both","fits","video"
+  ],"sections":[
+   [1,1,"Languages"],
+   [7,2,"Facts"],
+   [19,2,"A draft Arabic language law (read 2026-12-14)"],
+   [35,2,"Rules [judgment]"],
+   [55,2,"Bilingual layout and order [judgment]"],
+   [76,2,"Choosing"]
+  ]},
+  {"file":
+   "media-platforms.md",
+   "hash":"ca1ca939cf",
+   "tags":[
+   "reach","call","whatsapp","platforms","test","judgment","year",
+   "client's"
+  ],"sections":[
+   [1,1,"Media and platforms"],
+   [12,2,"Scale"],
+   [20,2,"Ad reach, late 2026 [S22]"],
+   [42,2,"Regulator factsheet: share of users, 2023"],
+   [65,2,"Search"],
+   [76,2,"Calls and messaging"],
+   [90,2,"Video and TV"],
+   [102,2,"Influencers"],
+   [113,2,"Choosing"]
+  ]},
+  {"file":
+   "money.md",
+   "hash":"e256df3860",
+   "tags":[
+   "compliance","dirham","rule","showing","central","prices","read",
+   "symbol"
+  ],"sections":[
+   [1,1,"Money"],
+   [21,2,"The dirham symbol and how to write it"],
+   [38,2,"VAT figures the Federal Tax Authority publishes"],
+   [49,2,"Currency misuse and the flag"],
+   [56,2,"Choosing"]
+  ]},
+  {"file":
+   "people.md",
+   "hash":"b900274139",
+   "tags":[
+   "dubai","residents","emirati","dhabi","fcsc","judgment","count",
+   "method"
+  ],"sections":[
+   [1,1,"People"],
+   [7,2,"Numbers"],
+   [21,2,"Age and gender in Dubai"],
+   [31,2,"Communities"],
+   [37,2,"Nationals and expatriates"],
+   [58,2,"Emirates differ"],
+   [67,2,"Working figures by group (estimates)"],
+   [90,2,"Rules [judgment]"],
+   [99,2,"Choosing"]
+  ]},
+  {"file":
+   "phone-numbers.md",
+   "hash":"26ecc47797",
+   "tags":[
+   "numbers","prefix","digits","list","form","s19900","country",
+   "customer"
+  ],"sections":[
+   [1,1,"UAE phone numbers: formats and validation"],
+   [8,2,"Facts"],
+   [29,2,"Read today (2026-12-14): portability makes the prefix u…"],
+   [47,2,"Failure modes"],
+   [58,2,"Rules [judgment]"],
+   [73,2,"Choosing"]
+  ]},
+  {"file":
+   "planner-2027.md",
+   "hash":"41f2a14128",
+   "tags":[
+   "estimate","dubai","school","break","festival","items","ramadan",
+   "ends"
+  ],"sections":[
+   [1,1,"2027 planner"],
+   [50,2,"Choosing"]
+  ]},
+  {"file":
+   "retail-and-delivery-platforms.md",
+   "hash":"a9c922c925",
+   "tags":[
+   "delivery","order","platforms","million","cent","listings","noon",
+   "client's"
+  ],"sections":[
+   [1,1,"Retail and delivery platforms"],
+   [10,2,"Why this matters [judgment]"],
+   [20,2,"Who runs what (late 2026)"],
+   [61,2,"What each platform gives the client [judgment]"],
+   [76,2,"Decision rules [judgment]"],
+   [96,2,"What to check when orders from an app fall"],
+   [102,2,"Reach figures, re-read 2026-12-10"],
+   [113,2,"Choosing"]
+  ]},
+  {"file":
+   "scope.md",
+   "hash":"f7566c2e29",
+   "tags":[
+   "foreign","country","scope","strike","line","request","element",
+   "price"
+  ],"sections":[
+   [1,1,"Scope: UAE only"],
+   [8,2,"The rule"],
+   [15,2,"What stays in scope"],
+   [24,2,"Rules of thumb [judgment]"],
+   [30,2,"Decline test"],
+   [48,2,"Worked cases (fictional)"],
+   [72,2,"Choosing"]
+  ]},
+  {"file":
+   "sources.md",
+   "hash":"df9da50b30",
+   "tags":[
+   "published","retrieved","title","https","publisher","supports","tier",
+   "news"
+  ],"sections":[
+   [1,1,"Sources"],
+   [4,2,"S1"],
+   [12,2,"S3"],
+   [20,2,"S4"],
+   [28,2,"S6"],
+   [36,2,"S7"],
+   [44,2,"S8"],
+   [52,2,"S9"],
+   [60,2,"S13"],
+   [68,2,"S15"],
+   [76,2,"S17"],
+   [84,2,"S18"],
+   [92,2,"S22"],
+   [100,2,"S23"],
+   [108,2,"S24"],
+   [116,2,"S25"],
+   [124,2,"S27"],
+   [132,2,"S29"],
+   [140,2,"S30"],
+   [148,2,"S37"],
+   [156,2,"S40"],
+   [164,2,"S41"],
+   [172,2,"S42"],
+   [180,2,"S45"],
+   [188,2,"S46"],
+   [196,2,"S48"],
+   [204,2,"S49"],
+   [212,2,"S50"],
+   [220,2,"S51"],
+   [228,2,"S52"],
+   [236,2,"S53"],
+   [244,2,"S54"],
+   [252,2,"S56"],
+   [260,2,"S57"],
+   [268,2,"S58"],
+   [276,2,"S59"],
+   [284,2,"S2"],
+   [292,2,"S5"],
+   [300,2,"S10"],
+   [308,2,"S11"],
+   [316,2,"S12"],
+   [324,2,"S14"],
+   [332,2,"S16"],
+   [340,2,"S19"],
+   [348,2,"S20"],
+   [356,2,"S21"],
+   [364,2,"S26"],
+   [372,2,"S28"],
+   [380,2,"S38"],
+   [388,2,"S43"],
+   [396,2,"S44"],
+   [404,2,"S47"],
+   [412,2,"S55"],
+   [420,2,"S60"],
+   [428,2,"S61"],
+   [436,2,"S62"],
+   [445,2,"S63"],
+   [457,2,"S64"],
+   [467,2,"S65"],
+   [476,2,"S66"],
+   [485,2,"S67"],
+   [494,2,"S68"],
+   [505,2,"S71"],
+   [518,2,"S72"],
+   [528,2,"S73"],
+   [538,2,"S74"],
+   [550,2,"S75"],
+   [560,2,"S76"],
+   [571,2,"S77"],
+   [581,2,"S78"],
+   [590,2,"S79"],
+   [599,2,"S80"],
+   [608,2,"S81"],
+   [617,2,"S82"],
+   [626,2,"S83"],
+   [635,2,"S84"],
+   [644,2,"S85"],
+   [653,2,"S86"],
+   [662,2,"S87"],
+   [671,2,"S88"],
+   [680,2,"S89"],
+   [689,2,"S90"],
+   [699,2,"S91"],
+   [709,2,"S92"],
+   [720,2,"S93"],
+   [730,2,"S95"],
+   [740,2,"S96"],
+   [752,2,"S8807"],
+   [762,2,"S14200"],
+   [772,2,"S14201"],
+   [781,2,"S14202"],
+   [791,2,"S14203"],
+   [802,2,"S14204"],
+   [812,2,"S14205"],
+   [822,2,"S14206"],
+   [834,2,"S14207"],
+   [845,2,"S14208"],
+   [856,2,"S14209"],
+   [867,2,"S14210"],
+   [877,2,"S14211"],
+   [889,2,"S19900"],
+   [900,2,"S19901"],
+   [911,2,"S19902"],
+   [923,2,"S19903"],
+   [933,2,"S19904"],
+   [944,2,"S19911"],
+   [955,2,"S19930"],
+   [967,2,"S19931"],
+   [978,2,"S19932"],
+   [993,2,"S31000"],
+   [1005,2,"S31002"],
+   [1015,2,"S31003"],
+   [1025,2,"S31004"],
+   [1035,2,"S31009"],
+   [1045,2,"S31010"],
+   [1055,2,"S31011"],
+   [1065,2,"S31014"],
+   [1075,2,"S31008"]
+  ]},
+  {"file":
+   "tone-imagery.md",
+   "hash":"2e10ddf269",
+   "tags":[
+   "arabic","compliance","right","wrong","flag","national","portrait",
+   "ramadan"
+  ],"sections":[
+   [1,1,"Tone and imagery"],
+   [8,2,"Right and wrong"],
+   [30,2,"Tone dials [judgment]"],
+   [38,2,"Choosing the register"],
+   [54,2,"Done when"]
+  ]},
+  {"file":
+   "working-week.md",
+   "hash":"16ec25f0b8",
+   "tags":[
+   "hours","ramadan","friday","judgment","monday","thursday","check",
+   "consumer"
+  ],"sections":[
+   [1,1,"Working week"],
+   [8,2,"The week"],
+   [32,2,"Ramadan hours"],
+   [50,2,"Choosing the hour, not only the day"],
+   [60,2,"Summer"],
+   [65,2,"Done when"]
+  ]}
+ ]}
+]}

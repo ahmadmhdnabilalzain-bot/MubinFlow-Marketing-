@@ -1,0 +1,1392 @@
+{"pack":"measurement","dirs":[
+ {"dir":"","files":[
+  {"file":
+   "SKILL.md",
+   "hash":"066d79d254",
+   "tags":[
+   "reading","event","test","reports","tracking","intervals","rate",
+   "reached"
+  ],"sections":[
+   [17,1,"Measurement: one meaning for every number"],
+   [24,2,"Start here: the words a client uses, and the file to op…"],
+   [82,2,"How to use the pack"],
+   [96,2,"Operating principles"],
+   [116,2,"Defaults (one per metric; other packs link here)"],
+   [130,2,"Definition of done for a number"],
+   [137,2,"Escalate"],
+   [148,2,"Router"]
+  ]},
+  {"file":
+   "attribution.md",
+   "hash":"d910e8a72f",
+   "tags":[
+   "click","windows","platform","conversion","models","view","claims",
+   "days"
+  ],"sections":[
+   [1,1,"Attribution"],
+   [12,2,"Map"],
+   [25,2,"What attribution is, and is not"],
+   [39,2,"Models"],
+   [54,2,"Windows"],
+   [101,2,"Why platform and analytics disagree"],
+   [119,2,"The three-number method"],
+   [131,3,"Worked example (Rimal Roastery, fictional month)"],
+   [156,2,"Choosing a model and window"],
+   [170,2,"Limits of all of them"],
+   [186,2,"Self-reported attribution"],
+   [194,2,"Failure modes"],
+   [205,2,"Choosing a window and a model"],
+   [218,2,"Traps"]
+  ]},
+  {"file":
+   "benchmarks.md",
+   "hash":"83b8286a61",
+   "tags":[
+   "benchmarks","weeks","baseline","date","definition","lines","range",
+   "rate"
+  ],"sections":[
+   [1,1,"Using benchmarks"],
+   [11,2,"Map"],
+   [23,2,"What a benchmark is good for"],
+   [37,2,"Why the client's baseline wins"],
+   [54,2,"Ranges: what this pack gives"],
+   [66,2,"How to cite a benchmark"],
+   [82,2,"Worked example: reading a market-size benchmark"],
+   [103,2,"Building the client's own baseline"],
+   [129,2,"Survey figures: a worked caution"],
+   [140,2,"Choosing"],
+   [153,2,"What to say to a client who insists"],
+   [160,2,"Failure modes"]
+  ]},
+  {"file":
+   "choosing-a-method.md",
+   "hash":"43435d0574",
+   "tags":[
+   "test","lift","tools","model","attribution","channels","data","four"
+  ],"sections":[
+   [1,1,"Choosing a method: mix model, lift test, attribution, e…"],
+   [15,2,"Start from the decision"],
+   [24,2,"The four questions"],
+   [51,2,"Why not just one"],
+   [62,2,"Order of work for a new client"],
+   [76,2,"When the answer is \"none of them yet\""],
+   [87,2,"Never"]
+  ]},
+  {"file":
+   "clean-rooms-and-tag-gateway.md",
+   "hash":"e2186ded32",
+   "tags":[
+   "data","rooms","google","gateway","clean","path","client","rules"
+  ],"sections":[
+   [1,1,"Clean rooms and the Google tag gateway"],
+   [12,2,"Clean rooms"],
+   [38,2,"Google tag gateway for advertisers"],
+   [64,2,"Read again on 2026-12-14"],
+   [87,2,"Choosing"],
+   [101,2,"Traps"]
+  ]},
+  {"file":
+   "consent-and-privacy.md",
+   "hash":"b277d5eabb",
+   "tags":[
+   "consent","tracking","data","page","identifiers","measurement",
+   "banners","browser"
+  ],"sections":[
+   [1,1,"Consent and privacy limits"],
+   [13,2,"Map"],
+   [22,2,"The law: one home"],
+   [46,2,"Consent banners and the data gap"],
+   [65,2,"Browser and platform limits"],
+   [117,2,"What to do about it"],
+   [134,2,"Messaging and email measurement"],
+   [148,2,"Failure modes"],
+   [163,2,"Choosing"]
+  ]},
+  {"file":
+   "data-quality-checklist.md",
+   "hash":"6408905e53",
+   "tags":[
+   "percent","order","counts","platform","event","rule","basis","report"
+  ],"sections":[
+   [1,1,"Data-quality checklist"],
+   [14,2,"Map"],
+   [27,2,"A. Tracking is alive and complete"],
+   [51,2,"B. Sources and channels are identifiable"],
+   [65,2,"C. Comparability"],
+   [81,2,"D. Reconciliation"],
+   [104,2,"E. Statistical sanity"],
+   [116,2,"F. Governance"],
+   [125,2,"G. Publisher and ad-server counts (direct and display b…"],
+   [144,2,"Tolerances (the one reference for all packs)"],
+   [239,2,"Choosing"],
+   [254,2,"Result"],
+   [261,2,"Failure modes"]
+  ]},
+  {"file":
+   "event-limits.md",
+   "hash":"75bd2e1b76",
+   "tags":[
+   "event","names","limits","pages","parameters","characters","report",
+   "property"
+  ],"sections":[
+   [1,1,"Event design limits in GA4: names, case, length, counts"],
+   [15,2,"Map"],
+   [22,2,"Naming rules"],
+   [46,2,"Length and count limits (collection)"],
+   [70,2,"What happens when a rule or limit is broken"],
+   [98,2,"Auditing and repairing"],
+   [125,2,"Read again on 2026-12-14"],
+   [162,2,"Choosing"],
+   [179,2,"Traps"]
+  ]},
+  {"file":
+   "event-taxonomy.md",
+   "hash":"d20ef05484",
+   "tags":[
+   "event","lead","value","item","custom","name","parameters","booking"
+  ],"sections":[
+   [1,1,"Event taxonomy"],
+   [10,2,"Map"],
+   [19,2,"Rules for every event"],
+   [54,2,"What counts as a conversion"],
+   [75,3,"Giving a lead a value"],
+   [90,2,"Lead generation event set"],
+   [124,2,"E-commerce event set"],
+   [174,2,"Mapping to ad platforms"],
+   [193,2,"Audit checks"],
+   [204,2,"Choosing"],
+   [212,2,"Traps"]
+  ]},
+  {"file":
+   "first-party-data-stack.md",
+   "hash":"dbc42855ba",
+   "tags":[
+   "data","lists","customer","events","google","lines","match","records"
+  ],"sections":[
+   [1,1,"First-party data stack"],
+   [14,2,"Map"],
+   [29,2,"The stack in five layers"],
+   [42,2,"Do you need a warehouse?"],
+   [68,2,"Where the data sits (UAE)"],
+   [86,2,"CRM to ad platform: three routes"],
+   [104,2,"Customer Match (Google)"],
+   [147,2,"The Data Manager API"],
+   [178,2,"Meta custom audiences"],
+   [195,2,"List hygiene (all platforms)"],
+   [208,2,"Tests and records (to measure in the first real job)"],
+   [228,2,"Worked example: Rimal Roastery (fictional)"],
+   [243,2,"Worked example: Sahaab Skin Clinic (fictional)"],
+   [254,2,"Failure modes"],
+   [267,2,"Choosing"]
+  ]},
+  {"file":
+   "funnel-metrics.md",
+   "hash":"b856e7aee8",
+   "tags":[
+   "rate","metrics","leads","cost","funnel","steps","pages","campaign"
+  ],"sections":[
+   [1,1,"Metrics by funnel stage"],
+   [15,2,"The stages"],
+   [38,2,"Leading and lagging"],
+   [52,2,"Which stage judges which campaign"],
+   [66,2,"Failure modes"],
+   [79,2,"Choosing the north-star and the guardrails"],
+   [87,2,"Building the funnel in GA4, read 2026-12-14"],
+   [117,2,"Where each stage metric's definition comes from"]
+  ]},
+  {"file":
+   "ga4-attribution-settings.md",
+   "hash":"d8b40a888f",
+   "tags":[
+   "counting","google","conversion","days","windows","defaults","paid",
+   "settings"
+  ],"sections":[
+   [1,1,"GA4 attribution settings: windows, defaults, counting"],
+   [12,2,"Settings and defaults [S37009]"],
+   [42,2,"Counting methods [S37013]"],
+   [54,2,"Checks"]
+  ]},
+  {"file":
+   "ga4-bigquery-and-api.md",
+   "hash":"bd8adb9751",
+   "tags":[
+   "events","export","daily","link","property","hourly","limits","users"
+  ],"sections":[
+   [1,1,"GA4 BigQuery link and Measurement Protocol"],
+   [11,2,"Map"],
+   [17,2,"Export types at a glance, read 2026-12-14 [S37005][S370…"],
+   [46,2,"Why link"],
+   [58,2,"The link"],
+   [75,2,"Export types and limits"],
+   [94,2,"What the export lacks"],
+   [106,2,"Schema habits"],
+   [123,2,"Query patterns"],
+   [137,2,"Measurement Protocol"],
+   [159,2,"Failure modes"],
+   [168,2,"Read again on 2026-12-14"],
+   [183,2,"Choosing"],
+   [197,2,"Traps"],
+   [205,2,"Data API quotas, read 2026-12-14"]
+  ]},
+  {"file":
+   "ga4-conversions-audiences.md",
+   "hash":"56f8006ff9",
+   "tags":[
+   "events","count","conversions","google","audience","custom","name",
+   "audiences"
+  ],"sections":[
+   [1,1,"GA4 key events, audiences and custom definitions"],
+   [9,2,"Map"],
+   [15,2,"Key events"],
+   [36,2,"Sending key events to Google Ads"],
+   [56,2,"Audiences"],
+   [73,2,"Custom dimensions and metrics"],
+   [91,2,"Channel groups"],
+   [102,2,"Failure modes"],
+   [111,2,"Read again on 2026-12-14"],
+   [132,2,"Choosing"],
+   [145,2,"Traps"]
+  ]},
+  {"file":
+   "ga4-data-settings.md",
+   "hash":"9f128ffdc3",
+   "tags":[
+   "data","event","months","reporting","attribution","settings","google",
+   "properties"
+  ],"sections":[
+   [1,1,"GA4 data settings: retention, signals, attribution, ide…"],
+   [12,2,"Map"],
+   [18,2,"Data retention"],
+   [38,2,"Google signals"],
+   [52,2,"Reporting identity"],
+   [68,2,"Attribution settings"],
+   [100,2,"Thresholds and sampling"],
+   [112,2,"Behavioural modelling"],
+   [123,2,"Data freshness"],
+   [130,2,"Change log rule"],
+   [137,2,"Failure modes"],
+   [147,2,"Read again on 2026-12-14"],
+   [165,2,"Choosing"]
+  ]},
+  {"file":
+   "ga4-default-channel-group.md",
+   "hash":"36857ce794",
+   "tags":[
+   "paid","medium","shopping","channel","campaign","s31400","source",
+   "lists"
+  ],"sections":[
+   [1,1,"GA4 default channel group: the rules in full"],
+   [15,2,"Map"],
+   [22,2,"The three dimensions and the rules that apply to all"],
+   [49,2,"Manual tagging (source, medium, campaign name)"],
+   [118,2,"Google Ads and Google Marketing Platform traffic"],
+   [150,2,"Engaged sessions, key event names, other limits"]
+  ]},
+  {"file":
+   "ga4-import-and-dedup.md",
+   "hash":"e44247bb4a",
+   "tags":[
+   "data","import","events","report","uploads","shows","cost","custom"
+  ],"sections":[
+   [1,1,"GA4 data import and purchase de-duplication"],
+   [13,2,"Kinds of import and their limits [S37000]"],
+   [46,2,"After an upload: the numbers GA4 shows [S39214]"],
+   [82,2,"Purchase de-duplication [S37003][S37002]"],
+   [115,2,"Checks"]
+  ]},
+  {"file":
+   "ga4-property-setup.md",
+   "hash":"0b47887053",
+   "tags":[
+   "form","event","data","filters","property","pages","stream","s4103"
+  ],"sections":[
+   [1,1,"GA4 property and data stream set-up"],
+   [11,2,"Map"],
+   [17,2,"Account, property, roles"],
+   [40,2,"Web stream and enhanced measurement"],
+   [81,2,"Session timeout and engaged sessions"],
+   [95,2,"Internal, developer and hostname filters"],
+   [115,2,"Cross-domain and referral exclusion"],
+   [133,2,"Failure modes"],
+   [144,2,"Choosing"]
+  ]},
+  {"file":
+   "ga4-recommended-events.md",
+   "hash":"6997f50dfe",
+   "tags":[
+   "events","lead","page","item","generate","recommended","names","value"
+  ],"sections":[
+   [1,1,"GA4 recommended events by journey stage"],
+   [16,2,"By journey stage"],
+   [40,2,"Stages Google has no event for"],
+   [48,2,"How to use the list"],
+   [55,2,"Parameters that decide whether the event works"],
+   [80,2,"Choosing"],
+   [99,2,"Traps"]
+  ]},
+  {"file":
+   "google-ads-adjustments.md",
+   "hash":"de0ad8a463",
+   "tags":[
+   "conversion","retract","adjustment","s39205","order","time",
+   "restatement","s39203"
+  ],"sections":[
+   [1,1,"Adjusting a recorded Google Ads conversion: retract, re…"],
+   [13,2,"Map"],
+   [19,2,"Exact values"],
+   [58,2,"Data Manager route"],
+   [92,2,"When an import was wrong: the order of steps"]
+  ]},
+  {"file":
+   "google-ads-conversion-upload.md",
+   "hash":"f94caa4560",
+   "tags":[
+   "conversion","data","s31407","manager","upload","click","google",
+   "events"
+  ],"sections":[
+   [1,1,"Google Ads conversion upload, adjustment and the Data M…"],
+   [18,2,"Map"],
+   [26,2,"Which route, and the dates"],
+   [57,2,"Identifiers, precedence, hashing, time stamps"],
+   [101,2,"Adjusting, retracting and restating"],
+   [121,2,"Limits, delays, errors and a worked case"],
+   [160,2,"Dated history of conversion and attribution changes (ad…"]
+  ]},
+  {"file":
+   "google-ads-upload-errors.md",
+   "hash":"457da7f94a",
+   "tags":[
+   "click","data","upload","conversion","action","events","hours",
+   "errors"
+  ],"sections":[
+   [1,1,"Offline import to Google Ads: windows, errors and job s…"],
+   [13,2,"Map"],
+   [20,2,"Exact values"],
+   [58,2,"Error names, as the API spells them"],
+   [130,2,"Job status and the diagnostics report"],
+   [165,2,"Checks"]
+  ]},
+  {"file":
+   "gtm-consent-mode.md",
+   "hash":"c3c29f4885",
+   "tags":[
+   "consent","default","pages","tags","google","denied","storage",
+   "update"
+  ],"sections":[
+   [1,1,"Consent mode v2 in GTM, and how it applies to UAE clien…"],
+   [11,2,"Map"],
+   [18,2,"What it does"],
+   [31,2,"The four consent types"],
+   [48,2,"Basic and advanced"],
+   [65,2,"Default and update in GTM"],
+   [84,2,"Per-tag checks"],
+   [96,2,"Regions"],
+   [104,2,"urlpassthrough and adsdataredaction"],
+   [128,2,"Behavioural modelling"],
+   [135,2,"Testing"],
+   [149,2,"Failure modes"],
+   [158,2,"Read again on 2026-12-14"],
+   [182,2,"Choosing"],
+   [191,2,"Traps"]
+  ]},
+  {"file":
+   "gtm-debugging.md",
+   "hash":"484642ebed",
+   "tags":[
+   "event","debugview","pages","preview","debugging","layers","mode",
+   "checks"
+  ],"sections":[
+   [1,1,"Debugging tags: Tag Assistant, DebugView, network and B…"],
+   [11,2,"Map"],
+   [17,2,"The four layers"],
+   [27,2,"Tag Assistant preview"],
+   [44,2,"DebugView"],
+   [57,2,"Network check"],
+   [66,2,"Processed data"],
+   [78,2,"Symptoms"],
+   [95,2,"Release test sheet"],
+   [106,2,"Read again on 2026-12-14"],
+   [120,2,"Choosing"],
+   [132,2,"Traps"]
+  ]},
+  {"file":
+   "gtm-server-side.md",
+   "hash":"eba18711af",
+   "tags":[
+   "server","event","client","tagging","preview","container","google",
+   "bill"
+  ],"sections":[
+   [1,1,"GTM server container: when, how and what it costs"],
+   [12,2,"Map"],
+   [18,2,"Decision"],
+   [42,2,"How it works"],
+   [57,2,"Hosting and cost"],
+   [81,2,"Domain and cookies"],
+   [97,2,"Clients, tags and transformations"],
+   [114,2,"Preview and release"],
+   [124,2,"Quality gate"],
+   [134,2,"Failure modes"],
+   [144,2,"Read again on 2026-12-14"],
+   [164,2,"Choosing"],
+   [180,2,"Traps"]
+  ]},
+  {"file":
+   "gtm-web-container.md",
+   "hash":"16d02ffd8b",
+   "tags":[
+   "event","page","triggers","google","container","judgment","tags",
+   "versions"
+  ],"sections":[
+   [1,1,"GTM web container: structure, triggers, variables, rele…"],
+   [9,2,"Map"],
+   [15,2,"Account and access"],
+   [28,2,"Naming"],
+   [40,2,"The Google tag"],
+   [50,2,"Trigger order and types"],
+   [75,2,"Data layer"],
+   [95,2,"Variables"],
+   [109,2,"Tag firing options and sequencing"],
+   [125,2,"Workspaces, versions, environments"],
+   [140,2,"Failure modes"],
+   [151,2,"Choosing"],
+   [163,2,"Traps"]
+  ]},
+  {"file":
+   "incrementality.md",
+   "hash":"781851711a",
+   "tags":[
+   "test","conversions","lift","control","incremental","holdout",
+   "percent","spend"
+  ],"sections":[
+   [1,1,"Incrementality"],
+   [13,2,"Map"],
+   [23,2,"The question"],
+   [38,2,"Methods, from best to weakest"],
+   [84,2,"Can a small advertiser use them?"],
+   [113,3,"Worked example: holdout for Rimal's email list"],
+   [131,2,"Choosing"],
+   [149,2,"Designing any test (checklist)"],
+   [165,2,"Reading a result"],
+   [176,2,"Failure modes"]
+  ]},
+  {"file":
+   "intervals.md",
+   "hash":"851aa8de0c",
+   "tags":[
+   "intervals","percent","break-even","counts","gives","people","sample",
+   "case"
+  ],"sections":[
+   [1,1,"Intervals for the numbers clients ask about"],
+   [12,2,"Map"],
+   [22,2,"A difference of differences"],
+   [55,2,"A lift interval against a break-even"],
+   [86,2,"Finite populations and partial samples"],
+   [114,2,"A proportion from a small panel"],
+   [136,2,"Exact small-n intervals and detection sample size"],
+   [159,2,"Capture-recapture: how many are there in all"],
+   [179,2,"Choosing"],
+   [195,2,"Failure modes"]
+  ]},
+  {"file":
+   "kpi-cost-revenue-retention.md",
+   "hash":"9a11493d0f",
+   "tags":[
+   "rate","cost","spend","delivered","customer","revenue","order","click"
+  ],"sections":[
+   [1,1,"KPIs: cost, revenue and retention"],
+   [11,2,"Map"],
+   [20,2,"Cost metrics"],
+   [66,2,"Revenue metrics"],
+   [96,2,"Retention and loyalty"],
+   [128,2,"Email and messaging metrics"],
+   [170,2,"When two figures disagree"],
+   [178,2,"Failure modes"],
+   [190,2,"WhatsApp cost, read again on 2026-12-14"],
+   [208,2,"Choosing"],
+   [219,2,"Traps"]
+  ]},
+  {"file":
+   "kpi-reach-engagement.md",
+   "hash":"79b890bc5e",
+   "tags":[
+   "views","reach","impressions","post","engagement","rate","counts",
+   "page"
+  ],"sections":[
+   [1,1,"KPIs: reach, attention and engagement"],
+   [11,2,"Map"],
+   [24,2,"Rule 0: a metric name is not a definition"],
+   [32,2,"Reach and impressions"],
+   [47,3,"Platform definitions"],
+   [93,2,"Attention and video"],
+   [119,2,"Engagement: what counts"],
+   [129,3,"The variants of engagement rate"],
+   [165,3,"Worked example (Rimal Roastery)"],
+   [182,2,"Share of voice and brand signals"],
+   [202,2,"When two figures disagree"],
+   [210,2,"Failure modes and what to check first"],
+   [222,2,"Instagram media metrics, read again on 2026-12-14"],
+   [237,2,"Choosing"],
+   [247,2,"Traps"]
+  ]},
+  {"file":
+   "kpi-traffic-conversion.md",
+   "hash":"11f1b549a2",
+   "tags":[
+   "rate","conversion","sessions","page","clicks","lead","event",
+   "engagement"
+  ],"sections":[
+   [1,1,"KPIs: traffic and conversion"],
+   [11,2,"Map"],
+   [22,2,"Traffic (Google Analytics 4 definitions)"],
+   [64,2,"Click metrics"],
+   [88,2,"Conversion"],
+   [109,3,"Conversion-rate variants"],
+   [148,2,"Lead quality"],
+   [166,2,"Site experience"],
+   [176,2,"When two figures disagree"],
+   [184,2,"Failure modes and first checks"],
+   [197,2,"Engagement, read again on 2026-12-14"],
+   [219,2,"Choosing"],
+   [230,2,"Traps"]
+  ]},
+  {"file":
+   "lift-and-reach-metrics.md",
+   "hash":"8627557a51",
+   "tags":[
+   "conversion","lift","incremental","reach","studies","calibration",
+   "metric","unique"
+  ],"sections":[
+   [1,1,"Lift studies, unique reach and Meridian calibration: th…"],
+   [14,2,"Map"],
+   [22,2,"Meta lift study: what the result holds"],
+   [51,2,"Google lift metric lists"],
+   [75,2,"Google Conversion Lift set-up numbers (users)"],
+   [96,2,"Unique reach and frequency"],
+   [111,2,"Meridian calibration (API names)"],
+   [147,2,"Not opened today"]
+  ]},
+  {"file":
+   "ltv-and-cac-uncertainty.md",
+   "hash":"10e8b99eae",
+   "tags":[
+   "monthly","customers","percent","spend","churn","cost","cohorts",
+   "discounting"
+  ],"sections":[
+   [1,1,"Lifetime value and acquisition cost under uncertainty"],
+   [16,2,"Map"],
+   [25,2,"LTV with decay and discounting"],
+   [88,2,"New-customer acquisition cost with reactivations"],
+   [119,2,"Average against marginal cost"],
+   [134,2,"Presenting the range"],
+   [144,2,"Probabilistic customer-base models, read 2026-12-14"],
+   [156,3,"What the note itself says, read and run on 2026-12-14"],
+   [178,2,"Choosing"],
+   [189,2,"Traps"]
+  ]},
+  {"file":
+   "naming-conventions.md",
+   "hash":"1fabd679a6",
+   "tags":[
+   "names","campaigns","fields","lines","list","client","language",
+   "creative"
+  ],"sections":[
+   [1,1,"Naming conventions"],
+   [10,2,"Map"],
+   [21,2,"Principles"],
+   [38,2,"Campaign name"],
+   [60,2,"Ad set or ad group name"],
+   [72,2,"Ad name"],
+   [86,2,"Creative file name"],
+   [106,2,"Email and message names"],
+   [121,2,"What breaks reports"],
+   [135,2,"Quality gate"],
+   [143,2,"Platform rules that constrain a name, read 2026-12-14"],
+   [165,2,"Choosing"],
+   [176,2,"Traps"]
+  ]},
+  {"file":
+   "offline-events-to-ga4.md",
+   "hash":"2eb654fbe4",
+   "tags":[
+   "events","upload","hours","session","time","conversion","data","days"
+  ],"sections":[
+   [1,1,"Offline events from a CRM into GA4"],
+   [12,2,"Two routes"],
+   [61,2,"Method"],
+   [80,2,"What goes wrong"],
+   [117,2,"Choosing"],
+   [134,2,"Traps"]
+  ]},
+  {"file":
+   "panel-traffic-estimates.md",
+   "hash":"77061957dd",
+   "tags":[
+   "data","sites","panel","page","read","client's","judgment","numbers"
+  ],"sections":[
+   [1,1,"Traffic estimates from panel tools"],
+   [11,2,"What the numbers are"],
+   [20,2,"Method"],
+   [38,2,"What goes wrong"],
+   [47,2,"Read again on 2026-12-14"],
+   [76,2,"Choosing"],
+   [88,2,"Traps"]
+  ]},
+  {"file":
+   "platform-vs-analytics-counts.md",
+   "hash":"547e84136f",
+   "tags":[
+   "conversions","events","view","engaged","google","windows","reports",
+   "settings"
+  ],"sections":[
+   [1,1,"Engagement and engaged-view per tool, and why platform …"],
+   [13,2,"One word, five meanings"],
+   [42,2,"Why the platform count differs from GA4"]
+  ]},
+  {"file":
+   "reading-method-results.md",
+   "hash":"38b9fce7c7",
+   "tags":[
+   "lift","reading","interval","model","test","conversion","channel",
+   "returns"
+  ],"sections":[
+   [1,1,"Reading the result of each method, and what not to claim"],
+   [12,2,"Map"],
+   [22,2,"Mix model (MX1)"],
+   [51,2,"Lift test (LT1)"],
+   [78,2,"Attribution (AT1)"],
+   [98,2,"Experiment (AB1)"],
+   [123,2,"One report, four tools"],
+   [130,2,"Vendor lift tools, read 2026-12-14"],
+   [156,2,"Choosing what to read first"],
+   [169,2,"Traps"]
+  ]},
+  {"file":
+   "reading-test-data.md",
+   "hash":"945dc654ab",
+   "tags":[
+   "first","percent","test","split","reading","result","arms","metrics"
+  ],"sections":[
+   [1,1,"Reading test data: in flight, unequal audiences, split …"],
+   [14,2,"Map"],
+   [24,2,"Reading a test in flight"],
+   [40,2,"Arms that reached unequal audiences"],
+   [77,2,"Metrics that disagree"],
+   [97,2,"Replications and the winner's curse"],
+   [146,2,"Split data"],
+   [176,2,"Choosing"],
+   [189,2,"Failure modes"]
+  ]},
+  {"file":
+   "reconciling-reports.md",
+   "hash":"f758a15521",
+   "tags":[
+   "reach","platform","same","campaign","reports","across","numbers",
+   "setting"
+  ],"sections":[
+   [1,1,"Reconciling two reports, and totals across levels"],
+   [14,2,"Map"],
+   [20,2,"Two reports for one period"],
+   [75,2,"Totals across levels of a platform"],
+   [125,2,"What to tell the client"],
+   [133,2,"Choosing"],
+   [143,2,"Traps"]
+  ]},
+  {"file":
+   "replay-and-heatmap-consent.md",
+   "hash":"38a4725d2b",
+   "tags":[
+   "mask","consent","page","recordings","settings","clarity","data",
+   "judgment"
+  ],"sections":[
+   [1,1,"Heatmap and session-recording: consent patterns"],
+   [11,2,"What these tools collect"],
+   [18,2,"Patterns, in order of safety"],
+   [38,2,"Before install, ask"],
+   [48,2,"When it is wrong to use"],
+   [56,2,"Clarity settings, read 2026-12-14"],
+   [89,2,"Choosing"],
+   [108,2,"Traps"]
+  ]},
+  {"file":
+   "reporting-cadence.md",
+   "hash":"8416779f69",
+   "tags":[
+   "reporting","daily","monthly","weekly","days","lead","lines","client"
+  ],"sections":[
+   [1,1,"Reporting cadence"],
+   [14,2,"Map"],
+   [25,2,"Principle"],
+   [32,2,"Daily (analyst and channel specialist; ten minutes)"],
+   [48,2,"Weekly (analyst, channel specialist, performance lead; …"],
+   [66,2,"Monthly (analyst, performance lead, account manager; cl…"],
+   [82,2,"Quarterly (strategist, performance lead, managing direc…"],
+   [100,2,"Seasonality rule"],
+   [108,2,"Report design rules"],
+   [119,2,"Failure modes"],
+   [132,2,"What the numbers can bear, read 2026-12-14"]
+  ]},
+  {"file":
+   "server-side-and-dedup.md",
+   "hash":"d88e97baa0",
+   "tags":[
+   "events","server","browser","order","same","pixels","test","match"
+  ],"sections":[
+   [1,1,"Server-side events and de-duplication"],
+   [11,2,"Map"],
+   [21,2,"Why both"],
+   [32,2,"The de-duplication rule, platform by platform"],
+   [71,2,"How to test (do this before launch and quarterly)"],
+   [92,3,"Worked example (Rimal Roastery, fictional week)"],
+   [110,2,"Customer information and match quality"],
+   [126,2,"Where server events run"],
+   [140,2,"What server-side does not do"],
+   [150,2,"Failure modes"],
+   [164,2,"Read again on 2026-12-14"],
+   [194,2,"Choosing"],
+   [208,2,"Traps"]
+  ]},
+  {"file":
+   "small-sample-decisions.md",
+   "hash":"b2646aaf66",
+   "tags":[
+   "test","rule","stopping","percent","counts","interval","leads",
+   "change"
+  ],"sections":[
+   [1,1,"Small and noisy results: deciding, stopping and saying …"],
+   [13,2,"Map"],
+   [22,2,"Can we stop or call it"],
+   [58,2,"Worded verdicts"],
+   [85,2,"Sizing and the test that cannot be sized"],
+   [108,2,"Noise in counts and ratios"],
+   [120,3,"Automatic rules fire on noise"],
+   [148,2,"Choosing"],
+   [161,2,"Failure modes"]
+  ]},
+  {"file":
+   "sources.md",
+   "hash":"03684832bb",
+   "tags":[
+   "supports","google","https","published","publisher","retrieved",
+   "title","tier"
+  ],"sections":[
+   [1,2,"S1"],
+   [9,2,"S2"],
+   [17,2,"S3"],
+   [25,2,"S4"],
+   [33,2,"S5"],
+   [41,2,"S6"],
+   [49,2,"S7"],
+   [57,2,"S8"],
+   [65,2,"S9"],
+   [73,2,"S10"],
+   [81,2,"S11"],
+   [89,2,"S12"],
+   [97,2,"S13"],
+   [105,2,"S14"],
+   [113,2,"S15"],
+   [121,2,"S16"],
+   [129,2,"S17"],
+   [137,2,"S18"],
+   [145,2,"S19"],
+   [153,2,"S20"],
+   [161,2,"S21"],
+   [169,2,"S23"],
+   [177,2,"S24"],
+   [185,2,"S25"],
+   [193,2,"S26"],
+   [201,2,"S27"],
+   [209,2,"S28"],
+   [217,2,"S29"],
+   [225,2,"S30"],
+   [233,2,"S31"],
+   [241,2,"S32"],
+   [249,2,"S33"],
+   [257,2,"S34"],
+   [265,2,"S35"],
+   [273,2,"S36"],
+   [281,2,"S37"],
+   [289,2,"S38"],
+   [297,2,"S39"],
+   [305,2,"S40"],
+   [313,2,"S41"],
+   [321,2,"S46"],
+   [329,2,"S47"],
+   [337,2,"S48"],
+   [345,2,"S49"],
+   [353,2,"S50"],
+   [361,2,"S51"],
+   [369,2,"S55"],
+   [377,2,"S56"],
+   [385,2,"S57"],
+   [393,2,"S58"],
+   [401,2,"S59"],
+   [409,2,"S60"],
+   [418,2,"S61"],
+   [426,2,"S62"],
+   [434,2,"S63"],
+   [442,2,"S64"],
+   [450,2,"S65"],
+   [458,2,"S66"],
+   [466,2,"S67"],
+   [474,2,"S68"],
+   [482,2,"S69"],
+   [490,2,"S70"],
+   [498,2,"S71"],
+   [506,2,"S72"],
+   [514,2,"S73"],
+   [522,2,"S74"],
+   [530,2,"S75"],
+   [538,2,"S76"],
+   [546,2,"S77"],
+   [554,2,"S78"],
+   [562,2,"S79"],
+   [570,2,"S80"],
+   [578,2,"S81"],
+   [586,2,"S82"],
+   [594,2,"S83"],
+   [602,2,"S84"],
+   [610,2,"S85"],
+   [618,2,"S86"],
+   [626,2,"S87"],
+   [634,2,"S88"],
+   [642,2,"S89"],
+   [650,2,"S90"],
+   [658,2,"S91"],
+   [666,2,"S92"],
+   [674,2,"S93"],
+   [682,2,"S94"],
+   [690,2,"S95"],
+   [698,2,"S96"],
+   [706,2,"S97"],
+   [714,2,"S98"],
+   [724,2,"S99"],
+   [732,2,"S100"],
+   [740,2,"S101"],
+   [748,2,"S102"],
+   [756,2,"S103"],
+   [764,2,"S104"],
+   [772,2,"S105"],
+   [780,2,"S106"],
+   [788,2,"S107"],
+   [796,2,"S108"],
+   [804,2,"S109"],
+   [812,2,"S110"],
+   [820,2,"S111"],
+   [828,2,"S112"],
+   [836,2,"S113"],
+   [844,2,"S114"],
+   [852,2,"S115"],
+   [860,2,"S116"],
+   [868,2,"S117"],
+   [876,2,"S118"],
+   [884,2,"S119"],
+   [892,2,"S121"],
+   [900,2,"S122"],
+   [908,2,"S123"],
+   [916,2,"S124"],
+   [924,2,"S125"],
+   [933,2,"S126"],
+   [943,2,"S127"],
+   [952,2,"S128"],
+   [960,2,"S129"],
+   [968,2,"S130"],
+   [976,2,"S131"],
+   [984,2,"S132"],
+   [992,2,"S133"],
+   [1000,2,"S134"],
+   [1008,2,"S135"],
+   [1016,2,"S136"],
+   [1024,2,"S137"],
+   [1032,2,"S138"],
+   [1040,2,"S139"],
+   [1048,2,"S140"],
+   [1056,2,"S141"],
+   [1064,2,"S142"],
+   [1072,2,"S143"],
+   [1080,2,"S144"],
+   [1088,2,"S145"],
+   [1096,2,"S146"],
+   [1104,2,"S147"],
+   [1112,2,"S148"],
+   [1120,2,"S149"],
+   [1128,2,"S150"],
+   [1136,2,"S151"],
+   [1144,2,"S152"],
+   [1152,2,"S153"],
+   [1160,2,"S154"],
+   [1169,2,"S155"],
+   [1178,2,"S156"],
+   [1187,2,"S157"],
+   [1196,2,"S158"],
+   [1206,2,"S159"],
+   [1215,2,"S160"],
+   [1225,2,"S300"],
+   [1235,2,"S301"],
+   [1245,2,"S302"],
+   [1255,2,"S303"],
+   [1264,2,"S305"],
+   [1273,2,"S309"],
+   [1283,2,"S310"],
+   [1293,2,"S311"],
+   [1302,2,"S312"],
+   [1312,2,"S313"],
+   [1322,2,"S314"],
+   [1332,2,"S315"],
+   [1342,2,"S316"],
+   [1352,2,"S317"],
+   [1362,2,"S318"],
+   [1372,2,"S319"],
+   [1382,2,"S320"],
+   [1392,2,"S321"],
+   [1402,2,"S322"],
+   [1412,2,"S323"],
+   [1421,2,"S324"],
+   [1431,2,"S4001"],
+   [1442,2,"S4002"],
+   [1452,2,"S4003"],
+   [1463,2,"S4004"],
+   [1473,2,"S4005"],
+   [1482,2,"S4101"],
+   [1493,2,"S4102"],
+   [1502,2,"S4103"],
+   [1512,2,"S4104"],
+   [1523,2,"S4105"],
+   [1533,2,"S4106"],
+   [1543,2,"S4107"],
+   [1554,2,"S4108"],
+   [1564,2,"S4109"],
+   [1573,2,"S4110"],
+   [1584,2,"S4111"],
+   [1594,2,"S4112"],
+   [1604,2,"S4113"],
+   [1614,2,"S4114"],
+   [1624,2,"S4115"],
+   [1634,2,"S4116"],
+   [1644,2,"S4117"],
+   [1654,2,"S4118"],
+   [1663,2,"S4119"],
+   [1672,2,"S4120"],
+   [1682,2,"S4121"],
+   [1692,2,"S4122"],
+   [1701,2,"S4123"],
+   [1711,2,"S4124"],
+   [1720,2,"S4125"],
+   [1729,2,"S4126"],
+   [1739,2,"S4127"],
+   [1748,2,"S4128"],
+   [1757,2,"S4129"],
+   [1766,2,"S4130"],
+   [1776,2,"S4131"],
+   [1785,2,"S4132"],
+   [1795,2,"S4133"],
+   [1805,2,"S4134"],
+   [1814,2,"S4135"],
+   [1823,2,"S4136"],
+   [1833,2,"S4137"],
+   [1842,2,"S4138"],
+   [1851,2,"S4139"],
+   [1860,2,"S4140"],
+   [1870,2,"S4141"],
+   [1879,2,"S4142"],
+   [1888,2,"S4143"],
+   [1897,2,"S4144"],
+   [1907,2,"S4145"],
+   [1916,2,"S4146"],
+   [1925,2,"S4147"],
+   [1935,2,"S4148"],
+   [1944,2,"S4149"],
+   [1954,2,"S4151"],
+   [1964,2,"S4152"],
+   [1975,2,"S4153"],
+   [1985,2,"S14300"],
+   [1995,2,"S14301"],
+   [2005,2,"S14302"],
+   [2015,2,"S14303"],
+   [2025,2,"S14304"],
+   [2035,2,"S14305"],
+   [2045,2,"S14313"],
+   [2055,2,"S14314"],
+   [2065,2,"S14315"],
+   [2074,2,"S14316"],
+   [2084,2,"S14317"],
+   [2094,2,"S14318"],
+   [2104,2,"S14319"],
+   [2114,2,"S14320"],
+   [2124,2,"S14321"],
+   [2134,2,"S14322"],
+   [2144,2,"S14323"],
+   [2154,2,"S14324"],
+   [2164,2,"S14325"],
+   [2174,2,"S14326"],
+   [2184,2,"S14327"],
+   [2194,2,"S14328"],
+   [2204,2,"S14329"],
+   [2214,2,"S14330"],
+   [2223,2,"S14331"],
+   [2233,2,"S14332"],
+   [2242,2,"S14333"],
+   [2252,2,"S14334"],
+   [2263,2,"S14340"],
+   [2274,2,"S14341"],
+   [2284,2,"S14342"],
+   [2294,2,"S14343"],
+   [2303,2,"S14344"],
+   [2313,2,"S14345"],
+   [2323,2,"S14346"],
+   [2333,2,"S14347"],
+   [2343,2,"S14348"],
+   [2354,2,"S14349"],
+   [2364,2,"S14350"],
+   [2374,2,"S16500"],
+   [2384,2,"S16501"],
+   [2394,2,"S16502"],
+   [2403,2,"S16503"],
+   [2413,2,"S16504"],
+   [2422,2,"S16505"],
+   [2432,2,"S16506"],
+   [2442,2,"S16507"],
+   [2452,2,"S16508"],
+   [2461,2,"S16509"],
+   [2471,2,"S16510"],
+   [2480,2,"S16511"],
+   [2490,2,"S16512"],
+   [2500,2,"S16513"],
+   [2510,2,"S16514"],
+   [2519,2,"S16515"],
+   [2529,2,"S16516"],
+   [2539,2,"S16517"],
+   [2549,2,"S16518"],
+   [2560,2,"S16519"],
+   [2570,2,"S16520"],
+   [2580,2,"S16521"],
+   [2590,2,"S18000"],
+   [2600,2,"S18001"],
+   [2610,2,"S18002"],
+   [2620,2,"S18003"],
+   [2632,2,"S18004"],
+   [2644,2,"S18005"],
+   [2654,2,"S18006"],
+   [2664,2,"S18007"],
+   [2673,2,"S18008"],
+   [2686,2,"S18009"],
+   [2697,2,"S18010"],
+   [2707,2,"S18011"],
+   [2718,2,"S18012"],
+   [2728,2,"S18013"],
+   [2738,2,"S18014"],
+   [2749,2,"S18015"],
+   [2760,2,"S18016"],
+   [2770,2,"S18017"],
+   [2780,2,"S18018"],
+   [2790,2,"S18019"],
+   [2800,2,"S19500"],
+   [2811,2,"S19501"],
+   [2821,2,"S19502"],
+   [2831,2,"S19503"],
+   [2841,2,"S19504"],
+   [2851,2,"S19505"],
+   [2861,2,"S19506"],
+   [2871,2,"S19507"],
+   [2882,2,"S19508"],
+   [2892,2,"S19509"],
+   [2901,2,"S19510"],
+   [2912,2,"S19511"],
+   [2923,2,"S19512"],
+   [2933,2,"S19513"],
+   [2943,2,"S19514"],
+   [2953,2,"S19515"],
+   [2963,2,"S19516"],
+   [2973,2,"S19517"],
+   [2983,2,"S19518"],
+   [2993,2,"S19519"],
+   [3002,2,"S19520"],
+   [3012,2,"S31400"],
+   [3023,2,"S31401"],
+   [3033,2,"S31402"],
+   [3043,2,"S31403"],
+   [3053,2,"S31404"],
+   [3063,2,"S31405"],
+   [3073,2,"S31406"],
+   [3083,2,"S31407"],
+   [3093,2,"S31408"],
+   [3103,2,"S31409"],
+   [3113,2,"S31410"],
+   [3123,2,"S31411"],
+   [3133,2,"S31412"],
+   [3143,2,"S31413"],
+   [3153,2,"S31414"],
+   [3163,2,"S31415"],
+   [3173,2,"S31416"],
+   [3183,2,"S31417"],
+   [3193,2,"S31418"],
+   [3202,2,"S31419"],
+   [3212,2,"S31420"],
+   [3222,2,"S31421"],
+   [3232,2,"S31422"],
+   [3242,2,"S31423"],
+   [3252,2,"S31426"],
+   [3263,2,"S31427"],
+   [3273,2,"S37000"],
+   [3284,2,"S37001"],
+   [3294,2,"S37002"],
+   [3305,2,"S37003"],
+   [3315,2,"S37004"],
+   [3325,2,"S37005"],
+   [3335,2,"S37006"],
+   [3345,2,"S37007"],
+   [3355,2,"S37008"],
+   [3364,2,"S37009"],
+   [3374,2,"S37010"],
+   [3384,2,"S37011"],
+   [3394,2,"S37012"],
+   [3404,2,"S37013"],
+   [3414,2,"S39200"],
+   [3431,2,"S39201"],
+   [3444,2,"S39202"],
+   [3457,2,"S39203"],
+   [3472,2,"S39204"],
+   [3484,2,"S39205"],
+   [3503,2,"S39206"],
+   [3516,2,"S39207"],
+   [3530,2,"S39208"],
+   [3543,2,"S39209"],
+   [3559,2,"S39210"],
+   [3573,2,"S39211"],
+   [3586,2,"S39212"],
+   [3598,2,"S39213"],
+   [3611,2,"S39214"],
+   [3626,2,"S39215"],
+   [3641,2,"S39216"],
+   [3654,2,"S39217"],
+   [3665,2,"S39221"],
+   [3679,2,"S40700"],
+   [3691,2,"S40701"]
+  ]},
+  {"file":
+   "spend-for-target.md",
+   "hash":"2ae36a5408",
+   "tags":[
+   "cost","result","spend","marginal","curve","average","ceiling",
+   "planning"
+  ],"sections":[
+   [1,1,"From a target to the spend it needs"],
+   [13,2,"Map"],
+   [20,2,"Why the old average does not carry over"],
+   [34,2,"The procedure"],
+   [80,2,"Attributed against incremental return"],
+   [108,2,"What to hand the client"],
+   [114,2,"When the power curve is not enough: the methods mix mod…"],
+   [138,2,"Choosing the curve"],
+   [152,2,"Traps"]
+  ]},
+  {"file":
+   "test-statistics.md",
+   "hash":"058a068587",
+   "tags":[
+   "percent","test","results","groups","stopping","metrics","rate",
+   "reading"
+  ],"sections":[
+   [1,1,"Test statistics"],
+   [24,2,"Map"],
+   [35,2,"Vocabulary a client can follow"],
+   [54,2,"Sample size"],
+   [70,3,"Worked example 1: landing page (Sahaab Skin Clinic)"],
+   [88,3,"House figure for sample size"],
+   [113,2,"Judging a result"],
+   [115,3,"Worked example 2: two ad variants"],
+   [136,3,"Zero events: rule of three"],
+   [144,3,"Counts are noisy"],
+   [153,2,"Peeking and stopping rules"],
+   [177,2,"Multiple comparisons"],
+   [200,3,"Worked example 3: five metrics"],
+   [212,2,"Sample-ratio mismatch (SRM)"],
+   [229,3,"Worked example 4"],
+   [242,2,"Other traps"],
+   [262,2,"Choosing"],
+   [277,2,"Decision template for a test"]
+  ]},
+  {"file":
+   "tracking-stack.md",
+   "hash":"aa6c96b73b",
+   "tags":[
+   "event","conversions","data","google","consent","pixels","tagging",
+   "days"
+  ],"sections":[
+   [1,1,"Tracking stack"],
+   [13,2,"Map"],
+   [27,2,"The stack in one view"],
+   [49,2,"Tag manager rules"],
+   [65,2,"Analytics (GA4)"],
+   [85,2,"Ad-platform pixels and their server counterparts"],
+   [102,2,"Enhanced conversions (Google)"],
+   [120,2,"Consent mode (Google)"],
+   [142,2,"Server-side tagging"],
+   [161,2,"Offline conversion import"],
+   [197,2,"Call and chat tracking"],
+   [218,2,"Build order for a new client (days)"],
+   [230,2,"Failure modes"],
+   [244,2,"Choosing"],
+   [258,2,"Traps"]
+  ]},
+  {"file":
+   "unit-economics.md",
+   "hash":"d568c71b8f",
+   "tags":[
+   "contribution","cost","order","percent","months","break-even","margin",
+   "value"
+  ],"sections":[
+   [1,1,"Unit economics"],
+   [23,2,"Map"],
+   [32,2,"Definitions (stated once; other packs link here)"],
+   [67,2,"Worked example 1: Rimal Roastery (e-commerce)"],
+   [102,2,"Worked example 2: Sahaab Skin Clinic (lead to patient)"],
+   [122,2,"Worked example 3: Tharwa Advisory (qualified lead to cl…"],
+   [141,2,"Worked example 4: Daleel Home Care (capacity-bound)"],
+   [157,2,"Decision rules"],
+   [171,2,"Cost lines to check before trusting a break-even, read …"],
+   [192,2,"Choosing"],
+   [203,2,"Traps"]
+  ]},
+  {"file":
+   "utm-case-normalisation.md",
+   "hash":"ac80e403a2",
+   "tags":[
+   "source","rows","case","sessions","campaign","cost","facebook",
+   "judgment"
+  ],"sections":[
+   [1,1,"UTM case: how mixed case splits rows, and the fix"],
+   [10,2,"What GA4 does with case"],
+   [33,2,"Normalisation rule"],
+   [47,2,"Check and worked case"]
+  ]},
+  {"file":
+   "utm-convention.md",
+   "hash":"b93dc33993",
+   "tags":[
+   "campaign","source","medium","link","name","lists","paid","parameters"
+  ],"sections":[
+   [1,1,"UTM convention"],
+   [9,2,"Map"],
+   [19,2,"What the parameters mean"],
+   [39,2,"Agency rules"],
+   [62,2,"Controlled values"],
+   [131,2,"Examples (fictional clients)"],
+   [196,2,"Platform tagging mechanics"],
+   [244,2,"What breaks reports and how to detect it"],
+   [266,2,"Quality gate"],
+   [274,2,"Choosing"],
+   [286,2,"Traps"]
+  ]}
+ ]},
+ {"dir":"library/examples","files":[
+  {"file":
+   "index.md",
+   "hash":"3e63f18b2d",
+   "tags":[
+   "read","bookings","build","cafe","calls","checker-ready","client",
+   "clinic"
+  ],"sections":[
+   [1,1,"Tracking build examples"]
+  ]},
+  {"file":
+   "tracking-build-b2b.md",
+   "hash":"d19423cade",
+   "tags":[
+   "lead","qualified","true","days","events","false","sale","booked"
+  ],"sections":[
+   [1,1,"Example: tracking build, B2B accounting firm, DIFC, 12 …"],
+   [5,2,"The business"],
+   [11,2,"Decisions the numbers serve"],
+   [17,2,"Events"],
+   [25,2,"Choices and why"],
+   [33,2,"Settings read 2026-12-14"],
+   [44,2,"Choosing"],
+   [53,2,"Plan and checker"],
+   [115,2,"Non-expert version"]
+  ]},
+  {"file":
+   "tracking-build-cafe.md",
+   "hash":"816e6b2884",
+   "tags":[
+   "book","mode","order","true","click","consent","false","link"
+  ],"sections":[
+   [1,1,"Example: tracking build, Neighbourhood cafe, Abu Dhabi,…"],
+   [5,2,"The business"],
+   [11,2,"Decisions the numbers serve"],
+   [17,2,"Events"],
+   [24,2,"Choices and why"],
+   [32,2,"Settings read 2026-12-14"],
+   [43,2,"Choosing"],
+   [52,2,"Plan and checker"],
+   [109,2,"Non-expert version"]
+  ]},
+  {"file":
+   "tracking-build-clinic.md",
+   "hash":"05630d16d7",
+   "tags":[
+   "bookings","first","true","events","visit","consent","days","false"
+  ],"sections":[
+   [1,1,"Example: tracking build, Dental clinic, Dubai, two rooms"],
+   [5,2,"The business"],
+   [10,2,"Decisions the numbers serve"],
+   [16,2,"Events"],
+   [25,2,"Choices and why"],
+   [34,2,"Settings read 2026-12-14"],
+   [45,2,"Choosing"],
+   [55,2,"Plan and checker"],
+   [116,2,"Non-expert version"]
+  ]},
+  {"file":
+   "tracking-build-home-services.md",
+   "hash":"053b8cc3df",
+   "tags":[
+   "calls","true","consent","counted","events","false","mode","tracking"
+  ],"sections":[
+   [1,1,"Example: tracking build, Home cleaning and AC servicing…"],
+   [5,2,"The business"],
+   [10,2,"Decisions the numbers serve"],
+   [16,2,"Events"],
+   [24,2,"Choices and why"],
+   [31,2,"Settings read 2026-12-14"],
+   [42,2,"Choosing"],
+   [52,2,"Plan and checker"],
+   [109,2,"Non-expert version"]
+  ]},
+  {"file":
+   "tracking-build-shop.md",
+   "hash":"c684bf9a3e",
+   "tags":[
+   "events","order","true","consent","days","page","server","checkout"
+  ],"sections":[
+   [1,1,"Example: tracking build, Online shop selling abayas, Sh…"],
+   [5,2,"The business"],
+   [10,2,"Decisions the numbers serve"],
+   [16,2,"Events"],
+   [25,2,"Choices and why"],
+   [35,2,"Settings read 2026-12-14"],
+   [49,2,"Choosing"],
+   [58,2,"Plan and checker"],
+   [119,2,"Non-expert version"]
+  ]}
+ ]},
+ {"dir":"playbooks","files":[
+  {"file":
+   "gtm-ga4-build.md",
+   "hash":"e72112a2a2",
+   "tags":[
+   "event","done","client","data","consent","booking","property",
+   "testing"
+  ],"sections":[
+   [1,1,"Playbook: GA4 and GTM build, brief to hand-in"],
+   [6,2,"Trigger"],
+   [14,2,"Inputs"],
+   [23,2,"Steps"],
+   [79,2,"Hand-in"],
+   [90,2,"Quality gate"],
+   [105,2,"Settings this playbook sets, read 2026-12-14"],
+   [125,2,"Choosing"],
+   [137,2,"Departure rules"],
+   [149,2,"Failure modes"]
+  ]}
+ ]}
+]}

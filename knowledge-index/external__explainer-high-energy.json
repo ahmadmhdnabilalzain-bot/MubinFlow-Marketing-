@@ -1,0 +1,31 @@
+{"pack":"external/explainer-high-energy","dirs":[
+ {"dir":"","files":[
+  {"file":
+   "PROVENANCE.md",
+   "hash":"0f3cf497e1",
+   "tags":[
+   "file","line","published","skills","barty-bart","because","bracketed",
+   "download"
+  ],"sections":[
+   [1,1,"Provenance: explainer-high-energy"],
+   [12,2,"What was changed, and why"],
+   [19,2,"What was left out"],
+   [23,2,"The rest"]
+  ]},
+  {"file":
+   "SKILL.md",
+   "hash":"6113b4c680",
+   "tags":[
+   "const","await","page","math","rendered","scene","product","time"
+  ],"sections":[
+   [6,1,"High-energy explainer"],
+   [12,2,"Step 1: Get the brief (one message, then go)"],
+   [32,2,"Step 2: Plan the scenes, then build"],
+   [34,3,"The structure (6–8 scenes of 1.5–3 s, on a 120–140 BPM …"],
+   [49,3,"Rules that make it feel expensive"],
+   [59,3,"Sound"],
+   [63,2,"How the page must be built"],
+   [120,2,"Step 3: Check, render, deliver"]
+  ]}
+ ]}
+]}

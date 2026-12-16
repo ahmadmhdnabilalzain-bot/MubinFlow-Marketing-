@@ -1,0 +1,594 @@
+{"pack":"web-library","dirs":[
+ {"dir":"","files":[
+  {"file":
+   "SKILL.md",
+   "hash":"8ae06882c2",
+   "tags":[
+   "read","open","source","scroll","brief","motion","idea","entry"
+  ],"sections":[
+   [13,1,"Web library"],
+   [30,2,"How the web developer uses it"],
+   [57,2,"How the creative director uses it"],
+   [66,2,"Entry shape"],
+   [97,2,"Tag list"],
+   [165,2,"Files"]
+  ]},
+  {"file":
+   "design-md.md",
+   "hash":"b00e61a933",
+   "tags":[
+   "file","colours","site","brand","pairs","reads","type","builds"
+  ],"sections":[
+   [1,1,"DESIGN.md: how the web developer reads and keeps one"],
+   [11,2,"Where ours comes from"],
+   [20,2,"Reading it before a build"],
+   [33,2,"Keeping it true"],
+   [44,2,"What a good one is not"]
+  ]},
+  {"file":
+   "open-3d-drei-2.md",
+   "hash":"4a328e0250",
+   "tags":[
+   "drei","pmndrs","code","github","https","idea","react","file"
+  ],"sections":[
+   [1,1,"Open source: pmndrs drei building blocks (React Three F…"],
+   [9,3,"Gaussian splat scenes (https://github.com/pmndrs/drei)"],
+   [24,3,"Mask-based reveals (https://github.com/pmndrs/drei)"],
+   [38,3,"Fisheye lens view (https://github.com/pmndrs/drei)"],
+   [52,3,"Outline edges (https://github.com/pmndrs/drei)"],
+   [66,3,"Lightformers and env studio (https://github.com/pmndrs/…"],
+   [80,3,"Render into a texture (https://github.com/pmndrs/drei)"],
+   [94,3,"Studio stage preset (https://github.com/pmndrs/drei)"],
+   [108,3,"Camera fit on click (https://github.com/pmndrs/drei)"],
+   [122,3,"Camera on a curve (https://github.com/pmndrs/drei)"],
+   [136,3,"Adaptive performance (https://github.com/pmndrs/drei)"],
+   [152,3,"Adaptive pixel ratio (https://github.com/pmndrs/drei)"],
+   [166,3,"Preload shaders (https://github.com/pmndrs/drei)"],
+   [180,3,"Instances with events (https://github.com/pmndrs/drei)"],
+   [194,3,"Pointer trail texture (https://github.com/pmndrs/drei)"],
+   [208,3,"Sprite sheet animation (https://github.com/pmndrs/drei)"],
+   [222,3,"Visibility-aware rendering (https://github.com/pmndrs/d…"],
+   [236,3,"HUD overlay scene (https://github.com/pmndrs/drei)"]
+  ]},
+  {"file":
+   "open-3d-drei-3.md",
+   "hash":"9904738ce4",
+   "tags":[
+   "drei","pmndrs","code","react","source","textures","github","https"
+  ],"sections":[
+   [1,1,"Open source: pmndrs drei building blocks (React Three F…"],
+   [9,3,"KTX2 textures (https://github.com/pmndrs/drei)"],
+   [24,3,"Camera shake (https://github.com/pmndrs/drei)"]
+  ]},
+  {"file":
+   "open-3d-drei.md",
+   "hash":"76a3e9a4cf",
+   "tags":[
+   "drei","pmndrs","code","idea","github","https","source","react"
+  ],"sections":[
+   [1,1,"Open source: pmndrs drei building blocks (React Three F…"],
+   [9,3,"Transmission glass (https://github.com/pmndrs/drei)"],
+   [26,3,"Caustics under glass (https://github.com/pmndrs/drei)"],
+   [42,3,"Portal windows (https://github.com/pmndrs/drei)"],
+   [58,3,"Accumulated soft shadows (https://github.com/pmndrs/dre…"],
+   [74,3,"Contact shadows (https://github.com/pmndrs/drei)"],
+   [90,3,"Planar reflections (https://github.com/pmndrs/drei)"],
+   [107,3,"Diamond refraction (https://github.com/pmndrs/drei)"],
+   [124,3,"Fluid blob metaballs (https://github.com/pmndrs/drei)"],
+   [138,3,"Sparkle particles (https://github.com/pmndrs/drei)"],
+   [154,3,"Float (idle drift) (https://github.com/pmndrs/drei)"],
+   [168,3,"Scroll-bound 3D scene (https://github.com/pmndrs/drei)"],
+   [184,3,"Many views, one canvas (https://github.com/pmndrs/drei)"],
+   [200,3,"Drag-to-rotate presentation (https://github.com/pmndrs/…"],
+   [214,3,"HTML anchored in 3D (https://github.com/pmndrs/drei)"],
+   [229,3,"Crisp 3D text (troika) (https://github.com/pmndrs/drei)"],
+   [245,3,"Image plane with zoom and radius (https://github.com/pm…"],
+   [260,3,"Volumetric clouds (https://github.com/pmndrs/drei)"]
+  ]},
+  {"file":
+   "open-3d-libs.md",
+   "hash":"eeb9967f5c",
+   "tags":[
+   "code","github","https","idea","arabic","built","licence","phone"
+  ],"sections":[
+   [1,1,"Open source: libraries that build site-level 3D techniq…"],
+   [7,3,"DOM-synced WebGL scroll rig (https://github.com/14islan…"],
+   [25,3,"Shader mixins (https://github.com/FarazzShaikh/THREE-Cu…"],
+   [40,3,"GLSL noise library (https://github.com/FarazzShaikh/glN…"],
+   [54,3,"Smooth scroll core (https://github.com/darkroomengineer…"],
+   [68,3,"Fast raycasting with BVH (https://github.com/gkjohnson/…"],
+   [82,3,"GPU path tracer (https://github.com/gkjohnson/three-gpu…"],
+   [96,3,"Device tier detection (https://github.com/pmndrs/detect…"],
+   [110,3,"Post effects library (https://github.com/pmndrs/postpro…"],
+   [123,3,"Math and easing helpers (https://github.com/pmndrs/maat…"],
+   [137,3,"Model viewer component (https://github.com/google/model…"],
+   [151,3,"glTF optimisation toolkit (https://github.com/donmccurd…"],
+   [166,3,"Globe data visualisation (https://github.com/vasturiano…"],
+   [180,3,"Text rendering for WebGL (https://github.com/protectwis…"],
+   [194,3,"App starter (https://github.com/marcofugaro/threejs-mod…"]
+  ]},
+  {"file":
+   "open-3d-sites.md",
+   "hash":"422f7273af",
+   "tags":[
+   "code","github","https","idea","speed","source","arabic","portfolio"
+  ],"sections":[
+   [1,1,"Open source: Codrops demos and open portfolio sites (We…"],
+   [8,3,"Noise blobs (https://github.com/codrops/WebGLBlobs)"],
+   [23,3,"Hover ripple (https://github.com/akella/webgl-mouseover…"],
+   [40,3,"Lens refraction (https://github.com/14islands/codrops-s…"],
+   [56,3,"Displacement sphere hero (https://github.com/HamishMW/p…"],
+   [74,3,"Displacement carousel (https://github.com/HamishMW/port…"],
+   [89,3,"Device mock-ups (https://github.com/HamishMW/portfolio)"],
+   [105,3,"Decoder text reveal (https://github.com/HamishMW/portfo…"],
+   [121,3,"Fresnel fake glow (https://github.com/ektogamat/fake-gl…"],
+   [136,3,"GPU galaxy (https://github.com/dgreenheck/webgpu-galaxy)"],
+   [153,3,"Procedural wind trees (https://github.com/dgreenheck/ez…"]
+  ]},
+  {"file":
+   "open-3d-threejs-2.md",
+   "hash":"bca492719e",
+   "tags":[
+   "three","code","mrdoob","github","https","idea","source","examples"
+  ],"sections":[
+   [1,1,"Open source: Three.js official examples (part 2)"],
+   [9,3,"Pixelation pass (https://github.com/mrdoob/three.js)"],
+   [24,3,"Screen-space ambient occlusion (https://github.com/mrdo…"],
+   [39,3,"Outline selection (https://github.com/mrdoob/three.js)"],
+   [54,3,"Scene masking (https://github.com/mrdoob/three.js)"],
+   [69,3,"Sobel edge look (https://github.com/mrdoob/three.js)"],
+   [84,3,"3D LUT colour grading (https://github.com/mrdoob/three.…"],
+   [99,3,"Render transition between scenes (https://github.com/mr…"],
+   [114,3,"Fragment shader canvas (https://github.com/mrdoob/three…"],
+   [128,3,"Lava shader with bloom (https://github.com/mrdoob/three…"],
+   [142,3,"Ocean and sky (https://github.com/mrdoob/three.js)"],
+   [157,3,"Physical sky (https://github.com/mrdoob/three.js)"],
+   [171,3,"Refractor water (https://github.com/mrdoob/three.js)"],
+   [185,3,"Planar mirror (https://github.com/mrdoob/three.js)"],
+   [199,3,"Portals between rooms (https://github.com/mrdoob/three.…"],
+   [213,3,"Cube-map refraction (https://github.com/mrdoob/three.js)"],
+   [228,3,"Ground-projected environment (https://github.com/mrdoob…"],
+   [243,3,"Matcap materials (https://github.com/mrdoob/three.js)"]
+  ]},
+  {"file":
+   "open-3d-threejs-3.md",
+   "hash":"d59abf8618",
+   "tags":[
+   "three","code","mrdoob","github","https","idea","source","examples"
+  ],"sections":[
+   [1,1,"Open source: Three.js official examples (part 3)"],
+   [9,3,"Displacement and normal maps (https://github.com/mrdoob…"],
+   [24,3,"Fast subsurface scattering (https://github.com/mrdoob/t…"],
+   [39,3,"Clearcoat paint (https://github.com/mrdoob/three.js)"],
+   [54,3,"Car materials (https://github.com/mrdoob/three.js)"],
+   [69,3,"Contact shadow rig (https://github.com/mrdoob/three.js)"],
+   [84,3,"Rectangle area lights (https://github.com/mrdoob/three.…"],
+   [99,3,"Lens flare (https://github.com/mrdoob/three.js)"],
+   [113,3,"Decal splatter (https://github.com/mrdoob/three.js)"],
+   [127,3,"Marching cubes (https://github.com/mrdoob/three.js)"],
+   [142,3,"Instanced text along a curve (https://github.com/mrdoob…"],
+   [157,3,"Many canvases from one (https://github.com/mrdoob/three…"],
+   [172,3,"Multiple views (https://github.com/mrdoob/three.js)"],
+   [187,3,"Tone mapping options (https://github.com/mrdoob/three.j…"],
+   [201,3,"ASCII render (https://github.com/mrdoob/three.js)"],
+   [216,3,"Fat lines (https://github.com/mrdoob/three.js)"],
+   [230,3,"Progressive glTF loading (https://github.com/mrdoob/thr…"],
+   [245,3,"Level of detail (https://github.com/mrdoob/three.js)"]
+  ]},
+  {"file":
+   "open-3d-threejs-4.md",
+   "hash":"70a60c82c1",
+   "tags":[
+   "three","code","mrdoob","github","https","idea","source","examples"
+  ],"sections":[
+   [1,1,"Open source: Three.js official examples (part 4)"],
+   [9,3,"Batched mesh with LOD (https://github.com/mrdoob/three.…"],
+   [24,3,"Batched mesh (https://github.com/mrdoob/three.js)"],
+   [38,3,"Stencil-clipped solid (https://github.com/mrdoob/three.…"],
+   [53,3,"Lottie as a texture (https://github.com/mrdoob/three.js)"],
+   [68,3,"GPU flocking (https://github.com/mrdoob/three.js)"],
+   [82,3,"GPU debris field (https://github.com/mrdoob/three.js)"],
+   [97,3,"Volume cloud (https://github.com/mrdoob/three.js)"],
+   [111,3,"Material patch hook (https://github.com/mrdoob/three.js)"],
+   [126,3,"GPU picking (https://github.com/mrdoob/three.js)"],
+   [141,3,"Fluid billboards (https://github.com/mrdoob/three.js)"]
+  ]},
+  {"file":
+   "open-3d-threejs.md",
+   "hash":"7b98853b9c",
+   "tags":[
+   "three","code","mrdoob","github","https","idea","file","source"
+  ],"sections":[
+   [1,1,"Open source: Three.js official examples"],
+   [9,3,"Physical transmission glass (https://github.com/mrdoob/…"],
+   [26,3,"Dispersion in glTF (https://github.com/mrdoob/three.js)"],
+   [41,3,"Iridescent lamp (https://github.com/mrdoob/three.js)"],
+   [56,3,"Shoe material variants (https://github.com/mrdoob/three…"],
+   [71,3,"Compressed model and textures (https://github.com/mrdoo…"],
+   [87,3,"Draco geometry (https://github.com/mrdoob/three.js)"],
+   [101,3,"KTX2 textures (https://github.com/mrdoob/three.js)"],
+   [116,3,"Dancing instanced cubes (https://github.com/mrdoob/thre…"],
+   [131,3,"Scatter on a surface (https://github.com/mrdoob/three.j…"],
+   [146,3,"Instanced morph animation (https://github.com/mrdoob/th…"],
+   [161,3,"Particle wave grid (https://github.com/mrdoob/three.js)"],
+   [175,3,"Dynamic particles with post effects (https://github.com…"],
+   [190,3,"Pointer-picked particles (https://github.com/mrdoob/thr…"],
+   [205,3,"Unreal bloom (https://github.com/mrdoob/three.js)"],
+   [220,3,"Digital glitch (https://github.com/mrdoob/three.js)"],
+   [235,3,"Depth of field bokeh (https://github.com/mrdoob/three.j…"],
+   [250,3,"Afterimage trails (https://github.com/mrdoob/three.js)"]
+  ]},
+  {"file":
+   "open-3d-transitions-2.md",
+   "hash":"3c69e09ef1",
+   "tags":[
+   "code","codrops","interlude","github","https","idea","page","source"
+  ],"sections":[
+   [1,1,"Open source: WebGL and CSS page transitions (part 2)"],
+   [10,3,"Stack (card onto a pile) (https://github.com/codrops/in…"],
+   [25,3,"Typewriter wave (https://github.com/codrops/interlude)"],
+   [42,3,"Circle from the click (https://github.com/codrops/inter…"],
+   [57,3,"Wipe (https://github.com/codrops/interlude)"]
+  ]},
+  {"file":
+   "open-3d-transitions.md",
+   "hash":"ad34f3479f",
+   "tags":[
+   "interlude","page","code","codrops","github","https","idea","shader"
+  ],"sections":[
+   [1,1,"Open source: WebGL and CSS page transitions"],
+   [10,3,"Shader cover engine (https://github.com/codrops/interlu…"],
+   [31,3,"Dissolve (burning paper) (https://github.com/codrops/in…"],
+   [48,3,"Ink spread (https://github.com/codrops/interlude)"],
+   [64,3,"Spiral cover (https://github.com/codrops/interlude)"],
+   [80,3,"Channel (TV static) (https://github.com/codrops/interlu…"],
+   [97,3,"Velvet curtain (https://github.com/codrops/interlude)"],
+   [113,3,"Dither squares (https://github.com/codrops/interlude)"],
+   [129,3,"Particles gather into a word (https://github.com/codrop…"],
+   [147,3,"Cube turn (https://github.com/codrops/interlude)"],
+   [162,3,"Peel (page turn) (https://github.com/codrops/interlude)"],
+   [176,3,"Tear (https://github.com/codrops/interlude)"],
+   [191,3,"Slices into columns (https://github.com/codrops/interlu…"],
+   [206,3,"Columns and curtain bars (https://github.com/codrops/in…"],
+   [220,3,"Carousel of pages (https://github.com/codrops/interlude)"],
+   [234,3,"Corner window (https://github.com/codrops/interlude)"],
+   [249,3,"Frame (page grows in a frame) (https://github.com/codro…"],
+   [265,3,"Slide over (https://github.com/codrops/interlude)"]
+  ]},
+  {"file":
+   "open-motion-grid.md",
+   "hash":"257080b8cc",
+   "tags":[
+   "idea","codrops","github","grid","arabic","code","source","adapted"
+  ],"sections":[
+   [1,1,"Open source: grid, menu and layout transitions"],
+   [9,3,"Grid cell zooms to full screen (github.com/codrops/Grid…"],
+   [26,3,"Direction-aware clip hover (github.com/codrops/HoverGri…"],
+   [42,3,"Hover grid with split numbers (github.com/codrops/GridI…"],
+   [59,3,"Neighbours push away on click (github.com/codrops/PushG…"],
+   [75,3,"Make way (github.com/codrops/MakeWayGridEffect)"],
+   [91,3,"Thumbnails flow into a grid (github.com/codrops/GridFlo…"],
+   [107,3,"Stack becomes grid (github.com/codrops/ImageStackGrid)"],
+   [122,3,"Image to grid by distance (github.com/codrops/ImageToGr…"],
+   [138,3,"Image grows to content on scroll (github.com/codrops/Im…"],
+   [153,3,"Menu rows to a preview grid (github.com/codrops/MenuToG…"],
+   [169,3,"Image tiles menu (github.com/codrops/ImageTilesMenu)"],
+   [185,3,"Menu thumbnail stack (github.com/codrops/MenuThumbStack…"]
+  ]},
+  {"file":
+   "open-motion-hover.md",
+   "hash":"dee3ce58f8",
+   "tags":[
+   "idea","codrops","github","image","arabic","code","flip","source"
+  ],"sections":[
+   [1,1,"Open source: view switches, clips and hover reveals"],
+   [8,3,"Grid becomes a slider (github.com/codrops/GridToSlider)"],
+   [24,3,"Grid and columns view switch (github.com/codrops/GridVi…"],
+   [40,3,"Inline images to column or grid (github.com/codrops/Inl…"],
+   [55,3,"Cursor that warps with SVG turbulence (github.com/codro…"],
+   [72,3,"Rounded inset clip (github.com/codrops/FullscreenClipEf…"],
+   [88,3,"Sliced clip hover (github.com/codrops/ClipHoverEffect)"],
+   [105,3,"Repeated layers hover (github.com/codrops/RepetitionHov…"],
+   [122,3,"Same image revealed twice (github.com/codrops/DoubleIma…"],
+   [138,3,"Observer-driven layout step (github.com/codrops/Content…"],
+   [154,3,"Tooltip image to gallery (github.com/codrops/TooltipTra…"]
+  ]},
+  {"file":
+   "open-motion-libraries.md",
+   "hash":"d423a8da4a",
+   "tags":[
+   "ideas","github","scroll","animation","easing","source","adapted",
+   "arabic"
+  ],"sections":[
+   [1,1,"Open source: how the open tools themselves work"],
+   [8,3,"Scroll that picks the native timeline (github.com/motio…"],
+   [27,3,"Stagger that understands grids (github.com/motiondivisi…"],
+   [43,3,"Inertia scroll and its switches (github.com/darkroomeng…"],
+   [61,3,"Spring easing from a plain CSS function (github.com/arg…"],
+   [77,3,"Ready-made keyframe set (github.com/argyleink/open-prop…"]
+  ]},
+  {"file":
+   "open-motion-more.md",
+   "hash":"b296d4ef9f",
+   "tags":[
+   "github","idea","code","codrops","arabic","licence","source","speed"
+  ],"sections":[
+   [1,1,"Open source: slideshows, home-made smooth scroll and pe…"],
+   [9,3,"Observer-driven slideshow set (github.com/codrops/Slide…"],
+   [25,3,"Hand-made smooth scroll (github.com/codrops/SmoothScrol…"],
+   [42,3,"Image trails by pointer speed (github.com/codrops/Image…"],
+   [58,3,"Persistent elements (github.com/Charca/view-transitions…"],
+   [74,3,"Typing effects as text motion (github.com/codrops/TextC…"],
+   [93,3,"Scroll snapping with modes (github.com/darkroomengineer…"],
+   [108,3,"Layout variables in plain CSS (github.com/argyleink/ope…"],
+   [124,3,"Marquee menu from the entering edge (github.com/codrops…"],
+   [141,3,"Menu hover with moving image (github.com/codrops/RapidI…"],
+   [158,3,"Scroll-scrubbed SVG mask (github.com/codrops/OnScrollFi…"],
+   [175,3,"Text blocks swap word by word (github.com/codrops/TextB…"],
+   [191,3,"Cover-to-detail frame (github.com/codrops/CoverPageTran…"],
+   [208,3,"Mirrored hero and arrows (github.com/REALAVAT/ember-saf…"],
+   [226,3,"Floating image preview on a spring (github.com/REALAVAT…"]
+  ]},
+  {"file":
+   "open-motion-pages.md",
+   "hash":"0015eec88c",
+   "tags":[
+   "idea","codrops","github","code","licence","source","arabic","hovers"
+  ],"sections":[
+   [1,1,"Open source: page engines, text hovers and morphs"],
+   [9,3,"Page-transition engine with per-page hooks (github.com/…"],
+   [27,3,"Failsafe for transition layers (github.com/codrops/inte…"],
+   [42,3,"Shop view transitions (github.com/codrops/astro-shop-vi…"],
+   [57,3,"Curtain from the left edge (github.com/codrops/atelier-…"],
+   [72,3,"Inline reveal on hover or focus (github.com/codrops/Inl…"],
+   [89,3,"Gooey text hover (github.com/codrops/GooeyTextHoverEffe…"],
+   [104,3,"Scrambling hover on text lines (github.com/codrops/Line…"],
+   [120,3,"Image grows inside type (github.com/codrops/ImageExpans…"],
+   [136,3,"Polygon morph of a shape on scroll (github.com/codrops/…"]
+  ]},
+  {"file":
+   "open-motion-platform.md",
+   "hash":"f1893ee7af",
+   "tags":[
+   "ideas","github","arabic","code","licence","source","speed","phone"
+  ],"sections":[
+   [1,1,"Open source: browser-native motion and bilingual builds"],
+   [9,3,"Sliding content swap (github.com/bramus/view-transition…"],
+   [27,3,"Cross-page rule (github.com/bramus/view-transitions-dem…"],
+   [44,3,"Circle reveal from the click (github.com/bramus/view-tr…"],
+   [61,3,"Video that survives a page change (github.com/bramus/vi…"],
+   [77,3,"Items glide to place (github.com/bramus/view-transition…"],
+   [94,3,"Page versus element transitions (github.com/argyleink/m…"],
+   [112,3,"CSS scroll chrome (github.com/dontdevpanic/wildwuchs-he…"],
+   [129,3,"View-timeline reveals (github.com/dontdevpanic/wildwuch…"],
+   [147,3,"Bilingual marquee (github.com/REALAVAT/ember-saffron)"],
+   [164,3,"Word-by-word reveal safe for Arabic (github.com/REALAVA…"],
+   [180,3,"Reduced-motion parallax (github.com/REALAVAT/ember-saff…"],
+   [196,3,"Cursor with labels and a spring (github.com/REALAVAT/em…"],
+   [213,3,"Smooth scroll that stands down (github.com/REALAVAT/emb…"],
+   [229,3,"Arabic font weight and size pairing (github.com/REALAVA…"]
+  ]},
+  {"file":
+   "open-motion-reveal.md",
+   "hash":"50d1d5a43d",
+   "tags":[
+   "idea","codrops","github","cells","code","source","adapted","arabic"
+  ],"sections":[
+   [1,1,"Open source: cursors, pixels, layers and tilt"],
+   [8,3,"Gooey cursor cells (github.com/codrops/GooeyCursor)"],
+   [25,3,"Pixel grid page transition (github.com/codrops/PixelTra…"],
+   [41,3,"Layers sweep (github.com/codrops/LayersAnimation)"],
+   [57,3,"Cover and unreveal (github.com/codrops/UnrevealEffects)"],
+   [74,3,"Shape-morph slideshow (github.com/codrops/ShapesSlidesh…"],
+   [90,3,"Image trail (github.com/codrops/MotionTrailAnimations)"],
+   [106,3,"Pixelated image loading on scroll (github.com/codrops/I…"],
+   [122,3,"Tilt with glare (github.com/codrops/GlitchPerspective)"],
+   [138,3,"Rows move with the mouse (github.com/codrops/IntroGridM…"]
+  ]},
+  {"file":
+   "open-motion-scroll.md",
+   "hash":"84c45ece02",
+   "tags":[
+   "idea","codrops","github","scroll","grid","motion","needs","code"
+  ],"sections":[
+   [1,1,"Open source: scroll and grid motion"],
+   [10,3,"Elastic columns (github.com/codrops/ElasticGridScroll)"],
+   [27,3,"Perspective image grids (github.com/codrops/Scroll3DGri…"],
+   [43,3,"Column and row scroll sets (github.com/codrops/OnScroll…"],
+   [59,3,"Grid forms on scroll (github.com/codrops/OnScrollLayout…"],
+   [76,3,"Sticky sections that age as they leave (github.com/codr…"],
+   [92,3,"Smooth panel scroll (github.com/codrops/ScrollPanels)"],
+   [107,3,"One element across waypoints (github.com/codrops/OneEle…"],
+   [123,3,"Connected grid reveals (github.com/codrops/ConnectedGri…"],
+   [138,3,"Staggered 3D grid (github.com/codrops/Staggered3DGridAn…"],
+   [156,3,"Scroll switches grid to list (github.com/codrops/OnScro…"],
+   [171,3,"Endless scroll loop (github.com/codrops/LoopScrolling)"],
+   [187,3,"Context-aware logo (github.com/codrops/ContextAwareLogo…"],
+   [203,3,"3D card stack on scroll (github.com/codrops/3DStackMoti…"],
+   [219,3,"Fullscreen scroll slideshow (github.com/codrops/Fullscr…"]
+  ]},
+  {"file":
+   "open-motion-type.md",
+   "hash":"913dacddda",
+   "tags":[
+   "letters","idea","codrops","github","word","arabic","speed","code"
+  ],"sections":[
+   [1,1,"Open source: type in motion"],
+   [10,3,"Scroll-scrubbed type (github.com/codrops/OnScrollTypogr…"],
+   [28,3,"Layout flip on scroll (github.com/codrops/ScrollBasedLa…"],
+   [46,3,"Text gliding between positions (github.com/codrops/Scro…"],
+   [63,3,"Per-letter highlight on entry (github.com/codrops/OnScr…"],
+   [80,3,"Blur-to-sharp text on scroll (github.com/codrops/Scroll…"],
+   [96,3,"Sliced text on scroll (github.com/codrops/SlicedTextEff…"],
+   [113,3,"Text through clip-path windows (github.com/codrops/Text…"],
+   [130,3,"SVG filter text reveals (github.com/codrops/OnScrollSVG…"],
+   [146,3,"Kinetic type transition (github.com/codrops/KineticType…"],
+   [162,3,"Repeated lines reveal (github.com/codrops/SuperfluidLay…"],
+   [178,3,"Letter shuffle menu (github.com/codrops/LetterShuffleMe…"],
+   [194,3,"Letters scattered to image (github.com/codrops/LettersA…"],
+   [210,3,"Letter stagger between views (github.com/codrops/Typogr…"],
+   [225,3,"Letters at their own speeds (github.com/codrops/OnScrol…"]
+  ]},
+  {"file":
+   "peachweb-agency.md",
+   "hash":"bfc15f4f92",
+   "tags":[
+   "studio","agency","arabic","built","scroll","https","idea","phone"
+  ],"sections":[
+   [1,1,"PeachWeb: agency and studio sites"],
+   [6,3,"Horizon Studio (https://horizon.peachworlds.com/)"],
+   [18,3,"Nova Agency (https://nova.peachworlds.com/)"],
+   [29,3,"Passion (https://passion.peachworlds.com/)"],
+   [41,3,"Curved (https://honest-fccedzxh.peachworlds.com/)"],
+   [53,3,"The Drop (https://drop.peachworlds.com/)"],
+   [64,3,"Ruinspire (https://ruinspire.designmadecool.com/)"],
+   [74,3,"PeachWeb home (https://peachweb.io/)"]
+  ]},
+  {"file":
+   "peachweb-product.md",
+   "hash":"4812d674f4",
+   "tags":[
+   "chapters","arabic","built","model","page","glb-model","https","idea"
+  ],"sections":[
+   [1,1,"PeachWeb: product and retail sites"],
+   [6,3,"BMW E30 M3 (https://bmw.peachworlds.com/)"],
+   [18,3,"Air Jordan 4 Translucent (https://jordans.peachworlds.c…"],
+   [28,3,"Polaroid One Step+ (https://real-pr6mb6t5j4.peachworlds…"],
+   [39,3,"Surge (https://surge.peachworlds.com/)"],
+   [50,3,"Chaumet: Bee My Love (https://gentle-hjyvdko6.staging.p…"],
+   [62,3,"CØNCEPT (https://concept.peachworlds.com/)"],
+   [73,3,"Sodium Variant 3 (https://rapid-whsj6gcz2.staging.peach…"]
+  ]},
+  {"file":
+   "peachweb-story.md",
+   "hash":"7b68ae4dcb",
+   "tags":[
+   "arabic","audio","built","https","idea","likely","model","peachworlds"
+  ],"sections":[
+   [1,1,"PeachWeb: storytelling sites"],
+   [6,3,"The Mongols (https://mongols.peachworlds.com/)"],
+   [18,3,"Mission: Mars (https://missionmars.peachworlds.com/)"],
+   [29,3,"Blockchain History (https://blockchainhistory.peachworl…"],
+   [41,3,"Anima (https://anima.peachworlds.com/)"]
+  ]},
+  {"file":
+   "peachweb-tech.md",
+   "hash":"5c3e4fb06b",
+   "tags":[
+   "scroll","page","stage","fintech","native","tiles","agency","arabic"
+  ],"sections":[
+   [1,1,"PeachWeb: AI and tech sites"],
+   [6,3,"Sodium AI (https://joyful-84thiv6s.peachworlds.com/)"],
+   [18,3,"Lithium AI (https://superb-1wacbayr.peachworlds.com/)"]
+  ]},
+  {"file":
+   "sources.md",
+   "hash":"36c4f1a16f",
+   "tags":[
+   "published","retrieved","tier","https","publisher","supports","title",
+   "read"
+  ],"sections":[
+   [1,1,"Sources"],
+   [7,2,"S1"],
+   [17,2,"S2"],
+   [27,2,"S3"],
+   [37,2,"S4"],
+   [47,2,"S5"],
+   [58,2,"S6"],
+   [70,2,"S7"],
+   [82,2,"S8"],
+   [92,2,"S9"],
+   [102,2,"S10"],
+   [113,2,"S11"]
+  ]},
+  {"file":
+   "webflow-effects.md",
+   "hash":"664e9d0b04",
+   "tags":[
+   "arabic","effects","phone","demo","read","scroll","canvas","first"
+  ],"sections":[
+   [1,1,"Webflow: single effects and interactions"],
+   [6,3,"T.RICKS Glassmorphism (https://tricks-glassmorphism.web…"],
+   [19,3,"Sticky Image Showcase (https://sticky-image-showcase.we…"],
+   [32,3,"Flipping Cards (https://ad-flipcards.webflow.io/)"],
+   [44,3,"Pizza VS Burger (https://pizza-burger.webflow.io/)"],
+   [56,3,"2D Shape Interaction Using Matter (https://2d-shape-int…"],
+   [68,3,"how-it-works-scroll-hor (https://how-it-works-scroll-ho…"],
+   [80,3,"Snap Scroll by NEUE WORLD (https://neue-snap-scroll.web…"],
+   [91,3,"Moving Gradient Backgrou (https://moving-gradient-backg…"],
+   [102,3,"Changing words in a sente (https://changing-words-in-a-…"],
+   [115,3,"Sleepy Interactions (https://sleepy-interactions.webflo…"],
+   [127,3,"Stacking Cards Animation (https://ad-stacking-cards.web…"],
+   [139,3,"Award Winning Grid Trail Mouse Follow Effec (https://gr…"],
+   [151,3,"Infinite Draggable (https://infinite-draggable-scrollab…"],
+   [163,3,"Highlight Text Tricks (https://highlight-text-tricks.we…"],
+   [174,3,"WebDev For You - Intera (https://webdev-for-you-interac…"],
+   [185,3,"Cloudz (https://cloudz.webflow.io/)"],
+   [196,3,"3D Carousel Scroll (https://3d-carousel-scroll.webflow.…"],
+   [209,3,"Aaron's 3D Testing Envir (https://aarons-3d-testing-env…"],
+   [220,3,"WebDev For You - (https://webdev-for-you-daily-interact…"],
+   [231,3,"Slick Lightbox Gallery (https://slick-lightbox-gallery-…"],
+   [242,3,"WebDev For You - (https://webdev-for-you-daily-interact…"]
+  ]},
+  {"file":
+   "webflow-product.md",
+   "hash":"745d6f2f2c",
+   "tags":[
+   "arabic","videos","read","mirror","products","webflow","built","first"
+  ],"sections":[
+   [1,1,"Webflow: products and brands"],
+   [6,3,"Cyboro Protection (https://cyboro.webflow.io/)"],
+   [19,3,"Iridescent.AI - Spline + Webflow landing (https://iride…"],
+   [32,3,"Fantom.UI - Free landing page (https://fantomui.webflow…"],
+   [44,3,"lux-sofas (https://lux-sofas.webflow.io/)"],
+   [56,3,"Vergo Bank (https://vergo-bank.webflow.io/)"],
+   [68,3,"DVELE (https://dvele-homes.webflow.io/)"],
+   [81,3,"Embacy Coin (https://embacy-coin.webflow.io/)"],
+   [92,3,"Covex (https://covex-cove.webflow.io/)"],
+   [104,3,"Power.Global (https://powerglobal.webflow.io/)"],
+   [116,3,"Sexy Flying iPad Scroll Animatio (https://ipad-scroll-a…"],
+   [130,3,"3D Fold On Scroll (https://xboxfold.webflow.io/)"],
+   [141,3,"Resonant Link (https://resonantlink-showcase.webflow.io…"],
+   [153,3,"Arqitel (https://arqitel.webflow.io/)"]
+  ]},
+  {"file":
+   "webflow-story.md",
+   "hash":"4d489ce1af",
+   "tags":[
+   "arabic","read","video","pages","stories","first","timeline","webflow"
+  ],"sections":[
+   [1,1,"Webflow: stories and editorial pages"],
+   [6,3,"Epicurrence site rebuild (201 (https://epicurrence-site…"],
+   [19,3,"history of animation (https://history-of-animation.webf…"],
+   [33,3,"The Goonies (https://the-goonies.webflow.io/)"],
+   [46,3,"Favorite Albums 2016 (https://favorite-albums-2016.webf…"],
+   [58,3,"This is Norway (https://this-is-norway.webflow.io/)"],
+   [70,3,"History Virtual Museum (https://history-virtual-museum.…"],
+   [81,3,"Smooth Scroll Bac (https://smooth-scroll-background-let…"]
+  ]},
+  {"file":
+   "webflow-studio.md",
+   "hash":"9637bfce41",
+   "tags":[
+   "arabic","studios","read","first","joined","likely","phone","webflow"
+  ],"sections":[
+   [1,1,"Webflow: studios and portfolios"],
+   [6,3,"Matteo Fabbiani - Personal Website & Po (https://matteo…"],
+   [19,3,"T.RICKS Menu + Slider (https://tricks-menu-slider.webfl…"],
+   [31,3,"Portfolio Lists (https://portfolio-lists.webflow.io/)"],
+   [43,3,"A Project Section That Sl (https://a-project-section-th…"],
+   [55,3,"Web Elements 3D (https://web-elements.webflow.io/)"],
+   [68,3,"T.RICKS Scroll Toggle (https://tr-scroll-toggle.webflow…"],
+   [81,3,"EM Freebie Issue 2 (https://em-freebie-issue-2.webflow.…"],
+   [92,3,"T.RICKS Locomotive Smo (https://tricks-locomotive-smoot…"],
+   [104,3,"Dazer (https://dazer.webflow.io/)"],
+   [116,3,"E&W Design Studio (https://ew-dev.webflow.io/)"],
+   [129,3,"Kerstins Portfolio – UX Designer fo (https://kerstins-p…"],
+   [141,3,"Amery Digital: Preserving the Unique Char (https://amer…"],
+   [154,3,"Fourmeta (https://fourmeta-stage.webflow.io/)"],
+   [167,3,"Deduxer Studio (https://deduxer.webflow.io/)"],
+   [179,3,"Jungle - web3 gaming studio (https://jungle-demo-websit…"],
+   [191,3,"Freelancelot - Portfolio Website (https://sir-freelance…"]
+  ]}
+ ]}
+]}

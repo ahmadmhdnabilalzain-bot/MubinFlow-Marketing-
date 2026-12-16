@@ -24,6 +24,7 @@ export const MARKETING_LIFECYCLE = {
       { artifact: "qa-report", status: "signed-off" },
       { artifact: "usage-report", status: "signed-off" },
     ],
+    needsRecords: ["hosting-record", "final-approval", "live-check"],
     cadence: "once",
     clientApproval: "always",
     release: true,
@@ -829,9 +830,8 @@ export const MARKETING_LIFECYCLE = {
   "website-concept": {
     stage: "production",
     needs: [
-      { artifact: "marketing-strategy", status: "signed-off" },
-      { artifact: "brand-guidelines", status: "signed-off" },
-      { artifact: "website-brief", status: "signed-off" },
+      { artifact: "client-brief", status: "signed-off" },
+      { artifact: "assessment-website", status: "signed-off" },
     ],
     cadence: "once",
     clientApproval: "always",

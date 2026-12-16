@@ -1,0 +1,464 @@
+{"pack":"ai-search","dirs":[
+ {"dir":"","files":[
+  {"file":
+   "SKILL.md",
+   "hash":"65e6ea8e13",
+   "tags":[
+   "read","client","playbooks","product","search","answer","arabic",
+   "facts"
+  ],"sections":[
+   [14,1,"AI search visibility"],
+   [23,2,"How to use this pack"],
+   [33,2,"Operating rules"],
+   [47,2,"Who changes what"],
+   [58,2,"Router"]
+  ]},
+  {"file":
+   "access-decision.md",
+   "hash":"355bc10bce",
+   "tags":[
+   "search","training","bots","robots","blocking","allow","user","brief"
+  ],"sections":[
+   [1,1,"The access decision"],
+   [6,2,"The rule of three questions"],
+   [22,2,"Default for a UAE service or retail client"],
+   [35,2,"The trade, in plain words for a client"],
+   [47,2,"Special cases"],
+   [63,2,"Choosing"],
+   [79,2,"Vendor settings read 2026-12-14"],
+   [101,2,"Advanced methods"],
+   [118,2,"More Choosing"],
+   [130,2,"More traps"],
+   [138,2,"Failure modes"],
+   [146,2,"Output"]
+  ]},
+  {"file":
+   "ai-agent-readiness.md",
+   "hash":"2cb4e5edde",
+   "tags":[
+   "agents","protocols","checkout","site","booking","google","forms",
+   "verified"
+  ],"sections":[
+   [1,1,"Being usable by AI agents"],
+   [6,2,"How agents read a site"],
+   [14,2,"Site checklist"],
+   [29,2,"Protocols and their status"],
+   [56,2,"Testing a page as an agent sees it"],
+   [66,2,"Choosing"],
+   [81,2,"Decision rule"],
+   [89,2,"Failure modes"]
+  ]},
+  {"file":
+   "arabic-and-bilingual.md",
+   "hash":"9465905407",
+   "tags":[
+   "arabic","page","language","english","facts","names","answers","brief"
+  ],"sections":[
+   [1,1,"Arabic and bilingual considerations"],
+   [9,2,"What is documented"],
+   [18,2,"Practical rules [judgment]"],
+   [41,2,"Failure modes"],
+   [48,2,"Reporting"],
+   [55,2,"Open questions"],
+   [62,2,"Language signals read from Google, 2026-12-14"],
+   [74,2,"Advanced methods"],
+   [94,2,"More Choosing"],
+   [106,2,"More traps"],
+   [115,2,"Choosing"]
+  ]},
+  {"file":
+   "arabic-prompt-sets.md",
+   "hash":"002ad6c047",
+   "tags":[
+   "arabic","forms","prompt","answer","pages","colloquial","english",
+   "intent"
+  ],"sections":[
+   [1,1,"Arabic query variants and dialect prompt sets"],
+   [10,2,"Why a separate set"],
+   [19,2,"Build the set: 5 forms of one question"],
+   [39,2,"Running it"],
+   [53,2,"Reading the result"],
+   [68,2,"Product settings read 2026-12-14"],
+   [87,2,"Advanced methods"],
+   [105,2,"More Choosing"],
+   [114,2,"More traps"],
+   [125,2,"Choosing the set size"]
+  ]},
+  {"file":
+   "content-that-gets-cited.md",
+   "hash":"a9b1d6ff44",
+   "tags":[
+   "pages","s12201","content","google","sourcing","judgment","brief",
+   "facts"
+  ],"sections":[
+   [1,1,"Content that gets cited"],
+   [6,2,"What the owners say"],
+   [21,2,"What research shows"],
+   [35,2,"Writing rules for a citable page"],
+   [59,2,"What Google says you can ignore"],
+   [81,2,"Choosing"],
+   [101,2,"What not to do"],
+   [112,2,"Checking a page before it is prepared for release"]
+  ]},
+  {"file":
+   "crawlers-and-access.md",
+   "hash":"af60b89bd4",
+   "tags":[
+   "search","robots","training","page","user","allow","disallowing",
+   "google"
+  ],"sections":[
+   [1,1,"Crawlers and access"],
+   [6,2,"Purpose classes"],
+   [16,2,"Verified user agents"],
+   [46,2,"robots.txt patterns"],
+   [74,2,"Shared training signal"],
+   [82,2,"Firewalls and CDNs"],
+   [95,2,"Preview controls: limiting what answers may quote"],
+   [125,2,"Choosing"],
+   [155,2,"Verify in logs"]
+  ]},
+  {"file":
+   "entity-and-brand-signals.md",
+   "hash":"0747dbe8ca",
+   "tags":[
+   "name","s12202","google","brand","profile","facts","licence","markup"
+  ],"sections":[
+   [1,1,"Entity and brand signals"],
+   [7,2,"Why it matters"],
+   [17,2,"Consistency audit (do this first)"],
+   [26,2,"On-site signals"],
+   [36,2,"Off-site signals"],
+   [53,2,"Organization markup: every property Google lists"],
+   [83,2,"Choosing"],
+   [96,2,"Failure modes"]
+  ]},
+  {"file":
+   "evidence-table.md",
+   "hash":"ce8d889c07",
+   "tags":[
+   "firm","claims","google","hype","unproven","search","test","pages"
+  ],"sections":[
+   [1,1,"What is proven, plausible and hype"],
+   [8,2,"Table"],
+   [39,2,"How to use it"],
+   [49,2,"Google's own statements, read 2026-12-14 [S14056]"],
+   [67,2,"Advanced methods"],
+   [83,2,"More Choosing"],
+   [92,2,"Choosing how to use it"]
+  ]},
+  {"file":
+   "geo-decision-test.md",
+   "hash":"96646b37e5",
+   "tags":[
+   "questions","verdicts","prompt","invest","pilot","search","test",
+   "answer"
+  ],"sections":[
+   [1,1,"The one-page GEO decision test"],
+   [9,2,"The five questions"],
+   [32,2,"Verdicts"],
+   [45,2,"What the test rests on, read 2026-12-14"],
+   [61,2,"Advanced methods"],
+   [74,2,"More traps"],
+   [81,2,"Choosing the next step"]
+  ]},
+  {"file":
+   "how-ai-search-works.md",
+   "hash":"73df4dace0",
+   "tags":[
+   "search","pages","answer","google","s12201","chatgpt","read",
+   "training"
+  ],"sections":[
+   [1,1,"How AI search works"],
+   [8,2,"The three stages"],
+   [37,2,"What this means in practice"],
+   [55,2,"How it differs by product"],
+   [74,2,"Query fan-out, with an example"],
+   [85,2,"Choosing"],
+   [98,2,"When results are bad, check in this order"]
+  ]},
+  {"file":
+   "measurement.md",
+   "hash":"9ee8239ba5",
+   "tags":[
+   "reports","page","search","prompt","shows","citations","judgment",
+   "queries"
+  ],"sections":[
+   [1,1,"Measuring AI visibility"],
+   [6,2,"First-party data"],
+   [28,2,"Referral traffic in analytics"],
+   [54,2,"The prompt set"],
+   [67,2,"Arabic and English are reported apart"],
+   [81,2,"Reading the Search Console AI data"],
+   [103,2,"Choosing"],
+   [120,2,"What tools can and cannot show"],
+   [128,2,"Report format"],
+   [136,2,"Failure modes"]
+  ]},
+  {"file":
+   "paid-in-answers.md",
+   "hash":"100c80bed2",
+   "tags":[
+   "page","campaign","client","answers","budget","conversion","listed",
+   "overviews"
+  ],"sections":[
+   [1,1,"Paid placements in AI answers"],
+   [8,2,"The one-line position"],
+   [18,2,"ChatGPT ads"],
+   [76,2,"Google: ads in AI Overviews and AI Mode"],
+   [96,2,"Bing and Copilot"],
+   [109,2,"Decision rules [judgment]"],
+   [127,2,"Re-read on 2026-12-14 (earlier reading 2026-12-10 kept …"],
+   [152,2,"Advanced methods"],
+   [169,2,"More Choosing"],
+   [181,2,"Measurement"],
+   [196,2,"Compliance pointer"],
+   [209,2,"Failure modes"],
+   [220,2,"Choosing"]
+  ]},
+  {"file":
+   "products.md",
+   "hash":"10ddfe647b",
+   "tags":[
+   "searches","site","products","google","mode","page","arabic",
+   "assistants"
+  ],"sections":[
+   [1,1,"The products that matter"],
+   [7,2,"Google AI Overviews and AI Mode"],
+   [20,2,"ChatGPT (search, shopping, business profiles, agent)"],
+   [32,2,"Claude"],
+   [41,2,"Perplexity"],
+   [47,2,"Microsoft Copilot and Bing"],
+   [54,2,"Apple and Meta"],
+   [61,2,"Choosing where to spend effort"]
+  ]},
+  {"file":
+   "shopping-and-local.md",
+   "hash":"b8accd0134",
+   "tags":[
+   "business","feeds","product","listings","local","page","google",
+   "merchant"
+  ],"sections":[
+   [1,1,"Shopping and local answers"],
+   [6,2,"Google"],
+   [21,2,"ChatGPT"],
+   [34,2,"Local businesses"],
+   [55,2,"Feed rules that decide approval (Merchant Center, read …"],
+   [83,2,"Choosing"],
+   [101,2,"Output"],
+   [107,2,"Failure modes"]
+  ]},
+  {"file":
+   "signposts.md",
+   "hash":"e78678e8a9",
+   "tags":[
+   "sitemaps","search","google","data","file","page","read","brief"
+  ],"sections":[
+   [1,1,"Machine-readable signposts"],
+   [7,2,"Sitemaps and freshness"],
+   [16,2,"Sitemap facts read today"],
+   [28,2,"IndexNow, as specified"],
+   [36,2,"Structured data"],
+   [62,2,"Feeds"],
+   [69,2,"llms.txt: an honest account"],
+   [93,2,"robots.txt content signals"],
+   [107,2,"Choosing"]
+  ]},
+  {"file":
+   "sources.md",
+   "hash":"0f3d10ee28",
+   "tags":[
+   "supports","published","google","https","tiers","title","publisher",
+   "retrieved"
+  ],"sections":[
+   [1,1,"Sources"],
+   [6,2,"S1"],
+   [15,2,"S2"],
+   [24,2,"S3"],
+   [33,2,"S4"],
+   [42,2,"S5"],
+   [51,2,"S6"],
+   [60,2,"S7"],
+   [69,2,"S8"],
+   [78,2,"S9"],
+   [87,2,"S10"],
+   [96,2,"S11"],
+   [105,2,"S12"],
+   [114,2,"S13"],
+   [123,2,"S14"],
+   [132,2,"S15"],
+   [141,2,"S16"],
+   [150,2,"S17"],
+   [159,2,"S18"],
+   [168,2,"S20"],
+   [177,2,"S22"],
+   [186,2,"S23"],
+   [195,2,"S24"],
+   [204,2,"S25"],
+   [213,2,"S26"],
+   [222,2,"S27"],
+   [231,2,"S28"],
+   [240,2,"S29"],
+   [249,2,"S30"],
+   [258,2,"S31"],
+   [267,2,"S35"],
+   [276,2,"S36"],
+   [285,2,"S37"],
+   [294,2,"S38"],
+   [303,2,"S39"],
+   [312,2,"S40"],
+   [321,2,"S41"],
+   [330,2,"S42"],
+   [339,2,"S43"],
+   [348,2,"S45"],
+   [357,2,"S46"],
+   [366,2,"S47"],
+   [375,2,"S48"],
+   [384,2,"S49"],
+   [393,2,"S51"],
+   [402,2,"S8900"],
+   [411,2,"S8901"],
+   [421,2,"S8902"],
+   [430,2,"S8903"],
+   [440,2,"S12200"],
+   [451,2,"S12201"],
+   [463,2,"S12202"],
+   [474,2,"S12203"],
+   [484,2,"S12204"],
+   [495,2,"S12205"],
+   [507,2,"S12206"],
+   [516,2,"S12211"],
+   [527,2,"S12212"],
+   [538,2,"S12213"],
+   [549,2,"S14050"],
+   [561,2,"S14051"],
+   [572,2,"S14052"],
+   [582,2,"S14053"],
+   [593,2,"S14054"],
+   [604,2,"S14055"],
+   [616,2,"S14056"],
+   [629,2,"S14057"],
+   [641,2,"S14058"],
+   [651,2,"S14059"],
+   [662,2,"S14060"],
+   [673,2,"S14061"],
+   [685,2,"S14062"],
+   [696,2,"S17000"],
+   [707,2,"S17001"],
+   [717,2,"S17002"],
+   [727,2,"S17003"],
+   [738,2,"S17004"],
+   [750,2,"S17005"],
+   [760,2,"S17006"],
+   [770,2,"S17007"],
+   [780,2,"S17008"],
+   [791,2,"S17009"],
+   [803,2,"S17010"],
+   [813,2,"S17011"],
+   [822,2,"S17012"],
+   [834,2,"S17013"],
+   [844,2,"S17014"],
+   [856,2,"S17015"],
+   [867,2,"S17016"],
+   [877,2,"S17017"],
+   [888,2,"S17018"],
+   [899,2,"S17019"],
+   [910,2,"S17020"],
+   [921,2,"S17021"],
+   [931,2,"S17022"],
+   [941,2,"S17047"],
+   [953,2,"S17048"],
+   [963,2,"S17055"]
+  ]},
+  {"file":
+   "third-party-citations.md",
+   "hash":"aea8dc7164",
+   "tags":[
+   "link","placements","list","brief","cited","directories","domain",
+   "judgment"
+  ],"sections":[
+   [1,1,"Earning third-party citations"],
+   [6,2,"Evidence base"],
+   [18,2,"Method"],
+   [41,2,"Choosing"],
+   [57,2,"Link and mention rules read from Google, 2026-12-14"],
+   [75,2,"Advanced methods"],
+   [94,2,"More Choosing"],
+   [106,2,"More traps"],
+   [113,2,"Rules"],
+   [122,2,"Failure modes"]
+  ]}
+ ]},
+ {"dir":"playbooks","files":[
+  {"file":
+   "audit.md",
+   "hash":"f605c9b764",
+   "tags":[
+   "access","facts","page","search","check","steps","test","arabic"
+  ],"sections":[
+   [1,1,"Playbook: AI visibility audit"],
+   [6,2,"Inputs"],
+   [12,2,"Steps"],
+   [48,2,"Settings and commands, read or run 2026-12-14"],
+   [71,2,"Advanced methods"],
+   [85,2,"More Choosing"],
+   [96,2,"More traps"],
+   [103,2,"Decision points"],
+   [111,2,"Quality gate"],
+   [116,2,"Output"],
+   [123,2,"Failure modes"],
+   [130,2,"Choosing the depth"]
+  ]},
+  {"file":
+   "first-90-days.md",
+   "hash":"7724e91e05",
+   "tags":[
+   "days","pages","brief","reports","access","bing","citations","change"
+  ],"sections":[
+   [1,1,"Playbook: the first 90 days"],
+   [7,2,"Days 1 to 14: remove blockers"],
+   [19,2,"Days 15 to 45: foundations"],
+   [30,2,"Days 46 to 75: off-site"],
+   [38,2,"Days 76 to 90: measure and decide"],
+   [47,2,"Report settings read 2026-12-14"],
+   [65,2,"Advanced methods"],
+   [81,2,"More Choosing"],
+   [92,2,"More traps"],
+   [98,2,"Rules"],
+   [107,2,"Failure modes"],
+   [117,2,"Choosing what to do first"]
+  ]},
+  {"file":
+   "snippet-format-test.md",
+   "hash":"bae3f36ad1",
+   "tags":[
+   "page","snippet","queries","list","arabic","control","language",
+   "brief"
+  ],"sections":[
+   [1,1,"Featured-snippet format test (AEO)"],
+   [9,2,"What Google says"],
+   [17,2,"Settings read today"],
+   [26,2,"Steps"],
+   [44,2,"Arabic"],
+   [50,2,"Failure modes"],
+   [57,2,"Choosing"]
+  ]},
+  {"file":
+   "wrong-facts.md",
+   "hash":"a743ebbf03",
+   "tags":[
+   "pages","source","facts","tool","correction","product","removals",
+   "search"
+  ],"sections":[
+   [1,1,"Playbook: wrong facts about a brand in AI answers"],
+   [6,2,"Steps"],
+   [41,2,"Settings read 2026-12-14"],
+   [60,2,"Advanced methods"],
+   [78,2,"More Choosing"],
+   [90,2,"More traps"],
+   [96,2,"Decision points"],
+   [104,2,"Choosing the route"],
+   [118,2,"Quality gate"],
+   [123,2,"Failure modes"]
+  ]}
+ ]}
+]}

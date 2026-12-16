@@ -4,6 +4,7 @@
 import type { MarketingToolName } from "@payroll/contract";
 import type { MarketingToolHost } from "@payroll/marketing/marketing";
 import type { AgentFile } from "./definition";
+import { Knowledge, KnowledgeRefusal } from "./knowledge";
 import { PackAccess, PackRefusal } from "./packs";
 import { asData } from "./prompt";
 import { scrub, scrubText } from "./scrub";
@@ -24,6 +25,15 @@ const LOCAL: Record<string, SessionTool> = {
   glob: { name: "glob", description: "List files of your skills whose "
     + "`<skill>/<file>` path matches a glob, such as `uae-market/**/*.md`.",
   inputSchema: obj({ pattern: str("a glob") }, ["pattern"]) },
+  knowledge_search: { name: "knowledge_search", description: "Ranked "
+    + "search over the sections of your skills and your role file "
+    + "(`my-role/role.md`: your artifacts, action classes, owner rules). "
+    + "Ask in your own words: it finds the best sections by meaning, "
+    + "not only by exact wording, and returns their file, lines and the "
+    + "best lines. Then `read` the file before you rely on it.",
+  inputSchema: obj({ query: str("what you need to know, in words"),
+    skill: str("a skill id, to search that skill only"),
+    limit: int("sections to return, 1 to 8 (default 5)") }, ["query"]) },
   grep: { name: "grep", description: "Search the lines of your skills "
     + "for a regular expression, in one skill or all.",
   inputSchema: obj({ pattern: str("a regular expression"),
@@ -33,8 +43,10 @@ const LOCAL: Record<string, SessionTool> = {
 /** The tools the model is shown: local reads the file lists, then its
  * custom tools by name, description and schema. */
 export function sessionTools(a: AgentFile): SessionTool[] {
-  const local = ["read", "glob", "grep"].filter((n) =>
-    a.builtIn.includes(n)).map((n) => LOCAL[n] as SessionTool);
+  // knowledge_search is every agent's, whatever its file lists
+  const local = ["read", "glob", "grep", "knowledge_search"].filter((n) =>
+    n === "knowledge_search" || a.builtIn.includes(n))
+    .map((n) => LOCAL[n] as SessionTool);
   return [...local, ...a.custom.map((c) => ({ name: c.name,
     description: c.description, inputSchema: c.inputSchema }))];
 }
@@ -46,7 +58,8 @@ export function nativeTools(a: AgentFile): ("web_search" | "web_fetch")[] {
 }
 
 type Deps = {
-  agent: AgentFile; packs: PackAccess; host: MarketingToolHost;
+  agent: AgentFile; packs: PackAccess; knowledge: Knowledge;
+  host: MarketingToolHost;
   now: () => string; record: (e: RunEvent) => void;
 };
 
@@ -90,6 +103,13 @@ function local(d: Deps, name: string, input: unknown): string {
     if (!p) throw new PackRefusal("read needs a path");
     return d.packs.read(p, n("offset"), n("limit"));
   }
+  if (name === "knowledge_search") {
+    const q = s("query");
+    if (!q || q.trim() === "") {
+      throw new PackRefusal("knowledge_search needs a query");
+    }
+    return d.knowledge.search(q, s("skill"), n("limit"));
+  }
   const pattern = s("pattern");
   if (!pattern) throw new PackRefusal(`${name} needs a pattern`);
   return (name === "glob" ? d.packs.glob(pattern)
@@ -129,7 +149,8 @@ export function makeDispatch(d: Deps) {
       done(text, true, name === "read" && p ? { packFile: p } : {});
       return { text: asData(name, text), images: [] };
     } catch (e) {
-      const msg = e instanceof PackRefusal ? e.message : "the read failed";
+      const msg = e instanceof PackRefusal || e instanceof KnowledgeRefusal
+        ? e.message : "the read failed";
       done(msg, false, { refusal: msg });
       return { text: asData(name, msg), images: [] };
     }

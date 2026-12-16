@@ -1,0 +1,750 @@
+{"pack":"video-production","dirs":[
+ {"dir":"","files":[
+  {"file":
+   "SKILL.md",
+   "hash":"fef89f9023",
+   "tags":[
+   "read","video","planning","consent","scripts","captions","editing",
+   "film"
+  ],"sections":[
+   [14,1,"Video production"],
+   [27,2,"What the agent makes and what a person does"],
+   [40,2,"Operating principles"],
+   [70,2,"Definition of done"],
+   [78,2,"Acting alone"],
+   [95,2,"Router"]
+  ]},
+  {"file":
+   "accessibility.md",
+   "hash":"b5cba54318",
+   "tags":[
+   "flashes","text","captions","screen","audio","white","video",
+   "description"
+  ],"sections":[
+   [1,1,"Accessibility"],
+   [8,2,"What the standard asks"],
+   [28,2,"Checks the agent runs"],
+   [53,2,"Decision rules"],
+   [63,2,"Failure modes"],
+   [70,2,"Advanced: thresholds and a flash screen (read and run 2…"],
+   [115,2,"Choosing"]
+  ]},
+  {"file":
+   "ai-video.md",
+   "hash":"3480b58ff9",
+   "tags":[
+   "real","compliance","content","voice","checked","client","skill",
+   "text"
+  ],"sections":[
+   [1,1,"AI-generated video, voice and avatars"],
+   [9,2,"When AI helps and when it does not"],
+   [25,2,"Workflow"],
+   [48,2,"Disclosure and labels"],
+   [85,2,"Voice and avatars"],
+   [105,2,"Rights"],
+   [116,2,"Failure modes"],
+   [129,2,"Choosing"]
+  ]},
+  {"file":
+   "budgets-and-roles.md",
+   "hash":"cf961d3a82",
+   "tags":[
+   "tier","agent","film","brief","edit","effort","judgment","phone"
+  ],"sections":[
+   [1,1,"Budgets and roles"],
+   [7,2,"Roles in a shoot"],
+   [24,2,"Four production tiers"],
+   [47,2,"Choosing a tier"],
+   [58,2,"With no budget"],
+   [73,2,"Worked examples (fictional)"],
+   [82,2,"Agreeing the scope"]
+  ]},
+  {"file":
+   "camera-movement-and-lenses.md",
+   "hash":"dac5d96858",
+   "tags":[
+   "frame","phone","rate","seconds","judgment","camera","lens","main"
+  ],"sections":[
+   [1,1,"Cinematography: camera movement and lenses"],
+   [18,2,"What each move says"],
+   [45,2,"Speed and motivation"],
+   [59,2,"Focal length, distance and what it does"],
+   [86,2,"Stabilisation"],
+   [101,2,"Frame rate and shutter"],
+   [156,2,"What a phone can and cannot do"],
+   [181,2,"The UAE's practical problems"],
+   [197,2,"Failure modes and what to check first"],
+   [208,2,"Worked mini-example (Rimal Roastery, 15 second Reel)"],
+   [221,2,"Numbers for lenses and depth of field (computed 2026-12…"],
+   [259,2,"Choosing"]
+  ]},
+  {"file":
+   "captions.md",
+   "hash":"f14db4d2d6",
+   "tags":[
+   "lines","arabic","captions","language","text","second","characters",
+   "file"
+  ],"sections":[
+   [1,1,"Captions and subtitles in Arabic and English"],
+   [11,2,"Terms"],
+   [19,2,"Which to use"],
+   [36,2,"Workflow"],
+   [58,2,"Streaming delivery limits (dated table, read 2026-12-13)"],
+   [86,2,"Speaker labels and sound descriptions"],
+   [122,2,"Arabic and English together"],
+   [143,2,"Tools"],
+   [151,2,"Failure modes"]
+  ]},
+  {"file":
+   "capture-fundamentals.md",
+   "hash":"f47df8531f",
+   "tags":[
+   "focus","light","judgment","frame","aperture",
+   "camera-movement-and-lens","phone","shutter"
+  ],"sections":[
+   [1,1,"Capture fundamentals: exposure, sensor, focus, range, c…"],
+   [15,2,"The exposure triangle and what each corner costs"],
+   [49,2,"Sensor formats and crop factor"],
+   [68,2,"Focus: modes, pulling and transitions"],
+   [97,2,"Dynamic range, highlight retention and noise"],
+   [120,2,"Codec, bit depth and chroma subsampling at capture"],
+   [152,2,"What to check first when footage looks wrong at capture"],
+   [163,2,"Worked mini-example (Rimal Roastery, packing-room shoot)"],
+   [175,2,"Choosing"]
+  ]},
+  {"file":
+   "capture-sound-and-voice.md",
+   "hash":"87a0cf83e7",
+   "tags":[
+   "room","voice","microphone","records","words","levels","mouth","sound"
+  ],"sections":[
+   [1,1,"Capturing sound and directing a voice"],
+   [18,2,"What the agent can and cannot judge"],
+   [26,2,"Microphone types and what each is for"],
+   [54,2,"Placement, distance and angle"],
+   [68,2,"The five common faults and fixes"],
+   [94,2,"Recording checks before the first take"],
+   [106,2,"Directing a human voice or presenter"],
+   [146,2,"Worked mini-example (Tharwa Advisory, a 30 s voice-over)"],
+   [159,2,"Numbers for placing a microphone (computed 2026-12-14)"],
+   [180,2,"Choosing"]
+  ]},
+  {"file":
+   "continuity.md",
+   "hash":"789af99489",
+   "tags":[
+   "shots","stills","sheet","scene","shoot","screens","breaks","product"
+  ],"sections":[
+   [1,1,"Continuity: the sheet and the method"],
+   [19,2,"What must stay the same, and what the sheet tracks"],
+   [45,2,"The method on a shoot"],
+   [73,2,"Continuity rules a senior applies"],
+   [92,2,"For a sequence of generated shots"],
+   [127,2,"The sheet as a template (one shot)"],
+   [142,2,"Failure modes"],
+   [155,2,"Worked mini-example (Daleel Home Care, a two-day servic…"],
+   [167,2,"Choosing"]
+  ]},
+  {"file":
+   "decision-frameworks.md",
+   "hash":"a37f5816b4",
+   "tags":[
+   "hook","second","first","beats","viewer","problem","questions",
+   "length"
+  ],"sections":[
+   [1,1,"Decision frameworks: hook, narrative, retention"],
+   [17,2,"Framework 1: what makes a good hook"],
+   [73,3,"When a gap hook is wrong"],
+   [89,3,"Tie-break between two hooks"],
+   [109,2,"Framework 2: what makes a strong narrative"],
+   [182,3,"Choosing between two shapes for one brief"],
+   [209,2,"Framework 3: what keeps a viewer watching"],
+   [270,2,"When a framework says no"]
+  ]},
+  {"file":
+   "editing.md",
+   "hash":"3122cc0725",
+   "tags":[
+   "editing","video-editing","list","shoot","hand","check","frame",
+   "phone"
+  ],"sections":[
+   [1,1,"Editing: what a shoot planner needs"],
+   [14,2,"What the shoot must hand to the edit"],
+   [37,2,"Edit decision list"],
+   [45,2,"Review checklist (internal)"],
+   [53,2,"Choosing"]
+  ]},
+  {"file":
+   "finding-the-idea.md",
+   "hash":"dbeed4a15c",
+   "tags":[
+   "claim","fails","methods","works","idea","client","example","viewer"
+  ],"sections":[
+   [1,1,"Finding the idea: from a claim to something a viewer se…"],
+   [15,2,"Gate 0: should this be a video at all?"],
+   [41,2,"The methods"],
+   [47,3,"1. The demonstration"],
+   [59,3,"2. The visible proof, with a date or a number in frame"],
+   [72,3,"3. The comparison"],
+   [83,3,"4. The consequence"],
+   [96,3,"5. The ritual or process"],
+   [107,3,"6. The exaggeration that stays true"],
+   [119,3,"7. The customer's own words"],
+   [136,3,"8. The reversal"],
+   [148,3,"9. The product's own sound"],
+   [161,2,"Choosing the method"],
+   [173,2,"Judging two candidate ideas against each other"],
+   [194,2,"Worked example: Rimal Roastery, a freshness idea"],
+   [214,2,"Failure modes"]
+  ]},
+  {"file":
+   "format-methods-campaigns.md",
+   "hash":"befd44567e",
+   "tags":[
+   "agent","person","products","steps","list","colour","still","claims"
+  ],"sections":[
+   [1,1,"Format methods: products, campaigns, property and fashi…"],
+   [19,2,"Product advertisement"],
+   [42,2,"Product explainer"],
+   [59,2,"Motion-graphics explainer"],
+   [82,2,"Photography campaign"],
+   [107,2,"Property media"],
+   [133,2,"Fashion or jewellery media"],
+   [158,2,"Software walkthrough, carousel, short-form social"],
+   [169,2,"Choosing a treatment"]
+  ]},
+  {"file":
+   "format-methods-stories.md",
+   "hash":"aee14bff12",
+   "tags":[
+   "person","agent","steps","customer","list","stories","transcript",
+   "captions"
+  ],"sections":[
+   [1,1,"Format methods: stories, people and events"],
+   [22,2,"Brand film"],
+   [43,2,"Founder or company story"],
+   [64,2,"Customer testimonial: consent and honesty first"],
+   [98,2,"Tutorial or training"],
+   [116,2,"Interview or podcast"],
+   [137,2,"Event coverage"],
+   [159,2,"Corporate communication"],
+   [178,2,"Choosing"]
+  ]},
+  {"file":
+   "formats-and-trends.md",
+   "hash":"a8afb84a74",
+   "tags":[
+   "trends","formats","good","date","sectors","weeks","check","judgment"
+  ],"sections":[
+   [1,1,"Formats and trends"],
+   [14,2,"Formats in use and what each is good for"],
+   [59,3,"Techniques that work across formats"],
+   [81,2,"How to watch trends each month (public places)"],
+   [154,2,"The test: does a trend fit this brand and sector in the…"],
+   [188,2,"When to leave a trend alone"],
+   [207,2,"How long advice stays fresh"],
+   [224,2,"Worked mini-example (fictional: Rimal Roastery, monthly…"]
+  ]},
+  {"file":
+   "framing-composition.md",
+   "hash":"142ecba059",
+   "tags":[
+   "frame","person","subject","shot","judgment","wide","phone","close"
+  ],"sections":[
+   [1,1,"Cinematography: framing and composition"],
+   [18,2,"What the agent does and what a person does"],
+   [27,2,"Shot sizes and what each is for"],
+   [56,2,"Headroom, lead room, eyelines"],
+   [84,2,"Thirds, and when to break them"],
+   [101,2,"Depth, layers, leading lines"],
+   [117,2,"Vertical, horizontal, and framing once for two shapes"],
+   [151,2,"Cuts, screen direction and shooting for the edit"],
+   [179,2,"Arabic and right-to-left"],
+   [197,2,"Subject recipes: the two or three compositions that work"],
+   [199,3,"Product"],
+   [212,3,"Food"],
+   [224,3,"Interior"],
+   [235,3,"People (staff, founder, customer with consent)"],
+   [248,2,"Common faults and fixes"],
+   [268,2,"Worked mini-example (fictional: Rimal Roastery, 20 seco…"],
+   [281,2,"Choosing"]
+  ]},
+  {"file":
+   "light-numbers.md",
+   "hash":"36a63e006a",
+   "tags":[
+   "light","stops","degrees","brightness","distance","month","never",
+   "height"
+  ],"sections":[
+   [1,1,"Light: numbers for planning"]
+  ]},
+  {"file":
+   "light.md",
+   "hash":"17e9ab85ad",
+   "tags":[
+   "light","face","white","lamp","window","side","judgment","phone"
+  ],"sections":[
+   [1,1,"Cinematography: light"],
+   [14,2,"The four properties of light, in plain terms"],
+   [42,2,"Three-point light and the small-business version"],
+   [70,2,"Exposure for the skin tones of the region"],
+   [104,2,"Mixed light"],
+   [120,2,"Reflective products and glass"],
+   [144,2,"Night, interiors and the UAE's light"],
+   [177,2,"What to ask a client to do with a phone and a window"],
+   [196,2,"Failure modes and what to check first"],
+   [209,2,"More tools a senior reaches for"],
+   [231,2,"Worked mini-example (Sahaab Skin Clinic, a 25 second cl…"],
+   [243,2,"Choosing"]
+  ]},
+  {"file":
+   "live.md",
+   "hash":"7b825158e7",
+   "tags":[
+   "live","stream","rules","client","audio","chat","action","call"
+  ],"sections":[
+   [1,1,"Live video"],
+   [9,2,"Decide whether to go live"],
+   [16,2,"Plan"],
+   [43,2,"Platform rules to check"],
+   [58,2,"Live content rules"],
+   [70,2,"Failure modes"]
+  ]},
+  {"file":
+   "music-and-sound.md",
+   "hash":"246ae5a1f5",
+   "tags":[
+   "music","licence","sound","track","library","cleared","video",
+   "account"
+  ],"sections":[
+   [1,1,"Music and sound"],
+   [8,2,"What a business account may use"],
+   [39,2,"Decision rules"],
+   [55,2,"Voice-over"],
+   [67,2,"Mixing"],
+   [72,2,"Live audio"],
+   [77,2,"Why bother with sound"],
+   [83,2,"Failure modes"],
+   [95,2,"Choosing"]
+  ]},
+  {"file":
+   "performance-creative.md",
+   "hash":"aef8b1feb8",
+   "tags":[
+   "concepts","shooting","creative","hook","judgment","testing","batch",
+   "read"
+  ],"sections":[
+   [1,1,"Performance creative: the production side"],
+   [13,2,"What the platform asks for"],
+   [36,2,"The unit of planning is the concept"],
+   [51,2,"The concept matrix"],
+   [74,2,"Sizing a batch"],
+   [102,2,"The modular shoot"],
+   [128,2,"Generated variants"],
+   [141,2,"Creative analytics: reading by concept"],
+   [171,2,"Fatigue is per concept"],
+   [191,2,"From readings to the next batch"],
+   [204,2,"Failure modes"],
+   [216,2,"Effort"],
+   [221,2,"Choosing"]
+  ]},
+  {"file":
+   "performance-rights-and-screens.md",
+   "hash":"2cea0434fa",
+   "tags":[
+   "post","creator","code","arabic","read","creator's","brand","concept"
+  ],"sections":[
+   [1,1,"Authorisation, Arabic-first variants and screens"],
+   [10,2,"Promoting a creator's post: the two routes"],
+   [17,3,"Meta partnership ads"],
+   [43,3,"TikTok Spark Ads"],
+   [60,3,"Authorisation record (one line per post)"],
+   [70,3,"Before the post runs as an ad"],
+   [84,2,"Arabic-first variants"],
+   [123,2,"Cut-downs for connected TV and other screens"],
+   [161,2,"Choosing"]
+  ]},
+  {"file":
+   "permits-and-consent.md",
+   "hash":"58c639d630",
+   "tags":[
+   "permits","compliance","consent","shoot","drone","file","forms",
+   "approval"
+  ],"sections":[
+   [1,1,"Permits, consent and drones"],
+   [9,2,"Where the rules are"],
+   [23,2,"Who does what"],
+   [33,2,"Permit table (one row per shoot)"],
+   [69,2,"Drones"],
+   [80,2,"People: signed consent forms"],
+   [101,2,"Property, brands and works"],
+   [108,2,"Promoting on social media"],
+   [118,2,"Failure modes"],
+   [126,2,"Choosing"]
+  ]},
+  {"file":
+   "phone-shooting.md",
+   "hash":"a2d11746f2",
+   "tags":[
+   "judgment","phone","edit","films","focus","person","subject","camera"
+  ],"sections":[
+   [1,1,"Shooting on a phone"],
+   [7,2,"Brief to the person filming"],
+   [32,2,"Framing"],
+   [43,2,"Light"],
+   [52,2,"Sound"],
+   [64,2,"Stability"],
+   [71,2,"Judging footage the agent receives"],
+   [80,2,"Failure modes"],
+   [88,2,"Choosing"]
+  ]},
+  {"file":
+   "photography.md",
+   "hash":"8bdc6b145b",
+   "tags":[
+   "light","shoot","judgment","products","colour","consent","food",
+   "skill"
+  ],"sections":[
+   [1,1,"Photography direction by subject"],
+   [9,2,"Every shoot"],
+   [30,2,"By subject"],
+   [69,2,"Selection and retouching"],
+   [80,2,"Failure modes"],
+   [91,2,"Choosing"]
+  ]},
+  {"file":
+   "plan-scoring.md",
+   "hash":"184caf5c25",
+   "tags":[
+   "line","cost","plan","frame","returned","change","client","gates"
+  ],"sections":[
+   [1,1,"Scoring a plan before money is spent"],
+   [22,2,"Gate 0: should this be a video at all?"],
+   [31,2,"The sheet"],
+   [35,3,"1. The hook"],
+   [47,3,"2. The story"],
+   [59,3,"3. Clarity of the one message"],
+   [69,3,"4. Fit to the brand"],
+   [81,3,"5. Fit to the platform and its viewer"],
+   [94,3,"6. Cost against return"],
+   [104,3,"7. What can go wrong on the day"],
+   [113,2,"The cost sum, from the client's own numbers"],
+   [124,2,"The gate: what lets a plan be shot or generated"],
+   [147,2,"What to change, by line"],
+   [161,2,"The note the agent writes"],
+   [174,2,"Worked example (Daleel Home Care)"],
+   [193,2,"Failure modes"]
+  ]},
+  {"file":
+   "preproduction.md",
+   "hash":"106730b6ca",
+   "tags":[
+   "script","call","location","shoots","shot","done","line","list"
+  ],"sections":[
+   [1,1,"Pre-production"],
+   [6,2,"Sequence"],
+   [35,2,"Decision rules"],
+   [51,2,"Templates in prose"],
+   [63,2,"Worked example (fictional: Daleel Home Care, 20 seconds)"],
+   [74,2,"Failure modes"],
+   [84,2,"Choosing"]
+  ]},
+  {"file":
+   "production-design.md",
+   "hash":"a773e02bc3",
+   "tags":[
+   "lighting","reflections","clean","production","still","background",
+   "check","black"
+  ],"sections":[
+   [1,1,"Production design, lighting looks and reflections"],
+   [15,2,"Lighting looks and the tools that make them"],
+   [49,2,"Locations and set dressing"],
+   [75,2,"Props"],
+   [86,2,"Wardrobe and grooming"],
+   [106,2,"Product cleanliness, orientation, labels, packaging and…"],
+   [135,2,"Reflections and glare: glass, metal, jewellery, screens…"],
+   [169,2,"The set-and-product checklist (the crew ticks, the agen…"],
+   [181,2,"Worked mini-example (Rimal Roastery, a low-key night po…"],
+   [193,2,"Choosing"]
+  ]},
+  {"file":
+   "programmatic-video.md",
+   "hash":"4d13fa2360",
+   "tags":[
+   "render","check","video","client","files","template","arabic","data"
+  ],"sections":[
+   [1,1,"Programmatic video"],
+   [8,2,"What can be automated end to end"],
+   [17,2,"Tooling options"],
+   [36,2,"Pipeline"],
+   [57,2,"Publishing by API"],
+   [71,2,"Decision rules"],
+   [81,2,"Worked example (fictional: Rimal Roastery)"],
+   [90,2,"Failure modes"],
+   [99,2,"Choosing"]
+  ]},
+  {"file":
+   "quality-checklist.md",
+   "hash":"03b8807f15",
+   "tags":[
+   "file","client","checked","approval","captions","claims","fails",
+   "line"
+  ],"sections":[
+   [1,1,"Quality checklist before sign-off"],
+   [7,2,"A. Idea and hook"],
+   [17,2,"B. Picture and sound"],
+   [28,2,"C. Text and captions"],
+   [38,2,"D. Claims and compliance"],
+   [50,2,"E. Rights and consent"],
+   [64,2,"F. AI and disclosure"],
+   [72,2,"G. Publishing"],
+   [85,2,"Result"],
+   [92,2,"Choosing"]
+  ]},
+  {"file":
+   "repurposing.md",
+   "hash":"b53c7d5244",
+   "tags":[
+   "clip","video","hook","posts","caption","check","line","point"
+  ],"sections":[
+   [1,1,"Repurposing long video into short"],
+   [6,2,"Steps"],
+   [27,2,"Decision rules"],
+   [39,2,"Other repurposing"],
+   [48,2,"Tools"],
+   [55,2,"Failure modes"],
+   [64,2,"Choosing"]
+  ]},
+  {"file":
+   "script-formats.md",
+   "hash":"f4b8d97e28",
+   "tags":[
+   "example","steps","fits","action","first","scene","date","line"
+  ],"sections":[
+   [1,1,"Script formats, each with a filled short example"],
+   [20,2,"How to choose the format"],
+   [29,2,"1. Voice-over"],
+   [41,2,"2. Presenter or talking-head"],
+   [53,2,"3. Interview: questions and follow-ups"],
+   [71,2,"4. Documentary narration"],
+   [84,2,"5. Product demonstration"],
+   [95,2,"6. Advertisement"],
+   [108,2,"7. Explainer"],
+   [121,2,"8. Scene by scene"],
+   [133,2,"9. Dialogue and character"],
+   [148,2,"10. Tutorial"],
+   [161,2,"11. Short social"],
+   [172,2,"12. Silent or music-only"],
+   [185,2,"Failure modes"]
+  ]},
+  {"file":
+   "software-demos.md",
+   "hash":"6809f61490",
+   "tags":[
+   "screen","real","product","frame","labels","steps","customer",
+   "feature"
+  ],"sections":[
+   [1,1,"Filming software and product demonstrations"],
+   [19,2,"Who does what"],
+   [32,2,"The ten disciplines"],
+   [34,3,"1. Clean, current screens at a suitable size"],
+   [46,3,"2. Learn the real workflow before scripting"],
+   [57,3,"3. Realistic demo data, and no real customer data"],
+   [71,3,"4. Labels, figures and actions exact"],
+   [83,3,"5. Hide secrets, personal data, tokens, e-mail addresse…"],
+   [105,3,"6. Cursor movement and readable zoom"],
+   [118,3,"7. Rebuild or animate a screen only when it stays true"],
+   [130,3,"8. Callouts, highlights and device frames without misre…"],
+   [142,3,"9. Check the version and that the feature exists on the…"],
+   [154,3,"10. Coordinate screen changes with the narration"],
+   [169,2,"The capture plan the agent writes"],
+   [181,2,"Worked mini-example (Rimal Roastery, subscription walkt…"],
+   [196,2,"Failure modes"],
+   [205,2,"Choosing"]
+  ]},
+  {"file":
+   "sources.md",
+   "hash":"e3fa441c50",
+   "tags":[
+   "supports","published","https","publisher","retrieved","tier","title",
+   "help"
+  ],"sections":[
+   [1,1,"Sources"],
+   [3,2,"S1"],
+   [12,2,"S2"],
+   [21,2,"S3"],
+   [30,2,"S4"],
+   [39,2,"S5"],
+   [48,2,"S6"],
+   [57,2,"S7"],
+   [66,2,"S8"],
+   [75,2,"S9"],
+   [84,2,"S10"],
+   [93,2,"S11"],
+   [102,2,"S12"],
+   [111,2,"S13"],
+   [120,2,"S14"],
+   [129,2,"S15"],
+   [138,2,"S16"],
+   [147,2,"S17"],
+   [156,2,"S18"],
+   [165,2,"S19"],
+   [174,2,"S20"],
+   [183,2,"S21"],
+   [192,2,"S22"],
+   [201,2,"S23"],
+   [210,2,"S24"],
+   [219,2,"S25"],
+   [228,2,"S26"],
+   [237,2,"S27"],
+   [246,2,"S28"],
+   [255,2,"S29"],
+   [264,2,"S30"],
+   [273,2,"S31"],
+   [282,2,"S32"],
+   [291,2,"S33"],
+   [300,2,"S34"],
+   [309,2,"S35"],
+   [318,2,"S36"],
+   [327,2,"S37"],
+   [336,2,"S38"],
+   [345,2,"S39"],
+   [354,2,"S40"],
+   [363,2,"S41"],
+   [372,2,"S42"],
+   [381,2,"S43"],
+   [390,2,"S44"],
+   [399,2,"S45"],
+   [408,2,"S46"],
+   [417,2,"S47"],
+   [427,2,"S48"],
+   [436,2,"S49"],
+   [445,2,"S50"],
+   [454,2,"S51"],
+   [463,2,"S52"],
+   [472,2,"S53"],
+   [481,2,"S54"],
+   [490,2,"S55"],
+   [499,2,"S56"],
+   [508,2,"S4001"],
+   [519,2,"S4002"],
+   [529,2,"S4003"],
+   [539,2,"S4004"],
+   [550,2,"S4005"],
+   [560,2,"S13927"],
+   [570,2,"S13928"],
+   [579,2,"S13925"],
+   [589,2,"S13929"],
+   [598,2,"S13930"]
+  ]},
+  {"file":
+   "story-craft.md",
+   "hash":"b39914ac58",
+   "tags":[
+   "frame","viewer","line","pay-off","date","reveal","stakes","story"
+  ],"sections":[
+   [1,1,"Story craft for picture: tension, stakes, set-up and pa…"],
+   [17,2,"Method: put each element in a storyboard field"],
+   [23,2,"Tension and stakes"],
+   [40,2,"Character, point of view and motivation"],
+   [60,2,"Transformation (what changes)"],
+   [73,2,"Set-up and pay-off, callbacks and reveals"],
+   [94,2,"Progressive disclosure"],
+   [108,2,"Emotional pacing and contrast"],
+   [122,2,"Visual storytelling without narration"],
+   [140,2,"The check the agent runs on a storyboard"],
+   [156,2,"Worked mini-example (Daleel Home Care, 25 s, before sum…"],
+   [171,2,"Failure modes"],
+   [180,2,"Choosing"]
+  ]},
+  {"file":
+   "storyboards-and-shot-lists.md",
+   "hash":"3fb28dc776",
+   "tags":[
+   "frame","shot","light","seconds","words","order","lines","sound"
+  ],"sections":[
+   [1,1,"Storyboards and shot lists"],
+   [17,2,"Two documents, two orders"],
+   [26,2,"Storyboard format (text frames)"],
+   [85,3,"Frame template for Arabic and right-to-left"],
+   [100,3,"Motion graphics and animated text"],
+   [115,2,"Shot list format (ordered for the shoot)"],
+   [137,2,"From a script to both documents"],
+   [159,2,"Bilingual pieces: one cut or two"],
+   [174,2,"Coverage that saves an edit"],
+   [202,2,"When the location is too loud to record speech"],
+   [214,2,"A generated piece from one photograph"],
+   [235,2,"Filled example (Rimal Roastery, 20 s, English with Arab…"],
+   [278,2,"Failure modes"],
+   [291,2,"Choosing"]
+  ]},
+  {"file":
+   "structure.md",
+   "hash":"a50cb77808",
+   "tags":[
+   "hook","second","first","action","video","line","pay-off","beats"
+  ],"sections":[
+   [1,1,"Short-form structure: hook, hold, pay-off"],
+   [12,2,"The hook window"],
+   [21,2,"The three beats"],
+   [36,2,"Hook types to choose from"],
+   [54,2,"Rules the agent applies"],
+   [71,2,"Reading a retention curve"],
+   [98,2,"Worked mini-example (fictional: Rimal Roastery)"],
+   [109,2,"Failure modes"],
+   [121,2,"Choosing"]
+  ]},
+  {"file":
+   "talking-head.md",
+   "hash":"2c9a0f63cc",
+   "tags":[
+   "person","check","captions","language","speaks","dates","expert",
+   "points"
+  ],"sections":[
+   [1,1,"Talking head and founder-led video"],
+   [7,2,"Choose the format"],
+   [16,2,"Prepare the person"],
+   [32,2,"Direct the take"],
+   [45,2,"Fix common problems"],
+   [55,2,"Founder-led rules for the UAE"],
+   [67,2,"Worked mini-example (fictional: Tharwa Advisory)"],
+   [76,2,"Checks before sign-off"]
+  ]},
+  {"file":
+   "ugc-and-rights.md",
+   "hash":"aa6c620c4e",
+   "tags":[
+   "creator","rights","permit","client","content","posted","briefing",
+   "judgment"
+  ],"sections":[
+   [1,1,"Creator-made and customer-made content"],
+   [8,2,"Three kinds of content"],
+   [17,2,"Brief a creator"],
+   [51,2,"Reuse a customer's content"],
+   [64,2,"Rights in plain terms"],
+   [76,2,"Decision points"],
+   [89,2,"Failure modes"],
+   [96,2,"Choosing"]
+  ]},
+  {"file":
+   "worked-decisions.md",
+   "hash":"592478be91",
+   "tags":[
+   "video","light","second","choice","shoot","options","senior",
+   "situation"
+  ],"sections":[
+   [1,1,"Ten worked decisions"],
+   [20,2,"1. Choosing among three hooks (Rimal Roastery, 20 s Ree…"],
+   [42,2,"2. Frame once for two shapes (Daleel Home Care, website…"],
+   [61,2,"3. Window or light kit, with the sum (Rimal Roastery)"],
+   [85,2,"4. Not a video: the answer is a WhatsApp card (Daleel H…"],
+   [104,2,"5. Locked, gimbal or handheld (Daleel Home Care, home t…"],
+   [121,2,"6. Frame rate and shutter for a pour (Rimal Roastery)"],
+   [145,2,"7. Generate or shoot, from one photograph (Rimal Roaste…"],
+   [166,2,"8. A trend with an uncleared sound (Rimal Roastery)"],
+   [184,2,"9. Not a video: the complaint (Daleel Home Care)"],
+   [202,2,"10. One cut or two for an English and Arabic audience (…"],
+   [227,2,"What the ten have in common"]
+  ]}
+ ]}
+]}

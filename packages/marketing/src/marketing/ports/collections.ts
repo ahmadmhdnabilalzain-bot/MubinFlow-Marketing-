@@ -52,7 +52,8 @@ import {
   MarketingClientNumberRow, MarketingClientFile, MarketingJob,
   MarketingJobEvent, MarketingStepRecord, MarketingJobReview,
   MarketingJobTest, MarketingOrderFile, marketingJobEventKey,
-  marketingStepRecordKey,
+  marketingStepRecordKey, MarketingJobHosting, MarketingAdjustmentRound,
+  MarketingFinalApproval, MarketingLiveCheck, marketingRoundKey,
 } from "@payroll/contract";
 import { MarketingGateRecord } from "../services/gate-record";
 import { MarketingPlanShown } from "../services/plan-shown";
@@ -217,6 +218,14 @@ export const MARKETING_COLLECTIONS = {
   "order-file": def(MarketingOrderFile,
     (r) => `${r.jobNumber}/v${r.version}`, true),
   "job-test": def(MarketingJobTest, (r) => `${r.jobNumber}/${r.id}`, true),
+  // Hosting, adjustment rounds, the final approval and the live check
+  // of a website job (LEDGER 4lo).
+  "job-hosting": def(MarketingJobHosting, (r) => r.jobNumber),
+  "job-adjustment": def(MarketingAdjustmentRound, marketingRoundKey),
+  "job-approval": def(MarketingFinalApproval,
+    (r) => `${r.jobNumber}/v${r.version}`, true),
+  "job-live-check": def(MarketingLiveCheck,
+    (r) => `${r.jobNumber}/${r.at}`, true),
 } as const;
 
 /** The name of a collection. */

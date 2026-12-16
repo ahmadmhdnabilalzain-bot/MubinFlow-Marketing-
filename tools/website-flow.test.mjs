@@ -50,7 +50,8 @@ test('every website artifact names a producer and a sign-off', () => {
 
 test('the steps force the order: each needs the one before', () => {
   const needs = (id) => life[id].needs.map((n) => n.artifact);
-  assert.ok(needs('website-concept').includes('website-brief'));
+  assert.ok(needs('website-concept').includes('assessment-website'));
+  assert.ok(!needs('website-concept').includes('creative-direction'));
   assert.ok(needs('website-copy').includes('website-concept'));
   assert.ok(needs('website-concept-pictures').includes('website-concept'));
   assert.ok(needs('website-visuals').includes('website-concept-pictures'));
@@ -237,12 +238,12 @@ test('fewer than five concepts, or shared ones, are refused', () => {
   assert.deepEqual(conceptProblems(twin), ['concept c3: headline is shared']);
 });
 
-const FULL = [...CHAIN, 'website-concept'];
-const CITED_ALL = ['marketing-strategy', 'brand-guidelines', 'website-brief',
+const FULL = [...CHAIN, 'brand-guidelines', 'website-concept'];
+const CITED_ALL = ['client-brief', 'assessment-website',
   'product-screen-inventory'].map((source) => ({ source }));
 
 test('the flow tool refuses a step out of sequence', () => {
-  const order = { signed: CHAIN };
+  const order = { signed: [...CHAIN, 'brand-guidelines'] };
   const set = { artifact: 'website-visuals', role: 'generation-specialist',
     kind: 'make' };
   assert.deepEqual(refusals(order, set, undefined,
@@ -282,10 +283,10 @@ test('no concept and no picture without the signed chain, ours too', () => {
   }
   const rec = { artifact: 'website-concept', role: 'creative-director',
     kind: 'make' };
-  const bad = refusals({ signed: CHAIN.slice(0, 5) }, rec, undefined, [],
+  const bad = refusals({ signed: CHAIN.slice(0, 1) }, rec, undefined, [],
     'creative-director');
   assert.deepEqual(bad, ['website-concept: the signed chain lacks '
-    + 'website-brief']);
+    + 'assessment-website']);
 });
 
 const W = ['amber', 'birch', 'cedar', 'dune', 'ember', 'fjord', 'glade',
@@ -390,13 +391,13 @@ test('our own site shows the suite as the site has it', () => {
     /covers a single product/);
 });
 
-test('the concept cites strategy, brand, brief and screens', () => {
+test('the concept cites the brief, the study and the screens', () => {
   const src = (...s) => ({ sourcesRead: s.map((source) => ({ source })) });
-  assert.deepEqual(citeProblems(src('marketing-strategy',
-    'brand-guidelines', 'website-brief', 'product-screen-inventory')), []);
-  assert.equal(citeProblems(src()).length, 4);
-  assert.deepEqual(citeProblems(src('marketing-strategy',
-    'brand-guidelines', 'website-brief')), ['website-concept: it does not '
+  assert.deepEqual(citeProblems(src('client-brief',
+    'assessment-website', 'product-screen-inventory')), []);
+  assert.equal(citeProblems(src()).length, 3);
+  assert.deepEqual(citeProblems(src('client-brief',
+    'assessment-website')), ['website-concept: it does not '
     + 'cite product-screen-inventory']);
 });
 
