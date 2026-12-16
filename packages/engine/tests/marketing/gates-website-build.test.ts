@@ -13,7 +13,8 @@ const have = (over: Partial<MarketingHave> = {}): MarketingHave[] =>
     status: "signed-off" as const, clientApproved: true,
     period: "2026-12", ...(n.artifact === "website-brief" ? over : {}) }));
 const ask = (h: MarketingHave[]) => marketingCanStart("website-build", h,
-  { scope: SCOPE, period: "2026-12", conditions: [] });
+  { scope: SCOPE, period: "2026-12", conditions: [],
+    paid: true });
 
 describe("website-build needs the client's approved website brief", () => {
   it("starts when the brief is signed off and approved", () => {

@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"276a6b850a",
+   "hash":"26a425975f",
    "tags":[
    "frameworks","reads","playbooks","briefs","client","creative","review",
    "signing"
@@ -368,6 +368,22 @@
    [14,2,"Budget"],
    [21,2,"Questions for the client"],
    [29,2,"Routes, with formats and reasons"]
+  ]},
+  {"file":
+   "najma-council-record.md",
+   "hash":"de8f184d85",
+   "tags":[
+   "claude-second","gemini-lead","claude-lead","seconds","vendor",
+   "anthropic","bright-day","calm-room"
+  ],"sections":[
+   [1,1,"Council record (council-record)"],
+   [11,2,"Members"],
+   [18,2,"Round 1 notes"],
+   [25,2,"Drafts"],
+   [34,2,"The five"],
+   [37,2,"Timing"],
+   [43,2,"Open items"],
+   [48,2,"Hand-off"]
   ]},
   {"file":
    "qahwa-hadi-website-concept.md",
@@ -2465,6 +2481,15 @@
    "arabic"
   ],"sections":[
    [1,1,"Template: brand-guidelines"]
+  ]},
+  {"file":
+   "council-record.md",
+   "hash":"096ffc1ee2",
+   "tags":[
+   "draft","concept","council","five","vendors","least","members",
+   "record"
+  ],"sections":[
+   [1,1,"Template: council-record"]
   ]},
   {"file":
    "creative-brief.md",

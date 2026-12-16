@@ -2,6 +2,18 @@
 
 Part 8 of 9.
 
+#### `client-update`
+Service: always. Cadence: weekly.
+Client approval: none. Release: yes, by show.
+Screen: shown to the client.
+Needs: status-report, performance-report.
+
+#### `escalation`
+Service: always. Cadence: on-event.
+Client approval: none. Release: no.
+Screen: none.
+Needs: none.
+
 #### `sop`
 Service: always. Cadence: on-event.
 Client approval: none. Release: no.
@@ -205,13 +217,25 @@ Needs: assessment-website, client-brief, marketing-strategy.
 Service: website. Cadence: once.
 Client approval: always. Release: yes, by person.
 Screen: queue, with the action it feeds.
-Needs: client-brief, assessment-website.
+Needs: client-brief, council-record, assessment-website (site-is-upgrade).
+
+#### `council-record`
+Service: website. Cadence: once.
+Client approval: none. Release: no.
+Screen: none.
+Needs: client-brief, assessment-website (site-is-upgrade).
 
 #### `website-concept-pictures`
 Service: website. Cadence: once.
 Client approval: none. Release: no.
 Screen: none.
 Needs: website-concept, brand-guidelines.
+
+#### `website-motion-choice`
+Service: website. Cadence: once.
+Client approval: always. Release: yes, by person.
+Screen: queue, with the action it feeds.
+Needs: website-concept-pictures.
 
 #### `website-copy`
 Service: website. Cadence: once.
@@ -235,14 +259,14 @@ Needs: website-visuals, website-copy.
 Service: website. Cadence: once.
 Client approval: none. Release: no.
 Screen: none.
-Needs: website-design.
+Needs: website-design, website-motion-choice.
 
 #### `website-build`
 Service: website. Cadence: once.
 Client approval: none. Release: no.
 Screen: none.
-Needs: website-copy, website-visuals, website-motion, measurement-plan,
-website-brief.
+Needs: website-copy, website-visuals, website-design, measurement-plan,
+website-brief, website-motion-choice, website-motion (motion-is-moving).
 
 #### `website-launch`
 Service: website. Cadence: once.
@@ -261,27 +285,3 @@ Service: agency-only. Cadence: on-event.
 Client approval: none. Release: no.
 Screen: not in the product.
 Needs: generation-plan, production-plan.
-
-#### `security-questionnaire-answers`
-Service: agency-only. Cadence: once.
-Client approval: always. Release: yes, by person.
-Screen: not in the product.
-Needs: none.
-
-#### `resource-confirmation`
-Service: agency-only. Cadence: once.
-Client approval: none. Release: no.
-Screen: not in the product.
-Needs: agency-recommendation, client-brief, access-checklist, onboarding-pack.
-
-#### `ops-review`
-Service: agency-only. Cadence: monthly.
-Client approval: none. Release: no.
-Screen: not in the product.
-Needs: task-log, status-report.
-
-#### `agency-scorecard`
-Service: agency-only. Cadence: monthly.
-Client approval: none. Release: no.
-Screen: not in the product.
-Needs: client-report, ops-review.

@@ -280,7 +280,7 @@
           "reviewers": [],
           "needs": [
             "client-brief (signed-off)",
-            "assessment-website (signed-off)"
+            "council-record (signed-off)"
           ],
           "clientApproval": "always",
           "release": true
@@ -679,7 +679,8 @@
             "creative-director"
           ],
           "needs": [
-            "website-design (signed-off)"
+            "website-design (signed-off)",
+            "website-motion-choice (signed-off)"
           ],
           "clientApproval": "none",
           "release": false
@@ -735,9 +736,10 @@
           "needs": [
             "website-copy (signed-off)",
             "website-visuals (signed-off)",
-            "website-motion (signed-off)",
+            "website-design (signed-off)",
             "measurement-plan (signed-off)",
-            "website-brief (signed-off)"
+            "website-brief (signed-off)",
+            "website-motion-choice (signed-off)"
           ],
           "clientApproval": "none",
           "release": false

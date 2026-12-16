@@ -227,6 +227,7 @@ Templates, examples, checklists:
 - [Wadi Home crisis](examples/wadi-home-crisis.md): a day of clock;
   [Tharwa brief](examples/tharwa-creative-brief.md): a B2B brief.
 - [t](templates/website-concept.md) [e](examples/qahwa-hadi-website-concept.md)
+- [t](templates/council-record.md) [e](examples/najma-council-record.md)
 - [Pre-handoff](checklists/pre-handoff.md): read before sending an artifact.
 - [Sign-off](checklists/signoff-review.md): read before approving work;
   [sign assessments](checklists/sign-assessments.md) before signing.

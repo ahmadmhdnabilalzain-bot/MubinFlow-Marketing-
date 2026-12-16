@@ -6406,3 +6406,17 @@ The owner's words are in
   judges against the scenario, and the hosting step covers "none
   yet" (the client buys the domain and host; we give the steps).
   Each case has a test and a live run.
+
+### 4lt. Payment is by order, so each order shows its margin (owner, 16 Dec)
+
+- **Owner**: payment should be by order, so that we always know the
+  exact margin we made.
+- **Found by the lead**: the engine's pay gate knows a paid month per
+  client (4ez), and the margin report (`agency-margin.ts`) is per
+  piece and per client, not per order.
+- **Decided by the lead**: every sale is an order with its own id,
+  price and payment; a monthly plan is one order per month. The pay
+  gate asks "is this order paid", and every cost entry and metered
+  call (4la) carries its order id, so the margin is shown per order:
+  price, each cost line, margin and per cent. A cost with no order is
+  shown as unassigned, never hidden.

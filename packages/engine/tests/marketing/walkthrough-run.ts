@@ -26,14 +26,15 @@ function opened(c: Ctx): boolean {
   });
   return marketingCanStart(c.item.id, have, {
     version: c.item.version, conditions: CONDITIONS, scope: FULL_SCOPE,
-    period: PERIOD }).ok;
+    period: PERIOD, paid: true }).ok;
 }
 
 function stepsAccepted(c: Ctx, doc: Doc): void {
   const have = haveOf([...c.w.docs.filter((d) => d !== doc), doc]);
   const answer = marketingNextSteps(have, { major: c.s.major,
     conditions: CONDITIONS, scope: FULL_SCOPE, period: PERIOD,
-    client: c.s.client, level: c.s.level, today: dayOf(c.w.day + 1) });
+    client: c.s.client, level: c.s.level, today: dayOf(c.w.day + 1),
+    paid: true });
   const steps = answer.ok ? answer.steps : [];
   const date = dayOf(c.w.day + 1);
   for (const st of steps) {

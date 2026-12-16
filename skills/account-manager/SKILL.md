@@ -241,10 +241,10 @@ Checklists, context:
   page goes to the client; no internal costs.
 - [UAE considerations](uae.md): read for culture, calendar, payment customs.
 - [Tools](tools.md): read when using the CRM or project tool.
-- [Zernio](../zernio/SKILL.md): read when a client asks what access we
-  hold on its accounts, or what scheduling costs.
+- [Zernio](../zernio/SKILL.md): read when asked what access we hold.
 - [Gulf craft, growth, money](g8-index.md): [files](library/g8/index.md).
 - [Crisis desk, capacity, workspace](library/m11/index.md): read for a
   crisis clock, a date promise, a client space, report or scope choice.
 - [Sources](sources.md): read to check where a fact comes from.
 - Website: [t](templates/website-brief.md) [e](examples/najma-website-brief.md)
+- Motion: [t](templates/website-motion-choice.md) [e](examples/motion-choice.md)

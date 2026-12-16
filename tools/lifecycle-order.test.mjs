@@ -61,16 +61,21 @@ test('4ib: the launch needs the build, the check, the usage report, and the '
 test('4kp: concept, then prompt and picture, then the set, then motion, '
   + 'then the build', () => {
   const at = (id) => steps.indexOf(id);
-  const chain = ['website-concept', 'website-concept-pictures',
-    'website-visuals', 'website-design', 'website-motion', 'website-build'];
+  const chain = ['council-record', 'website-concept',
+    'website-concept-pictures', 'website-visuals', 'website-design',
+    'website-motion', 'website-build'];
   chain.forEach((id, i) => {
     assert.ok(at(id) >= 0, `${id} is a step`);
     if (i) assert.ok(at(chain[i - 1]) < at(id), `${chain[i - 1]} < ${id}`);
   });
-  for (let i = 1; i < chain.length; i += 1) {
-    assert.ok(closure(chain[i]).has(chain[i - 1]),
-      `${chain[i]} cannot start before ${chain[i - 1]} is signed off`);
+  // Motion is conditional (4lo): the build needs the design and the
+  // client's choice, and the motion only when the choice is moving.
+  const hard = chain.filter((id) => id !== 'website-motion');
+  for (let i = 1; i < hard.length; i += 1) {
+    assert.ok(closure(hard[i]).has(hard[i - 1]),
+      `${hard[i]} cannot start before ${hard[i - 1]} is signed off`);
   }
+  assert.ok(closure('website-motion').has('website-design'));
 });
 
 test('4kp: every step needs only steps that come earlier in the record', () => {
@@ -109,7 +114,9 @@ test('4kq: animation concepts come after the pictures and the creative '
   }
   assert.ok(at('concepts') < at('previews') && at('previews') < at('checks')
     && at('checks') < at('choice') && at('choice') < at('apply'));
-  assert.ok(closure('website-build').has('website-motion'));
+  assert.ok(closure('website-build').has('website-motion-choice'));
+  assert.ok(life['website-build'].needsWhen.some((n) =>
+    n.artifact === 'website-motion' && n.whenId === 'motion-is-moving'));
 });
 
 test('4jq, 4jr: the picture mock-ups are made, and the client picks one, '

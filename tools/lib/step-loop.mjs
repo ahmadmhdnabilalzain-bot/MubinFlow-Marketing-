@@ -97,24 +97,31 @@ export function conceptProblems(concepts) {
   return [...out, ...distinctProblems(items)];
 }
 
-// The concept is written from the signed client brief and the website
-// study, before any route is fixed (LEDGER 4ll, 4lm): no creative-direction.
-// Strategy and brand are inputs when present, never required.
-export const CHAIN = ['client-brief', 'assessment-website'];
+// The concept is written from the signed intake and the council's record
+// (LEDGER 4lm), with the website study too when the job upgrades a site
+// (LEDGER 4ls). Strategy, brand and brief are cited when they exist, never
+// required. Each input that is signed is cited.
+export const CHAIN = ['client-brief', 'council-record'];
+export const UPGRADE_CHAIN = [...CHAIN, 'assessment-website'];
 export const CITED = ['client-brief', 'assessment-website',
+  'marketing-strategy', 'brand-guidelines', 'website-brief',
   'product-screen-inventory'];
 
 /** No concept and no picture without the signed chain, ours included. */
-export function chainProblems(step, signed) {
+export function chainProblems(step, signed, scenario = 'new') {
   const have = new Set(signed);
-  return CHAIN.filter((c) => !have.has(c))
+  return (scenario === 'upgrade' ? UPGRADE_CHAIN : CHAIN)
+    .filter((c) => !have.has(c))
     .map((c) => `${step}: the signed chain lacks ${c}`);
 }
 
-/** A concept that cites none of the three, or only some, is refused. */
-export function citeProblems(body) {
+/** A concept cites each input that is signed, and is refused when it
+ * leaves one out. An input that does not exist is not asked for. With no
+ * list of what is signed, every input is asked for. */
+export function citeProblems(body, signed) {
   const have = new Set(list(body?.sourcesRead).map((r) => r.source));
-  return CITED.filter((c) => !have.has(c))
+  const there = signed ? new Set(signed) : null;
+  return CITED.filter((c) => (!there || there.has(c)) && !have.has(c))
     .map((c) => `website-concept: it does not cite ${c}`);
 }
 
@@ -231,12 +238,19 @@ export function conceptReviewProblems(body, job, awaiting = false) {
   return out;
 }
 
-/** The client's selection among the five pictures (LEDGER 4ld): a client
- * job only, and only once all five pictures exist. */
-export function pickProblems(pick, job, pictures) {
+/** The selection among the five pictures (LEDGER 4ld, 4lo): binding. The
+ * client picks on a client job and the owner on our own site, among the
+ * pictures the creative director let through, and only once all five
+ * pictures exist. */
+export function pickProblems(pick, job, pictures, shortlist) {
   const out = [];
-  if (job !== 'client') {
-    out.push('pick: only a client job has a client selection');
+  const who = job === 'client' ? 'client' : 'owner';
+  if (pick?.by?.role !== who) {
+    out.push(`pick: on ${job === 'client' ? 'a client job' : 'our own '
+      + 'site'} the ${who} picks`);
+  }
+  if (shortlist && !shortlist.includes(pick?.pick)) {
+    out.push('pick: it is not on the creative director\'s shortlist');
   }
   if (!(pictures >= CONCEPT_COUNT)) {
     out.push(`pick: the five pictures do not exist yet (${pictures ?? 0})`);

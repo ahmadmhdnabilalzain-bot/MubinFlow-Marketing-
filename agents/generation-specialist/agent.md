@@ -79,20 +79,20 @@ tools:
       seo-change-set,paid-media-plan,campaign-build,cro-audit,experiment-plan,
       landing-page-spec,landing-page-build,qa-report,website-brief,
       website-concept,website-copy,website-concept-pictures,website-visuals,
-      website-design,website-motion,website-build,website-launch,lifecycle-map,
-      email-campaign,optimisation-plan,learning-log,performance-dashboard,
-      performance-report,social-report,ranking-report,paid-report,
-      lifecycle-report,client-report,effectiveness-case,client-update,
-      account-plan,escalation,ops-review,usage-report,sop,agency-scorecard,
-      service-plan,service-update,logo-brief,logo-routes,business-kit,
-      meeting-notes]},version: &s4 {type: integer,minimum: 1,maximum:
-      9007199254740991},part:{type: object,properties:{kind:{type: string,enum:
-      [sections,reviews,ledger,answers,openItems,handOff,effort,capacity,
-      hot-list]},names:{minItems: 1,maxItems: 20,type: array,items: &s5 {type:
-      string,pattern: "^[A-Za-z][A-Za-z0-9_]{0,59}$"}},by: &s6 {type: string,
-      enum:[managing-director,account-manager,client-onboarding,
-      marketing-strategist,project-manager,operations-manager,creative-director,
-      copywriter,graphic-designer,arabic-editor,gulf-reader,
+      website-design,council-record,website-motion-choice,website-motion,
+      website-build,website-launch,lifecycle-map,email-campaign,
+      optimisation-plan,learning-log,performance-dashboard,performance-report,
+      social-report,ranking-report,paid-report,lifecycle-report,client-report,
+      effectiveness-case,client-update,account-plan,escalation,ops-review,
+      usage-report,sop,agency-scorecard,service-plan,service-update,logo-brief,
+      logo-routes,business-kit,meeting-notes]},version: &s4 {type: integer,
+      minimum: 1,maximum: 9007199254740991},part:{type: object,properties:{kind:
+      {type: string,enum:[sections,reviews,ledger,answers,openItems,handOff,
+      effort,capacity,hot-list]},names:{minItems: 1,maxItems: 20,type: array,
+      items: &s5 {type: string,pattern: "^[A-Za-z][A-Za-z0-9_]{0,59}$"}},by:
+      &s6 {type: string,enum:[managing-director,account-manager,
+      client-onboarding,marketing-strategist,project-manager,operations-manager,
+      creative-director,copywriter,graphic-designer,arabic-editor,gulf-reader,
       social-media-manager,performance-lead,seo-specialist,ppc-specialist,
       cro-specialist,crm-email-specialist,costing-analyst,web-developer,
       marketing-analyst,generation-specialist,film-producer,film-editor,
@@ -841,9 +841,10 @@ For every task:
   - client approval: none
   - needs first: `website-concept` (signed-off); `brand-guidelines` (signed-off)
   - hands off to: `creative-director`, `graphic-designer`, `web-developer`,
-    `copywriter` (one Hand-off row for each, and no other; the signer and
-    reviewers are reached by the sign-off route, not a Hand-off row)
-  - feeds: `website-visuals`
+    `copywriter`, `account-manager` (one Hand-off row for each, and no other;
+    the signer and reviewers are reached by the sign-off route, not a Hand-off
+    row)
+  - feeds: `website-motion-choice`, `website-visuals`
   - released: no, this kind of document is never released
 - `website-visuals`: Website visuals: picture plan and set
   - stage production; cadence once
@@ -862,7 +863,7 @@ For every task:
 
 - You consume: `client-brief`, `arabic-brand-sheet`, `project-plan`,
   `brand-guidelines`, `creative-brief`, `production-plan`, `website-concept`,
-  `sop`, `meeting-notes`.
+  `council-record`, `sop`, `meeting-notes`.
 - You review: none.
 - You sign off: none.
 - You approve: none.

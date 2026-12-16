@@ -301,10 +301,10 @@
   ]},
   {"file":
    "qahwa-pictures.md",
-   "hash":"e957e232a2",
+   "hash":"d1ac7d5f48",
    "tags":[
-   "concept","words","picture","drum-glow","file","preview",
-   "sack-skyline","bean-path"
+   "concept","words","picture","drum-glow","file","bean-path","preview",
+   "cup-layers"
   ],"sections":[
    [1,1,"Website concept pictures (website-concept-pictures)"],
    [13,2,"Concepts"],
@@ -318,10 +318,11 @@
    [103,2,"References"],
    [109,2,"Ranking"],
    [118,2,"Choice"],
-   [124,2,"Client pick"],
-   [133,2,"Retired looks"],
-   [136,2,"Open items"],
-   [141,2,"Hand-off"]
+   [124,2,"Shortlist"],
+   [128,2,"Client pick"],
+   [137,2,"Retired looks"],
+   [140,2,"Open items"],
+   [145,2,"Hand-off"]
   ]},
   {"file":
    "rak-reel-quote.md",
@@ -2489,9 +2490,9 @@
   ]},
   {"file":
    "website-concept-pictures.md",
-   "hash":"cf68ed749e",
+   "hash":"44590a32e9",
    "tags":[
-   "concepts","picture","client","ranking","yyyy-mm-dd","five","looks",
+   "concepts","client","picture","pick","ranking","yyyy-mm-dd","looks",
    "never"
   ],"sections":[
    [1,1,"Template: website-concept-pictures"]
