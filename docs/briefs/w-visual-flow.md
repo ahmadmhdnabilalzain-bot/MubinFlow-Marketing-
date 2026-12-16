@@ -85,6 +85,25 @@ the code, the data and the agents' knowledge enforce the new way.
   0.2 USD, the only spend allowed); the flow tool records it, and an
   out-of-order step is refused live. File the output and costs.
 
+## Remove what conflicts (owner: "make sure there are no conflicts,
+so old stuff get removed since the workflow changed")
+
+Sweep the whole repository (packs under `skills/`, `agents/`
+sources, `org/`, `docs/standards/`, `tools/`, evals) for every rule
+that contradicts the new workflow and remove or rewrite it, so only
+one way remains. Search at least for: "Blender" as the default
+route for website or hero pictures, "clay", "scene passes" as a
+picture layout, "the owner picks" or "client picks" a concept or a
+picture, concept counts other than five for a landing page, "no
+lettering" as a blanket rule, motion decided before pictures, and
+the old site-v3 live-scene route. Keep Blender where a real object
+must keep its exact shape (a client's product packshot), and say so.
+Update evals that test the old rule. List every removal and rewrite
+in the report with file and line, and add a check
+(`tools/visual-flow-conflicts.test.mjs`) that fails if the old rules
+come back (a short list of banned phrases in the packs and org
+files, with the allowed Blender exception).
+
 ## Out of scope
 
 `site-v3/`, `tools/gemini-review.mjs` (another worker is adding the
