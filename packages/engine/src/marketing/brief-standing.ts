@@ -88,14 +88,48 @@ export function marketingWhatWaits(field: string,
     .some((n) => marketingSameField(n, field)));
 }
 
+/** The fields the set-up screen already holds (`LEDGER.md` 4br). */
+export const MARKETING_SETUP_FIELDS: readonly string[] = [
+  "settings.offers", "settings.leads", "settings.focus",
+  "settings.messages", "settings.comments", "settings.considerArabic",
+];
+
+function valueAt(body: unknown, path: string): unknown {
+  let at: unknown = body;
+  for (const k of path.split(".")) {
+    if (!isObject(at) && !Array.isArray(at)) return undefined;
+    at = (at as Record<string, unknown>)[k];
+  }
+  return at;
+}
+
+/** Why a question is refused, or null (`LEDGER.md` 4bp): its field is
+ * already recorded from the site, profiles or licence (`recorded`, or
+ * a known value in the brief) or is set on the set-up screen. */
+export function marketingQuestionRefusal(field: string, body: unknown,
+  recorded: readonly string[] = []): string | null {
+  if (MARKETING_SETUP_FIELDS.some((f) => marketingSameField(f, field))) {
+    return "already set on the set-up screen";
+  }
+  if (recorded.some((r) => marketingSameField(r, field))) {
+    return "already recorded from the site, profiles or licence";
+  }
+  const v = valueAt(body, field);
+  return v !== undefined && !(isObject(v) && asked(v) !== null)
+    ? "already known in the brief" : null;
+}
+
 /** One question as the client sees it, with what waits for the answer. */
 export type ClientQuestion = { field: string; group: string; ask: string;
   why: string; waits: MarketingArtifactId[] };
 
-/** The questions document for the client: the brief's section 13,
- * grouped, each with the documents that wait for its answer (worked
- * out from the lifecycle data, never written by an agent). */
-export function marketingQuestionsView(body: unknown):
+/** The brief's section 13, grouped. It is the agency's own working
+ * list, not a form for the client (`LEDGER.md` 4le). Given `recorded`,
+ * a question the host refuses (4bp) is left out. Each question has
+ * the documents that wait for its answer (worked out from the
+ * lifecycle data, never written by an agent). */
+export function marketingQuestionsView(body: unknown,
+  recorded?: readonly string[]):
   { group: string; questions: ClientQuestion[] }[] {
   const q = isObject(body) ? body["questionsForClient"] : undefined;
   const rows = isObject(q) && Array.isArray(q["questions"])
@@ -103,6 +137,8 @@ export function marketingQuestionsView(body: unknown):
   const ids = Object.keys(MARKETING_LIFECYCLE) as MarketingArtifactId[];
   const by = new Map<string, ClientQuestion[]>();
   for (const r of rows) {
+    if (recorded !== undefined
+      && marketingQuestionRefusal(r.field, body, recorded) !== null) continue;
     const one = { ...r, waits: marketingWhatWaits(r.field, ids) };
     by.set(r.group, [...(by.get(r.group) ?? []), one]);
   }

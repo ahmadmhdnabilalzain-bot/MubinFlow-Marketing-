@@ -41,6 +41,24 @@ describe("the set-up steps", () => {
         code: "bad-input" });
     }
   });
+  it("keeps the five choices and the Arabic box, one at a time", async () => {
+    const r = await rigged();
+    const save = (c: object) => r.setup.saveChoices({ session: r.owner,
+      client: r.client, ...c });
+    expect(await save({ offers: "no", leads: "whatsapp",
+      considerArabic: true })).toMatchObject({ ok: true });
+    await save({ focus: "emirate" });
+    expect(await rec(r, "settings", r.client)).toMatchObject({
+      offers: "no", leads: "whatsapp", focus: "emirate",
+      considerArabic: true, replies: null });
+  });
+  it("refuses a choice that is free text", async () => {
+    const r = await rigged();
+    expect(await r.setup.saveChoices({ session: r.owner,
+      client: r.client, offers: "maybe, ask me later" }))
+      .toMatchObject({ ok: false, code: "bad-input" });
+    expect((await rec(r, "settings", r.client))?.offers).toBeUndefined();
+  });
   it("writes no budget when no sum is given, else the sums", async () => {
     const r = await rigged();
     expect(await r.setup.saveBudgets({ session: r.owner,

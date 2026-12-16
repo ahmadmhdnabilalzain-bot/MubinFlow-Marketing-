@@ -208,6 +208,27 @@ export function marketingExpectation(i: MarketingExpectationInput):
     leftFils: a.free, leftOut };
 }
 
+/** What the set-up page says about the expectation (`LEDGER.md` 4h):
+ * it is an estimate, and the plan the client approves is final. */
+export const MARKETING_EXPECTATION_TEXT = {
+  en: "Tick the kinds of content and enter the content budget to see "
+    + "what a month is expected to hold: how many pieces of each kind "
+    + "and, for video and voice, how long each is. This is an "
+    + "estimate. The plan you approve states the final numbers.",
+  ar: "اختر أنواع المحتوى وأدخل ميزانية إنتاج المحتوى لترى ما يُتوقع "
+    + "أن يشمله الشهر: عدد القطع من كل نوع، ومدة كل قطعة في الفيديو "
+    + "والصوت. هذا تقدير فقط، والخطة التي توافق عليها تذكر الأرقام "
+    + "النهائية.",
+} as const;
+
+/** One plain line for each kind of an expectation. */
+export function marketingExpectationLines(
+  perKind: readonly MarketingExpectedKind[]): string[] {
+  return perKind.map((k) => `${k.count} x ${k.kind}`
+    + (k.lengthEachSeconds === undefined ? ""
+      : `, ${k.lengthEachSeconds} seconds each`));
+}
+
 /** Days a month and a week hold when sizing a plan. */
 export const MARKETING_MONTH_DAYS = 30;
 export const MARKETING_WEEK_DAYS = 7;

@@ -10,29 +10,39 @@ const durationOf = (k: PieceKind) =>
   k === "reel" || k === "motion" ? FILM_SECONDS : null;
 const slidesOf = (k: PieceKind) => (k === "carousel" ? SLIDES : null);
 
-/** Language and voice rotate so the month has both, and both voices. */
-function dress(kind: PieceKind, n: number) {
+type Lang = "ar" | "en";
+
+/** Language and voice rotate over the languages allowed, so a month
+ * that may use Arabic has both, and both voices. */
+function dress(kind: PieceKind, n: number, allowed: readonly Lang[]) {
   const film = kind === "reel" || kind === "motion";
-  const lang = n % 2 === 0 ? "en" : "ar";
+  const lang = allowed[n % allowed.length]!;
   return {
-    languages: ["ar", "en"] as ("ar" | "en")[],
+    languages: (["ar", "en"] as Lang[]).filter((l) => allowed.includes(l)),
     voice: film ? { gender: n % 3 === 0 ? "male" as const
       : "female" as const, lang: lang as "ar" | "en" } : null,
     music: film, lang: lang as "ar" | "en",
   };
 }
 
+/** The month's pieces. `languages` is what the client may have
+ * (`LEDGER.md` 4bm): English only unless a ground for Arabic is
+ * recorded, and then the caller passes both (from the engine's
+ * `marketingPlanLanguages`). Arabic with no English is not a plan. */
 export async function planPackage(
   pkg: PackageId, writer: Writer, findings: StudyFindings = {},
-  topics: string[] = ["the range"],
+  topics: string[] = ["the range"], languages: readonly Lang[] = ["en"],
 ): Promise<PieceSpec[]> {
+  if (!languages.includes("en")) {
+    throw new Error("a plan holds English; Arabic is added to it");
+  }
   const mix = planMix(pkg, findings);
   const out: PieceSpec[] = [];
   let n = 0;
   for (const kind of KINDS) {
     for (let i = 0; i < mix[kind]; i++, n++) {
       const id = `${pkg}-${String(n + 1).padStart(2, "0")}-${kind}`;
-      const d = dress(kind, n);
+      const d = dress(kind, n, languages);
       const req = { id, kind, durationS: durationOf(kind),
         slides: slidesOf(kind), language: d.lang,
         topic: topics[n % topics.length]! };

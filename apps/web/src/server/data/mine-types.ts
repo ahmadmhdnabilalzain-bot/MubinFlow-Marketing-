@@ -59,4 +59,7 @@ export type SetupView = {
   content: { mode: "boxes" | "experts" | null; kinds: string[] };
   budgets: { contentCreating: string; boostingAndOthers: string };
   replies: "client" | "agents" | null; silence: number | null;
+  /** The five choices and the Arabic box, as saved (`LEDGER.md` 4br). */
+  choices: Partial<Record<"offers" | "leads" | "focus" | "messages"
+    | "comments", string>> & { considerArabic: boolean };
 };
