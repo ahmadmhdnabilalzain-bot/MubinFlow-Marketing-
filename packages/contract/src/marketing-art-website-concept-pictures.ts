@@ -94,7 +94,9 @@ const ClientPick = z.strictObject({
   /** The hero judgement of the picked design, asked when the pick is
    * not the creative director's own winner (the pick is what is built). */
   heroCheck: HeroCheck.optional(),
-  order: z.array(MarketingStepId).length(MARKETING_CONCEPT_COUNT),
+  /** Every picture the client saw, best first: the shortlist when the
+   * creative director held some back (4lo), else all five. */
+  order: z.array(MarketingStepId).min(1).max(MARKETING_CONCEPT_COUNT),
   turnedDown: z.array(z.strictObject({ concept: MarketingStepId,
     why: marketingProse(300) })),
   comments: marketingProse(600),
@@ -210,10 +212,11 @@ function checkClientPick(b: Body, ctx: Ctx) {
   const p = b.clientPick;
   if (!p) return;
   const have = b.pictures.map((x) => x.concept);
+  const seen = b.shortlist ?? have;
   if (have.length !== MARKETING_CONCEPT_COUNT
-    || [...p.order].sort().join() !== [...have].sort().join()) {
-    fail(ctx, ["clientPick", "order"], "the client puts the five pictures "
-      + "in order, and only once all five exist");
+    || [...p.order].sort().join() !== [...seen].sort().join()) {
+    fail(ctx, ["clientPick", "order"], "the client orders every picture "
+      + "shown (the shortlist, else all five), once all five exist");
   }
   if (p.pick !== p.order[0]) {
     fail(ctx, ["clientPick", "pick"], "the pick is first in the order");

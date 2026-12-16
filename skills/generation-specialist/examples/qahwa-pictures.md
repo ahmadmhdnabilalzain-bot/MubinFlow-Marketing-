@@ -122,13 +122,13 @@ The five approved concepts of `website-concept` v1 (eight were written).
 - Approved by: `creative-director`, 2026-12-22
 
 ## Shortlist
-- drum-glow, cup-layers, bean-path, quoz-map: each premium; sack-skyline
-  is held back.
+- drum-glow, cup-layers, bean-path: each premium; quoz-map and
+  sack-skyline are held back.
 
 ## Client pick
 
 - Pick: drum-glow
-- Order: drum-glow, cup-layers, bean-path, quoz-map
+- Order: drum-glow, cup-layers, bean-path
 - Turned down: bean-path, too close to a coffee-chain look for us.
 - Comments: we like the drum; keep the brass plate small.
 - By: Hadi, owner of the roastery, client

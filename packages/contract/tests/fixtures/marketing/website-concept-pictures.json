@@ -388,19 +388,22 @@
     "retired": {
       "notApplicable": "this is the first look of the site"
     },
+    "shortlist": [
+      "drum-glow",
+      "cup-layers",
+      "bean-path"
+    ],
     "clientPick": {
       "pick": "drum-glow",
       "order": [
         "drum-glow",
         "cup-layers",
-        "bean-path",
-        "quoz-map",
-        "sack-skyline"
+        "bean-path"
       ],
       "turnedDown": [
         {
-          "concept": "sack-skyline",
-          "why": "The sacks look like clip art to us."
+          "concept": "bean-path",
+          "why": "Too close to a coffee-chain look for us."
         }
       ],
       "comments": "We like the drum. Keep the brass plate small.",
