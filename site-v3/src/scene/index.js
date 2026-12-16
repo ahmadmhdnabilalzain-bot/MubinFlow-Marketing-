@@ -4,16 +4,8 @@ import { RoomEnvironment } from
   "three/examples/jsm/environments/RoomEnvironment.js";
 import { COUNT, makeCurve, makeThread, nearestU, stationPoint }
   from "./thread.js";
-import { loadStationSource, materials, dress } from "./station.js";
-import { loadMark, markMesh } from "./mark.js";
+import { slab } from "./slab.js";
 import { sectionKeys, poseAt } from "./rig.js";
-import { glowSprite, dust } from "./air.js";
-import { EffectComposer } from
-  "three/examples/jsm/postprocessing/EffectComposer.js";
-import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
-import { UnrealBloomPass } from
-  "three/examples/jsm/postprocessing/UnrealBloomPass.js";
-import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
 import { wirePicking } from "./pick.js";
 
 const LIVE = new Set([0, 1]);
@@ -25,14 +17,14 @@ export async function startScene(canvas, opts) {
   renderer.setPixelRatio(Math.min(devicePixelRatio, phone ? 1.5 : 2));
   renderer.toneMapping = THREE.NeutralToneMapping;
   renderer.toneMappingExposure = 1.0;
-  renderer.setClearColor(0x0b0f14, 1);
+  renderer.setClearColor(0x10151c, 1);
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   const scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x0b0f14, phone ? 0.014 : 0.011);
+  scene.fog = new THREE.FogExp2(0x10151c, phone ? 0.014 : 0.011);
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-  scene.environmentIntensity = 0.35;
+  scene.environmentIntensity = 0.3;
   const camera = new THREE.PerspectiveCamera(phone ? 48 : 36, 1, 0.1, 400);
 
   const curve = makeCurve();
@@ -42,19 +34,11 @@ export async function startScene(canvas, opts) {
   const us = Array.from({ length: COUNT }, (_, i) =>
     nearestU(curve, stationPoint(i)));
 
-  const [src, markGeo] = await Promise.all([loadStationSource(),
-    loadMark()]);
-  const M = materials();
   const stations = [];
   for (let i = 0; i < COUNT; i++) {
-    stations.push(placeStation(scene, src, M, markGeo, curve, us[i], i));
+    stations.push(placeStation(scene, curve, us[i], i));
   }
   scene.add(new THREE.AmbientLight(0x8fa2c0, 0.25));
-  for (const i of LIVE) {
-    const l = new THREE.PointLight(0xf5d442, 900, 22, 1.6);
-    l.position.copy(stationPoint(i)).add(new THREE.Vector3(0, 4, 3));
-    scene.add(l);
-  }
   const key = new THREE.DirectionalLight(0xfff1dc, 1.4);
   key.position.set(-20, 30, 24);
   key.castShadow = true;
@@ -66,21 +50,12 @@ export async function startScene(canvas, opts) {
   const rim = new THREE.DirectionalLight(0x8fb4ff, 0.9);
   rim.position.set(40, 10, -30);
   scene.add(rim);
-  const composer = new EffectComposer(renderer);
-  composer.addPass(new RenderPass(scene, camera));
-  if (!phone && !location.search.includes("nobloom")) composer.addPass(new UnrealBloomPass(
-    new THREE.Vector2(innerWidth, innerHeight), 0.1, 0.25, 1.2));
-  composer.addPass(new OutputPass());
-  const air = dust(phone ? 250 : 700, curve);
-  scene.add(air.points);
-
   const pose = { pos: new THREE.Vector3(), look: new THREE.Vector3() };
   const eye = { pos: new THREE.Vector3(), look: new THREE.Vector3() };
   let keys = [], pointer = { x: 0, y: 0 }, first = true;
   const resize = () => {
     const w = innerWidth, h = innerHeight;
     renderer.setSize(w, h, false);
-    composer.setSize(w, h);
     camera.aspect = w / h;
     const side = document.documentElement.dir === "rtl" ? 1 : -1;
     camera.setViewOffset(w, h, phone ? 0 : side * 0.34 * w,
@@ -108,9 +83,8 @@ export async function startScene(canvas, opts) {
     const reveal = revealAt(keys, y, us);
     thread.mat.uniforms.uReveal.value = reveal;
     thread.mat.uniforms.uTime.value = quiet ? 0 : t;
-    air.update(quiet ? 0 : t);
     picking.update(t);
-    composer.render();
+    renderer.render(scene, camera);
     if (!quiet) requestAnimationFrame(frame);
   };
   frame();
@@ -124,22 +98,13 @@ function revealAt(keys, y, us) {
   return Math.min(1, Math.max(us[1] + 0.06, us[0] + f * 1.05));
 }
 
-function placeStation(scene, src, M, markGeo, curve, u, i) {
+function placeStation(scene, curve, u, i) {
   const g = new THREE.Group();
-  const body = src.group.clone(true);
-  body.scale.setScalar(38); // metres to world: 1 cm is 0.38
-  dress(body, LIVE.has(i), M);
-  g.add(body);
-  const mark = markMesh(markGeo, LIVE.has(i));
-  mark.position.set(0, 2.75, 0);
-  if (document.documentElement.dir === "rtl") mark.rotation.y = Math.PI;
-  g.add(mark);
-  const p = curve.getPointAt(u), tan = curve.getTangentAt(u);
-  body.scale.y *= 0.8 + 0.12 * ((i * 5) % 4);
+  const dir = document.documentElement.dir === "rtl" ? -1 : 1;
+  g.add(slab(i, LIVE.has(i), dir));
   g.userData.id = i;
-  g.position.copy(p).add(new THREE.Vector3(0, -3.4 * 0.38, 0));
-  g.rotation.y = -Math.atan2(tan.z, tan.x);
-  if (LIVE.has(i)) g.add(glowSprite(new THREE.Vector3(0, 3.4 * 0.38, 0)));
+  g.position.copy(curve.getPointAt(u)).add(new THREE.Vector3(0.6, 0, -1.4));
+  g.rotation.y = dir < 0 ? 0.55 - Math.PI : -0.55;
   scene.add(g);
   return g;
 }

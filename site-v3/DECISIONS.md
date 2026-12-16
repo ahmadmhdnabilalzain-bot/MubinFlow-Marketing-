@@ -54,3 +54,12 @@ operator must point them at the real pages before launch.
 ## Grade claimed
 
 See the end of REVIEW.md for the final claim and why.
+
+## Scene reskin (lead, 12-16)
+- Live scene reskinned to the R1 look: flat matte ink software windows,
+  thin flat yellow thread, no bloom, dust, glow or M mark; canvas masked
+  off the copy column. The authored station.glb is no longer loaded
+  (kept in archive/), so no authored-3D claim rests on the page; grade
+  stays "weekend". Page: frameworks/premium-brand-sites.md.
+- Content credentials: model masters carry a Google C2PA manifest; the
+  repaired masters and the AVIF/WebP files carry none. No claim made.

@@ -27,16 +27,13 @@ varying float vU; varying vec3 vN;
 void main(){
   if (vU > uReveal) discard;
   float lit = 1.0 - smoothstep(uLive - 0.02, uLive + 0.02, vU);
-  float pulse = 0.5 + 0.5 * sin((vU * 60.0 - uTime * 2.4) * 3.14159);
-  vec3 warm = vec3(0.96, 0.83, 0.26) * (0.7 + 0.5 * pulse * pulse);
-  float shim = 0.75 + 0.25 * sin(vU * 90.0 - uTime * 0.8);
-  vec3 cool = vec3(0.5, 0.45, 0.2) * 0.4 * shim;
-  float tail = 1.0 - smoothstep(uLive + 0.05, uLive + 0.4, vU);
-  gl_FragColor = vec4(mix(cool * (0.3 + 0.7 * tail), warm, lit), 1.0);
+  vec3 warm = vec3(0.96, 0.83, 0.26);
+  vec3 cool = vec3(0.16, 0.2, 0.26);
+  gl_FragColor = vec4(mix(cool, warm, lit), 1.0);
 }`;
 
 export function makeThread(curve, uLive) {
-  const geo = new THREE.TubeGeometry(curve, 900, 0.07, 8, false);
+  const geo = new THREE.TubeGeometry(curve, 900, 0.035, 8, false);
   const mat = new THREE.ShaderMaterial({ vertexShader: vert,
     fragmentShader: frag, uniforms: { uTime: { value: 0 },
       uReveal: { value: 0.2 }, uLive: { value: uLive } } });

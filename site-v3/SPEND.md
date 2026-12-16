@@ -83,3 +83,6 @@ for a 4090; the lead reads the real bill.
 | gemini review pictures r1 (CD, kit picture) | 12-16 | 1 call | 0.1860 |
 | gemini review pictures r2 (CD, kit picture) | 12-16 | 1 call | 0.1787 |
 | gemini review pictures r3 (CD, Q2/Q3) | 12-16 | 1 call | 0.3355 |
+| gemini review web r1 (CD, kit web) | 12-16 | 1 call | 0.1877 |
+| gemini direction check r2a (CD web) | 12-16 | 1 call | 0.1623 |
+| gemini direction check r2b (CD web) | 12-16 | 1 call | 0.1656 |
