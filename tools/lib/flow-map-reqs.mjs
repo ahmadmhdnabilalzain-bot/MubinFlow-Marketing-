@@ -67,14 +67,17 @@ export const REQS = {
       'design keeps the recorded logo and colours', probes: [fn(BR,
       'conceptBrandProblems', BRT), fn(BR, 'designBrandProblems',
       BRT)] },
-    { id: 'intake-site-first', ledger: '4lz', text: 'the chat asks ' +
-      'whether there is a website before it gathers requirements',
-    gap: '4lz: no code gate makes the chat ask the website question ' +
-      'first; the intake worker is adding it' },
+    { id: 'intake-site-first', ledger: '4lz', text: 'the chat settles ' +
+      'whether the client has a website before anything else is taken',
+    probes: [{ ...fn(`${MK}intake-chat.ts`, 'marketingIntakeChat', CHAT),
+      says: 'ask first whether the client has a' }] },
     { id: 'intake-upgrade-brand', ledger: '4lx', text: 'an upgrade ' +
       'recorded with no brand is refused unless the survey found no ' +
-      'logo on the site', gap: '4lx: no gate refuses an upgrade with ' +
-      'no brand yet; the intake worker is adding it' },
+      'logo on the site', probes: [{ ...fn(`${MK}intake-chat.ts`,
+      'marketingIntakeChat', CHAT), says: 'a client with a site has a logo' },
+    { ...fn('tools/lib/intake-gate.mjs', 'signedIntakeProblems',
+      'tools/visual-flow-intake.test.mjs'),
+    says: 'an upgrade has a logo on its site' }] },
     { id: 'intake-own-site', ledger: '4lm', text: 'our own site skips ' +
       'the chat only with a recorded stand-in brief', probes: [
       fn('tools/lib/intake-gate.mjs', 'intakeProblems',
@@ -179,6 +182,18 @@ export const REQS = {
       'and host on Cloudflare, a UAE registrar, GoDaddy or other',
     probes: [fn('packages/site-deploy/src/connect.ts', 'connectPath',
       'packages/site-deploy/tests/connect.test.ts')] },
+    { id: 'host-grant', ledger: '4mb', text: 'the client presses one ' +
+      'link and grants access (Domain Connect, OAuth, scoped token, ' +
+      'invite or manual steps), with a scope and an expiry',
+    gap: '4mb: no code makes the grant link or records the grant; ' +
+      'w-domain-connect is building it' },
+    { id: 'host-set', ledger: '4mb', text: 'the agent sets the DNS ' +
+      'records and the hosting link through the grant, every change ' +
+      'logged', gap: '4mb: no code sets DNS or hosting through a grant ' +
+      'and logs it yet' },
+    { id: 'host-revoke', ledger: '4mb', text: 'the grant is revoked or ' +
+      'left to expire when the job is delivered', gap: '4mb: no code ' +
+      'revokes a grant on delivery yet' },
   ],
   adjustments: [
     { id: 'adjust-record', ledger: '4lo', text: 'each adjustment ' +

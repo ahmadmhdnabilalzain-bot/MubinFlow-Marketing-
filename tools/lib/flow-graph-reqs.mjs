@@ -44,6 +44,9 @@ export const GREQS = [
     'counts only when the client confirmed it', probes: [fn(
     'tools/lib/brand-source.mjs', 'brandConditions',
     'tools/brand-source.test.mjs')] },
+  { id: 'ok-grant-client', ledger: '4mb', text: 'the client\'s grant is ' +
+    'recorded with its scope and expiry', gap: '4mb: no grant record ' +
+    'exists yet' },
   { id: 'ok-brief-client', ledger: '4lm 1', text: 'the client confirms ' +
     'the brief', probes: [fn(INTAKE, 'signedIntakeProblems', INTAKET)] },
   { id: 'ok-brief-reviewer', ledger: '4lq', text: 'the reviewer\'s ' +

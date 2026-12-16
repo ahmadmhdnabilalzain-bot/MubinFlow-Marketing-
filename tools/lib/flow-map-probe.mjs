@@ -146,7 +146,10 @@ export function probeProblems(root, p, life, cat, extra = {}) {
     : [`${probeLabel(p)}: ${p.file} does not export ${p.fn}`];
   const wired = usedBy(root, p).length > 0 ? []
     : [`${probeLabel(p)}: ${UNWIRED}`];
-  return [...out, ...testProblems(root, p, p.fn), ...wired];
+  const says = p.says && !(read(root, p.test) ?? '').includes(p.says)
+    ? [`${probeLabel(p)}: test file ${p.test} does not assert "${p.says}"`]
+    : [];
+  return [...out, ...testProblems(root, p, p.fn), ...says, ...wired];
 }
 
 /** A requirement with its probes checked: proven only when it has

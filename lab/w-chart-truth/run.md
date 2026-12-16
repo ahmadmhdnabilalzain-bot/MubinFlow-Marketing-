@@ -44,10 +44,11 @@ Models come from org/runtime.json. I read each BUILT probe by hand.
   - tools/lib/brand-source.mjs:nextStep:tools/brand-source.test.mjs
 - MISSING [4lu] every concept and design keeps the recorded logo and colours
   - why: every concept and design keeps the recorded logo and colours: tools/lib/brand-source.mjs conceptBrandProblems: no code of the flow calls it, only tests
-- MISSING [4lz] the chat asks whether there is a website before it gathers requirements
-  - why: 4lz: no code gate makes the chat ask the website question first; the intake worker is adding it
-- MISSING [4lx] an upgrade recorded with no brand is refused unless the survey found no logo on the site
-  - why: 4lx: no gate refuses an upgrade with no brand yet; the intake worker is adding it
+- BUILT [4lz] the chat settles whether the client has a website before anything else is taken
+  - packages/marketing/src/marketing/services/intake-chat.ts:marketingIntakeChat:packages/marketing/tests/marketing/services/intake-chat.test.ts
+- BUILT [4lx] an upgrade recorded with no brand is refused unless the survey found no logo on the site
+  - packages/marketing/src/marketing/services/intake-chat.ts:marketingIntakeChat:packages/marketing/tests/marketing/services/intake-chat.test.ts
+  - tools/lib/intake-gate.mjs:signedIntakeProblems:tools/visual-flow-intake.test.mjs
 - BUILT [4lm] our own site skips the chat only with a recorded stand-in brief
   - tools/lib/intake-gate.mjs:intakeProblems:tools/visual-flow-intake.test.mjs
 
@@ -128,6 +129,12 @@ Models come from org/runtime.json. I read each BUILT probe by hand.
   - why: where the site is hosted is asked and recorded on the job: packages/marketing/src/marketing/services/job-launch.ts marketingRecordHosting: no code of the flow calls it, only tests
 - BUILT [4lo] a way to connect and host on Cloudflare, a UAE registrar, GoDaddy or other
   - packages/site-deploy/src/connect.ts:connectPath:packages/site-deploy/tests/connect.test.ts
+- MISSING [4mb] the client presses one link and grants access (Domain Connect, OAuth, scoped token, invite or manual steps), with a scope and an expiry
+  - why: 4mb: no code makes the grant link or records the grant; w-domain-connect is building it
+- MISSING [4mb] the agent sets the DNS records and the hosting link through the grant, every change logged
+  - why: 4mb: no code sets DNS or hosting through a grant and logs it yet
+- MISSING [4mb] the grant is revoked or left to expire when the job is delivered
+  - why: 4mb: no code revokes a grant on delivery yet
 
 ## 14 adjustments (gap)
 
@@ -150,13 +157,17 @@ Models come from org/runtime.json. I read each BUILT probe by hand.
 ## Flowchart elements drawn red
 
 - step start: signup-service, agents
-- decision site: intake-site-first
-- step brand: intake-brand-kept, intake-upgrade-brand
+- step brand: intake-brand-kept
 - step council: council-run, council-knowledge
 - step pay: pay-link, agents
 - step hosting: hosting-ask, agents
+- step host-grant: host-grant, agents
+- step host-set: host-set, agents
+- step host-check: live-check
+- step host-revoke: host-revoke, agents
 - step adjust: adjust-record, adjust-chat
-- step live: live-record-calls, live-check
+- step live: live-record-calls
+- approval ok-grant: ok-grant-client
 - approval ok-final: ok-final-client
 
 ## Caveats
@@ -167,5 +178,5 @@ Models come from org/runtime.json. I read each BUILT probe by hand.
 - agents of client-only nodes (pay, hosting) are not read from code: red.
 - 4lp: the pack exists; seven roles on the path do not list it;
   the council runner and core reader exist and are tested, but no flow code calls them.
-- 4lz (website question first) and the upgrade-brand refusal are not in
-  code yet: missing.
+- 4mb (one-link grant, DNS set through it, revoke) is not in code yet:
+  red until w-domain-connect lands.
