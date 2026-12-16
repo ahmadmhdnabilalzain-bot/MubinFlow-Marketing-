@@ -5980,3 +5980,15 @@ The owner's words are in
   creative director, then applied to the page. Spend and anything
   that changes what the public sees at launch still come to the owner
   (CLAUDE.md).
+
+### 4kr. Google prepay 10 USD; ElevenLabs on Starter (owner, 16 Dec)
+
+- **Owner**: "google api charged to 10 usd"; "eleven labs upgraded to
+  starter package".
+- **Decided**: the Google relay prepay holds 10 USD more for Gemini
+  reviews and Nano Banana pictures, spent only on approved work and
+  logged per job. ElevenLabs is on Starter (the deferred upgrade is
+  done): its commercial licence and instant voice cloning are open
+  to the sound work. A cloned voice still needs a consented reference
+  clip (open with the owner). The service key cannot read the plan
+  (no user_read permission); the plan is taken as the owner states.
