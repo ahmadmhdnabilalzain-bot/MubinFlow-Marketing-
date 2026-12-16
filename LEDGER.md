@@ -6082,3 +6082,18 @@ The owner's words are in
   step). Internal names may use the acronyms; client-facing words on
   our own site follow 4kl (no "AI"), so the strands are described in
   plain words there. No ranking, citation or inclusion is promised.
+
+### 4kx. No more pictures until the concept fault is fixed (owner, 16 Dec)
+
+- **Owner**: "wait before we generate more. i am sure there is a major
+  problem in the workflow or knowledge. how did we end up with these?"
+- **Decided**: picture spend is paused. Cause found: concepts were
+  checked for difference only, never for fit, before money was
+  spent; the sector knowledge (software: show the real product) was
+  in the creative director's pack but not loaded; the creative
+  director's request for a product-screen concept was not acted on;
+  and the brief's demand for five different media left room for at
+  most one right answer. The fix goes into the code: a fit gate per
+  concept, at least three product-led concepts for software, binding
+  creative-director feedback, distinctness on idea and composition
+  (not medium), and a cheap sketch round before full pictures.
