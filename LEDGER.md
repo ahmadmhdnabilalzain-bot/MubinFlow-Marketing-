@@ -5764,3 +5764,13 @@ The owner's words are in
   in the category's own world (for a technology company, the
   technology). The pack checker enforces the link in every role
   pack. The site-v3 concepts are redone this way.
+
+### 4ka. The agents give the creative view, not the lead (owner, 16 Dec)
+
+- **Owner**: "why your view again? one of the agents should do that
+  job", on the lead ranking the four site-v3 routes.
+- **Decided**: a creative recommendation (which route, which picture)
+  comes from the creative director agent, using its own frameworks
+  (concept routes, idea evaluation, critique method), written in the
+  work's record. The lead checks that the process ran and reports the
+  agent's view as the agent's, with no ranking of its own.
