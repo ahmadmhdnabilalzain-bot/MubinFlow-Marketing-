@@ -30,21 +30,22 @@ export function signedIntakeProblems(s) {
     + 'client-onboarding agent');
   if (!s.clientConfirmedAt) out.push('the client has not confirmed');
   if (!(s.transcript?.turns >= 1)) out.push('no transcript of the chat');
-  const brief = s.brief ?? {};
-  const site = brief['existing-site']?.value;
-  const hasSite = site !== undefined && String(site).toLowerCase() !== 'none';
-  for (const f of FIELDS.fields) {
-    if (f.onlyWithSite && !hasSite) continue;
-    if (!brief[f.field]?.value) out.push(`required field empty: ${f.field}`);
-    else if (f.allowed && !f.allowed.includes(brief[f.field].value)) {
-      out.push(`${f.field} holds a value that is not allowed`);
-    }
+  if (!FIELDS.scenarios.includes(s.scenario)) {
+    out.push('the scenario is not upgrade or new');
   }
-  if (hasSite && !s.websiteStudy) out.push('the website study is missing');
-  for (const f of s.websiteStudy?.findings ?? []) {
-    if (f.ask && !f.resolved) out.push(`finding not answered: ${f.id}`);
+  for (const f of FIELDS.floor) {
+    if (!s.floor?.[f]?.value) out.push(`floor fact not given: ${f}`);
   }
-  if (!s.legal?.drafter) out.push('no answer on who drafts the legal pages');
+  if (Object.keys(s.brief ?? {}).length === 0) out.push('the brief is empty');
+  if (s.scenario === 'upgrade' && !s.websiteStudy) {
+    out.push('an upgrade needs the website study');
+  }
+  const r = s.review;
+  if (!r || r.enough !== true || r.by !== FIELDS.reviewer) {
+    out.push('no recorded yes of the reviewer');
+  } else if (r.scenario !== s.scenario) {
+    out.push('the reviewer judged another scenario');
+  }
   return out;
 }
 

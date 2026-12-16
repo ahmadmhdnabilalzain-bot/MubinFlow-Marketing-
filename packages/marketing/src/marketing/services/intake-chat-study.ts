@@ -29,8 +29,8 @@ async function saveWebsite(ports: Ports, client: string, address: string,
   });
 }
 
-const find = (id: string, fact: string, ask: boolean):
-MarketingSiteFinding => ({ id, fact: marketingChatClean(fact, 400), ask });
+const find = (id: string, fact: string): MarketingSiteFinding =>
+  ({ id, fact: marketingChatClean(fact, 400) });
 
 /** The facts of a finished survey, as findings. */
 export function marketingStudyFindings(s: Survey,
@@ -42,14 +42,14 @@ export function marketingStudyFindings(s: Survey,
   return [
     find("text-plan", `The site has ${s.survey.total} pages `
       + `(${s.survey.read} read), in ${langs}; its home page is `
-      + `${title} with ${home?.words ?? 0} words.`, true),
+      + `${title} with ${home?.words ?? 0} words.`),
     find("legal-pages", legal > 0 ? `${legal} legal page(s) found.`
-      : "No legal page found.", true),
-    find("languages", `The site's languages are ${langs}.`, true),
+      : "No legal page found."),
+    find("languages", `The site's languages are ${langs}.`),
     find("contact-form", forms > 0 ? `${forms} page(s) carry a form.`
-      : "No page of the site carries a form.", forms === 0),
+      : "No page of the site carries a form."),
     find("accounts", `${s.accounts.linked} social account(s) are linked `
-      + "from the site.", s.accounts.linked > 0),
+      + "from the site."),
   ];
 }
 
@@ -62,7 +62,7 @@ export async function marketingStudyOf(ports: Ports, client: string,
   const why = (m: string): MarketingWebsiteStudy => ({ read: false,
     address, at, why: marketingChatClean(m, 400),
     findings: [find("site-unread", `The site could not be read: ${
-      marketingChatClean(m, 300)}`, false)] });
+      marketingChatClean(m, 300)}`)] });
   const w = await saveWebsite(ports, client, address, at);
   if (!w.ok) return why(w.message);
   const s = await marketingSiteSurvey(ports, client, opts);

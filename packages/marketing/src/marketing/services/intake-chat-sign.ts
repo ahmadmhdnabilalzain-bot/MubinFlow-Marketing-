@@ -1,41 +1,38 @@
-// The signed intake (LEDGER 4lm): the chat's collected answers as the
-// client brief of the website service, with the website study
-// attached, signed by the client-onboarding agent after the client's
-// own confirmation. A pure function of the chat's record.
+// The signed intake (LEDGER 4lm, 4lq): the chat's floor and draft
+// brief with the website study attached, the reviewer's recorded yes
+// and the client's confirmation, signed by the client-onboarding
+// agent. A pure function of the chat's record.
 import { createHash } from "node:crypto";
 import {
-  MARKETING_STANDARD_LEGAL_PAGES, MarketingSignedIntake,
-  type MarketingIntakeChatState,
+  MarketingSignedIntake, type MarketingIntakeChatState,
 } from "@payroll/contract";
-import { marketingChatProblems, marketingChatSpecs } from
-  "./intake-chat-fields";
-
-const LEGAL_NOTE = "The agency supplies standard privacy, terms and "
-  + "cookies pages as a starting text for the client to review. It is "
-  + "not legal advice and makes no claim of compliance.";
+import {
+  marketingChatProblems, marketingChatReviewed, marketingChatScenario,
+} from "./intake-chat-fields";
 
 /** The signed intake of a confirmed chat, or the reasons it cannot be
- * made. Refuses an unconfirmed chat and any open problem. */
+ * made: a floor fact missing, no survey for an upgrade, no reviewer's
+ * yes for the brief as it now stands, no confirmation. */
 export function marketingSignIntake(st: MarketingIntakeChatState,
   at: string): { ok: true; signed: MarketingSignedIntake }
   | { ok: false; problems: string[] } {
   const problems = marketingChatProblems(st);
+  if (!marketingChatReviewed(st)) {
+    problems.push("no recorded yes of the reviewer for this brief");
+  }
   if (st.status === "open" || st.confirmedAt === undefined) {
     problems.push("the client has not confirmed the intake");
   }
-  if (problems.length > 0 || st.confirmedAt === undefined) {
+  const scenario = marketingChatScenario(st);
+  if (problems.length > 0 || st.confirmedAt === undefined || !scenario) {
     return { ok: false, problems };
   }
-  const drafter = st.answers["legal-pages"]?.value === "client-supplies"
-    ? "client-supplies" : "agency-standard";
   const parsed = MarketingSignedIntake.safeParse({
-    artifact: "client-brief", service: st.service, client: st.client,
-    order: st.order, version: 1, signedBy: "client-onboarding",
-    signedAt: at, clientConfirmedAt: st.confirmedAt,
-    requiredFields: marketingChatSpecs(st).map((s) => s.field),
-    brief: st.answers, extras: st.extras, websiteStudy: st.study,
-    legal: { drafter, note: LEGAL_NOTE, pages: drafter === "agency-standard"
-      ? [...MARKETING_STANDARD_LEGAL_PAGES] : [] },
+    artifact: "client-brief", service: st.service, scenario,
+    client: st.client, order: st.order, version: 2,
+    signedBy: "client-onboarding", signedAt: at,
+    clientConfirmedAt: st.confirmedAt, floor: st.floor, brief: st.brief,
+    uploads: st.uploads, websiteStudy: st.study, review: st.review,
     transcript: { turns: st.turns.length, sha256: createHash("sha256")
       .update(JSON.stringify(st.turns)).digest("hex") } });
   return parsed.success ? { ok: true, signed: parsed.data }

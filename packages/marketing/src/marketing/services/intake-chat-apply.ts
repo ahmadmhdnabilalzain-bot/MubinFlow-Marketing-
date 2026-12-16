@@ -1,102 +1,70 @@
-// What the code does with one turn of the intake agent (LEDGER 4le):
-// the agent decides what to say and what it learned; the code checks
-// that each thing is allowed and refuses the turn, with the reason,
-// when it is not. A refused turn changes nothing.
-import type {
-  MarketingIntakeChatState, MarketingSiteFinding,
-} from "@payroll/contract";
+// What the code does with one turn of the intake agent (LEDGER 4le,
+// 4lq): the agent says what it likes and writes the brief in its own
+// headings; the code checks only the floor facts and the honesty of
+// the turn, and refuses with the reason when it must. A refused turn
+// changes nothing.
+import type { MarketingIntakeChatState } from "@payroll/contract";
+import { MARKETING_INTAKE_FLOOR } from "@payroll/contract";
 import {
-  marketingChatAddress, marketingChatClean, marketingChatProblems,
-  marketingChatValue,
+  marketingChatAddress, marketingChatClean, marketingChatKeep,
+  marketingChatScenario,
 } from "./intake-chat-fields";
 
 /** What one turn of the agent says and learns. */
 export type MarketingIntakeAgentTurn = {
-  /** One question, or the summary before the client confirms. */
+  /** What the client reads: a question, a summary, anything. */
   say: string;
-  /** Answers the client just gave, by field. */
-  record?: { field: string; value: string }[] | undefined;
-  /** Other facts the client gave that no field holds. */
-  extras?: { key: string; value: string }[] | undefined;
-  /** Findings of the site this question puts to the client. */
-  put?: string[] | undefined;
-  /** Findings the client's last answer settles, with the answer. */
-  resolve?: { finding: string; note: string }[] | undefined;
-  /** The agent holds that nothing required is missing. */
+  /** Floor facts the client gave: contact, language, site. */
+  floor?: { field: string; value: string }[] | undefined;
+  /** The draft brief: a heading and the agent's text under it. */
+  brief?: { heading: string; text: string }[] | undefined;
+  /** The agent holds that the brief is enough to be reviewed. */
   ready?: boolean | undefined;
 };
 
-const MAX_EXTRAS = 40;
-const QUESTION = /[?\u061f]/g;
+const spoke = (st: MarketingIntakeChatState) =>
+  st.turns.some((t) => t.from === "client");
 
-/** The client has spoken since the agent's turn at index `i`. */
-const answeredSince = (st: MarketingIntakeChatState, i: number) =>
-  st.turns.some((t, k) => k > i && t.from === "client");
-
-function sayProblems(say: string): string[] {
-  if (marketingChatClean(say, 2000) === "") return ["say is empty"];
-  const q = say.match(QUESTION)?.length ?? 0;
-  return q > 1 ? [`${q} questions in one turn: ask one at a time`] : [];
-}
-
-function recordAll(st: MarketingIntakeChatState,
+function floorOf(st: MarketingIntakeChatState,
   t: MarketingIntakeAgentTurn, at: string) {
+  const floor = { ...st.floor };
   const problems: string[] = [];
-  const answers = { ...st.answers };
   let site: string | null = null;
-  for (const r of t.record ?? []) {
-    if (!st.turns.some((x) => x.from === "client")) {
-      problems.push("nothing can be recorded before the client speaks");
-      break;
-    }
-    const v = marketingChatValue(r.field, r.value, at);
-    if (!v.ok) { problems.push(v.why); continue; }
-    if (r.field === "existing-site" && v.answer.value !== "none") {
-      const a = marketingChatAddress(v.answer.value);
-      if (!a) { problems.push("existing-site is an address or none");
-        continue; }
-      v.answer.value = a;
-      if (a !== st.answers["existing-site"]?.value) site = a;
-    }
-    answers[r.field] = v.answer;
+  for (const f of t.floor ?? []) {
+    const known = (MARKETING_INTAKE_FLOOR as readonly string[])
+      .includes(f.field);
+    const v = marketingChatClean(f.value, 600);
+    if (!spoke(st)) problems.push("nothing is recorded before the client "
+      + "speaks");
+    else if (!known) problems.push(`"${f.field}" is not a floor fact; `
+      + "write it in the brief");
+    else if (v === "") problems.push(`"${f.field}" has no value`);
+    else if (f.field === "site") {
+      const a = v.toLowerCase() === "none" ? "none"
+        : marketingChatAddress(v);
+      if (!a) problems.push("site is an address or none");
+      else {
+        if (a !== "none" && a !== st.floor["site"]?.value) site = a;
+        floor["site"] = { value: a, at };
+      }
+    } else floor[f.field] = { value: v, at };
   }
-  return { answers, problems, site };
+  return { floor, problems, site };
 }
 
-function extrasOf(st: MarketingIntakeChatState,
+function briefOf(st: MarketingIntakeChatState,
   t: MarketingIntakeAgentTurn) {
-  const extras = { ...st.extras };
-  for (const e of t.extras ?? []) {
-    const k = marketingChatClean(e.key, 60);
-    const v = marketingChatClean(e.value, 600);
-    if (k !== "" && v !== "") extras[k] = v;
+  const brief = { ...st.brief };
+  let changed = false;
+  for (const b of t.brief ?? []) {
+    const h = marketingChatClean(b.heading, 60);
+    const x = marketingChatKeep(b.text, 2000);
+    if (h === "" || x === "") continue;
+    if (brief[h] !== x) { brief[h] = x; changed = true; }
   }
-  return Object.keys(extras).length > MAX_EXTRAS
-    ? { extras: st.extras, problems: [`at most ${MAX_EXTRAS} extras`] }
-    : { extras, problems: [] as string[] };
-}
-
-function settle(st: MarketingIntakeChatState,
-  t: MarketingIntakeAgentTurn, at: string) {
-  const problems: string[] = [];
-  const findings: MarketingSiteFinding[] = (st.study?.findings ?? [])
-    .map((f) => ({ ...f }));
-  for (const id of t.put ?? []) {
-    const f = findings.find((x) => x.id === id);
-    if (f) f.put = st.turns.length;
-    else problems.push(`no finding "${id}" to put`);
-  }
-  for (const r of t.resolve ?? []) {
-    const f = findings.find((x) => x.id === r.finding);
-    const note = marketingChatClean(r.note, 400);
-    if (!f) problems.push(`no finding "${r.finding}" to resolve`);
-    else if (f.put === undefined || !answeredSince(st, f.put)) {
-      problems.push(`finding "${f.id}" was not put to the client and `
-        + "answered");
-    } else if (note === "") problems.push(`finding "${f.id}": no answer`);
-    else f.resolved = { note, at };
-  }
-  return { findings, problems };
+  const problems = Object.keys(brief).length > 60
+    ? ["at most 60 headings in the brief"] : [];
+  return { brief, changed, problems };
 }
 
 /** Applies a turn to the state, or says why it is refused. The turn's
@@ -104,25 +72,20 @@ function settle(st: MarketingIntakeChatState,
  * client gave an address the survey has not read. */
 export function marketingChatApply(st: MarketingIntakeChatState,
   t: MarketingIntakeAgentTurn, at: string):
-{ ok: true; state: MarketingIntakeChatState; site: string | null }
+{ ok: true; state: MarketingIntakeChatState; site: string | null;
+  wantsReview: boolean }
 | { ok: false; problems: string[] } {
-  const rec = recordAll(st, t, at);
-  const ex = extrasOf(st, t);
-  const sf = settle(st, t, at);
-  const problems = [...sayProblems(t.say), ...rec.problems, ...ex.problems,
-    ...sf.problems];
-  const none = rec.answers["existing-site"]?.value === "none";
-  const study = st.study && rec.site === null && !none
-    ? { ...st.study, findings: sf.findings } : null;
-  const next: MarketingIntakeChatState = { ...st, answers: rec.answers,
-    extras: ex.extras, study, ready: false };
-  if (t.ready === true) {
-    const open = rec.site !== null
-      ? ["the client's site has not been studied"]
-      : marketingChatProblems(next);
-    for (const p of open) problems.push(`not ready: ${p}`);
-    next.ready = open.length === 0;
-  }
+  const f = floorOf(st, t, at);
+  const b = briefOf(st, t);
+  const problems = [...(marketingChatClean(t.say, 4000) === ""
+    ? ["say is empty"] : []), ...f.problems, ...b.problems];
   if (problems.length > 0) return { ok: false, problems };
-  return { ok: true, state: next, site: rec.site };
+  const scenario = marketingChatScenario({ floor: f.floor });
+  const none = scenario === "new";
+  const next: MarketingIntakeChatState = { ...st, floor: f.floor,
+    brief: b.brief, scenario, ready: false,
+    briefVersion: st.briefVersion + (b.changed ? 1 : 0),
+    study: none || f.site !== null ? null : st.study };
+  return { ok: true, state: next, site: f.site,
+    wantsReview: t.ready === true };
 }

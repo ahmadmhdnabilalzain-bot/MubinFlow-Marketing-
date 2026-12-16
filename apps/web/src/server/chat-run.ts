@@ -2,7 +2,9 @@
 // an agent: no cookie, no redirect, so a test can run them. The page's
 // action file adds the signed-in person and the answer in the address.
 import {
-  marketingIntakeChat, type MarketingIntakeAgent, type MarketingPorts,
+  marketingIntakeChat, type MarketingIntakeAgent,
+  type MarketingIntakeReader, type MarketingIntakeReviewer,
+  type MarketingPorts,
 } from "@payroll/marketing/marketing";
 
 export type ChatPorts = Pick<MarketingPorts, "store" | "files" | "clock"
@@ -10,6 +12,8 @@ export type ChatPorts = Pick<MarketingPorts, "store" | "files" | "clock"
 export type ChatAct =
   | { kind: "start"; client: string; order: string }
   | { kind: "reply"; client: string; text: string }
+  | { kind: "upload"; client: string; text: string;
+    files: { name: string; bytes: Uint8Array }[] }
   | { kind: "confirm"; client: string }
   | { kind: "hand-over"; client: string };
 export type ChatSaid = { ok: boolean; code?: string; message?: string };
@@ -19,16 +23,31 @@ export const noChatAgent: MarketingIntakeAgent = async () => {
   throw new Error("the chat agent is not connected on this host");
 };
 
+/** The reviewer of a host that has none: no brief is ever enough. */
+export const noChatReviewer: MarketingIntakeReviewer = async () => {
+  throw new Error("the chat reviewer is not connected on this host");
+};
+
+/** Who holds a chat: the agent, the reviewer, the file reader. */
+export type ChatPeople = { agent: MarketingIntakeAgent;
+  reviewer: MarketingIntakeReviewer; reader?: MarketingIntakeReader };
+
+async function run(chat: ReturnType<typeof marketingIntakeChat>,
+  a: ChatAct) {
+  switch (a.kind) {
+    case "start": return chat.start({ client: a.client, order: a.order,
+      service: "website" });
+    case "reply": return chat.reply(a.client, a.text);
+    case "upload": return chat.upload(a.client, a.files, a.text);
+    case "confirm": return chat.confirm(a.client);
+    default: return chat.handOver(a.client);
+  }
+}
+
 /** Runs one act of the chat and says how it went. */
-export async function chatAct(ports: ChatPorts,
-  agent: MarketingIntakeAgent, a: ChatAct): Promise<ChatSaid> {
-  const chat = marketingIntakeChat({ ports, agent });
-  const r = a.kind === "start"
-    ? await chat.start({ client: a.client, order: a.order,
-      service: "website" })
-    : a.kind === "reply" ? await chat.reply(a.client, a.text)
-      : a.kind === "confirm" ? await chat.confirm(a.client)
-        : await chat.handOver(a.client);
+export async function chatAct(ports: ChatPorts, who: ChatPeople,
+  a: ChatAct): Promise<ChatSaid> {
+  const r = await run(marketingIntakeChat({ ports, ...who }), a);
   return r.ok ? { ok: true }
     : { ok: false, code: r.code, message: r.message };
 }
@@ -39,6 +58,7 @@ export async function chatView(ports: ChatPorts, client: string) {
   if (!r.ok) return null;
   const s = r.record;
   return { status: s.status, ready: s.ready, order: s.order,
+    scenario: s.scenario, uploads: s.uploads.map((u) => u.name),
     turns: s.turns.map((t) => ({ from: t.from, text: t.text })),
     notice: s.notice ?? null };
 }

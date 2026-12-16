@@ -61,27 +61,32 @@ test('a signed intake of the chat opens a client job', () => {
   assert.deepEqual(o.intake, { kind: 'chat', file: f });
 });
 
-test('an intake with a field empty, unconfirmed or unanswered is refused',
-  () => {
-    const bad = (s, re) => assert.match(signedIntakeProblems(s).join('|'), re);
-    const s = signedIntake();
-    delete s.brief.goal;
-    bad(s, /required field empty: goal/);
-    bad({ ...signedIntake(), clientConfirmedAt: undefined },
-      /client has not confirmed/);
-    bad(signedIntake({ languages: { value: 'french' } }),
-      /languages holds a value that is not allowed/);
-    const site = signedIntake({ 'existing-site': { value: 'https://a.ae/' } });
-    bad(site, /required field empty: text-plan/);
-    bad(site, /website study is missing/);
-    const open = { ...site, brief: { ...site.brief, 'text-plan':
-      { value: 'keep' } }, websiteStudy: { read: true, findings: [
-      { id: 'legal-pages', ask: true }] } };
-    bad(open, /finding not answered: legal-pages/);
-    const f = put('bad.json', s);
-    assert.match(intakeProblems({ intake: f, job: 'client' }).join(),
-      /signed intake: required field empty: goal/);
-  });
+test('an intake missing a gate is refused', () => {
+  const bad = (s, re) => assert.match(signedIntakeProblems(s).join('|'), re);
+  assert.deepEqual(signedIntakeProblems(signedIntake()), []);
+  const s = signedIntake();
+  delete s.floor.contact;
+  bad(s, /floor fact not given: contact/);
+  bad(signedIntake({ clientConfirmedAt: undefined }),
+    /client has not confirmed/);
+  bad(signedIntake({ review: undefined }), /no recorded yes/);
+  bad(signedIntake({ review: { ...signedIntake().review,
+    enough: false } }), /no recorded yes/);
+  bad(signedIntake({ review: { ...signedIntake().review,
+    by: 'someone' } }), /no recorded yes/);
+  bad(signedIntake({ review: { ...signedIntake().review,
+    scenario: 'upgrade' } }), /judged another scenario/);
+  bad(signedIntake({ scenario: 'upgrade' }),
+    /an upgrade needs the website study/);
+  bad(signedIntake({ scenario: 'later' }), /scenario is not/);
+  bad(signedIntake({ brief: {} }), /brief is empty/);
+  const up = signedIntake({ scenario: 'upgrade', websiteStudy: { read: true },
+    review: { ...signedIntake().review, scenario: 'upgrade' } });
+  assert.deepEqual(signedIntakeProblems(up), []);
+  const f = put('bad.json', s);
+  assert.match(intakeProblems({ intake: f, job: 'client' }).join(),
+    /signed intake: floor fact not given: contact/);
+});
 
 test('no step on an order that has no intake', () => {
   const f = path.join(dir, 'old.json');

@@ -24,7 +24,6 @@ export * from "./orchestrator-steps";
 export * from "./worker";
 export * from "./intake";
 export * from "./intake-chat";
-export * from "./intake-chat-agent";
 export * from "./intake-chat-apply";
 export * from "./intake-chat-fields";
 export * from "./intake-chat-sign";

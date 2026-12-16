@@ -32,6 +32,17 @@ export async function sendChat(f: FormData) {
     text: text(f, "text") }));
 }
 
+/** The client sends files, with words if it likes (at most 5, 8 MB). */
+export async function uploadChat(f: FormData) {
+  const seat = await requireClientPerson();
+  const files = await Promise.all(f.getAll("files")
+    .filter((x): x is File => typeof x !== "string" && x.size > 0)
+    .slice(0, 5).map(async (x) => ({ name: x.name,
+      bytes: new Uint8Array(await x.arrayBuffer()) })));
+  back(await runChat({ kind: "upload", client: seat.client,
+    text: text(f, "text"), files }));
+}
+
 export async function confirmChat() {
   const seat = await requireClientPerson();
   back(await runChat({ kind: "confirm", client: seat.client }));

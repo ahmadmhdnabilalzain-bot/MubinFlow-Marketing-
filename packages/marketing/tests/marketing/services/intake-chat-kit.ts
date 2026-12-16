@@ -1,9 +1,11 @@
 // The rig of the intake chat tests: the made-up site of the survey
-// tests behind a fake viewer, and an agent that plays a script and
-// keeps what it was given at each turn.
+// tests behind a fake viewer, an agent that plays a script and a
+// reviewer that plays a list of verdicts; both keep what they got.
 import {
   marketingIntakeChat, type MarketingIntakeAgent,
   type MarketingIntakeAgentInput, type MarketingIntakeAgentTurn,
+  type MarketingIntakeReviewer, type MarketingIntakeReviewerInput,
+  type MarketingIntakeVerdict,
 } from "../../../src/marketing";
 import { t9Rig } from "./t9-kit";
 import { ORIGIN, worldAnswers, worldPages } from "../site-world";
@@ -24,22 +26,41 @@ export function scripted(...steps: Script[]) {
     if (!s) throw new Error("no script");
     return s(i);
   };
-  return { agent, seen, calls: () => n };
+  return { agent, seen };
 }
 
-export async function chatRig(steps: Script[], o: { site?: boolean } = {}) {
-  const r = await t9Rig(o.site === false ? {} : { site: { world:
-    worldAnswers(worldPages()) } });
+/** A reviewer that gives each verdict in turn, then the last again. */
+export function verdicts(...v: (MarketingIntakeVerdict | Error)[]) {
+  const seen: MarketingIntakeReviewerInput[] = [];
+  let n = 0;
+  const reviewer: MarketingIntakeReviewer = async (i) => {
+    seen.push(i);
+    const x = v[Math.min(n++, v.length - 1)]!;
+    if (x instanceof Error) throw x;
+    return x;
+  };
+  return { reviewer, seen };
+}
+
+export const YES = { enough: true, gaps: [] };
+
+export async function chatRig(steps: Script[], v = [YES],
+  o: { reader?: boolean } = {}) {
+  const r = await t9Rig({ site: { world: worldAnswers(worldPages()) } });
   const s = scripted(...steps);
-  const chat = marketingIntakeChat({ ports: r.ports, agent: s.agent });
-  return { r, chat, ...s };
+  const rv = verdicts(...v);
+  const chat = marketingIntakeChat({ ports: r.ports, agent: s.agent,
+    reviewer: rv.reviewer,
+    ...(o.reader ? { reader: async ({ bytes }) => ({ ok: true as const,
+      text: new TextDecoder().decode(bytes) }) } : {}) });
+  return { r, chat, seen: s.seen, reviews: rv.seen };
 }
 
-/** Every plain field of the website service, answered. */
-export const PLAIN = [
-  ["business", "Dune Bakery, bread and pastry"],
-  ["audience", "families in Dubai"], ["goal", "online orders"],
-  ["languages", "en+ar"], ["pages", "home, menu, contact"],
-  ["brand", "logo and gold colour"], ["contact", "form and phone"],
-  ["approver", "the owner"],
-].map(([field, value]) => ({ field: field!, value: value! }));
+/** The floor of a client with no site, and a brief in the agent's own
+ * headings. */
+export const NEW_FLOOR = [{ field: "contact", value: "Mariam, 0501234567" },
+  { field: "language", value: "English and Arabic" },
+  { field: "site", value: "none" }];
+export const BRIEF = [{ heading: "The business",
+  text: "A home bakery selling custom cakes in Dubai." },
+{ heading: "Pages wanted", text: "Home, shop, about, contact." }];

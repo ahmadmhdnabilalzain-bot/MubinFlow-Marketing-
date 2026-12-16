@@ -509,6 +509,8 @@
       "start": "Start the chat",
       "noOrder": "Pick the website service at checkout; the chat opens here.",
       "say": "Your answer",
+      "files": "Photos, lists, logos or documents",
+      "upload": "Send the files",
       "send": "Send",
       "confirm": "Yes, this is right: confirm",
       "handOver": "Send to the design team",

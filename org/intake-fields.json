@@ -1,25 +1,12 @@
 {
   "note": [
-    "The required fields of the intake chat of the website service",
-    "(LEDGER 4lm). The contract holds the same list in",
-    "packages/contract/src/marketing-intake-chat.ts; a test fails when",
-    "the two differ. tools/lib/intake-gate.mjs reads this file."
+    "The floor of the intake chat of the website service (LEDGER 4lq):",
+    "facts the business cannot run without. The contract holds the same",
+    "lists in packages/contract/src/marketing-intake-chat.ts; a test",
+    "fails when the two differ. tools/lib/intake-gate.mjs reads this."
   ],
   "service": "website",
-  "fields": [
-    { "field": "business" },
-    { "field": "audience" },
-    { "field": "goal" },
-    { "field": "languages", "allowed": ["en", "ar", "en+ar"] },
-    { "field": "pages" },
-    { "field": "brand" },
-    { "field": "contact" },
-    { "field": "approver" },
-    { "field": "existing-site" },
-    { "field": "text-plan", "onlyWithSite": true,
-      "allowed": ["keep", "replace", "mixed"] },
-    { "field": "legal-pages",
-      "allowed": ["agency-standard", "client-supplies"] }
-  ],
-  "legalPages": ["privacy", "terms", "cookies"]
+  "scenarios": ["upgrade", "new"],
+  "floor": ["contact", "language", "site"],
+  "reviewer": "account-manager"
 }

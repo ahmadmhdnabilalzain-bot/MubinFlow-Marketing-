@@ -8,7 +8,7 @@ import { viewChat } from "../../../server/chat";
 import { requireClientPerson } from "../../../server/seat";
 import { signupWorld } from "../../../server/signup";
 import {
-  confirmChat, handOverChat, sendChat, startChat,
+  confirmChat, handOverChat, sendChat, startChat, uploadChat,
 } from "./actions";
 
 export const generateMetadata = pageTitle("clientChat");
@@ -42,6 +42,14 @@ export default async function Chat({ searchParams }: {
         <Area name="text" dir="auto" maxLength={2000} required
           aria-label={t("say")} />
         <Button type="submit">{t("send")}</Button>
+      </form> : null}
+      {view.status === "open" ? <form action={uploadChat}
+        className="grid gap-2">
+        <input type="file" name="files" multiple aria-label={t("files")}
+          className="min-h-11 text-sm" />
+        <Area name="text" dir="auto" maxLength={1500}
+          aria-label={t("say")} />
+        <Button type="submit">{t("upload")}</Button>
       </form> : null}
       {view.status === "open" && view.ready ? <form action={confirmChat}>
         <Button type="submit" data-testid="confirm">{t("confirm")}

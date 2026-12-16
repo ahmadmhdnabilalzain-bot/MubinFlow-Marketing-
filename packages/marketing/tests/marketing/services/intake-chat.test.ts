@@ -1,190 +1,243 @@
-// The intake chat (LEDGER 4lm steps 1 to 3, 4lc): the gates are held
-// by the code whatever the agent says, the site's findings are put and
-// answered before the hand-over, and the signed intake is the client
-// brief with the website study attached.
+// The intake chat (LEDGER 4lm, 4lq, 4ls): the gates are held by the
+// code whatever the agent says. The floor, the survey for an upgrade,
+// the reviewer's recorded yes for the brief as it stands, and the
+// client's confirmation each stop the hand-over; a new site needs no
+// survey. The agent's words and headings are its own.
 import { describe, expect, it } from "vitest";
 import { MarketingSignedIntake } from "@payroll/contract";
 import {
-  marketingIntakeAgent, marketingIntakeParse,
+  marketingChatProblems, marketingSignIntake,
 } from "../../../src/marketing";
-import { CLIENT, PLAIN, SITE, chatRig } from "./intake-chat-kit";
+import {
+  BRIEF, CLIENT, NEW_FLOOR, SITE, YES, chatRig,
+} from "./intake-chat-kit";
 
 const OPEN = { client: CLIENT, order: "o-1", service: "website" as const };
 const ask = (say: string) => () => ({ say });
+const fin = { say: "Shall I send this?", floor: NEW_FLOOR, brief: BRIEF,
+  ready: true };
 
-describe("one question at a time", () => {
-  it("refuses a turn with two questions, then takes a good one",
-    async () => {
-      const { chat, seen } = await chatRig([
-        ask("What is your name? And your goal?"), ask("What is your name?")]);
-      const s = await chat.start(OPEN);
-      expect(s.ok && s.say).toBe("What is your name?");
-      expect(seen[1]!.notice).toMatch(/2 questions/);
-    });
-  it("gives up after its tries and keeps why", async () => {
-    const { chat } = await chatRig([ask("A? B?")]);
-    const s = await chat.start(OPEN);
-    expect(s).toMatchObject({ ok: false, code: "agent-refused" });
-  });
-});
+async function ready(rig: Awaited<ReturnType<typeof chatRig>>) {
+  await rig.chat.start(OPEN);
+  const r = await rig.chat.reply(CLIENT, "Everything, in one go.");
+  if (!r.ok) throw new Error(r.message);
+  return r.state;
+}
 
-describe("the hand-over gate", () => {
-  it("refuses ready while a required field is empty", async () => {
-    const { chat, seen } = await chatRig([
-      ask("What is your business?"),
-      () => ({ say: "Done. Confirm?", ready: true,
-        record: [{ field: "business", value: "Dune Bakery" }] }),
-      () => ({ say: "Your audience?" })]);
-    await chat.start(OPEN);
-    const r = await chat.reply(CLIENT, "Dune Bakery");
+describe("the floor", () => {
+  it("refuses ready while a floor fact is missing, and does not ask "
+    + "the reviewer", async () => {
+    const rig = await chatRig([ask("Hello, what do you do?"),
+      () => ({ say: "Done?", ready: true, brief: BRIEF,
+        floor: [NEW_FLOOR[0]!] }), ask("And your site?")]);
+    await rig.chat.start(OPEN);
+    const r = await rig.chat.reply(CLIENT, "cakes");
     expect(r.ok && r.state.ready).toBe(false);
-    expect(seen[2]!.notice).toMatch(/not ready: required fields empty/);
-    expect((await chat.confirm(CLIENT))).toMatchObject({ ok: false,
-      code: "not-ready" });
-    expect((await chat.handOver(CLIENT))).toMatchObject({ ok: false,
-      code: "not-ready" });
+    expect(rig.seen[2]!.notice).toMatch(
+      /floor facts not given: language, site/);
+    expect(rig.reviews).toHaveLength(0);
+    expect((await rig.chat.confirm(CLIENT)).ok).toBe(false);
   });
-  it("records nothing before the client has spoken", async () => {
-    const { chat, seen } = await chatRig([
-      () => ({ say: "Hi?", record: [{ field: "business", value: "X" }] }),
-      ask("Hi?")]);
-    const s = await chat.start(OPEN);
-    expect(s.ok && s.state.answers).toEqual({});
-    expect(seen[1]!.notice).toMatch(/before the client speaks/);
+  it("records nothing before the client speaks", async () => {
+    const rig = await chatRig([
+      () => ({ say: "Hi", floor: [NEW_FLOOR[0]!] }), ask("Hi")]);
+    const s = await rig.chat.start(OPEN);
+    expect(s.ok && s.state.floor).toEqual({});
+    expect(rig.seen[1]!.notice).toMatch(/before the client speaks/);
   });
-  it("refuses a value a field does not allow and unknown fields",
+  it("takes only floor facts there; the rest goes in the brief",
     async () => {
-      const { chat, seen } = await chatRig([
-        ask("Which languages?"),
-        () => ({ say: "Which?", record: [
-          { field: "languages", value: "french" },
-          { field: "favourite-colour", value: "blue" }] }),
-        ask("Which languages, en, ar or both?")]);
-      await chat.start(OPEN);
-      await chat.reply(CLIENT, "French");
-      expect(seen[2]!.notice).toMatch(/languages.*en, ar, en\+ar/);
-      expect(seen[2]!.notice).toMatch(/not a field/);
+      const rig = await chatRig([ask("Hello"), () => ({ say: "y",
+        floor: [{ field: "colour", value: "gold" }] }), ask("z")]);
+      await rig.chat.start(OPEN);
+      await rig.chat.reply(CLIENT, "hello");
+      expect(rig.seen[2]!.notice).toMatch(/not a floor fact/);
+    });
+  it("lets the agent ask whatever it likes: no question count, no "
+    + "values", async () => {
+    const rig = await chatRig([ask("Who? What? Why? Where?")]);
+    const s = await rig.chat.start(OPEN);
+    expect(s.ok && s.say).toBe("Who? What? Why? Where?");
+  });
+});
+
+describe("a new site (no site, no survey)", () => {
+  it("hands over with the reviewer's yes and the client's confirm",
+    async () => {
+      const rig = await chatRig([ask("Tell me about the business."),
+        () => fin]);
+      const st = await ready(rig);
+      expect(st).toMatchObject({ scenario: "new", ready: true });
+      expect((await rig.r.ports.store.get(CLIENT, "site-survey", CLIENT)).ok)
+        .toBe(false);
+      expect(rig.reviews[0]).toMatchObject({ scenario: "new",
+        brief: { "The business": expect.any(String) } });
+      expect(Object.keys(rig.reviews[0]!)).not.toContain("turns");
+      expect((await rig.chat.confirm(CLIENT)).ok).toBe(true);
+      const h = await rig.chat.handOver(CLIENT);
+      if (!h.ok) throw new Error(h.message);
+      expect(MarketingSignedIntake.parse(h.signed)).toBeTruthy();
+      expect(h.signed).toMatchObject({ scenario: "new",
+        websiteStudy: null, review: { enough: true, by: "account-manager" } });
     });
 });
 
-describe("a client with no website", () => {
-  const none = [...PLAIN, { field: "existing-site", value: "none" },
-    { field: "legal-pages", value: "no special need" }];
-  it("needs no text plan, takes the legal default and signs", async () => {
-    const { chat, r } = await chatRig([ask("Business?"),
-      () => ({ say: "All set, confirm?", record: [...none].map((x) => (
-        x.value === "no special need" ? { ...x, value: "no-special-need" }
-          : x)), ready: true })], { site: false });
-    await chat.start(OPEN);
-    const x = await chat.reply(CLIENT, "everything");
-    expect(x.ok && x.state.ready).toBe(true);
-    expect((await chat.confirm(CLIENT)).ok).toBe(true);
-    const h = await chat.handOver(CLIENT);
-    if (!h.ok) throw new Error(h.message);
-    expect(MarketingSignedIntake.parse(h.signed)).toBeTruthy();
-    expect(h.signed.legal).toMatchObject({ drafter: "agency-standard",
-      pages: ["privacy", "terms", "cookies"] });
-    expect(h.signed.brief["legal-pages"]).toMatchObject({
-      value: "agency-standard", source: "default" });
-    expect(h.signed.websiteStudy).toBeNull();
-    expect(h.signed.requiredFields).not.toContain("text-plan");
-    const sv = await r.ports.store.get(CLIENT, "site-survey", CLIENT);
-    expect(sv.ok).toBe(false);
-  });
-});
-const GIVE = [...PLAIN, { field: "existing-site", value: SITE },
-  { field: "legal-pages", value: "no-special-need" }];
-
-describe("a client with a website", () => {
-  it("runs the survey, holds the hand-over until every finding is put "
-    + "and answered, and attaches the study", async () => {
-    const { chat, seen, r } = await chatRig([
-      ask("Do you have a website?"),
-      () => ({ say: "Great.", record: GIVE }),
-      (i) => ({ say: "Keep or replace the text?",
-        put: i.openFindings.map((f) => f.id) }),
-      () => ({ say: "Confirm?", ready: true }),
-      (i) => ({ say: "Confirm everything?", ready: true,
-        record: [{ field: "text-plan", value: "keep" }],
-        resolve: i.openFindings.map((f) => ({ finding: f.id,
-          note: "client answered" })) }),
-    ]);
-    await chat.start(OPEN);
-    const a = await chat.reply(CLIENT, "yes, " + SITE);
-    if (!a.ok) throw new Error(a.message);
-    expect(a.state.study?.read).toBe(true);
-    expect((await r.ports.store.get(CLIENT, "site-survey", CLIENT)).ok)
+describe("an upgrade (the site is surveyed)", () => {
+  const give = [NEW_FLOOR[0]!, NEW_FLOOR[1]!, { field: "site", value: SITE }];
+  it("runs the survey when the site is given and shows the agent its "
+    + "facts; the study is in the signed intake", async () => {
+    const rig = await chatRig([ask("Do you have a site?"),
+      () => ({ say: "Looking.", floor: give, brief: BRIEF }),
+      () => ({ say: "Confirm?", ready: true, brief: BRIEF })]);
+    const st = await ready(rig);
+    expect(st.scenario).toBe("upgrade");
+    expect(st.study?.read).toBe(true);
+    expect((await rig.r.ports.store.get(CLIENT, "site-survey", CLIENT)).ok)
       .toBe(true);
-    const ids = seen.at(-1)!.openFindings.map((f) => f.id);
-    expect(ids).toEqual(expect.arrayContaining(["text-plan",
-      "legal-pages", "languages"]));
-    const b = await chat.reply(CLIENT, "keep the text, the rest is fine");
-    if (!b.ok) throw new Error(b.message);
-    expect(seen[4]!.notice).toMatch(/not ready: findings of the site/);
-    expect(b.state.ready).toBe(true);
-    expect((await chat.confirm(CLIENT)).ok).toBe(true);
-    const h = await chat.handOver(CLIENT);
-    if (!h.ok) throw new Error(h.message);
-    expect(h.signed.websiteStudy).toMatchObject({ read: true,
-      address: SITE, pages: 30 });
-    expect(h.signed.brief["text-plan"]!.value).toBe("keep");
-    expect(h.signed.requiredFields).toContain("text-plan");
+    expect(rig.seen[2]!.siteFacts.map((f) => f.id)).toContain("text-plan");
+    await rig.chat.confirm(CLIENT);
+    const h = await rig.chat.handOver(CLIENT);
+    expect(h.ok && h.signed.websiteStudy).toMatchObject({ read: true,
+      pages: 30 });
   });
-  it("refuses a finding resolved before it was put to the client",
+  it("cannot hand over a record that has the site but no survey",
     async () => {
-      const { chat, seen } = await chatRig([
-        ask("Site?"), () => ({ say: "ok", record: GIVE }),
-        () => ({ say: "Fine.", resolve: [{ finding: "text-plan",
-          note: "assumed" }] }),
-        (i) => ({ say: "Keep or replace?", put: [i.openFindings[0]!.id] })]);
-      await chat.start(OPEN);
-      await chat.reply(CLIENT, SITE);
-      expect(seen.at(-1)!.notice).toMatch(/was not put to the client/);
+      const rig = await chatRig([ask("x"), () => fin]);
+      const st = await ready(rig);
+      const bad = { ...st, floor: { ...st.floor, site: { value: SITE,
+        at: st.floor["site"]!.at } }, scenario: "upgrade" as const };
+      expect(marketingChatProblems(bad).join()).toMatch(
+        /an upgrade needs the survey/);
     });
-  it("says so plainly when the site cannot be read", async () => {
-    const { chat } = await chatRig([ask("Site?"),
-      () => ({ say: "ok", record: [{ field: "existing-site",
-        value: "https://no-such-site.example/" }] }), ask("Text plan?")]);
-    await chat.start(OPEN);
-    const a = await chat.reply(CLIENT, "https://no-such-site.example/");
-    expect(a.ok && a.state.study).toMatchObject({ read: false });
+  it("says plainly when the site cannot be read, and goes on",
+    async () => {
+      const rig = await chatRig([ask("Site?"), () => ({ say: "ok",
+        floor: [...NEW_FLOOR.slice(0, 2), { field: "site",
+          value: "https://no-such-site.example/" }], brief: BRIEF }),
+      ask("What went wrong with it?")]);
+      await rig.chat.start(OPEN);
+      const r = await rig.chat.reply(CLIENT, "https://no-such-site.example/");
+      expect(r.ok && r.state.study).toMatchObject({ read: false });
+    });
+});
+
+describe("the reviewer's gate", () => {
+  it("sends its gaps back to the agent, which asks in its own words",
+    async () => {
+      const rig = await chatRig([ask("Business?"), () => fin,
+        () => ({ say: "One more thing: do you have photos?" }),
+        () => ({ ...fin, say: "Now?" })],
+      [{ enough: false, gaps: ["no photos or words held"] }, YES]);
+      await rig.chat.start(OPEN);
+      const a = await rig.chat.reply(CLIENT, "all of it");
+      expect(a.ok && a.say).toBe("One more thing: do you have photos?");
+      expect(a.ok && a.state.ready).toBe(false);
+      expect(rig.seen[2]!.notice).toMatch(/no photos or words held/);
+      expect((await rig.chat.confirm(CLIENT))).toMatchObject({ ok: false,
+        code: "not-ready" });
+      const b = await rig.chat.reply(CLIENT, "yes, I have photos");
+      expect(b.ok && b.state.ready).toBe(true);
+    });
+  it("will not hand over or confirm without a recorded yes, and a "
+    + "later change of the brief takes the yes away", async () => {
+    const rig = await chatRig([ask("x"), () => fin, () => ({
+      say: "I changed a heading.", brief: [{ heading: "Pages wanted",
+        text: "Home, shop, blog." }] }), () => fin],
+    [YES]);
+    await ready(rig);
+    const c = await rig.chat.reply(CLIENT, "add a blog");
+    expect(c.ok && c.state.ready).toBe(false);
+    expect((await rig.chat.confirm(CLIENT)).ok).toBe(false);
+    expect((await rig.chat.handOver(CLIENT)).ok).toBe(false);
+    expect(rig.reviews).toHaveLength(1);
+  });
+  it("refuses loudly when the reviewer fails", async () => {
+    const rig = await chatRig([ask("x"), () => fin],
+      [new Error("reviewer down") as never]);
+    await rig.chat.start(OPEN);
+    const r = await rig.chat.reply(CLIENT, "all");
+    expect(r).toMatchObject({ ok: false, code: "agent-refused" });
+    expect((r as { message: string }).message).toMatch(/reviewer down/);
+  });
+  it("closes the chat after the client confirms", async () => {
+    const rig = await chatRig([ask("x"), () => fin]);
+    await ready(rig);
+    await rig.chat.confirm(CLIENT);
+    expect(await rig.chat.reply(CLIENT, "wait")).toMatchObject({
+      ok: false, code: "closed" });
   });
 });
 
-describe("the confirmation and the agent's prompt", () => {
-  const all = [...PLAIN, { field: "existing-site", value: "none" },
-    { field: "legal-pages", value: "client-supplies" }];
-  it("signs nothing before the client confirms, and closes after",
+describe("uploads", () => {
+  it("keeps the file, reads it and tells the agent", async () => {
+    const rig = await chatRig([ask("Hi"), ask("Thanks for the list.")],
+      [YES], { reader: true });
+    await rig.chat.start(OPEN);
+    const r = await rig.chat.upload(CLIENT, [{ name: "products.csv",
+      bytes: new TextEncoder().encode("cake,60\nbread,12") }], "my list");
+    if (!r.ok) throw new Error(r.message);
+    expect(r.state.uploads[0]).toMatchObject({ name: "products.csv",
+      read: true, summary: "cake,60 bread,12" });
+    expect(rig.seen.at(-1)!.state.turns.at(-1)!.text).toMatch(
+      /uploaded products.csv: cake,60/);
+  });
+  it("says so when no reader can read the file", async () => {
+    const rig = await chatRig([ask("Hi"), ask("Could you send it as a "
+      + "list?")]);
+    await rig.chat.start(OPEN);
+    const r = await rig.chat.upload(CLIENT, [{ name: "a.png",
+      bytes: new Uint8Array([1, 2, 3]) }]);
+    expect(r.ok && r.state.uploads[0]!.read).toBe(false);
+    expect(rig.seen.at(-1)!.state.turns.at(-1)!.text).toMatch(
+      /could not be read/);
+  });
+});
+
+describe("the signing refuses what the gates did not pass", () => {
+  const sign = async () => {
+    const rig = await chatRig([ask("x"), () => fin]);
+    const st = await ready(rig);
+    const at = "2026-12-16T10:00:00.000Z";
+    return { rig, st, at,
+      confirmed: { ...st, status: "confirmed" as const, confirmedAt: at } };
+  };
+  it("signs a confirmed chat that has the yes for this brief",
     async () => {
-      const { chat } = await chatRig([ask("Business?"),
-        () => ({ say: "Confirm?", record: all, ready: true }),
-        ask("Anything to change?")], { site: false });
-      await chat.start(OPEN);
-      await chat.reply(CLIENT, "all of it");
-      expect((await chat.handOver(CLIENT)).ok).toBe(false);
-      await chat.confirm(CLIENT);
-      expect(await chat.reply(CLIENT, "wait")).toMatchObject({ ok: false,
-        code: "closed" });
-      const h = await chat.handOver(CLIENT);
-      expect(h.ok && h.signed.legal).toMatchObject({
-        drafter: "client-supplies", pages: [] });
-      expect(h.ok && h.signed.legal.note).toMatch(/not legal advice/);
+      const { confirmed, at } = await sign();
+      expect(marketingSignIntake(confirmed, at).ok).toBe(true);
     });
-  it("an agent over a model sends the rules and reads its JSON",
-    async () => {
-      const sent: string[] = [];
-      const agent = marketingIntakeAgent(async (sys, user) => {
-        sent.push(sys, user);
-        return 'Sure. {"say":"Your business name?","ready":false}';
-      });
-      const r = await chatRig([ask("x")], { site: false });
-      const st = (await r.chat.start(OPEN));
-      if (!st.ok) throw new Error(st.message);
-      const t = await agent({ state: st.state, required: [],
-        openFindings: [] });
-      expect(t).toEqual({ say: "Your business name?", ready: false });
-      expect(sent[0]).toMatch(/ONE question at a time/);
-      expect(sent[0]).toMatch(/UAE only/);
-      expect(() => marketingIntakeParse("no json")).toThrow(/no JSON/);
-    });
+  it("refuses a brief changed after the yes, a missing yes and a yes "
+    + "of the other scenario", async () => {
+    const { confirmed, at } = await sign();
+    const why = (s: typeof confirmed) => {
+      const r = marketingSignIntake(s, at);
+      return r.ok ? "" : r.problems.join("|");
+    };
+    expect(why({ ...confirmed, briefVersion: confirmed.briefVersion + 1 }))
+      .toMatch(/no recorded yes/);
+    const { review: _r, ...none } = confirmed;
+    expect(why(none)).toMatch(/no recorded yes/);
+    expect(why({ ...confirmed, review: { ...confirmed.review!,
+      scenario: "upgrade" } })).toMatch(/no recorded yes/);
+    expect(why({ ...confirmed, review: { ...confirmed.review!,
+      enough: false } })).toMatch(/no recorded yes/);
+  });
+  it("refuses a chat the client has not confirmed", async () => {
+    const { rig } = await sign();
+    expect(await rig.chat.handOver(CLIENT)).toMatchObject({ ok: false,
+      code: "not-ready" });
+  });
+  it("drops the survey when the client says there is no site after "
+    + "all", async () => {
+    const rig = await chatRig([ask("Site?"), () => ({ say: "Looking.",
+      floor: [NEW_FLOOR[0]!, NEW_FLOOR[1]!, { field: "site",
+        value: SITE }] }), ask("I see your pages."),
+    () => ({ say: "Ah, none?", floor: [{
+      field: "site", value: "none" }] })]);
+    await rig.chat.start(OPEN);
+    const a = await rig.chat.reply(CLIENT, SITE);
+    expect(a.ok && a.state.study?.read).toBe(true);
+    const b = await rig.chat.reply(CLIENT, "sorry, no site");
+    expect(b.ok && b.state).toMatchObject({ scenario: "new", study: null });
+  });
 });

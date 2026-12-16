@@ -14,7 +14,19 @@ FAULT: a stand-in file that does not exist is accepted
 FAULT: an unconfirmed intake passes
   file: tools/lib/intake-gate.mjs
   tests failed: 1
-    not ok 4 - an intake with a field empty, unconfirmed or unanswered is refused
+    not ok 4 - an intake missing a gate is refused
+FAULT: an intake needs no recorded yes
+  file: tools/lib/intake-gate.mjs
+  tests failed: 1
+    not ok 4 - an intake missing a gate is refused
+FAULT: an upgrade needs no website study
+  file: tools/lib/intake-gate.mjs
+  tests failed: 1
+    not ok 4 - an intake missing a gate is refused
+FAULT: a missing floor fact passes
+  file: tools/lib/intake-gate.mjs
+  tests failed: 1
+    not ok 4 - an intake missing a gate is refused
 FAULT: a step runs on an order with no intake
   file: tools/visual-flow.mjs
   tests failed: 1
