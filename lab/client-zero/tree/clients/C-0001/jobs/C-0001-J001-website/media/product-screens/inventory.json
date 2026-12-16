@@ -1,0 +1,502 @@
+[
+  {
+    "name": "client-home",
+    "size": "desktop",
+    "url": "/client",
+    "file": "client-home-desktop.png",
+    "status": "ok",
+    "fits": true,
+    "heading": "M",
+    "text": "M\nMubinFlow - Marketing\nالعربية\nNoor Owner\nYour work\n\nWhat waits for you, how your month is going, and your set-up.\n\nWhat waits for me\n3\nQuestions for me\n14\nSet-up steps done\n2 / 6\nMy figures\nMy plan and prices\nOrders and invoices"
+  },
+  {
+    "name": "client-plan",
+    "size": "desktop",
+    "url": "/client/plan",
+    "file": "client-plan-desktop.png",
+    "status": "ok",
+    "fits": true,
+    "heading": "M",
+    "text": "M\nMubinFlow - Marketing\nالعربية\nNoor Owner\nYour plan\n\nWhat each tier buys, line by line, and what you have chosen.\n\nYou have not chosen a tier yet. Choose on the waiting page\n\nThe tiers on offer\nNo recommendation has reached you yet."
+  },
+  {
+    "name": "client-waiting",
+    "size": "desktop",
+    "url": "/client/waiting",
+    "file": "client-waiting-desktop.png",
+    "status": "ok",
+    "fits": true,
+    "heading": "M",
+    "text": "M\nMubinFlow - Marketing\nالعربية\nNoor Owner\nWhat waits for me\n\nNewest first. Approve with one touch, or say no with a comment.\n\nA piece\nVersion 2\nNew version\n\nWhat you asked for on version 1 · 8 Dec 2026, 13:00\n\nShow the blue cup, not the white one.\n\nInstagram\n10 Dec 2026, 10:00\n\nOur blue cup is back on the counter, filled at seven.\n\nApprove\nSay no, with a comment\nOpen the preview\nA piece\nInstagram\n8 Dec 2026, 10:00\n\nSwipe: 3 pictures\n\nFresh from the oven at seven. Come early, they go fast.\n\nApprove\nSay no, with a comment\nOpen the preview\nA piece\nInstagram\n8 Dec 2026, 10:00\n\nمخبزنا يفتح أبوابه كل صباح. تفضلوا بزيارتنا.\n\nApprove\nSay no, with a comment\nOpen the preview"
+  },
+  {
+    "name": "client-orders",
+    "size": "desktop",
+    "url": "/client/orders",
+    "file": "client-orders-desktop.png",
+    "status": "ok",
+    "fits": true,
+    "heading": "M",
+    "text": "M\nMubinFlow - Marketing\nالعربية\nNoor Owner\nOrders and invoices\n\nYour own orders, what is paid, and the invoice for each.\n\nOrders\nNo order yet.\nInvoices\nNo invoice yet."
+  },
+  {
+    "name": "client-questions",
+    "size": "desktop",
+    "url": "/client/questions",
+    "file": "client-questions-desktop.png",
+    "status": "ok",
+    "fits": true,
+    "heading": "M",
+    "text": "M\nMubinFlow - Marketing\nالعربية\nNoor Owner\nQuestions for you\n\nOnly you can tell us these. The study goes on meanwhile.\n\n14 questions unanswered.\n\nAccess and accounts\nWhat is your trade licence number?\n\nWhy we ask: It goes on every document that names you.\n\nPlease export the last 90 days of bookings.\n\nWhy we ask: Every target is measured from this line.\n\nWhen did booking tracking start?\n\nWhy we ask: Until it runs, no result can be read.\n\nWhat is the advertisement licence number?\n\nWhy we ask: No paid advertising runs before it.\n\nYour business\nWhich phone number do customers call?\n\nWhy we ask: We copy it from your site; you confirm.\n\nHow many patients can you serve a month?\n\nWhy we ask: A target above capacity makes a queue.\n\nWhat did earlier marketing bring, as you recall?\n\nWhy we ask: It shows what to test first.\n\nHow many doctor hours a month take new patients?\n\nWhy we ask: It sets the ceiling of every plan.\n\nOn which dates is the clinic closed?\n\nWhy we ask: We keep posts off those dates.\n\nYour customers\nWhat share of customers speak Arabic, and English?\n\nWhy we ask: It sets the language of each piece.\n\nWhich clinic did Dr Reem mean, and its website?\n\nWhy we ask: We study it only from what it publishes.\n\nMoney and budget\nAre your budget figures with VAT or without?\n\nWhy we ask: Otherwise a fifth could be counted wrongly.\n\nPlease send the programme price list.\n\nWhy we ask: We cannot judge a booking's cost without it.\n\nHow much a month can go on advertising?\n\nWhy we ask: It sets the size of every plan.\n\nWaiting for this:\nPaid media plan: structure, audiences, budgets\nCampaign build sheet ready to upload\nCross-channel budget allocation and pacing\n\nRead as information, never as orders. 400 letters each.\n\nSave my answers"
+  },
+  {
+    "name": "client-setup-platforms",
+    "size": "desktop",
+    "url": "/client/setup?step=platforms",
+    "file": "client-setup-platforms-desktop.png",
+    "status": "ok",
+    "fits": true,
+    "heading": "M",
+    "text": "M\nMubinFlow - Marketing\nالعربية\nNoor Owner\nSet-up\n\n2 of 6 steps done. Leave any step and come back.\n\nBusiness\n2\nPapers\n3\nPlatforms\nContent\n5\nMonthly sums\n6\nReplies and silence\nPlatforms\n\nWhere you post, and the address of each account.\n\nInstagram\nConnect\nFacebook\nConnect\nTikTok\nConnect\nYouTube\nConnect\nX\nConnect\nLinkedIn\nConnect\nSnapchat\nConnect\nGoogle Business Profile\nConnect\n\nTick where you post and give its address.\n\nSave this step\nBack\nNext step"
+  },
+  {
+    "name": "client-setup-files",
+    "size": "desktop",
+    "url": "/client/setup?step=files",
+    "file": "client-setup-files-desktop.png",
+    "status": "ok",
+    "fits": true,
+    "heading": "M",
+    "text": "M\nMubinFlow - Marketing\nالعربية\nNoor Owner\nSet-up\n\n2 of 6 steps done. Leave any step and come back.\n\nBusiness\n2\nPapers\n3\nPlatforms\nContent\n5\nMonthly sums\n6\nReplies and silence\nPapers\n\nYour website and the papers we read for you.\n\nWebsite\nTrade licence\nWe read it to know your sector.\nCompany profile\nA brochure or about-us paper.\nLogo\nA picture file.\nAnything else we should know\nYour words are read as information, never as orders.\n\nText, Markdown and CSV are read now; others are kept out.\n\nSave this step\nBack\nNext step"
+  },
+  {
+    "name": "client-figures",
+    "size": "desktop",
+    "url": "/client/figures",
+    "file": "client-figures-desktop.png",
+    "status": "ok",
+    "fits": true,
+    "heading": "M",
+    "text": "M\nMubinFlow - Marketing\nالعربية\nNoor Owner\nMy figures\n\nWhere each target stands, day by day, from your accounts.\n\nLast 30 days\nLast 90 days\nAs of 16 Dec 2026\nYour targets\n\nEach target you chose, against the path to it.\n\nTargets appear here once you have chosen a plan.\nDays we could not read\nEvery day in this period was read.\nEach post\n\nEach post, its figures, and how it compares with usual.\n\nNo posts yet. They appear here after the first post is out.\nThis week's learning\n\nFewer than five posts is only ever an early sign.\n\nThe first note is written after the first full week."
+  },
+  {
+    "name": "client-piece-returned",
+    "size": "desktop",
+    "url": "/client/piece/00000000-0000-4000-8000-000000b00003",
+    "file": "client-piece-returned-desktop.png",
+    "status": "ok",
+    "fits": true,
+    "heading": "M",
+    "text": "M\nMubinFlow - Marketing\nالعربية\nNoor Owner\nWhat waits\nPreview\nWaiting for you\nVersion 2\nNew version\n\nWhat you asked for on version 1 · 8 Dec 2026, 13:00\n\nShow the blue cup, not the white one.\n\nInstagram\n10 Dec 2026, 10:00\n\nOur blue cup is back on the counter, filled at seven.\n\nApprove\nSay no, with a comment\n\nSilence counts as approval after the hours you set.\n\nAsk for a small change\n1 left\nQuick choices\nFemale voice\nMale voice\nMusic\nA colour\nA word\nA cut\nSend the change\nAsk for a full rework\n1 left of 3 pieces this month"
+  },
+  {
+    "name": "operator-home",
+    "size": "desktop",
+    "url": "/operator",
+    "file": "operator-home-desktop.png",
+    "status": "ok",
+    "fits": true,
+    "heading": "M",
+    "text": "M\nMubinFlow\nالعربية\nSign in\n\nThis application is private. Sign in to see your work.\n\nSign in by e-mail\n\nWe send a link to your address. Open it in this browser.\n\nE-mail address\nSend me a link\n\nGoogle sign-in is not offered yet.\n\nDevelopment sign-in\n\nOnly on a development machine. Never offered in production.\n\nPerson\nOperator · operator\nNoor Owner · client-owner\nSami Member · client-member\nContinue"
+  },
+  {
+    "name": "operator-client",
+    "size": "desktop",
+    "url": "/operator/demo-bakery",
+    "file": "operator-client-desktop.png",
+    "status": "ok",
+    "fits": true,
+    "heading": "M",
+    "text": "M\nMubinFlow - Marketing\nالعربية\nOperator\nClients\nStanding\nHealth\nCosts\nFirst shot\nClients\nKestrel Bakery\n\nمخبز الباشق\n\nWhat waits now\n\nEach item says who it waits for and why.\n\nFor the client\nPublish a post made and signed off after the release\nNo valid person's release names this action.\nFor the client\nPublish a post made and signed off after the release\nNo valid person's release names this action.\nFor the client\nPublish a post made and signed off after the release\nNo valid person's release names this action.\nWhat the client asked to change\n\nA no with a comment, sent back to its maker.\n\nSent back\npiece 00000000-0000-4000-8000-000000b00003\nready\nNoor Owner · 8 Dec 2026, 13:00\n\nShow the blue cup, not the white one.\n\nDocuments\n\nIn the order of work, each with its state and who said what.\n\nArabic assessment of a new client\nv1\nSigned off\n\nMade by arabic-editor on 6 Dec 2026\n\nNo review is recorded.\n\nSigned off by creative-director on 16 Dec 2026\nCopy assessment of a new client\nv1\nSigned off\n\nMade by copywriter on 6 Dec 2026\n\nNo review is recorded.\n\nSigned off by creative-director on 16 Dec 2026\nDesign assessment of a new client\nv1\nSigned off\n\nMade by graphic-designer on 6 Dec 2026\n\nNo review is recorded.\n\nSigned off by creative-director on 16 Dec 2026\nSocial assessment of a new client\nv1\nSigned off\n\nMade by social-media-manager on 6 Dec 2026\n\nNo review is recorded.\n\nSigned off by account-manager on 16 Dec 2026\nStructured client brief with baseline\nv1\nReleased\n\nMade by client-onboarding on 6 Dec 2026\n\nNo review is recorded.\n\nSigned off by account-manager on 16 Dec 2026\nApproved by Noor Owner on 16 Dec 2026\nReleased\nMarket, competitor, audience and keyword research\nv1\nSigned off\n\nMade by marketing-strategist on 6 Dec 2026\n\nNo review is recorded.\n\nSigned off by account-manager on 16 Dec 2026\nWhat each agent did\n\nIn order; steps that ran at the same time name each other.\n\n1\nclient-onboarding\nstart · client-brief v1\ndone\n\n16 Dec 2026, 21:07 · 2 tool calls · US$0.001\n\n2\naccount-manager\nsign-off · client-brief v1\ndone\n\n16 Dec 2026, 21:07 · 1 tool calls · US$0.001\n\n3\nsocial-media-manager\nstart · assessment-social v1\ndone\n\n16 Dec 2026, 21:07 · 1 tool calls · US$0.001 · beside 4, 5, 6, 7\n\n4\ncopywriter\nstart · assessment-copy v1\ndone\n\n16 Dec 2026, 21:07 · 1 tool calls · US$0.001 · beside 3, 5, 6, 7\n\n5\ngraphic-designer\nstart · assessment-design v1\ndone\n\n16 Dec 2026, 21:07 · 1 tool calls · US$0.001 · beside 3, 4, 6, 7\n\n6\narabic-editor\nstart · assessment-arabic v1\ndone\n\n16 Dec 2026, 21:07 · 1 tool calls · US$0.001 · beside 3, 4, 5, 7\n\n7\nmarketing-strategist\nstart · research-dossier v1\ndone\n\n16 Dec 2026, 21:07 · 1 tool calls · US$0.001 · beside 3, 4, 5, 6\n\n8\naccount-manager\nsign-off · assessment-social v1\ndone\n\n16 Dec 2026, 21:07 · 1 tool calls · US$0.001 · beside 9, 10, 11, 12\n\n9\ncreative-director\nsign-off · assessment-copy v1\ndone\n\n16 Dec 2026, 21:07 · 1 tool calls · US$0.001 · beside 8, 10, 11, 12\n\n10\ncreative-director\nsign-off · assessment-design v1\ndone\n\n16 Dec"
+  },
+  {
+    "name": "operator-client-strategy-doc",
+    "size": "desktop",
+    "url": "/operator/demo-bakery/doc/client-brief/1",
+    "file": "operator-client-strategy-doc-desktop.png",
+    "status": "ok",
+    "fits": true,
+    "heading": "M",
+    "text": "M\nMubinFlow - Marketing\nالعربية\nOperator\nClients\nStanding\nHealth\nCosts\nFirst shot\ndemo-bakery\nStructured client brief with baseline\nreleased\nMade by client-onboarding on 6 Dec 2026\nv1\nBaseline\nTaken On\n2026-12-06\nNumbers\nNumber\nBookings\nSource And Window\nBooking sheet, 2026-08 to 2026-10\nTracking Class\ntrusted\nValue\nUnit\ncount\nValue\n55\nNumber\nInstagram followers\nSource And Window\nProfile, 2026-12-06\nTracking Class\ntrusted\nValue\nUnit\ncount\nValue\n8100\nNumber\nGoogle rating\nSource And Window\nBusiness Profile, 2026-12-06\nTracking Class\ntrusted\nValue\nUnit\nstars\nValue\n4.3\nNumber\nGoogle reviews\nSource And Window\nBusiness Profile, 2026-12-06\nTracking Class\ntrusted\nValue\nUnit\ncount\nValue\n212\nNumber\nSearch clicks\nSource And Window\nSearch Console, 16 mo\nTracking Class\npartial\nValue\nAsked Of\nFaisal, the decision-maker\nNot Known\nFrom export\nNumber\nSite visits\nSource And Window\nGA4, from install\nTracking Class\nbroken\nValue\nAsked Of\nFaisal, the decision-maker\nNot Known\nGA4 starts 2026-12-06\nNumber\nBooking events\nSource And Window\nGA4, page views only\nTracking Class\nbroken\nValue\nUnit\ncount\nValue\n0\nBrand And Assets\nApproval Route\nFaisal checks facts, then Dr Reem approves every medical claim and image\nReputation\n4.3 from 212 reviews; praise for the doctors, a few complaints about waiting time (observed, Business Profile)\nTone Of Voice Observed\nConsistent and clean on Instagram posts\nForbidden Claims\nNo cure or guaranteed result\nNo naming a patient\nNo price comparison with another clinic\nInventory Result Per Asset\nAsset\tFinding\tResult\n\nLogo\n\t\nRaster only, no vector master\n\t\npoor\n\nPhotography\n\t\n40 images, 12 of usable size, no model releases\n\t\npoor\n\nBrand guide\n\t\nNo brand guide\n\t\nmissing\n\nConsent forms for before-and-after images\n\t\nMissing\n\t\nmissing\nStrategic Priorities\nFill weekday slots\nBuild the laser line\nBudget\nAgency Fee\n12000.00\nPlatform Payer\nclient-card\nVerdict\nworkable\nCoverage\nAssumption\nAll 55 current bookings are organic (no paid history is known)\nValue\nUnit\nratio\nValue\n2.4\nExtra Results Needed\nArithmetic\n95 - 55 = 40 a month\nResults\nUnit\ncount\nValue\n40\nMedia Monthly\nAsked Of\nthe owner\nNot Known\nThe owner enters the sums at set-up\nResults Bought At Ceiling\nArithmetic\n25,000 / 260 = 96 booked consultations a month\nResults\nUnit\ncount\nValue\n96\nVat Basis\nAsked Of\nFaisal, the decision-maker\nNot Known\nFaisal confirms by 2026-12-09\nBusiness Goal\nQuote\nWe want the clinic full of the right new patients, and we want Instagram to stop being a place we only post to.\nSuccess At Day90\nA steady flow of booked first consultations and a number the clinic trusts.\nChannels And History\nRan Before\nNo paid history known\nAccounts\nAccount\tConfirmation\tOrigin\tOwner\n\nInstagram, 8,100 followers, two posts a week\n\t\nasked\n\t\nlinked-from-site\n\t\nThe clinic\n\nGoogle Business Profile, 4.3 from 212 reviews\n\t–\t–\t\nThe clinic\n\nWordPress site, English only, slow on mobile\n\t–\t–\t\nThe clinic\nClaimed Results\nAsked Of\nFaisal, the decision-maker\nNot Known\nNot stated; ask Faisal\nConversion Events\nFi"
+  },
+  {
+    "name": "operator-orders",
+    "size": "desktop",
+    "url": "/operator/orders",
+    "file": "operator-orders-desktop.png",
+    "status": "ok",
+    "fits": true,
+    "heading": "M",
+    "text": "M\nMubinFlow - Marketing\nالعربية\nOperator\nClients\nStanding\nHealth\nCosts\nFirst shot\nNew clients' orders\n\nOrders from sign-up, by month.\n\nNo study fee: the study starts at sign-up.\n\nexample-cafe-desktop-cd84ea · 2026-12 · standard\n\nPaid · AED 1,237.84\n\npicture post on instagram ×12\nreel on instagram, 15 seconds ×8\nBoosting of published pieces ×1\nPassed on at cost: tax treatment to be confirmed.\nSEO and GEO ×1\n\nexample-cafe-desktop-dad4d8 · 2026-12 · standard\n\nPaid · AED 1,237.84\n\npicture post on instagram ×12\nreel on instagram, 15 seconds ×8\nBoosting of published pieces ×1\nPassed on at cost: tax treatment to be confirmed.\nSEO and GEO ×1\n\nexample-cafe-phone-6bbc47 · 2026-12 · standard\n\nPaid · AED 1,237.84\n\npicture post on instagram ×12\nreel on instagram, 15 seconds ×8\nBoosting of published pieces ×1\nPassed on at cost: tax treatment to be confirmed.\nSEO and GEO ×1\n\nexample-cafe-phone-99eb78 · 2026-12 · standard\n\nPaid · AED 1,237.84\n\npicture post on instagram ×12\nreel on instagram, 15 seconds ×8\nBoosting of published pieces ×1\nPassed on at cost: tax treatment to be confirmed.\nSEO and GEO ×1"
+  },
+  {
+    "name": "operator-costs",
+    "size": "desktop",
+    "url": "/operator/costs",
+    "file": "operator-costs-desktop.png",
+    "status": "ok",
+    "fits": true,
+    "heading": "M",
+    "text": "M\nMubinFlow - Marketing\nالعربية\nOperator\nClients\nStanding\nHealth\nCosts\nFirst shot\nCosts\n\nEach part of a piece's cost and the cost of work with no piece.\n\nThe cost table\n\nSetting beside observed, and which is in use.\n\nshort-video · film, one shotper second\n\nWhole cost US$0.274\n\nPart\tSetting\tObserved\tIn use\nGeneration\tUS$0.139\tnot measured\tsetting2026-12-06\nFinishing\tUS$0.03\tnot measured\tsetting2026-12-01\nSound\tUS$0.015\tnot measured\tsetting2026-12-01\nAgents\tUS$0.06\tnot measured\tsetting2026-12-01\nReview\tUS$0.03\tnot measured\tsetting2026-12-01\n\nimage · single pictureper piece\n\nWhole cost US$0.4372\n\nPart\tSetting\tObserved\tIn use\nGeneration\tUS$0.0672\tnot measured\tsetting2026-12-06\nFinishing\tUS$0.02\tnot measured\tsetting2026-12-01\nSound\tUS$0.00\tnot measured\tsetting2026-12-01\nAgents\tUS$0.25\tnot measured\tsetting2026-12-01\nReview\tUS$0.10\tnot measured\tsetting2026-12-01\n\ncarousel · carouselper slide\n\nWhole cost US$0.2472\n\nPart\tSetting\tObserved\tIn use\nGeneration\tUS$0.0672\tnot measured\tsetting2026-12-06\nFinishing\tUS$0.02\tnot measured\tsetting2026-12-01\nSound\tUS$0.00\tnot measured\tsetting2026-12-01\nAgents\tUS$0.12\tnot measured\tsetting2026-12-01\nReview\tUS$0.04\tnot measured\tsetting2026-12-01\n\nstory · single pictureper piece\n\nWhole cost US$0.2972\n\nPart\tSetting\tObserved\tIn use\nGeneration\tUS$0.0672\tnot measured\tsetting2026-12-06\nFinishing\tUS$0.02\tnot measured\tsetting2026-12-01\nSound\tUS$0.00\tnot measured\tsetting2026-12-01\nAgents\tUS$0.15\tnot measured\tsetting2026-12-01\nReview\tUS$0.06\tnot measured\tsetting2026-12-01\n\nSEO and GEOservice: search\n\nWhole cost US$7.50\n\nPart\tSetting\tObserved\tIn use\nGeneration\tUS$0.00\tnot measured\tsetting2026-12-01\nFinishing\tUS$0.00\tnot measured\tsetting2026-12-01\nSound\tUS$0.00\tnot measured\tsetting2026-12-01\nAgents\tUS$6.00\tnot measured\tsetting2026-12-01\nReview\tUS$1.50\tnot measured\tsetting2026-12-01\n\nWebsite upkeepservice: website\n\nWhole cost US$5.00\n\nPart\tSetting\tObserved\tIn use\nGeneration\tUS$0.00\tnot measured\tsetting2026-12-01\nFinishing\tUS$0.00\tnot measured\tsetting2026-12-01\nSound\tUS$0.00\tnot measured\tsetting2026-12-01\nAgents\tUS$4.00\tnot measured\tsetting2026-12-01\nReview\tUS$1.00\tnot measured\tsetting2026-12-01\n\nEmail programmeservice: email\n\nWhole cost US$3.80\n\nPart\tSetting\tObserved\tIn use\nGeneration\tUS$0.00\tnot measured\tsetting2026-12-01\nFinishing\tUS$0.00\tnot measured\tsetting2026-12-01\nSound\tUS$0.00\tnot measured\tsetting2026-12-01\nAgents\tUS$3.00\tnot measured\tsetting2026-12-01\nReview\tUS$0.80\tnot measured\tsetting2026-12-01\nWork that makes no piece, by client\n\nThe study and each month, from the agents' runs.\n\nKestrel Bakery · demo-bakery\n\nStudy cost: US$0.012no study fee set\n\nassessment-social\nUS$0.002\nassessment-arabic\nUS$0.002\nassessment-design\nUS$0.002\nclient-brief\nUS$0.002\nassessment-copy\nUS$0.002\nresearch-dossier\nUS$0.002\n\nAccount work by month\n\nNo month yet.\n\nexample-cafe-desktop-cd84ea · example-cafe-desktop-cd84ea\n\nStudy cost: US$0.00no study fee set\n\nAccount work by month\n\nNo month yet.\n\nexample-cafe-desktop-dad4d8 · example-cafe-desktop-dad4d8\n"
+  },
+  {
+    "name": "operator-health",
+    "size": "desktop",
+    "url": "/operator/health",
+    "file": "operator-health-desktop.png",
+    "status": "ok",
+    "fits": true,
+    "heading": "M",
+    "text": "M\nMubinFlow - Marketing\nالعربية\nOperator\nClients\nStanding\nHealth\nCosts\nFirst shot\nHealth\n\nWhat runs, waits, fails and costs, now.\n\n←\n\nAs of 16 Dec 2026, 21:17\n\nAlerts\n\nOne alert for each cause; sent through the notifier.\n\nNo alert has been raised.\nRuns by state\n\nWaiting\n\n16\n\nWaiting\n\nRunning\n\n6\n\nRunning\n\nDone\n\n310\n\nDone\n\nFailed\n\n3\n\nFailed\n\nHeld\n\n0\n\nHeld\nQueue\n\nDepth and the oldest unit, by kind.\n\nKind\tWaiting\tOldest waits\tBound\nagent-run\nA person waits\t4\t7 min\t10 min\nstudy\nBackground\t12\t45 min\t360 min\nFailures by cause\n\nOf 60 runs finished in the last hour, 1 failed.\n\nCause\tLast hour\tLast day\nvendor-timeout\t0\t1\nVendors against their limits\n\nUse of each key in the minute and in the day.\n\nmodel-providerkey-a\n\nWithin limits\ntokens a minute\n120,000 / 400,000\ntokens a day\n3,000,000 / 20,000,000\n\nLimits read 7 Dec 2026\n\nCost today\n\nIn AED, against each budget.\n\nBy client\ndemo-bakery\ndemo-bakery budget\nAED 12.50 / AED 40.00\ndemo-florist\ndemo-florist budget\nAED 9.00 / AED 40.00\nBy vendor\nmodel-provider\nmodel-provider budget\nAED 21.50 / AED 400.00\nGrants about to lapse\nNo grant lapses soon.\nDaily read\n\nEach client's figures for today.\n\ndemo-bakery\n16 Dec 2026, 16:13\nRead\ndemo-florist\n16 Dec 2026, 16:13\nRead"
+  },
+  {
+    "name": "operator-standing",
+    "size": "desktop",
+    "url": "/operator/standing",
+    "file": "operator-standing-desktop.png",
+    "status": "ok",
+    "fits": true,
+    "heading": "M",
+    "text": "M\nMubinFlow - Marketing\nالعربية\nOperator\nClients\nStanding\nHealth\nCosts\nFirst shot\nStanding against targets\n\nEvery client's standing, the open alarms and how old they are.\n\nKestrel Bakery\n\nمخبز الباشق\n\nNot read\n\nNo open alarm\n\nexample-cafe-desktop-cd84ea\n\nNot read\n\nNo open alarm\n\nexample-cafe-desktop-dad4d8\n\nNot read\n\nNo open alarm\n\nexample-cafe-phone-6bbc47\n\nNot read\n\nNo open alarm\n\nexample-cafe-phone-99eb78\n\nNot read\n\nNo open alarm\n\noperator-own\n\nNot read\n\nNo open alarm"
+  },
+  {
+    "name": "operator-first-shot",
+    "size": "desktop",
+    "url": "/operator/first-shot",
+    "file": "operator-first-shot-desktop.png",
+    "status": "ok",
+    "fits": true,
+    "heading": "M",
+    "text": "M\nMubinFlow - Marketing\nالعربية\nOperator\nClients\nStanding\nHealth\nCosts\nFirst shot\nFirst shot\n\nHow often the first paid try is used, and what waste costs.\n\n-\ntoo few to judge\n\n0 of 0 assets were used on the first try.\n\nWaste: US$0.00 · 0 attempts not yet settled\n\nAim 90%. Alarm below 80%. Needs 20 assets to mean much.\n\nUnder 20 assets so far: the rate concludes nothing.\n\nBy agent\n\nThe agent that asked for the paid call.\n\nNo paid attempt yet.\nBy service\n\nThe service the client's work is booked to.\n\nNo paid attempt yet.\nWaste by cause\n\nThe cause named when an output was refused.\n\nNo waste yet."
+  },
+  {
+    "name": "sign-in",
+    "size": "desktop",
+    "url": "/sign-in",
+    "file": "sign-in-desktop.png",
+    "status": "ok",
+    "fits": true,
+    "heading": "M",
+    "text": "M\nMubinFlow\nالعربية\nSign in\n\nThis application is private. Sign in to see your work.\n\nSign in by e-mail\n\nWe send a link to your address. Open it in this browser.\n\nE-mail address\nSend me a link\n\nGoogle sign-in is not offered yet.\n\nDevelopment sign-in\n\nOnly on a development machine. Never offered in production.\n\nPerson\nOperator · operator\nNoor Owner · client-owner\nSami Member · client-member\nContinue"
+  },
+  {
+    "name": "sign-up",
+    "size": "desktop",
+    "url": "/sign-up",
+    "file": "sign-up-desktop.png",
+    "status": "ok",
+    "fits": true,
+    "heading": "M",
+    "text": "M\nMubinFlow\nStart with your e-mail\n\nWe send a code to prove the address is yours.\n\nWork e-mail\nSend the code\nالعربية"
+  },
+  {
+    "name": "client-home",
+    "size": "phone",
+    "url": "/client",
+    "file": "client-home-phone.png",
+    "status": "ok",
+    "fits": true,
+    "heading": "M",
+    "text": "M\nالعربية\nYour work\n\nWhat waits for you, how your month is going, and your set-up.\n\nWhat waits for me\n3\nQuestions for me\n14\nSet-up steps done\n2 / 6\nMy figures\nMy plan and prices\nOrders and invoices\nHome\nWaiting\nFigures\nSet-up"
+  },
+  {
+    "name": "client-plan",
+    "size": "phone",
+    "url": "/client/plan",
+    "file": "client-plan-phone.png",
+    "status": "ok",
+    "fits": true,
+    "heading": "M",
+    "text": "M\nالعربية\nYour plan\n\nWhat each tier buys, line by line, and what you have chosen.\n\nYou have not chosen a tier yet. Choose on the waiting page\n\nThe tiers on offer\nNo recommendation has reached you yet.\nHome\nWaiting\nFigures\nSet-up"
+  },
+  {
+    "name": "client-waiting",
+    "size": "phone",
+    "url": "/client/waiting",
+    "file": "client-waiting-phone.png",
+    "status": "ok",
+    "fits": true,
+    "heading": "M",
+    "text": "M\nالعربية\nWhat waits for me\n\nNewest first. Approve with one touch, or say no with a comment.\n\nA piece\nVersion 2\nNew version\n\nWhat you asked for on version 1 · 8 Dec 2026, 13:00\n\nShow the blue cup, not the white one.\n\nInstagram\n10 Dec 2026, 10:00\n\nOur blue cup is back on the counter, filled at seven.\n\nApprove\nSay no, with a comment\nOpen the preview\nA piece\nInstagram\n8 Dec 2026, 10:00\n\nSwipe: 3 pictures\n\nFresh from the oven at seven. Come early, they go fast.\n\nApprove\nSay no, with a comment\nOpen the preview\nA piece\nInstagram\n8 Dec 2026, 10:00\n\nمخبزنا يفتح أبوابه كل صباح. تفضلوا بزيارتنا.\n\nApprove\nSay no, with a comment\nOpen the preview\nHome\nWaiting\nFigures\nSet-up"
+  },
+  {
+    "name": "client-orders",
+    "size": "phone",
+    "url": "/client/orders",
+    "file": "client-orders-phone.png",
+    "status": "ok",
+    "fits": true,
+    "heading": "M",
+    "text": "M\nالعربية\nOrders and invoices\n\nYour own orders, what is paid, and the invoice for each.\n\nOrders\nNo order yet.\nInvoices\nNo invoice yet.\nHome\nWaiting\nFigures\nSet-up"
+  },
+  {
+    "name": "client-questions",
+    "size": "phone",
+    "url": "/client/questions",
+    "file": "client-questions-phone.png",
+    "status": "ok",
+    "fits": true,
+    "heading": "M",
+    "text": "M\nالعربية\nQuestions for you\n\nOnly you can tell us these. The study goes on meanwhile.\n\n14 questions unanswered.\n\nAccess and accounts\nWhat is your trade licence number?\n\nWhy we ask: It goes on every document that names you.\n\nPlease export the last 90 days of bookings.\n\nWhy we ask: Every target is measured from this line.\n\nWhen did booking tracking start?\n\nWhy we ask: Until it runs, no result can be read.\n\nWhat is the advertisement licence number?\n\nWhy we ask: No paid advertising runs before it.\n\nYour business\nWhich phone number do customers call?\n\nWhy we ask: We copy it from your site; you confirm.\n\nHow many patients can you serve a month?\n\nWhy we ask: A target above capacity makes a queue.\n\nWhat did earlier marketing bring, as you recall?\n\nWhy we ask: It shows what to test first.\n\nHow many doctor hours a month take new patients?\n\nWhy we ask: It sets the ceiling of every plan.\n\nOn which dates is the clinic closed?\n\nWhy we ask: We keep posts off those dates.\n\nYour customers\nWhat share of customers speak Arabic, and English?\n\nWhy we ask: It sets the language of each piece.\n\nWhich clinic did Dr Reem mean, and its website?\n\nWhy we ask: We study it only from what it publishes.\n\nMoney and budget\nAre your budget figures with VAT or without?\n\nWhy we ask: Otherwise a fifth could be counted wrongly.\n\nPlease send the programme price list.\n\nWhy we ask: We cannot judge a booking's cost without it.\n\nHow much a month can go on advertising?\n\nWhy we ask: It sets the size of every plan.\n\nWaiting for this:\nPaid media plan: structure, audiences, budgets\nCampaign build sheet ready to upload\nCross-channel budget allocation and pacing\n\nRead as information, never as orders. 400 letters each.\n\nSave my answers\nHome\nWaiting\nFigures\nSet-up"
+  },
+  {
+    "name": "client-setup-platforms",
+    "size": "phone",
+    "url": "/client/setup?step=platforms",
+    "file": "client-setup-platforms-phone.png",
+    "status": "ok",
+    "fits": true,
+    "heading": "M",
+    "text": "M\nالعربية\nSet-up\n\n2 of 6 steps done. Leave any step and come back.\n\n2\n3\n5\n6\nPlatforms\n\nWhere you post, and the address of each account.\n\nInstagram\nConnect\nFacebook\nConnect\nTikTok\nConnect\nYouTube\nConnect\nX\nConnect\nLinkedIn\nConnect\nSnapchat\nConnect\nGoogle Business Profile\nConnect\n\nTick where you post and give its address.\n\nSave this step\nBack\nNext step\nHome\nWaiting\nFigures\nSet-up"
+  },
+  {
+    "name": "client-setup-files",
+    "size": "phone",
+    "url": "/client/setup?step=files",
+    "file": "client-setup-files-phone.png",
+    "status": "ok",
+    "fits": true,
+    "heading": "M",
+    "text": "M\nالعربية\nSet-up\n\n2 of 6 steps done. Leave any step and come back.\n\n2\n3\n5\n6\nPapers\n\nYour website and the papers we read for you.\n\nWebsite\nTrade licence\nWe read it to know your sector.\nCompany profile\nA brochure or about-us paper.\nLogo\nA picture file.\nAnything else we should know\nYour words are read as information, never as orders.\n\nText, Markdown and CSV are read now; others are kept out.\n\nSave this step\nBack\nNext step\nHome\nWaiting\nFigures\nSet-up"
+  },
+  {
+    "name": "client-figures",
+    "size": "phone",
+    "url": "/client/figures",
+    "file": "client-figures-phone.png",
+    "status": "ok",
+    "fits": true,
+    "heading": "M",
+    "text": "M\nالعربية\nMy figures\n\nWhere each target stands, day by day, from your accounts.\n\nLast 30 days\nLast 90 days\nAs of 16 Dec 2026\nYour targets\n\nEach target you chose, against the path to it.\n\nTargets appear here once you have chosen a plan.\nDays we could not read\nEvery day in this period was read.\nEach post\n\nEach post, its figures, and how it compares with usual.\n\nNo posts yet. They appear here after the first post is out.\nThis week's learning\n\nFewer than five posts is only ever an early sign.\n\nThe first note is written after the first full week.\nHome\nWaiting\nFigures\nSet-up"
+  },
+  {
+    "name": "client-piece-returned",
+    "size": "phone",
+    "url": "/client/piece/00000000-0000-4000-8000-000000b00003",
+    "file": "client-piece-returned-phone.png",
+    "status": "ok",
+    "fits": true,
+    "heading": "M",
+    "text": "M\nالعربية\nWhat waits\nPreview\nWaiting for you\nVersion 2\nNew version\n\nWhat you asked for on version 1 · 8 Dec 2026, 13:00\n\nShow the blue cup, not the white one.\n\nInstagram\n10 Dec 2026, 10:00\n\nOur blue cup is back on the counter, filled at seven.\n\nApprove\nSay no, with a comment\n\nSilence counts as approval after the hours you set.\n\nAsk for a small change\n1 left\nQuick choices\nFemale voice\nMale voice\nMusic\nA colour\nA word\nA cut\nSend the change\nAsk for a full rework\n1 left of 3 pieces this month\nHome\nWaiting\nFigures\nSet-up"
+  },
+  {
+    "name": "operator-home",
+    "size": "phone",
+    "url": "/operator",
+    "file": "operator-home-phone.png",
+    "status": "ok",
+    "fits": true,
+    "heading": "M",
+    "text": "M\nMubinFlow\nالعربية\nSign in\n\nThis application is private. Sign in to see your work.\n\nSign in by e-mail\n\nWe send a link to your address. Open it in this browser.\n\nE-mail address\nSend me a link\n\nGoogle sign-in is not offered yet.\n\nDevelopment sign-in\n\nOnly on a development machine. Never offered in production.\n\nPerson\nOperator · operator\nNoor Owner · client-owner\nSami Member · client-member\nContinue"
+  },
+  {
+    "name": "operator-client",
+    "size": "phone",
+    "url": "/operator/demo-bakery",
+    "file": "operator-client-phone.png",
+    "status": "ok",
+    "fits": true,
+    "heading": "M",
+    "text": "M\nالعربية\nClients\nStanding\nHealth\nCosts\nFirst shot\nClients\nKestrel Bakery\n\nمخبز الباشق\n\nWhat waits now\n\nEach item says who it waits for and why.\n\nFor the client\nPublish a post made and signed off after the release\nNo valid person's release names this action.\nFor the client\nPublish a post made and signed off after the release\nNo valid person's release names this action.\nFor the client\nPublish a post made and signed off after the release\nNo valid person's release names this action.\nWhat the client asked to change\n\nA no with a comment, sent back to its maker.\n\nSent back\npiece 00000000-0000-4000-8000-000000b00003\nready\nNoor Owner · 8 Dec 2026, 13:00\n\nShow the blue cup, not the white one.\n\nDocuments\n\nIn the order of work, each with its state and who said what.\n\nArabic assessment of a new client\nv1\nSigned off\n\nMade by arabic-editor on 6 Dec 2026\n\nNo review is recorded.\n\nSigned off by creative-director on 16 Dec 2026\nCopy assessment of a new client\nv1\nSigned off\n\nMade by copywriter on 6 Dec 2026\n\nNo review is recorded.\n\nSigned off by creative-director on 16 Dec 2026\nDesign assessment of a new client\nv1\nSigned off\n\nMade by graphic-designer on 6 Dec 2026\n\nNo review is recorded.\n\nSigned off by creative-director on 16 Dec 2026\nSocial assessment of a new client\nv1\nSigned off\n\nMade by social-media-manager on 6 Dec 2026\n\nNo review is recorded.\n\nSigned off by account-manager on 16 Dec 2026\nStructured client brief with baseline\nv1\nReleased\n\nMade by client-onboarding on 6 Dec 2026\n\nNo review is recorded.\n\nSigned off by account-manager on 16 Dec 2026\nApproved by Noor Owner on 16 Dec 2026\nReleased\nMarket, competitor, audience and keyword research\nv1\nSigned off\n\nMade by marketing-strategist on 6 Dec 2026\n\nNo review is recorded.\n\nSigned off by account-manager on 16 Dec 2026\nWhat each agent did\n\nIn order; steps that ran at the same time name each other.\n\n1\nclient-onboarding\nstart · client-brief v1\ndone\n\n16 Dec 2026, 21:07 · 2 tool calls · US$0.001\n\n2\naccount-manager\nsign-off · client-brief v1\ndone\n\n16 Dec 2026, 21:07 · 1 tool calls · US$0.001\n\n3\nsocial-media-manager\nstart · assessment-social v1\ndone\n\n16 Dec 2026, 21:07 · 1 tool calls · US$0.001 · beside 4, 5, 6, 7\n\n4\ncopywriter\nstart · assessment-copy v1\ndone\n\n16 Dec 2026, 21:07 · 1 tool calls · US$0.001 · beside 3, 5, 6, 7\n\n5\ngraphic-designer\nstart · assessment-design v1\ndone\n\n16 Dec 2026, 21:07 · 1 tool calls · US$0.001 · beside 3, 4, 6, 7\n\n6\narabic-editor\nstart · assessment-arabic v1\ndone\n\n16 Dec 2026, 21:07 · 1 tool calls · US$0.001 · beside 3, 4, 5, 7\n\n7\nmarketing-strategist\nstart · research-dossier v1\ndone\n\n16 Dec 2026, 21:07 · 1 tool calls · US$0.001 · beside 3, 4, 5, 6\n\n8\naccount-manager\nsign-off · assessment-social v1\ndone\n\n16 Dec 2026, 21:07 · 1 tool calls · US$0.001 · beside 9, 10, 11, 12\n\n9\ncreative-director\nsign-off · assessment-copy v1\ndone\n\n16 Dec 2026, 21:07 · 1 tool calls · US$0.001 · beside 8, 10, 11, 12\n\n10\ncreative-director\nsign-off · assessment-design v1\ndone\n\n16 Dec 2026, 21:07 · 1 tool calls · U"
+  },
+  {
+    "name": "operator-client-strategy-doc",
+    "size": "phone",
+    "url": "/operator/demo-bakery/doc/client-brief/1",
+    "file": "operator-client-strategy-doc-phone.png",
+    "status": "ok",
+    "fits": true,
+    "heading": "M",
+    "text": "M\nالعربية\nClients\nStanding\nHealth\nCosts\nFirst shot\ndemo-bakery\nStructured client brief with baseline\nreleased\nMade by client-onboarding on 6 Dec 2026\nv1\nBaseline\nTaken On\n2026-12-06\nNumbers\nNumber\nBookings\nSource And Window\nBooking sheet, 2026-08 to 2026-10\nTracking Class\ntrusted\nValue\nUnit\ncount\nValue\n55\nNumber\nInstagram followers\nSource And Window\nProfile, 2026-12-06\nTracking Class\ntrusted\nValue\nUnit\ncount\nValue\n8100\nNumber\nGoogle rating\nSource And Window\nBusiness Profile, 2026-12-06\nTracking Class\ntrusted\nValue\nUnit\nstars\nValue\n4.3\nNumber\nGoogle reviews\nSource And Window\nBusiness Profile, 2026-12-06\nTracking Class\ntrusted\nValue\nUnit\ncount\nValue\n212\nNumber\nSearch clicks\nSource And Window\nSearch Console, 16 mo\nTracking Class\npartial\nValue\nAsked Of\nFaisal, the decision-maker\nNot Known\nFrom export\nNumber\nSite visits\nSource And Window\nGA4, from install\nTracking Class\nbroken\nValue\nAsked Of\nFaisal, the decision-maker\nNot Known\nGA4 starts 2026-12-06\nNumber\nBooking events\nSource And Window\nGA4, page views only\nTracking Class\nbroken\nValue\nUnit\ncount\nValue\n0\nBrand And Assets\nApproval Route\nFaisal checks facts, then Dr Reem approves every medical claim and image\nReputation\n4.3 from 212 reviews; praise for the doctors, a few complaints about waiting time (observed, Business Profile)\nTone Of Voice Observed\nConsistent and clean on Instagram posts\nForbidden Claims\nNo cure or guaranteed result\nNo naming a patient\nNo price comparison with another clinic\nInventory Result Per Asset\nAsset\tFinding\tResult\n\nLogo\n\t\nRaster only, no vector master\n\t\npoor\n\nPhotography\n\t\n40 images, 12 of usable size, no model releases\n\t\npoor\n\nBrand guide\n\t\nNo brand guide\n\t\nmissing\n\nConsent forms for before-and-after images\n\t\nMissing\n\t\nmissing\nStrategic Priorities\nFill weekday slots\nBuild the laser line\nBudget\nAgency Fee\n12000.00\nPlatform Payer\nclient-card\nVerdict\nworkable\nCoverage\nAssumption\nAll 55 current bookings are organic (no paid history is known)\nValue\nUnit\nratio\nValue\n2.4\nExtra Results Needed\nArithmetic\n95 - 55 = 40 a month\nResults\nUnit\ncount\nValue\n40\nMedia Monthly\nAsked Of\nthe owner\nNot Known\nThe owner enters the sums at set-up\nResults Bought At Ceiling\nArithmetic\n25,000 / 260 = 96 booked consultations a month\nResults\nUnit\ncount\nValue\n96\nVat Basis\nAsked Of\nFaisal, the decision-maker\nNot Known\nFaisal confirms by 2026-12-09\nBusiness Goal\nQuote\nWe want the clinic full of the right new patients, and we want Instagram to stop being a place we only post to.\nSuccess At Day90\nA steady flow of booked first consultations and a number the clinic trusts.\nChannels And History\nRan Before\nNo paid history known\nAccounts\nAccount\tConfirmation\tOrigin\tOwner\n\nInstagram, 8,100 followers, two posts a week\n\t\nasked\n\t\nlinked-from-site\n\t\nThe clinic\n\nGoogle Business Profile, 4.3 from 212 reviews\n\t–\t–\t\nThe clinic\n\nWordPress site, English only, slow on mobile\n\t–\t–\t\nThe clinic\nClaimed Results\nAsked Of\nFaisal, the decision-maker\nNot Known\nNot stated; ask Faisal\nConversion Events\nFires On\tLast Verified\tName\tTool\n"
+  },
+  {
+    "name": "operator-orders",
+    "size": "phone",
+    "url": "/operator/orders",
+    "file": "operator-orders-phone.png",
+    "status": "ok",
+    "fits": true,
+    "heading": "M",
+    "text": "M\nالعربية\nClients\nStanding\nHealth\nCosts\nFirst shot\nNew clients' orders\n\nOrders from sign-up, by month.\n\nNo study fee: the study starts at sign-up.\n\nexample-cafe-desktop-cd84ea · 2026-12 · standard\n\nPaid · AED 1,237.84\n\npicture post on instagram ×12\nreel on instagram, 15 seconds ×8\nBoosting of published pieces ×1\nPassed on at cost: tax treatment to be confirmed.\nSEO and GEO ×1\n\nexample-cafe-desktop-dad4d8 · 2026-12 · standard\n\nPaid · AED 1,237.84\n\npicture post on instagram ×12\nreel on instagram, 15 seconds ×8\nBoosting of published pieces ×1\nPassed on at cost: tax treatment to be confirmed.\nSEO and GEO ×1\n\nexample-cafe-phone-6bbc47 · 2026-12 · standard\n\nPaid · AED 1,237.84\n\npicture post on instagram ×12\nreel on instagram, 15 seconds ×8\nBoosting of published pieces ×1\nPassed on at cost: tax treatment to be confirmed.\nSEO and GEO ×1\n\nexample-cafe-phone-99eb78 · 2026-12 · standard\n\nPaid · AED 1,237.84\n\npicture post on instagram ×12\nreel on instagram, 15 seconds ×8\nBoosting of published pieces ×1\nPassed on at cost: tax treatment to be confirmed.\nSEO and GEO ×1"
+  },
+  {
+    "name": "operator-costs",
+    "size": "phone",
+    "url": "/operator/costs",
+    "file": "operator-costs-phone.png",
+    "status": "ok",
+    "fits": true,
+    "heading": "M",
+    "text": "M\nالعربية\nClients\nStanding\nHealth\nCosts\nFirst shot\nCosts\n\nEach part of a piece's cost and the cost of work with no piece.\n\nThe cost table\n\nSetting beside observed, and which is in use.\n\nshort-video · film, one shotper second\n\nWhole cost US$0.274\n\nPart\tSetting\tObserved\tIn use\nGeneration\tUS$0.139\tnot measured\tsetting2026-12-06\nFinishing\tUS$0.03\tnot measured\tsetting2026-12-01\nSound\tUS$0.015\tnot measured\tsetting2026-12-01\nAgents\tUS$0.06\tnot measured\tsetting2026-12-01\nReview\tUS$0.03\tnot measured\tsetting2026-12-01\n\nimage · single pictureper piece\n\nWhole cost US$0.4372\n\nPart\tSetting\tObserved\tIn use\nGeneration\tUS$0.0672\tnot measured\tsetting2026-12-06\nFinishing\tUS$0.02\tnot measured\tsetting2026-12-01\nSound\tUS$0.00\tnot measured\tsetting2026-12-01\nAgents\tUS$0.25\tnot measured\tsetting2026-12-01\nReview\tUS$0.10\tnot measured\tsetting2026-12-01\n\ncarousel · carouselper slide\n\nWhole cost US$0.2472\n\nPart\tSetting\tObserved\tIn use\nGeneration\tUS$0.0672\tnot measured\tsetting2026-12-06\nFinishing\tUS$0.02\tnot measured\tsetting2026-12-01\nSound\tUS$0.00\tnot measured\tsetting2026-12-01\nAgents\tUS$0.12\tnot measured\tsetting2026-12-01\nReview\tUS$0.04\tnot measured\tsetting2026-12-01\n\nstory · single pictureper piece\n\nWhole cost US$0.2972\n\nPart\tSetting\tObserved\tIn use\nGeneration\tUS$0.0672\tnot measured\tsetting2026-12-06\nFinishing\tUS$0.02\tnot measured\tsetting2026-12-01\nSound\tUS$0.00\tnot measured\tsetting2026-12-01\nAgents\tUS$0.15\tnot measured\tsetting2026-12-01\nReview\tUS$0.06\tnot measured\tsetting2026-12-01\n\nSEO and GEOservice: search\n\nWhole cost US$7.50\n\nPart\tSetting\tObserved\tIn use\nGeneration\tUS$0.00\tnot measured\tsetting2026-12-01\nFinishing\tUS$0.00\tnot measured\tsetting2026-12-01\nSound\tUS$0.00\tnot measured\tsetting2026-12-01\nAgents\tUS$6.00\tnot measured\tsetting2026-12-01\nReview\tUS$1.50\tnot measured\tsetting2026-12-01\n\nWebsite upkeepservice: website\n\nWhole cost US$5.00\n\nPart\tSetting\tObserved\tIn use\nGeneration\tUS$0.00\tnot measured\tsetting2026-12-01\nFinishing\tUS$0.00\tnot measured\tsetting2026-12-01\nSound\tUS$0.00\tnot measured\tsetting2026-12-01\nAgents\tUS$4.00\tnot measured\tsetting2026-12-01\nReview\tUS$1.00\tnot measured\tsetting2026-12-01\n\nEmail programmeservice: email\n\nWhole cost US$3.80\n\nPart\tSetting\tObserved\tIn use\nGeneration\tUS$0.00\tnot measured\tsetting2026-12-01\nFinishing\tUS$0.00\tnot measured\tsetting2026-12-01\nSound\tUS$0.00\tnot measured\tsetting2026-12-01\nAgents\tUS$3.00\tnot measured\tsetting2026-12-01\nReview\tUS$0.80\tnot measured\tsetting2026-12-01\nWork that makes no piece, by client\n\nThe study and each month, from the agents' runs.\n\nKestrel Bakery · demo-bakery\n\nStudy cost: US$0.012no study fee set\n\nassessment-social\nUS$0.002\nassessment-arabic\nUS$0.002\nassessment-design\nUS$0.002\nclient-brief\nUS$0.002\nassessment-copy\nUS$0.002\nresearch-dossier\nUS$0.002\n\nAccount work by month\n\nNo month yet.\n\nexample-cafe-desktop-cd84ea · example-cafe-desktop-cd84ea\n\nStudy cost: US$0.00no study fee set\n\nAccount work by month\n\nNo month yet.\n\nexample-cafe-desktop-dad4d8 · example-cafe-desktop-dad4d8\n\nStudy cost: US$0.00no study fe"
+  },
+  {
+    "name": "operator-health",
+    "size": "phone",
+    "url": "/operator/health",
+    "file": "operator-health-phone.png",
+    "status": "ok",
+    "fits": true,
+    "heading": "M",
+    "text": "M\nالعربية\nClients\nStanding\nHealth\nCosts\nFirst shot\nHealth\n\nWhat runs, waits, fails and costs, now.\n\n←\n\nAs of 16 Dec 2026, 21:18\n\nAlerts\n\nOne alert for each cause; sent through the notifier.\n\nNo alert has been raised.\nRuns by state\n\nWaiting\n\n16\n\nWaiting\n\nRunning\n\n6\n\nRunning\n\nDone\n\n310\n\nDone\n\nFailed\n\n3\n\nFailed\n\nHeld\n\n0\n\nHeld\nQueue\n\nDepth and the oldest unit, by kind.\n\nKind\tWaiting\tOldest waits\tBound\nagent-run\nA person waits\t4\t7 min\t10 min\nstudy\nBackground\t12\t45 min\t360 min\nFailures by cause\n\nOf 60 runs finished in the last hour, 1 failed.\n\nCause\tLast hour\tLast day\nvendor-timeout\t0\t1\nVendors against their limits\n\nUse of each key in the minute and in the day.\n\nmodel-providerkey-a\n\nWithin limits\ntokens a minute\n120,000 / 400,000\ntokens a day\n3,000,000 / 20,000,000\n\nLimits read 7 Dec 2026\n\nCost today\n\nIn AED, against each budget.\n\nBy client\ndemo-bakery\ndemo-bakery budget\nAED 12.50 / AED 40.00\ndemo-florist\ndemo-florist budget\nAED 9.00 / AED 40.00\nBy vendor\nmodel-provider\nmodel-provider budget\nAED 21.50 / AED 400.00\nGrants about to lapse\nNo grant lapses soon.\nDaily read\n\nEach client's figures for today.\n\ndemo-bakery\n16 Dec 2026, 16:13\nRead\ndemo-florist\n16 Dec 2026, 16:13\nRead"
+  },
+  {
+    "name": "operator-standing",
+    "size": "phone",
+    "url": "/operator/standing",
+    "file": "operator-standing-phone.png",
+    "status": "ok",
+    "fits": false,
+    "heading": "M",
+    "text": "M\nالعربية\nClients\nStanding\nHealth\nCosts\nFirst shot\nStanding against targets\n\nEvery client's standing, the open alarms and how old they are.\n\nKestrel Bakery\n\nمخبز الباشق\n\nNot read\n\nNo open alarm\n\nexample-cafe-desktop-cd84ea\n\nNot read\n\nNo open alarm\n\nexample-cafe-desktop-dad4d8\n\nNot read\n\nNo open alarm\n\nexample-cafe-phone-6bbc47\n\nNot read\n\nNo open alarm\n\nexample-cafe-phone-99eb78\n\nNot read\n\nNo open alarm\n\noperator-own\n\nNot read\n\nNo open alarm"
+  },
+  {
+    "name": "operator-first-shot",
+    "size": "phone",
+    "url": "/operator/first-shot",
+    "file": "operator-first-shot-phone.png",
+    "status": "ok",
+    "fits": true,
+    "heading": "M",
+    "text": "M\nالعربية\nClients\nStanding\nHealth\nCosts\nFirst shot\nFirst shot\n\nHow often the first paid try is used, and what waste costs.\n\n-\ntoo few to judge\n\n0 of 0 assets were used on the first try.\n\nWaste: US$0.00 · 0 attempts not yet settled\n\nAim 90%. Alarm below 80%. Needs 20 assets to mean much.\n\nUnder 20 assets so far: the rate concludes nothing.\n\nBy agent\n\nThe agent that asked for the paid call.\n\nNo paid attempt yet.\nBy service\n\nThe service the client's work is booked to.\n\nNo paid attempt yet.\nWaste by cause\n\nThe cause named when an output was refused.\n\nNo waste yet."
+  },
+  {
+    "name": "sign-in",
+    "size": "phone",
+    "url": "/sign-in",
+    "file": "sign-in-phone.png",
+    "status": "ok",
+    "fits": true,
+    "heading": "M",
+    "text": "M\nMubinFlow\nالعربية\nSign in\n\nThis application is private. Sign in to see your work.\n\nSign in by e-mail\n\nWe send a link to your address. Open it in this browser.\n\nE-mail address\nSend me a link\n\nGoogle sign-in is not offered yet.\n\nDevelopment sign-in\n\nOnly on a development machine. Never offered in production.\n\nPerson\nOperator · operator\nNoor Owner · client-owner\nSami Member · client-member\nContinue"
+  },
+  {
+    "name": "sign-up",
+    "size": "phone",
+    "url": "/sign-up",
+    "file": "sign-up-phone.png",
+    "status": "ok",
+    "fits": true,
+    "heading": "M",
+    "text": "M\nMubinFlow\nStart with your e-mail\n\nWe send a code to prove the address is yours.\n\nWork e-mail\nSend the code\nالعربية"
+  },
+  {
+    "name": "signup-details",
+    "size": "desktop",
+    "url": "/sign-up",
+    "file": "signup-details-desktop.png",
+    "status": "ok",
+    "fits": true,
+    "heading": "",
+    "text": "M\nMubinFlow\nStart with your e-mail\n\nWe send a code to prove the address is yours.\n\nYour business's name\n\nRead the terms and the privacy notice below.\n\nTerms of service (placeholder) (version placeholder-0)\nPrivacy notice (placeholder) (version placeholder-0)\nI accept the terms and the privacy notice shown above.\nContinue\nالعربية"
+  },
+  {
+    "name": "checkout-tiers",
+    "size": "desktop",
+    "url": "http://localhost:3150/checkout/example-cafe-desktop-12d1ef",
+    "file": "checkout-tiers-desktop.png",
+    "status": "ok",
+    "fits": true,
+    "heading": "",
+    "text": "M\nMubinFlow\nChoose a tier, Example Cafe desktop\n\nEach month's work is paid on a payment page that is not ours.\n\nWhere the study stands\n\n0 of 11 steps done\n\nBrief\nWaiting\nSocial media\nWaiting\nCopywriting\nWaiting\nDesign\nWaiting\nArabic language\nWaiting\nSearch\nWaiting\nPaid media\nWaiting\nConversion\nWaiting\nEmail and messaging\nWaiting\nWebsite\nWaiting\nRecommendation\nWaiting\nWaiting for you\n\nNothing waits for you now.\n\nLean\nStandard\nAmbitious\nالعربية"
+  },
+  {
+    "name": "checkout-order",
+    "size": "desktop",
+    "url": "http://localhost:3150/checkout/example-cafe-desktop-12d1ef",
+    "file": "checkout-order-desktop.png",
+    "status": "ok",
+    "fits": true,
+    "heading": "",
+    "text": "M\nMubinFlow\nChoose a tier, Example Cafe desktop\n\nEach month's work is paid on a payment page that is not ours.\n\nWhere the study stands\n\n0 of 11 steps done\n\nBrief\nWaiting\nSocial media\nWaiting\nCopywriting\nWaiting\nDesign\nWaiting\nArabic language\nWaiting\nSearch\nWaiting\nPaid media\nWaiting\nConversion\nWaiting\nEmail and messaging\nWaiting\nWebsite\nWaiting\nRecommendation\nWaiting\nWaiting for you\n\nNothing waits for you now.\n\nLean\nStandard\nAmbitious\nStandard · 2026-12\nPicture post on Instagram\t12 × 8.03\t96.36\nReel on Instagram, 15 seconds\t8 × 75.47\t603.76\nBoosting of published pieces\t1 × 400.00\t400.00\nSEO and GEO\n\nSEO: search engine optimisation. GEO: being named and cited in AI answers.\n\n\t1 × 137.72\t137.72\nTotal (AED)\t1237.84\nPay on the payment page\n\nWork that spends is on hold until this month is paid.\n\nالعربية"
+  },
+  {
+    "name": "checkout-hosted-payment",
+    "size": "desktop",
+    "url": "http://localhost:3150/checkout/hosted/scripted-session-5",
+    "file": "checkout-hosted-payment-desktop.png",
+    "status": "ok",
+    "fits": true,
+    "heading": "",
+    "text": "M\nMubinFlow\nPayment page\n\nScripted provider: no card is taken here.\n\nAmount: AED 1,237.84\n\nPay\nFail the payment\nالعربية"
+  },
+  {
+    "name": "invoice",
+    "size": "desktop",
+    "url": "http://localhost:3150/invoices/example-cafe-desktop-12d1ef",
+    "file": "invoice-desktop.png",
+    "status": "ok",
+    "fits": true,
+    "heading": "",
+    "text": "M\nMubinFlow\nInvoices\n\nThis month is paid and your work is open.\n\nINV-operator-own-2026-00005 · 2026-12-16\nAED 1,237.84 · PDF (English and Arabic)\nالعربية"
+  },
+  {
+    "name": "client-orders-paid",
+    "size": "desktop",
+    "url": "/client/orders",
+    "file": "client-orders-paid-desktop.png",
+    "status": "ok",
+    "fits": true,
+    "heading": "",
+    "text": "M\nMubinFlow - Marketing\nالعربية\nExample Cafe desktop\nOrders and invoices\n\nYour own orders, what is paid, and the invoice for each.\n\nOrders\nStandard\n1 Dec 2026\nPaid\nLines\nInvoices\nINV-operator-own-2026-00005 · 16 Dec 2026\nAED 1,237.84\nInvoice (PDF)"
+  },
+  {
+    "name": "signup-details",
+    "size": "phone",
+    "url": "/sign-up",
+    "file": "signup-details-phone.png",
+    "status": "ok",
+    "fits": true,
+    "heading": "",
+    "text": "M\nMubinFlow\nStart with your e-mail\n\nWe send a code to prove the address is yours.\n\nYour business's name\n\nRead the terms and the privacy notice below.\n\nTerms of service (placeholder) (version placeholder-0)\nPrivacy notice (placeholder) (version placeholder-0)\nI accept the terms and the privacy notice shown above.\nContinue\nالعربية"
+  },
+  {
+    "name": "checkout-tiers",
+    "size": "phone",
+    "url": "http://localhost:3150/checkout/example-cafe-phone-7024be",
+    "file": "checkout-tiers-phone.png",
+    "status": "ok",
+    "fits": true,
+    "heading": "",
+    "text": "M\nMubinFlow\nChoose a tier, Example Cafe phone\n\nEach month's work is paid on a payment page that is not ours.\n\nWhere the study stands\n\n0 of 11 steps done\n\nBrief\nWaiting\nSocial media\nWaiting\nCopywriting\nWaiting\nDesign\nWaiting\nArabic language\nWaiting\nSearch\nWaiting\nPaid media\nWaiting\nConversion\nWaiting\nEmail and messaging\nWaiting\nWebsite\nWaiting\nRecommendation\nWaiting\nWaiting for you\n\nNothing waits for you now.\n\nLean\nStandard\nAmbitious\nالعربية"
+  },
+  {
+    "name": "checkout-order",
+    "size": "phone",
+    "url": "http://localhost:3150/checkout/example-cafe-phone-7024be",
+    "file": "checkout-order-phone.png",
+    "status": "ok",
+    "fits": true,
+    "heading": "",
+    "text": "M\nMubinFlow\nChoose a tier, Example Cafe phone\n\nEach month's work is paid on a payment page that is not ours.\n\nWhere the study stands\n\n0 of 11 steps done\n\nBrief\nWaiting\nSocial media\nWaiting\nCopywriting\nWaiting\nDesign\nWaiting\nArabic language\nWaiting\nSearch\nWaiting\nPaid media\nWaiting\nConversion\nWaiting\nEmail and messaging\nWaiting\nWebsite\nWaiting\nRecommendation\nWaiting\nWaiting for you\n\nNothing waits for you now.\n\nLean\nStandard\nAmbitious\nStandard · 2026-12\nPicture post on Instagram\t12 × 8.03\t96.36\nReel on Instagram, 15 seconds\t8 × 75.47\t603.76\nBoosting of published pieces\t1 × 400.00\t400.00\nSEO and GEO\n\nSEO: search engine optimisation. GEO: being named and cited in AI answers.\n\n\t1 × 137.72\t137.72\nTotal (AED)\t1237.84\nPay on the payment page\n\nWork that spends is on hold until this month is paid.\n\nالعربية"
+  },
+  {
+    "name": "checkout-hosted-payment",
+    "size": "phone",
+    "url": "http://localhost:3150/checkout/hosted/scripted-session-6",
+    "file": "checkout-hosted-payment-phone.png",
+    "status": "ok",
+    "fits": true,
+    "heading": "",
+    "text": "M\nMubinFlow\nPayment page\n\nScripted provider: no card is taken here.\n\nAmount: AED 1,237.84\n\nPay\nFail the payment\nالعربية"
+  },
+  {
+    "name": "invoice",
+    "size": "phone",
+    "url": "http://localhost:3150/invoices/example-cafe-phone-7024be",
+    "file": "invoice-phone.png",
+    "status": "ok",
+    "fits": true,
+    "heading": "",
+    "text": "M\nMubinFlow\nInvoices\n\nThis month is paid and your work is open.\n\nINV-operator-own-2026-00006 · 2026-12-16\nAED 1,237.84 · PDF (English and Arabic)\nالعربية"
+  },
+  {
+    "name": "client-orders-paid",
+    "size": "phone",
+    "url": "/client/orders",
+    "file": "client-orders-paid-phone.png",
+    "status": "ok",
+    "fits": true,
+    "heading": "",
+    "text": "M\nالعربية\nOrders and invoices\n\nYour own orders, what is paid, and the invoice for each.\n\nOrders\nStandard\n1 Dec 2026\nPaid\nLines\nInvoices\nINV-operator-own-2026-00006 · 16 Dec 2026\nAED 1,237.84\nInvoice (PDF)\nHome\nWaiting\nFigures\nSet-up"
+  }
+]

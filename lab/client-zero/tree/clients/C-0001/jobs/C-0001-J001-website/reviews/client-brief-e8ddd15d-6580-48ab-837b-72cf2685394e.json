@@ -1,0 +1,11 @@
+{
+  "artifact": "client-brief",
+  "at": "2026-12-16T19:04:14.702Z",
+  "client": "mubinflow-6903df",
+  "id": "e8ddd15d-6580-48ab-837b-72cf2685394e",
+  "jobNumber": "C-0001-J001",
+  "reviewer": "account-manager",
+  "summary": "account-manager approved the scrubbed client-brief v1; no owner quote, score or weakness narrative remains.",
+  "verdict": "approved",
+  "version": 1
+}
