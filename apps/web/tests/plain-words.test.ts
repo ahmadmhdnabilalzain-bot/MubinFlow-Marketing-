@@ -148,3 +148,19 @@ describe("the search line is not called AI search (LEDGER 4ip, 4kw)", () => {
     }
   });
 });
+
+describe("the search service names all five parts (LEDGER 4lg)", () => {
+  const FIVE = ["SEO", "GEO", "AEO", "AIO", "SXO"];
+  const keys = ["seoNote", "geoNote", "aeoNote", "aioNote", "sxoNote"] as const;
+  for (const [name, m] of [["en", en], ["ar", ar]] as const) {
+    it(`${name}: each part has its plain line`, () => {
+      keys.forEach((k, i) => {
+        expect(m.me.money[k], k).toContain(FIVE[i]);
+        expect(m.me.money[k].length).toBeGreaterThan(10);
+      });
+    });
+  }
+  it("shows the note for the five-part name as for the old one", () => {
+    expect(lineName("SEO, GEO, AEO, AIO and SXO").kind).toBe("seo-geo");
+  });
+});

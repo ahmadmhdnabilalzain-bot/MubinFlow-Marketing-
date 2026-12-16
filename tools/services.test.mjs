@@ -180,3 +180,20 @@ test('4dv: no standalone route goes through marketing-strategy', () => {
     assert.ok(!inScope.includes('marketing-strategy'), `route ${id}`);
   }
 });
+
+// LEDGER 4lg: the search service is named with all five parts, each with
+// a plain line, in English and Arabic; no umbrella name stands alone.
+const FIVE = ['SEO', 'GEO', 'AEO', 'AIO', 'SXO'];
+
+test('4lg: the search service names all five parts in both languages', () => {
+  const s = DATA.services.find((x) => x.id === 'search-optimisation');
+  for (const [name, lines] of [[s.name, s.description],
+    [s.nameAr, s.descriptionAr]]) {
+    for (const part of FIVE) {
+      assert.ok(name.includes(part), `name lacks ${part}: ${name}`);
+      assert.ok(lines.some((l) => l.startsWith(`${part}:`)
+        && l.length > 12), `no plain line for ${part}`);
+    }
+  }
+  for (const part of FIVE) assert.ok(CONTRACT.includes(`${part}:`), part);
+});

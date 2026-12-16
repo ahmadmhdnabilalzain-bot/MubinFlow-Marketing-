@@ -1021,5 +1021,16 @@
       "packages/contract/src/marketing-lesson.ts"
     ],
     "fix": "Rejected concept to lesson candidate, with a test"
+  },
+  {
+    "id": "4lg",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/services.test.mjs",
+      "apps/web/tests/plain-words.test.ts",
+      "site-v2/tests/site.test.mjs",
+      "org/services.json"
+    ]
   }
 ]

@@ -13,6 +13,9 @@ function serviceRow(s) {
     + 'not true or false');
   need(Array.isArray(s.artifacts), `service ${s.id}: no artifacts list`);
   const row = { id: s.id, name: s.name, available: s.available };
+  for (const k of ['nameAr', 'description', 'descriptionAr']) {
+    if (s[k] !== undefined) row[k] = s[k];
+  }
   if (s.partOf !== undefined) row.partOf = s.partOf;
   if (s.inScopeWhenAny !== undefined) row.inScopeWhenAny = s.inScopeWhenAny;
   return { ...row, artifacts: s.artifacts };

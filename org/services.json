@@ -95,7 +95,22 @@
     },
     {
       "id": "search-optimisation",
-      "name": "Search (SEO, GEO, AEO, AIO, SXO)",
+      "name": "SEO, GEO, AEO, AIO and SXO",
+      "nameAr": "SEO وGEO وAEO وAIO وSXO",
+      "description": [
+        "SEO: ranking in search results.",
+        "GEO: being named in the answers assistants give.",
+        "AEO: being the direct answer to a question.",
+        "AIO: being included in the search engines' own summaries.",
+        "SXO: a page that answers, loads fast and leads on."
+      ],
+      "descriptionAr": [
+        "SEO: الظهور في نتائج البحث.",
+        "GEO: أن تُذكر علامتك في إجابات المساعدات.",
+        "AEO: أن تكون الإجابة المباشرة عن السؤال.",
+        "AIO: الدخول في الملخصات التي تعرضها محركات البحث نفسها.",
+        "SXO: صفحة تجيب عن قصد الزائر وتُحمَّل بسرعة وتقوده."
+      ],
       "available": false,
       "artifacts": [
         "assessment-search",

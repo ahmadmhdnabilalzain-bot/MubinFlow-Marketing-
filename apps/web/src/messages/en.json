@@ -524,8 +524,11 @@
       "vat": "VAT",
       "credit": "Study fee already paid",
       "total": "Total a month",
-      "seoNote": "SEO: search engine optimisation.",
-      "geoNote": "GEO: being named and cited in AI answers.",
+      "seoNote": "SEO: ranking in search results.",
+      "geoNote": "GEO: being named in the answers assistants give.",
+      "aeoNote": "AEO: being the direct answer to a question.",
+      "aioNote": "AIO: being included in the search engines' own summaries.",
+      "sxoNote": "SXO: a page that answers, loads fast and leads on.",
       "boostNote": "Passed on at cost; tax treatment is for your accountant.",
       "line": {
         "present": {

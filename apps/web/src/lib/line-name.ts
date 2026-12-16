@@ -19,7 +19,10 @@ export function lineName(description: string): LineName {
   if (description === "Boosting of published pieces") {
     return { kind: "boosting" };
   }
-  if (description === "SEO and GEO") return { kind: "seo-geo" };
+  if (description === "SEO and GEO"
+    || description === "SEO, GEO, AEO, AIO and SXO") {
+    return { kind: "seo-geo" };
+  }
   if (description.startsWith("Study of your business")) {
     return { kind: "study" };
   }

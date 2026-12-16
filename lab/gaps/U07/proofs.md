@@ -74,3 +74,43 @@ fault removed, run:
 Before the fix, `apps/web/tests/brand.test.ts` failed on the real data:
 `expected 'MubinFlow' to be 'MubinFlow - Marketing'` (`signup.brand`, both
 languages). Fixed in en.json and ar.json.
+
+# 4lg proofs
+
+## 4lg: site page drops AEO (EN) and SXO (AR)
+```
+fault planted (AEO removed from site-v2/src/content/en.js):
+not ok 10 - 4lg: the built page names all five search parts, both languages
+fault removed: # pass 9, # fail 0
+fault planted (SXO removed from site-v2/src/content/ar.js):
+not ok 10 - 4lg: ... error: 'ar: SXO is missing'
+fault removed: # pass 9, # fail 0
+```
+(The site test also lists a pre-existing TODO, 4kl contact pages, not a failure.)
+
+## 4lg: service name drops AIO
+```
+fault planted:
+not ok 18 - 4lg: the search service names all five parts in both languages
+  name: 'AssertionError'
+# pass 17
+# fail 1
+```
+```
+fault removed:
+# pass 18
+# fail 0
+```
+
+## 4lg: order-screen note loses AIO line (AR)
+```
+fault planted:
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/plain-words.test.ts > the search service names all five parts (LEDGER 4lg) > ar: each part has its plain line
+AssertionError: aioNote: expected 'الدخول في الملخصات التي تعرضها محركات…' to contain 'AIO'
+      Tests  1 failed | 22 passed (23)
+```
+```
+fault removed:
+      Tests  23 passed (23)
+```
