@@ -6,7 +6,8 @@
 // Run from packages/runner:
 //   node --import tsx ../../lab/w-tool-subsets/run.ts [roles...]
 // Cost is the SDK's own figure (Anthropic calls are not metered by
-// usage.mjs). The total stops at TOTAL (micro-USD).
+// usage.mjs). No cost cap by default; TS_TOTAL and TS_LIMIT (micro-USD)
+// set one if wanted.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -22,8 +23,8 @@ import { REWORDED } from "../w-knowledge-access/questions";
 const ROOT = resolve(fileURLToPath(import.meta.url), "../../..");
 const MODE = process.env["TS_MODE"] ?? "after";
 const OUT = process.env["TS_OUT"] ?? `/tmp/tool-subsets-${MODE}`;
-const TOTAL = Number(process.env["TS_TOTAL"] ?? 1_500_000);
-const LIMIT = Number(process.env["TS_LIMIT"] ?? 200_000);
+const TOTAL = Number(process.env["TS_TOTAL"] ?? Number.MAX_SAFE_INTEGER);
+const LIMIT = Number(process.env["TS_LIMIT"] ?? Number.MAX_SAFE_INTEGER);
 const only = process.argv.slice(2);
 mkdirSync(OUT, { recursive: true });
 process.env["MF_JOBS_ROOT"] = `${OUT}/jobs`;
