@@ -49,11 +49,7 @@ export async function deliveryCommand(cmd, file, arg, opts) {
   const w = await open(path.resolve(file), order);
   try {
     if (cmd === 'hosting') {
-      const h = JSON.parse(fs.readFileSync(arg, 'utf8'));
-      const r = await w.m.marketingHostingAnswered(w.env, w.client, w.job,
-        own, h);
-      say(r, `RECORDED hosting ${h.host}`);
-      for (const s of r.steps ?? []) console.log(`STEP ${s.en}`);
+      await hosting(w, JSON.parse(fs.readFileSync(arg, 'utf8')), opts);
     } else if (cmd === 'file-build') {
       const d = JSON.parse(fs.readFileSync(arg, 'utf8'));
       const r = await w.m.marketingSaveVersion(w.env,
@@ -90,12 +86,35 @@ export async function deliveryCommand(cmd, file, arg, opts) {
   return true;
 }
 
+/** Records the hosting answer and says what to do next to connect it
+ * (the provider's guide, the route); without --ip and --cname the
+ * provider is not looked up, and the guide is said to be needed. */
+async function hosting(w, h, o) {
+  const dc = await import(pkg('domain-connect/src/index.ts'));
+  const looked = o.ip && o.cname && h.domain && h.host !== 'none-yet';
+  const deps = looked ? { http: dc.marketingLiveHttp,
+    lookup: dc.dohLookup(dc.marketingLiveHttp), now: new Date(),
+    records: { ip: o.ip, cname: o.cname },
+    inviteTo: o.invite ?? 'operations@example.invalid',
+    redirectUri: o.redirect ?? 'https://app.mubinflow.ae/domain' } : null;
+  const r = deps ? await dc.marketingHostingNext(w.env, w.client, w.job,
+    own, h, deps) : await w.m.marketingHostingAnswered(w.env, w.client,
+    w.job, own, h);
+  say(r, `RECORDED hosting ${h.host}`);
+  for (const s of r.steps ?? []) console.log(`STEP ${s.en}`);
+  const n = r.next;
+  if (n?.kind === 'connect') {
+    console.log(`NEXT ${n.guide.text}`);
+    if (n.route?.url) console.log(`LINK ${n.route.url}`);
+    for (const s of n.route?.steps ?? []) console.log(`STEP ${s}`);
+  } else if (r.ok && !n && h.domain && h.host !== 'none-yet') {
+    console.log(`NEXT ${dc.marketingGuideFor(h.registrar || h.host).text}`);
+  }
+}
+
 async function liveCheck(w, o) {
   const d = await import(pkg('site-deploy/src/index.ts'));
-  const dir = path.resolve(o['pages-dir'] ?? '.');
-  const pages = fs.readdirSync(dir).filter((n) => /\.(html|txt)$/.test(n))
-    .map((n) => ({ path: n === 'index.html' ? '/' : `/${n}`,
-      bytes: fs.readFileSync(path.join(dir, n)) }));
+  const pages = d.readBuild(path.resolve(o['pages-dir'] ?? '.'));
   const r = await d.marketingCheckLiveAndFile(w.env, w.client,
     { kind: 'person', id: 'lead' }, { http: d.withTimeout(d.fetchHttp, 15000),
       resolver: d.systemResolver }, { jobNumber: w.job, domain: o.domain,

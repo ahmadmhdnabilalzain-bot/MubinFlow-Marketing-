@@ -681,6 +681,12 @@
         "none": "The live site has not been checked yet.",
         "passed": "{domain} was checked live and passed.",
         "failed": "{domain} was checked live and did not pass."
+      },
+      "connect": {
+        "title": "Connect {provider}",
+        "guideNeeded": "Your set-up guide for {provider} is being made.",
+        "link": "Open the link to grant access",
+        "done": "I have done this: check my site"
       }
     }
   },
@@ -735,7 +741,13 @@
         "service": "Service"
       },
       "service": {
-        "website": "I want a website: after the tier, we open a chat about it"
+        "website": "I want a website: after the tier, we open a chat about it",
+        "coming": {
+          "search-optimisation": "Search visibility: coming soon",
+          "email-and-messaging": "Email and messaging: coming soon",
+          "conversion": "Conversion: coming soon",
+          "logo-identity": "Logo and identity: coming soon"
+        }
       },
       "noTiers": "Your tiers are being prepared. They appear here when ready.",
       "study": {

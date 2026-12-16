@@ -3,7 +3,11 @@ import { marketingCloseStep, marketingStartJobStep }
   from "@payroll/marketing/marketing";
 import { jobAct, jobLiveCheck, jobOf } from "../src/server/data/mine-job";
 import { runLiveCheck } from "../src/server/job-delivery";
+import type { HostingDeps } from "@payroll/marketing-domain-connect";
 import { CLIENT, jobWorld } from "./job-world";
+import {
+  fixture, lookupOf, NOW, scripted,
+} from "../../../packages/domain-connect/tests/kit";
 
 // LEDGER 4lo, 4lt: the client's job page. Payment of its own order
 // releases its build; hosting, changes, approval and the live check
@@ -99,4 +103,34 @@ describe("hosting, changes, approval and the live check", () => {
         form({ build: "../x" }));
       expect(bad.ok).toBe(false);
     });
+});
+
+describe("connecting the domain (LEDGER 4mb)", () => {
+  const site = (ip: string, status = 200): HostingDeps => ({
+    http: async () => ({ status, headers: {}, body: new Uint8Array() }),
+    lookup: { ns: async () => [], txt: async () => [], cname: async () => [],
+      a: async () => [ip] }, now: NOW,
+    records: { ip: "192.0.2.10", cname: "site.host.test" },
+    inviteTo: "ops@agency.test", redirectUri: "https://x.test/" });
+  it("shows the provider's route and the guide needed", async () => {
+    const f = fixture("godaddy");
+    await jobAct(w.owner, CLIENT, w.job, "saveHosting", form({
+      host: "godaddy", registrar: "GoDaddy", domain: f.domain }));
+    const r = await jobOf(w.owner, CLIENT, w.job, { ...site("0.0.0.0"),
+      http: scripted(f), lookup: lookupOf(f) });
+    if (!r.ok) throw new Error(r.message);
+    expect(r.value.next).toMatchObject({ kind: "connect",
+      guide: { ready: false } });
+    expect(r.value.next?.kind === "connect" && r.value.next.route?.method)
+      .toBe("delegate-invite");
+  });
+  it("tells the client what is still wrong, then passes", async () => {
+    const bad = await jobAct(w.owner, CLIENT, w.job, "checkConnected",
+      form({}), site("203.0.113.9"));
+    expect(bad).toMatchObject({ ok: false, code: "not-ready" });
+    expect(bad.message).toContain("192.0.2.10");
+    const good = await jobAct(w.owner, CLIENT, w.job, "checkConnected",
+      form({}), site("192.0.2.10"));
+    expect(good.ok).toBe(true);
+  });
 });

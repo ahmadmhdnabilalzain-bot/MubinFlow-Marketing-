@@ -19,5 +19,7 @@ export const saveHosting = async (f: FormData) =>
   act(String(f.get("job")), "saveHosting", f);
 export const askChange = async (f: FormData) =>
   act(String(f.get("job")), "askChange", f);
+export const checkConnected = async (f: FormData) =>
+  act(String(f.get("job")), "checkConnected", f);
 export const approveFinal = async (f: FormData) =>
   act(String(f.get("job")), "approveFinal", f);

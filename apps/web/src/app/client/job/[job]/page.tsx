@@ -7,7 +7,9 @@ import { Area, Field, Input } from "../../../../components/client/form";
 import { jobOf } from "../../../../server/data/mine-job";
 import { requireClientPerson } from "../../../../server/seat";
 import { pageTitle } from "../../../../lib/page-title";
-import { approveFinal, askChange, saveHosting } from "./actions";
+import {
+  approveFinal, askChange, checkConnected, saveHosting,
+} from "./actions";
 
 export const generateMetadata = pageTitle("clientJob");
 const HOSTS = ["cloudflare", "uae-registrar", "godaddy", "other",
@@ -51,6 +53,22 @@ export default async function JobPage({ params, searchParams }: {
         className="mt-2 list-decimal ps-5 text-sm">
         {v.steps.map((s) => <li key={s}>{t(`steps.${s}` as never)}</li>)}
       </ol> : null}
+      {v.next?.kind === "connect" ? <div data-testid="connect"
+        className="mt-3 text-sm">
+        <p className="font-medium">{t("connect.title",
+          { provider: v.next.provider })}</p>
+        <p data-testid="guide">{v.next.guide.ready ? v.next.guide.text
+          : t("connect.guideNeeded", { provider: v.next.provider })}</p>
+        {v.next.route?.url ? <a href={v.next.route.url} dir="ltr"
+          data-testid="grant-link" className={
+            "flex min-h-11 items-center font-medium text-accent"}>
+          {t("connect.link")}</a> : null}
+        <ol dir="auto" className="mt-1 list-decimal ps-5">
+          {(v.next.route?.steps ?? []).map((x) => <li key={x}>{x}</li>)}
+        </ol>
+        <form action={checkConnected} className="mt-2">{hidden}
+          <Button>{t("connect.done")}</Button></form>
+      </div> : null}
       <form action={saveHosting} className="mt-3 grid gap-3">
         {hidden}
         <Field label={t("hosting.host")}><select name="host" className={

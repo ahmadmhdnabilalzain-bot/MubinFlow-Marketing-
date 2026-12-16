@@ -10,7 +10,8 @@ import {
   type MarketingSignupPayment,
 } from "@payroll/contract";
 import {
-  marketingOk, type MarketingBillingCapability, type MarketingStore,
+  marketingOk, marketingOpenJob, type MarketingBillingCapability,
+  type MarketingStore,
 } from "@payroll/marketing/marketing";
 
 export type Order = MarketingSignupOrder;
@@ -33,6 +34,11 @@ export interface Book {
   order(client: string, id: string): Promise<Order | null>;
   orders(client: string): Promise<Order[]>;
   saveOrder(o: Order): Promise<void>;
+  /** Opens the job an order is (LEDGER 4lm step 1), once: a second
+   * call for the same order gives the same job. Null when the client
+   * has no folder yet. */
+  openJob(client: string, order: string, kind: string, title: string):
+  Promise<string | null>;
   /** Writes a payment event and the order's new state together, or
    * neither. False when the event id had been written before. */
   settle(p: MarketingSignupPayment, o: Order): Promise<boolean>;
@@ -103,6 +109,16 @@ export function storeBook(store: MarketingStore,
         ? await store.replace(o.client, "signup-order", o, had.version)
         : await store.create(o.client, "signup-order", o);
       if (!r.ok) throw new Error(`order not kept: ${r.code}`);
+    },
+    async openJob(client, order, kind, title) {
+      const had = await list(client, "job");
+      const same = had.find((j) => j.order === order);
+      if (same) return same.number as string;
+      const r = await marketingOpenJob({ store,
+        now: () => new Date().toISOString() },
+      { client, kind, title, order,
+        by: { kind: "client", id: client } });
+      return r.ok ? r.job.number : null;
     },
     async settle(p, o) {
       const r = await store.transaction(p.client, async (tx) => {

@@ -29,3 +29,7 @@ export type {
 export { marketingCloseGrant, marketingSiteCheck } from "./check";
 export type { Closing, SiteCheck, SiteExpect } from "./check";
 export { marketingLiveHttp } from "./http";
+export {
+  marketingConnectNext, marketingGuideFor, marketingHostingNext,
+} from "./hosting-next";
+export type { HostingDeps, HostingNext, SetupGuide } from "./hosting-next";
