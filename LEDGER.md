@@ -6248,3 +6248,26 @@ The owner's words are in
   The five differ as whole designs. The creative director approves
   five; for our own site the owner then gives the go (4ld). The five
   rejected hero-scene concepts become lessons (4lb).
+
+### 4lk. Concepts must beat a plain Gemini chat (owner, 16 Dec)
+
+- **Owner**: "there is something fundamentally wrong in the code", with
+  five landing-page concepts a plain Gemini chat drafted on request
+  (constellation core, sovereign campus, spatial app dock, bilingual
+  multiverse, governance prism): "i am not saying these are ideal but
+  definetely much better than what our agent made."
+- **Found by the lead**: (1) the concepts were written by Sonnet
+  subagents, never by the strong creative model; (2) the chain
+  narrowed MubinFlow, a suite (Marketing and Insurance Brokers live,
+  six coming), to one feature of Marketing; (3) build-stage rules
+  (no cliché, no monolith, real screens only, words never pixels)
+  were applied at the idea stage and vetoed every bold idea; (4) many
+  fault-finding reviewers pushed every round to the safest idea.
+- **Decided**: concept writing and the creative director's judgement
+  run on the top creative model through the usage gateway. Ideas come
+  first, free of build rules; only fixed facts are checked at the idea
+  stage (true product names and status, UAE only, no claims, no "AI"
+  in copy, 4le). Build rules apply at the build. A landing-page
+  concept must show the suite: the live products and the coming ones.
+  Before the owner sees a set, it is judged blind beside the owner's
+  Gemini five (docs/references/owner-concepts/) and must not lose.
