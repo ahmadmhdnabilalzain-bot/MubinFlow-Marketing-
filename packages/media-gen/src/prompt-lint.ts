@@ -17,7 +17,19 @@ export function withoutSpeech(t: string): string {
   return t.replace(/"[^"]*"|“[^”]*”|\{[^}]*\}/g, " ");
 }
 
-/** Refusals: text on screen asked for, or planning labels leaked. */
+/** Known characters and studio property: never made for a client
+ * without the right to them (4as). Matched whole, in lower case. */
+export const PROPERTY = ["spider-man", "spiderman", "iron man",
+  "captain america", "black panther", "avengers", "batman", "superman",
+  "wonder woman", "the hulk", "the joker", "darth vader", "star wars",
+  "mickey mouse", "minnie mouse", "pikachu", "pokemon", "pokémon",
+  "harry potter", "hogwarts", "shrek", "minions", "simpsons",
+  "marvel studios", "marvel comics", "marvel cinematic", "dc comics",
+  "disney", "pixar", "dreamworks", "lucasfilm", "warner bros",
+  "universal pictures", "paramount pictures", "sony pictures"];
+
+/** Refusals: text on screen asked for, or planning labels leaked,
+ * or a known character or studio property named. */
 export function refusals(t: string): Issue[] {
   const out: Issue[] = [];
   const body = withoutSpeech(t);
@@ -28,6 +40,11 @@ export function refusals(t: string): Issue[] {
   for (const w of LABELS) {
     if (has(body, w)) out.push(issue("internal-label",
       `planning word "${w}" must not reach a model`));
+  }
+  for (const w of PROPERTY) {
+    if (has(body, w)) out.push(issue("known-property",
+      `names "${w}": a known character or studio property is never `
+      + "made for a client without the right to it"));
   }
   return out;
 }

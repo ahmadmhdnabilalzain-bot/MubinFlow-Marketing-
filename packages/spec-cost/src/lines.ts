@@ -3,16 +3,19 @@
 // from the ElevenLabs table, pictures from the picture table, and edit
 // hours at the operator's hourly rate. Amounts are AED micros.
 import {
-  ELEVEN_PRICES, HIGGSFIELD_PRICES, priceOf,
+  AIM, ELEVEN_PRICES, GOOGLE_CURRENT_PRICES, lineCap, NB3_IMAGE_TOKENS,
+  priceOf,
 } from "@payroll/marketing-media-gen";
 import { coverShot } from "./coverage";
 import { FOUR_K_MICROS_PER_S, outputFor, type Output } from "./network";
 import type { PieceSpec } from "./shapes";
-import { planShots } from "./shots";
+import { COSTING_MICROS_PER_S, planShots } from "./shots";
 
 export const USD_AED = 3.6725;
-/** Picture used for slides, stills and covers (an exact row). */
-export const PICTURE_ROW = "ideogram/v4.0";
+/** Picture model for slides, stills and covers: the dearer of the two
+ * picture models, at 4K (3,780 image tokens), LEDGER 4hi. */
+export const PICTURE_MODEL = "Nano Banana 3";
+export const PICTURE_ROW = "nano-banana-3:out-image";
 /** Seconds of sound effect cut for each beat. */
 export const SFX_S_PER_BEAT = 2;
 
@@ -42,19 +45,23 @@ const media = (key: string, label: string, qty: number, unit: string,
   usd: number, floor = false): Line =>
   ({ key, label, qty, unit, aedMicros: toAed(usd), floor });
 
+/** One call a shot: its seconds, never more than one over the aim of
+ * the film kept (LEDGER 4de, 4fx). */
 function filmLines(spec: PieceSpec, rate: number, out: Output):
 Line[] {
   return planShots(spec, Math.min(out.width, out.height)).map((s) => {
     const c = coverShot(s, rate);
+    const gen = Math.min(c.generatedS,
+      Math.floor(lineCap(c.filmS, rate) * 100 + 1e-6) / 100);
+    const unit = Math.max(s.route.micros, COSTING_MICROS_PER_S);
     if (out.fourK) {
       return media(`video4k:${s.id}`, `${s.model} ${s.cls} 4K`
-        + ` (${c.attempts} clips)`, c.generatedS, "second",
-      Math.ceil(FOUR_K_MICROS_PER_S * c.generatedS));
+        + ` (${c.clips} clips)`, gen, "second",
+      Math.ceil(FOUR_K_MICROS_PER_S * gen));
     }
     return media(`video:${s.id}`, `${s.model} ${s.cls} ${s.mode}`
-      + ` ${out.width}x${out.height} (${c.attempts} clips)`,
-    c.generatedS, "second",
-    Math.ceil(s.route.micros * c.generatedS), s.route.floor);
+      + ` ${out.width}x${out.height} (${c.clips} clips)`,
+    gen, "second", Math.ceil(unit * gen), s.route.floor);
   });
 }
 
@@ -96,9 +103,9 @@ export function pictureCount(spec: PieceSpec): number {
 
 function pictureLines(spec: PieceSpec, rate: number): Line[] {
   const n = pictureCount(spec);
-  const row = HIGGSFIELD_PRICES.rows[PICTURE_ROW]!;
-  return [media("pictures", "pictures", n, "picture",
-    priceOf(HIGGSFIELD_PRICES, PICTURE_ROW, n) / rate, row.floor === true)];
+  return [media("pictures", `pictures (${PICTURE_MODEL} 4K)`, n,
+    "picture", priceOf(GOOGLE_CURRENT_PRICES, PICTURE_ROW,
+      n * NB3_IMAGE_TOKENS["4K"]) / rate)];
 }
 
 const EDIT_BASE = { reel: 3, motion: 2, carousel: 0.5, picture: 0.5 };
@@ -118,10 +125,13 @@ function editLine(spec: PieceSpec, rateAed: number): Line {
     aedMicros: Math.ceil(h * rateAed * 1e6 - 1e-6), floor: false };
 }
 
+/** Every line is planned at the aim or better: a poor measured rate
+ * never lifts a line past one over 0.9 (LEDGER 4de). */
 export function pieceLines(spec: PieceSpec, set: Settings): Line[] {
   const out = outputFor(set.network, set.clientAsked4k);
-  return [...filmLines(spec, set.rate, out), ...voiceLines(spec, set.rate),
-    ...soundLines(spec, set.rate), ...pictureLines(spec, set.rate),
+  const rate = Math.max(set.rate, AIM);
+  return [...filmLines(spec, rate, out), ...voiceLines(spec, rate),
+    ...soundLines(spec, rate), ...pictureLines(spec, rate),
     editLine(spec, set.hourlyRateAed)];
 }
 

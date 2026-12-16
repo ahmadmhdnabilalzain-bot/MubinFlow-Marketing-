@@ -6234,3 +6234,68 @@ The owner's words are in
   concepts the creative director approved and given the go (4ld).
   The lead caps that job at 3 USD through the usage gateway (4la).
   4kx's pause ends at the owner's go, not before.
+
+### 4lj. A concept is a whole landing-page design (owner, 16 Dec)
+
+- **Owner**: "i am waiting for concepts of the landing page design.
+  what are these?", after the five hero-picture concepts.
+- **Decided**: corrects the lead's reading of 4ku ("one hero picture
+  each"). Each of the five concepts is a complete design direction
+  for the landing page: the look and feel, layout and section order,
+  type, colour, the hero, how the product and our work are shown,
+  and what moves. Its one picture is the whole landing page designed
+  in that direction (a full-page design image), not a hero scene.
+  The five differ as whole designs. The creative director approves
+  five; for our own site the owner then gives the go (4ld). The five
+  rejected hero-scene concepts become lessons (4lb).
+
+### 4lk. Concepts must beat a plain Gemini chat (owner, 16 Dec)
+
+- **Owner**: "there is something fundamentally wrong in the code", with
+  five landing-page concepts a plain Gemini chat drafted on request
+  (constellation core, sovereign campus, spatial app dock, bilingual
+  multiverse, governance prism): "i am not saying these are ideal but
+  definetely much better than what our agent made."
+- **Found by the lead**: (1) the concepts were written by Sonnet
+  subagents, never by the strong creative model; (2) the chain
+  narrowed MubinFlow, a suite (Marketing and Insurance Brokers live,
+  six coming), to one feature of Marketing; (3) build-stage rules
+  (no cliché, no monolith, real screens only, words never pixels)
+  were applied at the idea stage and vetoed every bold idea; (4) many
+  fault-finding reviewers pushed every round to the safest idea.
+- **Decided**: concept writing and the creative director's judgement
+  run on the top creative model through the usage gateway. Ideas come
+  first, free of build rules; only fixed facts are checked at the idea
+  stage (true product names and status, UAE only, no claims, no "AI"
+  in copy, 4le). Build rules apply at the build. A landing-page
+  concept must show the suite: the live products and the coming ones.
+  Before the owner sees a set, it is judged blind beside the owner's
+  Gemini five (docs/references/owner-concepts/) and must not lose.
+
+### 4ll. The fault is the code and the workflow (owner, 16 Dec)
+
+- **Owner**: "no the issue is not in the model. the issue is in the
+  code and workflow." Corrects 4lk's model routing: no change of
+  writing model is made for this.
+- **Found by the lead, in the code and chain**:
+  (1) order: `creative-direction` is signed before any concept and
+  fixes one idea, one headline and "real unaltered screens" for the
+  page, so every concept restates it;
+  (2) shape: `marketing-landing-concepts.ts` and the website-concept
+  template make a landing concept a picture (idea, device,
+  composition, world, prompt) inside one site-wide page map, type and
+  palette, so five concepts can differ only as scenery;
+  (3) approval: a concept is approved only if it passes its sector
+  check, which for software is "Judging a software hero" in
+  `sector-technology.md` (real screen, legible at 390 px, swap test,
+  stock-look bans on glass, orbs and floating cards), a build-stage
+  test run at the idea stage, plus a code floor of three product-led
+  concepts;
+  (4) distinctness: only exact wording of idea, device and composition
+  is compared, never message, headline, layout or palette.
+- **Decided**: the five landing concepts are written from the signed
+  strategy and brand, before one route is fixed; each is a whole page
+  design (4lj) carrying its own idea, message and headline; the idea
+  stage checks fixed facts only and the suite (4lk); hero and build
+  checks run on the chosen design. The blind check against the
+  owner's five (4lk) stays.

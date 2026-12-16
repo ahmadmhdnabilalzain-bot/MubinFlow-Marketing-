@@ -2,9 +2,17 @@ import { describe, expect, it } from "vitest";
 import {
   classOf, costMonth, costPiece, coverShot, editHours, MAX_CLIP_S,
   pieceLines, planShots, planningRate, priceAed, priceText, renderSheet,
-  takesFor,
+  takesFor, toAed,
 } from "../src";
 import { outputFor } from "../src";
+import { readFileSync } from "node:fs";
+import {
+  GOOGLE_CURRENT_PRICES, lineCap, MAX_LINE_FACTOR, NB3_IMAGE_TOKENS,
+  priceOf,
+} from "@payroll/marketing-media-gen";
+import { costAcross } from "../src/sheet";
+import { PICTURE_MODEL } from "../src/lines";
+import { COSTING_MICROS_PER_S, COSTING_MODEL } from "../src/shots";
 import { CAROUSEL, PICTURE, REEL, SET } from "./kit";
 
 describe("shots", () => {
@@ -16,7 +24,7 @@ describe("shots", () => {
     expect(s[0]).toMatchObject({ size: "close-up", angle: "low",
       lens: "lens-85", move: "push-in", seconds: 5,
       mode: "image-to-video", model: "Seedance 2.5" });
-    expect(s[2]!.model).toBe("Happy Wan");
+    expect(s[2]!.model).toBe("Seedance 2.5");
     expect(s[1]!.route.route).toBe("higgsfield");
   });
   it("classes pictures", () => {
@@ -159,5 +167,141 @@ describe("network size", () => {
   });
   it("refuses an unknown network", () => {
     expect(() => outputFor("nowhere.feed")).toThrow(/no delivery/);
+  });
+});
+
+const packages = JSON.parse(readFileSync(
+  new URL("../../../org/packages.json", import.meta.url), "utf8"));
+
+describe("the quote is the plan, call by call (4fx)", () => {
+  it("prices one line a shot, never seconds times a rate", () => {
+    const shots = planShots(REEL);
+    const film = pieceLines(REEL, SET)
+      .filter((l) => l.key.startsWith("video"));
+    expect(film.map((l) => l.key)).toEqual(
+      shots.map((s) => `video:${s.id}`));
+    shots.forEach((s, i) => {
+      const gen = film[i]!.qty;
+      expect(film[i]!.aedMicros).toBe(
+        toAed(Math.ceil(Math.max(s.route.micros,
+          COSTING_MICROS_PER_S) * gen)));
+      expect(film[i]!.label).toContain(s.model);
+    });
+    const secs = film.reduce((n, l) => n + l.qty, 0);
+    for (const s of shots) {
+      expect(film.reduce((n, l) => n + l.aedMicros, 0)).not.toBe(
+        toAed(Math.ceil(COSTING_MICROS_PER_S
+          * REEL.durationS!)));
+    }
+    expect(secs).not.toBe(REEL.durationS);
+  });
+  it("a still and a carousel are priced by picture, not by time", () => {
+    const l = pieceLines(CAROUSEL, SET);
+    expect(l.map((x) => x.unit)).toEqual(["picture", "hour"]);
+  });
+});
+
+describe("a line carries at most one over 0.9 (4de)", () => {
+  it("caps a generation at the film kept over the aim", () => {
+    expect(MAX_LINE_FACTOR).toBeCloseTo(1 / 0.9, 10);
+    expect(lineCap(9)).toBeCloseTo(10, 10);
+    expect(lineCap(9, 0.5)).toBeCloseTo(10, 10);
+    for (const rate of [0.9, 0.8, 0.5]) {
+      const film = pieceLines(REEL, { ...SET, rate })
+        .filter((l) => l.key.startsWith("video"));
+      planShots(REEL).forEach((s, i) => {
+        expect(film[i]!.qty).toBeLessThanOrEqual(
+          s.seconds / 0.9 + 1e-9);
+      });
+    }
+  });
+  it("a picture line is at most its unit cost over 0.9", () => {
+    const one = priceOf(GOOGLE_CURRENT_PRICES, "nano-banana-3:out-image",
+      NB3_IMAGE_TOKENS["4K"]);
+    const l = pieceLines(CAROUSEL, { ...SET, rate: 0.5 })[0]!;
+    expect(l.aedMicros).toBeLessThanOrEqual(
+      Math.ceil(l.qty * one / 0.9 * 3.6725) + l.qty);
+  });
+});
+
+describe("one generation a piece, on every platform (4df)", () => {
+  const nets = ["instagram.reel", "tiktok.short-film",
+    "youtube.long-film"];
+  it("costs the film once and a resize for each other platform", () => {
+    const one = costPiece(REEL, SET);
+    const all = costAcross(REEL, SET, nets);
+    const gen = (p: typeof one) => p.lines
+      .filter((l) => l.key.startsWith("video")).map((l) => l.key);
+    expect(gen(all)).toEqual(gen(one));
+    expect(all.lines.filter((l) => l.key.startsWith("resize")))
+      .toHaveLength(2);
+    expect(all.costAedMicros).toBeLessThan(one.costAedMicros * 2);
+    expect(costAcross(REEL, SET, [nets[0]!, nets[0]!]).lines)
+      .toEqual(one.lines);
+  });
+  it("refuses a piece that goes nowhere", () => {
+    expect(() => costAcross(REEL, SET, [])).toThrow(/at least one/);
+  });
+});
+
+describe("the two packages are org data, costed dearest (4hi)", () => {
+  it("holds package 1 and 2 as data, four weeks a month", () => {
+    const pk = (id: string) => packages.packages
+      .find((p: { id: string }) => p.id === id);
+    expect(packages.weeksPerMonth).toBe(4);
+    expect(pk("social-package-1").perWeek).toEqual(
+      { static: 1, carousel: 1, motion: 1, cinematic: 1 });
+    expect(pk("social-package-2").perWeek).toEqual(
+      { static: 1, carousel: 1, motion: 2, cinematic: 2 });
+    for (const p of packages.packages) {
+      const week = Object.values(p.perWeek as Record<string, number>)
+        .reduce((n, v) => n + v, 0);
+      expect(p.piecesPerMonth).toBe(week * packages.weeksPerMonth);
+    }
+    expect(packages.packages.map((p: { piecesPerMonth: number }) =>
+      p.piecesPerMonth)).toEqual([16, 24]);
+  });
+  it("costs every shot of every class on the dearest model", () => {
+    expect(COSTING_MODEL).toBe(packages.costBasis.footage.model);
+    const every = { ...REEL, beats: REEL.beats.concat(
+      { t: 30, picture: "skyline texture", voice: "", text: "" }) };
+    for (const s of planShots(every)) {
+      expect(s.model).toBe(packages.costBasis.footage.model);
+    }
+    expect(planShots(REEL).map((s) => s.cls)).toContain("plate");
+  });
+  it("costs footage at USD 1 a second, never below it", () => {
+    expect(COSTING_MICROS_PER_S).toBe(
+      packages.costBasis.footage.usdPerSecond * 1e6);
+    for (const l of pieceLines(REEL, SET)
+      .filter((x) => x.key.startsWith("video"))) {
+      expect(l.aedMicros).toBeGreaterThanOrEqual(
+        toAed(Math.ceil(COSTING_MICROS_PER_S * l.qty)));
+    }
+  });
+  it("costs pictures on Nano Banana 3 at 4K, USD 0.113", () => {
+    expect(PICTURE_MODEL).toBe(packages.costBasis.picture.model);
+    const usd = priceOf(GOOGLE_CURRENT_PRICES, "nano-banana-3:out-image",
+      NB3_IMAGE_TOKENS["4K"]) / 1e6;
+    expect(usd.toFixed(3)).toBe(String(packages.costBasis.picture.usd));
+  });
+  it("a cinematic reel is nine shots of five seconds", () => {
+    const c = packages.cinematicReel;
+    expect(c.shots * c.shotSeconds).toBe(c.seconds);
+    expect(c.generatedSeconds).toBeGreaterThanOrEqual(
+      c.shots * c.shotSeconds * c.takesPerShot);
+  });
+});
+
+describe("no revision line in the sheet (4gg)", () => {
+  it("has none for any kind of piece, in lines or text", () => {
+    const m = costMonth([REEL, CAROUSEL, PICTURE], SET);
+    for (const p of m.pieces) {
+      for (const l of p.lines) {
+        expect(`${l.key} ${l.label}`).not.toMatch(
+          /revis|redo|re-do|rework|retake|free round/i);
+      }
+    }
+    expect(renderSheet(m)).not.toMatch(/revis|rework/i);
   });
 });

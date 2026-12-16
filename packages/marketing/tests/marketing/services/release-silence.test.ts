@@ -190,6 +190,15 @@ describe("silence releases a held piece", () => {
     hours(r, "2026-12-08T10:00:00.000Z");
     expect((await sweep(r, 48)).length).toBe(1);
   });
+  it("lets a client lengthen the hours, never go below 24 (4ft)",
+    async () => {
+      const { r, a } = await rigged(4);
+      hours(r, "2026-12-06T20:00:00.000Z");
+      expect(await sweep(r, 6)).toEqual([]);
+      hours(r, "2026-12-07T10:00:00.000Z");
+      expect(await sweep(r, 6)).toEqual([{ action: a.id, hours: 25,
+        window: 24 }]);
+    });
   it("is refused for a regulated or unsure client", async () => {
     const { r, a } = await rigged(3);
     await verdict(r, "unsure");

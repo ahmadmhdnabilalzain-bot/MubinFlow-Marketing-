@@ -1,0 +1,8 @@
+     × holds the owner's windows: 5 days, 48 h, 24 h, 24 h (4ft) 8ms
+     × the first preview: after 48 h, not at it 3ms
+     × a client may lengthen a window, never shorten it 1ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ 120, 24, 24, 24 ] to deeply equal [ 120, 48, 24, 24 ]
+AssertionError: expected { approved: true, window: 24, …(1) } to match object { approved: false, why: 'not-yet' }
+AssertionError: expected { approved: true, window: 24, …(1) } to match object { approved: false, why: 'not-yet' }
+      Tests  3 failed | 12 passed (15)

@@ -43,6 +43,9 @@ export default async function SignUp({ searchParams }:
         <input type="hidden" name="terms" value={terms.version} />
         <input type="hidden" name="privacy" value={privacy.version} />
         <Field id="business" label={t("business.field")} required />
+        <Field id="mobile" label={t("business.mobile")} type="tel"
+          required autoComplete="tel" inputMode="tel" dir="ltr"
+          placeholder="05x xxx xxxx" />
         <p className="text-sm">{t("business.read")}</p>
         {[terms, privacy].map((x) => <details key={x.id} id={x.id}
           className="rounded-xl border border-line p-3 text-sm">

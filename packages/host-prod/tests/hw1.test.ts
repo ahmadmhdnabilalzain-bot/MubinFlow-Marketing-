@@ -3,6 +3,7 @@
 import { describe, expect, it } from "vitest";
 import { hostServices } from "../src";
 import { assumptionReopens } from "../src/reopens";
+import { briefBook } from "../src/first-shot";
 import {
   CLIENT, ENV, FULL, freshDb, host,
 } from "./kit";
@@ -184,6 +185,9 @@ describe("an answer that replaces an assumed fact reopens its documents",
       });
   });
 
+// A host with the owner's go-ahead, as a fixture for these tests only.
+const GO = { gateOpen: () => true, brief: () => "brief-1" };
+
 describe("the first-shot gate carries the host's rules, locks, best route",
   () => {
     const ALL = ["brief", "colours", "words", "sizes", "rights"] as const;
@@ -195,13 +199,13 @@ describe("the first-shot gate carries the host's rules, locks, best route",
       confirmed: [...ALL], ...o }) as never;
     const said = (a: any) => (a.missing ?? []).join(" | ");
     it("is the one gate of the tools and the media adapters", async () => {
-      const h = await host(await freshDb());
+      const h = await host(await freshDb(), { shotDeps: GO });
       expect(await h.vendors.firstShot.admit(CLIENT, spec())).toMatchObject(
         { ok: true });
       await h.close();
     });
     it("refuses a rule break from the rule table", async () => {
-      const h = await host(await freshDb());
+      const h = await host(await freshDb(), { shotDeps: GO });
       const a: any = await h.vendors.firstShot.admit(CLIENT, spec({
         kind: "film-from-words", provider: "fal", model: "Seedance 2.5",
         references: ["ref-1"], size: "720p 8s" }));
@@ -211,7 +215,7 @@ describe("the first-shot gate carries the host's rules, locks, best route",
     });
     it("refuses a route that is not the best for its kind (4db)",
       async () => {
-        const h = await host(await freshDb());
+        const h = await host(await freshDb(), { shotDeps: GO });
         const a: any = await h.vendors.firstShot.admit(CLIENT, spec({
           kind: "film-from-words", provider: "higgsfield",
           model: "bytedance/seedance-2.5/text-to-video" }));
@@ -225,7 +229,7 @@ describe("the first-shot gate carries the host's rules, locks, best route",
       });
     it("refuses an asset that is not locked, from the stored registry",
       async () => {
-        const h = await host(await freshDb());
+        const h = await host(await freshDb(), { shotDeps: GO });
         await h.vendors.locks.save(CLIENT, [{ id: "flask",
           kind: "product", version: 1, state: "plain", status: "draft" }]);
         const a: any = await h.vendors.firstShot.admit(CLIENT, spec({
@@ -239,3 +243,38 @@ describe("the first-shot gate carries the host's rules, locks, best route",
         await h.close();
       });
   });
+
+describe("the host's gate by default (4fj, 4bt)", () => {
+  const doc = (status: string, version: number) => ({ record: {
+    jobNumber: "C-0001-J001",
+    envelope: { artifact: "client-brief", status, version } } });
+  const store = (rows: unknown[]) => ({ list: async (_c: string, _k: string,
+    f: (r: any) => boolean) => ({ ok: true, records: (rows as any[])
+    .filter((x) => f(x.record)) }) }) as never;
+  it("gives the newest signed client brief as the brief id", async () => {
+    const b = briefBook(store([doc("signed-off", 1), doc("draft", 3),
+      doc("released", 2)]));
+    await b.load("C-0001");
+    expect(b.get("C-0001")).toBe("C-0001/C-0001-J001/client-brief-v2");
+  });
+  it("gives none for a client with no signed brief", async () => {
+    const b = briefBook(store([doc("draft", 1)]));
+    await b.load("C-0001");
+    expect(b.get("C-0001")).toBeUndefined();
+  });
+  it("refuses every paid call on a host built with no fixture",
+    async () => {
+      const h = await host(await freshDb());
+      const spec = {
+        piece: "p1", asset: "a1", agent: "generation-specialist",
+        service: "logo", kind: "picture", provider: "google",
+        model: "gemini-nano-banana-2.1", prompt: "A loaf on a table",
+        size: "1080x1080", references: [],
+        confirmed: ["brief", "colours", "words", "sizes", "rights"] };
+      const a: any = await h.vendors.firstShot.admit(CLIENT,
+        spec as never);
+      expect(a.ok).toBe(false);
+      expect(a.missing.join(" ")).toMatch(/gate is closed/);
+      expect(a.missing.join(" ")).toMatch(/needs a client brief id/);
+    });
+});

@@ -91,7 +91,8 @@ async function designer(h: H, key: string) {
 describe("film_finish export-picture on the built host", () => {
   it("makes a file for each slot's platform and the posts wait",
     async () => {
-      const h = await host(await freshDb());
+      const h = await host(await freshDb(), { shotDeps: { gateOpen: () => true,
+        brief: () => "brief-1" } });
       // finishing acts are units of the queue: a worker serves them
       const stop = { v: false };
       const loop = (async () => {

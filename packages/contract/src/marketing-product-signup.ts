@@ -116,6 +116,9 @@ export const MarketingSignupAccount = z.strictObject({
   client: MarketingClientId,
   business: text(2, 120),
   email: text(3, 254),
+  /** The owner's mobile number, +971 5xxxxxxxx: sign-up requires it
+   * (LEDGER 4bs). Optional only so an older record still reads. */
+  mobile: z.string().regex(/^\+9715\d{8}$/).optional(),
   createdAt: Timestamp,
 });
 export type MarketingSignupAccount =

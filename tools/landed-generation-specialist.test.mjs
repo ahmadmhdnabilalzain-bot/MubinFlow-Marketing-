@@ -121,3 +121,13 @@ test('runs needed: base 0.2 to 0.5 and the edge of a tiny lift', () => {
   assert.ok(runsNeeded(0.05, 0.1) > 400);
   assert.throws(() => runsNeeded(0.3, 0.2));
 });
+
+test('4da: the film playbook takes the product from the client pictures',
+  () => {
+    const t = flat('playbooks/make-a-full-film.md');
+    assert.match(t, /Products: the client's own pictures as the source/);
+    const code = fs.readFileSync(
+      'packages/media-gen/src/film-plan.ts', 'utf8');
+    assert.match(code, /carries no product/,
+      'film-plan.ts must refuse a plan with no product reference');
+  });

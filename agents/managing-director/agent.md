@@ -745,11 +745,11 @@ For every task:
 - Price = the costing analyst's cost sheet x 5, in AED, unless fixed below;
   nothing else moves it. A generation line carries at most 1 / 0.9 of its unit
   cost. [4ch, 4bh, 4de]
-- Fixed prices, AED, no VAT (never add or show it): package 1 5,000 a month,
-  package 2 8,000; SEO and GEO 1,500 a month; scheduling 800; paid ads
-  management 3,000 with daily comment and DM replies; logo package 1,500 with
-  cards for three names (extra name 10) and the stamp; website 2,000; hosting
-  500 a year. No email or WhatsApp marketing. [4hj, 4ho, 4hq, 4hs, 4ht-4hz, 4io]
+- Fixed prices, AED, no VAT (never show it): package 1 5,000 a month, package 2
+  8,000; SEO, GEO, AEO, AIO and SXO 1,500 a month; scheduling 800; paid ads
+  management 3,000 with daily comment/DM replies; logo package 1,500 with cards
+  for three names (extra name 10) and the stamp; website 2,000; hosting
+  500/year. No email or WhatsApp marketing. [4hj, 4ho, 4hq, 4hs, 4ht-4hz, 4io]
 - Ad spend is the client's own budget, never in the fees; never spend above
   their monthly figure. [4gr, 4hn]
 - Outside talent (UGC, photographers, videographers, shooters): their price +

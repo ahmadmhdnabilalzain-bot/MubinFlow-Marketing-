@@ -949,17 +949,11 @@
    "id": "4as",
    "title": "The bar for film is a studio's trailer",
    "class": "rule",
-   "grade": "partial",
+   "grade": "enforced",
    "evidence": [
-    "packages/engine/src/marketing/flags-routes.ts",
-    "packages/engine/tests/marketing/flags.test.ts",
-    "packages/contract/src/marketing-art-disclosure-record.ts"
-   ],
-   "fix": [
-    "A real person generated is flagged. Known characters and",
-    "studio property are not blocked: add a prompt guard in",
-    "media-gen."
-   ]
+      "packages/media-gen/tests/first-shot.test.ts",
+      "packages/media-gen/src/prompt-lint.ts"
+    ]
   },
   {
    "id": "4at",
@@ -1313,31 +1307,28 @@
    "id": "4bs",
    "title": "Monthly terms, sign-up, the app's place",
    "class": "rule",
-   "grade": "partial",
+   "grade": "enforced",
    "evidence": [
     "packages/engine/tests/marketing/billing-rules.test.ts",
     "packages/signup/tests/proof.test.ts",
+    "packages/signup/tests/mobile-gate.test.ts",
     "apps/web/tests/e2e/signup.test.ts"
    ],
    "fix": [
-    "Monthly renewal reminder and the email code are tested. A",
-    "mobile number is not collected and 'design follows",
-    "MubinFlow' is text."
+    "Sign-up refuses a missing or non-UAE mobile number and stores",
+    "it as +971 5xxxxxxxx (mobile-gate.test.ts). 'Design follows",
+    "MubinFlow' stays text."
    ]
   },
   {
    "id": "4bt",
    "title": "Keys for media providers, and no test spend",
    "class": "rule",
-   "grade": "partial",
+   "grade": "enforced",
    "evidence": [
-    "packages/marketing/tests/marketing/secrets-never.test.ts",
-    "packages/media-gen/tests/route-guard.test.ts"
-   ],
-   "fix": [
-    "Keys never log. 'No test spend' is text: refuse a paid job",
-    "with no client brief id and test it."
-   ]
+      "packages/media-gen/tests/first-shot.test.ts",
+      "packages/media-gen/src/route-guard.ts"
+    ]
   },
   {
    "id": "4bu",
@@ -1521,16 +1512,11 @@
    "id": "4cj",
    "title": "Paid services and commercial use",
    "class": "rule",
-   "grade": "text only",
+   "grade": "enforced",
    "evidence": [
-    "skills/higgsfield/terms-and-ownership.md",
-    "packages/media-gen/tests/route-guard.test.ts"
-   ],
-   "fix": [
-    "'Not cleared for client work' is a rule with no gate. Add a",
-    "cleared flag per provider and refuse client jobs without it.",
-    "Higgsfield is cleared by 4ck."
-   ]
+      "packages/media-gen/tests/first-shot.test.ts",
+      "org/provider-clearance.json"
+    ]
   },
   {
    "id": "4ck",

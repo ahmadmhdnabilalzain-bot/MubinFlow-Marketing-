@@ -8,7 +8,7 @@ import {
   type FirstShotDeps, type FirstShotGate, type HfJob, type Registry,
   type RulesRequest,
 } from "@payroll/marketing-media-gen";
-import type { ShotSpec } from "@payroll/marketing/marketing";
+import type { MarketingPorts, ShotSpec } from "@payroll/marketing/marketing";
 import type { KeyValue } from "@payroll/marketing-watch";
 
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "_")
@@ -70,6 +70,34 @@ export function lockBook(kv: KeyValue) {
 }
 export type LockBook = ReturnType<typeof lockBook>;
 
+/** The signed client brief of each client, read from the Store before
+ * a gate looks at it (4bt): the id of the newest `client-brief` that is
+ * signed off or released. A client with none has no brief id, so no
+ * paid job runs for it. */
+export function briefBook(store: MarketingPorts["store"]) {
+  const seen = new Map<string, string>();
+  return {
+    async load(client: string): Promise<void> {
+      const r = await store.list(client, "document", (d) =>
+        d.envelope.artifact === "client-brief"
+        && (d.envelope.status === "signed-off"
+          || d.envelope.status === "released"));
+      if (!r.ok) throw new Error(`briefs not read: ${r.message}`);
+      const v = r.records.map((x) => x.record)
+        .sort((a, b) => a.envelope.version - b.envelope.version).pop();
+      if (v) seen.set(client, `${client}/${v.jobNumber ?? "-"}/`
+        + `client-brief-v${v.envelope.version}`);
+      else seen.delete(client);
+    },
+    get: (client: string) => seen.get(client),
+  };
+}
+
+/** What a host may add to its gate: the Store that holds the signed
+ * briefs, and (for a test only) the gate state, brief and clearance. */
+export type HostShotExtras = { store?: MarketingPorts["store"];
+  deps?: Pick<FirstShotDeps, "gateOpen" | "brief" | "clearance"> };
+
 /** The shots of a spec for the lock gate: each reference that is a
  * registered asset, by the kind the registry gives it. A reference that
  * names no asset is a file and is not a lock matter. */
@@ -93,15 +121,20 @@ export const ruleWords = (s: ShotSpec): string[] => {
 };
 
 /** The host's gate: the media package's, with the host's checks, and
- * the client's locks read before each admission. */
+ * the client's locks and signed brief read before each admission. The
+ * gate itself stays closed until the owner opens `org/gate.json`. */
 export function hostFirstShot(book: LockBook,
-  written4k?: FirstShotDeps["written4k"]): FirstShotGate {
+  written4k?: FirstShotDeps["written4k"],
+  more: HostShotExtras = {}): FirstShotGate {
+  const briefs = more.store ? briefBook(more.store) : undefined;
   const deps: FirstShotDeps = { rules: rulesOf, best: bestOf,
     locks: (client, s) => locksOf(book, client, s),
-    ...(written4k ? { written4k } : {}) };
+    ...(briefs ? { brief: (c: string) => briefs.get(c) } : {}),
+    ...(written4k ? { written4k } : {}), ...(more.deps ?? {}) };
   const gate = createFirstShot(deps);
   return { ...gate, admit: async (client, spec) => {
     await book.load(client);
+    await briefs?.load(client);
     return gate.admit(client, spec);
   } };
 }

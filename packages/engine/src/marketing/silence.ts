@@ -7,8 +7,23 @@
 // whose public pieces a person must release.
 import { marketingIsPieceDocument } from "./gates";
 
+/** The fixed windows of LEDGER 4ft (settled against 4hf by 4le): the
+ * first preview goes out at least this many hours before the piece is
+ * due; the client has the first window to answer; a revision comes
+ * back within the revision hours; the client has the final window on
+ * the final preview. No reply at either step is approval. */
+export const MARKETING_PREVIEW_LEAD_HOURS = 120;
+export const MARKETING_FIRST_WINDOW_HOURS = 48;
+export const MARKETING_REVISION_HOURS = 24;
+export const MARKETING_FINAL_WINDOW_HOURS = 24;
+/** The preview a client is answering. */
+export type MarketingPreviewStage = "first" | "final";
+/** The shortest window a stage allows; a client may only lengthen. */
+export const marketingWindowFloor = (s: MarketingPreviewStage) =>
+  s === "final" ? MARKETING_FINAL_WINDOW_HOURS
+    : MARKETING_FIRST_WINDOW_HOURS;
 /** The window when the client has not changed it, in hours. */
-export const MARKETING_SILENCE_DEFAULT_HOURS = 24;
+export const MARKETING_SILENCE_DEFAULT_HOURS = MARKETING_FIRST_WINDOW_HOURS;
 /** The longest window a client may set, in hours (thirty days). */
 export const MARKETING_SILENCE_MAX_HOURS = 720;
 /** The word a record carries so that silence can be told from a person. */
@@ -38,6 +53,8 @@ export type MarketingSilenceFacts = {
   regulated: boolean;
   /** True for the plan's own screen (never by silence). */
   planScreen?: boolean;
+  /** The preview being answered; the first one when unset. */
+  stage?: MarketingPreviewStage;
 };
 
 export type MarketingSilenceVerdict =
@@ -67,10 +84,13 @@ const hoursBetween = (from: string, to: string): number | null => {
 /** Hours waited, to the minute, rounded down. */
 const round = (h: number) => Math.floor(h * 60) / 60;
 
-function windowOf(w: MarketingSilenceWindow | undefined): number | null {
-  const v = w === undefined ? MARKETING_SILENCE_DEFAULT_HOURS : w;
+/** The client's window, never below the stage's own (4ft). */
+function windowOf(w: MarketingSilenceWindow | undefined,
+  stage: MarketingPreviewStage = "first"): number | null {
+  const floor = marketingWindowFloor(stage);
+  const v = w === undefined ? floor : w;
   return typeof v === "number" && Number.isFinite(v) && v > 0
-    && v <= MARKETING_SILENCE_MAX_HOURS ? v : null;
+    && v <= MARKETING_SILENCE_MAX_HOURS ? Math.max(v, floor) : null;
 }
 
 /** Whether silence approves this step now. Longer than the window, not
@@ -90,7 +110,7 @@ function verdict(f: MarketingSilenceFacts): MarketingSilenceVerdict {
   }
   if (f.regulated !== false) return no("person-releases");
   if (f.window === "never") return no("window-never");
-  const win = windowOf(f.window);
+  const win = windowOf(f.window, f.stage);
   if (win === null) return no("bad-window");
   if (f.step === "release" && f.approvedBySilence !== true) {
     return no("no-approval-by-silence");

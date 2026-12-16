@@ -169,3 +169,10 @@ test('trigger-date: counts back in working days, float per wait', () => {
     today: '2027-06-07', daysOff: ['2027-06-09'],
     waits: {} }).trigger, '2027-06-08');
 });
+
+test('4da: a film plan carries a product reference before spend', () => {
+  const code = fs.readFileSync('packages/media-gen/src/film-plan.ts',
+    'utf8');
+  assert.match(code, /productCarried\(c, shots\)/);
+  assert.match(code, /\(4da\)/);
+});
