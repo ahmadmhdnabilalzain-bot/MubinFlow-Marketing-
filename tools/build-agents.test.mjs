@@ -141,7 +141,11 @@ test('the body is router, habits, role, then the digest', () => {
   assert.match(body, /\[4gg, 4ea\]/);
   assert.match(body, /\[4fq\]/);
   assert.match(body, /open the playbook for this task\s+type/);
-  assert.ok(at('## Your role') < at('## Protocol digest'));
+  assert.ok(at('## Your role') < at('## Core protocol'));
+  assert.ok(at('## Core protocol') < at('## Hard rules'));
+  assert.ok(at('## Hard rules') < at('## Protocol digest'));
+  assert.match(body, /call\s+`knowledge_search`/);
+  assert.match(body, /say "smart", never "AI"/);
   assert.match(body, /to its last\s+line/);
   assert.match(body, /Close by shape: A number: what it changes/);
   assert.match(body, /Exact values: Before an exact value/);
@@ -274,6 +278,25 @@ test('check passes after a write and fails when anything drifts', () => {
   put(root, 'org/org.json', { ...ORG, agents: ORG.agents.map((a) => (
     a.id === 'aide' ? { ...a, title: 'Helper' } : a)) });
   assert.match(checkAgents(root, CTX).join(), /aide\/agent.md is out/);
+});
+
+test('the knowledge index follows the pack files (LEDGER 4lp)', () => {
+  const root = fixture();
+  writeAgents(root, CTX);
+  const idx = 'knowledge-index/aide.json';
+  assert.ok(fs.existsSync(path.join(root, idx)));
+  assert.match(fs.readFileSync(path.join(root, idx), 'utf8'), /p\.md/);
+  assert.deepEqual(checkAgents(root, CTX), []);
+  // a pack file changed, a heading added: the index is out of date
+  put(root, 'skills/aide/playbooks/p.md',
+    '# New heading\n\nDates: [d](../../dates/SKILL.md). '
+    + '[b](../../boss/SKILL.md)\n');
+  assert.match(checkAgents(root, CTX).join(), /aide\.json is out of date/);
+  writeAgents(root, CTX);
+  assert.deepEqual(checkAgents(root, CTX), []);
+  // an index that nothing lists is a stray
+  put(root, 'knowledge-index/old.json', '{}');
+  assert.match(checkAgents(root, CTX).join(), /old\.json is not written/);
 });
 
 test('check fails on a missing file and on any extra under agents/', () => {

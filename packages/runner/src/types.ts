@@ -13,7 +13,7 @@ export type RunEvent =
     images: string[]; packFile?: string }
   | { kind: "end"; at: string; state: "done" | "failed" | "cancelled";
     reason: string; turns: number; usage: RunUsage; costMicros: number;
-    packFilesRead: string[]; seconds: number };
+    packFilesRead: string[]; knowledgeHits: string[]; seconds: number };
 
 /** Where a run is recorded. The runner writes no file itself. */
 export type RunSink = { event(e: RunEvent): void | Promise<void> };

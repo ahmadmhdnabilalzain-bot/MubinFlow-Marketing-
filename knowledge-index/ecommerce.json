@@ -1,0 +1,516 @@
+{"pack":"ecommerce","dirs":[
+ {"dir":"","files":[
+  {"file":
+   "SKILL.md",
+   "hash":"efd5d0d5e7",
+   "tags":[
+   "read","store","marketplace","pages","live","planning","product",
+   "returns"
+  ],"sections":[
+   [15,1,"E-commerce (shared pack)"],
+   [25,2,"How to use this pack"],
+   [37,2,"Acting alone"],
+   [49,2,"Router"]
+  ]},
+  {"file":
+   "amazon-ads.md",
+   "hash":"308b076da7",
+   "tags":[
+   "brand","amazon","sponsored","display","products","pages","listings",
+   "sellers"
+  ],"sections":[
+   [1,1,"Amazon Ads for Amazon.ae sellers"],
+   [8,2,"Re-read 2026-12-14 [S14458]"],
+   [16,2,"Names in 2026"],
+   [27,2,"Who can buy what"],
+   [43,2,"Sponsored Brands"],
+   [65,2,"Display and DVA+ for sellers"],
+   [76,2,"Measurement"],
+   [91,2,"Failure modes"],
+   [100,2,"Advanced methods"],
+   [113,2,"Choosing"],
+   [121,2,"Traps"],
+   [126,2,"Read log 2026-12-14"]
+  ]},
+  {"file":
+   "checkout.md",
+   "hash":"ca464fae82",
+   "tags":[
+   "payment","checkout","cent","judgment","step","order","shows","test"
+  ],"sections":[
+   [1,1,"Checkout"],
+   [6,2,"What the evidence says"],
+   [18,2,"Build standard"],
+   [39,2,"Re-read 2026-12-14 [S14452]"],
+   [46,2,"Payment and order states"],
+   [68,2,"Instrument it"],
+   [75,2,"Cart and checkout recovery"],
+   [84,2,"Failure modes"],
+   [93,2,"When the standard move is wrong"],
+   [101,2,"Advanced methods"],
+   [113,2,"Choosing"],
+   [122,2,"Traps"],
+   [127,2,"Read log 2026-12-14"]
+  ]},
+  {"file":
+   "customer-service.md",
+   "hash":"3865005de1",
+   "tags":[
+   "messages","service","marketing","read","charges","business","free",
+   "order"
+  ],"sections":[
+   [1,1,"Customer service norms"],
+   [6,2,"Norms"],
+   [18,2,"WhatsApp costs and rules"],
+   [49,2,"Re-read 2026-12-14 [S14462]"],
+   [64,2,"Playbook for the first line"],
+   [73,2,"Reason codes to track"],
+   [79,2,"Handover and automation"],
+   [88,2,"Failure modes"],
+   [96,2,"Rimal Roastery example"],
+   [107,2,"Advanced methods"],
+   [120,2,"Choosing"],
+   [128,2,"Traps"],
+   [134,2,"Read log 2026-12-14"]
+  ]},
+  {"file":
+   "delivery-returns.md",
+   "hash":"42d9db9ded",
+   "tags":[
+   "returns","cost","carriers","promise","delivery","rate","reasons",
+   "couriers"
+  ],"sections":[
+   [1,1,"Delivery and returns"],
+   [6,2,"What shoppers expect"],
+   [18,2,"Carriers and options"],
+   [29,2,"Shipping charges"],
+   [37,2,"Returns policy"],
+   [60,2,"The economics of returns"],
+   [78,2,"Advanced methods"],
+   [92,2,"Choosing"],
+   [101,2,"Failure modes"],
+   [111,2,"Traps"],
+   [116,2,"Read log 2026-12-14"]
+  ]},
+  {"file":
+   "marketplace-advertising.md",
+   "hash":"dcf1af4d14",
+   "tags":[
+   "sale","products","budget","targeting","brand","bidding","break-even",
+   "cost"
+  ],"sections":[
+   [1,1,"Marketplace advertising basics"],
+   [9,2,"How the platforms charge"],
+   [25,2,"Re-read 2026-12-14 [S14457]"],
+   [35,2,"Break-even logic"],
+   [50,2,"Campaign plan"],
+   [62,2,"Decision rules"],
+   [72,2,"Failure modes"],
+   [83,2,"Advanced methods"],
+   [97,2,"Choosing"],
+   [107,2,"Traps"],
+   [113,2,"Read log 2026-12-14"]
+  ]},
+  {"file":
+   "marketplace-listings.md",
+   "hash":"3766cb2db4",
+   "tags":[
+   "pages","cent","price","listings","product","brand","referral",
+   "return"
+  ],"sections":[
+   [1,1,"Product listings on marketplaces"],
+   [7,2,"Cost model first"],
+   [29,2,"Re-read 2026-12-14 [S14456]"],
+   [44,2,"Listing anatomy"],
+   [62,2,"Ranking signals"],
+   [70,2,"Procedure"],
+   [81,2,"Failure modes"],
+   [92,2,"Advanced methods"],
+   [108,2,"Choosing"],
+   [118,2,"Traps"],
+   [123,2,"Read log 2026-12-14"]
+  ]},
+  {"file":
+   "noon-ads.md",
+   "hash":"b4a30b7d27",
+   "tags":[
+   "products","brand","pages","targets","budget","campaign","click",
+   "days"
+  ],"sections":[
+   [1,1,"noon ads"],
+   [8,2,"Products"],
+   [26,2,"Re-read 2026-12-14 [S14457]"],
+   [33,2,"How a winner is chosen"],
+   [47,2,"Bidding and budget"],
+   [66,2,"Attribution and reading results"],
+   [82,2,"Billing and incentives"],
+   [93,2,"Failure modes"],
+   [100,2,"Advanced methods"],
+   [113,2,"Choosing"],
+   [122,2,"Traps"],
+   [128,2,"Read log 2026-12-14"]
+  ]},
+  {"file":
+   "payments.md",
+   "hash":"1f4550f5f3",
+   "tags":[
+   "cent","order","card","payments","page","judgment","later","cost"
+  ],"sections":[
+   [1,1,"Payments for UAE merchants"],
+   [6,2,"The menu"],
+   [30,2,"Re-read 2026-12-14 [S14451]"],
+   [38,2,"Pay later: use and limits"],
+   [52,2,"Cash on delivery: the true cost"],
+   [75,2,"Payment states on the page"],
+   [88,2,"Failure modes"],
+   [98,2,"Advanced method: net margin per method"],
+   [107,2,"Choosing"],
+   [118,2,"Traps"],
+   [124,2,"Read log 2026-12-14"]
+  ]},
+  {"file":
+   "pricing-promotions.md",
+   "hash":"03a4fc2c4a",
+   "tags":[
+   "price","cent","discount","order","judgment","contribution","bundles",
+   "margin"
+  ],"sections":[
+   [1,1,"Pricing and promotions"],
+   [9,2,"Price basics for the UAE"],
+   [22,2,"Re-read 2026-12-14 [S14455]"],
+   [28,2,"The contribution arithmetic of a discount"],
+   [46,2,"Mechanics"],
+   [62,2,"Rules and checks"],
+   [72,2,"Failure modes"],
+   [83,2,"Advanced methods"],
+   [96,2,"Choosing"],
+   [106,2,"Traps"],
+   [112,2,"Read log 2026-12-14"]
+  ]},
+  {"file":
+   "product-feeds.md",
+   "hash":"0d15f8a495",
+   "tags":[
+   "feeds","page","labels","product","item","judgment","price","titles"
+  ],"sections":[
+   [1,1,"Product feeds for shopping ads and catalogues"],
+   [8,2,"Required and strongly advised attributes"],
+   [29,2,"Re-read 2026-12-14 [S14453]"],
+   [39,2,"Title formula"],
+   [47,2,"Common disapprovals and fixes"],
+   [61,2,"Feed hygiene routine"],
+   [72,2,"Other catalogues"],
+   [87,2,"Rimal Roastery worked example"],
+   [97,2,"Advanced methods"],
+   [111,2,"Choosing"],
+   [119,2,"Traps"],
+   [125,2,"Read log 2026-12-14"]
+  ]},
+  {"file":
+   "product-page.md",
+   "hash":"eb55ed5750",
+   "tags":[
+   "page","price","product","delivery","feeds","review","check","image"
+  ],"sections":[
+   [1,1,"The product page standard"],
+   [8,2,"Components in order of importance"],
+   [43,2,"Re-read 2026-12-14 [S14454]"],
+   [50,2,"Writing rules"],
+   [59,2,"Structured data"],
+   [65,2,"Quality gate"],
+   [73,2,"When the standard move is wrong"],
+   [80,2,"Rimal Roastery worked example"],
+   [92,2,"Advanced methods"],
+   [106,2,"Choosing"],
+   [116,2,"Traps"],
+   [122,2,"Read log 2026-12-14"]
+  ]},
+  {"file":
+   "quick-commerce-retail-media.md",
+   "hash":"a2161d3fab",
+   "tags":[
+   "brand","networks","judgment","media","reports","sales","careem",
+   "advertising"
+  ],"sections":[
+   [1,1,"Quick commerce and retailer media in the UAE"],
+   [8,2,"What is confirmed and what is not"],
+   [32,2,"Re-read 2026-12-14 [S14459]"],
+   [40,2,"How to approach a network with no public console"],
+   [62,2,"Fit by business type"],
+   [75,2,"Failure modes"],
+   [83,2,"Advanced methods"],
+   [96,2,"Choosing"],
+   [103,2,"Traps"],
+   [108,2,"Read log 2026-12-14"]
+  ]},
+  {"file":
+   "referral-and-affiliate.md",
+   "hash":"55cb94b5db",
+   "tags":[
+   "judgment","customers","reward","returns","code","link","order","page"
+  ],"sections":[
+   [1,1,"Referral and affiliate programmes"],
+   [12,2,"Pick the type"],
+   [28,2,"Size the reward from margin"],
+   [53,2,"Design the loop"],
+   [69,2,"Run an affiliate programme"],
+   [88,2,"Disclosure and rules"],
+   [102,2,"Advanced methods"],
+   [115,2,"Choosing"],
+   [125,2,"Fraud and abuse checks"],
+   [134,2,"Measure"],
+   [144,2,"When the standard move is wrong"],
+   [156,2,"Traps"],
+   [162,2,"Vendor basis for link handling, read 2026-12-14"],
+   [171,2,"Read log 2026-12-14"]
+  ]},
+  {"file":
+   "retail-media-measurement.md",
+   "hash":"159dc6c567",
+   "tags":[
+   "sales","marketplace","returns","platform","total","judgment","read",
+   "windows"
+  ],"sections":[
+   [1,1,"Measuring marketplace and retail media"],
+   [8,2,"The three returns"],
+   [24,2,"Windows differ: never compare raw numbers"],
+   [37,2,"Worked case: Rimal Roastery, one month"],
+   [52,2,"Advanced methods"],
+   [66,2,"Choosing"],
+   [73,2,"Checking that ads add sales"],
+   [91,2,"Rank and ads"],
+   [102,2,"Off-site retail media"],
+   [116,2,"Feeds and catalogue quality"],
+   [126,2,"Failure modes"],
+   [134,2,"Traps"],
+   [139,2,"Read log 2026-12-14"]
+  ]},
+  {"file":
+   "retention.md",
+   "hash":"12dfc8619b",
+   "tags":[
+   "monthly","order","cent","subscriptions","judgment","churn","product",
+   "repeat"
+  ],"sections":[
+   [1,1,"Retention for stores"],
+   [11,2,"Know the baseline"],
+   [20,2,"Levers in order of effort"],
+   [37,2,"The arithmetic"],
+   [56,2,"Advanced methods"],
+   [67,2,"Choosing"],
+   [76,2,"When the standard move is wrong"],
+   [83,2,"Failure modes"],
+   [89,2,"Checks"],
+   [98,2,"Traps"],
+   [103,2,"Read log 2026-12-14"]
+  ]},
+  {"file":
+   "reviews-ugc.md",
+   "hash":"f32bf0df5b",
+   "tags":[
+   "reviews","products","page","request","check","ratings","read",
+   "judgment"
+  ],"sections":[
+   [1,1,"Reviews and user content"],
+   [6,2,"Rules of the platforms"],
+   [21,2,"Re-read 2026-12-14 [S14460]"],
+   [29,2,"Collect"],
+   [40,2,"Display"],
+   [49,2,"Respond"],
+   [58,2,"User content"],
+   [66,2,"Failure modes"],
+   [77,2,"Advanced methods"],
+   [88,2,"Choosing"],
+   [98,2,"Traps"],
+   [103,2,"Read log 2026-12-14"]
+  ]},
+  {"file":
+   "seasonal-playbooks.md",
+   "hash":"22a75e334e",
+   "tags":[
+   "dates","dubai","gifting","march","ramadan","sale","last","calendar"
+  ],"sections":[
+   [1,1,"Seasonal playbooks"],
+   [9,2,"The 2026-27 calendar (Dubai, announced 4 December 2026)"],
+   [25,2,"Re-read 2026-12-14 [S14463]"],
+   [35,2,"Planning rule"],
+   [42,2,"Ramadan and Eid"],
+   [68,2,"November sales"],
+   [76,2,"Dubai shopping festivals and summer"],
+   [84,2,"Back to school and gifting"],
+   [92,2,"Post-season"],
+   [100,2,"Advanced methods"],
+   [113,2,"Choosing"],
+   [121,2,"Traps"],
+   [127,2,"Read log 2026-12-14"]
+  ]},
+  {"file":
+   "sources.md",
+   "hash":"98c19e6354",
+   "tags":[
+   "supports","https","tier","title","published","publisher","retrieved",
+   "amazon"
+  ],"sections":[
+   [1,1,"Sources"],
+   [3,2,"S1"],
+   [12,2,"S2"],
+   [21,2,"S3"],
+   [30,2,"S4"],
+   [39,2,"S5"],
+   [48,2,"S6"],
+   [57,2,"S7"],
+   [66,2,"S8"],
+   [75,2,"S9"],
+   [84,2,"S10"],
+   [93,2,"S11"],
+   [102,2,"S12"],
+   [111,2,"S13"],
+   [120,2,"S14"],
+   [129,2,"S17"],
+   [138,2,"S18"],
+   [147,2,"S19"],
+   [156,2,"S20"],
+   [165,2,"S21"],
+   [174,2,"S22"],
+   [183,2,"S23"],
+   [192,2,"S24"],
+   [201,2,"S25"],
+   [210,2,"S26"],
+   [219,2,"S27"],
+   [228,2,"S28"],
+   [237,2,"S29"],
+   [246,2,"S30"],
+   [255,2,"S31"],
+   [264,2,"S32"],
+   [273,2,"S34"],
+   [282,2,"S35"],
+   [291,2,"S36"],
+   [300,2,"S37"],
+   [309,2,"S38"],
+   [318,2,"S39"],
+   [327,2,"S40"],
+   [336,2,"S41"],
+   [345,2,"S42"],
+   [354,2,"S43"],
+   [363,2,"S44"],
+   [372,2,"S45"],
+   [381,2,"S46"],
+   [390,2,"S47"],
+   [399,2,"S48"],
+   [408,2,"S49"],
+   [417,2,"S50"],
+   [426,2,"S52"],
+   [435,2,"S53"],
+   [444,2,"S54"],
+   [453,2,"S55"],
+   [462,2,"S56"],
+   [471,2,"S57"],
+   [480,2,"S58"],
+   [490,2,"S14450"],
+   [501,2,"S14451"],
+   [512,2,"S14452"],
+   [521,2,"S14453"],
+   [532,2,"S14454"],
+   [542,2,"S14455"],
+   [552,2,"S14456"],
+   [564,2,"S14457"],
+   [574,2,"S14458"],
+   [585,2,"S14459"],
+   [595,2,"S14460"],
+   [604,2,"S14461"],
+   [614,2,"S14462"],
+   [626,2,"S14463"],
+   [637,2,"S16900"],
+   [649,2,"S16901"],
+   [661,2,"S16902"],
+   [673,2,"S16903"],
+   [682,2,"S16625"],
+   [692,2,"S16626"],
+   [701,2,"S16627"],
+   [710,2,"S16628"],
+   [719,2,"S16629"],
+   [727,2,"S16630"],
+   [736,2,"S20010"],
+   [747,2,"S20011"],
+   [757,2,"S45450"],
+   [768,2,"S45451"]
+  ]},
+  {"file":
+   "store-platforms.md",
+   "hash":"41c7f3f1ac",
+   "tags":[
+   "month","pages","cent","plans","plus","shopify","basic","card"
+  ],"sections":[
+   [1,1,"Choosing a store platform"],
+   [5,2,"Shopify"],
+   [18,2,"Re-read 2026-12-14 [S14450]"],
+   [28,2,"WooCommerce"],
+   [37,2,"Webflow, Framer, Wix, Squarespace, Adobe Commerce, BigC…"],
+   [41,2,"Decision rule"],
+   [57,2,"What a platform choice does not fix"],
+   [66,2,"Failure modes"],
+   [76,2,"Alternatives"],
+   [84,2,"Advanced method: 24-month total cost"],
+   [95,2,"Choosing"],
+   [106,2,"Traps"],
+   [112,2,"Read log 2026-12-14"]
+  ]},
+  {"file":
+   "store-structure.md",
+   "hash":"4fb2a449b6",
+   "tags":[
+   "page","product","collections","filters","search","arabic","judgment",
+   "menu"
+  ],"sections":[
+   [1,1,"Store structure and merchandising"],
+   [8,2,"Navigation and collections"],
+   [23,2,"On-site search"],
+   [33,2,"Filters and sorting"],
+   [45,2,"Home page"],
+   [58,2,"Advanced methods"],
+   [71,2,"Choosing"],
+   [81,2,"Arabic and right-to-left"],
+   [89,2,"Merchandising rules"],
+   [98,2,"Failure modes"],
+   [108,2,"Traps"],
+   [114,2,"Vendor basis for the structure rules, read 2026-12-14"],
+   [128,2,"Read log 2026-12-14"]
+  ]},
+  {"file":
+   "uae-landscape.md",
+   "hash":"82c08a72ed",
+   "tags":[
+   "marketplace","billion","store","cent","list","commerce","fees",
+   "channels"
+  ],"sections":[
+   [1,1,"The UAE e-commerce landscape"],
+   [5,2,"Size and shape"],
+   [20,2,"Re-read 2026-12-14 [S14461]"],
+   [28,2,"Four routes to the shopper"],
+   [49,2,"Choosing the mix"],
+   [61,2,"When the standard move is wrong"],
+   [70,2,"Rimal Roastery (fictional)"],
+   [80,2,"Advanced methods"],
+   [89,2,"Traps"],
+   [96,2,"Read log 2026-12-14"]
+  ]},
+  {"file":
+   "unit-economics.md",
+   "hash":"c9d8d7b296",
+   "tags":[
+   "order","contribution","cent","costs","return","spend","check",
+   "method"
+  ],"sections":[
+   [1,1,"Store KPIs and unit economics"],
+   [10,2,"The order waterfall (Rimal Roastery, costs from the fix…"],
+   [28,2,"Break-even and targets"],
+   [43,2,"Marketplace and pay-later versions"],
+   [49,2,"Advanced methods"],
+   [61,2,"Choosing"],
+   [68,2,"Reading results"],
+   [78,2,"Failure modes"],
+   [89,2,"Traps"],
+   [94,2,"Read log 2026-12-14"]
+  ]}
+ ]}
+]}

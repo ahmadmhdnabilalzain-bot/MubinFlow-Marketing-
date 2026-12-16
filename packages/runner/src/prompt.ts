@@ -16,9 +16,55 @@ export function packCard(dir: string): { name: string;
     description: String(f["description"] ?? "").replace(/\s+/g, " ") };
 }
 
-/** The agent's body, then its skills as the hosted platform lists
- * them: name and description, files read on demand. */
+/** The part of the agent's body under a heading, to the next heading
+ * of the same or a higher level; empty when there is none. */
+export function sectionOfBody(body: string, heading: string, level = 2):
+  string {
+  const lines = body.split("\n");
+  const at = lines.findIndex((l) => l === `${"#".repeat(level)} ${heading}`);
+  if (at < 0) return "";
+  let end = lines.length;
+  for (let i = at + 1; i < lines.length; i += 1) {
+    const m = /^(#+) /.exec(lines[i] as string);
+    if (m && (m[1] as string).length <= level) { end = i; break; }
+  }
+  return lines.slice(at, end).join("\n").trimEnd();
+}
+
+/** The role card: the lines of "Your role" before its first sub-section. */
+function roleCard(body: string): string {
+  const own = sectionOfBody(body, "Your role");
+  const at = own.indexOf("\n### ");
+  return (at < 0 ? own : own.slice(0, at)).trimEnd();
+}
+
+// The sections that stay in the prompt; the rest of the role file is
+// searched and read as `my-role/role.md`.
+const KEPT: [string, number][] = [["Core protocol", 2], ["Hard rules", 2],
+  ["Never, for your role", 3], ["The product never does these", 3]];
+
+/** The lean system prompt: the role card, the operating protocol, the
+ * hard rules and the never lists. The long material stays in the packs,
+ * reached by `knowledge_search`, `read`, `glob` and `grep`. */
 export function buildSystemPrompt(a: AgentFile): string {
+  if (sectionOfBody(a.body, "Core protocol") === "") {
+    throw new Error(`agents/${a.id}/agent.md has no "Core protocol": `
+      + "run npm run gen");
+  }
+  const kept = KEPT.map(([h, l]) => sectionOfBody(a.body, h, l))
+    .filter((t) => t !== "");
+  const ids = a.packs.map((p) => `\`${p.id}\``).join(", ");
+  return [roleCard(a.body), "", "## Your skills", "",
+    `Your skills: ${ids}. Each is a folder of files; your role file is`
+    + " `my-role/role.md`. Search them with `knowledge_search` in your own"
+    + " words, then `read` the file it names before you rely on it. A path"
+    + " is `<skill>/<file>`; the files are read-only.", "",
+    ...kept.flatMap((t) => [t, ""])].join("\n");
+}
+
+/** The earlier, whole prompt: the agent's body, then its skills as the
+ * hosted platform lists them. Kept to measure the lean one against. */
+export function buildFullSystemPrompt(a: AgentFile): string {
   const skills = a.packs.map((p) => {
     const c = packCard(p.dir);
     return `- ${p.id}: ${c.description}\n  Open ${p.id}/SKILL.md first.`;
@@ -42,7 +88,7 @@ export function asData(from: string, text: string): string {
 
 /** The task as a first message: the facts the protocol's section 2
  * says the host gives, each named. */
-export function buildTaskMessage(t: MarketingTask): string {
+export function buildTaskMessage(t: MarketingTask, preload = ""): string {
   const built = t.builtFrom.length === 0 ? "nothing yet"
     : t.builtFrom.map((r) => JSON.stringify(r)).join("; ");
   const lines = [
@@ -57,5 +103,5 @@ export function buildTaskMessage(t: MarketingTask): string {
     "Follow your operating protocol: say you started, read your "
     + "inputs, do the work, and say you finished.",
   ];
-  return lines.join("\n");
+  return lines.join("\n") + preload;
 }

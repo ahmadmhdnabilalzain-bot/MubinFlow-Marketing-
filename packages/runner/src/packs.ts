@@ -6,6 +6,7 @@ import {
 } from "node:fs";
 import path from "node:path";
 import type { AgentPack } from "./definition";
+import { ROLE_FILE, ROLE_PACK } from "./knowledge";
 
 const MAX_BYTES = 200_000;
 const MAX_HITS = 100;
@@ -34,7 +35,8 @@ export class PackAccess {
   readonly read_: Set<string> = new Set();
   private readonly roots = new Map<string, string>();
 
-  constructor(packs: AgentPack[]) {
+  /** `role` is the agent's own file, readable as `my-role/role.md`. */
+  constructor(packs: AgentPack[], private readonly role?: string) {
     for (const p of packs) this.roots.set(p.id, realpathSync(p.dir));
   }
 
@@ -43,6 +45,11 @@ export class PackAccess {
 
   /** The packs by id. */
   ids(): string[] { return [...this.roots.keys()]; }
+
+  private roleVirtual(v: string): boolean {
+    return this.role !== undefined
+      && v.replace(/^\.?\//, "") === `${ROLE_PACK}/${ROLE_FILE}`;
+  }
 
   private resolve(virtual: string): { pack: string; abs: string;
     rel: string } {
@@ -66,6 +73,13 @@ export class PackAccess {
 
   /** Reads one file of a pack, with optional 1-based line window. */
   read(virtual: string, offset?: number, limit?: number): string {
+    if (this.roleVirtual(virtual) && this.role !== undefined) {
+      this.read_.add(`${ROLE_PACK}/${ROLE_FILE}`);
+      const lines = this.role.split("\n");
+      if (offset === undefined && limit === undefined) return this.role;
+      const from = Math.max(1, offset ?? 1) - 1;
+      return lines.slice(from, from + (limit ?? 2000)).join("\n");
+    }
     const r = this.resolve(virtual);
     if (!existsSync(r.abs) || !lstatSync(r.abs).isFile()) {
       throw new PackRefusal("no such file in the pack");
@@ -93,7 +107,10 @@ export class PackAccess {
   /** Files whose `<pack>/<file>` path matches the glob. */
   glob(pattern: string): string[] {
     const re = globToRegExp(pattern.replace(/^\.?\//, ""));
-    return this.ids().flatMap((p) => this.files(p).map((f) => `${p}/${f}`))
+    const mine = this.role === undefined ? []
+      : [`${ROLE_PACK}/${ROLE_FILE}`];
+    return [...this.ids().flatMap((p) => this.files(p)
+      .map((f) => `${p}/${f}`)), ...mine]
       .filter((v) => re.test(v)).slice(0, 500);
   }
 
@@ -103,8 +120,16 @@ export class PackAccess {
     try { re = new RegExp(pattern.replace(/^\(\?i\)/, ""), "i"); } catch {
       throw new PackRefusal("the pattern is not a regular expression");
     }
-    const ids = where ? [this.resolve(where).pack] : this.ids();
     const hits: string[] = [];
+    if (this.role !== undefined && (!where || where === ROLE_PACK)) {
+      this.role.split("\n").forEach((l, i) => {
+        if (hits.length < MAX_HITS && re.test(l)) {
+          hits.push(`${ROLE_PACK}/${ROLE_FILE}:${i + 1}:${l.slice(0, 300)}`);
+        }
+      });
+      if (where === ROLE_PACK) return hits;
+    }
+    const ids = where ? [this.resolve(where).pack] : this.ids();
     for (const p of ids) {
       for (const f of this.files(p)) {
         const lines = readFileSync(this.resolve(`${p}/${f}`).abs, "utf8")

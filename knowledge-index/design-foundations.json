@@ -1,0 +1,648 @@
+{"pack":"design-foundations","dirs":[
+ {"dir":"","files":[
+  {"file":
+   "SKILL.md",
+   "hash":"a4747c880e",
+   "tags":[
+   "read","fonts","phone","type","arabic","page","interface","forms"
+  ],"sections":[
+   [16,1,"Design foundations"],
+   [18,2,"What this pack is for"],
+   [28,2,"Operating principles"],
+   [58,2,"Checker"],
+   [66,2,"Router"],
+   [145,2,"Choosing, by kind of brief"],
+   [163,2,"Extends, by reference"]
+  ]},
+  {"file":
+   "sources.md",
+   "hash":"1f90e1c53a",
+   "tags":[
+   "supports","publisher","title","https","published","retrieved","tier",
+   "docs"
+  ],"sections":[
+   [1,1,"Sources"],
+   [7,2,"S1"],
+   [16,2,"S2"],
+   [25,2,"S3"],
+   [34,2,"S4"],
+   [43,2,"S5"],
+   [52,2,"S6"],
+   [61,2,"S7"],
+   [70,2,"S8"],
+   [79,2,"S9"],
+   [88,2,"S10"],
+   [97,2,"S11"],
+   [106,2,"S12"],
+   [115,2,"S13"],
+   [124,2,"S14"],
+   [133,2,"S15"],
+   [142,2,"S16"],
+   [151,2,"S17"],
+   [160,2,"S18"],
+   [169,2,"S19"],
+   [178,2,"S20"],
+   [187,2,"S21"],
+   [196,2,"S22"],
+   [205,2,"S23"],
+   [214,2,"S24"],
+   [223,2,"S25"],
+   [232,2,"S26"],
+   [241,2,"S27"],
+   [250,2,"S28"],
+   [259,2,"S29"],
+   [268,2,"S30"],
+   [277,2,"S31"],
+   [286,2,"S32"],
+   [295,2,"S33"],
+   [304,2,"S34"],
+   [313,2,"S35"],
+   [322,2,"S36"],
+   [331,2,"S37"],
+   [340,2,"S38"],
+   [349,2,"S39"],
+   [358,2,"S40"],
+   [367,2,"S41"],
+   [376,2,"S42"],
+   [385,2,"S43"],
+   [394,2,"S44"],
+   [403,2,"S45"],
+   [412,2,"S46"],
+   [421,2,"S47"],
+   [430,2,"S48"],
+   [439,2,"S49"],
+   [448,2,"S50"],
+   [457,2,"S51"],
+   [466,2,"S52"],
+   [475,2,"S53"],
+   [484,2,"S54"],
+   [493,2,"S55"],
+   [502,2,"S56"],
+   [511,2,"S57"],
+   [520,2,"S58"],
+   [529,2,"S59"],
+   [538,2,"S60"],
+   [547,2,"S61"],
+   [556,2,"S62"],
+   [565,2,"S63"],
+   [574,2,"S64"],
+   [583,2,"S65"],
+   [592,2,"S66"],
+   [601,2,"S67"],
+   [610,2,"S68"],
+   [619,2,"S69"],
+   [628,2,"S70"],
+   [637,2,"S71"],
+   [646,2,"S72"],
+   [655,2,"S73"],
+   [664,2,"S74"],
+   [673,2,"S75"],
+   [682,2,"S76"],
+   [691,2,"S77"],
+   [700,2,"S78"],
+   [709,2,"S79"],
+   [718,2,"S80"],
+   [727,2,"S81"],
+   [736,2,"S82"],
+   [745,2,"S83"],
+   [754,2,"S84"],
+   [763,2,"S12500"],
+   [775,2,"S12501"],
+   [785,2,"S12502"],
+   [795,2,"S12503"],
+   [805,2,"S12516"],
+   [814,2,"S16000"],
+   [824,2,"S16001"],
+   [833,2,"S16002"],
+   [842,2,"S16003"],
+   [851,2,"S16004"],
+   [860,2,"S16005"],
+   [869,2,"S16006"],
+   [878,2,"S16007"],
+   [887,2,"S16008"],
+   [896,2,"S16009"],
+   [905,2,"S16010"],
+   [914,2,"S16011"],
+   [924,2,"S17800"],
+   [935,2,"S17801"],
+   [946,2,"S17802"],
+   [956,2,"S17803"],
+   [966,2,"S17804"],
+   [976,2,"S17805"],
+   [986,2,"S17806"],
+   [996,2,"S17807"],
+   [1006,2,"S19200"],
+   [1016,2,"S19201"],
+   [1026,2,"S20700"],
+   [1036,2,"S20701"],
+   [1046,2,"S31000"],
+   [1058,2,"S31005"],
+   [1068,2,"S31006"],
+   [1078,2,"S31007"],
+   [1088,2,"S31008"],
+   [1098,2,"S31011"],
+   [1108,2,"S31012"],
+   [1118,2,"S31013"],
+   [1128,2,"S31015"],
+   [1137,2,"S31016"],
+   [1146,2,"S40800"],
+   [1160,2,"S40801"],
+   [1172,2,"S40802"],
+   [1185,2,"S45300"],
+   [1195,2,"S45301"],
+   [1205,2,"S45302"],
+   [1215,2,"S45303"],
+   [1225,2,"S45304"],
+   [1235,2,"S45305"],
+   [1244,2,"S45306"],
+   [1254,2,"S45307"],
+   [1264,2,"S45308"],
+   [1274,2,"S45309"],
+   [1284,2,"S45310"]
+  ]}
+ ]},
+ {"dir":"experience","files":[
+  {"file":
+   "architecture-and-flows.md",
+   "hash":"e54d958c0f",
+   "tags":[
+   "page","flows","steps","labels","task","entry","fields","test"
+  ],"sections":[
+   [1,1,"Information architecture, flows and friction"],
+   [11,2,"Architecture"],
+   [30,2,"Labels"],
+   [39,2,"Flows"],
+   [53,2,"Friction"],
+   [66,2,"Method"],
+   [74,2,"Decision rules"],
+   [90,2,"Traps"],
+   [105,2,"Choosing"]
+  ]},
+  {"file":
+   "feedback-and-trust.md",
+   "hash":"a97f05070d",
+   "tags":[
+   "feedback","proof","trust","never","page","real","business","channel"
+  ],"sections":[
+   [1,1,"Feedback and trust signals"],
+   [11,2,"Feedback"],
+   [27,2,"Trust"],
+   [45,2,"UAE"],
+   [57,2,"Proof"],
+   [67,2,"Cautions"],
+   [78,2,"Choosing"]
+  ]},
+  {"file":
+   "heuristics.md",
+   "hash":"fafe0c80d6",
+   "tags":[
+   "heuristics","tasks","user","reviewing","same","steps","time","error"
+  ],"sections":[
+   [1,1,"Heuristics of the best practitioners"],
+   [11,2,"Ten"],
+   [35,2,"Laws"],
+   [49,2,"Reading"],
+   [61,2,"Time"],
+   [69,2,"Applying"],
+   [80,2,"Read today (2026-12-14)"],
+   [92,2,"Choosing"]
+  ]},
+  {"file":
+   "senior-page-review.md",
+   "hash":"9bbf3a48e4",
+   "tags":[
+   "pass","page","arabic","sizes","type","order","phone","checks"
+  ],"sections":[
+   [1,1,"The checks a senior reviewer runs on a page"],
+   [11,2,"Order"],
+   [20,2,"Type"],
+   [31,2,"Layout"],
+   [39,2,"Phone"],
+   [49,2,"Interface"],
+   [58,2,"Arabic"],
+   [68,2,"Sign-off"],
+   [77,2,"Choosing"]
+  ]}
+ ]},
+ {"dir":"fonts","files":[
+  {"file":
+   "catalogue-arabic-display-serif.md",
+   "hash":"3afeef7523",
+   "tags":[
+   "line","arabic","fits","latin","fails","pairs","alef","glyphs"
+  ],"sections":[
+   [1,1,"Free Arabic fonts: Naskh, display and calligraphic"],
+   [120,2,"Choosing"]
+  ]},
+  {"file":
+   "catalogue-arabic-sans.md",
+   "hash":"9f438c6822",
+   "tags":[
+   "arabic","line","fits","alef","digits","fails","latin","pairs"
+  ],"sections":[
+   [1,1,"Free Arabic fonts: sans and UI"],
+   [125,2,"Choosing"]
+  ]},
+  {"file":
+   "catalogue-latin-sans.md",
+   "hash":"03ace89640",
+   "tags":[
+   "fits","latin","line","pairs","fails","glyphs","wght","variable"
+  ],"sections":[
+   [1,1,"Free Latin fonts: sans"],
+   [199,2,"Choosing"]
+  ]},
+  {"file":
+   "catalogue-latin-serif-display.md",
+   "hash":"558025bc63",
+   "tags":[
+   "line","fits","latin","fails","pairs","glyphs","variable","wght"
+  ],"sections":[
+   [1,1,"Free Latin fonts: serif, display, script and mono"],
+   [230,2,"Choosing"]
+  ]},
+  {"file":
+   "choose-by-register.md",
+   "hash":"30081aefd8",
+   "tags":[
+   "arabic","sans","face","latin","body","noto","luxury","phone"
+  ],"sections":[
+   [1,1,"Choosing fonts by register"],
+   [12,2,"Registers"],
+   [53,2,"Tests"],
+   [67,2,"Fails"],
+   [82,2,"Choosing"]
+  ]},
+  {"file":
+   "google-fonts-read.md",
+   "hash":"545e0ff66e",
+   "tags":[
+   "fonts","name","read","family","licence","line","reserved","sans"
+  ],"sections":[
+   [1,1,"Google Fonts read, 2026-12-14"],
+   [12,2,"Read"],
+   [21,2,"Result"],
+   [37,2,"Reserved Font Names"],
+   [47,2,"Metrics"],
+   [57,2,"Choosing"]
+  ]},
+  {"file":
+   "licences-in-practice.md",
+   "hash":"d3f7235aca",
+   "tags":[
+   "font","allows","licence","files","read","name","logo","reserved"
+  ],"sections":[
+   [1,1,"Font licences in practice"],
+   [12,2,"What was read"],
+   [22,2,"OFL allows"],
+   [42,2,"OFL limits"],
+   [58,2,"By medium"],
+   [73,2,"Before you ship"],
+   [94,2,"Read again today (2026-12-14)"],
+   [115,2,"Choosing"]
+  ]},
+  {"file":
+   "pairings-tested.md",
+   "hash":"36718cd695",
+   "tags":[
+   "arabic","latin","line","match","size-adjust","watch","pairings",
+   "sans"
+  ],"sections":[
+   [1,1,"Tested Arabic and Latin pairings"],
+   [11,2,"Test"],
+   [25,2,"Pairs"],
+   [181,2,"Choosing"]
+  ]},
+  {"file":
+   "phone-sizes-arabic.md",
+   "hash":"3c11b0c9c2",
+   "tags":[
+   "arabic","body","sizes","face","phone","rendered","x-heights","kufi"
+  ],"sections":[
+   [1,1,"Arabic fonts on a 360 px phone"],
+   [54,2,"Choosing"]
+  ]},
+  {"file":
+   "phone-sizes-latin.md",
+   "hash":"051dc32d26",
+   "tags":[
+   "sans","body","face","display","serif","sizes","x-heights","arabic"
+  ],"sections":[
+   [1,1,"Latin fonts on a 360 px phone"],
+   [87,2,"Choosing"]
+  ]}
+ ]},
+ {"dir":"interface","files":[
+  {"file":
+   "buttons-and-forms.md",
+   "hash":"f3a99a60d8",
+   "tags":[
+   "buttons","label","never","form","text","controls","field","error"
+  ],"sections":[
+   [1,1,"Buttons and form controls"],
+   [16,2,"Buttons"],
+   [39,2,"Inputs"],
+   [54,2,"Choice"],
+   [67,2,"States"],
+   [74,2,"Components and feedback"],
+   [107,2,"Build"],
+   [125,2,"Choosing"]
+  ]},
+  {"file":
+   "colour-roles-dark-focus.md",
+   "hash":"99cc22387f",
+   "tags":[
+   "focus","text","dark","colour","mode","roles","contrast","brand"
+  ],"sections":[
+   [1,1,"Colour roles, dark mode and focus states"],
+   [16,2,"Roles"],
+   [29,2,"Contrast"],
+   [40,2,"Dark mode"],
+   [59,2,"Focus"],
+   [78,2,"Modes"],
+   [86,2,"Choosing"]
+  ]},
+  {"file":
+   "icons-shadows-radii-borders.md",
+   "hash":"12095897cd",
+   "tags":[
+   "icons","shadows","borders","cards","radius","outline","radii","sizes"
+  ],"sections":[
+   [1,1,"Icons, shadows, radii and borders"],
+   [13,2,"Icons"],
+   [34,2,"Radii"],
+   [49,2,"Shadows"],
+   [68,2,"Borders"],
+   [80,2,"System"],
+   [89,2,"Choosing"]
+  ]},
+  {"file":
+   "modals-and-states.md",
+   "hash":"e34bfc234c",
+   "tags":[
+   "error","empty","action","dialogs","page","content","loading","modals"
+  ],"sections":[
+   [1,1,"Modals, sheets and empty, loading and error states"],
+   [13,2,"Dialogs"],
+   [33,2,"Empty"],
+   [46,2,"Loading"],
+   [62,2,"Errors"],
+   [73,2,"Feedback"],
+   [82,2,"Choosing"]
+  ]},
+  {"file":
+   "navigation-cards-tables.md",
+   "hash":"5872bba380",
+   "tags":[
+   "cards","headers","links","scroll","lists","never","page","button"
+  ],"sections":[
+   [1,1,"Navigation, cards and tables"],
+   [14,2,"Navigation"],
+   [45,2,"Header, bar and footer"],
+   [83,2,"Cards"],
+   [99,2,"Lists"],
+   [109,2,"Tables"],
+   [123,2,"Choosing"]
+  ]},
+  {"file":
+   "uae-design-system.md",
+   "hash":"1e9e2afc3a",
+   "tags":[
+   "weights","page","colour","roboto","arabic","s31005","component",
+   "sizes"
+  ],"sections":[
+   [1,1,"UAE Design System: fonts, tokens, grid, rules"],
+   [13,2,"Fonts [S31005]"],
+   [31,3,"Roboto weights [S40801][S40802]"],
+   [46,2,"Type scale [S31005]"],
+   [73,2,"Colour tokens [S31007][S31015]"],
+   [90,2,"Component colour and tint rules [S40800]"],
+   [118,2,"Layout, breakpoints, grid [S31006]"],
+   [134,2,"What a reviewer checks [S31013]"]
+  ]}
+ ]},
+ {"dir":"phone","files":[
+  {"file":
+   "desktop-to-phone.md",
+   "hash":"49e3143cfb",
+   "tags":[
+   "column","phone","cards","first","page","order","action","desktop"
+  ],"sections":[
+   [1,1,"From a desktop composition to a phone composition"],
+   [11,2,"Method"],
+   [27,2,"Patterns"],
+   [46,2,"Cut"],
+   [55,2,"Checks"],
+   [66,2,"Choosing"]
+  ]},
+  {"file":
+   "forms-and-keyboards.md",
+   "hash":"92d1a315cf",
+   "tags":[
+   "field","forms","text","input","keyboards","errors","number","phone"
+  ],"sections":[
+   [1,1,"Forms, keyboards and one-hand flows on a phone"],
+   [11,2,"Fields"],
+   [29,2,"Keyboards"],
+   [53,2,"Errors"],
+   [65,2,"Flows"],
+   [78,2,"UAE"],
+   [91,2,"Read today (2026-12-14)"],
+   [103,2,"Choosing"]
+  ]},
+  {"file":
+   "safe-areas-and-viewport.md",
+   "hash":"a733652349",
+   "tags":[
+   "keyboard","fixed","viewport","areas","heroes","layout","action",
+   "bars"
+  ],"sections":[
+   [1,1,"Safe areas, notches and viewport units"],
+   [12,2,"Meta"],
+   [24,2,"Units"],
+   [39,2,"Safe areas"],
+   [59,2,"Keyboard"],
+   [70,2,"Heroes"],
+   [79,2,"Read today (2026-12-14)"],
+   [93,2,"Choosing"]
+  ]},
+  {"file":
+   "thumb-zones-and-targets.md",
+   "hash":"7ba0dcb119",
+   "tags":[
+   "targets","buttons","bottom","action","thumb","judgment","page",
+   "close"
+  ],"sections":[
+   [1,1,"Thumb zones and tap targets"],
+   [12,2,"Grip"],
+   [22,2,"Zones"],
+   [39,2,"Targets"],
+   [63,2,"Spacing"],
+   [79,2,"Traps"],
+   [93,2,"Choosing"]
+  ]}
+ ]},
+ {"dir":"space","files":[
+  {"file":
+   "breakpoints-and-containers.md",
+   "hash":"caeb2b7848",
+   "tags":[
+   "breakpoints","container","queries","card","width","component","host",
+   "media"
+  ],"sections":[
+   [1,1,"Breakpoints and container queries"],
+   [13,2,"Breakpoints"],
+   [33,2,"Containers"],
+   [59,2,"Floors"],
+   [74,2,"Method"],
+   [84,2,"Choosing"]
+  ]},
+  {"file":
+   "density-alignment-optical.md",
+   "hash":"bb78153a38",
+   "tags":[
+   "labels","centre","density","icons","padding","arabic","pointer",
+   "shapes"
+  ],"sections":[
+   [1,1,"Density, alignment and optical adjustments"],
+   [12,2,"Density"],
+   [27,2,"Alignment"],
+   [41,2,"Optical centring"],
+   [71,2,"Shapes"],
+   [83,2,"Choosing"]
+  ]},
+  {"file":
+   "grids-and-widths.md",
+   "hash":"7630a88121",
+   "tags":[
+   "columns","grids","card","widths","page","media","text","gutters"
+  ],"sections":[
+   [1,1,"Grids, columns and content widths"],
+   [12,2,"Columns"],
+   [34,2,"Widths"],
+   [49,2,"Card grids"],
+   [68,2,"Ratios"],
+   [75,2,"Right to left"],
+   [82,2,"Choosing"]
+  ]},
+  {"file":
+   "rtl-mirroring.md",
+   "hash":"d082331a88",
+   "tags":[
+   "directions","right","flips","arabic","left","text","building","keep"
+  ],"sections":[
+   [1,1,"Right-to-left mirroring"],
+   [11,2,"Build"],
+   [32,2,"Flip"],
+   [41,2,"Keep"],
+   [51,2,"Mixed text"],
+   [63,2,"Checks"],
+   [72,2,"Read today (2026-12-14)"],
+   [80,2,"Choosing"]
+  ]},
+  {"file":
+   "spacing-scale.md",
+   "hash":"b76b08d1c7",
+   "tags":[
+   "steps","page","space","tokens","scale","clamp","inside","list"
+  ],"sections":[
+   [1,1,"Spacing scale"],
+   [14,2,"Scale"],
+   [38,2,"Roles"],
+   [56,2,"Rhythm"],
+   [79,2,"Traps"],
+   [89,2,"Fluid space (advanced)"],
+   [110,2,"Choosing"],
+   [133,2,"Test"]
+  ]},
+  {"file":
+   "widths-and-dimensions.md",
+   "hash":"eae1d4c363",
+   "tags":[
+   "widths","page","files","phone","heights","image","iphone","desktop"
+  ],"sections":[
+   [1,1,"Widths and dimensions: one reference table"],
+   [13,2,"Phones and tablets"],
+   [42,2,"Page and component widths"],
+   [60,2,"Image dimensions"],
+   [79,2,"Choosing"]
+  ]}
+ ]},
+ {"dir":"type","files":[
+  {"file":
+   "arabic-latin-pairing.md",
+   "hash":"b2b8a19781",
+   "tags":[
+   "arabic","latin","face","pairing","both","brand","fonts","first"
+  ],"sections":[
+   [1,1,"Pairing Arabic with Latin"],
+   [11,2,"Method"],
+   [39,2,"Stack"],
+   [64,2,"Traps"],
+   [78,2,"Read today (2026-12-14)"],
+   [86,2,"Choosing"]
+  ]},
+  {"file":
+   "hierarchy-and-numerals.md",
+   "hash":"c3cb15fd83",
+   "tags":[
+   "digits","number","judgment","weight","faces","figures","never","page"
+  ],"sections":[
+   [1,1,"Hierarchy and numerals"],
+   [12,2,"Hierarchy"],
+   [35,2,"Numerals"],
+   [55,2,"Dirham sign"],
+   [73,2,"Figures in tables"],
+   [81,2,"Type classes"],
+   [102,2,"OpenType features"],
+   [116,2,"Read today (2026-12-14)"],
+   [124,2,"Choosing"]
+  ]},
+  {"file":
+   "measure-leading-tracking.md",
+   "hash":"81abe9ffb7",
+   "tags":[
+   "arabic","line","spacing","body","characters","latin","tracking",
+   "judgment"
+  ],"sections":[
+   [1,1,"Measure, leading and tracking"],
+   [11,2,"Measure"],
+   [34,2,"Leading"],
+   [47,2,"Tracking"],
+   [56,2,"Arabic"],
+   [78,2,"Read today (2026-12-14)"],
+   [88,2,"Choosing"]
+  ]},
+  {"file":
+   "type-scales.md",
+   "hash":"ea5643c23a",
+   "tags":[
+   "sizes","steps","page","body","clamp","scale","fluid","judgment"
+  ],"sections":[
+   [1,1,"Type scales and ratios"],
+   [15,2,"The scale"],
+   [29,2,"Roles"],
+   [48,2,"Ratios"],
+   [64,2,"Fluid"],
+   [90,2,"Floors"],
+   [103,2,"Traps"],
+   [112,2,"Choosing"]
+  ]},
+  {"file":
+   "variable-fonts-and-loading.md",
+   "hash":"6a13755fa1",
+   "tags":[
+   "subsetting","file","weight","arabic","fonts","variable","swap",
+   "fallback"
+  ],"sections":[
+   [1,1,"Variable fonts, loading and fallback metrics"],
+   [12,2,"Axes"],
+   [26,2,"Weight"],
+   [42,2,"Loading"],
+   [56,2,"Fallback metrics"],
+   [74,2,"Subsetting"],
+   [83,2,"Read today (2026-12-14)"],
+   [96,2,"Choosing"]
+  ]}
+ ]}
+]}

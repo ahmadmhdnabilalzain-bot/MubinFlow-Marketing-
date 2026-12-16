@@ -32,6 +32,17 @@ describe("the cap of a job reaches its folder before a step runs", () => {
         "order-file/cap.json");
       expect(JSON.parse(readFileSync(f, "utf8"))).toEqual({ capUsd: 0.05 });
     });
+  it("runs an internal job with no client folder to read", async () => {
+    const root = mkdtempSync(path.join(tmpdir(), "jobs-"));
+    let ran = 0;
+    const runner = { run: async () => { ran++; return marketingOk(
+      { run: {} }) as never; } };
+    const r = await withJobCap(runner as never, store([]), root)
+      .run("c", ask("INT-knowledge-access"));
+    expect(r.ok).toBe(true);
+    expect(ran).toBe(1);
+    expect(existsSync(path.join(root, "clients"))).toBe(false);
+  });
   it("writes nothing when the order holds no cap", async () => {
     const root = mkdtempSync(path.join(tmpdir(), "jobs-"));
     const runner = { run: async () => marketingOk({ run: {} }) as never };

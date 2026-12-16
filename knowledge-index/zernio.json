@@ -1,0 +1,489 @@
+{"pack":"zernio","dirs":[
+ {"dir":"","files":[
+  {"file":
+   "SKILL.md",
+   "hash":"264e2200ac",
+   "tags":[
+   "read","post","client","accounts","platform","media","time","comments"
+  ],"sections":[
+   [16,1,"Zernio"],
+   [18,2,"What this pack is for"],
+   [37,2,"How to use it"],
+   [47,2,"Operating principles"],
+   [64,2,"Router"]
+  ]},
+  {"file":
+   "account-model.md",
+   "hash":"e07467a885",
+   "tags":[
+   "account","client","bill","call","profile","read","connected","page"
+  ],"sections":[
+   [1,1,"Zernio account model"],
+   [5,2,"When to read"],
+   [10,2,"Map"],
+   [15,2,"The four objects"],
+   [36,2,"Decision rule: one profile per client"],
+   [47,2,"Addresses"],
+   [59,2,"Keys and access"],
+   [74,2,"Free, paid and the card"],
+   [83,2,"Failure modes"]
+  ]},
+  {"file":
+   "advanced-methods.md",
+   "hash":"03d2ebd17a",
+   "tags":[
+   "posting","prevents","platforms","slot","client","month","read",
+   "accounts"
+  ],"sections":[
+   [1,1,"Advanced methods: how the best operators run a posting …"],
+   [5,2,"When to read"],
+   [13,2,"Map"],
+   [18,2,"1. One profile per client, scoped everywhere"],
+   [25,2,"2. Idempotency key from the grid row"],
+   [31,2,"3. One media upload per asset"],
+   [37,2,"4. Pre-flight with a dry run"],
+   [44,2,"5. Per-entry captions"],
+   [49,2,"6. Webhook worker plus reconciliation"],
+   [55,2,"7. Per-target status, never the roll-up"],
+   [61,2,"8. Reconnect before it breaks"],
+   [67,2,"9. Respect the hold, don't fight it"],
+   [73,2,"10. Own-hours method from best-time"],
+   [80,2,"Build order"],
+   [90,2,"What the best operators do not do"]
+  ]},
+  {"file":
+   "analytics.md",
+   "hash":"b9e3727c40",
+   "tags":[
+   "posts","analytics","read","hours","platform","accounts","likes",
+   "client"
+  ],"sections":[
+   [1,1,"Analytics through Zernio"],
+   [5,2,"When to read"],
+   [11,2,"Map"],
+   [17,2,"What you can read"],
+   [38,2,"How it syncs"],
+   [49,2,"Best time"],
+   [65,2,"Metrics by platform"],
+   [79,2,"Read caps that bite a batch job (read 2026-12-14) [S146…"],
+   [98,2,"Choosing"],
+   [111,2,"What it cannot give"],
+   [123,2,"Failure modes"]
+  ]},
+  {"file":
+   "captions-and-first-comment.md",
+   "hash":"68f5f20757",
+   "tags":[
+   "captions","links","comment","limits","first","platforms","post",
+   "counts"
+  ],"sections":[
+   [1,1,"Captions, links and the first comment"],
+   [5,2,"When to read"],
+   [10,2,"Map"],
+   [15,2,"Limits"],
+   [35,2,"Fitting one piece"],
+   [49,2,"Where a link goes"],
+   [63,2,"The first comment"],
+   [75,2,"Failure modes"]
+  ]},
+  {"file":
+   "comments-api.md",
+   "hash":"4b40b44d44",
+   "tags":[
+   "replying","comments","message","client","event","post","s14600",
+   "reading"
+  ],"sections":[
+   [1,1,"Comments: reading, replying, and the comment-received e…"],
+   [5,2,"When to read"],
+   [13,2,"Map"],
+   [19,2,"Owner rule first"],
+   [32,2,"Read"],
+   [54,2,"Reply"],
+   [90,2,"The event"],
+   [116,2,"Direct messages"],
+   [159,2,"Rate limits"],
+   [176,2,"Traps"],
+   [190,2,"Choosing"]
+  ]},
+  {"file":
+   "connect-flow.md",
+   "hash":"7780f10881",
+   "tags":[
+   "account","connect","client","link","read","platform","page","screen"
+  ],"sections":[
+   [1,1,"Connect: the one-click flow, step by step"],
+   [5,2,"When to read"],
+   [12,2,"Map"],
+   [18,2,"Start the flow"],
+   [40,2,"What the client sees"],
+   [54,2,"Finish on a phone"],
+   [68,2,"Headless: the agency draws the picker"],
+   [83,2,"Reconnect, move, disconnect"],
+   [97,2,"If it fails"],
+   [112,2,"Failure modes"]
+  ]},
+  {"file":
+   "connect-per-platform.md",
+   "hash":"e1ffa9824a",
+   "tags":[
+   "account","instagram","page","connect","logins","business","facebook",
+   "need"
+  ],"sections":[
+   [1,1,"Connect, platform by platform"],
+   [5,2,"When to read"],
+   [11,2,"Map"],
+   [17,2,"Instagram"],
+   [33,2,"Facebook"],
+   [42,2,"TikTok"],
+   [55,2,"LinkedIn"],
+   [65,2,"YouTube"],
+   [73,2,"Threads"],
+   [79,2,"X"],
+   [89,2,"Pinterest, Snapchat, Google Business Profile"],
+   [98,2,"The pickers"],
+   [107,2,"Failure modes"]
+  ]},
+  {"file":
+   "errors-and-retries.md",
+   "hash":"7b72760572",
+   "tags":[
+   "post","retries","errors","platform","fails","account","read","codes"
+  ],"sections":[
+   [1,1,"Errors, retries and idempotency"],
+   [5,2,"When to read"],
+   [11,2,"Map"],
+   [17,2,"Read the error"],
+   [36,2,"Idempotency"],
+   [66,2,"Retry a failed post"],
+   [94,2,"Codes worth knowing"],
+   [111,2,"Pre-flight"],
+   [117,2,"Failure modes"]
+  ]},
+  {"file":
+   "examples-b2b-gym.md",
+   "hash":"b5e7266036",
+   "tags":[
+   "posts","page","clients","linkedin","times","account","document",
+   "week"
+  ],"sections":[
+   [1,1,"Worked examples: a B2B firm and a gym (invented clients)"],
+   [8,2,"Example 3: Mizan Logistics Consulting, Abu Dhabi (B2B f…"],
+   [65,2,"Example 4: Ramz Fitness Studio, Ajman (gym)"],
+   [105,2,"Choosing, as the examples show"]
+  ]},
+  {"file":
+   "examples-cafe-clinic.md",
+   "hash":"0c672e38dc",
+   "tags":[
+   "comments","posts","replies","instagram","platforms","accounts",
+   "clients","clinic"
+  ],"sections":[
+   [1,1,"Worked examples: a café and a clinic (invented clients)"],
+   [8,2,"Example 1: Sidra Roastery, Dubai (café)"],
+   [62,2,"Example 2: Al Noor Dental Clinic, Sharjah (clinic)"],
+   [107,2,"Example 3: Sidra Roastery says yes to replies (added 20…"],
+   [136,2,"Choosing, as the examples show"]
+  ]},
+  {"file":
+   "facebook-posting.md",
+   "hash":"889135d8e7",
+   "tags":[
+   "post","reel","feed","pages","story","video","draft","facebook"
+  ],"sections":[
+   [1,1,"Facebook Pages through Zernio"],
+   [5,2,"When to read"],
+   [10,2,"Map"],
+   [15,2,"Quick limits"],
+   [25,2,"Formats"],
+   [46,2,"Decision rules"],
+   [58,2,"Caps"],
+   [67,2,"Failure modes"]
+  ]},
+  {"file":
+   "instagram-posting.md",
+   "hash":"4af1b91c9f",
+   "tags":[
+   "post","story","reel","videos","instagram","read","carousel","caption"
+  ],"sections":[
+   [1,1,"Instagram through Zernio"],
+   [5,2,"When to read"],
+   [11,2,"Map"],
+   [17,2,"Quick limits"],
+   [31,2,"Formats"],
+   [45,2,"Fields that change the post"],
+   [74,2,"Decision rules for a UAE client"],
+   [85,2,"The 100-post window"],
+   [92,2,"Failure modes"]
+  ]},
+  {"file":
+   "limits-against-native.md",
+   "hash":"a8bc403c48",
+   "tags":[
+   "post","page","sticker","through","edit","link","client","stories"
+  ],"sections":[
+   [1,1,"What Zernio cannot do against each platform's own app"],
+   [5,2,"When to read"],
+   [12,2,"Map"],
+   [17,2,"Instagram"],
+   [32,2,"Facebook"],
+   [40,2,"TikTok"],
+   [50,2,"LinkedIn"],
+   [55,2,"YouTube"],
+   [63,2,"Threads, X, Pinterest, Snapchat, Google Business"],
+   [73,2,"Route-wide"],
+   [88,2,"Rule for the client message"],
+   [95,2,"Choosing"]
+  ]},
+  {"file":
+   "media-and-uploads.md",
+   "hash":"a175120fe9",
+   "tags":[
+   "jpeg","post","file","upload","platform","webp","carousel","limits"
+  ],"sections":[
+   [1,1,"Media: upload, formats, sizes"],
+   [5,2,"When to read"],
+   [11,2,"Map"],
+   [16,2,"Three calls"],
+   [39,2,"Limits table"],
+   [57,2,"Ratios that matter"],
+   [65,2,"Failure modes"]
+  ]},
+  {"file":
+   "other-platforms-posting.md",
+   "hash":"f433126828",
+   "tags":[
+   "post","text","video","characters","google","linkedin","platform",
+   "threads"
+  ],"sections":[
+   [1,1,"LinkedIn, YouTube, Threads, X, Pinterest, Snapchat, Goo…"],
+   [5,2,"When to read"],
+   [12,2,"Map"],
+   [17,2,"LinkedIn"],
+   [30,2,"YouTube"],
+   [44,2,"Threads"],
+   [55,2,"X"],
+   [65,2,"Pinterest"],
+   [74,2,"Snapchat"],
+   [82,2,"Google Business Profile"],
+   [92,2,"Which platforms the service offers by default"],
+   [102,2,"Failure modes"]
+  ]},
+  {"file":
+   "playbook-schedule-a-month.md",
+   "hash":"4e69686704",
+   "tags":[
+   "posts","client","platforms","done","time","account","client's",
+   "first"
+  ],"sections":[
+   [1,1,"Playbook: from brief to hand-in, scheduling a client's …"],
+   [5,2,"Trigger"],
+   [12,2,"Inputs"],
+   [19,2,"Steps"],
+   [65,2,"Decision points"],
+   [82,2,"Choosing"],
+   [99,2,"Safe-stop"],
+   [105,2,"Quality gate"],
+   [114,2,"Output"],
+   [120,2,"Failure modes"],
+   [128,2,"Effort"]
+  ]},
+  {"file":
+   "posting-request.md",
+   "hash":"b859fd624b",
+   "tags":[
+   "post","publish","failed","platform","field","read","scheduledfor",
+   "scheduling"
+  ],"sections":[
+   [1,1,"The post request, field by field"],
+   [5,2,"When to read"],
+   [10,2,"Map"],
+   [15,2,"Anatomy"],
+   [41,2,"The status you get"],
+   [58,2,"Settings that win"],
+   [66,2,"What you may do in each state"],
+   [84,2,"Bulk"],
+   [91,2,"Failure modes"]
+  ]},
+  {"file":
+   "pricing-and-cost.md",
+   "hash":"230b68f537",
+   "tags":[
+   "accounts","cost","client","counts","bills","checking","month",
+   "posting"
+  ],"sections":[
+   [1,1,"Pricing and the cost of a client's month"],
+   [5,2,"When to read"],
+   [11,2,"Map"],
+   [16,2,"What Zernio charges"],
+   [40,2,"The cost of one client"],
+   [63,2,"The owner's check"],
+   [79,2,"Failure modes"]
+  ]},
+  {"file":
+   "rate-limits-and-caps.md",
+   "hash":"651a6fbaa2",
+   "tags":[
+   "posting","limits","account","shared","request","read","budget","caps"
+  ],"sections":[
+   [1,1,"Rate limits and posting caps"],
+   [5,2,"When to read"],
+   [11,2,"Map"],
+   [17,2,"Requests per minute"],
+   [42,2,"Posting caps"],
+   [58,2,"Shared limits"],
+   [75,2,"What to do on a 429"],
+   [85,2,"Failure modes"],
+   [94,2,"Where the comment limits sit"],
+   [101,2,"Choosing"]
+  ]},
+  {"file":
+   "scheduling-and-queues.md",
+   "hash":"64c3caa11f",
+   "tags":[
+   "post","slots","time","queue","scheduledfor","publishing","scheduling",
+   "platform"
+  ],"sections":[
+   [1,1,"Scheduling and queues"],
+   [5,2,"When to read"],
+   [10,2,"Map"],
+   [16,2,"A fixed time"],
+   [32,2,"Queues"],
+   [62,2,"Approval before publishing"],
+   [74,2,"Bulk"],
+   [79,2,"Moving a post"],
+   [86,2,"Safe-stop"],
+   [98,2,"Failure modes"]
+  ]},
+  {"file":
+   "scopes-and-access.md",
+   "hash":"44991e89ae",
+   "tags":[
+   "account","read","posting","scopes","analytics","comments","connect",
+   "areas"
+  ],"sections":[
+   [1,1,"Scopes and access levels"],
+   [5,2,"When to read"],
+   [11,2,"Map"],
+   [17,2,"The five areas"],
+   [34,2,"Posting only (the scheduling service)"],
+   [63,2,"Read-only"],
+   [81,2,"Presets on the client's side"],
+   [89,2,"Parking"],
+   [98,2,"Failure modes"]
+  ]},
+  {"file":
+   "sources.md",
+   "hash":"9ddc7a7a7b",
+   "tags":[
+   "zernio","documentation","retrieved","docs","https","published",
+   "publisher","supports"
+  ],"sections":[
+   [1,1,"Sources"],
+   [6,2,"S1"],
+   [15,2,"S2"],
+   [24,2,"S3"],
+   [33,2,"S4"],
+   [42,2,"S5"],
+   [51,2,"S6"],
+   [60,2,"S7"],
+   [69,2,"S8"],
+   [78,2,"S9"],
+   [87,2,"S10"],
+   [96,2,"S11"],
+   [105,2,"S12"],
+   [114,2,"S13"],
+   [123,2,"S14"],
+   [132,2,"S15"],
+   [141,2,"S16"],
+   [150,2,"S17"],
+   [159,2,"S18"],
+   [168,2,"S19"],
+   [177,2,"S20"],
+   [186,2,"S21"],
+   [195,2,"S22"],
+   [204,2,"S23"],
+   [213,2,"S24"],
+   [222,2,"S25"],
+   [231,2,"S26"],
+   [240,2,"S27"],
+   [249,2,"S28"],
+   [258,2,"S29"],
+   [267,2,"S30"],
+   [276,2,"S31"],
+   [285,2,"S32"],
+   [294,2,"S33"],
+   [303,2,"S34"],
+   [312,2,"S35"],
+   [321,2,"S36"],
+   [330,2,"S14600"],
+   [339,2,"S14601"],
+   [348,2,"S14602"],
+   [357,2,"S14603"],
+   [366,2,"S14604"],
+   [375,2,"S14605"],
+   [384,2,"S14620"],
+   [393,2,"S14621"],
+   [402,2,"S14622"],
+   [411,2,"S14623"],
+   [420,2,"S14624"],
+   [429,2,"S14625"]
+  ]},
+  {"file":
+   "tiktok-posting.md",
+   "hash":"3091908d8c",
+   "tags":[
+   "post","tiktok","video","accounts","photo","covers","read","allow"
+  ],"sections":[
+   [1,1,"TikTok through Zernio"],
+   [5,2,"When to read"],
+   [11,2,"Map"],
+   [17,2,"Required fields"],
+   [34,2,"Privacy and the lane"],
+   [48,2,"Covers"],
+   [57,2,"Photo carousel"],
+   [67,2,"Commercial content"],
+   [74,2,"Caps and the dry run"],
+   [88,2,"Drafts and asynchronous results"],
+   [101,2,"Failure modes"]
+  ]},
+  {"file":
+   "time-zones-gulf.md",
+   "hash":"bfa46cb49a",
+   "tags":[
+   "time","timezone","read","grid","zones","queue","post","scheduledfor"
+  ],"sections":[
+   [1,1,"Time zones and the UAE week"],
+   [5,2,"When to read"],
+   [11,2,"Map"],
+   [16,2,"What Zernio does with a time"],
+   [33,2,"Asia/Dubai"],
+   [47,2,"The UAE week"],
+   [56,2,"Per-platform times for one piece"],
+   [64,2,"Verify"],
+   [73,2,"Behaviours that bite"],
+   [98,2,"Choosing"],
+   [112,2,"Failure modes"]
+  ]},
+  {"file":
+   "webhooks.md",
+   "hash":"970ec04f43",
+   "tags":[
+   "events","post","account","s14604","platform","webhooks","endpoints",
+   "every"
+  ],"sections":[
+   [1,1,"Webhooks: knowing a post went out"],
+   [5,2,"When to read"],
+   [10,2,"Map"],
+   [16,2,"The contract"],
+   [32,2,"Events the service needs"],
+   [61,2,"Verify the signature"],
+   [68,2,"Handle deliveries"],
+   [82,2,"Dead letters and disabling"],
+   [95,2,"Retry clock and the 429 pause"],
+   [109,2,"Envelope and routing"],
+   [132,2,"Account events"],
+   [141,2,"Failure modes"],
+   [148,2,"Choosing"]
+  ]}
+ ]}
+]}
