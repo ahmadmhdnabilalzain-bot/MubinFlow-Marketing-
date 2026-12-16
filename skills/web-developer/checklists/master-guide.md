@@ -168,6 +168,13 @@ How you check, with your own tools only:
   exception to the 2.5 times rule of [fluid type](
   ../library/m13/fluid-type-and-fonts.md). Arabic: no uppercase, no
   tracking, a larger size (C6).
+- Roles: the scale names display, H1 to H4, body large, body, small,
+  label, caption, quote, code and data as tokens, not loose sizes.
+  [judgment]
+- Figures: `font-variant-numeric: tabular-nums` in tables and prices
+  [S45200]; leave Latin ligatures on; never set
+  `font-variant-ligatures: none` on Arabic: it switches off
+  contextual forms too [S45201]. Check the face has the feature.
 - Check: CSS values in range; pictures show the contrast of scale.
 
 ### G19. Tight display tracking
@@ -183,6 +190,9 @@ How you check, with your own tools only:
   (the split spans are `aria-hidden`, full text readable); under
   reduced motion the text is simply shown. Arabic splits by line or
   word, never by letter (joined letters break).
+- Text morphing (one word turning into another): the full string in
+  `aria-label` or visible text, the finished text under reduced
+  motion [S837], no layout shift; else cross-fade. [judgment]
 - Check: code: each reveal has a mask parent; video shows the motion;
   reduced-motion picture shows the final text.
 

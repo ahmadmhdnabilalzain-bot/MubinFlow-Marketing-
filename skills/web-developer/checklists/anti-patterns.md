@@ -34,7 +34,9 @@ How each item is checked:
 ### L3. Alternating image and text rows
 - Rule: no image left, text right, then flipped, down the page.
 - Why: a repeat is not a story; the eye stops reading by row three.
-- Instead: the beat sheet; no two neighbours share a structure.
+- Instead: the beat sheet; no two neighbours share a structure; no
+  stock run of logo strip, bento, quotes, FAQ, CTA: order follows the
+  visitor's questions. [judgment]
 - Checked: by eye: list each section's structure; any two alike fail.
 
 ### L4. Boxed-in monotony
@@ -57,7 +59,8 @@ How each item is checked:
 
 ### L7. Voids, filler and covered content
 - Rule: no empty band over half a screen; no section of heading only;
-  nothing covers the headline or the action.
+  no space without hierarchy (void is not premium); nothing covers
+  the headline or the action.
 - Why: gaps and pop-ups hide the offer; a filler adds nothing.
 - Instead: each section adds a new thing; consent and bars never cover.
 - Checked: mechanical: voids, covered; by eye: heading-only sections.
@@ -79,7 +82,8 @@ How each item is checked:
 
 ### S2. Cliché AI palettes
 - Rule: no neon purple-to-blue or rainbow gradients, no bland
-  white-and-slate theme, no gold on black as the premium default.
+  white-and-slate theme, no gold on black as the premium default, no
+  gradient-filled headline text unless it is the brand's mark.
 - Why: the palette every generated site has; gold on black is the
   Gulf cliché ([Gulf clichés](../../taste/gulf-cliches.md)).
 - Instead: brand palette, one accent carrying every action.
@@ -94,14 +98,19 @@ How each item is checked:
 ### S4. Glass with no edge, or ornament by habit
 - Rule: no blurred glass cards without an edge, no tracked caps label
   over every heading, no 01 / 02 / 03 on a list that is not steps, no
-  one accented word per headline.
+  one accented word per headline; no neon outline, glow, floating
+  blob, gradient border, cursor trail or custom cursor with no job,
+  no pseudo-element with no purpose; no long all-caps heading (caps
+  for short labels only). [judgment]
 - Why: the tells in [design slop](../../taste/slop-design-sound.md).
-- Instead: a hairline border or solid fill; number true steps only.
+- Instead: a hairline border or solid fill; number true steps only;
+  sentence case for headings.
 - Checked: by eye: the swap test; one rival logo on it, nothing breaks.
 
 ### S5. Text that cannot be read
 - Rule: body under 4.5 to 1, large text and controls under 3 to 1,
-  or text over a picture that fails at either crop.
+  or text over a picture that fails at either crop; no hairline weight
+  (a light face thin enough to vanish) for body or key copy.
 - Why: unreadable text is lost copy; it is also an access failure.
 - Instead: darker token, scrim or solid plate; measure the worst crop.
 - Checked: mechanical: ratio (type) and contrast scan; by eye: crops.
