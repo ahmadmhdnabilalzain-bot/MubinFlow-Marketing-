@@ -47,3 +47,14 @@ for a 4090; the lead reads the real bill.
 | passes wide (blender) | 12-16 | 47 s | 0.015 |
 | passes wide (blender) | 12-16 | 47 s | 0.014 |
 | gemini review blender (creative-director) | 12-16 | 1 call | 0.0517 |
+| passes phone (blender) | 12-16 | 47 s | 0.014 |
+| passes wide (blender) | 12-16 | 62 s | 0.019 |
+| passes wide (blender) | 12-16 | 245 s | 0.076 |
+| passes phone (blender) | 12-16 | 260 s | 0.081 |
+| passes phone (blender) | 12-16 | 47 s | 0.014 |
+| passes phone (blender) | 12-16 | 32 s | 0.010 |
+| passes wide (blender) | 12-16 | 32 s | 0.010 |
+| passes phone (blender) | 12-16 | 47 s | 0.015 |
+| passes wide (blender) | 12-16 | 63 s | 0.019 |
+| gemini review r2 (CD, kit render) | 12-16 | 1 call | 0.1471 |
+| gemini review r3 (CD, kit render) | 12-16 | 1 call | 0.3404 |
