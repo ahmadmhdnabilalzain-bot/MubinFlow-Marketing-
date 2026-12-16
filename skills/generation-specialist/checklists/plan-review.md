@@ -21,6 +21,10 @@ passes or fails on evidence.
 - [ ] `promptData` carries no words on screen; clean areas are placed.
 - [ ] Every reference has a role and an exclusion; every person has a
   consent or clearance id.
+- [ ] Every size is one the model's adapter accepts: the
+  plan passes `tools/check-picture-plan.mjs`; a failing plan is not sent.
+- [ ] Every prompt follows its maker page's wording rules (Nano Banana
+  3: positive wording, at most one short exclusion line).
 - [ ] `settings` set every costly field, as pairs.
 - [ ] A `film-from-still` names its still in `after`; a film that takes a
   voice names the voice asset.

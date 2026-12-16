@@ -18,6 +18,7 @@ Find your role before anything else:
 ## Commands
 
 - line length: `node tools/check-lines.mjs`
+- picture plan: `node tools/check-picture-plan.mjs <plan.md>`
 - one pack: `node tools/validate-pack.mjs skills/<pack-id>`
 - tool tests: `node --test tools/*.test.mjs`
 - capture a page: `node --import tsx tools/capture.mjs <url> [--out dir]
