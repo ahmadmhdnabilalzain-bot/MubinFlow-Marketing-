@@ -1,0 +1,110 @@
+// Filing the hosting answer, each adjustment round, the client's final
+// approval and the live check of a website job (LEDGER 4lo). Each is
+// one record and one history event in one transaction.
+import type {
+  MarketingAdjustmentRound, MarketingFinalApproval, MarketingJobBy,
+  MarketingJobHosting, MarketingLiveCheck,
+} from "@payroll/contract";
+import { marketingRoundKey } from "@payroll/contract";
+import { marketingOk, marketingRefuse, type MarketingAnswer }
+  from "../ports/common";
+import { marketingLogIn, type MarketingJobEnv } from "./job";
+
+type A = Promise<MarketingAnswer<object, string>>;
+type Env = MarketingJobEnv;
+
+/** Records where the site is hosted, who the registrar is, and who
+ * holds the DNS. The client may correct it: the newest stands. */
+export function marketingRecordHosting(env: Env, h: MarketingJobHosting): A {
+  return env.store.transaction(h.client, async (tx) => {
+    const had = await tx.get(h.client, "job-hosting", h.jobNumber);
+    const put = had.ok
+      ? await tx.replace(h.client, "job-hosting", h, had.version)
+      : await tx.create(h.client, "job-hosting", h);
+    if (!put.ok) return put;
+    const ev = await marketingLogIn(tx, env.now, { client: h.client,
+      job: h.jobNumber, by: h.by, kind: "hosting-recorded",
+      ref: h.host, what: `Hosting: ${h.host}, registrar ${h.registrar}, `
+        + `DNS at ${h.dnsHolder}` });
+    return ev.ok ? marketingOk() : ev;
+  });
+}
+
+type Ask = Pick<MarketingAdjustmentRound, "client" | "jobNumber"
+  | "request">;
+
+/** A client asks for a change: the next round, not yet done. */
+export function marketingAskAdjustment(env: Env, by: MarketingJobBy,
+  a: Ask): A {
+  return env.store.transaction(a.client, async (tx) => {
+    const all = await tx.list(a.client, "job-adjustment",
+      (x) => x.jobNumber === a.jobNumber);
+    if (!all.ok) return all;
+    const round = all.records.reduce((m, x) =>
+      Math.max(m, x.record.round), 0) + 1;
+    const rec: MarketingAdjustmentRound = { ...a, round,
+      askedAt: env.now(), done: false };
+    const put = await tx.create(a.client, "job-adjustment", rec);
+    if (!put.ok) return put;
+    const ev = await marketingLogIn(tx, env.now, { client: a.client,
+      job: a.jobNumber, by, kind: "adjustment", ref: `round ${round}`,
+      what: `Round ${round} asked: ${a.request}`.slice(0, 300) });
+    return ev.ok ? marketingOk({ round }) : ev;
+  });
+}
+
+/** The agent records what it changed; the round is then done. */
+export function marketingDoneAdjustment(env: Env, by: MarketingJobBy,
+  k: { client: string; jobNumber: string; round: number },
+  change: string): A {
+  return env.store.transaction(k.client, async (tx) => {
+    const key = marketingRoundKey(k);
+    const got = await tx.get(k.client, "job-adjustment", key);
+    if (!got.ok) return marketingRefuse("no-round", "no such round");
+    if (got.record.done) {
+      return marketingRefuse("round-done", "that round is already done");
+    }
+    const next: MarketingAdjustmentRound = { ...got.record, change,
+      done: true, doneAt: env.now() };
+    const put = await tx.replace(k.client, "job-adjustment", next,
+      got.version);
+    if (!put.ok) return put;
+    const ev = await marketingLogIn(tx, env.now, { client: k.client,
+      job: k.jobNumber, by, kind: "adjustment", ref: `round ${k.round}`,
+      what: `Round ${k.round} done: ${change}`.slice(0, 300) });
+    return ev.ok ? marketingOk() : ev;
+  });
+}
+
+/** The client's approval of the final version, written once. Only the
+ * client gives it (4lo): an agent's record of it is refused. */
+export function marketingFinalApproval(env: Env, by: MarketingJobBy,
+  a: MarketingFinalApproval): A {
+  if (by.kind !== "client") {
+    return Promise.resolve(marketingRefuse("not-the-client",
+      "only the client approves the final version"));
+  }
+  return env.store.transaction(a.client, async (tx) => {
+    const put = await tx.create(a.client, "job-approval", a);
+    if (!put.ok) return put;
+    const ev = await marketingLogIn(tx, env.now, { client: a.client,
+      job: a.jobNumber, by, kind: "client-approval",
+      ref: `v${a.version}`, what: `Final version ${a.version} approved `
+        + `by ${a.approvedBy.name}` });
+    return ev.ok ? marketingOk() : ev;
+  });
+}
+
+/** Files the result of the live check of the deployed site. */
+export function marketingFileLiveCheck(env: Env, by: MarketingJobBy,
+  c: MarketingLiveCheck): A {
+  return env.store.transaction(c.client, async (tx) => {
+    const put = await tx.create(c.client, "job-live-check", c);
+    if (!put.ok) return put;
+    const ev = await marketingLogIn(tx, env.now, { client: c.client,
+      job: c.jobNumber, by, kind: "live-check", ref: c.domain,
+      what: `Live check of ${c.domain} ${c.passed ? "passed" : "failed"}`
+        + ` at version ${c.version}` });
+    return ev.ok ? marketingOk() : ev;
+  });
+}

@@ -37,3 +37,16 @@ export {
 } from "./handover";
 export { fetchHttp, withTimeout } from "./http";
 export type { Http, HttpRequest, HttpResponse } from "./http";
+export {
+  connectPath, DNS_HOLDERS, HOST_ANSWERS,
+} from "./connect";
+export type {
+  Ask, ConnectPath, DnsHolder, DnsPath, HostAnswer, HostingAnswer,
+} from "./connect";
+export { godaddyDns } from "./godaddy-dns";
+export { withDns } from "./dns-access";
+export type { DnsAccess } from "./dns-access";
+export { recordProblems, systemResolver } from "./resolve-check";
+export type { Expected, Resolver } from "./resolve-check";
+export { liveCheck } from "./live-check";
+export type { BuiltPage, LiveInput, LiveResult } from "./live-check";
