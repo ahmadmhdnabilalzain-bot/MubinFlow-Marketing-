@@ -15,7 +15,7 @@ import {
 const C = "demo-bakery";
 const FLOOR = [{ field: "contact", value: "Mariam 0501234567" },
   { field: "language", value: "en" }, { field: "site", value: "none" }];
-const BRAND = { source: "none", logoServiceExplained: true };
+const BRAND = { kind: "none" };
 const BRIEF = [{ heading: "Business", text: "A home bakery in Dubai." }];
 
 const agentOf = (...turns: Awaited<ReturnType<MarketingIntakeAgent>>[]) => {

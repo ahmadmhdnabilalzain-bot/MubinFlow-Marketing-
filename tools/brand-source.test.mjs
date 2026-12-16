@@ -215,11 +215,28 @@ test('an existing brand opens the job straight to the council', () => {
   const o = path.join(tmp, 'order2.json');
   const src = file('src.json', EXISTING);
   run(['init', o, '--brand', 'existing', '--brand-file', src,
-    '--intake', file('in2.json', signedIntake({ brandSource: {
-      source: 'existing', logo: 'logo.svg', colours: ['0B3D91'],
-      fonts: ['Inter'], tone: 'calm', confirmedByClient: true } }))]);
+    '--intake', file('in2.json', signedIntake({
+      brandSource: EXISTING }))]);
   const order = JSON.parse(fs.readFileSync(o, 'utf8'));
   assert.equal(order.logoOrder, undefined);
   assert.equal(nextStep(order).step, 'council-record');
   assert.equal(nextStep({}).step, 'intake');
+});
+
+test('--brand is a cross-check: it cannot contradict the intake', () => {
+  const o = path.join(tmp, 'order3.json');
+  const none = file('in3.json', signedIntake());
+  const clash = run(['init', o, '--brand', 'existing', '--intake', none]);
+  assert.match(clash.stdout, /REFUSED --brand existing contradicts/);
+  assert.equal(fs.existsSync(o), false);
+  const other = file('other.json', { ...EXISTING, colours: [{
+    hex: '000000', from: 'client-upload' }] });
+  const inEx = file('in4.json', signedIntake({ brandSource: EXISTING }));
+  assert.match(run(['init', o, '--brand', 'existing', '--brand-file',
+    other, '--intake', inEx]).stdout, /--brand-file contradicts/);
+  run(['init', o, '--intake', inEx]);
+  assert.deepEqual(JSON.parse(fs.readFileSync(o, 'utf8')).brand, EXISTING);
+  const o2 = path.join(tmp, 'order3b.json');
+  run(['init', o2, '--brand', 'existing', '--intake', inEx]);
+  assert.deepEqual(JSON.parse(fs.readFileSync(o2, 'utf8')).brand, EXISTING);
 });
