@@ -13,7 +13,8 @@ import { readAgentFile, type AgentFile } from "./definition";
 import { Knowledge } from "./knowledge";
 import { PackAccess } from "./packs";
 import { stepPreload, type ArtifactInfo } from "./preload";
-import { buildSystemPrompt, buildTaskMessage } from "./prompt";
+import { marketingGeminiSession } from "./gemini-session";
+import { asData, buildSystemPrompt, buildTaskMessage } from "./prompt";
 import { scrub, scrubText } from "./scrub";
 import { toolNamesFor } from "./subsets";
 import { makeDispatch, nativeTools, sessionTools } from "./tools";
@@ -25,11 +26,22 @@ import type {
 export type RunnerConfig = {
   /** The repository root that holds `agents/` and `skills/`. */
   root: string; session: ModelSession; sink: RunSink;
+  /** The session for a `gemini-*` role; the one over the Google relay
+   * when unset. `session` runs the `claude-*` roles. */
+  gemini?: ModelSession;
+  /** Client material every agent of the client shares (brand source,
+   * business read, signed brief). It joins the system prompt, so it
+   * is in the cached prefix, the same bytes on every turn and run. */
+  shared?: string;
   limits: RunLimits; clock: MarketingClock; ids: () => string;
   /** The jobs folder of the usage gateway (LEDGER 4la): every paid
    * call a run makes is metered under the task's job and step. */
   jobsRoot?: string;
 };
+
+const sharedBlock = (text?: string): string => text
+  ? `\n\n## Material shared by every agent of this client\n\n${asData(
+    "client", text)}\n` : "";
 
 const EPOCH = "1970-01-01T00:00:00.000Z";
 
@@ -39,6 +51,16 @@ function overLimit(e: SessionEnd, l: RunLimits, secs: number):
   if (e.costMicros > l.maxCostMicros) return "past the cost limit";
   if (secs > l.maxSeconds) return `past ${l.maxSeconds} seconds`;
   return undefined;
+}
+
+/** The session for a model: `claude-*` the Claude one, `gemini-*` the
+ * Gemini one. Any other name is refused, never run on a guess. */
+export function sessionFor(model: string, cfg: RunnerConfig): ModelSession {
+  if (/^claude-/.test(model)) return cfg.session;
+  if (/^gemini-/.test(model)) {
+    return cfg.gemini ?? marketingGeminiSession();
+  }
+  throw new Error(`no model session for the model "${model}"`);
 }
 
 function artifactInfo(root: string, id: string): ArtifactInfo | undefined {
@@ -106,7 +128,7 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
   };
   const packs = new PackAccess(agent.packs, agent.body);
   const know = new Knowledge(cfg.root, agent.packs, agent.body);
-  const system = buildSystemPrompt(agent);
+  const system = buildSystemPrompt(agent) + sharedBlock(cfg.shared);
   const first = buildTaskMessage(t, stepPreload(know, t,
     artifactInfo(cfg.root, t.artifact)));
   const only = toolNamesFor(cfg.root, agent.id, t);
@@ -136,8 +158,9 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
       stop = budget.why();
       throw new Error(stop);
     }
+    const session = sessionFor(agent.model, cfg);
     end = await withUsage({ job: t.jobNumber, step: t.artifact,
-      role: t.agent, root: cfg.jobsRoot }, () => cfg.session.run({
+      role: t.agent, root: cfg.jobsRoot }, () => session.run({
       system, first, model: agent.model,
       tools, native, limits: cfg.limits, signal: ctl.signal, dispatch,
       emit: (e) => {

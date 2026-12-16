@@ -8,6 +8,9 @@
 // only order, limits and gates (LEDGER 4le, 4lc).
 import { z } from "zod";
 import { marketingData } from "./marketing-product-ids";
+import {
+  MarketingBrandSource,
+} from "./marketing-brand-source";
 
 /** At least three members sit, on at least two vendors. */
 export const MARKETING_COUNCIL_MEMBERS_MIN = 3;
@@ -65,6 +68,13 @@ export const MarketingCouncilInput = z.strictObject({
   /** The ids of the real product screens or outputs that may be shown. */
   screens: z.array(marketingData(80)).max(60),
   core: MarketingCouncilCore,
+  /** The brand source of the signed intake (LEDGER 4lu), and, when the
+   * client had none, what the logo job delivered. */
+  brandSource: MarketingBrandSource,
+  logoJob: z.strictObject({ delivered: z.boolean(), approved: z.boolean(),
+    file: marketingData(200).optional(),
+    colours: z.array(z.string().regex(/^[0-9A-F]{6}$/)).max(8).optional(),
+  }).optional(),
   /** The owner's five, as text: the blind bench's reference. */
   benchReference: marketingData(20_000),
 });
@@ -96,6 +106,8 @@ export const MarketingCouncilConceptBody = z.strictObject({
   screenIds: z.array(marketingData(80)).max(6),
   sampleLabelled: z.boolean(),
   pagePicturePrompt: marketingData(1500),
+  /** The recorded logo file the concept carries (LEDGER 4lu). */
+  logo: marketingData(200),
   /** The ids of the core's items this concept meets or avoids. */
   cites: z.array(marketingData(8)).min(1).max(12),
 });

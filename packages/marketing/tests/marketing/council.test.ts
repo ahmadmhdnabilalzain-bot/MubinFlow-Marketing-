@@ -8,10 +8,10 @@ import {
   marketingCouncilConcepts, marketingCouncilRecordBody, marketingRunCouncil,
 } from "../../src/marketing";
 import {
-  conceptProblems, councilConcepts,
+  brandProblems, conceptProblems, councilConcepts,
 } from "../../src/marketing/services/council-concepts";
 import {
-  core, draftOf, FILES, input, member, REF_MARK, three,
+  BRAND, core, draftOf, FILES, input, member, REF_MARK, three,
 } from "./council-kit";
 import { marketingBuildCouncilCore } from "../../src/marketing";
 
@@ -95,6 +95,25 @@ describe("the time limit", () => {
 });
 
 describe("who sits", () => {
+  const client = { ...input, job: "C-0001-J001" };
+  it("refuses a cheap seat on a client job, and says which", async () => {
+    const m = three();
+    m[1] = { ...member("beta", { vendor: "google" }),
+      model: "claude-haiku-5-5" };
+    const r = await marketingRunCouncil(client, m);
+    expect(r.status).toBe("refused");
+    expect(r.refusedWhy).toMatch(/no cheap seat.*beta on claude-haiku/);
+    expect(m[1]!.calls).toHaveLength(0);
+  });
+  it("lets an internal job sit a cheap model, and a client job a "
+    + "strong one", async () => {
+    const m = three();
+    m[1] = { ...member("beta", { vendor: "google" }),
+      model: "claude-haiku-5-5" };
+    expect((await run(m)).status).toBe("accepted");
+    expect((await marketingRunCouncil(client, three())).status)
+      .toBe("accepted");
+  });
   it("refuses fewer than three members", async () => {
     const r = await run([member("a"), member("b", { vendor: "v" })]);
     expect(r.status).toBe("refused");
@@ -324,5 +343,51 @@ describe("the council-record artifact of the order", () => {
   it("refuses to make a record from a refused council", async () => {
     const r = await run(three({ bench: "reference" }));
     expect(() => marketingCouncilRecordBody(r)).toThrow(/refused/);
+  });
+});
+
+describe("the brand of the signed intake (LEDGER 4lu)", () => {
+  const kept = { logo: "logo.svg", colours: ["0A0A0A"] };
+  it("is in every member's packet", async () => {
+    const m = three();
+    await run(m);
+    for (const c of m[0]!.calls.filter((k) => k.phase !== "bench")) {
+      if (c.phase === "review") continue;
+      expect(c.prompt).toContain("logo file: logo.svg");
+      expect(c.prompt).toContain("colours: 0A0A0A");
+    }
+  });
+  it("drops a draft that replaces the logo or loses a brand colour",
+    async () => {
+      const m = three();
+      m[0] = member("alpha", { logo: "other.svg" });
+      m[1] = member("beta", { vendor: "google",
+        palette: ["112233", "445566"] });
+      const r = await run(m);
+      const why = r.dropped.map((d) => d.why).join(" | ");
+      expect(why).toMatch(/replaces the logo/);
+      expect(why).toMatch(/brand colour 0A0A0A is not in its palette/);
+      expect(r.drafts.every((d) => d.drafter === "gamma")).toBe(true);
+    });
+  it("refuses five where one drops the logo or a colour", async () => {
+    const r = await run();
+    expect(brandProblems(r.picks, kept)).toEqual([]);
+    const bad = r.picks.map((p, i) => i === 0 ? { ...p, draft: { ...p.draft,
+      logo: "x.svg", palette: ["112233", "445566"] } } : p);
+    const out = brandProblems(bad, kept).join(" | ");
+    expect(out).toMatch(/council-1: it replaces the logo/);
+    expect(out).toMatch(/council-1: the brand colour 0A0A0A/);
+  });
+  it("refuses a brand the client has not confirmed", async () => {
+    const r = await marketingRunCouncil({ ...input,
+      brandSource: { ...BRAND, confirmedByClient: false } }, three());
+    expect(r.status).toBe("refused");
+    expect(r.refusedWhy).toMatch(/not confirmed the brand/);
+  });
+  it("refuses no brand with no approved logo yet", async () => {
+    const r = await marketingRunCouncil({ ...input,
+      brandSource: { kind: "none" } }, three());
+    expect(r.status).toBe("refused");
+    expect(r.refusedWhy).toMatch(/logo job comes first/);
   });
 });

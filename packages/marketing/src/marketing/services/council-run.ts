@@ -7,16 +7,20 @@
 // timed against a limit of five minutes it cannot raise; a run past
 // it, or one that fails any gate, comes back as a refused record.
 import {
-  MarketingCouncilRun, MARKETING_COUNCIL_BACKS, MARKETING_COUNCIL_PACK,
+  marketingBrandKept, marketingBrandSourceProblems, MarketingCouncilRun,
+  MARKETING_COUNCIL_BACKS, MARKETING_COUNCIL_PACK,
   MARKETING_COUNCIL_MEMBERS_MIN, MARKETING_COUNCIL_PICKS,
   MARKETING_COUNCIL_TARGET_MS, MARKETING_COUNCIL_VENDORS_MIN,
-  type MarketingCouncilBench, type MarketingCouncilDraft,
+  type MarketingBrandKept, type MarketingCouncilBench,
+  type MarketingCouncilDraft,
   type MarketingCouncilInput, type MarketingCouncilNote,
   type MarketingCouncilPick, type MarketingCouncilReview,
 } from "@payroll/contract";
 import { benchPrompt, benchResult, BENCH_SYSTEM, councilItems,
   readVerdict, referenceItems } from "./council-bench";
-import { conceptProblems, councilConcepts } from "./council-concepts";
+import {
+  brandProblems, conceptProblems, councilConcepts,
+} from "./council-concepts";
 import { coreHolds } from "./council-core";
 import { choose, draftProblems, tally } from "./council-gates";
 import {
@@ -37,7 +41,26 @@ type Work = { notes: MarketingCouncilNote[];
   reviews: MarketingCouncilReview[]; picks: MarketingCouncilPick[];
   bench?: MarketingCouncilBench };
 
+/** Models that are a cheap seat: not allowed on a client job (LEDGER 4db). */
+const CHEAP = /haiku|flash|lite|mini|nano/i;
+const CLIENT_JOB = /^C-\d{4}-J\d{3}$/;
+
 class Refused extends Error {}
+
+/** The brand every concept keeps (LEDGER 4lu). A brand source that
+ * gives none yet (no confirmation, no approved logo) stops the council. */
+function brandOf(i: MarketingCouncilInput): MarketingBrandKept {
+  const j = i.logoJob;
+  const logo = j === undefined ? undefined : { delivered: j.delivered,
+    approved: j.approved, ...(j.file === undefined ? {} : { file: j.file }),
+    ...(j.colours === undefined ? {} : { colours: j.colours }) };
+  const bad = marketingBrandSourceProblems(i.brandSource, logo);
+  const kept = marketingBrandKept(i.brandSource, logo);
+  if (bad.length > 0 || kept === null) {
+    stop(bad[0] ?? "brand source: it gives no brand to keep");
+  }
+  return kept as MarketingBrandKept;
+}
 const stop = (why: string): never => { throw new Refused(why); };
 
 /** Stops the council when fewer than three members are still sitting
@@ -74,21 +97,23 @@ function carried(r: CouncilRun, i: MarketingCouncilInput,
   return note;
 }
 
-async function brainstorm(r: CouncilRun, i: MarketingCouncilInput, w: Work) {
+async function brainstorm(r: CouncilRun, i: MarketingCouncilInput,
+  kept: MarketingBrandKept, w: Work) {
   const got = await each(r, "brainstorm", COUNCIL_SYSTEM,
-    () => brainstormPrompt(i), (m, a) => carried(r, i, m, a));
+    () => brainstormPrompt(i, kept), (m, a) => carried(r, i, m, a));
   w.notes = got.map(({ member, value: { core: _c, ...n } }) =>
     ({ member: member.id, ...n }));
   quorum(r, "round 1");
 }
 
-async function draft(r: CouncilRun, i: MarketingCouncilInput, w: Work) {
+async function draft(r: CouncilRun, i: MarketingCouncilInput,
+  kept: MarketingBrandKept, w: Work) {
   const got = await each(r, "draft", COUNCIL_SYSTEM,
-    () => draftPrompt(i, w.notes), (_m, a) => readConcepts(a.text));
+    () => draftPrompt(i, kept, w.notes), (_m, a) => readConcepts(a.text));
   for (const { member, value } of got) {
     value.forEach((c, n) => {
       const id = `${member.id}-${n + 1}`;
-      const why = draftProblems(c, i);
+      const why = draftProblems(c, i, kept);
       if (why.length > 0) w.dropped.push({ id, drafter: member.id,
         why: why.join("; ").slice(0, 600) });
       else w.drafts.push({ ...c, id, drafter: member.id });
@@ -108,7 +133,8 @@ function labelled(r: CouncilRun, drafts: MarketingCouncilDraft[]) {
   return order.map((draft, n) => ({ label: `D${n + 1}`, draft }));
 }
 
-async function review(r: CouncilRun, i: MarketingCouncilInput, w: Work) {
+async function review(r: CouncilRun, i: MarketingCouncilInput,
+  kept: MarketingBrandKept, w: Work) {
   const shown = labelled(r, w.drafts);
   const labels = new Map(shown.map((s) => [s.label, s.draft.id]));
   const count = Math.min(MARKETING_COUNCIL_BACKS, shown.length);
@@ -131,7 +157,8 @@ async function review(r: CouncilRun, i: MarketingCouncilInput, w: Work) {
   if (five.length < MARKETING_COUNCIL_PICKS) stop("the backed drafts "
     + "cannot make five that meet the floors");
   w.picks = five.map((f) => ({ draft: f.draft, backers: f.backers }));
-  const bad = conceptProblems(councilConcepts(w.picks));
+  const bad = [...brandProblems(w.picks, kept),
+    ...conceptProblems(councilConcepts(w.picks))];
   if (bad.length > 0) stop(`the concept contract refuses: ${bad[0]}`);
 }
 
@@ -186,10 +213,16 @@ export async function marketingRunCouncil(input: MarketingCouncilInput,
   try {
     if (!coreHolds(input.core)) stop("the core's hash is not the hash of "
       + "its text");
+    const cheap = members.filter((m) => CHEAP.test(m.model));
+    if (CLIENT_JOB.test(input.job) && cheap.length > 0) {
+      stop(`a client job takes no cheap seat (LEDGER 4db): `
+        + cheap.map((m) => `${m.id} on ${m.model}`).join(", "));
+    }
     quorum(r, "the call to sit");
-    await brainstorm(r, input, w);
-    await draft(r, input, w);
-    await review(r, input, w);
+    const kept = brandOf(input);
+    await brainstorm(r, input, kept, w);
+    await draft(r, input, kept, w);
+    await review(r, input, kept, w);
     await judge(r, input, w);
     return record(r, input, w);
   } catch (e) {

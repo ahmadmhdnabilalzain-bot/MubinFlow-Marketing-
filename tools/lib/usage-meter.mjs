@@ -219,8 +219,13 @@ function googleActual(r, e, j) {
   if (!inRow || !outRow) return { units: { tokensIn: u.promptTokenCount,
     tokensOut: outAll }, micros: null };
   const imgRow = priceRow(`google/${model}:out-image`);
-  const micros = (u.promptTokenCount ?? 0) * inRow.micros
-    + (outAll - image) * outRow.micros
+  // tokens read from the cache are priced at the cached row, when the
+  // table holds one; the rest of the prompt at the input row
+  const cacheRow = priceRow(`google/${model}:cached`);
+  const cached = cacheRow ? Math.min(u.cachedContentTokenCount ?? 0,
+    u.promptTokenCount ?? 0) : 0;
+  const micros = ((u.promptTokenCount ?? 0) - cached) * inRow.micros
+    + cached * (cacheRow?.micros ?? 0) + (outAll - image) * outRow.micros
     + (imgRow ? image * imgRow.micros : 0);
   return { micros, units: { tokensIn: u.promptTokenCount,
     tokensOut: outAll, ...(image ? { imageTokens: image } : {}) } };

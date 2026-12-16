@@ -47,9 +47,9 @@ export function signedIntakeProblems(s) {
     out.push("an existing brand needs the client's confirmation");
   }
   if (s.scenario === 'upgrade' && b?.kind === 'none'
-    && s.websiteStudy?.logoFound !== 'no') {
+    && !(s.websiteStudy?.logoFound === 'no' && s.noLogoConfirmedAt)) {
     out.push('an upgrade has a logo on its site: the brand source is '
-      + 'existing unless the survey found no logo');
+      + 'existing unless the survey found no logo and the client said so');
   }
   const r = s.review;
   if (!r || r.enough !== true || r.by !== FIELDS.reviewer) {

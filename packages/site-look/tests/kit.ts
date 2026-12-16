@@ -86,6 +86,30 @@ function route(req: IncomingMessage, seen: Site["seen"],
 <footer><a href="https://www.instagram.com/sand.cafe/">Instagram</a>
 <a href="https://wa.me/971500000000">WhatsApp</a></footer>
 </body></html>` };
+  if (u === "/logo") return { type: "text/html", body: `<html lang="en">
+<head><title>Logo page</title><link rel="icon" href="/fav.png">
+<meta property="og:image" content="/share.png"></head><body>
+<header><a href="/"><img class="site-logo" src="/logo.svg" alt="Sand">
+</a></header><h1>Logo</h1><p>Words here.</p></body></html>` };
+  if (u === "/next") return { type: "text/html", body: `<html lang="en">
+<head><title>Next page</title></head><body><header><img alt="Brand logo"
+ src="/_next/image?url=%2Fmedia%2Flogo-blue.svg&w=96&q=75"></header>
+<h1>Next</h1></body></html>` };
+  if (u === "/brand") return { type: "text/html", body: `<html lang="en">
+<head><title>Brand page</title></head><body><header>
+<a id="header-brand" aria-label="Sand" href="/en"><svg viewBox="0 0 9 9">
+<use href="#g"></use></svg></a><nav><a href="/menu">Menu</a></nav></header>
+<h1>Brand</h1></body></html>` };
+  if (u === "/plain") return { type: "text/html", body: `<html lang="en">
+<head><title>Plain page</title></head><body><header><a href="/">Home</a>
+<a href="/menu">Menu <svg viewBox="0 0 4 4"></svg></a></header>
+<h1>Plain</h1></body></html>` };
+  if (u === "/bg") return { type: "text/html", body: `<html lang="en">
+<head><title>Background page</title><style>
+.mark { display:block; width:80px; height:30px;
+ background-image:url("/media/mark.png"); }</style></head><body>
+<header><a class="brand" href="/"><span class="mark"></span></a></header>
+<h1>Bg</h1></body></html>` };
   void base;
   return { type: "text/html", status: 404, body: "<h1>Not found</h1>" };
 }

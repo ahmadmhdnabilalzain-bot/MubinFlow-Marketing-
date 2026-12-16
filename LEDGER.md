@@ -6543,3 +6543,26 @@ The owner's words are in
   (DNS records, hosting link, certificate), every change is logged,
   the live check runs, and the grant is revoked or left to expire
   when the job is delivered. The client never pastes a password.
+- **Owner, later**: providers will not accept our template until the
+  product is live.
+- **Decided by the lead**: the template and link signing are
+  prepared but not submitted; until a provider accepts it, the
+  provider's own sign-in grant, a scoped expiring token, the
+  delegate invite or plain steps are the working path, and the chat
+  offers the best of those per provider. Submission waits for the
+  owner once the product is live.
+- **Owner, later**: until providers approve us, the client gets a
+  set-up guide document with pictures.
+- **Decided by the lead**: the hosting step sends a per-provider
+  set-up guide (English and Arabic), filled with the client's exact
+  records and values, each step with its picture of the provider's
+  screen; the agent then checks the records and the live site and
+  tells the client what is still wrong. The pictures are taken from
+  our own provider accounts, never invented.
+- **Owner, later**: no general guide: each provider has its own
+  (Cloudflare, GoDaddy, Etisalat by e&, du, Tasjeel and the like).
+- **Decided by the lead**: one guide per provider, chosen by the
+  provider the client names (or the one discovery finds from the
+  domain's name servers); a provider with no guide yet gets one made
+  for it from that provider's own help pages, checked before it is
+  sent, and kept for the next client. No generic guide is sent.

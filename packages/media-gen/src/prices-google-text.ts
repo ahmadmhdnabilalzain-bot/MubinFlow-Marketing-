@@ -21,6 +21,15 @@ export const GOOGLE_USAGE_PRICES: PriceTable = {
       "USD 4.00 per million"),
     "gemini-4-carbon:out": row("gemini-4-carbon", 20, "output token",
       "USD 20.00 per million, thinking tokens included"),
+    "gemini-4-carbon:cached": row("gemini-4-carbon", 0.2,
+      "cached input token", "USD 0.20 per million, implicit caching "
+      + "only; read 2026-12-16"),
+    "gemini-4-neon:cached": row("gemini-4-neon", 0.15,
+      "cached input token", "USD 0.15 per million, implicit caching "
+      + "only; read 2026-12-16"),
+    "gemini-3.8-flash:cached": row("gemini-3.8-flash", 0.15,
+      "cached input token", "USD 0.075 per million to 2026-12-31, "
+      + "USD 0.15 from 2027-01-01 (the dearer is held)"),
     "gemini-4-neon:in": row("gemini-4-neon", 3, "input token",
       "USD 3.00 per million"),
     "gemini-4-neon:out": row("gemini-4-neon", 15, "output token",
