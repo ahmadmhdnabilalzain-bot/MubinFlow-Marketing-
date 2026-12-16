@@ -354,3 +354,34 @@ steps, by family. Open the file of the family you need.
 - [end-card](brand.md#end-card): The last card: brand mark, one action line,
   an address in a pill, then terms; laid out by rule and at rest in 24 frames,
   with the ground there at frame 0.
+
+### Recipes
+
+- [recipe-hook-rise](recipes.md#recipe-hook-rise): Recipe H1: the hook in two
+  short lines that rise in turn, 12 frames each, 3 apart, on the expo-out
+  curve; at rest by frame 18.
+- [recipe-hook-cascade](recipes.md#recipe-hook-cascade): Recipe H2: one
+  question or promise whose words land from the reading start, 3 frames apart,
+  10 frames each; at rest by frame 40.
+- [recipe-price-count](recipes.md#recipe-price-count): Recipe P3: a price that
+  counts up to its true figure in 30 frames with the currency before it;
+  static for the rest.
+- [recipe-offer-badge](recipes.md#recipe-offer-badge): Recipe O1: an offer in
+  a burst that pops in 9 frames and then stays still, three per cent
+  overshoot.
+- [recipe-list-reveal](recipes.md#recipe-list-reveal): Recipe L1: up to four
+  facts, each 14 frames, 8 apart, from the reading start with a short rule as
+  the marker.
+- [recipe-proof-figure](recipes.md#recipe-proof-figure): Recipe R1: one true
+  figure rolled in 36 frames on a panel with its label; the label is what is
+  counted.
+- [recipe-key-word](recipes.md#recipe-key-word): Recipe H4: one word in a line
+  is underlined 14 frames after the line is at rest, from the reading start.
+- [recipe-close-card](recipes-2.md#recipe-close-card): Recipe E1: the last
+  card, mark then action then address then terms, laid out by the end-card
+  rule; at rest in 24 frames and held.
+- [recipe-name-strap](recipes-2.md#recipe-name-strap): Recipe P5: a name and
+  role plate that wipes in 14 frames and out 10, mirrored for Arabic.
+- [recipe-bilingual-line](recipes-2.md#recipe-bilingual-line): Recipe A1: the
+  same line in English and Arabic, the leader first and the second 6 frames
+  later, one size.
