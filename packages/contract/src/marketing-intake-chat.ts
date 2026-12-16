@@ -5,6 +5,7 @@
 // without, the site survey for an upgrade, a second agent's recorded
 // "enough" on the current brief, and the client's own confirmation.
 import { z } from "zod";
+import { MarketingBrandSource } from "./marketing-brand-source";
 import { MarketingClientId, marketingData } from "./marketing-product-ids";
 import { Timestamp } from "./primitives";
 
@@ -26,23 +27,6 @@ export const MARKETING_INTAKE_FLOOR = ["contact", "language", "site"] as const;
 export type MarketingIntakeFloorField =
   (typeof MARKETING_INTAKE_FLOOR)[number];
 
-/** The brand the client has (LEDGER 4lu). PLACEHOLDER: w-brand-source
- * defines the real type in marketing-brand-source.ts; replace this one
- * with it when that lands. `existing`: the logo, colours, fonts and
- * tone are the client's, taken from uploads and its current site and
- * confirmed by the client; we never change them. `none`: no logo, so
- * the logo service comes first. */
-export const MarketingIntakeBrandSource = z.discriminatedUnion("source", [
-  z.strictObject({ source: z.literal("existing"),
-    logo: marketingData(200), colours: z.array(marketingData(40)).min(1),
-    fonts: z.array(marketingData(80)), tone: marketingData(300, 0),
-    confirmedByClient: z.literal(true) }),
-  z.strictObject({ source: z.literal("none"),
-    logoServiceExplained: z.literal(true) }),
-]);
-export type MarketingIntakeBrandSource =
-  z.infer<typeof MarketingIntakeBrandSource>;
-
 const At = z.strictObject({ value: marketingData(600), at: Timestamp });
 
 /** A fact of the client's own site, from the survey. */
@@ -61,6 +45,10 @@ export const MarketingWebsiteStudy = z.discriminatedUnion("read", [
     homeTitle: marketingData(300, 0), homeWords: z.number().int().min(0),
     homeHeadings: z.array(marketingData(200)).max(12),
     linkedAccounts: z.number().int().min(0),
+    /** Whether the survey found a logo on the site. The survey's cheap
+     * read holds no picture, so today this is `unknown`; `no` needs
+     * the survey to look for one (LEDGER 4lx). */
+    logoFound: z.enum(["yes", "no", "unknown"]).default("unknown"),
     findings: z.array(MarketingSiteFinding) }),
   z.strictObject({
     read: z.literal(false), address: marketingData(400), at: Timestamp,
@@ -104,7 +92,7 @@ export const MarketingIntakeChatState = z.strictObject({
   briefVersion: z.number().int().min(0),
   uploads: z.array(MarketingIntakeUpload).max(40),
   /** Whether the client has a brand; absent until the agent records it. */
-  brandSource: MarketingIntakeBrandSource.optional(),
+  brandSource: MarketingBrandSource.optional(),
   study: MarketingWebsiteStudy.nullable(),
   /** The latest review of the brief, if any. */
   review: MarketingIntakeReview.optional(),
@@ -134,7 +122,7 @@ export const MarketingSignedIntake = z.strictObject({
   floor: z.record(marketingData(20), At),
   brief: z.record(marketingData(60), marketingData(2000)),
   uploads: z.array(MarketingIntakeUpload),
-  brandSource: MarketingIntakeBrandSource,
+  brandSource: MarketingBrandSource,
   websiteStudy: MarketingWebsiteStudy.nullable(),
   review: MarketingIntakeReview.extend({ enough: z.literal(true) }),
   transcript: z.strictObject({

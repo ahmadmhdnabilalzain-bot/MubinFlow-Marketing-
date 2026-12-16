@@ -43,7 +43,7 @@ import {
   selfSignProblems, sendProblems, startProblems,
 } from './lib/step-loop.mjs';
 import { gateProblems } from './lib/step-gates.mjs';
-import { intakeProblems, intakeRecord } from './lib/intake-gate.mjs';
+import { init } from './lib/visual-flow-init.mjs';
 import { judgementProblems } from './gemini-review.mjs';
 import { benchProblems } from './lib/concept-bench.mjs';
 import { readMark } from './lib/watermark.mjs';
@@ -127,43 +127,6 @@ function needsOf(step, order) {
     .find((a) => a.id === step);
   return { needs: heldNeeds(life, order), row: life,
     producer: made?.producer };
-}
-
-function brandOf(opts) {
-  if (!opts.brand) return {};
-  const file = opts['brand-file'];
-  const src = opts.brand === 'none' ? { kind: 'none' }
-    : file ? read(file) : { kind: opts.brand };
-  const bad = sourceShapeProblems(src);
-  if (bad.length > 0) throw new Error(bad.join('; '));
-  return { brand: src, guidelinesOrdered: opts.guidelines === 'yes',
-    logoOrder: src.kind === 'none' ? { id: opts['logo-order']
-      ?? 'logo-order-linked', status: 'waiting' } : undefined };
-}
-
-function init(file, opts) {
-  const intake = { intake: opts.intake,
-    standIn: opts['stand-in-brief'] ?? opts['stand-in'],
-    job: opts.job ?? 'client' };
-  const bad = intakeProblems(intake);
-  if (bad.length > 0) {
-    for (const b of bad) console.log(`REFUSED ${b}`);
-    process.exitCode = 1;
-    return;
-  }
-  write(file, { ...brandOf(opts), client: opts.client ?? 'fictional', signed:
-    (opts.signed ?? '').split(',').filter(Boolean),
-    orderId: opts['order-id'] ?? `${opts.client ?? 'fictional'}-site`,
-    payments: [],
-    job: opts.job ?? 'client', scenario: opts.scenario ?? 'new',
-    ownSite: opts.job === 'agency-only',
-    standIn: opts['stand-in'] ? { file: opts['stand-in'],
-      by: opts['stand-in-by'] } : undefined, orderVersion: Number(
-      opts['order-version'] ?? 1), businessRead: opts.read ? {
-      file: opts.read, version: 1, writtenBy: opts['read-by'],
-      signedBy: opts['read-signed-by'] } : undefined, pictures: 0,
-    intake: intakeRecord(intake), records: [], sent: [] });
-  console.log(`order opened: ${file}`);
 }
 
 function step(file, recFile, opts) {

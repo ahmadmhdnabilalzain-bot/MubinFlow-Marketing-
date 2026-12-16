@@ -1,0 +1,74 @@
+// Opens a website order (LEDGER 4lm, 4lu, 4lc): the intake gate, then
+// the brand. A client job's brand is the signed intake's `brandSource`;
+// our own site's comes from the stand-in's `--brand` / `--brand-file`.
+// On a client job `--brand` and `--brand-file` are only a cross-check
+// and are refused when they contradict the intake.
+import fs from 'node:fs';
+import { isDeepStrictEqual } from 'node:util';
+import { sourceShapeProblems } from './brand-source.mjs';
+import { intakeProblems, intakeRecord } from './intake-gate.mjs';
+
+const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
+const write = (p, v) => fs.writeFileSync(p, JSON.stringify(v, null, 2) + '\n');
+
+/** The brand the options name (`--brand`, `--brand-file`), or null. */
+function optionBrand(opts) {
+  if (!opts.brand) return null;
+  if (opts.brand === 'none') return { kind: 'none' };
+  return opts['brand-file'] ? read(opts['brand-file'])
+    : { kind: opts.brand };
+}
+
+/** Why the options contradict the signed intake's brand; [] if not. */
+export function brandCrossProblems(fromIntake, fromOpts) {
+  if (!fromOpts) return [];
+  if (fromOpts.kind !== fromIntake.kind) {
+    return [`--brand ${fromOpts.kind} contradicts the signed intake, `
+      + `which says ${fromIntake.kind}`];
+  }
+  // a bare `--brand existing` names the kind only; a file must match
+  const bare = Object.keys(fromOpts).length === 1;
+  return bare || isDeepStrictEqual(fromOpts, fromIntake) ? []
+    : ['--brand-file contradicts the signed intake\'s brand'];
+}
+
+/** The order's brand fields: the intake's, else the stand-in's. */
+function brandOf(opts, signed) {
+  const src = signed?.brandSource ?? optionBrand(opts);
+  if (!src) return {};
+  const bad = sourceShapeProblems(src);
+  if (bad.length > 0) throw new Error(bad.join('; '));
+  return { brand: src, guidelinesOrdered: opts.guidelines === 'yes',
+    logoOrder: src.kind === 'none' ? { id: opts['logo-order']
+      ?? 'logo-order-linked', status: 'waiting' } : undefined };
+}
+
+function refuse(problems) {
+  for (const b of problems) console.log(`REFUSED ${b}`);
+  process.exitCode = 1;
+}
+
+export function init(file, opts) {
+  const intake = { intake: opts.intake,
+    standIn: opts['stand-in-brief'] ?? opts['stand-in'],
+    job: opts.job ?? 'client' };
+  const bad = intakeProblems(intake);
+  if (bad.length > 0) return refuse(bad);
+  const signed = opts.intake ? read(opts.intake) : undefined;
+  const cross = signed ? brandCrossProblems(signed.brandSource,
+    optionBrand(opts)) : [];
+  if (cross.length > 0) return refuse(cross);
+  write(file, { ...brandOf(opts, signed), client: opts.client ?? 'fictional',
+    signed: (opts.signed ?? '').split(',').filter(Boolean),
+    orderId: opts['order-id'] ?? `${opts.client ?? 'fictional'}-site`,
+    payments: [], job: opts.job ?? 'client',
+    scenario: signed?.scenario ?? opts.scenario ?? 'new',
+    ownSite: opts.job === 'agency-only',
+    standIn: opts['stand-in'] ? { file: opts['stand-in'],
+      by: opts['stand-in-by'] } : undefined, orderVersion: Number(
+      opts['order-version'] ?? 1), businessRead: opts.read ? {
+      file: opts.read, version: 1, writtenBy: opts['read-by'],
+      signedBy: opts['read-signed-by'] } : undefined, pictures: 0,
+    intake: intakeRecord(intake), records: [], sent: [] });
+  console.log(`order opened: ${file}`);
+}

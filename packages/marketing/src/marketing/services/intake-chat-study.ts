@@ -80,6 +80,6 @@ export async function marketingStudyOf(ports: Ports, client: string,
     homeWords: home?.words ?? 0,
     homeHeadings: (home?.headings ?? []).slice(0, 12)
       .map((h) => marketingChatClean(h.text, 200)).filter(Boolean),
-    linkedAccounts: s.accounts.linked,
+    linkedAccounts: s.accounts.linked, logoFound: "unknown",
     findings: marketingStudyFindings(s, home, forms) };
 }
