@@ -9,6 +9,7 @@ export {
 } from "./sorter";
 export { cleanEnv } from "./env";
 export {
-  newStats, runnerIntakeAgent, runnerIntakeReviewer,
+  INTAKE_CHAT_TOOLS, INTAKE_CHAT_TOOLSET, newStats, runnerIntakeAgent,
+  runnerIntakeReviewer,
   type IntakeAgentStats, type IntakeAgentsConfig,
 } from "./intake-agents";

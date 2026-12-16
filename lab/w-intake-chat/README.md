@@ -49,3 +49,13 @@ site), salon new with bookings, portfolio new.
   surfaced delivery areas, minimum order, cut-off, payment, domain,
   Ramadan menu and photo quality when asked. No other runs were made:
   one run costs more than the 0.40 limit.
+
+## After the lean prompts (w-knowledge-access, merged 16 Dec)
+
+`intake-agents.ts` now uses the lean system prompt, the role file and
+`knowledge_search`; its tool subset is named `intake-chat`
+(`INTAKE_CHAT_TOOLSET`, `INTAKE_CHAT_TOOLS`: knowledge_search, read,
+grep, and `reply` or `verdict`; no tool-host tools, the survey is run
+by the chat's code). Offline test: `packages/runner/tests/
+intake-agents.test.ts` (fault: `fault-runner.txt`). The remaining three
+live runs wait for the tool-subset change and the lead's go.

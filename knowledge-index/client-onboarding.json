@@ -2,10 +2,10 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"4976730413",
+   "hash":"038d3d32a9",
    "tags":[
-   "frameworks","read","playbooks","client","access","brief","client's",
-   "examples"
+   "frameworks","read","playbooks","client","access","brief","examples",
+   "baseline"
   ],"sections":[
    [13,1,"Client Intake and Onboarding"],
    [15,2,"Role"],
@@ -14,8 +14,8 @@
    [74,2,"Operating principles"],
    [97,2,"Definition of done"],
    [104,2,"Acting alone"],
-   [123,2,"Escalate"],
-   [132,2,"Router"]
+   [124,2,"Escalate"],
+   [133,2,"Router"]
   ]},
   {"file":
    "g1-index.md",
@@ -855,6 +855,55 @@
    [141,2,"Common failures and how to catch them"],
    [150,2,"Choosing"],
    [158,2,"Traps"]
+  ]}
+ ]},
+ {"dir":"library/discovery","files":[
+  {"file":
+   "index.md",
+   "hash":"620cc57b08",
+   "tags":[
+   "client","site","need","read","types","upgrade","holds","reach"
+  ],"sections":[
+   [1,1,"Website discovery: the meeting, held by you"],
+   [13,2,"What the code holds, and nothing else"],
+   [28,2,"Coverage you must reach"],
+   [54,2,"Uploads"],
+   [62,2,"Site types"]
+  ]},
+  {"file":
+   "new-site.md",
+   "hash":"30d6b3d5e5",
+   "tags":[
+   "client","page","site","business","customers","know","legal","makes"
+  ],"sections":[
+   [1,1,"Discovery for a new site: the client has none"],
+   [9,2,"What to bring out"],
+   [28,2,"Watch for"]
+  ]},
+  {"file":
+   "site-types.md",
+   "hash":"8dd79c3ec4",
+   "tags":[
+   "client","photos","booking","visitor","work","needs","prices",
+   "products"
+  ],"sections":[
+   [1,1,"What each type of site needs from the discovery"],
+   [9,2,"E-commerce (a shop)"],
+   [19,2,"Services and professional (for example a law firm)"],
+   [27,2,"Bookings (for example a salon or clinic)"],
+   [34,2,"Portfolio (a studio, an artist, a freelancer)"],
+   [38,2,"Restaurant or cafe"],
+   [42,2,"Other"]
+  ]},
+  {"file":
+   "upgrade.md",
+   "hash":"23590a5280",
+   "tags":[
+   "site","client","pages","client's","linked","survey","wants","whether"
+  ],"sections":[
+   [1,1,"Discovery for an upgrade: the client has a site"],
+   [11,2,"What to bring to the client"],
+   [29,2,"Watch for"]
   ]}
  ]},
  {"dir":"library/l4","files":[

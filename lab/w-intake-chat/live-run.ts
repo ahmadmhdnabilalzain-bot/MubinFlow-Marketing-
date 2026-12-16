@@ -151,7 +151,8 @@ const cost = { agentAndReviewerUsd: stats.costMicros / 1e6,
   sideModelsUsd: side.costMicros / 1e6, totalUsd: spent(),
   agentCalls: stats.calls, failedCalls: stats.failed,
   maxCallUsd: stats.maxCallMicros / 1e6, sideCalls: side.calls,
-  packFilesRead: [...stats.packFilesRead].sort() };
+  packFilesRead: [...stats.packFilesRead].sort(),
+  knowledgeHits: [...stats.knowledgeHits].sort() };
 out.push(`cost: ${JSON.stringify(cost)}`);
 lines.push("## Outcome", "", ...out.map((o) => `- ${o}`), "");
 writeFileSync(path.join(OUT, "transcript.md"), lines.join("\n"));

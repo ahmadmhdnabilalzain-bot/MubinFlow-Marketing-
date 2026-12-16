@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"7f626dcd3b",
+   "hash":"c676c0807d",
    "tags":[
    "frameworks","playbooks","read","pages","checklists","library","build",
    "sites"
@@ -1136,7 +1136,7 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"b3b6f2b37b",
+   "hash":"3e10e9cebe",
    "tags":[
    "compliance","pages","time","arabic","design","frameworks","plan",
    "building"
@@ -1153,7 +1153,8 @@
    [141,2,"Privacy and consent"],
    [152,2,"Accessibility"],
    [162,2,"Design, research and trust in the UAE (added 2026-12-10)"],
-   [185,2,"Choosing"]
+   [185,2,"Choosing"],
+   [199,2,"Legal pages"]
   ]},
   {"file":
    "w2-index.md",
@@ -3953,6 +3954,40 @@
    [35,2,"Engineering note"],
    [41,2,"Misfit"],
    [46,2,"Choosing"]
+  ]}
+ ]},
+ {"dir":"library/legal","files":[
+  {"file":
+   "cookies.md",
+   "hash":"6dc1566a67",
+   "tags":[
+   "site","cookies","cookie","legal","name","page","sets","asks"
+  ],"sections":[
+   [1,1,"Legal page: standard cookies page"]
+  ]},
+  {"file":
+   "index.md",
+   "hash":"93c08e18a8",
+   "tags":[
+   "pages","cookies","privacy","terms","build","client","legal","site"
+  ],"sections":[
+   [1,1,"Standard legal pages"]
+  ]},
+  {"file":
+   "privacy.md",
+   "hash":"4e434c45db",
+   "tags":[
+   "site","page","contact","e-mail","keep","legal","business","delete"
+  ],"sections":[
+   [1,1,"Legal page: standard privacy page"]
+  ]},
+  {"file":
+   "terms.md",
+   "hash":"d8b2ae9b6e",
+   "tags":[
+   "site","terms","legal","page","business","address","change","client"
+  ],"sections":[
+   [1,1,"Legal page: standard terms of use page"]
   ]}
  ]},
  {"dir":"library/m13","files":[
