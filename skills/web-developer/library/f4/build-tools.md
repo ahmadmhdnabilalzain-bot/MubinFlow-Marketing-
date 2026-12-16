@@ -66,6 +66,11 @@ from "Dependencies"; size from "Bundle size"; the choice from "Choosing".
   with every feature.
 - Trap: a plain install in CI quietly updates the lock and builds
   something nobody reviewed. Use the clean install.
+- Rule: every added package gets one line in the build note: why it
+  is needed, its installed size, its licence, the date of its last
+  release, and what it replaces. No reason, no package. Check the
+  licence is permissive for paid client work (see
+  [licence traps](../craft/licence-traps.md)). [judgment]
 - Trap: a "left-pad" style tiny dependency for a one-line job. Each
   dependency is code you ship and patch. Prefer the platform feature
   (`fetch`, `structuredClone`, `Intl`) first. [judgment]

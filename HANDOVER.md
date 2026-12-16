@@ -38,8 +38,34 @@ Then do section B at once. Do not ask the owner anything these answer.
     WebCodecs scroll video, licence traps, Arabic fonts).
 - The owner's verdict on the 14 Dec home (`site-v2/`): 3 out of 10.
   Not a page that makes a visitor think the agency is highly capable.
+- 16 Dec (LEDGER 4jn): the owner's website designer manual was
+  audited rule by rule against the web packs (about 2,000 rows) and
+  its missing rules written in, in the packs' own words and sourced:
+  discovery sheet and per-page record, section modules, page shell
+  and footer, SVG, file upload, front-end security, account screens,
+  payment states, accessibility testing mix, token layers, budgets,
+  web-side SEO, QA steps and the qa-report fields, five pass or fail
+  gates before the reviewer's score, the six-dimension gate, the
+  currentness rule. The recorded rules won every conflict (never
+  list, UAE only, no people in tests, 0 to 4 score). The manual is
+  not in the repository. Six outside repositories were vetted:
+  nothing installed; their licence traps are in
+  `library/craft/licence-traps.md`.
 - Nothing GPU-side has ever run: the Runpod endpoint does not exist
-  yet. The owner creates it (section C).
+  yet. The owner creates it (section C). 16 Dec: Runpod's GraphQL
+  API (`api.runpod.io`) answers through the session proxy; it shows
+  the 60 GB volume in EU-RO-1 and no endpoint. The lead reads the new
+  endpoint's id and settings there; no one copies it by hand. The
+  browser cannot be driven from the cloud session.
+- 16 Dec: no console needed. `.github/workflows/gpu-studio-image.yml`
+  builds `engines/gpu-studio/Dockerfile` to the public image
+  `ghcr.io/ahmadmhdnabilalzain-bot/mf-gpu-studio` (tag: commit sha).
+  The lead made the template and the Queue endpoint `gpu-studio`
+  through the GraphQL API (AMPERE_24 and ADA_24, the EU-RO-1 volume,
+  workers 0 to 1, timeout 3600 s, `STUDIO_ALLOW_SETUP=1` on the
+  template). Its id is `sehrgcyc3oa5bx` (an id, not a secret). Jobs
+  go to `api.runpod.ai`, which needs its own key in the secure form;
+  after setup, drop the variable and set the timeout to 600 s.
 
 ### B. First task: the site build (start it now)
 
@@ -76,6 +102,18 @@ Then do section B at once. Do not ask the owner anything these answer.
    (4it): name what the critique and the owner saw missing, fix the
    pack through worker units, and build again fresh.
 
+### B2. Next after site-v3: the client's website journey (4jq)
+
+Map 4jq's steps onto what exists (intake, site reader,
+`assessment-website`, `agency-recommendation`, `review-decision`,
+`creative-direction`, pay-stripe and pay-telr, `site-deploy`), then
+build the gaps as worker units: theme and palette choice, layout
+choice (both as AI picture mockups, 4jr), the pre-build question
+list, senior sign-off of the
+proposal, the payment gate before the build, the post-build review
+and the hosting step. Turn on the `website` service in
+`org/services.json` only once those pass.
+
 ### C. The Runpod endpoint (the owner does this on the laptop)
 
 Read on 15 Dec against Runpod's "Deploy workers from GitHub" page.
@@ -107,8 +145,11 @@ Read on 15 Dec against Runpod's "Deploy workers from GitHub" page.
 
 ### D. Owner decisions open
 
-- 4jm: the picture budget for site-v3 (GPT Image 2.6 and Nano Banana
-  3, paid per picture). Until set, the brief caps it at 25 pictures.
+- None. 4jm settled on 16 Dec: at most 25 paid pictures for site-v3.
+  4jp: the site-v3 worker first stops at `site-v3/CONCEPT.md`;
+  take it to the owner, nothing is built until they approve.
+  4jo: the site-v3 worker pauses at `site-v3/PICTURES.md`; take the
+  plan to the owner and order nothing until they approve it.
 
 ### E. Open items (nothing discussed is dropped; newest first)
 

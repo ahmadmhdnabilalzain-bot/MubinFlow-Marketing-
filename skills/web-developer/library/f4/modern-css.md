@@ -14,7 +14,7 @@ motion catalogue and [motion design](../../frameworks/motion-design.md)).
 Map: cascade layers from "Layers"; container queries from
 "Container queries"; subgrid from "Subgrid"; :has from "The :has
 selector"; nesting from "Nesting"; anchors from "Anchor positioning";
-the choice from "Choosing".
+scoping from "Scoping and component styles"; the choice from "Choosing".
 
 ## Layers: end specificity wars
 
@@ -146,6 +146,17 @@ the choice from "Choosing".
 - Anchor positioning: fits menus and tooltips in a new build with a
   fallback. Misfit: a site that must work in the oldest iPhone
   Safari the analytics show, without a tested fallback.
+
+## Scoping and component styles
+
+- One primary approach per build (layers with plain CSS, CSS Modules,
+  or utilities). Scoped styles (CSS Modules, framework component
+  styles) end name clashes; layers end specificity fights. [S45713]
+  [S45714]
+- Library or headless components are restyled with the project's
+  tokens inside the components layer. See
+  [React and Next.js](react-and-nextjs.md), "Styling and component
+  libraries".
 
 ## Quality gate
 

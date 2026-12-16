@@ -753,3 +753,24 @@
 - tier: P
 - supports: title plain text up to 150 characters; description up to 5000
   characters
+
+## S45450
+- title: Idempotent requests
+- publisher: Stripe API Reference
+- url: https://docs.stripe.com/api/idempotent_requests
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: an idempotency key lets a retried POST return the first
+  result without a second charge; keys up to 255 characters, removed
+  after 24 hours on API v1
+
+## S45451
+- title: Receive Stripe events in your webhook endpoint
+- publisher: Stripe documentation
+- url: https://docs.stripe.com/webhooks
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: webhooks deliver asynchronous events such as a bank
+  confirming a payment, a dispute or a recurring payment succeeding

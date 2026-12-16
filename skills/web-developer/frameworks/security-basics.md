@@ -4,6 +4,11 @@ Use when launching a site, handling form data, storing keys or
 installing add-ons. For form abuse see [form spam](form-spam-controls.md);
 for installing add-ons see [vet a plugin](../playbooks/vet-app-or-plugin.md).
 
+Map: headers from "Headers to send"; cookies from "Cookies"; scripts
+from "Third-party scripts"; forms from "Forms and data"; script code
+from "Front-end code"; the review floor from "OWASP Top 10 as a
+floor".
+
 Verified: 2026-12-06. Header values re-read 2026-12-14 on MDN and
 hstspreload.org [S20650][S20651][S20652][S20653][S20654].
 
@@ -86,6 +91,49 @@ platforms are outside your control. [S126]
 5. Never put a secret in front-end code, a theme file in a public
    repo, or a tag-manager variable. Secrets live in the host's
    environment settings or the password manager the agency uses.
+
+## Front-end code
+
+Treat as untrusted: form input, API output, URL parameters, browser
+storage, hidden fields, cached responses and every third-party
+script's data. [S45701]
+
+- Never set `innerHTML` (or `dangerouslySetInnerHTML`) from untrusted
+  text. Insert text with `textContent`; if user HTML is truly needed,
+  pass it through a vetted sanitiser such as DOMPurify first.
+  `textContent` does not protect attributes, event handlers or URLs.
+  [S45701]
+- Trusted Types makes the browser refuse a raw string at an HTML,
+  script or script-URL sink, so unsafe writes fail loudly; add it
+  through CSP once the code runs clean. [S45704]
+- `postMessage`: name a specific target origin, never `*`, when the
+  message holds private data. In a `message` listener, check
+  `event.origin` against an exact list and the shape of the data
+  before acting. [S45703]
+- Authorisation and business rules live on the server; client checks
+  are display only.
+- Do not keep tokens or personal data in `localStorage` (see
+  [auth](../library/f4/auth.md)); do not log secrets to the console.
+- Upload and download handling: see
+  [file upload](../library/f4/file-upload.md).
+
+## OWASP Top 10 as a floor
+
+Re-read the current list before a review; at 2026-12-16 it is the 2025
+edition (A01 Broken Access Control to A10 Mishandling of Exceptional
+Conditions). [S45702] It is a floor, not an audit: a clean pass does
+not make a site secure. Where each item is handled: access
+control in [databases](../library/f4/serverless-and-databases.md)
+(row-level security); misconfiguration in "Headers to send" above;
+supply chain in "Third-party scripts" and the build's lockfile;
+injection in "Front-end code"; authentication in
+[auth](../library/f4/auth.md); logging and alerting: record failed
+logins and webhook signature failures and alert on a burst (see
+[monitor and maintain](../playbooks/monitor-and-maintain.md)). [judgment]
+
+Deeper penetration or scanner work is outside the web developer:
+record the residual risk as UNVERIFIED in the QA report and hand it
+to the operations-manager.
 
 ## WordPress and shop hygiene
 

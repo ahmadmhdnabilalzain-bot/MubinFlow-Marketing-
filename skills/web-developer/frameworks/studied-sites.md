@@ -9,6 +9,11 @@ separate the top from the average. Reach them through
 [taste](../../taste/SKILL.md). This file is the map from a client or
 a decision to the files worth opening.
 
+Map: how to read a study, 20; by kind of client, 32; UAE and Arabic,
+69; the ten patterns, 89; worked example, 131; by decision (hero,
+navigation, responsive, accessibility), 145; technique, 194;
+choosing, 202.
+
 The designs belong to their makers. Take the judgement and the
 technique; never a composition, artwork, film, model or wording.
 
@@ -136,6 +141,55 @@ the image family is the clinic's own rooms and hands at work
 with equal buttons (pattern 10). Left alone: 3D (no job here) and
 any loader. Treatment claims and before-and-after pictures go to the
 account-manager first ([compliance](../../compliance/SKILL.md)).
+
+## Find a study by decision
+
+Cross-reference, by the decision in front of you. Each file is in the
+[websites index](../../taste/library/websites/index.md); open it
+before leaning on it.
+
+**By hero treatment**
+- Price or next step on the first screen: `kohen-avocats.md`.
+- No hero text, a field of objects: `chef-masa.md`.
+- Hero inside one frame (arch, window): `factura.md`, `nether.md`.
+- A live sample of the work as the hero: `arcord.md`; a diagram:
+  `rasa-mantle.md`; a live room: `cat-labs.md`.
+- Honest real scene, not a show home: `made-good.md`.
+- Headline in the first paint, never words-late: `motive-one.md`.
+- Weak version, a slider of smiling doctors: `gulf-mediclinic.md`.
+
+**By navigation**
+- One action fixed in the header on every screen: `breakpoint-club.md`,
+  `gulf-dmcc.md`, `gulf-mashreq-neo.md`; WhatsApp there: `gulf-emaar.md`.
+- Three or four words only: `likuid-studio.md`, `kvart-cafe.md`.
+- The objection answered in the header: `m-mode.md`.
+- A count beside a nav word: `varazdin-novogradnja.md`.
+- Nav hidden until scroll: `factura.md`; two small tiles: `chef-masa.md`.
+- Weak version, a mega menu of forty departments:
+  `gulf-mediclinic.md`. Rules: master guide G48, and
+  [ux architecture](../playbooks/ux-architecture.md).
+
+**By responsive solution**
+- Crop to a telling detail, not a smaller whole: `estheet.md`.
+- Eight across becomes two across: `chef-masa.md`.
+- A different hero for the phone: `made-good.md`, `atlas-motion.md`.
+- Call, WhatsApp and appointment in one fixed bar: `gulf-ccad.md`.
+- A phone first screen that drew only the header: `motive-one.md`.
+- Method: [eight widths](../playbooks/eight-widths.md) and
+  [responsive layout](responsive-layout.md).
+
+**By accessibility lesson**
+- Colour pairs that fail contrast: `content-software.md`.
+- A consent bar covering the top third of the phone hero, with no
+  refusal: `gulf-aldar.md`; one over hero text: `motive-one.md`.
+- Number kept left-to-right inside an Arabic bar: `gulf-ccad.md`;
+  mirrored layout with an English button left behind: `gulf-aldar.md`.
+- Tables designed with the hero's care: `nova-pharmaceuticals.md`.
+- Rules: [accessible design](accessible-design.md),
+  [accessibility AA](accessibility-aa.md).
+
+Studies were judged from pictures and a scroll film, so a lesson here
+is an observation, not a measured result. [judgment]
 
 ## Technique after judgement
 

@@ -1,5 +1,10 @@
 # Playbook: from a short brief to a finished site
 
+Map: read the brief and discovery sheet, 24; the field and rival
+matrix, 63; default and directions, 99 to 131; material sheet and
+moodboard, 132; hero, 148; spec format, 156; render and filter, 184
+to 199; show and hand over, 200; failure modes, 257.
+
 **Trigger**: a client buys "Website Design & Build" on its own, or an
 approved estimate arrives for a site. The client picks colours and
 writes a short brief; the agent and the team do the rest.
@@ -30,6 +35,31 @@ unclear. Nothing paid starts before the spec is complete
 Never invent what is missing. Proof, prices, names and photographs
 are supplied or left out.
 
+**Discovery sheet.** Fill what the client can supply; mark the rest
+unknown, never guessed.
+
+- Business: legal name against brand name, sector, what is sold,
+  revenue model, markets, differentiators, proof points, existing
+  brand assets and analytics, who approves and in what order.
+- Five questions to answer in writing: why choose this business over
+  the alternatives; what proof the visitor needs before the action;
+  which question most often delays the decision; which information
+  must show at once; what the next most valuable action is.
+- Audience, per segment: context of use, the job, knowledge level,
+  objections, trust needs, how the decision is made, access needs,
+  devices, language. Build profiles from supplied evidence (analytics,
+  enquiries, the client's own notes). A persona with no evidence is
+  labelled "working hypothesis" and carries the way to check it: the
+  analytics report, the client's enquiry log, or a blind task run
+  ([user research](user-research-and-usability.md)). [judgment]
+- Technical: stack, host, domain, integrations, analytics, sign-in,
+  accessibility and security needs. Inspect an existing repository only
+  when the host gives access; take its status, lock file and a
+  baseline before any change, and overwrite nothing working.
+
+Done when you can say who the site is for, what it must do and how
+success is judged. [judgment]
+
 ## 2. Read the field
 
 Open three to five studied pieces of the client's kind and two of a
@@ -37,6 +67,29 @@ different kind, then look at the client's two nearest rivals with the
 capture tool. Write one paragraph: what this category's sites all do.
 That paragraph is the benchmark the taste pack asks for
 ([taste](../../taste/SKILL.md)).
+
+Look at three kinds of rival: direct (same offer), indirect (another
+way to solve the same need) and aspirational (a better site in any
+field). A rival's design is not its effectiveness: a popular site can
+have usability faults, so copy no pattern for its fame. [judgment]
+
+Record each rival as one row of a matrix, with notes marked evidence
+or assumption:
+
+- Positioning, page types, navigation, hero, content depth, how the
+  offer is explained, pricing openness, proof, conversion steps.
+- Phone experience, visual identity, motion, accessibility and
+  performance observations (`site_check`), technical stack if visible.
+- What works, what fails, the principle worth taking, what must not
+  be copied.
+
+Close it with three lists: conventions the buyer expects (keep),
+clichés (avoid), and the gap this client can own. Add technical
+standards and content needs to the field read: languages, forms,
+integrations, media, who writes what. For the look, also name
+non-web sources: editorial print, film, packaging, architecture and
+physical spaces. See [brand design references](
+../frameworks/brand-design-references.md) for the record per source.
 
 Done when you can finish the sentence "every site in this field
 opens with...". For a clinic it is a smiling stock face and a
@@ -84,6 +137,14 @@ the colour tokens from the client's colours
 ([OKLCH tokens](../frameworks/colour-tokens-oklch.md)) and get one
 approval. Arabic type is chosen here, in the same pass.
 
+Before the hero, collect six to ten captured references and the media
+sheet into a moodboard
+([brand design references](../frameworks/brand-design-references.md)).
+It is judged against the never list and taste defaults, never copied.
+The sheet also names: the signature visual moment, composition and
+grid, how it adapts at phone width, its performance limits and the
+anti-patterns it avoids.
+
 ## 6. Build the hero alone and review it cold
 
 Before any other section exists:
@@ -100,6 +161,15 @@ or sales site: 3D scene plus scroll choreography; restraint only for
 content-heavy, form-heavy or very-low-budget pages, reason written), media
 list, budgets, host plan, integrations, tracking basics. The
 creative-director and the client approve it.
+
+The spec uses this output format, in this order: confirmed facts;
+assumptions; unknowns, each with an owner and a date; objective;
+audience; conversion goal; pages and their jobs; requirements
+(languages, integrations, content, technical); constraints (budget,
+deadline, host, brand rules); success metrics with a baseline where
+one exists; risks with a mitigation. Claims that need the client's
+proof are listed apart and stay off the page until supplied. A fact
+without a source is an assumption.
 
 Build on staging, closed to search and behind a password, a section
 at a time. Each new section is cut from the same materials and has

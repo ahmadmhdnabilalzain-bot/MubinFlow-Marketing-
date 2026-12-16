@@ -15,6 +15,8 @@ written budget and a rung to fall to.
 Verified: 2026-12-14
 
 - Reading a trace comes first; the frame budget follows it.
+- A page that is slow after load, not during scroll: "Runtime
+  hygiene".
 - A budget and fallback ladder for a heavy visual: from "Heavy visual".
 - A slow tap rather than a slow scroll: [vendor control](
   ../playbooks/vendor-control-slow-interaction.md).
@@ -132,6 +134,37 @@ and the weights in [frontend feasibility](frontend-feasibility.md).
    sell the same idea, the scene must earn its extra weeks.
 5. **Record the rung each visitor got** as an event, so the field
    shows how many saw the scene [judgment].
+
+## Runtime hygiene
+
+Use when a page stays slow after loading, or a long session gets
+heavier. Motion-side clean-up is in [motion design](motion-design.md);
+this list is the page-side half. Each line is a check, then a fix.
+
+- **Observers, listeners, timers**: every `IntersectionObserver`,
+  `ResizeObserver`, event listener and interval opened when a component
+  mounts is closed when it leaves (`disconnect`, `removeEventListener`,
+  `clearInterval`). Check: leave and re-enter a route ten times; the
+  listener count in DevTools must not climb. [judgment]
+- **Re-renders**: a component that redraws on every scroll or input
+  gets memoised or its state split so only the changed part redraws.
+  Check: the profiler shows the component once per change. [judgment]
+- **DOM size**: more nodes slow style, layout and paint after every
+  change. [S45900] Keep the tree small around an interaction;
+  virtualise long lists; use `content-visibility` below the fold.
+  Measure first; no fixed node count is official. [judgment]
+- **Concurrent effects**: write the cap in the build file (for
+  example two animated layers in view at once) and test at the cap.
+  [judgment]
+- **Filters**: animated `filter` and `backdrop-filter` only on small
+  surfaces; on a full-width block they repaint every frame.
+- **Compositor layers**: each layer costs memory. Set `will-change`
+  only while the animation runs, then remove it. A trace showing
+  compositing as the widest block means too many layers.
+- **Load order**: what blocks the first paint is learnt from the
+  critical path: bytes, DOM, CSSOM, render tree, layout, paint. CSS
+  blocks rendering; defer what the first screen does not need and
+  lazy-load the rest. [S45900][S45901]
 
 ## Failure modes
 

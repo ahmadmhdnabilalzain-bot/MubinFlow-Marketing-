@@ -8221,3 +8221,881 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - retrieved: 2026-12-15
 - tier: P
 - supports: OFL 1.1; described as a Persian and Arabic font; wght 100 to 900
+## S45100
+- title: Tree Testing: Evaluate Menu Labels and Categories
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/tree-testing/
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: S
+- supports: a tree test needs only the text tree and the tasks, no layout
+
+## S45200
+- title: font-variant-numeric
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-variant-numeric
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: tabular-nums, lining-nums and other numeric variants; used
+  only where the font provides the OpenType feature
+
+## S45201
+- title: font-variant-ligatures
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-variant-ligatures
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: none disables all ligatures and contextual forms, even
+  common ones
+
+## S45400
+- title: Understanding Success Criterion 4.1.3: Status Messages
+- publisher: W3C Web Accessibility Initiative
+- url: https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: status messages (success, waiting, progress, errors) are
+  exposed by role or properties so assistive technology announces them
+  without focus
+
+## S45401
+- title: details: the disclosure element
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: details and summary give a native disclosure widget; a
+  shared name attribute makes an accordion with one open at a time
+## S45700
+- title: OWASP File Upload Cheat Sheet
+- publisher: OWASP Cheat Sheet Series
+- url: https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: allowlisted extensions; Content-Type and signature checks not
+  enough alone; generated filenames; size limits; storage off the webroot;
+  antivirus or CDR; least-privilege permissions
+## S45701
+- title: Web Frontend Security Cheat Sheet
+- publisher: OWASP Cheat Sheet Series
+- url: https://cheatsheetseries.owasp.org/cheatsheets/Web_Frontend_Security_Cheat_Sheet.html
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: all data untrusted; innerHTML risk; textContent for text;
+  DOMPurify for user HTML
+## S45702
+- title: OWASP Top 10:2025
+- publisher: OWASP
+- url: https://top10.owasp.org/2025/
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: the 2025 list A01 to A10 is the current edition
+## S45703
+- title: Window: postMessage() method
+- publisher: MDN
+- url: https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: always give a specific targetOrigin, not *
+## S45704
+- title: Trusted Types API
+- publisher: MDN
+- url: https://developer.mozilla.org/en-US/docs/Web/API/Trusted_Types_API
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: injection sinks: HTML, JavaScript and script URL sinks; policy-
+  based guard against DOM XSS
+## S45705
+- title: accept attribute (input type file)
+- publisher: MDN
+- url: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/accept
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: accept lists file types the input should offer; a type hint
+## S45706
+- title: Metadata and OG images
+- publisher: Next.js documentation
+- url: https://nextjs.org/docs/app/getting-started/metadata-and-og-images
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: metadata object, generateMetadata, opengraph-image files,
+  ImageResponse with custom fonts, streaming metadata off for bots
+## S45707
+- title: Image Optimization
+- publisher: Next.js documentation
+- url: https://nextjs.org/docs/app/getting-started/images
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: next/image sizing, layout-shift prevention, remote patterns
+  allowlist
+## S45708
+- title: Font Optimization
+- publisher: Next.js documentation
+- url: https://nextjs.org/docs/app/getting-started/fonts
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: next/font self-hosts fonts, no layout shift, variable fonts advised
+## S45709
+- title: loading.js
+- publisher: Next.js documentation
+- url: https://nextjs.org/docs/app/api-reference/file-conventions/loading
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: loading file wraps the page in Suspense; layout runtime data is
+  not covered
+## S45710
+- title: Error Handling
+- publisher: Next.js documentation
+- url: https://nextjs.org/docs/app/getting-started/error-handling
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: expected errors as return values; error boundaries for uncaught
+  exceptions; not-found
+## S45711
+- title: Server islands
+- publisher: Astro documentation
+- url: https://docs.astro.build/en/guides/server-islands/
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: server:defer, fallback content, serialisable props, adapter needed
+## S45712
+- title: Images
+- publisher: Astro documentation
+- url: https://docs.astro.build/en/guides/images/
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: Image and Picture components; src images processed; remote sources
+  need authorisation
+## S45713
+- title: CSS (Next.js)
+- publisher: Next.js documentation
+- url: https://nextjs.org/docs/app/getting-started/css
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: CSS Modules scope class names; Tailwind; CSS-in-JS guide
+## S45714
+- title: Styling (Astro)
+- publisher: Astro documentation
+- url: https://docs.astro.build/en/guides/styling/
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: style rules scoped by default; low-specificity selectors safe
+## S45715
+- title: Architecture Decision Records
+- publisher: adr.github.io
+- url: https://adr.github.io/
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: an architectural decision is a justified design choice; ADR
+  capture practice
+## S45716
+- title: Baseline
+- publisher: web.dev
+- url: https://web.dev/baseline
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: Baseline states which web features are ready to use across browsers
+## S45800
+- title: The Open Graph protocol
+- publisher: ogp.me
+- url: https://ogp.me/
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: required properties og:title, og:type, og:image, og:url as
+  meta tags in the page head
+## S45900
+- title: Critical rendering path
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/Critical_rendering_path
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: order of DOM, CSSOM, render tree, layout, paint; CSS is render
+  blocking; more nodes slow later steps Verbatim: "Measure first. Optimize as
+  needed."
+## S45901
+- title: Lazy loading
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/Lazy_loading
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: lazy loading shortens the critical rendering path; code splitting;
+  loading attribute on img, iframe, video, audio; CSS and fonts are blocking by
+  default
+## S45902
+- title: Google Search Essentials
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/essentials
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: technical requirements, spam policies, key best practices; meeting
+  them does not mean Google will crawl, index or serve a page; helpful people-
+  first content; crawlable links
+## S45903
+- title: SEO Starter Guide: The Basics
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/fundamentals/seo-starter-guide
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: Verbatim: "There are no secrets here that'll automatically rank your
+  site first in Google"; changes can take hours to months; descriptive URLs and
+  link text; title links
+## S45904
+- title: Breadcrumb structured data (BreadcrumbList)
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/structured-data/breadcrumb?hl=en
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: a breadcrumb trail shows a page's position in the site hierarchy;
+  BreadcrumbList items carry a position
+## S45905
+- title: Spam policies for Google web search
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/essentials/spam-policies
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: doorway abuse: pages made to rank for similar queries that lead to
+  less useful intermediate pages
+
+## S45907
+- title: Creating helpful, reliable, people-first content
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/fundamentals/creating-helpful-content
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: original information or analysis; avoid copying or rewriting other
+  sources without added value; people-first, not for rankings
+## S45908
+- title: Influence your title links in search results
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/title-link
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: title element is a source of the title link; descriptive, unique
+  titles
+## S45909
+- title: URL structure best practices
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/url-structure
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: use descriptive URLs: readable words rather than long ID numbers
+## S45600
+- title: Deque study: automated testing finds 57 percent of issues
+- publisher: Deque Systems
+- url: https://www.deque.com/blog/automated-testing-study-identifies-57-percent-of-digital-accessibility-issues/
+- published: 2021-03-10
+- retrieved: 2026-12-16
+- tier: S
+- supports: vendor study of axe-core results: 57 percent of issues by volume
+  found automatically in over 2,000 audits; the rest need manual checks
+## S45601
+- title: Understanding SC 1.2.2: Captions (Prerecorded)
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/captions-prerecorded.html
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: synchronised captions for prerecorded audio in video; include
+  speakers and non-speech sound
+## S45602
+- title: Understanding SC 1.2.1: Audio-only and Video-only (Prerecorded)
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/audio-only-and-video-only-prerecorded.html
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: text alternative for audio-only; alternative or audio track for
+  video-only
+## S45603
+- title: Understanding SC 1.2.5: Audio Description (Prerecorded)
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/audio-description-prerecorded.html
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: spoken description of visual content; not needed when the audio
+  carries it
+## S45605
+- title: env() CSS function
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/env
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: safe-area-inset-* keep content out of notches; keyboard-inset-*
+  for the on-screen keyboard
+## S45606
+- title: meta name=viewport
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta/name/viewport
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: viewport-fit=cover needs safe-area insets; interactive-widget sets
+  how the on-screen keyboard resizes
+## S45607
+- title: hover media feature
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/@media/hover
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: hover none means the main input cannot hover conveniently;
+  Baseline since December 2018
+## S45608
+- title: pointer media feature
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/@media/pointer
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: pointer values none, coarse and fine describe the primary pointing
+  device
+## S45609
+- title: Making Content Usable for People with Cognitive Disabilities
+- publisher: W3C
+- url: https://www.w3.org/TR/coga-usable/
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: objectives: help users focus, avoid distraction, do not rely on
+  memory, clear content, avoid timeouts and data loss
+## S45610
+- title: Understanding SC 1.4.4: Resize Text
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: text resizes to 200 percent without loss of content or function
+## S45611
+- title: Understanding SC 1.4.10: Reflow
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/reflow.html
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: 320 CSS px wide equals 1280 px at 400 percent zoom; single column
+  meets it
+## S45612
+- title: Understanding SC 2.1.2: No Keyboard Trap
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/no-keyboard-trap.html
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: focus must leave any component by keyboard; non-standard exit keys
+  must be stated
+## S45613
+- title: Understanding SC 1.4.13: Content on Hover or Focus
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: extra content on hover or focus is dismissible, hoverable and
+  persistent
+## S45614
+- title: Tabs pattern
+- publisher: W3C WAI ARIA Authoring Practices
+- url: https://www.w3.org/WAI/ARIA/apg/patterns/tabs/
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: arrow keys move between tabs; Home and End optional; Space or
+  Enter activates
+## S45615
+- title: Tables tutorial
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/tutorials/tables/
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: th for headers, td for data; scope for direction; caption names
+  the table
+## S45616
+- title: picture element
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/picture
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: picture with source elements selects an image by media condition
+  or type for art direction
+## S45617
+- title: img element
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: loading lazy defers an image; width and height avoid shift, vital
+  for lazy images
+## S45618
+- title: Client-side form validation: constraint validation
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Constraint_validation
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: novalidate switches off interactive validation; setCustomValidity
+  sets own message
+## S45619
+- title: Printing
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries/Printing
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: print style sheet by media attribute or @media print
+## S45620
+- title: dialog element
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: showModal makes the rest of the page inert; focus goes to first
+  focusable or autofocus element
+## S45621
+- title: popover global attribute
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/popover
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: popovers sit in the top layer; auto light-dismisses by click
+  outside or Esc; manual does not
+## S45622
+- title: details element
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: summary label; shared name makes a group where one opens at a time
+## S45623
+- title: mask-image
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/mask-image
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: opaque parts of the mask show, transparent parts hide; mask-mode
+  alpha or luminance
+## S45624
+- title: backdrop-filter
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/backdrop-filter
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: filters pixels behind an element up to the nearest backdrop root;
+  opacity below 1 makes a root
+## S45625
+- title: overflow-wrap
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/overflow-wrap
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: anywhere breaks long strings and counts the break in min-content
+  sizing; break-word does not
+## S45626
+- title: min-width
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/min-width
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: auto on flex and grid items resolves to the min-content size, so
+  long content can overflow
+## S45627
+- title: linear-gradient()
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/gradient/linear-gradient
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: a colour interpolation method such as in oklab sets the colour
+  space of the blend
+## S45628
+- title: mix-blend-mode
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/mix-blend-mode
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: blends an element with the content behind it; values include
+  multiply
+## S45629
+- title: Adding captions and subtitles to HTML video
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Audio_and_video_delivery/Adding_captions_and_subtitles_to_HTML5_video
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: track element with WebVTT files, one per language; captions differ
+  from subtitles
+## S45630
+- title: fetchpriority attribute
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/fetchpriority
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: values high, low, auto; a hint that complements preload
+
+## S45500
+- title: MDN: viewBox attribute
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Attribute/viewBox
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: viewBox sets the coordinate system the content is drawn in; units
+  resolve against it; preserveAspectRatio changes its effect
+
+## S45501
+- title: SVG as an image
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/SVG/Guides/SVG_as_an_image
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: in image contexts (img, CSS background) JavaScript is disabled and
+  external resources are not loaded; not so for iframe, object, embed or
+  direct view
+
+## S45502
+- title: MDN: SVG title element
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/title
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: title gives the accessible name; reference visible text with aria-
+  labelledby where it exists; title first child
+
+## S45503
+- title: SVGO: preset-default
+- publisher: SVGO
+- url: https://svgo.dev/docs/preset-default/
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: default plugin preset; plugins can be disabled with overrides in the
+  config
+
+## S45504
+- title: MDN: stroke-dasharray
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/stroke-dasharray
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: alternating dash and gap lengths; an odd count is repeated
+
+## S45505
+- title: MDN: pathLength attribute
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Attribute/pathLength
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: pathLength sets a total length in user units so dash values can be
+  written against it
+
+## S45506
+- title: MDN: mask element
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/mask
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: mask-type alpha or luminance; default luminance
+
+## S45507
+- title: MDN: use element
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/use
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: use references and draws another element again
+
+## S45508
+- title: MDN: symbol element
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/symbol
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: symbol defines reusable graphics with its own viewBox, drawn through
+  use
+
+## S45509
+- title: MDN: d CSS property
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/d
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: the path data can be set and animated from CSS with path()
+
+## S45510
+- title: MDN: filter CSS property
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/filter
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: filter functions such as blur() and drop-shadow() apply graphical
+  effects to an element
+
+## S45511
+- title: Cross Site Scripting Prevention Cheat Sheet
+- publisher: OWASP
+- url: https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: untrusted markup needs a maintained sanitiser, not hand-written
+  filtering; prefer APIs that treat data as text
+
+## S45512
+- title: MDN: Window.devicePixelRatio
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/API/Window/devicePixelRatio
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: a canvas looks blurry on high-density screens unless sized with
+  devicePixelRatio
+
+## S45513
+- title: MDN: Optimizing canvas
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Optimizing_canvas
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: avoid scaling images in drawImage; CSS transforms are faster;
+  layered canvases and off-screen rendering
+
+## S45514
+- title: MDN: webglcontextrestored event
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/webglcontextrestored_event
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: after restore, textures and buffers made before the loss are invalid
+  and must be recreated
+
+## S45515
+- title: three.js docs: AnimationMixer
+- publisher: three.js
+- url: https://threejs.org/docs/pages/AnimationMixer.html
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: mixer plays clips through clipAction, advances with update(deltaTime
+  in seconds), frees with uncacheClip and uncacheAction
+
+## S45516
+- title: Understanding SC 1.2.2 Captions (Prerecorded)
+- publisher: W3C
+- url: https://www.w3.org/WAI/WCAG22/Understanding/captions-prerecorded.html
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: captions are required for prerecorded audio in synchronised media
+
+## S45517
+- title: Understanding SC 1.4.2 Audio Control
+- publisher: W3C
+- url: https://www.w3.org/WAI/WCAG22/Understanding/audio-control.html
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: audio that plays automatically for more than 3 seconds needs a
+  pause, stop or independent volume control
+
+## S45518
+- title: Understanding SC 1.2.1 Audio-only and Video-only (Prerecorded)
+- publisher: W3C
+- url: https://www.w3.org/WAI/WCAG22/Understanding/audio-only-and-video-only-prerecorded.html
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: audio-only and video-only content needs an equivalent alternative
+  such as a transcript
+
+## S45519
+- title: MDN: Save-Data header
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Save-Data
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: Save-Data: on signals a reduced-data preference
+
+## S45520
+- title: MDN: video element
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/video
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: poster, width and height, track for captions; autoplay with sound is
+  blocked
+
+## S45521
+- title: MDN: addEventListener
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: a signal option removes the listener when its AbortController aborts
+
+## S46100
+- title: HTTP request methods
+- publisher: MDN
+- url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: safe, idempotent and cacheable table: GET yes, yes, yes; PUT
+  and DELETE idempotent; POST none, cacheable only with freshness
+
+## S46101
+- title: HTTP response status codes
+- publisher: MDN
+- url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: status classes 1xx to 5xx; 429 with Retry-After
+
+## S46102
+- title: Cross-Origin Resource Sharing (CORS)
+- publisher: MDN
+- url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: servers opt in with Access-Control-Allow-Origin; preflight
+  OPTIONS for methods other than GET or form-type POST
+
+## S46103
+- title: History API
+- publisher: MDN
+- url: https://developer.mozilla.org/en-US/docs/Web/API/History_API
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: pushState, replaceState and the popstate event
+
+## S46104
+- title: IntersectionObserver
+- publisher: MDN
+- url: https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: callback fires when visibility crosses a threshold; default
+  threshold 0; rootMargin; unobserve and disconnect
+
+## S46105
+- title: Pagination (GraphQL)
+- publisher: graphql.org
+- url: https://graphql.org/learn/pagination/
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: cursor-based connections are the most powerful model; cursors
+  opaque; edges hold cursor and node
+
+## S46107
+- title: open-design, craft rulebooks (anti-ai-slop, rtl-and-bidi,
+  animation-discipline)
+- publisher: nexu-io (GitHub; Apache-2.0)
+- url: https://github.com/nexu-io/open-design
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: craft lessons restated in our own words, no text copied: default
+  indigo accents and two-stop hero gradients as tells; force dir ltr on
+  email, URL, phone, IBAN and card fields, dir auto on free text; motion
+  earns its place by reorientation
+
+## S46108
+- title: Webstudio README, licence section
+- publisher: webstudio-is (GitHub)
+- url: https://github.com/webstudio-is/webstudio
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: core under AGPL-3.0-or-later; sdk-components-animation is
+  proprietary under its own EULA
+
+## S46109
+- title: Plasmic README, licence section
+- publisher: plasmicapp (GitHub)
+- url: https://github.com/plasmicapp/plasmic
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: outside platform/ MIT; platform/ AGPL-3.0
+
+## S46110
+- title: Monkeytype LICENSE
+- publisher: monkeytypegame (GitHub)
+- url: https://github.com/monkeytypegame/monkeytype
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: GNU GPL version 3
+
+## S46111
+- title: Licensing a repository
+- publisher: GitHub Docs
+- url: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: without a licence the default copyright applies: no one may
+  reproduce, distribute or make derivative works

@@ -160,6 +160,10 @@ description, so the label carries the sentence. [S602]
   render in the same system the page uses; never scramble Arabic.
 - Kinetic type that follows scroll needs a reduced-motion state that
   shows the finished line. [S634]
+- Text morphing (one word becoming another, letter by letter) is for
+  short Latin words only: the full string sits in `aria-label`, the
+  finished text shows under reduced motion, nothing shifts the layout,
+  and an Arabic word swaps by cross-fade, never by letter. [judgment]
 - Two scripts in one heading (a brand name in Latin inside Arabic):
   split by word, test the line, and set `dir="auto"` on the span with
   the Latin word. Mixed lines are where the bidi order breaks.

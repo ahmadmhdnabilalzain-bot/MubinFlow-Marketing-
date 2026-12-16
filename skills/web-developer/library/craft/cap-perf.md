@@ -139,6 +139,31 @@ time: a lost context cannot be reused.
   false`), colour sRGB. Wrong flags cost an afternoon [S39440].
 - Transcoder served from `/basis/`, not a CDN.
 
+## Canvas lifecycle, context loss, alternative
+
+- Size the drawing buffer as CSS size times `devicePixelRatio`, capped
+  at 2 on phones, and set the CSS size separately; otherwise the
+  canvas is blurry on dense screens. [S45512][judgment]
+- Resize with a `ResizeObserver` on the canvas parent, not
+  `window.resize`; rebuild the buffer and the camera aspect once per
+  change. [judgment]
+- Do not scale a bitmap on every frame: scale with CSS transforms
+  where you can, and draw layers to separate canvases. [S45513]
+- Move heavy 2D drawing to an `OffscreenCanvas` in a worker when the
+  main thread is busy; a context can be handed over once. [S812][S813]
+- Pause the loop when the canvas is off screen (`IntersectionObserver`)
+  or the tab is hidden; start it again on return. Cleanup: stop the
+  loop, disconnect observers, remove listeners, dispose resources.
+- WebGL context loss: call `preventDefault()` on `webglcontextlost`
+  so the browser may restore it, and stop drawing. On
+  `webglcontextrestored`, textures and buffers are invalid: recreate
+  every resource, then restart. [S818][S45514] If it never returns,
+  show the poster.
+- Accessible alternative: the canvas is `aria-hidden` when it is
+  decoration; when it shows facts, put them in text beside it and give
+  the canvas `role="img"` and a label. Keyboard users never need the
+  canvas to act. [judgment]
+
 ## Phone and reduced motion
 
 Phone: low tier, a 512 px asset set, the baked environment, no

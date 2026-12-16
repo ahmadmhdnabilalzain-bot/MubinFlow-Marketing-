@@ -4,7 +4,12 @@ Use when writing or reviewing the markup and styles of any page you
 build by hand or inside a page builder's custom code. A page builder's
 output is judged by the same checks.
 
-Verified: 2026-12-14 (syntax run in Chromium 2026-12-06)
+Verified: 2026-12-14; additions sourced 2026-12-16 (Chromium 2026-12-06)
+
+Map: "Markup rules" and "Interactive HTML" are the HTML; "Images and
+media markup" and "Forms" the content elements; "Responsive CSS" and
+"Modern CSS that removes workarounds" the styles; "Print", "Choosing",
+page builders and failure modes last.
 
 ## Markup rules
 
@@ -24,6 +29,51 @@ Verified: 2026-12-14 (syntax run in Chromium 2026-12-06)
    block for mobile and desktop (it doubles weight and confuses
    screen readers). Mobile and desktop must carry the same primary
    content. [S142]
+
+## Interactive HTML
+
+- **Dialog**: `<dialog>` opened with `showModal()` for a blocking
+  choice; the rest of the page becomes inert, focus lands on the first
+  focusable or the `autofocus` element, Esc closes, `::backdrop` styles
+  the dimmer. `show()` gives a non-modal dialog. [S45620]
+- **Popover**: the `popover` attribute with a `popovertarget` button for
+  a menu or tip. It sits in the top layer, so no `z-index` or `overflow`
+  clipping; `auto` closes on outside click or Esc, `manual` does not.
+  Use a dialog, not a popover, when focus must be held. [S45621]
+- **Details and summary**: a native disclosure for FAQs; the `summary`
+  is the label and is keyboard operable. Give a group one shared `name`
+  so only one opens. Do not rebuild it with a `div` and script.
+  [S45622]
+- Tables carry `<caption>`, `<th scope>`: see
+  [accessibility AA](accessibility-aa.md). [S45615]
+
+## Images and media markup
+
+- **Art direction**: `<picture>` with `<source media>` serves a
+  different crop to a phone; `srcset` with `sizes` only changes
+  resolution. Always keep the `<img>` with `alt`, `width` and `height`.
+  [S45616]
+- **Loading**: the first-screen hero image gets `loading="eager"` (the
+  default) and `fetchpriority="high"`; everything below the fold gets
+  `loading="lazy"` with `width` and `height` set, or layout shifts.
+  Lazy-loading the hero delays the largest paint. [S45617][S45630][S37]
+- **Video and audio**: `<video controls>` with a `poster`,
+  `preload="metadata"` for non-hero films, and a `<track kind="captions"
+  srclang>` per language; give audio a transcript link. [S45629]
+- A failed image or media file leaves a reserved box and its text
+  alternative, not a collapsed gap. [judgment]
+
+## Forms: native validation
+
+- Attributes (`required`, `type`, `pattern`, `min`, `maxlength`) give a
+  first check, and `novalidate` on the form switches interactive
+  validation off. [S45618]
+- Limits [judgment]: the bubble text comes from the browser, follows the
+  browser's language, not the page's, and cannot be restyled. For an
+  Arabic page, set own text with `setCustomValidity()` per language, or
+  use `novalidate` only when you replace it with inline errors linked by
+  `aria-describedby`. Never drop validation and show nothing.
+- The server validates again; client checks are a courtesy.
 
 ## Responsive CSS
 
@@ -72,11 +122,38 @@ current browsers.
   argument. [S12316] Trap: a `:has()` on a high ancestor such as
   `body` makes the browser re-check on every change; scope it to a
   small container. [judgment]
+- **One scoping approach** per project: layers for order, then one of
+  CSS modules, scoped styles, or a naming rule such as BEM. Mixing two
+  makes specificity wars. [judgment]
+- **`mask-image` and `clip-path`**: crop or fade an element by shape;
+  opaque parts of the mask show, transparent parts hide. Give the same
+  content a rectangular fallback, and never clip text or a focus
+  ring. [S45623]
+- **Gradients**: set the colour space with `in oklch` or `in oklab`
+  (`linear-gradient(in oklab, ...)`) so mid-points stay clean and
+  not grey. [S45627] Banding on large dark fills: add a faint noise
+  layer or a stop or two more [judgment].
+- **Blend modes and `backdrop-filter`**: `mix-blend-mode` mixes with
+  whatever is behind. [S45628] `backdrop-filter` blurs what is behind up
+  to the nearest backdrop root, and a parent with `opacity` below 1
+  makes a new root, so the blur seems to vanish. [S45624] Both cost
+  paint time on phones; one small element each, never a full-screen
+  layer [judgment].
 - **`text-wrap`**: `balance` evens the lines of a heading, `pretty`
   avoids a lone last word, `stable` keeps editable text from
   reflowing; widely available since March 2024 with some parts
   varying. [S12317] Use `balance` on headings only; test Arabic
   headings, since line breaking differs by script. [judgment]
+
+## Print
+
+For pages people print (an offer, a form, a receipt, a price list):
+add `@media print` or `<link media="print">` styles. [S45619] Hide the
+header, banner, chat widget and video; set black text on white with
+the links' addresses shown; avoid breaking a table row or a heading
+from its text across pages (`break-inside: avoid`); remove fixed
+positioning. Done when the browser's print preview reads cleanly on
+A4. [judgment]
 
 ## Choosing
 

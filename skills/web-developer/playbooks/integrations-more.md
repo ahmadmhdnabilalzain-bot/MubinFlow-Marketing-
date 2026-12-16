@@ -4,7 +4,10 @@ Verified: 2026-12-14 (Telr, Tabby, Tamara and WhatsApp Cloud API pages
 read again; S18912 to S18916).
 
 Part two of [integrations](integrations.md); its rules apply to every
-line here. Each entry: what the visitor gets, what the client gives
+line here. Map: gateways and pay later from their headings; WhatsApp,
+booking, CRM, lists and pixels from theirs; maps, search and others
+from "Maps, chat, reviews, search" and "More integrations".
+Each entry: what the visitor gets, what the client gives
 through the secure form, what only the client does, how to test.
 
 ## Payment gateway: Telr first
@@ -129,6 +132,40 @@ event once in preview and debug (see
 - Chat: WhatsApp click to chat first; a chat widget is a heavy script,
   loaded after first interaction.
 - Reviews and search: only on request; the client pays the provider.
+
+## More integrations, one rule set each
+
+Each: what the client owns, where the key lives, the test, the trap.
+All [judgment]; keys follow rule 2 of [integrations](integrations.md).
+
+- **Marketing automation**: client owns the account and the lists. A
+  flow starts only from a consented event; every email has an
+  unsubscribe path. Test: a send to a staff address. Trap: a flow
+  firing for contacts who never opted in.
+- **Maps and geocoding**: client owns the provider account and its
+  billing cap. Look up an address only after a tap or consent. UAE
+  addresses use emirate and area names and often have no street
+  number or PO box: do not require them. Test: Arabic and English
+  addresses. Trap: an uncapped key.
+- **Site search**: use the platform's search under a set page count;
+  hosted search above it, paid by the client. Test Arabic spelling
+  variants (see [headless CMS](../library/f4/headless-cms-modelling.md)).
+  Trap: a search that finds no Arabic page.
+- **Document signing**: link out to the client's signing provider;
+  never store a signature image or the signed file ourselves. Test:
+  one signed sample. Trap: copying a signed PDF to an open folder.
+- **File storage**: private bucket and short-lived signed links (see
+  [file upload](../library/f4/file-upload.md)). Client owns the
+  bucket. Trap: a public bucket for personal documents.
+- **Inventory and ERP**: one source of truth and a named sync
+  direction; hold stock while an order is pending so it is not oversold;
+  receive changes through a webhook with a queue (see
+  [APIs and webhooks](../library/f4/api-and-webhooks.md)). Test: the
+  last unit bought twice at once. Trap: two systems both editing stock.
+- **Social feeds**: a static snapshot refreshed by the build, or an
+  embed that loads only after consent; never a live provider script
+  before consent. Trap: a feed that breaks the page when the provider
+  is slow.
 
 ## Content systems
 

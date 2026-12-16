@@ -3,8 +3,9 @@
 Use when designing menus, headers, tabs, breadcrumbs, cards, lists and
 data tables.
 
-Map: navigation from "Navigation"; cards from "Cards"; lists from
-"Lists"; tables from "Tables".
+Map: navigation from "Navigation"; header, announcement bar, footer,
+search and gallery from "Header, bar and footer"; cards from "Cards";
+lists from "Lists"; tables from "Tables".
 
 Verified: 2026-12-14. Read today: Miller's Law (7 plus or minus 2 as working
 memory, not a design target) [S48], Jakob's Law [S47]; MDN hover media feature
@@ -21,6 +22,12 @@ memory, not a design target) [S48], Jakob's Law [S47]; MDN hover media feature
 - Familiar patterns win: logo at the start edge links home; search and
   cart at the end edge; users expect sites to work like the others
   they know [S47].
+- Familiar against unconventional: keep the convention where the visitor
+  is doing a task (navigation, forms, checkout, search, account) and
+  spend invention on composition, type and motion in the sections that
+  carry the idea. An unconventional control is allowed only if it
+  keeps its name, focus order and keyboard use, and is checked at 320
+  px; if the visitor must learn it, revert it. [judgment]
 - Phone: the menu button 44 px, sheet rows 56 px, the language switch
   inside the sheet and in the footer.
 - Desktop: show the nav links from 1024 px; a sticky header of 64 to 72
@@ -35,6 +42,44 @@ memory, not a design target) [S48], Jakob's Law [S47]; MDN hover media feature
 - Footer: contact, hours, address, legal and language; repeat the main
   action.
 
+## Header, bar and footer
+
+- Announcement bar: one line, one action, one message; a 44 px close
+  button with a name [S5]. Dismiss stores the choice and removes the row
+  with no shift: reserve its height, or collapse without moving the
+  content under it (shift stays under 0.1 CLS [S66]). Never a standing
+  banner. A countdown must be true. [judgment]
+- A bar that rotates messages needs a pause control when it moves for
+  more than 5 seconds [S45302]; no rotation faster than 8 s. [judgment]
+- Header states, named in the build: transparent over a hero, solid
+  after it, compact on scroll. Shrink with a transform, not a height
+  that reflows the page.
+- Scroll behaviour: pick one. Always visible, or hidden on scroll down
+  and shown on scroll up. Test anchors and keyboard focus against it:
+  a focused control must not sit under the header [S9][S81].
+- Utility links (language, account, phone) sit above or beside the main
+  bar, never in it; the account entry sits at the end edge.
+- Account menu: a button that opens a list, `aria-expanded`, Escape
+  closes and returns focus to the button, a click outside closes it.
+- Back to top: only on pages over about four screens; a named button at
+  the end edge, never over an action or the cookie row. [judgment]
+- Search overlay: the combobox pattern. Down Arrow moves into the
+  suggestions, Enter opens one, Escape closes and returns focus [S45300].
+  Announce the result count in a polite live region [S45305].
+- Pagination: 10 to 25 items a page; numbered links in a `nav`, the
+  current one `aria-current="page"` [S45303]; previous and next named.
+- Gallery: thumbnails open a `dialog` ([modals](modals-and-states.md));
+  arrows move, Escape closes, focus returns to the thumbnail; each
+  image keeps its alt text. Swipe is never the only way.
+- Related content: 3 links chosen by topic, never an automatic feed;
+  each says where it leads. [judgment]
+- Footer: contact block first; then groups with headings (company,
+  services, areas, legal); legal list (privacy, terms, cookie choices);
+  the registration line; copyright with the year; the language switch.
+  Social links only for real profiles. A newsletter field only if the
+  list exists. Do not cram: cap about 20 links; the footer is not a
+  sitemap, use a sitemap page for every route. [judgment]
+
 ## Cards
 
 - A card is a link or a container, not both without care: one primary
@@ -42,7 +87,10 @@ memory, not a design target) [S48], Jakob's Law [S47]; MDN hover media feature
 - Content order: image (ratio 4:3 or 1:1), eyebrow, title (18 to 20 px,
   max 2 lines), one line of meta, price or action. Padding 16 px phone,
   24 desktop.
-- Radius 12 px; border 1 px or a soft shadow, not both heavy.
+- Radius 12 px; border 1 px or a soft shadow, not both heavy. On
+  websites the web developer's never list, items D3 and D4, bans
+  rounded cards as the way a page holds content, and the never list
+  wins there; this card pattern stays for apps and admin screens.
 - Consistent heights through the grid, never fixed heights on text.
 - Hover: lift 2 to 4 px or shade the border (fine pointer only [S77]);
   keep it under 200 ms.

@@ -26,6 +26,8 @@ than leave a field empty. Event rows answer the rows of the
 - Staging URL: address.
 - Live URL: address, and whether it is live yet.
 - Build reference: commit or version name, and its date (YYYY-MM-DD).
+- Branch, workspace or theme id the build lives on.
+- Scope: pages in, pages out (and why out).
 - Pages and languages: one line each with `lang` and `dir`.
 
 ## Inputs used
@@ -40,6 +42,14 @@ than leave a field empty. Event rows answer the rows of the
 ## Performance
 - Budget: HTML, CSS, JavaScript, hero, fonts, total, each in KB.
 - Budget: third-party requests, a count.
+- Routes covered and device classes measured.
+- Network profile (name and figures) and lab method.
+- Field-monitoring method, or "Not known:" and when it starts.
+- Exceptions to budget: each with value to the visitor, measured cost
+  and fallback, or "none".
+- Baseline, target and the figure that escalates to the
+  operations-manager.
+- Regression owner: an agent id.
 - Lab LCP in ms, CLS, weight in KB, requests (a count), method, date.
 - Lab interaction: INP or total blocking time, in ms.
 - Main assets: hero format and size in KB; fonts, files and total KB.
@@ -79,6 +89,7 @@ than leave a field empty. Event rows answer the rows of the
 - Canonical and robots.
 - Sitemap: in or out.
 - Schema: types, or "Not applicable:".
+- Social preview: image name and text (title, description).
 
 ## Restore point and rollback
 - Restore point location.
@@ -106,6 +117,8 @@ than leave a field empty. Event rows answer the rows of the
   `quality-reviewer`, verdict fix or accept, fixes made, date
   (YYYY-MM-DD). Premium needs 3 or more rounds: every round but the
   last is fix, the last is accept.
+- Lesson: one line per round (what failed, cause, what to change next
+  build); read at the start of the next build for this client.
 - Not premium: "Not applicable:" and why.
 
 ## Open items

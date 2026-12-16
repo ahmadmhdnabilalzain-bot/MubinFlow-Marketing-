@@ -15,6 +15,7 @@ Weights and Blender are read from the network volume at STUDIO_ROOT
 them there once.
 """
 import base64
+import concurrent.futures
 import fcntl
 import ipaddress
 import os
@@ -147,6 +148,14 @@ def run_blender(job, run=None, put=None):
             "files": files, "log": tail}
 
 
+def _off_loop(fn, *args):
+    """Run fn on a fresh thread that has no asyncio loop. The runpod
+    SDK calls the handler inside its loop, and Playwright's sync API
+    refuses to start there. Exceptions propagate through result()."""
+    with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:
+        return pool.submit(fn, *args).result()
+
+
 def handle(raw, image=run_image, blender=run_blender, ready=check_ready,
            setup=run_setup, film=site_film.run_film):
     """Validate, check ready, run. Errors come back as {"error": ...}.
@@ -156,7 +165,7 @@ def handle(raw, image=run_image, blender=run_blender, ready=check_ready,
         if job["kind"] == "setup":
             return setup()
         if job["kind"] == "site-film":
-            return film(job)
+            return _off_loop(film, job)
         ready()
         return image(job) if job["kind"] == "image" else blender(job)
     except (JobError, site_film.FilmRefused) as e:

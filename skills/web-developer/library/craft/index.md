@@ -138,6 +138,11 @@ then replace every copy string and image slot before building.
   `cap-gpgpu-starter`.
 - [AI UX](cap-aiux.md): read for a streaming assistant, generative UI
   or voice built as a page; starter `cap-aiux-starter`.
+- [glTF animation clips](3d-gltf-animation.md): read when a model's
+  clips play on a page; one mixer, reduced motion, cleanup.
+- [SVG for sites](svg-for-sites.md): read when a page draws, animates,
+  optimises or receives an SVG; viewBox, masks, filters, sprites,
+  draw-on lines, morphing, SVGO, names, sanitising.
 - [Accessible foundations](cap-a11y.md): read when rich visuals must
   still pass axe, keyboard, forced colours and reduced motion (no
   starter).

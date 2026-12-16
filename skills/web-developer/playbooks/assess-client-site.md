@@ -42,7 +42,10 @@ the maker.
    Lab load times from one look are a single sample: write them as
    "one lab look", never as the site's speed. The field data (what
    real visitors had) needs access you do not have. [S5]
-6. **Check the plumbing a visitor never sees.** `lang` and `dir`
+6. **Check the plumbing a visitor never sees.** (If the client later
+   supplies the repository, the take-over steps are in
+   [engineering build](../library/f4/engineering-build-to-handoff.md)
+   step 0; record the baseline before any change.) `lang` and `dir`
    against the content, canonical, robots marks, structured data,
    forms and their fields, the words on buttons, console errors. A
    form is read, never filled: nothing is typed into it.

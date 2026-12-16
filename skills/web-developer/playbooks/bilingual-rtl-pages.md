@@ -6,10 +6,11 @@ numbers and forms in RTL at four widths. Never flip a page with a
 transform.
 
 Map: steps 1 to 5 for structure and mixed text; step 6 and 7 for type
-and numerals; step 11 for carousels and sliders; "Arabic type and
-motion rules" for vowel marks and animation; Failure modes at the end.
+and numerals; step 11 for carousels and sliders; steps 13 to 15 for
+metadata, tables and images; "Arabic type and motion rules" for vowel
+marks and animation; Failure modes at the end.
 
-Verified: 2026-12-13
+Verified: 2026-12-16
 
 **Trigger**: a spec asks for Arabic, an Arabic version breaks, or a
 store has "a partial Arabic version" (Rimal Roastery).
@@ -43,6 +44,10 @@ translate and publish), brand fonts from the graphic-designer,
    not jump. [S50][S14] Do not swap parentheses by hand; they mirror.
    [S14] Set `dir="auto"` on form fields where users may type either
    language. [S13]
+   Fields whose value is always left-to-right (email, URL, phone,
+   IBAN, card number) take `dir="ltr"` even on an Arabic page, and a
+   bare `<bdi>` is not enough around such digits: set `dir="ltr"`
+   on it. Free-text fields keep `dir="auto"`. [S46107][judgment]
 6. **Fonts.** Load an Arabic face with a Latin partner, two weights,
    WOFF2, subset, inside the font budget of the
    [performance budget](../frameworks/performance-budget.md). See
@@ -78,7 +83,21 @@ translate and publish), brand fonts from the graphic-designer,
     the right edge and its arrows follow it.
 12. **Test real copy.** Use the approved Arabic, with tashkeel absent
     or present as supplied, long words, and a product name in Latin
-    inside an Arabic sentence.
+    inside an Arabic sentence. Check line height (1.7 to 1.9) and leave
+    `word-spacing` and `letter-spacing` at their defaults for Arabic.
+13. **Translate the metadata.** Title, meta description, Open Graph
+    title and description, and every `alt` and `aria-label` are written
+    in the page's language by the copywriter, not left in English.
+    Done when a view-source of the Arabic page holds no English
+    sentence except brand names. [judgment]
+14. **Tables, maps and charts.** In an RTL table the first column sits
+    at the right edge and headers align to the start; numbers keep
+    their digit order. A map, a chart's time axis, a media-player
+    control row and a logo do not mirror; put their labels in Arabic.
+    [S48][judgment]
+15. **Images and people.** Casting, dress, setting and gesture in site
+    images follow [tone and imagery](../../uae-market/tone-imagery.md);
+    the art director signs, not the developer. [judgment]
 
 ## Arabic type and motion rules
 

@@ -84,6 +84,21 @@ scene-led piece with `xql-group.md` for a marketing agency: spectacle
 sells, and proof closes. For Arabic and UAE decisions open the
 `gulf-*` pieces ([UAE specifics](../uae.md)).
 
+## Know when (judgement pairs)
+
+- **Animated demo or still screenshot.** A still or poster wins when
+  the point is one fact, the clip is long, or reduced motion or
+  Save-Data is on ([video-led pages](video-led-pages.md)); a demo
+  earns its weight only when the movement is the proof. [judgment]
+- **Reusable component or editorial one-off.** Repeated roles (card,
+  form, nav, button) reuse the system. One idea-carrying section may
+  break it when the idea needs it: tokens kept, the break logged in
+  the written record ([never ship](never-ship-may-bend.md)).
+- **Familiar or unconventional.** Familiar patterns for task flows
+  (checkout, forms, navigation: see [navigation](
+  ../../design-foundations/interface/navigation-cards-tables.md));
+  unconventional only in the sections that carry the idea. [judgment]
+
 ## Choosing
 
 - **Top of the ladder**: brand or sales brief, any budget that pays

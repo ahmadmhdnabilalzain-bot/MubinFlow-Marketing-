@@ -6,6 +6,11 @@ how and prove it.
 
 Verified: 2026-12-11
 
+Map: for schema, read from "Structured data"; for breadcrumbs, social
+preview, URL naming and the slash policy, "Breadcrumbs and social
+preview"; for moves, "Redirect map" and "Changing the URL pattern";
+for hreflang, "Repairing hreflang".
+
 ## Structured data
 
 1. Write JSON-LD, Google's recommended format, in the head or body.
@@ -40,6 +45,34 @@ schema.org as of the check date. The phone is fictional. [judgment]
 
 For a clinic, do not add medical claims in markup; Dr Reem's team must
 approve all text first.
+
+## Breadcrumbs and social preview
+
+- BreadcrumbList on pages deeper than two levels. The list matches
+  the visible trail, each item has a `position` from 1, and the last
+  item is the page itself. A trail shows where the page sits in the
+  site hierarchy. [S45904]
+- Social preview, set in the head of every shareable page: `og:title`,
+  `og:type`, `og:image` and `og:url` (the canonical URL) are the four
+  properties the protocol requires. [S45800] Add `og:description` and
+  `twitter:card` by convention [judgment]; the image is 1200 x 630 px
+  [judgment], an original brand image with the page's own text, in the
+  page's language.
+- Check the tags in the rendered HTML, not the template; an Arabic
+  page carries Arabic title and description, and its own image if the
+  text sits in the picture. Done when each shareable URL shows title,
+  image and description in a link preview from a read of the live page.
+
+## URL naming and trailing slash
+
+- Pick one trailing-slash policy per site, 301 the other form to it,
+  and use the same form in the canonical, the sitemap and every
+  internal link. [judgment]
+- Names are short, lowercase, readable words rather than ID numbers,
+  in the language of the page, with hyphens between words. [S45909]
+  No keyword stuffing: one clear phrase, no repeated terms.
+- Thin or duplicate pages get `noindex` or a merge into the better
+  page, not more pages made to catch near queries. [S45905]
 
 ## Redirect map
 
@@ -159,7 +192,8 @@ Symptoms in a report such as 600 bad pairs come from a few causes.
 
 - Redirect rule too broad (regex swallows the checkout). Test the paid
   and checkout paths after each rule.
-- Trailing-slash and `www` variants forgotten.
+- Trailing-slash and `www` variants forgotten: both forms answer 200
+  instead of one redirecting.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.

@@ -1,6 +1,6 @@
 # Playbook: run automated UX checks
 
-Verified: 2026-12-06
+Verified: 2026-12-16
 
 **Trigger**: a build is on staging, a live page changed, a weekly
 routine, or a client reports "something is wrong on mobile".
@@ -16,11 +16,13 @@ inbox or a flagged test route, never to a client's live CRM or phone.
 
 ## The five checks
 
-1. **Accessibility scan.** Run an automated scanner on every key page and
-   each language. Record counts for the six common failures: low
-   contrast, missing alt, missing form labels, empty links, empty
-   buttons, missing language. Automated tools find only part of the
-   problems, so add a keyboard pass. See
+1. **Accessibility scan.** Run an automated scanner (axe-core) on every
+   key page and each language, once normally and once with emulated
+   `forced-colors: active` and `prefers-reduced-motion: reduce`.
+   [S45600] Record counts for the six common failures: low contrast,
+   missing alt, missing form labels, empty links, empty buttons,
+   missing language. Automated tools find only part of the problems,
+   so add a keyboard pass. See
    [accessibility](../frameworks/accessibility-aa.md). Done when each
    page has counts and a list of selectors.
 2. **Responsive screenshots.** Load each page at 320, 375, 768 and 1280

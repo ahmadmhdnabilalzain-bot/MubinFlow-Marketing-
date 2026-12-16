@@ -2,6 +2,9 @@
 
 Verified: 2026-12-10
 
+Map: steps, 20; objections, 41; presentation rules, 58; client
+decisions, 69; failure modes, 76; example, 83; choosing, 92.
+
 **Trigger**: a design, a redesign proposal, a test result or a change
 request goes to a client's owner, executive or board, or a client
 pushes back on a decision.
@@ -22,7 +25,7 @@ runs any live session. Say that in the plan. [judgment]
    reason, then the alternatives you rejected. Executives read the
    first page only.
 3. **Support with evidence, in this order:** a measured fact (speed,
-   contrast, error), user evidence (test clips, quotes), analytics,
+   contrast, error), blind-visitor findings, analytics,
    standards (WCAG, platform rules), and last, judgment, labelled as
    such. [judgment]
 4. **Show the trade-off in cost, time and risk**: "Option A ships in 3
@@ -30,7 +33,8 @@ runs any live session. Say that in the plan. [judgment]
 5. **Prepare for the usual objections** (below) with a one-line answer
    and the proof.
 6. **Offer a choice, not an ultimatum:** two options with your
-   recommendation first.
+   recommendation first. Each decision note carries four labelled
+   parts: recommendation, rationale, risks, decision required.
 7. **Record the outcome:** decision, who, date, what was deferred. Done
    when the client has the note.
 
@@ -57,7 +61,7 @@ runs any live session. Say that in the plan. [judgment]
 - Write for the reader's role: owner (money, risk), operations (what
   they must do), marketing (results).
 - No jargon: "page speed" not "LCP"; give the technical term once.
-- Show the before and after on a real phone screenshot.
+- Show the before and after on a phone-width screenshot of staging.
 - Never hide a weakness: put known limits and open risks on the page.
 - Escalate cost, scope or deadline changes to the operations-manager
   before promising.

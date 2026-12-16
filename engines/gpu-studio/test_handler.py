@@ -1,5 +1,7 @@
 """Handler tests with stand-ins for the GPU and Blender."""
+import asyncio
 import base64
+import threading
 import tempfile
 import unittest
 from pathlib import Path
@@ -69,6 +71,35 @@ class Dispatch(unittest.TestCase):
         from studio_jobs import REVISION
         text = (Path(__file__).parent / "setup.sh").read_text()
         self.assertIn(f'REVISION="{REVISION}"', text)
+
+
+FILM_JOB = {"kind": "site-film", "site_b64": "dGFy", "width": 1280,
+            "height": 720, "seconds": 8, "frames": 6}
+
+
+class FilmThread(unittest.TestCase):
+    def test_film_runs_off_the_event_loop(self):
+        seen = {}
+        def film(job):
+            seen["thread"] = threading.current_thread()
+            try:
+                asyncio.get_running_loop()
+                seen["loop"] = True
+            except RuntimeError:
+                seen["loop"] = False
+            return {"ok": True}
+        async def inside_loop():
+            return handler.handle(FILM_JOB, film=film)
+        r = asyncio.run(inside_loop())
+        self.assertEqual(r, {"ok": True})
+        self.assertFalse(seen["loop"])
+        self.assertIsNot(seen["thread"], threading.current_thread())
+
+    def test_film_errors_still_come_back_as_text(self):
+        def film(job):
+            raise RuntimeError("no chromium")
+        r = handler.handle(FILM_JOB, film=film)
+        self.assertEqual(r["error"], "RuntimeError: no chromium")
 
 
 class BlenderResult(unittest.TestCase):

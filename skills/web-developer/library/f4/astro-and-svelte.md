@@ -7,7 +7,8 @@ wants a small, fast interactive front end without React. Not for: choosing a
 platform at all (see [choosing the build](../../frameworks/build-choice.md));
 React apps (see [React and Next.js](react-and-nextjs.md)).
 
-Map: Astro from "Astro: islands and collections"; Svelte from "Svelte
+Map: Astro from "Astro: islands and collections"; server islands and
+images from "Astro: server islands and images"; Svelte from "Svelte
 5 state"; SvelteKit from "SvelteKit rendering"; the choice from
 "Choosing".
 
@@ -65,6 +66,26 @@ Map: Astro from "Astro: islands and collections"; Svelte from "Svelte
 - Trap: `csr = false` removes the page's script; good for a pure
   content page, fatal for one with a form handler that needs it.
   Test the form without script (progressive enhancement) or keep csr.
+
+## Astro: server islands and images
+
+- Server islands: add `server:defer` to a component and the page
+  renders at once with fallback content, while the component's own
+  content is fetched on the client. It needs a server adapter. [S45711]
+- Use one for personal or live content on an otherwise cacheable page
+  (account name, stock level, a price that changes). Keep the rest
+  static. Not for content a crawler must read: it is not in the first
+  HTML. [S45711][judgment]
+- Props must be serialisable (no functions, no circular objects). Give
+  the fallback the final size so nothing shifts. [S45711]
+- Images: keep local images in `src/` so the `Image` and `Picture`
+  components resize and convert them; files in `public/` skip
+  processing. Remote images are processed only from authorised
+  sources set in the config. [S45712]
+- Styles in a component are scoped by default, so low-specificity
+  selectors are safe; to style a child component, wrap it. [S45714]
+- Vue and Nuxt: accept them when the client's team already runs them;
+  nothing in this pack starts there. [judgment]
 
 ## Choosing
 

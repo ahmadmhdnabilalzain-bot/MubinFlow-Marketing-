@@ -10,8 +10,8 @@ sessions. Not for: CMS roles inside a platform (use the platform), consent (see
 
 Map: whether to build from "Do not build it"; passwords from
 "Passwords"; sessions from "Sessions"; OAuth from "OAuth and OpenID";
-passkeys from "Passkeys"; UAE PASS from "UAE PASS"; the choice from
-"Choosing".
+passkeys from "Passkeys"; UAE PASS from "UAE PASS"; account screens
+from "Account screens"; the choice from "Choosing".
 
 ## Do not build it
 
@@ -118,6 +118,35 @@ passkeys from "Passkeys"; UAE PASS from "UAE PASS"; the choice from
 - Test only in staging; the live environment needs real identities.
   Guidance for marketers, not legal advice; confirm with the regulator
   or counsel before acting.
+
+## Account screens
+
+Design every state, not only the happy path. [judgment]
+
+- Sign-up: ask for the least (email or phone, one secret). Show a
+  "check your email" state with resend (rate limited) and a way to
+  correct a mistyped address. The account stays unverified, with no
+  access to private data, until the link or code is used.
+- Verification: the link or code expires, works once, and says plainly
+  when it is spent or expired, with a button to send a new one.
+- MFA: offer enrolment after sign-up, not as a wall. Give backup
+  codes at enrolment, a second method where possible, and a
+  lost-device route that proves identity another way. Test that route.
+- Logout: ends the session on the server and clears the cookie, then
+  shows a signed-out page. Back must not reveal account pages. A
+  "log out everywhere" action lives in security settings.
+- Recovery: the reset link is short-lived, single-use and the message
+  is the same whether or not the account exists.
+- Permission states: a signed-out visitor on a private page sees a
+  sign-in prompt with a return path; a signed-in user without rights
+  sees "not allowed" with a way to ask for access. Never a blank page
+  or a raw 403.
+- Account deletion: a visible route in settings, a clear list of what
+  is erased and what the law makes the business keep, a re-confirm
+  step, and a request passed to the data owner (see
+  [data protection](../../../compliance/data-protection.md)). Do not
+  promise instant erasure.
+- Copy for every state is in both languages and tested in RTL.
 
 ## Choosing
 

@@ -62,6 +62,44 @@ lens and film, mood, then exclusions.
 Keep the same lens, light and film words across every prompt on a
 page so the set reads as one shoot.
 
+## The image system sheet
+
+Write one sheet before any prompt, one page, kept in the build file.
+Every slot and every prompt reads from it, so the set looks like one
+shoot. Fields:
+
+- **Photography type**: still life, place, material study, product on
+  a ground, documentary. One or two types per page.
+- **Lens**: one focal length family (for example 35 mm for places, 85
+  mm for objects) and one depth of field.
+- **Light**: one direction, one hour of day, one softness.
+- **Grade**: the look row from `looks.js`, black and white points,
+  the one accent colour; no pure black or white.
+- **Texture**: the grain amount and the surface words (plaster, teak,
+  linen) that recur.
+- **Ground**: the backdrop or surface, one per set.
+- **Casting**: this pack generates things, textures and places, never
+  people ([prompts](#prompts-for-photoreal-editorial-images)). If a
+  slot needs a person, it is a supplied real photograph with written
+  permission; dress and setting follow
+  [UAE tone and imagery](../../../uae-market/tone-imagery.md) and
+  [Arabic and UAE models](../../../blender/arabic-and-uae.md).
+- **Crop language**: the frames used (wide band, tight detail,
+  square), where the subject sits (third, centre) and the empty
+  area kept for type; the `focus` point per slot.
+- **Real or generated, per slot**: say which, and why. Real where the
+  image is proof (the client's premises, product, team); generated
+  only for mood, texture and place. A generated image never stands in
+  for proof. [judgment]
+- **Continuity note**: what must not change between slots (ground,
+  grain, accent).
+
+Then check each output against the sheet and for defects: warped
+hands or objects, text or logos that crept in, impossible shadows,
+a style that drifts from the rest. A source file is at least twice the
+widest size it is shown at; test the focal point at every breakpoint
+crop. [judgment]
+
 ## Art direction in the page
 
 Copy `templates/imagery-starter/` into the project. Put the finished

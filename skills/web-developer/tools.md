@@ -226,6 +226,14 @@ fetch, and artifacts.
   records the results in the `qa-report`. Automated tools find only part of the
   faults. [S11] See [accessible design](frameworks/accessible-design.md).
 
+### Performance labs: Lighthouse, WebPageTest, PageSpeed Insights
+- Use: lab load traces and scores; PageSpeed Insights adds 28 days of
+  field data. [S5] WebPageTest is a named lab tool: cite results the
+  client supplies; the agent cannot run it. Not read this session.
+- Agent: measures with `site_speed` and `site_check` timing; network
+  facts come from timing and `site_look` weight. A lab score is
+  diagnostic evidence, never a verdict on quality. [judgment]
+
 ### Not available to the agent
 Opening Figma, building in a no-code editor, playing an animation,
 attending a meeting. Each is met by a written spec. Screen readers,
@@ -260,6 +268,9 @@ walk and blind task visitors (`docs/standards/automated-review.md`).
   `site-audit` report for an outside read of a public page; the
   vendor's own console when the client has granted access and the
   question is about their account.
+- **Prefer what exists**: use an existing tool or platform feature;
+  add another only with a written reason: the job, and why the
+  current tools fail it. [judgment]
 - **Free first**: use free tiers and open tools; a paid tool is named
   and settled by the managing-director agent before use.
 - **Lab or field**: lab tools find causes; field data decides whether

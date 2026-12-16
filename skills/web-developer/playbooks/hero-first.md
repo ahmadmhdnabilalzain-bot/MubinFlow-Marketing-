@@ -91,6 +91,12 @@ heroes are for content-heavy, form-heavy or very-low-budget work.
   depth before motion (`factura.md`, `nether.md`, `descycle.md`).
   Full bleed needs film or a picture strong enough to earn it
   (`sail-racing.md`).
+- **Counters and gradient type.** No animated counter on the first
+  screen unless it counts a real, supplied figure; no gradient-filled
+  headline (S2). [judgment]
+- **Architectural or illustrated hero.** A rendered city or building
+  follows the `blender` pack's `city-*` pages; illustration is
+  held to I1 (no hand-drawn placeholder art).
 - **Where the action sits.** One place, kept for the whole page
   (`breakpoint-club.md`, `wix-studio-agency.md`); on a phone, in
   reach of the thumb and never over a field or the consent note.
@@ -114,7 +120,8 @@ See [CRO page design](../frameworks/cro-page-design.md).
 
 The cold review is on file with all five answers, the still version
 says the idea, and the phone and Arabic heroes were composed, not
-scaled.
+scaled. The main image proves the headline's claim; if it does not,
+change the image or the claim. [judgment]
 
 ## Choosing
 

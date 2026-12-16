@@ -5580,3 +5580,87 @@ The owner's words are in
     one test picture and one test film inside the 8 USD GPU cap.
   - Keys (Runpod, OpenAI, Google) reach the session only through
     the secure credential form, never chat.
+
+### 4jm. Picture budget for site-v3: 25 (owner, 16 Dec)
+
+- **Owner**: "Keep 25 picture cap", on the lead's recommendation.
+- **Decided**: site-v3 may order at most 25 paid pictures (GPT Image
+  2.6 and Nano Banana 3 together). Raise it only on the owner's word,
+  if the review shows the page needs more.
+
+### 4jn. The website designer manual joins the web packs (owner, 16 Dec)
+
+- **Owner**: supplied "The Ultimate Website Designer Agent" manual
+  (version 2.0, 16 Dec 2026) "before we build again. i need you to
+  make sure that all these rules and guidlines are already in the
+  repo and used by the agents related to website designs. ignore
+  GSAP".
+- **Decided**:
+  - Before site-v3 starts, every rule in the manual is checked
+    against the packs the web-developer agent loads, and against
+    the packs of the agents that judge sites (quality-reviewer,
+    creative-director, motion-design, seo-specialist, cro-specialist,
+    copywriter). What is missing or unreachable is written into the
+    right pack and linked from its entry, in the packs' own words.
+  - GSAP: the manual's mentions are ignored; 4dx stands.
+  - Where the manual and a recorded rule differ (the never list,
+    UAE only 4fq, no compliance claims), the recorded rule stands.
+  - The manual itself is not copied into the public repository.
+
+### 4jo. Owner approves the site-v3 picture plan first (owner, 16 Dec)
+
+- **Owner**: "Show me plan first", on the lead's offer.
+- **Decided**: site-v3 writes its picture plan (each slot, what it
+  shows, the model and the prompt) in `site-v3/PICTURES.md` once the
+  layout is settled, then pauses. The lead brings the plan to the
+  owner; no paid picture is ordered until the owner approves it, with
+  any changes. The 25 ceiling (4jm) still applies.
+
+### 4jp. Owner approves the site-v3 concept before the build (owner, 16 Dec)
+
+- **Owner**: "even before the design build. i wanna know the concept
+  he will have".
+- **Decided**: site-v3 first writes its concept in
+  `site-v3/CONCEPT.md` (the one-sentence idea, who it is for, each
+  section and its headline in both languages, the look, the
+  references, the signature motion, 3D or not, the pictures in
+  outline, the grade aimed at) and stops. The lead brings it to the
+  owner in plain words; nothing is built until the owner approves,
+  with any changes. The picture plan stop (4jo) follows later.
+
+### 4jq. The client's website journey (owner, 16 Dec)
+
+- **Owner**, in short: a client picks the website design service and
+  talks with the agent. Existing site: the agent checks all of it
+  and writes a report; a senior (the creative director) reads it and
+  makes a recommendation. The client then gets 5 theme pictures
+  (PNG) and recommended colour palettes, and answers the main
+  questions (static or with motion, palette). Then 5 layout or
+  concept pictures; the client picks one. Before any build the agent
+  asks everything that could cause a later "you missed this" (reuse
+  the about page, reuse the text, and so on). A final proposal is
+  approved by a senior; a payment link is shared in the
+  conversation; the build starts only once the client has paid.
+  After the build an agent reviews it; then the hand-over and the
+  hosting: the agent asks where the site is hosted, connects and
+  uploads it. Aim: avoid main revisions after the build.
+- **Decided**: this is the flow of the Website service. Steps the
+  product already has are reused; the missing ones are built after
+  site-v3 proves the web developer agent. The service stays
+  unavailable to clients until then.
+- **Owner, later**: the order is the test, then the agent rebuilds
+  the owner's site, then this journey is built exactly as described;
+  the owner connects Stripe and gives the payment details then.
+- **Decided**: the journey is built to 4jq as written, in that
+  order; Stripe is the first payment route for the website proposal.
+
+### 4jr. Website options as AI picture mockups (owner, 16 Dec)
+
+- **Owner**: "AI picture mockups", over the lead's recommendation of
+  screenshots of coded drafts.
+- **Decided**: the 5 theme pictures and the 5 layout pictures of the
+  client's website journey (4jq) are made by the picture route (GPT
+  Image 2.6: pictures that carry words). The chosen mockup becomes
+  the reference the build must match; the agent leaves out of a
+  mockup anything the build cannot honour.
+

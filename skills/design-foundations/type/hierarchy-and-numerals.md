@@ -4,7 +4,8 @@ Use when a page feels flat or noisy, when prices and figures appear,
 or when a page mixes ٠١٢ and 012 digits.
 
 Map: hierarchy from "Hierarchy"; digits from "Numerals"; currency from
-"Dirham sign"; tables from "Figures in tables".
+"Dirham sign"; tables from "Figures in tables"; type classes and anatomy
+from "Type classes"; ligatures and features from "OpenType features".
 
 Verified: 2026-12-13
 
@@ -17,6 +18,12 @@ Verified: 2026-12-13
   weight (400 vs 600) or colour. One cue alone decays on a phone.
 - Weights in use: 400 body, 500 labels and UI, 600 or 700 headings.
   Four weights at most on a page; two families at most. [judgment]
+- No ultra-thin text: nothing under weight 300 for body or any copy the
+  visitor must read, and nothing under 400 below 18 px or on a
+  photograph. Hairline weights belong to display type at 48 px and up,
+  after the contrast check [S11]. [judgment]
+- No long all-capitals headings: capitals for labels of one to three
+  words only; Arabic has no capitals, so never fake them.
 - Contrast of text to background: 4.5:1 for body, 3:1 for text of 24 px
   or 18.66 px bold and up [S11].
 - Scanning is not always an F; users take the path of least effort when
@@ -70,6 +77,41 @@ in each font's cmap [S3]).
 - Same decimals down a column; units in the header, not each cell.
 - Negative values: a minus sign (−), never brackets alone, plus a
   colour only with a second cue.
+
+## Type classes
+
+Name the class in a brief [judgment]; the catalogue files list faces by class
+([register](../fonts/choose-by-register.md)). CSS knows the generic
+families `serif` (finishing strokes), `sans-serif` (plain endings) and
+`monospace` as the fallback after every named face [S45309].
+
+- Serif: old-style (calligraphic, low contrast), transitional and
+  didone (high contrast, thin hairlines that fail on small phones).
+- Sans: grotesk (neutral, uneven widths), humanist (open, calligraphic,
+  best for long reading), geometric (circles, one-storey a, poor at
+  small sizes).
+- Slab: heavy serifs, even stroke; display and labels, tiring in body.
+- Display: drawn for 36 px and up; never set it at body size.
+- Monospace: equal advance, for code and data only.
+
+Anatomy terms a brief may use: x-height (lower-case height, the main
+driver of apparent size), cap height, ascender, descender, counter
+(enclosed space), terminal, stroke contrast. Compare faces by x-height
+at the same size, not by the nominal size. [judgment]
+
+## OpenType features
+
+- Figures: `font-variant-numeric` (see "Numerals") [S25].
+- Ligatures: Latin common ligatures (fi, fl) stay on by default; turn
+  them off with `font-variant-ligatures: none` in code and in tracked-out
+  capitals. The result depends on the font, language and script [S45301].
+- Arabic: leave `font-variant-ligatures` at normal. Joining and the
+  required forms are the shaping itself; never set `none` on Arabic text
+  and add no letter-spacing (see [Arabic rules](
+  measure-leading-tracking.md)). [judgment]
+- Check the face has a feature before relying on it: render a test line
+  and compare, as the 1111 over 8888 test does. A missing feature falls
+  back silently.
 
 ## Read today (2026-12-14)
 
