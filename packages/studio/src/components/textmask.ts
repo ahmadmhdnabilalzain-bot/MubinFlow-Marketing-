@@ -12,8 +12,6 @@ interface Props {
   source: string;
   size: number;
   y: number;
-  plate: string;
-  plateOpacity: number;
   reveal: number;
   exitFrames: number;
 }
@@ -42,12 +40,7 @@ function render(pr: Props, ctx: Ctx): StudioNode[] {
       backgroundPosition: `${fit.left - left}px ${fit.top - top}px`,
       WebkitBackgroundClip: 'text', backgroundClip: 'text',
       clipPath: `inset(${(1 - k) * 100}% 0 0 0)` } };
-  const plate: StudioNode = { key: 'plate', tag: 'div',
-    style: { position: 'absolute', left: 0, top: 0,
-      width: ctx.canvas.width, height: ctx.canvas.height,
-      background: pr.plate,
-      opacity: pr.plateOpacity * Math.min(1, k * 2) } };
-  return [{ key: 'mask', tag: 'div', children: [plate, letters],
+  return [{ key: 'mask', tag: 'div', children: [letters],
     style: { position: 'absolute', left: 0, top: 0, opacity: fade,
       width: ctx.canvas.width, height: ctx.canvas.height } }];
 }
@@ -57,7 +50,7 @@ export const textMask = defineComponent<Props>({
     id: 'text-mask',
     family: 'type-in-motion',
     purpose: 'Giant letters filled with the picture: footage or a '
-      + 'photograph shows through the words, over a dimming plate.',
+      + 'photograph shows through the words. No plate is laid on the picture.',
     notFor: 'Small or thin type (the picture breaks the letter edge: '
       + 'use 200 px or more and a bold weight); Arabic split into '
       + 'letters; body copy.',
@@ -75,10 +68,6 @@ export const textMask = defineComponent<Props>({
       { def: 360, min: 200, max: 700 }),
     p.num('y', 'Vertical centre in the safe zone, 0 to 1.',
       { def: 0.5, min: 0, max: 1 }),
-    p.color('plate', 'Colour of the plate that dims what is behind.',
-      { def: '#000000' }),
-    p.num('plateOpacity', 'Opacity of the plate.',
-      { def: 0.55, min: 0, max: 1 }),
     p.int('reveal', 'Frames the letters take to open from the bottom.',
       { def: 20, min: 1, max: 90 }),
     p.int('exitFrames', 'Frames of fade at the clip end.',
