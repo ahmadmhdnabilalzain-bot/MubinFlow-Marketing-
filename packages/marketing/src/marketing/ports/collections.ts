@@ -48,6 +48,9 @@ import {
   marketingAlarmKey, MarketingTargetStanding,
   MarketingSignupOrder, MarketingSignupPayment, MarketingSignupInvoice,
   MarketingSignupAccount, MarketingEffortRow, MarketingMeeting,
+  MarketingClientNumberRow, MarketingClientFile, MarketingJob,
+  MarketingJobEvent, MarketingStepRecord, MarketingJobReview,
+  MarketingJobTest, marketingJobEventKey, marketingStepRecordKey,
 } from "@payroll/contract";
 import { MarketingGateRecord } from "../services/gate-record";
 import { MarketingPlanShown } from "../services/plan-shown";
@@ -198,6 +201,17 @@ export const MARKETING_COLLECTIONS = {
   effort: def(MarketingEffortRow, (r) => r.task, true),
   // An internal meeting (LEDGER 4dr): its call, its words, its close.
   meeting: def(MarketingMeeting, (r) => r.id),
+  // Folders (LEDGER 4ki). The registry of client numbers lives under
+  // the operator's own client; the rest under the client it is for.
+  "client-number": def(MarketingClientNumberRow,
+    (r) => String(r.n).padStart(5, "0"), true),
+  "client-file": def(MarketingClientFile, (r) => r.client, true),
+  job: def(MarketingJob, (r) => r.number, true),
+  "job-history": def(MarketingJobEvent, marketingJobEventKey, true),
+  "step-record": def(MarketingStepRecord, marketingStepRecordKey),
+  "job-review": def(MarketingJobReview,
+    (r) => `${r.jobNumber}/${r.artifact}/${r.id}`, true),
+  "job-test": def(MarketingJobTest, (r) => `${r.jobNumber}/${r.id}`, true),
 } as const;
 
 /** The name of a collection. */

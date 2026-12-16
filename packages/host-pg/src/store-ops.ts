@@ -8,7 +8,7 @@ import {
 } from "@payroll/marketing/marketing";
 import type { ClientDb } from "./scope";
 import {
-  asRecord, byKey, check, columnsOf, defOf, isClient, lower, no,
+  asRecord, byKey, check, columnsOf, defOf, isClient, jobRefusal, lower, no,
   type Refusal,
 } from "./rules";
 import { leaseOps } from "./store-lease";
@@ -73,6 +73,11 @@ async function put(reach: Reach, guard: (c: unknown) => Refusal | null,
   if ("ok" in k) return k;
   const cols = columnsOf(c, k.record);
   return reach.write(client, async (db) => {
+    const bad2 = await jobRefusal(c, k.record, async (coll, key) => {
+      const row = (await db.run(S.recGet, coll, key)).rows[0];
+      return row ? asRecord(row.record) : null;
+    });
+    if (bad2) return bad2;
     // no unique key to look for: one statement tries the write, and a
     // refusal is only then looked into
     if (cols.unique === null) {

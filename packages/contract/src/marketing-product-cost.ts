@@ -2,6 +2,7 @@
 import { z } from "zod";
 import { IsoDate, Money, Timestamp, text } from "./primitives";
 import { MarketingId } from "./marketing-id";
+import { MarketingJobNumber } from "./marketing-product-job";
 import { MarketingPeriod } from "./marketing-fields";
 import {
   MarketingAdPlatformId,
@@ -29,6 +30,7 @@ function aedOf(micros: number, aedPerUsd: string): number {
 export const MarketingCostEntry = z.strictObject({
   id: MarketingId,
   client: MarketingClientId,
+  jobNumber: MarketingJobNumber.optional(),
   period: MarketingPeriod,
   piece: MarketingId.optional(),
   /** Where an agent's run belongs: its task, agent, document and

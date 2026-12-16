@@ -5,7 +5,8 @@ import {
   type MarketingAction,
 } from "@payroll/contract";
 import {
-  MARKETING_COLLECTIONS, marketingCopy, marketingOk, marketingRefuse,
+  MARKETING_COLLECTIONS, marketingCopy, marketingJobNamed,
+  marketingJobRule, marketingOk, marketingRefuse,
   type MarketingCollection, type MarketingStoreCode,
   type MarketingStoreOps, marketingValidRange,
 } from "../ports";
@@ -91,6 +92,12 @@ export function marketingStoreOps(
     }
     const k = check(client, c, value); if ("ok" in k) return k;
     const d = data(client), t = table(d, c), at = t.get(k.key);
+    const named = marketingJobNamed(k.record);
+    const why = marketingJobRule(c, k.record,
+      d.get("client-file")?.get(client)?.record ?? null,
+      named === undefined ? null : d.get("job")?.get(named)?.record
+        ?? null);
+    if (why) return no("invalid-record", why);
     if (version === null && at) return no("exists", "the key is taken");
     if (version !== null && !at) return no("not-found", "no such record");
     if (version !== null && at!.version !== version) {

@@ -20,6 +20,10 @@ export type FlowDeps = {
   vatBp: number;
   /** The study fee in fils, or null for none (the default). */
   studyFee: () => Promise<number | null>;
+  /** With true, the folder of a new client is strict: every record
+   * of a job names its job (LEDGER 4ki). Off by default, until the
+   * monthly work opens a job as well. */
+  strictJobs?: boolean;
 };
 
 const slug = (s: string) => s.toLowerCase().normalize("NFKD")
@@ -60,7 +64,8 @@ export function createFlow(d: FlowDeps) {
     /** Makes the client once the e-mail is proved, the name given
      * and both texts accepted at their current versions. */
     async complete(i: { email: string; business: string; terms: string;
-      privacy: string }): Promise<R<{ client: string; owner: Owner }>> {
+      privacy: string }): Promise<R<{ client: string; number: string;
+      owner: Owner }>> {
       if (!verified.has(i.email)) {
         return refuse("email-not-proved", "Prove the e-mail first.");
       }
@@ -79,9 +84,10 @@ export function createFlow(d: FlowDeps) {
         { version: `${i.terms}+${i.privacy}`, at,
           wording: d.texts.terms.body + "\n" + d.texts.privacy.body,
           by: { userId: `owner-${i.email}`.slice(0, 80),
-            name: business } });
+            name: business } },
+        { registry: d.supplier.issuer, strict: d.strictJobs === true });
       verified.delete(i.email);
-      return { ok: true, client,
+      return { ok: true, client, number: (await d.book.number(client))!,
         owner: { userId: `owner-${i.email}`.slice(0, 80),
           name: business } };
     },
