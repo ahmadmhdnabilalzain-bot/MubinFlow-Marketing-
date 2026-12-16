@@ -2,7 +2,11 @@
 // (LEDGER 4lb), with the owner's reason, and keeps the concepts.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { dropConcepts } from './drop-concepts.mjs';
+import { register } from 'tsx/esm/api';
+
+// The tool imports TypeScript; load it as `node --test` runs it.
+register();
+const { dropConcepts } = await import('./drop-concepts.mjs');
 
 const concept = (id) => ({ id, status: 'approved',
   sectorCheck: { passed: true, note: 'ok' } });
