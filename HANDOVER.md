@@ -102,6 +102,17 @@ Then do section B at once. Do not ask the owner anything these answer.
    (4it): name what the critique and the owner saw missing, fix the
    pack through worker units, and build again fresh.
 
+### B2. Next after site-v3: the client's website journey (4jq)
+
+Map 4jq's steps onto what exists (intake, site reader,
+`assessment-website`, `agency-recommendation`, `review-decision`,
+`creative-direction`, pay-stripe and pay-telr, `site-deploy`), then
+build the gaps as worker units: theme and palette choice, layout
+choice, the pre-build question list, senior sign-off of the
+proposal, the payment gate before the build, the post-build review
+and the hosting step. Turn on the `website` service in
+`org/services.json` only once those pass.
+
 ### C. The Runpod endpoint (the owner does this on the laptop)
 
 Read on 15 Dec against Runpod's "Deploy workers from GitHub" page.

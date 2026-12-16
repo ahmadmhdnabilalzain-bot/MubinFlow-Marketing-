@@ -5628,3 +5628,24 @@ The owner's words are in
   owner in plain words; nothing is built until the owner approves,
   with any changes. The picture plan stop (4jo) follows later.
 
+### 4jq. The client's website journey (owner, 16 Dec)
+
+- **Owner**, in short: a client picks the website design service and
+  talks with the agent. Existing site: the agent checks all of it
+  and writes a report; a senior (the creative director) reads it and
+  makes a recommendation. The client then gets 5 theme pictures
+  (PNG) and recommended colour palettes, and answers the main
+  questions (static or with motion, palette). Then 5 layout or
+  concept pictures; the client picks one. Before any build the agent
+  asks everything that could cause a later "you missed this" (reuse
+  the about page, reuse the text, and so on). A final proposal is
+  approved by a senior; a payment link is shared in the
+  conversation; the build starts only once the client has paid.
+  After the build an agent reviews it; then the hand-over and the
+  hosting: the agent asks where the site is hosted, connects and
+  uploads it. Aim: avoid main revisions after the build.
+- **Decided**: this is the flow of the Website service. Steps the
+  product already has are reused; the missing ones are built after
+  site-v3 proves the web developer agent. The service stays
+  unavailable to clients until then.
+
