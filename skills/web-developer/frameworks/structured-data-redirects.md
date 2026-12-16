@@ -54,7 +54,7 @@ approve all text first.
   site hierarchy. [S45904]
 - Social preview, set in the head of every shareable page: `og:title`,
   `og:type`, `og:image` and `og:url` (the canonical URL) are the four
-  properties the protocol requires. [S45906] Add `og:description` and
+  properties the protocol requires. [S45800] Add `og:description` and
   `twitter:card` by convention [judgment]; the image is 1200 x 630 px
   [judgment], an original brand image with the page's own text, in the
   page's language.

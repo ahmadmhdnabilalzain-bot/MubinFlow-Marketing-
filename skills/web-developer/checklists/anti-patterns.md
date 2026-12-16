@@ -88,6 +88,11 @@ How each item is checked:
   Gulf cliché ([Gulf clichés](../../taste/gulf-cliches.md)).
 - Instead: brand palette, one accent carrying every action.
 - Checked: by eye: purple gradient button or backdrop is a fail.
+- Also fail: a framework's default indigo or violet as the accent
+  (Tailwind's `#6366f1`, `#4f46e5`, `#8b5cf6`, `#7c3aed`), and any
+  two-stop hero gradient such as purple to blue or blue to cyan.
+  Grep the built CSS for the hexes; take the accent from the brand.
+  [S46107]
 
 ### S3. Flat, lifeless surfaces
 - Rule: no flat fill with nothing on it as the ground of a section.

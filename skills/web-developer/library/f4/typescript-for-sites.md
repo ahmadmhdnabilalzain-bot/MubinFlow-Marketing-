@@ -61,6 +61,13 @@ stop at the network"; the choice from "Choosing".
   comment that says why it is true.
 - Trap: `any` spreads. Ban it with the lint rule
   `@typescript-eslint/no-explicit-any` and use `unknown` plus a parse.
+- Generics: use one when the same code works on several types and the
+  output type follows the input (`function first<T>(xs: T[]): T |
+  undefined`). If the type parameter appears once, drop it; a
+  generic that only hides `any` is `any` again. [judgment]
+- Trap: a generic `fetchJson<T>(url)` that casts inside. It promises
+  a `T` it never checked. Take the schema as the argument and return
+  `z.infer` of it, so the check and the type cannot drift apart.
 
 ## Where it pays and where it does not
 

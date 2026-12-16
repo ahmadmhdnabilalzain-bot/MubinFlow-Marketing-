@@ -44,6 +44,10 @@ translate and publish), brand fonts from the graphic-designer,
    not jump. [S50][S14] Do not swap parentheses by hand; they mirror.
    [S14] Set `dir="auto"` on form fields where users may type either
    language. [S13]
+   Fields whose value is always left-to-right (email, URL, phone,
+   IBAN, card number) take `dir="ltr"` even on an Arabic page, and a
+   bare `<bdi>` is not enough around such digits: set `dir="ltr"`
+   on it. Free-text fields keep `dir="auto"`. [S46107][judgment]
 6. **Fonts.** Load an Arabic face with a Latin partner, two weights,
    WOFF2, subset, inside the font budget of the
    [performance budget](../frameworks/performance-budget.md). See

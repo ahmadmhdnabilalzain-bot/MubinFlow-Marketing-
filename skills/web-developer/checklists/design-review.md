@@ -69,14 +69,17 @@ Stops that return the page whatever the score: sideways scroll at
 motion state, machine-translated or unread Arabic, claims held only
 in a canvas, a copy of another site, a first load over its budget.
 
-Pass or fail floor gates sit beside the scores; build to them:
+Five pass or fail gates come before any score; one failed returns
+the page unscored, so build to them:
 - [ ] Business fit: the page does what the brief asked, for its buyer.
 - [ ] Content and structure: every page has a job; navigation and
       labels use the visitor's words; nothing invented.
 - [ ] UX and conversion: the main action is reachable on a phone;
       forms show errors, success and recovery.
 - [ ] Functionality: no dead link, form or control.
-- [ ] Security and search foundations: no secret in code or the page,
+- [ ] Security and search foundations: HTTPS only, HTTP redirects to
+      it, no mixed content, security headers in the response; no
+      secret in code or the page;
       canonical, sitemap, title, description and social preview set.
 
 ## The never list (any failure stops the hand-off)

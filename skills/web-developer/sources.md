@@ -8483,15 +8483,7 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - tier: P
 - supports: doorway abuse: pages made to rank for similar queries that lead to
   less useful intermediate pages
-## S45906
-- title: The Open Graph protocol
-- publisher: ogp.me
-- url: https://ogp.me/
-- published: n.d.
-- retrieved: 2026-12-16
-- tier: P
-- supports: og:title, og:type, og:image and og:url are the four required
-  properties, set as meta tags in the head
+
 ## S45907
 - title: Creating helpful, reliable, people-first content
 - publisher: Google Search Central
@@ -8998,3 +8990,112 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - retrieved: 2026-12-16
 - tier: P
 - supports: a signal option removes the listener when its AbortController aborts
+
+## S46100
+- title: HTTP request methods
+- publisher: MDN
+- url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: safe, idempotent and cacheable table: GET yes, yes, yes; PUT
+  and DELETE idempotent; POST none, cacheable only with freshness
+
+## S46101
+- title: HTTP response status codes
+- publisher: MDN
+- url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: status classes 1xx to 5xx; 429 with Retry-After
+
+## S46102
+- title: Cross-Origin Resource Sharing (CORS)
+- publisher: MDN
+- url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: servers opt in with Access-Control-Allow-Origin; preflight
+  OPTIONS for methods other than GET or form-type POST
+
+## S46103
+- title: History API
+- publisher: MDN
+- url: https://developer.mozilla.org/en-US/docs/Web/API/History_API
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: pushState, replaceState and the popstate event
+
+## S46104
+- title: IntersectionObserver
+- publisher: MDN
+- url: https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: callback fires when visibility crosses a threshold; default
+  threshold 0; rootMargin; unobserve and disconnect
+
+## S46105
+- title: Pagination (GraphQL)
+- publisher: graphql.org
+- url: https://graphql.org/learn/pagination/
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: cursor-based connections are the most powerful model; cursors
+  opaque; edges hold cursor and node
+
+## S46107
+- title: open-design, craft rulebooks (anti-ai-slop, rtl-and-bidi,
+  animation-discipline)
+- publisher: nexu-io (GitHub; Apache-2.0)
+- url: https://github.com/nexu-io/open-design
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: craft lessons restated in our own words, no text copied: default
+  indigo accents and two-stop hero gradients as tells; force dir ltr on
+  email, URL, phone, IBAN and card fields, dir auto on free text; motion
+  earns its place by reorientation
+
+## S46108
+- title: Webstudio README, licence section
+- publisher: webstudio-is (GitHub)
+- url: https://github.com/webstudio-is/webstudio
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: core under AGPL-3.0-or-later; sdk-components-animation is
+  proprietary under its own EULA
+
+## S46109
+- title: Plasmic README, licence section
+- publisher: plasmicapp (GitHub)
+- url: https://github.com/plasmicapp/plasmic
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: outside platform/ MIT; platform/ AGPL-3.0
+
+## S46110
+- title: Monkeytype LICENSE
+- publisher: monkeytypegame (GitHub)
+- url: https://github.com/monkeytypegame/monkeytype
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: GNU GPL version 3
+
+## S46111
+- title: Licensing a repository
+- publisher: GitHub Docs
+- url: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: without a licence the default copyright applies: no one may
+  reproduce, distribute or make derivative works
