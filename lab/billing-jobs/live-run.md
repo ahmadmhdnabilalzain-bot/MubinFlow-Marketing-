@@ -10,7 +10,6 @@ file. Command, from `packages/host-file`:
 Note: billing has three order routes (website, logo, profile) and no
 "organic social" order, so the second client buys a logo: the case of a
 client who bought a service that is not the website.
-
 ## Client one buys a website
 
 estimate: job `C-0001-J001`, title `Website`, state `estimated`
@@ -25,7 +24,7 @@ website artifacts: assessment-website, landing-page-build, qa-report, website-br
 order job `C-0002-J001`
 scope in: always
 
-## Folder tree of dune-bakery-04fe11
+## Folder tree of dune-bakery-6528b2
 
 ```
 └── clients/
@@ -34,6 +33,8 @@ scope in: always
         │   └── C-0001-J001-website/
         │       ├── media/
         │       ├── order-file/
+        │       │   ├── v1/
+        │       │   │   └── order-file.json
         │       │   └── order.json
         │       ├── reviews/
         │       ├── tests/
@@ -43,7 +44,7 @@ scope in: always
         └── profile.json
 ```
 
-## Folder tree of palm-cafe-881916
+## Folder tree of palm-cafe-0bfb19
 
 ```
 └── clients/
@@ -71,6 +72,7 @@ scope in: always
 | one payment effect | `1` | `1` | pass |
 | order carries the job | `"C-0001-J001"` | `"C-0001-J001"` | pass |
 | one job after two pay calls | `1` | `1` | pass |
+| order file v1 filed | `true` | `true` | pass |
 | website in scope after payment | `true` | `true` | pass |
 | second client own job | `"C-0002-J001"` | `"C-0002-J001"` | pass |
 | website not in scope for logo buyer | `false` | `false` | pass |

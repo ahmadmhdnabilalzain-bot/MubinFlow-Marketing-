@@ -7,7 +7,7 @@
 import { join } from "node:path";
 import {
   marketingBilling, marketingClientFolder, marketingFixture,
-  marketingFolderTree, marketingScopeOf,
+  marketingFileOrderFile, marketingFolderTree, marketingScopeOf,
 } from "../../packages/marketing/src/marketing";
 import { MARKETING_SERVICES, MarketingOperatorSettings }
   from "../../packages/contract/src";
@@ -118,6 +118,13 @@ expect("order carries the job", "C-0001-J001", o1.record.jobNumber);
 const jobs1: any = await host.ports.store.list(one.client, "job");
 out(`jobs held: ${jobs1.records.map((r: any) => r.record.number)}`);
 expect("one job after two pay calls", 1, jobs1.records.length);
+const filed: any = await marketingFileOrderFile({
+  store: host.ports.store, now: () => clock().toISOString() },
+{ client: one.client, jobNumber: "C-0001-J001", version: 1,
+  at: clock().toISOString(), by: { kind: "agent", id: "account-manager" },
+  sections: { "client-brief": ["onboarding-pack v1"],
+    assessments: ["assessment-website v1"] } });
+expect("order file v1 filed", true, filed.ok);
 const after = await inScope(one.client);
 expect("website in scope after payment", true, after.ids.includes("website"));
 out(`scope in: ${after.ids.join(", ")}`);
