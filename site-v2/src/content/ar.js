@@ -1,6 +1,12 @@
 import { SOURCE } from "./source.js";
 
 const S = SOURCE.ar;
+// LEDGER 4kl: no "AI" or its Arabic in site copy; "ذكي" instead.
+const MARKETING_LINE = [
+  "وكلاء أذكياء يعدّون منشوراتك وإعلاناتك وشعاراتك ومواقعك ومحتوى ",
+  "SEO وGEO (الظهور في جوجل وفي الإجابات التي تقدمها أدوات البحث). ",
+  "وأنت تعتمد كل عمل قبل استخدامه.",
+].join("");
 export const ar = {
   lang: "ar", dir: "rtl", prefix: "/ar",
   other: { href: "/en/", label: "English" },
@@ -34,7 +40,7 @@ export const ar = {
   },
   tour: [
     { id: "marketing", count: "التسويق", h: "التسويق، بموافقتك",
-      line: S.sectors.marketing.line, action: S.sectors.marketing.action,
+      line: MARKETING_LINE, action: S.sectors.marketing.action,
       alt: "صفحة العمل في MubinFlow التسويق" },
     { id: "insurance", count: "وسطاء التأمين",
       h: "الوسطاء في نظام واحد", line: S.sectors.insurance.line,
@@ -79,7 +85,7 @@ export const ar = {
         "أرسل نموذج التواصل مع اختيار وسطاء التأمين. وسنردّ عليك ",
         "بالبريد الإلكتروني لترتيبه.",
       ].join("")],
-      ["هل ينشر الذكاء الاصطناعي تسويقي دون علمي؟",
+      ["هل ينشر الوكلاء الأذكياء تسويقي دون علمي؟",
         "لا. أنت تعتمد كل عمل قبل استخدامه."],
     ],
   },
@@ -90,6 +96,10 @@ export const ar = {
   },
   footer: S.footer,
   social: SOURCE.social,
-  sectors: S.sectors,
-  legalLinks: [["/ar/privacy/", "الخصوصية"], ["/ar/terms/", "شروط الاستخدام"]],
+  sectors: {
+    ...S.sectors,
+    marketing: { ...S.sectors.marketing, line: MARKETING_LINE },
+  },
+  // No terms or privacy page is built yet (4kl), so no link.
+  legalLinks: [],
 };

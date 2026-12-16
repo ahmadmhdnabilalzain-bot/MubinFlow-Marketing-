@@ -3,9 +3,10 @@
 // set, no approval by anyone but the creative director, five distinct
 // concepts. It records each step and refuses one out of sequence.
 //   node tools/visual-flow.mjs init <order.json> [--client n]
-//     [--signed a,b]
+//     [--signed a,b] [--job agency-only|client]
 //   node tools/visual-flow.mjs step <order.json> <record.json>
 //     [--doc <document.json>]
+//   node tools/visual-flow.mjs pick <order.json> <pick.json>
 //   node tools/visual-flow.mjs paid <order.json>
 //   node tools/visual-flow.mjs send <order.json> <picture> --job <id>
 //     [--to client] [--own-site yes]   (LEDGER 4kv: a client gets only
@@ -16,8 +17,9 @@ import { fileURLToPath } from 'node:url';
 import { loadLifecycle } from './lib/split.mjs';
 import {
   PICTURE_STEPS, approvalProblems, chainProblems, chosenProblems,
-  citeProblems, conceptLoopProblems, conceptProblems, doneProblems,
-  openPoints, selfSignProblems, sendProblems, startProblems,
+  citeProblems, conceptLoopProblems, conceptProblems,
+  conceptReviewProblems, doneProblems, openPoints, pickProblems,
+  selfSignProblems, sendProblems, startProblems,
 } from './lib/step-loop.mjs';
 import { readMark } from './lib/watermark.mjs';
 
@@ -34,11 +36,15 @@ export function refusals(order, rec, doc, needs, producer) {
   const out = [...startProblems(rec.artifact, order.signed, needs),
     ...chainProblems(rec.artifact, order.signed),
     ...openPoints(other), ...approvalProblems(rec),
-    ...selfSignProblems(rec, producer)];
+    ...selfSignProblems(rec, producer),
+    ...(PICTURE_STEPS.includes(rec.artifact) && order.job === 'agency-only'
+      && !order.ownerGo ? ['no picture call before the owner\'s go on '
+      + 'the five concepts'] : [])];
   if (rec.kind !== 'sign-off') return out;
   out.push(...doneProblems(rec));
   if (rec.artifact === 'website-concept') {
-    out.push(...conceptLoopProblems(doc?.body), ...citeProblems(doc?.body));
+    out.push(...conceptLoopProblems(doc?.body), ...citeProblems(doc?.body),
+      ...conceptReviewProblems(doc?.body, order.job));
   }
   if (rec.artifact === 'website-concept-pictures') {
     out.push(...conceptProblems(doc?.body?.concepts),
@@ -60,7 +66,7 @@ function needsOf(step) {
 function init(file, opts) {
   write(file, { client: opts.client ?? 'fictional', signed:
     (opts.signed ?? '').split(',').filter(Boolean), paid: false,
-    records: [], sent: [] });
+    job: opts.job ?? 'client', pictures: 0, records: [], sent: [] });
   console.log(`order opened: ${file}`);
 }
 
@@ -79,9 +85,29 @@ function step(file, recFile, opts) {
     return;
   }
   order.records.push(rec);
+  if (rec.artifact === 'website-concept-pictures' && doc) {
+    order.pictures = doc.body?.pictures?.length ?? 0;
+  }
   if (rec.kind === 'sign-off') order.signed.push(rec.artifact);
+  if (rec.artifact === 'website-concept' && rec.kind === 'sign-off') {
+    order.ownerGo = Boolean(doc?.body?.conceptReview?.ownerGo);
+  }
   write(file, order);
   console.log(`RECORDED ${rec.artifact} ${rec.kind} by ${rec.role}`);
+}
+
+function pick(file, pickFile) {
+  const order = read(file);
+  const p = read(pickFile);
+  const bad = pickProblems(p, order.job, order.pictures);
+  if (bad.length > 0) {
+    for (const b of bad) console.log(`REFUSED ${b}`);
+    process.exitCode = 1;
+    return;
+  }
+  order.picks = [...(order.picks ?? []), p];
+  write(file, order);
+  console.log(`RECORDED the client's pick ${p.pick}`);
 }
 
 async function send(file, picture, opts) {
@@ -112,6 +138,7 @@ async function main(argv) {
   }
   if (cmd === 'init') init(file, opts);
   else if (cmd === 'step') step(file, rec, opts);
+  else if (cmd === 'pick') pick(file, rec);
   else if (cmd === 'paid') write(file, { ...read(file), paid: true });
   else if (cmd === 'send') await send(file, rec, opts);
   else throw new Error('usage: visual-flow.mjs init|step <order.json> ...');

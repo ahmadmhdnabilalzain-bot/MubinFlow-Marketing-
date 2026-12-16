@@ -84,38 +84,23 @@
     "theIdea": {
       "bigIdea": {
         "$lines": [
-          {
-            "$lines": [
-              "\"From the roaster to your cup\", a site that",
-              "follows"
-            ]
-          },
-          "one bean through roasting, so the visitor ends at",
-          "the shop or the order form."
+          "\"From the roaster to your cup\", a site that",
+          "follows one bean through roasting, so the visitor",
+          "ends at the shop or the order form."
         ]
       },
       "whyItFits": {
         "$lines": [
-          {
-            "$lines": [
-              "the brief asks for more online bean orders and",
-              "more"
-            ]
-          },
-          "visits to the Al Quoz shop; a story told in order",
-          "leads to both."
+          "the brief asks for more online bean orders and",
+          "more visits to the Al Quoz shop; a story told in",
+          "order leads to both."
         ]
       },
       "swapTest": {
         "$lines": [
           "passed; another roastery cannot use the page order",
-          {
-            "$lines": [
-              "without the roasting drum and the dated batches",
-              "that"
-            ]
-          },
-          "only this client has."
+          "without the roasting drum and the dated batches",
+          "that only this client has."
         ]
       }
     },
@@ -165,6 +150,13 @@
           "led": false,
           "screens": "none",
           "sampleDataLabelled": false
+        },
+        "promptData": {
+          "$lines": [
+            "one roasted bean on a dark concrete floor, a thin",
+            "thread of warm light running towards a cup, copper",
+            "and cream, calm ground on the left, no words"
+          ]
         }
       },
       {
@@ -185,6 +177,13 @@
           "led": false,
           "screens": "none",
           "sampleDataLabelled": false
+        },
+        "promptData": {
+          "$lines": [
+            "a roasting drum cut open to show a glowing bed of",
+            "beans, copper glass, dark room, a brass plate",
+            "reading BATCH 07, calm ground on the left"
+          ]
         }
       },
       {
@@ -205,6 +204,13 @@
           "led": false,
           "screens": "none",
           "sampleDataLabelled": false
+        },
+        "promptData": {
+          "$lines": [
+            "a floating map of a Dubai district at dusk made of",
+            "glass tiles, glowing batch pins, copper and",
+            "indigo, no words, calm ground on the left"
+          ]
         }
       },
       {
@@ -225,6 +231,13 @@
           "led": false,
           "screens": "none",
           "sampleDataLabelled": false
+        },
+        "promptData": {
+          "$lines": [
+            "one white cup on a dark table, slim rings of light",
+            "and floating cards of tasting notes orbiting it,",
+            "copper rim light, no words"
+          ]
         }
       },
       {
@@ -245,6 +258,13 @@
           "led": false,
           "screens": "none",
           "sampleDataLabelled": false
+        },
+        "promptData": {
+          "$lines": [
+            "the supplied sack model stacked into a skyline on",
+            "a quay at dawn, pale sea light, no words, calm",
+            "ground on the left"
+          ]
         }
       },
       {
@@ -266,6 +286,12 @@
           "led": false,
           "screens": "none",
           "sampleDataLabelled": false
+        },
+        "promptData": {
+          "$lines": [
+            "a clock face made of roasted beans on a white",
+            "studio floor"
+          ]
         }
       },
       {
@@ -292,7 +318,8 @@
           "led": false,
           "screens": "none",
           "sampleDataLabelled": false
-        }
+        },
+        "promptData": "a spinning globe of coffee beans in space"
       },
       {
         "id": "steam-poster",
@@ -318,7 +345,8 @@
           "led": false,
           "screens": "none",
           "sampleDataLabelled": false
-        }
+        },
+        "promptData": "steam rising from a mug in a pale kitchen"
       }
     ],
     "conceptComments": [
@@ -434,30 +462,15 @@
       "imagery": {
         "$lines": [
           "the client's own photographs of the drum and the",
-          {
-            "$lines": [
-              "beans in window light; no stock images, no",
-              "people's"
-            ]
-          },
-          "faces."
+          "beans in window light; no stock images, no",
+          "people's faces."
         ]
       },
       "motion": {
         "$lines": [
-          {
-            "$lines": [
-              "limits only: 600 ms at most per move; with reduced",
-              "motion"
-            ]
-          },
-          {
-            "$lines": [
-              "set, a still. The movement is chosen in `website-",
-              "motion`,"
-            ]
-          },
-          "after the pictures."
+          "limits only: 600 ms at most per move; with reduced",
+          "motion set, a still. The movement is chosen in",
+          "`website- motion`, after the pictures."
         ]
       }
     },
@@ -471,60 +484,31 @@
       "arabicNote": {
         "$lines": [
           "Modern Standard Arabic, no dialect, written by the",
-          {
-            "$lines": [
-              "copywriter and checked by the arabic-editor;",
-              "Arabic"
-            ]
-          },
-          "is the first view for Arabic browsers; layouts",
-          "mirror, numbers stay Western."
+          "copywriter and checked by the arabic-editor;",
+          "Arabic is the first view for Arabic browsers;",
+          "layouts mirror, numbers stay Western."
         ]
       },
       "never": {
         "$lines": [
-          {
-            "$lines": [
-              "superlatives without a fact, health claims,",
-              "discount"
-            ]
-          },
-          "shouting."
+          "superlatives without a fact, health claims,",
+          "discount shouting."
         ]
       }
     },
     "visualAndThreeDDirection": {
       "direction": {
         "$lines": [
-          {
-            "$lines": [
-              "close, warm, tactile images of beans, steam and",
-              "the"
-            ]
-          },
-          "drum."
+          "close, warm, tactile images of beans, steam and",
+          "the drum."
         ]
       },
       "threeD": {
         "$lines": [
-          {
-            "$lines": [
-              "Not applicable: no 3D model is made for the page;",
-              "the Home"
-            ]
-          },
-          {
-            "$lines": [
-              "hero comes from `website-concept-pictures`, and",
-              "Blender"
-            ]
-          },
-          {
-            "$lines": [
-              "only where the client's own bag must keep its",
-              "exact shape."
-            ]
-          }
+          "Not applicable: no 3D model is made for the page;",
+          "the Home hero comes from `website-concept-",
+          "pictures`, and Blender only where the client's own",
+          "bag must keep its exact shape."
         ]
       },
       "fallback": "Not applicable: no 3D on the page.",
@@ -534,6 +518,10 @@
           "included."
         ]
       }
+    },
+    "conceptReview": {
+      "job": "client",
+      "shownToClient": false
     }
   }
 }

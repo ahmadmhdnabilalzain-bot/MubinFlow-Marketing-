@@ -6200,3 +6200,13 @@ The owner's words are in
 - **Decided**: account-manager and client-onboarding run Opus, so
   they can adapt each conversation case by case (4le). This extends
   4hg; every other role is unchanged.
+
+### 4lg. The search line names all five parts (owner, 16 Dec)
+
+- **Owner**: "No they all has to be mentioned. "Search" is not
+  enough", to the lead's proposal of "Search" as the public name.
+- **Decided**: wherever the search service is named to the public or
+  a client (site, catalogue, order screens, quotes, reports), all
+  five parts are named: SEO, GEO, AEO, AIO and SXO, each with a plain
+  line on what it does. No shorter umbrella name stands alone. Arabic
+  pages carry the same five, with the plain lines in MSA.

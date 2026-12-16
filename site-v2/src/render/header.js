@@ -1,4 +1,12 @@
 import { esc } from "./util.js";
+import { built } from "../content/products.js";
+
+// A button only where its page is built (LEDGER 4kl).
+function cta(t, attrs) {
+  const href = built(`${t.prefix}/contact/`);
+  return href ? `<a ${attrs} href="${href}">
+      <span>${esc(t.cta)}</span></a>` : "";
+}
 
 export function header(t) {
   const { ui } = t;
@@ -14,8 +22,7 @@ export function header(t) {
     <a class="bar__lang" href="${t.other.href}"
       lang="${t.lang === "ar" ? "en" : "ar"}"
       hreflang="${t.lang === "ar" ? "en" : "ar"}">${esc(t.other.label)}</a>
-    <a class="btn btn--bar" href="${t.prefix}/contact/" data-magnet>
-      <span>${esc(t.cta)}</span></a>
+    ${cta(t, 'class="btn btn--bar" data-magnet')}
     <button class="bar__menu" type="button" aria-expanded="false"
       aria-controls="drawer" data-menu><span>${esc(ui.menu)}</span>
       <i aria-hidden="true"></i></button>
@@ -26,7 +33,7 @@ export function header(t) {
   <button class="drawer__close" type="button" data-menu-close>
     <span>${esc(ui.close)}</span></button>
   <ul class="drawer__list">${links}</ul>
-  <a class="btn" href="${t.prefix}/contact/"><span>${esc(t.cta)}</span></a>
+  ${cta(t, 'class="btn"')}
   <a class="bar__lang" href="${t.other.href}"
     lang="${t.lang === "ar" ? "en" : "ar"}">${esc(t.other.label)}</a>
   <img class="drawer__prev drawer__prev--marketing" alt=""

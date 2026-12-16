@@ -6,9 +6,17 @@ function social(t) {
     .join("");
 }
 
+// Only pages that are built are linked (LEDGER 4kl). With none, no column.
+function legal(t) {
+  if (!t.legalLinks.length) return "";
+  const f = t.footer;
+  return `    <nav aria-label="${esc(f.legal)}"><h2>${esc(f.legal)}</h2>
+      <ul>${t.legalLinks.map(([h, l]) =>
+        `<li><a href="${h}">${esc(l)}</a></li>`).join("")}</ul></nav>`;
+}
+
 export function footer(t) {
   const f = t.footer;
-  const p = t.prefix;
   const prod = ["marketing", "insurance"].map((id) =>
     `<li><a href="#${id}">${esc(t.sectors[id].name)}</a></li>`).join("");
   return `
@@ -23,11 +31,8 @@ export function footer(t) {
     <nav aria-label="${esc(f.company)}"><h2>${esc(f.company)}</h2>
       <ul><li><a href="https://quotesdone-technologies.com"
         rel="noopener">${esc(f.about)}</a></li>
-      <li><a href="${p}/contact/">${esc(f.contact)}</a></li>
       ${social(t)}</ul></nav>
-    <nav aria-label="${esc(f.legal)}"><h2>${esc(f.legal)}</h2>
-      <ul>${t.legalLinks.map(([h, l]) =>
-        `<li><a href="${h}">${esc(l)}</a></li>`).join("")}</ul></nav>
+${legal(t)}
   </div>
   <div class="foot__base">
     <p>${isolate(f.made)} ${esc(f.licence)}.</p>

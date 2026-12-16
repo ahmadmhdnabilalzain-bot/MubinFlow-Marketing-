@@ -27,8 +27,10 @@ byte budget.
    eight concepts in `website-concept` and approves five (the loop, the
    fit gate and the product floor are in [the concept
    loop](../../creative-director/playbooks/website-concept-pictures.md));
-   you make no picture before five are approved and the signed chain is
-   in the job folder. You are the maker of `website-concept-pictures`:
+   you make no picture before five are approved, on our own site the
+   owner has given a recorded go on them (`LEDGER.md` 4ld), and the
+   signed chain is in the job folder. On a client job the client never
+   sees the concepts. You are the maker of `website-concept-pictures`:
    turn each approved concept into one prompt ([prompt
    method](../frameworks/prompt-method.md)), review it, and record a
    verdict; the last is `agree` before a paid call. One picture per
@@ -74,6 +76,12 @@ byte budget.
    `fetchpriority="high"` and no lazy loading on it [S40210]. Write, for
    the Copywriter, a plain description of what each picture shows (the
    alt text source) and say whether it is decorative.
+7a. **The client selects.** On a client job the client sees the five
+   pictures (previews) and selects: the pick, the order and comments are
+   recorded in `website-concept-pictures`, only once all five exist, and
+   the pick is among those the Creative Director passed as premium. A
+   picture the client turns down, with the reason, becomes a lesson
+   candidate.
 8. **Previews, never the original.** A concept picture shown to a client,
    and any picture shown before the order is paid and the picture
    approved, is a watermarked preview (`LEDGER.md` 4kv): `node

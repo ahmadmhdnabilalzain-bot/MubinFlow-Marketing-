@@ -204,3 +204,76 @@ export function sendProblems({ to, marked, ownSite, paid, approved }) {
   }
   return out;
 }
+
+/** The fingerprint of the approved set, the same as the contract's
+ * (cyrb53 over the five as shown): a changed concept changes it. */
+export function conceptFingerprint(list) {
+  const text = [...list].filter((c) => c.status === 'approved')
+    .sort((a, b) => a.id.localeCompare(b.id)).map((c) => [c.id,
+      c.centralIdea, c.device, c.composition, c.world, c.promptData]
+      .join('|')).join('\n');
+  let h1 = 0xdeadbeef;
+  let h2 = 0x41c6ce57;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text.charCodeAt(i);
+    h1 = Math.imul(h1 ^ ch, 2654435761);
+    h2 = Math.imul(h2 ^ ch, 1597334677);
+  }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^
+    Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^
+    Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16);
+}
+
+/** Who sees the five concepts (LEDGER 4ld). Our own site (agency-only):
+ * the owner sees them and gives a go on the five approved, with no concept
+ * changed after it. A client job: the client never sees or approves a
+ * concept; the creative director's approval is final. No go, no picture
+ * call on our own site. */
+export function conceptReviewProblems(body, job) {
+  const rv = body?.conceptReview;
+  if (!rv) return ['website-concept: no concept review (who sees the five)'];
+  if (rv.job !== job) {
+    return [`website-concept: reviewed as ${rv.job}, the job is ${job}`];
+  }
+  if (job === 'client') {
+    return rv.shownToClient === false ? []
+      : ['website-concept: a client job shows no concept to the client'];
+  }
+  const go = rv.ownerGo;
+  if (!go) return ['website-concept: no owner go on the five concepts'];
+  const all = list(body.landingConcepts);
+  const ids = all.filter((c) => c.status === 'approved').map((c) => c.id)
+    .sort().join();
+  const out = [];
+  if (ids !== [...list(go.set)].sort().join()) {
+    out.push('website-concept: the go is on a set other than the five ' +
+      'approved');
+  }
+  if (go.fingerprint !== conceptFingerprint(all)) {
+    out.push('website-concept: a concept changed after the go; the ' +
+      'owner sees the set again and gives a new go');
+  }
+  if (go.by?.role !== 'owner') {
+    out.push('website-concept: the go is given by the owner');
+  }
+  return out;
+}
+
+/** The client's selection among the five pictures (LEDGER 4ld): a client
+ * job only, and only once all five pictures exist. */
+export function pickProblems(pick, job, pictures) {
+  const out = [];
+  if (job !== 'client') {
+    out.push('pick: only a client job has a client selection');
+  }
+  if (!(pictures >= CONCEPT_COUNT)) {
+    out.push(`pick: the five pictures do not exist yet (${pictures ?? 0})`);
+  }
+  const order = list(pick?.order);
+  if (order.length !== CONCEPT_COUNT || pick?.pick !== order[0]) {
+    out.push('pick: the client puts the five in order, the pick first');
+  }
+  return out;
+}

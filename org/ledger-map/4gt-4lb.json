@@ -365,8 +365,10 @@
   {
     "id": "4ih",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
+      "site-v2/tests/site.test.mjs",
+      "test: 4ih/4ir: the eight products, live flags, no HR product",
       "site-v2/src/content/products.js"
     ],
     "fix": "Test PRODUCTS: ids, live flags, no HR product"
@@ -374,8 +376,10 @@
   {
     "id": "4ii",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
+      "site-v2/tests/site.test.mjs",
+      "test: 4ii: footer carries the licence line, both languages",
       "site-v2/src/render/footer.js"
     ],
     "fix": "Test the footer carries the licence on both languages"
@@ -400,8 +404,10 @@
   {
     "id": "4il",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
+      "site-v2/tests/site.test.mjs",
+      "test: 4il/4is: Marketing leads to its home, others to contact",
       "site-v2/src/content/products.js"
     ],
     "fix": "Build both pages and add a link-target test"
@@ -459,8 +465,10 @@
   {
     "id": "4ir",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
+      "site-v2/tests/site.test.mjs",
+      "test: 4ih/4ir: the eight products, live flags, no HR product",
       "site-v2/src/content/products.js"
     ],
     "fix": "Test PRODUCTS ids, live flags and hrefFor"
@@ -468,8 +476,10 @@
   {
     "id": "4is",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
+      "site-v2/tests/site.test.mjs",
+      "test: 4is: a coming-soon card is name and mark only",
       "site-v2/src/content/products.js"
     ],
     "fix": "Render test: a not-live card has no a, button or text"
@@ -870,13 +880,14 @@
   {
     "id": "4kl",
     "class": "rule",
-    "grade": "conflict",
+    "grade": "partial",
     "evidence": [
-      "site-v2/src/content/en.js",
-      "site-v2/src/content/ar.js",
-      "site-v2/scripts/render.mjs"
+      "site-v2/tests/site.test.mjs",
+      "test: 4kl: copy has no AI, in either language",
+      "test: 4kl: footer links lead to built pages",
+      "test: 4kl: after the build, every internal link has a built file"
     ],
-    "fix": "copy-lint \"AI\" rule; build the pages; link-target test"
+    "fix": "Open: contact, terms, privacy pages (4ky job); todo test"
   },
   {
     "id": "4km",

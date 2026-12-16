@@ -1,5 +1,5 @@
 import { esc, words, isolate } from "./util.js";
-import { PRODUCTS, hrefFor } from "../content/products.js";
+import { PRODUCTS, hrefFor, built } from "../content/products.js";
 
 function shot(t, c) {
   const p = PRODUCTS.find((x) => x.id === c.id);
@@ -10,9 +10,16 @@ function shot(t, c) {
 
 function action(t, c) {
   const p = PRODUCTS.find((x) => x.id === c.id);
-  if (!c.action || !p) return "";
-  return `<a class="btn" href="${hrefFor(p, t.prefix)}" data-magnet>
+  const href = p && built(hrefFor(p, t.prefix));
+  if (!c.action || !href) return "";
+  return `<a class="btn" href="${href}" data-magnet>
     <span>${esc(c.action)}</span></a>`;
+}
+
+function button(t, label) {
+  const href = built(`${t.prefix}/contact/`);
+  return href ? `<a class="btn" href="${href}" data-magnet>
+      <span>${esc(label)}</span></a>` : "";
 }
 
 function chapter(t, c, i) {
@@ -46,8 +53,7 @@ export function tour(t) {
     <h1 id="h1" class="chapter__h" aria-label="${esc(h.h1)}">
       ${words(h.h1)}</h1>
     <p class="chapter__line">${esc(h.lede)}</p>
-    <a class="btn" href="${t.prefix}/contact/" data-magnet>
-      <span>${esc(t.cta)}</span></a>
+    ${button(t, t.cta)}
     <a class="cue" href="#marketing">${esc(h.cue)}</a>
   </section>
   ${t.tour.map((c, i) => chapter(t, c, i)).join("")}
