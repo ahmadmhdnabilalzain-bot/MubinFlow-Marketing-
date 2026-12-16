@@ -53,6 +53,20 @@ Social and conversational:
 - Sahl, `TfevL8tqOhb9PBTrfU9u`: man, middle-aged, conversational;
   notice not stated.
 
+Open-weight candidate, pending the owner's blind test:
+- Audar-TTS-V1-Flash (AudarAI, 0.55 B, runs on CPU): claims Gulf and
+  Emirati Arabic and clones a voice from a 5 to 15 second clip.
+  Licence read in full 2026-12-16 [S40303]: s2.3 allows commercial use
+  of the model and its Outputs, s2.6 sets no cap or field-of-use
+  limit, s4.4 claims no ownership of Outputs. Duties on us: s14 the
+  user indemnifies AudarAI, s9 the user answers for the law, and
+  cloning is for consented voices only [S40304]. So client advertising
+  is allowed; the weights licence is separate from the repository's
+  Apache-2.0. Not cleared: no one has heard it, its shipped reference
+  voices are not Emirati by their words, and the run is blocked (see
+  `lab/voice-ab/MEASURES.md`). Vendor benchmark figures are theirs, not
+  ours. The Emirati reference clip needs the speaker's consent. [S40305]
+
 A woman-facing service (a clinic for women, a salon) takes a woman's
 voice from the list; Arabic address to a woman is feminine and stated
 in the script (see [spoken Arabic](../playbooks/spoken-arabic.md)).

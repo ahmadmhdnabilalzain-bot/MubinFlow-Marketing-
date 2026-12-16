@@ -1190,3 +1190,46 @@ figures stay from S17 and S18.
   Verbatim: "Every sound comes with the data needed to choose it, place
   it in time and mix it: what it is, when to use it and when not to,
   its length, its sync point and its level."
+
+## S40303
+- title: AudarAI Open License, Version 1.0 (full text, sections 2, 4, 14)
+- publisher: AUDARAI PTE. LTD.
+- url: https://www.audarai.com/license/audarai-open-license-v1.0/
+- published: 2026
+- retrieved: 2026-12-16
+- tier: P
+- supports: the licence of the Audar-TTS-V1-Flash weights. Verbatim:
+  "2.3 Commercial Rights. Use the Licensed Materials, Modified
+  Materials, Outputs, and Integrated Products for commercial or
+  non-commercial purposes" and "2.6 No Commercial Cap. No revenue cap,
+  user cap, field-of-use restriction, royalty, or reporting obligation
+  applies"; "4.4 ... AudarAI does not claim ownership of Outputs";
+  s14 makes the user indemnify AudarAI for use of Outputs; s9 puts
+  legal compliance of Outputs on the user. The copy in the model
+  repository's LICENSE file carries the same title and opening text.
+
+## S40304
+- title: Audar-TTS-V1 repository README and NOTICE
+- publisher: AudarAI (GitHub)
+- url: https://github.com/AudarAI/Audar-TTS-V1
+- published: 2026
+- retrieved: 2026-12-16
+- tier: S
+- supports: the repository code is Apache-2.0 and the weights are
+  licensed separately (Flash: AudarAI Open v1.0; Turbo: Community;
+  Pro: Enterprise). Flash is 0.55 B parameters, GGUF runs on CPU,
+  zero-shot cloning from a 5 to 15 second reference clip, "consented
+  voices only". The Arabic benchmark figures there are the vendor's
+  own and not repeated here as findings.
+
+## S40305
+- title: Audar-TTS-V1-Flash model card and files
+- publisher: AudarAI (Hugging Face)
+- url: https://huggingface.co/audarai/Audar-TTS-V1-Flash
+- published: 2026-07-07
+- retrieved: 2026-12-16
+- tier: S
+- supports: licence "audarai-open-license-v1.0"; GGUF Q4_K_M file of
+  462 MB; six synthetic demo reference voices. The codec it needs,
+  neuphonic/neucodec (Apache-2.0), is a gated repository: a download
+  needs a signed-in Hugging Face account that has accepted its terms.

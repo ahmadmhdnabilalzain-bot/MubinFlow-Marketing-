@@ -184,6 +184,9 @@ Frameworks:
   read for IAMF profiles and fields, BW64, chna, ADM and the
   "cartesian" coordinate flag.
 - [Phone playback](frameworks/phone-playback.md): read for phone listening.
+- Open-weight Gulf voice candidate (Audar Flash): see
+  [the Gulf voice shortlist](frameworks/gulf-voice-shortlist.md); not
+  cleared until the owner's blind test (`lab/voice-ab`).
 - [Generated audio faults](frameworks/generated-audio-faults.md):
   read to name a fault and its cure.
   Before any generated voice, effect or music is used, run the

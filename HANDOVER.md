@@ -125,6 +125,10 @@ Then do section B at once. Do not ask the owner anything these answer.
   47 s wall). r1 and r2 made; the creative director's picture review
   (`docs/reviews/site-v3-picture-review.md`) takes R1 to Blender with
   R2 as alternate. Waiting on the owner's pick.
+- Voice candidate (Audar Flash) merged as a candidate only: licence
+  allows commercial use; no samples yet. Blocked on a paid ElevenLabs
+  plan (owner, deferred), a Hugging Face sign-in to accept the free
+  codec terms, and a consented Emirati reference clip.
 
 ### B. First task: the site build (start it now)
 
