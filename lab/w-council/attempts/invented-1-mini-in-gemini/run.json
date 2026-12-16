@@ -1,0 +1,66 @@
+{
+ "job": "C-0001-J001",
+ "status": "refused",
+ "refusedWhy": "a client job takes no cheap seat (LEDGER 4db): gemini-creative-director on gemini-4-carbon",
+ "coreHash": "4c865be850bc8a052517703fc1847d83c9f94d051c15c98ac6ff66fc83dbcb2c",
+ "seats": [
+  {
+   "id": "gemini-creative-director",
+   "vendor": "google",
+   "model": "gemini-4-carbon",
+   "ms": 0,
+   "costUsd": 0,
+   "core": {
+    "hash": "",
+    "readsPacks": false,
+    "filesRead": []
+   },
+   "cited": [],
+   "failures": []
+  },
+  {
+   "id": "claude-sonnet",
+   "vendor": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "ms": 0,
+   "costUsd": 0,
+   "core": {
+    "hash": "",
+    "readsPacks": true,
+    "filesRead": []
+   },
+   "cited": [],
+   "failures": []
+  },
+  {
+   "id": "claude-sonnet-web",
+   "vendor": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "ms": 0,
+   "costUsd": 0,
+   "core": {
+    "hash": "",
+    "readsPacks": true,
+    "filesRead": []
+   },
+   "cited": [],
+   "failures": []
+  }
+ ],
+ "notes": [],
+ "drafts": [],
+ "dropped": [],
+ "reviews": [],
+ "picks": [],
+ "elapsedMs": 1,
+ "targetMs": 120000,
+ "limitMs": 300000,
+ "withinTarget": true,
+ "phaseMs": {
+  "brainstorm": 0,
+  "draft": 0,
+  "review": 0,
+  "bench": 0
+ },
+ "costUsd": 0
+}
