@@ -27,7 +27,7 @@ main, .company { position: relative; z-index: 1; }
   position: fixed; inset-block-start: 0; inset-inline: 0; z-index: 20;
   display: flex; justify-content: space-between; align-items: center;
   padding: 1.1rem var(--gutter) 1.6rem;
-  background: linear-gradient(oklch(0.194 0.016 256.8) 72%, transparent);
+  background: var(--ink);
 }
 .mark img { width: clamp(8.5rem, 14vw, 10.75rem); height: auto; }
 .lang {
@@ -192,3 +192,5 @@ h2 { font-size: var(--step-2); line-height: 1.05; font-weight: 650;
   .rail li:has(a) { min-height: 3rem; }
   .rail a { display: block; padding-block: 0.5rem; }
 }
+
+.company .made bdi { white-space: nowrap; }

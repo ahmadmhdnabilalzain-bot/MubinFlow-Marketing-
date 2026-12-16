@@ -63,3 +63,19 @@ See the end of REVIEW.md for the final claim and why.
   stays "weekend". Page: frameworks/premium-brand-sites.md.
 - Content credentials: model masters carry a Google C2PA manifest; the
   repaired masters and the AVIF/WebP files carry none. No claim made.
+
+## Grade claimed
+"Weekend". Real three.js scene (flat ink windows, thin thread), a
+Blender-rendered R1 hero picture (Nano Banana 3 finish from Blender
+passes, repaired in vector), no authored .glb on the page (the earlier
+station.glb is archived, not loaded). No claim above weekend. The CD
+never signed accept. Pack pages: frameworks/premium-brand-sites.md,
+library/craft/review-loop.md.
+
+## Lead decisions on the loop
+- After three web returns, the lead decided: fix the two open points
+  free (done), go to films. After two film returns the loop stopped; the
+  three small fixes after round 2 are unreviewed.
+- Phone: no 3D canvas; the hero picture is the phone visual; the sector
+  chooser sits before the picture (CRO) and the CD asked for the picture
+  first: left as a logged conflict.

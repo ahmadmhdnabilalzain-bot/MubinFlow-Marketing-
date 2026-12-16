@@ -58,7 +58,7 @@ export async function startScene(canvas, opts) {
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     const side = document.documentElement.dir === "rtl" ? 1 : -1;
-    camera.setViewOffset(w, h, phone ? 0 : side * 0.34 * w,
+    camera.setViewOffset(w, h, phone ? 0 : side * 0.24 * w,
       phone ? 0.2 * h : 0, w, h);
     keys = sectionKeys(document.body, phone);
   };
@@ -81,7 +81,7 @@ export async function startScene(canvas, opts) {
       new THREE.Vector3(pointer.x * 1.2, -pointer.y * 0.8, 0));
     camera.lookAt(eye.look);
     const reveal = revealAt(keys, y, us);
-    thread.mat.uniforms.uReveal.value = reveal;
+    thread.mat.uniforms.uReveal.value = Math.min(reveal, us[0] + 0.004);
     thread.mat.uniforms.uTime.value = quiet ? 0 : t;
     picking.update(t);
     renderer.render(scene, camera);
@@ -103,7 +103,7 @@ function placeStation(scene, curve, u, i) {
   const dir = document.documentElement.dir === "rtl" ? -1 : 1;
   g.add(slab(i, LIVE.has(i), dir));
   g.userData.id = i;
-  g.position.copy(curve.getPointAt(u)).add(new THREE.Vector3(0.6, 0, -1.4));
+  g.position.copy(curve.getPointAt(u)).add(new THREE.Vector3(0.6, 0, -1.4 * dir));
   g.rotation.y = dir < 0 ? 0.55 - Math.PI : -0.55;
   scene.add(g);
   return g;

@@ -87,3 +87,17 @@ for a 4090; the lead reads the real bill.
 | gemini direction check r2a (CD web) | 12-16 | 1 call | 0.1623 |
 | gemini direction check r2b (CD web) | 12-16 | 1 call | 0.1656 |
 | gemini direction check r3 (CD web) | 12-16 | 1 call | 0.1636 |
+| film f1-en-390 390x844 | 12-16 | 41 s | 0.013 |
+| film f1-en-1440 1440x900 | 12-16 | 66 s | 0.020 |
+| film f1-ar-390 390x844 | 12-16 | 90 s | 0.028 |
+| film f1-ar-1440 1440x900 | 12-16 | 114 s | 0.035 |
+| film f2-ar-390 390x844 | 12-16 | 33 s | 0.010 |
+| film f2-en-390 390x844 | 12-16 | 66 s | 0.020 |
+| film f2-ar-1440 1440x900 | 12-16 | 90 s | 0.028 |
+| film f2-en-1440 1440x900 | 12-16 | 114 s | 0.035 |
+| film f3-ar-1440 1440x900 | 12-16 | 65 s | 0.020 |
+| film f3-en-390 390x844 | 12-16 | 90 s | 0.028 |
+| film f3-ar-390 390x844 | 12-16 | 114 s | 0.035 |
+| film f3-en-1440 1440x900 | 12-16 | 138 s | 0.043 |
+| gemini film review r1 (CD film) | 12-16 | 1 call | 0.1825 |
+| gemini film review r2 (CD film) | 12-16 | 1 call | 0.1796 |

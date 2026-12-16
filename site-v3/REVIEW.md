@@ -107,3 +107,29 @@ solid behind the text; hero sizes for phone.
 Five rounds recorded, all `fix`. No round ended `accept`. By the
 lead's instruction (no more scene-polish rounds) the loop stops here;
 the art direction moves to concept pictures (PICTURES.md).
+
+## Round 6 onward: the R1 page (English and Arabic)
+
+Context: the owner chose R1 (product screens); the hero is the R1
+picture, the live scene below was reskinned to match (matte ink windows,
+thin thread, no bloom). Gates run on the built page:
+
+- Quality-reviewer subagent on the pictures: first `fixes-needed` (one
+  check mark missing in Arabic), fixed, re-run PASS.
+- CRO subagent: round 1 fixes-needed, round 2 PASS. SEO subagent: round 1
+  fixes-needed, round 2 PASS.
+- Creative director (Gemini, kit web): round 1 RETURN, direction checks
+  r2a RETURN, r2b RETURN, r3 RETURN. By the lead's decision after three
+  returns (two open points: Arabic thread anchor, yellow across the
+  Insurance window) both were fixed free: thread stops at the Marketing
+  station, mirrored anchor retuned so it ends on the dot.
+- Creative director (Gemini, kit film, GPU films): round 1 RETURN (pill
+  over the light footer, header bleed, phone order, Insurance window crop,
+  Arabic footer wrapping), round 2 RETURN (pill still over the footer
+  by a few frames, Insurance window edge crop, footer company name at 390
+  clipped by my own no-wrap rule). After two returns the loop stopped, as
+  the lead set. Fixes made after round 2, not re-reviewed by the CD:
+  pill margin 150 px, scene view offset 0.24, no-wrap scoped to the
+  Arabic colophon only. Final films f3 in compare/ (gpu true, RTX 4090).
+
+Honest status: no round ended `accept`. The last CD verdict is RETURN.

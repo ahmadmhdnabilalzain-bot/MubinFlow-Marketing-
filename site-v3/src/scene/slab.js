@@ -22,7 +22,7 @@ function marketing(g, live, dir, card) {
   }
   if (!live) return;
   const dot = new THREE.Mesh(new THREE.SphereGeometry(0.26, 24, 16), M.dot);
-  dot.position.set(0, 0, 0.4);
+  dot.position.set(0, dir < 0 ? -0.45 : 0, 0.4);
   g.add(dot);
 }
 

@@ -29,9 +29,10 @@ export function pinChooser() {
   const state = { hero: true, end: false };
   const sync = () => nav.classList.toggle("show",
     !state.hero && !state.end);
-  const watch = (el, key, th) => new IntersectionObserver(([e]) => {
-    state[key] = e.isIntersecting; sync();
-  }, { threshold: th }).observe(el);
+  const watch = (el, key, th, margin = "0px") => new IntersectionObserver(
+    ([e]) => { state[key] = e.isIntersecting; sync(); },
+    { threshold: th, rootMargin: margin }).observe(el);
   watch(hero, "hero", 0.02);
-  watch(document.querySelector(".company"), "end", 0.05);
+  // gone before the light footer reaches the pill
+  watch(document.querySelector(".company"), "end", 0, "0px 0px -150px 0px");
 }
