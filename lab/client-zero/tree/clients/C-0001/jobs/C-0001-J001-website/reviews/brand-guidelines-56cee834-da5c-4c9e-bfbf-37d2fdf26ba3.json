@@ -1,0 +1,11 @@
+{
+  "artifact": "brand-guidelines",
+  "at": "2026-12-16T18:11:40.422Z",
+  "client": "mubinflow-9bd83d",
+  "id": "56cee834-da5c-4c9e-bfbf-37d2fdf26ba3",
+  "jobNumber": "C-0001-J001",
+  "reviewer": "arabic-editor",
+  "summary": "Diffed v2 to v3: only the version, the merged Arabic-name open item (client owns spelling and sheet approval; account-manager takes it to the client), the teal banned-pair reason, imagery light and colour grade, and one anti-reference reason changed. No Arabic string, type, digit, RTL or logo rule moved. Nothing harms Arabic readers; the sheet dependency is intact.",
+  "verdict": "approved",
+  "version": 3
+}

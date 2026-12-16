@@ -1,0 +1,10 @@
+{
+ "role": "arabic-editor",
+ "artifact": "brand-guidelines",
+ "version": 3,
+ "round": 3,
+ "verdict": "agree",
+ "closes": [],
+ "points": [],
+ "summary": "Diffed v2 to v3: only the version, the merged Arabic-name open item (client owns spelling and sheet approval; account-manager takes it to the client), the teal banned-pair reason, imagery light and colour grade, and one anti-reference reason changed. No Arabic string, type, digit, RTL or logo rule moved. Nothing harms Arabic readers; the sheet dependency is intact."
+}

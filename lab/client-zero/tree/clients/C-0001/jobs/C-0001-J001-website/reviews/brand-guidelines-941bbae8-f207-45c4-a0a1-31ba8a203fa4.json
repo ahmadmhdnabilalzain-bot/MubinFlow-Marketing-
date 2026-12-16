@@ -1,0 +1,11 @@
+{
+  "artifact": "brand-guidelines",
+  "at": "2026-12-16T18:11:40.441Z",
+  "client": "mubinflow-9bd83d",
+  "id": "941bbae8-f207-45c4-a0a1-31ba8a203fa4",
+  "jobNumber": "C-0001-J001",
+  "reviewer": "account-manager",
+  "summary": "Signed off v2 (account-manager). Checked against LEDGER 4if, 4ie, 4kj, 4kl, 4ks, 4kn, 4ku, palette.css, brand files and globals.css: hex, CMYK and 14 contrast ratios recompute (only 0.01 rounding). No clash with the signed strategy's tone, image or must-not-claim rows. Owner questions are listed, none invented. Arabic editor agreed in round 2. Three non-blocking notes.",
+  "verdict": "approved",
+  "version": 2
+}

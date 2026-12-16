@@ -1,4 +1,4 @@
-# Order file, job C-0001-J001 (website for MubinFlow), version 4
+# Order file, job C-0001-J001 (website for MubinFlow), version 5
 
 Client zero: MubinFlow (mubinflow.ae), by QuotesDone Technologies,
 Dubai. The client is ourselves. Every agent reads this file first and
@@ -43,7 +43,9 @@ cites it in its work (LEDGER 4kh). The step record names the version.
    research-dossier v2, marketing-strategy v6 (signed by account-
    manager, approved internally by managing-director; the OWNER's
    client approval is awaited): `lab/client-zero/work/
-   marketing-strategy/signed.json` and `plain-statements.md`.
+   marketing-strategy/signed.json` and `plain-statements.md`;
+   brand-guidelines v3 (arabic-editor agreed, account-manager
+   signed): `lab/client-zero/work/brand-guidelines/signed.json`.
 
 ## What we sell (the repo is the source)
 

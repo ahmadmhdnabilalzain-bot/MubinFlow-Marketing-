@@ -1,0 +1,11 @@
+{
+  "artifact": "brand-guidelines",
+  "at": "2026-12-16T18:11:40.447Z",
+  "client": "mubinflow-9bd83d",
+  "id": "39a4d364-1268-4ae6-8f0e-c5a081506a3d",
+  "jobNumber": "C-0001-J001",
+  "reviewer": "account-manager",
+  "summary": "Signed off v3 (account-manager). Diff v2 to v3 shows only the version, the merged Q26 open item, the teal row, imagery.light, imagery.colourGrade and antiReferences[0]. Nothing else changed. No 'cheap' wording remains; the one 'Owner's words' hit is the name provenance row, which is fine. Validator VALID, line check passes.",
+  "verdict": "approved",
+  "version": 3
+}

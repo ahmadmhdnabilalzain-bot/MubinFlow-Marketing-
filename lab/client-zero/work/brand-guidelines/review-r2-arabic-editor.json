@@ -1,0 +1,76 @@
+{
+ "role": "arabic-editor",
+ "artifact": "brand-guidelines",
+ "version": 2,
+ "round": 2,
+ "verdict": "agree",
+ "closes": [
+  {
+   "id": "P1",
+   "how": "fixed",
+   "reason": "layout now says 15ch per line, never cut"
+  },
+  {
+   "id": "P2",
+   "how": "fixed",
+   "reason": "conflict named; Latin bdi rule in scripts and provenance"
+  },
+  {
+   "id": "P3",
+   "how": "fixed",
+   "reason": "spelling item owned by client; account-manager item added"
+  },
+  {
+   "id": "P4",
+   "how": "fixed",
+   "reason": "sheet governs; Arabic HOLD on copywriter and film-editor hand-offs"
+  },
+  {
+   "id": "P5",
+   "how": "fixed",
+   "reason": "diacritics rule added to the Arabic sample"
+  },
+  {
+   "id": "P6",
+   "how": "fixed",
+   "reason": "avoid list scoped, Arabic forms added"
+  },
+  {
+   "id": "P7",
+   "how": "fixed",
+   "reason": "no-dialect rule scoped to this site job"
+  },
+  {
+   "id": "P8",
+   "how": "fixed",
+   "reason": "Arabic labels exempted; names and قريباً listed"
+  },
+  {
+   "id": "P9",
+   "how": "fixed",
+   "reason": "agreement forms listed; AR-7 excluded"
+  },
+  {
+   "id": "P10",
+   "how": "fixed",
+   "reason": "fallback, Latin-first, English-only tracking; x-height marked unverified"
+  },
+  {
+   "id": "P11",
+   "how": "fixed",
+   "reason": "5,000 درهم; dir=ltr for phones and prices"
+  },
+  {
+   "id": "P12",
+   "how": "fixed",
+   "reason": "Arabic silence line flagged for sheet; logical start/end"
+  },
+  {
+   "id": "P13",
+   "how": "answered",
+   "reason": "Truncation to two decimals is harmless: every pair clears its threshold."
+  }
+ ],
+ "points": [],
+ "summary": "All 13 points closed against v2 itself, not the answers. P1 to P12 are fixed in the text; P13 is answered, since the ratios clear every threshold. No new fault of fact or rule found. Minor: v2 dropped 'cited' and 'reply in X hours' from the avoid list, not blocking. The Arabic sheet stays the gate for every Arabic piece."
+}

@@ -1,0 +1,38 @@
+{
+  "at": "2026-12-16T18:11:42.406Z",
+  "by": {
+    "id": "account-manager",
+    "kind": "agent"
+  },
+  "client": "mubinflow-9bd83d",
+  "jobNumber": "C-0001-J001",
+  "sections": {
+    "assessments": [
+      "assessment-website v2 signed"
+    ],
+    "business-read": [
+      "lab/client-zero/order-file.md"
+    ],
+    "client-brief": [
+      "client-brief v2 signed"
+    ],
+    "competitor-watch": [
+      "inside research-dossier v2"
+    ],
+    "research-dossier": [
+      "research-dossier v2 signed"
+    ],
+    "signed-steps": [
+      "client-brief v2",
+      "assessment-website v2",
+      "research-dossier v2",
+      "marketing-strategy v6 (owner approval awaited)",
+      "brand-guidelines v3"
+    ],
+    "site-captures": [
+      "media/product-screens",
+      "product-screen-inventory.md"
+    ]
+  },
+  "version": 5
+}

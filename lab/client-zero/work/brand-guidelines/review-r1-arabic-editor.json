@@ -1,0 +1,101 @@
+{
+ "role": "arabic-editor",
+ "artifact": "brand-guidelines",
+ "version": 1,
+ "round": 1,
+ "verdict": "change",
+ "points": [
+  {
+   "id": "P1",
+   "text": "Layout says the Arabic H1 cap is '15 characters (AR-21)'. AR-21 sets max-inline-size 15ch, a width unit per line, and the approved H1 is about 38 characters. Read literally it truncates or rewrites the line. Say 15ch per line.",
+   "rule": "docs/reviews/site-v3-copy-review.md AR-21: h1 max-inline-size 15ch; an estimate, not rendered; check on a real 390 px screen.",
+   "kind": "blocking",
+   "section": "layout.rtlMirroring"
+  },
+  {
+   "id": "P2",
+   "text": "Name: no invented spelling, Latin wordmark, Latin until decided: right. But the repo already holds مبين فلو and مبين فلو - التسويق (ar.json shell.brand, signup.brand; LEDGER 4du, unchecked). Name that conflict and give the rule for running Arabic text.",
+   "rule": "apps/web/src/messages/ar.json lines 3 and 598; LEDGER.md 4du; copy review section 3 (no respelling added).",
+   "kind": "note",
+   "section": "logoSystem.scripts; provenance"
+  },
+  {
+   "id": "P3",
+   "text": "Open item on the Arabic spelling lists arabic-editor as owner. Only the client can settle it (brief Q26) and the sheet needs client approval. Owner should be the client via account-manager; the editor proposes. We cannot judge local pronunciation.",
+   "rule": "lab/client-zero/work/client-brief/open-questions.md Q26; agent.md: arabic-brand-sheet client approval always.",
+   "kind": "note",
+   "section": "envelope.openItems"
+  },
+  {
+   "id": "P4",
+   "text": "Dependency on the Arabic brand sheet is named (due 23 Dec) but the hand-offs to copywriter and film-editor, and the digit, voice and avoid-lists, carry no hold. State that Arabic pieces wait for the signed sheet, which then governs names, digits, words.",
+   "rule": "skills/arabic-editor/playbooks/review-website-arabic.md Inputs (no sheet: do not pass); SKILL.md principle 1.",
+   "kind": "note",
+   "section": "envelope.handOff; openItems"
+  },
+  {
+   "id": "P5",
+   "text": "Tagline كل عمل يمرّ باعتمادك. is sound MSA, matches AR-6 and the English. No diacritics policy is stated: marks only where a word reads two ways, one tanween style (the app mixes ًا and اً), no decorative marks. Add it.",
+   "rule": "skills/arabic-editor/frameworks/diacritics.md; copy review AR-6; apps/web/src/messages/ar.json (tanween forms).",
+   "kind": "note",
+   "section": "voiceAndMessaging.arabicSample"
+  },
+  {
+   "id": "P6",
+   "text": "Avoid list gives Arabic only for AI. It bans 'results' though the approved AR-7 says نتائج جوجل (search results), and 'approved' though the tagline rests on اعتمادك. Scope it: no promised results; no معتمد as an accreditation claim. Add Arabic forms.",
+   "rule": "docs/reviews/site-v3-copy-review.md AR-7; LEDGER.md 4kl; skills/arabic-editor/frameworks/spelling-agreement-grammar.md.",
+   "kind": "note",
+   "section": "voiceAndMessaging.wordsToAvoid"
+  },
+  {
+   "id": "P7",
+   "text": "'No dialect, no Emirati wording (4ke)' is written for all Arabic. 4ke covers websites; dialect for a client's social media is decided later, per client. Scope the rule to this site job and say social and community hand-offs need their own rule.",
+   "rule": "LEDGER.md 4ke (owner: dialect depends on each client's social content, not websites); agent.md Notes for your role.",
+   "kind": "note",
+   "section": "voiceAndMessaging.toneDial"
+  },
+  {
+   "id": "P8",
+   "text": "'Buttons: the verb' cannot carry into Arabic: the client's Book a demo is the noun phrase طلب عرض توضيحي, kept at G5. List the Arabic labels ابدأ and طلب عرض توضيحي, product names التسويق and وسطاء التأمين, قريباً, and exempt them.",
+   "rule": "docs/reviews/site-v3-copy-review.md section 4 G5, AR-5, AR-9, AR-13, kept list.",
+   "kind": "note",
+   "section": "voiceAndMessaging.toneDial; wordsToUse"
+  },
+  {
+   "id": "P9",
+   "text": "'smart (ذكي)' is one masculine form; Arabic agrees: نظام ذكي, أنظمة ذكية, وكلاء أذكياء. 'Approved lines verbatim' would also keep AR-7, which names الذكاء الاصطناعي and predates 4kl: exclude it. Sheet holds the agreement forms.",
+   "rule": "LEDGER.md 4kl (smart, ذكي); copy review AR-7; skills/arabic-editor/frameworks/spelling-agreement-grammar.md.",
+   "kind": "note",
+   "section": "voiceAndMessaging.wordsToUse; handOff"
+  },
+  {
+   "id": "P10",
+   "text": "Type is sound: Plex Arabic, 19 px body, 1.85 line, 600/400, tracking 0, no caps, split by word. Missing: fallback stack that has Arabic (app uses Noto Sans Arabic), Latin face first for Latin runs, -0.04em kept to English. 'x-height' reason is unverified.",
+   "rule": "skills/arabic-editor/frameworks/arabic-web-typography.md rules 1, 3, 7, 8; apps/web/src/app/globals.css line 21.",
+   "kind": "note",
+   "section": "typography"
+  },
+  {
+   "id": "P11",
+   "text": "Western digits suit the pack default. 'AED 5,000' is the English form: Arabic pages write 5,000 درهم, never mixing AED, د.إ and درهم. 'Numbers in bdi' is over-broad: isolate phones and prices with dir=ltr; plain digits need none.",
+   "rule": "skills/arabic-editor/frameworks/numerals-dates-currency.md Currency; skills/uae-market/digits-and-bidi.md.",
+   "kind": "note",
+   "section": "typography.digitsRule"
+  },
+  {
+   "id": "P12",
+   "text": "Approval asset needs the 48/24 hours silence line in the same view, but only English is given and Arabic screens do not exist. Arabic wording of that line is unreviewed: the sheet must hold it. Mirroring rules are sound; use logical start/end.",
+   "rule": "LEDGER.md 4ft; site-v2/DECISIONS.md line 177 (no Arabic product screens); guidelines distinctiveAssets.",
+   "kind": "note",
+   "section": "distinctiveAssets; layout.alignment"
+  },
+  {
+   "id": "P13",
+   "text": "Recomputed 8 pairs: Ink/Paper 16.91, Text 2/Paper 8.02, Paper/Ink 2 13.18, On-ink 2/Ink 2 7.05, Mark deep/Paper 5.59, Text 3/Paper 5.53, On-ink 2/Ink 9.05, Text 3/Ink 3.06. All pass; some truncated, not rounded. Nothing harms Arabic readers.",
+   "rule": "WCAG 2.x relative luminance formula, recomputed from hex in the document.",
+   "kind": "note",
+   "section": "colour.contrast"
+  }
+ ],
+ "summary": "Arabic is sound: the tagline is correct MSA, the name is not invented, Western digits, Plex Arabic, 19 px and 1.85 line height, mirroring and the logo rules hold, and contrast recomputes. One blocking fault: the H1 cap is a width (15ch), not 15 characters. The rest are notes: sheet precedence, avoid-list scope, diacritics, button labels, agreement, currency form."
+}

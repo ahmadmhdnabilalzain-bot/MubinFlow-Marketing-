@@ -1,0 +1,32 @@
+{
+ "role": "account-manager",
+ "artifact": "brand-guidelines",
+ "version": 2,
+ "round": 2,
+ "verdict": "agree",
+ "points": [
+  {
+   "id": "P14",
+   "text": "Banned pair says the app teal 0B6E63 is never a brand colour. That reads as decided while the owner question (teal or 4if palette) is open. Say the rule holds until the owner answers; 4if names app screens as bound.",
+   "rule": "LEDGER 4if (binds app screens) against 4ej (accent not chosen); brand-guidelines v2 colour.bannedPairs and open items",
+   "kind": "note",
+   "section": "Colour: bannedPairs, teal row"
+  },
+  {
+   "id": "P15",
+   "text": "Imagery colourGrade and light rules fix a look for pictures, while 4ku leaves the five concepts free in idea, style, palette and light. State that these rules bind the approved set, not the concept round.",
+   "rule": "LEDGER 4ku (concepts free; heroes are a finish bar only); brand-guidelines v2 imagery.colourGrade and light",
+   "kind": "note",
+   "section": "Imagery: light, colourGrade"
+  },
+  {
+   "id": "P16",
+   "text": "Q26 (Arabic spelling) sits as two open items, one for the client and one for me. Fine to keep, but the owner should see it once. Also the brand text quotes 'looked cheap' for the retired look: owner words in a public repo file.",
+   "rule": "CLAUDE.md Everyone: review notes on weaknesses stay out of pushed files; brand-guidelines v2 openItems, imagery.antiReferences",
+   "kind": "note",
+   "section": "Open items; Imagery anti-references"
+  }
+ ],
+ "signedOff": true,
+ "summary": "Signed off v2 (account-manager). Checked against LEDGER 4if, 4ie, 4kj, 4kl, 4ks, 4kn, 4ku, palette.css, brand files and globals.css: hex, CMYK and 14 contrast ratios recompute (only 0.01 rounding). No clash with the signed strategy's tone, image or must-not-claim rows. Owner questions are listed, none invented. Arabic editor agreed in round 2. Three non-blocking notes."
+}

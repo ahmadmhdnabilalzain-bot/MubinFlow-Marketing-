@@ -1,0 +1,11 @@
+{
+  "artifact": "brand-guidelines",
+  "at": "2026-12-16T18:11:40.412Z",
+  "client": "mubinflow-9bd83d",
+  "id": "4a57253c-6eee-493f-9c40-2abf528062cf",
+  "jobNumber": "C-0001-J001",
+  "reviewer": "arabic-editor",
+  "summary": "All 13 points closed against v2 itself, not the answers. P1 to P12 are fixed in the text; P13 is answered, since the ratios clear every threshold. No new fault of fact or rule found. Minor: v2 dropped 'cited' and 'reply in X hours' from the avoid list, not blocking. The Arabic sheet stays the gate for every Arabic piece.",
+  "verdict": "approved",
+  "version": 2
+}

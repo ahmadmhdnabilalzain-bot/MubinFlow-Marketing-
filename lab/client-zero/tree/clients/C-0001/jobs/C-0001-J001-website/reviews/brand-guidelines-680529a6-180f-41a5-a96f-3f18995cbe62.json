@@ -1,0 +1,11 @@
+{
+  "artifact": "brand-guidelines",
+  "at": "2026-12-16T18:11:40.406Z",
+  "client": "mubinflow-9bd83d",
+  "id": "680529a6-180f-41a5-a96f-3f18995cbe62",
+  "jobNumber": "C-0001-J001",
+  "reviewer": "arabic-editor",
+  "summary": "Arabic is sound: the tagline is correct MSA, the name is not invented, Western digits, Plex Arabic, 19 px and 1.85 line height, mirroring and the logo rules hold, and contrast recomputes. One blocking fault: the H1 cap is a width (15ch), not 15 characters. The rest are notes: sheet precedence, avoid-list scope, diacritics, button labels, agreement, currency form.",
+  "verdict": "changes-asked",
+  "version": 1
+}

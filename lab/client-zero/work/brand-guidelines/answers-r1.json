@@ -1,0 +1,54 @@
+[
+ {
+  "id": "P1",
+  "answer": "Done. Checked AR-21: max-inline-size 15ch is a width per line, an estimate. Layout now says 15ch per line, never cut or rewritten, checked on a real 390 px screen."
+ },
+ {
+  "id": "P2",
+  "answer": "Done. Verified ar.json lines 3 and 598 and LEDGER 4du. Conflict named in logoSystem.scripts and provenance; rule: Latin MubinFlow (bdi, lang=en) in running Arabic until the client decides."
+ },
+ {
+  "id": "P3",
+  "answer": "Done. Spelling item now owned by client, with the arabic-editor proposing; a new account-manager item takes Q26 and sheet approval to the client. Pronunciation not judged."
+ },
+ {
+  "id": "P4",
+  "answer": "Done. Sheet item states Arabic pieces wait for the signed sheet, which governs names, digits, words. Copywriter and film-editor hand-offs carry an Arabic HOLD."
+ },
+ {
+  "id": "P5",
+  "answer": "Done. Diacritics rule added to the Arabic sample note: marks only where a word reads two ways, one tanween style set by the sheet, no decorative marks."
+ },
+ {
+  "id": "P6",
+  "answer": "Done. Avoid list scoped: promised results, accreditation claims (معتمد), superlatives with Arabic forms. Search 'results' in AR-7 and the approval tagline stay allowed."
+ },
+ {
+  "id": "P7",
+  "answer": "Done. Tone dial scoped: no dialect applies to this site job (4ke); social and community Arabic needs its own rule per client."
+ },
+ {
+  "id": "P8",
+  "answer": "Done. Arabic labels ابدأ and طلب عرض توضيحي exempted from the verb rule; التسويق, وسطاء التأمين, قريباً listed in words to use."
+ },
+ {
+  "id": "P9",
+  "answer": "Done. Smart now lists agreement forms ذكي, ذكية, أذكياء; sheet holds them. Copywriter hand-off keeps approved lines verbatim except AR-7, which predates 4kl."
+ },
+ {
+  "id": "P10",
+  "answer": "Done. Fallback Noto Sans Arabic added, Latin face first for Latin runs, -0.04em English only; x-height reason marked unverified. Verified globals.css line 21."
+ },
+ {
+  "id": "P11",
+  "answer": "Done. Digits rule: Arabic pages write 5,000 درهم per the sheet, never mixing AED, د.إ, درهم; dir=ltr isolation for phones and prices only."
+ },
+ {
+  "id": "P12",
+  "answer": "Done. Approval asset notes the Arabic silence-line wording is unreviewed, no Arabic screen exists, the sheet must hold it. Logical start/end added to alignment."
+ },
+ {
+  "id": "P13",
+  "answer": "Noted, no change to values. Ratios are cut to two decimals by the pack's script, so Text 3/Paper reads 5.52 against your 5.53. Cutting is the pack's rule."
+ }
+]

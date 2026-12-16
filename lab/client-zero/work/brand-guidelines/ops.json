@@ -1,0 +1,757 @@
+[
+ {
+  "op": "start",
+  "artifact": "brand-guidelines",
+  "kind": "make",
+  "role": "creative-director",
+  "round": 1,
+  "orderFileVersion": 4
+ },
+ {
+  "op": "save",
+  "maker": "creative-director",
+  "file": "lab/client-zero/work/brand-guidelines/v1.json"
+ },
+ {
+  "op": "closestep",
+  "artifact": "brand-guidelines",
+  "kind": "make",
+  "role": "creative-director",
+  "round": 1,
+  "verdict": "approved"
+ },
+ {
+  "op": "start",
+  "artifact": "brand-guidelines",
+  "kind": "make",
+  "role": "creative-director",
+  "round": 2,
+  "orderFileVersion": 4
+ },
+ {
+  "op": "save",
+  "maker": "creative-director",
+  "file": "lab/client-zero/work/brand-guidelines/v2.json"
+ },
+ {
+  "op": "closestep",
+  "artifact": "brand-guidelines",
+  "kind": "make",
+  "role": "creative-director",
+  "round": 2,
+  "verdict": "approved"
+ },
+ {
+  "op": "start",
+  "artifact": "brand-guidelines",
+  "kind": "make",
+  "role": "creative-director",
+  "round": 3,
+  "orderFileVersion": 4
+ },
+ {
+  "op": "save",
+  "maker": "creative-director",
+  "file": "lab/client-zero/work/brand-guidelines/signed.json"
+ },
+ {
+  "op": "closestep",
+  "artifact": "brand-guidelines",
+  "kind": "make",
+  "role": "creative-director",
+  "round": 3,
+  "verdict": "approved"
+ },
+ {
+  "op": "start",
+  "artifact": "brand-guidelines",
+  "kind": "review",
+  "role": "arabic-editor",
+  "round": 1,
+  "orderFileVersion": 4
+ },
+ {
+  "op": "point",
+  "artifact": "brand-guidelines",
+  "kind": "review",
+  "role": "arabic-editor",
+  "round": 1,
+  "id": "P1",
+  "text": "Layout says the Arabic H1 cap is '15 characters (AR-21)'. AR-21 sets max-inline-size 15ch, a width unit per line, and the approved H1 is about 38 characters. Read literally it truncates or rewrites the line. Say 15ch per line.",
+  "rule": "docs/reviews/site-v3-copy-review.md AR-21: h1 max-inline-size 15ch; an estimate, not rendered; check on a real 390 px screen.",
+  "pkind": "blocking",
+  "section": "layout.rtlMirroring",
+  "raisedBy": "arabic-editor",
+  "pround": 1
+ },
+ {
+  "op": "point",
+  "artifact": "brand-guidelines",
+  "kind": "review",
+  "role": "arabic-editor",
+  "round": 1,
+  "id": "P2",
+  "text": "Name: no invented spelling, Latin wordmark, Latin until decided: right. But the repo already holds مبين فلو and مبين فلو - التسويق (ar.json shell.brand, signup.brand; LEDGER 4du, unchecked). Name that conflict and give the rule for running Arabic text.",
+  "rule": "apps/web/src/messages/ar.json lines 3 and 598; LEDGER.md 4du; copy review section 3 (no respelling added).",
+  "pkind": "note",
+  "section": "logoSystem.scripts; provenance",
+  "raisedBy": "arabic-editor",
+  "pround": 1
+ },
+ {
+  "op": "point",
+  "artifact": "brand-guidelines",
+  "kind": "review",
+  "role": "arabic-editor",
+  "round": 1,
+  "id": "P3",
+  "text": "Open item on the Arabic spelling lists arabic-editor as owner. Only the client can settle it (brief Q26) and the sheet needs client approval. Owner should be the client via account-manager; the editor proposes. We cannot judge local pronunciation.",
+  "rule": "lab/client-zero/work/client-brief/open-questions.md Q26; agent.md: arabic-brand-sheet client approval always.",
+  "pkind": "note",
+  "section": "envelope.openItems",
+  "raisedBy": "arabic-editor",
+  "pround": 1
+ },
+ {
+  "op": "point",
+  "artifact": "brand-guidelines",
+  "kind": "review",
+  "role": "arabic-editor",
+  "round": 1,
+  "id": "P4",
+  "text": "Dependency on the Arabic brand sheet is named (due 23 Dec) but the hand-offs to copywriter and film-editor, and the digit, voice and avoid-lists, carry no hold. State that Arabic pieces wait for the signed sheet, which then governs names, digits, words.",
+  "rule": "skills/arabic-editor/playbooks/review-website-arabic.md Inputs (no sheet: do not pass); SKILL.md principle 1.",
+  "pkind": "note",
+  "section": "envelope.handOff; openItems",
+  "raisedBy": "arabic-editor",
+  "pround": 1
+ },
+ {
+  "op": "point",
+  "artifact": "brand-guidelines",
+  "kind": "review",
+  "role": "arabic-editor",
+  "round": 1,
+  "id": "P5",
+  "text": "Tagline كل عمل يمرّ باعتمادك. is sound MSA, matches AR-6 and the English. No diacritics policy is stated: marks only where a word reads two ways, one tanween style (the app mixes ًا and اً), no decorative marks. Add it.",
+  "rule": "skills/arabic-editor/frameworks/diacritics.md; copy review AR-6; apps/web/src/messages/ar.json (tanween forms).",
+  "pkind": "note",
+  "section": "voiceAndMessaging.arabicSample",
+  "raisedBy": "arabic-editor",
+  "pround": 1
+ },
+ {
+  "op": "point",
+  "artifact": "brand-guidelines",
+  "kind": "review",
+  "role": "arabic-editor",
+  "round": 1,
+  "id": "P6",
+  "text": "Avoid list gives Arabic only for AI. It bans 'results' though the approved AR-7 says نتائج جوجل (search results), and 'approved' though the tagline rests on اعتمادك. Scope it: no promised results; no معتمد as an accreditation claim. Add Arabic forms.",
+  "rule": "docs/reviews/site-v3-copy-review.md AR-7; LEDGER.md 4kl; skills/arabic-editor/frameworks/spelling-agreement-grammar.md.",
+  "pkind": "note",
+  "section": "voiceAndMessaging.wordsToAvoid",
+  "raisedBy": "arabic-editor",
+  "pround": 1
+ },
+ {
+  "op": "point",
+  "artifact": "brand-guidelines",
+  "kind": "review",
+  "role": "arabic-editor",
+  "round": 1,
+  "id": "P7",
+  "text": "'No dialect, no Emirati wording (4ke)' is written for all Arabic. 4ke covers websites; dialect for a client's social media is decided later, per client. Scope the rule to this site job and say social and community hand-offs need their own rule.",
+  "rule": "LEDGER.md 4ke (owner: dialect depends on each client's social content, not websites); agent.md Notes for your role.",
+  "pkind": "note",
+  "section": "voiceAndMessaging.toneDial",
+  "raisedBy": "arabic-editor",
+  "pround": 1
+ },
+ {
+  "op": "point",
+  "artifact": "brand-guidelines",
+  "kind": "review",
+  "role": "arabic-editor",
+  "round": 1,
+  "id": "P8",
+  "text": "'Buttons: the verb' cannot carry into Arabic: the client's Book a demo is the noun phrase طلب عرض توضيحي, kept at G5. List the Arabic labels ابدأ and طلب عرض توضيحي, product names التسويق and وسطاء التأمين, قريباً, and exempt them.",
+  "rule": "docs/reviews/site-v3-copy-review.md section 4 G5, AR-5, AR-9, AR-13, kept list.",
+  "pkind": "note",
+  "section": "voiceAndMessaging.toneDial; wordsToUse",
+  "raisedBy": "arabic-editor",
+  "pround": 1
+ },
+ {
+  "op": "point",
+  "artifact": "brand-guidelines",
+  "kind": "review",
+  "role": "arabic-editor",
+  "round": 1,
+  "id": "P9",
+  "text": "'smart (ذكي)' is one masculine form; Arabic agrees: نظام ذكي, أنظمة ذكية, وكلاء أذكياء. 'Approved lines verbatim' would also keep AR-7, which names الذكاء الاصطناعي and predates 4kl: exclude it. Sheet holds the agreement forms.",
+  "rule": "LEDGER.md 4kl (smart, ذكي); copy review AR-7; skills/arabic-editor/frameworks/spelling-agreement-grammar.md.",
+  "pkind": "note",
+  "section": "voiceAndMessaging.wordsToUse; handOff",
+  "raisedBy": "arabic-editor",
+  "pround": 1
+ },
+ {
+  "op": "point",
+  "artifact": "brand-guidelines",
+  "kind": "review",
+  "role": "arabic-editor",
+  "round": 1,
+  "id": "P10",
+  "text": "Type is sound: Plex Arabic, 19 px body, 1.85 line, 600/400, tracking 0, no caps, split by word. Missing: fallback stack that has Arabic (app uses Noto Sans Arabic), Latin face first for Latin runs, -0.04em kept to English. 'x-height' reason is unverified.",
+  "rule": "skills/arabic-editor/frameworks/arabic-web-typography.md rules 1, 3, 7, 8; apps/web/src/app/globals.css line 21.",
+  "pkind": "note",
+  "section": "typography",
+  "raisedBy": "arabic-editor",
+  "pround": 1
+ },
+ {
+  "op": "point",
+  "artifact": "brand-guidelines",
+  "kind": "review",
+  "role": "arabic-editor",
+  "round": 1,
+  "id": "P11",
+  "text": "Western digits suit the pack default. 'AED 5,000' is the English form: Arabic pages write 5,000 درهم, never mixing AED, د.إ and درهم. 'Numbers in bdi' is over-broad: isolate phones and prices with dir=ltr; plain digits need none.",
+  "rule": "skills/arabic-editor/frameworks/numerals-dates-currency.md Currency; skills/uae-market/digits-and-bidi.md.",
+  "pkind": "note",
+  "section": "typography.digitsRule",
+  "raisedBy": "arabic-editor",
+  "pround": 1
+ },
+ {
+  "op": "point",
+  "artifact": "brand-guidelines",
+  "kind": "review",
+  "role": "arabic-editor",
+  "round": 1,
+  "id": "P12",
+  "text": "Approval asset needs the 48/24 hours silence line in the same view, but only English is given and Arabic screens do not exist. Arabic wording of that line is unreviewed: the sheet must hold it. Mirroring rules are sound; use logical start/end.",
+  "rule": "LEDGER.md 4ft; site-v2/DECISIONS.md line 177 (no Arabic product screens); guidelines distinctiveAssets.",
+  "pkind": "note",
+  "section": "distinctiveAssets; layout.alignment",
+  "raisedBy": "arabic-editor",
+  "pround": 1
+ },
+ {
+  "op": "point",
+  "artifact": "brand-guidelines",
+  "kind": "review",
+  "role": "arabic-editor",
+  "round": 1,
+  "id": "P13",
+  "text": "Recomputed 8 pairs: Ink/Paper 16.91, Text 2/Paper 8.02, Paper/Ink 2 13.18, On-ink 2/Ink 2 7.05, Mark deep/Paper 5.59, Text 3/Paper 5.53, On-ink 2/Ink 9.05, Text 3/Ink 3.06. All pass; some truncated, not rounded. Nothing harms Arabic readers.",
+  "rule": "WCAG 2.x relative luminance formula, recomputed from hex in the document.",
+  "pkind": "note",
+  "section": "colour.contrast",
+  "raisedBy": "arabic-editor",
+  "pround": 1
+ },
+ {
+  "op": "review",
+  "artifact": "brand-guidelines",
+  "version": 1,
+  "reviewer": "arabic-editor",
+  "verdict": "changes-asked",
+  "summary": "Arabic is sound: the tagline is correct MSA, the name is not invented, Western digits, Plex Arabic, 19 px and 1.85 line height, mirroring and the logo rules hold, and contrast recomputes. One blocking fault: the H1 cap is a width (15ch), not 15 characters. The rest are notes: sheet precedence, avoid-list scope, diacritics, button labels, agreement, currency form."
+ },
+ {
+  "op": "start",
+  "artifact": "brand-guidelines",
+  "kind": "review",
+  "role": "arabic-editor",
+  "round": 2,
+  "orderFileVersion": 4
+ },
+ {
+  "op": "review",
+  "artifact": "brand-guidelines",
+  "version": 2,
+  "reviewer": "arabic-editor",
+  "verdict": "approved",
+  "summary": "All 13 points closed against v2 itself, not the answers. P1 to P12 are fixed in the text; P13 is answered, since the ratios clear every threshold. No new fault of fact or rule found. Minor: v2 dropped 'cited' and 'reply in X hours' from the avoid list, not blocking. The Arabic sheet stays the gate for every Arabic piece."
+ },
+ {
+  "op": "start",
+  "artifact": "brand-guidelines",
+  "kind": "review",
+  "role": "arabic-editor",
+  "round": 3,
+  "orderFileVersion": 4
+ },
+ {
+  "op": "review",
+  "artifact": "brand-guidelines",
+  "version": 3,
+  "reviewer": "arabic-editor",
+  "verdict": "approved",
+  "summary": "Diffed v2 to v3: only the version, the merged Arabic-name open item (client owns spelling and sheet approval; account-manager takes it to the client), the teal banned-pair reason, imagery light and colour grade, and one anti-reference reason changed. No Arabic string, type, digit, RTL or logo rule moved. Nothing harms Arabic readers; the sheet dependency is intact."
+ },
+ {
+  "op": "start",
+  "artifact": "brand-guidelines",
+  "kind": "review",
+  "role": "account-manager",
+  "round": 2,
+  "orderFileVersion": 4
+ },
+ {
+  "op": "point",
+  "artifact": "brand-guidelines",
+  "kind": "review",
+  "role": "account-manager",
+  "round": 2,
+  "id": "P14",
+  "text": "Banned pair says the app teal 0B6E63 is never a brand colour. That reads as decided while the owner question (teal or 4if palette) is open. Say the rule holds until the owner answers; 4if names app screens as bound.",
+  "rule": "LEDGER 4if (binds app screens) against 4ej (accent not chosen); brand-guidelines v2 colour.bannedPairs and open items",
+  "pkind": "note",
+  "section": "Colour: bannedPairs, teal row",
+  "raisedBy": "account-manager",
+  "pround": 2
+ },
+ {
+  "op": "point",
+  "artifact": "brand-guidelines",
+  "kind": "review",
+  "role": "account-manager",
+  "round": 2,
+  "id": "P15",
+  "text": "Imagery colourGrade and light rules fix a look for pictures, while 4ku leaves the five concepts free in idea, style, palette and light. State that these rules bind the approved set, not the concept round.",
+  "rule": "LEDGER 4ku (concepts free; heroes are a finish bar only); brand-guidelines v2 imagery.colourGrade and light",
+  "pkind": "note",
+  "section": "Imagery: light, colourGrade",
+  "raisedBy": "account-manager",
+  "pround": 2
+ },
+ {
+  "op": "point",
+  "artifact": "brand-guidelines",
+  "kind": "review",
+  "role": "account-manager",
+  "round": 2,
+  "id": "P16",
+  "text": "Q26 (Arabic spelling) sits as two open items, one for the client and one for me. Fine to keep, but the owner should see it once. Also the brand text quotes 'looked cheap' for the retired look: owner words in a public repo file.",
+  "rule": "CLAUDE.md Everyone: review notes on weaknesses stay out of pushed files; brand-guidelines v2 openItems, imagery.antiReferences",
+  "pkind": "note",
+  "section": "Open items; Imagery anti-references",
+  "raisedBy": "account-manager",
+  "pround": 2
+ },
+ {
+  "op": "review",
+  "artifact": "brand-guidelines",
+  "version": 2,
+  "reviewer": "account-manager",
+  "verdict": "approved",
+  "summary": "Signed off v2 (account-manager). Checked against LEDGER 4if, 4ie, 4kj, 4kl, 4ks, 4kn, 4ku, palette.css, brand files and globals.css: hex, CMYK and 14 contrast ratios recompute (only 0.01 rounding). No clash with the signed strategy's tone, image or must-not-claim rows. Owner questions are listed, none invented. Arabic editor agreed in round 2. Three non-blocking notes."
+ },
+ {
+  "op": "start",
+  "artifact": "brand-guidelines",
+  "kind": "review",
+  "role": "account-manager",
+  "round": 3,
+  "orderFileVersion": 4
+ },
+ {
+  "op": "review",
+  "artifact": "brand-guidelines",
+  "version": 3,
+  "reviewer": "account-manager",
+  "verdict": "approved",
+  "summary": "Signed off v3 (account-manager). Diff v2 to v3 shows only the version, the merged Q26 open item, the teal row, imagery.light, imagery.colourGrade and antiReferences[0]. Nothing else changed. No 'cheap' wording remains; the one 'Owner's words' hit is the name provenance row, which is fine. Validator VALID, line check passes."
+ },
+ {
+  "op": "answer",
+  "artifact": "brand-guidelines",
+  "kind": "review",
+  "role": "arabic-editor",
+  "round": 1,
+  "maker": "creative-director",
+  "id": "P1",
+  "answer": "Done. Checked AR-21: max-inline-size 15ch is a width per line, an estimate. Layout now says 15ch per line, never cut or rewritten, checked on a real 390 px screen."
+ },
+ {
+  "op": "close",
+  "artifact": "brand-guidelines",
+  "kind": "review",
+  "role": "arabic-editor",
+  "round": 1,
+  "by": "arabic-editor",
+  "id": "P1",
+  "how": "fixed"
+ },
+ {
+  "op": "answer",
+  "artifact": "brand-guidelines",
+  "kind": "review",
+  "role": "arabic-editor",
+  "round": 1,
+  "maker": "creative-director",
+  "id": "P2",
+  "answer": "Done. Verified ar.json lines 3 and 598 and LEDGER 4du. Conflict named in logoSystem.scripts and provenance; rule: Latin MubinFlow (bdi, lang=en) in running Arabic until the client decides."
+ },
+ {
+  "op": "close",
+  "artifact": "brand-guidelines",
+  "kind": "review",
+  "role": "arabic-editor",
+  "round": 1,
+  "by": "arabic-editor",
+  "id": "P2",
+  "how": "fixed"
+ },
+ {
+  "op": "answer",
+  "artifact": "brand-guidelines",
+  "kind": "review",
+  "role": "arabic-editor",
+  "round": 1,
+  "maker": "creative-director",
+  "id": "P3",
+  "answer": "Done. Spelling item now owned by client, with the arabic-editor proposing; a new account-manager item takes Q26 and sheet approval to the client. Pronunciation not judged."
+ },
+ {
+  "op": "close",
+  "artifact": "brand-guidelines",
+  "kind": "review",
+  "role": "arabic-editor",
+  "round": 1,
+  "by": "arabic-editor",
+  "id": "P3",
+  "how": "fixed"
+ },
+ {
+  "op": "answer",
+  "artifact": "brand-guidelines",
+  "kind": "review",
+  "role": "arabic-editor",
+  "round": 1,
+  "maker": "creative-director",
+  "id": "P4",
+  "answer": "Done. Sheet item states Arabic pieces wait for the signed sheet, which governs names, digits, words. Copywriter and film-editor hand-offs carry an Arabic HOLD."
+ },
+ {
+  "op": "close",
+  "artifact": "brand-guidelines",
+  "kind": "review",
+  "role": "arabic-editor",
+  "round": 1,
+  "by": "arabic-editor",
+  "id": "P4",
+  "how": "fixed"
+ },
+ {
+  "op": "answer",
+  "artifact": "brand-guidelines",
+  "kind": "review",
+  "role": "arabic-editor",
+  "round": 1,
+  "maker": "creative-director",
+  "id": "P5",
+  "answer": "Done. Diacritics rule added to the Arabic sample note: marks only where a word reads two ways, one tanween style set by the sheet, no decorative marks."
+ },
+ {
+  "op": "close",
+  "artifact": "brand-guidelines",
+  "kind": "review",
+  "role": "arabic-editor",
+  "round": 1,
+  "by": "arabic-editor",
+  "id": "P5",
+  "how": "fixed"
+ },
+ {
+  "op": "answer",
+  "artifact": "brand-guidelines",
+  "kind": "review",
+  "role": "arabic-editor",
+  "round": 1,
+  "maker": "creative-director",
+  "id": "P6",
+  "answer": "Done. Avoid list scoped: promised results, accreditation claims (معتمد), superlatives with Arabic forms. Search 'results' in AR-7 and the approval tagline stay allowed."
+ },
+ {
+  "op": "close",
+  "artifact": "brand-guidelines",
+  "kind": "review",
+  "role": "arabic-editor",
+  "round": 1,
+  "by": "arabic-editor",
+  "id": "P6",
+  "how": "fixed"
+ },
+ {
+  "op": "answer",
+  "artifact": "brand-guidelines",
+  "kind": "review",
+  "role": "arabic-editor",
+  "round": 1,
+  "maker": "creative-director",
+  "id": "P7",
+  "answer": "Done. Tone dial scoped: no dialect applies to this site job (4ke); social and community Arabic needs its own rule per client."
+ },
+ {
+  "op": "close",
+  "artifact": "brand-guidelines",
+  "kind": "review",
+  "role": "arabic-editor",
+  "round": 1,
+  "by": "arabic-editor",
+  "id": "P7",
+  "how": "fixed"
+ },
+ {
+  "op": "answer",
+  "artifact": "brand-guidelines",
+  "kind": "review",
+  "role": "arabic-editor",
+  "round": 1,
+  "maker": "creative-director",
+  "id": "P8",
+  "answer": "Done. Arabic labels ابدأ and طلب عرض توضيحي exempted from the verb rule; التسويق, وسطاء التأمين, قريباً listed in words to use."
+ },
+ {
+  "op": "close",
+  "artifact": "brand-guidelines",
+  "kind": "review",
+  "role": "arabic-editor",
+  "round": 1,
+  "by": "arabic-editor",
+  "id": "P8",
+  "how": "fixed"
+ },
+ {
+  "op": "answer",
+  "artifact": "brand-guidelines",
+  "kind": "review",
+  "role": "arabic-editor",
+  "round": 1,
+  "maker": "creative-director",
+  "id": "P9",
+  "answer": "Done. Smart now lists agreement forms ذكي, ذكية, أذكياء; sheet holds them. Copywriter hand-off keeps approved lines verbatim except AR-7, which predates 4kl."
+ },
+ {
+  "op": "close",
+  "artifact": "brand-guidelines",
+  "kind": "review",
+  "role": "arabic-editor",
+  "round": 1,
+  "by": "arabic-editor",
+  "id": "P9",
+  "how": "fixed"
+ },
+ {
+  "op": "answer",
+  "artifact": "brand-guidelines",
+  "kind": "review",
+  "role": "arabic-editor",
+  "round": 1,
+  "maker": "creative-director",
+  "id": "P10",
+  "answer": "Done. Fallback Noto Sans Arabic added, Latin face first for Latin runs, -0.04em English only; x-height reason marked unverified. Verified globals.css line 21."
+ },
+ {
+  "op": "close",
+  "artifact": "brand-guidelines",
+  "kind": "review",
+  "role": "arabic-editor",
+  "round": 1,
+  "by": "arabic-editor",
+  "id": "P10",
+  "how": "fixed"
+ },
+ {
+  "op": "answer",
+  "artifact": "brand-guidelines",
+  "kind": "review",
+  "role": "arabic-editor",
+  "round": 1,
+  "maker": "creative-director",
+  "id": "P11",
+  "answer": "Done. Digits rule: Arabic pages write 5,000 درهم per the sheet, never mixing AED, د.إ, درهم; dir=ltr isolation for phones and prices only."
+ },
+ {
+  "op": "close",
+  "artifact": "brand-guidelines",
+  "kind": "review",
+  "role": "arabic-editor",
+  "round": 1,
+  "by": "arabic-editor",
+  "id": "P11",
+  "how": "fixed"
+ },
+ {
+  "op": "answer",
+  "artifact": "brand-guidelines",
+  "kind": "review",
+  "role": "arabic-editor",
+  "round": 1,
+  "maker": "creative-director",
+  "id": "P12",
+  "answer": "Done. Approval asset notes the Arabic silence-line wording is unreviewed, no Arabic screen exists, the sheet must hold it. Logical start/end added to alignment."
+ },
+ {
+  "op": "close",
+  "artifact": "brand-guidelines",
+  "kind": "review",
+  "role": "arabic-editor",
+  "round": 1,
+  "by": "arabic-editor",
+  "id": "P12",
+  "how": "fixed"
+ },
+ {
+  "op": "answer",
+  "artifact": "brand-guidelines",
+  "kind": "review",
+  "role": "arabic-editor",
+  "round": 1,
+  "maker": "creative-director",
+  "id": "P13",
+  "answer": "Noted, no change to values. Ratios are cut to two decimals by the pack's script, so Text 3/Paper reads 5.52 against your 5.53. Cutting is the pack's rule."
+ },
+ {
+  "op": "close",
+  "artifact": "brand-guidelines",
+  "kind": "review",
+  "role": "arabic-editor",
+  "round": 1,
+  "by": "arabic-editor",
+  "id": "P13",
+  "how": "answered"
+ },
+ {
+  "op": "closestep",
+  "artifact": "brand-guidelines",
+  "kind": "review",
+  "role": "arabic-editor",
+  "round": 1,
+  "by": "arabic-editor",
+  "verdict": "changes-asked"
+ },
+ {
+  "op": "closestep",
+  "artifact": "brand-guidelines",
+  "kind": "review",
+  "role": "arabic-editor",
+  "round": 2,
+  "by": "arabic-editor",
+  "verdict": "approved"
+ },
+ {
+  "op": "closestep",
+  "artifact": "brand-guidelines",
+  "kind": "review",
+  "role": "arabic-editor",
+  "round": 3,
+  "by": "arabic-editor",
+  "verdict": "approved"
+ },
+ {
+  "op": "answer",
+  "artifact": "brand-guidelines",
+  "kind": "review",
+  "role": "account-manager",
+  "round": 2,
+  "maker": "creative-director",
+  "id": "P14",
+  "answer": "Done. Teal banned-pair row now says the rule holds until the owner answers the teal or 4if question, cites that 4if binds app screens, and points to the open item."
+ },
+ {
+  "op": "close",
+  "artifact": "brand-guidelines",
+  "kind": "review",
+  "role": "account-manager",
+  "round": 2,
+  "by": "account-manager",
+  "id": "P14",
+  "how": "fixed"
+ },
+ {
+  "op": "answer",
+  "artifact": "brand-guidelines",
+  "kind": "review",
+  "role": "account-manager",
+  "round": 2,
+  "maker": "creative-director",
+  "id": "P15",
+  "answer": "Done. Imagery light and colourGrade now state they bind the approved picture set, not the concept round, which 4ku leaves free."
+ },
+ {
+  "op": "close",
+  "artifact": "brand-guidelines",
+  "kind": "review",
+  "role": "account-manager",
+  "round": 2,
+  "by": "account-manager",
+  "id": "P15",
+  "how": "fixed"
+ },
+ {
+  "op": "answer",
+  "artifact": "brand-guidelines",
+  "kind": "review",
+  "role": "account-manager",
+  "round": 2,
+  "maker": "creative-director",
+  "id": "P16",
+  "answer": "Done. Q26 is one open item, owner client, account-manager taking it over and the editor proposing. The quoted owner words are removed; the retired look reads 'Retired under LEDGER 4ks.'"
+ },
+ {
+  "op": "close",
+  "artifact": "brand-guidelines",
+  "kind": "review",
+  "role": "account-manager",
+  "round": 2,
+  "by": "account-manager",
+  "id": "P16",
+  "how": "fixed"
+ },
+ {
+  "op": "closestep",
+  "artifact": "brand-guidelines",
+  "kind": "review",
+  "role": "account-manager",
+  "round": 2,
+  "by": "account-manager",
+  "verdict": "approved"
+ },
+ {
+  "op": "closestep",
+  "artifact": "brand-guidelines",
+  "kind": "review",
+  "role": "account-manager",
+  "round": 3,
+  "by": "account-manager",
+  "verdict": "approved"
+ },
+ {
+  "op": "start",
+  "artifact": "brand-guidelines",
+  "kind": "sign-off",
+  "role": "account-manager",
+  "round": 3,
+  "orderFileVersion": 4
+ },
+ {
+  "op": "closestep",
+  "artifact": "brand-guidelines",
+  "kind": "sign-off",
+  "role": "account-manager",
+  "round": 3,
+  "verdict": "approved"
+ },
+ {
+  "op": "log",
+  "kind": "sign-off",
+  "by": "account-manager",
+  "step": "brand-guidelines",
+  "what": "account-manager signed off brand-guidelines v3"
+ }
+]
