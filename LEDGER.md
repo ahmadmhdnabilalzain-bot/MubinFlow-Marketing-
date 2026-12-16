@@ -5664,3 +5664,29 @@ The owner's words are in
   the reference the build must match; the agent leaves out of a
   mockup anything the build cannot honour.
 
+
+### 4js. site-v3 concept approved, with the 3D model now (owner, 16 Dec)
+
+- **Owner**: "Approve with 3D model", on the lead's recommendation.
+- **Decided**: the concept in `site-v3/CONCEPT.md` (da740c20) is
+  approved: one thread of light through eight sector stations. The
+  Blender `.glb` station is made from the start, so the page may
+  claim "agency-scale"; GPU spend stays inside 8 USD.
+
+### 4jt. Add the missing video tools (owner, 16 Dec)
+
+- **Owner**: "fine add the missing stuff", after the lead compared
+  an open FFmpeg agent skill with the edit suite.
+- **Decided**: the edit suite gains box blur and redaction, horizon
+  straightening, a flat view from 360 video, deinterlacing,
+  automatic dead-air removal, a smart cut and audiograms. Our own
+  code from FFmpeg's documentation; nothing copied or installed.
+
+### 4ju. Build three ideas from the second repo vetting (owner, 16 Dec)
+
+- **Owner**: "Build the three ideas", after the lead's vetting of 13
+  open repositories (6 already covered, 3 not relevant, 1 avoided).
+- **Decided**: measured motion checks with a 36-frame sheet; a shot
+  recipe library picked by job, with right-to-left variants; and
+  the film re-timing itself to a new voice. Our own code and
+  wording; the repositories are named as idea sources only.

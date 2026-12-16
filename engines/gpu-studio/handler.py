@@ -34,6 +34,9 @@ HERE = Path(__file__).resolve().parent
 SCRIPTS = Path(os.environ.get("STUDIO_SCRIPTS", "/app/scripts"))
 RESULT_LIMIT = 9_000_000
 UA = "mf-gpu-studio/1"
+# setup.sh links $ROOT/blender to the Blender directory; the
+# executable is the file of the same name inside it.
+BLENDER_BIN = ROOT / "blender" / "blender"
 
 
 def check_ready(root=None):
@@ -135,7 +138,7 @@ def _entry(name, kind, data, puts, put):
 def run_blender(job, run=None, put=None):
     put = put or _put
     run = run or (lambda j: blender_job.run(
-        ROOT / "blender", SCRIPTS, j))
+        BLENDER_BIN, SCRIPTS, j))
     work, seconds, tail = run(job)
     got = blender_job.collect(work, job["collect"])
     files = [_entry(n, k, d, job["put_urls"], put) for n, k, d in got]
