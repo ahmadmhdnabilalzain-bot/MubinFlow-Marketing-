@@ -27,3 +27,7 @@ for a 4090; the lead reads the real bill.
 | film r5-ar-390 390x844 | 12-16 | 358 s | 0.111 |
 | film r5-page-390 390x844 | 12-16 | 383 s | 0.119 |
 | film r5-ar-1440 1440x900 | 12-16 | 407 s | 0.126 |
+| picture a1 (nb3 2K) | 12-16 | 1 call | 0.054879 |
+| picture a2 (nb3 2K) | 12-16 | 1 call | 0.055529 |
+| picture a3 (nb3 2K) | 12-16 | 1 call | 0.054638 |
+| picture a4 (nb3 2K) | 12-16 | 1 call | 0.055649 |
