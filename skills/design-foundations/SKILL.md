@@ -47,7 +47,12 @@ clean console. UAE only: Arabic and English, right-to-left, the dirham.
    and error states ([states](interface/modals-and-states.md)).
 8. Explain decisions by heuristic and task, then run the senior review
    ([review](experience/senior-page-review.md)).
-9. No method here is a default: each has fits and fails lines. Say why
+9. On websites the web developer's rules override this pack where they
+   differ: the never list (items D3 and D4 ban rounded cards, pill
+   buttons and pill filter bars), the master guide's spacing scale
+   (G11) and its measure cap of 75ch (G15). Other surfaces keep the
+   values here.
+10. No method here is a default: each has fits and fails lines. Say why
    the chosen one fits this brief and why near alternatives do not.
 
 ## Checker
@@ -61,11 +66,12 @@ the page's CSS, which the agent reads with grep, or through `site_check`.
 ## Router
 
 - [Type scales](type/type-scales.md): read when sizing headings, body
-  and captions, or making type fluid.
+  and captions, naming type roles, or making type fluid.
 - [Measure, leading, tracking](type/measure-leading-tracking.md): read
   when lines are too long, tight or loose.
 - [Hierarchy and numerals](type/hierarchy-and-numerals.md): read when
-  a page is flat, or prices, digits and the dirham sign appear.
+  a page is flat, or prices, digits and the dirham sign appear, or a
+  brief names a type class, ligatures or thin weights.
 - [Pairing Arabic with Latin](type/arabic-latin-pairing.md): read when
   a page mixes scripts, or Arabic looks small or low.
 - [Variable fonts and loading](type/variable-fonts-and-loading.md):
@@ -105,9 +111,11 @@ the page's CSS, which the agent reads with grep, or through `site_check`.
 - [Desktop to phone](phone/desktop-to-phone.md): read when a desktop
   design must be re-composed for a phone.
 - [Buttons and forms](interface/buttons-and-forms.md): read when
-  designing controls and their states.
+  designing controls and their states, file upload, copy buttons,
+  filters, tabs or a before and after slider.
 - [Navigation, cards, tables](interface/navigation-cards-tables.md):
-  read when designing menus, cards, lists or tables.
+  read when designing menus, headers, announcement bars, footers,
+  search, pagination, galleries, cards, lists or tables.
 - [Modals and states](interface/modals-and-states.md): read when a
   flow interrupts, is empty, loads or fails.
 - [Icons, shadows, radii](interface/icons-shadows-radii-borders.md):

@@ -4,11 +4,14 @@ Use when designing or reviewing buttons, inputs, selects, toggles and
 their states on a site or app.
 
 Map: buttons from "Buttons"; inputs from "Inputs"; choice controls from
-"Choice"; states from "States"; code from "Build".
+"Choice"; states from "States"; upload, copy, filter, tabs, compare
+slider and tooltip from "Components and feedback"; code from "Build".
 
 Verified: 2026-12-14. Read today: GOV.UK button names ("Confirm and send",
 "Accept and send") [S52] and text input [S54]; NN/g response limits 0.1, 1 and
-10 s [S44]; WCAG non-text contrast 3:1 [S8].
+10 s [S44]; WCAG non-text contrast 3:1 [S8];
+file accept [S45304]; status and alert roles [S45305][S45306]; ARIA tabs
+[S45307] and slider [S45308] patterns; Clipboard writeText [S45310].
 
 ## Buttons
 
@@ -56,7 +59,10 @@ Verified: 2026-12-14. Read today: GOV.UK button names ("Confirm and send",
 - Target: the label and the control together form the 44 px target; the
   circle is 20 to 24 px.
 - Chips and segmented controls: 36 to 44 px high; the selected one has
-  a second cue besides colour (check icon or weight) [S8].
+  a second cue besides colour (check icon or weight) [S8]. On websites
+  the web developer's never list, items D3 and D4, bans pill buttons,
+  pill filter bars and segmented controls, and the never list wins
+  there; keep these for apps and admin screens.
 
 ## States
 
@@ -64,6 +70,39 @@ Every control has ten states to draw: default, hover, focus, active
 (pressed), disabled, loading, error, success, selected, read-only.
 Active press: scale 0.98 or a 4 per cent darker fill, 100 to 150 ms
 [judgment]. Respect reduced motion by removing transforms [S69].
+
+## Components and feedback
+
+- Date and time: native `input type="date"`, or a picker that takes
+  Arabic digits, RTL and the keyboard; show the format as a hint.
+- File upload: a labelled button plus a drop area (the drop is never the
+  only route). Show accepted types and the size limit before choosing;
+  `accept` only hints, so validate on the server [S45304]. One error and
+  one remove button per file; progress as text in a `role="status"`
+  region [S45305].
+- Copy to clipboard: a button that calls `navigator.clipboard.writeText`
+  on a user press (secure context only) [S45310]. Change the label to
+  "Copied" for about 2 s and announce it in a polite live region
+  [S45305]; on failure say "Press Ctrl+C" and select the text. [judgment]
+- Filter and sort: a change reflows the list in about 200 ms with no
+  jump of the focused item; state the result count in a live region; keep
+  the choice in the URL so back works. [judgment]
+- Tabs: arrow keys move between tabs, and with a light panel they may
+  activate on focus; otherwise Enter or Space activates [S45307]. Slide
+  the indicator by transform in 150 to 200 ms; panels cross-fade or swap,
+  never slide the whole page. [judgment]
+- Before and after slider: `role="slider"`, Left and Right Arrow move
+  one step, Home and End jump to the ends [S45308]; a value text such as
+  "40 per cent revealed"; the two images keep their alt text; tell the
+  visitor the images are real, or label them illustrative.
+- Tooltip: opens on focus and hover, Escape closes it; never the only
+  home of an instruction. Alert: `role="alert"` for errors needing
+  attention now, `role="status"` for notes; alerts never auto-dismiss
+  [S45306][S45305].
+- Switch: the state change takes 120 to 150 ms on transform and colour;
+  the target does not move or resize while pressed. [judgment]
+- Related content as components: 3 links, each with a title and one
+  line saying where it leads; chosen by topic, never an automatic feed.
 
 ## Build
 

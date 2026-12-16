@@ -1181,3 +1181,112 @@ script and measured with fontTools on the downloaded files.
   than one primary (high emphasis) button on a screen"; stylesheet
   https://designsystem.gov.ae/build/assets/app-B95dXK_c.css declares
   "font-family:Roboto;...font-weight:100 900"
+
+## S45300
+- title: Combobox Pattern
+- publisher: W3C WAI ARIA Authoring Practices Guide
+- url: https://www.w3.org/WAI/ARIA/apg/patterns/combobox/
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: search suggestions keyboard use; Down Arrow moves focus
+  into the popup, Escape dismisses it, aria-activedescendant
+
+## S45301
+- title: font-variant-ligatures
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/font-variant-ligatures
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: ligatures and forms depend on font, language and script;
+  values none, common-ligatures, no-common-ligatures
+
+## S45302
+- title: Understanding SC 2.2.2: Pause, Stop, Hide
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: moving or auto-updating content that starts automatically
+  and lasts over 5 seconds needs a pause, stop or hide control
+
+## S45303
+- title: ARIA: aria-current attribute
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-current
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: aria-current="page" on the current pagination or
+  breadcrumb link; only one element in a set is marked
+
+## S45304
+- title: accept attribute (file input)
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/accept
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: accept gives hints only and does not validate; validate
+  file type on the server
+
+## S45305
+- title: ARIA: status role
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/status_role
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: status is a polite, atomic live region; do not move focus
+
+## S45306
+- title: ARIA: alert role
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/alert_role
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: alert is an assertive live region, for time-sensitive
+  text such as an invalid field; use sparingly
+
+## S45307
+- title: Tabs Pattern
+- publisher: W3C WAI ARIA Authoring Practices Guide
+- url: https://www.w3.org/WAI/ARIA/apg/patterns/tabs/
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: arrow-key movement between tabs; activation on focus only
+  when panels display without delay
+
+## S45308
+- title: Slider Pattern
+- publisher: W3C WAI ARIA Authoring Practices Guide
+- url: https://www.w3.org/WAI/ARIA/apg/patterns/slider/
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: Right and Left Arrow change one step, Home sets the first
+  value; aria-valuetext gives the meaning of a value
+
+## S45309
+- title: font-family (generic family keywords)
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/font-family
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: serif has finishing strokes, sans-serif plain endings,
+  monospace as a generic fallback
+
+## S45310
+- title: Clipboard: writeText() method
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/API/Clipboard/writeText
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: writes text to the clipboard; secure contexts only;
+  NotAllowedError when not allowed

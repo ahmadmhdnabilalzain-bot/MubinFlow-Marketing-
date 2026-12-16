@@ -12,6 +12,8 @@ Verified: 2026-12-13
 
 - Body line length: 45 to 90 characters including spaces [S34].
   Default 60 to 66, set as `max-inline-size: 65ch`. [judgment]
+  For websites the web developer's master guide (G15) applies: running
+  text 55 to 75 characters, never above 75ch, in both languages.
 - `ch` is the width of "0" in the current face, so it differs by face.
   At 16 px, 1ch measured: Inter 10.09 px, Manrope 9.25, Noto Sans
   Arabic 9.15, Cairo 8.96, Amiri 8.51, Tajawal 8.37, Almarai 8.16 (read

@@ -4,8 +4,9 @@ Use when setting the sizes of a site, deck, app or document, or when a
 page has too many sizes. Pair with [measure and leading](
 measure-leading-tracking.md) and [hierarchy](hierarchy-and-numerals.md).
 
-Map: the pack scale from "The scale"; ratios from "Ratios"; fluid sizes
-from "Fluid"; floors from "Floors"; faults from "Traps".
+Map: the pack scale from "The scale"; roles from "Roles"; ratios from
+"Ratios"; fluid sizes from "Fluid"; floors from "Floors"; faults from
+"Traps".
 
 Verified: 2026-12-14. Read today from the system pages: Tailwind font-size
 (text-xs 12 px to text-9xl 128 px, text-3xl 30, text-4xl 36) [S63],
@@ -24,6 +25,25 @@ Name the steps, never the pixels, in code: `--step--1` 14, `--step-0` 16
 or 18, `--step-1` 20, `--step-2` 24, `--step-3` 36, `--step-4` 48,
 `--step-5` 60 to 72. The checker in `scripts/check-scale.mjs` flags a
 font size outside the list.
+
+## Roles
+
+A scale is finished when every step has a role name. Tokens are named
+for the role, never the pixels. [judgment] Starting values from the
+list above, desktop first (phones take the fluid minimum, see "Fluid"):
+
+- `display` 60 to 72, one per site, hero only; `h1` 48; `h2` 36; `h3`
+  24 to 30; `h4` 20.
+- `body-l` 18 to 20 (lead paragraph); `body` 16 to 18; `small` 14.
+- `label` 14, weight 500 (form labels, nav, buttons); `caption` 12 to 14.
+- `quote` 24, set apart by indent or rule, not by size alone.
+- `code` and `data` 14 in a monospace or tabular face, 1 step under body.
+
+A page uses 4 to 6 of these (see "Traps"). A role without a use in the
+design is deleted, not kept for later. Arabic roles may take one step
+more at `body` and `small` (see "Choosing"). On websites the web
+developer's master guide sets the final size and tracking rules; read
+it with this list.
 
 ## Ratios
 

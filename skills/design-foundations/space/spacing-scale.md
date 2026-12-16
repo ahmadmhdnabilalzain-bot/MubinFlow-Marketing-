@@ -23,6 +23,11 @@ runs in 5 px steps from 5 to 60 and shrinks its upper values on phones
 (for example 60 becomes 40, 50 becomes 30 below 640 px) [S51]. Use the
 4 px base unless a client's own system uses 5 or 8.
 
+For websites the web developer's master guide (G11) sets the scale:
+4, 8, 12, 16, 24, 32, 48, 64, 96, 128 px in rem, and its values apply
+over this list; the extra steps here (2, 20, 40, 80) are for apps and
+product screens only.
+
 Tokens: `--space-1` 4, `--space-2` 8, `--space-3` 12, `--space-4` 16,
 `--space-5` 20, `--space-6` 24, `--space-8` 32, `--space-10` 40,
 `--space-12` 48, `--space-16` 64, `--space-20` 80, `--space-24` 96,

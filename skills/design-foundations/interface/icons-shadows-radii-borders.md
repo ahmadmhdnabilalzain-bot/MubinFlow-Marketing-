@@ -16,6 +16,9 @@ shadow sizes are the pack's own [judgment].
   (default), 32 (feature lists), 48 (empty states). [judgment]
 - One family, one stroke: 1.5 px at 24 px for a regular look, 2 px for a
   bold look; filled for selected, outline for default.
+- Do not mix icon styles: filled, outline, hand-drawn and 3D never share
+  a screen. The one allowed pair is outline default with a filled
+  twin for "selected", and the rule is written in the design notes.
 - Touch area: always 44 px around any icon that acts [S5].
 - Name every icon button (`aria-label`); decorative icons get
   `aria-hidden="true"`. An icon alone is rarely understood; add a label
@@ -35,6 +38,10 @@ shadow sizes are the pack's own [judgment].
   large images: 16 to 24. Chips and avatars: 999.
 - Nested radius: inner radius = outer radius minus the padding, so
   corners look concentric (outer 16 and padding 8 gives inner 8).
+- On websites the web developer's never list, items D3 and D4, bans
+  rounded cards and pill buttons, pill filter bars and chips as
+  controls, and the never list wins there. The 12 to 16 card and 999 pill
+  values below are for apps, admin screens and other surfaces.
 - One radius family per brand: sharp (0 to 4: serious, legal), soft (8
   to 12: friendly), round (16 and up: playful). Do not mix soft cards
   with sharp buttons.
