@@ -23,13 +23,21 @@ byte budget.
 
 ## Steps
 
-1. **Five concept pictures.** The Creative Director writes five distinct
-   concepts for the landing page. Turn each into one picture prompt
-   ([prompt method](../frameworks/prompt-method.md)): subject, setting,
-   light, framing, style, exclusions. You review every prompt before a
-   paid call and record a verdict per concept; the last is `agree`.
-   One picture per concept, five in all. Done when five prompts are
-   `agree` and the plan holds five calls.
+1. **Sketches, then pictures.** The Creative Director writes at least
+   eight concepts in `website-concept` and approves five (the loop, the
+   fit gate and the product floor are in [the concept
+   loop](../../creative-director/playbooks/website-concept-pictures.md));
+   you make no picture before five are approved and the signed chain is
+   in the job folder. You are the maker of `website-concept-pictures`:
+   turn each approved concept into one prompt ([prompt
+   method](../frameworks/prompt-method.md)), review it, and record a
+   verdict; the last is `agree` before a paid call. First five 1K drafts
+   at low thinking (USD 0.0336 each, 0.168 for the five at the model's
+   list price). The Creative Director judges each for fit and premium
+   potential. Only a draft that is fit and premium gets a 2K picture
+   (USD 0.0504 each). For a software business the screen is placed by an
+   edit or in code from our own UI, sample data labelled as example;
+   the model makes the world around it, never the screen.
 2. **Words stay out.** Words a visitor reads or clicks (headline,
    buttons, prices, legal lines) are live text in code, never pixels. A
    picture may carry a decorative word (a brass plate, a label); list
@@ -68,7 +76,23 @@ byte budget.
    `fetchpriority="high"` and no lazy loading on it [S40210]. Write, for
    the Copywriter, a plain description of what each picture shows (the
    alt text source) and say whether it is decorative.
-8. **Approval.** The Creative Director approves the set. After it,
+8. **Previews, never the original.** A concept picture shown to a client,
+   and any picture shown before the order is paid and the picture
+   approved, is a watermarked preview (`LEDGER.md` 4kv): `node
+   tools/watermark.mjs mark <original> <preview.jpg> --id <client-job>`.
+   It is 1600 px on the longest side, JPEG at about 70, with a visible
+   mark across the whole picture that varies per copy and carries the
+   client and job number in English and Arabic, and an invisible mark
+   with the same number that `node tools/watermark.mjs read` recovers
+   after a re-save or a resize. The preview is a new file; the clean
+   original stays in the job folder and is released only when the order
+   is paid and the picture approved. `tools/visual-flow.mjs send` refuses
+   a clean original to a client before then. The client sees previews in
+   the viewer (`/client/preview/<job>`): short-lived links, no file
+   address, drawn on a canvas in tiles. No mark is impossible to remove, and a
+   screenshot is always possible: the aim is to make reuse not worth it
+   and a leak traceable. Our own site's pictures are exempt.
+9. **Approval.** The Creative Director approves the set. After it,
    `website-motion` follows: animation concepts for the approved layers,
    never before them.
 
@@ -84,6 +108,8 @@ byte budget.
 - The calm ground is empty at every slot and in both editions.
 - The Web Developer confirmed the slot's width and byte budget before the
   first paid call.
+- Every picture shown to a client is a watermarked preview that names its
+  job; the clean original has not left the job folder.
 
 ## Failure modes
 
@@ -93,6 +119,8 @@ byte budget.
 - The owner or the client shown the set to approve what the Creative
   Director approves.
 - A rejected look polished instead of retired.
+- A clean original sent to a client before the order is paid and the
+  picture approved.
 - A wide picture cropped for the phone: the subject becomes a speck.
 - The finished picture mirrored for Arabic: a reversed label.
 - Judging the hero on a studio monitor: look at it on a phone, in sun.

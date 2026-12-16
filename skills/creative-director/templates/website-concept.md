@@ -29,6 +29,36 @@ Big idea: the idea of the whole site in one line.
 Why it fits: the business reason, citing the website brief.
 Swap test: the result, in one sentence.
 
+## Business
+Sector: the client's sector, and its file in the pack.
+Software: yes or no. For a software business at least three of the five
+approved concepts show the real product.
+Reaction wanted: the business read's "reaction wanted", in one line.
+
+## Sources read
+The concept writer reads, and cites, all three before writing:
+`marketing-strategy`, `creative-direction` and `product-screen-inventory`.
+| Source | Cited |
+|--------|-------|
+
+## Landing concepts
+At least eight written, reviewed one by one, until five are approved
+(`LEDGER.md` 4kz). Each concept: id; status (approved | rejected); a
+central idea, a device, a composition and a world (no two approved share
+an idea, a device or a composition; a medium or a world may repeat); the
+sector file and whether it passed its checks (for software,
+`sector-technology.md`'s seven); fit, signed by `creative-director`;
+product-led or not and how the screen is placed (by an edit or in code,
+never invented by the picture model, sample data labelled as example);
+for a rejected concept, why. A rejected concept stays in the record. The
+`generation-specialist` makes pictures only after five are approved.
+
+## Concept comments
+Every point of `creative-director` on a concept, and the answer: done, or
+refused with a reason. An approved concept has no comment open.
+| Concept | Point | Status | Answer |
+|---------|-------|--------|--------|
+
 ## Page map
 | Page | Purpose | Main sections | Languages | Visitor action |
 |---|---|---|---|---|

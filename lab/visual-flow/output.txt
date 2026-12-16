@@ -1,27 +1,53 @@
-order opened: /tmp/vflow-7L1Y8P/order.json
+# A. the real eight concepts (the loop is not finished)
 
-## 1 set before a chosen concept picture
-REFUSED website-visuals: website-concept-pictures is not signed off
+order opened: /tmp/vflow-yB0iBn/order.json
 
-## 2 four concepts
-REFUSED concepts: 4, a landing page has 5
+## A1 concept with the chain incomplete (no website-brief)
+REFUSED website-concept: website-brief is not signed off
+REFUSED website-concept: the signed chain lacks website-brief
 
-## 3 approval by the web-developer
+order opened: /tmp/vflow-yB0iBn/order.json
+
+## A2 sign-off with three approved of eight, one source cited
+REFUSED concepts: 3 approved, 5 needed
+REFUSED website-concept: it does not cite creative-direction
+REFUSED website-concept: it does not cite product-screen-inventory
+
+## A3 a picture step before the concepts are approved
+REFUSED website-concept-pictures: website-concept is not signed off
+
+# B. the mechanics on the fictional valid fixtures
+
+order opened: /tmp/vflow-yB0iBn/order.json
+
+## B1 concept signed: eight written, five approved, sources cited
+RECORDED website-concept sign-off by creative-director
+
+## B2 concept-pictures signed by the maker (generation-specialist)
+REFUSED website-concept-pictures: approved by generation-specialist, not creative-director
+REFUSED website-concept-pictures: generation-specialist made it and does not sign it
+
+## B3 concept-pictures signed by the web-developer
 REFUSED website-concept-pictures: approved by web-developer, not creative-director
 
-## 4 decided by the owner
+## B4 decided by the owner
 REFUSED website-concept-pictures: the owner or the client is not an approver
 
-## 5 a not premium winner
-REFUSED choice: the winner is not rank 1
-REFUSED choice: not premium returns; it cannot be chosen
-
-## 6 five concepts, premium winner, creative-director
+## B6 signed by the creative director
 RECORDED website-concept-pictures sign-off by creative-director
 
-## 7 motion before an approved set
+## B7 motion before an approved set
 REFUSED website-motion: website-visuals is not signed off
 
-## 8 the set after the chosen concept picture
+## B8 the set after the chosen concept picture
 RECORDED website-visuals make by generation-specialist
+
+order opened: /tmp/vflow-yB0iBn/order.json
+
+## B9 an open point of the creative director, then the next step
+RECORDED website-concept make by creative-director
+
+## B9b the next step is blocked by it
+REFUSED website-concept-pictures: website-concept is not signed off
+REFUSED website-concept: point P1 of the creative director is unanswered
 

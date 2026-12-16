@@ -94,8 +94,7 @@
         "creative-direction",
         "creative-brief",
         "review-decision",
-        "website-concept",
-        "website-concept-pictures"
+        "website-concept"
       ]
     },
     "copywriter": {
@@ -265,6 +264,7 @@
       "minSources": 15,
       "templates": [
         "generation-plan",
+        "website-concept-pictures",
         "website-visuals"
       ]
     },

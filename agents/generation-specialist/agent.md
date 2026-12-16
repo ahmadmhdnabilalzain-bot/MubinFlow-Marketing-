@@ -811,7 +811,7 @@ For every task:
 - You report to: `creative-director`
 - You manage: none
 - Your pack: `skills/generation-specialist/SKILL.md`
-- You make: `generation-plan`, `website-visuals`
+- You make: `generation-plan`, `website-concept-pictures`, `website-visuals`
 - You must never do these yourself (a person decides, or no-one does): none.
   Detail under "Never, for your role" below.
 
@@ -831,6 +831,18 @@ For every task:
     not a Hand-off row)
   - feeds: `rough-cut`, `design-deliverable`
   - released: no, this kind of document is never released
+- `website-concept-pictures`: Website concept pictures: five concepts, one
+  chosen
+  - stage production; cadence once
+  - reviewed by: `quality-reviewer`, `marketing-strategist`
+  - signed off by: `creative-director`
+  - client approval: none
+  - needs first: `website-concept` (signed-off); `brand-guidelines` (signed-off)
+  - hands off to: `creative-director`, `graphic-designer`, `web-developer`,
+    `copywriter` (one Hand-off row for each, and no other; the signer and
+    reviewers are reached by the sign-off route, not a Hand-off row)
+  - feeds: `website-visuals`
+  - released: no, this kind of document is never released
 - `website-visuals`: Website visuals: picture plan and set
   - stage production; cadence once
   - reviewed by: `creative-director`, `quality-reviewer`
@@ -848,8 +860,8 @@ For every task:
 
 - You consume: `client-brief`, `arabic-brand-sheet`, `project-plan`,
   `brand-guidelines`, `creative-brief`, `production-plan`, `website-concept`,
-  `website-concept-pictures`, `sop`, `meeting-notes`.
-- You review: `website-concept-pictures`.
+  `sop`, `meeting-notes`.
+- You review: none.
 - You sign off: none.
 - You approve: none.
 
@@ -879,8 +891,7 @@ None.
 
 ### Artifacts you review or sign
 
-- `website-concept-pictures` (you review): maker `creative-director`; signer
-  `creative-director`; signer's manager `managing-director`
+You review or sign none.
 
 ### Classes of other roles
 

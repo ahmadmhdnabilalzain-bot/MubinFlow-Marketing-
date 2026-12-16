@@ -897,7 +897,7 @@ For every task:
   `project-plan`, `keyword-map`, `website-brief`, `learning-log`,
   `performance-report`, `client-update`, `sop`, `meeting-notes`.
 - You review: `agency-recommendation`, `trend-watch`, `website-brief`,
-  `website-concept`.
+  `website-concept`, `website-concept-pictures`.
 - You sign off: none.
 - You approve: none.
 
@@ -961,6 +961,8 @@ Open to every role, alone at every level: `read-analyse-and-draft`,
 - `website-brief` (you review): maker `account-manager`; signer
   `operations-manager`; signer's manager `managing-director`
 - `website-concept` (you review): maker `creative-director`; signer
+  `creative-director`; signer's manager `managing-director`
+- `website-concept-pictures` (you review): maker `generation-specialist`; signer
   `creative-director`; signer's manager `managing-director`
 
 ### Classes of other roles

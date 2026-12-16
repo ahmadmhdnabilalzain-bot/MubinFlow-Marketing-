@@ -815,7 +815,7 @@ For every task:
   `sound-designer`, `compositor`, `logo-designer`, `business-kit-designer`
 - Your pack: `skills/creative-director/SKILL.md`
 - You make: `brand-guidelines`, `creative-direction`, `creative-brief`,
-  `review-decision`, `website-concept`, `website-concept-pictures`
+  `review-decision`, `website-concept`
 - You must never do these yourself (a person decides, or no-one does):
   `publish-ai-imagery-of-real-people`. Detail under "Never, for your role"
   below.
@@ -908,26 +908,15 @@ For every task:
     row)
   - feeds: `website-copy`, `website-concept-pictures`
   - released: yes, a person releases this kind of document
-- `website-concept-pictures`: Website concept pictures: five concepts, one
-  chosen
-  - stage production; cadence once
-  - reviewed by: `generation-specialist`, `quality-reviewer`
-  - signed off by: `creative-director`
-  - client approval: none
-  - needs first: `website-concept` (signed-off); `brand-guidelines` (signed-off)
-  - hands off to: `generation-specialist`, `graphic-designer`, `web-developer`,
-    `copywriter` (one Hand-off row for each, and no other; the signer and
-    reviewers are reached by the sign-off route, not a Hand-off row)
-  - feeds: `website-visuals`
-  - released: no, this kind of document is never released
 
 ### What else you handle
 
 - You consume: `client-brief`, `arabic-brand-sheet`, `research-dossier`,
   `competitor-watch`, `marketing-strategy`, `content-pillars`, `project-plan`,
   `work-request`, `brand-guidelines`, `disclosure-record`, `copy-deliverable`,
-  `production-plan`, `trend-watch`, `website-brief`, `learning-log`, `sop`,
-  `agency-scorecard`, `logo-brief`, `logo-routes`, `meeting-notes`.
+  `production-plan`, `trend-watch`, `website-brief`, `website-concept-pictures`,
+  `learning-log`, `sop`, `agency-scorecard`, `logo-brief`, `logo-routes`,
+  `meeting-notes`.
 - You review: `win-plan`, `marketing-strategy`, `content-calendar`,
   `website-visuals`, `website-build`.
 - You sign off: `arabic-brand-sheet`, `assessment-copy`, `assessment-design`,
@@ -1018,7 +1007,7 @@ Open to every role, alone at every level: `read-analyse-and-draft`,
   `creative-director`; signer's manager `managing-director`
 - `website-copy` (you sign): maker `copywriter`; signer `creative-director`;
   signer's manager `managing-director`
-- `website-concept-pictures` (you sign): maker `creative-director`; signer
+- `website-concept-pictures` (you sign): maker `generation-specialist`; signer
   `creative-director`; signer's manager `managing-director`
 - `website-visuals` (you sign): maker `generation-specialist`; signer
   `creative-director`; signer's manager `managing-director`

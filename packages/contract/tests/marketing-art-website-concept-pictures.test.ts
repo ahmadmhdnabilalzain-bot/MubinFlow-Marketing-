@@ -18,16 +18,24 @@ describe("website-concept-pictures", () => {
       "body.concepts"],
     ["two concepts with one device", "body.concepts.1.device",
       "a thread of light", "body.concepts.1.device"],
-    ["two concepts with one world", "body.concepts.2.world",
-      "the roastery floor", "body.concepts.2.world"],
+    ["two concepts with one composition", "body.concepts.2.composition",
+      "a low wide line", "body.concepts.2.composition"],
     ["a picture whose spelling is not checked",
       "body.pictures.1.spellingChecked", false,
       "body.pictures.1.spellingChecked"],
-    ["Blender with no exact shape named", "body.pictures.4.exactShapeOf",
-      undefined, "body.pictures.4.exactShapeOf"],
+    ["Blender with no exact shape named", "body.pictures.0.route",
+      "blender-exact-shape", "body.pictures.0.exactShapeOf"],
+    ["a 2K picture for a draft that was not fit", "body.sketches.3.fit",
+      "not fit", "body.pictures.2.concept"],
+    ["a picture before its concept's draft", "body.sketches",
+      good.body.sketches.slice(1), "body.sketches"],
+    ["a draft that is not 1K", "body.sketches.0.size", "2K",
+      "body.sketches.0.size"],
+    ["a client shown the clean original", "body.pictures.0.previewFile",
+      "concepts/bean-path.png", "body.pictures.0.previewFile"],
     ["a clay layout route", "body.pictures.0.route", "clay-layout",
       "body.pictures.0.route"],
-    ["a winner that is not premium", "body.choice.winner", "quoz-map",
+    ["a winner that is not ranked", "body.choice.winner", "quoz-map",
       "body.choice.winner"],
     ["a client approval", "envelope.clientApproval", {
       name: "Hadi", role: "owner", date: "2026-12-23", proof: "mail" },
@@ -42,7 +50,7 @@ describe("website-concept-pictures", () => {
       by: "generation-specialist", verdict: "change", note: "x",
       date: "2026-12-20" }])).toBe("body.promptReview");
   });
-  it("rejects a ranking that is not 1 to 5", () => {
-    expect(run("body.ranking.4.rank", 4)).toBe("body.ranking");
+  it("rejects a ranking with a gap", () => {
+    expect(run("body.ranking.2.rank", 5)).toBe("body.ranking");
   });
 });

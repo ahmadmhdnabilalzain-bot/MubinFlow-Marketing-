@@ -51,6 +51,10 @@ export const BANNED = [
     'no lettering as a blanket rule for site pictures'],
   [/motion (is )?(decided|chosen|set) before (the )?pictures/i,
     'motion decided before the pictures'],
+  [/five different media|a different medium (for|on) each/i,
+    'a rule that forces a different medium on every concept'],
+  [/exactly five concepts are written/i,
+    'five as the number written, not the approved set'],
 ];
 
 // Website files: a count of concepts other than five is banned there.
@@ -89,6 +93,14 @@ test('Blender is the website route only for an exact shape', () => {
     !f.endsWith('.json') && !f.startsWith('packages/'))
     .flatMap(([f, b]) => blenderProblems(b)
       .map((p) => `${f}: ${p.slice(0, 60).replace(/\s+/g, ' ')}`));
+  assert.deepEqual(found, []);
+});
+
+test('\"free of references\" always comes with \"the product stays\"', () => {
+  const found = [...text].filter(([f, b]) => WEBSITE.test(f) ||
+    f.includes('creative-director/'))
+    .filter(([, b]) => /free of references/i.test(b) &&
+      !/the product stays/i.test(b)).map(([f]) => f);
   assert.deepEqual(found, []);
 });
 

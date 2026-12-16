@@ -2,6 +2,10 @@
   "artifact": "website-concept",
   "headings": [
     {"heading": "The idea", "key": "theIdea"},
+    {"heading": "Business", "key": "business"},
+    {"heading": "Sources read", "key": "sourcesRead"},
+    {"heading": "Landing concepts", "key": "landingConcepts"},
+    {"heading": "Concept comments", "key": "conceptComments"},
     {"heading": "Page map", "key": "pageMap"},
     {"heading": "Look and motion", "key": "lookAndMotion"},
     {"heading": "Tone and Arabic", "key": "toneAndArabic"},
@@ -21,10 +25,49 @@
         "required": ["bigIdea", "whyItFits", "swapTest"],
         "additionalProperties": false
       },
+      "business": {
+        "type": "object",
+        "properties": {
+          "sector": {"type": "string", "minLength": 1, "maxLength": 120},
+          "software": {"type": "boolean"},
+          "reactionWanted": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          }
+        },
+        "required": ["sector", "software", "reactionWanted"],
+        "additionalProperties": false
+      },
+      "sourcesRead": {
+        "minItems": 3,
+        "type": "array",
+        "items": {"$ref": "#/$defs/__schema21"}
+      },
+      "landingConcepts": {
+        "minItems": 1,
+        "type": "array",
+        "items": {"$ref": "#/$defs/__schema22"}
+      },
+      "conceptComments": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "concept": {"$ref": "#/$defs/__schema23"},
+            "by": {"type": "string", "const": "creative-director"},
+            "point": {"type": "string", "minLength": 1, "maxLength": 300},
+            "status": {"type": "string", "enum": ["open", "done", "refused"]},
+            "answer": {"type": "string", "minLength": 1, "maxLength": 300}
+          },
+          "required": ["concept", "by", "point", "status"],
+          "additionalProperties": false
+        }
+      },
       "pageMap": {
         "minItems": 1,
         "type": "array",
-        "items": {"$ref": "#/$defs/__schema21"}
+        "items": {"$ref": "#/$defs/__schema24"}
       },
       "lookAndMotion": {
         "type": "object",
@@ -33,7 +76,7 @@
           "colourUse": {
             "minItems": 1,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema23"}
+            "items": {"$ref": "#/$defs/__schema26"}
           },
           "imagery": {"type": "string", "minLength": 1, "maxLength": 600},
           "motion": {"type": "string", "minLength": 1, "maxLength": 600}
@@ -65,6 +108,10 @@
     },
     "required": [
       "theIdea",
+      "business",
+      "sourcesRead",
+      "landingConcepts",
+      "conceptComments",
       "pageMap",
       "lookAndMotion",
       "toneAndArabic",
@@ -528,13 +575,81 @@
       "__schema21": {
         "type": "object",
         "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "marketing-strategy",
+              "creative-direction",
+              "product-screen-inventory"
+            ]
+          },
+          "cited": {"type": "string", "minLength": 1, "maxLength": 300}
+        },
+        "required": ["source", "cited"],
+        "additionalProperties": false
+      },
+      "__schema22": {
+        "type": "object",
+        "properties": {
+          "id": {"$ref": "#/$defs/__schema23"},
+          "centralIdea": {"type": "string", "minLength": 1, "maxLength": 200},
+          "device": {"type": "string", "minLength": 1, "maxLength": 200},
+          "composition": {"type": "string", "minLength": 1, "maxLength": 200},
+          "world": {"type": "string", "minLength": 1, "maxLength": 200},
+          "status": {"type": "string", "enum": ["approved", "rejected"]},
+          "rejectedWhy": {"type": "string", "minLength": 1, "maxLength": 300},
+          "sectorFile": {"type": "string", "minLength": 1, "maxLength": 200},
+          "sectorCheck": {
+            "type": "object",
+            "properties": {
+              "passed": {"type": "boolean"},
+              "note": {"type": "string", "minLength": 1, "maxLength": 300}
+            },
+            "required": ["passed", "note"],
+            "additionalProperties": false
+          },
+          "fit": {"type": "string", "enum": ["fit", "not fit"]},
+          "fitBy": {"type": "string", "const": "creative-director"},
+          "product": {
+            "type": "object",
+            "properties": {
+              "led": {"type": "boolean"},
+              "screens": {
+                "type": "string",
+                "enum": ["placed-by-edit", "placed-in-code", "none"]
+              },
+              "sampleDataLabelled": {"type": "boolean"}
+            },
+            "required": ["led", "screens", "sampleDataLabelled"],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "centralIdea",
+          "device",
+          "composition",
+          "world",
+          "status",
+          "sectorFile",
+          "sectorCheck",
+          "fit",
+          "fitBy",
+          "product"
+        ],
+        "additionalProperties": false
+      },
+      "__schema23": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,39}$"},
+      "__schema24": {
+        "type": "object",
+        "properties": {
           "page": {"type": "string", "minLength": 1, "maxLength": 80},
           "purpose": {"type": "string", "minLength": 1, "maxLength": 200},
           "mainSections": {"type": "string", "minLength": 1, "maxLength": 300},
           "languages": {
             "minItems": 1,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema22"}
+            "items": {"$ref": "#/$defs/__schema25"}
           },
           "visitorAction": {"type": "string", "minLength": 1, "maxLength": 200}
         },
@@ -547,8 +662,8 @@
         ],
         "additionalProperties": false
       },
-      "__schema22": {"type": "string", "enum": ["en", "ar"]},
-      "__schema23": {
+      "__schema25": {"type": "string", "enum": ["en", "ar"]},
+      "__schema26": {
         "type": "object",
         "properties": {
           "name": {"type": "string", "minLength": 1, "maxLength": 60},

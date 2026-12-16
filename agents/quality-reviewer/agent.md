@@ -872,7 +872,7 @@ None.
   `creative-director`; signer's manager `managing-director`
 - `landing-page-build` (you review): maker `web-developer`; signer
   `operations-manager`; signer's manager `managing-director`
-- `website-concept-pictures` (you review): maker `creative-director`; signer
+- `website-concept-pictures` (you review): maker `generation-specialist`; signer
   `creative-director`; signer's manager `managing-director`
 - `website-visuals` (you review): maker `generation-specialist`; signer
   `creative-director`; signer's manager `managing-director`

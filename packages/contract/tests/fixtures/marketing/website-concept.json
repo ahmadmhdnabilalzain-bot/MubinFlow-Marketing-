@@ -84,14 +84,24 @@
     "theIdea": {
       "bigIdea": {
         "$lines": [
-          "\"From the roaster to your cup\", a site that follows",
+          {
+            "$lines": [
+              "\"From the roaster to your cup\", a site that",
+              "follows"
+            ]
+          },
           "one bean through roasting, so the visitor ends at",
           "the shop or the order form."
         ]
       },
       "whyItFits": {
         "$lines": [
-          "the brief asks for more online bean orders and more",
+          {
+            "$lines": [
+              "the brief asks for more online bean orders and",
+              "more"
+            ]
+          },
           "visits to the Al Quoz shop; a story told in order",
           "leads to both."
         ]
@@ -99,11 +109,249 @@
       "swapTest": {
         "$lines": [
           "passed; another roastery cannot use the page order",
-          "without the roasting drum and the dated batches that",
+          {
+            "$lines": [
+              "without the roasting drum and the dated batches",
+              "that"
+            ]
+          },
           "only this client has."
         ]
       }
     },
+    "business": {
+      "sector": "hospitality, a roastery",
+      "software": false,
+      "reactionWanted": "I want to taste this and visit the roastery."
+    },
+    "sourcesRead": [
+      {
+        "source": "marketing-strategy",
+        "cited": "the strategy's focus on online bean orders"
+      },
+      {
+        "source": "creative-direction",
+        "cited": "the direction's warm, exact tone"
+      },
+      {
+        "source": "product-screen-inventory",
+        "cited": {
+          "$lines": [
+            "the order form and the bean grid are the only",
+            "screens"
+          ]
+        }
+      }
+    ],
+    "landingConcepts": [
+      {
+        "id": "bean-path",
+        "centralIdea": "a bean to the cup",
+        "device": "a thread of light",
+        "composition": "a low wide line",
+        "world": "the roastery floor",
+        "status": "approved",
+        "sectorFile": "creative-director/frameworks/sector-hospitality.md",
+        "sectorCheck": {
+          "passed": true,
+          "note": "Passes the hospitality checks"
+        },
+        "fit": "fit",
+        "fitBy": "creative-director",
+        "product": {
+          "led": false,
+          "screens": "none",
+          "sampleDataLabelled": false
+        }
+      },
+      {
+        "id": "drum-glow",
+        "centralIdea": "roasting is heat",
+        "device": "a cut-open drum",
+        "composition": "one centred cut-away",
+        "world": "inside the drum",
+        "status": "approved",
+        "sectorFile": "creative-director/frameworks/sector-hospitality.md",
+        "sectorCheck": {
+          "passed": true,
+          "note": "Passes the hospitality checks"
+        },
+        "fit": "fit",
+        "fitBy": "creative-director",
+        "product": {
+          "led": false,
+          "screens": "none",
+          "sampleDataLabelled": false
+        }
+      },
+      {
+        "id": "quoz-map",
+        "centralIdea": "the district's own",
+        "device": "a map with pins",
+        "composition": "a map seen from above",
+        "world": "Al Quoz at dusk",
+        "status": "approved",
+        "sectorFile": "creative-director/frameworks/sector-hospitality.md",
+        "sectorCheck": {
+          "passed": true,
+          "note": "Passes the hospitality checks"
+        },
+        "fit": "fit",
+        "fitBy": "creative-director",
+        "product": {
+          "led": false,
+          "screens": "none",
+          "sampleDataLabelled": false
+        }
+      },
+      {
+        "id": "cup-layers",
+        "centralIdea": "a cup as landscape",
+        "device": "orbiting notes",
+        "composition": "a cup low left, notes orbiting",
+        "world": "a dark studio table",
+        "status": "approved",
+        "sectorFile": "creative-director/frameworks/sector-hospitality.md",
+        "sectorCheck": {
+          "passed": true,
+          "note": "Passes the hospitality checks"
+        },
+        "fit": "fit",
+        "fitBy": "creative-director",
+        "product": {
+          "led": false,
+          "screens": "none",
+          "sampleDataLabelled": false
+        }
+      },
+      {
+        "id": "sack-skyline",
+        "centralIdea": "origin arrives by sea",
+        "device": "sacks as skyline",
+        "composition": "a row on the horizon",
+        "world": "the quay at dawn",
+        "status": "approved",
+        "sectorFile": "creative-director/frameworks/sector-hospitality.md",
+        "sectorCheck": {
+          "passed": true,
+          "note": "Passes the hospitality checks"
+        },
+        "fit": "fit",
+        "fitBy": "creative-director",
+        "product": {
+          "led": false,
+          "screens": "none",
+          "sampleDataLabelled": false
+        }
+      },
+      {
+        "id": "roast-clock",
+        "centralIdea": "time is flavour",
+        "device": "a clock face",
+        "composition": "a ring with the bean in it",
+        "world": "a white studio",
+        "status": "rejected",
+        "rejectedWhy": "Reads as a watch advert and hides the beans.",
+        "sectorFile": "creative-director/frameworks/sector-hospitality.md",
+        "sectorCheck": {
+          "passed": true,
+          "note": "Passes, but the idea is not the client's"
+        },
+        "fit": "not fit",
+        "fitBy": "creative-director",
+        "product": {
+          "led": false,
+          "screens": "none",
+          "sampleDataLabelled": false
+        }
+      },
+      {
+        "id": "origin-globe",
+        "centralIdea": "coffee is a journey",
+        "device": "a spinning globe",
+        "composition": "a globe in the centre",
+        "world": "space",
+        "status": "rejected",
+        "rejectedWhy": {
+          "$lines": [
+            "Fails the sector check: the stock globe of every",
+            "importer."
+          ]
+        },
+        "sectorFile": "creative-director/frameworks/sector-hospitality.md",
+        "sectorCheck": {
+          "passed": false,
+          "note": "Fails the swap test"
+        },
+        "fit": "not fit",
+        "fitBy": "creative-director",
+        "product": {
+          "led": false,
+          "screens": "none",
+          "sampleDataLabelled": false
+        }
+      },
+      {
+        "id": "steam-poster",
+        "centralIdea": "warmth",
+        "device": "rising steam",
+        "composition": "steam over a mug, flat",
+        "world": "a pale kitchen",
+        "status": "rejected",
+        "rejectedWhy": {
+          "$lines": [
+            "Not fit: no roasting, no Al Quoz; swaps with any",
+            "cafe."
+          ]
+        },
+        "sectorFile": "creative-director/frameworks/sector-hospitality.md",
+        "sectorCheck": {
+          "passed": true,
+          "note": "Passes, but the swap test fails"
+        },
+        "fit": "not fit",
+        "fitBy": "creative-director",
+        "product": {
+          "led": false,
+          "screens": "none",
+          "sampleDataLabelled": false
+        }
+      }
+    ],
+    "conceptComments": [
+      {
+        "concept": "bean-path",
+        "by": "creative-director",
+        "point": "The thread is thin; it must read on a phone.",
+        "status": "done",
+        "answer": "Widened to six pixels in the prompt."
+      },
+      {
+        "concept": "drum-glow",
+        "by": "creative-director",
+        "point": "Show a plate with a batch number.",
+        "status": "done",
+        "answer": "Plate added; its word is listed and checked."
+      },
+      {
+        "concept": "cup-layers",
+        "by": "creative-director",
+        "point": "Make the cup white, not cream.",
+        "status": "refused",
+        "answer": {
+          "$lines": [
+            "Cream is the brand's ground; a white cup would",
+            "clash."
+          ]
+        }
+      },
+      {
+        "concept": "roast-clock",
+        "by": "creative-director",
+        "point": "Show the beans, not only the clock.",
+        "status": "open"
+      }
+    ],
     "pageMap": [
       {
         "page": "Home",
@@ -183,14 +431,29 @@
       "imagery": {
         "$lines": [
           "the client's own photographs of the drum and the",
-          "beans in window light; no stock images, no people's",
+          {
+            "$lines": [
+              "beans in window light; no stock images, no",
+              "people's"
+            ]
+          },
           "faces."
         ]
       },
       "motion": {
         "$lines": [
-          "limits only: 600 ms at most per move; with reduced motion",
-          "set, a still. The movement is chosen in `website-motion`,",
+          {
+            "$lines": [
+              "limits only: 600 ms at most per move; with reduced",
+              "motion"
+            ]
+          },
+          {
+            "$lines": [
+              "set, a still. The movement is chosen in `website-",
+              "motion`,"
+            ]
+          },
           "after the pictures."
         ]
       }
@@ -205,14 +468,24 @@
       "arabicNote": {
         "$lines": [
           "Modern Standard Arabic, no dialect, written by the",
-          "copywriter and checked by the arabic-editor; Arabic",
+          {
+            "$lines": [
+              "copywriter and checked by the arabic-editor;",
+              "Arabic"
+            ]
+          },
           "is the first view for Arabic browsers; layouts",
           "mirror, numbers stay Western."
         ]
       },
       "never": {
         "$lines": [
-          "superlatives without a fact, health claims, discount",
+          {
+            "$lines": [
+              "superlatives without a fact, health claims,",
+              "discount"
+            ]
+          },
           "shouting."
         ]
       }
@@ -220,15 +493,35 @@
     "visualAndThreeDDirection": {
       "direction": {
         "$lines": [
-          "close, warm, tactile images of beans, steam and the",
+          {
+            "$lines": [
+              "close, warm, tactile images of beans, steam and",
+              "the"
+            ]
+          },
           "drum."
         ]
       },
       "threeD": {
         "$lines": [
-          "Not applicable: no 3D model is made for the page; the Home",
-          "hero comes from `website-concept-pictures`, and Blender",
-          "only where the client's own bag must keep its exact shape."
+          {
+            "$lines": [
+              "Not applicable: no 3D model is made for the page;",
+              "the Home"
+            ]
+          },
+          {
+            "$lines": [
+              "hero comes from `website-concept-pictures`, and",
+              "Blender"
+            ]
+          },
+          {
+            "$lines": [
+              "only where the client's own bag must keep its",
+              "exact shape."
+            ]
+          }
         ]
       },
       "fallback": "Not applicable: no 3D on the page.",

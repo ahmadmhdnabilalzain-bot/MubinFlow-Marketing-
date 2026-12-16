@@ -985,16 +985,16 @@
       "name": "Website concept pictures: five concepts, one chosen",
       "stage": "production",
       "inProduct": true,
-      "producer": "creative-director",
+      "producer": "generation-specialist",
       "consumers": [
-        "generation-specialist",
+        "creative-director",
         "graphic-designer",
         "web-developer",
         "copywriter"
       ],
       "reviewers": [
-        "generation-specialist",
-        "quality-reviewer"
+        "quality-reviewer",
+        "marketing-strategist"
       ],
       "signOff": "creative-director"
     },

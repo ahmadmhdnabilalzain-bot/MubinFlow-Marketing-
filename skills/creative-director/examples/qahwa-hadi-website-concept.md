@@ -21,6 +21,57 @@
 - Swap test: passed; another roastery cannot use the page order without
   the roasting drum and the dated batches that only this client has.
 
+## Business
+
+- Sector: hospitality, a roastery
+- Software: no
+- Reaction wanted: I want to taste this and visit the roastery.
+
+## Sources read
+
+| Source | Cited |
+|--------|-------|
+| marketing-strategy | online bean orders |
+| creative-direction | warm, exact tone |
+| product-screen-inventory | the order form, the bean grid |
+
+## Landing concepts
+
+Eight written; five approved. Sector file for all: `sector-hospitality.md`.
+
+One line each: id, status, idea; device; composition; world.
+
+- bean-path, approved: a bean to the cup; a thread of light; a low wide
+  line; the roastery floor.
+- drum-glow, approved: roasting is heat; a cut-open drum; one centred
+  cut-away; inside the drum.
+- quoz-map, approved: the district's own; a map with pins; a map from
+  above; Al Quoz at dusk.
+- cup-layers, approved: a cup as landscape; orbiting notes; cup low
+  left; a dark studio table.
+- sack-skyline, approved: origin arrives by sea; sacks as skyline; a row
+  on the horizon; the quay at dawn.
+- roast-clock, rejected: time is flavour; a clock face; a ring; a white
+  studio.
+- origin-globe, rejected: a journey; a spinning globe; a globe, centred;
+  space.
+- steam-poster, rejected: warmth; rising steam; steam over a mug; a pale
+  kitchen.
+
+Fit and sector check, by `creative-director`: fit and passed for the five
+approved. Rejected: roast-clock reads as a watch advert; origin-globe
+fails the sector check (the importer's stock globe); steam-poster fails
+the swap test. Product-led: not applicable, no software.
+
+## Concept comments
+
+| Concept | Point | Status | Answer |
+|---------|-------|--------|--------|
+| bean-path | The thread must read on a phone | done | Six pixels wide |
+| drum-glow | Show a plate with a batch number | done | Plate added, checked |
+| cup-layers | Make the cup white | refused | Cream is the brand ground |
+| roast-clock | Show the beans too | open | Concept rejected |
+
 ## Page map
 
 | Page | Purpose | Main sections | Languages | Visitor action |

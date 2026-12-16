@@ -22,24 +22,41 @@ Each step needs the one before it signed off. Nothing starts early.
    `website-brief`: goals, pages, audience, proof, limits.
    Reviewer: marketing-strategist, who checks it against the business
    read. Sign-off: operations-manager.
-2. **Concept.** The creative-director writes `website-concept`: the
-   idea, page map and tone, with the limits the look must meet.
-   Reviewer: marketing-strategist, for the fit to the client's
-   business. Sign-off: creative-director. The client approves the idea,
-   page map and words; the picture look is step 3's, not the client's.
-3. **Concept pictures** (LEDGER 4kp, 4ku). The creative-director writes
-   five distinct concepts for the landing page, each a different central
-   idea, device and world, not variations. Each becomes a picture
-   prompt; one picture per concept, made directly by the picture model.
-   Blender only where a real object must keep its exact shape (a
-   client's product packshot). The generation-specialist reviews every
-   prompt before a paid call. The creative-director ranks the five
-   against the owner's or the client's references, each `premium` or
-   `not premium` (a `not premium` picture returns), and approves one.
-   Artifact: `website-concept-pictures`. Reviewers:
-   generation-specialist, quality-reviewer. Sign-off: creative-director.
-   The owner and the client are not approvers here. A rejected look is
-   retired, not polished: words, logic and legal text carry over.
+2. **Concept** (LEDGER 4ku, 4kz). Nothing starts without the signed
+   chain in the job folder, ours included: `client-brief`,
+   `research-dossier`, `marketing-strategy`, `brand-guidelines`,
+   `creative-direction`, `assessment-website`, `website-brief`. The
+   creative-director writes `website-concept`: the idea, page map and
+   tone, the limits the look must meet, and the landing concepts. The
+   writer reads and cites the `marketing-strategy`, the
+   `creative-direction` and the `product-screen-inventory`. At least
+   eight concepts are written; the creative-director reviews each for fit
+   (its sector file's checks, the business read's reaction wanted) before
+   difference; every point is answered, done or refused with a reason;
+   each is fixed or replaced until five are approved; a rejected concept
+   stays in the record. Distinct means a different idea, device and
+   composition; a medium may repeat. For a software business at least
+   three of the five show the real product, the screens placed by an edit
+   or in code, never invented by the picture model. Reviewer:
+   marketing-strategist. Sign-off: creative-director. The client approves
+   the idea, page map and words; the picture look is step 3's.
+3. **Concept pictures** (LEDGER 4kp). No picture call before five
+   concepts are approved. The generation-specialist, who makes them and
+   does not sign, turns each approved concept into a prompt and reviews
+   it before a paid call. First five 1K drafts at low thinking; the
+   creative-director judges each for fit and premium potential; only a
+   fit, premium draft gets a 2K picture, made directly by the picture
+   model. Blender only where a real object must keep its exact shape. The
+   creative-director ranks the pictures against the owner's or the
+   client's references, each `premium` or `not premium` (a `not premium`
+   picture returns), and approves one. Artifact:
+   `website-concept-pictures`. Reviewers: quality-reviewer (spelling,
+   artefacts), marketing-strategist (fit to the business read).
+   Sign-off: creative-director. The owner and the client are not
+   approvers here. A picture shown to a client is a watermarked preview
+   (LEDGER 4kv); the clean original is released only when the order is
+   paid and the picture approved. A rejected look is retired, not
+   polished: words, logic and legal text carry over.
 4. **Copy and the picture set**, both from what is signed.
    - `website-copy`: the copywriter writes every page in English and
      Modern Standard Arabic, from the signed concept. Reviewers:
@@ -162,10 +179,17 @@ in USD, and the number of findings a reviewer raised (0 for a maker).
   layers drift off the base.
 - Showing the owner or the client, for approval, what the creative
   director approves (the concepts, the pictures, the set, the motion).
+- Sending a client the clean original of a picture before the order is
+  paid and the picture approved: only the watermarked preview goes.
 - Polishing a rejected look instead of retiring it and carrying over
   the words, logic and legal text.
 - Deciding the motion before the pictures are approved.
-- Fewer than five concepts, or five variations of one idea.
+- Writing five concepts and stopping: eight are written, five approved.
+- Judging concepts for difference and not for fit, or dropping the
+  product for a metaphor in a software business.
+- A review point left unanswered in the next version.
+- Starting a concept or a picture without the signed chain.
+- The maker of a picture step signing it.
 - Starting a build round before the previous round's findings are
   answered.
 - Skipping the record because the step was small.

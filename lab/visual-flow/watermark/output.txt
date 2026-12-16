@@ -1,0 +1,25 @@
+## 1 two previews of one picture, for two jobs
+C-0042-J007: 1600x900, 38 copies, 130356 bytes
+C-0042-J008: 1600x900, 38 copies, 124820 bytes
+pixels that differ between the two previews: 16.7 per cent (visible marks differ)
+
+## 2 the reader, after a re-save and after a 50 per cent resize
+C-0042-J007: as made -> C-0042-J007; re-saved q60 -> C-0042-J007; half size -> C-0042-J007
+C-0042-J008: as made -> C-0042-J008; re-saved q60 -> C-0042-J008; half size -> C-0042-J008
+
+## 3 an attempt to remove the visible mark (OpenCV inpaint)
+mask covers 28.7 per cent of the picture
+the reader on the cleaned copy -> C-0042-J007
+## 4 the flow: what reaches the client
+-- clean original, order not paid, picture not approved
+REFUSED send: a clean original is not sent to a client; only the watermarked preview
+REFUSED send: the order is not paid
+REFUSED send: the picture is not approved
+-- the watermarked preview
+SENT preview-C-0042-J007.jpg to client (preview)
+-- the other job's preview offered as this job's
+REFUSED send: a clean original is not sent to a client; only the watermarked preview
+REFUSED send: the order is not paid
+REFUSED send: the picture is not approved
+-- our own site's picture (exempt)
+SENT owner-r1.jpg to client (original)

@@ -1,5 +1,8 @@
-// Live run of the picture steps (LEDGER 4kg): the real flow tool, five
-// concepts written by a subagent, the ranking by Gemini (review.md).
+// Live run of the concept and picture steps (LEDGER 4kg, 4kz): the real
+// flow tool, concepts written and reviewed by subagents (concepts.json).
+// Part A is the real case: eight concepts, three approved, so the flow
+// refuses. Part B uses the contract's fictional, valid fixtures to show
+// what the flow accepts and refuses on the way to a choice.
 // Run: node lab/visual-flow/run.mjs > lab/visual-flow/output.txt
 import fs from 'node:fs';
 import os from 'node:os';
@@ -8,19 +11,18 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const tool = path.join(here, '..', '..', 'tools', 'visual-flow.mjs');
+const root = path.join(here, '..', '..');
+const tool = path.join(root, 'tools', 'visual-flow.mjs');
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'vflow-'));
 const order = path.join(tmp, 'order.json');
-const { concepts } = JSON.parse(fs.readFileSync(
-  path.join(here, 'concepts.json'), 'utf8'));
-
-// Ranks as Gemini gave them in review.md (concept, rank, bar).
-const RANK = [['endless-loop', 1, 'premium'], ['company-frame', 2, 'premium'],
-  ['sector-windows', 3, 'not premium'], ['built-in-layers', 4, 'not premium'],
-  ['connected-board', 5, 'not premium']];
-const body = (winner, list = concepts) => ({ body: { concepts: list,
-  ranking: RANK.map(([concept, rank, bar]) => ({ concept, rank, bar })),
-  choice: { winner, approvedBy: 'creative-director' } } });
+const CHAIN = ['client-brief', 'research-dossier', 'marketing-strategy',
+  'brand-guidelines', 'creative-direction', 'assessment-website',
+  'website-brief'];
+const join = (v) => Array.isArray(v) ? v.map(join) : v && typeof v ===
+  'object' ? (v.$lines ? v.$lines.map(join).join(' ') : Object.fromEntries(
+    Object.entries(v).map(([k, x]) => [k, join(x)]))) : v;
+const fixture = (id) => join(JSON.parse(fs.readFileSync(path.join(root,
+  `packages/contract/tests/fixtures/marketing/${id}.json`), 'utf8')));
 const rec = (artifact, o = {}) => ({ artifact, role: 'creative-director',
   kind: 'sign-off', orderFileVersion: 1, points: [], costUsd: 0, ...o });
 
@@ -36,25 +38,52 @@ function run(label, record, doc) {
   const r = spawnSync('node', args, { encoding: 'utf8' });
   console.log(`## ${label}\n${r.stdout.trim()}${r.stderr.trim()}\n`);
 }
+const init = (signed) => console.log(spawnSync('node', [tool, 'init', order,
+  '--signed', signed.join(',')], { encoding: 'utf8' }).stdout.trim() + '\n');
 
-const init = spawnSync('node', [tool, 'init', order, '--client', 'fictional',
-  '--signed', 'brand-guidelines,website-concept'], { encoding: 'utf8' });
-console.log(init.stdout.trim() + '\n');
-run('1 set before a chosen concept picture',
-  rec('website-visuals', { role: 'generation-specialist', kind: 'make' }));
-run('2 four concepts', rec('website-concept-pictures'),
-  body('endless-loop', concepts.slice(0, 4)));
-run('3 approval by the web-developer', rec('website-concept-pictures',
-  { role: 'web-developer' }), body('endless-loop'));
-run('4 decided by the owner', rec('website-concept-pictures',
-  { decidedBy: 'owner' }), body('endless-loop'));
-run('5 a not premium winner', rec('website-concept-pictures'),
-  body('sector-windows'));
-run('6 five concepts, premium winner, creative-director',
-  rec('website-concept-pictures', { costUsd: 0.1451 }),
-  body('endless-loop'));
-run('7 motion before an approved set',
+// ---- A: the real case, MubinFlow's landing page ----
+console.log('# A. the real eight concepts (the loop is not finished)\n');
+const real = JSON.parse(fs.readFileSync(path.join(here, 'concepts.json'),
+  'utf8')).concepts.map(({ picture, comments, ...c }) => c);
+const realDoc = { body: { landingConcepts: real, conceptComments: [],
+  business: { software: true },
+  sourcesRead: [{ source: 'marketing-strategy' }] } };
+init(CHAIN.slice(0, 6));
+run('A1 concept with the chain incomplete (no website-brief)',
+  rec('website-concept', { kind: 'make' }));
+init(CHAIN);
+run('A2 sign-off with three approved of eight, one source cited',
+  rec('website-concept'), realDoc);
+run('A3 a picture step before the concepts are approved',
+  rec('website-concept-pictures', { role: 'generation-specialist',
+    kind: 'make' }));
+
+// ---- B: fictional, valid fixtures ----
+console.log('# B. the mechanics on the fictional valid fixtures\n');
+const concept = fixture('website-concept');
+const pics = fixture('website-concept-pictures');
+init(CHAIN);
+run('B1 concept signed: eight written, five approved, sources cited',
+  rec('website-concept'), concept);
+run('B2 concept-pictures signed by the maker (generation-specialist)',
+  rec('website-concept-pictures', { role: 'generation-specialist' }), pics);
+run('B3 concept-pictures signed by the web-developer',
+  rec('website-concept-pictures', { role: 'web-developer' }), pics);
+run('B4 decided by the owner',
+  rec('website-concept-pictures', { decidedBy: 'owner' }), pics);
+run('B6 signed by the creative director',
+  rec('website-concept-pictures'), pics);
+run('B7 motion before an approved set',
   rec('website-motion', { role: 'web-developer', kind: 'make' }));
-run('8 the set after the chosen concept picture',
+run('B8 the set after the chosen concept picture',
   rec('website-visuals', { role: 'generation-specialist', kind: 'make' }));
-fs.copyFileSync(order, path.join(here, 'order.json'));
+
+// a point the creative director raised and nobody answered
+init(CHAIN);
+run('B9 an open point of the creative director, then the next step',
+  rec('website-concept', { kind: 'make', points: [{ id: 'P1',
+    raisedBy: 'creative-director', kind: 'blocking', status: 'open' }] }));
+run('B9b the next step is blocked by it',
+  rec('website-concept-pictures', { role: 'generation-specialist',
+    kind: 'make' }));
+

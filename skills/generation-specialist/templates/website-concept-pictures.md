@@ -1,38 +1,50 @@
 # Template: website-concept-pictures
 
-The first picture step of a website order (`LEDGER.md` 4kp, 4kq, 4ku): five
-distinct concepts for the landing page, one picture each, ranked, and one
-chosen. Written after `website-concept` and `brand-guidelines` are signed
-off. It stays inside the agency: the creative director chooses, so the owner
-and the client are not approvers here and the document has no client
-approval or release. Reviewers: `generation-specialist` (every prompt, before
-any paid call) and `quality-reviewer` (spelling and the premium bar's
-evidence). Signer: `creative-director`. Each field line says what a senior
-fills in; write "Not applicable:" and why where a field does not apply.
+The first picture step of a website order (`LEDGER.md` 4kp, 4kq, 4ku): one
+picture for each of the five landing concepts that the creative director
+wrote and checked in `website-concept`, then the ranking and the choice.
+Written after `website-concept` and `brand-guidelines` are signed off.
+Maker: `generation-specialist`, who reviews every prompt before a paid
+call. Reviewers: `quality-reviewer` (spelling, artefacts) and
+`marketing-strategist` (fit to the business read). Signer and chooser:
+`creative-director`. It stays inside the agency: the owner and the client
+are not approvers, so the document has no client approval or release. A
+picture shown to a client is a watermarked preview, never the clean
+original (see the playbook). Where a field does not apply write "Not
+applicable:" and why.
 
 ```
 # Website concept pictures (`website-concept-pictures`)
 
 - Client: client name
 - Version: v<n>, YYYY-MM-DD
-- Author: `creative-director`
+- Author: `generation-specialist`
 - Status: draft | in review | changes requested | signed off | superseded
 - Built from: `website-concept` v<n> (signed off, required),
   `brand-guidelines` v<n> (signed off, required)
-- Reviews: `generation-specialist`: agree | change | object, YYYY-MM-DD;
-  `quality-reviewer`: agree | change | object, YYYY-MM-DD
+- Reviews: `quality-reviewer`: agree | change | object, YYYY-MM-DD;
+  `marketing-strategist`: agree | change | object, YYYY-MM-DD
 - Sign-off: `creative-director`, YYYY-MM-DD
 
 ## Concepts
-Exactly five, for the landing page. Each is a different central idea in a
-different device and a different world, not a variation of another: no two
-rows share an idea, a device or a world.
-| Id | Central idea | Device | World |
-|----|--------------|--------|-------|
+The five approved concepts of `website-concept`, copied as they are (eight
+or more were written there). No two share an idea, a device or a
+composition; a medium or a world may repeat.
+| Id | Central idea | Device | Composition | World |
+|----|--------------|--------|-------------|-------|
+
+## Sketches
+One cheap draft for each approved concept: 1K, low thinking, made before
+any 2K picture. `creative-director` judges each for fit and premium
+potential. A client sees the watermarked preview, never the original.
+| Concept | Draft | Preview | Fit | Potential |
+|---------|-------|---------|-----|-----------|
+Fit: fit | not fit. Potential: premium | not premium. A 2K picture is made
+only for a draft that is fit and premium.
 
 ## Pictures
-One block per concept, one picture each, made directly by the picture
-model. Fields, in order:
+One block per fit, premium draft, made directly by the picture model.
+Fields, in order:
 
 ### Picture <concept id>
 - concept: the id from Concepts.
@@ -43,7 +55,9 @@ model. Fields, in order:
 - prompt: the concept written as a picture prompt, as data: subject,
   setting, light, framing, style, exclusions.
 - model: the picture model as the host lists it, with its variant.
-- file: the path of the picture.
+- file: the path of the clean original, kept in the job folder.
+- preview file: the watermarked preview (`tools/watermark.mjs`) that is
+  shown to a client; never the same file as the original.
 - size: the ratio and the long edge.
 - words in the picture: each word the picture shows, or "none". Words a
   visitor reads or clicks (headline, buttons, prices, legal lines) are
@@ -52,7 +66,7 @@ model. Fields, in order:
 
 ## Prompt review
 One row per review of a prompt by `generation-specialist`, before any paid
-call. Every concept has a row; the last row of a concept is `agree`.
+call. Every picture has a row; the last row of a concept is `agree`.
 | Concept | Verdict | Note | Date |
 |---------|---------|------|------|
 
@@ -89,7 +103,7 @@ or "Not applicable:" and why.
 ## Hand-off
 | To | What they do next | By |
 |----|-------------------|----|
-| `generation-specialist` | plans the set from the chosen picture | - |
+| `creative-director` | ranks the five and chooses one | - |
 | `graphic-designer` | reads the chosen look | - |
 | `web-developer` | reads the chosen look | - |
 | `copywriter` | reads the chosen idea | - |

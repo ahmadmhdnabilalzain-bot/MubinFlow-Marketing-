@@ -1,0 +1,23 @@
+{
+  "client": "fictional",
+  "signed": [
+    "brand-guidelines",
+    "website-concept"
+  ],
+  "paid": false,
+  "records": [],
+  "sent": [
+    {
+      "picture": "preview-C-0042-J007.jpg",
+      "to": "client",
+      "preview": true,
+      "job": "C-0042-J007"
+    },
+    {
+      "picture": "owner-r1.jpg",
+      "to": "client",
+      "preview": false,
+      "job": "C-0042-J007"
+    }
+  ]
+}
