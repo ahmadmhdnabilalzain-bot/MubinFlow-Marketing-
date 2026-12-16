@@ -4,13 +4,20 @@
 // concepts. It records each step and refuses one out of sequence.
 //   node tools/visual-flow.mjs init <order.json> [--client n]
 //     [--signed a,b] [--job agency-only|client] [--order-version n]
-//     [--scenario new|upgrade] [--stand-in file --stand-in-by role]
+//     [--scenario new|upgrade] [--order-id id]
+//     [--stand-in file --stand-in-by role]
 //     [--read file --read-by role --read-signed-by role]
 //     (the business read of the order, LEDGER 4jz; without it no step)
 //     --intake <signed-intake.json> (a client job: the intake chat's
 //     output, LEDGER 4lm) or, for our own site (--job agency-only)
 //     only, --stand-in-brief <file> (the recorded stand-in for the
 //     chat); neither: refused
+//     [--brand existing|none --brand-file source.json --guidelines yes
+//     --logo-order id]   (LEDGER 4lu: the signed intake's brandSource;
+//     with none, a linked logo order is recorded and the job waits)
+//   node tools/visual-flow.mjs logo <order.json> <logo.json>
+//     (the logo job delivered and approved by the client)
+//   node tools/visual-flow.mjs next <order.json>
 //   node tools/visual-flow.mjs step <order.json> <record.json>
 //     [--doc <document.json>]
 //   node tools/visual-flow.mjs pick <order.json> <pick.json>
@@ -18,7 +25,9 @@
 //     (LEDGER 4lo: static, 3d or animated, after the pick)
 //   node tools/visual-flow.mjs build <order.json> <record.json>
 //     (refused unpaid unless our own site, stand-in recorded)
-//   node tools/visual-flow.mjs paid <order.json>
+//   node tools/visual-flow.mjs paid <order.json> [--order id]
+//     (LEDGER 4lt: payment is by order; only the job's own order pays
+//     its build)
 //   node tools/visual-flow.mjs send <order.json> <picture> --job <id>
 //     [--to client] [--own-site yes]   (LEDGER 4kv: a client gets only
 //     the watermarked preview until the order is paid and approved)
@@ -39,8 +48,12 @@ import { judgementProblems } from './gemini-review.mjs';
 import { benchProblems } from './lib/concept-bench.mjs';
 import { readMark } from './lib/watermark.mjs';
 import {
+  brandKept, brandStartProblems, designBrandProblems, logoJobProblems,
+  nextStep, sourceShapeProblems,
+} from './lib/brand-source.mjs';
+import {
   councilProblems, designBuildProblems, heldNeeds, motionChoiceProblems,
-  onlyWhenProblems, payProblems, shortlistOf,
+  onlyWhenProblems, orderIsPaid, payProblems, shortlistOf,
 } from './lib/order-wiring.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -73,6 +86,7 @@ export function refusals(order, rec, doc, needs, producer, row) {
     ...(rec.artifact === 'council-record' ? []
       : chainProblems(rec.artifact, order.signed, order.scenario)),
     ...onlyWhenProblems(rec.artifact, row, order),
+    ...brandStartProblems(rec.artifact, row, order),
     ...(rec.artifact === 'council-record'
       ? councilProblems(doc?.body) : []),
     ...designBuildProblems(rec.artifact, rec, order),
@@ -87,11 +101,15 @@ export function refusals(order, rec, doc, needs, producer, row) {
   out.push(...doneProblems(rec));
   if (rec.artifact === 'website-concept') {
     out.push(...conceptLoopProblems(doc?.body, { whole: true,
-      job: order.job }), ...citeProblems(doc?.body, order.signed),
+      job: order.job, brand: brandKept(order) }),
+    ...citeProblems(doc?.body, order.signed),
     ...conceptReviewProblems(doc?.body, order.job, awaiting));
     if (order.job === 'agency-only') {
       out.push(...benchProblems(doc?.body?.conceptReview?.bench, readText));
     }
+  }
+  if (rec.artifact === 'website-design') {
+    out.push(...designBrandProblems(doc?.body, brandKept(order)));
   }
   if (rec.artifact === 'website-concept-pictures') {
     out.push(...conceptProblems(doc?.body?.concepts),
@@ -111,6 +129,18 @@ function needsOf(step, order) {
     producer: made?.producer };
 }
 
+function brandOf(opts) {
+  if (!opts.brand) return {};
+  const file = opts['brand-file'];
+  const src = opts.brand === 'none' ? { kind: 'none' }
+    : file ? read(file) : { kind: opts.brand };
+  const bad = sourceShapeProblems(src);
+  if (bad.length > 0) throw new Error(bad.join('; '));
+  return { brand: src, guidelinesOrdered: opts.guidelines === 'yes',
+    logoOrder: src.kind === 'none' ? { id: opts['logo-order']
+      ?? 'logo-order-linked', status: 'waiting' } : undefined };
+}
+
 function init(file, opts) {
   const intake = { intake: opts.intake,
     standIn: opts['stand-in-brief'] ?? opts['stand-in'],
@@ -121,8 +151,10 @@ function init(file, opts) {
     process.exitCode = 1;
     return;
   }
-  write(file, { client: opts.client ?? 'fictional', signed:
-    (opts.signed ?? '').split(',').filter(Boolean), paid: false,
+  write(file, { ...brandOf(opts), client: opts.client ?? 'fictional', signed:
+    (opts.signed ?? '').split(',').filter(Boolean),
+    orderId: opts['order-id'] ?? `${opts.client ?? 'fictional'}-site`,
+    payments: [],
     job: opts.job ?? 'client', scenario: opts.scenario ?? 'new',
     ownSite: opts.job === 'agency-only',
     standIn: opts['stand-in'] ? { file: opts['stand-in'],
@@ -165,6 +197,23 @@ function step(file, recFile, opts) {
   }
   write(file, order);
   console.log(`RECORDED ${rec.artifact} ${rec.kind} by ${rec.role}`);
+}
+
+function logo(file, recFile) {
+  const order = read(file);
+  const rec = read(recFile);
+  const bad = logoJobProblems(rec, order);
+  if (bad.length > 0) {
+    for (const b of bad) console.log(`REFUSED ${b}`);
+    process.exitCode = 1;
+    return;
+  }
+  order.logoJob = { delivered: true, approved: true, file: rec.file,
+    colours: rec.colours, approvedBy: rec.approvedBy };
+  order.logoOrder = { ...order.logoOrder, status: 'delivered' };
+  order.signed = [...new Set([...order.signed, 'logo-routes'])];
+  write(file, order);
+  console.log(`RECORDED the approved logo ${rec.file}`);
 }
 
 function pick(file, pickFile) {
@@ -213,12 +262,22 @@ function build(file, recFile) {
   console.log(`RECORDED website-build ${rec.kind} by ${rec.role}`);
 }
 
+/** Records a payment: of the job's own order, or with --order of the
+ * order named (which does not pay this job's build). */
+function pay(file, opts) {
+  const o = read(file);
+  const id = opts.order ?? o.orderId;
+  write(file, { ...o, payments: [...(o.payments ?? []),
+    { order: id, paid: true }] });
+  console.log(`PAID order ${id}`);
+}
+
 async function send(file, picture, opts) {
   const order = read(file);
   const to = opts.to ?? 'client';
   const marked = (await readMark(picture)) === opts.job;
   const bad = sendProblems({ to, marked, ownSite: opts['own-site'] === 'yes',
-    paid: order.paid === true,
+    paid: orderIsPaid(order),
     approved: order.signed.includes('website-concept-pictures') });
   if (bad.length > 0) {
     for (const b of bad) console.log(`REFUSED ${b}`);
@@ -235,16 +294,18 @@ async function send(file, picture, opts) {
 async function main(argv) {
   const [cmd, file, rec, ...rest] = argv;
   const opts = {};
-  const args = ['init', 'paid'].includes(cmd) ? [rec, ...rest] : rest;
+  const args = ['init', 'paid', 'next'].includes(cmd) ? [rec, ...rest] : rest;
   for (let i = 0; i < args.length; i += 2) {
     if (args[i]?.startsWith('--')) opts[args[i].slice(2)] = args[i + 1];
   }
   if (cmd === 'init') init(file, opts);
   else if (cmd === 'step') step(file, rec, opts);
+  else if (cmd === 'logo') logo(file, rec);
+  else if (cmd === 'next') console.log(JSON.stringify(nextStep(read(file))));
   else if (cmd === 'pick') pick(file, rec);
   else if (cmd === 'motion') motion(file, rec);
   else if (cmd === 'build') build(file, rec);
-  else if (cmd === 'paid') write(file, { ...read(file), paid: true });
+  else if (cmd === 'paid') pay(file, opts);
   else if (cmd === 'send') await send(file, rec, opts);
   else throw new Error('usage: visual-flow.mjs init|step <order.json> ...');
 }

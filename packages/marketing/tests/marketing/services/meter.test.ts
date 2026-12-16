@@ -66,6 +66,45 @@ describe("meter: cost entries", () => {
   });
 });
 
+describe("meter: the order of a cost (LEDGER 4lt)", () => {
+  it("keeps the order and the kind on the entry", async () => {
+    const r = await rig();
+    const a: any = await r.meter.recordCost({ client: r.client,
+      source: { type: "platform-fee", id: uid(56) }, provider: "meta",
+      cost: 1_000_000, order: `${r.client}-2026-12`, kind: "hosting" });
+    expect(a.entry).toMatchObject({ order: `${r.client}-2026-12`,
+      kind: "hosting" });
+    const l: any = await r.host.ports.store.list(r.client, "cost-entry");
+    expect(l.records[0].record.order).toBe(`${r.client}-2026-12`);
+  });
+  it("leaves a cost with no order unassigned, not refused", async () => {
+    const r = await rig();
+    const a: any = await r.meter.recordCost({ client: r.client,
+      source: { type: "platform-fee", id: uid(57) }, provider: "meta",
+      cost: 1_000_000 });
+    expect(a.ok).toBe(true);
+    expect(a.entry.order).toBeUndefined();
+  });
+  it("refuses a bad order id and a kind not known", async () => {
+    const r = await rig();
+    const base = { client: r.client, provider: "meta", cost: 1_000_000,
+      source: { type: "platform-fee", id: uid(58) } };
+    expect(await r.meter.recordCost({ ...base, order: "Not An Order" }))
+      .toMatchObject({ ok: false, code: "bad-input" });
+    expect(await r.meter.recordCost({ ...base, kind: "sweets" }))
+      .toMatchObject({ ok: false, code: "bad-input" });
+  });
+  it("refuses a second record of a source under another order",
+    async () => {
+      const r = await rig();
+      const base = { client: r.client, provider: "meta", cost: 1_000_000,
+        source: { type: "platform-fee", id: uid(59) } };
+      await r.meter.recordCost({ ...base, order: "acme-site" });
+      expect(await r.meter.recordCost({ ...base, order: "bolt-site" }))
+        .toMatchObject({ ok: false, code: "conflict" });
+    });
+});
+
 describe("meter: settlement", () => {
   async function settled() {
     const r = await rig();

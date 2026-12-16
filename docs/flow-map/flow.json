@@ -1050,8 +1050,7 @@
             "creative-director"
           ],
           "needs": [
-            "website-concept (signed-off)",
-            "brand-guidelines (signed-off)"
+            "website-concept (signed-off)"
           ],
           "needsRecords": [],
           "clientApproval": "none",
@@ -1471,8 +1470,7 @@
             "quality-reviewer"
           ],
           "needs": [
-            "website-concept-pictures (signed-off)",
-            "brand-guidelines (signed-off)"
+            "website-concept-pictures (signed-off)"
           ],
           "needsRecords": [],
           "clientApproval": "none",

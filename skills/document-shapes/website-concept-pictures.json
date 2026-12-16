@@ -603,7 +603,8 @@
             "maxItems": 8,
             "type": "array",
             "items": {"$ref": "#/$defs/__schema24"}
-          }
+          },
+          "logo": {"type": "string", "minLength": 1, "maxLength": 200}
         },
         "required": ["id", "centralIdea", "headline", "layout", "palette"],
         "additionalProperties": false

@@ -1,0 +1,110 @@
+## fault: another order's payment counts for this order
+  file: packages/engine/src/marketing/pay-gate.ts
+  broken: tests fail
+          Tests  5 failed | 6 passed (11)
+    ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+     FAIL  tests/marketing/pay-order.test.ts > orderPaid > refuses an unpaid order and says which
+     FAIL  tests/marketing/pay-order.test.ts > orderPaid > refuses no order and an unknown order
+  restored: tests pass
+          Tests  11 passed (11)
+
+## fault: a month no longer maps to its order
+  file: packages/engine/src/marketing/lifecycle.ts
+  broken: tests fail
+          Tests  1 failed | 10 passed (11)
+    ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+     FAIL  tests/marketing/pay-order.test.ts > a monthly plan maps its month to its order > starts the build when the client's order of the month is paid
+  restored: tests pass
+          Tests  11 passed (11)
+
+## fault: the build gate ignores the order and passes when any is paid
+  file: packages/engine/src/marketing/gates-order.ts
+  broken: tests fail
+          Tests  4 failed | 7 passed (11)
+    ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+     FAIL  tests/marketing/pay-order.test.ts > the build reads the job's order > is refused when that order is unpaid
+     FAIL  tests/marketing/pay-order.test.ts > the build reads the job's order > does not count another order's payment
+  restored: tests pass
+          Tests  11 passed (11)
+
+## fault: the flow tool counts another order's payment
+  file: tools/lib/order-wiring.mjs
+  broken: tests fail
+    not ok 10 - payment gates the build, our own site only by its stand-in
+    not ok 11 - the flow tool refuses the build until paid, then records it
+    # pass 9
+    # fail 2
+  restored: tests pass
+    # pass 11
+    # fail 0
+
+## fault: a job may belong to two orders
+  file: tools/lib/usage.mjs
+  broken: tests fail
+    not ok 4 - a job belongs to one order: a second order is refused unsent
+    # pass 6
+    # fail 1
+  restored: tests pass
+    # pass 7
+    # fail 0
+
+## fault: a metered call forgets its order
+  file: tools/lib/usage.mjs
+  broken: tests fail
+    not ok 1 - a call under an order records the order id and its kind
+    not ok 2 - a later call of the job carries the same order
+    # pass 5
+    # fail 2
+  restored: tests pass
+    # pass 7
+    # fail 0
+
+## fault: a cost for an unsold order is hidden, not unassigned
+  file: packages/engine/src/marketing/agency-margin.ts
+  broken: tests fail
+          Tests  1 failed | 4 passed (5)
+    ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+     FAIL  tests/marketing/order-margin.test.ts > margin by order > lists a cost with no order, or for an unsold order, as unassigned
+  restored: tests pass
+          Tests  5 passed (5)
+
+## fault: an order's cost lands in unassigned
+  file: packages/engine/src/marketing/agency-margin.ts
+  broken: tests fail
+          Tests  4 failed | 1 passed (5)
+    ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+     FAIL  tests/marketing/order-margin.test.ts > margin by order > shows price, each cost by kind, total, margin and per cent
+     FAIL  tests/marketing/order-margin.test.ts > margin by order > keeps one order's cost out of another's margin
+  restored: tests pass
+          Tests  5 passed (5)
+
+## fault: the margin forgets a cost kind
+  file: packages/engine/src/marketing/agency-margin.ts
+  broken: tests fail
+          Tests  2 failed | 3 passed (5)
+    ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+     FAIL  tests/marketing/order-margin.test.ts > margin by order > shows price, each cost by kind, total, margin and per cent
+     FAIL  tests/marketing/order-margin.test.ts > margin by order > shows a loss as a negative margin
+  restored: tests pass
+          Tests  5 passed (5)
+
+## fault: the order margin command prices another order's jobs
+  file: tools/lib/order-usage.mjs
+  broken: tests fail
+    not ok 1 - only the jobs of the order are its cost; the rest is unassigned
+    not ok 3 - the command prints the order's margin and the unassigned
+    # pass 2
+    # fail 2
+  restored: tests pass
+    # pass 4
+    # fail 0
+
+## fault: a cost entry replays under a different order
+  file: packages/marketing/src/marketing/services/meter-cost.ts
+  broken: tests fail
+          Tests  1 failed | 12 passed (13)
+    ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+     FAIL  tests/marketing/services/meter.test.ts > meter: the order of a cost (LEDGER 4lt) > refuses a second record of a source under another order
+  restored: tests pass
+          Tests  13 passed (13)
+

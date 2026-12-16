@@ -1,0 +1,20 @@
+[
+  {
+    "id": "4lt",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "packages/engine/tests/marketing/pay-order.test.ts",
+      "packages/engine/tests/marketing/order-margin.test.ts",
+      "packages/signup/tests/order-id.test.ts",
+      "packages/marketing/tests/marketing/services/meter.test.ts",
+      "apps/web/tests/order-margin.test.ts",
+      "tools/order-wiring.test.mjs",
+      "tools/usage-order.test.mjs",
+      "tools/order-margin.test.mjs",
+      "lab/w-order-pay/faults.txt",
+      "lab/w-order-pay/output.txt"
+    ],
+    "fix": "None needed; the lead merges the map files"
+  }
+]

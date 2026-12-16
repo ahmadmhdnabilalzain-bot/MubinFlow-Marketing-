@@ -14,6 +14,7 @@
 import { AsyncLocalStorage } from "node:async_hooks";
 import fs from "node:fs";
 import path from "node:path";
+import { kindOf } from "./usage-kind.mjs";
 import {
   capMicros, estimateCall, isPaid, PRICE_FILE, readAnswer, readRequest,
   usd,
@@ -21,6 +22,11 @@ import {
 
 export const USAGE_FILE = "usage.jsonl";
 export const CAP_FILE = path.join("order-file", "cap.json");
+/** The order the job belongs to (LEDGER 4lt): {"orderId": "..."}. */
+export const ORDER_FILE = path.join("order-file", "order-id.json");
+/** The shape of an order id: the same as the contract's
+ * MarketingOrderId (a test holds the two together). */
+export const ORDER_ID = /^[a-z0-9][a-z0-9-]{1,98}$/;
 const JOB = /^(C-\d{4}-J\d{3}|INT-[a-z0-9][a-z0-9-]*)$/;
 const store = new AsyncLocalStorage();
 let refusal = null;
@@ -40,7 +46,8 @@ export const withUsage = (ctx, fn) => store.run(ctx, fn);
 function context() {
   const e = process.env;
   return { job: e.MF_USAGE_JOB, step: e.MF_USAGE_STEP,
-    role: e.MF_USAGE_ROLE, root: e.MF_JOBS_ROOT, ...store.getStore() };
+    role: e.MF_USAGE_ROLE, root: e.MF_JOBS_ROOT,
+    order: e.MF_USAGE_ORDER, ...store.getStore() };
 }
 
 /** The job folder of a job number under a jobs root, or null. */
@@ -96,6 +103,27 @@ export function spentUsd(lines) {
     ? l.costUsd : mayBeCharged(l) ? (l.estimateUsd ?? 0) : 0), 0);
 }
 
+/** The order id a job folder holds, or null when none is recorded. */
+export function readOrderId(dir) {
+  const f = path.join(dir, ORDER_FILE);
+  if (!fs.existsSync(f)) return null;
+  const id = JSON.parse(fs.readFileSync(f, "utf8")).orderId;
+  return typeof id === "string" && ORDER_ID.test(id) ? id : null;
+}
+
+/** Records the job's order. A job belongs to one order: a second,
+ * different id is refused. */
+export function writeOrderId(dir, orderId) {
+  if (!ORDER_ID.test(orderId ?? "")) fail(`"${orderId}" is not an `
+    + "order id (lower-case letters, digits and hyphens)");
+  const have = readOrderId(dir);
+  if (have !== null && have !== orderId) fail(`this job belongs to `
+    + `order ${have}; it cannot also belong to ${orderId}`);
+  fs.mkdirSync(path.join(dir, "order-file"), { recursive: true });
+  fs.writeFileSync(path.join(dir, ORDER_FILE),
+    `${JSON.stringify({ orderId })}\n`);
+}
+
 function fail(msg) {
   refusal = msg;
   console.error(`usage refused: ${msg}`);
@@ -139,8 +167,10 @@ function checkCap(c, dir, e, provider) {
 
 function toLine(c, r, e, o) {
   return {
-    at: nowUae(), job: c.job, step: c.step, role: c.role ?? "unknown",
+    at: nowUae(), job: c.job, order: o.order ?? null, step: c.step,
+    role: c.role ?? "unknown",
     provider: r.provider, model: e.model, units: o.units ?? e.units,
+    kind: kindOf({ provider: r.provider, model: e.model }),
     priceTable: PRICE_FILE, priceRows: e.rows,
     costUsd: o.micros == null ? "unknown" : usd(o.micros),
     estimateUsd: usd(capMicros(e, r.provider)), basis: o.basis ?? e.basis,
@@ -173,9 +203,11 @@ export async function gatedFetch(url, init = {}) {
   const dir = folder(c);
   const e = estimateCall(r);
   checkCap(c, dir, e, r.provider);
+  if (c.order) writeOrderId(dir, c.order);
+  const order = readOrderId(dir);
   let res;
   try { res = await fetch(url, init); } catch (err) {
-    append(dir, toLine(c, r, e, failed(err)));
+    append(dir, toLine(c, r, e, { ...failed(err), order }));
     throw err;
   }
   const buf = Buffer.from(await res.arrayBuffer());
@@ -183,7 +215,7 @@ export async function gatedFetch(url, init = {}) {
     .map(([k, v]) => [k.toLowerCase(), v]));
   const a = readAnswer(r, e, res.status, headers, buf);
   const good = res.status >= 200 && res.status < 300;
-  append(dir, toLine(c, r, e, { ...a, status: res.status,
+  append(dir, toLine(c, r, e, { ...a, status: res.status, order,
     outcome: good ? "ok" : "error", ...(good ? {} : { micros: null }) }));
   return new Response(buf, { status: res.status, headers: res.headers });
 }

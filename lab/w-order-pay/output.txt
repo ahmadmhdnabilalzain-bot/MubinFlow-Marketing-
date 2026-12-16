@@ -1,0 +1,65 @@
+# 1. the order: acme-site-1, a website for a client
+
+## 1.1 the job opens on its own order
+order opened: /tmp/order-pay-lYLUjh/order.json
+
+## 1.2 the council record
+RECORDED council-record sign-off by creative-director
+
+## 1.3 the concept
+RECORDED website-concept sign-off by creative-director
+
+## 1.4 the pictures, shortlisted
+RECORDED website-concept-pictures sign-off by creative-director
+
+## 1.5 the client picks
+RECORDED the client's pick cup-layers
+
+## 1.6 the visuals on the pick
+RECORDED website-visuals sign-off by creative-director
+
+## 1.7 the client chooses static
+RECORDED the motion choice static by client
+
+## 1.8 the design
+RECORDED website-design sign-off by creative-director
+
+# 2. payment is by order
+
+## 2.1 the build, nothing paid
+REFUSED website-build: order acme-site-1 is not paid; the build waits for its payment
+
+## 2.2 ANOTHER order (bolt-site-1) is paid
+PAID order bolt-site-1
+
+## 2.3 the build, only bolt-site-1 paid: still refused
+REFUSED website-build: order acme-site-1 is not paid; the build waits for its payment
+
+## 2.4 acme-site-1 is paid
+PAID order acme-site-1
+
+## 2.5 the build, its own order paid: it starts
+RECORDED website-build make by web-developer
+
+# 3. the job's metered calls, on the order
+
+usage refused: this job belongs to order acme-site-1; it cannot also belong to bolt-site-1
+REFUSED usage refused: this job belongs to order acme-site-1; it cannot also belong to bolt-site-1
+
+website-build google/gemini-4-carbon kind=models order=acme-site-1 costUsd=0.016
+website-build google/gemini-4-carbon kind=models order=acme-site-1 costUsd=0.016
+website-visuals google/nano-banana-3 kind=pictures order=acme-site-1 costUsd=0.006
+
+# 4. the margin of the order
+
+Order acme-site-1 (acme)
+  price    AED 5000.00
+  models   AED 0.12
+  pictures AED 0.02
+  video    AED 0.00
+  voice    AED 0.00
+  hosting  AED 0.00
+  other    AED 0.00
+  cost     AED 0.14
+  margin   AED 4999.86 (100%)
+  unassigned (jobs with no order): AED 0.06
