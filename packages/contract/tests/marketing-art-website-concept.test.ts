@@ -40,14 +40,9 @@ describe("website-concept", () => {
       "body.landingConcepts.5.rejectedWhy"],
     ["a concept that cites no strategy", "body.sourcesRead",
       good.body.sourcesRead.slice(1), "body.sourcesRead"],
-    ["a go on a set other than the five approved", "body.clientGo.set",
-      ["bean-path", "drum-glow", "quoz-map", "cup-layers", "roast-clock"],
-      "body.clientGo.set"],
-    ["a concept changed after the go",
-      "body.landingConcepts.0.promptData", "a different prompt",
-      "body.clientGo.fingerprint"],
-    ["a go given by the agency", "body.clientGo.by.role",
-      "creative-director", "body.clientGo.by.role"],
+    ["a client job that shows its concepts to the client",
+      "body.conceptReview.shownToClient", true,
+      "body.conceptReview.shownToClient"],
     ["lessons shown that are not listed", "body.lessonsShown",
       undefined, "body.lessonsShown"],
     ["a software business with no product-led concept",
@@ -91,20 +86,44 @@ describe("the product-led floor of a software business", () => {
   });
 });
 
-describe("the client's go on the five (LEDGER 4ld)", () => {
-  it("is needed once the concept is signed off", () => {
-    const bare = structuredClone(good) as Record<string, any>;
-    delete bare.body.clientGo;
-    expect(firstIssuePath(MarketingWebsiteConcept, bare))
-      .toBe("body.clientGo");
-    bare.envelope.status = "in-review";
-    delete bare.envelope.signOff;
-    expect(MarketingWebsiteConcept.safeParse(bare).success).toBe(true);
+const FP = "14c6852179817b";
+const own = (go: object | undefined) => withPath(good, "body.conceptReview",
+  { job: "agency-only", ...(go ? { ownerGo: go } : {}) });
+const go = (o: object = {}) => ({ sheet: "sheets/five.pdf",
+  set: ["bean-path", "drum-glow", "quoz-map", "cup-layers", "sack-skyline"],
+  fingerprint: FP, by: { name: "The owner", role: "owner" },
+  date: "2026-12-19", ...o });
+
+describe("who sees the five concepts (LEDGER 4ld)", () => {
+  it("our own site: the owner's go is on the five, and a go is needed", () => {
+    expect(MarketingWebsiteConcept.safeParse(own(go())).success).toBe(true);
+    expect(firstIssuePath(MarketingWebsiteConcept, own(undefined)))
+      .toBe("body.conceptReview");
   });
-  it("lets the client drop a concept, kept with its reason", () => {
+  it("our own site: a go on another set is refused", () => {
+    expect(firstIssuePath(MarketingWebsiteConcept, own(go({ set: ["bean-path",
+      "drum-glow", "quoz-map", "cup-layers", "roast-clock"] }))))
+      .toBe("body.conceptReview.ownerGo.set");
+  });
+  it("our own site: a concept changed after the go needs a new go", () => {
+    const changed = withPath(own(go()), "body.landingConcepts.0.promptData",
+      "a different prompt");
+    expect(firstIssuePath(MarketingWebsiteConcept, changed))
+      .toBe("body.conceptReview.ownerGo.fingerprint");
+  });
+  it("only the owner gives the go", () => {
+    expect(firstIssuePath(MarketingWebsiteConcept, own(go({ by: { name: "x",
+      role: "client" } })))).toBe("body.conceptReview.ownerGo.by.role");
+  });
+  it("a client job needs no go and shows nothing to the client", () => {
+    expect(MarketingWebsiteConcept.safeParse(good).success).toBe(true);
+    expect(good.body.conceptReview).toEqual({ job: "client",
+      shownToClient: false });
+  });
+  it("lets the owner drop a concept, kept with its reason", () => {
     const dropped = withPath(withPath(good,
       "body.landingConcepts.5.status", "dropped"),
-    "body.landingConcepts.5.rejectedWhy", "The client does not like it.");
+    "body.landingConcepts.5.rejectedWhy", "The owner does not like it.");
     expect(MarketingWebsiteConcept.safeParse(dropped).success).toBe(true);
     const noReason = withPath(good, "body.landingConcepts.5.rejectedWhy",
       undefined);

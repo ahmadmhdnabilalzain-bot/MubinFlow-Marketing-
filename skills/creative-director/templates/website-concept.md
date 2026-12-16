@@ -93,23 +93,21 @@ imagery); the look is chosen in `website-concept-pictures`.
 Fallback: what shows where 3D cannot load, or "Not applicable:".
 Weight limit: the page weight the visuals must stay within.
 
-## Client go
-Once five are approved, and before any picture call, the job's client sees
-them (the owner for our own site, an agency-only job; the client for any
-other): each concept with its idea, the screens or world it uses and its
-prompt, and a one-page sheet of all five. The client's comments go back
-into the loop (the maker fixes, `creative-director` approves again, the set
-is shown again); a concept the client drops is replaced through the loop
-and, like a rejection, feeds the lessons. The go records the sheet, the
-five ids, a fingerprint of the five, who gave it and when. It is a
-sight-and-go on concepts only; `creative-director` still approves the
-pictures. A go on any other set, or a concept changed after it, needs a new
-go; with no go, no picture call.
-Sheet: the path of the one-page sheet.
-Set: the five concept ids.
-Fingerprint: of the five as shown.
-By: name and role, owner or client.
-Date: YYYY-MM-DD.
+## Concept review
+Who sees the five approved concepts (`LEDGER.md` 4ld).
+Job: agency-only (our own site) or client.
+- Our own site: the owner sees the five, each with its idea, the screens or
+  world it uses and its prompt, and a one-page sheet of all five. The owner
+  reviews everything on our own site: comments go back into the loop (the
+  maker fixes, `creative-director` approves again, the set is shown again);
+  a concept the owner drops is replaced through the loop and feeds the
+  lessons. Generation needs the owner's recorded go: Sheet, Set (the five
+  ids), Fingerprint (of the five as shown), By (name, owner), Date. A go on
+  another set, or a concept changed after it, needs a new go.
+- A client job: the client never sees or approves a concept. The creative
+  director's approval of the five is final and generation follows it.
+  Shown to the client: no. The client sees the pictures later and selects
+  among them, in `website-concept-pictures`.
 
 ## Open items
 | Item | Owner | Due |

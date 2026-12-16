@@ -1,34 +1,35 @@
 # A. the real eight concepts (the loop is not finished)
 
-order opened: /tmp/vflow-uRRAzE/order.json
+order opened: /tmp/vflow-KBVI3G/order.json
 
 ## A1 concept with the chain incomplete (no website-brief)
 REFUSED website-concept: website-brief is not signed off
 REFUSED website-concept: the signed chain lacks website-brief
 
-order opened: /tmp/vflow-uRRAzE/order.json
+order opened: /tmp/vflow-KBVI3G/order.json
 
 ## A2 sign-off with three approved of eight, one source cited
 REFUSED concepts: 3 approved, 5 needed
 REFUSED website-concept: it does not cite creative-direction
 REFUSED website-concept: it does not cite product-screen-inventory
-REFUSED website-concept: no client go on the five concepts
+REFUSED website-concept: no owner go on the five concepts
 
 ## A3 a picture step before the concepts are approved
 REFUSED website-concept-pictures: website-concept is not signed off
+REFUSED no picture call before the owner's go on the five concepts
 
 # B. the mechanics on the fictional valid fixtures
 
-order opened: /tmp/vflow-uRRAzE/order.json
+order opened: /tmp/vflow-KBVI3G/order.json
 
 ## B1 concept signed with the client go: eight written, five approved, sources cited
 RECORDED website-concept sign-off by creative-director
 
-## B1a the concept signed with no client go (fresh order)
-REFUSED website-concept: no client go on the five concepts
+## B1a a client job that shows its concepts to the client
+REFUSED website-concept: a client job shows no concept to the client
 
-## B1b the concept signed with a concept changed after the go
-REFUSED website-concept: a concept changed after the go; the client sees the set again and gives a new go
+## B1b the client picks before the five pictures exist
+REFUSED pick: the five pictures do not exist yet (0)
 
 ## B2 concept-pictures signed by the maker (generation-specialist)
 REFUSED website-concept-pictures: approved by generation-specialist, not creative-director
@@ -43,13 +44,16 @@ REFUSED website-concept-pictures: the owner or the client is not an approver
 ## B6 signed by the creative director
 RECORDED website-concept-pictures sign-off by creative-director
 
+## B6a the client picks among the five pictures
+RECORDED the client's pick drum-glow
+
 ## B7 motion before an approved set
 REFUSED website-motion: website-visuals is not signed off
 
 ## B8 the set after the chosen concept picture
 RECORDED website-visuals make by generation-specialist
 
-order opened: /tmp/vflow-uRRAzE/order.json
+order opened: /tmp/vflow-KBVI3G/order.json
 
 ## B9 an open point of the creative director, then the next step
 RECORDED website-concept make by creative-director
@@ -57,4 +61,21 @@ RECORDED website-concept make by creative-director
 ## B9b the next step is blocked by it
 REFUSED website-concept-pictures: website-concept is not signed off
 REFUSED website-concept: point P1 of the creative director is unanswered
+
+# C. our own site (agency-only): the owner reviews
+
+order opened: /tmp/vflow-KBVI3G/order.json
+
+## C1 concept signed with no owner go
+REFUSED website-concept: no owner go on the five concepts
+
+## C2 concept signed with the owner's go on the five
+RECORDED website-concept sign-off by creative-director
+
+## C3 the pictures follow
+RECORDED website-concept-pictures make by generation-specialist
+
+## C4 a client selection on our own site
+REFUSED pick: only a client job has a client selection
+REFUSED pick: the five pictures do not exist yet (0)
 

@@ -226,12 +226,23 @@ export function conceptFingerprint(list) {
   return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16);
 }
 
-/** The client's go (LEDGER 4ld): the five approved concepts were shown
- * to the job's client, the owner for our own site, and the go is on that
- * set and no other, with no concept changed after it. No go, no picture. */
-export function clientGoProblems(body) {
-  const go = body?.clientGo;
-  if (!go) return ['website-concept: no client go on the five concepts'];
+/** Who sees the five concepts (LEDGER 4ld). Our own site (agency-only):
+ * the owner sees them and gives a go on the five approved, with no concept
+ * changed after it. A client job: the client never sees or approves a
+ * concept; the creative director's approval is final. No go, no picture
+ * call on our own site. */
+export function conceptReviewProblems(body, job) {
+  const rv = body?.conceptReview;
+  if (!rv) return ['website-concept: no concept review (who sees the five)'];
+  if (rv.job !== job) {
+    return [`website-concept: reviewed as ${rv.job}, the job is ${job}`];
+  }
+  if (job === 'client') {
+    return rv.shownToClient === false ? []
+      : ['website-concept: a client job shows no concept to the client'];
+  }
+  const go = rv.ownerGo;
+  if (!go) return ['website-concept: no owner go on the five concepts'];
   const all = list(body.landingConcepts);
   const ids = all.filter((c) => c.status === 'approved').map((c) => c.id)
     .sort().join();
@@ -242,10 +253,27 @@ export function clientGoProblems(body) {
   }
   if (go.fingerprint !== conceptFingerprint(all)) {
     out.push('website-concept: a concept changed after the go; the ' +
-      'client sees the set again and gives a new go');
+      'owner sees the set again and gives a new go');
   }
-  if (!['owner', 'client'].includes(go.by?.role)) {
-    out.push('website-concept: the go is given by the owner or the client');
+  if (go.by?.role !== 'owner') {
+    out.push('website-concept: the go is given by the owner');
+  }
+  return out;
+}
+
+/** The client's selection among the five pictures (LEDGER 4ld): a client
+ * job only, and only once all five pictures exist. */
+export function pickProblems(pick, job, pictures) {
+  const out = [];
+  if (job !== 'client') {
+    out.push('pick: only a client job has a client selection');
+  }
+  if (!(pictures >= CONCEPT_COUNT)) {
+    out.push(`pick: the five pictures do not exist yet (${pictures ?? 0})`);
+  }
+  const order = list(pick?.order);
+  if (order.length !== CONCEPT_COUNT || pick?.pick !== order[0]) {
+    out.push('pick: the client puts the five in order, the pick first');
   }
   return out;
 }

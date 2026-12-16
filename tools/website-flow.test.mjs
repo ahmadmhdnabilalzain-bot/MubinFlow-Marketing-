@@ -9,8 +9,8 @@ import { loadLifecycle } from './lib/split.mjs';
 import {
   doneProblems, decider, startProblems, approvalProblems,
   conceptProblems, chosenProblems, conceptLoopProblems, chainProblems,
-  citeProblems, openPoints, selfSignProblems, CHAIN, clientGoProblems,
-  conceptFingerprint,
+  citeProblems, openPoints, selfSignProblems, CHAIN, conceptReviewProblems,
+  conceptFingerprint, pickProblems,
 } from './lib/step-loop.mjs';
 import { refusals } from './visual-flow.mjs';
 
@@ -350,43 +350,68 @@ const five = () => written(8).slice(0, 5).map((c) => ({ ...c,
   status: 'approved', promptData: `prompt ${c.id}` }));
 const goOf = (list, over = {}) => ({ set: list.map((c) => c.id),
   fingerprint: conceptFingerprint(list), by: { role: 'owner' }, ...over });
+const own = (list, go) => ({ landingConcepts: list, conceptReview: {
+  job: 'agency-only', ...(go ? { ownerGo: go } : {}) } });
+const clientJob = (shown = false) => ({ landingConcepts: five(),
+  conceptReview: { job: 'client', shownToClient: shown } });
 
-test('no picture call before the client\'s go on the five (LEDGER 4ld)', () => {
+test('our own site: no picture call before the owner\'s go', () => {
   const list = five();
-  assert.deepEqual(clientGoProblems({ landingConcepts: list }),
-    ['website-concept: no client go on the five concepts']);
-  assert.deepEqual(clientGoProblems({ landingConcepts: list,
-    clientGo: goOf(list) }), []);
+  assert.deepEqual(conceptReviewProblems(own(list), 'agency-only'),
+    ['website-concept: no owner go on the five concepts']);
+  assert.deepEqual(conceptReviewProblems(own(list, goOf(list)),
+    'agency-only'), []);
 });
 
-test('a go on another set, or after a change, is refused', () => {
+test('our own site: a go on another set or after a change is refused', () => {
   const list = five();
-  const other = clientGoProblems({ landingConcepts: list,
-    clientGo: goOf(list, { set: ['w0', 'w1', 'w2', 'w3', 'zz'] }) });
+  const other = conceptReviewProblems(own(list, goOf(list, { set: ['w0',
+    'w1', 'w2', 'w3', 'zz'] })), 'agency-only');
   assert.match(other[0], /set other than the five/);
   const go = goOf(list);
   const changed = list.map((c, i) => (i === 0 ? { ...c,
     device: 'a new device' } : c));
-  assert.match(clientGoProblems({ landingConcepts: changed,
-    clientGo: go })[0], /changed after the go/);
-  assert.match(clientGoProblems({ landingConcepts: list,
-    clientGo: goOf(list, { by: { role: 'creative-director' } }) })[0],
-  /owner or the client/);
+  assert.match(conceptReviewProblems(own(changed, go),
+    'agency-only')[0], /changed after the go/);
+  assert.match(conceptReviewProblems(own(list, goOf(list, { by: {
+    role: 'client' } })), 'agency-only')[0], /given by the owner/);
 });
 
-test('the go is on concepts; the owner may still not approve pictures', () => {
-  const list = five();
+test('a client job shows no concept to the client', () => {
+  assert.deepEqual(conceptReviewProblems(clientJob(), 'client'), []);
+  assert.deepEqual(conceptReviewProblems(clientJob(true), 'client'),
+    ['website-concept: a client job shows no concept to the client']);
+  assert.match(conceptReviewProblems(clientJob(), 'agency-only')[0],
+    /reviewed as client, the job is agency-only/);
+});
+
+test('a client selection needs a client job and the five pictures', () => {
+  const pick = { pick: 'a', order: ['a', 'b', 'c', 'd', 'e'] };
+  assert.deepEqual(pickProblems(pick, 'client', 5), []);
+  assert.match(pickProblems(pick, 'client', 3)[0], /five pictures do not/);
+  assert.match(pickProblems(pick, 'agency-only', 5)[0], /only a client job/);
+  assert.match(pickProblems({ pick: 'b', order: ['a', 'b', 'c', 'd', 'e'] },
+    'client', 5)[0], /pick first/);
+});
+
+test('the owner may give the go on concepts, never approve pictures', () => {
   const sign = { ...DONE, artifact: 'website-concept' };
-  const doc = { body: { landingConcepts: written(8), conceptComments: [],
-    business: { software: false }, clientGo: goOf(written(8)),
-    sourcesRead: CITED_ALL } };
-  assert.deepEqual(refusals({ signed: CHAIN }, sign, doc,
+  const list = written(8);
+  const doc = { body: { landingConcepts: list, conceptComments: [],
+    business: { software: false }, sourcesRead: CITED_ALL,
+    conceptReview: { job: 'client', shownToClient: false } } };
+  assert.deepEqual(refusals({ signed: CHAIN, job: 'client' }, sign, doc,
     ['website-brief'], 'creative-director').filter((p) =>
     /owner or the client/.test(p)), []);
   const pics = { ...DONE, artifact: 'website-concept-pictures',
     decidedBy: 'owner' };
-  assert.ok(refusals({ signed: FULL }, pics, { body: { concepts:
-    concepts(5), ...body() } }, ['website-concept'], 'generation-specialist')
-    .some((p) => /owner or the client is not an approver/.test(p)));
-  assert.equal(list.length, 5);
+  assert.ok(refusals({ signed: FULL, job: 'client' }, pics, { body: {
+    concepts: concepts(5), ...body() } }, ['website-concept'],
+  'generation-specialist').some((p) =>
+    /owner or the client is not an approver/.test(p)));
+  const own5 = { signed: FULL, job: 'agency-only', ownerGo: false };
+  assert.ok(refusals(own5, { artifact: 'website-concept-pictures',
+    role: 'generation-specialist', kind: 'make' }, undefined,
+  ['website-concept'], 'generation-specialist').some((p) =>
+    /before the owner's go/.test(p)));
 });

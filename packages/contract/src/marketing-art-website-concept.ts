@@ -10,8 +10,8 @@ import { requireBuiltFrom } from "./marketing-attention-case";
 import {
   MarketingConceptComment,
   MarketingWrittenConcept,
-  MarketingClientGo,
-  checkClientGo,
+  MarketingConceptReview,
+  checkConceptReview,
   checkConceptLoop,
 } from "./marketing-landing-concepts";
 
@@ -76,7 +76,7 @@ export const MarketingWebsiteConceptBody = z.strictObject({
   lessonsShown: z.array(text(1, 40)).max(5),
   landingConcepts: marketingTable(MarketingWrittenConcept, { min: 1 }),
   conceptComments: marketingTable(MarketingConceptComment),
-  clientGo: MarketingClientGo.optional(),
+  conceptReview: MarketingConceptReview,
   pageMap: marketingTable(Page, { min: 1 }),
   lookAndMotion: Look,
   toneAndArabic: Tone,
@@ -91,9 +91,9 @@ export const MarketingWebsiteConcept = marketingArtifact(
 ).superRefine((doc, ctx) => {
   checkConceptLoop(doc.body.landingConcepts, doc.body.conceptComments,
     doc.body.business.software, ["landingConcepts"], ctx);
-  checkClientGo(doc.body.landingConcepts, doc.body.clientGo,
+  checkConceptReview(doc.body.landingConcepts, doc.body.conceptReview,
     ["signed-off", "released"].includes(doc.envelope.status),
-    ["clientGo"], ctx);
+    ["conceptReview"], ctx);
   for (const need of MARKETING_CONCEPT_SOURCES) {
     if (!doc.body.sourcesRead.some((r) => r.source === need)) {
       ctx.addIssue({ code: "custom", path: ["body", "sourcesRead"],
@@ -114,7 +114,7 @@ export const MARKETING_WEBSITE_CONCEPT_SECTIONS = {
   "Lessons shown": "lessonsShown",
   "Landing concepts": "landingConcepts",
   "Concept comments": "conceptComments",
-  "Client go": "clientGo",
+  "Concept review": "conceptReview",
   "Page map": "pageMap",
   "Look and motion": "lookAndMotion",
   "Tone and Arabic": "toneAndArabic",

@@ -8,6 +8,7 @@ import type {
 } from "@payroll/contract";
 import {
   marketingConceptLessons, marketingLostRejections,
+  marketingPictureLessons,
   marketingMemoryLessonStore, marketingUncitedLessons,
 } from "../../../src/marketing";
 import { marketingLessonTodo } from
@@ -78,6 +79,30 @@ describe("a concept the client drops feeds the loop too", () => {
     expect(made[0]).toMatchObject({ trigger: "client-amend",
       proposedBy: "account-manager", ground: "taste", status: "proposed" });
     expect((made[0]!.quotes ?? []).join(" ")).toContain("skyline");
+  });
+});
+
+describe("a picture the client turns down feeds the loop (LEDGER 4ld)", () => {
+  const stepOf = () => ({ kind: "start", artifact: "website-concept-pictures",
+    version: 1, period: PERIOD, by: "generation-specialist",
+  } as unknown as MarketingStep);
+  it("files a client-amend candidate for the picture maker", () => {
+    const store = marketingMemoryLessonStore();
+    const made = marketingPictureLessons(store, CLIENT, [{
+      concept: "sack-skyline", why: "The sacks look like clip art." }], AT);
+    expect(made[0]).toMatchObject({ status: "proposed",
+      trigger: "client-amend", proposedBy: "account-manager",
+      roles: ["generation-specialist"],
+      artifacts: ["website-concept-pictures"] });
+    expect((made[0]!.quotes ?? []).join()).toContain("clip art");
+    expect(marketingLessonTodo(store, CLIENT, stepOf(), "t", AT)).toBe("");
+  });
+  it("adds a second turned-down picture to the open candidate", () => {
+    const store = marketingMemoryLessonStore();
+    marketingPictureLessons(store, CLIENT, [{ concept: "a", why: "x" },
+      { concept: "b", why: "y" }], AT);
+    expect(store.list(CLIENT)).toHaveLength(1);
+    expect(store.list(CLIENT)[0]!.quotes).toHaveLength(2);
   });
 });
 

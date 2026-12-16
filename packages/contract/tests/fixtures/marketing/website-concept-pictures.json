@@ -308,6 +308,28 @@
     },
     "retired": {
       "notApplicable": "this is the first look of the site"
+    },
+    "clientPick": {
+      "pick": "drum-glow",
+      "order": [
+        "drum-glow",
+        "cup-layers",
+        "bean-path",
+        "quoz-map",
+        "sack-skyline"
+      ],
+      "turnedDown": [
+        {
+          "concept": "sack-skyline",
+          "why": "The sacks look like clip art to us."
+        }
+      ],
+      "comments": "We like the drum. Keep the brass plate small.",
+      "by": {
+        "name": "Hadi, owner of the roastery",
+        "role": "client"
+      },
+      "date": "2026-12-24"
     }
   }
 }

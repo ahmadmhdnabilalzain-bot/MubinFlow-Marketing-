@@ -381,18 +381,6 @@
         "by": "creative-director",
         "point": "Show the beans, not only the clock.",
         "status": "open"
-      },
-      {
-        "concept": "quoz-map",
-        "by": "client",
-        "point": "Add the roastery's own street name to the map.",
-        "status": "done",
-        "answer": {
-          "$lines": [
-            "Street added to the prompt; the map keeps its",
-            "pins."
-          ]
-        }
       }
     ],
     "pageMap": [
@@ -531,21 +519,9 @@
         ]
       }
     },
-    "clientGo": {
-      "sheet": "sheets/five-concepts.pdf",
-      "set": [
-        "bean-path",
-        "drum-glow",
-        "quoz-map",
-        "cup-layers",
-        "sack-skyline"
-      ],
-      "fingerprint": "14c6852179817b",
-      "by": {
-        "name": "Hadi, owner",
-        "role": "client"
-      },
-      "date": "2026-12-19"
+    "conceptReview": {
+      "job": "client",
+      "shownToClient": false
     }
   }
 }

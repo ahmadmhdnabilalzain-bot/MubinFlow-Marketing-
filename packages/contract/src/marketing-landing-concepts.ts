@@ -35,9 +35,10 @@ const Product = z.strictObject({
   sampleDataLabelled: z.boolean(),
 });
 
-/** A concept as written, reviewed and judged for fit. A concept the
- * client drops after seeing the five is `dropped` and is replaced through
- * the loop; it stays in the record like a rejected one (LEDGER 4ld). */
+/** A concept as written, reviewed and judged for fit. On our own site a
+ * concept the owner drops after seeing the five is `dropped` and is
+ * replaced through the loop; it stays in the record like a rejected one
+ * (LEDGER 4ld). */
 export const MarketingWrittenConcept = MarketingLandingConcept.extend({
   promptData: marketingData(2000),
   status: z.enum(["approved", "rejected", "dropped"]),
@@ -54,7 +55,7 @@ export type MarketingWrittenConcept = z.infer<typeof MarketingWrittenConcept>;
 /** A point of the creative director on one concept, and the answer. */
 export const MarketingConceptComment = z.strictObject({
   concept: MarketingStepId,
-  by: z.enum(["creative-director", "client"]),
+  by: z.enum(["creative-director", "owner"]),
   point: marketingProse(300),
   status: z.enum(["open", "done", "refused"]),
   answer: marketingProse(300).optional(),
@@ -174,36 +175,51 @@ export function marketingConceptFingerprint(
   return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16);
 }
 
-/** The client's recorded go on the five approved concepts: the owner for
- * our own site, the client for any other job. It is a sight-and-go on
- * concepts only; the creative director still approves the pictures. */
-export const MarketingClientGo = z.strictObject({
+/** The owner's recorded go on the five approved concepts, for our own
+ * site (an agency-only job). The owner reviews everything on our own site
+ * and generation needs this go. */
+export const MarketingOwnerGo = z.strictObject({
   sheet: text(1, 200),
   set: z.array(MarketingStepId),
   fingerprint: text(1, 40),
-  by: z.strictObject({ name: text(1, 80), role: z.enum(["owner", "client"]) }),
+  by: z.strictObject({ name: text(1, 80), role: z.literal("owner") }),
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
 });
-export type MarketingClientGo = z.infer<typeof MarketingClientGo>;
+export type MarketingOwnerGo = z.infer<typeof MarketingOwnerGo>;
 
-/** The go is on the five approved and on nothing else, and no concept
- * changed after it; a signed concept has the go before any picture. */
-export function checkClientGo(list: MarketingWrittenConcept[],
-  go: MarketingClientGo | undefined, signed: boolean, at: Path, ctx: Ctx) {
+/** Who sees the five concepts (LEDGER 4ld). Our own site: the owner sees
+ * them and gives a go. A client job: the client never sees or approves a
+ * concept; the creative director's approval is final and generation
+ * follows it. The client sees the pictures afterwards. */
+export const MarketingConceptReview = z.discriminatedUnion("job", [
+  z.strictObject({ job: z.literal("agency-only"),
+    ownerGo: MarketingOwnerGo.optional() }),
+  z.strictObject({ job: z.literal("client"),
+    shownToClient: z.literal(false) }),
+]);
+export type MarketingConceptReview = z.infer<typeof MarketingConceptReview>;
+
+/** On our own site the go is on the five approved and on no other set,
+ * and no concept changed after it; a signed concept has the go before any
+ * picture. A client job needs no go and shows no concept to the client. */
+export function checkConceptReview(list: MarketingWrittenConcept[],
+  review: MarketingConceptReview, signed: boolean, at: Path, ctx: Ctx) {
+  if (review.job === "client") return;
+  const go = review.ownerGo;
   if (go === undefined) {
     if (signed) {
-      fail(ctx, at, "no picture call before the client's go on the five");
+      fail(ctx, at, "no picture call before the owner's go on the five");
     }
     return;
   }
   const ids = list.filter((c) => c.status === "approved").map((c) => c.id)
     .sort();
   if (ids.join() !== [...go.set].sort().join()) {
-    fail(ctx, [...at, "set"], "the go is on the five approved concepts "
-      + "and on no other set");
+    fail(ctx, [...at, "ownerGo", "set"], "the go is on the five approved "
+      + "concepts and on no other set");
   }
   if (go.fingerprint !== marketingConceptFingerprint(list)) {
-    fail(ctx, [...at, "fingerprint"], "a concept changed after the go: "
-      + "the client sees the set again and gives a new go");
+    fail(ctx, [...at, "ownerGo", "fingerprint"], "a concept changed after "
+      + "the go: the owner sees the set again and gives a new go");
   }
 }

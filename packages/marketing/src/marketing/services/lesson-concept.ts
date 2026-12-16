@@ -92,3 +92,36 @@ export const marketingLostRejections = (
   .filter((c) => c.status === "rejected")
   .filter((c) => !after.some((a) => a.id === c.id && a.status
     === "rejected")).map((c) => c.id);
+
+/** A picture the client turns down on a client job (LEDGER 4ld) becomes a
+ * lesson candidate for the picture maker, as a client amend proposed by
+ * the account manager: the reason is kept only as quoted evidence. */
+export function marketingPictureLessons(store: MarketingLessonStore,
+  client: string, turnedDown: readonly { concept: string; why: string }[],
+  at: string): MarketingLesson[] {
+  const out: MarketingLesson[] = [];
+  const art = "website-concept-pictures";
+  for (const t of turnedDown) {
+    const key = marketingLessonKey({ roles: ["generation-specialist"],
+      artifacts: [art], ground: "taste" });
+    const quote = `${t.concept}: ${t.why}`.slice(0, 300);
+    const open = store.open(client, key);
+    if (open) {
+      const r = store.replace({ ...open, quotes: [...(open.quotes ?? []),
+        quote].slice(-10), also: [...(open.also ?? []),
+        `${art}-${t.concept}`].slice(-20) });
+      if (r.ok) out.push(r.lesson);
+      continue;
+    }
+    const rule = marketingTemplateRule("taste", art);
+    const evidence = `${art}-${t.concept}`;
+    const w = store.put({ id: marketingKeyedId("lesson", client,
+      "client-amend", evidence, rule), client, scope: "client",
+    roles: ["generation-specialist"], artifacts: [art],
+    trigger: "client-amend", ground: "taste", rule, evidence,
+    quotes: [quote], status: "proposed", proposedBy: "account-manager",
+    createdAt: at, hits: 0, repeats: 0, held: 0 });
+    if (w.ok) out.push(w.lesson);
+  }
+  return out;
+}

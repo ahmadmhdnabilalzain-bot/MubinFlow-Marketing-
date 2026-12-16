@@ -7,7 +7,7 @@
     {"heading": "Lessons shown", "key": "lessonsShown"},
     {"heading": "Landing concepts", "key": "landingConcepts"},
     {"heading": "Concept comments", "key": "conceptComments"},
-    {"heading": "Client go", "key": "clientGo"},
+    {"heading": "Concept review", "key": "conceptReview"},
     {"heading": "Page map", "key": "pageMap"},
     {"heading": "Look and motion", "key": "lookAndMotion"},
     {"heading": "Tone and Arabic", "key": "toneAndArabic"},
@@ -62,7 +62,7 @@
           "type": "object",
           "properties": {
             "concept": {"$ref": "#/$defs/__schema24"},
-            "by": {"type": "string", "enum": ["creative-director", "client"]},
+            "by": {"type": "string", "enum": ["creative-director", "owner"]},
             "point": {"type": "string", "minLength": 1, "maxLength": 300},
             "status": {"type": "string", "enum": ["open", "done", "refused"]},
             "answer": {"type": "string", "minLength": 1, "maxLength": 300}
@@ -71,25 +71,60 @@
           "additionalProperties": false
         }
       },
-      "clientGo": {
-        "type": "object",
-        "properties": {
-          "sheet": {"type": "string", "minLength": 1, "maxLength": 200},
-          "set": {"type": "array", "items": {"$ref": "#/$defs/__schema24"}},
-          "fingerprint": {"type": "string", "minLength": 1, "maxLength": 40},
-          "by": {
+      "conceptReview": {
+        "oneOf": [
+          {
             "type": "object",
             "properties": {
-              "name": {"type": "string", "minLength": 1, "maxLength": 80},
-              "role": {"type": "string", "enum": ["owner", "client"]}
+              "job": {"type": "string", "const": "agency-only"},
+              "ownerGo": {
+                "type": "object",
+                "properties": {
+                  "sheet": {"type": "string", "minLength": 1, "maxLength": 200},
+                  "set": {
+                    "type": "array",
+                    "items": {"$ref": "#/$defs/__schema24"}
+                  },
+                  "fingerprint": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 40
+                  },
+                  "by": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      },
+                      "role": {"type": "string", "const": "owner"}
+                    },
+                    "required": ["name", "role"],
+                    "additionalProperties": false
+                  },
+                  "date": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  }
+                },
+                "required": ["sheet", "set", "fingerprint", "by", "date"],
+                "additionalProperties": false
+              }
             },
-            "required": ["name", "role"],
+            "required": ["job"],
             "additionalProperties": false
           },
-          "date": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"}
-        },
-        "required": ["sheet", "set", "fingerprint", "by", "date"],
-        "additionalProperties": false
+          {
+            "type": "object",
+            "properties": {
+              "job": {"type": "string", "const": "client"},
+              "shownToClient": {"type": "boolean", "const": false}
+            },
+            "required": ["job", "shownToClient"],
+            "additionalProperties": false
+          }
+        ]
       },
       "pageMap": {
         "minItems": 1,
@@ -140,6 +175,7 @@
       "lessonsShown",
       "landingConcepts",
       "conceptComments",
+      "conceptReview",
       "pageMap",
       "lookAndMotion",
       "toneAndArabic",

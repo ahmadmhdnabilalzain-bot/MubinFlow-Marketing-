@@ -43,16 +43,17 @@ from the job record.
    again until five are approved. A rejected concept stays in the record
    with its reason. Fewer than eight written, fewer than five approved or
    an approved concept with a point unanswered: no picture step runs.
-2a. **The client sees the five before any picture** (`LEDGER.md` 4ld). Once
-   five are approved, the job's client (the owner for our own site, an
-   agency-only job) sees each concept with its idea, the screens or world
-   it uses and its prompt, and a one-page sheet of all five, and gives a
-   recorded go. Comments go back into the loop: the maker fixes, you
-   approve again, the set is shown again. A concept the client drops is
-   replaced through the loop and feeds the lessons like a rejection. The
-   go is on the five approved and on no other set; a concept changed
-   after it needs a new go; no go, no picture call. It is a sight-and-go
-   on concepts only: you still approve the pictures.
+2a. **Who sees the five concepts** (`LEDGER.md` 4ld). On our own site (an
+   agency-only job) the owner sees the five you approved, each with its
+   idea, the screens or world it uses and its prompt, and a one-page
+   sheet, and gives a recorded go; generation needs it. The owner's
+   comments go back into the loop: the maker fixes, you approve again, the
+   set is shown again; a concept the owner drops is replaced through the
+   loop and feeds the lessons. The go is on the five and on no other set;
+   a concept changed after it needs a new go. On a client job the client
+   never sees or approves a concept: your approval of the five is final
+   and generation follows it. The client then sees the five pictures and
+   selects from them; a picture the client turns down feeds the lessons.
 3. **Distinct means a different idea, device and composition.** A
    medium or a world may repeat; making every concept use its own medium
    leaves room for one right answer. Never five outfits for one idea.
