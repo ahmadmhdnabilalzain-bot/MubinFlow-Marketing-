@@ -58,6 +58,15 @@ Never fake a film, a picture or a model, and never fall back silently.
 - Spend: GPU jobs inside 8 USD in total; pictures inside the amount
   in LEDGER 4jm (if 4jm is absent, at most 25 pictures). Log every
   paid job with its cost in `site-v3/SPEND.md`.
+- Picture plan first (LEDGER 4jo): once the layout is settled and
+  before any paid picture, write `site-v3/PICTURES.md`: one row per
+  slot with the slot, what it shows, size and crop, language, the
+  model, the full prompt, and the pack page behind it; then the
+  total count. Push it, `send_message` the lead "picture plan ready"
+  with the commit sha, and end your turn. Order no picture until the
+  lead's reply says the owner approved; follow any changes it names.
+  Keep building what needs no picture meanwhile. Waiting time does
+  not count against the time limit.
 - No GSAP (View Transitions, three, Web Audio instead). No Spline.
 
 ## Files

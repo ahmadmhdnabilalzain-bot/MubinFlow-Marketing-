@@ -121,6 +121,8 @@ Read on 15 Dec against Runpod's "Deploy workers from GitHub" page.
 ### D. Owner decisions open
 
 - None. 4jm settled on 16 Dec: at most 25 paid pictures for site-v3.
+  4jo: the site-v3 worker pauses at `site-v3/PICTURES.md`; take the
+  plan to the owner and order nothing until they approve it.
 
 ### E. Open items (nothing discussed is dropped; newest first)
 

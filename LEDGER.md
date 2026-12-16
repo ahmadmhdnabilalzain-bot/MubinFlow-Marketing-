@@ -5606,3 +5606,13 @@ The owner's words are in
   - Where the manual and a recorded rule differ (the never list,
     UAE only 4fq, no compliance claims), the recorded rule stands.
   - The manual itself is not copied into the public repository.
+
+### 4jo. Owner approves the site-v3 picture plan first (owner, 16 Dec)
+
+- **Owner**: "Show me plan first", on the lead's offer.
+- **Decided**: site-v3 writes its picture plan (each slot, what it
+  shows, the model and the prompt) in `site-v3/PICTURES.md` once the
+  layout is settled, then pauses. The lead brings the plan to the
+  owner; no paid picture is ordered until the owner approves it, with
+  any changes. The 25 ceiling (4jm) still applies.
+
