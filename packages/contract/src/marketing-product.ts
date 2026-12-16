@@ -230,8 +230,10 @@ export const MARKETING_ROUTES = [
   },
   {
     id: "logo",
-    name: "Logo and identity",
+    name: "Logo & Brand Identity",
     available: true,
+    nameAr: "الشعار والهوية البصرية",
+    approvers: ["account-manager", "creative-director", "managing-director"],
     lead: "logo-designer",
     services: ["always", "logo-identity", "standalone"],
     skips: [
@@ -286,8 +288,10 @@ export const MARKETING_ROUTES = [
   },
   {
     id: "website",
-    name: "Website design and build",
+    name: "Website Design & Build",
     available: false,
+    nameAr: "تصميم وبناء المواقع",
+    approvers: ["account-manager", "creative-director", "managing-director"],
     lead: "web-developer",
     services: ["always", "standalone"],
     skips: [
@@ -333,8 +337,10 @@ export const MARKETING_ROUTES = [
   },
   {
     id: "profile",
-    name: "Company profile and business kit",
+    name: "Company Profile & Business Kit",
     available: false,
+    nameAr: "ملف الشركة وأدوات الأعمال",
+    approvers: ["account-manager", "creative-director", "managing-director"],
     services: ["always", "standalone"],
     skips: [
       "access-checklist",

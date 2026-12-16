@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { checkServices, SERVICE_IDS } from './lib/services.mjs';
@@ -119,4 +120,63 @@ test('holdsWhen is agent, plan or known services only', () => {
   has(run((s) => { w(s).holdsWhen = []; }), 'must be "agent"');
   has(run((s) => { w(s).holdsWhen = 'sometimes'; }), 'must be "agent"');
   has(run((s) => { delete w(s).holdsWhen; }), 'must be "agent"');
+});
+
+// LEDGER 4dz: the three standalone services and their Arabic names, as
+// the owner agreed them. The contract is generated from the data.
+const DATA = JSON.parse(fs.readFileSync('org/services.json', 'utf8'));
+const CONTRACT = fs.readFileSync(
+  'packages/contract/src/marketing-product.ts', 'utf8');
+const NAMES_4DZ = [
+  ['website', 'Website Design & Build', 'تصميم وبناء المواقع'],
+  ['logo', 'Logo & Brand Identity', 'الشعار والهوية البصرية'],
+  ['profile', 'Company Profile & Business Kit',
+    'ملف الشركة وأدوات الأعمال'],
+];
+
+test('4dz: the three service names and Arabic match the ledger', () => {
+  for (const [id, en, ar] of NAMES_4DZ) {
+    const route = DATA.routes.find((r) => r.id === id);
+    assert.equal(route?.name, en, `route ${id} name`);
+    assert.equal(route?.nameAr, ar, `route ${id} Arabic name`);
+    assert.ok(CONTRACT.includes(`name: "${en}"`), `contract ${en}`);
+  }
+});
+
+// LEDGER 4dv: each standalone service has its own approval route: the
+// roles that sign the documents it holds, from the catalogue and the
+// route's own signers. None of them goes through marketing-strategy.
+const CATALOGUE = JSON.parse(
+  fs.readFileSync('org/artifacts.json', 'utf8'));
+const STANDALONE = ['website', 'logo', 'profile'];
+
+function derived(route) {
+  const skips = new Set(route.skips);
+  const own = route.roles?.signers ?? {};
+  const inScope = DATA.services.filter((s) => route.services.includes(s.id))
+    .flatMap((s) => s.artifacts).filter((a) => !skips.has(a));
+  const sign = (id) => own[id] ?? CATALOGUE.artifacts.find(
+    (a) => a.id === id)?.signOff;
+  return { inScope, who: [...new Set(inScope.map(sign).filter(Boolean))]
+    .sort() };
+}
+
+test('4dv: a standalone route lists the signers its documents need', () => {
+  for (const id of STANDALONE) {
+    const route = DATA.routes.find((r) => r.id === id);
+    const { who } = derived(route);
+    assert.ok(who.length > 0, `route ${id} has no signer`);
+    assert.deepEqual([...(route.approvers ?? [])].sort(), who,
+      `route ${id} approvers differ from the derived signers`);
+    const shown = who.map((w) => `"${w}"`).join(', ');
+    assert.ok(CONTRACT.includes(`approvers: [${shown}]`),
+      `contract carries approvers for ${id}`);
+  }
+});
+
+test('4dv: no standalone route goes through marketing-strategy', () => {
+  for (const id of STANDALONE) {
+    const { inScope } = derived(DATA.routes.find((r) => r.id === id));
+    assert.ok(!inScope.includes('marketing-strategy'), `route ${id}`);
+  }
 });

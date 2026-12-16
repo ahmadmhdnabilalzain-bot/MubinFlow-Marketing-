@@ -116,3 +116,35 @@ describe("the phone bar", () => {
     expect(read("src/components/client/tabs.tsx")).toMatch(/md:hidden/);
   });
 });
+
+describe("service names (LEDGER 4dz)", () => {
+  const NAMES = {
+    website: ["Website Design & Build", "تصميم وبناء المواقع"],
+    logo: ["Logo & Brand Identity", "الشعار والهوية البصرية"],
+    profile: ["Company Profile & Business Kit", "ملف الشركة وأدوات الأعمال"],
+  } as const;
+  const data = JSON.parse(read("../../org/services.json")) as
+    { routes: { id: string; name: string; nameAr: string }[] };
+  const contract = read("../../packages/contract/src/marketing-product.ts");
+  for (const [id, [english, arabic]] of Object.entries(NAMES)) {
+    it(`${id} has the agreed names in data, contract and messages`, () => {
+      const route = data.routes.find((r) => r.id === id);
+      expect(route?.name).toBe(english);
+      expect(route?.nameAr).toBe(arabic);
+      expect(contract).toContain(`name: "${english}"`);
+      expect(contract).toContain(`nameAr: "${arabic}"`);
+      expect(en.services[id as keyof typeof NAMES]).toBe(english);
+      expect(ar.services[id as keyof typeof NAMES]).toBe(arabic);
+    });
+  }
+});
+
+describe("the search line is not called AI search (LEDGER 4ip, 4kw)", () => {
+  it("never says AI search in the words a client reads", () => {
+    for (const m of [en, ar]) {
+      const words = JSON.stringify(m);
+      expect(words).not.toMatch(/\bAI[ -]search\b/i);
+      expect(words).not.toContain("بحث الذكاء الاصطناعي");
+    }
+  });
+});

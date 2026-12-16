@@ -23,6 +23,8 @@ function routeRow(r) {
     + 'not true or false');
   need(Array.isArray(r.services), `route ${r.id}: no services list`);
   const row = { id: r.id, name: r.name, available: r.available };
+  if (r.nameAr !== undefined) row.nameAr = r.nameAr;
+  if (r.approvers !== undefined) row.approvers = r.approvers;
   if (r.lead !== undefined) row.lead = r.lead;
   return { ...row, services: r.services, skips: r.skips ?? [],
     conditional: r.conditional ?? [], roles: r.roles ?? {},

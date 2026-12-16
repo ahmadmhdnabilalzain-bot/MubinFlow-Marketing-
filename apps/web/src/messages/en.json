@@ -594,8 +594,13 @@
       "fullUsed": "No full rework is left here. More needs a change order."
     }
   },
+  "services": {
+    "website": "Website Design & Build",
+    "logo": "Logo & Brand Identity",
+    "profile": "Company Profile & Business Kit"
+  },
   "signup": {
-    "brand": "MubinFlow",
+    "brand": "MubinFlow - Marketing",
     "email": {
       "title": "Start with your e-mail",
       "lead": "We send a code to prove the address is yours.",

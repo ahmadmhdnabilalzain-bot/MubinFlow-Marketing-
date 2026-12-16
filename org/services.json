@@ -220,7 +220,13 @@
     },
     {
       "id": "logo",
-      "name": "Logo and identity",
+      "name": "Logo & Brand Identity",
+      "nameAr": "الشعار والهوية البصرية",
+      "approvers": [
+        "account-manager",
+        "creative-director",
+        "managing-director"
+      ],
       "lead": "logo-designer",
       "available": true,
       "services": [
@@ -282,7 +288,13 @@
     },
     {
       "id": "website",
-      "name": "Website design and build",
+      "name": "Website Design & Build",
+      "nameAr": "تصميم وبناء المواقع",
+      "approvers": [
+        "account-manager",
+        "creative-director",
+        "managing-director"
+      ],
       "lead": "web-developer",
       "available": false,
       "services": [
@@ -337,7 +349,13 @@
     },
     {
       "id": "profile",
-      "name": "Company profile and business kit",
+      "name": "Company Profile & Business Kit",
+      "nameAr": "ملف الشركة وأدوات الأعمال",
+      "approvers": [
+        "account-manager",
+        "creative-director",
+        "managing-director"
+      ],
       "available": false,
       "services": [
         "always",
