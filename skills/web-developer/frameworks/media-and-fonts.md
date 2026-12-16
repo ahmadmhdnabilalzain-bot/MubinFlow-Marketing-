@@ -35,6 +35,18 @@ Verified: 2026-12-14
    a 480-wide file at 63 KB against 128 KB at 800 wide. [S7]
 6. Serve AVIF or WebP with a JPEG fallback via `picture`. AVIF is
    supported in current Chrome, Firefox and Safari. [S38][S7]
+7. Make the source at least twice the widest size it is shown at, and
+   check the focal point at every breakpoint crop (`picture` for art
+   direction). Compress by eye at the rendered size; reject visible
+   banding. [judgment]
+8. Generated images: check each for anatomy, text and logo defects
+   before use; the grade and sheet are in
+   [art-directed imagery](../library/craft/cap-imagery.md).
+9. SVG: draw, animate and sanitise by the rules in
+   [SVG for sites](../library/craft/svg-for-sites.md). Never inline an
+   SVG from an unknown source; use `img`, which runs no script and loads
+   nothing external. [S45501] Meaningful SVG gets `role="img"` and a
+   `title`; decorative gets `aria-hidden`. [S45502]
 
 ```html
 <img src="hero-800.jpg" width="800" height="600" alt="Clinic reception"
@@ -54,6 +66,26 @@ agent environment), 2026-12-06.
 - Prefer a short MP4 (H.264) under 1 MB for a looping background; ask
   the graphic-designer for a poster and a still fallback for
   reduced motion (`prefers-reduced-motion`).
+- Give `video` `width` and `height` (or an `aspect-ratio`) so the box
+  is reserved, and a `poster` that is a real frame of the video. [S45520]
+- Captions for every prerecorded video with speech, in each language
+  the page offers, as a `track`. [S45516][S45520] A text transcript
+  link beside any talk, and for audio-only content. [S45518]
+- Audio never starts by itself. Browsers block unmuted autoplay; sound
+  that starts on its own for over 3 s needs a pause or volume control
+  (criterion 1.4.2). [S11201][S45517]
+- Offer the video on demand: a visible play button, native controls
+  once started, mute and pause reachable by keyboard.
+- Respect data saving: when `Save-Data: on` or the connection is slow,
+  show the poster only and load no loop. [S45519] [judgment]
+- Give reduced motion and no-script users the poster, with a caption
+  that says what the clip shows.
+- Fallback chain: MP4 source, poster, then text. If the file fails, the
+  poster and caption remain and layout does not shift.
+- Video is never the only route to a key fact. Price, hours, address,
+  terms and the call to action also exist as text. [judgment]
+- A background loop carries no sound track at all (strip it); a
+  looping video over 5 s needs a pause control. [S225][judgment]
 - Embedded players (YouTube, Vimeo) add hundreds of KB: use a poster
   with a click-to-load facade. Video embeds and thumbnails for search
   are in seo-specialist frameworks/youtube-and-video-seo.md.

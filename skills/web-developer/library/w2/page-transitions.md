@@ -157,6 +157,10 @@ motion. [S633] Rules:
   history change; see
 [consent and data layer](../../frameworks/consent-and-data-layer.md).
 - Scroll restored to the top on forward, to the old place on back.
+- Back and forward work with the transition: it runs in reverse or
+  not at all, and the heading takes focus. A transition over about
+  350 ms, or one that hides the new page, is cut. Test back, forward
+  and reload on every route. [judgment]
 - A hard link (`data-astro-reload` or a normal `href`) to pages
   that do not share the layout, such as the checkout.
 
