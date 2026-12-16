@@ -160,6 +160,16 @@ Then do section B at once. Do not ask the owner anything these answer.
   `skills/industry-playbooks/website-order.md`, live run in
   `lab/website-flow/`). Senior audits for visuals and build are back
   for live runs; words and job folders (4ki) still running.
+- Merged later 16 Dec: senior audits for words, build and visuals
+  (playbooks, evals, live runs in `lab/senior-audit/`); job folders
+  (`docs/design/job-folders.md`, client `C-0042`, job `C-0042-J007`,
+  order-file versions, history, both hosts, live run
+  `lab/job-folders/`; strictJobs stays off until the monthly flow
+  opens jobs); the website scope fix (website artifacts only for a
+  client who bought a website, `lab/website-flow/scope-run.md`).
+  Running: `w-billing-jobs.md` (an order opens its job; a website
+  purchase sets scope); site-v3 step D (prompt review, picture model,
+  CD picture loop, QA) after the R1 scene passed the CD in round 3.
 
 ### B. First task: the site build (start it now)
 
