@@ -36,6 +36,10 @@ FAULTS = [
  ("an upgrade may record no brand and ask for a logo",
   "intake-chat-fields.ts", "&& st.brandSource?.kind === \"none\"",
   "&& false"),
+ ("a brief item is taken before the site is known",
+  "intake-chat-apply.ts", "  return early ? [", "  return false ? ["),
+ ("a brand with no logo origin is accepted", "intake-chat-apply.ts",
+  "if (!p.success || unsure) return", "if (unsure) return"),
  ("records before the client speaks are accepted", "intake-chat-apply.ts",
   "if (!spoke(st)) problems.push(", "if (false) problems.push("),
 ]

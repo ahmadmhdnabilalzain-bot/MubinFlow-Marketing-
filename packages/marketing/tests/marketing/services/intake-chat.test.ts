@@ -29,12 +29,12 @@ describe("the floor", () => {
     + "the reviewer", async () => {
     const rig = await chatRig([ask("Hello, what do you do?"),
       () => ({ say: "Done?", ready: true, brief: BRIEF,
-        floor: [NEW_FLOOR[0]!] }), ask("And your site?")]);
+        floor: [NEW_FLOOR[0]!, NEW_FLOOR[2]!] }), ask("And the language?")]);
     await rig.chat.start(OPEN);
     const r = await rig.chat.reply(CLIENT, "cakes");
     expect(r.ok && r.state.ready).toBe(false);
     expect(rig.seen[2]!.notice).toMatch(
-      /floor facts not given: language, site/);
+      /floor facts not given: language/);
     expect(rig.reviews).toHaveLength(0);
     expect((await rig.chat.confirm(CLIENT)).ok).toBe(false);
   });
@@ -312,5 +312,44 @@ describe("the reviewer's list and the length of a turn", () => {
       + "site?")).toEqual({ sentences: 3, questions: 2 });
     expect(marketingChatTurnShape("")).toEqual({ sentences: 0,
       questions: 0 });
+  });
+});
+
+describe("the site comes first (LEDGER 4lz)", () => {
+  it("takes no brief item, brand or ready before `site` is recorded",
+    async () => {
+      const rig = await chatRig([ask("Hello"), () => ({ say: "Pages?",
+        brief: BRIEF }), () => ({ say: "Ready?", brandSource: BRAND_NONE }),
+      ask("Do you have a website?")]);
+      await rig.chat.start(OPEN);
+      const r = await rig.chat.reply(CLIENT, "I want a shop");
+      expect(r.ok && r.state.brief).toEqual({});
+      expect(rig.seen[2]!.notice).toMatch(/ask first whether the client has a/);
+      expect(rig.seen.at(-1)!.notice).toMatch(/has a website/);
+    });
+  it("lets the same turn record the site and the brief, and runs no "
+    + "survey before the site", async () => {
+    const rig = await chatRig([ask("Do you have a website?"),
+      () => ({ say: "Noted.", floor: [NEW_FLOOR[2]!], brief: BRIEF })]);
+    await rig.chat.start(OPEN);
+    expect((await rig.r.ports.store.get(CLIENT, "site-survey", CLIENT)).ok)
+      .toBe(false);
+    const r = await rig.chat.reply(CLIENT, "No website yet, a bakery");
+    expect(r.ok && r.state).toMatchObject({ scenario: "new" });
+    expect(r.ok && Object.keys(r.state.brief)).toEqual(
+      ["The business", "Pages wanted"]);
+  });
+  it("refuses an upgrade brand whose logo has no origin", async () => {
+    const give = [NEW_FLOOR[0]!, NEW_FLOOR[1]!, { field: "site",
+      value: SITE }];
+    const noOrigin = { ...BRAND_OWN, logo: { file: "logo.svg" } };
+    const rig = await chatRig([ask("Site?"), () => ({ say: "Looking.",
+      floor: give }), ask("I see the site."), () => ({ ...fin, floor: [],
+      brandSource: noOrigin }), ask("Is the logo from you or the site?")]);
+    await rig.chat.start(OPEN);
+    await rig.chat.reply(CLIENT, SITE);
+    const r = await rig.chat.reply(CLIENT, "use my logo");
+    expect(r.ok && r.state.ready).toBe(false);
+    expect(rig.seen.at(-1)!.notice).toMatch(/brandSource: existing needs/);
   });
 });

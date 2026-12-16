@@ -40,6 +40,13 @@ that way. Only what truly blocks concepts or the build (what the
 business is, who it is for, the pages, the brand source) must be
 settled before review.
 
+## First, the site
+
+Settle first whether the client has a website, and its address (in your
+own words; the code keeps only this one question fixed). Until `site`
+is recorded nothing goes in the brief: the answer sets the scenario
+and decides everything after it.
+
 ## Coverage you must reach
 
 These are not questions to read out. Reach each in the way the talk

@@ -860,7 +860,7 @@
  {"dir":"library/discovery","files":[
   {"file":
    "index.md",
-   "hash":"1150903d85",
+   "hash":"13a36aaace",
    "tags":[
    "client","site","brief","logo","read","upgrade","check","need"
   ],"sections":[
@@ -868,9 +868,10 @@
    [13,2,"What the code holds, and nothing else"],
    [28,2,"How long a turn is"],
    [35,2,"Open items"],
-   [43,2,"Coverage you must reach"],
-   [79,2,"Uploads"],
-   [87,2,"Site types"]
+   [43,2,"First, the site"],
+   [50,2,"Coverage you must reach"],
+   [86,2,"Uploads"],
+   [94,2,"Site types"]
   ]},
   {"file":
    "new-site.md",
@@ -899,14 +900,14 @@
   ]},
   {"file":
    "upgrade.md",
-   "hash":"d3ffd0142d",
+   "hash":"1f730b2fce",
    "tags":[
-   "site","client","pages","survey","whether","client's","found","linked"
+   "site","client","pages","logo","survey","file","whether","client's"
   ],"sections":[
    [1,1,"Discovery for an upgrade: the client has a site"],
    [11,2,"What to bring to the client"],
    [29,2,"The brand comes from the site"],
-   [37,2,"Watch for"]
+   [41,2,"Watch for"]
   ]}
  ]},
  {"dir":"library/l4","files":[

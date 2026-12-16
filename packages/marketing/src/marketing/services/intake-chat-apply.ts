@@ -71,6 +71,18 @@ function briefOf(st: MarketingIntakeChatState,
   return { brief, changed, problems };
 }
 
+/** LEDGER 4lz: whether the client has a website is settled first. Until
+ * `site` is recorded no brief item, brand or ready is taken. */
+function siteFirst(floor: MarketingIntakeChatState["floor"],
+  t: MarketingIntakeAgentTurn) {
+  if (floor["site"] !== undefined) return [] as string[];
+  const early = (t.brief?.length ?? 0) > 0 || t.brandSource !== undefined
+    || t.ready === true;
+  return early ? ["ask first whether the client has a website (and its "
+    + "address) and record `site`; nothing else goes in the brief before"]
+    : [];
+}
+
 function brandOf(st: MarketingIntakeChatState,
   t: MarketingIntakeAgentTurn) {
   if (t.brandSource === undefined) {
@@ -96,8 +108,10 @@ export function marketingChatApply(st: MarketingIntakeChatState,
   const f = floorOf(st, t, at);
   const b = briefOf(st, t);
   const bs = brandOf(st, t);
+  const early = siteFirst(f.floor, t);
   const problems = [...(marketingChatClean(t.say, 4000) === ""
-    ? ["say is empty"] : []), ...f.problems, ...b.problems, ...bs.problems];
+    ? ["say is empty"] : []), ...f.problems, ...b.problems,
+  ...bs.problems, ...early];
   if (problems.length > 0) return { ok: false, problems };
   const scenario = marketingChatScenario({ floor: f.floor });
   const none = scenario === "new";
