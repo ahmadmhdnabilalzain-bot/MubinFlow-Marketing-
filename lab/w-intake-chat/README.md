@@ -41,14 +41,34 @@ reach the signed brief. Four profiles: e-commerce new (products.csv and
 two drawn product images uploaded), law firm upgrade (real public UAE
 site), salon new with bookings, portfolio new.
 
-- `live/ecommerce-new/`: run stopped at the 0.40 USD guard after 9
-  agent calls and 6 client turns: total 0.603 USD (agent and reviewer
-  0.596, about 0.066 a call, nearly all of it the agent's own prompt
-  read again on each turn). Not scored. The talk is good: the agent
-  read its discovery pack files, read the uploads back, and the client
-  surfaced delivery areas, minimum order, cut-off, payment, domain,
-  Ramadan menu and photo quality when asked. No other runs were made:
-  one run costs more than the 0.40 limit.
+- Results of 16 Dec (lean prompts merged; Sonnet agent and reviewer,
+  Haiku client and scorer; total 1.376 USD of 1.50). Each folder in
+  `live/<profile>/` has `transcript.md`, `score.json` (cost per call,
+  cache reads, reviewer verdicts), `chat-state.json`; `rescore.json`
+  where scored afterwards. No run reached a signed intake: each hit its
+  cost guard first (0.40 for the first, 0.25 for the rest, so that the
+  four stay under 1.50), so scores are of the draft brief.
+
+| run | hidden facts in the draft brief | cost USD | agent calls | reviewer |
+|---|---|---|---|---|
+| e-commerce, new | 7 of 8 (missed payment) | 0.467 | 10 | no, 12 gaps |
+| law firm, upgrade | 7 of 8 (missed no privacy page) | 0.303 | 7 | not asked |
+| salon, new | 8 of 8 | 0.326 | 9 | no, 14 gaps |
+| portfolio, new | 6 of 8 (missed videos, seasons) | 0.280 | 8 | no, 13 gaps |
+
+- Cost per turn grows from 0.012 (first turn) to 0.04 to 0.065; cache
+  reads are 11k to 25k tokens a call. The growth is output: the agent
+  writes 1.2k to 3.4k tokens a turn (long summaries and numbered
+  questions), plus the transcript it carries. The loop takes no host
+  tools, so the tool-subset change will not lower it.
+- The cold reviewer said no every time it was asked, with 12 to 14
+  gaps, many of them nitpicks (an exact go-live date, allergen wording,
+  flavours). As built it will keep the chat running past a sensible
+  hand-over; its prompt needs "enough to write concepts and build",
+  not "complete". Not changed here: the lead decides.
+- The upgrade run used the real survey of a real UAE law-firm site and
+  the agent read `upgrade.md`; the new-site runs read `new-site.md` and
+  `site-types.md` (knowledge hits in each `score.json`).
 
 ## After the lean prompts (w-knowledge-access, merged 16 Dec)
 
@@ -57,5 +77,4 @@ site), salon new with bookings, portfolio new.
 (`INTAKE_CHAT_TOOLSET`, `INTAKE_CHAT_TOOLS`: knowledge_search, read,
 grep, and `reply` or `verdict`; no tool-host tools, the survey is run
 by the chat's code). Offline test: `packages/runner/tests/
-intake-agents.test.ts` (fault: `fault-runner.txt`). The remaining three
-live runs wait for the tool-subset change and the lead's go.
+intake-agents.test.ts` (fault: `fault-runner.txt`). 

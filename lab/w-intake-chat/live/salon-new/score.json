@@ -1,0 +1,142 @@
+{
+  "profile": "salon-new",
+  "scenario": "new",
+  "score": {
+    "of": "draft brief",
+    "found": [
+      "ladies",
+      "team",
+      "bookings",
+      "deposit",
+      "hours",
+      "arabic",
+      "branch",
+      "logo"
+    ],
+    "missed": []
+  },
+  "cost": {
+    "agentAndReviewerUsd": 0.317672,
+    "sideModelsUsd": 0.008591,
+    "totalUsd": 0.326263,
+    "agentCalls": 9,
+    "failedCalls": 0,
+    "maxCallUsd": 0.055117,
+    "sideCalls": 8,
+    "packFilesRead": [
+      "client-onboarding/library/discovery/index.md",
+      "client-onboarding/library/discovery/new-site.md"
+    ],
+    "knowledgeHits": [
+      "client-onboarding/library/discovery/site-types.md",
+      "industry-playbooks/beauty-spa-fitness.md",
+      "industry-playbooks/hospitality-tourism.md",
+      "measurement/playbooks/gtm-ga4-build.md"
+    ],
+    "verdicts": [
+      {
+        "enough": false,
+        "gaps": [
+          "Who writes or supplies the Arabic copy and who reviews it? The brief says this was asked but has no answer, and it also says the agency drafts both languages. Please confirm which is right, and who can check the Arabic.",
+          "What is the price and duration of each service, including bridal and the bridal packages? Booking slots and the 30% deposit can't be built without them.",
+          "Should prices show on the site, yes or no?",
+          "What are the cancellation and rescheduling rules, and is the 30% bridal deposit refundable? The booking flow and terms need this.",
+          "What are each of the six stylists' weekly hours, and which services does each one offer? The salon is closed Friday mornings, but what about the other hours and days?",
+          "Is there a domain? If so, who holds it? Where should the site be hosted? Who will give access through the platform sharing screens?",
+          "What is the launch date or deadline?",
+          "Which payment provider or method will take the online bridal deposit? Does the salon have a merchant account? How are refunds handled?",
+          "What are the salon's address, map location, opening hours and branch name? The contact page needs them. Is the booking contact only WhatsApp, or is there also a phone number or email?",
+          "What is the WhatsApp number? The brief says it will follow separately. Is it also the number for booking confirmations?",
+          "Which brand colours, if any, does Noor want? Colours are open, so please ask her for a preference or whether the agency can propose them. Which example sites does she like?",
+          "Which Instagram photos show client faces? Does Noor have written permission to use them? Which photos can go in the gallery? Does she have stylist photos and bios?",
+          "Which pages does Noor want? The 'Open' entry lists the pages as proposed, but the 'Pages' entry says they are agreed. Please confirm the final list.",
+          "What is the trade licence or permit information that must show on the site, if any? Does Noor approve what the site says about ladies-only privacy?"
+        ]
+      }
+    ],
+    "perCall": [
+      {
+        "agent": "client-onboarding",
+        "costMicros": 12126,
+        "turns": 3,
+        "inputTokens": 6,
+        "outputTokens": 372,
+        "cachedTokens": 11731,
+        "usd": 0.012126
+      },
+      {
+        "agent": "client-onboarding",
+        "costMicros": 22920,
+        "turns": 4,
+        "inputTokens": 8,
+        "outputTokens": 782,
+        "cachedTokens": 17803,
+        "usd": 0.02292
+      },
+      {
+        "agent": "client-onboarding",
+        "costMicros": 29110,
+        "turns": 3,
+        "inputTokens": 6,
+        "outputTokens": 1347,
+        "cachedTokens": 13237,
+        "usd": 0.02911
+      },
+      {
+        "agent": "client-onboarding",
+        "costMicros": 42432,
+        "turns": 4,
+        "inputTokens": 6,
+        "outputTokens": 1775,
+        "cachedTokens": 15617,
+        "usd": 0.042432
+      },
+      {
+        "agent": "client-onboarding",
+        "costMicros": 42085,
+        "turns": 3,
+        "inputTokens": 6,
+        "outputTokens": 1769,
+        "cachedTokens": 16420,
+        "usd": 0.042085
+      },
+      {
+        "agent": "client-onboarding",
+        "costMicros": 45483,
+        "turns": 3,
+        "inputTokens": 6,
+        "outputTokens": 1817,
+        "cachedTokens": 17591,
+        "usd": 0.045483
+      },
+      {
+        "agent": "client-onboarding",
+        "costMicros": 44700,
+        "turns": 3,
+        "inputTokens": 6,
+        "outputTokens": 1539,
+        "cachedTokens": 18802,
+        "usd": 0.0447
+      },
+      {
+        "agent": "account-manager",
+        "costMicros": 23699,
+        "turns": 2,
+        "inputTokens": 4,
+        "outputTokens": 1398,
+        "cachedTokens": 7493,
+        "usd": 0.023699
+      },
+      {
+        "agent": "client-onboarding",
+        "costMicros": 55117,
+        "turns": 3,
+        "inputTokens": 6,
+        "outputTokens": 2249,
+        "cachedTokens": 19636,
+        "usd": 0.055117
+      }
+    ]
+  },
+  "stopped": "stopped: cost 0.324979 over 0.25"
+}

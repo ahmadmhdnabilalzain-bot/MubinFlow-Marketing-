@@ -43,6 +43,14 @@ const side = { costMicros: 0, calls: 0 };
 
 /** One answer of a small model through one tool. */
 async function askSide<T>(system: string, first: string, name: string,
+  shape: z.ZodType<T>, again = 1): Promise<T> {
+  try { return await askSideOnce(system, first, name, shape); } catch (e) {
+    if (again <= 0) throw e;
+    return askSide(system, first, name, shape, again - 1);
+  }
+}
+
+async function askSideOnce<T>(system: string, first: string, name: string,
   shape: z.ZodType<T>): Promise<T> {
   let got: unknown;
   side.calls += 1;
@@ -56,7 +64,7 @@ async function askSide<T>(system: string, first: string, name: string,
   } });
   side.costMicros += end.costMicros;
   const p = shape.safeParse(got);
-  if (!p.success) throw new Error(`side model: ${end.reason}`);
+  if (!p.success) throw new Error(`side model: ${end.reason} ${end.error ?? ""} got=${JSON.stringify(got)}`);
   return p.data;
 }
 
@@ -81,9 +89,15 @@ function clientRules(p: Profile) {
 const host = marketingMemoryHost({ start: new Date().toISOString() });
 const ports = { ...host.ports, site: liveSite() };
 const cfg = { root: ROOT, session, model: MODEL, limits };
+const reviewer = runnerIntakeReviewer(cfg, stats);
+const verdicts: { enough: boolean; gaps: string[] }[] = [];
 const chat = marketingIntakeChat({ ports,
   agent: runnerIntakeAgent(cfg, stats),
-  reviewer: runnerIntakeReviewer(cfg, stats),
+  reviewer: async (i) => {
+    const v = await reviewer(i);
+    verdicts.push(v);
+    return v;
+  },
   reader: createIntakeReader({ see: sdkSee(MODEL) }).reader,
   survey: { pages: 12, batch: 6, mapFiles: 3 } });
 
@@ -132,19 +146,23 @@ if (state.ready) {
   }
 } else out.push(`not ready: ${stopped || "turn limit"}`);
 
-let score: { found: string[]; missed: string[] } | null = null;
-if (signed) {
+let score: { found: string[]; missed: string[];
+  of: "signed intake" | "draft brief" } | null = null;
+const scored = signed ?? { floor: state.floor, brief: state.brief,
+  uploads: state.uploads.map((u) => u.name) };
+if (Object.keys(state.brief).length > 0) {
   const Sc = z.object({ facts: z.array(z.object({ id: z.string(),
     inBrief: z.boolean() })) });
   const s = await askSide("You check whether facts are in a client "
     + "brief. A fact counts only if the brief states it (words may "
     + "differ). Judge the brief only.", JSON.stringify({
-    hiddenFacts: profile.hidden, brief: signed }), "score", Sc);
+    hiddenFacts: profile.hidden, brief: scored }), "score", Sc);
   const got = new Set(s.facts.filter((f) => f.inBrief).map((f) => f.id));
-  score = { found: profile.hidden.filter((h) => got.has(h.id))
+  score = { of: signed ? "signed intake" : "draft brief",
+    found: profile.hidden.filter((h) => got.has(h.id))
     .map((h) => h.id), missed: profile.hidden.filter((h) =>
     !got.has(h.id)).map((h) => h.id) };
-  out.push(`hidden facts in the signed brief: ${score.found.length} of `
+  out.push(`hidden facts in the ${score.of}: ${score.found.length} of `
     + `${profile.hidden.length}; missed: ${score.missed.join(", ")}`);
 }
 const cost = { agentAndReviewerUsd: stats.costMicros / 1e6,
@@ -152,7 +170,9 @@ const cost = { agentAndReviewerUsd: stats.costMicros / 1e6,
   agentCalls: stats.calls, failedCalls: stats.failed,
   maxCallUsd: stats.maxCallMicros / 1e6, sideCalls: side.calls,
   packFilesRead: [...stats.packFilesRead].sort(),
-  knowledgeHits: [...stats.knowledgeHits].sort() };
+  knowledgeHits: [...stats.knowledgeHits].sort(), verdicts,
+  perCall: stats.perCall.map((c) => ({ ...c,
+    usd: c.costMicros / 1e6 })) };
 out.push(`cost: ${JSON.stringify(cost)}`);
 lines.push("## Outcome", "", ...out.map((o) => `- ${o}`), "");
 writeFileSync(path.join(OUT, "transcript.md"), lines.join("\n"));

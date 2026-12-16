@@ -3,19 +3,129 @@
   "scenario": "new",
   "score": null,
   "cost": {
-    "agentAndReviewerUsd": 0.595866,
-    "sideModelsUsd": 0.007396,
-    "totalUsd": 0.603262,
-    "agentCalls": 9,
+    "agentAndReviewerUsd": 0.456235,
+    "sideModelsUsd": 0.010741,
+    "totalUsd": 0.466976,
+    "agentCalls": 10,
     "failedCalls": 0,
-    "maxCallUsd": 0.089827,
-    "sideCalls": 6,
+    "maxCallUsd": 0.065089,
+    "sideCalls": 9,
     "packFilesRead": [
-      "client-onboarding/SKILL.md",
       "client-onboarding/library/discovery/index.md",
-      "client-onboarding/library/discovery/new-site.md",
-      "client-onboarding/library/discovery/site-types.md"
+      "client-onboarding/library/discovery/new-site.md"
+    ],
+    "knowledgeHits": [],
+    "verdicts": [
+      {
+        "enough": false,
+        "gaps": [
+          "Which WhatsApp number should be the order button? Please confirm the exact number, since the brief only says the number she is messaging from.",
+          "What are the small and large prices for each cake size, including the small-size Rose cake price? The CSV gives a single price (AED 180, serves 8) with no size stated.",
+          "Which flavours do you offer, and which are available for each product?",
+          "Please send the allergen list per product, with your approved wording. Maamoul likely has nuts, but this is not confirmed.",
+          "What wording should the site use for delivery times? The same-day 2pm cut-off is stated, but delivery time windows are open.",
+          "Is dunesweets.com already registered, and by whom? We need this before we can check availability or register it in your name. Hosting is also undecided.",
+          "Do you have your own legal pages (privacy, terms, cookies)? If not, please confirm you will review the standard text we supply.",
+          "What is the exact go-live date? 'Before Ramadan, about two months away' is too vague to plan against. Please give a date.",
+          "Please send daylight photos of the rose cake and date tart, plus a maamoul box photo. The current photos are poor and there is no maamoul photo, so the build has no usable images. Please also confirm the Instagram look to follow.",
+          "What is the Maamoul box price? One section says 'Maamoul box 120' with no AED. Please confirm AED 120 and the 12 pieces.",
+          "What is the final product list and structure, with Ramadan and Eid menu changes and the dates they apply? Please also confirm whether event orders have any different pricing or minimum.",
+          "What email address should we use? It is given as mariam@dunesweets.com, but the brief also says the email is 'still to come'. Please confirm it, noting that this domain is not yet confirmed as registered."
+        ]
+      }
+    ],
+    "perCall": [
+      {
+        "agent": "client-onboarding",
+        "costMicros": 12208,
+        "turns": 3,
+        "inputTokens": 6,
+        "outputTokens": 375,
+        "cachedTokens": 11733,
+        "usd": 0.012208
+      },
+      {
+        "agent": "client-onboarding",
+        "costMicros": 28859,
+        "turns": 5,
+        "inputTokens": 10,
+        "outputTokens": 1209,
+        "cachedTokens": 22248,
+        "usd": 0.028859
+      },
+      {
+        "agent": "client-onboarding",
+        "costMicros": 33010,
+        "turns": 4,
+        "inputTokens": 8,
+        "outputTokens": 1417,
+        "cachedTokens": 18687,
+        "usd": 0.03301
+      },
+      {
+        "agent": "client-onboarding",
+        "costMicros": 65089,
+        "turns": 4,
+        "inputTokens": 8,
+        "outputTokens": 3379,
+        "cachedTokens": 24495,
+        "usd": 0.065089
+      },
+      {
+        "agent": "client-onboarding",
+        "costMicros": 49219,
+        "turns": 3,
+        "inputTokens": 6,
+        "outputTokens": 2041,
+        "cachedTokens": 17780,
+        "usd": 0.049219
+      },
+      {
+        "agent": "client-onboarding",
+        "costMicros": 51191,
+        "turns": 3,
+        "inputTokens": 6,
+        "outputTokens": 2003,
+        "cachedTokens": 19170,
+        "usd": 0.051191
+      },
+      {
+        "agent": "client-onboarding",
+        "costMicros": 54961,
+        "turns": 3,
+        "inputTokens": 6,
+        "outputTokens": 2010,
+        "cachedTokens": 20503,
+        "usd": 0.054961
+      },
+      {
+        "agent": "client-onboarding",
+        "costMicros": 62779,
+        "turns": 3,
+        "inputTokens": 6,
+        "outputTokens": 2304,
+        "cachedTokens": 22711,
+        "usd": 0.062779
+      },
+      {
+        "agent": "account-manager",
+        "costMicros": 36761,
+        "turns": 2,
+        "inputTokens": 4,
+        "outputTokens": 1134,
+        "cachedTokens": 5430,
+        "usd": 0.036761
+      },
+      {
+        "agent": "client-onboarding",
+        "costMicros": 62158,
+        "turns": 2,
+        "inputTokens": 4,
+        "outputTokens": 2462,
+        "cachedTokens": 12882,
+        "usd": 0.062158
+      }
     ]
   },
-  "stopped": "stopped: cost 0.603262 over 0.4"
+  "stopped": "stopped: cost 0.466976 over 0.4"
 }

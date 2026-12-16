@@ -25,7 +25,10 @@ export type IntakeAgentsConfig = { root: string; session: ModelSession;
 /** What the runs cost and which pack files were read, as they go. */
 export type IntakeAgentStats = { calls: number; costMicros: number;
   turns: number; failed: number; packFilesRead: Set<string>;
-  knowledgeHits: Set<string>; maxCallMicros: number };
+  knowledgeHits: Set<string>; maxCallMicros: number;
+  /** Each run in order: who, its cost and tokens (cache reads too). */
+  perCall: { agent: string; costMicros: number; turns: number;
+    inputTokens: number; outputTokens: number; cachedTokens: number }[] };
 
 /** The name of this loop's tool subset: the agent's own reading tools
  * and the one tool that hands its answer back; no tool of the tool
@@ -145,6 +148,8 @@ async function one<T>(cfg: IntakeAgentsConfig, stats: IntakeAgentStats,
     stats.costMicros += end.costMicros;
     stats.turns += end.turns;
     stats.maxCallMicros = Math.max(stats.maxCallMicros, end.costMicros);
+    stats.perCall.push({ agent: id, costMicros: end.costMicros,
+      turns: end.turns, ...end.usage });
     for (const f of packs.filesRead()) stats.packFilesRead.add(f);
     for (const f of know.filesHit()) stats.knowledgeHits.add(f);
     if (got === undefined) {
@@ -165,7 +170,7 @@ async function one<T>(cfg: IntakeAgentsConfig, stats: IntakeAgentStats,
 export function newStats(): IntakeAgentStats {
   return { calls: 0, costMicros: 0, turns: 0, failed: 0,
     maxCallMicros: 0, packFilesRead: new Set(),
-    knowledgeHits: new Set() };
+    knowledgeHits: new Set(), perCall: [] };
 }
 
 const dataOf = (from: string, v: unknown) =>
