@@ -106,6 +106,7 @@ export const MARKETING_LIFECYCLE = {
     needs: [
       { artifact: "seo-audit", status: "signed-off" },
       { artifact: "keyword-map", status: "signed-off" },
+      { artifact: "usage-report", status: "signed-off" },
     ],
     cadence: "monthly",
     clientApproval: "none",
@@ -142,6 +143,7 @@ export const MARKETING_LIFECYCLE = {
     needs: [
       { artifact: "paid-media-plan", status: "signed-off" },
       { artifact: "copy-deliverable", status: "signed-off" },
+      { artifact: "usage-report", status: "signed-off" },
     ],
     needsWhen: [
       {
@@ -228,6 +230,7 @@ export const MARKETING_LIFECYCLE = {
     needs: [
       { artifact: "landing-page-spec", status: "signed-off" },
       { artifact: "measurement-plan", status: "signed-off" },
+      { artifact: "usage-report", status: "signed-off" },
     ],
     needsWhen: [
       {
@@ -294,6 +297,7 @@ export const MARKETING_LIFECYCLE = {
       { artifact: "marketing-strategy", status: "signed-off" },
       { artifact: "measurement-plan", status: "signed-off" },
       { artifact: "lifecycle-map", status: "signed-off" },
+      { artifact: "usage-report", status: "signed-off" },
     ],
     needsWhen: [
       {
@@ -1328,6 +1332,7 @@ export const MARKETING_LIFECYCLE = {
     needs: [
       { artifact: "brand-guidelines", status: "signed-off" },
       { artifact: "logo-routes", status: "signed-off" },
+      { artifact: "usage-report", status: "signed-off" },
     ],
     cadence: "once",
     clientApproval: "unless-standing",
@@ -1338,7 +1343,10 @@ export const MARKETING_LIFECYCLE = {
   },
   "service-update": {
     stage: "reporting",
-    needs: [{ artifact: "service-plan", status: "signed-off" }],
+    needs: [
+      { artifact: "service-plan", status: "signed-off" },
+      { artifact: "usage-report", status: "signed-off" },
+    ],
     cadence: "weekly",
     clientApproval: "none",
     release: true,

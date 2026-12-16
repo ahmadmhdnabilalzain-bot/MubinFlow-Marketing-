@@ -1,0 +1,6 @@
+{"item":"social-package-2","quoted":8000,"table":8000,"accepted":{"ok":true},"costX5":{"ok":false,"code":"bad-price","message":"social-package-2 sells at AED 8000, no other amount."},"costX20":{"ok":false,"code":"bad-price","message":"social-package-2 sells at AED 8000, no other amount."},"flag":{"flag":true,"marginFils":374500},"costJustOverHalf":{"flag":true,"marginFils":399900}}
+{"item":"seo-geo","quoted":1500,"table":1500,"accepted":{"ok":true},"costX5":{"ok":false,"code":"bad-price","message":"seo-geo sells at AED 1500, no other amount."},"costX20":{"ok":false,"code":"bad-price","message":"seo-geo sells at AED 1500, no other amount."},"flag":{"flag":false,"marginFils":94600},"costJustOverHalf":{"flag":true,"marginFils":74900}}
+{"item":"website","quoted":2000,"table":2000,"accepted":{"ok":true},"costX5":{"ok":false,"code":"bad-price","message":"website sells at AED 2000, no other amount."},"costX20":{"ok":false,"code":"bad-price","message":"website sells at AED 2000, no other amount."},"flag":{"flag":false,"marginFils":148200},"costJustOverHalf":{"flag":true,"marginFils":99900}}
+talent AED 1,000 -> 1200 AED client price
+{"ok":true,"lines":[],"costFils":0,"apiPriceFils":0,"passThroughFils":0,"talentFils":120000,"totalFils":120000,"total":"1200.00"}
+{"ok":false,"code":"not-offered","message":"whatsapp-marketing is not offered."}

@@ -9,6 +9,9 @@ import {
 import {
   marketingGenerationAllows, type MarketingGenerationPlanView,
 } from "@payroll/engine/marketing";
+import {
+  adapterRatios, checkAsset,
+} from "../../../../../tools/check-picture-plan.mjs";
 import type { MarketingMediaRequest } from "../ports";
 import { marketingAuditMove } from "./toolhost-moves";
 import { marketingMakeRoute, type MakeRoute } from "./make-routes";
@@ -85,7 +88,21 @@ async function make(env: MarketingToolEnv, i: Input,
     return marketingToolNo("not-connected", `no route is set for a `
       + `${asset.kind}`, "unavailable");
   }
+  const bad = siteCheck(asset, i);
+  if (bad) return bad;
   return afterRoute({ env, i, view, asset, route, rows });
+}
+
+/** LEDGER 4jy: a website picture's plan passes the picture plan check
+ * (tools/check-picture-plan.mjs) before any model is called. */
+function siteCheck(asset: MarketingGenerationAsset, i: Input):
+  MarketingToolAnswer | null {
+  if (settingOf(asset, "need") !== "site-imagery") return null;
+  const found = checkAsset({ model: asset.model,
+    size: settingOf(asset, "size"), prompt: i.promptData ?? asset.promptData },
+  adapterRatios());
+  return found.length === 0 ? null : marketingToolNo("plan-refused",
+    "picture-plan-check: " + found.map((f) => f.why).join("; "));
 }
 
 type Ctx = Chosen & { env: MarketingToolEnv; i: Input;

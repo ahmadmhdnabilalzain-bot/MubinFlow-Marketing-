@@ -530,7 +530,8 @@
     "business-kit": {
       "needs": [
         { "artifact": "brand-guidelines", "status": "signed-off" },
-        { "artifact": "logo-routes", "status": "signed-off" }
+        { "artifact": "logo-routes", "status": "signed-off" },
+        { "artifact": "usage-report", "status": "signed-off" }
       ],
       "cadence": "once",
       "clientApproval": "unless-standing",

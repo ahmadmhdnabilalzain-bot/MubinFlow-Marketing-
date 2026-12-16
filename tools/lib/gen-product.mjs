@@ -13,6 +13,9 @@ function serviceRow(s) {
     + 'not true or false');
   need(Array.isArray(s.artifacts), `service ${s.id}: no artifacts list`);
   const row = { id: s.id, name: s.name, available: s.available };
+  for (const k of ['nameAr', 'description', 'descriptionAr']) {
+    if (s[k] !== undefined) row[k] = s[k];
+  }
   if (s.partOf !== undefined) row.partOf = s.partOf;
   if (s.inScopeWhenAny !== undefined) row.inScopeWhenAny = s.inScopeWhenAny;
   return { ...row, artifacts: s.artifacts };
@@ -23,6 +26,8 @@ function routeRow(r) {
     + 'not true or false');
   need(Array.isArray(r.services), `route ${r.id}: no services list`);
   const row = { id: r.id, name: r.name, available: r.available };
+  if (r.nameAr !== undefined) row.nameAr = r.nameAr;
+  if (r.approvers !== undefined) row.approvers = r.approvers;
   if (r.lead !== undefined) row.lead = r.lead;
   return { ...row, services: r.services, skips: r.skips ?? [],
     conditional: r.conditional ?? [], roles: r.roles ?? {},

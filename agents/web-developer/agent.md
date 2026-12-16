@@ -824,7 +824,7 @@ For every task:
   - signed off by: `operations-manager`
   - client approval: always
   - needs first: `landing-page-spec` (signed-off); `measurement-plan`
-    (signed-off)
+    (signed-off); `usage-report` (signed-off)
   - needs first when the page carries a piece's copy: `copy-deliverable`
     (signed-off)
   - needs first when the page carries a piece's designs: `design-deliverable`

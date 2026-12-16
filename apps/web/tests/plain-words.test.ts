@@ -116,3 +116,62 @@ describe("the phone bar", () => {
     expect(read("src/components/client/tabs.tsx")).toMatch(/md:hidden/);
   });
 });
+
+describe("service names (LEDGER 4dz)", () => {
+  const NAMES = {
+    website: ["Website Design & Build", "تصميم وبناء المواقع"],
+    logo: ["Logo & Brand Identity", "الشعار والهوية البصرية"],
+    profile: ["Company Profile & Business Kit", "ملف الشركة وأدوات الأعمال"],
+  } as const;
+  const data = JSON.parse(read("../../org/services.json")) as
+    { routes: { id: string; name: string; nameAr: string }[] };
+  const contract = read("../../packages/contract/src/marketing-product.ts");
+  for (const [id, [english, arabic]] of Object.entries(NAMES)) {
+    it(`${id} has the agreed names in data, contract and messages`, () => {
+      const route = data.routes.find((r) => r.id === id);
+      expect(route?.name).toBe(english);
+      expect(route?.nameAr).toBe(arabic);
+      expect(contract).toContain(`name: "${english}"`);
+      expect(contract).toContain(`nameAr: "${arabic}"`);
+      expect(en.services[id as keyof typeof NAMES]).toBe(english);
+      expect(ar.services[id as keyof typeof NAMES]).toBe(arabic);
+    });
+  }
+});
+
+describe("the search line is not called AI search (LEDGER 4ip, 4kw)", () => {
+  it("never says AI search in the words a client reads", () => {
+    for (const m of [en, ar]) {
+      const words = JSON.stringify(m);
+      expect(words).not.toMatch(/\bAI[ -]search\b/i);
+      expect(words).not.toContain("بحث الذكاء الاصطناعي");
+    }
+  });
+});
+
+describe("the search service names all five parts (LEDGER 4lg)", () => {
+  const FIVE = ["SEO", "GEO", "AEO", "AIO", "SXO"];
+  const keys = ["seo", "geo", "aeo", "aio", "sxo"] as const;
+  for (const [name, m] of [["en", en], ["ar", ar]] as const) {
+    it(`${name}: each part has its plain line`, () => {
+      const money = m.me.money as unknown as Record<string, string>;
+      keys.forEach((k, i) => {
+        const line = `${money[`${k}Note`]} ${money[`${k}More`] ?? ""}`;
+        expect(line, k).toContain(FIVE[i]);
+        expect(line.trim().startsWith(`${FIVE[i]}: `), k).toBe(true);
+        expect(line.length).toBeGreaterThan(10);
+      });
+    });
+  }
+  it("words the lines as the owner's settled text", () => {
+    const money = en.me.money as unknown as Record<string, string>;
+    expect(`${money.sxoNote} ${money.sxoMore}`).toBe("SXO: The page people "
+      + "land on answers them and leads them to get in touch.");
+    const arm = ar.me.money as unknown as Record<string, string>;
+    expect(`${arm.aioNote} ${arm.aioMore}`).toBe("AIO: الظهور في الملخص "
+      + "الذي يعرضه Google أعلى نتائجه.");
+  });
+  it("shows the note for the five-part name as for the old one", () => {
+    expect(lineName("SEO, GEO, AEO, AIO and SXO").kind).toBe("seo-geo");
+  });
+});

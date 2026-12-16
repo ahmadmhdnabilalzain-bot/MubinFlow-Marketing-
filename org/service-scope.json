@@ -1,0 +1,97 @@
+{
+  "note": "Every priced service is costed at full scope (4hm).",
+  "services": [
+    {
+      "id": "social-package-1",
+      "source": "two-part-costing.md",
+      "heading": "Part two, generation, per piece by its kind",
+      "lines": [
+        "agents' work for the month",
+        "generation per piece",
+        "dearest model of each kind"
+      ]
+    },
+    {
+      "id": "social-package-2",
+      "source": "two-part-costing.md",
+      "heading": "Part two, generation, per piece by its kind",
+      "lines": [
+        "agents' work for the month",
+        "generation per piece",
+        "dearest model of each kind"
+      ]
+    },
+    {
+      "id": "seo-geo",
+      "source": "service-costs.md",
+      "heading": "1. Search, monthly and climbing",
+      "lines": [
+        "weekly rank and AI-answer analysis",
+        "eight pieces a month",
+        "monthly crawl and fixes",
+        "schema and entity work",
+        "Business Profile posts"
+      ]
+    },
+    {
+      "id": "scheduling",
+      "source": "service-costs.md",
+      "heading": "2. Scheduling, one subscription a client",
+      "lines": [
+        "one subscription at full price",
+        "integration work",
+        "monthly scheduling runs"
+      ]
+    },
+    {
+      "id": "paid-ads",
+      "source": "service-costs-2.md",
+      "heading": "4. Paid ads management, about 20 live ads a month",
+      "lines": [
+        "daily monitoring",
+        "per-ad set-up",
+        "dashboard and reports",
+        "daily comment and DM replies"
+      ]
+    },
+    {
+      "id": "logo-identity",
+      "source": "service-costs.md",
+      "heading": "3. Logo and identity, a project",
+      "lines": [
+        "five logo routes",
+        "full identity",
+        "three card drafts",
+        "company stamp"
+      ]
+    },
+    {
+      "id": "website",
+      "source": "service-costs-2.md",
+      "heading": "6a. Website, per site, full scope (LEDGER 4ho)",
+      "lines": [
+        "every page written",
+        "terms and privacy pages",
+        "rounds with the client",
+        "settings and security"
+      ]
+    },
+    {
+      "id": "hosting",
+      "source": "service-costs-2.md",
+      "heading": "Hosting, when the agency hosts (LEDGER 4ho, 4hs)",
+      "lines": [
+        "Cloudflare Workers Paid, a year"
+      ]
+    },
+    {
+      "id": "extra-card-name",
+      "source": "service-costs.md",
+      "heading": "3. Logo and identity, a project",
+      "lines": [
+        "agency prepares the extra name"
+      ]
+    }
+  ],
+  "help": "source: costing pack file; heading: its section; lines: cost lines."
+}

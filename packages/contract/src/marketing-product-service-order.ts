@@ -67,6 +67,9 @@ export const MarketingServiceOrder = z.strictObject({
   /** The job this order is, and its title (LEDGER 4ki). */
   jobNumber: MarketingJobNumber.optional(),
   title: text(1, 80).optional(),
+  /** The most the job's paid calls may cost, in US dollars. The usage
+   * gateway reads it (LEDGER 4la); `order-file/cap.json` mirrors it. */
+  capUsd: z.number().min(0).optional(),
   route: MarketingServiceRoute,
   state: MarketingServiceOrderState,
   /** Names the stored inquiry (the first part of the client brief). */

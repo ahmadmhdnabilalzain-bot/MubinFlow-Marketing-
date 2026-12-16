@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   MarketingClientId,
@@ -149,6 +150,13 @@ describe("operator settings", () => {
     const r = MarketingOperatorSettings.parse(rest);
     expect(r).toMatchObject({ multiplier: 5, attemptsPerStep: 2,
       pieceCeilingFactor: 2, masterKeptDays: 30, batchWindowDays: 7 });
+  });
+  it("the default multiplier is the price table's fallback (4ch)", () => {
+    const table = JSON.parse(readFileSync(
+      new URL("../../../org/prices.json", import.meta.url), "utf8"));
+    const { multiplier: _m, ...rest } = full;
+    expect(MarketingOperatorSettings.parse(rest).multiplier)
+      .toBe(table.otherMultiplier);
   });
   it("accepts a registered tax with a number and a rate of 0 to 100", () => {
     for (const rate of ["0", "5", "100"]) {
