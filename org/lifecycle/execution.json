@@ -27,7 +27,9 @@
         { "artifact": "website-copy", "status": "signed-off" },
         { "artifact": "website-visuals", "status": "signed-off" },
         { "artifact": "website-motion", "status": "signed-off" },
-        { "artifact": "measurement-plan", "status": "signed-off" }
+        { "artifact": "measurement-plan", "status": "signed-off" },
+        { "artifact": "website-brief", "status": "signed-off",
+          "clientApproved": true }
       ],
       "cadence": "once",
       "clientApproval": "none",

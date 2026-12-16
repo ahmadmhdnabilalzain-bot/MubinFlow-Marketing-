@@ -862,7 +862,7 @@ For every task:
   - stage strategy; cadence once
   - reviewed by: `marketing-strategist`
   - signed off by: `operations-manager`
-  - client approval: none
+  - client approval: always
   - needs first: `assessment-website` (signed-off); `client-brief` (signed-off);
     `marketing-strategy` (signed-off)
   - hands off to: `marketing-strategist`, `creative-director`, `web-developer`,
@@ -870,7 +870,7 @@ For every task:
     the signer and reviewers are reached by the sign-off route, not a Hand-off
     row)
   - feeds: none
-  - released: no, this kind of document is never released
+  - released: yes, a person releases this kind of document
 - `client-update`: Weekly client update and meeting notes
   - stage reporting; cadence weekly
   - reviewed by: none

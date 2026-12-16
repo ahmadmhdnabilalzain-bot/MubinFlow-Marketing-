@@ -164,7 +164,7 @@ test('the order file holds the sections the owner named', () => {
 
 // The picture steps (LEDGER 4kp, 4kq, 4ku): the order is enforced.
 const PICTURE = ['website-concept-pictures', 'website-visuals',
-  'website-motion'];
+  'website-design', 'website-motion'];
 
 test('the steps run concepts, pictures, motion, then the build', () => {
   const at = (id) => record.steps.indexOf(id);

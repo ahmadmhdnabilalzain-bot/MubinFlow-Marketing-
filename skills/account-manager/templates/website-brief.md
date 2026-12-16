@@ -2,7 +2,8 @@
 
 Brief for a whole website, produced by the Account Manager, reviewed by the
 Marketing Strategist against the business read and signed off by the
-Operations Manager. It stays inside the agency. Built from the signed
+Operations Manager, then approved by the client before the build
+(`LEDGER.md` 4jq). Built from the signed
 `assessment-website`, `client-brief` and `marketing-strategy`. Process:
 [Website order](../../industry-playbooks/website-order.md).
 
@@ -12,11 +13,14 @@ Operations Manager. It stays inside the agency. Built from the signed
 - Client: client name
 - Version: v<n>, YYYY-MM-DD
 - Author: `account-manager`
-- Status: draft | in review | changes requested | signed off | superseded
+- Status: draft | in review | changes requested | signed off | released |
+  superseded
 - Built from: `assessment-website` v<n>, `client-brief` v<n>,
   `marketing-strategy` v<n>
 - Reviews: `marketing-strategist`: agree | change | object, YYYY-MM-DD
 - Sign-off: `operations-manager`, YYYY-MM-DD
+- Client approval: name and role, YYYY-MM-DD, where the proof is
+- Release: who, YYYY-MM-DD, level <n>, standing release name
 
 ## Goals
 One to three goals, each naming: what the site must do; the measure; target;

@@ -868,7 +868,8 @@ For every task:
   - signed off by: `operations-manager`
   - client approval: none
   - needs first: `website-copy` (signed-off); `website-visuals` (signed-off);
-    `website-motion` (signed-off); `measurement-plan` (signed-off)
+    `website-motion` (signed-off); `measurement-plan` (signed-off);
+    `website-brief` (signed-off, client approved)
   - hands off to: `project-manager`, `seo-specialist`, `cro-specialist`,
     `ppc-specialist`, `marketing-analyst`, `performance-lead` (one Hand-off row
     for each, and no other; the signer and reviewers are reached by the sign-off

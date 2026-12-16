@@ -31,6 +31,8 @@ console.log(spawnSync('node', [tool, 'init', order, '--signed',
   + '\n');
 run('W1 the set before any concept picture', rec('website-visuals',
   { role: 'generation-specialist' }));
+run('W2a page design before the set', rec('website-design',
+  { role: 'graphic-designer' }));
 run('W2 animation concepts before the set', rec('website-motion',
   { role: 'web-developer' }));
 run('W3 concept pictures before five approved concepts',

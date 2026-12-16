@@ -197,8 +197,8 @@ Needs: landing-page-build, measurement-plan, landing-page-spec
 
 #### `website-brief`
 Service: website. Cadence: once.
-Client approval: none. Release: no.
-Screen: none.
+Client approval: always. Release: yes, by person.
+Screen: queue, with the action it feeds.
 Needs: assessment-website, client-brief, marketing-strategy.
 
 #### `website-concept`
@@ -241,7 +241,8 @@ Needs: website-design.
 Service: website. Cadence: once.
 Client approval: none. Release: no.
 Screen: none.
-Needs: website-copy, website-visuals, website-motion, measurement-plan.
+Needs: website-copy, website-visuals, website-motion, measurement-plan,
+website-brief.
 
 #### `website-launch`
 Service: website. Cadence: once.
