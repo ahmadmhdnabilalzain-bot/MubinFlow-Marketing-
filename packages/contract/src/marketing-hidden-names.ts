@@ -45,3 +45,42 @@ export function marketingHiddenNameIn(text: string): string | null {
   for (const w of WHOLE) if (w.re.test(text)) return w.n;
   return null;
 }
+
+const NUM = "(?:\\d+|one|two|three|four|five|six|seven|eight|nine|ten"
+  + "|eleven|twelve|several|many|dozens of)";
+const MADE = "(?:worked|ran|made|produced|were used|spent)";
+const SOURCES: readonly string[] = [
+  "\\bai\\s+agents?\\b",
+  "\\b(?:our|the agency'?s|specialist)\\s+agents\\b",
+  "\\b(?:how many|number of|count of)\\s+(?:ai\\s+)?(?:agents|runs)\\b",
+  `\\b${NUM}\\s+(?:agents?|runs?)\\s+${MADE}\\b`,
+  `\\bagents?\\s+${MADE}\\b`,
+  "\\bagent[- ]?(?:count|hours|time|runs?)\\b",
+  "\\b(?:machine|compute|gpu|model|processing|rendering)[- ]"
+    + "(?:time|hours|minutes|seconds)\\b",
+  "\\bcost(?:s|ed)?\\s+(?:us|the agency)\\b",
+  "\\bwhat it cost\\s+(?:us|the agency)\\b",
+  "\\b(?:the agency'?s|api|model|token|compute|generation|agent|run)"
+    + "\\s+costs?\\b",
+  "\\bcosts?\\s+(?:of|per)\\s+(?:generation|generating|a run|each run)\\b",
+  "\\btokens?\\s+(?:used|spent|count)\\b",
+  "وكلاء|وقت (?:الآلة|المعالجة|الحوسبة)|تكلفة (?:التوليد|التشغيل)",
+];
+/** How the work was made, which is the agency's own: how many agents
+ * or runs, what it cost the agency, the time the machines took (4bn).
+ * A figure the client knows ("cost per click") is no part of it. The
+ * words are fixed; what a document says is the agent's own. */
+export const MARKETING_MAKING_WORDS: readonly RegExp[] =
+  SOURCES.map((x) => new RegExp(x, "iu"));
+
+/** The first thing in the text a client must not read: a model, a
+ * provider or a tool by name, or how the work was made; or null. */
+export function marketingClientWordIn(text: string): string | null {
+  const n = marketingHiddenNameIn(text);
+  if (n !== null) return n;
+  for (const re of MARKETING_MAKING_WORDS) {
+    const m = re.exec(text);
+    if (m) return m[0];
+  }
+  return null;
+}

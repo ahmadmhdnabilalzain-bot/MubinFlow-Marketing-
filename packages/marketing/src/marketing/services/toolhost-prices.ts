@@ -2,15 +2,17 @@
 // operator's multiplier, in AED, and a client reads no model, provider
 // or tool. Each piece line carries its price; each service apart from
 // content carries its own monthly price; the pieces of a tier, a month
-// of them, are its content sum. Where there is no price list
-// or no cost table nothing is enforced, as for the sizing.
+// of them, are its content sum. Every tier states its prices (4bo): a
+// tier that cannot be priced is refused, never shown with prices to
+// follow. Where there is no price list or no cost table nothing is
+// enforced, as for the sizing.
 import {
   marketingCostFault, marketingFilsToMoney, marketingMoneyToFils,
   marketingPartsTotal, marketingPiecePriceFils, marketingRateScaled,
   marketingUsdToFils,
 } from "@payroll/engine/marketing";
 import {
-  MARKETING_LIFECYCLE, marketingHiddenNameIn,
+  MARKETING_LIFECYCLE, marketingClientWordIn,
 } from "@payroll/contract";
 import type { MarketingCostTable } from "@payroll/contract";
 import type { MarketingStoreOps } from "../ports";
@@ -21,7 +23,6 @@ type Piece = { kind: string; presents: string; lengthSeconds?: number;
 type Service = { service: string; workId: string;
   priceMonthly?: string };
 export type PricedTier = { tier: string; monthlyContent: string;
-  pricesToFollow?: true;
   plan: Piece[]; services?: Service[] };
 
 const fils = (m: string) => marketingMoneyToFils(m) ?? -1;
@@ -85,8 +86,8 @@ function linesOf(t: PricedTier, c: Ctx): string | null {
 
 /** The refusal for a tier whose prices are not its cost times the
  * multiplier, or whose content sum is not the sum of its pieces, or
- * that is priced from a cost not yet set; or null. A tier whose cost is
- * not yet set says its prices are to follow, and states none. */
+ * that is priced from a cost not yet set; or null. No tier is shown
+ * without its prices (4bo). */
 export async function marketingPriceCheck(env: MarketingToolEnv,
   tx: MarketingStoreOps, tiers: readonly PricedTier[]):
   Promise<string | null> {
@@ -102,13 +103,10 @@ export async function marketingPriceCheck(env: MarketingToolEnv,
     multiplier: p.multiplier };
   for (const t of tiers) {
     const fault = faultOf(t, c);
-    if (fault && t.pricesToFollow !== true) {
-      return `the ${t.tier} tier cannot be priced: ${fault}: write the `
-        + "plan with its reasons and counts, say its prices are to "
-        + "follow and state none";
-    }
-    if (!fault && t.pricesToFollow === true) {
-      return `the ${t.tier} tier can be priced now: state its prices`;
+    if (fault) {
+      return `the ${t.tier} tier cannot be priced: ${fault}: a tier is `
+        + "shown with its total price and is not written until it can "
+        + "be priced";
     }
     const why = fault ? null : linesOf(t, c);
     if (why) return why;
@@ -135,15 +133,17 @@ export const marketingClientDocument = (artifact: string): boolean => {
 };
 
 /** The refusal for a client document that names a model, a provider
- * or a tool, or null. */
+ * or a tool, or says how the work was made, or null. */
 export function marketingNamesCheck(artifact: string, body: unknown):
   string | null {
   if (!marketingClientDocument(artifact)) return null;
   for (const s of strings(body)) {
-    const n = marketingHiddenNameIn(s);
+    const n = marketingClientWordIn(s);
     if (n !== null) {
-      return `a client reads this document and it names "${n}": say what `
-        + "was made and how many, never a model, a provider or a tool";
+      return `a client reads this document and it says "${n}": say what `
+        + "was made and how many, never a model, a provider, a tool, "
+        + "how many agents worked, what it cost the agency or the time "
+        + "the machines took";
     }
   }
   return null;

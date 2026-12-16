@@ -7,7 +7,9 @@ import {
   MarketingPlatformId, marketingRhythmRefusal,
   type MarketingArtifactSubmitInput,
 } from "@payroll/contract";
-import { marketingUnassumed } from "@payroll/engine/marketing";
+import {
+  marketingOffersHold, marketingUnassumed,
+} from "@payroll/engine/marketing";
 import type { MarketingStoreOps } from "../ports";
 import { marketingSizingFor } from "./plan-sizing";
 import {
@@ -18,8 +20,7 @@ import { marketingToolNo, type MarketingToolEnv } from "./toolhost-types";
 type Saw = { discipline: string; version: number };
 type Piece = { platform: string; kind: string; perWeek: number };
 type Tier = { tier: string; monthlyContent: string;
-  monthlyBoosting?: string; unspent?: string; plan: Piece[];
-  pricesToFollow?: true };
+  monthlyBoosting?: string; unspent?: string; plan: Piece[] };
 type Body = { whatWeSaw?: Saw[]; tiers?: Tier[];
   assumed?: { assumptions?: { field: string }[] } };
 
@@ -80,11 +81,10 @@ async function overSized(env: MarketingToolEnv, tx: MarketingStoreOps,
       run.task.period, { budget: ceiling.record.budgets.contentCreating,
         days: 30 });
     if (!s) continue;
-    if ("unavailable" in s && t.pricesToFollow === true) continue;
     if ("unavailable" in s) {
       return `the ${t.tier} tier names pieces and the sizing is not `
-        + `available: ${s.unavailable}: write the plan with its reasons `
-        + "and counts, say its prices are to follow and state none";
+        + `available: ${s.unavailable}: a tier is shown with its total `
+        + "price and is not written until it can be priced";
     }
     for (const [kind, n] of weekly(t.plan)) {
       const held = s.perWeek.perKind.find((k) => k.kind === kind)
@@ -258,12 +258,69 @@ async function leaks(env: MarketingToolEnv, tx: MarketingStoreOps,
     + ": the study of rivals is the agency's own and is never shown";
 }
 
+/** Copy and calendar pieces: an offer in them is the client's own. */
+const OFFER_PIECES = ["copy-deliverable", "content-calendar"];
+const ISO = /\b\d{4}-\d{2}-\d{2}\b/g;
+
+/** The offer record the client's own entries make: its terms shown,
+ * and the first end date it entered that is not past. None when the
+ * client entered no terms: an offer then has no record. */
+async function offerOf(tx: MarketingStoreOps, client: string,
+  today: string) {
+  const b = await tx.list(client, "document", (d) =>
+    d.envelope.artifact === "client-brief"
+    && SIGNED.includes(d.envelope.status));
+  const top = b.ok ? b.records.map((r) => r.record).sort((x, y) =>
+    y.envelope.version - x.envelope.version)[0] : undefined;
+  const terms = (top?.body as any)?.offerAndSalesProcess?.offerTerms;
+  const n = await tx.get(client, "intake", client);
+  if (!terms) return undefined;
+  const entered = JSON.stringify([terms, n.ok ? n.record.notesData : ""]);
+  const ends = (entered.match(ISO) ?? []).filter((d) => d >= today).sort();
+  return { termsShown: true, ...(ends[0] ? { endsOn: ends[0] } : {}) };
+}
+
+/** What the public reads of a copy deliverable or a calendar: the
+ * hooks, messages, headlines, bodies and call-to-action lines. */
+function pieceWords(artifact: string, body: any): string[] {
+  if (artifact === "content-calendar") {
+    return strings((body.postMessage ?? []).map((m: any) =>
+      [m.hook, m.message, m.callToAction?.action]));
+  }
+  return strings((body.assets ?? []).map((a: any) => [
+    a.headline?.map((w: any) => [w.words, w.gloss]),
+    a.body?.map((w: any) => [w.words, w.gloss]),
+    a.callToAction?.label, a.formText, a.titleAndDescription]));
+}
+
+/** The refusal for a copy or calendar piece that reads as an offer the
+ * client has not entered with its terms and end date (4ba). */
+async function offersHeld(env: MarketingToolEnv, tx: MarketingStoreOps,
+  artifact: string, body: unknown): Promise<string | null> {
+  if (!OFFER_PIECES.includes(artifact)) return null;
+  const day = await env.ports.clock.localDate();
+  if (!day.ok) return `the offers gate cannot read the date: ${day.message}`;
+  const texts = pieceWords(artifact, body);
+  if (texts.length === 0) return null;
+  const offer = await offerOf(tx, env.run.client, day.date);
+  for (const text of texts) {
+    const hold = marketingOffersHold({ text, today: day.date,
+      ...(offer ? { offer } : {}) });
+    if (hold !== null) return `the piece "${text.slice(0, 60)}" reads as `
+      + `an offer the client has not entered: ${hold} Take the offer, `
+      + "its terms and its end date from the client; make up none";
+  }
+  return null;
+}
+
 /** The refusal for a recommendation that is not ready, or null. */
 export async function marketingRecommendCheck(env: MarketingToolEnv,
   tx: MarketingStoreOps, i: MarketingArtifactSubmitInput) {
   const artifact = i.document.envelope.artifact;
   const named = marketingNamesCheck(artifact, i.document.body);
   if (named) return marketingToolNo("not-ready", named);
+  const offered = await offersHeld(env, tx, artifact, i.document.body);
+  if (offered) return marketingToolNo("not-ready", offered);
   if (!CLIENT_SEES.includes(artifact)
     && !artifact.startsWith("assessment-")) return null;
   const body = i.document.body as Body;
