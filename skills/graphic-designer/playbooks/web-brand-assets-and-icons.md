@@ -13,7 +13,9 @@ the share image. The hero and section pictures are
 
 ## Inputs
 
-`brand-guidelines` and the `arabic-brand-sheet`, the logo files from the
+The order file (`org/order-file.json`: read it first, note its version
+in the record), `brand-guidelines` and the `arabic-brand-sheet`, the
+logo files from the
 `logo-designer` (look first in the client's intake folder; list what is
 missing and ask for it, never redraw), the `website-concept`, and the Web
 Developer's list of slots (head tags, manifest, header, footer, share

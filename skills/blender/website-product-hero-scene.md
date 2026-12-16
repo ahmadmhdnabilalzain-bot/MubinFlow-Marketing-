@@ -16,7 +16,8 @@ the flow is in [website order](../industry-playbooks/website-order.md).
 
 ## Inputs
 
-The `website-concept` and the chosen concept picture, the business
+The order file (`org/order-file.json`, read first), the `website-concept`
+and the chosen concept picture, the business
 read, the real product's measurements or file, the page's slots (a wide
 and a tall hero, the text side per language), the brand colours.
 

@@ -14,10 +14,11 @@ what a page needs on top. The flow is in
 
 ## Inputs
 
-The `website-concept` (the chosen picture), the business read, the
-`website-copy` (headline and button words, both languages), the brand
-sheet, the Blender scene and its passes, the Web Developer's hero slot:
-widths shown, `sizes`, byte budget.
+The order file (`org/order-file.json`: read it before work, note its
+version in the record), the `website-concept` (the chosen picture), the
+business read, the `website-copy` (headline and button words, both
+languages), the brand sheet, the Blender scene and its passes, and the
+Web Developer's hero slot: widths shown, `sizes`, byte budget.
 
 ## Steps
 

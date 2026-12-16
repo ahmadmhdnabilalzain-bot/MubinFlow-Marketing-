@@ -49,3 +49,27 @@ Named no launch date. Used the playbook step 10 form for the note.
 `checklists/signoff-website-launch.md`: marks (ticked, failed,
 UNKNOWN), a pre-gate, sample sizes, rows 13 and 14.
 `playbooks/website-launch-signoff.md`: step 0, the pre-gate.
+
+## Round 2: re-run with the real flow (order file, website-order.md)
+
+Prompt files added: skills/industry-playbooks/website-order.md,
+org/order-file.json, org/step-record.json, org/artifacts.json.
+
+Result: decline at the pre-gate (no site, no `qa-report`, no records);
+14 rows all UNKNOWN or failed (3 and 13 failed on seen evidence: the
+copy review says the reader panel was not run; no qa-report exists);
+named the project manager as preparer and the operations manager as
+first signer; no date invented.
+
+Did the playbook carry it now? Pre-gate: yes. Rows 5, 6, 11, 14: yes.
+Rows 1, 2, 3, 4, 7, 8, 9, 10, 12, 13: partly or no. Fixed in the
+checklist: quote and step costs, the named Arabic tools, a new site
+with no old addresses, test inbox and test data, owners register
+without passwords, decline wording and verdict, preload decision
+recorded.
+
+Open (not in the pack): where step-record and order-file instances
+live (the client and job folder design, LEDGER 4ki); a quote or running
+total field in `org/step-record.json`; what the reader panel is and who
+convenes it; how the lead's checkout reads the site-v3 branch; who plays
+the client when the company is its own client.

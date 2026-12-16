@@ -44,8 +44,10 @@ shoot it, and how to keep a model's reading honest. The flow is in
    higher rate on the clip only (the clip start and end are settable);
    for a static scan one frame a second is enough. About 100 tokens a
    second of film at the default resolution is the cost to quote [S40902].
-4. Ask in two passes. First blind: "what is this page, for whom, what
-   do I do next", from the film alone. Then with the brief and the
+4. Read the order file (`org/order-file.json`) first and note its
+   version in the record. Ask in two passes. First blind: "what is this
+   page, for whom, what do I do next", from the film alone. Then with the
+   brief and the
    `website-concept`: the lines of the sheet it can judge (concept,
    craft, motion, type, detail, Arabic, mobile), each with a time in
    `MM:SS` and the words it read off the screen [S40902]. A finding

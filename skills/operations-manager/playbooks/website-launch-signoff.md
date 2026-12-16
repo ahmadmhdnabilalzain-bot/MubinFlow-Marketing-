@@ -4,10 +4,11 @@ Verified: 2026-12-16
 
 ## Trigger
 
-The web developer submits a finished site (not a single landing page)
-with its `qa-report`; the step records of the website order are
-complete; the client has not yet released it. You sign off first
-(`website-launch`); the client's approval follows and is the release
+The project manager prepares `website-launch` for a finished site (not
+a single landing page) with its `qa-report`; the step records of the
+website order are complete; the client has not yet released it. You
+sign off first (`website-launch`); the client's approval follows and is
+the release
 (`LEDGER.md` 4a). The flow and the record are in
 [website order](../../industry-playbooks/website-order.md). One landing
 page uses the [landing-page checklist](../checklists/signoff-landing-page.md);
@@ -28,7 +29,8 @@ exists.
    say which step is current and what is missing. If the step flow is
    not yet defined for the order, say so; do not invent it.
 1. Read the record before the site. Every step has a producer, its
-   reviewers' verdicts and a sign-off; no step is `held`; the rounds,
+   reviewers' verdicts and a sign-off, each record naming the order file
+   version it read; no blocking point is open;  no step is `held`; the rounds,
    time and cost sit beside the quote. A missing record is a decline:
    what is not recorded cannot be seen or improved. Done when the
    [launch checklist](../checklists/signoff-website-launch.md) rows
