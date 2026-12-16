@@ -59,5 +59,10 @@ export interface MarketingMedia {
   R<{ estimate: MarketingUsdMicros }>;
   /** Makes the call: the file and what it actually cost. */
   generate(client: string, request: MarketingMediaRequest):
-  R<{ result: string; actualCost: MarketingUsdMicros }>;
+  R<{
+    result: string; actualCost: MarketingUsdMicros;
+    /** Every picture of a call that made several, in order, one ref
+     * each with its mime type; `result` is the first. Absent for one. */
+    pictures?: { ref: string; mime: string }[];
+  }>;
 }

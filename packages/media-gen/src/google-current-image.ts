@@ -54,7 +54,7 @@ const LONG_MS = 300_000;
 
 /** What `generate` returns for a call of several pictures: the usual
  * `made` (the first picture) and every picture, in order. */
-export type Nb3Made = Made & { images?: Nb3Image[] };
+export type Nb3Made = Made;
 
 /** The request body, as the page shows it. */
 export function nb3Body(o: Nb3Options): object {

@@ -149,9 +149,16 @@ export type CallContext = {
 /** How the cost of a call was found. */
 export type CostBasis = "usage" | "by table" | "quote";
 
+/** One picture of an answer of several, with its mime type. */
+export type MadeImage = { bytes: Uint8Array; mime: string;
+  extension: string };
+
 /** What a provider made, before it is stored. */
 export type Made = {
   bytes: Uint8Array; extension: string; model: string;
+  /** Every picture, in the provider's order, when a call made more
+   * than one (layer 0 first for a layer split). `bytes` is the first. */
+  images?: MadeImage[];
   cost: number; costBasis: CostBasis;
   /** A mark the provider says it embeds, as the provider states it. */
   mark?: string;
