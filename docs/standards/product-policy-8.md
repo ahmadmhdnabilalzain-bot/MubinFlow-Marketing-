@@ -197,14 +197,14 @@ Needs: assessment-website, client-brief, marketing-strategy.
 
 #### `website-concept`
 Service: website. Cadence: once.
-Client approval: none. Release: no.
-Screen: none.
+Client approval: always. Release: yes, by person.
+Screen: queue, with the action it feeds.
 Needs: website-brief, brand-guidelines, creative-direction.
 
 #### `website-copy`
 Service: website. Cadence: once.
-Client approval: none. Release: no.
-Screen: none.
+Client approval: always. Release: yes, by person.
+Screen: queue, with the action it feeds.
 Needs: website-concept, arabic-brand-sheet.
 
 #### `website-visuals`

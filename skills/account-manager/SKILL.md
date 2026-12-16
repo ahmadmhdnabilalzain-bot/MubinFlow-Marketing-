@@ -247,3 +247,4 @@ Checklists, context:
 - [Crisis desk, capacity, workspace](library/m11/index.md): read for a
   crisis clock, a date promise, a client space, report or scope choice.
 - [Sources](sources.md): read to check where a fact comes from.
+- Website: [t](templates/website-brief.md) [e](examples/najma-website-brief.md)

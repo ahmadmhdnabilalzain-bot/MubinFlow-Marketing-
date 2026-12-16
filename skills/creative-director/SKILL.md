@@ -223,9 +223,9 @@ Templates, examples, checklists:
 - [Rimal guidelines](examples/rimal-brand-guidelines.md): bilingual system.
 - [Daleel decision](examples/daleel-review-decision.md): a decline.
 - [Rimal decision](examples/rimal-review-decision.md): scored sign-off.
-- [Wadi Home crisis](examples/wadi-home-crisis.md): a day of clock and
-  statement.
+- [Wadi Home crisis](examples/wadi-home-crisis.md): a day of clock.
 - [Tharwa brief](examples/tharwa-creative-brief.md): a B2B brief.
+- [t](templates/website-concept.md) [e](examples/qahwa-hadi-website-concept.md)
 - [Pre-handoff](checklists/pre-handoff.md): read before sending an artifact.
 - [Sign-off](checklists/signoff-review.md): read before approving work;
   [sign assessments](checklists/sign-assessments.md) before signing.

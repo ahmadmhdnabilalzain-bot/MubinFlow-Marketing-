@@ -819,8 +819,9 @@ export const MARKETING_LIFECYCLE = {
       { artifact: "creative-direction", status: "signed-off" },
     ],
     cadence: "once",
-    clientApproval: "none",
-    release: false,
+    clientApproval: "always",
+    release: true,
+    releasedBy: "person",
     feeds: ["website-copy", "website-visuals"],
   },
   "website-copy": {
@@ -830,8 +831,9 @@ export const MARKETING_LIFECYCLE = {
       { artifact: "arabic-brand-sheet", status: "signed-off" },
     ],
     cadence: "once",
-    clientApproval: "none",
-    release: false,
+    clientApproval: "always",
+    release: true,
+    releasedBy: "person",
     feeds: ["website-build"],
   },
   "website-visuals": {

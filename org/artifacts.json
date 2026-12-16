@@ -913,6 +913,7 @@
       "inProduct": true,
       "producer": "web-developer",
       "consumers": [
+        "project-manager",
         "ppc-specialist",
         "cro-specialist",
         "marketing-analyst",
@@ -991,7 +992,8 @@
         "seo-specialist"
       ],
       "reviewers": [
-        "creative-director"
+        "creative-director",
+        "quality-reviewer"
       ],
       "signOff": "creative-director"
     },
@@ -1002,6 +1004,7 @@
       "inProduct": true,
       "producer": "web-developer",
       "consumers": [
+        "project-manager",
         "seo-specialist",
         "cro-specialist",
         "ppc-specialist",

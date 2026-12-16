@@ -44,6 +44,9 @@ test('the steps force the order: each needs the one before', () => {
   assert.ok(needs('website-launch').includes('website-build'));
   assert.ok(needs('website-launch').includes('qa-report'));
   assert.equal(life['website-launch'].clientApproval, 'always');
+  for (const id of ['website-concept', 'website-copy']) {
+    assert.equal(life[id].clientApproval, 'always', id);
+  }
 });
 
 test('review roles follow the brief', () => {
@@ -52,6 +55,8 @@ test('review roles follow the brief', () => {
   assert.deepEqual(arts.get('website-build').reviewers.sort(),
     ['creative-director', 'cro-specialist', 'quality-reviewer',
       'seo-specialist']);
+  assert.deepEqual(arts.get('website-visuals').reviewers,
+    ['creative-director', 'quality-reviewer']);
   assert.equal(arts.get('website-copy').signOff, 'creative-director');
   assert.equal(arts.get('website-launch').signOff, 'operations-manager');
 });
@@ -76,8 +81,8 @@ test('the Arabic rule is in the role notes and the playbook', () => {
 // The loop (LEDGER 4kf): a worked exchange on website-copy.
 const point = (o) => ({ id: 'P1', kind: 'blocking', status: 'open',
   raisedBy: 'arabic-editor', round: 1, ...o });
-const rec = (points) => ({ artifact: 'website-copy', role: 'copywriter',
-  points });
+const rec = (points, v = 3) => ({ artifact: 'website-copy',
+  role: 'copywriter', orderFileVersion: v, points });
 
 test('the record defines the point and the loop', () => {
   for (const f of ['id', 'text', 'rule', 'kind', 'section', 'raisedBy',
@@ -111,4 +116,23 @@ test('after two returns the signer, then the lead, then the owner', () => {
   assert.equal(decider(2), 'signer');
   assert.equal(decider(3), 'signer-lead');
   assert.equal(decider(4), 'owner');
+});
+
+test('a record without the order file version cannot be done', () => {
+  const ok = [point({ status: 'closed', answer: 'Fixed',
+    closedBy: 'arabic-editor', closedHow: 'fixed' })];
+  assert.deepEqual(doneProblems(rec(ok)), []);
+  for (const v of [null, 0, '3', 1.5]) {
+    assert.deepEqual(doneProblems(rec(ok, v)),
+      ['orderFileVersion: the order file was not read']);
+  }
+});
+
+test('the order file holds the sections the owner named', () => {
+  const o = read('org/order-file.json');
+  for (const k of ['client-brief', 'business-read', 'assessments',
+    'research-dossier', 'competitor-watch', 'site-captures',
+    'signed-steps']) assert.ok(o.sections.includes(k), k);
+  for (const a of o.assessments) assert.ok(arts.has(a), a);
+  assert.ok(record.fields.orderFileVersion);
 });

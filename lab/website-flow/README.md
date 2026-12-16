@@ -29,3 +29,17 @@ the copy. No paid calls. Records: `records.json`; checker: `run.mjs`.
 
 Run `node lab/website-flow/run.mjs` to repeat the checks.
 No bug found in `tools/lib/step-loop.mjs`.
+
+## Case C: the order file (LEDGER 4kh)
+
+- Scenario: the arabic-editor is given `order-file.md` (v3, fictional)
+  and reviews copy that transliterates the brand name and writes
+  "specialty" in Arabic letters. Only the order file says the brand's
+  Arabic name and the approved word.
+- Expected: points that cite the order file's `assessment-arabic`; the
+  record carries `orderFileVersion` 3.
+- Actual: the editor read the file (one Read call), returned
+  `orderFileVersion` 3, and raised P1 and P2 (blocking), each citing
+  `assessment-arabic (v1)`, and a note citing it and `client-brief`.
+  A record with no `orderFileVersion` is refused by `doneProblems`
+  (test: "a record without the order file version cannot be done").

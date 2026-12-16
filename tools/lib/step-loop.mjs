@@ -1,10 +1,14 @@
 // The review loop of a website step (LEDGER 4kf): a step is done only
-// when every blocking point is closed by a reviewer, with an answer.
+// when every blocking point is closed by a reviewer, with an answer,
+// and its record names the order file version it read (LEDGER 4kh).
 const list = (v) => (Array.isArray(v) ? v : []);
 
 /** Why a step record cannot be marked done; empty when it can. */
 export function doneProblems(rec) {
   const out = [];
+  if (!Number.isInteger(rec.orderFileVersion) || rec.orderFileVersion < 1) {
+    out.push('orderFileVersion: the order file was not read');
+  }
   const ids = new Set();
   for (const p of list(rec.points)) {
     const at = `point ${p.id}`;

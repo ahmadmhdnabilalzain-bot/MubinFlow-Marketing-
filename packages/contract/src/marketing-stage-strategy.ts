@@ -45,6 +45,12 @@ import {
 // content-pillars, measurement-plan, budget-allocation,
 // arabic-brand-sheet.
 /** Artifact id -> its entry (schema, sections, header) for this stage. */
+import {
+  MARKETING_WEBSITE_BRIEF_HEADER,
+  MARKETING_WEBSITE_BRIEF_SECTIONS,
+  MarketingWebsiteBrief,
+} from "./marketing-art-website-brief";
+
 export const MARKETING_STAGE_STRATEGY = {
   "arabic-brand-sheet": {
     schema: MarketingArabicBrandSheet,
@@ -85,5 +91,10 @@ export const MARKETING_STAGE_STRATEGY = {
     schema: MarketingStrategy,
     sections: MARKETING_STRATEGY_SECTIONS,
     header: [],
+  },
+  "website-brief": {
+    schema: MarketingWebsiteBrief,
+    sections: MARKETING_WEBSITE_BRIEF_SECTIONS,
+    header: MARKETING_WEBSITE_BRIEF_HEADER,
   },
 } as const satisfies Partial<Record<MarketingArtifactId, MarketingEntry>>;

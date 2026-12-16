@@ -840,14 +840,14 @@ For every task:
   - stage production; cadence once
   - reviewed by: `arabic-editor`, `gulf-reader`
   - signed off by: `creative-director`
-  - client approval: none
+  - client approval: always
   - needs first: `website-concept` (signed-off); `arabic-brand-sheet`
     (signed-off)
   - hands off to: `web-developer`, `seo-specialist`, `cro-specialist`,
     `graphic-designer` (one Hand-off row for each, and no other; the signer and
     reviewers are reached by the sign-off route, not a Hand-off row)
   - feeds: `website-build`
-  - released: no, this kind of document is never released
+  - released: yes, a person releases this kind of document
 
 ### What else you handle
 

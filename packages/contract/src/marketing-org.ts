@@ -1262,6 +1262,7 @@ export const MARKETING_ARTIFACTS = [
     producer: "web-developer",
     inProduct: true,
     consumers: [
+      "project-manager",
       "ppc-specialist",
       "cro-specialist",
       "marketing-analyst",
@@ -1329,7 +1330,7 @@ export const MARKETING_ARTIFACTS = [
     producer: "generation-specialist",
     inProduct: true,
     consumers: ["web-developer", "graphic-designer", "seo-specialist"],
-    reviewers: ["creative-director"],
+    reviewers: ["creative-director", "quality-reviewer"],
     signOff: "creative-director",
     approval: null,
   },
@@ -1340,6 +1341,7 @@ export const MARKETING_ARTIFACTS = [
     producer: "web-developer",
     inProduct: true,
     consumers: [
+      "project-manager",
       "seo-specialist",
       "cro-specialist",
       "ppc-specialist",

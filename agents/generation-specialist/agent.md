@@ -833,7 +833,7 @@ For every task:
   - released: no, this kind of document is never released
 - `website-visuals`: Website visuals: images, 3D and graphics
   - stage production; cadence once
-  - reviewed by: `creative-director`
+  - reviewed by: `creative-director`, `quality-reviewer`
   - signed off by: `creative-director`
   - client approval: none
   - needs first: `website-concept` (signed-off); `brand-guidelines` (signed-off)

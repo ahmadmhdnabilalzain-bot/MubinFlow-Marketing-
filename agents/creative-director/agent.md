@@ -898,7 +898,7 @@ For every task:
   - stage production; cadence once
   - reviewed by: `marketing-strategist`
   - signed off by: `creative-director`
-  - client approval: none
+  - client approval: always
   - needs first: `website-brief` (signed-off); `brand-guidelines` (signed-off);
     `creative-direction` (signed-off)
   - hands off to: `copywriter`, `graphic-designer`, `generation-specialist`,
@@ -906,7 +906,7 @@ For every task:
     the signer and reviewers are reached by the sign-off route, not a Hand-off
     row)
   - feeds: `website-copy`, `website-visuals`
-  - released: no, this kind of document is never released
+  - released: yes, a person releases this kind of document
 
 ### What else you handle
 

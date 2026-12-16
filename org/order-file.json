@@ -1,0 +1,36 @@
+{
+  "note": [
+    "The order file (LEDGER 4kh): one shared file per order that every",
+    "agent reads before work. Assembled at intake, it grows as steps",
+    "sign off. It is not a catalogue artifact: it holds links to them."
+  ],
+  "flow": "website",
+  "version": "integer from 1; +1 each time a section is added or a step",
+  "sections": [
+    "client-brief",
+    "business-read",
+    "assessments",
+    "research-dossier",
+    "competitor-watch",
+    "site-captures",
+    "signed-steps"
+  ],
+  "assessments": [
+    "assessment-website",
+    "assessment-copy",
+    "assessment-design",
+    "assessment-arabic"
+  ],
+  "at-intake": [
+    "client-brief",
+    "business-read",
+    "assessments",
+    "research-dossier",
+    "competitor-watch",
+    "site-captures"
+  ],
+  "grows-with": "signed-steps",
+  "captures": "node --import tsx tools/capture.mjs <url> --out <dir>",
+  "readBy": "every producer and every reviewer, before work",
+  "recordedAs": "orderFileVersion in each step record"
+}

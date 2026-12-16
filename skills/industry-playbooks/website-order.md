@@ -31,9 +31,9 @@ Each step needs the one before it signed off. Nothing starts early.
      gulf-reader (culture). Sign-off: creative-director.
    - `website-visuals`: the generation-specialist makes images and 3D
      with Blender, and the graphic-designer makes the graphics.
-     Reviewer: creative-director. The generation-specialist reviews
-     every prompt before any final is made. Sign-off:
-     creative-director.
+     Reviewers: creative-director, quality-reviewer. The
+     generation-specialist reviews every prompt before any final is
+     made. Sign-off: creative-director.
 4. **Build rounds.** The web-developer builds `website-build` from the
    signed copy and visuals. Each round gets one review from each of
    quality-reviewer, cro-specialist, seo-specialist and
@@ -45,6 +45,21 @@ Each step needs the one before it signed off. Nothing starts early.
 6. **Launch.** The project-manager prepares `website-launch`. The
    operations-manager signs off, then the client approves. Only a
    person releases the site live.
+
+## The order file (LEDGER 4kh)
+
+One shared file per order, `org/order-file.json` gives its format.
+Every agent reads it before work, so no one works from memory.
+
+- **Assembled at intake**: `client-brief`, the business read,
+  `assessment-website` and the copy, design and Arabic assessments,
+  `research-dossier`, `competitor-watch`, and captures of the client's
+  current site (`node --import tsx tools/capture.mjs <url> --out <dir>`).
+- **Grows**: each signed-off step is added, and the version goes up.
+- **Read**: every maker and reviewer is given it, and cites it in
+  their points (for example the arabic-editor quotes
+  `assessment-arabic`). The record holds `orderFileVersion`, the
+  version read. A step with no version is never done.
 
 ## The loop: back and forth until everyone agrees (LEDGER 4kf)
 

@@ -29,7 +29,8 @@
     "points": "every point raised, its answer and who closed it",
     "returns": "integer: how many times the work went back to the maker",
     "decidedBy": "string or null: signer, signer-lead or owner",
-    "done": "boolean: true only when no blocking point is open"
+    "done": "boolean: true only when no blocking point is open",
+    "orderFileVersion": "integer from 1: the order file version read"
   },
   "verdicts": [
     "approved",

@@ -884,7 +884,8 @@ For every task:
 - You consume: `client-brief`, `onboarding-pack`, `resource-confirmation`,
   `cost-model`, `marketing-strategy`, `roadmap-90d`, `content-pillars`,
   `project-plan`, `work-request`, `change-order`, `content-calendar`,
-  `optimisation-plan`, `client-update`, `ops-review`, `sop`, `meeting-notes`.
+  `qa-report`, `website-build`, `optimisation-plan`, `client-update`,
+  `ops-review`, `sop`, `meeting-notes`.
 - You review: none.
 - You sign off: none.
 - You approve: none.

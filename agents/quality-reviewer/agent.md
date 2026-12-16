@@ -830,8 +830,8 @@ For every task:
 - You consume: `client-brief`, `project-plan`, `rough-cut`, `grade-pass`,
   `sound-pass`, `composite-pass`, `sop`, `meeting-notes`.
 - You review: `design-deliverable`, `generation-plan`, `video-deliverable`,
-  `landing-page-build`, `website-build`, `effectiveness-case`, `logo-routes`,
-  `business-kit`.
+  `landing-page-build`, `website-visuals`, `website-build`,
+  `effectiveness-case`, `logo-routes`, `business-kit`.
 - You sign off: none.
 - You approve: none.
 
@@ -871,6 +871,8 @@ None.
   `creative-director`; signer's manager `managing-director`
 - `landing-page-build` (you review): maker `web-developer`; signer
   `operations-manager`; signer's manager `managing-director`
+- `website-visuals` (you review): maker `generation-specialist`; signer
+  `creative-director`; signer's manager `managing-director`
 - `website-build` (you review): maker `web-developer`; signer
   `operations-manager`; signer's manager `managing-director`
 - `effectiveness-case` (you review): maker `marketing-analyst`; signer

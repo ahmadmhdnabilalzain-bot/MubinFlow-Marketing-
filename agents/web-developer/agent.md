@@ -845,10 +845,10 @@ For every task:
   - needs first: `landing-page-build` (draft); `measurement-plan` (signed-off)
   - needs first when the page is a campaign landing page: `landing-page-spec`
     (signed-off)
-  - hands off to: `ppc-specialist`, `cro-specialist`, `marketing-analyst`,
-    `seo-specialist`, `performance-lead` (one Hand-off row for each, and no
-    other; the signer and reviewers are reached by the sign-off route, not a
-    Hand-off row)
+  - hands off to: `project-manager`, `ppc-specialist`, `cro-specialist`,
+    `marketing-analyst`, `seo-specialist`, `performance-lead` (one Hand-off row
+    for each, and no other; the signer and reviewers are reached by the sign-off
+    route, not a Hand-off row)
   - feeds: none
   - released: no, this kind of document is never released
 - `website-build`: Built website, one record per build round
@@ -859,10 +859,10 @@ For every task:
   - client approval: none
   - needs first: `website-copy` (signed-off); `website-visuals` (signed-off);
     `measurement-plan` (signed-off)
-  - hands off to: `seo-specialist`, `cro-specialist`, `ppc-specialist`,
-    `marketing-analyst`, `performance-lead` (one Hand-off row for each, and no
-    other; the signer and reviewers are reached by the sign-off route, not a
-    Hand-off row)
+  - hands off to: `project-manager`, `seo-specialist`, `cro-specialist`,
+    `ppc-specialist`, `marketing-analyst`, `performance-lead` (one Hand-off row
+    for each, and no other; the signer and reviewers are reached by the sign-off
+    route, not a Hand-off row)
   - feeds: `website-launch`
   - released: no, this kind of document is never released
 
