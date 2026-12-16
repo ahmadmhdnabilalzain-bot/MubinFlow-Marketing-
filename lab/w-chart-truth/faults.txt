@@ -12,6 +12,15 @@ PROBLEM step council: requirement council-mix: tools/lib/order-wiring.mjs counci
 PROBLEM step concepts: requirement concepts-time: tools/lib/order-wiring.mjs councilProblems: test file tools/order-wiring.test.mjs is missing
 -- removed:
 flow map is current
+== fault 5: a graph element: unexport chosenProblems (premium loop)
+PROBLEM docs/flow-map/flow.json differs from what the code gives: run node tools/flow-map.mjs
+PROBLEM graph premium: requirement pictures-loop: tools/lib/step-loop.mjs chosenProblems: tools/lib/step-loop.mjs does not export chosenProblems
+PROBLEM graph premium to pictures: requirement pictures-loop: tools/lib/step-loop.mjs chosenProblems: tools/lib/step-loop.mjs does not export chosenProblems
+PROBLEM graph premium to shortlist: requirement pictures-loop: tools/lib/step-loop.mjs chosenProblems: tools/lib/step-loop.mjs does not export chosenProblems
+-- removed:
+flow map is current
+== fault 6: a function nothing calls (unwired) is a gap, not proof
+11
 == fault 3: edit flow.json by hand
 PROBLEM docs/flow-map/flow.json differs from what the code gives: run node tools/flow-map.mjs
 -- regenerated:

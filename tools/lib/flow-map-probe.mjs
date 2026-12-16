@@ -24,18 +24,92 @@ export function exportsName(text, name) {
   return decl.test(text) || list.test(text);
 }
 
+const SKIP = new Set(['node_modules', 'tests', 'dist', '.next', 'lab']);
+const cache = new Map();
+
+/** The source files of the flow: tools, packages and apps, no tests. */
+function sources(root) {
+  if (cache.has(root)) return cache.get(root);
+  const out = [];
+  const walk = (dir) => {
+    if (!fs.existsSync(dir)) return;
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      const f = path.join(dir, e.name);
+      if (e.isDirectory()) { if (!SKIP.has(e.name)) walk(f); continue; }
+      if (/\.(ts|tsx|mjs)$/.test(e.name) && !/\.test\./.test(e.name)
+        && !/^flow-(map|graph)/.test(e.name) && !e.name.endsWith('.d.ts')) {
+        out.push(path.relative(root, f));
+      }
+    }
+  };
+  for (const d of ['tools', 'packages', 'apps']) walk(path.join(root, d));
+  cache.set(root, out);
+  return out;
+}
+
+const NOT_CODE = /^\s*(import|export\s*(\*|type)?\s*[{*]|\/\/|\*|\/\*)/;
+const codeLines = (t) => t.split('\n').filter((l) => !NOT_CODE.test(l));
+
+/** The source files, apart from its own, that use a probe's export
+ * in code (not in an import, a re-export or a comment). */
+export const UNWIRED = 'no code of the flow calls it, only tests';
+export const isUnwired = (why) => why.endsWith(UNWIRED);
+
+export function usedBy(root, p) {
+  const w = new RegExp(`\\b${esc(p.fn)}\\b`);
+  const files = sources(root).filter((f) => !f.startsWith(
+    'tools/lib/flow-'));
+  const hit = (f) => codeLines(read(root, f) ?? '').filter((l) =>
+    w.test(l)).length;
+  const others = files.filter((f) => f !== p.file && hit(f) > 0);
+  if (others.length > 0 || hit(p.file) < 2) return others;
+  // used inside its own file: counts when another file imports it
+  const base = path.basename(p.file).replace(/\.[^.]+$/, '');
+  return files.filter((f) => f !== p.file
+    && (read(root, f) ?? '').includes(`/${base}`));
+}
+
 /** What a probe names, for words: the file and name or row key. */
 export function probeLabel(p) {
-  return p.row ? `row ${p.row} ${p.key} ${p.value}`
+  return p.catalogue ? `catalogue ${p.catalogue} ${p.key} ${p.value}`
+    : p.row ? `row ${p.row} ${p.key} ${p.value}`
     : p.pack ? `pack skills/${p.pack}` : `${p.file} ${p.fn}`;
+}
+
+const named = (t, n) => new RegExp(`\\b${esc(n)}\\b`).test(t);
+const called = (t, n) => new RegExp(`\\b${esc(n)}\\s*[(.]`).test(t);
+const importsName = (t, n) => new RegExp('import\\s[^;]*?\\b'
+  + `${esc(n)}\\b[^;]*?from`).test(t);
+
+/** Does this test text import the function (by name, or the file it
+ * lives in) and call it? */
+function usesFn(t, p) {
+  const base = path.basename(p.file).replace(/\.[^.]+$/, '');
+  const imported = importsName(t, p.fn) || t.includes(`/${base}`);
+  return imported && called(t, p.fn);
+}
+
+/** A test proves a function when it imports and calls it, itself or
+ * through one local helper file it imports (a kit). */
+function proves(root, p, t) {
+  if (usesFn(t, p)) return true;
+  const dir = path.dirname(p.test);
+  const kits = [...t.matchAll(/from\s+["'](\.[^"']+)["']/g)].map((m) => m[1]);
+  return kits.some((k) => ['', '.ts', '.mjs', '.js'].some((ext) => {
+    const f = path.join(dir, k + ext);
+    const kt = read(root, f);
+    return kt !== null && kt !== t && usesFn(kt, p);
+  }));
 }
 
 function testProblems(root, p, needle) {
   if (!p.test) return [`${probeLabel(p)}: names no test file`];
   const t = read(root, p.test);
   if (t === null) return [`${probeLabel(p)}: test file ${p.test} is missing`];
-  if (!t.includes(needle)) return [`${probeLabel(p)}: test file ${p.test} `
-    + `does not name ${needle}`];
+  if (p.fn ? !proves(root, p, t) : !t.includes(needle)) {
+    return [`${probeLabel(p)}: test file ${p.test} does not import and `
+      + `call ${needle}`];
+  }
   return [];
 }
 
@@ -49,9 +123,14 @@ function rowProblems(p, life) {
 
 /** Why a probe fails: [] when the code it names exists and a test
  * file names it. `life` is the lifecycle rows by artifact id. */
-export function probeProblems(root, p, life) {
+export function probeProblems(root, p, life, cat) {
+  if (p.catalogue) return [...(cat?.get(p.catalogue)?.[p.key] === p.value
+    ? [] : [`${probeLabel(p)}: the catalogue does not hold it`]),
+  ...[`'${p.catalogue}'`, p.key, p.value].flatMap((n) =>
+    testProblems(root, p, n))];
   if (p.row) return [...rowProblems(p, life),
-    ...testProblems(root, p, p.value)];
+    ...[`'${p.row}'`, p.key, p.value].flatMap((n) =>
+      testProblems(root, p, n))];
   if (p.pack) {
     const dir = path.join(root, 'skills', p.pack);
     return [...(fs.existsSync(dir) ? [] : [`${probeLabel(p)}: not built`]),
@@ -61,16 +140,18 @@ export function probeProblems(root, p, life) {
   if (text === null) return [`${probeLabel(p)}: file ${p.file} is missing`];
   const out = exportsName(text, p.fn) ? []
     : [`${probeLabel(p)}: ${p.file} does not export ${p.fn}`];
-  return [...out, ...testProblems(root, p, p.fn)];
+  const wired = usedBy(root, p).length > 0 ? []
+    : [`${probeLabel(p)}: ${UNWIRED}`];
+  return [...out, ...testProblems(root, p, p.fn), ...wired];
 }
 
 /** A requirement with its probes checked: proven only when it has
  * probes and none fails. The gap is the ledger wording, or the
  * failing probes. A soft requirement names code still being built
  * elsewhere: its failing probes are a gap, not a problem. */
-export function requirementInfo(root, r, life) {
+export function requirementInfo(root, r, life, cat) {
   const probes = (r.probes ?? []).map((p) => ({
-    ...p, label: probeLabel(p), problems: probeProblems(root, p, life) }));
+    ...p, label: probeLabel(p), problems: probeProblems(root, p, life, cat) }));
   const bad = probes.flatMap((p) => p.problems);
   const proven = probes.length > 0 && bad.length === 0;
   const out = { id: r.id, ledger: r.ledger, text: r.text, proven,

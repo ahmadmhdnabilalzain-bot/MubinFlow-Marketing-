@@ -11,6 +11,7 @@ import { loadLifecycle } from './lib/split.mjs';
 import { PICTURE_STEPS, PICTURE_APPROVER } from './lib/step-loop.mjs';
 import { STEPS, WEBSITE_GUIDE } from './lib/flow-map-spec.mjs';
 import { REQS } from './lib/flow-map-reqs.mjs';
+import { buildGraph } from './lib/flow-graph.mjs';
 import { requirementInfo } from './lib/flow-map-probe.mjs';
 import { roleInfo, agentHeader } from './lib/flow-map-roles.mjs';
 import { mapProblems, staleProblems } from './lib/flow-map-check.mjs';
@@ -97,7 +98,7 @@ function stepInfo(root, spec, i, ctx) {
   const artifacts = spec.artifacts.map((id) =>
     artifactInfo(id, ctx.arts, ctx.life));
   const requirements = (REQS[spec.id] ?? []).map((r) =>
-    requirementInfo(root, r, ctx.life));
+    requirementInfo(root, r, ctx.life, ctx.arts));
   const proven = requirements.filter((r) => r.proven).length;
   const agents = agentsOf(root, spec, artifacts);
   return { order: i + 1, id: spec.id, title: spec.title,
@@ -162,8 +163,9 @@ export function buildFlowMap(root = HERE) {
     roles[r] = roleInfo(root, r, cache);
   }
   return { flow: 'website', source: 'LEDGER 4lm, 4lo, 4lu, 4ln',
-    note: 'text over 56 characters is a list of lines',
-    steps, roles, packs: sorted(cache.packs),
+    note: 'text over 48 characters is a list of lines',
+    steps, graph: buildGraph(root, { steps, life: ctx.life,
+      arts: ctx.arts }), roles, packs: sorted(cache.packs),
     gaps: [...gapsOf(steps), ...packGaps(cache.packs),
       ...guideGaps(roles)] };
 }
@@ -171,15 +173,26 @@ export function buildFlowMap(root = HERE) {
 const sorted = (o) => Object.fromEntries(Object.entries(o)
   .sort(([a], [b]) => a.localeCompare(b)));
 
-/** Strings over 56 characters become lists of lines (80 at most). */
+/** Strings over 48 characters become lists of lines (80 at most). */
 function wrap(v) {
   if (Array.isArray(v)) return v.map(wrap);
   if (v && typeof v === 'object') {
     return Object.fromEntries(Object.entries(v).map(([k, x]) =>
       [k, wrap(x)]));
   }
-  if (typeof v !== 'string' || v.length <= 56) return v;
-  return v.match(/.{1,56}(\s|$)/g).map((l) => l.trim());
+  if (typeof v !== 'string' || v.length <= 48) return v;
+  const lines = [];
+  const words = v.split(/\s+/).flatMap((w) => (w.length <= 40 ? [w]
+    : w.match(/[^/]+\/?/g)));
+  for (const w of words) {
+    const cur = lines.at(-1);
+    if (cur !== undefined && cur.length + w.length + 1 <= 48
+      && !(cur.endsWith('/') && w.length > 40)) {
+      lines[lines.length - 1] = cur.endsWith('/') ? `${cur}${w}`
+        : `${cur} ${w}`;
+    } else lines.push(w);
+  }
+  return lines;
 }
 
 export const render = (m) => `${JSON.stringify(wrap(m), null, 2)}\n`;

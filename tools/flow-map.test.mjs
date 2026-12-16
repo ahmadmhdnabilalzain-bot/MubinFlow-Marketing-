@@ -116,3 +116,49 @@ test('a role without the shared website pack is marked, 4lp ' +
     assert.equal(marked, !r.websiteGuide, role);
   }
 });
+
+test('the graph has the split, loops and approvals of 4lx', () => {
+  const g = map.graph;
+  const ids = g.nodes.map((n) => n.id);
+  for (const id of ['site', 'logo', 'enough', 'premium', 'changes',
+    'council', 'pay', 'hosting', 'live']) assert.ok(ids.includes(id), id);
+  const kinds = new Set(g.edges.map((e) => e.kind));
+  for (const k of ['next', 'yes', 'no', 'loop', 'approval']) {
+    assert.ok(kinds.has(k), k);
+  }
+  assert.ok(g.edges.some((e) => e.from === 'site' && e.kind === 'no'
+    && e.to === 'logo'));
+  for (const by of ['client', 'creative-director', 'account-manager',
+    'operations-manager']) {
+    assert.ok(g.nodes.some((n) => n.kind === 'approval' && n.by === by),
+      by);
+  }
+});
+
+test('every node carries agents with a model, or an actor', () => {
+  for (const n of map.graph.nodes.filter((x) => x.kind !== 'end'
+    && x.kind !== 'approval')) {
+    assert.ok(n.agents.length + n.actors.length > 0, n.id);
+    for (const a of n.agents) assert.ok(a.model, `${n.id} ${a.role}`);
+  }
+});
+
+test('a node, split, loop or approval is red unless every proof holds', () => {
+  for (const el of [...map.graph.nodes, ...map.graph.edges]) {
+    const all = el.proof.every((p) => p.proven);
+    if (el.proof.length > 0) {
+      assert.equal(el.state === 'proven', all, el.id ?? el.from);
+    }
+  }
+  const logo = map.graph.nodes.find((n) => n.id === 'logo-job');
+  assert.notEqual(logo.state, 'proven');
+  assert.ok(map.graph.edges.filter((e) => e.kind === 'loop')
+    .every((e) => e.proof.length > 0));
+});
+
+test('a graph element whose probe fails is refused', () => {
+  const bad = clone(map);
+  const n = bad.graph.nodes.find((x) => x.id === 'enough');
+  n.proof[0].probes[0].problems = ['x does not export y'];
+  assert.match(mapProblems(bad).join('\n'), /graph enough: .*x does not/);
+});

@@ -10,51 +10,78 @@ import { exportsName, probeProblems, requirementInfo }
 import { flowMapProblems } from './flow-map.mjs';
 import { pageProblems, renderPage } from './flow-map-html.mjs';
 
-function tree(src, tst) {
+const CALLER = "import { gateProblems } from '../lib/a.mjs';\n"
+  + 'gateProblems();\n';
+
+function tree(src, tst, wired = true) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'probe-'));
   fs.mkdirSync(path.join(root, 'lib'));
+  fs.mkdirSync(path.join(root, 'tools'));
+  if (wired) fs.writeFileSync(path.join(root, 'tools/user.mjs'), CALLER);
   fs.writeFileSync(path.join(root, 'lib/a.mjs'), src);
   fs.writeFileSync(path.join(root, 'a.test.mjs'), tst);
   return root;
 }
 const probe = { file: 'lib/a.mjs', fn: 'gateProblems', test: 'a.test.mjs' };
 const GOOD = 'export function gateProblems() { return []; }\n';
+const USES = "import { gateProblems } from './lib/a.mjs';\n"
+  + 'gateProblems();\n';
 
 test('a probe on real code and a naming test stands', () => {
-  const root = tree(GOOD, "test('gateProblems refuses', () => {});");
+  const root = tree(GOOD, USES);
   assert.deepEqual(probeProblems(root, probe, {}), []);
 });
 
 test('planted: the export is deleted', () => {
-  const root = tree('function gateProblems() {}\n', 'gateProblems');
+  const root = tree('function gateProblems() {}\n', USES);
   assert.match(probeProblems(root, probe, {})[0], /does not export/);
 });
 
 test('planted: the test is renamed', () => {
-  const root = tree(GOOD, 'gateProblems');
+  const root = tree(GOOD, USES);
   fs.renameSync(path.join(root, 'a.test.mjs'), path.join(root, 'b.mjs'));
   assert.match(probeProblems(root, probe, {})[0], /test file .* missing/);
 });
 
 test('planted: the test no longer names the function', () => {
   const root = tree(GOOD, "test('other', () => {});");
-  assert.match(probeProblems(root, probe, {})[0], /does not name/);
+  assert.match(probeProblems(root, probe, {})[0], /does not import/);
+});
+
+test('planted: the test names it but never calls it', () => {
+  const root = tree(GOOD, "import { gateProblems } from './lib/a.mjs';\n"
+    + '// gateProblems is the gate\n');
+  assert.match(probeProblems(root, probe, {})[0], /does not import/);
+});
+
+test('a kit the test imports may do the calling', () => {
+  const root = tree(GOOD, "import { run } from './kit.mjs';\nrun();\n");
+  fs.writeFileSync(path.join(root, 'kit.mjs'), USES.replace('./lib',
+    './lib'));
+  assert.deepEqual(probeProblems(root, probe, {}), []);
 });
 
 test('planted: the file is missing', () => {
-  const root = tree(GOOD, 'gateProblems');
+  const root = tree(GOOD, USES);
   fs.rmSync(path.join(root, 'lib/a.mjs'));
   assert.match(probeProblems(root, probe, {})[0], /file .* is missing/);
 });
 
 test('a lifecycle row probe checks the row and the test', () => {
-  const root = tree(GOOD, 'final-approval');
+  const root = tree(GOOD, "life['r'].needsRecords final-approval");
   const p = { row: 'r', key: 'needsRecords', value: 'final-approval',
     test: 'a.test.mjs' };
   assert.deepEqual(probeProblems(root, p, { r: { needsRecords:
     ['final-approval'] } }), []);
   assert.match(probeProblems(root, p, { r: { needsRecords: [] } })[0],
     /does not hold it/);
+});
+
+test('built and tested but called by nothing is a gap, not a pass', () => {
+  const root = tree(GOOD, USES, false);
+  const [why] = probeProblems(root, probe, {});
+  assert.match(why, /no code of the flow calls it/);
+  assert.deepEqual(probeProblems(tree(GOOD, USES), probe, {}), []);
 });
 
 test('exports are found in lists, types and consts', () => {
@@ -86,7 +113,9 @@ test('the page is made from flow.json alone and is current', () => {
   const map = JSON.parse(fs.readFileSync('docs/flow-map/flow.json', 'utf8'));
   const html = renderPage(map).replace(/\s+/g, ' ');
   assert.ok(!/<script|https?:\/\//.test(html));
-  const esc = (t) => [].concat(t).join(' ').replace(/&/g, '&amp;')
+  const joined = (t) => [].concat(t).reduce((a, l) => (
+    a === '' || a.endsWith('/') ? a + l : `${a} ${l}`), '');
+  const esc = (t) => joined(t).replace(/&/g, '&amp;')
     .replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   for (const s of map.steps) assert.ok(html.includes(esc(s.title)), s.id);
   for (const g of map.gaps) assert.ok(html.includes(esc(g.gap)), g.step);

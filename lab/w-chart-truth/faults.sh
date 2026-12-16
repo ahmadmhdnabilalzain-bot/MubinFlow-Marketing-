@@ -21,6 +21,14 @@ mv tools/order-wiring.test.mjs tools/order-wiring.renamed.mjs
 chk 2
 mv tools/order-wiring.renamed.mjs tools/order-wiring.test.mjs
 echo "-- removed:"; chk
+echo "== fault 5: a graph element: unexport chosenProblems (premium loop)"
+cp tools/lib/step-loop.mjs /tmp/sl.bak
+sed -i 's/^export function chosenProblems/function chosenProblems/' \
+  tools/lib/step-loop.mjs
+node tools/flow-map.mjs --check 2>&1 | grep -E "graph|differs" | head -4
+cp /tmp/sl.bak tools/lib/step-loop.mjs; echo "-- removed:"; chk
+echo "== fault 6: a function nothing calls (unwired) is a gap, not proof"
+grep -c "marketingFinalApproval" docs/flow-map/flow.json
 echo "== fault 3: edit flow.json by hand"
 sed -i '0,/"intake"/s//"in-take"/' docs/flow-map/flow.json
 chk

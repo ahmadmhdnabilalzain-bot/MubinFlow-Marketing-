@@ -46,4 +46,30 @@ font-size:.88rem;margin:0 0 6px}
 .gaps{margin-top:32px;border:1px solid var(--bad);border-radius:8px;
 background:var(--badbg);padding:12px 16px}
 .gaps h2{margin:0 0 8px;font-size:1.05rem;color:var(--bad)}
+
+.chart{width:100%;height:auto;display:block;background:var(--card);
+border:1px solid var(--line);border-radius:8px;margin:0 0 24px}
+.chart text{font:12px system-ui,sans-serif;fill:var(--fg)}
+.chart .t{font-weight:600;font-size:13px}
+.chart .s{fill:var(--mute);font-size:11px}
+.chart .p{font-size:11px}
+.chart .p.ok,.chart .l.ok{fill:var(--ok)}
+.chart .p.bad,.chart .l.bad{fill:var(--bad);font-weight:600}
+.chart .l{font-size:11px}
+.chart .shape{fill:var(--card);stroke-width:2}
+.chart .shape.ok{stroke:var(--ok)}
+.chart .shape.bad{stroke:var(--bad);fill:var(--badbg)}
+.chart .pill.ok{fill:var(--okbg)}
+.chart .edge{fill:none;stroke-width:2}
+.chart .edge.ok{stroke:var(--mute)}
+.chart .edge.bad{stroke:var(--bad);stroke-dasharray:6 4}
+.chart .edge.loop{stroke-dasharray:2 4}
+.chart .edge.approval{stroke-dasharray:3 3}
+.chart .head.ok{fill:var(--mute)}
+.chart .head.bad{fill:var(--bad)}
+details{margin:0 0 8px;background:var(--card);border:1px solid var(--line);
+border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;font-weight:600}
+summary.bad{color:var(--bad)}
+.proofs h2,.steps h2{font-size:1.05rem;margin:24px 0 8px}
 `;

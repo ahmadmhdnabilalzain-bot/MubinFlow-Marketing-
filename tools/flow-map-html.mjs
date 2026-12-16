@@ -10,6 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CSS } from './lib/flow-map-css.mjs';
+import { chartSvg } from './lib/flow-graph-svg.mjs';
 
 const HERE = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..');
@@ -17,7 +18,8 @@ export const FLOW = 'docs/flow-map/flow.json';
 export const PAGE = 'docs/flow-map/index.html';
 
 /** flow.json breaks long text into lines; join them back. */
-const join = (v) => (Array.isArray(v) ? v.join(' ') : String(v ?? ''));
+const join = (v) => (Array.isArray(v) ? v.reduce((a, l) => (a === ''
+  || a.endsWith('/') ? a + l : `${a} ${l}`), '') : String(v ?? ''));
 const esc = (v) => join(v).replace(/&/g, '&amp;').replace(/</g, '&lt;')
   .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const short = (m) => (m ?? 'no model').replace(/^claude-/, '');
@@ -70,6 +72,34 @@ function gapList(map) {
     `(${map.gaps.length})</h2><ul>${items}</ul></section>`;
 }
 
+const probeLine = (p) => {
+  const [, file, name] = /^(.*) (\S+)$/.exec(join(p.label)) ?? [];
+  return `<code>${esc(file ?? join(p.label))}</code><br>` +
+    `<code>export: ${esc(name ?? '')}</code><br>` +
+    `<code>test: ${esc(p.test ?? '')}</code>`;
+};
+
+function proofItem(r) {
+  const probes = r.probes.map(probeLine).join('<br>');
+  return `<li class="${r.proven ? 'ok' : 'no'}">${esc(r.ledger ?? '')}: ` +
+    `${esc(r.text ?? r.id)}${r.proven ? '' : ` &mdash; ${esc(r.gap)}`}` +
+    `${probes ? `<br>${probes}` : ''}</li>`;
+}
+
+/** Per node, split, loop and approval: its proof, file:export:test. */
+function proofs(graph) {
+  const els = [...graph.nodes.map((n) => ({ name: n.label, kind: n.kind,
+    state: n.state, proof: n.proof })), ...graph.edges.filter((e) =>
+    e.proof.length > 0 && e.kind !== 'approval').map((e) => ({
+    name: `${e.from} to ${e.to}: ${e.label ?? e.kind}`, kind: e.kind,
+    state: e.state, proof: e.proof }))].filter((x) => x.proof.length);
+  return '<div class="proofs"><h2>Proof for each element</h2>' +
+    els.map((x) => `<details><summary class="${x.state === 'proven'
+      ? '' : 'bad'}">${esc(x.kind)}: ${esc(x.name)} &mdash; ` +
+      `${esc(x.state)}</summary><ul>${x.proof.map(proofItem).join('')}` +
+      '</ul></details>').join('') + '</div>';
+}
+
 /** One tag or sentence per line, no line over 80 characters. */
 function tidy(html) {
   return html.replace(/></g, '>\n<').split('\n').flatMap((l) => (l.length
@@ -80,6 +110,9 @@ function tidy(html) {
 /** The page for a flow map object. */
 export function renderPage(map) {
   const lanes = map.steps.map(lane).join(ARROW);
+  const g = map.graph;
+  const red = g.nodes.filter((n) => n.state !== 'proven').length
+    + g.edges.filter((x) => x.state !== 'proven').length;
   const proven = map.steps.filter((s) => s.status === 'proven').length;
   return tidy(`<!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8">
@@ -89,7 +122,12 @@ export function renderPage(map) {
 <p class="sub">${esc(map.source)}. ${proven} of ${map.steps.length} ` +
     `steps proven by code and tests. Generated from flow.json; ` +
     `nothing here is written by hand.</p>
-${lanes}
+<p class="key">Red and dashed: no proof (missing). Dotted back-arrows are
+loops; pills are approvals. ${red} elements are red.</p>
+${chartSvg(g)}
+${proofs(g)}
+<div class="steps"><h2>Steps, agents, hand-offs</h2>
+<details><summary>Show the 15 steps</summary>${lanes}</details></div>
 ${gapList(map)}
 </main></body></html>
 `) + '\n';

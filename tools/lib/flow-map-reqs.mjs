@@ -96,9 +96,13 @@ export const REQS = {
       fn(OW, 'councilProblems', OWT)] },
   ],
   pictures: [
-    { id: 'pictures-make', ledger: '4lm 5', text: 'the generation ' +
-      'specialist turns each concept into a picture and each call is ' +
-      'metered', probes: [fn('tools/lib/usage.mjs', 'gatedFetch',
+    { id: 'pictures-prompts', ledger: '4lm 5', text: 'the picture ' +
+      'plan the generation specialist writes is checked for prompts ' +
+      'and sizes', probes: [fn('tools/check-picture-plan.mjs',
+      'checkPlan', 'tools/check-picture-plan.test.mjs')] },
+    { id: 'pictures-make', ledger: '4lm 5', text: 'paid picture calls ' +
+      'go through the metered gateway: a job number and a step are ' +
+      'needed', probes: [fn('tools/lib/usage.mjs', 'gatedFetch',
       'tools/usage.test.mjs')] },
     { id: 'pictures-director', ledger: '4lo', text: 'the creative ' +
       'director shortlists; only the shortlist reaches the client',
@@ -136,7 +140,7 @@ export const REQS = {
     { id: 'details-agency', ledger: '4lm 7', text: 'the agency leads ' +
       'banners, buttons and details; the client is not asked',
     probes: [{ row: 'website-design', key: 'clientApproval',
-      value: 'none', test: 'tools/lifecycle-order.test.mjs' }] },
+      value: 'none', test: 'tools/flow-rows.test.mjs' }] },
   ],
   motion: [
     { id: 'motion-build', ledger: '4lm 6', text: 'motion is built only ' +
@@ -170,12 +174,15 @@ export const REQS = {
       'rounds are recorded by hand' },
   ],
   'live-deploy': [
-    { id: 'live-approval', ledger: '4lo', text: 'the final version ' +
-      'needs the client\'s recorded approval and a live check',
+    { id: 'live-needs', ledger: '4lo', text: 'the launch needs the ' +
+      'hosting record, the final approval and a live check recorded',
     probes: [{ row: 'website-launch', key: 'needsRecords',
-      value: 'final-approval', test: 'tools/host-deploy.test.mjs' },
-    fn(`${MK}job-launch.ts`, 'marketingFileLiveCheck',
-      `${MT}job-launch.test.ts`)] },
+      value: 'final-approval', test: 'tools/flow-rows.test.mjs' }] },
+    { id: 'live-record-calls', ledger: '4lo', text: 'the client\'s ' +
+      'final approval and the live check are filed by code the flow ' +
+      'calls', probes: [fn(`${MK}job-launch.ts`, 'marketingFinalApproval',
+      `${MT}job-launch.test.ts`), fn(`${MK}job-launch.ts`,
+      'marketingFileLiveCheck', `${MT}job-launch.test.ts`)] },
     { id: 'live-check', ledger: '4lo', text: 'the live site is ' +
       'checked after the deploy', probes: [fn('packages/site-deploy/' +
       'src/live-check.ts', 'liveCheck', 'packages/site-deploy/tests/' +

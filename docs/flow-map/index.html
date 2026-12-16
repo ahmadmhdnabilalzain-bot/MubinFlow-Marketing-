@@ -51,13 +51,1224 @@ font-size:.88rem;margin:0 0 6px}
 .gaps{margin-top:32px;border:1px solid var(--bad);border-radius:8px;
 background:var(--badbg);padding:12px 16px}
 .gaps h2{margin:0 0 8px;font-size:1.05rem;color:var(--bad)}
+
+.chart{width:100%;height:auto;display:block;background:var(--card);
+border:1px solid var(--line);border-radius:8px;margin:0 0 24px}
+.chart text{font:12px system-ui,sans-serif;fill:var(--fg)}
+.chart .t{font-weight:600;font-size:13px}
+.chart .s{fill:var(--mute);font-size:11px}
+.chart .p{font-size:11px}
+.chart .p.ok,.chart .l.ok{fill:var(--ok)}
+.chart .p.bad,.chart .l.bad{fill:var(--bad);font-weight:600}
+.chart .l{font-size:11px}
+.chart .shape{fill:var(--card);stroke-width:2}
+.chart .shape.ok{stroke:var(--ok)}
+.chart .shape.bad{stroke:var(--bad);fill:var(--badbg)}
+.chart .pill.ok{fill:var(--okbg)}
+.chart .edge{fill:none;stroke-width:2}
+.chart .edge.ok{stroke:var(--mute)}
+.chart .edge.bad{stroke:var(--bad);stroke-dasharray:6 4}
+.chart .edge.loop{stroke-dasharray:2 4}
+.chart .edge.approval{stroke-dasharray:3 3}
+.chart .head.ok{fill:var(--mute)}
+.chart .head.bad{fill:var(--bad)}
+details{margin:0 0 8px;background:var(--card);border:1px solid var(--line);
+border-radius:8px;padding:6px 12px}
+summary{cursor:pointer;font-weight:600}
+summary.bad{color:var(--bad)}
+.proofs h2,.steps h2{font-size:1.05rem;margin:24px 0 8px}
 </style>
 </head>
 <body>
 <main>
 <h1>Website job flow</h1>
-<p class="sub">LEDGER 4lm, 4lo, 4lu, 4ln. 10 of 15 steps proven by code and
+<p class="sub">LEDGER 4lm, 4lo, 4lu, 4ln. 8 of 15 steps proven by code and
 tests. Generated from flow.json; nothing here is written by hand.</p>
+<p class="key">Red and dashed: no proof (missing). Dotted back-arrows are
+loops; pills are approvals. 9 elements are red.</p>
+<svg class="chart" viewBox="0 0 1160 3392" role="img" aria-label="Flowchart of
+the website job">
+<defs>
+<marker id="arrow-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7"
+markerHeight="7" orient="auto-start-reverse">
+<path d="M0 0L10 5L0 10z" class="head ok"/>
+</marker>
+<marker id="arrow-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7"
+markerHeight="7" orient="auto-start-reverse">
+<path d="M0 0L10 5L0 10z" class="head bad"/>
+</marker>
+</defs>
+<path class="edge next ok" d="M375,88 V148" marker-end="url(#arrow-ok)"/>
+<path class="edge next ok" d="M375,245 V305" marker-end="url(#arrow-ok)"/>
+<path class="edge loop ok" d="M250,376.5 H224 V196.5 H250"
+marker-end="url(#arrow-ok)"/>
+<text x="216" y="268.5" class="l ok" text-anchor="end">reviewer says no:
+its</text>
+<text x="216" y="280.5" class="l ok" text-anchor="end">gaps go back to
+the</text>
+<text x="216" y="292.5" class="l ok" text-anchor="end">chat</text>
+<path class="edge yes ok" d="M375,448 V508" marker-end="url(#arrow-ok)"/>
+<text x="383" y="464" class="l ok" text-anchor="start">yes</text>
+<path class="edge yes ok" d="M375,648 V708" marker-end="url(#arrow-ok)"/>
+<text x="383" y="664" class="l ok" text-anchor="start">yes: upgrade</text>
+<path class="edge no ok" d="M500,578 H825 V708" marker-end="url(#arrow-ok)"/>
+<text x="508" y="572" class="l ok" text-anchor="start">no: new site</text>
+<path class="edge next ok" d="M375,779 V1094" marker-end="url(#arrow-ok)"/>
+<path class="edge yes ok" d="M700,778 H685 V1076 H375 V1094"
+marker-end="url(#arrow-ok)"/>
+<text x="679" y="772" class="l ok" text-anchor="end">yes: keep the brand</text>
+<path class="edge no bad" d="M825,848 V908" marker-end="url(#arrow-bad)"/>
+<text x="833" y="864" class="l bad" text-anchor="start">no logo: logo
+first</text>
+<path class="edge next ok" d="M825,1034 V1076 H375 V1094"
+marker-end="url(#arrow-ok)"/>
+<path class="edge next ok" d="M375,1204 V1264" marker-end="url(#arrow-ok)"/>
+<path class="edge next ok" d="M375,1348 V1408" marker-end="url(#arrow-ok)"/>
+<path class="edge loop ok" d="M250,1443.5 H224 V1306 H250"
+marker-end="url(#arrow-ok)"/>
+<text x="216" y="1362.75" class="l ok" text-anchor="end">concept refused:</text>
+<text x="216" y="1374.75" class="l ok" text-anchor="end">redraft</text>
+<path class="edge next ok" d="M375,1479 V1539" marker-end="url(#arrow-ok)"/>
+<path class="edge next ok" d="M375,1636 V1696" marker-end="url(#arrow-ok)"/>
+<path class="edge loop ok" d="M250,1766 H224 V1587.5 H250"
+marker-end="url(#arrow-ok)"/>
+<text x="216" y="1664.75" class="l ok" text-anchor="end">not premium:
+made</text>
+<text x="216" y="1676.75" class="l ok" text-anchor="end">again</text>
+<path class="edge yes ok" d="M375,1836 V1896" marker-end="url(#arrow-ok)"/>
+<text x="383" y="1852" class="l ok" text-anchor="start">yes</text>
+<path class="edge next ok" d="M375,1954 V2014" marker-end="url(#arrow-ok)"/>
+<path class="edge next ok" d="M375,2072 V2140" marker-end="url(#arrow-ok)"/>
+<path class="edge next ok" d="M375,2198 V2266" marker-end="url(#arrow-ok)"/>
+<path class="edge next ok" d="M375,2324 V2384" marker-end="url(#arrow-ok)"/>
+<path class="edge next ok" d="M375,2520 V2580" marker-end="url(#arrow-ok)"/>
+<path class="edge next ok" d="M375,2703 V2763" marker-end="url(#arrow-ok)"/>
+<path class="edge next ok" d="M375,2837 V2897" marker-end="url(#arrow-ok)"/>
+<path class="edge yes ok" d="M500,2967 H700" marker-end="url(#arrow-ok)"/>
+<text x="508" y="2961" class="l ok" text-anchor="start">yes</text>
+<path class="edge loop ok" d="M825,2897 V2875 H405 V2897"
+marker-end="url(#arrow-ok)"/>
+<text x="411" y="2861" class="l ok" text-anchor="start">patch round done:</text>
+<text x="411" y="2873" class="l ok" text-anchor="start">client looks
+again</text>
+<path class="edge no ok" d="M375,3037 V3097" marker-end="url(#arrow-ok)"/>
+<text x="383" y="3053" class="l ok" text-anchor="start">no: final version
+agreed</text>
+<path class="edge next ok" d="M375,3207 V3289" marker-end="url(#arrow-ok)"/>
+<path class="edge approval ok" d="M500,196.5 H507 V177 H514"
+marker-end="url(#arrow-ok)"/>
+<path class="edge approval ok" d="M500,376.5 H507 V334 H514"
+marker-end="url(#arrow-ok)"/>
+<path class="edge approval ok" d="M950,971 H957 V937 H964"
+marker-end="url(#arrow-ok)"/>
+<path class="edge approval ok" d="M500,1587.5 H507 V1568 H514"
+marker-end="url(#arrow-ok)"/>
+<path class="edge approval ok" d="M500,2043 H507 V2043 H514"
+marker-end="url(#arrow-ok)"/>
+<path class="edge approval ok" d="M500,2169 H507 V2169 H514"
+marker-end="url(#arrow-ok)"/>
+<path class="edge approval ok" d="M500,2452 H507 V2413 H514"
+marker-end="url(#arrow-ok)"/>
+<path class="edge approval ok" d="M500,3152 H507 V3126 H514"
+marker-end="url(#arrow-ok)"/>
+<path class="edge approval ok" d="M500,3152 H507 V3192 H514"
+marker-end="url(#arrow-ok)"/>
+<g id="n-start">
+<rect class="shape bad" x="250" y="30" width="250" height="58" rx="8"/>
+<text x="375" y="49" class="t" text-anchor="middle">Inquiry and sign-up</text>
+<text x="375" y="63" class="s" text-anchor="middle">client</text>
+<text x="375" y="80" class="p bad" text-anchor="middle">missing:
+signup-service</text>
+</g>
+<g id="n-intake">
+<rect class="shape ok" x="250" y="148" width="250" height="97" rx="8"/>
+<text x="375" y="167" class="t" text-anchor="middle">Intake chat</text>
+<text x="375" y="181" class="s" text-anchor="middle">account-manager
+(opus-5-5),</text>
+<text x="375" y="194" class="s" text-anchor="middle">client-onboarding
+(opus-5-5),</text>
+<text x="375" y="207" class="s" text-anchor="middle">operations-manager
+(sonnet-5-5),</text>
+<text x="375" y="220" class="s" text-anchor="middle">web-developer
+(sonnet-5-5)</text>
+<text x="375" y="237" class="p ok" text-anchor="middle">proof: 4 requirements
+proven</text>
+</g>
+<g id="n-enough">
+<polygon class="shape ok" points="375,305 500,376.5 375,448 250,376.5"/>
+<text x="375" y="352" class="t" text-anchor="middle">Reviewer: enough</text>
+<text x="375" y="368" class="t" text-anchor="middle">to build?</text>
+<text x="375" y="382" class="s" text-anchor="middle">account-manager</text>
+<text x="375" y="395" class="s" text-anchor="middle">(opus-5-5)</text>
+<text x="375" y="412" class="p ok" text-anchor="middle">proven (1)</text>
+</g>
+<g id="n-site">
+<polygon class="shape ok" points="375,508 500,578 375,648 250,578"/>
+<text x="375" y="561.5" class="t" text-anchor="middle">Has a website?</text>
+<text x="375" y="575.5" class="s" text-anchor="middle">client-onboarding</text>
+<text x="375" y="588.5" class="s" text-anchor="middle">(opus-5-5)</text>
+<text x="375" y="605.5" class="p ok" text-anchor="middle">proven (2)</text>
+</g>
+<g id="n-survey">
+<rect class="shape ok" x="250" y="708" width="250" height="71" rx="8"/>
+<text x="375" y="727" class="t" text-anchor="middle">Site survey and
+assessment</text>
+<text x="375" y="741" class="s" text-anchor="middle">operations-manager
+(sonnet-5-5),</text>
+<text x="375" y="754" class="s" text-anchor="middle">web-developer
+(sonnet-5-5)</text>
+<text x="375" y="771" class="p ok" text-anchor="middle">proof: 1 requirement
+proven</text>
+</g>
+<g id="n-logo">
+<polygon class="shape ok" points="825,708 950,778 825,848 700,778"/>
+<text x="825" y="761.5" class="t" text-anchor="middle">Has a logo?</text>
+<text x="825" y="775.5" class="s" text-anchor="middle">client-onboarding</text>
+<text x="825" y="788.5" class="s" text-anchor="middle">(opus-5-5)</text>
+<text x="825" y="805.5" class="p ok" text-anchor="middle">proven (2)</text>
+</g>
+<g id="n-logo-job">
+<rect class="shape bad" x="700" y="908" width="250" height="126" rx="8"/>
+<text x="825" y="927" class="t" text-anchor="middle">Logo service: brief,
+routes,</text>
+<text x="825" y="943" class="t" text-anchor="middle">final logo</text>
+<text x="825" y="957" class="s" text-anchor="middle">arabic-editor
+(sonnet-5-5),</text>
+<text x="825" y="970" class="s" text-anchor="middle">creative-director
+(sonnet-5-5),</text>
+<text x="825" y="983" class="s" text-anchor="middle">gulf-reader (sonnet-5-5),
+logo-designer</text>
+<text x="825" y="996" class="s" text-anchor="middle">(sonnet-5-5),
+quality-reviewer</text>
+<text x="825" y="1009" class="s" text-anchor="middle">(sonnet-5-5)</text>
+<text x="825" y="1026" class="p bad" text-anchor="middle">missing:
+intake-logo-first</text>
+</g>
+<g id="n-strategy">
+<rect class="shape ok" x="250" y="1094" width="250" height="110" rx="8"/>
+<text x="375" y="1113" class="t" text-anchor="middle">Strategy, brand and
+direction</text>
+<text x="375" y="1127" class="s" text-anchor="middle">account-manager
+(opus-5-5), arabic-editor</text>
+<text x="375" y="1140" class="s" text-anchor="middle">(sonnet-5-5),
+creative-director</text>
+<text x="375" y="1153" class="s" text-anchor="middle">(sonnet-5-5),
+marketing-strategist</text>
+<text x="375" y="1166" class="s" text-anchor="middle">(sonnet-5-5),
+operations-manager</text>
+<text x="375" y="1179" class="s" text-anchor="middle">(sonnet-5-5)</text>
+<text x="375" y="1196" class="p ok" text-anchor="middle">proof: 1 requirement
+proven</text>
+</g>
+<g id="n-council">
+<rect class="shape bad" x="250" y="1264" width="250" height="84" rx="8"/>
+<text x="375" y="1283" class="t" text-anchor="middle">Council on different
+models</text>
+<text x="375" y="1297" class="s" text-anchor="middle">creative-director
+(sonnet-5-5),</text>
+<text x="375" y="1310" class="s" text-anchor="middle">operations-manager
+(sonnet-5-5),</text>
+<text x="375" y="1323" class="s" text-anchor="middle">quality-reviewer
+(sonnet-5-5)</text>
+<text x="375" y="1340" class="p bad" text-anchor="middle">missing: council-run,
+council-knowledge</text>
+</g>
+<g id="n-concepts">
+<rect class="shape ok" x="250" y="1408" width="250" height="71" rx="8"/>
+<text x="375" y="1427" class="t" text-anchor="middle">Five concepts, drafted
+fast</text>
+<text x="375" y="1441" class="s" text-anchor="middle">creative-director
+(sonnet-5-5),</text>
+<text x="375" y="1454" class="s" text-anchor="middle">marketing-strategist
+(sonnet-5-5)</text>
+<text x="375" y="1471" class="p ok" text-anchor="middle">proof: 2 requirements
+proven</text>
+</g>
+<g id="n-pictures">
+<rect class="shape ok" x="250" y="1539" width="250" height="97" rx="8"/>
+<text x="375" y="1558" class="t" text-anchor="middle">Prompts and the five
+pictures</text>
+<text x="375" y="1572" class="s" text-anchor="middle">creative-director
+(sonnet-5-5),</text>
+<text x="375" y="1585" class="s" text-anchor="middle">generation-specialist
+(opus-5-5),</text>
+<text x="375" y="1598" class="s" text-anchor="middle">marketing-strategist
+(sonnet-5-5),</text>
+<text x="375" y="1611" class="s" text-anchor="middle">quality-reviewer
+(sonnet-5-5)</text>
+<text x="375" y="1628" class="p ok" text-anchor="middle">proof: 2 requirements
+proven</text>
+</g>
+<g id="n-premium">
+<polygon class="shape ok" points="375,1696 500,1766 375,1836 250,1766"/>
+<text x="375" y="1749.5" class="t" text-anchor="middle">Director:
+premium?</text>
+<text x="375" y="1763.5" class="s" text-anchor="middle">creative-director</text>
+<text x="375" y="1776.5" class="s" text-anchor="middle">(sonnet-5-5)</text>
+<text x="375" y="1793.5" class="p ok" text-anchor="middle">proven (1)</text>
+</g>
+<g id="n-shortlist">
+<rect class="shape ok" x="250" y="1896" width="250" height="58" rx="8"/>
+<text x="375" y="1915" class="t" text-anchor="middle">Shortlist to the
+client</text>
+<text x="375" y="1929" class="s" text-anchor="middle">creative-director
+(sonnet-5-5)</text>
+<text x="375" y="1946" class="p ok" text-anchor="middle">proof: 1 requirement
+proven</text>
+</g>
+<g id="n-pick">
+<rect class="shape ok" x="250" y="2014" width="250" height="58" rx="8"/>
+<text x="375" y="2033" class="t" text-anchor="middle">Client picks one</text>
+<text x="375" y="2047" class="s" text-anchor="middle">client</text>
+<text x="375" y="2064" class="p ok" text-anchor="middle">proof: 1 requirement
+proven</text>
+</g>
+<g id="n-motion-choice">
+<rect class="shape ok" x="250" y="2140" width="250" height="58" rx="8"/>
+<text x="375" y="2159" class="t" text-anchor="middle">Static, 3D or
+animated</text>
+<text x="375" y="2173" class="s" text-anchor="middle">client</text>
+<text x="375" y="2190" class="p ok" text-anchor="middle">proof: 1 requirement
+proven</text>
+</g>
+<g id="n-pay">
+<rect class="shape bad" x="250" y="2266" width="250" height="58" rx="8"/>
+<text x="375" y="2285" class="t" text-anchor="middle">Client pays the
+order</text>
+<text x="375" y="2299" class="s" text-anchor="middle">client</text>
+<text x="375" y="2316" class="p bad" text-anchor="middle">missing: pay-link,
+pay-order</text>
+</g>
+<g id="n-details">
+<rect class="shape ok" x="250" y="2384" width="250" height="136" rx="8"/>
+<text x="375" y="2403" class="t" text-anchor="middle">Copy, visuals, design
+details</text>
+<text x="375" y="2417" class="s" text-anchor="middle">arabic-editor
+(sonnet-5-5), copywriter</text>
+<text x="375" y="2430" class="s" text-anchor="middle">(sonnet-5-5),
+creative-director</text>
+<text x="375" y="2443" class="s" text-anchor="middle">(sonnet-5-5),
+cro-specialist (sonnet-5-5),</text>
+<text x="375" y="2456" class="s" text-anchor="middle">generation-specialist
+(opus-5-5),</text>
+<text x="375" y="2469" class="s" text-anchor="middle">graphic-designer
+(opus-5-5), gulf-reader</text>
+<text x="375" y="2482" class="s" text-anchor="middle">(sonnet-5-5),
+quality-reviewer</text>
+<text x="375" y="2495" class="s" text-anchor="middle">(sonnet-5-5)</text>
+<text x="375" y="2512" class="p ok" text-anchor="middle">proof: 1 requirement
+proven</text>
+</g>
+<g id="n-build">
+<rect class="shape ok" x="250" y="2580" width="250" height="123" rx="8"/>
+<text x="375" y="2599" class="t" text-anchor="middle">Build, with motion when
+chosen</text>
+<text x="375" y="2613" class="s" text-anchor="middle">creative-director
+(sonnet-5-5),</text>
+<text x="375" y="2626" class="s" text-anchor="middle">cro-specialist
+(sonnet-5-5),</text>
+<text x="375" y="2639" class="s" text-anchor="middle">operations-manager
+(sonnet-5-5),</text>
+<text x="375" y="2652" class="s" text-anchor="middle">quality-reviewer
+(sonnet-5-5),</text>
+<text x="375" y="2665" class="s" text-anchor="middle">seo-specialist
+(sonnet-5-5), web-developer</text>
+<text x="375" y="2678" class="s" text-anchor="middle">(sonnet-5-5)</text>
+<text x="375" y="2695" class="p ok" text-anchor="middle">proof: 2 requirements
+proven</text>
+</g>
+<g id="n-hosting">
+<rect class="shape bad" x="250" y="2763" width="250" height="74" rx="8"/>
+<text x="375" y="2782" class="t" text-anchor="middle">Hosting question
+and</text>
+<text x="375" y="2798" class="t" text-anchor="middle">connection</text>
+<text x="375" y="2812" class="s" text-anchor="middle">client</text>
+<text x="375" y="2829" class="p bad" text-anchor="middle">missing:
+hosting-ask</text>
+</g>
+<g id="n-changes">
+<polygon class="shape ok" points="375,2897 500,2967 375,3037 250,2967"/>
+<text x="375" y="2949" class="t" text-anchor="middle">Client wants</text>
+<text x="375" y="2965" class="t" text-anchor="middle">changes?</text>
+<text x="375" y="2979" class="s" text-anchor="middle">client</text>
+<text x="375" y="2996" class="p ok" text-anchor="middle">proven (1)</text>
+</g>
+<g id="n-adjust">
+<rect class="shape bad" x="700" y="2897" width="250" height="58" rx="8"/>
+<text x="825" y="2916" class="t" text-anchor="middle">Adjustment through the
+chat</text>
+<text x="825" y="2930" class="s" text-anchor="middle">client</text>
+<text x="825" y="2947" class="p bad" text-anchor="middle">missing:
+adjust-record, adjust-chat</text>
+</g>
+<g id="n-live">
+<rect class="shape bad" x="250" y="3097" width="250" height="110" rx="8"/>
+<text x="375" y="3116" class="t" text-anchor="middle">QA, deploy live, live
+check</text>
+<text x="375" y="3130" class="s" text-anchor="middle">cro-specialist
+(sonnet-5-5),</text>
+<text x="375" y="3143" class="s" text-anchor="middle">operations-manager
+(sonnet-5-5),</text>
+<text x="375" y="3156" class="s" text-anchor="middle">project-manager
+(sonnet-5-5),</text>
+<text x="375" y="3169" class="s" text-anchor="middle">seo-specialist
+(sonnet-5-5), web-developer</text>
+<text x="375" y="3182" class="s" text-anchor="middle">(sonnet-5-5)</text>
+<text x="375" y="3199" class="p bad" text-anchor="middle">missing:
+live-record-calls, live-check</text>
+</g>
+<g id="n-end">
+<rect class="shape ok" x="250" y="3289" width="250" height="43" rx="24"/>
+<text x="375" y="3308" class="t" text-anchor="middle">Delivered</text>
+<text x="375" y="3322" class="s" text-anchor="middle">
+</text>
+</g>
+<g id="n-ok-brief">
+<rect class="shape pill ok" x="514" y="148" width="170" height="58" rx="25"/>
+<text x="599" y="165" class="t small" text-anchor="middle">Client confirms
+the</text>
+<text x="599" y="178" class="t small" text-anchor="middle">brief</text>
+<text x="599" y="194" class="p ok" text-anchor="middle">approval: client</text>
+</g>
+<g id="n-ok-review">
+<rect class="shape pill ok" x="514" y="305" width="170" height="58" rx="25"/>
+<text x="599" y="322" class="t small" text-anchor="middle">Reviewer's yes</text>
+<text x="599" y="338" class="p ok" text-anchor="middle">approval:
+account-manager</text>
+</g>
+<g id="n-ok-logo">
+<rect class="shape pill ok" x="964" y="908" width="170" height="58" rx="25"/>
+<text x="1049" y="925" class="t small" text-anchor="middle">Client approves the
+logo</text>
+<text x="1049" y="941" class="p ok" text-anchor="middle">approval: client</text>
+</g>
+<g id="n-ok-pictures">
+<rect class="shape pill ok" x="514" y="1539" width="170" height="58" rx="25"/>
+<text x="599" y="1556" class="t small" text-anchor="middle">Director
+approves</text>
+<text x="599" y="1569" class="t small" text-anchor="middle">pictures</text>
+<text x="599" y="1585" class="p ok" text-anchor="middle">approval:
+creative-director</text>
+</g>
+<g id="n-ok-pick">
+<rect class="shape pill ok" x="514" y="2014" width="170" height="58" rx="25"/>
+<text x="599" y="2031" class="t small" text-anchor="middle">Client picks
+(binding)</text>
+<text x="599" y="2047" class="p ok" text-anchor="middle">approval: client</text>
+</g>
+<g id="n-ok-motion">
+<rect class="shape pill ok" x="514" y="2140" width="170" height="58" rx="25"/>
+<text x="599" y="2157" class="t small" text-anchor="middle">Client chooses
+motion</text>
+<text x="599" y="2173" class="p ok" text-anchor="middle">approval: client</text>
+</g>
+<g id="n-ok-copy">
+<rect class="shape pill ok" x="514" y="2384" width="170" height="58" rx="25"/>
+<text x="599" y="2401" class="t small" text-anchor="middle">Client approves the
+copy</text>
+<text x="599" y="2417" class="p ok" text-anchor="middle">approval: client</text>
+</g>
+<g id="n-ok-final">
+<rect class="shape pill bad" x="514" y="3097" width="170" height="58" rx="25"/>
+<text x="599" y="3114" class="t small" text-anchor="middle">Client's final
+approval</text>
+<text x="599" y="3130" class="p bad" text-anchor="middle">missing:
+ok-final-client</text>
+</g>
+<g id="n-ok-launch">
+<rect class="shape pill ok" x="514" y="3163" width="170" height="58" rx="25"/>
+<text x="599" y="3180" class="t small" text-anchor="middle">Launch
+sign-off</text>
+<text x="599" y="3196" class="p ok" text-anchor="middle">approval:
+operations-manager</text>
+</g>
+</svg>
+<div class="proofs">
+<h2>Proof for each element</h2>
+<details>
+<summary class="bad">step: Inquiry and sign-up &mdash; partial</summary>
+<ul>
+<li class="ok">4lm 1: the client signs up with a mobile number<br>
+<code>packages/signup/src/flow.ts</code>
+<br>
+<code>export: normalMobile</code>
+<br>
+<code>test: packages/signup/tests/mobile-gate.test.ts</code>
+</li>
+<li class="ok">4lm 1, 4lt: sign-up turns the choice into an order with lines and
+a price<br>
+<code>packages/signup/src/order.ts</code>
+<br>
+<code>export: buildOrder</code>
+<br>
+<code>test: packages/signup/tests/parts.test.ts</code>
+</li>
+<li class="no">4lm 1: the client picks the service &mdash; 4lm 1: the service
+pick is a list of one (&quot;website&quot;) in the contract; no test proves a
+pick</li>
+</ul>
+</details>
+<details>
+<summary class="">step: Intake chat &mdash; proven</summary>
+<ul>
+<li class="ok">4lm 1, 4lq: a chat that asks until the brief is enough, handed
+over only with the reviewer's yes<br>
+<code>packages/marketing/src/marketing/services/intake-chat-fields.ts</code>
+<br>
+<code>export: marketingChatProblems</code>
+<br>
+<code>test:
+packages/marketing/tests/marketing/services/intake-chat.test.ts</code>
+<br>
+<code>packages/marketing/src/marketing/services/intake-chat-sign.ts</code>
+<br>
+<code>export: marketingSignIntake</code>
+<br>
+<code>test:
+packages/marketing/tests/marketing/services/intake-chat.test.ts</code>
+</li>
+<li class="ok">4lq: the chat agent runs with the intake tool set and the full
+packs<br>
+<code>packages/runner/src/intake-agents.ts</code>
+<br>
+<code>export: runnerIntakeAgent</code>
+<br>
+<code>test: packages/runner/tests/intake-agents.test.ts</code>
+</li>
+<li class="ok">4lq: a second agent reads the draft brief cold and judges it
+enough or not<br>
+<code>packages/runner/src/intake-agents.ts</code>
+<br>
+<code>export: runnerIntakeReviewer</code>
+<br>
+<code>test: packages/runner/tests/intake-agents.test.ts</code>
+<br>
+<code>tools/lib/intake-gate.mjs</code>
+<br>
+<code>export: signedIntakeProblems</code>
+<br>
+<code>test: tools/visual-flow-intake.test.mjs</code>
+</li>
+<li class="ok">4lm: our own site skips the chat only with a recorded stand-in
+brief<br>
+<code>tools/lib/intake-gate.mjs</code>
+<br>
+<code>export: intakeProblems</code>
+<br>
+<code>test: tools/visual-flow-intake.test.mjs</code>
+</li>
+</ul>
+</details>
+<details>
+<summary class="">decision: Reviewer: enough to build? &mdash; proven</summary>
+<ul>
+<li class="ok">4lq: a second agent's yes or no on the brief decides whether the
+chat hands over<br>
+<code>packages/marketing/src/marketing/services/intake-chat.ts</code>
+<br>
+<code>export: marketingIntakeChat</code>
+<br>
+<code>test:
+packages/marketing/tests/marketing/services/intake-chat.test.ts</code>
+<br>
+<code>tools/lib/intake-gate.mjs</code>
+<br>
+<code>export: signedIntakeProblems</code>
+<br>
+<code>test: tools/visual-flow-intake.test.mjs</code>
+</li>
+</ul>
+</details>
+<details>
+<summary class="">decision: Has a website? &mdash; proven</summary>
+<ul>
+<li class="ok">4ls: the intake records upgrade or new, and the lifecycle holds
+the survey for an upgrade<br>
+<code>tools/lib/order-wiring.mjs</code>
+<br>
+<code>export: jobConditions</code>
+<br>
+<code>test: tools/order-wiring.test.mjs</code>
+<br>
+<code>tools/lib/intake-gate.mjs</code>
+<br>
+<code>export: signedIntakeProblems</code>
+<br>
+<code>test: tools/visual-flow-intake.test.mjs</code>
+</li>
+<li class="ok">4ls: the intake records upgrade or new and the reviewer judges
+that scenario<br>
+<code>packages/marketing/src/marketing/services/intake-chat-fields.ts</code>
+<br>
+<code>export: marketingChatProblems</code>
+<br>
+<code>test:
+packages/marketing/tests/marketing/services/intake-chat.test.ts</code>
+<br>
+<code>tools/lib/intake-gate.mjs</code>
+<br>
+<code>export: intakeProblems</code>
+<br>
+<code>test: tools/visual-flow-intake.test.mjs</code>
+</li>
+</ul>
+</details>
+<details>
+<summary class="">step: Site survey and assessment &mdash; proven</summary>
+<ul>
+<li class="ok">4lm 2: the current site is opened and studied in the chat<br>
+<code>packages/marketing/src/marketing/services/intake-chat-fields.ts</code>
+<br>
+<code>export: marketingChatProblems</code>
+<br>
+<code>test:
+packages/marketing/tests/marketing/services/intake-chat.test.ts</code>
+</li>
+</ul>
+</details>
+<details>
+<summary class="">decision: Has a logo? &mdash; proven</summary>
+<ul>
+<li class="ok">4lu: the intake records the brand source: existing or none<br>
+<code>tools/lib/intake-gate.mjs</code>
+<br>
+<code>export: signedIntakeProblems</code>
+<br>
+<code>test: tools/visual-flow-intake.test.mjs</code>
+</li>
+<li class="ok">4lu: the brand source is recorded: an existing brand confirmed by
+the client, or none<br>
+<code>tools/lib/intake-gate.mjs</code>
+<br>
+<code>export: signedIntakeProblems</code>
+<br>
+<code>test: tools/visual-flow-intake.test.mjs</code>
+</li>
+</ul>
+</details>
+<details>
+<summary class="bad">step: Logo service: brief, routes, final logo &mdash;
+missing</summary>
+<ul>
+<li class="no">4lu: with no brand, no concept until a logo job is delivered and
+approved &mdash; 4lu: no gate holds the website job until a logo job is
+delivered</li>
+</ul>
+</details>
+<details>
+<summary class="">step: Strategy, brand and direction &mdash; proven</summary>
+<ul>
+<li class="ok">4lc: strategy, brand and direction are signed before the
+concepts<br>
+<code>tools/lib/step-loop.mjs</code>
+<br>
+<code>export: chainProblems</code>
+<br>
+<code>test: tools/website-flow.test.mjs</code>
+</li>
+</ul>
+</details>
+<details>
+<summary class="bad">step: Council on different models &mdash; partial</summary>
+<ul>
+<li class="ok">4lm 3: a council of at least three members on two vendors<br>
+<code>tools/lib/order-wiring.mjs</code>
+<br>
+<code>export: councilProblems</code>
+<br>
+<code>test: tools/order-wiring.test.mjs</code>
+<br>
+<code>packages/contract/src/marketing-art-council-record.ts</code>
+<br>
+<code>export: MarketingCouncilRecord</code>
+<br>
+<code>test: packages/contract/tests/marketing-art-council-record.test.ts</code>
+</li>
+<li class="no">4lm 3: code that runs the council: one call per member on its own
+model, from the chat's brief &mdash; 4lm 3: no code runs the council; the record
+is checked after the fact (councilProblems) but nothing makes the calls</li>
+<li class="no">4lp: every member carries the shared website pack &mdash; every
+member carries the shared website pack: pack skills/website-guide: not built<br>
+<code>pack</code>
+<br>
+<code>export: skills/website-guide</code>
+<br>
+<code>test: tools/flow-map.test.mjs</code>
+</li>
+</ul>
+</details>
+<details>
+<summary class="">step: Five concepts, drafted fast &mdash; proven</summary>
+<ul>
+<li class="ok">4lm 4: five distinct concepts, each cited and reviewed<br>
+<code>tools/lib/step-loop.mjs</code>
+<br>
+<code>export: conceptProblems</code>
+<br>
+<code>test: tools/website-flow.test.mjs</code>
+<br>
+<code>tools/lib/step-loop.mjs</code>
+<br>
+<code>export: conceptReviewProblems</code>
+<br>
+<code>test: tools/website-flow.test.mjs</code>
+</li>
+<li class="ok">4lm 4: a council run recorded as longer than 300 seconds is
+refused (the time is recorded by the caller; no timer runs in code)<br>
+<code>tools/lib/order-wiring.mjs</code>
+<br>
+<code>export: councilProblems</code>
+<br>
+<code>test: tools/order-wiring.test.mjs</code>
+</li>
+</ul>
+</details>
+<details>
+<summary class="">step: Prompts and the five pictures &mdash; proven</summary>
+<ul>
+<li class="ok">4lm 5: the picture plan the generation specialist writes is
+checked for prompts and sizes<br>
+<code>tools/check-picture-plan.mjs</code>
+<br>
+<code>export: checkPlan</code>
+<br>
+<code>test: tools/check-picture-plan.test.mjs</code>
+</li>
+<li class="ok">4lm 5: paid picture calls go through the metered gateway: a job
+number and a step are needed<br>
+<code>tools/lib/usage.mjs</code>
+<br>
+<code>export: gatedFetch</code>
+<br>
+<code>test: tools/usage.test.mjs</code>
+</li>
+</ul>
+</details>
+<details>
+<summary class="">decision: Director: premium? &mdash; proven</summary>
+<ul>
+<li class="ok">4kq: a picture that is not premium cannot be chosen: it
+returns<br>
+<code>tools/lib/step-loop.mjs</code>
+<br>
+<code>export: chosenProblems</code>
+<br>
+<code>test: tools/website-flow.test.mjs</code>
+</li>
+</ul>
+</details>
+<details>
+<summary class="">step: Shortlist to the client &mdash; proven</summary>
+<ul>
+<li class="ok">4lo: the creative director shortlists; only the shortlist reaches
+the client<br>
+<code>tools/lib/order-wiring.mjs</code>
+<br>
+<code>export: shortlistOf</code>
+<br>
+<code>test: tools/order-wiring.test.mjs</code>
+<br>
+<code>tools/lib/step-loop.mjs</code>
+<br>
+<code>export: sendProblems</code>
+<br>
+<code>test: tools/visual-flow-send.test.mjs</code>
+</li>
+</ul>
+</details>
+<details>
+<summary class="">step: Client picks one &mdash; proven</summary>
+<ul>
+<li class="ok">4lo: the client's pick is binding: every later design step builds
+it<br>
+<code>tools/lib/step-loop.mjs</code>
+<br>
+<code>export: pickProblems</code>
+<br>
+<code>test: tools/website-flow.test.mjs</code>
+<br>
+<code>tools/lib/order-wiring.mjs</code>
+<br>
+<code>export: designBuildProblems</code>
+<br>
+<code>test: tools/order-wiring.test.mjs</code>
+</li>
+</ul>
+</details>
+<details>
+<summary class="">step: Static, 3D or animated &mdash; proven</summary>
+<ul>
+<li class="ok">4lm 6, 4lo: the client chooses static, 3D or animated after the
+pick<br>
+<code>tools/lib/order-wiring.mjs</code>
+<br>
+<code>export: motionChoiceProblems</code>
+<br>
+<code>test: tools/order-wiring.test.mjs</code>
+<br>
+<code>packages/contract/src/marketing-art-website-motion-choice.ts</code>
+<br>
+<code>export: MarketingWebsiteMotionChoice</code>
+<br>
+<code>test:
+packages/contract/tests/marketing-art-website-motion-choice.test.ts</code>
+</li>
+</ul>
+</details>
+<details>
+<summary class="bad">step: Client pays the order &mdash; partial</summary>
+<ul>
+<li class="ok">4lo: the build is refused until the order is paid<br>
+<code>tools/lib/order-wiring.mjs</code>
+<br>
+<code>export: payProblems</code>
+<br>
+<code>test: tools/order-wiring.test.mjs</code>
+</li>
+<li class="no">4lo: the order's real payment opens the build gate &mdash; 4lo:
+the build gate reads a paid flag that `visual-flow paid` sets by hand; no code
+connects a paid service order (marketingOrderPay) to it</li>
+<li class="no">4lt: payment and every cost carry an order id, so each order
+shows its margin &mdash; 4lt: metered calls carry a job number, not an order id,
+and the margin report is per piece and per client; no margin per order yet</li>
+</ul>
+</details>
+<details>
+<summary class="">step: Copy, visuals, design details &mdash; proven</summary>
+<ul>
+<li class="ok">4lm 7: the agency leads banners, buttons and details; the client
+is not asked<br>
+<code>row website-design clientApproval</code>
+<br>
+<code>export: none</code>
+<br>
+<code>test: tools/flow-rows.test.mjs</code>
+</li>
+</ul>
+</details>
+<details>
+<summary class="">step: Build, with motion when chosen &mdash; proven</summary>
+<ul>
+<li class="ok">4lm 8: the build starts only after the signed steps and ends on a
+finished record<br>
+<code>tools/lib/step-loop.mjs</code>
+<br>
+<code>export: doneProblems</code>
+<br>
+<code>test: tools/website-flow.test.mjs</code>
+<br>
+<code>tools/lib/step-loop.mjs</code>
+<br>
+<code>export: startProblems</code>
+<br>
+<code>test: tools/website-flow.test.mjs</code>
+</li>
+<li class="ok">4lm 6: motion is built only when the client chose 3D or
+animated<br>
+<code>tools/lib/order-wiring.mjs</code>
+<br>
+<code>export: onlyWhenProblems</code>
+<br>
+<code>test: tools/order-wiring.test.mjs</code>
+</li>
+</ul>
+</details>
+<details>
+<summary class="bad">step: Hosting question and connection &mdash;
+partial</summary>
+<ul>
+<li class="no">4lo: where the site is hosted is asked and recorded on the job
+&mdash; where the site is hosted is asked and recorded on the job:
+packages/marketing/src/marketing/services/job-launch.ts marketingRecordHosting:
+no code of the flow calls it, only tests<br>
+<code>packages/marketing/src/marketing/services/job-launch.ts</code>
+<br>
+<code>export: marketingRecordHosting</code>
+<br>
+<code>test: packages/marketing/tests/marketing/job-launch.test.ts</code>
+</li>
+<li class="ok">4lo: a way to connect and host on Cloudflare, a UAE registrar,
+GoDaddy or other<br>
+<code>packages/site-deploy/src/connect.ts</code>
+<br>
+<code>export: connectPath</code>
+<br>
+<code>test: packages/site-deploy/tests/connect.test.ts</code>
+</li>
+</ul>
+</details>
+<details>
+<summary class="">decision: Client wants changes? &mdash; proven</summary>
+<ul>
+<li class="ok">4lo: each adjustment is a logged patch round, flagged past the
+limit<br>
+<code>tools/lib/step-gates.mjs</code>
+<br>
+<code>export: patchProblems</code>
+<br>
+<code>test: tools/flow-gates.test.mjs</code>
+</li>
+</ul>
+</details>
+<details>
+<summary class="bad">step: Adjustment through the chat &mdash; missing</summary>
+<ul>
+<li class="no">4lo: each adjustment round is asked and done on a record &mdash;
+each adjustment round is asked and done on a record:
+packages/marketing/src/marketing/services/job-launch.ts marketingAskAdjustment:
+no code of the flow calls it, only tests<br>
+<code>packages/marketing/src/marketing/services/job-launch.ts</code>
+<br>
+<code>export: marketingAskAdjustment</code>
+<br>
+<code>test: packages/marketing/tests/marketing/job-launch.test.ts</code>
+</li>
+<li class="no">4lo: the client asks in the chat and the agent fixes it &mdash;
+4lo: no chat code takes a client's adjustment request and has an agent fix it;
+rounds are recorded by hand</li>
+</ul>
+</details>
+<details>
+<summary class="bad">step: QA, deploy live, live check &mdash; partial</summary>
+<ul>
+<li class="ok">4lo: the launch needs the hosting record, the final approval and
+a live check recorded<br>
+<code>row website-launch needsRecords</code>
+<br>
+<code>export: final-approval</code>
+<br>
+<code>test: tools/flow-rows.test.mjs</code>
+</li>
+<li class="no">4lo: the client's final approval and the live check are filed by
+code the flow calls &mdash; the client's final approval and the live check are
+filed by code the flow calls:
+packages/marketing/src/marketing/services/job-launch.ts marketingFinalApproval:
+no code of the flow calls it, only tests;
+packages/marketing/src/marketing/services/job-launch.ts marketingFileLiveCheck:
+no code of the flow calls it, only tests<br>
+<code>packages/marketing/src/marketing/services/job-launch.ts</code>
+<br>
+<code>export: marketingFinalApproval</code>
+<br>
+<code>test: packages/marketing/tests/marketing/job-launch.test.ts</code>
+<br>
+<code>packages/marketing/src/marketing/services/job-launch.ts</code>
+<br>
+<code>export: marketingFileLiveCheck</code>
+<br>
+<code>test: packages/marketing/tests/marketing/job-launch.test.ts</code>
+</li>
+<li class="no">4lo: the live site is checked after the deploy &mdash; the live
+site is checked after the deploy: packages/site-deploy/src/live-check.ts
+liveCheck: no code of the flow calls it, only tests<br>
+<code>packages/site-deploy/src/live-check.ts</code>
+<br>
+<code>export: liveCheck</code>
+<br>
+<code>test: packages/site-deploy/tests/live.test.ts</code>
+</li>
+<li class="ok">4lo: the site is deployed live, not only files handed over<br>
+<code>packages/site-deploy/src/golive.ts</code>
+<br>
+<code>export: goLive</code>
+<br>
+<code>test: packages/site-deploy/tests/golive.test.ts</code>
+</li>
+</ul>
+</details>
+<details>
+<summary class="">approval: Client confirms the brief &mdash; proven</summary>
+<ul>
+<li class="ok">4lm 1: the client confirms the brief<br>
+<code>tools/lib/intake-gate.mjs</code>
+<br>
+<code>export: signedIntakeProblems</code>
+<br>
+<code>test: tools/visual-flow-intake.test.mjs</code>
+</li>
+</ul>
+</details>
+<details>
+<summary class="">approval: Reviewer's yes &mdash; proven</summary>
+<ul>
+<li class="ok">4lq: the reviewer's yes is recorded with the brief<br>
+<code>tools/lib/intake-gate.mjs</code>
+<br>
+<code>export: signedIntakeProblems</code>
+<br>
+<code>test: tools/visual-flow-intake.test.mjs</code>
+</li>
+</ul>
+</details>
+<details>
+<summary class="">approval: Client approves the logo &mdash; proven</summary>
+<ul>
+<li class="ok">4lu: the client approves the logo routes<br>
+<code>row logo-routes clientApproval</code>
+<br>
+<code>export: always</code>
+<br>
+<code>test: tools/flow-rows.test.mjs</code>
+</li>
+</ul>
+</details>
+<details>
+<summary class="">approval: Director approves pictures &mdash; proven</summary>
+<ul>
+<li class="ok">4lo: the creative director alone approves the pictures<br>
+<code>tools/lib/step-loop.mjs</code>
+<br>
+<code>export: approvalProblems</code>
+<br>
+<code>test: tools/website-flow.test.mjs</code>
+</li>
+</ul>
+</details>
+<details>
+<summary class="">approval: Client picks (binding) &mdash; proven</summary>
+<ul>
+<li class="ok">4lo: the client's pick is recorded<br>
+<code>tools/lib/step-loop.mjs</code>
+<br>
+<code>export: pickProblems</code>
+<br>
+<code>test: tools/website-flow.test.mjs</code>
+</li>
+</ul>
+</details>
+<details>
+<summary class="">approval: Client chooses motion &mdash; proven</summary>
+<ul>
+<li class="ok">4lo: the client makes the motion choice<br>
+<code>tools/lib/order-wiring.mjs</code>
+<br>
+<code>export: motionChoiceProblems</code>
+<br>
+<code>test: tools/order-wiring.test.mjs</code>
+</li>
+</ul>
+</details>
+<details>
+<summary class="">approval: Client approves the copy &mdash; proven</summary>
+<ul>
+<li class="ok">4lm 7: the client approves the copy<br>
+<code>row website-copy clientApproval</code>
+<br>
+<code>export: always</code>
+<br>
+<code>test: tools/flow-rows.test.mjs</code>
+</li>
+</ul>
+</details>
+<details>
+<summary class="bad">approval: Client's final approval &mdash; missing</summary>
+<ul>
+<li class="no">4lo: the client's final approval is recorded &mdash; the client's
+final approval is recorded:
+packages/marketing/src/marketing/services/job-launch.ts marketingFinalApproval:
+no code of the flow calls it, only tests<br>
+<code>packages/marketing/src/marketing/services/job-launch.ts</code>
+<br>
+<code>export: marketingFinalApproval</code>
+<br>
+<code>test: packages/marketing/tests/marketing/job-launch.test.ts</code>
+</li>
+</ul>
+</details>
+<details>
+<summary class="">approval: Launch sign-off &mdash; proven</summary>
+<ul>
+<li class="ok">4lo: the operations manager signs off the launch<br>
+<code>catalogue website-launch signOff</code>
+<br>
+<code>export: operations-manager</code>
+<br>
+<code>test: tools/flow-rows.test.mjs</code>
+</li>
+</ul>
+</details>
+<details>
+<summary class="">loop: enough to intake: reviewer says no: its gaps go back to
+the chat &mdash; proven</summary>
+<ul>
+<li class="ok">4lq: on a no, the reviewer's gaps go back to the chat agent,
+which asks again<br>
+<code>packages/marketing/src/marketing/services/intake-chat.ts</code>
+<br>
+<code>export: marketingIntakeChat</code>
+<br>
+<code>test:
+packages/marketing/tests/marketing/services/intake-chat.test.ts</code>
+</li>
+</ul>
+</details>
+<details>
+<summary class="">yes: enough to site: yes &mdash; proven</summary>
+<ul>
+<li class="ok">4lq: a second agent's yes or no on the brief decides whether the
+chat hands over<br>
+<code>packages/marketing/src/marketing/services/intake-chat.ts</code>
+<br>
+<code>export: marketingIntakeChat</code>
+<br>
+<code>test:
+packages/marketing/tests/marketing/services/intake-chat.test.ts</code>
+<br>
+<code>tools/lib/intake-gate.mjs</code>
+<br>
+<code>export: signedIntakeProblems</code>
+<br>
+<code>test: tools/visual-flow-intake.test.mjs</code>
+</li>
+</ul>
+</details>
+<details>
+<summary class="">yes: site to survey: yes: upgrade &mdash; proven</summary>
+<ul>
+<li class="ok">4ls: the intake records upgrade or new, and the lifecycle holds
+the survey for an upgrade<br>
+<code>tools/lib/order-wiring.mjs</code>
+<br>
+<code>export: jobConditions</code>
+<br>
+<code>test: tools/order-wiring.test.mjs</code>
+<br>
+<code>tools/lib/intake-gate.mjs</code>
+<br>
+<code>export: signedIntakeProblems</code>
+<br>
+<code>test: tools/visual-flow-intake.test.mjs</code>
+</li>
+</ul>
+</details>
+<details>
+<summary class="">no: site to logo: no: new site &mdash; proven</summary>
+<ul>
+<li class="ok">4ls: the intake records upgrade or new, and the lifecycle holds
+the survey for an upgrade<br>
+<code>tools/lib/order-wiring.mjs</code>
+<br>
+<code>export: jobConditions</code>
+<br>
+<code>test: tools/order-wiring.test.mjs</code>
+<br>
+<code>tools/lib/intake-gate.mjs</code>
+<br>
+<code>export: signedIntakeProblems</code>
+<br>
+<code>test: tools/visual-flow-intake.test.mjs</code>
+</li>
+</ul>
+</details>
+<details>
+<summary class="">yes: logo to strategy: yes: keep the brand &mdash;
+proven</summary>
+<ul>
+<li class="ok">4lu: the intake records the brand source: existing or none<br>
+<code>tools/lib/intake-gate.mjs</code>
+<br>
+<code>export: signedIntakeProblems</code>
+<br>
+<code>test: tools/visual-flow-intake.test.mjs</code>
+</li>
+</ul>
+</details>
+<details>
+<summary class="bad">no: logo to logo-job: no logo: logo first &mdash;
+missing</summary>
+<ul>
+<li class="no">4lu: with no brand, no concept until a logo job is delivered and
+approved &mdash; 4lu: no gate holds the website job until a logo job is
+delivered</li>
+</ul>
+</details>
+<details>
+<summary class="">loop: concepts to council: concept refused: redraft &mdash;
+proven</summary>
+<ul>
+<li class="ok">4kz: a concept set with unfit concepts, open comments or fewer
+than five approved is refused until fixed or replaced<br>
+<code>tools/lib/step-loop.mjs</code>
+<br>
+<code>export: conceptLoopProblems</code>
+<br>
+<code>test: tools/website-flow.test.mjs</code>
+</li>
+</ul>
+</details>
+<details>
+<summary class="">loop: premium to pictures: not premium: made again &mdash;
+proven</summary>
+<ul>
+<li class="ok">4kq: a picture that is not premium cannot be chosen: it
+returns<br>
+<code>tools/lib/step-loop.mjs</code>
+<br>
+<code>export: chosenProblems</code>
+<br>
+<code>test: tools/website-flow.test.mjs</code>
+</li>
+</ul>
+</details>
+<details>
+<summary class="">yes: premium to shortlist: yes &mdash; proven</summary>
+<ul>
+<li class="ok">4kq: a picture that is not premium cannot be chosen: it
+returns<br>
+<code>tools/lib/step-loop.mjs</code>
+<br>
+<code>export: chosenProblems</code>
+<br>
+<code>test: tools/website-flow.test.mjs</code>
+</li>
+</ul>
+</details>
+<details>
+<summary class="">yes: changes to adjust: yes &mdash; proven</summary>
+<ul>
+<li class="ok">4lo: each adjustment is a logged patch round, flagged past the
+limit<br>
+<code>tools/lib/step-gates.mjs</code>
+<br>
+<code>export: patchProblems</code>
+<br>
+<code>test: tools/flow-gates.test.mjs</code>
+</li>
+</ul>
+</details>
+<details>
+<summary class="">loop: adjust to changes: patch round done: client looks again
+&mdash; proven</summary>
+<ul>
+<li class="ok">4lo: each adjustment is a logged patch round, flagged past the
+limit<br>
+<code>tools/lib/step-gates.mjs</code>
+<br>
+<code>export: patchProblems</code>
+<br>
+<code>test: tools/flow-gates.test.mjs</code>
+</li>
+</ul>
+</details>
+<details>
+<summary class="">no: changes to live: no: final version agreed &mdash;
+proven</summary>
+<ul>
+<li class="ok">4lo: each adjustment is a logged patch round, flagged past the
+limit<br>
+<code>tools/lib/step-gates.mjs</code>
+<br>
+<code>export: patchProblems</code>
+<br>
+<code>test: tools/flow-gates.test.mjs</code>
+</li>
+</ul>
+</details>
+</div>
+<div class="steps">
+<h2>Steps, agents, hand-offs</h2>
+<details>
+<summary>Show the 15 steps</summary>
 <section class="lane partial">
 <h2>
 <span class="n">1</span>Client signs up and picks the service<span class="badge
@@ -107,9 +1318,9 @@ class="badge partial">partial</span>
 <ul>
 <li class="ok">4lm 1, 4lq: a chat that asks until the brief is enough, handed
 over only with the reviewer's yes<br>
-<code>s/marketing/src/marketing/services/intake-chat-fields.ts
+<code>packages/marketing/src/marketing/services/intake-chat-fields.ts
 marketingChatProblems</code>
-<code>ges/marketing/src/marketing/services/intake-chat-sign.ts
+<code>packages/marketing/src/marketing/services/intake-chat-sign.ts
 marketingSignIntake</code>
 </li>
 <li class="ok">4lq: the chat agent runs with the intake tool set and the full
@@ -122,12 +1333,12 @@ enough or not<br>
 <code>tools/lib/intake-gate.mjs signedIntakeProblems</code>
 </li>
 <li class="ok">4lm 2: the current site is opened and studied in the chat<br>
-<code>s/marketing/src/marketing/services/intake-chat-fields.ts
+<code>packages/marketing/src/marketing/services/intake-chat-fields.ts
 marketingChatProblems</code>
 </li>
 <li class="ok">4ls: the intake records upgrade or new and the reviewer judges
 that scenario<br>
-<code>s/marketing/src/marketing/services/intake-chat-fields.ts
+<code>packages/marketing/src/marketing/services/intake-chat-fields.ts
 marketingChatProblems</code> <code>tools/lib/intake-gate.mjs
 intakeProblems</code>
 </li>
@@ -324,8 +1535,12 @@ approved</div>
 <div>
 <h3>Requirements</h3>
 <ul>
-<li class="ok">4lm 5: the generation specialist turns each concept into a
-picture and each call is metered<br>
+<li class="ok">4lm 5: the picture plan the generation specialist writes is
+checked for prompts and sizes<br>
+<code>tools/check-picture-plan.mjs checkPlan</code>
+</li>
+<li class="ok">4lm 5: paid picture calls go through the metered gateway: a job
+number and a step are needed<br>
 <code>tools/lib/usage.mjs gatedFetch</code>
 </li>
 <li class="ok">4lo: the creative director shortlists; only the shortlist reaches
@@ -409,7 +1624,7 @@ proven">proven</span>
 <li class="ok">4lm 6, 4lo: the client chooses static, 3D or animated after the
 pick<br>
 <code>tools/lib/order-wiring.mjs motionChoiceProblems</code>
-<code>ages/contract/src/marketing-art-website-motion-choice.ts
+<code>packages/contract/src/marketing-art-website-motion-choice.ts
 MarketingWebsiteMotionChoice</code>
 </li>
 </ul>
@@ -609,21 +1824,20 @@ aria-hidden="true">
 <path d="M10 0v16M4 10l6 8 6-8" fill="none" stroke="currentColor"
 stroke-width="2"/>
 </svg>
-<section class="lane proven">
+<section class="lane partial">
 <h2>
 <span class="n">13</span>Where the site is hosted is asked and connected<span
-class="badge proven">proven</span>
+class="badge partial">partial</span>
 </h2>
 <div class="client">client: the hosting question</div>
 <div class="cols">
 <div>
 <h3>Requirements</h3>
 <ul>
-<li class="ok">4lo: where the site is hosted is asked and recorded on the
-job<br>
-<code>packages/marketing/src/marketing/services/job-launch.ts
-marketingRecordHosting</code>
-</li>
+<li class="no">4lo: where the site is hosted is asked and recorded on the job
+&mdash; where the site is hosted is asked and recorded on the job:
+packages/marketing/src/marketing/services/job-launch.ts marketingRecordHosting:
+no code of the flow calls it, only tests</li>
 <li class="ok">4lo: a way to connect and host on Cloudflare, a UAE registrar,
 GoDaddy or other<br>
 <code>packages/site-deploy/src/connect.ts connectPath</code>
@@ -645,20 +1859,20 @@ aria-hidden="true">
 <path d="M10 0v16M4 10l6 8 6-8" fill="none" stroke="currentColor"
 stroke-width="2"/>
 </svg>
-<section class="lane partial">
+<section class="lane gap">
 <h2>
 <span class="n">14</span>Minor adjustments asked in the chat<span class="badge
-partial">partial</span>
+gap">gap</span>
 </h2>
 <div class="client">client: the fixes, in the chat</div>
 <div class="cols">
 <div>
 <h3>Requirements</h3>
 <ul>
-<li class="ok">4lo: each adjustment round is asked and done on a record<br>
-<code>packages/marketing/src/marketing/services/job-launch.ts
-marketingAskAdjustment</code>
-</li>
+<li class="no">4lo: each adjustment round is asked and done on a record &mdash;
+each adjustment round is asked and done on a record:
+packages/marketing/src/marketing/services/job-launch.ts marketingAskAdjustment:
+no code of the flow calls it, only tests</li>
 <li class="no">4lo: the client asks in the chat and the agent fixes it &mdash;
 4lo: no chat code takes a client's adjustment request and has an agent fix it;
 rounds are recorded by hand</li>
@@ -679,25 +1893,30 @@ aria-hidden="true">
 <path d="M10 0v16M4 10l6 8 6-8" fill="none" stroke="currentColor"
 stroke-width="2"/>
 </svg>
-<section class="lane proven">
+<section class="lane partial">
 <h2>
 <span class="n">15</span>QA, final approval, then deployed live<span
-class="badge proven">proven</span>
+class="badge partial">partial</span>
 </h2>
 <div class="client">client sees: approves the launch</div>
 <div class="cols">
 <div>
 <h3>Requirements</h3>
 <ul>
-<li class="ok">4lo: the final version needs the client's recorded approval and a
-live check<br>
+<li class="ok">4lo: the launch needs the hosting record, the final approval and
+a live check recorded<br>
 <code>row website-launch needsRecords final-approval</code>
-<code>packages/marketing/src/marketing/services/job-launch.ts
-marketingFileLiveCheck</code>
 </li>
-<li class="ok">4lo: the live site is checked after the deploy<br>
-<code>packages/site-deploy/src/live-check.ts liveCheck</code>
-</li>
+<li class="no">4lo: the client's final approval and the live check are filed by
+code the flow calls &mdash; the client's final approval and the live check are
+filed by code the flow calls:
+packages/marketing/src/marketing/services/job-launch.ts marketingFinalApproval:
+no code of the flow calls it, only tests;
+packages/marketing/src/marketing/services/job-launch.ts marketingFileLiveCheck:
+no code of the flow calls it, only tests</li>
+<li class="no">4lo: the live site is checked after the deploy &mdash; the live
+site is checked after the deploy: packages/site-deploy/src/live-check.ts
+liveCheck: no code of the flow calls it, only tests</li>
 <li class="ok">4lo: the site is deployed live, not only files handed over<br>
 <code>packages/site-deploy/src/golive.ts goLive</code>
 </li>
@@ -730,8 +1949,10 @@ marketingFileLiveCheck</code>
 </div>
 </div>
 </section>
+</details>
+</div>
 <section class="gaps">
-<h2>Gaps the code reports (36)</h2>
+<h2>Gaps the code reports (40)</h2>
 <ul>
 <li class="no">sign-up: 4lm 1: the service pick is a list of one
 (&quot;website&quot;) in the contract; no test proves a pick</li>
@@ -754,8 +1975,23 @@ and the margin report is per piece and per client; no margin per order yet</li>
 step loop; only static checks apply</li>
 <li class="no">build: tools/visual-flow.mjs does not run this step through the
 step loop; only static checks apply</li>
+<li class="no">hosting: where the site is hosted is asked and recorded on the
+job: packages/marketing/src/marketing/services/job-launch.ts
+marketingRecordHosting: no code of the flow calls it, only tests</li>
+<li class="no">adjustments: each adjustment round is asked and done on a record:
+packages/marketing/src/marketing/services/job-launch.ts marketingAskAdjustment:
+no code of the flow calls it, only tests</li>
 <li class="no">adjustments: 4lo: no chat code takes a client's adjustment
 request and has an agent fix it; rounds are recorded by hand</li>
+<li class="no">live-deploy: the client's final approval and the live check are
+filed by code the flow calls:
+packages/marketing/src/marketing/services/job-launch.ts marketingFinalApproval:
+no code of the flow calls it, only tests;
+packages/marketing/src/marketing/services/job-launch.ts marketingFileLiveCheck:
+no code of the flow calls it, only tests</li>
+<li class="no">live-deploy: the live site is checked after the deploy:
+packages/site-deploy/src/live-check.ts liveCheck: no code of the flow calls it,
+only tests</li>
 <li class="no">live-deploy: tools/visual-flow.mjs does not run this step through
 the step loop; only static checks apply</li>
 <li class="no">document-shapes: a role loads skills/document-shapes, which
