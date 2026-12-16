@@ -121,11 +121,15 @@ The five approved concepts of `website-concept` v1 (eight were written).
   site in one picture, and it matches the depth of the references.
 - Approved by: `creative-director`, 2026-12-22
 
+## Shortlist
+- drum-glow, cup-layers, bean-path, quoz-map: each premium; sack-skyline
+  is held back.
+
 ## Client pick
 
 - Pick: drum-glow
-- Order: drum-glow, cup-layers, bean-path, quoz-map, sack-skyline
-- Turned down: sack-skyline, the sacks look like clip art to us.
+- Order: drum-glow, cup-layers, bean-path, quoz-map
+- Turned down: bean-path, too close to a coffee-chain look for us.
 - Comments: we like the drum; keep the brass plate small.
 - By: Hadi, owner of the roastery, client
 - Date: 2026-12-24
@@ -145,3 +149,4 @@ Not applicable: this is the first look of the site.
 | `graphic-designer` | Read the chosen look | - |
 | `web-developer` | Read the chosen look | - |
 | `copywriter` | Read the chosen idea | - |
+| `account-manager` | Show the shortlist, record the pick | 2026-12-23 |

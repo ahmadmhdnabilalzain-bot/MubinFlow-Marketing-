@@ -113,5 +113,6 @@ or "Not applicable:" and why.
 | `graphic-designer` | reads the chosen look | - |
 | `web-developer` | reads the chosen look | - |
 | `copywriter` | reads the chosen idea | - |
+| `account-manager` | shows the shortlist to the client, records the pick | - |
 One row per consumer; `By` is a date or `-`; no condition inside a row.
 ```
