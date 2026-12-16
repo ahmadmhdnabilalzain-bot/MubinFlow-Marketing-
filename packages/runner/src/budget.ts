@@ -25,12 +25,12 @@ export const CHARS_PER_TOKEN = 3;
 export const OUT_TOKENS = 1500;
 
 // A Gemini model is priced from the gateway's table (micros a token
-// is dollars per million). The table holds no cheaper rate for a
-// cached token, so one is priced as input and the estimate is not low.
+// is dollars per million), a cached token at the table's cached row.
 function geminiPrice(model: string): Price | undefined {
   const i = GOOGLE_USAGE_PRICES.rows[`${model}:in`];
   const o = GOOGLE_USAGE_PRICES.rows[`${model}:out`];
-  return i && o ? { input: i.micros, cacheRead: i.micros,
+  const c = GOOGLE_USAGE_PRICES.rows[`${model}:cached`];
+  return i && o ? { input: i.micros, cacheRead: c?.micros ?? i.micros,
     cacheWrite: i.micros, output: o.micros } : undefined;
 }
 

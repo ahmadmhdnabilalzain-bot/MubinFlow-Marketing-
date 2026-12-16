@@ -48,18 +48,20 @@ export function geminiTools(tools: SessionTool[],
   return out;
 }
 
-/** Micros a token for a model, from the price table. */
-export function geminiRates(model: string): { in: number; out: number } {
+/** Micros a token for a model, from the price table. A model with no
+ * cached row prices a cached token as input, so a figure is not low. */
+export function geminiRates(model: string):
+  { in: number; out: number; cached: number } {
   const i = GOOGLE_USAGE_PRICES.rows[`${model}:in`];
   const o = GOOGLE_USAGE_PRICES.rows[`${model}:out`];
   if (!i || !o) throw new Error(`gemini session: no price for ${model}`);
-  return { in: i.micros, out: o.micros };
+  const c = GOOGLE_USAGE_PRICES.rows[`${model}:cached`];
+  return { in: i.micros, out: o.micros, cached: c?.micros ?? i.micros };
 }
 
 type Meta = Record<string, number | undefined>;
 
-/** One call's usage and cost. A cached token is priced as an input
- * token (the table holds no cheaper rate), so the figure is never low. */
+/** One call's usage and cost; cached tokens at the cached rate. */
 export function geminiUsage(m: Meta, model: string):
   { usage: RunUsage; micros: number } {
   const r = geminiRates(model);
@@ -70,7 +72,8 @@ export function geminiUsage(m: Meta, model: string):
     + (m["thoughtsTokenCount"] ?? 0);
   return { usage: { inputTokens: Math.max(0, prompt - cached),
     outputTokens: out, cachedTokens: cached },
-  micros: Math.ceil(prompt * r.in + out * r.out - 1e-9) };
+  micros: Math.ceil((prompt - cached) * r.in + cached * r.cached
+    + out * r.out - 1e-9) };
 }
 
 function inline(r: ToolReply): Part[] {

@@ -1,7 +1,7 @@
 // Live run: the creative director on gemini-4-carbon through the real
 // runner and the Google relay. A picture of the repo comes back in a
 // tool reply; the question is one only its pack answers. Run twice, to
-// show the second reading the cache. Cap USD 1.00, internal job.
+// show the second reading the cache. Cap USD 2.00 in all (1.00 first, 1.00 more on the lead's word), internal job.
 // Usage: NODE_USE_ENV_PROXY=1 MARKETING_GEMINI_RELAY=https://mf-gemini-relay.mubinflow.workers.dev \
 //   MF_JOBS_ROOT=lab/w-cd-gemini/jobs node --import tsx lab/w-cd-gemini/run.mts
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -17,7 +17,7 @@ const OUT = path.join(ROOT, "lab/w-cd-gemini/run");
 const JOB = "INT-cd-gemini";
 const PICTURE = path.join(ROOT, "lab/landing-concepts/c1.jpg");
 const jobs = path.resolve(process.env["MF_JOBS_ROOT"] ?? "lab/w-cd-gemini/jobs");
-writeCap(jobDir(jobs, JOB) as string, 1.0);
+writeCap(jobDir(jobs, JOB) as string, 2.0);
 
 const host: MarketingToolHost = { call: async (name) => marketingOk({
   output: name === "artifact_read" ? { facts: "The client's landing "
@@ -36,12 +36,12 @@ const task = { id: "00000000-0000-4000-8000-0000000000c1",
   period: "2026-12", version: 1, state: "running" as const,
   createdAt: "2026-12-16T09:00:00.000Z", jobNumber: JOB };
 
-for (const n of [1, 2]) {
+for (const n of [3]) {
   mkdirSync(OUT, { recursive: true });
   const runner = createRunner({ root: ROOT, session: sdkSession(),
     sink: fileSink(OUT, `run-${n}`), jobsRoot: jobs,
     clock: marketingTestClock().port, ids: () => task.id,
-    limits: { maxTurns: 12, maxSeconds: 300, maxCostMicros: 400_000 } });
+    limits: { maxTurns: 12, maxSeconds: 300, maxCostMicros: 800_000 } });
   const r = await runner.run(task.client, { task, tools: host });
   writeFileSync(path.join(OUT, `result-${n}.json`), JSON.stringify(r, null, 1));
   console.log(n, JSON.stringify(r.ok ? r.run : r));

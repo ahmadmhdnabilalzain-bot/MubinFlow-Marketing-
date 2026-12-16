@@ -126,7 +126,7 @@ describe("the Gemini session", () => {
     const u = geminiUsage({ promptTokenCount: 1000,
       candidatesTokenCount: 100, thoughtsTokenCount: 50,
       cachedContentTokenCount: 600 }, "gemini-4-carbon");
-    expect(u.micros).toBe(1000 * 4 + 150 * 20);
+    expect(u.micros).toBe(400 * 4 + 600 * 0.2 + 150 * 20);
     expect(u.usage).toEqual({ inputTokens: 400, outputTokens: 150,
       cachedTokens: 600 });
   });

@@ -21,12 +21,18 @@ Live, 16 Dec 2026, through the real runner and the Google relay.
 - Vision: `vision/vision.json`: the model describes carved stone
   channels feeding two of eight oval basins, sand stone and turquoise
   water, no text. That is what c1.jpg shows.
-- NOT shown: a finished creative-director answer. My own per-run limit
-  (USD 0.40) stopped both runs before the final message, and the
-  job's cap of USD 1.00 is spent. One agent turn costs about USD 0.12
-  to 0.15 because the system prompt and tools are about 28000 tokens,
-  and the gateway and this session price a cached token as a full
-  input token (the price table has no cached row).
+- Run 3 (after the lead raised the cap to USD 2.00 and the per-run
+  limit to 0.80, and after cached tokens were priced from Google's
+  page: USD 0.20 per million for gemini-4-carbon, read 2026-12-16 at
+  https://aistudio.google.com/docs/pricing): a FINISHED answer
+  (`run/run-3.jsonl`, `run/result-3.json`). It names the order of
+  judgement from `creative-director/frameworks/critique-method.md`,
+  and describes the picture truly: overhead limestone slab, inlet
+  channel top right, header trough, eight oval basins in two rows, the
+  two upper-left basins holding turquoise water, no text. 5 turns,
+  130454 cached tokens read, cost USD 0.2944.
+- Runs 1 and 2 were stopped by a 0.40 per-run limit before a final
+  message; they are kept as the first attempts.
 
 ## Metered usage (job INT-cd-gemini, cap USD 1.00)
 
@@ -41,9 +47,12 @@ Live, 16 Dec 2026, through the real runner and the Google relay.
 | 02:21:14 | client-brief | 32975 | 549 | 0.14288 |
 | 02:22:02 | vision-check | 108 | 13 | 0.000692 |
 | 02:22:07 | vision-check | 1261 | 46 | 0.005964 |
+| 02:37:59 | client-brief | 28032 | 276 | 0.117648 |
+| 02:38:07 | client-brief | 30084 | 348 | 0.024522 |
+| 02:38:17 | client-brief | 33182 | 450 | 0.031791 |
+| 02:38:40 | client-brief | 43343 | 1561 | 0.078497 |
+| 02:38:52 | client-brief | 44956 | 952 | 0.041947 |
 
-Total of the lines: USD 0.9484.
+Total of the lines: USD 1.2428 of the cap of USD 2.00. Lines up to 02:22 were metered with cached tokens at the input price (before the cached row); run 3 used the cached row.
 
-The last `client-brief` line (02:21:14) was a call sent after the run
-was stopped: the session did not check the stop signal before sending.
-Fixed since (test "sends nothing once the run is stopped").
+The call at 02:21:14 was sent after the run was stopped: the session did not check the stop signal first. Fixed (test "sends nothing once the run is stopped").
