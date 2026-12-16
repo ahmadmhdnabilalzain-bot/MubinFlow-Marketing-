@@ -1151,3 +1151,27 @@ figures stay from S17 and S18.
   cartesian field. Verbatim: "Shall be set to 0 to indicate that
   spherical coordinates are used. Shall be set to 1 to indicate that
   Cartesian coordinates are used."
+
+## S40300
+- title: UI SFX (uisfx), README
+- publisher: Romain Simon, GitHub
+- url: https://github.com/romainsimon/uisfx
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: X
+- supports: idea source only (MIT code, CC0 audio); no code, wording
+  or sound copied. Verbatim: "switch the whole product between twelve
+  coherent sonic personalities without changing interaction code";
+  "Every pack implements every cue."
+
+## S40301
+- title: SFX Kit, README
+- publisher: Wyzowl, GitHub
+- url: https://github.com/wyzowl/sfx-kit
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: X
+- supports: idea source only (CC0); no code, wording or sound copied.
+  Verbatim: "Every sound comes with the data needed to choose it, place
+  it in time and mix it: what it is, when to use it and when not to,
+  its length, its sync point and its level."

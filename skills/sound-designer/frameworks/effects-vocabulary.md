@@ -30,6 +30,66 @@ person must listen before one reaches a client.
 Use them for interface motion, counters and joins; use a generated or
 licensed effect for anything that must sound physical (a pour, a door).
 
+## Meanings and brand packs
+
+A film asks for a sound by what it means, and the client's brand
+picks the style. The idea is borrowed from two open libraries [S40300]
+[S40301]; every sound here is made by our own synth, so none is
+copied. In a composition, `soundPack` (one of the four below) is
+the one place a brand is chosen; `soundEvents` then name meanings and
+no scene changes. A meaning without a pack is refused with the pack
+names. The seven cues and `bed` above keep their names and sounds in
+every pack.
+
+The 20 meanings, by when to use each:
+
+- **Interface**: `tap` (a press), `toggle` (a switch flips), `select`
+  (the chosen item), `hover` (a pointer rests, never on touch),
+  `type` (a key, thin it out), `count` (a counter step), `progress`
+  (a bar moves on), `pop` (an element appears), `dismiss` (it leaves).
+- **Outcome**: `success` (done), `error` (failed), `alert` (a warning
+  that can be fixed), `notify` (a message arrives), `send` (it leaves).
+- **Motion**: `swipe` (a finger flick), `whoosh` (a join, peak in the
+  middle), `reveal` (a build that ends on the frame), `impact` (a slam
+  or landing).
+- **Brand**: `logo` (the last note is the logo landing), `celebrate`
+  (a goal reached; never for serious subjects).
+
+Every sound carries five labels, read from `labelsOf(meaning, pack)`:
+use for, avoid for, `syncAt` (seconds into the file where the moment
+lands; start the file at the moment minus `syncAt`, and the engine
+does it), `fitsSeconds` (the moment lengths it suits; its own length
+is inside) and `underVoiceDb` (how far under a voice-over it sits:
+`impact` 8, `logo` 10, `success` 14, `tap` 20, `hover` 26, plus the
+pack's offset).
+
+The four packs:
+
+- **calm**: soft attack, near-sine, long tails; sits 3 dB further
+  under. Suits clinics, wellness, hospitality, property, private
+  banking. Not for sport, launches or urgency.
+- **crisp**: bright, dry, short, a clean click. Suits fintech,
+  software, retail apps, logistics, telecoms. Not for heritage,
+  family or comfort brands.
+- **warm**: rounded, low, wooden, a dark top; sits 2 dB further under.
+  Suits food, family, hospitality, heritage, community. Not for exact,
+  bright tech or finance.
+- **bold**: heavy, saturated, a low octave; sits 2 dB closer. Suits
+  automotive, sport, fitness, launches, entertainment. Not for quiet,
+  premium or care brands.
+
+Choosing a pack for a brand: take the brand's voice from its brand
+book, not from taste: a quiet, premium or caring voice is calm; an
+exact, fast, digital voice is crisp; a family, food or heritage voice
+is warm; an energetic, loud voice is bold. One pack per brand, kept
+across every film and ad so the sound becomes a signature. [judgment]
+Two brands in one film (a partner ad) use the host brand's pack.
+Listen to `tap`, `success` and `logo` in the chosen pack before the
+brief is signed; the packs are measured, not heard, and a person must
+listen before one reaches a client. If a pack makes `impact` or `logo`
+too heavy under the voice, raise `underVoiceDb` by 2 to 4 dB in the
+event's `gainDb`, never remove the label.
+
 ## Generated effects (ElevenLabs)
 
 - Model `eleven_text_to_sound_v3` follows several instructions in one

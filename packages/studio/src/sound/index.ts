@@ -13,3 +13,4 @@ export * from './track';
 export * from './kit';
 export * from './compose';
 export * from './synth';
+export * from './pack-sound';
