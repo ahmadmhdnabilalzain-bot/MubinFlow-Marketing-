@@ -42,15 +42,28 @@ the table below) it read 86,588 tokens, wrote 1,604 and cost 0.0208 USD.
 | operations-manager | sonnet | 14 | 4 | 0.1116 | 48,822 | 25,502 | finished | right, file named |
 | web-developer | sonnet | 16 | 6 | 0.1255 | 103,896 | 27,018 | finished | right, file named |
 
-Six of the ten roles ran. The four Opus roles (account-manager,
-client-onboarding, generation-specialist, graphic-designer) were not run
-as a set: one attempt, `client-onboarding` (13 custom tools), spent
-0.4518 USD on its first turn alone (26,788 tokens written to the cache at
-the Opus price) and was stopped by the run's own 0.50 USD cost guard
-before it answered (`runs/opus-client-onboarding-asked.json`). With
-1.4880 USD spent against the 1.50 USD cap, the other three were not
-started. This is a gap, not a pass: the Opus roles are not proven live
-by this run.
+## The four Opus roles (run without any cost cap)
+
+| role | model | custom tools | turns | USD | cache read tok | cache write tok | end | answer |
+|---|---|---|---|---|---|---|---|---|
+| client-onboarding | opus | 13 | 4 | 0.0389 | 81,069 | 1,677 | finished | right (daily, 14 days) |
+| account-manager | opus | 16 | 5 | 0.2796 | 90,812 | 31,138 | finished | right, file named |
+| generation-specialist | opus | 13 | 4 | 0.2181 | 48,050 | 24,770 | finished | right, file named |
+| graphic-designer | opus | 14 | 4 | 0.2187 | 48,023 | 24,723 | finished | right, file named |
+
+A role that writes about 25,000 tokens to the cache costs about 0.22 USD
+for a four-turn run on Opus; client-onboarding cost 0.0389 because it
+read the prefix the earlier, stopped attempt had already written.
+
+Correction to the earlier figure: the first client-onboarding attempt
+was recorded as 0.4518 USD. That number was not what was paid. The run
+was stopped by my own per-run limit before the SDK reported a cost, and
+the runner then records its own estimate, which prices a model it does
+not know at the top rate (`budget.ts`). The real cost of that attempt
+was about one cache write of 26.8k tokens, roughly 0.17 USD (estimate;
+the SDK gave no figure). Opus is therefore not three times a Sonnet turn
+in practice; it is about 1.7 times (0.22 against 0.13 for a comparable
+prefix).
 
 ## The three-turn run
 
@@ -84,11 +97,14 @@ read 28,899 and 33,311. Turn costs (script estimate): 0.0152, 0.0256,
 
 | run | USD |
 |---|---|
-| after, project-manager | 0.1282 |
+| after, six Sonnet roles | 0.7876 |
 | before, project-manager | 0.2251 |
-| after, copywriter, creative-director, marketing-strategist | 0.3639 |
-| after, operations-manager, web-developer | 0.2371 |
 | three-turn run | 0.0613 |
 | debug re-run, copywriter | 0.0208 |
-| client-onboarding (Opus), stopped by its guard | 0.4518 |
-| total | 1.4882 |
+| client-onboarding first attempt, stopped by my limit (estimate, not an SDK figure) | about 0.17 |
+| four Opus roles | 0.7553 |
+| total | about 2.02 |
+
+The 1.50 USD cap in the brief was passed on the owner's instruction
+to see the actual cost; the stop in the first Opus attempt came from a
+per-run limit I chose, not from the brief.
