@@ -154,7 +154,7 @@ describe("the search service names all five parts (LEDGER 4lg)", () => {
   const keys = ["seo", "geo", "aeo", "aio", "sxo"] as const;
   for (const [name, m] of [["en", en], ["ar", ar]] as const) {
     it(`${name}: each part has its plain line`, () => {
-      const money = m.me.money as Record<string, string>;
+      const money = m.me.money as unknown as Record<string, string>;
       keys.forEach((k, i) => {
         const line = `${money[`${k}Note`]} ${money[`${k}More`] ?? ""}`;
         expect(line, k).toContain(FIVE[i]);
@@ -164,10 +164,10 @@ describe("the search service names all five parts (LEDGER 4lg)", () => {
     });
   }
   it("words the lines as the owner's settled text", () => {
-    const money = en.me.money as Record<string, string>;
+    const money = en.me.money as unknown as Record<string, string>;
     expect(`${money.sxoNote} ${money.sxoMore}`).toBe("SXO: The page people "
       + "land on answers them and leads them to get in touch.");
-    const arm = ar.me.money as Record<string, string>;
+    const arm = ar.me.money as unknown as Record<string, string>;
     expect(`${arm.aioNote} ${arm.aioMore}`).toBe("AIO: الظهور في الملخص "
       + "الذي يعرضه Google أعلى نتائجه.");
   });
