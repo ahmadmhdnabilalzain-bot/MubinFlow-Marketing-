@@ -5,7 +5,12 @@ decides how well. The cro-specialist owns hypotheses and test
 statistics; you own how a page looks and works so a visitor acts.
 Hooks for experiments are in [A/B hooks](ab-test-hooks.md).
 
-Verified: 2026-12-11
+Verified: 2026-12-16
+
+Map: for page order and numbers, read "Order of design decisions". For
+doubts and risk, read "Objections and risk". For each block of a page,
+read "Section modules". For clinics, read "Health claims". For a fixed
+fee, read "The 20-hour trade-off table".
 
 ## What a senior does first
 
@@ -47,6 +52,89 @@ not the company's message. [judgment]
 - Sample size is the cro-specialist's call; a page with a few dozen
   visits a month cannot be A/B tested; use a bigger change and compare
   periods. [judgment]
+
+## Objections and risk
+
+- List the visitor's top three doubts (ask the client and the
+  cro-specialist; mine enquiries and reviews). Answer each beside the
+  action with a true term: price, cancellation, reply time, who does
+  the work. Done when no doubt is answered only in the footer.
+  [judgment]
+- Decision moment: the point where the visitor commits is where the
+  proof and the risk line sit, beside the action, not a screen away.
+  [judgment]
+- Risk reducers must be real and kept: a free quote, a cancellation
+  term, a reply promise the client confirms in writing. Never invent
+  a guarantee, a count or a deadline. [judgment]
+- Lead quality: one qualifying field (budget band, area, timing) that
+  lets the client sort leads; name the gate in the page spec. A
+  field that only adds friction goes. [judgment]
+- Demo of a product: show the real thing full-bleed (a recording or
+  screenshot at true size), labelled; never a mock window or a
+  dashboard drawn as decoration (anti-patterns).
+
+## Section modules
+
+One block per module: job, must contain, fails when. Content is the
+client's; no invented proof in any module. [judgment]
+
+- **Value proposition**: job, say who it is for and what they get.
+  Holds a 2 to 4 word headline, one sub-line, the action. Fails when it
+  names the company, or two promises compete.
+- **Trust**: job, remove the first doubt. Holds licence line, years,
+  named people, supplied logos only with permission. Fails with a logo
+  strip nobody agreed to or a badge nobody can check.
+- **Services**: job, route by need. Holds outcome first, one line,
+  a link to the detail page. Fails with department names or no link.
+- **Product showcase**: job, show the thing. Holds real photos or
+  captures, price or "from" price, the next step. Fails with stock
+  images or a mock window standing for the product.
+- **Features**: job, answer "what do I get". Holds features ordered by
+  the buyer's need, each with its benefit. Fails as a list of icons
+  with no reason.
+- **Process**: job, lower fear of the unknown. Holds 3 to 5 steps:
+  input, action, outcome. Fails when a simple job is inflated to seven
+  steps.
+- **Benefits**: job, turn features into outcomes. Quantify only with a
+  dated source on the claims log. Fails with "faster, better" and no
+  number or example.
+- **Case study**: job, prove the result. Holds client (written
+  permission, or anonymised and said so), challenge, scope, approach,
+  outcome with method and period. Fails with an invented client or a
+  figure with no source.
+- **Testimonials**: job, borrow trust. Holds a real quote, name, role,
+  a face if consented. Fails when written by us or unsigned.
+- **Comparison**: job, help a choice. A real table (`th` with `scope`),
+  limits and exclusions in a visible note; on a phone, label and value
+  rows. Fails when the rival column is a straw man.
+- **Pricing**: job, remove price doubt. Holds price, period, VAT
+  stated, setup fee, renewal and cancellation terms in one view. Fails
+  with a price that grows at checkout. See compliance pack.
+- **Team**: job, show who does the work. Holds real names, roles,
+  photos supplied. Fails with stock people or invented staff.
+- **Statistics**: job, give scale. Holds figure, unit, period, source
+  line; animate once, and only when the number is the point. Fails
+  with an unsourced figure or a decorative counter.
+- **FAQ**: job, answer doubts before they become a call. Real
+  questions from enquiries in `details` and `summary`, answers of two
+  or three lines, a link on. [S45401] Fails with questions we made up.
+- **Lead CTA**: job, take the enquiry. One form, 3 to 6 fields, a
+  result-worded button, reply time, privacy line. Fails with two forms
+  or a vague "Contact us".
+- **Newsletter**: job, keep the visitor. Says what, how often, how to
+  leave; consent box unticked. Fails when it is the only action.
+- **Contact**: job, make reaching the client easy. Only channels the
+  client answers (WhatsApp, phone, form, map). Fails with a fake pin
+  or an unwatched address.
+- **Editorial story**: job, give the reason to believe. Holds one idea,
+  true facts, one image. Fails as a wall of text, or as a history
+  nobody asked for.
+- **Data visualisation**: job, show a number's shape. A simple chart
+  with a table or text equivalent, units and source. Fails when it is
+  a dashboard shown as page content (barred); ask the
+  marketing-analyst for chart choice.
+- **Final CTA**: job, one next step. Wording differs from the hero's;
+  repeated identical banners fail.
 
 ## When the standard move is wrong
 

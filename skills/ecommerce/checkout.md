@@ -43,6 +43,28 @@ average across the studies it collects. Core Web Vitals targets were
 re-read on web.dev: LCP 2.5 seconds, INP 200 milliseconds, CLS 0.1, at
 the 75th percentile, all three needed to pass.
 
+## Payment and order states
+
+- Never show "paid" or "order confirmed" until the provider's server
+  event says so: the browser return is a hint, the webhook is the
+  record. [S45451] Until then show "payment pending" with what happens
+  next and a way to check.
+- Show "payment failed" with the reason in plain words (card declined,
+  3-D Secure not completed), the retry button and a second method.
+  Keep the basket.
+- Block double submit: disable the pay button while the call runs, and
+  send one idempotency key per attempt so a retry cannot charge twice.
+  [S45450]
+- Offer a cancel or return route: a link to the return and refund
+  terms, the contact channel and the time it takes, on the confirmation
+  and in the email. Refunds are the client's and provider's process;
+  the page states it, never promises it.
+- Order status: a view by order number and phone for guests, listing
+  placed, paid, packed, out for delivery, delivered, cancelled,
+  refunded. Each state is true or absent. [judgment]
+- Web build: the web-developer's API and webhooks note covers the
+  webhook and key handling.
+
 ## Instrument it
 
 Track the funnel: cart view, checkout start, address done, payment

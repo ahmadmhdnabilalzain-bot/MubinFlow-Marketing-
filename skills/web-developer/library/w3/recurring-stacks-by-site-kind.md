@@ -101,6 +101,43 @@ carousels, video. One layer on first load (see first frame and gates).
 Shopify-based sites in the set ran 13 to 27 MB on desktop, one with 588
 requests; set a request budget too.
 
+## Kinds with no teardown playbook
+
+No award teardown covers these. Defaults are judgment, DOM-first, no 3D
+engine unless the client's idea needs one. [judgment] UAE only; Arabic
+and right-to-left in each.
+
+- **Industrial B2B with technical data**: static or server-rendered
+  pages, one product page per item with a spec table (`th scope`,
+  units, a downloadable datasheet as PDF). Default stack: Astro or
+  Next.js plus a form route. RFQ form: company, contact, product,
+  quantity, delivery emirate, file upload (size and type limits, server
+  re-check); reply time stated. Traps: a spec locked in an image;
+  an RFQ that asks for a trade licence upfront; no Arabic units.
+- **Property listings and map**: listing pages as HTML with price,
+  area in square feet, emirate and area, permit number as the client
+  supplies it (a marked placeholder if missing, never invented).
+  Default: server-rendered list, filters as links, a map loaded after
+  interaction (static image first). Traps: map script on first load;
+  filters that need JavaScript to show any listing; sample listings
+  shown as live stock.
+- **Documentation or knowledge site**: static generation from
+  Markdown, a heading outline, search, code with copy button, a sidebar
+  that works by keyboard, versions labelled. Default: Astro or a docs
+  generator; no scroll effects. Traps: a script-only search; headings
+  that skip levels; untranslated navigation on the Arabic side.
+- **Public service or nonprofit**: accessibility first, plain language
+  (WCAG 2.2 AA is the target, never a claim), forms with clear errors,
+  large targets, low weight for slow phones, contact and opening hours
+  prominent, no consent wall over the task. Traps: a PDF-only form;
+  donation or payment state shown as done before the provider says so
+  (see the ecommerce checkout note); decorative motion.
+- **Corporate site**: a calm DOM site, sections from
+  [CRO page design](../../frameworks/cro-page-design.md); proof only
+  from the client.
+- **SaaS marketing site**: use
+  [tech product page](playbook-tech-product-page.md).
+
 ## Picking an engine when it is not Three.js
 
 - **PlayCanvas**: when an editor for non-coders is needed or Gaussian

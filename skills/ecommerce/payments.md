@@ -72,6 +72,19 @@ frameworks/wallet-and-bnpl-tests.md.
 - When removing COD is wrong: a segment with low card penetration that
   you cannot reach otherwise. Test with a prepaid incentive first.
 
+## Payment states on the page
+
+- The page may say "paid" only after the provider's confirmation event
+  reaches the server; a redirect back is not proof. [S45451]
+- Pending (bank approval, 3-D Secure, pay later review) and failed are
+  separate states with their own text and next step; a pending order
+  holds stock for a stated time, then releases it. [judgment]
+- One idempotency key per payment attempt; a double tap or a retry
+  returns the first result. [S45450]
+- A cancelled or refunded order shows the refund route and the days
+  the provider quotes; refund tooling is asked of each provider in
+  writing (see the menu above).
+
 ## Failure modes
 
 - Payment errors hidden in analytics: track failed-payment rate by

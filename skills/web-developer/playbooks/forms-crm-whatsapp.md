@@ -41,6 +41,11 @@ controls. Goes into the `landing-page-build` and `qa-report`.
 8. **Thank-you state.** Show a clear confirmation, the expected response
    time, and a WhatsApp or call option; set the focus to the message
    for screen readers. Fire the conversion here once. [judgment]
+   Status text sits in a polite live region (`role="status"`) or takes
+   focus; on failure the message names the retry. [S45400] Beside the
+   submit button put a one-line privacy notice with a link, worded by
+   the compliance pack. Done when a screen reader announces success
+   and failure.
 9. **Failure path.** If the CRM call fails, store the submission in a
    queue and retry; alert the operations-manager after three failures.
    Done when a forced CRM failure still stores the lead.
