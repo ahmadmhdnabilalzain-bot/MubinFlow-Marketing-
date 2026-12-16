@@ -38,6 +38,19 @@ Then do section B at once. Do not ask the owner anything these answer.
     WebCodecs scroll video, licence traps, Arabic fonts).
 - The owner's verdict on the 14 Dec home (`site-v2/`): 3 out of 10.
   Not a page that makes a visitor think the agency is highly capable.
+- 16 Dec (LEDGER 4jn): the owner's website designer manual was
+  audited rule by rule against the web packs (about 2,000 rows) and
+  its missing rules written in, in the packs' own words and sourced:
+  discovery sheet and per-page record, section modules, page shell
+  and footer, SVG, file upload, front-end security, account screens,
+  payment states, accessibility testing mix, token layers, budgets,
+  web-side SEO, QA steps and the qa-report fields, five pass or fail
+  gates before the reviewer's score, the six-dimension gate, the
+  currentness rule. The recorded rules won every conflict (never
+  list, UAE only, no people in tests, 0 to 4 score). The manual is
+  not in the repository. Six outside repositories were vetted:
+  nothing installed; their licence traps are in
+  `library/craft/licence-traps.md`.
 - Nothing GPU-side has ever run: the Runpod endpoint does not exist
   yet. The owner creates it (section C).
 
