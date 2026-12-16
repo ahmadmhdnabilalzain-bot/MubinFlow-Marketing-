@@ -82,10 +82,10 @@ summary.bad{color:var(--bad)}
 <body>
 <main>
 <h1>Website job flow</h1>
-<p class="sub">LEDGER 4lm, 4lo, 4lu, 4ln. 10 of 15 steps proven by code and
+<p class="sub">LEDGER 4lm, 4lo, 4lu, 4ln. 12 of 15 steps proven by code and
 tests. Generated from flow.json; nothing here is written by hand.</p>
 <p class="key">Red and dashed: no proof (missing). Dotted back-arrows are
-loops; pills are approvals. 21 elements are red.</p>
+loops; pills are approvals. 16 elements are red.</p>
 <svg class="chart" viewBox="0 0 1330 4526" role="img" aria-label="Flowchart of
 the website job">
 <defs>
@@ -166,9 +166,9 @@ marker-end="url(#arrow-bad)"/>
 is</text>
 <text x="666" y="3541.25" class="l bad" text-anchor="end">told what to
 fix</text>
-<path class="edge yes bad" d="M700,3621.5 H685 V3735 H375 V3753"
-marker-end="url(#arrow-bad)"/>
-<text x="679" y="3615.5" class="l bad" text-anchor="end">yes</text>
+<path class="edge yes ok" d="M700,3621.5 H685 V3735 H375 V3753"
+marker-end="url(#arrow-ok)"/>
+<text x="679" y="3615.5" class="l ok" text-anchor="end">yes</text>
 <path class="edge next ok" d="M375,3167 V3298" marker-end="url(#arrow-ok)"/>
 <path class="edge next ok" d="M375,3356 V3753" marker-end="url(#arrow-ok)"/>
 <path class="edge next ok" d="M375,3850 V3910" marker-end="url(#arrow-ok)"/>
@@ -393,8 +393,7 @@ proven</text>
 <text x="375" y="2481" class="t" text-anchor="middle">Client pays the
 order</text>
 <text x="375" y="2495" class="s" text-anchor="middle">client</text>
-<text x="375" y="2512" class="p bad" text-anchor="middle">missing: pay-link,
-agents</text>
+<text x="375" y="2512" class="p bad" text-anchor="middle">missing: agents</text>
 </g>
 <g id="n-details">
 <rect class="shape ok" x="250" y="2580" width="250" height="136" rx="8"/>
@@ -441,8 +440,7 @@ proven</text>
 hosting</text>
 <text x="375" y="2994" class="t" text-anchor="middle">provider</text>
 <text x="375" y="3008" class="s" text-anchor="middle">client</text>
-<text x="375" y="3025" class="p bad" text-anchor="middle">missing: hosting-ask,
-agents</text>
+<text x="375" y="3025" class="p bad" text-anchor="middle">missing: agents</text>
 </g>
 <g id="n-guide-have">
 <polygon class="shape bad" points="825,3093 950,3165.5 825,3238 700,3165.5"/>
@@ -486,13 +484,12 @@ steps</text>
 agents</text>
 </g>
 <g id="n-host-ok">
-<polygon class="shape bad" points="825,3550 950,3621.5 825,3693 700,3621.5"/>
+<polygon class="shape ok" points="825,3550 950,3621.5 825,3693 700,3621.5"/>
 <text x="825" y="3597" class="t" text-anchor="middle">Records and site</text>
 <text x="825" y="3613" class="t" text-anchor="middle">right?</text>
 <text x="825" y="3627" class="s" text-anchor="middle">project-manager</text>
 <text x="825" y="3640" class="s" text-anchor="middle">(sonnet-5-5)</text>
-<text x="825" y="3657" class="p bad" text-anchor="middle">missing:
-host-verify</text>
+<text x="825" y="3657" class="p ok" text-anchor="middle">proven (1)</text>
 </g>
 <g id="n-host-grant">
 <rect class="shape bad" x="250" y="3093" width="250" height="74" rx="8"/>
@@ -513,7 +510,7 @@ hosting</text>
 agents</text>
 </g>
 <g id="n-host-check">
-<rect class="shape bad" x="250" y="3753" width="250" height="97" rx="8"/>
+<rect class="shape ok" x="250" y="3753" width="250" height="97" rx="8"/>
 <text x="375" y="3772" class="t" text-anchor="middle">Live check of the
 site</text>
 <text x="375" y="3786" class="s" text-anchor="middle">cro-specialist
@@ -523,8 +520,8 @@ site</text>
 <text x="375" y="3812" class="s" text-anchor="middle">seo-specialist
 (sonnet-5-5), web-developer</text>
 <text x="375" y="3825" class="s" text-anchor="middle">(sonnet-5-5)</text>
-<text x="375" y="3842" class="p bad" text-anchor="middle">missing:
-live-check</text>
+<text x="375" y="3842" class="p ok" text-anchor="middle">proof: 1 requirement
+proven</text>
 </g>
 <g id="n-host-revoke">
 <rect class="shape bad" x="250" y="3910" width="250" height="58" rx="8"/>
@@ -551,10 +548,10 @@ chat</text>
 <text x="825" y="4061" class="s" text-anchor="middle">web-developer
 (sonnet-5-5), client</text>
 <text x="825" y="4078" class="p bad" text-anchor="middle">missing:
-adjust-record, adjust-chat</text>
+adjust-chat</text>
 </g>
 <g id="n-live">
-<rect class="shape bad" x="250" y="4231" width="250" height="110" rx="8"/>
+<rect class="shape ok" x="250" y="4231" width="250" height="110" rx="8"/>
 <text x="375" y="4250" class="t" text-anchor="middle">QA, deploy live, live
 check</text>
 <text x="375" y="4264" class="s" text-anchor="middle">cro-specialist
@@ -567,8 +564,8 @@ check</text>
 (sonnet-5-5), web-developer</text>
 <text x="375" y="4316" class="s" text-anchor="middle">(sonnet-5-5),
 client</text>
-<text x="375" y="4333" class="p bad" text-anchor="middle">missing:
-live-record-calls</text>
+<text x="375" y="4333" class="p ok" text-anchor="middle">proof: 3 requirements
+proven</text>
 </g>
 <g id="n-end">
 <rect class="shape ok" x="250" y="4423" width="250" height="43" rx="24"/>
@@ -637,11 +634,10 @@ access</text>
 ok-grant-client</text>
 </g>
 <g id="n-ok-final">
-<rect class="shape pill bad" x="514" y="4231" width="170" height="58" rx="25"/>
+<rect class="shape pill ok" x="514" y="4231" width="170" height="58" rx="25"/>
 <text x="599" y="4248" class="t small" text-anchor="middle">Client's final
 approval</text>
-<text x="599" y="4264" class="p bad" text-anchor="middle">missing:
-ok-final-client</text>
+<text x="599" y="4264" class="p ok" text-anchor="middle">approval: client</text>
 </g>
 <g id="n-ok-launch">
 <rect class="shape pill ok" x="514" y="4297" width="170" height="58" rx="25"/>
@@ -1077,9 +1073,20 @@ another order's payment does not count<br>
 <br>
 <code>test: tools/order-wiring.test.mjs</code>
 </li>
-<li class="no">4lo: the order's real payment opens the build gate &mdash; 4lo:
-the build gate reads payments that `visual-flow paid` records by hand; no code
-connects a paid service order (marketingOrderPay) to it</li>
+<li class="ok">4lo, 4lt: the build gate reads the payment of the job's own order
+from the sign-up book; another order's payment does not release it<br>
+<code>packages/marketing/src/marketing/services/job-delivery.ts</code>
+<br>
+<code>export: marketingMayBuild</code>
+<br>
+<code>test: packages/marketing/tests/marketing/job-delivery.test.ts</code>
+<br>
+<code>packages/marketing/src/marketing/services/job-delivery.ts</code>
+<br>
+<code>export: marketingOrderFacts</code>
+<br>
+<code>test: packages/marketing/tests/marketing/job-delivery.test.ts</code>
+</li>
 <li class="ok">4lt: each metered call carries its order id and the margin is
 shown per order<br>
 <code>tools/lib/usage.mjs</code>
@@ -1142,10 +1149,8 @@ animated<br>
 <summary class="bad">step: Client names the hosting provider &mdash;
 partial</summary>
 <ul>
-<li class="no">4lo: where the site is hosted is asked and recorded on the job
-&mdash; where the site is hosted is asked and recorded on the job:
-packages/marketing/src/marketing/services/job-launch.ts marketingRecordHosting:
-no code of the flow calls it, only tests<br>
+<li class="ok">4lo: where the site is hosted is asked and recorded on the
+job<br>
 <code>packages/marketing/src/marketing/services/job-launch.ts</code>
 <br>
 <code>export: marketingRecordHosting</code>
@@ -1222,12 +1227,10 @@ of this node is read from code</li>
 </ul>
 </details>
 <details>
-<summary class="bad">decision: Records and site right? &mdash; missing</summary>
+<summary class="">decision: Records and site right? &mdash; proven</summary>
 <ul>
-<li class="no">4mb: the agent checks the DNS records and the live site and says
-what is wrong &mdash; the agent checks the DNS records and the live site and
-says what is wrong: packages/site-deploy/src/live-check.ts liveCheck: no code of
-the flow calls it, only tests<br>
+<li class="ok">4mb: the agent checks the DNS records and the live site and says
+what is wrong<br>
 <code>packages/site-deploy/src/resolve-check.ts</code>
 <br>
 <code>export: recordProblems</code>
@@ -1295,11 +1298,9 @@ of this node is read from code</li>
 </ul>
 </details>
 <details>
-<summary class="bad">step: Live check of the site &mdash; missing</summary>
+<summary class="">step: Live check of the site &mdash; proven</summary>
 <ul>
-<li class="no">4lo: the live site is checked after the deploy &mdash; the live
-site is checked after the deploy: packages/site-deploy/src/live-check.ts
-liveCheck: no code of the flow calls it, only tests<br>
+<li class="ok">4lo: the live site is checked after the deploy<br>
 <code>packages/site-deploy/src/live-check.ts</code>
 <br>
 <code>export: liveCheck</code>
@@ -1346,12 +1347,9 @@ limit<br>
 </ul>
 </details>
 <details>
-<summary class="bad">step: Adjustment through the chat &mdash; missing</summary>
+<summary class="bad">step: Adjustment through the chat &mdash; partial</summary>
 <ul>
-<li class="no">4lo: each adjustment round is asked and done on a record &mdash;
-each adjustment round is asked and done on a record:
-packages/marketing/src/marketing/services/job-launch.ts marketingAskAdjustment:
-no code of the flow calls it, only tests<br>
+<li class="ok">4lo: each adjustment round is asked and done on a record<br>
 <code>packages/marketing/src/marketing/services/job-launch.ts</code>
 <br>
 <code>export: marketingAskAdjustment</code>
@@ -1359,12 +1357,12 @@ no code of the flow calls it, only tests<br>
 <code>test: packages/marketing/tests/marketing/job-launch.test.ts</code>
 </li>
 <li class="no">4lo: the client asks in the chat and the agent fixes it &mdash;
-4lo: no chat code takes a client's adjustment request and has an agent fix it;
-rounds are recorded by hand</li>
+4lo: the client asks on a job-page form (askChange), not in the chat, and no
+code has an agent make the fix</li>
 </ul>
 </details>
 <details>
-<summary class="bad">step: QA, deploy live, live check &mdash; partial</summary>
+<summary class="">step: QA, deploy live, live check &mdash; proven</summary>
 <ul>
 <li class="ok">4lo: the launch needs the hosting record, the final approval and
 a live check recorded<br>
@@ -1374,13 +1372,8 @@ a live check recorded<br>
 <br>
 <code>test: tools/flow-rows.test.mjs</code>
 </li>
-<li class="no">4lo: the client's final approval and the live check are filed by
-code the flow calls &mdash; the client's final approval and the live check are
-filed by code the flow calls:
-packages/marketing/src/marketing/services/job-launch.ts marketingFinalApproval:
-no code of the flow calls it, only tests;
-packages/marketing/src/marketing/services/job-launch.ts marketingFileLiveCheck:
-no code of the flow calls it, only tests<br>
+<li class="ok">4lo: the client's final approval and the live check are filed by
+code the flow calls<br>
 <code>packages/marketing/src/marketing/services/job-launch.ts</code>
 <br>
 <code>export: marketingFinalApproval</code>
@@ -1515,12 +1508,9 @@ calls it, only tests<br>
 </ul>
 </details>
 <details>
-<summary class="bad">approval: Client's final approval &mdash; missing</summary>
+<summary class="">approval: Client's final approval &mdash; proven</summary>
 <ul>
-<li class="no">4lo: the client's final approval is recorded &mdash; the client's
-final approval is recorded:
-packages/marketing/src/marketing/services/job-launch.ts marketingFinalApproval:
-no code of the flow calls it, only tests<br>
+<li class="ok">4lo: the client's final approval is recorded<br>
 <code>packages/marketing/src/marketing/services/job-launch.ts</code>
 <br>
 <code>export: marketingFinalApproval</code>
@@ -1756,12 +1746,10 @@ yet</li>
 </ul>
 </details>
 <details>
-<summary class="bad">yes: host-ok to host-check: yes &mdash; missing</summary>
+<summary class="">yes: host-ok to host-check: yes &mdash; proven</summary>
 <ul>
-<li class="no">4mb: the agent checks the DNS records and the live site and says
-what is wrong &mdash; the agent checks the DNS records and the live site and
-says what is wrong: packages/site-deploy/src/live-check.ts liveCheck: no code of
-the flow calls it, only tests<br>
+<li class="ok">4mb: the agent checks the DNS records and the live site and says
+what is wrong<br>
 <code>packages/site-deploy/src/resolve-check.ts</code>
 <br>
 <code>export: recordProblems</code>
@@ -2222,10 +2210,10 @@ aria-hidden="true">
 <path d="M10 0v16M4 10l6 8 6-8" fill="none" stroke="currentColor"
 stroke-width="2"/>
 </svg>
-<section class="lane partial">
+<section class="lane proven">
 <h2>
 <span class="n">9</span>The client pays, then the build starts<span class="badge
-partial">partial</span>
+proven">proven</span>
 </h2>
 <div class="client">client: the invoice and the payment page</div>
 <div class="cols">
@@ -2236,9 +2224,13 @@ partial">partial</span>
 another order's payment does not count<br>
 <code>tools/lib/order-wiring.mjs payProblems</code>
 </li>
-<li class="no">4lo: the order's real payment opens the build gate &mdash; 4lo:
-the build gate reads payments that `visual-flow paid` records by hand; no code
-connects a paid service order (marketingOrderPay) to it</li>
+<li class="ok">4lo, 4lt: the build gate reads the payment of the job's own order
+from the sign-up book; another order's payment does not release it<br>
+<code>packages/marketing/src/marketing/services/job-delivery.ts
+marketingMayBuild</code>
+<code>packages/marketing/src/marketing/services/job-delivery.ts
+marketingOrderFacts</code>
+</li>
 <li class="ok">4lt: each metered call carries its order id and the margin is
 shown per order<br>
 <code>tools/lib/usage.mjs writeOrderId</code> <code>tools/lib/order-usage.mjs
@@ -2415,10 +2407,11 @@ class="badge partial">partial</span>
 <div>
 <h3>Requirements</h3>
 <ul>
-<li class="no">4lo: where the site is hosted is asked and recorded on the job
-&mdash; where the site is hosted is asked and recorded on the job:
-packages/marketing/src/marketing/services/job-launch.ts marketingRecordHosting:
-no code of the flow calls it, only tests</li>
+<li class="ok">4lo: where the site is hosted is asked and recorded on the
+job<br>
+<code>packages/marketing/src/marketing/services/job-launch.ts
+marketingRecordHosting</code>
+</li>
 <li class="ok">4lo: a way to connect and host on Cloudflare, a UAE registrar,
 GoDaddy or other<br>
 <code>packages/site-deploy/src/connect.ts connectPath</code>
@@ -2449,10 +2442,11 @@ guide (English and Arabic, their exact records, a picture per step) &mdash; 4mb:
 no code produces or sends a provider set-up guide yet</li>
 <li class="no">4mb: the client does the steps and says when done &mdash; 4mb: no
 code records the client's set-up steps or their completion</li>
-<li class="no">4mb: the agent checks the DNS records and the live site and says
-what is wrong &mdash; the agent checks the DNS records and the live site and
-says what is wrong: packages/site-deploy/src/live-check.ts liveCheck: no code of
-the flow calls it, only tests</li>
+<li class="ok">4mb: the agent checks the DNS records and the live site and says
+what is wrong<br>
+<code>packages/site-deploy/src/resolve-check.ts recordProblems</code>
+<code>packages/site-deploy/src/live-check.ts liveCheck</code>
+</li>
 <li class="no">4mb: the grant is revoked or left to expire when the job is
 delivered &mdash; the grant is revoked or left to expire when the job is
 delivered: packages/domain-connect/src/grant.ts marketingRevoke: no code of the
@@ -2475,23 +2469,23 @@ aria-hidden="true">
 <path d="M10 0v16M4 10l6 8 6-8" fill="none" stroke="currentColor"
 stroke-width="2"/>
 </svg>
-<section class="lane gap">
+<section class="lane partial">
 <h2>
 <span class="n">14</span>Minor adjustments asked in the chat<span class="badge
-gap">gap</span>
+partial">partial</span>
 </h2>
 <div class="client">client: the fixes, in the chat</div>
 <div class="cols">
 <div>
 <h3>Requirements</h3>
 <ul>
-<li class="no">4lo: each adjustment round is asked and done on a record &mdash;
-each adjustment round is asked and done on a record:
-packages/marketing/src/marketing/services/job-launch.ts marketingAskAdjustment:
-no code of the flow calls it, only tests</li>
+<li class="ok">4lo: each adjustment round is asked and done on a record<br>
+<code>packages/marketing/src/marketing/services/job-launch.ts
+marketingAskAdjustment</code>
+</li>
 <li class="no">4lo: the client asks in the chat and the agent fixes it &mdash;
-4lo: no chat code takes a client's adjustment request and has an agent fix it;
-rounds are recorded by hand</li>
+4lo: the client asks on a job-page form (askChange), not in the chat, and no
+code has an agent make the fix</li>
 </ul>
 </div>
 <div>
@@ -2509,10 +2503,10 @@ aria-hidden="true">
 <path d="M10 0v16M4 10l6 8 6-8" fill="none" stroke="currentColor"
 stroke-width="2"/>
 </svg>
-<section class="lane partial">
+<section class="lane proven">
 <h2>
 <span class="n">15</span>QA, final approval, then deployed live<span
-class="badge partial">partial</span>
+class="badge proven">proven</span>
 </h2>
 <div class="client">client sees: approves the launch</div>
 <div class="cols">
@@ -2523,16 +2517,16 @@ class="badge partial">partial</span>
 a live check recorded<br>
 <code>row website-launch needsRecords final-approval</code>
 </li>
-<li class="no">4lo: the client's final approval and the live check are filed by
-code the flow calls &mdash; the client's final approval and the live check are
-filed by code the flow calls:
-packages/marketing/src/marketing/services/job-launch.ts marketingFinalApproval:
-no code of the flow calls it, only tests;
-packages/marketing/src/marketing/services/job-launch.ts marketingFileLiveCheck:
-no code of the flow calls it, only tests</li>
-<li class="no">4lo: the live site is checked after the deploy &mdash; the live
-site is checked after the deploy: packages/site-deploy/src/live-check.ts
-liveCheck: no code of the flow calls it, only tests</li>
+<li class="ok">4lo: the client's final approval and the live check are filed by
+code the flow calls<br>
+<code>packages/marketing/src/marketing/services/job-launch.ts
+marketingFinalApproval</code>
+<code>packages/marketing/src/marketing/services/job-launch.ts
+marketingFileLiveCheck</code>
+</li>
+<li class="ok">4lo: the live site is checked after the deploy<br>
+<code>packages/site-deploy/src/live-check.ts liveCheck</code>
+</li>
 <li class="ok">4lo: the site is deployed live, not only files handed over<br>
 <code>packages/site-deploy/src/golive.ts goLive</code>
 </li>
@@ -2568,7 +2562,7 @@ liveCheck: no code of the flow calls it, only tests</li>
 </details>
 </div>
 <section class="gaps">
-<h2>Gaps the code reports (29)</h2>
+<h2>Gaps the code reports (23)</h2>
 <ul>
 <li class="no">sign-up: 4lm 1: the service pick is a list of one
 (&quot;website&quot;) in the contract; no test proves a pick</li>
@@ -2576,16 +2570,10 @@ liveCheck: no code of the flow calls it, only tests</li>
 step loop; only static checks apply</li>
 <li class="no">strategy-chain: tools/visual-flow.mjs does not run this step
 through the step loop; only static checks apply</li>
-<li class="no">payment: 4lo: the build gate reads payments that `visual-flow
-paid` records by hand; no code connects a paid service order (marketingOrderPay)
-to it</li>
 <li class="no">details: tools/visual-flow.mjs does not run this step through the
 step loop; only static checks apply</li>
 <li class="no">build: tools/visual-flow.mjs does not run this step through the
 step loop; only static checks apply</li>
-<li class="no">hosting: where the site is hosted is asked and recorded on the
-job: packages/marketing/src/marketing/services/job-launch.ts
-marketingRecordHosting: no code of the flow calls it, only tests</li>
 <li class="no">hosting: the client presses one link and grants access (Domain
 Connect, OAuth, scoped token, invite or manual steps), with a scope and an
 expiry: packages/domain-connect/src/link.ts marketingGrantLink: no code of the
@@ -2605,27 +2593,12 @@ yet</li>
 yet</li>
 <li class="no">hosting: 4mb: no code records the client's set-up steps or their
 completion</li>
-<li class="no">hosting: the agent checks the DNS records and the live site and
-says what is wrong: packages/site-deploy/src/live-check.ts liveCheck: no code of
-the flow calls it, only tests</li>
 <li class="no">hosting: the grant is revoked or left to expire when the job is
 delivered: packages/domain-connect/src/grant.ts marketingRevoke: no code of the
 flow calls it, only tests; packages/domain-connect/src/check.ts
 marketingCloseGrant: no code of the flow calls it, only tests</li>
-<li class="no">adjustments: each adjustment round is asked and done on a record:
-packages/marketing/src/marketing/services/job-launch.ts marketingAskAdjustment:
-no code of the flow calls it, only tests</li>
-<li class="no">adjustments: 4lo: no chat code takes a client's adjustment
-request and has an agent fix it; rounds are recorded by hand</li>
-<li class="no">live-deploy: the client's final approval and the live check are
-filed by code the flow calls:
-packages/marketing/src/marketing/services/job-launch.ts marketingFinalApproval:
-no code of the flow calls it, only tests;
-packages/marketing/src/marketing/services/job-launch.ts marketingFileLiveCheck:
-no code of the flow calls it, only tests</li>
-<li class="no">live-deploy: the live site is checked after the deploy:
-packages/site-deploy/src/live-check.ts liveCheck: no code of the flow calls it,
-only tests</li>
+<li class="no">adjustments: 4lo: the client asks on a job-page form (askChange),
+not in the chat, and no code has an agent make the fix</li>
 <li class="no">live-deploy: tools/visual-flow.mjs does not run this step through
 the step loop; only static checks apply</li>
 <li class="no">document-shapes: a role loads skills/document-shapes, which

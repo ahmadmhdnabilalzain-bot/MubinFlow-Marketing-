@@ -36,8 +36,7 @@ test('what the ledger asks and the code lacks is a gap, not hidden', () => {
   const open = map.gaps.filter((g) => g.requirement)
     .map((g) => g.requirement);
   for (const id of ['signup-service', 'host-grant', 'host-set',
-    'host-revoke', 'guide-build', 'host-guide', 'pay-link',
-    'adjust-chat']) {
+    'host-revoke', 'guide-build', 'host-guide', 'adjust-chat']) {
     assert.ok(open.includes(id), id);
   }
   for (const s of map.steps) {
@@ -88,7 +87,7 @@ test('a role whose pack fails validate-pack is refused', () => {
 
 test('a step marked in code with an unproven requirement is refused', () => {
   const bad = clone(map);
-  bad.steps.find((s) => s.id === 'payment').inCode = true;
+  bad.steps.find((s) => s.id === 'hosting').inCode = true;
   assert.match(mapProblems(bad).join('\n'), /marked in code but/);
 });
 

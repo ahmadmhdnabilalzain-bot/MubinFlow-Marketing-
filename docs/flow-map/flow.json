@@ -1420,8 +1420,8 @@
       "order": 9,
       "id": "payment",
       "title": "The client pays, then the build starts",
-      "inCode": false,
-      "status": "partial",
+      "inCode": true,
+      "status": "proven",
       "actors": [
         "client"
       ],
@@ -1446,15 +1446,47 @@
         },
         {
           "id": "pay-link",
-          "ledger": "4lo",
-          "text": "the order's real payment opens the build gate",
-          "proven": false,
-          "probes": [],
-          "gap": [
-            "4lo: the build gate reads payments that",
-            "`visual-flow paid` records by hand; no code",
-            "connects a paid service order",
-            "(marketingOrderPay) to it"
+          "ledger": "4lo, 4lt",
+          "text": [
+            "the build gate reads the payment of the job's",
+            "own order from the sign-up book; another order's",
+            "payment does not release it"
+          ],
+          "proven": true,
+          "probes": [
+            {
+              "file": [
+                "packages/marketing/src/marketing/services/",
+                "job-delivery.ts"
+              ],
+              "fn": "marketingMayBuild",
+              "test": [
+                "packages/marketing/tests/marketing/",
+                "job-delivery.test.ts"
+              ],
+              "says": "is not released by another order",
+              "label": [
+                "packages/marketing/src/marketing/services/",
+                "job-delivery.ts marketingMayBuild"
+              ],
+              "problems": []
+            },
+            {
+              "file": [
+                "packages/marketing/src/marketing/services/",
+                "job-delivery.ts"
+              ],
+              "fn": "marketingOrderFacts",
+              "test": [
+                "packages/marketing/tests/marketing/",
+                "job-delivery.test.ts"
+              ],
+              "label": [
+                "packages/marketing/src/marketing/services/",
+                "job-delivery.ts marketingOrderFacts"
+              ],
+              "problems": []
+            }
           ]
         },
         {
@@ -2016,7 +2048,7 @@
             "where the site is hosted is asked and recorded",
             "on the job"
           ],
-          "proven": false,
+          "proven": true,
           "probes": [
             {
               "file": [
@@ -2032,20 +2064,8 @@
                 "packages/marketing/src/marketing/services/",
                 "job-launch.ts marketingRecordHosting"
               ],
-              "problems": [
-                [
-                  "packages/marketing/src/marketing/services/",
-                  "job-launch.ts marketingRecordHosting: no code of",
-                  "the flow calls it, only tests"
-                ]
-              ]
+              "problems": []
             }
-          ],
-          "gap": [
-            "where the site is hosted is asked and recorded",
-            "on the job: packages/marketing/src/marketing/",
-            "services/job-launch.ts marketingRecordHosting:",
-            "no code of the flow calls it, only tests"
           ]
         },
         {
@@ -2265,7 +2285,7 @@
             "the agent checks the DNS records and the live",
             "site and says what is wrong"
           ],
-          "proven": false,
+          "proven": true,
           "probes": [
             {
               "file": "packages/site-deploy/src/resolve-check.ts",
@@ -2282,21 +2302,8 @@
               "fn": "liveCheck",
               "test": "packages/site-deploy/tests/live.test.ts",
               "label": "packages/site-deploy/src/live-check.ts liveCheck",
-              "problems": [
-                [
-                  "packages/site-deploy/src/live-check.ts",
-                  "liveCheck: no code of the flow calls it, only",
-                  "tests"
-                ]
-              ]
+              "problems": []
             }
-          ],
-          "gap": [
-            "the agent checks the DNS records and the live",
-            "site and says what is wrong:",
-            "packages/site-deploy/src/live-check.ts",
-            "liveCheck: no code of the flow calls it, only",
-            "tests"
           ]
         },
         {
@@ -2366,7 +2373,7 @@
       "id": "adjustments",
       "title": "Minor adjustments asked in the chat",
       "inCode": false,
-      "status": "gap",
+      "status": "partial",
       "actors": [
         "client"
       ],
@@ -2378,7 +2385,7 @@
             "each adjustment round is asked and done on a",
             "record"
           ],
-          "proven": false,
+          "proven": true,
           "probes": [
             {
               "file": [
@@ -2394,20 +2401,8 @@
                 "packages/marketing/src/marketing/services/",
                 "job-launch.ts marketingAskAdjustment"
               ],
-              "problems": [
-                [
-                  "packages/marketing/src/marketing/services/",
-                  "job-launch.ts marketingAskAdjustment: no code of",
-                  "the flow calls it, only tests"
-                ]
-              ]
+              "problems": []
             }
-          ],
-          "gap": [
-            "each adjustment round is asked and done on a",
-            "record: packages/marketing/src/marketing/",
-            "services/job-launch.ts marketingAskAdjustment:",
-            "no code of the flow calls it, only tests"
           ]
         },
         {
@@ -2420,9 +2415,9 @@
           "proven": false,
           "probes": [],
           "gap": [
-            "4lo: no chat code takes a client's adjustment",
-            "request and has an agent fix it; rounds are",
-            "recorded by hand"
+            "4lo: the client asks on a job-page form",
+            "(askChange), not in the chat, and no code has an",
+            "agent make the fix"
           ]
         }
       ],
@@ -2452,8 +2447,8 @@
       "order": 15,
       "id": "live-deploy",
       "title": "QA, final approval, then deployed live",
-      "inCode": false,
-      "status": "partial",
+      "inCode": true,
+      "status": "proven",
       "actors": [],
       "requirements": [
         {
@@ -2482,7 +2477,7 @@
             "the client's final approval and the live check",
             "are filed by code the flow calls"
           ],
-          "proven": false,
+          "proven": true,
           "probes": [
             {
               "file": [
@@ -2498,13 +2493,7 @@
                 "packages/marketing/src/marketing/services/",
                 "job-launch.ts marketingFinalApproval"
               ],
-              "problems": [
-                [
-                  "packages/marketing/src/marketing/services/",
-                  "job-launch.ts marketingFinalApproval: no code of",
-                  "the flow calls it, only tests"
-                ]
-              ]
+              "problems": []
             },
             {
               "file": [
@@ -2520,51 +2509,23 @@
                 "packages/marketing/src/marketing/services/",
                 "job-launch.ts marketingFileLiveCheck"
               ],
-              "problems": [
-                [
-                  "packages/marketing/src/marketing/services/",
-                  "job-launch.ts marketingFileLiveCheck: no code of",
-                  "the flow calls it, only tests"
-                ]
-              ]
+              "problems": []
             }
-          ],
-          "gap": [
-            "the client's final approval and the live check",
-            "are filed by code the flow calls: packages/",
-            "marketing/src/marketing/services/job-launch.ts",
-            "marketingFinalApproval: no code of the flow",
-            "calls it, only tests; packages/marketing/src/",
-            "marketing/services/job-launch.ts",
-            "marketingFileLiveCheck: no code of the flow",
-            "calls it, only tests"
           ]
         },
         {
           "id": "live-check",
           "ledger": "4lo",
           "text": "the live site is checked after the deploy",
-          "proven": false,
+          "proven": true,
           "probes": [
             {
               "file": "packages/site-deploy/src/live-check.ts",
               "fn": "liveCheck",
               "test": "packages/site-deploy/tests/live.test.ts",
               "label": "packages/site-deploy/src/live-check.ts liveCheck",
-              "problems": [
-                [
-                  "packages/site-deploy/src/live-check.ts",
-                  "liveCheck: no code of the flow calls it, only",
-                  "tests"
-                ]
-              ]
+              "problems": []
             }
-          ],
-          "gap": [
-            "the live site is checked after the deploy:",
-            "packages/site-deploy/src/live-check.ts",
-            "liveCheck: no code of the flow calls it, only",
-            "tests"
           ]
         },
         {
@@ -3753,15 +3714,36 @@
           },
           {
             "id": "pay-link",
-            "ledger": "4lo",
-            "text": "the order's real payment opens the build gate",
-            "proven": false,
-            "probes": [],
-            "gap": [
-              "4lo: the build gate reads payments that",
-              "`visual-flow paid` records by hand; no code",
-              "connects a paid service order",
-              "(marketingOrderPay) to it"
+            "ledger": "4lo, 4lt",
+            "text": [
+              "the build gate reads the payment of the job's",
+              "own order from the sign-up book; another order's",
+              "payment does not release it"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": [
+                  "packages/marketing/src/marketing/services/",
+                  "job-delivery.ts marketingMayBuild"
+                ],
+                "test": [
+                  "packages/marketing/tests/marketing/",
+                  "job-delivery.test.ts"
+                ],
+                "problems": []
+              },
+              {
+                "label": [
+                  "packages/marketing/src/marketing/services/",
+                  "job-delivery.ts marketingOrderFacts"
+                ],
+                "test": [
+                  "packages/marketing/tests/marketing/",
+                  "job-delivery.test.ts"
+                ],
+                "problems": []
+              }
             ]
           },
           {
@@ -3957,7 +3939,7 @@
               "where the site is hosted is asked and recorded",
               "on the job"
             ],
-            "proven": false,
+            "proven": true,
             "probes": [
               {
                 "label": [
@@ -3968,20 +3950,8 @@
                   "packages/marketing/tests/marketing/",
                   "job-launch.test.ts"
                 ],
-                "problems": [
-                  [
-                    "packages/marketing/src/marketing/services/",
-                    "job-launch.ts marketingRecordHosting: no code of",
-                    "the flow calls it, only tests"
-                  ]
-                ]
+                "problems": []
               }
-            ],
-            "gap": [
-              "where the site is hosted is asked and recorded",
-              "on the job: packages/marketing/src/marketing/",
-              "services/job-launch.ts marketingRecordHosting:",
-              "no code of the flow calls it, only tests"
             ]
           },
           {
@@ -4195,7 +4165,7 @@
             "model": "claude-sonnet-5-5"
           }
         ],
-        "state": "missing",
+        "state": "proven",
         "proof": [
           {
             "id": "host-verify",
@@ -4204,7 +4174,7 @@
               "the agent checks the DNS records and the live",
               "site and says what is wrong"
             ],
-            "proven": false,
+            "proven": true,
             "probes": [
               {
                 "label": [
@@ -4217,21 +4187,8 @@
               {
                 "label": "packages/site-deploy/src/live-check.ts liveCheck",
                 "test": "packages/site-deploy/tests/live.test.ts",
-                "problems": [
-                  [
-                    "packages/site-deploy/src/live-check.ts",
-                    "liveCheck: no code of the flow calls it, only",
-                    "tests"
-                  ]
-                ]
+                "problems": []
               }
-            ],
-            "gap": [
-              "the agent checks the DNS records and the live",
-              "site and says what is wrong:",
-              "packages/site-deploy/src/live-check.ts",
-              "liveCheck: no code of the flow calls it, only",
-              "tests"
             ]
           }
         ]
@@ -4393,31 +4350,19 @@
             "model": "claude-sonnet-5-5"
           }
         ],
-        "state": "missing",
+        "state": "proven",
         "proof": [
           {
             "id": "live-check",
             "ledger": "4lo",
             "text": "the live site is checked after the deploy",
-            "proven": false,
+            "proven": true,
             "probes": [
               {
                 "label": "packages/site-deploy/src/live-check.ts liveCheck",
                 "test": "packages/site-deploy/tests/live.test.ts",
-                "problems": [
-                  [
-                    "packages/site-deploy/src/live-check.ts",
-                    "liveCheck: no code of the flow calls it, only",
-                    "tests"
-                  ]
-                ]
+                "problems": []
               }
-            ],
-            "gap": [
-              "the live site is checked after the deploy:",
-              "packages/site-deploy/src/live-check.ts",
-              "liveCheck: no code of the flow calls it, only",
-              "tests"
             ]
           }
         ]
@@ -4539,7 +4484,7 @@
             "model": "claude-sonnet-5-5"
           }
         ],
-        "state": "missing",
+        "state": "partial",
         "proof": [
           {
             "id": "adjust-record",
@@ -4548,7 +4493,7 @@
               "each adjustment round is asked and done on a",
               "record"
             ],
-            "proven": false,
+            "proven": true,
             "probes": [
               {
                 "label": [
@@ -4559,20 +4504,8 @@
                   "packages/marketing/tests/marketing/",
                   "job-launch.test.ts"
                 ],
-                "problems": [
-                  [
-                    "packages/marketing/src/marketing/services/",
-                    "job-launch.ts marketingAskAdjustment: no code of",
-                    "the flow calls it, only tests"
-                  ]
-                ]
+                "problems": []
               }
-            ],
-            "gap": [
-              "each adjustment round is asked and done on a",
-              "record: packages/marketing/src/marketing/",
-              "services/job-launch.ts marketingAskAdjustment:",
-              "no code of the flow calls it, only tests"
             ]
           },
           {
@@ -4585,9 +4518,9 @@
             "proven": false,
             "probes": [],
             "gap": [
-              "4lo: no chat code takes a client's adjustment",
-              "request and has an agent fix it; rounds are",
-              "recorded by hand"
+              "4lo: the client asks on a job-page form",
+              "(askChange), not in the chat, and no code has an",
+              "agent make the fix"
             ]
           }
         ]
@@ -4626,7 +4559,7 @@
             "model": "claude-sonnet-5-5"
           }
         ],
-        "state": "partial",
+        "state": "proven",
         "proof": [
           {
             "id": "live-needs",
@@ -4651,7 +4584,7 @@
               "the client's final approval and the live check",
               "are filed by code the flow calls"
             ],
-            "proven": false,
+            "proven": true,
             "probes": [
               {
                 "label": [
@@ -4662,13 +4595,7 @@
                   "packages/marketing/tests/marketing/",
                   "job-launch.test.ts"
                 ],
-                "problems": [
-                  [
-                    "packages/marketing/src/marketing/services/",
-                    "job-launch.ts marketingFinalApproval: no code of",
-                    "the flow calls it, only tests"
-                  ]
-                ]
+                "problems": []
               },
               {
                 "label": [
@@ -4679,24 +4606,8 @@
                   "packages/marketing/tests/marketing/",
                   "job-launch.test.ts"
                 ],
-                "problems": [
-                  [
-                    "packages/marketing/src/marketing/services/",
-                    "job-launch.ts marketingFileLiveCheck: no code of",
-                    "the flow calls it, only tests"
-                  ]
-                ]
+                "problems": []
               }
-            ],
-            "gap": [
-              "the client's final approval and the live check",
-              "are filed by code the flow calls: packages/",
-              "marketing/src/marketing/services/job-launch.ts",
-              "marketingFinalApproval: no code of the flow",
-              "calls it, only tests; packages/marketing/src/",
-              "marketing/services/job-launch.ts",
-              "marketingFileLiveCheck: no code of the flow",
-              "calls it, only tests"
             ]
           },
           {
@@ -4994,13 +4905,13 @@
         "actors": [],
         "artifacts": [],
         "agents": [],
-        "state": "missing",
+        "state": "proven",
         "proof": [
           {
             "id": "ok-final-client",
             "ledger": "4lo",
             "text": "the client's final approval is recorded",
-            "proven": false,
+            "proven": true,
             "probes": [
               {
                 "label": [
@@ -5011,20 +4922,8 @@
                   "packages/marketing/tests/marketing/",
                   "job-launch.test.ts"
                 ],
-                "problems": [
-                  [
-                    "packages/marketing/src/marketing/services/",
-                    "job-launch.ts marketingFinalApproval: no code of",
-                    "the flow calls it, only tests"
-                  ]
-                ]
+                "problems": []
               }
-            ],
-            "gap": [
-              "the client's final approval is recorded:",
-              "packages/marketing/src/marketing/services/",
-              "job-launch.ts marketingFinalApproval: no code of",
-              "the flow calls it, only tests"
             ]
           }
         ]
@@ -5669,7 +5568,7 @@
               "the agent checks the DNS records and the live",
               "site and says what is wrong"
             ],
-            "proven": false,
+            "proven": true,
             "probes": [
               {
                 "label": [
@@ -5682,25 +5581,12 @@
               {
                 "label": "packages/site-deploy/src/live-check.ts liveCheck",
                 "test": "packages/site-deploy/tests/live.test.ts",
-                "problems": [
-                  [
-                    "packages/site-deploy/src/live-check.ts",
-                    "liveCheck: no code of the flow calls it, only",
-                    "tests"
-                  ]
-                ]
+                "problems": []
               }
-            ],
-            "gap": [
-              "the agent checks the DNS records and the live",
-              "site and says what is wrong:",
-              "packages/site-deploy/src/live-check.ts",
-              "liveCheck: no code of the flow calls it, only",
-              "tests"
             ]
           }
         ],
-        "state": "missing"
+        "state": "proven"
       },
       {
         "from": "host-grant",
@@ -7054,17 +6940,6 @@
       ]
     },
     {
-      "step": "payment",
-      "requirement": "pay-link",
-      "ledger": "4lo",
-      "gap": [
-        "4lo: the build gate reads payments that",
-        "`visual-flow paid` records by hand; no code",
-        "connects a paid service order",
-        "(marketingOrderPay) to it"
-      ]
-    },
-    {
       "step": "details",
       "gap": [
         "tools/visual-flow.mjs does not run this step",
@@ -7076,17 +6951,6 @@
       "gap": [
         "tools/visual-flow.mjs does not run this step",
         "through the step loop; only static checks apply"
-      ]
-    },
-    {
-      "step": "hosting",
-      "requirement": "hosting-ask",
-      "ledger": "4lo",
-      "gap": [
-        "where the site is hosted is asked and recorded",
-        "on the job: packages/marketing/src/marketing/",
-        "services/job-launch.ts marketingRecordHosting:",
-        "no code of the flow calls it, only tests"
       ]
     },
     {
@@ -7160,18 +7024,6 @@
     },
     {
       "step": "hosting",
-      "requirement": "host-verify",
-      "ledger": "4mb",
-      "gap": [
-        "the agent checks the DNS records and the live",
-        "site and says what is wrong:",
-        "packages/site-deploy/src/live-check.ts",
-        "liveCheck: no code of the flow calls it, only",
-        "tests"
-      ]
-    },
-    {
-      "step": "hosting",
       "requirement": "host-revoke",
       "ledger": "4mb",
       "gap": [
@@ -7186,49 +7038,12 @@
     },
     {
       "step": "adjustments",
-      "requirement": "adjust-record",
-      "ledger": "4lo",
-      "gap": [
-        "each adjustment round is asked and done on a",
-        "record: packages/marketing/src/marketing/",
-        "services/job-launch.ts marketingAskAdjustment:",
-        "no code of the flow calls it, only tests"
-      ]
-    },
-    {
-      "step": "adjustments",
       "requirement": "adjust-chat",
       "ledger": "4lo",
       "gap": [
-        "4lo: no chat code takes a client's adjustment",
-        "request and has an agent fix it; rounds are",
-        "recorded by hand"
-      ]
-    },
-    {
-      "step": "live-deploy",
-      "requirement": "live-record-calls",
-      "ledger": "4lo",
-      "gap": [
-        "the client's final approval and the live check",
-        "are filed by code the flow calls: packages/",
-        "marketing/src/marketing/services/job-launch.ts",
-        "marketingFinalApproval: no code of the flow",
-        "calls it, only tests; packages/marketing/src/",
-        "marketing/services/job-launch.ts",
-        "marketingFileLiveCheck: no code of the flow",
-        "calls it, only tests"
-      ]
-    },
-    {
-      "step": "live-deploy",
-      "requirement": "live-check",
-      "ledger": "4lo",
-      "gap": [
-        "the live site is checked after the deploy:",
-        "packages/site-deploy/src/live-check.ts",
-        "liveCheck: no code of the flow calls it, only",
-        "tests"
+        "4lo: the client asks on a job-page form",
+        "(askChange), not in the chat, and no code has an",
+        "agent make the fix"
       ]
     },
     {

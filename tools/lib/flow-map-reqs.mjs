@@ -147,10 +147,14 @@ export const REQS = {
     { id: 'pay-gate', ledger: '4lo, 4lt', text: 'the build is ' +
       'refused until the job\'s own order is paid; another order\'s ' +
       'payment does not count', probes: [fn(OW, 'payProblems', OWT)] },
-    { id: 'pay-link', ledger: '4lo', text: 'the order\'s real payment ' +
-      'opens the build gate', gap: '4lo: the build gate reads payments ' +
-      'that `visual-flow paid` records by hand; no code connects a paid ' +
-      'service order (marketingOrderPay) to it' },
+    { id: 'pay-link', ledger: '4lo, 4lt', text: 'the build gate reads ' +
+      'the payment of the job\'s own order from the sign-up book; ' +
+      'another order\'s payment does not release it', probes: [{
+      ...fn(`${MK}job-delivery.ts`, 'marketingMayBuild',
+        `${MT}job-delivery.test.ts`),
+      says: 'is not released by another order' }, fn(
+      `${MK}job-delivery.ts`, 'marketingOrderFacts',
+      `${MT}job-delivery.test.ts`)] },
     { id: 'pay-order', ledger: '4lt', text: 'each metered call carries ' +
       'its order id and the margin is shown per order', probes: [fn(
       'tools/lib/usage.mjs', 'writeOrderId', 'tools/usage-order.test.mjs'),
@@ -227,9 +231,9 @@ export const REQS = {
       `${MK}job-launch.ts`, 'marketingAskAdjustment',
       `${MT}job-launch.test.ts`)] },
     { id: 'adjust-chat', ledger: '4lo', text: 'the client asks in ' +
-      'the chat and the agent fixes it', gap: '4lo: no chat code ' +
-      'takes a client\'s adjustment request and has an agent fix it; ' +
-      'rounds are recorded by hand' },
+      'the chat and the agent fixes it', gap: '4lo: the client asks on a ' +
+      'job-page form (askChange), not in the chat, and no code has an ' +
+      'agent make the fix' },
   ],
   'live-deploy': [
     { id: 'live-needs', ledger: '4lo', text: 'the launch needs the ' +

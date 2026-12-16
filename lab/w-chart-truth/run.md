@@ -99,12 +99,13 @@ Models come from org/runtime.json. I read each BUILT probe by hand.
   - tools/lib/order-wiring.mjs:motionChoiceProblems:tools/order-wiring.test.mjs
   - packages/contract/src/marketing-art-website-motion-choice.ts:MarketingWebsiteMotionChoice:packages/contract/tests/marketing-art-website-motion-choice.test.ts
 
-## 9 payment (partial)
+## 9 payment (proven)
 
 - BUILT [4lo, 4lt] the build is refused until the job's own order is paid; another order's payment does not count
   - tools/lib/order-wiring.mjs:payProblems:tools/order-wiring.test.mjs
-- MISSING [4lo] the order's real payment opens the build gate
-  - why: 4lo: the build gate reads payments that `visual-flow paid` records by hand; no code connects a paid service order (marketingOrderPay) to it
+- BUILT [4lo, 4lt] the build gate reads the payment of the job's own order from the sign-up book; another order's payment does not release it
+  - packages/marketing/src/marketing/services/job-delivery.ts:marketingMayBuild:packages/marketing/tests/marketing/job-delivery.test.ts
+  - packages/marketing/src/marketing/services/job-delivery.ts:marketingOrderFacts:packages/marketing/tests/marketing/job-delivery.test.ts
 - BUILT [4lt] each metered call carries its order id and the margin is shown per order
   - tools/lib/usage.mjs:writeOrderId:tools/usage-order.test.mjs
   - tools/lib/order-usage.mjs:orderUsage:tools/order-margin.test.mjs
@@ -127,8 +128,8 @@ Models come from org/runtime.json. I read each BUILT probe by hand.
 
 ## 13 hosting (partial)
 
-- MISSING [4lo] where the site is hosted is asked and recorded on the job
-  - why: where the site is hosted is asked and recorded on the job: packages/marketing/src/marketing/services/job-launch.ts marketingRecordHosting: no code of the flow calls it, only tests
+- BUILT [4lo] where the site is hosted is asked and recorded on the job
+  - packages/marketing/src/marketing/services/job-launch.ts:marketingRecordHosting:packages/marketing/tests/marketing/job-launch.test.ts
 - BUILT [4lo] a way to connect and host on Cloudflare, a UAE registrar, GoDaddy or other
   - packages/site-deploy/src/connect.ts:connectPath:packages/site-deploy/tests/connect.test.ts
 - MISSING [4mb] the client presses one link and grants access (Domain Connect, OAuth, scoped token, invite or manual steps), with a scope and an expiry
@@ -143,52 +144,49 @@ Models come from org/runtime.json. I read each BUILT probe by hand.
   - why: 4mb: no code produces or sends a provider set-up guide yet
 - MISSING [4mb] the client does the steps and says when done
   - why: 4mb: no code records the client's set-up steps or their completion
-- MISSING [4mb] the agent checks the DNS records and the live site and says what is wrong
-  - why: the agent checks the DNS records and the live site and says what is wrong: packages/site-deploy/src/live-check.ts liveCheck: no code of the flow calls it, only tests
+- BUILT [4mb] the agent checks the DNS records and the live site and says what is wrong
+  - packages/site-deploy/src/resolve-check.ts:recordProblems:packages/site-deploy/tests/live.test.ts
+  - packages/site-deploy/src/live-check.ts:liveCheck:packages/site-deploy/tests/live.test.ts
 - MISSING [4mb] the grant is revoked or left to expire when the job is delivered
   - why: the grant is revoked or left to expire when the job is delivered: packages/domain-connect/src/grant.ts marketingRevoke: no code of the flow calls it, only tests; packages/domain-connect/src/check.ts marketingCloseGrant: no code of the flow calls it, only tests
 
-## 14 adjustments (gap)
+## 14 adjustments (partial)
 
-- MISSING [4lo] each adjustment round is asked and done on a record
-  - why: each adjustment round is asked and done on a record: packages/marketing/src/marketing/services/job-launch.ts marketingAskAdjustment: no code of the flow calls it, only tests
+- BUILT [4lo] each adjustment round is asked and done on a record
+  - packages/marketing/src/marketing/services/job-launch.ts:marketingAskAdjustment:packages/marketing/tests/marketing/job-launch.test.ts
 - MISSING [4lo] the client asks in the chat and the agent fixes it
-  - why: 4lo: no chat code takes a client's adjustment request and has an agent fix it; rounds are recorded by hand
+  - why: 4lo: the client asks on a job-page form (askChange), not in the chat, and no code has an agent make the fix
 
-## 15 live-deploy (partial)
+## 15 live-deploy (proven)
 
 - BUILT [4lo] the launch needs the hosting record, the final approval and a live check recorded
   - row website-launch needsRecords:final-approval:tools/flow-rows.test.mjs
-- MISSING [4lo] the client's final approval and the live check are filed by code the flow calls
-  - why: the client's final approval and the live check are filed by code the flow calls: packages/marketing/src/marketing/services/job-launch.ts marketingFinalApproval: no code of the flow calls it, only tests; packages/marketing/src/marketing/services/job-launch.ts marketingFileLiveCheck: no code of the flow calls it, only tests
-- MISSING [4lo] the live site is checked after the deploy
-  - why: the live site is checked after the deploy: packages/site-deploy/src/live-check.ts liveCheck: no code of the flow calls it, only tests
+- BUILT [4lo] the client's final approval and the live check are filed by code the flow calls
+  - packages/marketing/src/marketing/services/job-launch.ts:marketingFinalApproval:packages/marketing/tests/marketing/job-launch.test.ts
+  - packages/marketing/src/marketing/services/job-launch.ts:marketingFileLiveCheck:packages/marketing/tests/marketing/job-launch.test.ts
+- BUILT [4lo] the live site is checked after the deploy
+  - packages/site-deploy/src/live-check.ts:liveCheck:packages/site-deploy/tests/live.test.ts
 - BUILT [4lo] the site is deployed live, not only files handed over
   - packages/site-deploy/src/golive.ts:goLive:packages/site-deploy/tests/golive.test.ts
 
 ## Flowchart elements drawn red
 
 - step start: signup-service, agents
-- step pay: pay-link, agents
-- step hosting: hosting-ask, agents
+- step pay: agents
+- step hosting: agents
 - decision guide-have: guide-have, agents
 - step guide-build: guide-build, agents
 - step host-guide: host-guide, agents
 - step host-steps: host-steps, agents
-- decision host-ok: host-verify
 - step host-grant: host-grant, agents
 - step host-set: host-set, agents
-- step host-check: live-check
 - step host-revoke: host-revoke, agents
-- step adjust: adjust-record, adjust-chat
-- step live: live-record-calls
+- step adjust: adjust-chat
 - approval ok-grant: ok-grant-client
-- approval ok-final: ok-final-client
 - next hosting to guide-have: guide-have
 - yes guide-have to host-guide: guide-have
 - no guide-have to guide-build: guide-build
 - loop host-ok to host-steps: verify-loop
-- yes host-ok to host-check: host-verify
 
 ## Caveats
 
