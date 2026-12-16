@@ -5992,3 +5992,16 @@ The owner's words are in
   to the sound work. A cloned voice still needs a consented reference
   clip (open with the owner). The service key cannot read the plan
   (no user_read permission); the plan is taken as the owner states.
+
+### 4ks. The current site-v3 design is retired (owner, 16 Dec)
+
+- **Owner**: "what is the agent building. we already said what is
+  done already is bad".
+- **Decided**: no more work on the current site-v3 look (the live 3D
+  scene, its films and its layout). Kept and carried over: the words
+  already approved (4kj, 4kl), the contact form logic, the terms,
+  privacy, about and marketing text, the link map and the bar checks.
+  The page is designed again by 4kp and 4kq: the hero pictures from
+  the owner's R1 picture (4ko) are approved by the creative director,
+  the page design is built around them, then animation concepts are
+  approved and applied. Only the hero worker runs until then.
