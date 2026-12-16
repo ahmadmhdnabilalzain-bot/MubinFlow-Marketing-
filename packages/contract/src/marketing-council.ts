@@ -81,13 +81,14 @@ export type MarketingCouncilNote = z.infer<typeof MarketingCouncilNote>;
 export const MarketingCouncilConceptBody = z.strictObject({
   headline: Line, message: Line, idea: Line,
   layout: Line, sections: z.array(marketingData(40)).min(3).max(10),
-  type: Line, colour: Line, hero: Line, productAndWork: Line,
-  motion: Line, statement: z.string().regex(/^S\d{1,2}$/),
+  type: Line, colour: Line, hero: Line,
+  productAndWork: marketingData(300), motion: marketingData(300),
+  statement: z.string().regex(/^S\d{1,2}$/),
   shows: z.enum(["product", "output", "none"]),
   screenIds: z.array(marketingData(80)).max(6),
   sampleLabelled: z.boolean(),
   /** The ids of the core's items this concept meets or avoids. */
-  cites: z.array(marketingData(8)).min(1).max(8),
+  cites: z.array(marketingData(8)).min(1).max(12),
 });
 export type MarketingCouncilConceptBody =
   z.infer<typeof MarketingCouncilConceptBody>;

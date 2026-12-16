@@ -249,6 +249,9 @@ describe("the website knowledge core", () => {
         expect(c.prompt).toContain(core.hash.slice(0, 16));
         expect(c.prompt).toContain("### L1. Item L1");
       }
+      const rv = x.calls.find((k) => k.phase === "review")!.prompt;
+      expect(rv).toContain("### G1. Balance");
+      expect(rv).not.toContain("### G11.");
     }
   });
   it("refuses a member that does not carry the core hash", async () => {

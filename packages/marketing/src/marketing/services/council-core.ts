@@ -76,3 +76,23 @@ export const coreHolds = (c: MarketingCouncilCore): boolean =>
   createHash("sha256").update(c.text).digest("hex") === c.hash;
 
 export const COUNCIL_PACK = MARKETING_COUNCIL_PACK;
+
+const blocks = (text: string) => text.split(/^(?=### [A-Z]\d{1,2}\.)/m)
+  .filter((b) => /^### [A-Z]\d{1,2}\./.test(b));
+
+/** The never list of a core, whole (the files of the never list). */
+export function coreNeverText(c: MarketingCouncilCore): string {
+  return c.text.split(/^(?=## FILE )/m).filter((p) =>
+    /^## FILE \S*anti-patterns/.test(p)).join("\n");
+}
+
+/** The full text of the core's items with these ids, except those in
+ * the never list (given whole). Used where the whole core is too dear. */
+export function coreItemsText(c: MarketingCouncilCore, ids: string[]):
+  string {
+  const never = coreNeverText(c);
+  return blocks(c.text).filter((b) => {
+    const id = /^### ([A-Z]\d{1,2})\./.exec(b)?.[1] ?? "";
+    return ids.includes(id) && !never.includes(b);
+  }).join("\n");
+}

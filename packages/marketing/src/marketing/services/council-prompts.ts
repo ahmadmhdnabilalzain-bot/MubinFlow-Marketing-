@@ -9,6 +9,7 @@ import {
   type MarketingCouncilNote as Note, type MarketingCouncilDraft,
 } from "@payroll/contract";
 import { z } from "zod";
+import { coreItemsText, coreNeverText } from "./council-core";
 
 export const COUNCIL_SYSTEM = [
   "You sit on a council of senior designers, each from a different",
@@ -70,12 +71,13 @@ export function draftPrompt(i: MarketingCouncilInput,
   '"layout" (layout and section order in one line), "sections" (the',
   'section names in order, 3 to 10), "type", "colour", "hero",',
   '"productAndWork" (how the product and our work are shown),',
-  '"motion", "cites" (1 to 8 item ids of the website knowledge core',
+  '"motion", "cites" (1 to 12 item ids of the website knowledge core',
   'your concept meets or avoids, such as L2 or G18), "statement" (one',
   'id above), "shows" ("product", "output"',
   'or "none"), "screenIds" (the screens or outputs it shows, from the',
   'list), "sampleLabelled" (true when any sample data is marked as an',
-  "example). Each text value is one line of at most 200 characters."]
+  "example). Each text value is one line of at most 200 characters",
+  "(productAndWork and motion 300); count them, longer is refused."]
     .join("\n");
 }
 
@@ -84,7 +86,10 @@ export function reviewPrompt(i: MarketingCouncilInput, shown: { label: string;
   draft: MarketingCouncilDraft }[], backs: number): string {
   const rows = shown.map(({ label, draft: { id: _i, drafter: _d, ...c } }) =>
     ({ label, ...c }));
-  return [data(`website knowledge core, id ${coreId(i)}`, i.core.text), "",
+  const cited = [...new Set(shown.flatMap((x) => x.draft.cites))];
+  return [data(`website knowledge core, id ${coreId(i)}: the never list `
+    + "whole, then the items the drafts cite", [coreNeverText(i.core),
+    coreItemsText(i.core, cited)].join("\n")), "",
     data("drafts, drafter hidden", JSON.stringify(rows, null, 1)),
     "", `Round 3, cross-review. Back the best ${backs} drafts, best`,
     `first. The council keeps ${MARKETING_COUNCIL_PICKS} of the backed`,
