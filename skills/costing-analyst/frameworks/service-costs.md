@@ -9,6 +9,9 @@ currency-and-rounding.md)). The owner sets the prices; this file only
 shows the margin. Every run count is an **[estimate]** from the named
 playbooks until the first lean-flow log replaces it.
 
+The scope of every priced service is listed in `org/service-scope.json`;
+a service without a full-scope cost section fails `tools/prices.test.mjs`.
+
 ## Method
 - **Worst case**: every run at Fable 5.2, USD 8 in and 40 out per
   million [S1]. **Mix**: the 4hg models (`org/runtime.json`): Sonnet 5.5
