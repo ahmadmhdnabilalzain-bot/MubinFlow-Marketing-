@@ -66,6 +66,8 @@ the automated load with an HTTP error and was replaced by emaar.com):
   svg gives a hint; the study also prefers a header logo to an icon
   (tests `finds a brand link holding an svg, and not a plain text link`
   and `prefers a logo in the header to the site's icon`).
-- Known limit: a logo drawn as a CSS background image is not found; the
-  survey says `no` when it looked and found no hint, so an upgrade with
-  such a logo would be asked for the file, which is the safe side.
+- Known limit: a logo drawn as a CSS background image is not found. The
+  survey then says `no`, and the chat code allows brand `none` on that
+  upgrade, which sends a client who has a logo to the logo service.
+  That is the unsafe side; background-image detection, or a second look,
+  would close it. Open for the lead.
