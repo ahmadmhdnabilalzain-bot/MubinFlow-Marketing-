@@ -217,6 +217,8 @@ const ConstraintsAndPermits = marketingSection({
 
 // The questions for the client: the brief's not-knowns, grouped and
 // worded for the client. Present while any is open; else not applicable.
+// It is the agency's working list, never shown to the client as a form
+// (`LEDGER.md` 4le): the client's choices are on the set-up screen.
 const Question = z.strictObject({
   field: text(1, 120),
   group: z.enum(["business", "people", "money", "customers", "access"]),

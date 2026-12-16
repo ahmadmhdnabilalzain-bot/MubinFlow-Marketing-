@@ -117,11 +117,14 @@ describe("agency-recommendation", () => {
     v[1] = { ...v[0] };
     expect(at("body.tiers.2.services", v)).toBe("body.tiers.2.services.1");
   });
-  it("takes prices to follow only with no price stated", () => {
-    expect(at("body.tiers.1.pricesToFollow", true))
-      .toBe("body.tiers.1.pricesToFollow");
+  it("shows no tier without its total and every line price (4bo)", () => {
+    expect(at("body.tiers.1.pricesToFollow", true)).toBe("body.tiers.1");
     expect(at("body.tiers.1.plan.0.priceEach", undefined))
-      .toBe("body.tiers.1.pricesToFollow");
+      .toBe("body.tiers.1.plan.0.priceEach");
+    expect(at("body.tiers.2.services.0.priceMonthly", undefined))
+      .toBe("body.tiers.2.services.0.priceMonthly");
+    expect(at("body.tiers.1.monthlyContent", undefined))
+      .toBe("body.tiers.1.monthlyContent");
   });
   it("wants the price screen named for work that makes no piece", () => {
     expect(at("body.tiers.2.otherWork", "Priced later."))

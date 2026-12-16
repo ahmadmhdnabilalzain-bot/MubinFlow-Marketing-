@@ -24,7 +24,8 @@ it will be found, or "Not applicable:" and why.
 
 ## Purpose and personality
 Purpose in one sentence; three traits with "this, not that" pairs; the
-positioning line. Where the client arrives with an identity, the
+positioning line (a candidate: it is no verbatim rule for every landing
+concept). Where the client arrives with an identity, the
 guidelines record it: provenance, one line per element (name, logo,
 palette, type, voice, assets) marked supplied by the client or made by
 the agency, with a note.

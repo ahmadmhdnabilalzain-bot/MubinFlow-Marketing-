@@ -5,7 +5,7 @@ by hand. How to write a composition is in [the catalogue](SKILL.md).
 
 ## lower-third
 
-Use for: A name and role plate that wipes in from the reading start and out
+Use for: A name and role card that wipes in from the reading start and out
 again, mirrored for Arabic.
 Never for: A caption (use caption); more than two lines; sitting below the
 safe zone of the destination.
@@ -17,10 +17,11 @@ Properties:
 - `role` (text {text, lang}, required): The role line, in either language.
 - `size` (number, 44 to 160, default 72): Name size in pixels at the Latin
   scale.
-- `y` (number, 0.3 to 1, default 0.85): Where the plate bottom sits in the
-  safe zone, 0 to 1.
+- `y` (number, 0.3 to 1, default 0.85): Where the card bottom sits in the safe
+  zone, 0 to 1.
 - `accent` (colour #rrggbb, default "#e0a526"): Accent bar colour.
-- `panel` (colour #rrggbb, default "#111418"): Plate colour.
+- `panel` (colour #rrggbb, default "#111418"): Card colour: a designed card,
+  not a plate.
 - `color` (colour #rrggbb, default "#ffffff"): Text colour.
 - `inFrames` (whole number, 1 to 60, default 14): Frames to wipe in.
 - `outFrames` (whole number, 0 to 60, default 10): Frames to wipe out at the

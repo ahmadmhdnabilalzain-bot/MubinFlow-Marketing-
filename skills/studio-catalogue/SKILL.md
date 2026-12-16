@@ -178,8 +178,8 @@ steps, by family. Open the file of the family you need.
   line, each arriving after the one before with a dot or a rule at its reading
   start: the three facts of a listing, the three benefits of an offer.
 - [text-mask](type-in-motion-2.md#text-mask): Giant letters filled with the
-  picture: footage or a photograph shows through the words, over a dimming
-  plate.
+  picture: footage or a photograph shows through the words. No plate is laid
+  on the picture.
 - [line-rise](type-in-motion-3.md#line-rise): Lines of a hero claim or price
   slide up out of a clipped slot, one after another, with no fade: the line
   looks cut from the page by its edge.
@@ -349,8 +349,8 @@ steps, by family. Open the file of the family you need.
 
 ### Brand
 
-- [lower-third](brand.md#lower-third): A name and role plate that wipes in
-  from the reading start and out again, mirrored for Arabic.
+- [lower-third](brand.md#lower-third): A name and role card that wipes in from
+  the reading start and out again, mirrored for Arabic.
 - [end-card](brand.md#end-card): The last card: brand mark, one action line,
   an address in a pill, then terms; laid out by rule and at rest in 24 frames,
   with the ground there at frame 0.

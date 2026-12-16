@@ -11,6 +11,7 @@ import { requireBuiltFrom } from "./marketing-attention-case";
 import { MarketingStepId, marketingData } from "./marketing-product-ids";
 import {
   MARKETING_CONCEPT_COUNT,
+  MARKETING_PAGE_PICTURE_TARGET,
   MarketingLandingConcept,
   checkFiveDistinct,
 } from "./marketing-landing-concepts";
@@ -20,10 +21,17 @@ import { checkPictureWords, marketingPictureWords }
 /** The bar of the creative director's check (LEDGER 4km). */
 export const MARKETING_PREMIUM_BAR = ["premium", "not premium"] as const;
 
+/** A page picture is as tall as a long page: height at least this many
+ * times its width (a hero-only picture is wider than tall). */
+export const MARKETING_PAGE_PICTURE_MIN_TALL = 1.5;
+
 /** One picture for each approved concept, made directly by the picture
- * model. */
+ * model: the whole landing page designed that way (LEDGER 4lj). */
 const Picture = z.strictObject({
   concept: MarketingStepId,
+  target: z.literal(MARKETING_PAGE_PICTURE_TARGET),
+  page: z.strictObject({ width: z.number().int().min(320),
+    height: z.number().int().min(320) }),
   route: z.enum(["picture-model", "blender-exact-shape"]),
   exactShapeOf: text(1, 200).optional(),
   promptData: marketingData(2000),
@@ -56,8 +64,17 @@ const Rank = z.strictObject({
   note: marketingProse(300),
 });
 
+/** The build-stage review of the chosen design (LEDGER 4ll): the
+ * sector file's hero judgement, which is not run at the idea stage. */
+const HeroCheck = z.strictObject({
+  file: text(1, 200),
+  passed: z.boolean(),
+  note: marketingProse(300),
+});
+
 const Choice = marketingSection({
   winner: MarketingStepId,
+  heroCheck: HeroCheck,
   why: marketingProse(600),
   approvedBy: z.literal("creative-director"),
   date: IsoDate,
@@ -122,6 +139,11 @@ function checkPictures(b: Body, ctx: Ctx) {
   oneEach(b.pictures, ids(b), "pictures", ctx);
   b.pictures.forEach((p, i) => {
     checkPictureWords(p, ["pictures", i], ctx);
+    if (p.page.height < p.page.width * MARKETING_PAGE_PICTURE_MIN_TALL) {
+      fail(ctx, ["pictures", i, "page"], "a concept picture is the whole "
+        + "landing page, as tall as a long page; a hero-only picture "
+        + "is refused");
+    }
     if (p.previewFile === p.file) {
       fail(ctx, ["pictures", i, "previewFile"], "a client sees the "
         + "watermarked preview, never the clean original (LEDGER 4kv)");
@@ -146,6 +168,10 @@ function checkRanking(b: Body, ctx: Ctx) {
   const ranks = b.ranking.map((r) => r.rank).sort();
   if (ranks.join() !== ranks.map((_r, i) => i + 1).join()) {
     fail(ctx, ["ranking"], "the ranks run from 1, each used once");
+  }
+  if (!b.choice.heroCheck.passed) {
+    fail(ctx, ["choice", "heroCheck"], "the chosen design passes the "
+      + "sector file's hero judgement before it is approved");
   }
   const win = b.ranking.find((r) => r.concept === b.choice.winner);
   if (!win) {

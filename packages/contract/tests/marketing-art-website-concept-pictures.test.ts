@@ -16,10 +16,14 @@ describe("website-concept-pictures", () => {
   it.each([
     ["fewer than five concepts", "body.concepts", fourConcepts,
       "body.concepts"],
-    ["two concepts with one device", "body.concepts.1.device",
-      "a thread of light", "body.concepts.1.device"],
-    ["two concepts with one composition", "body.concepts.2.composition",
-      "a low wide line", "body.concepts.2.composition"],
+    ["two concepts with one headline", "body.concepts.1.headline",
+      "From bean to cup", "body.concepts.1.headline"],
+    ["a hero-only picture, wider than tall", "body.pictures.0.page",
+      { width: 2400, height: 1350 }, "body.pictures.0.page"],
+    ["a picture that is not the full landing page",
+      "body.pictures.0.target", "hero scene", "body.pictures.0.target"],
+    ["a chosen design that fails the hero judgement",
+      "body.choice.heroCheck.passed", false, "body.choice.heroCheck"],
     ["a picture whose spelling is not checked",
       "body.pictures.1.spellingChecked", false,
       "body.pictures.1.spellingChecked"],
@@ -41,6 +45,17 @@ describe("website-concept-pictures", () => {
     expect(run("body.promptReview", [{ concept: "bean-path",
       by: "generation-specialist", verdict: "change", note: "x",
       date: "2026-12-20" }])).toBe("body.promptReview");
+  });
+  it("rejects two concepts with one layout and one palette", () => {
+    const twin = withPath(withPath(good, "body.concepts.2.layout",
+      good.body.concepts[0]!.layout), "body.concepts.2.palette",
+    good.body.concepts[0]!.palette);
+    expect(firstIssuePath(MarketingWebsiteConceptPictures, twin))
+      .toBe("body.concepts.2.layout");
+    const apart = withPath(good, "body.concepts.2.layout",
+      good.body.concepts[0]!.layout);
+    expect(MarketingWebsiteConceptPictures.safeParse(apart).success)
+      .toBe(true);
   });
   it("rejects a ranking with a gap", () => {
     expect(run("body.ranking.4.rank", 4)).toBe("body.ranking");

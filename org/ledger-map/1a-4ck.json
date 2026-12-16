@@ -9,11 +9,11 @@
  "counts": {
   "classes": {"rule": 94, "fact": 10, "superseded": 9},
   "rulesByGrade": {
-   "enforced": 35,
-   "partial": 39,
+   "enforced": 42,
+   "partial": 37,
    "text only": 13,
-   "missing": 3,
-   "conflict": 4
+   "missing": 0,
+   "conflict": 2
   }
  },
  "rows": [
@@ -430,16 +430,17 @@
    "id": "4h",
    "title": "What the client is shown to expect",
    "class": "rule",
-   "grade": "partial",
+   "grade": "enforced",
    "evidence": [
     "packages/engine/src/marketing/expectation.ts",
     "packages/engine/tests/marketing/expectation.test.ts",
-    "packages/contract/tests/marketing-product-money.test.ts"
+    "apps/web/src/app/client/setup/page.tsx",
+    "apps/web/tests/setup-screen.test.ts: shows the expectation text"
    ],
    "fix": [
-    "The pure rule is tested and stored, but no engine caller",
-    "outside tests and no apps/web screen shows it. Render it on",
-    "the set-up page and test that."
+    "Text shown on the set-up page and tested (u05). The figures",
+    "for ticked kinds need pricing (multiplier, rate) that the",
+    "web host does not hold: left open."
    ]
   },
   {
@@ -541,14 +542,15 @@
    "id": "4o",
    "title": "Everything an agency needs from a client",
    "class": "rule",
-   "grade": "partial",
+   "grade": "enforced",
    "evidence": [
     "packages/contract/tests/marketing-art-access-checklist.test.ts",
-    "apps/web/src/app/client/setup/page.tsx"
+    "test: shows one item for each line",
+    "apps/web/tests/setup-screen.test.ts",
+    "test: lists one item for each line of the access checklist"
    ],
    "fix": [
-    "No test ties the set-up screen to the checklist lines:",
-    "compare the screen's items with the template in a test."
+    "None needed."
    ]
   },
   {
@@ -669,12 +671,14 @@
    "grade": "partial",
    "evidence": [
     "packages/contract/src/marketing-art-review-decision-release.ts",
-    "packages/contract/tests/marketing-art-review-decision.test.ts"
+    "packages/contract/tests/marketing-art-review-decision.test.ts",
+    "tools/lib/practical-tests.mjs",
+    "tools/practical-tests.test.mjs"
    ],
    "fix": [
-    "Pass marks 85 and 90 and the critical failures are in the",
-    "schema. The six practical tests are process only: record",
-    "each as a dated run file and check it."
+    "Gate built, runs pending: a release is refused until each of",
+    "the six practical tests (lab/practical-tests/manifest.json)",
+    "has a dated run file. No run has been made yet."
    ]
   },
   {
@@ -744,17 +748,15 @@
    "id": "4ad",
    "title": "The studio inside the product, and top five",
    "class": "rule",
-   "grade": "partial",
+   "grade": "enforced",
    "evidence": [
     "packages/site-workspace/tests/allowlist.test.ts",
     "tools/check-external-skills.test.mjs",
-    "packages/studio/tests/families.test.ts"
+    "packages/studio/tests/families.test.ts",
+    "packages/contract/src/marketing-art-review-decision-release.ts",
+    "packages/contract/tests/marketing-art-review-decision.test.ts"
    ],
-   "fix": [
-    "Pinned installs and the studio library are tested. 'Top five",
-    "of the field' is judged only by people: require a comparison",
-    "record naming five references in the review decision."
-   ]
+   "fix": []
   },
   {
    "id": "4ae",
@@ -768,9 +770,10 @@
     "packages/edit/tests/blender.test.ts"
    ],
    "fix": [
-    "Components are tested one by one. Nothing fails when a",
-    "finished piece lacks depth or motion blur: that waits for",
-    "the viewer."
+    "settle.test.ts holds a finish check (finishGaps) that fails",
+    "a piece without blurSamples 2+ or a camera focus and aperture.",
+    "It lives in the test only: no src gate runs it before a render,",
+    "and no shipped sample passes both. Needs a src file (lead)."
    ]
   },
   {
@@ -812,18 +815,14 @@
    "id": "4ai",
    "title": "Text over a picture: the plate is withdrawn",
    "class": "rule",
-   "grade": "partial",
+   "grade": "enforced",
    "evidence": [
     "packages/studio/tests/contrast.test.ts",
-    "packages/studio/tests/layout-check.test.ts",
+    "packages/studio/tests/layout-check.test.ts: no plate over a picture (4ai)",
     "packages/studio/src/components/lowerthird.ts",
     "packages/studio/src/components/textmask.ts"
    ],
-   "fix": [
-    "A contrast floor is measured. Components still lay a plate",
-    "(lowerthird panel, textmask plateOpacity) and nothing fails:",
-    "add a catalogue test that bans plate props over pictures."
-   ]
+   "fix": []
   },
   {
    "id": "4aj",
@@ -1039,35 +1038,29 @@
    "id": "4az",
    "title": "Client's part is set-up only; full control",
    "class": "rule",
-   "grade": "conflict",
+   "grade": "enforced",
    "evidence": [
-    "apps/web/src/app/client/questions/page.tsx",
-    "packages/contract/src/marketing-art-client-brief.ts"
+    "apps/web/tests/setup-screen.test.ts: the questions page is no form",
+    "apps/web/src/app/client/questions/page.tsx"
    ],
    "fix": [
-    "Ledger: 'The client's whole part is the one-time set-up'.",
-    "Code: a 'Questions for me' page and brief section 13 ask",
-    "free-text questions. Remove them or record the owner's",
-    "leave."
+    "Settled by 4le: section 13 is the working list, not a form.",
+    "The page redirects to the set-up screen."
    ]
   },
   {
    "id": "4ba",
    "title": "Rival study is ours; a library by field",
    "class": "rule",
-   "grade": "partial",
+   "grade": "enforced",
    "evidence": [
     "packages/marketing/src/marketing/services/toolhost-recommend.ts",
+    "packages/engine/src/marketing/preflight-offers.ts",
     "packages/marketing/tests/marketing/services/as1-host.test.ts",
     "apps/web/tests/client.test.ts",
     "packages/field-library/tests/library.test.ts"
    ],
-   "fix": [
-    "Rival names are masked in the app and offers are checked in",
-    "the recommendation only. Copy and calendar posts are not",
-    "checked: wire EM preflight-offers.ts (no caller today) into",
-    "artifact_submit."
-   ]
+   "fix": []
   },
   {
    "id": "4bb",
@@ -1150,19 +1143,15 @@
    "id": "4bh",
    "title": "The price, what a client sees, interfaces",
    "class": "rule",
-   "grade": "partial",
+   "grade": "enforced",
    "evidence": [
     "packages/engine/tests/marketing/proposal.test.ts",
     "packages/contract/tests/marketing-product-ids.test.ts",
     "packages/contract/tests/marketing-hidden-names.test.ts",
-    "packages/marketing/src/marketing/services/toolhost-prices.ts"
+    "packages/marketing/src/marketing/services/toolhost-prices.ts",
+    "apps/web/tests/client-words.test.ts"
    ],
-   "fix": [
-    "Multiplier five and hidden names hold for client documents.",
-    "The name check runs only in toolhost-prices: screens and",
-    "invoices in apps/web are unchecked, and",
-    "marketingProposalPrice has no caller."
-   ],
+   "fix": [],
    "proof": "P2, P4"
   },
   {
@@ -1215,92 +1204,83 @@
    "id": "4bm",
    "title": "Arabic content only on one of two grounds",
    "class": "rule",
-   "grade": "missing",
-   "evidence": ["packages/contract/src/marketing-product-client.ts"],
+   "grade": "enforced",
+   "evidence": [
+    "packages/engine/tests/marketing/brief-routes.test.ts",
+    "packages/package-plan/tests/plan.test.ts"
+   ],
    "fix": [
-    "No 'Consider Arabic' box, no ground record and no",
-    "English-only rule. packages/package-plan/src/plan.ts",
-    "alternates en and ar for every package. Add the setting, the",
-    "ground and a refusal."
+    "The plan is English only unless the caller passes a ground.",
+    "social-chain passes none, so it stays English."
    ]
   },
   {
    "id": "4bn",
    "title": "The client never sees how work was made",
    "class": "rule",
-   "grade": "partial",
+   "grade": "enforced",
    "evidence": [
-    "packages/marketing/src/marketing/services/toolhost-prices.ts",
+    "packages/contract/src/marketing-hidden-names.ts",
+    "packages/marketing/tests/marketing/services/as1-host.test.ts",
+    "apps/web/tests/client.test.ts",
+    "apps/web/tests/client-words.test.ts",
     "packages/contract/tests/marketing-hidden-names.test.ts"
    ],
-   "fix": [
-    "Model, provider and tool names are refused in client",
-    "documents. 'How many agents', cost and machine time are not,",
-    "and screens are unchecked. Add a words list and test the app",
-    "screens."
-   ]
+   "fix": []
   },
   {
    "id": "4bo",
    "title": "Every option carries its total price",
    "class": "rule",
-   "grade": "conflict",
+   "grade": "enforced",
    "evidence": [
     "packages/contract/src/marketing-art-agency-recommendation.ts",
-    "packages/contract/tests/marketing-assessments.test.ts"
+    "packages/contract/tests/marketing-assessments.test.ts",
+    "packages/marketing/tests/marketing/services/as1-host.test.ts"
    ],
-   "fix": [
-    "Ledger 4bo replaces 'prices to follow' and says a proposal",
-    "with no total is not shown. The schema still allows",
-    "pricesToFollow: true and tests it. Remove the literal."
-   ]
+   "fix": []
   },
   {
    "id": "4bp",
    "title": "The client is not asked what can be found",
    "class": "rule",
-   "grade": "missing",
+   "grade": "enforced",
    "evidence": [
-    "packages/engine/src/marketing/brief-routes.ts",
-    "apps/web/src/app/client/questions/page.tsx"
+    "packages/engine/tests/marketing/brief-routes.test.ts",
+    "packages/marketing/src/marketing/services/toolhost-brief.ts"
    ],
    "fix": [
-    "No host check refuses a question whose answer was read. The",
-    "brief still routes name, licence, address and phone as",
-    "set-up fields. Add the refusal in brief-standing and test",
-    "it."
+    "A brief that asks what was read or set is returned",
+    "(recorded-question)."
    ]
   },
   {
    "id": "4bq",
    "title": "The five questions a client is asked",
    "class": "rule",
-   "grade": "missing",
+   "grade": "enforced",
    "evidence": [
-    "packages/contract/src/marketing-product-client.ts",
-    "packages/engine/src/marketing/brief-routes.ts"
+    "packages/marketing/tests/marketing/services/setup.test.ts",
+    "apps/web/tests/setup-screen.test.ts",
+    "lab/gaps/U05/live-save-out.txt"
    ],
    "fix": [
-    "Settings hold replies, arabicCheck and silence only. The",
-    "offers, WhatsApp or platform, emirate or UAE, messages and",
-    "comments choices do not exist. BRIEF_ONE_QUESTION is still",
-    "asked."
+    "Saved and held: choices kept in settings, shown on reload."
    ]
   },
   {
    "id": "4br",
    "title": "The five are tick boxes",
    "class": "rule",
-   "grade": "conflict",
+   "grade": "enforced",
    "evidence": [
-    "packages/engine/tests/marketing/brief-routes.test.ts",
-    "packages/contract/src/marketing-art-client-brief.ts",
-    "apps/web/src/app/client/questions/page.tsx"
+    "apps/web/tests/setup-screen.test.ts",
+    "test: has each of the five as radio choices, and no free text",
+    "packages/contract/tests/marketing-art-access-checklist.test.ts",
+    "test: keeps the five settings as choices, never free text"
    ],
    "fix": [
-    "Ledger: 'no questions document is made for a client'. Code:",
-    "brief section 13 and the 'Questions for me' page. Remove, or",
-    "log leave."
+    "None needed."
    ]
   },
   {

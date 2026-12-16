@@ -7,6 +7,16 @@ import { firstIssuePath, loadFixture, withPath } from "./marketing-fixture";
 const good = loadFixture("website-concept");
 const path = (p: string, v: unknown) =>
   firstIssuePath(MarketingWebsiteConcept, withPath(good, p, v));
+const at = (i: number, k: string, v: unknown, doc = good) =>
+  withPath(doc, `body.landingConcepts.${i}.${k}`, v);
+const first = (doc: unknown) => firstIssuePath(MarketingWebsiteConcept, doc);
+const ok = (doc: unknown) => MarketingWebsiteConcept.safeParse(doc).success;
+const L = "body.landingConcepts";
+const set = (doc: typeof good, k: string, f: (i: number) => unknown) => {
+  let d = doc;
+  for (let i = 0; i < 5; i++) d = at(i, k, f(i), d);
+  return d;
+};
 
 describe("website-concept", () => {
   it("accepts the pack's example", () => {
@@ -14,81 +24,165 @@ describe("website-concept", () => {
     expect(r.success ? [] : r.error.issues).toEqual([]);
   });
   it.each([
-    ["seven concepts written", "body.landingConcepts",
-      good.body.landingConcepts.slice(0, 7).concat([]),
-      "body.landingConcepts"],
-    ["two approved concepts with one device",
-      "body.landingConcepts.1.device", "a thread of light",
-      "body.landingConcepts.1.device"],
-    ["two approved concepts with one composition",
-      "body.landingConcepts.2.composition", "a low wide line",
-      "body.landingConcepts.2.composition"],
-    ["an approved concept that failed its sector check",
-      "body.landingConcepts.0.sectorCheck.passed", false,
-      "body.landingConcepts.0.status"],
-    ["an approved concept that is not fit",
-      "body.landingConcepts.1.fit", "not fit",
-      "body.landingConcepts.1.status"],
+    ["seven concepts written", L, good.body.landingConcepts.slice(0, 7),
+      L],
+    ["two approved concepts with one headline", `${L}.1.headline`,
+      "From bean to cup", `${L}.1.headline`],
+    ["two approved concepts with one idea", `${L}.2.centralIdea`,
+      "A bean travels down one long page to the cup.",
+      `${L}.2.centralIdea`],
+    ["an approved concept that is not fit", `${L}.1.fit`, "not fit",
+      `${L}.1.status`],
     ["a comment still open on an approved concept",
-      "body.conceptComments.0.status", "open",
-      "body.landingConcepts.0.status"],
-    ["a comment answered with no answer",
-      "body.conceptComments.1.answer", undefined,
-      "body.conceptComments.1.answer"],
-    ["a rejected concept with no reason",
-      "body.landingConcepts.5.rejectedWhy", undefined,
-      "body.landingConcepts.5.rejectedWhy"],
+      "body.conceptComments.0.status", "open", `${L}.0.status`],
+    ["a comment answered with no answer", "body.conceptComments.1.answer",
+      undefined, "body.conceptComments.1.answer"],
+    ["a rejected concept with no reason", `${L}.5.rejectedWhy`, undefined,
+      `${L}.5.rejectedWhy`],
     ["a concept that cites no strategy", "body.sourcesRead",
       good.body.sourcesRead.slice(1), "body.sourcesRead"],
     ["a client job that shows its concepts to the client",
       "body.conceptReview.shownToClient", true,
       "body.conceptReview.shownToClient"],
-    ["lessons shown that are not listed", "body.lessonsShown",
-      undefined, "body.lessonsShown"],
-    ["a software business with no product-led concept",
-      "body.business.software", true, "body.landingConcepts"],
+    ["lessons shown that are not listed", "body.lessonsShown", undefined,
+      "body.lessonsShown"],
     ["a missing big idea", "body.theIdea.bigIdea", undefined, undefined],
     ["a colour that is not HEX", "body.lookAndMotion.colourUse.0.hex",
       "brown", undefined],
     ["a page language that is not listed", "body.pageMap.0.languages",
       ["fr"], "body.pageMap.0.languages.0"],
   ] as [string, string, unknown, string | undefined][])(
-    "rejects %s, at its path", (_n, p, value, at) => {
-    expect(path(p, value)).toBe(at ?? p);
+    "rejects %s, at its path", (_n, p, value, where) => {
+    expect(path(p, value)).toBe(where ?? p);
   });
 });
 
-describe("the product-led floor of a software business", () => {
-  const led = (n: number) => {
-    let doc = withPath(good, "body.business.software", true);
-    for (let i = 0; i < n; i++) {
-      doc = withPath(doc, `body.landingConcepts.${i}.product`,
-        { led: true, screens: "placed-in-code", sampleDataLabelled: true });
+describe("a concept is a whole page design (LEDGER 4lj, 4ll)", () => {
+  it.each(["lookAndFeel", "layout", "type", "palette", "heroTreatment",
+    "suite", "productAndWork", "motion", "pagePicture", "message",
+    "leadBelief", "headline", "statement"])(
+    "refuses a concept with no %s", (k) => {
+      expect(first(at(0, k, undefined))).toBe(`${L}.0.${k}`);
+    });
+  it("needs a picture prompt aimed at the full landing page", () => {
+    expect(first(at(0, "pagePicture", { target: "hero scene",
+      prompt: "a hero" }))).toBe(`${L}.0.pagePicture.target`);
+  });
+  it("needs a layout of sections in order, and a palette in HEX", () => {
+    expect(first(at(0, "layout", ["Hero"]))).toBe(`${L}.0.layout`);
+    expect(first(at(0, "palette", ["brown", "tan"])))
+      .toBe(`${L}.0.palette.0`);
+  });
+});
+
+describe("the five differ as whole designs (LEDGER 4ku, 4ll)", () => {
+  it.each([["message", "Hero 3: message"], ["leadBelief",
+    "Every bean has a path"], ["heroTreatment", "hero 0: a bean travels "
+    + "down one long page to the cup."]])(
+    "refuses a shared %s", (k, v) => {
+      const doc = at(1, k, v, at(0, k, v));
+      expect(first(doc)).toBe(`${L}.1.${k}`);
+    });
+  it("refuses one layout order with one palette, not one alone", () => {
+    const g = good.body.landingConcepts;
+    const same = at(1, "palette", g[0]!.palette, at(1, "layout",
+      g[0]!.layout));
+    expect(first(same)).toBe(`${L}.1.layout`);
+    expect(ok(at(1, "layout", g[0]!.layout))).toBe(true);
+    expect(ok(at(1, "palette", g[0]!.palette))).toBe(true);
+  });
+  it("refuses five concepts that carry only two statements", () => {
+    expect(first(set(good, "statement", (i) => `S${i % 2}`))).toBe(L);
+    expect(ok(set(good, "statement", (i) => `S${i % 3}`))).toBe(true);
+    expect(first(at(0, "statement", "strategy")))
+      .toBe(`${L}.0.statement`);
+  });
+  it("lets a screen be in two concepts, and refuses it in three", () => {
+    const two = set(good, "screenIds", (i) => (i < 2 ? ["card"] : []));
+    expect(ok(two)).toBe(true);
+    expect(first(at(2, "screenIds", ["card"], two))).toBe(L);
+  });
+});
+
+describe("the suite is shown, not one product (LEDGER 4lk)", () => {
+  it("refuses a concept that covers one product", () => {
+    expect(first(at(0, "suite", { live: ["Roasted beans"], coming: [],
+      how: "one band" }))).toBe(`${L}.0.suite.live`);
+  });
+  it("accepts live products with none coming", () => {
+    expect(ok(at(0, "suite", { live: ["A", "B"], coming: [],
+      how: "a band each" }))).toBe(true);
+  });
+});
+
+describe("no build rule at the idea stage (LEDGER 4ll)", () => {
+  it("approves a concept with no real screen at all", () => {
+    expect(ok(set(good, "screenIds", () => []))).toBe(true);
+  });
+  it("approves a concept that uses glass, orbs and floating cards", () => {
+    expect(ok(at(0, "heroTreatment", "Glass orbs and floating cards "
+      + "around a monolith."))).toBe(true);
+  });
+  it("has no sector check or product floor in the schema", () => {
+    expect(JSON.stringify(good)).not.toMatch(/sectorCheck|sampleData/);
+    expect(first(at(0, "sectorCheck", { passed: false, note: "x" })))
+      .toBe(L + ".0");
+  });
+});
+
+describe("a round can be stored before five are approved (E)", () => {
+  const early = (st: string, doc: typeof good = good) => withPath(
+    withPath(doc, "envelope.signOff", undefined), "envelope.status", st);
+  const review = early("in-review");
+  const fewer = (doc: typeof good, n: number) => {
+    let d = doc;
+    for (let i = n; i < 5; i++) {
+      d = at(i, "status", "rejected", at(i, "rejectedWhy", "no", d));
     }
-    return doc;
+    return d;
   };
-  it("is met with three of the five", () => {
-    expect(MarketingWebsiteConcept.safeParse(led(3)).success).toBe(true);
+  it("stores zero approved while in review or changes asked", () => {
+    for (const st of ["in-review", "changes-requested", "draft"]) {
+      const doc = fewer(early(st), 0);
+      expect(ok(doc)).toBe(true);
+    }
   });
-  it("is not met with two", () => {
-    expect(firstIssuePath(MarketingWebsiteConcept, led(2)))
-      .toBe("body.landingConcepts");
+  it("needs exactly five once signed off", () => {
+    expect(first(fewer(good, 4))).toBe(L);
+    expect(first(fewer(good, 0))).toBe(L);
   });
-  it("needs the screen placed, and sample data labelled", () => {
-    const bad = withPath(led(3), "body.landingConcepts.0.product",
-      { led: true, screens: "none", sampleDataLabelled: true });
-    expect(firstIssuePath(MarketingWebsiteConcept, bad))
-      .toBe("body.landingConcepts.0.product");
-    const bad2 = withPath(led(3), "body.landingConcepts.0.product",
-      { led: true, screens: "placed-by-edit", sampleDataLabelled: false });
-    expect(firstIssuePath(MarketingWebsiteConcept, bad2))
-      .toBe("body.landingConcepts.0.product");
+  it("needs exactly five once awaiting the owner's go, and the bench", () => {
+    const own = (g: object) => withPath(review, "body.conceptReview",
+      { job: "agency-only", awaitingGo: true, ...g });
+    expect(first(fewer(own({ bench: "bench.json" }), 4))).toBe(L);
+    expect(first(own({}))).toBe("body.conceptReview.bench");
+    expect(ok(own({ bench: "bench.json" }))).toBe(true);
+  });
+  it("still refuses a stored round whose approved ones are twins", () => {
+    const twin = at(1, "headline", "From bean to cup", review);
+    expect(first(fewer(twin, 2))).toBe(`${L}.1.headline`);
+  });
+  it("needs the site-wide sections only when signed", () => {
+    const noMap = withPath(good, "body.pageMap", undefined);
+    expect(first(noMap)).toBe("body.pageMap");
+    expect(ok(early("in-review", noMap))).toBe(true);
   });
 });
 
-const FP = "14c6852179817b";
+describe("the concept is built from the strategy and the brand", () => {
+  it("is not built from a creative-direction", () => {
+    const from = good.envelope.builtFrom.map((r: { artifact: string }) =>
+      r.artifact);
+    expect(from).not.toContain("creative-direction");
+    expect(first(withPath(good, "envelope.builtFrom",
+      good.envelope.builtFrom.slice(0, 2)))).toBe("envelope.builtFrom");
+  });
+});
+
+const FP = "7746eb63a07fd";
 const own = (go: object | undefined) => withPath(good, "body.conceptReview",
-  { job: "agency-only", ...(go ? { ownerGo: go } : {}) });
+  { job: "agency-only", bench: "bench.json",
+    ...(go ? { ownerGo: go } : {}) });
 const go = (o: object = {}) => ({ sheet: "sheets/five.pdf",
   set: ["bean-path", "drum-glow", "quoz-map", "cup-layers", "sack-skyline"],
   fingerprint: FP, by: { name: "The owner", role: "owner" },
@@ -106,8 +200,9 @@ describe("who sees the five concepts (LEDGER 4ld)", () => {
       .toBe("body.conceptReview.ownerGo.set");
   });
   it("our own site: a concept changed after the go needs a new go", () => {
-    const changed = withPath(own(go()), "body.landingConcepts.0.promptData",
-      "a different prompt");
+    const changed = withPath(own(go()),
+      "body.landingConcepts.0.pagePicture",
+      { target: "full landing page", prompt: "a different prompt" });
     expect(firstIssuePath(MarketingWebsiteConcept, changed))
       .toBe("body.conceptReview.ownerGo.fingerprint");
   });

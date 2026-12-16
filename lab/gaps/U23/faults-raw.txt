@@ -1,0 +1,36 @@
+== black.html
+PASS  canvas | 1 large canvas(es), 1 WebGL
+PASS  static fallback | reduced motion stops the scene; a still shows
+FAIL  pure black or white | 2 kind(s): black fill on body; pure clear colour in WebGL
+PASS  preloader | no cover left at 2500 ms
+PASS  cursor | native pointer kept on touch and reduced motion
+== cursor.html
+PASS  canvas | 1 large canvas(es), 1 WebGL
+PASS  static fallback | reduced motion stops the scene; a still shows
+PASS  pure black or white | no opaque pure black or white
+PASS  preloader | no cover left at 2500 ms
+FAIL  cursor | reduced motion: 5 hide the pointer, 0 follower(s); touch: 5 hide the pointer, 0 follower(s)
+== good.html
+PASS  canvas | 1 large canvas(es), 1 WebGL
+PASS  static fallback | reduced motion stops the scene; a still shows
+PASS  pure black or white | no opaque pure black or white
+PASS  preloader | no cover left at 2500 ms
+PASS  cursor | native pointer kept on touch and reduced motion
+== nocanvas.html
+FAIL  canvas | 0 large canvas(es), 0 WebGL; a brand page needs a WebGL scene (4in)
+PASS  static fallback | reduced motion stops the scene; a still shows
+PASS  pure black or white | no opaque pure black or white
+PASS  preloader | no cover left at 2500 ms
+PASS  cursor | native pointer kept on touch and reduced motion
+== nofallback.html
+PASS  canvas | 1 large canvas(es), 1 WebGL
+FAIL  static fallback | canvas still drawing (60 draws)
+PASS  pure black or white | no opaque pure black or white
+PASS  preloader | no cover left at 2500 ms
+PASS  cursor | native pointer kept on touch and reduced motion
+== preloader.html
+PASS  canvas | 1 large canvas(es), 1 WebGL
+PASS  static fallback | reduced motion stops the scene; a still shows
+PASS  pure black or white | no opaque pure black or white
+FAIL  preloader | still covering at 2500 ms: preloader
+PASS  cursor | native pointer kept on touch and reduced motion

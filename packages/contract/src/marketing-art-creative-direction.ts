@@ -59,8 +59,12 @@ const Problem = marketingSection({
   insight: marketingProse(800),
 });
 
+/** The headline here is the direction's own line. It is advisory: the
+ * website concepts (LEDGER 4ku) each write their own headline, and none
+ * must use this one. A document that calls it fixed is refused. */
 const Idea = marketingSection({
   headline: text(1, 200),
+  headlineBinding: z.literal("advisory").optional(),
   repeatingDevice: marketingProse(800),
   swapTest: marketingProse(600),
   fixedElements: text(1, 200),
@@ -87,6 +91,9 @@ const LookAndSound = marketingSection({
   motion: text(1, 300),
   musicOrSonicDevice: text(1, 300),
 });
+
+/** A fixed row that pins words or a screen for every landing concept. */
+const FIXES_WORDS = /\b(headline|verbatim|as written|unaltered)\b/i;
 
 const FixedAndFlexible = marketingSection({
   fixed: z.array(text(1, 300)).min(1),
@@ -152,6 +159,14 @@ export const MarketingCreativeDirection = marketingArtifact(
   "creative-direction", MarketingCreativeDirectionBody,
 ).superRefine((doc, ctx) => {
   requireBuiltFrom(doc, ctx, ["brand-guidelines"], "a creative direction");
+  doc.body.fixedAndFlexible.fixed.forEach((row, i) => {
+    if (FIXES_WORDS.test(row)) {
+      ctx.addIssue({ code: "custom",
+        path: ["body", "fixedAndFlexible", "fixed", i],
+        message: "the direction fixes no headline, belief or screen word "
+          + "for the landing concepts; they write their own (LEDGER 4ll)" });
+    }
+  });
 });
 export type MarketingCreativeDirection =
   z.infer<typeof MarketingCreativeDirection>;

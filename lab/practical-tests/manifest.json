@@ -1,0 +1,15 @@
+{
+  "ledger": "4x",
+  "source": "docs/direction/2026-12-06-owner-direction-27-blueprint.md",
+  "runFile": "runs/<id>-<YYYY-MM-DD>.md",
+  "pass": "scorecard 90 or more, no critical failure, scored by a",
+  "passNote": "reviewer that did not make the piece",
+  "tests": [
+    {"id": "A", "name": "Short-form campaign"},
+    {"id": "B", "name": "Product explainer"},
+    {"id": "C", "name": "Interview edit"},
+    {"id": "D", "name": "Generated visual sequence"},
+    {"id": "E", "name": "Multilingual delivery"},
+    {"id": "F", "name": "End-to-end delivery"}
+  ]
+}

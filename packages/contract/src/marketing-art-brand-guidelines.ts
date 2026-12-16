@@ -29,6 +29,9 @@ const PurposeAndPersonality = marketingSection({
   purpose: text(1, 300),
   traits: marketingTable(Trait, { min: 3, max: 3 }),
   positioningLine: text(1, 300),
+  /** An approved line stays in the sheet as a candidate; it is no
+   * verbatim rule for every landing concept (LEDGER 4ll). */
+  positioningLineUse: z.literal("candidate").optional(),
   /** Who made each element: the client brought it, or the agency made it. */
   provenance: marketingTable(z.strictObject({
     element: text(1, 120),

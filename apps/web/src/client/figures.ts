@@ -1,6 +1,7 @@
 // My figures: what the screen shows, said once. Every shape here is
 // built from the store's records (part D) by `server/data/figures-*`;
 // nothing is made up. A day not read is `null`, never 0.
+import { marketingClientWordIn } from "@payroll/contract";
 
 /** How far back the chart looks. */
 export const SPANS = [30, 90] as const;
@@ -74,7 +75,8 @@ export type FiguresView = {
 };
 
 /** The words a model or a rival would put in a client's sight: a
- * sentence naming a model is left out; a rival's name or handle is
+ * sentence naming a model, a provider or a tool, or saying how the
+ * work was made (4bn), is left out; a rival's name or handle is
  * replaced. Where nothing is left, the text is null. */
 const MODEL_NAME = new RegExp("\\b(claude|anthropic|gpt|openai|gemini|"
   + "llama|mistral|opus|sonnet|haiku|fable|llm|language model)\\b", "i");
@@ -84,7 +86,8 @@ export function scrubForClient(text: string,
   const names = rivals.map((r) => r.trim()).filter((r) => r.length >= 3)
     .sort((a, b) => b.length - a.length);
   const sentences = text.split(/(?<=[.!?؟])\s+/)
-    .filter((s) => !MODEL_NAME.test(s))
+    .filter((s) => !MODEL_NAME.test(s)
+      && marketingClientWordIn(s) === null)
     .map((s) => names.reduce((acc, n) => acc.replace(
       new RegExp(n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi"),
       "a similar business"), s));

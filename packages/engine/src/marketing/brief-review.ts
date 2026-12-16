@@ -1,14 +1,17 @@
 // The faults for which a client brief is returned. An honest "not
 // known" is never one: a missing answer is a standing, not a fault.
-import { marketingBriefAsks, marketingBriefStanding, marketingSameField }
-  from "./brief-standing";
+import {
+  marketingBriefAsks, marketingBriefStanding, marketingQuestionRefusal,
+  marketingSameField,
+} from "./brief-standing";
 import type { BriefStanding } from "./brief-standing";
 import { marketingBriefAssumed } from "./brief-assumed";
 
 /** Every reason a brief is returned. */
 export const BRIEF_FAULT_CODES = [
   "unsourced-value", "observed-as-stated", "already-answered",
-  "no-question", "question-without-gap", "proposal-not-known",
+  "no-question", "question-without-gap", "recorded-question",
+  "proposal-not-known",
 ] as const;
 /** A reason a brief is returned. */
 export type BriefFaultCode = (typeof BRIEF_FAULT_CODES)[number];
@@ -22,7 +25,10 @@ export type BriefFault = { code: BriefFaultCode; field: string;
 export type BriefReadInput = { cameBy: "self-serve" | "proposal";
   body: unknown; stated: string; observed: string;
   /** What the client entered at set-up (sums): it also sources a figure. */
-  entered?: string };
+  entered?: string;
+  /** The brief fields already recorded from the site, profiles or
+   * licence (`LEDGER.md` 4bp): a question on one is refused. */
+  recorded?: readonly string[] };
 
 /** The fields a proposal fixes: a proposal client's brief is returned
  * while any of them is "not known". */
@@ -114,7 +120,8 @@ function evidenceFaults(i: BriefReadInput): BriefFault[] {
       + "not the client's word" }));
 }
 
-function questionFaults(body: unknown): BriefFault[] {
+function questionFaults(body: unknown, recorded: readonly string[]):
+BriefFault[] {
   const q = valueAt(body, "questionsForClient") as
     { questions?: { field: string }[] } | undefined;
   const have = (q?.questions ?? []).map((x) => x.field);
@@ -130,7 +137,13 @@ function questionFaults(body: unknown): BriefFault[] {
     !open.some((g) => marketingSameField(f, g))).map((f) => ({
     code: "question-without-gap" as const, field: f,
     why: "the client is asked what the brief already holds" }));
-  return [...missing, ...stale];
+  const staleAt = new Set(stale.map((x) => x.field));
+  const redundant = have.filter((f) => !staleAt.has(f)).flatMap((f) => {
+    const why = marketingQuestionRefusal(f, body, recorded);
+    return why === null ? [] : [{ code: "recorded-question" as const,
+      field: f, why: `the client is asked what is ${why}` }];
+  });
+  return [...missing, ...stale, ...redundant];
 }
 
 function proposalFaults(i: BriefReadInput): BriefFault[] {
@@ -156,7 +169,7 @@ export function marketingBriefReview(i: BriefReadInput):
   { ok: true; standing: BriefStanding } | { ok: false;
     faults: BriefFault[] } {
   const faults = [...valueFaults(i), ...evidenceFaults(i),
-    ...questionFaults(i.body), ...proposalFaults(i)];
+    ...questionFaults(i.body, i.recorded ?? []), ...proposalFaults(i)];
   return faults.length > 0 ? { ok: false, faults }
     : { ok: true, standing: withAssumed(i.body) };
 }

@@ -528,7 +528,7 @@
       "packages/site-check/src/bar/index.mjs",
       "tools/site-bar-check-page.test.mjs"
     ],
-    "fix": "site_check before release"
+    "fix": "Wire siteCheckProblems into the website-launch gate"
   },
   {
     "id": "4em",

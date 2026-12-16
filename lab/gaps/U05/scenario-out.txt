@@ -1,0 +1,13 @@
+recorded from the site: snapshot.legalName, snapshot.phone, snapshot.address, offerAndSalesProcess.openingHours, snapshot.customerLanguageShare
+REFUSED  snapshot.phone (already recorded from the site, profiles or licence)
+REFUSED  snapshot.address (already recorded from the site, profiles or licence)
+REFUSED  offerAndSalesProcess.openingHours (already recorded from the site, profiles or licence)
+REFUSED  snapshot.legalName (already recorded from the site, profiles or licence)
+REFUSED  settings.offers (already set on the set-up screen)
+REFUSED  settings.comments (already set on the set-up screen)
+ASKED    snapshot.licenceNumber 
+ASKED    offerAndSalesProcess.whoAnswers 
+questions that reach the agency's list: snapshot.licenceNumber, offerAndSalesProcess.whoAnswers
+PASS no question repeats what was read or set
+ground with a bilingual site only: null -> languages [ 'en' ] | fault: Arabic content has no recorded ground: English only
+ground with the box ticked: { ground: 'ticked-box' } -> languages [ 'en', 'ar' ]
