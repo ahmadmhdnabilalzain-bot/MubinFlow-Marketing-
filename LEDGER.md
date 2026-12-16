@@ -5649,3 +5649,13 @@ The owner's words are in
   site-v3 proves the web developer agent. The service stays
   unavailable to clients until then.
 
+### 4jr. Website options as AI picture mockups (owner, 16 Dec)
+
+- **Owner**: "AI picture mockups", over the lead's recommendation of
+  screenshots of coded drafts.
+- **Decided**: the 5 theme pictures and the 5 layout pictures of the
+  client's website journey (4jq) are made by the picture route (GPT
+  Image 2.6: pictures that carry words). The chosen mockup becomes
+  the reference the build must match; the agent leaves out of a
+  mockup anything the build cannot honour.
+
