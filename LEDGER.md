@@ -5733,3 +5733,16 @@ The owner's words are in
   pictures (owner picks), the chosen look built in Blender, the
   final stills rendered from its passes, so the live 3D scene and
   the pictures match. Each model call counts against the cap.
+
+### 4jy. Generate the four concepts; plans are checked before the owner (owner, 16 Dec)
+
+- **Owner**: "yea" to the lead's three fixes and to generating the four
+  site-v3 concept pictures (about 0.21 USD); then asked why the
+  reviewing agent did not catch the mistakes the lead caught.
+- **Why**: the site worker wrote the picture plan itself and sent it
+  straight on; no generation-specialist plan review ran, and that
+  checklist had no line for a size the model offers or the maker's
+  wording rules (Nano Banana: positive wording).
+- **Decided**: every picture plan passes a mechanical check and the
+  generation specialist's plan review before the owner sees it; the
+  checklist gains both lines.
