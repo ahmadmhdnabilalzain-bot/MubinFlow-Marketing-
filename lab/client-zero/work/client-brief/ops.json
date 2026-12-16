@@ -1,0 +1,389 @@
+[
+ {
+  "op": "start",
+  "artifact": "client-brief",
+  "kind": "make",
+  "role": "client-onboarding",
+  "round": 1,
+  "orderFileVersion": 1
+ },
+ {
+  "op": "save",
+  "maker": "client-onboarding",
+  "file": "lab/client-zero/work/client-brief/v1.json"
+ },
+ {
+  "op": "closestep",
+  "artifact": "client-brief",
+  "kind": "make",
+  "role": "client-onboarding",
+  "round": 1,
+  "verdict": "approved"
+ },
+ {
+  "op": "start",
+  "artifact": "client-brief",
+  "kind": "make",
+  "role": "client-onboarding",
+  "round": 2,
+  "orderFileVersion": 1
+ },
+ {
+  "op": "save",
+  "maker": "client-onboarding",
+  "file": "lab/client-zero/work/client-brief/signed.json"
+ },
+ {
+  "op": "closestep",
+  "artifact": "client-brief",
+  "kind": "make",
+  "role": "client-onboarding",
+  "round": 2,
+  "verdict": "approved"
+ },
+ {
+  "op": "start",
+  "artifact": "client-brief",
+  "kind": "review",
+  "role": "account-manager",
+  "round": 1,
+  "orderFileVersion": 1
+ },
+ {
+  "op": "point",
+  "artifact": "client-brief",
+  "kind": "review",
+  "role": "account-manager",
+  "round": 1,
+  "id": "P1",
+  "text": "Fault of fact. The brief (open item 2, and contradiction 5 in open-questions.md) says services.json marks the website as not available. It does not: id \"website\" has available: true. Only \"search-optimisation\" (SEO and GEO) is false. Fix: drop the website from the item and from contradict…",
+  "rule": "org/services.json (website available true; search-optimisation false); order-file.md section 'What we sell' (the repo is the source)",
+  "pkind": "blocking",
+  "section": "envelope.openItems",
+  "raisedBy": "account-manager",
+  "pround": 1
+ },
+ {
+  "op": "point",
+  "artifact": "client-brief",
+  "kind": "review",
+  "role": "account-manager",
+  "round": 1,
+  "id": "P2",
+  "text": "Questions the repo already answers, which the onboarding review fails. Q22 asks the owner to confirm no VAT: 4io decided it and the brief itself cites it. Q28 asks what margin the owner wants: price is cost x 5 (4ch) with fixed owner prices (4hj, 4ho, 4hq about 70 per cent, 4hs about 56 p…",
+  "rule": "skills/account-manager/checklists/onboarding-review.md fail rule ('a question the intake already answers'); LEDGER 4io, 4ch, 4hq, 4hs, 4hn",
+  "pkind": "blocking",
+  "section": "questionsForClient",
+  "raisedBy": "account-manager",
+  "pround": 1
+ },
+ {
+  "op": "point",
+  "artifact": "client-brief",
+  "kind": "review",
+  "role": "account-manager",
+  "round": 1,
+  "id": "P3",
+  "text": "Q4 says a phone number 'is needed only for the invoice'. 4gh lists legal name, address, licence number and TRN where registered, not a phone. The claim has no basis. Fix: say phone is closed by 4kl for the site and not known for documents; drop Q4, or replace it by a TRN question only if …",
+  "rule": "LEDGER 4gh, 4kl, 4io",
+  "pkind": "note",
+  "section": "snapshot.phone",
+  "raisedBy": "account-manager",
+  "pround": 1
+ },
+ {
+  "op": "point",
+  "artifact": "client-brief",
+  "kind": "review",
+  "role": "account-manager",
+  "round": 1,
+  "id": "P4",
+  "text": "Terms are stretched past their source. 'No cancellation or refund of work in progress' is 4ea for the three standalone services, not every service. 'Paid before work starts' cites 4io, which is about VAT; the source is 4ea and 4im. The sequence 'sign-up, intake, study, tier choice, terms,…",
+  "rule": "LEDGER 4ea, 4dz, 4im, 4il; org/product.json; product-screens inventory",
+  "pkind": "note",
+  "section": "offerAndSalesProcess.offerTerms",
+  "raisedBy": "account-manager",
+  "pround": 1
+ },
+ {
+  "op": "point",
+  "artifact": "client-brief",
+  "kind": "review",
+  "role": "account-manager",
+  "round": 1,
+  "id": "P5",
+  "text": "The owner's feel for the page is in the repo but only half recorded. Add: premium, looks expensive, real WebGL 3D and scroll motion with a static fallback and phone LCP 2.5 s, CLS 0.1 (4in; site-v3-client README); must beat the Eleken and Lapa Ninja showcase sites (4iq, Lusion, Obys Agenc…",
+  "rule": "LEDGER 4in, 4iq, 4kq, 4ks, 4kx; docs/briefs/site-v3-client/README.md 'The bar'",
+  "pkind": "note",
+  "section": "brandAndAssets.strategicPriorities",
+  "raisedBy": "account-manager",
+  "pround": 1
+ },
+ {
+  "op": "point",
+  "artifact": "client-brief",
+  "kind": "review",
+  "role": "account-manager",
+  "round": 1,
+  "id": "P6",
+  "text": "Wording clash, which I settle as signer: 4kl (16 Dec, later, explicit: avoid AI, say smart, Insurance Brokers not called AI-driven) governs and replaces 4kj's CP-1 and AR-7 'AI agents' lines. It is not an open decision. Move it to the hand-off: copywriter replaces source.js lines 28 to 30…",
+  "rule": "LEDGER 4kj, 4kl; docs/briefs/site-v3-client/source.js; site-v2/src/content/en.js",
+  "pkind": "note",
+  "section": "envelope.openItems",
+  "raisedBy": "account-manager",
+  "pround": 1
+ },
+ {
+  "op": "point",
+  "artifact": "client-brief",
+  "kind": "review",
+  "role": "account-manager",
+  "round": 1,
+  "id": "P7",
+  "text": "Gaps in the question set for a website. Missing: (a) the Arabic spelling of MubinFlow, listed as a missing asset with no question; (b) access to Search Console and the product's sign-up records (Q12 asks analytics and form log only, yet baseline rows 4 and 7 need them); (c) which language…",
+  "rule": "brandAndAssets (Arabic spelling missing); baseline rows; LEDGER 4kq; CLAUDE.md owner section",
+  "pkind": "note",
+  "section": "questionsForClient",
+  "raisedBy": "account-manager",
+  "pround": 1
+ },
+ {
+  "op": "point",
+  "artifact": "client-brief",
+  "kind": "review",
+  "role": "account-manager",
+  "round": 1,
+  "id": "P8",
+  "text": "Assumed fields are marked assumed (metric, result definition, lead definition, competitors, buyer). Good. But the day-90 success line is empty and the owner's own stated goal (a visitor thinks 'highly capable', 4iq bar) has no measure. Ask Q11 with two ready options for the owner to pick …",
+  "rule": "brief shape (assumed marks); LEDGER 4iq; HANDOVER section A",
+  "pkind": "note",
+  "section": "goalTargetCeilingLeadDefinition",
+  "raisedBy": "account-manager",
+  "pround": 1
+ },
+ {
+  "op": "review",
+  "artifact": "client-brief",
+  "version": 1,
+  "reviewer": "account-manager",
+  "verdict": "changes-asked",
+  "summary": "Not signed. The brief is careful: 14 facts spot-checked (licence 1633275, prices 5,000, 8,000, 1,500, 800, 3,000, 2,000, 500 a year, 10 per extra name, five social links, products live and coming, 25 screens, 3 out of 10, 4kl, 4kw, 4is bans) all match the repo, nothing is invented, UAE only, no compliance claim. Two blocking points: a wrong services.json status (P1) and questions the repo answers (P2). Fix both and I sign off v2; P3 to P8 are notes."
+ },
+ {
+  "op": "start",
+  "artifact": "client-brief",
+  "kind": "review",
+  "role": "account-manager",
+  "round": 2,
+  "orderFileVersion": 1
+ },
+ {
+  "op": "review",
+  "artifact": "client-brief",
+  "version": 2,
+  "reviewer": "account-manager",
+  "verdict": "approved",
+  "summary": "Signed off v2 (account-manager, 2026-12-16). Every r1 point is closed against the repo; no new blocking point. Open-questions.md has 35 questions, all lines at most 80 characters. The owner's answers re-issue the brief as v3."
+ },
+ {
+  "op": "answer",
+  "artifact": "client-brief",
+  "kind": "review",
+  "role": "account-manager",
+  "round": 1,
+  "maker": "client-onboarding",
+  "id": "P1",
+  "answer": "Done. Re-read org/services.json: service website available true; only search-optimisation false (the route website is false, a lead note). Website removed from the open item and from the contradiction; SEO and GEO kept, moved to a note for the lead in open-questions.md, no open item."
+ },
+ {
+  "op": "close",
+  "artifact": "client-brief",
+  "kind": "review",
+  "role": "account-manager",
+  "round": 1,
+  "by": "account-manager",
+  "id": "P1",
+  "how": "fixed"
+ },
+ {
+  "op": "answer",
+  "artifact": "client-brief",
+  "kind": "review",
+  "role": "account-manager",
+  "round": 1,
+  "maker": "client-onboarding",
+  "id": "P2",
+  "answer": "Done. Recorded as stated: VAT excluded (4io), platform payer client-card (4hn), margin not an input (cost x 5, 4ch; 4hq, 4hs), marginPercent text corrected. Questions removed; list renumbered."
+ },
+ {
+  "op": "close",
+  "artifact": "client-brief",
+  "kind": "review",
+  "role": "account-manager",
+  "round": 1,
+  "by": "account-manager",
+  "id": "P2",
+  "how": "fixed"
+ },
+ {
+  "op": "answer",
+  "artifact": "client-brief",
+  "kind": "review",
+  "role": "account-manager",
+  "round": 1,
+  "maker": "client-onboarding",
+  "id": "P3",
+  "answer": "Done. Phone text now says 4kl closed it for the site and a document number is not known, with no invoice claim. Phone question dropped; no TRN question, as 4io says no VAT is charged."
+ },
+ {
+  "op": "close",
+  "artifact": "client-brief",
+  "kind": "review",
+  "role": "account-manager",
+  "round": 1,
+  "by": "account-manager",
+  "id": "P3",
+  "how": "fixed"
+ },
+ {
+  "op": "answer",
+  "artifact": "client-brief",
+  "kind": "review",
+  "role": "account-manager",
+  "round": 1,
+  "maker": "client-onboarding",
+  "id": "P4",
+  "answer": "Done. 4ea scoped to the three standalone services (4dz); paid-before-work re-cited to org/product.json; flow rewritten from the screen inventory with the order marked assumed."
+ },
+ {
+  "op": "close",
+  "artifact": "client-brief",
+  "kind": "review",
+  "role": "account-manager",
+  "round": 1,
+  "by": "account-manager",
+  "id": "P4",
+  "how": "fixed"
+ },
+ {
+  "op": "answer",
+  "artifact": "client-brief",
+  "kind": "review",
+  "role": "account-manager",
+  "round": 1,
+  "maker": "client-onboarding",
+  "id": "P5",
+  "answer": "Done. strategicPriorities now carries the mandatories: premium, WebGL and fallback, LCP and CLS, showcase bar, creative director route, retired site-v3 look, pictures paused."
+ },
+ {
+  "op": "close",
+  "artifact": "client-brief",
+  "kind": "review",
+  "role": "account-manager",
+  "round": 1,
+  "by": "account-manager",
+  "id": "P5",
+  "how": "fixed"
+ },
+ {
+  "op": "answer",
+  "artifact": "client-brief",
+  "kind": "review",
+  "role": "account-manager",
+  "round": 1,
+  "maker": "client-onboarding",
+  "id": "P6",
+  "answer": "Done. Open item removed; the hand-off row tells the copywriter to replace the AI lines (source.js 28-30, en.js 84) and warns the README is internal; also in the lead notes."
+ },
+ {
+  "op": "close",
+  "artifact": "client-brief",
+  "kind": "review",
+  "role": "account-manager",
+  "round": 1,
+  "by": "account-manager",
+  "id": "P6",
+  "how": "fixed"
+ },
+ {
+  "op": "answer",
+  "artifact": "client-brief",
+  "kind": "review",
+  "role": "account-manager",
+  "round": 1,
+  "maker": "client-onboarding",
+  "id": "P7",
+  "answer": "Done. Added Arabic spelling, default page language, real-people consent and sources; the access question now includes Search Console and sign-up records; the five people questions became one, with approver reduced to turnaround."
+ },
+ {
+  "op": "close",
+  "artifact": "client-brief",
+  "kind": "review",
+  "role": "account-manager",
+  "round": 1,
+  "by": "account-manager",
+  "id": "P7",
+  "how": "fixed"
+ },
+ {
+  "op": "answer",
+  "artifact": "client-brief",
+  "kind": "review",
+  "role": "account-manager",
+  "round": 1,
+  "maker": "client-onboarding",
+  "id": "P8",
+  "answer": "Done. Day-90 question offers two options (requests and sign-ups; showcase verdict score) and successAtDay90 lists them; repeat-send rule marked assumed."
+ },
+ {
+  "op": "close",
+  "artifact": "client-brief",
+  "kind": "review",
+  "role": "account-manager",
+  "round": 1,
+  "by": "account-manager",
+  "id": "P8",
+  "how": "fixed"
+ },
+ {
+  "op": "closestep",
+  "artifact": "client-brief",
+  "kind": "review",
+  "role": "account-manager",
+  "round": 1,
+  "by": "account-manager",
+  "verdict": "changes-asked"
+ },
+ {
+  "op": "closestep",
+  "artifact": "client-brief",
+  "kind": "review",
+  "role": "account-manager",
+  "round": 2,
+  "by": "account-manager",
+  "verdict": "approved"
+ },
+ {
+  "op": "start",
+  "artifact": "client-brief",
+  "kind": "sign-off",
+  "role": "account-manager",
+  "round": 2,
+  "orderFileVersion": 1
+ },
+ {
+  "op": "closestep",
+  "artifact": "client-brief",
+  "kind": "sign-off",
+  "role": "account-manager",
+  "round": 2,
+  "verdict": "approved"
+ },
+ {
+  "op": "log",
+  "kind": "sign-off",
+  "by": "account-manager",
+  "step": "client-brief",
+  "what": "account-manager signed off client-brief v2"
+ }
+]

@@ -1,4 +1,4 @@
-# Order file, job C-0001-J001 (website for MubinFlow), version 1
+# Order file, job C-0001-J001 (website for MubinFlow), version 2
 
 Client zero: MubinFlow (mubinflow.ae), by QuotesDone Technologies,
 Dubai. The client is ourselves. Every agent reads this file first and
@@ -19,20 +19,23 @@ cites it in its work (LEDGER 4kh). The step record names the version.
 
 ## Sections
 
-1. client-brief: not yet made (step 1 of this job).
+1. client-brief: SIGNED (account-manager), version 2:
+   `lab/client-zero/work/client-brief/signed.json` and its open
+   questions in `open-questions.md` in the same folder.
 2. business-read and assessments: assessment-website is step 6.
 3. research-dossier: not yet made (step 2).
 4. competitor-watch: inside the research dossier (step 2).
 5. site-captures: the product's own screens, desktop and phone, in
    `lab/client-zero/tree/clients/C-0001/jobs/C-0001-J001-website/
-   media/product-screens/` (`inventory.json` holds each screen's text;
+   media/product-screens/` and the reading of them in
+   `lab/client-zero/work/product-screen-inventory.md` (`inventory.json` holds each screen's text;
    the PNG files are the pictures). Captured from `apps/web` with
    `lab/client-zero/capture-product.mjs` on 16 Dec 2026, signed in as
    the demo people. The dev badge is hidden. Placeholder pictures in
    the posts are the demo's colour blocks, not designs.
    The live public site is `site-v2/` (built) and its copy review is
    `docs/reviews/site-v3-copy-review.md`. Read the built pages too.
-6. signed-steps: none yet.
+6. signed-steps: client-brief v2.
 
 ## What we sell (the repo is the source)
 

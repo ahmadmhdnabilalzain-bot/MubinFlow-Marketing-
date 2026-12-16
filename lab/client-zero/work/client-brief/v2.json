@@ -1,0 +1,783 @@
+{
+  "envelope": {
+    "artifact": "client-brief",
+    "client": "mubinflow-9491a4",
+    "version": 2,
+    "date": "2026-12-16",
+    "author": "client-onboarding",
+    "status": "in-review",
+    "builtFrom": [],
+    "reviews": [],
+    "openItems": [
+      {
+        "item": "Owner answers the 35 open questions (open-questions.md); the brief is re-issued as v3 from them",
+        "owner": "client",
+        "due": "2026-12-18"
+      },
+      {
+        "item": "Baseline rows stay unread until analytics, Search Console and sign-up records are given; marketing-analyst takes them",
+        "owner": "marketing-analyst",
+        "due": "2026-12-21"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "all",
+        "by": "2026-12-18",
+        "next": "Read the brief. Copywriter: 4kl governs, replace AI lines in source.js 28-30 and site-v2 en.js 84; README 'AI agents' is internal. Strategist: goal assumed, ask owner. Analyst: baseline needs access. PM: approver days unknown."
+      }
+    ]
+  },
+  "body": {
+    "snapshot": {
+      "legalName": {
+        "notKnown": "Exact legal name on the trade licence. Repo shows only QuotesDone Technologies (site footer, source.js); not confirmed as the licence wording.",
+        "askedOf": "Owner of MubinFlow"
+      },
+      "tradeName": "MubinFlow",
+      "licenceAuthority": "Dubai Department of Economy and Tourism (DET), as printed in the site footer (stated; docs/briefs/site-v3-client/source.js)",
+      "licenceNumber": "1633275",
+      "zone": {
+        "notKnown": "Mainland or free zone. A DET Dubai licence suggests mainland but the owner has not said so.",
+        "askedOf": "Owner of MubinFlow"
+      },
+      "address": {
+        "notKnown": "Registered office address. The site shows only 'Dubai, United Arab Emirates'.",
+        "askedOf": "Owner of MubinFlow"
+      },
+      "phone": {
+        "notKnown": "No phone on the site (LEDGER 4kl closed it). A number for documents is not known; 4gh asks the licence for name, address, number and TRN where registered, not a phone.",
+        "askedOf": "Owner of MubinFlow"
+      },
+      "website": "https://mubinflow.ae",
+      "business": "MubinFlow is a family of business systems, one per UAE sector, made by QuotesDone Technologies, Dubai, under one trade licence (LEDGER 4ie, 4ih, 4ii). Two products are live: MubinFlow - Marketing, an agency service run by smart agents where the client approves every piece, sold at fixed AED prices through a sign-up and checkout; and MubinFlow - Insurance Brokers, a system for UAE insurance brokers, shown with a Book a demo button. Six more are coming soon, shown by name only: Projects Management, Legal, F&B, Event Management, Facilities Management, Factories. There is no HR or payroll product. Sources: lab/client-zero/order-file.md; org/product.json; docs/briefs/site-v3-client/README.md.",
+      "markets": [
+        "United Arab Emirates (UAE only, LEDGER 4fq); emirates beyond Dubai not stated"
+      ],
+      "customerLanguages": [
+        "en",
+        "ar"
+      ],
+      "customerLanguageShare": {
+        "notKnown": "Share of English and Arabic readers among buyers. The site is bilingual (English, Modern Standard Arabic, 4ke); no share is recorded.",
+        "askedOf": "Owner of MubinFlow"
+      },
+      "serviceLines": [
+        "Website (job C-0001-J001; one-off, AED 2,000, LEDGER 4ho; hosting AED 500 a year if the agency hosts, 4hs)"
+      ],
+      "contractStart": "2026-12-16",
+      "businessModel": "Fixed AED prices for monthly and one-off marketing services (LEDGER 4hj, 4ho, 4hq, 4hs); a system for insurance brokers, price not in the repo (4ih).",
+      "revenueDrivers": [
+        "Social media packages at AED 5,000 and 8,000 a month (4hj)",
+        "SEO and GEO at AED 1,500 a month (4ho, 4ip)",
+        "Paid ads management at AED 3,000 a month (4hq)",
+        "One-off logo (1,500) and website (2,000) packages (4ho)",
+        "Insurance Brokers demos from the contact form: price not known"
+      ]
+    },
+    "people": {
+      "decisionMaker": {
+        "notKnown": "Name, role and language of the person who decides for MubinFlow. The repo says 'the owner' and never names him; the demo user 'Noor Owner' in the product screens is example data.",
+        "askedOf": "Owner of MubinFlow"
+      },
+      "approver": {
+        "notKnown": "Named approver and turnaround in working days. Stated route (LEDGER 4kq, HANDOVER): the creative director approves concepts, pictures and animation; the owner decides spend and what the public first sees. No named person or turnaround.",
+        "askedOf": "Owner of MubinFlow"
+      },
+      "dayToDayContact": {
+        "notKnown": "Day-to-day contact, languages, hours. The lead speaks to the owner; no contact is recorded.",
+        "askedOf": "Owner of MubinFlow"
+      },
+      "brandVoiceOwner": {
+        "notKnown": "Who owns the brand voice. Words already approved are in docs/reviews/site-v3-copy-review.md (LEDGER 4kj).",
+        "askedOf": "Owner of MubinFlow"
+      },
+      "veto": {
+        "notKnown": "Who may veto and on what. CLAUDE.md reserves to the owner what the public sees under the brand, spend, contact with real people and deleting live data; the person is not named.",
+        "askedOf": "Owner of MubinFlow"
+      }
+    },
+    "businessGoal": {
+      "quote": "The visitor must think 'this company is highly capable and we want to work with them' (owner's bar, docs/briefs/site-v3-client/README.md). The owner rated the 14 Dec home 3 out of 10 (HANDOVER) and said the earlier concepts showed their makers did not know what the project is about (docs/briefs/w-client-zero.md).",
+      "successAtDay90": "Not known: the owner has not said. Options to pick or change: (a) a monthly number of contact requests and Marketing sign-ups; (b) a verdict score of the page against the showcase sites (4iq bar, 'highly capable'); or both."
+    },
+    "goalTargetCeilingLeadDefinition": {
+      "metric": "Contact-form demo requests and Marketing sign-ups from mubinflow.ae (assumed metric; owner to confirm)",
+      "baselineValue": {
+        "notKnown": "Current monthly visits, requests and sign-ups. No analytics read has been made; none is in the repo.",
+        "askedOf": "Owner of MubinFlow"
+      },
+      "baselineSource": "Not known: no analytics access yet; asked of owner (see questions file)",
+      "targetValue": {
+        "notKnown": "Target number of requests or sign-ups a month. The owner has set none; no benchmark is used to invent one.",
+        "askedOf": "Owner of MubinFlow"
+      },
+      "targetDate": {
+        "notKnown": "Date by which the target is met.",
+        "askedOf": "Owner of MubinFlow"
+      },
+      "costCeiling": {
+        "notKnown": "Most the owner will pay for one request or sign-up (AED).",
+        "askedOf": "Owner of MubinFlow"
+      },
+      "resultDefinition": "A completed contact-form request or finished Marketing sign-up (assumed; owner confirms)",
+      "leadDefinition": {
+        "counts": "Assumed, for the owner to confirm: a contact form sent with a product chosen and an e-mail address (demo for Insurance Brokers, early access for a coming-soon sector, or Marketing enquiry); or a Marketing sign-up that creates an account.",
+        "doesNotCount": "Spam, test sends by our own team, demo-data accounts (example bakery screens). Assumed rule, owner to confirm: repeat sends from one address in one day."
+      },
+      "valueFirstVisit": {
+        "notKnown": "Value in AED of one first customer.",
+        "askedOf": "Owner of MubinFlow"
+      },
+      "valueTwelveMonth": {
+        "notKnown": "Value in AED of one customer over twelve months. Fixed prices exist (5,000 and 8,000 a month for the social packages) but no customer's term is known.",
+        "askedOf": "Owner of MubinFlow"
+      },
+      "closeRates": [
+        {
+          "step": "Contact request to demo held",
+          "rate": {
+            "notKnown": "Share of requests that become a demo.",
+            "askedOf": "Owner of MubinFlow"
+          }
+        },
+        {
+          "step": "Demo to paying customer",
+          "rate": {
+            "notKnown": "Share of demos that buy.",
+            "askedOf": "Owner of MubinFlow"
+          }
+        },
+        {
+          "step": "Marketing sign-up to paid order",
+          "rate": {
+            "notKnown": "Share of sign-ups that pay for a plan.",
+            "askedOf": "Owner of MubinFlow"
+          }
+        }
+      ],
+      "capacityCeiling": {
+        "notKnown": "Most demos or new Marketing clients a month that can be served. The agency's agents are limited by cost and queue, not by people; no ceiling is recorded.",
+        "askedOf": "Owner of MubinFlow"
+      }
+    },
+    "budget": {
+      "mediaMonthly": {
+        "notKnown": "Monthly paid media for the site. None is stated. Ad spend is always the client's own budget (4hn).",
+        "askedOf": "Owner of MubinFlow"
+      },
+      "vatBasis": "excluded",
+      "agencyFee": {
+        "notKnown": "Monthly agency fee for this job. The website is a one-off AED 2,000 (4ho) and whether our own job is charged is not stated.",
+        "askedOf": "Owner of MubinFlow"
+      },
+      "platformPayer": "client-card",
+      "resultsBoughtAtCeiling": {
+        "results": {
+          "notKnown": "Cannot be worked out: no media budget and no ceiling.",
+          "askedOf": "Owner of MubinFlow"
+        },
+        "arithmetic": "Not computable: media / ceiling needs both, neither known"
+      },
+      "extraResultsNeeded": {
+        "results": {
+          "notKnown": "Cannot be worked out: no baseline and no target.",
+          "askedOf": "Owner of MubinFlow"
+        },
+        "arithmetic": "Not computable: target less baseline, neither known"
+      },
+      "coverage": {
+        "value": {
+          "notKnown": "Coverage needs the two results above.",
+          "askedOf": "Owner of MubinFlow"
+        },
+        "assumption": "None assumed. No number is invented to fill this."
+      },
+      "verdict": {
+        "notKnown": "Workable, tight or unrealistic. Not judged: no goal number, ceiling or budget exists.",
+        "askedOf": "Owner of MubinFlow"
+      }
+    },
+    "customers": {
+      "idealCustomerWho": "Owners and managers of UAE businesses; brokers for Insurance Brokers (assumed from LEDGER 4ie, 4ih)",
+      "idealCustomerWhere": "United Arab Emirates; city not stated",
+      "idealCustomerLanguage": [
+        "en",
+        "ar"
+      ],
+      "idealCustomerTrigger": "Not known: the moment an owner decides to ask for a demo or sign up. The owner is asked; the strategist does not guess it.",
+      "idealCustomerObjection": "Observed in the copy review: an owner fears automated work going out without their say. Answered by 'You approve every piece.' (docs/reviews/site-v3-copy-review.md)",
+      "secondSegment": "UAE insurance brokers (MubinFlow - Insurance Brokers: client records, renewals, quotations, claims). Coming-soon sectors are not segments yet: name only, no promise (LEDGER 4is).",
+      "buyerVersusUser": {
+        "notKnown": "Whether the buyer and the daily user are the same person for each product.",
+        "askedOf": "Owner of MubinFlow"
+      },
+      "sourceOfClaims": "assumed",
+      "statedBy": [
+        {
+          "name": "Owner (name not in repo)",
+          "role": "Owner of MubinFlow; product facts in LEDGER 4ie to 4is"
+        }
+      ]
+    },
+    "competitors": [
+      {
+        "name": "UAE marketing agencies",
+        "kind": "direct",
+        "siteAddress": {
+          "notApplicable": "A category, not a firm. Named firms come from the research dossier (step 2)."
+        },
+        "whyListed": "Named by the order file as what a UAE owner weighs",
+        "evidence": "assumed"
+      },
+      {
+        "name": "Freelancers",
+        "kind": "indirect",
+        "siteAddress": {
+          "notApplicable": "A category, not a firm."
+        },
+        "whyListed": "Named by the order file as an alternative",
+        "evidence": "assumed"
+      },
+      {
+        "name": "Do-it-yourself marketing tools",
+        "kind": "indirect",
+        "siteAddress": {
+          "notApplicable": "A category, not a firm."
+        },
+        "whyListed": "Named by the order file as an alternative",
+        "evidence": "assumed"
+      },
+      {
+        "name": "Insurance broker software sold in the UAE",
+        "kind": "direct",
+        "siteAddress": {
+          "notApplicable": "A category, not a firm. Named products come from the research dossier (step 2)."
+        },
+        "whyListed": "Sector software for the Insurance Brokers product",
+        "evidence": "assumed"
+      },
+      {
+        "name": "Owner's design benchmarks (4iq)",
+        "kind": "aspirational",
+        "siteAddress": {
+          "notApplicable": "Design benchmarks, not rivals in business; web-developer study set holds them."
+        },
+        "whyListed": "Owner names the sites the page must beat (Lusion, Obys Agency, LEDGER 4iq)",
+        "evidence": "stated"
+      }
+    ],
+    "offerAndSalesProcess": {
+      "pricePoints": [
+        {
+          "item": "Social media package 1, a month (4hj)",
+          "amount": "5000.00"
+        },
+        {
+          "item": "Social media package 2, a month (4hj)",
+          "amount": "8000.00"
+        },
+        {
+          "item": "SEO and GEO, a month (4ho, 4ip)",
+          "amount": "1500.00"
+        },
+        {
+          "item": "Scheduling, a month (4ho)",
+          "amount": "800.00"
+        },
+        {
+          "item": "Paid ads management with daily replies, a month (4hq)",
+          "amount": "3000.00"
+        },
+        {
+          "item": "Logo package with cards and stamp, one-off (4ho, 4ht, 4hu)",
+          "amount": "1500.00"
+        },
+        {
+          "item": "Website, one-off (4ho)",
+          "amount": "2000.00"
+        },
+        {
+          "item": "Hosting on Cloudflare, a year (4hs)",
+          "amount": "500.00"
+        },
+        {
+          "item": "Extra business-card name, each (4hz)",
+          "amount": "10.00"
+        },
+        {
+          "item": "MubinFlow - Insurance Brokers system",
+          "amount": {
+            "notKnown": "Price of the insurance system. Not in the repo; the site shows none (Book a demo).",
+            "askedOf": "Owner of MubinFlow"
+          }
+        }
+      ],
+      "marginPercent": {
+        "notKnown": "Not an input to this brief. Price is cost x 5 (4ch) or a fixed owner price (4hj, 4ho); the costing analyst holds margins (4hq about 70%, 4hs about 56%).",
+        "askedOf": "costing-analyst (not the owner)"
+      },
+      "enquiryChannels": [
+        "form",
+        "email"
+      ],
+      "whoAnswers": {
+        "notKnown": "Who replies to a contact-form request. The site says 'We reply by e-mail to arrange it' (site-v2 copy).",
+        "askedOf": "Owner of MubinFlow"
+      },
+      "openingHours": {
+        "notKnown": "Hours in which requests are answered.",
+        "askedOf": "Owner of MubinFlow"
+      },
+      "responseTime": {
+        "typical": {
+          "notKnown": "Typical time to a first reply. None stated.",
+          "askedOf": "Owner of MubinFlow"
+        },
+        "range": "Not known: the site promises an e-mail reply, no time"
+      },
+      "enquiryToSale": "Stated: Insurance Brokers and coming-soon cards lead to the contact form, a demo is arranged by e-mail (4il). Marketing, as the screens show (inventory.json): sign-up, details, checkout (tiers, order, hosted payment), invoice, then client home, set-up, questions, waiting, plan, figures. org/product.json adds terms and pay-before-work; the exact order is assumed. Demo to sale: not known.",
+      "heroStock": {
+        "notApplicable": "MubinFlow sells services and software, no stocked goods."
+      },
+      "offerTerms": {
+        "eligibility": "UAE businesses; Marketing is for any sector the agency covers; Insurance Brokers for UAE brokers (LEDGER 4ih).",
+        "limits": "One free revision with clear, workable feedback; a rework or new direction is a paid change order. No cancellation or refund of work in progress: stated for the three standalone services (website, logo, company profile), 4ea and 4dz. No WhatsApp or e-mail marketing (4ho, 4hr).",
+        "commercialTerms": "Fixed AED price with no VAT line (4io); the order screen charges the price after the terms and work starts after the charge (org/product.json, order); ad spend is the client's own (4hn); the domain is the client's cost (4hs)."
+      },
+      "competitivePosition": "Not yet studied: the competitor study is step 2. Stated differences only: the client approves every piece; the work is done by smart agents; prices are fixed and shown.",
+      "categoryConventions": "Not known: no study of what UAE agencies and broker systems claim has been made yet (research dossier)."
+    },
+    "brandAndAssets": {
+      "inventoryResultPerAsset": [
+        {
+          "asset": "Logo and wordmark",
+          "result": "present",
+          "finding": "Vector wordmarks, favicon and app icon in docs/briefs/site-v3-client/brand; fixed by LEDGER 4if."
+        },
+        {
+          "asset": "Colour palette",
+          "result": "present",
+          "finding": "docs/briefs/site-v3-client/palette.css; fixed (4if); tints and shades only."
+        },
+        {
+          "asset": "Product screens",
+          "result": "present",
+          "finding": "25 screens, desktop and phone, in lab/client-zero/tree/...product-screens. Example data (a made-up bakery), not real results."
+        },
+        {
+          "asset": "Company plate and footer lines",
+          "result": "present",
+          "finding": "English and Arabic in source.js, copied from the live site; licence line included."
+        },
+        {
+          "asset": "Brand guidelines document",
+          "result": "missing",
+          "finding": "Not made yet; brand-guidelines is a later step."
+        },
+        {
+          "asset": "Arabic spelling of MubinFlow",
+          "result": "missing",
+          "finding": "Not decided; the copy review writes none (client decides)."
+        },
+        {
+          "asset": "Terms and privacy pages",
+          "result": "missing",
+          "finding": "LEDGER 4kl: written by the team; not confirmed built for the new site."
+        },
+        {
+          "asset": "Photography and team pictures",
+          "result": "missing",
+          "finding": "None in the repo; real people shown need consent."
+        }
+      ],
+      "toneOfVoiceObserved": "Short, plain, level statements with no superlatives ('You approve every piece.'); 'smart', never the word AI; Arabic in Modern Standard Arabic (site-v2 copy, copy review).",
+      "approvalRoute": "Stated (LEDGER 4kf, 4kq, HANDOVER): copywriter, Arabic editor and Gulf reader review words; creative director approves concept, pictures and motion; operations manager signs off, then the owner for anything the public first sees or spend.",
+      "reputation": "Not known: no reviews, ratings or customer quotes in the repo, and none are invented.",
+      "strategicPriorities": [
+        "Mandatory (4in, 4iq): premium, looks expensive; real WebGL 3D and scroll motion with a static fallback; phone LCP 2.5 s, CLS 0.1",
+        "Mandatory (4iq): beat the Eleken and Lapa Ninja showcase sites (Lusion, Obys Agency); owner rated the last home 3 out of 10",
+        "Mandatory (4kq): the creative director approves concept, then pictures and edits, then animation concepts",
+        "Mandatory (4ks, 4kx): the site-v3 look is retired; no pictures until the concept fault is fixed",
+        "Show the two live products and six coming, no dates; real product screens (4kx)",
+        "English and Modern Standard Arabic at the same standard; logo and palette unchanged (4if)"
+      ],
+      "forbiddenClaims": [
+        "The word AI or its Arabic in site copy; say smart (4kl)",
+        "Any 'smartest' or other superlative claim (4ii)",
+        "Any compliance, certification or regulator claim",
+        "A human review team (4in)",
+        "A VAT line or '+5% VAT' on prices (4io)",
+        "Descriptions, dates or prices for coming-soon products (4is)",
+        "An HR or payroll product (4ii)",
+        "A phone or WhatsApp line (4kl)",
+        "Invented figures, clients or reviews; example screen data as real client results",
+        "Any promised ranking, citation or inclusion in search (4kw)"
+      ]
+    },
+    "channelsAndHistory": {
+      "accounts": [
+        {
+          "account": "Instagram: instagram.com/quotesdone.technologies",
+          "owner": "QuotesDone Technologies (to be confirmed)",
+          "origin": "linked-from-site",
+          "confirmation": "asked"
+        },
+        {
+          "account": "LinkedIn: linkedin.com/company/quotesdone",
+          "owner": "QuotesDone Technologies (to be confirmed)",
+          "origin": "linked-from-site",
+          "confirmation": "asked"
+        },
+        {
+          "account": "TikTok: tiktok.com/@quotesdone.technologies",
+          "owner": "QuotesDone Technologies (to be confirmed)",
+          "origin": "linked-from-site",
+          "confirmation": "asked"
+        },
+        {
+          "account": "YouTube: youtube.com/@quotesdone.technologies",
+          "owner": "QuotesDone Technologies (to be confirmed)",
+          "origin": "linked-from-site",
+          "confirmation": "asked"
+        },
+        {
+          "account": "Facebook: facebook.com/share/1Bm84ttJGy/",
+          "owner": "QuotesDone Technologies (to be confirmed)",
+          "origin": "linked-from-site",
+          "confirmation": "asked"
+        },
+        {
+          "account": "mubinflow.ae on Cloudflare Pages (LEDGER 4ig)",
+          "owner": "QuotesDone Technologies (owner)",
+          "origin": "given-by-client"
+        }
+      ],
+      "ranBefore": "Site built twice by the web developer: site-v2 on 14 Dec (owner's verdict 3 out of 10) and site-v3, retired on 16 Dec (4ks). No marketing run is recorded (HANDOVER).",
+      "claimedResults": {
+        "notKnown": "Results the owner claims from earlier marketing. None in the repo.",
+        "askedOf": "Owner of MubinFlow"
+      },
+      "neverTried": [],
+      "conversionEvents": "none"
+    },
+    "baseline": {
+      "takenOn": "2026-12-16",
+      "numbers": [
+        {
+          "number": "Live products shown on the site",
+          "value": {
+            "value": 2,
+            "unit": "count"
+          },
+          "sourceAndWindow": "site-v2 copy and LEDGER 4ir, read 2026-12-16",
+          "trackingClass": "trusted"
+        },
+        {
+          "number": "Coming-soon products shown",
+          "value": {
+            "value": 6,
+            "unit": "count"
+          },
+          "sourceAndWindow": "site-v2 copy and LEDGER 4ir, read 2026-12-16",
+          "trackingClass": "trusted"
+        },
+        {
+          "number": "Owner's verdict on the 14 Dec home (out of 10)",
+          "value": {
+            "value": 3,
+            "unit": "points"
+          },
+          "sourceAndWindow": "Owner, HANDOVER section A, 14 Dec 2026",
+          "trackingClass": "trusted"
+        },
+        {
+          "number": "Monthly visits to mubinflow.ae",
+          "value": {
+            "notKnown": "Visits; taken after access to analytics, if any.",
+            "askedOf": "Owner of MubinFlow"
+          },
+          "sourceAndWindow": "Not known: no analytics read yet",
+          "trackingClass": "broken"
+        },
+        {
+          "number": "Contact-form requests a month",
+          "value": {
+            "notKnown": "Form sends; the form log is read after access.",
+            "askedOf": "Owner of MubinFlow"
+          },
+          "sourceAndWindow": "Not known: no form log read yet",
+          "trackingClass": "broken"
+        },
+        {
+          "number": "Marketing sign-ups a month",
+          "value": {
+            "notKnown": "Sign-ups; read from the product's own records.",
+            "askedOf": "Owner of MubinFlow"
+          },
+          "sourceAndWindow": "Not known: no record read yet",
+          "trackingClass": "broken"
+        },
+        {
+          "number": "Search clicks a month",
+          "value": {
+            "notKnown": "Clicks from Search Console, if the site is added.",
+            "askedOf": "Owner of MubinFlow"
+          },
+          "sourceAndWindow": "Not known: Search Console access not given",
+          "trackingClass": "broken"
+        }
+      ]
+    },
+    "constraintsAndPermits": {
+      "permits": [
+        {
+          "permit": "DET Dubai Trader Licence (invoice only, 4gh)",
+          "status": "held",
+          "number": "1633275"
+        },
+        {
+          "permit": "Sector document for Insurance Brokers claims, if any",
+          "status": {
+            "notKnown": "Whether one applies and is held. No regulator is claimed on the site.",
+            "askedOf": "Owner of MubinFlow"
+          },
+          "number": {
+            "notKnown": "Its number, if held.",
+            "askedOf": "Owner of MubinFlow"
+          }
+        }
+      ],
+      "claimsRestrictions": [
+        "No compliance, certification or regulator acceptance claim",
+        "No result, ranking or citation promised (4kw)",
+        "Product screens are example data; never shown as a client's results",
+        "Each Arabic line is Modern Standard Arabic (4ke)",
+        "UAE only: no other country's law, market or calendar (4fq)"
+      ],
+      "seasonality": "Not known: no peak months stated by the owner.",
+      "capacityLimits": {
+        "notKnown": "Most requests or new clients that can be served a month.",
+        "askedOf": "Owner of MubinFlow"
+      },
+      "blackoutDates": {
+        "notKnown": "Dates when the site must not change or launch. Any launch is the owner's to release (CLAUDE.md).",
+        "askedOf": "Owner of MubinFlow"
+      }
+    },
+    "questionsForClient": {
+      "questions": [
+        {
+          "field": "snapshot.legalName",
+          "group": "business",
+          "ask": "What is the company's name exactly as on the trade licence?",
+          "why": "The invoice and terms name it."
+        },
+        {
+          "field": "snapshot.zone",
+          "group": "business",
+          "ask": "Is the licence mainland or free zone?",
+          "why": "It sets which rules apply to the site and its terms."
+        },
+        {
+          "field": "snapshot.address",
+          "group": "business",
+          "ask": "What is the registered office address?",
+          "why": "It goes on the invoice and the terms page."
+        },
+        {
+          "field": "snapshot.customerLanguages",
+          "group": "customers",
+          "ask": "Which language should the page open in by default, English or Arabic?",
+          "why": "It sets the first screen a visitor sees."
+        },
+        {
+          "field": "snapshot.customerLanguageShare",
+          "group": "customers",
+          "ask": "What share of your buyers read Arabic, and English?",
+          "why": "It sets how much effort each language gets."
+        },
+        {
+          "field": "people.decisionMaker",
+          "group": "people",
+          "ask": "Name a person for each role: decision-maker (and language), day-to-day contact (languages, hours), brand voice owner, who may veto and on what; or say you hold them all.",
+          "why": "Every approval and message goes to a named person."
+        },
+        {
+          "field": "people.approver",
+          "group": "people",
+          "ask": "How many working days do you need to approve a piece or page?",
+          "why": "It sets every date; the approval route itself is stated."
+        },
+        {
+          "field": "businessGoal.successAtDay90",
+          "group": "business",
+          "ask": "Which shows success at day 90: (a) a monthly number of requests and sign-ups, (b) a score of the page against the showcase sites, or both? Change as you wish.",
+          "why": "It gives the strategist a measure to start from."
+        },
+        {
+          "field": "goalTargetCeilingLeadDefinition.baselineValue",
+          "group": "access",
+          "ask": "Can we read the site's analytics, Search Console and the product's sign-up records?",
+          "why": "Every target and baseline row is measured from them."
+        },
+        {
+          "field": "goalTargetCeilingLeadDefinition.targetValue",
+          "group": "business",
+          "ask": "How many requests or sign-ups a month do you want?",
+          "why": "A goal without a number cannot be judged."
+        },
+        {
+          "field": "goalTargetCeilingLeadDefinition.targetDate",
+          "group": "business",
+          "ask": "By what date?",
+          "why": "It fixes the plan's length."
+        },
+        {
+          "field": "goalTargetCeilingLeadDefinition.costCeiling",
+          "group": "money",
+          "ask": "What is the most you would pay for one request or sign-up?",
+          "why": "It decides whether any paid work is worth it."
+        },
+        {
+          "field": "goalTargetCeilingLeadDefinition.leadDefinition",
+          "group": "business",
+          "ask": "Do you accept our meaning of a request or sign-up?",
+          "why": "It is the one definition every report uses."
+        },
+        {
+          "field": "goalTargetCeilingLeadDefinition.valueFirstVisit",
+          "group": "money",
+          "ask": "What is one new customer worth at first?",
+          "why": "It sets the ceiling."
+        },
+        {
+          "field": "goalTargetCeilingLeadDefinition.valueTwelveMonth",
+          "group": "money",
+          "ask": "What is one customer worth over twelve months?",
+          "why": "It shows what a result may cost."
+        },
+        {
+          "field": "goalTargetCeilingLeadDefinition.closeRates",
+          "group": "business",
+          "ask": "How many requests become demos, and demos become buyers?",
+          "why": "It turns requests into sales."
+        },
+        {
+          "field": "goalTargetCeilingLeadDefinition.capacityCeiling",
+          "group": "business",
+          "ask": "How many demos or new clients a month can you serve?",
+          "why": "A target above it makes a queue."
+        },
+        {
+          "field": "budget.mediaMonthly",
+          "group": "money",
+          "ask": "Is any paid advertising planned for the site, and how much a month?",
+          "why": "Ad spend is your own budget and never above your figure."
+        },
+        {
+          "field": "budget.agencyFee",
+          "group": "money",
+          "ask": "Is the site job charged internally, and at what figure?",
+          "why": "It sets the cost line of the job."
+        },
+        {
+          "field": "customers.idealCustomerTrigger",
+          "group": "customers",
+          "ask": "What makes an owner ask for a demo or sign up?",
+          "why": "It shapes the first screen a visitor sees."
+        },
+        {
+          "field": "customers.buyerVersusUser",
+          "group": "customers",
+          "ask": "Is the buyer also the daily user?",
+          "why": "It decides who the page speaks to."
+        },
+        {
+          "field": "offerAndSalesProcess.pricePoints.9.amount",
+          "group": "money",
+          "ask": "What is the price of the insurance system, if it may be shown?",
+          "why": "The site shows none today."
+        },
+        {
+          "field": "offerAndSalesProcess.whoAnswers",
+          "group": "people",
+          "ask": "Who answers a contact-form request?",
+          "why": "A request nobody reads is lost."
+        },
+        {
+          "field": "offerAndSalesProcess.openingHours",
+          "group": "business",
+          "ask": "In which hours are requests answered?",
+          "why": "It sets the promise on the contact page."
+        },
+        {
+          "field": "offerAndSalesProcess.responseTime",
+          "group": "business",
+          "ask": "How fast do you reply to a request?",
+          "why": "The page may state it only if it is true."
+        },
+        {
+          "field": "brandAndAssets.arabicSpelling",
+          "group": "business",
+          "ask": "How should MubinFlow be spelt in Arabic, or stay in Latin letters?",
+          "why": "The copy review wrote none; the client decides."
+        },
+        {
+          "field": "brandAndAssets.realPeople",
+          "group": "access",
+          "ask": "Will real people or team pictures be shown, and do you hold their consent and source?",
+          "why": "Pictures of real people need consent; none is assumed."
+        },
+        {
+          "field": "brandAndAssets.reputation",
+          "group": "customers",
+          "ask": "What do customers say about you, good and bad?",
+          "why": "Reputation claims need a real source."
+        },
+        {
+          "field": "channelsAndHistory.claimedResults",
+          "group": "business",
+          "ask": "What did earlier marketing bring, as you recall?",
+          "why": "It shows what to test first."
+        },
+        {
+          "field": "channelsAndHistory.accounts",
+          "group": "access",
+          "ask": "Are the five social accounts linked from the site yours?",
+          "why": "We confirm the owner of each."
+        },
+        {
+          "field": "channelsAndHistory.conversionEvents",
+          "group": "access",
+          "ask": "Does mubinflow.ae track any event today?",
+          "why": "The brief says none until you confirm."
+        },
+        {
+          "field": "constraintsAndPermits.permits.1",
+          "group": "access",
+          "ask": "Does any sector document apply to the insurance product's claims?",
+          "why": "A held permit is recorded; none is assumed."
+        },
+        {
+          "field": "constraintsAndPermits.seasonality",
+          "group": "business",
+          "ask": "Which months matter most to you?",
+          "why": "Launches avoid your busiest weeks."
+        },
+        {
+          "field": "constraintsAndPermits.capacityLimits",
+          "group": "business",
+          "ask": "What is the most you can serve in a month?",
+          "why": "It caps every plan."
+        },
+        {
+          "field": "constraintsAndPermits.blackoutDates",
+          "group": "business",
+          "ask": "On which dates must nothing change or launch?",
+          "why": "Releases keep off those dates."
+        }
+      ]
+    }
+  }
+}

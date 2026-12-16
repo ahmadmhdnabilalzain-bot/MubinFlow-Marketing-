@@ -1,0 +1,11 @@
+{
+  "artifact": "client-brief",
+  "at": "2026-12-16T17:27:41.825Z",
+  "client": "mubinflow-9bd83d",
+  "id": "ebafc98f-1d7d-46c4-a295-58a5ae0a0d98",
+  "jobNumber": "C-0001-J001",
+  "reviewer": "account-manager",
+  "summary": "Signed off v2 (account-manager, 2026-12-16). Every r1 point is closed against the repo; no new blocking point. Open-questions.md has 35 questions, all lines at most 80 characters. The owner's answers re-issue the brief as v3.",
+  "verdict": "approved",
+  "version": 2
+}

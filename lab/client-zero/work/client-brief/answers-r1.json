@@ -1,0 +1,34 @@
+[
+  {
+    "id": "P1",
+    "answer": "Done. Re-read org/services.json: service website available true; only search-optimisation false (the route website is false, a lead note). Website removed from the open item and from the contradiction; SEO and GEO kept, moved to a note for the lead in open-questions.md, no open item."
+  },
+  {
+    "id": "P2",
+    "answer": "Done. Recorded as stated: VAT excluded (4io), platform payer client-card (4hn), margin not an input (cost x 5, 4ch; 4hq, 4hs), marginPercent text corrected. Questions removed; list renumbered."
+  },
+  {
+    "id": "P3",
+    "answer": "Done. Phone text now says 4kl closed it for the site and a document number is not known, with no invoice claim. Phone question dropped; no TRN question, as 4io says no VAT is charged."
+  },
+  {
+    "id": "P4",
+    "answer": "Done. 4ea scoped to the three standalone services (4dz); paid-before-work re-cited to org/product.json; flow rewritten from the screen inventory with the order marked assumed."
+  },
+  {
+    "id": "P5",
+    "answer": "Done. strategicPriorities now carries the mandatories: premium, WebGL and fallback, LCP and CLS, showcase bar, creative director route, retired site-v3 look, pictures paused."
+  },
+  {
+    "id": "P6",
+    "answer": "Done. Open item removed; the hand-off row tells the copywriter to replace the AI lines (source.js 28-30, en.js 84) and warns the README is internal; also in the lead notes."
+  },
+  {
+    "id": "P7",
+    "answer": "Done. Added Arabic spelling, default page language, real-people consent and sources; the access question now includes Search Console and sign-up records; the five people questions became one, with approver reduced to turnaround."
+  },
+  {
+    "id": "P8",
+    "answer": "Done. Day-90 question offers two options (requests and sign-ups; showcase verdict score) and successAtDay90 lists them; repeat-send rule marked assumed."
+  }
+]

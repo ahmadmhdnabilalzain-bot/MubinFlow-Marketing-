@@ -1,0 +1,11 @@
+{
+  "artifact": "client-brief",
+  "at": "2026-12-16T17:27:41.822Z",
+  "client": "mubinflow-9bd83d",
+  "id": "22547082-841b-45b2-bbfc-9f01beda79ab",
+  "jobNumber": "C-0001-J001",
+  "reviewer": "account-manager",
+  "summary": "Not signed. The brief is careful: 14 facts spot-checked (licence 1633275, prices 5,000, 8,000, 1,500, 800, 3,000, 2,000, 500 a year, 10 per extra name, five social links, products live and coming, 25 screens, 3 out of 10, 4kl, 4kw, 4is bans) all match the repo, nothing is invented, UAE only, no compliance claim. Two blocking points: a wrong services.json status (P1) and questions the repo answers (P2). Fix both and I sign off v2; P3 to P8 are notes.",
+  "verdict": "changes-asked",
+  "version": 1
+}

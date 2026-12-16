@@ -1,0 +1,52 @@
+{
+  "role": "account-manager",
+  "artifact": "client-brief",
+  "version": 2,
+  "round": 2,
+  "verdict": "agree",
+  "closes": [
+    {
+      "id": "P1",
+      "how": "fixed",
+      "reason": "services.json re-read: website available true, only search-optimisation false; open item gone, lead note in open-questions.md is correct (route website false also true)."
+    },
+    {
+      "id": "P2",
+      "how": "fixed",
+      "reason": "Q22, Q24, Q28 removed (35 left); VAT excluded 4io, payer client-card 4hn, margin text cites 4ch, 4hq, 4hs and points to costing-analyst."
+    },
+    {
+      "id": "P3",
+      "how": "fixed",
+      "reason": "Phone text no longer claims an invoice need; cites 4kl and 4gh; question dropped."
+    },
+    {
+      "id": "P4",
+      "how": "fixed",
+      "reason": "4ea scoped to three standalone services (4dz); pay-after-terms matches product.json order screen; flow order marked assumed."
+    },
+    {
+      "id": "P5",
+      "how": "fixed",
+      "reason": "Mandatories added: 4in, 4iq, 4kq, 4ks, 4kx; all match LEDGER and README."
+    },
+    {
+      "id": "P6",
+      "how": "fixed",
+      "reason": "Open item removed; hand-off row tells copywriter to replace AI lines and warns README is internal."
+    },
+    {
+      "id": "P7",
+      "how": "fixed",
+      "reason": "Arabic spelling, default language, real-people consent added; access question covers Search Console and sign-ups; people questions merged."
+    },
+    {
+      "id": "P8",
+      "how": "fixed",
+      "reason": "Day-90 options offered; repeat-send rule marked assumed."
+    }
+  ],
+  "points": [],
+  "signedOff": true,
+  "summary": "Signed off v2 (account-manager, 2026-12-16). Every r1 point is closed against the repo; no new blocking point. Open-questions.md has 35 questions, all lines at most 80 characters. The owner's answers re-issue the brief as v3."
+}

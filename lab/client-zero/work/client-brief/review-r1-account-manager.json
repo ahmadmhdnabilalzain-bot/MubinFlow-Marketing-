@@ -1,0 +1,66 @@
+{
+  "role": "account-manager",
+  "artifact": "client-brief",
+  "version": 1,
+  "round": 1,
+  "verdict": "change",
+  "points": [
+    {
+      "id": "P1",
+      "text": "Fault of fact. The brief (open item 2, and contradiction 5 in open-questions.md) says services.json marks the website as not available. It does not: id \"website\" has available: true. Only \"search-optimisation\" (SEO and GEO) is false. Fix: drop the website from the item and from contradiction 5; keep SEO and GEO as the one flag. It is a data-status matter for the lead, not an owner question; list it as a note for the lead, not an open item owned by the account manager.",
+      "rule": "org/services.json (website available true; search-optimisation false); order-file.md section 'What we sell' (the repo is the source)",
+      "kind": "blocking",
+      "section": "envelope.openItems"
+    },
+    {
+      "id": "P2",
+      "text": "Questions the repo already answers, which the onboarding review fails. Q22 asks the owner to confirm no VAT: 4io decided it and the brief itself cites it. Q28 asks what margin the owner wants: price is cost x 5 (4ch) with fixed owner prices (4hj, 4ho, 4hq about 70 per cent, 4hs about 56 per cent), so offerAndSalesProcess.marginPercent 'no overall figure is set' is also wrong, and margin is no input to a website brief. Q24 (whose card pays ad platforms) is answered by 4hn: the client's own card. Fix: record each as stated with its LEDGER entry, remove Q22, Q24 and Q28 from the list (39 becomes 36), and renumber open-questions.md.",
+      "rule": "skills/account-manager/checklists/onboarding-review.md fail rule ('a question the intake already answers'); LEDGER 4io, 4ch, 4hq, 4hs, 4hn",
+      "kind": "blocking",
+      "section": "questionsForClient"
+    },
+    {
+      "id": "P3",
+      "text": "Q4 says a phone number 'is needed only for the invoice'. 4gh lists legal name, address, licence number and TRN where registered, not a phone. The claim has no basis. Fix: say phone is closed by 4kl for the site and not known for documents; drop Q4, or replace it by a TRN question only if the owner says the business is registered (4io says no VAT charged).",
+      "rule": "LEDGER 4gh, 4kl, 4io",
+      "kind": "note",
+      "section": "snapshot.phone"
+    },
+    {
+      "id": "P4",
+      "text": "Terms are stretched past their source. 'No cancellation or refund of work in progress' is 4ea for the three standalone services, not every service. 'Paid before work starts' cites 4io, which is about VAT; the source is 4ea and 4im. The sequence 'sign-up, intake, study, tier choice, terms, then payment' (enquiryToSale) is not in org/product.json or 4il/4im; the screens show sign-up, checkout (tiers, order, hosted payment) then client screens. Fix: scope the 4ea line to the standalone services, re-cite, and describe the flow as the screens show it (inventory.json) or mark the order as assumed. The website copy and terms pages draw on these lines.",
+      "rule": "LEDGER 4ea, 4dz, 4im, 4il; org/product.json; product-screens inventory",
+      "kind": "note",
+      "section": "offerAndSalesProcess.offerTerms"
+    },
+    {
+      "id": "P5",
+      "text": "The owner's feel for the page is in the repo but only half recorded. Add: premium, looks expensive, real WebGL 3D and scroll motion with a static fallback and phone LCP 2.5 s, CLS 0.1 (4in; site-v3-client README); must beat the Eleken and Lapa Ninja showcase sites (4iq, Lusion, Obys Agency); the creative director approves concept, pictures, then animation (4kq); the site-v3 look is retired (4ks); pictures wait on the concept fix (4kx). 4iq appears only as a competitor row. The concept writer and web developer need these as the brief's mandatories, not a footnote.",
+      "rule": "LEDGER 4in, 4iq, 4kq, 4ks, 4kx; docs/briefs/site-v3-client/README.md 'The bar'",
+      "kind": "note",
+      "section": "brandAndAssets.strategicPriorities"
+    },
+    {
+      "id": "P6",
+      "text": "Wording clash, which I settle as signer: 4kl (16 Dec, later, explicit: avoid AI, say smart, Insurance Brokers not called AI-driven) governs and replaces 4kj's CP-1 and AR-7 'AI agents' lines. It is not an open decision. Move it to the hand-off: copywriter replaces source.js lines 28 to 30 and site-v2 en.js line 84 ('Does the AI publish...'). Also warn consumers that docs/briefs/site-v3-client/README.md says 'AI agents' in its Words section: internal, never copied to the site.",
+      "rule": "LEDGER 4kj, 4kl; docs/briefs/site-v3-client/source.js; site-v2/src/content/en.js",
+      "kind": "note",
+      "section": "envelope.openItems"
+    },
+    {
+      "id": "P7",
+      "text": "Gaps in the question set for a website. Missing: (a) the Arabic spelling of MubinFlow, listed as a missing asset with no question; (b) access to Search Console and the product's sign-up records (Q12 asks analytics and form log only, yet baseline rows 4 and 7 need them); (c) which language the page opens in by default; (d) consent and sources if real people or team pictures are shown. Too many for one owner: Q6 to Q10 are five asks about one person. Fix: ask one line, 'name for each role, or say you hold them all'; Q7 should ask only the turnaround, since the route is stated (creative director approves, owner releases the public launch).",
+      "rule": "brandAndAssets (Arabic spelling missing); baseline rows; LEDGER 4kq; CLAUDE.md owner section",
+      "kind": "note",
+      "section": "questionsForClient"
+    },
+    {
+      "id": "P8",
+      "text": "Assumed fields are marked assumed (metric, result definition, lead definition, competitors, buyer). Good. But the day-90 success line is empty and the owner's own stated goal (a visitor thinks 'highly capable', 4iq bar) has no measure. Ask Q11 with two ready options for the owner to pick or change (requests and sign-ups; or a verdict score against the showcases) so the strategist can proceed. 'Repeat sends from the same address in one day' in doesNotCount is an invented rule: mark it assumed.",
+      "rule": "brief shape (assumed marks); LEDGER 4iq; HANDOVER section A",
+      "kind": "note",
+      "section": "goalTargetCeilingLeadDefinition"
+    }
+  ],
+  "summary": "Not signed. The brief is careful: 14 facts spot-checked (licence 1633275, prices 5,000, 8,000, 1,500, 800, 3,000, 2,000, 500 a year, 10 per extra name, five social links, products live and coming, 25 screens, 3 out of 10, 4kl, 4kw, 4is bans) all match the repo, nothing is invented, UAE only, no compliance claim. Two blocking points: a wrong services.json status (P1) and questions the repo answers (P2). Fix both and I sign off v2; P3 to P8 are notes."
+}
