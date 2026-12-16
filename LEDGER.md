@@ -6051,3 +6051,18 @@ The owner's words are in
   original stays in the job's folder and is released only when the
   order is paid and the picture approved. Our own site's pictures
   carry no watermark.
+- **Owner, same day**: "those water mark should be done in a very
+  smart way so that they cant just use a simple water mark removal
+  and remove them. and if we can keep them un downloadable as well".
+- **Decided**: no mark is impossible to remove and no page shown on a
+  screen is impossible to capture, so the aim is to make reuse not
+  worth it and leaks traceable. (1) The visible mark covers the whole
+  picture, crosses the subject, and varies per copy (angle, spacing,
+  offset, size), so a remover has no single pattern to learn; it
+  carries the client and job number. (2) An invisible mark with the
+  client and job number is hidden in every preview, so a leaked copy
+  names its source. (3) Previews are small and slightly degraded. (4)
+  The client sees previews in a viewer, never as a plain file: no
+  direct link, links that expire, no right-click or drag save, the
+  picture drawn in tiles. Screenshots stay possible; the marks are
+  what protects.
