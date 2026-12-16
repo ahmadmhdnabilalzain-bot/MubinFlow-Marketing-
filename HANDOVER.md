@@ -132,6 +132,10 @@ Then do section B at once. Do not ask the owner anything these answer.
 - Know the business (4jz) merged: `industry-playbooks/know-the-business.md`
   and `technology-and-software.md`; every role pack links the read
   (checked by validate-pack, `tools/lib/business-read.mjs`).
+- PR #46 merged to main (8e42f7ae). 4kc: the creative director judges
+  with Gemini 4 Carbon via `tools/gemini-review.mjs` (needs
+  NODE_USE_ENV_PROXY=1). Gemini reviews: `docs/reviews/site-v3-*-gemini.md`;
+  both pick R1. Owner's route pick and the Insurance AI question open.
 
 ### B. First task: the site build (start it now)
 
