@@ -6133,3 +6133,16 @@ The owner's words are in
   one over the job's cap, is refused. The operations manager is the
   recorder: a usage report at each signed step and at delivery, and
   no delivery without it.
+
+### 4lb. Rejected concepts feed the learning loop (owner, 16 Dec)
+
+- **Owner**: "rejected ones are kept for a reason. cause this will
+  assist the loop of learning for the app".
+- **Decided**: every concept the creative director rejects or
+  returns is kept in the job record and becomes a lesson candidate
+  in the existing learning loop (4dt): the concept, the comments,
+  what changed, why it failed. Once approved, lessons are shown to
+  the concept writer at the start of the next concept task and
+  cited. One client's lessons stay with that client. The sketch
+  round proposed under 4kx is dropped: it would breach 4db, and the
+  concept loop (4kz) is the filter before any picture.
