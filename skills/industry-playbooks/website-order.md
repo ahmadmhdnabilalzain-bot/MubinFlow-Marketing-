@@ -46,6 +46,40 @@ Each step needs the one before it signed off. Nothing starts early.
    operations-manager signs off, then the client approves. Only a
    person releases the site live.
 
+## The loop: back and forth until everyone agrees (LEDGER 4kf)
+
+Every step runs the review loop of `docs/standards/hand-offs.md`,
+"Points, rounds and returns". No step is one-way.
+
+1. Each reviewer raises **points**: an id, the words, the rule it
+   rests on, the section, and a kind: `blocking` or `note`. A point
+   blocks only on a fault of fact, a broken rule, a figure with no
+   basis, harm to the client, or the reviewer's own department unable
+   to deliver.
+2. The maker fixes each point or **answers with a reason**.
+3. The reviewer **closes** the point or **holds** it.
+4. The step closes only when every reviewer has closed every blocking
+   point. A note never blocks.
+5. Each trip back to the maker is a **return**. After two returns the
+   signer decides; a further return goes to the signer's lead, then to
+   the owner. A new blocking point after the first return must rest
+   on a fault of fact or rule, or on what the revision brought in.
+
+Example, `website-copy`, round 1 then round 2:
+
+- arabic-editor raises P1, blocking, rule "Modern Standard Arabic, no
+  dialect", section Home: the headline uses a Gulf dialect word.
+- gulf-reader raises P2, note, section About: the greeting reads cold.
+- copywriter answers P1: "Rewritten in Modern Standard Arabic." Return
+  1. Answers P2: "Kept: the brief asks for a formal tone."
+- arabic-editor closes P1, fixed. gulf-reader closes P2, answered.
+- Every blocking point is closed, so creative-director may sign off.
+  Had P1 been held twice, the creative-director would decide.
+
+The record holds every point, its answer, each return and who closed
+what, so the back-and-forth can be read afterwards. A record with an
+open blocking point is never marked done.
+
 ## What "done" means
 
 - A maker is done when the artifact meets its template and the

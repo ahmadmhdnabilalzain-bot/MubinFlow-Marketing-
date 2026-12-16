@@ -25,8 +25,51 @@
     "files": "list of strings: paths made or changed",
     "verdict": "string: approved, changes-asked or rejected",
     "costUsd": "number: what the step cost in US dollars, 0 if free",
-    "findings": "integer: findings a reviewer raised, 0 for a maker"
+    "findings": "integer: findings a reviewer raised, 0 for a maker",
+    "points": "every point raised, with its answer and who closed it (see point)",
+    "returns": "integer: how many times the work went back to the maker",
+    "decidedBy": "string or null: signer, signer-lead or owner, once past the limit",
+    "done": "boolean: true only when no blocking point is open"
   },
-  "verdicts": ["approved", "changes-asked", "rejected"],
-  "kinds": ["make", "review", "sign-off"]
+  "verdicts": [
+    "approved",
+    "changes-asked",
+    "rejected"
+  ],
+  "kinds": [
+    "make",
+    "review",
+    "sign-off"
+  ],
+  "point": {
+    "id": "string: unique in the step, e.g. P1",
+    "text": "string: the reviewer's words",
+    "rule": "string: the rule or fact the point rests on",
+    "kind": "string: blocking or note",
+    "section": "string: the section of the artifact it is about",
+    "raisedBy": "string: the reviewing agent",
+    "round": "integer: the round it was raised in",
+    "status": "string: open, closed or held",
+    "answer": "string: the maker's fix or reason; needed to close a blocker",
+    "closedBy": "string: the reviewer who closed it, set when status is closed",
+    "closedHow": "string: fixed, answered or withdrawn, set when closed"
+  },
+  "pointKinds": [
+    "blocking",
+    "note"
+  ],
+  "pointStatuses": [
+    "open",
+    "closed",
+    "held"
+  ],
+  "loop": {
+    "note": "LEDGER 4kf; hand-offs.md, Points, rounds and returns",
+    "returnsBeforeSigner": 2,
+    "escalation": [
+      "signer",
+      "signer-lead",
+      "owner"
+    ]
+  }
 }

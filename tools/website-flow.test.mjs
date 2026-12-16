@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadLifecycle } from './lib/split.mjs';
+import { doneProblems, decider } from './lib/step-loop.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => JSON.parse(fs.readFileSync(path.join(root, p), 'utf8'));
@@ -70,4 +71,44 @@ test('the Arabic rule is in the role notes and the playbook', () => {
     path.join(root, 'skills/industry-playbooks/website-order.md'), 'utf8');
   assert.match(play, /Modern Standard Arabic/);
   assert.match(play, /no dialect/i);
+});
+
+// The loop (LEDGER 4kf): a worked exchange on website-copy.
+const point = (o) => ({ id: 'P1', kind: 'blocking', status: 'open',
+  raisedBy: 'arabic-editor', round: 1, ...o });
+const rec = (points) => ({ artifact: 'website-copy', role: 'copywriter',
+  points });
+
+test('the record defines the point and the loop', () => {
+  for (const f of ['id', 'text', 'rule', 'kind', 'section', 'raisedBy',
+    'round', 'status', 'answer', 'closedBy', 'closedHow']) {
+    assert.ok(record.point[f], `point ${f}`);
+  }
+  assert.equal(record.loop.returnsBeforeSigner, 2);
+  assert.deepEqual(record.loop.escalation,
+    ['signer', 'signer-lead', 'owner']);
+});
+
+test('a step with an open blocking point cannot be done', () => {
+  assert.deepEqual(doneProblems(rec([point({})])),
+    ['point P1: blocking and open']);
+  assert.deepEqual(doneProblems(rec([point({ status: 'held' })])),
+    ['point P1: blocking and held']);
+});
+
+test('a note never blocks; a closed point needs answer and reviewer', () => {
+  assert.deepEqual(doneProblems(rec([point({ kind: 'note' })])), []);
+  assert.equal(doneProblems(rec([point({ status: 'closed' })])).length, 1);
+  assert.equal(doneProblems(rec([point({ status: 'closed',
+    answer: 'Fixed', closedBy: 'copywriter' })])).length, 1);
+  assert.deepEqual(doneProblems(rec([point({ status: 'closed',
+    answer: 'Fixed the dialect word', closedBy: 'arabic-editor',
+    closedHow: 'fixed' })])), []);
+});
+
+test('after two returns the signer, then the lead, then the owner', () => {
+  assert.equal(decider(1), null);
+  assert.equal(decider(2), 'signer');
+  assert.equal(decider(3), 'signer-lead');
+  assert.equal(decider(4), 'owner');
 });
