@@ -6160,13 +6160,43 @@ The owner's words are in
   with tests, and a map from each rule to its test is kept in
   `org/ledger-map/`.
 
-### 4ld. The client sees the approved five before generation (owner, 16 Dec)
+### 4ld. Who sees concepts, who picks pictures (owner, 16 Dec)
 
-- **Owner**: "I wanna see the final approved 5 before generation".
-- **Decided**: once the creative director has approved five
-  concepts, they are shown to the job's client before any picture
-  call. For our own site the client is the owner. Generation needs
-  the client's recorded go on exactly those five. The client's
-  comments return to the concept loop; a concept the client drops
-  is replaced through the loop and becomes a lesson (4lb). The
-  creative director still approves the pictures (4kq).
+- **Owner**: "I wanna see the final approved 5 before generation";
+  then: "for our own website, I'm reviewing the concepts and
+  everything. For clients ... they select 5 pictures, not concepts.
+  ... the senior agent, like the creative director ... is the final
+  one who approves, and then the generation happens, and then the
+  client sees those 5 images."
+- **Decided**: our own site: the owner sees the five approved
+  concepts, and generation waits for the owner's go; comments return
+  to the loop. Client jobs: the creative director's approval of the
+  five concepts is final; the client never sees concepts; after
+  generation the client sees the five pictures and selects. A
+  concept dropped by the owner or a picture turned down by a client
+  becomes a lesson (4lb).
+
+### 4le. Agents adapt case by case; code holds the gates (owner, 16 Dec)
+
+- **Owner**: "Yes, because it's case to case. I cannot put an exact
+  script ... the agent who is communicating with the client need to
+  adapt. That's why it cannot be a fixed rule."
+- **Decided**: settles 4hf against 4kp, 4lc and 4ky. The agents
+  decide the content: what the business is, what to ask and how,
+  ideas, words, designs. No fixed script, question list or timer.
+  The code enforces only the gates: the order of steps, who approves,
+  no skipped step, spend recorded and capped, and the rules that must
+  never break (prices, no "AI" on our site, UAE only, no claims). A
+  gap fix that would script what an agent says or asks is out.
+- **Open with the owner**: the owner assumes the agent that talks to
+  clients is as capable as the lead. Under 4hg it runs Sonnet; the
+  lead runs Opus.
+
+### 4lf. The client-facing agents run the top model (owner, 16 Dec)
+
+- **Owner**: "Yea", to the lead's question of whether the account
+  manager and the client-onboarding agent, which talk to clients,
+  should run the same top model as the lead.
+- **Decided**: account-manager and client-onboarding run Opus, so
+  they can adapt each conversation case by case (4le). This extends
+  4hg; every other role is unchanged.
