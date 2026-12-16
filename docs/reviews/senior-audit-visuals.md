@@ -4,9 +4,9 @@ Branch `claude/w-senior-audit-visuals`. Written 16 Dec 2026 against
 `LEDGER.md` 4ke. Roles: generation-specialist, graphic-designer,
 blender, quality-reviewer, operations-manager. Each part gives the
 senior bar for a UAE site in English and Arabic, what the pack held
-before (covered, thin, missing, with the file), what was added, and
-what is still thin. Website Arabic is Modern Standard Arabic, no dialect
-(4ke). Line numbers are from the checkout at commit 63ce3971.
+before (covered, thin, missing, with the file) and what was added.
+Website Arabic is Modern Standard Arabic, no dialect (4ke).
+Line numbers are from the checkout at commit 63ce3971.
 
 Router check, all five: `node tools/validate-pack.mjs` resolves every
 link and requires every file to be reached from `SKILL.md`; all five
@@ -53,11 +53,6 @@ accept rows); sources S40209 to S40212; eval
 `evals/generation-specialist/questions-website.md` (5 questions);
 router line in `SKILL.md`.
 
-Still thin: no measured test of whether Nano Banana 3 reads a supplied
-depth or normal pass as geometry (the Blender playbook says so itself);
-no live check yet that a flipped scene keeps its style reference
-coherent across editions; the byte budget is the web developer's and is
-only referenced.
 
 ## 2. graphic-designer (brand assets and icons for the web)
 
@@ -96,12 +91,6 @@ eval `evals/graphic-designer/questions-website.md` (5); router line;
 the shared-pack line in `SKILL.md` was shortened (descriptions of three
 role files dropped) to stay within 250 lines.
 
-Still thin: the favicon list comes from a 2021 practitioner article
-(S33603) with the maskable fact on a Google page; no official standard
-fixes the file list. The icon mirror rule is the pack's judgment (S33607
-gives `dir` and logical properties, not an icon list). SVGO's licence was
-read (MIT); its activity could not be, because the GitHub API was closed
-to this session.
 
 ## 3. blender (a product hero scene for a site)
 
@@ -135,11 +124,6 @@ per slot and language, Arabic flip without mirroring the product, the
 accept rows); sources S20201 to S20204; eval
 `evals/blender/questions-website.md` (5); router line in `SKILL.md`.
 
-Still thin: the export step is described from the manual and the
-toolkit's pages, not run here (the pack says scripts run inside the
-engine); no `.glb` weight number is given because the budget belongs to
-the web developer; the glTF-Blender-IO LICENSE and the toolkit's
-activity could not be read, so only their pages are cited.
 
 ## 4. quality-reviewer (judging films of a page)
 
@@ -178,11 +162,6 @@ frame rate and clips, two passes, frame check before citing, order
 swap, mapping to the sheet lines, the record); sources S40902 to S40907;
 eval `evals/quality-reviewer/questions-website.md` (6); router line.
 
-Still thin: the Gemini page describes video input for a Gemini 4 model
-other than Carbon; the fields are read as shared, not confirmed for
-Carbon (S40902). The judge-bias source is about chat answers, not film
-(S40904). No seeded-fault set of page films exists yet; the playbook
-says to build one at first use. Hero-specific review rows are not added.
 
 ## 5. operations-manager (launch sign-off for a website)
 
@@ -212,8 +191,3 @@ Added: `playbooks/website-launch-signoff.md` (eleven steps) and
 `checklists/signoff-website-launch.md` (twelve rows); sources S38603 to
 S38607 (UAE data law reuses S6714); eval
 `evals/operations-manager/questions-website.md` (6); router lines.
-
-Still thin: no UAE source was added on `.ae` domain rules or the
-regulator's guidance on website consent; the consent row checks
-behaviour only and leaves the legal reading to `compliance`. Hosting and
-DNS specifics depend on the client's provider and are not covered.

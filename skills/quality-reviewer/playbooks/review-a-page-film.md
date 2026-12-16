@@ -68,7 +68,36 @@ shoot it, and how to keep a model's reading honest. The flow is in
    [S40905]: write that row from the film and the page together.
 8. Record the call: model, tokens, cost, films, clips, findings kept,
    findings struck. The step record needs them (`org/`). The verdict is
-   `return` with, per failed line, the timestamp and the one change.
+   `return` with, per failed line, the timestamp and the one change, or
+   `hold` where a meter could not run. Films alone never give `pass`:
+   lines 7 and 8 come from meters, and a hero-only film cannot clear a
+   page.
+
+## A hero with a scroll-driven scene
+
+- Script: add a dwell of two seconds on the idle hero, then even scroll
+  steps with a one-second pause through the scene, then one step back.
+  Reach the Arabic edition with `capture.mjs --lang ar`. Add a
+  reduced-motion film in Arabic on a phone when the budget allows.
+- Page-specific questions go beside the standing ones: counts (how many
+  panels, any hidden), what moves and what must stay still, where a trail
+  ends, whether anything covers the subject, whether the subject is
+  cropped cleanly on the phone.
+- Motion clips go back at a higher rate for the load (first three
+  seconds) and for the scene's moving part; a fixed pair of rates is the
+  reviewer's call [judgment], and each costs tokens in proportion.
+- Counts, colour share and a region that must stay flat are measured on
+  pulled frames with the pixel meters, not read from the model.
+- Also take stills with WebGL off and with script off: the fallback.
+- A film made on a machine with no graphics card cannot judge motion:
+  write `held for machine check`
+  ([scroll films](../library/film-review/side-by-side-films.md) holds the gate).
+- Whether the Arabic page mirrors the order of its subjects is the
+  designer's stated rule; with none stated, the row is `not checked`.
+- Sideways scroll and clipped text by width come from the eight-width
+  render, not from a film.
+- With one judge family (`LEDGER.md` 4kc), scores stay `provisional`
+  after a one-film calibration; say so in the record.
 
 ## Choosing
 

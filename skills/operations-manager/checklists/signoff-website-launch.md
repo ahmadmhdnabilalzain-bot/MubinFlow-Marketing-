@@ -5,6 +5,14 @@ screenshot. A fail is a row under Open items with owner and date; the
 launch is returned. The steps are in
 [website launch sign-off](../playbooks/website-launch-signoff.md).
 
+Marks: ticked (evidence given), failed (a defect seen), or UNKNOWN
+(nothing to look at yet, or no access). UNKNOWN is never accepted: it
+returns the launch, with the input that would settle it. Before row 1,
+a pre-gate: with no built site, no `qa-report` or no step records
+submitted, decline at once and say what is missing. Samples: row 4 every
+old address up to 50, else 50 chosen across page types; row 9 every
+form and every event, in both languages.
+
 1. [ ] Every step of the order has a record: producer, reviewer
        verdicts, sign-off, rounds, time and cost.
 2. [ ] No step is `held`; cost is shown against the quote.
@@ -27,3 +35,7 @@ launch is returned. The steps are in
 11. [ ] Watch plan with names for week one; `held: no field data`
         written; 28-day review dated.
 12. [ ] Note says "ready for the client's approval", not "released".
+13. [ ] The `qa-report` and every build round's reviews are attached;
+        the business read and the client's concept approval are on file.
+14. [ ] Open items table: failed and UNKNOWN rows by number, owner and
+        resubmission date; no date is invented.

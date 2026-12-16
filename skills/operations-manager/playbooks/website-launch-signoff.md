@@ -23,12 +23,16 @@ exists.
 
 ## Steps
 
+0. Pre-gate. No built site, no `qa-report` or no step records
+   submitted: decline at once. A concept-stage order is not a launch;
+   say which step is current and what is missing. If the step flow is
+   not yet defined for the order, say so; do not invent it.
 1. Read the record before the site. Every step has a producer, its
    reviewers' verdicts and a sign-off; no step is `held`; the rounds,
    time and cost sit beside the quote. A missing record is a decline:
    what is not recorded cannot be seen or improved. Done when the
    [launch checklist](../checklists/signoff-website-launch.md) rows
-   1 and 2 pass.
+   1 and 2 pass. A row nobody can look at yet is UNKNOWN, not ticked.
 2. The language rule: English and Arabic editions both exist; the
    Arabic is Modern Standard Arabic as a newspaper writes it
    (`LEDGER.md` 4ke); the machine Arabic check and the reader panel
