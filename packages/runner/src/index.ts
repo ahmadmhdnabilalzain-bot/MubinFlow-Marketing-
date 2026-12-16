@@ -1,4 +1,8 @@
-export { createRunner, type RunnerConfig } from "./runner";
+export { createRunner, sessionFor, type RunnerConfig } from "./runner";
+export {
+  geminiRates, geminiTools, geminiUsage, marketingGeminiSession,
+  type GeminiHttp, type GeminiSessionConfig,
+} from "./gemini-session";
 export { readAgentFile, type AgentFile } from "./definition";
 export { buildSystemPrompt, buildTaskMessage, asData } from "./prompt";
 export { PackAccess } from "./packs";
@@ -11,6 +15,7 @@ export { cleanEnv } from "./env";
 export {
   marketingClaudeCouncilMember, type MarketingClaudeMemberConfig,
 } from "./council-member";
+export { marketingCheckCouncilSeats } from "./council-seats";
 export { marketingReadCouncilCore } from "./council-core";
 export {
   INTAKE_CHAT_TOOLS, INTAKE_CHAT_TOOLSET, newStats, runnerIntakeAgent,

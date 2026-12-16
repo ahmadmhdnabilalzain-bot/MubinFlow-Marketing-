@@ -177,6 +177,11 @@
    "unit": "second",
    "readAt": "2026-12-06"
   },
+  "google/gemini-3.8-flash:cached": {
+   "micros": 0.15,
+   "unit": "cached input token",
+   "readAt": "2026-12-16"
+  },
   "google/gemini-3.8-flash:in": {
    "micros": 1.5,
    "unit": "input token",
@@ -187,6 +192,11 @@
    "unit": "output token",
    "readAt": "2026-12-16"
   },
+  "google/gemini-4-carbon:cached": {
+   "micros": 0.2,
+   "unit": "cached input token",
+   "readAt": "2026-12-16"
+  },
   "google/gemini-4-carbon:in": {
    "micros": 4,
    "unit": "input token",
@@ -195,6 +205,11 @@
   "google/gemini-4-carbon:out": {
    "micros": 20,
    "unit": "output token",
+   "readAt": "2026-12-16"
+  },
+  "google/gemini-4-neon:cached": {
+   "micros": 0.15,
+   "unit": "cached input token",
    "readAt": "2026-12-16"
   },
   "google/gemini-4-neon:in": {
