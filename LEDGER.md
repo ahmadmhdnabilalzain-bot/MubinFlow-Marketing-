@@ -6328,3 +6328,15 @@ The owner's words are in
   before any concept, not after creative direction as in the
   client-zero run. 4ld stands: on our own site the owner sees the five
   before pictures are paid for.
+
+### 4ln. Show how the agents really communicate (owner, 16 Dec)
+
+- **Owner**: once the code is sure to match 4lm, show one chart of
+  how work moves between the agents, from sign-up to payment, and in
+  the same chart prove that each agent can reach its knowledge, rules
+  and do's and don'ts.
+- **Decided by the lead**: the chart is generated from the code
+  (lifecycle files, agent files, packs), never drawn by hand, and a
+  test fails when the chart and the code differ. The knowledge proof
+  is a live run in which each agent on the path answers from its own
+  pack, with the files it read recorded.
