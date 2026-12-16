@@ -191,8 +191,16 @@ export const REQS = {
       'records and the hosting link through the grant, every change ' +
       'logged', gap: '4mb: no code sets DNS or hosting through a grant ' +
       'and logs it yet' },
+    { id: 'guide-have', ledger: '4mb', text: 'the guide is chosen by ' +
+      'the provider the client names, or the one found from the ' +
+      'domain\'s name servers', gap: '4mb: no code chooses a guide by ' +
+      'provider or finds the provider from the name servers yet' },
+    { id: 'guide-build', ledger: '4mb', text: 'a provider with no guide ' +
+      'gets one built from its help pages, checked and kept',
+    gap: '4mb: no code builds, checks or keeps a provider guide yet' },
     { id: 'host-guide', ledger: '4mb', text: 'until providers approve us, ' +
-      'the client gets a set-up guide with pictures for their provider',
+      'the client gets that provider\'s guide (English and Arabic, ' +
+      'their exact records, a picture per step)',
     gap: '4mb: no code produces or sends a provider set-up guide yet' },
     { id: 'host-steps', ledger: '4mb', text: 'the client does the steps ' +
       'and says when done', gap: '4mb: no code records the client\'s ' +

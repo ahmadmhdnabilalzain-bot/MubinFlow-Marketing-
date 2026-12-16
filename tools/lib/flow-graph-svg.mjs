@@ -1,9 +1,10 @@
 // Draws the graph of flow.json as inline SVG (LEDGER 4lx): rectangles
 // for steps, diamonds for decisions, pills for approvals, arrows for
 // next, yes, no and loop; anything without proof is drawn red.
-import { layout, linesOf, wrap, W, APPW } from './flow-graph-layout.mjs';
+import { layout, linesOf, wrap, joinText, W, APPW }
+  from './flow-graph-layout.mjs';
 
-const esc = (v) => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+const esc = (v) => joinText(v).replace(/&/g, '&amp;').replace(/</g, '&lt;')
   .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const cls = (n) => (n.state === 'proven' ? 'ok' : 'bad');
 
@@ -103,7 +104,7 @@ function lanesOf(edges, pos) {
 
 function label(e, r) {
   if (!e.label) return '';
-  const lines = e.kind === 'loop' ? wrap(e.label, 22) : [e.label];
+  const lines = e.kind === 'loop' ? wrap(e.label, 22) : [joinText(e.label)];
   return text(r.lx, r.ly - (lines.length - 1) * 12 / 2, lines,
     `l ${e.state === 'proven' ? 'ok' : 'bad'}`, r.side, 12);
 }

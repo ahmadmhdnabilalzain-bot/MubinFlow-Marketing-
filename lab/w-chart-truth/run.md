@@ -20,7 +20,7 @@ Models come from org/runtime.json. I read each BUILT probe by hand.
 - MISSING [4lm 1] the client picks the service
   - why: 4lm 1: the service pick is a list of one ("website") in the contract; no test proves a pick
 
-## 2 intake (partial)
+## 2 intake (proven)
 
 - BUILT [4lm 1, 4lq] a chat that asks until the brief is enough, handed over only with the reviewer's yes
   - packages/marketing/src/marketing/services/intake-chat-fields.ts:marketingChatProblems:packages/marketing/tests/marketing/services/intake-chat.test.ts
@@ -42,8 +42,9 @@ Models come from org/runtime.json. I read each BUILT probe by hand.
 - BUILT [4lu] with no brand, no concept starts until a logo job is delivered and approved
   - tools/lib/brand-source.mjs:brandStartProblems:tools/brand-source.test.mjs
   - tools/lib/brand-source.mjs:nextStep:tools/brand-source.test.mjs
-- MISSING [4lu] every concept and design keeps the recorded logo and colours
-  - why: every concept and design keeps the recorded logo and colours: tools/lib/brand-source.mjs conceptBrandProblems: no code of the flow calls it, only tests
+- BUILT [4lu] every concept and design keeps the recorded logo and colours
+  - tools/lib/brand-source.mjs:conceptBrandProblems:tools/brand-source.test.mjs
+  - tools/lib/brand-source.mjs:designBrandProblems:tools/brand-source.test.mjs
 - BUILT [4lz] the chat settles whether the client has a website before anything else is taken
   - packages/marketing/src/marketing/services/intake-chat.ts:marketingIntakeChat:packages/marketing/tests/marketing/services/intake-chat.test.ts
 - BUILT [4lx] an upgrade recorded with no brand is refused unless the survey found no logo on the site
@@ -133,7 +134,11 @@ Models come from org/runtime.json. I read each BUILT probe by hand.
   - why: 4mb: no code makes the grant link or records the grant; w-domain-connect is building it
 - MISSING [4mb] the agent sets the DNS records and the hosting link through the grant, every change logged
   - why: 4mb: no code sets DNS or hosting through a grant and logs it yet
-- MISSING [4mb] until providers approve us, the client gets a set-up guide with pictures for their provider
+- MISSING [4mb] the guide is chosen by the provider the client names, or the one found from the domain's name servers
+  - why: 4mb: no code chooses a guide by provider or finds the provider from the name servers yet
+- MISSING [4mb] a provider with no guide gets one built from its help pages, checked and kept
+  - why: 4mb: no code builds, checks or keeps a provider guide yet
+- MISSING [4mb] until providers approve us, the client gets that provider's guide (English and Arabic, their exact records, a picture per step)
   - why: 4mb: no code produces or sends a provider set-up guide yet
 - MISSING [4mb] the client does the steps and says when done
   - why: 4mb: no code records the client's set-up steps or their completion
@@ -163,10 +168,11 @@ Models come from org/runtime.json. I read each BUILT probe by hand.
 ## Flowchart elements drawn red
 
 - step start: signup-service, agents
-- step brand: intake-brand-kept
 - step council: council-run, council-knowledge
 - step pay: pay-link, agents
 - step hosting: hosting-ask, agents
+- decision guide-have: guide-have, agents
+- step guide-build: guide-build, agents
 - step host-guide: host-guide, agents
 - step host-steps: host-steps, agents
 - decision host-ok: host-verify
@@ -178,7 +184,9 @@ Models come from org/runtime.json. I read each BUILT probe by hand.
 - step live: live-record-calls
 - approval ok-grant: ok-grant-client
 - approval ok-final: ok-final-client
-- next hosting to host-guide: host-guide
+- next hosting to guide-have: guide-have
+- yes guide-have to host-guide: guide-have
+- no guide-have to guide-build: guide-build
 - loop host-ok to host-steps: verify-loop
 - yes host-ok to host-check: host-verify
 

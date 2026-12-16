@@ -62,8 +62,12 @@ export const NODES = [
     agents: ['web-developer'], reqs: ['build-done', 'motion-build'] }),
   n('hosting', 'Client names the hosting provider', { step: 'hosting',
     reqs: ['hosting-ask', 'hosting-connect'] }),
-  n('host-guide', 'Set-up guide with pictures sent', { col: 1,
-    reqs: ['host-guide'] }),
+  d('guide-have', 'Guide for this provider?', { col: 1,
+    reqs: ['guide-have'] }),
+  n('guide-build', 'Guide built from the provider\'s help pages, ' +
+    'checked, kept', { beside: 'guide-have', reqs: ['guide-build'] }),
+  n('host-guide', 'The provider\'s own guide, with pictures, sent', {
+    col: 1, reqs: ['host-guide'] }),
   n('host-steps', 'Client does the steps', { col: 1, reqs: ['host-steps'] }),
   d('host-ok', 'Records and site right?', { col: 1,
     makers: ['website-launch'], reqs: ['host-verify'] }),
@@ -135,9 +139,14 @@ export const EDGES = [
   e('details', 'build'), e('build', 'hosting'),
   e('hosting', 'host-grant', 'next', { label: 'after providers ' +
     'approve us' }),
-  e('hosting', 'host-guide', 'next', { label: 'today: until then',
-    reqs: ['host-guide'] }),
-  e('host-guide', 'host-steps'), e('host-steps', 'host-ok'),
+  e('hosting', 'guide-have', 'next', { label: 'today: until then',
+    reqs: ['guide-have'] }),
+  e('guide-have', 'host-guide', 'yes', { label: 'yes: send it',
+    reqs: ['guide-have'] }),
+  e('guide-have', 'guide-build', 'no', { label: 'no guide yet',
+    reqs: ['guide-build'] }),
+  e('guide-build', 'host-guide', 'next'), e('host-guide', 'host-steps'),
+  e('host-steps', 'host-ok'),
   e('host-ok', 'host-steps', 'loop', { label: 'wrong: the client is ' +
     'told what to fix', reqs: ['verify-loop'] }),
   e('host-ok', 'host-check', 'yes', { label: 'yes', reqs: ['host-verify'] }),

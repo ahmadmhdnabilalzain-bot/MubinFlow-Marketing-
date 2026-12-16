@@ -5,13 +5,18 @@
 // coordinate is written anywhere; this reads nodes and edges only.
 export const W = 250;
 export const GAP = 60;
-export const COLX = [250, 700];
+export const COLX = [250, 700, 1040];
 export const APPW = 170;
 const LH = { label: 16, small: 13, line: 15 };
 
+/** flow.json breaks long text into lines; join them back (no space
+ * after a line that ends in a slash). */
+export const joinText = (v) => [].concat(v ?? '').reduce((a, l) => (
+  a === '' || a.endsWith('/') ? a + l : `${a} ${l}`), '');
+
 export const wrap = (text, n) => {
   const lines = [];
-  for (const word of String(text).split(/\s+/)) {
+  for (const word of joinText(text).split(/\s+/)) {
     const cur = lines.at(-1);
     if (cur !== undefined && (cur + ' ' + word).length <= n) {
       lines[lines.length - 1] = `${cur} ${word}`;
@@ -86,5 +91,6 @@ export function layout(graph) {
     });
     y = top + Math.max(...hs) + GAP;
   }
-  return { pos, width: COLX[1] + W + APPW + 40, height: y };
+  const right = Math.max(...Object.values(pos).map((p) => p.x + p.w));
+  return { pos, width: right + 40, height: y };
 }

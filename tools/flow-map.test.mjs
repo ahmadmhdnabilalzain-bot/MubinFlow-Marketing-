@@ -88,7 +88,7 @@ test('a role whose pack fails validate-pack is refused', () => {
 
 test('a step marked in code with an unproven requirement is refused', () => {
   const bad = clone(map);
-  bad.steps.find((s) => s.id === 'intake').inCode = true;
+  bad.steps.find((s) => s.id === 'council').inCode = true;
   assert.match(mapProblems(bad).join('\n'), /marked in code but/);
 });
 
@@ -127,7 +127,7 @@ test('the graph has the split, loops and approvals of 4lx', () => {
   for (const id of ['site', 'logo', 'enough', 'premium', 'changes',
     'council', 'pay', 'hosting', 'live', 'open', 'brand', 'gather',
     'host-grant', 'host-set', 'host-check', 'host-revoke', 'host-guide',
-    'host-steps', 'host-ok']) {
+    'host-steps', 'host-ok', 'guide-have', 'guide-build']) {
     assert.ok(ids.includes(id), id);
   }
   const kinds = new Set(g.edges.map((e) => e.kind));

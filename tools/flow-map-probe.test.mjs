@@ -120,4 +120,8 @@ test('the page is made from flow.json alone and is current', () => {
   for (const s of map.steps) assert.ok(html.includes(esc(s.title)), s.id);
   for (const g of map.gaps) assert.ok(html.includes(esc(g.gap)), g.step);
   assert.match(html, /class="no"/);
+  for (const n of map.graph.nodes) {
+    assert.ok(html.includes(esc(n.label)), n.id);
+  }
+  assert.ok(!/<text[^>]*>[^<]*,,/.test(html));
 });

@@ -58,9 +58,13 @@ export const isUnwired = (why) => why.endsWith(UNWIRED)
   || why.includes(NOT_CARRIED);
 
 export function usedBy(root, p) {
-  const w = new RegExp(`\\b${esc(p.fn)}\\b`);
   const files = sources(root).filter((f) => !f.startsWith(
     'tools/lib/flow-'));
+  // a name re-exported under another (`fn as alias`) is used by the alias
+  const alias = new RegExp(`\\b${esc(p.fn)}\\s+as\\s+(\\w+)`, 'g');
+  const names = [p.fn, ...files.flatMap((f) => [...(read(root, f) ?? '')
+    .matchAll(alias)].map((m) => m[1]))];
+  const w = new RegExp(`\\b(${names.map(esc).join('|')})\\b`);
   const hit = (f) => codeLines(read(root, f) ?? '').filter((l) =>
     w.test(l)).length;
   const others = files.filter((f) => f !== p.file && hit(f) > 0);

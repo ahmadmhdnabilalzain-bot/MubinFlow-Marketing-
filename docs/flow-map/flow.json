@@ -72,8 +72,8 @@
       "order": 2,
       "id": "intake",
       "title": "Intake chat gathers the brief, site studied",
-      "inCode": false,
-      "status": "partial",
+      "inCode": true,
+      "status": "proven",
       "actors": [],
       "requirements": [
         {
@@ -293,19 +293,14 @@
             "every concept and design keeps the recorded logo",
             "and colours"
           ],
-          "proven": false,
+          "proven": true,
           "probes": [
             {
               "file": "tools/lib/brand-source.mjs",
               "fn": "conceptBrandProblems",
               "test": "tools/brand-source.test.mjs",
               "label": "tools/lib/brand-source.mjs conceptBrandProblems",
-              "problems": [
-                [
-                  "tools/lib/brand-source.mjs conceptBrandProblems:",
-                  "no code of the flow calls it, only tests"
-                ]
-              ]
+              "problems": []
             },
             {
               "file": "tools/lib/brand-source.mjs",
@@ -314,12 +309,6 @@
               "label": "tools/lib/brand-source.mjs designBrandProblems",
               "problems": []
             }
-          ],
-          "gap": [
-            "every concept and design keeps the recorded logo",
-            "and colours: tools/lib/brand-source.mjs",
-            "conceptBrandProblems: no code of the flow calls",
-            "it, only tests"
           ]
         },
         {
@@ -2146,11 +2135,41 @@
           ]
         },
         {
+          "id": "guide-have",
+          "ledger": "4mb",
+          "text": [
+            "the guide is chosen by the provider the client",
+            "names, or the one found from the domain's name",
+            "servers"
+          ],
+          "proven": false,
+          "probes": [],
+          "gap": [
+            "4mb: no code chooses a guide by provider or",
+            "finds the provider from the name servers yet"
+          ]
+        },
+        {
+          "id": "guide-build",
+          "ledger": "4mb",
+          "text": [
+            "a provider with no guide gets one built from its",
+            "help pages, checked and kept"
+          ],
+          "proven": false,
+          "probes": [],
+          "gap": [
+            "4mb: no code builds, checks or keeps a provider",
+            "guide yet"
+          ]
+        },
+        {
           "id": "host-guide",
           "ledger": "4mb",
           "text": [
-            "until providers approve us, the client gets a",
-            "set-up guide with pictures for their provider"
+            "until providers approve us, the client gets that",
+            "provider's guide (English and Arabic, their",
+            "exact records, a picture per step)"
           ],
           "proven": false,
           "probes": [],
@@ -2840,7 +2859,7 @@
             "model": "claude-sonnet-5-5"
           }
         ],
-        "state": "partial",
+        "state": "proven",
         "proof": [
           {
             "id": "intake-site",
@@ -2871,29 +2890,18 @@
               "every concept and design keeps the recorded logo",
               "and colours"
             ],
-            "proven": false,
+            "proven": true,
             "probes": [
               {
                 "label": "tools/lib/brand-source.mjs conceptBrandProblems",
                 "test": "tools/brand-source.test.mjs",
-                "problems": [
-                  [
-                    "tools/lib/brand-source.mjs conceptBrandProblems:",
-                    "no code of the flow calls it, only tests"
-                  ]
-                ]
+                "problems": []
               },
               {
                 "label": "tools/lib/brand-source.mjs designBrandProblems",
                 "test": "tools/brand-source.test.mjs",
                 "problems": []
               }
-            ],
-            "gap": [
-              "every concept and design keeps the recorded logo",
-              "and colours: tools/lib/brand-source.mjs",
-              "conceptBrandProblems: no code of the flow calls",
-              "it, only tests"
             ]
           },
           {
@@ -3932,9 +3940,81 @@
         ]
       },
       {
+        "id": "guide-have",
+        "kind": "decision",
+        "label": "Guide for this provider?",
+        "col": 1,
+        "actors": [],
+        "artifacts": [],
+        "agents": [],
+        "state": "missing",
+        "proof": [
+          {
+            "id": "guide-have",
+            "ledger": "4mb",
+            "text": [
+              "the guide is chosen by the provider the client",
+              "names, or the one found from the domain's name",
+              "servers"
+            ],
+            "proven": false,
+            "probes": [],
+            "gap": [
+              "4mb: no code chooses a guide by provider or",
+              "finds the provider from the name servers yet"
+            ]
+          },
+          {
+            "id": "agents",
+            "ledger": "4lx",
+            "proven": false,
+            "text": "every agent of the node is read from code",
+            "probes": [],
+            "gap": "no agent of this node is read from code"
+          }
+        ]
+      },
+      {
+        "id": "guide-build",
+        "kind": "step",
+        "label": [
+          "Guide built from the provider's help pages,",
+          "checked, kept"
+        ],
+        "beside": "guide-have",
+        "actors": [],
+        "artifacts": [],
+        "agents": [],
+        "state": "missing",
+        "proof": [
+          {
+            "id": "guide-build",
+            "ledger": "4mb",
+            "text": [
+              "a provider with no guide gets one built from its",
+              "help pages, checked and kept"
+            ],
+            "proven": false,
+            "probes": [],
+            "gap": [
+              "4mb: no code builds, checks or keeps a provider",
+              "guide yet"
+            ]
+          },
+          {
+            "id": "agents",
+            "ledger": "4lx",
+            "proven": false,
+            "text": "every agent of the node is read from code",
+            "probes": [],
+            "gap": "no agent of this node is read from code"
+          }
+        ]
+      },
+      {
         "id": "host-guide",
         "kind": "step",
-        "label": "Set-up guide with pictures sent",
+        "label": "The provider's own guide, with pictures, sent",
         "col": 1,
         "actors": [],
         "artifacts": [],
@@ -3945,8 +4025,9 @@
             "id": "host-guide",
             "ledger": "4mb",
             "text": [
-              "until providers approve us, the client gets a",
-              "set-up guide with pictures for their provider"
+              "until providers approve us, the client gets that",
+              "provider's guide (English and Arabic, their",
+              "exact records, a picture per step)"
             ],
             "proven": false,
             "probes": [],
@@ -5155,29 +5236,90 @@
       },
       {
         "from": "hosting",
-        "to": "host-guide",
+        "to": "guide-have",
         "kind": "next",
         "label": "today: until then",
         "reqs": [
-          "host-guide"
+          "guide-have"
         ],
         "proof": [
           {
-            "id": "host-guide",
+            "id": "guide-have",
             "ledger": "4mb",
             "text": [
-              "until providers approve us, the client gets a",
-              "set-up guide with pictures for their provider"
+              "the guide is chosen by the provider the client",
+              "names, or the one found from the domain's name",
+              "servers"
             ],
             "proven": false,
             "probes": [],
             "gap": [
-              "4mb: no code produces or sends a provider set-up",
+              "4mb: no code chooses a guide by provider or",
+              "finds the provider from the name servers yet"
+            ]
+          }
+        ],
+        "state": "missing"
+      },
+      {
+        "from": "guide-have",
+        "to": "host-guide",
+        "kind": "yes",
+        "label": "yes: send it",
+        "reqs": [
+          "guide-have"
+        ],
+        "proof": [
+          {
+            "id": "guide-have",
+            "ledger": "4mb",
+            "text": [
+              "the guide is chosen by the provider the client",
+              "names, or the one found from the domain's name",
+              "servers"
+            ],
+            "proven": false,
+            "probes": [],
+            "gap": [
+              "4mb: no code chooses a guide by provider or",
+              "finds the provider from the name servers yet"
+            ]
+          }
+        ],
+        "state": "missing"
+      },
+      {
+        "from": "guide-have",
+        "to": "guide-build",
+        "kind": "no",
+        "label": "no guide yet",
+        "reqs": [
+          "guide-build"
+        ],
+        "proof": [
+          {
+            "id": "guide-build",
+            "ledger": "4mb",
+            "text": [
+              "a provider with no guide gets one built from its",
+              "help pages, checked and kept"
+            ],
+            "proven": false,
+            "probes": [],
+            "gap": [
+              "4mb: no code builds, checks or keeps a provider",
               "guide yet"
             ]
           }
         ],
         "state": "missing"
+      },
+      {
+        "from": "guide-build",
+        "to": "host-guide",
+        "kind": "next",
+        "proof": [],
+        "state": "proven"
       },
       {
         "from": "host-guide",
@@ -6600,17 +6742,6 @@
     },
     {
       "step": "intake",
-      "requirement": "intake-brand-kept",
-      "ledger": "4lu",
-      "gap": [
-        "every concept and design keeps the recorded logo",
-        "and colours: tools/lib/brand-source.mjs",
-        "conceptBrandProblems: no code of the flow calls",
-        "it, only tests"
-      ]
-    },
-    {
-      "step": "intake",
       "gap": [
         "tools/visual-flow.mjs does not run this step",
         "through the step loop; only static checks apply"
@@ -6704,6 +6835,24 @@
       "gap": [
         "4mb: no code sets DNS or hosting through a grant",
         "and logs it yet"
+      ]
+    },
+    {
+      "step": "hosting",
+      "requirement": "guide-have",
+      "ledger": "4mb",
+      "gap": [
+        "4mb: no code chooses a guide by provider or",
+        "finds the provider from the name servers yet"
+      ]
+    },
+    {
+      "step": "hosting",
+      "requirement": "guide-build",
+      "ledger": "4mb",
+      "gap": [
+        "4mb: no code builds, checks or keeps a provider",
+        "guide yet"
       ]
     },
     {
