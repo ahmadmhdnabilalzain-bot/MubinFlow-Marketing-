@@ -80,7 +80,7 @@ export async function startScene(canvas, opts) {
     composer.setSize(w, h);
     camera.aspect = w / h;
     const side = document.documentElement.dir === "rtl" ? 1 : -1;
-    camera.setViewOffset(w, h, phone ? 0 : side * 0.27 * w,
+    camera.setViewOffset(w, h, phone ? 0 : side * 0.34 * w,
       phone ? 0.2 * h : 0, w, h);
     keys = sectionKeys(document.body, phone);
   };
@@ -129,6 +129,7 @@ function placeStation(scene, src, M, markGeo, curve, u, i) {
   g.add(body);
   const mark = markMesh(markGeo, LIVE.has(i));
   mark.position.set(0, 2.75, 0);
+  if (document.documentElement.dir === "rtl") mark.rotation.y = Math.PI;
   g.add(mark);
   const p = curve.getPointAt(u), tan = curve.getTangentAt(u);
   body.scale.y *= 0.8 + 0.12 * ((i * 5) % 4);

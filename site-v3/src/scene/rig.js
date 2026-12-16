@@ -4,7 +4,10 @@ import { stationPoint } from "./thread.js";
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 
+const DIR = document.documentElement.dir === "rtl" ? -1 : 1;
+
 function at(i, back, up, side, ahead) {
+  side *= DIR;
   const p = stationPoint(i);
   return { pos: p.clone().add(V(-back, up, side)),
     look: p.clone().add(V(ahead, 0.2, 0)) };
