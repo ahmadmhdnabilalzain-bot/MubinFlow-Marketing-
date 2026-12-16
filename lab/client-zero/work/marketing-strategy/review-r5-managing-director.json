@@ -1,0 +1,27 @@
+{
+ "role": "managing-director",
+ "artifact": "marketing-strategy",
+ "version": 5,
+ "round": 5,
+ "verdict": "agree",
+ "closes": [
+  {
+   "id": "P16",
+   "how": "fixed",
+   "reason": "v5 positioningStatement marks the six Brokers functions as the owner's words, unchecked against the platform."
+  },
+  {
+   "id": "P17",
+   "how": "fixed",
+   "reason": "claimsRegister[2] now states the fixed window, 48 hours first preview, 24 final (LEDGER 4ft), and bars implying the client picks it."
+  },
+  {
+   "id": "P18",
+   "how": "fixed",
+   "reason": "first30Days reads 'approved internally; awaiting the owner's approval on the strategy screen'."
+  }
+ ],
+ "points": [],
+ "approved": true,
+ "summary": "Agree, approved internally; the owner's approval stays awaited. Field diff v4 to v5 touches only positioningStatement, claimsRegister[2], first30Days, answers and version; nothing new is introduced. P16 to P18 are fixed and match the repo (LEDGER 4ft). The app's own quoted line 'hours you set' stays in the wording rules as screen text, with the register now barring the implication."
+}

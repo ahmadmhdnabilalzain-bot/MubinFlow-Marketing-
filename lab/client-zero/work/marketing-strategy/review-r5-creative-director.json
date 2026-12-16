@@ -1,0 +1,25 @@
+{
+ "role": "creative-director",
+ "artifact": "marketing-strategy",
+ "version": 5,
+ "round": 5,
+ "verdict": "change",
+ "closes": [],
+ "points": [
+  {
+   "id": "P19",
+   "text": "The positioning statement still says 'Proof today: the real approval and order screens'. Since v2 the order screen is withdrawn as proof (example tiers, AED 1,237.84, SEO line, AI text). A copywriter could lift this line onto the page.",
+   "rule": "plain-statements.md S3 and S5 (order screen not used); LEDGER 4hj, 4kl; checkout-order-desktop.png",
+   "kind": "blocking",
+   "section": "audienceAndPositioning.positioningStatement"
+  },
+  {
+   "id": "P20",
+   "text": "Silence rule now has two wordings: claims row says a fixed 48 and 24 hour window; image rules still say use 'the hours you set' verbatim beside the promise. Maker should state which line designers place, and what the retaken screen says.",
+   "rule": "LEDGER 4ft; plain-statements.md Image and wording rules; client-piece-returned-desktop.png",
+   "kind": "note",
+   "section": "claimsRegister[2]; imageAndWordingRules"
+  }
+ ],
+ "summary": "Change, narrowly. The v5 edits are sound: Brokers functions marked unchecked, the silence window stated, 'approved internally' wording. The creative lens, S1 to S6 and the never-show list hold. But the positioning statement still names the order screen as proof, which v2 withdrew, so one blocking fix is needed. Note: align the silence wording between the claims row and the image rules."
+}

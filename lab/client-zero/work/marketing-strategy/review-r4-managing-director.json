@@ -1,0 +1,32 @@
+{
+ "role": "managing-director",
+ "artifact": "marketing-strategy",
+ "version": 4,
+ "round": 4,
+ "verdict": "agree",
+ "points": [
+  {
+   "id": "P16",
+   "text": "Positioning statement lists six Insurance Brokers functions as fact; the claims register says they are the owner's words, unchecked. Before any page uses the line, check it against the platform or mark it unchecked.",
+   "rule": "LEDGER 4is: Brokers description only what the product does today; claimsRegister row 6",
+   "kind": "note",
+   "section": "audienceAndPositioning.positioningStatement"
+  },
+  {
+   "id": "P17",
+   "text": "Silence rule says 'after the hours you set'. LEDGER 4ft fixes 48 hours (24 on a final preview). The words are the app's own text, but the page must not imply the client picks a window until the product allows it.",
+   "rule": "LEDGER 4ft; product-screen-inventory (screen text)",
+   "kind": "note",
+   "section": "audienceAndPositioning.claimsRegister row 2"
+  },
+  {
+   "id": "P18",
+   "text": "Approval line is ours, not the owner's: the page-one provisional line is clear. When recorded, write 'approved internally; awaiting the owner's approval on the strategy screen', never 'approved' alone.",
+   "rule": "docs/standards/hand-offs.md section 1; org/lifecycle clientApproval always",
+   "kind": "note",
+   "section": "pageOne.first30Days"
+  }
+ ],
+ "approved": true,
+ "summary": "Agree, approved internally; clientApproval stays the owner's. Six facts checked (4ft, 4hi/4hj, 4il, 4io, 4kj/4kl, services.json): they hold. No invented proof, compliance claim, price release, result promise, AI wording or foreign market. Spend, public wording, contact and SEO/GEO offer stay with the owner. Three non-blocking notes."
+}

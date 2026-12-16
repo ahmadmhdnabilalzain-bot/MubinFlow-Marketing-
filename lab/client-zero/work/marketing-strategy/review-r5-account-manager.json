@@ -1,0 +1,11 @@
+{
+ "role": "account-manager",
+ "artifact": "marketing-strategy",
+ "version": 5,
+ "round": 5,
+ "verdict": "agree",
+ "closes": [],
+ "points": [],
+ "signedOff": true,
+ "summary": "Agree; v5 signed. I diffed v4 to v5 field by field: only positioningStatement, claimsRegister[2] and first30Days changed, plus the envelope answers and version. The Brokers functions are marked the owner's words, unchecked (matches the claims row). The silence claim states the fixed window, 48 hours first preview and 24 final (LEDGER 4ft), and bars implying the client picks one. Page one says approved internally, awaiting the owner's approval. Nothing wrong introduced; validator VALID. Client approval stays with the owner."
+}

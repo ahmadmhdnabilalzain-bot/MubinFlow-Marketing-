@@ -1,6 +1,6 @@
 # Plain statements: MubinFlow marketing strategy v1
 
-Author: marketing-strategist. Date: 2026-12-16. Status: in review (version 4).
+Author: marketing-strategist. Date: 2026-12-16. Status: in review (version 5).
 Repeated verbatim from `v1.json` (same words, wrapped at 80).
 Order file: `lab/client-zero/order-file.md` version 3. Built from
 client-brief v2, research-dossier v2, assessment-website v2.
@@ -70,9 +70,10 @@ request, labelled Example (a made-up bakery).
   Proof: LEDGER 4kj (approved words); org/product.json batch;
   client-waiting-desktop.png (Example)
 
-- Silence counts as approval after the hours you set.
-  Proof: client-piece-returned-desktop.png; LEDGER 4ft (48 hours); shown beside
-  the promise
+- Silence counts as approval after a fixed window: 48 hours on a first preview,
+24 on a final one.
+  Proof: LEDGER 4ft; the screen says 'the hours you set': the page must not
+  imply the client picks a window; beside the promise
 
 - Fixed AED prices, no VAT line; ad spend is your own budget.
   Proof: LEDGER 4hj, 4ho, 4hq, 4io, 4hn; the owner's packages, in text only
