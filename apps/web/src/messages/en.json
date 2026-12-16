@@ -736,7 +736,29 @@
       "taxNote": "Passed on at cost: tax treatment to be confirmed.",
       "by": "Marked paid by the operator",
       "studyFee": "Study fee: {fee} before the study starts.",
-      "studyFeeNone": "No study fee: the study starts at sign-up."
+      "studyFeeNone": "No study fee: the study starts at sign-up.",
+      "margin": {
+        "title": "Margin by order",
+        "lead": "Each order's price, what it cost by kind, and what was left.",
+        "none": "No orders yet.",
+        "price": "Price",
+        "cost": "Total cost",
+        "margin": "Margin",
+        "unassigned": "Costs with no order (unassigned)",
+        "state": {
+          "awaiting-payment": "Awaiting payment",
+          "payment-failed": "Payment failed",
+          "paid": "Paid"
+        },
+        "kind": {
+          "models": "Models",
+          "pictures": "Pictures",
+          "video": "Video",
+          "voice": "Voice",
+          "hosting": "Hosting",
+          "other": "Other"
+        }
+      }
     },
     "error": {
       "email-not-proved": "Prove the e-mail first.",

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { MarketingServiceId } from "@payroll/contract";
 import type { MarketingArtifactId } from "@payroll/contract";
+import type { OrderPayment } from "../../src/marketing/pay-gate";
 import type { MarketingHave } from "../../src/marketing/gates";
 import { marketingCanStart } from "../../src/marketing/gates";
 import { marketingClientFacts } from "../../src/marketing/conditions";
@@ -8,15 +9,17 @@ import { marketingClientFacts } from "../../src/marketing/conditions";
 // LEDGER 4lm, 4lo: the website order is enforced in order: intake and
 // council before the concept, the client's choice of motion before the
 // build, payment before the build, and no motion for a static site.
+const PAID = { order: "acme-job-1",
+  orders: [{ id: "acme-job-1", paid: true }] };
 const SCOPE = MarketingServiceId.options.filter((x) => x !== "agency-only");
 const signed = (...ids: MarketingArtifactId[]): MarketingHave[] =>
   ids.map((artifact) => ({ artifact, version: 1,
     status: "signed-off" as const, clientApproved: true,
     period: "2026-12" }));
 const ask = (id: MarketingArtifactId, h: MarketingHave[],
-  conditions: string[] = [], more: { paid?: boolean; ownSite?: boolean } =
-  {}) => marketingCanStart(id, h, { scope: SCOPE, period: "2026-12",
-  conditions, ...more });
+  conditions: string[] = [], more: { order?: string; orders?: OrderPayment[];
+    ownSite?: boolean } = {}) => marketingCanStart(id, h,
+  { scope: SCOPE, period: "2026-12", conditions, ...more });
 const missing = (r: ReturnType<typeof ask>) => r.missing.map((m) =>
   m.artifact);
 
@@ -97,24 +100,25 @@ describe("payment gates the build", () => {
   const core = signed("website-copy", "website-visuals", "website-design",
     "measurement-plan", "website-brief", "website-motion-choice");
   it("refuses the build while the order is unpaid", () => {
-    const r = ask("website-build", core, [], { paid: false });
+    const r = ask("website-build", core, [], { order: "acme-job-1",
+      orders: [{ id: "acme-job-1", paid: false }] });
     expect(r.ok).toBe(false);
     expect(r.code).toBe("unpaid");
     expect(ask("website-build", core, []).code).toBe("unpaid");
   });
   it("starts the build once the order is paid (static)", () => {
-    expect(ask("website-build", core, [], { paid: true }).ok).toBe(true);
+    expect(ask("website-build", core, [], PAID).ok).toBe(true);
   });
   it("needs the motion too when the client chose 3D or animated", () => {
     const moving = marketingClientFacts([], undefined, { motion: "3d" });
-    const r = ask("website-build", core, moving, { paid: true });
+    const r = ask("website-build", core, moving, PAID);
     expect(missing(r)).toEqual(["website-motion"]);
     expect(ask("website-build", [...core, ...signed("website-motion")],
-      moving, { paid: true }).ok).toBe(true);
+      moving, PAID).ok).toBe(true);
   });
   it("needs the client's choice of motion, paid or not", () => {
     const r = ask("website-build", core.filter((h) =>
-      h.artifact !== "website-motion-choice"), [], { paid: true });
+      h.artifact !== "website-motion-choice"), [], PAID);
     expect(missing(r)).toEqual(["website-motion-choice"]);
   });
   it("lets our own site build unpaid, by its recorded flag", () => {

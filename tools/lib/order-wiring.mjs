@@ -95,11 +95,24 @@ export function motionChoiceProblems(choice, order) {
   return out;
 }
 
-/** Why the build is refused for payment: the order is paid, or the job
- * is our own site with its stand-in recorded. */
+/** Whether the job's own order is paid (LEDGER 4lt): payment is by
+ * order, so only a payment recorded for this job's order id counts; the
+ * payment of another order does not. */
+export function orderIsPaid(order) {
+  const id = order?.orderId;
+  return typeof id === 'string' && id !== ''
+    && list(order?.payments).some((p) => p.order === id && p.paid === true);
+}
+
+/** Why the build is refused for payment: the job's own order is paid,
+ * or the job is our own site with its stand-in recorded. */
 export function payProblems(row, order) {
   if (row?.needsPaid !== true) return [];
   const exempt = order?.ownSite === true && Boolean(order?.standIn?.file);
-  return order?.paid === true || exempt ? []
-    : ['website-build: the order is not paid; the build waits for payment'];
+  if (orderIsPaid(order) || exempt) return [];
+  return [order?.orderId
+    ? `website-build: order ${order.orderId} is not paid; the build waits `
+      + 'for its payment'
+    : 'website-build: the job has no order; the build waits for an order '
+      + 'and its payment'];
 }

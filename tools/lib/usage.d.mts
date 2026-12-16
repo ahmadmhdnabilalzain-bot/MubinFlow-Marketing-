@@ -3,10 +3,11 @@ export class UsageRefusal extends Error {}
 export type UsageCaller = {
   job?: string | undefined; step?: string | undefined;
   role?: string | undefined; root?: string | undefined;
-  dir?: string | undefined;
+  dir?: string | undefined; order?: string | undefined;
 };
 export type UsageLine = {
-  at: string; job: string; step: string; role: string;
+  at: string; job: string; order: string | null; kind: string;
+  step: string; role: string;
   provider: string; model: string; units: Record<string, number>;
   priceTable: string; priceRows: string[]; costUsd: number | "unknown";
   estimateUsd: number; basis: string;
@@ -22,6 +23,9 @@ export function nowUae(d?: Date): string;
 export function readUsage(dir: string): UsageLine[];
 export function recordCap(dir: string): number | null;
 export function readCap(dir: string): number | null;
+export const ORDER_FILE: string;
+export function readOrderId(dir: string): string | null;
+export function writeOrderId(dir: string, orderId: string): void;
 export function writeCap(dir: string, capUsd: number): void;
 export function spentUsd(lines: UsageLine[]): number;
 export function mayBeCharged(l: UsageLine): boolean;
