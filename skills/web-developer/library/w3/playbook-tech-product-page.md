@@ -4,8 +4,8 @@ Decision rule: the product's own interface is the hero; motion is a
 short loop that explains it; 3D is an accent of 0.5 MB or less, and
 only if the product is spatial.
 
-Map: steps 1 to 3 message and proof; 4 to 6 build; 7 gate; worked
-example last.
+Map: steps 1 to 3 message and proof; 4 to 6 build; 7 and 8 software
+parts and labels; 9 gate; worked example last.
 
 Verified: 2026-12-13. Method files:
 [recurring stacks](recurring-stacks-by-site-kind.md),
@@ -34,7 +34,27 @@ tracking plan.
 5. **Arabic**: mirrored layout; the interface shown in both languages
    if the product supports both.
 6. **Fallbacks and reduced motion**: still frame of every loop.
-7. **Gate.**
+7. **Software page parts.** Build, in this order of value to the buyer
+   [judgment]:
+   - Use cases: three, in the buyer's words, each with the job done.
+   - Features ordered by what the buyer needs first, each with its
+     benefit; the rest behind a link.
+   - Integrations: only real logos supplied and permitted by the
+     client, each one the product truly connects to.
+   - Pricing and packaging: plans, what each includes, billing period,
+     VAT stated; or say plainly that pricing comes by demo.
+   - Onboarding: what happens after sign-up, in three steps, and how
+     long to first value if the client can prove it.
+   - Docs and support: link to docs, support channels and hours.
+   - Trial or demo flow: what the visitor gets, whether a card is
+     asked, how to cancel. Fields few; button words the result.
+   - Security and uptime claims need the client's written evidence;
+     otherwise leave them off.
+8. **Label demos.** A sandbox, demo or sample-data view says so on the
+   screen and in the caption; sample data is never shown as a live
+   account. The interface is shown full-bleed and real, never in a
+   drawn browser or app window.
+9. **Gate.**
 
 ## Quality gate
 

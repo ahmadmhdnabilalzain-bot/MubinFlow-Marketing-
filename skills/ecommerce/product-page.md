@@ -32,6 +32,13 @@ feeds are in [product feeds](product-feeds.md).
    Put it on the page; shipping speed and cost are among the most
    common reasons shoppers abandon. [S10]
 9. **Add to cart**: sticky on mobile, always visible.
+10. **Variants and stock**: show size, colour or pack as visible
+    options, with the chosen one stated in words (not colour alone).
+    An unavailable variant stays visible, marked "out of stock", with
+    a back-in-stock route (ask for phone or email, consent apart).
+    Show stock state ("in stock", "only 3 left" only if true, "ships
+    in N days") before the add button, not after the cart. The picker
+    works by keyboard and in Arabic. [judgment]
 
 ## Re-read 2026-12-14 [S14454]
 

@@ -4,7 +4,7 @@ Use when structuring page copy with the `copywriter` and the
 `arabic-editor`, writing interface text, or reviewing words that
 shape actions: buttons, labels, errors, empty states, confirmations.
 
-Verified: 2026-12-10
+Verified: 2026-12-16
 
 ## Who writes what
 
@@ -16,7 +16,21 @@ Verified: 2026-12-10
   write to it. A layout with dummy text fails when the real Arabic
   headline wraps to four lines.
 
+- Route by copy kind, so each has a named owner: headlines, landing
+  pages, product descriptions, about pages, case studies and FAQ come
+  from the `copywriter`; page titles and descriptions from the
+  `seo-specialist`; Arabic from the `arabic-editor`. You do not
+  rewrite them; you give them the slot, the limit and the key words.
+  [judgment]
+- Keep what visitors already know: convention for navigation, forms and
+  checkout; be inventive in composition and detail. [judgment]
+
 ## Order of work
+
+0. **Know the reader.** Name who reads (a first-time visitor, a buyer
+   comparing, a returning client) and write at their knowledge level;
+   match the client's voice sheet, one voice in both languages.
+   [judgment]
 
 1. **Content inventory and goal.** List what the page must say, rank
    it by the visitor's questions, cut the rest. Done when each block
@@ -26,7 +40,7 @@ Verified: 2026-12-10
    action. Each section heading works alone if read in a list.
    Scanners read headings, bullets and bold; most people scan.
    [S190][judgment]
-3. **Set the content limits** per component (headline 6 to 10 words;
+3. **Set the content limits** per component (headline 2 to 4 words;
    button 2 to 4 words; card text 25 words; error message one
    sentence), with an Arabic allowance of about 20 to 30% more room.
    [judgment]
@@ -34,8 +48,9 @@ Verified: 2026-12-10
    English, text in Arabic, tone. Done when every state has text.
 5. **Check with real content** in both languages at 320 px and at
    200% zoom.
-6. **Test comprehension:** five people read the page for five seconds
-   and say what it offers. [judgment]
+6. **Test comprehension:** an agent reader, given only the first
+   screen's text, says what the page offers; mark UNVERIFIED if none
+   ran. [judgment]
 
 ## Microcopy rules
 
@@ -64,6 +79,20 @@ Verified: 2026-12-10
 - Do not stretch letters or break words for justification.
 - Search words: use the terms people type; see the seo-specialist's
   keyword map.
+
+## Objections, FAQ and metadata
+
+- Answer doubts where they arise: the price doubt beside the price, the
+  trust doubt beside the form. Questions come from enquiries and
+  reviews, never invented. See [CRO](cro-page-design.md).
+- FAQ: question as a heading or `summary`, an answer of two or three
+  lines, a link to the full page. [S45401]
+- Metadata (title, description, social text, image alt) is written for
+  each language by the owners above; you set the slot and length.
+  Titles say the topic first; never the same title on two pages.
+  [judgment]
+- Status text ("Sent", "Failed, try again") sits in a polite live
+  region or takes focus so a screen reader hears it. [S45400]
 
 ## SEO and content
 

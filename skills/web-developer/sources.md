@@ -8221,3 +8221,24 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - retrieved: 2026-12-15
 - tier: P
 - supports: OFL 1.1; described as a Persian and Arabic font; wght 100 to 900
+
+## S45400
+- title: Understanding Success Criterion 4.1.3: Status Messages
+- publisher: W3C Web Accessibility Initiative
+- url: https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: status messages (success, waiting, progress, errors) are
+  exposed by role or properties so assistive technology announces them
+  without focus
+
+## S45401
+- title: details: the disclosure element
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: details and summary give a native disclosure widget; a
+  shared name attribute makes an accordion with one open at a time
