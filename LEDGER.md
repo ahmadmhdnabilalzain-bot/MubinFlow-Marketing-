@@ -5672,3 +5672,12 @@ The owner's words are in
   approved: one thread of light through eight sector stations. The
   Blender `.glb` station is made from the start, so the page may
   claim "agency-scale"; GPU spend stays inside 8 USD.
+
+### 4jt. Add the missing video tools (owner, 16 Dec)
+
+- **Owner**: "fine add the missing stuff", after the lead compared
+  an open FFmpeg agent skill with the edit suite.
+- **Decided**: the edit suite gains box blur and redaction, horizon
+  straightening, a flat view from 360 video, deinterlacing,
+  automatic dead-air removal, a smart cut and audiograms. Our own
+  code from FFmpeg's documentation; nothing copied or installed.

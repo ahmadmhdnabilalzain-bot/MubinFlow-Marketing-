@@ -78,6 +78,12 @@ Then do section B at once. Do not ask the owner anything these answer.
 - 16 Dec 11:04Z: the site-v3 worker started (Sonnet, session
   `session_013JoX2dmMfRiwFnzu16TUBH`, branch `claude/site-v3`). Its
   first stop is CONCEPT.md for the owner.
+- 16 Dec: owner asked for the missing video tools (4jt). Two
+  workers: `docs/briefs/w-picture-tools.md` (redact, straighten,
+  360 view, deinterlace) and `docs/briefs/w-time-tools.md` (dead
+  air, smart cut, audiogram). The lead wires the exports into
+  `packages/edit/src/index.ts` on merge; agent tool contract and
+  pack lines are a follow-up unit.
 
 ### B. First task: the site build (start it now)
 
