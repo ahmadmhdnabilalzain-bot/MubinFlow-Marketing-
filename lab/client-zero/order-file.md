@@ -1,0 +1,59 @@
+# Order file, job C-0001-J001 (website for MubinFlow), version 1
+
+Client zero: MubinFlow (mubinflow.ae), by QuotesDone Technologies,
+Dubai. The client is ourselves. Every agent reads this file first and
+cites it in its work (LEDGER 4kh). The step record names the version.
+
+## Rules for every agent (CLAUDE.md, LEDGER)
+
+- UAE only (4fq): no other country's law, calendar, regulator, market
+  or dialect. Arabic is Modern Standard Arabic (4ke).
+- Site copy says "smart", never "AI" (4kl). No compliance,
+  certification or regulator claims. No invented figures, clients,
+  reviews or prices. British spelling.
+- A fact not in the repo is not invented: write "not known", with who
+  is asked. The lead takes open questions to the owner.
+- Lines of 80 characters or fewer in anything you write to the repo.
+- Product screens carry example data (a made-up bakery). Never present
+  them as a real client's results.
+
+## Sections
+
+1. client-brief: not yet made (step 1 of this job).
+2. business-read and assessments: assessment-website is step 6.
+3. research-dossier: not yet made (step 2).
+4. competitor-watch: inside the research dossier (step 2).
+5. site-captures: the product's own screens, desktop and phone, in
+   `lab/client-zero/tree/clients/C-0001/jobs/C-0001-J001-website/
+   media/product-screens/` (`inventory.json` holds each screen's text;
+   the PNG files are the pictures). Captured from `apps/web` with
+   `lab/client-zero/capture-product.mjs` on 16 Dec 2026, signed in as
+   the demo people. The dev badge is hidden. Placeholder pictures in
+   the posts are the demo's colour blocks, not designs.
+   The live public site is `site-v2/` (built) and its copy review is
+   `docs/reviews/site-v3-copy-review.md`. Read the built pages too.
+6. signed-steps: none yet.
+
+## What we sell (the repo is the source)
+
+`org/services.json`, `org/product.json`, the price list and plans in
+the repo, `HANDOVER.md`, `LEDGER.md` (entries on the product, sectors,
+Marketing and Insurance Brokers: 4kj, 4kl, 4kw and those they cite),
+`docs/reviews/site-v3-copy-review.md` (the words already approved),
+`docs/plan/phases.md`, `org/org.json`, `org/lifecycle/`.
+
+## The market (UAE only)
+
+Use `node tools/web.mjs read|map|crawl <url>` and
+`node tools/render-text.mjs <url>` for pages that need a browser.
+Competitors and alternatives a UAE owner would weigh: agencies,
+freelancers, do-it-yourself tools, sector software.
+
+## How to write a document
+
+Open `skills/document-shapes/<artifact>.json` and follow it. Write the
+document as JSON `{ "envelope": {...}, "body": {...} }` to
+`lab/client-zero/work/<artifact>/v<N>.json`. Check it with
+`node --import tsx lab/client-zero/validate.ts <file>` until it says
+VALID. The envelope client is `mubinflow-9491a4`; dates are 2026-12-16
+or later; status `in-review` until signed.

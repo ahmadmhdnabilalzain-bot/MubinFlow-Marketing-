@@ -1,0 +1,30 @@
+{
+  "at": "2026-12-16T17:18:55.525Z",
+  "by": {
+    "id": "account-manager",
+    "kind": "agent"
+  },
+  "client": "mubinflow-9491a4",
+  "jobNumber": "C-0001-J001",
+  "sections": {
+    "assessments": [
+      "assessment-website: step 6"
+    ],
+    "business-read": [
+      "lab/client-zero/order-file.md"
+    ],
+    "client-brief": [
+      "not yet made"
+    ],
+    "competitor-watch": [
+      "inside the research dossier"
+    ],
+    "research-dossier": [
+      "not yet made"
+    ],
+    "site-captures": [
+      "media/product-screens (34 PNG, inventory.json)"
+    ]
+  },
+  "version": 1
+}
