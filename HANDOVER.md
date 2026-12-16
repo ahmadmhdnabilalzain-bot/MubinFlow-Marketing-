@@ -57,6 +57,15 @@ Then do section B at once. Do not ask the owner anything these answer.
   the 60 GB volume in EU-RO-1 and no endpoint. The lead reads the new
   endpoint's id and settings there; no one copies it by hand. The
   browser cannot be driven from the cloud session.
+- 16 Dec: no console needed. `.github/workflows/gpu-studio-image.yml`
+  builds `engines/gpu-studio/Dockerfile` to the public image
+  `ghcr.io/ahmadmhdnabilalzain-bot/mf-gpu-studio` (tag: commit sha).
+  The lead made the template and the Queue endpoint `gpu-studio`
+  through the GraphQL API (AMPERE_24 and ADA_24, the EU-RO-1 volume,
+  workers 0 to 1, timeout 3600 s, `STUDIO_ALLOW_SETUP=1` on the
+  template). Its id is `sehrgcyc3oa5bx` (an id, not a secret). Jobs
+  go to `api.runpod.ai`, which needs its own key in the secure form;
+  after setup, drop the variable and set the timeout to 600 s.
 
 ### B. First task: the site build (start it now)
 
