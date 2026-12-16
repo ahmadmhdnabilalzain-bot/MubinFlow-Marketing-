@@ -81,7 +81,9 @@ export type MarketingIntakeUpload = z.infer<typeof MarketingIntakeUpload>;
 
 /** The second agent's judgement of the draft brief, read cold. */
 export const MarketingIntakeReview = z.strictObject({
-  enough: z.boolean(), gaps: z.array(marketingData(400)).max(20),
+  enough: z.boolean(), gaps: z.array(marketingData(400)).max(3),
+  /** Nice to have, never blocking. */
+  later: z.array(marketingData(400)).max(20).default([]),
   by: z.literal("account-manager"), briefVersion: z.number().int().min(0),
   scenario: MarketingIntakeScenario, at: Timestamp });
 export type MarketingIntakeReview = z.infer<typeof MarketingIntakeReview>;

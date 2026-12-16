@@ -2,141 +2,176 @@
   "profile": "salon-new",
   "scenario": "new",
   "score": {
-    "of": "draft brief",
+    "of": "signed intake",
     "found": [
       "ladies",
       "team",
+      "arabic",
+      "logo"
+    ],
+    "missed": [
       "bookings",
       "deposit",
       "hours",
-      "arabic",
-      "branch",
-      "logo"
-    ],
-    "missed": []
+      "branch"
+    ]
   },
   "cost": {
-    "agentAndReviewerUsd": 0.317672,
-    "sideModelsUsd": 0.008591,
-    "totalUsd": 0.326263,
-    "agentCalls": 9,
+    "agentAndReviewerUsd": 0.281685,
+    "sideModelsUsd": 0.007017,
+    "totalUsd": 0.288702,
+    "agentCalls": 10,
     "failedCalls": 0,
-    "maxCallUsd": 0.055117,
-    "sideCalls": 8,
+    "maxCallUsd": 0.046231,
+    "sideCalls": 9,
     "packFilesRead": [
-      "client-onboarding/library/discovery/index.md",
-      "client-onboarding/library/discovery/new-site.md"
+      "client-onboarding/library/discovery/index.md"
     ],
-    "knowledgeHits": [
-      "client-onboarding/library/discovery/site-types.md",
-      "industry-playbooks/beauty-spa-fitness.md",
-      "industry-playbooks/hospitality-tourism.md",
-      "measurement/playbooks/gtm-ga4-build.md"
-    ],
+    "knowledgeHits": [],
     "verdicts": [
       {
-        "enough": false,
-        "gaps": [
-          "Who writes or supplies the Arabic copy and who reviews it? The brief says this was asked but has no answer, and it also says the agency drafts both languages. Please confirm which is right, and who can check the Arabic.",
-          "What is the price and duration of each service, including bridal and the bridal packages? Booking slots and the 30% deposit can't be built without them.",
-          "Should prices show on the site, yes or no?",
-          "What are the cancellation and rescheduling rules, and is the 30% bridal deposit refundable? The booking flow and terms need this.",
-          "What are each of the six stylists' weekly hours, and which services does each one offer? The salon is closed Friday mornings, but what about the other hours and days?",
-          "Is there a domain? If so, who holds it? Where should the site be hosted? Who will give access through the platform sharing screens?",
-          "What is the launch date or deadline?",
-          "Which payment provider or method will take the online bridal deposit? Does the salon have a merchant account? How are refunds handled?",
-          "What are the salon's address, map location, opening hours and branch name? The contact page needs them. Is the booking contact only WhatsApp, or is there also a phone number or email?",
-          "What is the WhatsApp number? The brief says it will follow separately. Is it also the number for booking confirmations?",
-          "Which brand colours, if any, does Noor want? Colours are open, so please ask her for a preference or whether the agency can propose them. Which example sites does she like?",
-          "Which Instagram photos show client faces? Does Noor have written permission to use them? Which photos can go in the gallery? Does she have stylist photos and bios?",
-          "Which pages does Noor want? The 'Open' entry lists the pages as proposed, but the 'Pages' entry says they are agreed. Please confirm the final list.",
-          "What is the trade licence or permit information that must show on the site, if any? Does Noor approve what the site says about ladies-only privacy?"
+        "enough": true,
+        "gaps": [],
+        "later": [
+          "The Open line still says the pages list, approver and contact are open, but the brief already states them. Remove that line so it doesn't contradict the Pages and Approver fields.",
+          "Arabic review dates are still to be agreed. Noor and Mariam are named as checkers, but there is no date yet.",
+          "Domain (.ae) and hosting are not yet arranged. The agency is helping, and no logins go in chat.",
+          "Noor to confirm whether she has her own legal text.",
+          "Prices are left off for now. Noor checks with her team, and the date to add them is to be agreed.",
+          "The colour palette (blush, warm sand, muted gold) is only a starting preference. It is settled once the logo is delivered."
         ]
+      }
+    ],
+    "turnShapes": [
+      {
+        "sentences": 4,
+        "questions": 2
+      },
+      {
+        "sentences": 6,
+        "questions": 2
+      },
+      {
+        "sentences": 4,
+        "questions": 2
+      },
+      {
+        "sentences": 8,
+        "questions": 1
+      },
+      {
+        "sentences": 4,
+        "questions": 2
+      },
+      {
+        "sentences": 5,
+        "questions": 2
+      },
+      {
+        "sentences": 7,
+        "questions": 2
+      },
+      {
+        "sentences": 6,
+        "questions": 2
+      },
+      {
+        "sentences": 14,
+        "questions": 1
       }
     ],
     "perCall": [
       {
         "agent": "client-onboarding",
-        "costMicros": 12126,
+        "costMicros": 11933,
         "turns": 3,
         "inputTokens": 6,
-        "outputTokens": 372,
-        "cachedTokens": 11731,
-        "usd": 0.012126
+        "outputTokens": 255,
+        "cachedTokens": 12552,
+        "usd": 0.011933
       },
       {
         "agent": "client-onboarding",
-        "costMicros": 22920,
-        "turns": 4,
-        "inputTokens": 8,
-        "outputTokens": 782,
-        "cachedTokens": 17803,
-        "usd": 0.02292
-      },
-      {
-        "agent": "client-onboarding",
-        "costMicros": 29110,
+        "costMicros": 17533,
         "turns": 3,
         "inputTokens": 6,
-        "outputTokens": 1347,
-        "cachedTokens": 13237,
-        "usd": 0.02911
+        "outputTokens": 535,
+        "cachedTokens": 12687,
+        "usd": 0.017533
       },
       {
         "agent": "client-onboarding",
-        "costMicros": 42432,
-        "turns": 4,
-        "inputTokens": 6,
-        "outputTokens": 1775,
-        "cachedTokens": 15617,
-        "usd": 0.042432
-      },
-      {
-        "agent": "client-onboarding",
-        "costMicros": 42085,
+        "costMicros": 20892,
         "turns": 3,
         "inputTokens": 6,
-        "outputTokens": 1769,
-        "cachedTokens": 16420,
-        "usd": 0.042085
+        "outputTokens": 685,
+        "cachedTokens": 13375,
+        "usd": 0.020892
       },
       {
         "agent": "client-onboarding",
-        "costMicros": 45483,
+        "costMicros": 30794,
         "turns": 3,
         "inputTokens": 6,
-        "outputTokens": 1817,
-        "cachedTokens": 17591,
-        "usd": 0.045483
+        "outputTokens": 1358,
+        "cachedTokens": 13912,
+        "usd": 0.030794
       },
       {
         "agent": "client-onboarding",
-        "costMicros": 44700,
+        "costMicros": 30331,
         "turns": 3,
         "inputTokens": 6,
-        "outputTokens": 1539,
-        "cachedTokens": 18802,
-        "usd": 0.0447
+        "outputTokens": 1204,
+        "cachedTokens": 14734,
+        "usd": 0.030331
+      },
+      {
+        "agent": "client-onboarding",
+        "costMicros": 31155,
+        "turns": 3,
+        "inputTokens": 6,
+        "outputTokens": 1142,
+        "cachedTokens": 15179,
+        "usd": 0.031155
+      },
+      {
+        "agent": "client-onboarding",
+        "costMicros": 36458,
+        "turns": 3,
+        "inputTokens": 6,
+        "outputTokens": 1472,
+        "cachedTokens": 15911,
+        "usd": 0.036458
+      },
+      {
+        "agent": "client-onboarding",
+        "costMicros": 38631,
+        "turns": 3,
+        "inputTokens": 6,
+        "outputTokens": 1447,
+        "cachedTokens": 16656,
+        "usd": 0.038631
+      },
+      {
+        "agent": "client-onboarding",
+        "costMicros": 46231,
+        "turns": 3,
+        "inputTokens": 6,
+        "outputTokens": 1955,
+        "cachedTokens": 17264,
+        "usd": 0.046231
       },
       {
         "agent": "account-manager",
-        "costMicros": 23699,
+        "costMicros": 17727,
         "turns": 2,
         "inputTokens": 4,
-        "outputTokens": 1398,
-        "cachedTokens": 7493,
-        "usd": 0.023699
-      },
-      {
-        "agent": "client-onboarding",
-        "costMicros": 55117,
-        "turns": 3,
-        "inputTokens": 6,
-        "outputTokens": 2249,
-        "cachedTokens": 19636,
-        "usd": 0.055117
+        "outputTokens": 907,
+        "cachedTokens": 7766,
+        "usd": 0.017727
       }
     ]
   },
-  "stopped": "stopped: cost 0.324979 over 0.25"
+  "stopped": ""
 }

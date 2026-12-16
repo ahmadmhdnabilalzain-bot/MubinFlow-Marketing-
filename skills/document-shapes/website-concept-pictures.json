@@ -64,7 +64,7 @@
           "pick": {"$ref": "#/$defs/__schema22"},
           "heroCheck": {"$ref": "#/$defs/__schema30"},
           "order": {
-            "minItems": 5,
+            "minItems": 1,
             "maxItems": 5,
             "type": "array",
             "items": {"$ref": "#/$defs/__schema22"}
