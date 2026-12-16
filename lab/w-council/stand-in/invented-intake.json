@@ -64,7 +64,7 @@
   "gaps": [],
   "by": "account-manager",
   "briefVersion": 1,
-  "scenario": "new",
+  "scenario": "upgrade",
   "at": "2026-12-16T09:00:00.000Z"
  },
  "transcript": {

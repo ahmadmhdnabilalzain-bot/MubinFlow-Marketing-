@@ -69,7 +69,7 @@ export const brainstormPrompt = (i: MarketingCouncilInput,
   kept: MarketingBrandKept, reads = false) => [
   packet(i, kept, reads), "",
   "Round 1, brainstorm. Answer as JSON with four keys;",
-  "three are paragraphs of at most 400 characters:",
+  "three are paragraphs of at most 300 characters (a hard limit):",
   '{"sector": what this client\'s sector and',
   'its buyers want from a website, "attractive": what would make',
   'this client\'s site attractive, "extraValue": what extra value we',
@@ -108,9 +108,9 @@ export function draftPrompt(i: MarketingCouncilInput,
   'meets or avoids, such as L2 or G18), "statement" (one id above),',
   '"shows" ("product", "output" or "none"), "screenIds" (the screens or',
   'outputs it shows, from the list), "sampleLabelled" (true when any',
-  "sample data is marked as an example). Lines are at most 200",
+  "sample data is marked as an example). Lines are at most 160",
   "characters; lookAndFeel, heroTreatment, productAndWork, motion and",
-  "how 400; centralIdea 300; count them, longer is refused."]
+  "how 320; centralIdea 240; count them, longer is refused."]
     .join("\n");
 }
 

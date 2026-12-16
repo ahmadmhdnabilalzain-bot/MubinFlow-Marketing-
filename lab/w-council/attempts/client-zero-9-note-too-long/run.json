@@ -1,0 +1,92 @@
+{
+ "job": "INT-council",
+ "status": "refused",
+ "refusedWhy": "after round 1 only 2 members are left, at least 3 are needed",
+ "coreHash": "e58df725e85569b302e8c76a317663f77901481438fa120299eca185b9299f31",
+ "seats": [
+  {
+   "id": "gemini-creative-director",
+   "vendor": "google",
+   "model": "gemini-4-carbon",
+   "ms": 22822,
+   "costUsd": 0.104112,
+   "core": {
+    "hash": "e58df725e85569b302e8c76a317663f77901481438fa120299eca185b9299f31",
+    "readsPacks": false,
+    "filesRead": []
+   },
+   "cited": [],
+   "failures": []
+  },
+  {
+   "id": "claude-sonnet",
+   "vendor": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "ms": 11478,
+   "costUsd": 0.101175,
+   "core": {
+    "hash": "e58df725e85569b302e8c76a317663f77901481438fa120299eca185b9299f31",
+    "readsPacks": true,
+    "filesRead": [
+     "website-guide/anti-patterns-2.md",
+     "website-guide/anti-patterns.md",
+     "website-guide/minimum-bar.md"
+    ]
+   },
+   "cited": [],
+   "failures": []
+  },
+  {
+   "id": "claude-sonnet-web",
+   "vendor": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "ms": 11877,
+   "costUsd": 0.10328,
+   "core": {
+    "hash": "",
+    "readsPacks": true,
+    "filesRead": [
+     "website-guide/anti-patterns-2.md",
+     "website-guide/anti-patterns.md",
+     "website-guide/minimum-bar.md"
+    ]
+   },
+   "cited": [],
+   "failures": [
+    {
+     "phase": "brainstorm",
+     "why": "the answer is not the asked shape: attractive Too big: expected string to have <=400 characters"
+    }
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "member": "gemini-creative-director",
+   "sector": "UAE business owners and insurance brokers distrust vague agency retainers and fear smart software publishing unchecked work. They want immediate commercial clarity: fixed AED prices upfront, real software screens instead of hype, the Dubai DET trade licence line on the page, and guaranteed control where they approve every piece—in native English and Arabic.",
+   "attractive": "Cast the eight UAE sector systems as a lit 3D architectural monolith in #10151C ink and #F4F6F8 paper—banishing SaaS cards, pills, and browser frames. Spatial scroll guides the camera into two active chambers projecting real MubinFlow - Marketing and MubinFlow - Insurance Brokers screens, beside six sealed vaults naming the coming-soon sectors.",
+   "extraValue": "A tactile WebGL approval-gate interaction letting buyers physically test 'You approve every piece' on real example screens right on the canvas. Pair this with a spatial, card-free AED package selector for MubinFlow - Marketing that hands chosen fixed prices straight into sign-up, plus mirrored right-to-left 3D camera choreography for Arabic."
+  },
+  {
+   "member": "claude-sonnet",
+   "sector": "UAE business owners and insurance brokers want proof of capability fast: real product screens, fixed AED prices, and a clear answer to 'will automated work go out without my say?' They read on phones, in English and Arabic. They want one clear way in: sign up, or book a demo. Plain facts beat boasts (C3, C4, minimum-bar 10-11).",
+   "attractive": "A lit, scroll-driven 3D scene of one flow, a brief becoming an approved piece, with a still fallback and text in first paint (I5, T5, M5). Big editorial type in ink 10151C and F4F6F8, never pure black or white (S7). Real Marketing and Insurance Brokers screens. Six coming-soon names, nothing more. Designed right-to-left Arabic (C6, 19).",
+   "extraValue": "A 'You approve every piece' interaction: the visitor drags a draft through approval. Also a fixed-price explainer with no VAT line, a countable enquiry and sign-up event list, a UAE-only bilingual terms and privacy draft, and screen retakes with 'Example' kept visible. No invented proof or result promises."
+  }
+ ],
+ "drafts": [],
+ "dropped": [],
+ "reviews": [],
+ "picks": [],
+ "elapsedMs": 22825,
+ "targetMs": 120000,
+ "limitMs": 300000,
+ "withinTarget": true,
+ "phaseMs": {
+  "brainstorm": 22822,
+  "draft": 0,
+  "review": 0,
+  "bench": 0
+ },
+ "costUsd": 0.308567
+}

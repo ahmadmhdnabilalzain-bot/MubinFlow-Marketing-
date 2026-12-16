@@ -42,7 +42,7 @@ type Work = { notes: MarketingCouncilNote[];
   bench?: MarketingCouncilBench };
 
 /** Models that are a cheap seat: not allowed on a client job (LEDGER 4db). */
-const CHEAP = /haiku|flash|lite|mini|nano/i;
+const CHEAP = /haiku|flash|[-_]lite|[-_]mini\b|nano/i;
 const CLIENT_JOB = /^C-\d{4}-J\d{3}$/;
 
 class Refused extends Error {}
