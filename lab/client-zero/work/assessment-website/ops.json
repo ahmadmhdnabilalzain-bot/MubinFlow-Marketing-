@@ -1,0 +1,321 @@
+[
+ {
+  "op": "start",
+  "artifact": "assessment-website",
+  "kind": "make",
+  "role": "web-developer",
+  "round": 1,
+  "orderFileVersion": 2
+ },
+ {
+  "op": "save",
+  "maker": "web-developer",
+  "file": "lab/client-zero/work/assessment-website/v1.json"
+ },
+ {
+  "op": "closestep",
+  "artifact": "assessment-website",
+  "kind": "make",
+  "role": "web-developer",
+  "round": 1,
+  "verdict": "approved"
+ },
+ {
+  "op": "start",
+  "artifact": "assessment-website",
+  "kind": "make",
+  "role": "web-developer",
+  "round": 2,
+  "orderFileVersion": 2
+ },
+ {
+  "op": "save",
+  "maker": "web-developer",
+  "file": "lab/client-zero/work/assessment-website/signed.json"
+ },
+ {
+  "op": "closestep",
+  "artifact": "assessment-website",
+  "kind": "make",
+  "role": "web-developer",
+  "round": 2,
+  "verdict": "approved"
+ },
+ {
+  "op": "start",
+  "artifact": "assessment-website",
+  "kind": "review",
+  "role": "operations-manager",
+  "round": 1,
+  "orderFileVersion": 2
+ },
+ {
+  "op": "point",
+  "artifact": "assessment-website",
+  "kind": "review",
+  "role": "operations-manager",
+  "round": 1,
+  "id": "P1",
+  "text": "O2 and topThree advise releasing site-v2 once fixed, but HANDOVER records the owner's verdict on site-v2 as 3 out of 10 and LEDGER 4it says build fresh, not patch. The advice would send the brief the wrong way. Cite both; make site-v2 source only.",
+  "rule": "Fact and basis: HANDOVER.md line 39 (owner verdict 3/10); LEDGER.md 4it, 4ih (fresh build of the family page)",
+  "pkind": "blocking",
+  "section": "opportunities O2; topThree",
+  "raisedBy": "operations-manager",
+  "pround": 1
+ },
+ {
+  "op": "point",
+  "artifact": "assessment-website",
+  "kind": "review",
+  "role": "operations-manager",
+  "round": 1,
+  "id": "P2",
+  "text": "F7 is graded observed yet says nothing measures the form and the goal has no count today. Only the page source was read; server-side or Cloudflare counts, mailbox records and tags behind a login are not checked. State it as inferred, with the rule.",
+  "rule": "signoff-assessment-website.md item 6: tag, form and consent behaviour at most inferred, with the rule",
+  "pkind": "blocking",
+  "section": "findings F7",
+  "raisedBy": "operations-manager",
+  "pround": 1
+ },
+ {
+  "op": "point",
+  "artifact": "assessment-website",
+  "kind": "review",
+  "role": "operations-manager",
+  "round": 1,
+  "id": "P3",
+  "text": "O1 asks which site mubinflow.ae should carry, but LEDGER 4ih and 4ii already decide: the family page, no HR product. The open fact is why the live page is stale and what is deployed. Reword so the account manager does not re-ask the owner.",
+  "rule": "LEDGER.md 4ih, 4ii; owner rule: decide by best practice, do not re-ask (4ik)",
+  "pkind": "note",
+  "section": "opportunities O1; openItems 1",
+  "raisedBy": "operations-manager",
+  "pround": 1
+ },
+ {
+  "op": "point",
+  "artifact": "assessment-website",
+  "kind": "review",
+  "role": "operations-manager",
+  "round": 1,
+  "id": "P4",
+  "text": "F5 calls the page fast, but the view is not named: the bar check gave LCP 930 ms and CLS 0.007 without saying desktop or phone. Name the view and tool beside each time and drop the word fast.",
+  "rule": "signoff-assessment-website.md item 5: times are one lab look, with the view; bar-en.txt",
+  "pkind": "note",
+  "section": "findings F5",
+  "raisedBy": "operations-manager",
+  "pround": 1
+ },
+ {
+  "op": "point",
+  "artifact": "assessment-website",
+  "kind": "review",
+  "role": "operations-manager",
+  "round": 1,
+  "id": "P5",
+  "text": "The live page itself uses the word AI (home-render line 481, calls no AI model) and its meta says fitted to UAE rules. The doNot and openItems name only site-v2. Pass both to the copywriter and seo-specialist.",
+  "rule": "LEDGER.md 4kl (smart, not AI); order file rules; home-render.md line 481; home.html meta",
+  "pkind": "note",
+  "section": "findings F6; doNot",
+  "raisedBy": "operations-manager",
+  "pround": 1
+ },
+ {
+  "op": "point",
+  "artifact": "assessment-website",
+  "kind": "review",
+  "role": "operations-manager",
+  "round": 1,
+  "id": "P6",
+  "text": "Coverage reads about 0 of 1 with no reason, and F3 lists internal links only, leaving out 12 outward links to uaelegislation.gov.ae. Say why About was not read (it leaves the site) and that no service pages exist.",
+  "rule": "signoff-assessment-website.md items 2 and 14; home.html link list",
+  "pkind": "note",
+  "section": "coverage; findings F3",
+  "raisedBy": "operations-manager",
+  "pround": 1
+ },
+ {
+  "op": "review",
+  "artifact": "assessment-website",
+  "version": 1,
+  "reviewer": "operations-manager",
+  "verdict": "changes-asked",
+  "summary": "Eight findings re-read against captures, live headers, LEDGER and HANDOVER: the headline gap (HR system vs two live products), 404s, LCP/CLS, AI lines, placeholders, legal pages, 933,730.94 screen and CSP all hold. Two blocking points: O2 advises releasing site-v2 against the owner's 3/10 verdict and 4it; F7 asserts no measurement beyond what was checked. Not signed; fix and resubmit."
+ },
+ {
+  "op": "start",
+  "artifact": "assessment-website",
+  "kind": "review",
+  "role": "operations-manager",
+  "round": 2,
+  "orderFileVersion": 2
+ },
+ {
+  "op": "review",
+  "artifact": "assessment-website",
+  "version": 2,
+  "reviewer": "operations-manager",
+  "verdict": "approved",
+  "summary": "All six round 1 points re-checked against v2.json and the captures, not the answers: two blocking points (O2 release of site-v2, F7 measurement claim) and four notes are fixed. No new fault of fact or rule. Headline gap and top three now rest on the owner's decisions. Accepted and signed off."
+ },
+ {
+  "op": "answer",
+  "artifact": "assessment-website",
+  "kind": "review",
+  "role": "operations-manager",
+  "round": 1,
+  "maker": "web-developer",
+  "id": "P1",
+  "answer": "Done. Checked HANDOVER line 39 (3 out of 10) and LEDGER 4it, 4ih. O2 now briefs a fresh build and says do not patch or release site-v2; F2 cites both and calls site-v2 source only; topThree O2 follows."
+ },
+ {
+  "op": "close",
+  "artifact": "assessment-website",
+  "kind": "review",
+  "role": "operations-manager",
+  "round": 1,
+  "by": "operations-manager",
+  "id": "P1",
+  "how": "fixed"
+ },
+ {
+  "op": "answer",
+  "artifact": "assessment-website",
+  "kind": "review",
+  "role": "operations-manager",
+  "round": 1,
+  "maker": "web-developer",
+  "id": "P2",
+  "answer": "Done. Checked: only page source and headers were read. F7 is now inferred, with the rule stated; counts behind a login (server, Cloudflare, mailbox) are named as unchecked."
+ },
+ {
+  "op": "close",
+  "artifact": "assessment-website",
+  "kind": "review",
+  "role": "operations-manager",
+  "round": 1,
+  "by": "operations-manager",
+  "id": "P2",
+  "how": "fixed"
+ },
+ {
+  "op": "answer",
+  "artifact": "assessment-website",
+  "kind": "review",
+  "role": "operations-manager",
+  "round": 1,
+  "maker": "web-developer",
+  "id": "P3",
+  "answer": "Done. 4ih and 4ii decide the family page and no HR product. O1 and open item 1 now ask why the live page is stale and what is deployed, not which site; owner not re-asked."
+ },
+ {
+  "op": "close",
+  "artifact": "assessment-website",
+  "kind": "review",
+  "role": "operations-manager",
+  "round": 1,
+  "by": "operations-manager",
+  "id": "P3",
+  "how": "fixed"
+ },
+ {
+  "op": "answer",
+  "artifact": "assessment-website",
+  "kind": "review",
+  "role": "operations-manager",
+  "round": 1,
+  "maker": "web-developer",
+  "id": "P4",
+  "answer": "Done. The tool ran an unthrottled desktop 1440 px pass (run.mjs extrasWidth). F5 names the view and tool beside each time, says no phone time was read, and drops the word fast."
+ },
+ {
+  "op": "close",
+  "artifact": "assessment-website",
+  "kind": "review",
+  "role": "operations-manager",
+  "round": 1,
+  "by": "operations-manager",
+  "id": "P4",
+  "how": "fixed"
+ },
+ {
+  "op": "answer",
+  "artifact": "assessment-website",
+  "kind": "review",
+  "role": "operations-manager",
+  "round": 1,
+  "maker": "web-developer",
+  "id": "P5",
+  "answer": "Done. Confirmed home-render line 481 and the meta line. F6, doNot and two new open items pass both to the copywriter and seo-specialist; site-v2 AI lines kept as a separate item."
+ },
+ {
+  "op": "close",
+  "artifact": "assessment-website",
+  "kind": "review",
+  "role": "operations-manager",
+  "round": 1,
+  "by": "operations-manager",
+  "id": "P5",
+  "how": "fixed"
+ },
+ {
+  "op": "answer",
+  "artifact": "assessment-website",
+  "kind": "review",
+  "role": "operations-manager",
+  "round": 1,
+  "maker": "web-developer",
+  "id": "P6",
+  "answer": "Done. F3 now lists the 12 uaelegislation.gov.ae links, 5 social profiles and the About link. A new not-assessed row says About leaves the site and the site has no service pages."
+ },
+ {
+  "op": "close",
+  "artifact": "assessment-website",
+  "kind": "review",
+  "role": "operations-manager",
+  "round": 1,
+  "by": "operations-manager",
+  "id": "P6",
+  "how": "fixed"
+ },
+ {
+  "op": "closestep",
+  "artifact": "assessment-website",
+  "kind": "review",
+  "role": "operations-manager",
+  "round": 1,
+  "by": "operations-manager",
+  "verdict": "changes-asked"
+ },
+ {
+  "op": "closestep",
+  "artifact": "assessment-website",
+  "kind": "review",
+  "role": "operations-manager",
+  "round": 2,
+  "by": "operations-manager",
+  "verdict": "approved"
+ },
+ {
+  "op": "start",
+  "artifact": "assessment-website",
+  "kind": "sign-off",
+  "role": "operations-manager",
+  "round": 2,
+  "orderFileVersion": 2
+ },
+ {
+  "op": "closestep",
+  "artifact": "assessment-website",
+  "kind": "sign-off",
+  "role": "operations-manager",
+  "round": 2,
+  "verdict": "approved"
+ },
+ {
+  "op": "log",
+  "kind": "sign-off",
+  "by": "operations-manager",
+  "step": "assessment-website",
+  "what": "operations-manager signed off assessment-website v2"
+ }
+]

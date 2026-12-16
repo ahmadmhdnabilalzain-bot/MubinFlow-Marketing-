@@ -1,0 +1,53 @@
+{
+ "role": "operations-manager",
+ "artifact": "assessment-website",
+ "version": 1,
+ "round": 1,
+ "verdict": "change",
+ "points": [
+  {
+   "id": "P1",
+   "text": "O2 and topThree advise releasing site-v2 once fixed, but HANDOVER records the owner's verdict on site-v2 as 3 out of 10 and LEDGER 4it says build fresh, not patch. The advice would send the brief the wrong way. Cite both; make site-v2 source only.",
+   "rule": "Fact and basis: HANDOVER.md line 39 (owner verdict 3/10); LEDGER.md 4it, 4ih (fresh build of the family page)",
+   "kind": "blocking",
+   "section": "opportunities O2; topThree"
+  },
+  {
+   "id": "P2",
+   "text": "F7 is graded observed yet says nothing measures the form and the goal has no count today. Only the page source was read; server-side or Cloudflare counts, mailbox records and tags behind a login are not checked. State it as inferred, with the rule.",
+   "rule": "signoff-assessment-website.md item 6: tag, form and consent behaviour at most inferred, with the rule",
+   "kind": "blocking",
+   "section": "findings F7"
+  },
+  {
+   "id": "P3",
+   "text": "O1 asks which site mubinflow.ae should carry, but LEDGER 4ih and 4ii already decide: the family page, no HR product. The open fact is why the live page is stale and what is deployed. Reword so the account manager does not re-ask the owner.",
+   "rule": "LEDGER.md 4ih, 4ii; owner rule: decide by best practice, do not re-ask (4ik)",
+   "kind": "note",
+   "section": "opportunities O1; openItems 1"
+  },
+  {
+   "id": "P4",
+   "text": "F5 calls the page fast, but the view is not named: the bar check gave LCP 930 ms and CLS 0.007 without saying desktop or phone. Name the view and tool beside each time and drop the word fast.",
+   "rule": "signoff-assessment-website.md item 5: times are one lab look, with the view; bar-en.txt",
+   "kind": "note",
+   "section": "findings F5"
+  },
+  {
+   "id": "P5",
+   "text": "The live page itself uses the word AI (home-render line 481, calls no AI model) and its meta says fitted to UAE rules. The doNot and openItems name only site-v2. Pass both to the copywriter and seo-specialist.",
+   "rule": "LEDGER.md 4kl (smart, not AI); order file rules; home-render.md line 481; home.html meta",
+   "kind": "note",
+   "section": "findings F6; doNot"
+  },
+  {
+   "id": "P6",
+   "text": "Coverage reads about 0 of 1 with no reason, and F3 lists internal links only, leaving out 12 outward links to uaelegislation.gov.ae. Say why About was not read (it leaves the site) and that no service pages exist.",
+   "rule": "signoff-assessment-website.md items 2 and 14; home.html link list",
+   "kind": "note",
+   "section": "coverage; findings F3"
+  }
+ ],
+ "signedOff": false,
+ "summary": "Eight findings re-read against captures, live headers, LEDGER and HANDOVER: the headline gap (HR system vs two live products), 404s, LCP/CLS, AI lines, placeholders, legal pages, 933,730.94 screen and CSP all hold. Two blocking points: O2 advises releasing site-v2 against the owner's 3/10 verdict and 4it; F7 asserts no measurement beyond what was checked. Not signed; fix and resubmit."
+}

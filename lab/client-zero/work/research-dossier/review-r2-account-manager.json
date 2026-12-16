@@ -1,0 +1,52 @@
+{
+ "role": "account-manager",
+ "artifact": "research-dossier",
+ "version": 2,
+ "round": 2,
+ "verdict": "agree",
+ "closes": [
+  {
+   "id": "P1",
+   "how": "fixed",
+   "reason": "Contents, 16 and 24 pieces, 312.50 and 333.33 a piece, match LEDGER 4hi; rival per-piece figures match the pages I read; map and finding now say upper price per piece."
+  },
+  {
+   "id": "P2",
+   "how": "fixed",
+   "reason": "differ now has one entry per alternative with wins, concessions and untested claims, including freelancer, Buffer, agencies and broker software."
+  },
+  {
+   "id": "P3",
+   "how": "fixed",
+   "reason": "Re-computed from the monthly data: Leads 348 to 318 flat, Si3 110 to 73 down, GCC down, Digital Arab up; basis and totals are stated."
+  },
+  {
+   "id": "P4",
+   "how": "fixed",
+   "reason": "Competition, CPC and bids are in each term; the ones I spot-checked match the provider data."
+  },
+  {
+   "id": "P5",
+   "how": "answered",
+   "reason": "I could not reproduce 110 for the z spelling on my own re-check (no figure; geo seo 90 matches the range). The advice is now softened to a clarity gain, not traffic, so no basis problem remains."
+  },
+  {
+   "id": "P6",
+   "how": "fixed",
+   "reason": "No better-term claim is made; MubinFlow's term and cancellation are not known and the owner is asked."
+  },
+  {
+   "id": "P7",
+   "how": "fixed",
+   "reason": "Index order is stated as January to December and the November spike is labelled a single month."
+  },
+  {
+   "id": "P8",
+   "how": "fixed",
+   "reason": "Licence is marked stated by owner, unchecked, footer text only; proofs are labelled."
+  }
+ ],
+ "points": [],
+ "signedOff": true,
+ "summary": "All eight points closed (seven fixed, one answered). Per-piece prices, per-alternative differences, share-of-search directions and the keyword paid data checked against the pages and the provider data. v2 validates. No new blocking point. Signed off."
+}

@@ -1,0 +1,399 @@
+{
+ "envelope": {
+  "artifact": "assessment-website",
+  "client": "mubinflow-9491a4",
+  "version": 1,
+  "date": "2026-12-16",
+  "author": "web-developer",
+  "status": "in-review",
+  "builtFrom": [
+   {
+    "artifact": "client-brief",
+    "version": 2
+   }
+  ],
+  "reviews": [],
+  "openItems": [
+   {
+    "item": "Confirm which site mubinflow.ae should show: it serves the earlier HR, payroll and finance page, not site-v2. Is that system a QuotesDone product? LEDGER 4ii says there is no HR or payroll product",
+    "owner": "client",
+    "due": "2026-12-18"
+   },
+   {
+    "item": "Give read access to analytics, Search Console and Cloudflare Pages so field speed, baseline and the live commit can be read (brief questions 9 and 31)",
+    "owner": "client",
+    "due": "2026-12-21"
+   },
+   {
+    "item": "Replace the word AI in site-v2 en.js line 84 and source.js lines 28 to 30 (LEDGER 4kl)",
+    "owner": "copywriter",
+    "due": "2026-12-18"
+   },
+   {
+    "item": "Decide events, consent wording and the content-security header before any tag is added",
+    "owner": "marketing-analyst",
+    "due": "2026-12-21"
+   },
+   {
+    "item": "Write terms and privacy pages for the two live products; the live ones describe the HR system",
+    "owner": "client"
+   }
+  ],
+  "handOff": [
+   {
+    "to": "account-manager",
+    "next": "Take F1 to F3 into the recommendation: the live site and the signed brief disagree on what MubinFlow is. The owner decides what the public sees.",
+    "by": "2026-12-18"
+   },
+   {
+    "to": "marketing-strategist",
+    "next": "Read F1, F3 and F4 into the strategy: the site names neither live product and shows no Marketing or Insurance Brokers screen.",
+    "by": "2026-12-18"
+   }
+  ]
+ },
+ "body": {
+  "looked": [
+   {
+    "what": "Home page, English, desktop 1440 px, first screen and full page",
+    "where": "https://mubinflow.ae/ ; /tmp/claude-0/s/275922249509/scratchpad/site-capture/en/desktop-first.png, desktop-full.png, sections/desktop-01 to 14",
+    "how": "seen",
+    "when": "2026-12-16 17:30 UTC"
+   },
+   {
+    "what": "Home page, English, phone 390 px, first screen and full page",
+    "where": "https://mubinflow.ae/ ; /tmp/claude-0/s/275922249509/scratchpad/site-capture/en/phone-first.png, phone-full.png, sections/phone-01 to 18",
+    "how": "seen",
+    "when": "2026-12-16 17:30 UTC"
+   },
+   {
+    "what": "Contact form band (the page that earns), phone then desktop",
+    "where": "https://mubinflow.ae/#contact ; /tmp/claude-0/s/275922249509/scratchpad/site-capture/en/sections/phone-17-band.png and desktop-13-band.png",
+    "how": "seen",
+    "when": "2026-12-16 17:30 UTC"
+   },
+   {
+    "what": "Home page, Arabic, desktop and phone",
+    "where": "https://mubinflow.ae/ar/ ; /tmp/claude-0/s/275922249509/scratchpad/site-capture/ar/desktop-first.png, phone-first.png, desktop-full.png, phone-full.png",
+    "how": "seen",
+    "when": "2026-12-16 17:35 UTC"
+   },
+   {
+    "what": "Home page text after rendering (all modules, FAQ, UAE section)",
+    "where": "https://mubinflow.ae/ (web.mjs read --render) ; /tmp/claude-0/s/275922249509/scratchpad/site-capture/home-render.md, 950 lines",
+    "how": "read",
+    "when": "2026-12-16 17:28 UTC"
+   },
+   {
+    "what": "Raw home HTML: head, meta, links, scripts, form, JSON-LD, footer",
+    "where": "https://mubinflow.ae/ (raw HTML) ; /tmp/claude-0/s/275922249509/scratchpad/site-capture/home.html, 105,873 bytes, and en/manifest.json, aria.yaml",
+    "how": "read",
+    "when": "2026-12-16 17:28 UTC"
+   },
+   {
+    "what": "Site map of the live domain",
+    "where": "https://mubinflow.ae/ (web.mjs map) ; /tmp/claude-0/s/275922249509/scratchpad/site-capture/map.txt, 6 addresses",
+    "how": "read",
+    "when": "2026-12-16 17:28 UTC"
+   },
+   {
+    "what": "Robots file and sitemap",
+    "where": "https://mubinflow.ae/robots.txt and /sitemap.xml",
+    "how": "read",
+    "when": "2026-12-16 17:28 UTC"
+   },
+   {
+    "what": "Response headers, redirects from www and http, three guessed addresses",
+    "where": "https://mubinflow.ae/ (headers); www and http give 301; /marketing/, /contact/, /about/ give 404",
+    "how": "read",
+    "when": "2026-12-16 17:28 UTC"
+   },
+   {
+    "what": "Privacy notice and Terms of use, English and Arabic",
+    "where": "https://mubinflow.ae/privacy/ , /terms/ , /ar/privacy/ , /ar/terms/ ; files in /tmp/claude-0/s/275922249509/scratchpad/site-capture/, all status 200",
+    "how": "read",
+    "when": "2026-12-16 17:40 UTC"
+   },
+   {
+    "what": "Minimum-bar check, English: LCP 930 ms, CLS 0.007, voids, states",
+    "where": "https://mubinflow.ae/ (site-bar-check --lang en) ; /tmp/claude-0/s/275922249509/scratchpad/site-capture/bar-en.txt",
+    "how": "measured",
+    "when": "2026-12-16 17:45 UTC, one lab look"
+   },
+   {
+    "what": "Minimum-bar check, Arabic: LCP 1240 ms, CLS 0.003, Arabic fonts",
+    "where": "https://mubinflow.ae/ar/ (site-bar-check --lang ar) ; /tmp/claude-0/s/275922249509/scratchpad/site-capture/bar-ar.txt",
+    "how": "measured",
+    "when": "2026-12-16 17:48 UTC, one lab look"
+   },
+   {
+    "what": "Built site-v2 source: en.js, source.js, products.js, DECISIONS.md, HANDOVER (not built)",
+    "where": "intake",
+    "how": "given",
+    "when": "2026-12-16"
+   },
+   {
+    "what": "Signed client brief v2, its open questions and the order file",
+    "where": "intake",
+    "how": "given",
+    "when": "2026-12-16"
+   },
+   {
+    "what": "Product screen inventory, 25 screens, example data",
+    "where": "intake",
+    "how": "given",
+    "when": "2026-12-16"
+   }
+  ],
+  "findings": [
+   {
+    "id": "F1",
+    "finding": "The live site sells a different product from the one the brief describes: it says MubinFlow is one HR, payroll, finance, sales and supply system for a whole company, and never names Marketing or Insurance Brokers. LEDGER 4ii says there is no HR or payroll product.",
+    "evidence": "Home look desktop and phone (en/desktop-first.png, phone-first.png): H1 and lede; home-render.md has 0 mentions of insurance or Marketing and 23 modules. Brief signed.json business: two live products, six coming. Gap: what it says is not what the product does.",
+    "restsOn": "Home page, English, desktop 1440 px, first screen and full page",
+    "grade": "observed",
+    "weight": "high"
+   },
+   {
+    "id": "F2",
+    "finding": "The order file calls site-v2 the live site, but what mubinflow.ae serves is the earlier Astro page: no pinned tour, no Marketing or Insurance card, /marketing/ and /contact/ answer 404. site-v2 is built in the repo and is not seen deployed. Its own faults: the word AI in copy, two placeholder pages, English screens on the Arabic page.",
+    "evidence": "Live: curl 404 on /marketing/, /contact/, /about/; map.txt lists 6 addresses. site-v2: en.js line 84 and source.js lines 28 to 30 use AI; products.js lines 22 to 23 mark /marketing/ a placeholder; HANDOVER 14 Dec 23:55 lists the Arabic screens. The live commit is not known.",
+    "restsOn": "Response headers, redirects from www and http, three guessed addresses",
+    "grade": "observed",
+    "weight": "high"
+   },
+   {
+    "id": "F3",
+    "finding": "A visitor has one action, Book a demo, which opens a contact form. No link reaches Marketing sign-up, the app or an Insurance Brokers page, so neither live product can be started or bought from the site, and no price shows.",
+    "evidence": "Link list of home.html: internal links are anchors, /ar/, /privacy/, /terms/ only; subject choices are Book a demo, Privacy request, Something else (en/sections/desktop-13-band.png). FAQ says each system is scoped per client, so there is no price list. Brief sells fixed AED prices through sign-up (signed.json offerAndSalesProcess).",
+    "restsOn": "Contact form band (the page that earns), phone then desktop",
+    "grade": "observed",
+    "weight": "high"
+   },
+   {
+    "id": "F4",
+    "finding": "The screens shown are a payroll, hiring and books system with fictional data, honestly captioned, but none is a Marketing or Insurance Brokers screen. The real Marketing screens (approve with one touch, price lines in AED, change request) are not on the page. Inventory flags caveats to fix before use.",
+    "evidence": "11 product images in home.html, all /product/*-en-1280.webp, for example Today with AED 933,730.94 net pay; caption 'A real screen of MubinFlow'. Inventory sections 3 and 6 rank client-waiting, checkout-order, client-piece-returned; retakes needed for invoice numbers and floating tab bar.",
+    "restsOn": "Raw home HTML: head, meta, links, scripts, form, JSON-LD, footer",
+    "grade": "observed",
+    "weight": "high"
+   },
+   {
+    "id": "F5",
+    "finding": "In one lab look the page loads fast and holds still, and the phone has no sideways scroll. Two bar checks fail: a void of 33.9 per cent of the height against a 33.3 limit in English, and the logo link shows no hover state. The page is long: 12,195 px on a phone for 23 modules.",
+    "evidence": "bar-en.txt: LCP 930 ms, CLS 0.007, 47 stops no overflow, voids FAIL, states FAIL; bar-ar.txt: LCP 1240 ms, CLS 0.003. Hero image 33,872 bytes (avif); font 37,956 bytes; scripts under 1.1 KB each. One lab look, not field speed. Skip link and one h1 are present; 39 controls are reachable at their centre point; no keyboard or screen reader walk was run.",
+    "restsOn": "Minimum-bar check, English: LCP 930 ms, CLS 0.007, voids, states",
+    "grade": "observed",
+    "weight": "medium"
+   },
+   {
+    "id": "F6",
+    "finding": "Arabic is a full page with right-to-left layout, Arabic screens and a sitemap pair with hreflang; search basics are in place (title, description, canonical, Open Graph, FAQ markup). All of it describes the HR system, so it would point searchers to the wrong product. One Arabic check fails: a code-field label set in a monospace font.",
+    "evidence": "ar.html: lang ar, dir rtl, home-ar-1280.webp screens, hreflang pairs; sitemap.xml has 6 addresses with alternates; robots allows all; one JSON-LD block, FAQPage only, no Organization data. bar-ar.txt: 'arabic' FAIL, DejaVu Sans Mono and IBM Plex Mono. The Arabic spelling of MubinFlow stays Latin (open question 26).",
+    "restsOn": "Home page, Arabic, desktop and phone",
+    "grade": "observed",
+    "weight": "medium"
+   },
+   {
+    "id": "F7",
+    "finding": "The contact form is built with care (labels, error messages, a honeypot, an explicit consent tick naming transfer outside the UAE) but nothing measures it: no analytics, ad or tag script loads, and the content-security header would block one. The brief's goal of requests and sign-ups has no count today.",
+    "evidence": "home.html: form action /api/contact, no third-party script, 3 module scripts of the site itself; header content-security-policy default-src 'none', script-src 'self'; privacy notice: no cookies, nothing loaded from other companies; band reads 'No cookies, no trackers'. Brief conversionEvents none. Delivery, spam and reply time were not tested: the form was never filled.",
+    "restsOn": "Raw home HTML: head, meta, links, scripts, form, JSON-LD, footer",
+    "grade": "observed",
+    "weight": "high"
+   },
+   {
+    "id": "F8",
+    "finding": "Terms and Privacy exist in both languages, but they describe the HR system (fitted per client, payslips, salary file) and a sole establishment; the legal name, zone and address are not known. Proof is thin: a licence number in the footer, no clients, reviews, people or address. The About link leaves for quotesdone-technologies.com.",
+    "evidence": "terms.html: 'MubinFlow is delivered fitted to each client', 'payslip, salary file'; privacy.html dated 4 Dec 2026; footer licence 1633275; brief open questions 1 to 3, 27, 28 not known. Terms state the site is not a certification and WCAG 2.2 AA is an aim. No claim of compliance was found.",
+    "restsOn": "Privacy notice and Terms of use, English and Arabic",
+    "grade": "observed",
+    "weight": "medium"
+   }
+  ],
+  "opportunities": [
+   {
+    "id": "O1",
+    "action": "Ask the owner which site mubinflow.ae should carry and whether the HR, payroll and finance system is a QuotesDone product; until answered, change nothing on the live page.",
+    "because": [
+     "F1",
+     "F2"
+    ],
+    "effect": "One agreed statement of what MubinFlow is, so every later page says the same thing.",
+    "effort": "small",
+    "needs": "The owner's answer; the lead takes it (open items 1)",
+    "canStart": "needs-client"
+   },
+   {
+    "id": "O2",
+    "action": "Release the site-v2 family page in place of the live page once its faults are fixed: smart wording, real Marketing and Insurance Brokers screens, built /marketing/ and /contact/ pages, Arabic screens in Arabic.",
+    "because": [
+     "F1",
+     "F2",
+     "F4"
+    ],
+    "effect": "A visitor sees the two live products and the six coming ones, not an HR system.",
+    "effort": "medium",
+    "needs": "Signed website-brief, copy fixes, the owner's release, Cloudflare Pages access",
+    "canStart": "after-connection"
+   },
+   {
+    "id": "O3",
+    "action": "Give each live product a way in: a Marketing start link to the app and an Insurance Brokers demo link, with fixed AED prices shown only where the brief allows.",
+    "because": [
+     "F3"
+    ],
+    "effect": "A visitor can start Marketing without writing a message first.",
+    "effort": "medium",
+    "needs": "The public sign-up address and price display decision (not known; owner)",
+    "canStart": "needs-client"
+   },
+   {
+    "id": "O4",
+    "action": "Prepare the retakes named in the inventory: viewport shots of waiting, order lines and the returned piece, with the invoice number cropped and Example kept visible.",
+    "because": [
+     "F4"
+    ],
+    "effect": "Real screens of the two live products are ready for the creative director to choose from.",
+    "effort": "small",
+    "needs": "Nothing from the client; the product app in this repo",
+    "canStart": "now"
+   },
+   {
+    "id": "O5",
+    "action": "Count the goal: write the event list (form sent, sign-up started and finished), the consent wording, the header change and the privacy text change, then ask for release.",
+    "because": [
+     "F7",
+     "F6"
+    ],
+    "effect": "Requests and sign-ups become countable, so the day-90 goal can be read.",
+    "effort": "medium",
+    "needs": "Analytics and tag access, the owner's consent and privacy decision (questions 9, 31)",
+    "canStart": "after-connection"
+   },
+   {
+    "id": "O6",
+    "action": "Write terms and privacy for Marketing and Insurance Brokers, in both languages, with no compliance claim.",
+    "because": [
+     "F8"
+    ],
+    "effect": "The legal pages match what is sold.",
+    "effort": "medium",
+    "needs": "Legal name, zone and address from the owner (questions 1 to 3)",
+    "canStart": "needs-client"
+   }
+  ],
+  "notAssessed": [
+   {
+    "what": "Field speed and what real visitors had",
+    "why": "No access to Search Console or analytics; one lab look is one sample.",
+    "wouldLetItBe": "Read access to Search Console and analytics (question 9).",
+    "area": "speed",
+    "unlockedBy": [
+     "client-export",
+     "official-api"
+    ],
+    "whoCanGive": "The owner of MubinFlow"
+   },
+   {
+    "what": "Whether the form delivers, how spam is handled and how fast it is answered",
+    "why": "The form was read, never filled.",
+    "wouldLetItBe": "The company mailbox record of past requests, or the owner's own test send.",
+    "area": "forms",
+    "unlockedBy": [
+     "client-export"
+    ],
+    "whoCanGive": "The owner of MubinFlow (questions 23 to 25)"
+   },
+   {
+    "what": "Who holds the domain, the Cloudflare account, DNS, backups and the live commit",
+    "why": "Only the headers show Cloudflare; owners are never guessed.",
+    "wouldLetItBe": "The owner states the registrar and account holder and grants read access.",
+    "area": "keys",
+    "unlockedBy": [
+     "own-connection",
+     "client-screenshot"
+    ],
+    "whoCanGive": "The owner of MubinFlow"
+   },
+   {
+    "what": "site-v2 as a built page: speed, WebGL tour, phone trace, Arabic gate",
+    "why": "It was read as source only; no install and build was run here.",
+    "wouldLetItBe": "A build and a preview address, then the bar check on it.",
+    "area": "site-v2",
+    "unlockedBy": [
+     "own-connection"
+    ],
+    "whoCanGive": "web-developer after the owner's go-ahead"
+   },
+   {
+    "what": "Screen reader and keyboard walk of the whole page",
+    "why": "Not run; the terms page says no screen-reader audit has been done.",
+    "wouldLetItBe": "A reviewed run of the page with a screen reader.",
+    "area": "accessibility",
+    "unlockedBy": [
+     "own-connection"
+    ],
+    "whoCanGive": "quality-reviewer"
+   },
+   {
+    "what": "Words, design and ranking of the live page",
+    "why": "Belong to the copy, design and search makers; named, not argued here.",
+    "wouldLetItBe": "Their own assessments.",
+    "area": "other makers",
+    "unlockedBy": [
+     "own-connection"
+    ],
+    "whoCanGive": "copywriter, creative-director, seo-specialist"
+   }
+  ],
+  "doNot": [
+   {
+    "what": "Do not patch or restyle the live HR page before the owner answers O1.",
+    "why": "It sells a system the brief says does not exist; polish would spend effort on the wrong message."
+   },
+   {
+    "what": "Do not add analytics, ad tags or loosen the content-security header yet.",
+    "why": "The privacy notice says nothing from other companies loads; a tag needs consent wording, the notice and a release first."
+   },
+   {
+    "what": "Do not use the payment page, operator, empty-state or placeholder screens, or show example data as client results.",
+    "why": "The inventory lists them; they show test stand-ins, internal costs or an unfinished product."
+   },
+   {
+    "what": "Do not write the word AI in any site wording; say smart.",
+    "why": "LEDGER 4kl; site-v2 still has it in two places."
+   },
+   {
+    "what": "Do not state the lab load times as the site's speed.",
+    "why": "They are one lab look; field data needs access."
+   },
+   {
+    "what": "Do not edit the live site or its legal text from this assessment.",
+    "why": "Publishing and legal changes are released by a person and are not the web developer's to make."
+   }
+  ],
+  "topThree": [
+   "O1",
+   "O2",
+   "O5"
+  ],
+  "coverage": [
+   {
+    "kind": "home",
+    "of": 2,
+    "read": 2
+   },
+   {
+    "kind": "legal",
+    "of": 4,
+    "read": 4
+   },
+   {
+    "kind": "about",
+    "of": 1,
+    "read": 0
+   }
+  ]
+ }
+}

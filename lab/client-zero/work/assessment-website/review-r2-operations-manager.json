@@ -1,0 +1,42 @@
+{
+ "role": "operations-manager",
+ "artifact": "assessment-website",
+ "version": 2,
+ "round": 2,
+ "verdict": "agree",
+ "closes": [
+  {
+   "id": "P1",
+   "how": "fixed",
+   "reason": "O2 now briefs a fresh build and says do not patch or release site-v2; F2 cites HANDOVER line 39 and LEDGER 4it, 4ih. Matches v2.json."
+  },
+  {
+   "id": "P2",
+   "how": "fixed",
+   "reason": "F7 is now inferred with the rule stated; server, Cloudflare and mailbox counts named as unchecked."
+  },
+  {
+   "id": "P3",
+   "how": "fixed",
+   "reason": "O1 and open item 1 now ask why the live page is stale and what is deployed; LEDGER 4ih, 4ii cited."
+  },
+  {
+   "id": "P4",
+   "how": "fixed",
+   "reason": "F5 names the unthrottled desktop 1440 px view and tool beside each time, says no phone time was read, drops fast."
+  },
+  {
+   "id": "P5",
+   "how": "fixed",
+   "reason": "Live-page AI line (home-render 481) and the meta line are in F6, doNot and two new open items for copywriter and seo-specialist."
+  },
+  {
+   "id": "P6",
+   "how": "fixed",
+   "reason": "F3 lists the 12 legislation links, 5 social profiles (confirmed in home.html) and About; new notAssessed row explains About and no service pages."
+  }
+ ],
+ "points": [],
+ "signedOff": true,
+ "summary": "All six round 1 points re-checked against v2.json and the captures, not the answers: two blocking points (O2 release of site-v2, F7 measurement claim) and four notes are fixed. No new fault of fact or rule. Headline gap and top three now rest on the owner's decisions. Accepted and signed off."
+}

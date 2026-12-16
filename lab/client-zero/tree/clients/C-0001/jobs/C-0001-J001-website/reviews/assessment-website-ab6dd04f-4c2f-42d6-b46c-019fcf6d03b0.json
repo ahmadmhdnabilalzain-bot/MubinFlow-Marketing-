@@ -1,0 +1,11 @@
+{
+  "artifact": "assessment-website",
+  "at": "2026-12-16T17:36:56.693Z",
+  "client": "mubinflow-9bd83d",
+  "id": "ab6dd04f-4c2f-42d6-b46c-019fcf6d03b0",
+  "jobNumber": "C-0001-J001",
+  "reviewer": "operations-manager",
+  "summary": "All six round 1 points re-checked against v2.json and the captures, not the answers: two blocking points (O2 release of site-v2, F7 measurement claim) and four notes are fixed. No new fault of fact or rule. Headline gap and top three now rest on the owner's decisions. Accepted and signed off.",
+  "verdict": "approved",
+  "version": 2
+}

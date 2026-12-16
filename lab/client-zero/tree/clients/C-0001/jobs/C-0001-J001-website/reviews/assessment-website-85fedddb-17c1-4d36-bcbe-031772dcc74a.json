@@ -1,0 +1,11 @@
+{
+  "artifact": "assessment-website",
+  "at": "2026-12-16T17:36:56.691Z",
+  "client": "mubinflow-9bd83d",
+  "id": "85fedddb-17c1-4d36-bcbe-031772dcc74a",
+  "jobNumber": "C-0001-J001",
+  "reviewer": "operations-manager",
+  "summary": "Eight findings re-read against captures, live headers, LEDGER and HANDOVER: the headline gap (HR system vs two live products), 404s, LCP/CLS, AI lines, placeholders, legal pages, 933,730.94 screen and CSP all hold. Two blocking points: O2 advises releasing site-v2 against the owner's 3/10 verdict and 4it; F7 asserts no measurement beyond what was checked. Not signed; fix and resubmit.",
+  "verdict": "changes-asked",
+  "version": 1
+}

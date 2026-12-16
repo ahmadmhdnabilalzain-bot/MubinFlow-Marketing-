@@ -1,0 +1,67 @@
+{
+ "role": "account-manager",
+ "artifact": "research-dossier",
+ "version": 1,
+ "round": 1,
+ "verdict": "change",
+ "points": [
+  {
+   "id": "P1",
+   "text": "Price comparison cannot be used honestly: the dossier never says what 5,000 and 8,000 buy (16 and 24 pieces a month, no posting, LEDGER 4hi) yet calls piece prices 'not comparable'. Si3 at 5,000 lists 20 posts and 10 reels; map says 'middle band', summary 'near the top'.",
+   "rule": "Evidence: benchmarks comparable (strategy-review.md); LEDGER 4hi; sources.md 1 (Si3, GCC, OneDigitech contents)",
+   "kind": "blocking",
+   "section": "summary.findings[0]; competitors.positioningMap"
+  },
+  {
+   "id": "P2",
+   "text": "No answer per alternative. Match/differ is generic: nothing says why choose MubinFlow over a freelancer (AED 1,000-4,000), a free Buffer plan, an agency tier or Zarina/Cortix, or where each wins. The strategy and website brief need that table, with honest concessions.",
+   "rule": "Fit: audience and why they would buy (strategy-review.md); order-file.md sections: agencies, freelancers, DIY tools, sector software",
+   "kind": "blocking",
+   "section": "diagnosis.match/differ; competitors.set"
+  },
+  {
+   "id": "P3",
+   "text": "shareOfSearch lists Leads Dubai 'down', but re-reading Google Ads gives 390 in Oct and Nov against a 320 average: not down. No source, date or basis is given for any direction, and shares are four brand terms only (56.1, 19.3, 15.8, 8.8).",
+   "rule": "Evidence: every number has a source with a date (strategy-review.md); sources.md 5 (brand terms)",
+   "kind": "blocking",
+   "section": "competitors.shareOfSearch"
+  },
+  {
+   "id": "P4",
+   "text": "Hand-off tells ppc-specialist to read cost per click and competition in Keywords, but terms carry only low, high, intent and rivals; one CPC (seo company, 31.7) sits in prose. Provider returns cpc, bids and competition: add them per term or fix the hand-off.",
+   "rule": "Consumer usable: envelope.handOff[ppc-specialist] vs keywords.terms fields; sources.md 5",
+   "kind": "blocking",
+   "section": "keywords.terms; envelope.handOff"
+  },
+  {
+   "id": "P5",
+   "text": "Re-read of 'generative engine optimization' returned no figure (the 's' spelling gives 10; 'geo seo' gives 90, range 90-140). The 110 behind the plain-words wording advice is not reproduced. Re-run, name the exact term, or soften the advice.",
+   "rule": "Evidence: figures dated and reproducible (strategy-review.md); sources.md 5",
+   "kind": "note",
+   "section": "keywords.gaps[0]; marketDemand.searchDemand"
+  },
+  {
+   "id": "P6",
+   "text": "Differ line sets MubinFlow against rivals' 3-month terms and 5% VAT, but no cancellation or minimum-term rule for MubinFlow is in the repo. Only the no-VAT line has a basis (LEDGER 4io). State MubinFlow's term as not known, with who is asked.",
+   "rule": "Honest claims: say what is not known and how found (agent.md section 12); LEDGER 4io",
+   "kind": "note",
+   "section": "diagnosis.differ[1]"
+  },
+  {
+   "id": "P7",
+   "text": "seasonality.monthlyIndex has no month order. Window is Dec 2025 to Nov 2026, but peakMonths [3,2] only fits a Jan-Dec order. Say the order, and that the Nov 2026 spike (6,600 on the head term) is one reading. Trend-analyst relies on the March swing.",
+   "rule": "Evidence: dated, clear method (strategy-review.md); sources.md 5",
+   "kind": "note",
+   "section": "marketDemand.seasonality"
+  },
+  {
+   "id": "P8",
+   "text": "Licence is listed as an allowed claim, yet the brief says legal name and zone are unconfirmed. Mark it 'stated by owner, unchecked', use the number only as the footer shows, no regulator wording. Proof list also mixes example screens with real proof; label each.",
+   "rule": "No compliance or regulator claim (CLAUDE.md); client-brief v2 snapshot.legalName notKnown",
+   "kind": "note",
+   "section": "claimsLimits.allowed[3]; companyOffer.strengths"
+  }
+ ],
+ "signedOff": false,
+ "summary": "Strong sourcing: 14 pages and volumes re-read and matched (prices, tiers, volumes, mubinflow.ae wording); UAE only, smart not AI, no invented clients. Returned for four blocking faults: package contents and price comparability, no per-alternative why-choose-us, a wrong share-of-search direction, and a ppc hand-off promising CPC data that is missing. Four notes. Not signed off."
+}
