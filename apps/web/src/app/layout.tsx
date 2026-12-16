@@ -1,14 +1,17 @@
 import type { Metadata, Viewport } from "next";
 import { NextIntlClientProvider } from "next-intl";
-import { getLocale, getMessages } from "next-intl/server";
+import { getLocale, getMessages, getTranslations } from "next-intl/server";
 import { dirOf, isLocale } from "../i18n/config";
 import "./globals.css";
 
-export const metadata: Metadata = {
-  title: { default: "MubinFlow - Marketing", template: "%s · MubinFlow" },
-  robots: { index: false, follow: false, nocache: true,
-    googleBot: { index: false, follow: false } },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const brand = (await getTranslations("shell"))("brand");
+  return {
+    title: { default: brand, template: `%s · ${brand}` },
+    robots: { index: false, follow: false, nocache: true,
+      googleBot: { index: false, follow: false } },
+  };
+}
 export const viewport: Viewport = { width: "device-width",
   initialScale: 1, themeColor: "#fbfaf7" };
 
