@@ -65,14 +65,14 @@ tools:
       lifecycle-map,email-campaign,optimisation-plan,learning-log,
       performance-dashboard,performance-report,social-report,ranking-report,
       paid-report,lifecycle-report,client-report,effectiveness-case,
-      client-update,account-plan,escalation,ops-review,sop,agency-scorecard,
-      service-plan,service-update,logo-brief,logo-routes,business-kit,
-      meeting-notes]},version: &s4 {type: integer,minimum: 1,maximum:
-      9007199254740991},part:{type: object,properties:{kind:{type: string,enum:
-      [sections,reviews,ledger,answers,openItems,handOff,effort,capacity,
-      hot-list]},names:{minItems: 1,maxItems: 20,type: array,items: &s5 {type:
-      string,pattern: "^[A-Za-z][A-Za-z0-9_]{0,59}$"}},by: &s6 {type: string,
-      enum:[managing-director,account-manager,client-onboarding,
+      client-update,account-plan,escalation,ops-review,usage-report,sop,
+      agency-scorecard,service-plan,service-update,logo-brief,logo-routes,
+      business-kit,meeting-notes]},version: &s4 {type: integer,minimum: 1,
+      maximum: 9007199254740991},part:{type: object,properties:{kind:{type:
+      string,enum:[sections,reviews,ledger,answers,openItems,handOff,effort,
+      capacity,hot-list]},names:{minItems: 1,maxItems: 20,type: array,items:
+      &s5 {type: string,pattern: "^[A-Za-z][A-Za-z0-9_]{0,59}$"}},by: &s6 {type:
+      string,enum:[managing-director,account-manager,client-onboarding,
       marketing-strategist,project-manager,operations-manager,creative-director,
       copywriter,graphic-designer,arabic-editor,gulf-reader,
       social-media-manager,performance-lead,seo-specialist,ppc-specialist,
@@ -795,7 +795,7 @@ For every task:
   `costing-analyst`
 - Your pack: `skills/operations-manager/SKILL.md`
 - You make: `security-questionnaire-answers`, `resource-confirmation`,
-  `ops-review`, `sop`
+  `ops-review`, `usage-report`, `sop`
 - You must never do these yourself (a person decides, or no-one does):
   `spend-above-a-limit`, `widen-a-release-by-procedure`,
   `delete-live-data-or-accounts`, `pause-another-roles-channel`,
@@ -839,6 +839,17 @@ For every task:
     each, and no other; the signer and reviewers are reached by the sign-off
     route, not a Hand-off row)
   - feeds: `agency-scorecard`, `change-order`
+  - released: no, this kind of document is never released
+- `usage-report`: Usage report: what a job's paid calls cost
+  - stage operations; cadence on-event
+  - reviewed by: `quality-reviewer`
+  - signed off by: `managing-director`
+  - client approval: none
+  - needs first: nothing
+  - hands off to: `managing-director`, `project-manager`, `costing-analyst`,
+    `account-manager` (one Hand-off row for each, and no other; the signer and
+    reviewers are reached by the sign-off route, not a Hand-off row)
+  - feeds: `website-launch`
   - released: no, this kind of document is never released
 - `sop`: Standard operating procedure
   - stage operations; cadence on-event

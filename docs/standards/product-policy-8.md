@@ -8,6 +8,12 @@ Client approval: none. Release: no.
 Screen: none.
 Needs: none.
 
+#### `usage-report`
+Service: always. Cadence: on-event.
+Client approval: none. Release: no.
+Screen: none.
+Needs: none.
+
 #### `meeting-notes`
 Service: always. Cadence: on-event.
 Client approval: none. Release: no.
@@ -223,7 +229,7 @@ Needs: website-copy, website-visuals, measurement-plan.
 Service: website. Cadence: once.
 Client approval: always. Release: yes, by person.
 Screen: queue, with the action it feeds.
-Needs: website-build, qa-report.
+Needs: website-build, qa-report, usage-report.
 
 #### `proposal`
 Service: agency-only. Cadence: once.
@@ -278,9 +284,3 @@ Service: logo-identity. Cadence: once.
 Client approval: always. Release: yes, by person.
 Screen: queue, with the action it feeds.
 Needs: client-brief.
-
-#### `logo-routes`
-Service: logo-identity. Cadence: once.
-Client approval: always. Release: yes, by person.
-Screen: concepts.
-Needs: logo-brief, arabic-brand-sheet (mark-carries-arabic).

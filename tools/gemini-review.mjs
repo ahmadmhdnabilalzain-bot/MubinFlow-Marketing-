@@ -1,6 +1,7 @@
 // A judgement from Gemini 4 Carbon, for a role of the agency.
 //   node --import tsx tools/gemini-review.mjs --role creative-director
-//     --task task.md [--kit route|picture|render|film|sound|web]
+//     --job C-0001-J001 --step <artifact> --task task.md
+//     [--kit route|picture|render|film|sound|web]
 //     [--business read.md] [--frameworks a.md,b.md] [--media f1 f2 ...]
 //     [--refs r1 r2 r3 ...] --out review.md
 // Kit picture also needs --refs: 3 to 5 reference hero shots of
@@ -15,11 +16,16 @@
 // the call. The output file holds the answer verbatim, then the
 // files sent, the model, the token counts and the cost (a line over
 // 80 characters is broken at a space; no word changes). No key is
-// read: the relay holds it. Behind a proxy that injects the key, run
+// read: the relay holds it. The call is paid, so it goes through the
+// usage gateway (tools/lib/usage.mjs): --job and --step are required,
+// MF_JOBS_ROOT names the jobs folder, the job's order file holds the
+// cap, and the call (failed or not) is added to the job's usage.jsonl.
+// Behind a proxy that injects the key, run
 // with NODE_USE_ENV_PROXY=1 so that Node's fetch goes through it.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { lastRefusal, withUsage } from "./lib/usage.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DEFAULT_RELAY = "https://mf-gemini-relay.mubinflow.workers.dev";
@@ -35,7 +41,8 @@ export function parseArgs(argv) {
       }
     } else if (k === "--frameworks") {
       a.frameworks = (argv[++i] ?? "").split(",").filter(Boolean);
-    } else if (["--role", "--task", "--out", "--kit", "--business"]
+    } else if (["--role", "--task", "--out", "--kit", "--business",
+      "--job", "--step"]
       .includes(k)) {
       a[k.slice(2)] = argv[++i];
     } else throw new Error(`unknown argument ${k}`);
@@ -221,10 +228,13 @@ async function main() {
   const files = sendNames.map((f) => ({ name: path.basename(f),
     bytes: new Uint8Array(fs.readFileSync(f)) }));
   const relay = geminiRelay() ?? DEFAULT_RELAY;
-  const r = await geminiReview({ http: fetchHttp, key: "", relay },
-    { system, task, files });
+  const r = await withUsage({ job: a.job, step: a.step, role: a.role },
+    () => geminiReview({ http: fetchHttp, key: "", relay },
+      { system, task, files }));
   if (!r.ok) {
-    console.error(`refused: ${r.message}`
+    const why = lastRefusal();
+    console.error(why ? `refused: usage refused: ${why} (not sent)`
+      : `refused: ${r.message}`
       + (r.chargeUnknown ? " (cost unknown)" : ""));
     process.exit(1);
   }

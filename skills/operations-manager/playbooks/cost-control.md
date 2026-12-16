@@ -18,7 +18,9 @@ the agency.
 
 ## Steps
 
-1. Pull model spend by agent, client and run from the run log. Done
+1. Pull model spend by agent, client and run from the jobs' usage files
+   (the gateway's record; no hand-kept spend log, see
+   [usage recording](usage-recording.md)). Done
    when the total matches the provider invoice within 5 per cent, the
    agency's working rule for tool and model spend [judgment] (the
    [measurement](../../measurement/SKILL.md) pack holds the 2 per cent

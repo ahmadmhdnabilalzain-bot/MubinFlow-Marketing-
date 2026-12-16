@@ -3,8 +3,11 @@
 //   MARKETING_GEMINI_RELAY=https://... node --import tsx \
 //     scripts/proof-textures.ts <out dir outside the repo>
 // Two or three paid calls at about USD 0.04 each; stops at USD 1.
+// Paid, so it runs through the usage gateway: set MF_USAGE_JOB,
+// MF_USAGE_STEP, MF_USAGE_ROLE and MF_JOBS_ROOT (tools/lib/usage.mjs).
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { gatedFetch } from "../../../tools/lib/usage.mjs";
 import {
   applyTextures, generateTexture, makeArcade, makeShip, SET_PALETTE,
   SHIP_PALETTE, tilePreview, writeMaps, writeModel, encodePng,
@@ -23,7 +26,7 @@ const port: TexturePort = async (r) => {
   if (spent + PER_IMAGE_MICROS > CAP_MICROS) throw new Error("cap reached");
   const url = `${relay}/generativelanguage.googleapis.com/v1beta/models/`
     + `${MODEL}:generateContent`;
-  const res = await fetch(url, { method: "POST",
+  const res = await gatedFetch(url, { method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify({ contents: [{ parts: [{ text: r.prompt }] }],
       generationConfig: { responseModalities: ["IMAGE"] } }) });

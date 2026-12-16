@@ -1,0 +1,257 @@
+// What a paid call is: which provider and model a request is for,
+// what it will cost (before it is sent) and what it did cost (from the
+// answer). Pure: no file and no network. Prices come from
+// usage-prices.json, which `tools/gen-usage-prices.mjs` writes from
+// the price tables of packages/media-gen (the one place they are kept).
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+export const PRICE_FILE = "tools/lib/usage-prices.json";
+const PRICES = JSON.parse(fs.readFileSync(
+  path.join(HERE, "usage-prices.json"), "utf8")).rows;
+
+/** The paid hosts, by provider. Anything else is not metered. */
+export const PAID_HOSTS = {
+  "generativelanguage.googleapis.com": "google",
+  "mf-gemini-relay.mubinflow.workers.dev": "google",
+  "mf-google-relay.mubinflow.workers.dev": "google",
+  "api.elevenlabs.io": "elevenlabs",
+  "queue.fal.run": "fal", "queue.falrun.com": "fal", "fal.run": "fal",
+  "api.higgsfield.ai": "higgsfield",
+  "api.runpod.ai": "runpod", "api.runpod.io": "runpod",
+  "rest.runpod.io": "runpod",
+};
+/** What a call with no price row is estimated at, in micros. */
+export const FALLBACK_MICROS = {
+  google: 50_000, elevenlabs: 500_000, fal: 1_000_000,
+  higgsfield: 500_000, runpod: 10_000 };
+const GOOGLE_PAID = new RegExp(":(generateContent|streamGenerateContent"
+  + "|predict|predictLongRunning|embedContent|batchEmbedContents)$");
+const ELEVEN_PAID = new RegExp("/(text-to-speech|text-to-dialogue|"
+  + "sound-generation|music|speech-to-text|speech-to-speech|"
+  + "audio-isolation|dubbing|text-to-voice|forced-alignment)");
+const RUNPOD_FREE = /\/(cancel|status|health|stream|purge-queue)\b/;
+
+export const IMAGE_TOKENS = { "1K": 1120, "2K": 1680, "4K": 3780,
+  "8K": 11340 };
+const DEFAULT_OUT_TOKENS = 2000;
+const IMAGE_PART_TOKENS = 1120;
+
+export const priceRow = (key) => PRICES[key] ?? null;
+const usd = (micros) => Math.ceil(micros - 1e-9) / 1e6;
+export { usd };
+
+/** The request as the meter reads it: the host's provider, the path,
+ * and the body as text and as JSON (null when it is not JSON). */
+export function readRequest(url, method, body) {
+  const u = new URL(url);
+  const provider = PAID_HOSTS[u.hostname];
+  if (!provider) return null;
+  const bytes = body == null ? 0 : typeof body === "string"
+    ? Buffer.byteLength(body) : (body.byteLength ?? 0);
+  let json = null;
+  if (typeof body === "string") {
+    try { json = JSON.parse(body); } catch { json = null; }
+  }
+  return { provider, method: method.toUpperCase(), path: u.pathname,
+    json, bytes };
+}
+
+/** Whether the request spends money, by the provider's own routes. */
+export function isPaid(r) {
+  if (r.method !== "POST") return false;
+  switch (r.provider) {
+    case "google": return GOOGLE_PAID.test(r.path)
+      && !/\/upload\//.test(r.path);
+    case "elevenlabs": return ELEVEN_PAID.test(r.path);
+    case "higgsfield": return !/\/(cancel|estimate)\b/.test(r.path);
+    case "runpod": return r.path.includes("graphql")
+      ? JSON.stringify(r.json ?? "").includes("mutation")
+      : !RUNPOD_FREE.test(r.path);
+    default: return true;
+  }
+}
+
+/** The model a request names. */
+export function modelOf(r) {
+  if (r.provider === "google") {
+    return /\/models\/([^/:]+)/.exec(r.path)?.[1] ?? "unknown";
+  }
+  if (r.provider === "elevenlabs") {
+    return r.json?.model_id ?? r.path.split("/").filter(Boolean)[1]
+      ?? "unknown";
+  }
+  const parts = r.path.split("/").filter(Boolean);
+  if (r.provider === "runpod") return parts.slice(-2, -1)[0] ?? "runpod";
+  return parts.join("/").replace(/\/requests\/.*$/, "") || "unknown";
+}
+
+function parts(r) {
+  return (r.json?.contents ?? []).flatMap((c) => c.parts ?? [])
+    .concat(r.json?.system_instruction?.parts ?? []);
+}
+
+function googleInTokens(r) {
+  let n = 0;
+  for (const p of parts(r)) {
+    if (typeof p.text === "string") n += Math.ceil(p.text.length / 4);
+    const d = p.inline_data ?? p.inlineData;
+    if (d) {
+      const mime = d.mime_type ?? d.mimeType ?? "";
+      n += mime.startsWith("image/") ? IMAGE_PART_TOKENS
+        : Math.ceil((d.data?.length ?? 0) * 0.75 / 250);
+    }
+  }
+  return n;
+}
+
+function googleOut(r, model) {
+  const cfg = r.json?.generationConfig ?? {};
+  if (model.startsWith("nano-banana") || model.includes("image")) {
+    const size = cfg.imageConfig?.imageSize ?? "1K";
+    const images = cfg.candidateCount ?? 1;
+    return { image: (IMAGE_TOKENS[size] ?? IMAGE_TOKENS["1K"]) * images,
+      text: 500, images };
+  }
+  return { image: 0, text: cfg.maxOutputTokens ?? DEFAULT_OUT_TOKENS,
+    images: 0 };
+}
+
+function googleEstimate(r, model) {
+  const rows = [`google/${model}:in`];
+  const t = googleInTokens(r);
+  const o = googleOut(r, model);
+  const outText = priceRow(`google/${model}:out`)
+    ? `google/${model}:out` : `google/${model}:out-text`;
+  rows.push(outText);
+  if (o.image) rows.push(`google/${model}:out-image`);
+  const known = rows.every((k) => priceRow(k));
+  if (!known) return { micros: null, units: { tokensIn: t,
+    tokensOut: o.text + o.image }, rows: [], basis: "no-row" };
+  const micros = t * priceRow(rows[0]).micros
+    + o.text * priceRow(outText).micros
+    + (o.image ? o.image * priceRow(`google/${model}:out-image`).micros
+      : 0);
+  return { micros, units: { tokensIn: t, tokensOut: o.text + o.image,
+    images: o.images }, rows, basis: "estimate" };
+}
+
+const minutes = (ms) => Math.max(ms / 60000, 1);
+
+function elevenEstimate(r, model) {
+  const j = r.json ?? {};
+  if (typeof j.text === "string") {
+    const row = `elevenlabs/${model}`;
+    const rate = priceRow(row)?.micros;
+    return { micros: (rate ?? priceRow("elevenlabs/eleven_v4").micros)
+      * j.text.length, units: { characters: j.text.length },
+    rows: rate === undefined ? [] : [row],
+    basis: rate === undefined ? "no-row" : "estimate" };
+  }
+  const music = /music/.test(r.path);
+  const row = music ? "elevenlabs/music"
+    : "elevenlabs/eleven_text_to_sound_v3";
+  const secs = music ? (j.music_length_ms ?? 60000) / 1000
+    : (j.duration_seconds ?? 60);
+  return { micros: priceRow(row).micros * minutes(secs * 1000),
+    units: { seconds: secs }, rows: [row], basis: "estimate" };
+}
+
+const secondsOf = (j, dflt) => {
+  const d = parseFloat(String(j?.duration ?? j?.duration_seconds ?? ""));
+  return Number.isFinite(d) && d > 0 ? d : dflt;
+};
+
+function perUnitEstimate(r, row, dflt) {
+  const p = priceRow(row);
+  if (!p) return { micros: null, units: {}, rows: [], basis: "no-row" };
+  const n = p.unit === "second" ? secondsOf(r.json, dflt) : 1;
+  return { micros: p.micros * n, units: p.unit === "second"
+    ? { seconds: n } : { images: 1 }, rows: [row],
+  basis: p.floor ? "floor" : "estimate" };
+}
+
+function runpodEstimate(r) {
+  const row = "runpod/serverless:gpu-24gb-pro-second";
+  const ms = r.json?.policy?.executionTimeout;
+  const secs = typeof ms === "number" ? ms / 1000 : 120;
+  if (r.path.includes("/run")) {
+    return { micros: priceRow(row).micros * secs, units: { seconds: secs },
+      rows: [row], basis: "estimate" };
+  }
+  return { micros: null, units: {}, rows: [], basis: "no-row" };
+}
+
+/** What a paid request will cost, before it is sent: { micros | null,
+ * units, rows (the price rows used), basis, model }. */
+export function estimateCall(r) {
+  const model = modelOf(r);
+  let e;
+  if (r.provider === "google") e = googleEstimate(r, model);
+  else if (r.provider === "elevenlabs") e = elevenEstimate(r, model);
+  else if (r.provider === "fal") {
+    e = perUnitEstimate(r, `fal/${model}`, 5);
+  } else if (r.provider === "higgsfield") {
+    e = perUnitEstimate(r, `higgsfield/${model}`, 5);
+  } else e = runpodEstimate(r);
+  return { ...e, model };
+}
+
+/** The number to hold a cap against: the estimate, or the provider's
+ * fallback when no price row is known (a call is never held at 0). */
+export function capMicros(e, provider) {
+  return e.micros ?? FALLBACK_MICROS[provider];
+}
+
+function googleActual(r, e, j) {
+  const u = j?.usageMetadata;
+  if (!u) return null;
+  const model = e.model;
+  const image = (u.candidatesTokensDetails ?? [])
+    .filter((d) => d.modality === "IMAGE")
+    .reduce((a, d) => a + (d.tokenCount ?? 0), 0);
+  const outAll = (u.candidatesTokenCount ?? 0) + (u.thoughtsTokenCount ?? 0);
+  const inRow = priceRow(`google/${model}:in`);
+  const outRow = priceRow(`google/${model}:out`)
+    ?? priceRow(`google/${model}:out-text`);
+  if (!inRow || !outRow) return { units: { tokensIn: u.promptTokenCount,
+    tokensOut: outAll }, micros: null };
+  const imgRow = priceRow(`google/${model}:out-image`);
+  const micros = (u.promptTokenCount ?? 0) * inRow.micros
+    + (outAll - image) * outRow.micros
+    + (imgRow ? image * imgRow.micros : 0);
+  return { micros, units: { tokensIn: u.promptTokenCount,
+    tokensOut: outAll, ...(image ? { imageTokens: image } : {}) } };
+}
+
+function parseJson(buf) {
+  try { return JSON.parse(Buffer.from(buf).toString("utf8")); } catch {
+    return null;
+  }
+}
+
+/** What an answered call did: { micros | null, units, requestId }.
+ * `body` is the answer's bytes; `headers` is a lower-case map. */
+export function readAnswer(r, e, status, headers, body) {
+  const ok = status >= 200 && status < 300;
+  const isJson = (headers["content-type"] ?? "").includes("json");
+  const j = ok && isJson ? parseJson(body) : null;
+  const requestId = headers["x-request-id"] ?? headers["request-id"]
+    ?? j?.responseId ?? j?.request_id ?? j?.id ?? null;
+  if (!ok) return { micros: null, units: e.units, requestId };
+  if (r.provider === "google") {
+    const a = googleActual(r, e, j);
+    return { ...(a ?? { micros: null, units: e.units }), requestId };
+  }
+  if (r.provider === "elevenlabs") {
+    const c = Number(headers["character-cost"]);
+    const rate = priceRow(`elevenlabs/${e.model}`)?.micros;
+    if (Number.isFinite(c) && c > 0 && rate !== undefined) {
+      return { micros: c * rate, units: { characters: c }, requestId };
+    }
+  }
+  return { micros: e.basis === "no-row" ? null : e.micros,
+    units: e.units, requestId };
+}

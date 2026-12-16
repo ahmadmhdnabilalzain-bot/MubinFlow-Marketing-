@@ -91,6 +91,7 @@ export * from "./marketing-art-sound-pass";
 export * from "./marketing-art-status-report";
 export * from "./marketing-art-task-log";
 export * from "./marketing-art-trend-watch";
+export * from "./marketing-art-usage-report";
 export * from "./marketing-art-video-brief";
 export * from "./marketing-art-video-deliverable";
 export * from "./marketing-art-video-deliverable-rows";

@@ -73,14 +73,14 @@ tools:
       lifecycle-map,email-campaign,optimisation-plan,learning-log,
       performance-dashboard,performance-report,social-report,ranking-report,
       paid-report,lifecycle-report,client-report,effectiveness-case,
-      client-update,account-plan,escalation,ops-review,sop,agency-scorecard,
-      service-plan,service-update,logo-brief,logo-routes,business-kit,
-      meeting-notes]},version: &s4 {type: integer,minimum: 1,maximum:
-      9007199254740991},part:{type: object,properties:{kind:{type: string,enum:
-      [sections,reviews,ledger,answers,openItems,handOff,effort,capacity,
-      hot-list]},names:{minItems: 1,maxItems: 20,type: array,items: &s5 {type:
-      string,pattern: "^[A-Za-z][A-Za-z0-9_]{0,59}$"}},by: &s6 {type: string,
-      enum:[managing-director,account-manager,client-onboarding,
+      client-update,account-plan,escalation,ops-review,usage-report,sop,
+      agency-scorecard,service-plan,service-update,logo-brief,logo-routes,
+      business-kit,meeting-notes]},version: &s4 {type: integer,minimum: 1,
+      maximum: 9007199254740991},part:{type: object,properties:{kind:{type:
+      string,enum:[sections,reviews,ledger,answers,openItems,handOff,effort,
+      capacity,hot-list]},names:{minItems: 1,maxItems: 20,type: array,items:
+      &s5 {type: string,pattern: "^[A-Za-z][A-Za-z0-9_]{0,59}$"}},by: &s6 {type:
+      string,enum:[managing-director,account-manager,client-onboarding,
       marketing-strategist,project-manager,operations-manager,creative-director,
       copywriter,graphic-designer,arabic-editor,gulf-reader,
       social-media-manager,performance-lead,seo-specialist,ppc-specialist,
@@ -822,8 +822,8 @@ For every task:
 
 ### What else you handle
 
-- You consume: `client-brief`, `project-plan`, `sop`, `service-plan`,
-  `meeting-notes`.
+- You consume: `client-brief`, `project-plan`, `usage-report`, `sop`,
+  `service-plan`, `meeting-notes`.
 - You review: none.
 - You sign off: none.
 - You approve: none.

@@ -2,6 +2,12 @@
 
 Part 9 of 9.
 
+#### `logo-routes`
+Service: logo-identity. Cadence: once.
+Client approval: always. Release: yes, by person.
+Screen: concepts.
+Needs: logo-brief, arabic-brand-sheet (mark-carries-arabic).
+
 #### `business-kit`
 Service: logo-identity. Cadence: once.
 Client approval: unless-standing, waived by template-reexport-rules. Release:
