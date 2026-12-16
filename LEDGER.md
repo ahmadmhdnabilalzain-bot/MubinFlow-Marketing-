@@ -6271,3 +6271,31 @@ The owner's words are in
   concept must show the suite: the live products and the coming ones.
   Before the owner sees a set, it is judged blind beside the owner's
   Gemini five (docs/references/owner-concepts/) and must not lose.
+
+### 4ll. The fault is the code and the workflow (owner, 16 Dec)
+
+- **Owner**: "no the issue is not in the model. the issue is in the
+  code and workflow." Corrects 4lk's model routing: no change of
+  writing model is made for this.
+- **Found by the lead, in the code and chain**:
+  (1) order: `creative-direction` is signed before any concept and
+  fixes one idea, one headline and "real unaltered screens" for the
+  page, so every concept restates it;
+  (2) shape: `marketing-landing-concepts.ts` and the website-concept
+  template make a landing concept a picture (idea, device,
+  composition, world, prompt) inside one site-wide page map, type and
+  palette, so five concepts can differ only as scenery;
+  (3) approval: a concept is approved only if it passes its sector
+  check, which for software is "Judging a software hero" in
+  `sector-technology.md` (real screen, legible at 390 px, swap test,
+  stock-look bans on glass, orbs and floating cards), a build-stage
+  test run at the idea stage, plus a code floor of three product-led
+  concepts;
+  (4) distinctness: only exact wording of idea, device and composition
+  is compared, never message, headline, layout or palette.
+- **Decided**: the five landing concepts are written from the signed
+  strategy and brand, before one route is fixed; each is a whole page
+  design (4lj) carrying its own idea, message and headline; the idea
+  stage checks fixed facts only and the suite (4lk); hero and build
+  checks run on the chosen design. The blind check against the
+  owner's five (4lk) stays.
