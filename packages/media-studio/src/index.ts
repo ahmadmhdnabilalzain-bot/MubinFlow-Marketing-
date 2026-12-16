@@ -47,3 +47,7 @@ async function withLocal(o: StudioMediaOptions, client: string,
 }
 export { runpodShotEngine, runpodShotGuard } from "./runpod-shot";
 export type { RunpodShotConfig } from "./runpod-shot";
+export { retime, withoutAnchors } from "./retime";
+export type {
+  LineTiming, RetimeChange, RetimeResult,
+} from "./retime";

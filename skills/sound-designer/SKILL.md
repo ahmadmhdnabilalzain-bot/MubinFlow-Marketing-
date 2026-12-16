@@ -36,6 +36,8 @@ or mark it `not checked`; the phone-speaker check is made by the
 automated listening check (`packages/audio-check`).
 
 ## Operating principles
+0. No work for a client before its business read; see
+   [know the business](../industry-playbooks/know-the-business.md).
 1. The voice is the brand's face to the ear: decide it from the
    brand's character, not from the nicest demo.
 2. Speech is the reference level; every other layer is set against it
@@ -163,8 +165,13 @@ Frameworks:
 - [Gulf and standard Arabic](frameworks/gulf-and-standard-arabic.md):
   read to choose the register of a voice.
 - [Pace and breath](frameworks/pace-and-breath.md): read to time a script.
+- [Voice-led timing](frameworks/voice-led-timing.md): read when a new
+  voice-over replaces one and the scenes, captions and cues must move.
 - [Effects vocabulary](frameworks/effects-vocabulary.md):
   read for effect types and prompts.
+  Meanings and brand packs (tap, success, swipe, logo in calm,
+  crisp, warm or bold) are there too; a person listens to tap,
+  success and logo before a pack reaches a client.
 - [Music and licensing](frameworks/music-and-licensing.md):
   read for music routes and rights.
 - [Beat grid and sync](frameworks/beat-grid-and-sync.md): read for tempo
@@ -179,8 +186,14 @@ Frameworks:
   read for IAMF profiles and fields, BW64, chna, ADM and the
   "cartesian" coordinate flag.
 - [Phone playback](frameworks/phone-playback.md): read for phone listening.
+- Open-weight Gulf voice candidate (Audar Flash): see
+  [the Gulf voice shortlist](frameworks/gulf-voice-shortlist.md); not
+  cleared until the owner's blind test (`lab/voice-ab`).
 - [Generated audio faults](frameworks/generated-audio-faults.md):
   read to name a fault and its cure.
+  Before any generated voice, effect or music is used, run the
+  take check there ("The take check"); a take marked failed check
+  goes to a person, never straight into the mix.
 - [Spatial and delivery formats](frameworks/spatial-and-delivery-formats.md):
   read for Atmos, spatial or many-destination delivery.
 - [Sound rights and consent](frameworks/sound-rights-and-consent.md):

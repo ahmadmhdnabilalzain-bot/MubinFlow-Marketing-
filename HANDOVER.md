@@ -87,6 +87,51 @@ Then do section B at once. Do not ask the owner anything these answer.
 - 16 Dec: owner asked to build three ideas from the repo vetting
   (4ju): `docs/briefs/w-motion-checks.md`, `w-shot-recipes.md`,
   `w-voice-retime.md`, one worker each.
+- PR #45 merged (8163f68c): GPU Blender fix and the briefs above.
+- 16 Dec: owner asked to build three sound ideas (4jv):
+  `docs/briefs/w-voice-candidate.md`, `w-take-check.md`,
+  `w-sound-packs.md`. The lead adds their routing lines to
+  `skills/sound-designer/SKILL.md` and studio exports on merge.
+- ElevenLabs is on the free plan: library voices (our Emirati
+  shortlist) return 402 over the API and free output is not for
+  commercial use. Owner will upgrade later; until then no client
+  voice-over through ElevenLabs.
+- Merged into the integration branch: voice re-timing, picture
+  tools, time tools (exports wired in `packages/edit/src/index.ts`),
+  motion checks, take check (routed in sound-designer).
+- 16 Dec: owner chose Nano Banana 3 with layered output for site
+  pictures (4jw) and Blender-built scenes rendered by the picture
+  model from scene-kit passes (4jx); brief
+  `docs/briefs/w-blender-render-route.md`, one worker. site-v3 still
+  owes the owner the concept prompts before any picture is made.
+- Merged: shot recipes, Blender route playbook, scene passes on the
+  GPU studio (image rebuild needed), Nano Banana 3 adapter options.
+  Follow-up: the media store keeps only the first picture of a
+  multi-picture answer (layers); widen `Made` in media-gen types and
+  the store before site-v3 asks for a layer split.
+  `packages/road` tests fail in this container on the base too;
+  CI passes them.
+- Merged: layer store (every layer kept), plan checker, sound packs
+  (studio exports and sound-designer routing added; packs measured,
+  not yet heard), creative director route review
+  (`docs/reviews/site-v3-route-review.md`).
+- 16 Dec: owner rules 4jz (know the business first), 4ka (the agents,
+  not the lead, give the creative view), 4kb (route pictures after
+  the review). The review kept R1 and R2; the site-v3 worker is
+  generating those two. Open with the owner: may Insurance Brokers
+  be called AI-driven (until then, AI shown on Marketing only).
+- GPU studio image 39e7f07d is live on template 4bleoj1ov2; scene
+  passes proved live (512px packshot: beauty, depth, normal, mask in
+  47 s wall). r1 and r2 made; the creative director's picture review
+  (`docs/reviews/site-v3-picture-review.md`) takes R1 to Blender with
+  R2 as alternate. Waiting on the owner's pick.
+- Voice candidate (Audar Flash) merged as a candidate only: licence
+  allows commercial use; no samples yet. Blocked on a paid ElevenLabs
+  plan (owner, deferred), a Hugging Face sign-in to accept the free
+  codec terms, and a consented Emirati reference clip.
+- Know the business (4jz) merged: `industry-playbooks/know-the-business.md`
+  and `technology-and-software.md`; every role pack links the read
+  (checked by validate-pack, `tools/lib/business-read.mjs`).
 
 ### B. First task: the site build (start it now)
 

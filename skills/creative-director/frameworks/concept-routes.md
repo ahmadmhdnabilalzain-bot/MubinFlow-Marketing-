@@ -19,6 +19,12 @@ the `creative-brief` has the section for it.
 
 ## 1. Build routes that are really different
 
+Start from the business read, no routes without it:
+[know the business](../../industry-playbooks/know-the-business.md).
+Its category, buyer and "what would look wrong" bound every route. At
+least one route sits in the category's own world, in what its leaders
+show a visitor, kept distinct by a detail only this client has.
+
 Generate more than you show: write five or six one-line ideas, cut to
 three routes, present two with a view [judgment]. Routes are distinct
 when they differ on at least two of these levers:
@@ -33,8 +39,8 @@ when they differ on at least two of these levers:
 - **Format world**: where it lives and how a viewer meets it.
 
 Test: say each route in one sentence to someone who has not read the
-brief. If two sentences start the same way, merge them. Two routes that
-differ only in tone, colour or casting are one route.
+brief. If two sentences start the same way, merge them. A set fails if two
+routes differ only in finish (tone, colour or casting): they are one route.
 
 ## 2. Write each route as a card
 

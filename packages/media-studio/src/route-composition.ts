@@ -7,6 +7,7 @@ import {
   marketingStudioRender, marketingStudioStill, marketingStudioValidate,
 } from "@payroll/marketing-studio";
 import { ff } from "./ff";
+import { withoutAnchors } from "./retime";
 import { withSoundEvents } from "./sound-events";
 import { studioRoot } from "./studio-root";
 import type { RouteInput, RouteMade, RouteRefused } from "./types";
@@ -74,7 +75,9 @@ async function halve(final: string, out: string) {
 export async function routeComposition(i: RouteInput):
 Promise<RouteMade | RouteRefused> {
   let source = i.source;
-  try { source = withSoundEvents(i.source, i.work); } catch (e) {
+  try {
+    source = withoutAnchors(withSoundEvents(i.source, i.work));
+  } catch (e) {
     return { ok: false, message: String((e as Error).message).slice(0, 500) };
   }
   const file = lay(i.work, source);

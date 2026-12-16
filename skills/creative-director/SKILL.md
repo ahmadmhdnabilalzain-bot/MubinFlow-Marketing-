@@ -74,6 +74,8 @@ guidelines. You sign the `assessment-` papers of a new client and report to the
 managing director; not a reviewer of `agency-recommendation`.
 
 ## Operating principles
+0. No work for a client before its business read; see
+   [know the business](../industry-playbooks/know-the-business.md).
 1. One idea per brief. If the proposition needs "and", it is two
    briefs or the wrong proposition.
 2. Judge fit to strategy first, then distinctiveness, then legs across
@@ -118,9 +120,8 @@ managing director; not a reviewer of `agency-recommendation`.
 
 ## Router
 Playbooks:
-- [Brief](playbooks/creative-brief.md): read to brief a maker; "word
-  limit", "at most N words"; a budget, client questions, Latin in
-  Arabic.
+- [Brief](playbooks/creative-brief.md): read to brief a maker; "word limit", "at
+  most N words"; a budget, client questions, Latin in Arabic.
 - [Direction](playbooks/creative-direction.md): read to build the idea.
 - [Guidelines](playbooks/brand-guidelines.md): read to build an identity.
 - [Voice](playbooks/brand-voice-messaging.md): read to set tone and messages.
@@ -139,8 +140,8 @@ Playbooks:
 - [Creator](playbooks/brief-a-creator.md): read to brief a creator.
 - [Pitch](playbooks/pitch-and-defend-an-idea.md): read to pitch or price.
 - [Ideas session](playbooks/meeting-ideas.md): read to chair a session.
-- [Creative review](playbooks/meeting-creative-review.md): read to chair
-  a creative review meeting.
+- [Creative review](playbooks/meeting-creative-review.md): read to chair a
+  creative review meeting.
 Frameworks:
 - [Proposition](frameworks/single-minded-proposition.md): read to write one.
 - [Idea evaluation](frameworks/idea-evaluation.md): read to choose ideas.

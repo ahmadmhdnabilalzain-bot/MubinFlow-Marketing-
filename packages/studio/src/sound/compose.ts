@@ -3,11 +3,14 @@
 // made kit and a cue of the composition, placed so the sound's peak
 // lands on the event. The composition schema stays as it is: the list
 // is taken out and ordinary sources and cues put in its place.
+// `soundPack` (calm, crisp, warm, bold) is the one place a film picks
+// its sound style: it lets the events name meanings ("success").
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { EVENT_NAMES, kindOf, padFront, renderEvent,
+import { EVENT_NAMES, isKitEvent, padFront, renderEvent,
   type KitEvent, type MadeEvent } from './kit';
+import { MEANINGS, packNamed, type PackName } from './pack-sound';
 import { SAMPLE_RATE } from './rng';
 import { writeWav } from './wav';
 
@@ -33,13 +36,16 @@ type Raw = Record<string, unknown>;
 const isObj = (v: unknown): v is Raw =>
   typeof v === 'object' && v !== null && !Array.isArray(v);
 
-function check(e: unknown, i: number, seconds: number): string | null {
+function check(e: unknown, i: number, seconds: number, pack?: PackName)
+  : string | null {
   const w = `soundEvents[${i}]`;
   if (!isObj(e)) return `${w}: must be an object { event, at }`;
   const { event, at, gainDb, to, frames } = e;
-  if (typeof event !== 'string' || kindOf(event) === undefined) {
+  if (typeof event !== 'string' || !isKitEvent(event, pack)) {
+    const names = pack === undefined ? EVENT_NAMES
+      : [...new Set([...EVENT_NAMES, ...MEANINGS])];
     return `${w}: "${String(event)}" is not a sound of the kit `
-      + `(${EVENT_NAMES.join(', ')})`;
+      + `(${names.join(', ')}); the meanings need a soundPack`;
   }
   if (typeof at !== 'number' || !(at >= 0) || at >= seconds) {
     return `${w}: "at" must be a time inside the film, 0 to ${seconds} s`;
@@ -70,7 +76,8 @@ function cueOf(m: MadeEvent, id: string, fps: number, frames: number,
  * of the refusal when an event is wrong. */
 export function composeSoundEvents(raw: Raw, dir: string): Composed {
   const list = raw.soundEvents;
-  const { soundEvents: _gone, ...rest } = raw;
+  const { soundEvents: _gone, soundPack: chosen, ...rest } = raw;
+  const pack = chosen === undefined ? undefined : packNamed(chosen).name;
   if (list === undefined) return { composition: rest, landings: [],
     warnings: [] };
   const canvas = isObj(rest.canvas) ? rest.canvas : {};
@@ -81,15 +88,15 @@ export function composeSoundEvents(raw: Raw, dir: string): Composed {
     throw new Error('soundEvents must be a list of at most '
       + `${MAX_SOUND_EVENTS} events, in a composition with a canvas`);
   }
-  const bad = list.map((e, i) => check(e, i, frames / fps))
+  const bad = list.map((e, i) => check(e, i, frames / fps, pack))
     .filter((m): m is string => m !== null);
   if (bad.length > 0) throw new Error(bad.join('; '));
   fs.mkdirSync(dir, { recursive: true });
   const out = { sources: [] as unknown[], cues: [] as unknown[],
     landings: [] as Landing[], warnings: [] as string[] };
   (list as KitEvent[]).forEach((e, i) => {
-    const m = renderEvent(e, fps, frames / fps) as MadeEvent;
-    const id = `ev${i}-${m.kind === 'riser' ? 'rise' : m.kind}`;
+    const m = renderEvent(e, fps, frames / fps, pack) as MadeEvent;
+    const id = `ev${i}-${m.name ?? (m.kind === 'riser' ? 'rise' : m.kind)}`;
     if (m.startFrame < 0) {
       out.warnings.push(`${e.event} at ${e.at} s would start before the `
         + 'film; moved to the first frame, so its peak lands late');
@@ -117,7 +124,8 @@ export function composeSoundEvents(raw: Raw, dir: string): Composed {
  * their sounds are written to a folder of their own and the list is
  * replaced; otherwise the composition comes back as it was. */
 export function expandSoundEvents(raw: unknown): unknown {
-  if (!isObj(raw) || raw.soundEvents === undefined) return raw;
+  if (!isObj(raw) || (raw.soundEvents === undefined
+    && raw.soundPack === undefined)) return raw;
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'studio-sound-'));
   return composeSoundEvents(raw, dir).composition;
 }

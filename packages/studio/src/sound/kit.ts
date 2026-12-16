@@ -5,6 +5,8 @@
 import { DEFAULT_LEVEL_DB, LENGTH_LIMITS, NOMINAL_PEAK_DB, peakFrame,
   renderCue, type CueType } from './cues';
 import { clamp, dbToGain, peakOf } from './dsp';
+import { isMeaning, renderMeaning, type Meaning, type PackName }
+  from './pack-sound';
 import { HIT_LEAD } from './place';
 import { renderBed } from './signals';
 import type { Stereo } from './wav';
@@ -41,7 +43,9 @@ export interface KitEvent {
 }
 
 export interface MadeEvent {
-  kind: Kind;
+  kind: Kind | 'meaning';
+  /** The meaning asked for, when `kind` is 'meaning'. */
+  name?: string;
   audio: Stereo;
   /** First frame of the sound; may be fractional and negative. */
   startFrame: number;
@@ -52,6 +56,11 @@ export interface MadeEvent {
 }
 
 export const kindOf = (name: string): Kind | undefined => ALIASES[name];
+
+/** True when the kit can make the name: with a pack, every meaning
+ * too. The old names keep their old sounds in every case. */
+export const isKitEvent = (name: string, pack?: PackName): boolean =>
+  kindOf(name) !== undefined || (pack !== undefined && isMeaning(name));
 
 function peakNormal(s: Stereo): Stereo {
   const g = dbToGain(NOMINAL_PEAK_DB)
@@ -81,9 +90,23 @@ function made(e: KitEvent, fps: number, seconds: number): MadeEvent {
     gainDb: DEFAULT_LEVEL_DB[kind] + gain };
 }
 
-/** Renders the sound for one event; null for a name not in the kit. */
-export function renderEvent(e: KitEvent, fps: number, seconds: number)
-  : MadeEvent | null {
+/** A meaning in the pack, landing its moment on the event. */
+function madeMeaning(e: KitEvent, fps: number, pack: PackName): MadeEvent {
+  const r = renderMeaning(e.event as Meaning, pack, e.seed ?? 1);
+  const peak = e.at * fps;
+  return { kind: 'meaning', name: e.event, audio: r.audio, peakFrame: peak,
+    startFrame: peak - r.labels.syncAt * fps,
+    gainDb: -r.labels.underVoiceDb + Math.min(0, e.gainDb ?? 0) };
+}
+
+/** Renders the sound for one event; null for a name not in the kit.
+ * With a pack, a meaning is made in that pack; every other name is
+ * the same as without one. */
+export function renderEvent(e: KitEvent, fps: number, seconds: number,
+  pack?: PackName): MadeEvent | null {
+  if (pack !== undefined && isMeaning(e.event)) {
+    return madeMeaning(e, fps, pack);
+  }
   return kindOf(e.event) === undefined ? null : made(e, fps, seconds);
 }
 

@@ -1,6 +1,6 @@
 # video-tools
 
-Four small tools for editing video so cuts land where they should.
+Six small tools for editing video so cuts land where they should.
 Python does the audio and picture analysis (`py/`); TypeScript wraps it
 and checks every answer with zod.
 
@@ -24,6 +24,13 @@ and checks every answer with zod.
   with an easing curve (`linear`, `quadIn`, `quadOut`, `quadInOut`,
   `cubicInOut`, `sineInOut`, `expoOut`). Offsets overlap each join, so
   the output is shorter than the clips added together by the joins.
+- `motionChecks(file)`: pops, dead stops and stepping in a render, each
+  with frame numbers, seconds and a verdict (`pass`, `fail` or
+  `held for machine check`). Pops come from the studio's `findJumps`.
+  Thresholds are named constants in `src/motion-checks.ts`.
+- `contactSheet(file, outDir)`: `sheet.png` of 36 frames in 6 by 6 with
+  the time under each, and `join-f<frame>.png` for each cut: the two
+  frames before it and the two after. Needs FFmpeg with `drawtext`.
 
 ## Limits, said plainly
 

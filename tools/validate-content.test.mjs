@@ -99,7 +99,7 @@ test('--all lists absent packs without failing', () => {
     assert.equal(out.status, 0, out.stdout);
     assert.match(out.stdout, /ABSENT uae-market/);
     assert.match(out.stdout, /ABSENT absent-pack/);
-    assert.match(out.stdout, /ALL: 2 validated, 2 absent, 0 failed/);
+    assert.match(out.stdout, /ALL: 3 validated, 2 absent, 0 failed/);
   } finally {
     k.clean();
   }

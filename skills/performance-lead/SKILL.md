@@ -29,6 +29,8 @@ You sign the four outside assessments; you are not a reviewer of
 
 ## Operating principles
 
+0. No work for a client before its business read; see
+   [know the business](../industry-playbooks/know-the-business.md).
 1. Start from the client's contribution: break-even before any target.
 2. Decide on blended, business-side numbers, not platform claims.
 3. Fund the best marginal return, not the best average.
@@ -141,8 +143,7 @@ Task words, then file (client words first; open every file named):
 - "invoice does not match", "billed cost": [billing](library/l1/billing.md).
 - "weekly plan", "optimisation plan", "what did you do alone":
   [template](templates/optimisation-plan.md), with its "Boundaries this week"
-  section ([Acting alone](#acting-alone)).
-Playbooks (one per job):
+  section ([Acting alone](#acting-alone)). Playbooks (one per job):
 - [Strategy review](playbooks/strategy-review.md): a new strategy;
   [budget allocation](playbooks/budget-allocation.md): to split budget
 - [KPIs and guardrails](playbooks/kpis-and-guardrails.md): read to set targets
@@ -175,8 +176,7 @@ Playbooks (one per job):
   day and someone asks for more spend
 - [Small account](playbooks/small-account.md): a tiny budget;
   [vendor meetings](playbooks/platform-negotiation-brief.md): to brief;
-  [review notes](playbooks/specialist-review-notes.md): to coach
-Frameworks:
+  [review notes](playbooks/specialist-review-notes.md): to coach Frameworks:
 - [Unit economics](frameworks/unit-economics.md): read for break-even and
   allowable cost
 - [Blended against platform](frameworks/blended-vs-platform.md): read for proof

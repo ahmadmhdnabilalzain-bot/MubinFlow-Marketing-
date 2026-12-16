@@ -14,6 +14,7 @@ import { prepare } from "./prepare";
 import { readReferences } from "./refs";
 import { retainAfterDelivery } from "./retain-run";
 import { deliveredOf } from "./job-retain";
+import { storePictures } from "./store-pictures";
 import type { CostBasis, GeneratingMediaOptions } from "./types";
 
 export type {
@@ -198,17 +199,20 @@ async function make(o: GeneratingMediaOptions, client: string,
 
 async function store(o: GeneratingMediaOptions, client: string,
   r: MarketingMediaRequest, p: Ready, made: import("./types").Made) {
-  const lost = { ok: false as const, code: "render-refused" as const,
-    message: "the provider billed and made the file, but it could not be "
-      + "stored: the file is lost and the money is spent",
-    charged: { cost: made.cost, costBasis: made.costBasis } };
+  const lostWords = (layer?: number) => "the provider billed and made "
+    + `the file, but ${layer === undefined ? "it" : `layer ${layer}`} `
+    + "could not be stored: the file is lost and the money is spent";
+  const lost = (layer?: number) => ({ ok: false as const,
+    code: "render-refused" as const, message: lostWords(layer),
+    charged: { cost: made.cost, costBasis: made.costBasis } });
   const at = await o.clock.now();
-  const put = await o.files.put(client, { purpose: "media",
-    bytes: made.bytes, extension: made.extension });
-  if (!put.ok || !at.ok) return lost;
+  const put = await storePictures(o.files, client, made);
+  if (!put.ok) return lost(put.failed);
+  if (!at.ok) return lost();
+  const first = put.pictures[0]!.ref;
   const retention = made.providerRequestId === undefined ? undefined
     : await retainAfterDelivery(await deliveredOf(o, client, r, p, made,
-      put.ref), o.deleters?.[p.adapter.provider], () => at.instant);
+      first), o.deleters?.[p.adapter.provider], () => at.instant);
   const rec = madeRecord({ request: r, provider: p.adapter.provider, made,
     sheetHash: p.hash, readAt: p.adapter.table.readAt, at: at.instant,
     purpose: p.purpose, chosenBy: p.chosenBy,
@@ -216,11 +220,13 @@ async function store(o: GeneratingMediaOptions, client: string,
   const ev = await o.files.put(client, { purpose: "evidence",
     extension: "json",
     bytes: new TextEncoder().encode(JSON.stringify(rec.record)) });
-  if (!ev.ok) return lost;
+  if (!ev.ok) return lost();
   const extras: MadeExtras = { costBasis: made.costBasis,
     hash: rec.resultHash, provenance: ev.ref,
     mark: rec.record.mark };
-  return marketingOk({ result: put.ref, actualCost: made.cost, ...extras });
+  return marketingOk({ result: first,
+    actualCost: made.cost, ...extras,
+    ...(put.pictures.length > 1 ? { pictures: put.pictures } : {}) });
 }
 export * from "./prompt-index";
 export { HOOK_TOLERANCE_SECONDS, signHook, verifyHook } from "./hook-verify";
@@ -327,10 +333,24 @@ export {
   pickNb3Size,
 } from "./google-current-image";
 export type {
-  Nb3Options, Thinking as Nb3Thinking,
+  Nb3Made, Nb3Options, Thinking as Nb3Thinking,
 } from "./google-current-image";
+export { nb3Images } from "./google-current-out";
+export type { Nb3Image } from "./google-current-out";
+export { nb3Outputs } from "./google-current-rules";
+export type { Nb3Task } from "./google-current-rules";
 export { VEO_FACTS, veoRefusal } from "./google-current-veo";
 export type { VeoAsk, VeoFacts, VeoId } from "./google-current-veo";
 export {
   GOOGLE_CURRENT_PRICES, NB3_IMAGE_TOKENS,
 } from "./prices-google-current";
+export {
+  CLIP_MAX_SAMPLES, LIMITS as TAKE_LIMITS, TRUE_PEAK_MAX_DBTP, WER_MAX,
+  checkTake, wordErrorRate,
+} from "./take-check";
+export type {
+  Limits as TakeThresholds, Measure as TakeMeasure, TakeKind, TakeReport,
+  Transcribe,
+} from "./take-check";
+export { FAILED_CHECK, checkedTake } from "./take-retry";
+export type { CheckedAsk, CheckedTake, Generate } from "./take-retry";

@@ -112,7 +112,9 @@ public, paid or sent to people waits for the client's release.
 - [Captions and subtitles](captions.md): read when producing Arabic or
   English captions or subtitle files.
 - [Music and sound](music-and-sound.md): read when choosing music,
-  voice-over or sound effects.
+  voice-over or sound effects. When a new voice-over replaces one and
+  the film must re-time, the sound-designer pack's voice-led timing
+  framework holds the rules.
 - [AI video, voice and avatars](ai-video.md): read when generating or
   cloning video, voice or presenters.
 - [Programmatic video](programmatic-video.md): read when building

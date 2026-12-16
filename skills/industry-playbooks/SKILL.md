@@ -5,7 +5,7 @@ description: >-
   aesthetics, food and delivery, beauty and fitness, retail and online
   stores, education, home services, automotive, hospitality and
   tourism, B2B professional services, financial services, events,
-  government, luxury and FMCG.
+  government, luxury, FMCG and technology and software.
   Each file covers buyer, journey, channels, offers, proof, funnel
   KPIs, seasonality, regulatory flags, budgets, the first 90 days and
   failure modes. Also covers lead platforms (property and car portals,
@@ -70,6 +70,10 @@ the client's numbers always win over a range printed here.
   premium retail where price signals status.
 - [FMCG](fmcg.md): read for packaged food, drink, household and
   personal-care brands sold through shelves and apps.
+- [Technology and software](technology-and-software.md): read for B2B
+  software, AI products and platforms sold to UAE businesses.
+- [Know the business](know-the-business.md): read before any client
+  work, to write the business read every agent needs first.
 - [Lead platforms](lead-platforms.md): read before buying or judging any
   portal, listing, booking-link or job-board spend, and for the
   speed-to-lead rule and CRM routing of portal leads.

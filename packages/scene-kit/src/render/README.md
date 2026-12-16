@@ -48,3 +48,16 @@ with its shadow for compositing.
 
 Run `node --import tsx scripts/proof-render.ts out/` for the
 delivery-size proof set (needs bpy: `three-d/scripts/install-blender.sh`).
+
+## On the GPU studio
+
+With no local Blender, `renderSceneRemote(spec, outDir, { endpointId,
+key })` (`remote.ts`) sends one `blender` job to the studio
+(`engines/gpu-studio`) and writes the same files and `manifest.json`
+as `renderScene`. The scripts are read from the studio image
+(`scene-kit/render_scene.py`, copied by its Dockerfile), not sent:
+the studio runs image scripts only. A model file or an hdri background
+is refused (the job carries text only). The whole answer must stay
+under 9 MB, so keep views and size modest or render in several
+sets; the job file must stay under 2 MB. A failed job fails with the
+studio's words; there is no fallback to a local Blender.
