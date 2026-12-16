@@ -100,6 +100,17 @@ for a finished film.
   be spoken aloud; listen for it in the transcript check (see the
   generated-audio-faults framework).
 
+## Open-weight candidate (not ElevenLabs)
+
+Audar-TTS-V1-Flash is a candidate pending the owner's blind test
+(2026-12-16). Licence: commercial use allowed [S40300]. It runs on a
+4-core CPU through llama.cpp (Q4_K_M, 462 MB) but needs the gated
+neucodec codec, so no sample or measure exists yet. It is not an
+adapter model: nothing in `packages/media-gen` calls it, and a take
+from it goes in the `sound-pass` as an outside file with its
+settings. No ElevenLabs setting here applies to it. See
+`lab/voice-ab/MEASURES.md`. [S40302]
+
 ## Gemini speech
 
 Gemini speech arrives as 24 kHz source, not a broadcast master. Measure
