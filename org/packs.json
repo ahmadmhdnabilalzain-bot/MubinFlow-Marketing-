@@ -238,7 +238,8 @@
         "landing-page-build",
         "qa-report",
         "assessment-website",
-        "website-build"
+        "website-build",
+        "website-motion"
       ]
     },
     "marketing-analyst": {
@@ -264,6 +265,7 @@
       "minSources": 15,
       "templates": [
         "generation-plan",
+        "website-concept-pictures",
         "website-visuals"
       ]
     },

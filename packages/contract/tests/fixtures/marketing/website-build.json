@@ -10,6 +10,7 @@
     "builtFrom": [
       { "artifact": "website-copy", "version": 2 },
       { "artifact": "website-visuals", "version": 1 },
+      { "artifact": "website-motion", "version": 1 },
       { "artifact": "measurement-plan", "version": 1 },
       { "artifact": "website-build", "version": 1 }
     ],

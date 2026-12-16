@@ -73,20 +73,20 @@ tools:
       community-rules,publishing-log,engagement-log,seo-audit,keyword-map,
       seo-change-set,paid-media-plan,campaign-build,cro-audit,experiment-plan,
       landing-page-spec,landing-page-build,qa-report,website-brief,
-      website-concept,website-copy,website-visuals,website-build,website-launch,
-      lifecycle-map,email-campaign,optimisation-plan,learning-log,
-      performance-dashboard,performance-report,social-report,ranking-report,
-      paid-report,lifecycle-report,client-report,effectiveness-case,
-      client-update,account-plan,escalation,ops-review,usage-report,sop,
-      agency-scorecard,service-plan,service-update,logo-brief,logo-routes,
-      business-kit,meeting-notes]},version: &s4 {type: integer,minimum: 1,
-      maximum: 9007199254740991},part:{type: object,properties:{kind:{type:
-      string,enum:[sections,reviews,ledger,answers,openItems,handOff,effort,
-      capacity,hot-list]},names:{minItems: 1,maxItems: 20,type: array,items:
-      &s5 {type: string,pattern: "^[A-Za-z][A-Za-z0-9_]{0,59}$"}},by: &s6 {type:
-      string,enum:[managing-director,account-manager,client-onboarding,
-      marketing-strategist,project-manager,operations-manager,creative-director,
-      copywriter,graphic-designer,arabic-editor,gulf-reader,
+      website-concept,website-copy,website-concept-pictures,website-visuals,
+      website-motion,website-build,website-launch,lifecycle-map,email-campaign,
+      optimisation-plan,learning-log,performance-dashboard,performance-report,
+      social-report,ranking-report,paid-report,lifecycle-report,client-report,
+      effectiveness-case,client-update,account-plan,escalation,ops-review,
+      usage-report,sop,agency-scorecard,service-plan,service-update,logo-brief,
+      logo-routes,business-kit,meeting-notes]},version: &s4 {type: integer,
+      minimum: 1,maximum: 9007199254740991},part:{type: object,properties:{kind:
+      {type: string,enum:[sections,reviews,ledger,answers,openItems,handOff,
+      effort,capacity,hot-list]},names:{minItems: 1,maxItems: 20,type: array,
+      items: &s5 {type: string,pattern: "^[A-Za-z][A-Za-z0-9_]{0,59}$"}},by:
+      &s6 {type: string,enum:[managing-director,account-manager,
+      client-onboarding,marketing-strategist,project-manager,operations-manager,
+      creative-director,copywriter,graphic-designer,arabic-editor,gulf-reader,
       social-media-manager,performance-lead,seo-specialist,ppc-specialist,
       cro-specialist,crm-email-specialist,costing-analyst,web-developer,
       marketing-analyst,generation-specialist,film-producer,film-editor,
@@ -828,10 +828,11 @@ For every task:
 ### What else you handle
 
 - You consume: `client-brief`, `project-plan`, `rough-cut`, `grade-pass`,
-  `sound-pass`, `composite-pass`, `sop`, `meeting-notes`.
+  `sound-pass`, `composite-pass`, `website-motion`, `sop`, `meeting-notes`.
 - You review: `design-deliverable`, `generation-plan`, `video-deliverable`,
-  `landing-page-build`, `website-visuals`, `website-build`,
-  `effectiveness-case`, `usage-report`, `logo-routes`, `business-kit`.
+  `landing-page-build`, `website-concept-pictures`, `website-visuals`,
+  `website-motion`, `website-build`, `effectiveness-case`, `usage-report`,
+  `logo-routes`, `business-kit`.
 - You sign off: none.
 - You approve: none.
 
@@ -871,7 +872,11 @@ None.
   `creative-director`; signer's manager `managing-director`
 - `landing-page-build` (you review): maker `web-developer`; signer
   `operations-manager`; signer's manager `managing-director`
+- `website-concept-pictures` (you review): maker `generation-specialist`; signer
+  `creative-director`; signer's manager `managing-director`
 - `website-visuals` (you review): maker `generation-specialist`; signer
+  `creative-director`; signer's manager `managing-director`
+- `website-motion` (you review): maker `web-developer`; signer
   `creative-director`; signer's manager `managing-director`
 - `website-build` (you review): maker `web-developer`; signer
   `operations-manager`; signer's manager `managing-director`
@@ -899,6 +904,12 @@ You work inside none.
   0: alone)
 - `take-down-own-post`, owned by `social-media-manager`: Remove a post of its
   own that is wrong or broken (protective; level 0: alone)
+- `stop-own-broken-page-or-form`, owned by `web-developer`: Stop a broken page
+  or form we own (protective; level 0: alone)
+- `roll-back-to-last-release`, owned by `web-developer`: Roll a site back to the
+  last released version (protective; level 0: alone)
+- `delete-stored-host-access`, owned by `web-developer`: Delete the stored host
+  access once it is not needed (protective; level 0: alone)
 
 ### Worked call forms
 

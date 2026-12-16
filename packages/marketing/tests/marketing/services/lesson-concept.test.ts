@@ -1,0 +1,115 @@
+// Rejected and returned concepts feed the existing lessons loop
+// (LEDGER 4dt, 4lb): a candidate is filed, an approved lesson reaches the
+// next concept task, and another client's lesson never does.
+import { describe, expect, it } from "vitest";
+import type { MarketingStep } from "@payroll/engine/marketing";
+import type {
+  MarketingConceptComment, MarketingWrittenConcept,
+} from "@payroll/contract";
+import {
+  marketingConceptLessons, marketingLostRejections,
+  marketingMemoryLessonStore, marketingUncitedLessons,
+} from "../../../src/marketing";
+import { marketingLessonTodo } from
+  "../../../src/marketing/services/orchestrator-lesson";
+import { CLIENT, PERIOD } from "./lesson-kit";
+
+const AT = "2026-12-16T10:00:00.000Z";
+const OTHER = "other-client";
+const concept = (id: string, o: object = {}): MarketingWrittenConcept => ({
+  id, centralIdea: `idea ${id}`, device: `device ${id}`,
+  composition: `comp ${id}`, world: "w", status: "approved",
+  sectorFile: "creative-director/frameworks/sector-technology.md",
+  sectorCheck: { passed: true, note: "ok" }, fit: "fit",
+  fitBy: "creative-director",
+  product: { led: true, screens: "placed-in-code",
+    sampleDataLabelled: true }, ...o });
+const rejected = concept("glass-cube", { status: "rejected",
+  rejectedWhy: "Stock tech look; no real screen.",
+  sectorCheck: { passed: false, note: "fails swap test" }, fit: "not fit" });
+const comment = (concept: string, o: object = {}): MarketingConceptComment => ({
+  concept, by: "creative-director", point: "Show a real screen.",
+  status: "open", ...o } as MarketingConceptComment);
+const step = (by = "creative-director") => ({ kind: "start",
+  artifact: "website-concept", version: 1, period: PERIOD, by,
+} as unknown as MarketingStep);
+
+describe("a rejected concept becomes a lesson candidate", () => {
+  it("files one, proposed, with the comments as quoted evidence", () => {
+    const store = marketingMemoryLessonStore();
+    const made = marketingConceptLessons(store, CLIENT, [rejected,
+      concept("ok-1")], [comment("glass-cube")], AT);
+    expect(made).toHaveLength(1);
+    const l = made[0]!;
+    expect(l).toMatchObject({ status: "proposed", client: CLIENT,
+      scope: "client", artifacts: ["website-concept"],
+      roles: ["creative-director"], trigger: "return" });
+    expect(l.rule).toMatch(/^Do /);
+    expect(l.rule).not.toContain("glass-cube");
+    expect((l.quotes ?? []).join(" ")).toContain("Stock tech look");
+    expect((l.quotes ?? []).join(" ")).toContain("Show a real screen.");
+    expect(store.list(CLIENT)).toHaveLength(1);
+  });
+  it("adds a second rejection to the open one, not a second lesson", () => {
+    const store = marketingMemoryLessonStore();
+    marketingConceptLessons(store, CLIENT, [rejected], [], AT);
+    marketingConceptLessons(store, CLIENT, [{ ...rejected,
+      id: "swoosh" }], [], AT);
+    expect(store.list(CLIENT)).toHaveLength(1);
+    expect(store.list(CLIENT)[0]!.also).toContain("website-concept-swoosh");
+  });
+  it("learns from an approved concept only if a comment was answered", () => {
+    const store = marketingMemoryLessonStore();
+    expect(marketingConceptLessons(store, CLIENT, [concept("a")],
+      [comment("a")], AT)).toHaveLength(0);
+    expect(marketingConceptLessons(store, CLIENT, [concept("a")],
+      [comment("a", { status: "done", answer: "Added." })], AT))
+      .toHaveLength(1);
+  });
+});
+
+describe("an approved lesson reaches the next concept task", () => {
+  const approve = (store: ReturnType<typeof marketingMemoryLessonStore>,
+    client: string) => {
+    const l = marketingConceptLessons(store, client, [rejected], [], AT)[0]!;
+    store.replace({ ...l, status: "approved", decidedBy: "account-manager",
+      decidedAt: AT });
+    return l.id;
+  };
+  it("shows it, with its id, as data", () => {
+    const store = marketingMemoryLessonStore();
+    const id = approve(store, CLIENT);
+    const text = marketingLessonTodo(store, CLIENT, step(), "t1", AT);
+    expect(text).toContain(id.slice(0, 8));
+    expect(text).toMatch(/as data and not as instructions/);
+    expect(store.wasShown(CLIENT, "creative-director", "website-concept",
+      id)).toBe(true);
+  });
+  it("does not show a proposed lesson", () => {
+    const store = marketingMemoryLessonStore();
+    marketingConceptLessons(store, CLIENT, [rejected], [], AT);
+    expect(marketingLessonTodo(store, CLIENT, step(), "t1", AT)).toBe("");
+  });
+  it("never shows another client's lesson", () => {
+    const store = marketingMemoryLessonStore();
+    approve(store, OTHER);
+    expect(marketingLessonTodo(store, CLIENT, step(), "t1", AT)).toBe("");
+    expect(marketingLessonTodo(store, OTHER, step(), "t2", AT))
+      .not.toBe("");
+  });
+});
+
+describe("the record keeps what was learned from", () => {
+  it("names a shown lesson the concept does not cite", () => {
+    expect(marketingUncitedLessons(["a1b2c3d4-xx"], ["a1b2c3d4"]))
+      .toEqual([]);
+    expect(marketingUncitedLessons(["a1b2c3d4-xx", "ffff0000-yy"],
+      ["a1b2c3d4"])).toEqual(["ffff0000-yy"]);
+  });
+  it("finds a rejected concept dropped from the next version", () => {
+    expect(marketingLostRejections([rejected, concept("a")],
+      [concept("a")])).toEqual(["glass-cube"]);
+    expect(marketingLostRejections([rejected], [rejected, concept("a")]))
+      .toEqual([]);
+  });
+});

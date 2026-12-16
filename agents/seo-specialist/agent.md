@@ -63,20 +63,20 @@ tools:
       community-rules,publishing-log,engagement-log,seo-audit,keyword-map,
       seo-change-set,paid-media-plan,campaign-build,cro-audit,experiment-plan,
       landing-page-spec,landing-page-build,qa-report,website-brief,
-      website-concept,website-copy,website-visuals,website-build,website-launch,
-      lifecycle-map,email-campaign,optimisation-plan,learning-log,
-      performance-dashboard,performance-report,social-report,ranking-report,
-      paid-report,lifecycle-report,client-report,effectiveness-case,
-      client-update,account-plan,escalation,ops-review,usage-report,sop,
-      agency-scorecard,service-plan,service-update,logo-brief,logo-routes,
-      business-kit,meeting-notes]},version: &s4 {type: integer,minimum: 1,
-      maximum: 9007199254740991},part:{type: object,properties:{kind:{type:
-      string,enum:[sections,reviews,ledger,answers,openItems,handOff,effort,
-      capacity,hot-list]},names:{minItems: 1,maxItems: 20,type: array,items:
-      &s5 {type: string,pattern: "^[A-Za-z][A-Za-z0-9_]{0,59}$"}},by: &s6 {type:
-      string,enum:[managing-director,account-manager,client-onboarding,
-      marketing-strategist,project-manager,operations-manager,creative-director,
-      copywriter,graphic-designer,arabic-editor,gulf-reader,
+      website-concept,website-copy,website-concept-pictures,website-visuals,
+      website-motion,website-build,website-launch,lifecycle-map,email-campaign,
+      optimisation-plan,learning-log,performance-dashboard,performance-report,
+      social-report,ranking-report,paid-report,lifecycle-report,client-report,
+      effectiveness-case,client-update,account-plan,escalation,ops-review,
+      usage-report,sop,agency-scorecard,service-plan,service-update,logo-brief,
+      logo-routes,business-kit,meeting-notes]},version: &s4 {type: integer,
+      minimum: 1,maximum: 9007199254740991},part:{type: object,properties:{kind:
+      {type: string,enum:[sections,reviews,ledger,answers,openItems,handOff,
+      effort,capacity,hot-list]},names:{minItems: 1,maxItems: 20,type: array,
+      items: &s5 {type: string,pattern: "^[A-Za-z][A-Za-z0-9_]{0,59}$"}},by:
+      &s6 {type: string,enum:[managing-director,account-manager,
+      client-onboarding,marketing-strategist,project-manager,operations-manager,
+      creative-director,copywriter,graphic-designer,arabic-editor,gulf-reader,
       social-media-manager,performance-lead,seo-specialist,ppc-specialist,
       cro-specialist,crm-email-specialist,costing-analyst,web-developer,
       marketing-analyst,generation-specialist,film-producer,film-editor,
@@ -867,8 +867,8 @@ For every task:
 - You consume: `client-brief`, `access-checklist`, `research-dossier`,
   `marketing-strategy`, `measurement-plan`, `budget-allocation`, `project-plan`,
   `copy-deliverable`, `landing-page-build`, `qa-report`, `website-brief`,
-  `website-copy`, `website-visuals`, `website-build`, `website-launch`,
-  `optimisation-plan`, `sop`, `meeting-notes`.
+  `website-copy`, `website-visuals`, `website-motion`, `website-build`,
+  `website-launch`, `optimisation-plan`, `sop`, `meeting-notes`.
 - You review: `landing-page-build`, `qa-report`, `website-build`.
 - You sign off: none.
 - You approve: none.

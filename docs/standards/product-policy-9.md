@@ -2,6 +2,18 @@
 
 Part 9 of 9.
 
+#### `effectiveness-case`
+Service: agency-only. Cadence: quarterly.
+Client approval: none. Release: no.
+Screen: not in the product.
+Needs: measurement-plan, client-report.
+
+#### `logo-brief`
+Service: logo-identity. Cadence: once.
+Client approval: always. Release: yes, by person.
+Screen: queue, with the action it feeds.
+Needs: client-brief.
+
 #### `logo-routes`
 Service: logo-identity. Cadence: once.
 Client approval: always. Release: yes, by person.

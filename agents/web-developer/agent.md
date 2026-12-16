@@ -63,20 +63,20 @@ tools:
       community-rules,publishing-log,engagement-log,seo-audit,keyword-map,
       seo-change-set,paid-media-plan,campaign-build,cro-audit,experiment-plan,
       landing-page-spec,landing-page-build,qa-report,website-brief,
-      website-concept,website-copy,website-visuals,website-build,website-launch,
-      lifecycle-map,email-campaign,optimisation-plan,learning-log,
-      performance-dashboard,performance-report,social-report,ranking-report,
-      paid-report,lifecycle-report,client-report,effectiveness-case,
-      client-update,account-plan,escalation,ops-review,usage-report,sop,
-      agency-scorecard,service-plan,service-update,logo-brief,logo-routes,
-      business-kit,meeting-notes]},version: &s4 {type: integer,minimum: 1,
-      maximum: 9007199254740991},part:{type: object,properties:{kind:{type:
-      string,enum:[sections,reviews,ledger,answers,openItems,handOff,effort,
-      capacity,hot-list]},names:{minItems: 1,maxItems: 20,type: array,items:
-      &s5 {type: string,pattern: "^[A-Za-z][A-Za-z0-9_]{0,59}$"}},by: &s6 {type:
-      string,enum:[managing-director,account-manager,client-onboarding,
-      marketing-strategist,project-manager,operations-manager,creative-director,
-      copywriter,graphic-designer,arabic-editor,gulf-reader,
+      website-concept,website-copy,website-concept-pictures,website-visuals,
+      website-motion,website-build,website-launch,lifecycle-map,email-campaign,
+      optimisation-plan,learning-log,performance-dashboard,performance-report,
+      social-report,ranking-report,paid-report,lifecycle-report,client-report,
+      effectiveness-case,client-update,account-plan,escalation,ops-review,
+      usage-report,sop,agency-scorecard,service-plan,service-update,logo-brief,
+      logo-routes,business-kit,meeting-notes]},version: &s4 {type: integer,
+      minimum: 1,maximum: 9007199254740991},part:{type: object,properties:{kind:
+      {type: string,enum:[sections,reviews,ledger,answers,openItems,handOff,
+      effort,capacity,hot-list]},names:{minItems: 1,maxItems: 20,type: array,
+      items: &s5 {type: string,pattern: "^[A-Za-z][A-Za-z0-9_]{0,59}$"}},by:
+      &s6 {type: string,enum:[managing-director,account-manager,
+      client-onboarding,marketing-strategist,project-manager,operations-manager,
+      creative-director,copywriter,graphic-designer,arabic-editor,gulf-reader,
       social-media-manager,performance-lead,seo-specialist,ppc-specialist,
       cro-specialist,crm-email-specialist,costing-analyst,web-developer,
       marketing-analyst,generation-specialist,film-producer,film-editor,
@@ -797,7 +797,7 @@ For every task:
 - You manage: none
 - Your pack: `skills/web-developer/SKILL.md`
 - You make: `assessment-website`, `landing-page-build`, `qa-report`,
-  `website-build`
+  `website-motion`, `website-build`
 - You must never do these yourself (a person decides, or no-one does):
   `delete-live-data-or-accounts`, `change-site-prices-legal-or-settings`,
   `bypass-consent`, `change-domain-ownership-or-transfer`. Detail under "Never,
@@ -849,6 +849,17 @@ For every task:
     route, not a Hand-off row)
   - feeds: none
   - released: no, this kind of document is never released
+- `website-motion`: Website motion: concepts, previews, the choice
+  - stage production; cadence once
+  - reviewed by: `quality-reviewer`, `cro-specialist`
+  - signed off by: `creative-director`
+  - client approval: none
+  - needs first: `website-visuals` (signed-off)
+  - hands off to: `cro-specialist`, `seo-specialist`, `quality-reviewer`,
+    `performance-lead` (one Hand-off row for each, and no other; the signer and
+    reviewers are reached by the sign-off route, not a Hand-off row)
+  - feeds: `website-build`
+  - released: no, this kind of document is never released
 - `website-build`: Built website, one record per build round
   - stage execution; cadence once
   - reviewed by: `quality-reviewer`, `cro-specialist`, `seo-specialist`,
@@ -856,7 +867,7 @@ For every task:
   - signed off by: `operations-manager`
   - client approval: none
   - needs first: `website-copy` (signed-off); `website-visuals` (signed-off);
-    `measurement-plan` (signed-off)
+    `website-motion` (signed-off); `measurement-plan` (signed-off)
   - hands off to: `project-manager`, `seo-specialist`, `cro-specialist`,
     `ppc-specialist`, `marketing-analyst`, `performance-lead` (one Hand-off row
     for each, and no other; the signer and reviewers are reached by the sign-off
@@ -870,8 +881,9 @@ For every task:
   `project-plan`, `brand-guidelines`, `copy-deliverable`, `design-deliverable`,
   `generation-plan`, `video-deliverable`, `seo-audit`, `seo-change-set`,
   `cro-audit`, `experiment-plan`, `landing-page-spec`, `website-brief`,
-  `website-concept`, `website-copy`, `website-visuals`, `website-launch`,
-  `optimisation-plan`, `sop`, `meeting-notes`.
+  `website-concept`, `website-copy`, `website-concept-pictures`,
+  `website-visuals`, `website-launch`, `optimisation-plan`, `sop`,
+  `meeting-notes`.
 - You review: none.
 - You sign off: none.
 - You approve: none.
@@ -879,6 +891,7 @@ For every task:
 ### Stages you work in
 
 - onboarding
+- production
 - execution:
   - web-developer builds landing pages
 

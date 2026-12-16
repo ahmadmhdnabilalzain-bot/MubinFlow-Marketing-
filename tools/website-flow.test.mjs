@@ -6,7 +6,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadLifecycle } from './lib/split.mjs';
-import { doneProblems, decider } from './lib/step-loop.mjs';
+import {
+  doneProblems, decider, startProblems, approvalProblems,
+  conceptProblems, chosenProblems, conceptLoopProblems, chainProblems,
+  citeProblems, openPoints, selfSignProblems, CHAIN,
+} from './lib/step-loop.mjs';
+import { refusals } from './visual-flow.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => JSON.parse(fs.readFileSync(path.join(root, p), 'utf8'));
@@ -38,7 +43,10 @@ test('the steps force the order: each needs the one before', () => {
   const needs = (id) => life[id].needs.map((n) => n.artifact);
   assert.ok(needs('website-concept').includes('website-brief'));
   assert.ok(needs('website-copy').includes('website-concept'));
-  assert.ok(needs('website-visuals').includes('website-concept'));
+  assert.ok(needs('website-concept-pictures').includes('website-concept'));
+  assert.ok(needs('website-visuals').includes('website-concept-pictures'));
+  assert.ok(needs('website-motion').includes('website-visuals'));
+  assert.ok(needs('website-build').includes('website-motion'));
   assert.ok(needs('website-build').includes('website-copy'));
   assert.ok(needs('website-build').includes('website-visuals'));
   assert.ok(needs('website-launch').includes('website-build'));
@@ -57,6 +65,12 @@ test('review roles follow the brief', () => {
       'seo-specialist']);
   assert.deepEqual(arts.get('website-visuals').reviewers,
     ['creative-director', 'quality-reviewer']);
+  assert.deepEqual(arts.get('website-concept-pictures').reviewers,
+    ['quality-reviewer', 'marketing-strategist']);
+  assert.equal(arts.get('website-concept-pictures').producer,
+    'generation-specialist');
+  assert.deepEqual(arts.get('website-motion').reviewers,
+    ['quality-reviewer', 'cro-specialist']);
   assert.equal(arts.get('website-copy').signOff, 'creative-director');
   assert.equal(arts.get('website-launch').signOff, 'operations-manager');
 });
@@ -135,4 +149,196 @@ test('the order file holds the sections the owner named', () => {
     'signed-steps']) assert.ok(o.sections.includes(k), k);
   for (const a of o.assessments) assert.ok(arts.has(a), a);
   assert.ok(record.fields.orderFileVersion);
+});
+
+// The picture steps (LEDGER 4kp, 4kq, 4ku): the order is enforced.
+const PICTURE = ['website-concept-pictures', 'website-visuals',
+  'website-motion'];
+
+test('the steps run concepts, pictures, motion, then the build', () => {
+  const at = (id) => record.steps.indexOf(id);
+  assert.ok(at('website-concept') < at('website-concept-pictures'));
+  assert.ok(at('website-concept-pictures') < at('website-visuals'));
+  assert.ok(at('website-visuals') < at('website-motion'));
+  assert.ok(at('website-motion') < at('website-build'));
+});
+
+test('the creative director signs every picture step, the client none', () => {
+  for (const id of PICTURE) {
+    assert.equal(arts.get(id).signOff, 'creative-director', id);
+    assert.equal(life[id].clientApproval, 'none', id);
+    assert.equal(life[id].release, false, id);
+  }
+});
+
+const DONE = { role: 'creative-director', kind: 'sign-off',
+  orderFileVersion: 2, points: [] };
+const concepts = (n) => Array.from({ length: n }, (_x, i) => ({
+  id: `c${i}`, centralIdea: `idea ${i}`, device: `device ${i}`,
+  composition: `composition ${i}`, world: `world ${i}` }));
+const body = (bar = 'premium', rank = 1) => ({
+  ranking: [{ concept: 'c0', rank, bar }],
+  choice: { winner: 'c0', approvedBy: 'creative-director' } });
+
+test('no set before a chosen concept picture', () => {
+  const needs = life['website-visuals'].needs.map((n) => n.artifact);
+  assert.deepEqual(startProblems('website-visuals', ['brand-guidelines'],
+    needs), ['website-visuals: website-concept-pictures is not signed off']);
+  assert.deepEqual(startProblems('website-visuals',
+    ['brand-guidelines', 'website-concept-pictures'], needs), []);
+  assert.deepEqual(chosenProblems(body()), []);
+  assert.equal(chosenProblems(body('not premium')).length, 1);
+  assert.equal(chosenProblems(body('premium', 2)).length, 1);
+});
+
+test('no motion before an approved set', () => {
+  const needs = life['website-motion'].needs.map((n) => n.artifact);
+  assert.deepEqual(startProblems('website-motion', [], needs),
+    ['website-motion: website-visuals is not signed off']);
+});
+
+test('no approval by anyone but the creative director', () => {
+  for (const id of PICTURE) {
+    assert.deepEqual(approvalProblems({ ...DONE, artifact: id }), []);
+    assert.equal(approvalProblems({ ...DONE, artifact: id,
+      role: 'web-developer' }).length, 1);
+    assert.equal(approvalProblems({ ...DONE, artifact: id,
+      decidedBy: 'owner' }).length, 1);
+    assert.equal(approvalProblems({ ...DONE, artifact: id,
+      role: 'client' }).length, 2);
+  }
+  assert.deepEqual(approvalProblems({ artifact: 'website-copy',
+    role: 'client', kind: 'sign-off' }), []);
+});
+
+test('fewer than five concepts, or shared ones, are refused', () => {
+  assert.deepEqual(conceptProblems(concepts(5)), []);
+  for (const n of [0, 3, 4, 6]) {
+    assert.equal(conceptProblems(concepts(n))[0],
+      `concepts: ${n}, a landing page has 5`);
+  }
+  const twin = concepts(5);
+  twin[3].device = ' Device 0 ';
+  assert.deepEqual(conceptProblems(twin), ['concept c3: device is shared']);
+});
+
+const FULL = [...CHAIN, 'website-concept'];
+
+test('the flow tool refuses a step out of sequence', () => {
+  const order = { signed: CHAIN };
+  const set = { artifact: 'website-visuals', role: 'generation-specialist',
+    kind: 'make' };
+  assert.deepEqual(refusals(order, set, undefined,
+    ['website-concept-pictures', 'brand-guidelines']),
+  ['website-visuals: website-concept-pictures is not signed off']);
+  const sign = { ...DONE, artifact: 'website-concept-pictures' };
+  const doc = { body: { concepts: concepts(5), ...body() } };
+  const ok = { signed: FULL };
+  assert.deepEqual(refusals(ok, sign, doc, ['website-concept'],
+    'generation-specialist'), []);
+  const four = { body: { concepts: concepts(4), ...body() } };
+  assert.equal(refusals(ok, sign, four, ['website-concept'],
+    'generation-specialist').length, 1);
+});
+
+test('a sign-off by the producer of the same artifact is refused', () => {
+  for (const id of PICTURE) {
+    const maker = arts.get(id).producer;
+    assert.notEqual(maker, arts.get(id).signOff, `${id} maker and signer`);
+    assert.equal(selfSignProblems({ artifact: id, kind: 'sign-off',
+      role: maker }, maker).length, 1);
+    assert.deepEqual(selfSignProblems({ artifact: id, kind: 'sign-off',
+      role: 'creative-director' }, maker), []);
+  }
+  const order = { signed: FULL };
+  const rec = { ...DONE, artifact: 'website-concept-pictures',
+    role: 'generation-specialist' };
+  const doc = { body: { concepts: concepts(5), ...body() } };
+  assert.ok(refusals(order, rec, doc, ['website-concept'],
+    'generation-specialist').some((p) => /does not sign it/.test(p)));
+});
+
+test('no concept and no picture without the signed chain, ours too', () => {
+  for (const step of ['website-concept', ...PICTURE]) {
+    assert.equal(chainProblems(step, []).length, CHAIN.length);
+    assert.deepEqual(chainProblems(step, CHAIN), []);
+  }
+  const rec = { artifact: 'website-concept', role: 'creative-director',
+    kind: 'make' };
+  const bad = refusals({ signed: CHAIN.slice(0, 6) }, rec, undefined, [],
+    'creative-director');
+  assert.deepEqual(bad, ['website-concept: the signed chain lacks '
+    + 'website-brief']);
+});
+
+const written = (n, over = {}) => Array.from({ length: n }, (_x, i) => ({
+  id: `w${i}`, centralIdea: `idea ${i}`, device: `device ${i}`,
+  composition: `comp ${i}`, world: 'same world',
+  status: i < 5 ? 'approved' : 'rejected', rejectedWhy: 'no fit',
+  sectorFile: 'sector-technology.md', sectorCheck: { passed: true },
+  fit: 'fit', product: { led: i < 3, screens: 'placed-in-code' },
+  ...over }));
+const loop = (list, extra = {}) => ({ landingConcepts: list,
+  conceptComments: [], business: { software: false }, ...extra });
+
+test('eight written, five approved, none with a comment open', () => {
+  assert.deepEqual(conceptLoopProblems(loop(written(8))), []);
+  assert.deepEqual(conceptLoopProblems(loop(written(7))),
+    ['concepts: 7 written, at least 8']);
+  const four = written(8);
+  four[4].status = 'rejected';
+  assert.deepEqual(conceptLoopProblems(loop(four)),
+    ['concepts: 4 approved, 5 needed']);
+  const open = loop(written(8), { conceptComments: [{ concept: 'w1',
+    status: 'open' }] });
+  assert.deepEqual(conceptLoopProblems(open),
+    ['concept w1: a comment is unanswered']);
+});
+
+test('fit and the sector check are needed; the medium may repeat', () => {
+  const list = written(8);
+  list[0].sectorCheck.passed = false;
+  list[1].fit = 'not fit';
+  assert.equal(conceptLoopProblems(loop(list)).length, 2);
+  assert.deepEqual(conceptLoopProblems(loop(written(8))), []);
+  const same = written(8);
+  same[2].composition = 'comp 1';
+  assert.deepEqual(conceptLoopProblems(loop(same)),
+    ['concept w2: composition is shared']);
+});
+
+test('a software business shows the real product in three of five', () => {
+  const sw = { business: { software: true } };
+  assert.deepEqual(conceptLoopProblems(loop(written(8), sw)), []);
+  const two = written(8);
+  two[2].product.led = false;
+  assert.deepEqual(conceptLoopProblems(loop(two, sw)),
+    ['concepts: software shows the product in 2 of five, at least 3']);
+});
+
+test('the concept cites the strategy, the direction and the screens', () => {
+  const src = (...s) => ({ sourcesRead: s.map((source) => ({ source })) });
+  assert.deepEqual(citeProblems(src('marketing-strategy',
+    'creative-direction', 'product-screen-inventory')), []);
+  assert.equal(citeProblems(src()).length, 3);
+  assert.deepEqual(citeProblems(src('marketing-strategy',
+    'creative-direction')), ['website-concept: it does not cite '
+    + 'product-screen-inventory']);
+});
+
+test('a point of the creative director left unanswered blocks the next', () => {
+  const point = (o) => ({ id: 'P1', raisedBy: 'creative-director',
+    status: 'open', ...o });
+  const recs = [{ artifact: 'website-concept', points: [point({})] }];
+  assert.deepEqual(openPoints(recs), ['website-concept: point P1 of the '
+    + 'creative director is unanswered']);
+  const next = { artifact: 'website-concept-pictures', role:
+    'generation-specialist', kind: 'make' };
+  assert.ok(refusals({ signed: [...FULL], records: recs }, next, undefined,
+    [], 'generation-specialist').some((p) => /unanswered/.test(p)));
+  const fixed = [{ artifact: 'website-concept', points: [point({
+    status: 'closed', answer: 'Done' })] }];
+  assert.deepEqual(openPoints(fixed), []);
+  assert.deepEqual(openPoints([{ artifact: 'x', points: [point({
+    raisedBy: 'quality-reviewer' })] }]), []);
 });

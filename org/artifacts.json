@@ -981,8 +981,26 @@
       "signOff": "creative-director"
     },
     {
+      "id": "website-concept-pictures",
+      "name": "Website concept pictures: five concepts, one chosen",
+      "stage": "production",
+      "inProduct": true,
+      "producer": "generation-specialist",
+      "consumers": [
+        "creative-director",
+        "graphic-designer",
+        "web-developer",
+        "copywriter"
+      ],
+      "reviewers": [
+        "quality-reviewer",
+        "marketing-strategist"
+      ],
+      "signOff": "creative-director"
+    },
+    {
       "id": "website-visuals",
-      "name": "Website visuals: images, 3D and graphics",
+      "name": "Website visuals: picture plan and set",
       "stage": "production",
       "inProduct": true,
       "producer": "generation-specialist",
@@ -994,6 +1012,24 @@
       "reviewers": [
         "creative-director",
         "quality-reviewer"
+      ],
+      "signOff": "creative-director"
+    },
+    {
+      "id": "website-motion",
+      "name": "Website motion: concepts, previews, the choice",
+      "stage": "production",
+      "inProduct": true,
+      "producer": "web-developer",
+      "consumers": [
+        "cro-specialist",
+        "seo-specialist",
+        "quality-reviewer",
+        "performance-lead"
+      ],
+      "reviewers": [
+        "quality-reviewer",
+        "cro-specialist"
       ],
       "signOff": "creative-director"
     },

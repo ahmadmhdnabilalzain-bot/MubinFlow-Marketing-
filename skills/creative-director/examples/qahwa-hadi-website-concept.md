@@ -21,6 +21,62 @@
 - Swap test: passed; another roastery cannot use the page order without
   the roasting drum and the dated batches that only this client has.
 
+## Business
+
+- Sector: hospitality, a roastery
+- Software: no
+- Reaction wanted: I want to taste this and visit the roastery.
+
+## Sources read
+
+| Source | Cited |
+|--------|-------|
+| marketing-strategy | online bean orders |
+| creative-direction | warm, exact tone |
+| product-screen-inventory | the order form, the bean grid |
+
+## Lessons shown
+
+- a1b2c3d4: the approved lesson of this client on keeping the product
+  in a concept; cited in the sources above.
+
+## Landing concepts
+
+Eight written; five approved. Sector file for all: `sector-hospitality.md`.
+
+One line each: id, status, idea; device; composition; world.
+
+- bean-path, approved: a bean to the cup; a thread of light; a low wide
+  line; the roastery floor.
+- drum-glow, approved: roasting is heat; a cut-open drum; one centred
+  cut-away; inside the drum.
+- quoz-map, approved: the district's own; a map with pins; a map from
+  above; Al Quoz at dusk.
+- cup-layers, approved: a cup as landscape; orbiting notes; cup low
+  left; a dark studio table.
+- sack-skyline, approved: origin arrives by sea; sacks as skyline; a row
+  on the horizon; the quay at dawn.
+- roast-clock, rejected: time is flavour; a clock face; a ring; a white
+  studio.
+- origin-globe, rejected: a journey; a spinning globe; a globe, centred;
+  space.
+- steam-poster, rejected: warmth; rising steam; steam over a mug; a pale
+  kitchen.
+
+Fit and sector check, by `creative-director`: fit and passed for the five
+approved. Rejected: roast-clock reads as a watch advert; origin-globe
+fails the sector check (the importer's stock globe); steam-poster fails
+the swap test. Product-led: not applicable, no software.
+
+## Concept comments
+
+| Concept | Point | Status | Answer |
+|---------|-------|--------|--------|
+| bean-path | The thread must read on a phone | done | Six pixels wide |
+| drum-glow | Show a plate with a batch number | done | Plate added, checked |
+| cup-layers | Make the cup white | refused | Cream is the brand ground |
+| roast-clock | Show the beans too | open | Concept rejected |
+
 ## Page map
 
 | Page | Purpose | Main sections | Languages | Visitor action |
@@ -39,8 +95,8 @@
   copper B5651D as the accent.
 - Imagery: the client's own photographs of the drum and the beans in
   window light; no stock images, no people's faces.
-- Motion: one slow scroll story on Home, 600 ms fades elsewhere; with
-  reduced motion set, the story is a still sequence.
+- Motion: limits only: 600 ms at most per move; with reduced motion set,
+  a still. The movement is chosen in `website-motion`, after the pictures.
 
 ## Tone and Arabic
 
@@ -53,10 +109,11 @@
 ## Visual and 3D direction
 
 - Direction: close, warm, tactile images of beans, steam and the drum.
-- 3D: one slowly turning bean made in Blender for the Home hero,
-  exported as a small web model.
-- Fallback: a still image of the same bean where 3D cannot load.
-- Weight limit: Home stays under 1.5 MB on first load, the 3D model
+- 3D: Not applicable: no 3D model is made for the page; the Home hero
+  comes from `website-concept-pictures`, and Blender only where the
+  client's own bag must keep its exact shape.
+- Fallback: Not applicable: no 3D on the page.
+- Weight limit: Home stays under 1.5 MB on first load, pictures
   included.
 
 ## Open items
@@ -65,7 +122,7 @@
 |---|---|---|
 | Client approval of the idea and page map | Hadi, owner | 2027-01-08 |
 | Confirm the batch dates may be public | Hadi, owner | 2027-01-08 |
-| Risk: 3D slows old phones | `cro-specialist` | 2027-01-22 |
+| Risk: heavy pictures slow old phones | `cro-specialist` | 2027-01-22 |
 | Risk: too few photographs | `generation-specialist` | 2027-01-12 |
 
 ## Hand-off
@@ -74,6 +131,6 @@
 |---|---|---|
 | `copywriter` | Write every page, English and Arabic | 2027-01-15 |
 | `graphic-designer` | Build the grid, labels and icons | 2027-01-15 |
-| `generation-specialist` | Plan the bean model and image prompts | 2027-01-12 |
+| `generation-specialist` | Review the five concept prompts | 2027-01-12 |
 | `web-developer` | Plan the build from the page map | 2027-01-19 |
 | `cro-specialist` | Review the page map for the order path | 2027-01-12 |

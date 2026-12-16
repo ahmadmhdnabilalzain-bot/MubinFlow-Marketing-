@@ -7,6 +7,11 @@ import {
 } from "./marketing-fields";
 import { marketingArtifact } from "./marketing-envelope";
 import { requireBuiltFrom } from "./marketing-attention-case";
+import {
+  MarketingConceptComment,
+  MarketingWrittenConcept,
+  checkConceptLoop,
+} from "./marketing-landing-concepts";
 
 const Page = z.strictObject({
   page: text(1, 80),
@@ -46,9 +51,29 @@ const Visual = marketingSection({
   weightLimit: text(1, 300),
 });
 
+const Business = marketingSection({
+  sector: text(1, 120),
+  software: z.boolean(),
+  reactionWanted: marketingProse(300),
+});
+
+/** What the concept writer read and cites: the signed strategy and
+ * direction and the product's screens (LEDGER, the signed chain). */
+export const MARKETING_CONCEPT_SOURCES = ["marketing-strategy",
+  "creative-direction", "product-screen-inventory"] as const;
+const SourceRead = z.strictObject({
+  source: z.enum(MARKETING_CONCEPT_SOURCES),
+  cited: marketingProse(300),
+});
+
 /** The body of the website concept, one key per section. */
 export const MarketingWebsiteConceptBody = z.strictObject({
   theIdea: Idea,
+  business: Business,
+  sourcesRead: marketingTable(SourceRead, { min: 3 }),
+  lessonsShown: z.array(text(1, 40)).max(5),
+  landingConcepts: marketingTable(MarketingWrittenConcept, { min: 1 }),
+  conceptComments: marketingTable(MarketingConceptComment),
   pageMap: marketingTable(Page, { min: 1 }),
   lookAndMotion: Look,
   toneAndArabic: Tone,
@@ -61,6 +86,14 @@ export type MarketingWebsiteConceptBody =
 export const MarketingWebsiteConcept = marketingArtifact(
   "website-concept", MarketingWebsiteConceptBody,
 ).superRefine((doc, ctx) => {
+  checkConceptLoop(doc.body.landingConcepts, doc.body.conceptComments,
+    doc.body.business.software, ["landingConcepts"], ctx);
+  for (const need of MARKETING_CONCEPT_SOURCES) {
+    if (!doc.body.sourcesRead.some((r) => r.source === need)) {
+      ctx.addIssue({ code: "custom", path: ["body", "sourcesRead"],
+        message: `the concept cites the ${need}` });
+    }
+  }
   requireBuiltFrom(doc, ctx, ["website-brief", "brand-guidelines",
     "creative-direction"], "a website concept");
 });
@@ -70,6 +103,11 @@ export type MarketingWebsiteConcept =
 /** Template heading -> body key. */
 export const MARKETING_WEBSITE_CONCEPT_SECTIONS = {
   "The idea": "theIdea",
+  "Business": "business",
+  "Sources read": "sourcesRead",
+  "Lessons shown": "lessonsShown",
+  "Landing concepts": "landingConcepts",
+  "Concept comments": "conceptComments",
   "Page map": "pageMap",
   "Look and motion": "lookAndMotion",
   "Tone and Arabic": "toneAndArabic",

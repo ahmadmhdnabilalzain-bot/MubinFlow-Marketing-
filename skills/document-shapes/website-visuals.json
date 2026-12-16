@@ -1,6 +1,8 @@
 {
   "artifact": "website-visuals",
   "headings": [
+    {"heading": "Base", "key": "base"},
+    {"heading": "Picture plan", "key": "plan"},
     {"heading": "Assets", "key": "assets"},
     {"heading": "Prompt review", "key": "promptReview"},
     {"heading": "Alternatives rejected", "key": "rejected"}
@@ -9,23 +11,37 @@
   "body": {
     "type": "object",
     "properties": {
+      "base": {
+        "type": "object",
+        "properties": {
+          "concept": {"$ref": "#/$defs/__schema21"},
+          "asset": {"$ref": "#/$defs/__schema21"}
+        },
+        "required": ["concept", "asset"],
+        "additionalProperties": false
+      },
+      "plan": {
+        "minItems": 1,
+        "type": "array",
+        "items": {"$ref": "#/$defs/__schema22"}
+      },
       "assets": {
         "minItems": 1,
         "type": "array",
-        "items": {"$ref": "#/$defs/__schema21"}
+        "items": {"$ref": "#/$defs/__schema23"}
       },
       "promptReview": {
         "minItems": 1,
         "type": "array",
-        "items": {"$ref": "#/$defs/__schema24"}
+        "items": {"$ref": "#/$defs/__schema26"}
       },
       "rejected": {
         "minItems": 1,
         "type": "array",
-        "items": {"$ref": "#/$defs/__schema25"}
+        "items": {"$ref": "#/$defs/__schema27"}
       }
     },
-    "required": ["assets", "promptReview", "rejected"],
+    "required": ["base", "plan", "assets", "promptReview", "rejected"],
     "additionalProperties": false,
     "$defs": {
       "__schema0": {
@@ -303,7 +319,9 @@
           "website-brief",
           "website-concept",
           "website-copy",
+          "website-concept-pictures",
           "website-visuals",
+          "website-motion",
           "website-build",
           "website-launch",
           "lifecycle-map",
@@ -480,16 +498,46 @@
         "additionalProperties": false
       },
       "__schema19": {"type": "string", "minLength": 1, "maxLength": 300},
-      "__schema21": {
+      "__schema21": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,39}$"},
+      "__schema22": {
         "type": "object",
         "properties": {
-          "id": {"$ref": "#/$defs/__schema22"},
-          "page": {"$ref": "#/$defs/__schema22"},
-          "kind": {"type": "string", "enum": ["image", "scene-3d", "graphic"]},
+          "page": {"$ref": "#/$defs/__schema21"},
+          "slot": {"type": "string", "minLength": 1, "maxLength": 120},
+          "assets": {
+            "minItems": 1,
+            "type": "array",
+            "items": {"$ref": "#/$defs/__schema21"}
+          },
+          "movingElements": {"type": "integer", "minimum": 0, "maximum": 20}
+        },
+        "required": ["page", "slot", "assets", "movingElements"],
+        "additionalProperties": false
+      },
+      "__schema23": {
+        "type": "object",
+        "properties": {
+          "id": {"$ref": "#/$defs/__schema21"},
+          "page": {"$ref": "#/$defs/__schema21"},
+          "kind": {
+            "type": "string",
+            "enum": ["image", "layer", "scene-3d", "graphic"]
+          },
           "maker": {
             "type": "string",
             "enum": ["generation-specialist", "blender", "graphic-designer"]
           },
+          "route": {
+            "type": "string",
+            "enum": [
+              "chosen-concept-picture",
+              "edit",
+              "blender-exact-shape",
+              "graphic"
+            ]
+          },
+          "editOf": {"$ref": "#/$defs/__schema21"},
+          "exactShapeOf": {"type": "string", "minLength": 1, "maxLength": 200},
           "promptData": {"type": "string", "minLength": 1, "maxLength": 2000},
           "model": {"type": "string", "minLength": 1, "maxLength": 120},
           "size": {"type": "string", "minLength": 1, "maxLength": 80},
@@ -498,31 +546,40 @@
           "checks": {
             "minItems": 2,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema23"}
+            "items": {"$ref": "#/$defs/__schema24"}
           },
-          "licence": {"type": "string", "minLength": 1, "maxLength": 200}
+          "licence": {"type": "string", "minLength": 1, "maxLength": 200},
+          "words": {
+            "maxItems": 20,
+            "type": "array",
+            "items": {"$ref": "#/$defs/__schema25"}
+          },
+          "spellingChecked": {"type": "boolean"}
         },
         "required": [
           "id",
           "page",
           "kind",
           "maker",
+          "route",
           "promptData",
           "model",
           "size",
           "format",
           "alt",
           "checks",
-          "licence"
+          "licence",
+          "words",
+          "spellingChecked"
         ],
         "additionalProperties": false
       },
-      "__schema22": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,39}$"},
-      "__schema23": {"type": "string", "minLength": 1, "maxLength": 200},
-      "__schema24": {
+      "__schema24": {"type": "string", "minLength": 1, "maxLength": 200},
+      "__schema25": {"type": "string", "minLength": 1, "maxLength": 80},
+      "__schema26": {
         "type": "object",
         "properties": {
-          "asset": {"$ref": "#/$defs/__schema22"},
+          "asset": {"$ref": "#/$defs/__schema21"},
           "verdict": {"type": "string", "enum": ["agree", "change", "object"]},
           "note": {"type": "string", "minLength": 1, "maxLength": 300},
           "date": {"$ref": "#/$defs/__schema2"}
@@ -530,7 +587,7 @@
         "required": ["asset", "verdict", "note", "date"],
         "additionalProperties": false
       },
-      "__schema25": {
+      "__schema27": {
         "anyOf": [
           {
             "type": "object",
@@ -538,14 +595,14 @@
               "covers": {
                 "minItems": 1,
                 "type": "array",
-                "items": {"$ref": "#/$defs/__schema22"}
+                "items": {"$ref": "#/$defs/__schema21"}
               },
               "chosen": {"type": "string", "minLength": 1, "maxLength": 400},
               "rejected": {
                 "minItems": 2,
                 "maxItems": 2,
                 "type": "array",
-                "items": {"$ref": "#/$defs/__schema26"}
+                "items": {"$ref": "#/$defs/__schema28"}
               },
               "reopenWhen": {
                 "type": "string",
@@ -562,7 +619,7 @@
               "covers": {
                 "minItems": 1,
                 "type": "array",
-                "items": {"$ref": "#/$defs/__schema22"}
+                "items": {"$ref": "#/$defs/__schema21"}
               },
               "notApplicable": {
                 "type": "string",
@@ -575,7 +632,7 @@
           }
         ]
       },
-      "__schema26": {
+      "__schema28": {
         "type": "object",
         "properties": {
           "route": {"type": "string", "minLength": 1, "maxLength": 200},

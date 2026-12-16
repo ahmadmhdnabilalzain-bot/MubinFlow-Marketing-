@@ -29,3 +29,178 @@ export function decider(returns, limit = 2) {
   if (returns < limit) return null;
   return ['signer', 'signer-lead', 'owner'][Math.min(returns - limit, 2)];
 }
+
+// The picture steps (LEDGER 4kp, 4kq, 4ku): concepts, then the set,
+// then motion. Each is approved by the creative director alone; the
+// owner and the client are never an approver here, whatever the loop's
+// escalation says elsewhere.
+export const PICTURE_STEPS = [
+  'website-concept-pictures', 'website-visuals', 'website-motion',
+];
+export const PICTURE_APPROVER = 'creative-director';
+export const CONCEPT_COUNT = 5;
+const NOT_APPROVERS = ['owner', 'client'];
+
+/** Why a step cannot start: a step it needs is not signed off. */
+export function startProblems(step, signed, needs) {
+  const have = new Set(signed);
+  return needs.filter((n) => !have.has(n))
+    .map((n) => `${step}: ${n} is not signed off`);
+}
+
+/** Why a record is not an approval of a picture step; [] otherwise. */
+export function approvalProblems(rec) {
+  if (!PICTURE_STEPS.includes(rec.artifact)) return [];
+  const out = [];
+  if (rec.kind === 'sign-off' && rec.role !== PICTURE_APPROVER) {
+    out.push(`${rec.artifact}: approved by ${rec.role}, ` +
+      `not ${PICTURE_APPROVER}`);
+  }
+  if (NOT_APPROVERS.includes(rec.role) ||
+    NOT_APPROVERS.includes(rec.decidedBy)) {
+    out.push(`${rec.artifact}: the owner or the client is not ` +
+      'an approver');
+  }
+  return out;
+}
+
+const norm = (v) => String(v).toLowerCase().replace(/\s+/g, ' ').trim();
+
+/** Why a list is not distinct: no two share an id, an idea, a device or
+ * a composition. A medium or a world may repeat (LEDGER 4kz). */
+export function distinctProblems(list) {
+  const out = [];
+  for (const k of ['id', 'centralIdea', 'device', 'composition']) {
+    const seen = new Set();
+    for (const c of list) {
+      const v = norm(c[k] ?? '');
+      if (v === '') out.push(`concept ${c.id}: no ${k}`);
+      else if (seen.has(v)) out.push(`concept ${c.id}: ${k} is shared`);
+      seen.add(v);
+    }
+  }
+  return out;
+}
+
+/** Why a set of concepts is not five distinct ones; [] otherwise. */
+export function conceptProblems(concepts) {
+  const items = list(concepts);
+  const out = [];
+  if (items.length !== CONCEPT_COUNT) {
+    out.push(`concepts: ${items.length}, a landing page has ` +
+      `${CONCEPT_COUNT}`);
+  }
+  return [...out, ...distinctProblems(items)];
+}
+
+export const WRITTEN_MIN = 8;
+export const PRODUCT_LED_MIN = 3;
+
+function approvedProblems(c, comments) {
+  const at = `concept ${c.id}`;
+  const out = [];
+  if (c.fit !== 'fit') out.push(`${at}: approved but not fit`);
+  if (!c.sectorFile || c.sectorCheck?.passed !== true) {
+    out.push(`${at}: approved with no passed sector check`);
+  }
+  for (const m of comments.filter((x) => x.concept === c.id)) {
+    if (m.status === 'open') out.push(`${at}: a comment is unanswered`);
+    else if (!m.answer) out.push(`${at}: a comment has no answer`);
+  }
+  return out;
+}
+
+/** The concept loop (LEDGER 4kz): eight written, five approved, each
+ * fit and checked for its sector, no comment unanswered, distinct, and
+ * for software the real product in three. [] when it holds. */
+export function conceptLoopProblems(body) {
+  const all = list(body?.landingConcepts);
+  const comments = list(body?.conceptComments);
+  const approved = all.filter((c) => c.status === 'approved');
+  const out = [];
+  if (all.length < WRITTEN_MIN) {
+    out.push(`concepts: ${all.length} written, at least ${WRITTEN_MIN}`);
+  }
+  if (approved.length !== CONCEPT_COUNT) {
+    out.push(`concepts: ${approved.length} approved, ${CONCEPT_COUNT} needed`);
+  }
+  for (const c of approved) out.push(...approvedProblems(c, comments));
+  out.push(...distinctProblems(approved));
+  const led = approved.filter((c) => c.product?.led).length;
+  if (body?.business?.software && led < PRODUCT_LED_MIN) {
+    out.push(`concepts: software shows the product in ${led} of five, ` +
+      `at least ${PRODUCT_LED_MIN}`);
+  }
+  return out;
+}
+
+export const CHAIN = ['client-brief', 'research-dossier',
+  'marketing-strategy', 'brand-guidelines', 'creative-direction',
+  'assessment-website', 'website-brief'];
+export const CITED = ['marketing-strategy', 'creative-direction',
+  'product-screen-inventory'];
+
+/** No concept and no picture without the signed chain, ours included. */
+export function chainProblems(step, signed) {
+  const have = new Set(signed);
+  return CHAIN.filter((c) => !have.has(c))
+    .map((c) => `${step}: the signed chain lacks ${c}`);
+}
+
+/** A concept that cites none of the three, or only some, is refused. */
+export function citeProblems(body) {
+  const have = new Set(list(body?.sourcesRead).map((r) => r.source));
+  return CITED.filter((c) => !have.has(c))
+    .map((c) => `website-concept: it does not cite ${c}`);
+}
+
+/** The creative director's points not yet answered (LEDGER 4kz): the
+ * newest record of each step counts. An open one blocks the next step. */
+export function openPoints(records) {
+  const last = new Map();
+  for (const r of list(records)) last.set(r.artifact, r);
+  return [...last.values()].flatMap((r) => list(r.points)
+    .filter((p) => p.raisedBy === PICTURE_APPROVER && p.status !== 'closed'
+      && !p.answer)
+    .map((p) => `${r.artifact}: point ${p.id} of the creative director ` +
+      'is unanswered'));
+}
+
+/** The producer never signs its own picture step. */
+export function selfSignProblems(rec, producer) {
+  if (!PICTURE_STEPS.includes(rec.artifact)) return [];
+  return rec.kind === 'sign-off' && rec.role === producer
+    ? [`${rec.artifact}: ${producer} made it and does not sign it`] : [];
+}
+
+/** Why the concept pictures name no choice the director may approve. */
+export function chosenProblems(body) {
+  const win = list(body?.ranking).find((r) => r.concept ===
+    body?.choice?.winner);
+  const out = [];
+  if (!win) return ['choice: the winner is not a ranked concept'];
+  if (win.rank !== 1) out.push('choice: the winner is not rank 1');
+  if (win.bar !== 'premium') {
+    out.push('choice: not premium returns; it cannot be chosen');
+  }
+  if (body.choice.approvedBy !== PICTURE_APPROVER) {
+    out.push(`choice: approved by ${body.choice.approvedBy}, ` +
+      `not ${PICTURE_APPROVER}`);
+  }
+  return out;
+}
+
+/** Why a picture may not be sent (LEDGER 4kv): to a client, only a
+ * watermarked preview goes until the order is paid and the picture
+ * approved. Our own site's pictures are exempt. */
+export function sendProblems({ to, marked, ownSite, paid, approved }) {
+  if (ownSite || to !== 'client' || marked) return [];
+  const out = [];
+  if (!paid) out.push('send: the order is not paid');
+  if (!approved) out.push('send: the picture is not approved');
+  if (out.length > 0) {
+    out.unshift('send: a clean original is not sent to a client; ' +
+      'only the watermarked preview');
+  }
+  return out;
+}

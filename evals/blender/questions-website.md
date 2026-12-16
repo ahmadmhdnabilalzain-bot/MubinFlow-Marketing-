@@ -1,4 +1,4 @@
-# Questions (website product hero): blender
+# Questions (website product packshot): blender
 
 Answer from the pack alone. Each shows the expected answer and file.
 
@@ -30,21 +30,21 @@ text-safe box) and the stable object names the prompt will use.
 File: `website-product-hero-scene.md`
 
 ### QW4
-The site also shows the live 3D scene. What is exported, and what is
-done to it before the page loads it?
+A website needs a hero picture of the client's building at dawn. Is the
+scene built in Blender first?
 
-Expected answer: one `.glb` (single binary), +Y up, modifiers applied,
-optional Draco compression [S20202]; the Web Developer's build then
-prunes unused data, removes duplicates, compresses the mesh and turns
-textures to WebP [S20203]. A poster still from the same camera is the
-fallback; the weight budget is the Web Developer's (`LEDGER.md` 4gv).
+Expected answer: no. The picture model makes it directly from the chosen
+concept picture. Blender is the website route only where a real object
+must keep its exact shape, such as the client's own product packshot
+(`LEDGER.md` 4kp); a grey clay layout is never copied into the picture
+model, and no live 3D scene is built for the page.
 File: `website-product-hero-scene.md`
 
 ### QW5
-Name three failure modes of a hero scene built for a page.
+Name three failure modes of a packshot scene built for a page.
 
 Expected answer: any three of: the subject centred so the headline lands
 on it; the camera rotated so verticals lean; one wide render cropped for
-the phone; a `.glb` with every texture at full size; a live scene that
-does not match the pictures.
+the phone; Blender used for a hero that is not a real object's exact
+shape; a grey clay layout copied into the picture model.
 File: `website-product-hero-scene.md`
