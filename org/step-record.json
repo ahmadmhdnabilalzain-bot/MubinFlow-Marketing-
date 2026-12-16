@@ -26,9 +26,9 @@
     "verdict": "string: approved, changes-asked or rejected",
     "costUsd": "number: what the step cost in US dollars, 0 if free",
     "findings": "integer: findings a reviewer raised, 0 for a maker",
-    "points": "every point raised, with its answer and who closed it (see point)",
+    "points": "every point raised, its answer and who closed it",
     "returns": "integer: how many times the work went back to the maker",
-    "decidedBy": "string or null: signer, signer-lead or owner, once past the limit",
+    "decidedBy": "string or null: signer, signer-lead or owner",
     "done": "boolean: true only when no blocking point is open"
   },
   "verdicts": [
