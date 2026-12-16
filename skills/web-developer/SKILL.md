@@ -247,3 +247,4 @@ Templates, examples, checklists, reference:
   [codecs, meshopt, KTX2](library/w1/3d-compression-2026.md).
 - [Rich sites](w4-index.md), [files](library/rich/index.md),
   [repos](repos-w4.md), [interactive features](library/m13/index.md).
+- Website: [t](templates/website-build.md) [e](examples/zahra-website-build.md)

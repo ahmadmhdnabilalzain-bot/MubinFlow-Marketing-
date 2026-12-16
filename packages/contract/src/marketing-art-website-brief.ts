@@ -1,0 +1,90 @@
+import { z } from "zod";
+import { IsoDate, Money, text } from "./primitives";
+import {
+  MarketingOwner,
+  MarketingPerson,
+  MarketingQuantity,
+  marketingKnown,
+  marketingProse,
+  marketingSection,
+  marketingTable,
+} from "./marketing-fields";
+import { marketingArtifact } from "./marketing-envelope";
+
+const Goal = z.strictObject({
+  goal: marketingProse(300),
+  measure: text(1, 200),
+  target: MarketingQuantity,
+  baseline: marketingKnown(MarketingQuantity),
+  primary: z.boolean(),
+});
+
+const Page = z.strictObject({
+  name: text(1, 80),
+  purpose: marketingProse(300),
+  action: text(1, 200),
+  priority: z.enum(["must", "should", "later"]),
+});
+
+const Audience = z.strictObject({
+  who: text(1, 200),
+  need: text(1, 300),
+  device: text(1, 80),
+});
+
+const Proof = z.strictObject({
+  item: text(1, 200),
+  bringer: MarketingOwner,
+  arrives: IsoDate,
+});
+
+const Language = marketingSection({
+  languages: z.tuple([z.literal("English"),
+    z.literal("Modern Standard Arabic")]),
+  bothOn: marketingProse(400),
+  defaultLanguage: z.enum(["English", "Modern Standard Arabic"]),
+});
+
+const Limits = marketingSection({
+  budget: Money,
+  deliveryWeeks: z.number().int().min(1),
+  tech: marketingProse(600),
+  outOfScope: z.array(text(1, 200)),
+});
+
+/** The body of a website brief, one key per template section. */
+export const MarketingWebsiteBriefBody = z.strictObject({
+  goals: marketingTable(Goal, { min: 1, max: 3 }),
+  pages: marketingTable(Page, { min: 1 }),
+  audienceAndProof: marketingSection({
+    audiences: marketingTable(Audience, { min: 1 }),
+    proof: marketingTable(Proof),
+  }),
+  languages: Language,
+  limits: Limits,
+  launchAndApproval: marketingSection({
+    launchDate: IsoDate,
+    approver: MarketingPerson,
+    delegate: MarketingPerson,
+  }),
+});
+export type MarketingWebsiteBriefBody =
+  z.infer<typeof MarketingWebsiteBriefBody>;
+
+/** The whole website brief: frame and body. */
+export const MarketingWebsiteBrief =
+  marketingArtifact("website-brief", MarketingWebsiteBriefBody);
+export type MarketingWebsiteBrief = z.infer<typeof MarketingWebsiteBrief>;
+
+/** Template heading -> body key (the header block is the frame). */
+export const MARKETING_WEBSITE_BRIEF_SECTIONS = {
+  "Goals": "goals",
+  "Pages": "pages",
+  "Audience and proof": "audienceAndProof",
+  "Languages": "languages",
+  "Limits": "limits",
+  "Launch and approval": "launchAndApproval",
+} as const;
+
+/** Body keys that hold header facts and have no `## ` heading. */
+export const MARKETING_WEBSITE_BRIEF_HEADER = [] as const;

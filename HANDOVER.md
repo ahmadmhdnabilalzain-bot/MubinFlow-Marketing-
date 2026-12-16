@@ -146,6 +146,11 @@ Then do section B at once. Do not ask the owner anything these answer.
   reviewer's film critique moves to Gemini 4 Carbon (`--kit film`);
   operations manager signs off before the owner. Still to send to
   the site worker when it reaches the build rounds.
+- 4ke (owner): website orders use the whole team; agents are seniors;
+  website Arabic is Modern Standard Arabic. Workers running: website
+  flow in `org/` (`w-website-flow.md`), senior audits for words,
+  build and visuals (`w-senior-audit-*.md`), copy review, creative
+  director upgrade, site-v3 Blender build.
 
 ### B. First task: the site build (start it now)
 

@@ -208,8 +208,7 @@ Route by the client's words first:
   updating the scheduled work plan.
 - [status-report](templates/status-report.md): read when writing the
   report and alerts.
-- [task-log](templates/task-log.md): read when recording a task state
-  change.
+- [task-log](templates/task-log.md): read when recording a task move.
 - [service-plan](templates/service-plan.md) and
   [service-update](templates/service-update.md): read for a service sold alone.
 - [run-sheet and venue file](frameworks/run-sheet-and-venue-file.md): read
@@ -247,3 +246,4 @@ signed plan confirms the brief, colours, words, sizes and rights of the
 asset. A second paid attempt of an item is planned only with its cause
 and its fix named; watch the first-shot rate and the waste, and raise
 a falling rate to the operations manager.
+- [t](templates/website-launch.md) [e](examples/maktab-website-launch.md)

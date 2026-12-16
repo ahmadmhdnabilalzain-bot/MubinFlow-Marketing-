@@ -247,3 +247,4 @@ Shared: [media](../media-generation/SKILL.md),
 [compliance](../compliance/SKILL.md), [specs](../platform-specs/SKILL.md),
 [uae-market](../uae-market/SKILL.md); [taste](../taste/SKILL.md) for all work.
 - Cities, environments: [playbook](../blender/playbook-city-and-environment.md)
+- [t](templates/website-visuals.md) [e](examples/najma-website-visuals.md)

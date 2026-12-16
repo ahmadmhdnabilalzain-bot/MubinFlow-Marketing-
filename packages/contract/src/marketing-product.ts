@@ -157,8 +157,18 @@ export const MARKETING_SERVICES = [
   {
     id: "website",
     name: "Website",
-    available: false,
-    artifacts: ["assessment-website", "landing-page-build", "qa-report"],
+    available: true,
+    artifacts: [
+      "assessment-website",
+      "landing-page-build",
+      "qa-report",
+      "website-brief",
+      "website-concept",
+      "website-copy",
+      "website-visuals",
+      "website-build",
+      "website-launch",
+    ],
   },
   {
     id: "agency-only",

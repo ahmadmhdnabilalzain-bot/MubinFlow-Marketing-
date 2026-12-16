@@ -84,6 +84,8 @@ the client's numbers always win over a range printed here.
 - [Hotels, jobs and clinic booking](lead-platforms-travel-jobs-clinics.md):
   read for Google hotel booking links, OTAs, metasearch, job boards and
   clinic booking platforms.
+- [Website order](website-order.md): read before any website work, for
+  each step, its maker, reviewers, sign-off, record and the Arabic rule.
 - [Sector benchmarks](sector-benchmarks.md): read before quoting any
   CPC, CTR, conversion or cost-per-lead range to a client.
 - [Sources](sources.md): read to check where a tagged fact came from.
