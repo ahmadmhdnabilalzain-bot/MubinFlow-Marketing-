@@ -43,6 +43,14 @@ function entryProblems(id, e, ids) {
   const out = needProblems(at, 'needs', e.needs, ids);
   out.push(...needProblems(at, 'needsV2', e.needsV2, ids));
   out.push(...whenProblems(at, e.needsWhen, ids));
+  out.push(...needProblems(at, 'cites', e.cites, ids));
+  if (e.onlyWhen !== undefined && !(e.onlyWhen.whenId
+    && e.onlyWhen.holdsWhen && e.onlyWhen.when)) {
+    out.push(`${at}: onlyWhen needs when, whenId and holdsWhen`);
+  }
+  if (e.needsPaid !== undefined && e.needsPaid !== true) {
+    out.push(`${at}: needsPaid is not true`);
+  }
   if (!CADENCES.includes(e.cadence)) {
     out.push(`${at}: cadence "${e.cadence}" is not allowed`);
   }

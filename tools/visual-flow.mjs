@@ -4,6 +4,7 @@
 // concepts. It records each step and refuses one out of sequence.
 //   node tools/visual-flow.mjs init <order.json> [--client n]
 //     [--signed a,b] [--job agency-only|client] [--order-version n]
+//     [--scenario new|upgrade] [--stand-in file --stand-in-by role]
 //     [--read file --read-by role --read-signed-by role]
 //     (the business read of the order, LEDGER 4jz; without it no step)
 //     --intake <signed-intake.json> (a client job: the intake chat's
@@ -13,6 +14,10 @@
 //   node tools/visual-flow.mjs step <order.json> <record.json>
 //     [--doc <document.json>]
 //   node tools/visual-flow.mjs pick <order.json> <pick.json>
+//   node tools/visual-flow.mjs motion <order.json> <choice.json>
+//     (LEDGER 4lo: static, 3d or animated, after the pick)
+//   node tools/visual-flow.mjs build <order.json> <record.json>
+//     (refused unpaid unless our own site, stand-in recorded)
 //   node tools/visual-flow.mjs paid <order.json>
 //   node tools/visual-flow.mjs send <order.json> <picture> --job <id>
 //     [--to client] [--own-site yes]   (LEDGER 4kv: a client gets only
@@ -33,6 +38,10 @@ import { intakeProblems, intakeRecord } from './lib/intake-gate.mjs';
 import { judgementProblems } from './gemini-review.mjs';
 import { benchProblems } from './lib/concept-bench.mjs';
 import { readMark } from './lib/watermark.mjs';
+import {
+  councilProblems, designBuildProblems, heldNeeds, motionChoiceProblems,
+  onlyWhenProblems, payProblems, shortlistOf,
+} from './lib/order-wiring.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
@@ -43,7 +52,7 @@ const agents = read(path.join(root, 'org', 'org.json')).agents
 const readText = (f) => (fs.existsSync(path.join(root, f))
   ? fs.readFileSync(path.join(root, f), 'utf8') : null);
 
-const STEPS = ['website-concept', ...PICTURE_STEPS];
+const STEPS = ['council-record', 'website-concept', ...PICTURE_STEPS];
 
 // The concept step's approval, by anyone, is a judgement (LEDGER 4kc):
 // it needs the creative director's Gemini review file in the record.
@@ -52,7 +61,7 @@ const approves = (rec, doc) => rec.artifact === 'website-concept'
     || doc?.body?.conceptReview?.awaitingGo === true);
 
 /** Every reason a record is refused for this order; [] when it stands. */
-export function refusals(order, rec, doc, needs, producer) {
+export function refusals(order, rec, doc, needs, producer, row) {
   const other = (order.records ?? []).filter((r) =>
     r.artifact !== rec.artifact);
   const out = [...gateProblems(rec, { orderVersion: order.orderVersion,
@@ -61,7 +70,12 @@ export function refusals(order, rec, doc, needs, producer) {
   ...judgementProblems(approves(rec, doc) ? { ...rec, judgement: true } : rec,
     readText),
   ...startProblems(rec.artifact, order.signed, needs),
-    ...chainProblems(rec.artifact, order.signed),
+    ...(rec.artifact === 'council-record' ? []
+      : chainProblems(rec.artifact, order.signed, order.scenario)),
+    ...onlyWhenProblems(rec.artifact, row, order),
+    ...(rec.artifact === 'council-record'
+      ? councilProblems(doc?.body) : []),
+    ...designBuildProblems(rec.artifact, rec, order),
     ...openPoints(other), ...approvalProblems(rec),
     ...selfSignProblems(rec, producer),
     ...(PICTURE_STEPS.includes(rec.artifact) && order.job === 'agency-only'
@@ -73,7 +87,7 @@ export function refusals(order, rec, doc, needs, producer) {
   out.push(...doneProblems(rec));
   if (rec.artifact === 'website-concept') {
     out.push(...conceptLoopProblems(doc?.body, { whole: true,
-      job: order.job }), ...citeProblems(doc?.body),
+      job: order.job }), ...citeProblems(doc?.body, order.signed),
     ...conceptReviewProblems(doc?.body, order.job, awaiting));
     if (order.job === 'agency-only') {
       out.push(...benchProblems(doc?.body?.conceptReview?.bench, readText));
@@ -87,13 +101,13 @@ export function refusals(order, rec, doc, needs, producer) {
   return out;
 }
 
-function needsOf(step) {
+function needsOf(step, order) {
   const org = read(path.join(root, 'org', 'org.json'));
   const life = loadLifecycle(root, org).data.artifacts[step];
   if (!life) throw new Error(`${step} is not in the lifecycle`);
   const made = read(path.join(root, 'org', 'artifacts.json')).artifacts
     .find((a) => a.id === step);
-  return { needs: life.needs.map((n) => n.artifact),
+  return { needs: heldNeeds(life, order), row: life,
     producer: made?.producer };
 }
 
@@ -108,7 +122,10 @@ function init(file, opts) {
   }
   write(file, { client: opts.client ?? 'fictional', signed:
     (opts.signed ?? '').split(',').filter(Boolean), paid: false,
-    job: opts.job ?? 'client', orderVersion: Number(
+    job: opts.job ?? 'client', scenario: opts.scenario ?? 'new',
+    ownSite: opts.job === 'agency-only',
+    standIn: opts['stand-in'] ? { file: opts['stand-in'],
+      by: opts['stand-in-by'] } : undefined, orderVersion: Number(
       opts['order-version'] ?? 1), businessRead: opts.read ? {
       file: opts.read, version: 1, writtenBy: opts['read-by'],
       signedBy: opts['read-signed-by'] } : undefined, pictures: 0,
@@ -129,8 +146,8 @@ function step(file, recFile, opts) {
     throw new Error(`${rec.artifact} is not a concept or picture step`);
   }
   const doc = opts.doc ? read(opts.doc) : undefined;
-  const { needs, producer } = needsOf(rec.artifact);
-  const bad = refusals(order, rec, doc, needs, producer);
+  const { needs, producer, row } = needsOf(rec.artifact, order);
+  const bad = refusals(order, rec, doc, needs, producer, row);
   if (bad.length > 0) {
     for (const b of bad) console.log(`REFUSED ${b}`);
     process.exitCode = 1;
@@ -139,6 +156,7 @@ function step(file, recFile, opts) {
   order.records.push(rec);
   if (rec.artifact === 'website-concept-pictures' && doc) {
     order.pictures = doc.body?.pictures?.length ?? 0;
+    order.shortlist = shortlistOf(doc.body);
   }
   if (rec.kind === 'sign-off') order.signed.push(rec.artifact);
   if (rec.artifact === 'website-concept' && rec.kind === 'sign-off') {
@@ -151,7 +169,7 @@ function step(file, recFile, opts) {
 function pick(file, pickFile) {
   const order = read(file);
   const p = read(pickFile);
-  const bad = pickProblems(p, order.job, order.pictures);
+  const bad = pickProblems(p, order.job, order.pictures, order.shortlist);
   if (bad.length > 0) {
     for (const b of bad) console.log(`REFUSED ${b}`);
     process.exitCode = 1;
@@ -159,7 +177,39 @@ function pick(file, pickFile) {
   }
   order.picks = [...(order.picks ?? []), p];
   write(file, order);
-  console.log(`RECORDED the client's pick ${p.pick}`);
+  console.log(`RECORDED the ${p.by?.role}'s pick ${p.pick}`);
+}
+
+function motion(file, choiceFile) {
+  const order = read(file);
+  const c = read(choiceFile);
+  const bad = motionChoiceProblems(c, order);
+  if (bad.length > 0) {
+    for (const b of bad) console.log(`REFUSED ${b}`);
+    process.exitCode = 1;
+    return;
+  }
+  order.motion = c;
+  order.signed = [...new Set([...order.signed, 'website-motion-choice'])];
+  write(file, order);
+  console.log(`RECORDED the motion choice ${c.motion} by ${c.by.role}`);
+}
+
+function build(file, recFile) {
+  const order = read(file);
+  const rec = read(recFile);
+  const { needs, row } = needsOf('website-build', order);
+  const bad = [...startProblems('website-build', order.signed, needs),
+    ...payProblems(row, order)];
+  if (bad.length > 0) {
+    for (const b of bad) console.log(`REFUSED ${b}`);
+    process.exitCode = 1;
+    return;
+  }
+  order.records.push({ ...rec, artifact: 'website-build' });
+  order.signed.push('website-build');
+  write(file, order);
+  console.log(`RECORDED website-build ${rec.kind} by ${rec.role}`);
 }
 
 async function send(file, picture, opts) {
@@ -191,6 +241,8 @@ async function main(argv) {
   if (cmd === 'init') init(file, opts);
   else if (cmd === 'step') step(file, rec, opts);
   else if (cmd === 'pick') pick(file, rec);
+  else if (cmd === 'motion') motion(file, rec);
+  else if (cmd === 'build') build(file, rec);
   else if (cmd === 'paid') write(file, { ...read(file), paid: true });
   else if (cmd === 'send') await send(file, rec, opts);
   else throw new Error('usage: visual-flow.mjs init|step <order.json> ...');

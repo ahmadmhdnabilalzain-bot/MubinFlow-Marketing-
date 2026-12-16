@@ -62,20 +62,20 @@ tools:
       seo-change-set,paid-media-plan,campaign-build,cro-audit,experiment-plan,
       landing-page-spec,landing-page-build,qa-report,website-brief,
       website-concept,website-copy,website-concept-pictures,website-visuals,
-      website-design,website-motion,website-build,website-launch,lifecycle-map,
-      email-campaign,optimisation-plan,learning-log,performance-dashboard,
-      performance-report,social-report,ranking-report,paid-report,
-      lifecycle-report,client-report,effectiveness-case,client-update,
-      account-plan,escalation,ops-review,usage-report,sop,agency-scorecard,
-      service-plan,service-update,logo-brief,logo-routes,business-kit,
-      meeting-notes]},version: &s4 {type: integer,minimum: 1,maximum:
-      9007199254740991},part:{type: object,properties:{kind:{type: string,enum:
-      [sections,reviews,ledger,answers,openItems,handOff,effort,capacity,
-      hot-list]},names:{minItems: 1,maxItems: 20,type: array,items: &s5 {type:
-      string,pattern: "^[A-Za-z][A-Za-z0-9_]{0,59}$"}},by: &s6 {type: string,
-      enum:[managing-director,account-manager,client-onboarding,
-      marketing-strategist,project-manager,operations-manager,creative-director,
-      copywriter,graphic-designer,arabic-editor,gulf-reader,
+      website-design,council-record,website-motion-choice,website-motion,
+      website-build,website-launch,lifecycle-map,email-campaign,
+      optimisation-plan,learning-log,performance-dashboard,performance-report,
+      social-report,ranking-report,paid-report,lifecycle-report,client-report,
+      effectiveness-case,client-update,account-plan,escalation,ops-review,
+      usage-report,sop,agency-scorecard,service-plan,service-update,logo-brief,
+      logo-routes,business-kit,meeting-notes]},version: &s4 {type: integer,
+      minimum: 1,maximum: 9007199254740991},part:{type: object,properties:{kind:
+      {type: string,enum:[sections,reviews,ledger,answers,openItems,handOff,
+      effort,capacity,hot-list]},names:{minItems: 1,maxItems: 20,type: array,
+      items: &s5 {type: string,pattern: "^[A-Za-z][A-Za-z0-9_]{0,59}$"}},by:
+      &s6 {type: string,enum:[managing-director,account-manager,
+      client-onboarding,marketing-strategist,project-manager,operations-manager,
+      creative-director,copywriter,graphic-designer,arabic-editor,gulf-reader,
       social-media-manager,performance-lead,seo-specialist,ppc-specialist,
       cro-specialist,crm-email-specialist,costing-analyst,web-developer,
       marketing-analyst,generation-specialist,film-producer,film-editor,
@@ -796,7 +796,8 @@ For every task:
   `social-media-manager`, `trend-analyst`, `community-manager`
 - Your pack: `skills/account-manager/SKILL.md`
 - You make: `agency-recommendation`, `work-request`, `change-order`,
-  `website-brief`, `client-update`, `account-plan`, `escalation`
+  `website-brief`, `website-motion-choice`, `client-update`, `account-plan`,
+  `escalation`
 - You must never do these yourself (a person decides, or no-one does):
   `reply-to-complaint-or-regulated-question`, `property-ad-without-permit`,
   `change-contract-term-or-price`, `sign-or-alter-legal-terms`,
@@ -871,6 +872,17 @@ For every task:
     row)
   - feeds: none
   - released: yes, a person releases this kind of document
+- `website-motion-choice`: Website motion choice: static, 3D or animated
+  - stage production; cadence once
+  - reviewed by: `creative-director`
+  - signed off by: `operations-manager`
+  - client approval: always
+  - needs first: `website-concept-pictures` (signed-off)
+  - hands off to: `web-developer`, `creative-director`, `graphic-designer` (one
+    Hand-off row for each, and no other; the signer and reviewers are reached by
+    the sign-off route, not a Hand-off row)
+  - feeds: `website-motion`, `website-build`
+  - released: yes, a person releases this kind of document
 - `client-update`: Weekly client update and meeting notes
   - stage reporting; cadence weekly
   - reviewed by: none
@@ -915,11 +927,12 @@ For every task:
   `assessment-conversion`, `assessment-lifecycle`, `assessment-website`,
   `win-plan`, `cost-model`, `roadmap-90d`, `budget-allocation`, `project-plan`,
   `status-report`, `review-decision`, `production-plan`, `community-rules`,
-  `engagement-log`, `website-launch`, `optimisation-plan`, `learning-log`,
-  `performance-dashboard`, `performance-report`, `social-report`,
-  `ranking-report`, `paid-report`, `client-report`, `effectiveness-case`,
-  `usage-report`, `sop`, `agency-scorecard`, `service-plan`, `service-update`,
-  `business-kit`, `meeting-notes`.
+  `engagement-log`, `website-concept-pictures`, `website-launch`,
+  `optimisation-plan`, `learning-log`, `performance-dashboard`,
+  `performance-report`, `social-report`, `ranking-report`, `paid-report`,
+  `client-report`, `effectiveness-case`, `usage-report`, `sop`,
+  `agency-scorecard`, `service-plan`, `service-update`, `business-kit`,
+  `meeting-notes`.
 - You review: none.
 - You sign off: `client-brief`, `access-checklist`, `onboarding-pack`,
   `assessment-social`, `research-dossier`, `competitor-watch`,
@@ -935,6 +948,7 @@ For every task:
 - strategy:
   - account-manager signs off
   - account-manager presents to the client
+- production
 - optimisation:
   - account-manager communicates updates to the client
 - reporting:

@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"deac874785",
+   "hash":"c955a00afe",
    "tags":[
    "read","client","playbooks","frameworks","checklist","work","review",
    "briefs"
@@ -404,6 +404,18 @@
    [1,1,"Example: presenting field work and a reshoot (Mina Gril…"],
    [5,2,"The message to Mina Grill (plain words)"],
    [19,2,"Zahra Jewels asks for a redo"]
+  ]},
+  {"file":
+   "motion-choice.md",
+   "hash":"05d9710779",
+   "tags":[
+   "choice","client","motion","najma","account-manager","animated",
+   "creative-director","items"
+  ],"sections":[
+   [1,1,"Website motion choice (website-motion-choice)"],
+   [13,2,"Choice"],
+   [20,2,"Open items"],
+   [24,2,"Hand-off"]
   ]},
   {"file":
    "najma-website-brief.md",
@@ -1750,6 +1762,15 @@
    "pages","client","date","yyyy-mm-dd","goals","naming","name","proof"
   ],"sections":[
    [1,1,"Template: website-brief"]
+  ]},
+  {"file":
+   "website-motion-choice.md",
+   "hash":"688653f12a",
+   "tags":[
+   "client","yyyy-mm-dd","choice","animated","motion","name","owner",
+   "static"
+  ],"sections":[
+   [1,1,"Template: website-motion-choice"]
   ]},
   {"file":
    "work-request.md",
