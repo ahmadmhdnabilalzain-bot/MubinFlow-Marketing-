@@ -80,14 +80,18 @@ The fallback needs its model listed in the plan, as step 2 says.
    [GPU studio](gpu-studio.md), "Prompt rules for GPT Image 2.6 site
    pictures": plain sentences, material, light, lens, palette from the
    client's brand, no words or logos in the picture.
-4. Call `media_make` with `act: make`, one asset of the plan at a
+4. Before the plan goes to the lead or the owner, run the picture plan
+   through `check-picture-plan.mjs` and the
+   generation specialist's `checklists/plan-review.md`; a failing plan
+   is not sent.
+5. Call `media_make` with `act: make`, one asset of the plan at a
    time, for your own piece only. Make the phone crop as its own
    asset, not a crop of the wide one.
-5. Read the answer. A refusal names plan, money, attempt or route:
+6. Read the answer. A refusal names plan, money, attempt or route:
    report it and stop; do not split an ask to get round a limit.
-6. The quality reviewer accepts or refuses each attempt; a redo needs
+7. The quality reviewer accepts or refuses each attempt; a redo needs
    its refusal and is limited to two attempts an asset.
-7. A loop or texture is ordered the same way when the plan lists it.
+8. A loop or texture is ordered the same way when the plan lists it.
    If the plan can only make stills, say so; never fake a loop with CSS
    or move a still with a filter to pass as film.
 
