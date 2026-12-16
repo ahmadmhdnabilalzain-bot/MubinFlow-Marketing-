@@ -57,6 +57,15 @@ const faults = [
   { id: "F20-cheap-seat-on-a-client-job", file: `${S}/council-run.ts`,
     from: "if (CLIENT_JOB.test(input.job) && cheap.length > 0) {",
     to: "if (false) {" },
+  { id: "F21-draft-may-drop-the-brand", file: `${S}/council-gates.ts`,
+    from: "const out: string[] = marketingConceptBrandProblems(",
+    to: "const out: string[] = [].concat(" },
+  { id: "F22-five-may-drop-the-brand", file: `${S}/council-concepts.ts`,
+    from: "marketingConceptBrandProblems({ id: `council-${i + 1}`,",
+    to: "(() => [])({ id: `council-${i + 1}`," },
+  { id: "F23-unconfirmed-brand-allowed", file: `${S}/council-run.ts`,
+    from: "if (bad.length > 0 || kept === null) {",
+    to: "if (kept === null) {" },
 ];
 
 const test = () => {

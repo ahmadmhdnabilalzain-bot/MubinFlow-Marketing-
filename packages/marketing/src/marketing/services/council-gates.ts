@@ -2,7 +2,8 @@
 // facts are checked on a draft, never taste. Then the pick of five:
 // by backers, within the floors the concept contract sets.
 import {
-  MARKETING_COUNCIL_PICKS, MARKETING_SCREEN_MAX, MARKETING_STATEMENTS_MIN,
+  marketingConceptBrandProblems, MARKETING_COUNCIL_PICKS,
+  MARKETING_SCREEN_MAX, type MarketingBrandKept, MARKETING_STATEMENTS_MIN,
   type MarketingCouncilDraft, type MarketingCouncilInput,
   type MarketingCouncilReview,
 } from "@payroll/contract";
@@ -16,8 +17,11 @@ const CLAIM = new RegExp("\\b(certified|compliant|accredited|"
 
 /** Why a draft breaks a fixed fact; [] when it holds. */
 export function draftProblems(d: Omit<MarketingCouncilDraft, "id"
-  | "drafter">, i: MarketingCouncilInput): string[] {
-  const out: string[] = [];
+  | "drafter">, i: MarketingCouncilInput, kept: MarketingBrandKept):
+  string[] {
+  const out: string[] = marketingConceptBrandProblems(
+    { id: "draft", palette: d.palette, logo: d.logo }, kept)
+    .map((m) => m.replace(/^concept draft: /, ""));
   for (const k of ["headline", "message"] as const) {
     if (AI.test(d[k])) out.push(`the ${k} says AI`);
     if (CLAIM.test(d[k])) out.push(`the ${k} makes a claim`);
