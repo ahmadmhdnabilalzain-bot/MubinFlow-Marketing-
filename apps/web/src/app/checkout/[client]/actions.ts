@@ -8,7 +8,9 @@ export async function chooseTier(form: FormData) {
   const client = String(form.get("client") ?? "");
   await seatForClient(client);
   const w = await signupWorld();
-  const r = await w.flow.choose(client, String(form.get("tier") ?? ""));
+  const service = String(form.get("service") ?? "") || undefined;
+  const r = await w.flow.choose(client, String(form.get("tier") ?? ""),
+    service);
   redirect(`/checkout/${client}${r.ok ? "" : `?error=${r.code}`}`);
 }
 

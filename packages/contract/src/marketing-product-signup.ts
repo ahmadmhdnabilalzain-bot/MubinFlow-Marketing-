@@ -4,6 +4,7 @@
 import { z } from "zod";
 import { Timestamp, text } from "./primitives";
 import { MarketingClientId } from "./marketing-product-ids";
+import { MarketingSignupService } from "./marketing-intake-chat";
 
 const Fils = z.number().int().min(0).max(99_999_999_999);
 
@@ -32,6 +33,8 @@ export const MarketingSignupOrder = z.strictObject({
   client: MarketingClientId,
   month: z.string().regex(/^\d{4}-\d{2}$/),
   tier: text(1, 40),
+  /** The service the client picked at sign-up (LEDGER 4lm step 1). */
+  service: MarketingSignupService.optional(),
   lines: z.array(MarketingSignupLine).min(1),
   netFils: Fils,
   vat: Vat,

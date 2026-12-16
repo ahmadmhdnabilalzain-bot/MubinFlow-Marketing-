@@ -502,6 +502,18 @@
       "lapses": "Needs renewing by {on}",
       "disconnect": "Disconnect"
     },
+    "chat": {
+      "title": "Your website: let us talk it through",
+      "lead": "A few questions, one at a time.",
+      "begin": "Your website order is ready. Start the chat when you like.",
+      "start": "Start the chat",
+      "noOrder": "Pick the website service at checkout; the chat opens here.",
+      "say": "Your answer",
+      "send": "Send",
+      "confirm": "Yes, this is right: confirm",
+      "handOver": "Send to the design team",
+      "done": "Thank you. Your answers are with the design team."
+    },
     "questions": {
       "title": "Questions for you",
       "lead": "Only you can tell us these. The study goes on meanwhile.",
@@ -653,6 +665,9 @@
         "content": "Content",
         "boosting": "Boosting",
         "service": "Service"
+      },
+      "service": {
+        "website": "I want a website: after the tier, we open a chat about it"
       },
       "noTiers": "Your tiers are being prepared. They appear here when ready.",
       "study": {
@@ -903,6 +918,7 @@
     "clientConnectId": "Connect",
     "clientFigures": "My figures",
     "clientWaiting": "What waits for me",
+    "clientChat": "Chat about your website",
     "clientQuestions": "Questions",
     "clientSetup": "Set-up",
     "operatorFirstShot": "First shot"

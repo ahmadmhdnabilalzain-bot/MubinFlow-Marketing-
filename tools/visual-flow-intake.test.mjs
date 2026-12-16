@@ -1,0 +1,93 @@
+// The intake gate of the visual flow (LEDGER 4lm, 4lc): a client job
+// opens only with the signed intake of the chat; our own site may skip
+// the chat only with a recorded stand-in brief, a file; nothing else
+// skips it. Also: the gate's list of fields is the contract's.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { intakeProblems, signedIntakeProblems } from './lib/intake-gate.mjs';
+import { signedIntake } from './lib/intake-testkit.mjs';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const tool = path.join(root, 'tools/visual-flow.mjs');
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'vintake-'));
+const put = (name, v) => {
+  const f = path.join(dir, name);
+  fs.writeFileSync(f, typeof v === 'string' ? v : JSON.stringify(v));
+  return f;
+};
+const flow = (...a) => spawnSync('node', [tool, ...a], { encoding: 'utf8' });
+
+test('our own site skips the chat only with a recorded stand-in brief', () => {
+  const none = flow('init', path.join(dir, 'a.json'), '--job',
+    'agency-only');
+  assert.equal(none.status, 1);
+  assert.match(none.stdout, /REFUSED no intake: our own site may skip/);
+  assert.equal(fs.existsSync(path.join(dir, 'a.json')), false);
+  const gone = flow('init', path.join(dir, 'b.json'), '--job', 'agency-only',
+    '--stand-in-brief', path.join(dir, 'missing.md'));
+  assert.match(gone.stdout, /is not a file with content/);
+  const empty = flow('init', path.join(dir, 'c.json'), '--job',
+    'agency-only', '--stand-in-brief', put('empty.md', ''));
+  assert.equal(empty.status, 1);
+  const brief = put('brief.md', '# Lead\'s written brief for our own site');
+  const ok = flow('init', path.join(dir, 'd.json'), '--job', 'agency-only',
+    '--stand-in-brief', brief);
+  assert.equal(ok.status, 0, ok.stdout);
+  const order = JSON.parse(fs.readFileSync(path.join(dir, 'd.json'), 'utf8'));
+  assert.deepEqual(order.intake, { kind: 'stand-in', file: brief });
+});
+
+test('a client job cannot use the stand-in, and needs the intake', () => {
+  const brief = put('brief2.md', 'a brief');
+  const s = flow('init', path.join(dir, 'e.json'), '--stand-in-brief', brief);
+  assert.equal(s.status, 1);
+  assert.match(s.stdout, /for our own site only/);
+  const n = flow('init', path.join(dir, 'f.json'));
+  assert.match(n.stdout, /a client job needs the signed intake/);
+  const both = intakeProblems({ intake: 'x', standIn: brief, job: 'client' });
+  assert.match(both[0], /not both/);
+});
+
+test('a signed intake of the chat opens a client job', () => {
+  const f = put('intake.json', signedIntake());
+  const r = flow('init', path.join(dir, 'g.json'), '--intake', f);
+  assert.equal(r.status, 0, r.stdout);
+  const o = JSON.parse(fs.readFileSync(path.join(dir, 'g.json'), 'utf8'));
+  assert.deepEqual(o.intake, { kind: 'chat', file: f });
+});
+
+test('an intake with a field empty, unconfirmed or unanswered is refused',
+  () => {
+    const bad = (s, re) => assert.match(signedIntakeProblems(s).join('|'), re);
+    const s = signedIntake();
+    delete s.brief.goal;
+    bad(s, /required field empty: goal/);
+    bad({ ...signedIntake(), clientConfirmedAt: undefined },
+      /client has not confirmed/);
+    bad(signedIntake({ languages: { value: 'french' } }),
+      /languages holds a value that is not allowed/);
+    const site = signedIntake({ 'existing-site': { value: 'https://a.ae/' } });
+    bad(site, /required field empty: text-plan/);
+    bad(site, /website study is missing/);
+    const open = { ...site, brief: { ...site.brief, 'text-plan':
+      { value: 'keep' } }, websiteStudy: { read: true, findings: [
+      { id: 'legal-pages', ask: true }] } };
+    bad(open, /finding not answered: legal-pages/);
+    const f = put('bad.json', s);
+    assert.match(intakeProblems({ intake: f, job: 'client' }).join(),
+      /signed intake: required field empty: goal/);
+  });
+
+test('no step on an order that has no intake', () => {
+  const f = path.join(dir, 'old.json');
+  fs.writeFileSync(f, JSON.stringify({ client: 'x', signed: [], paid: false,
+    job: 'client', orderVersion: 1, records: [], sent: [] }));
+  const r = flow('step', f, put('rec.json', { artifact: 'website-concept' }));
+  assert.equal(r.status, 1);
+  assert.match(r.stdout, /no intake on the order/);
+});

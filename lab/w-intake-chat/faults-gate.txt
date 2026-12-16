@@ -1,0 +1,22 @@
+FAULT: a client job may use the stand-in brief
+  file: tools/lib/intake-gate.mjs
+  tests failed: 1
+    not ok 2 - a client job cannot use the stand-in, and needs the intake
+FAULT: no intake at all is accepted
+  file: tools/lib/intake-gate.mjs
+  tests failed: 2
+    not ok 1 - our own site skips the chat only with a recorded stand-in brief
+    not ok 2 - a client job cannot use the stand-in, and needs the intake
+FAULT: a stand-in file that does not exist is accepted
+  file: tools/lib/intake-gate.mjs
+  tests failed: 1
+    not ok 1 - our own site skips the chat only with a recorded stand-in brief
+FAULT: an unconfirmed intake passes
+  file: tools/lib/intake-gate.mjs
+  tests failed: 1
+    not ok 4 - an intake with a field empty, unconfirmed or unanswered is refused
+FAULT: a step runs on an order with no intake
+  file: tools/visual-flow.mjs
+  tests failed: 1
+    not ok 5 - no step on an order that has no intake
+RESTORED: failing tests = 0

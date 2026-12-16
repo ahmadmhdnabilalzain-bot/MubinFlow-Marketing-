@@ -1,0 +1,56 @@
+import { getTranslations } from "next-intl/server";
+import { Notice } from "../../../components/client/notice";
+import { Area } from "../../../components/client/form";
+import { Button } from "../../../components/ui/button";
+import { Card } from "../../../components/ui/card";
+import { pageTitle } from "../../../lib/page-title";
+import { viewChat } from "../../../server/chat";
+import { requireClientPerson } from "../../../server/seat";
+import { signupWorld } from "../../../server/signup";
+import {
+  confirmChat, handOverChat, sendChat, startChat,
+} from "./actions";
+
+export const generateMetadata = pageTitle("clientChat");
+
+export default async function Chat({ searchParams }: {
+  searchParams: Promise<Record<string, string | undefined>> }) {
+  const seat = await requireClientPerson();
+  const q = await searchParams;
+  const t = await getTranslations("me.chat");
+  const view = await viewChat(seat.client);
+  const orders = await (await signupWorld()).book.orders(seat.client);
+  const website = orders.filter((o) => o.service === "website").at(-1);
+  return <div className="rise">
+    <h1 className="text-2xl font-semibold tracking-tight">{t("title")}</h1>
+    <p className="mt-1 text-ink-2">{t("lead")}</p>
+    <div className="mt-4"><Notice q={q} /></div>
+    {!view ? <Card data-testid="chat-none">
+      {website ? <form action={startChat} className="grid gap-3">
+        <input type="hidden" name="order" value={website.id} />
+        <p>{t("begin")}</p>
+        <Button type="submit">{t("start")}</Button>
+      </form> : <p className="text-ink-2">{t("noOrder")}</p>}
+    </Card> : <div className="grid gap-3">
+      <ol className="grid gap-2" data-testid="chat-turns">
+        {view.turns.map((x, i) => <li key={i} dir="auto"
+          className={x.from === "agent" ? "rounded-2xl bg-wash p-3"
+            : "ms-8 rounded-2xl bg-accent-wash p-3"}>{x.text}</li>)}
+      </ol>
+      {view.status === "open" ? <form action={sendChat}
+        className="grid gap-2">
+        <Area name="text" dir="auto" maxLength={2000} required
+          aria-label={t("say")} />
+        <Button type="submit">{t("send")}</Button>
+      </form> : null}
+      {view.status === "open" && view.ready ? <form action={confirmChat}>
+        <Button type="submit" data-testid="confirm">{t("confirm")}
+        </Button></form> : null}
+      {view.status === "confirmed" ? <form action={handOverChat}>
+        <Button type="submit" data-testid="hand-over">{t("handOver")}
+        </Button></form> : null}
+      {view.status === "handed-over" ? <p role="status"
+        data-testid="chat-done">{t("done")}</p> : null}
+    </div>}
+  </div>;
+}

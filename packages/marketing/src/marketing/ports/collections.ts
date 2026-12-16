@@ -28,6 +28,7 @@ import {
   MarketingScope, MarketingSiteCheckUse, MarketingSiteLook,
   MarketingSpendEntry, MarketingWebUse,
   MarketingSitePage, MarketingSiteReading, MarketingSiteSurvey,
+  MarketingIntakeChatState,
   MarketingLinkedAccount, MarketingProfileReading, marketingAddressKey,
   MarketingStandingRelease,
   MarketingStandingUsage, MarketingSwitch, MarketingTask,
@@ -66,6 +67,7 @@ function def<S extends z.ZodType>(
 export const MARKETING_COLLECTIONS = {
   profile: def(MarketingClientProfile, (r) => r.client),
   intake: def(MarketingClientIntake, (r) => r.client),
+  "intake-chat": def(MarketingIntakeChatState, (r) => r.client),
   "brand-sheet": def(MarketingBrandSheet, (r) => String(r.version)),
   settings: def(MarketingClientSettings, (r) => r.client),
   terms: def(MarketingTermsAcceptance, (r) => r.termsVersion, true),

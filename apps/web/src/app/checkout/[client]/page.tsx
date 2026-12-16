@@ -53,6 +53,9 @@ export default async function Checkout({ params, searchParams }: {
     <Card>{names.length === 0 ? <p>{t("noTiers")}</p>
       : <form action={chooseTier} className="flex flex-col gap-2">
       <input type="hidden" name="client" value={client} />
+      <label className="flex items-center gap-2 text-sm">
+        <input type="checkbox" name="service" value="website" />
+        {t("service.website")}</label>
       {names.map((n) => <button key={n} name="tier" value={n}
         className={"min-h-11 rounded-xl border border-line px-3 "
           + "text-start hover:bg-wash"}>{t(`tier.${n}` as never)}

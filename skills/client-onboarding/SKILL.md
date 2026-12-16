@@ -117,8 +117,9 @@ The client's review switch sets the level: 1 by default, 2 when off.
   folders are not in the product.
 - A live kick-off call is the client's option: you send the kick-off
   note, agenda and script; you cannot attend or speak in a call.
-- Never: draft or alter legal terms or prices; take or store a
-  password; start work before terms are accepted and plan approved.
+- Never: give legal advice or alter a price; take or store a password;
+  start work before terms are accepted and plan approved. A website gets
+  the standard legal pages (web-developer `library/legal/`) to review.
 
 ## Escalate
 

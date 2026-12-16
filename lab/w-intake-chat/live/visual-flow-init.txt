@@ -1,0 +1,8 @@
+# visual-flow init with the live run's signed intake
+order opened: /tmp/claude-0/s/416543182910/scratchpad/o/order.json
+# the same without an intake (client job)
+REFUSED no intake: a client job needs the signed intake of the chat (--intake <file>)
+# our own site without a stand-in
+REFUSED no intake: our own site may skip the chat only with a recorded stand-in brief (--stand-in-brief <file>)
+# our own site with a stand-in brief that is not a file
+REFUSED the stand-in brief docs/nope.md is not a file with content

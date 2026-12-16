@@ -9,6 +9,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { sendProblems } from './lib/step-loop.mjs';
 import { makePreview } from './lib/watermark.mjs';
+import { signedIntake } from './lib/intake-testkit.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const tool = path.join(root, 'tools/visual-flow.mjs');
@@ -16,6 +17,8 @@ const PIC = path.join(root, 'docs/references/owner-heroes/owner-r1.jpg');
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'vsend-'));
 const order = path.join(dir, 'order.json');
 const preview = path.join(dir, 'preview.jpg');
+const intake = path.join(dir, 'intake.json');
+fs.writeFileSync(intake, JSON.stringify(signedIntake()));
 fs.writeFileSync(preview, (await makePreview(PIC, 'C-0042-J007')).jpeg);
 
 const flow = (...a) => spawnSync('node', [tool, ...a], { encoding: 'utf8' });
@@ -34,7 +37,7 @@ test('the rule, alone', () => {
 });
 
 test('the flow refuses a clean original before paid and approved', () => {
-  flow('init', order, '--signed', 'brand-guidelines');
+  flow('init', order, '--signed', 'brand-guidelines', '--intake', intake);
   const r = send(PIC);
   assert.equal(r.status, 1);
   assert.match(r.stdout, /REFUSED send: a clean original/);

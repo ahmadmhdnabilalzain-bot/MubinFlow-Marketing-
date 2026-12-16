@@ -1,0 +1,210 @@
+{
+  "artifact": "client-brief",
+  "service": "website",
+  "client": "dune-sweets",
+  "order": "o-live-1",
+  "version": 1,
+  "signedBy": "client-onboarding",
+  "signedAt": "2026-12-16T19:59:15.084Z",
+  "clientConfirmedAt": "2026-12-16T19:59:15.084Z",
+  "requiredFields": [
+    "business",
+    "audience",
+    "goal",
+    "languages",
+    "pages",
+    "brand",
+    "contact",
+    "approver",
+    "existing-site",
+    "text-plan",
+    "legal-pages"
+  ],
+  "brief": {
+    "audience": {
+      "value": "families and offices in Dubai",
+      "source": "client",
+      "at": "2026-12-16T19:59:15.084Z"
+    },
+    "business": {
+      "value": "French Bakery, sells custom cakes and pastries",
+      "source": "client",
+      "at": "2026-12-16T19:59:15.084Z"
+    },
+    "existing-site": {
+      "value": "https://frenchbakery.cafe/",
+      "source": "client",
+      "at": "2026-12-16T19:59:15.084Z"
+    },
+    "languages": {
+      "value": "en+ar",
+      "source": "client",
+      "at": "2026-12-16T19:59:15.084Z"
+    },
+    "text-plan": {
+      "value": "mixed",
+      "source": "client",
+      "at": "2026-12-16T19:59:15.084Z"
+    },
+    "legal-pages": {
+      "value": "agency-standard",
+      "source": "default",
+      "at": "2026-12-16T19:59:15.084Z"
+    },
+    "goal": {
+      "value": "getting more online orders directly through the site",
+      "source": "client",
+      "at": "2026-12-16T19:59:15.084Z"
+    },
+    "pages": {
+      "value": "Home, Shop, About, and Contact",
+      "source": "client",
+      "at": "2026-12-16T19:59:15.084Z"
+    },
+    "brand": {
+      "value": "has logo; colours are gold and cream; client will check on fonts and tone",
+      "source": "client",
+      "at": "2026-12-16T19:59:15.084Z"
+    },
+    "contact": {
+      "value": "contact form and WhatsApp",
+      "source": "client",
+      "at": "2026-12-16T19:59:15.084Z"
+    },
+    "approver": {
+      "value": "Mariam",
+      "source": "client",
+      "at": "2026-12-16T19:59:15.084Z"
+    }
+  },
+  "extras": {
+    "client_name": "Mariam",
+    "business_activity": "sells custom cakes and pastries",
+    "text_plan_details": "replace most old text, keep product names",
+    "social_accounts_status": "client will check and let us know"
+  },
+  "websiteStudy": {
+    "read": true,
+    "address": "https://frenchbakery.cafe/",
+    "at": "2026-12-16T19:59:15.084Z",
+    "pages": 193,
+    "pagesRead": 12,
+    "languages": [
+      "en"
+    ],
+    "byKind": [
+      {
+        "kind": "home",
+        "of": 1,
+        "read": 1
+      },
+      {
+        "kind": "service",
+        "of": 116,
+        "read": 11
+      },
+      {
+        "kind": "about",
+        "of": 9,
+        "read": 0
+      },
+      {
+        "kind": "contact",
+        "of": 2,
+        "read": 0
+      },
+      {
+        "kind": "guide",
+        "of": 1,
+        "read": 0
+      },
+      {
+        "kind": "other",
+        "of": 53,
+        "read": 0
+      },
+      {
+        "kind": "legal",
+        "of": 11,
+        "read": 0
+      }
+    ],
+    "homeTitle": "Online Cake Delivery in Dubai | Birthday Cakes | Cake Shop",
+    "homeWords": 839,
+    "homeHeadings": [
+      "{{{ data.title }}}",
+      "{{{ data.title }}}",
+      "{{{ data.title }}}",
+      "Explore Our Range of Featured Products",
+      "Soup and Salad (11)",
+      "Signature Cakes (12)",
+      "Sandwiches (9)",
+      "Mono Cakes (16)",
+      "Macarons (2)",
+      "Black Forest Cake",
+      "Sebastian Cheese Cake",
+      "Blueberry Cheesecake"
+    ],
+    "linkedAccounts": 4,
+    "findings": [
+      {
+        "id": "text-plan",
+        "fact": "The site has 193 pages (12 read), in en; its home page is \"Online Cake Delivery in Dubai | Birthday Cakes | Cake Shop\" with 839 words.",
+        "ask": true,
+        "put": 6,
+        "resolved": {
+          "note": "Replace most old text, keep product names (mixed)",
+          "at": "2026-12-16T19:59:15.084Z"
+        }
+      },
+      {
+        "id": "legal-pages",
+        "fact": "11 legal page(s) found.",
+        "ask": true,
+        "put": 8,
+        "resolved": {
+          "note": "Client has no special legal needs; will use agency standard privacy, terms, and cookies pages.",
+          "at": "2026-12-16T19:59:15.084Z"
+        }
+      },
+      {
+        "id": "languages",
+        "fact": "The site's languages are en.",
+        "ask": true,
+        "put": 4,
+        "resolved": {
+          "note": "Client wants both English and Arabic (en+ar).",
+          "at": "2026-12-16T19:59:15.084Z"
+        }
+      },
+      {
+        "id": "contact-form",
+        "fact": "12 page(s) carry a form.",
+        "ask": false
+      },
+      {
+        "id": "accounts",
+        "fact": "4 social account(s) are linked from the site.",
+        "ask": true,
+        "put": 10,
+        "resolved": {
+          "note": "Client will check on the social media links and confirm soon.",
+          "at": "2026-12-16T19:59:15.084Z"
+        }
+      }
+    ]
+  },
+  "legal": {
+    "drafter": "agency-standard",
+    "pages": [
+      "privacy",
+      "terms",
+      "cookies"
+    ],
+    "note": "The agency supplies standard privacy, terms and cookies pages as a starting text for the client to review. It is not legal advice and makes no claim of compliance."
+  },
+  "transcript": {
+    "turns": 28,
+    "sha256": "e290054335000e0d9319ea68d99848d270da5bc396776469449918fa4dcfff28"
+  }
+}

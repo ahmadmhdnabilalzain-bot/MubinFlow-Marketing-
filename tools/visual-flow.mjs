@@ -6,6 +6,10 @@
 //     [--signed a,b] [--job agency-only|client] [--order-version n]
 //     [--read file --read-by role --read-signed-by role]
 //     (the business read of the order, LEDGER 4jz; without it no step)
+//     --intake <signed-intake.json> (a client job: the intake chat's
+//     output, LEDGER 4lm) or, for our own site (--job agency-only)
+//     only, --stand-in-brief <file> (the recorded stand-in for the
+//     chat); neither: refused
 //   node tools/visual-flow.mjs step <order.json> <record.json>
 //     [--doc <document.json>]
 //   node tools/visual-flow.mjs pick <order.json> <pick.json>
@@ -24,6 +28,7 @@ import {
   selfSignProblems, sendProblems, startProblems,
 } from './lib/step-loop.mjs';
 import { gateProblems } from './lib/step-gates.mjs';
+import { intakeProblems, intakeRecord } from './lib/intake-gate.mjs';
 import { judgementProblems } from './gemini-review.mjs';
 import { readMark } from './lib/watermark.mjs';
 
@@ -77,19 +82,33 @@ function needsOf(step) {
 }
 
 function init(file, opts) {
+  const intake = { intake: opts.intake, standIn: opts['stand-in-brief'],
+    job: opts.job ?? 'client' };
+  const bad = intakeProblems(intake);
+  if (bad.length > 0) {
+    for (const b of bad) console.log(`REFUSED ${b}`);
+    process.exitCode = 1;
+    return;
+  }
   write(file, { client: opts.client ?? 'fictional', signed:
     (opts.signed ?? '').split(',').filter(Boolean), paid: false,
     job: opts.job ?? 'client', orderVersion: Number(
       opts['order-version'] ?? 1), businessRead: opts.read ? {
       file: opts.read, version: 1, writtenBy: opts['read-by'],
       signedBy: opts['read-signed-by'] } : undefined, pictures: 0,
-    records: [], sent: [] });
+    intake: intakeRecord(intake), records: [], sent: [] });
   console.log(`order opened: ${file}`);
 }
 
 function step(file, recFile, opts) {
   const order = read(file);
   const rec = read(recFile);
+  if (!order.intake) {
+    console.log('REFUSED no intake on the order: it needs the signed '
+      + 'intake or a recorded stand-in brief');
+    process.exitCode = 1;
+    return;
+  }
   if (!STEPS.includes(rec.artifact)) {
     throw new Error(`${rec.artifact} is not a concept or picture step`);
   }

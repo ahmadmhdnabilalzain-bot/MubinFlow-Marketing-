@@ -1,0 +1,325 @@
+{
+  "client": "dune-sweets",
+  "order": "o-live-1",
+  "service": "website",
+  "status": "handed-over",
+  "ready": true,
+  "turns": [
+    {
+      "from": "agent",
+      "text": "Welcome! Thank you for choosing us to build your website. To get started, could you tell me your business's name and what it does?",
+      "at": "2026-12-16T19:59:15.084Z"
+    },
+    {
+      "from": "client",
+      "text": "Hello! I'm Mariam, and we sell custom cakes and pastries to families and offices in Dubai.",
+      "at": "2026-12-16T19:59:15.084Z"
+    },
+    {
+      "from": "agent",
+      "text": "Nice to meet you, Mariam! Custom cakes and pastries sound wonderful. What is the name of your business?",
+      "at": "2026-12-16T19:59:15.084Z"
+    },
+    {
+      "from": "client",
+      "text": "The business is called French Bakery. Our current website is https://frenchbakery.cafe/ .",
+      "at": "2026-12-16T19:59:15.084Z"
+    },
+    {
+      "from": "agent",
+      "text": "Thank you! I took a look at your current website and noticed it is only in English right now. Would you like the new website to stay in English, or should we also include Arabic?",
+      "at": "2026-12-16T19:59:15.084Z"
+    },
+    {
+      "from": "client",
+      "text": "We want it in both English and Arabic, please.",
+      "at": "2026-12-16T19:59:15.084Z"
+    },
+    {
+      "from": "agent",
+      "text": "Got it, both English and Arabic! We also noticed your current site has quite a lot of content—around 193 pages, with your homepage focused on online cake delivery in Dubai. Would you like to keep the existing text from your site, replace it with new text, or do a mix of both?",
+      "at": "2026-12-16T19:59:15.084Z"
+    },
+    {
+      "from": "client",
+      "text": "We want to replace most of the old text, but keep our product names.",
+      "at": "2026-12-16T19:59:15.084Z"
+    },
+    {
+      "from": "agent",
+      "text": "That makes sense—we will replace most of the old text while keeping your product names. We also saw 11 legal pages on your current site. Would you like to supply your own legal text for the new site, or should we provide our standard privacy, terms, and cookies pages for a UAE business as a starting point for you to review?",
+      "at": "2026-12-16T19:59:15.084Z"
+    },
+    {
+      "from": "client",
+      "text": "We have no special legal needs and no lawyer, so your standard pages are fine.",
+      "at": "2026-12-16T19:59:15.084Z"
+    },
+    {
+      "from": "agent",
+      "text": "Great, we will provide our standard privacy, terms, and cookies pages for you to review. We also noticed 4 social media accounts linked on your current website—would you like us to link those same accounts on the new site as well?",
+      "at": "2026-12-16T19:59:15.084Z"
+    },
+    {
+      "from": "client",
+      "text": "I will check on that and let you know.",
+      "at": "2026-12-16T19:59:15.084Z"
+    },
+    {
+      "from": "agent",
+      "text": "No problem at all, just let us know whenever you have checked on those social accounts! In the meantime, what is the main goal for your new website—for example, taking online orders directly, getting custom cake inquiries, or something else?",
+      "at": "2026-12-16T19:59:15.084Z"
+    },
+    {
+      "from": "client",
+      "text": "The main goal is getting more online orders directly through the site.",
+      "at": "2026-12-16T19:59:15.084Z"
+    },
+    {
+      "from": "agent",
+      "text": "Getting more online orders directly through the site is a great goal. What pages would you like on the new website—for example, Home, About Us, Menu or Shop, Custom Cakes, Contact, or any others?",
+      "at": "2026-12-16T19:59:15.084Z"
+    },
+    {
+      "from": "client",
+      "text": "We would like Home, Shop, About, and Contact pages.",
+      "at": "2026-12-16T19:59:15.084Z"
+    },
+    {
+      "from": "agent",
+      "text": "Home, Shop, About, and Contact pages—got it! Do you already have brand guidelines we should follow, such as a logo, colours, fonts, and a specific tone of voice, or would you like help creating any of those?",
+      "at": "2026-12-16T19:59:15.084Z"
+    },
+    {
+      "from": "client",
+      "text": "We already have our logo, and our colours are gold and cream.",
+      "at": "2026-12-16T19:59:15.084Z"
+    },
+    {
+      "from": "agent",
+      "text": "Gold and cream sound lovely! Do you also have specific fonts and a tone of voice in mind for the text (for example, warm and friendly, or elegant and formal), or would you like us to suggest those?",
+      "at": "2026-12-16T19:59:15.084Z"
+    },
+    {
+      "from": "client",
+      "text": "I will check on the fonts and tone and let you know.",
+      "at": "2026-12-16T19:59:15.084Z"
+    },
+    {
+      "from": "agent",
+      "text": "No problem, you can share the fonts and tone whenever you are ready! Next, how would you like visitors to contact you through the website—for example, via a contact form, WhatsApp, phone number, email, or your shop address?",
+      "at": "2026-12-16T19:59:15.084Z"
+    },
+    {
+      "from": "client",
+      "text": "We would like a contact form and WhatsApp.",
+      "at": "2026-12-16T19:59:15.084Z"
+    },
+    {
+      "from": "agent",
+      "text": "A contact form and WhatsApp—perfect! Finally, who will be reviewing and approving the website designs and content on your side?",
+      "at": "2026-12-16T19:59:15.084Z"
+    },
+    {
+      "from": "client",
+      "text": "I will review and approve everything myself.",
+      "at": "2026-12-16T19:59:15.084Z"
+    },
+    {
+      "from": "agent",
+      "text": "Thank you, Mariam! Before we wrap up, have you had a chance to check whether you would like us to link the 4 social media accounts from your current website onto the new site, or is there a different plan for social links?",
+      "at": "2026-12-16T19:59:15.084Z"
+    },
+    {
+      "from": "client",
+      "text": "I will check on the social media links and let you know soon.",
+      "at": "2026-12-16T19:59:15.084Z"
+    },
+    {
+      "from": "agent",
+      "text": "No problem at all, Mariam—we have noted that you will confirm the social media links, fonts, and tone of voice soon! Here is a summary of everything we have gathered for your new website: - **Business:** French Bakery (custom cakes and pastries) - **Current Website:** https://frenchbakery.cafe/ - **Audience:** Families and offices in Dubai - **Main Goal:** Getting more online orders directly through the site - **Languages:** English and Arabic - **Pages:** Home, Shop, About, and Contact - **Content Plan:** Mixed — replacing most old text while keeping product names - **Legal Pages:** Standard UAE business privacy, terms, and cookies pages provided by us as a starting point for your review - **Brand:** Existing logo, gold and cream colours (fonts and tone of voice to be confirmed by you) - **Social Media Links:** 4 accounts found on current site (to be confirmed by you) - **Contact Methods:** Contact form and WhatsApp - **Approver:** Mariam Could you please confirm if everything above looks accurate so we can get started?",
+      "at": "2026-12-16T19:59:15.084Z"
+    },
+    {
+      "from": "client",
+      "text": "I confirm.",
+      "at": "2026-12-16T19:59:15.084Z"
+    }
+  ],
+  "answers": {
+    "audience": {
+      "value": "families and offices in Dubai",
+      "source": "client",
+      "at": "2026-12-16T19:59:15.084Z"
+    },
+    "business": {
+      "value": "French Bakery, sells custom cakes and pastries",
+      "source": "client",
+      "at": "2026-12-16T19:59:15.084Z"
+    },
+    "existing-site": {
+      "value": "https://frenchbakery.cafe/",
+      "source": "client",
+      "at": "2026-12-16T19:59:15.084Z"
+    },
+    "languages": {
+      "value": "en+ar",
+      "source": "client",
+      "at": "2026-12-16T19:59:15.084Z"
+    },
+    "text-plan": {
+      "value": "mixed",
+      "source": "client",
+      "at": "2026-12-16T19:59:15.084Z"
+    },
+    "legal-pages": {
+      "value": "agency-standard",
+      "source": "default",
+      "at": "2026-12-16T19:59:15.084Z"
+    },
+    "goal": {
+      "value": "getting more online orders directly through the site",
+      "source": "client",
+      "at": "2026-12-16T19:59:15.084Z"
+    },
+    "pages": {
+      "value": "Home, Shop, About, and Contact",
+      "source": "client",
+      "at": "2026-12-16T19:59:15.084Z"
+    },
+    "brand": {
+      "value": "has logo; colours are gold and cream; client will check on fonts and tone",
+      "source": "client",
+      "at": "2026-12-16T19:59:15.084Z"
+    },
+    "contact": {
+      "value": "contact form and WhatsApp",
+      "source": "client",
+      "at": "2026-12-16T19:59:15.084Z"
+    },
+    "approver": {
+      "value": "Mariam",
+      "source": "client",
+      "at": "2026-12-16T19:59:15.084Z"
+    }
+  },
+  "extras": {
+    "client_name": "Mariam",
+    "business_activity": "sells custom cakes and pastries",
+    "text_plan_details": "replace most old text, keep product names",
+    "social_accounts_status": "client will check and let us know"
+  },
+  "study": {
+    "read": true,
+    "address": "https://frenchbakery.cafe/",
+    "at": "2026-12-16T19:59:15.084Z",
+    "pages": 193,
+    "pagesRead": 12,
+    "languages": [
+      "en"
+    ],
+    "byKind": [
+      {
+        "kind": "home",
+        "of": 1,
+        "read": 1
+      },
+      {
+        "kind": "service",
+        "of": 116,
+        "read": 11
+      },
+      {
+        "kind": "about",
+        "of": 9,
+        "read": 0
+      },
+      {
+        "kind": "contact",
+        "of": 2,
+        "read": 0
+      },
+      {
+        "kind": "guide",
+        "of": 1,
+        "read": 0
+      },
+      {
+        "kind": "other",
+        "of": 53,
+        "read": 0
+      },
+      {
+        "kind": "legal",
+        "of": 11,
+        "read": 0
+      }
+    ],
+    "homeTitle": "Online Cake Delivery in Dubai | Birthday Cakes | Cake Shop",
+    "homeWords": 839,
+    "homeHeadings": [
+      "{{{ data.title }}}",
+      "{{{ data.title }}}",
+      "{{{ data.title }}}",
+      "Explore Our Range of Featured Products",
+      "Soup and Salad (11)",
+      "Signature Cakes (12)",
+      "Sandwiches (9)",
+      "Mono Cakes (16)",
+      "Macarons (2)",
+      "Black Forest Cake",
+      "Sebastian Cheese Cake",
+      "Blueberry Cheesecake"
+    ],
+    "linkedAccounts": 4,
+    "findings": [
+      {
+        "id": "text-plan",
+        "fact": "The site has 193 pages (12 read), in en; its home page is \"Online Cake Delivery in Dubai | Birthday Cakes | Cake Shop\" with 839 words.",
+        "ask": true,
+        "put": 6,
+        "resolved": {
+          "note": "Replace most old text, keep product names (mixed)",
+          "at": "2026-12-16T19:59:15.084Z"
+        }
+      },
+      {
+        "id": "legal-pages",
+        "fact": "11 legal page(s) found.",
+        "ask": true,
+        "put": 8,
+        "resolved": {
+          "note": "Client has no special legal needs; will use agency standard privacy, terms, and cookies pages.",
+          "at": "2026-12-16T19:59:15.084Z"
+        }
+      },
+      {
+        "id": "languages",
+        "fact": "The site's languages are en.",
+        "ask": true,
+        "put": 4,
+        "resolved": {
+          "note": "Client wants both English and Arabic (en+ar).",
+          "at": "2026-12-16T19:59:15.084Z"
+        }
+      },
+      {
+        "id": "contact-form",
+        "fact": "12 page(s) carry a form.",
+        "ask": false
+      },
+      {
+        "id": "accounts",
+        "fact": "4 social account(s) are linked from the site.",
+        "ask": true,
+        "put": 10,
+        "resolved": {
+          "note": "Client will check on the social media links and confirm soon.",
+          "at": "2026-12-16T19:59:15.084Z"
+        }
+      }
+    ]
+  },
+  "confirmedAt": "2026-12-16T19:59:15.084Z",
+  "startedAt": "2026-12-16T19:59:15.084Z"
+}
