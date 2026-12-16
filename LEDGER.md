@@ -6109,3 +6109,27 @@ The owner's words are in
   chain from the real product screens. The flow tool refuses a
   concept without that chain for every job, ours included. Facts not
   in the repo go to the owner as questions, never invented.
+
+### 4kz. Concepts are approved before any generation (owner, 16 Dec)
+
+- **Owner**: "the concepts themselves have to be checked. so we make
+  more than 5 ... the agent keeps preparing until he land with 5
+  approved concepts after rectifying whatever comments come in from
+  the creative director. and after that the generation can be
+  approved."
+- **Decided**: the maker writes more than five concepts. The
+  creative director reviews each one. The maker fixes or replaces
+  each one until five are approved, answering every comment. Only
+  then may any picture call run. The flow refuses a generation step
+  with fewer than five approved concepts.
+
+### 4la. Every paid call is recorded to final delivery (owner, 16 Dec)
+
+- **Owner**: "there should be someone recording the api usage
+  through the whole process all the way up to the final delivery."
+- **Decided**: every paid call goes through one metered gateway,
+  which writes it to the job's usage file. A failed call is recorded
+  too, with its cost marked unknown. A call with no job number, or
+  one over the job's cap, is refused. The operations manager is the
+  recorder: a usage report at each signed step and at delivery, and
+  no delivery without it.
