@@ -6234,3 +6234,17 @@ The owner's words are in
   concepts the creative director approved and given the go (4ld).
   The lead caps that job at 3 USD through the usage gateway (4la).
   4kx's pause ends at the owner's go, not before.
+
+### 4lj. A concept is a whole landing-page design (owner, 16 Dec)
+
+- **Owner**: "i am waiting for concepts of the landing page design.
+  what are these?", after the five hero-picture concepts.
+- **Decided**: corrects the lead's reading of 4ku ("one hero picture
+  each"). Each of the five concepts is a complete design direction
+  for the landing page: the look and feel, layout and section order,
+  type, colour, the hero, how the product and our work are shown,
+  and what moves. Its one picture is the whole landing page designed
+  in that direction (a full-page design image), not a hero scene.
+  The five differ as whole designs. The creative director approves
+  five; for our own site the owner then gives the go (4ld). The five
+  rejected hero-scene concepts become lessons (4lb).
