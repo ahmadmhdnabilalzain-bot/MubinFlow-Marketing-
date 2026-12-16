@@ -1118,9 +1118,10 @@
         "industry-playbooks",
         "measurement",
         "platform-specs",
-        "uae-market"
+        "uae-market",
+        "website-guide"
       ],
-      "websiteGuide": false
+      "websiteGuide": true
     },
     "project-manager": {
       "agentFile": "agents/project-manager/agent.md",
@@ -1134,9 +1135,10 @@
         "measurement",
         "out-of-home",
         "platform-specs",
-        "uae-market"
+        "uae-market",
+        "website-guide"
       ],
-      "websiteGuide": false
+      "websiteGuide": true
     },
     "web-developer": {
       "agentFile": "agents/web-developer/agent.md",
@@ -2031,20 +2033,6 @@
       "gap": [
         "a role loads skills/external/sound-effects, which",
         "org/packs.json does not list: not validated"
-      ]
-    },
-    {
-      "role": "operations-manager",
-      "gap": [
-        "operations-manager does not carry the shared",
-        "website-guide pack (4lp): it is not listed or not built"
-      ]
-    },
-    {
-      "role": "project-manager",
-      "gap": [
-        "project-manager does not carry the shared website-guide",
-        "pack (4lp): it is not listed or not built"
       ]
     }
   ]
