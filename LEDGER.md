@@ -6599,3 +6599,13 @@ The owner's words are in
   Live chat replies pass the engine checks before they are sent.
   Modern Standard Arabic; provider screen labels are quoted as the
   provider's own screen shows them.
+- **Owner, later**: "you have to find a tool or upgrade the code so we
+  sort that".
+- **Decided by the lead**: real checking tools go in front of the
+  agents, run on our own machine so no text leaves it: Hunspell with
+  the Ayaspell Arabic dictionary (spelling), LanguageTool's Arabic
+  rules (grammar and style, run as a local server), and CAMeL Tools
+  (NYU Abu Dhabi; morphology, used to confirm agreement and MSA
+  forms). Each is vetted on known-good and known-bad Arabic before it
+  is trusted; a finding from any of them is a fault the agents must
+  clear or explain line by line.

@@ -105,6 +105,18 @@ own it, in code:
   with the line; faults go back to the writer (at most 2 rounds,
   then held). The record (texts, reviewers, models, verdicts, date)
   is filed beside the text.
+- Tools first (owner, LEDGER 4me): before the agents, run real
+  checkers locally, no text sent out: Hunspell with the Ayaspell
+  Arabic dictionary (hunspell-ar), LanguageTool with its Arabic
+  module as a local server, and CAMeL Tools (pip camel-tools) for
+  morphology. Install them in this container and in a setup note for
+  the environment (lab/<branch>/setup.md, the exact commands). Vet
+  each on a small known-good and known-bad MSA set you build (at
+  least 20 lines each, typical faults: hamza, ta marbuta, agreement,
+  Gulf dialect words in MSA text, English punctuation); report each
+  tool's catch rate and false alarms; keep only the tools that earn
+  it, and say which you dropped and why. A tool finding is a fault
+  the reviewers must clear or explain line by line.
 - `marketingSetupGuide` serves Arabic only when its record passes;
   otherwise it serves English with a plain Arabic line that the
   Arabic guide is being prepared. Same gate for the plain
