@@ -6097,3 +6097,15 @@ The owner's words are in
   concept, at least three product-led concepts for software, binding
   creative-director feedback, distinctness on idea and composition
   (not medium), and a cheap sketch round before full pictures.
+
+### 4ky. Our own site goes through our own chain (owner, 16 Dec)
+
+- **Owner**: "whoever made these concepts and designed these
+  definetely didnt [know] what is the project about".
+- **Decided**: true. The lifecycle needs a signed client brief,
+  research, strategy, brand and creative direction before any website
+  concept; our own site skipped all of it. MubinFlow is opened as
+  client zero with its own job folder, and the real agents make the
+  chain from the real product screens. The flow tool refuses a
+  concept without that chain for every job, ours included. Facts not
+  in the repo go to the owner as questions, never invented.
