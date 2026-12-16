@@ -5746,3 +5746,21 @@ The owner's words are in
 - **Decided**: every picture plan passes a mechanical check and the
   generation specialist's plan review before the owner sees it; the
   checklist gains both lines.
+
+### 4jz. Know the business before any work (owner, 16 Dec)
+
+- **Owner**: the four site-v3 concepts were one idea, and none spoke
+  to MubinFlow being a technology company. "If they don't understand
+  the type of business, then they will always come up with random
+  concepts and thoughts." A person asked to redesign a website first
+  asks what business it serves; every agent must do the same, for
+  anything it does.
+- **Decided**: a rule for every agent. Before any work for a client
+  (strategy, copy, design, pictures, film, sound, ads, sites), the
+  agent writes a short business read: category, what is sold, to
+  whom, how money is made, how the category's leaders present
+  themselves, and what the work must make true. No business read,
+  no work. Concept sets start from it, and at least one route sits
+  in the category's own world (for a technology company, the
+  technology). The pack checker enforces the link in every role
+  pack. The site-v3 concepts are redone this way.
