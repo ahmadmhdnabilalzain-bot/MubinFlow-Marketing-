@@ -1272,3 +1272,108 @@ Every volatile fact in this pack cites one of these.
 - tier: S
 - supports: Dubai speech field data (2015-16); negators ma, mub, mis, la;
   question words; used for the marker مب
+
+## S40201
+- title: المحتوى (UAE Design System content guidelines, Arabic)
+- publisher: Telecommunications and Digital Government Regulatory
+  Authority, UAE Design System
+- url: https://designsystem.gov.ae/ar/guidelines/content
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: website Arabic is contemporary standard Arabic, simple and
+  close to the reader, understood by speakers of every country and
+  dialect, with local dialect left to campaigns and social media; an
+  over-ornate standard is a fault; courtesy forms such as `يرجى`;
+  Western digits 0 to 9 with a comma for thousands; dates as day,
+  month name, year in Gregorian month names; Arabic punctuation
+  `، ؛ ؟ « »`; vowel marks only where a word reads two ways; no
+  Arabic written in Latin letters and no English words in Arabic
+  letters where an Arabic word is common; spell out an acronym on
+  first use; spelling of hamza, taa marbuta and alef maqsura; the
+  masculine form addresses everyone, or `يرجى` and the verbal noun;
+  the guidance is written for federal government sites
+
+## S40202
+- title: الخطوط (UAE Design System typography guidelines, Arabic)
+- publisher: Telecommunications and Digital Government Regulatory
+  Authority, UAE Design System
+- url: https://designsystem.gov.ae/ar/guidelines/typography
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: Noto Kufi Arabic as the Arabic body font and Alexandria
+  for headings; body text at 16 pixels or more; line height of at
+  least 1.5 for body paragraphs; no letter spacing in Arabic body text
+  because its letters join; line length of 60 to 100 characters and
+  spaces; fixed-height text boxes avoided so text can grow; fallback
+  fonts defined
+
+## S40203
+- title: Understanding Success Criterion 1.4.8: Visual Presentation
+- publisher: W3C Web Accessibility Initiative
+- url: https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation.html
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: at Level AAA, text blocks no wider than 80 characters or
+  glyphs (40 if CJK), text not justified, line spacing at least 1.5
+  within paragraphs and paragraph spacing at least 1.5 times that
+
+## S40204
+- title: التأمين (Arabic Wikipedia, article on insurance)
+- publisher: Wikipedia
+- url: https://ar.wikipedia.org/wiki/%D8%AA%D8%A3%D9%85%D9%8A%D9%86
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: S
+- supports: the Arabic words for insurance practice in general use:
+  `المؤمِّن` (insurer), `المؤمَّن له` (insured), `القسط` (premium),
+  `وثيقة التأمين` (policy), `عقد التأمين` (contract), `مبلغ التأمين`
+  (sum insured), `الخطر` (risk), `التعويض` (compensation); an
+  encyclopedia, so a policy document or regulator text outranks it
+
+## S40205
+- title: URL structure best practices for Google Search
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/url-structure
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: use words in the audience's language in URLs, with
+  transliterated words where that helps; percent-encode non-ASCII
+  characters in links; hyphens, not underscores
+
+## S40206
+- title: Snippets and meta descriptions in Google Search
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/snippet
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: a meta description has no length limit and is cut to the
+  device width; write a unique, accurate summary for each page; a
+  keyword list is a poor description
+
+## S40207
+- title: Google Images best practices (alt text and file names)
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/google-images
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: write useful alt text without keyword stuffing; use short
+  descriptive file names and translate them when images are localised
+  with the URL encoding rules kept; an image link takes its alt text
+  as anchor text
+
+## S40208
+- title: Arabic Layout Requirements, section 7.4 Baselines, line height
+- publisher: W3C Internationalization Working Group
+- url: https://www.w3.org/TR/alreq/#baselines_line_height_etc
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: Arabic ascenders and descenders reach much further than
+  Latin ones, so line height and baseline alignment need care where
+  the two scripts share a line or block

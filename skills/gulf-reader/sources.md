@@ -847,3 +847,85 @@ Every volatile fact in this pack cites one of these.
   era codes absent to release 42; `code` equal to the
   calendar name with alias `ah` from 43 to 47; `ah` and `bh` with
   start 622-07-19 from 48; islamic-tbla one day earlier
+
+## S40301
+- title: Trustworthy design: four ways a website earns trust
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/trustworthy-design/
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: X
+- supports: four factors by which visitors judge a business site:
+  design quality (clear navigation, no typos or broken links), upfront
+  disclosure (contact details, what the base price includes, extra
+  fees), comprehensive, correct and current content (photos of the real
+  service, not only the result), and connection to the wider web
+  (visitors trust reviews on outside sites more than quotes on the
+  firm's own); asking for personal data before giving value harms trust
+
+## S40302
+- title: Imagery (UAE Design System guidelines)
+- publisher: Telecommunications and Digital Government Regulatory
+  Authority, UAE Design System
+- url: https://designsystem.gov.ae/guidelines/imagery
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: images should reflect reality, show people, and be
+  progressive and optimistic; real photographs of the entity are
+  preferred to stock; simple backgrounds; natural light and natural
+  colour, no colour filters or unrealistic saturation; landscapes,
+  cityscapes and architectural landmarks; people that reflect diversity
+  and equality; written for federal government sites
+
+## S40303
+- title: المحتوى (UAE Design System content guidelines, Arabic)
+- publisher: Telecommunications and Digital Government Regulatory
+  Authority, UAE Design System
+- url: https://designsystem.gov.ae/ar/guidelines/content
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: website Arabic is contemporary standard Arabic, with local
+  dialect left to campaigns and social media; religious expressions
+  are used respectfully for occasions, never in technical or procedural
+  messages, in jokes, or attached to service commitments and deadlines,
+  because that can suggest a lack of commitment; leaders' names are
+  written with their full official titles in the approved order and not
+  shortened; the government's preferred words include `المقيمون` not
+  `الأجانب`, `أصحاب الهمم` not `المعاقون`, `كبار المواطنين` not
+  `المسنّون`, and `المتعامل` for a person served by government; no
+  Arabic in Latin letters; the masculine form addresses everyone, or
+  `يرجى` with the verbal noun; Western digits on government sites
+
+## S40304
+- title: Name, Contact number and Emirates ID patterns (UAE Design
+  System)
+- publisher: Telecommunications and Digital Government Regulatory
+  Authority, UAE Design System
+- url: https://designsystem.gov.ae/docs/patterns/contact-number
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: a contact number field separates the country code from the
+  number and loads a default country code (the UAE's +971 for a UAE
+  user) with international formats accepted; an Emirates ID is
+  displayed as printed on the card (784-1945-1234567-0) and masked until
+  the user chooses to show it; first and last name are required and a
+  middle name optional; a greeting may use the first name only once the
+  user is signed in; the Emirates ID and name patterns are at
+  /docs/patterns/emirates-id-input and /docs/patterns/name
+
+## S40305
+- title: Address pattern (UAE Design System)
+- publisher: Telecommunications and Digital Government Regulatory
+  Authority, UAE Design System
+- url: https://designsystem.gov.ae/docs/patterns/address
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: a UAE address form asks the emirate first, then city and
+  area; Makani is the official geographic addressing system in Dubai,
+  Ajman, Fujairah, Ras Al Khaimah and Umm Al Quwain and may be an
+  optional field; a map pin must not be the first choice because of
+  accessibility

@@ -132,6 +132,44 @@ Then do section B at once. Do not ask the owner anything these answer.
 - Know the business (4jz) merged: `industry-playbooks/know-the-business.md`
   and `technology-and-software.md`; every role pack links the read
   (checked by validate-pack, `tools/lib/business-read.mjs`).
+- PR #46 merged to main (8e42f7ae). 4kc: the creative director judges
+  with Gemini 4 Carbon via `tools/gemini-review.mjs` (needs
+  NODE_USE_ENV_PROXY=1). Gemini reviews: `docs/reviews/site-v3-*-gemini.md`;
+  both pick R1. Owner's route pick and the Insurance AI question open.
+- 16 Dec: owner picked R1 (4kd); site worker building it in Blender,
+  its review waits for the creative director upgrade
+  (`docs/briefs/w-cd-upgrade.md`: review kits, three frameworks).
+- Website team gates (lead, on the owner's question): copywriter,
+  Arabic editor and Gulf reader review the copy now
+  (`w-site-copy-review.md`); generation specialist reviews final
+  picture prompts; CRO and SEO join each build round; the quality
+  reviewer's film critique moves to Gemini 4 Carbon (`--kit film`);
+  operations manager signs off before the owner. Still to send to
+  the site worker when it reaches the build rounds.
+- 4ke (owner): website orders use the whole team; agents are seniors;
+  website Arabic is Modern Standard Arabic. Workers running: website
+  flow in `org/` (`w-website-flow.md`), senior audits for words,
+  build and visuals (`w-senior-audit-*.md`), copy review, creative
+  director upgrade, site-v3 Blender build.
+- Merged 16 Dec: the site-v3 copy review
+  (`docs/reviews/site-v3-copy-review.md`; owner approved its ten
+  client lines, 4kj; G6 contact line and G7 "Legal" scope still with
+  the owner) and the website order flow (six website artifacts, the
+  review loop in `org/step-record.json` and `tools/lib/step-loop.mjs`,
+  the shared order file `org/order-file.json`, playbook
+  `skills/industry-playbooks/website-order.md`, live run in
+  `lab/website-flow/`). Senior audits for visuals and build are back
+  for live runs; words and job folders (4ki) still running.
+- Merged later 16 Dec: senior audits for words, build and visuals
+  (playbooks, evals, live runs in `lab/senior-audit/`); job folders
+  (`docs/design/job-folders.md`, client `C-0042`, job `C-0042-J007`,
+  order-file versions, history, both hosts, live run
+  `lab/job-folders/`; strictJobs stays off until the monthly flow
+  opens jobs); the website scope fix (website artifacts only for a
+  client who bought a website, `lab/website-flow/scope-run.md`).
+  Running: `w-billing-jobs.md` (an order opens its job; a website
+  purchase sets scope); site-v3 step D (prompt review, picture model,
+  CD picture loop, QA) after the R1 scene passed the CD in round 3.
 
 ### B. First task: the site build (start it now)
 

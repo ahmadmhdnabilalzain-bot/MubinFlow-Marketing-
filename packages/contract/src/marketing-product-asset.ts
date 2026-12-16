@@ -3,6 +3,7 @@
 import { z } from "zod";
 import { IsoDate, Timestamp, text } from "./primitives";
 import { MarketingId } from "./marketing-id";
+import { MarketingJobNumber } from "./marketing-product-job";
 import { MarketingAgentId } from "./marketing-org";
 import {
   MarketingClientId,
@@ -155,6 +156,8 @@ const RemovalReason = MarketingRemovalReason;
 export const MarketingMediaAsset = z.strictObject({
   id: MarketingId,
   client: MarketingClientId,
+  /** The folder job this asset belongs to (LEDGER 4ki). */
+  jobNumber: MarketingJobNumber.optional(),
   piece: MarketingId,
   job: MarketingId,
   kind: MarketingMediaKind,

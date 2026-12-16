@@ -133,8 +133,9 @@ Playbooks, one per job:
   [Hook and journey](playbooks/hook-and-journey.md): opening to results.
 - [Contact points](playbooks/check-contact-points.md): phone, URL,
   handle, QR code.
-- [Review a website](playbooks/review-a-website.md): any site, landing
-  page or app interface, ours included.
+- [Review a website](playbooks/review-a-website.md): any site or app
+  interface, ours too; [a film of a page](playbooks/review-a-page-film.md);
+  [website order](../industry-playbooks/website-order.md).
   [Blind comparison](playbooks/run-a-blind-comparison.md): leaders.
 - [Cinema](playbooks/review-cinema-frames.md): a big screen;
   [look-alikes](playbooks/search-for-look-alikes.md): a near mark.
@@ -236,7 +237,6 @@ Shared packs: [media](../media-generation/SKILL.md),
 [production](../video-production/SKILL.md),
 [compliance](../compliance/SKILL.md), [uae-market](../uae-market/SKILL.md),
 [measurement](../measurement/SKILL.md), [ffmpeg](../ffmpeg/SKILL.md).
-
 Load [taste](../taste/SKILL.md) for the studied library (indexes:
 [logos](../taste/library/logos/index.md),
 [websites](../taste/library/websites/index.md),

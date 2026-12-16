@@ -1,0 +1,102 @@
+{
+  "_from": "skills/project-manager/examples/maktab-website-launch.md",
+  "envelope": {
+    "artifact": "website-launch",
+    "client": "Maktab Interiors (fictional)",
+    "version": 1,
+    "date": "2027-03-10",
+    "author": "project-manager",
+    "status": "draft",
+    "builtFrom": [
+      {
+        "artifact": "website-build",
+        "version": 1
+      },
+      {
+        "artifact": "qa-report",
+        "version": 1
+      }
+    ],
+    "reviews": [],
+    "openItems": [
+      {
+        "item": "Confirm tracking events on the live site",
+        "owner": "marketing-analyst",
+        "due": "2027-03-13"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "account-manager",
+        "next": "Ask the client to approve the launch",
+        "by": "2027-03-11"
+      }
+    ]
+  },
+  "body": {
+    "goLive": {
+      "when": "2027-03-14 08:00",
+      "what": {
+        "$lines": [
+          "The five-page site with the enquiry form and the",
+          "Arabic and English pages."
+        ]
+      },
+      "releasedBy": "Layla, owner of Maktab Interiors"
+    },
+    "signedVersions": {
+      "build": 1,
+      "qa": 1
+    },
+    "checklist": [
+      {
+        "check": "domain",
+        "confirmed": "DNS and certificate set for www and non-www",
+        "ready": true
+      },
+      {
+        "check": "redirects",
+        "confirmed": "Eleven old addresses mapped to the new pages",
+        "ready": true
+      },
+      {
+        "check": "tracking",
+        "confirmed": "Page view and enquiry events fire on staging",
+        "ready": false
+      },
+      {
+        "check": "backups",
+        "confirmed": "Copy of the old site kept in the agency drive",
+        "ready": true
+      },
+      {
+        "check": "rollback",
+        "confirmed": "Old site back on Layla's go-ahead, about 30 minutes",
+        "ready": true
+      }
+    ],
+    "clientApprovalLine": {
+      "$lines": [
+        "\"I approve website-build v1 and qa-report v1 going live",
+        "on 2027-03-14 at 08:00.\""
+      ]
+    },
+    "postLaunchWatch": [
+      {
+        "when": "First hour",
+        "checked": "Pages load, form sends, certificate valid",
+        "owner": "web-developer"
+      },
+      {
+        "when": "2027-03-14 18:00",
+        "checked": "Tracking events arrive in the reports",
+        "owner": "marketing-analyst"
+      },
+      {
+        "when": "2027-03-16 08:00",
+        "checked": "Old addresses redirect, no new errors",
+        "owner": "seo-specialist"
+      }
+    ]
+  }
+}

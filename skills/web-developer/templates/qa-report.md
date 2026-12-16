@@ -143,6 +143,7 @@ change), Retest (date and result), Owner (agent id), Status.
 | `seo-specialist` | read the search basics and crawl results | YYYY-MM-DD |
 | `marketing-analyst` | use the tracking test log | YYYY-MM-DD |
 | `performance-lead` | read the result before the launch | YYYY-MM-DD |
+| `project-manager` | plan the launch from the result | YYYY-MM-DD |
 ```
 
 ## Choosing

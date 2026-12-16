@@ -4,7 +4,8 @@ import {
   MarketingClientId, Timestamp, marketingLowerIdsOnly,
 } from "@payroll/contract";
 import {
-  MARKETING_COLLECTIONS, marketingRefuse,
+  MARKETING_COLLECTIONS, marketingJobNamed, marketingJobNeeds,
+  marketingJobRule, marketingRefuse,
   type MarketingCollection, type MarketingStoreCode,
 } from "@payroll/marketing/marketing";
 
@@ -85,3 +86,16 @@ export const asRecord = (v: unknown): any =>
 
 /** Key order, as the in-memory Store sorts it. */
 export const byKey = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
+
+/** The job rule, for a write: reads the client's folder and the job
+ * the record names through `get`, and asks the rule. */
+export async function jobRefusal(c: MarketingCollection, record: unknown,
+  get: (collection: string, key: string) => Promise<unknown>):
+  Promise<Refusal | null> {
+  if (!marketingJobNeeds(c)) return null;
+  const named = marketingJobNamed(record);
+  const client = (record as { client?: string }).client ?? "";
+  const why = marketingJobRule(c, record, await get("client-file", client),
+    named === undefined ? null : await get("job", named));
+  return why ? no("invalid-record", why) : null;
+}

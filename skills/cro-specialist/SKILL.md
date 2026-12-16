@@ -128,11 +128,13 @@ web-developer, copywriter, graphic-designer and ppc-specialist.
 
 ## Router
 
+- [Website order](../industry-playbooks/website-order.md): a whole-site order.
+
 Playbooks:
+- [B2B software funnel](playbooks/b2b-software-demo-funnel.md): demo, show rate.
 - [CRO tool build](playbooks/cro-tool-build.md): read first for tool work;
   it runs the checker `check-cro-tooling.mjs`.
-- [Clarity settings](playbooks/clarity-settings.md): read for heatmaps,
-  recordings, masking, consent.
+- [Clarity settings](playbooks/clarity-settings.md): heatmaps, masking.
 - [Test platforms](playbooks/test-platform-statistics.md): read to set up
   or read an A/B test; sequential, CUPED, sample size.
 - [Tooling cases](library/examples/index.md): worked plans by business.
@@ -147,22 +149,20 @@ Playbooks:
   trusting a funnel number or adding an event for a test.
 - [Forms and lead flows](playbooks/forms-and-lead-flows.md): read for forms.
 - [Store conversion](playbooks/store-conversion.md): read for basket, checkout.
-- [Low-traffic pages](playbooks/low-traffic-pages.md): read when a page
-  cannot be tested.
+- [Low-traffic pages](playbooks/low-traffic-pages.md): untestable pages.
 - [Roll-out](playbooks/rollout-and-learning.md): read to ship a winner.
 - [AI visitors](playbooks/ai-referred-visitors.md): read for AI sessions.
 - [Personalisation](playbooks/small-scale-personalisation.md): read first.
 - [Assess from outside](playbooks/assess-from-outside.md): no access.
-- [Usability tests](playbooks/usability-tests-and-interviews.md): read to
-  plan research with no recruiting.
-- [Heuristic review](playbooks/heuristic-evaluation.md): read for an
-  expert review.
-- [Wireframes](playbooks/wireframe-and-component-rules.md): read for
-  structure.
+- [Usability tests](playbooks/usability-tests-and-interviews.md): no recruiting.
+- [Heuristic review](playbooks/heuristic-evaluation.md): expert review.
+- [Wireframes](playbooks/wireframe-and-component-rules.md): structure.
 - [Arabic review](playbooks/arabic-reader-review.md): read for the
   attested-usage review and Arabic results log.
 
 Frameworks:
+- [Hero tests](frameworks/motion-and-3d-hero-testing.md): 3D, scroll, motion.
+- [Bilingual tests](frameworks/bilingual-experiment-design.md): two languages.
 - [Behaviour models](frameworks/behaviour-models-and-evidence.md): read
   to grade the evidence behind a heuristic.
 - [Message match](frameworks/message-match-and-first-screen.md): read

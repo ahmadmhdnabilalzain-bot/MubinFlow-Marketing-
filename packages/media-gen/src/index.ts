@@ -67,6 +67,12 @@ export type {
 } from "./stt-types";
 export { scribeTranscribe } from "./stt-scribe";
 export { geminiTranscribe } from "./stt-gemini";
+export {
+  GEMINI_REVIEW_MODEL, GEMINI_REVIEW_PRICES, geminiReview, reviewMime,
+} from "./gemini-review";
+export type {
+  ReviewContext, ReviewFile, ReviewInput, ReviewResult,
+} from "./gemini-review";
 export { crossCheck } from "./stt-compare";
 export { speechToText, speechToTextChecked } from "./stt-run";
 export { GEMINI_RELAY_ENV, geminiRelay, viaRelay } from "./relay";

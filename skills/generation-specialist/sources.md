@@ -1330,3 +1330,54 @@ automated reading and are not sources.
   output, references, 1K and 2K native with upscale to 4K and 8K,
   SynthID and C2PA credentials. Verbatim: "Split images into reusable
   layers". No request field names are given on this page.
+
+## S40209
+- title: Optimize Largest Contentful Paint
+- publisher: web.dev (Google)
+- url: https://web.dev/articles/optimize-lcp
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: the wait for the largest element has four parts (time to
+  first byte, resource load delay, resource load duration, element
+  render delay); a smaller file cuts only the load duration; the
+  resource should be findable in the HTML. Verbatim: "your LCP resource
+  should be discoverable from the HTML source"
+
+## S40210
+- title: Optimize resource loading with the Fetch Priority API
+- publisher: web.dev (Google)
+- url: https://web.dev/articles/fetch-priority
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: `fetchpriority="high"` on the hero image makes it load
+  sooner; images start at low priority by default; the setting is
+  relative, not absolute. Verbatim: "Images start at \"Low\" priority by
+  default."
+
+## S40211
+- title: Responsive images
+- publisher: MDN Web Docs (Mozilla)
+- url: https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Responsive_images
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: art direction: a narrow screen gets a differently cropped
+  picture through `<picture>`, not the wide one shrunk; `srcset` and
+  `sizes` give resolution switching. Verbatim: "a cropped version of
+  the image which displays the important details of the image when the
+  site is viewed on a narrow screen"
+
+## S40212
+- title: Structural markup and right-to-left text in HTML
+- publisher: W3C Internationalization
+- url: https://www.w3.org/International/questions/qa-html-dir
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: `dir="rtl"` on the html element; logical start and end
+  properties so a layout mirrors, text aligned right in English is
+  aligned left in a right-to-left page. Verbatim: "Add dir=\"rtl\" to
+  the html tag any time the overall document direction is
+  right-to-left (RTL)."

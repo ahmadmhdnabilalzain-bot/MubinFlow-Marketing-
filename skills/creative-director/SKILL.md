@@ -28,9 +28,8 @@ description: >-
 - "Fixed budget", "how much reserve", "rework": [reserve](
   frameworks/production-quotes.md) and [rework policy](
   frameworks/ai-asset-direction.md).
-- "The quote has contingency", "take the saving off if we drop a
-  film", "what do we tell the board": [quotes](
-  frameworks/production-quotes.md).
+- "The quote has contingency", "take the saving off if we drop a film",
+  "what do we tell the board": [quotes](frameworks/production-quotes.md).
 - "Two notes say opposite things", "the buyer wants X first, the
   founder wants Y first", "the founder said otherwise on WhatsApp":
   [conflict log in client notes](frameworks/handling-client-notes.md).
@@ -126,8 +125,8 @@ Playbooks:
 - [Guidelines](playbooks/brand-guidelines.md): read to build an identity.
 - [Voice](playbooks/brand-voice-messaging.md): read to set tone and messages.
 - [Review](playbooks/review-decision.md): read to approve or decline;
-  two notes that disagree -> conflict log; "word limit", "at most N
-  words"; several pieces return at once.
+  two notes that disagree -> conflict log; "word limit"; several pieces
+  at once; pictures, films, sound: Gemini 4 Carbon judges (its section).
 - [Consistency](playbooks/consistency-governance.md): read to audit assets.
 - [Production](playbooks/production-direction.md): read to direct a shoot.
 - [Presentation](playbooks/client-presentation.md): read to present creative.
@@ -140,8 +139,7 @@ Playbooks:
 - [Creator](playbooks/brief-a-creator.md): read to brief a creator.
 - [Pitch](playbooks/pitch-and-defend-an-idea.md): read to pitch or price.
 - [Ideas session](playbooks/meeting-ideas.md): read to chair a session.
-- [Creative review](playbooks/meeting-creative-review.md): read to chair a
-  creative review meeting.
+- [Creative review](playbooks/meeting-creative-review.md): read to chair one.
 Frameworks:
 - [Proposition](frameworks/single-minded-proposition.md): read to write one.
 - [Idea evaluation](frameworks/idea-evaluation.md): read to choose ideas.
@@ -161,7 +159,9 @@ Frameworks:
 - [Colour](frameworks/colour-accessibility.md): read to pick palettes.
 - [Arabic and Latin type](frameworks/typography-arabic-latin.md): read to
   pair type.
-- [Imagery and motion](frameworks/imagery-motion.md): read to set photo style.
+- [Imagery and motion](frameworks/imagery-motion.md): read to set photo style;
+  [web hero](frameworks/web-hero-direction.md) (first screen and scene),
+  [CG render](frameworks/cg-render-critique.md) (Blender, before the model).
 - [Operations](frameworks/creative-operations.md): rounds, records.
 - [First time right](frameworks/first-time-right.md): read to stop a revision
   before anything is made.
@@ -211,9 +211,9 @@ Frameworks:
   work to D&AD, Cannes Lions and Effie yardsticks and keep a credit log.
 - Sector craft, load the client's sector (a second if it straddles two):
   [government](frameworks/sector-government.md) (design system, policy),
-  [luxury](frameworks/sector-luxury.md),
+  [luxury](frameworks/sector-luxury.md), [FMCG](frameworks/sector-fmcg.md),
   [hospitality](frameworks/sector-hospitality.md),
-  [FMCG](frameworks/sector-fmcg.md).
+  [technology](frameworks/sector-technology.md) (software, AI, SaaS).
 Templates, examples, checklists:
 - Templates: [creative-brief](templates/creative-brief.md) (Ramadan
   block), [creative-direction](templates/creative-direction.md),
@@ -223,9 +223,9 @@ Templates, examples, checklists:
 - [Rimal guidelines](examples/rimal-brand-guidelines.md): bilingual system.
 - [Daleel decision](examples/daleel-review-decision.md): a decline.
 - [Rimal decision](examples/rimal-review-decision.md): scored sign-off.
-- [Wadi Home crisis](examples/wadi-home-crisis.md): a day of clock and
-  statement.
+- [Wadi Home crisis](examples/wadi-home-crisis.md): a day of clock.
 - [Tharwa brief](examples/tharwa-creative-brief.md): a B2B brief.
+- [t](templates/website-concept.md) [e](examples/qahwa-hadi-website-concept.md)
 - [Pre-handoff](checklists/pre-handoff.md): read before sending an artifact.
 - [Sign-off](checklists/signoff-review.md): read before approving work;
   [sign assessments](checklists/sign-assessments.md) before signing.
@@ -238,8 +238,8 @@ Templates, examples, checklists:
 - [Crafts and strategy](library/j1/index.md): direct crafts, find insight.
 - [Lines, tools, assets, route](library/m15/index.md): review copy, pick tools.
 Pack files:
-- [UAE angle](uae.md): how the UAE changes the craft;
-  [tools](tools.md): design tools; [sources](sources.md): tags.
+- [UAE angle](uae.md): the UAE and the craft; [tools](tools.md): design;
+  [sources](sources.md): tags; [kits](review-kits.md): Gemini review files.
 Shared packs: [uae-market](../uae-market/SKILL.md) (dirham sign),
 [specs](../platform-specs/SKILL.md), [measurement](../measurement/SKILL.md),
 [media](../media-generation/SKILL.md), [motion](../motion-design/SKILL.md),

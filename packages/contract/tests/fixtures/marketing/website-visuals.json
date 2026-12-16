@@ -1,0 +1,194 @@
+{
+  "_from": "skills/generation-specialist/examples/najma-website-visuals.md",
+  "envelope": {
+    "artifact": "website-visuals",
+    "client": "Najma Dental Clinic (fictional)",
+    "version": 1,
+    "date": "2027-06-14",
+    "author": "generation-specialist",
+    "status": "in-review",
+    "builtFrom": [
+      { "artifact": "website-concept", "version": 1 },
+      { "artifact": "brand-guidelines", "version": 1 }
+    ],
+    "reviews": [
+      {
+        "by": "creative-director",
+        "verdict": "agree",
+        "date": "2027-06-15"
+      },
+      {
+        "by": "quality-reviewer",
+        "verdict": "agree",
+        "date": "2027-06-15"
+      }
+    ],
+    "openItems": [
+      {
+        "item": "Client photographs of the finished room",
+        "owner": "client",
+        "due": "2027-07-01"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "web-developer",
+        "next": "Place each asset on its page from this list"
+      },
+      {
+        "to": "graphic-designer",
+        "next": "Draw the icon set from the brief",
+        "by": "2027-06-18"
+      },
+      {
+        "to": "seo-specialist",
+        "next": "Read the alt texts and file names"
+      },
+      {
+        "to": "creative-director",
+        "next": "Review and sign the set",
+        "by": "2027-06-16"
+      }
+    ]
+  },
+  "body": {
+    "assets": [
+      {
+        "id": "home-hero",
+        "page": "home",
+        "kind": "image",
+        "maker": "generation-specialist",
+        "promptData": {
+          "$lines": [
+            "a bright dental waiting room in Dubai, pale oak, soft daylight",
+            "from the left, a green plant, wide framing with an empty area",
+            "on the right for the headline; no people, no signs, no",
+            "lettering"
+          ]
+        },
+        "model": "GPT Image 2.6, high quality",
+        "size": "3:2, 2400 px long edge",
+        "format": "WebP, 180 KB budget",
+        "alt": "A bright, quiet waiting room with pale wood and a green plant",
+        "checks": [
+          "no text, logo or person anywhere in the frame",
+          "brand green and cream only, as in the brand guidelines",
+          "the right third is plain enough for the headline at phone width"
+        ],
+        "licence": "generated for the client; no supplied file used"
+      },
+      {
+        "id": "home-tooth-scene",
+        "page": "home",
+        "kind": "scene-3d",
+        "maker": "blender",
+        "promptData": {
+          "$lines": [
+            "one smooth ceramic tooth on a cream plinth, slow quarter",
+            "turn, soft studio light, brand green backdrop, no text"
+          ]
+        },
+        "model": "Blender 4.2, Cycles render, GLB for the page",
+        "size": "1600 x 900 render; GLB under 1.5 MB",
+        "format": "GLB, with a WebP poster",
+        "alt": "A smooth white tooth model turning slowly on a cream plinth",
+        "checks": [
+          "the loop closes without a jump at the turn point",
+          "GLB under 1.5 MB and the poster under 120 KB"
+        ],
+        "licence": "modelled for the client in Blender; no stock model used"
+      },
+      {
+        "id": "services-icons",
+        "page": "services",
+        "kind": "graphic",
+        "maker": "graphic-designer",
+        "promptData": {
+          "$lines": [
+            "six line icons for the services list, one stroke weight,",
+            "brand green on transparent, square, no lettering inside the",
+            "icon"
+          ]
+        },
+        "model": "vector drawing, SVG",
+        "size": "64 x 64 grid, scalable",
+        "format": "SVG",
+        "alt": {
+          "$lines": [
+            "Not applicable: decorative, the service name sits",
+            "beside each icon"
+          ]
+        },
+        "checks": [
+          "one stroke weight and one corner style across the six",
+          "each icon reads at 24 px on a phone"
+        ],
+        "licence": "drawn for the client; the icon set is original"
+      }
+    ],
+    "promptReview": [
+      {
+        "asset": "home-hero",
+        "verdict": "change",
+        "note": "Remove the sign on the wall",
+        "date": "2027-06-10"
+      },
+      {
+        "asset": "home-hero",
+        "verdict": "agree",
+        "note": "Sign removed; exclusions now name it",
+        "date": "2027-06-11"
+      },
+      {
+        "asset": "home-tooth-scene",
+        "verdict": "agree",
+        "note": "Brief fits the Blender scene list",
+        "date": "2027-06-11"
+      },
+      {
+        "asset": "services-icons",
+        "verdict": "agree",
+        "note": "Brief is clear for the icon set",
+        "date": "2027-06-11"
+      }
+    ],
+    "rejected": [
+      {
+        "covers": ["home-hero"],
+        "chosen": {
+          "$lines": [
+            "A generated plate, because the clinic has no photograph of",
+            "an empty room."
+          ]
+        },
+        "rejected": [
+          {
+            "route": "A stock photograph",
+            "why": {
+              "$lines": [
+                "The licence line allows no use on a commercial site for",
+                "this set."
+              ]
+            },
+            "tried": "no"
+          },
+          {
+            "route": "A photograph of the clinic",
+            "why": "The fit-out is not finished.",
+            "tried": "no"
+          }
+        ],
+        "reopenWhen": "The fit-out is finished and photographed."
+      },
+      {
+        "covers": ["home-tooth-scene"],
+        "notApplicable": {
+          "$lines": [
+            "Blender is the only route that gives a loop the page can",
+            "hold under its weight budget."
+          ]
+        }
+      }
+    ]
+  }
+}

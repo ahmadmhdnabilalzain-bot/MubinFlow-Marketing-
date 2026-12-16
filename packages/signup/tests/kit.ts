@@ -26,7 +26,7 @@ export const standard = tierLinesFrom({
     name: "SEO and GEO", priceMonthly: "137.72" }] })!;
 export const BOOSTING_FILS = 40_000;
 
-export function world(opts: { fee?: string } = {}) {
+export function world(opts: { fee?: string; strict?: boolean } = {}) {
   const host = marketingMemoryHost({ start: "2026-12-07T09:00:00.000Z" });
   const t = Date.parse("2026-12-07T09:00:00Z");
   const now = () => new Date(t);
@@ -37,7 +37,8 @@ export function world(opts: { fee?: string } = {}) {
   const flow = createFlow({ book, proof: proof.port, pay: pay.port,
     supplier, texts, now, vatBp: AGENCY_VAT_BP,
     tiers: storeTiers(host.ports.store, now),
-    studyFee: storeStudyFee(host.ports.store, supplier.issuer) });
+    studyFee: storeStudyFee(host.ports.store, supplier.issuer),
+    ...(opts.strict ? { strictJobs: true } : {}) });
   /** Sets the study fee the operator's record holds (none: unset). */
   const setFee = async (fee: string) => {
     const rec = marketingFixture("operator-settings-record");

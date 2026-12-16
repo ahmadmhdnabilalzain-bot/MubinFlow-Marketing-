@@ -1,0 +1,22 @@
+# The product policy map, part 9
+
+Part 9 of 9.
+
+#### `business-kit`
+Service: logo-identity. Cadence: once.
+Client approval: unless-standing, waived by template-reexport-rules. Release:
+yes, by person.
+Screen: queue, with the action it feeds.
+Needs: brand-guidelines, logo-routes.
+
+#### `service-plan`
+Service: standalone. Cadence: once.
+Client approval: always. Release: yes, by person.
+Screen: order.
+Needs: client-brief.
+
+#### `service-update`
+Service: standalone. Cadence: weekly.
+Client approval: none. Release: yes, by show.
+Screen: shown to the client.
+Needs: service-plan.

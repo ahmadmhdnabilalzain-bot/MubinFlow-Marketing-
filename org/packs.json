@@ -23,7 +23,8 @@
         "escalation",
         "work-request",
         "change-order",
-        "agency-recommendation"
+        "agency-recommendation",
+        "website-brief"
       ]
     },
     "client-onboarding": {
@@ -65,7 +66,8 @@
         "task-log",
         "service-plan",
         "service-update",
-        "meeting-notes"
+        "meeting-notes",
+        "website-launch"
       ]
     },
     "operations-manager": {
@@ -91,7 +93,8 @@
         "brand-guidelines",
         "creative-direction",
         "creative-brief",
-        "review-decision"
+        "review-decision",
+        "website-concept"
       ]
     },
     "copywriter": {
@@ -102,7 +105,8 @@
       "minSources": 22,
       "templates": [
         "copy-deliverable",
-        "assessment-copy"
+        "assessment-copy",
+        "website-copy"
       ]
     },
     "graphic-designer": {
@@ -232,7 +236,8 @@
       "templates": [
         "landing-page-build",
         "qa-report",
-        "assessment-website"
+        "assessment-website",
+        "website-build"
       ]
     },
     "marketing-analyst": {
@@ -257,7 +262,8 @@
       "minExamples": 2,
       "minSources": 15,
       "templates": [
-        "generation-plan"
+        "generation-plan",
+        "website-visuals"
       ]
     },
     "film-producer": {
