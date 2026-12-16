@@ -418,7 +418,7 @@
     "grade": "enforced",
     "evidence": [
       "packages/signup/src/gate.ts",
-      "packages/signup/tests/proof.test.ts: only the operator mark opens the gate without payment"
+      "packages/signup/tests/proof.test.ts: operator mark gate"
     ],
     "fix": "none"
   },
