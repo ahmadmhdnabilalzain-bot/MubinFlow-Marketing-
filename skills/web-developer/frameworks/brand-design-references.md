@@ -6,6 +6,10 @@ source of looks to copy. [judgment]
 
 Verified: 2026-12-14
 
+Map: the collection, 13; when to read it, 29; picking references, 42;
+what to take, 67; the moodboard, 97; what never to take, 118;
+combining, 134; Arabic, 158; worked example, 173; done when, 197.
+
 ## What the collection is
 
 - awesome-design-md, a public collection by VoltAgent:
@@ -79,8 +83,38 @@ Take principles, written in your own words and own values:
 - **Page rhythm**: how colour bands or whitespace alternate down a
   page to pace the reader.
 
+- **Objective and audience**: what the reference's page is for and
+  who it addresses; a principle only transfers to a similar job.
+- **Navigation behaviour**: what the header holds, when it hides,
+  where the action sits, how it changes on a phone.
+- **Accessibility and performance, where testable**: capture the live
+  page with `site_check` or `web_capture`; note contrast, focus,
+  weight of the first screen. Untested is written as untested.
+
 Record each as a decision with a reason, not a copied value:
 "cards sit close to their caption so the pair reads as one".
+
+## The moodboard
+
+Collect six to ten references, grouped by the pass they teach
+(type, colour, rhythm), not by source. Each carries a one-line note
+on what was learned and whether it applies. Cover:
+
+- Type: faces, scale, how the lines are set.
+- Colour relationships, not swatches.
+- Photography or illustration style, and the graphic language.
+- Layout: grid, density, the use of space.
+- Texture and material; motion; interface details (menus, forms).
+- One or two anti-references: what this client must not look like.
+
+Reference sources are not only sites: editorial print, film,
+packaging, architecture and physical spaces teach more than another
+gallery of sites. Method and rights notes sit in the
+creative-director's reference analysis framework. Judge the finished
+board against the never list, then reduce it to
+the material sheet ([style materials](style-materials.md)). A board
+that can be copied back is a collage; the direction must be one
+original system. [judgment]
 
 ## What never to take
 
@@ -145,8 +179,8 @@ warm, unhurried, craft, not corporate.
 
 - Sector reference: a coffeehouse retail brand. It contributes warm
   neutral canvases instead of cold white, a clear ordering path,
-  one tier of brand colour per surface role, and pill buttons with
-  a firm pressed state. Take the logic, not the green.
+  one tier of brand colour per surface role, and square-edged buttons
+  with a firm pressed state. Take the logic, not the green.
 - Tone reference: a travel marketplace brand. It contributes
   photography doing the heavy lifting, modest headline sizes,
   generous whitespace and one accent used only for the main action.

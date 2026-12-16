@@ -2,6 +2,9 @@
 
 Verified: 2026-12-10
 
+Map: steps, 21; page anatomy, 76; decision points, 90; tools, 100;
+quality gate, 110; failure modes, 117; worked example, 126.
+
 **Trigger**: a new site, a redesign, a new section, or a conversion
 problem that a layout fix will not solve.
 **Inputs**: the brief or `landing-page-spec`, the latest
@@ -23,20 +26,41 @@ an unproven structure, because colour hides structural faults. [judgment]
 2. **Build the sitemap.** Group content by how visitors think, not by
    how the company is organised. IA is the structure of content;
    navigation is the controls that reach it; design them in that
-   order. [S188] Done when every page has one job, one primary
-   audience and one target keyword group from the seo-specialist.
+   order. [S188] Write each page as a record: purpose, audience,
+   search intent (from the seo-specialist's map), the one question it
+   answers, primary action, required content, proof, links in and
+   out, title and description need. Done when no field is blank.
+   A page with no search intent and no task of its own merges into a
+   parent: no page exists to raise the page count. [judgment]
 3. **Test the grouping if the site is large.** Open card sort needs at
    least 15 participants per user group; for validation prefer a
-   tree test over a closed sort. [S183][S186] Under about 30 pages,
-   skip and check the labels in step 8 of the usability test instead.
-   [judgment]
+   tree test over a closed sort. [S183][S186] The agency has no
+   people in the loop (LEDGER 4cx), so run the tree test as an agent:
+   the tree is plain text with no layout or copy, the tasks are the
+   step 1 verbs, and a blind model visitor says where it would look
+   first. A tree test needs only the tree and the tasks. [S45100]
+   Record found, wrong branch and gave up per task, and rename the
+   labels that sent it wrong. Add evidence that exists: the search
+   terms visitors typed and the analytics path report. Without
+   either, mark the labels UNVERIFIED for real visitors, since models
+   share each other's biases. Under about 30 pages, skip the tree
+   test and read labels against the task list. [judgment]
 4. **Set navigation rules.** Five to seven top-level items; the
    primary action stays visible; labels are nouns the visitor uses;
    Arabic labels are written, not translated, by the `arabic-editor`.
-   [judgment]
-5. **Draw the key flows.** One flow per money task: entry, decisions,
-   form, confirmation, failure. Count the steps and fields.
-   Done when each flow shows its error state and its exit.
+   Group destinations by task. Links go to places and buttons do
+   things: a header action is styled and labelled as an action, not
+   as a menu item. One behaviour per site across widths: the same
+   items, order and labels. Keep convention for navigation, forms and
+   checkout (see [familiar against unconventional](
+   ../../design-foundations/interface/navigation-cards-tables.md));
+   be inventive in composition and detail. [judgment]
+5. **Draw the key flows.** One flow per money task. Name the
+   stages: entry, intent, questions and objections, decision moment,
+   confirmation, follow-up, failure. Count the steps and fields.
+   Draw the main flow plus at least one alternative entry (search,
+   an ad, WhatsApp, a shared link). Done when each flow shows its
+   error state and its exit.
 6. **Wireframe at low fidelity**, mobile first, one wireframe per
    template. Boxes, real headings, real field labels, no colour.
    Low fidelity invites structural feedback; high fidelity draws
@@ -87,11 +111,12 @@ an unproven structure, because colour hides structural faults. [judgment]
 
 Sitemap with a job per page; each key flow has entry, error and exit;
 mobile and Arabic wireframes exist; one primary action per template;
-labels checked with at least five people in a test.
+labels checked by the agent-run tree test or by search-term
+evidence, else marked UNVERIFIED.
 
 ## Failure modes
 
-- Navigation copied from the competitor. Catch: tree-test labels.
+- Navigation copied from the competitor. Catch: the agent tree test.
 - Structure built from the org chart ("About us" first). Catch: ask
   what the visitor came to do.
 - Wireframes in Latin dummy text: Arabic headings break the grid.
@@ -105,8 +130,9 @@ contract, call. Sitemap: Home, Services (AC, plumbing, electrical,
 cleaning), Annual contracts, Areas (two pages), Book, About, Contact;
 8 pages, so no card sort. Key flow: service page, booking form of 6
 fields (service, area, date, name, mobile, notes), WhatsApp
-confirmation. The tree test of five labels with five technicians' own
-customers moves "Annual contracts" to the top level.
+confirmation. The agent tree test of five labels against the booking
+tasks sends two of five to "Services"; "Annual contracts" moves to the
+top level. Real visitors are UNVERIFIED until the search terms exist.
 
 ## Effort
 

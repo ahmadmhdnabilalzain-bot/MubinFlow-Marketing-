@@ -2,6 +2,9 @@
 
 Verified: 2026-12-10
 
+Map: audience profiles, 19; limits, 29; methods, 41; the test, 58;
+heuristics, 84; Arabic and UAE, 91; failures, 101; example, 110.
+
 **Trigger**: a redesign, a new flow, a conversion problem that
 analytics cannot explain, or a client who argues from taste.
 **Inputs**: the question, the page or prototype, analytics, the
@@ -9,8 +12,19 @@ audience notes.
 **Output**: a research plan, then a findings report with severity and
 fixes; both attached to the build.
 
-A senior tests with people before arguing: analytics show what
-happened, research shows why. [judgment]
+A senior gathers evidence before arguing: analytics show what
+happened, research shows why. Here the research is run by blind model
+visitors and expert review, never by people. [judgment]
+
+## Audience profiles
+
+Build profiles from evidence in hand: analytics, the client's enquiry
+log, search terms, reviews the client supplies. Never invent a persona
+and treat it as fact. A profile with no evidence is labelled "working
+hypothesis" and carries its check: which report, log or blind task
+run would confirm or break it, and by when. Fields: context of use,
+the job, knowledge level, objections, trust needs, how the decision
+is made, access needs, devices, language. [judgment]
 
 ## What the agent can and cannot do
 
@@ -81,20 +95,23 @@ task run is the user-facing evidence, and it is by models.
 - Test on the throttled phone profile (390 by 844, touch).
 - WhatsApp is an expected contact route; check that people find it.
 - Cultural norms around photos of people, gender and family differ:
-  test imagery with the real audience.
+  read the imagery rules in [UAE specifics](../uae.md), run the blind
+  task visitors, and mark audience reaction UNVERIFIED.
 
 ## Failure modes
 
 - Leading questions ("Do you find this clear?").
-- Testing colleagues, not the audience.
+- Treating a model visitor as a real buyer. Catch: the report says
+  "blind model visitors" and lists what stays UNVERIFIED.
 - Ten problems reported with no order.
 - Fixing everything at once, so nobody knows what helped.
-- Recording sessions without consent.
+- Quoting a model's reply as if a person said it.
 
 ## Worked example: Daleel Home Care
 
-Question: why do Al Ain visitors not book? Five Arabic-speaking
-residents, phone, three tasks. Four of five miss the area selector
-because it opens as a native list under a sticky banner. Severity:
-blocks task. Fix: show two area buttons. Retest with three new users
-after the change (figures here are illustrative).
+Question: why do Al Ain visitors not book? Five blind model visitors
+in Arabic, phone profile, three tasks. Four of five miss the area
+selector because it opens as a native list under a sticky banner.
+Severity: blocks task. Fix: show two area buttons. Retest with three
+new model visitors after the change. Real visitors stay UNVERIFIED
+until booking analytics show the change (figures are illustrative).

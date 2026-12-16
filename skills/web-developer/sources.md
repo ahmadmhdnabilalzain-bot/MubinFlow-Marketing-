@@ -8251,3 +8251,11 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - tier: P
 - supports: required properties og:title, og:type, og:image, og:url as
   meta tags in the page head
+## S45100
+- title: Tree Testing: Evaluate Menu Labels and Categories
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/tree-testing/
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: S
+- supports: a tree test needs only the text tree and the tasks, no layout
