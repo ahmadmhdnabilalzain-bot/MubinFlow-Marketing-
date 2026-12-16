@@ -46,7 +46,8 @@ vi.mock("../src/server/seat", () => ({
 }));
 vi.mock("../src/app/client/actions", () => Object.fromEntries(
   ["saveBusiness", "saveFiles", "saveAnswers", "savePlatforms",
-    "saveContent", "saveBudgets", "savePeople", "decideDocument", "sayNo",
+    "saveContent", "saveBudgets", "savePeople", "saveChoices",
+    "decideDocument", "sayNo",
     "askRevision", "approvePiece", "disconnectPlatform"].map((n) =>
     [n, async () => undefined])));
 vi.mock("../src/lib/line-text", () => ({
@@ -103,6 +104,7 @@ vi.mock("../src/server/data/mine-setup", () => ({
     files: [], website: "", notes: "", links: [], connections: [],
     content: { mode: "boxes", kinds: ["image"] },
     budgets: { contentCreating: "1000.00", boostingAndOthers: "0.00" },
+    choices: { considerArabic: false },
     replies: "client", silence: null }),
 }));
 vi.mock("../src/server/host", () => ({ kit: async () => ({}) }));
@@ -111,7 +113,6 @@ import ClientHome from "../src/app/client/page";
 import Plan from "../src/app/client/plan/page";
 import Orders from "../src/app/client/orders/page";
 import Waiting from "../src/app/client/waiting/page";
-import Questions from "../src/app/client/questions/page";
 import Setup from "../src/app/client/setup/page";
 import { marketingClientWordIn } from "@payroll/contract";
 import { marketingNamesCheck } from
@@ -127,7 +128,6 @@ const screens: Record<string, () => Promise<unknown>> = {
   plan: () => Plan(),
   orders: () => Orders(),
   waiting: () => Waiting({ searchParams: none }),
-  questions: () => Questions({ searchParams: none }),
   ...Object.fromEntries(["business", "files", "platforms", "content",
     "budgets", "people"].map((s) => [`setup-${s}`, () => Setup({
     searchParams: Promise.resolve({ step: s }) })])),
