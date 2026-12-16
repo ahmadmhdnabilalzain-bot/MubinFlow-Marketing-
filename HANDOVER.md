@@ -51,8 +51,8 @@ Then do section B at once. Do not ask the owner anything these answer.
   not in the repository. Six outside repositories were vetted:
   nothing installed; their licence traps are in
   `library/craft/licence-traps.md`.
-- Nothing GPU-side has ever run: the Runpod endpoint does not exist
-  yet. The owner creates it (section C). 16 Dec: Runpod's GraphQL
+- The GPU endpoint `gpu-studio` is live and tested (below).
+  16 Dec: Runpod's GraphQL
   API (`api.runpod.io`) answers through the session proxy; it shows
   the 60 GB volume in EU-RO-1 and no endpoint. The lead reads the new
   endpoint's id and settings there; no one copies it by hand. The
@@ -64,8 +64,17 @@ Then do section B at once. Do not ask the owner anything these answer.
   through the GraphQL API (AMPERE_24 and ADA_24, the EU-RO-1 volume,
   workers 0 to 1, timeout 3600 s, `STUDIO_ALLOW_SETUP=1` on the
   template). Its id is `sehrgcyc3oa5bx` (an id, not a secret). Jobs
-  go to `api.runpod.ai`, which needs its own key in the secure form;
-  after setup, drop the variable and set the timeout to 600 s.
+  go to `api.runpod.ai` (its key is now saved on the environment).
+- 16 Dec, tested: setup done in 99 s (Blender and Z-Image on the
+  volume); a 1024 px picture in 4.3 s on a warm worker (about 65 s
+  queue on a cold one); a site film of a three.js page came back with
+  `gpu` true on an RTX 4090 at 60 fps. Fix needed first: the film ran
+  Playwright's sync API inside the runpod SDK's asyncio loop; it now
+  runs on its own thread (e474983c). After a new image, a running
+  worker keeps the old one: set max workers to 0, then back to 1.
+  Setup is off (`STUDIO_ALLOW_SETUP` removed), timeout 600 s. The
+  ceiling `runpodStudioSecondsPerImage` is host config: use 8.
+  Runpod balance read 8.76 USD on 16 Dec. PR #44 merged (d03ba660).
 
 ### B. First task: the site build (start it now)
 
