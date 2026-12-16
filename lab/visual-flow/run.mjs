@@ -38,8 +38,16 @@ function run(label, record, doc) {
   const r = spawnSync('node', args, { encoding: 'utf8' });
   console.log(`## ${label}\n${r.stdout.trim()}${r.stderr.trim()}\n`);
 }
-const init = (signed) => console.log(spawnSync('node', [tool, 'init', order,
-  '--signed', signed.join(',')], { encoding: 'utf8' }).stdout.trim() + '\n');
+function pick(label) {
+  const pf = path.join(tmp, 'pick.json');
+  fs.writeFileSync(pf, JSON.stringify({ pick: 'drum-glow', order: ['drum-glow',
+    'cup-layers', 'bean-path', 'quoz-map', 'sack-skyline'] }));
+  const r = spawnSync('node', [tool, 'pick', order, pf], { encoding: 'utf8' });
+  console.log(`## ${label}\n${r.stdout.trim()}${r.stderr.trim()}\n`);
+}
+const init = (signed, job = 'client') => console.log(spawnSync('node', [tool,
+  'init', order, '--signed', signed.join(','), '--job', job],
+{ encoding: 'utf8' }).stdout.trim() + '\n');
 
 // ---- A: the real case, MubinFlow's landing page ----
 console.log('# A. the real eight concepts (the loop is not finished)\n');
@@ -47,11 +55,12 @@ const real = JSON.parse(fs.readFileSync(path.join(here, 'concepts.json'),
   'utf8')).concepts.map(({ picture, comments, ...c }) => c);
 const realDoc = { body: { landingConcepts: real, conceptComments: [],
   business: { software: true },
+  conceptReview: { job: 'agency-only' },
   sourcesRead: [{ source: 'marketing-strategy' }] } };
-init(CHAIN.slice(0, 6));
+init(CHAIN.slice(0, 6), 'agency-only');
 run('A1 concept with the chain incomplete (no website-brief)',
   rec('website-concept', { kind: 'make' }));
-init(CHAIN);
+init(CHAIN, 'agency-only');
 run('A2 sign-off with three approved of eight, one source cited',
   rec('website-concept'), realDoc);
 run('A3 a picture step before the concepts are approved',
@@ -63,8 +72,12 @@ console.log('# B. the mechanics on the fictional valid fixtures\n');
 const concept = fixture('website-concept');
 const pics = fixture('website-concept-pictures');
 init(CHAIN);
-run('B1 concept signed: eight written, five approved, sources cited',
+run('B1 concept signed with the client go: eight written, five approved, sources cited',
   rec('website-concept'), concept);
+run('B1a a client job that shows its concepts to the client',
+  rec('website-concept'), (() => { const c = structuredClone(concept);
+    c.body.conceptReview.shownToClient = true; return c; })());
+pick('B1b the client picks before the five pictures exist');
 run('B2 concept-pictures signed by the maker (generation-specialist)',
   rec('website-concept-pictures', { role: 'generation-specialist' }), pics);
 run('B3 concept-pictures signed by the web-developer',
@@ -73,6 +86,7 @@ run('B4 decided by the owner',
   rec('website-concept-pictures', { decidedBy: 'owner' }), pics);
 run('B6 signed by the creative director',
   rec('website-concept-pictures'), pics);
+pick('B6a the client picks among the five pictures');
 run('B7 motion before an approved set',
   rec('website-motion', { role: 'web-developer', kind: 'make' }));
 run('B8 the set after the chosen concept picture',
@@ -87,3 +101,19 @@ run('B9b the next step is blocked by it',
   rec('website-concept-pictures', { role: 'generation-specialist',
     kind: 'make' }));
 
+
+// ---- C: our own site, with the owner's go ----
+console.log('# C. our own site (agency-only): the owner reviews\n');
+const own = structuredClone(concept);
+own.body.conceptReview = { job: 'agency-only' };
+init(CHAIN, 'agency-only');
+run('C1 concept signed with no owner go', rec('website-concept'), own);
+own.body.conceptReview.ownerGo = { sheet: 'sheets/five-concepts.pdf',
+  set: ['bean-path', 'drum-glow', 'quoz-map', 'cup-layers', 'sack-skyline'],
+  fingerprint: '14c6852179817b', by: { name: 'The owner', role: 'owner' },
+  date: '2026-12-19' };
+run('C2 concept signed with the owner\'s go on the five',
+  rec('website-concept'), own);
+run('C3 the pictures follow', rec('website-concept-pictures',
+  { role: 'generation-specialist', kind: 'make' }));
+pick('C4 a client selection on our own site');
