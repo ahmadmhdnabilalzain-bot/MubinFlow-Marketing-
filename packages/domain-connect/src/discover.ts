@@ -8,6 +8,7 @@ import { type Http } from "@payroll/marketing-site-deploy";
 import { type Lookup } from "./doh";
 import { type Provider, providerOf } from "./providers";
 import { MARKETING_TEMPLATE, type MarketingTemplate } from "./template";
+import { marketingOffer, type MarketingOffer } from "./offer";
 
 export type DcSettings = {
   providerId: string; providerName: string; urlAPI: string;
@@ -17,6 +18,8 @@ export type TemplateState = "supported" | "not-onboarded" | "unknown";
 export type Discovery = {
   domain: string; zone: string; nameServers: string[];
   provider: Provider;
+  /** The working methods now, and what changes after our template. */
+  offer: MarketingOffer;
   domainConnect: { offered: boolean; settings?: DcSettings | undefined;
     template: TemplateState; note: string };
 };
@@ -81,6 +84,7 @@ export async function marketingDiscover(
       + `${tpl === "not-onboarded" ? "not onboarded there" : "unchecked"}`)
     : (why ?? "the provider has no synchronous Domain Connect flow");
   return { domain: d, zone, nameServers: ns, provider,
+    offer: marketingOffer(provider, ns, Boolean(settings?.urlSyncUX)),
     domainConnect: { offered: Boolean(settings?.urlSyncUX), settings,
       template: tpl, note } };
 }

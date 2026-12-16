@@ -15,8 +15,9 @@
 //     [--brand existing|none --brand-file source.json --guidelines yes
 //     --logo-order id]   (LEDGER 4lu: the signed intake's brandSource;
 //     with none, a linked logo order is recorded and the job waits)
-//   node tools/visual-flow.mjs council <order.json> --members <module>
-//     [--job-number C-NNNN-JNNN] [--screens file] [--out run.json]
+//   node tools/visual-flow.mjs council <order.json> [--run-dir d]
+//     [--members <module, for a trial>] [--job-number C-NNNN-JNNN]
+//     [--screens file] [--out run.json]
 //     (LEDGER 4lm 3-4: runs the council; only an accepted run is
 //     recorded as the council-record, and no concept starts without it)
 //   node tools/visual-flow.mjs logo <order.json> <logo.json>

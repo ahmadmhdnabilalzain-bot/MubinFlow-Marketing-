@@ -7,6 +7,7 @@
 // error from the provider, or a return to an address we did not give.
 import { randomBytes, timingSafeEqual } from "node:crypto";
 import type { DcSettings } from "./discover";
+import { marketingSignLink } from "./sign";
 import type { MarketingTemplate } from "./template";
 
 export type LinkContext = {
@@ -20,6 +21,8 @@ export type LinkContext = {
   validForMinutes: number;
   /** A seam for tests; the default is 16 random bytes. */
   random?: () => string;
+  /** Our private key: the template requires signed links. */
+  signing?: { privatePem: string; key?: string };
 };
 export type PendingGrant = {
   state: string; zone: string; host?: string | undefined;
@@ -61,8 +64,11 @@ export function marketingGrantLink(
   q.set("redirect_uri", ctx.redirectUri);
   q.set("state", state);
   for (const [k, v] of Object.entries(params)) q.set(k, v);
-  const url = `${ux.replace(/\/$/, "")}/v2/domainTemplates/providers/`
+  if (!ctx.signing) throw new Error("the template needs a signed link");
+  const unsigned = `${ux.replace(/\/$/, "")}/v2/domainTemplates/providers/`
     + `${template.providerId}/services/${template.serviceId}/apply?${q}`;
+  const url = marketingSignLink(unsigned, ctx.signing.privatePem,
+    ctx.signing.key);
   const issuedAt = ctx.now.toISOString();
   const expiresAt = new Date(ctx.now.getTime()
     + ctx.validForMinutes * 60_000).toISOString();

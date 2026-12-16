@@ -12,3 +12,6 @@ export { buildCouncilCore as marketingBuildCouncilCore } from
 export type { MarketingCoreFile, MarketingCoreJob } from
   "./council-core";
 export { marketingCouncilRecordBody } from "./council-record";
+export {
+  marketingRunCouncilStep, type MarketingCouncilStepIn,
+} from "./council-step";

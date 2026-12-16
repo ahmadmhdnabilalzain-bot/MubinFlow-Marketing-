@@ -124,15 +124,11 @@ const abortOn = (s: AbortSignal) => {
 };
 
 const PREFACE = [
-  "You are a member of a council; this is not a client job.",
-  "The council's packet is what `artifact_read` returns for the",
-  "artifact client-brief: read it page by page, with no part, until",
-  "it says it was the last page; it holds the rules and the website",
-  "knowledge core. Before you answer,",
-  "read `website-guide/anti-patterns.md` and `website-guide/",
-  "minimum-bar.md` with `read`; you may open one more playbook. Write",
-  "and submit nothing. Your last message is your answer: the one JSON",
-  "object asked for, then your usual line of the files you opened.",
+  "Council task, not a client job. Read the packet: `artifact_read` of",
+  "client-brief, page by page until it says it was the last page; it",
+  "names the pack files to read whole before you answer. Write and",
+  "submit nothing. Your last message is the one JSON object asked for,",
+  "then your usual line of the files you opened.",
 ].join(" ");
 
 /** The council's question as a task for the agent. A question too long
