@@ -22,6 +22,14 @@ const QUERY = { insurance: "insurance-brokers" };
 // The Marketing site's home. A placeholder until its address is real.
 const MARKETING = "/marketing/";
 
+// Pages render.mjs and the build produce. A link to anything else is
+// plain text or dropped (LEDGER 4kl); the dist crawl test checks this.
+const BUILT = ["/", "/en/", "/ar/"];
+
+/** The href if its page is built, else null (no link). */
+export const built = (href) => (href && BUILT.includes(href.split(/[?#]/)[0])
+  ? href : null);
+
 /** Where a product leads, for a language prefix ("" or "/ar"). */
 export function hrefFor(product, prefix) {
   if (product.kind === "site") return `${prefix}${MARKETING}`;

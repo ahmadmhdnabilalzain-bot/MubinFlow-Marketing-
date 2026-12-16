@@ -1,0 +1,31 @@
+phone en: AI in text=false
+  / -> 200 html
+  /ar/ -> 200 html
+  /contact/ -> 200 html
+  /marketing/ -> 200 html
+  /contact/?product=insurance-brokers -> 200 html
+phone ar: AI in text=false
+  /ar/ -> 200 html
+  /en/ -> 200 html
+  /ar/contact/ -> 200 html
+  /ar/marketing/ -> 200 html
+  /ar/contact/?product=insurance-brokers -> 200 html
+desktop en: AI in text=false
+  / -> 200 html
+  /ar/ -> 200 html
+  /contact/ -> 200 html
+  /marketing/ -> 200 html
+  /contact/?product=insurance-brokers -> 200 html
+desktop ar: AI in text=false
+  /ar/ -> 200 html
+  /en/ -> 200 html
+  /ar/contact/ -> 200 html
+  /ar/marketing/ -> 200 html
+  /ar/contact/?product=insurance-brokers -> 200 html
+
+NOTE: vite preview answers 200 to every path with its fallback page.
+dist/ holds only en/, ar/ and index.html: /contact/ and /marketing/
+(and the /ar/ forms) are NOT built pages. Those links come from
+header.js, tour.js, rest.js and products.js (header/tour/rest are off
+limits to U26). Footer links to contact/terms/privacy were removed.
+Screenshots of the phone and desktop builds were taken and read.

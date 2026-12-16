@@ -1,9 +1,9 @@
 import { esc } from "./util.js";
-import { PRODUCTS, hrefFor } from "../content/products.js";
+import { PRODUCTS, hrefFor, built } from "../content/products.js";
 
 function item(t, p) {
   const name = esc(t.sectors[p.id].name);
-  const href = hrefFor(p, t.prefix);
+  const href = built(hrefFor(p, t.prefix));
   const mark = esc(p.live ? t.ui.live : t.ui.soon);
   const label = href
     ? `<a href="${href}" class="wall__word">${name}</a>`
