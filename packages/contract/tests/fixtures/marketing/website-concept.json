@@ -42,7 +42,7 @@
         "due": "2027-01-08"
       },
       {
-        "item": "Risk: 3D slows old phones",
+        "item": "Risk: heavy pictures slow old phones",
         "owner": "cro-specialist",
         "due": "2027-01-22"
       },
@@ -65,7 +65,7 @@
       },
       {
         "to": "generation-specialist",
-        "next": "Plan the bean model and image prompts",
+        "next": "Review the five concept prompts",
         "by": "2027-01-12"
       },
       {
@@ -189,9 +189,9 @@
       },
       "motion": {
         "$lines": [
-          "one slow scroll story on Home, 600 ms fades",
-          "elsewhere; with reduced motion set, the story is a",
-          "still sequence."
+          "limits only: 600 ms at most per move; with reduced motion",
+          "set, a still. The movement is chosen in `website-motion`,",
+          "after the pictures."
         ]
       }
     },
@@ -226,14 +226,15 @@
       },
       "threeD": {
         "$lines": [
-          "one slowly turning bean made in Blender for the Home",
-          "hero, exported as a small web model."
+          "Not applicable: no 3D model is made for the page; the Home",
+          "hero comes from `website-concept-pictures`, and Blender",
+          "only where the client's own bag must keep its exact shape."
         ]
       },
-      "fallback": "a still image of the same bean where 3D cannot load.",
+      "fallback": "Not applicable: no 3D on the page.",
       "weightLimit": {
         "$lines": [
-          "Home stays under 1.5 MB on first load, the 3D model",
+          "Home stays under 1.5 MB on first load, pictures",
           "included."
         ]
       }

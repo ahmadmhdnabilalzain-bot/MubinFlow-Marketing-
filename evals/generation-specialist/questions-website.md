@@ -1,52 +1,52 @@
-# Questions (website hero): generation-specialist
+# Questions (website pictures): generation-specialist
 
 Answer from the pack alone. Each shows the expected answer and file.
 
 ### QW1
-A hero is to be rendered from a Blender scene. Why does the plan ask
-Blender for a text-safe box, and when is it checked?
+A site order starts its pictures. How many concepts and pictures come
+first, and who chooses?
 
-Expected answer: the headline and buttons are live HTML text, never
-pixels, so one side of the frame must stay calm. The box is drawn in the
-Blender brief and checked empty in the clay beauty before any model call,
-then again in the final with an overlay.
-File: `website-hero-from-scene.md`
+Expected answer: five distinct concepts for the landing page, one
+picture each, made directly by the picture model. The Creative Director
+ranks them against the references and approves one; the owner and the
+client do not approve. A concept that is `not premium` returns.
+File: `website-pictures-from-concept.md`
 
 ### QW2
-The wide hero is approved. The Web Developer asks for the phone picture.
-Do you crop the wide one? Why?
+The Creative Director wants a hero of the client's own whitening kit box.
+Is Blender used, and may a grey clay layout go into the picture model?
 
-Expected answer: no. A narrow screen needs its own crop of what matters,
-not the wide picture shrunk [S40211]. Ask Blender for a tall camera
-(4:5 or 9:16) from the same scene with its own text-safe box; it is its
-own render and its own drift check. Design the phone one first.
-File: `website-hero-from-scene.md`
+Expected answer: Blender only because a real object must keep its exact
+shape (a client's packshot); that is the one website use. A grey clay
+layout is never copied into the picture model. For any other hero the
+picture model works directly from the concept prompt.
+File: `website-pictures-from-concept.md`
 
 ### QW3
-How is the Arabic edition of a hero made, and what is never done?
+The chosen picture is approved. The Web Developer asks for the phone
+picture and the Arabic edition. How are they made?
 
-Expected answer: the layout is flipped in Blender, so the quiet ground
-moves to the start side of the line (the right in Arabic) [S40212]; the
-finished picture is never mirrored, because a flip reverses any label or
-dial on the product. People and arrows are re-aimed, not mirrored.
-File: `website-hero-from-scene.md`
+Expected answer: each is an edit of the approved picture on the same
+base, never a redraw from zero and never the wide picture shrunk or
+mirrored. The Arabic edition moves the calm ground to the start side of
+the line (the right); a flip would reverse any label.
+File: `website-pictures-from-concept.md`
 
 ### QW4
-The developer says the hero loads slowly. Do you spend credits on a
-lighter render? What do you hand over instead?
+Three elements of the hero move. How many layers, and how are they made?
 
-Expected answer: not first. The wait has four parts (first byte, load
-delay, download, render delay) and a smaller file cuts only the download
-[S40209]. The developer sets `fetchpriority="high"` and no lazy loading
-[S40210]. You hand the widths, format and byte budget per slot, agreed
-in writing before the first paid call.
-File: `website-hero-from-scene.md`
+Expected answer: three layers, one per moving element, made by edit
+prompts on the same base so they line up. The plan row holds the page,
+the slot, the assets and the count of moving elements, and the count
+equals the layers.
+File: `website-pictures-from-concept.md`
 
 ### QW5
-What are the accept rows a website hero adds to the plan's three?
+The brief asks for the headline and the price in the hero picture. What
+do you do, and what may a picture carry?
 
-Expected answer: text-safe box empty at every slot and in both editions;
-each slot a render of its own camera; masks on their edges; brand colours
-true with no lettering from the model; the Web Developer's width and byte
-budget confirmed before the first paid call.
-File: `website-hero-from-scene.md`
+Expected answer: refuse: words a visitor reads or clicks (headline,
+buttons, prices, legal lines) are live text in code, never pixels. A
+picture may carry a decorative word; each is listed and its spelling is
+checked.
+File: `website-pictures-from-concept.md`

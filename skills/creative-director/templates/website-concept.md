@@ -3,7 +3,9 @@
 The concept of a whole website: the idea, the page map, the look, the
 tone and the 3D direction. The marketing strategist reads it for the
 fit to the client's business; the creative director signs it off; the
-client approves it before copy and visuals start. Length: three to five
+client approves the idea, page map and tone before copy starts;
+the picture look is the creative director's choice in
+`website-concept-pictures`, not the client's. Length: three to five
 pages. Each field line says what a senior fills in; write "Not known:"
 and how it will be found where a fact is missing, or "Not applicable:"
 and why.
@@ -37,7 +39,8 @@ the visitor does there.
 Typography: families and use, Arabic and Latin.
 Colour use: the palette in HEX, each with its use.
 Imagery: the photographic and graphic direction.
-Motion: the movement, timing and the reduced-motion fallback.
+Motion: limits only (timing ceiling, reduced-motion fallback); the
+movement is chosen later in `website-motion`, after the pictures.
 
 ## Tone and Arabic
 Tone: how the site speaks, in three words and a rule.
@@ -45,9 +48,10 @@ Arabic note: Modern Standard Arabic, no dialect; where Arabic leads.
 Never: what the voice never does.
 
 ## Visual and 3D direction
-Direction: what the images and graphics show.
-3D: what is made in 3D, or "Not applicable:" and why.
-Fallback: what shows where 3D cannot load.
+Direction: the limits the pictures must meet (subjects, no-go
+imagery); the look is chosen in `website-concept-pictures`.
+3D: "Not applicable:" unless a real object must keep its exact shape.
+Fallback: what shows where 3D cannot load, or "Not applicable:".
 Weight limit: the page weight the visuals must stay within.
 
 ## Open items
@@ -60,7 +64,7 @@ Weight limit: the page weight the visuals must stay within.
 |----|-------------------|----|
 | `copywriter` | write each page to the concept | YYYY-MM-DD |
 | `graphic-designer` | make the graphics | YYYY-MM-DD |
-| `generation-specialist` | plan and make the visuals | YYYY-MM-DD |
+| `generation-specialist` | review the five concept prompts | YYYY-MM-DD |
 | `web-developer` | plan the build to the page map | YYYY-MM-DD |
 | `cro-specialist` | read the page map | YYYY-MM-DD |
 ```

@@ -8,8 +8,10 @@
   "steps": [
     "website-brief",
     "website-concept",
+    "website-concept-pictures",
     "website-copy",
     "website-visuals",
+    "website-motion",
     "website-build",
     "qa-report",
     "website-launch"

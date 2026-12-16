@@ -8,6 +8,7 @@ export const MARKETING_LIFECYCLE = {
     needs: [
       { artifact: "website-copy", status: "signed-off" },
       { artifact: "website-visuals", status: "signed-off" },
+      { artifact: "website-motion", status: "signed-off" },
       { artifact: "measurement-plan", status: "signed-off" },
     ],
     cadence: "once",
@@ -822,7 +823,18 @@ export const MARKETING_LIFECYCLE = {
     clientApproval: "always",
     release: true,
     releasedBy: "person",
-    feeds: ["website-copy", "website-visuals"],
+    feeds: ["website-copy", "website-concept-pictures"],
+  },
+  "website-concept-pictures": {
+    stage: "production",
+    needs: [
+      { artifact: "website-concept", status: "signed-off" },
+      { artifact: "brand-guidelines", status: "signed-off" },
+    ],
+    cadence: "once",
+    clientApproval: "none",
+    release: false,
+    feeds: ["website-visuals"],
   },
   "website-copy": {
     stage: "production",
@@ -839,9 +851,17 @@ export const MARKETING_LIFECYCLE = {
   "website-visuals": {
     stage: "production",
     needs: [
-      { artifact: "website-concept", status: "signed-off" },
+      { artifact: "website-concept-pictures", status: "signed-off" },
       { artifact: "brand-guidelines", status: "signed-off" },
     ],
+    cadence: "once",
+    clientApproval: "none",
+    release: false,
+    feeds: ["website-motion"],
+  },
+  "website-motion": {
+    stage: "production",
+    needs: [{ artifact: "website-visuals", status: "signed-off" }],
     cadence: "once",
     clientApproval: "none",
     release: false,
@@ -1673,8 +1693,10 @@ export const MARKETING_ORDER = {
     "logo-routes",
     "business-kit",
     "website-concept",
+    "website-concept-pictures",
     "website-copy",
     "website-visuals",
+    "website-motion",
   ],
   reporting: [
     "paid-report",

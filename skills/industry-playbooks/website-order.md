@@ -23,28 +23,56 @@ Each step needs the one before it signed off. Nothing starts early.
    Reviewer: marketing-strategist, who checks it against the business
    read. Sign-off: operations-manager.
 2. **Concept.** The creative-director writes `website-concept`: the
-   idea, page map, look and tone. Reviewer: marketing-strategist, for
-   the fit to the client's business. Sign-off: creative-director.
-3. **Copy and visuals**, in parallel, both from the signed concept.
+   idea, page map and tone, with the limits the look must meet.
+   Reviewer: marketing-strategist, for the fit to the client's
+   business. Sign-off: creative-director. The client approves the idea,
+   page map and words; the picture look is step 3's, not the client's.
+3. **Concept pictures** (LEDGER 4kp, 4ku). The creative-director writes
+   five distinct concepts for the landing page, each a different central
+   idea, device and world, not variations. Each becomes a picture
+   prompt; one picture per concept, made directly by the picture model.
+   Blender only where a real object must keep its exact shape (a
+   client's product packshot). The generation-specialist reviews every
+   prompt before a paid call. The creative-director ranks the five
+   against the owner's or the client's references, each `premium` or
+   `not premium` (a `not premium` picture returns), and approves one.
+   Artifact: `website-concept-pictures`. Reviewers:
+   generation-specialist, quality-reviewer. Sign-off: creative-director.
+   The owner and the client are not approvers here. A rejected look is
+   retired, not polished: words, logic and legal text carry over.
+4. **Copy and the picture set**, both from what is signed.
    - `website-copy`: the copywriter writes every page in English and
-     Modern Standard Arabic. Reviewers: arabic-editor (language),
-     gulf-reader (culture). Sign-off: creative-director.
-   - `website-visuals`: the generation-specialist makes images and 3D
-     with Blender, and the graphic-designer makes the graphics.
-     Reviewers: creative-director, quality-reviewer. The
-     generation-specialist reviews every prompt before any final is
-     made. Sign-off: creative-director.
-4. **Build rounds.** The web-developer builds `website-build` from the
-   signed copy and visuals. Each round gets one review from each of
-   quality-reviewer, cro-specialist, seo-specialist and
+     Modern Standard Arabic, from the signed concept. Reviewers:
+     arabic-editor (language), gulf-reader (culture). Sign-off:
+     creative-director.
+   - `website-visuals`: the generation-specialist plans the pictures from
+     the winner: the list follows where each is used on the page and how
+     many elements move; each moving element is its own layer, made by
+     edit prompts on the same base so the layers line up. Approved
+     pictures are changed by edits, never redrawn from zero. Every word
+     in a picture is checked for spelling. The graphic-designer makes
+     the graphics. Reviewers: creative-director, quality-reviewer.
+     Sign-off: creative-director, not the client.
+5. **Design.** The page is designed around the approved pictures. The
+   words a visitor reads or clicks (headline, buttons, prices, legal
+   lines) are live text in code, never pixels.
+6. **Motion** (LEDGER 4kq). After the approved set, never before: the
+   web-developer writes animation concepts (how the layers move,
+   scroll and enter), each shown as a short preview, in
+   `website-motion`. Reviewers: quality-reviewer, cro-specialist. The
+   creative-director approves one; it is applied in a build round.
+7. **Build rounds.** The web-developer builds `website-build` from the
+   signed copy, pictures and motion. Each round gets one review from
+   each of quality-reviewer, cro-specialist, seo-specialist and
    creative-director. The next round starts only on their findings.
    Sign-off: operations-manager.
-5. **QA.** `qa-report` (tracking, links, speed, access) on the build.
+8. **QA.** `qa-report` (tracking, links, speed, access) on the build.
    Reviewers: seo-specialist, cro-specialist. Sign-off:
    operations-manager.
-6. **Launch.** The project-manager prepares `website-launch`. The
+9. **Launch.** The project-manager prepares `website-launch`. The
    operations-manager signs off, then the client approves. Only a
-   person releases the site live.
+   person releases the site live. Spend and what the public sees at
+   launch still go to the owner.
 
 ## The order file (LEDGER 4kh)
 
@@ -125,6 +153,19 @@ in USD, and the number of findings a reviewer raised (0 for a maker).
 - Asking the gulf-reader to fix grammar, or the arabic-editor to rule
   on culture.
 - Making a final visual before its prompt is reviewed.
+- Copying a grey clay layout into the picture model: the picture model
+  works from the concept prompt; Blender only for a real object's exact
+  shape.
+- Drawing text a visitor reads or clicks (headline, button, price, legal
+  line) into a picture: it is live text in code.
+- Redrawing an approved picture from zero instead of editing it: the
+  layers drift off the base.
+- Showing the owner or the client, for approval, what the creative
+  director approves (the concepts, the pictures, the set, the motion).
+- Polishing a rejected look instead of retiring it and carrying over
+  the words, logic and legal text.
+- Deciding the motion before the pictures are approved.
+- Fewer than five concepts, or five variations of one idea.
 - Starting a build round before the previous round's findings are
   answered.
 - Skipping the record because the step was small.

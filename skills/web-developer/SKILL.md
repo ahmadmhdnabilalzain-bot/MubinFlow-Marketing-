@@ -214,10 +214,10 @@ Frameworks:
 - [Spam](frameworks/form-spam-controls.md), [A/B](frameworks/ab-test-hooks.md),
   [staging](frameworks/staging-and-rollback.md),
   [pipeline](frameworks/delivery-pipeline-policy.md): read before live.
-- [Platform limits](frameworks/platform-limits.md): 429, caps, locales.
-- [Schema, redirects](frameworks/structured-data-redirects.md): read for them.
-- [UAE commerce](frameworks/gulf-commerce.md): read for payments, COD.
-- [Auto-fix limits](frameworks/auto-fix-limits.md): read for a live change.
+- [Platform limits](frameworks/platform-limits.md): 429, caps, locales;
+  [schema, redirects](frameworks/structured-data-redirects.md).
+- [UAE commerce](frameworks/gulf-commerce.md): payments, COD;
+  [auto-fix limits](frameworks/auto-fix-limits.md): a live change.
 - [Colour modes](frameworks/colour-modes-and-status.md): dark mode, error red;
   [scroll and frames](frameworks/scroll-and-frame-budgets.md): jank, traces.
 Templates, examples, checklists, reference:
@@ -232,8 +232,7 @@ Templates, examples, checklists, reference:
   [design review](checklists/design-review.md),
   [bar](checklists/minimum-bar.md), [never list](checklists/anti-patterns.md),
   [assessment](checklists/assessment-checks.md), [review](checklists/review.md).
-- [Showcase atlas](library/bar/index.md): 100 sites studied, tiers, gaps.
-- [Craft](library/craft/index.md): read when building: tokens, beats.
+- [Atlas](library/bar/index.md): 100 sites; [craft](library/craft/index.md).
 - Premium: [art ordering](library/craft/art-ordering.md) (real art,
   `site_workspace` import), [review loop](library/craft/review-loop.md)
   (three film rounds), [study set](library/craft/study-set.md): 20 sites,
@@ -244,7 +243,8 @@ Templates, examples, checklists, reference:
 - [Engineering](library/f4/index.md), [quality](library/j10/index.md),
   [motion](w2-index.md), [files](library/w2/index.md): scroll, transitions.
 - [Real-time 3D](library/w1/index.md), [teardowns](library/w3/index.md),
-  [codecs, meshopt, KTX2](library/w1/3d-compression-2026.md).
+  [codecs](library/w1/3d-compression-2026.md).
 - [Rich sites](w4-index.md), [files](library/rich/index.md),
   [repos](repos-w4.md), [interactive features](library/m13/index.md).
-- Website: [t](templates/website-build.md) [e](examples/zahra-website-build.md)
+- Website: [t](templates/website-build.md) [e](examples/zahra-website-build.md),
+  [t](templates/website-motion.md) [e](examples/najma-website-motion.md)

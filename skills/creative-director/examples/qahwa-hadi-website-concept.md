@@ -39,8 +39,8 @@
   copper B5651D as the accent.
 - Imagery: the client's own photographs of the drum and the beans in
   window light; no stock images, no people's faces.
-- Motion: one slow scroll story on Home, 600 ms fades elsewhere; with
-  reduced motion set, the story is a still sequence.
+- Motion: limits only: 600 ms at most per move; with reduced motion set,
+  a still. The movement is chosen in `website-motion`, after the pictures.
 
 ## Tone and Arabic
 
@@ -53,10 +53,11 @@
 ## Visual and 3D direction
 
 - Direction: close, warm, tactile images of beans, steam and the drum.
-- 3D: one slowly turning bean made in Blender for the Home hero,
-  exported as a small web model.
-- Fallback: a still image of the same bean where 3D cannot load.
-- Weight limit: Home stays under 1.5 MB on first load, the 3D model
+- 3D: Not applicable: no 3D model is made for the page; the Home hero
+  comes from `website-concept-pictures`, and Blender only where the
+  client's own bag must keep its exact shape.
+- Fallback: Not applicable: no 3D on the page.
+- Weight limit: Home stays under 1.5 MB on first load, pictures
   included.
 
 ## Open items
@@ -65,7 +66,7 @@
 |---|---|---|
 | Client approval of the idea and page map | Hadi, owner | 2027-01-08 |
 | Confirm the batch dates may be public | Hadi, owner | 2027-01-08 |
-| Risk: 3D slows old phones | `cro-specialist` | 2027-01-22 |
+| Risk: heavy pictures slow old phones | `cro-specialist` | 2027-01-22 |
 | Risk: too few photographs | `generation-specialist` | 2027-01-12 |
 
 ## Hand-off
@@ -74,6 +75,6 @@
 |---|---|---|
 | `copywriter` | Write every page, English and Arabic | 2027-01-15 |
 | `graphic-designer` | Build the grid, labels and icons | 2027-01-15 |
-| `generation-specialist` | Plan the bean model and image prompts | 2027-01-12 |
+| `generation-specialist` | Review the five concept prompts | 2027-01-12 |
 | `web-developer` | Plan the build from the page map | 2027-01-19 |
 | `cro-specialist` | Review the page map for the order path | 2027-01-12 |

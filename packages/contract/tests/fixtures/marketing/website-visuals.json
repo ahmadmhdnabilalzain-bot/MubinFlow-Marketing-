@@ -8,8 +8,14 @@
     "author": "generation-specialist",
     "status": "in-review",
     "builtFrom": [
-      { "artifact": "website-concept", "version": 1 },
-      { "artifact": "brand-guidelines", "version": 1 }
+      {
+        "artifact": "website-concept-pictures",
+        "version": 1
+      },
+      {
+        "artifact": "brand-guidelines",
+        "version": 1
+      }
     ],
     "reviews": [
       {
@@ -25,7 +31,7 @@
     ],
     "openItems": [
       {
-        "item": "Client photographs of the finished room",
+        "item": "Client file of the whitening kit box",
         "owner": "client",
         "due": "2027-07-01"
       }
@@ -33,7 +39,7 @@
     "handOff": [
       {
         "to": "web-developer",
-        "next": "Place each asset on its page from this list"
+        "next": "Place each asset on its page from the plan"
       },
       {
         "to": "graphic-designer",
@@ -46,68 +52,276 @@
       },
       {
         "to": "creative-director",
-        "next": "Review and sign the set",
+        "next": "Review and approve the set",
         "by": "2027-06-16"
       }
     ]
   },
   "body": {
+    "base": {
+      "concept": "glass-smile",
+      "asset": "home-hero"
+    },
+    "plan": [
+      {
+        "page": "home",
+        "slot": "hero, wide",
+        "assets": [
+          "home-hero",
+          "home-hero-ring",
+          "home-hero-cards"
+        ],
+        "movingElements": 2
+      },
+      {
+        "page": "home",
+        "slot": "hero, phone",
+        "assets": [
+          "home-hero-phone"
+        ],
+        "movingElements": 0
+      },
+      {
+        "page": "home",
+        "slot": "hero, Arabic",
+        "assets": [
+          "home-hero-ar"
+        ],
+        "movingElements": 0
+      },
+      {
+        "page": "whitening",
+        "slot": "product",
+        "assets": [
+          "kit-packshot"
+        ],
+        "movingElements": 0
+      },
+      {
+        "page": "services",
+        "slot": "list",
+        "assets": [
+          "services-icons"
+        ],
+        "movingElements": 0
+      }
+    ],
     "assets": [
       {
         "id": "home-hero",
         "page": "home",
         "kind": "image",
         "maker": "generation-specialist",
+        "route": "chosen-concept-picture",
         "promptData": {
           "$lines": [
-            "a bright dental waiting room in Dubai, pale oak, soft daylight",
-            "from the left, a green plant, wide framing with an empty area",
-            "on the right for the headline; no people, no signs, no",
-            "lettering"
+            "the concept picture the creative director chose,",
+            "glass-smile, taken as it is: a glass tooth",
+            "sculpture floating above pale oak, soft daylight,",
+            "wide framing with calm ground on the right for the",
+            "headline"
           ]
         },
         "model": "GPT Image 2.6, high quality",
-        "size": "3:2, 2400 px long edge",
+        "size": "16:9, 2400 px long edge",
         "format": "WebP, 180 KB budget",
-        "alt": "A bright, quiet waiting room with pale wood and a green plant",
+        "alt": {
+          "$lines": [
+            "A glass tooth sculpture floating above pale oak in",
+            "soft light"
+          ]
+        },
         "checks": [
-          "no text, logo or person anywhere in the frame",
-          "brand green and cream only, as in the brand guidelines",
-          "the right third is plain enough for the headline at phone width"
+          {
+            "$lines": [
+              "brand green and cream only, as in the brand",
+              "guidelines"
+            ]
+          },
+          {
+            "$lines": [
+              "the right third is calm enough for the headline at",
+              "phone width"
+            ]
+          }
         ],
-        "licence": "generated for the client; no supplied file used"
+        "licence": "generated for the client; no supplied file used",
+        "words": [],
+        "spellingChecked": false
       },
       {
-        "id": "home-tooth-scene",
+        "id": "home-hero-ring",
         "page": "home",
-        "kind": "scene-3d",
-        "maker": "blender",
+        "kind": "layer",
+        "maker": "generation-specialist",
+        "route": "edit",
+        "editOf": "home-hero",
         "promptData": {
           "$lines": [
-            "one smooth ceramic tooth on a cream plinth, slow quarter",
-            "turn, soft studio light, brand green backdrop, no text"
+            "from home-hero, keep the tooth, the oak and the",
+            "light as they are; show only the thin ring of",
+            "light around the tooth, on a transparent ground"
+          ]
+        },
+        "model": "GPT Image 2.6, edit",
+        "size": "16:9, 2400 px long edge, same frame as home-hero",
+        "format": "WebP with alpha",
+        "alt": "Not applicable: decorative",
+        "checks": [
+          "the ring sits on the same pixels as in home-hero",
+          "the edge is clean on the dark and the light header"
+        ],
+        "licence": "generated for the client from home-hero",
+        "words": [],
+        "spellingChecked": false
+      },
+      {
+        "id": "home-hero-cards",
+        "page": "home",
+        "kind": "layer",
+        "maker": "generation-specialist",
+        "route": "edit",
+        "editOf": "home-hero",
+        "promptData": {
+          "$lines": [
+            "from home-hero, keep everything as it is; show",
+            "only the three floating cards beside the tooth,",
+            "blank, on a transparent ground"
+          ]
+        },
+        "model": "GPT Image 2.6, edit",
+        "size": "16:9, 2400 px long edge, same frame as home-hero",
+        "format": "WebP with alpha",
+        "alt": "Not applicable: decorative",
+        "checks": [
+          "the cards sit on the same pixels as in home-hero",
+          {
+            "$lines": [
+              "the cards are blank: the page sets their words as",
+              "live text"
+            ]
+          }
+        ],
+        "licence": "generated for the client from home-hero",
+        "words": [],
+        "spellingChecked": false
+      },
+      {
+        "id": "home-hero-phone",
+        "page": "home",
+        "kind": "image",
+        "maker": "generation-specialist",
+        "route": "edit",
+        "editOf": "home-hero",
+        "promptData": {
+          "$lines": [
+            "from home-hero, re-frame to 4:5 with the tooth",
+            "centred and calm ground above it; keep the object,",
+            "the light and the colours"
+          ]
+        },
+        "model": "GPT Image 2.6, edit",
+        "size": "4:5, 1600 px long edge",
+        "format": "WebP, 90 KB budget",
+        "alt": {
+          "$lines": [
+            "A glass tooth sculpture floating above pale oak in",
+            "soft light"
+          ]
+        },
+        "checks": [
+          "the tooth reads on a phone in sun",
+          "the top third is calm enough for the headline"
+        ],
+        "licence": "generated for the client from home-hero",
+        "words": [],
+        "spellingChecked": false
+      },
+      {
+        "id": "home-hero-ar",
+        "page": "home",
+        "kind": "image",
+        "maker": "generation-specialist",
+        "route": "edit",
+        "editOf": "home-hero",
+        "promptData": {
+          "$lines": [
+            "from home-hero, move the calm ground to the left",
+            "for the Arabic headline; keep the object, the",
+            "light and the colours; do not mirror"
+          ]
+        },
+        "model": "GPT Image 2.6, edit",
+        "size": "16:9, 2400 px long edge",
+        "format": "WebP, 180 KB budget",
+        "alt": {
+          "$lines": [
+            "A glass tooth sculpture floating above pale oak in",
+            "soft light"
+          ]
+        },
+        "checks": [
+          "the left third is calm enough for the headline",
+          "nothing is a mirror image of the English picture"
+        ],
+        "licence": "generated for the client from home-hero",
+        "words": [],
+        "spellingChecked": false
+      },
+      {
+        "id": "kit-packshot",
+        "page": "whitening",
+        "kind": "scene-3d",
+        "maker": "blender",
+        "route": "blender-exact-shape",
+        "exactShapeOf": "the clinic's own whitening kit box",
+        "promptData": {
+          "$lines": [
+            "the supplied box model on a cream plinth, slow",
+            "quarter turn, soft studio light, brand green",
+            "backdrop; the box label reads NAJMA WHITE"
           ]
         },
         "model": "Blender 4.2, Cycles render, GLB for the page",
         "size": "1600 x 900 render; GLB under 1.5 MB",
         "format": "GLB, with a WebP poster",
-        "alt": "A smooth white tooth model turning slowly on a cream plinth",
+        "alt": {
+          "$lines": [
+            "The Najma whitening kit box turning slowly on a",
+            "cream plinth"
+          ]
+        },
         "checks": [
-          "the loop closes without a jump at the turn point",
+          {
+            "$lines": [
+              "the box matches the client's own box in shape and",
+              "label"
+            ]
+          },
           "GLB under 1.5 MB and the poster under 120 KB"
         ],
-        "licence": "modelled for the client in Blender; no stock model used"
+        "licence": {
+          "$lines": [
+            "modelled from the client's box; no stock model",
+            "used"
+          ]
+        },
+        "words": [
+          "NAJMA WHITE"
+        ],
+        "spellingChecked": true
       },
       {
         "id": "services-icons",
         "page": "services",
         "kind": "graphic",
         "maker": "graphic-designer",
+        "route": "graphic",
         "promptData": {
           "$lines": [
-            "six line icons for the services list, one stroke weight,",
-            "brand green on transparent, square, no lettering inside the",
-            "icon"
+            "six line icons for the services list, one stroke",
+            "weight, brand green on transparent, square, no",
+            "words inside the icon"
           ]
         },
         "model": "vector drawing, SVG",
@@ -120,29 +334,60 @@
           ]
         },
         "checks": [
-          "one stroke weight and one corner style across the six",
+          {
+            "$lines": [
+              "one stroke weight and one corner style across the",
+              "six"
+            ]
+          },
           "each icon reads at 24 px on a phone"
         ],
-        "licence": "drawn for the client; the icon set is original"
+        "licence": "drawn for the client; the icon set is original",
+        "words": [],
+        "spellingChecked": false
       }
     ],
     "promptReview": [
       {
         "asset": "home-hero",
-        "verdict": "change",
-        "note": "Remove the sign on the wall",
+        "verdict": "agree",
+        "note": "The chosen picture, no change asked",
         "date": "2027-06-10"
       },
       {
-        "asset": "home-hero",
+        "asset": "home-hero-ring",
+        "verdict": "change",
+        "note": "Name what must stay as it is",
+        "date": "2027-06-10"
+      },
+      {
+        "asset": "home-hero-ring",
         "verdict": "agree",
-        "note": "Sign removed; exclusions now name it",
+        "note": "Keep list added",
         "date": "2027-06-11"
       },
       {
-        "asset": "home-tooth-scene",
+        "asset": "home-hero-cards",
         "verdict": "agree",
-        "note": "Brief fits the Blender scene list",
+        "note": "Blank cards; words are live text",
+        "date": "2027-06-11"
+      },
+      {
+        "asset": "home-hero-phone",
+        "verdict": "agree",
+        "note": "Edit of the base, not a redraw",
+        "date": "2027-06-11"
+      },
+      {
+        "asset": "home-hero-ar",
+        "verdict": "agree",
+        "note": "Calm ground moved; not mirrored",
+        "date": "2027-06-11"
+      },
+      {
+        "asset": "kit-packshot",
+        "verdict": "agree",
+        "note": "The box shape is the client's",
         "date": "2027-06-11"
       },
       {
@@ -154,38 +399,53 @@
     ],
     "rejected": [
       {
-        "covers": ["home-hero"],
+        "covers": [
+          "home-hero-ring",
+          "home-hero-cards"
+        ],
         "chosen": {
           "$lines": [
-            "A generated plate, because the clinic has no photograph of",
-            "an empty room."
+            "edit prompts on home-hero, because the layers then",
+            "sit on the same pixels."
           ]
         },
         "rejected": [
           {
-            "route": "A stock photograph",
+            "route": "Draw each layer again from zero",
             "why": {
               "$lines": [
-                "The licence line allows no use on a commercial site for",
-                "this set."
+                "The layers did not line up with the base in the",
+                "first test."
               ]
             },
-            "tried": "no"
+            "tried": "yes (two layers drifted by more than 20 px)"
           },
           {
-            "route": "A photograph of the clinic",
-            "why": "The fit-out is not finished.",
+            "route": "Cut the layers from the flat picture",
+            "why": "The parts hidden behind the tooth are missing.",
             "tried": "no"
           }
         ],
-        "reopenWhen": "The fit-out is finished and photographed."
+        "reopenWhen": {
+          "$lines": [
+            "The picture model cannot keep a frame between",
+            "edits."
+          ]
+        }
       },
       {
-        "covers": ["home-tooth-scene"],
+        "covers": [
+          "home-hero",
+          "home-hero-phone",
+          "home-hero-ar",
+          "kit-packshot",
+          "services-icons"
+        ],
         "notApplicable": {
           "$lines": [
-            "Blender is the only route that gives a loop the page can",
-            "hold under its weight budget."
+            "the route follows from the rule; the base is the",
+            "chosen picture, an edit keeps it, only the box",
+            "needs Blender, and graphics are drawn."
           ]
         }
       }

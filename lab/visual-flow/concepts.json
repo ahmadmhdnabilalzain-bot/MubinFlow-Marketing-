@@ -1,0 +1,10 @@
+{
+  "note": "Written by a Sonnet subagent acting as the creative-director, 16 Dec 2026, from the five pictures. Pictures in order: owner-r1, owner-1, owner-2, owner-3, owner-4 (docs/references/owner-heroes).",
+  "concepts": [
+    {"id":"sector-windows","centralIdea":"Each sector gets its own window, and more are on the way","device":"Floating glass screens joined by a thin gold approval thread","world":"Night room with a faint grid floor and cool blue haze","picture":"docs/references/owner-heroes/owner-r1.jpg"},
+    {"id":"company-frame","centralIdea":"One structure holds every department together","device":"Transparent lattice cube with glowing panels fixed to its edges","world":"Deep green-black showroom with glass reflections and amber glow","picture":"docs/references/owner-heroes/owner-1.jpg"},
+    {"id":"connected-board","centralIdea":"People and money run side by side on one connected board","device":"Slim glass board carrying cards joined by flowing circuit lines","world":"Bright pale daylight studio with brushed steel and soft shadow","picture":"docs/references/owner-heroes/owner-2.jpg"},
+    {"id":"endless-loop","centralIdea":"Work never stops: every team feeds the next in one loop","device":"Twisting looped track with light trails and small module cards riding it","world":"Night motorway of green and gold light trails against a dark grid wall","picture":"docs/references/owner-heroes/owner-3.jpg"},
+    {"id":"built-in-layers","centralIdea":"A company built in layers, on a UAE-compliant base","device":"Stacked translucent floors on glass pillars above a metal plinth","world":"Warm cream paper studio with soft long shadows","picture":"docs/references/owner-heroes/owner-4.jpg"}
+  ]
+}

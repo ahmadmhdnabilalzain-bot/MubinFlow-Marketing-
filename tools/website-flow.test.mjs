@@ -6,7 +6,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadLifecycle } from './lib/split.mjs';
-import { doneProblems, decider } from './lib/step-loop.mjs';
+import {
+  doneProblems, decider, startProblems, approvalProblems,
+  conceptProblems, chosenProblems,
+} from './lib/step-loop.mjs';
+import { refusals } from './visual-flow.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => JSON.parse(fs.readFileSync(path.join(root, p), 'utf8'));
@@ -38,7 +42,10 @@ test('the steps force the order: each needs the one before', () => {
   const needs = (id) => life[id].needs.map((n) => n.artifact);
   assert.ok(needs('website-concept').includes('website-brief'));
   assert.ok(needs('website-copy').includes('website-concept'));
-  assert.ok(needs('website-visuals').includes('website-concept'));
+  assert.ok(needs('website-concept-pictures').includes('website-concept'));
+  assert.ok(needs('website-visuals').includes('website-concept-pictures'));
+  assert.ok(needs('website-motion').includes('website-visuals'));
+  assert.ok(needs('website-build').includes('website-motion'));
   assert.ok(needs('website-build').includes('website-copy'));
   assert.ok(needs('website-build').includes('website-visuals'));
   assert.ok(needs('website-launch').includes('website-build'));
@@ -57,6 +64,10 @@ test('review roles follow the brief', () => {
       'seo-specialist']);
   assert.deepEqual(arts.get('website-visuals').reviewers,
     ['creative-director', 'quality-reviewer']);
+  assert.deepEqual(arts.get('website-concept-pictures').reviewers,
+    ['generation-specialist', 'quality-reviewer']);
+  assert.deepEqual(arts.get('website-motion').reviewers,
+    ['quality-reviewer', 'cro-specialist']);
   assert.equal(arts.get('website-copy').signOff, 'creative-director');
   assert.equal(arts.get('website-launch').signOff, 'operations-manager');
 });
@@ -135,4 +146,89 @@ test('the order file holds the sections the owner named', () => {
     'signed-steps']) assert.ok(o.sections.includes(k), k);
   for (const a of o.assessments) assert.ok(arts.has(a), a);
   assert.ok(record.fields.orderFileVersion);
+});
+
+// The picture steps (LEDGER 4kp, 4kq, 4ku): the order is enforced.
+const PICTURE = ['website-concept-pictures', 'website-visuals',
+  'website-motion'];
+
+test('the steps run concepts, pictures, motion, then the build', () => {
+  const at = (id) => record.steps.indexOf(id);
+  assert.ok(at('website-concept') < at('website-concept-pictures'));
+  assert.ok(at('website-concept-pictures') < at('website-visuals'));
+  assert.ok(at('website-visuals') < at('website-motion'));
+  assert.ok(at('website-motion') < at('website-build'));
+});
+
+test('the creative director signs every picture step, the client none', () => {
+  for (const id of PICTURE) {
+    assert.equal(arts.get(id).signOff, 'creative-director', id);
+    assert.equal(life[id].clientApproval, 'none', id);
+    assert.equal(life[id].release, false, id);
+  }
+});
+
+const DONE = { role: 'creative-director', kind: 'sign-off',
+  orderFileVersion: 2, points: [] };
+const concepts = (n) => Array.from({ length: n }, (_x, i) => ({
+  id: `c${i}`, centralIdea: `idea ${i}`, device: `device ${i}`,
+  world: `world ${i}` }));
+const body = (bar = 'premium', rank = 1) => ({
+  ranking: [{ concept: 'c0', rank, bar }],
+  choice: { winner: 'c0', approvedBy: 'creative-director' } });
+
+test('no set before a chosen concept picture', () => {
+  const needs = life['website-visuals'].needs.map((n) => n.artifact);
+  assert.deepEqual(startProblems('website-visuals', ['brand-guidelines'],
+    needs), ['website-visuals: website-concept-pictures is not signed off']);
+  assert.deepEqual(startProblems('website-visuals',
+    ['brand-guidelines', 'website-concept-pictures'], needs), []);
+  assert.deepEqual(chosenProblems(body()), []);
+  assert.equal(chosenProblems(body('not premium')).length, 1);
+  assert.equal(chosenProblems(body('premium', 2)).length, 1);
+});
+
+test('no motion before an approved set', () => {
+  const needs = life['website-motion'].needs.map((n) => n.artifact);
+  assert.deepEqual(startProblems('website-motion', [], needs),
+    ['website-motion: website-visuals is not signed off']);
+});
+
+test('no approval by anyone but the creative director', () => {
+  for (const id of PICTURE) {
+    assert.deepEqual(approvalProblems({ ...DONE, artifact: id }), []);
+    assert.equal(approvalProblems({ ...DONE, artifact: id,
+      role: 'web-developer' }).length, 1);
+    assert.equal(approvalProblems({ ...DONE, artifact: id,
+      decidedBy: 'owner' }).length, 1);
+    assert.equal(approvalProblems({ ...DONE, artifact: id,
+      role: 'client' }).length, 2);
+  }
+  assert.deepEqual(approvalProblems({ artifact: 'website-copy',
+    role: 'client', kind: 'sign-off' }), []);
+});
+
+test('fewer than five concepts, or shared ones, are refused', () => {
+  assert.deepEqual(conceptProblems(concepts(5)), []);
+  for (const n of [0, 3, 4, 6]) {
+    assert.equal(conceptProblems(concepts(n))[0],
+      `concepts: ${n}, a landing page has 5`);
+  }
+  const twin = concepts(5);
+  twin[3].device = ' Device 0 ';
+  assert.deepEqual(conceptProblems(twin), ['concept c3: device is shared']);
+});
+
+test('the flow tool refuses a step out of sequence', () => {
+  const order = { signed: ['brand-guidelines', 'website-concept'] };
+  const set = { artifact: 'website-visuals', role: 'generation-specialist',
+    kind: 'make' };
+  assert.deepEqual(refusals(order, set, undefined,
+    ['website-concept-pictures', 'brand-guidelines']),
+  ['website-visuals: website-concept-pictures is not signed off']);
+  const sign = { ...DONE, artifact: 'website-concept-pictures' };
+  const doc = { body: { concepts: concepts(5), ...body() } };
+  assert.deepEqual(refusals(order, sign, doc, ['website-concept']), []);
+  const four = { body: { concepts: concepts(4), ...body() } };
+  assert.equal(refusals(order, sign, four, ['website-concept']).length, 1);
 });

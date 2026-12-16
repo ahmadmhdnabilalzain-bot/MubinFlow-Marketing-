@@ -105,10 +105,10 @@ Task words, then file (open it before you answer):
   [rates](frameworks/runway-rates.md); "upscale", "avatar", "HDR", "frame
   rate", "per image": [feature rates](frameworks/runway-rates-features.md).
 - "Blender", "3D reference", "render from a scene": [Blender scene, then
-  render](playbooks/blender-scene-then-render.md); "website", "hero",
-  "phone crop", "Arabic edition of a picture":
-  [website hero](playbooks/website-hero-from-scene.md), in the
-  [website order](../industry-playbooks/website-order.md).
+  render](playbooks/blender-scene-then-render.md), only for an exact shape;
+  "website", "hero", "concept picture", "layers", "phone crop", "Arabic
+  edition": [website pictures](playbooks/website-pictures-from-concept.md),
+  in the [website order](../industry-playbooks/website-order.md).
 - "crossfade", "default", "headroom", "time limit":
   [read the tool](playbooks/read-the-tool-first.md); "C2PA", "provenance":
   [plan step 9b](playbooks/write-the-generation-plan.md); "text over a

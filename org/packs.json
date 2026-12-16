@@ -94,7 +94,8 @@
         "creative-direction",
         "creative-brief",
         "review-decision",
-        "website-concept"
+        "website-concept",
+        "website-concept-pictures"
       ]
     },
     "copywriter": {
@@ -237,7 +238,8 @@
         "landing-page-build",
         "qa-report",
         "assessment-website",
-        "website-build"
+        "website-build",
+        "website-motion"
       ]
     },
     "marketing-analyst": {

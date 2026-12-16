@@ -201,6 +201,12 @@ Client approval: always. Release: yes, by person.
 Screen: queue, with the action it feeds.
 Needs: website-brief, brand-guidelines, creative-direction.
 
+#### `website-concept-pictures`
+Service: website. Cadence: once.
+Client approval: none. Release: no.
+Screen: none.
+Needs: website-concept, brand-guidelines.
+
 #### `website-copy`
 Service: website. Cadence: once.
 Client approval: always. Release: yes, by person.
@@ -211,13 +217,19 @@ Needs: website-concept, arabic-brand-sheet.
 Service: website. Cadence: once.
 Client approval: none. Release: no.
 Screen: none.
-Needs: website-concept, brand-guidelines.
+Needs: website-concept-pictures, brand-guidelines.
+
+#### `website-motion`
+Service: website. Cadence: once.
+Client approval: none. Release: no.
+Screen: none.
+Needs: website-visuals.
 
 #### `website-build`
 Service: website. Cadence: once.
 Client approval: none. Release: no.
 Screen: none.
-Needs: website-copy, website-visuals, measurement-plan.
+Needs: website-copy, website-visuals, website-motion, measurement-plan.
 
 #### `website-launch`
 Service: website. Cadence: once.
@@ -272,15 +284,3 @@ Service: agency-only. Cadence: quarterly.
 Client approval: none. Release: no.
 Screen: not in the product.
 Needs: measurement-plan, client-report.
-
-#### `logo-brief`
-Service: logo-identity. Cadence: once.
-Client approval: always. Release: yes, by person.
-Screen: queue, with the action it feeds.
-Needs: client-brief.
-
-#### `logo-routes`
-Service: logo-identity. Cadence: once.
-Client approval: always. Release: yes, by person.
-Screen: concepts.
-Needs: logo-brief, arabic-brand-sheet (mark-carries-arabic).

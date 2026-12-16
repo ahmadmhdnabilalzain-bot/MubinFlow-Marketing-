@@ -36,8 +36,10 @@
     "logo-routes",
     "business-kit",
     "website-concept",
+    "website-concept-pictures",
     "website-copy",
-    "website-visuals"
+    "website-visuals",
+    "website-motion"
   ],
   "artifacts": {
     "website-concept": {
@@ -50,7 +52,17 @@
       "clientApproval": "always",
       "release": true,
       "releasedBy": "person",
-      "feeds": ["website-copy", "website-visuals"]
+      "feeds": ["website-copy", "website-concept-pictures"]
+    },
+    "website-concept-pictures": {
+      "needs": [
+        { "artifact": "website-concept", "status": "signed-off" },
+        { "artifact": "brand-guidelines", "status": "signed-off" }
+      ],
+      "cadence": "once",
+      "clientApproval": "none",
+      "release": false,
+      "feeds": ["website-visuals"]
     },
     "website-copy": {
       "needs": [
@@ -65,8 +77,17 @@
     },
     "website-visuals": {
       "needs": [
-        { "artifact": "website-concept", "status": "signed-off" },
+        { "artifact": "website-concept-pictures", "status": "signed-off" },
         { "artifact": "brand-guidelines", "status": "signed-off" }
+      ],
+      "cadence": "once",
+      "clientApproval": "none",
+      "release": false,
+      "feeds": ["website-motion"]
+    },
+    "website-motion": {
+      "needs": [
+        { "artifact": "website-visuals", "status": "signed-off" }
       ],
       "cadence": "once",
       "clientApproval": "none",

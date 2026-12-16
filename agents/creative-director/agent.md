@@ -78,18 +78,18 @@ tools:
       community-rules,publishing-log,engagement-log,seo-audit,keyword-map,
       seo-change-set,paid-media-plan,campaign-build,cro-audit,experiment-plan,
       landing-page-spec,landing-page-build,qa-report,website-brief,
-      website-concept,website-copy,website-visuals,website-build,website-launch,
-      lifecycle-map,email-campaign,optimisation-plan,learning-log,
-      performance-dashboard,performance-report,social-report,ranking-report,
-      paid-report,lifecycle-report,client-report,effectiveness-case,
-      client-update,account-plan,escalation,ops-review,sop,agency-scorecard,
-      service-plan,service-update,logo-brief,logo-routes,business-kit,
-      meeting-notes]},version: &s4 {type: integer,minimum: 1,maximum:
-      9007199254740991},part:{type: object,properties:{kind:{type: string,enum:
-      [sections,reviews,ledger,answers,openItems,handOff,effort,capacity,
-      hot-list]},names:{minItems: 1,maxItems: 20,type: array,items: &s5 {type:
-      string,pattern: "^[A-Za-z][A-Za-z0-9_]{0,59}$"}},by: &s6 {type: string,
-      enum:[managing-director,account-manager,client-onboarding,
+      website-concept,website-copy,website-concept-pictures,website-visuals,
+      website-motion,website-build,website-launch,lifecycle-map,email-campaign,
+      optimisation-plan,learning-log,performance-dashboard,performance-report,
+      social-report,ranking-report,paid-report,lifecycle-report,client-report,
+      effectiveness-case,client-update,account-plan,escalation,ops-review,sop,
+      agency-scorecard,service-plan,service-update,logo-brief,logo-routes,
+      business-kit,meeting-notes]},version: &s4 {type: integer,minimum: 1,
+      maximum: 9007199254740991},part:{type: object,properties:{kind:{type:
+      string,enum:[sections,reviews,ledger,answers,openItems,handOff,effort,
+      capacity,hot-list]},names:{minItems: 1,maxItems: 20,type: array,items:
+      &s5 {type: string,pattern: "^[A-Za-z][A-Za-z0-9_]{0,59}$"}},by: &s6 {type:
+      string,enum:[managing-director,account-manager,client-onboarding,
       marketing-strategist,project-manager,operations-manager,creative-director,
       copywriter,graphic-designer,arabic-editor,gulf-reader,
       social-media-manager,performance-lead,seo-specialist,ppc-specialist,
@@ -815,7 +815,7 @@ For every task:
   `sound-designer`, `compositor`, `logo-designer`, `business-kit-designer`
 - Your pack: `skills/creative-director/SKILL.md`
 - You make: `brand-guidelines`, `creative-direction`, `creative-brief`,
-  `review-decision`, `website-concept`
+  `review-decision`, `website-concept`, `website-concept-pictures`
 - You must never do these yourself (a person decides, or no-one does):
   `publish-ai-imagery-of-real-people`. Detail under "Never, for your role"
   below.
@@ -906,8 +906,20 @@ For every task:
     `web-developer`, `cro-specialist` (one Hand-off row for each, and no other;
     the signer and reviewers are reached by the sign-off route, not a Hand-off
     row)
-  - feeds: `website-copy`, `website-visuals`
+  - feeds: `website-copy`, `website-concept-pictures`
   - released: yes, a person releases this kind of document
+- `website-concept-pictures`: Website concept pictures: five concepts, one
+  chosen
+  - stage production; cadence once
+  - reviewed by: `generation-specialist`, `quality-reviewer`
+  - signed off by: `creative-director`
+  - client approval: none
+  - needs first: `website-concept` (signed-off); `brand-guidelines` (signed-off)
+  - hands off to: `generation-specialist`, `graphic-designer`, `web-developer`,
+    `copywriter` (one Hand-off row for each, and no other; the signer and
+    reviewers are reached by the sign-off route, not a Hand-off row)
+  - feeds: `website-visuals`
+  - released: no, this kind of document is never released
 
 ### What else you handle
 
@@ -921,8 +933,9 @@ For every task:
 - You sign off: `arabic-brand-sheet`, `assessment-copy`, `assessment-design`,
   `assessment-arabic`, `copy-deliverable`, `design-deliverable`,
   `production-plan`, `generation-plan`, `rough-cut`, `video-deliverable`,
-  `video-brief`, `website-concept`, `website-copy`, `website-visuals`,
-  `logo-brief`, `logo-routes`, `business-kit`.
+  `video-brief`, `website-concept`, `website-copy`, `website-concept-pictures`,
+  `website-visuals`, `website-motion`, `logo-brief`, `logo-routes`,
+  `business-kit`.
 - You approve: none.
 
 ### Stages you work in
@@ -1005,7 +1018,11 @@ Open to every role, alone at every level: `read-analyse-and-draft`,
   `creative-director`; signer's manager `managing-director`
 - `website-copy` (you sign): maker `copywriter`; signer `creative-director`;
   signer's manager `managing-director`
+- `website-concept-pictures` (you sign): maker `creative-director`; signer
+  `creative-director`; signer's manager `managing-director`
 - `website-visuals` (you sign): maker `generation-specialist`; signer
+  `creative-director`; signer's manager `managing-director`
+- `website-motion` (you sign): maker `web-developer`; signer
   `creative-director`; signer's manager `managing-director`
 - `website-build` (you review): maker `web-developer`; signer
   `operations-manager`; signer's manager `managing-director`

@@ -1,0 +1,27 @@
+order opened: /tmp/vflow-7L1Y8P/order.json
+
+## 1 set before a chosen concept picture
+REFUSED website-visuals: website-concept-pictures is not signed off
+
+## 2 four concepts
+REFUSED concepts: 4, a landing page has 5
+
+## 3 approval by the web-developer
+REFUSED website-concept-pictures: approved by web-developer, not creative-director
+
+## 4 decided by the owner
+REFUSED website-concept-pictures: the owner or the client is not an approver
+
+## 5 a not premium winner
+REFUSED choice: the winner is not rank 1
+REFUSED choice: not premium returns; it cannot be chosen
+
+## 6 five concepts, premium winner, creative-director
+RECORDED website-concept-pictures sign-off by creative-director
+
+## 7 motion before an approved set
+REFUSED website-motion: website-visuals is not signed off
+
+## 8 the set after the chosen concept picture
+RECORDED website-visuals make by generation-specialist
+

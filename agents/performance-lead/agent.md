@@ -63,18 +63,18 @@ tools:
       community-rules,publishing-log,engagement-log,seo-audit,keyword-map,
       seo-change-set,paid-media-plan,campaign-build,cro-audit,experiment-plan,
       landing-page-spec,landing-page-build,qa-report,website-brief,
-      website-concept,website-copy,website-visuals,website-build,website-launch,
-      lifecycle-map,email-campaign,optimisation-plan,learning-log,
-      performance-dashboard,performance-report,social-report,ranking-report,
-      paid-report,lifecycle-report,client-report,effectiveness-case,
-      client-update,account-plan,escalation,ops-review,sop,agency-scorecard,
-      service-plan,service-update,logo-brief,logo-routes,business-kit,
-      meeting-notes]},version: &s4 {type: integer,minimum: 1,maximum:
-      9007199254740991},part:{type: object,properties:{kind:{type: string,enum:
-      [sections,reviews,ledger,answers,openItems,handOff,effort,capacity,
-      hot-list]},names:{minItems: 1,maxItems: 20,type: array,items: &s5 {type:
-      string,pattern: "^[A-Za-z][A-Za-z0-9_]{0,59}$"}},by: &s6 {type: string,
-      enum:[managing-director,account-manager,client-onboarding,
+      website-concept,website-copy,website-concept-pictures,website-visuals,
+      website-motion,website-build,website-launch,lifecycle-map,email-campaign,
+      optimisation-plan,learning-log,performance-dashboard,performance-report,
+      social-report,ranking-report,paid-report,lifecycle-report,client-report,
+      effectiveness-case,client-update,account-plan,escalation,ops-review,sop,
+      agency-scorecard,service-plan,service-update,logo-brief,logo-routes,
+      business-kit,meeting-notes]},version: &s4 {type: integer,minimum: 1,
+      maximum: 9007199254740991},part:{type: object,properties:{kind:{type:
+      string,enum:[sections,reviews,ledger,answers,openItems,handOff,effort,
+      capacity,hot-list]},names:{minItems: 1,maxItems: 20,type: array,items:
+      &s5 {type: string,pattern: "^[A-Za-z][A-Za-z0-9_]{0,59}$"}},by: &s6 {type:
+      string,enum:[managing-director,account-manager,client-onboarding,
       marketing-strategist,project-manager,operations-manager,creative-director,
       copywriter,graphic-designer,arabic-editor,gulf-reader,
       social-media-manager,performance-lead,seo-specialist,ppc-specialist,
@@ -838,10 +838,10 @@ For every task:
 
 - You consume: `client-brief`, `research-dossier`, `competitor-watch`,
   `marketing-strategy`, `measurement-plan`, `project-plan`, `work-request`,
-  `landing-page-build`, `qa-report`, `website-build`, `website-launch`,
-  `performance-dashboard`, `performance-report`, `ranking-report`,
-  `paid-report`, `lifecycle-report`, `effectiveness-case`, `sop`,
-  `agency-scorecard`, `meeting-notes`.
+  `landing-page-build`, `qa-report`, `website-motion`, `website-build`,
+  `website-launch`, `performance-dashboard`, `performance-report`,
+  `ranking-report`, `paid-report`, `lifecycle-report`, `effectiveness-case`,
+  `sop`, `agency-scorecard`, `meeting-notes`.
 - You review: `win-plan`.
 - You sign off: `assessment-search`, `assessment-paid`, `assessment-conversion`,
   `assessment-lifecycle`, `seo-audit`, `keyword-map`, `seo-change-set`,

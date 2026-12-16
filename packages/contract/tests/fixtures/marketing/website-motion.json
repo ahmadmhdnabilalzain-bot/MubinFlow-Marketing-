@@ -1,0 +1,161 @@
+{
+  "_from": "skills/web-developer/examples/najma-website-motion.md",
+  "envelope": {
+    "artifact": "website-motion",
+    "client": "Najma Dental Clinic (fictional)",
+    "version": 1,
+    "date": "2027-06-20",
+    "author": "web-developer",
+    "status": "signed-off",
+    "builtFrom": [
+      {
+        "artifact": "website-visuals",
+        "version": 1
+      }
+    ],
+    "reviews": [
+      {
+        "by": "quality-reviewer",
+        "verdict": "agree",
+        "date": "2027-06-22"
+      },
+      {
+        "by": "cro-specialist",
+        "verdict": "agree",
+        "date": "2027-06-22"
+      }
+    ],
+    "signOff": {
+      "by": "creative-director",
+      "date": "2027-06-23"
+    },
+    "openItems": [
+      {
+        "item": "Measure the weight in round 2",
+        "owner": "performance-lead",
+        "due": "2027-06-30"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "cro-specialist",
+        "next": "Read the page with the motion"
+      },
+      {
+        "to": "seo-specialist",
+        "next": "Read the page with the motion"
+      },
+      {
+        "to": "quality-reviewer",
+        "next": "Review build round 2"
+      },
+      {
+        "to": "performance-lead",
+        "next": "Read the weight and speed",
+        "by": "2027-06-30"
+      }
+    ]
+  },
+  "body": {
+    "concepts": [
+      {
+        "id": "ring-drift",
+        "layers": [
+          "home-hero-ring"
+        ],
+        "move": "slow turn",
+        "scroll": "none",
+        "enter": "fade in",
+        "reducedMotion": "still"
+      },
+      {
+        "id": "cards-rise",
+        "layers": [
+          "home-hero-cards"
+        ],
+        "move": "float up",
+        "scroll": "parallax",
+        "enter": "slide in",
+        "reducedMotion": "still"
+      },
+      {
+        "id": "both-depth",
+        "layers": [
+          "home-hero-ring",
+          "home-hero-cards"
+        ],
+        "move": "both drift",
+        "scroll": "depth",
+        "enter": "fade in",
+        "reducedMotion": "still"
+      }
+    ],
+    "previews": [
+      {
+        "concept": "ring-drift",
+        "file": "previews/ring-drift.mp4",
+        "seconds": 6
+      },
+      {
+        "concept": "cards-rise",
+        "file": "previews/cards-rise.mp4",
+        "seconds": 8
+      },
+      {
+        "concept": "both-depth",
+        "file": "previews/both-depth.mp4",
+        "seconds": 8
+      }
+    ],
+    "checks": [
+      {
+        "concept": "both-depth",
+        "by": "quality-reviewer",
+        "verdict": "agree",
+        "note": "Smooth at 60 fps",
+        "date": "2027-06-22"
+      },
+      {
+        "concept": "both-depth",
+        "by": "cro-specialist",
+        "verdict": "change",
+        "note": "Cards hide the button",
+        "date": "2027-06-21"
+      },
+      {
+        "concept": "both-depth",
+        "by": "cro-specialist",
+        "verdict": "agree",
+        "note": "Cards moved clear",
+        "date": "2027-06-22"
+      },
+      {
+        "concept": "ring-drift",
+        "by": "quality-reviewer",
+        "verdict": "agree",
+        "note": "Light but flat",
+        "date": "2027-06-22"
+      }
+    ],
+    "choice": {
+      "winner": "both-depth",
+      "why": {
+        "$lines": [
+          "it gives the hero depth on the approved pictures without",
+          "hiding the booking button."
+        ]
+      },
+      "approvedBy": "creative-director",
+      "date": "2027-06-23"
+    },
+    "apply": {
+      "buildRound": 2,
+      "note": {
+        "$lines": [
+          "the two layers are wired to scroll in round 2; the still",
+          "frame shows under reduced motion."
+        ]
+      }
+    }
+  }
+}
