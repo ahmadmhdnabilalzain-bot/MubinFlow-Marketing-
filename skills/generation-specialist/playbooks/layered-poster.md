@@ -19,6 +19,14 @@ edited by part: move a headline, swap a language, change a badge.
   Whether Higgsfield exposes this field: not found. Do not promise
   it.
 
+- Nano Banana 3 (read 2026-12-16): splits a flat picture into 3 to 6
+  full-canvas layers with the hidden background filled in, and gives a
+  layered SVG with live text from the API [S40203]. Through our
+  adapter today: neither (no layer field; `svg_layering` is refused
+  with any reference). Do not promise it; for a picture made from a
+  Blender scene see [Blender scene, then
+  render](blender-scene-then-render.md), step 5.
+
 ## Choosing
 
 - Higgsfield `image_decompose`: a flat poster to edit by part; quote

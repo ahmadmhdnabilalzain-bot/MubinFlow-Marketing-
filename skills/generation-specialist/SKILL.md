@@ -35,16 +35,14 @@ full; hand it to the `account-manager` ([scope](../uae-market/scope.md)).
 
 ## Operating principles
 0. Build, never copy: every prompt is derived from the brief through the
-   [method](frameworks/prompt-method.md); a recipe shows the method, it
-   is not wording to reuse.
+   [method](frameworks/prompt-method.md); a recipe is not wording to reuse.
 1. Route before you write: a plain request to the right model beats a fine
    request to the wrong one; a ranking is a start, not a verdict.
 2. Design the shot so it cannot fail: one subject, one action, one move; no
    fine words, hands, crowds or fast action in frame.
 3. A real product is never invented: it comes in as a reference, or the
    real photograph is composited. No usable picture, no generation.
-4. Still first, motion second: a film from a still names the accepted still
-   in `after`.
+4. Still first: a film from a still names the accepted still in `after`.
 5. Every asset has three or more `accept` checks `viewer-frames`, `viewer-av`
    or `audio-check` can make; no asset asks a model for words on screen.
 6. Set every field that costs money; take the smallest size that serves.
@@ -109,6 +107,8 @@ Task words, then file (open it before you answer):
   second": [failures](frameworks/runway-failures.md),
   [rates](frameworks/runway-rates.md); "upscale", "avatar", "HDR", "frame
   rate", "per image": [feature rates](frameworks/runway-rates-features.md).
+- "Blender", "3D reference", "render from a scene": [Blender scene, then
+  render](playbooks/blender-scene-then-render.md).
 - "crossfade", "default", "headroom", "time limit":
   [read the tool](playbooks/read-the-tool-first.md); "C2PA", "provenance":
   [plan step 9b](playbooks/write-the-generation-plan.md); "text over a
@@ -143,7 +143,8 @@ Playbooks, one per job (every prompt is built through the
   [mascot](playbooks/mascot-held-across-clips.md),
   [series drift](playbooks/series-identity-drift.md),
   [same room](playbooks/place-same-room-and-walkthrough.md).
-- Jobs: [full film](playbooks/make-a-full-film.md),
+- Jobs: [Blender scene then render](playbooks/blender-scene-then-render.md),
+  [full film](playbooks/make-a-full-film.md),
   [re-encoded delivery](playbooks/match-reencoded-delivery.md),
   [aerial](playbooks/aerial-drone-and-time-lapse.md),
   [crowds](playbooks/crowd-people-and-contact.md),
