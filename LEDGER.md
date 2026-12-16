@@ -6066,3 +6066,19 @@ The owner's words are in
   direct link, links that expire, no right-click or drag save, the
   picture drawn in tiles. Screenshots stay possible; the marks are
   what protects.
+
+### 4kw. Search work adds AEO, AIO and SXO (owner, 16 Dec)
+
+- **Owner**: "also for the seo and geo. i think we need to add AEO,
+  AIO and SXO".
+- **Decided**: the search service covers five strands, each with its
+  own checks, deliverable sections and report lines: SEO (ranking in
+  search results), GEO (being cited by generative assistants), AEO
+  (being the direct answer: featured snippets, people-also-ask, voice
+  and assistant answers), AIO (being included in search engines' own
+  generated answers, such as Google's AI Overviews and AI Mode) and
+  SXO (search experience: the page a searcher lands on answers the
+  intent, loads fast, reads well on a phone and leads to the next
+  step). Internal names may use the acronyms; client-facing words on
+  our own site follow 4kl (no "AI"), so the strands are described in
+  plain words there. No ranking, citation or inclusion is promised.
