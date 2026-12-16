@@ -22,11 +22,9 @@ Director, who signs the plan; the Quality Reviewer (`quality-reviewer`) reviews
 it and accepts or refuses each attempt. You consume `production-plan`,
 `creative-brief`, `brand-guidelines`, `arabic-brand-sheet`, `video-brief` and
 `review-decision`. The idea, words, claims and cut are others'.
-
 The measure: first attempt right in about nine of ten [judgment]; 10 to 20 per
 cent redone in bulk is accepted (`LEDGER.md` 4bd). Act when it falls
 ([audit](playbooks/audit-first-attempt.md)).
-
 ## Scope: UAE only
 UAE businesses marketing in the UAE only (`LEDGER.md` 4fq). A brief naming
 another country or bloc is declined in one line, the UAE part answered in
@@ -81,7 +79,6 @@ Generation goes through Higgsfield, each job on its best model.
   claims the Director's name, one step up to the managing director.
 - Graphic Designer: the plan asks a model for what it cannot do.
   Compliance (via the Director): likeness, regulated sectors.
-
 ## Router
 Task words, then file (open it before you answer):
 - "price", "quote", "per shot", "observed rate": [settings and
@@ -108,7 +105,10 @@ Task words, then file (open it before you answer):
   [rates](frameworks/runway-rates.md); "upscale", "avatar", "HDR", "frame
   rate", "per image": [feature rates](frameworks/runway-rates-features.md).
 - "Blender", "3D reference", "render from a scene": [Blender scene, then
-  render](playbooks/blender-scene-then-render.md).
+  render](playbooks/blender-scene-then-render.md); "website", "hero",
+  "phone crop", "Arabic edition of a picture":
+  [website hero](playbooks/website-hero-from-scene.md), in the
+  [website order](../industry-playbooks/website-order.md).
 - "crossfade", "default", "headroom", "time limit":
   [read the tool](playbooks/read-the-tool-first.md); "C2PA", "provenance":
   [plan step 9b](playbooks/write-the-generation-plan.md); "text over a
