@@ -1,0 +1,46 @@
+{
+  "brand": {
+    "kind": "existing",
+    "logo": {
+      "file": "mubinflow-wordmark-ink.svg",
+      "from": "current-site"
+    },
+    "colours": [
+      {
+        "hex": "10151C",
+        "from": "current-site"
+      },
+      {
+        "hex": "F4F6F8",
+        "from": "current-site"
+      }
+    ],
+    "fonts": [],
+    "tone": [],
+    "confirmedByClient": true
+  },
+  "guidelinesOrdered": false,
+  "client": "mubinflow",
+  "signed": [
+    "client-brief"
+  ],
+  "orderId": "mubinflow-site",
+  "payments": [],
+  "job": "agency-only",
+  "scenario": "new",
+  "ownSite": true,
+  "orderVersion": 1,
+  "businessRead": {
+    "file": "lab/client-zero/work/marketing-strategy/plain-statements.md",
+    "version": 1,
+    "writtenBy": "marketing-strategist",
+    "signedBy": "creative-director"
+  },
+  "pictures": 0,
+  "intake": {
+    "kind": "stand-in",
+    "file": "lab/w-council/stand-in/client-zero-brief.md"
+  },
+  "records": [],
+  "sent": []
+}
