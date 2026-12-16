@@ -44,6 +44,8 @@ export type MarketingView = {
   /** Whether a source can now read public accounts for the client;
    * set only when a stored dossier waits for one. */
   sourceReady?: boolean;
+  /** The payment of each order of the sign-up book (LEDGER 4lt). */
+  orders: { id: string; paid: boolean }[];
 };
 
 /** Why the facts could not be read. */
@@ -186,6 +188,7 @@ export async function marketingReadView(ports: MarketingFactsPorts,
     ops.get(client, "switch", client), ops.get(client, "settings", client),
     ops.get(client, "profile", client), ops.list(client, "standing-release"),
     ops.list(client, "document")]);
+  const book = await ops.list(client, "signup-order");
   if (!day.ok) return no("the date");
   if (!sw.ok || !st.ok || !pr.ok || !standing.ok || !docs.ok) {
     return no("a record of the client");
@@ -206,6 +209,8 @@ export async function marketingReadView(ports: MarketingFactsPorts,
     level: lv.level, ...(lv.why === undefined ? {}
       : { hold: lv.why.reason === "paused" ? "paused" as const
         : "no-plan" as const }),
+    orders: book.ok ? book.records.map((x) => ({ id: x.record.id,
+      paid: x.record.state === "paid" })) : [],
     scope, scopeKnown: full !== null && !full.out.some((o) =>
       o.reason === MARKETING_NO_BUDGET),
     conditions: held.held, major,
