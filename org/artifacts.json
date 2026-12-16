@@ -990,7 +990,8 @@
         "creative-director",
         "graphic-designer",
         "web-developer",
-        "copywriter"
+        "copywriter",
+        "account-manager"
       ],
       "reviewers": [
         "quality-reviewer",
@@ -1024,6 +1025,38 @@
       "consumers": ["web-developer", "creative-director", "copywriter"],
       "reviewers": ["quality-reviewer", "cro-specialist"],
       "signOff": "creative-director"
+    },
+    {
+      "id": "council-record",
+      "name": "Concept council: members, notes, drafts, the five, timing",
+      "stage": "production",
+      "inProduct": true,
+      "producer": "creative-director",
+      "consumers": [
+        "generation-specialist",
+        "marketing-strategist",
+        "quality-reviewer"
+      ],
+      "reviewers": [
+        "quality-reviewer"
+      ],
+      "signOff": "operations-manager"
+    },
+    {
+      "id": "website-motion-choice",
+      "name": "Website motion choice: static, 3D or animated",
+      "stage": "production",
+      "inProduct": true,
+      "producer": "account-manager",
+      "consumers": [
+        "web-developer",
+        "creative-director",
+        "graphic-designer"
+      ],
+      "reviewers": [
+        "creative-director"
+      ],
+      "signOff": "operations-manager"
     },
     {
       "id": "website-motion",

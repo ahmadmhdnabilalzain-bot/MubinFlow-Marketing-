@@ -7,6 +7,7 @@
     {"heading": "References", "key": "references"},
     {"heading": "Ranking", "key": "ranking"},
     {"heading": "Choice", "key": "choice"},
+    {"heading": "Shortlist", "key": "shortlist"},
     {"heading": "Client pick", "key": "clientPick"},
     {"heading": "Retired looks", "key": "retired"}
   ],
@@ -43,16 +44,7 @@
         "type": "object",
         "properties": {
           "winner": {"$ref": "#/$defs/__schema22"},
-          "heroCheck": {
-            "type": "object",
-            "properties": {
-              "file": {"type": "string", "minLength": 1, "maxLength": 200},
-              "passed": {"type": "boolean"},
-              "note": {"type": "string", "minLength": 1, "maxLength": 300}
-            },
-            "required": ["file", "passed", "note"],
-            "additionalProperties": false
-          },
+          "heroCheck": {"$ref": "#/$defs/__schema30"},
           "why": {"type": "string", "minLength": 1, "maxLength": 600},
           "approvedBy": {"type": "string", "const": "creative-director"},
           "date": {"$ref": "#/$defs/__schema2"}
@@ -60,10 +52,17 @@
         "required": ["winner", "heroCheck", "why", "approvedBy", "date"],
         "additionalProperties": false
       },
+      "shortlist": {
+        "minItems": 1,
+        "maxItems": 5,
+        "type": "array",
+        "items": {"$ref": "#/$defs/__schema22"}
+      },
       "clientPick": {
         "type": "object",
         "properties": {
           "pick": {"$ref": "#/$defs/__schema22"},
+          "heroCheck": {"$ref": "#/$defs/__schema30"},
           "order": {
             "minItems": 5,
             "maxItems": 5,
@@ -87,7 +86,7 @@
             "type": "object",
             "properties": {
               "name": {"type": "string", "minLength": 1, "maxLength": 80},
-              "role": {"type": "string", "const": "client"}
+              "role": {"type": "string", "enum": ["client", "owner"]}
             },
             "required": ["name", "role"],
             "additionalProperties": false
@@ -102,7 +101,7 @@
           {
             "minItems": 1,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema30"}
+            "items": {"$ref": "#/$defs/__schema31"}
           },
           {
             "type": "object",
@@ -408,6 +407,8 @@
           "website-concept-pictures",
           "website-visuals",
           "website-design",
+          "council-record",
+          "website-motion-choice",
           "website-motion",
           "website-build",
           "website-launch",
@@ -699,6 +700,16 @@
         "additionalProperties": false
       },
       "__schema30": {
+        "type": "object",
+        "properties": {
+          "file": {"type": "string", "minLength": 1, "maxLength": 200},
+          "passed": {"type": "boolean"},
+          "note": {"type": "string", "minLength": 1, "maxLength": 300}
+        },
+        "required": ["file", "passed", "note"],
+        "additionalProperties": false
+      },
+      "__schema31": {
         "type": "object",
         "properties": {
           "look": {"type": "string", "minLength": 1, "maxLength": 200},

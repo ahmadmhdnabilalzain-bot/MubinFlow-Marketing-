@@ -50,14 +50,22 @@ test('every website artifact names a producer and a sign-off', () => {
 
 test('the steps force the order: each needs the one before', () => {
   const needs = (id) => life[id].needs.map((n) => n.artifact);
-  assert.ok(needs('website-concept').includes('website-brief'));
+  assert.deepEqual(needs('website-concept'),
+    ['client-brief', 'council-record']);
+  assert.deepEqual(life['website-concept'].cites.map((n) => n.artifact),
+    ['marketing-strategy', 'brand-guidelines', 'website-brief']);
+  assert.ok(needs('website-concept-pictures').includes('website-concept'));
   assert.ok(needs('website-copy').includes('website-concept'));
   assert.ok(needs('website-concept-pictures').includes('website-concept'));
   assert.ok(needs('website-visuals').includes('website-concept-pictures'));
   assert.ok(needs('website-design').includes('website-visuals'));
   assert.ok(needs('website-design').includes('website-copy'));
   assert.ok(needs('website-motion').includes('website-design'));
-  assert.ok(needs('website-build').includes('website-motion'));
+  assert.ok(needs('website-build').includes('website-motion-choice'));
+  assert.ok(!needs('website-build').includes('website-motion'));
+  assert.equal(life['website-build'].needsPaid, true);
+  assert.ok(needs('website-motion').includes('website-motion-choice'));
+  assert.equal(life['website-motion'].onlyWhen.whenId, 'motion-is-moving');
   assert.ok(needs('website-build').includes('website-copy'));
   assert.ok(needs('website-build').includes('website-visuals'));
   assert.ok(needs('website-launch').includes('website-build'));
@@ -209,7 +217,8 @@ test('no set before a chosen concept picture', () => {
 test('no motion before an approved set', () => {
   const needs = life['website-motion'].needs.map((n) => n.artifact);
   assert.deepEqual(startProblems('website-motion', [], needs),
-    ['website-motion: website-design is not signed off']);
+    ['website-motion: website-design is not signed off',
+      'website-motion: website-motion-choice is not signed off']);
 });
 
 test('no approval by anyone but the creative director', () => {
@@ -242,12 +251,14 @@ const CITED_ALL = ['marketing-strategy', 'brand-guidelines', 'website-brief',
   'product-screen-inventory'].map((source) => ({ source }));
 
 test('the flow tool refuses a step out of sequence', () => {
-  const order = { signed: CHAIN };
+  const order = { signed: [...CHAIN, 'brand-guidelines'] };
   const set = { artifact: 'website-visuals', role: 'generation-specialist',
     kind: 'make' };
   assert.deepEqual(refusals(order, set, undefined,
     ['website-concept-pictures', 'brand-guidelines']),
-  ['website-visuals: website-concept-pictures is not signed off']);
+  ['website-visuals: website-concept-pictures is not signed off',
+    'website-visuals: no pick is recorded; the pick chooses the design '
+    + 'every later step builds']);
   const sign = { ...DONE, artifact: 'website-concept-pictures' };
   const doc = { body: { concepts: concepts(5), ...body() } };
   const ok = { signed: FULL };
@@ -282,10 +293,12 @@ test('no concept and no picture without the signed chain, ours too', () => {
   }
   const rec = { artifact: 'website-concept', role: 'creative-director',
     kind: 'make' };
-  const bad = refusals({ signed: CHAIN.slice(0, 5) }, rec, undefined, [],
+  const bad = refusals({ signed: CHAIN.slice(0, 1) }, rec, undefined, [],
     'creative-director');
   assert.deepEqual(bad, ['website-concept: the signed chain lacks '
-    + 'website-brief']);
+    + 'council-record']);
+  assert.deepEqual(chainProblems('website-concept', CHAIN, 'upgrade'),
+    ['website-concept: the signed chain lacks assessment-website']);
 });
 
 const W = ['amber', 'birch', 'cedar', 'dune', 'ember', 'fjord', 'glade',
@@ -457,12 +470,16 @@ test('a client job shows no concept to the client', () => {
 });
 
 test('a client selection needs a client job and the five pictures', () => {
-  const pick = { pick: 'a', order: ['a', 'b', 'c', 'd', 'e'] };
+  const pick = { pick: 'a', order: ['a', 'b', 'c', 'd', 'e'],
+    by: { role: 'client' } };
   assert.deepEqual(pickProblems(pick, 'client', 5), []);
   assert.match(pickProblems(pick, 'client', 3)[0], /five pictures do not/);
-  assert.match(pickProblems(pick, 'agency-only', 5)[0], /only a client job/);
-  assert.match(pickProblems({ pick: 'b', order: ['a', 'b', 'c', 'd', 'e'] },
-    'client', 5)[0], /pick first/);
+  assert.match(pickProblems(pick, 'agency-only', 5)[0],
+    /owner picks/);
+  assert.match(pickProblems({ ...pick, pick: 'b' }, 'client', 5)[0],
+    /pick first/);
+  assert.match(pickProblems(pick, 'client', 5, ['b', 'c'])[0],
+    /not on the creative director/);
 });
 
 test('the owner may give the go on concepts, never approve pictures', () => {

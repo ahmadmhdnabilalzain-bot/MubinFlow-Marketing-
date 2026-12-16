@@ -123,6 +123,16 @@ import {
   MarketingWebsiteMotion,
 } from "./marketing-art-website-motion";
 import {
+  MARKETING_WEBSITE_MOTION_CHOICE_HEADER,
+  MARKETING_WEBSITE_MOTION_CHOICE_SECTIONS,
+  MarketingWebsiteMotionChoice,
+} from "./marketing-art-website-motion-choice";
+import {
+  MARKETING_COUNCIL_RECORD_HEADER,
+  MARKETING_COUNCIL_RECORD_SECTIONS,
+  MarketingCouncilRecord,
+} from "./marketing-art-council-record";
+import {
   MARKETING_WEBSITE_VISUALS_HEADER,
   MARKETING_WEBSITE_VISUALS_SECTIONS,
   MarketingWebsiteVisuals,
@@ -248,5 +258,15 @@ export const MARKETING_STAGE_PRODUCTION = {
     schema: MarketingWebsiteMotion,
     sections: MARKETING_WEBSITE_MOTION_SECTIONS,
     header: MARKETING_WEBSITE_MOTION_HEADER,
+  },
+  "website-motion-choice": {
+    schema: MarketingWebsiteMotionChoice,
+    sections: MARKETING_WEBSITE_MOTION_CHOICE_SECTIONS,
+    header: MARKETING_WEBSITE_MOTION_CHOICE_HEADER,
+  },
+  "council-record": {
+    schema: MarketingCouncilRecord,
+    sections: MARKETING_COUNCIL_RECORD_SECTIONS,
+    header: MARKETING_COUNCIL_RECORD_HEADER,
   },
 } as const satisfies Partial<Record<MarketingArtifactId, MarketingEntry>>;

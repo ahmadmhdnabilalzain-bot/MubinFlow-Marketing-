@@ -1,0 +1,144 @@
+# A. the client case (an upgrade of an existing site)
+
+order opened: /tmp/order-wiring-CGqTYl/order.json
+
+## A1 the concept with no council record
+REFUSED website-concept: council-record is not signed off
+REFUSED website-concept: assessment-website is not signed off
+REFUSED website-concept: the signed chain lacks council-record
+REFUSED website-concept: the signed chain lacks assessment-website
+
+## A2 the council record before the website study is signed
+REFUSED council-record: assessment-website is not signed off
+
+order opened: /tmp/order-wiring-CGqTYl/order.json
+
+## A3 a council on one vendor that ran 410 seconds
+REFUSED council: the members sit on one vendor
+REFUSED council: 410s is not within 300s
+
+## A4 the council record, three members, two vendors, 96 seconds
+RECORDED council-record sign-off by creative-director
+
+## A5 the concept, from the intake, the study and the council
+RECORDED website-concept sign-off by creative-director
+
+## A6 the pictures, shortlisted by the creative director
+RECORDED website-concept-pictures sign-off by creative-director
+
+## A7 the owner picks on a client job
+REFUSED pick: on a client job the client picks
+
+## A8 a picture the director did not let through
+REFUSED pick: it is not on the creative director's shortlist
+
+## A9 pictures built before any pick
+REFUSED website-visuals: no pick is recorded; the pick chooses the design every later step builds
+
+## A10 the motion chosen before the pick
+REFUSED motion: the pick comes before the choice of motion
+
+## A11 the client picks past the director's winner
+RECORDED the client's pick cup-layers
+
+## A12 the visuals built on the winner, not the pick
+REFUSED website-visuals: it builds drum-glow, the pick is cup-layers
+
+## A13 the visuals built on the pick, signed
+RECORDED website-visuals sign-off by creative-director
+
+## A14 the owner chooses the motion on a client job
+REFUSED motion: on a client job the client chooses
+
+## A15 a motion that is not offered
+REFUSED motion: "parallax" is not static, 3d or animated
+
+## A16 the client chooses static
+RECORDED the motion choice static by client
+
+## A17 motion made for a static site
+REFUSED website-motion: website-design is not signed off
+REFUSED website-motion: skipped by rule, made only when the client chose 3D or animated
+
+## A18 the client changes to animated
+RECORDED the motion choice animated by client
+
+## A19 the build before the order is paid
+REFUSED website-build: website-design is not signed off
+REFUSED website-build: website-motion is not signed off
+REFUSED website-build: the order is not paid; the build waits for payment
+
+## A20 paid, but the design and the motion are not signed
+REFUSED website-build: website-design is not signed off
+REFUSED website-build: website-motion is not signed off
+
+## A21 the design, signed
+RECORDED website-design sign-off by creative-director
+
+## A22 paid, the motion not signed (animated)
+REFUSED website-build: website-motion is not signed off
+
+## A23 the motion, signed
+RECORDED website-motion sign-off by creative-director
+
+## A24 paid, everything signed: the build starts
+RECORDED website-build make by web-developer
+
+# B. the client case, a new site (no website study)
+
+order opened: /tmp/order-wiring-CGqTYl/order.json
+
+## B1 the council record
+RECORDED council-record sign-off by creative-director
+
+## B2 the concept leaves out the brand and the brief it could cite
+REFUSED website-concept: it does not cite brand-guidelines
+REFUSED website-concept: it does not cite website-brief
+
+## B3 the concept cites what is signed (brand, brief)
+RECORDED website-concept sign-off by creative-director
+
+order opened: /tmp/order-wiring-CGqTYl/order.json
+
+## B4 intake and council only: strategy and brand are not required
+RECORDED council-record sign-off by creative-director
+
+## B5 the concept with nothing to cite
+RECORDED website-concept sign-off by creative-director
+
+# C. our own site: the owner picks; stand-in, no payment
+
+order opened: /tmp/order-wiring-CGqTYl/order.json
+
+## C1 the council record
+RECORDED council-record sign-off by creative-director
+
+## C2 the concept, with the owner's go on the five
+RECORDED website-concept sign-off by creative-director
+
+## C3 the pictures
+RECORDED website-concept-pictures sign-off by creative-director
+
+## C4 the client picks on our own site
+REFUSED pick: on our own site the owner picks
+
+## C5 the owner picks
+RECORDED the owner's pick drum-glow
+
+## C6 the owner chooses static
+RECORDED the motion choice static by owner
+
+## C7 the visuals on the owner's pick, signed
+RECORDED website-visuals sign-off by creative-director
+
+## C8 the design
+RECORDED website-design sign-off by creative-director
+
+## C9 our own build, unpaid: the stand-in is recorded
+RECORDED website-build make by web-developer
+
+order opened: /tmp/order-wiring-CGqTYl/order.json
+
+## C10 our own site with no stand-in recorded, unpaid
+REFUSED website-build: the order is not paid; the build waits for payment
+

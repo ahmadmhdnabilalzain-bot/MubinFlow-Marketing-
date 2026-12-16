@@ -26,11 +26,19 @@
       "needs": [
         { "artifact": "website-copy", "status": "signed-off" },
         { "artifact": "website-visuals", "status": "signed-off" },
-        { "artifact": "website-motion", "status": "signed-off" },
+        { "artifact": "website-design", "status": "signed-off" },
         { "artifact": "measurement-plan", "status": "signed-off" },
         { "artifact": "website-brief", "status": "signed-off",
+          "clientApproved": true },
+        { "artifact": "website-motion-choice", "status": "signed-off",
           "clientApproved": true }
       ],
+      "needsWhen": [
+        { "artifact": "website-motion", "status": "signed-off",
+          "when": "the client chose 3D or animated",
+          "whenId": "motion-is-moving", "holdsWhen": "client" }
+      ],
+      "needsPaid": true,
       "cadence": "once",
       "clientApproval": "none",
       "release": false,

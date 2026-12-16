@@ -115,6 +115,10 @@ const Facts = z.object({
     why: z.enum(["out-of-stock", "not-on-record"]) })).optional(),
   /** A source can read public accounts now for this client. */
   sourceReady: z.boolean().optional(),
+  /** The order is paid (LEDGER 4lo): the build waits for it. */
+  paid: z.boolean().optional(),
+  /** The job is our own site, recorded as such: payment is exempt. */
+  ownSite: z.boolean().optional(),
 });
 
 /** What holds for the client now: the period, the level and, at 0, why
@@ -189,7 +193,9 @@ function paidBarred(id: MarketingArtifactId, f: F): boolean {
 function options(f: F, week: string | null, over: Partial<Options> = {}):
   Options {
   return { scope: f.scope, period: f.period, conditions: f.conditions,
-    ...(week === null ? {} : { week }), ...over };
+    ...(week === null ? {} : { week }),
+    ...(f.paid === undefined ? {} : { paid: f.paid }),
+    ...(f.ownSite === undefined ? {} : { ownSite: f.ownSite }), ...over };
 }
 
 /** The version this artifact may start now, or null. */

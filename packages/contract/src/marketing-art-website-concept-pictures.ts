@@ -91,13 +91,23 @@ const Retired = z.strictObject({
  * reason (LEDGER 4ld). A turned-down picture feeds the lessons. */
 const ClientPick = z.strictObject({
   pick: MarketingStepId,
+  /** The hero judgement of the picked design, asked when the pick is
+   * not the creative director's own winner (the pick is what is built). */
+  heroCheck: HeroCheck.optional(),
   order: z.array(MarketingStepId).length(MARKETING_CONCEPT_COUNT),
   turnedDown: z.array(z.strictObject({ concept: MarketingStepId,
     why: marketingProse(300) })),
   comments: marketingProse(600),
-  by: z.strictObject({ name: text(1, 80), role: z.literal("client") }),
+  by: z.strictObject({ name: text(1, 80),
+    role: z.enum(["client", "owner"]) }),
   date: IsoDate,
 });
+
+/** The creative director's shortlist (LEDGER 4lo): the pictures that
+ * reach the client, all passed as premium. It gates what is shown; the
+ * pick, not the director's winner, is what every later step builds. */
+const Shortlist = z.array(MarketingStepId).min(1)
+  .max(MARKETING_CONCEPT_COUNT);
 
 /** The body of the concept pictures, one key per template section. */
 export const MarketingWebsiteConceptPicturesBody = z.strictObject({
@@ -107,6 +117,7 @@ export const MarketingWebsiteConceptPicturesBody = z.strictObject({
   references: marketingTable(Reference, { min: 1 }),
   ranking: marketingTable(Rank, { min: 1 }),
   choice: Choice,
+  shortlist: Shortlist.optional(),
   clientPick: ClientPick.optional(),
   retired: marketingOrNotApplicable(marketingTable(Retired, { min: 1 })),
 });
@@ -182,6 +193,19 @@ function checkRanking(b: Body, ctx: Ctx) {
   }
 }
 
+function checkShortlist(b: Body, list: string[], pick: string, ctx: Ctx) {
+  list.forEach((id, i) => {
+    const bar = b.ranking.find((r) => r.concept === id)?.bar;
+    if (bar !== "premium") {
+      fail(ctx, ["shortlist", i], "only a premium picture is shortlisted");
+    }
+  });
+  if (!list.includes(pick)) {
+    fail(ctx, ["clientPick", "pick"], "the pick is on the shortlist the "
+      + "creative director let through");
+  }
+}
+
 function checkClientPick(b: Body, ctx: Ctx) {
   const p = b.clientPick;
   if (!p) return;
@@ -199,12 +223,29 @@ function checkClientPick(b: Body, ctx: Ctx) {
     fail(ctx, ["clientPick", "pick"], "the client picks among pictures "
       + "the creative director passed as premium");
   }
+  if (b.shortlist) {
+    checkShortlist(b, b.shortlist, p.pick, ctx);
+  }
+  if (p.pick !== b.choice.winner && p.heroCheck?.passed !== true) {
+    fail(ctx, ["clientPick", "heroCheck"], "a pick other than the "
+      + "director's winner passes the sector file's hero judgement too");
+  }
   p.turnedDown.forEach((t, i) => {
     if (t.concept === p.pick || !have.includes(t.concept)) {
       fail(ctx, ["clientPick", "turnedDown", i, "concept"],
         "a turned-down picture is one of the five and not the pick");
     }
   });
+}
+
+/** The design every later step builds (LEDGER 4lo): on a client job the
+ * client's pick, on our own site the owner's; the creative director's
+ * winner is a recommendation, never the build. Null until it is made. */
+export function marketingChosenDesign(b: MarketingWebsiteConceptPicturesBody,
+  job: "client" | "agency-only"): string | null {
+  const p = b.clientPick;
+  const want = job === "client" ? "client" : "owner";
+  return p !== undefined && p.by.role === want ? p.pick : null;
 }
 
 /** The whole concept pictures: frame and body. */
@@ -236,6 +277,7 @@ export const MARKETING_WEBSITE_CONCEPT_PICTURES_SECTIONS = {
   "References": "references",
   "Ranking": "ranking",
   "Choice": "choice",
+  "Shortlist": "shortlist",
   "Client pick": "clientPick",
   "Retired looks": "retired",
 } as const;

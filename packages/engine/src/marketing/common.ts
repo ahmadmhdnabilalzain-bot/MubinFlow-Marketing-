@@ -32,6 +32,15 @@ export type MarketingLifecycleRow = {
   needs: readonly MarketingNeed[];
   needsV2?: readonly MarketingNeed[];
   needsWhen?: readonly MarketingNeed[];
+  /** Inputs cited when they exist and never required (LEDGER 4lm). */
+  cites?: readonly MarketingNeed[];
+  /** The document is made only where this condition holds; else it is
+   * skipped by rule (the static website has no motion). */
+  onlyWhen?: { when: string; whenId: string;
+    holdsWhen: string | readonly string[] };
+  /** The order is paid before the document starts (LEDGER 4lo); a
+   * job recorded as our own site is exempt. */
+  needsPaid?: true;
   /** Brief fields the document needs known before it may start. */
   needsFields?: readonly string[];
   clientApproval: "always" | "none" | "unless-standing";

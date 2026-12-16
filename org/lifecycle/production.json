@@ -35,16 +35,39 @@
     "disclosure-record",
     "logo-routes",
     "business-kit",
+    "council-record",
     "website-concept",
     "website-concept-pictures",
+    "website-motion-choice",
     "website-copy",
     "website-visuals",
     "website-design",
     "website-motion"
   ],
   "artifacts": {
+    "council-record": {
+      "needs": [{ "artifact": "client-brief", "status": "signed-off" }],
+      "needsWhen": [
+        { "artifact": "assessment-website", "status": "signed-off",
+          "when": "the job upgrades an existing website",
+          "whenId": "site-is-upgrade", "holdsWhen": "client" }
+      ],
+      "cadence": "once",
+      "clientApproval": "none",
+      "release": false,
+      "feeds": ["website-concept"]
+    },
     "website-concept": {
       "needs": [
+        { "artifact": "client-brief", "status": "signed-off" },
+        { "artifact": "council-record", "status": "signed-off" }
+      ],
+      "needsWhen": [
+        { "artifact": "assessment-website", "status": "signed-off",
+          "when": "the job upgrades an existing website",
+          "whenId": "site-is-upgrade", "holdsWhen": "client" }
+      ],
+      "cites": [
         { "artifact": "marketing-strategy", "status": "signed-off" },
         { "artifact": "brand-guidelines", "status": "signed-off" },
         { "artifact": "website-brief", "status": "signed-off" }
@@ -63,7 +86,17 @@
       "cadence": "once",
       "clientApproval": "none",
       "release": false,
-      "feeds": ["website-visuals"]
+      "feeds": ["website-motion-choice", "website-visuals"]
+    },
+    "website-motion-choice": {
+      "needs": [
+        { "artifact": "website-concept-pictures", "status": "signed-off" }
+      ],
+      "cadence": "once",
+      "clientApproval": "always",
+      "release": true,
+      "releasedBy": "person",
+      "feeds": ["website-motion", "website-build"]
     },
     "website-copy": {
       "needs": [
@@ -94,12 +127,18 @@
       "cadence": "once",
       "clientApproval": "none",
       "release": false,
-      "feeds": ["website-motion"]
+      "feeds": ["website-motion", "website-build"]
     },
     "website-motion": {
       "needs": [
-        { "artifact": "website-design", "status": "signed-off" }
+        { "artifact": "website-design", "status": "signed-off" },
+        { "artifact": "website-motion-choice", "status": "signed-off",
+          "clientApproved": true }
       ],
+      "onlyWhen": {
+        "when": "the client chose 3D or animated",
+        "whenId": "motion-is-moving", "holdsWhen": "client"
+      },
       "cadence": "once",
       "clientApproval": "none",
       "release": false,

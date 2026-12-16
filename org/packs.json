@@ -24,7 +24,8 @@
         "work-request",
         "change-order",
         "agency-recommendation",
-        "website-brief"
+        "website-brief",
+        "website-motion-choice"
       ]
     },
     "client-onboarding": {
@@ -95,7 +96,8 @@
         "creative-direction",
         "creative-brief",
         "review-decision",
-        "website-concept"
+        "website-concept",
+        "council-record"
       ]
     },
     "copywriter": {

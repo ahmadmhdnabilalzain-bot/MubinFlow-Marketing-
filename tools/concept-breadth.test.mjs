@@ -126,12 +126,14 @@ test('the concept picture is the whole landing page, not a hero', () => {
 const top = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..');
 const json = (f) => JSON.parse(fs.readFileSync(path.join(top, f), 'utf8'));
-test('the lifecycle: the concept needs strategy and brand, not direction',
+test('the lifecycle: the concept needs intake and council, not direction',
   () => {
     const life = loadLifecycle(top, json('org/org.json')).data.artifacts;
     const needs = life['website-concept'].needs.map((n) => n.artifact);
-    assert.deepEqual(needs.sort(), ['brand-guidelines', 'marketing-strategy',
-      'website-brief']);
+    assert.deepEqual(needs.sort(), ['client-brief', 'council-record']);
+    const cites = life['website-concept'].cites.map((n) => n.artifact);
+    assert.deepEqual(cites.sort(), ['brand-guidelines',
+      'marketing-strategy', 'website-brief']);
     const site = json('org/services.json').services
       .find((x) => x.id === 'website');
     assert.ok(!site.artifacts.includes('creative-direction'));
@@ -147,6 +149,7 @@ test('the concept is written from strategy and brand, no direction', () => {
   assert.ok(!CITED.includes('creative-direction'));
   for (const k of ['marketing-strategy', 'brand-guidelines', 'website-brief',
     'product-screen-inventory']) assert.ok(CITED.includes(k), k);
+  assert.deepEqual(CHAIN, ['client-brief', 'council-record']);
 });
 
 // --- the taste review (LEDGER 4kc) on the concept step ---
