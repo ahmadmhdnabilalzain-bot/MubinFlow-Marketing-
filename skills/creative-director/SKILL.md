@@ -126,8 +126,8 @@ Playbooks:
 - [Guidelines](playbooks/brand-guidelines.md): read to build an identity.
 - [Voice](playbooks/brand-voice-messaging.md): read to set tone and messages.
 - [Review](playbooks/review-decision.md): read to approve or decline;
-  two notes that disagree -> conflict log; "word limit", "at most N
-  words"; several pieces return at once.
+  two notes that disagree -> conflict log; "word limit"; several pieces
+  at once; pictures, films, sound: Gemini 4 Carbon judges (its section).
 - [Consistency](playbooks/consistency-governance.md): read to audit assets.
 - [Production](playbooks/production-direction.md): read to direct a shoot.
 - [Presentation](playbooks/client-presentation.md): read to present creative.
