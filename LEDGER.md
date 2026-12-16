@@ -6559,3 +6559,10 @@ The owner's words are in
   screen; the agent then checks the records and the live site and
   tells the client what is still wrong. The pictures are taken from
   our own provider accounts, never invented.
+- **Owner, later**: no general guide: each provider has its own
+  (Cloudflare, GoDaddy, Etisalat by e&, du, Tasjeel and the like).
+- **Decided by the lead**: one guide per provider, chosen by the
+  provider the client names (or the one discovery finds from the
+  domain's name servers); a provider with no guide yet gets one made
+  for it from that provider's own help pages, checked before it is
+  sent, and kept for the next client. No generic guide is sent.
