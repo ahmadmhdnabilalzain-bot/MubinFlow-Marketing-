@@ -24,14 +24,42 @@ will be found. The automated UX check report is the last section.
 - Build or theme version tested.
 - URLs tested: a list.
 - Not tested and why.
+- Reading record: device class, browser, network profile (name and
+  figures), cache state (cold or warm), third-party scripts active.
+- Each result cell uses one word: tested, partly tested, untested or
+  blocked (name the blocker). Emulated runs say so; a line not run on
+  the real engine is UNVERIFIED with its residual risk.
 
 ## Result
 - One of: pass, pass with accepted defects, fail.
 - Counts of blocker, major and minor defects.
+- Blocking issues: a list, or "none".
+- Known limitations: residual risk of each UNVERIFIED line.
+
+### Build and code
+- Build, type check, lint, unit and integration tests: command, result
+  and log link for each; "Not applicable:" and why where no repository
+  was supplied.
+- Dependency review: packages added since the last release, each with
+  its reason.
+- Input boundaries: forms and parameters checked with empty, long,
+  Arabic and markup input.
 
 ## Devices and browsers
 - Markdown table, columns Device, Browser, Width (px), Result,
   Evidence (a file or link).
+
+### Components and states
+- Markdown table, columns Component, Keyboard, Touch, Empty or loading
+  or error or success, Evidence. Rows: nav, dropdowns and mega menus,
+  mobile menu, search, filters, sorting, pagination, tabs, accordions,
+  dialogs and drawers, video controls, download links, sign-in and
+  booking states.
+
+### Console and network
+- Console errors: a count, first load and after interaction.
+- Failed or blocked requests: a count and the addresses.
+- Third-party calls outside the script register: a count.
 
 ## Links and buttons
 - Crawl summary: links checked, broken found.
@@ -72,6 +100,7 @@ will be found. The automated UX check report is the last section.
 - Description: a result.
 - Canonical, robots, hreflang, schema, redirects, sitemap: each a
   result.
+- Social preview: image address and text, each a result.
 
 ## Security and privacy
 - HTTPS and mixed content; headers; cookies after reject; scripts
@@ -89,9 +118,13 @@ will be found. The automated UX check report is the last section.
 - Tested where: staging or live.
 
 ## Defects
-| Id | Severity | Where | Evidence | Owner | Status |
-|----|----------|-------|----------|-------|--------|
-| D1 | blocker, major or minor | page | file or link | agent id | open |
+Columns: Id, Severity (blocker, major or minor), Where (page), Evidence
+(file or link), Reproduction (steps, width, language), Fix (the
+change), Retest (date and result), Owner (agent id), Status.
+
+| Id | Sev | Where | Evidence | Steps | Fix | Retest | Owner | Status |
+|----|-----|-------|----------|-------|-----|--------|-------|--------|
+| D1 | major | /page | link | 1. 2. | - | - | id | open |
 
 ## Automated UX checks
 - Latest run date (YYYY-MM-DD) and the report in the format of the

@@ -29,8 +29,14 @@ you, attached to the `landing-page-build`.
    7. Backups and restore: where, how often, the restore steps.
    8. Updates: who does them and when.
    9. Tracking: events, where to see them, how to test.
-   10. Known limits and open items.
+   10. Known limits and open items: what was tested, partly tested,
+       untested or blocked, and each UNVERIFIED line with its
+       residual risk (from the `qa-report`).
    11. Support: how to ask for help and the expected reply time.
+   12. Lessons: one line per review round or incident (what failed,
+       cause, what changed), read before the next build for this
+       client ([lessons register](
+       ../library/craft/review-loop.md)).
 3. **Test the notes** by following them yourself on staging from
    the top. Done when every step works as written.
 4. **Hand over** in a call or message; confirm the client has the

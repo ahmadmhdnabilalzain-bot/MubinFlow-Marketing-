@@ -11,15 +11,28 @@ below) beside the `landing-page-build` or the site's hand-over notes
 ([hand-over](../../playbooks/handover-notes.md)), plus a `qa-report`
 ([QA](../../playbooks/pre-launch-qa.md)).
 
-Map: choose the stack from step 2; model data and edges from step 3;
-build from step 5; the gate from "Quality gate"; the note from
-"Engineering note".
+Map: take over a build in step 0; choose the stack from step 2;
+model data and edges from step 3; build from step 5; the gate from
+"Quality gate"; the note from "Engineering note".
 
 ## Steps
 
+0. **Taking over an existing build** (if a repository is supplied).
+   Never overwrite a working app. Before any change: read the file
+   tree and any README; run `git status` and note the branch and
+   uncommitted work; read the package manifest, lock file and build
+   scripts; list the pages, components and APIs; run the existing
+   build and tests and keep the output as the baseline; capture
+   screenshots at three widths; write the defect list; take a restore
+   point. Done when baseline output, stills and defects are saved
+   and nothing destructive has run. No repository (a sandbox or a
+   client site only): use [assess a client site](
+   ../../playbooks/assess-client-site.md) and say what could not be read.
 1. **Read the brief for risk, not features.** List every place money,
    personal data, a third party or an Arabic variant is involved. Done
    when each has a line in a risk list (what breaks, who is hurt).
+   Note personalisation and per-visitor content: they rule out a
+   fully cached or static page.
 2. **Choose the stack.** Start from the smallest option that meets the brief:
    platform and theme first ([build choice](../../frameworks/build-choice.md));
    then a static or island framework ([Astro and Svelte](astro-and-svelte.md));
@@ -41,12 +54,15 @@ build from step 5; the gate from "Quality gate"; the note from
    clone builds with two commands.
 5. **Build the hero path first**, then the money path, then the rest. Render and
    look at each at the [eight widths](../../playbooks/eight-widths.md). Done
-   when the money path works end to end in a sandbox.
+   when the money path works end to end in a sandbox. After each stage
+   (not once at the end): type check, lint, tests, look at three
+   widths, read console and network, save stills.
 6. **Add tests where the risk is**
    ([testing and CI](testing-and-ci.md)):
    unit tests for maths and validators, one end-to-end test per money
    path, the webhook check script on a captured delivery. Done when CI
-   is green on a clean branch.
+   is green on a clean branch. Run the lint and type check after each
+   stage too; a failure is fixed before the next stage starts.
 7. **Secure it.** Sign-in rules ([auth](auth.md)), row-level security with a
    cross-user test, secrets in a store, `dist/` grep for secret values,
    [security basics](../../frameworks/security-basics.md). Done when a list of
@@ -80,7 +96,9 @@ build from step 5; the gate from "Quality gate"; the note from
 
 ## Engineering note (format)
 
-- Stack and reason, near alternatives and why not.
+- Context and requirements the stack answers.
+- Stack and reason, near alternatives and why not, trade-offs.
+- Revisit when: what would make us change the stack.
 - Data: types or tables, retention, who can read what.
 - Edges: each call, timeout, retry, signature, key.
 - Secrets: where they live, who rotates them.
@@ -89,6 +107,13 @@ build from step 5; the gate from "Quality gate"; the note from
 - Rollback: steps and measured time.
 - Monitoring: what alerts and who is told.
 - Open risks and what the client must decide.
+
+## Component rules
+
+One responsibility per component; explicit props; no hidden coupling
+through globals or shared state; abstract only when behaviour and
+meaning are shared by at least two uses; each testable alone.
+[judgment]
 
 ## Quality gate
 

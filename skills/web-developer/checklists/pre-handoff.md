@@ -7,6 +7,11 @@ passes or fails on evidence; link the evidence in the `qa-report`.
 - [ ] Spec, copy and design versions are named in the build file.
 - [ ] Every gap found was answered by its owner; none filled by you.
 - [ ] Claims, prices and regulated wording equal the approved text.
+- [ ] Goal, audience, main action and pages in scope are written; each
+      assumption is marked as an assumption, each fact as a fact.
+- [ ] Strategy, creative, experience, motion, engineering and
+      operations each show evidence; one failing dimension holds the
+      hand-off. [judgment]
 
 ## Build
 - [ ] One `h1`; headings in order; landmarks present.
@@ -22,6 +27,8 @@ passes or fails on evidence; link the evidence in the `qa-report`.
 - [ ] Images have dimensions, alt text (or empty for decoration) and
       responsive sources; the LCP image is not lazy loaded.
 - [ ] Fonts are WOFF2, subset, with `font-display` set.
+- [ ] No console error and no failed request on first load and after
+      each interaction; counts in the `qa-report`.
 
 ## Performance
 - [ ] Budget written in the build file; every line within budget or
@@ -58,6 +65,7 @@ passes or fails on evidence; link the evidence in the `qa-report`.
 ## Search basics
 - [ ] Title, description, canonical, robots as specified.
 - [ ] hreflang pairs reciprocal; sitemap and redirects tested.
+- [ ] Open Graph image and text set; schema valid where used. [S45800]
 
 ## Security
 - [ ] HTTPS only, no mixed content; headers as agreed.
@@ -114,6 +122,15 @@ risk written in the `qa-report`. Never name a person as an owner.
 - [ ] Any paid output not used is recorded as waste with its cause.
 - [ ] The quality reviewer scored the work against the brief; weak
       work was fixed before it reached the client.
+
+## Final creative review
+Before release, against [design review](design-review.md): designed
+for this business, no template residue, first impression holds,
+rhythm varies, copy is specific, phone equals desktop, the whole site
+is polished and not only the home page. Without a premium loop, the
+quality reviewer names at most five highest-impact defects; fix them,
+re-run the checks, compare with the earlier stills, add one lesson
+line to the build notes. [judgment]
 
 ## Release
 - [ ] Restore point taken; rollback steps and time written.

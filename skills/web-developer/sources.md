@@ -8221,3 +8221,12 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - retrieved: 2026-12-15
 - tier: P
 - supports: OFL 1.1; described as a Persian and Arabic font; wght 100 to 900
+## S45800
+- title: The Open Graph protocol
+- publisher: ogp.me
+- url: https://ogp.me/
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: required properties og:title, og:type, og:image, og:url as
+  meta tags in the page head

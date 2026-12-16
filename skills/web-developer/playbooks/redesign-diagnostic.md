@@ -36,7 +36,13 @@ fresh build. [judgment]
    fix: add tracking, add an editor role, rewrite the form, fix the
    speed budget ([performance budget](../frameworks/performance-budget.md)).
    Done when each fix carries a cost and a week count.
-4. **Inventory the assets before touching anything.** Pages, most
+4. **Baseline the existing build before touching anything.** If a
+   repository is supplied, follow step 0 of [engineering build](
+   ../library/f4/engineering-build-to-handoff.md): `git status`, run
+   the existing tests, capture the pages at three widths, list the
+   defects. Test after each later stage. Never overwrite a working
+   site; take a restore point first. Done when the baseline is saved.
+   Then: **inventory the assets.** Pages, most
    visited pages, inbound links by page and source, which inner pages
    hold links, the strongest links, queries currently ranked, best
    queries, forms and tags. A rebuild by someone ignorant of search can
