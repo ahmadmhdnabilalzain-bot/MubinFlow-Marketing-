@@ -371,9 +371,9 @@
   ]},
   {"file":
    "qahwa-hadi-website-concept.md",
-   "hash":"31a386d134",
+   "hash":"8d616b68d1",
    "tags":[
-   "bean","client","concept","page","approved","arabic","order","drum"
+   "bean","order","page","client","concept","approved","arabic","hero"
   ],"sections":[
    [1,1,"Website concept (website-concept)"],
    [15,2,"The idea"],
@@ -381,14 +381,14 @@
    [30,2,"Sources read"],
    [38,2,"Lessons shown"],
    [43,2,"Landing concepts"],
-   [71,2,"Concept comments"],
-   [80,2,"Page map"],
-   [90,2,"Look and motion"],
-   [101,2,"Tone and Arabic"],
-   [109,2,"Visual and 3D direction"],
-   [119,2,"Concept review"],
-   [125,2,"Open items"],
-   [134,2,"Hand-off"]
+   [66,2,"Concept comments"],
+   [75,2,"Page map"],
+   [85,2,"Look and motion"],
+   [96,2,"Tone and Arabic"],
+   [104,2,"Visual and 3D direction"],
+   [114,2,"Concept review"],
+   [120,2,"Open items"],
+   [129,2,"Hand-off"]
   ]},
   {"file":
    "rimal-brand-guidelines.md",
@@ -1289,7 +1289,7 @@
   ]},
   {"file":
    "sector-technology.md",
-   "hash":"0df5394dd2",
+   "hash":"23a8a1e202",
    "tags":[
    "products","screen","real","shows","picture","read","tell","software"
   ],"sections":[
@@ -1298,9 +1298,9 @@
    [19,2,"How category leaders present the product"],
    [43,2,"The clichés: the stock look of \"AI\""],
    [72,2,"Judging a software hero"],
-   [98,2,"Where beauty is right"],
-   [107,2,"Failure modes"],
-   [115,2,"Choosing"]
+   [104,2,"Where beauty is right"],
+   [113,2,"Failure modes"],
+   [121,2,"Choosing"]
   ]},
   {"file":
    "short-form-loudness.md",
@@ -2445,21 +2445,21 @@
   ]},
   {"file":
    "website-concept-pictures.md",
-   "hash":"f2bab54d2c",
+   "hash":"3b95e54a02",
    "tags":[
-   "concept","five","picture","client","never","approved","loop","sees"
+   "concept","five","picture","client","never","approved","loop","chosen"
   ],"sections":[
    [1,1,"Playbook: the concept loop, the choice, then motion"],
    [5,2,"Trigger"],
    [15,2,"Inputs"],
-   [32,2,"Steps"],
-   [82,2,"Failure modes"]
+   [35,2,"Steps"],
+   [87,2,"Failure modes"]
   ]}
  ]},
  {"dir":"templates","files":[
   {"file":
    "brand-guidelines.md",
-   "hash":"6370a7ea81",
+   "hash":"d73482412d",
    "tags":[
    "rule","line","pairs","assets","client","version","yyyy-mm-dd",
    "arabic"
@@ -2477,10 +2477,10 @@
   ]},
   {"file":
    "creative-direction.md",
-   "hash":"a403c9329a",
+   "hash":"fd68bf598a",
    "tags":[
-   "yyyy-mm-dd","client","line","asset","metric","name","territory",
-   "approval"
+   "yyyy-mm-dd","client","line","name","asset","fixed","metric",
+   "territory"
   ],"sections":[
    [1,1,"Template: creative-direction"]
   ]},
@@ -2495,10 +2495,10 @@
   ]},
   {"file":
    "website-concept.md",
-   "hash":"9f32f42e1a",
+   "hash":"0128afad7e",
    "tags":[
-   "concept","five","approves","client","page","yyyy-mm-dd","idea",
-   "shown"
+   "concept","five","page","approves","yyyy-mm-dd","client","shown",
+   "idea"
   ],"sections":[
    [1,1,"Template: website-concept"]
   ]}

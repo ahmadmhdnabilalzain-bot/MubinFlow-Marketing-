@@ -638,7 +638,7 @@
   ]},
   {"file":
    "website-order.md",
-   "hash":"935e8b8187",
+   "hash":"15076d6205",
    "tags":[
    "approved","picture","concept","reads","steps","client","point",
    "record"
@@ -646,11 +646,11 @@
    [1,1,"The website order: who makes, who reviews, what done me…"],
    [7,2,"The rule that comes first"],
    [16,2,"The steps, in order"],
-   [105,2,"The order file (LEDGER 4kh)"],
-   [120,2,"The loop: back and forth until everyone agrees (LEDGER …"],
-   [154,2,"What \"done\" means"],
-   [165,2,"The record"],
-   [178,2,"Common mistakes"]
+   [112,2,"The order file (LEDGER 4kh)"],
+   [127,2,"The loop: back and forth until everyone agrees (LEDGER …"],
+   [161,2,"What \"done\" means"],
+   [172,2,"The record"],
+   [185,2,"Common mistakes"]
   ]}
  ]}
 ]}

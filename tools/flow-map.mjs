@@ -32,7 +32,8 @@ const text = (root, f) => (fs.existsSync(path.join(root, f))
 /** A gate: does its function exist, which code calls it, and which
  * tool (tools/*.mjs) runs that code. */
 export function gateInfo(root, g, files) {
-  const found = new RegExp(`export (async )?(function|const) ${g.fn}\\b`)
+  const found = new RegExp(`export (async )?(function|const) ${g.fn}\\b`
+    + `|export \\{[^}]*\\b${g.fn}\\b`)
     .test(text(root, g.file));
   const use = new RegExp(`\\b${g.fn}\\b`);
   const calls = new RegExp(`\\b${g.fn}\\(`, 'g');

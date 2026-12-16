@@ -279,9 +279,8 @@
           "signOff": "creative-director",
           "reviewers": [],
           "needs": [
-            "website-brief (signed-off)",
-            "brand-guidelines (signed-off)",
-            "creative-direction (signed-off)"
+            "client-brief (signed-off)",
+            "assessment-website (signed-off)"
           ],
           "clientApproval": "always",
           "release": true
@@ -320,6 +319,7 @@
           "fn": "conceptLoopProblems",
           "found": true,
           "calledBy": [
+            "tools/lib/concept-loop.mjs",
             "tools/visual-flow.mjs"
           ],
           "runners": [
