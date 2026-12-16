@@ -40,6 +40,11 @@ FAULTS = [
   "intake-chat-apply.ts", "  return early ? [", "  return false ? ["),
  ("a brand with no logo origin is accepted", "intake-chat-apply.ts",
   "if (!p.success || unsure) return", "if (unsure) return"),
+ ("an empty hint list is read as unknown, not no",
+  "intake-chat-study.ts", "  const weak = hints[0];", "  if (hints.length === 0) return { logoFound: \"unknown\" };\n  const weak = hints[0];"),
+ ("an og:image alone counts as a logo found",
+  "intake-chat-study.ts", "(MARKETING_STRONG_LOGO_HINTS as\n    readonly string[]).includes(h.hint));",
+  "(MARKETING_STRONG_LOGO_HINTS as\n    readonly string[]).includes(h.hint) || true);"),
  ("records before the client speaks are accepted", "intake-chat-apply.ts",
   "if (!spoke(st)) problems.push(", "if (false) problems.push("),
 ]

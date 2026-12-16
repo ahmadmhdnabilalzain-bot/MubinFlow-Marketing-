@@ -45,10 +45,13 @@ export const MarketingWebsiteStudy = z.discriminatedUnion("read", [
     homeTitle: marketingData(300, 0), homeWords: z.number().int().min(0),
     homeHeadings: z.array(marketingData(200)).max(12),
     linkedAccounts: z.number().int().min(0),
-    /** Whether the survey found a logo on the site. The survey's cheap
-     * read holds no picture, so today this is `unknown`; `no` needs
-     * the survey to look for one (LEDGER 4lx). */
+    /** Whether the survey found a logo on the site (LEDGER 4lx): `yes`
+     * on a strong hint (a logo in the header or navigation, or the
+     * site's icon), `no` when the viewer looked and found none,
+     * `unknown` when it did not look or had only an og:image. */
     logoFound: z.enum(["yes", "no", "unknown"]).default("unknown"),
+    /** The address of the logo found, the site copy for the brand. */
+    logoUrl: marketingData(400).optional(),
     findings: z.array(MarketingSiteFinding) }),
   z.strictObject({
     read: z.literal(false), address: marketingData(400), at: Timestamp,
