@@ -5863,3 +5863,20 @@ The owner's words are in
   far. Every producer and every reviewer on every step is given the
   order file before working, and the step record names the version
   they read. A step without it does not start.
+
+### 4ki. Every client and every job has its own folder (owner, 16 Dec)
+
+- **Owner**: every request or project needs "a folder where everything
+  gets there, all results or tests or reviews or ... the whole
+  history ... with a job ID", "linked ... with the sign up of the
+  account itself": a client signs up before anything proceeds, has
+  "his own folder that has subfolders for every job"; today a website,
+  tomorrow another service; "everything should be organized". The lead
+  designs how.
+- **Decided**: sign-up creates the client and its folder. Each request
+  opens a job with a readable number under that client. Everything the
+  job produces is filed under it: the order file, every step record
+  with its points and answers, every version of every deliverable,
+  reviews, live test runs, media, costs, and an append-only history of
+  what happened, when and by whom. Nothing about a job is stored
+  without its job number.
