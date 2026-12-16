@@ -6340,3 +6340,18 @@ The owner's words are in
   test fails when the chart and the code differ. The knowledge proof
   is a live run in which each agent on the path answers from its own
   pack, with the files it read recorded.
+
+### 4lo. Pay after the pick; build, adjust, then deploy live (owner, 16 Dec)
+
+- **Owner**: after the pictures the order is: the client selects one
+  picture; the client chooses static, 3D or animated; the client
+  pays; only then is the website built. During the build we ask where
+  the site is hosted (Cloudflare, a UAE registrar, GoDaddy or other)
+  and find a way to connect and host it there. The client asks for
+  minor adjustments in the chat; the agent fixes them. When the final
+  version is agreed we deploy it live: we do not only hand over files.
+- **Lead's reading**: the client's pick is binding (it chooses the
+  design), not advisory; the creative director still gates which
+  pictures reach the client. Payment gates the build, not the start
+  of the job. 4lm and 4lo must hold in code (4lc): each step is a
+  gate that refuses a skip, with a test.
