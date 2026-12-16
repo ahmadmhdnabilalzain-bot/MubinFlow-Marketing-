@@ -5803,3 +5803,22 @@ The owner's words are in
   twin), then rendered by Nano Banana 3 from the scene passes (4jx).
   The creative director (Gemini 4 Carbon, 4kc) reviews the Blender
   render and the finals before the owner sees them.
+
+### 4ke. Website orders use the whole team of seniors (owner, 16 Dec)
+
+- **Owner**: the agents that our process names for a website (copy,
+  Arabic, cultural read, pictures, CRO, SEO, quality, sign-off) "need
+  to be" linked into the process, "otherwise how we will know their
+  efficiency and what they are doing exactly"; verify each one's
+  knowledge is sufficient, add from GitHub or elsewhere if needed,
+  "they need to be seniors in their positions", with knowledge and
+  logic linked so they can use it.
+- **Owner**: website Arabic is authentic Modern Standard Arabic, as
+  any Arabic newspaper is written: no dialect, no accent. The Gulf
+  reader and dialect voice depend on each client's social media
+  content later, not on websites.
+- **Decided**: a website order is a defined flow in `org/` with a
+  producer, reviewers and sign-off per step, and a record per step
+  (who, what, rounds, time, cost) so each agent's work and efficiency
+  can be read. Each role on it is audited against a senior bar for
+  website work and its gaps filled from vetted sources.
