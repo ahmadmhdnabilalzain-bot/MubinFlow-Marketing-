@@ -2075,3 +2075,76 @@ Every source used in this pack. Tags in the pack are source ids.
 - tier: P
 - supports: the test chart runs to 400% (sum of C, M, Y, K), so the
   data file states no ink limit; it is a chart, not a limit
+
+## S33603
+- title: How to favicon in 2021: six files that fit most needs
+- publisher: Evil Martians
+- url: https://evilmartians.com/chronicles/how-to-favicon-in-2021-six-files-that-fit-most-needs
+- published: 2021
+- retrieved: 2026-12-16
+- tier: S
+- supports: the minimal favicon set: one 32 x 32 ICO at the root with
+  sizes="32x32", an SVG with a dark-theme media query, a 180 x 180
+  touch icon with padding, manifest icons at 192 and 512 and a
+  maskable 512 with a 409 px safe circle. Verbatim: "The safe zone is a
+  central circle of 409×409." Dated 2021; the file list is a
+  practitioner's choice, not a standard.
+
+## S33604
+- title: Adaptive icon support in PWAs with maskable icons
+- publisher: web.dev (Google)
+- url: https://web.dev/articles/maskable-icon
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: a maskable icon is declared with `purpose: "maskable"` in
+  the web app manifest, and a launcher crops it to its own shape
+  (Android 8.0 onward), so the mark needs padding inside a safe zone
+
+## S33605
+- title: SVGO, an SVG optimizer (README and LICENSE)
+- publisher: svg/svgo on GitHub
+- url: https://github.com/svg/svgo
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: S
+- supports: MIT licence (LICENSE read); plugin architecture with a
+  default preset; a `multipass` option. Repository activity could not be
+  read: the GitHub API was closed to this session, so it is not claimed.
+  Use: ideas and the command only, no copied text
+
+## S33606
+- title: Understanding Success Criterion 1.4.11: Non-text Contrast
+- publisher: W3C Web Accessibility Initiative
+- url: https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: user interface components and graphics needed to understand
+  content have a contrast ratio of at least 3:1 against adjacent
+  colours. Verbatim: "Ensure meaningful visual cues achieve 3:1
+  against the background."
+
+## S33607
+- title: Structural markup and right-to-left text in HTML
+- publisher: W3C Internationalization
+- url: https://www.w3.org/International/questions/qa-html-dir
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: `dir="rtl"` on the html element and logical start and end
+  properties so layout mirrors with the writing direction; the page
+  does not say which icons mirror, that rule is the pack's
+  [judgment]
+
+## S33608
+- title: The Open Graph protocol
+- publisher: ogp.me
+- url: https://ogp.me/
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: the four required properties (og:title, og:type, og:image,
+  og:url) and the optional og:image:width, og:image:height and
+  og:image:alt. Verbatim: "If the page specifies an og:image it should
+  specify og:image:alt."

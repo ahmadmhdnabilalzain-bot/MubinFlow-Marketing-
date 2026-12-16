@@ -248,3 +248,4 @@ Facts not restated here: [UAE market](../uae-market/SKILL.md),
 Load [taste](../taste/SKILL.md) when making or checking work: slop lists, Gulf
 clichés, benchmark and score sheet; [defaults](../taste/defaults.md) before a
 direction, [ai-tells](../taste/ai-tells.md) for the final pass.
+- Website: [t](templates/website-copy.md) [e](examples/bayan-website-copy.md)

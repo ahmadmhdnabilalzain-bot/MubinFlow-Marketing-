@@ -1480,3 +1480,127 @@
 - supports: Roboto weights font-light 300 to font-bold 700; 600 not loaded
   Verbatim: "Roboto is not loaded in a 600 weight, so use font-medium or
   font-bold instead on English content."
+## S41003
+- title: Better Images of AI: about
+- publisher: Better Images of AI
+- url: https://betterimagesofai.org/about
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: S
+- supports: the stock look of AI images; what better images avoid
+  Verbatim: "Don't show physical robotic hardware where there is none"
+  Verbatim: "Don't show electronic representations of human brains"
+  Verbatim: "Show realistic applications of AI now, not in some
+  unspecified science-fiction future"
+## S41004
+- title: Linear homepage
+- publisher: Linear
+- url: https://linear.app
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: a software leader's hero copy and structure (page as read
+  on the retrieval date; it changes)
+  Verbatim: "Plan, build, and review software"
+## S41005
+- title: Stripe homepage
+- publisher: Stripe
+- url: https://stripe.com
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: a software leader's proof by numbers and customer scenes
+  (page as read on the retrieval date; it changes)
+  Verbatim: "99.999% historical uptime for Stripe services"
+## S41006
+- title: Vercel homepage
+- publisher: Vercel
+- url: https://vercel.com
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: a software leader's proof by named customer and task
+  (page as read on the retrieval date; it changes)
+  Verbatim: "Mintlify powers documentation for over 20,000 companies
+  on Vercel."
+## S41007
+- title: Largest Contentful Paint (LCP)
+- publisher: web.dev, Google
+- url: https://web.dev/articles/lcp
+- published: 2019-08-08
+- retrieved: 2026-12-16
+- tier: P
+- supports: good LCP 2.5 s or less at the 75th percentile; images,
+  video posters and text blocks are the candidate elements
+  Verbatim: "a good threshold to measure is the 75th percentile of page
+  loads"
+## S41008
+- title: Optimize Largest Contentful Paint
+- publisher: web.dev, Google
+- url: https://web.dev/articles/optimize-lcp
+- published: 2020-04-30
+- retrieved: 2026-12-16
+- tier: P
+- supports: one small fix rarely moves LCP; a large gap between first
+  paint and LCP means the picture is not in the first HTML (read in
+  the French edition of the page; the claims are paraphrased)
+## S41009
+- title: prefers-reduced-motion
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: the media feature a page reads to tone motion down
+  Verbatim: "Indicates that a user has enabled the setting on their
+  device for reduced motion."
+## S41010
+- title: Understanding SC 2.2.2: Pause, Stop, Hide
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: moving content that starts by itself, lasts over five
+  seconds and sits beside other content needs a pause, stop or hide
+  Verbatim: "there is a mechanism for the user to pause, stop, or hide
+  it"
+## S41011
+- title: Responsive images
+- publisher: web.dev, Google
+- url: https://web.dev/articles/responsive-images
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: art direction means a different crop or image per screen,
+  done with the picture element; images are most of a page's bytes
+  Verbatim: "Use the picture element when you want to specify different
+  images depending on device characteristics"
+## S41012
+- title: Light Paths (Cycles)
+- publisher: Blender Foundation, Blender 5.3 Manual
+- url: https://docs.blender.org/manual/en/latest/render/cycles/render_settings/light_paths.html
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: bounces; zero bounces gives direct light only; glossy,
+  diffuse and transmission bounces are set apart
+  Verbatim: "A value of 0 bounces results in direct lighting only."
+## S41013
+- title: Sampling (Cycles)
+- publisher: Blender Foundation, Blender 5.3 Manual
+- url: https://docs.blender.org/manual/en/latest/render/cycles/render_settings/sampling.html
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: samples, noise threshold, denoising
+  Verbatim: "A higher number results in a cleaner image at the cost of
+  a longer render time."
+## S41014
+- title: Bevel Modifier
+- publisher: Blender Foundation, Blender 5.3 Manual
+- url: https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/bevel.html
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: bevelling edges, segments, limiting a bevel by angle

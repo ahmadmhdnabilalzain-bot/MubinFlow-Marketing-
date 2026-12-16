@@ -152,7 +152,6 @@ Judgement, read first:
 - [Studied social work](frameworks/studied-social.md): post, carousel, offer.
 - [Studied cards](frameworks/studied-cards.md): card, voucher, tag, menu.
 - [Studied profiles](frameworks/studied-profiles.md): brochure, report, deck.
-
 Playbooks (one per job):
 - [Release unsigned work](playbooks/release-unsigned-work.md): drafts early.
 - [Shot list per frame](playbooks/shot-list-per-frame.md): any picture.
@@ -162,7 +161,8 @@ Playbooks (one per job):
 - [Paid ads](playbooks/paid-ads.md): read when building ads or a test set.
 - [Banners](playbooks/banners.md), [logo](playbooks/logo-identity.md).
 - [Template system](playbooks/template-system.md): read for templates, drift.
-- [Web visuals](playbooks/web-visuals.md): read for hero or page visuals.
+- [Web visuals](playbooks/web-visuals.md): read for hero or page visuals;
+  [web brand assets](playbooks/web-brand-assets-and-icons.md): favicon, icons.
 - [Bilingual layouts](playbooks/bilingual.md): read when any asset has Arabic.
 - [AI images](playbooks/ai-images.md): generating or editing with AI;
   [final prompts](playbooks/image-prompts-before-the-quote.md), pre-quote.
@@ -236,14 +236,14 @@ Templates, checklists, examples:
   [regulated set](examples/sahaab-variations.md),
   [animated banners](examples/daleel-banners.md),
   [chart graphic](examples/tharwa-data-post.md).
-Role files: [UAE angle](uae.md) (RTL, imagery norms, season), [Tools](tools.md)
-(tool, CLI or API), [Sources](sources.md) (provenance). Shared:
-[specs](../platform-specs/SKILL.md), [uae-market](../uae-market/SKILL.md),
-[compliance](../compliance/SKILL.md), [measurement](../measurement/SKILL.md),
-[video-production](../video-production/SKILL.md),
+Role files: [UAE angle](uae.md) (RTL, season), [Tools](tools.md),
+[Sources](sources.md). Shared: [specs](../platform-specs/SKILL.md),
+[uae-market](../uae-market/SKILL.md), [compliance](../compliance/SKILL.md),
+[measurement](../measurement/SKILL.md), [video](../video-production/SKILL.md),
 [editing](../video-editing/SKILL.md), [media](../media-generation/SKILL.md),
 [higgsfield](../higgsfield/SKILL.md), [motion](../motion-design/SKILL.md),
 [ffmpeg](../ffmpeg/SKILL.md), [out-of-home](../out-of-home/SKILL.md),
-[design-foundations](../design-foundations/SKILL.md).
+[design-foundations](../design-foundations/SKILL.md),
+[website order](../industry-playbooks/website-order.md).
 Load [taste](../taste/SKILL.md) when making or checking work: slop, clichés.
 - [J10](library/j10/index.md): signs. [M7](library/m7/index.md): briefs.

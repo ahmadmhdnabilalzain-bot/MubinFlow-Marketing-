@@ -154,7 +154,9 @@ read client assurance.
 - [Vendors](playbooks/vendors-freelancers.md): read to hire or pay suppliers.
 - [Incident response](playbooks/incident-response.md): read in an incident.
 - [Cost control](playbooks/cost-control.md): read when spend rises.
-- [Sign-off gates](playbooks/sign-off-gates.md): read on any sign-off.
+- [Sign-off gates](playbooks/sign-off-gates.md): read on any sign-off;
+  a whole site: [website launch](playbooks/website-launch-signoff.md), in the
+  [website order](../industry-playbooks/website-order.md).
 - [Hiring](playbooks/hiring-onboarding.md): read on joiners, leavers,
   probation, notice, gratuity, wages and visas.
 - [Scope and change orders](playbooks/scope-and-change-orders.md): read
@@ -228,6 +230,7 @@ read client assurance.
 - [Pre-handoff](checklists/pre-handoff.md): read before sending an artifact.
 - [Sign-off: project-plan](checklists/signoff-project-plan.md): read to sign.
 - [Sign-off: landing page](checklists/signoff-landing-page.md): read to sign.
+- [Sign-off: website launch](checklists/signoff-website-launch.md): a site.
 - [Sign-off: qa-report](checklists/signoff-qa-report.md): read to sign.
 - [Sign-off: assessment-website](checklists/signoff-assessment-website.md):
   read to sign the web developer's assessment.
@@ -242,6 +245,5 @@ read client assurance.
 - [Security, AI ops, admin](g12-index.md): [files](library/g12/index.md).
 - [Improvement and service](library/l5/index.md): lean, SPC, causes, KPIs.
 - [Open-source tools](library/m4/index.md): backup, status, workflow.
-
 Shared: [uae-market](../uae-market/SKILL.md),
 [compliance](../compliance/SKILL.md), [measurement](../measurement/SKILL.md).

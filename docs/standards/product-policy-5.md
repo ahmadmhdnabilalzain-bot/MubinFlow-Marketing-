@@ -1,6 +1,6 @@
 # The product policy map, part 5
 
-Part 5 of 8.
+Part 5 of 9.
 
 #### `contact-client-or-regulator-by-ops`
 Contact a client or regulator
@@ -216,8 +216,9 @@ Conversion: not available yet.
 Documents: assessment-conversion, cro-audit, experiment-plan, landing-page-spec.
 
 #### `website`
-Website: not available yet.
-Documents: assessment-website, landing-page-build, qa-report.
+Website: available.
+Documents: assessment-website, landing-page-build, qa-report, website-brief,
+website-concept, website-copy, website-visuals, website-build, website-launch.
 
 #### `agency-only`
 The agency's own work: not available yet.
@@ -280,7 +281,7 @@ Row: landing-page-build needs design-deliverable (signed-off).
 When: the page carries a piece's designs.
 Holds when in scope: the producing agent only.
 
-#### `email-carries-copy`
-Row: email-campaign needs copy-deliverable (signed-off).
-When: the email carries a piece's copy.
+#### `qa-covers-landing-page`
+Row: qa-report needs landing-page-spec (signed-off).
+When: the page is a campaign landing page.
 Holds when in scope: the producing agent only.
