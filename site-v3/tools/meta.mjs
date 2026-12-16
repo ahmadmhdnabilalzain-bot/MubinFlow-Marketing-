@@ -32,6 +32,6 @@ export function jsonLd(url) {
       { "@type": "WebSite", name: "MubinFlow", url: url("en") },
     ],
   };
-  return `<script type="application/ld+json">${JSON.stringify(data)}`
+  return `<script type="application/ld+json">${JSON.stringify(data, null, 1)}`
     + "</script>";
 }
