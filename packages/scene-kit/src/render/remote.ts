@@ -5,6 +5,7 @@
 // clients (`studio/three-d/src/blender-runpod.ts`).
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { gatedFetch } from "../../../../tools/lib/usage.mjs";
 import { compileScene, type RenderJob } from "./job";
 import type { Manifest, RenderOutput } from "./runner";
 import type { SceneSpec } from "./spec";
@@ -30,7 +31,7 @@ interface Status { status?: string; error?: string;
 
 async function call(d: StudioDeps, method: string, url: string,
   body?: object): Promise<any> {
-  const res = await (d.fetch ?? fetch)(url, { method, headers: {
+  const res = await (d.fetch ?? gatedFetch)(url, { method, headers: {
     authorization: `Bearer ${d.key}`, "content-type": "application/json" },
   ...(body ? { body: JSON.stringify(body) } : {}) });
   const text = await res.text();

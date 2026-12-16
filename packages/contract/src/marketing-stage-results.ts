@@ -41,6 +41,11 @@ import {
   MarketingSop,
 } from "./marketing-art-sop";
 import {
+  MARKETING_USAGE_REPORT_HEADER,
+  MARKETING_USAGE_REPORT_SECTIONS,
+  MarketingUsageReport,
+} from "./marketing-art-usage-report";
+import {
   MARKETING_OPTIMISATION_PLAN_HEADER,
   MARKETING_OPTIMISATION_PLAN_SECTIONS,
   MarketingOptimisationPlan,
@@ -94,8 +99,8 @@ import {
 // optimisation-plan, performance-dashboard, performance-report,
 // social-report, ranking-report, paid-report, lifecycle-report,
 // client-report, effectiveness-case, client-update, account-plan,
-// escalation, ops-review, sop, agency-scorecard, learning-log,
-// meeting-notes.
+// escalation, ops-review, sop, usage-report, agency-scorecard,
+// learning-log, meeting-notes.
 /** Artifact id -> its entry (schema, sections, header) for this stage. */
 export const MARKETING_STAGE_RESULTS = {
   "service-update": {
@@ -142,6 +147,11 @@ export const MARKETING_STAGE_RESULTS = {
     schema: MarketingSop,
     sections: MARKETING_SOP_SECTIONS,
     header: MARKETING_SOP_HEADER,
+  },
+  "usage-report": {
+    schema: MarketingUsageReport,
+    sections: MARKETING_USAGE_REPORT_SECTIONS,
+    header: MARKETING_USAGE_REPORT_HEADER,
   },
   "agency-scorecard": {
     schema: MarketingAgencyScorecard,

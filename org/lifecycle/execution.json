@@ -36,7 +36,8 @@
     "website-launch": {
       "needs": [
         { "artifact": "website-build", "status": "signed-off" },
-        { "artifact": "qa-report", "status": "signed-off" }
+        { "artifact": "qa-report", "status": "signed-off" },
+        { "artifact": "usage-report", "status": "signed-off" }
       ],
       "cadence": "once",
       "clientApproval": "always",

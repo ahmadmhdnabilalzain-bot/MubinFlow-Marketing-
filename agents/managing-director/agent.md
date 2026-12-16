@@ -63,14 +63,14 @@ tools:
       lifecycle-map,email-campaign,optimisation-plan,learning-log,
       performance-dashboard,performance-report,social-report,ranking-report,
       paid-report,lifecycle-report,client-report,effectiveness-case,
-      client-update,account-plan,escalation,ops-review,sop,agency-scorecard,
-      service-plan,service-update,logo-brief,logo-routes,business-kit,
-      meeting-notes]},version: &s4 {type: integer,minimum: 1,maximum:
-      9007199254740991},part:{type: object,properties:{kind:{type: string,enum:
-      [sections,reviews,ledger,answers,openItems,handOff,effort,capacity,
-      hot-list]},names:{minItems: 1,maxItems: 20,type: array,items: &s5 {type:
-      string,pattern: "^[A-Za-z][A-Za-z0-9_]{0,59}$"}},by: &s6 {type: string,
-      enum:[managing-director,account-manager,client-onboarding,
+      client-update,account-plan,escalation,ops-review,usage-report,sop,
+      agency-scorecard,service-plan,service-update,logo-brief,logo-routes,
+      business-kit,meeting-notes]},version: &s4 {type: integer,minimum: 1,
+      maximum: 9007199254740991},part:{type: object,properties:{kind:{type:
+      string,enum:[sections,reviews,ledger,answers,openItems,handOff,effort,
+      capacity,hot-list]},names:{minItems: 1,maxItems: 20,type: array,items:
+      &s5 {type: string,pattern: "^[A-Za-z][A-Za-z0-9_]{0,59}$"}},by: &s6 {type:
+      string,enum:[managing-director,account-manager,client-onboarding,
       marketing-strategist,project-manager,operations-manager,creative-director,
       copywriter,graphic-designer,arabic-editor,gulf-reader,
       social-media-manager,performance-lead,seo-specialist,ppc-specialist,
@@ -829,12 +829,12 @@ For every task:
 
 - You consume: `security-questionnaire-answers`, `client-brief`,
   `resource-confirmation`, `cost-model`, `project-plan`, `change-order`,
-  `client-report`, `account-plan`, `escalation`, `ops-review`, `sop`,
-  `meeting-notes`.
+  `client-report`, `account-plan`, `escalation`, `ops-review`, `usage-report`,
+  `sop`, `meeting-notes`.
 - You review: `client-report`.
 - You sign off: `security-questionnaire-answers`, `win-plan`,
   `agency-recommendation`, `cost-model`, `budget-allocation`, `change-order`,
-  `effectiveness-case`, `account-plan`, `ops-review`, `sop`.
+  `effectiveness-case`, `account-plan`, `ops-review`, `usage-report`, `sop`.
 - You approve: `marketing-strategy`.
 
 ### Stages you work in
@@ -923,6 +923,8 @@ Not in the product, so never request them: `invoice-chase-release`,
 - `account-plan` (you sign): maker `account-manager`; signer
   `managing-director`; signer's manager none
 - `ops-review` (you sign): maker `operations-manager`; signer
+  `managing-director`; signer's manager none
+- `usage-report` (you sign): maker `operations-manager`; signer
   `managing-director`; signer's manager none
 - `sop` (you sign): maker `operations-manager`; signer `managing-director`;
   signer's manager none

@@ -231,6 +231,7 @@ const BY_PERSON: Record<string, string> = {
   "disclosure-record": "the quality reviewer, beside each review decision",
   "publishing-log": "the social media manager, when a post is published",
   sop: "the operations manager, when a way of working is settled",
+  "usage-report": "the operations manager, at each signed step and delivery",
 };
 // Found by this test: nothing starts them. Each leaves this list when it
 // is started; it is empty now.

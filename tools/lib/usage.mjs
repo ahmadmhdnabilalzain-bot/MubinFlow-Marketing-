@@ -1,0 +1,189 @@
+// The metered gateway (LEDGER 4la): every paid call of the agency goes
+// through `gatedFetch` (or `gatedHttp`, the same for the media-gen
+// seam). A paid call needs a job number and a step; it is refused when
+// it would take the job past its cap; and each call, whether it
+// worked or not, adds one line to the job folder's usage.jsonl. The
+// file is only ever appended to. A call that failed, timed out or
+// got no answer is recorded with cost "unknown", never left out.
+//
+// Who is calling is read from `withUsage({ job, step, role }, fn)` or
+// from MF_USAGE_JOB, MF_USAGE_STEP, MF_USAGE_ROLE. The jobs folder is
+// MF_JOBS_ROOT (clients/<C-0001>/jobs/<job>-<kind>/, LEDGER 4ki;
+// an internal job INT-<name> sits in <root>/internal/<job>/). The cap
+// is `order-file/cap.json` in the job folder: {"capUsd": 5}.
+import { AsyncLocalStorage } from "node:async_hooks";
+import fs from "node:fs";
+import path from "node:path";
+import {
+  capMicros, estimateCall, isPaid, PRICE_FILE, readAnswer, readRequest,
+  usd,
+} from "./usage-meter.mjs";
+
+export const USAGE_FILE = "usage.jsonl";
+export const CAP_FILE = path.join("order-file", "cap.json");
+const JOB = /^(C-\d{4}-J\d{3}|INT-[a-z0-9][a-z0-9-]*)$/;
+const store = new AsyncLocalStorage();
+let refusal = null;
+
+/** A paid call that was not sent, and why. */
+export class UsageRefusal extends Error {
+  constructor(message) { super(`usage refused: ${message}`); }
+}
+
+/** The most recent refusal of this process (the seam of an adapter
+ * may report it as an unknown charge; the words are here). */
+export const lastRefusal = () => refusal;
+
+/** Runs `fn` with a caller: { job, step, role, root?, dir? }. */
+export const withUsage = (ctx, fn) => store.run(ctx, fn);
+
+function context() {
+  const e = process.env;
+  return { job: e.MF_USAGE_JOB, step: e.MF_USAGE_STEP,
+    role: e.MF_USAGE_ROLE, root: e.MF_JOBS_ROOT, ...store.getStore() };
+}
+
+/** The job folder of a job number under a jobs root, or null. */
+export function jobDir(root, job) {
+  const c = /^(C-\d{4})-J\d{3}$/.exec(job);
+  if (!c) return path.join(root, "internal", job);
+  const base = path.join(root, "clients", c[1], "jobs");
+  if (!fs.existsSync(base)) return null;
+  const hit = fs.readdirSync(base).find((n) => n.startsWith(`${job}-`));
+  return hit ? path.join(base, hit) : null;
+}
+
+/** The time, in the UAE's +04:00. */
+export function nowUae(d = new Date()) {
+  return new Date(d.getTime() + 4 * 3600_000).toISOString()
+    .replace("Z", "+04:00");
+}
+
+/** Every line of a job's usage file, oldest first. */
+export function readUsage(dir) {
+  const f = path.join(dir, USAGE_FILE);
+  if (!fs.existsSync(f)) return [];
+  return fs.readFileSync(f, "utf8").split("\n").filter(Boolean)
+    .map((l) => JSON.parse(l));
+}
+
+/** The job's cap in USD, or null when its order file holds none. */
+export function readCap(dir) {
+  const f = path.join(dir, CAP_FILE);
+  if (!fs.existsSync(f)) return null;
+  const c = JSON.parse(fs.readFileSync(f, "utf8")).capUsd;
+  return typeof c === "number" && c >= 0 ? c : null;
+}
+
+/** Writes the cap of a job into its order file. */
+export function writeCap(dir, capUsd) {
+  fs.mkdirSync(path.join(dir, "order-file"), { recursive: true });
+  fs.writeFileSync(path.join(dir, CAP_FILE),
+    `${JSON.stringify({ capUsd })}\n`);
+}
+
+/** Whether a call of unknown cost may have been charged: one that
+ * got no answer, or an answer of 5xx. A 4xx answer is the provider
+ * turning the request away before any work (a judgement, written
+ * here once), so it holds nothing against the cap. */
+export const mayBeCharged = (l) =>
+  l.outcome !== "error" || (l.status ?? 500) >= 500;
+
+/** USD held against the cap: known costs, and for a call whose cost
+ * is unknown and may have been charged, its estimate. */
+export function spentUsd(lines) {
+  return lines.reduce((a, l) => a + (typeof l.costUsd === "number"
+    ? l.costUsd : mayBeCharged(l) ? (l.estimateUsd ?? 0) : 0), 0);
+}
+
+function fail(msg) {
+  refusal = msg;
+  console.error(`usage refused: ${msg}`);
+  throw new UsageRefusal(msg);
+}
+
+function folder(c) {
+  if (!c.job || !JOB.test(c.job)) fail("a paid call needs a job number "
+    + `(C-0001-J001 or INT-<name>); got ${c.job ?? "none"}`);
+  if (!c.step) fail(`job ${c.job}: a paid call needs a step`);
+  const dir = c.dir ?? (c.root ? jobDir(c.root, c.job) : null);
+  if (!dir) fail(`job ${c.job}: no job folder (set MF_JOBS_ROOT)`);
+  if (c.job.startsWith("INT-")) fs.mkdirSync(dir, { recursive: true });
+  else if (!fs.existsSync(dir)) fail(`job ${c.job}: folder not found`);
+  return dir;
+}
+
+function checkCap(c, dir, e, provider) {
+  const cap = readCap(dir);
+  if (cap === null) fail(`job ${c.job}: its order file holds no cap `
+    + `(${CAP_FILE})`);
+  const held = spentUsd(readUsage(dir));
+  const next = usd(capMicros(e, provider));
+  if (held + next > cap + 1e-9) {
+    fail(`job ${c.job}: this call is about USD ${next.toFixed(4)}, `
+      + `USD ${held.toFixed(4)} is spent and the cap is USD `
+      + `${cap.toFixed(4)}`);
+  }
+}
+
+function toLine(c, r, e, o) {
+  return {
+    at: nowUae(), job: c.job, step: c.step, role: c.role ?? "unknown",
+    provider: r.provider, model: e.model, units: o.units ?? e.units,
+    priceTable: PRICE_FILE, priceRows: e.rows,
+    costUsd: o.micros == null ? "unknown" : usd(o.micros),
+    estimateUsd: usd(capMicros(e, r.provider)), basis: o.basis ?? e.basis,
+    outcome: o.outcome, status: o.status ?? null,
+    requestId: o.requestId ?? `local-${crypto.randomUUID()}`,
+  };
+}
+
+function append(dir, line) {
+  fs.appendFileSync(path.join(dir, USAGE_FILE),
+    `${JSON.stringify(line)}\n`);
+}
+
+const bodyOf = (init) => init?.body ?? undefined;
+
+function failed(err) {
+  const timedOut = /time(d)? ?out/i.test(`${err?.name} ${err?.message}`);
+  return { micros: null, outcome: timedOut ? "timeout" : "unknown" };
+}
+
+/** `fetch`, with the paid calls metered. A call to any other address
+ * (or a free route of a paid host) goes straight through. */
+export async function gatedFetch(url, init = {}) {
+  const href = String(url instanceof Request ? url.url : url);
+  const method = init.method ?? (url instanceof Request ? url.method
+    : "GET");
+  const r = readRequest(href, method, bodyOf(init));
+  if (!r || !isPaid(r)) return fetch(url, init);
+  const c = context();
+  const dir = folder(c);
+  const e = estimateCall(r);
+  checkCap(c, dir, e, r.provider);
+  let res;
+  try { res = await fetch(url, init); } catch (err) {
+    append(dir, toLine(c, r, e, failed(err)));
+    throw err;
+  }
+  const buf = Buffer.from(await res.arrayBuffer());
+  const headers = Object.fromEntries([...res.headers]
+    .map(([k, v]) => [k.toLowerCase(), v]));
+  const a = readAnswer(r, e, res.status, headers, buf);
+  const good = res.status >= 200 && res.status < 300;
+  append(dir, toLine(c, r, e, { ...a, status: res.status,
+    outcome: good ? "ok" : "error", ...(good ? {} : { micros: null }) }));
+  return new Response(buf, { status: res.status, headers: res.headers });
+}
+
+/** The same gateway for the Http seam of packages/media-gen. */
+export async function gatedHttp(r) {
+  const res = await gatedFetch(r.url, { method: r.method,
+    headers: r.headers, ...(r.bytes ? { body: r.bytes }
+      : r.body === undefined ? {} : { body: r.body }) });
+  const headers = {};
+  res.headers.forEach((v, k) => { headers[k.toLowerCase()] = v; });
+  return { status: res.status, headers,
+    body: new Uint8Array(await res.arrayBuffer()) };
+}
