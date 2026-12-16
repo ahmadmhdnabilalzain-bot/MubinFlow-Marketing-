@@ -5967,7 +5967,7 @@ The owner's words are in
   judges each step against the approved concept and the owner's
   references.
 
-### 4kq. The creative director approves; animation comes after pictures (owner, 16 Dec)
+### 4kq. The creative director approves; animation follows (owner, 16 Dec)
 
 - **Owner**: "i dont approve, the creative director. and once the
   image generation with the edits are done, the animation concepts
