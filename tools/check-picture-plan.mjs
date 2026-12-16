@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const ADAPTER = new URL(
-  '../packages/media-gen/src/google-current-image.ts', import.meta.url);
+  '../packages/media-gen/src/google-current-rules.ts', import.meta.url);
 const NEGATIVE = /\b(?:no|not|without)\b|-free\b/gi;
 const NEGATION = /\b(?:no|not|without|never)\b|-free\b/i;
 const IN_ART = new RegExp('\\b(?:people|person|persons|man|men|woman|'
