@@ -1,0 +1,11 @@
+{
+ "role": "managing-director",
+ "artifact": "marketing-strategy",
+ "version": 6,
+ "round": 6,
+ "verdict": "agree",
+ "closes": [],
+ "points": [],
+ "approved": true,
+ "summary": "Agree, approved internally; the owner's approval on the strategy screen is still awaited. Diff v5 to v6 touches only the four named fields and the version. Each change narrows a claim: proof is now the approval screen alone, and the silence line is the fixed 48 and 24 hours (LEDGER 4ft). Nothing new is claimed; no price, spend, compliance or AI wording introduced."
+}

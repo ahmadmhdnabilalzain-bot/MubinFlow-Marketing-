@@ -1,0 +1,21 @@
+{
+ "role": "creative-director",
+ "artifact": "marketing-strategy",
+ "version": 6,
+ "round": 6,
+ "verdict": "agree",
+ "closes": [
+  {
+   "id": "P19",
+   "how": "fixed",
+   "reason": "Positioning now says 'the real approval screen (Example data)'. Searching v6.json and plain-statements.md, every other order-screen mention is a withdrawal, a retake item, or a future test, never proof."
+  },
+  {
+   "id": "P20",
+   "how": "fixed",
+   "reason": "The image rules now point to the claims-register silence line (48 hours first preview, 24 final) and name the app's 'hours you set' as a product work item, not a page line. One wording for designers."
+  }
+ ],
+ "points": [],
+ "summary": "Agree. P19 and P20 are closed. The positioning names only the approval screen as proof, and no remaining line uses the order screen as proof; the order-lines test and price-table test are future tests after the retake. Designers have one silence wording. S1 to S6 and the creative lens are unchanged. No new fault of fact or rule."
+}

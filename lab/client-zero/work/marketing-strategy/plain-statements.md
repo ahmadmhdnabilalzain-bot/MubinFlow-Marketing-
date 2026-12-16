@@ -1,6 +1,6 @@
 # Plain statements: MubinFlow marketing strategy v1
 
-Author: marketing-strategist. Date: 2026-12-16. Status: in review (version 5).
+Author: marketing-strategist. Date: 2026-12-16. Status: in review (version 6).
 Repeated verbatim from `v1.json` (same words, wrapped at 80).
 Order file: `lab/client-zero/order-file.md` version 3. Built from
 client-brief v2, research-dossier v2, assessment-website v2.
@@ -72,8 +72,8 @@ request, labelled Example (a made-up bakery).
 
 - Silence counts as approval after a fixed window: 48 hours on a first preview,
 24 on a final one.
-  Proof: LEDGER 4ft; the screen says 'the hours you set': the page must not
-  imply the client picks a window; beside the promise
+  Proof: LEDGER 4ft; the screen says 'the hours you set': a product work item to
+  match; the page must not imply the client picks a window
 
 - Fixed AED prices, no VAT line; ad spend is your own budget.
   Proof: LEDGER 4hj, 4ho, 4hq, 4io, 4hn; the owner's packages, in text only
@@ -138,12 +138,14 @@ See the MUST NOT CLAIM rows in S5.
 
 ## Image and wording rules
 
-Use 'You approve every piece.' verbatim, with 'Silence counts as approval after
-the hours you set' in the same view. Never write AI or its Arabic: say smart
-(ذكي). Pictures: real screens in a device frame, captioned Example, no operator,
-empty, placeholder or test screens; premium comes from light, depth and motion
-around plain screens, never from invented content. Never show: logo walls,
-counters, testimonials, team photos implying people, robots, brains, flags,
-stock skylines. Tone: short, plain, level; no hype. Claims limits: see the MUST
-NOT CLAIM rows. Creative director and owner decide.
+Use 'You approve every piece.' verbatim, with the 'Silence counts as approval'
+line of the claims register (48 hours first preview, 24 final) in the same view;
+the app screen says 'the hours you set': a product work item, not a page line.
+Never write AI or its Arabic: say smart (ذكي). Pictures: real screens in a
+device frame, captioned Example, no operator, empty, placeholder or test
+screens; premium comes from light, depth and motion around plain screens, never
+from invented content. Never show: logo walls, counters, testimonials, team
+photos implying people, robots, brains, flags, stock skylines. Tone: short,
+plain, level; no hype. Claims limits: see the MUST NOT CLAIM rows. Creative
+director and owner decide.
 

@@ -1,0 +1,11 @@
+{
+ "role": "account-manager",
+ "artifact": "marketing-strategy",
+ "version": 6,
+ "round": 6,
+ "verdict": "agree",
+ "closes": [],
+ "points": [],
+ "signedOff": true,
+ "summary": "Agree; v6 signed. I diffed v5 to v6: only positioningStatement, claimsRegister[2].proof, imageAndWordingRules and messageHierarchy[0].proof changed, plus envelope answers and version. Proof today now names the approval screen only, not the order screen, as the order screen is withdrawn. The silence line is the register's fixed window (48 hours first preview, 24 final, LEDGER 4ft), and the app's 'hours you set' wording is logged as product work. Nothing wrong introduced; validator VALID. Client approval stays with the owner."
+}
