@@ -14,10 +14,17 @@ the `MarketingRunner` port.
   `read`, `glob` and `grep`, as `<pack>/<file>`. `PackAccess` resolves
   each path, checks its real path lies inside the pack, and has no
   write.
-- **Tools**: those the file enables. The three read tools above; the
-  web tools where enabled (the client's own); each custom tool by the
-  name and JSON schema in the file, forwarded unchanged to
+- **Tools**: those the file enables, narrowed to the step. The three
+  read tools above and `knowledge_search`; the web tools where enabled
+  (the client's own); of the custom tools only those the task's step
+  and artifact need (`src/tool-rules.ts`, chosen in `src/subsets.ts`),
+  each by the name and JSON schema in the file (a repeated list is
+  written once, `src/schema-compact.ts`), forwarded unchanged to
   `tools.call(name, input)`. Anything else is refused and recorded.
+  A step that is no lifecycle step is a maker's step; a product loop
+  names itself with the step `loop-intake-chat` or `loop-council`.
+  The list is the same on every turn, so the prefix caches; the run's
+  end event reports `cacheReadTokens` and `cacheWriteTokens`.
 - **Model**: the one the file names. **First message**: the task as
   the protocol's section 2 gives it.
 - **Data**: every tool answer is wrapped as `[DATA from <tool> ...]`

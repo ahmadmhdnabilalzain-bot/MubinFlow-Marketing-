@@ -15,6 +15,7 @@ import { PackAccess } from "./packs";
 import { stepPreload, type ArtifactInfo } from "./preload";
 import { buildSystemPrompt, buildTaskMessage } from "./prompt";
 import { scrub, scrubText } from "./scrub";
+import { toolNamesFor } from "./subsets";
 import { makeDispatch, nativeTools, sessionTools } from "./tools";
 import type {
   ModelSession, RunEvent, RunLimits, RunSink, SessionEnd,
@@ -108,7 +109,8 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
   const system = buildSystemPrompt(agent);
   const first = buildTaskMessage(t, stepPreload(know, t,
     artifactInfo(cfg.root, t.artifact)));
-  const tools = sessionTools(agent);
+  const only = toolNamesFor(cfg.root, agent.id, t);
+  const tools = sessionTools(agent, only);
   const native = nativeTools(agent);
   const budget = new Budget(cfg.limits, agent.model, system.length
     + first.length + JSON.stringify(tools).length);
@@ -118,7 +120,7 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), cfg.limits.maxSeconds * 1000);
   const inner = makeDispatch({ agent, packs, knowledge: know, host, record,
-    now: () => new Date().toISOString() });
+    only, now: () => new Date().toISOString() });
   let stop: string | undefined;
   // between turns: what the next turn would cost is checked before the
   // model is asked again
@@ -173,8 +175,9 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
   const endedAt = await stamp();
   record({ kind: "end", at: endedAt, state: reason ? "failed" : "done",
     reason: reason ?? "finished", turns: end.turns, usage: end.usage,
-    costMicros: end.costMicros, packFilesRead: packs.filesRead(),
-    knowledgeHits: know.filesHit(),
+    costMicros: end.costMicros, cacheReadTokens: end.usage.cachedTokens,
+    cacheWriteTokens: end.cacheWriteTokens ?? 0,
+    packFilesRead: packs.filesRead(), knowledgeHits: know.filesHit(),
     seconds: secs });
   await chain;
   return MarketingAgentRun.parse({ id: cfg.ids(), client: t.client,

@@ -169,6 +169,7 @@ export class Follow {
     this.end = { reason, turns: msg["num_turns"] ?? this.turns,
       costMicros: Math.round((msg["total_cost_usd"] ?? 0) * 1e6),
       usage: usageOf(msg["usage"]),
+      cacheWriteTokens: msg["usage"]?.["cache_creation_input_tokens"] ?? 0,
       ...(sub === "success" ? {} : { error: sub }) };
   }
 }
