@@ -334,3 +334,13 @@ export type { VeoAsk, VeoFacts, VeoId } from "./google-current-veo";
 export {
   GOOGLE_CURRENT_PRICES, NB3_IMAGE_TOKENS,
 } from "./prices-google-current";
+export {
+  CLIP_MAX_SAMPLES, LIMITS as TAKE_LIMITS, TRUE_PEAK_MAX_DBTP, WER_MAX,
+  checkTake, wordErrorRate,
+} from "./take-check";
+export type {
+  Limits as TakeThresholds, Measure as TakeMeasure, TakeKind, TakeReport,
+  Transcribe,
+} from "./take-check";
+export { FAILED_CHECK, checkedTake } from "./take-retry";
+export type { CheckedAsk, CheckedTake, Generate } from "./take-retry";

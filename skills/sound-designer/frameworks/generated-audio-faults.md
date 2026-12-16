@@ -69,6 +69,35 @@ is the generation specialist's to estimate, inside the signed plan.
 - **A familiar tune.** Cure: change the prompt; never ship a piece a
   listener can name.
 
+## The take check
+
+Every generated voice line, effect or music bed is measured before
+use (`packages/media-gen/src/take-check.ts`). Each measure reports its
+number, pass or fail. The figures are working thresholds set in code,
+to be tuned against listening, not a standard. Idea: [S40300].
+
+| Measure | Voice | Effect | Music |
+|---|---|---|---|
+| Silence before the first sound | 0.5 s | 0.15 s | 0.3 s |
+| Silence after the last sound | 1 s | 1 s | 1.5 s |
+| Silent run inside the sound | under 1.2 s | under 2 s | under 1 s |
+| Integrated loudness | -19 LUFS, 3 off | -20, 6 off | -18, 5 off |
+| Length against the ask | 15% | 20% | 10% |
+
+Every kind: true peak at most -1 dBTP; at most 5 samples at full
+scale; silence is a window of 20 ms under -50 dBFS. A voice line also
+gets a speech-to-text pass (Scribe through the media-gen wrapper) and
+its word error rate against the script must be at most 0.15. A failed
+reading never passes a take: if speech to text or FFmpeg cannot read
+the audio, the check stops with the reason.
+
+**Retry rule.** A take that fails is made again once with a new seed
+(the first seed plus one). The first pass wins and the second take is
+not made. If the second take fails too, it is returned marked
+`failed check` with both reports; do not make a third, change the
+input first (see "What to check first" below). Never use a take
+marked `failed check` without a person hearing it.
+
 ## Choosing
 
 - A speech fault: change the input first (script, number as words,
