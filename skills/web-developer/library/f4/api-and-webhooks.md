@@ -9,7 +9,9 @@ lead. Not for: which integrations to choose (see
 [integrations](../../playbooks/integrations.md)), form spam (see
 [form spam controls](../../frameworks/form-spam-controls.md)).
 
-Map: outbound calls from "Calling an API"; inbound hooks from
+Map: outbound calls from "Calling an API"; the request path from
+"Request lifecycle"; REST, GraphQL and paging from "REST, GraphQL
+and paging"; inbound hooks from
 "Receiving a webhook"; signatures from "Signatures"; duplicates from
 "Idempotency"; the choice from "Choosing". The checker script is
 `scripts/webhook-check.mjs`: read it, then check a delivery by hand.
@@ -35,6 +37,43 @@ Map: outbound calls from "Calling an API"; inbound hooks from
   (do not retry); 429 and 5xx may be retried; read `Retry-After`.
 - Log: request id, status, latency and a masked payload; never log a
   card number, password or full ID number.
+
+## Request lifecycle
+
+- Order of a call, so you know where it failed: DNS lookup, TLS
+  handshake, request with auth header, status class, body parse,
+  validate against a schema, cache or store. A timeout before the
+  status means network or server; a status with a bad body means
+  your parse or validate step. [judgment]
+- Read the status class first: 2xx success, 3xx redirect, 4xx the
+  request is wrong, 5xx the server failed; 429 carries `Retry-After`.
+  [S46101]
+- Safe and idempotent are different: GET is both and may be cached;
+  PUT and DELETE are idempotent but change data; POST is neither.
+  [S46100]
+- Trap: reading the body before checking the status. An error page
+  parsed as JSON throws a second, misleading error.
+- Browser calls to another origin need the server to opt in with
+  `Access-Control-Allow-Origin`; a method other than GET or a
+  form-type POST triggers a preflight `OPTIONS`. Fix it on the
+  server, never by proxying around it in the page. [S46102]
+
+## REST, GraphQL and paging
+
+- REST: one resource per URL, the method says the action. Fits a
+  simple CMS or payment object. Cost: several calls to build one
+  screen.
+- GraphQL: one endpoint, the query names the fields. Fits a screen
+  that joins many objects (Shopify Storefront). Cost: query cost
+  limits; see [platform limits](../../frameworks/platform-limits.md).
+- Paging: use the cursor the API returns, not a page number you
+  count; cursors are opaque, so never build or edit one. [S46105]
+- Stop on an empty page or a missing next cursor, and cap the pages
+  per run (starting point: 20) so a loop cannot run for ever.
+  [judgment]
+- Trap: offset paging over data that changes; rows repeat or are
+  missed. Keyset paging is in
+  [serverless and databases](serverless-and-databases.md).
 
 ## Receiving a webhook
 

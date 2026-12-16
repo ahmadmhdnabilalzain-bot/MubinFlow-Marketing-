@@ -30,9 +30,16 @@ Verified: 2026-12-11
 | 10 | Mobile | | sideways scroll yes or no |
 
 Before line 1, the design director's pass is on record
-([critique](../frameworks/the-critique.md)). Slop checks that fired
-go under line 2 or 6 with what each saw; overflow or clipped text at
-any of the eight widths goes under line 10.
+([critique](../frameworks/the-critique.md)).
+
+Run the recognition test for line 1: an agent that has not seen
+the brief gets stills with the logo and wordmark covered, plus three
+brand descriptions (one true), and picks the one the page is. A miss
+caps line 1 at 2 [judgment]; the method is the creative
+director's "distinctive assets" test.
+
+Slop checks that fired go under line 2 or 6 with what each saw;
+overflow or clipped text at any of the eight widths goes under line 10.
 
 ## Totals
 

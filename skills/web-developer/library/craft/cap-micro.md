@@ -57,6 +57,11 @@ Declare once in `:root` (`src/tokens.css`); nothing else holds a time.
 | `--spring-soft` | 260 / 26, 530 ms, +1% | label moves, rows |
 | `--spring-pop` | 700 / 22, 580 ms, +23% | icon appearing |
 
+Motion earns its place when it reorients: a route change, a panel
+that grows from its trigger, a progress state. It does not earn it by
+decorating or by saying "premium"; cut any move that only fills
+silence. Use the tokens above, not a new duration. [S46107][judgment]
+
 Rules that held up: exits are faster than enters; nothing above 600 ms
 is interaction feedback; press is the fastest; one spring per element.
 The durations and cubic curves sit in the measured range of both

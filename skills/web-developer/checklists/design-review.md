@@ -7,6 +7,23 @@ passes or fails on evidence written beside it. The reasons behind
 the items are in
 [never ship, may bend](../frameworks/never-ship-may-bend.md).
 
+## The five gates (before any scoring)
+
+Check these first, in order. A page that fails any gate goes back
+unscored: no sheet, no mean, nothing to average against. The
+[website standard](
+../../quality-reviewer/frameworks/website-standard.md) adds its own
+stops for a built page.
+
+1. **Idea**: written in one sentence and held with motion off.
+2. **Never list**: every item marked pass or fail with evidence.
+3. **Eight widths**: no sideways scroll or clipped text at any width.
+4. **Arabic**: read by an agent and passed the automated checks, if
+   Arabic was asked for.
+5. **Security**: HTTPS only, HTTP redirects to HTTPS, no mixed
+   content, and the security headers agreed in the brief are present
+   in the response (read them with a request, not by eye).
+
 ## The idea (judge this first)
 
 - [ ] The idea is written in one sentence, and a fresh agent shown

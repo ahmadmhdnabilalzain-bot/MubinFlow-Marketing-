@@ -8,8 +8,10 @@ client-side data from an API or CMS. Types are held in
 `../f4/react-and-nextjs.md`; this file holds the plain language and
 the client cache.
 
-Map: modules from "Modules"; async from "Async"; cache from "Client
-data cache"; the choice from "Choosing".
+Map: modules from "Modules"; async from "Async"; HTTP, URL and
+history from "HTTP and the address bar"; scroll triggers from
+"IntersectionObserver"; cache from "Client data cache"; the choice
+from "Choosing".
 
 ## Modules
 
@@ -49,6 +51,43 @@ async function load(url) {
   return r.json();
 }
 ```
+
+## HTTP and the address bar
+
+- Methods: GET reads and may be cached; PUT and DELETE repeat safely;
+  POST does not, so a retry needs a key (see
+  [APIs and webhooks](../f4/api-and-webhooks.md)). [S46100]
+- Status: 4xx means your request is wrong, 5xx the server failed, 429
+  means wait for `Retry-After`. Check `response.ok` before parsing.
+  [S46101]
+- Headers to know: `Content-Type` on a JSON post, `Authorization`
+  only from server code, `Cache-Control` on what the server returns.
+  [judgment]
+- CORS: a script on one origin reads another origin's reply only if
+  that server sends `Access-Control-Allow-Origin`; a JSON post or a
+  custom header makes the browser send a preflight `OPTIONS` first.
+  The cure is on the server. [S46102]
+- URL: build query strings with `new URL()` and `URLSearchParams`, not
+  string joins; they encode for you. Keep filter and page state in the
+  query string so a link restores the view. [judgment]
+- History: `history.pushState` changes the address without a reload,
+  `replaceState` swaps the current entry, and `popstate` fires on back
+  and forward; restore the view from the URL there. [S46103]
+- Trap: `pushState` on every keystroke fills the back button. Push on
+  a committed change; replace while typing. [judgment]
+
+## IntersectionObserver
+
+- Rule: for "when it scrolls into view" (lazy widgets, reveal,
+  counters, analytics) use `IntersectionObserver`, never a scroll
+  listener that reads layout. It fires when visibility crosses a
+  threshold; the default is 0. [S46104]
+- Set `rootMargin` to start early (a positive margin loads a widget
+  before it is seen) and call `unobserve` after a one-shot reveal so
+  the callback stops. [S46104]
+- Trap: observing hundreds of nodes and never disconnecting. Call
+  `disconnect()` on route change.
+- Reduced motion still applies: the reveal shows the end state.
 
 ## Client data cache
 

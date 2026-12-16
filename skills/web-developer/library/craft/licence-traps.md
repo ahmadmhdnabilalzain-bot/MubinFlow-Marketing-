@@ -89,6 +89,24 @@ No sentence, no model. [judgment]
   is a different case from us running them; the text speaks of the
   entity that uses the model. Ask before promising it. [unverified]
 
+## Tools and repos with traps
+
+Same rule as models: read the licence file on the day, never copy
+code into client work, and note the licence in the build notes.
+
+- Webstudio: the core is AGPL-3.0-or-later and its animation
+  package is proprietary under its own EULA [S46108]. Copying code
+  from AGPL software can bind the client's site to the same terms.
+- Plasmic: MIT outside `platform/`, AGPL-3.0 inside it [S46109].
+  Check which folder a file sits in before reuse.
+- Monkeytype: GPL-3.0 [S46110]. Copied code makes the client's work
+  GPL.
+- A repo with no licence file: all rights are reserved, so no one
+  may copy or adapt it [S46111]. A tutorial starter template with
+  no licence is reading material, not a base.
+- A licence that allows reuse still asks for its notice; keep it.
+  [judgment]
+
 ## Libraries on this page's side of the line
 
 Spark (MIT) and mp4box.js (BSD-style) are permissive [S41129]
