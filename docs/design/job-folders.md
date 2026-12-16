@@ -33,10 +33,13 @@ given twice. A job number is the next free number under the client's
 folder, taken in a transaction on that client; `job` is create-only.
 
 **Collections** (all in `marketing-product-job.ts`):
-`client-number` (registry), `client-file` (the client's number and
+`client-number` (registry), `order-file` (one record per version of
+the shared order file, LEDGER 4kh, with links to its sections),
+`client-file` (the client's number and
 whether its folder is strict), `job` (number, kind, title, order,
 who opened it), `job-history` (append-only events), `step-record`
-(the `org/step-record.json` shape), `job-review`, `job-test`.
+(the `org/step-record.json` shape, with `orderFileVersion`: the
+version every agent read), `job-review`, `job-test`.
 
 **The job.** `MarketingServiceOrder` gains `jobNumber` and `title`.
 `task`, `agent-run`, `document`, `media-asset` and `cost-entry` gain an
@@ -72,7 +75,8 @@ a record reads the same on every host and after a restart (the live
 run found this: the file journal sorts keys, the memory Store does
 not). Layout, under `clients/C-0042/`: `profile.json`,
 `jobs/<job>-<kind>/` with `job.json`, `order-file/` (the order and the
-latest version of each onboarding document), `steps/<step>/vN/`,
+latest version of each onboarding document), `order-file/vN/` for every version,
+`steps/<step>/vN/`,
 `steps/<step>/record.json` (and `tasks.json`), `reviews/`, `tests/`,
 `media/`, `costs.json`, `history.jsonl`. The file host writes it to
 disk (`writeClientFolder`); the Postgres host gives the same tree from
@@ -92,7 +96,8 @@ number. `createFlow` takes `strictJobs` (default off).
 
 ## Not done, and to decide
 
-- **Strict by default.** A strict client refuses tasks, documents and
+- **Strict by default.** Opening a job in the monthly flow is the step
+  that flips `strictJobs` to on. A strict client refuses tasks, documents and
   costs without a job. The monthly flow (orchestrator, billing,
   media) does not open jobs yet, so `strictJobs` is off in sign-up
   until it does (a monthly plan could be one job a month). The lead

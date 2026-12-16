@@ -80,7 +80,7 @@ export type MarketingJob = z.infer<typeof MarketingJob>;
 /** What can happen in a job. */
 export const MarketingJobEventKind = z.enum([
   "opened", "step-started", "point-raised", "point-answered",
-  "point-closed", "step-closed", "version-saved", "review-filed",
+  "point-closed", "step-closed", "version-saved", "order-file", "review-filed",
   "test-run", "cost", "sign-off", "client-approval", "delivered",
   "closed",
 ]);
@@ -134,6 +134,8 @@ export const MarketingStepRecord = z.strictObject({
   role: text(1, 80),
   kind: z.enum(["make", "review", "sign-off"]),
   model: text(1, 80),
+  /** The version of the order file the agent read (LEDGER 4kh). */
+  orderFileVersion: z.number().int().min(1),
   round: z.number().int().min(1),
   started: Timestamp,
   finished: Timestamp.optional(),
@@ -159,6 +161,21 @@ export type MarketingStepRecord = z.infer<typeof MarketingStepRecord>;
 export const marketingStepRecordKey = (r: { jobNumber: string;
   artifact: string; kind: string; role: string; round: number }) =>
   `${r.jobNumber}/${r.artifact}/${r.kind}-${r.role}-r${r.round}`;
+
+/** The shared order file of a job (LEDGER 4kh), one record for each
+ * version: what each section holds, by link to the stored document or
+ * capture. Key: job and version. Never changed; a new version is a
+ * new record. */
+export const MarketingOrderFile = z.strictObject({
+  client: MarketingClientId,
+  jobNumber: MarketingJobNumber,
+  version: z.number().int().min(1),
+  sections: z.record(z.string().regex(/^[a-z0-9][a-z0-9-]{0,59}$/),
+    z.array(text(1, 200)).max(200)),
+  at: Timestamp,
+  by: MarketingJobBy,
+});
+export type MarketingOrderFile = z.infer<typeof MarketingOrderFile>;
 
 /** A review filed against a version of a step's work. Key: job, step
  * and its id. Never changed. */
@@ -194,6 +211,6 @@ export type MarketingJobTest = z.infer<typeof MarketingJobTest>;
 /** The collections whose new records name a job when the client's
  * folder is strict. */
 export const MARKETING_JOB_COLLECTIONS = [
-  "service-order", "task", "agent-run", "document", "media-asset",
+  "order-file", "service-order", "task", "agent-run", "document", "media-asset",
   "cost-entry", "step-record", "job-review", "job-test",
 ] as const;

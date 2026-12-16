@@ -8,9 +8,10 @@ import { join } from "node:path";
 import {
   marketingFixture, marketingFolderTree, marketingJobFolder,
   marketingLogEvent, marketingOpenJob, marketingSaveVersion,
-  marketingStartStep, marketingRaisePoint, marketingAnswerPoint,
+  marketingStartJobStep, marketingRaisePoint, marketingAnswerPoint,
   marketingClosePoint, marketingCloseStep, marketingFileReview,
-  marketingFileTest, marketingFileCost, marketingClientFolder,
+  marketingFileTest, marketingFileCost, marketingFileOrderFile,
+  marketingClientFolder,
   type MarketingJobEnv, type MarketingStepKey,
 } from "@payroll/marketing/marketing";
 import {
@@ -97,7 +98,17 @@ async function loop(env: MarketingJobEnv, client: string, job: string) {
   const rev = agent("quality-reviewer"), maker = agent("client-onboarding");
   const key: MarketingStepKey = { client, job, artifact: "onboarding-pack",
     kind: "review", role: "quality-reviewer", round: 1 };
-  await must("step started", marketingStartStep(env, key, rev, "sonnet-5.5"));
+  await must("order file version 1 filed", marketingFileOrderFile(env,
+    { client, jobNumber: job, version: 1, at: iso(),
+      by: agent("account-manager"),
+      sections: { "client-brief": ["onboarding-pack v1"],
+        "business-read": ["business read v1"],
+        assessments: ["assessment-website v1", "assessment-copy v1"],
+        "research-dossier": ["research dossier v1"],
+        "competitor-watch": ["competitor watch v1"],
+        "site-captures": ["capture of the current site"] } }));
+  await must("step started",
+    marketingStartJobStep(env, key, rev, "sonnet-5.5", 1));
   await must("point raised", marketingRaisePoint(env, key, rev, { id: "P1",
     text: "The access list names no owner for the domain.",
     rule: "onboarding pack: every access has an owner", kind: "blocking",
@@ -158,7 +169,7 @@ async function main() {
   const one = await marketingJobFolder(host.ports.store, c.client, job);
   const disk = (await readFile(join(root, "clients/C-0001/jobs",
     `${job}-website`, "history.jsonl"), "utf8")).trim().split("\n");
-  expect("history lines on disk", 13, disk.length);
+  expect("history lines on disk", 14, disk.length);
   await host.close();
   const again = await openHost();
   const back = await marketingClientFolder(again.ports.store, c.client);

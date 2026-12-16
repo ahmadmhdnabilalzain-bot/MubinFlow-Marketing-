@@ -50,7 +50,8 @@ import {
   MarketingSignupAccount, MarketingEffortRow, MarketingMeeting,
   MarketingClientNumberRow, MarketingClientFile, MarketingJob,
   MarketingJobEvent, MarketingStepRecord, MarketingJobReview,
-  MarketingJobTest, marketingJobEventKey, marketingStepRecordKey,
+  MarketingJobTest, MarketingOrderFile, marketingJobEventKey,
+  marketingStepRecordKey,
 } from "@payroll/contract";
 import { MarketingGateRecord } from "../services/gate-record";
 import { MarketingPlanShown } from "../services/plan-shown";
@@ -211,6 +212,8 @@ export const MARKETING_COLLECTIONS = {
   "step-record": def(MarketingStepRecord, marketingStepRecordKey),
   "job-review": def(MarketingJobReview,
     (r) => `${r.jobNumber}/${r.artifact}/${r.id}`, true),
+  "order-file": def(MarketingOrderFile,
+    (r) => `${r.jobNumber}/v${r.version}`, true),
   "job-test": def(MarketingJobTest, (r) => `${r.jobNumber}/${r.id}`, true),
 } as const;
 

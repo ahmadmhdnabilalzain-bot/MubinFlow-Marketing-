@@ -7,7 +7,8 @@ import {
 
 const step = (more: object = {}) => ({ client: "rimal-cafe",
   jobNumber: "C-0042-J007", artifact: "creative-brief", role: "qa",
-  kind: "review", model: "m", round: 1, started: "2026-12-16T09:00:00Z",
+  kind: "review", model: "m", orderFileVersion: 1, round: 1,
+  started: "2026-12-16T09:00:00Z",
   files: [], costUsd: 0, findings: 1, returns: 0, decidedBy: null,
   done: false, points: [{ id: "P1", text: "Vague.", rule: "brief",
     kind: "blocking", section: "offer", raisedBy: "qa", round: 1,

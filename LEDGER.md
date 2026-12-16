@@ -5890,3 +5890,11 @@ The owner's words are in
   closed point in that review. Still open with the owner: a phone or
   WhatsApp line near the buttons (G6) and what "Legal" covers (G7);
   nothing is invented for either.
+
+### 4kk. Hero pictures for R1 are approved (owner, 16 Dec)
+
+- **Owner**: "Approve hero pictures": three picture-model calls (about
+  0.18 USD) for the R1 hero wide in English and Arabic and the phone
+  poster, after the generation specialist approved the prompts.
+- **Decided**: the three calls run once each; the creative director
+  and the quality reviewer review the results before any page use.
