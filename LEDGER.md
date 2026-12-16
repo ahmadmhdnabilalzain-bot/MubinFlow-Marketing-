@@ -5664,3 +5664,11 @@ The owner's words are in
   the reference the build must match; the agent leaves out of a
   mockup anything the build cannot honour.
 
+
+### 4js. site-v3 concept approved, with the 3D model now (owner, 16 Dec)
+
+- **Owner**: "Approve with 3D model", on the lead's recommendation.
+- **Decided**: the concept in `site-v3/CONCEPT.md` (da740c20) is
+  approved: one thread of light through eight sector stations. The
+  Blender `.glb` station is made from the start, so the page may
+  claim "agency-scale"; GPU spend stays inside 8 USD.
