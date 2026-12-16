@@ -5580,3 +5580,22 @@ The owner's words are in
     one test picture and one test film inside the 8 USD GPU cap.
   - Keys (Runpod, OpenAI, Google) reach the session only through
     the secure credential form, never chat.
+
+### 4jn. The website designer manual joins the web packs (owner, 16 Dec)
+
+- **Owner**: supplied "The Ultimate Website Designer Agent" manual
+  (version 2.0, 16 Dec 2026) "before we build again. i need you to
+  make sure that all these rules and guidlines are already in the
+  repo and used by the agents related to website designs. ignore
+  GSAP".
+- **Decided**:
+  - Before site-v3 starts, every rule in the manual is checked
+    against the packs the web-developer agent loads, and against
+    the packs of the agents that judge sites (quality-reviewer,
+    creative-director, motion-design, seo-specialist, cro-specialist,
+    copywriter). What is missing or unreachable is written into the
+    right pack and linked from its entry, in the packs' own words.
+  - GSAP: the manual's mentions are ignored; 4dx stands.
+  - Where the manual and a recorded rule differ (the never list,
+    UAE only 4fq, no compliance claims), the recorded rule stands.
+  - The manual itself is not copied into the public repository.
