@@ -4,7 +4,13 @@ Use when building, reviewing or auditing a page. No automatic test
 proves conformance; automated tools find only part of the problems.
 [S11]
 
-Verified: 2026-12-14
+Verified: 2026-12-14; additions sourced 2026-12-16
+
+Map: Status and Recurring failures first; "Checks, in order" is the
+build list; "Media alternatives" for video and audio; "Tools" and
+"The testing mix" for what each test catches; "Choosing" and
+"Failure modes" last. Target is WCAG 2.2 AA, never a claim of
+conformance.
 
 ## Status
 
@@ -21,6 +27,9 @@ Verified: 2026-12-14
   AA at least for public services, and that 2.2 AA also meets that;
   how far it binds private marketing sites is not confirmed. [S12]
   Build to 2.2 AA anyway.
+- Currentness: re-read the WCAG status page and this file's Verified
+  date once a quarter, and before any audit that quotes a criterion;
+  a changed status is a change to this file. [judgment]
 
 ## The failures that recur
 
@@ -64,13 +73,79 @@ up 96% of detected errors. [S11] Fix them first.
     horizontal scroll.
 11. **Direction**: Arabic pages use `dir="rtl"` on `<html>`; see
     [bilingual RTL](../playbooks/bilingual-rtl-pages.md).
+12. **Lists and tables**: real `<ul>` or `<ol>` for lists; tabular data
+    in `<table>` with `<th scope>` and a `<caption>`; never a table
+    for layout. [S45615]
+13. **Custom controls**: a custom button answers Enter and Space; tabs,
+    menus and comboboxes follow the pattern's arrow-key map (tabs:
+    arrows move focus, Enter or Space activates). Native element first.
+    [S45614]
+14. **Traps**: Tab out of every widget, modal, embed and chat box; focus
+    must leave by keyboard, or the exit key is stated (2.1.2). [S45612]
+15. **Dialogs**: a name from its heading (`aria-labelledby`); native
+    `dialog.showModal()` makes the rest inert and sets focus to the
+    first focusable or the `autofocus` element; Esc closes. [S45620]
+16. **Hover and focus content**: a tooltip or menu opened by hover or
+    focus can be dismissed, hovered over and stays until dismissed
+    (1.4.13). [S45613]
+17. **Animation**: no text, control or state is reachable only through
+    an animation; every reveal ends in a state that stays. [judgment]
+
+## Media alternatives
+
+- Captions: synchronised captions for the speech in prerecorded video
+  (1.2.2, level A), naming speakers and meaningful sounds. [S10][S45601]
+  One file per language, `<track kind="captions" srclang>` with WebVTT.
+  [S45629] Caption both languages when both are spoken or offered
+  [judgment].
+- Transcript: audio-only content needs a text equivalent (1.2.1);
+  video-only needs one or an audio track. Put it beside the player.
+  [S45602]
+- Audio description: spoken description of prerecorded video where the
+  pictures carry meaning the audio lacks (1.2.5, level AA). None is
+  needed when the soundtrack already carries all of it. [S10][S45603]
+- Controls: every custom player button (play, mute, captions, full
+  screen) has a name, a key and a visible focus ring. [judgment]
+- Record in the `qa-report` which of the three was made, or "none
+  produced"; state it plainly.
 
 ## Tools
 
-An automated checker (axe, WAVE, Lighthouse accessibility audit) plus a
-scripted pass: the keyboard walk in `packages/site-judge`;
+An automated checker (axe-core, WAVE, Lighthouse accessibility audit)
+plus a scripted pass: the keyboard walk in `packages/site-judge`;
 no screen-reader tool exists, so none is claimed. Record what you used
 in the `qa-report`.
+
+## The testing mix
+
+Run each test below and record run or not run. No one test is enough;
+the set targets WCAG 2.2 AA and proves nothing by itself.
+
+- **Automated (axe-core and similar)**: every page, both languages.
+  Catches missing names, alt, labels, language, invalid ARIA and
+  contrast on flat colour. A vendor study of its own audits found 57
+  percent of issues by volume, so a pass leaves about half untested.
+  [S45600] Misses: whether alt text is right, reading order, focus
+  that is visible but hidden, text over images.
+- **Keyboard only**: Tab, Shift+Tab, Enter, Space, Esc, arrows, no
+  mouse. Catches traps, bad order, lost or hidden focus, and custom
+  controls that ignore keys. [S10]
+- **Screen reader**: names, roles, states announced, reading order,
+  mixed Arabic and Latin. The agent cannot run one: write the script
+  and mark it UNVERIFIED until a person runs it.
+- **Zoom and text resize**: 200% text size and 320 px reflow (the same
+  as 1280 px at 400% zoom), then the text-spacing values. Catches
+  clipped text, fixed-height boxes, controls pushed off screen. [S45610][S45611]
+- **Reduced motion**: setting on. Catches motion that does not stop and
+  content that exists only after an animation. [S12307]
+- **Forced colours and contrast**: emulate `forced-colors: active` and
+  `prefers-contrast: more`. Catches icons, borders, focus rings and
+  controls that vanish. [S252][S265][S268] See
+  [colour modes](colour-modes-and-status.md).
+- **Cognitive-load read**: an agent reads the page as a first visitor:
+  one task per screen, plain words, no timing pressure, nothing to
+  remember between steps, no motion near a form, an error can be
+  undone. Objectives from W3C's cognitive guidance. [S45609][judgment]
 
 ```html
 <label for="phone">Mobile number</label>

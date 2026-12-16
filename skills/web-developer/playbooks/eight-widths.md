@@ -8,7 +8,7 @@ material sheet and the idea in one sentence.
 **Output**: eight pictures per page per language, with notes, linked
 from the [`qa-report`](../templates/qa-report.md).
 
-Verified: 2026-12-14
+Verified: 2026-12-14; additions sourced 2026-12-16
 
 ## The widths
 
@@ -23,6 +23,12 @@ layouts are born and usually break; 1280 is the small laptop where
 most clients will open the link; 1440 is the width most designs are
 drawn at; 1920 is where a page that was only drawn at 1440 falls
 apart into a thin column or a stretched picture. [judgment]
+
+Also look at 1024 by 768 landscape and 768 by 1024 portrait as tablets,
+and a phone held in landscape (about 844 by 390). With a form open,
+check the on-screen keyboard and the safe areas
+([responsive layout](../frameworks/responsive-layout.md)). Emulated
+runs only; never write that a real device was used. [judgment]
 
 Breakpoints are still set where the content breaks, never at these
 numbers ([responsive layout](../frameworks/responsive-layout.md)).

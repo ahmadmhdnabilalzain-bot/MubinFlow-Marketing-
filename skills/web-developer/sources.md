@@ -8518,3 +8518,269 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - retrieved: 2026-12-16
 - tier: P
 - supports: use descriptive URLs: readable words rather than long ID numbers
+## S45600
+- title: Deque study: automated testing finds 57 percent of issues
+- publisher: Deque Systems
+- url: https://www.deque.com/blog/automated-testing-study-identifies-57-percent-of-digital-accessibility-issues/
+- published: 2021-03-10
+- retrieved: 2026-12-16
+- tier: S
+- supports: vendor study of axe-core results: 57 percent of issues by volume
+  found automatically in over 2,000 audits; the rest need manual checks
+## S45601
+- title: Understanding SC 1.2.2: Captions (Prerecorded)
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/captions-prerecorded.html
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: synchronised captions for prerecorded audio in video; include
+  speakers and non-speech sound
+## S45602
+- title: Understanding SC 1.2.1: Audio-only and Video-only (Prerecorded)
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/audio-only-and-video-only-prerecorded.html
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: text alternative for audio-only; alternative or audio track for
+  video-only
+## S45603
+- title: Understanding SC 1.2.5: Audio Description (Prerecorded)
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/audio-description-prerecorded.html
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: spoken description of visual content; not needed when the audio
+  carries it
+## S45605
+- title: env() CSS function
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/env
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: safe-area-inset-* keep content out of notches; keyboard-inset-*
+  for the on-screen keyboard
+## S45606
+- title: meta name=viewport
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta/name/viewport
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: viewport-fit=cover needs safe-area insets; interactive-widget sets
+  how the on-screen keyboard resizes
+## S45607
+- title: hover media feature
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/@media/hover
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: hover none means the main input cannot hover conveniently;
+  Baseline since December 2018
+## S45608
+- title: pointer media feature
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/@media/pointer
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: pointer values none, coarse and fine describe the primary pointing
+  device
+## S45609
+- title: Making Content Usable for People with Cognitive Disabilities
+- publisher: W3C
+- url: https://www.w3.org/TR/coga-usable/
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: objectives: help users focus, avoid distraction, do not rely on
+  memory, clear content, avoid timeouts and data loss
+## S45610
+- title: Understanding SC 1.4.4: Resize Text
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: text resizes to 200 percent without loss of content or function
+## S45611
+- title: Understanding SC 1.4.10: Reflow
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/reflow.html
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: 320 CSS px wide equals 1280 px at 400 percent zoom; single column
+  meets it
+## S45612
+- title: Understanding SC 2.1.2: No Keyboard Trap
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/no-keyboard-trap.html
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: focus must leave any component by keyboard; non-standard exit keys
+  must be stated
+## S45613
+- title: Understanding SC 1.4.13: Content on Hover or Focus
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: extra content on hover or focus is dismissible, hoverable and
+  persistent
+## S45614
+- title: Tabs pattern
+- publisher: W3C WAI ARIA Authoring Practices
+- url: https://www.w3.org/WAI/ARIA/apg/patterns/tabs/
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: arrow keys move between tabs; Home and End optional; Space or
+  Enter activates
+## S45615
+- title: Tables tutorial
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/tutorials/tables/
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: th for headers, td for data; scope for direction; caption names
+  the table
+## S45616
+- title: picture element
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/picture
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: picture with source elements selects an image by media condition
+  or type for art direction
+## S45617
+- title: img element
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: loading lazy defers an image; width and height avoid shift, vital
+  for lazy images
+## S45618
+- title: Client-side form validation: constraint validation
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Constraint_validation
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: novalidate switches off interactive validation; setCustomValidity
+  sets own message
+## S45619
+- title: Printing
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries/Printing
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: print style sheet by media attribute or @media print
+## S45620
+- title: dialog element
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: showModal makes the rest of the page inert; focus goes to first
+  focusable or autofocus element
+## S45621
+- title: popover global attribute
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/popover
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: popovers sit in the top layer; auto light-dismisses by click
+  outside or Esc; manual does not
+## S45622
+- title: details element
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: summary label; shared name makes a group where one opens at a time
+## S45623
+- title: mask-image
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/mask-image
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: opaque parts of the mask show, transparent parts hide; mask-mode
+  alpha or luminance
+## S45624
+- title: backdrop-filter
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/backdrop-filter
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: filters pixels behind an element up to the nearest backdrop root;
+  opacity below 1 makes a root
+## S45625
+- title: overflow-wrap
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/overflow-wrap
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: anywhere breaks long strings and counts the break in min-content
+  sizing; break-word does not
+## S45626
+- title: min-width
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/min-width
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: auto on flex and grid items resolves to the min-content size, so
+  long content can overflow
+## S45627
+- title: linear-gradient()
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/gradient/linear-gradient
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: a colour interpolation method such as in oklab sets the colour
+  space of the blend
+## S45628
+- title: mix-blend-mode
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/mix-blend-mode
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: blends an element with the content behind it; values include
+  multiply
+## S45629
+- title: Adding captions and subtitles to HTML video
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Audio_and_video_delivery/Adding_captions_and_subtitles_to_HTML5_video
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: track element with WebVTT files, one per language; captions differ
+  from subtitles
+## S45630
+- title: fetchpriority attribute
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/fetchpriority
+- published: n.d.
+- retrieved: 2026-12-16
+- tier: P
+- supports: values high, low, auto; a hint that complements preload

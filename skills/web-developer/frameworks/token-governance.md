@@ -20,7 +20,8 @@ Verified: 2026-12-13
    design tool's variables and the code tokens as one list, moved by
    an exchange file (`.tokens.json`, a Community Group draft [S195]) or
    by a script. Done when a change in one place is a pull in the other,
-   never a second typing.
+   never a second typing. The map of design names to code names lives
+   in [design system and tokens](design-system-and-tokens.md).
 3. Lock global styles in the builder so staff edit content, not tokens
    ([no-code and CMS builds](../playbooks/no-code-and-cms-builds.md)).
 
@@ -53,7 +54,8 @@ Semantic Versioning: MAJOR for an incompatible change, MINOR for added
 backward-compatible function, PATCH for a compatible fix. [S260]
 Applied to a token file [judgment]:
 
-- MAJOR: a token is removed or renamed, or its role changes.
+- MAJOR: a token is removed or renamed, or its role changes, or a
+  theme override (dark, Arabic) is added or dropped.
 - MINOR: a token is added, or a value changes in a way visitors see.
 - PATCH: a value fix nobody sees, a note, a name typo.
 
