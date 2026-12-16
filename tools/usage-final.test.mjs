@@ -31,6 +31,7 @@ const NOT_FINAL = {
   "community-rules": "input", "paid-media-plan": "input",
   "lifecycle-map": "input", "landing-page-spec": "input",
   "website-concept": "input", "website-copy": "input",
+  "website-brief": "input",
   "logo-brief": "input", "logo-routes": "input", "service-plan": "input",
   "change-order": "commercial paper", "client-update": "status note",
   "copy-deliverable": COVERED, "design-deliverable": COVERED,

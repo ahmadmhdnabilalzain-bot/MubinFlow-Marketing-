@@ -1,0 +1,21 @@
+# U02 live run: a test website order, the real flow tool
+
+order opened: /tmp/u02-ZpqW5R/order.json
+
+## W1 the set before any concept picture
+REFUSED website-visuals: no business read; no work
+REFUSED website-visuals: website-concept-pictures is not signed off
+
+## W2a page design before the set
+REFUSED website-design: no business read; no work
+REFUSED website-design: website-visuals is not signed off
+REFUSED website-design: website-copy is not signed off
+
+## W2 animation concepts before the set
+REFUSED website-motion: no business read; no work
+REFUSED website-motion: website-design is not signed off
+
+## W3 concept pictures before five approved concepts
+REFUSED website-concept-pictures: no business read; no work
+REFUSED website-concept-pictures: website-concept is not signed off
+

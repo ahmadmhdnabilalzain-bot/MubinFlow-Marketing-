@@ -1,0 +1,8 @@
+# U02 live run: a video order with a standing release present
+
+## video-deliverable: clientApproval=always waivedBy=undefined
+   standing release present (producer film-editor): {"ok":false,"code":"not-unless-standing","message":"This document's client approval is not waived by a standing release."} 
+
+## copy-deliverable: clientApproval=unless-standing waivedBy=["released-content-calendar","approved-message-flow","released-paid-plan"]
+   standing release present (producer copywriter): {"ok":true,"record":"r-1"} 
+

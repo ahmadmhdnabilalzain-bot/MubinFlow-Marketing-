@@ -189,6 +189,7 @@ export const MARKETING_SERVICES = [
       "website-concept-pictures",
       "website-copy",
       "website-visuals",
+      "website-design",
       "website-motion",
       "website-build",
       "website-launch",

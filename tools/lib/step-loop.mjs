@@ -35,7 +35,8 @@ export function decider(returns, limit = 2) {
 // owner and the client are never an approver here, whatever the loop's
 // escalation says elsewhere.
 export const PICTURE_STEPS = [
-  'website-concept-pictures', 'website-visuals', 'website-motion',
+  'website-concept-pictures', 'website-visuals', 'website-design',
+  'website-motion',
 ];
 export const PICTURE_APPROVER = 'creative-director';
 export const CONCEPT_COUNT = 5;

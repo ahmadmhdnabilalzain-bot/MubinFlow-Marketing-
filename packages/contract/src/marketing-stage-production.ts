@@ -113,6 +113,11 @@ import {
   MarketingWebsiteCopy,
 } from "./marketing-art-website-copy";
 import {
+  MARKETING_WEBSITE_DESIGN_HEADER,
+  MARKETING_WEBSITE_DESIGN_SECTIONS,
+  MarketingWebsiteDesign,
+} from "./marketing-art-website-design";
+import {
   MARKETING_WEBSITE_MOTION_HEADER,
   MARKETING_WEBSITE_MOTION_SECTIONS,
   MarketingWebsiteMotion,
@@ -233,6 +238,11 @@ export const MARKETING_STAGE_PRODUCTION = {
     schema: MarketingWebsiteVisuals,
     sections: MARKETING_WEBSITE_VISUALS_SECTIONS,
     header: MARKETING_WEBSITE_VISUALS_HEADER,
+  },
+  "website-design": {
+    schema: MarketingWebsiteDesign,
+    sections: MARKETING_WEBSITE_DESIGN_SECTIONS,
+    header: MARKETING_WEBSITE_DESIGN_HEADER,
   },
   "website-motion": {
     schema: MarketingWebsiteMotion,
