@@ -5848,3 +5848,18 @@ The owner's words are in
   case, the result checked against what should happen, and the run's
   output (and cost) filed with the unit. The lead re-runs a live
   scenario before accepting a unit, not only the worker's checks.
+
+### 4kh. One shared order file every agent reads (owner, 16 Dec)
+
+- **Owner**: steps are not only review and approval; when a client
+  shares details and asks for a website, what the first agents found
+  (scraping and analysing the site and everything) "has to be a shared
+  knowledge as well with them all, because otherwise how can they
+  review stuff that they don't know what is it exactly".
+- **Decided**: every order has one shared order file: the client's
+  intake and brief, the business read, the website assessment and the
+  other onboarding assessments, the research dossier, competitor
+  watch, captures of the current site, and every signed-off step so
+  far. Every producer and every reviewer on every step is given the
+  order file before working, and the step record names the version
+  they read. A step without it does not start.
