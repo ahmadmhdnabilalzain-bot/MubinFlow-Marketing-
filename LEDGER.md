@@ -6034,6 +6034,6 @@ The owner's words are in
   moving element gets its own layer, made by edits on the same base
   so they line up).
 - **Owner, same day**: "i need new concepts. it doesnt have to follow
-  what i shared", "otherwise i cant test the creativity". The five concepts are free in idea, style, palette
-  and light; the owner's pictures are only a bar for finish in the
+  what i shared", "otherwise i cant test the creativity". The five
+  concepts are free in idea, style, palette and light; the owner's pictures are only a bar for finish in the
   ranking, never a style to copy (this narrows 4kn).
