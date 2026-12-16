@@ -66,6 +66,7 @@ async function signUp(p: Page, email: string, business: string) {
   await p.fill("#code", /\d{6}/.exec(note)![0]);
   await p.click("button[type=submit]");
   await p.fill("#business", business);
+  await p.fill("#mobile", "050 000 0001");
   await p.check("input[name=accept]");
   await p.click("button[type=submit]");
   await p.waitForURL(/\/checkout\/[^/?]+$/);
@@ -82,7 +83,7 @@ async function payStandard(p: Page) {
 
 describe("sign-in by e-mail link", () => {
   let client = "";
-  it("a signed-up owner signs in by a link; a stranger gets none",
+  it("a signed-up owner signs in by a code; a stranger gets none",
     async () => {
       const a = await phone();
       client = await signUp(a.p, "owner@example.test", "Rimal Cafe");
@@ -91,21 +92,17 @@ describe("sign-in by e-mail link", () => {
       await p.goto(`${app.url}/sign-in`);
       await p.fill("#email", "Owner@Example.test");
       await p.click("form:has(#email) button");
-      await p.waitForSelector("[data-testid=link-sent]");
+      await p.waitForSelector("[data-testid=code-sent]");
       await shot(p, "sign-in-sent-en");
-      const link = p.locator("[data-testid=scripted-link] a");
-      expect(await link.count()).toBe(1);
-      expect(await p.locator("[data-testid=scripted-link]").innerText())
-        .toContain("Scripted");
-      const href = await link.getAttribute("href");
-      // opened in another browser, with no verifier: refused
-      const other = await phone();
-      await other.p.goto(`${app.url}${href}`);
-      expect(other.p.url()).toContain("/sign-in");
-      expect(await other.p.locator("p[role=alert]").innerText())
-        .toContain("browser you asked from");
-      await other.ctx.close();
-      await link.click();
+      const note = p.locator("[data-testid=scripted-code]");
+      expect(await note.innerText()).toContain("Scripted");
+      expect(await p.locator("a[href*=callback]").count()).toBe(0);
+      const code = (await note.innerText()).match(/\d{6}/)![0];
+      await p.fill("#code", "000000" === code ? "111111" : "000000");
+      await p.click("form:has(#code) button");
+      await p.waitForSelector("p[role=alert]");
+      await p.fill("#code", code);
+      await p.click("form:has(#code) button");
       await p.waitForURL(/\/client$/);
       expect(await main(p)).toContain("Your work");
       expect(await fits(p)).toBe(true);
@@ -114,8 +111,8 @@ describe("sign-in by e-mail link", () => {
       await s.p.goto(`${app.url}/sign-in`);
       await s.p.fill("#email", "stranger@example.test");
       await s.p.click("form:has(#email) button");
-      await s.p.waitForSelector("[data-testid=link-sent]");
-      expect(await s.p.locator("[data-testid=scripted-link] a").count())
+      await s.p.waitForSelector("[data-testid=code-sent]");
+      expect(await s.p.locator("[data-testid=scripted-code]").count())
         .toBe(0);
       await s.ctx.close();
     }, 240_000);
@@ -127,9 +124,12 @@ describe("sign-in by e-mail link", () => {
       await arabic(p);
       await p.fill("#email", "ops@example.test");
       await p.click("form:has(#email) button");
-      await p.waitForSelector("[data-testid=link-sent]");
+      await p.waitForSelector("[data-testid=code-sent]");
       await shot(p, "sign-in-sent-ar");
-      await p.click("[data-testid=scripted-link] a");
+      const code = (await p.locator("[data-testid=scripted-code]")
+        .innerText()).match(/\d{6}/)![0];
+      await p.fill("#code", code);
+      await p.click("form:has(#code) button");
       await p.waitForURL(/\/operator/);
       await ctx.close();
       expect(client).not.toBe("");

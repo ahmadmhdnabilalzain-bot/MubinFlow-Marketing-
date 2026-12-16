@@ -852,12 +852,14 @@
   {
     "id": "4ft",
     "class": "rule",
-    "grade": "conflict",
+    "grade": "partial",
     "evidence": [
-      "packages/marketing/tests/marketing/services/release-silence.test.ts",
-      "apps/web/src/server/supabase.ts"
+      "apps/web/tests/sign-in-code.test.ts",
+      "apps/web/tests/auth.test.ts",
+      "packages/engine/tests/marketing/silence.test.ts",
+      "packages/marketing/tests/marketing/services/release-silence.test.ts"
     ],
-    "fix": "code sign-in; fixed windows"
+    "fix": "wire stage final and the 5 day and 24 h revision times"
   },
   {
     "id": "4fu",

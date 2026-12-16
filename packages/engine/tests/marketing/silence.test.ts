@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import fc from "fast-check";
 import {
   marketingIsSilenceProof, marketingSilenceProof, marketingSilenceVerdict,
+  MARKETING_FINAL_WINDOW_HOURS, MARKETING_FIRST_WINDOW_HOURS,
+  MARKETING_PREVIEW_LEAD_HOURS, MARKETING_REVISION_HOURS,
   MARKETING_SILENCE_MAX_HOURS, type MarketingSilenceFacts,
 } from "../../src/marketing/silence";
 
@@ -16,18 +18,38 @@ const NOT_PIECES = ["agency-recommendation", "period-budget",
   "budget-allocation", "marketing-strategy", "content-calendar"];
 
 describe("silence approves a piece", () => {
-  it("after the default window, not at it", () => {
-    expect(marketingSilenceVerdict(base({ now: at(24) })))
-      .toMatchObject({ approved: false, why: "not-yet" });
-    const v = marketingSilenceVerdict(base({ now: at(24.5) }));
-    expect(v).toEqual({ approved: true, window: 24, hoursWaited: 24.5 });
+  it("holds the owner's windows: 5 days, 48 h, 24 h, 24 h (4ft)", () => {
+    expect([MARKETING_PREVIEW_LEAD_HOURS, MARKETING_FIRST_WINDOW_HOURS,
+      MARKETING_REVISION_HOURS, MARKETING_FINAL_WINDOW_HOURS])
+      .toEqual([120, 48, 24, 24]);
   });
 
-  it("uses the client's own window", () => {
-    expect(marketingSilenceVerdict(base({ window: 48, now: at(30) })))
+  it("the first preview: after 48 h, not at it", () => {
+    expect(marketingSilenceVerdict(base({ now: at(48) })))
       .toMatchObject({ approved: false, why: "not-yet" });
-    expect(marketingSilenceVerdict(base({ window: 48, now: at(50) })))
+    expect(marketingSilenceVerdict(base({ now: at(48.5) })))
+      .toEqual({ approved: true, window: 48, hoursWaited: 48.5 });
+  });
+
+  it("the final preview: after 24 h, not at it", () => {
+    const f = { stage: "final" as const };
+    expect(marketingSilenceVerdict(base({ ...f, now: at(24) })))
+      .toMatchObject({ approved: false, why: "not-yet" });
+    expect(marketingSilenceVerdict(base({ ...f, now: at(24.5) })))
+      .toEqual({ approved: true, window: 24, hoursWaited: 24.5 });
+  });
+
+  it("a client may lengthen a window, never shorten it", () => {
+    expect(marketingSilenceVerdict(base({ window: 72, now: at(60) })))
+      .toMatchObject({ approved: false, why: "not-yet" });
+    expect(marketingSilenceVerdict(base({ window: 72, now: at(80) })))
+      .toMatchObject({ approved: true, window: 72 });
+    expect(marketingSilenceVerdict(base({ window: 1, now: at(30) })))
+      .toMatchObject({ approved: false, why: "not-yet" });
+    expect(marketingSilenceVerdict(base({ window: 1, now: at(50) })))
       .toMatchObject({ approved: true, window: 48 });
+    expect(marketingSilenceVerdict(base({ stage: "final", window: 6,
+      now: at(10) }))).toMatchObject({ approved: false, why: "not-yet" });
   });
 
   it("never when the window is never, at any wait", () => {
@@ -60,7 +82,7 @@ describe("silence approves a piece", () => {
   });
 
   it("is monotone: once approved, a later time approves too", () => {
-    fc.assert(fc.property(hours, hours, fc.integer({ min: 1, max: 720 }),
+    fc.assert(fc.property(hours, hours, fc.integer({ min: 48, max: 720 }),
       (a, b, w) => {
         const [lo, hi] = a <= b ? [a, b] : [b, a];
         const first = marketingSilenceVerdict(base({ window: w,
@@ -72,7 +94,7 @@ describe("silence approves a piece", () => {
   });
 
   it("approves only when the wait is longer than the window", () => {
-    fc.assert(fc.property(hours, fc.integer({ min: 1, max: 720 }),
+    fc.assert(fc.property(hours, fc.integer({ min: 48, max: 720 }),
       (h, w) => {
         const v = marketingSilenceVerdict(base({ window: w, now: at(h) }));
         if (v.approved) {
@@ -103,7 +125,7 @@ describe("silence approves a piece", () => {
     expect(marketingSilenceVerdict(base({ step: "release" })))
       .toMatchObject({ approved: false, why: "no-approval-by-silence" });
     expect(marketingSilenceVerdict(base({ step: "release",
-      approvedBySilence: true })).approved).toBe(true);
+      approvedBySilence: true, now: at(50) })).approved).toBe(true);
   });
 
   it("never throws, on any input", () => {

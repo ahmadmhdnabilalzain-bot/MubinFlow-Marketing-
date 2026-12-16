@@ -23,7 +23,7 @@ export const standard = tierLinesFrom({
     { platform: "instagram", kind: "short-video", presents: "reel",
       lengthSeconds: 15, perWeek: 2, priceEach: "75.47" }],
   services: [{ service: "search", workId: "search-month",
-    name: "SEO and GEO", priceMonthly: "137.72" }] })!;
+    name: "SEO, GEO, AEO, AIO and SXO", priceMonthly: "137.72" }] })!;
 export const BOOSTING_FILS = 40_000;
 
 export function world(opts: { fee?: string; strict?: boolean } = {}) {
@@ -56,7 +56,9 @@ export async function signedUp(w: ReturnType<typeof world>) {
   const s = await w.flow.start("Owner@Example.test");
   if (!s.ok) throw new Error(s.message);
   await w.flow.confirm(s.proof, w.proof.sent.at(-1)!.code);
-  const c = await w.flow.complete({ email: "owner@example.test",
+  const c = await w.flow.complete({
+    mobile: "0500000001",
+    email: "owner@example.test",
     business: "Rimal Cafe", terms: w.texts.terms.version,
     privacy: w.texts.privacy.version });
   if (!c.ok) throw new Error(c.message);

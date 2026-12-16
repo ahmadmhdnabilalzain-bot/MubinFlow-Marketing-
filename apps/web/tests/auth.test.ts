@@ -1,4 +1,3 @@
-import { createHash } from "node:crypto";
 import { afterEach, describe, expect, it } from "vitest";
 import { storeBook } from "@payroll/marketing-signup";
 import {
@@ -15,54 +14,49 @@ const script = (status: number, json: unknown) =>
     http: async (r) => { seen.push(r); return { status, json }; } });
 afterEach(() => { seen.length = 0; });
 
-describe("sign-in by e-mail link (Supabase, PKCE)", () => {
-  it("asks for the link with a challenge; the key is a header only",
+describe("sign-in by e-mail code (Supabase, no link)", () => {
+  it("asks for a code with the address alone; the key is a header only",
     async () => {
-      const r = await script(200, {}).sendLink("noor@example.test");
-      if (!r.ok) throw new Error(r.message);
+      const r = await script(200, {}).sendCode("noor@example.test");
+      expect(r).toEqual({ ok: true });
       const q = seen[0]!;
       expect(q.url).toBe("https://abc.supabase.co/auth/v1/otp");
       expect(q.headers.apikey).toBe(KEY);
       expect(q.url).not.toContain(KEY);
-      const b = JSON.parse(q.body);
-      expect(b).toMatchObject({ email: "noor@example.test",
-        code_challenge_method: "s256", create_user: false });
-      expect(b.code_challenge).toBe(createHash("sha256")
-        .update(r.verifier).digest("base64url"));
-      expect(q.body).not.toContain(r.verifier);
+      // a challenge or a redirect would make the mail a link
+      expect(JSON.parse(q.body)).toEqual({ email: "noor@example.test",
+        create_user: false });
     });
 
   it("gives the provider's own words when it refuses", async () => {
     const r = await script(429, { msg: "email rate limit exceeded" })
-      .sendLink("a@example.test");
+      .sendCode("a@example.test");
     expect(r).toEqual({ ok: false, message: "email rate limit exceeded" });
   });
 
-  it("exchanges the code with the verifier for a confirmed person",
-    async () => {
-      const p = script(200, { access_token: "t".repeat(40),
-        user: { id: "7c1f", email: "Noor@Example.test",
-          email_confirmed_at: "2026-12-07T08:00:00Z" } });
-      const r = await p.verify("code-1", "verifier-1");
-      expect(r).toEqual({ ok: true, who: { subject: "7c1f",
-        email: "Noor@Example.test" } });
-      expect(seen[0]!.url).toBe(
-        "https://abc.supabase.co/auth/v1/token?grant_type=pkce");
-      expect(JSON.parse(seen[0]!.body)).toEqual({ auth_code: "code-1",
-        code_verifier: "verifier-1" });
-    });
+  it("exchanges the code for a confirmed person", async () => {
+    const p = script(200, { access_token: "t".repeat(40),
+      user: { id: "7c1f", email: "Noor@Example.test",
+        email_confirmed_at: "2026-12-07T08:00:00Z" } });
+    const r = await p.verifyCode("noor@example.test", "123456");
+    expect(r).toEqual({ ok: true, who: { subject: "7c1f",
+      email: "Noor@Example.test" } });
+    expect(seen[0]!.url).toBe("https://abc.supabase.co/auth/v1/verify");
+    expect(JSON.parse(seen[0]!.body)).toEqual({ type: "email",
+      email: "noor@example.test", token: "123456" });
+  });
 
   it("does not take an address the provider has not confirmed",
     async () => {
       const r = await script(200, { user: { id: "1",
-        email: "x@example.test" } }).verify("c", "v");
+        email: "x@example.test" } }).verifyCode("x@example.test", "1");
       expect(r.ok).toBe(false);
     });
 
   it("keeps the token out of what it says", async () => {
     const r = await script(400, { error_description:
-      "invalid flow state" }).verify("c", "v");
-    expect(r).toEqual({ ok: false, message: "invalid flow state" });
+      "token has expired" }).verifyCode("a@example.test", "1");
+    expect(r).toEqual({ ok: false, message: "token has expired" });
   });
 });
 
