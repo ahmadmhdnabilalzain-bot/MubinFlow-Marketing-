@@ -54,6 +54,9 @@ const faults = [
   { id: "F19-core-left-out-of-the-prompt", file: `${S}/council-prompts.ts`,
     from: "item ids are cited\", i.core.text),",
     to: "item ids are cited\", \"\"),", },
+  { id: "F20-cheap-seat-on-a-client-job", file: `${S}/council-run.ts`,
+    from: "if (CLIENT_JOB.test(input.job) && cheap.length > 0) {",
+    to: "if (false) {" },
 ];
 
 const test = () => {
