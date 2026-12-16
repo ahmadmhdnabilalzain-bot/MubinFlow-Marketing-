@@ -5717,3 +5717,19 @@ The owner's words are in
 - **Owner, same day**: website pictures use Nano Banana 3, not GPT
   Image 2.6, for its editing: refinements are instruction edits of
   the chosen picture, each counted against the cap.
+
+### 4jx. Blender builds the scene, the picture model renders it (owner, 16 Dec)
+
+- **Owner**: building the design in Blender and then rendering it
+  with Nano Banana, using the Blender scene as the reference, "is a
+  very strong combination", for pictures now and films later.
+- **Decided** (lead agrees): Blender owns shape, camera and layout;
+  the picture or film model owns the look. Our scene kit renders the
+  passes free on the GPU studio (clay, depth, normals, object masks,
+  pixel-aligned); Nano Banana 3 takes them as references (up to 14)
+  with the chosen concept as the style reference, then splits the
+  result into layers. Films: the Blender camera move gives the start
+  and end frames or the reference clip. site-v3 order: four concept
+  pictures (owner picks), the chosen look built in Blender, the
+  final stills rendered from its passes, so the live 3D scene and
+  the pictures match. Each model call counts against the cap.
