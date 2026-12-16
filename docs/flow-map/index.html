@@ -85,8 +85,8 @@ summary.bad{color:var(--bad)}
 <p class="sub">LEDGER 4lm, 4lo, 4lu, 4ln. 8 of 15 steps proven by code and
 tests. Generated from flow.json; nothing here is written by hand.</p>
 <p class="key">Red and dashed: no proof (missing). Dotted back-arrows are
-loops; pills are approvals. 13 elements are red.</p>
-<svg class="chart" viewBox="0 0 1160 4113" role="img" aria-label="Flowchart of
+loops; pills are approvals. 19 elements are red.</p>
+<svg class="chart" viewBox="0 0 1160 4316" role="img" aria-label="Flowchart of
 the website job">
 <defs>
 <marker id="arrow-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7"
@@ -146,21 +146,38 @@ made</text>
 <path class="edge next ok" d="M375,2711 V2771" marker-end="url(#arrow-ok)"/>
 <path class="edge next ok" d="M375,2894 V2954" marker-end="url(#arrow-ok)"/>
 <path class="edge next ok" d="M375,3028 V3088" marker-end="url(#arrow-ok)"/>
+<text x="383" y="3044" class="l ok" text-anchor="start">after providers approve
+us</text>
+<path class="edge next bad" d="M500,2991 H825 V3088"
+marker-end="url(#arrow-bad)"/>
+<text x="508" y="2985" class="l bad" text-anchor="start">today: until
+then</text>
+<path class="edge next ok" d="M825,3162 V3222" marker-end="url(#arrow-ok)"/>
+<path class="edge next ok" d="M825,3280 V3340" marker-end="url(#arrow-ok)"/>
+<path class="edge loop bad" d="M700,3411.5 H674 V3251 H700"
+marker-end="url(#arrow-bad)"/>
+<text x="666" y="3319.25" class="l bad" text-anchor="end">wrong: the client
+is</text>
+<text x="666" y="3331.25" class="l bad" text-anchor="end">told what to
+fix</text>
+<path class="edge yes bad" d="M700,3411.5 H685 V3525 H375 V3543"
+marker-end="url(#arrow-bad)"/>
+<text x="679" y="3405.5" class="l bad" text-anchor="end">yes</text>
 <path class="edge next ok" d="M375,3162 V3222" marker-end="url(#arrow-ok)"/>
-<path class="edge next ok" d="M375,3280 V3340" marker-end="url(#arrow-ok)"/>
-<path class="edge next ok" d="M375,3437 V3497" marker-end="url(#arrow-ok)"/>
-<path class="edge next ok" d="M375,3555 V3615" marker-end="url(#arrow-ok)"/>
-<path class="edge yes ok" d="M500,3686.5 H700" marker-end="url(#arrow-ok)"/>
-<text x="508" y="3680.5" class="l ok" text-anchor="start">yes</text>
-<path class="edge loop ok" d="M825,3615 V3593 H405 V3615"
+<path class="edge next ok" d="M375,3280 V3543" marker-end="url(#arrow-ok)"/>
+<path class="edge next ok" d="M375,3640 V3700" marker-end="url(#arrow-ok)"/>
+<path class="edge next ok" d="M375,3758 V3818" marker-end="url(#arrow-ok)"/>
+<path class="edge yes ok" d="M500,3889.5 H700" marker-end="url(#arrow-ok)"/>
+<text x="508" y="3883.5" class="l ok" text-anchor="start">yes</text>
+<path class="edge loop ok" d="M825,3818 V3796 H405 V3818"
 marker-end="url(#arrow-ok)"/>
-<text x="411" y="3579" class="l ok" text-anchor="start">patch round done:</text>
-<text x="411" y="3591" class="l ok" text-anchor="start">client looks
+<text x="411" y="3782" class="l ok" text-anchor="start">patch round done:</text>
+<text x="411" y="3794" class="l ok" text-anchor="start">client looks
 again</text>
-<path class="edge no ok" d="M375,3758 V3818" marker-end="url(#arrow-ok)"/>
-<text x="383" y="3774" class="l ok" text-anchor="start">no: final version
+<path class="edge no ok" d="M375,3961 V4021" marker-end="url(#arrow-ok)"/>
+<text x="383" y="3977" class="l ok" text-anchor="start">no: final version
 agreed</text>
-<path class="edge next ok" d="M375,3928 V4010" marker-end="url(#arrow-ok)"/>
+<path class="edge next ok" d="M375,4131 V4213" marker-end="url(#arrow-ok)"/>
 <path class="edge approval ok" d="M500,934.5 H507 V920 H514"
 marker-end="url(#arrow-ok)"/>
 <path class="edge approval ok" d="M500,542 H507 V521 H514"
@@ -179,9 +196,9 @@ marker-end="url(#arrow-ok)"/>
 marker-end="url(#arrow-ok)"/>
 <path class="edge approval ok" d="M500,3125 H507 V3117 H514"
 marker-end="url(#arrow-ok)"/>
-<path class="edge approval ok" d="M500,3873 H507 V3847 H514"
+<path class="edge approval ok" d="M500,4076 H507 V4050 H514"
 marker-end="url(#arrow-ok)"/>
-<path class="edge approval ok" d="M500,3873 H507 V3913 H514"
+<path class="edge approval ok" d="M500,4076 H507 V4116 H514"
 marker-end="url(#arrow-ok)"/>
 <g id="n-start">
 <rect class="shape bad" x="250" y="30" width="250" height="58" rx="8"/>
@@ -420,6 +437,34 @@ hosting</text>
 <text x="375" y="3020" class="p bad" text-anchor="middle">missing: hosting-ask,
 agents</text>
 </g>
+<g id="n-host-guide">
+<rect class="shape bad" x="700" y="3088" width="250" height="74" rx="8"/>
+<text x="825" y="3107" class="t" text-anchor="middle">Set-up guide with
+pictures</text>
+<text x="825" y="3123" class="t" text-anchor="middle">sent</text>
+<text x="825" y="3137" class="s" text-anchor="middle">
+</text>
+<text x="825" y="3154" class="p bad" text-anchor="middle">missing: host-guide,
+agents</text>
+</g>
+<g id="n-host-steps">
+<rect class="shape bad" x="700" y="3222" width="250" height="58" rx="8"/>
+<text x="825" y="3241" class="t" text-anchor="middle">Client does the
+steps</text>
+<text x="825" y="3255" class="s" text-anchor="middle">
+</text>
+<text x="825" y="3272" class="p bad" text-anchor="middle">missing: host-steps,
+agents</text>
+</g>
+<g id="n-host-ok">
+<polygon class="shape bad" points="825,3340 950,3411.5 825,3483 700,3411.5"/>
+<text x="825" y="3387" class="t" text-anchor="middle">Records and site</text>
+<text x="825" y="3403" class="t" text-anchor="middle">right?</text>
+<text x="825" y="3417" class="s" text-anchor="middle">project-manager</text>
+<text x="825" y="3430" class="s" text-anchor="middle">(sonnet-5-5)</text>
+<text x="825" y="3447" class="p bad" text-anchor="middle">missing:
+host-verify</text>
+</g>
 <g id="n-host-grant">
 <rect class="shape bad" x="250" y="3088" width="250" height="74" rx="8"/>
 <text x="375" y="3107" class="t" text-anchor="middle">One link: the client
@@ -439,67 +484,67 @@ hosting</text>
 agents</text>
 </g>
 <g id="n-host-check">
-<rect class="shape bad" x="250" y="3340" width="250" height="97" rx="8"/>
-<text x="375" y="3359" class="t" text-anchor="middle">Live check of the
+<rect class="shape bad" x="250" y="3543" width="250" height="97" rx="8"/>
+<text x="375" y="3562" class="t" text-anchor="middle">Live check of the
 site</text>
-<text x="375" y="3373" class="s" text-anchor="middle">cro-specialist
+<text x="375" y="3576" class="s" text-anchor="middle">cro-specialist
 (sonnet-5-5),</text>
-<text x="375" y="3386" class="s" text-anchor="middle">operations-manager
+<text x="375" y="3589" class="s" text-anchor="middle">operations-manager
 (sonnet-5-5),</text>
-<text x="375" y="3399" class="s" text-anchor="middle">seo-specialist
+<text x="375" y="3602" class="s" text-anchor="middle">seo-specialist
 (sonnet-5-5), web-developer</text>
-<text x="375" y="3412" class="s" text-anchor="middle">(sonnet-5-5)</text>
-<text x="375" y="3429" class="p bad" text-anchor="middle">missing:
+<text x="375" y="3615" class="s" text-anchor="middle">(sonnet-5-5)</text>
+<text x="375" y="3632" class="p bad" text-anchor="middle">missing:
 live-check</text>
 </g>
 <g id="n-host-revoke">
-<rect class="shape bad" x="250" y="3497" width="250" height="58" rx="8"/>
-<text x="375" y="3516" class="t" text-anchor="middle">Grant revoked or
+<rect class="shape bad" x="250" y="3700" width="250" height="58" rx="8"/>
+<text x="375" y="3719" class="t" text-anchor="middle">Grant revoked or
 expired</text>
-<text x="375" y="3530" class="s" text-anchor="middle">
+<text x="375" y="3733" class="s" text-anchor="middle">
 </text>
-<text x="375" y="3547" class="p bad" text-anchor="middle">missing: host-revoke,
+<text x="375" y="3750" class="p bad" text-anchor="middle">missing: host-revoke,
 agents</text>
 </g>
 <g id="n-changes">
-<polygon class="shape ok" points="375,3615 500,3686.5 375,3758 250,3686.5"/>
-<text x="375" y="3662" class="t" text-anchor="middle">Client wants</text>
-<text x="375" y="3678" class="t" text-anchor="middle">changes?</text>
-<text x="375" y="3692" class="s" text-anchor="middle">web-developer</text>
-<text x="375" y="3705" class="s" text-anchor="middle">(sonnet-5-5),
+<polygon class="shape ok" points="375,3818 500,3889.5 375,3961 250,3889.5"/>
+<text x="375" y="3865" class="t" text-anchor="middle">Client wants</text>
+<text x="375" y="3881" class="t" text-anchor="middle">changes?</text>
+<text x="375" y="3895" class="s" text-anchor="middle">web-developer</text>
+<text x="375" y="3908" class="s" text-anchor="middle">(sonnet-5-5),
 client</text>
-<text x="375" y="3722" class="p ok" text-anchor="middle">proven (1)</text>
+<text x="375" y="3925" class="p ok" text-anchor="middle">proven (1)</text>
 </g>
 <g id="n-adjust">
-<rect class="shape bad" x="700" y="3615" width="250" height="58" rx="8"/>
-<text x="825" y="3634" class="t" text-anchor="middle">Adjustment through the
+<rect class="shape bad" x="700" y="3818" width="250" height="58" rx="8"/>
+<text x="825" y="3837" class="t" text-anchor="middle">Adjustment through the
 chat</text>
-<text x="825" y="3648" class="s" text-anchor="middle">web-developer
+<text x="825" y="3851" class="s" text-anchor="middle">web-developer
 (sonnet-5-5), client</text>
-<text x="825" y="3665" class="p bad" text-anchor="middle">missing:
+<text x="825" y="3868" class="p bad" text-anchor="middle">missing:
 adjust-record, adjust-chat</text>
 </g>
 <g id="n-live">
-<rect class="shape bad" x="250" y="3818" width="250" height="110" rx="8"/>
-<text x="375" y="3837" class="t" text-anchor="middle">QA, deploy live, live
+<rect class="shape bad" x="250" y="4021" width="250" height="110" rx="8"/>
+<text x="375" y="4040" class="t" text-anchor="middle">QA, deploy live, live
 check</text>
-<text x="375" y="3851" class="s" text-anchor="middle">cro-specialist
+<text x="375" y="4054" class="s" text-anchor="middle">cro-specialist
 (sonnet-5-5),</text>
-<text x="375" y="3864" class="s" text-anchor="middle">operations-manager
+<text x="375" y="4067" class="s" text-anchor="middle">operations-manager
 (sonnet-5-5),</text>
-<text x="375" y="3877" class="s" text-anchor="middle">project-manager
+<text x="375" y="4080" class="s" text-anchor="middle">project-manager
 (sonnet-5-5),</text>
-<text x="375" y="3890" class="s" text-anchor="middle">seo-specialist
+<text x="375" y="4093" class="s" text-anchor="middle">seo-specialist
 (sonnet-5-5), web-developer</text>
-<text x="375" y="3903" class="s" text-anchor="middle">(sonnet-5-5),
+<text x="375" y="4106" class="s" text-anchor="middle">(sonnet-5-5),
 client</text>
-<text x="375" y="3920" class="p bad" text-anchor="middle">missing:
+<text x="375" y="4123" class="p bad" text-anchor="middle">missing:
 live-record-calls</text>
 </g>
 <g id="n-end">
-<rect class="shape ok" x="250" y="4010" width="250" height="43" rx="24"/>
-<text x="375" y="4029" class="t" text-anchor="middle">Delivered</text>
-<text x="375" y="4043" class="s" text-anchor="middle">
+<rect class="shape ok" x="250" y="4213" width="250" height="43" rx="24"/>
+<text x="375" y="4232" class="t" text-anchor="middle">Delivered</text>
+<text x="375" y="4246" class="s" text-anchor="middle">
 </text>
 </g>
 <g id="n-ok-brief">
@@ -563,17 +608,17 @@ access</text>
 ok-grant-client</text>
 </g>
 <g id="n-ok-final">
-<rect class="shape pill bad" x="514" y="3818" width="170" height="58" rx="25"/>
-<text x="599" y="3835" class="t small" text-anchor="middle">Client's final
+<rect class="shape pill bad" x="514" y="4021" width="170" height="58" rx="25"/>
+<text x="599" y="4038" class="t small" text-anchor="middle">Client's final
 approval</text>
-<text x="599" y="3851" class="p bad" text-anchor="middle">missing:
+<text x="599" y="4054" class="p bad" text-anchor="middle">missing:
 ok-final-client</text>
 </g>
 <g id="n-ok-launch">
-<rect class="shape pill ok" x="514" y="3884" width="170" height="58" rx="25"/>
-<text x="599" y="3901" class="t small" text-anchor="middle">Launch
+<rect class="shape pill ok" x="514" y="4087" width="170" height="58" rx="25"/>
+<text x="599" y="4104" class="t small" text-anchor="middle">Launch
 sign-off</text>
-<text x="599" y="3917" class="p ok" text-anchor="middle">approval:
+<text x="599" y="4120" class="p ok" text-anchor="middle">approval:
 operations-manager</text>
 </g>
 </svg>
@@ -1101,6 +1146,47 @@ of this node is read from code</li>
 </ul>
 </details>
 <details>
+<summary class="bad">step: Set-up guide with pictures sent &mdash;
+missing</summary>
+<ul>
+<li class="no">4mb: until providers approve us, the client gets a set-up guide
+with pictures for their provider &mdash; 4mb: no code produces or sends a
+provider set-up guide yet</li>
+<li class="no">4lx: every agent of the node is read from code &mdash; no agent
+of this node is read from code</li>
+</ul>
+</details>
+<details>
+<summary class="bad">step: Client does the steps &mdash; missing</summary>
+<ul>
+<li class="no">4mb: the client does the steps and says when done &mdash; 4mb: no
+code records the client's set-up steps or their completion</li>
+<li class="no">4lx: every agent of the node is read from code &mdash; no agent
+of this node is read from code</li>
+</ul>
+</details>
+<details>
+<summary class="bad">decision: Records and site right? &mdash; missing</summary>
+<ul>
+<li class="no">4mb: the agent checks the DNS records and the live site and says
+what is wrong &mdash; the agent checks the DNS records and the live site and
+says what is wrong: packages/site-deploy/src/live-check.ts liveCheck: no code of
+the flow calls it, only tests<br>
+<code>packages/site-deploy/src/resolve-check.ts</code>
+<br>
+<code>export: recordProblems</code>
+<br>
+<code>test: packages/site-deploy/tests/live.test.ts</code>
+<br>
+<code>packages/site-deploy/src/live-check.ts</code>
+<br>
+<code>export: liveCheck</code>
+<br>
+<code>test: packages/site-deploy/tests/live.test.ts</code>
+</li>
+</ul>
+</details>
+<details>
 <summary class="bad">step: One link: the client grants access &mdash;
 missing</summary>
 <ul>
@@ -1492,6 +1578,45 @@ returns<br>
 <code>export: chosenProblems</code>
 <br>
 <code>test: tools/website-flow.test.mjs</code>
+</li>
+</ul>
+</details>
+<details>
+<summary class="bad">next: hosting to host-guide: today: until then &mdash;
+missing</summary>
+<ul>
+<li class="no">4mb: until providers approve us, the client gets a set-up guide
+with pictures for their provider &mdash; 4mb: no code produces or sends a
+provider set-up guide yet</li>
+</ul>
+</details>
+<details>
+<summary class="bad">loop: host-ok to host-steps: wrong: the client is told what
+to fix &mdash; missing</summary>
+<ul>
+<li class="no">4mb: records or site wrong: the client is told what is wrong and
+does the step again &mdash; 4mb: nothing sends the findings back to the client
+yet</li>
+</ul>
+</details>
+<details>
+<summary class="bad">yes: host-ok to host-check: yes &mdash; missing</summary>
+<ul>
+<li class="no">4mb: the agent checks the DNS records and the live site and says
+what is wrong &mdash; the agent checks the DNS records and the live site and
+says what is wrong: packages/site-deploy/src/live-check.ts liveCheck: no code of
+the flow calls it, only tests<br>
+<code>packages/site-deploy/src/resolve-check.ts</code>
+<br>
+<code>export: recordProblems</code>
+<br>
+<code>test: packages/site-deploy/tests/live.test.ts</code>
+<br>
+<code>packages/site-deploy/src/live-check.ts</code>
+<br>
+<code>export: liveCheck</code>
+<br>
+<code>test: packages/site-deploy/tests/live.test.ts</code>
 </li>
 </ul>
 </details>
@@ -2150,6 +2275,15 @@ w-domain-connect is building it</li>
 <li class="no">4mb: the agent sets the DNS records and the hosting link through
 the grant, every change logged &mdash; 4mb: no code sets DNS or hosting through
 a grant and logs it yet</li>
+<li class="no">4mb: until providers approve us, the client gets a set-up guide
+with pictures for their provider &mdash; 4mb: no code produces or sends a
+provider set-up guide yet</li>
+<li class="no">4mb: the client does the steps and says when done &mdash; 4mb: no
+code records the client's set-up steps or their completion</li>
+<li class="no">4mb: the agent checks the DNS records and the live site and says
+what is wrong &mdash; the agent checks the DNS records and the live site and
+says what is wrong: packages/site-deploy/src/live-check.ts liveCheck: no code of
+the flow calls it, only tests</li>
 <li class="no">4mb: the grant is revoked or left to expire when the job is
 delivered &mdash; 4mb: no code revokes a grant on delivery yet</li>
 </ul>
@@ -2262,7 +2396,7 @@ liveCheck: no code of the flow calls it, only tests</li>
 </details>
 </div>
 <section class="gaps">
-<h2>Gaps the code reports (34)</h2>
+<h2>Gaps the code reports (37)</h2>
 <ul>
 <li class="no">sign-up: 4lm 1: the service pick is a list of one
 (&quot;website&quot;) in the contract; no test proves a pick</li>
@@ -2297,6 +2431,13 @@ marketingRecordHosting: no code of the flow calls it, only tests</li>
 w-domain-connect is building it</li>
 <li class="no">hosting: 4mb: no code sets DNS or hosting through a grant and
 logs it yet</li>
+<li class="no">hosting: 4mb: no code produces or sends a provider set-up guide
+yet</li>
+<li class="no">hosting: 4mb: no code records the client's set-up steps or their
+completion</li>
+<li class="no">hosting: the agent checks the DNS records and the live site and
+says what is wrong: packages/site-deploy/src/live-check.ts liveCheck: no code of
+the flow calls it, only tests</li>
 <li class="no">hosting: 4mb: no code revokes a grant on delivery yet</li>
 <li class="no">adjustments: each adjustment round is asked and done on a record:
 packages/marketing/src/marketing/services/job-launch.ts marketingAskAdjustment:

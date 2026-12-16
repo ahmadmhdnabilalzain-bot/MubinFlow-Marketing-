@@ -62,6 +62,11 @@ export const NODES = [
     agents: ['web-developer'], reqs: ['build-done', 'motion-build'] }),
   n('hosting', 'Client names the hosting provider', { step: 'hosting',
     reqs: ['hosting-ask', 'hosting-connect'] }),
+  n('host-guide', 'Set-up guide with pictures sent', { col: 1,
+    reqs: ['host-guide'] }),
+  n('host-steps', 'Client does the steps', { col: 1, reqs: ['host-steps'] }),
+  d('host-ok', 'Records and site right?', { col: 1,
+    makers: ['website-launch'], reqs: ['host-verify'] }),
   n('host-grant', 'One link: the client grants access', {
     reqs: ['host-grant'] }),
   n('host-set', 'Agent sets the DNS and hosting', { reqs: ['host-set'] }),
@@ -128,7 +133,15 @@ export const EDGES = [
   e('shortlist', 'pick'), e('pick', 'motion-choice'),
   e('motion-choice', 'pay'), e('pay', 'details'),
   e('details', 'build'), e('build', 'hosting'),
-  e('hosting', 'host-grant'), e('host-grant', 'host-set'),
+  e('hosting', 'host-grant', 'next', { label: 'after providers ' +
+    'approve us' }),
+  e('hosting', 'host-guide', 'next', { label: 'today: until then',
+    reqs: ['host-guide'] }),
+  e('host-guide', 'host-steps'), e('host-steps', 'host-ok'),
+  e('host-ok', 'host-steps', 'loop', { label: 'wrong: the client is ' +
+    'told what to fix', reqs: ['verify-loop'] }),
+  e('host-ok', 'host-check', 'yes', { label: 'yes', reqs: ['host-verify'] }),
+  e('host-grant', 'host-set'),
   e('host-set', 'host-check'), e('host-check', 'host-revoke'),
   e('host-revoke', 'changes'),
   e('changes', 'adjust', 'yes', { label: 'yes',

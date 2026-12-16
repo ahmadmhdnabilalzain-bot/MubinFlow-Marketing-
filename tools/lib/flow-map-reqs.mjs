@@ -191,6 +191,18 @@ export const REQS = {
       'records and the hosting link through the grant, every change ' +
       'logged', gap: '4mb: no code sets DNS or hosting through a grant ' +
       'and logs it yet' },
+    { id: 'host-guide', ledger: '4mb', text: 'until providers approve us, ' +
+      'the client gets a set-up guide with pictures for their provider',
+    gap: '4mb: no code produces or sends a provider set-up guide yet' },
+    { id: 'host-steps', ledger: '4mb', text: 'the client does the steps ' +
+      'and says when done', gap: '4mb: no code records the client\'s ' +
+      'set-up steps or their completion' },
+    { id: 'host-verify', ledger: '4mb', text: 'the agent checks the DNS ' +
+      'records and the live site and says what is wrong',
+    probes: [fn('packages/site-deploy/src/resolve-check.ts',
+      'recordProblems', 'packages/site-deploy/tests/live.test.ts'),
+    fn('packages/site-deploy/src/live-check.ts', 'liveCheck',
+      'packages/site-deploy/tests/live.test.ts')] },
     { id: 'host-revoke', ledger: '4mb', text: 'the grant is revoked or ' +
       'left to expire when the job is delivered', gap: '4mb: no code ' +
       'revokes a grant on delivery yet' },

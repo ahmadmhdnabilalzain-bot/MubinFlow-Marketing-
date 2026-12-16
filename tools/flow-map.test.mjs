@@ -126,7 +126,8 @@ test('the graph has the split, loops and approvals of 4lx', () => {
   const ids = g.nodes.map((n) => n.id);
   for (const id of ['site', 'logo', 'enough', 'premium', 'changes',
     'council', 'pay', 'hosting', 'live', 'open', 'brand', 'gather',
-    'host-grant', 'host-set', 'host-check', 'host-revoke']) {
+    'host-grant', 'host-set', 'host-check', 'host-revoke', 'host-guide',
+    'host-steps', 'host-ok']) {
     assert.ok(ids.includes(id), id);
   }
   const kinds = new Set(g.edges.map((e) => e.kind));

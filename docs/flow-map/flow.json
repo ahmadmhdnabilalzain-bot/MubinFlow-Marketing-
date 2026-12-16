@@ -2146,6 +2146,72 @@
           ]
         },
         {
+          "id": "host-guide",
+          "ledger": "4mb",
+          "text": [
+            "until providers approve us, the client gets a",
+            "set-up guide with pictures for their provider"
+          ],
+          "proven": false,
+          "probes": [],
+          "gap": [
+            "4mb: no code produces or sends a provider set-up",
+            "guide yet"
+          ]
+        },
+        {
+          "id": "host-steps",
+          "ledger": "4mb",
+          "text": "the client does the steps and says when done",
+          "proven": false,
+          "probes": [],
+          "gap": [
+            "4mb: no code records the client's set-up steps",
+            "or their completion"
+          ]
+        },
+        {
+          "id": "host-verify",
+          "ledger": "4mb",
+          "text": [
+            "the agent checks the DNS records and the live",
+            "site and says what is wrong"
+          ],
+          "proven": false,
+          "probes": [
+            {
+              "file": "packages/site-deploy/src/resolve-check.ts",
+              "fn": "recordProblems",
+              "test": "packages/site-deploy/tests/live.test.ts",
+              "label": [
+                "packages/site-deploy/src/resolve-check.ts",
+                "recordProblems"
+              ],
+              "problems": []
+            },
+            {
+              "file": "packages/site-deploy/src/live-check.ts",
+              "fn": "liveCheck",
+              "test": "packages/site-deploy/tests/live.test.ts",
+              "label": "packages/site-deploy/src/live-check.ts liveCheck",
+              "problems": [
+                [
+                  "packages/site-deploy/src/live-check.ts",
+                  "liveCheck: no code of the flow calls it, only",
+                  "tests"
+                ]
+              ]
+            }
+          ],
+          "gap": [
+            "the agent checks the DNS records and the live",
+            "site and says what is wrong:",
+            "packages/site-deploy/src/live-check.ts",
+            "liveCheck: no code of the flow calls it, only",
+            "tests"
+          ]
+        },
+        {
           "id": "host-revoke",
           "ledger": "4mb",
           "text": [
@@ -3866,6 +3932,125 @@
         ]
       },
       {
+        "id": "host-guide",
+        "kind": "step",
+        "label": "Set-up guide with pictures sent",
+        "col": 1,
+        "actors": [],
+        "artifacts": [],
+        "agents": [],
+        "state": "missing",
+        "proof": [
+          {
+            "id": "host-guide",
+            "ledger": "4mb",
+            "text": [
+              "until providers approve us, the client gets a",
+              "set-up guide with pictures for their provider"
+            ],
+            "proven": false,
+            "probes": [],
+            "gap": [
+              "4mb: no code produces or sends a provider set-up",
+              "guide yet"
+            ]
+          },
+          {
+            "id": "agents",
+            "ledger": "4lx",
+            "proven": false,
+            "text": "every agent of the node is read from code",
+            "probes": [],
+            "gap": "no agent of this node is read from code"
+          }
+        ]
+      },
+      {
+        "id": "host-steps",
+        "kind": "step",
+        "label": "Client does the steps",
+        "col": 1,
+        "actors": [],
+        "artifacts": [],
+        "agents": [],
+        "state": "missing",
+        "proof": [
+          {
+            "id": "host-steps",
+            "ledger": "4mb",
+            "text": "the client does the steps and says when done",
+            "proven": false,
+            "probes": [],
+            "gap": [
+              "4mb: no code records the client's set-up steps",
+              "or their completion"
+            ]
+          },
+          {
+            "id": "agents",
+            "ledger": "4lx",
+            "proven": false,
+            "text": "every agent of the node is read from code",
+            "probes": [],
+            "gap": "no agent of this node is read from code"
+          }
+        ]
+      },
+      {
+        "id": "host-ok",
+        "kind": "decision",
+        "label": "Records and site right?",
+        "col": 1,
+        "actors": [],
+        "artifacts": [],
+        "agents": [
+          {
+            "role": "project-manager",
+            "model": "claude-sonnet-5-5"
+          }
+        ],
+        "state": "missing",
+        "proof": [
+          {
+            "id": "host-verify",
+            "ledger": "4mb",
+            "text": [
+              "the agent checks the DNS records and the live",
+              "site and says what is wrong"
+            ],
+            "proven": false,
+            "probes": [
+              {
+                "label": [
+                  "packages/site-deploy/src/resolve-check.ts",
+                  "recordProblems"
+                ],
+                "test": "packages/site-deploy/tests/live.test.ts",
+                "problems": []
+              },
+              {
+                "label": "packages/site-deploy/src/live-check.ts liveCheck",
+                "test": "packages/site-deploy/tests/live.test.ts",
+                "problems": [
+                  [
+                    "packages/site-deploy/src/live-check.ts",
+                    "liveCheck: no code of the flow calls it, only",
+                    "tests"
+                  ]
+                ]
+              }
+            ],
+            "gap": [
+              "the agent checks the DNS records and the live",
+              "site and says what is wrong:",
+              "packages/site-deploy/src/live-check.ts",
+              "liveCheck: no code of the flow calls it, only",
+              "tests"
+            ]
+          }
+        ]
+      },
+      {
         "id": "host-grant",
         "kind": "step",
         "label": "One link: the client grants access",
@@ -4964,8 +5149,124 @@
         "from": "hosting",
         "to": "host-grant",
         "kind": "next",
+        "label": "after providers approve us",
         "proof": [],
         "state": "proven"
+      },
+      {
+        "from": "hosting",
+        "to": "host-guide",
+        "kind": "next",
+        "label": "today: until then",
+        "reqs": [
+          "host-guide"
+        ],
+        "proof": [
+          {
+            "id": "host-guide",
+            "ledger": "4mb",
+            "text": [
+              "until providers approve us, the client gets a",
+              "set-up guide with pictures for their provider"
+            ],
+            "proven": false,
+            "probes": [],
+            "gap": [
+              "4mb: no code produces or sends a provider set-up",
+              "guide yet"
+            ]
+          }
+        ],
+        "state": "missing"
+      },
+      {
+        "from": "host-guide",
+        "to": "host-steps",
+        "kind": "next",
+        "proof": [],
+        "state": "proven"
+      },
+      {
+        "from": "host-steps",
+        "to": "host-ok",
+        "kind": "next",
+        "proof": [],
+        "state": "proven"
+      },
+      {
+        "from": "host-ok",
+        "to": "host-steps",
+        "kind": "loop",
+        "label": "wrong: the client is told what to fix",
+        "reqs": [
+          "verify-loop"
+        ],
+        "proof": [
+          {
+            "id": "verify-loop",
+            "ledger": "4mb",
+            "text": [
+              "records or site wrong: the client is told what",
+              "is wrong and does the step again"
+            ],
+            "proven": false,
+            "probes": [],
+            "gap": [
+              "4mb: nothing sends the findings back to the",
+              "client yet"
+            ]
+          }
+        ],
+        "state": "missing"
+      },
+      {
+        "from": "host-ok",
+        "to": "host-check",
+        "kind": "yes",
+        "label": "yes",
+        "reqs": [
+          "host-verify"
+        ],
+        "proof": [
+          {
+            "id": "host-verify",
+            "ledger": "4mb",
+            "text": [
+              "the agent checks the DNS records and the live",
+              "site and says what is wrong"
+            ],
+            "proven": false,
+            "probes": [
+              {
+                "label": [
+                  "packages/site-deploy/src/resolve-check.ts",
+                  "recordProblems"
+                ],
+                "test": "packages/site-deploy/tests/live.test.ts",
+                "problems": []
+              },
+              {
+                "label": "packages/site-deploy/src/live-check.ts liveCheck",
+                "test": "packages/site-deploy/tests/live.test.ts",
+                "problems": [
+                  [
+                    "packages/site-deploy/src/live-check.ts",
+                    "liveCheck: no code of the flow calls it, only",
+                    "tests"
+                  ]
+                ]
+              }
+            ],
+            "gap": [
+              "the agent checks the DNS records and the live",
+              "site and says what is wrong:",
+              "packages/site-deploy/src/live-check.ts",
+              "liveCheck: no code of the flow calls it, only",
+              "tests"
+            ]
+          }
+        ],
+        "state": "missing"
       },
       {
         "from": "host-grant",
@@ -6403,6 +6704,36 @@
       "gap": [
         "4mb: no code sets DNS or hosting through a grant",
         "and logs it yet"
+      ]
+    },
+    {
+      "step": "hosting",
+      "requirement": "host-guide",
+      "ledger": "4mb",
+      "gap": [
+        "4mb: no code produces or sends a provider set-up",
+        "guide yet"
+      ]
+    },
+    {
+      "step": "hosting",
+      "requirement": "host-steps",
+      "ledger": "4mb",
+      "gap": [
+        "4mb: no code records the client's set-up steps",
+        "or their completion"
+      ]
+    },
+    {
+      "step": "hosting",
+      "requirement": "host-verify",
+      "ledger": "4mb",
+      "gap": [
+        "the agent checks the DNS records and the live",
+        "site and says what is wrong:",
+        "packages/site-deploy/src/live-check.ts",
+        "liveCheck: no code of the flow calls it, only",
+        "tests"
       ]
     },
     {

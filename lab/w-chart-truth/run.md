@@ -133,6 +133,12 @@ Models come from org/runtime.json. I read each BUILT probe by hand.
   - why: 4mb: no code makes the grant link or records the grant; w-domain-connect is building it
 - MISSING [4mb] the agent sets the DNS records and the hosting link through the grant, every change logged
   - why: 4mb: no code sets DNS or hosting through a grant and logs it yet
+- MISSING [4mb] until providers approve us, the client gets a set-up guide with pictures for their provider
+  - why: 4mb: no code produces or sends a provider set-up guide yet
+- MISSING [4mb] the client does the steps and says when done
+  - why: 4mb: no code records the client's set-up steps or their completion
+- MISSING [4mb] the agent checks the DNS records and the live site and says what is wrong
+  - why: the agent checks the DNS records and the live site and says what is wrong: packages/site-deploy/src/live-check.ts liveCheck: no code of the flow calls it, only tests
 - MISSING [4mb] the grant is revoked or left to expire when the job is delivered
   - why: 4mb: no code revokes a grant on delivery yet
 
@@ -161,6 +167,9 @@ Models come from org/runtime.json. I read each BUILT probe by hand.
 - step council: council-run, council-knowledge
 - step pay: pay-link, agents
 - step hosting: hosting-ask, agents
+- step host-guide: host-guide, agents
+- step host-steps: host-steps, agents
+- decision host-ok: host-verify
 - step host-grant: host-grant, agents
 - step host-set: host-set, agents
 - step host-check: live-check
@@ -169,6 +178,9 @@ Models come from org/runtime.json. I read each BUILT probe by hand.
 - step live: live-record-calls
 - approval ok-grant: ok-grant-client
 - approval ok-final: ok-final-client
+- next hosting to host-guide: host-guide
+- loop host-ok to host-steps: verify-loop
+- yes host-ok to host-check: host-verify
 
 ## Caveats
 

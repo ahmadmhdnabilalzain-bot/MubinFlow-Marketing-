@@ -47,6 +47,9 @@ export const GREQS = [
   { id: 'ok-grant-client', ledger: '4mb', text: 'the client\'s grant is ' +
     'recorded with its scope and expiry', gap: '4mb: no grant record ' +
     'exists yet' },
+  { id: 'verify-loop', ledger: '4mb', text: 'records or site wrong: the ' +
+    'client is told what is wrong and does the step again',
+  gap: '4mb: nothing sends the findings back to the client yet' },
   { id: 'ok-brief-client', ledger: '4lm 1', text: 'the client confirms ' +
     'the brief', probes: [fn(INTAKE, 'signedIntakeProblems', INTAKET)] },
   { id: 'ok-brief-reviewer', ledger: '4lq', text: 'the reviewer\'s ' +
