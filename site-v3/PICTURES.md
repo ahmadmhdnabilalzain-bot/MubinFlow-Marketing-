@@ -5,6 +5,20 @@ model call counts against the cap of 25 (LEDGER 4jm), and the count is
 at the end. The earlier plan of 0 pictures is withdrawn: the owner and
 lead asked for concept art (LEDGER 4jw, 4jx).
 
+## Output form and cost (for every call below)
+
+- Provider: Nano Banana 3 through mf-gemini-relay (owner decision).
+- Cost per call: not in the pack and not read from the relay; unverified.
+  The lead's money check names it before any call; none is made now.
+- Layers: each concept is asked for as PNG layers (background, thread,
+  stations, panels), the hidden background filled in. The panels layer
+  is also asked for as layered SVG with no text, so its shapes can be
+  placed and edited alone. Page text stays real HTML; the art holds no
+  lettering at all (not even the product names), because a model must
+  not spell words that the page already sets.
+- Refinements are instruction edits of the chosen picture (keep the
+  rest, change one part). Each edit counts as a picture against 25.
+
 ## A. Four concept pictures (round 1 of art)
 
 One call each, 2048 by 1152, no people. Common brief, repeated in every
@@ -113,11 +127,12 @@ floating panels alone on black).
 
 ## B. Later slots, after the owner picks one look
 
-Order: (1) the chosen look is built in Blender as the station and panel
-models (the glb route, already in use); (2) scene-kit passes are made from
-it: beauty, depth, normal and light-mask passes of the hero camera, one
+Order (LEDGER 4jx): (B) the chosen look is built in Blender as the
+station glb with a real camera and clay materials; (C) scene-kit passes
+are rendered free on the GPU studio with renderScene: beauty, depth,
+normal and object-mask passes of the hero camera, one
 set for 1440 by 900 and one for 390 by 844, in each language's direction;
-(3) Nano Banana 3 makes the final hero and the poster from the passes.
+(D) Nano Banana 3 makes the final hero and the poster from the passes.
 
 | Slot | Size | References given | Prompt |
 | --- | --- | --- | --- |
