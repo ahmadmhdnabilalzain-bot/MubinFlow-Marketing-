@@ -1,0 +1,164 @@
+{
+  "client": "dune-sweets",
+  "order": "o-live-1",
+  "service": "website",
+  "status": "open",
+  "scenario": "new",
+  "turns": [
+    {
+      "from": "agent",
+      "text": "Hello, and welcome. I'm glad you've chosen us to build your website. I'll ask a few questions first so the site fits your business. Could you start by telling me your name and the best way to reach you? Then tell me about the business: what you do, who your customers are, and what you want the website to do for you. For example, it might bring in enquiries, take bookings or orders, show your work, or build trust. Do you already have a website? If you do, please send me the address. If not, just say so. Which language should the site be in: English, Arabic or both?",
+      "at": "2026-12-16T20:32:56.616Z"
+    },
+    {
+      "from": "client",
+      "text": "I'm Mariam, owner of Dune Sweets, a home bakery in Dubai making cakes and Arabic sweets. My customers are mostly families and people ordering for events. I want the site to take orders, since right now they all come in by WhatsApp and Instagram. I don't have a website yet, and I'd like both English and Arabic. WhatsApp is the best way to reach me.",
+      "at": "2026-12-16T20:32:56.616Z"
+    },
+    {
+      "from": "agent",
+      "text": "Thank you, Mariam. That's a clear start. I've noted that you're reaching me on WhatsApp, that you have no site yet, and that you want English and Arabic. Next, a few questions about the orders, since that's what the site is for. I'll take them one topic at a time. 1. What do you sell? Is it a fixed menu with set prices, such as boxes, cakes in set sizes and sweets by the kilo? Or is it made to order, such as custom cakes where you quote each one? Roughly how many items are there? 2. Think of a typical order that comes in on WhatsApp now. What does the customer tell you, and what do you ask them? Examples are the date, the flavour, the message on the cake and the delivery address. That tells me what the order form needs to collect. Please also send your product list or menu and any photos you have, here in the chat. If something is missing, such as descriptions or Arabic names, we will need to write it. It's better to know that early.",
+      "at": "2026-12-16T20:32:56.616Z"
+    },
+    {
+      "from": "client",
+      "text": "Mostly a fixed menu: cakes in set sizes and Arabic sweets sold by the box or by the kilo, plus some custom cakes I quote. About 30 items. Here's my price list and two photos. The photos were taken on my phone in poor light, so please tell me if you need better ones. [the client uploaded products.csv: product,price_aed,note Rose cake,180,serves 8 Date tart,95,vegan option Maamoul box,120,12 pieces] [the client uploaded rose-cake.png: rose-cake (drawn for a test)] [the client uploaded date-tart.png: date-tart (drawn for a test)]",
+      "at": "2026-12-16T20:32:56.616Z"
+    },
+    {
+      "from": "agent",
+      "text": "Thank you, Mariam. Here is what I understood from your files. **Price list:** The file has three items: Rose cake at AED 180 (serves 8), Date tart at AED 95 (with a vegan option) and Maamoul box at AED 120 (12 pieces). You mentioned about 30 items, so could you send the full list? For each item I need the name in English and Arabic, the price, and the size or weight. Items sold by the kilo need the price per kilo. Please also tell me if any item has options, such as flavours, sizes or a vegan version. **Photos:** The two images came through as simple placeholder drawings, not real photos of the cakes. Please resend the actual photos. Phone photos are fine to start with. For a shop, each item ideally has one clear, well-lit picture. If some are too dark, we can list that now and decide how to fix it. Do you plan to retake them, or would you like us to arrange a photographer? A photographer would be quoted separately. **Orders.** To design the order form, I need to know: 1. Which payment methods do you want, for example card online, cash on delivery or bank transfer? 2. Which areas of the UAE do you deliver to, and what do you charge for delivery? Is there a pickup option? 3. How much notice do you need for an order, and is there a daily limit? Custom cakes could use a \"request a quote\" form instead of a price. **One document for the food sector:** Please send a copy of your home-food business licence or permit. If you don't have it to hand, tell me and I'll keep it as open. Start with whichever of these is easiest, and we'll take the rest one step at a time.",
+      "at": "2026-12-16T20:32:56.616Z"
+    },
+    {
+      "from": "client",
+      "text": "Payment: I want both cash on delivery and card. We deliver only in Dubai and Sharjah, with a AED 15 fee and a AED 80 minimum order. Same-day orders must be in before 2 pm. I'll check my licence and send the full 30-item list and better photos later this week.",
+      "at": "2026-12-16T20:32:56.616Z"
+    },
+    {
+      "from": "agent",
+      "text": "Thank you, Mariam. That's clear and helpful. I've noted: - Payment: card online and cash on delivery. - Delivery: Dubai and Sharjah only, AED 15 fee, AED 80 minimum order. - Same-day orders must be in before 2 pm. - You'll send the licence, the full 30-item list and better photos later this week. I've kept all of these as open. A few things I still need to design and write the site: 1. **Arabic text.** Who will write the Arabic names and descriptions? If you'd rather not, we can draft them for you to check. Do you also have someone to write the English descriptions? 2. **Brand.** Do you have a logo, colours and fonts you use on Instagram? Please send them here if you do. How would you describe the feel of the brand: warm and homely, or more elegant and premium? Is anything fixed that we must not change? 3. **Domain.** Do you own a web address (for example dunesweets.com), or should we find and register one? If you own one, you can share access through the registrar's own sharing screen. Please never send me a password. 4. **Approvals.** Are you the one who approves the work, or does someone else need to see it? WhatsApp is fine for this. 5. **Examples.** Could you send two or three websites you like, from bakeries or any other business? 6. **Timing.** Is there a date you want the site live by? For example, before a season like Ramadan or Eid. Two smaller points. Are your prices shown with VAT included? And do you want allergen notes (nuts, gluten, dairy) shown on each item? Also, can customers cancel or return an order? Please tell me how you handle it. For the legal pages (privacy, terms, cookies), we supply standard starting text for you to review, unless you have your own. Please answer whichever is easiest first.",
+      "at": "2026-12-16T20:32:56.616Z"
+    },
+    {
+      "from": "client",
+      "text": "I don't have a domain yet. I'd like dunesweets if it's free. I approve everything myself, on WhatsApp, and I'd like the site live before Ramadan since our menu changes for Ramadan and Eid. I'll check on VAT and our cancellation policy and send you the answers later.",
+      "at": "2026-12-16T20:32:56.616Z"
+    },
+    {
+      "from": "agent",
+      "text": "Thank you, Mariam. That helps a lot. I've noted that you'll approve everything yourself on WhatsApp, that you want dunesweets if it's free, and that you'll send VAT and cancellations later. On the domain, I can't promise dunesweets.com is free until we check it. We'll look at it and tell you. If it's taken, we'll suggest close options such as dunesweets.ae. You wouldn't need to do anything with a password. Ramadan is expected to start around 8 February 2027, subject to the moon sighting. That is about seven weeks away. It's workable, but the dates depend on when your materials reach us. I'd like to work back from a launch date once I know what arrives and when. Three things would help me most now: 1. **The Ramadan and Eid menu.** What changes? Is it new items, different boxes or different prices? Should the site launch already showing the Ramadan menu, or the normal menu first? Whichever you choose, you need to be able to update it yourself. I'd like to set that up so you can. 2. **Arabic text.** Who will write the Arabic item names and descriptions? If you'd rather not, we can draft them and you check them. Do you have someone for the English descriptions, or should we draft those too? 3. **Brand.** Do you have a logo, colours or fonts on Instagram? Please send the logo here if you have one. And is the feel warm and homely, or more elegant and premium? When you send the full 30-item list, please include these: - the Arabic names - sizes and options - per-kilo prices - allergen notes, if you want them shown Please also send the licence or permit and the better photos. I'm keeping everything you've said you'll check as open until it arrives. If you have two or three websites you like, from any business, please send those too. They help me see the style you prefer.",
+      "at": "2026-12-16T20:32:56.616Z"
+    },
+    {
+      "from": "client",
+      "text": "Ramadan and Eid: we change a few boxes and add some seasonal sweets, with the prices shifting slightly. I'd like the site to open on the normal menu, with a Ramadan section I can switch on myself. For Arabic, please draft the names and descriptions and I'll check them. I don't have a logo, just the Instagram look, which is warm and homely. I'll send a few websites I like later this week.",
+      "at": "2026-12-16T20:32:56.616Z"
+    },
+    {
+      "from": "agent",
+      "text": "Thank you, Mariam. That settles several things. I've noted these: - The site opens on the normal menu. It has a Ramadan section that you switch on yourself. - We draft the Arabic names and descriptions, and you check them. - There is no logo yet. We'll work from your Instagram look, warm and homely. - You'll send a few sites you like later this week. A logo is a separate job from the website, so we can talk about that later if you want one. The site can launch without it, using your colours and a simple name treatment. Two more topics, then I'll read it all back to you. 1. **Custom cakes.** When someone asks for one on WhatsApp today, what do you ask them? For example, the date, size, flavour, the message on the cake, a photo to copy, the budget and the address. The quote form will ask for the same things. Do you take custom cakes every day, or do you need a few days' notice? 2. **Why people choose you.** What do customers say they love about Dune Sweets? Is it a particular sweet, the homemade feel, or how you handle events? I'll use this to write the home page. Where it's something you can show, such as reviews or photos from events, please send it. Two quick questions on orders that I still need: - How many days' notice do you need for orders that aren't same-day? Is there a limit on orders per day? - Can customers collect from you, or is it delivery only? I'll draft the English descriptions too, unless you'd rather write them. Answer whichever is easiest first.",
+      "at": "2026-12-16T20:32:56.616Z"
+    },
+    {
+      "from": "client",
+      "text": "Custom cakes: I ask for the date, size, flavour, message on the cake, a photo to copy, budget and address. I need 3 days' notice for those. Normal orders can be next day, and I take up to about 15 a day. There's no pickup, delivery only. Customers say they love the homemade taste and that the rose cake is the favourite. I'll send a few customer screenshots later this week, and yes, please draft the English descriptions.",
+      "at": "2026-12-16T20:32:56.616Z"
+    },
+    {
+      "from": "agent",
+      "text": "Thank you, Mariam. I've tidied everything you've told me into one brief. A few points need your decision, and I'd like to settle them now so the dates hold. 1. **Photos.** Please decide today. Will you retake them, or should we quote a photographer separately? A photographer's price is quoted before anything is booked. Whichever you choose, which day this week can you send them? Good light by a window, with a plain background, is enough for a retake. The product pages and the first designs depend on these. 2. **Full menu.** I only hold 3 of your 30 items. For each item, please send: - the English and Arabic names - sizes or options, such as vegan or flavours - the price per box or per kilo - allergen notes, if you want them shown (yes or no) A simple list typed here is fine. Which day can you send it? 3. **Orders.** I want to confirm what I've understood: - Up to about 15 orders a day. - Normal orders can be placed for the next day. - Same-day orders must be in before 2 pm. Does that cut-off apply to every item, or only to some? - Custom cakes need 3 days' notice through the quote form. - Delivery only, with no pickup. Is that right? And is there anything that needs longer notice, such as large kilo orders? 4. **Descriptions.** My understanding is that we draft the Arabic and English names and descriptions, and you check the Arabic yourself. To write them well, I need the facts from you: ingredients, flavours and what makes each item special. Short notes are enough. For the rose cake, I'll use what customers tell you about the homemade taste. Is that split right? 5. **Brand.** There's no logo, so I'll work from your Instagram look. Please send your Instagram handle so I can take the colours and fonts from it. Please also tell me if anything must stay exactly as it is. 6. **Still to come from you this week:** - your home-food licence or permit - VAT display - your cancellation and returns policy - two or three sites you like - the customer screenshots I'm keeping these open until they arrive. The 8 February launch depends on the menu, photos and licence, so the sooner they come, the safer the date. For the domain, I'll check dunesweets and suggest alternatives such as .ae if it's taken. Hosting we'll agree together. I'll never ask for a password. If you do hold anything, you can share access through the provider's own sharing screen.",
+      "at": "2026-12-16T20:32:56.616Z"
+    }
+  ],
+  "floor": {
+    "contact": {
+      "value": "Mariam, owner of Dune Sweets, via WhatsApp",
+      "at": "2026-12-16T20:32:56.616Z"
+    },
+    "language": {
+      "value": "English and Arabic",
+      "at": "2026-12-16T20:32:56.616Z"
+    },
+    "site": {
+      "value": "none",
+      "at": "2026-12-16T20:32:56.616Z"
+    }
+  },
+  "brief": {
+    "Business": "Dune Sweets, a home bakery in Dubai making cakes and Arabic sweets. Customers are mostly families and people ordering for events. Owner: Mariam. Customers say they love the homemade taste; the rose cake is the favourite. Customer screenshots to come this week.",
+    "Goal of the site": "Take orders online. Today all orders come in by WhatsApp and Instagram. No baseline order count given: not known, to ask.",
+    "Scenario and type": "New site (none exists). E-commerce with a mostly fixed menu of about 30 items: cakes in set sizes, Arabic sweets by the box or kilo. Custom cakes quoted per order through a quote-request form. Fields for the form asked, awaiting answer.",
+    "Languages": "English and Arabic. Agency drafts Arabic names and descriptions and the English descriptions; Mariam checks the Arabic herself.",
+    "Contact": "Mariam, WhatsApp is the preferred channel.",
+    "Open": "Brand (logo, colours, fonts, tone); who writes descriptions and the Arabic text; legal pages (agency supplies standard starting text for client review); domain and hosting; who approves; timing; two or three example sites; VAT display; returns and allergen information.",
+    "Files held": "products.csv has 3 items: Rose cake 180 AED serves 8; Date tart 95 AED vegan option; Maamoul box 120 AED 12 pieces. rose-cake.png and date-tart.png are placeholder drawings, not real photos.",
+    "Asked, awaiting answer": "Full product list with Arabic names and sizes or options; real photos and who retakes them (photographer would be a separate quote); payment methods; delivery areas, fees and pickup; lead time and daily limits; food-sector document (home-food licence or permit).",
+    "Orders and payment": "Payment: card online and cash on delivery. Delivery: Dubai and Sharjah only, AED 15 fee, AED 80 minimum order. Same-day orders must be in before 2 pm. Daily order limit, lead time for other days and pickup: not known yet, to ask.",
+    "Open: client will check, due this week": "Full 30-item list with Arabic names, sizes, options and per-kilo prices; better real photos (retakes by client, or a photographer as a separate quote); food-sector document (home-food licence or permit); VAT display; cancellation and returns policy.",
+    "Open: asked, awaiting answer": "Allergen notes on items (yes or no).",
+    "Contact and approval": "Mariam, WhatsApp preferred. She is the only approver and approves everything herself on WhatsApp.",
+    "Domain and hosting": "No domain. Client wants dunesweets if free. Agency checks and suggests alternatives such as .ae. Hosting to be agreed. No passwords taken; access only through sharing screens.",
+    "Timing": "Live before Ramadan, expected about 8 February 2027, subject to moon sighting. Depends on when menu, photos and licence arrive. Work back from the launch once materials are in.",
+    "Brand": "No logo. Instagram look, warm and homely; colours and fonts taken from Instagram once the handle is received. Anything that must not change: asked. A logo is a separate job.",
+    "Menu and files held": "products.csv holds 3 of about 30 items: Rose cake 180 AED serves 8; Date tart 95 AED vegan option; Maamoul box 120 AED 12 pieces. rose-cake.png and date-tart.png are placeholder drawings, not real photos. Full list needed: English and Arabic names, sizes, options, per-box and per-kilo prices, allergen notes (yes or no). Client sends this week; day asked.",
+    "Orders, payment, delivery": "Card online and cash on delivery. Delivery Dubai and Sharjah only, AED 15 fee, AED 80 minimum order, no pickup. Up to about 15 orders a day. Same-day orders before 2 pm; other normal orders can be next day. Asked: does 2 pm apply to every item, and is any item longer notice.",
+    "Ramadan and Eid": "A few boxes change, seasonal sweets are added, prices shift slightly. Site opens on the normal menu with a Ramadan section the client switches on and edits herself.",
+    "Legal pages": "Agency supplies standard privacy, terms and cookies starting text for client review. No legal advice and no compliance claim. Cancellation and returns policy and VAT display: client will check and send.",
+    "Open: client will send this week": "Full 30-item list with Arabic names, sizes, options and per-kilo prices; real photos (client retakes, or a photographer as a separate quote, not decided); home-food licence or permit (food-sector document); VAT display; cancellation and returns policy; example sites; customer screenshots.",
+    "Goal and type": "New site (none exists). E-commerce to take orders online; today all orders come by WhatsApp and Instagram. Baseline order count: not known, to ask. Mostly fixed menu of about 30 items: cakes in set sizes, Arabic sweets by the box or kilo. Custom cakes are quoted per order through a quote-request form.",
+    "Custom cake form": "Fields: date, size, flavour, message on the cake, photo to copy, budget, address. 3 days' notice.",
+    "Approval and contact": "Mariam is the only approver, on WhatsApp, her preferred channel.",
+    "Languages and text": "English and Arabic. Agency drafts Arabic names and descriptions and the English descriptions. Mariam checks the Arabic. Asked: she supplies ingredients, flavours and key facts for each item, awaiting confirmation.",
+    "Photos": "Phone photos are in poor light. Decision asked today: client retakes, or a photographer is quoted separately (their price plus agency margin per the rules, quoted before booking). Delivery date asked. Not decided yet.",
+    "Open, client will send this week": "Full menu; photo decision and photos; home-food licence or permit (food-sector document); VAT display; cancellation and returns policy; allergen yes or no; example sites; customer screenshots; Instagram handle."
+  },
+  "briefVersion": 7,
+  "uploads": [
+    {
+      "name": "products.csv",
+      "ref": "dune-sweets/other/1f17ac3fd7aecd32cf8cbe93.csv",
+      "read": true,
+      "summary": "product,price_aed,note Rose cake,180,serves 8 Date tart,95,vegan option Maamoul box,120,12 pieces",
+      "at": "2026-12-16T20:32:56.616Z"
+    },
+    {
+      "name": "rose-cake.png",
+      "ref": "dune-sweets/other/e20db8f107b6563c06ca1cff.png",
+      "read": true,
+      "summary": "rose-cake (drawn for a test)",
+      "at": "2026-12-16T20:32:56.616Z"
+    },
+    {
+      "name": "date-tart.png",
+      "ref": "dune-sweets/other/b55e24db6e7ed7c3c497b3fb.png",
+      "read": true,
+      "summary": "date-tart (drawn for a test)",
+      "at": "2026-12-16T20:32:56.616Z"
+    }
+  ],
+  "study": null,
+  "review": {
+    "enough": false,
+    "gaps": [
+      "Full menu: only 3 of about 30 items are held. Ask Mariam for the full list with English and Arabic names, sizes, options, and per-box and per-kilo prices. The builder cannot set up the catalogue without it.",
+      "Photos: only two placeholder drawings exist, and her phone photos are in poor light. Ask her to decide today whether she retakes them or a photographer is quoted separately, and by what date they arrive. The concepts and the product pages depend on this.",
+      "The brief contradicts itself on delivery and orders. The Open list says daily limit, lead time and pickup are not known. Other sections say about 15 orders a day, next-day for other orders, and no pickup. Ask Mariam to confirm the daily cap, the lead time for non-same-day orders, and that there is no pickup. Also ask whether the 2 pm cut-off applies to every item and whether the 3 days' notice app",
+      "The brief also contradicts itself on text. 'Who writes descriptions and the Arabic text' is listed as open, but another section says the agency drafts and Mariam checks. Ask her to confirm that split, and who supplies the facts for the descriptions.",
+      "Brand: there is no logo, and the colours and fonts are only 'taken from Instagram'. Ask for the actual colour codes and font names, or the Instagram handle the agency should take them from. Ask what must not change, and for two or three example sites she likes.",
+      "Delivery areas: 'Dubai and Sharjah only' is too broad to build checkout rules on. Ask for the areas, or whether the whole of each emirate is covered. Also ask whether the AED 15 fee is flat and whether free delivery applies above any amount.",
+      "Payments: ask which card gateway or provider she has or wants, who opens the merchant account, and how cash on delivery is confirmed. Payment methods are listed as asked but unanswered.",
+      "Food-sector document: the home-food licence or permit has not arrived. Ask for it and its number, and ask where it should show on the site. Ask whether the allergen answer is yes or no for each item, because that changes the product-page fields.",
+      "Policies: ask for the cancellation and returns policy and the VAT display (whether prices include VAT or not, and whether she is VAT-registered). Ask for the trade-licence details needed for the invoice only. The legal pages, supplied by the agency for her review, depend on these answers.",
+      "Domain and hosting: ask her to choose between dunesweets alternatives such as .ae if it is taken, and to agree the hosting at the fixed price. State how she shares access, since no passwords are taken.",
+      "Custom cake form: the fields are listed (date, size, flavour, message, photo, budget, address), but the brief does not say where requests go, whether Mariam gets them by WhatsApp or email, or how she replies with a quote. Ask her.",
+      "Timing: launch is aimed at about 8 February 2027, but the menu, photos and licence have no dates. Ask her for a firm delivery date for each, then work back to a first preview at least five days before launch. Ask whether she will reply within 48 hours, since silence counts as approval. Also ask whether the Ramadan section needs a starting list of items or only the switch."
+    ],
+    "by": "account-manager",
+    "briefVersion": 6,
+    "scenario": "new",
+    "at": "2026-12-16T20:32:56.616Z"
+  },
+  "ready": false,
+  "startedAt": "2026-12-16T20:32:56.616Z"
+}

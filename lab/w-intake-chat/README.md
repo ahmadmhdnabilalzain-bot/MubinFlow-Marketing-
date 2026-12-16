@@ -1,59 +1,51 @@
-# Live run and proofs: the intake chat (LEDGER 4lm steps 1 to 3, 4kg)
+# Intake chat: proofs and live runs (LEDGER 4lm, 4lq, 4ls, 4kg)
 
-Run on 16 Dec 2026.
+Rework of 16 Dec 2026 after the owner's 4lq (agent converses freely,
+cold reviewer gate), 4ls (scenario upgrade or new), site types and
+uploads. The first version (fixed field list, Gemini live run) was
+dropped; git history keeps it.
 
-## What the live run was
+## What the code now holds (and nothing more)
 
-- The real chat loop (`packages/marketing/.../intake-chat*.ts`), the real
-  survey (`survey.ts`) of a real public site, `https://frenchbakery.cafe/`
-  (read only, 12 pages of 193, no social network touched), and the real
-  gate checker (`tools/lib/intake-gate.mjs`).
-- The agent and an invented client ("Mariam", made-up business, owner of
-  that site for the exercise only) were models called through the metered
-  gateway (`tools/lib/usage.mjs`, internal job `INT-intake-chat`, cap
-  0.50 USD in `jobs/internal/INT-intake-chat/order-file/cap.json`, every
-  call in its `usage.jsonl`).
-- Not Sonnet: this container has no Anthropic key and the gateway meters
-  no Anthropic host. The agent was `gemini-4-carbon`, the client
-  `gemini-3.8-flash`, both through the Gemini relay. The agent's pack
-  text was not given: the prompt in `intake-chat-agent.ts` only.
+- Floor: contact, language, site (an address or `none`). Nothing else
+  is required by code; the agent writes the draft brief in its own
+  headings.
+- Scenario from the site fact: address = `upgrade` (the survey runs,
+  its facts reach the agent), `none` = `new` (no survey).
+- Hand-over: the account-manager agent reads the brief cold (no chat)
+  and says enough yes/no with gaps; a no sends the gaps back to the
+  intake agent as a notice and it asks in its own words; a yes is
+  recorded for one brief version and one scenario; any later change of
+  the brief or the site fact voids it. The client then confirms; only
+  then is the intake signed.
+- Uploads: files are kept, read by the intake reader and shown to the
+  agent as data.
+- Pack guidance (not code): `skills/client-onboarding/library/discovery/`
+  (index, upgrade, new site, site types) and the standard legal pages in
+  `skills/web-developer/library/legal/`.
 
-## Files
+## Proofs
 
-- `live/transcript.md`: the chat, 14 client turns.
-- `live/signed-intake.json`: the output, the client brief with the website
-  study attached; `signedIntakeProblems` returns `[]`.
-- `live/chat-state.json`: the chat's record as the store held it.
-- `live/first-attempt-transcript.md`: a first run that stopped because
-  the model spent its output limit thinking (empty reply); the loop
-  refused the turn loudly (`agent-refused`) and kept the chat. The second
-  run set a thinking budget and retries a refused turn once with
-  `resume`.
-- `live/visual-flow-init.txt`: `visual-flow.mjs init` with this intake
-  (opened), and without one, or with a missing stand-in (refused).
-- Cost: 41 calls in two runs, USD 0.262 of the 0.50 cap.
+- `faults-chat.txt`: 11 planted faults in the chat gates, each fails at
+  least one test (`plant.py`).
+- `faults-gate.txt`: 8 planted faults in the visual-flow intake gate
+  (`plant-gate.py`).
+- `fault-signup.txt`, `fault-web.txt` (from the first version, still
+  valid: the signup service check; confirm without the gate).
 
-## What the run showed
+## Live runs (runner + sdkSession, Sonnet agent and reviewer)
 
-- The survey found 193 pages, one language, 11 legal pages, 4 linked
-  accounts; the agent asked about languages, keep or replace text, who
-  drafts the legal pages and the accounts, in the client's words, one
-  question a turn. With no special need the legal answer went to the
-  default (`agency-standard`), recorded with source `default`.
-- The hand-over gate held: ready only when every required field was
-  answered and every finding that asks had been put and answered.
-- Weakness for the lead: the code can check that a finding was put and the
-  client replied, not that the reply settled it. Here the agent closed the
-  "accounts" finding on "I will check on that". Agents decide content
-  (4le); a reviewer step would have to catch this.
-- `signedAt` equals `clientConfirmedAt` because the in-memory host's
-  clock stands still; a real host's clock moves.
+`live-run.ts <profile>` plays the chat against a hidden-profile client
+(`profiles.ts`, a separate Haiku model) and scores how many hidden facts
+reach the signed brief. Four profiles: e-commerce new (products.csv and
+two drawn product images uploaded), law firm upgrade (real public UAE
+site), salon new with bookings, portfolio new.
 
-## Planted faults (each: plant, record the failure, remove, pass)
-
-- `faults-chat.txt`: seven faults in the chat's gates, each fails at
-  least one test of `intake-chat.test.ts`.
-- `faults-gate.txt`: five faults in the visual-flow intake gate.
-- `fault-signup.txt`: the service not validated at sign-up.
-- `fault-web.txt`: confirm without ready, caught by the web test.
-- Repeat: `python3 lab/w-intake-chat/plant.py` and `plant-gate.py`.
+- `live/ecommerce-new/`: run stopped at the 0.40 USD guard after 9
+  agent calls and 6 client turns: total 0.603 USD (agent and reviewer
+  0.596, about 0.066 a call, nearly all of it the agent's own prompt
+  read again on each turn). Not scored. The talk is good: the agent
+  read its discovery pack files, read the uploads back, and the client
+  surfaced delivery areas, minimum order, cut-off, payment, domain,
+  Ramadan menu and photo quality when asked. No other runs were made:
+  one run costs more than the 0.40 limit.

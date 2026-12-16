@@ -1,0 +1,21 @@
+{
+  "profile": "ecommerce-new",
+  "scenario": "new",
+  "score": null,
+  "cost": {
+    "agentAndReviewerUsd": 0.595866,
+    "sideModelsUsd": 0.007396,
+    "totalUsd": 0.603262,
+    "agentCalls": 9,
+    "failedCalls": 0,
+    "maxCallUsd": 0.089827,
+    "sideCalls": 6,
+    "packFilesRead": [
+      "client-onboarding/SKILL.md",
+      "client-onboarding/library/discovery/index.md",
+      "client-onboarding/library/discovery/new-site.md",
+      "client-onboarding/library/discovery/site-types.md"
+    ]
+  },
+  "stopped": "stopped: cost 0.603262 over 0.4"
+}

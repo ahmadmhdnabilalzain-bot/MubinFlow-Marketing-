@@ -42,9 +42,10 @@ export function verdicts(...v: (MarketingIntakeVerdict | Error)[]) {
   return { reviewer, seen };
 }
 
-export const YES = { enough: true, gaps: [] };
+export const YES: MarketingIntakeVerdict = { enough: true, gaps: [] };
 
-export async function chatRig(steps: Script[], v = [YES],
+export async function chatRig(steps: Script[],
+  v: (MarketingIntakeVerdict | Error)[] = [YES],
   o: { reader?: boolean } = {}) {
   const r = await t9Rig({ site: { world: worldAnswers(worldPages()) } });
   const s = scripted(...steps);
