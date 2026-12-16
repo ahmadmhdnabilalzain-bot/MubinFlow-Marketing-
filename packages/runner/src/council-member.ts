@@ -152,7 +152,7 @@ export function marketingClaudeCouncilMember(
     id: c.id, vendor: "anthropic", model: c.model, readsPacks: true,
     async ask(a: MarketingCouncilAsk): Promise<MarketingCouncilAnswer> {
       if (a.signal.aborted) throw new Error("the council ran out of time");
-      if (a.phase === "bench") return plain(c, a);
+      if (a.phase === "bench" || a.phase === "distinct") return plain(c, a);
       const events: RunEvent[] = [];
       const { data, todo } = split(a.prompt);
       const runner = createRunner({ root: c.root, clock: c.clock,

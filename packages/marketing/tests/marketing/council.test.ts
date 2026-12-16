@@ -11,14 +11,18 @@ import {
 import {
   choose, similar,
 } from "../../src/marketing/services/council-gates";
+import { readPairs } from "../../src/marketing/services/council-distinct";
 import {
   brandProblems, conceptProblems, councilConcepts,
 } from "../../src/marketing/services/council-concepts";
 import {
-  BRAND, core, draftOf, FILES, input, member, REF_MARK, three,
+  BRAND, core, draftOf, FILES, input, member, REF_MARK, resetJudge, three,
 } from "./council-kit";
 import { marketingBuildCouncilCore } from "../../src/marketing";
 
+/** A call that carries the core: not the bench, not the judge. */
+const NOT_BENCH = (k: { phase: string }) => k.phase !== "bench"
+  && k.phase !== "distinct";
 const seeded = () => { let n = 0; return () => ((n += 1) * 0.37) % 1; };
 const run = (m = three(), o = {}) => marketingRunCouncil(input, m,
   { rng: seeded(), ...o });
@@ -87,7 +91,8 @@ describe("the time limit", () => {
       seats: [], notes: [],
       drafts: [], dropped: [], reviews: [], picks: [], elapsedMs: 300_001,
       targetMs: 120_000, limitMs: 300_000, withinTarget: false,
-      phaseMs: { brainstorm: 0, draft: 0, review: 0, bench: 0 },
+      phaseMs: { brainstorm: 0, draft: 0, review: 0, distinct: 0,
+        bench: 0 },
       costUsd: 0 };
     const e = MarketingCouncilRun.safeParse(base);
     expect(e.success).toBe(false);
@@ -210,8 +215,8 @@ describe("the blind bench", () => {
 describe("the record", () => {
   it("adds up each member's cost", async () => {
     const r = await run(three({ costUsd: 0.25 }));
-    expect(r.costUsd).toBeCloseTo(0.25 * 12, 5);
-    expect(r.seats[0]!.costUsd).toBeCloseTo(1, 5);
+    expect(r.costUsd).toBeCloseTo(0.25 * 13, 5);
+    expect(r.seats[0]!.costUsd).toBeCloseTo(1.25, 5);
   });
 });
 
@@ -267,7 +272,7 @@ describe("the website knowledge core", () => {
     const m = three();
     await run(m);
     for (const x of m) {
-      for (const c of x.calls.filter((k) => k.phase !== "bench")) {
+      for (const c of x.calls.filter(NOT_BENCH)) {
         expect(c.prompt).toContain(core.hash.slice(0, 16));
         expect(c.prompt).toContain("### L1. Item L1");
       }
@@ -315,7 +320,7 @@ describe("the website knowledge core", () => {
       m[0] = member("alpha", { vendor: "anthropic", reads: true,
         files: wholeFiles });
       await run(m);
-      for (const c of m[0]!.calls.filter((k) => k.phase !== "bench")) {
+      for (const c of m[0]!.calls.filter(NOT_BENCH)) {
         expect(c.prompt).toContain("Read these files of your pack");
         expect(c.prompt).toContain("- website-guide/anti-patterns.md".replace(
           "website-guide", "skills/website-guide"));
@@ -385,7 +390,7 @@ describe("the brand of the signed intake (LEDGER 4lu)", () => {
   it("is in every member's packet", async () => {
     const m = three();
     await run(m);
-    for (const c of m[0]!.calls.filter((k) => k.phase !== "bench")) {
+    for (const c of m[0]!.calls.filter(NOT_BENCH)) {
       if (c.phase === "review") continue;
       expect(c.prompt).toContain("logo file: logo.svg");
       expect(c.prompt).toContain("colours: 0A0A0A");
@@ -482,5 +487,64 @@ describe("five totally different concepts (the owner's rule)", () => {
   it("picks five with five different statements", async () => {
     const r = await run();
     expect(new Set(r.picks.map((p) => p.draft.statement)).size).toBe(5);
+  });
+});
+
+describe("the judge of distinctness", () => {
+  it("clears the five and records its verdict", async () => {
+    const r = await run();
+    expect(r.distinct?.judge).toBe("alpha");
+    expect(r.distinct?.rounds).toHaveLength(1);
+    expect(r.distinct?.rounds[0]!.pairs).toEqual([]);
+  });
+  it("sees the five without who drafted them", async () => {
+    const m = three();
+    await run(m);
+    const c = m[0]!.calls.find((k) => k.phase === "distinct")!;
+    expect(c.prompt).toContain("centralIdea");
+    expect(c.prompt).not.toMatch(/alpha-\d|beta-\d|gamma-\d|drafter/);
+  });
+  it("drops the lower ranked of a named pair and takes the five again",
+    async () => {
+      resetJudge();
+      const m = three({ same: (n) => n === 0 ? [[1, 2]] : [] });
+      const r = await run(m);
+      expect(r.status).toBe("accepted");
+      expect(r.distinct?.rounds).toHaveLength(2);
+      const [first, second] = r.distinct!.rounds;
+      const [a, b] = first!.pairs[0]!;
+      expect(first!.picks.indexOf(a!)).toBeLessThan(first!.picks.indexOf(b!));
+      expect(second!.picks).not.toContain(b);
+      expect(r.picks.map((p) => p.draft.id)).not.toContain(b);
+    });
+  it("refuses a five where the judge still names a pair", async () => {
+    resetJudge();
+    const r = await run(three({ same: () => [[1, 2]] }));
+    expect(r.status).toBe("refused");
+    expect(r.refusedWhy).toMatch(/still names a pair|totally different/);
+  });
+  it("refuses when the judge gives no verdict", async () => {
+    const m = three();
+    m[0] = member("alpha", { vendor: "anthropic", text: (p) =>
+      p === "distinct" ? "no idea" : undefined });
+    const r = await run(m);
+    expect(r.status).toBe("refused");
+    expect(r.seats[0]!.failures.at(-1)?.phase).toBe("distinct");
+  });
+  it("is never accepted by the record unless the last round was clean",
+    async () => {
+      const r = await run();
+      const named = { ...r, distinct: { judge: "alpha", rounds: [{
+        picks: ["a-1", "b-1"], pairs: [["a-1", "b-1"]], why: "x" }] } };
+      const e = MarketingCouncilRun.safeParse(named);
+      expect(JSON.stringify(e.error?.issues)).toMatch(/has not cleared/);
+      expect(MarketingCouncilRun.safeParse({ ...r, distinct: undefined })
+        .success).toBe(false);
+    });
+  it("reads only pairs inside the five", () => {
+    expect(readPairs('{"same":[[4,1]],"why":"gate"}', 5).pairs)
+      .toEqual([[0, 3]]);
+    expect(() => readPairs('{"same":[[1,9]],"why":"x"}', 5)).toThrow();
+    expect(() => readPairs('{"same":[[2,2]],"why":"x"}', 5)).toThrow();
   });
 });

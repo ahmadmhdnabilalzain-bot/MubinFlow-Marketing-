@@ -6,6 +6,10 @@ import {
   type MarketingCouncilMember,
 } from "../../src/marketing";
 
+let distinctCalls = 0;
+/** Starts the count of the judge's calls again, for a test. */
+export const resetJudge = () => { distinctCalls = 0; };
+
 export const REF_MARK = "REFERENCE-ITEM";
 const SCREENS = ["home", "plan", "figures", "orders", "invoice", "tiers"];
 
@@ -48,6 +52,7 @@ export type Script = {
   bench?: "council" | "reference" | "tie"; ms?: number;
   fail?: "draft" | "review"; headline?: (n: number) => string;
   costUsd?: number; hang?: boolean; tick?: () => void;
+  same?: (call: number) => number[][];
   noCore?: boolean; logo?: string; palette?: string[];
   reads?: boolean; files?: string[]; cites?: string[];
   text?: (phase: string) => string | undefined;
@@ -113,6 +118,10 @@ function answer(id: string, s: Script, a: MarketingCouncilAsk): string {
     const l = labelsOf(a.prompt);
     return JSON.stringify({ backs: (s.backs ?? ((x) => x.slice(0, 6)))(l),
       comment: "scripted" });
+  }
+  if (a.phase === "distinct") {
+    return JSON.stringify({ same: s.same?.(distinctCalls++) ?? [],
+      why: "scripted" });
   }
   return benchAnswer(a, s.bench ?? "council");
 }

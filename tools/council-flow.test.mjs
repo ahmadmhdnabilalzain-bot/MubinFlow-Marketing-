@@ -63,6 +63,7 @@ function member(id, vendor, bench = 'council') {
         return out({ backs: [...first, ...rest].slice(0, 6),
           comment: 'ok' });
       }
+      if (a.phase === 'distinct') return out({ same: [], why: 'ok' });
       const x = a.prompt.slice(a.prompt.indexOf('Set X'),
         a.prompt.indexOf('Set Y'));
       const ref = x.includes('Constellation');

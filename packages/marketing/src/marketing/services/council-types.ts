@@ -38,4 +38,7 @@ export type MarketingCouncilOptions = {
   rng?: () => number;
   /** A limit lower than the hard limit of five minutes. */
   limitMs?: number;
+  /** The id of the member that judges distinctness; by default the
+   * creative director's seat, else the first. */
+  judge?: string;
 };

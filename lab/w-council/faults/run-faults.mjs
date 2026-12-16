@@ -102,6 +102,14 @@ const faults = [
   { id: "F35-fewer-than-five-statements-allowed", file: `${S}/council-run.ts`,
     from: "if (input.statements.length < MARKETING_COUNCIL_PICKS) {",
     to: "if (false) {" },
+  { id: "F36-a-named-pair-is-not-dropped", file: `${S}/council-run.ts`,
+    from: "said.pairs.forEach(([, b]) => banned.add(ids[b] as string));",
+    to: "" },
+  { id: "F37-the-judge-is-ignored", file: `${S}/council-run.ts`,
+    from: "if (said.pairs.length === 0) return five;", to: "return five;" },
+  { id: "F38-record-accepts-an-uncleared-five", file: C,
+    from: "if (r.distinct?.rounds.at(-1)?.pairs.length !== 0) {",
+    to: "if (false) {" },
 ];
 
 const test = (flow = false, vt = "tests/marketing/council.test.ts",

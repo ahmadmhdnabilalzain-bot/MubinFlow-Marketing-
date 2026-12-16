@@ -12,6 +12,7 @@ import {
   MARKETING_COUNCIL_MEMBERS_MIN, MARKETING_COUNCIL_PICKS,
   MARKETING_COUNCIL_TARGET_MS, MARKETING_COUNCIL_VENDORS_MIN,
   type MarketingBrandKept, type MarketingCouncilBench,
+  type MarketingCouncilDistinct,
   type MarketingCouncilDraft,
   type MarketingCouncilInput, type MarketingCouncilNote,
   type MarketingCouncilPick, type MarketingCouncilReview,
@@ -22,6 +23,9 @@ import {
   brandProblems, conceptProblems, councilConcepts,
 } from "./council-concepts";
 import { coreHolds } from "./council-core";
+import {
+  DISTINCT_SYSTEM, distinctPrompt, judgeOf, readPairs,
+} from "./council-distinct";
 import { choose, draftProblems, tally } from "./council-gates";
 import {
   brainstormPrompt, COUNCIL_SYSTEM, coreId, draftPrompt, readBacks,
@@ -36,6 +40,7 @@ import type {
 } from "./council-types";
 
 type Work = { notes: MarketingCouncilNote[];
+  distinct?: MarketingCouncilDistinct;
   drafts: MarketingCouncilDraft[];
   dropped: { id: string; drafter: string; why: string }[];
   reviews: MarketingCouncilReview[]; picks: MarketingCouncilPick[];
@@ -61,7 +66,9 @@ function brandOf(i: MarketingCouncilInput): MarketingBrandKept {
   }
   return kept as MarketingBrandKept;
 }
-const stop = (why: string): never => { throw new Refused(why); };
+function stop(why: string): never {
+  throw new Refused(why);
+}
 
 /** Stops the council when fewer than three members are still sitting
  * or the time is out. */
@@ -142,8 +149,40 @@ function labelled(r: CouncilRun, drafts: MarketingCouncilDraft[]) {
   return order.map((draft, n) => ({ label: `D${n + 1}`, draft }));
 }
 
+const DISTINCT_ROUNDS = 3;
+
+/** The five by the text gate, then cleared by the judge of
+ * distinctness: a named pair drops its lower-ranked concept and the
+ * five are taken again, up to three times. */
+async function distinctFive(r: CouncilRun, ranked: ReturnType<typeof tally>,
+  w: Work, named?: string) {
+  const judge = judgeOf(r.members, named);
+  if (!judge) stop("there is no member to judge distinctness");
+  const banned = new Set<string>();
+  const rounds: NonNullable<Work["distinct"]>["rounds"] = [];
+  for (let n = 0; n < DISTINCT_ROUNDS; n += 1) {
+    const five = choose(ranked.filter((x) => !banned.has(x.draft.id)));
+    if (five.length < MARKETING_COUNCIL_PICKS) stop("the backed drafts "
+      + "cannot make five that are totally different");
+    const ids = five.map((f) => f.draft.id);
+    const got = await each(r, "distinct", DISTINCT_SYSTEM,
+      () => distinctPrompt(five.map((f) => f.draft)),
+      (_m, a) => readPairs(a.text, five.length), judge.id);
+    const said = got[0]?.value;
+    if (!said) stop("the judge of distinctness gave no verdict");
+    rounds.push({ picks: ids, why: said.why || "none",
+      pairs: said.pairs.map(([a, b]) => [ids[a] as string,
+        ids[b] as string]) });
+    w.distinct = { judge: judge.id, rounds };
+    if (said.pairs.length === 0) return five;
+    said.pairs.forEach(([, b]) => banned.add(ids[b] as string));
+  }
+  return stop("the judge of distinctness still names a pair that shares "
+    + `an idea after ${DISTINCT_ROUNDS} rounds`);
+}
+
 async function review(r: CouncilRun, i: MarketingCouncilInput,
-  kept: MarketingBrandKept, w: Work) {
+  kept: MarketingBrandKept, w: Work, o: MarketingCouncilOptions) {
   const shown = labelled(r, w.drafts);
   const labels = new Map(shown.map((s) => [s.label, s.draft.id]));
   const count = Math.min(MARKETING_COUNCIL_BACKS, shown.length);
@@ -163,9 +202,7 @@ async function review(r: CouncilRun, i: MarketingCouncilInput,
   quorum(r, "round 3");
   const ranked = tally(w.drafts, w.reviews)
     .filter((x) => x.backers.length > 0);
-  const five = choose(ranked);
-  if (five.length < MARKETING_COUNCIL_PICKS) stop("the backed drafts "
-    + "cannot make five that meet the floors");
+  const five = await distinctFive(r, ranked, w, o.judge);
   w.picks = five.map((f) => ({ draft: f.draft, backers: f.backers }));
   const bad = [...brandProblems(w.picks, kept),
     ...conceptProblems(councilConcepts(w.picks))];
@@ -236,7 +273,7 @@ export async function marketingRunCouncil(input: MarketingCouncilInput,
     const kept = brandOf(input);
     await brainstorm(r, input, kept, w);
     await draft(r, input, kept, w);
-    await review(r, input, kept, w);
+    await review(r, input, kept, w, options);
     await judge(r, input, w);
     return record(r, input, w);
   } catch (e) {
