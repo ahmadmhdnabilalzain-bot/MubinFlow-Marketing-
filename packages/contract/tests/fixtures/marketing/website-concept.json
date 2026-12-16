@@ -9,15 +9,15 @@
     "status": "signed-off",
     "builtFrom": [
       {
-        "artifact": "website-brief",
+        "artifact": "client-brief",
+        "version": 1
+      },
+      {
+        "artifact": "assessment-website",
         "version": 1
       },
       {
         "artifact": "brand-guidelines",
-        "version": 1
-      },
-      {
-        "artifact": "marketing-strategy",
         "version": 1
       }
     ],
@@ -111,16 +111,12 @@
     },
     "sourcesRead": [
       {
-        "source": "marketing-strategy",
-        "cited": "the strategy's focus on online bean orders"
+        "source": "client-brief",
+        "cited": "online bean orders and visits"
       },
       {
-        "source": "brand-guidelines",
-        "cited": "the brand's warm, exact tone"
-      },
-      {
-        "source": "website-brief",
-        "cited": "the pages and the order action"
+        "source": "assessment-website",
+        "cited": "the current site and what it keeps"
       },
       {
         "source": "product-screen-inventory",

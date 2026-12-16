@@ -829,9 +829,8 @@ export const MARKETING_LIFECYCLE = {
   "website-concept": {
     stage: "production",
     needs: [
-      { artifact: "marketing-strategy", status: "signed-off" },
-      { artifact: "brand-guidelines", status: "signed-off" },
-      { artifact: "website-brief", status: "signed-off" },
+      { artifact: "client-brief", status: "signed-off" },
+      { artifact: "assessment-website", status: "signed-off" },
     ],
     cadence: "once",
     clientApproval: "always",

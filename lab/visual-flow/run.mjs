@@ -15,9 +15,7 @@ const root = path.join(here, '..', '..');
 const tool = path.join(root, 'tools', 'visual-flow.mjs');
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'vflow-'));
 const order = path.join(tmp, 'order.json');
-const CHAIN = ['client-brief', 'research-dossier', 'marketing-strategy',
-  'brand-guidelines', 'creative-direction', 'assessment-website',
-  'website-brief'];
+const CHAIN = ['client-brief', 'assessment-website', 'brand-guidelines'];
 const join = (v) => Array.isArray(v) ? v.map(join) : v && typeof v ===
   'object' ? (v.$lines ? v.$lines.map(join).join(' ') : Object.fromEntries(
     Object.entries(v).map(([k, x]) => [k, join(x)]))) : v;
@@ -59,9 +57,9 @@ const real = JSON.parse(fs.readFileSync(path.join(here, 'concepts.json'),
 const realDoc = { body: { landingConcepts: real, conceptComments: [],
   business: { software: true },
   conceptReview: { job: 'agency-only' },
-  sourcesRead: [{ source: 'marketing-strategy' }] } };
-init(CHAIN.slice(0, 6), 'agency-only');
-run('A1 concept with the chain incomplete (no website-brief)',
+  sourcesRead: [{ source: 'client-brief' }] } };
+init(CHAIN.slice(0, 1), 'agency-only');
+run('A1 concept with the chain incomplete (no website study)',
   rec('website-concept', { kind: 'make' }));
 init(CHAIN, 'agency-only');
 run('A2 sign-off with three approved of eight, one source cited',

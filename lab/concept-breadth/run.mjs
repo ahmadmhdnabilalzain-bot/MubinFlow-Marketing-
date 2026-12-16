@@ -44,8 +44,7 @@ const docFile = path.join(tmp, 'document.json');
 fs.writeFileSync(docFile, JSON.stringify(doc, null, 2));
 const flow = JSON.parse(fs.readFileSync(path.join(cz, 'flow-order.json'),
   'utf8'));
-const CHAIN = ['client-brief', 'research-dossier', 'marketing-strategy',
-  'brand-guidelines', 'assessment-website', 'website-brief'];
+const CHAIN = ['client-brief', 'assessment-website'];
 const rec = path.join(tmp, 'rec.json');
 const GOOD = 'lab/gaps/U03/review.md';
 const record = (o) => fs.writeFileSync(rec, JSON.stringify({ artifact:

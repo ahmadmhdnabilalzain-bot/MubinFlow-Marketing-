@@ -123,6 +123,12 @@ describe("no build rule at the idea stage (LEDGER 4ll)", () => {
     expect(ok(at(0, "heroTreatment", "Glass orbs and floating cards "
       + "around a monolith."))).toBe(true);
   });
+  it("records what a concept shows, and checks no floor on it", () => {
+    expect(ok(set(good, "shows", () => "none"))).toBe(true);
+    expect(ok(set(good, "shows", (i) => (i ? "output" : "product"))))
+      .toBe(true);
+    expect(first(at(0, "shows", "app screen"))).toBe(`${L}.0.shows`);
+  });
   it("has no sector check or product floor in the schema", () => {
     expect(JSON.stringify(good)).not.toMatch(/sectorCheck|sampleData/);
     expect(first(at(0, "sectorCheck", { passed: false, note: "x" })))
@@ -169,13 +175,15 @@ describe("a round can be stored before five are approved (E)", () => {
   });
 });
 
-describe("the concept is built from the strategy and the brand", () => {
+describe("the concept is built from the brief and the website study", () => {
   it("is not built from a creative-direction", () => {
     const from = good.envelope.builtFrom.map((r: { artifact: string }) =>
       r.artifact);
     expect(from).not.toContain("creative-direction");
     expect(first(withPath(good, "envelope.builtFrom",
-      good.envelope.builtFrom.slice(0, 2)))).toBe("envelope.builtFrom");
+      good.envelope.builtFrom.slice(0, 1)))).toBe("envelope.builtFrom");
+    expect(first(withPath(good, "envelope.builtFrom",
+      good.envelope.builtFrom.slice(1)))).toBe("envelope.builtFrom");
   });
 });
 

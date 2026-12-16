@@ -8,7 +8,7 @@ approved concepts, as filed on the temp copy:
 - c13-the-loupe: S6; headline "You approve every piece."; screens approval-screen
 
 ## init (our own site; the chain has no creative-direction)
-order opened: /tmp/breadth-N0PHDG/order.json
+order opened: /tmp/breadth-KVnNDn/order.json
 
 ## the old five signed (faults: shared headline, message, lead belief, screen; no whole design; one product; no bench)
 REFUSED concept c1-lit-card: no lookAndFeel; a concept is a whole page design
@@ -107,8 +107,8 @@ REFUSED concept c6-window-in-type: no palette
 REFUSED concept c13-the-loupe: no layout order
 REFUSED concept c13-the-loupe: no palette
 REFUSED concepts c1-lit-card, c2-quoted-request, c5-queue, c6-window-in-type, c13-the-loupe: share the screen "approval screen"; no screen is in more than 2
-REFUSED website-concept: it does not cite brand-guidelines
-REFUSED website-concept: it does not cite website-brief
+REFUSED website-concept: it does not cite client-brief
+REFUSED website-concept: it does not cite assessment-website
 REFUSED website-concept: no owner go on the five concepts
 REFUSED website-concept: the blind bench is not recorded; the five are judged beside the owner's five before the owner sees them
 
@@ -210,8 +210,8 @@ REFUSED concept c6-window-in-type: no palette
 REFUSED concept c13-the-loupe: no layout order
 REFUSED concept c13-the-loupe: no palette
 REFUSED concepts c1-lit-card, c2-quoted-request, c5-queue, c6-window-in-type, c13-the-loupe: share the screen "approval screen"; no screen is in more than 2
-REFUSED website-concept: it does not cite brand-guidelines
-REFUSED website-concept: it does not cite website-brief
+REFUSED website-concept: it does not cite client-brief
+REFUSED website-concept: it does not cite assessment-website
 REFUSED website-concept: no owner go on the five concepts
 REFUSED website-concept: the blind bench is not recorded; the five are judged beside the owner's five before the owner sees them
 

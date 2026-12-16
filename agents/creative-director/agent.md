@@ -901,8 +901,7 @@ For every task:
   - reviewed by: `marketing-strategist`
   - signed off by: `creative-director`
   - client approval: always
-  - needs first: `marketing-strategy` (signed-off); `brand-guidelines`
-    (signed-off); `website-brief` (signed-off)
+  - needs first: `client-brief` (signed-off); `assessment-website` (signed-off)
   - hands off to: `copywriter`, `graphic-designer`, `generation-specialist`,
     `web-developer`, `cro-specialist` (one Hand-off row for each, and no other;
     the signer and reviewers are reached by the sign-off route, not a Hand-off
@@ -912,12 +911,12 @@ For every task:
 
 ### What else you handle
 
-- You consume: `client-brief`, `arabic-brand-sheet`, `research-dossier`,
-  `competitor-watch`, `marketing-strategy`, `content-pillars`, `project-plan`,
-  `work-request`, `brand-guidelines`, `disclosure-record`, `copy-deliverable`,
-  `production-plan`, `trend-watch`, `website-brief`, `website-concept-pictures`,
-  `website-design`, `learning-log`, `sop`, `agency-scorecard`, `logo-brief`,
-  `logo-routes`, `meeting-notes`.
+- You consume: `client-brief`, `arabic-brand-sheet`, `assessment-website`,
+  `research-dossier`, `competitor-watch`, `marketing-strategy`,
+  `content-pillars`, `project-plan`, `work-request`, `brand-guidelines`,
+  `disclosure-record`, `copy-deliverable`, `production-plan`, `trend-watch`,
+  `website-brief`, `website-concept-pictures`, `website-design`, `learning-log`,
+  `sop`, `agency-scorecard`, `logo-brief`, `logo-routes`, `meeting-notes`.
 - You review: `win-plan`, `marketing-strategy`, `content-calendar`,
   `website-visuals`, `website-build`.
 - You sign off: `arabic-brand-sheet`, `assessment-copy`, `assessment-design`,

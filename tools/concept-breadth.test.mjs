@@ -130,8 +130,7 @@ test('the lifecycle: the concept needs strategy and brand, not direction',
   () => {
     const life = loadLifecycle(top, json('org/org.json')).data.artifacts;
     const needs = life['website-concept'].needs.map((n) => n.artifact);
-    assert.deepEqual(needs.sort(), ['brand-guidelines', 'marketing-strategy',
-      'website-brief']);
+    assert.deepEqual(needs.sort(), ['assessment-website', 'client-brief']);
     const site = json('org/services.json').services
       .find((x) => x.id === 'website');
     assert.ok(!site.artifacts.includes('creative-direction'));
@@ -145,8 +144,27 @@ test('the lifecycle: the concept needs strategy and brand, not direction',
 test('the concept is written from strategy and brand, no direction', () => {
   assert.ok(!CHAIN.includes('creative-direction'));
   assert.ok(!CITED.includes('creative-direction'));
-  for (const k of ['marketing-strategy', 'brand-guidelines', 'website-brief',
+  for (const k of ['client-brief', 'assessment-website',
     'product-screen-inventory']) assert.ok(CITED.includes(k), k);
+  assert.ok(!CITED.includes('marketing-strategy'));
+});
+
+test('a concept job with the website study unsigned is refused', () => {
+  const r = (signed) => refusals({ ...order, signed },
+    rec({ kind: 'make' }), undefined, ['client-brief', 'assessment-website'],
+    'creative-director');
+  assert.deepEqual(r(['client-brief']).filter((p) =>
+    /assessment-website/.test(p)), [
+    'website-concept: assessment-website is not signed off',
+    'website-concept: the signed chain lacks assessment-website']);
+  assert.deepEqual(r(['client-brief', 'assessment-website']), []);
+});
+
+test('no creative-direction, strategy or brand is needed at all', () => {
+  const out = refusals({ ...order, signed: ['client-brief',
+    'assessment-website'] }, rec({ kind: 'make' }), undefined,
+  ['client-brief', 'assessment-website'], 'creative-director');
+  assert.deepEqual(out, []);
 });
 
 // --- the taste review (LEDGER 4kc) on the concept step ---
