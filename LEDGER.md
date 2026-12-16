@@ -6037,3 +6037,17 @@ The owner's words are in
   shared", "otherwise i cant test the creativity". The five concepts are free
   in idea, style, palette and light; the owner's pictures are only a bar for
   finish in the ranking, never a style to copy (this narrows 4kn).
+
+### 4kv. Client concept pictures carry a watermark (owner, 16 Dec)
+
+- **Owner**: "later for customers, when we generated these pictures
+  for concept, we will add a water mark so they dont download them
+  and use them somewhere else".
+- **Decided**: every concept picture shown to a client (and every
+  other picture shown before it is paid for and approved) is a
+  watermarked preview: a visible repeated "MubinFlow · Concept
+  preview" mark across the picture in English and Arabic, at reduced
+  size (longest side 1600 px), with no clean copy sent. The clean
+  original stays in the job's folder and is released only when the
+  order is paid and the picture approved. Our own site's pictures
+  carry no watermark.
