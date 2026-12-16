@@ -6524,3 +6524,22 @@ The owner's words are in
   run's prefix changes between runs of a step. A step marked "not
   live" in the lifecycle runs through the batch endpoint when its
   work is a single request, and its cost line says so.
+
+### 4mb. Connecting the domain is one link for the client (owner, 16 Dec)
+
+- **Owner**: deployment must be very simple for the client. They say
+  which service they use (GoDaddy, Cloudflare or any other); we send a
+  link in the chat; they press it and grant us access (for a time,
+  such as 24 hours, or open-ended); the agent then does the domain,
+  hosting and link settings itself, checks all is right, and the job
+  is done.
+- **Decided by the lead**: the hosting step offers, per provider, the
+  simplest grant that exists: the Domain Connect standard (one link,
+  the client approves our DNS template at their provider; supported
+  by GoDaddy, Cloudflare, IONOS and others), else the provider's own
+  sign-in grant (OAuth) or a scoped, expiring token, else the
+  provider's delegate-access invite. The grant is recorded with its
+  scope and expiry; the agent acts only through tools that use it
+  (DNS records, hosting link, certificate), every change is logged,
+  the live check runs, and the grant is revoked or left to expire
+  when the job is delivered. The client never pastes a password.
