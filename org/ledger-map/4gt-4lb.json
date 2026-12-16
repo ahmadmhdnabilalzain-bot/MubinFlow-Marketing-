@@ -1,0 +1,1014 @@
+[
+  {
+    "id": "4gt",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/skill-matrix.test.mjs",
+      "tools/landed-blender-mastery.test.mjs"
+    ],
+    "fix": "Gate \"built\" rows on a dated run file in Backed by"
+  },
+  {
+    "id": "4gu",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/landed-blender-mastery.test.mjs",
+      "tools/landed-blender-b3.test.mjs"
+    ],
+    "fix": "None needed beyond exams"
+  },
+  {
+    "id": "4gv",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/landed-web-w1.test.mjs",
+      "packages/site-check/src/bar/checks.mjs"
+    ],
+    "fix": "Add a reduced-motion/static-fallback check to site_check"
+  },
+  {
+    "id": "4gw",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/check-external-skills.mjs",
+      "org/external-deny.json",
+      "tools/skill-matrix.test.mjs"
+    ],
+    "fix": "validate-pack: fail a pack line naming a session skill"
+  },
+  {
+    "id": "4gx",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/landed-f3.test.mjs",
+      "tools/landed-f1.test.mjs",
+      "tools/landed-blender-mastery.test.mjs"
+    ],
+    "fix": "validate-pack: techniques need fits and misfit lines"
+  },
+  {
+    "id": "4gy",
+    "class": "fact",
+    "grade": "n/a",
+    "evidence": [
+      "CLAUDE.md"
+    ],
+    "fix": "None"
+  },
+  {
+    "id": "4gz",
+    "class": "fact",
+    "grade": "n/a",
+    "evidence": [],
+    "fix": "None"
+  },
+  {
+    "id": "4ha",
+    "class": "fact",
+    "grade": "n/a",
+    "evidence": [],
+    "fix": "None"
+  },
+  {
+    "id": "4hb",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "skills/ppc-specialist/scripts/platform-flag.mjs",
+      "skills/ppc-specialist/scripts/check-meta-build.test.mjs",
+      "org/release-policy/never.json",
+      "packages/engine/src/marketing/flags-routes.ts"
+    ],
+    "fix": "Add a QR-without-number test; check organic posts too"
+  },
+  {
+    "id": "4hc",
+    "class": "fact",
+    "grade": "n/a",
+    "evidence": [],
+    "fix": "None"
+  },
+  {
+    "id": "4hd",
+    "class": "superseded",
+    "grade": "n/a",
+    "evidence": [],
+    "fix": "None"
+  },
+  {
+    "id": "4he",
+    "class": "rule",
+    "grade": "text only",
+    "evidence": [
+      "docs/plan/quote-flow-design.md",
+      "tools/rivals.test.mjs"
+    ],
+    "fix": "Add proposal prerequisites to org/lifecycle and test them"
+  },
+  {
+    "id": "4hf",
+    "class": "rule",
+    "grade": "conflict",
+    "evidence": [
+      "org/lifecycle/production.json",
+      "packages/engine/src/marketing/points.ts"
+    ],
+    "fix": "Owner to confirm whether 4hf still stands; record it"
+  },
+  {
+    "id": "4hg",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "org/runtime.json",
+      "tools/lib/completeness.mjs",
+      "packages/spec-cost/tests/spec-cost.test.ts"
+    ],
+    "fix": "check-org: Opus set must equal the four named agents"
+  },
+  {
+    "id": "4hh",
+    "class": "superseded",
+    "grade": "n/a",
+    "evidence": [],
+    "fix": "None"
+  },
+  {
+    "id": "4hi",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "packages/spec-cost/src/shots.ts",
+      "packages/spec-cost/tests/spec-cost.test.ts"
+    ],
+    "fix": "Hold package 1 and 2 as org data; test the cost basis"
+  },
+  {
+    "id": "4hj",
+    "class": "rule",
+    "grade": "conflict",
+    "evidence": [
+      "packages/engine/src/marketing/proposal-price.ts",
+      "packages/spec-cost/src/sheet.ts",
+      "tools/lib/build-role.mjs",
+      "tools/build-agents.test.mjs"
+    ],
+    "fix": "org/prices.json; quote check refuses any other amount"
+  },
+  {
+    "id": "4hk",
+    "class": "superseded",
+    "grade": "n/a",
+    "evidence": [],
+    "fix": "None"
+  },
+  {
+    "id": "4hl",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/rivals.test.mjs",
+      "tools/lib/rivals.mjs",
+      "org/category-rivals.json"
+    ],
+    "fix": "Build the ten studies; allow per-emirate rows for legal"
+  },
+  {
+    "id": "4hm",
+    "class": "rule",
+    "grade": "text only",
+    "evidence": [
+      "skills/costing-analyst/frameworks/service-costs.md",
+      "packages/engine/src/marketing/spend-watch.ts"
+    ],
+    "fix": "Service scope list in org/ and a costing completeness check"
+  },
+  {
+    "id": "4hn",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "packages/contract/src/marketing-art-service-plan.ts",
+      "packages/engine/src/marketing/spend-watch.ts",
+      "org/release-policy/never.json"
+    ],
+    "fix": "Store the monthly figure at intake; refuse spend above it"
+  },
+  {
+    "id": "4ho",
+    "class": "rule",
+    "grade": "conflict",
+    "evidence": [
+      "packages/engine/src/marketing/proposal-price.ts",
+      "tools/lib/build-role.mjs"
+    ],
+    "fix": "Same fix as 4hj"
+  },
+  {
+    "id": "4hp",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "skills/quality-reviewer/scripts/creator-price.mjs",
+      "skills/quality-reviewer/scripts/creator-price.test.mjs"
+    ],
+    "fix": "Add a talent line (x 1.2) to proposal-price.ts with a test"
+  },
+  {
+    "id": "4hq",
+    "class": "rule",
+    "grade": "text only",
+    "evidence": [
+      "tools/lib/build-role.mjs",
+      "tools/build-agents.test.mjs"
+    ],
+    "fix": "Same fix as 4hj"
+  },
+  {
+    "id": "4hr",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "packages/connect-meta/src/dm-ops.ts",
+      "org/release-policy/never.json"
+    ],
+    "fix": "Add the webhook handler, loop guard and a timing test"
+  },
+  {
+    "id": "4hs",
+    "class": "rule",
+    "grade": "text only",
+    "evidence": [
+      "tools/lib/build-role.mjs"
+    ],
+    "fix": "Same fix as 4hj"
+  },
+  {
+    "id": "4ht",
+    "class": "rule",
+    "grade": "text only",
+    "evidence": [
+      "skills/logo-designer/playbooks/hand-over.md",
+      "tools/lib/build-role.mjs"
+    ],
+    "fix": "Logo package steps as artifacts in org/ with a test"
+  },
+  {
+    "id": "4hu",
+    "class": "rule",
+    "grade": "text only",
+    "evidence": [
+      "skills/logo-designer/playbooks/hand-over.md"
+    ],
+    "fix": "Same fix as 4ht"
+  },
+  {
+    "id": "4hv",
+    "class": "rule",
+    "grade": "text only",
+    "evidence": [
+      "skills/logo-designer/playbooks/hand-over.md"
+    ],
+    "fix": "Same fix as 4ht"
+  },
+  {
+    "id": "4hw",
+    "class": "rule",
+    "grade": "text only",
+    "evidence": [
+      "skills/logo-designer/playbooks/hand-over.md",
+      "tools/lib/build-role.mjs"
+    ],
+    "fix": "validate-pack: need a client-must-give list"
+  },
+  {
+    "id": "4hx",
+    "class": "superseded",
+    "grade": "n/a",
+    "evidence": [],
+    "fix": "None"
+  },
+  {
+    "id": "4hy",
+    "class": "superseded",
+    "grade": "n/a",
+    "evidence": [],
+    "fix": "None"
+  },
+  {
+    "id": "4hz",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "packages/arabic-check/src/index.ts",
+      "packages/engine/tests/marketing/arabic-review.test.ts",
+      "tools/lib/build-role.mjs"
+    ],
+    "fix": "Price table (see 4hj)"
+  },
+  {
+    "id": "4ia",
+    "class": "superseded",
+    "grade": "n/a",
+    "evidence": [],
+    "fix": "None"
+  },
+  {
+    "id": "4ib",
+    "class": "rule",
+    "grade": "text only",
+    "evidence": [],
+    "fix": "Gate our launch on website-launch approval"
+  },
+  {
+    "id": "4ic",
+    "class": "rule",
+    "grade": "text only",
+    "evidence": [],
+    "fix": "None"
+  },
+  {
+    "id": "4id",
+    "class": "fact",
+    "grade": "n/a",
+    "evidence": [],
+    "fix": "None"
+  },
+  {
+    "id": "4ie",
+    "class": "superseded",
+    "grade": "n/a",
+    "evidence": [],
+    "fix": "None"
+  },
+  {
+    "id": "4if",
+    "class": "rule",
+    "grade": "text only",
+    "evidence": [
+      "docs/briefs/site-v3-client/palette.css"
+    ],
+    "fix": "site_check: compare used colours with palette.css"
+  },
+  {
+    "id": "4ig",
+    "class": "superseded",
+    "grade": "n/a",
+    "evidence": [],
+    "fix": "None"
+  },
+  {
+    "id": "4ih",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "site-v2/src/content/products.js"
+    ],
+    "fix": "Test PRODUCTS: ids, live flags, no HR product"
+  },
+  {
+    "id": "4ii",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "site-v2/src/render/footer.js"
+    ],
+    "fix": "Test the footer carries the licence on both languages"
+  },
+  {
+    "id": "4ij",
+    "class": "superseded",
+    "grade": "n/a",
+    "evidence": [],
+    "fix": "None"
+  },
+  {
+    "id": "4ik",
+    "class": "rule",
+    "grade": "text only",
+    "evidence": [
+      "tools/lib/build-role.mjs",
+      "tools/build-agents.test.mjs"
+    ],
+    "fix": "Flag an owner-choice question in a step record"
+  },
+  {
+    "id": "4il",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "site-v2/src/content/products.js"
+    ],
+    "fix": "Build both pages and add a link-target test"
+  },
+  {
+    "id": "4im",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "packages/signup/src/gate.ts"
+    ],
+    "fix": "Test that only the operator mark opens the gate"
+  },
+  {
+    "id": "4in",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "packages/site-check/src/bar/checks.mjs",
+      "tools/site-bar-check.test.mjs"
+    ],
+    "fix": "site_check: fail a brand page with no canvas"
+  },
+  {
+    "id": "4io",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "packages/signup/src/money.ts",
+      "apps/web/tests/priced-no-vat.test.tsx"
+    ],
+    "fix": "None"
+  },
+  {
+    "id": "4ip",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "apps/web/src/components/client/seo-geo-note.tsx",
+      "apps/web/tests/plain-words.test.ts"
+    ],
+    "fix": "copy-lint rule: \"AI search\" in client words fails"
+  },
+  {
+    "id": "4iq",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "skills/web-developer/library/bar/showcase-study.md",
+      "skills/web-developer/checklists/minimum-bar.md",
+      "tools/site-bar-check.test.mjs"
+    ],
+    "fix": "Make the cold-review score a gate on website-build"
+  },
+  {
+    "id": "4ir",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "site-v2/src/content/products.js"
+    ],
+    "fix": "Test PRODUCTS ids, live flags and hrefFor"
+  },
+  {
+    "id": "4is",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "site-v2/src/content/products.js"
+    ],
+    "fix": "Render test: a not-live card has no a, button or text"
+  },
+  {
+    "id": "4it",
+    "class": "rule",
+    "grade": "text only",
+    "evidence": [],
+    "fix": "Log patch rounds in the step record; flag past two"
+  },
+  {
+    "id": "4iu",
+    "class": "superseded",
+    "grade": "n/a",
+    "evidence": [],
+    "fix": "None"
+  },
+  {
+    "id": "4iv",
+    "class": "rule",
+    "grade": "text only",
+    "evidence": [
+      "lab/cap-shaders/README.md"
+    ],
+    "fix": "Index lab/cap-* with a reference-pair file; test it exists"
+  },
+  {
+    "id": "4iw",
+    "class": "rule",
+    "grade": "text only",
+    "evidence": [
+      "lab/premium-bar"
+    ],
+    "fix": "None beyond 4iv"
+  },
+  {
+    "id": "4ix",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "skills/web-developer/checklists/anti-patterns.md",
+      "packages/site-check/src/never.ts",
+      "packages/site-check/tests/never.test.ts"
+    ],
+    "fix": "Add checks for L1-L3 grids and I-series imagery"
+  },
+  {
+    "id": "4iy",
+    "class": "rule",
+    "grade": "text only",
+    "evidence": [
+      "skills/web-developer/checklists/anti-patterns.md"
+    ],
+    "fix": "site_check: flag SVG-shape-only imagery"
+  },
+  {
+    "id": "4iz",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "packages/site-workspace/tests/allowlist.test.ts",
+      "tools/validate-pack.test.mjs"
+    ],
+    "fix": "None"
+  },
+  {
+    "id": "4ja",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "skills/web-developer/SKILL.md",
+      "agents/web-developer/agent.md",
+      "org/role-notes.json"
+    ],
+    "fix": "build-agents test: every item id appears in the agent file"
+  },
+  {
+    "id": "4jb",
+    "class": "rule",
+    "grade": "text only",
+    "evidence": [
+      "skills/web-developer/checklists/anti-patterns.md"
+    ],
+    "fix": "site_check: flag mock-browser and card-grid patterns"
+  },
+  {
+    "id": "4jc",
+    "class": "fact",
+    "grade": "n/a",
+    "evidence": [],
+    "fix": "None"
+  },
+  {
+    "id": "4jd",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "engines/gpu-studio/test_handler.py",
+      "engines/gpu-studio/test_studio_jobs.py"
+    ],
+    "fix": "None"
+  },
+  {
+    "id": "4je",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/build-agents.test.mjs",
+      "packages/runner/tests/runner.test.ts"
+    ],
+    "fix": "check-org: tools named in packs must exist in agent tools"
+  },
+  {
+    "id": "4jf",
+    "class": "fact",
+    "grade": "n/a",
+    "evidence": [],
+    "fix": "None"
+  },
+  {
+    "id": "4jg",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "packages/site-workspace/tests/allowlist.test.ts",
+      "skills/web-developer/checklists/master-guide.md"
+    ],
+    "fix": "site_check: pure black/white, preloader and cursor checks"
+  },
+  {
+    "id": "4jh",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "packages/site-check/src/never.ts",
+      "skills/web-developer/checklists/master-guide-3.md"
+    ],
+    "fix": "copy-lint: ban \"Learn more\" and \"Click here\""
+  },
+  {
+    "id": "4ji",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "packages/site-workspace/src/service.ts",
+      "packages/site-check/src/frames.ts",
+      "skills/web-developer/library/bar/showcase-study.md"
+    ],
+    "fix": "Add rounds and grade; refuse premium under 3"
+  },
+  {
+    "id": "4jj",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "packages/marketing/src/marketing/services/make-routes.ts",
+      "packages/marketing/tests/marketing/services/site-imagery-route.test.ts"
+    ],
+    "fix": "None"
+  },
+  {
+    "id": "4jk",
+    "class": "superseded",
+    "grade": "n/a",
+    "evidence": [],
+    "fix": "None"
+  },
+  {
+    "id": "4jl",
+    "class": "fact",
+    "grade": "n/a",
+    "evidence": [],
+    "fix": "None"
+  },
+  {
+    "id": "4jm",
+    "class": "superseded",
+    "grade": "n/a",
+    "evidence": [],
+    "fix": "None"
+  },
+  {
+    "id": "4jn",
+    "class": "rule",
+    "grade": "text only",
+    "evidence": [
+      "skills/web-developer/checklists/master-guide-3.md"
+    ],
+    "fix": "Coverage table, rule to pack line, checked by a test"
+  },
+  {
+    "id": "4jo",
+    "class": "superseded",
+    "grade": "n/a",
+    "evidence": [],
+    "fix": "None"
+  },
+  {
+    "id": "4jp",
+    "class": "superseded",
+    "grade": "n/a",
+    "evidence": [],
+    "fix": "None"
+  },
+  {
+    "id": "4jq",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/website-flow.test.mjs",
+      "org/lifecycle/production.json",
+      "packages/signup/src/gate.ts",
+      "packages/site-deploy/src/form.ts"
+    ],
+    "fix": "Add theme, layout and payment needs to the website lifecycle"
+  },
+  {
+    "id": "4jr",
+    "class": "rule",
+    "grade": "text only",
+    "evidence": [],
+    "fix": "Same fix as 4jq"
+  },
+  {
+    "id": "4js",
+    "class": "superseded",
+    "grade": "n/a",
+    "evidence": [],
+    "fix": "None"
+  },
+  {
+    "id": "4jt",
+    "class": "fact",
+    "grade": "n/a",
+    "evidence": [
+      "packages/edit/src/deinterlace.ts",
+      "packages/edit/src/dead-air.ts"
+    ],
+    "fix": "None"
+  },
+  {
+    "id": "4ju",
+    "class": "fact",
+    "grade": "n/a",
+    "evidence": [
+      "docs/briefs/w-shot-recipes.md"
+    ],
+    "fix": "None"
+  },
+  {
+    "id": "4jv",
+    "class": "fact",
+    "grade": "n/a",
+    "evidence": [
+      "docs/briefs/w-sound-packs.md"
+    ],
+    "fix": "None"
+  },
+  {
+    "id": "4jw",
+    "class": "rule",
+    "grade": "conflict",
+    "evidence": [
+      "packages/marketing/src/marketing/services/make-routes.ts",
+      "packages/marketing/tests/marketing/services/site-imagery-route.test.ts"
+    ],
+    "fix": "Change the row to Nano Banana 3; update the test"
+  },
+  {
+    "id": "4jx",
+    "class": "superseded",
+    "grade": "n/a",
+    "evidence": [],
+    "fix": "None"
+  },
+  {
+    "id": "4jy",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/check-picture-plan.mjs",
+      "tools/check-picture-plan.test.mjs"
+    ],
+    "fix": "Make the media_make route call the plan check first"
+  },
+  {
+    "id": "4jz",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/lib/business-read.mjs",
+      "tools/validate-pack.test.mjs"
+    ],
+    "fix": "Need a signed business-read before any production artifact"
+  },
+  {
+    "id": "4ka",
+    "class": "rule",
+    "grade": "text only",
+    "evidence": [],
+    "fix": "Step record field: recommended by (agent id)"
+  },
+  {
+    "id": "4kb",
+    "class": "fact",
+    "grade": "n/a",
+    "evidence": [],
+    "fix": "None"
+  },
+  {
+    "id": "4kc",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "packages/media-gen/src/gemini-review.ts",
+      "tools/gemini-review.mjs",
+      "tools/gemini-review.test.mjs"
+    ],
+    "fix": "Step record: a judgement needs a gemini-review file"
+  },
+  {
+    "id": "4kd",
+    "class": "superseded",
+    "grade": "n/a",
+    "evidence": [],
+    "fix": "None"
+  },
+  {
+    "id": "4ke",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/website-flow.test.mjs",
+      "org/step-record.json",
+      "org/services.json"
+    ],
+    "fix": "The lead flow tool refuses a website job with no job folder"
+  },
+  {
+    "id": "4kf",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "packages/engine/src/marketing/points.ts",
+      "packages/engine/tests/marketing/points.test.ts",
+      "tools/website-flow.test.mjs"
+    ],
+    "fix": "None"
+  },
+  {
+    "id": "4kg",
+    "class": "rule",
+    "grade": "text only",
+    "evidence": [
+      "CLAUDE.md",
+      "lab/website-flow/README.md"
+    ],
+    "fix": "Check: each landed-* test names a lab/ run file that exists"
+  },
+  {
+    "id": "4kh",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "org/order-file.json",
+      "tools/lib/step-loop.mjs",
+      "packages/contract/src/marketing-product-job.ts"
+    ],
+    "fix": "Engine: refuse a step start with no order file version"
+  },
+  {
+    "id": "4ki",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "packages/host-file/tests/folders.test.ts",
+      "packages/host-pg/tests/folders.test.ts",
+      "packages/contract/src/marketing-product-job.ts",
+      "packages/signup/tests/folder.test.ts"
+    ],
+    "fix": "Open MubinFlow as client zero (docs/briefs/w-client-zero.md)"
+  },
+  {
+    "id": "4kj",
+    "class": "fact",
+    "grade": "n/a",
+    "evidence": [],
+    "fix": "None"
+  },
+  {
+    "id": "4kk",
+    "class": "fact",
+    "grade": "n/a",
+    "evidence": [],
+    "fix": "None"
+  },
+  {
+    "id": "4kl",
+    "class": "rule",
+    "grade": "conflict",
+    "evidence": [
+      "site-v2/src/content/en.js",
+      "site-v2/src/content/ar.js",
+      "site-v2/scripts/render.mjs"
+    ],
+    "fix": "copy-lint \"AI\" rule; build the pages; link-target test"
+  },
+  {
+    "id": "4km",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/gemini-review.test.mjs",
+      "tools/gemini-review.mjs"
+    ],
+    "fix": "Step record: picture steps need a premium verdict"
+  },
+  {
+    "id": "4kn",
+    "class": "superseded",
+    "grade": "n/a",
+    "evidence": [],
+    "fix": "None"
+  },
+  {
+    "id": "4ko",
+    "class": "superseded",
+    "grade": "n/a",
+    "evidence": [],
+    "fix": "None"
+  },
+  {
+    "id": "4kp",
+    "class": "rule",
+    "grade": "text only",
+    "evidence": [
+      "skills/generation-specialist/playbooks/product-and-place-fidelity.md"
+    ],
+    "fix": "Add the step order to the website lifecycle and test it"
+  },
+  {
+    "id": "4kq",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/website-flow.test.mjs"
+    ],
+    "fix": "Add website-motion artifact; sign-off by creative-director"
+  },
+  {
+    "id": "4kr",
+    "class": "fact",
+    "grade": "n/a",
+    "evidence": [],
+    "fix": "None"
+  },
+  {
+    "id": "4ks",
+    "class": "fact",
+    "grade": "n/a",
+    "evidence": [],
+    "fix": "None"
+  },
+  {
+    "id": "4kt",
+    "class": "superseded",
+    "grade": "n/a",
+    "evidence": [],
+    "fix": "None"
+  },
+  {
+    "id": "4ku",
+    "class": "rule",
+    "grade": "missing",
+    "evidence": [
+      "lab/landing-concepts/CONCEPTS.md"
+    ],
+    "fix": "Add concept-pictures artifact; refuse under five"
+  },
+  {
+    "id": "4kv",
+    "class": "rule",
+    "grade": "missing",
+    "evidence": [],
+    "fix": "Add a preview maker (visible + hidden mark) with tests"
+  },
+  {
+    "id": "4kw",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "skills/seo-specialist/playbooks/competitive-gap-analysis.md",
+      "packages/ai-visibility"
+    ],
+    "fix": "Merge w-search-strands; validate-pack: five strand headings"
+  },
+  {
+    "id": "4kx",
+    "class": "rule",
+    "grade": "missing",
+    "evidence": [],
+    "fix": "Add a concept fit gate to the flow; test it refuses a misfit"
+  },
+  {
+    "id": "4ky",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "org/lifecycle/production.json",
+      "tools/website-flow.test.mjs"
+    ],
+    "fix": "Build client zero and refuse concepts without a job"
+  },
+  {
+    "id": "4kz",
+    "class": "rule",
+    "grade": "missing",
+    "evidence": [],
+    "fix": "Add the five-approved gate to the flow and a test"
+  },
+  {
+    "id": "4la",
+    "class": "rule",
+    "grade": "missing",
+    "evidence": [
+      "docs/briefs/w-usage-ledger.md"
+    ],
+    "fix": "Build the metered gateway; refuse calls with no job"
+  },
+  {
+    "id": "4lb",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/lessons-export.mjs",
+      "tools/lessons-export.test.mjs",
+      "packages/contract/src/marketing-lesson.ts"
+    ],
+    "fix": "Rejected concept to lesson candidate, with a test"
+  }
+]
