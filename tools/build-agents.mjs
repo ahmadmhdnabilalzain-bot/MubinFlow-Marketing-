@@ -36,7 +36,9 @@ export const HOME_PACKS = ['compliance', 'uae-market', 'measurement',
 export const WEBSITE_PACK = 'website-guide';
 export const WEBSITE_ROLES = ['creative-director', 'graphic-designer',
   'copywriter', 'generation-specialist', 'web-developer',
-  'marketing-strategist', 'account-manager', 'client-onboarding'];
+  'marketing-strategist', 'account-manager', 'client-onboarding',
+  'arabic-editor', 'cro-specialist', 'gulf-reader', 'operations-manager',
+  'project-manager', 'quality-reviewer', 'seo-specialist'];
 const BUILT_IN = ['read', 'glob', 'grep', 'web_search', 'web_fetch'];
 const NOT_LISTED = ['$schema'];
 

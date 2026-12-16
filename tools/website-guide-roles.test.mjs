@@ -1,0 +1,30 @@
+// Every role that touches a website step holds the shared website
+// guide (LEDGER 4lp), whether or not its own pack links to it.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { WEBSITE_ROLES } from './build-agents.mjs';
+
+const ROLES = ['account-manager', 'arabic-editor', 'client-onboarding',
+  'copywriter', 'creative-director', 'cro-specialist',
+  'generation-specialist', 'graphic-designer', 'gulf-reader',
+  'marketing-strategist', 'operations-manager', 'project-manager',
+  'quality-reviewer', 'seo-specialist', 'web-developer'];
+
+test('the roles on the website path are the owner\'s fifteen', () => {
+  assert.deepEqual([...WEBSITE_ROLES].sort(), ROLES);
+});
+
+test('each of them lists the website guide in its generated file', () => {
+  for (const r of ROLES) {
+    const head = fs.readFileSync(`agents/${r}/agent.md`, 'utf8')
+      .split('\n').slice(0, 120).join('\n');
+    assert.match(head, /skills\/website-guide/, r);
+  }
+});
+
+test('a role off the website path does not', () => {
+  const head = fs.readFileSync('agents/film-editor/agent.md', 'utf8')
+    .split('\n').slice(0, 120).join('\n');
+  assert.doesNotMatch(head, /skills\/website-guide/);
+});

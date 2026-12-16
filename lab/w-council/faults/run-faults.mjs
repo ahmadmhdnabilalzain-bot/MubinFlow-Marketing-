@@ -6,6 +6,7 @@ import fs from "node:fs";
 
 const S = "packages/marketing/src/marketing/services";
 const C = "packages/contract/src/marketing-council.ts";
+const T = "tools/lib/visual-flow-council.mjs";
 const faults = [
   { id: "F1-schema-accepts-over-limit", file: C,
     from: "  if (r.elapsedMs > r.limitMs) {", to: "  if (false) {" },
@@ -66,18 +67,34 @@ const faults = [
   { id: "F23-unconfirmed-brand-allowed", file: `${S}/council-run.ts`,
     from: "if (bad.length > 0 || kept === null) {",
     to: "if (kept === null) {" },
+  { id: "F24-refused-council-is-recorded", file: T,
+    from: "if (run.status !== 'accepted') {", to: "if (false) {",
+    flow: true },
+  { id: "F25-record-skips-the-flow-gates", file: T,
+    from: "if (bad.length > 0) return fail(bad);\n  order.records.push",
+    to: "order.records.push", flow: true },
+  { id: "F26-council-may-run-twice", file: T,
+    from: "if (order.records.some((r) => r.artifact === 'council-record')) {",
+    to: "if (false) {", flow: true },
+  { id: "F27-a-website-role-without-the-guide", file: "tools/build-agents.mjs",
+    from: "'project-manager', 'quality-reviewer', 'seo-specialist'];",
+    to: "'project-manager', 'quality-reviewer'];", flow:
+      "tools/website-guide-roles.test.mjs" },
 ];
 
-const test = () => {
+const test = (flow = false) => {
   try {
-    const o = execFileSync("npx", ["vitest", "run",
-      "tests/marketing/council.test.ts", "--testTimeout=2500"],
-    { cwd: "packages/marketing", encoding: "utf8",
-      stdio: ["ignore", "pipe", "pipe"] });
+    const o = flow ? execFileSync("node", ["--test",
+      flow === true ? "tools/council-flow.test.mjs" : flow], { encoding: "utf8",
+      stdio: ["ignore", "pipe", "pipe"] })
+      : execFileSync("npx", ["vitest", "run",
+        "tests/marketing/council.test.ts", "--testTimeout=2500"],
+      { cwd: "packages/marketing", encoding: "utf8",
+        stdio: ["ignore", "pipe", "pipe"] });
     return { pass: true, out: o };
   } catch (e) { return { pass: false, out: `${e.stdout}${e.stderr}` }; }
 };
-const lines = (o) => o.split("\n").filter((l) => /FAIL|Tests /.test(l))
+const lines = (o) => o.split("\n").filter((l) => /FAIL|Tests |^not ok|^# (pass|fail)/.test(l))
   .map((l) => l.trim()).join("\n");
 
 const out = [];
@@ -86,9 +103,11 @@ for (const f of faults) {
   if (!src.includes(f.from)) { out.push(`${f.id}: PLANT FAILED (text gone)`);
     continue; }
   fs.writeFileSync(f.file, src.replace(f.from, f.to));
-  const broken = test();
+  const broken = test(f.flow);
   fs.writeFileSync(f.file, src);
-  const fixed = test();
+  let fixed = test(f.flow);
+  // a file restored in the same second can be read stale: look again
+  if (!fixed.pass) fixed = test(f.flow);
   out.push(`## ${f.id}\nfile: ${f.file}\nplanted: ${f.from.slice(0, 70)}`
     + ` -> ${f.to.slice(0, 40)}\nwith the fault: ${broken.pass
       ? "TESTS PASSED (no test catches it)" : "TESTS FAIL"}\n`

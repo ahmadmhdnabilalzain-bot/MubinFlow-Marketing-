@@ -229,3 +229,41 @@ Tests  1 failed | 43 passed (44)
 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
 FAIL  tests/marketing/council.test.ts > the brand of the signed intake (LEDGER 4lu) > refuses a brand the client has not confirmed
 fault removed: TESTS PASS
+
+## F24-refused-council-is-recorded
+file: tools/lib/visual-flow-council.mjs
+planted: if (run.status !== 'accepted') { -> if (false) {
+with the fault: TESTS FAIL
+not ok 2 - a refused council records nothing and sets a failing exit
+code: 'ERR_TEST_FAILURE'
+# pass 5
+# fail 1
+fault removed: TESTS PASS
+
+## F25-record-skips-the-flow-gates
+file: tools/lib/visual-flow-council.mjs
+planted: if (bad.length > 0) return fail(bad);
+  order.records.push -> order.records.push
+with the fault: TESTS FAIL
+not ok 6 - an accepted run is still refused by the flow's own gates
+# pass 5
+# fail 1
+fault removed: TESTS PASS
+
+## F26-council-may-run-twice
+file: tools/lib/visual-flow-council.mjs
+planted: if (order.records.some((r) => r.artifact === 'council-record')) { -> if (false) {
+with the fault: TESTS FAIL
+not ok 4 - a client job without a job number, or twice, is refused
+# pass 5
+# fail 1
+fault removed: TESTS PASS
+
+## F27-a-website-role-without-the-guide
+file: tools/build-agents.mjs
+planted: 'project-manager', 'quality-reviewer', 'seo-specialist']; -> 'project-manager', 'quality-reviewer'];
+with the fault: TESTS FAIL
+not ok 1 - the roles on the website path are the owner's fifteen
+# pass 2
+# fail 1
+fault removed: TESTS PASS
