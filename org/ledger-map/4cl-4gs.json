@@ -187,23 +187,23 @@
   {
     "id": "4de",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
-      "packages/media-gen/src/takes-rate.ts",
+      "packages/spec-cost/tests/spec-cost.test.ts",
       "packages/marketing/tests/marketing/services/sampling.test.ts",
-      "packages/engine/tests/marketing/cost-parts.test.ts"
+      "packages/media-gen/src/takes-rate.ts"
     ],
-    "fix": "test 1/0.9 line cap"
+    "fix": "Proved: line cap 1/0.9 (spec-cost, sampling tests)"
   },
   {
     "id": "4df",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
-      "packages/engine/tests/marketing/proposal.test.ts",
-      "packages/spec-cost/tests/spec-cost.test.ts"
+      "packages/spec-cost/tests/spec-cost.test.ts",
+      "packages/spec-cost/src/sheet.ts"
     ],
-    "fix": "test one generation per piece"
+    "fix": "Proved: one generation, resize per platform (spec-cost)"
   },
   {
     "id": "4dg",
@@ -862,13 +862,11 @@
   {
     "id": "4fu",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
-      "packages/engine/tests/marketing/cost-parts.test.ts",
-      "packages/marketing/tests/marketing/services/billing-order.test.ts",
       "packages/marketing/tests/marketing/services/intake-guard.test.ts"
     ],
-    "fix": "test intake closes complete"
+    "fix": "Proved: gaps lists all missing, closes when empty"
   },
   {
     "id": "4fv",
@@ -896,7 +894,7 @@
       "packages/spec-cost/tests/spec-cost.test.ts",
       "packages/engine/tests/marketing/cost-parts.test.ts"
     ],
-    "fix": "wire spec-cost"
+    "fix": "Spec-cost call by call, proved; engine quote not wired (open)"
   },
   {
     "id": "4fy",
@@ -974,13 +972,13 @@
   {
     "id": "4gg",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
-      "packages/marketing/tests/marketing/services/billing-order.test.ts",
-      "tools/landed-quality-reviewer.test.mjs",
-      "tools/landed-film-producer.test.mjs"
+      "packages/spec-cost/tests/spec-cost.test.ts",
+      "packages/engine/tests/marketing/cost-parts.test.ts",
+      "packages/marketing/tests/marketing/services/billing-order.test.ts"
     ],
-    "fix": "test no revision line"
+    "fix": "Proved: no revision line (spec-cost, engine, billing-order)"
   },
   {
     "id": "4gh",

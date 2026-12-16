@@ -37,6 +37,29 @@ export function costPiece(spec: PieceSpec, set: Settings): PieceCost {
     priceAed: priceAed(cost), floor: lines.some((l) => l.floor) };
 }
 
+/** Edit hours to reframe a finished piece for one more platform. */
+export const RESIZE_HOURS = 0.25;
+
+/** One piece on several platforms: generated once, at the first
+ * network's size, then one resize line for each other network. Never a
+ * second generation (LEDGER 4df). */
+export function costAcross(spec: PieceSpec, set: Settings,
+  networks: string[]): PieceCost {
+  const [first, ...rest] = [...new Set(networks)];
+  if (!first) throw new Error("a piece goes to at least one network");
+  const base = costPiece(spec, { ...set, network: first });
+  const resizes: Line[] = rest.map((n) => {
+    outputFor(n);
+    return { key: `resize:${n}`, label: `resize for ${n}`,
+      qty: RESIZE_HOURS, unit: "hour", floor: false,
+      aedMicros: Math.ceil(RESIZE_HOURS * set.hourlyRateAed * 1e6
+        - 1e-6) };
+  });
+  const lines = [...base.lines, ...resizes];
+  const cost = lines.reduce((n, l) => n + l.aedMicros, 0);
+  return { ...base, lines, costAedMicros: cost, priceAed: priceAed(cost) };
+}
+
 export function costMonth(specs: PieceSpec[], set: Settings): MonthCost {
   const pieces = specs.map((s) => costPiece(s, set));
   return { pieces, floor: pieces.some((p) => p.floor),

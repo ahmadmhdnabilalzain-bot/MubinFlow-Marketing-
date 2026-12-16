@@ -37,14 +37,22 @@ const LOOK: Record<ShotClass, { size: Size; angle: Angle; move: Move }> = {
   plate: { size: "wide", angle: "high", move: "pan" },
 };
 
+/** The footage model every package is costed on: the dearest, so a
+ * cheaper model is never the basis of a price (LEDGER 4hi). */
+export const COSTING_MODEL = "Seedance 2.5";
+
+/** USD micros a second the footage is costed at, until the agency has
+ * its own ByteDance access; a dearer route price still wins (4hi). */
+export const COSTING_MICROS_PER_S = 1_000_000;
+
 /** Product and hero shots start from a still of the product; people
  * and plates from words. */
 const MODEL: Record<ShotClass, { job: "film-from-still"
   | "film-from-words"; model: string }> = {
-  hero: { job: "film-from-still", model: "Seedance 2.5" },
-  product: { job: "film-from-still", model: "Seedance 2.5" },
-  people: { job: "film-from-words", model: "Seedance 2.5" },
-  plate: { job: "film-from-words", model: "Happy Wan" },
+  hero: { job: "film-from-still", model: COSTING_MODEL },
+  product: { job: "film-from-still", model: COSTING_MODEL },
+  people: { job: "film-from-words", model: COSTING_MODEL },
+  plate: { job: "film-from-words", model: COSTING_MODEL },
 };
 
 /** A row serves a short side when it is size "any" or at least that

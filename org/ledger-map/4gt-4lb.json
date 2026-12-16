@@ -141,12 +141,13 @@
   {
     "id": "4hi",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
-      "packages/spec-cost/src/shots.ts",
-      "packages/spec-cost/tests/spec-cost.test.ts"
+      "org/packages.json",
+      "packages/spec-cost/tests/spec-cost.test.ts",
+      "packages/spec-cost/src/shots.ts"
     ],
-    "fix": "Hold package 1 and 2 as org data; test the cost basis"
+    "fix": "Proved: org/packages.json; Seedance 2.5 USD 1/s, Nano Banana 3 4K"
   },
   {
     "id": "4hj",

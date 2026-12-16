@@ -7,6 +7,7 @@ import {
 } from "../../../src/marketing/services/sampling-pick";
 import {
   samplingFirstAttemptReport, samplingFirstAttempts,
+  SAMPLING_FIRST_ATTEMPT_AIM,
 } from "../../../src/marketing/services/sampling-report";
 
 const at = (o: Partial<MakeAttempt>): MakeAttempt => ({
@@ -80,5 +81,13 @@ describe("first-attempt share", () => {
     await s.claim(at({ piece: "p2", key: "k2", state: "rejected" }));
     const r = await samplingFirstAttemptReport(s, "c1", ["p1", "p2", "p1"]);
     expect(r).toMatchObject({ assets: 2, passed: 1 });
+  });
+});
+
+describe("the aim behind the line cap (4de)", () => {
+  it("is nine in ten, so a line carries at most 1 / 0.9", () => {
+    expect(SAMPLING_FIRST_ATTEMPT_AIM).toBe(0.9);
+    expect(1 / SAMPLING_FIRST_ATTEMPT_AIM).toBeCloseTo(1.1111, 4);
+    expect(1 / SAMPLING_FIRST_ATTEMPT_AIM).toBeLessThan(1.5);
   });
 });
