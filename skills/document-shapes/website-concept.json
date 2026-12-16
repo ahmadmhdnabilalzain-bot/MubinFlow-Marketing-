@@ -42,7 +42,7 @@
         "additionalProperties": false
       },
       "sourcesRead": {
-        "minItems": 4,
+        "minItems": 3,
         "type": "array",
         "items": {"$ref": "#/$defs/__schema21"}
       },
@@ -644,9 +644,8 @@
           "source": {
             "type": "string",
             "enum": [
-              "marketing-strategy",
-              "brand-guidelines",
-              "website-brief",
+              "client-brief",
+              "assessment-website",
               "product-screen-inventory"
             ]
           },
@@ -717,6 +716,7 @@
             "type": "array",
             "items": {"$ref": "#/$defs/__schema29"}
           },
+          "shows": {"type": "string", "enum": ["product", "output", "none"]},
           "motion": {"type": "string", "minLength": 1, "maxLength": 400},
           "pagePicture": {
             "type": "object",

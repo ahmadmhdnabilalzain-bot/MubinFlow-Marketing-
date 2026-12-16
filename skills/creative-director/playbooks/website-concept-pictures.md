@@ -14,13 +14,14 @@ public sees at launch still go to the owner.
 
 ## Inputs
 
-The signed chain: `client-brief`, `research-dossier`, `marketing-strategy`,
-`brand-guidelines`, `assessment-website`, `website-brief`. No concept and
-no picture starts without it, ours included. `creative-direction` is not
-in it: for a website it follows the chosen concept (`LEDGER.md` 4ll). The
-concept writer reads, and cites in `website-concept`, the
-`marketing-strategy`, the `brand-guidelines`, the `website-brief` and the
-`product-screen-inventory`. The sector file of the pack (for software,
+The signed chain: `client-brief` and `assessment-website` (the study of
+the current site, part of intake). No concept and no picture starts
+without them, ours included. `creative-direction` is not needed: for a
+website it follows the chosen concept (`LEDGER.md` 4ll, 4lm). A strategy
+or brand sheet is read when it exists, never required. The concept writer
+reads, and cites in `website-concept`, the `client-brief`, the
+`assessment-website` and the `product-screen-inventory`. The sector
+file of the pack (for software,
 [sector-technology](../frameworks/sector-technology.md)) is for the review
 of the chosen design, not the idea.
 

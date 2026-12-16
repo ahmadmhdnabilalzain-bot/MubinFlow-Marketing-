@@ -246,8 +246,8 @@ test('fewer than five concepts, or shared ones, are refused', () => {
   assert.deepEqual(conceptProblems(twin), ['concept c3: headline is shared']);
 });
 
-const FULL = [...CHAIN, 'website-concept'];
-const CITED_ALL = ['marketing-strategy', 'brand-guidelines', 'website-brief',
+const FULL = [...CHAIN, 'brand-guidelines', 'website-concept'];
+const CITED_ALL = ['client-brief', 'assessment-website',
   'product-screen-inventory'].map((source) => ({ source }));
 
 test('the flow tool refuses a step out of sequence', () => {
@@ -403,14 +403,17 @@ test('our own site shows the suite as the site has it', () => {
     /covers a single product/);
 });
 
-test('the concept cites strategy, brand, brief and screens', () => {
+test('the concept cites each signed input, the screens too', () => {
   const src = (...s) => ({ sourcesRead: s.map((source) => ({ source })) });
-  assert.deepEqual(citeProblems(src('marketing-strategy',
-    'brand-guidelines', 'website-brief', 'product-screen-inventory')), []);
-  assert.equal(citeProblems(src()).length, 4);
-  assert.deepEqual(citeProblems(src('marketing-strategy',
-    'brand-guidelines', 'website-brief')), ['website-concept: it does not '
-    + 'cite product-screen-inventory']);
+  const signed = ['client-brief', 'assessment-website',
+    'product-screen-inventory'];
+  assert.deepEqual(citeProblems(src(...signed), signed), []);
+  assert.equal(citeProblems(src(), signed).length, 3);
+  assert.deepEqual(citeProblems(src('client-brief', 'assessment-website'),
+    signed), ['website-concept: it does not cite '
+    + 'product-screen-inventory']);
+  assert.deepEqual(citeProblems(src(), ['client-brief']),
+    ['website-concept: it does not cite client-brief']);
 });
 
 test('a point of the creative director left unanswered blocks the next', () => {

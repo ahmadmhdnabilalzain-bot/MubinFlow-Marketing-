@@ -39,6 +39,7 @@ export const MARKETING_LIFECYCLE = {
       { artifact: "qa-report", status: "signed-off" },
       { artifact: "usage-report", status: "signed-off" },
     ],
+    needsRecords: ["hosting-record", "final-approval", "live-check"],
     cadence: "once",
     clientApproval: "always",
     release: true,

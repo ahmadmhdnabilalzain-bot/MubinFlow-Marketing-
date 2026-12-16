@@ -147,9 +147,29 @@ test('the lifecycle: the concept needs intake and council, not direction',
 test('the concept is written from strategy and brand, no direction', () => {
   assert.ok(!CHAIN.includes('creative-direction'));
   assert.ok(!CITED.includes('creative-direction'));
-  for (const k of ['marketing-strategy', 'brand-guidelines', 'website-brief',
+  for (const k of ['client-brief', 'assessment-website',
     'product-screen-inventory']) assert.ok(CITED.includes(k), k);
   assert.deepEqual(CHAIN, ['client-brief', 'council-record']);
+  assert.ok(!CITED.includes('creative-direction'));
+});
+
+test('an upgrade job with the website study unsigned is refused', () => {
+  const r = (signed) => refusals({ ...order, signed, scenario: 'upgrade' },
+    rec({ kind: 'make' }), undefined, ['client-brief', 'council-record',
+      'assessment-website'], 'creative-director');
+  assert.deepEqual(r(['client-brief', 'council-record']).filter((p) =>
+    /assessment-website/.test(p)), [
+    'website-concept: assessment-website is not signed off',
+    'website-concept: the signed chain lacks assessment-website']);
+  assert.deepEqual(r(['client-brief', 'council-record',
+    'assessment-website']), []);
+});
+
+test('a new site needs no study, strategy, brand or direction', () => {
+  const out = refusals({ ...order, signed: ['client-brief',
+    'council-record'] }, rec({ kind: 'make' }), undefined,
+  ['client-brief', 'council-record'], 'creative-director');
+  assert.deepEqual(out, []);
 });
 
 // --- the taste review (LEDGER 4kc) on the concept step ---

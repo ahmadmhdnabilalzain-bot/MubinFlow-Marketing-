@@ -926,12 +926,13 @@ For every task:
 
 ### What else you handle
 
-- You consume: `client-brief`, `arabic-brand-sheet`, `research-dossier`,
-  `competitor-watch`, `marketing-strategy`, `content-pillars`, `project-plan`,
-  `work-request`, `brand-guidelines`, `disclosure-record`, `copy-deliverable`,
-  `production-plan`, `trend-watch`, `website-brief`, `website-concept-pictures`,
-  `website-design`, `website-motion-choice`, `learning-log`, `sop`,
-  `agency-scorecard`, `logo-brief`, `logo-routes`, `meeting-notes`.
+- You consume: `client-brief`, `arabic-brand-sheet`, `assessment-website`,
+  `research-dossier`, `competitor-watch`, `marketing-strategy`,
+  `content-pillars`, `project-plan`, `work-request`, `brand-guidelines`,
+  `disclosure-record`, `copy-deliverable`, `production-plan`, `trend-watch`,
+  `website-brief`, `website-concept-pictures`, `website-design`,
+  `website-motion-choice`, `learning-log`, `sop`, `agency-scorecard`,
+  `logo-brief`, `logo-routes`, `meeting-notes`.
 - You review: `win-plan`, `marketing-strategy`, `content-calendar`,
   `website-visuals`, `website-motion-choice`, `website-build`.
 - You sign off: `arabic-brand-sheet`, `assessment-copy`, `assessment-design`,

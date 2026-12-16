@@ -1,6 +1,6 @@
 # A. the client case (an upgrade of an existing site)
 
-order opened: /tmp/order-wiring-CGqTYl/order.json
+order opened: /tmp/order-wiring-ohX0Um/order.json
 
 ## A1 the concept with no council record
 REFUSED website-concept: council-record is not signed off
@@ -11,7 +11,7 @@ REFUSED website-concept: the signed chain lacks assessment-website
 ## A2 the council record before the website study is signed
 REFUSED council-record: assessment-website is not signed off
 
-order opened: /tmp/order-wiring-CGqTYl/order.json
+order opened: /tmp/order-wiring-ohX0Um/order.json
 
 ## A3 a council on one vendor that ran 410 seconds
 REFUSED council: the members sit on one vendor
@@ -86,7 +86,7 @@ RECORDED website-build make by web-developer
 
 # B. the client case, a new site (no website study)
 
-order opened: /tmp/order-wiring-CGqTYl/order.json
+order opened: /tmp/order-wiring-ohX0Um/order.json
 
 ## B1 the council record
 RECORDED council-record sign-off by creative-director
@@ -98,7 +98,7 @@ REFUSED website-concept: it does not cite website-brief
 ## B3 the concept cites what is signed (brand, brief)
 RECORDED website-concept sign-off by creative-director
 
-order opened: /tmp/order-wiring-CGqTYl/order.json
+order opened: /tmp/order-wiring-ohX0Um/order.json
 
 ## B4 intake and council only: strategy and brand are not required
 RECORDED council-record sign-off by creative-director
@@ -108,7 +108,7 @@ RECORDED website-concept sign-off by creative-director
 
 # C. our own site: the owner picks; stand-in, no payment
 
-order opened: /tmp/order-wiring-CGqTYl/order.json
+order opened: /tmp/order-wiring-ohX0Um/order.json
 
 ## C1 the council record
 RECORDED council-record sign-off by creative-director
@@ -137,7 +137,7 @@ RECORDED website-design sign-off by creative-director
 ## C9 our own build, unpaid: the stand-in is recorded
 RECORDED website-build make by web-developer
 
-order opened: /tmp/order-wiring-CGqTYl/order.json
+order opened: /tmp/order-wiring-ohX0Um/order.json
 
 ## C10 our own site with no stand-in recorded, unpaid
 REFUSED website-build: the order is not paid; the build waits for payment

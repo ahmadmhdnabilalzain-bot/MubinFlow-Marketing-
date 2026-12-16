@@ -86,6 +86,9 @@ step('A4 the council record, three members, two vendors, 96 seconds',
   sign('council-record'), council);
 const clientConcept = structuredClone(concept);
 clientConcept.body.conceptReview = { job: 'client', shownToClient: false };
+const SRC = ['client-brief', 'assessment-website', 'brand-guidelines',
+  'website-brief'];
+clientConcept.body.sourcesRead = SRC.map((source) => ({ source }));
 step('A5 the concept, from the intake, the study and the council',
   sign('website-concept'), clientConcept);
 step('A6 the pictures, shortlisted by the creative director',
@@ -123,7 +126,8 @@ console.log('# B. the client case, a new site (no website study)\n');
 init(['client-brief', ...EARLY]);
 step('B1 the council record', sign('council-record'), council);
 const cites = (list) => { const d = structuredClone(clientConcept);
-  d.body.sourcesRead = list.map((source) => ({ source }));
+  d.body.sourcesRead = ['client-brief', ...list].map((source) => ({
+    source }));
   return d; };
 step('B2 the concept leaves out the brand and the brief it could cite',
   sign('website-concept'), cites(['marketing-strategy']));
@@ -141,6 +145,7 @@ const SUITE = { live: ['Marketing', 'Insurance Brokers'], coming: [
   'Projects Management', 'Legal', 'F&B', 'Event Management',
   'Facilities Management', 'Factories'], how: 'one wall of the suite' };
 for (const c of own.body.landingConcepts) c.suite = SUITE;
+own.body.sourcesRead = SRC.map((source) => ({ source }));
 own.body.conceptReview = { job: 'agency-only',
   bench: 'lab/visual-flow/bench-fixture.json',
   ownerGo: { sheet: 'sheets/five-concepts.pdf', set: ['bean-path',

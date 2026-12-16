@@ -814,9 +814,9 @@ For every task:
   - signed off by: `operations-manager`
   - client approval: none
   - needs first: `client-brief` (signed-off)
-  - hands off to: `account-manager`, `marketing-strategist` (one Hand-off row
-    for each, and no other; the signer and reviewers are reached by the sign-off
-    route, not a Hand-off row)
+  - hands off to: `account-manager`, `marketing-strategist`, `creative-director`
+    (one Hand-off row for each, and no other; the signer and reviewers are
+    reached by the sign-off route, not a Hand-off row)
   - feeds: none
   - released: no, this kind of document is never released
 - `landing-page-build`: Built landing page with tracking

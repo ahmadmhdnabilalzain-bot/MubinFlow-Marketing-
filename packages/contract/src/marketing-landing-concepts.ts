@@ -22,6 +22,8 @@ export const MARKETING_STATEMENTS_MIN = 3;
 /** What the concept's page picture is: the whole landing page. */
 export const MARKETING_PAGE_PICTURE_TARGET = "full landing page";
 
+export const MARKETING_PRODUCT_SHOWS = ["product", "output", "none"] as const;
+
 const Hex = z.string().regex(/^[0-9A-F]{6}$/);
 
 /** The design of one concept as the pictures step sees it. */
@@ -56,6 +58,8 @@ export const MarketingWrittenConcept = MarketingLandingConcept.extend({
   suite: Suite,
   productAndWork: text(1, 400),
   screenIds: z.array(text(1, 80)).max(6),
+  /** Recorded only: no floor at the idea stage (LEDGER 4ll, 4lm). */
+  shows: z.enum(MARKETING_PRODUCT_SHOWS).optional(),
   motion: text(1, 400),
   pagePicture: z.strictObject({
     target: z.literal(MARKETING_PAGE_PICTURE_TARGET),

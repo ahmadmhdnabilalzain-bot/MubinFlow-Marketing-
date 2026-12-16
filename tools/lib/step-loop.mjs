@@ -98,12 +98,14 @@ export function conceptProblems(concepts) {
 }
 
 // The concept is written from the signed intake and the council's record
-// (LEDGER 4lm), with the website study too when the job upgrades a site.
-// Strategy, brand and brief are cited when they exist, never required.
+// (LEDGER 4lm), with the website study too when the job upgrades a site
+// (LEDGER 4ls). Strategy, brand and brief are cited when they exist, never
+// required. Each input that is signed is cited.
 export const CHAIN = ['client-brief', 'council-record'];
 export const UPGRADE_CHAIN = [...CHAIN, 'assessment-website'];
-export const CITED = ['marketing-strategy', 'brand-guidelines',
-  'website-brief', 'product-screen-inventory'];
+export const CITED = ['client-brief', 'assessment-website',
+  'marketing-strategy', 'brand-guidelines', 'website-brief',
+  'product-screen-inventory'];
 
 /** No concept and no picture without the signed chain, ours included. */
 export function chainProblems(step, signed, scenario = 'new') {

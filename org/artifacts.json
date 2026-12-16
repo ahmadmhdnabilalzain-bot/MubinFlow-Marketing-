@@ -217,7 +217,8 @@
       "producer": "web-developer",
       "consumers": [
         "account-manager",
-        "marketing-strategist"
+        "marketing-strategist",
+        "creative-director"
       ],
       "reviewers": [],
       "signOff": "operations-manager"

@@ -116,6 +116,8 @@ export function generatePolicy(org, files) {
 }
 
 const ROW_KEYS = ['needs', 'needsV2', 'needsWhen', 'cites'];
+/** The job records a document may need before it closes (LEDGER 4lo). */
+const RECORDS = ['hosting-record', 'final-approval', 'live-check'];
 
 function lifecycleRow(stage, a, id) {
   need(typeof a.release === 'boolean', `lifecycle ${id}: release is not `
@@ -136,6 +138,12 @@ function lifecycleRow(stage, a, id) {
   if (a.needsPaid !== undefined) {
     need(a.needsPaid === true, `lifecycle ${id}: needsPaid is not true`);
     row.needsPaid = true;
+  }
+  if (a.needsRecords !== undefined) {
+    need(Array.isArray(a.needsRecords) && a.needsRecords.every((f) =>
+      RECORDS.includes(f)), `lifecycle ${id}: needsRecords is not a `
+      + `list of job records (${RECORDS.join(', ')})`);
+    row.needsRecords = a.needsRecords;
   }
   row.cadence = a.cadence;
   row.clientApproval = a.clientApproval;
