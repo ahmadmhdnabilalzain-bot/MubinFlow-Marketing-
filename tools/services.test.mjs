@@ -191,8 +191,9 @@ test('4lg: the search service names all five parts in both languages', () => {
     [s.nameAr, s.descriptionAr]]) {
     for (const part of FIVE) {
       assert.ok(name.includes(part), `name lacks ${part}: ${name}`);
-      assert.ok(lines.some((l) => l.startsWith(`${part}:`)
-        && l.length > 12), `no plain line for ${part}`);
+      assert.ok(lines.map((l) => l.join(' ')).some((l) =>
+        l.startsWith(`${part}:`) && l.length > 12),
+      `no plain line for ${part}`);
     }
   }
   for (const part of FIVE) assert.ok(CONTRACT.includes(`${part}:`), part);

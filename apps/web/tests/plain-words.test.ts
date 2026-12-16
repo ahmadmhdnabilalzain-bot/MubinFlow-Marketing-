@@ -151,15 +151,26 @@ describe("the search line is not called AI search (LEDGER 4ip, 4kw)", () => {
 
 describe("the search service names all five parts (LEDGER 4lg)", () => {
   const FIVE = ["SEO", "GEO", "AEO", "AIO", "SXO"];
-  const keys = ["seoNote", "geoNote", "aeoNote", "aioNote", "sxoNote"] as const;
+  const keys = ["seo", "geo", "aeo", "aio", "sxo"] as const;
   for (const [name, m] of [["en", en], ["ar", ar]] as const) {
     it(`${name}: each part has its plain line`, () => {
+      const money = m.me.money as Record<string, string>;
       keys.forEach((k, i) => {
-        expect(m.me.money[k], k).toContain(FIVE[i]);
-        expect(m.me.money[k].length).toBeGreaterThan(10);
+        const line = `${money[`${k}Note`]} ${money[`${k}More`] ?? ""}`;
+        expect(line, k).toContain(FIVE[i]);
+        expect(line.trim().startsWith(`${FIVE[i]}: `), k).toBe(true);
+        expect(line.length).toBeGreaterThan(10);
       });
     });
   }
+  it("words the lines as the owner's settled text", () => {
+    const money = en.me.money as Record<string, string>;
+    expect(`${money.sxoNote} ${money.sxoMore}`).toBe("SXO: The page people "
+      + "land on answers them and leads them to get in touch.");
+    const arm = ar.me.money as Record<string, string>;
+    expect(`${arm.aioNote} ${arm.aioMore}`).toBe("AIO: الظهور في الملخص "
+      + "الذي يعرضه Google أعلى نتائجه.");
+  });
   it("shows the note for the five-part name as for the old one", () => {
     expect(lineName("SEO, GEO, AEO, AIO and SXO").kind).toBe("seo-geo");
   });
