@@ -30,7 +30,7 @@ describe("digital card page", () => {
     expect(cardPageCheck("x", bad, "en", []).ok).toBe(false);
   });
   it("fails on an outside image and on a wrong direction", () => {
-    const img = html.replace("<main>", '<main><img src="https://x.test/a">');
+    const img = html.replace("<body>", '<body><img src="https://x.test/a">');
     expect(cardPageCheck("x", img, "en", []).ok).toBe(false);
     expect(cardPageCheck("x", html, "ar", []).ok).toBe(false);
   });
@@ -61,7 +61,7 @@ describe("card page design and Arabic order", () => {
   });
   it("sets numbers, emails and links left to right in Arabic", () => {
     expect(pa).toContain('<bdi dir="ltr">+971 50 111 1111</bdi>');
-    expect(pa).toContain('<bdi dir="ltr">sara@kuthban.example</bdi>');
+    expect(pa).toContain('<bdi dir="ltr">mariam@kuthban.example</bdi>');
   });
   it("uses the Arabic comma between Arabic title and name", () => {
     expect(pa).toContain("، ");

@@ -63,9 +63,9 @@ export const rawSheet = {
     { en: "Maintenance contracts", ar: "عقود الصيانة" },
   ],
   people: [{
-    name: { en: "Sara Example", ar: "سارة المثال" },
+    name: { en: "Mariam Al Hosani", ar: "مريم الحوسني" },
     title: { en: "Managing Director", ar: "المدير العام" },
-    phone: "+971 50 111 1111", email: "sara@kuthban.example",
+    phone: "+971 50 111 1111", email: "mariam@kuthban.example",
     status: "confirmed",
   }],
   credentials: [{
@@ -74,7 +74,7 @@ export const rawSheet = {
       ar: "شهادة إدارة الجودة" },
     body: "Example Certifier", number: "QM-0000", status: "to-confirm",
   }],
-  signed: { by: "Sara Example", role: "Managing Director",
+  signed: { by: "Mariam Al Hosani", role: "Managing Director",
     on: "2026-12-11" },
 };
 
