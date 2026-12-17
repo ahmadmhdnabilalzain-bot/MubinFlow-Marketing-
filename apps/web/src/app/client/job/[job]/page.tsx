@@ -8,6 +8,7 @@ import { jobOf } from "../../../../server/data/mine-job";
 import { requireClientPerson } from "../../../../server/seat";
 import { AssistedPaths } from "../../../../components/client/assisted-paths";
 import { pageTitle } from "../../../../lib/page-title";
+import { amount2 } from "../../../../lib/format";
 import {
   adjustSay, approveFinal, askChange, checkConnected, connectCloudflare,
   payChange, quoteChange, saveHosting, startChange,
@@ -32,7 +33,7 @@ export default async function JobPage({ params, searchParams }: {
   const v = r.value;
   const hidden = <input type="hidden" name="job" value={job} />;
   return <div className="rise grid gap-4">
-    <h1 className="text-2xl font-semibold tracking-tight">{v.job.title}</h1>
+    <h1 className="text-3xl font-semibold tracking-tight">{v.job.title}</h1>
     {q.e ? <Refusal code={q.e} message={q.m ?? ""} /> : null}
     {q.r === "ok" ? <p role="status" className={
       "rounded-xl bg-wash px-4 py-3 text-sm"}>{t("saved")}</p> : null}
@@ -137,7 +138,7 @@ export default async function JobPage({ params, searchParams }: {
         data-state={c.state} className="mt-3 text-sm">
         <p>{t("change.title", { n: c.n })}: {c.request}</p>
         <p data-testid="change-state">{t(`change.${c.state}` as never,
-          { price: ((c.priceFils ?? 0) / 100).toFixed(2) } as never)}</p>
+          { price: amount2(lang, (c.priceFils ?? 0) / 100) } as never)}</p>
         {c.state === "awaiting-quote" ? <form action={quoteChange}>
           {hidden}<input type="hidden" name="n" value={c.n} />
           <Button>{t("change.askPrice")}</Button></form> : null}

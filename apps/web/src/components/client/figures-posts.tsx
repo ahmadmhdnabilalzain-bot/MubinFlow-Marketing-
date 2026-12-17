@@ -5,6 +5,8 @@ import type { PostCard } from "../../client/figures";
 import { isLocale } from "../../i18n/config";
 import { dateTime, num } from "../../lib/format";
 import { Badge } from "../ui/badge";
+import { Inbox } from "lucide-react";
+import { Empty } from "../states/empty";
 import { Card } from "../ui/card";
 
 const TONE = { ahead: "accent", "as-expected": "neutral", behind: "warn",
@@ -16,7 +18,7 @@ export async function PostsView({ posts }: { posts: PostCard[] }) {
   const raw = await getLocale();
   const locale = isLocale(raw) ? raw : "en";
   if (posts.length === 0) {
-    return <Card className="text-ink-2">{t("posts.none")}</Card>;
+    return <Empty compact Icon={Inbox} title={t("posts.none")} />;
   }
   return <ul className="grid gap-3 md:grid-cols-2">
     {posts.map((p) => {

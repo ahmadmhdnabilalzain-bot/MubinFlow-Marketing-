@@ -2,6 +2,8 @@ import { getTranslations } from "next-intl/server";
 import { Notice } from "../../../components/client/notice";
 import { Area } from "../../../components/client/form";
 import { Button } from "../../../components/ui/button";
+import { MessagesSquare } from "lucide-react";
+import { Empty } from "../../../components/states/empty";
 import { Card } from "../../../components/ui/card";
 import { pageTitle } from "../../../lib/page-title";
 import { viewChat } from "../../../server/chat";
@@ -22,20 +24,23 @@ export default async function Chat({ searchParams }: {
   const orders = await (await signupWorld()).book.orders(seat.client);
   const website = orders.filter((o) => o.service === "website").at(-1);
   return <div className="rise">
-    <h1 className="text-2xl font-semibold tracking-tight">{t("title")}</h1>
+    <h1 className="text-3xl font-semibold tracking-tight">{t("title")}</h1>
     <p className="mt-1 text-ink-2">{t("lead")}</p>
     <div className="mt-4"><Notice q={q} /></div>
-    {!view ? <Card data-testid="chat-none">
-      {website ? <form action={startChat} className="grid gap-3">
+    {!view ? (website ? <Card data-testid="chat-none">
+      <form action={startChat} className="grid gap-3">
         <input type="hidden" name="order" value={website.id} />
         <p>{t("begin")}</p>
         <Button type="submit">{t("start")}</Button>
-      </form> : <p className="text-ink-2">{t("noOrder")}</p>}
-    </Card> : <div className="grid gap-3">
+      </form></Card> : <Empty Icon={MessagesSquare} testId="chat-none"
+      title={t("noOrderTitle")} lead={t("noOrder")} />)
+      : <div className="grid gap-3">
       <ol className="grid gap-2" data-testid="chat-turns">
         {view.turns.map((x, i) => <li key={i} dir="auto"
-          className={x.from === "agent" ? "rounded-2xl bg-wash p-3"
-            : "ms-8 rounded-2xl bg-accent-wash p-3"}>{x.text}</li>)}
+          className={x.from === "agent"
+            ? "me-8 rounded-2xl rounded-ss-md bg-wash px-4 py-3"
+            : "ms-8 rounded-2xl rounded-se-md bg-accent-wash "
+              + "px-4 py-3"}>{x.text}</li>)}
       </ol>
       {view.status === "open" ? <form action={sendChat}
         className="grid gap-2">

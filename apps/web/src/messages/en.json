@@ -2,7 +2,11 @@
   "shell": {
     "brand": "MubinFlow - Marketing",
     "language": "Change language",
-    "signOut": "Sign out"
+    "signOut": "Sign out",
+    "brandLine": "Your marketing team, working while you run the business.",
+    "point1": "Posts, reels and ads made for your business and your city",
+    "point2": "You approve every piece before it goes out",
+    "point3": "Plain figures, in English and Arabic"
   },
   "signIn": {
     "title": "Sign in",
@@ -194,7 +198,9 @@
       "figures": "My figures",
       "questions": "Questions for me",
       "plan": "My plan and prices",
-      "orders": "Orders and invoices"
+      "orders": "Orders and invoices",
+      "hello": "Welcome, {name}",
+      "clear": "Everything is on track. Nothing needs you right now."
     },
     "setup": {
       "title": "Set-up",
@@ -304,7 +310,8 @@
       "version": "Version {n}, {at}",
       "read": "Read it",
       "open": "Open the preview",
-      "otherTitle": "An approval waits for you"
+      "otherTitle": "An approval waits for you",
+      "nothingLead": "Anything that needs your word shows here first."
     },
     "ask": {
       "approve": "Approve",
@@ -538,7 +545,8 @@
       "send": "Send",
       "confirm": "Yes, this is right: confirm",
       "handOver": "Send to the design team",
-      "done": "Thank you. Your answers are with the design team."
+      "done": "Thank you. Your answers are with the design team.",
+      "noOrderTitle": "Your website chat opens here"
     },
     "questions": {
       "title": "Questions for you",
@@ -616,7 +624,10 @@
       "pay": "Go to payment",
       "pdf": "Invoice (PDF)",
       "month": "{month}",
-      "open": "Lines"
+      "open": "Lines",
+      "noneLead": "Your first order appears here once you choose a plan.",
+      "noInvoiceLead": "An invoice is made for every order you pay.",
+      "seePlan": "See my plan"
     },
     "revise": {
       "unpaid": "This package is not paid yet. It shows once it is.",
@@ -1147,6 +1158,20 @@
       "below-aim": "below the aim",
       "alarm": "alarm",
       "too-few": "too few to judge"
+    }
+  },
+  "states": {
+    "loading": "Loading your page",
+    "problem": {
+      "title": "This page did not load",
+      "lead": "Nothing is lost. Try again soon, or tell your manager.",
+      "again": "Try again",
+      "ref": "Reference"
+    },
+    "missing": {
+      "title": "We could not find that page",
+      "lead": "The link may be old. Your work is one tap away.",
+      "home": "Back to my work"
     }
   }
 }

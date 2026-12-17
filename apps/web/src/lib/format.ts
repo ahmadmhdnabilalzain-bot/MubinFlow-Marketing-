@@ -29,6 +29,26 @@ export const usd = (l: Locale, micros: number): string =>
 /** Dirham as "AED" and the figure, the same in both languages (no
  * dotted Arabic abbreviation, so no stray full stop). Mark for 4cx:
  * the attested Gulf form is the letters AED beside the figure. */
+export const amount2 = (l: Locale, amount: number): string =>
+  new Intl.NumberFormat(intlTag(l), { minimumFractionDigits: 2,
+    maximumFractionDigits: 2 }).format(amount);
+
 export const aed = (l: Locale, amount: number): string =>
-  `AED ${new Intl.NumberFormat(intlTag(l), { minimumFractionDigits: 2,
-    maximumFractionDigits: 2 }).format(amount)}`;
+  `AED ${amount2(l, amount)}`;
+
+/** A share as a percent: 0.1234 is "12%" (0.1234 with digits 1 is
+ * "12.3%"). Never a raw float; Arabic readers get Arabic percent. */
+export const pct = (l: Locale, ratio: number, digits = 0): string =>
+  new Intl.NumberFormat(intlTag(l), { style: "percent",
+    minimumFractionDigits: digits, maximumFractionDigits: digits })
+    .format(ratio);
+
+/** Dirham from fils, in the same form as `aed`. */
+export const aedFils = (l: Locale, fils: number): string =>
+  aed(l, fils / 100);
+
+/** A count or reading: whole, grouped, never more than `max` places.
+ * Large figures read short ("12.4K") only when `short` is set. */
+export const count = (l: Locale, n: number, short = false): string =>
+  new Intl.NumberFormat(intlTag(l), short ? { notation: "compact",
+    maximumFractionDigits: 1 } : { maximumFractionDigits: 0 }).format(n);

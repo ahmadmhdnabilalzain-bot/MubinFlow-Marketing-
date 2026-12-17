@@ -32,7 +32,7 @@ export default async function Connect({ params }:
       "mb-4 inline-flex min-h-11 items-center gap-1 text-sm text-ink-2"
     }><ArrowLeft size={16} aria-hidden className="rtl:rotate-180" />
       {t("back")}</Link>
-    <h1 className="text-2xl font-semibold tracking-tight">
+    <h1 className="text-3xl font-semibold tracking-tight">
       {t("title", { p: name })}</h1>
     <Card className="mt-4">
       <p className="flex items-center gap-2 font-medium">
