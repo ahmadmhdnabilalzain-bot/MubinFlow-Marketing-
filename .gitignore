@@ -20,8 +20,6 @@ lab/w-visual-audit/audit.md
 # (LEDGER 4mg, 4mt); ours are.
 lab/w-effects-beat/rivals/
 lab/w-effects-beat/pairs*/*/rival-*.png
-<<<<<<< HEAD
-=======
 
 # Rival pictures are never committed (LEDGER 4mg); their sha256 list is.
 lab/w-visual-evidence/shots/
@@ -35,4 +33,8 @@ lab/owner-captures/**/*.webp
 lab/owner-captures/**/*.png
 lab/owner-captures/**/*.jpg
 lab/owner-captures/**/*.mp4
->>>>>>> e3a1dbe3245be5190d93eef89ad75db75ce2b6d2
+
+# Pictures of rival sites studied for the beat check are never committed
+# (LEDGER 4mg, 4mt); their hashes are in lab/w-effects-beat/rivals.sha256.
+lab/w-effects-beat/rivals/
+lab/w-effects-beat/pairs*/*/rival-*.png

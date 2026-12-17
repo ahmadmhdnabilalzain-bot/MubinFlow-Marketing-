@@ -656,19 +656,6 @@
   "due": "2026-12-18"
  },
  {
-<<<<<<< HEAD
-  "id": "4bw",
-  "grade": "partial",
-  "unit": "lead-4bw-hook",
-  "plan": [
-   "The guard tools/lead-edit-guard.mjs is built and tested. Not",
-   "wired as a hook: in-session subagents share the lead's branch",
-   "and would be refused. Wire it once it tells them apart."
-  ],
-  "files": [
-   "tools/lead-edit-guard.mjs",
-   ".claude/settings.json"
-=======
   "id": "4ne",
   "grade": "missing",
   "unit": "w-guide-pdf",
@@ -693,21 +680,6 @@
   ],
   "files": [
    "packages/domain-connect/src/guide-plain-check.ts"
-  ],
-  "due": "2026-12-19",
-  "added": "2026-12-17"
- },
- {
-  "id": "4ni",
-  "grade": "missing",
-  "unit": "w-effects-beat",
-  "plan": [
-   "shadcn/ui is the library's base with its MIT notice; Aceternity",
-   "is a studied rival, no code of it in the tree; tests hold both."
-  ],
-  "files": [
-   "org/design-rivals.json"
->>>>>>> e3a1dbe3245be5190d93eef89ad75db75ce2b6d2
   ],
   "due": "2026-12-19",
   "added": "2026-12-17"
