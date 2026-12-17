@@ -53,6 +53,9 @@ export type Script = {
   fail?: "draft" | "review"; headline?: (n: number) => string;
   costUsd?: number; hang?: boolean; tick?: () => void;
   same?: (call: number) => number[][];
+  /** On a family brief: the concepts (1 to 5) the judge says are out
+   * of scope, by call. */
+  outOfScope?: (call: number) => number[];
   noCore?: boolean; logo?: string; palette?: string[]; screens?: string[];
   reads?: boolean; files?: string[]; cites?: string[];
   text?: (phase: string) => string | undefined;
@@ -132,8 +135,13 @@ function answer(id: string, s: Script, a: MarketingCouncilAsk): string {
       comment: "scripted" });
   }
   if (a.phase === "distinct") {
-    return JSON.stringify({ same: s.same?.(distinctCalls++) ?? [],
-      why: "scripted" });
+    const call = distinctCalls++;
+    const off = s.outOfScope?.(call) ?? [];
+    const scope = a.prompt.includes("[DATA the family]")
+      ? { scope: [1, 2, 3, 4, 5].map((n) => ({ n, holds: !off.includes(n),
+        why: "scripted" })) } : {};
+    return JSON.stringify({ same: s.same?.(call) ?? [], why: "scripted",
+      ...scope });
   }
   return benchAnswer(a, s.bench ?? "council");
 }

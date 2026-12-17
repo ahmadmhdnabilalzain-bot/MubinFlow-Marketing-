@@ -11,6 +11,9 @@ import { marketingData } from "./marketing-product-ids";
 import {
   MarketingBrandSource,
 } from "./marketing-brand-source";
+import {
+  MarketingCouncilFamily, MarketingCouncilRework, MarketingCouncilScope,
+} from "./marketing-council-family";
 
 /** At least three members sit, on at least two vendors. */
 export const MARKETING_COUNCIL_MEMBERS_MIN = 3;
@@ -78,6 +81,10 @@ export const MarketingCouncilInput = z.strictObject({
   }).optional(),
   /** The owner's five, as text: the blind bench's reference. */
   benchReference: marketingData(20_000),
+  /** Set when the brief lists more than one product (LEDGER 4ih). */
+  family: MarketingCouncilFamily.optional(),
+  /** Set on a rework: the current site is read for facts only. */
+  rework: MarketingCouncilRework.optional(),
 });
 export type MarketingCouncilInput = z.infer<typeof MarketingCouncilInput>;
 
@@ -150,7 +157,9 @@ export type MarketingCouncilBench = z.infer<typeof MarketingCouncilBench>;
 export const MarketingCouncilDistinct = z.strictObject({
   judge: Slug,
   rounds: z.array(z.strictObject({ picks: z.array(Slug),
-    pairs: z.array(z.array(Slug).length(2)), why: marketingData(600) })),
+    pairs: z.array(z.array(Slug).length(2)), why: marketingData(600),
+    /** On a family brief: the verdict per concept on the scope. */
+    scope: z.array(MarketingCouncilScope).optional() })),
 });
 export type MarketingCouncilDistinct =
   z.infer<typeof MarketingCouncilDistinct>;
@@ -224,6 +233,9 @@ function acceptedProblems(r: MarketingCouncilRun): string[] {
   }
   if (r.distinct?.rounds.at(-1)?.pairs.length !== 0) {
     out.push("the judge of distinctness has not cleared the five");
+  }
+  if (r.distinct?.rounds.at(-1)?.scope?.some((s) => !s.holds)) {
+    out.push("a concept of the five does not hold for the whole family");
   }
   if (r.bench === undefined || r.bench.result === "lost") {
     out.push("the set has not beaten or matched the owner's five");

@@ -25,8 +25,12 @@ import {
 } from "./council-concepts";
 import { coreHolds } from "./council-core";
 import {
-  DISTINCT_SYSTEM, distinctPrompt, judgeOf, readPairs,
+  DISTINCT_SYSTEM, distinctPrompt, judgeOf, readPairs, SCOPE_SYSTEM,
 } from "./council-distinct";
+import {
+  familyScreenProblems, familyStatementProblems, isFamily,
+  reworkPacketProblems, reworkStatementProblems,
+} from "./council-family";
 import { assignScreens, assignStatements } from "./council-assign";
 import { choose, draftProblems, tally } from "./council-gates";
 import {
@@ -175,8 +179,9 @@ const DISTINCT_ROUNDS = 3;
 /** The five by the text gate, then cleared by the judge of
  * distinctness: a named pair drops its lower-ranked concept and the
  * five are taken again, up to three times. */
-async function distinctFive(r: CouncilRun, ranked: ReturnType<typeof tally>,
-  w: Work, named?: string) {
+async function distinctFive(r: CouncilRun, i: MarketingCouncilInput,
+  ranked: ReturnType<typeof tally>, w: Work, named?: string) {
+  const kin = isFamily(i) ? i.family : undefined;
   const judge = judgeOf(r.members, named);
   if (!judge) stop("there is no member to judge distinctness");
   const banned = new Set<string>();
@@ -186,20 +191,27 @@ async function distinctFive(r: CouncilRun, ranked: ReturnType<typeof tally>,
     if (five.length < MARKETING_COUNCIL_PICKS) stop("the backed drafts "
       + "cannot make five that are totally different");
     const ids = five.map((f) => f.draft.id);
-    const got = await each(r, "distinct", DISTINCT_SYSTEM,
-      () => distinctPrompt(five.map((f) => f.draft)),
-      (_m, a) => readPairs(a.text, five.length), judge.id);
+    const got = await each(r, "distinct", kin === undefined
+      ? DISTINCT_SYSTEM : `${DISTINCT_SYSTEM} ${SCOPE_SYSTEM}`,
+    () => distinctPrompt(five.map((f) => f.draft), kin),
+    (_m, a) => readPairs(a.text, five.length, kin !== undefined), judge.id);
     const said = got[0]?.value;
     if (!said) stop("the judge of distinctness gave no verdict");
+    const scope = said.scope?.map((x) => ({ pick: ids[x.n - 1] as string,
+      holds: x.holds, why: x.why.slice(0, 300) || "none" }));
     rounds.push({ picks: ids, why: said.why || "none",
       pairs: said.pairs.map(([a, b]) => [ids[a] as string,
-        ids[b] as string]) });
+        ids[b] as string]),
+      ...(scope === undefined ? {} : { scope }) });
     w.distinct = { judge: judge.id, rounds };
-    if (said.pairs.length === 0) return five;
+    const off = scope?.filter((x) => !x.holds) ?? [];
+    if (said.pairs.length === 0 && off.length === 0) return five;
     said.pairs.forEach(([, b]) => banned.add(ids[b] as string));
+    off.forEach((x) => banned.add(x.pick));
   }
   return stop("the judge of distinctness still names a pair that shares "
-    + `an idea after ${DISTINCT_ROUNDS} rounds`);
+    + "an idea, or a concept that does not hold for the whole family, "
+    + `after ${DISTINCT_ROUNDS} rounds`);
 }
 
 async function review(r: CouncilRun, i: MarketingCouncilInput,
@@ -223,7 +235,7 @@ async function review(r: CouncilRun, i: MarketingCouncilInput,
   quorum(r, "round 3");
   const ranked = tally(w.drafts, w.reviews)
     .filter((x) => x.backers.length > 0);
-  const five = await distinctFive(r, ranked, w, o.judge);
+  const five = await distinctFive(r, i, ranked, w, o.judge);
   w.picks = five.map((f) => ({ draft: f.draft, backers: f.backers }));
   const bad = [...brandProblems(w.picks, kept),
     ...conceptProblems(councilConcepts(w.picks))];
@@ -290,6 +302,10 @@ export async function marketingRunCouncil(input: MarketingCouncilInput,
       stop(`a client job takes no cheap seat (LEDGER 4db): `
         + cheap.map((m) => `${m.id} on ${m.model}`).join(", "));
     }
+    const bad = [...familyStatementProblems(input),
+      ...familyScreenProblems(input), ...reworkStatementProblems(input),
+      ...reworkPacketProblems(input)];
+    if (bad.length > 0) stop(`the brief's scope: ${bad.join("; ")}`);
     quorum(r, "the call to sit");
     const kept = brandOf(input);
     await brainstorm(r, input, kept, w);

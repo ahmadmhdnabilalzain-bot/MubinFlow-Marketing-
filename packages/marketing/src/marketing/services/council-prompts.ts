@@ -51,8 +51,14 @@ export function packet(i: MarketingCouncilInput, kept: MarketingBrandKept,
   data("the brand to keep: no concept changes it", `logo file: ${
     kept.logo}\ncolours: ${kept.colours.join(", ")}\n${brandRest(i)}`),
   data("signed client brief", i.brief),
-  data("study of the client's website", i.websiteStudy
-      ?? "There is no current website.")].join("\n\n");
+  ...(i.family === undefined ? [] : [data("the family of products: every "
+    + "concept must fit all of it", i.family.products.map((p) => `${p.name}`
+    + `: ${p.live ? "live" : "coming soon"}`).join("\n"))]),
+  data("study of the client's website", i.rework !== undefined
+    ? "The current site is a full rework. Only its facts are given (the "
+      + "licence line, logo, palette, what is measured). Its copy, "
+      + "section order and selling points are not given and seed no concept."
+    : i.websiteStudy ?? "There is no current website.")].join("\n\n");
 }
 
 /** The fonts and tone of an existing brand, as the intake recorded them. */
