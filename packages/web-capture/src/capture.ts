@@ -14,9 +14,9 @@ import { readAssetList, readBrand, readStructure } from "./extras";
 import { makeGate } from "./gate";
 import { readMeasures, type Measures } from "./measures";
 import {
-  Failed, Refused, lockedBrowser, openScene, type SizeName,
+  Failed, Refused, lockedBrowser, openScene, type Locked, type SizeName,
 } from "./scene";
-import { captureView } from "./view";
+import { MAX_HEIGHT, captureView } from "./view";
 import { NOTICE, type CaptureOptions, type CaptureResult, type Manifest,
   type ViewResult } from "./types";
 
@@ -25,8 +25,9 @@ const files = (dir: string, base = ""): string[] =>
     ? files(join(dir, n), `${base}${n}/`) : [`${base}${n}`]).sort();
 
 async function run(url: string, o: CaptureOptions, out: string,
-  ms: number): Promise<Manifest> {
+  ms: number, hold?: { l?: Locked }): Promise<Manifest> {
   const l = await lockedBrowser(o);
+  if (hold) hold.l = l;
   try {
     const host = new URL(url).hostname.toLowerCase();
     const hosts = [host, host.replace(/^www\./, ""), `www.${host
@@ -75,6 +76,42 @@ async function run(url: string, o: CaptureOptions, out: string,
   } finally { await l.close(); }
 }
 
+/** One try within `seconds`; when the time is up the browser is closed
+ * so the try ends and takes nothing from the next one. */
+type Once = (url: string, o: CaptureOptions, out: string, ms: number) =>
+  Promise<Manifest>;
+const attempt = (seconds: number): Once => async (url, o, out, ms) => {
+  const hold: { l?: Locked } = {};
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const late = new Promise<never>((_, no) => { timer = setTimeout(() => {
+    void hold.l?.close();
+    no(new Failed(`the capture took longer than ${seconds} seconds`));
+  }, seconds * 1000); });
+  try { return await Promise.race([run(url, o, out, ms, hold), late]); }
+  finally { clearTimeout(timer); }
+};
+
+/** A page that was too heavy to load or to draw in time (a refusal as
+ * heavy, a time-out, a picture that would not come) is tried once more
+ * with video, audio and 3D drawing left out, and the manifest says so.
+ * A wall, a bot check or a robots refusal is never retried. */
+export async function heavyRetry(url: string, o: CaptureOptions,
+  out: string, ms: number, once: Once): Promise<Manifest> {
+  let why = "";
+  try { return await once(url, o, out, ms); } catch (e) {
+    const heavy = e instanceof Refused && /heavier than a look/
+      .test(e.message);
+    if (o.lite || (e instanceof Refused && !heavy)) throw e;
+    why = String((e as Error).message).split("\n")[0]!.slice(0, 120);
+  }
+  const m = await once(url, { ...o, lite: true }, out, ms);
+  m.notes.unshift(`the first try failed (${why}); the page was taken again `
+    + "with video, audio and 3D drawing left out, so the pictures show it "
+    + "without them");
+  writeFileSync(join(out, "manifest.json"), JSON.stringify(m, null, 2));
+  return m;
+}
+
 function notes(views: ViewResult[]): string[] {
   const n: string[] = [];
   for (const v of views) {
@@ -88,8 +125,16 @@ function notes(views: ViewResult[]): string[] {
       + "when the wait ran out; the pictures may be partial");
     if (v.sectionsSkipped > 0) n.push(`${v.size}: ${v.sectionsSkipped} `
       + "section pictures were left out; the page grew shorter");
-    if (v.truncated) n.push(`${v.size}: the page is taller than the `
-      + "picture; only the top part is shown");
+    if (v.truncated) n.push(`${v.size}: the page is ${v.pageHeightPx}px `
+      + `tall; the picture holds the first ${MAX_HEIGHT}px, the rest is `
+      + "left out");
+    if (v.canvasesHidden > 0) n.push(`${v.size}: the page was too heavy `
+      + `to draw in time; ${v.canvasesHidden} moving canvases were hidden `
+      + "for the pictures");
+    if (v.stitched) n.push(`${v.size}: the page was too heavy for one `
+      + "full picture; it was taken a screen at a time and joined");
+    if (v.retriedWait) n.push(`${v.size}: no real content came at first; `
+      + "the wait was run again, longer, with a scroll");
     if (v.fixedElementsHeld > 0) n.push(`${v.size}: ${v.fixedElementsHeld
     } fixed parts were held in place so each shows once`);
   }
@@ -105,17 +150,14 @@ export async function capture(url: string, opts: CaptureOptions = {}):
   const seconds = opts.seconds ?? 120;
   const out = opts.out ?? mkdtempSync(join(tmpdir(), "web-capture-"));
   mkdirSync(out, { recursive: true });
-  let timer: ReturnType<typeof setTimeout> | undefined;
-  const late = new Promise<never>((_, no) => { timer = setTimeout(() =>
-    no(new Failed(`the capture took longer than ${seconds} seconds`)),
-  seconds * 1000); });
   try {
-    const manifest = await Promise.race([run(a.url, opts, out,
-      Math.min(45, seconds) * 1000), late]);
+    const ms = Math.min(opts.loadSeconds ?? 45, seconds) * 1000;
+    const manifest = await heavyRetry(a.url, opts, out, ms,
+      attempt(seconds));
     return { ok: true, manifest };
   } catch (e) {
     const why = String((e as Error).message).split("\n")[0]!.slice(0, 300);
     return { ok: false, status: e instanceof Refused
       ? (/sign-in/.test(why) ? "walled" : "refused") : "failed", why };
-  } finally { clearTimeout(timer); }
+  }
 }

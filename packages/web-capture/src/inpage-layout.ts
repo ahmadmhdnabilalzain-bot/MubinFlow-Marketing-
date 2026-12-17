@@ -83,36 +83,72 @@ export function readSections(): RawSection[] {
 }
 
 /** Presses a refusal or a plain close on a cookie banner, nothing
- * else: never an accept. Tells whether a banner was there. */
+ * else: never an accept. Tells whether a banner was there, and the
+ * buttons it offered. */
 export function dismissConsent(): { seen: boolean;
-  dismissedWith: string | null } {
-  const SAY = new RegExp("^(reject( all)?( cookies)?|reject non-essential"
-    + "( cookies)?|decline( all)?|refuse( all)?|deny( all)?|(only )?"
-    + "(strictly )?(necessary|essential)( cookies)?( only)?|no,? thanks?|"
-    + "not now|close|dismiss|×|✕|x)$", "i");
+  dismissedWith: string | null; buttons: string[] } {
+  const SAY = new RegExp("^(reject( all| optional| non-essential)?"
+    + "( cookies)?( and close)?|decline( all| optional)?( cookies)?|"
+    + "refuse( all)?|deny( all)?|i decline|(use |allow )?(only )?"
+    + "(strictly )?(necessary|essential)( cookies)?( only)?|"
+    + "continue without accepting|no,? thanks?|not now|close|dismiss|"
+    + "rejeitar( todos)?|recusar( todos)?|rechazar( todo| todas)?|"
+    + "rifiuta( tutti)?|refuser( tout)?|tout refuser|(alle )?ablehnen|"
+    + "weigeren|رفض( الكل| الجميع)?|×|✕|x)$", "i");
+  // Buttons that consent platforms mark as a refusal, by their own id.
+  const CMP = "#onetrust-reject-all-handler, "
+    + "#CybotCookiebotDialogBodyButtonDecline, "
+    + "#didomi-notice-disagree-button, .cky-btn-reject, "
+    + "button[data-testid=uc-deny-all-button], "
+    + "[data-cookiefirst-action=reject], .cc-deny, .cm__btn--secondary";
+  const NEVER = /accept|allow all|agree|got it|^ok|^yes|save|confirm/i;
   const shown = (e: Element) => { const r = e.getBoundingClientRect();
     return r.width > 0 && r.height > 0 && getComputedStyle(e)
       .visibility !== "hidden"; };
   const over = (e: Element) => /^(fixed|sticky)$/.test(
     getComputedStyle(e).position) || /dialog/.test(e.getAttribute("role")
     ?? "");
+  const label = (x: Element) => ((x as HTMLInputElement).value
+    || x.textContent || x.getAttribute("aria-label") || "").trim();
   const boxes = Array.from(document.querySelectorAll(
     "[id*=cookie i], [class*=cookie i], [id*=consent i], [class*=consent i],"
     + " [id*=gdpr i], [class*=gdpr i], [aria-label*=cookie i], "
     + "[role=dialog], [role=alertdialog]")).filter((e) => shown(e) && over(e)
     && /cookie|consent|gdpr|privacy/i.test((e as HTMLElement).innerText
       || ""));
-  if (boxes.length === 0) return { seen: false, dismissedWith: null };
+  if (boxes.length === 0) return { seen: false, dismissedWith: null,
+    buttons: [] };
+  const buttons: string[] = [];
   for (const b of boxes) {
-    const ok = Array.from(b.querySelectorAll("button, [role=button], "
-      + "input[type=button], a:not([href]), a[href^='#']")).find((x) =>
-      shown(x) && SAY.test(((x as HTMLInputElement).value
-        || x.textContent || x.getAttribute("aria-label") || "").trim()));
-    if (ok) { const t = ((ok as HTMLInputElement).value || ok.textContent
-      || ok.getAttribute("aria-label") || "").trim();
-    (ok as HTMLElement).click(); return { seen: true, dismissedWith: t }; }
+    const all = Array.from(b.querySelectorAll("button, [role=button], "
+      + "input[type=button], a:not([href]), a[href^='#']")).filter(shown);
+    for (const x of all) buttons.push(label(x).slice(0, 40));
+    const ok = all.find((x) => x.matches(CMP)) ?? all.find((x) =>
+      SAY.test(label(x)) && !NEVER.test(label(x)));
+    if (ok) { const t = label(ok);
+      (ok as HTMLElement).click();
+      return { seen: true, dismissedWith: t, buttons }; }
   }
-  return { seen: true, dismissedWith: null };
+  return { seen: true, dismissedWith: null, buttons };
+}
+
+/** The words of a bot check, if the page is showing one; else null.
+ * Only read: a check is never answered or got round. */
+export function readBotCheck(): string | null {
+  const text = `${document.title} ${document.body?.innerText ?? ""}`
+    .replace(/\s+/g, " ");
+  const m = new RegExp("one moment, please|just a moment|checking your "
+    + "browser|request is being verified|verify you are (a )?human|"
+    + "attention required", "i").exec(text);
+  return m ? m[0] : null;
+}
+
+/** Hides every canvas; returns how many. For a page too heavy to
+ * draw in time with them moving. */
+export function hideCanvases(): number {
+  const all = Array.from(document.querySelectorAll("canvas"));
+  for (const c of all) c.style.visibility = "hidden";
+  return all.length;
 }
 
 /** Takes fixed and sticky parts out of the flow so a tall picture

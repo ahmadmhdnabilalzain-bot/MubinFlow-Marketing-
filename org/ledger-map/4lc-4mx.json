@@ -572,7 +572,8 @@
       "tools/visual-evidence.test.mjs",
       "test: 4ns a notSeen rival can never be scored as beaten",
       "test: 4ns a looks row cannot be held without a side-by-side",
-      "test: 4ns a rival without an entry fails"
+      "test: 4ns a rival without an entry fails",
+      "packages/web-capture/tests/fixes.test.ts"
     ],
     "fix": "None needed"
   },

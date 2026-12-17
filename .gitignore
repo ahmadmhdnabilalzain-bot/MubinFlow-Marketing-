@@ -59,3 +59,7 @@ lab/w-hx-*/shots/
 lab/w-hx-d/shots/
 lab/w-hx-d/raw/
 lab/w-hx-d/raw-copy/
+# Rival pictures and clips of the capture fixes stay out of git (4mg,
+# 4nx); sha256 list: lab/w-capture-fixes/shots.sha256.
+lab/w-capture-fixes/s/
+lab/w-capture-fixes/v/

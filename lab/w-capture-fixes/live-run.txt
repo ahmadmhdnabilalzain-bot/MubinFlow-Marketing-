@@ -1,0 +1,53 @@
+# Live run 2026-12-17: capture fixes (w-capture-fixes)
+
+Real tool (tools/capture.mjs, tools/visual-probe.mjs), real sites, run
+by lab/w-capture-fixes/run.mjs; pictures stay out of git (4mg) and are
+in the private references repository, listed with sha256 in
+lab/w-capture-fixes/shots.sha256 (4nx).
+
+## The six references that were notSeen
+
+harvey.ai       seen. Was: refused as heavier than a look may load.
+                Now: weight limit 150 MB, taken in one try; home, blog,
+                year-in-review page, careers.
+raycast.com     seen. Was: timed out. Now: first try ran out of time,
+                second (3D drawing left out) captured it; home, store,
+                pricing, teams, blog; a 16065 px phone page keeps
+                16000 px and says so.
+decagon.ai      seen. Was: timed out. Now: a moving canvas took 15 s a
+                picture; the first try ran out of time and the second
+                (3D drawing left out) captured it; 4 page kinds.
+deltacafes.com  seen. Was: screenshot time-out. Now: cookie banner
+                refused ("Rejeitar todos"), full page joined from
+                screen-sized pieces; home and one service page.
+vowels.ae       notSeen. The page shows "One moment, please..." (a bot
+                check) on both sizes, also after the longer wait. The
+                tool now refuses it with that reason; not got round.
+onemedical.com  notSeen. Answers 403 to a plain visit (bot check),
+                again on 2026-12-17. Not got round.
+
+## Check on the real repository
+visual evidence: 76 references, 74 seen, 2 notSeen
+visual evidence: ok
+
+## Notes the tool recorded for each home page capture
+
+harvey.ai: status 200, desktop 9838 px, phone 15022 px
+  - desktop: 10 fixed parts were held in place so each shows once
+  - phone: 10 fixed parts were held in place so each shows once
+raycast.com: status 200, desktop 15872 px, phone 16065 px
+  - the first try failed (the capture took longer than 200 seconds); the page was taken again with video, audio and 3D drawing left out, so the pictures show it without them
+  - desktop: 2 fixed parts were held in place so each shows once
+  - phone: the page is 16065px tall; the picture holds the first 16000px, the rest is left out
+  - phone: 2 fixed parts were held in place so each shows once
+decagon.ai: status 200, desktop 8341 px, phone 9370 px
+  - the first try failed (the capture took longer than 200 seconds); the page was taken again with video, audio and 3D drawing left out, so the pictures show it without them
+  - desktop: 2 fixed parts were held in place so each shows once
+  - phone: 2 fixed parts were held in place so each shows once
+deltacafes.com: status 200, desktop 11213 px, phone 10680 px
+  - desktop: a cookie banner was there; closed with "Rejeitar todos"
+  - desktop: 19 fixed parts were held in place so each shows once
+  - phone: a cookie banner was there; closed with "Rejeitar todos"
+  - phone: the page was too heavy to draw in time; 5 moving canvases were hidden for the pictures
+  - phone: the page was too heavy for one full picture; it was taken a screen at a time and joined
+  - phone: 19 fixed parts were held in place so each shows once

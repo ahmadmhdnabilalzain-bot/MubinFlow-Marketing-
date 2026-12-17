@@ -84,6 +84,65 @@ document.getElementById("join").addEventListener("click",()=>
 {document.title="JOINED"});</script>
 <p style="margin-top:2500px">Far down the page</p></body></html>`;
 
+/** Banners: one with a refusal worded as "Only necessary", one that
+ * offers an accept and a settings link and no refusal. Each accept
+ * reports itself to the server, so a test sees if it was pressed. */
+const BANNER = (buttons: string) => `<!doctype html><html lang="en"><head>
+<title>Banner</title>${"<meta name=viewport content=width=device-width>"}
+<style>body{margin:0}#cookie-banner{position:fixed;bottom:0;left:0;right:0;
+background:#eee;padding:12px;height:70px}.band{height:1400px;padding:30px}
+</style></head><body><section class="band"><h1>Banner page</h1>
+<p>${"Some plain words here. ".repeat(10)}</p>
+<a href="/a">A</a> <a href="/b">B</a> <a href="/c">C</a></section>
+<div id="cookie-banner"><span>We use cookies</span>${buttons}</div>
+<script>document.querySelectorAll("#cookie-banner button").forEach((b)=>
+b.addEventListener("click",()=>{ if (/accept/i.test(b.textContent))
+new Image().src="/accepted"; else if (/necessary/i.test(b.textContent))
+document.getElementById("cookie-banner").remove(); }));</script></body></html>`;
+
+const LATE_BANNER = `<!doctype html><html lang="en"><head><title>LB</title>
+<meta name=viewport content=width=device-width></head><body>
+<h1>Late banner</h1><p>${"Plain words here. ".repeat(12)}</p>
+<a href="/a">A</a> <a href="/b">B</a> <a href="/c">C</a>
+<script>setTimeout(()=>{ const d=document.createElement("div");
+d.id="cookie-banner"; d.style.cssText="position:fixed;bottom:0;left:0;"
++"right:0;height:70px;background:#eee";
+d.innerHTML="We use cookies <button>Aceitar todos</button>"
++"<button>Rejeitar todos</button>";
+d.querySelectorAll("button")[1].onclick=()=>d.remove();
+document.body.appendChild(d);},2200);</script></body></html>`;
+
+/** A page 20000px tall, a page that fills in after 15 seconds, and a
+ * page with a video the capture may be told not to load. */
+const TALL = `<!doctype html><html lang="en"><head><title>Tall</title>${
+  "<meta name=viewport content=width=device-width>"}<style>body{margin:0}
+.b{height:2000px;padding:30px}</style></head><body>${
+  Array.from({ length: 10 }, (_, i) => `<section class="b"><h2>Part ${i}
+</h2><p>${"Words in the part. ".repeat(8)}</p><a href="/a">A</a>
+<a href="/b">B</a> <a href="/c">C</a></section>`).join("")}</body></html>`;
+const SLOW = `<!doctype html><html lang="en"><head><title>Slow</title>${
+  "<meta name=viewport content=width=device-width>"}</head><body>
+<div id="r">Loading</div><script>setTimeout(()=>{
+document.getElementById("r").innerHTML="<h1>Slow page</h1><p>"
++"Real words arrive after a long wait. ".repeat(10)+"</p>"
++"<a href=/a>A</a> <a href=/b>B</a> <a href=/c>C</a>";},15000);
+</script></body></html>`;
+const VIDEO = `<!doctype html><html lang="en"><head><title>Video</title>${
+  "<meta name=viewport content=width=device-width>"}</head><body>
+<h1>Heavy page</h1><p>${"Words under a big video. ".repeat(12)}</p>
+<a href="/a">A</a> <a href="/b">B</a> <a href="/c">C</a>
+<video src="/big.mp4" autoplay muted loop width="300"></video>
+<img src="/big.png" alt="big" width="100"></body></html>`;
+
+const BOT = `<!doctype html><html lang="en"><head>
+<title>One moment, please...</title></head><body><p>Please wait while
+your request is being verified</p></body></html>`;
+
+const HANG = `<!doctype html><html lang="en"><head><title>Hang</title>
+</head><body><h1>Hung picture</h1><p>${"Words above a stuck picture. "
+  .repeat(12)}</p><a href="/a">A</a> <a href="/b">B</a> <a href="/c">C</a>
+<img src="/hang.png" alt="never comes"></body></html>`;
+
 const VP = '<meta name="viewport" content="width=device-width">';
 
 /** Pages that gave the capture trouble: a loader that stays, a page
@@ -128,6 +187,24 @@ export async function site(): Promise<Site> {
       { "content-type": type, ...h }); res.end(body); };
     if (u === "/") return send("text/html", HOME(false));
     if (u === "/banner") return send("text/html", HOME(true));
+    if (u === "/banner-necessary") return send("text/html", BANNER(
+      "<button>Accept all</button><button>Only necessary</button>"));
+    if (u === "/banner-accept") return send("text/html", BANNER(
+      "<button>Accept all</button><button>Manage preferences</button>"));
+    if (u === "/banner-late") return send("text/html", LATE_BANNER);
+    if (u === "/banner-cmp") return send("text/html", BANNER(
+      "<button>Accept all</button><button id=\"onetrust-reject-all-handler\">"
+      + "Use no cookies</button>"));
+    if (u === "/accepted") return send("image/png", PNG);
+    if (u === "/hang") return send("text/html", HANG);
+    if (u === "/hang.png") return undefined;
+    if (u === "/bot") return send("text/html", BOT);
+    if (u === "/tall") return send("text/html", TALL);
+    if (u === "/slow") return send("text/html", SLOW);
+    if (u === "/video") return send("text/html", VIDEO);
+    if (u === "/big.png") return send("image/png",
+      Buffer.concat([PNG, Buffer.alloc(3e6)]));
+    if (u === "/big.mp4") return send("video/mp4", Buffer.alloc(3e6));
     if (u === "/purple") return send("text/html", PURPLE);
     if (u === "/loader") return send("text/html", LOADER);
     if (u === "/inner") return send("text/html", INNER);
