@@ -24,6 +24,15 @@ export const COUNCIL_SYSTEM = [
   "object and nothing else.",
 ].join(" ");
 
+/** Said with the family (LEDGER 4ih): the page is the family's. */
+export const FAMILY_RULE = [
+  "Rule: this is the page of the whole family. A concept's central idea",
+  "and message must hold for EVERY live product and leave room for the",
+  "coming ones. A concept built on one product's promise (its approval",
+  "step, its prices, its process) with the others added as a door or a",
+  "list is dropped by the judge. The statement you are given is one",
+  "fact the concept carries, never the whole of its idea."].join(" ");
+
 const data = (name: string, text: string) =>
   `[DATA ${name}]\n${text.split("[END DATA]").join("[END DATA (quoted)]")}`
   + "\n[END DATA]";
@@ -53,8 +62,15 @@ export function packet(i: MarketingCouncilInput, kept: MarketingBrandKept,
   data("the floor of this sector: no concept may be judged below these "
     + "sites", floorText(i)),
   data("signed client brief", i.brief),
-  data("study of the client's website", i.websiteStudy
-      ?? "There is no current website.")].join("\n\n");
+  ...(i.family === undefined ? [] : [data("the family of products: every "
+    + "concept must fit all of it", i.family.products.map((p) => `${p.name}`
+    + `: ${p.live ? "live" : "coming soon"}`).join("\n")
+    + `\n${FAMILY_RULE}`)]),
+  data("study of the client's website", i.rework !== undefined
+    ? "The current site is a full rework. Only its facts are given (the "
+      + "licence line, logo, palette, what is measured). Its copy, "
+      + "section order and selling points are not given and seed no concept."
+    : i.websiteStudy ?? "There is no current website.")].join("\n\n");
 }
 
 /** The floor sites of the client's sector and what the study of them

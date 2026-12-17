@@ -17,7 +17,10 @@
 //     with none, a linked logo order is recorded and the job waits)
 //   node tools/visual-flow.mjs council <order.json> [--run-dir d]
 //     [--members <module, for a trial>] [--job-number C-NNNN-JNNN]
-//     [--screens file] [--out run.json]
+//     [--screens file] [--old-copy file,...] [--out run.json]
+//     (--screens: ids, or {screens, screenOf: id -> product}; a family
+//     brief needs screens of every live product; --old-copy: the
+//     current site's copy files, on a rework, LEDGER 4ih)
 //     (LEDGER 4lm 3-4: runs the council; only an accepted run is
 //     recorded as the council-record, and no concept starts without it)
 //   node tools/visual-flow.mjs logo <order.json> <logo.json>

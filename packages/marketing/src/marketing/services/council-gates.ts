@@ -8,6 +8,10 @@ import {
   type MarketingCouncilReview,
 } from "@payroll/contract";
 
+import {
+  familyDraftProblems, reworkDraftProblems,
+} from "./council-family";
+
 const norm = (v: string) => v.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,
   " ").trim();
 const AI = /\bAI\b|artificial intelligence/i;
@@ -29,6 +33,7 @@ export function draftProblems(d: Omit<MarketingCouncilDraft, "id"
   if (!i.statements.some((s) => s.id === d.statement)) {
     out.push(`${d.statement} is not a statement of the strategy`);
   }
+  out.push(...familyDraftProblems(d, i), ...reworkDraftProblems(d, i));
   for (const c of d.cites) {
     if (!i.core.ruleIds.includes(c)) {
       out.push(`${c} is not an item of the core`);

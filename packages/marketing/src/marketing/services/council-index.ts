@@ -18,3 +18,10 @@ export { marketingCouncilRecordBody } from "./council-record";
 export {
   marketingRunCouncilStep, type MarketingCouncilStepIn,
 } from "./council-step";
+export {
+  familyOfLines as marketingFamilyOfLines,
+  familyScreenProblems as marketingFamilyScreenProblems,
+  familyStatementProblems as marketingFamilyStatementProblems,
+  reworkStatementProblems as marketingReworkStatementProblems,
+  statementsOfRead as marketingStatementsOfRead,
+} from "./council-family";

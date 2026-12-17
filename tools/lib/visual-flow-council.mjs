@@ -18,29 +18,77 @@ const text = (v) => (typeof v === 'string' ? v : JSON.stringify(v ?? {}));
 const uae = (ms) => new Date(ms + 4 * 3600_000).toISOString()
   .replace('Z', '+04:00');
 
-/** The council's statements: each section of the brief is one the
- * concepts may carry (the strategy is written after the council). */
+/** The council's statements: the strategist's, from the order's signed
+ * business read, when it holds at least five (`S<n> ` paragraphs);
+ * else each section of the brief is one the concepts may carry. */
 export function statementsOf(brief) {
   const rows = Object.entries(brief ?? {});
   return rows.slice(0, 12).map(([k, v], i) => ({ id: `S${i + 1}`,
     text: `${k}: ${text(v)}`.slice(0, 590) }));
 }
 
+/** The brief's sections that record the current site (a rework reads
+ * it for facts only, LEDGER 4ih): their keys start `current website`. */
+const OLD_SITE = /^current website\b/i;
+const withoutOldSite = (t) => t.split(/\n\s*\n/).filter((p) =>
+  !OLD_SITE.test(p.trim())).join('\n\n');
+
+/** The family, screens and rework of the order (LEDGER 4ih, 4lc). */
+export async function scopeOf(order, opts, signed, brief, screens) {
+  const { marketingFamilyOfLines } = await import(
+    '../../packages/marketing/src/marketing/index.ts');
+  const lines = signed ? signed.brief?.snapshot?.serviceLines
+    : /"serviceLines":(\[[^\]]*\])/.exec(brief)?.[1];
+  const list = typeof lines === 'string' ? JSON.parse(lines) : lines ?? [];
+  const products = marketingFamilyOfLines(list);
+  const given = Array.isArray(screens) ? screens : screens.screens ?? [];
+  const old = [...(signed?.websiteStudy ? [text(signed.websiteStudy)] : []),
+    ...(opts['old-copy'] ?? '').split(',').filter(Boolean).flatMap(
+      (f) => oldCopyLines(fs.readFileSync(f, 'utf8')))];
+  const rework = order.scenario !== 'upgrade' && (order.ownSite
+    || Boolean(signed?.websiteStudy));
+  return { screens: given,
+    ...(products.length > 1 ? { family: { products,
+      screenOf: Array.isArray(screens) ? {} : screens.screenOf ?? {} } }
+      : {}),
+    ...(rework ? { rework: { oldCopy: old.slice(0, 800) } } : {}) };
+}
+
+/** The lines of a current site's copy from a file: the string
+ * literals of a script joined, or the lines of a document, as
+ * sentences of four words or more. */
+export function oldCopyLines(src) {
+  const lit = [...src.matchAll(/"((?:[^"\\\n]|\\.)*)"|'((?:[^'\\\n]|\\.)*)'/g)]
+    .map((m) => m[1] ?? m[2]);
+  const flat = (lit.length > 20 ? lit.join(' ') : src).replace(/\s+/g, ' ');
+  return flat.split(/(?<=[.!?])\s+/).filter((x) => x.split(' ').length >= 4)
+    .map((x) => x.slice(0, 390));
+}
+
 /** The council's input from the order: its intake, brand and core. */
 export async function councilInput(order, opts) {
   const { marketingReadCouncilCore, marketingReadCouncilFloor } =
     await import('../../packages/runner/src/council-core.ts');
+  const { marketingStatementsOfRead } = await import(
+    '../../packages/marketing/src/marketing/index.ts');
   const own = order.intake?.kind === 'stand-in';
   const file = path.resolve(order.intake.file);
   const signed = own ? null : json(file);
-  const brief = own ? fs.readFileSync(file, 'utf8') : text(signed.brief);
+  const raw = own ? fs.readFileSync(file, 'utf8') : text(signed.brief);
+  const scope = await scopeOf(order, opts, signed, raw,
+    opts.screens ? json(opts.screens) : []);
+  const brief = scope.rework ? withoutOldSite(raw) : raw;
   const sector = own ? brief : Object.values(signed.brief ?? {}).join(' ');
+  const said = order.businessRead?.file && fs.existsSync(
+    order.businessRead.file) ? marketingStatementsOfRead(fs.readFileSync(
+      order.businessRead.file, 'utf8')) : [];
+  const own5 = said.length >= 5 ? said : own ? statementsFromText(brief)
+    : statementsOf(signed.brief);
   return { job: opts['job-number'] ?? (own ? 'INT-council' : ''),
     brief: brief.slice(0, 60_000),
-    ...(signed?.websiteStudy ? { websiteStudy: text(signed.websiteStudy)
-      .slice(0, 30_000) } : {}),
-    statements: own ? statementsFromText(brief) : statementsOf(signed.brief),
-    screens: opts.screens ? json(opts.screens) : [],
+    ...(signed?.websiteStudy && !scope.rework ? { websiteStudy: text(
+      signed.websiteStudy).slice(0, 30_000) } : {}),
+    statements: own5, ...scope,
     core: marketingReadCouncilCore(root, { sector: sector.slice(0, 2000),
       stage: 'concept' }),
     floor: marketingReadCouncilFloor(root, sector),
@@ -97,6 +145,9 @@ export async function councilCommand(file, opts, deps) {
   }
   const input = await councilInput(order, opts);
   if (!input.job) return fail(['a client job needs --job-number C-NNNN-JNNN']);
+  if (input.rework?.oldCopy.length === 0) return fail(['a rework needs the '
+    + 'current site\'s copy (--old-copy file,...): without it the code '
+    + 'cannot check that no statement or concept quotes it']);
   const members = deps.members ?? await seatsFor(input.job, opts);
   const { marketingRunCouncil } = await import(
     '../../packages/marketing/src/marketing/index.ts');
