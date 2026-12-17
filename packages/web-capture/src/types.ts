@@ -71,6 +71,9 @@ export type Manifest = {
   capturedAt: string; out: string; views: ViewResult[];
   brand: unknown; assets: AssetItem[]; structure: unknown;
   video: string | null; files: string[];
+  /** The first view's speed, as measured (LEDGER 4mg). */
+  measures?: { lcpMs: number | null; loadMs: number | null;
+    transferKb: number | null };
   description: { notice: string; items: { label: string;
     text: string }[] } | null;
   notes: string[];

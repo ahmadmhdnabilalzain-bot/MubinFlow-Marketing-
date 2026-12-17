@@ -106,6 +106,7 @@ The client's switch sets the level (1 by default, 2 when off).
 - [Geo tests](frameworks/geo-test-power.md): "run the test again",
   "was that lift real", "test in two emirates"; "the survey says":
   [sums before the test](playbooks/effectiveness-case.md).
+- [Family](playbooks/family-statements.md): "several products", "coming soon".
 - [Split](playbooks/journey-channel-plan.md): "the 60:40"; [odds](
   playbooks/audience-segmentation.md): "why did they lapse"; [reach](
   playbooks/situation-analysis.md): a niche audience.

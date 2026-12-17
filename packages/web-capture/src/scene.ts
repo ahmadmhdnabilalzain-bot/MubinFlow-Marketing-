@@ -13,6 +13,7 @@ import {
 import { signInWall, WALL_WORDS } from "../../site-look/src/wall";
 import type { Gate } from "./gate";
 import { followLang } from "./lang";
+import { LCP_SCRIPT } from "./measures";
 import type { CaptureOptions } from "./types";
 
 export const AGENT = "MubinFlow-Capture/1.0";
@@ -87,6 +88,7 @@ export async function openPage(l: Locked, o: CaptureOptions, url: string,
   // has neither.
   await context.addInitScript("window.__name = window.__name2 = "
     + "(f) => f;");
+  await context.addInitScript(LCP_SCRIPT);
   const page = await context.newPage();
   const net = await watch(context, page, makeGuard(hosts,
     o.allowLocal ? { allowLocal: true } : {}));

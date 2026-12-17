@@ -41,6 +41,24 @@
     "kind": "stand-in",
     "file": "lab/w-council/stand-in/client-zero-brief.md"
   },
-  "records": [],
+  "records": [
+    {
+      "artifact": "council-record",
+      "role": "creative-director",
+      "kind": "make",
+      "model": "gemini-4-carbon, claude-sonnet-5-5, claude-sonnet-5-5",
+      "round": 1,
+      "started": "2026-12-17T04:48:15.675+04:00",
+      "finished": "2026-12-17T04:50:59.679+04:00",
+      "files": [],
+      "findings": 0,
+      "points": [],
+      "returns": 0,
+      "decidedBy": null,
+      "done": true,
+      "costUsd": 1.1885029999999999,
+      "orderFileVersion": 1
+    }
+  ],
   "sent": []
 }

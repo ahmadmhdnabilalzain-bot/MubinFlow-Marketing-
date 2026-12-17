@@ -57,6 +57,12 @@ export async function deliveryCommand(cmd, file, arg, opts) {
           jobNumber: w.job, envelope: { ...d.envelope, client: w.client },
           body: d.body });
       say(r, `FILED the build as ${r.key}`);
+    } else if (cmd === 'floor') {
+      const v = JSON.parse(fs.readFileSync(arg, 'utf8'));
+      const r = await w.m.marketingFileFloorVerdict(w.env,
+        { kind: 'agent', id: 'creative-director' },
+        { ...v, client: w.client, jobNumber: w.job });
+      say(r, `FILED floor ${v.subject} round ${v.round} on the job`);
     } else if (cmd === 'adjust') {
       const a = JSON.parse(fs.readFileSync(arg, 'utf8'));
       const r = a.round

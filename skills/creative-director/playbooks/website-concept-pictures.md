@@ -73,7 +73,7 @@ from the job record.
    approved concept gets one picture at the plan's size, and a client sees
    previews, never the originals.
 6. **Rank and choose.** Send the pictures and the references to Gemini 4
-   Carbon (`tools/gemini-review.mjs`, kit `picture`) and file the answer
+   Neon (`tools/gemini-review.mjs`, kit `picture`) and file the answer
    as it is: `premium` or `not premium` each, rank from 1, each once. A
    `not premium` picture never wins. If none is premium nothing is
    chosen: the look is retired, not polished (`LEDGER.md` 4ks); words,

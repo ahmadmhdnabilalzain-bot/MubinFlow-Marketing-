@@ -23,10 +23,16 @@ export function marketingGeminiCouncilMember(
     id: c.id, vendor: "google", model: GEMINI_REVIEW_MODEL,
     async ask(a: MarketingCouncilAsk): Promise<MarketingCouncilAnswer> {
       if (a.signal.aborted) throw new Error("the council ran out of time");
-      const r = await withUsage({ job: c.job, step: "council",
+      const call = () => withUsage({ job: c.job, step: "council",
         role: c.id }, () => geminiReview(
         { http: c.http, key: "", relay: c.relay },
         { system: a.system, task: a.prompt }));
+      let r = await call();
+      // A gateway timeout (HTTP 5xx) is asked again once, metered like
+      // any call: the council cannot sit on a provider's slow minute.
+      if (!r.ok && /HTTP 5\d\d/.test(r.message) && !a.signal.aborted) {
+        r = await call();
+      }
       if (!r.ok) throw new Error(r.message);
       return { text: r.text, costUsd: r.costUsd };
     },

@@ -6085,7 +6085,7 @@
     },
     "creative-director": {
       "agentFile": "agents/creative-director/agent.md",
-      "model": "gemini-4-carbon",
+      "model": "gemini-4-neon",
       "packs": [
         "creative-director",
         "blender",
@@ -6814,7 +6814,7 @@
       "rules": {
         "checklists": 5,
         "frameworks": 49,
-        "playbooks": 23,
+        "playbooks": 24,
         "named": {
           "count": 0,
           "files": []

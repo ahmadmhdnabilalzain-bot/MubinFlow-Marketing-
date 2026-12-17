@@ -6675,3 +6675,19 @@ The owner's words are in
   and extra ones per sector, each checkable and backed by the sites.
   A second agent of the other family checks them. The makers work
   from them and the floor gate marks each one met or not met.
+
+- **4ml** (2026-12-17) Owner: "we cancelled the x5 api rule since
+  ages". Cost times five (4ch) and cost times twenty (4gr) set no
+  price anywhere. Prices are the owner's fixed AED prices (4hj, 4ho)
+  and outside talent at their price plus 20% (4hp). The costing
+  analyst still works out cost, to show the margin and flag a cost
+  above half the price, never to set a price. A change order (4ea)
+  is not priced by a multiplier; its price is open, owner's.
+
+- **4mm** (2026-12-17) Owner: "i wont do the pricing now. i need to
+  know the actual cost first properly". No price is set or changed
+  (the change order of 4ea included) until each service's real cost
+  is measured: every paid call logged before it is sent, timed-out
+  calls at their full likely cost, caching and thinking limits in
+  place. Gemini runs only when the lead opens the relay for one named
+  run with a cap.

@@ -1,0 +1,7 @@
+floor gate page v1 round 1: back; ours 4.33, floor median 7; cost USD 0.11596
+  falls short: type 5 < 7
+  falls short: layout 3 < 6
+  falls short: imagery 2 < 8
+  falls short: motion 5 < 7
+  falls short: clarity 1 < 8
+  falls short: overall 4.33 < 7

@@ -39,3 +39,29 @@ describe("the Gemini council member", () => {
     expect(s.seen).toHaveLength(0);
   });
 });
+
+describe("a gateway timeout", () => {
+  it("is asked again once, and the second answer is used", async () => {
+    let n = 0;
+    const s = scripted(() => (n += 1) === 1 ? json(524, {}) : reply);
+    const m = marketingGeminiCouncilMember({ id: "gemini", http: s.http,
+      relay: RELAY, job: "INT-council" });
+    const a = await m.ask(ask());
+    expect(a.text).toBe('{"ok":true}');
+    expect(s.seen).toHaveLength(2);
+  });
+  it("is not asked a third time", async () => {
+    const s = scripted(() => json(524, {}));
+    const m = marketingGeminiCouncilMember({ id: "gemini", http: s.http,
+      relay: RELAY, job: "INT-council" });
+    await expect(m.ask(ask())).rejects.toThrow(/524/);
+    expect(s.seen).toHaveLength(2);
+  });
+  it("is not asked again for a refused key", async () => {
+    const s = scripted(() => json(401, {}));
+    const m = marketingGeminiCouncilMember({ id: "gemini", http: s.http,
+      relay: RELAY, job: "INT-council" });
+    await expect(m.ask(ask())).rejects.toThrow();
+    expect(s.seen).toHaveLength(1);
+  });
+});

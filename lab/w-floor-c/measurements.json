@@ -1,0 +1,682 @@
+{
+ "rudysbarbershop_com": {
+  "status": 200,
+  "desktop": {
+   "loadMs": 2381,
+   "dcl": 1418,
+   "lcp": 1356,
+   "cls": 0.326,
+   "bytes": 9605315,
+   "requests": 259
+  },
+  "phone": {
+   "lcp": 960,
+   "cls": 0,
+   "bytes": 9797165,
+   "overflowX": 0
+  }
+ },
+ "toniguy_com": {
+  "status": 200,
+  "desktop": {
+   "loadMs": 1515,
+   "dcl": 858,
+   "lcp": 616,
+   "cls": 0.015,
+   "bytes": 8767862,
+   "requests": 257
+  },
+  "phone": {
+   "lcp": 420,
+   "cls": 0,
+   "bytes": 12634039,
+   "overflowX": 0
+  }
+ },
+ "pallmallbarbers_com": {
+  "status": 200,
+  "desktop": {
+   "loadMs": 2597,
+   "dcl": 1724,
+   "lcp": 1424,
+   "cls": 0,
+   "bytes": 5337907,
+   "requests": 145
+  },
+  "phone": {
+   "lcp": 488,
+   "cls": 0,
+   "bytes": 2262732,
+   "overflowX": 0
+  }
+ },
+ "hershesons_com": {
+  "status": 200,
+  "desktop": {
+   "loadMs": 4144,
+   "dcl": 1446,
+   "lcp": 2928,
+   "cls": 0,
+   "bytes": 29458203,
+   "requests": 355
+  },
+  "phone": {
+   "lcp": 2560,
+   "cls": 0.074,
+   "bytes": 31374205,
+   "overflowX": 0
+  }
+ },
+ "blindbarber_com": {
+  "status": 200,
+  "desktop": {
+   "loadMs": 3680,
+   "dcl": 1905,
+   "lcp": 1312,
+   "cls": 0.003,
+   "bytes": 23692583,
+   "requests": 422
+  },
+  "phone": {
+   "lcp": 776,
+   "cls": 0.032,
+   "bytes": 24237178,
+   "overflowX": 0
+  }
+ },
+ "ayasalon_com": {
+  "status": 200,
+  "desktop": {
+   "loadMs": 1841,
+   "dcl": 1680,
+   "lcp": 1808,
+   "cls": 0.002,
+   "bytes": 16477836,
+   "requests": 62
+  },
+  "phone": {
+   "lcp": 816,
+   "cls": 0,
+   "bytes": 15554289,
+   "overflowX": 0
+  }
+ },
+ "tipsandtoes_com": {
+  "status": 200,
+  "desktop": {
+   "loadMs": 2953,
+   "dcl": 1490,
+   "lcp": 1812,
+   "cls": 0,
+   "bytes": 9942357,
+   "requests": 188
+  },
+  "phone": {
+   "lcp": 1412,
+   "cls": 0.006,
+   "bytes": 9964866,
+   "overflowX": 0
+  }
+ },
+ "lewagon_com": {
+  "status": 200,
+  "desktop": {
+   "loadMs": 1697,
+   "dcl": 386,
+   "lcp": 384,
+   "cls": 0.76,
+   "bytes": 1656407,
+   "requests": 82
+  },
+  "phone": {
+   "lcp": 300,
+   "cls": 0.333,
+   "bytes": 1975049,
+   "overflowX": 0
+  }
+ },
+ "hyperisland_com": {
+  "status": 200,
+  "desktop": {
+   "loadMs": 3480,
+   "dcl": 1482,
+   "lcp": 1280,
+   "cls": 0.034,
+   "bytes": 10079162,
+   "requests": 189
+  },
+  "phone": {
+   "lcp": 1340,
+   "cls": 0,
+   "bytes": 19002430,
+   "overflowX": 0
+  }
+ },
+ "minerva_edu": {
+  "status": 200,
+  "desktop": {
+   "loadMs": 3966,
+   "dcl": 1249,
+   "lcp": 652,
+   "cls": 0.001,
+   "bytes": 13982697,
+   "requests": 216
+  },
+  "phone": {
+   "lcp": 684,
+   "cls": 0,
+   "bytes": 13961947,
+   "overflowX": 0
+  }
+ },
+ "gemseducation_com": {
+  "status": 200,
+  "desktop": {
+   "loadMs": 7821,
+   "dcl": 2227,
+   "lcp": 2516,
+   "cls": 0.076,
+   "bytes": 14277161,
+   "requests": 452
+  },
+  "phone": {
+   "lcp": 2432,
+   "cls": 0.113,
+   "bytes": 14193756,
+   "overflowX": 0
+  }
+ },
+ "nyuad_nyu_edu": {
+  "status": 200,
+  "desktop": {
+   "loadMs": 2341,
+   "dcl": 1292,
+   "lcp": 1120,
+   "cls": 0.005,
+   "bytes": 7578290,
+   "requests": 97
+  },
+  "phone": {
+   "lcp": 780,
+   "cls": 0,
+   "bytes": 7236396,
+   "overflowX": 0
+  }
+ },
+ "originaltravel_co_uk": {
+  "status": 200,
+  "desktop": {
+   "loadMs": 3931,
+   "dcl": 1809,
+   "lcp": 8612,
+   "cls": 0.003,
+   "bytes": 41827107,
+   "requests": 200
+  },
+  "phone": {
+   "lcp": 7772,
+   "cls": 0,
+   "bytes": 41186374,
+   "overflowX": 0
+  }
+ },
+ "exodus_co_uk": {
+  "status": 200,
+  "desktop": {
+   "loadMs": 2888,
+   "dcl": 1034,
+   "lcp": 764,
+   "cls": 0.12,
+   "bytes": 7967183,
+   "requests": 250
+  },
+  "phone": {
+   "lcp": 544,
+   "cls": 0,
+   "bytes": 7900228,
+   "overflowX": 0
+  }
+ },
+ "abercrombiekent_com": {
+  "status": 200,
+  "desktop": {
+   "loadMs": 1242,
+   "dcl": 1236,
+   "lcp": 704,
+   "cls": 0.005,
+   "bytes": 25149130,
+   "requests": 236
+  },
+  "phone": {
+   "lcp": 604,
+   "cls": 0.064,
+   "bytes": 30250665,
+   "overflowX": 0
+  }
+ },
+ "platinum-heritage_com": {
+  "status": 200,
+  "desktop": {
+   "loadMs": 3064,
+   "dcl": 1342,
+   "lcp": 1844,
+   "cls": 0.241,
+   "bytes": 1870469,
+   "requests": 41
+  },
+  "phone": {
+   "lcp": 1584,
+   "cls": 0,
+   "bytes": 1878313,
+   "overflowX": 0
+  }
+ },
+ "intrepidtravel_com": {
+  "status": 200,
+  "desktop": {
+   "loadMs": 1160,
+   "dcl": 819,
+   "lcp": 1000,
+   "cls": 0,
+   "bytes": 21291483,
+   "requests": 325
+  },
+  "phone": {
+   "lcp": 856,
+   "cls": 0.003,
+   "bytes": 19968601,
+   "overflowX": 0
+  }
+ },
+ "visitdubai_com": {
+  "status": 200,
+  "desktop": {
+   "loadMs": 1442,
+   "dcl": 1133,
+   "lcp": 948,
+   "cls": 0.57,
+   "bytes": 4094769,
+   "requests": 151
+  },
+  "phone": {
+   "lcp": 600,
+   "cls": 1.416,
+   "bytes": 4812739,
+   "overflowX": 0
+  }
+ },
+ "fantasticservices_com": {
+  "status": 200,
+  "desktop": {
+   "loadMs": 2565,
+   "dcl": 2141,
+   "lcp": 2404,
+   "cls": 0.075,
+   "bytes": 2654839,
+   "requests": 72
+  },
+  "phone": {
+   "lcp": 980,
+   "cls": 0.011,
+   "bytes": 1990883,
+   "overflowX": 0
+  }
+ },
+ "servicemarket_com": {
+  "status": 200,
+  "desktop": {
+   "loadMs": 1329,
+   "dcl": 749,
+   "lcp": 900,
+   "cls": 0,
+   "bytes": 2146431,
+   "requests": 236
+  },
+  "phone": {
+   "lcp": 668,
+   "cls": 0,
+   "bytes": 2374626,
+   "overflowX": 0
+  }
+ },
+ "justlife_com": {
+  "status": 200,
+  "desktop": {
+   "loadMs": 1347,
+   "dcl": 1073,
+   "lcp": 912,
+   "cls": 0.009,
+   "bytes": 912971,
+   "requests": 120
+  },
+  "phone": {
+   "lcp": 352,
+   "cls": 0,
+   "bytes": 925369,
+   "overflowX": 0
+  }
+ },
+ "orkin_com": {
+  "status": 200,
+  "desktop": {
+   "loadMs": 1116,
+   "dcl": 1110,
+   "lcp": 676,
+   "cls": 0.138,
+   "bytes": 9073523,
+   "requests": 325
+  },
+  "phone": {
+   "lcp": 436,
+   "cls": 0,
+   "bytes": 8057782,
+   "overflowX": 0
+  }
+ },
+ "bellhop_com": {
+  "status": 200,
+  "desktop": {
+   "loadMs": 1658,
+   "dcl": 1641,
+   "lcp": 2356,
+   "cls": 0.022,
+   "bytes": 875720,
+   "requests": 86
+  },
+  "phone": {
+   "lcp": 1896,
+   "cls": 0.055,
+   "bytes": 986700,
+   "overflowX": 0
+  }
+ },
+ "equinox_com": {
+  "status": 200,
+  "desktop": {
+   "loadMs": 3099,
+   "dcl": 1434,
+   "lcp": 736,
+   "cls": 0.013,
+   "bytes": 5137110,
+   "requests": 232
+  },
+  "phone": {
+   "lcp": 600,
+   "cls": 0.144,
+   "bytes": 4243321,
+   "overflowX": 0
+  }
+ },
+ "barrys_com": {
+  "status": 200,
+  "desktop": {
+   "loadMs": 1986,
+   "dcl": 844,
+   "lcp": 964,
+   "cls": 0.096,
+   "bytes": 11709482,
+   "requests": 103
+  },
+  "phone": {
+   "lcp": 5540,
+   "cls": 0.249,
+   "bytes": 6794676,
+   "overflowX": 0
+  }
+ },
+ "remedyplace_com": {
+  "status": 200,
+  "desktop": {
+   "loadMs": 1450,
+   "dcl": 558,
+   "lcp": 724,
+   "cls": 0.001,
+   "bytes": 1937429,
+   "requests": 66
+  },
+  "phone": {
+   "lcp": 492,
+   "cls": 0,
+   "bytes": 1937429,
+   "overflowX": 0
+  }
+ },
+ "thirdspace_london": {
+  "status": 200,
+  "desktop": {
+   "loadMs": 2673,
+   "dcl": 1594,
+   "lcp": 2440,
+   "cls": 0.013,
+   "bytes": 2573440,
+   "requests": 100
+  },
+  "phone": {
+   "lcp": 2168,
+   "cls": 0,
+   "bytes": 4157330,
+   "overflowX": 0
+  }
+ },
+ "lucidmotors_com": {
+  "status": 200,
+  "desktop": {
+   "loadMs": 3683,
+   "dcl": 756,
+   "lcp": 980,
+   "cls": 0.01,
+   "bytes": 9919750,
+   "requests": 222
+  },
+  "phone": {
+   "lcp": 836,
+   "cls": 0.072,
+   "bytes": 9016112,
+   "overflowX": 0
+  }
+ },
+ "rivian_com": {
+  "status": 200,
+  "desktop": {
+   "loadMs": 1139,
+   "dcl": 548,
+   "lcp": 696,
+   "cls": 0,
+   "bytes": 10681678,
+   "requests": 476
+  },
+  "phone": {
+   "lcp": 432,
+   "cls": 0.023,
+   "bytes": 3533886,
+   "overflowX": 0
+  }
+ },
+ "lotuscars_com": {
+  "status": 200,
+  "desktop": {
+   "loadMs": 2448,
+   "dcl": 1026,
+   "lcp": 1004,
+   "cls": 0.178,
+   "bytes": 6573303,
+   "requests": 156
+  },
+  "phone": {
+   "lcp": 724,
+   "cls": 0.078,
+   "bytes": 4318510,
+   "overflowX": 0
+  }
+ },
+ "polestar_com": {
+  "status": 200,
+  "desktop": {
+   "loadMs": 2061,
+   "dcl": 550,
+   "lcp": 752,
+   "cls": 0.001,
+   "bytes": 5987243,
+   "requests": 88
+  },
+  "phone": {
+   "lcp": 556,
+   "cls": 0,
+   "bytes": 17453414,
+   "overflowX": 0
+  }
+ },
+ "carswitch_com": {
+  "status": 200,
+  "desktop": {
+   "loadMs": 3044,
+   "dcl": 3039,
+   "lcp": 3060,
+   "cls": 0,
+   "bytes": 10507135,
+   "requests": 197
+  },
+  "phone": {
+   "lcp": 1612,
+   "cls": 0,
+   "bytes": 10353889,
+   "overflowX": 0
+  }
+ },
+ "turo_com": {
+  "status": 200,
+  "desktop": {
+   "loadMs": 1687,
+   "dcl": 790,
+   "lcp": 600,
+   "cls": 0.027,
+   "bytes": 1923365,
+   "requests": 280
+  },
+  "phone": {
+   "lcp": 404,
+   "cls": 0.076,
+   "bytes": 3180475,
+   "overflowX": 0
+  }
+ },
+ "1hotels_com": {
+  "status": 200,
+  "desktop": {
+   "loadMs": 3062,
+   "dcl": 2417,
+   "lcp": 2456,
+   "cls": 0.012,
+   "bytes": 23274977,
+   "requests": 292
+  },
+  "phone": {
+   "lcp": 2144,
+   "cls": 0.038,
+   "bytes": 17761228,
+   "overflowX": 0
+  }
+ },
+ "aman_com": {
+  "status": 200,
+  "desktop": {
+   "loadMs": 1137,
+   "dcl": 475,
+   "lcp": 4872,
+   "cls": 0.09,
+   "bytes": 19488875,
+   "requests": 109
+  },
+  "phone": {
+   "lcp": 1552,
+   "cls": 0.135,
+   "bytes": 19813356,
+   "overflowX": 0
+  }
+ },
+ "rosewoodhotels_com": {
+  "status": 200,
+  "desktop": {
+   "loadMs": 3122,
+   "dcl": 1162,
+   "lcp": 2756,
+   "cls": 0.16,
+   "bytes": 384985913,
+   "requests": 122
+  },
+  "phone": {
+   "lcp": 2376,
+   "cls": 0.455,
+   "bytes": 361221083,
+   "overflowX": 0
+  }
+ },
+ "jumeirah_com": {
+  "status": 200,
+  "desktop": {
+   "loadMs": 1748,
+   "dcl": 895,
+   "lcp": 1004,
+   "cls": 0.004,
+   "bytes": 44542837,
+   "requests": 192
+  },
+  "phone": {
+   "lcp": 612,
+   "cls": 0.004,
+   "bytes": 43810387,
+   "overflowX": 0
+  }
+ },
+ "editionhotels_com": {
+  "status": 200,
+  "desktop": {
+   "loadMs": 2548,
+   "dcl": 1787,
+   "lcp": 2536,
+   "cls": 0,
+   "bytes": 28134807,
+   "requests": 317
+  },
+  "phone": {
+   "lcp": 1184,
+   "cls": 0,
+   "bytes": 28240670,
+   "overflowX": 0
+  }
+ },
+ "standardhotels_com": {
+  "status": 200,
+  "desktop": {
+   "loadMs": 1260,
+   "dcl": 978,
+   "lcp": 796,
+   "cls": 0.032,
+   "bytes": 6757957,
+   "requests": 56
+  },
+  "phone": {
+   "lcp": 1104,
+   "cls": 0.017,
+   "bytes": 6577786,
+   "overflowX": 0
+  }
+ },
+ "thedrakehotel_ca": {
+  "status": 200,
+  "desktop": {
+   "loadMs": 3056,
+   "dcl": 1808,
+   "lcp": 8472,
+   "cls": 0.007,
+   "bytes": 13543081,
+   "requests": 109
+  },
+  "phone": {
+   "lcp": 1320,
+   "cls": 0,
+   "bytes": 13624978,
+   "overflowX": 0
+  }
+ }
+}

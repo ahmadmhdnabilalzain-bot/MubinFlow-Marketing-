@@ -26,10 +26,23 @@ test('the Opus set is exactly the named agents (4hg, 4lf)', () => {
 // LEDGER 4ly: the creative director checks pictures and pages, so it
 // runs on Google's strongest model; every role names a model the
 // runner has a session for (claude-* or gemini-*).
-test('the creative director runs on gemini-4-carbon (4ly)', () => {
-  assert.equal(models['creative-director'], 'gemini-4-carbon');
+test('the creative director runs on gemini-4-neon (4ly, 4mk)', () => {
+  assert.equal(models['creative-director'], 'gemini-4-neon');
   const file = fs.readFileSync('agents/creative-director/agent.md', 'utf8');
-  assert.match(file, /^model: gemini-4-carbon$/m);
+  assert.match(file, /^model: gemini-4-neon$/m);
+});
+
+// LEDGER 4mk: org/runtime.json is the one place the Gemini seat is
+// set; every seat's constant must equal it.
+test('every Gemini seat uses the model of org/runtime.json (4mk)', async () => {
+  const want = models['creative-director'];
+  const src = fs.readFileSync(
+    'packages/media-gen/src/gemini-review.ts', 'utf8');
+  assert.equal(/GEMINI_REVIEW_MODEL = "([^"]+)"/.exec(src)?.[1], want);
+  const { MODEL } = await import('./lib/concept-bench.mjs');
+  assert.equal(MODEL, want);
+  const agent = fs.readFileSync('agents/creative-director/agent.md', 'utf8');
+  assert.match(agent, new RegExp(`^model: ${want}$`, 'm'));
 });
 
 test('only the creative director runs a Gemini model (4ly)', () => {

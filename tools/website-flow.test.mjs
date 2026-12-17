@@ -13,13 +13,14 @@ import {
   conceptFingerprint, pickProblems,
 } from './lib/step-loop.mjs';
 import { refusals as flowRefusals } from './visual-flow.mjs';
+import { passRow } from './lib/floor-testkit.mjs';
 
 // The gates of LEDGER 4kh, 4jz, 4kc hold in these orders and records, so
 // each test shows the rule it is about (the gates have their own tests).
 const GATED = { orderVersion: 1, businessRead: { file: 'b.md', version: 1,
   writtenBy: 'strategist', signedBy: 'creative-director' } };
 const refusals = (order, rec, ...rest) => flowRefusals({ ...GATED, ...order },
-  { orderFileVersion: 1, reviewFile: 'lab/gaps/U03/review.md', ...rec },
+  { orderFileVersion: 1, reviewFile: 'lab/lead-neon/review.md', ...rec },
   ...rest);
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -261,7 +262,7 @@ test('the flow tool refuses a step out of sequence', () => {
     + 'every later step builds']);
   const sign = { ...DONE, artifact: 'website-concept-pictures' };
   const doc = { body: { concepts: concepts(5), ...body() } };
-  const ok = { signed: FULL };
+  const ok = { signed: FULL, floor: [passRow('pictures', 'c0')] };
   assert.deepEqual(refusals(ok, sign, doc, ['website-concept'],
     'generation-specialist'), []);
   const four = { body: { concepts: concepts(4), ...body() } };

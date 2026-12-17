@@ -1,0 +1,602 @@
+{
+ "job": "C-0001-J001",
+ "status": "refused",
+ "refusedWhy": "the backed drafts cannot make five that are totally different",
+ "coreHash": "4c865be850bc8a052517703fc1847d83c9f94d051c15c98ac6ff66fc83dbcb2c",
+ "seats": [
+  {
+   "id": "gemini-creative-director",
+   "vendor": "google",
+   "model": "gemini-4-carbon",
+   "ms": 137475,
+   "costUsd": 0.39158,
+   "core": {
+    "hash": "4c865be850bc8a052517703fc1847d83c9f94d051c15c98ac6ff66fc83dbcb2c",
+    "readsPacks": false,
+    "filesRead": []
+   },
+   "cited": [
+    "L1",
+    "L2",
+    "D3",
+    "D4",
+    "S7",
+    "C3",
+    "C6",
+    "T1",
+    "G10",
+    "G18",
+    "G43",
+    "G51",
+    "L3",
+    "L4",
+    "D5",
+    "S2",
+    "C4",
+    "C7",
+    "T5",
+    "G1",
+    "G2",
+    "G21",
+    "G22",
+    "G48"
+   ],
+   "failures": []
+  },
+  {
+   "id": "claude-sonnet",
+   "vendor": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "ms": 51691,
+   "costUsd": 0.292534,
+   "core": {
+    "hash": "4c865be850bc8a052517703fc1847d83c9f94d051c15c98ac6ff66fc83dbcb2c",
+    "readsPacks": true,
+    "filesRead": [
+     "website-guide/anti-patterns-2.md",
+     "website-guide/anti-patterns.md",
+     "website-guide/minimum-bar.md"
+    ]
+   },
+   "cited": [
+    "L2",
+    "L3",
+    "L4",
+    "C6",
+    "C7",
+    "S7",
+    "G43",
+    "G44",
+    "G45",
+    "G51",
+    "G52",
+    "L7",
+    "C2",
+    "C3",
+    "C4",
+    "T4"
+   ],
+   "failures": []
+  },
+  {
+   "id": "claude-sonnet-web",
+   "vendor": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "ms": 38330,
+   "costUsd": 0.222333,
+   "core": {
+    "hash": "4c865be850bc8a052517703fc1847d83c9f94d051c15c98ac6ff66fc83dbcb2c",
+    "readsPacks": true,
+    "filesRead": [
+     "website-guide/anti-patterns-2.md",
+     "website-guide/anti-patterns.md",
+     "website-guide/minimum-bar.md"
+    ]
+   },
+   "cited": [
+    "L2",
+    "L3",
+    "L7",
+    "C3",
+    "C6",
+    "C7",
+    "S7",
+    "G52",
+    "D4",
+    "L1",
+    "L5",
+    "I1",
+    "I5",
+    "M5"
+   ],
+   "failures": []
+  }
+ ],
+ "notes": [
+  {
+   "member": "gemini-creative-director",
+   "sector": "Pain makes buyers impatient. Dubai desk workers, runners and families caring for an older parent want immediate calm, named therapists they can see, plain facts on assessments and memberships, and fast phone booking in natural Arabic or English—never stock smiles.",
+   "attractive": "Trade sterile clinic clichés for an architectural sanctuary in warm courtyard linen and deep palm green. A sunlit 3D sculpture of human joint motion responds to scroll beside uniformly graded Jumeirah and Dubai Hills photography and bold bilingual editorial type.",
+   "extraValue": "A live bilingual preview of the written home plan every visit includes, a tactile body-zone selector matching visitors to one of the 14 therapists across Jumeirah and Dubai Hills, and a direct assessment and dual-clinic membership request replacing slow WhatsApp tag."
+  },
+  {
+   "member": "claude-sonnet",
+   "sector": "Dubai physiotherapy buyers are anxious and short of time. They want to see who treats them, what a first visit costs and involves, and to book at once, on a phone, in English or Arabic. Trust comes from named therapists and real specifics (C3, C4).",
+   "attractive": "A calm first screen showing the real clinic photography, one headline and one clear booking action (L2, minimum-bar 1-2). Warm 1F6F5C and F4EFE6, with no pure white or black (S7). A true right-to-left Arabic site (C6), fast on a phone.",
+   "extraValue": "A named-therapist return-to-sport plan the visitor can preview. A bilingual sample home plan to download. A membership explainer covering both clinics. A one-tap WhatsApp booking path. Plain-language pages for families with an older parent. Smart software only; no AI wording."
+  },
+  {
+   "member": "claude-sonnet-web",
+   "sector": "Dubai physiotherapy buyers are anxious and short of time: desk workers with back and neck pain, runners and gym-goers, families choosing for an older parent. They want named, expert therapists, clear first-visit steps, both clinics, booking in a few taps, and English and Arabic.",
+   "attractive": "A calm first screen with a real clinic photograph and one action: book an assessment. Warm sage and cream, a real Arabic face, designed right to left. A scrub-through return-to-sport plan, fast on phones, no pills or card grids (L1, D3, D4, C7).",
+   "extraValue": "A bilingual sample home plan to preview; a simple 'who is this for' path for desk workers, runners and parents; membership shown across both clinics; WhatsApp booking kept; reminders and a small guide for older parents. No invented proof or results (C3)."
+  }
+ ],
+ "drafts": [
+  {
+   "headline": "Bodies under Dubai pressure.",
+   "message": "Care built for ten-hour desks, dawn runs, and an older parent's steady walk across Dubai.",
+   "leadBelief": "Pain feels personal before it feels clinical; buyers commit when they see their own daily strain answered first.",
+   "centralIdea": "Three real Dubai lives—the desk spine, the runner's knee, the parent's balance—drive a continuous 3D anatomical travertine sculpture that pairs each strain with named bilingual care and a written home plan.",
+   "layout": [
+    "Posture Stage",
+    "Three Lives Scrub",
+    "Sample Home Plan",
+    "Fourteen Therapists",
+    "Dual-Clinic Membership",
+    "First Assessment Booking"
+   ],
+   "palette": [
+    "F4EFE6",
+    "1F6F5C",
+    "141C1A",
+    "DCE3DD",
+    "8F6B4A",
+    "2B423B"
+   ],
+   "lookAndFeel": "Warm courtyard linen F4EFE6 and deep palm green 1F6F5C meet tinted slate charcoal 141C1A, never pure black or white. Sunlit travertine grain, warm afternoon shadows, and regraded clinic photography create a quiet architectural sanctuary rather than a sterile hospital page.",
+   "type": {
+    "families": "Fraunces & Plus Jakarta Sans for English; Amiri & IBM Plex Sans Arabic for right-to-left Arabic",
+    "scale": "Display clamp(3.5rem, 8.5vw, 9rem) tight -0.04em tracking, body 1.125rem, tabular figures, 12px labels"
+   },
+   "heroTreatment": "Asymmetric editorial split over a full-bleed WebGL linen canvas: a lit 3D travertine-and-glass spine ribbon arcs beside regraded Jumeirah clinic photography. One four-word display headline, one plain line for desk workers, runners and families, and one sculpted sharp-cornered Book First Assessment action.",
+   "suite": {
+    "live": [
+     "Assessment visits",
+     "Back and neck care",
+     "Sports injury recovery",
+     "Paid monthly mobility membership"
+    ],
+    "coming": [],
+    "how": "Presented not as cards, but as a three-chapter spatial scroll linking each buyer group to its service: back and neck care for desk residents, sports injury recovery for runners, mobility membership across both clinics, and assessment visits."
+   },
+   "productAndWork": "Visitors scrub an open bilingual sample written home plan (clearly marked as an example), inspect real regraded Jumeirah and Dubai Hills treatment room photography, and read how named therapists map a step-by-step return to sport or daily walking.",
+   "motion": "Lenis and Theatre.js scrub the 3D joint sculpture through sitting, running and walking arcs using GPU transforms only. Masked line reveals introduce English and word-whole Arabic type; reduced motion locks a lit sculptural still with zero auto-movement.",
+   "statement": "S3",
+   "shows": "none",
+   "screenIds": [],
+   "sampleLabelled": true,
+   "pagePicturePrompt": "Editorial Dubai physiotherapy site in warm linen F4EFE6 and palm green 1F6F5C, sunlit 3D travertine spine sculpture, real clinic rooms, bold bilingual type.",
+   "logo": "palm-courtyard-logo.svg",
+   "cites": [
+    "L1",
+    "L2",
+    "D3",
+    "D4",
+    "S7",
+    "C3",
+    "C6",
+    "T1",
+    "G10",
+    "G18",
+    "G43",
+    "G51"
+   ],
+   "id": "gemini-creative-director-1",
+   "drafter": "gemini-creative-director"
+  },
+  {
+   "headline": "Fourteen therapists, two courtyards.",
+   "message": "Jumeirah and Dubai Hills clinics united under one bilingual team and one shared mobility membership.",
+   "leadBelief": "Anxious patients avoid faceless clinics; seeing real rooms, two Dubai addresses, and fourteen bilingual clinicians earns immediate bookings.",
+   "centralIdea": "An architectural walkthrough of Jumeirah and Dubai Hills: a live 3D courtyard louvre casts shifting Dubai daylight across real clinic photography, fourteen named English and Arabic therapists, and one shared membership.",
+   "layout": [
+    "Courtyard Light Hero",
+    "Jumeirah & Dubai Hills Rooms",
+    "Fourteen Named Clinicians",
+    "Return-to-Sport Ledger",
+    "Dual-Clinic Membership",
+    "Direct Assessment Desk"
+   ],
+   "palette": [
+    "151F1D",
+    "F4EFE6",
+    "1F6F5C",
+    "E6DFD3",
+    "A67C52",
+    "2E5248"
+   ],
+   "lookAndFeel": "Deep shaded courtyard slate 151F1D opens into warm limestone linen F4EFE6 with palm green 1F6F5C reserved strictly for primary booking actions. Every real clinic photograph is unified under one warm directional morning grade with delicate hairline borders and zero glass blobs or rounded SaaS cards.",
+   "type": {
+    "families": "Instrument Serif & Geist Sans for English; Readex Pro & Noto Naskh Arabic for right-to-left Arabic",
+    "scale": "Edge-to-edge display clamp(3.5rem, 9vw, 9.5rem) at 0.94 line-height, 1.125rem body, 12px chapter rails"
+   },
+   "heroTreatment": "Full-bleed live Three.js architectural mashrabiya and palm-courtyard light simulation framing an authentic treatment-room photograph. Massive serif display type spans the frame above a crisp subline naming Jumeirah, Dubai Hills and 14 bilingual therapists, anchored by one tactile Book Assessment trigger.",
+   "suite": {
+    "live": [
+     "Assessment visits",
+     "Sports injury recovery",
+     "Back and neck care",
+     "Paid monthly mobility membership"
+    ],
+    "coming": [],
+    "how": "Laid out as an editorial architectural index: full-bleed assessment visits lead into an asymmetric return-to-sport and back-and-neck ledger, culminating in a split-courtyard comparison where one monthly mobility membership unlocks both Dubai clinics."
+   },
+   "productAndWork": "Real Jumeirah and Dubai Hills room photography pairs with an interactive roster of the 14 English and Arabic therapists and an example bilingual written home plan marked as sample, replacing vague service lists with concrete first-visit deliverables.",
+   "motion": "CSS scroll-driven animations and Motion scrub daylight across the 3D courtyard slats as visitors travel from Jumeirah to Dubai Hills. Tactile spring depth marks every button press; prefers-reduced-motion serves a crisp sunlit poster frame immediately.",
+   "statement": "S1",
+   "shows": "none",
+   "screenIds": [],
+   "sampleLabelled": true,
+   "pagePicturePrompt": "Architectural Dubai clinic webpage in slate 151F1D, linen F4EFE6 and palm 1F6F5C, 3D sunlit courtyard slats over real treatment rooms and large serif type.",
+   "logo": "palm-courtyard-logo.svg",
+   "cites": [
+    "L3",
+    "L4",
+    "D5",
+    "S2",
+    "C4",
+    "C7",
+    "T5",
+    "G1",
+    "G2",
+    "G21",
+    "G22",
+    "G48"
+   ],
+   "id": "gemini-creative-director-2",
+   "drafter": "gemini-creative-director"
+  },
+  {
+   "headline": "Calm, in two languages",
+   "message": "Named therapists, both clinics and a written home plan in English and Arabic.",
+   "leadBelief": "People recover better when the plan is calm, clear and written in the language they think in.",
+   "centralIdea": "One walk through the courtyard: scrolling moves from Jumeirah to Dubai Hills, and a language switch turns the whole page right to left in front of you.",
+   "layout": [
+    "Hero courtyard photo with one booking action",
+    "Language flip, English to Arabic",
+    "Jumeirah rooms",
+    "Dubai Hills rooms",
+    "Named therapists by body zone",
+    "Return-to-sport plan scrub",
+    "One membership, both clinics",
+    "Home plan in two languages",
+    "First assessment steps",
+    "Book by form or WhatsApp",
+    "Footer with legal pages"
+   ],
+   "palette": [
+    "1F6F5C",
+    "F4EFE6",
+    "17413A",
+    "E3D9C6",
+    "8FB3A5",
+    "2B2A26"
+   ],
+   "lookAndFeel": "Warm linen ground with grain and one soft window light. Real clinic photography in one grade of green shade and sand highlight. No cards, pills or boxes. Calm, expert and modern.",
+   "type": {
+    "families": "Fraunces for headlines with an italic touch; Inter for body; Noto Naskh Arabic and Cairo for Arabic",
+    "scale": "Headline at least 4x body; Arabic at matching size and weight"
+   },
+   "heroTreatment": "Full-bleed real clinic photo, graded to the palette. One headline, one line, one large booking action. Text sits in the first paint; the photo loads with a poster.",
+   "suite": {
+    "live": [
+     "Assessment visits",
+     "Sports injury recovery",
+     "Back and neck care",
+     "Monthly mobility membership"
+    ],
+    "coming": [],
+    "how": "Each service is one scene of the walk, with one real photo and one plain line. The membership is the closing scene across both clinics."
+   },
+   "productAndWork": "Clinic photography is the proof: real rooms and the named therapists, with no invented results. The sample home plan is a labelled example, shown in English and Arabic.",
+   "motion": "Scroll moves a slow camera through the photographed rooms. The language switch mirrors the layout with a staged transition. Reduced motion keeps the still photos. Lenis on this page only.",
+   "statement": "S5",
+   "shows": "none",
+   "screenIds": [],
+   "sampleLabelled": false,
+   "pagePicturePrompt": "Full landing page, tall composite: a sunlit Dubai physiotherapy courtyard photograph graded sage green and linen, serif headline over it, a large green booking action, below it a split English and Arabic spread, therapist portraits, a membership scene. Warm, calm, no cards, no pills.",
+   "logo": "palm-courtyard-logo.svg",
+   "cites": [
+    "L2",
+    "L3",
+    "L4",
+    "C6",
+    "C7",
+    "S7",
+    "G43",
+    "G44",
+    "G45",
+    "G51",
+    "G52"
+   ],
+   "id": "claude-sonnet-1",
+   "drafter": "claude-sonnet"
+  },
+  {
+   "headline": "Terms you can read",
+   "message": "Plain terms, written for Dubai, set out before you book.",
+   "leadBelief": "Trust starts with small print a patient can read in two minutes, in English or Arabic.",
+   "centralIdea": "The legal pages become part of the design: booking, cancellation and data terms in big, calm type, placed in the booking path instead of hidden in the footer.",
+   "layout": [
+    "Hero: terms turning in light over the clinic photo",
+    "What happens at a first visit",
+    "Booking and cancelling in plain words",
+    "Your data and your plan",
+    "One membership terms, both clinics",
+    "Named therapist and home plan",
+    "English and Arabic side by side",
+    "Book an assessment",
+    "Legal pages index",
+    "Footer"
+   ],
+   "palette": [
+    "1F6F5C",
+    "F4EFE6",
+    "0F3D33",
+    "D8CBB5",
+    "A9C4B8",
+    "332F2A"
+   ],
+   "lookAndFeel": "Paper and matt emboss feel: a warm off-white sheet, deep palm green ink, hairline rules. Large editorial type fills the canvas. Quiet and exact, with the clinic photography graded to match.",
+   "type": {
+    "families": "Source Serif 4 for headlines and terms; Source Sans 3 for body; Amiri and IBM Plex Sans Arabic for Arabic",
+    "scale": "Headline at least 4x body; terms set at generous body size, 55 to 75 characters per line"
+   },
+   "heroTreatment": "A lit 3D sheet of paper turns slowly beside a real clinic photo, switching from English to Arabic as the visitor scrolls. One headline, one line, one booking action. A poster stays under reduced motion.",
+   "suite": {
+    "live": [
+     "Assessment visits",
+     "Monthly mobility membership",
+     "Back and neck care",
+     "Sports injury recovery"
+    ],
+    "coming": [],
+    "how": "Each service gets a short term line beside it: what is included and what happens next. Membership terms sit next to the sign-up action."
+   },
+   "productAndWork": "The proof is the clinic's own words made readable, with real clinic photography and named therapists. The legal pages are drafted by us under UAE rules; no compliance or approval claim is made.",
+   "motion": "The 3D sheet follows scroll and pointer, with soft shadow and a clear light side. Terms lines reveal one at a time with a staged transition. Reduced motion shows the still sheet.",
+   "statement": "S7",
+   "shows": "none",
+   "screenIds": [],
+   "sampleLabelled": false,
+   "pagePicturePrompt": "Full landing page, tall composite: warm off-white paper ground, a lit 3D sheet beside a graded clinic photograph, large serif headline, long readable terms in English and mirrored Arabic, deep green booking action. Quiet, exact, no cards, no pills.",
+   "logo": "palm-courtyard-logo.svg",
+   "cites": [
+    "L2",
+    "L7",
+    "C2",
+    "C3",
+    "C4",
+    "C6",
+    "S7",
+    "T4",
+    "G43",
+    "G44",
+    "G45"
+   ],
+   "id": "claude-sonnet-2",
+   "drafter": "claude-sonnet"
+  },
+  {
+   "headline": "Start with one visit.",
+   "message": "Book a first assessment and leave with a written plan in English and Arabic.",
+   "leadBelief": "People in pain book when the first step is small, clear and named, not when they are shown twelve services.",
+   "centralIdea": "The page is one walk through a first visit: door, named therapist, assessment, written home plan. Each scroll step ends at a book button.",
+   "layout": [
+    "First visit hero",
+    "Book action bar",
+    "Walk in: Jumeirah or Dubai Hills",
+    "Meet your therapist",
+    "The assessment, step by step",
+    "Your written home plan",
+    "Who it helps",
+    "Membership after the visit",
+    "Both clinics and hours",
+    "Book or WhatsApp",
+    "Legal and footer"
+   ],
+   "palette": [
+    "1F6F5C",
+    "F4EFE6",
+    "20302B",
+    "A9C4B4",
+    "C98B6B",
+    "E3D9C6"
+   ],
+   "lookAndFeel": "Warm linen ground with film grain and soft window light from one side. Clinic photography is graded to one warm green-cream mood. Calm, large type, matt paper surfaces, no cards.",
+   "type": {
+    "families": "Fraunces serif for headlines, Inter for body, IBM Plex Sans Arabic for Arabic",
+    "scale": "Headline at least 4x body, serif italic on key words, Arabic at matching size and weight"
+   },
+   "heroTreatment": "Full-bleed clinic photograph, lit from the left. One four-word headline, one line, one large book button. Text is in the first paint; the image loads after.",
+   "suite": {
+    "live": [
+     "Assessment visits",
+     "Sports injury recovery",
+     "Back and neck care",
+     "Monthly mobility membership"
+    ],
+    "coming": [],
+    "how": "Shown as stops on the first-visit walk; the membership appears last as what follows the assessment."
+   },
+   "productAndWork": "No product screens exist, so the work shown is the clinic photography, named therapists and the written home plan as a labelled example page in both languages.",
+   "motion": "A scroll-pinned walk from the door to the plan, moved with transform and clip-path only. Reduced motion shows stills. Visible focus and pressed states.",
+   "statement": "S4",
+   "shows": "none",
+   "screenIds": [],
+   "sampleLabelled": true,
+   "pagePicturePrompt": "Tall landing page, warm linen F4EFE6 ground, palm green 1F6F5C accents. Full-bleed graded photo of a bright physiotherapy room with a therapist, big serif headline 'Start with one visit.', one large green book button, then a scroll path of photo, therapist portrait, plan sheet in English and Arabic. Soft side light, grain.",
+   "logo": "palm-courtyard-logo.svg",
+   "cites": [
+    "L2",
+    "L3",
+    "L7",
+    "C3",
+    "C6",
+    "C7",
+    "S7",
+    "G52",
+    "D4"
+   ],
+   "id": "claude-sonnet-web-1",
+   "drafter": "claude-sonnet-web"
+  },
+  {
+   "headline": "Four ways back.",
+   "message": "Assessment, sport recovery, back and neck care, and one membership for both clinics.",
+   "leadBelief": "Buyers choose faster when each service is one clear route back to movement, with a named therapist and a written plan.",
+   "centralIdea": "A rendered courtyard with four lit doorways, one per thing sold. Scroll moves the camera through each door into its own scene and ends at the membership.",
+   "layout": [
+    "Courtyard hero",
+    "Door one: assessment",
+    "Door two: sport recovery",
+    "Door three: back and neck",
+    "Door four: membership",
+    "One membership, two clinics",
+    "Named therapists",
+    "Home plan in two languages",
+    "Questions families ask",
+    "Book an assessment",
+    "Legal and footer"
+   ],
+   "palette": [
+    "1F6F5C",
+    "F4EFE6",
+    "20302B",
+    "7FA896",
+    "D9B99B",
+    "E8DFCF"
+   ],
+   "lookAndFeel": "A sunlit Blender courtyard with palm shadow, plaster and stone, one light source, soft shadows. Each door scene has its own graded photo. Matt and paper materials throughout.",
+   "type": {
+    "families": "Cormorant Garamond for headlines, Work Sans for body, Noto Naskh Arabic for Arabic",
+    "scale": "Headline at least 4x body, mono-style numerals for clinic hours, Arabic set right to left at equal weight"
+   },
+   "heroTreatment": "A lit 3D courtyard render with four doorways, headline over it, one book button. A still poster appears first and the 3D loads later; reduced motion keeps the poster.",
+   "suite": {
+    "live": [
+     "Assessment visits",
+     "Sports injury recovery",
+     "Back and neck care",
+     "Monthly mobility membership"
+    ],
+    "coming": [],
+    "how": "The four doors are the suite. Each opens a scene of different scale and structure, and the membership door spans both clinics."
+   },
+   "productAndWork": "No product screens exist. Work is shown by the courtyard render, kept clinic photography inside each door and named therapists. Any sample plan is marked as an example.",
+   "motion": "Camera glides door to door as the page scrolls, via transform and clip-path only. Reduced motion shows four stills. Phone gets a looped poster video with a pause control.",
+   "statement": "S2",
+   "shows": "none",
+   "screenIds": [],
+   "sampleLabelled": true,
+   "pagePicturePrompt": "Tall landing page led by a sunlit rendered courtyard with four doorways, palm shadows, plaster walls, linen and green palette. Headline 'Four ways back.' in serif. Below, door scenes with clinic photos, a two-clinic membership map, therapist portraits, a bilingual plan sheet, a large green book button.",
+   "logo": "palm-courtyard-logo.svg",
+   "cites": [
+    "L1",
+    "L2",
+    "L3",
+    "L5",
+    "I1",
+    "I5",
+    "S7",
+    "C7",
+    "G52",
+    "M5"
+   ],
+   "id": "claude-sonnet-web-2",
+   "drafter": "claude-sonnet-web"
+  }
+ ],
+ "dropped": [],
+ "reviews": [
+  {
+   "member": "gemini-creative-director",
+   "backs": [
+    "gemini-creative-director-1",
+    "gemini-creative-director-2",
+    "claude-sonnet-web-2",
+    "claude-sonnet-web-1",
+    "claude-sonnet-2",
+    "claude-sonnet-1"
+   ],
+   "comment": "D1 and D2 lead with exact suite naming and distinct WebGL centrepieces: D1 sculpts Dubai physical strain in travertine, while D2 casts shifting courtyard light across fourteen clinicians and two clinics. D5 adds a spatial four-doorway courtyard render, D4 lowers booking friction through a calm first-visit walk, and D3 makes plain bilingual terms tactile in 3D. D6 ranks sixth because it uses Lenis without 3D (M6) and sets sampleLabelled false despite showing an example plan."
+  },
+  {
+   "member": "claude-sonnet",
+   "backs": [
+    "gemini-creative-director-1",
+    "gemini-creative-director-2",
+    "claude-sonnet-web-2",
+    "claude-sonnet-2",
+    "claude-sonnet-1",
+    "claude-sonnet-web-1"
+   ],
+   "comment": "D1 leads: a lit 3D spine sculpture built on three real Dubai lives, bold, and it meets the canvas gate. D2 (courtyard light, two clinics) and D5 (four doors) are distinct, lit 3D, and keep reduced-motion stills. D3 makes plain terms the design. D6's language flip is an Arabic edge. D4 is clear but has no WebGL canvas, so it ranks last. Courtyard overlap between D2, D5 and D6 means keeping one or two at most."
+  },
+  {
+   "member": "claude-sonnet-web",
+   "backs": [
+    "gemini-creative-director-1",
+    "claude-sonnet-2",
+    "claude-sonnet-web-2",
+    "claude-sonnet-1",
+    "gemini-creative-director-2",
+    "claude-sonnet-web-1"
+   ],
+   "comment": "I ranked all six, since only six drafts were offered. D1 is the boldest and differs most: three Dubai lives drive one 3D sculpture. D3 turns legal terms into the design. D5 uses a four-door courtyard. D6 flips the whole page to right-to-left Arabic. D2 stresses the two clinics and fourteen therapists. D4 is clear but the plainest, and it overlaps D6 on its photo hero and written plan. I did not open the pack files, so none of this was checked against them."
+  }
+ ],
+ "picks": [],
+ "distinct": {
+  "judge": "gemini-creative-director",
+  "rounds": [
+   {
+    "picks": [
+     "gemini-creative-director-1",
+     "claude-sonnet-web-2",
+     "claude-sonnet-2",
+     "gemini-creative-director-2",
+     "claude-sonnet-1"
+    ],
+    "pairs": [
+     [
+      "claude-sonnet-web-2",
+      "gemini-creative-director-2"
+     ],
+     [
+      "claude-sonnet-web-2",
+      "claude-sonnet-1"
+     ],
+     [
+      "gemini-creative-director-2",
+      "claude-sonnet-1"
+     ]
+    ],
+    "why": "Concepts 2, 4 and 5 all rely on the same central architectural scene and scroll mechanic—walking the visitor through a clinic courtyard—varying only whether the courtyard tour moves through four lit service doorways (2), shifting mashrabiya daylight across the Jumeirah and Dubai Hills rooms (4), or a Jumeirah-to-Dubai-Hills room progression with a right-to-left language flip (5)."
+   }
+  ]
+ },
+ "elapsedMs": 137481,
+ "targetMs": 120000,
+ "limitMs": 300000,
+ "withinTarget": false,
+ "phaseMs": {
+  "brainstorm": 26571,
+  "draft": 55234,
+  "review": 20428,
+  "distinct": 35242,
+  "bench": 0
+ },
+ "costUsd": 0.906447
+}

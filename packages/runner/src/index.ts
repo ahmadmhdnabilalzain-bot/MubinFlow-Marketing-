@@ -16,12 +16,21 @@ export {
   marketingClaudeCouncilMember, type MarketingClaudeMemberConfig,
 } from "./council-member";
 export { marketingCheckCouncilSeats } from "./council-seats";
-export { marketingReadCouncilCore } from "./council-core";
 export {
-  INTAKE_CHAT_TOOLS, INTAKE_CHAT_TOOLSET, newStats, runnerIntakeAgent,
+  marketingReadCouncilCore, marketingReadCouncilFloor,
+} from "./council-core";
+export {
+  INTAKE_CHAT_TOOLS, INTAKE_CHAT_TOOLSET, marketingRunnerOne, newStats,
+  runnerIntakeAgent,
   runnerIntakeReviewer,
   type IntakeAgentsConfig, type IntakeAgentStats,
 } from "./intake-agents";
 export {
   marketingCouncilMembers, type MarketingCouncilSeatsConfig,
 } from "./council-members";
+export { runnerAdjustAgent } from "./adjust-agent";
+export {
+  runnerGuideChecker, runnerGuideDrafter,
+  type GuideDraftInput, type GuidePageText,
+} from "./guide-agents";
+export type { RunnerExtra } from "./intake-agents";

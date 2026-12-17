@@ -1,0 +1,142 @@
+{
+  "at": "2026-12-17T01:00:43.831Z",
+  "realApiBogusToken": {
+    "ok": false,
+    "reason": "Cloudflare answered 401: Invalid API Token"
+  },
+  "outcome": {
+    "ok": true,
+    "done": true,
+    "ref": "secret:site-host:BKbI8BPtel1_Et5h",
+    "grant": {
+      "id": "C-0007-J001-cloudflare",
+      "client": "palm-bakery",
+      "jobNumber": "C-0007-J001",
+      "domain": "palm-bakery.ae",
+      "provider": "Cloudflare",
+      "method": "scoped-token",
+      "scope": [
+        "records",
+        "hosting"
+      ],
+      "grantedAt": "2026-12-17T01:00:44.073Z",
+      "expiresAt": "2026-12-18T01:00:44.073Z",
+      "openEnded": false,
+      "revokedAt": "2026-12-17T01:00:44.073Z",
+      "by": {
+        "kind": "client",
+        "id": "palm-bakery"
+      }
+    },
+    "applied": [
+      {
+        "change": {
+          "kind": "record-set",
+          "name": "palm-bakery.ae",
+          "recordType": "A",
+          "value": "192.0.2.10"
+        },
+        "accepted": true,
+        "action": "updated"
+      },
+      {
+        "change": {
+          "kind": "record-set",
+          "name": "www.palm-bakery.ae",
+          "recordType": "CNAME",
+          "value": "site.host.example"
+        },
+        "accepted": true,
+        "action": "created"
+      }
+    ],
+    "madeBy": {
+      "kind": "agent",
+      "id": "web-developer",
+      "step": "dns-change",
+      "verb": "makes"
+    },
+    "check": {
+      "domain": "palm-bakery.ae",
+      "at": "2026-12-17T01:00:44.073Z",
+      "mode": "answers-only",
+      "https": true,
+      "pages": [
+        {
+          "path": "/",
+          "status": 200
+        }
+      ],
+      "dnsPointsAtHost": true,
+      "found": [
+        "192.0.2.10"
+      ],
+      "passed": true,
+      "problems": []
+    },
+    "problems": [
+      "Everything is right: palm-bakery.ae points at our host and the site answers over HTTPS."
+    ],
+    "clientAdvice": [
+      "Delete the token: open dash.cloudflare.com/profile/api-tokens (My Profile > API Tokens), open the three dot menu next to \"Website hosting (expires)\" and delete it. We keep no copy."
+    ]
+  },
+  "changeLog": [
+    {
+      "grant": "C-0007-J001-cloudflare",
+      "jobNumber": "C-0007-J001",
+      "seq": 1,
+      "at": "2026-12-17T01:00:44.073Z",
+      "kind": "record-set",
+      "scope": "records",
+      "recordType": "A",
+      "name": "palm-bakery.ae",
+      "value": "192.0.2.10",
+      "accepted": true
+    },
+    {
+      "grant": "C-0007-J001-cloudflare",
+      "jobNumber": "C-0007-J001",
+      "seq": 2,
+      "at": "2026-12-17T01:00:44.073Z",
+      "kind": "record-set",
+      "scope": "records",
+      "recordType": "CNAME",
+      "name": "www.palm-bakery.ae",
+      "value": "site.host.example",
+      "accepted": true
+    }
+  ],
+  "requestsSentToCloudflare": [
+    "GET /user/tokens/verify",
+    "GET /zones",
+    "GET /zones/z1/dns_records",
+    "PUT /zones/z1/dns_records/a1",
+    "GET /zones/z1/dns_records",
+    "POST /zones/z1/dns_records"
+  ],
+  "zoneAfter": [
+    {
+      "id": "m1",
+      "type": "MX",
+      "name": "palm-bakery.ae",
+      "content": "mx.mail.example"
+    },
+    {
+      "type": "A",
+      "name": "palm-bakery.ae",
+      "content": "192.0.2.10",
+      "ttl": 3600,
+      "proxied": false,
+      "id": "a1"
+    },
+    {
+      "type": "CNAME",
+      "name": "www.palm-bakery.ae",
+      "content": "site.host.example",
+      "ttl": 3600,
+      "proxied": false,
+      "id": "r100"
+    }
+  ]
+}

@@ -17,7 +17,10 @@
 //     with none, a linked logo order is recorded and the job waits)
 //   node tools/visual-flow.mjs council <order.json> [--run-dir d]
 //     [--members <module, for a trial>] [--job-number C-NNNN-JNNN]
-//     [--screens file] [--out run.json]
+//     [--screens file] [--old-copy file,...] [--out run.json]
+//     (--screens: ids, or {screens, screenOf: id -> product}; a family
+//     brief needs screens of every live product; --old-copy: the
+//     current site's copy files, on a rework, LEDGER 4ih)
 //     (LEDGER 4lm 3-4: runs the council; only an accepted run is
 //     recorded as the council-record, and no concept starts without it)
 //   node tools/visual-flow.mjs logo <order.json> <logo.json>
@@ -49,9 +52,14 @@
 //     [--version n]   (the same functions as the web app's job page)
 //   node --import tsx tools/visual-flow.mjs launch <order.json>
 //     (what still stops the website launch closing)
+//   node --import tsx tools/visual-flow.mjs floor <order.json> <v.json>
+//     (LEDGER 4mg: files a verdict of the floor gate, from
+//     tools/floor-gate.mjs; a page's also goes on the job)
 //   node tools/visual-flow.mjs send <order.json> <picture> --job <id>
-//     [--to client] [--own-site yes]   (LEDGER 4kv: a client gets only
-//     the watermarked preview until the order is paid and approved)
+//     --concept <id> [--to client] [--own-site yes]   (LEDGER 4kv: a
+//     client gets only the watermarked preview until the order is paid
+//     and approved; LEDGER 4mg: no picture is shown to the client or the
+//     owner before its concept passed the floor gate)
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -69,6 +77,8 @@ import {
   logo, motion, pay, pick,
 } from './lib/visual-flow-moves.mjs';
 import { councilCommand } from './lib/visual-flow-council.mjs';
+import { floorSendProblems, floorSignProblems } from './lib/floor-gate.mjs';
+import { floorCommand } from './lib/floor-cli.mjs';
 import {
   NO_FILE, deliveryCommand, isDelivery,
 } from './lib/delivery-dispatch.mjs';
@@ -120,6 +130,8 @@ export function refusals(order, rec, doc, needs, producer, row) {
     ...designBuildProblems(rec.artifact, rec, order),
     ...openPoints(other), ...approvalProblems(rec),
     ...selfSignProblems(rec, producer),
+    ...(rec.artifact === 'website-concept-pictures'
+      && rec.kind === 'sign-off' ? floorSignProblems(order, doc?.body) : []),
     ...(PICTURE_STEPS.includes(rec.artifact) && order.job === 'agency-only'
       && !order.ownerGo ? ['no picture call before the owner\'s go on '
       + 'the five concepts'] : [])];
@@ -211,16 +223,19 @@ async function send(file, picture, opts) {
   const order = read(file);
   const to = opts.to ?? 'client';
   const marked = (await readMark(picture)) === opts.job;
-  const bad = sendProblems({ to, marked, ownSite: opts['own-site'] === 'yes',
+  const own = opts['own-site'] === 'yes';
+  const bad = [...floorSendProblems(order, { to, ownSite: own,
+    concept: opts.concept }), ...sendProblems({ to, marked, ownSite: own,
     paid: orderIsPaid(order),
-    approved: order.signed.includes('website-concept-pictures') });
+    approved: order.signed.includes('website-concept-pictures') })];
   if (bad.length > 0) {
     for (const b of bad) console.log(`REFUSED ${b}`);
     process.exitCode = 1;
     return;
   }
   order.sent = [...(order.sent ?? []), { picture: path.basename(picture),
-    to, preview: marked, job: opts.job }];
+    to, preview: marked, job: opts.job,
+    ...(opts.concept ? { concept: opts.concept } : {}) }];
   write(file, order);
   console.log(`SENT ${path.basename(picture)} to ${to} ` +
     `(${marked ? 'preview' : 'original'})`);
@@ -252,6 +267,7 @@ async function main(argv) {
   }
   else if (cmd === 'paid') pay(file, opts);
   else if (cmd === 'send') await send(file, rec, opts);
+  else if (cmd === 'floor') await floorCommand(file, rec, opts);
   else throw new Error('usage: visual-flow.mjs init|step <order.json> ...');
 }
 
