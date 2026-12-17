@@ -33,7 +33,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"c759089a79",
+   "hash":"24875c83ce",
    "tags":[
    "title","supports","https","published","publisher","retrieved","tier",
    "developers"
@@ -1099,7 +1099,28 @@
    [9135,2,"S46108"],
    [9145,2,"S46109"],
    [9154,2,"S46110"],
-   [9163,2,"S46111"]
+   [9163,2,"S46111"],
+   [9173,2,"S46122"],
+   [9182,2,"S46123"],
+   [9191,2,"S46124"],
+   [9200,2,"S46125"],
+   [9209,2,"S46126"],
+   [9218,2,"S46127"],
+   [9227,2,"S46128"],
+   [9236,2,"S46129"],
+   [9245,2,"S46130"],
+   [9254,2,"S46131"],
+   [9263,2,"S46132"],
+   [9272,2,"S46133"],
+   [9281,2,"S46134"],
+   [9290,2,"S46135"],
+   [9299,2,"S46136"],
+   [9308,2,"S46137"],
+   [9317,2,"S46138"],
+   [9326,2,"S46139"],
+   [9335,2,"S46140"],
+   [9344,2,"S46141"],
+   [9353,2,"S46142"]
   ]},
   {"file":
    "tools.md",
@@ -3690,6 +3711,68 @@
    [69,2,"Escape, validate, nonce"],
    [93,2,"Choosing"],
    [111,2,"Quality gate"]
+  ]}
+ ]},
+ {"dir":"library/floor","files":[
+  {"file":
+   "hardware.md",
+   "hash":"c57953dd8a",
+   "tags":[
+   "product","pages","screen","motion","first","video","type","reduced"
+  ],"sections":[
+   [1,1,"Floor sites: technology hardware"],
+   [17,2,"The floor for this sector"],
+   [40,2,"Sites"],
+   [42,3,"Nothing (https://nothing.tech)"],
+   [83,3,"Daylight (https://daylightcomputer.com)"],
+   [119,3,"Shift5 (https://shift5.io)"],
+   [156,3,"Seasats (https://seasats.com)"]
+  ]},
+  {"file":
+   "software-2.md",
+   "hash":"90a3a73c9a",
+   "tags":[
+   "page","screen","first","product","browser","logo","card","cost"
+  ],"sections":[
+   [1,1,"Floor sites: software and AI (part 2)"],
+   [16,2,"Sites"],
+   [18,3,"Clay (https://clay.com)"],
+   [57,3,"Linear (https://linear.app)"],
+   [94,3,"Decagon (https://decagon.ai)"],
+   [131,3,"Sierra (https://sierra.ai)"],
+   [166,3,"Lindy (https://lindy.ai)"],
+   [200,3,"Relevance AI (https://relevanceai.com)"]
+  ]},
+  {"file":
+   "software-3.md",
+   "hash":"244dfe9994",
+   "tags":[
+   "page","band","browser","first","headline","load","screen","customer"
+  ],"sections":[
+   [1,1,"Floor sites: software and AI (part 3)"],
+   [16,2,"Sites"],
+   [18,3,"Dust (https://dust.tt)"],
+   [54,3,"LangChain (https://langchain.com)"],
+   [86,3,"Raycast (https://raycast.com)"],
+   [119,3,"Gorgias (https://gorgias.com)"],
+   [153,3,"Attio (https://attio.com)"],
+   [189,3,"Cal.com (https://cal.com)"]
+  ]},
+  {"file":
+   "software.md",
+   "hash":"44975d1804",
+   "tags":[
+   "first","product","screen","headline","band","customer","action",
+   "load"
+  ],"sections":[
+   [1,1,"Floor sites: software and AI (part 1)"],
+   [17,2,"The floor for this sector"],
+   [54,2,"Sites"],
+   [56,3,"Granola (https://granola.ai)"],
+   [100,3,"Baseten (https://baseten.co)"],
+   [136,3,"Voiceflow (https://voiceflow.com)"],
+   [173,3,"Harvey (https://harvey.ai)"],
+   [213,3,"Glean (https://glean.com)"]
   ]}
  ]},
  {"dir":"library/j10","files":[
