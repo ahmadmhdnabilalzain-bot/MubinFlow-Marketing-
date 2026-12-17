@@ -1,0 +1,57 @@
+{
+ "ours": {
+  "motion": 7
+ },
+ "refs": {
+  "feedbird": {},
+  "mixbloom": {},
+  "lyfemarketing": {
+   "motion": 3
+  },
+  "99dollarsocial": {},
+  "superside": {},
+  "vaynermedia": {},
+  "wearesocial": {},
+  "jellyfish": {},
+  "monks": {},
+  "whalar": {},
+  "viralnation": {},
+  "ignitesocialmedia": {},
+  "ogilvy": {},
+  "edelman": {}
+ },
+ "gaps": [
+  "feedbird:motion",
+  "mixbloom:motion",
+  "99dollarsocial:motion",
+  "superside:motion",
+  "vaynermedia:motion",
+  "wearesocial:motion",
+  "jellyfish:motion",
+  "monks:motion",
+  "whalar:motion",
+  "viralnation:motion",
+  "ignitesocialmedia:motion",
+  "ogilvy:motion",
+  "edelman:motion"
+ ],
+ "excused": [],
+ "absent": {},
+ "notes": [
+  "motion: feedbird has no recording held",
+  "motion: mixbloom has no recording held",
+  "motion: 99dollarsocial has no recording held",
+  "motion: superside has no recording held",
+  "motion: vaynermedia has no recording held",
+  "motion: wearesocial has no recording held",
+  "motion: jellyfish has no recording held",
+  "motion: monks has no recording held",
+  "motion: whalar has no recording held",
+  "motion: viralnation has no recording held",
+  "motion: ignitesocialmedia has no recording held",
+  "motion: ogilvy has no recording held",
+  "motion: edelman has no recording held"
+ ],
+ "costUsd": 0.0352316,
+ "model": "claude-opus-5-5"
+}
