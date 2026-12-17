@@ -3,7 +3,7 @@
 - `stand-in/`: facts-only own-site brief (products as service lines
   with a status; no current-site sections or selling points), family
   facts, screens with the product each belongs to (Insurance Brokers:
-  three thin demo crops).
+  14 fictional-demo screens).
 - `strategy/`: the live strategy step (strategist on Sonnet 5.5, run
   by `tools/strategy-statements.mjs`): `plain-statements.md`,
   `record.json`. `attempts/strategy-1-*`: first try, refused by the

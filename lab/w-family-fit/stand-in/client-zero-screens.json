@@ -1,5 +1,5 @@
 {
- "note": "Marketing screens: lab/client-zero/tree (example data, a made-up bakery). Insurance Brokers screens: three crops of the product's demo (fictional data, labelled in the picture): site-v2/public/products/insurance-quotes.webp, site-v2/public/products/insurance-renewals.webp, lab/craft-layout/public/products/insurance-premiums.webp. Thin: the lead may supply fuller platform screens.",
+ "note": "Marketing screens: lab/client-zero/tree/.../media/product-screens (example data, a made-up bakery). Insurance Brokers screens: 14 screens, desktop and phone, lab/client-zero/tree/.../media/product-screens-broker (fictional demo data, marked in each picture).",
  "screens": [
   "checkout-hosted-payment",
   "checkout-order",
@@ -26,9 +26,20 @@
   "sign-in",
   "sign-up",
   "signup-details",
-  "insurance-quotes",
-  "insurance-renewals",
-  "insurance-premiums"
+  "broker-claims-desk",
+  "broker-client-360",
+  "broker-clients",
+  "broker-commission-statements",
+  "broker-home",
+  "broker-motor-claim",
+  "broker-overdue-premiums",
+  "broker-policy",
+  "broker-quote-compare",
+  "broker-quote-new",
+  "broker-quotes",
+  "broker-renewals",
+  "broker-renewals-list",
+  "broker-tasks"
  ],
  "screenOf": {
   "checkout-hosted-payment": "mubinflow-marketing",
@@ -56,8 +67,19 @@
   "sign-in": "mubinflow-marketing",
   "sign-up": "mubinflow-marketing",
   "signup-details": "mubinflow-marketing",
-  "insurance-quotes": "mubinflow-insurance-brokers",
-  "insurance-renewals": "mubinflow-insurance-brokers",
-  "insurance-premiums": "mubinflow-insurance-brokers"
+  "broker-claims-desk": "mubinflow-insurance-brokers",
+  "broker-client-360": "mubinflow-insurance-brokers",
+  "broker-clients": "mubinflow-insurance-brokers",
+  "broker-commission-statements": "mubinflow-insurance-brokers",
+  "broker-home": "mubinflow-insurance-brokers",
+  "broker-motor-claim": "mubinflow-insurance-brokers",
+  "broker-overdue-premiums": "mubinflow-insurance-brokers",
+  "broker-policy": "mubinflow-insurance-brokers",
+  "broker-quote-compare": "mubinflow-insurance-brokers",
+  "broker-quote-new": "mubinflow-insurance-brokers",
+  "broker-quotes": "mubinflow-insurance-brokers",
+  "broker-renewals": "mubinflow-insurance-brokers",
+  "broker-renewals-list": "mubinflow-insurance-brokers",
+  "broker-tasks": "mubinflow-insurance-brokers"
  }
 }
