@@ -28,6 +28,19 @@ sector, the method and the speed note.
   FAQ; proof is members' choice winners, author faces, press marks.
 - Speed: load 1.4 s, first paint 1.1 s, largest paint 2.8 s,
   77 requests, about 7.8 MB.
+- Added under 4mi, measured on the same day:
+- Colour: black on yellow (14.6:1) for the hero; each section is a full-width
+  ground in another loud colour (aqua, pink, purple, navy); pink for buttons.
+- Menus: desktop: a pill row (books, gifting, merch, FAQ, log-in, a region
+  note), sticky. Phone: a Menu button opens a panel with the same items and
+  the sign-up button. Footer: only app links and sign-up; the FAQ sits above
+  it.
+- Interaction: pill and 24 px corners, 0.15 s transition, pointer cursor; no
+  focus outline (a fault); 1 of 2 fields labelled.
+- Motion (measured): no animation running after load; no reduced-motion rule
+  found; a floating book is a still render.
+- Phone: no sideways scroll; 11 of 13 first-screen controls under 44 px; the
+  headline and button stay in the first screen.
 - Floor for this page type:
   1. The subscription offer stated in the first screen in one line.
   2. A four-step "how it works" with a picture per step.
@@ -59,6 +72,19 @@ sector, the method and the speed note.
   find my shade. Proof is thin on the home page (a quiz, a bag).
 - Speed: load 4.6 s, first paint 1.6 s, largest paint 4.0 s,
   431 requests, about 5.9 MB.
+- Added under 4mi, measured on the same day:
+- Colour: near-white ground, black text, one maroon (12.4:1 on white) for the
+  announcement bar and labels; product pictures carry the colour.
+- Menus: desktop: six links (shop, makeup, skincare, fragrance, find my shade,
+  gift guide) with account and a cart count; sticky; skip link found. Phone: a
+  show-menu button opens a panel with the same links, loyalty and a shop
+  button. Footer: 11 links, country picker, sign-up.
+- Interaction: square buttons with a small arrow; 3 px focus ring with a
+  shadow (good); hover change not detected; six labelled fields.
+- Motion (measured): two animations after load, two under reduced motion; no
+  video.
+- Phone: no sideways scroll; all 11 first-screen controls under 44 px; the
+  product card sits over the picture.
 - Floor for this page type:
   1. A shade or size helper in the nav ("find my shade" pattern).
   2. A hero where the product is the picture, with a card on it.
@@ -87,6 +113,19 @@ sector, the method and the speed note.
   (thousands of brands). No proof beyond the scale claim.
 - Speed: load 0.6 s, first and largest paint 0.2 s, 235 requests,
   about 12.6 MB (heavy once the script starts).
+- Added under 4mi, measured on the same day:
+- Colour: white and cream, a black pill button (white on black 21:1) and a
+  faint violet glow around the input.
+- Menus: desktop: a side rail of four icons, sign in and a build-profile
+  button. Phone: a menu icon opens a drawer with explore, shop and favourites
+  tabs and long category lists. Footer: five links (partner, careers, privacy,
+  terms, about).
+- Interaction: the prompt box has no label, only a placeholder (0 of 1
+  labelled: a fault); pill buttons; hover: not measured.
+- Motion (measured): one animation after load and six under reduced motion
+  (more, not fewer); no video.
+- Phone: no sideways scroll; 16 of 31 first-screen controls under 44 px; the
+  prompt box stays in the first screen.
 - Floor for this page type:
   1. A working prompt box in the first screen, not a screenshot.
   2. An example sentence in the box that shows the use.
@@ -121,6 +160,21 @@ sector, the method and the speed note.
   sourcing (producers in Japan) and wholesale supply.
 - Speed: load 2.1 s, first paint 1.3 s, largest paint 1.3 s,
   81 requests, about 12 MB.
+- Added under 4mi, measured on the same day:
+- Colour: black on white (20.8:1); olive #878145 on white is 4.0:1, under the
+  4.5:1 text mark, so it is used for fields, not for body text; mustard ground
+  behind the packs.
+- Menus: desktop: the logo letters are the frame; shop, journal, recipes,
+  about and services (the last two with a plus) and cart sit between them.
+  Phone: the letters stay and a menu panel lists home, shop, journal, recipes,
+  about, services, wholesale, FAQ, press. Footer: 11 links, newsletter sign-
+  up.
+- Interaction: square buttons and hairline grid; hover: not measured; both
+  fields labelled.
+- Motion (measured): 13 animations after load, none under reduced motion; 30
+  videos, none playing under reduced motion.
+- Phone: no sideways scroll; 2 of 3 first-screen controls under 44 px; the
+  brand letters and a product frame fill the screen.
 - Floor for this page type:
   1. Product packaging shot in one consistent studio style.
   2. A nav that is also the brand mark and still reads at 14 px.

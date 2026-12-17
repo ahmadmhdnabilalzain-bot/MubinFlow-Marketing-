@@ -2,16 +2,17 @@
 
 Verified: 2026-12-17
 
-Three sites studied for technique in our own words as the floor
-(LEDGER 4mg) for a property page: two as given and a third moved here
-from events and culture (see BBF). The ceiling set is
-[study set](../craft/study-set.md). No code, text or picture is
-copied and no screenshot is kept. Speed comes from one desktop run
-(1440 px wide) from a cloud container: a rough guide, and sizes count
-only replies that state their length. Motion was read from page
-counts, not watched live, unless a line says otherwise. Only page
-craft is studied, never listings, prices or claims. A UAE property
-page shows only what its licence and the listing's permit allow, and
+Three sites studied on the ten points of LEDGER 4mi in our own words as the
+floor (LEDGER 4mg) for a property page: two as given and a third moved here
+from events and culture (see BBF). The ceiling set is [study
+set](../craft/study-set.md). No code, text or picture is copied and no
+screenshot is kept. Speed comes from one desktop run (1440 px wide) from a
+cloud container: a rough guide, and sizes count only replies that state their
+length. Menus, colour pairs, focus and
+reduced-motion behaviour were probed with a script on the same day.
+Motion was read from page counts, not watched live, unless a line says
+otherwise. Only page craft is studied, never listings, prices or claims. A UAE
+property page shows only what its licence and the listing's permit allow, and
 we claim no compliance.
 
 ## The floor for this sector
@@ -39,6 +40,19 @@ Merged from the three sections below.
 8. **Fast**: first paint under 1.5 s and a first picture that does
    not jump when it loads.
 
+On the other points of the ten (LEDGER 4mi):
+
+- Menus: seven top links (sale, rent, new developments, buy, sell, valuation,
+  about), a phone button and search; on the phone a panel with call and
+  WhatsApp as actions; a footer of areas and popular searches (Agent Frank,
+  Compass).
+- Colour: dark on ivory or white at 15:1; no loud accent, the photographs
+  carry the colour.
+- Interaction: all fields labelled (Agent Frank 24 of 24), a visible focus
+  ring, tap targets of 44 px (Agent Frank meets it, Compass and BBF do not).
+- Motion: a slideshow or film has a pause and a reduced-motion state; the film
+  fills the screen with one line (BBF).
+
 ## Compass (https://compass.com) [S47321]
 
 - Sector: property (a US brokerage with a search portal), as given.
@@ -63,6 +77,17 @@ Merged from the three sections below.
   anti-discrimination notices at the bottom is its trust.
 - Speed: load 1.5 s, first paint 0.8 s, largest paint 0.8 s, no
   layout shift, 65 requests, about 4 MB.
+- Added under 4mi, measured on the same day:
+- Colour: black and white with the photographs as the colour; white serif on
+  the hero picture; black footer.
+- Menus: desktop: buy, rent, sell, exclusives, new development, agents and
+  register or sign in. Phone: a menu icon opens a panel; legal and link lists
+  follow. Footer: 50 links by city and state, app links, legal notices.
+- Interaction: search box with three tabs, 0.1 s transition, hover change
+  detected, 3 px focus ring; 6 of 7 fields labelled.
+- Motion (measured): no animation after load; no video.
+- Phone: no sideways scroll; 43 of 47 first-screen controls under 44 px (link
+  lists); the search box stays in the first screen.
 - Floor for this page type:
   1. Search with buy, rent and sell tabs in the hero.
   2. A single big photograph of a real home, not a collage.
@@ -104,6 +129,20 @@ Merged from the three sections below.
   count, the team and detailed listing data.
 - Speed: load 1.7 s, first paint 1.5 s, largest paint 1.6 s,
   layout shift near zero, 80 requests, about 0.3 MB stated.
+- Added under 4mi, measured on the same day:
+- Colour: near-black text on ivory (15.6:1); ivory on a dark band (12.5:1); a
+  sage band for reviews; no loud accent.
+- Menus: desktop: seven links (for sale, to rent, new developments, buy, sell,
+  valuation, about), a phone button, a menu icon; sticky; skip link found.
+  Phone: a menu opens a panel with developments, a blog, a Danish-language
+  link, call and WhatsApp, and two main buttons. Footer: 11 links under
+  explore and popular searches, address.
+- Interaction: square buttons, 0.16 s transition, hover change detected, 2 px
+  focus ring; all 24 fields labelled.
+- Motion (measured): four animations after load, one under reduced motion; the
+  slideshow is the main motion.
+- Phone: no sideways scroll; 1 of 40 first-screen controls under 44 px (good);
+  call and WhatsApp stay pinned.
 - Floor for this page type:
   1. Rating and review count with its source in the first screen.
   2. Listing cards showing beds, baths, area and AED price.
@@ -148,6 +187,18 @@ Merged from the three sections below.
   screen.
 - Speed: load 1.7 s, first paint 0.8 s, largest paint 0.8 s, no
   layout shift, 52 requests, about 42 MB stated (film).
+- Added under 4mi, measured on the same day:
+- Colour: white page, black text; the film and photographs carry all the
+  colour; white text and a white pill on the film.
+- Menus: desktop: only a contact pill and the word menu over the film; sticky.
+  Phone: the same two controls; the menu panel itself: not checked. Footer: a
+  centred list of project, service and about links, address, phone, email.
+- Interaction: pill button, 2 px focus ring with a shadow; 4 of 5 fields
+  labelled; skip link found.
+- Motion (measured): no animation after load; none of the 7 videos plays under
+  reduced motion.
+- Phone: no sideways scroll; all 16 first-screen controls under 44 px; the
+  film fills the first screen with one line.
 - Floor for this page type:
   1. A film or photograph of the real building and its setting.
   2. A short statement of years and focus under the first screen.

@@ -2,12 +2,14 @@
 
 Verified: 2026-12-17
 
-Four sites studied for technique in our own words as the floor
+Four sites studied on the ten points of LEDGER 4mi in our own words as the floor
 (LEDGER 4mg) for a food-and-drink page. The ceiling set is
 [study set](../craft/study-set.md). No code, text or picture is
 copied and no screenshot is kept. Speed comes from one desktop run
 (1440 px wide) from a cloud container: a rough guide, and sizes
-count only replies that state their length. Motion was read
+count only replies that state their length. Menus, colour pairs, focus and
+reduced-motion behaviour were probed with a script on the same day.
+Motion was read
 from page counts, not watched live, unless a line says otherwise.
 
 ## The floor for this sector
@@ -32,6 +34,18 @@ Merged from the four sections below.
    that the guest cannot use.
 7. **Fast on a phone**: first paint under 2 s; film and loops are
    muted, short and stop under reduced motion.
+
+On the other points of the ten (LEDGER 4mi):
+
+- Menus: five to seven items with the order or shop one visible at all times;
+  the phone panel lists the same and checkout; a footer with places, contact
+  and a language choice (Delta, Thunderbuns).
+- Colour: dark on light at 10:1 or better for text; a flat accent tied to the
+  brand (green on lime 12.3:1); never body text in a colour under 4.5:1.
+- Interaction: a visible focus outline (Casa Malka and Aardvark lack one, a
+  fault); tap targets of 44 px; body text of 16 px (Casa Malka sets 10 px, a
+  fault).
+- Motion: films stop under reduced motion (Delta keeps one playing, a fault).
 
 ## Delta Cafés (https://deltacafes.com) [S47309]
 
@@ -61,6 +75,19 @@ Merged from the four sections below.
   origin, with a quiz that leads to a product.
 - Speed: load 3.1 s, first paint 0.7 s, largest paint 0.7 s, 202
   requests, about 31.7 MB (heavy: film and many pictures).
+- Added under 4mi, measured on the same day:
+- Colour: cream text on deep brown (11.4:1); white on red (5.6:1) for the
+  consent button; pack colours form a second palette on cream bands.
+- Menus: desktop: logo centred, three links each side, a language switch.
+  Phone: a menu panel with the language choices (Portuguese, English,
+  Spanish), the same links and sub-items (story, quiz). Footer: 42 links in
+  columns, a phone number and an email.
+- Interaction: 4 px corners on the consent buttons; hover: not measured; no
+  form on the home page.
+- Motion (measured): one animation after load; of 11 videos one keeps playing
+  under reduced motion (a fault).
+- Phone: no sideways scroll; 12 of 49 first-screen controls under 44 px; the
+  consent panel covers a third of the first screen.
 - Floor for this page type:
   1. A film hero with the product or plant in it and a way to pause.
   2. A colour bar of every pack, each linking to its page.
@@ -95,6 +122,18 @@ Merged from the four sections below.
   and social.
 - Speed: load 7.9 s, first paint 1.8 s, largest paint 2.1 s,
   146 requests, about 62 MB (very heavy: large pictures).
+- Added under 4mi, measured on the same day:
+- Colour: black on white (21:1) with a brown accent (5.2:1); dark hero
+  photograph; one gate card in white with a black border.
+- Menus: desktop: six links (our story, recipes, FAQs, shop merch, shop
+  tequila, find us). Phone: a MENU button opens a panel with the same links
+  and checkout. Footer: 10 links. The age gate comes first on every view.
+- Interaction: square black buttons; no focus outline (a fault); no hover
+  change detected; no form on the home page.
+- Motion (measured): no animation after load; the video does not play under
+  reduced motion.
+- Phone: no sideways scroll; all 18 first-screen controls under 44 px and body
+  text 10 px (faults to avoid).
 - Floor for this page type:
   1. A gate for age-limited goods with two equal buttons and a
      responsible-use line. Technique only: whether a product may be
@@ -134,6 +173,19 @@ Merged from the four sections below.
   national award, a place count and a halal line.
 - Speed: load 1.5 s, first paint 0.9 s, largest paint 1.0 s,
   39 requests, about 10.6 MB.
+- Added under 4mi, measured on the same day:
+- Colour: dark green on lime (12.3:1) for headings; pink buttons with dark
+  text; cream bands; three flat colours and nothing else.
+- Menus: desktop: a round logo, an order pill and a menu pill that opens a
+  list (story, menu, order online, jobs, build your own, FAQ and reviews,
+  contact), and a language flag. Phone: the same two pills; the language list
+  offers four languages. Footer: one row of social icons and legal links.
+- Interaction: tilted sticker buttons; hover change not detected; 1 px focus
+  outline; no form on the home page.
+- Motion (measured): three animations after load, none under reduced motion;
+  the hero film is a loop.
+- Phone: no sideways scroll; 15 of 19 first-screen controls under 44 px; the
+  headline and order button fit the first screen.
 - Floor for this page type:
   1. An order button on the hero and in the header, always on.
   2. A place finder or map with a count of places.
@@ -171,6 +223,20 @@ Merged from the four sections below.
   partner stories and a free-trial offer.
 - Speed: load 1.9 s, first paint 1.7 s, largest paint 1.7 s,
   94 requests, about 3.8 MB.
+- Added under 4mi, measured on the same day:
+- Colour: near-black text on white (17.7:1); one purple, 5.7:1 with white
+  text; green only for good numbers.
+- Menus: desktop: logo, six menus with drop-downs (features, solutions, use
+  cases, pricing, offers, resource centre), a language picker, sign in and a
+  purple get-started button; sticky; skip link found. Phone: an open-menu
+  button; the panel lists the trial, pricing, offers, sign in and get started.
+  Footer: 38 links in five columns, contact.
+- Interaction: pill buttons, 0.3 s transition, hover change detected, 2 px
+  focus ring; no form on the home page.
+- Motion (measured): 14 animations after load, 11 under reduced motion (partly
+  obeyed).
+- Phone: no sideways scroll; 5 of 9 first-screen controls under 44 px; the
+  trial button is full width.
 - Floor for this page type:
   1. A product mock in the first screen with real-looking numbers.
   2. One purple (accent) pill button, repeated, not many colours.

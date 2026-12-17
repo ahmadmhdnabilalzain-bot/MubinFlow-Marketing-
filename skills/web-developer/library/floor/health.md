@@ -2,15 +2,16 @@
 
 Verified: 2026-12-17
 
-Five health sites studied for technique in our own words as the
-floor (LEDGER 4mg) for a health page. The ceiling set is
-[study set](../craft/study-set.md). No code, text or picture is
-copied and no screenshot is kept. Speed comes from one desktop run
-(1440 px wide) from a cloud container: a rough guide, and sizes
-count only replies that state their length. Motion was read
-from page counts, not watched live, unless a line says otherwise.
-These are United States providers; only their page craft is studied,
-never their services, outcomes or claims. A UAE page states only what
+Five health sites studied on the ten points of LEDGER 4mi in our own words as
+the floor (LEDGER 4mg) for a health page. The ceiling set is [study
+set](../craft/study-set.md). No code, text or picture is copied and no
+screenshot is kept. Speed comes from one desktop run (1440 px wide) from a
+cloud container: a rough guide, and sizes count only replies that state their
+length. Menus, colour pairs, focus and
+reduced-motion behaviour were probed with a script on the same day.
+Motion was read from page counts, not watched live, unless a line says
+otherwise. These are United States providers; only their page craft is
+studied, never their services, outcomes or claims. A UAE page states only what
 its licence allows, and we claim no compliance or approval.
 
 ## The floor for this sector
@@ -37,6 +38,19 @@ Merged from the sections below (four seen, one not seen).
 7. **Fast and accessible**: first paint under 1.5 s, skip link, large
    tap targets on the phone, a phone number visible.
 
+On the other points of the ten (LEDGER 4mi):
+
+- Menus: five to six top links, a utility row for appointments, portal and
+  billing on hospital pages; on the phone the panel leads with the action
+  (book, verify insurance, find a clinic); a footer of 25 links or more in
+  four columns (Tia, Parsley, Northwestern).
+- Colour: dark on cream or white at 9:1 or better; buttons with white text at
+  4.5:1 or more (Tia's coral and white is 3.3:1, a fault).
+- Interaction: a skip link, labelled fields (Tia labels 12 of 27, a fault), a
+  visible focus ring, a pop-up with a close; tap targets of 44 px (Tia meets
+  it).
+- Motion: nothing essential moves; no film at all is the safer floor here.
+
 ## One Medical (https://onemedical.com) [S47316]
 
 - Sector: health (primary care membership), as given.
@@ -45,7 +59,7 @@ Merged from the sections below (four seen, one not seen).
   The rule for such a page is to say "not seen" and not to look
   for a way round it. This site adds nothing to the floor list
   above; the lead may choose to replace it.
-- Speed: not checked. Motion: not checked. Proof: not checked.
+- All ten points: not seen.
 
 ## Tia (https://asktia.com) [S47317]
 
@@ -74,6 +88,19 @@ Merged from the sections below (four seen, one not seen).
   care team, partners and clinic places.
 - Speed: load 1.5 s, first paint 0.4 s, largest paint 0.4 s,
   212 requests, about 34.6 MB (heavy; mostly pictures).
+- Added under 4mi, measured on the same day:
+- Colour: dark text on cream (13.7:1); white on coral is 3.3:1, under the
+  4.5:1 text mark, so the coral button needs large bold text; magenta for the
+  footer and tiles.
+- Menus: desktop: services, locations, insurance and pricing, how it works,
+  resources, a coral join button and log in; skip link found. Phone: a menu
+  panel that leads with actions (get started, see if you are in network, book,
+  find a clinic). Footer: 25 links in four columns, newsletter.
+- Interaction: pill buttons, 0.3 s transition, hover change detected, focus
+  ring; 12 of 27 fields labelled (weak).
+- Motion (measured): no animation after load; no video.
+- Phone: no sideways scroll; 1 of 7 first-screen controls under 44 px (good);
+  benefit ticks and two buttons fit the screen.
 - Floor for this page type:
   1. Five tick lines of benefits beside one picture.
   2. Insurers as logos with a "check coverage" button.
@@ -112,6 +139,18 @@ Merged from the sections below (four seen, one not seen).
   logos, member stories and a comparison against other options.
 - Speed: load 1.4 s, first paint 0.7 s, largest paint 0.7 s,
   small layout shift, 87 requests, about 2.3 MB.
+- Added under 4mi, measured on the same day:
+- Colour: deep green on cream (9.2:1); white on green for buttons; one ochre
+  for secondary buttons.
+- Menus: desktop: five links (membership, lab review, pricing and insurance,
+  what we treat, supplements), join now and log in. Phone: a toggle opens a
+  panel that leads with verify insurance, log in, join now. Footer: 55 links
+  in columns, newsletter, share.
+- Interaction: pill buttons, 0.15 s transition, hover change detected, focus
+  ring; two labelled fields; a sign-up modal on load.
+- Motion (measured): no animation after load; no video.
+- Phone: no sideways scroll; 5 of 9 first-screen controls under 44 px; the
+  modal sits over the hero on the phone.
 - Floor for this page type:
   1. A badge row of five trust facts under the hero.
   2. A comparison table against the usual alternatives.
@@ -148,6 +187,20 @@ Merged from the sections below (four seen, one not seen).
   outcome percentages "up to", and quotes tied to named companies.
 - Speed: load 1.6 s, first paint 1.0 s, largest paint 1.0 s,
   109 requests, about 4.2 MB.
+- Added under 4mi, measured on the same day:
+- Colour: white on deep forest green (14.3:1) for most bands; a mint button
+  with dark text; white on mid green is 4.6:1; warm cream for the figures
+  band.
+- Menus: desktop: for providers, book a demo, log in and mega menus by
+  audience. Phone: a menu button opens a panel with employers, health plans,
+  consultants, explore platform and get care. Footer: 37 links and a star
+  rating.
+- Interaction: 4 px corners, 0.15 s transition, hover change detected, 2 px
+  focus ring with a shadow; one of two fields labelled.
+- Motion (measured): six animations after load, six under reduced motion (no
+  change); no video.
+- Phone: no sideways scroll; all 12 first-screen controls under 44 px; the
+  headline and two buttons stay in the first screen.
 - Floor for this page type:
   1. A strip for the person who gets care through an employer.
   2. Four life-stage or service cards, each with a photograph.
@@ -183,6 +236,18 @@ Merged from the sections below (four seen, one not seen).
   Proof is the badge row and patient stories.
 - Speed: load 3.1 s, first paint 1.2 s, largest paint 1.9 s, small
   shift, 86 requests, about 45 MB (heavy).
+- Added under 4mi, measured on the same day:
+- Colour: white text on deep purple (13.3:1); blue buttons with white text
+  (4.7:1); gold badges; white content bands.
+- Menus: desktop: a skip link, a utility row (appointments, portal, pay a
+  bill, financial assistance, careers, school, give now), six main menus and
+  search. Phone: a menu panel with the six main menus then the utility links.
+  Footer: 45 links in groups, a phone number.
+- Interaction: hover change detected; 1 px focus outline; two labelled fields;
+  the hero search has buttons for doctors and locations.
+- Motion (measured): no animation after load; no video.
+- Phone: no sideways scroll; 16 of 33 first-screen controls under 44 px; the
+  consent panel stacks two full-width buttons.
 - Floor for this page type:
   1. A search by specialty, condition or name in the hero.
   2. Find a doctor, find a location and appointments always at

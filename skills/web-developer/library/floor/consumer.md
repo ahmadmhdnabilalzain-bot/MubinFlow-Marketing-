@@ -9,7 +9,9 @@ page must at least reach. The ceiling set is
 text or picture is copied and no screenshot is kept. Speed figures
 come from one desktop run (1440 px wide) from a cloud container, so
 read them as a rough guide; sizes count only replies that state
-their length. Motion was read from page counts, not watched live:
+their length. Menus, colour pairs, focus and
+reduced-motion behaviour were probed with a script on the same day.
+Motion was read from page counts, not watched live:
 where that is all there is, it says "not checked live".
 
 ## The floor for this sector
@@ -38,6 +40,19 @@ one of these does not stand next to these sites.
    4 s on a plain connection; motion stops or goes static under
    reduced motion; the phone layout is its own design, not a shrink.
 
+On the other points of the ten (LEDGER 4mi):
+
+- Menus: five to seven top items by product family, search, account and a cart
+  count; on the phone a panel that opens from one icon and leads with shop; a
+  footer with grouped links, region and payment marks (Polène, Merit,
+  Unimatic).
+- Colour: body text at 7:1 or better; the one accent keeps 4.5:1 with its
+  button text (Oura's blue and white pair reaches 4.6:1); pictures carry the
+  rest.
+- Interaction: hover and a visible focus ring on every button, a state change
+  when an item is added, tap targets of 44 px (these sites often miss it:
+  Unimatic, Merit).
+
 ## Oura (https://ouraring.com) [S47301]
 
 - Sector: consumer goods (wearable health ring), as given.
@@ -63,6 +78,21 @@ one of these does not stand next to these sites.
   three testimonials with small faces, with a footnote for claims.
 - Speed: load 1.3 s, first paint 0.7 s, largest paint 0.9 s,
   no layout shift, 138 requests, about 2.1 MB.
+- Added under 4mi, measured on the same day:
+- Colour: cream ground, dark brown text (8.2:1), buttons cream on brown; one
+  blue with white text (4.6:1) for the consent and shop buttons; a dark navy
+  strip and a dark footer give the contrast bands.
+- Menus: desktop: four items (shop, your health, why Oura, organisations) with
+  drop-downs and a cart icon; skip link found. Phone: a menu icon opens a
+  full-screen panel (the icon turns to Close) with six links, shop first.
+  Footer: sign-up, payment marks, link columns, language picker.
+- Interaction: pill buttons 48 px tall, 0.15 s transition, pointer cursor, 2
+  px focus ring after Tab; nine form fields, all labelled. Hover change on the
+  first button: not detected.
+- Motion (measured): no animation running four seconds after load and none
+  under reduced motion; no video. Scroll effects: not checked live.
+- Phone: no sideways scroll; 7 of 9 first-screen controls under 44 px; body 16
+  px; the consent panel stacks full-width buttons.
 - Floor for this page type:
   1. Product in the first screen, one button, one date or offer line.
   2. A footnote under every number the page claims.
@@ -96,6 +126,22 @@ one of these does not stand next to these sites.
   the products. Proof is craft story and styled use, no numbers.
 - Speed: load 10.2 s (many requests), first paint 1.5 s, largest
   paint 1.5 s, small shift, 289 requests, about 7.3 MB.
+- Added under 4mi, measured on the same day:
+- Colour: deep red (8.1:1 on white) for the big lines and the announcement
+  strip, white nav over film, pictures carry the rest; a red band behind the
+  best sellers.
+- Menus: desktop: logo centred, bags, gifts, jewellery and more at left with
+  sub-menus, stores, account, search, wishlist and cart counts at right; skip
+  link found. Phone: a menu icon opens a panel with the same groups, each with
+  a view-all link and named collections. Footer: 15 links, newsletter, country
+  picker, payment marks.
+- Interaction: square buttons; add-to-cart changes to an added state in place;
+  0.2 s transition; focus is shown by a shadow, not an outline; eight labelled
+  fields.
+- Motion (measured): 22 animations running after load, 12 under reduced motion
+  (reduced, not off); both videos stop under reduced motion.
+- Phone: no sideways scroll; 97 of 120 first-screen controls under 44 px
+  (dense); film hero keeps its title and link.
 - Floor for this page type:
   1. A film or still that shows the product in use, with a pause.
   2. A line that names the product families right under the hero.
@@ -128,6 +174,19 @@ one of these does not stand next to these sites.
   no numbers or quotes on the home page.
 - Speed: load 7.9 s, first paint 2.3 s, largest paint 3.2 s,
   242 requests, about 7 MB.
+- Added under 4mi, measured on the same day:
+- Colour: white nav card on a photograph, black utility bar, white text on the
+  pictures, near-black footer; pictures carry the colour.
+- Menus: desktop: black utility bar (find a store, language, help), a white
+  card with seven categories, search, account and cart; sticky. Phone: a menu
+  icon for categories and a separate help drawer with support links. Footer:
+  four columns (help, my account, shop more, about us), 52 links, newsletter.
+- Interaction: square buttons with underlined links; no hover change or
+  transition detected on the first button; ten labelled fields.
+- Motion (measured): no animation after load; the hero film stops under
+  reduced motion and has a pause control.
+- Phone: no sideways scroll; 37 of 48 first-screen controls under 44 px; the
+  film hero keeps its title and button.
 - Floor for this page type:
   1. Category nav with a search field and cart count always visible.
   2. A sale or shipping line in a utility bar, one line only.
@@ -160,6 +219,19 @@ one of these does not stand next to these sites.
   Three claims (waterproof, regulated, certified) each have a picture.
 - Speed: load 4.2 s, first paint 1.1 s, largest paint 1.1 s,
   245 requests, about 12.8 MB.
+- Added under 4mi, measured on the same day:
+- Colour: near-white ground, black text (19.4:1), black buttons; brown hero
+  with white text; grey translucent cards over pictures.
+- Menus: desktop: a floating pill with seven links plus search, account,
+  wishlist and cart; sticky; skip link found. Phone: two pills (menu, cart);
+  the menu opens a panel with the same links and the two hero buttons. Footer:
+  four columns (watches, brand, service, social), 20 links.
+- Interaction: 6 px corners, 0.22 s transition, 2 px focus ring with a shadow;
+  hover change not detected on the first button; 4 of 6 fields labelled.
+- Motion (measured): one animation after load, none under reduced motion; no
+  video.
+- Phone: no sideways scroll; all 6 first-screen controls under 44 px (a fault
+  to avoid); the model card stays on the picture.
 - Floor for this page type:
   1. One macro picture, one model name card, two buttons.
   2. Price and edition or stock shown on every product card.

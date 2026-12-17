@@ -70,3 +70,16 @@ round it was looked for). delta: the capture tool timed out on the full-page
 shot; first screen and one scroll were taken with a small script and the
 sections of its partial capture were used. casamalka: an age gate covers the
 page; the rest was read from page text.
+
+## 4mi redo (same day)
+
+A second script run per site (desktop 1440, reduced-motion desktop, phone
+390 with touch): header and footer links, whether a phone menu opens and
+what it holds, hover and focus on the first main button, labelled fields,
+animations running four seconds after load (normal and reduced), videos
+still playing under reduced motion, tap targets under 44 px, sideways
+scroll. Colour-pair contrast ratios were computed from the page's own
+colours. Not probed: One Medical (403). C2 needed a longer wait. Phone
+menus of Podhurst, OFFF Forum, BBF and Susie & Jay did not open: not
+checked. The probe is a rough read: a hover change it does not detect is
+written as "not detected", not as absent.

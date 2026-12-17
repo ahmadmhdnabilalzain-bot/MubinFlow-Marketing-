@@ -2,16 +2,17 @@
 
 Verified: 2026-12-17
 
-Three law-firm sites studied for technique in our own words as the
-floor (LEDGER 4mg) for a legal-services page. The ceiling set is
-[study set](../craft/study-set.md). No code, text or picture is
-copied and no screenshot is kept. Speed comes from one desktop run
-(1440 px wide) from a cloud container: a rough guide, and sizes
-count only replies that state their length. Motion was read
-from page counts, not watched live, unless a line says otherwise.
-These are United States firms; only their page craft is studied,
-never their law, titles or claims. A UAE firm's page states only what
-its own licence and rules allow, and we claim no compliance.
+Three law-firm sites studied on the ten points of LEDGER 4mi in our own words
+as the floor (LEDGER 4mg) for a legal-services page. The ceiling set is [study
+set](../craft/study-set.md). No code, text or picture is copied and no
+screenshot is kept. Speed comes from one desktop run (1440 px wide) from a
+cloud container: a rough guide, and sizes count only replies that state their
+length. Menus, colour pairs, focus and
+reduced-motion behaviour were probed with a script on the same day.
+Motion was read from page counts, not watched live, unless a line says
+otherwise. These are United States firms; only their page craft is studied,
+never their law, titles or claims. A UAE firm's page states only what its own
+licence and rules allow, and we claim no compliance.
 
 ## The floor for this sector
 
@@ -38,6 +39,19 @@ Merged from the three sections below.
 8. **Fast and readable**: first paint under 1.5 s on a plain
    connection; layout shift under 0.1; text contrast passes the
    standard checker.
+
+On the other points of the ten (LEDGER 4mi):
+
+- Menus: six top links and a phone button; on the phone one icon opens a panel
+  with the same links and the call button first; a footer with offices, phone
+  and practice groups.
+- Colour: navy or dark text on white or pale ground at 11:1 or better; buttons
+  with white text at 6.9:1 or more (Podhurst); no coloured text under 4.5:1.
+- Interaction: a skip link, a visible focus ring, labelled form fields, a pop-
+  up that can be closed; tap targets of 44 px (all three miss it on the first
+  screen).
+- Motion: sliders and videos have a pause control, and a film stops under
+  reduced motion (ALH keeps one playing, a fault).
 
 ## ALH Law Group (https://alhlaw.com) [S47313]
 
@@ -68,6 +82,19 @@ Merged from the three sections below.
   awards and marks, and client photographs.
 - Speed: load 1.6 s, first paint 0.9 s, largest paint 0.9 s, no
   layout shift reported, 41 requests, about 6.9 MB.
+- Added under 4mi, measured on the same day:
+- Colour: navy text on pale blue (11.7:1); a navy modal with white text; one
+  lime button as the single bright accent.
+- Menus: desktop: the header holds the logo, a phone number and menu icons;
+  the pages sit in the menu. Phone: a menu icon and a pinned call widget; the
+  first-screen modal has a no-thanks link. Footer: 17 links in groups (estate
+  planning, businesses, firm, resources), offices, phone.
+- Interaction: pill buttons, 0.2 s transition, hover change detected, 2 px
+  focus ring; 1 of 2 fields labelled; skip link found.
+- Motion (measured): one animation after load; the founder video keeps playing
+  under reduced motion (a fault) but has pause and mute.
+- Phone: no sideways scroll; 9 of 11 first-screen controls under 44 px; the
+  modal and a video widget cover the headline.
 - Floor for this page type:
   1. A founder video or note with a face and a name.
   2. A review count with a link to the reviews.
@@ -106,6 +133,18 @@ Merged from the three sections below.
 - Speed: load 1.4 s, first paint 0.9 s, largest paint 1.2 s, layout
   shift 0.17 (above the 0.1 mark; a fault to avoid), 38 requests,
   about 0.9 MB.
+- Added under 4mi, measured on the same day:
+- Colour: navy text on white (13.4:1); a blue button 7.1:1 and a brick button
+  6.9:1, both with white text; navy bands.
+- Menus: desktop: six links (about, practice areas, cases, testimonials, news,
+  contact), a phone button and search; skip link found. Phone: a menu icon;
+  its panel was not opened by our probe (not checked). Footer: 18 links,
+  phone, fax, email, address.
+- Interaction: square buttons, 0.2 s transition, 3 px focus ring; hover change
+  not detected; one labelled field.
+- Motion (measured): no animation after load; no video.
+- Phone: no sideways scroll; 19 of 21 first-screen controls under 44 px; the
+  headline and photograph stack.
 - Floor for this page type:
   1. Case or matter cards that each show a type, a figure and a link.
   2. Phone number as a button in the header and the hero.
@@ -142,6 +181,19 @@ Merged from the three sections below.
   badge, a ranking mark, client words and portraits.
 - Speed: load 1.5 s, first paint 1.2 s, largest paint 1.5 s, layout
   shift 0.05, 52 requests, about 1.8 MB.
+- Added under 4mi, measured on the same day:
+- Colour: white on magenta (8.7:1) and a tint per slide (teal, magenta); five
+  flat colour blocks for practice areas; dark quote band.
+- Menus: desktop: six thin caps links on the picture and a dotted slide
+  navigation; skip link found. Phone: a menu icon opens a long panel with
+  nested sections (people, practice groups, clients) that does not cover the
+  whole screen. Footer: address, phone, four links.
+- Interaction: hover: not measured; two labelled fields; sliders have dots and
+  a pause control.
+- Motion (measured): 18 animations after load and 18 under reduced motion (no
+  change: a fault).
+- Phone: no sideways scroll; 41 of 44 first-screen controls under 44 px; each
+  slide keeps one line and the badge.
 - Floor for this page type:
   1. One tint per picture so a set of images reads as one family.
   2. A pause control on every slider and film.

@@ -2,13 +2,15 @@
 
 Verified: 2026-12-17
 
-Three sites studied for technique in our own words as the floor
-(LEDGER 4mg) for an events or culture page. The ceiling set is
-[study set](../craft/study-set.md). No code, text or picture is
-copied and no screenshot is kept. Speed comes from one desktop run
-(1440 px wide) from a cloud container: a rough guide, and sizes count
-only replies that state their length. Motion was read from page
-counts, not watched live, unless a line says otherwise.
+Three sites studied on the ten points of LEDGER 4mi in our own words as the
+floor (LEDGER 4mg) for an events or culture page. The ceiling set is [study
+set](../craft/study-set.md). No code, text or picture is copied and no
+screenshot is kept. Speed comes from one desktop run (1440 px wide) from a
+cloud container: a rough guide, and sizes count only replies that state their
+length. Menus, colour pairs, focus and
+reduced-motion behaviour were probed with a script on the same day.
+Motion was read from page counts, not watched live, unless a line says
+otherwise.
 
 The brief named four sites for this file. The BBF Awwwards page
 presents a property developer in Cyprus and Greece, so it was moved
@@ -44,6 +46,17 @@ Merged from the three sections below.
 8. **Motion with a way out**: sound, film and 3D have a visible
    off switch and a reduced-motion static state.
 
+On the other points of the ten (LEDGER 4mi):
+
+- Menus: few items; a language toggle in the corner; a footer with media, FAQ,
+  contact and privacy (OFFF Forum); a holding page needs no menu (C2).
+- Colour: white on near black at 17:1 or better; an accent only for a mark,
+  never for text (C2's magenta is 2.8:1).
+- Interaction: a ticket or RSVP button as a pill with a hover and focus state;
+  labelled fields; tap targets of 44 px (all three miss it).
+- Motion: every film, loop and 3D scene stops under reduced motion (C2 and
+  Susie & Jay keep one playing, faults).
+
 ## C2 Montréal (https://c2montreal.com) [S47324]
 
 - Sector: events and culture (a business and creative conference),
@@ -67,6 +80,18 @@ Merged from the three sections below.
   three sentences; the page names a contact. No proof is needed.
 - Speed: load 1.2 s, no paint entry recorded for the text (the page
   is script-built), 15 requests, about 1 MB.
+- Added under 4mi, measured on the same day:
+- Colour: white on near black (18.4:1); one magenta for the mark only, 2.8:1
+  against the ground, so never for text.
+- Menus: desktop: a French and English toggle top left and nothing else.
+  Phone: the same toggle. Footer: none; the contact is a mail link in the
+  text.
+- Interaction: two toggle controls; no form; no focus or hover state measured
+  beyond the toggle.
+- Motion (measured): no animation after load; the one video (the mark) keeps
+  playing under reduced motion (a fault).
+- Phone: no sideways scroll; 3 of 3 controls under 44 px; the text is 20 px or
+  larger.
 - Floor for this page type:
   1. A holding page says what is paused and when to look again.
   2. A contact route that is a plain mail link.
@@ -107,6 +132,17 @@ Merged from the three sections below.
   the first screen. Proof is the photograph of a real speaker.
 - Speed: load 1.0 s, first paint 0.7 s, largest paint 0.7 s, no
   layout shift, 74 requests, about 6.3 MB.
+- Added under 4mi, measured on the same day:
+- Colour: white on deep navy (18.4:1) over a graded photograph; no accent
+  colour; a white pill for the ticket.
+- Menus: desktop: about and a language link; the ticket button sits in the
+  picture. Phone: a hamburger icon; its panel: not checked. Footer: 8 links
+  (media room, FAQ, contact, privacy, social) and a sign-up with two choices.
+- Interaction: pill buttons, 0.1 s transition, hover change detected, 1 px
+  focus outline; six labelled fields.
+- Motion (measured): no animation after load; no video.
+- Phone: no sideways scroll; all 14 first-screen controls under 44 px; the
+  dates box and ticket button stay in the first screen.
 - Floor for this page type:
   1. A first screen that carries dates, venue and one ticket button.
   2. A wordmark so large that it is the page's picture.
@@ -151,6 +187,17 @@ Merged from the three sections below.
   date is in the title text and in the countdown further down.
 - Speed: load 1.3 s, first paint 0.6 s, largest paint 0.6 s, layout
   shift 0.41 (poor), 52 requests, about 5.9 MB.
+- Added under 4mi, measured on the same day:
+- Colour: white on near black (17.4:1) over a warm film grade; no accent.
+- Menus: header: none; a three-step progress line (intro, journey, wedding)
+  and four icons (sound, gallery, night mode, language) act as the menu.
+  Phone: the same. Footer: not checked.
+- Interaction: 0.4 s transitions, hover change detected, 2 px focus ring; 8 of
+  10 fields labelled.
+- Motion (measured): 12 animations after load, 3 under reduced motion; one
+  video keeps playing under reduced motion (a fault).
+- Phone: no sideways scroll; 7 of 21 first-screen controls under 44 px; the
+  first screen holds a caption and a step line only.
 - Floor for this page type:
   1. Date, place and an RSVP button reachable without a film.
   2. A timeline of times with an icon each.
