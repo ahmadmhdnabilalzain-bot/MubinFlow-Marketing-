@@ -6784,3 +6784,10 @@ The owner's words are in
   enforced that is not on the debt list, and on a debt list that
   grows or passes its date. The debt list holds today's unbuilt rules
   and only shrinks until it is empty.
+
+- **4my** (2026-12-17) Owner: "quotesdone technologies is a software
+  development company and "quotesdone" "mubinflow" "suno" are just
+  products of it". The company is described as a software development
+  company; QuotesDone, MubinFlow and Suno are its products. Any text
+  that names the seller (Stripe profile, invoices, the site's legal
+  lines) follows this.
