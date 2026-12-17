@@ -746,8 +746,8 @@
    ],
    "gap": [
     "Connector port, consent, capability and limit rows,",
-    "idempotency keys. No reversible flag, no uniform post-action",
-    "verification."
+    "idempotency keys. To build: reversible flag, uniform",
+    "post-action check."
    ],
    "ledger": ["4b", "4gd"]
   },
@@ -778,7 +778,7 @@
    ],
    "gap": [
     "Official APIs and sign-in only; secrets sealed in a vault.",
-    "No uniform revocation test per connector or version date", "row."
+    "To build: revocation test per connector, version date row."
    ],
    "ledger": ["4b"]
   },
@@ -833,8 +833,8 @@
     "packages/host-prod/src/capabilities.ts"
    ],
    "gap": [
-    "Consent, rights and link rows exist. No revoke-all that",
-    "stops queued actions at once; no shared-model training ban", "test."
+    "Consent, rights and link rows exist. To build: revoke-all",
+    "that stops queued actions, and a no-shared-training test."
    ],
    "ledger": ["4a", "4b"]
   },
@@ -848,8 +848,8 @@
     "packages/engine/src/marketing/spend.ts"
    ],
    "gap": [
-    "Spend ceiling, spike alarm, watch held. No tested emergency",
-    "pause or tracking-failure pause on a live ad account."
+    "Spend ceiling, spike alarm, watch held. To build: tested",
+    "emergency and tracking-failure pause on an ad account."
    ],
    "ledger": ["4g", "4lh"]
   },
@@ -894,8 +894,8 @@
     "packages/watch/src"
    ],
    "gap": [
-    "Row-level isolation, hashed audit, vault, scrub, id-only",
-    "logs. No injection defence in code; no retention or export", "flow."
+    "Row isolation, hashed audit, vault, scrub, id-only logs. To",
+    "build: untrusted-input guard, retention and export flow."
    ],
    "ledger": ["4mx"]
   },
@@ -910,7 +910,7 @@
    ],
    "gap": [
     "Two attempts, held actions retried until due, expiry told.",
-    "No error classes, rollback step or incident record."
+    "To build: error classes, rollback step, incident record."
    ],
    "ledger": ["4k", "4aa"]
   },

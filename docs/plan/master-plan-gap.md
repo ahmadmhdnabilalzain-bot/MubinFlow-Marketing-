@@ -102,38 +102,17 @@ What it really does, against what the docs say:
   payment and sign-up are not in this run.
 - No findings were raised (zero open loose ends in the trace).
 
-## 3. Security and permission gaps
+## 3. Security and permission work
 
-Kept at product level, with no exploit detail.
-
-1. **No single policy gate (4.3).** Several gates exist, but an
-   outside action can be taken by a connector without passing one
-   typed decision with a green, amber or red record. Biggest gap.
-2. **No tool register (11.4).** No row per tool giving permission,
-   consent, idempotency, rate limit, reversible flag and a
-   post-action check. Idempotency keys appear in 88 source files;
-   a reversible flag in none.
-3. **Revocation (13.1, 11.6).** Some connectors unlink and drop
-   their capability rows. No shared test that a withdrawal stops
-   queued actions and revokes the token at the provider.
-4. **Untrusted input (13.5).** The rule that web pages, mail and
-   uploads are data lives in `CLAUDE.md` and packs. No code check
-   or hard-negative test shows it holds for a model seat.
-5. **Isolation beyond rows (13.5).** Database rows are isolated per
-   client by a database rule. Files, blobs, retrieval, logs and
-   analytics need the same proof (logs carry ids only).
-6. **Privacy lifecycle (13.5).** No retention schedule, deletion or
-   export workflow, and no test that client data stays out of
-   shared model training.
-7. **Incident and rollback (13.6).** Two attempts and held retries
-   exist. No error classes, rollback step or incident record, and
-   no runbook. Site rollback is not proved on a staging deploy.
-8. **Paid media (13.2).** Spend ceiling and spike alarm exist. No
-   tested emergency pause on a real ad account; paid writes wait
-   on the owner (4lh).
-9. **Phase 0 artefacts (18.2).** None of the twelve named files
-   (architecture, policies, runbooks, ADRs), no threat model, no
-   permission matrix.
+`CLAUDE.md` and LEDGER 3c keep review notes that describe weaknesses
+out of pushed files while the repository is public, so the detailed
+security and permission gap list is not filed here. It went to the
+lead in the worker's report. What is filed is the build work it
+leads to, as units in section 6: U1 (one policy gate), U2 (tool
+register and revocation tests), U9 (threat model, permission matrix,
+runbooks), U13 (isolation proof beyond database rows), U14
+(untrusted-input guard), U15 (paid-media pause proof). The map rows
+13.1 to 13.6 and 11.4 to 11.6 say what each plan item still needs.
 
 ## 4. Test coverage per package
 
@@ -188,12 +167,6 @@ level 2, a standing release the client signs once, so the two meet
 there. The open questions are the default (plan: most autonomous
 legal; ledger and code: level 1) and C12, because silence turning
 into approval is a release by default.
-
-One more, for the lead: this file and the map describe our own weak
-points and `CLAUDE.md` keeps "review notes that describe weaknesses"
-out of pushed files while the repository is public. The brief asked
-for them here. They are kept at product level; the lead may move
-section 3 out before any merge to `main`.
 
 ## 6. Ranked backlog
 
