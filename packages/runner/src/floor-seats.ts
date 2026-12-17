@@ -24,13 +24,13 @@ export type MarketingFloorSeatsConfig = { root: string; relay?: string };
 export function marketingFloorSeats(job: string, c: MarketingFloorSeatsConfig):
   { writer: MarketingCouncilMember; checker: MarketingCouncilMember } {
   const writer = marketingGeminiCouncilMember({
-    id: "gemini-creative-director", http: fetchHttp, job,
+    id: "creative-director", http: fetchHttp, job,
     relay: c.relay ?? process.env[MARKETING_COUNCIL_RELAY_ENV]
       ?? DEFAULT_RELAY });
   const checker = marketingClaudeCouncilMember({ id: "claude-web-developer",
     agent: "web-developer", model: "claude-sonnet-5-5", root: c.root,
     client: "mubinflow-floor", clock: marketingTestClock().port,
-    ids: () => randomUUID(), maxTurns: 60, maxCostUsd: 4,
+    ids: () => randomUUID(), maxTurns: 60, maxCostUsd: 1,
     maxSeconds: 900 });
   const bad = marketingFloorSeatsRefusal(writer, checker,
     marketingFloorWriterModel(c.root));
