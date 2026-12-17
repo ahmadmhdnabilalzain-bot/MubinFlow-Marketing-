@@ -16,3 +16,4 @@ export { justify, justifyParagraph, TATWEEL } from "./kashida";
 export { renderForm, formArabicLines, FORM_KINDS, FORM_LANGS, FORM_LABELS,
   MAX_ROWS, parseForm, totals, type FormInput, type FormData, type FormKind,
   type FormLang } from "./forms";
+export { cardPage, nfcRecord, NTAG215_BYTES } from "./card-page";

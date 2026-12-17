@@ -1,0 +1,18 @@
+BEGIN:VCARD
+VERSION:4.0
+FN;ALTID=1;LANGUAGE=en:Sara Example
+FN;ALTID=1;LANGUAGE=ar:سارة المثال
+NICKNAME;LANGUAGE=ar:سارة المثال
+ORG;ALTID=2;LANGUAGE=en:Kuthban Contracting LLC
+ORG;ALTID=2;LANGUAGE=ar:كثبان للمقاولات
+TITLE;ALTID=3;LANGUAGE=en:Managing Director
+TITLE;ALTID=3;LANGUAGE=ar:المدير العام
+TEL;VALUE=uri;TYPE=work,voice;PREF=1:tel:+971501111111
+TEL;VALUE=uri;TYPE=work,voice:tel:+97140000000
+EMAIL;TYPE=work:sara@kuthban.example
+URL;TYPE=work:https://kuthban.example
+ADR;TYPE=work;LABEL="Office 1, Example Tower, Dubai":;;Office 1\, Example T
+ ower\, Dubai;;;;
+LANG;PREF=1:en
+LANG;PREF=2:ar
+END:VCARD

@@ -31,3 +31,4 @@ export { siteTokens, type CapturedBrand } from "./site-tokens";
 export { shadowTokens } from "./shadows";
 export { captureTokens, cssSources } from "./capture-tokens";
 export { designMd, type DesignExtras } from "./design-md";
+export { COVERS, coverFiles, inkOutside } from "./covers";

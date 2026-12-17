@@ -7,7 +7,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { type Check, type Identity, buildKit, parseIdentity }
   from "@payroll/marketing-brand-kit";
-import { arabicLines, type ArabicLine } from "./labels";
+import { arabicLines, label, type ArabicLine } from "./labels";
 import { allText } from "./content";
 import { arabicCheck, colourCheck, glyphCheck, heldValues, insideCheck,
   linkCheck, secretCheck } from "./checks";
@@ -22,6 +22,8 @@ import { profilePages, profilePdf } from "./profile-pdf";
 import { installGuide, signature } from "./signature";
 import { KitRefused, type DataSheet, type Lang, parseSheet } from "./types";
 import { vcard } from "./vcard";
+import { cardPage, nfcRecord } from "./card-page";
+import { cardPageCheck } from "./card-check";
 import { readZip, textOf } from "./zip";
 import { mm } from "./page";
 import { type FormRequest, formFiles } from "./kit-forms";
@@ -99,6 +101,14 @@ function contactFiles(id: Identity, en: View, ar: View | undefined,
     out.push({ path: `signature/email-signature-${n}.html`,
       bytes: Buffer.from(html), checks: [signatureCheck(`sig-${n}`, html,
         names), secretCheck(`sig-${n}`, html, held)] });
+    for (const v of [en, ...(ar ? [ar] : [])]) {
+      const page = cardPage(id, v, en, ar, i), pn = v.people[i]!.name;
+      out.push({ path: `card/${n}-${v.lang}.html`, bytes: Buffer.from(page),
+        checks: [cardPageCheck(`${n}-${v.lang}`, page, v.lang, [pn]),
+          secretCheck(`card-${n}-${v.lang}`, page, held)] });
+    }
+    out.push({ path: `nfc/${n}.json`, checks: [], bytes: Buffer.from(
+      nfcRecord(en, ar, i)) });
     const vc = vcard(en, ar, i);
     out.push({ path: `vcard/${n}.vcf`, bytes: Buffer.from(vc),
       checks: [vcardCheck(`vcard-${n}`, vc, names),
@@ -173,6 +183,8 @@ export async function buildBusinessKit(inp: Input): Promise<BusinessKit> {
   const arabic = arabicLines(vs.filter((v) => v.lang === "ar")
     .flatMap((v) => [...allText(v), ...v.people.flatMap(
       (p) => [p.name, p.title])]), "client");
+  arabic.push(...arabicLines([label("saveContact", "ar"),
+    label("scanToSave", "ar")], "label"));
   return finish(sheet, files, checks, vs, arabic, notes);
 }
 

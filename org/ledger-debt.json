@@ -876,15 +876,18 @@
  },
  {
   "id": "4nk",
-  "grade": "missing",
+  "grade": "partial",
   "unit": "w-brand-beat",
   "plan": [
-   "Nine logo and business-kit rivals and a capability matrix in",
-   "code; a test fails on any rival row we neither hold nor list (4nk)."
+   "The rule and its test stand (tools/brand-rivals.test.mjs). Open",
+   "gaps, each named with its unit in org/brand-matrix.json: logo",
+   "editor, mock-up scenes, wallet pass, card scan, card analytics,",
+   "contact enrichment."
   ],
   "files": [
    "org/brand-rivals.json",
-   "org/brand-matrix.json"
+   "org/brand-matrix.json",
+   "tools/brand-rivals.test.mjs"
   ],
   "due": "2026-12-19",
   "added": "2026-12-17"
