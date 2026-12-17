@@ -30,7 +30,7 @@ any new tool or export that makes or judges with a model must call
 `ensureReferences` / `marketingEnsureReferences` first and be listed in
 `org/reference-consumers.json` (LEDGER 4ny).
 
-# Unit: w-hx-<part> (HorizonX full study, one of three parts)
+# Unit: w-hx-<part> (HorizonX full study, one of four parts)
 
 ## Why
 The owner: "for horizonx its not just pictures. those guys have many
@@ -50,18 +50,26 @@ do anything HorizonX claims to do, however complex and advanced the
 designs are. Leave nothing out because it is hard.
 
 ## Parts (your start message names yours; file sets never overlap)
-- part a: /explore items, first half of the sorted URL list.
-- part b: /explore items, second half.
-- part c: everything else: /collections, every family page above,
-  /tools editors (their controls), /mcp and /docs (the agent
-  interface: tools, inputs, outputs), figma-plugin, download formats,
-  pricing and licence terms, the language versions, sounds, and every
-  claim the site makes about what it or its agent interface can do
-  (home, what-is-horizonx, about-us, faqs, compare, mcp, docs,
-  vibecoding): one row per claim, family `claim`, with the quoted
-  words, the page, and our holder or gap.
-Get the list with `node tools/web.mjs map https://horizonx.so` and sort
-it; part a takes the first ceil(n/2) /explore URLs.
+The site map is capped; use the sitemap index instead:
+`https://horizonx.so/sitemap.xml` lists sub-sitemaps (counts on 17 Dec):
+- part a: sitemap-products-sounds.xml (4853).
+- part b: sitemap-products-code.xml (476), -ui-ux (163),
+  -design-systems (31), -vibe-coding (16).
+- part d: sitemap-editors.xml (456), sitemap-tools.xml (397): the live
+  editors, their controls, ranges and exports.
+- part c: everything else: -3d-models (520), -3d-environments (33),
+  -game-assets (121), -assets (65), -branding (16), -icons (12),
+  icon-topics (20), collections (110), static (84), blog (99),
+  community (46), locales (59), categories (6), the /mcp and /docs
+  agent interface (tools, inputs, outputs), figma-plugin, download
+  formats, pricing and licence terms, and every claim the site makes
+  about what it or its agent interface can do (home, what-is-horizonx,
+  about-us, faqs, compare, mcp, docs, vibecoding): one row per claim,
+  family `claim`, with the quoted words, the page, and our holder or
+  gap. Part c owns `org/horizonx-catalogue/sitemap.json` (every URL of
+  every sub-sitemap) and the test in step 5.
+Rows for every URL are made by script; for sounds, the capture is the
+preview audio plus its measured length, loudness and character.
 
 ## Do
 1. For every URL in your part: read it (`node tools/web.mjs read` or
@@ -94,7 +102,7 @@ it; part a takes the first ceil(n/2) /explore URLs.
    the site map snapshot (`org/horizonx-catalogue/sitemap.json`, which
    you write from the map) has no row, if a row has neither `ours` nor
    `gap`, or if a held `ours` file does not exist. Plant each fault,
-   see it fail. Parts a and b: do not write this test; part c owns it.
+   see it fail. Parts a, b and d: do not write this test; part c owns it.
 6. Summary in `lab/w-hx-<part>/README.md`: counts per family, held vs
    gap, the strongest 10 things in your part that we do not have, and
    for each the kind of unit that would close it.
