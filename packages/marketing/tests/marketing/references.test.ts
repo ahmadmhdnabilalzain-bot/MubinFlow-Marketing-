@@ -15,6 +15,8 @@ import {
   marketingFileFloorVerdict, marketingFileVisualVerdict,
   marketingFinalApproval, marketingFloorJudge, marketingVisualJudge,
 } from "../../src/marketing/services";
+import { marketingLiveJudge } from
+  "../../src/marketing/services/floor-live-judge";
 import { marketingToolJudge } from
   "../../src/marketing/services/toolhost-make-judge";
 
@@ -115,6 +117,7 @@ describe("every package entry point refuses on an empty root", () => {
   const calls: [string, (...a: never[]) => unknown][] = [
     ["marketingFloorJudge", marketingFloorJudge],
     ["marketingVisualJudge", marketingVisualJudge],
+    ["marketingLiveJudge", marketingLiveJudge],
     ["marketingEffectPairJudge", marketingEffectPairJudge],
     ["marketingFileFloorVerdict", marketingFileFloorVerdict],
     ["marketingFileVisualVerdict", marketingFileVisualVerdict],
@@ -128,5 +131,27 @@ describe("every package entry point refuses on an empty root", () => {
     process.env.MARKETING_REPO_ROOT = empty;
     await expect(Promise.resolve().then(() => fn({} as never,
       {} as never, {} as never))).rejects.toThrow(/references missing/);
+  });
+});
+
+describe("marketingLiveJudge", () => {
+  it("refuses before any judge call when references are missing", async () => {
+    const saved = process.env.MARKETING_REPO_ROOT;
+    const empty = mkdtempSync(path.join(tmpdir(), "empty-live-"));
+    dirs.push(empty);
+    process.env.MARKETING_REPO_ROOT = empty;
+    let calls = 0;
+    const d = { shuffle: <T>(x: T[]) => x, judge: async () => {
+      calls += 1;
+      return { text: "{}", costUsd: 0, model: "m" };
+    } };
+    try {
+      await expect(marketingLiveJudge(d, "page", [], {} as never, {}))
+        .rejects.toThrow(/references missing/);
+    } finally {
+      if (saved === undefined) delete process.env.MARKETING_REPO_ROOT;
+      else process.env.MARKETING_REPO_ROOT = saved;
+    }
+    expect(calls).toBe(0);
   });
 });

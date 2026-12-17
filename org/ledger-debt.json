@@ -772,5 +772,23 @@
   ],
   "due": "2026-12-19",
   "added": "2026-12-17"
+ },
+ {
+  "id": "4nz",
+  "grade": "partial",
+  "unit": "w-learning-library",
+  "plan": [
+   "Now: dropped website concepts are kept as lesson candidates",
+   "(lesson-concept.ts); a test that no shown option is deleted is due",
+   "now. After the four category certificates: keep every",
+   "option shown to a client with its pick, every passing piece and every",
+   "rejection; derive why the pick won; feed the agents from the library;",
+   "the final reference check stays (4nt, 4nz)."
+  ],
+  "files": [
+   "packages/marketing/src/marketing/services/lesson-concept.ts"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-17"
  }
 ]

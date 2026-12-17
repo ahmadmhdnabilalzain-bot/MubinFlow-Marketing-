@@ -648,5 +648,13 @@
       "tools/references.test.mjs",
       "packages/marketing/tests/marketing/references.test.ts"
     ]
+  },
+  {
+    "id": "4nz",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/lessons-export.test.mjs"
+    ]
   }
 ]

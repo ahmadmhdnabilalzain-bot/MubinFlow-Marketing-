@@ -149,6 +149,19 @@
    ]
   },
   {
+   "path": "packages/marketing/src/marketing/services/floor-live-judge.ts",
+   "export": "marketingLiveJudge",
+   "needs": [
+    "pack",
+    "guidelines",
+    "evidence"
+   ],
+   "call": "marketingEnsureReferences",
+   "before": [
+    "asked("
+   ]
+  },
+  {
    "path": "packages/marketing/src/marketing/services/floor-pair.ts",
    "export": "marketingEffectPairJudge",
    "needs": [
