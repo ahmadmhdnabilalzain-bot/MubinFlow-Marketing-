@@ -20,3 +20,10 @@ lab/w-visual-audit/audit.md
 # (LEDGER 4mg, 4mt); ours are.
 lab/w-effects-beat/rivals/
 lab/w-effects-beat/pairs*/*/rival-*.png
+
+# Rival pictures are never committed (LEDGER 4mg); their sha256 list is.
+lab/w-visual-evidence/shots/
+lab/*/rivals/*.png
+lab/*/rivals/*.webp
+lab/*/rivals/*.jpg
+lab/*/side-by-side/
