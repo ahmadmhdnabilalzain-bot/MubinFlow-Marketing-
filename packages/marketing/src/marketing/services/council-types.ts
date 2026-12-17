@@ -8,6 +8,10 @@ import type { MarketingCouncilPhase } from "@payroll/contract";
 export type MarketingCouncilAsk = {
   phase: MarketingCouncilPhase; system: string; prompt: string;
   signal: AbortSignal;
+  /** A seat that means to ask again after a provider's 5xx calls this
+   * first; the council counts the retry against the run's failure
+   * budget and says whether it may go ahead (LEDGER 4mq). */
+  retry?: () => boolean;
 };
 
 /** A member's answer: its words and what the call cost, in USD. */
@@ -15,6 +19,9 @@ export type MarketingCouncilAnswer = {
   text: string; costUsd: number;
   /** The pack files the member read to answer, as `<pack>/<file>`. */
   filesRead?: string[];
+  /** Told by the council when the answer passed its shape and reading
+   * checks: a store of answers files it only then (LEDGER 4mq). */
+  confirm?: () => void;
 };
 
 /** A member of the council. `ask` throws when the model does not
@@ -27,6 +34,11 @@ export interface MarketingCouncilMember {
    * council then requires it to have read the website guide. */
   readonly readsPacks?: boolean;
   ask(a: MarketingCouncilAsk): Promise<MarketingCouncilAnswer>;
+  /** The most one `ask` of this phase can cost, in USD, for a prompt of
+   * this many characters, at the seat's measured ceiling (a retry is a
+   * counted slip, not part of it). Without it the council cannot be
+   * shown to fit a job's cap (LEDGER 4mq). */
+  worstAskUsd?(phase: MarketingCouncilPhase, promptChars: number): number;
 }
 
 /** What the caller may set. All have working defaults. */
@@ -41,4 +53,7 @@ export type MarketingCouncilOptions = {
   /** The id of the member that judges distinctness; by default the
    * creative director's seat, else the first. */
   judge?: string;
+  /** Ask a seat once more after a shape or reading slip; on unless
+   * set to false (LEDGER 4mq: a paid run needs it on). */
+  repair?: boolean;
 };

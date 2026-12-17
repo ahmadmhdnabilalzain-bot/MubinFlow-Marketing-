@@ -1,0 +1,39 @@
+{
+  "note": [
+    "Per-ask ceilings of the council's Claude seats (LEDGER 4mq): 1.5 x",
+    "the largest ask cost measured for the phase in lab/lead-family-",
+    "council, lead-family-council2, lead-family-council3 and",
+    "lab/w-gemini-cache/runs/invented (members.jsonl, Claude seats).",
+    "The seat's run is held to this budget. A refill draft uses draft,",
+    "a refill review uses review. distinct has no Claude measure (the",
+    "judge is Gemini): it takes review's ceiling."
+  ],
+  "factor": 1.5,
+  "perPhaseUsd": {
+    "brainstorm": {
+      "measuredUsd": 0.117606,
+      "ceilingUsd": 0.1764,
+      "from": "lead-family-council3"
+    },
+    "draft": {
+      "measuredUsd": 0.152359,
+      "ceilingUsd": 0.2285,
+      "from": "lead-family-council3"
+    },
+    "review": {
+      "measuredUsd": 0.116304,
+      "ceilingUsd": 0.1745,
+      "from": "lead-family-council"
+    },
+    "distinct": {
+      "measuredUsd": null,
+      "ceilingUsd": 0.1745,
+      "from": "unmeasured: review's ceiling"
+    },
+    "bench": {
+      "measuredUsd": 0.0112332,
+      "ceilingUsd": 0.0169,
+      "from": "w-gemini-cache (invented)"
+    }
+  }
+}

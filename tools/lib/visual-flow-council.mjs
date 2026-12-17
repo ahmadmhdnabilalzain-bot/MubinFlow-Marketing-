@@ -8,6 +8,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { register } from 'tsx/esm/api';
+import {
+  liveProblems, orderHash, seededRng, worstLines, writeStamp,
+} from './council-gate.mjs';
+import { resumable } from './council-resume.mjs';
+import { jobDir, readCap, readUsage, spentUsd } from './usage.mjs';
 
 register();
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
@@ -135,6 +140,30 @@ async function seatsFor(job, opts) {
   return marketingCouncilMembers(job, { root, dir: opts['run-dir'] });
 }
 
+/** The 4mq gate (council-gate.mjs) with its facts gathered: the
+ * run's own input checks, the worst case, the cap of the job. */
+function liveProblemsOf(input, members, opts, council) {
+  const root = process.env.MF_JOBS_ROOT;
+  const dir = root && input.job ? jobDir(root, input.job) : null;
+  return liveProblems({ input, opts, now: Date.now(),
+    preflight: council.marketingCouncilPreflight(input, members),
+    worst: council.marketingCouncilWorstCase(input, members),
+    cap: dir ? readCap(dir) : null,
+    held: dir ? spentUsd(readUsage(dir)) : 0 });
+}
+
+/** --preflight: what the live run would cost at worst, seat by seat,
+ * and whether the 4mq gate would let it start; nothing is asked. */
+function preflight(input, members, opts, council, fail) {
+  const worst = council.marketingCouncilWorstCase(input, members);
+  console.log('WORST CASE (no call is made):');
+  for (const l of worstLines(worst)) console.log(`  ${l}`);
+  const held = liveProblemsOf(input, members, opts, council);
+  if (held.length === 0) console.log('GATE: a live run may start');
+  else fail(held);
+  return worst;
+}
+
 /** The whole step. `deps`: refusals, needsOf (the flow's gates), write,
  * members (the configured list, or a module path in opts.members) and
  * runCouncil (for a test). Returns the run. */
@@ -164,11 +193,38 @@ export async function councilCommand(file, opts, deps) {
   if (first.length > 0) {
     return fail(first.map((b) => `${b} (found before any paid call)`));
   }
-  const members = deps.members ?? await seatsFor(input.job, opts);
-  const { marketingRunCouncil } = await import(
+  const council = await import(
     '../../packages/marketing/src/marketing/index.ts');
-  const run = await (deps.runCouncil ?? marketingRunCouncil)(input, members);
-  if (opts.out) fs.writeFileSync(opts.out, JSON.stringify(run, null, 1));
+  const rehearsal = opts.rehearse !== undefined;
+  const injected = deps.members !== undefined;
+  let members = deps.members ?? (rehearsal
+    ? council.marketingCouncilRehearsalMembers(input)
+    : await seatsFor(input.job, opts));
+  if (rehearsal && !opts['run-dir']) {
+    return fail(['a rehearsal files its stamp in --run-dir: give one']);
+  }
+  if (opts.preflight !== undefined) {
+    return preflight(input, members, opts, council, fail);
+  }
+  if (!rehearsal && !injected) {
+    const held = liveProblemsOf(input, members, opts, council);
+    if (held.length > 0) {
+      return fail(held.map((b) => `${b} (found before any paid call)`));
+    }
+  }
+  const resume = !rehearsal && opts['run-dir'] && !opts['no-resume']
+    ? resumable(members, opts['run-dir']) : null;
+  if (resume) members = resume.members;
+  const run = await (deps.runCouncil ?? council.marketingRunCouncil)(input,
+    members, { rng: seededRng(orderHash(input)),
+      repair: opts['no-repair'] === undefined });
+  if (resume) {
+    console.log(`resumed ${resume.stats.hits} answers, asked ${
+      resume.stats.asked}`);
+  }
+  if (opts.out && !rehearsal) {
+    fs.writeFileSync(opts.out, JSON.stringify(run, null, 1));
+  }
   if (run.status !== 'accepted') {
     return fail([`the council was refused: ${run.refusedWhy}`]);
   }
@@ -176,6 +232,12 @@ export async function councilCommand(file, opts, deps) {
   const { needs, producer, row } = early;
   const bad = deps.refusals(order, rec, doc, needs, producer, row);
   if (bad.length > 0) return fail(bad);
+  if (rehearsal) {
+    writeStamp(opts['run-dir'], orderHash(input));
+    console.log(`REHEARSAL PASSED: the whole flow, every gate and the `
+      + `record step (${run.seats.length} scripted members, USD 0)`);
+    return run;
+  }
   order.records.push(rec);
   deps.write(file, order);
   console.log(`RECORDED council-record by ${rec.role} (${run.seats.length} `

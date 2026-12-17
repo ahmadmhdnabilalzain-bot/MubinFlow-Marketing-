@@ -14,7 +14,12 @@ export type SentRequest = { at: number; model: string; system: string;
   parts: Part[] };
 
 const THINKING = { thinkingConfig: { thinkingLevel: limits.thinkingLevel } };
-const OUT = { maxOutputTokens: limits.maxOutputTokens };
+/** The most a call of this phase may write: the council's measured
+ * ceiling (org/gemini-limits.json councilCeilings), else the default. */
+const perPhase: Record<string, { maxOutputTokens: number }> =
+  limits.councilCeilings.perPhase;
+const outOf = (phase: string) => ({ maxOutputTokens:
+  perPhase[phase]?.maxOutputTokens ?? limits.maxOutputTokens });
 const IMAGE_TOKENS = 1120;
 
 /** What a part weighs in tokens, as the usage meter reckons it. */
@@ -70,7 +75,8 @@ export function reviewConfig(model: string, phase: string, system: string,
     cacheSavingMicros: number;
     why: "creative" | "cache" | "thinking-limit" } {
   if (phaseKind(phase) === "creative") {
-    return { config: { ...OUT }, prefixTokens: 0, cacheSavingMicros: 0,
+    return { config: { ...outOf(phase) }, prefixTokens: 0,
+      cacheSavingMicros: 0,
       why: "creative" };
   }
   const window = limits.cacheWindowMinutes * 60_000;
@@ -83,7 +89,8 @@ export function reviewConfig(model: string, phase: string, system: string,
   const saving = prefixTokens >= limits.cacheMinTokens
     ? prefixTokens * per : 0;
   const cache = saving > limits.thinkingSavingMicros;
-  return { config: cache ? { ...OUT } : { ...THINKING, ...OUT },
+  const out = outOf(phase);
+  return { config: cache ? { ...out } : { ...THINKING, ...out },
     prefixTokens, cacheSavingMicros: saving,
     why: cache ? "cache" : "thinking-limit" };
 }

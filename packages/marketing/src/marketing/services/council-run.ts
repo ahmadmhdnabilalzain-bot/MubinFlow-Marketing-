@@ -7,8 +7,9 @@
 // timed against a limit of five minutes it cannot raise; a run past
 // it, or one that fails any gate, comes back as a refused record.
 import {
-  marketingBrandKept, marketingBrandSourceProblems, MarketingCouncilRun,
-  MARKETING_COUNCIL_BACKS, MARKETING_COUNCIL_PACK,
+  marketingBrandKept, MarketingCouncilRun,
+  MARKETING_COUNCIL_BACKS, MARKETING_COUNCIL_FAILURES_MAX,
+  MARKETING_COUNCIL_PACK,
   MARKETING_COUNCIL_DRAFTS_MAX, MARKETING_COUNCIL_MEMBERS_MIN,
   MARKETING_COUNCIL_PICKS,
   MARKETING_COUNCIL_TARGET_MS, MARKETING_COUNCIL_VENDORS_MIN,
@@ -24,14 +25,11 @@ import { benchPrompt, benchResult, BENCH_SYSTEM, councilItems,
 import {
   brandProblems, conceptProblems, councilConcepts,
 } from "./council-concepts";
-import { coreHolds } from "./council-core";
 import {
   DISTINCT_SYSTEM, distinctPrompt, judgeOf, readPairs, SCOPE_SYSTEM,
 } from "./council-distinct";
-import {
-  familyScreenProblems, familyStatementProblems, isFamily,
-  reworkPacketProblems, reworkStatementProblems,
-} from "./council-family";
+import { isFamily } from "./council-family";
+import { councilPreflight } from "./council-preflight";
 import { hasArabic } from "./council-arabic";
 import { assignScreens, assignStatements } from "./council-assign";
 import { slotProblems, tally } from "./council-gates";
@@ -41,7 +39,7 @@ import {
   readConcepts, readNote, reviewPrompt,
 } from "./council-prompts";
 import {
-  each, elapsed, overLimit, startRun, type CouncilRun,
+  each, elapsed, Hold, overLimit, startRun, type CouncilRun,
 } from "./council-round";
 import type {
   MarketingCouncilAnswer, MarketingCouncilMember,
@@ -56,10 +54,6 @@ type Work = { notes: MarketingCouncilNote[];
   reviews: MarketingCouncilReview[]; picks: MarketingCouncilPick[];
   bench?: MarketingCouncilBench };
 
-/** Models that are a cheap seat: not allowed on a client job (LEDGER 4db). */
-const CHEAP = /haiku|flash|[-_]lite|[-_]mini\b|nano/i;
-const CLIENT_JOB = /^C-\d{4}-J\d{3}$/;
-
 class Refused extends Error {}
 
 /** The brand every concept keeps (LEDGER 4lu). A brand source that
@@ -69,12 +63,7 @@ function brandOf(i: MarketingCouncilInput): MarketingBrandKept {
   const logo = j === undefined ? undefined : { delivered: j.delivered,
     approved: j.approved, ...(j.file === undefined ? {} : { file: j.file }),
     ...(j.colours === undefined ? {} : { colours: j.colours }) };
-  const bad = marketingBrandSourceProblems(i.brandSource, logo);
-  const kept = marketingBrandKept(i.brandSource, logo);
-  if (bad.length > 0 || kept === null) {
-    stop(bad[0] ?? "brand source: it gives no brand to keep");
-  }
-  return kept as MarketingBrandKept;
+  return marketingBrandKept(i.brandSource, logo) as MarketingBrandKept;
 }
 function stop(why: string): never {
   throw new Refused(why);
@@ -277,6 +266,9 @@ function record(r: CouncilRun, i: MarketingCouncilInput, w: Work,
     ...(why === undefined ? {} : { refusedWhy: why.slice(0, 600) }),
     seats, ...rest, ...(refills.length === 0 ? {} : { refills }),
     ...(r.repairs.length === 0 ? {} : { repairs: r.repairs }),
+    ...(r.slips === 0 ? {} : { failureBudget: { limit:
+      MARKETING_COUNCIL_FAILURES_MAX, used: r.slips,
+      held: r.slips > MARKETING_COUNCIL_FAILURES_MAX } }),
     elapsedMs: ms, targetMs: MARKETING_COUNCIL_TARGET_MS,
     limitMs: r.limitMs, withinTarget: ms <= MARKETING_COUNCIL_TARGET_MS,
     phaseMs: Object.fromEntries(Object.entries(r.phaseMs).map(
@@ -296,21 +288,8 @@ export async function marketingRunCouncil(input: MarketingCouncilInput,
   const w: Work = { notes: [], drafts: [], refills: [], dropped: [],
     reviews: [], picks: [] };
   try {
-    if (!coreHolds(input.core)) stop("the core's hash is not the hash of "
-      + "its text");
-    if (input.statements.length < MARKETING_COUNCIL_PICKS) {
-      stop(`${input.statements.length} strategy statements: the five `
-        + "share none, so at least five are needed");
-    }
-    const cheap = members.filter((m) => CHEAP.test(m.model));
-    if (CLIENT_JOB.test(input.job) && cheap.length > 0) {
-      stop(`a client job takes no cheap seat (LEDGER 4db): `
-        + cheap.map((m) => `${m.id} on ${m.model}`).join(", "));
-    }
-    const bad = [...familyStatementProblems(input),
-      ...familyScreenProblems(input), ...reworkStatementProblems(input),
-      ...reworkPacketProblems(input)];
-    if (bad.length > 0) stop(`the brief's scope: ${bad.join("; ")}`);
+    const [first] = councilPreflight(input, members);
+    if (first !== undefined) stop(first);
     quorum(r, "the call to sit");
     const kept = brandOf(input);
     await brainstorm(r, input, kept, w);
@@ -319,7 +298,9 @@ export async function marketingRunCouncil(input: MarketingCouncilInput,
     await judge(r, input, w);
     return record(r, input, w);
   } catch (e) {
-    if (e instanceof Refused) return record(r, input, w, e.message);
+    if (e instanceof Refused || e instanceof Hold) {
+      return record(r, input, w, e.message);
+    }
     throw e;
   } finally {
     clearTimeout(timer);

@@ -1,0 +1,26 @@
+FAILS a1 no rehearsal needed
+FAILS a2 any order's stamp counts
+FAILS a3 an old stamp counts
+FAILS b input checks left out
+FAILS c cap not checked
+FAILS d repair/resume not required
+FAILS gate not applied to a live run
+FAILS rehearsal stamps a refused run
+FAILS rehearsal records the order
+FAILS resume never reads the answers
+FAILS resume key ignores the question
+FAILS same order is not dealt the same
+FAILS worst case leaves out the refill rounds
+FAILS a repair is not counted
+FAILS a failed ask is not counted
+FAILS a retry is always allowed
+FAILS the budget is three
+FAILS worst case has no slips
+FAILS an unconfirmed answer is filed
+FAILS the repair note is in the key
+FAILS preflight leaves out the slips line
+FAILS Gemini phase ceiling ignored
+FAILS Gemini worst ask ignores the phase
+FAILS Claude ceiling ignored
+FAILS run ignores its own input checks
+restored: gate tests pass
