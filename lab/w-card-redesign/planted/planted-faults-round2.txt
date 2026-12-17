@@ -1,0 +1,26 @@
+== PLANT cut ignores the mark (always arc)
+FAIL  tests/card-art.test.ts > cover made from the client's mark > cuts by the mark: step, arc and angle for three kits
+Tests  1 failed | 44 passed (45)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+== PLANT name drawn as plain text
+FAIL  tests/card-art.test.ts > content beyond a contact list > keeps the Arabic page mirrored and ordered with the new parts
+FAIL  tests/card-art.test.ts > content beyond a contact list > lists services as chips and fills the work strip
+FAIL  tests/card-art.test.ts > cover made from the client's mark > takes a cover picture when the sheet has one, tinted
+FAIL  tests/card-art.test.ts > name set in the kit's face > draws outlines, no font file, and names the text for readers
+== PLANT featured action dropped
+FAIL  tests/card-art.test.ts > content beyond a contact list > keeps the Arabic page mirrored and ordered with the new parts
+FAIL  tests/card-art.test.ts > content beyond a contact list > leads with the one action the sector wants
+FAIL  tests/card-art.test.ts > content beyond a contact list > lists services as chips and fills the work strip
+FAIL  tests/card-art.test.ts > cover made from the client's mark > takes a cover picture when the sheet has one, tinted
+== PLANT no entrance stagger delay
+FAIL  tests/card-art.test.ts > entrance motion > staggers cover, logo, portrait, name and sections in CSS only
+Tests  1 failed | 44 passed (45)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+== PLANT hero alignment ignores sector
+FAIL  tests/card-art.test.ts > content beyond a contact list > sets the hero start-aligned or centred by sector
+Tests  1 failed | 44 passed (45)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+== PLANT tagline not shortened
+FAIL  tests/card-art.test.ts > content beyond a contact list > shows a tagline cut from the about text, one sentence
+Tests  1 failed | 44 passed (45)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯

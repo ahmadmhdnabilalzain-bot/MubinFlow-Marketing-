@@ -591,22 +591,30 @@
   {
     "id": "4nu",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
       "org/reference-floor.json",
       "packages/contract/src/marketing-floor-aspects.ts",
       "packages/contract/tests/marketing-floor-all.test.ts",
       "packages/marketing/tests/marketing/floor-all-judge.test.ts",
-      "tools/visual-floor.test.mjs"
+      "tools/visual-floor.test.mjs",
+      "tools/visual-evidence.test.mjs",
+      "tools/category-certificate.test.mjs",
+      "test: 4nu a missing aspect fails, for each of the fifteen",
+      "test: 4nu a category with every aspect and proof is closed"
     ],
-    "fix": "Gate side done; the certificate is w-visual-evidence."
+    "fix": "None needed"
   },
   {
     "id": "4nv",
     "class": "rule",
-    "grade": "missing",
-    "evidence": [],
-    "fix": "being built by worker w-visual-evidence"
+    "grade": "enforced",
+    "evidence": [
+      "tools/visual-evidence.test.mjs",
+      "test: 4nv a page kind in the map must be captured or excused",
+      "tools/visual-recapture.test.mjs"
+    ],
+    "fix": "None needed"
   },
   {
     "id": "4nw",

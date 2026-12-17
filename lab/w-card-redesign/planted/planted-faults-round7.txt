@@ -1,0 +1,16 @@
+== PLANT portrait box as tall as the old picture (height attribute wins: photo fills the screen)
+FAIL  tests/card-band.test.ts > the first screen holds the name, the role and the main action > fits 360x740, every portrait kit, en and ar, light and dark
+FAIL  tests/card-band.test.ts > the first screen holds the name, the role and the main action > fits 390x844, every portrait kit, en and ar, light and dark
+Tests  2 failed | 80 passed (82)
+== PLANT portrait box back to a square
+FAIL  tests/card-band.test.ts > the first screen holds the name, the role and the main action > fits 360x740, every portrait kit, en and ar, light and dark
+FAIL  tests/card-band.test.ts > the first screen holds the name, the role and the main action > fits 390x844, every portrait kit, en and ar, light and dark
+Tests  2 failed | 80 passed (82)
+== PLANT tagline not clamped and name back at 44 in portrait
+FAIL  tests/card-band.test.ts > the first screen holds the name, the role and the main action > fits 360x740, every portrait kit, en and ar, light and dark
+FAIL  tests/card-band.test.ts > the first screen holds the name, the role and the main action > fits 390x844, every portrait kit, en and ar, light and dark
+Tests  2 failed | 80 passed (82)
+== PLANT contracting cut back to a step notch
+FAIL  tests/card-band.test.ts > the cut is one clean line or a clear shape, never a notch > has no vertical riser mid-way in any cut
+FAIL  tests/card-band.test.ts > the cut is one clean line or a clear shape, never a notch > is a straight line for a rectangle mark, with no step in it
+Tests  2 failed | 80 passed (82)

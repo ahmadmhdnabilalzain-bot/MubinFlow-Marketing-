@@ -1,0 +1,47 @@
+== PLANT no reduced-motion rule
+FAIL  tests/card-design.test.ts > Arabic mirror > is right to left, with Arabic words on every control
+FAIL  tests/card-design.test.ts > colour and contrast, light and dark > ships a dark set and respects reduced motion
+FAIL  tests/card-design.test.ts > icon actions > leaves out actions the sheet cannot back
+FAIL  tests/card-design.test.ts > portrait and its fallback > shows the photo, and no monogram, when the sheet has one
+FAIL  tests/card-page.test.ts > card page design and Arabic order > shows the portrait only when the sheet has one
+FAIL  tests/card-page.test.ts > digital card page > passes its own check, in both languages
+== PLANT monogram fallback removed
+FAIL  tests/card-design.test.ts > Arabic mirror > is right to left, with Arabic words on every control
+FAIL  tests/card-design.test.ts > icon actions > leaves out actions the sheet cannot back
+FAIL  tests/card-design.test.ts > portrait and its fallback > draws a monogram, not an image, when there is no photo
+FAIL  tests/card-design.test.ts > portrait and its fallback > fails when the portrait slot is gone, or both are drawn
+FAIL  tests/card-page.test.ts > digital card page > passes its own check, in both languages
+FAIL  tests/card-page.test.ts > kit wiring > writes a page per person and language and a tag record
+== PLANT arabic initials keep the article
+FAIL  tests/card-design.test.ts > portrait and its fallback > takes initials from Latin and from Arabic names
+Tests  1 failed | 30 passed (31)
+× takes initials from Latin and from Arabic names 8ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+== PLANT physical margin-left in css
+FAIL  tests/card-design.test.ts > Arabic mirror > lays out with logical sides only, so it mirrors by itself
+FAIL  tests/card-design.test.ts > Arabic mirror > renders mirrored in Chromium: call sits at the right
+Tests  2 failed | 29 passed (31)
+× lays out with logical sides only, so it mirrors by itself 5ms
+× renders mirrored in Chromium: call sits at the right 457ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+== PLANT muted text too pale
+FAIL  tests/card-design.test.ts > Arabic mirror > is right to left, with Arabic words on every control
+FAIL  tests/card-design.test.ts > colour and contrast, light and dark > holds 4.5:1 for every text pair, in both modes, for five kits
+FAIL  tests/card-design.test.ts > icon actions > leaves out actions the sheet cannot back
+FAIL  tests/card-design.test.ts > portrait and its fallback > shows the photo, and no monogram, when the sheet has one
+FAIL  tests/card-page.test.ts > card page design and Arabic order > shows the portrait only when the sheet has one
+FAIL  tests/card-page.test.ts > digital card page > passes its own check, in both languages
+== PLANT no dark scheme
+FAIL  tests/card-design.test.ts > Arabic mirror > is right to left, with Arabic words on every control
+FAIL  tests/card-design.test.ts > colour and contrast, light and dark > ships a dark set and respects reduced motion
+FAIL  tests/card-design.test.ts > icon actions > leaves out actions the sheet cannot back
+FAIL  tests/card-design.test.ts > portrait and its fallback > shows the photo, and no monogram, when the sheet has one
+FAIL  tests/card-page.test.ts > card page design and Arabic order > shows the portrait only when the sheet has one
+FAIL  tests/card-page.test.ts > digital card page > passes its own check, in both languages
+== PLANT map action dropped
+FAIL  tests/card-design.test.ts > Arabic mirror > is right to left, with Arabic words on every control
+FAIL  tests/card-design.test.ts > Arabic mirror > renders mirrored in Chromium: call sits at the right
+FAIL  tests/card-design.test.ts > icon actions > has call, email, WhatsApp, website and map, each icon and word
+Tests  3 failed | 28 passed (31)
+× has call, email, WhatsApp, website and map, each icon and word 6ms
+× is right to left, with Arabic words on every control 1ms
