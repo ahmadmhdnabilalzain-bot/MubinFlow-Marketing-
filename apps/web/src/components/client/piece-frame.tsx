@@ -11,7 +11,7 @@ import type { PostView } from "../../server/data/mine-types";
 import { cn } from "../../lib/cn";
 
 const FILM = /\.(mp4|webm)$/i;
-const url = (client: string, ref: string) => withBase(
+export const pieceUrl = (client: string, ref: string) => withBase(
   `/api/file/${encodeURIComponent(client)}/${ref.split("/")
     .map(encodeURIComponent).join("/")}`);
 
@@ -27,14 +27,16 @@ export async function PieceFrame({ post, client }:
   const style = { aspectRatio: String(shape.ratio) };
   const one = (ref: string, n: number) => FILM.test(ref)
     ? <video key={ref} controls playsInline preload="metadata"
-      src={url(client, ref)} style={style} aria-label={t("film")}
-      className="w-full bg-ink object-cover" />
+      src={pieceUrl(client, ref)} style={style} aria-label={t("film")}
+      className="w-full rounded-[1.6rem] bg-ink object-cover" />
     // eslint-disable-next-line @next/next/no-img-element
-    : <img key={ref} src={url(client, ref)} style={style}
+    : <img key={ref} src={pieceUrl(client, ref)} style={style}
       alt={t("picture", { n: n + 1 })}
-      className="w-full shrink-0 snap-center bg-wash object-cover" />;
+      className={"w-full shrink-0 snap-center rounded-[1.6rem] "
+        + "bg-wash object-cover"} />;
   return <figure className={cn("mx-auto w-full overflow-hidden "
-    + "rounded-[28px] border border-line bg-card shadow-sm", wide)}>
+    + "rounded-[2rem] bg-card p-1.5 shadow-[0_0_0_1px_var(--edge),"
+    + "var(--shadow-card),inset_0_1px_0_var(--edge-top)]", wide)}>
     <figcaption className={
       "flex items-center justify-between gap-2 px-4 py-3 text-xs"
     }>

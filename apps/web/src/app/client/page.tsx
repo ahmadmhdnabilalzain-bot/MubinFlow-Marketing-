@@ -1,9 +1,12 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import { BarChart3, Bell, CircleHelp, ListChecks, Receipt, Tags,
-  Sparkles } from "lucide-react";
+import { BarChart3, ListChecks, Receipt, Tags, Sparkles, ArrowRight,
+} from "lucide-react";
+import Link from "next/link";
 import { Refusal } from "../../components/refusal";
 import { Badge } from "../../components/ui/badge";
 import { Tile } from "../../components/client/tile";
+import { Ring } from "../../components/client/ring";
+import { pieceUrl } from "../../components/client/piece-frame";
 import { marketingFigureOfMeasure } from "@payroll/engine/marketing";
 import { asksOf } from "../../server/data/mine-ask";
 import { figuresOf } from "../../server/data/mine-figures";
@@ -31,29 +34,66 @@ export default async function ClientHome() {
   const open = qs.ok && qs.value ? qs.value.unanswered : 0;
   const n = (x: number) => count(locale, x);
   const first = seat.signer.name.split(" ")[0] ?? seat.signer.name;
-  return <div className="rise">
-    <p className="flex items-center gap-1.5 text-sm font-medium text-accent">
-      <Sparkles size={15} aria-hidden />{t("hello", { name: first })}</p>
-    <h1 className="mt-1 text-3xl font-semibold tracking-tight">
-      {t("title")}</h1>
-    <p className="mt-1 text-ink-2">{waiting + open === 0
-      ? t("clear") : t("lead")}</p>
-    <div className="mt-6 grid items-start gap-3 md:grid-cols-2">
-      <Tile href="/client/waiting" Icon={Bell} title={t("waiting")}
-        tone={waiting > 0 ? "alert" : "quiet"}
-        badge={<Badge tone={waiting > 0 ? "warn" : "neutral"}
-          className="figure">{n(waiting)}</Badge>} />
-      <Tile href="/client/questions" Icon={CircleHelp}
-        title={t("questions")} tone={open > 0 ? "alert" : "quiet"}
-        badge={<Badge tone={open > 0 ? "warn" : "neutral"}
-          data-testid="questions-count" className="figure">{n(open)}</Badge>}
-      />
+  const next = asks.ok ? asks.value.find((a) => a.type === "piece") : undefined;
+  const cover = next && next.type === "piece" ? next.post.media
+    .find((m) => !/\.(mp4|webm)$/i.test(m)) : undefined;
+  return <div className="stagger grid gap-4 sm:gap-5">
+    <section className={"surface-deep grid items-center gap-8 p-6 "
+      + "sm:p-10 md:grid-cols-[1.25fr_1fr]"}>
+      <div>
+        <p className={"flex items-center gap-1.5 text-sm font-medium "
+          + "text-deep-glow"}>
+          <Sparkles size={15} aria-hidden />{t("hello", { name: first })}</p>
+        <h1 className="display mt-3 text-[2.5rem] sm:text-6xl">{t("title")}</h1>
+        <p className="mt-3 max-w-md text-deep-mute sm:text-lg">
+          {waiting + open === 0 ? t("clear") : t("lead")}</p>
+        <dl className="mt-7 flex flex-wrap gap-3">
+          <Link href="/client/waiting" data-testid="tile-waiting" className={
+            "press rounded-2xl bg-white/10 px-4 py-3 ring-1 ring-white/15 "
+            + "hover:bg-white/15"}>
+            <dd className="display text-3xl figure">{n(waiting)}</dd>
+            <dt className="text-sm text-deep-mute">{t("waiting")}</dt></Link>
+          <Link href="/client/questions" data-testid="tile-questions"
+            className={"press rounded-2xl bg-white/10 px-4 py-3 ring-1 "
+              + "ring-white/15 hover:bg-white/15"}>
+            <dd data-testid="questions-count"
+              className="display text-3xl figure">{n(open)}</dd>
+            <dt className="text-sm text-deep-mute">{t("questions")}</dt></Link>
+        </dl>
+        {waiting > 0 ? <Link href="/client/waiting" className={
+          "press mt-6 inline-flex min-h-11 items-center gap-2 rounded-2xl "
+          + "bg-white px-5 text-sm font-semibold text-deep "
+          + "shadow-lg shadow-black/20"}>{t("reviewNow")}
+        <ArrowRight size={16} aria-hidden className="rtl:rotate-180" />
+        </Link> : null}
+      </div>
+      {cover && next && next.type === "piece" ? <Link
+        href="/client/waiting" aria-label={t("nextUp")}
+        className="group relative mx-auto block w-full max-w-[17rem]">
+        <span aria-hidden className={
+          "absolute inset-0 rotate-6 rounded-3xl bg-white/10 ring-1 "
+          + "ring-white/15"} />
+        <figure className={
+          "relative -rotate-3 overflow-hidden rounded-3xl bg-card "
+          + "text-ink shadow-2xl shadow-black/40 transition duration-500 "
+          + "group-hover:-rotate-1 group-hover:scale-[1.02]"}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={pieceUrl(seat.client, cover)} alt=""
+            className="aspect-square w-full object-cover" />
+          <figcaption className="px-4 py-3 text-xs font-semibold">
+            {t("nextUp")}</figcaption>
+        </figure></Link> : null}
+    </section>
+    <div className="grid gap-4 sm:gap-5 md:grid-cols-6">
       <Tile href="/client/setup" Icon={ListChecks} title={t("setup")}
-        badge={<Badge tone={done === 6 ? "accent" : "warn"}
-          className="figure" dir="ltr">{n(done)} / {n(6)}</Badge>} />
-      <Tile href="/client/figures" Icon={BarChart3} title={t("figures")}>
+        className="md:col-span-2" badge={<Ring value={done} max={6}>
+          <span dir="ltr" className="figure">{n(done)}</span></Ring>}>
+        <p className="mt-3 text-sm text-ink-2">{n(done)} {t("ofSix")}</p>
+      </Tile>
+      <Tile href="/client/figures" Icon={BarChart3} title={t("figures")}
+        className="md:col-span-4">
         {fig.ok && fig.value.targets.length > 0
-          ? <ul className="mt-3 grid gap-2 border-t border-line pt-3 text-sm">
+          ? <ul className="mt-4 grid gap-2.5 text-sm">
             {fig.value.targets.map((c) => {
               const m = marketingFigureOfMeasure(c.measure);
               return <li key={c.key}
@@ -64,8 +104,10 @@ export default async function ClientHome() {
                   {f(`standing.${c.standing}`)}</Badge></li>;
             })}</ul> : null}
       </Tile>
-      <Tile href="/client/plan" Icon={Tags} title={t("plan")} />
-      <Tile href="/client/orders" Icon={Receipt} title={t("orders")} />
+      <Tile href="/client/plan" Icon={Tags} title={t("plan")}
+        className="md:col-span-3" />
+      <Tile href="/client/orders" Icon={Receipt} title={t("orders")}
+        className="md:col-span-3" />
     </div>
   </div>;
 }

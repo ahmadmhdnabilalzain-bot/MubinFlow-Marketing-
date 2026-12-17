@@ -31,8 +31,8 @@ export async function PostsView({ posts }: { posts: PostCard[] }) {
         <dl className="mt-3 grid grid-cols-2 gap-2 text-center">
           {SHOWN.map((k) => {
             const v = last?.figures[k];
-            return <div key={k} className="rounded-xl bg-wash p-2">
-              <dd className="text-lg font-semibold">
+            return <div key={k} className="rounded-2xl bg-wash p-2.5">
+              <dd className="display figure text-xl">
                 {v === null || v === undefined ? <span
                   className="text-sm font-normal text-ink-2">
                   {t("notGiven")}</span> : num(locale, v, 0)}</dd>

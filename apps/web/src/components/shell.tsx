@@ -5,45 +5,57 @@ import { signOut } from "../app/auth-actions";
 import type { Seat } from "../server/seat";
 import { LangSwitch } from "./lang-switch";
 
-/** The frame of every signed-in page: brand, language, who, sign out.
- * Phone first: one row that never wraps. */
-export async function Shell({ seat, home, children, wide, nav }: {
+/** The frame of every signed-in page: a glass bar with the brand, the
+ * places, then language, help, and the person. One row that never
+ * wraps on a phone. */
+export async function Shell({ seat, home, children, wide, nav, actions }: {
   seat: Seat; home: string; children: React.ReactNode; wide?: boolean;
-  nav?: React.ReactNode }) {
+  nav?: React.ReactNode; actions?: React.ReactNode }) {
   const t = await getTranslations("shell");
-  const frame = `mx-auto px-4 ${wide ? "max-w-7xl" : "max-w-3xl"}`;
+  const frame = `mx-auto px-4 sm:px-6 ${wide ? "max-w-7xl" : "max-w-5xl"}`;
+  const initial = [...seat.signer.name][0] ?? "M";
   return <div className="min-h-dvh">
-    <header className={
-      "sticky top-0 z-10 border-b border-line bg-paper/90 "
-      + "backdrop-blur"
-    }>
-      <div className={`${frame} flex items-center justify-between gap-2 py-2`}>
-        <Link href={home} className={
-          "flex items-center gap-2 font-semibold tracking-tight"
-        }>
-          <span aria-hidden className={
-            "grid size-8 place-items-center rounded-lg bg-accent "
-            + "text-sm font-bold text-accent-ink shadow-sm"
-          }>M</span>
-          <span className="hidden sm:inline">{t("brand")}</span>
-        </Link>
-        {nav}
-        <div className="flex items-center gap-1">
-          <LangSwitch />
-          <form action={signOut}>
-            <button type="submit" aria-label={t("signOut")} title={t("signOut")}
-              className={
-                "inline-flex min-h-11 items-center gap-2 rounded-xl "
-                + "px-3 text-sm text-ink-2 hover:bg-wash"
-              }>
-              <LogOut size={18} aria-hidden />
-              <span className="hidden sm:inline">{seat.signer.name}</span>
-            </button>
-          </form>
+    <header className="sticky top-0 z-30 pt-2 sm:pt-3">
+      <div className={`${frame}`}>
+        <div className={"surface-glass flex items-center justify-between "
+          + "gap-2 rounded-2xl px-2.5 py-1.5 sm:px-3"}>
+          <Link href={home} className={
+            "flex items-center gap-2.5 font-semibold tracking-tight"
+          }>
+            <span aria-hidden className={
+              "display grid size-9 place-items-center rounded-xl "
+              + "bg-[linear-gradient(150deg,#19a595,var(--color-accent))] "
+              + "text-base text-accent-ink "
+              + "shadow-[inset_0_1px_0_rgba(255,255,255,.35)]"
+            }>M</span>
+            <span className="display hidden text-lg sm:inline">
+              {t("brand")}</span>
+          </Link>
+          {nav}
+          <div className="flex items-center gap-0.5 sm:gap-1">
+            <LangSwitch />
+            {actions}
+            <form action={signOut}>
+              <button type="submit" aria-label={t("signOut")}
+                title={t("signOut")} className={
+                  "group flex min-h-11 items-center gap-2 rounded-xl "
+                  + "px-1.5 text-sm text-ink-2 hover:bg-wash"
+                }>
+                <span aria-hidden className={
+                  "grid size-8 place-items-center rounded-full bg-wash "
+                  + "text-xs font-semibold text-ink"
+                }>{initial}</span>
+                <span className="hidden lg:inline">{seat.signer.name}
+                </span>
+                <LogOut size={16} aria-hidden className={
+                  "hidden text-ink-3 group-hover:text-ink sm:block"} />
+              </button>
+            </form>
+          </div>
         </div>
       </div>
     </header>
-    <main className={`${frame} pb-24 pt-6`}>
+    <main className={`${frame} pb-32 pt-6 sm:pt-10 md:pb-16`}>
       {children}
     </main>
   </div>;

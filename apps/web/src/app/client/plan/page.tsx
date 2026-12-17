@@ -1,15 +1,19 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
+import { Check } from "lucide-react";
 import { Refusal } from "../../../components/refusal";
 import { PricedLines } from "../../../components/client/priced";
 import { Badge } from "../../../components/ui/badge";
-import { Card } from "../../../components/ui/card";
+import { Card, PageHead } from "../../../components/ui/card";
+import { Money } from "../../../components/ui/money";
 import { offeredTiers, moneyOf } from "../../../server/data/mine-money";
 import { requireClientPerson } from "../../../server/seat";
 import { isLocale } from "../../../i18n/config";
-import { aedFils, day } from "../../../lib/format";
+import { day } from "../../../lib/format";
 import { pageTitle } from "../../../lib/page-title";
 
+const MINE = "shadow-[0_0_0_2px_var(--color-accent),"
+  + "var(--shadow-lift)]";
 export const generateMetadata = pageTitle("clientPlan");
 
 export default async function Plan() {
@@ -26,45 +30,48 @@ export default async function Plan() {
   const order = money.value.orders.find((o) => o.month === month
     && o.tier !== "study");
   const name = (x: string) => n.has(x as never) ? n(x as never) : x;
-  return <div className="rise">
-    <h1 className="text-3xl font-semibold tracking-tight">{t("title")}</h1>
-    <p className="mt-1 text-ink-2">{t("lead")}</p>
-    <Card className="mt-5" data-testid="chosen">
-      {order ? <>
-        <div className="flex flex-wrap items-center gap-2">
-          <h2 className="text-lg font-semibold">{name(order.tier)}</h2>
+  return <div className="stagger">
+    <PageHead title={t("title")} lead={t("lead")} />
+    <Card deep data-testid="chosen">
+      {order ? <div className="grid gap-6 md:grid-cols-[1fr_1.2fr]
+        md:items-center">
+        <div>
           <Badge tone={order.state === "paid" ? "accent" : "warn"}>
             {t(`orderState.${order.state}` as never)}</Badge>
+          <h2 className="display mt-3 text-4xl">{name(order.tier)}</h2>
+          <p className="mt-1 text-deep-mute">
+            {t("chosen", { month: day(locale, `${order.month}-01`) })}</p>
+          <div className="mt-5 text-deep-ink">
+            <Money l={locale} amount={(order.grossFils
+              - (order.creditFils ?? 0)) / 100} size="xl" />
+          </div>
         </div>
-        <p className="mb-3 text-sm text-ink-2">
-          {t("chosen", { month: day(locale, `${order.month}-01`) })}</p>
-        <PricedLines s={order} /></>
-        : <p className="text-ink-2">{t("notChosen")}{" "}
-          <Link href="/client/waiting" className="font-medium text-accent">
-            {t("choose")}</Link></p>}
+        <div className="rounded-2xl bg-card p-5 text-ink shadow-xl
+          shadow-black/25"><PricedLines s={order} /></div>
+      </div> : <p className="text-deep-mute">{t("notChosen")}{" "}
+        <Link href="/client/waiting" className="font-semibold
+          text-deep-glow underline underline-offset-4">
+          {t("choose")}</Link></p>}
     </Card>
-    <h2 className="mb-2 mt-6 text-lg font-semibold">{t("offered")}</h2>
+    <h2 className="display mb-1 mt-12 text-2xl">{t("offered")}</h2>
     {!tiers.value || tiers.value.tiers.length === 0
-      ? <Card className="text-ink-2">{t("none")}</Card>
-      : <div className="grid gap-3">
+      ? <Card className="mt-3 text-ink-2">{t("none")}</Card>
+      : <div className="mt-3 grid gap-4">
         <p className="text-xs text-ink-3">
           {t("version", { n: tiers.value.version })}</p>
-        <div className="grid items-start gap-3 lg:grid-cols-3">
+        <div className="grid items-start gap-4 lg:grid-cols-3">
           {tiers.value.tiers.map((x) => {
             const mine = order?.tier === x.tier;
             return <Card key={x.tier} data-testid={`tier-${x.tier}`}
-              className={mine ? "border-accent ring-2 ring-accent/20"
-                : ""}>
-              <div className="mb-3 flex flex-wrap items-center gap-2">
-                <h3 className="text-base font-semibold">{name(x.tier)}
-                </h3>
-                {mine ? <Badge tone="accent">{t("yours")}</Badge> : null}
+              className={mine ? MINE : ""}>
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="display text-xl">{name(x.tier)}</h3>
+                {mine ? <Badge tone="accent"><Check size={12}
+                  aria-hidden />{t("yours")}</Badge> : null}
               </div>
-              <p className="mb-3 flex flex-wrap items-baseline gap-x-1.5
-                border-b border-line pb-3">
-                <span dir="ltr" className="whitespace-nowrap text-xl
-                  font-semibold tracking-tight">
-                  {aedFils(locale, x.grossFils)}</span>
+              <p className="mb-4 mt-4 flex flex-wrap items-baseline
+                gap-x-2 border-b border-line pb-4">
+                <Money l={locale} amount={x.grossFils / 100} size="xl" />
                 <span className="whitespace-nowrap text-sm text-ink-2">
                   {t("perPackage")}</span></p>
               <PricedLines s={x} /></Card>;

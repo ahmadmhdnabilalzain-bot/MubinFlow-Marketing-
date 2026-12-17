@@ -12,7 +12,7 @@ import { Tiers } from "../../../components/client/tiers";
 import { Refusal } from "../../../components/refusal";
 import { Badge } from "../../../components/ui/badge";
 import { Empty } from "../../../components/states/empty";
-import { Card } from "../../../components/ui/card";
+import { Card, PageHead } from "../../../components/ui/card";
 import { priced } from "../../../server/data/mine-money";
 import { asksOf } from "../../../server/data/mine-ask";
 import type { Ask, Tier } from "../../../server/data/mine-types";
@@ -33,19 +33,19 @@ export default async function Waiting({ searchParams }: {
   const r = await asksOf(seat, seat.client);
   if (!r.ok) return <Refusal code={r.code} message={r.message} />;
   const card = async (a: Ask) => {
-    if (a.type === "piece") return <Card key={a.action}>
-      <Badge tone="warn">{t("piece")}</Badge>
-      <div className="mt-3"><Versions post={a.post} />
-        <PieceFrame post={a.post}
-        client={seat.client} /></div>
-      <div className="mt-4 grid gap-1">
+    if (a.type === "piece") return <Card key={a.action} className={
+      "grid gap-6 md:grid-cols-[minmax(0,19rem)_1fr] md:items-start"}>
+      <PieceFrame post={a.post} client={seat.client} />
+      <div className="grid content-start gap-1">
+        <Badge tone="warn" className="mb-3 w-fit">{t("piece")}</Badge>
+        <Versions post={a.post} />
         <ApprovePiece action={a.action} hash={a.hash}
           to="/client/waiting" />
         <NoBox about={{ type: "piece", action: a.action }}
           to="/client/waiting" />
         <Link href={`/client/piece/${a.post.id}`} className={
           "flex min-h-11 items-center justify-center gap-1 text-sm "
-          + "text-ink-2"
+          + "font-medium text-ink-2 hover:text-ink"
         }>{t("open")}<ChevronRight size={16} aria-hidden
           className="rtl:rotate-180" /></Link>
       </div></Card>;
@@ -58,7 +58,7 @@ export default async function Waiting({ searchParams }: {
     const lines = tiers ? await priced(a.body.tiers) : [];
     return <Card key={a.id}>
       <Badge tone="accent">{t("document")}</Badge>
-      <h2 className="mt-2 text-lg font-semibold">{a.name}</h2>
+      <h2 className="display mt-3 text-2xl">{a.name}</h2>
       <p className="text-xs text-ink-2">{t("version", { n: a.version,
         at: day(locale, a.date) })}</p>
       <div className="mt-4">
@@ -74,11 +74,9 @@ export default async function Waiting({ searchParams }: {
       </details>
     </Card>;
   };
-  return <div className="rise">
-    <h1 className="text-3xl font-semibold tracking-tight">{t("title")}
-    </h1>
-    <p className="mt-1 text-ink-2">{t("lead")}</p>
-    <div className="mt-4"><Notice q={q} /></div>
+  return <div className="stagger">
+    <PageHead title={t("title")} lead={t("lead")} />
+    <Notice q={q} />
     {r.value.length === 0 ? <Empty Icon={PartyPopper} testId="nothing-waits"
       title={t("nothing")} lead={t("nothingLead")} /> : null}
     <div className="grid gap-4">{await Promise.all(r.value.map(card))}

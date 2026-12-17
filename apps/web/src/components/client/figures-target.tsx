@@ -26,13 +26,13 @@ export async function TargetView({ c, operator }:
   return <Card data-testid="target" data-standing={c.standing}>
     <div className="flex items-start justify-between gap-3">
       <div className="min-w-0">
-        <h3 className="text-lg font-semibold">{name}</h3>
+        <h3 className="display text-xl">{name}</h3>
         <p className="text-xs text-ink-2">{platform}</p></div>
       <Badge tone={TONE[c.standing]}>{t(`standing.${c.standing}`)}</Badge>
     </div>
     {c.standing === "not-read" ? null : <p className="mt-3 flex flex-wrap
       items-baseline gap-x-2">
-      <span dir="ltr" className="text-4xl font-semibold tracking-tight"
+      <span dir="ltr" className="display figure text-6xl"
         data-testid="hero">{n(c.actual)}</span>
       <span className="text-sm text-ink-2">{t("heroPath", {
         low: n(c.pathLow), high: n(c.pathHigh) })}</span></p>}

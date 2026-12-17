@@ -16,7 +16,7 @@ import {
 import { Refusal } from "../../../components/refusal";
 import { Tick } from "../../../components/client/form";
 import { Button } from "../../../components/ui/button";
-import { Card } from "../../../components/ui/card";
+import { Card, PageHead } from "../../../components/ui/card";
 import { saveChoices } from "../actions";
 import { setupOf } from "../../../server/data/mine-setup";
 import { requireClientPerson } from "../../../server/seat";
@@ -52,39 +52,42 @@ export default async function Setup({ searchParams }: {
   const body = { business: Business, files: Files, platforms: Platforms,
     content: Content, budgets: Budgets, people: People }[step];
   const done = STEPS.filter((s) => v.steps[s]).length;
-  return <div className="rise">
-    <h1 className="text-3xl font-semibold tracking-tight">{t("title")}</h1>
-    <p className="mt-1 text-ink-2">{t("lead", { done, all: STEPS.length })}
-    </p>
+  return <div className="stagger">
+    <PageHead title={t("title")}
+      lead={t("lead", { done, all: STEPS.length })} />
     <div role="progressbar" aria-valuemin={0} aria-valuemax={STEPS.length}
       aria-valuenow={done} aria-label={t("steps")} className={
-        "mt-4 h-1.5 overflow-hidden rounded-full bg-wash"}>
-      <div className="h-full rounded-full bg-accent transition-all"
+        "mb-5 h-1.5 overflow-hidden rounded-full bg-line"}>
+      <div className="bar-fill h-full rounded-full bg-accent"
         style={{ width: `${Math.round(100 * done / STEPS.length)}%` }} />
     </div>
-    <ol className="mt-4 flex gap-1.5" aria-label={t("steps")}>
-      {STEPS.map((s, n) => <li key={s} className="flex-1">
+    <ol className="grid grid-cols-6 gap-1.5" aria-label={t("steps")}>
+      {STEPS.map((s, n) => <li key={s}>
         <Link href={`/client/setup?step=${s}`}
           aria-current={s === step ? "step" : undefined}
-          className={cn("flex min-h-11 flex-col items-center "
-            + "justify-center rounded-xl border text-[11px] font-medium",
-          s === step ? "border-accent bg-accent-wash text-accent"
-            : v.steps[s] ? "border-accent/25 bg-card text-accent"
-              : "border-line bg-card text-ink-2")}>
-          {v.steps[s] ? <Check size={14} aria-hidden /> : <span>{n + 1}
-          </span>}
-          <span className="hidden sm:block">{t(`step.${s}`)}</span>
+          className={cn("press flex min-h-14 flex-col items-center "
+            + "justify-center gap-1 rounded-2xl px-1 py-2 text-[11px] "
+            + "font-medium transition-colors sm:text-xs",
+          s === step ? "bg-accent text-accent-ink "
+            + "shadow-[inset_0_1px_0_rgba(255,255,255,.25)]"
+            : v.steps[s] ? "surface text-accent"
+              : "surface text-ink-2")}>
+          <span className="grid size-6 place-items-center rounded-full
+            text-xs font-semibold">
+            {v.steps[s] ? <Check size={15} aria-hidden /> : n + 1}</span>
+          <span className="hidden max-w-full truncate sm:block">
+            {t(`step.${s}`)}</span>
         </Link>
       </li>)}
     </ol>
     <Card className="mt-5">
-      <h2 className="text-lg font-semibold">{t(`step.${step}`)}</h2>
+      <h2 className="display text-2xl">{t(`step.${step}`)}</h2>
       <p className="mb-4 mt-1 text-sm text-ink-2">{t(`stepLead.${step}`)}</p>
       <Notice q={q} />
       {await body({ v })}
     </Card>
     <Card className="mt-5" data-testid="setup-choices">
-      <h2 className="text-lg font-semibold">{w.choices}</h2>
+      <h2 className="display text-xl">{w.choices}</h2>
       <form action={saveChoices} className="mt-3 grid gap-4">
         {MARKETING_SETUP_SETTINGS.map((x) => <fieldset key={x.id}
           className="grid gap-2" data-testid={`setting-${x.id}`}>
@@ -101,14 +104,14 @@ export default async function Setup({ searchParams }: {
       </form>
     </Card>
     <Card className="mt-5" data-testid="setup-items">
-      <h2 className="text-lg font-semibold">{w.connect}</h2>
+      <h2 className="display text-xl">{w.connect}</h2>
       <ul className="mt-3 grid gap-1 text-sm">
         {MARKETING_SETUP_ITEMS.map((i) => <li key={i.line}
           data-line={i.line}>{i[lang]}</li>)}
       </ul>
     </Card>
     <Card className="mt-5" data-testid="setup-expectation">
-      <h2 className="text-lg font-semibold">{w.expect}</h2>
+      <h2 className="display text-xl">{w.expect}</h2>
       <p className="mt-2 text-sm text-ink-2">
         {MARKETING_EXPECTATION_TEXT[lang]}</p>
     </Card>
