@@ -1,0 +1,50 @@
+{
+  "job": "INT-social-templates",
+  "subject": "blueprint-ar",
+  "judge": "claude-opus-5-5",
+  "costUsd": 0.09249160000000001,
+  "ours": {
+    "type": 8,
+    "colour": 7,
+    "layout": 7,
+    "imagery": 6,
+    "clarity": 8,
+    "originality": 6
+  },
+  "rivals": [
+    {
+      "type": 6,
+      "colour": 6,
+      "layout": 6,
+      "imagery": 6,
+      "clarity": 5,
+      "originality": 4
+    },
+    {
+      "type": 4,
+      "colour": 4,
+      "layout": 3,
+      "imagery": 4,
+      "clarity": 4,
+      "originality": 2
+    },
+    {
+      "type": 5,
+      "colour": 6,
+      "layout": 4,
+      "imagery": 5,
+      "clarity": 4,
+      "originality": 5
+    }
+  ],
+  "outcome": "pass",
+  "best": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "imagery": 6,
+    "clarity": 5,
+    "originality": 5
+  },
+  "falls": []
+}

@@ -18,6 +18,7 @@ export interface SetPlan {
   lang: Lang;
   brand: SocialBrand;
   family: string;
+  proof?: boolean;
   /** One entry per slide, in order. */
   slides: { copy: SlideCopy; photo?: string | null; lang?: Lang }[];
 }
@@ -49,6 +50,7 @@ export function slidesOf(p: SetPlan): SlideInput[] {
     role: p.kind === "post" ? "post" : p.kind === "story" ? "story"
       : i === 0 ? "cover" : i === n - 1 ? "closing" : "inner",
     shape: p.shape, lang: s.lang ?? p.lang, brand: p.brand, family: p.family,
+    ...(p.proof ? { proof: true } : {}),
     copy: s.copy, photo: s.photo ?? null, index: i + 1, total: n }));
 }
 

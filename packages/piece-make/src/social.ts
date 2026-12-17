@@ -20,11 +20,12 @@ export function planOf(c: Ctx, raws: string[]): MarketingSetPlan {
   const soc = c.refs.social!;
   const beats = c.spec.beats;
   const lang = isArabic(beats.map((b) => b.text).join(" ")) ? "ar" : "en";
-  const fam = soc.family ? marketingFamilyOf(soc.family)
+  const fam = soc.family ? marketingFamilyOf(soc.family, soc.proof)
     : marketingPickFamily(soc.sector, soc.clientKey, soc.taken ?? []);
   const kind = c.spec.kind === "picture" ? "post"
     : c.spec.kind === "story" ? "story" : "carousel";
   return { kind, shape: shapeOf(c), lang, brand: soc.brand, family: fam.id,
+    ...(soc.proof ? { proof: true } : {}),
     slides: raws.map((photo, i) => {
       const beat = beats[Math.min(i, beats.length - 1)]!;
       const more = soc.slides?.[i] ?? {};

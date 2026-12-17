@@ -3,12 +3,14 @@
 // director's seat (Claude, metered through the usage gateway).
 //   node --import tsx tools/floor-social.mjs --job INT-x --subject s
 //     --ours a.jpg b.jpg c.jpg --rivals r1.jpg r2.jpg r3.jpg
-//     --out verdict.json [--seed n]
+//     --out verdict.json [--seed n] [--runs 3]
+// With --runs n the judge is asked n times (a different blind order
+// each) and the verdict is the median of each point.
 // The rival pictures are crops of their real posts, held out of git.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { compare, parseScores, taskOf } from './lib/floor-social.mjs';
+import { aggregate, parseScores, taskOf } from './lib/floor-social.mjs';
 import {
   ensureReferences, evidencePictures,
 } from './lib/ensure-references.mjs';
@@ -28,9 +30,13 @@ export function parseArgs(argv) {
       while (i + 1 < argv.length && !argv[i + 1].startsWith('--')) {
         to.push(argv[++i]);
       }
-    } else if (['--job', '--subject', '--out', '--seed'].includes(k)) {
+    } else if (['--job', '--subject', '--out', '--seed', '--runs']
+      .includes(k)) {
       a[k.slice(2)] = argv[++i];
     } else throw new Error(`unknown argument ${k}`);
+  }
+  if (a.runs !== undefined && !(Number(a.runs) >= 1)) {
+    throw new Error('--runs is a number from 1');
   }
   for (const k of ['job', 'subject', 'out']) {
     if (!a[k]) throw new Error(`--${k} is required`);
@@ -50,6 +56,23 @@ export function panel(a, shuffle) {
       name: `${'ABCD'[i]}-picture${k + 1}${path.extname(f.name)}` })) }));
 }
 
+async function once(a, i, seat, claudeAsk) {
+  const { withUsage } = await import('./lib/usage.mjs');
+  const { buildSystem } = await import('./media-review.mjs');
+  const order = panel(a, shuffler(a.seed === undefined ? undefined
+    : Number(a.seed) + i));
+  const r = await withUsage({ job: a.job, step: 'floor-social',
+    role: 'creative-director' }, () => claudeAsk({ model: seat,
+    system: buildSystem('creative-director').text, task: taskOf(order),
+    files: order.flatMap((e) => e.files) }));
+  if (r.model !== seat) throw new Error(`seat ${seat}, got ${r.model}`);
+  fs.appendFileSync(`${a.out}.answers.txt`, `--- run ${i + 1}\n${r.text}\n`);
+  const j = parseScores(r.text, 'ABCD'.slice(0, order.length).split(''));
+  const at = (w) => j['ABCD'[order.findIndex((e) => e.who === w)]];
+  return { ours: at('ours'), rivals: a.rivals.map((p) => at(p)),
+    costUsd: r.costUsd };
+}
+
 export async function main(argv) {
   const a = parseArgs(argv);
   const rel = (p) => path.relative(root, path.resolve(p))
@@ -58,27 +81,19 @@ export async function main(argv) {
     guidelines: true, evidence: true, pictures: [...new Set([
       ...evidencePictures(evidenceNow(), referencesOf('post'), root),
       ...a.rivals.map(rel)])] });
-  const { withUsage } = await import('./lib/usage.mjs');
   const { claudeAsk } = await import('./lib/claude-ask.mjs');
-  const { buildSystem } = await import('./media-review.mjs');
   const seat = seatModel();
-  const order = panel(a, shuffler(a.seed === undefined ? undefined
-    : Number(a.seed)));
-  const r = await withUsage({ job: a.job, step: 'floor-social',
-    role: 'creative-director' }, () => claudeAsk({ model: seat,
-    system: buildSystem('creative-director').text, task: taskOf(order),
-    files: order.flatMap((e) => e.files) }));
-  if (r.model !== seat) throw new Error(`seat ${seat}, answered by ${r.model}`);
-  fs.writeFileSync(`${a.out}.answer.txt`, r.text);
-  const j = parseScores(r.text, 'ABCD'.slice(0, order.length).split(''));
-  const at = (w) => j['ABCD'[order.findIndex((e) => e.who === w)]];
-  const v = { job: a.job, subject: a.subject, judge: r.model,
-    costUsd: r.costUsd, ours: at('ours'),
-    rivals: a.rivals.map((p) => at(p)),
-    ...compare(at('ours'), a.rivals.map((p) => at(p))) };
+  const runs = [];
+  for (let i = 0; i < Number(a.runs ?? 1); i++) {
+    runs.push(await once(a, i, seat, claudeAsk));
+  }
+  const v = { job: a.job, subject: a.subject, judge: seat,
+    costUsd: runs.reduce((t, r) => t + r.costUsd, 0), ...aggregate(runs),
+    each: runs.map(({ ours, rivals }) => ({ ours, rivals })) };
   fs.writeFileSync(a.out, JSON.stringify(v, null, 2) + '\n');
-  console.log(`social floor ${a.subject}: ${v.outcome}; ours `
-    + `${JSON.stringify(v.ours)}; best ${JSON.stringify(v.best)}`);
+  console.log(`social floor ${a.subject} (median of ${v.runs}): `
+    + `${v.outcome}; ours ${JSON.stringify(v.ours)}; best `
+    + JSON.stringify(v.best));
   for (const f of v.falls) console.log(`  falls short: ${f.criterion} `
     + `${f.ours} < ${f.floor}`);
   if (v.outcome !== 'pass') process.exitCode = 3;

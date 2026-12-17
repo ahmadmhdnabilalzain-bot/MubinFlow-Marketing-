@@ -1,0 +1,65 @@
+// A family is offered only while its social-floor verdict (the median of
+// three judge runs) passes in English and Arabic; the others are held.
+import fs from "node:fs";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import { FAMILIES, familiesOf, familyOf } from "../src/families";
+import { HELD } from "../src/families/held";
+import { pickFamily } from "../src/pick";
+import { MARKETING_SECTORS } from "../src/types";
+
+const DIR = path.resolve(import.meta.dirname,
+  "../../../lab/claude-w-social-templates/floor-social");
+
+function verdict(id: string, lang: string) {
+  const f = path.join(DIR, `${id}-${lang}.json`);
+  if (!fs.existsSync(f)) return null;
+  return JSON.parse(fs.readFileSync(f, "utf8")) as { outcome: string;
+    runs?: number };
+}
+
+describe("held families (4nt)", () => {
+  it("offers a family only if it passed in both languages over 3 runs",
+    () => {
+      for (const f of FAMILIES.filter((x) => !HELD[x.id])) {
+        for (const lang of ["en", "ar"]) {
+          const v = verdict(f.id, lang);
+          expect(v?.outcome, `${f.id} ${lang}`).toBe("pass");
+          expect(v?.runs ?? 1, `${f.id} ${lang} runs`)
+            .toBeGreaterThanOrEqual(3);
+        }
+      }
+    });
+
+  it("gives every held family a reason, and names only real families",
+    () => {
+      const ids = FAMILIES.map((f) => f.id);
+      for (const [id, why] of Object.entries(HELD)) {
+        expect(ids, id).toContain(id);
+        expect(why.length, id).toBeGreaterThan(20);
+      }
+    });
+
+  it("never picks a held family, and refuses one asked for by name", () => {
+    for (const s of MARKETING_SECTORS) {
+      for (const f of familiesOf(s)) expect(HELD[f.id]).toBeUndefined();
+      for (let i = 0; i < 20; i++) {
+        let id = "";
+        try { id = pickFamily(s, `c${i}`).id; } catch { break; }
+        expect(HELD[id], id).toBeUndefined();
+      }
+    }
+    for (const id of Object.keys(HELD)) {
+      expect(() => familyOf(id)).toThrow(/is held/);
+      expect(familyOf(id, true).id).toBe(id);
+    }
+  });
+
+  it("says so when a sector has no family on offer", () => {
+    for (const s of MARKETING_SECTORS) {
+      if (familiesOf(s).length === 0) {
+        expect(() => pickFamily(s, "x")).toThrow(/no family is offered/);
+      }
+    }
+  });
+});

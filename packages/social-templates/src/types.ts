@@ -51,6 +51,8 @@ export interface SlideInput {
   lang: Lang;
   brand: SocialBrand;
   family: string;
+  /** A studio proof of a held family; a client never sets it. */
+  proof?: boolean;
   copy: SlideCopy;
   /** The picture for this slide as a file path; none draws brand art. */
   photo?: string | null;
