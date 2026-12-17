@@ -89,6 +89,19 @@ describe("the host and the recommendation", () => {
     const a = ask(await host.call("artifact_submit", recommendation()));
     expect(a.ok, a.message).toBe(true);
   });
+  it("keeps the tiers it shows when the recommendation is submitted",
+    async () => {
+      const r = await rig("50000.00");
+      await signAll(r);
+      const host = await r.run("account-manager", "agency-recommendation");
+      expect(ask(await host.call("artifact_submit", recommendation())).ok)
+        .toBe(true);
+      const l: any = await r.host.ports.store.list(CLIENT,
+        "shown-options");
+      expect(l.records.map((x: any) => x.record)).toEqual([expect
+        .objectContaining({ step: "agency-recommendation",
+          shown: ["lean", "standard", "ambitious"], picked: null })]);
+    });
   it("refuses a rhythm no account keeps, naming the row", async () => {
     const r = await rig("50000.00");
     await signAll(r);

@@ -29,6 +29,9 @@ import {
 } from "./toolhost-moves";
 import { refusal } from "./toolhost-refusal";
 import {
+  marketingKeepShownOptions, marketingShownByDocument,
+} from "./shown-options";
+import {
   marketingToolNo, type MarketingToolAnswer, type MarketingToolEnv,
 } from "./toolhost-types";
 
@@ -143,6 +146,15 @@ export async function marketingToolSubmit(env: MarketingToolEnv,
         envelope });
       if (!w.ok) return marketingRefuse(w.code === "exists"
         ? "version-taken" : "store-failed", w.message);
+      const shown = marketingShownByDocument(envelope.artifact, doc.body,
+        run.task.jobNumber ?? run.task.id);
+      if (shown) {
+        const now = await ports.clock.now();
+        if (!now.ok) return marketingRefuse("store-failed", "no clock");
+        const k = await marketingKeepShownOptions(tx, run.client, shown,
+          now.instant);
+        if (!k.ok) return marketingRefuse("store-failed", k.message);
+      }
       const a = await marketingAuditMove(ports, run.client, run.agent,
         [envelope.artifact, String(envelope.version), "submit"]);
       return a.ok ? marketingOk({ artifact: envelope.artifact,
