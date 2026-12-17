@@ -473,9 +473,12 @@
   {
     "id": "4nk",
     "class": "rule",
-    "grade": "missing",
-    "evidence": [],
-    "fix": "being built by worker w-brand-beat"
+    "grade": "partial",
+    "evidence": [
+      "tools/brand-rivals.test.mjs",
+      "test: 4nk a row a rival holds with no holder of ours fails"
+    ],
+    "fix": "open gaps in org/brand-matrix.json: editor, mock-ups, wallet"
   },
   {
     "id": "4nl",

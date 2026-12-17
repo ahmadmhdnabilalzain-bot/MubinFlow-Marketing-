@@ -24,6 +24,7 @@ import { gsVersion } from "./print-run";
 import { render } from "./raster";
 import { KitRefused } from "./refs";
 import { socialFiles } from "./social";
+import { coverFiles } from "./covers";
 import { groundHex, layers } from "./svg";
 import { type Identity, VARIANTS, type Variant } from "./types";
 import { WEBP_WIDTHS, encodeWebp, webpCheck } from "./webp";
@@ -128,7 +129,7 @@ export async function buildKitFull(raw: unknown,
   const pr = printFiles(id, lks, prof);
   const extra = [...vectorFiles(id, lks), ...jpgFiles(id, lks),
     ...await webpFiles(id, lks), ...web, ...appIconFiles(id),
-    ...socialFiles(id), ...await vectorPrintFiles(id, lks),
+    ...socialFiles(id), ...coverFiles(id), ...await vectorPrintFiles(id, lks),
     ...pr.files, ...noteFiles(id, lks)];
   const failed = extra.flatMap((f) => f.checks).filter((c) => !c.ok);
   if (failed.length) {

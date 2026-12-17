@@ -1464,6 +1464,18 @@
    [94,2,"Quality gate"]
   ]},
   {"file":
+   "digital-business-card.md",
+   "hash":"33f6c997d9",
+   "tags":[
+   "page","card","vcard","client","needs","counts","fits","holds"
+  ],"sections":[
+   [1,1,"Digital business card: page, QR, vCard and NFC tag"],
+   [14,2,"The page"],
+   [28,2,"The NFC tag"],
+   [40,2,"Proof"],
+   [47,2,"Choosing"]
+  ]},
+  {"file":
    "dtp-tools-and-dielines.md",
    "hash":"9265f1ba13",
    "tags":[
@@ -1630,7 +1642,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"d8685098a2",
+   "hash":"254d06e2ef",
    "tags":[
    "read","mail","file","signature","clients","script","check",
    "ghostscript"
@@ -1638,7 +1650,7 @@
    [1,1,"Kit mapping, documents, signatures, preflight and tools…"],
    [12,2,"The job, brief to hand-in"],
    [16,2,"Topics"],
-   [48,2,"What was run here"]
+   [50,2,"What was run here"]
   ]},
   {"file":
    "office-cloud-fonts.md",
