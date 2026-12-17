@@ -71,10 +71,15 @@ const T: Record<string, string> = {
     "يبيّن الشريط نسبة كل لون في الصفحة. قيم CMYK نقطة انطلاق لبروفة " +
     "المطبعة وليست دقيقة.",
   "Full lockup, in print": "الشعار الكامل في الطباعة",
-  "Full lockup, on screen, true size on a 1280 px page":
-    "الشعار الكامل على الشاشة، بحجمه الحقيقي في صفحة عرضها 1280 بكسل",
-  "The mark alone, true size on a 1280 px page":
-    "الرمز وحده، بحجمه الحقيقي في صفحة عرضها 1280 بكسل",
+  "Full lockup on screen, true size at 1280 px":
+    "الشعار الكامل على الشاشة، بحجمه الحقيقي عند 1280 بكسل",
+  "The mark alone, true size at 1280 px":
+    "الرمز وحده، بحجمه الحقيقي عند 1280 بكسل",
+  ["Use the horizontal lockup unless the space is square, or the line " +
+    "must read right to left."]: "استخدم الصيغة الأفقية ما لم تكن المساحة " +
+    "مربعة أو كان السطر يُقرأ من اليمين إلى اليسار.",
+  "AA needs 4.5:1 for text and 3:1 for large text and graphics.":
+    "يتطلب AA نسبة 4.5:1 للنص و3:1 للنص الكبير والرسوم.",
   "mark: Avatars, app icons, favicons":
     "الرمز: الصور الشخصية وأيقونات التطبيقات",
   "horizontal: The default: headers, documents, signs":

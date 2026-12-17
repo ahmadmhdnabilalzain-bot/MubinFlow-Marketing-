@@ -49,12 +49,12 @@ export function imagery(c: Ctx): string {
   const rules = c.id.story?.imagery ?? ["Keep the subject sharp and the " +
     "ground simple", "Leave room for the lockup inside its clear space",
   "Let the palette show up as accents, never as a filter"];
-  const n = 3, w = 28.4;
+  const n = 3, w = 29.07;
   const frames = Array.from({ length: n }, (_x, i) => {
     const src = c.images[i];
     const inner = src ? `<img src="${src}" alt="" style="width:100%;` +
       `height:100%;object-fit:cover;display:block">` :
-      deviceSvg(c.id, DEVICES[i % 3]!, 28.4, 31, groundOf(c, "colour"),
+      deviceSvg(c.id, DEVICES[i % 3]!, 29.07, 31, groundOf(c, "colour"),
         0.22).replace("<svg ", `<svg style="width:100%;height:100%" `);
     return `<div ${at(5 + i * (w + 1.4), 18, w, 31, "border-radius:.7cqw;" +
       "overflow:hidden")}>${inner}</div>`;
@@ -75,7 +75,7 @@ const DEV_USE = { tile: "Wrapping, tissue, backgrounds",
   orbit: "Banners and decks: the mark turns round a point" } as const;
 
 export function device(c: Ctx): string {
-  const g = groundOf(c, "colour"), w = 28.4, h = 24;
+  const g = groundOf(c, "colour"), w = 29.07, h = 30;
   const tiles = DEVICES.map((k, i) => `<div ${at(5 + i * (w + 1.4), 20, w, h,
     "border-radius:.7cqw;overflow:hidden")}>${deviceSvg(c.id, k, w, h, g,
     0.2).replace("<svg ", `<svg style="width:100%;height:100%" `)}</div>` +
@@ -150,6 +150,8 @@ export function closing(c: Ctx): string {
     "every side", "Colours from the palette only", "Text passes the " +
     "contrast pairs", "Nothing stretched, rotated or shadowed"];
   return `<section class="page ink" id="p13" aria-label="Checklist">` +
+    deviceSvg(c.id, "orbit", 100, 70.7, hexOf(c.id, c.id.ink), 0.16)
+      .replace("<svg ", `<svg class="dev" `) +
     `<div ${at(5, 9)}><p class="kick">Before it goes out</p>` +
     `<h2 style="margin-top:1cqw">Five checks</h2></div>` +
     `<ol class="lead" ${at(5, 22, 50)} style="padding-inline-start:2cqw;` +

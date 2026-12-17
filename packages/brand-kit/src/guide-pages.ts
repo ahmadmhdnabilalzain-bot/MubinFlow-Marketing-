@@ -3,8 +3,8 @@
 import { contrast, hexToRgb, naiveCmyk, normHex, ratioText } from "./colour";
 import { deviceSvg } from "./device";
 import { toD } from "./geometry";
-import { type Ctx, at, esc, groundOf, lk, lockupOf, nameOf, page }
-  from "./guide-parts";
+import { type Ctx, at, captioned, esc, groundOf, lk, lockupOf, nameOf, page,
+  panel } from "./guide-parts";
 import { shapeToCmds } from "./shapes";
 import { hexOf } from "./svg";
 
@@ -45,12 +45,14 @@ function construction(c: Ctx): string {
 
 export function idea(c: Ctx): string {
   const s = c.id.story, vals = s?.values ?? [];
-  const chips = vals.map((v) => `<span class="pill" style="margin:0 .5cqw ` +
-    `.5cqw 0">${esc(v)}</span>`).join("");
+  const chips = vals.map((v) => `<span class="pill" ` +
+    `style="font-size:1.15cqw;padding:.3cqw 1.1cqw;` +
+    `margin:0 .6cqw .6cqw 0">${esc(v)}</span>`).join("");
   return page(c, 2, "The idea", "", `<div ${at(5, 12, 44)}>` +
     `<p class="kick">01 The idea</p><h2 style="margin:1.4cqw 0 2cqw">` +
     `${esc(s?.line ?? `${c.id.name}: one mark, one palette, one voice`)}` +
-    `</h2><p class="body">${esc(s?.body ?? "The mark is built on a " +
+    `</h2><p class="body" style="font-size:1.55cqw">` +
+    `${esc(s?.body ?? "The mark is built on a " +
       `${c.id.mark.grid}-unit grid, so it can be redrawn at any size ` +
       `without losing its proportions. Everything in these pages follows ` +
       `from it.`)}</p><div style="margin-top:2.4cqw">${chips}</div></div>` +
@@ -63,18 +65,16 @@ export function idea(c: Ctx): string {
 export function logo(c: Ctx): string {
   const main = lockupOf(c, "horizontal");
   const tile = (x: number, bg: string, fg: "reversed" | "one-colour",
-    cap: string, cls = "") => `<div class="tile ${cls}" ${at(x, 44, 28.4, 17,
-    `background:${bg}`)}>${lk(c, main, fg, 5)}<span class="cap">` +
-    `${cap}</span></div>`;
+    cap: string) => captioned(c, at(x, 44, 28.4, 17), bg,
+    lk(c, main, fg, 5), cap);
   return page(c, 3, "The logo", "", `<div ${at(5, 10)}><p class="kick">` +
     `02 The logo</p><h2 style="margin-top:1cqw">Our signature</h2></div>` +
-    `<div class="stage" ${at(5, 20, 90, 21, "background:#fff8")}>` +
+    `<div class="stage" ${at(5, 20, 90, 21, `background:${panel(c)}`)}>` +
     `${lk(c, main, "colour", 9)}</div>` +
     tile(5, hexOf(c.id, c.id.ink), "reversed", "Reversed on ink") +
-    tile(35.8, (role(c, "primary") ?? c.id.palette[0]!).hex, "reversed",
-      "Reversed on the main colour") +
-    tile(66.6, groundOf(c, "colour"), "one-colour", "One colour",
-      "") + "");
+    tile(35.8, normHex((role(c, "primary") ?? c.id.palette[0]!).hex),
+      "reversed", "Reversed on the main colour") +
+    tile(66.6, panel(c), "one-colour", "One colour"));
 }
 
 export function space(c: Ctx): string {
@@ -98,10 +98,10 @@ export function space(c: Ctx): string {
     `on this artboard).</p><div ${at(63, 22, 32)}>` +
     real("Full lockup, in print", `${m.printMm} mm wide`, 0,
       lk(c, main, "colour", 3)) +
-    real("Full lockup, on screen, true size on a 1280 px page",
+    real("Full lockup on screen, true size at 1280 px",
       `${m.screenPx} px wide`, 0, lk(c, main, "colour",
         wMain * main.height / main.width)) +
-    real("The mark alone, true size on a 1280 px page", `${m.iconPx} px`,
+    real("The mark alone, true size at 1280 px", `${m.iconPx} px`,
       0, lk(c, mark, "colour", m.iconPx / 12.8)) + `</div>`);
 }
 
@@ -114,15 +114,17 @@ const USE: Record<string, string> = {
 export function family(c: Ctx): string {
   const tiles = c.lockups.map((l, i) => {
     const dark = i % 3 === 1, x = 5 + (i % 3) * 30.6, y = 21 + (i / 3 | 0) * 22;
-    const bg = dark ? hexOf(c.id, c.id.ink) : "#fff8";
-    return `<div class="tile" ${at(x, y, 28.4, 19.5, `background:${bg}`)}>` +
-      `${lk(c, l, dark ? "reversed" : "colour", 6.5)}<span class="cap" ` +
-      `style="${dark ? "color:" + hexOf(c.id, c.id.paper) : ""}">` +
-      `${l.name}: ${USE[l.name] ?? ""}</span></div>`;
+    const bg = dark ? hexOf(c.id, c.id.ink) : panel(c);
+    return captioned(c, at(x, y, 28.4, 19.5), bg,
+      lk(c, l, dark ? "reversed" : "colour", 6.5),
+      `${l.name}: ${USE[l.name] ?? ""}`);
   }).join("");
+  const note = `<p class="body" ${at(66.2, 47, 28.4)} ` +
+    `style="font-size:1.25cqw">Use the horizontal lockup unless the space ` +
+    `is square, or the line must read right to left.</p>`;
   return page(c, 5, "Logo family", "", `<div ${at(5, 10)}><p class="kick">` +
     `04 The family</p><h2 style="margin-top:1cqw">One mark, five ways` +
-    `</h2></div>${tiles}`);
+    `</h2></div>${tiles}${c.lockups.length === 5 ? note : ""}`);
 }
 
 export function colour(c: Ctx): string {
@@ -141,7 +143,7 @@ export function colour(c: Ctx): string {
   const cards = c.id.palette.map((p, i) => {
     const hex = normHex(p.hex), rgb = hexToRgb(hex).join(" ");
     const ink = contrast(hex, paper) > 2.2 ? paper : "#000";
-    return `<div class="sw" ${at(5 + i * (cw + 1.2), 35, cw, 24,
+    return `<div class="sw" ${at(5 + i * (cw + 1.2), 35, cw, 21,
       `background:${hex};color:${ink}`)}><b>${esc(p.name)}</b>` +
       `<span>${hex}</span><span>RGB ${rgb}</span><span>CMYK ` +
       `${(p.cmyk ?? naiveCmyk(hex)).join(" ")}</span>` +
@@ -149,7 +151,7 @@ export function colour(c: Ctx): string {
   }).join("");
   return page(c, 6, "Colour", "", `<div ${at(5, 8.5)}><p class="kick">` +
     `05 Colour</p><h2 style="margin-top:1cqw">The palette</h2></div>` +
-    `<p class="body" ${at(5, 60, 60)}>The bar shows the proportion each ` +
+    `<p class="body" ${at(5, 58, 60)}>The bar shows the proportion each ` +
     `colour carries on a page. CMYK values are a starting point for a ` +
     `printer's proof, not exact.</p>${bar}${cards}`);
 }
@@ -168,7 +170,9 @@ export function pairs(c: Ctx): string {
       `<h3>${ratioText(r)}</h3><span class="pill ${ok ? "ok" : "bad"}">` +
       `${ok ? "AA pass" : "below AA"}</span></div>`;
   }).join("");
+  const rule = `<p class="body" ${at(5, 58, 60)}>AA needs 4.5:1 for text ` +
+    `and 3:1 for large text and graphics.</p>`;
   return page(c, 7, "Colour pairs", "", `<div ${at(5, 8.5)}><p class="kick">` +
     `06 Colour in use</p><h2 style="margin-top:1cqw">Pairs that read` +
-    `</h2></div>${rows}`);
+    `</h2></div>${rows}${rule}`);
 }

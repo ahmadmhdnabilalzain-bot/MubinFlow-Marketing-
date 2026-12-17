@@ -1,4 +1,7 @@
 // Shared pieces of the guide pages: a page frame, an inline lockup.
+import { contrast } from "./colour";
+import { mixHex } from "./device";
+import { hexOf } from "./svg";
 import type { Lockup } from "./lockups";
 import { groundHex, lockupSvg } from "./svg";
 import type { Identity, Variant } from "./types";
@@ -50,3 +53,22 @@ export const at = (x: number, y: number, w?: number, h?: number,
   extra = ""): string => `style="inset-inline-start:${x}cqw;top:${y}cqw;` +
   `${w === undefined ? "" : `width:${w}cqw;`}` +
   `${h === undefined ? "" : `height:${h}cqw;`}${extra}"`;
+
+/** A solid light panel for tiles: the paper lifted toward white. */
+export const panel = (c: Ctx): string =>
+  mixHex(hexOf(c.id, c.id.paper), "#FFFFFF", 0.6);
+
+/** The caption colour that reads best on a tile: paper or ink, and it
+ * must reach 4.5:1 there (a test holds every caption to it). */
+export function capColour(c: Ctx, bg: string): string {
+  const paper = hexOf(c.id, c.id.paper), ink = hexOf(c.id, c.id.ink);
+  return contrast(paper, bg) >= contrast(ink, bg) ? paper : ink;
+}
+
+/** A tile with its caption, the same place on every tile. */
+export function captioned(c: Ctx, pos: string, bg: string, art: string,
+  cap: string): string {
+  return `<div class="tile" ${pos.replace('style="', `style="background:` +
+    `${bg};`)}>${art}<span class="cap" style="color:` +
+    `${capColour(c, bg)}">${cap}</span></div>`;
+}

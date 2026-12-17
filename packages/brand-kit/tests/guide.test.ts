@@ -5,6 +5,7 @@ import { guideHtml } from "../src/guide";
 import { type Cell, clipFree, misuseCells } from "../src/guide-misuse";
 import { layout, lockupNames } from "../src/lockups";
 import { drawnOptions } from "../src/letterforms";
+import { contrast } from "../src/colour";
 import { sidra } from "./brands";
 
 const lockups = (id: typeof sidra) =>
@@ -84,5 +85,28 @@ describe("Arabic edition of the guide", () => {
   });
   it("keeps the English guide in English", () => {
     expect(guideHtml(sidra, lockups(sidra))).not.toContain("دليل الهوية");
+  });
+});
+
+describe("captions on tiles", () => {
+  const tiles = (g: string) => [...g.matchAll(
+    new RegExp('<div class="tile" style="background:(#[0-9A-F]{6});' +
+      '[\\s\\S]*?<span class="cap" style="color:(#[0-9A-F]{6})"', "g"))]
+    .map((m) => [m[1]!, m[2]!] as const);
+  for (const lang of ["en", "ar"] as const) {
+    it(`every caption reads at 4.5:1 on its own tile (${lang})`, () => {
+      const g = guideHtml(sidra, lockups(sidra), [], lang);
+      const t = tiles(g);
+      expect(t.length).toBeGreaterThanOrEqual(8);   // 3 logo + 5 family
+      for (const [bg, fg] of t) {
+        expect(contrast(bg, fg), `${fg} on ${bg}`).toBeGreaterThanOrEqual(4.5);
+      }
+    });
+  }
+  it("gives the three logo tiles the same panel and caption place", () => {
+    const g = guideHtml(sidra, lockups(sidra));
+    const p3 = g.slice(g.indexOf('id="p3"'), g.indexOf('id="p4"'));
+    expect(p3.match(/<div class="tile"/g)).toHaveLength(3);
+    expect(p3.match(/<span class="cap"/g)).toHaveLength(3);
   });
 });
