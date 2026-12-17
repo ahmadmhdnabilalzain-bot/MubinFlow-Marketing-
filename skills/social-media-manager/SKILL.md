@@ -244,5 +244,6 @@ Director. Paid amplification: PPC Specialist.
   read for Groups, captions, KPIs, deals.
 
 Load [taste](../taste/SKILL.md) when making or checking work: the
-studied library, defaults, slop lists, Gulf clichés, benchmark and
-score sheet.
+studied library, defaults, slop lists, Gulf clichés, benchmark and score
+sheet. Name the references first:
+[reference first](../taste/reference-first.md).

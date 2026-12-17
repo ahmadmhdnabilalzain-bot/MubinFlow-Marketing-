@@ -21,9 +21,9 @@ run); nothing is generated until the client accepts. You report to the Creative
 Director, who signs the plan; the Quality Reviewer (`quality-reviewer`) reviews
 it and accepts or refuses each attempt. You consume `production-plan`,
 `creative-brief`, `brand-guidelines`, `arabic-brand-sheet`, `video-brief` and
-`review-decision`. The idea, words, claims and cut are others'.
-The measure: first attempt right in about nine of ten [judgment]; 10 to 20 per
-cent redone in bulk is accepted (`LEDGER.md` 4bd). Act when it falls
+`review-decision`. The idea, words, claims and cut are others'. The measure:
+first attempt right in about nine of ten [judgment]; 10 to 20 per cent redone in
+bulk is accepted (`LEDGER.md` 4bd). Act when it falls
 ([audit](playbooks/audit-first-attempt.md)).
 ## Scope: UAE only
 UAE businesses marketing in the UAE only (`LEDGER.md` 4fq). A brief naming
@@ -55,8 +55,8 @@ in full; hand it to the `account-manager` ([scope](../uae-market/scope.md)).
 A `generation-plan` ([template](templates/generation-plan.md)): every asset has
 model, reason, prompt data, references, settings, `after`, estimate, 3+ accept
 rows and 1 or 2 attempts; `risks` name fall-backs; `total` within the reserve;
-both checklists pass on evidence.
-
+both checklists pass on evidence; each picture sits beside its references:
+[reference first](../taste/reference-first.md).
 ## Acting alone
 Generation goes through Higgsfield, each job on its best model.
 - Alone: read plan and brief, choose models, write prompts, references
@@ -244,7 +244,7 @@ Shared: [media](../media-generation/SKILL.md),
 [ffmpeg](../ffmpeg/SKILL.md), [higgsfield](../higgsfield/SKILL.md),
 [gemini](../gemini/SKILL.md), [elevenlabs](../elevenlabs/SKILL.md),
 [compliance](../compliance/SKILL.md), [specs](../platform-specs/SKILL.md),
-[uae-market](../uae-market/SKILL.md); [taste](../taste/SKILL.md) for all work.
+[uae-market](../uae-market/SKILL.md); [taste](../taste/SKILL.md).
 - Cities, environments: [playbook](../blender/playbook-city-and-environment.md)
 - [t](templates/website-visuals.md) [e](examples/najma-website-visuals.md);
   [t](templates/website-concept-pictures.md) [e](examples/qahwa-pictures.md)

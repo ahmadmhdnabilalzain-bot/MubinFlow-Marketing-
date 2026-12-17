@@ -242,8 +242,9 @@ Load [taste](../taste/SKILL.md) for the studied library (indexes:
 [websites](../taste/library/websites/index.md),
 [social](../taste/library/social/index.md),
 [cards](../taste/library/cards/index.md),
-[profiles](../taste/library/profiles/index.md)), the defaults, tells;
-never score work you made.
+[profiles](../taste/library/profiles/index.md)), the defaults, tells; never
+score work you made. Review visual work beside its references, name the
+beginner tells found: [reference first](../taste/reference-first.md).
 Right first time (protocol 17): a refused paid attempt names its cause
 (logged as waste). Work below the pass mark, or returned, is never
 cleared for a client: send it back with your points and one change each.

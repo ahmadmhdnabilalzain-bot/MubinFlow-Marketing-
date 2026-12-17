@@ -243,7 +243,8 @@ Shared packs: [uae-market](../uae-market/SKILL.md) (dirham sign),
 [specs](../platform-specs/SKILL.md), [measurement](../measurement/SKILL.md),
 [media](../media-generation/SKILL.md), [motion](../motion-design/SKILL.md),
 [design-foundations](../design-foundations/SKILL.md) (UAE Design System),
-[ffmpeg](../ffmpeg/SKILL.md), [compliance](../compliance/SKILL.md)
-(content provenance for AI work). Outdoor or screen creative: read
-[out-of-home](../out-of-home/SKILL.md) first. Load
-[taste](../taste/SKILL.md) before routes, kill steps and sign-off.
+[ffmpeg](../ffmpeg/SKILL.md), [compliance](../compliance/SKILL.md) (AI work
+provenance). Outdoor or screen: read [out-of-home](../out-of-home/SKILL.md)
+first. Load [taste](../taste/SKILL.md) before routes, kill steps and sign-off.
+Visual hand-offs carry the reference note and comparison:
+[reference first](../taste/reference-first.md).
