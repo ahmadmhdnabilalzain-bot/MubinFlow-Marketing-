@@ -1,0 +1,16 @@
+{
+ "status": "held",
+ "why": "the writer gave no answer: Error: google HTTP 524",
+ "rounds": [
+  {
+   "round": 0,
+   "problems": [
+    "the writer gave no answer: Error: google HTTP 524"
+   ],
+   "refused": [],
+   "costUsd": 1.126176,
+   "checked": false
+  }
+ ],
+ "costUsd": 1.126176
+}

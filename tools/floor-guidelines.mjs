@@ -1,0 +1,137 @@
+#!/usr/bin/env node
+// The floor-guidelines step (LEDGER 4mj, 4lc, 4mq): the creative
+// director's seat studies every floor study file and writes the
+// guidelines, a seat of the other model family checks them, and only an
+// accepted set is written to skills/web-developer/library/floor/
+// guidelines.md and its JSON twin. Nothing is written by hand.
+//
+//   node --import tsx tools/floor-guidelines.mjs --rehearse
+//     scripted seats, no network, no cost: every gate, the checker and
+//     the filing, in a copy; on a pass it writes the receipt.
+//   node --import tsx tools/floor-guidelines.mjs --preflight --job INT-x
+//     every input check of the live run, and nothing else.
+//   node --import tsx tools/floor-guidelines.mjs --job INT-x
+//     the live run (paid): it starts only after the preflight passes
+//     and a rehearsal of the same inputs passed within the hour.
+//
+//   [--out run.json] [--members module.mjs] [--root dir]
+//   [--parts-dir dir] [--receipt file] [--max-age-min n]
+// `--members` names a module exporting floorSeats(job) -> {writer,
+// checker}, for a trial; by default the product's own seats are used.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { register } from 'tsx/esm/api';
+
+register();
+const here = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const FLAGS = new Set(['rehearse', 'preflight']);
+
+function parse(argv) {
+  const opts = {};
+  for (let i = 0; i < argv.length; i += 1) {
+    if (!argv[i].startsWith('--')) throw new Error(`unexpected ${argv[i]}`);
+    const k = argv[i].slice(2);
+    if (FLAGS.has(k)) { opts[k] = true; continue; }
+    opts[k] = argv[i + 1];
+    i += 1;
+  }
+  return opts;
+}
+
+/** The facts of the job's folder that the preflight needs. */
+async function jobFacts(job) {
+  const u = await import('./lib/usage.mjs');
+  const root = process.env.MF_JOBS_ROOT;
+  const dir = root ? u.jobDir(root, job) : null;
+  const cap = dir ? u.readCap(dir) : null;
+  return cap === null ? null
+    : { capUsd: cap, spentUsd: u.spentUsd(u.readUsage(dir)) };
+}
+
+function prices(model) {
+  const t = JSON.parse(fs.readFileSync(path.join(here,
+    'tools/lib/usage-prices.json'), 'utf8'));
+  const rows = t.rows ?? t;
+  const row = (k) => (rows[`google/${model}:${k}`]
+    ?? t[`google/${model}:${k}`])?.micros;
+  if (typeof row('in') !== 'number' || typeof row('out') !== 'number') {
+    throw new Error(`no price for ${model} in tools/lib/usage-prices.json`);
+  }
+  return { inUsdPerToken: row('in') / 1e6, outUsdPerToken: row('out') / 1e6 };
+}
+
+async function main() {
+  const o = parse(process.argv.slice(2));
+  const root = o.root ? path.resolve(o.root) : here;
+  const job = o.job ?? 'INT-floor-guidelines';
+  const receipt = path.resolve(o.receipt
+    ?? path.join(here, 'lab/w-floor-guide/rehearsal.json'));
+  const m = await import('../packages/marketing/src/marketing/index.ts');
+  const writerModel = m.marketingFloorWriterModel(root);
+  const checkerModel = 'claude-sonnet-5-5';
+  if (o.rehearse) return rehearse(m, { root, receipt, writerModel,
+    checkerModel, job });
+  const seats = o.members
+    ? (await import(path.resolve(o.members))).floorSeats(job)
+    : (await import('../packages/runner/src/floor-seats.ts'))
+      .marketingFloorSeats(job, { root: here, checkerCallUsd: Math.max(
+        ...m.marketingFloorCheckerCeilings(m.marketingReadFloorStudy(root))) });
+  const pre = m.marketingFloorPreflight({ root, job, ...seats,
+    prices: prices(writerModel), cap: await jobFacts(job),
+    live: !o.members, relay: o.members ? 'https://trial.invalid'
+      : process.env.MARKETING_GEMINI_RELAY
+        ?? 'https://mf-gemini-relay.mubinflow.workers.dev',
+    partsDir: path.resolve(o['parts-dir']
+      ?? path.join(here, 'lab/w-floor-guide/parts')) });
+  console.log(`worst case USD ${pre.worstUsd.toFixed(2)} in all (writer `
+    + `and checker, one cap; the checker's calls alone, at their ceilings, `
+    + `USD ${pre.checkerCeilingUsd.toFixed(2)}), ${pre.plan.length} planned `
+    + 'writer calls');
+  const bad = [...pre.problems, ...(o.preflight || o.members ? []
+    : m.marketingFloorReceiptProblems(receipt, pre.inputsHash, Date.now(),
+      Number(o['max-age-min'] ?? 60) * 60_000))];
+  if (bad.length > 0) return refuse(bad);
+  if (o.preflight) { console.log('PREFLIGHT passed'); return; }
+  await live(m, { root, job, seats, o });
+}
+
+function refuse(list) {
+  for (const b of list) console.log(`REFUSED ${b}`);
+  process.exitCode = 1;
+}
+
+async function rehearse(m, c) {
+  const pre = m.marketingFloorPreflight({ root: c.root, job: c.job,
+    writer: { id: 'w', vendor: 'google', model: c.writerModel },
+    checker: { id: 'c', vendor: 'anthropic', model: c.checkerModel },
+    prices: prices(c.writerModel), cap: null, live: false });
+  if (pre.problems.length > 0) return refuse(pre.problems);
+  const r = await m.marketingFloorRehearse({ root: c.root,
+    writerModel: c.writerModel, checkerModel: c.checkerModel });
+  for (const s of r.steps) console.log(`PASSED ${s}`);
+  if (!r.ok) return refuse(r.problems);
+  m.marketingFloorWriteReceipt(c.receipt, { inputsHash: pre.inputsHash,
+    at: new Date().toISOString(), rehearsal: { steps: r.steps,
+      writerCalls: r.writerCalls, checkerCalls: r.checkerCalls,
+      repairs: r.repairs, worstUsd: pre.worstUsd } });
+  console.log(`REHEARSAL passed; receipt ${path.relative(here, c.receipt)}`);
+}
+
+async function live(m, { root, job, seats, o }) {
+  const parts = path.resolve(o['parts-dir']
+    ?? path.join(here, 'lab/w-floor-guide/parts'));
+  const run = await m.marketingFloorGuidelines({ root, ...seats,
+    partsDir: parts });
+  if (o.out) fs.writeFileSync(o.out, `${JSON.stringify(run, null, 1)}\n`);
+  if (run.status !== 'accepted') {
+    console.log(`HELD for the operator: ${run.why}`);
+    process.exitCode = 1;
+    return;
+  }
+  console.log(`ACCEPTED ${run.guidelines.general.length} general and `
+    + `${run.guidelines.sectors.length} sectors after `
+    + `${run.guidelines.rounds} round(s) back, USD ${run.costUsd.toFixed(2)}`);
+  for (const f of run.files) console.log(`WROTE ${path.relative(root, f)}`);
+}
+main().catch((e) => { console.error(e); process.exitCode = 1; });

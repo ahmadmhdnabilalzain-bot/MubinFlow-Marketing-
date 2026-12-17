@@ -1,0 +1,80 @@
+// The checker is metered in the same job and counted against the same
+// cap as the writer (LEDGER 4mm, 4mq): held at its ceiling before the
+// call, a line with the reported cost after it.
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { afterEach, describe, expect, it } from "vitest";
+import type { MarketingCouncilMember } from "@payroll/marketing/marketing";
+import { marketingMeteredSeat } from "../src/floor-seats";
+
+const OLD = process.env["MF_JOBS_ROOT"];
+afterEach(() => {
+  if (OLD === undefined) delete process.env["MF_JOBS_ROOT"];
+  else process.env["MF_JOBS_ROOT"] = OLD;
+});
+
+function job(capUsd: number) {
+  const root = mkdtempSync(path.join(tmpdir(), "floor-seat-"));
+  const dir = path.join(root, "internal", "INT-floor-seat");
+  mkdirSync(path.join(dir, "order-file"), { recursive: true });
+  writeFileSync(path.join(dir, "order-file", "cap.json"),
+    JSON.stringify({ capUsd }));
+  process.env["MF_JOBS_ROOT"] = root;
+  return path.join(dir, "usage.jsonl");
+}
+const lines = (f: string) => readFileSync(f, "utf8").split("\n")
+  .filter(Boolean).map((l) => JSON.parse(l));
+
+const inner = (cost: number): MarketingCouncilMember & { n: number } => {
+  const m = { n: 0, id: "c", vendor: "anthropic", model: "claude-sonnet-5-5",
+    async ask() { m.n += 1; return { text: "ok", costUsd: cost }; } };
+  return m;
+};
+const ask = (usd?: number) => ({ phase: "review" as const, system: "s",
+  prompt: "p", signal: new AbortController().signal,
+  ...(usd === undefined ? {} : { maxCostUsd: usd }) });
+const seat = (m: MarketingCouncilMember) => marketingMeteredSeat(m, {
+  job: "INT-floor-seat", step: "floor-check", role: "web-developer",
+  estimateUsd: 0.5 });
+
+describe("the metered checker seat", () => {
+  it("adds a line with the reported cost, under the job and role", async () => {
+    const f = job(5);
+    const m = inner(0.37);
+    const a = await seat(m).ask(ask());
+    expect(a).toEqual({ text: "ok", costUsd: 0.37 });
+    const [l] = lines(f);
+    expect(l).toMatchObject({ job: "INT-floor-seat", step: "floor-check",
+      role: "web-developer", provider: "anthropic",
+      model: "claude-sonnet-5-5", costUsd: 0.37, outcome: "ok" });
+  });
+  it("is held against the one cap at its ceiling before it is called",
+    async () => {
+      const f = job(1);
+      const m = inner(0.4);
+      const s = seat(m);
+      await s.ask(ask(0.6));
+      await expect(s.ask(ask(0.7))).rejects.toThrow(/cap/);
+      expect(m.n).toBe(1);
+      expect(lines(f)).toHaveLength(1);
+    });
+  it("counts what the writer spent in the same job", async () => {
+    const f = job(1);
+    writeFileSync(f, `${JSON.stringify({ at: "x", job: "INT-floor-seat",
+      order: null, step: "council", role: "creative-director",
+      provider: "google", model: "gemini-4-neon", units: {}, kind: "models",
+      priceTable: "t", priceRows: [], costUsd: 0.8, estimateUsd: 0.8,
+      basis: "reported", outcome: "ok", status: 200, requestId: "r" })}\n`);
+    const m = inner(0.1);
+    await expect(seat(m).ask(ask(0.3))).rejects.toThrow(/cap/);
+    expect(m.n).toBe(0);
+  });
+  it("logs a call that failed, held at its ceiling", async () => {
+    const f = job(5);
+    const bad: MarketingCouncilMember = { id: "c", vendor: "anthropic",
+      model: "claude-sonnet-5-5", async ask() { throw new Error("no"); } };
+    await expect(seat(bad).ask(ask())).rejects.toThrow("no");
+    expect(lines(f)[0]).toMatchObject({ outcome: "unknown", costUsd: 0.5 });
+  });
+});

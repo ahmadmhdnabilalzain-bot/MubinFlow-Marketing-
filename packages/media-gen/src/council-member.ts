@@ -40,7 +40,9 @@ export function marketingGeminiCouncilMember(
       const call = () => withUsage({ job: c.job, step: "council",
         role: "creative-director" }, () => geminiReview(
         { http: c.http, key: "", relay: c.relay },
-        { phase: a.phase, system: a.system, task: a.prompt }));
+        { phase: a.phase, system: a.system, task: a.prompt,
+          ...(a.maxOutputTokens === undefined ? {}
+            : { maxOutputTokens: a.maxOutputTokens }) }));
       let r = await call();
       // A gateway timeout (HTTP 5xx) is asked again once, metered like
       // any call, if the council's failure budget lets it (a slip).

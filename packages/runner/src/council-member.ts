@@ -35,8 +35,8 @@ export type MarketingClaudeMemberConfig = {
 /** What a Claude ask of this phase may cost: the measured ceiling of
  * org/council-claude-limits.json, else the seat's own `maxCostUsd`. */
 const perPhase: Record<string, { ceilingUsd: number }> = ceilings.perPhaseUsd;
-export const askCeilingUsd = (c: { maxCostUsd: number }, phase: string) =>
-  perPhase[phase]?.ceilingUsd ?? c.maxCostUsd;
+export const askCeilingUsd = (c: { maxCostUsd: number }, phase: string,
+  own?: number) => own ?? perPhase[phase]?.ceilingUsd ?? c.maxCostUsd;
 
 const PERIOD = /^(\d{4}-\d{2})/;
 
@@ -107,7 +107,7 @@ async function plain(c: MarketingClaudeMemberConfig,
   let cost = 0;
   try {
     const q = query({ prompt: a.prompt, options: { model: c.model,
-      maxBudgetUsd: askCeilingUsd(c, a.phase),
+      maxBudgetUsd: askCeilingUsd(c, a.phase, a.maxCostUsd),
       systemPrompt: a.system, tools: [], maxTurns: 1,
       permissionMode: "dontAsk", settingSources: [],
       persistSession: false, skills: [], agents: {}, cwd: home,
@@ -171,7 +171,8 @@ export function marketingClaudeCouncilMember(
         ids: c.ids, session: sit(c.model, a.signal, c.exe),
         sink: { event: (e) => { events.push(e); c.onEvent?.(c.id, e); } },
         limits: { maxTurns: c.maxTurns, maxSeconds: c.maxSeconds,
-          maxCostMicros: Math.round(askCeilingUsd(c, a.phase) * 1e6) } });
+          maxCostMicros: Math.round(askCeilingUsd(c, a.phase,
+            a.maxCostUsd) * 1e6) } });
       const now = await c.clock.now();
       if (!now.ok) throw new Error(`${c.id}: no clock`);
       const period = PERIOD.exec(now.instant)?.[1] ?? "";

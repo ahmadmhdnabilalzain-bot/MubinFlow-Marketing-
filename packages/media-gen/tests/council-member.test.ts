@@ -48,6 +48,32 @@ describe("the Gemini council member", () => {
         .generationConfig.thinkingConfig?.thinkingLevel);
       expect(got).toEqual([undefined, undefined, "low", "low", "low"]);
     });
+  it("asks again on a 5xx only when the run's budget says so", async () => {
+    const mk = () => {
+      const s = scripted(() => json(524, {}));
+      const m = marketingGeminiCouncilMember({ id: "gemini", http: s.http,
+        relay: RELAY, job: "INT-council" });
+      return { s, m };
+    };
+    const none = mk();
+    await expect(none.m.ask({ ...ask(), phase: "floor-guideline",
+      retry: () => false })).rejects.toThrow();
+    expect(none.s.seen).toHaveLength(1);
+    const yes = mk();
+    await expect(yes.m.ask({ ...ask(), phase: "review" }))
+      .rejects.toThrow();
+    expect(yes.s.seen).toHaveLength(2);
+  });
+  it("limits a floor-guideline call's thinking and its answer", async () => {
+    const s = scripted(() => reply);
+    const m = marketingGeminiCouncilMember({ id: "gemini", http: s.http,
+      relay: RELAY, job: "INT-council" });
+    await m.ask({ ...ask(), phase: "floor-guideline",
+      maxOutputTokens: 7000 });
+    const g = JSON.parse(s.seen[0]!.body ?? "{}").generationConfig;
+    expect(g.thinkingConfig.thinkingLevel).toBe("low");
+    expect(g.maxOutputTokens).toBe(7000);
+  });
   it("throws with the provider's words when no answer comes", async () => {
     const s = scripted(() => json(401, {}));
     const m = marketingGeminiCouncilMember({ id: "gemini", http: s.http,
