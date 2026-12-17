@@ -57,7 +57,7 @@ describe("the guidelines step", () => {
     const twin = MarketingFloorGuidelines.parse(JSON.parse(
       readFileSync(path.join(dir, "guidelines.json"), "utf8")));
     expect(twin.studyHash).toBe(studyOf(root).hash);
-    expect(twin.writer.model).toBe("gemini-4-carbon");
+    expect(twin.writer.model).toBe(WRITER_MODEL);
     expect(twin.checker.vendor).toBe("anthropic");
     const page = readFileSync(path.join(dir, "guidelines.md"), "utf8");
     expect(page).toContain("Verified: 2026-12-17");
