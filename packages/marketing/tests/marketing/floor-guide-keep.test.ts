@@ -145,6 +145,17 @@ describe("a long study is drafted in parts", () => {
         expect(out.guidelines.sectors).toHaveLength(3);
       }
     });
+  it("does so by itself once the study is long", async () => {
+    const root = floorRoot();
+    edit(root, "type.md", (t) => `${t}\n${"A line of notes.\n".repeat(8000)}`);
+    const sites = studyOf(root).sites;
+    const w = writerOn(partial(sites));
+    const out = await marketingFloorGuidelines({ root, writer: w,
+      checker: checkerOn((_, k) => verdicts(k.prompt)) });
+    expect(out.status).toBe("accepted");
+    expect(w.calls.length).toBeGreaterThan(1);
+    expect(w.calls[0]!.prompt).toContain("write only the general");
+  });
   it("keeps a short study to one call", async () => {
     const root = floorRoot();
     const sites = studyOf(root).sites;
