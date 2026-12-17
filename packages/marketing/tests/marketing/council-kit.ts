@@ -6,6 +6,10 @@ import {
   type MarketingCouncilMember,
 } from "../../src/marketing";
 
+let distinctCalls = 0;
+/** Starts the count of the judge's calls again, for a test. */
+export const resetJudge = () => { distinctCalls = 0; };
+
 export const REF_MARK = "REFERENCE-ITEM";
 const SCREENS = ["home", "plan", "figures", "orders", "invoice", "tiers"];
 
@@ -35,7 +39,7 @@ export const input: MarketingCouncilInput = {
   core, brandSource: BRAND,
   job: "INT-council-test", brief: "A UAE software suite for businesses.",
   websiteStudy: "The current site is one long page with one product.",
-  statements: [1, 2, 3, 4, 5].map((n) => ({ id: `S${n}`,
+  statements: [1, 2, 3, 4, 5, 6, 7, 8].map((n) => ({ id: `S${n}`,
     text: `Strategy statement number ${n}.` })),
   screens: SCREENS,
   benchReference: [1, 2, 3, 4, 5].map((n) =>
@@ -48,15 +52,26 @@ export type Script = {
   bench?: "council" | "reference" | "tie"; ms?: number;
   fail?: "draft" | "review"; headline?: (n: number) => string;
   costUsd?: number; hang?: boolean; tick?: () => void;
+  same?: (call: number) => number[][];
   noCore?: boolean; logo?: string; palette?: string[];
   reads?: boolean; files?: string[]; cites?: string[];
   text?: (phase: string) => string | undefined;
 };
 
-const concept = (id: string, n: number, s: Script) => ({
+/** The statements dealt to the member, from its prompt. */
+const given = (p: string): string[] =>
+  /in this\s+order: ([S0-9, ]+)\./.exec(p)?.[1]?.split(", ") ?? [];
+
+const IDX: Record<string, number> = { alpha: 0, beta: 1, gamma: 2 };
+
+const slot = (id: string) => IDX[id] ?? id.length;
+
+const concept = (id: string, n: number, s: Script,
+  mine: string[] = []) => ({
   headline: s.headline?.(n) ?? `Headline of ${id} ${n}`,
-  message: `Message of ${id} ${n}`, leadBelief: `Belief of ${id} ${n}`,
-  centralIdea: `Idea of ${id} ${n}`,
+  message: `Message ${id}${n}a ${id}${n}b`,
+  leadBelief: `Belief ${id}${n}a ${id}${n}b`,
+  centralIdea: `Idea ${id}${n}a ${id}${n}b`,
   layout: ["hero", `story ${id} ${n}`, "work", "contact"],
   logo: s.logo ?? "logo.svg",
   palette: s.palette ?? ["0A0A0A", `${(n * 17 + id.length * 31).toString(16)
@@ -67,8 +82,9 @@ const concept = (id: string, n: number, s: Script) => ({
   suite: { live: ["Marketing", "Insurance Brokers"], coming: ["Legal"],
     how: "As a row" },
   productAndWork: "Real screens shown", motion: "Slow scroll",
-  statement: `S${((n + id.length) % 5) + 1}`, shows: "product" as const,
-  screenIds: [SCREENS[(n + id.length) % 6]], sampleLabelled: true,
+  statement: mine[n - 1] ?? `S${((slot(id) * 2 + n) % 5) + 1}`,
+  shows: "product" as const,
+  screenIds: [SCREENS[(slot(id) * 2 + n) % 6]], sampleLabelled: true,
   pagePicturePrompt: `A whole page ${id} ${n}`,
   cites: s.cites ?? ["L1", "G1"] });
 
@@ -103,11 +119,15 @@ function answer(id: string, s: Script, a: MarketingCouncilAsk): string {
     extraValue: `value ${id}`,
     core: s.noCore ? "none" : core.hash.slice(0, 16) });
   if (a.phase === "draft") return JSON.stringify({ concepts:
-    [1, 2].map((n) => concept(id, n, s)) });
+    [1, 2].map((n) => concept(id, n, s, given(a.prompt))) });
   if (a.phase === "review") {
     const l = labelsOf(a.prompt);
     return JSON.stringify({ backs: (s.backs ?? ((x) => x.slice(0, 6)))(l),
       comment: "scripted" });
+  }
+  if (a.phase === "distinct") {
+    return JSON.stringify({ same: s.same?.(distinctCalls++) ?? [],
+      why: "scripted" });
   }
   return benchAnswer(a, s.bench ?? "council");
 }

@@ -33,7 +33,7 @@ const SYSTEM = [
   "one short paragraph}.",
 ].join(" ");
 
-const Verdict = z.strictObject({ better: z.enum(["X", "Y", "tie"]),
+const Verdict = z.object({ better: z.enum(["X", "Y", "tie"]),
   why: z.string() });
 
 function prompt(x: string[], y: string[]): string {

@@ -78,7 +78,8 @@ export const brainstormPrompt = (i: MarketingCouncilInput,
 
 /** Round 2: whole-page concepts, after reading every note. */
 export function draftPrompt(i: MarketingCouncilInput,
-  kept: MarketingBrandKept, notes: Note[], reads = false): string {
+  kept: MarketingBrandKept, notes: Note[], reads = false,
+  mine: readonly string[] = []): string {
   const ids = i.statements.map((s) => `${s.id}: ${s.text}`).join("\n");
   const screens = i.screens.length === 0 ? "none given"
     : i.screens.join(", ");
@@ -86,13 +87,16 @@ export function draftPrompt(i: MarketingCouncilInput,
     JSON.stringify(notes, null, 1)), "",
   data("strategy statements a concept may carry", ids), "",
   `Real product screens or outputs that may be shown: ${screens}.`, "",
+  `Your ${mine.length} concepts carry exactly these statements, in this`,
+  `order: ${mine.join(", ")}. Each must be the statement given.`, "",
   `Round 2. Draft exactly ${MARKETING_COUNCIL_DRAFTS_MAX} whole-page`,
   "concepts: each a complete",
   "design of the landing page, differing from the others as whole",
   "designs. Other members draft too and the council keeps five: so",
   "write headlines and messages only you would write, and spread",
-  "your screens: no screen may be in more than two of the five, and",
-  "the five must carry at least three different statements.",
+  "your screens: no screen may be in more than two of the five. The",
+  "five must be totally different: each has its own statement, and no",
+  "two share an idea, a lead belief or a message.",
   'Answer {"concepts": [ ... ]}; each concept has exactly these keys:',
   '"headline", "message" (its own, one line), "leadBelief", "centralIdea",',
   '"layout" (the sections in order, 3 to 20 short names), "palette" (2 to',
@@ -105,7 +109,9 @@ export function draftPrompt(i: MarketingCouncilInput,
   '"palette"), "motion", "pagePicturePrompt" (the whole page as one',
   'picture prompt),',
   '"cites" (1 to 12 item ids of the website knowledge core your concept',
-  'meets or avoids, such as L2 or G18), "statement" (one id above),',
+  'meets or avoids, such as L2 or G18; only items of the files and',
+  'sections the packet names, others are refused), "statement" (the',
+  'one given to that concept),',
   '"shows" ("product", "output" or "none"), "screenIds" (the screens or',
   'outputs it shows, from the list), "sampleLabelled" (true when any',
   "sample data is marked as an example). Lines are at most 160",
@@ -130,18 +136,18 @@ export function reviewPrompt(i: MarketingCouncilInput, shown: { label: string;
     "", `Round 3, cross-review. Back the best ${backs} drafts, best`,
     `first. The council keeps ${MARKETING_COUNCIL_PICKS} of the backed`,
     "ones as a set: whole designs that differ from each other, bold,",
-    "right for the client, with at least three different statements",
-    "and no screen in more than two. Answer",
+    "right for the client, totally different (no two share a statement,",
+    "idea or belief), no screen in more than two. Answer",
     `{"backs": [${backs} labels], "comment": a paragraph of at most`,
     "80 words}."].join("\n");
 }
 
-const Notes = MarketingCouncilNote.omit({ member: true })
+const Notes = MarketingCouncilNote.omit({ member: true }).strip()
   .extend({ core: z.string() });
-const Concepts = z.strictObject({ concepts: z.array(
-  MarketingCouncilConceptBody).min(MARKETING_COUNCIL_DRAFTS_MIN)
+const Concepts = z.object({ concepts: z.array(
+  MarketingCouncilConceptBody.strip()).min(MARKETING_COUNCIL_DRAFTS_MIN)
   .max(MARKETING_COUNCIL_DRAFTS_MAX) });
-const Backs = z.strictObject({ backs: z.array(z.string())
+const Backs = z.object({ backs: z.array(z.string())
   .max(MARKETING_COUNCIL_BACKS), comment: marketingData(1500) });
 
 /** The first JSON object in a model's text (it may add words after,

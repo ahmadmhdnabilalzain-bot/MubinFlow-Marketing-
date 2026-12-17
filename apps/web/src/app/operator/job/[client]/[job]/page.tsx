@@ -25,7 +25,8 @@ export default async function OperatorJob({ params, searchParams }: {
       <input type="hidden" name="job" value={job} />
       <Field label={t("domain")}><Input name="domain" dir="ltr" /></Field>
       <Field label={t("pointsAt")}><Input name="points-at" dir="ltr" /></Field>
-      <Field label={t("build")}><Input name="build" dir="ltr" /></Field>
+      <Field label={t("build")}><Input name="build" dir="ltr"
+        defaultValue={job.toLowerCase()} /></Field>
       <Field label={t("version")}><Input name="version" dir="ltr" /></Field>
       <Button>{t("run")}</Button></form></Card>
   </div>;

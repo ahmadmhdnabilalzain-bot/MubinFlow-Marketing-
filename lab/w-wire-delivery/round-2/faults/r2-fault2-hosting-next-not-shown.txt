@@ -1,0 +1,15 @@
+FAULT r2-fault2-hosting-next-not-shown: in packages/domain-connect/src/hosting-next.ts, 'const next: HostingNext = a.host === "none-yet" || !a.domain' replaced by 'const next: HostingNext = true'
+--- run with the fault planted
+     × records it and shows the guide needed and the invite 19ms
+     × shows the Cloudflare token link 2ms
+     × a provider that cannot be read still gets the guide 1ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/hosting-next.test.ts > after the client names the provider > records it and shows the guide needed and the invite
+AssertionError: expected { kind: 'buy' } to match object { kind: 'connect' }
+- Expected
++ Received
+ FAIL  tests/hosting-next.test.ts > after the client names the provider > shows the Cloudflare token link
+ FAIL  tests/hosting-next.test.ts > after the client names the provider > a provider that cannot be read still gets the guide
+      Tests  3 failed | 2 passed (5)
+--- run with the fault removed
+      Tests  5 passed (5)

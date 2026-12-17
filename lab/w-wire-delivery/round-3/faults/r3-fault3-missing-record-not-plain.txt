@@ -1,0 +1,16 @@
+FAULT r3-fault3-missing-record-not-plain: in apps/web/src/server/job-delivery.ts, 'marketingPlainProblems(r, e, lang).join(" ")' replaced by 'r.problems.join(" ")'
+--- run with the fault planted
+     × a missing record gets the plain sentence, in the language 9ms
+     × a wrong record is told plainly, then the site passes 3ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/job-delivery.test.ts > connecting the domain (LEDGER 4mb) > a missing record gets the plain sentence, in the language
+AssertionError: expected 'A zed.example gives nothing, not 192.…' to contain 'has no A record yet'
+Expected: "has no A record yet"
+Received: "A zed.example gives nothing, not 192.0.2.10"
+ FAIL  tests/job-delivery.test.ts > connecting the domain (LEDGER 4mb) > a wrong record is told plainly, then the site passes
+AssertionError: expected 'A zed.example gives 203.0.113.9, not …' to contain 'still points to 203.0.113.9'
+Expected: "still points to 203.0.113.9"
+Received: "A zed.example gives 203.0.113.9, not 192.0.2.10"
+      Tests  2 failed | 11 passed (13)
+--- run with the fault removed
+      Tests  13 passed (13)

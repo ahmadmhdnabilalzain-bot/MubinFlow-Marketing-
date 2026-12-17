@@ -2,7 +2,6 @@
 // what the client's job page shows and what its acts do. The rules
 // are the packages' own functions; this file only reads the book and
 // the Store and hands them over. Loaded by file address (load.ts).
-import { readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import {
   marketingAdjustmentAsked, marketingBuildFactsOf, marketingFinalApproval,
@@ -11,8 +10,14 @@ import {
   type MarketingHostChoice, type MarketingJobEnv,
 } from "@payroll/marketing/marketing";
 import {
-  fetchHttp, marketingCheckLiveAndFile, systemResolver, withTimeout,
+  fetchHttp, marketingCheckLiveAndFile, readBuildOf, systemResolver,
+  withTimeout,
 } from "@payroll/marketing-site-deploy";
+import {
+  marketingConnectNext, marketingPlainProblems, marketingSiteCheck,
+  type HostingDeps, type HostingNext, type Lang, dohLookup,
+  marketingLiveHttp,
+} from "@payroll/marketing-domain-connect";
 import type { HostKit } from "./kit";
 import type { Seat } from "./seat";
 
@@ -21,8 +26,42 @@ const envOf = (k: HostKit): MarketingJobEnv => ({ store: k.ports.store,
 const byClient = (s: Seat) => ({ kind: "client" as const,
   id: s.signer.userId });
 
+/** The folder the deploy step writes a job's built files to. */
+export const buildName = (job: string) => job.toLowerCase();
+const buildsRoot = () => process.env["MARKETING_BUILDS_DIR"]
+  ?? path.join(process.cwd(), "builds");
+
+/** What connecting a domain needs from the host: the site host's
+ * records and our operations address; null when they are not set. */
+export function hostingDeps(job: string, lang: Lang):
+HostingDeps | null {
+  const ip = process.env["MARKETING_SITE_HOST_IP"];
+  const cname = process.env["MARKETING_SITE_HOST_CNAME"];
+  const inviteTo = process.env["MARKETING_OPERATIONS_EMAIL"];
+  if (!ip || !cname || !inviteTo) return null;
+  const origin = process.env["APP_ORIGIN"] ?? "http://localhost:3000";
+  return { http: marketingLiveHttp, lookup: dohLookup(
+    marketingLiveHttp), now: new Date(), records: { ip, cname }, inviteTo,
+  redirectUri: `${origin}/client/job/${job}`, lang };
+}
+
+async function nextOf(h: { host: string; domain?: string | undefined;
+  registrar: string } | null, job: string,
+deps: HostingDeps | null | undefined, lang: Lang):
+Promise<HostingNext | null> {
+  if (!h || h.host === "none-yet" || !h.domain) return null;
+  const provider = h.registrar || h.host;
+  const d = deps === undefined ? hostingDeps(job, lang)
+    : deps && { ...deps, lang };
+  return d ? marketingConnectNext(h.domain, provider, d)
+    : { kind: "connect", provider, route: null, guide: { ready: false,
+      text: "the site host's records are not set" },
+    note: "the site host's records are not set" };
+}
+
 /** What the job page shows, read in one place. */
-export async function jobView(k: HostKit, client: string, job: string) {
+export async function jobView(k: HostKit, client: string, job: string,
+  deps?: HostingDeps | null, lang: Lang = "en") {
   const s = k.ports.store;
   const j = await s.get(client, "job", job);
   if (!j.ok) return null;
@@ -43,7 +82,8 @@ export async function jobView(k: HostKit, client: string, job: string) {
   rounds: rounds.ok ? rounds.records.map((r) => r.record) : [],
   approval: ap.ok ? ap.records.map((r) => r.record).at(-1) ?? null : null,
   live: lc.ok ? lc.records.map((r) => r.record).at(-1) ?? null : null,
-  steps: MARKETING_BUY_STEPS.map((x) => x.id) };
+  steps: MARKETING_BUY_STEPS.map((x) => x.id),
+  next: await nextOf(h.ok ? h.record : null, job, deps, lang) };
 }
 
 const text = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
@@ -86,36 +126,15 @@ type LiveDeps = Parameters<typeof marketingCheckLiveAndFile>[3];
 const REAL: LiveDeps = { http: withTimeout(fetchHttp, 15_000),
   resolver: systemResolver };
 
-const WALK = 200;
-/** The pages of a built site folder: each .html or .txt file, as its
- * address. */
-export function builtPages(dir: string) {
-  const out: { path: string; bytes: Uint8Array }[] = [];
-  const walk = (d: string) => {
-    for (const n of readdirSync(d)) {
-      const p = path.join(d, n);
-      if (statSync(p).isDirectory()) walk(p);
-      else if (/\.(html|txt)$/.test(n) && out.length < WALK) {
-        const rel = path.relative(dir, p).split(path.sep).join("/")
-          .replace(/index\.html$/, "");
-        out.push({ path: `/${rel}`, bytes: readFileSync(p) });
-      }
-    }
-  };
-  walk(dir);
-  return out;
-}
-
 /** The agency's live check of the deployed site, filed on the job. The
  * built files are read from a named folder under the builds root. */
 export async function runLiveCheck(k: HostKit, client: string, job: string,
   f: FormData, deps: LiveDeps = REAL) {
-  const name = text(f, "build");
+  const name = text(f, "build") || buildName(job);
   if (!/^[a-z0-9][a-z0-9-]{0,60}$/.test(name)) return { ok: false as const,
     code: "bad-build", message: "name the build folder" };
-  const root = process.env["MARKETING_BUILDS_DIR"]
-    ?? path.join(process.cwd(), "builds");
-  const pages = builtPages(path.join(root, name));
+  const root = buildsRoot();
+  const pages = readBuildOf({ root, name });
   const type = text(f, "type") === "CNAME" ? "CNAME" as const : "A" as const;
   const r = await marketingCheckLiveAndFile(envOf(k), client,
     { kind: "person", id: "operator" },
@@ -128,3 +147,29 @@ export async function runLiveCheck(k: HostKit, client: string, job: string,
 }
 
 export { MARKETING_HOST_CHOICES };
+
+/** The client says the records are made: the live site is read, and
+ * what is still wrong is told. Nothing is filed by this check. */
+export async function checkConnected(k: HostKit, client: string,
+  job: string, lang: Lang, deps?: HostingDeps | null) {
+  const h = await k.ports.store.get(client, "job-hosting", job);
+  const d = deps === undefined ? hostingDeps(job, lang)
+    : deps && { ...deps, lang };
+  if (!h.ok || !h.record.domain) return { ok: false as const,
+    code: "no-hosting", message: "name the domain first" };
+  if (!d) return { ok: false as const, code: "no-records",
+    message: "the site host's records are not set" };
+  let pages: { path: string; bytes?: Uint8Array }[] = [{ path: "/" }];
+  try {
+    const built = readBuildOf({ root: buildsRoot(),
+      name: buildName(job) });
+    if (built.length > 0) pages = built;
+  } catch { /* no build folder yet: ask only that "/" answers */ }
+  const e = { domain: h.record.domain,
+    pointsAt: { type: "A" as const, content: d.records.ip }, pages };
+  const r = await marketingSiteCheck(e, d.http, d.lookup, d.now);
+  // what is still wrong, in plain words, in the client's language
+  return r.passed ? { ok: true as const }
+    : { ok: false as const, code: "not-ready", message:
+      marketingPlainProblems(r, e, lang).join(" ").slice(0, 400) };
+}

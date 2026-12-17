@@ -24,7 +24,10 @@ function openOrder(name, change = {}, noRead = false) {
     brief: { 'The business': 'A home bakery in Dubai that sells cakes.',
       'Who buys': 'Families and offices in Dubai ordering for events.',
       'What is sold': 'Custom cakes, boxes of pastries and gift sets.',
-      'The goal': 'More repeat orders and more office accounts.' },
+      'The goal': 'More repeat orders and more office accounts.',
+      'The brand': 'Warm, homely and exact, in English and Arabic.',
+      'What sets it apart': 'Small batches baked the same morning.',
+      'Legal pages': 'The standard legal pages under UAE rules.' },
     ...change }));
   const order = path.join(dir, `${name}-order.json`);
   init(order, { intake, job: 'client', client: 'demo-bakery',
@@ -49,7 +52,7 @@ function member(id, vendor, bench = 'council') {
       }
       if (a.phase === 'draft') {
         return out({ concepts: [1, 2].map((n) => concept(id, n, logo,
-          cols, ids[(n + id.length) % ids.length], p)) });
+          cols, given(p)[n - 1] ?? ids[0], p)) });
       }
       if (a.phase === 'review') {
         const rows = JSON.parse(p.slice(p.indexOf('\n[\n', p.indexOf(
@@ -62,6 +65,7 @@ function member(id, vendor, bench = 'council') {
         return out({ backs: [...first, ...rest].slice(0, 6),
           comment: 'ok' });
       }
+      if (a.phase === 'distinct') return out({ same: [], why: 'ok' });
       const x = a.prompt.slice(a.prompt.indexOf('Set X'),
         a.prompt.indexOf('Set Y'));
       const ref = x.includes('Constellation');
@@ -70,10 +74,15 @@ function member(id, vendor, bench = 'council') {
     } };
 }
 
+/** The statements dealt to the member, from its prompt. */
+const given = (p) => /in this\s+order: ([S0-9, ]+)\./.exec(p)?.[1]
+  .split(', ') ?? [];
+
 function concept(id, n, logo, cols, statement, p) {
   const ruleId = /### ([A-Z]\d+)\./.exec(p)?.[1] ?? 'L1';
-  return { headline: `H ${id} ${n}`, message: `M ${id} ${n}`,
-    leadBelief: `B ${id} ${n}`, centralIdea: `I ${id} ${n}`,
+  return { headline: `H ${id} ${n}`, message: `Msg ${id}${n}x ${id}${n}y`,
+    leadBelief: `Bel ${id}${n}x ${id}${n}y`,
+    centralIdea: `Ide ${id}${n}x ${id}${n}y`,
     layout: ['hero', `story ${id} ${n}`, 'work', 'contact'],
     palette: [...cols, `${(n * 40 + id.length).toString(16)
       .padStart(2, '0').toUpperCase()}7755`], logo,

@@ -4,32 +4,41 @@ import { loadServer } from "../load";
 import type { Seat } from "../seat";
 import { no, seatFor, yes, type Result } from "./common";
 
+type HostingDeps = import("@payroll/marketing-domain-connect")
+  .HostingDeps;
+type Lang = "en" | "ar";
 type Delivery = typeof import("../job-delivery");
 const delivery = () => loadServer<Delivery>("job-delivery.ts");
 export type JobView = NonNullable<Awaited<ReturnType<
   Delivery["jobView"]>>>;
 
 /** The job's state for its page. */
-export async function jobOf(seat: Seat, client: string, job: string):
+export async function jobOf(seat: Seat, client: string, job: string,
+  deps?: HostingDeps | null, lang: Lang = "en"):
 Promise<Result<JobView>> {
   const s = await seatFor(seat, client, ["client-owner", "client-member"]);
   if (!s.ok) return s;
-  const v = await (await delivery()).jobView(s.value, client, job);
+  const v = await (await delivery()).jobView(s.value, client, job, deps,
+    lang);
   return v ? yes(v) : no("no-job", "there is no such job");
 }
 
-type Act = "saveHosting" | "askChange" | "approveFinal";
+type Act = "saveHosting" | "askChange" | "approveFinal"
+  | "checkConnected";
 type Done = { ok: boolean; code?: string; message?: string };
 
 /** One of the client owner's acts on the job. */
 export async function jobAct(seat: Seat, client: string, job: string,
-  act: Act, f: FormData): Promise<Done> {
+  act: Act, f: FormData, deps?: HostingDeps | null): Promise<Done> {
   const s = await seatFor(seat, client, ["client-owner"]);
   if (!s.ok) return s;
   const d = await delivery();
   const r = act === "approveFinal"
     ? await d.approveFinal(s.value, seat, client, job)
-    : await d[act](s.value, seat, client, job, f);
+    : act === "checkConnected"
+      ? await d.checkConnected(s.value, client, job,
+        String(f.get("lang")) === "ar" ? "ar" : "en", deps)
+      : await d[act](s.value, seat, client, job, f);
   return r.ok ? { ok: true } : r;
 }
 

@@ -41,6 +41,9 @@ importers:
       '@payroll/marketing':
         specifier: workspace:*
         version: link:../../packages/marketing
+      '@payroll/marketing-domain-connect':
+        specifier: workspace:*
+        version: link:../../packages/domain-connect
       '@payroll/marketing-host-file':
         specifier: workspace:*
         version: link:../../packages/host-file
@@ -697,6 +700,9 @@ importers:
       '@payroll/contract':
         specifier: workspace:*
         version: link:../contract
+      '@payroll/marketing':
+        specifier: workspace:*
+        version: link:../marketing
       '@payroll/marketing-arabic-gate':
         specifier: workspace:*
         version: link:../arabic-gate
