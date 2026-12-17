@@ -22,17 +22,18 @@ float half1=step(.5,zf);
 float id=zi*4.+wall;
 vec2 pu=vec2(s*.5+.5,zf);
 vec2 inner=vec2(.045,.03);
-float mx=smoothstep(inner.x,inner.x+.012,pu.x)
-*smoothstep(1.-inner.x,1.-inner.x-.012,pu.x);
-float mz=smoothstep(inner.y,inner.y+.012,zf)
-*smoothstep(1.-inner.y,1.-inner.y-.012,zf);
-float lit=mix(1.05,.58,half1);
+float mx=smoothstep(inner.x,inner.x+.005,pu.x)
+*smoothstep(1.-inner.x,1.-inner.x-.005,pu.x);
+float mz=smoothstep(inner.y,inner.y+.005,zf)
+*smoothstep(1.-inner.y,1.-inner.y-.005,zf);
+float lit=mix(1.04,.74,half1);
 float crease=smoothstep(.0,.2,abs(zf-.5))*.35+.65;
 vec2 fu=side?vec2(wall<.5?1.-zf:zf,pu.x):vec2(pu.x,wall<2.5?1.-zf:zf);
 vec3 fc=face(fu,id);
-fc*=lit*(.72+.28*crease);
+fc*=lit*(.8+.3*crease);
+fc*=1.-.18*smoothstep(1.,6.,t);
 fc+=pal(id+1.)*.08*(1.-half1)*(wall<1.5?1.:.5);
-float fog=exp(-(t-1.)*.16);
+float fog=exp(-(t-1.)*.1);
 vec3 wallc=u_c[0]*mix(.96,.55,step(lum(u_c[0]),.5));
 vec3 col=mix(wallc,fc,mx*mz);
 col=mix(u_c[0],col,clamp(fog,0.,1.));

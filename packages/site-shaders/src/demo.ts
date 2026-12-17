@@ -10,9 +10,23 @@ export type MarketingDemoSpec = {
    * "full": behind them. */
   layout: "band" | "side" | "full"; title: string; lead: string; label: string;
   /** The card pictures (demo/atlas.jpg) the effect shows. */
-  atlas?: boolean };
+  atlas?: boolean;
+  /** A curated picture set (demo/atlas-<art>.jpg, one palette) in
+   * place of the mixed atlas. */
+  art?: MarketingArtSet;
+  /** The set's pictures with no words on them (a tunnel crops words). */
+  plain?: boolean;
+  /** One studio-light picture (demo/env-<env>.jpg) the render reflects. */
+  env?: string };
+
+export type MarketingArtSet = "cobalt" | "iris";
+export const marketingAtlasFile = (s: MarketingDemoSpec): string =>
+  s.env ? `env-${s.env}.jpg` : s.art
+    ? `atlas-${s.art}${s.plain ? "-plain" : ""}.jpg` : "atlas.jpg";
 
 const COOL = ["#070a1c", "#1e3bff", "#7b3cff", "#ff4fa3", "#ffe3b0"];
+const CREAM = ["#efe8d8", "#1f3bd6", "#e8452c", "#1f3bd6", "#f7f0e0"];
+const NIGHT = ["#06050d", "#3b5bff", "#8a4bff", "#ff5ab4", "#ffe3f2"];
 const SOFT = ["#f4f2ee", "#2b3fff", "#7a3cff", "#ff4fa3", "#ffd9a0"];
 
 export const MARKETING_DEMOS: readonly MarketingDemoSpec[] = [
@@ -21,24 +35,29 @@ export const MARKETING_DEMOS: readonly MarketingDemoSpec[] = [
     title: "Energy you can feel.", label: "Plasma orb",
     lead: "A live orb in your brand colours. It follows the pointer." },
   { name: "blob", hexes: ["#0b0b12", "#1c25ff", "#8a6bff", "#ff8a5b",
-    "#fff0d6"], dark: true, layout: "side", label: "Soft metal blob",
+    "#fff0d6"], env: "indigo", dark: true, layout: "side",
+    label: "Soft metal blob",
   title: "Soft, heavy, alive.",
   lead: "A 3D blob in brushed metal, lit by your palette." },
   { name: "glass", hexes: ["#050914", "#1b6bff", "#00d1c1", "#ff6ad5",
     "#fff6e0"], dark: true, layout: "side", label: "Glass sphere",
   title: "Clear as glass.",
   lead: "A refracting sphere with colour fringes at its edge." },
-  { name: "gallery", hexes: SOFT, dark: false, layout: "band", atlas: true,
+  { name: "gallery", hexes: CREAM, art: "cobalt", dark: false,
+    layout: "band", atlas: true,
     label: "Curved gallery", title: "Work that bends toward you.",
     lead: "A 3D card gallery that curves at the edges." },
-  { name: "tunnel", hexes: SOFT, dark: false, layout: "full", atlas: true,
+  { name: "tunnel", hexes: CREAM, art: "cobalt", plain: true,
+    dark: false,
+    layout: "full", atlas: true,
     label: "Fold tunnel", title: "Step inside the story.",
     lead: "A tunnel of folded panels that moves as you scroll." },
-  { name: "chroma", hexes: SOFT, dark: false, layout: "band", atlas: true,
+  { name: "chroma", hexes: CREAM, art: "cobalt", dark: false,
+    layout: "band", atlas: true,
     label: "Chromatic edge", title: "Sharp in the middle.",
     lead: "Cards blur and split into colour toward the edges." },
-  { name: "film", hexes: ["#0a0e24", "#2b3fff", "#7a3cff", "#ff4fa3",
-    "#ffd9a0"], dark: true, layout: "band", atlas: true,
+  { name: "film", hexes: NIGHT, art: "iris", dark: true,
+    layout: "band", atlas: true,
     label: "Film cards",
   title: "Every frame, a thumbnail.",
   lead: "Film strips of stills; the frame you touch lifts and plays." },
@@ -114,7 +133,8 @@ const VARS = (dark: boolean, bg: string) => dark
 export function marketingDemoPage(s: MarketingDemoSpec, poster: string,
   o: { budget?: boolean } = {}): string {
   const fx = marketingExportEffect(s.name, s.hexes, { poster,
-    budget: o.budget !== false, ...(s.atlas ? { atlas: "atlas.jpg" } : {}) });
+    budget: o.budget !== false,
+    ...(s.atlas || s.env ? { atlas: marketingAtlasFile(s) } : {}) });
   const copy = `<div class="copy">\n<h1>${s.title}</h1>\n<p>${s.lead}</p>\n`
     + '<div class="btns"><a href="#">Start a project</a>\n'
     + '<a href="#">See the work</a></div>\n</div>\n';
