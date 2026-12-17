@@ -1013,5 +1013,19 @@
   ],
   "due": "2026-12-19",
   "added": "2026-12-17"
+ },
+ {
+  "id": "4nv",
+  "grade": "missing",
+  "unit": "w-visual-evidence",
+  "plan": [
+   "Every public page kind of each reference captured, phone and",
+   "desktop, with motion; a check fails on a reference with one page."
+  ],
+  "files": [
+   "org/visual-evidence.json"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-17"
  }
 ]

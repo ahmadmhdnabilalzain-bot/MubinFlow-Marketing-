@@ -7078,3 +7078,16 @@ The owner's words are in
   a test proves an agent and the gate use it, and a piece below it
   fails. The lead then sends the owner a confirmation per category,
   produced by code from those checks, never written by hand.
+
+- **4nv** (2026-12-17) Owner, on the USD 2 image cap for the card
+  samples and the rival captures: "no cap. i need everything
+  captured". Meaning: no spending cap on studying the references or
+  on the sample pictures our own visual work needs during the build;
+  the metered gateway still records every call, with a high ceiling
+  kept only as a guard against a runaway loop (it is not a budget),
+  and spend is reported. "Everything captured" widens 4nu: each
+  reference is captured across all of its public pages that differ
+  in kind (home, every service or product page, work, case studies,
+  pricing, about, blog article, contact, footer and menus), phone and
+  desktop, first screen and full page, with motion recorded, not one
+  home page and one sample.
