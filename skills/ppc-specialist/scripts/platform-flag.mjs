@@ -7,7 +7,8 @@ export const flag = (setting, severity, reason, fix) =>
 // (LEDGER 4hb). Which emirate's permit,
 // and what the advert must show: compliance
 // `property-advertising-permits.md`. A general brand build with
-// `showsSpecificProperty: false` is not held.
+// `showsSpecificProperty: false` is not held. An organic post (`organic:
+// true`) needs the permit as much as a paid advert does.
 export function permitFlags(b) {
   if ((b.client || {}).sector !== 'property') return [];
   if (b.showsSpecificProperty === false) return [];
@@ -16,8 +17,9 @@ export function permitFlags(b) {
   if (!String(p.number || '').trim()) missing.push('number');
   if (!p.qr && p.qrNotIssued !== true) missing.push('QR code');
   if (!missing.length) return [];
+  const what = b.organic === true ? 'organic post' : 'advert';
   return [flag('permit', 'error',
-    `A specific-property advert has no permit ${missing.join(' or ')}.`,
+    `A specific-property ${what} has no permit ${missing.join(' or ')}.`,
     'Hold the build: not published, not boosted, not released as final. '
     + 'Ask the account manager for the permit from the client.')];
 }
