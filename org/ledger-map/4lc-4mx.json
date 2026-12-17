@@ -531,18 +531,15 @@
     "fix": "being built by worker w-assisted-connect"
   },
   {
-    "id": "4nq",
-    "class": "rule",
-    "grade": "missing",
-    "evidence": [],
-    "fix": "being built by worker w-no-refunds"
-  },
-  {
     "id": "4nr",
     "class": "rule",
-    "grade": "missing",
-    "evidence": [],
-    "fix": "being built by worker w-no-refunds"
+    "grade": "partial",
+    "evidence": [
+      "tools/no-monthly.test.mjs",
+      "packages/engine/tests/marketing/pay-order.test.ts",
+      "lab/w-pay-hold-monthly/part2-run.txt"
+    ],
+    "fix": "Month-keyed sign-up order, orchestrator gate, sizing, packs"
   },
   {
     "id": "4ns",

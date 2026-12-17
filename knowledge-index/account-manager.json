@@ -31,7 +31,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"19f457762c",
+   "hash":"b2757bf39b",
    "tags":[
    "support","title","https","publisher","retrieved","published","tier",
    "google"
@@ -130,7 +130,7 @@
    [789,2,"S36409"],
    [798,2,"S37600"],
    [809,2,"S37601"],
-   [819,2,"S40306"]
+   [821,2,"S40306"]
   ]},
   {"file":
    "tools.md",
@@ -1543,9 +1543,9 @@
   ]},
   {"file":
    "preview-clock.md",
-   "hash":"c6bf230a16",
+   "hash":"7da9907178",
    "tags":[
-   "piece","client","change","order","revision","window","final","first"
+   "piece","change","client","order","revision","window","final","first"
   ],"sections":[
    [1,1,"Playbook: the preview clock"],
    [3,2,"Trigger"],
@@ -1553,7 +1553,7 @@
    [24,2,"Numbered checks (run in order)"],
    [68,2,"Worked case"],
    [86,2,"Refunds and credits"],
-   [101,2,"Linked facts"]
+   [104,2,"Linked facts"]
   ]},
   {"file":
    "production-handover.md",
