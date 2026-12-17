@@ -1,9 +1,7 @@
 // What the live gate (LEDGER 4mq) reads from the council: the input
 // checks as a list, the worst case of a run, and the switch for repair.
 import { describe, expect, it } from "vitest";
-import {
-  askCount, councilWorstCase,
-} from "../../src/marketing/services/council-worst";
+import { councilWorstCase } from "../../src/marketing/services/council-worst";
 import {
   marketingCouncilPreflight, marketingRunCouncil,
 } from "../../src/marketing";
@@ -35,33 +33,50 @@ describe("the input checks as a list", () => {
 });
 
 describe("the worst case of a run", () => {
-  const priced = (id: string, usd: number, vendor = id) => ({
-    ...member(id, { vendor }), worstCallUsd: () => usd });
-  it("counts every ask of every seat, repairs and refills included", () => {
-    expect(askCount(false)).toBe(2 * (4 + 2 * 2));
-    expect(askCount(true)).toBe(2 * (4 + 2 * 2 + 3));
-    const w = councilWorstCase(input, [priced("a", 0.1), priced("b", 0.2),
-      priced("c", 0.3)], "b");
+  const PHASE = { brainstorm: 1, draft: 2, review: 3, distinct: 4,
+    bench: 5 };
+  const priced = (id: string, scale: number, vendor = id) => ({
+    ...member(id, { vendor }), worstAskUsd: (p: keyof typeof PHASE) =>
+      scale * PHASE[p] });
+  it("holds every planned ask at its phase ceiling, none doubled", () => {
+    const w = councilWorstCase(input, [priced("a", 0.01),
+      priced("b", 0.01), priced("c", 0.01)], "b");
     expect(w.unknown).toEqual([]);
-    expect(w.seats.map((s) => s.asks)).toEqual([16, 22, 16]);
-    expect(w.usd).toBeCloseTo(16 * 0.1 + 22 * 0.2 + 16 * 0.3, 6);
+    expect(w.seats[0]!.asks).toEqual({ brainstorm: 1, draft: 3, review: 3,
+      bench: 1 });
+    expect(w.seats[1]!.asks).toEqual({ brainstorm: 1, draft: 3, review: 3,
+      distinct: 3, bench: 1 });
+    // brainstorm 1 + draft 3x2 + review 3x3 + bench 5 = 21 units
+    expect(w.seats[0]!.usd).toBeCloseTo(0.21, 9);
+    expect(w.seats[1]!.usd).toBeCloseTo(0.21 + 3 * 0.04, 9);
+  });
+  it("adds two slips at the largest ceiling, no more", () => {
+    const w = councilWorstCase(input, [priced("a", 0.01),
+      priced("b", 0.01), priced("c", 0.01)], "b");
+    expect(w.slips).toEqual({ asks: 2, usd: 2 * 0.05 });
+    const seats = w.seats.reduce((a, s) => a + s.usd, 0);
+    expect(w.usd).toBeCloseTo(seats + 0.1, 9);
   });
   it("puts the judge's rounds on the creative director's seat", () => {
     const w = councilWorstCase(input, [priced("a", 1),
       priced("gemini-creative-director", 1), priced("c", 1)]);
-    expect(w.seats.map((s) => s.asks)).toEqual([16, 22, 16]);
+    expect(w.seats.map((s) => s.asks["distinct"])).toEqual([undefined, 3,
+      undefined]);
   });
   it("names a seat that says nothing of its cost", () => {
     const w = councilWorstCase(input, [priced("a", 1), member("b"),
       priced("c", 1)]);
     expect(w.unknown).toEqual(["b"]);
   });
-  it("asks the seat for a prompt as long as the order", () => {
-    const sizes: number[] = [];
-    const m = { ...member("a"), worstCallUsd: (n: number) => {
-      sizes.push(n); return 0; } };
-    councilWorstCase(input, [m]);
-    expect(sizes[0]).toBeGreaterThan(JSON.stringify(input).length);
+  it("asks for a prompt that grows from brainstorm to review", () => {
+    const sizes: Record<string, number> = {};
+    const m = { ...member("a"), worstAskUsd: (p: string, n: number) => {
+      sizes[p] = n; return 0; } };
+    councilWorstCase(input, [m as never]);
+    expect(sizes["draft"]! - sizes["brainstorm"]!).toBe(16_000);
+    expect(sizes["review"]! - sizes["brainstorm"]!).toBe(30_000);
+    expect([sizes["distinct"], sizes["bench"]]).toEqual([8_200, 8_200]);
+    expect(sizes["brainstorm"]).toBeGreaterThan(1_000);
   });
 });
 

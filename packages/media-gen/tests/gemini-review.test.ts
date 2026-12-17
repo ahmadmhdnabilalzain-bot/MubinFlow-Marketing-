@@ -50,7 +50,8 @@ describe("a review from Gemini 4 Neon", () => {
         "..", "org", "gemini-limits.json"), "utf8"));
       expect(body(s.seen[0]!).generationConfig).toEqual({
         thinkingConfig: { thinkingLevel: lim.thinkingLevel },
-        maxOutputTokens: lim.maxOutputTokens });
+        maxOutputTokens: lim.councilCeilings.perPhase.review
+          .maxOutputTokens });
       expect(lim.thinkingLevel).toMatch(/^(low|medium|high|xhigh)$/);
     });
   it("two reviews of one picture set share all but the question",

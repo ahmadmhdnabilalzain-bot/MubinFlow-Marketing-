@@ -2,6 +2,8 @@
 // (LEDGER 4mk seat, w-gemini-cache): the cache wins only when the
 // start of the call was sent lately and is big enough that reading it
 // saves more than the thinking limit does.
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { geminiReview } from "../src";
 import { json, scripted } from "./kit";
@@ -70,3 +72,33 @@ describe("thinking limit or cache, by the prices", () => {
       /neither list/);
   });
 });
+
+describe("the council's measured output ceilings", () => {
+  const lim = JSON.parse(readFileSync(path.join(__dirname, "..", "..", "..",
+    "org", "gemini-limits.json"), "utf8"));
+  it("are 1.5 times the largest output measured for the phase", () => {
+    for (const [phase, c] of Object.entries(lim.councilCeilings.perPhase) as
+      [string, { measuredOut: number; maxOutputTokens: number }][]) {
+      expect(c.maxOutputTokens, phase).toBe(Math.ceil(c.measuredOut
+        * lim.councilCeilings.factor));
+    }
+  });
+  it("are what each council phase's call is asked with", async () => {
+    for (const phase of ["brainstorm", "draft", "review", "distinct",
+      "bench"]) {
+      const s = scripted(() => ok);
+      await geminiReview({ http: s.http, key: "" },
+        { phase, system: "s", task: "t" });
+      expect(body(s.seen[0]!).generationConfig.maxOutputTokens, phase)
+        .toBe(lim.councilCeilings.perPhase[phase].maxOutputTokens);
+    }
+  });
+  it("leave any other phase at the default limit", async () => {
+    const s = scripted(() => ok);
+    await geminiReview({ http: s.http, key: "" },
+      { phase: "floor-judge", system: "s", task: "t" });
+    expect(body(s.seen[0]!).generationConfig.maxOutputTokens)
+      .toBe(lim.maxOutputTokens);
+  });
+});
+

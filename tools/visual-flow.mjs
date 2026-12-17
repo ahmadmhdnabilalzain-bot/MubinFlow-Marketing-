@@ -16,7 +16,7 @@
 //     --logo-order id]   (LEDGER 4lu: the signed intake's brandSource;
 //     with none, a linked logo order is recorded and the job waits)
 //   node tools/visual-flow.mjs council <order.json> [--run-dir d]
-//     [--rehearse]
+//     [--rehearse | --preflight]
 //     [--members <module, for a trial>] [--job-number C-NNNN-JNNN]
 //     [--screens file] [--old-copy file,...] [--out run.json]
 //     (--screens: ids, or {screens, screenOf: id -> product}; a family

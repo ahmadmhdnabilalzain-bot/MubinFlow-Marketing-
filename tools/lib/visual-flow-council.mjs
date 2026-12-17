@@ -9,7 +9,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { register } from 'tsx/esm/api';
 import {
-  liveProblems, orderHash, seededRng, writeStamp,
+  liveProblems, orderHash, seededRng, worstLines, writeStamp,
 } from './council-gate.mjs';
 import { resumable } from './council-resume.mjs';
 import { jobDir, readCap, readUsage, spentUsd } from './usage.mjs';
@@ -152,6 +152,18 @@ function liveProblemsOf(input, members, opts, council) {
     held: dir ? spentUsd(readUsage(dir)) : 0 });
 }
 
+/** --preflight: what the live run would cost at worst, seat by seat,
+ * and whether the 4mq gate would let it start; nothing is asked. */
+function preflight(input, members, opts, council, fail) {
+  const worst = council.marketingCouncilWorstCase(input, members);
+  console.log('WORST CASE (no call is made):');
+  for (const l of worstLines(worst)) console.log(`  ${l}`);
+  const held = liveProblemsOf(input, members, opts, council);
+  if (held.length === 0) console.log('GATE: a live run may start');
+  else fail(held);
+  return worst;
+}
+
 /** The whole step. `deps`: refusals, needsOf (the flow's gates), write,
  * members (the configured list, or a module path in opts.members) and
  * runCouncil (for a test). Returns the run. */
@@ -190,6 +202,9 @@ export async function councilCommand(file, opts, deps) {
     : await seatsFor(input.job, opts));
   if (rehearsal && !opts['run-dir']) {
     return fail(['a rehearsal files its stamp in --run-dir: give one']);
+  }
+  if (opts.preflight !== undefined) {
+    return preflight(input, members, opts, council, fail);
   }
   if (!rehearsal && !injected) {
     const held = liveProblemsOf(input, members, opts, council);

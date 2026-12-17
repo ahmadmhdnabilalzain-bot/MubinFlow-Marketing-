@@ -55,7 +55,9 @@ function jobsRoot(name, capUsd) {
 }
 
 const OK = { input: { a: 1 }, opts: { 'run-dir': tmp },
-  preflight: [], worst: { usd: 1, seats: [], unknown: [] }, cap: 2,
+  preflight: [], cap: 2,
+  worst: { usd: 1, seats: [], slips: { asks: 2, usd: 0.1 }, refills: 0,
+    unknown: [] },
   held: 0, now: 10 * HOUR };
 const stamped = (hash, now) => {
   const d = fs.mkdtempSync(path.join(tmp, 'stamp-'));
@@ -109,18 +111,19 @@ test('(b) a problem the run would be refused for is a problem of the gate',
 // ---- (c) the cap covers the worst case ----------------------------
 test('(c) a cap above the worst case, with what is held, lets a run start',
   () => {
-    const w = { usd: 1.2, seats: [], unknown: [] };
+    const w = { usd: 1.2, seats: [], slips: { asks: 2, usd: 0 }, unknown: [] };
     assert.deepEqual(capProblem(w, 1.5, 0.3), []);
   });
 test('(c) a cap below the worst case, or none, refuses', () => {
-  const w = { usd: 1.2, seats: [{ id: 'x', asks: 22, usd: 1.2 }],
-    unknown: [] };
+  const w = { usd: 1.2, seats: [{ id: 'x', asks: { draft: 3 }, usd: 1.2 }],
+    slips: { asks: 2, usd: 0 }, unknown: [] };
   assert.match(capProblem(w, 1.0)[0], /worst case of the run is USD 1\.20/);
   assert.match(capProblem(w, 1.5, 0.4)[0], /USD 0\.40 is held/);
   assert.match(capProblem(w, null)[0], /holds no cap/);
 });
 test('(c) a seat that says nothing of its worst case refuses', () => {
-  const w = { usd: 0, seats: [], unknown: ['claude-sonnet'] };
+  const w = { usd: 0, seats: [], slips: { asks: 2, usd: 0 },
+    unknown: ['claude-sonnet'] };
   assert.match(capProblem(w, 5)[0], /claude-sonnet say nothing/);
 });
 
@@ -187,9 +190,14 @@ import { marketingCouncilRehearsalMembers } from ${JSON.stringify(
 export async function councilMembers() {
   const input = globalThis.__input;
   return marketingCouncilRehearsalMembers(input).map((m) => ({ ...m,
-    worstCallUsd: () => 0.01,
+    worstAskUsd: () => 0.01,
     async ask(a) {
       globalThis.__asks.push(m.id + ':' + a.phase);
+      const slips = globalThis.__slip ?? [];
+      if (a.phase === 'draft' && slips.includes(m.id)
+        && !a.prompt.includes('REPAIR')) {
+        return { text: 'not json at all', costUsd: 0.01 };
+      }
       if (globalThis.__fail === m.id + ':' + a.phase) {
         throw new Error('scripted: no answer');
       }
@@ -305,24 +313,107 @@ test('resume files an answer by seat, round and the hash of the question',
       n += 1; return { text: 'x', costUsd: 0.5 }; } };
     const { members, stats } = resumable([m], dir);
     const a = { phase: 'draft', system: 'sys', prompt: 'p1' };
+    (await members[0].ask(a)).confirm();
     await members[0].ask(a);
-    await members[0].ask(a);
-    await members[0].ask({ ...a, prompt: 'p2' });
+    (await members[0].ask({ ...a, prompt: 'p2' })).confirm();
     assert.equal(n, 2);
     assert.deepEqual(stats, { hits: 1, asked: 2 });
     const hit = await members[0].ask(a);
     assert.equal(hit.costUsd, 0);
     assert.equal(fs.readdirSync(path.join(dir, 'answers')).length, 2);
   });
-test('a failed ask is never filed', async () => {
+test('a failed ask, or an answer the council did not confirm, is never '
+  + 'filed', async () => {
   const dir = fs.mkdtempSync(path.join(tmp, 'res-fail-'));
-  const m = { id: 's', vendor: 'v', model: 'm', async ask() {
+  const bad = { id: 's', vendor: 'v', model: 'm', async ask() {
     throw new Error('no'); } };
-  const { members } = resumable([m], dir);
-  await assert.rejects(members[0].ask({ phase: 'draft', system: '',
-    prompt: 'p' }));
+  const junk = { id: 't', vendor: 'v', model: 'm', async ask() {
+    return { text: 'not json', costUsd: 0.1 }; } };
+  const { members } = resumable([bad, junk], dir);
+  const q = { phase: 'draft', system: '', prompt: 'p' };
+  await assert.rejects(members[0].ask(q));
+  await members[1].ask(q);
   assert.equal(fs.readdirSync(path.join(dir, 'answers')).length, 0);
 });
+test('a repaired answer is filed under the question it repaired',
+  async () => {
+    const dir = fs.mkdtempSync(path.join(tmp, 'res-repair-'));
+    const m = { id: 's', vendor: 'v', model: 'm', async ask(a) {
+      return { text: a.prompt.includes('REPAIR') ? 'good' : 'junk',
+        costUsd: 0.1 }; } };
+    const { members } = resumable([m], dir);
+    const { withRepair } = await import(
+      '../packages/marketing/src/marketing/services/council-repair.ts');
+    const q = { phase: 'draft', system: 's',
+      prompt: '[DATA x]\ny\n[END DATA]\n\nRound 2. Draft it.' };
+    await members[0].ask(q);                     // junk: not confirmed
+    const fixed = await members[0].ask({ ...q,
+      prompt: withRepair(q.prompt, 'cites holds at most 12 ids') });
+    assert.equal(fixed.text, 'good');
+    fixed.confirm();
+    const again = await members[0].ask(q);       // the first question
+    assert.equal(again.text, 'good');
+    assert.equal(again.costUsd, 0);
+  });
+test('a run held at the third slip keeps its answers, and a run again '
+  + 'pays only for what is missing', async () => {
+  const name = 'hold';
+  const f = openOrder(name);
+  const jobs = jobsRoot(name, 5);
+  process.env.MF_JOBS_ROOT = jobs.root;
+  const { councilInput } = await import('./lib/visual-flow-council.mjs');
+  globalThis.__input = await councilInput(read(f), { 'job-number':
+    'C-0001-J001' });
+  const runDir = path.join(tmp, `${name}-run`);
+  writeStamp(runDir, orderHash(globalThis.__input), Date.now());
+  const opts = { 'job-number': 'C-0001-J001', members: trialModule(name),
+    'run-dir': runDir };
+  globalThis.__asks = [];
+  globalThis.__slip = ['alpha', 'beta', 'gamma'];
+  process.exitCode = 0;
+  await councilCommand(f, opts, deps());
+  assert.equal(process.exitCode, 1, 'the third slip holds the run');
+  const held = [...globalThis.__asks];
+  assert.equal(held.filter((x) => x.endsWith(':brainstorm')).length, 3);
+  globalThis.__asks = [];
+  globalThis.__slip = [];
+  process.exitCode = 0;
+  await councilCommand(f, opts, deps());
+  delete process.env.MF_JOBS_ROOT;
+  assert.equal(process.exitCode ?? 0, 0);
+  const again = globalThis.__asks;
+  assert.equal(again.filter((x) => x.endsWith(':brainstorm')).length, 0);
+  assert.equal(again.filter((x) => x.endsWith(':draft')).length, 1);
+  assert.ok(read(f).records.some((x) => x.artifact === 'council-record'));
+  process.exitCode = 0;
+});
+test('--preflight prints the worst case seat by seat and asks nothing',
+  async () => {
+    const f = openOrder('preflight');
+    const jobs = jobsRoot('preflight', 50);
+    process.env.MF_JOBS_ROOT = jobs.root;
+    globalThis.__asks = [];
+    globalThis.__input = (await import('./lib/visual-flow-council.mjs'))
+      .councilInput && await (await import('./lib/visual-flow-council.mjs'))
+      .councilInput(read(f), { 'job-number': 'C-0001-J001' });
+    const lines = [];
+    const log = console.log;
+    console.log = (...a) => lines.push(a.join(' '));
+    process.exitCode = 0;
+    try {
+      await councilCommand(f, { 'job-number': 'C-0001-J001', preflight: true,
+        members: trialModule('preflight'), 'run-dir': path.join(tmp, 'pf') },
+      deps());
+    } finally { console.log = log; delete process.env.MF_JOBS_ROOT; }
+    const out = lines.join('\n');
+    assert.match(out, /WORST CASE/);
+    assert.match(out, /alpha: 1 brainstorm, 3 draft, 3 review/);
+    assert.match(out, /2 slips at the largest ask/);
+    assert.match(out, /total USD/);
+    assert.deepEqual(globalThis.__asks, []);
+    assert.equal(process.exitCode, 1, 'no rehearsal: the gate would refuse');
+    process.exitCode = 0;
+  });
 test('the same order deals and shuffles the same way every time', () => {
   const h = orderHash({ a: 1 });
   const x = seededRng(h);

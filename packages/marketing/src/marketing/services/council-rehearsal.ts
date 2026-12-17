@@ -97,7 +97,7 @@ export function councilRehearsalMembers(input: MarketingCouncilInput):
   MarketingCouncilMember[] {
   const seat = (id: string, vendor: string): MarketingCouncilMember => ({
     id, vendor, model: `rehearsal-${id}`,
-    worstCallUsd: () => 0,
+    worstAskUsd: () => 0,
     async ask(a) { return answer(id, a, input); } });
   return [seat("alpha", "anthropic"), seat("beta", "google"),
     seat("gamma", "anthropic")];

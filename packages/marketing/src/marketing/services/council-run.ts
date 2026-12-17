@@ -8,7 +8,8 @@
 // it, or one that fails any gate, comes back as a refused record.
 import {
   marketingBrandKept, MarketingCouncilRun,
-  MARKETING_COUNCIL_BACKS, MARKETING_COUNCIL_PACK,
+  MARKETING_COUNCIL_BACKS, MARKETING_COUNCIL_FAILURES_MAX,
+  MARKETING_COUNCIL_PACK,
   MARKETING_COUNCIL_DRAFTS_MAX, MARKETING_COUNCIL_MEMBERS_MIN,
   MARKETING_COUNCIL_PICKS,
   MARKETING_COUNCIL_TARGET_MS, MARKETING_COUNCIL_VENDORS_MIN,
@@ -38,7 +39,7 @@ import {
   readConcepts, readNote, reviewPrompt,
 } from "./council-prompts";
 import {
-  each, elapsed, overLimit, startRun, type CouncilRun,
+  each, elapsed, Hold, overLimit, startRun, type CouncilRun,
 } from "./council-round";
 import type {
   MarketingCouncilAnswer, MarketingCouncilMember,
@@ -265,6 +266,9 @@ function record(r: CouncilRun, i: MarketingCouncilInput, w: Work,
     ...(why === undefined ? {} : { refusedWhy: why.slice(0, 600) }),
     seats, ...rest, ...(refills.length === 0 ? {} : { refills }),
     ...(r.repairs.length === 0 ? {} : { repairs: r.repairs }),
+    ...(r.slips === 0 ? {} : { failureBudget: { limit:
+      MARKETING_COUNCIL_FAILURES_MAX, used: r.slips,
+      held: r.slips > MARKETING_COUNCIL_FAILURES_MAX } }),
     elapsedMs: ms, targetMs: MARKETING_COUNCIL_TARGET_MS,
     limitMs: r.limitMs, withinTarget: ms <= MARKETING_COUNCIL_TARGET_MS,
     phaseMs: Object.fromEntries(Object.entries(r.phaseMs).map(
@@ -294,7 +298,9 @@ export async function marketingRunCouncil(input: MarketingCouncilInput,
     await judge(r, input, w);
     return record(r, input, w);
   } catch (e) {
-    if (e instanceof Refused) return record(r, input, w, e.message);
+    if (e instanceof Refused || e instanceof Hold) {
+      return record(r, input, w, e.message);
+    }
     throw e;
   } finally {
     clearTimeout(timer);

@@ -64,7 +64,7 @@ describe("the rehearsal seats", () => {
   });
   it("declare no cost", () => {
     for (const m of marketingCouncilRehearsalMembers(input)) {
-      expect(m.worstCallUsd?.(10_000)).toBe(0);
+      expect(m.worstAskUsd?.("draft", 10_000)).toBe(0);
     }
     expect(marketingCouncilPreflight(input,
       marketingCouncilRehearsalMembers(input))).toEqual([]);

@@ -16,6 +16,12 @@ export type MarketingGeminiMemberConfig = {
   id: string; http: Http; relay: string; job: string;
 };
 
+/** The most a call of this phase may write (org/gemini-limits.json). */
+const perPhase: Record<string, { maxOutputTokens: number }> =
+  limits.councilCeilings.perPhase;
+const outLimit = (phase: string) => perPhase[phase]?.maxOutputTokens
+  ?? limits.maxOutputTokens;
+
 /** The Gemini member. `ask` throws with the provider's words when the
  * call does not give an answer. */
 export function marketingGeminiCouncilMember(
@@ -23,12 +29,12 @@ export function marketingGeminiCouncilMember(
   return {
     id: c.id, vendor: "google", model: GEMINI_REVIEW_MODEL,
     /** The whole prompt (four characters a token, as the meter holds
-     * it), the whole output limit, and the one retry `ask` makes. */
-    worstCallUsd: (chars) => 2 * (Math.ceil(chars / 4)
+     * it) and the phase's measured output ceiling, at the call's price.
+     * A retry is a slip the council counts, not part of an ask. */
+    worstAskUsd: (phase, chars) => (Math.ceil(chars / 4)
       * (GEMINI_REVIEW_PRICES.rows[`${GEMINI_REVIEW_MODEL}:in`]?.micros ?? 0)
-      + limits.maxOutputTokens
-      * (GEMINI_REVIEW_PRICES.rows[`${GEMINI_REVIEW_MODEL}:out`]?.micros
-        ?? 0)) / 1e6,
+      + outLimit(phase) * (GEMINI_REVIEW_PRICES.rows[
+        `${GEMINI_REVIEW_MODEL}:out`]?.micros ?? 0)) / 1e6,
     async ask(a: MarketingCouncilAsk): Promise<MarketingCouncilAnswer> {
       if (a.signal.aborted) throw new Error("the council ran out of time");
       const call = () => withUsage({ job: c.job, step: "council",
@@ -37,8 +43,9 @@ export function marketingGeminiCouncilMember(
         { phase: a.phase, system: a.system, task: a.prompt }));
       let r = await call();
       // A gateway timeout (HTTP 5xx) is asked again once, metered like
-      // any call: the council cannot sit on a provider's slow minute.
-      if (!r.ok && /HTTP 5\d\d/.test(r.message) && !a.signal.aborted) {
+      // any call, if the council's failure budget lets it (a slip).
+      if (!r.ok && /HTTP 5\d\d/.test(r.message) && !a.signal.aborted
+        && a.retry?.() === true) {
         r = await call();
       }
       if (!r.ok) throw new Error(r.message);

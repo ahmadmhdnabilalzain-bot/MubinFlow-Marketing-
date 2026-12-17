@@ -2,7 +2,8 @@
 // time limit, the cost and the failure of every call are written down
 // here, so no member's trouble is ever left out of the record.
 import {
-  MARKETING_COUNCIL_LIMIT_MS, type MarketingCouncilPhase,
+  MARKETING_COUNCIL_FAILURES_MAX, MARKETING_COUNCIL_LIMIT_MS,
+  type MarketingCouncilPhase,
   type MarketingCouncilRepair,
   type MarketingCouncilSeat,
 } from "@payroll/contract";
@@ -15,6 +16,10 @@ import type {
 
 type Seat = Omit<MarketingCouncilSeat, "core" | "cited">;
 
+/** The run's failure budget is spent (LEDGER 4mq): it stops here, and
+ * the answers filed so far are kept for a run again. */
+export class Hold extends Error {}
+
 export type CouncilRun = {
   members: MarketingCouncilMember[]; now: () => number;
   rng: () => number; limitMs: number; start: number;
@@ -23,6 +28,8 @@ export type CouncilRun = {
   arabic: boolean;
   /** A slip in shape or reading is asked once more. */
   repair: boolean;
+  /** Slips used: a 5xx retry, a repair turn or a failed ask counts one. */
+  slips: number;
   seats: Map<string, Seat>;
   /** Each repair turn: the seat, the round, the problem, whether it held. */
   repairs: MarketingCouncilRepair[];
@@ -41,7 +48,7 @@ export function startRun(members: MarketingCouncilMember[],
   return { members, now, acked: new Map(), read: new Map(),
     rng: o.rng ?? Math.random, limitMs,
     start: now(), ctl: new AbortController(), arabic: false,
-    repair: o.repair !== false,
+    repair: o.repair !== false, slips: 0,
     repairs: [],
     phaseMs: { brainstorm: 0, draft: 0, review: 0, distinct: 0, bench: 0 },
     seats: new Map(members.map((m) => [m.id, { id: m.id, vendor: m.vendor,
@@ -71,40 +78,82 @@ const late = (signal: AbortSignal) => new Promise<never>((_, reject) => {
   else signal.addEventListener("abort", stop, { once: true });
 });
 
+/** Counts one slip against the run's budget; false when it is spent. */
+export function take(r: CouncilRun): boolean {
+  r.slips += 1;
+  return r.slips <= MARKETING_COUNCIL_FAILURES_MAX;
+}
+
+/** A seat's own retry after a 5xx: a slip, if the budget has one left.
+ * A refused retry costs nothing unless the ask then fails. */
+function retryAllowed(r: CouncilRun): boolean {
+  if (r.slips >= MARKETING_COUNCIL_FAILURES_MAX) return false;
+  r.slips += 1;
+  return true;
+}
+
+const held = (r: CouncilRun) => new Hold(`the failure budget of ${
+  MARKETING_COUNCIL_FAILURES_MAX} is spent (${r.slips} slips: retries, `
+  + "repairs or failed asks): the run is held; its answers are filed and "
+  + "a run again pays only for what is missing");
+
+type Reader<T> = (m: MarketingCouncilMember,
+  a: MarketingCouncilAnswer) => T;
+
 /** One member's answer, read by `read`. A wrong shape or a missed
  * reading check is asked once more with the exact problem; a second
  * failure is the member's failure. Whatever `read` throws is such a
  * check: content rules are applied after, to what was read. */
 async function answered<T>(r: CouncilRun, member: MarketingCouncilMember,
   phase: MarketingCouncilPhase, system: string, text: string,
-  read: (m: MarketingCouncilMember, a: MarketingCouncilAnswer) => T):
-  Promise<T> {
+  read: Reader<T>): Promise<T> {
   const ask = async (prompt: string) => {
     const seen = seenBy(member, r.arabic, system, prompt);
     const a = await Promise.race([member.ask({ phase, ...seen,
-      signal: r.ctl.signal }), late(r.ctl.signal)]);
+      signal: r.ctl.signal, retry: () => retryAllowed(r) }),
+    late(r.ctl.signal)]);
     spend(r, member.id, a);
     const files = r.read.get(member.id) ?? new Set<string>();
     (a.filesRead ?? []).forEach((f) => files.add(f));
     r.read.set(member.id, files);
     return a;
   };
-  const a = await ask(text);
+  const a = await ask(text).catch((e: unknown) => {
+    if (!r.ctl.signal.aborted && !take(r)) throw held(r);
+    throw e;
+  });
+  let value: T;
   try {
-    return read(member, a);
+    value = read(member, a);
   } catch (first) {
-    if (r.ctl.signal.aborted || !r.repair) throw first;
-    const problem = first instanceof Error ? first.message : "no answer";
-    const note = { seat: member.id, phase, problem: problem.slice(0, 600) };
-    try {
-      const value = read(member, await ask(withRepair(text, problem)));
-      r.repairs.push({ ...note, fixed: true });
-      return value;
-    } catch (second) {
-      r.repairs.push({ ...note, fixed: false });
-      throw second;
-    }
+    return repaired(r, member, phase, first, (p) => ask(withRepair(text, p)),
+      read);
   }
+  a.confirm?.();
+  return value;
+}
+
+/** The one repair turn: the seat is asked again with the problem. */
+async function repaired<T>(r: CouncilRun, member: MarketingCouncilMember,
+  phase: MarketingCouncilPhase, first: unknown,
+  again: (problem: string) => Promise<MarketingCouncilAnswer>,
+  read: Reader<T>): Promise<T> {
+  if (r.ctl.signal.aborted || !r.repair) throw first;
+  if (!take(r)) throw held(r);
+  const problem = first instanceof Error ? first.message : "no answer";
+  const note = { seat: member.id, phase, problem: problem.slice(0, 600) };
+  let value: T;
+  let b: MarketingCouncilAnswer;
+  try {
+    b = await again(problem);
+    value = read(member, b);
+  } catch (second) {
+    r.repairs.push({ ...note, fixed: false });
+    throw second;
+  }
+  b.confirm?.();
+  r.repairs.push({ ...note, fixed: true });
+  return value;
 }
 
 /** Asks every member that has not failed; each answer is read by
@@ -125,6 +174,7 @@ export async function each<T>(r: CouncilRun, phase: MarketingCouncilPhase,
       return { member, value: await answered(r, member, phase, system,
         prompt(member), read) };
     } catch (e) {
+      if (e instanceof Hold) throw e;
       failed(r, member.id, phase, e instanceof Error ? e.message
         : "no answer");
       return null;

@@ -54,6 +54,15 @@ export function stampProblem(dir, hash, now = Date.now()) {
   return null;
 }
 
+/** The worst case, seat by seat, as lines to read (--preflight). */
+export function worstLines(worst) {
+  return [...worst.seats.map((s) => `${s.id}: ${Object.entries(s.asks)
+    .map(([p, n]) => `${n} ${p}`).join(', ')} = USD ${s.usd.toFixed(2)}`),
+  `${worst.slips.asks} slips at the largest ask = USD ${
+    worst.slips.usd.toFixed(2)}`, `total USD ${worst.usd.toFixed(2)} (of which `
+    + `both refill rounds USD ${(worst.refills ?? 0).toFixed(2)})`];
+}
+
 /** (c) Why the cap does not cover the run's worst case, or null.
  * `held` is what the job has already spent or holds. */
 export function capProblem(worst, cap, held = 0) {
@@ -62,8 +71,7 @@ export function capProblem(worst, cap, held = 0) {
   if (cap === null) list.push('the job holds no cap (order-file/cap.json)');
   else if (worst.usd + held > cap + 1e-9) {
     list.push(`the worst case of the run is USD ${worst.usd.toFixed(2)} `
-      + `(${worst.seats.map((s) => `${s.id} ${s.asks} asks USD ${
-        s.usd.toFixed(2)}`).join(', ')}) and USD ${held.toFixed(2)} is `
+      + `(${worstLines(worst).join('; ')}) and USD ${held.toFixed(2)} is `
       + `held against the cap of USD ${cap.toFixed(2)}`);
   }
   return list;
