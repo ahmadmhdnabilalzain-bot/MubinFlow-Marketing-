@@ -6691,3 +6691,9 @@ The owner's words are in
   calls at their full likely cost, caching and thinking limits in
   place. Gemini runs only when the lead opens the relay for one named
   run with a cap.
+
+- **4mn** (2026-12-17) Owner, on the Arabic check: "no need for that.
+  check it with opus". The second check of every Arabic record (4me)
+  is made by Claude Opus, not Gemini. Claude Sonnet still writes it.
+  The Arabic seats are read from org/runtime.json; no Gemini call is
+  made for Arabic.

@@ -10,7 +10,11 @@ import { fileURLToPath } from 'node:url';
 import { loadLifecycle } from './lib/split.mjs';
 import { PICTURE_STEPS, PICTURE_APPROVER } from './lib/step-loop.mjs';
 import { STEPS, WEBSITE_GUIDE } from './lib/flow-map-spec.mjs';
-import { roleInfo } from './lib/flow-map-roles.mjs';
+import { REQS } from './lib/flow-map-reqs.mjs';
+import { buildGraph } from './lib/flow-graph.mjs';
+import { councilSeats } from './lib/flow-seats.mjs';
+import { requirementInfo } from './lib/flow-map-probe.mjs';
+import { roleInfo, modelOf, carriesGuide } from './lib/flow-map-roles.mjs';
 import { mapProblems, staleProblems } from './lib/flow-map-check.mjs';
 
 const HERE = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
@@ -61,37 +65,67 @@ function artifactInfo(id, arts, life) {
   const a = arts.get(id);
   const l = life[id];
   if (!a || !l) return { id, inCatalogue: false };
+  const reviewers = [...new Set([...(a.reviewers ?? []),
+    ...(PICTURE_STEPS.includes(id) ? [PICTURE_APPROVER] : [])])];
   return { id, inCatalogue: true, name: a.name, stage: a.stage,
-    producer: a.producer, signOff: a.signOff,
-    reviewers: PICTURE_STEPS.includes(id) ? [PICTURE_APPROVER] : [],
+    producer: a.producer, signOff: a.signOff, reviewers,
     needs: l.needs.map((n) => `${n.artifact} (${n.status})`),
+    needsRecords: l.needsRecords ?? [],
     clientApproval: l.clientApproval, release: l.release === true };
+}
+
+/** The roles of a step: producers, sign-offs and reviewers of its
+ * artifacts, and the agents its code names; each with the model its
+ * agent file gives. */
+function agentsOf(root, spec, artifacts) {
+  const roles = [...new Set([...artifacts.flatMap((a) => [a.producer,
+    a.signOff, ...(a.reviewers ?? [])]), ...(spec.agents ?? [])]
+    .filter(Boolean))].sort();
+  return roles.map((role) => ({ role,
+    model: modelOf(root, role) }));
+}
+
+/** What a step hands on: for each artifact, the later steps whose
+ * artifacts the lifecycle says need it. */
+function passesOf(spec, artifacts, specs, ctx) {
+  const later = specs.slice(specs.indexOf(spec) + 1);
+  return artifacts.filter((a) => a.inCatalogue).map((a) => ({
+    artifact: a.id, to: later.filter((n) => n.artifacts.some((id) =>
+      (ctx.life[id]?.needs ?? []).some((x) => x.artifact === a.id)))
+      .map((n) => n.id) }));
 }
 
 function stepInfo(root, spec, i, ctx) {
   const artifacts = spec.artifacts.map((id) =>
     artifactInfo(id, ctx.arts, ctx.life));
-  const roles = [...new Set(artifacts.flatMap((a) => [a.producer,
-    a.signOff, ...(a.reviewers ?? [])]).filter(Boolean))].sort();
-  const out = { order: i + 1, id: spec.id, title: spec.title,
-    inCode: spec.inCode, actors: spec.actors ?? [], artifacts, roles,
-    clientSees: spec.clientSees,
+  const requirements = (REQS[spec.id] ?? []).map((r) =>
+    requirementInfo(root, r, ctx.life, ctx.arts, ctx.extra));
+  const proven = requirements.filter((r) => r.proven).length;
+  const agents = agentsOf(root, spec, artifacts);
+  return { order: i + 1, id: spec.id, title: spec.title,
+    inCode: requirements.length > 0 && proven === requirements.length,
+    status: proven === 0 ? 'gap' : proven === requirements.length
+      ? 'proven' : 'partial',
+    actors: spec.actors ?? [], requirements, agents,
+    artifacts, passes: passesOf(spec, artifacts, ctx.specs, ctx),
+    records: [...new Set(artifacts.flatMap((a) => a.needsRecords ?? []))],
+    roles: agents.map((a) => a.role), clientSees: spec.clientSees,
     inStepLoop: spec.artifacts.length > 0 && spec.artifacts.every((id) =>
       ctx.loop.has(id)),
     gates: spec.gates.map((g) => gateInfo(root, g, ctx.files)) };
-  for (const k of ['reason', 'note', 'notInCode']) {
-    if (spec[k]) out[k] = spec[k];
-  }
-  return out;
 }
 
-/** Gaps: steps 4lm names that the code lacks, and gates no code calls. */
+/** Gaps: requirements of 4lm, 4lo and 4lu with no code (or none that
+ * the probes find), and gates no tool runs. */
 export function gapsOf(steps) {
   const gaps = [];
   for (const s of steps) {
-    if (!s.inCode) gaps.push({ step: s.id, gap: s.reason });
-    for (const n of s.notInCode ?? []) gaps.push({ step: s.id, gap: n });
-    if (s.inCode && s.artifacts.length > 0 && !s.inStepLoop) {
+    for (const r of s.requirements.filter((x) => !x.proven)) {
+      gaps.push({ step: s.id, requirement: r.id, ledger: r.ledger,
+        gap: r.gap });
+    }
+    if (s.artifacts.length > 0 && !s.inStepLoop
+      && s.requirements.some((r) => r.proven)) {
       gaps.push({ step: s.id, gap: 'tools/visual-flow.mjs does not run ' +
         'this step through the step loop; only static checks apply' });
     }
@@ -122,16 +156,22 @@ export function buildFlowMap(root = HERE) {
   const org = json(root, 'org/org.json');
   const ctx = { arts: new Map(json(root, 'org/artifacts.json').artifacts
     .map((a) => [a.id, a])), life: loadLifecycle(root, org).data.artifacts,
-  files: sources(root), loop: loopSteps(root) };
+  files: sources(root), loop: loopSteps(root), specs: STEPS };
+  // roles on the path first, so the shared pack can be probed (4lp)
+  const first = STEPS.map((s, i) => stepInfo(root, s, i, ctx));
+  ctx.extra = { guideMissing: [...new Set(first.flatMap((s) => s.roles))]
+    .filter((r) => !carriesGuide(root, r)).sort() };
   const steps = STEPS.map((s, i) => stepInfo(root, s, i, ctx));
   const cache = { packs: {} };
   const roles = {};
   for (const r of [...new Set(steps.flatMap((s) => s.roles))].sort()) {
     roles[r] = roleInfo(root, r, cache);
   }
-  return { flow: 'website', source: 'LEDGER 4lm, 4ln',
-    note: 'text over 56 characters is a list of lines',
-    steps, roles, packs: sorted(cache.packs),
+  return { flow: 'website', source: 'LEDGER 4lm, 4lo, 4lu, 4ln',
+    note: 'text over 48 characters is a list of lines',
+    steps, graph: buildGraph(root, { steps, life: ctx.life,
+      arts: ctx.arts, extra: ctx.extra,
+      seats: councilSeats(root) }), roles, packs: sorted(cache.packs),
     gaps: [...gapsOf(steps), ...packGaps(cache.packs),
       ...guideGaps(roles)] };
 }
@@ -139,15 +179,26 @@ export function buildFlowMap(root = HERE) {
 const sorted = (o) => Object.fromEntries(Object.entries(o)
   .sort(([a], [b]) => a.localeCompare(b)));
 
-/** Strings over 56 characters become lists of lines (80 at most). */
+/** Strings over 48 characters become lists of lines (80 at most). */
 function wrap(v) {
   if (Array.isArray(v)) return v.map(wrap);
   if (v && typeof v === 'object') {
     return Object.fromEntries(Object.entries(v).map(([k, x]) =>
       [k, wrap(x)]));
   }
-  if (typeof v !== 'string' || v.length <= 56) return v;
-  return v.match(/.{1,56}(\s|$)/g).map((l) => l.trim());
+  if (typeof v !== 'string' || v.length <= 48) return v;
+  const lines = [];
+  const words = v.split(/\s+/).flatMap((w) => (w.length <= 40 ? [w]
+    : w.match(/[^/]+\/?/g)));
+  for (const w of words) {
+    const cur = lines.at(-1);
+    if (cur !== undefined && cur.length + w.length + 1 <= 48
+      && !(cur.endsWith('/') && w.length > 40)) {
+      lines[lines.length - 1] = cur.endsWith('/') ? `${cur}${w}`
+        : `${cur} ${w}`;
+    } else lines.push(w);
+  }
+  return lines;
 }
 
 export const render = (m) => `${JSON.stringify(wrap(m), null, 2)}\n`;
