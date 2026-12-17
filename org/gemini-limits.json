@@ -4,5 +4,8 @@
   "maxOutputTokens": 16384,
   "thinkingSavingMicros": 148500,
   "cacheMinTokens": 4096,
-  "cacheWindowMinutes": 5
+  "cacheWindowMinutes": 5,
+  "creativePhases": ["brainstorm", "draft", "concept-draft"],
+  "checkingPhases": ["review", "refill-review", "distinct", "bench",
+    "floor-judge", "media-review", "concept-bench", "floor-guideline"]
 }

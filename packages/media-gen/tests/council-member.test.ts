@@ -23,15 +23,29 @@ describe("the Gemini council member", () => {
     expect(s.seen[0]!.url).toContain(`${RELAY}/generativelanguage`);
     expect(s.seen[0]!.headers["x-goog-api-key"]).toBeUndefined();
   });
-  it("never sends a call without the thinking and output limits",
+  it("never sends a checking call without the thinking and output "
+    + "limits",
     async () => {
       const s = scripted(() => reply);
       const m = marketingGeminiCouncilMember({ id: "gemini", http: s.http,
         relay: RELAY, job: "INT-council" });
-      await m.ask(ask());
+      await m.ask({ ...ask(), phase: "review" });
       const g = JSON.parse(s.seen[0]!.body ?? "{}").generationConfig;
       expect(g.thinkingConfig.thinkingLevel).toBeTruthy();
       expect(g.maxOutputTokens).toBeGreaterThan(0);
+    });
+  it("keeps default thinking for creative rounds, limits it for checks",
+    async () => {
+      const s = scripted(() => reply);
+      const m = marketingGeminiCouncilMember({ id: "gemini", http: s.http,
+        relay: RELAY, job: "INT-council" });
+      for (const phase of ["brainstorm", "draft", "review", "distinct",
+        "bench"] as const) {
+        await m.ask({ ...ask(), phase });
+      }
+      const got = s.seen.map((q) => JSON.parse(q.body ?? "{}")
+        .generationConfig.thinkingConfig?.thinkingLevel);
+      expect(got).toEqual([undefined, undefined, "low", "low", "low"]);
     });
   it("throws with the provider's words when no answer comes", async () => {
     const s = scripted(() => json(401, {}));

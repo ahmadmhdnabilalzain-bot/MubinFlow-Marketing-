@@ -250,7 +250,7 @@ async function main() {
   const relay = geminiRelay() ?? DEFAULT_RELAY;
   const r = await withUsage({ job: a.job, step: a.step, role: a.role },
     () => geminiReview({ http: fetchHttp, key: "", relay },
-      { system, task, files }));
+      { phase: "media-review", system, task, files }));
   if (!r.ok) {
     const why = lastRefusal();
     console.error(why ? `refused: usage refused: ${why} (not sent)`
