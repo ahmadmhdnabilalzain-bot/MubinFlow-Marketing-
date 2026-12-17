@@ -11,9 +11,12 @@ import { probeStage, exportProbe } from './probe.mjs';
 
 const { chromium } = createRequire('/opt/node22/lib/node_modules/')(
   'playwright');
-const HERE = path.dirname(fileURLToPath(import.meta.url));
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const args = process.argv.slice(2);
+const SELF = path.dirname(fileURLToPath(import.meta.url));
+const flag = (k) => (args.includes(k) ? args[args.indexOf(k) + 1] : null);
+// --out <dir>: where raw/ and shots/ go (default: next to this file).
+const HERE = flag('--out') ? path.resolve(flag('--out')) : SELF;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const opt = (k, d) => (args.includes(k) ? +args[args.indexOf(k) + 1] : d);
 
 export const keyOf = (url) => {
@@ -81,7 +84,9 @@ async function one(browser, url) {
 
 async function main() {
   const urls = fs.readFileSync(args[0], 'utf8').split('\n').filter(Boolean)
-    .slice(opt('--from', 0), opt('--to', 1e9));
+    .slice(opt('--from', 0), opt('--to', 1e9))
+    .filter((_, i) => !flag('--mod') || i % +flag('--mod').split('/')[0]
+      === +flag('--mod').split('/')[1]);
   const todo = urls.filter((u) => {
     const k = keyOf(u);
     return !fs.existsSync(path.join(HERE, 'raw',
