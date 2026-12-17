@@ -129,13 +129,11 @@
   {
     "id": "4hg",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
-      "org/runtime.json",
-      "tools/lib/completeness.mjs",
-      "packages/spec-cost/tests/spec-cost.test.ts"
-    ],
-    "fix": "check-org: Opus set = six agents (tools/runtime-models.test.mjs)"
+      "tools/rules-u08.test.mjs: 4hg: the Opus set is these seven",
+      "tools/runtime-models.test.mjs"
+    ]
   },
   {
     "id": "4hh",
@@ -750,7 +748,9 @@
     "id": "4jr",
     "class": "rule",
     "grade": "enforced",
-    "evidence": ["tools/lifecycle-order.test.mjs"],
+    "evidence": [
+      "tools/lifecycle-order.test.mjs"
+    ],
     "fix": "None needed for the mock-ups before build"
   },
   {

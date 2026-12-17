@@ -1072,59 +1072,13 @@
   "due": "2026-12-20"
  },
  {
-  "id": "4fk",
-  "grade": "text only",
-  "unit": "U08",
-  "plan": [
-   "none"
-  ],
-  "files": [
-   "tools/rules-u08.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4fl",
-  "grade": "text only",
-  "unit": "U08",
-  "plan": [
-   "none"
-  ],
-  "files": [
-   "tools/rules-u08.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4fn",
-  "grade": "text only",
-  "unit": "U08",
-  "plan": [
-   "none"
-  ],
-  "files": [
-   "tools/rules-u08.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4fo",
-  "grade": "text only",
-  "unit": "U08",
-  "plan": [
-   "none"
-  ],
-  "files": [
-   "tools/rules-u08.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
   "id": "4fq",
   "grade": "partial",
   "unit": "U08",
   "plan": [
-   "repo-wide UAE-only check"
+   "Legacy mentions listed in tools/rules-u08.test.mjs may only",
+   "shrink (ratchet, enforced). Left: cut the territory lines in the",
+   "costing, creative and film packs; not in unit U08 files."
   ],
   "files": [
    "tools/landed-g4.test.mjs",
@@ -1134,23 +1088,12 @@
   "due": "2026-12-20"
  },
  {
-  "id": "4fr",
-  "grade": "text only",
-  "unit": "U08",
-  "plan": [
-   "none"
-  ],
-  "files": [
-   "tools/rules-u08.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
   "id": "4fs",
   "grade": "partial",
   "unit": "U08",
   "plan": [
-   "see 4ft"
+   "Client, operator and sign-up app features wait for the gate",
+   "(4fv); not built, so nothing to test in unit U08 files yet."
   ],
   "files": [
    "apps/web/src/app/client",
@@ -1164,7 +1107,9 @@
   "grade": "partial",
   "unit": "U08",
   "plan": [
-   "wire stage final and the 5 day and 24 h revision times"
+   "Engine windows (5 d, 48 h, 24 h, 24 h) and email-code sign-in",
+   "are tested. Left: packages/worker-service/src/silence.ts never",
+   "passes stage final or the 24 h revision time; out of U08 files."
   ],
   "files": [
    "apps/web/tests/sign-in-code.test.ts",
@@ -1175,23 +1120,12 @@
   "due": "2026-12-20"
  },
  {
-  "id": "4fv",
-  "grade": "text only",
-  "unit": "U08",
-  "plan": [
-   "none"
-  ],
-  "files": [
-   "tools/rules-u08.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
   "id": "4fx",
   "grade": "partial",
   "unit": "U08",
   "plan": [
-   "Spec-cost call by call, proved; engine quote not wired (open)"
+   "Spec-cost call by call is proved. Left: the engine quote does",
+   "not read the sheet; out of U08 files (engine src)."
   ],
   "files": [
    "packages/spec-cost/tests/spec-cost.test.ts",
@@ -1204,7 +1138,8 @@
   "grade": "text only",
   "unit": "U08",
   "plan": [
-   "recorded intake eval"
+   "Rubric and scenarios exist. Left: a recorded agent run scored",
+   "against evals/client-onboarding/rubric-4fy.md (paid run)."
   ],
   "files": [
    "tools/rules-u08.test.mjs"
@@ -1216,7 +1151,8 @@
   "grade": "partial",
   "unit": "U08",
   "plan": [
-   "test media source field"
+   "Left: skills/client-onboarding/templates/client-brief.md has no",
+   "media-source line per piece; out of U08 files."
   ],
   "files": [
    "skills/quality-reviewer/scripts/creator-price.test.mjs"
@@ -1228,7 +1164,9 @@
   "grade": "missing",
   "unit": "U08",
   "plan": [
-   "build creator sign-up"
+   "Price part enforced (flat 20%, rules-u08). Left: the creator",
+   "sign-up app, after the gate (4fv); the app sign-up page holds only",
+   "the client sign-up."
   ],
   "files": [
    "skills/quality-reviewer/scripts/creator-price.mjs"
@@ -1252,7 +1190,8 @@
   "grade": "missing",
   "unit": "U08",
   "plan": [
-   "build shooter sign-up"
+   "Price part enforced (20% of the shoot lines, rules-u08). Left:",
+   "the shooter sign-up app, after the gate (4fv)."
   ],
   "files": [
    "skills/quality-reviewer/scripts/creator-price.mjs"
@@ -1501,20 +1440,6 @@
   "files": [
    "org/lifecycle/production.json",
    "packages/engine/src/marketing/points.ts"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4hg",
-  "grade": "partial",
-  "unit": "U08",
-  "plan": [
-   "check-org: Opus set = six agents (tools/runtime-models.test.mjs)"
-  ],
-  "files": [
-   "org/runtime.json",
-   "tools/lib/completeness.mjs",
-   "packages/spec-cost/tests/spec-cost.test.ts"
   ],
   "due": "2026-12-20"
  },
