@@ -122,7 +122,7 @@ export function refusals(order, rec, doc, needs, producer, row) {
       : chainProblems(rec.artifact, order.signed, order.scenario)),
     ...onlyWhenProblems(rec.artifact, row, order),
     ...brandStartProblems(rec.artifact, row, order),
-    ...(rec.artifact === 'council-record'
+    ...(rec.artifact === 'council-record' && !doc?.preflight
       ? councilProblems(doc?.body) : []),
     ...designBuildProblems(rec.artifact, rec, order),
     ...openPoints(other), ...approvalProblems(rec),

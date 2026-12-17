@@ -27,3 +27,10 @@ Two more, planted by hand in real files, then removed:
 - **`process.env.GEMINI_API_KEY` added to
   packages/media-gen/tests/live.test.ts**: `not ok 3 - no live test
   reads a Google key itself`.
+
+- **the council's early refusal switched off** (`if (false)` in
+  tools/lib/visual-flow-council.mjs): `not ok 7 - an order the record
+  step would refuse is refused before any paid call`
+  (tools/council-flow.test.mjs). Removed; test passes.
+  Found with it: an order with no business read used to run the whole
+  council and be refused only at the record step.

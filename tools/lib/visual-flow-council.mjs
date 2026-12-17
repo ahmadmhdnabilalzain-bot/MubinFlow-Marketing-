@@ -56,18 +56,24 @@ function statementsFromText(t) {
   return ps.map((p, i) => ({ id: `S${i + 1}`, text: p.slice(0, 590) }));
 }
 
-/** The step record and document of an accepted run. */
-export async function councilRecord(run, order, input) {
-  const { marketingCouncilRecordBody } = await import(
-    '../../packages/marketing/src/marketing/index.ts');
+/** The step record of a run (the document comes after, from the
+ * run's own record body). */
+function recordOf(run, order) {
   const end = Date.now();
-  const rec = { artifact: 'council-record', role: 'creative-director',
+  return { artifact: 'council-record', role: 'creative-director',
     kind: 'make', model: run.seats.map((s) => s.model).join(', ').slice(0, 200),
     round: 1, started: uae(end - run.elapsedMs), finished: uae(end),
     files: [], findings: 0, points: [], returns: 0, decidedBy: null,
     done: true, costUsd: run.costUsd,
     orderFileVersion: order.orderVersion ?? 1 };
-  return { rec, doc: { body: marketingCouncilRecordBody(run) } };
+}
+
+/** The step record and document of an accepted run. */
+export async function councilRecord(run, order, _input) {
+  const { marketingCouncilRecordBody } = await import(
+    '../../packages/marketing/src/marketing/index.ts');
+  return { rec: recordOf(run, order),
+    doc: { body: marketingCouncilRecordBody(run) } };
 }
 
 /** The seats: a module named by --members (for a trial), else the
@@ -97,6 +103,16 @@ export async function councilCommand(file, opts, deps) {
   }
   const input = await councilInput(order, opts);
   if (!input.job) return fail(['a client job needs --job-number C-NNNN-JNNN']);
+  // every refusal that the order alone decides is read now, before a
+  // paid call: a run must never pay and then be refused for an input
+  const shell = { rec: recordOf({ seats: [{ model: 'preflight' }],
+    elapsedMs: 0, costUsd: 0 }, order) };
+  const early = deps.needsOf('council-record', order);
+  const first = deps.refusals(order, shell.rec, { preflight: true },
+    early.needs, early.producer, early.row);
+  if (first.length > 0) {
+    return fail(first.map((b) => `${b} (found before any paid call)`));
+  }
   const members = deps.members ?? await seatsFor(input.job, opts);
   const { marketingRunCouncil } = await import(
     '../../packages/marketing/src/marketing/index.ts');
@@ -106,7 +122,7 @@ export async function councilCommand(file, opts, deps) {
     return fail([`the council was refused: ${run.refusedWhy}`]);
   }
   const { rec, doc } = await councilRecord(run, order, input);
-  const { needs, producer, row } = deps.needsOf('council-record', order);
+  const { needs, producer, row } = early;
   const bad = deps.refusals(order, rec, doc, needs, producer, row);
   if (bad.length > 0) return fail(bad);
   order.records.push(rec);
