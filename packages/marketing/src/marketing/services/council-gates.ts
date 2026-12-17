@@ -51,7 +51,20 @@ export function draftProblems(d: Omit<MarketingCouncilDraft, "id"
   return out;
 }
 
-type Ranked = { draft: MarketingCouncilDraft; backers: string[];
+/** Why a draft breaks a fixed fact or the deal of its slot: the fixed
+ * facts, the statement given and a screen outside the slot's own. */
+export function slotProblems(d: Omit<MarketingCouncilDraft, "id"
+  | "drafter">, i: MarketingCouncilInput, kept: MarketingBrandKept,
+given: string | undefined, own: readonly string[]): string[] {
+  const off = own.length === 0 ? [] : d.screenIds.filter((x) =>
+    !own.includes(x));
+  return [...draftProblems(d, i, kept), ...(d.statement === given
+    ? [] : [`${d.statement} is not the statement given (${given})`]),
+  ...(off.length === 0 ? [] : [`${off.join(", ")} is not a screen `
+    + "dealt to this concept"])];
+}
+
+export type Ranked = { draft: MarketingCouncilDraft; backers: string[];
   score: number };
 
 /** Backers and a rank score for each draft; a drafter's own back does
