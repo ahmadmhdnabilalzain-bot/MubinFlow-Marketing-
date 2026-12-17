@@ -16,8 +16,11 @@ export const GATED_ARABIC = ["signup.checkout", "signup.hosted",
   "me.job", "signup.terms"] as const;
 /** Gated parts with no passing record yet: they show their English
  * until `tools/arabic-gate.mjs run messages:ar:signup.terms` files one
- * (the checkers it needs were not on the machine that wrote them). */
-export const ARABIC_PENDING: readonly string[] = ["signup.terms"];
+ * (the checkers it needs were not on the machine that wrote them).
+ * `signup.checkout` waits too: its Arabic words changed for 4nr (a
+ * package, not a month) and its old record no longer fits. */
+export const ARABIC_PENDING: readonly string[] = ["signup.terms",
+  "signup.checkout"];
 export const ARABIC_RECORDS: Readonly<Record<string, unknown>> = {
   "signup.checkout": checkout, "signup.hosted": hosted, "me.job": job };
 

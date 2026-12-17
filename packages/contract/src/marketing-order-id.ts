@@ -1,6 +1,7 @@
-// The order: every sale has an id (LEDGER 4lt). A client's monthly plan
-// is one order per month, so its id is the client and the month; the
-// study fee and every other sale have an id of their own. Payment, the
+// The order: every sale has an id (LEDGER 4lt). A job or a package is
+// one order (4nr: there is no monthly plan); the older sign-up order
+// still takes the client and the month as its id, and the study fee
+// and every other sale have an id of their own. Payment, the
 // invoice, each cost entry and each metered call (LEDGER 4la) carry it,
 // so the margin is known per order.
 import { z } from "zod";
@@ -10,7 +11,8 @@ export const MarketingOrderId = z.string()
   .regex(/^[a-z0-9][a-z0-9-]{1,98}$/);
 export type MarketingOrderId = z.infer<typeof MarketingOrderId>;
 
-/** The order of a client's monthly plan for one month, "2026-12". */
+/** The sign-up order of a client for one month, "2026-12" (the older
+ * shape, left to be replaced by a per-package id). */
 export const marketingMonthOrderId = (client: string, month: string):
   string => `${client}-${month}`;
 

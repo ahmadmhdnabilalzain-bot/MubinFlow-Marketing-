@@ -25,6 +25,7 @@ import {
   sameSignature, refuse, type CheckoutInput, type PayCode, type PayEvent,
   type PayPort, type R,
 } from "@payroll/marketing-signup";
+import { stripeHold } from "./hold";
 
 export type HttpRequest = {
   method: "GET" | "POST"; url: string; headers: Record<string, string>;
@@ -47,6 +48,8 @@ export type StripeOptions = {
 };
 
 export const API = "https://api.stripe.com";
+/** The one address a session is made at (the legal name rule, 4mf). */
+export const SESSION_URL = `${API}/v1/checkout/sessions`;
 /** Names of the secrets a host must store. */
 export const KEY_NAME = "stripe-api-key";
 export const WEBHOOK_NAME = "stripe-webhook-secret";
@@ -111,7 +114,7 @@ export function sessionForm(i: CheckoutInput): string {
   return f.toString();
 }
 
-const asObj = (x: unknown): Record<string, unknown> =>
+export const asObj = (x: unknown): Record<string, unknown> =>
   x && typeof x === "object" ? x as Record<string, unknown> : {};
 
 const KINDS: Record<string, PayEvent["kind"]> = {
@@ -131,6 +134,9 @@ export function eventOf(body: string): R<{ event: PayEvent }, PayCode> {
   const kind = KINDS[String(e.type)];
   const o = asObj(asObj(e.data).object);
   const meta = asObj(o.metadata);
+  if (meta.hold === "1") {
+    return refuse("not-for-us", "A held request, not a paid order.");
+  }
   if (!kind || typeof e.id !== "string" || typeof o.id !== "string") {
     return refuse("not-for-us", "An event this product does not act on.");
   }
@@ -173,6 +179,7 @@ export function signatureOk(i: {
 export function stripePay(o: StripeOptions): PayPort {
   const http = o.http ?? liveHttp;
   return {
+    hold: stripeHold(o, http),
     async create(i) {
       const key = await o.key();
       if (!key) return refuse("not-connected",
@@ -239,4 +246,5 @@ PayCode> {
     ? msg.slice(0, 300) : `Stripe answered ${res.status}.`);
 }
 
+export { holdEventOf, holdForm, stripeHold } from "./hold";
 export { choosePay, PURPOSE, type StripeSecrets } from "./secrets";
