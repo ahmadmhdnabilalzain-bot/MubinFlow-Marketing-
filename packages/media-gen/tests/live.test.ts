@@ -17,19 +17,22 @@ async function wired() {
   const host = marketingMemoryHost();
   const cap: any = marketingMintCapabilities({},
     ["media-google", "media-elevenlabs", "media-openai", "media-fal"]);
-  const slot = async (p: string, env: string) => {
-    const v = process.env[env];
-    if (!v) return { name: `${p}-key` };
+  const sealed = async (p: string, v: string) => {
     const r: any = await host.ports.secrets.seal("operator",
       { purpose: p, value: v });
     return { name: `${p}-key`, ref: r.ref as string };
+  };
+  const slot = async (p: string, env: string) => {
+    const v = process.env[env];
+    return v ? sealed(p, v) : { name: `${p}-key` };
   };
   const media = createGeneratingMedia({ firstShot: openGate(),
     inner: host.ports.media,
     files: host.ports.files, clock: host.ports.clock,
     keys: { secrets: host.ports.secrets, cap: cap.capabilities.adapter,
       holder: "operator", slots: {
-        google: await slot("media-google", "GEMINI_API_KEY"),
+        // the relay holds the Gemini key; a test never reads one
+        google: await sealed("media-google", "relay-holds-the-key"),
         elevenlabs: await slot("media-elevenlabs", "ELEVENLABS_API_KEY"),
         openai: await slot("media-openai", "OPENAI_API_KEY"),
         fal: await slot("media-fal", "FAL_KEY"),

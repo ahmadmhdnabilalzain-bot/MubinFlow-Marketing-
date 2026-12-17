@@ -10,7 +10,6 @@ import {
 } from "@payroll/contract";
 import type { MarketingBrandKept } from "@payroll/contract";
 import { z } from "zod";
-import { coreItemsText, coreNeverText } from "./council-core";
 
 export const COUNCIL_SYSTEM = [
   "You sit on a council of senior designers, each from a different",
@@ -140,20 +139,20 @@ export function draftPrompt(i: MarketingCouncilInput,
     .join("\n");
 }
 
-/** A draft as the reviewers see it: a neutral label, no drafter. */
-export function reviewPrompt(i: MarketingCouncilInput, shown: { label: string;
-  draft: MarketingCouncilDraft }[], backs: number, reads = false): string {
+/** A draft as the reviewers see it: a neutral label, no drafter. It
+ * opens with the same packet as rounds 1 and 2, so a member's cache
+ * reads that block again; what changes (the drafts, the question)
+ * comes after it. */
+export function reviewPrompt(i: MarketingCouncilInput,
+  kept: MarketingBrandKept, shown: { label: string;
+    draft: MarketingCouncilDraft }[], backs: number, reads = false): string {
   const rows = shown.map(({ label, draft: { id: _i, drafter: _d, ...c } }) =>
     ({ label, ...c }));
   const cited = [...new Set(shown.flatMap((x) => x.draft.cites))];
-  const core = reads ? data("website knowledge core: where to read it",
-    `${coreManifest(i)}\nThe drafts cite: ${cited.join(", ")}.`)
-    : data(`website knowledge core, id ${coreId(i)}: the never list `
-      + "whole, then the items the drafts cite", [coreNeverText(i.core),
-      coreItemsText(i.core, cited)].join("\n"));
-  return [core, "",
+  return [packet(i, kept, reads), "",
     data("drafts, drafter hidden", JSON.stringify(rows, null, 1)),
-    "", `Round 3, cross-review. Back the best ${backs} drafts, best`,
+    "", ...(reads ? [`The drafts cite: ${cited.join(", ")}.`, ""] : []),
+    `Round 3, cross-review. Back the best ${backs} drafts, best`,
     `first. The council keeps ${MARKETING_COUNCIL_PICKS} of the backed`,
     "ones as a set: whole designs that differ from each other, bold,",
     "right for the client, totally different (no two share a statement,",

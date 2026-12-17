@@ -208,7 +208,7 @@ async function review(r: CouncilRun, i: MarketingCouncilInput,
   const labels = new Map(shown.map((s) => [s.label, s.draft.id]));
   const count = Math.min(MARKETING_COUNCIL_BACKS, shown.length);
   const got = await each(r, "review", COUNCIL_SYSTEM,
-    (m) => reviewPrompt(i, shown, count, m.readsPacks === true),
+    (m) => reviewPrompt(i, kept, shown, count, m.readsPacks === true),
     (_m, a) => {
       const b = readBacks(a.text);
       if (b.backs.some((l) => !labels.has(l))

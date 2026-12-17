@@ -12,6 +12,7 @@ import { gatedHttp } from "../../../tools/lib/usage.mjs";
 import { PAID_HOSTS } from "../../../tools/lib/usage-meter.mjs";
 import { GOOGLE_USAGE_PRICES } from
   "../../media-gen/src/prices-google-text";
+import limits from "../../../org/gemini-limits.json" with { type: "json" };
 import { geminiRelay, viaRelay } from "../../media-gen/src/relay";
 import { geminiSchema } from "./gemini-schema";
 import type {
@@ -132,7 +133,9 @@ async function ask(cfg: Required<GeminiSessionConfig>, r: SessionRequest,
     system_instruction: { parts: [{ text: r.system }] }, contents,
     ...(tools.length > 0 ? { tools } : {}),
     ...(r.native.length > 0 ? { tool_config: {
-      include_server_side_tool_invocations: true } } : {}) });
+      include_server_side_tool_invocations: true } } : {}),
+    // the meter holds the cap against this limit, so it is always set
+    generationConfig: { maxOutputTokens: limits.maxOutputTokens } });
   const url = viaRelay(cfg.relay, `${BASE}/models/${r.model}:generateContent`);
   // a run that was stopped sends nothing more: the call is paid for
   if (r.signal.aborted) throw new Error("aborted");

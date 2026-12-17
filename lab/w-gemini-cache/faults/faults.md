@@ -1,0 +1,29 @@
+# Planted faults (w-gemini-cache)
+
+- **the cached row is left out of priceRows**: test FAILED (good)
+  - `not ok 1 - cached tokens are priced at the cached rate and logged`
+- **tool-use prompt tokens are not counted as input**: test FAILED (good)
+  - `not ok 3 - tool-use prompt tokens are counted as input`
+- **no pending line is written before the call**: test FAILED (good)
+  - `not ok 1 - tools/usage-truth.test.mjs`
+- **a lost call is held at nothing**: test FAILED (good)
+  - `not ok 6 - a 524 and a 5xx are held at the full likely cost`
+- **the cap is held against the estimate, not the worst case**: test FAILED (good)
+  - `not ok 8 - a call with no output limit is held at the model's ceiling`
+- **a review call goes out without the thinking limit**: test FAILED (good)
+  - `FAIL  tests/council-member.test.ts > the Gemini council member > never sends a call without the thinking and output limits`
+- **the question goes before the pictures**: test FAILED (good)
+  - `FAIL  tests/gemini-review.test.ts > a review from Gemini 4 Neon > sends system, task and files through the relay with a User-Agent`
+- **round 3 opens with a different block**: test FAILED (good)
+  - `FAIL  tests/marketing/council.test.ts > the council's happy path > opens rounds 1, 2 and 3 with the same block, for the cache`
+
+All faults caught: true
+
+Two more, planted by hand in real files, then removed:
+
+- **a bare `fetch(` added to packages/media-gen/src/relay.ts** (names the
+  relay setting): `not ok 1 - no source reaches a Gemini host with the
+  bare fetch` (tools/gemini-leak.test.mjs).
+- **`process.env.GEMINI_API_KEY` added to
+  packages/media-gen/tests/live.test.ts**: `not ok 3 - no live test
+  reads a Google key itself`.
