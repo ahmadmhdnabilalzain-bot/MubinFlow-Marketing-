@@ -3,7 +3,7 @@ import { text } from "./primitives";
 import {
   MarketingCount,
   MarketingOwner,
-  MarketingPeriod,
+  MarketingCalendarMonth,
   marketingOrNotApplicable,
   marketingProse,
   marketingSection,
@@ -75,7 +75,7 @@ const Body = z.strictObject({
     pages: marketingTable(Page, { min: 1 }),
     sampleData: marketingSection({
       page: text(1, 40),
-      period: MarketingPeriod,
+      period: MarketingCalendarMonth,
       figures: marketingProse(800),
     }),
   }),

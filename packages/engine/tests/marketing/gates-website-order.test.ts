@@ -15,11 +15,11 @@ const SCOPE = MarketingServiceId.options.filter((x) => x !== "agency-only");
 const signed = (...ids: MarketingArtifactId[]): MarketingHave[] =>
   ids.map((artifact) => ({ artifact, version: 1,
     status: "signed-off" as const, clientApproved: true,
-    period: "2026-12" }));
+    period: "2026-12-01-31d" }));
 const ask = (id: MarketingArtifactId, h: MarketingHave[],
   conditions: string[] = [], more: { order?: string; orders?: OrderPayment[];
     ownSite?: boolean } = {}) => marketingCanStart(id, h,
-  { scope: SCOPE, period: "2026-12", conditions, ...more });
+  { scope: SCOPE, period: "2026-12-01-31d", conditions, ...more });
 const missing = (r: ReturnType<typeof ask>) => r.missing.map((m) =>
   m.artifact);
 // LEDGER 4lu: a website job records its brand source before concepts.

@@ -3,6 +3,7 @@ import {
   MARKETING_PIECE_DOCUMENTS,
   MarketingArtifactId,
   MarketingPeriod,
+  marketingPeriodsApart,
   MarketingServiceId,
   MarketingStatus,
 } from "@payroll/contract";
@@ -124,8 +125,8 @@ export function marketingIsPieceDocument(artifact: string): boolean {
   return PIECE.has(artifact);
 }
 
-const months = (p: string) => Number(p.slice(0, 4)) * 12
-  + Number(p.slice(5, 7));
+/** A period key starts with its first day, so keys order by start. */
+const NO_PERIOD = "0000-00-00-1d";
 
 /** True when this cadence keeps one current version for each period. */
 export function marketingIsPeriodic(artifact: MarketingArtifactId):
@@ -164,7 +165,7 @@ const tie = (h: MarketingHave): string =>
 
 const newer = (a: MarketingHave, b: MarketingHave,
   periodic: boolean): boolean => periodic
-  ? months(a.period ?? "0000-00") > months(b.period ?? "0000-00")
+  ? (a.period ?? NO_PERIOD) > (b.period ?? NO_PERIOD)
     || (a.period === b.period && (a.version > b.version
       || (a.version === b.version && tie(a) > tie(b))))
   : a.version > b.version || (a.version === b.version && tie(a) > tie(b));
@@ -258,7 +259,7 @@ function counting(n: MarketingNeed, live: StartIndex,
     if (word === "weekly" || word === "monthly") return h.period === a.period;
     if (word !== "quarterly") return true;
     const age = h.period === undefined ? -1
-      : months(a.period) - months(h.period);
+      : marketingPeriodsApart(a.period, h.period) ?? -1;
     return age >= 0 && age <= 2;
   });
   const p = PERIODIC.includes(word ?? "");

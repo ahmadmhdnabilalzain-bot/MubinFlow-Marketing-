@@ -14,7 +14,7 @@ import { marketingScope } from "../../src/marketing/scope";
 import type { MarketingScopeInput } from "../../src/marketing/scope";
 import { marketingConditions } from "../../src/marketing/conditions";
 
-export const PERIOD = "2026-12";
+export const PERIOD = "2026-12-01-31d";
 export const TODAY = "2026-12-20";
 export const CLIENT = "test-client";
 

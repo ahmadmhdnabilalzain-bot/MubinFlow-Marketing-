@@ -8,7 +8,11 @@ import {
   MarketingClientIntake, MarketingClientProfile,
   type MarketingClientSettings,
 } from "@payroll/contract";
+import {
+  marketingDayPeriodKey, marketingPeriodFrom, marketingPeriodKey,
+} from "@payroll/contract";
 import { marketingOk, type MarketingStoreOps } from "../ports";
+import { marketingPeriodAt } from "./period-at";
 import {
   marketingDoor, marketingKeyedId, marketingRefuseInternal,
   marketingSafely,
@@ -55,13 +59,22 @@ export function marketingSetup(ports: Ports) {
 /** The set-up steps. */
 export type MarketingSetup = ReturnType<typeof marketingSetup>;
 
+/** A step keeps its records under the client's period of the day (its
+ * plan, its budget or its order). With none, `startWith` opens one: by
+ * default the day alone (the client has not chosen a period yet); the
+ * budget step opens the days the client states, or says there is none.
+ * Never a month (LEDGER 4nr). */
 async function step(p: Ports, client: string, session: string, what: string,
-  body: Body): Promise<Said> {
+  body: Body, startWith: (day: string) => string | null =
+  marketingDayPeriodKey): Promise<Said> {
   const seat = await marketingSeat(p, session, client, OWNER);
   const day = await p.clock.localDate();
   if (!seat.ok) return seat;
   if (!day.ok) return marketingActRefuse("no-clock", day.message);
-  const period = day.date.slice(0, 7);
+  const period = await marketingPeriodAt(p.store, client, day.date)
+    ?? startWith(day.date);
+  if (period === null) return marketingActRefuse("facts-missing",
+    "choose the period of the plan first: its start and its days");
   const tx = await marketingTx(p.store, client, async (s) => {
     const r = await body(s, seat.now, period);
     return r.ok ? marketingOk({}) : marketingActRefuse("store-failed",
@@ -148,6 +161,10 @@ async function budgets(p: Ports, input: unknown): Promise<Said> {
       ...(i.days === undefined ? {} : { days: i.days }) });
     return w.ok ? marketingSetupRescope(s, i.client, period)
       : { ok: false, message: w.message };
+  }, (day) => {
+    const own = i.days === undefined ? null
+      : marketingPeriodFrom(i.start ?? day, i.days);
+    return own ? marketingPeriodKey(own) : null;
   });
 }
 

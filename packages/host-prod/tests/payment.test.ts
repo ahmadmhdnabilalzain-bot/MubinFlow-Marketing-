@@ -36,7 +36,7 @@ describe("a unit held for payment", () => {
       expect(c.ok).toBe(true);
       const a = await h.ports.store.create(CLIENT, "plan-approval", {
         ...marketingFixture("plan-approval"), client: CLIENT, id: ID,
-        period: "2026-12", charge: CH, packageSize: 9 } as any);
+        period: "2026-12-01-31d", charge: CH, packageSize: 9 } as any);
       expect(a.ok).toBe(true);
       await putPasses(h);
       expect((await getUnit(db, u.id))!.state).toBe("queued");

@@ -20,8 +20,8 @@ import { marketingToolNo, type MarketingToolEnv } from "./toolhost-types";
 
 type Saw = { discipline: string; version: number };
 type Piece = { platform: string; kind: string; perWeek: number };
-type Tier = { tier: string; monthlyContent: string;
-  monthlyBoosting?: string; unspent?: string; plan: Piece[] };
+type Tier = { tier: string; contentForPeriod: string;
+  boostingForPeriod?: string; unspent?: string; plan: Piece[] };
 type Body = { whatWeSaw?: Saw[]; tiers?: Tier[];
   assumed?: { assumptions?: { field: string }[] } };
 
@@ -112,12 +112,12 @@ async function shaped(env: MarketingToolEnv, tx: MarketingStoreOps,
   if (!b.ok) return null;
   const { contentCreating: c, boostingAndOthers: o } = b.record.budgets;
   for (const t of tiers) {
-    const boost = t.monthlyBoosting ?? "0.00";
-    if (fils(t.monthlyContent) > fils(c) || fils(boost) > fils(o)) {
+    const boost = t.boostingForPeriod ?? "0.00";
+    if (fils(t.contentForPeriod) > fils(c) || fils(boost) > fils(o)) {
       return `the ${t.tier} tier is over the sums the client entered: AED`
         + ` ${c} for content and AED ${o} for boosting are ceilings`;
     }
-    if ((fils(t.monthlyContent) < fils(c) || fils(boost) < fils(o))
+    if ((fils(t.contentForPeriod) < fils(c) || fils(boost) < fils(o))
       && !t.unspent) {
       return `the ${t.tier} tier is under the sums the client entered: `
         + "say in one line what is left unspent";

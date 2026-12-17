@@ -2,17 +2,17 @@
 
 Client: Lulwa Bakery (fictional). Rate card read 2026-12-13.
 USD 1 = AED 3.6725, Central Bank of the UAE, 2026-12-10 [S7].
-No VAT charged. One month: four weeks, 16 pieces.
+No VAT charged. One period: four weeks, 16 pieces.
 
 ## Assumed mix (change here only)
-- 16 pieces a month, posted to five accounts (Instagram, TikTok,
+- 16 pieces in the period, posted to five accounts (Instagram, TikTok,
   Facebook, LinkedIn, YouTube): 36 platform posts.
 - Content is the client's or the content package's; no generation.
 - Posting rights only: no replies, no ad account, no settings.
 - The agency holds fewer than 11 accounts on the sheet date, so the
   accounts are priced at the 3 to 10 band.
 
-## Lines (USD, one month)
+## Lines (USD, one period)
 - Scheduling API, 5 connected accounts x USD 6.00: 30.00 [S23]
 - Scheduling API, per-post fee: none published: 0.00 [S23]
 - Claude, month grid of peak hours, once: 0.847 (Social Media
@@ -22,7 +22,7 @@ No VAT charged. One month: four weeks, 16 pieces.
   report run)
 
 Total: USD 38.71. In AED: 142.16.
-Price: the owner's fixed **AED 800** a month for scheduling (LEDGER
+Price: the owner's fixed **AED 800** a period for scheduling (LEDGER
 4ho), plain AED, no VAT charged
 ([price](../frameworks/client-price-and-vat.md)). Margin AED 657.84;
 the cost is 18% of the price, under the flag line of AED 400.

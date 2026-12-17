@@ -3,6 +3,7 @@ import { z } from "zod";
 import {
   MarketingMeasure,
   MarketingOwner,
+  MarketingCalendarMonth,
   MarketingPeriod,
   MarketingQuantity,
   MarketingRef,
@@ -44,9 +45,18 @@ describe("MarketingOwner", () => {
 });
 
 describe("MarketingPeriod and MarketingWeek", () => {
-  it("period is YYYY-MM", () => {
-    expect(ok(MarketingPeriod, "2026-03")).toBe(true);
+  it("a calendar month is YYYY-MM", () => {
+    expect(ok(MarketingCalendarMonth, "2026-03")).toBe(true);
     for (const bad of ["2026-13", "2026-3", "March 2026", "2026-00"]) {
+      expect(ok(MarketingCalendarMonth, bad), bad).toBe(false);
+    }
+  });
+  it("a period is a start and a number of days, never a month", () => {
+    for (const good of ["2026-12-20-45d", "2026-03-01-7d",
+      "2026-01-01-366d"]) expect(ok(MarketingPeriod, good), good)
+      .toBe(true);
+    for (const bad of ["2026-03", "2026-12", "2026-12-20", "2026-02-30-9d",
+      "2026-12-20-0d", "2026-12-20-367d", "2026-12-20-45", "March 2026"]) {
       expect(ok(MarketingPeriod, bad), bad).toBe(false);
     }
   });

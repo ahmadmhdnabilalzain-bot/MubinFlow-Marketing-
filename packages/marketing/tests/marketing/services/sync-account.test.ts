@@ -159,7 +159,7 @@ describe("no method throws, whatever it is given", () => {
       const s = marketingSync({ ...r.ports, [bad]: boom } as any, r.caps,
         r.options);
       for (const [name, f] of methods(s)) {
-        const a = await f({ client: r.client, period: "2026-12",
+        const a = await f({ client: r.client, period: "2026-12-01-31d",
           platform: "instagram", from: "2026-12-01", to: "2026-12-02" });
         expect(typeof a.ok, `${bad} ${name}`).toBe("boolean");
       }

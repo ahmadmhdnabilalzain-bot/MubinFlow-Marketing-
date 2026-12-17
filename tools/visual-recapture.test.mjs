@@ -73,3 +73,50 @@ test('4mg an address with no scheme is read as https', async () => {
   assert.equal(withScheme('a.test/x'), 'https://a.test/x');
   assert.equal(withScheme('http://a.test'), 'http://a.test');
 });
+
+import { probeJobs, probeCode, placeProbe }
+  from './lib/probe-jobs.mjs';
+
+const pev = { entries: [
+  { id: 'a', url: 'https://a.test/', aspects: {
+    menus: { pictures: ['x/a/pb-mdc.webp', 'x/a/pb-fp.webp',
+      'x/a/home-d1.webp'] },
+    phone: { pictures: ['x/a/pb-fp.webp', 'x/a/pb-zz.webp'] } } },
+  { id: 'b', url: 'https://b.test/', aspects: {
+    menus: { pictures: ['x/b/pb-mdc.webp'] } } },
+  { id: 'c', notSeen: { reason: 'wall' }, url: 'https://c.test/',
+    aspects: { menus: { pictures: ['x/c/pb-hv.webp'] } } },
+] };
+
+test('4nu probe codes map to probe files only', () => {
+  assert.equal(probeCode('x/a/pb-mdc.webp'), 'mdc');
+  assert.equal(probeCode('x/a/pb-zz.webp'), null);
+  assert.equal(probeCode('x/a/home-d1.webp'), null);
+});
+
+test('4nu probe jobs list each missing picture once per entry', () => {
+  const j = probeJobs(pev, (f) => f === 'x/b/pb-mdc.webp');
+  assert.equal(j.length, 1);
+  assert.deepEqual(j[0].pics, ['x/a/pb-mdc.webp', 'x/a/pb-fp.webp']);
+  assert.equal(probeJobs(pev, () => false, 'b').length, 1);
+  assert.equal(probeJobs(pev, () => true).length, 0);
+});
+
+test('4nu probe pictures are placed from the probe files', () => {
+  const got = [];
+  const n = placeProbe({ pics: ['o/pb-mdc.webp', 'o/pb-hv.webp'] }, '/t',
+    (s, d) => { got.push([s, d]); return true; },
+    (f) => f.endsWith('menu-desktop-closed.png'));
+  assert.equal(n, 1);
+  assert.deepEqual(got, [['/t/menu-desktop-closed.png', 'o/pb-mdc.webp']]);
+});
+
+import { mergeLines } from './visual-recapture.mjs';
+
+test('4nu hash keeps absent entries and replaces re-captured ones', () => {
+  const h = (c, f) => `${c.repeat(64)}  ${f}`;
+  const old = [h('a', 'x/1.webp'), h('b', 'x/2.webp')];
+  const m = mergeLines(old, [h('c', 'x/2.webp'), h('d', 'x/3.webp')]);
+  assert.deepEqual(m, [h('a', 'x/1.webp'), h('c', 'x/2.webp'),
+    h('d', 'x/3.webp')]);
+});

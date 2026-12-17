@@ -1,0 +1,22 @@
+{
+  "name": "@payroll/marketing-site-editor",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "start": "tsx src/serve.ts",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@payroll/marketing-site-shaders": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "playwright-core": "1.63.0",
+    "tsx": "4.23.15"
+  }
+}

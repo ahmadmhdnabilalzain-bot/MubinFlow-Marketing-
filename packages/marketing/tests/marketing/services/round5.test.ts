@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { rig, uid } from "./kit";
 
 const input = (r: any, cardRef: string, id = uid(1)) => ({
-  session: r.owner, client: r.client, id, period: "2026-12", cardRef,
+  session: r.owner, client: r.client, id, period: "2026-12-01-31d", cardRef,
   documents: [{ artifact: "budget-allocation", version: 1 }],
   standingReleases: [] });
 const card = async (r: any, ref: string) => ((await r.host.ports.payments
@@ -52,7 +52,7 @@ describe("a decline whose close failed", () => {
       expect(r.host.test.payments.effects()).toBe(1);
       expect(await states(r)).toEqual(["failed", "succeeded"]);
       expect(await r.billing.planInForce({ client: r.client,
-        period: "2026-12" })).toMatchObject({ inForce: true });
+        period: "2026-12-01-31d" })).toMatchObject({ inForce: true });
     });
 });
 
@@ -79,11 +79,11 @@ describe("a time-out whose charge succeeded at the provider", () => {
     const { r, first, other } = await setup();
     await r.billing.approvePlan(input(r, other, uid(2)));
     expect(await r.billing.planInForce({ client: r.client,
-      period: "2026-12" })).toMatchObject({ inForce: false });
+      period: "2026-12-01-31d" })).toMatchObject({ inForce: false });
     expect(await r.billing.approvePlan(input(r, first))).toMatchObject(
       { ok: true, already: true });
     expect(await r.billing.planInForce({ client: r.client,
-      period: "2026-12" })).toMatchObject({ inForce: true,
+      period: "2026-12-01-31d" })).toMatchObject({ inForce: true,
       approval: uid(1) });
     expect(r.host.test.payments.effects()).toBe(1);
   });

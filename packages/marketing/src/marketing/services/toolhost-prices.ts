@@ -24,8 +24,8 @@ import type { MarketingToolEnv } from "./toolhost-types";
 type Piece = { kind: string; presents: string; lengthSeconds?: number;
   perWeek: number; priceEach?: string };
 type Service = { service: string; workId: string;
-  priceMonthly?: string };
-export type PricedTier = { tier: string; monthlyContent: string;
+  priceForPeriod?: string };
+export type PricedTier = { tier: string; contentForPeriod: string;
   plan: Piece[]; services?: Service[] };
 
 /** The services apart from content that the fixed table prices by the
@@ -74,9 +74,9 @@ function linesOf(t: PricedTier, c: Ctx): string | null {
     week += each * x.perWeek;
   }
   const month = Math.floor(week * 30 / 7);
-  if (month !== fils(t.monthlyContent)) {
+  if (month !== fils(t.contentForPeriod)) {
     return `the ${t.tier} tier's pieces come to AED ${money(month)} a `
-      + `month and its content sum is AED ${t.monthlyContent}: the sum `
+      + `month and its content sum is AED ${t.contentForPeriod}: the sum `
       + "is the sum of its lines";
   }
   for (const s of t.services ?? []) {
@@ -84,11 +84,11 @@ function linesOf(t: PricedTier, c: Ctx): string | null {
     const fixed = item === undefined ? null : marketingFixedPriceFils(item);
     if (!fixed?.ok) {
       return `the ${t.tier} tier prices ${s.service} at AED `
-        + `${s.priceMonthly}: ${s.service} has ${MARKETING_NO_PRICE_TEXT}`;
+        + `${s.priceForPeriod}: ${s.service} has ${MARKETING_NO_PRICE_TEXT}`;
     }
-    if (fixed.fils !== fils(s.priceMonthly ?? "")) {
+    if (fixed.fils !== fils(s.priceForPeriod ?? "")) {
       return `the ${t.tier} tier prices ${s.service} at AED `
-        + `${s.priceMonthly} a month; the owner's price is AED `
+        + `${s.priceForPeriod} a month; the owner's price is AED `
         + money(fixed.fils);
     }
   }

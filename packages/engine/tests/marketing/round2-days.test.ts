@@ -25,7 +25,7 @@ const due = (today: string, day: string, count: number): MarketingDueInput =>
     daily: [{ client: "test-client", platform: "instagram", limit: 99,
       doneToday: 0 }],
     records: [{ id: "rec-1", client: "test-client", perDay: 2 }],
-    usage: [{ record: "rec-1", client: "test-client", period: "2026-12",
+    usage: [{ record: "rec-1", client: "test-client", period: "2026-12-01-31d",
       amountSpent: "0.00", actionsPerDay: [{ day, count }] }],
     spend: spendFacts() }) as never;
 
@@ -52,7 +52,7 @@ describe("14. the local day", () => {
       item: _i, arabic: _r, amount: _m, usage: _u, spend: _s, ...facts } = a;
     return { action: mk(n), facts, flags: [], releases: [] }; };
     const r = marketingMayCarryOutBatch({ items: [1, 2, 3].map(item),
-      usage: [usage(rec, { period: "2026-12", actionsPerDay: [
+      usage: [usage(rec, { period: "2026-12-01-31d", actionsPerDay: [
         { day: "2026-12-20", count: 2 }] })], spend: spendFacts() });
     if (!r.ok) throw new Error(r.message);
     expect(r.results.filter((x) => x.answer.ok).length).toBe(2);

@@ -5,6 +5,9 @@ import {
   marketingFixture, marketingMemoryHost,
 } from "@payroll/marketing/marketing";
 import {
+  marketingPeriodKey, type MarketingPlanPeriod,
+} from "@payroll/contract";
+import {
   AGENCY_VAT_BP, createFlow, loadTexts, scriptedPay, scriptedProof, storeBook,
   storeStudyFee, storeTiers, tierLinesFrom, type Supplier,
 } from "../src";
@@ -16,15 +19,21 @@ export const supplier: Supplier = { issuer: "operator-own",
   placeholder: true };
 
 export const standard = tierLinesFrom({
-  tier: "standard", monthlyBoosting: "400.00",
+  tier: "standard", boostingForPeriod: "400.00",
   plan: [
     { platform: "instagram", kind: "image", presents: "picture-post",
       perWeek: 3, priceEach: "8.03" },
     { platform: "instagram", kind: "short-video", presents: "reel",
       lengthSeconds: 15, perWeek: 2, priceEach: "75.47" }],
   services: [{ service: "search", workId: "search-month",
-    name: "SEO, GEO, AEO, AIO and SXO", priceMonthly: "1500.00" }] })!;
+    name: "SEO, GEO, AEO, AIO and SXO", priceForPeriod: "1500.00" }] })!;
 export const BOOSTING_FILS = 40_000;
+/** The period a client chooses: 45 days from a day it picked. */
+export const PERIOD = { start: "2026-12-20", days: 45 };
+export const PERIOD_KEY = "2026-12-20-45d";
+/** The key of an order's period. */
+export const keyOf = (o: { period: MarketingPlanPeriod }) =>
+  marketingPeriodKey(o.period);
 
 export function world(opts: { fee?: string; strict?: boolean } = {}) {
   const host = marketingMemoryHost({ start: "2026-12-07T09:00:00.000Z" });
@@ -51,7 +60,7 @@ export function world(opts: { fee?: string; strict?: boolean } = {}) {
     ready: opts.fee ? setFee(opts.fee) : Promise.resolve() };
 }
 
-/** A new client signed up and holding an order for this month. */
+/** A new client signed up and holding an order for its period. */
 export async function signedUp(w: ReturnType<typeof world>) {
   const s = await w.flow.start("Owner@Example.test");
   if (!s.ok) throw new Error(s.message);
@@ -63,7 +72,7 @@ export async function signedUp(w: ReturnType<typeof world>) {
     privacy: w.texts.privacy.version });
   if (!c.ok) throw new Error(c.message);
   await giveRecommendation(w, c.client);
-  const o = await w.flow.choose(c.client, "standard");
+  const o = await w.flow.choose(c.client, "standard", PERIOD);
   if (!o.ok) throw new Error(o.message);
   return { client: c.client, order: o.order };
 }

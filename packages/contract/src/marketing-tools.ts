@@ -3,7 +3,7 @@
 import { z } from "zod";
 import { IsoDate, Money, Timestamp, text } from "./primitives";
 import { MarketingEnvelope } from "./marketing-envelope";
-import { MarketingRef } from "./marketing-fields";
+import { MarketingPeriod, MarketingRef } from "./marketing-fields";
 import { MarketingAgentId, MarketingArtifactId } from "./marketing-org";
 import {
   MarketingPoint, MarketingPointClose, MarketingSection,
@@ -82,9 +82,9 @@ const ReadPart = z.strictObject({
   names: z.array(MarketingSection).min(1).max(20).optional(),
   /** With `reviews`: one reviewer's review; all if absent. */
   by: MarketingAgentId.optional(),
-  /** With `effort`: the month summed, `YYYY-MM`; all if absent. With
-   * `capacity`: the current month, else the task's own. */
-  period: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/).optional(),
+  /** With `effort`: the period summed, its key; all if absent. With
+   * `capacity`: the current period, else the task's own. */
+  period: MarketingPeriod.optional(),
 }).superRefine((v, ctx) => {
   if (v.period !== undefined && v.kind !== "effort"
     && v.kind !== "capacity") {

@@ -224,28 +224,29 @@ describe("8. spent money counts", () => {
   });
   it("spend entries of campaigns not enforced are counted", () => {
     const entry = (campaign: string, aed: string) => ({ client: CLIENT,
-      period: "2026-12", platform: "meta-ads", campaign, day: "2026-12-05",
+      period: "2026-12-01-31d", platform: "meta-ads", campaign,
+        day: "2026-12-05",
       reported: { value: aed, currency: "AED" }, aed,
       rate: { aedPerUsd: "3.6725", date: "2026-12-05", source: "test" },
       readAt: "2026-12-06T00:00:00Z" });
     const r = marketingSpendCheck({ amount: "10.00", budget: "100.00",
-      period: "2026-12", campaigns: [{ id: uid(5), total: "20.00",
+      period: "2026-12-01-31d", campaigns: [{ id: uid(5), total: "20.00",
         totalEnforced: true }], actions: [],
       entries: [entry(uid(5), "15.00"), entry(uid(6), "30.00")] } as never);
     expect(r).toMatchObject({ ok: true, committed: "50.00" });
     const other = marketingSpendCheck({ amount: "10.00", budget: "100.00",
-      period: "2026-11", campaigns: [], actions: [],
+      period: "2026-11-01-30d", campaigns: [], actions: [],
       entries: [entry(uid(6), "30.00")] } as never);
     expect(other).toMatchObject({ ok: false, code: "invalid-request" });
   });
   it("a done action whose campaign has entries is not counted twice", () => {
-    const e = { client: CLIENT, period: "2026-12", platform: "meta-ads",
+    const e = { client: CLIENT, period: "2026-12-01-31d", platform: "meta-ads",
       campaign: uid(6), day: "2026-12-05", reported: { value: "30.00",
         currency: "AED" }, aed: "30.00", rate: { aedPerUsd: "3.6725",
         date: "2026-12-05", source: "test" },
       readAt: "2026-12-06T00:00:00Z" };
     const r = marketingSpendCheck({ amount: "10.00", budget: "100.00",
-      period: "2026-12", campaigns: [], entries: [e] as never,
+      period: "2026-12-01-31d", campaigns: [], entries: [e] as never,
       actions: [{ ...done, amount: "30.00", campaign: uid(6) }] });
     expect(r).toMatchObject({ ok: true, committed: "30.00" });
   });

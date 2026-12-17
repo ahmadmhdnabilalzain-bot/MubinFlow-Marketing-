@@ -47,7 +47,7 @@ describe("no method throws, whatever it is given", () => {
     const boom = new Proxy({}, { get: () => () => { throw new Error("x"); } });
     r.ports.store = boom as any;
     for (const [name, f] of [...walk(r.meter), ...walk(r.billing)]) {
-      const a = await f({ client: "demo-bakery", period: "2026-12" });
+      const a = await f({ client: "demo-bakery", period: "2026-12-01-31d" });
       expect(typeof a.ok, name).toBe("boolean");
     }
   });

@@ -3,7 +3,7 @@ import {
   MARKETING_CAMPAIGN_DOCUMENTS, MARKETING_PIECE_DECLARES,
   MARKETING_STARTS_ON,
   MARKETING_PIECE_DOCUMENTS, MARKETING_PIECE_KINDS,
-  MARKETING_PIECE_LANGUAGES, MarketingPeriod,
+  MARKETING_PIECE_LANGUAGES, MarketingPeriod, marketingPeriodOf,
 } from "@payroll/contract";
 import { marketingParse } from "./common";
 import type { MarketingTrigger } from "./triggers";
@@ -110,6 +110,14 @@ export function marketingSlotKindOf(body: unknown, key: string): Kind | null {
   return r.ok ? r.kind : null;
 }
 
+/** Does the period touch this calendar month, "2026-12"? A slot's id
+ * names the month it falls in; a period may run across two or more. */
+function inPeriod(period: string, month: string): boolean {
+  const p = marketingPeriodOf(period);
+  return p !== null && month >= p.start.slice(0, 7)
+    && month <= p.end.slice(0, 7);
+}
+
 type Row = { key: string; artifacts: readonly string[];
   conditions?: string[] };
 
@@ -131,8 +139,8 @@ function slotsOf(d: z.output<typeof Released>, body: z.output<typeof Slots>):
     const why = !KEY.test(key) ? "its id is not a usable key"
       : (count.get(key) ?? 0) > 1 ? "another slot has the same key"
         : !m ? "its id does not say a month"
-          : `${m[1]}-${m[2]}` !== d.period
-            ? "its month is not the calendar's period"
+          : !inPeriod(d.period, `${m[1]}-${m[2]}`)
+            ? "its month is not in the calendar's period"
             : said_.ok ? null : said_.why;
     if (why !== null || !said_.ok) {
       blocked.push({ artifact: "content-calendar", version: d.version,

@@ -44,7 +44,7 @@ service is its own line at the higher end of three dated UAE sources,
 with no margin ([checks](../checklists/plan-and-field-work-checks.md)).
 
 - Scheduling is its own service (posting-only Connect, UAE peak
-  times, AED 800 a month). Campaign work (audit, build, launch, optimise,
+  times, AED 800 for the period). Campaign work (audit, build, launch, optimise,
   report) is paid ads management at AED 3,000 (4hq); ad spend is the client's
   own, on its own ad account, never on our invoice. Two packages sit on top: all
   in one (SEO, website, scheduling, content, campaigns) and all in one
@@ -52,7 +52,7 @@ with no margin ([checks](../checklists/plan-and-field-work-checks.md)).
   sum of its services at their own fixed prices, no bundle discount (4ml).
   A generation line carries at most 1 / 0.9 of its unit cost (4de).
 - Social media has two packages at fixed prices (4hi, 4hj): 16 pieces
-  a month, AED 5,000 (each week a post, a carousel, a motion-graphics
+  a period, AED 5,000 (each week a post, a carousel, a motion-graphics
   reel, a cinematic reel), and 24 pieces, AED 8,000 (a post, a
   carousel, two of each reel); no VAT charged. The price is not worked
   out per client; the cost sheet shows the margin, and a discount or
@@ -71,7 +71,7 @@ with no margin ([checks](../checklists/plan-and-field-work-checks.md)).
   released at the client's release level, with one free revision
   of clear, workable feedback (4ea).
   A changed brief after approval is a new sheet.
-- Unused pieces lapse at month end; a carry-over of one month is the
+- Unused pieces lapse at period end; a carry-over of one period is the
   most to offer. [judgment]
 
 ## 2b. When a brief gives other costs
@@ -94,7 +94,7 @@ is never the way to a price: the quote is the owner's fixed price.
    clients it would lose or not take. Why: a premium is a discount rule
    in reverse and not yours to set.
 4. **A price rise to restore a margin.** It is not a pricing target.
-   Show the cost of waiting (extra cost carried each month x months of
+   Show the cost of waiting (extra cost carried each period x periods of
    delay, plus the rise not collected), flag the gap and record it. Accept
    scope trims and escalators that stay on the rule
    (a new sheet at the next renewal). Why: a rise is a new sheet, not a
@@ -102,7 +102,7 @@ is never the way to a price: the quote is the owner's fixed price.
 
 Worked case (fictional): Mirage Fit-out, a retainer. The buyer sends a
 staff-cost table: a copywriter at AED 380 an hour, a designer at AED 420,
-40 hours a month each, AED 32,000 in all, and asks for a price "a
+40 hours a period each, AED 32,000 in all, and asks for a price "a
 little under". The agency sells this category as packages. The sheet for
 the 17-piece package totals AED 1,760 of cost; it is not a table
 package, so it has no price: the owner sets it (4ml).
@@ -124,7 +124,7 @@ Read with first-time approval: a falling spend with falling approval
 means review is being skipped. Check first when spend rises: approval
 rate and retries, then brief quality, then rate changes.
 
-Fictional illustration, Rimal Roastery, 17 pieces a month: if the
+Fictional illustration, Rimal Roastery, 17 pieces in the period: if the
 sheet totals AED 1,310 in API cost, the price is AED 6,550 (1,310 x
 5), shown to the client as 17 pieces and a monthly report. If actual
 spend reaches AED 1,600, that is 22% over: the Operations Manager
@@ -145,18 +145,19 @@ serve (review-heavy packages, many rounds, Arabic checks).
 2. **Run it for every package** in the brief, not only the one
    called a problem: `node scripts/agency-sums.mjs cost-to-serve
    --sheet S --checks K --reruns R --pieces N`. It prints price,
-   cost to serve, and the gap per month and per piece.
-3. **Compare** with the price for the agreed count, per month.
+   cost to serve, and the gap per period and per piece.
+3. **Compare** with the price for the agreed count, per period.
 4. **If cost to serve exceeds the owner's fixed price**, do not change the price
-   or add a fee. Flag it, show the gap per month and per piece, record it, and
+   or add a fee. Flag it, show the gap per period and per piece, record it, and
    propose only a change of scope or count (a new sheet).
 
 Worked case (fictional): a bakery chain's package of 30 pieces in three
 languages. Sheet API cost AED 2,100, price AED 10,500. The automated
 reader panels and OCR round trips on the Arabic pieces are not on the
-sheet: about AED 8,300 a month at the volume the package triggers, plus
+sheet: about AED 8,300 for the period at the volume the package triggers, plus
 re-runs of AED 1,900. Cost to serve AED 12,300 against a price of
-AED 10,500: a gap of AED 1,800 a month. Flag it, record it, propose 24 pieces
+AED 10,500: a gap of AED 1,800 for the period. Flag it, record it, propose 24
+  pieces
 in three languages on a new sheet. No fee for
 checks is added; no hours are costed at a person's rate. [judgment]
 
@@ -187,7 +188,7 @@ a variable part on a result.
   base and a measurement window of at least 90 days. [judgment]
 - Lock before work starts: metric definition, data source, window,
   baseline, who owns the exclusions (client price cuts, seasonality).
-- Review the bonus rate after six months of data.
+- Review the bonus rate after six periods of data.
 
 Hard limits:
 

@@ -60,7 +60,7 @@ const recommendation = (edit?: (b: any) => void) => {
   // the client's sums are ceilings; a tier's total is the sum of its lines
   const boost = ["200.00", "400.00", "800.00"];
   (s.document.body as any).tiers.forEach((t: any, i: number) => {
-    t.monthlyBoosting = boost[i]!;
+    t.boostingForPeriod = boost[i]!;
   });
   edit?.(s.document.body);
   return s;
@@ -89,6 +89,19 @@ describe("the host and the recommendation", () => {
     const a = ask(await host.call("artifact_submit", recommendation()));
     expect(a.ok, a.message).toBe(true);
   });
+  it("keeps the tiers it shows when the recommendation is submitted",
+    async () => {
+      const r = await rig("50000.00");
+      await signAll(r);
+      const host = await r.run("account-manager", "agency-recommendation");
+      expect(ask(await host.call("artifact_submit", recommendation())).ok)
+        .toBe(true);
+      const l: any = await r.host.ports.store.list(CLIENT,
+        "shown-options");
+      expect(l.records.map((x: any) => x.record)).toEqual([expect
+        .objectContaining({ step: "agency-recommendation",
+          shown: ["lean", "standard", "ambitious"], picked: null })]);
+    });
   it("refuses a rhythm no account keeps, naming the row", async () => {
     const r = await rig("50000.00");
     await signAll(r);
@@ -147,7 +160,7 @@ describe("the host and the recommendation", () => {
       await signAll(r);
       const host = await r.run("account-manager", "agency-recommendation");
       const a = ask(await host.call("artifact_submit", recommendation((b) => {
-        b.tiers[1].services[0].priceMonthly = "137.72";
+        b.tiers[1].services[0].priceForPeriod = "137.72";
       })));
       expect(said(a)).toMatch(/prices search at AED 137.72 a month; the/);
       expect(said(a)).toMatch(/owner's price is AED 1500.00/);
@@ -160,7 +173,7 @@ describe("the host and the recommendation", () => {
       const a = ask(await host.call("artifact_submit", recommendation((b) => {
         b.tiers[1].services.push({ service: "email",
           workId: "email-month", name: "Email programme",
-          priceMonthly: "69.78" });
+          priceForPeriod: "69.78" });
       })));
       expect(said(a)).toMatch(/email has no price: the owner sets it/);
     });
@@ -229,9 +242,9 @@ describe("the host and the recommendation", () => {
     expect(said(priced)).toMatch(/not written until it can be priced/);
     const a = ask(await host.call("artifact_submit", recommendation((b) => {
       for (const t of b.tiers.slice(1)) {
-        t.pricesToFollow = true; t.monthlyContent = "0.00";
+        t.pricesToFollow = true; t.contentForPeriod = "0.00";
         for (const p of t.plan) delete p.priceEach;
-        for (const x of t.services) delete x.priceMonthly;
+        for (const x of t.services) delete x.priceForPeriod;
       }
     })));
     expect(a.ok).toBe(false);
@@ -243,9 +256,9 @@ describe("the host and the recommendation", () => {
       const host = await r.run("account-manager", "agency-recommendation");
       const a = ask(await host.call("artifact_submit", recommendation((b) => {
         const t = b.tiers[1];
-        t.pricesToFollow = true; t.monthlyContent = "0.00";
+        t.pricesToFollow = true; t.contentForPeriod = "0.00";
         for (const p of t.plan) delete p.priceEach;
-        for (const x of t.services) delete x.priceMonthly;
+        for (const x of t.services) delete x.priceForPeriod;
       })));
       expect(a.ok).toBe(false);
     });
@@ -373,7 +386,7 @@ describe("a client with no budget entered", () => {
     await signAll(r);
     const host = await r.run("account-manager", "agency-recommendation");
     const a = ask(await host.call("artifact_submit", recommendation((b) => {
-      b.tiers[1].monthlyContent = "751.00";
+      b.tiers[1].contentForPeriod = "751.00";
     })));
     expect(said(a)).toMatch(/pieces come to AED 750.12 a month/);
   });
@@ -429,7 +442,7 @@ describe("the tiers follow a budget the client entered", () => {
     await signAll(r);
     const host = await r.run("account-manager", "agency-recommendation");
     const a = ask(await host.call("artifact_submit", recommendation((b) => {
-      b.tiers[2].monthlyBoosting = "900.00";
+      b.tiers[2].boostingForPeriod = "900.00";
     })));
     expect(said(a)).toMatch(/^not-ready: the ambitious tier is over the sums/);
   });

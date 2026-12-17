@@ -5,7 +5,7 @@ import { marketingNextSteps } from "../../src/marketing/lifecycle";
 import { FULL_SCOPE } from "./walkthrough-kit";
 
 const done = (artifact: string) => ({ artifact, version: 1,
-  status: "signed-off", clientApproved: true, period: "2026-12" });
+  status: "signed-off", clientApproved: true, period: "2026-12-01-31d" });
 const ONBOARDED = ["proposal", "client-brief", "access-checklist",
   "onboarding-pack"];
 const RESEARCHED = [...ONBOARDED, "research-dossier", "marketing-strategy",
@@ -16,7 +16,7 @@ function next(have: string[], languages: string[]) {
     declared: [], clientFacts: marketingClientFacts(languages) });
   if (!held.ok) throw new Error("conditions");
   const r: any = marketingNextSteps(have.map(done) as never, {
-    client: "c-1" as never, period: "2026-12", today: "2026-12-05",
+    client: "c-1" as never, period: "2026-12-01-31d", today: "2026-12-05",
     level: 1, scope: [...FULL_SCOPE], major: false,
     conditions: held.held, triggers: [] });
   return { starts: r.steps.filter((s: any) => s.kind === "start")

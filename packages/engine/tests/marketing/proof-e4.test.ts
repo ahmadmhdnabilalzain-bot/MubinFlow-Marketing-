@@ -39,7 +39,7 @@ const docArb = fc.record({
   artifact: fc.constantFrom(...ids), version: fc.integer({ min: 1, max: 3 }),
   status: fc.constantFrom(...MarketingStatus.options),
   clientApproved: fc.boolean(),
-  period: fc.constantFrom("2026-10", "2026-11", "2026-12"),
+  period: fc.constantFrom("2026-10-01-31d", "2026-11-01-31d", "2026-12-01-31d"),
   key: fc.constantFrom("k1", "k2", "2026-W50"),
   approved: fc.boolean(),
 }) as fc.Arbitrary<MarketingHaveDoc>;
@@ -47,7 +47,7 @@ const haveArb = fc.uniqueArray(docArb, { maxLength: 30,
   selector: (d) => `${d.artifact}/${d.version}/${d.period}/${d.key}` });
 const triggerArb = fc.record({
   artifact: fc.constantFrom(...triggeredIds, "client-brief"),
-  key: fc.constantFrom("k1", "k2"), period: fc.constantFrom("2026-11",
+  key: fc.constantFrom("k1", "k2"), period: fc.constantFrom("2026-11-01-31d",
     PERIOD), from: fc.constantFrom({ event: "client-request" },
     { event: "made-up" }, { document: { artifact: "client-brief",
       version: 1 } }),
@@ -157,7 +157,8 @@ describe("every step proposed can be taken", () => {
   }, SLOW);
   it("holds for fixed cases of two keys of one document", () => {
     const doc = (artifact: string, status: string, k: string, period =
-      "2026-10") => ({ artifact, version: 1, status, clientApproved: false,
+      "2026-10-01-31d") => ({ artifact, version: 1, status,
+        clientApproved: false,
       period, key: k, approved: false }) as MarketingHaveDoc;
     const ask = (artifact: string, k: string) => ({ artifact, key: k,
       period: PERIOD, from: { event: "client-request" } });
@@ -173,7 +174,7 @@ describe("every step proposed can be taken", () => {
         triggers: [ask("video-deliverable", "k1"),
           ask("video-deliverable", "k2")] })],
       [[doc("production-plan", "signed-off", "k1", PERIOD),
-        doc("production-plan", "signed-off", "k2", "2026-11")],
+        doc("production-plan", "signed-off", "k2", "2026-11-01-31d")],
       facts({ level: 1, conditions: heldFor(["always"]),
         triggers: [ask("video-deliverable", "k2"),
           ask("video-deliverable", "k1")] })],

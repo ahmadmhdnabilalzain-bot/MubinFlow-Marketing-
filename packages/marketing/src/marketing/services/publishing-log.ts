@@ -1,15 +1,16 @@
 // Publishing emits the log. Once posts of a client are public, the host
-// writes the client's publishing log for the month: one row per public
+// writes the client's publishing log for the period: one row per public
 // post, from the post, its action and the release that allowed it. It
 // states what the platform answered and nothing it did not: a reading
 // is the count at the time of writing, and the analyst takes the later
 // ones. A new version is written only when the set of posts changes.
 import { marketingCarriesArabic } from "@payroll/engine/marketing";
-import type {
-  MarketingAction, MarketingPost, MarketingRelease,
-  MarketingStoredDocument,
+import {
+  marketingDayPeriodKey, type MarketingAction, type MarketingPost,
+  type MarketingRelease, type MarketingStoredDocument,
 } from "@payroll/contract";
 import type { MarketingStore } from "../ports";
+import { marketingPeriodAt } from "./period-at";
 
 type Doc = MarketingStoredDocument;
 type Row = Record<string, unknown>;
@@ -79,7 +80,7 @@ function bodyOf(rows: ReturnType<typeof rowsOf>[]) {
     pick("released"), checks: pick("check"), reading: pick("reading") };
 }
 
-/** Writes the month's publishing log when its posts have changed.
+/** Writes the period's publishing log when its posts have changed.
  * Returns the version written, or undefined when nothing was due. */
 export async function marketingPublishingLog(
   store: Pick<MarketingStore, "list" | "create">, client: string,
@@ -102,14 +103,18 @@ export async function marketingPublishingLog(
     rows.push(rowsOf(p, a, al.release, at, `pub-${p.id}`.slice(0, 60)));
     posts.push(p);
   }
-  return rows.length ? write(store, client, at, ds.records, rows, posts)
+  const period = await marketingPeriodAt(store, client, at)
+    ?? marketingDayPeriodKey(at);
+  return rows.length
+    ? write(store, client, at, period, ds.records, rows, posts)
     : undefined;
 }
 
 async function write(store: Pick<MarketingStore, "create">, client: string,
-  at: string, docs: { record: Doc }[], rows: ReturnType<typeof rowsOf>[],
+  at: string, period: string, docs: { record: Doc }[],
+    rows: ReturnType<typeof rowsOf>[],
 posts: MarketingPost[]) {
-  const key = `publishing-${at.slice(0, 7).replace("-", "")}`;
+  const key = `publishing-${period}`;
   const mine = docs.map((d) => d.record).filter((d) =>
     d.envelope.artifact === "publishing-log" && d.key === key);
   const last = mine.sort((a, b) => b.envelope.version
@@ -118,7 +123,7 @@ posts: MarketingPost[]) {
     .map((r) => String(r["logId"])));
   if (rows.every((r) => had.has(r.id))) return undefined;
   const version = (last?.envelope.version ?? 0) + 1;
-  const doc = { client, period: at.slice(0, 7), key, body: bodyOf(rows),
+  const doc = { client, period, key, body: bodyOf(rows),
     envelope: { artifact: "publishing-log", client, version,
       date: at.slice(0, 10), author: "social-media-manager",
       status: "draft", builtFrom: refsOf(posts), reviews: [],

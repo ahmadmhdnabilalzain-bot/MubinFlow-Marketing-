@@ -4,11 +4,20 @@
 // it may run: WebGL present, no reduced-motion request, no low-power
 // hint. It pauses off screen and in a hidden tab, lowers its resolution
 // when frames run long, and goes back to the still when they still do.
+import { marketingComponentName, marketingReactSource,
+  type MarketingComponentModel }
+  from "./export-react";
+import { marketingSvelteSource } from "./export-svelte";
 import { cssGradient } from "./fallback";
 import { buildPreset, colourUniform, VERTEX, type PresetName }
   from "./presets";
 
+export type MarketingExportFormat = "html" | "react" | "svelte";
+
 export type MarketingExportOptions = {
+  /** What to write: the HTML snippet (default), a React TSX component
+   * or a Svelte component, each self-contained. */
+  format?: MarketingExportFormat;
   id?: string;
   /** The still shown first, instead of the CSS gradient (a url). */
   poster?: string;
@@ -24,8 +33,17 @@ export type MarketingExportOptions = {
   /** Draw even when a low-power hint is present (tests only). */
   force?: boolean;
 };
-export type MarketingExported = { html: string; bytes: number;
-  gzipHint: number };
+export type MarketingExported = {
+  format: MarketingExportFormat;
+  /** The export in the chosen format: HTML, TSX or Svelte text. */
+  code: string;
+  /** The HTML snippet; only for format "html" (same as `code`). */
+  html: string;
+  /** A file name for `code`, e.g. MarketingFxOrb.tsx. */
+  file: string;
+  bytes: number;
+  gzipHint: number;
+};
 
 const RUNTIME = `(function(){var C=__CFG__,el=document.getElementById(C.id);
 if(!el)return;
@@ -105,10 +123,39 @@ const numbers = (v: number[]): string => "[\n" + Array.from(
   { length: Math.ceil(v.length / 8) }, (_, i) => v.slice(i * 8, i * 8 + 8)
     .join(",")).join(",\n") + "\n]";
 
-/** The snippet for `name` in the brand colours `hexes`. */
+/** The component model both framework exports are written from. */
+function componentModel(name: PresetName, hexes: readonly string[],
+  o: MarketingExportOptions): MarketingComponentModel {
+  const pre = buildPreset(name, hexes);
+  const cols = Array.from(colourUniform(pre.colours)).map(
+    (v) => Math.round(v * 1e4) / 1e4);
+  return { name, vs: VERTEX, fs: pre.fragment, cols,
+    n: pre.colours.length, grad: cssGradient(hexes),
+    poster: o.poster ?? null, atlas: o.atlas ?? null,
+    scrollRate: o.scrollRate ?? 0.6, maxDpr: o.maxDpr ?? 1.5,
+    budget: o.budget !== false, force: o.force === true };
+}
+
+const FILES = { react: ".tsx", svelte: ".svelte" } as const;
+
+/** The export for `name` in the brand colours `hexes`: the HTML
+ * snippet by default, or a React or Svelte component (`o.format`). */
 export function marketingExportEffect(name: PresetName,
   hexes: readonly string[], o: MarketingExportOptions = {}):
   MarketingExported {
+  const format = o.format ?? "html";
+  if (format === "html") return exportHtml(name, hexes, o);
+  const m = componentModel(name, hexes, o);
+  const code = format === "react" ? marketingReactSource(m)
+    : marketingSvelteSource(m);
+  const bytes = new TextEncoder().encode(code).length;
+  return { format, code, html: "",
+    file: marketingComponentName(name) + FILES[format], bytes,
+    gzipHint: Math.round(bytes / 3) };
+}
+
+function exportHtml(name: PresetName, hexes: readonly string[],
+  o: MarketingExportOptions): MarketingExported {
   const pre = buildPreset(name, hexes);
   const id = o.id ?? `mf-fx-${name}`;
   const cols = Array.from(colourUniform(pre.colours)).map(
@@ -127,5 +174,6 @@ export function marketingExportEffect(name: PresetName,
     + `background:${bg}"></div>\n`
     + `<script>${RUNTIME.replace("__CFG__", () => cfg)}</script>\n`;
   const bytes = new TextEncoder().encode(html).length;
-  return { html, bytes, gzipHint: Math.round(bytes / 3) };
+  return { format: "html", code: html, html,
+    file: `${id}.html`, bytes, gzipHint: Math.round(bytes / 3) };
 }

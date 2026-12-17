@@ -14,6 +14,7 @@ import {
   marketingWorkerReadFlags, type MarketingWorkerActionFlags,
 } from "./worker-flags";
 import { marketingAttentionHoldOf } from "./toolhost-review";
+import { marketingPeriodAt } from "./period-at";
 import type { MarketingWorkerDeps } from "./worker-tell";
 
 /** The facts of one client on one day. */
@@ -101,7 +102,8 @@ export async function marketingWorkerFacts(
   const store = deps.store;
   const bad = (what: string) => marketingRefuse("facts-unreadable" as const,
     `a fact could not be read: ${what}`);
-  const period = today.slice(0, 7);
+  // no period chosen yet: nothing is in one (4nr, no month to guess)
+  const period = await marketingPeriodAt(store, client, today) ?? "";
   const [sw, se, bu] = await heads(store, client, period);
   if (!sw.ok) return bad("switch");
   if (!se.ok) return bad("settings");

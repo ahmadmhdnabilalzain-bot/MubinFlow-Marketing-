@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { rig, uid } from "./kit";
 
 const input = (r: any, cardRef: string, id = uid(1), over = {}) => ({
-  session: r.owner, client: r.client, id, period: "2026-12", cardRef,
+  session: r.owner, client: r.client, id, period: "2026-12-01-31d", cardRef,
   documents: [{ artifact: "budget-allocation", version: 1 }],
   standingReleases: [], ...over });
 const newCard = async (r: any, ref: string) => {
@@ -84,7 +84,7 @@ describe("one plan charge for a client and period", () => {
     const b: any = await r.billing.approvePlan(input(r, card, uid(2)));
     expect(b).toMatchObject({ ok: true });
     expect(await r.billing.planInForce({ client: r.client,
-      period: "2026-12" })).toMatchObject({ inForce: true });
+      period: "2026-12-01-31d" })).toMatchObject({ inForce: true });
   });
   it("after a time-out, another card cannot charge a second time",
     async () => {
@@ -107,7 +107,7 @@ describe("one plan charge for a client and period", () => {
       const r = await rig();
       const card = await r.card();
       const top = { session: r.owner, client: r.client, id: uid(6),
-        period: "2026-12", cardRef: card, reason: "More",
+        period: "2026-12-01-31d", cardRef: card, reason: "More",
         pieces: [{ id: uid(3), item: "extra-card-name" }] };
       r.host.test.payments.script(["fail"]);
       expect(await r.billing.topUp(top)).toMatchObject(

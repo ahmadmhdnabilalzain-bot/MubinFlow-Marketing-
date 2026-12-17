@@ -71,11 +71,11 @@ describe("meter: the order of a cost (LEDGER 4lt)", () => {
     const r = await rig();
     const a: any = await r.meter.recordCost({ client: r.client,
       source: { type: "platform-fee", id: uid(56) }, provider: "meta",
-      cost: 1_000_000, order: `${r.client}-2026-12`, kind: "hosting" });
-    expect(a.entry).toMatchObject({ order: `${r.client}-2026-12`,
+      cost: 1_000_000, order: `${r.client}-2026-12-01-31d`, kind: "hosting" });
+    expect(a.entry).toMatchObject({ order: `${r.client}-2026-12-01-31d`,
       kind: "hosting" });
     const l: any = await r.host.ports.store.list(r.client, "cost-entry");
-    expect(l.records[0].record.order).toBe(`${r.client}-2026-12`);
+    expect(l.records[0].record.order).toBe(`${r.client}-2026-12-01-31d`);
   });
   it("leaves a cost with no order unassigned, not refused", async () => {
     const r = await rig();
@@ -153,7 +153,7 @@ describe("meter: position and funding", () => {
     const r = await rig();
     await addPiece(r, 1, { price: "19.84", state: "reserved" });
     const p: any = await r.meter.position({ client: r.client,
-      period: "2026-12" });
+      period: "2026-12-01-31d" });
     expect(p.position).toMatchObject({ charged: "0.00",
       reserved: "19.84", left: "-19.84" });
   });
@@ -164,7 +164,7 @@ describe("meter: position and funding", () => {
       await r.host.ports.store.create(r.client, "piece-reservation",
         fx("piece-reservation", r.client, { piece: uid(1) }));
       const a: any = await r.meter.adviseFunding({ client: r.client,
-        period: "2026-12", balances: [{ provider: "higgsfield",
+        period: "2026-12-01-31d", balances: [{ provider: "higgsfield",
           balance: 100 }] });
       expect(a.ok).toBe(true);
       expect(a.providers.map((x: any) => x.provider).sort())
@@ -176,7 +176,7 @@ describe("meter: position and funding", () => {
       expect(inbox.items[0].refersTo).toContain("funding-advice");
       expect(r.host.test.payments.effects()).toBe(0);
       const f: any = await r.host.ports.store.get(r.client,
-        "provider-funding", "2026-12");
+        "provider-funding", "2026-12-01-31d");
       expect(f.record.label).toBe("advice");
     });
 });

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  marketingChanges, marketingMonthPayment, marketingOrchestrator,
+  marketingChanges, marketingPeriodPayment, marketingOrchestrator,
   marketingRequestRevision, marketingRevisionState,
 } from "../../../src/marketing";
 import { fx, uid } from "../kit";
@@ -9,7 +9,7 @@ import {
   CLIENT, PERIOD, askAsClient, m2aRig, walkAll,
 } from "./m2a-kit";
 
-describe("the orchestrator and an unpaid month", () => {
+describe("the orchestrator and an unpaid period", () => {
   async function withPiece() {
     const r = await m2aRig();
     await walkAll(r);
@@ -44,7 +44,7 @@ describe("the orchestrator and an unpaid month", () => {
       t.record.blockedReason === "payment") : [];
     expect(held.length).toBeGreaterThan(0);
     expect(held[0]!.record.state).toBe("blocked");
-    // the month is paid: the next walk takes it up by itself
+    // the period is paid: the next walk takes it up by itself
     const second = await walk(r, true);
     expect(second.ok && second.walk.ran.some((x) =>
       x.artifact === "work-request")).toBe(true);
@@ -52,7 +52,7 @@ describe("the orchestrator and an unpaid month", () => {
       held[0]!.record.id);
     expect(after.ok && after.record.blockedReason).toBeUndefined();
   });
-  it("runs it when the month is paid", async () => {
+  it("runs it when the period is paid", async () => {
     const r = await withPiece();
     const w = await walk(r, true);
     expect(w.ok && w.walk.ran.some((x) => x.artifact === "work-request"))
@@ -60,16 +60,16 @@ describe("the orchestrator and an unpaid month", () => {
   });
 });
 
-describe("is the month paid", () => {
+describe("is the period paid", () => {
   it("is unpaid with no approved plan", async () => {
     const r = await peopleRig();
-    const m = await marketingMonthPayment(r.ports.store as never,
-      r.client, "2026-12");
+    const m = await marketingPeriodPayment(r.ports.store as never,
+      r.client, "2026-12-01-31d");
     expect(m).toMatchObject({ paid: false, note: "no approved plan" });
   });
 });
 
-describe("a paid month", () => {
+describe("a paid period", () => {
   async function planned(charge: string | null) {
     const r = await peopleRig();
     const store = r.host.ports.store as any;
@@ -79,25 +79,25 @@ describe("a paid month", () => {
     if (charge) { const x = await store.create(r.client, "charge", c);
       if (!x.ok) throw new Error(x.message); }
     const a = fx("plan-approval", r.client, { id: uid(62),
-      period: "2026-12", ...(charge ? { charge: uid(61) } : {}) });
+      period: "2026-12-01-31d", ...(charge ? { charge: uid(61) } : {}) });
     const w = await store.create(r.client, "plan-approval", a);
     return { r, ok: w.ok, store };
   }
   it("is paid when the charge succeeded", async () => {
     const { r, store } = await planned("succeeded");
-    expect(await marketingMonthPayment(store, r.client, "2026-12"))
-      .toEqual({ month: "2026-12", paid: true });
+    expect(await marketingPeriodPayment(store, r.client, "2026-12-01-31d"))
+      .toEqual({ period: "2026-12-01-31d", paid: true });
   });
   it("is unpaid while the charge is pending or failed", async () => {
     for (const st of ["pending", "failed"]) {
       const { r, store } = await planned(st);
-      expect(await marketingMonthPayment(store, r.client, "2026-12"))
+      expect(await marketingPeriodPayment(store, r.client, "2026-12-01-31d"))
         .toMatchObject({ paid: false, note: `charge ${st}` });
     }
   });
 });
 
-const month = "2026-12";
+const period = "2026-12-01-31d";
 async function revRig(posts: number) {
   const r = await peopleRig();
   await setSwitch(r, { planApproved: false });
@@ -107,7 +107,7 @@ async function revRig(posts: number) {
       { id: uid(700 + i), state: "ready", dueAt: "2026-12-08T06:00:00Z" }));
     if (!w.ok) throw new Error(w.message);
   }
-  return { ...r, store, month,
+  return { ...r, store, period,
     changes: marketingChanges(r.ports as any) };
 }
 type R = Awaited<ReturnType<typeof revRig>>;
@@ -125,15 +125,15 @@ async function keep(r: R, i: number, piece: number, kind: string) {
 const ask = (r: R, piece: number, words: string, chosen?: any) =>
   marketingRequestRevision({ store: r.store, changes: {
     ask: async () => ({ ok: true }) } as never },
-  { client: r.client, month, piece: uid(700 + piece),
+  { client: r.client, period, piece: uid(700 + piece),
     action: uid(800 + piece), words, id: uid(400 + piece),
     session: "s", ...(chosen ? { chosen } : {}) });
 
-describe("revisions of a month", () => {
+describe("revisions of a period", () => {
   it("reads the package size and what is used", async () => {
     const r = await revRig(9);
     await keep(r, 1, 0, "minor");
-    expect(await marketingRevisionState(r.store, r.client, month))
+    expect(await marketingRevisionState(r.store, r.client, period))
       .toEqual({ pieces: 9, used: [{ piece: uid(700), kind: "minor" }] });
   });
   it("refuses a second minor revision of one piece", async () => {
@@ -158,16 +158,16 @@ describe("revisions of a month", () => {
     const r = await revRig(9);
     expect(await ask(r, 0, "hmm, not feeling it")).toMatchObject(
       { ok: false, code: "ask-client", choices: ["minor", "full"] });
-    expect((await marketingRevisionState(r.store, r.client, month))!
+    expect((await marketingRevisionState(r.store, r.client, period))!
       .used).toEqual([]);
   });
   it("counts the package on the plan, not the posts due", async () => {
     const r = await revRig(3);
     const w = await r.store.create(r.client, "plan-approval", fx(
-      "plan-approval", r.client, { id: uid(62), period: month,
+      "plan-approval", r.client, { id: uid(62), period: period,
         packageSize: 17 }));
     if (!w.ok) throw new Error(w.message);
-    expect((await marketingRevisionState(r.store, r.client, month))!
+    expect((await marketingRevisionState(r.store, r.client, period))!
       .pieces).toBe(17);
     // 17 pieces allow 4 full reworks, though only 3 posts are due
     for (let i = 0; i < 3; i += 1) await keep(r, i + 1, i, "full");
@@ -183,7 +183,7 @@ describe("revisions of a month", () => {
         order: uid(400) });
       const o = await r.store.get(r.client, "revision-order", uid(400));
       expect(o.ok && o.record).toMatchObject({ piece: uid(700),
-        kind: "minor", reason: "minor-used", state: "open", period: month,
+        kind: "minor", reason: "minor-used", state: "open", period: period,
         wordsData: "use a female voice" });
       // asking again keeps the one order
       expect(await ask(r, 0, "use a female voice")).toMatchObject(
@@ -201,10 +201,10 @@ describe("revisions of a month", () => {
       const act = await storePost(r, 1);
       const go = (id: number) => marketingRequestRevision(
         { store: r.store, changes: r.changes }, { client: r.client,
-          month, piece: uid(901), action: act.id, words: "female voice",
+          period, piece: uid(901), action: act.id, words: "female voice",
           id: uid(id), session: r.owner });
       expect(await go(500)).toMatchObject({ ok: true, kind: "minor" });
-      const s = await marketingRevisionState(r.store, r.client, month);
+      const s = await marketingRevisionState(r.store, r.client, period);
       expect(s).toEqual({ pieces: 1, used: [{ piece: uid(901),
         kind: "minor" }] });
       const c = await r.store.list(r.client, "client-change");

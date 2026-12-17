@@ -1,0 +1,121 @@
+{
+  "date": "2026-12-17",
+  "runs": [
+    {
+      "preset": "orb",
+      "lang": "en",
+      "width": 390,
+      "edits": [
+        {
+          "id": "c-colour1",
+          "value": "#ff5a1f"
+        },
+        {
+          "id": "c-pointerX",
+          "value": 0.9
+        }
+      ],
+      "exportBytes": 7123,
+      "exportedRuns": "live",
+      "status": "Size: 7123 B"
+    },
+    {
+      "preset": "orb",
+      "lang": "en",
+      "width": 1440,
+      "edits": [
+        {
+          "id": "c-colour1",
+          "value": "#ff5a1f"
+        },
+        {
+          "id": "c-pointerX",
+          "value": 0.9
+        }
+      ],
+      "exportBytes": 7123,
+      "exportedRuns": "live",
+      "status": "Size: 7123 B"
+    },
+    {
+      "preset": "beams",
+      "lang": "ar",
+      "width": 390,
+      "edits": [
+        {
+          "id": "c-colour2",
+          "value": "#18d4a0"
+        },
+        {
+          "id": "c-scrollRate",
+          "value": 1.6
+        },
+        {
+          "id": "c-time",
+          "value": 40
+        }
+      ],
+      "exportBytes": 6155,
+      "exportedRuns": "live",
+      "status": "الحجم: 6155 B"
+    },
+    {
+      "preset": "beams",
+      "lang": "ar",
+      "width": 1440,
+      "edits": [
+        {
+          "id": "c-colour2",
+          "value": "#18d4a0"
+        },
+        {
+          "id": "c-scrollRate",
+          "value": 1.6
+        },
+        {
+          "id": "c-time",
+          "value": 40
+        }
+      ],
+      "exportBytes": 6155,
+      "exportedRuns": "live",
+      "status": "الحجم: 6155 B"
+    },
+    {
+      "preset": "gallery",
+      "lang": "en",
+      "width": 390,
+      "edits": [
+        {
+          "id": "c-colour1",
+          "value": "#e8452c"
+        },
+        {
+          "id": "c-scrollRate",
+          "value": 1.2
+        }
+      ],
+      "exportBytes": 12152,
+      "exportedRuns": "live",
+      "status": "Size: 12152 B"
+    },
+    {
+      "preset": "gallery",
+      "lang": "en",
+      "width": 1440,
+      "edits": [
+        {
+          "id": "c-colour1",
+          "value": "#e8452c"
+        },
+        {
+          "id": "c-scrollRate",
+          "value": 1.2
+        }
+      ],
+      "exportBytes": 12152,
+      "exportedRuns": "live",
+      "status": "Size: 12152 B"
+    }
+  ]
+}

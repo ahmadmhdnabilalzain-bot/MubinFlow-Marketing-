@@ -28,7 +28,8 @@ const ask = (a: unknown) => a as { ok: boolean; message: string;
 function rig(agent = "social-media-manager") {
   const host = marketingMemoryHost();
   const env = { ports: host.ports, flagger: {} as never, opts: {} as never,
-    run: { client: C, agent, task: { period: "2026-12", client: C, agent },
+    run: { client: C, agent, task: { period: "2026-12-01-31d", client: C,
+      agent },
       step: {} } } as any;
   return { host, store: host.ports.store, env };
 }
@@ -112,7 +113,7 @@ describe("a stated expected range", () => {
       high: { d30: 3600, d60: 4200, d90: 4800 },
       basis: "an estimate from the account's own days", readBy: "daily" };
     const r = await store.create(C, "targets", { client: C,
-      period: "2026-12", version: 1, startsOn: "2026-12-01",
+      period: "2026-12-01-31d", version: 1, startsOn: "2026-12-01",
       tiers: [{ tier: "standard", rows: [row], noBasisYet: [],
         workings: w }], computedAt: NOW });
     expect(r.ok).toBe(true);
@@ -240,7 +241,7 @@ describe("the orchestrator's steps for the figures", () => {
     await store.create(C, "alarm", alarm({ kind: "grant-lapse",
       subject: "instagram/2026-12-20", answer: { by: "account-manager",
         at: NOW, kind: "reason", words: "The client renewed it today." } }));
-    const s = await marketingFigureSteps(store, C, "2026-12", NOW);
+    const s = await marketingFigureSteps(store, C, "2026-12-01-31d", NOW);
     expect(s.map((x) => `${x.artifact} ${x.by}`).sort()).toEqual([
       "escalation account-manager", "escalation operations-manager"]);
     expect(new Set(s.map((x) => x.key)).size).toBe(2);
@@ -264,7 +265,7 @@ describe("the orchestrator's steps for the figures", () => {
         judgedAt: NOW, verdict: "as-expected", measure: "reach",
         actual: 100, median: 100, peers: [], reason: "100 against 100" }))
         .ok).toBe(true);
-      const s = await marketingFigureSteps(store, C, "2026-12", NOW);
+      const s = await marketingFigureSteps(store, C, "2026-12-01-31d", NOW);
       expect(s).toEqual([expect.objectContaining({ artifact: "learning-log",
         by: "marketing-analyst", key: week })]);
       await store.create(C, "learning-note", { client: C, week,
@@ -272,7 +273,7 @@ describe("the orchestrator's steps for the figures", () => {
           about: "kind", label: "short-video", direction: "better",
           strength: "early-sign", posts: [uid(1), uid(2)],
           figures: "2 posts", says: "reels did better" }] });
-      expect(await marketingFigureSteps(store, C, "2026-12", NOW))
+      expect(await marketingFigureSteps(store, C, "2026-12-01-31d", NOW))
         .toEqual([]);
     });
 });

@@ -3,7 +3,7 @@ import { IsoDate, Money, text } from "./primitives";
 import {
   MarketingMeasure,
   MarketingOwner,
-  MarketingPeriod,
+  MarketingCalendarMonth,
   marketingKnown,
   marketingOptionalSection,
   marketingProse,
@@ -107,7 +107,7 @@ const Appendix = marketingSection({
 
 /** The body of the monthly client report, one key per template section. */
 export const MarketingClientReportBody = z.strictObject({
-  period: MarketingPeriod,
+  period: MarketingCalendarMonth,
   executiveSummary: ExecutiveSummary,
   resultsAgainstGoal: ResultsAgainstGoal,
   channelPerformance: ChannelPerformance,

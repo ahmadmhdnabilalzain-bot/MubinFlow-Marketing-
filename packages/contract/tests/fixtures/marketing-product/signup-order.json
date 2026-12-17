@@ -1,7 +1,7 @@
 {
-  "id": "sample-cafe-2026-12",
+  "id": "sample-cafe-2026-12-20-45d",
   "client": "sample-cafe",
-  "month": "2026-12",
+  "period": { "start": "2026-12-20", "end": "2027-02-02", "days": 45 },
   "tier": "standard",
   "lines": [
     { "kind": "content", "description": "picture post on instagram",

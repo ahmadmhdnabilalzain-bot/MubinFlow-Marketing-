@@ -14,7 +14,7 @@ ladder rules in [discounts and ladders](../frameworks/discount-ladder.md).
 
 ## Steps
 
-1. **State the question in one sentence**: "Is AED 14,000 a month,
+1. **State the question in one sentence**: "Is AED 14,000 for the period,
    no VAT charged, inside the fair-price range for the 12-post and 2-film
    package, and which variant would sit inside it?" Done when it names
    the package, the unit and the decision it feeds.

@@ -23,11 +23,11 @@ const total = (p: { perKind: { count: number }[] }) =>
   p.perKind.reduce((a, k) => a + k.count, 0);
 
 describe("marketingPlanSizing", () => {
-  it("sizes the month and the week from the stated budget", () => {
+  it("sizes the days asked and the week from the stated budget", () => {
     const r = run();
-    expect(r.asked).toEqual(r.perMonth);
+    expect(r.asked.days).toBe(30);
     expect(total(r.perWeek)).toBeGreaterThan(0);
-    expect(total(r.perWeek)).toBeLessThan(total(r.perMonth));
+    expect(total(r.perWeek)).toBeLessThan(total(r.asked));
     expect(r.perWeek.budget).toBe("233.33");
   });
   it("gives a client who asks for one week one week", () => {
@@ -37,7 +37,6 @@ describe("marketingPlanSizing", () => {
     const direct = marketingExpectation(base());
     expect(direct.ok && direct.perKind).toEqual(r.asked.perKind);
     expect(r.perWeek).toEqual(r.asked);
-    expect(r.perMonth.days).toBe(30);
   });
   it("shows a reason for every kind it holds and every kind left out", () => {
     const r = run({ choice: { mode: "ticked",
@@ -49,7 +48,7 @@ describe("marketingPlanSizing", () => {
   it("never holds more than the budget it was given", () => {
     for (const span of [1, 7, 14, 30, 90]) {
       const r = run({ spanDays: span });
-      for (const p of [r.asked, r.perWeek, r.perMonth]) {
+      for (const p of [r.asked, r.perWeek]) {
         const spent = p.perKind.reduce(
           (a, k) => a + Number(k.totalPrice.replace(".", "")), 0);
         expect(spent).toBeLessThanOrEqual(

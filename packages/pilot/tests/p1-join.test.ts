@@ -179,7 +179,7 @@ describe("Phase 1 joined: the client, the leaders, the targets", () => {
         .toContain("profile visits");
       expect(lean.output.workings.length).toBeGreaterThan(0);
       const rec: any = await state.pilot!.ports.store.get(CLIENT,
-        "targets", "2026-12");
+        "targets", "2026-12-01-31d");
       expect(rec.record.tiers.map((t: any) => t.tier).sort())
         .toEqual(["lean", "standard"]);
     });

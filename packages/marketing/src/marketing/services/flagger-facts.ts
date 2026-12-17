@@ -12,6 +12,7 @@ import {
 } from "@payroll/engine/marketing";
 import type { MarketingNeverId } from "@payroll/contract";
 import { marketingGulfDate, type MarketingStoreOps } from "../ports";
+import { marketingPeriodAt } from "./period-at";
 
 type Store = Pick<MarketingStoreOps, "get" | "list">;
 
@@ -60,7 +61,7 @@ async function remainingOf(
 async function spendRaises(
   store: Store, client: string, a: MarketingAction, today: string,
 ): Promise<MarketingRaise[]> {
-  const period = today.slice(0, 7);
+  const period = await marketingPeriodAt(store, client, today) ?? "";
   const base = { amount: a.amount,
     remaining: await remainingOf(store, client, a, period) };
   if (a.allowedBy.by !== "standing") {

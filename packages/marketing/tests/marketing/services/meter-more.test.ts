@@ -106,21 +106,21 @@ describe("meter: a dropped piece the client paid for", () => {
       const r = await rig();
       const owner = r.owner;
       const a: any = await r.billing.approvePlan({ session: owner,
-        client: r.client, id: uid(1), period: "2026-12",
+        client: r.client, id: uid(1), period: "2026-12-01-31d",
         cardRef: await r.card(), standingReleases: [],
         documents: [{ artifact: "budget-allocation", version: 1 }] });
       expect(a.ok).toBe(true);
       await addPiece(r, 2, { price: "19.84", state: "reserved" });
       await addPiece(r, 3, { price: "30.00", state: "dropped" });
       const p: any = await r.meter.position({ client: r.client,
-        period: "2026-12" });
+        period: "2026-12-01-31d" });
       expect(p.position).toMatchObject({ charged: "1500.00",
         reserved: "19.84", spent: "0.00", owed: "30.00",
         left: "1480.16" });
       expect(await r.meter.settle({ client: r.client, piece: uid(3) }))
         .toMatchObject({ ok: true });
       const q: any = await r.meter.position({ client: r.client,
-        period: "2026-12" });
+        period: "2026-12-01-31d" });
       expect(q.position).toMatchObject({ spent: "0.00", owed: "30.00",
         left: "1480.16" });
       const items = await operatorItems(r);
