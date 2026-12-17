@@ -78,3 +78,39 @@ describe("timing and easing", () => {
     expect(p.css).not.toMatch(/\.kick\{[^}]*uppercase/);
   });
 });
+
+describe("kinetic title lines", () => {
+  const lines = (html: string): number[] => html
+    .split('<span class="br"></span>')
+    .map((l) => (l.match(/class="w[ "]/g) ?? []).length);
+  it.each([
+    ["en", brand, "Fresh roast every Friday in Dubai"],
+    ["ar", brandAr, "تحميص طازج كل جمعة في دبي"],
+    ["ar short", brandAr, arabicLine],
+    ["en long", brand, "One two three four five six seven eight nine ten"],
+  ])("never leaves a lone word on a line (%s)", (_n, b, text) => {
+    const p = kineticType(b, { text });
+    const n = lines(p.html.slice(p.html.indexOf('id="ln"')));
+    expect(n.length).toBeGreaterThanOrEqual(2);
+    if (text.split(" ").length > 2) {
+      expect(Math.min(...n)).toBeGreaterThanOrEqual(2);
+    }
+  });
+});
+
+describe("brand device stays clear of the lockup", () => {
+  // The lockup (mark and name) sits at the start edge and ends within
+  // 40 units of it; every device shape must show no more than 46 units
+  // from the end edge in a 9:16 frame (100 units wide).
+  it("shows at most 46 units of each device shape", () => {
+    const p = kineticType(brand, { text: "Fresh roast daily",
+      image: "/x/a.jpg" });
+    for (const cls of [".dev", ".r1", ".r2"]) {
+      const rule = new RegExp(`\\${cls}\\{([^}]*)\\}`).exec(p.css)![1]!;
+      const w = Number(/width:calc\(var\(--u\)\*([\d.]+)\)/.exec(rule)![1]);
+      const off = Number(/inset-inline-end:calc\(var\(--u\)\*(-[\d.]+)\)/
+        .exec(rule)![1]);
+      expect(w + off).toBeLessThanOrEqual(46);
+    }
+  });
+});

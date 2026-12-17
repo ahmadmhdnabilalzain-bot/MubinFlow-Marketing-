@@ -17,10 +17,16 @@ the pictures are for the lead to review by eye.
   Runtime gained `blur` and `expo`, `inOutExpo`, `spring`, `smooth`.
 
 ## Files
-- Side-by-sides (before | after | reference) are not committed, as
-  rival pictures stay out of the repository (4mg). Build them with
-  `node lab/w-motion-email-visual/compose-side-by-side.mjs` into the
-  ignored `side-by-side/` folder.
+- `compare/` (ignored by git, hashes in `compare.sha256`): before | after
+  of our own work, built by
+  `node lab/w-motion-email-visual/compose-side-by-side.mjs`.
+  **Gap, no rival beside ours yet:** capture.mjs `--video` records a
+  page scroll, not a rival's reel, and the work pages tried (whalar,
+  viralnation) listed no video file among their assets; whalar's
+  recording kept a cookie banner. No reference shows a campaign email
+  (checked all 26 seen entries of `org/visual-evidence.json`: none
+  mentions email or newsletter). Per reference, email: absent;
+  motion: reels not obtainable by the tool. The lead fills these.
 - `out/*.mp4` samples (looks quality, 30 fps) and `out/*.jpg` stills at
   25, 50 and 75 per cent. `emails/*.html` (pictures replaced by
   `IMAGE`) and `.txt`. `shots/` email pictures incl. dark mode.

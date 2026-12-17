@@ -1,7 +1,7 @@
 import type { Piece } from "../compose";
 import { anim, fadeOut, type Anim } from "../runtime";
 import { esc, type BrandTokens } from "../tokens";
-import { markAnims, markSvg, maskedWords, plate } from "./scene";
+import { lineBreaks, markAnims, markSvg, maskedWords, plate } from "./scene";
 import { clampDuration, dirFor, words, type Common } from "./util";
 
 export type KineticTypeInput = {
@@ -12,8 +12,11 @@ export type KineticTypeInput = {
   accentWords?: number[];
 } & Common;
 
+const sizeOf = (chars: number): number =>
+  chars <= 24 ? 13.5 : chars <= 40 ? 11.5 : 9.5;
+
 function css(chars: number, rtl: boolean): string {
-  const size = chars <= 24 ? 13.5 : chars <= 40 ? 11.5 : 9.5;
+  const size = sizeOf(chars);
   const track = rtl ? "0" : "-.02em";
   return `
 .k{position:absolute;inset:0;display:flex;flex-direction:column;
@@ -47,7 +50,9 @@ export function kineticType(t: BrandTokens, i: KineticTypeInput): Piece {
   const dir = dirFor(i, i.text);
   const rtl = dir === "rtl";
   const p = plate(t, i, duration);
-  const m = maskedWords(ws, new Set(i.accentWords ?? []), 0.55, 0.1);
+  const fit = Math.floor(82 / (sizeOf(i.text.length) * (rtl ? 0.64 : 0.6)));
+  const m = maskedWords(ws, new Set(i.accentWords ?? []), 0.55, 0.1,
+    lineBreaks(ws, fit));
   const cls = rtl ? " rtl" : "";
   const kick = i.kicker ? `<div class="kick" id="kick">${esc(i.kicker)}` +
     `</div>` : "";
