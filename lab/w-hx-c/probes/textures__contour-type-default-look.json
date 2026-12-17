@@ -1,0 +1,121 @@
+{
+ "url": "https://horizonx.so/textures/contour-type-default-look",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Ghost Script",
+ "metaTitle": "Ghost Script: Contour Line Text Effect | HorizonX",
+ "metaDesc": "Ghost Script is a contour line text effect that runs in your browser. Trace images and video with fine directional glyphs. Edit Ghost Script live.",
+ "blurb": "Trace images and video with fine directional glyphs. Edit Ghost Script live.",
+ "groups": [
+  "Assets",
+  "Contours",
+  "Ink",
+  "Tone",
+  "More tone controls 2",
+  "Motion"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Replace 01 · contour type with a local file",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Replace 01 · contour type with a local video",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Replace 01 · contour type with a local image",
+   "value": ""
+  },
+  {
+   "kind": "range",
+   "label": "Cell size",
+   "min": "4",
+   "max": "40",
+   "step": "1",
+   "value": "4"
+  },
+  {
+   "kind": "range",
+   "label": "Edge threshold",
+   "min": "0",
+   "max": "0.5",
+   "step": "0.01",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Line glyphs",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0"
+  },
+  {
+   "kind": "color",
+   "label": "Foreground",
+   "value": "#e8e6df"
+  },
+  {
+   "kind": "color",
+   "label": "Background",
+   "value": "#0a0a0b"
+  },
+  {
+   "kind": "range",
+   "label": "Contrast",
+   "min": "-0.8",
+   "max": "1.4",
+   "step": "0.01",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Brightness",
+   "min": "-1",
+   "max": "1",
+   "step": "0.01",
+   "value": "0"
+  },
+  {
+   "kind": "radio",
+   "label": "Animate:off",
+   "value": "off",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Animate:on",
+   "value": "on",
+   "checked": false
+  }
+ ],
+ "toolbar": [
+  "Contour Map · 1",
+  "Contour Type · 1",
+  "Reset all",
+  "Export PNG",
+  "Editor tour",
+  "Contours"
+ ],
+ "canvases": 1,
+ "svgs": 52,
+ "iframes": 0,
+ "videos": 1,
+ "audios": 0,
+ "probe": {
+  "onLoadMotion": 0,
+  "hover": 0.0004,
+  "click": 0,
+  "drag": 0,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

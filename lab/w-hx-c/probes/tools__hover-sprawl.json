@@ -1,0 +1,21 @@
+{
+ "url": "https://horizonx.so/tools/hover-sprawl",
+ "ok": false,
+ "status": 502,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Bad gateway\n                Error code 502",
+ "metaTitle": "horizonx.so | 502: Bad gateway",
+ "metaDesc": "",
+ "blurb": "",
+ "groups": [],
+ "controls": [],
+ "toolbar": [],
+ "canvases": 0,
+ "svgs": 0,
+ "iframes": 0,
+ "videos": 0,
+ "audios": 0,
+ "error": "locator.boundingBox: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('main').first()\u001b[22m\n"
+}

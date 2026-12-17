@@ -14,6 +14,8 @@ const at = process.argv.indexOf('--out');
 const out = at > 0 ? process.argv[at + 1] : null;
 const sh = process.argv.indexOf('--shots');
 const shots = sh > 0 ? process.argv[sh + 1] : null;
+// --lite: the controls and the first picture only (no video, no phone).
+const lite = process.argv.includes('--lite');
 
 const COLLECT = () => {
   const KEEP = new RegExp('reset|copy|mcp|export|full|tour|download|'
@@ -71,17 +73,18 @@ async function diff(page, clip, a, b) {
     });
     const px = async (s) => {
       const i = await load(s);
-      const c = document.createElement('canvas'); c.width = 96; c.height = 96;
-      const g = c.getContext('2d'); g.drawImage(i, 0, 0, 96, 96);
-      return g.getImageData(0, 0, 96, 96).data;
+      const c = document.createElement('canvas'); c.width = 192; c.height = 192;
+      const g = c.getContext('2d'); g.drawImage(i, 0, 0, 192, 192);
+      return g.getImageData(0, 0, 192, 192).data;
     };
     const [p, q] = [await px(x), await px(y)];
-    let d = 0;
+    let n = 0;
     for (let i = 0; i < p.length; i += 4) {
-      d += Math.abs(p[i] - q[i]) + Math.abs(p[i + 1] - q[i + 1])
+      const d = Math.abs(p[i] - q[i]) + Math.abs(p[i + 1] - q[i + 1])
         + Math.abs(p[i + 2] - q[i + 2]);
+      if (d > 40) n += 1;
     }
-    return Math.round((d / (p.length / 4) / 765) * 1000) / 1000;
+    return Math.round((n / (p.length / 4)) * 10000) / 10000;
   }, [a, b]);
 }
 
@@ -107,8 +110,9 @@ async function phoneShot(browser, u, dir, res) {
 const browser = await chromium.launch();
 if (shots) fs.mkdirSync(shots, { recursive: true });
 const ctx = await browser.newContext({
-  viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1,
-  ...(shots ? { recordVideo: { dir: shots,
+  viewport: lite ? { width: 1100, height: 700 }
+    : { width: 1440, height: 900 }, deviceScaleFactor: 1,
+  ...(shots && !lite ? { recordVideo: { dir: shots,
     size: { width: 480, height: 300 } } } : {}) });
 const page = await ctx.newPage();
 const result = { url, ok: false };
@@ -180,14 +184,15 @@ try {
       hover: await diff(page, clip, s1, s2),
       click: await diff(page, clip, s2, s3),
       drag: await diff(page, clip, s3, s4),
-      note: 'mean pixel change 0..1 of the preview; idle motion is the '
-        + 'baseline for the others' };
+      note: 'share of the preview that changed, 0..1 (192 px grid, '
+        + 'a cell counts above a small colour change); idle motion is '
+        + 'the baseline for the others' };
   }
   result.ok = true;
 } catch (e) {
   result.error = String(e.message).slice(0, 200);
 }
-const video = shots ? page.video() : null;
+const video = shots && !lite ? page.video() : null;
 await ctx.close();
 if (video) {
   const v = await video.path().catch(() => null);
@@ -196,7 +201,7 @@ if (video) {
     result.shots = { ...result.shots, video: 'interaction.webm' };
   }
 }
-if (shots && result.ok) await phoneShot(browser, url, shots, result);
+if (shots && !lite && result.ok) await phoneShot(browser, url, shots, result);
 await browser.close();
 const text = JSON.stringify(result, null, 1);
 if (out) fs.writeFileSync(out, text + '\n'); else console.log(text);

@@ -1,0 +1,164 @@
+{
+ "url": "https://horizonx.so/tools/orb-generating",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Generating Orb",
+ "metaTitle": "Generating Orb: Pure CSS Orb Loader Animation | HorizonX",
+ "metaDesc": "A pure CSS orb loader: a rotating shadow orb with light sweeping behind a word. Tune size, colors and text live, export HTML. Try it free in your browser.",
+ "blurb": "A rotating shadow orb whose light sweeps behind a staggered word.",
+ "groups": [
+  "Orb",
+  "Label",
+  "Motion",
+  "Stage"
+ ],
+ "controls": [
+  {
+   "kind": "range",
+   "label": "Diameter",
+   "min": "80",
+   "max": "420",
+   "step": "4",
+   "value": "180"
+  },
+  {
+   "kind": "range",
+   "label": "Depth",
+   "min": "0.4",
+   "max": "1.8",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "color",
+   "label": "Highlight",
+   "value": "#ffffff"
+  },
+  {
+   "kind": "color",
+   "label": "Halo",
+   "value": "#ad5fff"
+  },
+  {
+   "kind": "color",
+   "label": "Core",
+   "value": "#471eec"
+  },
+  {
+   "kind": "color",
+   "label": "Halo (half turn)",
+   "value": "#d60a47"
+  },
+  {
+   "kind": "color",
+   "label": "Core (half turn)",
+   "value": "#311e80"
+  },
+  {
+   "kind": "text",
+   "label": "Word",
+   "value": "Generating"
+  },
+  {
+   "kind": "color",
+   "label": "Text colour",
+   "value": "#ffffff"
+  },
+  {
+   "kind": "range",
+   "label": "Text size",
+   "min": "0.7",
+   "max": "2.4",
+   "step": "0.05",
+   "value": "1.2"
+  },
+  {
+   "kind": "range",
+   "label": "Tracking",
+   "min": "-2",
+   "max": "8",
+   "step": "0.25",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Resting opacity",
+   "min": "0.1",
+   "max": "1",
+   "step": "0.05",
+   "value": "0.4"
+  },
+  {
+   "kind": "radio",
+   "label": "Playback:play",
+   "value": "play",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Playback:pause",
+   "value": "pause",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Cycle",
+   "min": "600",
+   "max": "5000",
+   "step": "50",
+   "value": "2000"
+  },
+  {
+   "kind": "range",
+   "label": "Letter stagger",
+   "min": "0",
+   "max": "300",
+   "step": "5",
+   "value": "100"
+  },
+  {
+   "kind": "range",
+   "label": "Letter pop",
+   "min": "1",
+   "max": "1.6",
+   "step": "0.01",
+   "value": "1.15"
+  },
+  {
+   "kind": "color",
+   "label": "Stage colour",
+   "value": "#000000"
+  }
+ ],
+ "toolbar": [
+  "Upload complete. Choose more files",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 44,
+ "iframes": 0,
+ "videos": 221,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0092,
+  "hover": 0.0072,
+  "click": 0.0087,
+  "drag": 0.0106,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

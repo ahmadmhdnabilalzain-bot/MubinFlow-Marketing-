@@ -1,0 +1,122 @@
+{
+ "url": "https://horizonx.so/mockups/cap-mockup",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Cap Mockup",
+ "metaTitle": "Cap Mockup: 3D Mockup Generator | HorizonX",
+ "metaDesc": "Cap Mockup: 3D mockup generator. Export PNG, JPG, MP4 video or an HTML embed, no watermark. Try it free in your browser.",
+ "blurb": "A photo mockup of your logo on the leather patch of a blue corduroy cap, held up by two hands against a blue gradient.",
+ "groups": [
+  "Object",
+  "Camera",
+  "Lights",
+  "Logo",
+  "Cap",
+  "Effects",
+  "Motion"
+ ],
+ "controls": [
+  {
+   "kind": "range",
+   "label": "Position X",
+   "min": "-1",
+   "max": "1",
+   "step": "0.01",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Position Y",
+   "min": "-1",
+   "max": "1",
+   "step": "0.01",
+   "value": "0"
+  },
+  {
+   "kind": "radio",
+   "label": "View:full",
+   "value": "full",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "View:cap",
+   "value": "cap",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "View:patch",
+   "value": "patch",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Zoom",
+   "min": "1",
+   "max": "2.5",
+   "step": "0.01",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Exposure",
+   "min": "-2",
+   "max": "2",
+   "step": "0.05",
+   "value": "0"
+  },
+  {
+   "kind": "color",
+   "label": "Corduroy",
+   "value": "#0c357d"
+  },
+  {
+   "kind": "color",
+   "label": "Leather patch",
+   "value": "#e7e5e3"
+  },
+  {
+   "kind": "radio",
+   "label": "Animation:still",
+   "value": "still",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Animation:push",
+   "value": "push",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Animation:drift",
+   "value": "drift",
+   "checked": false
+  }
+ ],
+ "toolbar": [
+  "Reset all",
+  "Export"
+ ],
+ "canvases": 1,
+ "svgs": 27,
+ "iframes": 0,
+ "videos": 0,
+ "audios": 0,
+ "exportPanel": [
+  "Export mockup The shot as you see it, as an image, a video or an embed. Format PNG Image, lossless JPG Image, small file MP4 Video, H.264 HTML Interactive embed Frame Fill 9:16 4:5 1:1 16:9 The editor’s shape Size 1× · 1152 × 1350 2× · 2302 × 2700 The cap's scene fills the whole frame, so the image always keeps its background. Export PNG · 2302 × 2700"
+ ],
+ "probe": {
+  "onLoadMotion": 0,
+  "hover": 0.0037,
+  "click": 0.0017,
+  "drag": 0,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

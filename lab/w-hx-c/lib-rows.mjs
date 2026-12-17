@@ -101,16 +101,16 @@ export function controlLine(c) {
   return clip(`${l}: ${c.kind} ${c.value ?? ''}`.trim(), 72);
 }
 
-const lvl = (d) => (d > 0.02 ? 'clearly' : d > 0.004 ? 'slightly' : 'no');
+const lvl = (d) => (d > 0.05 ? 'clear' : d > 0.002 ? 'slight' : 'no');
 
 /** What the preview does, from the pixel-change probe. */
 export function behaviour(probe) {
   if (!probe?.ok || !probe.probe) return null;
   const q = probe.probe;
   const base = q.onLoadMotion;
-  const rel = (d) => (d > base * 2 + 0.003 ? lvl(d) : 'no');
+  const rel = (d) => (d > base * 1.5 + 0.0015 ? lvl(d) : 'no');
   return {
-    load: base > 0.004 ? 'preview animates by itself' : 'preview is still',
+    load: base > 0.002 ? 'preview animates by itself' : 'preview is still',
     hover: `${rel(q.hover)} change on pointer move`,
     click: `${rel(q.click)} change on click`,
     drag: `${rel(q.drag)} change on drag`,

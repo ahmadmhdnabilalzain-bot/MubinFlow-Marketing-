@@ -100,8 +100,9 @@ function captureProblems(id, part, r, lists) {
   }
   const bad = [];
   const list = lists[part];
+  if (!list) return [`${id}: no lab/w-hx-${part}/shots.sha256 list`];
   for (const f of Object.values(c).map(flat)) {
-    if (list && !list.has(f)) bad.push(`${id}: ${f} not in shots.sha256`);
+    if (!list.has(f)) bad.push(`${id}: ${f} not in shots.sha256`);
   }
   if (!Object.keys(c).length) bad.push(`${id}: empty capture`);
   return bad;

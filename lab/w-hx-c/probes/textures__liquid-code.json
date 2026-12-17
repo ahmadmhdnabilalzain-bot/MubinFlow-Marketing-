@@ -1,0 +1,305 @@
+{
+ "url": "https://horizonx.so/textures/liquid-code",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Liquid Code",
+ "metaTitle": "Liquid Code: Holographic Foil Effect | HorizonX",
+ "metaDesc": "Liquid Code is a holographic foil effect that runs in your browser. Liquid pastel chrome and neon glyphs flowing across deep-black contours.",
+ "blurb": "Liquid pastel chrome and neon glyphs flowing across deep-black contours.",
+ "groups": [
+  "Assets",
+  "More assets controls 2",
+  "Prism",
+  "Fewer prism controls",
+  "Chrome",
+  "Grating",
+  "Typography",
+  "Color",
+  "Tone",
+  "More tone controls 2",
+  "Motion",
+  "Surface",
+  "Fewer surface controls"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Replace 01 · source with a local file",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Replace 01 · source with a local video",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Replace 01 · source with a local image",
+   "value": ""
+  },
+  {
+   "kind": "radio",
+   "label": "Surface style:facets",
+   "value": "facets",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Surface style:veil",
+   "value": "veil",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Surface style:liquid",
+   "value": "liquid",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Surface style:dust",
+   "value": "dust",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Surface style:strands",
+   "value": "strands",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Surface style:spectral",
+   "value": "spectral",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Surface style:moire",
+   "value": "moire",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Surface style:weave",
+   "value": "weave",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Surface style:surge",
+   "value": "surge",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Surface style:opaline",
+   "value": "opaline",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Surface style:frost",
+   "value": "frost",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Liquid distortion",
+   "min": "0",
+   "max": "100",
+   "step": "1",
+   "value": "20"
+  },
+  {
+   "kind": "range",
+   "label": "Photo underlay",
+   "min": "0",
+   "max": "100",
+   "step": "1",
+   "value": "100"
+  },
+  {
+   "kind": "range",
+   "label": "Surface exposure",
+   "min": "0",
+   "max": "3",
+   "step": "0.1",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Surface blend",
+   "min": "0",
+   "max": "100",
+   "step": "1",
+   "value": "100"
+  },
+  {
+   "kind": "range",
+   "label": "Shadow falloff",
+   "min": "0.5",
+   "max": "6",
+   "step": "0.1",
+   "value": "0.7"
+  },
+  {
+   "kind": "range",
+   "label": "Intensity",
+   "min": "0",
+   "max": "100",
+   "step": "1",
+   "value": "100"
+  },
+  {
+   "kind": "range",
+   "label": "Fold scale",
+   "min": "1",
+   "max": "12",
+   "step": "0.5",
+   "value": "2"
+  },
+  {
+   "kind": "range",
+   "label": "Angle",
+   "min": "0",
+   "max": "180",
+   "step": "1",
+   "value": "90"
+  },
+  {
+   "kind": "range",
+   "label": "Pitch",
+   "min": "1",
+   "max": "40",
+   "step": "0.5",
+   "value": "5"
+  },
+  {
+   "kind": "range",
+   "label": "Sheen",
+   "min": "0",
+   "max": "100",
+   "step": "1",
+   "value": "40"
+  },
+  {
+   "kind": "range",
+   "label": "Contour flow",
+   "min": "0",
+   "max": "100",
+   "step": "1",
+   "value": "45"
+  },
+  {
+   "kind": "range",
+   "label": "Glyph density",
+   "min": "0",
+   "max": "100",
+   "step": "1",
+   "value": "100"
+  },
+  {
+   "kind": "range",
+   "label": "Glyph size",
+   "min": "12",
+   "max": "64",
+   "step": "1",
+   "value": "32"
+  },
+  {
+   "kind": "color",
+   "label": "Glyph color",
+   "value": "#edff00"
+  },
+  {
+   "kind": "range",
+   "label": "Hue",
+   "min": "0",
+   "max": "360",
+   "step": "1",
+   "value": "160"
+  },
+  {
+   "kind": "range",
+   "label": "Spectrum spread",
+   "min": "0",
+   "max": "360",
+   "step": "1",
+   "value": "140"
+  },
+  {
+   "kind": "range",
+   "label": "Saturation",
+   "min": "0",
+   "max": "100",
+   "step": "1",
+   "value": "100"
+  },
+  {
+   "kind": "range",
+   "label": "Contrast",
+   "min": "-80",
+   "max": "100",
+   "step": "1",
+   "value": "18"
+  },
+  {
+   "kind": "range",
+   "label": "Brightness",
+   "min": "-100",
+   "max": "100",
+   "step": "1",
+   "value": "-4"
+  },
+  {
+   "kind": "radio",
+   "label": "Animate surface:off",
+   "value": "off",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Animate surface:on",
+   "value": "on",
+   "checked": false
+  },
+  {
+   "kind": "color",
+   "label": "Ground",
+   "value": "#030303"
+  },
+  {
+   "kind": "range",
+   "label": "Background removal",
+   "min": "0",
+   "max": "100",
+   "step": "1",
+   "value": "0"
+  }
+ ],
+ "toolbar": [
+  "Contour Map · 1",
+  "Contour Type · 1",
+  "Reset all",
+  "Export PNG",
+  "Editor tour"
+ ],
+ "canvases": 1,
+ "svgs": 59,
+ "iframes": 0,
+ "videos": 1,
+ "audios": 0,
+ "probe": {
+  "onLoadMotion": 0,
+  "hover": 0,
+  "click": 0,
+  "drag": 0,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

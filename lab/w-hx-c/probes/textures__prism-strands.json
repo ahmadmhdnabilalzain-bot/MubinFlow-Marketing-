@@ -1,0 +1,258 @@
+{
+ "url": "https://horizonx.so/textures/prism-strands",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Prism Strands",
+ "metaTitle": "Prism Strands: Holographic Foil Effect | HorizonX",
+ "metaDesc": "Prism Strands: online holographic foil effect. Redraw any low-key subject as strands of prismatic light that wrap its forms. Edit Prism Strands live.",
+ "blurb": "Redraw any low-key subject as strands of prismatic light that wrap its forms. Edit Prism Strands live.",
+ "groups": [
+  "Assets",
+  "Prism",
+  "More prism controls 4",
+  "Strands",
+  "Wiggle",
+  "Color",
+  "Tone",
+  "Fewer tone controls",
+  "Motion",
+  "Surface",
+  "More surface controls 1"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Replace 01 · prism strands source with a local file",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Replace 01 · prism strands source with a local video",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Replace 01 · prism strands source with a local image",
+   "value": ""
+  },
+  {
+   "kind": "radio",
+   "label": "Surface style:facets",
+   "value": "facets",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Surface style:veil",
+   "value": "veil",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Surface style:liquid",
+   "value": "liquid",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Surface style:dust",
+   "value": "dust",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Surface style:strands",
+   "value": "strands",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Surface style:spectral",
+   "value": "spectral",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Surface style:moire",
+   "value": "moire",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Surface style:weave",
+   "value": "weave",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Surface style:surge",
+   "value": "surge",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Surface style:opaline",
+   "value": "opaline",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Surface style:frost",
+   "value": "frost",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Strand count",
+   "min": "0",
+   "max": "100",
+   "step": "1",
+   "value": "44"
+  },
+  {
+   "kind": "range",
+   "label": "Light falloff",
+   "min": "0.5",
+   "max": "6",
+   "step": "0.1",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Intensity",
+   "min": "0",
+   "max": "100",
+   "step": "1",
+   "value": "100"
+  },
+  {
+   "kind": "range",
+   "label": "Strand width",
+   "min": "1",
+   "max": "12",
+   "step": "0.5",
+   "value": "1.5"
+  },
+  {
+   "kind": "range",
+   "label": "Wiggle scale",
+   "min": "1",
+   "max": "40",
+   "step": "0.5",
+   "value": "8"
+  },
+  {
+   "kind": "range",
+   "label": "Glow",
+   "min": "0",
+   "max": "100",
+   "step": "1",
+   "value": "45"
+  },
+  {
+   "kind": "range",
+   "label": "Wiggle",
+   "min": "0",
+   "max": "100",
+   "step": "1",
+   "value": "30"
+  },
+  {
+   "kind": "range",
+   "label": "Hue",
+   "min": "0",
+   "max": "360",
+   "step": "1",
+   "value": "20"
+  },
+  {
+   "kind": "range",
+   "label": "Spectrum spread",
+   "min": "0",
+   "max": "360",
+   "step": "1",
+   "value": "360"
+  },
+  {
+   "kind": "range",
+   "label": "Saturation",
+   "min": "0",
+   "max": "100",
+   "step": "1",
+   "value": "95"
+  },
+  {
+   "kind": "range",
+   "label": "Contrast",
+   "min": "-80",
+   "max": "100",
+   "step": "1",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Brightness",
+   "min": "-100",
+   "max": "100",
+   "step": "1",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Auto level",
+   "min": "-0.01",
+   "max": "1",
+   "step": "0.01",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Gamma",
+   "min": "0.3",
+   "max": "3",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "radio",
+   "label": "Animate strands:off",
+   "value": "off",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Animate strands:on",
+   "value": "on",
+   "checked": false
+  },
+  {
+   "kind": "color",
+   "label": "Ground",
+   "value": "#000000"
+  }
+ ],
+ "toolbar": [
+  "Contour Map · 1",
+  "Contour Type · 1",
+  "Reset all",
+  "Export PNG",
+  "Editor tour"
+ ],
+ "canvases": 1,
+ "svgs": 57,
+ "iframes": 0,
+ "videos": 1,
+ "audios": 0,
+ "probe": {
+  "onLoadMotion": 0,
+  "hover": 0.001,
+  "click": 0,
+  "drag": 0,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

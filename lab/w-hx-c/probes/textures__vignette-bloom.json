@@ -1,0 +1,453 @@
+{
+ "url": "https://horizonx.so/textures/vignette-bloom",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Vignette Bloom",
+ "metaTitle": "Vignette Bloom | HorizonX Textures",
+ "metaDesc": "Animated photographic mosaic with soft bloom, dark vignette and editable glyph or geometric cells.",
+ "blurb": "Animated photographic mosaic with soft bloom, dark vignette and editable glyph or geometric cells.",
+ "groups": [
+  "Assets",
+  "Image",
+  "More image controls 8",
+  "Background",
+  "Animation",
+  "Blur",
+  "Post effects",
+  "Fewer post effects controls",
+  "Advanced"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Replace 01 · ref 008 with a local file",
+   "value": ""
+  },
+  {
+   "kind": "radio",
+   "label": "Render mode:characters",
+   "value": "characters",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Render mode:dither",
+   "value": "dither",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Render mode:mosaic",
+   "value": "mosaic",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Render mode:pixel",
+   "value": "pixel",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Render mode:dots",
+   "value": "dots",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Render mode:cross",
+   "value": "cross",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Render mode:diamond",
+   "value": "diamond",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Render mode:voxel",
+   "value": "voxel",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Render mode:lego",
+   "value": "lego",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Render mode:mixed",
+   "value": "mixed",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Render mode:lines",
+   "value": "lines",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Render mode:diagonal",
+   "value": "diagonal",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Render mode:braille",
+   "value": "braille",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Render mode:disco",
+   "value": "disco",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Render mode:hexdump",
+   "value": "hexdump",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Render mode:matrix",
+   "value": "matrix",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Render mode:rings",
+   "value": "rings",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Render mode:hearts",
+   "value": "hearts",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Render mode:stars",
+   "value": "stars",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Render mode:hexagons",
+   "value": "hexagons",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Render mode:triangles",
+   "value": "triangles",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Render mode:bubbles",
+   "value": "bubbles",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Render mode:hatch",
+   "value": "hatch",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Render mode:contour",
+   "value": "contour",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Render mode:halfblocks",
+   "value": "halfblocks",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Cell size",
+   "min": "3",
+   "max": "64",
+   "step": "1",
+   "value": "16"
+  },
+  {
+   "kind": "range",
+   "label": "Coverage",
+   "min": "0",
+   "max": "100",
+   "step": "1",
+   "value": "100"
+  },
+  {
+   "kind": "range",
+   "label": "Brightness",
+   "min": "-100",
+   "max": "100",
+   "step": "1",
+   "value": "12"
+  },
+  {
+   "kind": "range",
+   "label": "Contrast",
+   "min": "0",
+   "max": "250",
+   "step": "1",
+   "value": "115"
+  },
+  {
+   "kind": "radio",
+   "label": "Background mode:solid",
+   "value": "solid",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Background mode:blurred",
+   "value": "blurred",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Background mode:original",
+   "value": "original",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Background mode:none",
+   "value": "none",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Background opacity",
+   "min": "0",
+   "max": "100",
+   "step": "1",
+   "value": "90"
+  },
+  {
+   "kind": "color",
+   "label": "Background",
+   "value": "#050505"
+  },
+  {
+   "kind": "radio",
+   "label": "Animation:on",
+   "value": "on",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Animation:off",
+   "value": "off",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Speed",
+   "min": "0",
+   "max": "3",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Motion intensity",
+   "min": "0",
+   "max": "100",
+   "step": "1",
+   "value": "60"
+  },
+  {
+   "kind": "radio",
+   "label": "Animation style:wave",
+   "value": "wave",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Animation style:pulse",
+   "value": "pulse",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Animation style:shimmer",
+   "value": "shimmer",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Animation style:ripple",
+   "value": "ripple",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Animation style:flicker",
+   "value": "flicker",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Blur type:off",
+   "value": "off",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Blur type:gaussian",
+   "value": "gaussian",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Blur type:directional",
+   "value": "directional",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Blur type:radial",
+   "value": "radial",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Blur type:zoom",
+   "value": "zoom",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Blur type:lens",
+   "value": "lens",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Blur type:tilt",
+   "value": "tilt",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Blur type:progressive",
+   "value": "progressive",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Bloom",
+   "min": "0",
+   "max": "100",
+   "step": "1",
+   "value": "25"
+  },
+  {
+   "kind": "range",
+   "label": "Vignette",
+   "min": "0",
+   "max": "100",
+   "step": "1",
+   "value": "38"
+  },
+  {
+   "kind": "range",
+   "label": "Glitch",
+   "min": "0",
+   "max": "100",
+   "step": "1",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Film Dust",
+   "min": "0",
+   "max": "100",
+   "step": "1",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Halftone",
+   "min": "0",
+   "max": "100",
+   "step": "1",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Pixelate",
+   "min": "0",
+   "max": "100",
+   "step": "1",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Chromatic",
+   "min": "0",
+   "max": "100",
+   "step": "1",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Film Grain",
+   "min": "0",
+   "max": "100",
+   "step": "1",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Scan Lines",
+   "min": "0",
+   "max": "100",
+   "step": "1",
+   "value": "0"
+  },
+  {
+   "kind": "text",
+   "label": "Advanced preset JSON (mask, lights, tone curve)",
+   "value": ""
+  }
+ ],
+ "toolbar": [
+  "Contour Map · 1",
+  "Contour Type · 1",
+  "Reset all",
+  "Export PNG",
+  "Editor tour"
+ ],
+ "canvases": 1,
+ "svgs": 55,
+ "iframes": 0,
+ "videos": 1,
+ "audios": 0,
+ "probe": {
+  "onLoadMotion": 0.0277,
+  "hover": 0.029,
+  "click": 0.0221,
+  "drag": 0,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

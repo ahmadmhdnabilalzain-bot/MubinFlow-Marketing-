@@ -5,6 +5,15 @@
   "that the map misses: shader and cursor editors, machine files"
  ],
  "date": "2026-12-17",
+ "pending": [
+  "a",
+  "b"
+ ],
+ "pendingNote": [
+  "Parts a and b (the /explore items) are not merged yet.",
+  "Remove a part from pending when its file lands: the test then",
+  "requires its rows, and fails while the part is still listed."
+ ],
  "total": 7460,
  "note": [
   "Paths packed, space separated, at most 70 characters a line.",

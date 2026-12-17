@@ -19,6 +19,9 @@ const notSeen = new Map();
 for (const r of seen) {
   if (r.capture?.notSeen) bump(notSeen, flat(r.capture.notSeen.reason));
 }
+const lines = seen.filter((r) => r.capture?.notSeen).map((r) =>
+  `${flat(r.capture.notSeen.reason)} | ${flat(r.url)}`).sort();
+fs.writeFileSync('lab/w-hx-c/not-seen.txt', `${lines.join('\n')}\n`);
 const units = new Map();
 for (const r of rows) if (r.gap) bump(units, flat(r.gap.unit));
 const kinds = new Map();

@@ -1,0 +1,145 @@
+{
+ "url": "https://horizonx.so/textures/light-leak",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Light Leak",
+ "metaTitle": "Light Leak | HorizonX Textures",
+ "metaDesc": "Burn warm 35mm light leaks into a photo from one edge.",
+ "blurb": "Burn warm 35mm light leaks into a photo from one edge.",
+ "groups": [
+  "Assets",
+  "Lens",
+  "Leak",
+  "Finish",
+  "More finish controls 1"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Replace 01 · light leak source with a local file",
+   "value": ""
+  },
+  {
+   "kind": "radio",
+   "label": "Effect:Chroma Shift",
+   "value": "Chroma Shift",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Effect:Anaglyph",
+   "value": "Anaglyph",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Effect:Light Leak",
+   "value": "Light Leak",
+   "checked": true
+  },
+  {
+   "kind": "range",
+   "label": "Leak position",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.2"
+  },
+  {
+   "kind": "range",
+   "label": "Leak width",
+   "min": "0.06",
+   "max": "0.7",
+   "step": "0.01",
+   "value": "0.34"
+  },
+  {
+   "kind": "range",
+   "label": "Leak strength",
+   "min": "0.1",
+   "max": "1.5",
+   "step": "0.01",
+   "value": "1.5"
+  },
+  {
+   "kind": "range",
+   "label": "Leak warmth",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.8"
+  },
+  {
+   "kind": "range",
+   "label": "Leak tilt",
+   "min": "-30",
+   "max": "30",
+   "step": "1",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Bright streaks",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.6"
+  },
+  {
+   "kind": "range",
+   "label": "Faded blacks",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.4"
+  },
+  {
+   "kind": "range",
+   "label": "Saturation",
+   "min": "0",
+   "max": "1.5",
+   "step": "0.01",
+   "value": "1.05"
+  },
+  {
+   "kind": "range",
+   "label": "Grain",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.24"
+  },
+  {
+   "kind": "range",
+   "label": "Seed",
+   "min": "1",
+   "max": "999",
+   "step": "1",
+   "value": "17"
+  }
+ ],
+ "toolbar": [
+  "Contour Map · 1",
+  "Contour Type · 1",
+  "Reset all",
+  "Export PNG",
+  "Editor tour"
+ ],
+ "canvases": 1,
+ "svgs": 51,
+ "iframes": 0,
+ "videos": 1,
+ "audios": 0,
+ "probe": {
+  "onLoadMotion": 0,
+  "hover": 0.0004,
+  "click": 0,
+  "drag": 0,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

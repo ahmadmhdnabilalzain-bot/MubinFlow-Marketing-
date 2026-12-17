@@ -1,0 +1,139 @@
+{
+ "url": "https://horizonx.so/tools/liquid-lens-logo",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Liquid Lens Logo",
+ "metaTitle": "Liquid Lens Logo: Interactive Effect for WebGL | HorizonX",
+ "metaDesc": "Liquid Lens Logo: A short logo reveal rendered live in WebGL 2 from your own marks. Try it free in your browser.",
+ "blurb": "A two-shot logo reveal in WebGL 2: a liquid glass lens swells over your symbol, then rolls across your wordmark, splitting light into colour at its rim.",
+ "groups": [
+  "Logo",
+  "Lens",
+  "Colours",
+  "Motion"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Replace 01 · symbol with a local file",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Replace 01 · wordmark with a local file",
+   "value": ""
+  },
+  {
+   "kind": "range",
+   "label": "Bulge",
+   "min": "0.3",
+   "max": "1.6",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Colour split",
+   "min": "0",
+   "max": "2",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Reflections",
+   "min": "0",
+   "max": "2",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Glow",
+   "min": "0",
+   "max": "3",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "color",
+   "label": "Logo colour",
+   "value": "#f7f9ff"
+  },
+  {
+   "kind": "color",
+   "label": "Background",
+   "value": "#000000"
+  },
+  {
+   "kind": "radio",
+   "label": "Animation:playing",
+   "value": "playing",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Animation:paused",
+   "value": "paused",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Repeat:loop",
+   "value": "loop",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Repeat:once",
+   "value": "once",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Speed",
+   "min": "0.5",
+   "max": "1.5",
+   "step": "0.01",
+   "value": "0.92"
+  },
+  {
+   "kind": "range",
+   "label": "Hold at the end",
+   "min": "0",
+   "max": "3",
+   "step": "0.1",
+   "value": "0.9"
+  }
+ ],
+ "toolbar": [
+  "Upload 1 file. Press Escape to clear",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 46,
+ "iframes": 0,
+ "videos": 128,
+ "audios": 0,
+ "exportFormats": [],
+ "exportPanel": [],
+ "probe": {
+  "onLoadMotion": 0.3319,
+  "hover": 0.1415,
+  "click": 0.186,
+  "drag": 0.2996,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

@@ -1,0 +1,109 @@
+{
+ "url": "https://horizonx.so/shaders/astral-abyss",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Astral Abyss",
+ "metaTitle": "Astral Abyss: Animated Line Shader Background | HorizonX",
+ "metaDesc": "Astral Abyss: animated WebGL line shader background. Silver filaments descend into a dark cosmic basin beneath a field of distant stars.",
+ "blurb": "Silver filaments descend into a dark cosmic basin beneath a field of distant stars.",
+ "groups": [
+  "Colors",
+  "Look",
+  "Motion",
+  "More motion controls 1"
+ ],
+ "controls": [
+  {
+   "kind": "color",
+   "label": "Filaments",
+   "value": "#dce3ef"
+  },
+  {
+   "kind": "color",
+   "label": "Background",
+   "value": "#000000"
+  },
+  {
+   "kind": "range",
+   "label": "Size",
+   "min": "0.5",
+   "max": "1.8",
+   "step": "0.01",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Basin depth",
+   "min": "0.5",
+   "max": "1.6",
+   "step": "0.01",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Filament density",
+   "min": "0.5",
+   "max": "1.8",
+   "step": "0.01",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Turbulence",
+   "min": "0.1",
+   "max": "2",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Starlight",
+   "min": "0",
+   "max": "2",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Exposure",
+   "min": "0.2",
+   "max": "2",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Speed",
+   "min": "0",
+   "max": "2",
+   "step": "0.05",
+   "value": "0.35"
+  }
+ ],
+ "toolbar": [
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export MP4",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 32,
+ "iframes": 0,
+ "videos": 11,
+ "audios": 0,
+ "probe": {
+  "onLoadMotion": 0.0004,
+  "hover": 0.2235,
+  "click": 0.1327,
+  "drag": 0.1551,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

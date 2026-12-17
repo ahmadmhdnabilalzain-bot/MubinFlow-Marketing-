@@ -1,0 +1,469 @@
+{
+ "url": "https://horizonx.so/mockups/wide-fold-mockup",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Wide Fold Mockup",
+ "metaTitle": "Wide Fold Mockup: 3D Mockup Generator | HorizonX",
+ "metaDesc": "Wide Fold Mockup: 3D mockup generator. Export PNG, JPG, MP4 video or an HTML embed, no watermark. Try it free in your browser.",
+ "blurb": "A 3D foldable phone mockup: your app on a wide, passport-shaped foldable, half-folded on a table like a small laptop.",
+ "groups": [
+  "Screen",
+  "Object",
+  "Camera",
+  "Lights",
+  "Background",
+  "Phone",
+  "Shadow",
+  "Effects",
+  "Motion"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Replace 01 · screen with a local file",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Replace 01 · screen with a local video",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Replace 01 · screen with a local image",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Replace 01 · cover screen with a local file",
+   "value": ""
+  },
+  {
+   "kind": "radio",
+   "label": "Fit:cover",
+   "value": "cover",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Fit:contain",
+   "value": "contain",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Scroll position (tall images)",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0"
+  },
+  {
+   "kind": "color",
+   "label": "Letterbox color",
+   "value": "#000000"
+  },
+  {
+   "kind": "range",
+   "label": "Brightness",
+   "min": "0.3",
+   "max": "1.6",
+   "step": "0.01",
+   "value": "1.02"
+  },
+  {
+   "kind": "range",
+   "label": "Screen close-up",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0"
+  },
+  {
+   "kind": "radio",
+   "label": "Pose:tabletop",
+   "value": "tabletop",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Pose:high",
+   "value": "high",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Pose:angled",
+   "value": "angled",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Pose:overhead",
+   "value": "overhead",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Pose:back",
+   "value": "back",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Tilt",
+   "min": "-90",
+   "max": "90",
+   "step": "1",
+   "value": "-72"
+  },
+  {
+   "kind": "range",
+   "label": "Turn",
+   "min": "-180",
+   "max": "180",
+   "step": "1",
+   "value": "-5"
+  },
+  {
+   "kind": "range",
+   "label": "Lean",
+   "min": "-90",
+   "max": "90",
+   "step": "1",
+   "value": "90"
+  },
+  {
+   "kind": "range",
+   "label": "Position X",
+   "min": "-1",
+   "max": "1",
+   "step": "0.01",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Position Y",
+   "min": "-1",
+   "max": "1",
+   "step": "0.01",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Zoom",
+   "min": "0.4",
+   "max": "2.5",
+   "step": "0.01",
+   "value": "0.92"
+  },
+  {
+   "kind": "range",
+   "label": "Perspective",
+   "min": "8",
+   "max": "60",
+   "step": "1",
+   "value": "16"
+  },
+  {
+   "kind": "radio",
+   "label": "Style:",
+   "value": "horizon",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Style:",
+   "value": "sheen",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Style:",
+   "value": "streak",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Style:",
+   "value": "planet",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Style:",
+   "value": "seamless",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Style:",
+   "value": "band",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Style:",
+   "value": "spotlight",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Style:",
+   "value": "beam",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Style:",
+   "value": "ember",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Style:",
+   "value": "window",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Style:",
+   "value": "dusk",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Style:",
+   "value": "tabletop",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Style:",
+   "value": "gradient",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Style:",
+   "value": "radial",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Style:",
+   "value": "solid",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Style:",
+   "value": "transparent",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Palette:",
+   "value": "ocean",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Palette:",
+   "value": "aurora",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Palette:",
+   "value": "citrus",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Palette:",
+   "value": "candy",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Palette:",
+   "value": "peach",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Palette:",
+   "value": "forest",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Palette:",
+   "value": "lavender",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Palette:",
+   "value": "mint",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Palette:",
+   "value": "sand",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Palette:",
+   "value": "ink",
+   "checked": false
+  },
+  {
+   "kind": "color",
+   "label": "Color A",
+   "value": "#f1f2f4"
+  },
+  {
+   "kind": "color",
+   "label": "Color B",
+   "value": "#fafafb"
+  },
+  {
+   "kind": "color",
+   "label": "Color C",
+   "value": "#f6f6f8"
+  },
+  {
+   "kind": "range",
+   "label": "Gradient angle",
+   "min": "0",
+   "max": "360",
+   "step": "1",
+   "value": "180"
+  },
+  {
+   "kind": "color",
+   "label": "Glow color",
+   "value": "#ffffff"
+  },
+  {
+   "kind": "range",
+   "label": "Glow",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.3"
+  },
+  {
+   "kind": "range",
+   "label": "Shadow strength",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.45"
+  },
+  {
+   "kind": "range",
+   "label": "Shadow softness",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "1"
+  },
+  {
+   "kind": "radio",
+   "label": "Animation:still",
+   "value": "still",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Animation:float",
+   "value": "float",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Animation:sway",
+   "value": "sway",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Animation:turntable",
+   "value": "turntable",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Animation:orbit",
+   "value": "orbit",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Animation:spin",
+   "value": "spin",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Animation:flip",
+   "value": "flip",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Animation:tilt",
+   "value": "tilt",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Animation:pendulum",
+   "value": "pendulum",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Animation:bounce",
+   "value": "bounce",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Animation:push",
+   "value": "push",
+   "checked": false
+  }
+ ],
+ "toolbar": [
+  "Reset all",
+  "Export",
+  "Reset scene",
+  "Pause timeline"
+ ],
+ "canvases": 1,
+ "svgs": 44,
+ "iframes": 0,
+ "videos": 0,
+ "audios": 0,
+ "exportPanel": [
+  "Export mockup The shot as you see it, as an image, a video or an embed. Format PNG Image, lossless JPG Image, small file MP4 Video, H.264 HTML Interactive embed Frame Fill 9:16 4:5 1:1 16:9 The editor’s shape Size 1× · 1600 × 1522 2× · 3200 × 3044 Transparent background Removes the background, for your own layout. Shadows and anything the foldable phone stands on stay; switch those off in the panel for the foldable phone alone. Export PNG · 3200 × 3044"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0866,
+  "hover": 0,
+  "click": 0,
+  "drag": 0.0919,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

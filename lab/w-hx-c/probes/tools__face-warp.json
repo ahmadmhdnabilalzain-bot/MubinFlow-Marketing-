@@ -1,0 +1,92 @@
+{
+ "url": "https://horizonx.so/tools/face-warp",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Face Warp",
+ "metaTitle": "Face Warp: Interactive Effect for WebGL | HorizonX",
+ "metaDesc": "Face Warp: A cartoon head drawn on a WebGL spring mesh. Try it free in your browser.",
+ "blurb": "An invented cartoon head you can grab and pull out of shape with the pointer, made of springy skin that resists, slips free and wobbles back.",
+ "groups": [
+  "Face",
+  "Behaviour",
+  "Stage",
+  "Fewer stage controls"
+ ],
+ "controls": [
+  {
+   "kind": "range",
+   "label": "Face size",
+   "min": "0.4",
+   "max": "0.9",
+   "step": "0.01",
+   "value": "0.74"
+  },
+  {
+   "kind": "range",
+   "label": "Brush size",
+   "min": "10",
+   "max": "100",
+   "step": "1",
+   "value": "45"
+  },
+  {
+   "kind": "radio",
+   "label": "Theme:dark",
+   "value": "dark",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Theme:light",
+   "value": "light",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Stage width",
+   "min": "320",
+   "max": "1920",
+   "step": "10",
+   "value": "1200"
+  },
+  {
+   "kind": "range",
+   "label": "Stage height",
+   "min": "320",
+   "max": "1440",
+   "step": "10",
+   "value": "900"
+  }
+ ],
+ "toolbar": [
+  "Upload 3 files. Press Escape to clear",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 3,
+ "svgs": 44,
+ "iframes": 0,
+ "videos": 178,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0497,
+  "hover": 0.0544,
+  "click": 0.0468,
+  "drag": 0.0435,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

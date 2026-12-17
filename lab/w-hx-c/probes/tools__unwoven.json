@@ -1,0 +1,149 @@
+{
+ "url": "https://horizonx.so/tools/unwoven",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Unwoven",
+ "metaTitle": "Unwoven: Interactive Carousel | HorizonX",
+ "metaDesc": "Unwoven: A horizontal gallery with portrait images that reconstruct themselves as they arrive and split into independent fluttering bands as they leave.",
+ "blurb": "An infinite image loom: pictures weave together in the centre and unravel into fluttering ribbons at both edges.",
+ "groups": [
+  "Assets",
+  "1",
+  "2",
+  "3",
+  "4",
+  "Cards",
+  "Ribbons",
+  "Motion"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Replace 04 · card 4 with a local file",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Replace 04 · card 4 with a local image",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Add several images to Images. They fill the sample slots fir",
+   "value": ""
+  },
+  {
+   "kind": "range",
+   "label": "Card height",
+   "min": "120",
+   "max": "459",
+   "step": "1",
+   "value": "452"
+  },
+  {
+   "kind": "range",
+   "label": "Card aspect ratio",
+   "min": "0.4",
+   "max": "1.5",
+   "step": "0.01",
+   "value": "0.75"
+  },
+  {
+   "kind": "range",
+   "label": "Card spacing",
+   "min": "0",
+   "max": "0.5",
+   "step": "0.01",
+   "value": "0.11"
+  },
+  {
+   "kind": "range",
+   "label": "Corner radius",
+   "min": "0",
+   "max": "64",
+   "step": "1",
+   "value": "20"
+  },
+  {
+   "kind": "range",
+   "label": "Ribbon count",
+   "min": "8",
+   "max": "48",
+   "step": "1",
+   "value": "26"
+  },
+  {
+   "kind": "range",
+   "label": "Unravel zone",
+   "min": "0.08",
+   "max": "0.45",
+   "step": "0.01",
+   "value": "0.26"
+  },
+  {
+   "kind": "range",
+   "label": "Unravel strength",
+   "min": "0",
+   "max": "2",
+   "step": "0.01",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Ribbon flutter",
+   "min": "0",
+   "max": "2",
+   "step": "0.01",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Drift speed",
+   "min": "-240",
+   "max": "240",
+   "step": "1",
+   "value": "95"
+  },
+  {
+   "kind": "range",
+   "label": "Fling damping",
+   "min": "1",
+   "max": "12",
+   "step": "0.1",
+   "value": "5"
+  }
+ ],
+ "toolbar": [
+  "Choose files to upload",
+  "Pause autoplay",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen",
+  "Autoplay"
+ ],
+ "canvases": 2,
+ "svgs": 51,
+ "iframes": 0,
+ "videos": 187,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.1847,
+  "hover": 0.1887,
+  "click": 0.1675,
+  "drag": 0.1903,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

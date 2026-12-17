@@ -1,0 +1,121 @@
+{
+ "url": "https://horizonx.so/tools/depth-scan",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Depth Scan",
+ "metaTitle": "Depth Scan: Depth Map Scan Effect for Images | HorizonX",
+ "metaDesc": "Depth Scan sweeps a luminous cross-grid through an image using its depth map, with pointer parallax. Tune the look live. Try it free in your browser.",
+ "blurb": "A luminous cross grid scans through an image using its depth map, with subtle pointer-driven parallax.",
+ "groups": [
+  "Assets",
+  "Scan",
+  "More scan controls 3",
+  "Motion",
+  "Stage 4"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Replace 01 · source with a local file",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Replace 02 · depth map with a local file",
+   "value": ""
+  },
+  {
+   "kind": "range",
+   "label": "Grid density",
+   "min": "12",
+   "max": "90",
+   "step": "1",
+   "value": "50"
+  },
+  {
+   "kind": "range",
+   "label": "Cross length",
+   "min": "0.08",
+   "max": "0.65",
+   "step": "0.01",
+   "value": "0.3"
+  },
+  {
+   "kind": "range",
+   "label": "Cross thickness",
+   "min": "0.005",
+   "max": "0.12",
+   "step": "0.005",
+   "value": "0.02"
+  },
+  {
+   "kind": "color",
+   "label": "Scan colour",
+   "value": "#ffffff"
+  },
+  {
+   "kind": "range",
+   "label": "Duration",
+   "min": "0.8",
+   "max": "8",
+   "step": "0.1",
+   "value": "3"
+  },
+  {
+   "kind": "range",
+   "label": "Hold",
+   "min": "0",
+   "max": "4",
+   "step": "0.1",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Depth reach",
+   "min": "0.2",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.9"
+  },
+  {
+   "kind": "range",
+   "label": "Pointer depth",
+   "min": "0",
+   "max": "0.05",
+   "step": "0.001",
+   "value": "0.01"
+  }
+ ],
+ "toolbar": [
+  "Choose files to upload",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 2,
+ "svgs": 47,
+ "iframes": 0,
+ "videos": 173,
+ "audios": 0,
+ "exportFormats": [],
+ "exportPanel": [
+  "Members only Export the code Get the HTML, Svelte or React code. $149.90 $299.88 /year Claim 50% off Already have an account? Log in"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0077,
+  "hover": 0.0106,
+  "click": 0.0157,
+  "drag": 0.018,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

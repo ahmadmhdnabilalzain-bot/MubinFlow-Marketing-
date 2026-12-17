@@ -7,6 +7,7 @@ import path from 'node:path';
 
 const require = createRequire(`${process.cwd()}/packages/asset-pipe/`);
 const sharp = require('sharp');
+sharp.concurrency(1);
 const root = 'lab/w-hx-c/shots';
 const done = new Set(fs.readFileSync('lab/w-hx-c/capture-log.jsonl', 'utf8')
   .split('\n').filter(Boolean).map((l) => JSON.parse(l))

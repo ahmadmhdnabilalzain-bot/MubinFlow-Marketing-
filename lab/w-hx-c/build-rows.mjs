@@ -93,7 +93,10 @@ function captureOf(url, dir, kind) {
       .map(([k, v]) => [k, chunk(v)]));
   }
   const why = l?.skipped ? l.why
-    : /refused: (.*)/.exec(l?.tail || '')?.[0] || 'capture did not complete';
+    : !l ? 'not reached within the 6-hour time limit'
+      : /refused: (.*)/.exec(l.tail || '')?.[0]?.trim()
+        || /failed: (.*)/.exec(l.tail || '')?.[0]?.trim()
+        || 'capture did not complete';
   return { notSeen: { reason: why } };
 }
 
@@ -123,7 +126,7 @@ function rowOf(url) {
     drag: beh?.drag || 'none',
   };
   row.controls = (pr?.controls || []).map(controlLine);
-  row.groups = pr?.groups || [];
+  row.groups = (pr?.groups || []).filter(Boolean);
   row.exports = exportsOf(pr, meta, row);
   row.licence = licenceOf(row);
   row.price = priceOf(row);
