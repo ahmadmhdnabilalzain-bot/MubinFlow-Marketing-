@@ -3692,6 +3692,115 @@
    [111,2,"Quality gate"]
   ]}
  ]},
+ {"dir":"library/floor/added","files":[
+  {"file":
+   "construction.md",
+   "hash":"df47037802",
+   "tags":[
+   "phone","project","menu","desktop","logo","cards","dark","motion"
+  ],"sections":[
+   [1,1,"Floor additions: construction (contractors, engineering…"],
+   [13,2,"The floor for this sector"],
+   [27,2,"arup.com (engineering and design firm)"],
+   [64,2,"alec.ae (UAE construction group)"],
+   [98,2,"laingorourke.com (engineering and construction contract…"],
+   [131,2,"Dropped candidates"]
+  ]},
+  {"file":
+   "consultancy.md",
+   "hash":"795fc232da",
+   "tags":[
+   "lime","phone","buttons","line","dark","desktop","figures","motion"
+  ],"sections":[
+   [1,1,"Floor additions: consultancy (management, HR, marketing…"],
+   [13,2,"The floor for this sector"],
+   [26,2,"kearney.com (management consultancy)"],
+   [58,2,"ideo.com (design and innovation consultancy)"],
+   [93,2,"bcg.com (strategy consultancy)"],
+   [127,2,"Dropped candidates"]
+  ]},
+  {"file":
+   "fashion-jewellery.md",
+   "hash":"91de4d17c2",
+   "tags":[
+   "phone","gifts","screen","desktop","footer","load","motion",
+   "photographs"
+  ],"sections":[
+   [1,1,"Floor additions: fashion, abayas, jewellery, perfume, w…"],
+   [13,2,"The floor for this sector"],
+   [27,2,"mejuri.com (fine jewellery)"],
+   [60,2,"ounass.ae (UAE luxury fashion retailer)"],
+   [90,2,"tiffany.com (jewellery house)"],
+   [121,2,"Dropped candidates"]
+  ]},
+  {"file":
+   "finance.md",
+   "hash":"5b104041d2",
+   "tags":[
+   "phone","card","load","screen","white","business","colour","motion"
+  ],"sections":[
+   [1,1,"Floor additions: finance (accounting, audit, insurance,…"],
+   [13,2,"The floor for this sector"],
+   [28,2,"stripe.com (payments infrastructure)"],
+   [62,2,"wise.com (international money transfer)"],
+   [94,2,"ziina.com (UAE payments app)"],
+   [128,2,"Dropped candidates"]
+  ]},
+  {"file":
+   "industrial.md",
+   "hash":"799410f81c",
+   "tags":[
+   "phone","product","first","layout","speed","film","links","load"
+  ],"sections":[
+   [1,1,"Floor additions: industrial (manufacturing, trading, su…"],
+   [13,2,"The floor for this sector"],
+   [29,2,"mcmaster.com (industrial supply catalogue)"],
+   [60,2,"ega.ae (UAE aluminium producer)"],
+   [97,2,"hilti.com (construction and industrial tools)"],
+   [131,2,"Dropped candidates"]
+  ]},
+  {"file":
+   "interiors-architecture.md",
+   "hash":"4e2ab665fa",
+   "tags":[
+   "project","phone","desktop","motion","load","menu","pictures","words"
+  ],"sections":[
+   [1,1,"Floor additions: interiors and architecture"],
+   [13,2,"The floor for this sector"],
+   [28,2,"big.dk (architecture studio)"],
+   [56,2,"hba.com (hospitality interior design studio)"],
+   [86,2,"gensler.com (global architecture and design firm)"],
+   [118,2,"Dropped candidates"]
+  ]},
+  {"file":
+   "logistics.md",
+   "hash":"45b7b26973",
+   "tags":[
+   "phone","screen","button","blue","colour","hero","load","photograph"
+  ],"sections":[
+   [1,1,"Floor additions: logistics (freight, couriers, warehous…"],
+   [13,2,"The floor for this sector"],
+   [28,2,"flexport.com (freight forwarder and software)"],
+   [59,2,"dpworld.com (UAE ports and logistics group)"],
+   [94,2,"project44.com (supply-chain visibility software)"],
+   [123,2,"Dropped candidates"]
+  ]},
+  {"file":
+   "sources-d.md",
+   "hash":"626342807f",
+   "tags":[
+   "https","dropped","seen","desktop","kept","phone","layout","access"
+  ],"sections":[
+   [1,1,"Sources for the added floor sites, part d"],
+   [8,2,"construction"],
+   [26,2,"interiors-architecture"],
+   [61,2,"logistics"],
+   [85,2,"finance"],
+   [100,2,"consultancy"],
+   [120,2,"fashion-jewellery"],
+   [150,2,"industrial"]
+  ]}
+ ]},
  {"dir":"library/j10","files":[
   {"file":
    "award-jury-model.md",

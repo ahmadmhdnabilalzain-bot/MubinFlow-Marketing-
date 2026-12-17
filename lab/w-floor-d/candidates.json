@@ -1,0 +1,512 @@
+[
+ {
+  "sector": "construction",
+  "url": "https://www.arup.com",
+  "kept": true,
+  "why": "Best opening of the sector: serif line over one wide film; LCP 1.4 s desktop, 0.8 s phone; full red phone menu."
+ },
+ {
+  "sector": "construction",
+  "url": "https://www.alec.ae",
+  "kept": true,
+  "why": "UAE firm; real project photography, clear range, LCP 0.6 s; weak reduced-motion and a sparse first frame."
+ },
+ {
+  "sector": "construction",
+  "url": "https://www.laingorourke.com",
+  "kept": true,
+  "why": "Fast (LCP 1.3 s), clean cards, easy full-screen menu; opening is a news item, so it sets the lower edge."
+ },
+ {
+  "sector": "construction",
+  "url": "https://www.turnerconstruction.com",
+  "kept": false,
+  "why": "Strong film hero but 21 to 26 MB and desktop LCP 2.5 s; consent noise."
+ },
+ {
+  "sector": "construction",
+  "url": "https://www.skanska.com",
+  "kept": false,
+  "why": "Slow: LCP 3.1 s desktop and phone, 16 to 25 MB, layout shift on phone."
+ },
+ {
+  "sector": "construction",
+  "url": "https://www.burohappold.com",
+  "kept": false,
+  "why": "Editorial style but LCP 3.4 s desktop and 2.7 s phone."
+ },
+ {
+  "sector": "construction",
+  "url": "https://www.mace.group",
+  "kept": false,
+  "why": "Did not paint within 8 s in our measure."
+ },
+ {
+  "sector": "interiors-architecture",
+  "url": "https://big.dk",
+  "kept": true,
+  "why": "Image-led feed, almost no text; LCP 1.2 s desktop, 0.3 s phone."
+ },
+ {
+  "sector": "interiors-architecture",
+  "url": "https://hba.com",
+  "kept": true,
+  "why": "Cream and green, staggered hospitality photography, full dark phone menu; phone is heavy (LCP 2.0 s)."
+ },
+ {
+  "sector": "interiors-architecture",
+  "url": "https://www.gensler.com",
+  "kept": true,
+  "why": "Confident film opening, clear menu, LCP 1.0 s desktop and 1.3 s phone; film makes it heavy."
+ },
+ {
+  "sector": "interiors-architecture",
+  "url": "https://www.snohetta.com",
+  "kept": false,
+  "why": "Editorial but desktop LCP 4.0 s and phone 2.2 s."
+ },
+ {
+  "sector": "interiors-architecture",
+  "url": "https://www.heatherwick.com",
+  "kept": false,
+  "why": "Our phone capture showed only a loader, so the phone is not seen."
+ },
+ {
+  "sector": "interiors-architecture",
+  "url": "https://www.kellywearstler.com",
+  "kept": false,
+  "why": "Pop-up covers the first screen; desktop LCP 4.9 s."
+ },
+ {
+  "sector": "interiors-architecture",
+  "url": "https://www.hay.com",
+  "kept": false,
+  "why": "Layout shift 0.32 on desktop and LCP 2.5 s."
+ },
+ {
+  "sector": "interiors-architecture",
+  "url": "https://www.muuto.com",
+  "kept": false,
+  "why": "Beautiful type but about 590 MB declared and LCP 2.4 s desktop."
+ },
+ {
+  "sector": "interiors-architecture",
+  "url": "https://www.bolia.com",
+  "kept": false,
+  "why": "Consent wall covers the whole first screen; rest not seen."
+ },
+ {
+  "sector": "interiors-architecture",
+  "url": "https://www.herzogdemeuron.com",
+  "kept": false,
+  "why": "Distinct chip menu but LCP 4.1 s desktop."
+ },
+ {
+  "sector": "interiors-architecture",
+  "url": "https://www.dewanarchitects.com",
+  "kept": false,
+  "why": "The page sent our tool to another site; not seen."
+ },
+ {
+  "sector": "interiors-architecture",
+  "url": "https://www.fosterandpartners.com",
+  "kept": false,
+  "why": "refused our clean browser (403 or access denied); not seen, not worked round"
+ },
+ {
+  "sector": "interiors-architecture",
+  "url": "https://www.vitra.com",
+  "kept": false,
+  "why": "refused our clean browser (403 or access denied); not seen, not worked round"
+ },
+ {
+  "sector": "interiors-architecture",
+  "url": "https://www.bocadolobo.com",
+  "kept": false,
+  "why": "refused our clean browser (403 or access denied); not seen, not worked round; 210 to 278 MB declared."
+ },
+ {
+  "sector": "interiors-architecture",
+  "url": "https://www.hermanmiller.com",
+  "kept": false,
+  "why": "Capture failed; not seen."
+ },
+ {
+  "sector": "interiors-architecture",
+  "url": "https://www.zaha-hadid.com",
+  "kept": false,
+  "why": "Capture failed; not seen."
+ },
+ {
+  "sector": "interiors-architecture",
+  "url": "https://www.morphosis.com",
+  "kept": false,
+  "why": "Capture failed; not seen."
+ },
+ {
+  "sector": "interiors-architecture",
+  "url": "https://www.studiogang.com",
+  "kept": false,
+  "why": "Capture failed; not seen."
+ },
+ {
+  "sector": "logistics",
+  "url": "https://www.flexport.com",
+  "kept": true,
+  "why": "Product window in the hero, logos, map; LCP 0.7 s desktop, 0.3 s phone; phone layout not seen."
+ },
+ {
+  "sector": "logistics",
+  "url": "https://www.dpworld.com",
+  "kept": true,
+  "why": "UAE group; port photography, big numbers, indigo system; LCP 1.9 s desktop."
+ },
+ {
+  "sector": "logistics",
+  "url": "https://www.project44.com",
+  "kept": true,
+  "why": "Fast (LCP 0.6 s), strong figures, pinned phone action; abstract opening."
+ },
+ {
+  "sector": "logistics",
+  "url": "https://www.freightos.com",
+  "kept": false,
+  "why": "Blue gradient template look; desktop LCP 2.9 s; phone layout shift 0.38."
+ },
+ {
+  "sector": "logistics",
+  "url": "https://www.stord.com",
+  "kept": false,
+  "why": "Clear but dated look; desktop LCP 1.8 s with heavy 6.9 MB; less distinct."
+ },
+ {
+  "sector": "logistics",
+  "url": "https://www.shipbob.com",
+  "kept": false,
+  "why": "Layout shift 0.18 on desktop and a template feel."
+ },
+ {
+  "sector": "logistics",
+  "url": "https://www.agility.com",
+  "kept": false,
+  "why": "Plain corporate; imagery weak; not at the level."
+ },
+ {
+  "sector": "logistics",
+  "url": "https://www.dsv.com",
+  "kept": false,
+  "why": "Consent wall over the page; the rest not seen."
+ },
+ {
+  "sector": "logistics",
+  "url": "https://www.maersk.com",
+  "kept": false,
+  "why": "Did not load in our measure."
+ },
+ {
+  "sector": "logistics",
+  "url": "https://www.aramex.com",
+  "kept": false,
+  "why": "refused our clean browser (403 or access denied); not seen, not worked round"
+ },
+ {
+  "sector": "logistics",
+  "url": "https://www.dhl.com",
+  "kept": false,
+  "why": "Did not paint within 30 s in our measure."
+ },
+ {
+  "sector": "finance",
+  "url": "https://stripe.com",
+  "kept": true,
+  "why": "Best statement-plus-product opening; LCP 0.9 s; phone menu with pinned actions."
+ },
+ {
+  "sector": "finance",
+  "url": "https://wise.com",
+  "kept": true,
+  "why": "Working calculator in the hero, strong type and colour system; LCP 1.7 s; 27 reduced-motion rules."
+ },
+ {
+  "sector": "finance",
+  "url": "https://ziina.com",
+  "kept": true,
+  "why": "UAE payments app; rendered Arabic-ornament art, clear UAE message, LCP 1.2 s."
+ },
+ {
+  "sector": "finance",
+  "url": "https://tabby.ai",
+  "kept": false,
+  "why": "Close fourth (Gulf app): repeated mascot art and desktop LCP 2.1 s."
+ },
+ {
+  "sector": "finance",
+  "url": "https://mercury.com",
+  "kept": false,
+  "why": "Desktop LCP 3.5 s."
+ },
+ {
+  "sector": "finance",
+  "url": "https://www.insurancemarket.ae",
+  "kept": false,
+  "why": "UAE insurance broker: dense, mascot-led, template feel, desktop load 6 s."
+ },
+ {
+  "sector": "finance",
+  "url": "https://ramp.com",
+  "kept": false,
+  "why": "Capture failed; not seen."
+ },
+ {
+  "sector": "consultancy",
+  "url": "https://www.kearney.com",
+  "kept": true,
+  "why": "Film hero, \"Impact First\", scannable reads and cases; phone LCP 2.9 s is over our line."
+ },
+ {
+  "sector": "consultancy",
+  "url": "https://www.ideo.com",
+  "kept": true,
+  "why": "Distinct ink and lime system, LCP 0.6 s, document-like authority."
+ },
+ {
+  "sector": "consultancy",
+  "url": "https://www.bcg.com",
+  "kept": true,
+  "why": "Scannable proof tiles, fast (LCP 1.0 s); thinner imagery."
+ },
+ {
+  "sector": "consultancy",
+  "url": "https://www.bain.com",
+  "kept": false,
+  "why": "Video error visible in capture; heavy; consent wall."
+ },
+ {
+  "sector": "consultancy",
+  "url": "https://www.monks.com",
+  "kept": false,
+  "why": "About 534 MB declared, desktop LCP 4.0 s, layout shift 0.35 on phone."
+ },
+ {
+  "sector": "consultancy",
+  "url": "https://www.ogilvy.com",
+  "kept": false,
+  "why": "Layout shift 0.8 on desktop; LCP 3.4 s."
+ },
+ {
+  "sector": "consultancy",
+  "url": "https://www.oliverwyman.com",
+  "kept": false,
+  "why": "LCP 6.8 s."
+ },
+ {
+  "sector": "consultancy",
+  "url": "https://www.strategyand.pwc.com",
+  "kept": false,
+  "why": "Good photograph and numbers but template-like layout; not at the level."
+ },
+ {
+  "sector": "consultancy",
+  "url": "https://www.mckinsey.com",
+  "kept": false,
+  "why": "refused our clean browser (403 or access denied); not seen, not worked round; did not load in 30 s."
+ },
+ {
+  "sector": "fashion-jewellery",
+  "url": "https://www.mejuri.com",
+  "kept": true,
+  "why": "Huge brand word over split picture, diverse campaign photography; LCP 1.2 s."
+ },
+ {
+  "sector": "fashion-jewellery",
+  "url": "https://www.ounass.ae",
+  "kept": true,
+  "why": "UAE retailer; clear three-department opening, English and Arabic; lower page not seen."
+ },
+ {
+  "sector": "fashion-jewellery",
+  "url": "https://www.tiffany.com",
+  "kept": true,
+  "why": "Film hero, brand-colour system, 20 reduced-motion rules; LCP 1.2 s but 17 to 30 MB."
+ },
+ {
+  "sector": "fashion-jewellery",
+  "url": "https://www.loewe.com",
+  "kept": false,
+  "why": "Playful but phone load 10 s and layout shift 0.14."
+ },
+ {
+  "sector": "fashion-jewellery",
+  "url": "https://www.damasjewellery.com",
+  "kept": false,
+  "why": "Gulf jeweller: promotional, template-like; layout shift 0.10."
+ },
+ {
+  "sector": "fashion-jewellery",
+  "url": "https://www.swissarabian.com",
+  "kept": false,
+  "why": "Gulf perfume house: banner-led, retail clutter; not at the level."
+ },
+ {
+  "sector": "fashion-jewellery",
+  "url": "https://www.aesop.com",
+  "kept": false,
+  "why": "Page not captured as a home page in our tool; not seen."
+ },
+ {
+  "sector": "fashion-jewellery",
+  "url": "https://www.monicavinader.com",
+  "kept": false,
+  "why": "Phone layout shift 0.21."
+ },
+ {
+  "sector": "fashion-jewellery",
+  "url": "https://www.rolex.com",
+  "kept": false,
+  "why": "Our speed measure met an access-denied page, so speed is unmeasured."
+ },
+ {
+  "sector": "fashion-jewellery",
+  "url": "https://www.amouage.com",
+  "kept": false,
+  "why": "Gulf perfume house: access denied; also about 270 MB declared."
+ },
+ {
+  "sector": "fashion-jewellery",
+  "url": "https://www.byredo.com",
+  "kept": false,
+  "why": "refused our clean browser (403 or access denied); not seen, not worked round"
+ },
+ {
+  "sector": "fashion-jewellery",
+  "url": "https://www.jacquemus.com",
+  "kept": false,
+  "why": "refused our clean browser (403 or access denied); not seen, not worked round"
+ },
+ {
+  "sector": "fashion-jewellery",
+  "url": "https://www.cartier.com",
+  "kept": false,
+  "why": "refused our clean browser (403 or access denied); not seen, not worked round"
+ },
+ {
+  "sector": "fashion-jewellery",
+  "url": "https://www.bulgari.com",
+  "kept": false,
+  "why": "refused our clean browser (403 or access denied); not seen, not worked round"
+ },
+ {
+  "sector": "industrial",
+  "url": "https://www.mcmaster.com",
+  "kept": true,
+  "why": "Speed and clarity reference: LCP 0.5 s, buyer finds a part in two taps; no imagery bar."
+ },
+ {
+  "sector": "industrial",
+  "url": "https://www.ega.ae",
+  "kept": true,
+  "why": "UAE producer; real people at plant, English and Arabic menu; LCP 1.6 s."
+ },
+ {
+  "sector": "industrial",
+  "url": "https://www.hilti.com",
+  "kept": true,
+  "why": "Strict red-and-black system, LCP 0.8 s; promotion-led opening."
+ },
+ {
+  "sector": "industrial",
+  "url": "https://www.siemens.com",
+  "kept": false,
+  "why": "Strong look, but our speed measure met a human-check page, so speed is unmeasured."
+ },
+ {
+  "sector": "industrial",
+  "url": "https://www.sabic.com",
+  "kept": false,
+  "why": "Gulf producer: LCP 16 s and large layout shift."
+ },
+ {
+  "sector": "industrial",
+  "url": "https://www.bosch.com",
+  "kept": false,
+  "why": "Desktop layout shift 0.15, LCP 2.1 s; template-like grid."
+ },
+ {
+  "sector": "industrial",
+  "url": "https://www.sulzer.com",
+  "kept": false,
+  "why": "Weak imagery, phone load 4.5 s and 18 MB."
+ },
+ {
+  "sector": "industrial",
+  "url": "https://www.ge.com",
+  "kept": false,
+  "why": "Layout shift 1.0 and LCP 5.5 s."
+ },
+ {
+  "sector": "industrial",
+  "url": "https://uk.rs-online.com",
+  "kept": false,
+  "why": "LCP 8.8 s."
+ },
+ {
+  "sector": "industrial",
+  "url": "https://www.sandvik.com",
+  "kept": false,
+  "why": "Capture failed; LCP 2.1 s; not seen."
+ },
+ {
+  "sector": "industrial",
+  "url": "https://www.atlascopco.com",
+  "kept": false,
+  "why": "Capture failed; desktop did not load."
+ },
+ {
+  "sector": "industrial",
+  "url": "https://www.festo.com",
+  "kept": false,
+  "why": "refused our clean browser (403 or access denied); not seen, not worked round"
+ },
+ {
+  "sector": "industrial",
+  "url": "https://www.grainger.com",
+  "kept": false,
+  "why": "refused our clean browser (403 or access denied); not seen, not worked round"
+ },
+ {
+  "sector": "industrial",
+  "url": "https://www.schaeffler.com",
+  "kept": false,
+  "why": "refused our clean browser (403 or access denied); not seen, not worked round"
+ },
+ {
+  "sector": "industrial",
+  "url": "https://www.emiratessteelarkan.com",
+  "kept": false,
+  "why": "UAE steel maker: capture failed and measure returned nothing; not seen."
+ },
+ {
+  "sector": "industrial",
+  "url": "https://new.abb.com",
+  "kept": false,
+  "why": "Did not load in 30 s."
+ },
+ {
+  "sector": "industrial",
+  "url": "https://www.honeywell.com",
+  "kept": false,
+  "why": "Did not load in 30 s."
+ },
+ {
+  "sector": "industrial",
+  "url": "https://www.caterpillar.com",
+  "kept": false,
+  "why": "Did not load in 30 s."
+ },
+ {
+  "sector": "industrial",
+  "url": "https://www.wurth.com",
+  "kept": false,
+  "why": "Capture failed and measure returned nothing; not seen."
+ }
+]

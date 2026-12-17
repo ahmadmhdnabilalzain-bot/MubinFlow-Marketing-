@@ -1,0 +1,1353 @@
+{
+ "construction/alec-ae": {
+  "url": "https://www.alec.ae",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 2770,
+   "lcp": 620,
+   "cls": 0.002,
+   "kb": 4140
+  },
+  "phone": {
+   "load": 1651,
+   "lcp": 424,
+   "cls": 0,
+   "kb": 3873
+  }
+ },
+ "construction/arup": {
+  "url": "https://www.arup.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 1444,
+   "lcp": 1376,
+   "cls": 0,
+   "kb": 29150
+  },
+  "phone": {
+   "load": 966,
+   "lcp": 780,
+   "cls": 0,
+   "kb": 23112
+  }
+ },
+ "construction/burohappold-com": {
+  "url": "https://www.burohappold.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 3864,
+   "lcp": 3376,
+   "cls": 0.002,
+   "kb": 6574
+  },
+  "phone": {
+   "load": 3229,
+   "lcp": 2696,
+   "cls": 0,
+   "kb": 6831
+  }
+ },
+ "construction/laingorourke-com": {
+  "url": "https://www.laingorourke.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 1471,
+   "lcp": 1312,
+   "cls": 0,
+   "kb": 7917
+  },
+  "phone": {
+   "load": 983,
+   "lcp": 864,
+   "cls": 0,
+   "kb": 9138
+  }
+ },
+ "construction/mace-group": {
+  "url": "https://www.mace.group",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 8279,
+   "lcp": 8296,
+   "cls": 0,
+   "kb": 0
+  },
+  "phone": {
+   "load": 8321,
+   "lcp": 8332,
+   "cls": 0,
+   "kb": 0
+  }
+ },
+ "construction/skanska-com": {
+  "url": "https://www.skanska.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 3852,
+   "lcp": 3060,
+   "cls": 0.025,
+   "kb": 15978
+  },
+  "phone": {
+   "load": 2578,
+   "lcp": 3172,
+   "cls": 0.055,
+   "kb": 25697
+  }
+ },
+ "construction/turnerconstruction-com": {
+  "url": "https://www.turnerconstruction.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 2932,
+   "lcp": 2492,
+   "cls": 0.001,
+   "kb": 21671
+  },
+  "phone": {
+   "load": 3463,
+   "lcp": 1396,
+   "cls": 0,
+   "kb": 26384
+  }
+ },
+ "consultancy/bain-com": {
+  "url": "https://www.bain.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 3893,
+   "lcp": 2352,
+   "cls": 0.018,
+   "kb": 5220
+  },
+  "phone": {
+   "load": 2049,
+   "lcp": 1192,
+   "cls": 0.071,
+   "kb": 4204
+  }
+ },
+ "consultancy/bcg-com": {
+  "url": "https://www.bcg.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 1992,
+   "lcp": 1040,
+   "cls": 0.001,
+   "kb": 2536
+  },
+  "phone": {
+   "load": 1482,
+   "lcp": 684,
+   "cls": 0,
+   "kb": 2620
+  }
+ },
+ "consultancy/ideo-com": {
+  "url": "https://www.ideo.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 1166,
+   "lcp": 644,
+   "cls": 0.024,
+   "kb": 3373
+  },
+  "phone": {
+   "load": 982,
+   "lcp": 660,
+   "cls": 0,
+   "kb": 3346
+  }
+ },
+ "consultancy/kearney-com": {
+  "url": "https://www.kearney.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 4866,
+   "lcp": 1532,
+   "cls": 0,
+   "kb": 13649
+  },
+  "phone": {
+   "load": 1878,
+   "lcp": 2944,
+   "cls": 0,
+   "kb": 12249
+  }
+ },
+ "consultancy/mckinsey-com": {
+  "url": "https://www.mckinsey.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 30911,
+   "lcp": 30916,
+   "cls": 0,
+   "kb": 0
+  },
+  "phone": {
+   "load": 30999,
+   "lcp": 31012,
+   "cls": 0,
+   "kb": 0
+  }
+ },
+ "consultancy/monks-com": {
+  "url": "https://www.monks.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 7413,
+   "lcp": 3980,
+   "cls": 0.073,
+   "kb": 534186
+  },
+  "phone": {
+   "load": 3561,
+   "lcp": 1432,
+   "cls": 0.345,
+   "kb": 533224
+  }
+ },
+ "consultancy/ogilvy-com": {
+  "url": "https://www.ogilvy.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 2718,
+   "lcp": 3356,
+   "cls": 0.8,
+   "kb": 16542
+  },
+  "phone": {
+   "load": 2872,
+   "lcp": 464,
+   "cls": 0,
+   "kb": 29293
+  }
+ },
+ "consultancy/oliverwyman-com": {
+  "url": "https://www.oliverwyman.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 3642,
+   "lcp": 6804,
+   "cls": 0,
+   "kb": 10561
+  },
+  "phone": {
+   "load": 3039,
+   "lcp": 6388,
+   "cls": 0,
+   "kb": 10815
+  }
+ },
+ "consultancy/strategyand-pwc-com": {
+  "url": "https://www.strategyand.pwc.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 2533,
+   "lcp": 1644,
+   "cls": 0.007,
+   "kb": 3259
+  },
+  "phone": {
+   "load": 1501,
+   "lcp": 684,
+   "cls": 0.016,
+   "kb": 3262
+  }
+ },
+ "fashion-jewellery/aesop-com": {
+  "url": "https://www.aesop.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 871,
+   "lcp": 745,
+   "cls": 0.001,
+   "kb": 9
+  },
+  "phone": {
+   "load": 1589,
+   "lcp": 932,
+   "cls": 0.012,
+   "kb": 1421
+  }
+ },
+ "fashion-jewellery/amouage-com": {
+  "url": "https://www.amouage.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 4101,
+   "lcp": 2344,
+   "cls": 0.111,
+   "kb": 270046
+  },
+  "phone": {
+   "load": 4668,
+   "lcp": 4020,
+   "cls": 0.203,
+   "kb": 348556
+  }
+ },
+ "fashion-jewellery/bulgari-com": {
+  "url": "https://www.bulgari.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 368,
+   "lcp": 376,
+   "cls": 0,
+   "kb": 0
+  },
+  "phone": {
+   "load": 302,
+   "lcp": 300,
+   "cls": 0,
+   "kb": 0
+  }
+ },
+ "fashion-jewellery/byredo-com": {
+  "url": "https://www.byredo.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 1258,
+   "lcp": 888,
+   "cls": 0,
+   "kb": 1856
+  },
+  "phone": {
+   "load": 1453,
+   "lcp": 1036,
+   "cls": 0,
+   "kb": 2076
+  }
+ },
+ "fashion-jewellery/cartier-com": {
+  "url": "https://www.cartier.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 443,
+   "lcp": 444,
+   "cls": 0,
+   "kb": 0
+  },
+  "phone": {
+   "load": 412,
+   "lcp": 408,
+   "cls": 0,
+   "kb": 0
+  }
+ },
+ "fashion-jewellery/damasjewellery-com": {
+  "url": "https://www.damasjewellery.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 3201,
+   "lcp": 1420,
+   "cls": 0.101,
+   "kb": 485
+  },
+  "phone": {
+   "load": 3601,
+   "lcp": 728,
+   "cls": 0,
+   "kb": 448
+  }
+ },
+ "fashion-jewellery/jacquemus-com": {
+  "url": "https://www.jacquemus.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 1511,
+   "lcp": 1404,
+   "cls": 0,
+   "kb": 22
+  },
+  "phone": {
+   "load": 578,
+   "lcp": 352,
+   "cls": 0,
+   "kb": 22
+  }
+ },
+ "fashion-jewellery/loewe-com": {
+  "url": "https://www.loewe.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 4883,
+   "lcp": 2160,
+   "cls": 0,
+   "kb": 4600
+  },
+  "phone": {
+   "load": 10013,
+   "lcp": 1448,
+   "cls": 0.141,
+   "kb": 5759
+  }
+ },
+ "fashion-jewellery/mejuri-com": {
+  "url": "https://www.mejuri.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 1549,
+   "lcp": 1216,
+   "cls": 0,
+   "kb": 6428
+  },
+  "phone": {
+   "load": 5566,
+   "lcp": 1184,
+   "cls": 0.005,
+   "kb": 10129
+  }
+ },
+ "fashion-jewellery/monicavinader-com": {
+  "url": "https://www.monicavinader.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 894,
+   "lcp": 778,
+   "cls": 0,
+   "kb": 7
+  },
+  "phone": {
+   "load": 3582,
+   "lcp": 1580,
+   "cls": 0.206,
+   "kb": 3729
+  }
+ },
+ "fashion-jewellery/ounass-ae": {
+  "url": "https://www.ounass.ae",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 2295,
+   "lcp": 1128,
+   "cls": 0.02,
+   "kb": 1517
+  },
+  "phone": {
+   "load": 2266,
+   "lcp": 2036,
+   "cls": 0,
+   "kb": 1575
+  }
+ },
+ "fashion-jewellery/rolex-com": {
+  "url": "https://www.rolex.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 344,
+   "lcp": 352,
+   "cls": 0,
+   "kb": 0
+  },
+  "phone": {
+   "load": 253,
+   "lcp": 252,
+   "cls": 0,
+   "kb": 0
+  }
+ },
+ "fashion-jewellery/swissarabian-com": {
+  "url": "https://www.swissarabian.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 2853,
+   "lcp": 1676,
+   "cls": 0.029,
+   "kb": 2833
+  },
+  "phone": {
+   "load": 2894,
+   "lcp": 1304,
+   "cls": 0,
+   "kb": 10260
+  }
+ },
+ "fashion-jewellery/tiffany-com": {
+  "url": "https://www.tiffany.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 5423,
+   "lcp": 1208,
+   "cls": 0.003,
+   "kb": 17804
+  },
+  "phone": {
+   "load": 5228,
+   "lcp": 588,
+   "cls": 0,
+   "kb": 30246
+  }
+ },
+ "finance/insurancemarket-ae": {
+  "url": "https://www.insurancemarket.ae",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 6067,
+   "lcp": 1316,
+   "cls": 0,
+   "kb": 2964
+  },
+  "phone": {
+   "load": 3786,
+   "lcp": 936,
+   "cls": 0,
+   "kb": 2570
+  }
+ },
+ "finance/mercury-com": {
+  "url": "https://mercury.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 1251,
+   "lcp": 3452,
+   "cls": 0,
+   "kb": 1980
+  },
+  "phone": {
+   "load": 1315,
+   "lcp": 392,
+   "cls": 0,
+   "kb": 2236
+  }
+ },
+ "finance/ramp-com": {
+  "url": "https://ramp.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 1463,
+   "lcp": 1060,
+   "cls": 0.001,
+   "kb": 8338
+  },
+  "phone": {
+   "load": 1713,
+   "lcp": 704,
+   "cls": 0,
+   "kb": 6394
+  }
+ },
+ "finance/stripe-com": {
+  "url": "https://stripe.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 885,
+   "lcp": 936,
+   "cls": 0.019,
+   "kb": 2663
+  },
+  "phone": {
+   "load": 714,
+   "lcp": 684,
+   "cls": 0,
+   "kb": 1997
+  }
+ },
+ "finance/tabby-ai": {
+  "url": "https://tabby.ai",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 2718,
+   "lcp": 2092,
+   "cls": 0,
+   "kb": 835
+  },
+  "phone": {
+   "load": 1417,
+   "lcp": 940,
+   "cls": 0,
+   "kb": 846
+  }
+ },
+ "finance/wise-com": {
+  "url": "https://wise.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 3924,
+   "lcp": 1720,
+   "cls": 0,
+   "kb": 4701
+  },
+  "phone": {
+   "load": 3598,
+   "lcp": 1748,
+   "cls": 0,
+   "kb": 2973
+  }
+ },
+ "finance/ziina-com": {
+  "url": "https://ziina.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 907,
+   "lcp": 1236,
+   "cls": 0,
+   "kb": 25528
+  },
+  "phone": {
+   "load": 856,
+   "lcp": 704,
+   "cls": 0,
+   "kb": 15030
+  }
+ },
+ "industrial/atlascopco-com": {
+  "url": "https://www.atlascopco.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "error": "TimeoutError: page.goto: Timeout 45000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"https://www.atlascopco.com/\", waitin"
+  },
+  "phone": {
+   "load": 34727,
+   "lcp": 1556,
+   "cls": 0.15,
+   "kb": 776
+  }
+ },
+ "industrial/bosch-com": {
+  "url": "https://www.bosch.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 2924,
+   "lcp": 2116,
+   "cls": 0.148,
+   "kb": 1067
+  },
+  "phone": {
+   "load": 1668,
+   "lcp": 784,
+   "cls": 0.001,
+   "kb": 1540
+  }
+ },
+ "industrial/caterpillar-com": {
+  "url": "https://www.caterpillar.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 31074,
+   "lcp": 31076,
+   "cls": 0,
+   "kb": 0
+  },
+  "phone": {
+   "load": 30928,
+   "lcp": 30928,
+   "cls": 0,
+   "kb": 0
+  }
+ },
+ "industrial/ega-ae": {
+  "url": "https://www.ega.ae",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 2263,
+   "lcp": 1580,
+   "cls": 0.009,
+   "kb": 16868
+  },
+  "phone": {
+   "load": 1432,
+   "lcp": 880,
+   "cls": 0,
+   "kb": 10261
+  }
+ },
+ "industrial/emiratessteelarkan-com": {
+  "url": "https://www.emiratessteelarkan.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 1118,
+   "lcp": 1120,
+   "cls": 0,
+   "kb": 0
+  },
+  "phone": {
+   "load": 1067,
+   "lcp": 1072,
+   "cls": 0,
+   "kb": 0
+  }
+ },
+ "industrial/festo-com": {
+  "url": "https://www.festo.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 347,
+   "lcp": 352,
+   "cls": 0,
+   "kb": 0
+  },
+  "phone": {
+   "load": 186,
+   "lcp": 192,
+   "cls": 0,
+   "kb": 0
+  }
+ },
+ "industrial/ge-com": {
+  "url": "https://www.ge.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 6478,
+   "lcp": 5452,
+   "cls": 1.005,
+   "kb": 2003
+  },
+  "phone": {
+   "load": 6094,
+   "lcp": 5268,
+   "cls": 0.237,
+   "kb": 2011
+  }
+ },
+ "industrial/grainger-com": {
+  "url": "https://www.grainger.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 624,
+   "lcp": 528,
+   "cls": 0,
+   "kb": 19
+  },
+  "phone": {
+   "load": 747,
+   "lcp": 588,
+   "cls": 0,
+   "kb": 19
+  }
+ },
+ "industrial/hilti-com": {
+  "url": "https://www.hilti.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 2389,
+   "lcp": 788,
+   "cls": 0,
+   "kb": 3393
+  },
+  "phone": {
+   "load": 1781,
+   "lcp": 1116,
+   "cls": 0,
+   "kb": 2849
+  }
+ },
+ "industrial/honeywell-com": {
+  "url": "https://www.honeywell.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 30894,
+   "lcp": 30900,
+   "cls": 0,
+   "kb": 0
+  },
+  "phone": {
+   "load": 30898,
+   "lcp": 30900,
+   "cls": 0,
+   "kb": 0
+  }
+ },
+ "industrial/mcmaster-com": {
+  "url": "https://www.mcmaster.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 2284,
+   "lcp": 472,
+   "cls": 0.129,
+   "kb": 1772
+  },
+  "phone": {
+   "load": 501,
+   "lcp": 472,
+   "cls": 0.003,
+   "kb": 535
+  }
+ },
+ "industrial/new-abb-com": {
+  "url": "https://new.abb.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 31260,
+   "lcp": 31264,
+   "cls": 0,
+   "kb": 0
+  },
+  "phone": {
+   "load": 31209,
+   "lcp": 31212,
+   "cls": 0,
+   "kb": 0
+  }
+ },
+ "industrial/sabic-com": {
+  "url": "https://www.sabic.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 17471,
+   "lcp": 16344,
+   "cls": 0.145,
+   "kb": 6269
+  },
+  "phone": {
+   "load": 16579,
+   "lcp": 16352,
+   "cls": 0.968,
+   "kb": 6136
+  }
+ },
+ "industrial/sandvik-com": {
+  "url": "https://www.sandvik.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 2829,
+   "lcp": 2132,
+   "cls": 0,
+   "kb": 729
+  },
+  "phone": {
+   "load": 2942,
+   "lcp": 1852,
+   "cls": 0.002,
+   "kb": 869
+  }
+ },
+ "industrial/schaeffler-com": {
+  "url": "https://www.schaeffler.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 427,
+   "lcp": 432,
+   "cls": 0,
+   "kb": 0
+  },
+  "phone": {
+   "load": 250,
+   "lcp": 260,
+   "cls": 0,
+   "kb": 0
+  }
+ },
+ "industrial/siemens-com": {
+  "url": "https://www.siemens.com/en-gb/",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 470,
+   "lcp": 484,
+   "cls": 0,
+   "kb": 34
+  },
+  "phone": {
+   "load": 1517,
+   "lcp": 596,
+   "cls": 0.002,
+   "kb": 1997
+  }
+ },
+ "industrial/sulzer-com": {
+  "url": "https://www.sulzer.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 759,
+   "lcp": 768,
+   "cls": 0,
+   "kb": 38
+  },
+  "phone": {
+   "load": 4455,
+   "lcp": 1960,
+   "cls": 0.109,
+   "kb": 17698
+  }
+ },
+ "industrial/uk-rs-online-com": {
+  "url": "https://uk.rs-online.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 22040,
+   "lcp": 8788,
+   "cls": 0,
+   "kb": 3553
+  },
+  "phone": {
+   "load": 20859,
+   "lcp": 8780,
+   "cls": 0.057,
+   "kb": 3243
+  }
+ },
+ "industrial/wurth-com": {
+  "url": "https://www.wurth.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 571,
+   "lcp": 576,
+   "cls": 0,
+   "kb": 0
+  },
+  "phone": {
+   "load": 529,
+   "lcp": 528,
+   "cls": 0,
+   "kb": 0
+  }
+ },
+ "interiors-architecture/big-dk": {
+  "url": "https://big.dk",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 902,
+   "lcp": 1172,
+   "cls": 0.001,
+   "kb": 1465
+  },
+  "phone": {
+   "load": 608,
+   "lcp": 344,
+   "cls": 0.002,
+   "kb": 1463
+  }
+ },
+ "interiors-architecture/bocadolobo-com": {
+  "url": "https://www.bocadolobo.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 4401,
+   "lcp": 3236,
+   "cls": 0,
+   "kb": 278234
+  },
+  "phone": {
+   "load": 4205,
+   "lcp": 1088,
+   "cls": 0,
+   "kb": 210254
+  }
+ },
+ "interiors-architecture/bolia-com": {
+  "url": "https://www.bolia.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 2309,
+   "lcp": 1648,
+   "cls": 0,
+   "kb": 4789
+  },
+  "phone": {
+   "load": 2088,
+   "lcp": 1532,
+   "cls": 0,
+   "kb": 4765
+  }
+ },
+ "interiors-architecture/dewanarchitects-com": {
+  "url": "https://www.dewanarchitects.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 440,
+   "lcp": 472,
+   "cls": 0,
+   "kb": 1
+  },
+  "phone": {
+   "load": 144,
+   "lcp": 464,
+   "cls": 0,
+   "kb": 1
+  }
+ },
+ "interiors-architecture/fosterandpartners-com": {
+  "url": "https://www.fosterandpartners.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 973,
+   "lcp": 765,
+   "cls": 0.001,
+   "kb": 6
+  },
+  "phone": {
+   "load": 3623,
+   "lcp": 3304,
+   "cls": 0,
+   "kb": 6146
+  }
+ },
+ "interiors-architecture/gensler-com": {
+  "url": "https://www.gensler.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 1882,
+   "lcp": 1032,
+   "cls": 0,
+   "kb": 276409
+  },
+  "phone": {
+   "load": 1791,
+   "lcp": 1260,
+   "cls": 0,
+   "kb": 247911
+  }
+ },
+ "interiors-architecture/hay-com": {
+  "url": "https://www.hay.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 1203,
+   "lcp": 2516,
+   "cls": 0.318,
+   "kb": 643
+  },
+  "phone": {
+   "load": 643,
+   "lcp": 2392,
+   "cls": 0.021,
+   "kb": 643
+  }
+ },
+ "interiors-architecture/hba-com": {
+  "url": "https://www.hba.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 1300,
+   "lcp": 1123,
+   "cls": 0,
+   "kb": 3
+  },
+  "phone": {
+   "load": 2759,
+   "lcp": 1984,
+   "cls": 0,
+   "kb": 73694
+  }
+ },
+ "interiors-architecture/heatherwick-com": {
+  "url": "https://www.heatherwick.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 2461,
+   "lcp": 1604,
+   "cls": 0,
+   "kb": 26995
+  },
+  "phone": {
+   "load": 2233,
+   "lcp": 1460,
+   "cls": 0,
+   "kb": 44253
+  }
+ },
+ "interiors-architecture/hermanmiller-com": {
+  "url": "https://www.hermanmiller.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 3537,
+   "lcp": 2184,
+   "cls": 0.004,
+   "kb": 3203
+  },
+  "phone": {
+   "load": 2570,
+   "lcp": 1176,
+   "cls": 0,
+   "kb": 6007
+  }
+ },
+ "interiors-architecture/herzogdemeuron-com": {
+  "url": "https://www.herzogdemeuron.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 4056,
+   "lcp": 4076,
+   "cls": 0.052,
+   "kb": 2860
+  },
+  "phone": {
+   "load": 3358,
+   "lcp": 2364,
+   "cls": 0.019,
+   "kb": 2805
+  }
+ },
+ "interiors-architecture/kellywearstler-com": {
+  "url": "https://www.kellywearstler.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 4079,
+   "lcp": 4948,
+   "cls": 0,
+   "kb": 13509
+  },
+  "phone": {
+   "load": 2503,
+   "lcp": 876,
+   "cls": 0,
+   "kb": 10324
+  }
+ },
+ "interiors-architecture/morphosis-com": {
+  "url": "https://www.morphosis.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 1109,
+   "lcp": 3500,
+   "cls": 0,
+   "kb": 8280
+  },
+  "phone": {
+   "load": 451,
+   "lcp": 2864,
+   "cls": 0,
+   "kb": 886
+  }
+ },
+ "interiors-architecture/muuto-com": {
+  "url": "https://www.muuto.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 5183,
+   "lcp": 2376,
+   "cls": 0,
+   "kb": 598814
+  },
+  "phone": {
+   "load": 4806,
+   "lcp": 1184,
+   "cls": 0,
+   "kb": 575360
+  }
+ },
+ "interiors-architecture/snohetta-com": {
+  "url": "https://www.snohetta.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 3714,
+   "lcp": 4044,
+   "cls": 0,
+   "kb": 830
+  },
+  "phone": {
+   "load": 1592,
+   "lcp": 2208,
+   "cls": 0,
+   "kb": 1539
+  }
+ },
+ "interiors-architecture/studiogang-com": {
+  "url": "https://www.studiogang.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 1478,
+   "lcp": 932,
+   "cls": 0,
+   "kb": 753
+  },
+  "phone": {
+   "load": 1164,
+   "lcp": 820,
+   "cls": 0,
+   "kb": 1259
+  }
+ },
+ "interiors-architecture/vitra-com": {
+  "url": "https://www.vitra.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 1557,
+   "lcp": 1322,
+   "cls": 0,
+   "kb": 3
+  },
+  "phone": {
+   "load": 3496,
+   "lcp": 2024,
+   "cls": 0,
+   "kb": 7044
+  }
+ },
+ "interiors-architecture/zaha-hadid-com": {
+  "url": "https://www.zaha-hadid.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 1992,
+   "lcp": 1494,
+   "cls": 0,
+   "kb": 8
+  },
+  "phone": {
+   "load": 2964,
+   "lcp": 1704,
+   "cls": 0,
+   "kb": 36457
+  }
+ },
+ "logistics/agility-com": {
+  "url": "https://www.agility.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 1599,
+   "lcp": 1620,
+   "cls": 0.017,
+   "kb": 831
+  },
+  "phone": {
+   "load": 999,
+   "lcp": 740,
+   "cls": 0,
+   "kb": 831
+  }
+ },
+ "logistics/aramex-com": {
+  "url": "https://www.aramex.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 295,
+   "lcp": 300,
+   "cls": 0,
+   "kb": 0
+  },
+  "phone": {
+   "load": 254,
+   "lcp": 260,
+   "cls": 0,
+   "kb": 0
+  }
+ },
+ "logistics/dhl-com": {
+  "url": "https://www.dhl.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 30987,
+   "lcp": 30988,
+   "cls": 0,
+   "kb": 0
+  },
+  "phone": {
+   "load": 31033,
+   "lcp": 31048,
+   "cls": 0,
+   "kb": 0
+  }
+ },
+ "logistics/dpworld-com": {
+  "url": "https://www.dpworld.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 2343,
+   "lcp": 1904,
+   "cls": 0.026,
+   "kb": 90133
+  },
+  "phone": {
+   "load": 1640,
+   "lcp": 1112,
+   "cls": 0.019,
+   "kb": 89958
+  }
+ },
+ "logistics/dsv-com": {
+  "url": "https://www.dsv.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 1127,
+   "lcp": 884,
+   "cls": 0.005,
+   "kb": 1661
+  },
+  "phone": {
+   "load": 607,
+   "lcp": 420,
+   "cls": 0,
+   "kb": 929
+  }
+ },
+ "logistics/flexport-com": {
+  "url": "https://www.flexport.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 1613,
+   "lcp": 660,
+   "cls": 0,
+   "kb": 132
+  },
+  "phone": {
+   "load": 1121,
+   "lcp": 292,
+   "cls": 0,
+   "kb": 514
+  }
+ },
+ "logistics/freightos-com": {
+  "url": "https://www.freightos.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 4887,
+   "lcp": 2864,
+   "cls": 0.001,
+   "kb": 2900
+  },
+  "phone": {
+   "load": 2843,
+   "lcp": 836,
+   "cls": 0.376,
+   "kb": 1875
+  }
+ },
+ "logistics/maersk-com": {
+  "url": "https://www.maersk.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "error": "TimeoutError: page.goto: Timeout 45000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"https://www.maersk.com/\", waiting un"
+  },
+  "phone": {
+   "error": "TimeoutError: page.goto: Timeout 45000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"https://www.maersk.com/\", waiting un"
+  }
+ },
+ "logistics/project44-com": {
+  "url": "https://www.project44.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 911,
+   "lcp": 640,
+   "cls": 0.002,
+   "kb": 5688
+  },
+  "phone": {
+   "load": 606,
+   "lcp": 944,
+   "cls": 0.061,
+   "kb": 5688
+  }
+ },
+ "logistics/shipbob-com": {
+  "url": "https://www.shipbob.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 5065,
+   "lcp": 1068,
+   "cls": 0.177,
+   "kb": 22071
+  },
+  "phone": {
+   "load": 4889,
+   "lcp": 528,
+   "cls": 0,
+   "kb": 24421
+  }
+ },
+ "logistics/stord-com": {
+  "url": "https://www.stord.com",
+  "at": "2026-12-17",
+  "desktop": {
+   "load": 5115,
+   "lcp": 1844,
+   "cls": 0.006,
+   "kb": 6899
+  },
+  "phone": {
+   "load": 2291,
+   "lcp": 280,
+   "cls": 0.148,
+   "kb": 6740
+  }
+ }
+}
