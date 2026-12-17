@@ -79,14 +79,19 @@ export const brainstormPrompt = (i: MarketingCouncilInput,
 /** Round 2: whole-page concepts, after reading every note. */
 export function draftPrompt(i: MarketingCouncilInput,
   kept: MarketingBrandKept, notes: Note[], reads = false,
-  mine: readonly string[] = []): string {
+  mine: readonly string[] = [], pools: readonly (readonly string[])[] = []):
+  string {
   const ids = i.statements.map((s) => `${s.id}: ${s.text}`).join("\n");
   const screens = i.screens.length === 0 ? "none given"
     : i.screens.join(", ");
   return [packet(i, kept, reads), "", data("round 1 notes of every member",
     JSON.stringify(notes, null, 1)), "",
   data("strategy statements a concept may carry", ids), "",
-  `Real product screens or outputs that may be shown: ${screens}.`, "",
+  `Real product screens or outputs that may be shown: ${screens}.`,
+  ...(pools.some((p) => p.length > 0) ? [`Concept by concept, you may show`,
+    ...pools.map((p, n) => `- concept ${n + 1}: ${p.join(", ")}`),
+    "and no other screen (every slot has its own, so none repeats)."] : []),
+  `Item ids you may cite: ${i.core.ruleIds.join(" ")}.`, "",
   `Your ${mine.length} concepts carry exactly these statements, in this`,
   `order: ${mine.join(", ")}. Each must be the statement given.`, "",
   `Round 2. Draft exactly ${MARKETING_COUNCIL_DRAFTS_MAX} whole-page`,
@@ -111,7 +116,7 @@ export function draftPrompt(i: MarketingCouncilInput,
   '"cites" (1 to 12 item ids of the website knowledge core your concept',
   'meets or avoids, such as L2 or G18; only items of the files and',
   'sections the packet names, others are refused), "statement" (the',
-  'one given to that concept),',
+  'id alone, such as "S3", given it),',
   '"shows" ("product", "output" or "none"), "screenIds" (the screens or',
   'outputs it shows, from the list), "sampleLabelled" (true when any',
   "sample data is marked as an example). Lines are at most 160",

@@ -20,3 +20,18 @@ export function assignStatements(i: MarketingCouncilInput,
   return new Map(members.map((m, n) => [m,
     dealt.slice(n * perMember, (n + 1) * perMember)]));
 }
+
+/** The screens dealt to each draft slot: a slot's own, none shared
+ * between two slots, so that no screen can appear in more than one of
+ * the five. Empty pools when there are fewer screens than slots. */
+export function assignScreens(i: MarketingCouncilInput,
+  members: readonly string[], perMember: number, rng: () => number):
+  Map<string, string[][]> {
+  const slots = members.length * perMember;
+  const each = Math.min(6, Math.floor(i.screens.length / slots));
+  const pool = i.screens.map((s) => ({ s, k: rng() }))
+    .sort((a, b) => a.k - b.k).map((x) => x.s);
+  return new Map(members.map((m, n) => [m, Array.from({ length: perMember },
+    (_, k) => pool.slice((n * perMember + k) * each,
+      (n * perMember + k + 1) * each))]));
+}
