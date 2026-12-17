@@ -27,10 +27,19 @@ export function cardPageCheck(name: string, html: string, lang: string,
   if (!vc) bad.push(`${name}: no save-contact vCard`);
   else {
     if (parseVcard(vc)[1]?.value !== "4.0") bad.push(`${name}: not vCard 4`);
-    const svg = /<svg[\s\S]*<\/svg>/.exec(html)?.[0] ?? "";
+    const svg = /class="qr">(<svg[\s\S]*?<\/svg>)/.exec(html)?.[1] ?? "";
     if (!scanBack(svg, vc).ok) bad.push(`${name}: QR does not read back ` +
       "as the vCard");
   }
+  const rows = [...html.matchAll(/<b>([\s\S]*?)<\/b>/g)].map((m) => m[1]!);
+  for (const r of rows) if (/[\d@]|https?:/.test(r) &&
+    !/^<bdi dir="ltr">/.test(r)) bad.push(`${name}: "${r.slice(0, 30)}" ` +
+    "is not a left-to-right island");
+  if (lang === "ar" && /[\u0600-\u06FF], /.test(html)) {
+    bad.push(`${name}: a Latin comma beside Arabic`);
+  }
+  if (!/<svg[^>]*role="img"[\s\S]*?<\/svg>\s*<\/div><div class="who">/
+    .test(html)) bad.push(`${name}: no logo`);
   for (const s of must) if (!html.includes(s)) bad.push(`${name}: no "${s}"`);
   return done(`card-page:${name}`, bad, ["offline, QR read back"]);
 }
