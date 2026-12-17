@@ -35,8 +35,7 @@ test('every gate a step names is exported', () => {
 test('what the ledger asks and the code lacks is a gap, not hidden', () => {
   const open = map.gaps.filter((g) => g.requirement)
     .map((g) => g.requirement);
-  for (const id of ['host-grant', 'host-set', 'host-revoke',
-    'guide-build', 'adjust-chat']) {
+  for (const id of ['hosting-connect', 'adjust-chat']) {
     assert.ok(open.includes(id), id);
   }
   for (const s of map.steps) {
@@ -106,8 +105,8 @@ test('a gate that is no longer exported is refused', () => {
 
 test('a requirement with no probe needs its gap text', () => {
   const bad = clone(map);
-  const r = bad.steps.find((x) => x.id === 'adjustments').requirements
-    .find((x) => x.id === 'adjust-chat');
+  const r = bad.steps.find((x) => x.id === 'hosting').requirements
+    .find((x) => x.id === 'hosting-connect');
   delete r.gap;
   assert.match(mapProblems(bad).join('\n'), /no probe and no gap text/);
 });
@@ -126,7 +125,8 @@ test('the graph has the split, loops and approvals of 4lx', () => {
   for (const id of ['site', 'logo', 'enough', 'premium', 'changes',
     'council', 'pay', 'hosting', 'live', 'open', 'brand', 'gather',
     'host-grant', 'host-set', 'host-check', 'host-revoke', 'host-guide',
-    'host-ok', 'distinct', 'guide-have', 'guide-build']) {
+    'host-ok', 'distinct', 'guide-have', 'guide-build', 'floorg', 'floor1',
+    'floor2', 'free', 'corder']) {
     assert.ok(ids.includes(id), id);
   }
   const kinds = new Set(g.edges.map((e) => e.kind));
@@ -164,8 +164,10 @@ test('a node, split, loop or approval is red unless every proof holds', () => {
       assert.equal(el.state === 'proven', all, el.id ?? el.from);
     }
   }
-  const pay = map.graph.nodes.find((n) => n.id === 'pay');
-  assert.notEqual(pay.state, 'proven');
+  const corder = map.graph.nodes.find((n) => n.id === 'corder');
+  assert.notEqual(corder.state, 'proven');
+  const guides = map.graph.nodes.find((n) => n.id === 'floorg');
+  assert.notEqual(guides.state, 'proven');
   assert.ok(map.graph.edges.filter((e) => e.kind === 'loop')
     .every((e) => e.proof.length > 0));
 });

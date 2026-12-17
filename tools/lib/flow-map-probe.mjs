@@ -133,10 +133,14 @@ export function usedBy(root, p) {
   const others = files.filter((f) => f !== p.file && hit(f) > 0
     && reached(root, files, f));
   if (others.length > 0 || hit(p.file) < 2) return others;
-  // used inside its own file: counts when another reached file imports it
-  const base = path.basename(p.file).replace(/\.[^.]+$/, '');
-  return files.filter((f) => f !== p.file
-    && (read(root, f) ?? '').includes(`/${base}`) && reached(root, files, f));
+  // called inside its own file (not just its declaration or a type):
+  // counts when the file itself is reached from the flow
+  const code = codeLines(read(root, p.file) ?? '');
+  const calls = (code.match(new RegExp(`\\b${esc(p.fn)}\\s*\\(`, 'g'))
+    ?? []).length;
+  const decl = (code.match(new RegExp(
+    `function\\*?\\s+${esc(p.fn)}\\s*\\(`, 'g')) ?? []).length;
+  return calls > decl && reached(root, files, p.file) ? [p.file] : [];
 }
 
 /** What a probe names, for words: the file and name or row key. */
