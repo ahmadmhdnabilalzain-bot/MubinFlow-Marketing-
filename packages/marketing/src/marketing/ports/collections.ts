@@ -54,7 +54,8 @@ import {
   MarketingJobEvent, MarketingStepRecord, MarketingJobReview,
   MarketingJobTest, MarketingOrderFile, marketingJobEventKey,
   marketingStepRecordKey, MarketingJobHosting, MarketingAdjustmentRound,
-  MarketingFinalApproval, MarketingLiveCheck, marketingRoundKey,
+  MarketingFinalApproval, MarketingLiveCheck, MarketingSiteBar,
+  marketingRoundKey,
   MarketingHostGrant, MarketingDnsChange,
   MarketingFloorFiled, marketingFloorKey,
   MarketingAdjustChat, MarketingGuideDraft, MarketingGuideTask,
@@ -232,6 +233,8 @@ export const MARKETING_COLLECTIONS = {
     (r) => `${r.jobNumber}/v${r.version}`, true),
   "job-live-check": def(MarketingLiveCheck,
     (r) => `${r.jobNumber}/${r.at}`, true),
+  "job-site-bar": def(MarketingSiteBar,
+    (r) => `${r.jobNumber}/v${r.version}/${r.at}`, true),
   // The client's grant over their DNS and every change made under it
   // (LEDGER 4mb); the change log is only ever added to.
   "job-grant": def(MarketingHostGrant, (r) => r.id),
