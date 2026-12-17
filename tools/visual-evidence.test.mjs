@@ -1,7 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { loadAll, required, run } from './check-visual-evidence.mjs';
+import { loadAll, required, run, hashedPictures }
+  from './check-visual-evidence.mjs';
 import { checkVisual, matrixRows, requiredRefs }
   from './lib/visual-evidence.mjs';
 import { ASPECTS, referenceProblems } from './lib/visual-aspects.mjs';
@@ -138,7 +139,8 @@ test('4ns a held looks row needs a picture that exists and a date', () => {
   delete r.gap;
   const pic = 'lab/w-visual-evidence/side-by-side-card.webp';
   r.visualEvidence = { picture: pic, leadReviewed: '2026-12-17' };
-  const seen = (p) => p === pic || fs.existsSync(p);
+  const held = hashedPictures();
+  const seen = (p) => p === pic || held.has(p) || fs.existsSync(p);
   assert.deepEqual(run(a, NOW, seen), []);
   has(run(a, NOW), 'side-by-side');
   r.visualEvidence.picture = 'lab/w-visual-evidence/card.webp';
