@@ -115,7 +115,7 @@ describe("the checker", () => {
       expect(w.calls).toHaveLength(2);
       expect(c.calls).toHaveLength(2);
     });
-  it("limits every writer answer so it ends before a call's time ends", async () => {
+  it("limits every writer answer so it ends before the relay's", async () => {
     const root = floorRoot();
     const sites = studyOf(root).sites;
     const asks: (number | undefined)[] = [];
@@ -127,7 +127,7 @@ describe("the checker", () => {
     const cReal = c.ask;
     c.ask = (a) => { seen.push(a.maxOutputTokens); return cReal(a); };
     await marketingFloorGuidelines({ root, writer: w, checker: c });
-    expect(asks).toEqual([17_700]);
+    expect(asks).toEqual([12000]);
     expect(seen.length).toBeGreaterThan(0);
     expect(seen.every((n) => n === undefined)).toBe(true);
   });

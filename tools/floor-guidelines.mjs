@@ -1,8 +1,7 @@
 #!/usr/bin/env node
-// The floor-guidelines step (LEDGER 4mj, 4lc, 4mq, 4mu): the creative
-// director's seat (Claude Sonnet 5.5) studies every floor study file and
-// writes the guidelines, a seat on Claude Opus 5.5 checks them, no
-// Gemini anywhere, and only an
+// The floor-guidelines step (LEDGER 4mj, 4lc, 4mq): the creative
+// director's seat studies every floor study file and writes the
+// guidelines, a seat of the other model family checks them, and only an
 // accepted set is written to skills/web-developer/library/floor/
 // guidelines.md and its JSON twin. Nothing is written by hand.
 //
@@ -54,8 +53,8 @@ function prices(model) {
   const t = JSON.parse(fs.readFileSync(path.join(here,
     'tools/lib/usage-prices.json'), 'utf8'));
   const rows = t.rows ?? t;
-  const row = (k) => (rows[`anthropic/${model}:${k}`]
-    ?? t[`anthropic/${model}:${k}`])?.micros;
+  const row = (k) => (rows[`google/${model}:${k}`]
+    ?? t[`google/${model}:${k}`])?.micros;
   if (typeof row('in') !== 'number' || typeof row('out') !== 'number') {
     throw new Error(`no price for ${model} in tools/lib/usage-prices.json`);
   }
@@ -69,20 +68,20 @@ async function main() {
   const receipt = path.resolve(o.receipt
     ?? path.join(here, 'lab/w-floor-guide/rehearsal.json'));
   const m = await import('../packages/marketing/src/marketing/index.ts');
-  const writerModel = m.MARKETING_FLOOR_WRITER_MODEL;
-  const checkerModel = m.MARKETING_FLOOR_CHECKER_MODEL;
+  const writerModel = m.marketingFloorWriterModel(root);
+  const checkerModel = 'claude-sonnet-5-5';
   if (o.rehearse) return rehearse(m, { root, receipt, writerModel,
     checkerModel, job });
-  const study = m.marketingReadFloorStudy(root);
-  const wp = prices(writerModel);
   const seats = o.members
     ? (await import(path.resolve(o.members))).floorSeats(job)
     : (await import('../packages/runner/src/floor-seats.ts'))
-      .marketingFloorSeats(job, { root: here,
-        writerCallUsd: writerCallUsd(m, study, wp),
-        checkerCallUsd: Math.max(...m.marketingFloorCheckerCeilings(study)) });
+      .marketingFloorSeats(job, { root: here, checkerCallUsd: Math.max(
+        ...m.marketingFloorCheckerCeilings(m.marketingReadFloorStudy(root))) });
   const pre = m.marketingFloorPreflight({ root, job, ...seats,
-    prices: wp, cap: await jobFacts(job), live: !o.members,
+    prices: prices(writerModel), cap: await jobFacts(job),
+    live: !o.members, relay: o.members ? 'https://trial.invalid'
+      : process.env.MARKETING_GEMINI_RELAY
+        ?? 'https://mf-gemini-relay.mubinflow.workers.dev',
     partsDir: path.resolve(o['parts-dir']
       ?? path.join(here, 'lab/w-floor-guide/parts')) });
   console.log(`worst case USD ${pre.worstUsd.toFixed(2)} in all (writer `
@@ -97,15 +96,6 @@ async function main() {
   await live(m, { root, job, seats, o });
 }
 
-/** What one writer call may cost at most: its question and its answer
- * limit, at the writer's prices (a call is held to this). */
-function writerCallUsd(m, study, p) {
-  const cost = (c) => c.inTokens * p.inUsdPerToken
-    + c.limit * p.outUsdPerToken;
-  return Math.ceil(Math.max(0.25, ...m.marketingFloorPlan(study).map(cost))
-    * 100) / 100;
-}
-
 function refuse(list) {
   for (const b of list) console.log(`REFUSED ${b}`);
   process.exitCode = 1;
@@ -113,7 +103,7 @@ function refuse(list) {
 
 async function rehearse(m, c) {
   const pre = m.marketingFloorPreflight({ root: c.root, job: c.job,
-    writer: { id: 'w', vendor: 'anthropic', model: c.writerModel },
+    writer: { id: 'w', vendor: 'google', model: c.writerModel },
     checker: { id: 'c', vendor: 'anthropic', model: c.checkerModel },
     prices: prices(c.writerModel), cap: null, live: false });
   if (pre.problems.length > 0) return refuse(pre.problems);

@@ -20,7 +20,9 @@ import {
   floorGeneralPrompt, floorHasArabic, floorPromptKey, floorSectorsPrompt,
   readFloorGeneralPart,
 } from "./floor-guide-prompts";
-import { marketingFloorSeatsRefusal } from "./floor-guide-seats";
+import {
+  marketingFloorSeatsRefusal, marketingFloorWriterModel,
+} from "./floor-guide-seats";
 import {
   marketingReadFloorStudy, MARKETING_FLOOR_DIR,
   type MarketingFloorStudy,
@@ -42,7 +44,8 @@ export type FloorPreflightIn = {
   /** The job's cap and what it has spent; null when it has no cap. */
   cap: { capUsd: number; spentUsd: number } | null;
   partsDir?: string; outDir?: string;
-  live: boolean;
+  /** The relay's address; a live run needs one, https. */
+  relay?: string | undefined; live: boolean;
 };
 export type FloorPreflight = { problems: string[]; worstUsd: number;
   /** The checker's own ceiling, on Claude, apart from the cap. */
@@ -52,12 +55,11 @@ export type FloorPreflight = { problems: string[]; worstUsd: number;
 /** What the plan is, with the batches built from the general part when
  * that part is already kept (a resumed run), and the keys already kept. */
 export function floorResumedPlan(s: MarketingFloorStudy,
-  partsDir: string | undefined, model: string):
-  { plan: FloorCall[]; saved: Set<string> } {
+  partsDir: string | undefined): { plan: FloorCall[]; saved: Set<string> } {
   const plan = floorPlan(s);
   const saved = new Set<string>();
   const store = partsDir === undefined ? undefined
-    : floorPartsDir(partsDir, model);
+    : floorPartsDir(partsDir);
   const got = store?.get(floorPromptKey(floorGeneralPrompt(s)));
   if (got === undefined) return { plan, saved };
   try {
@@ -90,15 +92,17 @@ export function marketingFloorPreflight(i: FloorPreflightIn):
   try {
     study = marketingReadFloorStudy(i.root, i.floorDir ?? MARKETING_FLOOR_DIR);
   } catch (e) { problems.push(String((e as Error).message)); }
-  const bad = marketingFloorSeatsRefusal(i.writer, i.checker);
-  if (bad !== null) problems.push(`seats: ${bad}`);
+  try {
+    const bad = marketingFloorSeatsRefusal(i.writer, i.checker,
+      marketingFloorWriterModel(i.root));
+    if (bad !== null) problems.push(`seats: ${bad}`);
+  } catch (e) { problems.push(`seats: ${String((e as Error).message)}`); }
   if (!JOB.test(i.job)) problems.push(`job ${i.job} is not a job number`);
   if (study === null) {
     return { problems, worstUsd: 0, checkerCeilingUsd: 0, inputsHash: "",
       plan: [], study };
   }
-  const { plan, saved } = floorResumedPlan(study, i.partsDir,
-    i.writer.model);
+  const { plan, saved } = floorResumedPlan(study, i.partsDir);
   problems.push(...floorTimeoutProblems(plan));
   for (const c of plan) {
     if (floorHasArabic(c.prompt)) problems.push(`${c.name}: Arabic script `
@@ -125,7 +129,7 @@ export function marketingFloorPreflight(i: FloorPreflightIn):
 }
 
 /** What only a live run needs: a cap that covers the worst case of all
- * that is left to do. */
+ * that is left to do, and a relay. */
 function liveProblems(i: FloorPreflightIn, worstUsd: number): string[] {
   const out: string[] = [];
   if (i.cap === null) out.push("the job has no cap (order-file/cap.json)");
@@ -137,6 +141,9 @@ function liveProblems(i: FloorPreflightIn, worstUsd: number): string[] {
       + `failure budget of `
       + `${MARKETING_FLOOR_LIMITS.failureBudget} spent on the dearest `
       + "call again)");
+  }
+  if (!/^https:\/\/[^/\s]+/.test(i.relay ?? "")) {
+    out.push("no relay address (https) is set for the Gemini calls");
   }
   return out;
 }

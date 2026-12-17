@@ -1,21 +1,24 @@
-// The two seats of the floor-guidelines step (LEDGER 4mj, 4mu): the
-// creative director's seat on Claude Sonnet 5.5 and the web developer's
-// on Claude Opus 5.5, each an agent that reads its packs and each
-// metered by the usage gateway under `job`. No Gemini sits here. The
-// checker may read the whole study, so its limits are wider than a
-// council seat's.
+// The two seats of the floor-guidelines step (LEDGER 4mj, 4ly): the
+// creative director's seat on Gemini 4 Carbon through the owner's relay
+// (metered by the usage gateway under `job`), and the web developer on
+// Claude Sonnet, an agent that reads its packs. The checker may read
+// the whole study, so its limits are wider than a council seat's.
 import { randomUUID } from "node:crypto";
 import { gatedCommand, withUsage } from "../../../tools/lib/usage.mjs";
 import type { MarketingCouncilMember } from "@payroll/marketing/marketing";
 import {
-  MARKETING_FLOOR_CHECKER_MODEL, MARKETING_FLOOR_WRITER_MODEL,
-  marketingFloorSeatsRefusal, marketingTestClock,
+  marketingFloorSeatsRefusal,
+  marketingFloorWriterModel, marketingTestClock,
 } from "@payroll/marketing/marketing";
+import { marketingGeminiCouncilMember } from
+  "../../media-gen/src/council-member";
+import { fetchHttp } from "../../media-gen/src/http";
 import { marketingClaudeCouncilMember } from "./council-member";
+import { MARKETING_COUNCIL_RELAY_ENV } from "./council-members";
 
-export type MarketingFloorSeatsConfig = { root: string;
-  /** What one call of the writer may spend, USD. */
-  writerCallUsd: number;
+const DEFAULT_RELAY = "https://mf-gemini-relay.mubinflow.workers.dev";
+
+export type MarketingFloorSeatsConfig = { root: string; relay?: string;
   /** What one call of the checker may spend, USD. */
   checkerCallUsd: number };
 
@@ -39,25 +42,23 @@ export function marketingMeteredSeat(inner: MarketingCouncilMember,
 }
 
 /** The writer and the checker of the step. Throws when the pair is not
- * allowed (a Gemini seat, the same model, a checker that is not Opus,
- * a cheap model). */
+ * allowed (same family, a cheap model, not the creative director's). */
 export function marketingFloorSeats(job: string, c: MarketingFloorSeatsConfig):
   { writer: MarketingCouncilMember; checker: MarketingCouncilMember } {
-  const seat = (id: string, agent: "creative-director" | "web-developer",
-    model: string, usd: number) => marketingClaudeCouncilMember({ id,
-    agent, model, root: c.root, client: "mubinflow-floor",
-    clock: marketingTestClock().port, ids: () => randomUUID(),
-    maxTurns: 60, maxCostUsd: usd, maxSeconds: 900 });
-  const writer = seat("claude-creative-director", "creative-director",
-    MARKETING_FLOOR_WRITER_MODEL, c.writerCallUsd);
-  const checker = seat("claude-web-developer", "web-developer",
-    MARKETING_FLOOR_CHECKER_MODEL, c.checkerCallUsd);
-  const bad = marketingFloorSeatsRefusal(writer, checker);
+  const writer = marketingGeminiCouncilMember({
+    id: "creative-director", http: fetchHttp, job,
+    relay: c.relay ?? process.env[MARKETING_COUNCIL_RELAY_ENV]
+      ?? DEFAULT_RELAY });
+  const checker = marketingClaudeCouncilMember({ id: "claude-web-developer",
+    agent: "web-developer", model: "claude-sonnet-5-5", root: c.root,
+    client: "mubinflow-floor", clock: marketingTestClock().port,
+    ids: () => randomUUID(), maxTurns: 60,
+    maxCostUsd: c.checkerCallUsd,
+    maxSeconds: 900 });
+  const bad = marketingFloorSeatsRefusal(writer, checker,
+    marketingFloorWriterModel(c.root));
   if (bad !== null) throw new Error(`floor seats: ${bad}`);
-  return { writer: marketingMeteredSeat(writer, { job,
-    step: "floor-write", role: "creative-director",
-    estimateUsd: c.writerCallUsd }),
-  checker: marketingMeteredSeat(checker, { job,
+  return { writer, checker: marketingMeteredSeat(checker, { job,
     step: "floor-check", role: "web-developer",
     estimateUsd: c.checkerCallUsd }) };
 }

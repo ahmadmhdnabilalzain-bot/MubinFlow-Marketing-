@@ -2,7 +2,7 @@
 // rehearsal, the receipt, every input check, the cap against the worst
 // case, and the guard on how long an answer may be.
 import {
-  existsSync, mkdtempSync, writeFileSync,
+  existsSync, mkdtempSync, readFileSync, writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -20,15 +20,12 @@ import {
   floorNoArabic, floorPromptKey,
 } from "../../src/marketing/services/floor-guide-prompts";
 import {
-  floorPartsDir,
-} from "../../src/marketing/services/floor-guide-parts";
-import {
-  CHECKER_MODEL, edit, FLOOR, floorRoot, studyOf, WRITER_MODEL,
+  edit, FLOOR, floorRoot, studyOf, WRITER_MODEL,
 } from "./floor-guide-kit";
 
 const PRICES = { inUsdPerToken: 3e-6, outUsdPerToken: 15e-6 };
-const seats = { writer: { id: "w", vendor: "anthropic", model: WRITER_MODEL },
-  checker: { id: "c", vendor: "anthropic", model: CHECKER_MODEL } };
+const seats = { writer: { id: "w", vendor: "google", model: WRITER_MODEL },
+  checker: { id: "c", vendor: "anthropic", model: "claude-sonnet-5-5" } };
 const pre = (root: string, o: object = {}) => marketingFloorPreflight({
   root, job: "INT-floor-test", ...seats, prices: PRICES, cap: null,
   live: false, ...o });
@@ -38,7 +35,7 @@ describe("the rehearsal", () => {
     async () => {
       const root = floorRoot();
       const r = await marketingFloorRehearse({ root,
-        writerModel: WRITER_MODEL, checkerModel: CHECKER_MODEL });
+        writerModel: WRITER_MODEL, checkerModel: "claude-sonnet-5-5" });
       expect(r.problems).toEqual([]);
       expect(r.ok).toBe(true);
       expect(r.steps).toHaveLength(8);
@@ -48,8 +45,8 @@ describe("the rehearsal", () => {
     });
   it("refuses to rehearse with a seat the run would refuse", async () => {
     await expect(marketingFloorRehearse({ root: floorRoot(),
-      writerModel: "gemini-9-other", checkerModel: CHECKER_MODEL }))
-      .rejects.toThrow(/no Gemini/);
+      writerModel: "gemini-9-other", checkerModel: "claude-sonnet-5-5" }))
+      .rejects.toThrow(/creative director/);
   });
 });
 
@@ -97,24 +94,19 @@ describe("every input check, up front", () => {
   });
   it("refuses wrong seats and a job that is no job number", () => {
     const p = pre(floorRoot(), { job: "my job", checker: { ...seats.checker,
-      model: WRITER_MODEL } });
-    expect(p.problems.join("\n")).toMatch(/different models/);
+      vendor: "google" } });
+    expect(p.problems.join("\n")).toMatch(/other model family/);
     expect(p.problems.join("\n")).toMatch(/not a job number/);
   });
-  it("needs, for a live run, a cap", () => {
+  it("needs, for a live run, a cap and a relay", () => {
     const p = pre(floorRoot(), { live: true });
     expect(p.problems.join("\n")).toMatch(/no cap/);
-  });
-  it("keeps parts per writer model, never reusing another's", () => {
-    const dir = mkdtempSync(path.join(tmpdir(), "parts-"));
-    floorPartsDir(dir, "claude-sonnet-5-5").put("k", "mine");
-    expect(floorPartsDir(dir, "claude-sonnet-5-5").get("k")).toBe("mine");
-    expect(floorPartsDir(dir, "gemini-4-neon").get("k")).toBeUndefined();
+    expect(p.problems.join("\n")).toMatch(/no relay address/);
   });
   it("refuses a cap below the worst case, counting what is spent", () => {
     const root = floorRoot();
     const worst = pre(root).worstUsd;
-    const live = { live: true };
+    const live = { live: true, relay: "https://relay.example.test" };
     const low = pre(root, { ...live, cap: { capUsd: worst - 0.5,
       spentUsd: 0 } });
     expect(low.problems.join()).toMatch(/does not cover the worst case/);
@@ -182,7 +174,7 @@ describe("the worst case and the time of an answer", () => {
       0), 8);
   });
   it("holds a checker call to 1.5 times the measured cost of its text", () => {
-    const rate = 2 * 0.8553 / 161_588;
+    const rate = 0.8553 / 161_588;
     expect(marketingFloorCheckerCallUsd(200_000)).toBeCloseTo(1.5 * rate
       * 200_000, 1);
     expect(marketingFloorCheckerCallUsd(10)).toBe(0.1);
@@ -196,10 +188,10 @@ describe("the worst case and the time of an answer", () => {
     expect(floorWorstCaseUsd(plan, PRICES, kept))
       .toBeLessThan(floorWorstCaseUsd(plan, PRICES));
   });
-  it("limits an answer to what ends before a call's time ends", () => {
+  it("limits an answer to what ends before the relay gives up", () => {
     const L = MARKETING_FLOOR_LIMITS;
     expect(marketingFloorMaxOut() / L.tokensPerSecond * 1000)
-      .toBeLessThanOrEqual(L.callMs - L.marginMs);
+      .toBeLessThanOrEqual(L.relayMs - L.marginMs);
   });
   it("refuses a plan with a call whose answer is expected too long", () => {
     const plan = floorPlan(studyOf(floorRoot()));
@@ -213,5 +205,7 @@ describe("the worst case and the time of an answer", () => {
     for (const c of plan) {
       expect(c.expectOut).toBeLessThanOrEqual(marketingFloorMaxOut());
     }
+    expect(readFileSync(path.resolve(__dirname,
+      "../../../../org/gemini-limits.json"), "utf8")).toContain("maxOutput");
   });
 });
