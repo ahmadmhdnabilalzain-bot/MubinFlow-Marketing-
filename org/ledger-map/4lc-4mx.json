@@ -586,5 +586,12 @@
     "grade": "missing",
     "evidence": [],
     "fix": "being built by worker w-visual-evidence"
+  },
+  {
+    "id": "4nw",
+    "class": "fact",
+    "grade": "n/a",
+    "evidence": [],
+    "why": "owner: a one-off approval to delete one branch; rule is 4mg"
   }
 ]
