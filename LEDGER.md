@@ -7020,3 +7020,19 @@ The owner's words are in
   actual cost of each service". Meaning: package and job prices, and
   whether any small entry package exists, wait for the measured cost
   of each service; nothing is priced against the rivals' offers now.
+
+- **4ns** (2026-12-17) Owner, on our sample digital card page:
+  "extremely cheap design. are you checking the references i am
+  sharing?", "i seriously feel like you dont actually check", and
+  "visuals are far more important than text". Finding: the brand,
+  social and SEO rival studies read the rivals' pages as text
+  (prices, features) and captured none of their visuals, so the
+  "beat" scores said nothing about how our work looks. Meaning:
+  every rival or reference study captures the rival's actual
+  visuals (screenshots of the product pages and of the delivered
+  work they show, phone and desktop) before anything is scored;
+  visual quality is scored first and weighs most; no unit may claim
+  to match or beat a rival on design without a side-by-side picture
+  of ours against theirs, reviewed by the lead by eye. Text facts
+  (prices, features) are secondary. A rival that blocks capture is
+  marked "not seen", never scored as beaten.
