@@ -1461,13 +1461,27 @@
  {
   "id": "4ng",
   "grade": "missing",
-  "unit": "w-floor-horizonx",
+  "unit": "w-effects-beat",
   "plan": [
    "horizonx.so is in MARKETING_FLOOR_SITES with no sector, has a",
    "study, and a test fails if it is dropped (4ng)."
   ],
   "files": [
    "packages/contract/src/marketing-floor.ts"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-17"
+ },
+ {
+  "id": "4nh",
+  "grade": "missing",
+  "unit": "w-effects-beat",
+  "plan": [
+   "Rivals list in code; each effect judged above every rival's",
+   "nearest piece, a test fails otherwise (4nh)."
+  ],
+  "files": [
+   "org/design-rivals.json"
   ],
   "due": "2026-12-19",
   "added": "2026-12-17"

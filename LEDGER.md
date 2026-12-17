@@ -6862,3 +6862,17 @@ The owner's words are in
   live shader objects and film thumbnails, soft pill controls. Its
   effects are built by us, never copied or re-skinned (4mt), and no
   kit of theirs is bought without the owner.
+  Owner, then: "of course i dont wanna subscribe. but if they can do
+  such stuff, we have to beat them". No subscription. We build our own
+  library of live effects (shaders, 3D galleries, glass, film) that
+  the web developer uses, and each is judged against HorizonX's and
+  must score above it.
+
+- **4nh** (2026-12-17) Owner: "i dont wanna find a single website
+  design provider better than us". The aim is the best website design
+  provider there is, not one of the good ones. The lead's reading: a
+  list of rival providers (studios, template and effect libraries,
+  agencies; HorizonX first) is kept in code; each of our live effects
+  and each concept is judged beside the rivals' best work by the floor
+  judge, and must score above every one of them before it reaches a
+  client. Where a rival wins, that is a gap with a unit to close it.
