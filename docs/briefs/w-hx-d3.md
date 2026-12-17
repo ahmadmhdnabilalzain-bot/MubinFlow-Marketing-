@@ -33,14 +33,14 @@ any new tool or export that makes or judges with a model must call
 
 Goal: share HorizonX study part d (editors and tools pages, see
 `docs/briefs/w-hx-study.md`, read it all) with w-hx-d, which runs
-index i % 3 == 0. You take i % 3 == 3 of the sorted list
+index i % 3 == 0. You take i % 3 == 1 of the sorted list
 `lab/w-hx-d/urls.txt` on branch `claude/w-hx-d` (commit 27d4b111).
 
 Do:
 1. `git fetch origin claude/w-hx-d` and copy `lab/w-hx-d/` scripts
    and urls.txt into your branch (scripts only, no rows of d).
 2. `pnpm install --frozen-lockfile`; run
-   `cd lab/w-hx-d && node harvest.mjs urls.txt --conc 4 --mod 3/3
+   `cd lab/w-hx-d && node harvest.mjs urls.txt --conc 4 --mod 3/1
    --out ../w-hx-d3` (fix the playwright createRequire path if
    needed). It skips done URLs and backs off on 429; never get round a
    bot check or refusal: record it.
