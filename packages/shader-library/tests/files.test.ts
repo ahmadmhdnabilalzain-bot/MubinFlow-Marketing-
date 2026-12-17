@@ -16,7 +16,7 @@ describe("shipped files", () => {
   it("keeps catalogue.json in step with the library", () => {
     const j = JSON.parse(readFileSync(
       path.join(pkg, "catalogue.json"), "utf8")) as {
-      count: number; items: { id: string; loopSha256: string | null }[] };
+      count: number; items: { id: string }[] };
     expect(j.count).toBe(MARKETING_SHADERS.length);
     expect(j.items.map((i) => i.id)).toEqual(
       marketingShaderCatalogue().map((r) => r.id));
