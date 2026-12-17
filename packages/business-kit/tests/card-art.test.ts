@@ -19,12 +19,12 @@ const ok = (h: string, l = "en") => cardPageCheck("x", h, l, []).ok;
 describe("name set in the kit's face", () => {
   it("draws outlines, no font file, and names the text for readers", () => {
     const h = page();
-    expect(h).toMatch(/<h1 class="dn" aria-label="Sara Example"><svg/);
+    expect(h).toMatch(/<h1 class="dn" aria-label="Mariam Al Hosani"><svg/);
     expect(h.match(/<h1[\s\S]*?<\/h1>/)![0]).toContain("<path fill=");
   });
   it("shapes Arabic and breaks long names between words", () => {
-    const a = drawn("noto-sans-arabic-bold", "سارة المثال", 44, 330);
-    expect(a).toContain('aria-label="سارة المثال"');
+    const a = drawn("noto-sans-arabic-bold", "مريم الحوسني", 44, 330);
+    expect(a).toContain('aria-label="مريم الحوسني"');
     const lines = breakLines("inter-bold", "Dr Layla Example Al Mansoori " +
       "Hassan", 44, 330);
     expect(lines.length).toBeGreaterThan(1);
@@ -34,25 +34,25 @@ describe("name set in the kit's face", () => {
   });
   it("fails when the name is plain text, not the kit's face", () => {
     const bad = page().replace(/<h1 class="dn"[^>]*>[\s\S]*?<\/h1>/,
-      "<h1>Sara Example</h1>");
+      "<h1>Mariam Al Hosani</h1>");
     expect(ok(bad)).toBe(false);
   });
 });
 
 describe("kit faces embedded, nothing fetched", () => {
-  it("embeds Inter for English and Noto Arabic plus Inter for Arabic", () => {
+  it("embeds the Latin face, plus the Arabic one on Arabic pages", () => {
     const e = page(), a = page(identity, sheet, "ar");
     expect(e.match(/@font-face/g)).toHaveLength(1);
-    expect(e).toContain('font-family:"Inter latin"');
-    expect(e).toContain("src:url(data:font/otf;base64,");
+    expect(e).toContain('font-family:"Kit Latin";font-weight:100 900');
+    expect(e).toContain("src:url(data:font/woff2;base64,");
     expect(a.match(/@font-face/g)).toHaveLength(2);
-    expect(a).toContain('"Noto Sans Arabic arabic","Inter latin",sans-serif');
+    expect(a).toContain('"Kit Arabic","Kit Latin",sans-serif');
     expect(e).toContain("SIL Open Font License 1.1");
   });
   it("fails on a fetched font and on missing faces", () => {
     const h = page();
-    expect(ok(h.replace("url(data:font/otf;base64,",
-      "url(https://x.test/f.otf#"))).toBe(false);
+    expect(ok(h.replace("url(data:font/woff2;base64,",
+      "url(https://x.test/f.woff2#"))).toBe(false);
     expect(ok(h.replace(/@font-face\{font-family:/, "@x{font-family:")))
       .toBe(false);
   });
@@ -122,9 +122,9 @@ describe("content beyond a contact list", () => {
     expect(ok(w)).toBe(true);
   });
   it("sets the hero start-aligned or centred by sector", () => {
-    expect(page()).toContain('<main class="sta">');
-    expect(page(clinicIdentity, clinicSheet)).toContain('<main class="cen">');
-    expect(page(cafeIdentity, cafeSheet)).toContain('<main class="cen">');
+    expect(page()).toContain('<main class="sta cl">');
+    expect(page(clinicIdentity, clinicSheet)).toContain('<main class="cen');
+    expect(page(cafeIdentity, cafeSheet)).toContain('<main class="cen');
   });
   it("keeps the Arabic page mirrored and ordered with the new parts", () => {
     const a = page(identity, sheet, "ar");

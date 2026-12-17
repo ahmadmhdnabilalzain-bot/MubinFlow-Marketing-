@@ -32,27 +32,32 @@ function contrastBad(name: string, html: string): string[] {
 /** Icon actions, portrait or monogram, motion and sticky save. */
 function designBad(name: string, html: string): string[] {
   const bad: string[] = [];
-  const acts = /<nav class="acts[^>]*>([\s\S]*?)<\/nav>/.exec(html)?.[1] ?? "";
-  const links = acts.match(/<a [\s\S]*?<\/a>/g) ?? [];
-  if (links.length < 2) bad.push(`${name}: fewer than two icon actions`);
+  const rows = /<ul class="rows">([\s\S]*?)<\/ul>/.exec(html)?.[1] ?? "";
+  const links = rows.match(/<a [\s\S]*?<\/a>/g) ?? [];
+  if (links.length < 2) bad.push(`${name}: fewer than two contact links`);
   for (const l of links) {
-    if (!/<svg/.test(l)) bad.push(`${name}: an action has no icon`);
-    if (!/<\/span>[^<]+<\/a>/.test(l)) bad.push(`${name}: an action ` +
-      "has no words");
+    if (!/<span class="ico"><svg/.test(l)) bad.push(`${name}: a contact ` +
+      "link has no icon");
+    if (!/<small>[^<]+<\/small>/.test(l)) bad.push(`${name}: a contact ` +
+      "link has no words");
   }
+  if (/<nav class="acts/.test(html)) bad.push(`${name}: an icon row that ` +
+    "repeats the contact list");
+  const shown = rows.match(/<bdi dir="ltr">[^<]*<\/bdi>/g) ?? [];
+  if (new Set(shown).size !== shown.length) bad.push(`${name}: a ` +
+    "detail shown twice");
   if (!/<a class="feat[^"]*"[^>]*href="[^"]+"><span class="ico"><svg/
     .test(html)) bad.push(`${name}: no featured action`);
   if (!/<h1 class="dn" aria-label="[^"]+"><svg[^>]*><path fill=/
     .test(html)) bad.push(`${name}: name not set in the kit's face`);
-  if (!/<header class="cover">(<svg class="art"|<img )/.test(html)) {
+  if (!/<(svg class="art"|img (class="big" )?src=)/.test(html)) {
     bad.push(`${name}: no cover art or picture`);
   }
   if (!/<svg class="cut"/.test(html)) bad.push(`${name}: no cover cut`);
-  if (!/class="ph( mono)?"/.test(html)) bad.push(`${name}: no portrait ` +
-    "or monogram");
-  if (/<img class="ph"/.test(html) === /class="ph mono"/.test(html)) {
-    bad.push(`${name}: portrait and monogram together, or neither`);
-  }
+  const person = (html.match(/class="ph( mono)?"/g) ?? []).length +
+    (html.match(/<img class="big"/g) ?? []).length;
+  if (person !== 1) bad.push(`${name}: not exactly one portrait, large ` +
+    "portrait or monogram");
   if (!/prefers-reduced-motion:reduce/.test(html)) {
     bad.push(`${name}: motion ignores reduced motion`);
   }
@@ -64,8 +69,16 @@ function designBad(name: string, html: string): string[] {
     if (!m[1]!.startsWith("data:font/")) bad.push(`${name}: a font that ` +
       "is fetched, not embedded");
   }
-  if (!/@font-face\{font-family:"[^"]+"/.test(html)) {
-    bad.push(`${name}: the kit's faces are not embedded`);
+  if (!/@font-face\{font-family:"Kit Latin";font-weight:100 900/
+    .test(html)) bad.push(`${name}: the kit's faces are not embedded`);
+  if (/body\{[^}]*font-weight:[6-9]00/.test(html)) {
+    bad.push(`${name}: all text bold, no regular weight`);
+  }
+  if (!/<main class="(sta|cen) (pl|cl)">/.test(html)) {
+    bad.push(`${name}: no layout`);
+  }
+  if (!/<header class="(cover|hero)">/.test(html)) {
+    bad.push(`${name}: no header`);
   }
   if (!/<div class="bar"><a class="save" href="data:text\/vcard/
     .test(html)) bad.push(`${name}: no sticky save-contact bar`);

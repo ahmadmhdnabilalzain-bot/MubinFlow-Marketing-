@@ -1,6 +1,6 @@
-# Rival pictures are never committed (LEDGER 4mg); compose.py fetches them.
 rivals/
 side-by-side/blinq-*.png
 side-by-side/hihello-*.png
 side-by-side/popl-*.png
 side-by-side/nine-refs-*.png
+side-by-side/full-*.png

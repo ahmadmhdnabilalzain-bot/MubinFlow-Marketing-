@@ -61,7 +61,7 @@ describe("card page design and Arabic order", () => {
   });
   it("sets numbers, emails and links left to right in Arabic", () => {
     expect(pa).toContain('<bdi dir="ltr">+971 50 111 1111</bdi>');
-    expect(pa).toContain('<bdi dir="ltr">sara@kuthban.example</bdi>');
+    expect(pa).toContain('<bdi dir="ltr">mariam@kuthban.example</bdi>');
   });
   it("uses the Arabic comma between Arabic title and name", () => {
     expect(pa).toContain("، ");

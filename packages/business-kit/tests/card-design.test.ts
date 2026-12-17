@@ -19,7 +19,7 @@ const ok = (h: string, l = "en") => cardPageCheck("x", h, l, []).ok;
 describe("portrait and its fallback", () => {
   it("draws a monogram, not an image, when there is no photo", () => {
     expect(html).toContain('<div class="ph mono" role="img"');
-    expect(html).toContain(">SE</div>");
+    expect(html).toContain(">MH</div>");
     expect(html).not.toContain("<img");
   });
   it("shows the photo, and no monogram, when the sheet has one", () => {
@@ -30,10 +30,10 @@ describe("portrait and its fallback", () => {
     expect(ok(h)).toBe(true);
   });
   it("takes initials from Latin and from Arabic names", () => {
-    expect(initials("Sara Example")).toBe("SE");
+    expect(initials("Mariam Al Hosani")).toBe("MH");
     expect(initials("Cher")).toBe("C");
-    expect(initials("سارة المثال")).toBe("س\u200Cم");   // article dropped
-    expect(pa).toContain("س\u200Cم</div>");
+    expect(initials("مريم الحوسني")).toBe("م\u200Cح");   // article dropped
+    expect(pa).toContain("م\u200Cح</div>");
   });
   it("fails when the portrait slot is gone, or both are drawn", () => {
     expect(ok(html.replace('class="ph mono"', 'class="x"'))).toBe(false);
@@ -43,20 +43,28 @@ describe("portrait and its fallback", () => {
   });
 });
 
-describe("icon actions", () => {
-  const acts = /<nav class="acts[^>]*>([\s\S]*?)<\/nav>/.exec(html)![1]!;
-  const links = acts.match(/<a [\s\S]*?<\/a>/g)!;
-  it("has call, email, WhatsApp, website and map, each icon and word", () => {
+describe("contact rows: one list, nothing said twice", () => {
+  const list = /<ul class="rows">([\s\S]*?)<\/ul>/.exec(html)![1]!;
+  const links = list.match(/<li><a [\s\S]*?<\/a><\/li>/g)!;
+  it("has call, WhatsApp, email, website and map as links, with icons", () => {
     expect(links).toHaveLength(5);
     for (const l of links) {
-      expect(l).toMatch(/<svg[^>]*aria-hidden="true"/);
-      expect(l).toMatch(/<\/span>[A-Za-z]+<\/a>/);
+      expect(l).toMatch(/<span class="ico"><svg[^>]*aria-hidden="true"/);
+      expect(l).toMatch(/<small>[A-Za-z ]+<\/small>/);
     }
-    expect(acts).toContain('href="tel:+971501111111"');
-    expect(acts).toContain('href="https://wa.me/971500000000"');
-    expect(acts).toContain('href="https://kuthban.example"');
-    expect(acts).toContain("google.com/maps/search/?api=1&amp;query=" +
+    expect(list).toContain('href="tel:+971501111111"');
+    expect(list).toContain('href="https://wa.me/971500000000"');
+    expect(list).toContain('href="mailto:mariam@kuthban.example"');
+    expect(list).toContain('href="https://kuthban.example"');
+    expect(list).toContain("google.com/maps/search/?api=1&amp;query=" +
       "Office%201");
+  });
+  it("has no icon row repeating the list, and shows each value once", () => {
+    expect(html).not.toContain('class="acts');
+    const shown = list.match(/<bdi dir="ltr">[^<]*<\/bdi>/g)!;
+    expect(new Set(shown).size).toBe(shown.length);
+    expect(html.split('<bdi dir="ltr">+971 50 111 1111</bdi>')).toHaveLength(2);
+    expect(html.match(/mariam@kuthban\.example</g)).toHaveLength(1);
   });
   it("uses no icon font and no outside image", () => {
     expect(html).not.toMatch(/icomoon|fontawesome/i);
@@ -74,19 +82,24 @@ describe("icon actions", () => {
     expect(html).toContain('aria-label="Instagram"');
     expect(mapUri("A & B, Dubai")).toContain("A%20%26%20B%2C%20Dubai");
   });
-  it("leaves out actions the sheet cannot back", () => {
+  it("leaves out rows the sheet cannot back", () => {
     const raw = { ...rawSheet, whatsapp: undefined, web: undefined,
       social: [] };
     const v = viewOf(parseSheet(raw), "en");
     const h = cardPage(identity, v, v, undefined, 0);
     expect(h).not.toContain("wa.me");
-    expect(h).not.toContain('class="soc"');
+    expect(h).not.toContain('class="soc');
     expect(ok(h)).toBe(true);
   });
-  it("fails when an action loses its icon or its words", () => {
-    expect(ok(html.replace(/<span><svg[\s\S]*?<\/svg><\/span>Phone/,
-      "<span></span>Phone"))).toBe(false);
-    expect(ok(html.replace("</span>Email</a>", "</span></a>"))).toBe(false);
+  it("fails on a lost icon or words, a repeat row, a shown-twice value", () => {
+    expect(ok(html.replace(/<li><a ([^>]*)><span class="ico"><svg/,
+      '<li><a $1><span class="ico"><i'))).toBe(false);
+    expect(ok(html.replace("<small>Email</small>", ""))).toBe(false);
+    expect(ok(html.replace('<div class="card',
+      '<nav class="acts"></nav><div class="card'))).toBe(false);
+    const dup = html.replace("<li>", "<li><b><bdi dir=\"ltr\">" +
+      "+971 50 111 1111</bdi></b></li><li>");
+    expect(ok(dup)).toBe(false);
     expect(ok(html.replace('<details class="share">', "<details>")))
       .toBe(false);
     expect(ok(html.replace('<div class="bar"><a class="save"',
@@ -97,8 +110,8 @@ describe("icon actions", () => {
 describe("Arabic mirror", () => {
   it("is right to left, with Arabic words on every control", () => {
     expect(pa).toContain('<html lang="ar" dir="rtl">');
-    for (const w of ["حفظ جهة الاتصال", "الهاتف", "البريد", "الموقع",
-      "الخريطة", "واتساب", "مشاركة", "امسح للحفظ"]) {
+    for (const w of ["حفظ جهة الاتصال", "الهاتف", "البريد الإلكتروني",
+      "الموقع الإلكتروني", "العنوان", "واتساب", "مشاركة", "امسح للحفظ"]) {
       expect(pa).toContain(w);
     }
     expect(pa).not.toContain(">Save contact<");
@@ -115,7 +128,7 @@ describe("Arabic mirror", () => {
     expect(pa).toContain('<bdi dir="ltr">https://kuthban.example</bdi>');
     expect(pa).toContain("مكتب 1، برج المثال، دبي");
   });
-  it("renders mirrored in Chromium: call sits at the right", async () => {
+  it("renders mirrored in Chromium: icons sit at the right", async () => {
     const { createRequire } = await import("node:module");
     const { chromium } = createRequire(import.meta.url)("playwright");
     const b = await chromium.launch();
@@ -126,7 +139,7 @@ describe("Arabic mirror", () => {
       const r = await page.evaluate(() => {
         const x = (s: string) => document.querySelector(s)!
           .getBoundingClientRect();
-        return { act: x(".acts a").left, logo: x(".logo").left,
+        return { act: x(".rows .ico").left, logo: x(".logo").left,
           save: x(".save").left, share: x(".share summary").left,
           over: document.documentElement.scrollWidth > innerWidth };
       });
@@ -135,8 +148,8 @@ describe("Arabic mirror", () => {
     };
     const a = await pos(pa), e = await pos(html);
     await b.close();
-    expect(a.act).toBeGreaterThan(300);        // call: right-hand end
-    expect(e.act).toBeLessThan(40);            // call: left-hand end
+    expect(a.act).toBeGreaterThan(300);        // icon: right-hand end
+    expect(e.act).toBeLessThan(80);            // icon: left-hand end
     expect(a.logo).toBeGreaterThan(e.logo);
     expect(a.save).toBeGreaterThan(a.share);   // share swaps sides
     expect(e.save).toBeLessThan(e.share);

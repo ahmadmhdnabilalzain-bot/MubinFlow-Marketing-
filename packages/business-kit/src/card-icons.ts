@@ -69,13 +69,15 @@ export const mapUri = (address: string): string =>
   `https://www.google.com/maps/search/?api=1&query=` +
   encodeURIComponent(address);
 
-/** Up to two initials, for the portrait fallback. Arabic drops the
- * article "ال" and keeps the two letters apart (a ZWNJ between). */
+/** Two initials, first and last name, for the portrait fallback.
+ * Arabic drops the article "ال" and keeps the two letters apart (a ZWNJ
+ * between). */
 export function initials(name: string): string {
   const arabic = /[\u0600-\u06FF]/.test(name);
   const w = name.trim().split(/\s+/).filter(Boolean).map((x) =>
     arabic && x.length > 3 ? x.replace(/^ال/, "") : x);
   const pick = (x: string | undefined) => Array.from(x ?? "")[0] ?? "";
-  const two = w.length > 1 ? [pick(w[0]), pick(w[1])] : [pick(w[0])];
+  const two = w.length > 1 ? [pick(w[0]), pick(w[w.length - 1])] :
+    [pick(w[0])];
   return two.join(arabic ? "\u200C" : "").toLocaleUpperCase();
 }

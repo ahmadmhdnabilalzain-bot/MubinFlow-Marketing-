@@ -2,8 +2,7 @@
 // identity: light and dark sets are derived from its palette and each
 // text pair is pushed to at least 4.5:1 (cardPairs lists them, and the
 // page check reads them back out of the written file).
-import { contrast, fontFile, fontRecord }
-  from "@payroll/marketing-brand-kit";
+import { contrast, webFace } from "@payroll/marketing-brand-kit";
 import { BASE } from "./card-css";
 import type { Tokens } from "./design";
 
@@ -76,32 +75,31 @@ export const PAIRS: [keyof Pal, keyof Pal][] = [["tx", "bg"], ["tx", "sf"],
 const vars = (p: Pal) => (Object.keys(p) as (keyof Pal)[])
   .map((k) => `--${k}:${p[k]}`).join(";");
 
-/** The kit's own faces as data: the page needs no system font and
- * fetches nothing. Only the faces the page's language needs. */
-function faces(t: Tokens, rtl: boolean): string {
-  const ids = rtl && t.body.arabic ? [t.body.latin, t.body.arabic]
-    : [t.body.latin];
-  return ids.map((id) => {
-    const r = fontRecord(id), mime = r.file.endsWith(".otf") ? "font/otf" :
-      "font/ttf";
-    return `@font-face{font-family:"${r.family} ${r.script}";` +
-      `font-weight:${r.weight};src:url(data:${mime};base64,` +
-      `${fontFile(id).toString("base64")})}`;
-  }).join("");
+/** The kit's own families as data: variable faces (weights 100 to
+ * 900) cut to one script each, so the page needs no system font and
+ * fetches nothing. Arabic pages add the Latin face for numbers, links
+ * and mail. */
+export const FAMILY = { latin: "Kit Latin", arabic: "Kit Arabic" };
+
+function faces(rtl: boolean): string {
+  return (rtl ? ["arabic", "latin"] as const : ["latin"] as const).map(
+    (s) => {
+      const f = webFace(s);
+      return `@font-face{font-family:"${FAMILY[s]}";font-weight:100 900;` +
+        `font-display:block;src:url(data:font/woff2;base64,` +
+        `${f.bytes.toString("base64")}) format("woff2");` +
+        `unicode-range:${f.unicodeRange}}`;
+    }).join("");
 }
 
 /** The family list: Arabic page puts Arabic first, then the Latin. */
-export function familyOf(t: Tokens, rtl: boolean): string {
-  const names = [...(rtl && t.body.arabic ? [t.body.arabic] : []),
-    t.body.latin].map((id) => `"${fontRecord(id).family} ` +
-    `${fontRecord(id).script}"`);
-  return names.join(",") + ",sans-serif";
-}
+export const familyOf = (rtl: boolean): string =>
+  (rtl ? `"${FAMILY.arabic}",` : "") + `"${FAMILY.latin}",sans-serif`;
 
 /** The whole sheet: faces, light set, dark set, then the rules. */
 export const cardCss = (t: Tokens, rtl: boolean): string => {
   const p = cardPals(t);
-  return `${faces(t, rtl)}:root{${vars(p.light)};color-scheme:light dark}` +
+  return `${faces(rtl)}:root{${vars(p.light)};color-scheme:light dark}` +
     `@media (prefers-color-scheme:dark){:root{${vars(p.dark)}}}` +
-    `body{font-family:${familyOf(t, rtl)};font-weight:700}${BASE}`;
+    `body{font-family:${familyOf(rtl)}}${BASE}`;
 };

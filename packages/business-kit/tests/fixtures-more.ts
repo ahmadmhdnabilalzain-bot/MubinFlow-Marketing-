@@ -41,7 +41,7 @@ export const clinicSheet = parseSheet({
   address: { en: "Clinic 4, Example Plaza, Abu Dhabi",
     ar: "عيادة 4، مجمع المثال، أبوظبي", status: "confirmed" },
   phones: ["+971 2 000 0001"],
-  whatsapp: "+971 2 000 0001",
+  whatsapp: "+971 50 000 0003",
   email: "care@nakhla.example",
   web: "https://nakhla.example",
   social: [
@@ -53,15 +53,15 @@ export const clinicSheet = parseSheet({
   about: { en: "Care for the whole family, from the first check-up " +
       "to every follow-up.",
     ar: "رعاية لكل أفراد الأسرة، من أول فحص إلى كل متابعة." },
-  services: [{ en: "Service one", ar: "الخدمة الأولى" },
-    { en: "Service two", ar: "الخدمة الثانية" },
-    { en: "Service three", ar: "الخدمة الثالثة" }],
+  services: [{ en: "Family medicine", ar: "طب الأسرة" },
+    { en: "Child health and vaccination", ar: "صحة الطفل والتطعيمات" },
+    { en: "Women's health", ar: "صحة المرأة" }],
   people: [{
-    name: { en: "Dr Layla Example", ar: "د. ليلى المثال" },
+    name: { en: "Dr Noura Al Mansoori", ar: "د. نورة المنصوري" },
     title: { en: "Family Physician", ar: "طبيبة أسرة" },
     email: "care@nakhla.example", status: "confirmed",
   }],
-  signed: { by: "Dr Layla Example", role: "Family Physician",
+  signed: { by: "Dr Noura Al Mansoori", role: "Family Physician",
     on: "2026-12-17" },
   wordingCleared: true,
 });
@@ -145,7 +145,7 @@ export const cafeSheet = parseSheet({
   address: { en: "Unit 7, Example Souk, Sharjah",
     ar: "وحدة 7، سوق المثال، الشارقة", status: "confirmed" },
   phones: ["+971 6 000 0002"],
-  whatsapp: "+971 6 000 0002",
+  whatsapp: "+971 50 000 0004",
   email: "hello@rayhan.example",
   web: "https://rayhan.example",
   social: [
@@ -157,16 +157,16 @@ export const cafeSheet = parseSheet({
   about: { en: "Specialty coffee, warm pastries and a quiet table in " +
       "the heart of the souk.",
     ar: "قهوة مختصة ومعجنات دافئة ومقعد هادئ في قلب السوق." },
-  services: [{ en: "Service one", ar: "الخدمة الأولى" },
-    { en: "Service two", ar: "الخدمة الثانية" },
-    { en: "Service three", ar: "الخدمة الثالثة" }],
+  services: [{ en: "Specialty coffee", ar: "قهوة مختصة" },
+    { en: "Fresh pastries", ar: "معجنات طازجة" },
+    { en: "Private tables and events", ar: "طاولات وفعاليات خاصة" }],
   people: [{
-    name: { en: "Omar Example", ar: "عمر المثال" },
+    name: { en: "Khalid Al Zaabi", ar: "خالد الزعابي" },
     title: { en: "General Manager", ar: "المدير العام" },
     email: "hello@rayhan.example", status: "confirmed",
     photo: PLACEHOLDER_PORTRAIT,
   }],
-  signed: { by: "Omar Example", role: "General Manager", on: "2026-12-17" },
+  signed: { by: "Khalid Al Zaabi", role: "General Manager", on: "2026-12-17" },
 
 });
 

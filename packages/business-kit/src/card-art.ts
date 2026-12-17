@@ -59,8 +59,8 @@ const CUTS: Record<Cut, string> = {
 };
 
 /** The cut between cover and body, painted in the page colour. */
-export const cutSvg = (c: Cut): string =>
-  `<svg class="cut" viewBox="0 0 100 40" preserveAspectRatio="none" ` +
+export const cutSvg = (c: Cut, cls = "cut"): string =>
+  `<svg class="${cls}" viewBox="0 0 100 40" preserveAspectRatio="none" ` +
   `aria-hidden="true" focusable="false"><path d="${CUTS[c]}"/></svg>`;
 
 /** A work-strip tile with no picture: the mark, cropped and turned. */

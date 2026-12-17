@@ -1,0 +1,46 @@
+== PLANT no embedded faces
+FAIL  tests/card-art.test.ts > content beyond a contact list > keeps the Arabic page mirrored and ordered with the new parts
+FAIL  tests/card-art.test.ts > content beyond a contact list > lists services as chips and fills the work strip
+FAIL  tests/card-art.test.ts > cover made from the client's mark > takes a cover picture when the sheet has one, tinted
+== PLANT font fetched, not embedded
+FAIL  tests/card-art.test.ts > content beyond a contact list > keeps the Arabic page mirrored and ordered with the new parts
+FAIL  tests/card-art.test.ts > content beyond a contact list > lists services as chips and fills the work strip
+FAIL  tests/card-art.test.ts > cover made from the client's mark > takes a cover picture when the sheet has one, tinted
+== PLANT cover picture not tinted
+FAIL  tests/card-art.test.ts > cover made from the client's mark > takes a cover picture when the sheet has one, tinted
+Tests  1 failed | 59 passed (60)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+== PLANT work strip shows two pictures
+FAIL  tests/card-art.test.ts > content beyond a contact list > lists services as chips and fills the work strip
+Tests  1 failed | 59 passed (60)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+== PLANT placeholder service in a sample
+FAIL  tests/card-samples.test.ts > the samples read as real, made-up businesses > has no placeholder copy and no 'Example' in a person's name
+Tests  1 failed | 59 passed (60)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+== PLANT Example in a sample person's name
+FAIL  tests/card-samples.test.ts > the samples read as real, made-up businesses > has no placeholder copy and no 'Example' in a person's name
+Tests  1 failed | 59 passed (60)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+== PLANT all text bold again
+FAIL  tests/card-art.test.ts > content beyond a contact list > keeps the Arabic page mirrored and ordered with the new parts
+FAIL  tests/card-art.test.ts > content beyond a contact list > lists services as chips and fills the work strip
+FAIL  tests/card-art.test.ts > cover made from the client's mark > takes a cover picture when the sheet has one, tinted
+== PLANT contact value shown twice (first attempt did not change the page; redone below)
+== PLANT design step never picks portrait
+FAIL  tests/card-samples.test.ts > two layouts, chosen per client > is portrait-led for a people-first sector with a portrait
+Tests  1 failed | 59 passed (60)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+== PLANT rtl cut not mirrored
+FAIL  tests/card-samples.test.ts > rtl: the cut under the cover is mirrored > flips the cut and the band cut on Arabic pages
+FAIL  tests/card-samples.test.ts > rtl: the cut under the cover is mirrored > renders mirrored in Chromium, and fills the frame to the bottom
+Tests  2 failed | 58 passed (60)
+== PLANT page far over its weight budget
+FAIL  tests/card-samples.test.ts > page weight > stays under 400 KB in English and 550 KB in Arabic, with pictures
+Tests  1 failed | 59 passed (60)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+== PLANT contact value shown twice (the phone row repeated)
+FAIL  tests/card-art.test.ts > content beyond a contact list > keeps the Arabic page mirrored and ordered with the new parts
+FAIL  tests/card-art.test.ts > content beyond a contact list > lists services as chips and fills the work strip
+FAIL  tests/card-art.test.ts > cover made from the client's mark > takes a cover picture when the sheet has one, tinted
+FAIL  tests/card-design.test.ts > Arabic mirror > is right to left, with Arabic words on every control

@@ -23,9 +23,9 @@ describe("email signature", () => {
     expect(html).toContain("<table");
     expect(html).not.toMatch(/<style|<script/);
     expect(html).toContain('dir="rtl"');
-    expect(html).toContain("mailto:sara@kuthban.example");
+    expect(html).toContain("mailto:mariam@kuthban.example");
     expect(html).toContain("tel:+971501111111");
-    expect(signatureCheck("s", html, ["Sara Example", "سارة المثال"]).ok)
+    expect(signatureCheck("s", html, ["Mariam Al Hosani", "مريم الحوسني"]).ok)
       .toBe(true);
     expect(Buffer.byteLength(html)).toBeLessThan(10 * 1024);
   });
@@ -70,7 +70,8 @@ describe("vcard check", () => {
     expect(c.detail.join(" ")).toMatch(/4\.0/);
     expect(c.detail.join(" ")).toMatch(/no FN B/);
     expect(c.detail.join(" ")).toMatch(/no phone/);
-    expect(vcardCheck("v", vcard(en, ar, 0), ["Sara Example"]).ok).toBe(true);
+    expect(vcardCheck("v", vcard(en, ar, 0), ["Mariam Al Hosani"]).ok)
+      .toBe(true);
   });
 });
 

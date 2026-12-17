@@ -83,3 +83,23 @@ phone view) into `rivals/` (git-ignored) and writes the side-by-side
 pictures. `side-by-side.sha256` lists the pictures as built on 2026-12-17
 (sha256 and path); a rebuild differs where the rival pages have changed.
 Our own pictures (`shots/`, `side-by-side/three-samples-*.png`) are kept.
+
+## Round 4
+
+- Real made-up services and believable names in the samples (a test
+  refuses placeholder copy and "Example" in a person's name).
+- Regular, medium and bold: the page embeds the kit families' variable
+  web faces (Inter latin 48 KB, Noto Sans Arabic arabic 166 KB woff2,
+  from fontsource, OFL; vendored with their OFL texts and sources in
+  `packages/brand-kit/fonts/web/`); body 400, name drawn in the bold kit
+  face. Pages: 183 to 286 KB English, 408 to 509 KB Arabic with pictures.
+- Two layouts, `layoutFor` picks one per client, `cardPage(..., layout)`
+  forces one: cover-led, and portrait-led (large portrait under a brand
+  band built from the mark, logo in the band). Both shown for all three
+  samples (`shots/<client>-<cover|portrait>-<en|ar>-<light|dark>`).
+- One contact list, every row a link; the icon row is gone.
+- Arabic: the cut under the cover is mirrored.
+- `side-by-side/full-<rival>-<cover|portrait>.png`: ours beside the
+  rival's whole phone screenshot (half size, in columns). vowels.ae
+  gives only a loader page, so it has no full sheet.
+- Planted faults: `planted/planted-faults-round4.txt`.

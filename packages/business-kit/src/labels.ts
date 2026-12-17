@@ -31,6 +31,10 @@ export const LABELS = {
   consult: { en: "Book a consultation", ar: "احجز استشارة" },
   ourServices: { en: "What we do", ar: "ما نقدمه" },
   ourWork: { en: "Our work", ar: "أعمالنا" },
+  viaMail: { en: "By email", ar: "عبر البريد" },
+  viaWeb: { en: "Online", ar: "عبر الموقع" },
+  viaWhatsApp: { en: "On WhatsApp", ar: "عبر واتساب" },
+  viaPhone: { en: "By phone", ar: "عبر الهاتف" },
   mailAct: { en: "Email", ar: "البريد" },
   webAct: { en: "Website", ar: "الموقع" },
 } as const;
