@@ -1,0 +1,98 @@
+// Round-3 judge logic, kept for iterating while the references clone lacks
+// the evidence pictures the full tools/floor-social.mjs needs (4ny).
+// The social floor gate (LEDGER 4mg, 4nt): our feed pictures beside the
+// social rivals' own feed pictures, judged blind by the creative
+// director's seat (Claude, metered through the usage gateway).
+//   node --import tsx tools/floor-social.mjs --job INT-x --subject s
+//     --ours a.jpg b.jpg c.jpg --rivals r1.jpg r2.jpg r3.jpg
+//     --out verdict.json [--seed n] [--runs 3]
+// With --runs n the judge is asked n times (a different blind order
+// each) and the verdict is the median of each point.
+// The rival pictures are crops of their real posts, held out of git.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { aggregate, parseScores, taskOf } from '../../tools/lib/floor-social.mjs';
+import { ensureReferences } from '../../tools/lib/ensure-references.mjs';
+import { checkedSeat, seatModel, shuffler, stillFiles }
+  from '../../tools/lib/floor-run.mjs';
+
+export function parseArgs(argv) {
+  const a = { ours: [], rivals: [] };
+  for (let i = 0; i < argv.length; i++) {
+    const k = argv[i];
+    if (k === '--ours' || k === '--rivals') {
+      const to = k === '--ours' ? a.ours : a.rivals;
+      while (i + 1 < argv.length && !argv[i + 1].startsWith('--')) {
+        to.push(argv[++i]);
+      }
+    } else if (['--job', '--subject', '--out', '--seed', '--runs']
+      .includes(k)) {
+      a[k.slice(2)] = argv[++i];
+    } else throw new Error(`unknown argument ${k}`);
+  }
+  if (a.runs !== undefined && !(Number(a.runs) >= 1)) {
+    throw new Error('--runs is a number from 1');
+  }
+  for (const k of ['job', 'subject', 'out']) {
+    if (!a[k]) throw new Error(`--${k} is required`);
+  }
+  if (!a.ours.length || a.rivals.length < 2) {
+    throw new Error('--ours and at least two --rivals are required');
+  }
+  return a;
+}
+
+/** Candidates in blind order: files named by letter and view only. */
+export function panel(a, shuffle) {
+  const sets = [{ who: 'ours', paths: a.ours },
+    ...a.rivals.map((p) => ({ who: p, paths: [p] }))];
+  return shuffle(sets).map((s, i) => ({ who: s.who,
+    files: stillFiles(s.paths).files.map((f, k) => ({ ...f,
+      name: `${'ABCD'[i]}-picture${k + 1}${path.extname(f.name)}` })) }));
+}
+
+async function once(a, i, seat, claudeAsk) {
+  const { withUsage } = await import('../../tools/lib/usage.mjs');
+  const { buildSystem } = await import('../../tools/media-review.mjs');
+  const order = panel(a, shuffler(a.seed === undefined ? undefined
+    : Number(a.seed) + i));
+  const r = await withUsage({ job: a.job, step: 'floor-social',
+    role: 'creative-director' }, () => claudeAsk({ model: seat,
+    system: buildSystem('creative-director').text, task: taskOf(order),
+    files: order.flatMap((e) => e.files) }));
+  if (r.model !== seat) throw new Error(`seat ${seat}, got ${r.model}`);
+  fs.appendFileSync(`${a.out}.answers.txt`, `--- run ${i + 1}\n${r.text}\n`);
+  const j = parseScores(r.text, 'ABCD'.slice(0, order.length).split(''));
+  const at = (w) => j['ABCD'[order.findIndex((e) => e.who === w)]];
+  return { ours: at('ours'), rivals: a.rivals.map((p) => at(p)),
+    costUsd: r.costUsd };
+}
+
+export async function main(argv) {
+  const a = parseArgs(argv);
+  await ensureReferences({ pack: ['creative-director'] });
+  const { claudeAsk } = await import('../../tools/lib/claude-ask.mjs');
+  const seat = seatModel();
+  const runs = [];
+  for (let i = 0; i < Number(a.runs ?? 1); i++) {
+    runs.push(await once(a, i, seat, claudeAsk));
+  }
+  const v = { job: a.job, subject: a.subject, judge: seat,
+    costUsd: runs.reduce((t, r) => t + r.costUsd, 0), ...aggregate(runs),
+    each: runs.map(({ ours, rivals }) => ({ ours, rivals })) };
+  fs.writeFileSync(a.out, JSON.stringify(v, null, 2) + '\n');
+  console.log(`social floor ${a.subject} (median of ${v.runs}): `
+    + `${v.outcome}; ours ${JSON.stringify(v.ours)}; best `
+    + JSON.stringify(v.best));
+  for (const f of v.falls) console.log(`  falls short: ${f.criterion} `
+    + `${f.ours} < ${f.floor}`);
+  if (v.outcome !== 'pass') process.exitCode = 3;
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  main(process.argv.slice(2)).catch((e) => {
+    console.error(e.message);
+    process.exitCode = 1;
+  });
+}

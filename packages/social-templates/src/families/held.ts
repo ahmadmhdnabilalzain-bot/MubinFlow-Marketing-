@@ -16,4 +16,5 @@ export const HELD: Record<string, string> = {
   statement: `${R} (originality, imagery)`,
   panel: `${R} (imagery, originality)`,
   blueprint: `${R} (imagery)`,
+  mirror: "new; not yet judged as a median of three",
 };

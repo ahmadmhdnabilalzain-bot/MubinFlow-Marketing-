@@ -17,11 +17,15 @@ const JOB = "INT-social-templates";
 const STYLE = "editorial photograph, natural light, rich colour, shallow "
   + "depth of field, no lettering, no logos";
 const SCENES = {
-  hosp: ["a brass teapot and small glasses of amber tea on a low wooden "
-    + "table beside a dish of dates, soft window light",
-  "overhead of baklava and cardamom coffee on a copper tray, warm light",
-  "a tea house corner with patterned cushions and brass lanterns glowing "
-    + "at dusk"],
+  hosp: ["a brass teapot pouring a long stream of amber tea into a small "
+    + "glass, steam rising, warm dark moody backdrop, backlit, magazine "
+    + "campaign photograph, 85mm",
+  "overhead flat lay of a copper tray with dates, a small cup of "
+    + "cardamom coffee and a hand reaching for a date, soft natural light, "
+    + "magazine campaign photograph",
+  "macro close-up of steam rising from a glass of amber tea beside "
+    + "cardamom pods and a cinnamon stick, shallow depth of field, "
+    + "magazine campaign photograph"],
   ret: ["a glass perfume bottle with a gold cap on pale stone, soft long "
     + "shadow, studio light",
   "an amber perfume bottle among dried rose petals and oud chips, "
