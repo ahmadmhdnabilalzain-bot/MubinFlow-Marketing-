@@ -30,7 +30,7 @@ export default async function Checkout({ params, searchParams }: {
   const all = await w.book.orders(client);
   // a job asks for payment of its own order by id (LEDGER 4lt)
   const order = all.find((o) => o.id === q.order && o.tier !== "study")
-    ?? all.filter((o) => o.tier !== "study").at(-1);
+    ?? all.filter((o) => o.tier !== "study" && o.tier !== "change").at(-1);
   const study = all.find((o) => o.tier === "study");
   const fee = await w.studyFee();
   const started = await w.study(client);

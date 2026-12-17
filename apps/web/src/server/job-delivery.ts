@@ -72,6 +72,14 @@ Promise<HostingNext | null> {
     note: "the site host's records are not set" };
 }
 
+async function builtVersion(s: HostKit["ports"]["store"], client: string,
+  job: string): Promise<number> {
+  const d = await s.list(client, "document", (x) => x.jobNumber === job
+    && x.envelope.artifact === "website-build");
+  return d.ok ? d.records.reduce((m, x) =>
+    Math.max(m, x.record.envelope.version), 0) : 0;
+}
+
 /** What the job page shows, read in one place. */
 export async function jobView(k: HostKit, client: string, job: string,
   deps?: HostingDeps | null, lang: Lang = "en") {
@@ -82,12 +90,14 @@ export async function jobView(k: HostKit, client: string, job: string,
   const gate = await marketingMayBuild(s, client, job,
     await marketingBuildFactsOf(s, client, job, period));
   const pay = await marketingOrderFacts(s, client, job);
-  const [h, rounds, ap, lc, gr] = await Promise.all([
+  const [h, rounds, ap, lc, gr, cos, chat] = await Promise.all([
     s.get(client, "job-hosting", job),
     s.list(client, "job-adjustment", (x) => x.jobNumber === job),
     s.list(client, "job-approval", (x) => x.jobNumber === job),
     s.list(client, "job-live-check", (x) => x.jobNumber === job),
-    s.list(client, "job-grant", (x) => x.jobNumber === job)]);
+    s.list(client, "job-grant", (x) => x.jobNumber === job),
+    s.list(client, "job-change-order", (x) => x.jobNumber === job),
+    s.get(client, "adjust-chat", job)]);
   const paid = pay.orders.find((o) => o.id === pay.order)?.paid === true;
   const waiting = gate.missing.map((m) => m.artifact);
   return { job: j.record, gate: { ok: gate.ok, code: gate.code ?? null,
@@ -97,6 +107,9 @@ export async function jobView(k: HostKit, client: string, job: string,
   approval: ap.ok ? ap.records.map((r) => r.record).at(-1) ?? null : null,
   live: lc.ok ? lc.records.map((r) => r.record).at(-1) ?? null : null,
   grant: grantView(gr.ok ? gr.records.map((r) => r.record).at(-1) : null),
+  changeOrders: cos.ok ? cos.records.map((r) => r.record) : [],
+  chat: chat.ok ? chat.record.turns.slice(-20) : [],
+  built: await builtVersion(s, client, job),
   steps: MARKETING_BUY_STEPS.map((x) => x.id),
   next: await nextOf(k, h.ok ? h.record : null, job, deps, lang) };
 }

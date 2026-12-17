@@ -10,6 +10,7 @@ async function act(job: string, what: Parameters<typeof jobAct>[3],
   f: FormData) {
   const seat = await requireClientPerson();
   const r = await jobAct(seat, seat.client, job, what, f);
+  if (r.ok && r.url) redirect(r.url);
   const u = new URLSearchParams(r.ok ? { r: "ok" } : { e: r.code ?? "other",
     m: String(r.message ?? "").slice(0, 200) });
   redirect(`/client/job/${job}?${u}`);
@@ -25,3 +26,11 @@ export const approveFinal = async (f: FormData) =>
   act(String(f.get("job")), "approveFinal", f);
 export const connectCloudflare = async (f: FormData) =>
   act(String(f.get("job")), "connectCloudflare", f);
+export const adjustSay = async (f: FormData) =>
+  act(String(f.get("job")), "adjustSay", f);
+export const quoteChange = async (f: FormData) =>
+  act(String(f.get("job")), "quoteChange", f);
+export const payChange = async (f: FormData) =>
+  act(String(f.get("job")), "payChange", f);
+export const startChange = async (f: FormData) =>
+  act(String(f.get("job")), "startChange", f);

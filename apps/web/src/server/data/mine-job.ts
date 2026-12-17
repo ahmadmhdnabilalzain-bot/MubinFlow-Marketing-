@@ -24,8 +24,13 @@ Promise<Result<JobView>> {
 }
 
 type Act = "saveHosting" | "askChange" | "approveFinal"
-  | "checkConnected" | "connectCloudflare";
-type Done = { ok: boolean; code?: string; message?: string };
+  | "checkConnected" | "connectCloudflare" | "adjustSay" | "quoteChange"
+  | "payChange" | "startChange";
+type Done = { ok: boolean; code?: string; message?: string;
+  url?: string };
+type Change = typeof import("../job-change");
+const change = () => loadServer<Change>("job-change.ts");
+const nOf = (f: FormData) => Number(f.get("n"));
 
 /** One of the client owner's acts on the job. */
 export async function jobAct(seat: Seat, client: string, job: string,
@@ -33,6 +38,17 @@ export async function jobAct(seat: Seat, client: string, job: string,
   const s = await seatFor(seat, client, ["client-owner"]);
   if (!s.ok) return s;
   const d = await delivery();
+  if (act === "adjustSay" || act === "quoteChange" || act === "payChange"
+    || act === "startChange") {
+    const c = await change();
+    const r = act === "adjustSay" ? await c.adjustSay(s.value, seat,
+      client, job, f) : act === "quoteChange"
+      ? await c.quoteChange(s.value, client, job, nOf(f))
+      : act === "payChange" ? await c.payChange(seat, client, job, nOf(f))
+        : await c.startChange(s.value, seat, client, job, nOf(f));
+    return r.ok ? { ok: true, ...("url" in r && typeof r.url === "string"
+      ? { url: r.url } : {}) } : r;
+  }
   const r = act === "approveFinal"
     ? await d.approveFinal(s.value, seat, client, job)
     : act === "checkConnected"
