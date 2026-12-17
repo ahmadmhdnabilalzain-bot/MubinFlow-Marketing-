@@ -17,12 +17,10 @@ the pictures are for the lead to review by eye.
   Runtime gained `blur` and `expo`, `inOutExpo`, `spring`, `smooth`.
 
 ## Files
-- `compare/*.jpg`: before | after | a reference, per output. Email:
-  EN and AR desktop, phones (light and dark). Motion: kinetic EN and
-  AR, end card, logo reveal, lower third EN and AR. The social
-  references have no email, so email is shown beside the agency
-  pages; reference stills are the first screens captured, some carry
-  cookie banners.
+- Side-by-sides (before | after | reference) are not committed, as
+  rival pictures stay out of the repository (4mg). Build them with
+  `node lab/w-motion-email-visual/compose-side-by-side.mjs` into the
+  ignored `side-by-side/` folder.
 - `out/*.mp4` samples (looks quality, 30 fps) and `out/*.jpg` stills at
   25, 50 and 75 per cent. `emails/*.html` (pictures replaced by
   `IMAGE`) and `.txt`. `shots/` email pictures incl. dark mode.
