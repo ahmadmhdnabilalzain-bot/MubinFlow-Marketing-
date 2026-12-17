@@ -23,7 +23,7 @@ const stages = (extra) => [{ stage: 'execution', order: ['plan'],
 
 test('website-launch needs the hosting record, approval, live check', () => {
   assert.deepEqual(exec.artifacts['website-launch'].needsRecords,
-    ['hosting-record', 'final-approval', 'live-check']);
+    ['hosting-record', 'final-approval', 'live-check', 'site-bar']);
 });
 
 test('website-build is not touched by this unit', () => {
@@ -35,7 +35,7 @@ test('the generated lifecycle carries the records of the launch', () => {
   const at = t.indexOf('"website-launch": {');
   assert.ok(at > 0);
   const row = t.slice(at, t.indexOf('feeds', at));
-  assert.match(row, /needsRecords: \["hosting-record", "final-approval", /);
+  assert.match(row, /needsRecords: \[\s*"hosting-record",\s*"final-approval",/);
 });
 
 test('lifecycle: needsRecords is carried when the data has it', () => {

@@ -3,6 +3,7 @@ export * from "./order";
 export * from "./result";
 export * from "./email-proof";
 export * from "./terms";
+export * from "./terms-plain";
 export * from "./pay";
 export * from "./book";
 export * from "./invoice";

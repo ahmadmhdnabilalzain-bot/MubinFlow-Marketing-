@@ -2,16 +2,16 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"5cab252b0c",
+   "hash":"4771a1e334",
    "tags":[
    "frameworks","playbooks","read","pages","library","checklists","build",
    "sites"
   ],"sections":[
    [13,1,"Web Developer"],
-   [25,2,"Step one: the never list"],
-   [47,2,"Start here: a client's words, then the entry (named as …"],
-   [66,2,"Operating principles"],
-   [91,2,"Definition of done"],
+   [27,2,"Step one: the never list"],
+   [48,2,"Start here: a client's words, then the entry (named as …"],
+   [67,2,"Operating principles"],
+   [92,2,"Definition of done"],
    [101,2,"Escalate"],
    [112,2,"Acting alone (level 1: the client releases, LEDGER 4a)"],
    [127,2,"Router"]

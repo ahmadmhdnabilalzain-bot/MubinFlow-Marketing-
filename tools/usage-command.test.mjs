@@ -6,7 +6,7 @@ import os from "node:os";
 import path from "node:path";
 import { beforeEach, test } from "node:test";
 import {
-  gatedCommand, readUsage, UsageRefusal, withUsage, writeCap,
+  gatedCommand, readUsage, readUsageRaw, UsageRefusal, withUsage, writeCap,
 } from "./lib/usage.mjs";
 import { aliasOf, parse } from "./claude-seat.mjs";
 
@@ -69,4 +69,28 @@ test("the seat tool reads its arguments and maps a model to an alias", () => {
   assert.throws(() => parse(["--model", "m"]), /bad argument|required/);
   assert.equal(parse(["--model", "m", "--task", "t", "--out", "o", "--job",
     "INT-x", "--step", "s"]).job, "INT-x");
+});
+
+test("the pending line is on disk before the command runs (4mm)",
+  async () => {
+    let seen;
+    await as(() => gatedCommand(spec, async () => {
+      seen = readUsageRaw(dir);
+      return { costUsd: 0.1 };
+    }));
+    assert.equal(seen.length, 1);
+    assert.equal(seen[0].outcome, "pending");
+    const raw = readUsageRaw(dir);
+    assert.equal(raw.length, 2);
+    assert.equal(raw[1].callId, seen[0].callId);
+    assert.equal(readUsage(dir).length, 1);
+  });
+
+test("a stopped run leaves its pending line behind (4mm)", async () => {
+  // run() never answers: the process is killed mid-call
+  as(() => gatedCommand(spec, () => new Promise(() => {})));
+  await new Promise((r) => setTimeout(r, 50));
+  const left = readUsage(dir);
+  assert.equal(left.length, 1);
+  assert.equal(left[0].outcome, "pending");
 });

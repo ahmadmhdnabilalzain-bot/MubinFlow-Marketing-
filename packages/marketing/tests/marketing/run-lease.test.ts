@@ -137,8 +137,6 @@ describe("the run capability does nothing else", () => {
     }
     denied(await p.payments.charge(run as never, A, { idempotencyKey:
       "bill-0001", cardRef: "card_1", amount: "1.00" }));
-    denied(await p.payments.refund(run as never, A, { idempotencyKey:
-      "refund-01", providerRef: "ch_1", amount: "1.00" }));
     denied(await p.secrets.open(A, "secret:none:abcdef", run as never));
     denied(await p.secrets.forget(A, "secret:none:abcdef", run as never));
     denied(await r.s.issueInvoiceNumber(run as never, { issuer:

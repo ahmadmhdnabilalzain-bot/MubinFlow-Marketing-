@@ -18,8 +18,7 @@ export type MarketingServiceRoute = z.infer<typeof MarketingServiceRoute>;
 
 /** Where an order stands. */
 export const MarketingServiceOrderState = z.enum(
-  ["inquiry", "estimated", "paid", "working", "delivered", "closed",
-    "refunded"]);
+  ["inquiry", "estimated", "paid", "working", "delivered", "closed"]);
 export type MarketingServiceOrderState =
   z.infer<typeof MarketingServiceOrderState>;
 
@@ -105,3 +104,23 @@ export const MarketingServiceOrder = z.strictObject({
   }
 });
 export type MarketingServiceOrder = z.infer<typeof MarketingServiceOrder>;
+
+/** What the client chose and asked for, sealed the moment the order is
+ * paid (LEDGER 4no, 4ea). The order chat is the proof: the route, the
+ * inquiry it names, the estimate's lines and the price, as they stood
+ * when the card was charged, with the hash of them. Key: the order.
+ * Never changed and never removed (the store keeps it create-only);
+ * delivery is checked against this record. */
+export const MarketingPaidRequest = z.strictObject({
+  order: MarketingId,
+  client: MarketingClientId,
+  route: MarketingServiceRoute,
+  inquiry: text(1, 200),
+  lines: z.array(Line).min(1).max(60),
+  price: MarketingPositiveMoney,
+  charge: MarketingId,
+  termsHash: MarketingHash,
+  paidAt: Timestamp,
+  sha256: MarketingHash,
+});
+export type MarketingPaidRequest = z.infer<typeof MarketingPaidRequest>;

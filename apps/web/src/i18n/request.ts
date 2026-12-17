@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
 import { getRequestConfig } from "next-intl/server";
-import { gatedArabic } from "./arabic-gate";
+import { servedArabic } from "./arabic-gate";
 import {
   DEFAULT_LOCALE, isLocale, LOCALE_COOKIE, TIME_ZONE,
 } from "./config";
@@ -11,7 +11,7 @@ export default getRequestConfig(async () => {
   const locale = isLocale(c) ? c : DEFAULT_LOCALE;
   const loaded = (await import(`../messages/${locale}.json`)).default;
   const messages = locale === "ar"
-    ? gatedArabic(loaded, (await import("../messages/en.json")).default)
+    ? servedArabic(loaded, (await import("../messages/en.json")).default)
     : loaded;
   return { locale, messages, timeZone: TIME_ZONE,
     formats: { dateTime: { hour: { dateStyle: "medium",

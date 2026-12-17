@@ -17,6 +17,7 @@ import { activate, pause, stopAll } from "./ads-switch";
 import { updateCampaign } from "./ads-update";
 import type { MetaCtx } from "./ctx";
 import type { Ans } from "./graph";
+import { spendPhaseRefusal } from "./phase";
 
 type Port = Pick<MarketingConnector, "createCampaign" | "updateCampaign"
   | "activate" | "pause" | "setAccountLimit" | "boost" | "createAudience"
@@ -45,10 +46,12 @@ export function metaAds(ctx: MetaCtx): Port {
   const ops = {
     createCampaign: gated((c, i: never) => createCampaign(ctx, c, i)),
     updateCampaign: gated((c, i: never) => updateCampaign(ctx, c, i)),
-    activate: gated((c, i: never) => activate(ctx, c, i)),
+    activate: gated(async (c, i: never) => spendPhaseRefusal(ctx)
+      ?? activate(ctx, c, i)),
     pause: gated((c, i: never) => pause(ctx, c, i)),
     setAccountLimit: gated((c, i: never) => setAccountLimit(ctx, c, i)),
-    boost: gated((c, i: never) => boost(ctx, c, i)),
+    boost: gated(async (c, i: never) => spendPhaseRefusal(ctx)
+      ?? boost(ctx, c, i)),
     createAudience: gated(async () => refuse(AUDIENCE)),
     raiseTotal: gated(async () => refuse(RAISE)),
   };

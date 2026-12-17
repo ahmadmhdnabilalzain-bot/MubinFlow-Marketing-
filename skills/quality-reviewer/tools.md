@@ -143,3 +143,7 @@ operations manager, not a reason to refuse a picture.
   modes; read [higgsfield](../higgsfield/SKILL.md) first.
 - A Gemini generation or a creative director's Gemini verdict: read
   [gemini](../gemini/SKILL.md).
+
+Websites and landing pages: judge against the
+[website guide](../website-guide/SKILL.md) (never list, minimum bar) before
+any score; the recorded rules stand.

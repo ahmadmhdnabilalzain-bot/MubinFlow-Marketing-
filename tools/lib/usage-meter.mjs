@@ -6,6 +6,10 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import {
+  interactionAnswer, interactionImage, interactionIn, interactionModel,
+  isInteractionsCreate, tableModel,
+} from "./usage-interactions.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const PRICE_FILE = "tools/lib/usage-prices.json";
@@ -47,6 +51,10 @@ export const MAX_OUT_TOKENS = 65_536;
 const IMAGE_PART_TOKENS = 1120;
 
 export const priceRow = (key) => PRICES[key] ?? null;
+const hasRows = (m) => Object.keys(PRICES).some((k) =>
+  k.startsWith(`google/${m}:`));
+/** The model's name in the price table (an alias maps to its row). */
+export const rowModel = (m) => tableModel(m, hasRows);
 const usd = (micros) => Math.ceil(micros - 1e-9) / 1e6;
 export { usd };
 
@@ -70,8 +78,8 @@ export function readRequest(url, method, body) {
 export function isPaid(r) {
   if (r.method !== "POST") return false;
   switch (r.provider) {
-    case "google": return GOOGLE_PAID.test(r.path)
-      && !/\/upload\//.test(r.path);
+    case "google": return isInteractionsCreate(r)
+      || (GOOGLE_PAID.test(r.path) && !/\/upload\//.test(r.path));
     case "elevenlabs": return ELEVEN_PAID.test(r.path);
     case "higgsfield": return !/\/(cancel|estimate)\b/.test(r.path);
     case "runpod": return r.path.includes("graphql")
@@ -84,8 +92,13 @@ export function isPaid(r) {
 /** The model a request names. */
 export function modelOf(r) {
   if (r.provider === "google") {
+<<<<<<< HEAD
     return /\/models\/([^/:]+)/.exec(r.path)?.[1]
       ?? (typeof r.json?.model === "string" ? r.json.model : "unknown");
+=======
+    if (isInteractionsCreate(r)) return interactionModel(r);
+    return /\/models\/([^/:]+)/.exec(r.path)?.[1] ?? "unknown";
+>>>>>>> e3a1dbe3245be5190d93eef89ad75db75ce2b6d2
   }
   if (r.provider === "elevenlabs") {
     return r.json?.model_id ?? r.path.split("/").filter(Boolean)[1]
@@ -102,6 +115,7 @@ function parts(r) {
 }
 
 function googleInTokens(r) {
+  if (isInteractionsCreate(r)) return interactionIn(r.json);
   let n = 0;
   for (const p of parts(r)) {
     if (typeof p.text === "string") n += Math.ceil(p.text.length / 4);
@@ -118,8 +132,9 @@ function googleInTokens(r) {
 function googleOut(r, model) {
   const cfg = r.json?.generationConfig ?? {};
   if (model.startsWith("nano-banana") || model.includes("image")) {
-    const size = cfg.imageConfig?.imageSize ?? "1K";
-    const images = cfg.candidateCount ?? 1;
+    const { size, images } = isInteractionsCreate(r)
+      ? interactionImage(r.json) : { size: cfg.imageConfig?.imageSize
+        ?? "1K", images: cfg.candidateCount ?? 1 };
     return { image: (IMAGE_TOKENS[size] ?? IMAGE_TOKENS["1K"]) * images,
       text: 500, worst: 500, images };
   }
@@ -127,7 +142,8 @@ function googleOut(r, model) {
     worst: cfg.maxOutputTokens ?? MAX_OUT_TOKENS, images: 0 };
 }
 
-function googleEstimate(r, model) {
+function googleEstimate(r, name) {
+  const model = rowModel(name);
   const rows = [`google/${model}:in`];
   const t = googleInTokens(r);
   const o = googleOut(r, model);
@@ -224,7 +240,7 @@ export function capMicros(e, provider) {
 function googleActual(r, e, j) {
   const u = j?.usageMetadata;
   if (!u) return null;
-  const model = e.model;
+  const model = rowModel(e.model);
   const image = (u.candidatesTokensDetails ?? [])
     .filter((d) => d.modality === "IMAGE")
     .reduce((a, d) => a + (d.tokenCount ?? 0), 0);
@@ -268,7 +284,9 @@ export function readAnswer(r, e, status, headers, body) {
     ?? j?.responseId ?? j?.request_id ?? j?.id ?? null;
   if (!ok) return { micros: null, units: e.units, requestId };
   if (r.provider === "google") {
-    const a = googleActual(r, e, j);
+    const a = isInteractionsCreate(r)
+      ? interactionAnswer(e, j, priceRow, rowModel)
+      : googleActual(r, e, j);
     return { ...(a ?? { micros: null, units: e.units }), requestId };
   }
   if (r.provider === "elevenlabs") {

@@ -88,6 +88,7 @@ export function marketingCapMirror(
 const LAUNCH: [MarketingCollection, string][] = [
   ["job-hosting", "hosting"], ["job-adjustment", "adjustments"],
   ["job-approval", "approvals"], ["job-live-check", "live-checks"],
+  ["job-site-bar", "site-bars"],
   ["job-grant", "grants"], ["job-dns-change", "dns-changes"],
   ["job-floor", "floor"]];
 

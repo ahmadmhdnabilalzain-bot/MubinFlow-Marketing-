@@ -10,7 +10,9 @@ import { checkStarters } from './starters.mjs';
 import { checkRouter, checkLinks } from './links.mjs';
 import { checkStructure } from './structure.mjs';
 import { loadSources, tierCounts } from './sources.mjs';
-import { checkCitations, countTags } from './citations.mjs';
+import {
+  checkCitations, checkUntaggedFacts, countTags,
+} from './citations.mjs';
 import { checkPlaceholders } from './placeholders.mjs';
 import { checkEvals } from './evals.mjs';
 import { checkFrame } from './frame.mjs';
@@ -51,13 +53,27 @@ function buildStats(ctx, sources, deferred) {
   };
 }
 
+/** Untagged fact lines, from `org/untagged-baseline.json`: the lines
+ * a pack already had stay allowed, a pack not listed has none, and a
+ * count over its figure reports every line. */
+export function loadUntaggedBaseline(root) {
+  const f = path.join(root, 'org', 'untagged-baseline.json');
+  if (!fs.existsSync(f)) return {};
+  return JSON.parse(fs.readFileSync(f, 'utf8')).packs;
+}
+
+export function untaggedProblems(ctx, baseline) {
+  const found = checkUntaggedFacts(ctx);
+  return found.length > (baseline[ctx.id] ?? 0) ? found : [];
+}
+
 function verificationWarning(ctx) {
   const rel = `docs/verification/${ctx.id}.md`;
   if (fs.existsSync(path.join(ctx.root, rel))) return [];
   return [problem('verification-note', rel, null, 'note is missing')];
 }
 
-export function validatePack({ root, packDir, packs }) {
+export function validatePack({ root, packDir, packs, baseline }) {
   const id = path.basename(packDir);
   const cfg = packConfig(packs, id);
   if (!cfg) {
@@ -81,6 +97,7 @@ export function validatePack({ root, packDir, packs }) {
     ...checkStructure(ctx),
     ...src.problems,
     ...checkCitations(ctx, src.sources),
+    ...untaggedProblems(ctx, baseline ?? loadUntaggedBaseline(root)),
     ...checkPlaceholders(ctx),
     ...checkEvals(ctx),
     ...checkFrame(ctx),

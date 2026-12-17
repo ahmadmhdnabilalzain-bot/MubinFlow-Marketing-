@@ -14,7 +14,8 @@
     "@payroll/contract": "workspace:*",
     "@payroll/marketing": "workspace:*",
     "@payroll/marketing-arabic-gate": "workspace:*",
-    "@payroll/marketing-site-deploy": "workspace:*"
+    "@payroll/marketing-site-deploy": "workspace:*",
+    "playwright-core": "1.63.0"
   },
   "devDependencies": {
     "@types/node": "22.20.7"

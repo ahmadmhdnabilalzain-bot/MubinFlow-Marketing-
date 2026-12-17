@@ -77,12 +77,11 @@ test('4jd: the GPU kit tests are in the repo and pass', () => {
 
 const JUDGES = ['quality-reviewer', 'creative-director', 'motion-design',
   'seo-specialist', 'cro-specialist', 'copywriter'];
-test('4jn: judging packs link the website guide', {
-  todo: 'packs of other units (U25): no judging pack links the guide yet',
-}, () => {
+test('4jn: judging packs link the website guide', () => {
   for (const p of JUDGES) {
     const links = files(`skills/${p}`).filter((f) => f.endsWith('.md'))
-      .some((f) => /website-guide/.test(read(`skills/${p}/${f}`)));
+      .some((f) => /\.\.\/website-guide\/SKILL\.md/.test(
+        read(`skills/${p}/${f}`)));
     assert.ok(links, `${p} does not link skills/website-guide`);
   }
 });

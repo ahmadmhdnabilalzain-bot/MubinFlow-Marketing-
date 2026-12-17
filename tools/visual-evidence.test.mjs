@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { loadAll, run } from './check-visual-evidence.mjs';
+import { loadAll, run, hashedPictures } from './check-visual-evidence.mjs';
 import { rivalIds, matrixRows } from './lib/visual-evidence.mjs';
 
 const NOW = Date.parse('2026-12-17T20:00:00Z');
@@ -96,7 +96,9 @@ test('4ns a held looks row passes with picture and review date', () => {
   delete r.gap;
   const pic = 'lab/w-visual-evidence/side-by-side-card.webp';
   r.visualEvidence = { picture: pic, leadReviewed: '2026-12-17' };
-  const seen = (p) => p === pic || fs.existsSync(p);
+  const listed = hashedPictures();
+  const seen = (p) => p === pic || fs.existsSync(p)
+    || listed.has(p);
   assert.deepEqual(run(a, NOW, seen), []);
   r.visualEvidence.leadReviewed = '';
   has(run(a, NOW, seen), 'needs a leadReviewed date');

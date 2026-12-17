@@ -74,11 +74,6 @@ export const MarketingTopUpIn = z.object({
   reason: free(300), pieces: z.array(z.object({ id,
     item: slug })).min(1).max(200),
 });
-/** A refund. Free: reason, creditNote. */
-export const MarketingRefundIn = z.object({
-  session: token, client, charge: id, amount: money,
-  reason: free(300), creditNote: free(40),
-});
 /** A provider event: the payload is the provider's own signed text,
  * passed to the port and never kept; it is not free text. */
 export const MarketingEventIn = z.object({
