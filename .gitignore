@@ -55,3 +55,7 @@ lab/w-app-visual-2/shots/
 
 # w-hx study: rival media stay private (4mg, 4nx); the lists are committed.
 lab/w-hx-*/shots/
+# HorizonX editor and tool captures (4mg, 4nx): held by hash privately
+lab/w-hx-d/shots/
+lab/w-hx-d/raw/
+lab/w-hx-d/raw-copy/

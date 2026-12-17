@@ -1,0 +1,769 @@
+1 200 https://horizonx.so/textures/jumbotron
+2 200 https://horizonx.so/textures/ascii-art-generator
+3 200 https://horizonx.so/textures/sky-lattice
+4 200 https://horizonx.so/textures/silver-hound
+5 200 https://horizonx.so/textures/arena-glyph
+6 200 https://horizonx.so/textures/contour-type-default-look
+7 200 https://horizonx.so/textures/rain-reveal-default-look
+8 200 https://horizonx.so/textures/contour-map-default-look
+9 200 https://horizonx.so/textures/trace-motion-default-look
+10 200 https://horizonx.so/textures/crt-filter
+11 200 https://horizonx.so/textures/retro-matrix-default-look
+12 200 https://horizonx.so/textures/holo-default-look
+13 200 https://horizonx.so/textures/drift-lines-default-look
+14 200 https://horizonx.so/textures/newsprint-type
+15 200 https://horizonx.so/textures/nectar-scan
+16 200 https://horizonx.so/textures/winged-reverie
+17 200 https://horizonx.so/textures/marquee
+18 200 https://horizonx.so/textures/bit-plate
+19 200 https://horizonx.so/textures/pixel-art-converter
+20 200 https://horizonx.so/textures/code-mist
+21 200 https://horizonx.so/textures/press-screen
+22 200 https://horizonx.so/textures/grid-signal
+23 200 https://horizonx.so/textures/halftone-generator
+24 200 https://horizonx.so/textures/film-grain-effect
+25 200 https://horizonx.so/textures/zero-bloom
+26 200 https://horizonx.so/textures/numeral-field
+27 200 https://horizonx.so/textures/liquid-code
+28 200 https://horizonx.so/textures/prismatic-veil
+29 200 https://horizonx.so/textures/astral-dust
+30 200 https://horizonx.so/textures/stardust-rim
+31 200 https://horizonx.so/textures/prism-strands
+32 200 https://horizonx.so/textures/silver-moire
+33 200 https://horizonx.so/textures/satin-dots
+34 200 https://horizonx.so/textures/gilded-weave
+35 200 https://horizonx.so/textures/luminous-surge
+36 200 https://horizonx.so/textures/fading-blur
+37 200 https://horizonx.so/textures/echo-blur
+38 200 https://horizonx.so/textures/opaline-echo
+39 200 https://horizonx.so/textures/black-ice
+40 200 https://horizonx.so/textures/vignette-bloom
+41 200 https://horizonx.so/textures/lantern-grid
+42 200 https://horizonx.so/textures/graphite-plate
+43 200 https://horizonx.so/textures/flare-stipple
+44 200 https://horizonx.so/textures/cyanotype-grain
+45 200 https://horizonx.so/textures/silt-grain
+46 200 https://horizonx.so/textures/braille-gradient
+47 200 https://horizonx.so/textures/cross-stitch
+48 200 https://horizonx.so/textures/emboss
+49 200 https://horizonx.so/textures/engraving
+50 200 https://horizonx.so/textures/fluted-glass
+51 200 https://horizonx.so/textures/frosted-glass
+52 200 https://horizonx.so/textures/grain-gradient
+53 200 https://horizonx.so/textures/infrared
+54 200 https://horizonx.so/textures/linocut
+55 200 https://horizonx.so/textures/knit
+56 200 https://horizonx.so/textures/liquid-glass-strips
+57 200 https://horizonx.so/textures/mezzotint
+58 200 https://horizonx.so/textures/riso-offset
+59 200 https://horizonx.so/textures/pixel-sort
+60 200 https://horizonx.so/textures/screen-print
+61 200 https://horizonx.so/textures/slit-scan
+62 200 https://horizonx.so/textures/thermal
+63 200 https://horizonx.so/textures/stained-glass
+64 200 https://horizonx.so/textures/vhs-tracking
+65 200 https://horizonx.so/textures/wave-lines
+66 200 https://horizonx.so/textures/xerox
+67 200 https://horizonx.so/textures/chroma-shift
+68 200 https://horizonx.so/textures/anaglyph-3d
+69 200 https://horizonx.so/textures/light-leak
+70 200 https://horizonx.so/textures/ink-crosshatch
+71 200 https://horizonx.so/textures/blueprint
+72 200 https://horizonx.so/textures/solarize
+73 200 https://horizonx.so/textures/letterpress
+74 200 https://horizonx.so/textures/pool-light-default-look
+75 200 https://horizonx.so/textures/spectral-split-default-look
+76 200 https://horizonx.so/textures/chrome-scales-default-look
+77 200 https://horizonx.so/textures/glass-drift-default-look
+78 200 https://horizonx.so/textures/glass-block-default-look
+79 200 https://horizonx.so/textures/fluted-dusk
+80 200 https://horizonx.so/textures/ivory-melt
+81 200 https://horizonx.so/textures/amber-oil
+82 200 https://horizonx.so/shaders/silver-stream
+83 200 https://horizonx.so/shaders/halo-drift
+84 200 https://horizonx.so/shaders/topographic-flow
+85 200 https://horizonx.so/shaders/iridescent-flow
+86 200 https://horizonx.so/shaders/iridescent-petal
+87 200 https://horizonx.so/shaders/silk-current
+88 200 https://horizonx.so/shaders/dust-vortex
+89 200 https://horizonx.so/shaders/astral-abyss
+90 200 https://horizonx.so/shaders/siri-wave
+91 200 https://horizonx.so/shaders/pixel-beams
+92 200 https://horizonx.so/shaders/floating-glass
+1 200 https://horizonx.so/shaders/phosphor-flow
+2 200 https://horizonx.so/shaders/melting-grains
+3 200 https://horizonx.so/shaders/color-eclipse
+4 200 https://horizonx.so/shaders/comet-streaks
+5 200 https://horizonx.so/shaders/filament-flow
+6 200 https://horizonx.so/shaders/halftone-orbit
+7 200 https://horizonx.so/shaders/prismatic-bloom
+8 200 https://horizonx.so/shaders/light-warp
+9 200 https://horizonx.so/shaders/radial-spectrum
+10 200 https://horizonx.so/shaders/particle-veil
+11 200 https://horizonx.so/shaders/neural-noise-cursor
+12 200 https://horizonx.so/shaders/liquid-surface
+13 200 https://horizonx.so/shaders/flowing-waves
+14 200 https://horizonx.so/shaders/a-shader
+15 200 https://horizonx.so/shaders/gradient-dots
+16 200 https://horizonx.so/shaders/old-television
+17 200 https://horizonx.so/shaders/waves
+18 200 https://horizonx.so/shaders/stripe-gradient
+19 200 https://horizonx.so/shaders/shader-r
+20 200 https://horizonx.so/shaders/shader-lines
+21 200 https://horizonx.so/shaders/shader-animation
+22 200 https://horizonx.so/shaders/wave-1
+23 200 https://horizonx.so/shaders/pewter-obsidian-grid
+24 200 https://horizonx.so/shaders/terracotta-cinnabar-horizon
+25 200 https://horizonx.so/shaders/ultramarine-neon-fold
+26 200 https://horizonx.so/shaders/abalone-nacre-shell
+27 200 https://horizonx.so/shaders/aether-sapphire-sky
+28 200 https://horizonx.so/shaders/alabaster-cyan-lagoon
+29 200 https://horizonx.so/shaders/alabaster-ice-silk
+30 200 https://horizonx.so/shaders/amaranth-berry-silk
+31 200 https://horizonx.so/shaders/ambergris-sunset-dusk
+32 200 https://horizonx.so/shaders/amethyst-slate-canopy
+33 200 https://horizonx.so/shaders/andromeda-crimson-flare
+34 200 https://horizonx.so/shaders/anodized-gunmetal-fold
+35 200 https://horizonx.so/shaders/apricot-pearl-vortex
+36 200 https://horizonx.so/shaders/aquamarine-electric-fold
+37 200 https://horizonx.so/shaders/arctic-cerulean-aurora
+38 200 https://horizonx.so/shaders/arctic-ice-beam
+39 200 https://horizonx.so/shaders/ascending-caustic-wave
+40 200 https://horizonx.so/shaders/azure-crown-spires
+41 200 https://horizonx.so/shaders/azure-lilac-vortex
+42 200 https://horizonx.so/shaders/azure-peach-rise
+43 200 https://horizonx.so/shaders/bamboo-jade-canopy
+44 200 https://horizonx.so/shaders/bismuth-hopper-crystal
+45 200 https://horizonx.so/shaders/boreal-cobalt-horizon
+46 0 https://horizonx.so/shaders/brushed-titanium-disc browserContext.close: Protocol error (Target.disposeBrowserContext): Failed to find context with id C85ED9D9AF335AC3DAC6ECDCEAA22DEA
+47 0 https://horizonx.so/shaders/borealis-teal-dome browserContext.close: Protocol error (Target.disposeBrowserContext): Failed to find context with id 6B48269B713BE2C4674C4FD18D56CED3
+48 0 https://horizonx.so/shaders/botanical-moss-folds browserContext.close: Protocol error (Target.disposeBrowserContext): Failed to find context with id 60F8E4605C6F0688318D58826FE680D0
+49 0 https://horizonx.so/shaders/borealis-slate-silk browserContext.close: Protocol error (Target.disposeBrowserContext): Failed to find context with id 4A6447BC19D251AE519C48F07E230792
+50 0 https://horizonx.so/shaders/burnished-bronze-silk browser.newContext: Target page, context or browser has been closed
+51 0 https://horizonx.so/shaders/cassini-sky-aquamarine browser.newContext: Target page, context or browser has been closed
+52 0 https://horizonx.so/shaders/celadon-sea-veil browser.newContext: Target page, context or browser has been closed
+53 0 https://horizonx.so/shaders/cerulean-cobalt-vermilion browser.newContext: Target page, context or browser has been closed
+54 0 https://horizonx.so/shaders/cerulean-midnight-abyss browser.newContext: Target page, context or browser has been closed
+55 0 https://horizonx.so/shaders/cerulean-trench-wave browser.newContext: Target page, context or browser has been closed
+56 0 https://horizonx.so/shaders/chartreuse-aqua-wave browser.newContext: Target page, context or browser has been closed
+57 0 https://horizonx.so/shaders/chladni-resonance-plate browser.newContext: Target page, context or browser has been closed
+58 0 https://horizonx.so/shaders/chroma-phase-ribbons browser.newContext: Target page, context or browser has been closed
+59 0 https://horizonx.so/shaders/cinnabar-flame-silk browser.newContext: Target page, context or browser has been closed
+60 0 https://horizonx.so/shaders/citrine-gold-plume browser.newContext: Target page, context or browser has been closed
+61 0 https://horizonx.so/shaders/cmyk-rosette-halftone browser.newContext: Target page, context or browser has been closed
+62 0 https://horizonx.so/shaders/coastal-mist-horizon browser.newContext: Target page, context or browser has been closed
+63 0 https://horizonx.so/shaders/cobalt-bowtie-wave browser.newContext: Target page, context or browser has been closed
+64 0 https://horizonx.so/shaders/cobalt-electric-ribbon browser.newContext: Target page, context or browser has been closed
+65 0 https://horizonx.so/shaders/cobalt-lilac-contours browser.newContext: Target page, context or browser has been closed
+66 0 https://horizonx.so/shaders/cobalt-magenta-prism browser.newContext: Target page, context or browser has been closed
+67 0 https://horizonx.so/shaders/cobalt-mint-veil browser.newContext: Target page, context or browser has been closed
+68 0 https://horizonx.so/shaders/cobalt-seafoam-silk browser.newContext: Target page, context or browser has been closed
+69 0 https://horizonx.so/shaders/cobalt-solar-silk browser.newContext: Target page, context or browser has been closed
+70 0 https://horizonx.so/shaders/concentric-fresnel-lens browser.newContext: Target page, context or browser has been closed
+71 0 https://horizonx.so/shaders/copper-cyan-filaments browser.newContext: Target page, context or browser has been closed
+72 0 https://horizonx.so/shaders/coral-flame-rise browser.newContext: Target page, context or browser has been closed
+73 0 https://horizonx.so/shaders/coral-terracotta-ivory browser.newContext: Target page, context or browser has been closed
+74 0 https://horizonx.so/shaders/crimson-amaranth-vortex browser.newContext: Target page, context or browser has been closed
+75 0 https://horizonx.so/shaders/crimson-azure-beam browser.newContext: Target page, context or browser has been closed
+76 0 https://horizonx.so/shaders/crimson-laser-louvers browser.newContext: Target page, context or browser has been closed
+77 0 https://horizonx.so/shaders/crimson-rose-vortex browser.newContext: Target page, context or browser has been closed
+78 0 https://horizonx.so/shaders/crimson-velvet-aurora browser.newContext: Target page, context or browser has been closed
+79 0 https://horizonx.so/shaders/crimson-velvet-vortex browser.newContext: Target page, context or browser has been closed
+80 0 https://horizonx.so/shaders/crimson-volumetric-aurora browser.newContext: Target page, context or browser has been closed
+81 0 https://horizonx.so/shaders/crimsoncorona-solar-silk browser.newContext: Target page, context or browser has been closed
+82 0 https://horizonx.so/shaders/cryo-tunnel-wave browser.newContext: Target page, context or browser has been closed
+83 0 https://horizonx.so/shaders/cyan-barcode-curtain browser.newContext: Target page, context or browser has been closed
+84 0 https://horizonx.so/shaders/damascus-folded-steel browser.newContext: Target page, context or browser has been closed
+85 0 https://horizonx.so/shaders/deep-cyan-lagoon browser.newContext: Target page, context or browser has been closed
+86 0 https://horizonx.so/shaders/deep-sapphire-glow browser.newContext: Target page, context or browser has been closed
+87 0 https://horizonx.so/shaders/deep-teal-folds browser.newContext: Target page, context or browser has been closed
+88 0 https://horizonx.so/shaders/deep-trench-dawn browser.newContext: Target page, context or browser has been closed
+89 0 https://horizonx.so/shaders/double-slit-wave-tank browser.newContext: Target page, context or browser has been closed
+90 0 https://horizonx.so/shaders/electric-cyan-aurora browser.newContext: Target page, context or browser has been closed
+91 0 https://horizonx.so/shaders/electric-emerald-vortex browser.newContext: Target page, context or browser has been closed
+92 0 https://horizonx.so/shaders/electric-orchid-silk browser.newContext: Target page, context or browser has been closed
+93 0 https://horizonx.so/shaders/electric-sapphire-wave browser.newContext: Target page, context or browser has been closed
+94 0 https://horizonx.so/shaders/elysian-terracotta-silk browser.newContext: Target page, context or browser has been closed
+95 0 https://horizonx.so/shaders/ember-ice-packet browser.newContext: Target page, context or browser has been closed
+96 0 https://horizonx.so/shaders/embossed-letterpress-card browser.newContext: Target page, context or browser has been closed
+97 0 https://horizonx.so/shaders/flamingo-coral-wave browser.newContext: Target page, context or browser has been closed
+98 0 https://horizonx.so/shaders/fluted-cathedral-glass browser.newContext: Target page, context or browser has been closed
+99 0 https://horizonx.so/shaders/frost-horizontal-glaze browser.newContext: Target page, context or browser has been closed
+100 0 https://horizonx.so/shaders/frosted-prism-louvers browser.newContext: Target page, context or browser has been closed
+101 0 https://horizonx.so/shaders/glacial-cobalt-horizon browser.newContext: Target page, context or browser has been closed
+102 0 https://horizonx.so/shaders/glacial-mist-cascade browser.newContext: Target page, context or browser has been closed
+103 0 https://horizonx.so/shaders/glacial-sapphire-silk browser.newContext: Target page, context or browser has been closed
+104 0 https://horizonx.so/shaders/glacial-vertical-cascade browser.newContext: Target page, context or browser has been closed
+105 0 https://horizonx.so/shaders/glacier-iris-cloud browser.newContext: Target page, context or browser has been closed
+106 0 https://horizonx.so/shaders/golden-deep-horizon browser.newContext: Target page, context or browser has been closed
+107 0 https://horizonx.so/shaders/halcyon-fjord-silk browser.newContext: Target page, context or browser has been closed
+108 0 https://horizonx.so/shaders/helios-flare-marigold browser.newContext: Target page, context or browser has been closed
+109 0 https://horizonx.so/shaders/holographic-aurora-sheet browser.newContext: Target page, context or browser has been closed
+110 0 https://horizonx.so/shaders/horizon-arc-cobalt browser.newContext: Target page, context or browser has been closed
+111 0 https://horizonx.so/shaders/horizon-sunset-arc browser.newContext: Target page, context or browser has been closed
+112 0 https://horizonx.so/shaders/hyperdrive-ice-vortex browser.newContext: Target page, context or browser has been closed
+113 0 https://horizonx.so/shaders/hyperion-scarlet-plume browser.newContext: Target page, context or browser has been closed
+114 0 https://horizonx.so/shaders/hyperion-scarlet-silk browser.newContext: Target page, context or browser has been closed
+115 0 https://horizonx.so/shaders/iceberg-sapphire-crest browser.newContext: Target page, context or browser has been closed
+116 0 https://horizonx.so/shaders/imperial-violet-silk browser.newContext: Target page, context or browser has been closed
+117 0 https://horizonx.so/shaders/indigo-floor-horizon browser.newContext: Target page, context or browser has been closed
+118 0 https://horizonx.so/shaders/indigo-lilac-beam browser.newContext: Target page, context or browser has been closed
+119 0 https://horizonx.so/shaders/indigo-peach-contours browser.newContext: Target page, context or browser has been closed
+120 0 https://horizonx.so/shaders/jade-moss-silk browser.newContext: Target page, context or browser has been closed
+121 0 https://horizonx.so/shaders/kelvin-helmholtz-fluid-shear browser.newContext: Target page, context or browser has been closed
+122 0 https://horizonx.so/shaders/kinetic-fuchsia-silk browser.newContext: Target page, context or browser has been closed
+123 0 https://horizonx.so/shaders/kinetic-fuchsia-vortex browser.newContext: Target page, context or browser has been closed
+124 0 https://horizonx.so/shaders/krypton-teal-silk browser.newContext: Target page, context or browser has been closed
+125 0 https://horizonx.so/shaders/kyoto-persimmon-silk browser.newContext: Target page, context or browser has been closed
+126 0 https://horizonx.so/shaders/lagoon-nebula-tide browser.newContext: Target page, context or browser has been closed
+127 0 https://horizonx.so/shaders/lensed-einstein-lens browser.newContext: Target page, context or browser has been closed
+128 0 https://horizonx.so/shaders/lilac-azure-sky browser.newContext: Target page, context or browser has been closed
+129 0 https://horizonx.so/shaders/liquid-meniscus-lens browser.newContext: Target page, context or browser has been closed
+130 0 https://horizonx.so/shaders/lissajous-laser-scope browser.newContext: Target page, context or browser has been closed
+131 0 https://horizonx.so/shaders/luminous-azure-flare browser.newContext: Target page, context or browser has been closed
+132 0 https://horizonx.so/shaders/luminous-jade-silk browser.newContext: Target page, context or browser has been closed
+133 0 https://horizonx.so/shaders/magenta-rose-jet browser.newContext: Target page, context or browser has been closed
+134 0 https://horizonx.so/shaders/magma-grid-river browser.newContext: Target page, context or browser has been closed
+135 0 https://horizonx.so/shaders/magma-ridge-wave browser.newContext: Target page, context or browser has been closed
+136 0 https://horizonx.so/shaders/magnetar-prussian-silk browser.newContext: Target page, context or browser has been closed
+137 0 https://horizonx.so/shaders/magnetic-dipole-flux browser.newContext: Target page, context or browser has been closed
+138 0 https://horizonx.so/shaders/metallic-cobalt-swell browser.newContext: Target page, context or browser has been closed
+139 0 https://horizonx.so/shaders/mezzotint-copperplate-relief browser.newContext: Target page, context or browser has been closed
+140 0 https://horizonx.so/shaders/midnight-indigo-flare browser.newContext: Target page, context or browser has been closed
+141 0 https://horizonx.so/shaders/mirage-indigo-orchid browser.newContext: Target page, context or browser has been closed
+142 0 https://horizonx.so/shaders/mirror-platinum-torus browser.newContext: Target page, context or browser has been closed
+143 0 https://horizonx.so/shaders/molten-amber-silk browser.newContext: Target page, context or browser has been closed
+144 0 https://horizonx.so/shaders/molten-amber-wave browser.newContext: Target page, context or browser has been closed
+145 0 https://horizonx.so/shaders/molten-bronze-swell browser.newContext: Target page, context or browser has been closed
+146 0 https://horizonx.so/shaders/molten-gold-horizon browser.newContext: Target page, context or browser has been closed
+147 0 https://horizonx.so/shaders/molten-gold-plume browser.newContext: Target page, context or browser has been closed
+148 0 https://horizonx.so/shaders/molten-rose-wave browser.newContext: Target page, context or browser has been closed
+149 0 https://horizonx.so/shaders/neon-candy-coral browser.newContext: Target page, context or browser has been closed
+150 0 https://horizonx.so/shaders/neon-pleat-rays browser.newContext: Target page, context or browser has been closed
+151 0 https://horizonx.so/shaders/nocturne-tanzanite-plume browser.newContext: Target page, context or browser has been closed
+152 0 https://horizonx.so/shaders/nordic-slate-flare browser.newContext: Target page, context or browser has been closed
+153 0 https://horizonx.so/shaders/nordic-slate-wave browser.newContext: Target page, context or browser has been closed
+154 0 https://horizonx.so/shaders/opaline-lazuli-silk browser.newContext: Target page, context or browser has been closed
+155 0 https://horizonx.so/shaders/opaline-violet-swell browser.newContext: Target page, context or browser has been closed
+156 0 https://horizonx.so/shaders/orchid-amethyst-silk browser.newContext: Target page, context or browser has been closed
+157 0 https://horizonx.so/shaders/orchid-cobalt-arch browser.newContext: Target page, context or browser has been closed
+158 0 https://horizonx.so/shaders/orchid-cobalt-grid browser.newContext: Target page, context or browser has been closed
+159 0 https://horizonx.so/shaders/orchid-coral-pleats browser.newContext: Target page, context or browser has been closed
+160 0 https://horizonx.so/shaders/orchid-limb-glow browser.newContext: Target page, context or browser has been closed
+161 0 https://horizonx.so/shaders/orion-citrine-silk browser.newContext: Target page, context or browser has been closed
+162 0 https://horizonx.so/shaders/pacific-turquoise-reef browser.newContext: Target page, context or browser has been closed
+163 0 https://horizonx.so/shaders/parabolic-lavender-arch browser.newContext: Target page, context or browser has been closed
+164 0 https://horizonx.so/shaders/peach-lavender-wave browser.newContext: Target page, context or browser has been closed
+165 0 https://horizonx.so/shaders/pelagic-cyan-silk browser.newContext: Target page, context or browser has been closed
+166 0 https://horizonx.so/shaders/peridot-lagoon-citrine browser.newContext: Target page, context or browser has been closed
+167 0 https://horizonx.so/shaders/periwinkle-electric-silk browser.newContext: Target page, context or browser has been closed
+168 0 https://horizonx.so/shaders/periwinkle-rose-cloud browser.newContext: Target page, context or browser has been closed
+169 0 https://horizonx.so/shaders/periwinkle-sapphire-mist browser.newContext: Target page, context or browser has been closed
+170 0 https://horizonx.so/shaders/periwinkle-starbloom-wave browser.newContext: Target page, context or browser has been closed
+171 0 https://horizonx.so/shaders/phosphor-cobalt-ribbon browser.newContext: Target page, context or browser has been closed
+172 0 https://horizonx.so/shaders/phosphor-lime-lagoon browser.newContext: Target page, context or browser has been closed
+173 0 https://horizonx.so/shaders/pleiades-cerulean-tide browser.newContext: Target page, context or browser has been closed
+174 0 https://horizonx.so/shaders/porcelain-azure-swell browser.newContext: Target page, context or browser has been closed
+175 0 https://horizonx.so/shaders/prism-cobalt-shafts browser.newContext: Target page, context or browser has been closed
+176 0 https://horizonx.so/shaders/prism-iris-lavender browser.newContext: Target page, context or browser has been closed
+177 0 https://horizonx.so/shaders/prism-laser-foil browser.newContext: Target page, context or browser has been closed
+178 0 https://horizonx.so/shaders/prism-pearl-canopy browser.newContext: Target page, context or browser has been closed
+179 0 https://horizonx.so/shaders/prism-plum-champagne browser.newContext: Target page, context or browser has been closed
+180 0 https://horizonx.so/shaders/prismatic-violet-silk browser.newContext: Target page, context or browser has been closed
+181 0 https://horizonx.so/shaders/pulsar-ember-silk browser.newContext: Target page, context or browser has been closed
+182 0 https://horizonx.so/shaders/quasar-fjord-silk browser.newContext: Target page, context or browser has been closed
+183 0 https://horizonx.so/shaders/rainbow-diffraction-grooves browser.newContext: Target page, context or browser has been closed
+184 0 https://horizonx.so/shaders/ribbed-ice-glass browser.newContext: Target page, context or browser has been closed
+185 0 https://horizonx.so/shaders/risograph-soy-overprint browser.newContext: Target page, context or browser has been closed
+186 0 https://horizonx.so/shaders/rose-sage-ribbon browser.newContext: Target page, context or browser has been closed
+187 0 https://horizonx.so/shaders/royal-lapis-wave browser.newContext: Target page, context or browser has been closed
+188 0 https://horizonx.so/shaders/saffron-mirage-nectar browser.newContext: Target page, context or browser has been closed
+189 0 https://horizonx.so/shaders/sakura-orchid-wave browser.newContext: Target page, context or browser has been closed
+190 0 https://horizonx.so/shaders/sapphire-twilight-mist browser.newContext: Target page, context or browser has been closed
+191 0 https://horizonx.so/shaders/scallop-cyan-veil browser.newContext: Target page, context or browser has been closed
+192 0 https://horizonx.so/shaders/scarlet-alabaster-wave browser.newContext: Target page, context or browser has been closed
+193 0 https://horizonx.so/shaders/scarlet-satin-wave browser.newContext: Target page, context or browser has been closed
+194 0 https://horizonx.so/shaders/selene-cinnabar-silk browser.newContext: Target page, context or browser has been closed
+195 0 https://horizonx.so/shaders/shadow-moon-sphere browser.newContext: Target page, context or browser has been closed
+196 0 https://horizonx.so/shaders/silk-fold-velvet browser.newContext: Target page, context or browser has been closed
+197 0 https://horizonx.so/shaders/silkscreen-duotone-mesh browser.newContext: Target page, context or browser has been closed
+198 0 https://horizonx.so/shaders/silver-laser-mist browser.newContext: Target page, context or browser has been closed
+199 0 https://horizonx.so/shaders/soap-film-interference browser.newContext: Target page, context or browser has been closed
+200 0 https://horizonx.so/shaders/solar-amber-beam browser.newContext: Target page, context or browser has been closed
+201 0 https://horizonx.so/shaders/solar-cobalt-wave browser.newContext: Target page, context or browser has been closed
+202 0 https://horizonx.so/shaders/solar-diagonal-beam browser.newContext: Target page, context or browser has been closed
+203 0 https://horizonx.so/shaders/solar-honey-drift browser.newContext: Target page, context or browser has been closed
+204 0 https://horizonx.so/shaders/solar-pillar-curtain browser.newContext: Target page, context or browser has been closed
+205 0 https://horizonx.so/shaders/solaris-violet-silk browser.newContext: Target page, context or browser has been closed
+206 0 https://horizonx.so/shaders/solstice-cerulean-silk browser.newContext: Target page, context or browser has been closed
+207 0 https://horizonx.so/shaders/solstice-copper-dawn browser.newContext: Target page, context or browser has been closed
+208 0 https://horizonx.so/shaders/sovereign-gold-silk browser.newContext: Target page, context or browser has been closed
+209 0 https://horizonx.so/shaders/spectral-caustic-weave browser.newContext: Target page, context or browser has been closed
+210 0 https://horizonx.so/shaders/steel-storm-slash browser.newContext: Target page, context or browser has been closed
+211 0 https://horizonx.so/shaders/sunburst-apricot-wave browser.newContext: Target page, context or browser has been closed
+212 0 https://horizonx.so/shaders/sunset-coral-swirl browser.newContext: Target page, context or browser has been closed
+213 0 https://horizonx.so/shaders/sunset-thermal-crown browser.newContext: Target page, context or browser has been closed
+214 0 https://horizonx.so/shaders/tangerine-cobalt-arch browser.newContext: Target page, context or browser has been closed
+215 0 https://horizonx.so/shaders/tangerine-sienna-dome browser.newContext: Target page, context or browser has been closed
+216 0 https://horizonx.so/shaders/terracotta-flame-silk browser.newContext: Target page, context or browser has been closed
+217 0 https://horizonx.so/shaders/tourmaline-sapphire-silk browser.newContext: Target page, context or browser has been closed
+218 0 https://horizonx.so/shaders/tourmaline-teal-aurora browser.newContext: Target page, context or browser has been closed
+219 0 https://horizonx.so/shaders/turing-coral-reaction browser.newContext: Target page, context or browser has been closed
+220 0 https://horizonx.so/shaders/turquoise-mint-contours browser.newContext: Target page, context or browser has been closed
+221 0 https://horizonx.so/shaders/twin-flame-orbs browser.newContext: Target page, context or browser has been closed
+222 0 https://horizonx.so/shaders/ultramarine-grid-silk browser.newContext: Target page, context or browser has been closed
+223 0 https://horizonx.so/shaders/velvet-billowing-plume browser.newContext: Target page, context or browser has been closed
+224 0 https://horizonx.so/shaders/velvet-plume-cloud browser.newContext: Target page, context or browser has been closed
+225 0 https://horizonx.so/shaders/verdigris-mint-lagoon browser.newContext: Target page, context or browser has been closed
+226 0 https://horizonx.so/shaders/veridian-strait-opal browser.newContext: Target page, context or browser has been closed
+227 0 https://horizonx.so/shaders/vermilion-ember-swell browser.newContext: Target page, context or browser has been closed
+228 0 https://horizonx.so/shaders/vermilion-nectarine-saddle browser.newContext: Target page, context or browser has been closed
+229 0 https://horizonx.so/shaders/vermilion-periwinkle-blades browser.newContext: Target page, context or browser has been closed
+230 0 https://horizonx.so/shaders/violet-iris-glass browser.newContext: Target page, context or browser has been closed
+231 0 https://horizonx.so/shaders/violet-orchid-arch browser.newContext: Target page, context or browser has been closed
+232 0 https://horizonx.so/shaders/violet-rosewater-arch browser.newContext: Target page, context or browser has been closed
+233 0 https://horizonx.so/shaders/volcanic-magma-silk browser.newContext: Target page, context or browser has been closed
+234 0 https://horizonx.so/shaders/voronoi-cellular-membrane browser.newContext: Target page, context or browser has been closed
+235 0 https://horizonx.so/shaders/vortex-chartreuse-mist browser.newContext: Target page, context or browser has been closed
+236 0 https://horizonx.so/shaders/warm-amber-silk browser.newContext: Target page, context or browser has been closed
+237 0 https://horizonx.so/shaders/wisteria-mist-sunburst browser.newContext: Target page, context or browser has been closed
+238 0 https://horizonx.so/shaders/woven-tapestry-linen browser.newContext: Target page, context or browser has been closed
+239 0 https://horizonx.so/shaders/zephyr-cyan-vortex browser.newContext: Target page, context or browser has been closed
+240 0 https://horizonx.so/shaders/zephyr-vermilion-crest browser.newContext: Target page, context or browser has been closed
+241 0 https://horizonx.so/mockups/device-mockup browser.newContext: Target page, context or browser has been closed
+242 0 https://horizonx.so/mockups/laptop-mockup browser.newContext: Target page, context or browser has been closed
+243 0 https://horizonx.so/mockups/tablet-mockup browser.newContext: Target page, context or browser has been closed
+244 0 https://horizonx.so/mockups/card-mockup browser.newContext: Target page, context or browser has been closed
+245 0 https://horizonx.so/mockups/watch-mockup browser.newContext: Target page, context or browser has been closed
+246 0 https://horizonx.so/mockups/credit-card-mockup browser.newContext: Target page, context or browser has been closed
+247 0 https://horizonx.so/mockups/glass-tile-mockup browser.newContext: Target page, context or browser has been closed
+248 0 https://horizonx.so/mockups/dune-card-mockup browser.newContext: Target page, context or browser has been closed
+249 0 https://horizonx.so/mockups/hand-mockup browser.newContext: Target page, context or browser has been closed
+1 200 https://horizonx.so/shaders/botanical-moss-folds
+2 200 https://horizonx.so/shaders/borealis-teal-dome
+3 200 https://horizonx.so/shaders/borealis-slate-silk
+4 200 https://horizonx.so/shaders/brushed-titanium-disc
+5 200 https://horizonx.so/shaders/burnished-bronze-silk
+6 200 https://horizonx.so/shaders/celadon-sea-veil
+7 200 https://horizonx.so/shaders/cerulean-cobalt-vermilion
+8 200 https://horizonx.so/shaders/cassini-sky-aquamarine
+9 0 https://horizonx.so/shaders/chartreuse-aqua-wave page.waitForTimeout: Target page, context or browser has been closed
+10 0 https://horizonx.so/shaders/cerulean-midnight-abyss page.screenshot: Target page, context or browser has been closed
+Call log:
+[2m  - taking page screenshot[22m
+[2m  - waiting for fonts to load...[22m
+[2m  - fonts loaded[22m
+
+11 0 https://horizonx.so/shaders/chladni-resonance-plate page.waitForTimeout: Target page, context or browser has been closed
+12 0 https://horizonx.so/shaders/cerulean-trench-wave page.screenshot: Target page, context or browser has been closed
+Browser logs:
+
+[pid=28664][err] [1217/202652.694984:INFO:CONSOLE:529] "%cStop! color:#e11d48;font-size:44px;font-weight:800;", source: https://horizonx.so/shaders/borealis-teal-dome (529)
+[pid=28664][err] [1217/202652.695097:INFO:CONSOLE:530] "%cThis browser feature is intended for developers. If someone told you to copy and paste something here to enable a HorizonX feature or to “hack” someone’s account, it is a scam. If you do it, that person will be able to access your account. font-size:16px;line-height:1.5;", source: https://horizonx.so/shaders/borealis-teal-dome (530)
+[pid=28664][err] [1217/202653.394701:INFO:CONSOLE:529] "%cStop! color:#e11d48;font-size:44px;font-weight:800;", source: https://horizonx.so/shaders/botanical-moss-folds (529)
+[pid=28664][err] [1217/202653.395217:INFO:CONSOLE:530] "%cThis browser feature is intended for developers. If someone told you to copy and paste something here to enable a HorizonX feature or to “hack” someone’s account, it is a scam. If you do it, that person will be able to access your account. font-size:16px;line-height:1.5;", source: https://horizonx.so/shaders/botanical-moss-folds (530)
+[pid=28664][err] [1217/202653.825517:INFO:CONSOLE:529] "%cStop! color:#e11d48;font-size:44px;font-weight:800;", source: https://horizonx.so/shaders/brushed-titanium-disc (529)
+[pid=28664][err] [1217/202653.825756:INFO:CONSOLE:530] "%cThis browser feature is intended for developers. If someone told you to copy and paste something here to enable a HorizonX feature or to “hack” someone’s account, it is a scam. If you do it, that person will be able to access your account. font-size:16px;line-height:1.5;", source: https://horizonx.so/shaders/brushed-titanium-disc (530)
+[pid=28664][err] [1217/202654.516483:INFO:CONSOLE:1] "Connecting to 'https://[2606:4700:4700::1111]/cdn-cgi/trace' violates the following Content Security Policy directive: "connect-src 'self' blob: properties: https://cdn.horizonx.so https://o4512375930290176.ingest.us.sentry.io https://api.stripe.com https://*.stripe.com https://link.com https://*.link.com https://accounts.google.com/gsi/ https://appleid.apple.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.tiktok.com https://*.tiktok.com https://www.facebook.com https://connect.facebook.net https://analytics.twitter.com https://t.co https://*.clarity.ms https://cloudflareinsights.com https://*.on.aws https://*.tiktokw.us https://www.google.com". The policy is report-only, so the violation has been logged but no further action has been taken.", source: https://horizonx.so/_app/immutable/chunks/w4bisIFh.js (1)
+[pid=28664][err] [1217/202654.517501:INFO:CONSOLE:1] "Connecting to 'https://[2606:4700:4700::1111]/cdn-cgi/trace' violates the following Content Security Policy directive: "connect-src 'self' blob: properties: https://cdn.horizonx.so https://o4512375930290176.ingest.us.sentry.io https://api.stripe.com https://*.stripe.com https://link.com https://*.link.com https://accounts.google.com/gsi/ https://appleid.apple.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.tiktok.com https://*.tiktok.com https://www.facebook.com https://connect.facebook.net https://analytics.twitter.com https://t.co https://*.clarity.ms https://cloudflareinsights.com https://*.on.aws https://*.tiktokw.us https://www.google.com". The policy is report-only, so the violation has been logged but no further action has been taken.", source: https://horizonx.so/_app/immutable/chunks/w4bisIFh.js (1)
+[pid=28664][err] [1217/202654.531647:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202654.531786:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202654.539907:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202654.539940:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202654.539963:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202658.169572:INFO:CONSOLE:1] "Connecting to 'https://[2606:4700:4700::1111]/cdn-cgi/trace' violates the following Content Security Policy directive: "connect-src 'self' blob: properties: https://cdn.horizonx.so https://o4512375930290176.ingest.us.sentry.io https://api.stripe.com https://*.stripe.com https://link.com https://*.link.com https://accounts.google.com/gsi/ https://appleid.apple.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.tiktok.com https://*.tiktok.com https://www.facebook.com https://connect.facebook.net https://analytics.twitter.com https://t.co https://*.clarity.ms https://cloudflareinsights.com https://*.on.aws https://*.tiktokw.us https://www.google.com". The policy is report-only, so the violation has been logged but no further action has been taken.", source: https://horizonx.so/_app/immutable/chunks/w4bisIFh.js (1)
+[pid=28664][err] [1217/202658.169870:INFO:CONSOLE:1] "Connecting to 'https://[2606:4700:4700::1111]/cdn-cgi/trace' violates the following Content Security Policy directive: "connect-src 'self' blob: properties: https://cdn.horizonx.so https://o4512375930290176.ingest.us.sentry.io https://api.stripe.com https://*.stripe.com https://link.com https://*.link.com https://accounts.google.com/gsi/ https://appleid.apple.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.tiktok.com https://*.tiktok.com https://www.facebook.com https://connect.facebook.net https://analytics.twitter.com https://t.co https://*.clarity.ms https://cloudflareinsights.com https://*.on.aws https://*.tiktokw.us https://www.google.com". The policy is report-only, so the violation has been logged but no further action has been taken.", source: https://horizonx.so/_app/immutable/chunks/w4bisIFh.js (1)
+[pid=28664][err] [1217/202658.174272:INFO:CONSOLE:1] "Connecting to 'https://[2606:4700:4700::1111]/cdn-cgi/trace' violates the following Content Security Policy directive: "connect-src 'self' blob: properties: https://cdn.horizonx.so https://o4512375930290176.ingest.us.sentry.io https://api.stripe.com https://*.stripe.com https://link.com https://*.link.com https://accounts.google.com/gsi/ https://appleid.apple.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.tiktok.com https://*.tiktok.com https://www.facebook.com https://connect.facebook.net https://analytics.twitter.com https://t.co https://*.clarity.ms https://cloudflareinsights.com https://*.on.aws https://*.tiktokw.us https://www.google.com". The policy is report-only, so the violation has been logged but no further action has been taken.", source: https://horizonx.so/_app/immutable/chunks/w4bisIFh.js (1)
+[pid=28664][err] [1217/202658.175175:INFO:CONSOLE:1] "Connecting to 'https://[2606:4700:4700::1111]/cdn-cgi/trace' violates the following Content Security Policy directive: "connect-src 'self' blob: properties: https://cdn.horizonx.so https://o4512375930290176.ingest.us.sentry.io https://api.stripe.com https://*.stripe.com https://link.com https://*.link.com https://accounts.google.com/gsi/ https://appleid.apple.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.tiktok.com https://*.tiktok.com https://www.facebook.com https://connect.facebook.net https://analytics.twitter.com https://t.co https://*.clarity.ms https://cloudflareinsights.com https://*.on.aws https://*.tiktokw.us https://www.google.com". The policy is report-only, so the violation has been logged but no further action has been taken.", source: https://horizonx.so/_app/immutable/chunks/w4bisIFh.js (1)
+[pid=28664][err] [1217/202658.184323:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202658.184415:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202658.184469:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202658.184542:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202658.184626:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202658.185175:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202658.187579:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202658.187675:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202658.187731:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202658.187781:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202658.199283:INFO:CONSOLE:1] "Connecting to 'https://[2606:4700:4700::1111]/cdn-cgi/trace' violates the following Content Security Policy directive: "connect-src 'self' blob: properties: https://cdn.horizonx.so https://o4512375930290176.ingest.us.sentry.io https://api.stripe.com https://*.stripe.com https://link.com https://*.link.com https://accounts.google.com/gsi/ https://appleid.apple.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.tiktok.com https://*.tiktok.com https://www.facebook.com https://connect.facebook.net https://analytics.twitter.com https://t.co https://*.clarity.ms https://cloudflareinsights.com https://*.on.aws https://*.tiktokw.us https://www.google.com". The policy is report-only, so the violation has been logged but no further action has been taken.", source: https://horizonx.so/_app/immutable/chunks/w4bisIFh.js (1)
+[pid=28664][err] [1217/202658.199606:INFO:CONSOLE:1] "Connecting to 'https://[2606:4700:4700::1111]/cdn-cgi/trace' violates the following Content Security Policy directive: "connect-src 'self' blob: properties: https://cdn.horizonx.so https://o4512375930290176.ingest.us.sentry.io https://api.stripe.com https://*.stripe.com https://link.com https://*.link.com https://accounts.google.com/gsi/ https://appleid.apple.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.tiktok.com https://*.tiktok.com https://www.facebook.com https://connect.facebook.net https://analytics.twitter.com https://t.co https://*.clarity.ms https://cloudflareinsights.com https://*.on.aws https://*.tiktokw.us https://www.google.com". The policy is report-only, so the violation has been logged but no further action has been taken.", source: https://horizonx.so/_app/immutable/chunks/w4bisIFh.js (1)
+[pid=28664][err] [1217/202658.211380:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202658.211589:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202658.211657:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202658.212613:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202658.212701:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202701.556138:INFO:CONSOLE:529] "%cStop! color:#e11d48;font-size:44px;font-weight:800;", source: https://horizonx.so/shaders/cassini-sky-aquamarine (529)
+[pid=28664][err] [1217/202701.556209:INFO:CONSOLE:530] "%cThis browser feature is intended for developers. If someone told you to copy and paste something here to enable a HorizonX feature or to “hack” someone’s account, it is a scam. If you do it, that person will be able to access your account. font-size:16px;line-height:1.5;", source: https://horizonx.so/shaders/cassini-sky-aquamarine (530)
+[pid=28664][err] [1217/202701.579731:INFO:CONSOLE:529] "%cStop! color:#e11d48;font-size:44px;font-weight:800;", source: https://horizonx.so/shaders/burnished-bronze-silk (529)
+[pid=28664][err] [1217/202701.579826:INFO:CONSOLE:530] "%cThis browser feature is intended for developers. If someone told you to copy and paste something here to enable a HorizonX feature or to “hack” someone’s account, it is a scam. If you do it, that person will be able to access your account. font-size:16px;line-height:1.5;", source: https://horizonx.so/shaders/burnished-bronze-silk (530)
+[pid=28664][err] [1217/202702.719619:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+[pid=28664][err] [1217/202702.719859:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+[pid=28664][err] [1217/202702.719867:WARNING:dbus/property.cc:94] Failed to connect to PropertiesChangedsignal.
+[pid=28664][err] [1217/202702.719945:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.Properties.GetAll: object_path= /org/freedesktop/UPower/devices/DisplayDevice: unknown error type:
+[pid=28664][err] [1217/202702.720010:WARNING:dbus/property.cc:174] GetAll request failed for: org.freedesktop.UPower.Device
+[pid=28664][err] [1217/202703.473086:INFO:CONSOLE:529] "%cStop! color:#e11d48;font-size:44px;font-weight:800;", source: https://horizonx.so/shaders/celadon-sea-veil (529)
+[pid=28664][err] [1217/202703.473262:INFO:CONSOLE:530] "%cThis browser feature is intended for developers. If someone told you to copy and paste something here to enable a HorizonX feature or to “hack” someone’s account, it is a scam. If you do it, that person will be able to access your account. font-size:16px;line-height:1.5;", source: https://horizonx.so/shaders/celadon-sea-veil (530)
+[pid=28664][err] [1217/202704.484677:INFO:CONSOLE:1] "Connecting to 'https://[2606:4700:4700::1111]/cdn-cgi/trace' violates the following Content Security Policy directive: "connect-src 'self' blob: properties: https://cdn.horizonx.so https://o4512375930290176.ingest.us.sentry.io https://api.stripe.com https://*.stripe.com https://link.com https://*.link.com https://accounts.google.com/gsi/ https://appleid.apple.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.tiktok.com https://*.tiktok.com https://www.facebook.com https://connect.facebook.net https://analytics.twitter.com https://t.co https://*.clarity.ms https://cloudflareinsights.com https://*.on.aws https://*.tiktokw.us https://www.google.com". The policy is report-only, so the violation has been logged but no further action has been taken.", source: https://horizonx.so/_app/immutable/chunks/w4bisIFh.js (1)
+[pid=28664][err] [1217/202704.491945:INFO:CONSOLE:1] "Connecting to 'https://[2606:4700:4700::1111]/cdn-cgi/trace' violates the following Content Security Policy directive: "connect-src 'self' blob: properties: https://cdn.horizonx.so https://o4512375930290176.ingest.us.sentry.io https://api.stripe.com https://*.stripe.com https://link.com https://*.link.com https://accounts.google.com/gsi/ https://appleid.apple.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.tiktok.com https://*.tiktok.com https://www.facebook.com https://connect.facebook.net https://analytics.twitter.com https://t.co https://*.clarity.ms https://cloudflareinsights.com https://*.on.aws https://*.tiktokw.us https://www.google.com". The policy is report-only, so the violation has been logged but no further action has been taken.", source: https://horizonx.so/_app/immutable/chunks/w4bisIFh.js (1)
+[pid=28664][err] [1217/202704.495711:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202704.495789:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202704.495887:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202704.495947:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202704.495994:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202704.797748:INFO:CONSOLE:1] "Connecting to 'https://[2606:4700:4700::1111]/cdn-cgi/trace' violates the following Content Security Policy directive: "connect-src 'self' blob: properties: https://cdn.horizonx.so https://o4512375930290176.ingest.us.sentry.io https://api.stripe.com https://*.stripe.com https://link.com https://*.link.com https://accounts.google.com/gsi/ https://appleid.apple.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.tiktok.com https://*.tiktok.com https://www.facebook.com https://connect.facebook.net https://analytics.twitter.com https://t.co https://*.clarity.ms https://cloudflareinsights.com https://*.on.aws https://*.tiktokw.us https://www.google.com". The policy is report-only, so the violation has been logged but no further action has been taken.", source: https://horizonx.so/_app/immutable/chunks/w4bisIFh.js (1)
+[pid=28664][err] [1217/202704.798120:INFO:CONSOLE:1] "Connecting to 'https://[2606:4700:4700::1111]/cdn-cgi/trace' violates the following Content Security Policy directive: "connect-src 'self' blob: properties: https://cdn.horizonx.so https://o4512375930290176.ingest.us.sentry.io https://api.stripe.com https://*.stripe.com https://link.com https://*.link.com https://accounts.google.com/gsi/ https://appleid.apple.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.tiktok.com https://*.tiktok.com https://www.facebook.com https://connect.facebook.net https://analytics.twitter.com https://t.co https://*.clarity.ms https://cloudflareinsights.com https://*.on.aws https://*.tiktokw.us https://www.google.com". The policy is report-only, so the violation has been logged but no further action has been taken.", source: https://horizonx.so/_app/immutable/chunks/w4bisIFh.js (1)
+[pid=28664][err] [1217/202704.868470:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202704.868560:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202704.868662:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202704.868783:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202704.868878:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202704.877945:INFO:CONSOLE:529] "%cStop! color:#e11d48;font-size:44px;font-weight:800;", source: https://horizonx.so/shaders/cerulean-cobalt-vermilion (529)
+[pid=28664][err] [1217/202704.877992:INFO:CONSOLE:530] "%cThis browser feature is intended for developers. If someone told you to copy and paste something here to enable a HorizonX feature or to “hack” someone’s account, it is a scam. If you do it, that person will be able to access your account. font-size:16px;line-height:1.5;", source: https://horizonx.so/shaders/cerulean-cobalt-vermilion (530)
+[pid=28664][err] [1217/202706.547549:INFO:CONSOLE:1] "Connecting to 'https://[2606:4700:4700::1111]/cdn-cgi/trace' violates the following Content Security Policy directive: "connect-src 'self' blob: properties: https://cdn.horizonx.so https://o4512375930290176.ingest.us.sentry.io https://api.stripe.com https://*.stripe.com https://link.com https://*.link.com https://accounts.google.com/gsi/ https://appleid.apple.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.tiktok.com https://*.tiktok.com https://www.facebook.com https://connect.facebook.net https://analytics.twitter.com https://t.co https://*.clarity.ms https://cloudflareinsights.com https://*.on.aws https://*.tiktokw.us https://www.google.com". The policy is report-only, so the violation has been logged but no further action has been taken.", source: https://horizonx.so/_app/immutable/chunks/w4bisIFh.js (1)
+[pid=28664][err] [1217/202706.548714:INFO:CONSOLE:1] "Connecting to 'https://[2606:4700:4700::1111]/cdn-cgi/trace' violates the following Content Security Policy directive: "connect-src 'self' blob: properties: https://cdn.horizonx.so https://o4512375930290176.ingest.us.sentry.io https://api.stripe.com https://*.stripe.com https://link.com https://*.link.com https://accounts.google.com/gsi/ https://appleid.apple.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.tiktok.com https://*.tiktok.com https://www.facebook.com https://connect.facebook.net https://analytics.twitter.com https://t.co https://*.clarity.ms https://cloudflareinsights.com https://*.on.aws https://*.tiktokw.us https://www.google.com". The policy is report-only, so the violation has been logged but no further action has been taken.", source: https://horizonx.so/_app/immutable/chunks/w4bisIFh.js (1)
+[pid=28664][err] [1217/202706.555909:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202706.556087:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202706.556205:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202706.556307:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202706.556402:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202710.292082:INFO:CONSOLE:1] "Connecting to 'https://[2606:4700:4700::1111]/cdn-cgi/trace' violates the following Content Security Policy directive: "connect-src 'self' blob: properties: https://cdn.horizonx.so https://o4512375930290176.ingest.us.sentry.io https://api.stripe.com https://*.stripe.com https://link.com https://*.link.com https://accounts.google.com/gsi/ https://appleid.apple.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.tiktok.com https://*.tiktok.com https://www.facebook.com https://connect.facebook.net https://analytics.twitter.com https://t.co https://*.clarity.ms https://cloudflareinsights.com https://*.on.aws https://*.tiktokw.us https://www.google.com". The policy is report-only, so the violation has been logged but no further action has been taken.", source: https://horizonx.so/_app/immutable/chunks/w4bisIFh.js (1)
+[pid=28664][err] [1217/202710.292705:INFO:CONSOLE:1] "Connecting to 'https://[2606:4700:4700::1111]/cdn-cgi/trace' violates the following Content Security Policy directive: "connect-src 'self' blob: properties: https://cdn.horizonx.so https://o4512375930290176.ingest.us.sentry.io https://api.stripe.com https://*.stripe.com https://link.com https://*.link.com https://accounts.google.com/gsi/ https://appleid.apple.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.tiktok.com https://*.tiktok.com https://www.facebook.com https://connect.facebook.net https://analytics.twitter.com https://t.co https://*.clarity.ms https://cloudflareinsights.com https://*.on.aws https://*.tiktokw.us https://www.google.com". The policy is report-only, so the violation has been logged but no further action has been taken.", source: https://horizonx.so/_app/immutable/chunks/w4bisIFh.js (1)
+[pid=28664][err] [1217/202710.294329:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202710.294420:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202710.296375:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202710.296469:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202710.296555:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202829.270765:ERROR:gpu/command_buffer/service/shared_image/shared_image_manager.cc:401] SharedImageManager::ProduceMemory: Trying to Produce a Memory representation from a non-existent mailbox.
+[pid=28664][err] [1217/202829.271204:ERROR:gpu/command_buffer/service/shared_image/shared_image_manager.cc:401] SharedImageManager::ProduceMemory: Trying to Produce a Memory representation from a non-existent mailbox.
+[pid=28664][err] [1217/202829.469651:INFO:CONSOLE:529] "%cStop! color:#e11d48;font-size:44px;font-weight:800;", source: https://horizonx.so/shaders/celadon-sea-veil (529)
+[pid=28664][err] [1217/202829.470158:INFO:CONSOLE:530] "%cThis browser feature is intended for developers. If someone told you to copy and paste something here to enable a HorizonX feature or to “hack” someone’s account, it is a scam. If you do it, that person will be able to access your account. font-size:16px;line-height:1.5;", source: https://horizonx.so/shaders/celadon-sea-veil (530)
+[pid=28664][err] [1217/202829.759455:ERROR:gpu/command_buffer/service/shared_image/shared_image_manager.cc:401] SharedImageManager::ProduceMemory: Trying to Produce a Memory representation from a non-existent mailbox.
+[pid=28664][err] [1217/202829.761143:ERROR:gpu/command_buffer/service/shared_image/shared_image_manager.cc:401] SharedImageManager::ProduceMemory: Trying to Produce a Memory representation from a non-existent mailbox.
+[pid=28664][err] [1217/202831.364443:INFO:CONSOLE:1] "Connecting to 'https://[2606:4700:4700::1111]/cdn-cgi/trace' violates the following Content Security Policy directive: "connect-src 'self' blob: properties: https://cdn.horizonx.so https://o4512375930290176.ingest.us.sentry.io https://api.stripe.com https://*.stripe.com https://link.com https://*.link.com https://accounts.google.com/gsi/ https://appleid.apple.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.tiktok.com https://*.tiktok.com https://www.facebook.com https://connect.facebook.net https://analytics.twitter.com https://t.co https://*.clarity.ms https://cloudflareinsights.com https://*.on.aws https://*.tiktokw.us https://www.google.com". The policy is report-only, so the violation has been logged but no further action has been taken.", source: https://horizonx.so/_app/immutable/chunks/w4bisIFh.js (1)
+[pid=28664][err] [1217/202831.364714:INFO:CONSOLE:1] "Connecting to 'https://[2606:4700:4700::1111]/cdn-cgi/trace' violates the following Content Security Policy directive: "connect-src 'self' blob: properties: https://cdn.horizonx.so https://o4512375930290176.ingest.us.sentry.io https://api.stripe.com https://*.stripe.com https://link.com https://*.link.com https://accounts.google.com/gsi/ https://appleid.apple.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.tiktok.com https://*.tiktok.com https://www.facebook.com https://connect.facebook.net https://analytics.twitter.com https://t.co https://*.clarity.ms https://cloudflareinsights.com https://*.on.aws https://*.tiktokw.us https://www.google.com". The policy is report-only, so the violation has been logged but no further action has been taken.", source: https://horizonx.so/_app/immutable/chunks/w4bisIFh.js (1)
+[pid=28664][err] [1217/202831.377805:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202831.377956:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202831.378085:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202831.378228:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202831.378294:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202831.411677:INFO:CONSOLE:529] "%cStop! color:#e11d48;font-size:44px;font-weight:800;", source: https://horizonx.so/shaders/cassini-sky-aquamarine (529)
+[pid=28664][err] [1217/202831.411887:INFO:CONSOLE:530] "%cThis browser feature is intended for developers. If someone told you to copy and paste something here to enable a HorizonX feature or to “hack” someone’s account, it is a scam. If you do it, that person will be able to access your account. font-size:16px;line-height:1.5;", source: https://horizonx.so/shaders/cassini-sky-aquamarine (530)
+[pid=28664][err] [1217/202831.419547:INFO:CONSOLE:529] "%cStop! color:#e11d48;font-size:44px;font-weight:800;", source: https://horizonx.so/shaders/burnished-bronze-silk (529)
+[pid=28664][err] [1217/202831.421153:INFO:CONSOLE:530] "%cThis browser feature is intended for developers. If someone told you to copy and paste something here to enable a HorizonX feature or to “hack” someone’s account, it is a scam. If you do it, that person will be able to access your account. font-size:16px;line-height:1.5;", source: https://horizonx.so/shaders/burnished-bronze-silk (530)
+[pid=28664][err] [1217/202832.455100:INFO:CONSOLE:529] "%cStop! color:#e11d48;font-size:44px;font-weight:800;", source: https://horizonx.so/shaders/cerulean-cobalt-vermilion (529)
+[pid=28664][err] [1217/202832.455183:INFO:CONSOLE:530] "%cThis browser feature is intended for developers. If someone told you to copy and paste something here to enable a HorizonX feature or to “hack” someone’s account, it is a scam. If you do it, that person will be able to access your account. font-size:16px;line-height:1.5;", source: https://horizonx.so/shaders/cerulean-cobalt-vermilion (530)
+[pid=28664][err] [1217/202834.665447:INFO:CONSOLE:1] "Connecting to 'https://[2606:4700:4700::1111]/cdn-cgi/trace' violates the following Content Security Policy directive: "connect-src 'self' blob: properties: https://cdn.horizonx.so https://o4512375930290176.ingest.us.sentry.io https://api.stripe.com https://*.stripe.com https://link.com https://*.link.com https://accounts.google.com/gsi/ https://appleid.apple.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.tiktok.com https://*.tiktok.com https://www.facebook.com https://connect.facebook.net https://analytics.twitter.com https://t.co https://*.clarity.ms https://cloudflareinsights.com https://*.on.aws https://*.tiktokw.us https://www.google.com". The policy is report-only, so the violation has been logged but no further action has been taken.", source: https://horizonx.so/_app/immutable/chunks/w4bisIFh.js (1)
+[pid=28664][err] [1217/202834.666289:INFO:CONSOLE:1] "Connecting to 'https://[2606:4700:4700::1111]/cdn-cgi/trace' violates the following Content Security Policy directive: "connect-src 'self' blob: properties: https://cdn.horizonx.so https://o4512375930290176.ingest.us.sentry.io https://api.stripe.com https://*.stripe.com https://link.com https://*.link.com https://accounts.google.com/gsi/ https://appleid.apple.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.tiktok.com https://*.tiktok.com https://www.facebook.com https://connect.facebook.net https://analytics.twitter.com https://t.co https://*.clarity.ms https://cloudflareinsights.com https://*.on.aws https://*.tiktokw.us https://www.google.com". The policy is report-only, so the violation has been logged but no further action has been taken.", source: https://horizonx.so/_app/immutable/chunks/w4bisIFh.js (1)
+[pid=28664][err] [1217/202834.679943:INFO:CONSOLE:1] "Connecting to 'https://[2606:4700:4700::1111]/cdn-cgi/trace' violates the following Content Security Policy directive: "connect-src 'self' blob: properties: https://cdn.horizonx.so https://o4512375930290176.ingest.us.sentry.io https://api.stripe.com https://*.stripe.com https://link.com https://*.link.com https://accounts.google.com/gsi/ https://appleid.apple.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.tiktok.com https://*.tiktok.com https://www.facebook.com https://connect.facebook.net https://analytics.twitter.com https://t.co https://*.clarity.ms https://cloudflareinsights.com https://*.on.aws https://*.tiktokw.us https://www.google.com". The policy is report-only, so the violation has been logged but no further action has been taken.", source: https://horizonx.so/_app/immutable/chunks/w4bisIFh.js (1)
+[pid=28664][err] [1217/202834.680233:INFO:CONSOLE:1] "Connecting to 'https://[2606:4700:4700::1111]/cdn-cgi/trace' violates the following Content Security Policy directive: "connect-src 'self' blob: properties: https://cdn.horizonx.so https://o4512375930290176.ingest.us.sentry.io https://api.stripe.com https://*.stripe.com https://link.com https://*.link.com https://accounts.google.com/gsi/ https://appleid.apple.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.tiktok.com https://*.tiktok.com https://www.facebook.com https://connect.facebook.net https://analytics.twitter.com https://t.co https://*.clarity.ms https://cloudflareinsights.com https://*.on.aws https://*.tiktokw.us https://www.google.com". The policy is report-only, so the violation has been logged but no further action has been taken.", source: https://horizonx.so/_app/immutable/chunks/w4bisIFh.js (1)
+[pid=28664][err] [1217/202834.680429:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202834.680500:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202834.680567:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202834.680633:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202834.680702:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202834.685796:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202834.686252:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202834.686937:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202834.687232:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202834.687363:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202834.943785:INFO:CONSOLE:1] "Connecting to 'https://[2606:4700:4700::1111]/cdn-cgi/trace' violates the following Content Security Policy directive: "connect-src 'self' blob: properties: https://cdn.horizonx.so https://o4512375930290176.ingest.us.sentry.io https://api.stripe.com https://*.stripe.com https://link.com https://*.link.com https://accounts.google.com/gsi/ https://appleid.apple.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.tiktok.com https://*.tiktok.com https://www.facebook.com https://connect.facebook.net https://analytics.twitter.com https://t.co https://*.clarity.ms https://cloudflareinsights.com https://*.on.aws https://*.tiktokw.us https://www.google.com". The policy is report-only, so the violation has been logged but no further action has been taken.", source: https://horizonx.so/_app/immutable/chunks/w4bisIFh.js (1)
+[pid=28664][err] [1217/202834.944319:INFO:CONSOLE:1] "Connecting to 'https://[2606:4700:4700::1111]/cdn-cgi/trace' violates the following Content Security Policy directive: "connect-src 'self' blob: properties: https://cdn.horizonx.so https://o4512375930290176.ingest.us.sentry.io https://api.stripe.com https://*.stripe.com https://link.com https://*.link.com https://accounts.google.com/gsi/ https://appleid.apple.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.tiktok.com https://*.tiktok.com https://www.facebook.com https://connect.facebook.net https://analytics.twitter.com https://t.co https://*.clarity.ms https://cloudflareinsights.com https://*.on.aws https://*.tiktokw.us https://www.google.com". The policy is report-only, so the violation has been logged but no further action has been taken.", source: https://horizonx.so/_app/immutable/chunks/w4bisIFh.js (1)
+[pid=28664][err] [1217/202834.959650:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202834.959873:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202834.959974:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202834.960043:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202834.960115:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202838.371063:INFO:CONSOLE:529] "%cStop! color:#e11d48;font-size:44px;font-weight:800;", source: https://horizonx.so/shaders/cerulean-midnight-abyss (529)
+[pid=28664][err] [1217/202838.371117:INFO:CONSOLE:530] "%cThis browser feature is intended for developers. If someone told you to copy and paste something here to enable a HorizonX feature or to “hack” someone’s account, it is a scam. If you do it, that person will be able to access your account. font-size:16px;line-height:1.5;", source: https://horizonx.so/shaders/cerulean-midnight-abyss (530)
+[pid=28664][err] [1217/202838.468692:INFO:CONSOLE:529] "%cStop! color:#e11d48;font-size:44px;font-weight:800;", source: https://horizonx.so/shaders/cerulean-trench-wave (529)
+[pid=28664][err] [1217/202838.468956:INFO:CONSOLE:530] "%cThis browser feature is intended for developers. If someone told you to copy and paste something here to enable a HorizonX feature or to “hack” someone’s account, it is a scam. If you do it, that person will be able to access your account. font-size:16px;line-height:1.5;", source: https://horizonx.so/shaders/cerulean-trench-wave (530)
+[pid=28664][err] [1217/202840.700794:INFO:CONSOLE:1] "Connecting to 'https://[2606:4700:4700::1111]/cdn-cgi/trace' violates the following Content Security Policy directive: "connect-src 'self' blob: properties: https://cdn.horizonx.so https://o4512375930290176.ingest.us.sentry.io https://api.stripe.com https://*.stripe.com https://link.com https://*.link.com https://accounts.google.com/gsi/ https://appleid.apple.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.tiktok.com https://*.tiktok.com https://www.facebook.com https://connect.facebook.net https://analytics.twitter.com https://t.co https://*.clarity.ms https://cloudflareinsights.com https://*.on.aws https://*.tiktokw.us https://www.google.com". The policy is report-only, so the violation has been logged but no further action has been taken.", source: https://horizonx.so/_app/immutable/chunks/w4bisIFh.js (1)
+[pid=28664][err] [1217/202840.701340:INFO:CONSOLE:1] "Connecting to 'https://[2606:4700:4700::1111]/cdn-cgi/trace' violates the following Content Security Policy directive: "connect-src 'self' blob: properties: https://cdn.horizonx.so https://o4512375930290176.ingest.us.sentry.io https://api.stripe.com https://*.stripe.com https://link.com https://*.link.com https://accounts.google.com/gsi/ https://appleid.apple.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.tiktok.com https://*.tiktok.com https://www.facebook.com https://connect.facebook.net https://analytics.twitter.com https://t.co https://*.clarity.ms https://cloudflareinsights.com https://*.on.aws https://*.tiktokw.us https://www.google.com". The policy is report-only, so the violation has been logged but no further action has been taken.", source: https://horizonx.so/_app/immutable/chunks/w4bisIFh.js (1)
+[pid=28664][err] [1217/202840.716143:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202840.716377:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202840.716528:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202840.716657:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202840.716856:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202840.779527:INFO:CONSOLE:1] "Connecting to 'https://[2606:4700:4700::1111]/cdn-cgi/trace' violates the following Content Security Policy directive: "connect-src 'self' blob: properties: https://cdn.horizonx.so https://o4512375930290176.ingest.us.sentry.io https://api.stripe.com https://*.stripe.com https://link.com https://*.link.com https://accounts.google.com/gsi/ https://appleid.apple.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.tiktok.com https://*.tiktok.com https://www.facebook.com https://connect.facebook.net https://analytics.twitter.com https://t.co https://*.clarity.ms https://cloudflareinsights.com https://*.on.aws https://*.tiktokw.us https://www.google.com". The policy is report-only, so the violation has been logged but no further action has been taken.", source: https://horizonx.so/_app/immutable/chunks/w4bisIFh.js (1)
+[pid=28664][err] [1217/202840.779908:INFO:CONSOLE:1] "Connecting to 'https://[2606:4700:4700::1111]/cdn-cgi/trace' violates the following Content Security Policy directive: "connect-src 'self' blob: properties: https://cdn.horizonx.so https://o4512375930290176.ingest.us.sentry.io https://api.stripe.com https://*.stripe.com https://link.com https://*.link.com https://accounts.google.com/gsi/ https://appleid.apple.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.tiktok.com https://*.tiktok.com https://www.facebook.com https://connect.facebook.net https://analytics.twitter.com https://t.co https://*.clarity.ms https://cloudflareinsights.com https://*.on.aws https://*.tiktokw.us https://www.google.com". The policy is report-only, so the violation has been logged but no further action has been taken.", source: https://horizonx.so/_app/immutable/chunks/w4bisIFh.js (1)
+[pid=28664][err] [1217/202840.789692:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202840.790497:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202840.790632:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202840.790685:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202840.790807:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202840.855744:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+[pid=28664][err] [1217/202840.855794:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+[pid=28664][err] [1217/202840.856973:WARNING:dbus/property.cc:94] Failed to connect to PropertiesChangedsignal.
+[pid=28664][err] [1217/202840.857035:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.Properties.GetAll: object_path= /org/freedesktop/UPower/devices/DisplayDevice: unknown error type:
+[pid=28664][err] [1217/202840.857050:WARNING:dbus/property.cc:174] GetAll request failed for: org.freedesktop.UPower.Device
+[pid=28664][err] [1217/202842.079086:INFO:CONSOLE:529] "%cStop! color:#e11d48;font-size:44px;font-weight:800;", source: https://horizonx.so/shaders/chartreuse-aqua-wave (529)
+[pid=28664][err] [1217/202842.079157:INFO:CONSOLE:530] "%cThis browser feature is intended for developers. If someone told you to copy and paste something here to enable a HorizonX feature or to “hack” someone’s account, it is a scam. If you do it, that person will be able to access your account. font-size:16px;line-height:1.5;", source: https://horizonx.so/shaders/chartreuse-aqua-wave (530)
+[pid=28664][err] [1217/202843.294090:INFO:CONSOLE:529] "%cStop! color:#e11d48;font-size:44px;font-weight:800;", source: https://horizonx.so/shaders/chladni-resonance-plate (529)
+[pid=28664][err] [1217/202843.294148:INFO:CONSOLE:530] "%cThis browser feature is intended for developers. If someone told you to copy and paste something here to enable a HorizonX feature or to “hack” someone’s account, it is a scam. If you do it, that person will be able to access your account. font-size:16px;line-height:1.5;", source: https://horizonx.so/shaders/chladni-resonance-plate (530)
+[pid=28664][err] [1217/202844.233682:INFO:CONSOLE:1] "Connecting to 'https://[2606:4700:4700::1111]/cdn-cgi/trace' violates the following Content Security Policy directive: "connect-src 'self' blob: properties: https://cdn.horizonx.so https://o4512375930290176.ingest.us.sentry.io https://api.stripe.com https://*.stripe.com https://link.com https://*.link.com https://accounts.google.com/gsi/ https://appleid.apple.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.tiktok.com https://*.tiktok.com https://www.facebook.com https://connect.facebook.net https://analytics.twitter.com https://t.co https://*.clarity.ms https://cloudflareinsights.com https://*.on.aws https://*.tiktokw.us https://www.google.com". The policy is report-only, so the violation has been logged but no further action has been taken.", source: https://horizonx.so/_app/immutable/chunks/w4bisIFh.js (1)
+[pid=28664][err] [1217/202844.234029:INFO:CONSOLE:1] "Connecting to 'https://[2606:4700:4700::1111]/cdn-cgi/trace' violates the following Content Security Policy directive: "connect-src 'self' blob: properties: https://cdn.horizonx.so https://o4512375930290176.ingest.us.sentry.io https://api.stripe.com https://*.stripe.com https://link.com https://*.link.com https://accounts.google.com/gsi/ https://appleid.apple.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.tiktok.com https://*.tiktok.com https://www.facebook.com https://connect.facebook.net https://analytics.twitter.com https://t.co https://*.clarity.ms https://cloudflareinsights.com https://*.on.aws https://*.tiktokw.us https://www.google.com". The policy is report-only, so the violation has been logged but no further action has been taken.", source: https://horizonx.so/_app/immutable/chunks/w4bisIFh.js (1)
+[pid=28664][err] [1217/202844.245229:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202844.245420:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202844.246535:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202844.246593:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664][err] [1217/202844.246654:INFO:CONSOLE:3] "The specified value "" does not conform to the required format.  The value must be a valid CSS color.", source: https://horizonx.so/_app/immutable/chunks/DifNnUKo.js (3)
+[pid=28664] <gracefully close start>
+Call log:
+[2m  - taking page screenshot[22m
+[2m  - waiting for fonts to load...[22m
+[2m  - fonts loaded[22m
+
+13 0 https://horizonx.so/shaders/chroma-phase-ribbons browser.newContext: Target page, context or browser has been closed
+14 0 https://horizonx.so/shaders/cinnabar-flame-silk browser.newContext: Target page, context or browser has been closed
+15 0 https://horizonx.so/shaders/citrine-gold-plume browser.newContext: Target page, context or browser has been closed
+16 0 https://horizonx.so/shaders/cmyk-rosette-halftone browser.newContext: Target page, context or browser has been closed
+17 0 https://horizonx.so/shaders/coastal-mist-horizon browser.newContext: Target page, context or browser has been closed
+18 0 https://horizonx.so/shaders/cobalt-bowtie-wave browser.newContext: Target page, context or browser has been closed
+19 0 https://horizonx.so/shaders/cobalt-electric-ribbon browser.newContext: Target page, context or browser has been closed
+20 0 https://horizonx.so/shaders/cobalt-lilac-contours browser.newContext: Target page, context or browser has been closed
+1 200 https://horizonx.so/shaders/cerulean-trench-wave
+2 200 https://horizonx.so/shaders/cerulean-midnight-abyss
+3 200 https://horizonx.so/shaders/chartreuse-aqua-wave
+4 200 https://horizonx.so/shaders/chladni-resonance-plate
+5 200 https://horizonx.so/shaders/citrine-gold-plume
+6 200 https://horizonx.so/shaders/cmyk-rosette-halftone
+7 200 https://horizonx.so/shaders/cinnabar-flame-silk
+8 200 https://horizonx.so/shaders/chroma-phase-ribbons
+9 200 https://horizonx.so/shaders/cobalt-electric-ribbon
+10 200 https://horizonx.so/shaders/coastal-mist-horizon
+11 200 https://horizonx.so/shaders/cobalt-bowtie-wave
+12 200 https://horizonx.so/shaders/cobalt-lilac-contours
+13 200 https://horizonx.so/shaders/cobalt-magenta-prism
+14 200 https://horizonx.so/shaders/cobalt-mint-veil
+15 200 https://horizonx.so/shaders/cobalt-seafoam-silk
+16 200 https://horizonx.so/shaders/cobalt-solar-silk
+1 200 https://horizonx.so/cursors
+2 200 https://horizonx.so/cursors/crosshair
+3 200 https://horizonx.so/cursors/butterfly
+4 200 https://horizonx.so/cursors/bit-arrow
+5 200 https://horizonx.so/cursors/dot-ring
+6 200 https://horizonx.so/cursors/figma
+7 200 https://horizonx.so/cursors/ghost
+8 200 https://horizonx.so/cursors/liquid-glass
+9 200 https://horizonx.so/cursors/magnetic
+10 200 https://horizonx.so/cursors/pixel-trail
+11 200 https://horizonx.so/cursors/silky
+12 200 https://horizonx.so/cursors/stardust
+13 200 https://horizonx.so/cursors/variable-type
+14 200 https://horizonx.so/cursors/y2k-cherry
+15 200 https://horizonx.so/logos/amber-bird
+16 200 https://horizonx.so/logos/blue-current
+17 200 https://horizonx.so/logos/blue-spire
+18 200 https://horizonx.so/logos/blue-pinwheel
+19 200 https://horizonx.so/logos/copper-quarters
+20 200 https://horizonx.so/logos/folded-layers
+21 200 https://horizonx.so/logos/gold-sparkle
+22 200 https://horizonx.so/logos/green-sapling
+23 200 https://horizonx.so/logos/lilac-compass
+24 200 https://horizonx.so/logos/lime-fold
+25 200 https://horizonx.so/logos/lime-notch
+26 200 https://horizonx.so/logos/maroon-eight
+27 200 https://horizonx.so/logos/olive-diamonds
+28 200 https://horizonx.so/logos/open-cube
+29 200 https://horizonx.so/logos/orange-splat
+30 200 https://horizonx.so/logos/pixel-cross
+31 200 https://horizonx.so/logos/red-bow
+32 200 https://horizonx.so/logos/red-glitch
+33 200 https://horizonx.so/logos/ringed-planet
+34 200 https://horizonx.so/logos/spark-streak
+35 200 https://horizonx.so/logos/stacked-planes
+36 200 https://horizonx.so/logos/tan-quad
+37 200 https://horizonx.so/logos/twin-arches
+38 200 https://horizonx.so/logos/violet-frame
+39 200 https://horizonx.so/mockups/ajar-box-mockup
+40 200 https://horizonx.so/logos/violet-knots
+41 200 https://horizonx.so/mockups/cap-mockup
+42 200 https://horizonx.so/mockups/chips-bag-mockup
+43 200 https://horizonx.so/mockups/cube-box-mockup
+44 200 https://horizonx.so/mockups/device-mockup
+45 200 https://horizonx.so/mockups/coffee-bean-bed-mockup
+46 200 https://horizonx.so/mockups/gable-box-mockup
+47 200 https://horizonx.so/mockups/home-display-mockup
+48 200 https://horizonx.so/mockups/laptop-mockup
+49 200 https://horizonx.so/mockups/matchbox-mockup
+50 200 https://horizonx.so/mockups/phone-duo-mockup
+51 200 https://horizonx.so/mockups/rock-tablet-mockup
+52 200 https://horizonx.so/mockups/slate-tablet-mockup
+53 200 https://horizonx.so/mockups/stage-mockup
+54 200 https://horizonx.so/mockups/tote-bag-mockup
+55 200 https://horizonx.so/shaders/coral-flame-rise
+56 200 https://horizonx.so/mockups/wide-fold-mockup
+57 200 https://horizonx.so/shaders/crimson-azure-beam
+58 200 https://horizonx.so/shaders/crimson-velvet-aurora
+59 200 https://horizonx.so/shaders/crimsoncorona-solar-silk
+60 200 https://horizonx.so/shaders/damascus-folded-steel
+61 200 https://horizonx.so/shaders/deep-teal-folds
+62 200 https://horizonx.so/shaders/ember-ice-packet
+63 200 https://horizonx.so/shaders/electric-orchid-silk
+64 200 https://horizonx.so/shaders/fluted-cathedral-glass
+65 200 https://horizonx.so/shaders/flamingo-coral-wave
+66 200 https://horizonx.so/shaders/glacial-cobalt-horizon
+67 200 https://horizonx.so/shaders/horizon-arc-cobalt
+68 200 https://horizonx.so/shaders/glacial-vertical-cascade
+69 200 https://horizonx.so/shaders/hyperion-scarlet-plume
+70 200 https://horizonx.so/shaders/imperial-violet-silk
+71 200 https://horizonx.so/shaders/indigo-peach-contours
+72 200 https://horizonx.so/shaders/jade-moss-silk
+73 200 https://horizonx.so/shaders/kinetic-fuchsia-vortex
+74 200 https://horizonx.so/shaders/lagoon-nebula-tide
+75 200 https://horizonx.so/shaders/lilac-azure-sky
+76 200 https://horizonx.so/shaders/lissajous-laser-scope
+77 200 https://horizonx.so/shaders/magenta-rose-jet
+78 200 https://horizonx.so/shaders/magnetar-prussian-silk
+79 200 https://horizonx.so/shaders/mirage-indigo-orchid
+80 200 https://horizonx.so/shaders/metallic-cobalt-swell
+81 200 https://horizonx.so/shaders/molten-amber-wave
+82 200 https://horizonx.so/shaders/molten-gold-plume
+83 200 https://horizonx.so/shaders/nordic-slate-flare
+84 200 https://horizonx.so/shaders/neon-pleat-rays
+85 200 https://horizonx.so/shaders/opaline-lazuli-silk
+86 200 https://horizonx.so/shaders/orchid-cobalt-arch
+87 200 https://horizonx.so/shaders/parabolic-lavender-arch
+88 200 https://horizonx.so/shaders/orchid-limb-glow
+89 200 https://horizonx.so/shaders/pelagic-cyan-silk
+90 200 https://horizonx.so/shaders/periwinkle-rose-cloud
+91 200 https://horizonx.so/shaders/porcelain-azure-swell
+92 200 https://horizonx.so/shaders/phosphor-lime-lagoon
+93 200 https://horizonx.so/shaders/prism-laser-foil
+94 200 https://horizonx.so/shaders/ribbed-ice-glass
+95 200 https://horizonx.so/shaders/quasar-fjord-silk
+96 200 https://horizonx.so/shaders/royal-lapis-wave
+97 200 https://horizonx.so/shaders/sapphire-twilight-mist
+98 200 https://horizonx.so/shaders/silver-laser-mist
+99 200 https://horizonx.so/shaders/solar-diagonal-beam
+100 200 https://horizonx.so/shaders/scarlet-satin-wave
+101 200 https://horizonx.so/shaders/soap-film-interference
+102 200 https://horizonx.so/shaders/solaris-violet-silk
+103 200 https://horizonx.so/shaders/sovereign-gold-silk
+104 200 https://horizonx.so/shaders/tourmaline-sapphire-silk
+105 200 https://horizonx.so/shaders/sunset-thermal-crown
+106 200 https://horizonx.so/shaders/turquoise-mint-contours
+107 200 https://horizonx.so/shaders/verdigris-mint-lagoon
+108 200 https://horizonx.so/shaders/violet-orchid-arch
+109 200 https://horizonx.so/shaders/vermilion-nectarine-saddle
+110 200 https://horizonx.so/tools/ai-chat-input
+111 200 https://horizonx.so/tools/appear-text
+112 200 https://horizonx.so/tools/beacon-tabs
+113 200 https://horizonx.so/svg-to-3d
+114 200 https://horizonx.so/shaders/voronoi-cellular-membrane
+115 200 https://horizonx.so/shaders/woven-tapestry-linen
+116 200 https://horizonx.so/tools/border-glow
+117 200 https://horizonx.so/tools/capsule-stack
+118 200 https://horizonx.so/tools/card-stair
+119 200 https://horizonx.so/tools/comparison-slider
+120 200 https://horizonx.so/tools/cinema-arc-carousel
+121 200 https://horizonx.so/tools/curtain-menu
+122 200 https://horizonx.so/tools/cinematic-preloader
+123 200 https://horizonx.so/tools/diagonal-fill-checkbox
+124 200 https://horizonx.so/tools/crystal-hand
+125 200 https://horizonx.so/tools/effort-slider-glass
+126 200 https://horizonx.so/tools/effort-slider-precision
+127 200 https://horizonx.so/tools/entrance-bloom
+128 200 https://horizonx.so/tools/drip-fall-carousel
+129 200 https://horizonx.so/tools/cyber-gallery
+130 200 https://horizonx.so/tools/expanding-search
+131 200 https://horizonx.so/tools/ember-eclipse
+132 200 https://horizonx.so/tools/firework-todo-checkbox
+133 200 https://horizonx.so/tools/flowing-menu
+134 200 https://horizonx.so/tools/gallery-orbit
+135 200 https://horizonx.so/tools/gallery-stack
+136 200 https://horizonx.so/tools/gallery-zoom
+137 200 https://horizonx.so/tools/glass-arc-carousel
+138 200 https://horizonx.so/tools/fold-carousel
+139 200 https://horizonx.so/tools/glass-radio
+140 200 https://horizonx.so/tools/glyph-sphere
+141 200 https://horizonx.so/tools/gravity-well
+142 200 https://horizonx.so/tools/glass-exit-carousel
+143 200 https://horizonx.so/tools/glow-box
+144 200 https://horizonx.so/tools/grid-dive
+145 200 https://horizonx.so/tools/grid-tunnel
+146 200 https://horizonx.so/tools/halo-drift-button-decode
+147 200 https://horizonx.so/tools/halo-drift-button-ripple
+148 200 https://horizonx.so/tools/horizon-loader
+149 200 https://horizonx.so/tools/halo-drift-button-sparks
+150 200 https://horizonx.so/tools/hover-burst
+151 200 https://horizonx.so/tools/hover-curtain
+152 200 https://horizonx.so/tools/hover-diagonal
+153 200 https://horizonx.so/tools/hover-seam
+154 200 https://horizonx.so/tools/hover-placard
+155 200 https://horizonx.so/tools/hover-spiral
+156 200 https://horizonx.so/tools/hover-static
+157 200 https://horizonx.so/tools/hover-wipe
+158 200 https://horizonx.so/tools/immersive-motion
+159 200 https://horizonx.so/tools/letters-menu
+160 200 https://horizonx.so/tools/join-button
+161 200 https://horizonx.so/tools/interior-glitch-gallery
+162 200 https://horizonx.so/tools/light-rays-cathedral
+163 200 https://horizonx.so/tools/light-rays-mono-ink
+164 200 https://horizonx.so/tools/light-rays-flashlight
+165 200 https://horizonx.so/tools/light-rays-projector
+166 200 https://horizonx.so/tools/light-rays-occlusion
+167 200 https://horizonx.so/tools/loader-apple-breathe
+168 200 https://horizonx.so/tools/loader-bobbing-dots
+169 200 https://horizonx.so/tools/liquid-distortion
+170 200 https://horizonx.so/tools/light-rays-sunrise
+171 200 https://horizonx.so/tools/liquid-lens-logo
+172 200 https://horizonx.so/tools/loader-breathing-glow
+173 200 https://horizonx.so/tools/loader-comet-spinner
+174 200 https://horizonx.so/tools/loader-dots-ring
+175 200 https://horizonx.so/tools/loader-dynamic-island
+176 200 https://horizonx.so/tools/loader-fluid-dot-orbit
+177 200 https://horizonx.so/tools/loader-haptic-ring
+178 200 https://horizonx.so/tools/loader-liquid-dots
+179 200 https://horizonx.so/tools/loader-orbiting-circles
+180 200 https://horizonx.so/tools/loader-profile-skeleton
+181 200 https://horizonx.so/tools/loader-pulse-dots
+182 200 https://horizonx.so/tools/loader-ripple-effect
+183 200 https://horizonx.so/tools/loader-square-spinner
+184 200 https://horizonx.so/tools/loader-symmetric-wave
+185 200 https://horizonx.so/tools/loader-twin-orbit
+186 200 https://horizonx.so/tools/mask-glitch
+187 200 https://horizonx.so/tools/morph-breadcrumb
+188 200 https://horizonx.so/tools/motion-cadence
+189 200 https://horizonx.so/tools/motion-facet
+190 200 https://horizonx.so/tools/motion-poster
+191 200 https://horizonx.so/tools/motion-stack
+192 200 https://horizonx.so/tools/motion-trail
+193 200 https://horizonx.so/tools/lumen-rise
+194 200 https://horizonx.so/tools/neumorphic-led-switch
+195 200 https://horizonx.so/tools/orb-composing
+196 200 https://horizonx.so/tools/opal-loop
+197 200 https://horizonx.so/tools/orb-listening
+198 200 https://horizonx.so/tools/orb-solving
+199 200 https://horizonx.so/tools/orbit-archive
+200 200 https://horizonx.so/tools/parallax-totem
+201 200 https://horizonx.so/tools/orbit-nav
+202 200 https://horizonx.so/tools/particle-pulse
+203 200 https://horizonx.so/tools/particle-wobble
+204 200 https://horizonx.so/tools/pixel-card
+205 200 https://horizonx.so/tools/planetrise
+206 200 https://horizonx.so/tools/pointer-particles
+207 200 https://horizonx.so/tools/pulse-orbit
+208 200 https://horizonx.so/tools/prism-upload
+209 200 https://horizonx.so/tools/reel-flux
+210 200 https://horizonx.so/tools/scroll-card-cascade
+211 200 https://horizonx.so/tools/rise-tooltip
+212 200 https://horizonx.so/tools/scroll-expand
+213 200 https://horizonx.so/tools/scroll-snap
+214 200 https://horizonx.so/tools/sheet-stack
+215 200 https://horizonx.so/tools/singularity-orb
+216 200 https://horizonx.so/tools/split-flip
+217 200 https://horizonx.so/tools/spectrum-glow-button
+218 200 https://horizonx.so/tools/prism-edge-slider
+219 200 https://horizonx.so/tools/stagger-testimonials
+220 200 https://horizonx.so/tools/testimonial-switcher
+221 200 https://horizonx.so/tools/rotating-gallery
+222 200 https://horizonx.so/tools/trail-exiting
+223 200 https://horizonx.so/tools/theme-switch
+224 200 https://horizonx.so/tools/trail-persistance
+225 200 https://horizonx.so/tools/trail-tile-apart
+226 200 https://horizonx.so/tools/type-reveal
+227 200 https://horizonx.so/tools/tunnel-fold-slider
+228 200 https://horizonx.so/tools/video-projection
+229 200 https://horizonx.so/tools/works-wheel
+230 200 https://horizonx.so/tools/water-symbol-default-look
