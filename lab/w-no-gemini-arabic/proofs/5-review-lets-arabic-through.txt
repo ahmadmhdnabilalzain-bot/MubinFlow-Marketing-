@@ -3,15 +3,15 @@ planted run exit 1 (must not be 0)
 
  RUN  v5.1.2 /home/user/MubinFlow-Marketing-/packages/media-gen
 
- ❯ tests/no-arabic-gemini.test.ts (5 tests | 2 failed) 16ms
+ ❯ tests/no-arabic-gemini.test.ts (5 tests | 2 failed) 15ms
    ❯ Gemini refuses Arabic (4)
      × a review with Arabic in the system or the task 8ms
      × a review in English still goes out 2ms
 
  Test Files  1 failed (1)
       Tests  2 failed | 3 passed (5)
-   Start at  02:48:32
-   Duration  3.36s (import 52%, transform 47%)
+   Start at  02:59:15
+   Duration  3.16s (import 51%, transform 48%)
 
 
 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
@@ -67,7 +67,7 @@ restored run exit 0 (must be 0)
 
  Test Files  1 passed (1)
       Tests  5 passed (5)
-   Start at  02:48:35
-   Duration  3.14s (import 51%, transform 48%)
+   Start at  02:59:19
+   Duration  3.37s (import 51%, transform 49%)
 
 

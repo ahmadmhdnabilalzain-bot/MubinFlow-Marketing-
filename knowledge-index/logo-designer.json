@@ -186,15 +186,15 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"6c97a3e156",
+   "hash":"c533fb1333",
    "tags":[
-   "read","page","arabic","marked","icons","colour","favicon","file"
+   "read","page","marked","arabic","icons","colour","favicon","file"
   ],"sections":[
    [1,1,"Tools"],
    [9,2,"The brand kit (packages/brand-kit)"],
    [26,2,"Ghostscript"],
    [33,2,"The web reader"],
-   [40,2,"Gemini reads"],
+   [40,2,"Model reads"],
    [49,2,"Editable masters and outside tools"],
    [56,2,"Web and platform references"],
    [61,2,"The vector kit (packages/vector-kit)"],

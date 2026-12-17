@@ -15,7 +15,7 @@ drop?" Media is AED 15,000 a month, paid by the clinic to the platforms.
 Invented sheet for one month of paid-search and social management
 (USD, one month, rate USD 1 = AED 3.6725 on the sheet's date):
 - Claude: plan, weekly read, monthly report, direction: 24.00
-- Gemini reads of exports and landing pages: 1.60
+- Model reads of exports and landing pages (Claude): 1.60
 - Higgsfield stills, 10 ad images, x1/0.9: 5.30
 - ScrapeCreators, 150 credits: 0.28
 - Cloudflare share: 0.50

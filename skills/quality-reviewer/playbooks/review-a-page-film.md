@@ -6,7 +6,8 @@ Verified: 2026-12-16
 
 A website build round comes with films of the page (a scroll, a menu, a
 form, the Arabic edition), and a seeing model judges the English ones
-(Gemini 4 Neon, `LEDGER.md` 4kc, 4mk). The Arabic edition's films never
+(the creative director's Gemini 4 Neon review, `LEDGER.md` 4kc, 4mo;
+the quality reviewer does not call Gemini). The Arabic edition's films never
 go to Gemini (`LEDGER.md` 4mn): Claude Opus (the `arabic-second` seat)
 judges them, from frames and the page text. Read [review a
 website](review-a-website.md)

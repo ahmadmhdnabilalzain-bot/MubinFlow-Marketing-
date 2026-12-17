@@ -152,7 +152,8 @@ Each step ends on the condition shown.
 - **Edges:** nothing clipped by the frame or merged into the surface.
 
 A sample passes when all six hold. A sample that "looks right" and that no
-Gemini read-back (transcript against the target) has matched letter by letter
+Claude Opus read-back (transcript against the target) has matched letter by
+letter
 has not been checked.
 
 ## Pass line [judgment]

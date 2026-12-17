@@ -26,7 +26,7 @@ habits of good animation and motion graphics too:
 5. **Sound is designed, not added**: each hit has a sound, and a beat of
    silence is used as a beat.
 
-The viewer (Gemini) marked the anchor 6 of 10, the same as a typical clip,
+The viewer model marked the anchor 6 of 10, the same as a typical clip,
 so its mark cannot set the bar. Use the checks below and a blind model viewer
 looking at frames [S81][judgment].
 

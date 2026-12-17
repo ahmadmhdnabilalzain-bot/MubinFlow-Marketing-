@@ -60,7 +60,8 @@ brand's positioning before showing options.
    contrast). Done when each reads as the right word at 10 mm.
 3. Draw the joins first, then the dots. Keep the dot count and position the
    language requires: a moved or missing dot turns one letter into another (for
-   example beh, teh and theh differ only by dots). Done when a Gemini read-back
+   example beh, teh and theh differ only by dots). Done when a Claude Opus
+   read-back
    of the export (the transcript must match the approved text letter by letter)
    without context.
 4. Digitise with as few nodes as the curve allows. Done when a heavy

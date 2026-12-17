@@ -35,6 +35,19 @@ FAULTS = [
  ('9-cross-check-sends-arabic', 'packages/media-gen/src/stt-run.ts',
   'if (isArabicCode(o.language) || isArabicCode(main.transcript.language)',
   'if (false && isArabicCode(main.transcript.language)', VT + 'stt.test.ts'),
+
+ ('10-gateway-role-check-removed', 'tools/lib/gemini-role.mjs',
+  "  if (role === GEMINI_ROLE) return null;",
+  "  return null;", 'node --test tools/gemini-role.test.mjs'),
+ ('11-new-gemini-call-site', 'tools/lib/floor-run.mjs',
+  '// The parts', "const x = 'mf-gemini-relay';\n// The parts", NT),
+ ('12-pack-tells-role-to-call-gemini', 'skills/copywriter/SKILL.md',
+  '# ', 'Check the draft with Gemini through the relay.\n\n# ', NT),
+ ('13-seo-on-gemini-without-verdict', R,
+  '"seo-specialist": "claude-sonnet-5-5"',
+  '"seo-specialist": "gemini-4-neon"', NT),
+ ('14-copywriter-on-gemini', R, '"copywriter": "claude-sonnet-5-5"',
+  '"copywriter": "gemini-4-neon"', NT),
 ]
 def run(cmd):
     p = subprocess.run(cmd, shell=True, capture_output=True, text=True)

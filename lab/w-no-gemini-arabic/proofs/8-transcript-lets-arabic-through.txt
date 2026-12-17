@@ -5,12 +5,12 @@ planted run exit 1 (must not be 0)
 
  ❯ tests/no-arabic-gemini.test.ts (5 tests | 1 failed) 14ms
    ❯ Gemini refuses Arabic (4)
-     × a transcript asked in Arabic, or with Arabic terms 6ms
+     × a transcript asked in Arabic, or with Arabic terms 7ms
 
  Test Files  1 failed (1)
       Tests  1 failed | 4 passed (5)
-   Start at  02:48:54
-   Duration  3.26s (import 51%, transform 48%)
+   Start at  02:59:37
+   Duration  3.17s (import 51%, transform 48%)
 
 
 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
@@ -47,7 +47,7 @@ restored run exit 0 (must be 0)
 
  Test Files  1 passed (1)
       Tests  5 passed (5)
-   Start at  02:48:58
-   Duration  3.26s (import 51%, transform 49%)
+   Start at  02:59:41
+   Duration  3.11s (import 52%, transform 48%)
 
 

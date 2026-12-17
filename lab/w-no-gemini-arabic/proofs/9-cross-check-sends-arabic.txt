@@ -3,14 +3,14 @@ planted run exit 1 (must not be 0)
 
  RUN  v5.1.2 /home/user/MubinFlow-Marketing-/packages/media-gen
 
- ❯ tests/stt.test.ts (22 tests | 1 failed) 58ms
+ ❯ tests/stt.test.ts (22 tests | 1 failed) 61ms
    ❯ through the host's keys (5)
-     × never sends Arabic to Gemini: no transcriber for Arabic 7ms
+     × never sends Arabic to Gemini: no transcriber for Arabic 9ms
 
  Test Files  1 failed (1)
       Tests  1 failed | 21 passed (22)
-   Start at  02:49:01
-   Duration  3.55s (transform 49%, import 49%, tests 2%)
+   Start at  02:59:45
+   Duration  3.10s (import 51%, transform 47%, tests 2%)
 
 
 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
@@ -40,7 +40,7 @@ restored run exit 0 (must be 0)
 
  Test Files  1 passed (1)
       Tests  22 passed (22)
-   Start at  02:49:05
-   Duration  3.27s (import 51%, transform 48%, tests 2%)
+   Start at  02:59:48
+   Duration  3.00s (import 52%, transform 46%, tests 2%)
 
 

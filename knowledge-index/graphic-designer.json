@@ -552,7 +552,7 @@
   ]},
   {"file":
    "arabic-lettering-systems.md",
-   "hash":"15cbf1d146",
+   "hash":"e78919bac3",
    "tags":[
    "arabic","latin","lettering","mark","weights","judgment","check",
    "dots"
@@ -562,14 +562,14 @@
    [14,2,"Choose the route first"],
    [32,2,"The styles and where each earns its place"],
    [53,2,"Build steps for a custom or customised wordmark"],
-   [77,2,"Joining, shaping and kashida in a mark"],
-   [94,2,"Multi-weight and variable families"],
-   [114,2,"Pairing Latin and Arabic beyond x-height"],
-   [138,2,"Worked mini-example"],
-   [153,2,"Failure modes"],
-   [164,2,"If results are bad, check first"],
-   [172,2,"Choosing"],
-   [186,2,"Traps"]
+   [78,2,"Joining, shaping and kashida in a mark"],
+   [95,2,"Multi-weight and variable families"],
+   [115,2,"Pairing Latin and Arabic beyond x-height"],
+   [139,2,"Worked mini-example"],
+   [154,2,"Failure modes"],
+   [165,2,"If results are bad, check first"],
+   [173,2,"Choosing"],
+   [187,2,"Traps"]
   ]},
   {"file":
    "arabic-type.md",
@@ -952,7 +952,7 @@
   ]},
   {"file":
    "packaging-and-finishing.md",
-   "hash":"9c75ae90a7",
+   "hash":"f41bbbd2b9",
    "tags":[
    "finishing","label","panel","printed","judgment","colour","foil",
    "pack"

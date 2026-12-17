@@ -77,10 +77,10 @@ Arabic sample exists to compare.
    or silence, never bounce.
 5. Check the transcript (Scribe) against the script with
    `transcriptDiff` (zero word errors for Arabic) and `figuresLost`
-   for prices and phone numbers. Then Gemini through the relay (cap
-   USD 1 a unit) watches a silent copy of the clip, never the Arabic
-   audio (4mn), and scores mouth, teeth and hands 1 to 5 against the
-   transcript's word times. Watch the mouth on the
+   for prices and phone numbers. Then the creative
+   director scores mouth, teeth and hands 1 to 5 from frames against
+   the transcript's word times (only the creative director calls
+   Gemini, 4mo; no model hears the Arabic audio, 4mn). Watch the mouth on the
    pharyngeal sounds (ayn, ha), the emphatic consonants and qaf: a
    sync model gets these wrong first; slow the clip and check each
    in turn. Settle it free first (transcript, phoneme list, slot length);

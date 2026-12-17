@@ -14,6 +14,7 @@
 import { AsyncLocalStorage } from "node:async_hooks";
 import fs from "node:fs";
 import path from "node:path";
+import { geminiRefusal } from "./gemini-role.mjs";
 import { kindOf } from "./usage-kind.mjs";
 import {
   capMicros, estimateCall, isPaid, PRICE_FILE, readAnswer, readRequest,
@@ -184,6 +185,10 @@ function append(dir, line) {
     `${JSON.stringify(line)}\n`);
 }
 
+/** The model a request names: in its path, or in its body. */
+const modelOf = (r) => /\/models\/([^/:]+)/.exec(r.path)?.[1]
+  ?? r.json?.model ?? "";
+
 const bodyOf = (init) => init?.body ?? undefined;
 
 function failed(err) {
@@ -198,8 +203,12 @@ export async function gatedFetch(url, init = {}) {
   const method = init.method ?? (url instanceof Request ? url.method
     : "GET");
   const r = readRequest(href, method, bodyOf(init));
-  if (!r || !isPaid(r)) return fetch(url, init);
+  if (!r) return fetch(url, init);
   const c = context();
+  const why = r.method !== "POST" ? null : geminiRefusal({ role: c.role,
+    provider: r.provider, model: modelOf(r), body: bodyOf(init) });
+  if (why) fail(`job ${c.job ?? "none"}: ${why}`);
+  if (!isPaid(r)) return fetch(url, init);
   const dir = folder(c);
   const e = estimateCall(r);
   checkCap(c, dir, e, r.provider);

@@ -1,30 +1,30 @@
 fault: 4-pack-line-gemini-reads-arabic in skills/copywriter/SKILL.md
 planted run exit 1 (must not be 0)
-s (planted)
-ok 4 - an Arabic prompt to Gemini in source fails (planted)
+ (planted)
+ok 9 - a new Gemini call site fails until it is listed (planted)
   ---
-  duration_ms: 0.258432
+  duration_ms: 0.956523
   type: 'test'
   ...
-# Subtest: a file listed as refusing must still refuse
-ok 5 - a file listed as refusing must still refuse
+# Subtest: only the creative director runs Gemini; seo needs a verdict (4mp)
+ok 10 - only the creative director runs Gemini; seo needs a verdict (4mp)
   ---
-  duration_ms: 0.598837
+  duration_ms: 0.564453
   type: 'test'
   ...
-# Subtest: no pack or agent says Gemini reads Arabic
-not ok 6 - no pack or agent says Gemini reads Arabic
+# Subtest: no pack of another role tells it to call Gemini (4mo)
+not ok 11 - no pack of another role tells it to call Gemini (4mo)
   ---
-  duration_ms: 78.839568
+  duration_ms: 142.75479
   type: 'test'
-  location: '/home/user/MubinFlow-Marketing-/tools/no-gemini-arabic.test.mjs:52:1'
+  location: '/home/user/MubinFlow-Marketing-/tools/no-gemini-arabic.test.mjs:111:1'
   failureType: 'testCodeFailure'
   error: |-
     Expected values to be strictly deep-equal:
     + actual - expected
     
     + [
-    +   'skills/copywriter/SKILL.md: , and when producing a copy-deliverable. --- Gemini reads the Arabic and rates the accent.'
+    +   'skills/copywriter/SKILL.md: Gemini reads the Arabic and rates the accent.'
     + ]
     - []
     
@@ -32,10 +32,10 @@ not ok 6 - no pack or agent says Gemini reads Arabic
   name: 'AssertionError'
   expected:
   actual:
-    0: 'skills/copywriter/SKILL.md: , and when producing a copy-deliverable. --- Gemini reads the Arabic and rates the accent.'
+    0: 'skills/copywriter/SKILL.md: Gemini reads the Arabic and rates the accent.'
   operator: 'deepStrictEqual'
   stack: |-
-    TestContext.<anonymous> (file:///home/user/MubinFlow-Marketing-/tools/no-gemini-arabic.test.mjs:53:10)
+    TestContext.<anonymous> (file:///home/user/MubinFlow-Marketing-/tools/no-gemini-arabic.test.mjs:112:10)
     Test.runInAsyncScope (node:async_hooks:214:14)
     Test.run (node:internal/test_runner/test:1047:25)
     Test.processPendingSubtests (node:internal/test_runner/test:744:18)
@@ -43,74 +43,90 @@ not ok 6 - no pack or agent says Gemini reads Arabic
     Test.run (node:internal/test_runner/test:1101:12)
     async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
   ...
-# Subtest: a pack line that gives Arabic to Gemini fails (planted)
-ok 7 - a pack line that gives Arabic to Gemini fails (planted)
+# Subtest: a pack line that tells a role to call Gemini fails (planted)
+ok 12 - a pack line that tells a role to call Gemini fails (planted)
   ---
-  duration_ms: 0.233532
+  duration_ms: 0.263832
   type: 'test'
   ...
-1..7
-# tests 7
+1..12
+# tests 12
 # suites 0
-# pass 6
-# fail 1
+# pass 10
+# fail 2
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 197.845915
+# duration_ms 448.269002
 
 
 restored run exit 0 (must be 0)
-TAP version 13
-# Subtest: no Arabic seat is Gemini; the second check is Opus
-ok 1 - no Arabic seat is Gemini; the second check is Opus
+ handles Arabic, but the refusals
   ---
-  duration_ms: 1.470274
-  type: 'test'
-  ...
-# Subtest: a Gemini Arabic seat fails (planted)
-ok 2 - a Gemini Arabic seat fails (planted)
-  ---
-  duration_ms: 0.507867
-  type: 'test'
-  ...
-# Subtest: no source names Gemini and handles Arabic, but the refusals
-ok 3 - no source names Gemini and handles Arabic, but the refusals
-  ---
-  duration_ms: 61.836625
+  duration_ms: 59.190275
   type: 'test'
   ...
 # Subtest: an Arabic prompt to Gemini in source fails (planted)
 ok 4 - an Arabic prompt to Gemini in source fails (planted)
   ---
-  duration_ms: 0.473834
+  duration_ms: 0.307878
   type: 'test'
   ...
 # Subtest: a file listed as refusing must still refuse
 ok 5 - a file listed as refusing must still refuse
   ---
-  duration_ms: 0.672039
+  duration_ms: 0.513483
   type: 'test'
   ...
 # Subtest: no pack or agent says Gemini reads Arabic
 ok 6 - no pack or agent says Gemini reads Arabic
   ---
-  duration_ms: 85.460036
+  duration_ms: 77.474053
   type: 'test'
   ...
 # Subtest: a pack line that gives Arabic to Gemini fails (planted)
 ok 7 - a pack line that gives Arabic to Gemini fails (planted)
   ---
-  duration_ms: 0.571128
+  duration_ms: 0.498111
   type: 'test'
   ...
-1..7
-# tests 7
+# Subtest: every Gemini call site is on the creative-director list
+ok 8 - every Gemini call site is on the creative-director list
+  ---
+  duration_ms: 69.757195
+  type: 'test'
+  ...
+# Subtest: a new Gemini call site fails until it is listed (planted)
+ok 9 - a new Gemini call site fails until it is listed (planted)
+  ---
+  duration_ms: 1.08079
+  type: 'test'
+  ...
+# Subtest: only the creative director runs Gemini; seo needs a verdict (4mp)
+ok 10 - only the creative director runs Gemini; seo needs a verdict (4mp)
+  ---
+  duration_ms: 0.560148
+  type: 'test'
+  ...
+# Subtest: no pack of another role tells it to call Gemini (4mo)
+ok 11 - no pack of another role tells it to call Gemini (4mo)
+  ---
+  duration_ms: 140.631145
+  type: 'test'
+  ...
+# Subtest: a pack line that tells a role to call Gemini fails (planted)
+ok 12 - a pack line that tells a role to call Gemini fails (planted)
+  ---
+  duration_ms: 0.241052
+  type: 'test'
+  ...
+1..12
+# tests 12
 # suites 0
-# pass 7
+# pass 12
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 221.727421
+# duration_ms 417.386724
 

@@ -209,9 +209,9 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"35e516bfba",
+   "hash":"d247673352",
    "tags":[
-   "host","read","checks","file","viewer","gemini","page","model"
+   "host","read","checks","file","gemini","model","page","viewer"
   ],"sections":[
    [1,1,"Tools the Quality Reviewer uses"],
    [7,2,"The viewer"],
@@ -1741,18 +1741,18 @@
   ]},
   {"file":
    "review-a-page-film.md",
-   "hash":"132489b1e7",
+   "hash":"047ade1b1f",
    "tags":[
    "film","arabic","read","page","check","clipped","finding","judge"
   ],"sections":[
    [1,1,"Playbook: judge a film of a page"],
    [5,2,"Trigger"],
-   [18,2,"What a film settles and what it does not"],
-   [30,2,"Steps"],
-   [80,2,"A hero with a scroll-driven scene"],
-   [106,2,"Choosing"],
-   [115,2,"Accept rows"],
-   [122,2,"Failure modes"]
+   [19,2,"What a film settles and what it does not"],
+   [31,2,"Steps"],
+   [81,2,"A hero with a scroll-driven scene"],
+   [107,2,"Choosing"],
+   [116,2,"Accept rows"],
+   [123,2,"Failure modes"]
   ]},
   {"file":
    "review-a-website.md",
