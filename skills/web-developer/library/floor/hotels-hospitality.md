@@ -11,7 +11,7 @@ our capture tool (desktop and phone), timed in Chromium, opened on the phone
 menu and checked under reduced motion; all ten points of LEDGER 4mi were
 studied. Studied in our own words: no picture, text or code of theirs is kept.
 The lead's floor gate may still drop a kept site that scores below the owner's
-median. Why every other candidate was dropped: lab/w-floor-c/candidates.json.
+median. Why every other candidate was dropped: the w-floor-c candidate record.
 
 ## The floor for hotels and hospitality
 
