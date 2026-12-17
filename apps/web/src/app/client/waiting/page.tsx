@@ -11,6 +11,7 @@ import { PieceFrame } from "../../../components/client/piece-frame";
 import { Tiers } from "../../../components/client/tiers";
 import { Refusal } from "../../../components/refusal";
 import { Badge } from "../../../components/ui/badge";
+import { Empty } from "../../../components/states/empty";
 import { Card } from "../../../components/ui/card";
 import { priced } from "../../../server/data/mine-money";
 import { asksOf } from "../../../server/data/mine-ask";
@@ -74,13 +75,12 @@ export default async function Waiting({ searchParams }: {
     </Card>;
   };
   return <div className="rise">
-    <h1 className="text-2xl font-semibold tracking-tight">{t("title")}
+    <h1 className="text-3xl font-semibold tracking-tight">{t("title")}
     </h1>
     <p className="mt-1 text-ink-2">{t("lead")}</p>
     <div className="mt-4"><Notice q={q} /></div>
-    {r.value.length === 0 ? <Card className={
-      "flex items-center gap-3 text-ink-2"
-    }><PartyPopper aria-hidden />{t("nothing")}</Card> : null}
+    {r.value.length === 0 ? <Empty Icon={PartyPopper} testId="nothing-waits"
+      title={t("nothing")} lead={t("nothingLead")} /> : null}
     <div className="grid gap-4">{await Promise.all(r.value.map(card))}
     </div>
   </div>;

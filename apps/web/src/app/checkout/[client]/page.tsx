@@ -1,4 +1,6 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { isLocale } from "../../../i18n/config";
+import { num } from "../../../lib/format";
 import { MARKETING_SIGNUP_COMING } from "@payroll/contract";
 import Link from "next/link";
 import { Button } from "../../../components/ui/button";
@@ -39,6 +41,8 @@ export default async function Checkout({ params, searchParams }: {
   const names = await w.flow.tierNames(client);
   const gate = await w.spend(client);
   const aed = (f: number) => w.fromFils(f);
+  const raw = await getLocale();
+  const locale = isLocale(raw) ? raw : "en";
   const name = await lineNamer();
   return <Frame title={a?.business ? t("title", { business: a.business })
       : t("titleNoName")}
@@ -75,7 +79,8 @@ export default async function Checkout({ params, searchParams }: {
           className="border-t border-line">
           <td className="py-1.5">{name(l.description)}
             <SeoGeoNote description={l.description} /></td>
-          <td className="text-end" dir="ltr">{l.quantity} × {aed(l.unitFils)}
+          <td className="text-end" dir="ltr">
+            {num(locale, l.quantity)} × {aed(l.unitFils)}
           </td>
           <td className="text-end" dir="ltr">{aed(l.netFils)}</td></tr>)}
         {order.vat.rateBp > 0 ? <>
@@ -83,7 +88,7 @@ export default async function Checkout({ params, searchParams }: {
             {t("net")}</td><td className="text-end" dir="ltr">
             {aed(order.netFils)}</td></tr>
           <tr><td colSpan={2}>
-            {t("vat", { rate: order.vat.rateBp / 100 })}</td>
+            {t("vat", { rate: num(locale, order.vat.rateBp / 100) })}</td>
           <td className="text-end" dir="ltr" data-testid="vat">
             {aed(order.vat.amountFils)}</td></tr></> : null}
         <tr className="border-t border-line font-semibold">

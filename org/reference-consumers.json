@@ -66,6 +66,17 @@
    ]
   },
   {
+   "path": "tools/app-art.mjs",
+   "export": "main",
+   "needs": [
+    "pack"
+   ],
+   "call": "ensureReferences",
+   "before": [
+    "gatedFetch"
+   ]
+  },
+  {
    "path": "tools/card-art.mjs",
    "export": "main",
    "needs": [
