@@ -18,14 +18,14 @@ description: >-
 # Motion design
 
 ## What this pack is for
-
 Used by the motion designer, the graphic designer, the creative
 director and the social media manager. Motion is judged the way the
 viewer meets it: does one thing lead, does it belong to this client,
 and does the viewer know what to do when it stops. Correct measures
 are the floor, not the bar. The bar is the studied work, and the
-question from [taste](../taste/SKILL.md): would the leading
-companies in the client's field put this on their own page.
+question from [taste](../taste/SKILL.md): would the leading companies in
+the client's field put this on their own page. Name the references first,
+refuse beginner tells: [reference first](../taste/reference-first.md).
 
 ## The studied library
 

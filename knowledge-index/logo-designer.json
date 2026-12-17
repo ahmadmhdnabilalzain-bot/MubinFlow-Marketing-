@@ -2,20 +2,20 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"b27d4dd394",
+   "hash":"836401d83b",
    "tags":[
    "mark","reading","frameworks","logo","playbooks","file","arabic",
    "routes"
   ],"sections":[
    [17,1,"Logo and Identity Designer"],
    [19,2,"Role in brief"],
-   [34,2,"The studied library"],
-   [43,2,"The method"],
-   [55,2,"Operating principles"],
-   [97,2,"Definition of done"],
-   [108,2,"Acting alone"],
-   [129,2,"Escalate"],
-   [144,2,"Router"]
+   [33,2,"The studied library"],
+   [42,2,"The method"],
+   [54,2,"Operating principles"],
+   [96,2,"Definition of done"],
+   [107,2,"Acting alone"],
+   [128,2,"Escalate"],
+   [143,2,"Router"]
   ]},
   {"file":
    "sources.md",

@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"4d5b32880d",
+   "hash":"49035e1c03",
    "tags":[
    "read","test","frameworks","playbooks","pages","form","review",
    "client's"
@@ -11,9 +11,9 @@
    [24,2,"Start here: a client's words, then the file"],
    [64,2,"Operating principles"],
    [82,2,"Definition of done"],
-   [88,2,"Acting alone"],
-   [112,2,"Escalate"],
-   [129,2,"Router"]
+   [87,2,"Acting alone"],
+   [111,2,"Escalate"],
+   [128,2,"Router"]
   ]},
   {"file":
    "sources.md",
