@@ -1,0 +1,21 @@
+const { chromium } = require('playwright');
+(async () => {
+  const b = await chromium.launch(); const p = await b.newPage({viewport:{width:1440,height:900}});
+  await p.goto('https://horizonx.so/explore/8-bit-jingle-01',{waitUntil:'networkidle'});
+  const st = async()=>p.evaluate(()=>[...document.querySelectorAll('audio')].map(a=>({src:a.src.split('/').slice(-2).join('/'),paused:a.paused,t:a.currentTime,loop:a.loop,controls:a.controls})));
+  console.log('load',JSON.stringify(await st()));
+  const hit = p.locator('button.stage-hit').first();
+  await hit.hover(); await p.waitForTimeout(300);
+  console.log('hover aria', await hit.getAttribute('aria-pressed'));
+  await hit.click(); await p.waitForTimeout(500);
+  console.log('click', await hit.getAttribute('aria-pressed'), JSON.stringify(await st()));
+  await hit.click(); await p.waitForTimeout(200);
+  console.log('click2', await hit.getAttribute('aria-pressed'));
+  const bb = await hit.boundingBox();
+  await p.mouse.move(bb.x+50,bb.y+100); await p.mouse.down(); await p.mouse.move(bb.x+400,bb.y+100,{steps:8}); await p.mouse.up(); await p.waitForTimeout(300);
+  console.log('drag', await hit.getAttribute('aria-pressed'), JSON.stringify(await st()));
+  await p.keyboard.press('Space'); await p.waitForTimeout(300);
+  console.log('space', await hit.getAttribute('aria-pressed'));
+  await p.screenshot({path:'/tmp/claude-0/s/073108201199/scratchpad/probe.png'});
+  await b.close();
+})();
