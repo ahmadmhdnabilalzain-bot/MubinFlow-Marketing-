@@ -1,0 +1,172 @@
+{
+ "version": 1,
+ "subject": "tasjeel",
+ "textHash": [
+  "6e0cfe2f57bb5c12e9919c62309e6d369c0b7713a74ec57ab824",
+  "e990e795d66b"
+ ],
+ "lines": [
+  {
+   "id": "tasjeel.provider",
+   "ar": "تسجيل (Tasjeel.ae)",
+   "en": "Tasjeel.ae"
+  },
+  {
+   "id": "tasjeel.root",
+   "ar": "(اترك الخانة فارغة)",
+   "en": "(leave the box empty)"
+  },
+  {
+   "id": "tasjeel.sign-in",
+   "ar": "سجّل الدخول إلى منطقة العميل على my.tasjeel.ae.",
+   "en": "Log in to your client area at my.tasjeel.ae."
+  },
+  {
+   "id": "tasjeel.pick-domain",
+   "ar": "اضغط «Domains» ثم «My Domains» ثم اضغط على {domain}.",
+   "en": "Click Domains, then My Domains, then click {domain}."
+  },
+  {
+   "id": "tasjeel.open-dns",
+   "ar": "اضغط «DNS Management» في القائمة اليسرى.",
+   "en": "Click DNS Management in the menu on the left."
+  },
+  {
+   "id": "tasjeel.zone",
+   "ar": [
+    "إذا سألك النظام عن إنشاء DNS للنطاق فاضغط «Yes, ",
+    "Create». ولا يعمل أي سجل قبل ذلك."
+   ],
+   "en": [
+    "If it asks whether to create DNS for the domain, ",
+    "click Yes, Create. Until you do, no record can work."
+   ]
+  },
+  {
+   "id": "tasjeel.add-record",
+   "ar": [
+    "في الصف الفارغ أسفل الصفحة: «Name»: {name}. «Type»: ",
+    "{type}. «Value»: {value}."
+   ],
+   "en": [
+    "In the empty row at the bottom: Name: {name}. Type: ",
+    "{type}. Value: {value}."
+   ]
+  },
+  {
+   "id": "tasjeel.save",
+   "ar": "اضغط «Save Changes».",
+   "en": "Click Save Changes."
+  },
+  {
+   "id": "tasjeel.tell-us",
+   "ar": [
+    "تعمل التغييرات عادةً خلال ساعتين تقريبًا. أخبرنا في ",
+    "المحادثة عند حفظ السجلات."
+   ],
+   "en": [
+    "Changes usually work within a couple of hours. Tell ",
+    "us in the chat when you have saved."
+   ]
+  }
+ ],
+ "known": "تسجيل",
+ "date": "2026-12-17T00:47:51.085Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "6e4d1b242776a97e709c837f0dd36fa68f74e8a97c931a808e9f",
+    "1f760d268218"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "family": "claude",
+     "model": "claude-sonnet-5-5",
+     "verdict": "faults",
+     "faults": [
+      {
+       "line": "tasjeel.add-record",
+       "fault": [
+        "The three field names Name, Type and Value are ",
+        "labels on the provider's screen, but the Arabic ",
+        "translates them as الاسم, النوع and القيمة. This ",
+        "breaks the house rule that screen labels stay in ",
+        "Latin inside « »."
+       ],
+       "fix": [
+        "في الصف الفارغ أسفل الصفحة: «Name»: {name}. «Type»: ",
+        "{type}. «Value»: {value}."
+       ]
+      }
+     ],
+     "clears": [],
+     "at": "2026-12-17T00:47:27.773Z"
+    }
+   ],
+   "rewrittenBy": {
+    "seat": "writer",
+    "family": "claude",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "n": 1,
+   "textHash": [
+    "6e0cfe2f57bb5c12e9919c62309e6d369c0b7713a74ec57ab824",
+    "e990e795d66b"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "family": "claude",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-17T00:47:44.744Z"
+    },
+    {
+     "role": "second",
+     "seat": "second-reviewer",
+     "family": "gemini",
+     "model": "gemini-4-carbon",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-17T00:47:51.085Z"
+    }
+   ]
+  }
+ ]
+}

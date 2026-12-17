@@ -7,7 +7,7 @@ const U = "https://www.aeserver.com/support/"
  * Tool of the client area. */
 export const GUIDE_AESERVER: Guide = {
   id: "aeserver", checked: true, read: "2026-12-16",
-  provider: { en: "AEserver", ar: "إي إي سيرفر (AEserver)" },
+  provider: { en: "AEserver", ar: "إيه إي سيرفر (AEserver)" },
   root: { en: "@", ar: "@" },
   nameServers: ["dns1.aeserver.com", "dns2.aeserver.com",
     "dns3.aeserver.com"],
@@ -32,9 +32,8 @@ export const GUIDE_AESERVER: Guide = {
       + "DNS Management: Hostname, TTL, Type, Address filled in",
     text: { en: "In the top row: Hostname: {name}. TTL: {ttl}. Type: "
       + "{type}. Address: {value}. Click + Add Record.",
-    ar: "في الصف العلوي: اسم المضيف (Hostname): {name}. TTL: {ttl}. "
-      + "النوع: {type}. العنوان (Address): {value}. ثم اضغط "
-      + "«+ Add Record»." } },
+    ar: "في الصف العلوي: «Hostname»: {name}. «TTL»: {ttl}. «Type»: {type}. "
+      + "«Address»: {value}. ثم اضغط «+ Add Record»." } },
     { id: "save", source: 0, screen: "The green Save Changes button at "
       + "the bottom of the page",
     text: { en: "Click Save Changes at the bottom. If you leave the "

@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { marketingArabicApproved } from "../src/approve";
+import { marketingArabicApproved, type MarketingSeat } from "../src/approve";
 import {
   marketingArabicRecordPasses, marketingArabicRecordProblems,
+  MarketingArabicRecord,
 } from "../src/record";
 import type { MarketingToolRun } from "../src/types";
 import {
@@ -137,5 +138,78 @@ describe("marketingArabicApproved", () => {
     const r = await p;
     expect(r.approved).toBe(false);
     expect(r.record.heldBecause).toMatch(/editor answered in no readable/);
+  });
+});
+
+describe("a rewrite may not flip a negation or a figure", () => {
+  it("holds a writer who turns a negation into its opposite", async () => {
+    const lines = [{ id: "a", ar: "لا يمكن حفظ السجل الآن 48 ساعة." },
+      LINES[1]!];
+    const bad = [{ ...lines[0]!, ar: "يمكن حفظ السجل الآن." },
+      LINES[1]!];
+    const stray = [{ ...lines[0]!, ar: "لا يمكن حفظ السجل الآن, ثم 48." },
+      LINES[1]!];
+    const w = seat("w", "claude", [rewrite("a", bad[0]!.ar)]);
+    const r = await marketingArabicApproved({ subject: "t", lines: stray },
+      { editor: seat("e", "claude", [PASS]), second: seat("s", "gemini",
+        [PASS]), writer: w, now: NOW, runTools: async () => CLEAN });
+    expect(r.approved).toBe(false);
+    const drift = r.record.rounds[1]!.engineFaults.map((f) => f.message);
+    expect(drift.join(" ")).toMatch(/must not differ|dropped/);
+  });
+});
+
+describe("what the gate does with a checker's finding and a seat", () => {
+  const finding = { source: "languagetool" as const, line: "a",
+    excerpt: "جودادي", message: "spelling" };
+  const tools: MarketingToolRun[] = [{ tool: "languagetool", ran: true,
+    findings: [finding] }, CLEAN[1]!];
+  const go = (editor: string[], known?: string[]) => marketingArabicApproved(
+    { subject: "t", lines: LINES, ...(known ? { known } : {}) },
+    { editor: seat("e", "claude", editor), second: seat("s", "gemini",
+      ["VERDICT: pass\nCLEAR F1: a brand name"]), writer: seat("w", "claude",
+      ["LINE a: x"]), now: NOW, runTools: async () => tools });
+
+  it("does not show a known word to the reviewers", async () => {
+    const r = await go([PASS], ["جودادي"]);
+    expect(r.approved).toBe(true);
+    expect(r.record.rounds[0]!.tools[0]!.findings).toEqual([]);
+    expect(r.record.known).toBe("جودادي");
+  });
+  it("asks a reviewer again for the findings it left unanswered", async () => {
+    const e = seat("e", "claude", [PASS, "VERDICT: pass\nCLEAR F1: brand"]);
+    const r = await marketingArabicApproved({ subject: "t", lines: LINES },
+      { editor: e, second: seat("s", "gemini",
+        ["VERDICT: pass\nCLEAR F1: brand"]), writer: seat("w", "claude",
+        ["LINE a: x"]), now: NOW, runTools: async () => tools });
+    expect(e.asked).toHaveLength(2);
+    expect(e.asked[1]).toContain("F1 unanswered");
+    expect(r.approved).toBe(true);
+  });
+  it("holds the text, and does not pass it, when a seat is down", async () => {
+    const down: MarketingSeat = { seat: "second-reviewer", family: "gemini",
+      model: "g", pauseMs: 0,
+      ask: async () => { throw new Error("HTTP 524"); } };
+    const r = await marketingArabicApproved({ subject: "t", lines: LINES },
+      { editor: seat("e", "claude", [PASS]), second: down,
+        writer: seat("w", "claude", ["LINE a: x"]), now: NOW,
+        runTools: async () => CLEAN });
+    expect(r.approved).toBe(false);
+    expect(r.record.heldBecause).toMatch(
+      /second-reviewer seat did not answer: HTTP 524/);
+    expect(marketingArabicRecordPasses(r.record, r.lines)).toBe(false);
+    expect(MarketingArabicRecord.safeParse(r.record).success).toBe(true);
+    expect(r.record.rounds[0]!.reviews).toHaveLength(1);
+  });
+  it("does not count a clear with no reference or no reason", async () => {
+    const e = seat("e", "claude", ["VERDICT: pass\nCLEAR: brand\nCLEAR F1: x",
+      "VERDICT: pass\nCLEAR F1: a brand name"]);
+    const r = await marketingArabicApproved({ subject: "t", lines: LINES },
+      { editor: e, second: seat("s", "gemini",
+        ["VERDICT: pass\nCLEAR F1: a brand name"]), writer: seat("w",
+        "claude", ["LINE a: x"]), now: NOW, runTools: async () => tools });
+    expect(e.asked).toHaveLength(2);
+    expect(MarketingArabicRecord.safeParse(r.record).success).toBe(true);
+    expect(r.approved).toBe(true);
   });
 });

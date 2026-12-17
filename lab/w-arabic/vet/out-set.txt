@@ -1,6 +1,6 @@
 
 == rules ran=true 
-caught 11/29 {"hamza":[0,7],"ta-marbuta":[0,5],"agreement":[0,6],"dialect":[6,6],"punct":[5,5]}
+caught 10/29 {"hamza":[0,7],"ta-marbuta":[0,5],"agreement":[0,6],"dialect":[5,6],"punct":[5,5]}
 false alarms 0 on 41 good lines
   missed: hamza: اضف السجل ثم احفظ التغيير.
   missed: hamza: اذا ظهرت رسالة خطأ فأخبرنا.
@@ -20,6 +20,7 @@ false alarms 0 on 41 good lines
   missed: agreement: هذا السجلان مطلوبان.
   missed: agreement: أضفنا ثلاث سجلات جديدة.
   missed: agreement: وصلوا الرسائل إلى العملاء.
+  missed: dialect: هذا زين مرة.
 
 == hunspell ran=true 
 caught 11/29 {"hamza":[5,7],"ta-marbuta":[4,5],"agreement":[0,6],"dialect":[2,6],"punct":[0,5]}
@@ -44,7 +45,7 @@ false alarms 0 on 41 good lines
   missed: punct: اختر "حفظ" ثم اخرج.
 
 == languagetool ran=true 
-caught 16/29 {"hamza":[6,7],"ta-marbuta":[4,5],"agreement":[2,6],"dialect":[2,6],"punct":[2,5]}
+caught 14/29 {"hamza":[6,7],"ta-marbuta":[4,5],"agreement":[2,6],"dialect":[2,6],"punct":[0,5]}
 false alarms 0 on 41 good lines
   missed: hamza: اضف السجل ثم احفظ التغيير.
   missed: ta-marbuta: علي العميل حفظ السجل.
@@ -57,7 +58,9 @@ false alarms 0 on 41 good lines
   missed: dialect: وش تحتاج من المساعدة؟
   missed: dialect: هذا زين مرة.
   missed: punct: أضف السجل, ثم احفظ.
+  missed: punct: هل تم الحفظ?
   missed: punct: أدخل القيمة; ثم اختر حفظ.
+  missed: punct: انتظر ساعة , ثم أخبرنا.
   missed: punct: اختر "حفظ" ثم اخرج.
 
 == camel ran=true 
@@ -101,8 +104,9 @@ false alarms 11 on 41 good lines
   missed: punct: اختر "حفظ" ثم اخرج.
 
 == all together ran=true 
-caught 26/29 {"hamza":[6,7],"ta-marbuta":[4,5],"agreement":[5,6],"dialect":[6,6],"punct":[5,5]}
+caught 25/29 {"hamza":[6,7],"ta-marbuta":[4,5],"agreement":[5,6],"dialect":[5,6],"punct":[5,5]}
 false alarms 0 on 41 good lines
   missed: hamza: اضف السجل ثم احفظ التغيير.
   missed: ta-marbuta: علي العميل حفظ السجل.
   missed: agreement: وصلوا الرسائل إلى العملاء.
+  missed: dialect: هذا زين مرة.

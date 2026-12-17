@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { marketingArabicApproved } from "../src/approve";
 import {
-  marketingArabicRecordPasses, marketingArabicRecordProblems,
-  marketingArabicTextHash, type MarketingArabicRecord,
+  marketingArabicRecordJson, marketingArabicRecordPasses,
+  marketingArabicRecordProblems, marketingArabicTextHash,
+  type MarketingArabicRecord,
 } from "../src/record";
 import { CLEAN, LINES, NOW, PASS, rewrite, seat } from "./kit";
 
@@ -14,6 +15,17 @@ async function good(): Promise<MarketingArabicRecord> {
   return r.record;
 }
 const copy = <T,>(x: T): T => JSON.parse(JSON.stringify(x)) as T;
+
+describe("a record kept in a file", () => {
+  it("keeps every line short and passes after it is read back", async () => {
+    const r = copy(await good());
+    r.rounds[0]!.reviews[0]!.clears.push({ ref: "F1", because: "اختبار "
+      .repeat(40) });
+    const json = marketingArabicRecordJson(r);
+    expect(json.split("\n").every((l) => [...l].length <= 80)).toBe(true);
+    expect(marketingArabicRecordPasses(JSON.parse(json), LINES)).toBe(true);
+  });
+});
 
 describe("a record passes only for its own text", () => {
   it("passes for the text it was made for", async () => {

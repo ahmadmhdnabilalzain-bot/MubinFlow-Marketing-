@@ -1139,6 +1139,9 @@ importers:
       '@payroll/marketing-arabic-check':
         specifier: workspace:*
         version: link:../arabic-check
+      '@payroll/marketing-arabic-gate':
+        specifier: workspace:*
+        version: link:../arabic-gate
       '@payroll/marketing-delivery-profiles':
         specifier: workspace:*
         version: link:../delivery-profiles

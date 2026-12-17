@@ -2,9 +2,9 @@
 // rules (`marketingCheckArabicText`: numerals, direction hazards, term
 // spelling, absolute claims) and a bilingual check of each Arabic line
 // against its English source: placeholders, figures and acronyms must
-// be in both. Against an earlier round's Arabic, the engine's
-// transcript comparison holds the protected terms and figures fixed
-// while a writer fixes the rest.
+// be in both. Against the original Arabic, a writer's rewrite is held
+// to the engine's word comparison (negations, figures and signs may not
+// change) and to the placeholders and acronyms the original had.
 import {
   marketingCheckArabicText, marketingCompareTranscript,
 } from "@payroll/engine/marketing";
@@ -74,20 +74,24 @@ export function marketingEngineFaults(
   return [...out, ...marketingArabicRules(lines)];
 }
 
-/** After a rewrite: protected terms and figures of a line that the
- * writer changed or dropped. */
+/** After a rewrite: what the writer dropped of the original's
+ * placeholders, figures and acronyms, and a word that must not differ
+ * (a negation, a figure, a sign) by the engine's comparison. */
 export function marketingRewriteDrift(
   before: MarketingArabicLine, after: MarketingArabicLine,
 ): MarketingArabicFinding[] {
-  const terms = marketingProtectedTerms(before.ar);
-  if (terms.length === 0 || before.ar === after.ar) return [];
-  const lost = terms.filter((t) => !WESTERN(after.ar).includes(t));
-  if (lost.length > 0) return [{ source: "engine", line: after.id,
-    excerpt: after.ar, message: `the rewrite dropped ${lost.join(", ")}` }];
-  const r = marketingCompareTranscript({ script: before.ar,
-    transcript: after.ar, protectedTerms: terms, failAt: 1 });
-  if (!("result" in r) || r.result !== "failed") return [];
-  return [{ source: "engine", line: after.id, excerpt: after.ar,
-    message: "the rewrite changed a protected term or figure: "
-      + r.reasons.join(" ") }];
+  const fault = (message: string): MarketingArabicFinding[] => [{
+    source: "engine", line: after.id, excerpt: after.ar, message }];
+  const lost = marketingProtectedTerms(before.ar).filter((t) =>
+    !WESTERN(after.ar).includes(t));
+  if (lost.length > 0) return fault(`the rewrite dropped ${lost.join(", ")}`);
+  if (before.ar === after.ar) return [];
+  // Placeholders and Latin labels are checked above; the comparison is
+  // for the Arabic words, so they are taken out of both sides.
+  const plain = (t: string) => t.replace(/\{[a-z]+\}|[A-Za-z]+/g, " ");
+  const r = marketingCompareTranscript({ script: plain(before.ar),
+    transcript: plain(after.ar), protectedTerms: [], failAt: 1 });
+  return "result" in r && r.result === "failed"
+    ? fault(`the rewrite changed a word that must not differ: ${
+      r.reasons.join(" ")}`) : [];
 }

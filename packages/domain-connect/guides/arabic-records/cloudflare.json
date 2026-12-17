@@ -1,0 +1,249 @@
+{
+ "version": 1,
+ "subject": "cloudflare",
+ "textHash": [
+  "364c8b8598da9084ba37393b3b6ec1802db841cd46e6d2a948bc",
+  "5422dc4ea191"
+ ],
+ "lines": [
+  {
+   "id": "cloudflare.provider",
+   "ar": "كلاود فلير (Cloudflare)",
+   "en": "Cloudflare"
+  },
+  {
+   "id": "cloudflare.root",
+   "ar": "@",
+   "en": "@"
+  },
+  {
+   "id": "cloudflare.sign-in",
+   "ar": [
+    "سجّل الدخول إلى حسابك في كلاود فلير عبر ",
+    "dash.cloudflare.com."
+   ],
+   "en": [
+    "Sign in to your Cloudflare account at ",
+    "dash.cloudflare.com."
+   ]
+  },
+  {
+   "id": "cloudflare.open-dns",
+   "ar": "اختر {domain} ثم افتح صفحة «DNS Records».",
+   "en": "Choose {domain}, then open the DNS Records page."
+  },
+  {
+   "id": "cloudflare.add-record",
+   "ar": [
+    "اختر «Add record». «Type»: {type}. «Name»: {name}. ",
+    "«Value»: {value}. «Proxy status»: «DNS only» ",
+    "(السحابة الرمادية). اترك «TTL» كما هو. ثم اختر ",
+    "«Save»."
+   ],
+   "en": [
+    "Select Add record. Type: {type}. Name: {name}. ",
+    "Value: {value}. Proxy status: DNS only (grey ",
+    "cloud). Leave TTL as it is. Select Save."
+   ]
+  },
+  {
+   "id": "cloudflare.check-list",
+   "ar": [
+    "تأكد من ظهور السجلات الجديدة في القائمة. وإذا كان ",
+    "هناك سجل بالاسم نفسه من قبل فلا تغيّره، بل أخبرنا ",
+    "أولًا."
+   ],
+   "en": [
+    "Check that the new records appear in the list. If a ",
+    "record with the same name was already there, do not ",
+    "change it: tell us first."
+   ]
+  },
+  {
+   "id": "cloudflare.tell-us",
+   "ar": [
+    "أخبرنا في المحادثة أنك حفظت السجلات، وسنتحقق بعدها ",
+    "من أن الموقع يعمل."
+   ],
+   "en": [
+    "Tell us in the chat that you have saved. We then ",
+    "check that the site answers."
+   ]
+  }
+ ],
+ "known": "كلاود|فلير",
+ "date": "2026-12-17T00:46:24.530Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "c244fb938eb9b79297aaac23d3cb22166340e34dd9ddbc4255ae",
+    "32bf9ec9b9e4"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "cloudflare.check-list",
+       "excerpt": "تأكد",
+       "message": [
+        "verb_0090_takkada_min: يفضل أن يقال:\n        ",
+        "\"تحقق\"\n        \"تيقن\"\n      "
+       ],
+       "fix": "تحقق",
+       "ref": "F1"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "family": "claude",
+     "model": "claude-sonnet-5-5",
+     "verdict": "faults",
+     "faults": [
+      {
+       "line": "cloudflare.open-dns",
+       "fault": "اختر {domain} ثم افتح صفحة «DNS Records»."
+      },
+      {
+       "line": "cloudflare.add-record",
+       "fault": [
+        "اختر «Add record». «Type»: {type}. «Name»: {name}. ",
+        "«Value»: {value}. «Proxy status»: «DNS only» ",
+        "(السحابة الرمادية). اترك «TTL» كما هو. ثم اختر ",
+        "«Save». CLEAR F1 [cloudflare.check-list] \"تأكد من\" ",
+        "is correct, standard MSA usage. The checker's ",
+        "suggestion is a preference, not an error a reader ",
+        "would notice, so there is no fault."
+       ]
+      },
+      {
+       "line": "cloudflare.open-dns",
+       "fault": [
+        "\"DNS Records\" is a page name the screen shows. It ",
+        "is translated (سجلات DNS) and the Latin sits in ",
+        "plain parentheses without « », which breaks the ",
+        "house rule on screen labels."
+       ],
+       "fix": "اختر {domain} ثم افتح صفحة «DNS Records»."
+      },
+      {
+       "line": "cloudflare.add-record",
+       "fault": [
+        "The field names (Type, Name, Value, Proxy status, ",
+        "TTL) and the option \"DNS only\" are screen labels. ",
+        "They are translated or left bare instead of being ",
+        "written in Latin inside « »."
+       ],
+       "fix": [
+        "اختر «Add record». «Type»: {type}. «Name»: {name}. ",
+        "«Value»: {value}. «Proxy status»: «DNS only» ",
+        "(السحابة الرمادية). اترك «TTL» كما هو. ثم اختر ",
+        "«Save»."
+       ]
+      }
+     ],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "\"تأكد من ظهور\" is correct, standard Arabic and fits ",
+        "the register. The checker's \"تحقق\" is only a ",
+        "stylistic preference, not an error a reader would ",
+        "notice or be misled by."
+       ]
+      }
+     ],
+     "at": "2026-12-17T00:45:31.564Z"
+    }
+   ],
+   "rewrittenBy": {
+    "seat": "writer",
+    "family": "claude",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "n": 1,
+   "textHash": [
+    "364c8b8598da9084ba37393b3b6ec1802db841cd46e6d2a948bc",
+    "5422dc4ea191"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "cloudflare.check-list",
+       "excerpt": "تأكد",
+       "message": [
+        "verb_0090_takkada_min: يفضل أن يقال:\n        ",
+        "\"تحقق\"\n        \"تيقن\"\n      "
+       ],
+       "fix": "تحقق",
+       "ref": "F1"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "family": "claude",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "«تأكد من» is correct, standard MSA, and fits the ",
+        "meaning \"check that\". The checker's suggestion ",
+        "«تحقق» is a style preference, not an error a reader ",
+        "would notice or be misled by."
+       ]
+      }
+     ],
+     "at": "2026-12-17T00:45:47.663Z"
+    },
+    {
+     "role": "second",
+     "seat": "second-reviewer",
+     "family": "gemini",
+     "model": "gemini-4-carbon",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": "«تأكد من» is valid MSA; preference only."
+      }
+     ],
+     "at": "2026-12-17T00:46:24.530Z"
+    }
+   ]
+  }
+ ]
+}

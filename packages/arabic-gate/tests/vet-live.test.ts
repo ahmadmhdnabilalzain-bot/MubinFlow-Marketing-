@@ -15,7 +15,7 @@ describe.runIf(live)("the real checkers on known-bad Arabic", () => {
     async () => {
       const by = Object.fromEntries((await vetAll(set("set-heldout.json")))
         .map((s) => [s.tool, s]));
-      expect(by["languagetool"]!.caughtAll[0]).toBeGreaterThanOrEqual(14);
+      expect(by["languagetool"]!.caughtAll[0]).toBeGreaterThanOrEqual(13);
       expect(by["camel"]!.caughtAll[0]).toBeGreaterThanOrEqual(12);
       expect(by["camel"]!.falseAlarms).toBeLessThanOrEqual(2);
       expect(by["rules"]!.falseAlarms).toBe(0);

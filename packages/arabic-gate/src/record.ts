@@ -45,6 +45,9 @@ export const MarketingArabicRecord = z.strictObject({
   textHash: z.string().regex(/^[0-9a-f]{64}$/),
   lines: z.array(z.strictObject({ id: z.string(), ar: z.string(),
     en: z.string().optional() })).min(1).max(2000),
+  /** Words the checkers were told not to judge, joined by `|` (a
+  * list of strings would be joined by the file's own wrapping). */
+  known: z.string().max(2000).optional(),
   date: z.string().min(10).max(40),
   verdict: z.enum(["approved", "held"]),
   heldBecause: z.string().max(2000).optional(),
@@ -65,11 +68,46 @@ export function marketingArabicTextHash(
   return createHash("sha256").update(canon, "utf8").digest("hex");
 }
 
+const WIDTH = 52;
+
+/** A string longer than the width, as pieces that join back to it,
+ * cut at a space where there is one: a record is kept in files whose
+ * lines are at most 80 characters, and a JSON string cannot wrap. */
+function pieces(s: string): string | string[] {
+  const chars = [...s];
+  if (chars.length <= WIDTH) return s;
+  const out: string[] = [];
+  let at = 0;
+  while (chars.length - at > WIDTH) {
+    const room = chars.slice(at, at + WIDTH);
+    const sp = room.lastIndexOf(" ");
+    const n = sp > WIDTH / 2 ? sp + 1 : WIDTH;
+    out.push(chars.slice(at, at + n).join(""));
+    at += n;
+  }
+  out.push(chars.slice(at).join(""));
+  return out;
+}
+
+const wrap = (v: unknown): unknown => typeof v === "string" ? pieces(v)
+  : Array.isArray(v) ? v.map(wrap) : v && typeof v === "object"
+    ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, wrap(x)]))
+    : v;
+const unwrap = (v: unknown): unknown => Array.isArray(v)
+  ? (v.length > 0 && v.every((x) => typeof x === "string") ? v.join("")
+    : v.map(unwrap))
+  : v && typeof v === "object" ? Object.fromEntries(Object.entries(v)
+    .map(([k, x]) => [k, unwrap(x)])) : v;
+
+/** The record as the JSON a file keeps: long strings in pieces. */
+export const marketingArabicRecordJson = (r: MarketingArabicRecord):
+string => `${JSON.stringify(wrap(r), null, 1)}\n`;
+
 /** Why a record does not pass for this text; [] when it passes. */
 export function marketingArabicRecordProblems(
   raw: unknown, lines: readonly MarketingArabicLine[],
 ): string[] {
-  const p = MarketingArabicRecord.safeParse(raw);
+  const p = MarketingArabicRecord.safeParse(unwrap(raw));
   if (!p.success) return ["the record is not readable"];
   const r = p.data;
   const out: string[] = [];

@@ -14,8 +14,8 @@ export { marketingRunCamel } from "./tool-camel";
 export { marketingClaudeSeat, marketingGeminiAnswer, marketingGeminiSeat }
   from "./seats-live";
 export type { SeatCall, SeatOptions } from "./seats-live";
-export { marketingArabicRecordPasses, marketingArabicRecordProblems,
-  marketingArabicTextHash, MarketingArabicRecord,
+export { marketingArabicRecordJson, marketingArabicRecordPasses,
+  marketingArabicRecordProblems, marketingArabicTextHash, MarketingArabicRecord,
   MARKETING_ARABIC_REQUIRED_TOOLS, MARKETING_ARABIC_FAMILIES }
   from "./record";
 export type { MarketingArabicLine, MarketingArabicFinding,

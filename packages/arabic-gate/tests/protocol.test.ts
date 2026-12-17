@@ -22,8 +22,23 @@ describe("the seat's answer", () => {
   it("is not a pass when it lists a fault", () => {
     expect(parseReview("VERDICT: pass\nFAULT a: x")?.verdict).toBe("faults");
   });
+  it("reads the words a model uses: FAIL, and a FIX with no bar", () => {
+    const a = parseReview("VERDICT: FAIL. Two faults stand.\n\nFAULT "
+      + "[godaddy.add-record]: labels are translated. FIX: اختر «Save»");
+    expect(a).toEqual({ verdict: "faults", clears: [], faults: [{
+      line: "godaddy.add-record", fault: "labels are translated.",
+      fix: "اختر «Save»" }] });
+  });
+  it("takes a list of faults as a fail even with no verdict line", () => {
+    expect(parseReview("FAULT a: bad")?.verdict).toBe("faults");
+  });
   it("is nothing when there is no verdict line", () => {
     expect(parseReview("Looks fine to me.")).toBeNull();
+  });
+  it("lets a writer change only the lines named, one line each", () => {
+    const t = "LINE a: جديد\nI also tidied b.\nLINE b: غيرته";
+    const r = parseRewrite(t, LINES, new Set(["a"]));
+    expect(r?.map((l) => l.ar)).toEqual(["جديد", LINES[1]!.ar]);
   });
   it("reads a rewrite and refuses an unknown line", () => {
     expect(parseRewrite("LINE a: جديد", LINES)?.[0]!.ar).toBe("جديد");
@@ -70,5 +85,27 @@ describe("a provider's own words", () => {
   it("leaves a quoted screen label alone", () => {
     expect(marketingArabicRules([{ id: "x",
       ar: "اضغط «Yes, Create» ثم احفظ." }])).toEqual([]);
+  });
+});
+
+describe("a clear that names its line, a list or a range", () => {
+  it("reads CLEAR F1 [line]: reason", () => {
+    const a = parseReview("VERDICT: pass\nCLEAR F1 [godaddy.provider]: a "
+      + "brand name");
+    expect(a?.clears.map((c) => c.ref)).toEqual(["F1"]);
+  });
+  it("expands F2, F3 and F4-F6", () => {
+    const a = parseReview("VERDICT: pass\nCLEAR F2, F3: same\nCLEAR F4-F6: "
+      + "same");
+    expect(a?.clears.map((c) => c.ref)).toEqual(["F2", "F3", "F4", "F5",
+      "F6"]);
+  });
+});
+
+describe("a fault written with the line in brackets after the colon", () => {
+  it("reads FAULT: [id] text | FIX: x", () => {
+    const a = parseReview("VERDICT: FAIL\nFAULT: [a.b] bad label FIX: «Save»");
+    expect(a?.faults).toEqual([{ line: "a.b", fault: "bad label",
+      fix: "«Save»" }]);
   });
 });

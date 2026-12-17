@@ -32,6 +32,9 @@ export async function marketingRunLanguageTool(
       if (!res.ok) throw new Error(`LanguageTool answered ${res.status}`);
       const body = (await res.json()) as { matches?: Match[] };
       for (const m of body.matches ?? []) {
+        // The Arabic rules do not judge a Latin word or a placeholder.
+        if (!/[\u0621-\u064A]/u.test(l.ar.slice(m.offset,
+          m.offset + m.length))) continue;
         const fix = m.replacements?.[0]?.value;
         findings.push({ source: "languagetool", line: l.id,
           excerpt: l.ar.slice(m.offset, m.offset + m.length),

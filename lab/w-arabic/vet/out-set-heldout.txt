@@ -1,6 +1,6 @@
 
 == rules ran=true 
-caught 8/27 {"hamza":[0,6],"ta-marbuta":[0,5],"agreement":[0,6],"dialect":[4,6],"punct":[4,4]}
+caught 7/27 {"hamza":[0,6],"ta-marbuta":[0,5],"agreement":[0,6],"dialect":[3,6],"punct":[4,4]}
 false alarms 0 on 39 good lines
   missed: hamza: ارسل لنا اسم الشركة.
   missed: hamza: ان لم تصل الرسالة فأعد المحاولة.
@@ -21,6 +21,7 @@ false alarms 0 on 39 good lines
   missed: agreement: المهام الكبير تحتاج فريقا.
   missed: dialect: كيف تبغى نبدأ؟
   missed: dialect: بنخبرك لما يصير الموقع جاهز.
+  missed: dialect: هالسعر حلو مرة.
 
 == hunspell ran=true 
 caught 10/27 {"hamza":[4,6],"ta-marbuta":[3,5],"agreement":[0,6],"dialect":[3,6],"punct":[0,4]}
@@ -44,7 +45,7 @@ false alarms 0 on 39 good lines
   missed: punct: اضغط على "تأكيد" للمتابعة.
 
 == languagetool ran=true 
-caught 14/27 {"hamza":[4,6],"ta-marbuta":[3,5],"agreement":[3,6],"dialect":[3,6],"punct":[1,4]}
+caught 13/27 {"hamza":[4,6],"ta-marbuta":[3,5],"agreement":[3,6],"dialect":[3,6],"punct":[0,4]}
 false alarms 5 on 39 good lines
   alarm: نقدم لك خطة واضحة للحملة. -> AR_HOMOPHONES_REPLACE: لأن الخِطة هي الأرض التي يختطها الإنسان لنفسه
   alarm: سنرسل لك فاتورة رسمية. -> AR_DARJA_REPLACE: الكلمة عامية  أو أجنبية يفضل أن يقال "وَرقة الحساب" أو  "بَيَانُ الحساب"
@@ -79,6 +80,7 @@ false alarms 5 on 39 good lines
   missed: dialect: ليش ما وصلني الرد؟
   missed: dialect: وين ألقى ملف الشعار؟
   missed: punct: اكتب اسمك, ثم اضغط إرسال.
+  missed: punct: ما اسم شركتك ?
   missed: punct: هناك خياران; اختر أحدهما.
   missed: punct: اضغط على "تأكيد" للمتابعة.
 

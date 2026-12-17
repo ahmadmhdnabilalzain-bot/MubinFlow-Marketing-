@@ -43,8 +43,8 @@ export const GUIDE_TASJEEL: Guide = {
       + "with the empty row at the bottom filled in",
     text: { en: "In the empty row at the bottom: Name: {name}. Type: "
       + "{type}. Value: {value}.",
-    ar: "في الصف الفارغ أسفل الصفحة: الاسم: {name}. النوع: {type}. "
-      + "القيمة: {value}." } },
+    ar: "في الصف الفارغ أسفل الصفحة: «Name»: {name}. «Type»: {type}. "
+      + "«Value»: {value}." } },
     { id: "save", source: 0, screen: "DNS Management with the Save "
       + "Changes button",
     text: { en: "Click Save Changes.", ar: "اضغط «Save Changes»." } },

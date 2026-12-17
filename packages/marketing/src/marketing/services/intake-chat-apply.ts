@@ -4,6 +4,9 @@
 // the turn, and refuses with the reason when it must. A refused turn
 // changes nothing.
 import {
+  marketingArabicChatFaults,
+} from "@payroll/marketing-arabic-gate/chat";
+import {
   MARKETING_INTAKE_FLOOR, MarketingBrandSource,
   type MarketingIntakeChatState,
 } from "@payroll/contract";
@@ -28,6 +31,11 @@ export type MarketingIntakeAgentTurn = {
   /** The agent holds that the brief is enough to be reviewed. */
   ready?: boolean | undefined;
 };
+
+/** LEDGER 4me: a reply in Arabic passes the engine's checks before it
+ * is sent; what it breaks goes back to the agent as the notice. */
+const arabicFaults = (say: string) => marketingArabicChatFaults(say)
+  .map((f) => `Arabic in your reply: ${f}`);
 
 const spoke = (st: MarketingIntakeChatState) =>
   st.turns.some((t) => t.from === "client");
@@ -113,8 +121,8 @@ export function marketingChatApply(st: MarketingIntakeChatState,
   const bs = brandOf(st, t);
   const early = siteFirst(f.floor, t);
   const problems = [...(marketingChatClean(t.say, 4000) === ""
-    ? ["say is empty"] : []), ...f.problems, ...b.problems,
-  ...bs.problems, ...early];
+    ? ["say is empty"] : []), ...arabicFaults(t.say), ...f.problems,
+  ...b.problems, ...bs.problems, ...early];
   if (problems.length > 0) return { ok: false, problems };
   const scenario = marketingChatScenario({ floor: f.floor });
   const none = scenario === "new";

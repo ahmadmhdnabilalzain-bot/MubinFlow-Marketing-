@@ -26,7 +26,7 @@ export async function recordFor(
     editor: seat("claude"), second: seat("gemini"), writer: seat("claude"),
     runTools: clean, now: () => "2026-12-17T09:00:00+04:00" });
   if (!r.approved) throw new Error(`test record held: ${subject}: `
-    + `${r.record.heldBecause} ${JSON.stringify(r.record.rounds[0]!.engineFaults)}`);
+    + `${r.record.heldBecause}`);
   return r.record;
 }
 

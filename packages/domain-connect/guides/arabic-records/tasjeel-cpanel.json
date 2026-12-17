@@ -1,0 +1,138 @@
+{
+ "version": 1,
+ "subject": "tasjeel-cpanel",
+ "textHash": [
+  "192623b04025b18fec99acbe867323448e47691ab95bdb97a5e0",
+  "cdd2efd8aee6"
+ ],
+ "lines": [
+  {
+   "id": "tasjeel-cpanel.provider",
+   "ar": "استضافة تسجيل (cPanel)",
+   "en": "Tasjeel.ae hosting (cPanel)"
+  },
+  {
+   "id": "tasjeel-cpanel.root",
+   "ar": "(النطاق نفسه)",
+   "en": "(the domain itself)"
+  },
+  {
+   "id": "tasjeel-cpanel.sign-in",
+   "ar": [
+    "افتح خطة الاستضافة في منطقة العميل واختر «Log in to ",
+    "cPanel»."
+   ],
+   "en": [
+    "Open your hosting plan in the client area and ",
+    "choose Log in to cPanel."
+   ]
+  },
+  {
+   "id": "tasjeel-cpanel.open-zone",
+   "ar": [
+    "انتقل إلى «Domains» ثم «Zone Editor» واضغط «Manage» ",
+    "بجانب {domain}."
+   ],
+   "en": [
+    "Go to Domains, then Zone Editor, and click Manage ",
+    "next to {domain}."
+   ]
+  },
+  {
+   "id": "tasjeel-cpanel.add-record",
+   "ar": [
+    "اضغط «+ Add Record». النوع: {type}. الاسم: {name}. ",
+    "القيمة: {value}. ثم اضغط «Add Record»."
+   ],
+   "en": [
+    "Click + Add Record. Type: {type}. Name: {name}. ",
+    "Value: {value}. Click Add Record."
+   ]
+  },
+  {
+   "id": "tasjeel-cpanel.tell-us",
+   "ar": [
+    "تعمل التغييرات عادةً خلال ساعتين تقريبًا. أخبرنا في ",
+    "المحادثة عند حفظ السجلات."
+   ],
+   "en": [
+    "Changes usually work within a couple of hours. Tell ",
+    "us in the chat when you have saved."
+   ]
+  }
+ ],
+ "known": "استضافة|تسجيل",
+ "date": "2026-12-17T00:58:20.246Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "192623b04025b18fec99acbe867323448e47691ab95bdb97a5e0",
+    "cdd2efd8aee6"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "tasjeel-cpanel.sign-in",
+       "excerpt": "خطة",
+       "message": [
+        "AR_HOMOPHONES_REPLACE: لأن الخِطة هي الأرض التي ",
+        "يختطها الإنسان لنفسه"
+       ],
+       "fix": "خِطَّة",
+       "ref": "F1"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "family": "claude",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "The suggested خِطَّة (a plot of land) is the wrong ",
+        "sense. Here the word means a hosting plan, which is ",
+        "correctly spelled خطة (خُطّة, \"plan\"), so the ",
+        "checker's homophone rule is a false positive."
+       ]
+      }
+     ],
+     "at": "2026-12-17T00:56:46.631Z"
+    },
+    {
+     "role": "second",
+     "seat": "second-reviewer",
+     "family": "gemini",
+     "model": "gemini-4-carbon",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": "Unvowelled خطة is clear; خِطَّة is land."
+      }
+     ],
+     "at": "2026-12-17T00:58:20.245Z"
+    }
+   ]
+  }
+ ]
+}

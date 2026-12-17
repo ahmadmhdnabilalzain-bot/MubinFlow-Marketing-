@@ -14,11 +14,17 @@ export type ReviewAnswer = { verdict: "pass" | "faults";
   clears: { ref: string; because: string }[] };
 
 const RULES = "Modern Standard Arabic for readers in the United Arab "
-  + "Emirates. A provider's screen labels are quoted as its own screen "
-  + "shows them, in Latin letters, and are not translated. A placeholder "
-  + "such as {domain} stays as it is. Spelling, hamza, ta marbuta, "
-  + "agreement, register (no spoken Gulf words), punctuation (Arabic "
-  + "marks), numbers and meaning against the English are all in scope.";
+  + "Emirates. House rules: every label a provider's screen shows (a "
+  + "button, menu, tab or field name) is written in Latin letters exactly "
+  + "as the screen shows it, inside « », and is not translated; a "
+  + "placeholder such as {domain} stays as it is; a brand is written in "
+  + "Arabic letters or Latin as the client knows it. In scope: spelling, "
+  + "hamza, ta marbuta, agreement, register (no spoken Gulf words), "
+  + "punctuation (Arabic marks), numbers, and meaning against the "
+  + "English. A FAULT is an error a reader would notice or be misled by, "
+  + "or a house rule broken: a preference, a different but correct "
+  + "phrasing, or a style choice is not a fault, and is not to be "
+  + "reported.";
 
 const show = (lines: readonly MarketingArabicLine[]) => lines.map((l) =>
   `[${l.id}] AR: ${l.ar}` + (l.en ? `\n[${l.id}] EN: ${l.en}` : ""))
@@ -26,6 +32,7 @@ const show = (lines: readonly MarketingArabicLine[]) => lines.map((l) =>
 
 export function reviewTask(role: "editor" | "second",
   lines: readonly MarketingArabicLine[], found: readonly RefFinding[],
+  earlier: readonly string[] = [],
 ): string {
   const f = found.length === 0 ? "none." : found.map((x) =>
     `${x.ref} [${x.line}] (${x.source}) "${x.excerpt}": ${x.message}`
@@ -53,43 +60,71 @@ export function rewriteTask(lines: readonly MarketingArabicLine[],
 
 type Rec = { key: string; id: string; body: string };
 
-function records(text: string): Rec[] {
+function records(text: string, join = true): Rec[] {
   const out: Rec[] = [];
   for (const raw of text.split("\n")) {
     const line = raw.replace(/^[\s*>-]+/, "").trim();
-    const m = /^(VERDICT|FAULT|CLEAR|LINE)\s*(?:\[?([^\]:\s]*)\]?)?\s*:\s*(.*)$/
+    const m = /^(VERDICT|FAULT|CLEAR|LINE)\b\s*([^:]*?)\s*:\s*(.*)$/u
       .exec(line);
-    if (m) out.push({ key: m[1]!, id: m[2] ?? "", body: m[3]!.trim() });
-    else if (line && out.length) out[out.length - 1]!.body += ` ${line}`;
+    if (m) {
+      let [head, body] = [m[2]!, m[3]!.trim()];
+      if (head === "" && m[1] !== "VERDICT") {
+        const lead = /^\[([^\]]+)\]\s*(.*)$/u.exec(body);  // FAULT: [id] ...
+        if (lead) [head, body] = [`[${lead[1]}]`, lead[2]!];
+      }
+      const id = m[1] === "CLEAR" ? head
+        : /^\[([^\]]*)\]/u.exec(head)?.[1] ?? head.split(/\s+/)[0]!;
+      out.push({ key: m[1]!, id, body });
+    } else if (join && line && out.length) {
+      out[out.length - 1]!.body += ` ${line}`;
+    }
   }
   return out;
 }
 
-/** The review a seat gave, or null when it is not in the form. */
+/** The refs a CLEAR record names: `F3`, or `F3, F4` (the list runs on
+ * into the body) or a range `F3-F5`. */
+function refsOf(id: string, body: string): string[] {
+  const head = /^((?:F\d+\s*(?:[,\u2013-]\s*)?)+)/u.exec(`${id} ${body}`)?.[1]
+    ?? id;
+  const nums = [...head.matchAll(/F(\d+)/gu)].map((m) => Number(m[1]));
+  if (/F\d+\s*[\u2013-]\s*F?\d+/u.test(head) && nums.length === 2) {
+    return Array.from({ length: nums[1]! - nums[0]! + 1 },
+      (_, i) => `F${nums[0]! + i}`);
+  }
+  return nums.map((n) => `F${n}`);
+}
+
+/** The review a seat gave, or null when it is not in the form. A
+ * verdict may be worded pass/ok/approved or fail/faults; a list of
+ * faults is a failing verdict whatever the word. */
 export function parseReview(text: string): ReviewAnswer | null {
   const rs = records(text);
-  const v = rs.find((r) => r.key === "VERDICT");
-  const verdictWord = /^(pass|faults)\b/i.exec(v?.body ?? "")?.[1];
-  if (!verdictWord) return null;
+  const word = /^(pass|ok|approved|fail|faults?|held|reject)/i
+    .exec(rs.find((r) => r.key === "VERDICT")?.body ?? "")?.[1];
   const faults = rs.filter((r) => r.key === "FAULT").map((r) => {
-    const [fault, fix] = r.body.split(/\|\s*FIX:\s*/);
+    const [fault, fix] = r.body.split(/\s*\|?\s*FIX:\s*/);
     return { line: r.id, fault: fault!.trim() || "fault",
       ...(fix?.trim() ? { fix: fix.trim() } : {}) };
   });
-  const clears = rs.filter((r) => r.key === "CLEAR")
-    .map((r) => ({ ref: r.id, because: r.body }));
-  const verdict = verdictWord.toLowerCase() === "pass" && faults.length === 0
-    ? "pass" : "faults";
-  return { verdict, faults, clears };
+  if (!word && faults.length === 0) return null;
+  const clears = rs.filter((r) => r.key === "CLEAR").flatMap((r) =>
+    refsOf(r.id, r.body).map((ref) => ({ ref, because: r.body })));
+  const pass = /^(pass|ok|approved)/i.test(word ?? "");
+  return { verdict: pass && faults.length === 0 ? "pass" : "faults",
+    faults, clears };
 }
 
-/** The lines after a rewrite; null when the writer broke the form. */
+/** The lines after a rewrite. A writer may change only the lines the
+ * faults name, each on one line; any other LINE is left out. Null when
+ * a LINE names no line of the text at all. */
 export function parseRewrite(text: string,
-  lines: readonly MarketingArabicLine[]): MarketingArabicLine[] | null {
-  const changed = new Map(records(text).filter((r) => r.key === "LINE")
-    .map((r) => [r.id, r.body]));
+  lines: readonly MarketingArabicLine[],
+  allowed?: ReadonlySet<string>): MarketingArabicLine[] | null {
+  const given = records(text, false).filter((r) => r.key === "LINE");
   const ids = new Set(lines.map((l) => l.id));
-  if ([...changed.keys()].some((k) => !ids.has(k))) return null;
-  if ([...changed.values()].some((v) => v === "")) return null;
+  if (given.some((r) => !ids.has(r.id) || r.body === "")) return null;
+  const changed = new Map(given.filter((r) => !allowed || allowed.has(r.id))
+    .map((r) => [r.id, r.body]));
   return lines.map((l) => ({ ...l, ar: changed.get(l.id) ?? l.ar }));
 }
