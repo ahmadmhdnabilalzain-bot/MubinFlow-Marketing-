@@ -2,6 +2,7 @@
 // Stripe's own pages, read 2026-12-07:
 //   https://docs.stripe.com/api/checkout/sessions/create
 //   https://docs.stripe.com/api/checkout/sessions/object
+//   https://docs.stripe.com/api/invoices/retrieve
 //   https://docs.stripe.com/api/authentication
 //   https://docs.stripe.com/api/idempotent_requests
 //   https://docs.stripe.com/webhooks
@@ -10,6 +11,12 @@
 // The key goes in the header `Authorization: Bearer <key>` (the
 // authentication page allows it) and never in an address. The page
 // holding the card is Stripe's: no card number reaches the product.
+// Create page fields used: invoice_creation[enabled] and
+// invoice_creation[invoice_data][custom_fields][n][name|value] and
+// [footer]; adaptive_pricing[enabled]; payment_intent_data
+// [statement_descriptor_suffix]; metadata. The object page shows
+// `invoice` (an id) on a session; the invoice page shows
+// `hosted_invoice_url`.
 // What Stripe answers is data. Not found on the pages read: the
 // version header to pin for a UAE account, and recurring charges by
 // subscription mode; each period here is one hosted page.
@@ -54,6 +61,29 @@ const liveHttp: Http = async (r) => {
   return { status: res.status, body: (await res.text()).slice(0, 2_000_000) };
 };
 
+/** The seller named on every invoice (LEDGER 4mf): one set, here. */
+export const SELLER = {
+  name: "quotesdone technologies", licence: "1633275",
+  authority: "Dubai DET", product: "MubinFlow",
+  /** Shown on the card statement after the Stripe prefix. */
+  statement: "MUBINFLOW",
+} as const;
+const SELLER_LICENCE = `${SELLER.authority} licence ${SELLER.licence}`;
+
+/** Invoice fields: seller and licence as custom fields and footer.
+ * No tax line is asked for (LEDGER 4j). */
+function invoiceFields(f: URLSearchParams, order: string): void {
+  const k = "invoice_creation[invoice_data]";
+  f.set("invoice_creation[enabled]", "true");
+  f.set(`${k}[custom_fields][0][name]`, "Seller");
+  f.set(`${k}[custom_fields][0][value]`, SELLER.name);
+  f.set(`${k}[custom_fields][1][name]`, "Licence");
+  f.set(`${k}[custom_fields][1][value]`, SELLER_LICENCE);
+  f.set(`${k}[footer]`,
+    `${SELLER.name}, ${SELLER_LICENCE}. Product: ${SELLER.product}.`);
+  f.set(`${k}[metadata][order]`, order);
+}
+
 /** The form body of a session: lines as `price_data` in AED. */
 export function sessionForm(i: CheckoutInput): string {
   const f = new URLSearchParams();
@@ -63,14 +93,20 @@ export function sessionForm(i: CheckoutInput): string {
   f.set("client_reference_id", i.period);
   f.set("customer_email", i.email);
   f.set("metadata[client]", i.client);
+  f.set("metadata[order]", i.period);
   f.set("metadata[period]", i.period);
+  // The client pays in AED, so the margin is known in AED (LEDGER 4lt).
+  f.set("adaptive_pricing[enabled]", "false");
+  f.set("payment_intent_data[statement_descriptor_suffix]",
+    SELLER.statement);
+  invoiceFields(f, i.period);
   i.lines.forEach((l, n) => {
     const k = `line_items[${n}]`;
     f.set(`${k}[quantity]`, String(l.quantity));
     f.set(`${k}[price_data][currency]`, "aed");
     f.set(`${k}[price_data][unit_amount]`, String(l.unit));
     f.set(`${k}[price_data][product_data][name]`,
-      l.description.slice(0, 250));
+      `${SELLER.product} - ${l.description}`.slice(0, 250));
   });
   return f.toString();
 }
@@ -102,15 +138,19 @@ export function eventOf(body: string): R<{ event: PayEvent }, PayCode> {
     && o.payment_status !== "paid") {
     return refuse("not-for-us", "The session is not yet paid.");
   }
-  if (typeof meta.client !== "string" || typeof meta.period !== "string"
+  // `order` is the name now; `period` serves events already made.
+  const order = typeof meta.order === "string" ? meta.order : meta.period;
+  if (typeof meta.client !== "string" || typeof order !== "string"
     || !Number.isSafeInteger(o.amount_total)
     || typeof o.currency !== "string") {
     return refuse("bad-event", "The session lacks our fields.");
   }
   return { ok: true, event: { id: e.id, kind, session: o.id,
-    client: meta.client, period: meta.period,
+    client: meta.client, period: order,
     amount: o.amount_total as number,
-    currency: o.currency.toUpperCase() } };
+    currency: o.currency.toUpperCase(),
+    ...(typeof o.invoice === "string" && o.invoice
+      ? { invoice: { id: o.invoice } } : {}) } };
 }
 
 /** Checks `Stripe-Signature` (`t=..,v1=..`, v1 may repeat): HMAC
@@ -160,9 +200,29 @@ export function stripePay(o: StripeOptions): PayPort {
         toleranceSecs: o.toleranceSecs ?? 300 })) {
         return refuse("bad-signature", "The call-back is not signed.");
       }
-      return eventOf(body);
+      const r = eventOf(body);
+      if (!r.ok || r.event.kind !== "paid" || !r.event.invoice) return r;
+      return { ok: true, event: { ...r.event,
+        invoice: await withUrl(r.event.invoice.id) } };
     },
   };
+  /** The invoice's hosted page address; the id alone when Stripe
+   * does not give one yet (the order keeps the id regardless). */
+  async function withUrl(id: string): Promise<{ id: string; url?: string }> {
+    const key = await o.key();
+    if (!key) return { id };
+    try {
+      const res = await http({ method: "GET",
+        url: `${API}/v1/invoices/${encodeURIComponent(id)}`,
+        headers: { "authorization": `Bearer ${key}`,
+          "stripe-version": o.version ?? VERSION } });
+      const u = asObj(JSON.parse(res.body)).hosted_invoice_url;
+      return res.status === 200 && typeof u === "string"
+        && u.startsWith("https://") ? { id, url: u } : { id };
+    } catch {
+      return { id };
+    }
+  }
 }
 
 function created(res: HttpResponse): R<{ session: string; url: string },

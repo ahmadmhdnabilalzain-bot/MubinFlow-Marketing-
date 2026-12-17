@@ -28,6 +28,8 @@ export type CheckoutInput = {
 export type PayEvent = {
   id: string; kind: "paid" | "failed" | "expired"; session: string;
   client: string; period: string; amount: Fils; currency: string;
+  /** The provider's own invoice for a paid order, when it made one. */
+  invoice?: { id: string; url?: string };
 };
 
 export interface PayPort {
