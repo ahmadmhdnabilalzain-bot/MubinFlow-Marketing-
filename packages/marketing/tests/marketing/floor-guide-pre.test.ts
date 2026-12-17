@@ -41,7 +41,7 @@ describe("the rehearsal", () => {
         writerModel: WRITER_MODEL, checkerModel: CHECKER_MODEL });
       expect(r.problems).toEqual([]);
       expect(r.ok).toBe(true);
-      expect(r.steps).toHaveLength(8);
+      expect(r.steps).toHaveLength(9);
       expect(r.repairs).toBeGreaterThanOrEqual(2);
       expect(existsSync(path.join(root, FLOOR, "guidelines.json")))
         .toBe(false);

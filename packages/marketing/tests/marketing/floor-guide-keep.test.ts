@@ -1,4 +1,4 @@
-import { rmSync } from "node:fs";
+import { readdirSync, rmSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
@@ -209,5 +209,40 @@ describe("a held run resumes without paying for its answered parts", () => {
     expect(again.calls.length).toBeLessThan(4);
     expect(again.calls.some((c) => c.prompt.includes(
       "write only the general"))).toBe(false);
+  });
+});
+
+describe("a resumed run does not pay for its checker answers again", () => {
+  it("makes no checker call when every answer is kept", async () => {
+    const root = floorRoot();
+    const sites = studyOf(root).sites;
+    const dir = path.join(root, "parts");
+    const go = (checker: ReturnType<typeof checkerOn>) =>
+      marketingFloorGuidelines({ root, checker, partsDir: dir,
+        writer: writerOn(() => JSON.stringify(goodDraft(sites))) });
+    const first = checkerOn((_, k) => verdicts(k.prompt));
+    expect((await go(first)).status).toBe("accepted");
+    expect(first.calls.length).toBeGreaterThan(0);
+    const again = checkerOn(() => new Error("must not be asked"));
+    expect((await go(again)).status).toBe("accepted");
+    expect(again.calls).toHaveLength(0);
+  });
+  it("does not keep a checker answer that fails to read", async () => {
+    const root = floorRoot();
+    const sites = studyOf(root).sites;
+    const dir = path.join(root, "parts");
+    const bad = checkerOn(() => "words, no verdicts");
+    const held = await marketingFloorGuidelines({ root, checker: bad,
+      partsDir: dir, writer: writerOn(() =>
+        JSON.stringify(goodDraft(sites))) });
+    expect(held.status).toBe("held");
+    expect(readdirSync(dir).filter((f) => f.endsWith(".tmp")))
+      .toHaveLength(0);
+    const again = checkerOn((_, k) => verdicts(k.prompt));
+    const out = await marketingFloorGuidelines({ root, checker: again,
+      partsDir: dir, writer: writerOn(() =>
+        JSON.stringify(goodDraft(sites))) });
+    expect(out.status).toBe("accepted");
+    expect(again.calls.length).toBeGreaterThan(0);
   });
 });
