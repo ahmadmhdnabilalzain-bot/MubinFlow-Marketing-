@@ -30,7 +30,7 @@ describe("digital card page", () => {
     expect(cardPageCheck("x", bad, "en", []).ok).toBe(false);
   });
   it("fails on an outside image and on a wrong direction", () => {
-    const img = html.replace("<main>", '<main><img src="https://x.test/a">');
+    const img = html.replace("<body>", '<body><img src="https://x.test/a">');
     expect(cardPageCheck("x", img, "en", []).ok).toBe(false);
     expect(cardPageCheck("x", html, "ar", []).ok).toBe(false);
   });

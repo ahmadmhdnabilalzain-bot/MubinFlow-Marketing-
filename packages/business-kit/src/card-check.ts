@@ -32,7 +32,7 @@ function contrastBad(name: string, html: string): string[] {
 /** Icon actions, portrait or monogram, motion and sticky save. */
 function designBad(name: string, html: string): string[] {
   const bad: string[] = [];
-  const acts = /<nav class="acts">([\s\S]*?)<\/nav>/.exec(html)?.[1] ?? "";
+  const acts = /<nav class="acts[^>]*>([\s\S]*?)<\/nav>/.exec(html)?.[1] ?? "";
   const links = acts.match(/<a [\s\S]*?<\/a>/g) ?? [];
   if (links.length < 2) bad.push(`${name}: fewer than two icon actions`);
   for (const l of links) {
@@ -40,6 +40,14 @@ function designBad(name: string, html: string): string[] {
     if (!/<\/span>[^<]+<\/a>/.test(l)) bad.push(`${name}: an action ` +
       "has no words");
   }
+  if (!/<a class="feat[^"]*"[^>]*href="[^"]+"><span class="ico"><svg/
+    .test(html)) bad.push(`${name}: no featured action`);
+  if (!/<h1 class="dn" aria-label="[^"]+"><svg[^>]*><path fill=/
+    .test(html)) bad.push(`${name}: name not set in the kit's face`);
+  if (!/<header class="cover">(<svg class="art"|<img )/.test(html)) {
+    bad.push(`${name}: no cover art or picture`);
+  }
+  if (!/<svg class="cut"/.test(html)) bad.push(`${name}: no cover cut`);
   if (!/class="ph( mono)?"/.test(html)) bad.push(`${name}: no portrait ` +
     "or monogram");
   if (/<img class="ph"/.test(html) === /class="ph mono"/.test(html)) {

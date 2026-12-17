@@ -52,7 +52,9 @@ export const clinicSheet = parseSheet({
   hours: { en: "Daily, 9 am to 9 pm", ar: "يومياً، من ٩ صباحاً إلى ٩ مساءً" },
   about: { en: "A made-up business used only to test the card page.",
     ar: "نشاط تجريبي يُستخدم لاختبار صفحة البطاقة فقط." },
-  services: [{ en: "Service one", ar: "الخدمة الأولى" }],
+  services: [{ en: "Service one", ar: "الخدمة الأولى" },
+    { en: "Service two", ar: "الخدمة الثانية" },
+    { en: "Service three", ar: "الخدمة الثالثة" }],
   people: [{
     name: { en: "Dr Layla Example", ar: "د. ليلى المثال" },
     title: { en: "Family Physician", ar: "طبيبة أسرة" },
@@ -73,8 +75,8 @@ export const cafeIdentity = parseIdentity({
   ],
   ink: "ink", paper: "paper",
   mark: { grid: 100, shapes: [
-    { circle: [50, 50, 40], fill: "main" },
-    { rect: [38, 38, 24, 24], fill: "pop" },
+    { polygon: [[50, 6], [94, 50], [50, 94], [6, 50]], fill: "main" },
+    { circle: [50, 50, 15], fill: "pop" },
   ] },
   wordmark: {
     latin: { text: "Rayhan", font: "inter-bold", colour: "main" },
@@ -153,7 +155,9 @@ export const cafeSheet = parseSheet({
   hours: { en: "Daily, 9 am to 9 pm", ar: "يومياً، من ٩ صباحاً إلى ٩ مساءً" },
   about: { en: "A made-up business used only to test the card page.",
     ar: "نشاط تجريبي يُستخدم لاختبار صفحة البطاقة فقط." },
-  services: [{ en: "Service one", ar: "الخدمة الأولى" }],
+  services: [{ en: "Service one", ar: "الخدمة الأولى" },
+    { en: "Service two", ar: "الخدمة الثانية" },
+    { en: "Service three", ar: "الخدمة الثالثة" }],
   people: [{
     name: { en: "Omar Example", ar: "عمر المثال" },
     title: { en: "General Manager", ar: "المدير العام" },

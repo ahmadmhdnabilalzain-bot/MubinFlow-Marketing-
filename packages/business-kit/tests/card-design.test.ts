@@ -37,14 +37,14 @@ describe("portrait and its fallback", () => {
   });
   it("fails when the portrait slot is gone, or both are drawn", () => {
     expect(ok(html.replace('class="ph mono"', 'class="x"'))).toBe(false);
-    const both = html.replace("<h1>", '<img class="ph" src="data:image/' +
-      'png;base64,AA=="><h1>');
+    const both = html.replace('<section class="who">', '<section class="who">' +
+      '<img class="ph" src="data:image/png;base64,AA==">');
     expect(ok(both)).toBe(false);
   });
 });
 
 describe("icon actions", () => {
-  const acts = /<nav class="acts">([\s\S]*?)<\/nav>/.exec(html)![1]!;
+  const acts = /<nav class="acts[^>]*>([\s\S]*?)<\/nav>/.exec(html)![1]!;
   const links = acts.match(/<a [\s\S]*?<\/a>/g)!;
   it("has call, email, WhatsApp, website and map, each icon and word", () => {
     expect(links).toHaveLength(5);

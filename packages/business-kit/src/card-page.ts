@@ -9,12 +9,14 @@
 // islands so Arabic pages read them in order.
 import { type Identity, lockupSvg }
   from "@payroll/marketing-brand-kit";
+import { coverArt, cutOf, cutSvg, tile } from "./card-art";
 import { cardCss } from "./card-style";
+import { drawn } from "./card-type";
 import { ICONS, type IconId, initials, mapUri, socialLink }
   from "./card-icons";
 import { lockupFor, tokensOf } from "./design";
 import type { View } from "./gate";
-import { label } from "./labels";
+import { type LabelId, label } from "./labels";
 import { encode, qrSvg } from "./qr";
 import { esc } from "./signature";
 import { telUri, vcard } from "./vcard";
@@ -31,6 +33,7 @@ export const cardVcard = (en: View, ar: View | undefined, i: number) =>
   vcard(en, ar, i);
 
 type Row = [IconId, string, string];
+const FACE_LATIN = "inter-bold", FACE_AR = "noto-sans-arabic-bold";
 
 function rows(v: View, phone: string, mail: string): Row[] {
   const r: Row[] = [["phone", label("phone", v.lang), ltr(phone)],
@@ -58,7 +61,26 @@ function actions(v: View, phone: string, mail: string): string {
   if (v.web) a.push(act("web", label("webAct", v.lang), v.web));
   if (v.address) a.push(act("map", label("map", v.lang),
     mapUri(v.address)));
-  return `<nav class="acts">${a.join("")}</nav>`;
+  return `<nav class="acts s" style="--n:2">${a.join("")}</nav>`;
+}
+
+/** The one thing a visitor most likely came to do, by sector. */
+function featured(v: View, phone: string, mail: string): string {
+  const L = v.lang, web = v.web, wa = v.whatsapp;
+  const quote = `mailto:${mail}?subject=${encodeURIComponent(
+    label("quote", L))}`;
+  const [id, icon, href, sub]: [LabelId, IconId, string, string] =
+    v.sector === "health" ? ["book", "clock", web ?? telUri(phone),
+      web ?? phone] :
+    v.sector === "hospitality" ? ["menu", "web", web ?? (wa ? waUri(wa) :
+      telUri(phone)), web ?? wa ?? phone] :
+    v.sector === "professional-services" ? ["consult", "clock",
+      web ?? `mailto:${mail}`, web ?? mail] :
+    ["quote", "email", quote, mail];
+  return `<a class="feat s" style="--n:1" href="${esc(href)}"><span ` +
+    `class="ico">${ICONS[icon]}</span><span class="t"><b>` +
+    `${esc(label(id, L))}</b><small>${ltr(sub)}</small></span>` +
+    `<span class="go">${ICONS.arrow}</span></a>`;
 }
 
 function socials(v: View): string {
@@ -67,14 +89,37 @@ function socials(v: View): string {
     return k ? [`<a href="${esc(k.href)}" aria-label="${esc(s.network)}">` +
       `${ICONS[k.icon]}</a>`] : [];
   });
-  return l.length ? `<div class="soc">${l.join("")}</div>` : "";
+  return l.length ? `<div class="soc s" style="--n:5">${l.join("")}</div>` :
+    "";
 }
 
 function portrait(p: View["people"][number]): string {
   const n = esc(p.name);
   return p.photo ? `<img class="ph" src="${p.photo}" alt="${n}" ` +
-    `width="116" height="116">` : `<div class="ph mono" role="img" ` +
+    `width="112" height="112">` : `<div class="ph mono" role="img" ` +
     `aria-label="${n}">${esc(initials(p.name))}</div>`;
+}
+
+/** First sentence of the about text, kept short. */
+export function tagline(about: string): string {
+  const one = about.split(/(?<=[.!?؟])\s/)[0]!.trim();
+  return one.length <= 120 ? one : one.slice(0, 117).trimEnd() + "…";
+}
+
+function work(id: Identity, v: View): string {
+  if (!v.services.length && !v.work) return "";
+  const L = v.lang;
+  const chips = v.services.length ? `<h2 class="s" style="--n:3">` +
+    `${esc(label("ourServices", L))}</h2><div class="chips s" ` +
+    `style="--n:3">${v.services.map((x) => `<span>${esc(x)}</span>`)
+      .join("")}</div>` : "";
+  const strip = v.work ? v.work.map((x, i) => `<div class="wk"><img ` +
+    `src="${x}" alt="" width="200" height="200"></div>`) :
+    v.services.length >= 3 ? v.services.slice(0, 3).map((x, i) =>
+      tile(id, i, x)) : [];
+  return chips + (strip.length ? `<h2 class="s" style="--n:4">${esc(
+    label("ourWork", L))}</h2><div class="work s" style="--n:4">` +
+    `${strip.join("")}</div>` : "");
 }
 
 export function cardPage(id: Identity, v: View, en: View,
@@ -84,16 +129,25 @@ export function cardPage(id: Identity, v: View, en: View,
   const phone = p.phone ?? v.phones[0]!, mail = p.email ?? v.email;
   const data = `data:text/vcard;charset=utf-8,${encodeURIComponent(vc)}`;
   const comma = rtl ? "، " : ", ";
+  const face = rtl ? FACE_AR : FACE_LATIN;
+  const start = ["contracting", "trade", "professional-services"]
+    .includes(v.sector);
+  const cover = v.cover ? `<img src="${v.cover}" alt="" width="430" ` +
+    `height="232"><div class="tint"></div>` : coverArt(id);
+  const tag = tagline(v.about);
   return `<!doctype html>\n<html lang="${L}" dir="${v.dir}">\n<head>` +
     `<meta charset="utf-8"><meta name="viewport" content=` +
     `"width=device-width,initial-scale=1"><meta name="color-scheme" ` +
     `content="light dark"><title>${esc(p.name)}${comma}${esc(v.name)}` +
     `</title><style>${cardCss(t, rtl ? ARABIC : LATIN)}</style></head>\n` +
-    `<body><main><header class="cover"><i></i><i></i><div class="logo">` +
-    `${lockupSvg(id, lockupFor(id, L), "colour")}</div></header>` +
-    `<section class="who">${portrait(p)}<h1>${esc(p.name)}</h1>` +
-    `<p class="role">${esc(p.title)}</p><span class="org">${esc(v.name)}` +
-    `</span></section>${actions(v, phone, mail)}<div class="card"><ul>` +
+    `<body><main class="${start ? "sta" : "cen"}"><header class="cover">` +
+    `${cover}${cutSvg(cutOf(id))}<div class="logo">${lockupSvg(id,
+      lockupFor(id, L), "colour")}</div></header>` +
+    `<section class="who">${portrait(p)}${drawn(face, p.name, 44, 330)}` +
+    `<p class="role">${esc(p.title)}${comma}<span class="org">` +
+    `${esc(v.name)}</span></p><p class="tag">${esc(tag)}</p></section>` +
+    `${featured(v, phone, mail)}${actions(v, phone, mail)}` +
+    `${work(id, v)}<div class="card s" style="--n:5"><ul>` +
     `${rows(v, phone, mail).map(row).join("")}</ul></div>${socials(v)}` +
     `<div class="bar"><a class="save" href="${data}" download=` +
     `"${esc(p.name)}.vcf">${ICONS.save}${esc(label("saveContact", L))}` +

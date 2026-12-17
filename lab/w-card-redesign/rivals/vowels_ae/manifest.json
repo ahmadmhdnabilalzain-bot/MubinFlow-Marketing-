@@ -3,7 +3,7 @@
   "url": "https://vowels.ae/",
   "finalUrl": "https://vowels.ae/",
   "status": 200,
-  "capturedAt": "2026-12-17T14:30:00.660Z",
+  "capturedAt": "2026-12-17T14:37:54.238Z",
   "out": "lab/w-card-redesign/rivals/vowels_ae",
   "views": [
     {
@@ -219,8 +219,8 @@
     "sections/phone-02-band.png"
   ],
   "measures": {
-    "lcpMs": 156,
-    "loadMs": 173,
+    "lcpMs": 168,
+    "loadMs": 189,
     "transferKb": 12
   },
   "description": null,

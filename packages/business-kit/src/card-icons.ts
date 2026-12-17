@@ -23,6 +23,7 @@ export const ICONS = {
     '2 0 0 0 2-2v-7"/>'),
   save: svg('<circle cx="10" cy="8" r="4"/><path d="M3 21a7 7 0 0 1 ' +
     '14 0M19 8v6M16 11h6"/>'),
+  arrow: svg('<path d="M5 12h14M13 6l6 6-6 6"/>'),
   link: svg('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 ' +
     '1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'),
   instagram: svg('<rect x="3.5" y="3.5" width="17" height="17" rx="5"/>' +

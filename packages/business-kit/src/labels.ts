@@ -25,6 +25,12 @@ export const LABELS = {
   scanToSave: { en: "Scan to save", ar: "امسح للحفظ" },
   share: { en: "Share", ar: "مشاركة" },
   map: { en: "Map", ar: "الخريطة" },
+  quote: { en: "Request a quote", ar: "اطلب عرض سعر" },
+  book: { en: "Book an appointment", ar: "احجز موعداً" },
+  menu: { en: "See the menu", ar: "تصفّح القائمة" },
+  consult: { en: "Book a consultation", ar: "احجز استشارة" },
+  ourServices: { en: "What we do", ar: "ما نقدمه" },
+  ourWork: { en: "Our work", ar: "أعمالنا" },
   mailAct: { en: "Email", ar: "البريد" },
   webAct: { en: "Website", ar: "الموقع" },
 } as const;

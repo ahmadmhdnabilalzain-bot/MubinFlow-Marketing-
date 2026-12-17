@@ -23,6 +23,10 @@ const person = z.object({
   status,
 }).strict();
 
+/** A small picture for the card page: cover or work, as a data URI. */
+const pic = z.string().max(300_000).regex(
+  /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/);
+
 const credential = z.object({
   kind: z.enum(["certificate", "membership", "award", "client-logo"]),
   name: both, body: text, number: text.optional(), status,
@@ -55,6 +59,9 @@ export const sheetSchema = z.object({
   stampWording: both.optional(),
   wordingCleared: z.boolean().default(false),
   logoUrl: z.string().url().optional(),
+  /** Card page: a cover picture and up to three pictures of the work. */
+  cover: pic.optional(),
+  work: z.array(pic).max(3).default([]),
   signed: z.object({ by: text, role: text,
     on: z.string().regex(/^\d{4}-\d{2}-\d{2}$/) }).strict().optional(),
 }).strict();

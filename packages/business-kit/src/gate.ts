@@ -17,6 +17,7 @@ export type View = {
   credentials: { kind: string; name: string; body: string;
     number?: string }[];
   held: string[]; sector: DataSheet["sector"];
+  cover?: string; work?: string[];
 };
 
 type Both = { en: string; ar?: string | undefined };
@@ -99,6 +100,8 @@ export function viewOf(s: DataSheet, lang: Lang): View {
       .map((x) => who(x, lang, miss)),
     credentials: creds(s.credentials, lang, miss),
     held: heldList(s) };
+  if (s.cover) v.cover = s.cover;
+  if (s.work.length) v.work = s.work;
   if (s.tradeName) v.tradeName = p(s.tradeName, "trade name");
   if (live(s.address.status)) v.address = p(s.address, "address");
   const lic = licenceLine(s, lang, miss);
