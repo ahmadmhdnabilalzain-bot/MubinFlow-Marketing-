@@ -41,9 +41,33 @@ const spec = (t, k) => new RegExp(`${k} ([^]*?) (?:Category|Subcategory`
   + `|Format|Delivery|File size|Version|Updated|Compatibility|Share)`)
   .exec(t)?.[1]?.trim();
 
+const SPECS = ['Category', 'Subcategory', 'Format', 'Delivery',
+  'File size', 'Version', 'Updated', 'Compatibility'];
+
+/** Own-item files on the CDN (cover, gallery, preview video, glb). */
+export function mediaOf(html, slug) {
+  const re = /https:\/\/cdn\.horizonx\.so\/([^"'\s,)]+)/g;
+  const seen = new Set();
+  for (const m of html.matchAll(re)) {
+    const u = m[0].replace(/&amp;.*/, '');
+    if (!m[1].startsWith(`${slug}/`) || /-w\d+\.\w+$/.test(u)) continue;
+    if (/\.(webp|png|jpe?g|mp4|webm|mp3|glb|gif)$/.test(u)) seen.add(u);
+  }
+  return [...seen].slice(0, 8);
+}
+
+export function specsOf(t) {
+  const out = {};
+  for (const k of SPECS) {
+    const v = spec(t, k);
+    if (v && v.length < 120) out[k] = v;
+  }
+  return out;
+}
+
 export function parse(url, html) {
   const nodes = ld(html).flatMap((x) => x['@graph'] ?? [x]);
-  const a = nodes.find((n) => /Audio|Product|Creative|Software/
+  const a = nodes.find((n) => /Audio|Product|Creative|Software|3DModel/
     .test(String(n['@type']))) ?? {};
   const t = text(html);
   const faq = nodes.find((n) => n['@type'] === 'FAQPage');
@@ -63,15 +87,23 @@ export function parse(url, html) {
       ?.trim().slice(0, 160) ?? null,
     breadcrumb: nodes.find((n) => n['@type'] === 'BreadcrumbList')
       ?.itemListElement?.map((i) => i.name) ?? null,
-    pricing: /\$\d+(?:\.\d+)?\s*\/\s*year/.exec(t)?.[0] ?? null };
+    specs: specsOf(t), media: mediaOf(html, url.split('/').pop()),
+    built: /Built with ([^.]*)\./.exec(t)?.[1] ?? null,
+    overview: /Overview (.*?)(?: Highlights| What's included| Preview)/
+      .exec(t)?.[1]?.slice(0, 400) ?? null,
+    video: /<video[^>]*poster/.test(html), pricing: /\$\d+(?:\.\d+)?\s*\/\s*year/.exec(t)?.[0] ?? null };
 }
 
 async function save(row, slug) {
   const dir = path.join(SHOTS, slug);
   fs.mkdirSync(dir, { recursive: true });
   const files = [];
-  for (const [k, u] of [['preview', row.contentUrl], ['cover', row.cover]]) {
-    if (!u) continue;
+  const list = [['preview', row.contentUrl], ['cover', row.cover],
+    ...row.media.map((u) => ['media', u])];
+  const done = new Set();
+  for (const [k, u] of list) {
+    if (!u || done.has(u)) continue;
+    done.add(u);
     const b = await get(u, true);
     if (!Buffer.isBuffer(b)) { row[`${k}Status`] = b.status; continue; }
     const f = path.join(dir, path.basename(new URL(u).pathname));

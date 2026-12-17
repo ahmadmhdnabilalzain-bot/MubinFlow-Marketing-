@@ -1,17 +1,16 @@
-Live run, 2026-12-17 (real tool, real site, public pages only).
-list: sitemap-sounds.txt, 4853 URLs (all of sitemap-products-sounds.xml,
-fetched 17 Dec). reader: study.mjs, 6 at once; 4853 read, 0 not seen,
-0 refused, no sign-in, no bot check met. measure.mjs: ffmpeg length,
-LUFS, peak, character on every preview (4 not decodable).
-saved: 4853 previews (mp3) and 4853 covers (webp), listed in
-shots.sha256 with 4 full page captures (desktop, phone, video) of
-8-bit-alien-death-01-sound-effect, 8-bit-jingle-01,
-low-dwarf-laugh-01-voice, birds-ambience-loop.
-private push: 9831 files as 92161f5 (first push 22789a8) in MubinFlow-References; pull of
-the list back gave 9830 files, 0 missing, 0 refused.
-probe.cjs on /explore/8-bit-jingle-01 (desktop 1440):
- load:  no <audio> element, nothing playing
- hover: aria-pressed false (no change)
- click: preview plays (0.4 s), button toggles; second click stops
- drag:  no scrub, state unchanged
- Space: toggles play
+Live run, 2026-12-17 (real tools, real site, public pages only).
+list: explore-a.txt, 3156 URLs: /explore plus the first 3155 of the
+sorted 6312 /explore items (explore-full-sorted.txt, from part c's
+sitemap.json), ending before low-dwarf-upset-04-voice.
+reader: study.mjs, 6 at once, resumable; 3156 read, 0 not seen, 0
+refused, no sign-in, no bot check met. Saved: sound previews and
+covers, non-sound covers, gallery images, preview videos, glTF.
+measure.mjs: ffmpeg on every sound preview; ffprobe on 306 clips.
+captures: capture.mjs --video on 21 pages, 4 at once (one per family
+and sub-kind). probe.cjs (sound page) and probe2.cjs (code page).
+private push: 8560 files as ad8e18d (the remote main had been
+rewritten; my commits were cherry-picked onto it, no force). Pull of
+lab/w-hx-a/shots.sha256 back: 8559 files, 0 missing, 0 refused.
+probe on /explore/8-bit-jingle-01: click or Space plays, hover and
+drag do nothing. probe2 on /explore/funnel-chart: loop plays on
+load, pauses when scrolled out; no iframe; no live demo.

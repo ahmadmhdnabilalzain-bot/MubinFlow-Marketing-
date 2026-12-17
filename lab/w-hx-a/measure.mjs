@@ -44,12 +44,39 @@ export function measure(file) {
     ...level(e), rmsDb: rmsAll, character: character(rmsAll, rmsHi) };
 }
 
+/** A preview video: length, size, frame rate, bytes. */
+export function clip(file) {
+  const r = spawnSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0',
+    '-show_entries', 'stream=width,height,r_frame_rate:format=duration',
+    '-of', 'json', file], { encoding: 'utf8' });
+  try {
+    const j = JSON.parse(r.stdout);
+    const [a, b] = (j.streams[0].r_frame_rate ?? '0/1').split('/');
+    return { file: path.basename(file), seconds: Math.round(
+      parseFloat(j.format.duration) * 100) / 100,
+    width: j.streams[0].width, height: j.streams[0].height,
+    fps: Math.round(a / b), bytes: fs.statSync(file).size };
+  } catch { return { file: path.basename(file), unreadable: true }; }
+}
+
+function one(r) {
+  const files = (r.files ?? []).map((f) => path.join(ROOT, f.path));
+  const mp3 = files.find((f) => f.endsWith('.mp3'));
+  if (mp3) return measure(mp3);
+  const vids = files.filter((f) => /\.(mp4|webm)$/.test(f));
+  const img = /\.(webp|png|jpe?g|gif)$/;
+  const images = files.filter((f) => img.test(f)).length;
+  return { clips: vids.map(clip), images,
+    glb: files.filter((f) => f.endsWith(".glb")).length };
+}
+
 if (process.argv[1] === new URL(import.meta.url).pathname) {
   const rows = JSON.parse(fs.readFileSync(process.argv[2]));
-  const out = {};
+  const out = fs.existsSync(process.argv[3])
+    ? JSON.parse(fs.readFileSync(process.argv[3])) : {};
   for (const r of rows) {
-    const f = r.files?.find((x) => x.path.endsWith('.mp3'));
-    if (f) out[r.url.split('/').pop()] = measure(path.join(ROOT, f.path));
+    const k = r.url.split('/').pop();
+    if (!out[k] && !r.notSeen) out[k] = one(r);
   }
   fs.writeFileSync(process.argv[3], JSON.stringify(out));
 }

@@ -1,70 +1,60 @@
-# w-hx-a: HorizonX sounds (all of sitemap-products-sounds.xml)
+# w-hx-a: HorizonX /explore, first 3156 of the sorted list
 
-Rows: `org/horizonx-catalogue/a.json` (4853). List:
-`sitemap-sounds.txt` (same as `explore-a.txt`).
+Rows: `org/horizonx-catalogue/a.json` (3156). List: `explore-a.txt`:
+`/explore` and the first 3155 /explore URLs of `explore-full-sorted.txt`
+(6312 items; from part c's sitemap.json), up to but not including
+`low-dwarf-upset-04-voice`. Part b has the rest.
 
 ## Findings the lead needs
-- Scope re-cut by the lead: all of `sitemap-products-sounds.xml`, 4853
-  URLs (`sitemap-sounds.txt`, also `explore-a.txt`). All are sounds.
 - Row `url` is the site path (`/explore/<slug>`), not the full address,
-  so JSON lines stay under 80 characters. Part c's test should match
-  on path.
-- Captures: a full page capture is about 8 MB and every sound page is
-  one template, so four are held (effect, jingle, voice, ambience) in
-  `shots/capture/<slug>/`. All 4853 pages were read; all 4853 previews
-  (mp3) and covers (webp) are held in `shots/items/<slug>/` (the file
-  version in the name varies: preview-v1, -v3).
-- Each row's `heard` is measured by `measure.mjs` with ffmpeg: length,
-  integrated loudness (LUFS, only for clips of 0.4 s or more), peak,
-  rms and a plain character (dark, mid, bright by energy above 4 kHz).
-  4 previews are not decodable audio (1.7 KB files, 0.05 s): recorded
-  `heard.unreadable`, with the page's own length.
+  so JSON lines stay under 80 characters.
+- The public page never runs the item. Each item shows recorded media
+  only: a cover, gallery images and (for 159 of 746 non-sounds) a muted
+  looping preview video of 2.5 to 19 s (median 6 s). Source, live
+  hover, click and drag behaviour sit behind membership, so those rows
+  say so; what moves is what the loop shows. The sampled code page
+  (funnel chart, probe2) autoplays its loop and pauses it out of view.
+- Held on disk (private): every cover, gallery image, preview video
+  (306 clips, 456 MB) and 45 glTF models for the non-sounds; for sounds
+  the preview mp3 and cover, measured with ffmpeg (`heard`: length,
+  LUFS for clips of 0.4 s or more, peak, rms, dark/mid/bright).
+  Full page captures (desktop, phone, scroll video) for 21 pages: one
+  per family and sub-kind, in `shots/capture/<slug>/`.
+- Family comes from the page's own Category and Subcategory (shader
+  from the slug). 3D models, videos, imagery, illustrations and
+  3D environments have no brief family: `other`, `kind` says which.
+- Not seen: nothing refused; 0 pages blocked, no sign-in used.
 
-## Counts
-| kind | rows |
-|---|---|
-| effect (sfx, game, combat, monster, magic, inventory, shop) | 2905 |
-| voice (character lines) | 911 |
-| ui (clicks, UI sounds, switches) | 838 |
-| ambience loops | 100 |
-| music (jingles) | 99 |
-
-Licence: 1346 CC0 1.0, 3507 commercial licence with membership. Price:
-all 4853 paid (membership), 3517 marked premium download. Format:
-4829 WAV + MP3, 24 WAV only. Length 0.05 s to 20 s, median 1.36 s.
-Loudness (4210 clips long enough): -36.4 to -3.4 LUFS, median -22.1,
-so the set is not normalised; 42 peak at or above -0.1 dB.
-Character: 2740 bright, 1824 mid, 285 dark. Held: 4853 (generation
-only, see below); gap rows: 0.
-
-## What the page does
-Static page with a waveform stage, specs table, licence box, tags,
-collections, FAQ, related items. Nothing autoplays; click or Space
-plays the preview, again stops it; hover and drag do nothing seen
-(`probe.cjs`). Download needs a membership.
-
-## "ours"
-Each row points to what we hold: sound effects, ambience (`loop`) and
-loudness measuring (`eleven-sound.ts`, `loudness.ts`), voices
-(`eleven-speak.ts`, `eleven-voice.ts`), music (`eleven-music.ts`).
-Those make a sound to order. We hold no ready library of them, so
-every row also carries `lacks`.
+## Counts (3156 rows)
+sound 2410 (effect 1373, voice 568, ui 388, ambience 48, music 33),
+other 282 (3D models 228, imagery 21, videos 9, 3D environments 16,
+illustrations 1, index and category pages 7), component 113, shader
+105, game-asset 66, template 54, section 27, ui-kit 25, dashboard 25,
+design-system 17, texture 18, icon 8, logo 6.
+Licence: sounds 507 CC0, the rest commercial with membership; 228 3D
+models CC0 1.0; code and design items commercial licence with
+membership; 6 icon sets MIT. Price: every item paid (membership).
+Held: every row has holders of ours (generation or know-how);
+no row is a plain gap, each carries `lacks`.
 
 ## Strongest things we lack, and the unit that closes each
-1. A ready catalogue of thousands of named, tagged sounds: a library
-   unit that generates, checks and files a set per category.
-2. A download pack (WAV + MP3 + LICENSE + README): a packaging unit.
-3. A waveform preview page with play on click and Space: a web
-   component unit (the repo has video audiograms only, `audiogram.ts`).
-4. Character voice sets by emotion with numbered takes (laugh, hurt,
-   upset ...): a voice-set unit with a take grid.
-5. Seamless ambience loops, proven loopable: a loop-check unit.
-6. Retro 8-bit and chiptune sets: a synthesis unit (not text-to-sound).
-7. UI sound families (click, switch, error, notification) in numbered
-   variants: a UI-kit sound unit.
-8. Per-item licence and source file bundled with each sound: a
-   provenance unit.
-9. Per-sound cover art and SEO page, tags and collections: a page
-   generator unit.
-10. Game audio sets (combat, inventory, shop, gore, monsters, magic):
-    a game-asset unit with category prompts and loudness checks.
+1. A browsable catalogue of ready items with preview loop, cover,
+   specs and download pack for every family: a catalogue unit.
+2. 105 named WebGL shader components (React + TypeScript + WebGL2,
+   sky, aurora, shell, lagoon ...): a shader-library unit that
+   builds, loops and checks each.
+3. 228 CC0 glTF 3D models with PBR textures, side and back views:
+   a 3D-asset unit (Blender engine to glTF, texture bake, licence).
+4. 113 documented React components in light and dark with a semantic
+   data table and reduced-motion behaviour: a component-library unit.
+5. Design systems and templates sold as kits with setup guides for
+   people and AI coding agents: a kit-packaging unit.
+6. 12-second loop videos of every item (card and detail cut): a loop
+   render unit on the motion tools.
+7. PBR texture and material packs (18 here): a texture unit.
+8. Icon sets with licence files and 3D environments (skies, coasts,
+   landscapes): an icon unit and an environment unit.
+9. Game UI kits and weapon, prop, vehicle sets: a game-asset unit.
+10. Thousands of sounds as WAV + MP3 packs with licence and README,
+    a waveform page, loudness not normalised on the source (-36 to
+    -3 LUFS): a sound-pack unit with our loudness check.

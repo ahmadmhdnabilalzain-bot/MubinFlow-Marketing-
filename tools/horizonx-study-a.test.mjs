@@ -1,5 +1,6 @@
-// Part a of the HorizonX study: every URL in sitemap-products-sounds
-// has a row; every row holds a real file of ours or a gap.
+// Part a of the HorizonX study: every URL in the first 3156 of the
+// sorted /explore list (up to low-dwarf-upset-04-voice) has a row;
+// every row holds a real file of ours or a gap, and is measured.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -10,6 +11,11 @@ const read = (f) => fs.readFileSync(new URL(`../${f}`, import.meta.url),
 const rows = () => JSON.parse(read('org/horizonx-catalogue/a.json'));
 const listed = () => read('lab/w-hx-a/explore-a.txt').split('\n')
   .filter(Boolean).map((u) => new URL(u).pathname);
+
+const pageKind = (r) => ['category page', 'index'].includes(r.kind);
+const measured = (r) => r.family === 'sound'
+  ? r.heard?.seconds || r.heard?.unreadable
+  : r.heard?.images > 0 || pageKind(r);
 
 export function problems(rs, urls, exists = fs.existsSync) {
   const out = [];
@@ -22,24 +28,25 @@ export function problems(rs, urls, exists = fs.existsSync) {
         out.push(`missing file ${f}`);
       }
     }
-    if (!r.capture?.notSeen && !r.heard?.seconds && !r.heard?.unreadable) {
-      out.push(`not measured: ${r.url}`);
+    if (!r.capture?.notSeen && !measured(r)) {
+      out.push(`not measured or captured: ${r.url}`);
     }
-    if (!r.capture?.notSeen && !r.capture?.audio) {
+    if (!r.capture?.notSeen && !r.capture?.audio && !r.capture?.images
+      && !pageKind(r)) {
       out.push(`no capture or reason: ${r.url}`);
     }
   }
   return out;
 }
 
-test('the sounds sitemap has 4853 URLs, all with rows', () => {
+test('the sounds sitemap has 3156 URLs, all with rows', () => {
   const urls = listed();
-  assert.equal(urls.length, 4853);
+  assert.equal(urls.length, 3156);
   assert.deepEqual(problems(rows(), urls), []);
 });
 
 test('a missing row, bad holder or empty capture is found', () => {
-  const rs = rows().slice(0, 3);
+  const rs = rows().filter((r) => r.family === 'sound').slice(0, 3);
   assert.equal(problems(rs, [rs[0].url, '/explore/zzz']).length, 1);
   const { ours, ...bare } = rs[0];
   assert.equal(problems([bare], [bare.url]).length, 1);
@@ -50,10 +57,20 @@ test('a missing row, bad holder or empty capture is found', () => {
 });
 
 test('an unmeasured row is found, an unreadable preview is kept', () => {
-  const r = rows().find((x) => x.heard?.unreadable);
-  assert.ok(r, 'unreadable previews are recorded');
+  const base = rows().find((x) => x.family === 'sound');
+  const r = { ...base, heard: { unreadable: true, seconds: 0.05 } };
   assert.deepEqual(problems([r], [r.url]), []);
   assert.equal(problems([{ ...r, heard: null }], [r.url]).length, 1);
+});
+
+test('a non-sound row needs pictures or clips, or is an index', () => {
+  const r = rows().find((x) => x.family === 'shader');
+  assert.ok(r.heard.images > 0);
+  assert.deepEqual(problems([r], [r.url]), []);
+  const bad = { ...r, heard: { clips: [], images: 0 } };
+  assert.equal(problems([bad], [r.url]).length, 1);
+  const idx = rows().find((x) => x.kind === 'category page');
+  assert.deepEqual(problems([idx], [idx.url]), []);
 });
 
 test('kinds follow the slug', () => {
