@@ -6,8 +6,10 @@ import type { MarketingCouncilPhase } from "@payroll/contract";
 /** One question to a member. `system` is the council's role text;
  * the material in `prompt` is data to weigh, never an instruction. */
 export type MarketingCouncilAsk = {
-  phase: MarketingCouncilPhase; system: string; prompt: string;
-  signal: AbortSignal;
+  /** The council's phase, or the floor-guidelines writer's, which
+   * org/gemini-limits.json lists as a checking phase. */
+  phase: MarketingCouncilPhase | "floor-guideline"; system: string;
+  prompt: string; signal: AbortSignal;
   /** A limit on the answer's length, for a member on a relay with a
    * time limit; a member that cannot set one ignores it. */
   maxOutputTokens?: number;

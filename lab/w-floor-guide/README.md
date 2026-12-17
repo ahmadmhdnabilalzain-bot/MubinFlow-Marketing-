@@ -46,9 +46,18 @@ Date: 2026-12-17. Branch claude/w-floor-guide.
   cap against the worst case and what is spent, relay, folders, no Arabic
   script sent, every answer timed against the relay's limit) and a
   rehearsal of the same inputs passed within the hour.
-- Every writer answer is given a limit (12,000 tokens, about 80 s at the
-  measured 150 tokens a second) so none can run past the relay's 100 s.
-- Proofs: `planted-faults.md` H1 to H9; `plan-calls.txt`.
+- Every writer answer is limited to 1.5 times what it is expected to be
+  (never past 12,000 tokens, about 80 s at the measured 150 tokens a
+  second), so none can run past the relay's 100 s. A cut-off answer is a
+  shape slip and gets a repair turn.
+- One failure budget of 2 for the whole run, shared by every call and
+  both seats: any 5xx, timeout or repair takes one; the third holds the
+  run, with its answered parts kept. The Gemini member's own retry is off.
+- Worst case, computed exactly in `--preflight`: every planned call at
+  its limit, the revision once for each round back, plus 2 calls at the
+  dearest call's cost. 15 planned calls: USD 3.55 (`plan-calls.txt`).
+  The Claude checker has its own ceiling: USD 1 a call, 3 rounds, USD 3.
+- Proofs: `planted-faults.md` H1 to H9 and I1 to I8; `plan-calls.txt`.
 
 ## Live run
 

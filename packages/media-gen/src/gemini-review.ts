@@ -53,7 +53,9 @@ export type ReviewFile = { name: string; bytes: Uint8Array };
 export type ReviewContext = { http: Http; key: string; relay?: string;
   now?: () => number };
 export type ReviewInput = {
-  system: string; task: string; files?: ReviewFile[];
+  /** What the call is for: it decides the thinking (org/gemini-limits
+   * .json lists the creative and the checking phases). */
+  phase: string; system: string; task: string; files?: ReviewFile[];
   /** A lower limit on the answer than the config's, so a call cannot
    * run past the relay's time limit (about 100 s). */
   maxOutputTokens?: number;
@@ -106,7 +108,8 @@ Promise<ReviewResult> {
   const base = `${GOOGLE_BASE}/models/${GEMINI_REVIEW_MODEL}`
     + ":generateContent";
   const now = (c.now ?? Date.now)();
-  const pick = reviewConfig(GEMINI_REVIEW_MODEL, i.system, p, sent, now);
+  const pick = reviewConfig(GEMINI_REVIEW_MODEL, i.phase, i.system, p, sent,
+    now);
   sent.push({ at: now, model: GEMINI_REVIEW_MODEL, system: i.system,
     parts: p });
   if (sent.length > KEEP) sent.shift();

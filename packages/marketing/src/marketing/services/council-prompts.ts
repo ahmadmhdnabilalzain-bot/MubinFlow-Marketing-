@@ -200,27 +200,20 @@ export function reviewPrompt(i: MarketingCouncilInput,
     "80 words}."].join("\n");
 }
 
-/** The core as a reviewer sees it: the never list and the cited items. */
-function reviewCore(i: MarketingCouncilInput, drafts: MarketingCouncilDraft[],
-  reads: boolean): string {
-  const cited = [...new Set(drafts.flatMap((x) => x.cites))];
-  return reads ? data("website knowledge core: where to read it",
-    `${coreManifest(i)}\nThe drafts cite: ${cited.join(", ")}.`)
-    : data(`website knowledge core, id ${coreId(i)}: the never list `
-      + "whole, then the items the drafts cite", [coreNeverText(i.core),
-      coreItemsText(i.core, cited)].join("\n"));
-}
-
 const hidden = (shown: { label: string; draft: MarketingCouncilDraft }[]) =>
   shown.map(({ label, draft: { id: _i, drafter: _d, ...c } }) =>
     ({ label, ...c }));
 
-/** The review of refill drafts only: each is backed or rejected. */
-export function refillReviewPrompt(i: MarketingCouncilInput, shown: {
-  label: string; draft: MarketingCouncilDraft }[], reads = false): string {
-  return [reviewCore(i, shown.map((x) => x.draft), reads), "",
+/** The review of refill drafts only: each is backed or rejected. Like
+ * the main review it opens with the packet, so the cache reads it. */
+export function refillReviewPrompt(i: MarketingCouncilInput,
+  kept: MarketingBrandKept, shown: { label: string;
+    draft: MarketingCouncilDraft }[], reads = false): string {
+  const cited = [...new Set(shown.flatMap((x) => x.draft.cites))];
+  return [packet(i, kept, reads), "",
     data("refill drafts, drafter hidden", JSON.stringify(hidden(shown),
-      null, 1)), "", "Refill review. These drafts replace ones the judge of",
+      null, 1)), "", ...(reads ? [`The drafts cite: ${cited.join(", ")}.`,
+      ""] : []), "Refill review. These drafts replace ones the judge of",
   "distinctness dropped. Back each that is a whole design, right for the",
   "client, bold, and different from the others shown; reject the rest.",
   'Answer {"verdicts": [{"label": "R1", "backs": true, "why": "one',

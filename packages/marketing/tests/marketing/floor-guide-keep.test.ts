@@ -157,6 +157,22 @@ describe("a long study is drafted in parts", () => {
     expect(w.calls.length).toBeGreaterThan(1);
     expect(w.calls[0]!.prompt).toContain("write only the general");
   });
+  it("counts a slip of a part against the run's failure budget",
+    async () => {
+      const root = floorRoot();
+      const sites = studyOf(root).sites;
+      const f = partial(sites);
+      // a slip (one), then a part that fails twice (two and three)
+      const w = writerOn((n, c) => n === 0 ? JSON.stringify({ general: [] })
+        : n >= 2 ? new Error("HTTP 524") : f(n, c));
+      const out = await marketingFloorGuidelines({ root, writer: w,
+        checker: checkerOn(() => "{}"), oneCallChars: 0, batchChars: 1 });
+      expect(out.status).toBe("held");
+      expect(w.calls).toHaveLength(4);
+      if (out.status === "held") {
+        expect(out.why).toMatch(/failure budget of 2 is used/);
+      }
+    });
   it("keeps a short study to one call", async () => {
     const root = floorRoot();
     const sites = studyOf(root).sites;
@@ -173,7 +189,7 @@ describe("a long study is drafted in parts", () => {
     const out = await marketingFloorGuidelines({ root, writer: w,
       checker: checkerOn(() => "{}"), oneCallChars: 0 });
     expect(out.status).toBe("held");
-    expect(w.calls).toHaveLength(2);
+    expect(w.calls).toHaveLength(4);
   });
 });
 

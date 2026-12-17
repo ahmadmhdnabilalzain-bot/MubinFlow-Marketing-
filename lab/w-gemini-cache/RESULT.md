@@ -45,3 +45,15 @@ tokens x 15). Break-even: about 52 000 prefix tokens. The council's
 (about 78 000) saves about 222 000: cache. The figure, the minimum
 and the window are in org/gemini-limits.json. Tests pin both cases.
 Probe numbers: above and probe/probe-1.txt, probe-2.txt.
+
+## Creative work keeps default thinking (lead, 17 Dec)
+
+`org/gemini-limits.json` lists `creativePhases` (brainstorm, draft,
+concept-draft) and `checkingPhases` (review, refill-review, distinct,
+bench, floor-judge, media-review, concept-bench, floor-guideline).
+Every `geminiReview` call names its phase; a creative phase is sent
+with the output limit only, never `thinkingConfig`; a checking phase
+follows the price rule; a phase in neither list throws. Note: the
+code's `concept-bench` call scores our five against the owner's (a
+check), so it is listed under checking; if a drafting call is added
+under that name, move it by editing the list.

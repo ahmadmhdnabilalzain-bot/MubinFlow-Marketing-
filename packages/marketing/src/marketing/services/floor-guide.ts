@@ -6,11 +6,14 @@
 // guideline, at most two rounds back to the writer, then held for the
 // operator. Only an accepted set is written.
 import {
-  MARKETING_FLOOR_ROUNDS_BACK_MAX, marketingFloorGuidelineProblems,
+  MARKETING_FLOOR_GENERAL_MAX, MARKETING_FLOOR_ROUNDS_BACK_MAX,
+  MARKETING_FLOOR_SECTOR_MAX, marketingFloorGuidelineProblems,
   MarketingFloorGuidelines, type MarketingFloorDraft,
 } from "@payroll/contract";
 import { marketingGulfDate } from "../ports/clock";
-import type { MarketingCouncilMember } from "./council-types";
+import type {
+  MarketingCouncilAsk, MarketingCouncilMember,
+} from "./council-types";
 import {
   FLOOR_CHECKER_SYSTEM, FLOOR_WRITER_SYSTEM, floorCheckerPrompt,
   floorHasArabic, floorRepairPrompt, floorWriterPrompt, readFloorDraft,
@@ -27,7 +30,10 @@ import {
 import {
   floorDraftInParts, floorPartsDir, MARKETING_FLOOR_ONE_CALL_CHARS,
 } from "./floor-guide-parts";
-import { marketingFloorMaxOut } from "./floor-guide-guard";
+import { FloorBudget } from "./floor-guide-guard";
+import {
+  floorAnswerLimit, floorExpectOut, MARKETING_FLOOR_LIMITS,
+} from "./floor-guide-limits";
 import { marketingWriteFloorGuidelines } from "./floor-guide-write";
 
 export type MarketingFloorGuidelinesIn = {
@@ -71,27 +77,36 @@ function codeProblems(d: MarketingFloorDraft, s: MarketingFloorStudy):
 const allOf = (d: MarketingFloorDraft) => [...d.general,
   ...d.sectors.flatMap((x) => x.guidelines)];
 
-type Seat = { m: MarketingCouncilMember; phase: "draft" | "review";
-  system: string; signal: AbortSignal; maxOut?: number;
-  spend: (usd: number) => void };
+type Seat = { m: MarketingCouncilMember;
+  phase: MarketingCouncilAsk["phase"]; system: string; signal: AbortSignal;
+  spend: (usd: number) => void; budget: FloorBudget };
 
-/** One call of a seat, its cost noted; the answer's length limited so
- * no call can run past the relay's time (LEDGER 4mq). */
-async function ask(q: Seat, prompt: string): Promise<string> {
-  const a = await q.m.ask({ phase: q.phase, system: q.system, prompt,
-    signal: q.signal, ...(q.maxOut === undefined ? {}
-      : { maxOutputTokens: q.maxOut }) });
-  q.spend(a.costUsd);
-  return a.text;
+/** One call of a seat, its cost noted and its answer limited so it ends
+ * before the relay's time (LEDGER 4mq). A call that fails (a 5xx, a
+ * timeout) takes one from the run's failure budget and is asked again;
+ * the call that finds the budget used holds the run. */
+async function ask(q: Seat, prompt: string, limit?: number):
+  Promise<string> {
+  for (;;) {
+    try {
+      const a = await q.m.ask({ phase: q.phase, system: q.system, prompt,
+        signal: q.signal, ...(limit === undefined ? {}
+          : { maxOutputTokens: limit }) });
+      q.spend(a.costUsd);
+      return a.text;
+    } catch (e) { q.budget.take(String((e as Error).message)); }
+  }
 }
 
 /** Reads an answer; one that slips in shape is asked again once as a
- * short repair turn, which uses no round (LEDGER 4mq). */
-async function readOrRepair<T>(q: Seat, text: string,
+ * short repair turn, which takes one from the failure budget and uses
+ * no round (LEDGER 4mq). */
+async function readOrRepair<T>(q: Seat, text: string, limit: number | undefined,
   read: (t: string) => T): Promise<T> {
   try { return read(text); } catch (e) {
-    return read(await ask(q, floorRepairPrompt(text, String(
-      (e as Error).message))));
+    const why = String((e as Error).message);
+    q.budget.take(why);
+    return read(await ask(q, floorRepairPrompt(text, why), limit));
   }
 }
 
@@ -109,23 +124,30 @@ async function drafted(i: MarketingFloorGuidelinesIn,
     n + f.text.length, 0) > (i.oneCallChars
     ?? MARKETING_FLOOR_ONE_CALL_CHARS);
   if (long) {
-    const text = await floorDraftInParts(study, (p) => ask(w, p),
-      i.batchChars, i.partsDir === undefined ? undefined
-        : floorPartsDir(i.partsDir));
+    const text = await floorDraftInParts(study, (p, n) => ask(w, p, n), {
+      ...(i.batchChars === undefined ? {} : { batchChars: i.batchChars }),
+      ...(i.partsDir === undefined ? {}
+        : { store: floorPartsDir(i.partsDir) }),
+      slip: (why) => w.budget.take(why) });
     return readFloorDraft(text);
   }
-  const text = await ask(w, floorWriterPrompt(study, back));
-  return readOrRepair(w, text, (t) => back?.base === undefined
+  const sectors = new Set(study.sites.map((s) => s.sector)).size;
+  const limit = floorAnswerLimit(floorExpectOut(back?.base === undefined
+    ? MARKETING_FLOOR_GENERAL_MAX + sectors * MARKETING_FLOOR_SECTOR_MAX
+    : MARKETING_FLOOR_LIMITS.patchMax));
+  const text = await ask(w, floorWriterPrompt(study, back), limit);
+  return readOrRepair(w, text, limit, (t) => back?.base === undefined
     ? readFloorDraft(t) : readFloorPatch(t, back.base));
 }
 
 /** One round: the writer drafts, the gates and the checker read it. */
 async function oneRound(i: MarketingFloorGuidelinesIn,
   study: MarketingFloorStudy, r: MarketingFloorRound,
-  back: FloorBack | undefined, signal: AbortSignal): Promise<Step> {
+  back: FloorBack | undefined, signal: AbortSignal,
+  budget: FloorBudget): Promise<Step> {
   const spend = (usd: number) => { r.costUsd += usd; };
-  const w: Seat = { m: i.writer, phase: "draft", system: FLOOR_WRITER_SYSTEM,
-    signal, maxOut: marketingFloorMaxOut(), spend };
+  const w: Seat = { m: i.writer, phase: "floor-guideline",
+    system: FLOOR_WRITER_SYSTEM, signal, spend, budget };
   let draft: MarketingFloorDraft;
   try { draft = await drafted(i, study, back, w); } catch (e) {
     r.problems.push(`the writer gave no usable answer: ${String(e)}`);
@@ -137,10 +159,11 @@ async function oneRound(i: MarketingFloorGuidelinesIn,
       why: r.problems, base: draft } };
   }
   const c: Seat = { m: i.checker, phase: "review",
-    system: FLOOR_CHECKER_SYSTEM, signal, spend };
+    system: FLOOR_CHECKER_SYSTEM, signal, spend, budget };
   try {
     r.refused = (await readOrRepair(c, await ask(c, floorCheckerPrompt(
-      study, draft)), (t) => readFloorVerdicts(t, allOf(draft))))
+      study, draft)), undefined, (t) => readFloorVerdicts(t,
+      allOf(draft))))
       .filter((v) => !v.ok);
     r.checked = true;
   } catch (e) {
@@ -164,13 +187,14 @@ export async function marketingFloorGuidelines(i: MarketingFloorGuidelinesIn):
     i.floorDir ?? MARKETING_FLOOR_DIR);
   const signal = i.signal ?? new AbortController().signal;
   const rounds: MarketingFloorRound[] = [];
+  const budget = new FloorBudget();
   let back: FloorBack | undefined;
   const cost = () => rounds.reduce((t, r) => t + r.costUsd, 0);
   for (let n = 0; n <= MARKETING_FLOOR_ROUNDS_BACK_MAX; n += 1) {
     const r: MarketingFloorRound = { round: n, problems: [], refused: [],
       costUsd: 0, checked: false };
     rounds.push(r);
-    const s = await oneRound(i, study, r, back, signal);
+    const s = await oneRound(i, study, r, back, signal, budget);
     if (s.next === "held") {
       return { status: "held", why: s.why, rounds, costUsd: cost() };
     }

@@ -1,19 +1,22 @@
-import { marketingReadFloorStudy } from "../../packages/marketing/src/marketing/index.ts";
-import { floorBatches } from "../../packages/marketing/src/marketing/services/floor-guide-parts.ts";
-import * as pr from "../../packages/marketing/src/marketing/services/floor-guide-prompts.ts";
+// The plan of the run's writer calls (LEDGER 4mq): what each is
+// expected to answer, its limit, the thinking choice and the worst case.
+import {
+  marketingFloorPlan, marketingFloorWorstCaseUsd,
+  marketingReadFloorStudy, marketingFloorCheckerCeilingUsd,
+} from "../../packages/marketing/src/marketing/index.ts";
 import { reviewConfig } from "../../packages/media-gen/src/review-config.ts";
-const s = marketingReadFloorStudy(process.cwd());
-const bs = floorBatches(s);
-const calls: { name: string; prompt: string }[] = [
-  { name: "general", prompt: pr.floorGeneralPrompt(s) },
-  ...bs.map((b, i) => ({ name: `batch${i + 1} (${b.sectors.length} sectors, ${b.files.reduce((n, f) => n + f.text.length, 0)} chars)`, prompt: pr.floorSectorsPrompt(b, []) })),
-  { name: "revision", prompt: pr.floorWriterPrompt(s, { draft: "{}", why: ["x"], base: { general: [], sectors: [] } as any }) },
-];
-const recent: any[] = []; let t = 0;
-for (const c of calls) {
-  const parts = [{ text: c.prompt }];
-  const r = reviewConfig("gemini-4-neon", pr.FLOOR_WRITER_SYSTEM, parts, recent, t);
-  console.log(c.name.padEnd(44), "in~", Math.round(c.prompt.length / 4), r.why, "prefix", r.prefixTokens);
-  recent.push({ at: t, model: "gemini-4-neon", system: pr.FLOOR_WRITER_SYSTEM, parts });
-  t += 60_000;
+import { FLOOR_WRITER_SYSTEM } from "../../packages/marketing/src/marketing/services/floor-guide-prompts.ts";
+const P = { inUsdPerToken: 3e-6, outUsdPerToken: 15e-6 };
+const plan = marketingFloorPlan(marketingReadFloorStudy(process.cwd()));
+const cost = (c: (typeof plan)[number]) => c.inTokens * P.inUsdPerToken
+  + c.limit * P.outUsdPerToken;
+for (const c of plan) {
+  const r = reviewConfig("gemini-4-neon", "floor-guideline",
+    FLOOR_WRITER_SYSTEM, [{ text: c.prompt }], [], 0);
+  console.log(c.name.padEnd(10), `in ${c.inTokens}`.padEnd(11),
+    `expect ${c.expectOut}`.padEnd(14), `limit ${c.limit}`.padEnd(13),
+    r.why, `worst USD ${cost(c).toFixed(3)}`);
 }
+console.log("worst case of the run, USD",
+  marketingFloorWorstCaseUsd(plan, P).toFixed(2),
+  "; checker ceiling USD", marketingFloorCheckerCeilingUsd());

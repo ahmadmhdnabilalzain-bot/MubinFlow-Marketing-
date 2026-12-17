@@ -35,7 +35,8 @@ describe("the Arabic guard", () => {
 
 describe("Gemini refuses Arabic", () => {
   it("a review with Arabic in the system or the task", async () => {
-    for (const i of [{ system: "x", task: AR }, { system: AR, task: "x" }]) {
+    for (const i of [{ phase: "review", system: "x", task: AR },
+      { phase: "review", system: AR, task: "x" }]) {
       const r: any = await geminiReview({ http: none.http, key: "",
         relay: "https://r.test" }, i);
       expect(r).toMatchObject({ ok: false, code: "invalid-input" });
@@ -45,7 +46,7 @@ describe("Gemini refuses Arabic", () => {
   });
   it("a review in English still goes out", async () => {
     const r: any = await geminiReview({ http: none.http, key: "",
-      relay: "https://r.test" }, { system: "x", task: "y" });
+      relay: "https://r.test" }, { phase: "review", system: "x", task: "y" });
     expect(r.message ?? "").not.toContain("Arabic");
     expect(none.seen).toHaveLength(1);
   });

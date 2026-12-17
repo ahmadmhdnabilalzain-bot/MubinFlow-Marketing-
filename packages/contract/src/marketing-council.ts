@@ -208,6 +208,15 @@ export const MarketingCouncilRefill = z.strictObject({
 });
 export type MarketingCouncilRefill = z.infer<typeof MarketingCouncilRefill>;
 
+/** A repair turn: a seat's answer failed a shape or reading check and
+ * the seat was asked once more with the exact problem. `fixed` says
+ * whether the second answer held; if not, the seat was dropped. */
+export const MarketingCouncilRepair = z.strictObject({
+  seat: Slug, phase: MarketingCouncilPhase, problem: Para,
+  fixed: z.boolean(),
+});
+export type MarketingCouncilRepair = z.infer<typeof MarketingCouncilRepair>;
+
 /** A member as it sat: its vendor, its model, its time and cost. */
 export const MarketingCouncilSeat = z.strictObject({
   id: Slug, vendor: marketingData(40), model: marketingData(80),
@@ -242,6 +251,7 @@ export const MarketingCouncilRun = z.strictObject({
   distinct: MarketingCouncilDistinct.optional(),
   refills: z.array(MarketingCouncilRefill).max(
     MARKETING_COUNCIL_REFILLS_MAX).optional(),
+  repairs: z.array(MarketingCouncilRepair).optional(),
   elapsedMs: Ms, targetMs: z.literal(MARKETING_COUNCIL_TARGET_MS),
   limitMs: z.number().int().min(1).max(MARKETING_COUNCIL_LIMIT_MS),
   withinTarget: z.boolean(),

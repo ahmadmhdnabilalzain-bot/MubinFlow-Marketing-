@@ -13,6 +13,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import type { MarketingCouncilMember } from "./council-types";
 import { marketingFloorGuidelines } from "./floor-guide";
+import { marketingFloorMaxOut } from "./floor-guide-limits";
 import {
   marketingFloorGuidelinesInUse,
 } from "./floor-guide-use";
@@ -64,12 +65,13 @@ const idsOf = (json: string): string[] => {
     (s) => s.guidelines)].map((g) => g.id);
 };
 
-type Script = { n: number; calls: string[] };
+type Script = { n: number; calls: string[]; limits: (number | undefined)[] };
 const seat = (vendor: string, model: string, s: Script,
   say: (n: number, prompt: string) => string | Error):
   MarketingCouncilMember => ({ id: vendor, vendor, model,
   async ask(a) {
     s.calls.push(a.prompt);
+    s.limits.push(a.maxOutputTokens);
     const r = say(s.calls.length - 1, a.prompt);
     if (r instanceof Error) throw r;
     return { text: r, costUsd: 0 };
@@ -105,14 +107,14 @@ export async function marketingFloorRehearse(i: { root: string;
       ...(i.now === undefined ? {} : { now: i.now }) });
     // run 1: a slip in the general part, repaired; then a batch gets no
     // answer, so the run is held with the parts it has
-    const w1: Script = { n: 0, calls: [] };
+    const w1: Script = { n: 0, calls: [], limits: [] };
     const first = await run(seat("google", i.writerModel, w1, (n, p) =>
       n === 0 ? JSON.stringify({ general: [{ id: "x" }] })
         : /broke the shape/.test(p)
           ? JSON.stringify({ general: general(sitesOf(w1.calls[0]!)) })
           : n >= 3 ? new Error("HTTP 524") : JSON.stringify({
             sectors: sectors(p) })), seat("anthropic", i.checkerModel,
-      { n: 0, calls: [] }, () => "{}"));
+      { n: 0, calls: [], limits: [] }, () => "{}"));
     need(first.status === "held" && w1.calls.some((p) =>
       /broke the shape/.test(p)), "a slip of shape is repaired and a "
       + "silent call holds the run", `status ${first.status}`);
@@ -120,8 +122,8 @@ export async function marketingFloorRehearse(i: { root: string;
       "answered parts are kept", "the general and one batch were not kept");
     // run 2: resume; the checker slips, then refuses a guideline
     let ids: string[] = [];
-    const w2: Script = { n: 0, calls: [] };
-    const c2: Script = { n: 0, calls: [] };
+    const w2: Script = { n: 0, calls: [], limits: [] };
+    const c2: Script = { n: 0, calls: [], limits: [] };
     const second = await run(seat("google", i.writerModel, w2, (_n, p) =>
       /only the guidelines you change/.test(p) ? JSON.stringify({
         general: [gl("rh-type-0", "type", sitesOf(p).slice(0, 2).map(
@@ -137,6 +139,9 @@ export async function marketingFloorRehearse(i: { root: string;
         ok: !(n === 1 && id === "rh-type-0"), why: id === "rh-type-0"
           && n === 1 ? "vague: no number a gate can read" : "backed" })) });
     }));
+    need([...w1.limits, ...w2.limits].every((n) => n !== undefined
+      && n <= marketingFloorMaxOut()), "every writer answer is limited "
+      + "to end before the relay's time", "an answer had no limit");
     need(second.status === "accepted", "the run resumes, a checker slip "
       + "is repaired and a refusal goes back as a revision",
     second.status === "held" ? second.why : second.status);

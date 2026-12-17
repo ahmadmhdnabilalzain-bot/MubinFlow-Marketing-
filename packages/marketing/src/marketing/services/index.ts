@@ -149,11 +149,13 @@ export {
   marketingFloorGuidelinesInUse, type MarketingFloorGuidelineItem,
 } from "./floor-guide-use";
 export {
+  FloorBudget as MarketingFloorBudget,
   floorInputsHash as marketingFloorInputsHash,
   floorPlan as marketingFloorPlan,
   floorTimeoutProblems as marketingFloorTimeoutProblems,
   floorWorstCaseUsd as marketingFloorWorstCaseUsd,
-  MARKETING_FLOOR_LIMITS, marketingFloorMaxOut,
+  marketingFloorCheckerCeilingUsd, MARKETING_FLOOR_LIMITS,
+  marketingFloorMaxOut,
   type FloorCall as MarketingFloorCall,
   type FloorPrices as MarketingFloorPrices,
 } from "./floor-guide-guard";

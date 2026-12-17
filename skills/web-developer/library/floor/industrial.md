@@ -79,7 +79,8 @@ says "not checked".
 - Navigation: desktop bar of six entries and the Arabic switch. On
   phone a cross-and-burger panel opens accordions (About us, Products,
   Impact, Sustainability, Innovation, Opportunity), a line about
-  aluminium and a search field, and "العربية" sits beside the logo.
+  aluminium and a search field, and a language link written in Arabic
+  sits beside the logo.
   Footer: dark with five utility links and social icons.
 - Imagery: real people at real plant, film; costly but honest.
 - Motion: hero film with play control; 314 motion rules, one

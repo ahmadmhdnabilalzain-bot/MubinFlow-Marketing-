@@ -11,8 +11,9 @@ import {
 import path from "node:path";
 import {
   floorInputsHash, floorPlan, floorTimeoutProblems, floorWorstCaseUsd,
-  marketingFloorMaxOut, type FloorCall, type FloorPrices,
+  marketingFloorCheckerCeilingUsd, type FloorCall, type FloorPrices,
 } from "./floor-guide-guard";
+import { MARKETING_FLOOR_LIMITS } from "./floor-guide-limits";
 import { floorBatches, floorPartsDir } from "./floor-guide-parts";
 import {
   floorGeneralPrompt, floorHasArabic, floorPromptKey, floorSectorsPrompt,
@@ -46,6 +47,8 @@ export type FloorPreflightIn = {
   relay?: string | undefined; live: boolean;
 };
 export type FloorPreflight = { problems: string[]; worstUsd: number;
+  /** The checker's own ceiling, on Claude, apart from the cap. */
+  checkerCeilingUsd: number;
   inputsHash: string; plan: FloorCall[]; study: MarketingFloorStudy | null };
 
 /** What the plan is, with the batches built from the general part when
@@ -95,7 +98,8 @@ export function marketingFloorPreflight(i: FloorPreflightIn):
   } catch (e) { problems.push(`seats: ${String((e as Error).message)}`); }
   if (!JOB.test(i.job)) problems.push(`job ${i.job} is not a job number`);
   if (study === null) {
-    return { problems, worstUsd: 0, inputsHash: "", plan: [], study };
+    return { problems, worstUsd: 0, checkerCeilingUsd: 0, inputsHash: "",
+      plan: [], study };
   }
   const { plan, saved } = floorResumedPlan(study, i.partsDir);
   problems.push(...floorTimeoutProblems(plan));
@@ -115,7 +119,9 @@ export function marketingFloorPreflight(i: FloorPreflightIn):
       if (w !== null) problems.push(w);
     }
   }
-  return { problems, worstUsd, plan, study, inputsHash: floorInputsHash(
+  return { problems, worstUsd, plan, study,
+    checkerCeilingUsd: marketingFloorCheckerCeilingUsd(),
+    inputsHash: floorInputsHash(
     study, floorPlan(study), { writer: i.writer.model,
       checker: i.checker.model }) };
 }
@@ -128,9 +134,10 @@ function liveProblems(i: FloorPreflightIn, worstUsd: number): string[] {
   else if (i.cap.spentUsd + worstUsd > i.cap.capUsd) {
     out.push(`the cap USD ${i.cap.capUsd} does not cover the worst case: `
       + `USD ${usd(i.cap.spentUsd)} spent and up to USD `
-      + `${usd(worstUsd)} more (every call at the answer limit of `
-      + `${marketingFloorMaxOut()} tokens, tried again, repaired, and `
-      + "every round back used)");
+      + `${usd(worstUsd)} more (every planned call at its answer limit, `
+      + `every round back used, and the run's failure budget of `
+      + `${MARKETING_FLOOR_LIMITS.failureBudget} spent on the dearest `
+      + "call again)");
   }
   if (!/^https:\/\/[^/\s]+/.test(i.relay ?? "")) {
     out.push("no relay address (https) is set for the Gemini calls");

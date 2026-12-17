@@ -101,7 +101,7 @@ test('a rehearsal passes offline and writes the receipt (LEDGER 4mq)', () => {
   assert.match(r.stdout, /REHEARSAL passed/);
   const j = JSON.parse(fs.readFileSync(receipt, 'utf8'));
   assert.match(j.inputsHash, /^[a-f0-9]{64}$/);
-  assert.equal(j.rehearsal.steps.length, 7);
+  assert.equal(j.rehearsal.steps.length, 8);
 });
 
 test('a live run without a rehearsal, a cap or a relay never starts', () => {

@@ -43,3 +43,16 @@ hand and removed:
 - **the cache always wins** (`const cache = true`): `a first call has no
   history`, `the council's 11k packet` and `a 78k read repeated after
   the window` fail.
+
+Creative phases never limited (org/gemini-limits.json lists them;
+review-config.ts reads them), planted by hand and removed:
+
+- **the creative branch switched off**: `keeps default thinking for
+  creative rounds, limits it for checks`, `the creative work never gets
+  the thinking limit` and `a phase in neither list is refused` fail.
+- **an unknown phase falls back to checking**: `a phase in neither list
+  is refused, not guessed` fails.
+- **the `phase` removed from the floor judge call**: `every geminiReview
+  call site names a phase` fails (tools/gemini-phase.test.mjs).
+- **"draft" taken out of creativePhases**: `the two lists are apart, and
+  the council's rounds are in them` fails.

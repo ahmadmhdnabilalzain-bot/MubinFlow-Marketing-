@@ -36,7 +36,7 @@ describe("the rehearsal", () => {
         writerModel: WRITER_MODEL, checkerModel: "claude-sonnet-5-5" });
       expect(r.problems).toEqual([]);
       expect(r.ok).toBe(true);
-      expect(r.steps).toHaveLength(7);
+      expect(r.steps).toHaveLength(8);
       expect(r.repairs).toBeGreaterThanOrEqual(2);
       expect(existsSync(path.join(root, FLOOR, "guidelines.json")))
         .toBe(false);
@@ -132,15 +132,28 @@ describe("every input check, up front", () => {
 });
 
 describe("the worst case and the time of an answer", () => {
-  it("counts every call tried again and repaired, at the full limit", () => {
-    const plan = floorPlan(studyOf(floorRoot()));
-    const w = floorWorstCaseUsd(plan, PRICES);
-    const first = plan.filter((c) => c.kind !== "revision").length;
-    const calls = first + 2;
-    expect(w).toBeGreaterThanOrEqual(calls * 2 * 2 * marketingFloorMaxOut()
-      * PRICES.outUsdPerToken);
-    expect(floorWorstCaseUsd(plan, { inUsdPerToken: 0,
-      outUsdPerToken: 0 })).toBe(0);
+  it("is every planned call at its limit plus the budget on the dearest",
+    () => {
+      const plan = floorPlan(studyOf(floorRoot()));
+      const cost = (c: (typeof plan)[number]) => c.inTokens
+        * PRICES.inUsdPerToken + c.limit * PRICES.outUsdPerToken;
+      const first = plan.filter((c) => c.kind !== "revision");
+      const rev = plan.find((c) => c.kind === "revision")!;
+      const want = first.reduce((t, c) => t + cost(c), 0)
+        + 2 * cost(rev) + 2 * Math.max(...plan.map(cost));
+      expect(floorWorstCaseUsd(plan, PRICES)).toBeCloseTo(want, 10);
+      expect(floorWorstCaseUsd(plan, { inUsdPerToken: 0,
+        outUsdPerToken: 0 })).toBe(0);
+    });
+  it("gives each call 1.5 times its expected answer, never past the time",
+    () => {
+      for (const c of floorPlan(studyOf(floorRoot()))) {
+        expect(c.limit).toBe(Math.min(marketingFloorMaxOut(),
+          Math.ceil(c.expectOut * 1.5)));
+      }
+    });
+  it("puts the checker's ceiling apart, one call for each round", () => {
+    expect(pre(floorRoot()).checkerCeilingUsd).toBe(3);
   });
   it("counts a kept part as costing nothing", () => {
     const plan = floorPlan(studyOf(floorRoot()));

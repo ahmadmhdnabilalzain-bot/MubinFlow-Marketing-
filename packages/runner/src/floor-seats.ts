@@ -6,8 +6,8 @@
 import { randomUUID } from "node:crypto";
 import type { MarketingCouncilMember } from "@payroll/marketing/marketing";
 import {
-  marketingFloorSeatsRefusal, marketingFloorWriterModel,
-  marketingTestClock,
+  MARKETING_FLOOR_LIMITS, marketingFloorSeatsRefusal,
+  marketingFloorWriterModel, marketingTestClock,
 } from "@payroll/marketing/marketing";
 import { marketingGeminiCouncilMember } from
   "../../media-gen/src/council-member";
@@ -24,13 +24,14 @@ export type MarketingFloorSeatsConfig = { root: string; relay?: string };
 export function marketingFloorSeats(job: string, c: MarketingFloorSeatsConfig):
   { writer: MarketingCouncilMember; checker: MarketingCouncilMember } {
   const writer = marketingGeminiCouncilMember({
-    id: "creative-director", http: fetchHttp, job,
+    id: "creative-director", http: fetchHttp, job, retry5xx: false,
     relay: c.relay ?? process.env[MARKETING_COUNCIL_RELAY_ENV]
       ?? DEFAULT_RELAY });
   const checker = marketingClaudeCouncilMember({ id: "claude-web-developer",
     agent: "web-developer", model: "claude-sonnet-5-5", root: c.root,
     client: "mubinflow-floor", clock: marketingTestClock().port,
-    ids: () => randomUUID(), maxTurns: 60, maxCostUsd: 1,
+    ids: () => randomUUID(), maxTurns: 60,
+    maxCostUsd: MARKETING_FLOOR_LIMITS.checkerCallUsd,
     maxSeconds: 900 });
   const bad = marketingFloorSeatsRefusal(writer, checker,
     marketingFloorWriterModel(c.root));

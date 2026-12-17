@@ -134,7 +134,7 @@ async function reviewed(c: Refilling, fresh: Ranked[], round: number):
   const by = new Map(shown.map((s) => [s.label, s.entry]));
   const others = (id: string) => shown.filter((s) => s.draft.drafter !== id);
   const got = await each(r, "review", COUNCIL_SYSTEM, (m) =>
-    refillReviewPrompt(i, others(m.id), m.readsPacks === true),
+    refillReviewPrompt(i, c.kept, others(m.id), m.readsPacks === true),
   (m, a) => readVerdicts(a.text, others(m.id).map((s) => s.label)),
   r.members.filter((m) => others(m.id).length > 0).map((m) => m.id));
   for (const { member, value } of got) {

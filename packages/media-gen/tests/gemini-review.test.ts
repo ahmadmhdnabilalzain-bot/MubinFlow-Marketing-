@@ -21,7 +21,8 @@ describe("a review from Gemini 4 Neon", () => {
     async () => {
       const s = scripted(() => answer("Ranked: r2."));
       const r = await geminiReview({ http: s.http, key: "", relay: RELAY },
-        { system: "You are the director.", task: "Judge these.",
+        { phase: "review", system: "You are the director.",
+          task: "Judge these.",
           files: [PIC, { name: "t.WAV", bytes: new Uint8Array([9]) }] });
       const q = s.seen[0]!;
       expect(q.url).toBe(`${RELAY}/generativelanguage.googleapis.com/`
@@ -44,7 +45,7 @@ describe("a review from Gemini 4 Neon", () => {
     async () => {
       const s = scripted(() => answer("ok"));
       await geminiReview({ http: s.http, key: "" },
-        { system: "s", task: "t" });
+        { phase: "review", system: "s", task: "t" });
       const lim = JSON.parse(readFileSync(path.join(__dirname, "..", "..",
         "..", "org", "gemini-limits.json"), "utf8"));
       expect(body(s.seen[0]!).generationConfig).toEqual({
@@ -55,8 +56,9 @@ describe("a review from Gemini 4 Neon", () => {
   it("takes a lower limit on the answer, never a higher one", async () => {
     const s = scripted(() => answer("ok"));
     const c = { http: s.http, key: "" };
-    await geminiReview(c, { system: "s", task: "t", maxOutputTokens: 9000 });
-    await geminiReview(c, { system: "s", task: "t2",
+    await geminiReview(c, { phase: "review", system: "s", task: "t",
+      maxOutputTokens: 9000 });
+    await geminiReview(c, { phase: "review", system: "s", task: "t2",
       maxOutputTokens: 9_000_000 });
     const [a, b] = s.seen.map((q) => body(q).generationConfig);
     expect(a.maxOutputTokens).toBe(9000);
@@ -69,9 +71,11 @@ describe("a review from Gemini 4 Neon", () => {
       const c = { http: s.http, key: "" };
       const files = [PIC, { name: "r2.png", bytes: new Uint8Array(900)
         .fill(7) }];
-      await geminiReview(c, { system: "Role.", task: "Is r1 on brief?",
+      await geminiReview(c, { phase: "review", system: "Role.",
+        task: "Is r1 on brief?",
         files });
-      await geminiReview(c, { system: "Role.", task: "Which is boldest, "
+      await geminiReview(c, { phase: "review", system: "Role.",
+        task: "Which is boldest, "
         + "and why?", files });
       const [a = "", b = ""] = s.seen.map((q) => q.body ?? "");
       const stable = a.indexOf('"text":"Is r1');
@@ -86,7 +90,7 @@ describe("a review from Gemini 4 Neon", () => {
         toolUsePromptTokenCount: 500, cachedContentTokenCount: 1200,
         candidatesTokenCount: 100 }));
       const r: any = await geminiReview({ http: s.http, key: "" },
-        { system: "s", task: "t" });
+        { phase: "review", system: "s", task: "t" });
       expect(r.inputTokens).toBe(1500);
       expect(r.cachedTokens).toBe(1200);
       expect(r.costUsd).toBeCloseTo(300 * 3e-6 + 1200 * 0.15e-6
@@ -96,7 +100,7 @@ describe("a review from Gemini 4 Neon", () => {
     async () => {
       const s = scripted(() => answer("ok"));
       const r: any = await geminiReview({ http: s.http, key: "" },
-        { system: "s", task: "t" });
+        { phase: "review", system: "s", task: "t" });
       expect(r.costUsd).toBeCloseTo(1000 * 3e-6 + 500 * 15e-6, 9);
     });
   it("uses the model of org/runtime.json (4mk)", () => {
@@ -107,7 +111,7 @@ describe("a review from Gemini 4 Neon", () => {
   it("sends the key in one header when there is no relay", async () => {
     const s = scripted(() => answer("ok"));
     await geminiReview({ http: s.http, key: "K-1" },
-      { system: "s", task: "t" });
+      { phase: "review", system: "s", task: "t" });
     expect(s.seen[0]!.url.startsWith("https://generativelanguage."))
       .toBe(true);
     expect(s.seen[0]!.headers["x-goog-api-key"]).toBe("K-1");
@@ -117,7 +121,7 @@ describe("a review from Gemini 4 Neon", () => {
       const s = scripted(() => answer("ok"));
       const c = { http: s.http, key: "" };
       const f = (files: any[], task = "t") =>
-        geminiReview(c, { system: "s", task, files });
+        geminiReview(c, { phase: "review", system: "s", task, files });
       expect(await f([], "  ")).toMatchObject({ ok: false });
       expect(await f([{ name: "a.gif", bytes: PIC.bytes }]))
         .toMatchObject({ ok: false, message: expect.stringContaining(
@@ -131,7 +135,7 @@ describe("a review from Gemini 4 Neon", () => {
       const s = scripted(() => answer("ok"));
       const big = { name: "v.mp4", bytes: new Uint8Array(16 * 1024 * 1024) };
       const r: any = await geminiReview({ http: s.http, key: "" },
-        { system: "s", task: "t", files: [big] });
+        { phase: "review", system: "s", task: "t", files: [big] });
       expect(r.ok).toBe(false);
       expect(r.message).toContain("20 MB");
       expect(s.seen).toHaveLength(0);
@@ -141,15 +145,15 @@ describe("a review from Gemini 4 Neon", () => {
       const bad = scripted(() => json(429, { error: { code: 429,
         message: "quota" } }));
       expect(await geminiReview({ http: bad.http, key: "" },
-        { system: "s", task: "t" })).toMatchObject({ ok: false,
+        { phase: "review", system: "s", task: "t" })).toMatchObject({ ok: false,
         message: expect.stringContaining("HTTP 429") });
       const no = scripted(() => json(403, {}));
       expect(await geminiReview({ http: no.http, key: "" },
-        { system: "s", task: "t" })).toMatchObject({ ok: false,
+        { phase: "review", system: "s", task: "t" })).toMatchObject({ ok: false,
         code: "not-connected" });
       const gone = async () => { throw new Error("reset"); };
       expect(await geminiReview({ http: gone, key: "" },
-        { system: "s", task: "t" })).toMatchObject({ ok: false,
+        { phase: "review", system: "s", task: "t" })).toMatchObject({ ok: false,
         chargeUnknown: true });
     });
   it("refuses an answer with no text or no token counts", async () => {
@@ -157,15 +161,17 @@ describe("a review from Gemini 4 Neon", () => {
       parts: [{ text: " " }] }, finishReason: "SAFETY" }],
     usageMetadata: { promptTokenCount: 5 } }));
     expect(await geminiReview({ http: empty.http, key: "" },
-      { system: "s", task: "t" })).toMatchObject({ ok: false,
+      { phase: "review", system: "s", task: "t" })).toMatchObject({ ok: false,
       message: expect.stringContaining("SAFETY") });
     const none = scripted(() => answer("ok", {} as any));
     expect(await geminiReview({ http: none.http, key: "" },
-      { system: "s", task: "t" })).toMatchObject({ ok: false });
+      { phase: "review", system: "s", task: "t" }))
+      .toMatchObject({ ok: false });
     const junk = scripted(() => ({ status: 200, headers: {},
       body: enc("<html>") }));
     expect(await geminiReview({ http: junk.http, key: "" },
-      { system: "s", task: "t" })).toMatchObject({ ok: false });
+      { phase: "review", system: "s", task: "t" }))
+      .toMatchObject({ ok: false });
   });
   it("knows the seven file types", () => {
     for (const n of ["a.jpg", "a.jpeg", "a.png", "a.webp", "a.mp4",

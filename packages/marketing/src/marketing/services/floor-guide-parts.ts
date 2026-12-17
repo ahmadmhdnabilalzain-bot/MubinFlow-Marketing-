@@ -10,6 +10,10 @@ import {
 } from "node:fs";
 import path from "node:path";
 import {
+  MARKETING_FLOOR_GENERAL_MAX, MARKETING_FLOOR_SECTOR_MAX,
+} from "@payroll/contract";
+import { floorAnswerLimit, floorExpectOut } from "./floor-guide-limits";
+import {
   floorGeneralPrompt, floorPromptKey, floorRepairPrompt, floorSectorsPrompt,
   readFloorGeneralPart, readFloorSectorsPart,
 } from "./floor-guide-prompts";
@@ -48,31 +52,36 @@ export function floorBatches(s: MarketingFloorStudy,
   return batches;
 }
 
-export type Ask = (prompt: string) => Promise<string>;
+export type Ask = (prompt: string, limit?: number) => Promise<string>;
 /** Answered parts, kept by the hash of their question. */
 export type PartStore = { get(key: string): string | undefined;
   put(key: string, text: string): void };
+export type PartsOptions = { batchChars?: number; store?: PartStore;
+  /** Told when a part slips and a repair turn is about to be asked:
+   * the run's failure budget takes one (LEDGER 4mq). */
+  slip?: (why: string) => void };
 
 /** One part: kept when there is one; else asked, read, and when it
- * slips in shape, asked once more as a short repair turn (LEDGER 4mq).
- * Only an answer that reads is kept. */
-async function part<T>(ask: Ask, store: PartStore | undefined,
-  prompt: string, read: (text: string) => T): Promise<T> {
+ * slips in shape, asked once more as a short repair turn. Only an
+ * answer that reads is kept. The answer is limited to `limit`. */
+async function part<T>(ask: Ask, o: PartsOptions, prompt: string,
+  limit: number, read: (text: string) => T): Promise<T> {
   const key = floorPromptKey(prompt);
-  const kept = store?.get(key);
+  const kept = o.store?.get(key);
   if (kept !== undefined) {
     try { return read(kept); } catch { /* asked again below */ }
   }
-  const text = await ask(prompt);
+  const text = await ask(prompt, limit);
   try {
     const v = read(text);
-    store?.put(key, text);
+    o.store?.put(key, text);
     return v;
   } catch (e) {
-    const fixed = await ask(floorRepairPrompt(text, String(
-      (e as Error).message)));
+    const why = String((e as Error).message);
+    o.slip?.(why);
+    const fixed = await ask(floorRepairPrompt(text, why), limit);
     const v = read(fixed);
-    store?.put(key, fixed);
+    o.store?.put(key, fixed);
     return v;
   }
 }
@@ -81,12 +90,15 @@ async function part<T>(ask: Ask, store: PartStore | undefined,
  * or still wrong after its repair turn, throws; the parts kept so far
  * stay kept. */
 export async function floorDraftInParts(s: MarketingFloorStudy,
-  ask: Ask, batchChars?: number, store?: PartStore): Promise<string> {
-  const general = await part(ask, store, floorGeneralPrompt(s),
+  ask: Ask, o: PartsOptions = {}): Promise<string> {
+  const general = await part(ask, o, floorGeneralPrompt(s),
+    floorAnswerLimit(floorExpectOut(MARKETING_FLOOR_GENERAL_MAX)),
     readFloorGeneralPart);
   const sectors: unknown[] = [];
-  for (const b of floorBatches(s, batchChars)) {
-    sectors.push(...await part(ask, store, floorSectorsPrompt(b, general),
+  for (const b of floorBatches(s, o.batchChars)) {
+    sectors.push(...await part(ask, o, floorSectorsPrompt(b, general),
+      floorAnswerLimit(floorExpectOut(b.sectors.length
+        * MARKETING_FLOOR_SECTOR_MAX)),
       (t) => readFloorSectorsPart(t, b.sectors)));
   }
   return JSON.stringify({ general, sectors });

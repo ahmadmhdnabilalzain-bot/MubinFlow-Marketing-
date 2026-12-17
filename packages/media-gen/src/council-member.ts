@@ -13,6 +13,9 @@ import type { Http } from "./types";
 
 export type MarketingGeminiMemberConfig = {
   id: string; http: Http; relay: string; job: string;
+  /** Ask again once on a 5xx (the council's way). A run that keeps its
+   * own count of failures turns it off, so every failure is seen. */
+  retry5xx?: boolean;
 };
 
 /** The Gemini member. `ask` throws with the provider's words when the
@@ -26,13 +29,14 @@ export function marketingGeminiCouncilMember(
       const call = () => withUsage({ job: c.job, step: "council",
         role: "creative-director" }, () => geminiReview(
         { http: c.http, key: "", relay: c.relay },
-        { system: a.system, task: a.prompt,
+        { phase: a.phase, system: a.system, task: a.prompt,
           ...(a.maxOutputTokens === undefined ? {}
             : { maxOutputTokens: a.maxOutputTokens }) }));
       let r = await call();
       // A gateway timeout (HTTP 5xx) is asked again once, metered like
       // any call: the council cannot sit on a provider's slow minute.
-      if (!r.ok && /HTTP 5\d\d/.test(r.message) && !a.signal.aborted) {
+      if (!r.ok && c.retry5xx !== false && /HTTP 5\d\d/.test(r.message)
+        && !a.signal.aborted) {
         r = await call();
       }
       if (!r.ok) throw new Error(r.message);

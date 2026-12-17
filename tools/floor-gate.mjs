@@ -86,7 +86,8 @@ async function main(argv) {
     judge: async ({ task, files }) => {
       const r = await withUsage({ job: a.job, step: 'floor-gate',
         role: 'creative-director' }, () => geminiReview({ http: fetchHttp,
-        key: '', relay }, { system, task, files }));
+        key: '', relay },
+        { phase: 'floor-judge', system, task, files }));
       if (!r.ok) throw new Error(`refused: ${r.message}`);
       return { text: r.text, costUsd: r.costUsd, model: r.model };
     } };

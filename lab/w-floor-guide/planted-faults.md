@@ -183,3 +183,74 @@ Tests  1 failed | 63 passed (64)
 × passes every gate, the checker and the filing, in a copy
 ```
 
+
+# Run-wide failure budget, answer limits, exact worst case (lead's call, 17 Dec)
+
+
+## I2 a repair turn costs nothing from the budget
+
+```
+Tests  1 failed | 67 passed (68)
+Tests  10 passed (10)
+× shares one budget across every call, writer and checker
+```
+
+
+## I4 the budget is three, not two
+
+```
+Tests  10 passed (10)
+Tests  4 failed | 64 passed (68)
+× holds a run whose writer keeps failing: the third failure holds
+× holds the run when a part gets no answer
+× is every planned call at its limit plus the budget on the dearest
+× shares one budget across every call, writer and checker
+```
+
+## I5 an answer is limited to the full time, not 1.5 times
+
+```
+Tests  1 failed | 67 passed (68)
+Tests  10 passed (10)
+× gives each call 1.5 times its expected answer, never past the time
+```
+
+## I6 the worst case leaves out the failure budget
+
+```
+Tests  1 failed | 67 passed (68)
+Tests  10 passed (10)
+× is every planned call at its limit plus the budget on the dearest
+```
+
+## I7 the worst case leaves out the rounds back
+
+```
+Tests  1 failed | 67 passed (68)
+Tests  10 passed (10)
+× is every planned call at its limit plus the budget on the dearest
+```
+
+## I8 the Gemini member asks again on its own, hiding failures
+
+```
+Tests  1 failed | 9 passed (10)
+Tests  68 passed (68)
+× asks again once on a 5xx, unless the run counts its own failures
+```
+
+## I1 the budget is not shared: a new one for each call
+
+```
+the writer that always fails is asked again without end: the test never
+finishes and the workers grow to 4 GB each until killed (run with the
+fault planted; this is the runaway the shared budget stops)
+```
+
+## I3 a part slip costs nothing from the budget
+
+```
+Tests  1 failed | 68 passed (69)
+× counts a slip of a part against the run's failure budget
+```
+
