@@ -27,7 +27,8 @@
   "guidelinesOrdered": false,
   "client": "palm-courtyard",
   "signed": [
-    "client-brief"
+    "client-brief",
+    "assessment-website"
   ],
   "orderId": "palm-courtyard-site",
   "payments": [],
@@ -46,6 +47,24 @@
     "kind": "chat",
     "file": "lab/w-council/stand-in/invented-intake.json"
   },
-  "records": [],
+  "records": [
+    {
+      "artifact": "council-record",
+      "role": "creative-director",
+      "kind": "make",
+      "model": "gemini-4-carbon, claude-sonnet-5-5, claude-sonnet-5-5",
+      "round": 1,
+      "started": "2026-12-17T05:04:54.961+04:00",
+      "finished": "2026-12-17T05:07:20.494+04:00",
+      "files": [],
+      "findings": 0,
+      "points": [],
+      "returns": 0,
+      "decidedBy": null,
+      "done": true,
+      "costUsd": 0.8338218,
+      "orderFileVersion": 1
+    }
+  ],
   "sent": []
 }
