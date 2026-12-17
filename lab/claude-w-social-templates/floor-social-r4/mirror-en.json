@@ -1,146 +1,147 @@
 {
-  "job": "INT-social-templates",
-  "subject": "mirror-en",
-  "judge": "claude-opus-5-5",
-  "costUsd": 0.18510699999999997,
-  "runs": 3,
-  "ours": {
+ "job": "INT-social-templates",
+ "subject": "mirror-en",
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.18510699999999997,
+ "runs": 3,
+ "ours": {
+  "type": 8,
+  "colour": 7,
+  "layout": 7,
+  "imagery": 6,
+  "clarity": 8,
+  "originality": 5
+ },
+ "best": {
+  "type": 6,
+  "colour": 6,
+  "layout": 6,
+  "imagery": 7,
+  "clarity": 5,
+  "originality": 6
+ },
+ "falls": [
+  {
+   "criterion": "imagery",
+   "ours": 6,
+   "floor": 7
+  },
+  {
+   "criterion": "originality",
+   "ours": 5,
+   "floor": 6
+  }
+ ],
+ "outcome": "back",
+ "each": [
+  {
+   "ours": {
     "type": 8,
     "colour": 7,
     "layout": 7,
     "imagery": 6,
     "clarity": 8,
     "originality": 5
+   },
+   "rivals": [
+    {
+     "type": 6,
+     "colour": 6,
+     "layout": 6,
+     "imagery": 7,
+     "clarity": 5,
+     "originality": 5
+    },
+    {
+     "type": 5,
+     "colour": 5,
+     "layout": 4,
+     "imagery": 5,
+     "clarity": 4,
+     "originality": 3
+    },
+    {
+     "type": 5,
+     "colour": 6,
+     "layout": 5,
+     "imagery": 6,
+     "clarity": 4,
+     "originality": 6
+    }
+   ]
   },
-  "best": {
-    "type": 6,
-    "colour": 6,
-    "layout": 6,
+  {
+   "ours": {
+    "type": 8,
+    "colour": 7,
+    "layout": 7,
     "imagery": 7,
-    "clarity": 5,
-    "originality": 6
+    "clarity": 8,
+    "originality": 5
+   },
+   "rivals": [
+    {
+     "type": 6,
+     "colour": 6,
+     "layout": 6,
+     "imagery": 7,
+     "clarity": 5,
+     "originality": 4
+    },
+    {
+     "type": 4,
+     "colour": 4,
+     "layout": 4,
+     "imagery": 5,
+     "clarity": 5,
+     "originality": 3
+    },
+    {
+     "type": 6,
+     "colour": 6,
+     "layout": 5,
+     "imagery": 6,
+     "clarity": 4,
+     "originality": 6
+    }
+   ]
   },
-  "falls": [
+  {
+   "ours": {
+    "type": 8,
+    "colour": 7,
+    "layout": 7,
+    "imagery": 6,
+    "clarity": 9,
+    "originality": 4
+   },
+   "rivals": [
     {
-      "criterion": "imagery",
-      "ours": 6,
-      "floor": 7
+     "type": 7,
+     "colour": 7,
+     "layout": 7,
+     "imagery": 8,
+     "clarity": 6,
+     "originality": 6
     },
     {
-      "criterion": "originality",
-      "ours": 5,
-      "floor": 6
+     "type": 5,
+     "colour": 5,
+     "layout": 5,
+     "imagery": 6,
+     "clarity": 6,
+     "originality": 3
+    },
+    {
+     "type": 7,
+     "colour": 7,
+     "layout": 6,
+     "imagery": 7,
+     "clarity": 5,
+     "originality": 7
     }
-  ],
-  "outcome": "back",
-  "each": [
-    {
-      "ours": {
-        "type": 8,
-        "colour": 7,
-        "layout": 7,
-        "imagery": 6,
-        "clarity": 8,
-        "originality": 5
-      },
-      "rivals": [
-        {
-          "type": 6,
-          "colour": 6,
-          "layout": 6,
-          "imagery": 7,
-          "clarity": 5,
-          "originality": 5
-        },
-        {
-          "type": 5,
-          "colour": 5,
-          "layout": 4,
-          "imagery": 5,
-          "clarity": 4,
-          "originality": 3
-        },
-        {
-          "type": 5,
-          "colour": 6,
-          "layout": 5,
-          "imagery": 6,
-          "clarity": 4,
-          "originality": 6
-        }
-      ]
-    },
-    {
-      "ours": {
-        "type": 8,
-        "colour": 7,
-        "layout": 7,
-        "imagery": 7,
-        "clarity": 8,
-        "originality": 5
-      },
-      "rivals": [
-        {
-          "type": 6,
-          "colour": 6,
-          "layout": 6,
-          "imagery": 7,
-          "clarity": 5,
-          "originality": 4
-        },
-        {
-          "type": 4,
-          "colour": 4,
-          "layout": 4,
-          "imagery": 5,
-          "clarity": 5,
-          "originality": 3
-        },
-        {
-          "type": 6,
-          "colour": 6,
-          "layout": 5,
-          "imagery": 6,
-          "clarity": 4,
-          "originality": 6
-        }
-      ]
-    },
-    {
-      "ours": {
-        "type": 8,
-        "colour": 7,
-        "layout": 7,
-        "imagery": 6,
-        "clarity": 9,
-        "originality": 4
-      },
-      "rivals": [
-        {
-          "type": 7,
-          "colour": 7,
-          "layout": 7,
-          "imagery": 8,
-          "clarity": 6,
-          "originality": 6
-        },
-        {
-          "type": 5,
-          "colour": 5,
-          "layout": 5,
-          "imagery": 6,
-          "clarity": 6,
-          "originality": 3
-        },
-        {
-          "type": 7,
-          "colour": 7,
-          "layout": 6,
-          "imagery": 7,
-          "clarity": 5,
-          "originality": 7
-        }
-      ]
-    }
-  ]
+   ]
+  }
+ ],
+ "notValid": "judge without references (4ny)"
 }
