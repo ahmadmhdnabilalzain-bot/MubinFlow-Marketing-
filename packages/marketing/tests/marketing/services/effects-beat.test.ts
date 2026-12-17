@@ -29,6 +29,7 @@ type Gap = { effect: string; rival: string; piece: string;
   reason: string[]; unit: string };
 const gaps = (read("org/effects-gaps.json") as { gaps: Gap[] }).gaps;
 const all = record.verdicts.map((v) => MarketingEffectPairVerdict.parse(v));
+const ACE = ["tilt", "beams", "marquee", "wobble", "carousel"];
 const key = (v: { effect: string; rival: { id: string; piece: string } }) =>
   `${v.effect}|${v.rival.id}|${v.rival.piece}`;
 /** The latest round of each pair. */
@@ -70,7 +71,11 @@ describe("every effect has a judged pair that it wins (LEDGER 4nh)", () => {
       + "rival", () => {
       const mine = [...latest.values()].filter((v) => v.effect === effect);
       expect(mine.length, `${effect} has no judged pair`).toBeGreaterThan(0);
-      expect(mine.map((v) => v.rival.id)).toContain("horizonx");
+      // an effect that is our own take on an Aceternity UI effect (LEDGER
+      // 4ni) is judged against that; every other against HorizonX too
+      const ids = mine.map((v) => v.rival.id);
+      expect(ids).toContain(ACE.includes(effect) ? "aceternity"
+        : "horizonx");
     });
     it(`${effect}: scores above every rival piece it was judged with, `
       + "or the gap is on file with its reason and unit", () => {

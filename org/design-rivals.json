@@ -272,7 +272,91 @@
      },
      "dsf": 1,
      "waitMs": 12000
+    },
+    {
+     "key": "3d-card",
+     "url": "https://ui.aceternity.com/components/3d-card-effect",
+     "shows": [
+      "the 3D Card Effect preview: a card that tilts in 3D toward the",
+      "pointer with layered elements lifting off it"
+     ],
+     "clip": {
+      "x": 390,
+      "y": 430,
+      "width": 660,
+      "height": 470
+     },
+     "dsf": 1,
+     "waitMs": 12000
+    },
+    {
+     "key": "background-beams",
+     "url": "https://ui.aceternity.com/components/background-beams",
+     "shows": [
+      "the Background Beams preview: thin animated light beams over",
+      "a dark panel with a headline and a field"
+     ],
+     "clip": {
+      "x": 390,
+      "y": 416,
+      "width": 660,
+      "height": 484
+     },
+     "dsf": 1,
+     "waitMs": 12000
+    },
+    {
+     "key": "marquee-3d",
+     "url": "https://ui.aceternity.com/components/3d-marquee",
+     "shows": [
+      "the 3D Marquee preview: a grid of cards turned in 3D and",
+      "scrolling in opposite directions on black"
+     ],
+     "clip": {
+      "x": 349,
+      "y": 465,
+      "width": 742,
+      "height": 435
+     },
+     "dsf": 1,
+     "waitMs": 12000
+    },
+    {
+     "key": "wobble",
+     "url": "https://ui.aceternity.com/components/wobble-card",
+     "shows": [
+      "the Wobble Card preview: two cards that translate and scale",
+      "with the mouse"
+     ],
+     "clip": {
+      "x": 390,
+      "y": 416,
+      "width": 700,
+      "height": 420
+     },
+     "dsf": 1,
+     "waitMs": 12000
+    },
+    {
+     "key": "cards-carousel",
+     "url": "https://ui.aceternity.com/components/apple-cards-carousel",
+     "shows": [
+      "the Apple Cards Carousel preview: a row of tall picture cards",
+      "with titles, scrolling sideways"
+     ],
+     "clip": {
+      "x": 380,
+      "y": 520,
+      "width": 700,
+      "height": 380
+     },
+     "dsf": 1,
+     "waitMs": 12000
     }
+   ],
+   "note": [
+    "Studied only: its free components carry no licence, so nothing is",
+    "copied (LEDGER 4ni); a test fails if any of its source is in the tree."
    ]
   }
  ],
@@ -336,6 +420,31 @@
    "effect": "film",
    "rival": "horizonx",
    "piece": "home-gallery"
+  },
+  {
+   "effect": "tilt",
+   "rival": "aceternity",
+   "piece": "3d-card"
+  },
+  {
+   "effect": "beams",
+   "rival": "aceternity",
+   "piece": "background-beams"
+  },
+  {
+   "effect": "marquee",
+   "rival": "aceternity",
+   "piece": "marquee-3d"
+  },
+  {
+   "effect": "wobble",
+   "rival": "aceternity",
+   "piece": "wobble"
+  },
+  {
+   "effect": "carousel",
+   "rival": "aceternity",
+   "piece": "cards-carousel"
   }
  ]
 }

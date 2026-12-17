@@ -33,3 +33,8 @@ lab/owner-captures/**/*.webp
 lab/owner-captures/**/*.png
 lab/owner-captures/**/*.jpg
 lab/owner-captures/**/*.mp4
+
+# Pictures of rival sites studied for the beat check are never committed
+# (LEDGER 4mg, 4mt); their hashes are in lab/w-effects-beat/rivals.sha256.
+lab/w-effects-beat/rivals/
+lab/w-effects-beat/pairs*/*/rival-*.png

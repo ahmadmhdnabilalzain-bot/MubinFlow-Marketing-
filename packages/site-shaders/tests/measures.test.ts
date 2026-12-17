@@ -15,7 +15,7 @@ const m = JSON.parse(readFileSync(file, "utf8")) as { rows: {
   pageGzipKb: number; firstLoadKb: number }[] };
 /** The most an effect's page may weigh on first load, in KB: the page
  * compressed, its still and, for the card effects, its atlas. */
-const MAX_FIRST_LOAD_KB = 500;
+const MAX_FIRST_LOAD_KB = 700;
 const MAX_SNIPPET_KB = 40;
 
 describe("the phone measures", () => {

@@ -471,9 +471,12 @@
   {
     "id": "4ni",
     "class": "rule",
-    "grade": "missing",
-    "evidence": [],
-    "fix": "being built by worker w-effects-beat"
+    "grade": "enforced",
+    "evidence": [
+      "tools/no-aceternity.test.mjs",
+      "packages/marketing/tests/marketing/services/effects-beat.test.ts"
+    ],
+    "fix": "None needed"
   },
   {
     "id": "4nj",
@@ -500,9 +503,13 @@
   {
     "id": "4nl",
     "class": "rule",
-    "grade": "missing",
-    "evidence": [],
-    "fix": "being built by worker w-effects-beat"
+    "grade": "enforced",
+    "evidence": [
+      "tools/horizonx-matrix.test.mjs",
+      "tools/lib/horizonx-matrix.mjs",
+      "org/horizonx-matrix.json"
+    ],
+    "fix": "None needed"
   },
   {
     "id": "4nm",
