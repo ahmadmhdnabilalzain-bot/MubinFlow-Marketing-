@@ -1,0 +1,28 @@
+worst case USD 27.71 in all (writer and checker, one cap; the checker's calls alone, at their ceilings, USD 22.20), 15 planned writer calls
+spent so far USD 34.21; the job's cap USD 25 does not hold Claude seats (LEDGER 4nd)
+ACCEPTED 35 general and 22 sectors after 4 round(s) back, USD 0.00
+WROTE skills/web-developer/library/floor/guidelines-general.md
+WROTE skills/web-developer/library/floor/guidelines-automotive.md
+WROTE skills/web-developer/library/floor/guidelines-beauty-salons.md
+WROTE skills/web-developer/library/floor/guidelines-construction.md
+WROTE skills/web-developer/library/floor/guidelines-consultancy.md
+WROTE skills/web-developer/library/floor/guidelines-consumer.md
+WROTE skills/web-developer/library/floor/guidelines-education.md
+WROTE skills/web-developer/library/floor/guidelines-events.md
+WROTE skills/web-developer/library/floor/guidelines-fashion-jewellery.md
+WROTE skills/web-developer/library/floor/guidelines-finance.md
+WROTE skills/web-developer/library/floor/guidelines-fitness-wellness.md
+WROTE skills/web-developer/library/floor/guidelines-food-drink.md
+WROTE skills/web-developer/library/floor/guidelines-hardware.md
+WROTE skills/web-developer/library/floor/guidelines-health.md
+WROTE skills/web-developer/library/floor/guidelines-home-services.md
+WROTE skills/web-developer/library/floor/guidelines-hotels-hospitality.md
+WROTE skills/web-developer/library/floor/guidelines-industrial.md
+WROTE skills/web-developer/library/floor/guidelines-interiors-architecture.md
+WROTE skills/web-developer/library/floor/guidelines-law.md
+WROTE skills/web-developer/library/floor/guidelines-logistics.md
+WROTE skills/web-developer/library/floor/guidelines-property.md
+WROTE skills/web-developer/library/floor/guidelines-software.md
+WROTE skills/web-developer/library/floor/guidelines-travel-tourism.md
+WROTE skills/web-developer/library/floor/index.md
+WROTE org/floor-guidelines.json

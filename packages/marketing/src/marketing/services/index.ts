@@ -148,7 +148,8 @@ export {
   marketingFloorSiteId, marketingReadFloorStudy,
 } from "./floor-guide-study";
 export {
-  marketingFloorGuidelinesFor, marketingFloorGuidelinesPage,
+  marketingFloorGuidelinesFor, marketingFloorPageProblems,
+  marketingFloorPages, MARKETING_FLOOR_TWIN,
   marketingLoadFloorGuidelines, marketingSelectFloorGuidelines,
   marketingWriteFloorGuidelines, type MarketingFloorGuidelineSet,
 } from "./floor-guide-write";

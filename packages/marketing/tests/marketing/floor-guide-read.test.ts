@@ -3,13 +3,13 @@
 // packed sections, and a round back that reads only what changed.
 import { describe, expect, it } from "vitest";
 import {
-  marketingFloorSections, marketingFloorGuidelines,
+  marketingFloorSections, marketingFloorGuidelines, MARKETING_FLOOR_LIMITS,
 } from "../../src/marketing";
 import {
   floorCheckBatches, floorFoldVerdicts, MARKETING_FLOOR_CHECK_BATCH_CHARS,
 } from "../../src/marketing/services/floor-guide-check";
 import {
-  readFloorPatch,
+  floorWriterPrompt, readFloorPatch,
 } from "../../src/marketing/services/floor-guide-prompts";
 import {
   checkerOn, floorRoot, goodDraft, onceRefusing, studyOf, writerOn,
@@ -127,20 +127,53 @@ describe("a round back reads only what changed", () => {
 });
 
 describe("a round back changes few guidelines", () => {
-  it("refuses a patch of more than twelve changes, not an unchanged one",
-    () => {
-      const study = studyOf(floorRoot());
-      const base = goodDraft(study.sites);
-      const same = JSON.stringify({ general: base.general,
-        sectors: base.sectors });
-      expect(readFloorPatch(same, base)).toEqual(base);
-      const many = base.general.map((g, i) => ({ ...g,
-        sentence: `${g.sentence} Changed ${i}.` }));
-      expect(() => readFloorPatch(JSON.stringify({ general: many,
-        sectors: base.sectors.map((s) => ({ ...s, guidelines:
-          s.guidelines.map((g) => ({ ...g, sentence: `${g.sentence} Too.` }))
-        })) }), base)).toThrow(/13 changes; a round back changes at most 12/);
-      expect(readFloorPatch(JSON.stringify({ general: many.slice(0, 5) }),
-        base).general[0]!.sentence).toMatch(/Changed 0/);
-    });
+  const MAX = MARKETING_FLOOR_LIMITS.patchMax;
+  it("refuses a patch of more than the most, not an unchanged one", () => {
+    const study = studyOf(floorRoot());
+    const base = goodDraft(study.sites);
+    const same = JSON.stringify({ general: base.general,
+      sectors: base.sectors });
+    expect(readFloorPatch(same, base)).toEqual(base);
+    const added = (n: number) => Array.from({ length: n }, (_, i) => ({
+      ...base.general[0]!, id: `added-${i}` }));
+    expect(() => readFloorPatch(JSON.stringify({ general: added(MAX + 1) }),
+      base)).toThrow(new RegExp(`${MAX + 1} changes; a round back changes `
+      + `at most ${MAX}`));
+    const many = base.general.map((g, i) => ({ ...g,
+      sentence: `${g.sentence} Changed ${i}.` }));
+    expect(readFloorPatch(JSON.stringify({ general: many.slice(0, 5) }),
+      base).general[0]!.sentence).toMatch(/Changed 0/);
+  });
+  it("moves a guideline given in another list, never keeps it twice", () => {
+    const base = goodDraft(studyOf(floorRoot()).sites);
+    const sector = base.sectors[0]!;
+    const g = sector.guidelines[0]!;
+    const out = readFloorPatch(JSON.stringify({ general: [{ ...g,
+      sites: base.general[0]!.sites }] }), base);
+    const ids = [...out.general, ...out.sectors.flatMap(
+      (s) => s.guidelines)].map((x) => x.id);
+    expect(ids.filter((id) => id === g.id)).toHaveLength(1);
+    expect(out.general.some((x) => x.id === g.id)).toBe(true);
+    expect(out.sectors.some((s) => s.sector === sector.sector)).toBe(false);
+  });
+  it("puts the points sent back and the counts on the first page", () => {
+    const study = studyOf(floorRoot());
+    const base = goodDraft(study.sites);
+    const q = floorWriterPrompt(study, { draft: "{}", base,
+      why: ["general-speed: x.com: not backed | as it stands: {}"] });
+    expect(q.startsWith("SENT BACK:\n- general-speed: x.com")).toBe(true);
+    expect(q.indexOf("COUNTS NOW: general 10;")).toBeLessThan(
+      q.indexOf("SITE IDS:"));
+    expect(q).toContain(`${base.sectors[0]!.sector} 1`);
+    expect(q.indexOf("SENT BACK:")).toBeLessThan(q.indexOf("Round 2:"));
+  });
+  it("tells the writer how many it may change", () => {
+    const study = studyOf(floorRoot());
+    expect(floorWriterPrompt(study, { draft: "{}", why: ["x"],
+      base: { general: [], sectors: [] } }))
+      .toContain(`Change at most ${MAX} guidelines.`);
+    expect(floorWriterPrompt(study, { draft: "{}", why: ["x"],
+      base: { general: [], sectors: [] } })).toContain(
+      "Change only the guidelines sent back");
+  });
 });

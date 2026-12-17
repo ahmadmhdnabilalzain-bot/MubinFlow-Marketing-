@@ -1,0 +1,16 @@
+```json
+{"sectors":[{"sector":"consumer","guidelines":[
+{"id":"layout-hero-product-card","point":"layout","sentence":"The first screen is one large picture of the product with one small card on it that names the product and carries at most two buttons.","sites":["meritbeauty.com","unimaticwatches.com"],"check":"picture"},
+{"id":"nav-shop-tools-header","point":"navigation","sentence":"A search field, an account link and a cart control with an item count stay in the header on every screen, so buying is never more than two taps away.","sites":["eng.polene-paris.com","arcteryx.com","unimaticwatches.com","meritbeauty.com"],"check":"page-capture"},
+{"id":"nav-family-helper","point":"navigation","sentence":"Top menu items are product families, and a helper link such as find my size or shade sits among them, so a visitor reaches the right product without searching.","sites":["meritbeauty.com","arcteryx.com"],"check":"page-capture"},
+{"id":"content-cost-shipping-faq","point":"content","sentence":"Price, delivery, returns and how the offer works are answered in a visible block or FAQ on the page, before the visitor reaches checkout.","sites":["aardvarkbookclub.com","arcteryx.com"],"check":"page-capture"},
+{"id":"content-named-quotes","point":"content","sentence":"Customer proof is shown as at least three quotes, each with a first name and a small face, and every number on the page has a footnote saying where it comes from.","sites":["ouraring.com","aardvarkbookclub.com"],"check":"page-capture"},
+{"id":"content-edition-stock","point":"content","sentence":"Every product card shows its price and one scarcity or option fact, such as edition size, stock or a customisable tag, in the same place on each card.","sites":["unimaticwatches.com","eng.polene-paris.com","meritbeauty.com"],"check":"page-capture"},
+{"id":"img-packshot-studio","point":"imagery","sentence":"Product packshots are made in one studio style on a plain or flat-colour ground, with the same crop and light, so a whole row of products reads as one set.","sites":["und-ny.com","eng.polene-paris.com","unimaticwatches.com"],"check":"picture"},
+{"id":"motion-product-film","point":"motion","sentence":"A product film shows the product in use, is muted and short, has a visible pause control, and stops on a still picture when reduced motion is set.","sites":["eng.polene-paris.com","arcteryx.com","und-ny.com"],"check":"film"},
+{"id":"content-footer-region-payment","point":"content","sentence":"The footer groups links into columns and carries a country or language picker, payment marks and a sign-up field.","sites":["eng.polene-paris.com","meritbeauty.com","ouraring.com","unimaticwatches.com"],"check":"page-capture"},
+{"id":"phone-brand-and-cart","point":"phone","sentence":"The phone header keeps the brand mark and reduces the controls to a menu and a cart, and the first screen still shows the product.","sites":["unimaticwatches.com","und-ny.com"],"check":"measure"}
+]}]}
+```
+
+Files opened: the client-brief, pages 1 and 2. It held the study files consumer.md and consumer-2.md. I opened no pack files.

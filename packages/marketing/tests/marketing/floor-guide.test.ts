@@ -6,7 +6,8 @@ import {
 } from "@payroll/contract";
 import {
   marketingFloorGuidelines, marketingFloorGuidelinesFor,
-  marketingFloorSeatsRefusal, marketingLoadFloorGuidelines,
+  marketingFloorPageProblems, marketingFloorSeatsRefusal,
+  marketingLoadFloorGuidelines,
   marketingSelectFloorGuidelines,
 } from "../../src/marketing";
 import {
@@ -54,16 +55,28 @@ describe("the guidelines step", () => {
     expect(r.writer.calls).toHaveLength(1);
     expect(r.checker.calls.length).toBeGreaterThan(0);
     const dir = path.join(root, FLOOR);
-    const twin = MarketingFloorGuidelines.parse(JSON.parse(
-      readFileSync(path.join(dir, "guidelines.json"), "utf8")));
+    const raw = readFileSync(path.join(root, "org/floor-guidelines.json"),
+      "utf8");
+    for (const l of raw.split("\n")) expect(l.length).toBeLessThanOrEqual(80);
+    const twin = marketingLoadFloorGuidelines(root);
+    expect(MarketingFloorGuidelines.safeParse(twin).success).toBe(true);
     expect(twin.studyHash).toBe(studyOf(root).hash);
     expect(twin.writer.model).toBe(WRITER_MODEL);
     expect(twin.checker.vendor).toBe("anthropic");
-    const page = readFileSync(path.join(dir, "guidelines.md"), "utf8");
-    expect(page).toContain("Verified: 2026-12-17");
-    expect(page).toContain("## Sector: art");
-    for (const l of page.split("\n")) expect(l.length).toBeLessThanOrEqual(80);
-    for (const p of MARKETING_FLOOR_POINTS) expect(page).toContain(`### ${p}`);
+    const general = readFileSync(path.join(dir, "guidelines-general.md"),
+      "utf8");
+    const art = readFileSync(path.join(dir, "guidelines-art.md"), "utf8");
+    const index = readFileSync(path.join(dir, "index.md"), "utf8");
+    expect(general).toContain("Verified: 2026-12-17");
+    expect(art).toContain("## Sector: art");
+    expect(index).toContain("(guidelines-art.md)");
+    expect(index).toContain("(guidelines-general.md)");
+    const files = [general, art, index].map((text, i) => ({ text,
+      name: ["general", "art", "index"][i]! }));
+    expect(marketingFloorPageProblems(files)).toEqual([]);
+    for (const p of MARKETING_FLOOR_POINTS) {
+      expect(general).toContain(`### ${p}`);
+    }
   });
   it("leaves the guidelines page out of the next study", async () => {
     const root = floorRoot();

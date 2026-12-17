@@ -1,0 +1,2 @@
+worst case USD 13.36 in all (writer and checker, one cap; the checker's calls alone, at their ceilings, USD 9.56), 15 planned writer calls
+HELD for the operator: the writer gave no usable answer: Error: the run's failure budget of 2 is used; held (claude-creative-director: the run ended as failed: limit: cost estimate (spent 187961, next turn 132306, limit 280000 micro-USD))

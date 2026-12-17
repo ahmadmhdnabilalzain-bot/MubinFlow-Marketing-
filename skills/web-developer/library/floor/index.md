@@ -31,3 +31,34 @@ code, text or picture of these sites is ever copied.
   [hotels and hospitality](hotels-hospitality.md),
   [travel and tourism](travel-tourism.md), [education](education.md),
   [automotive](automotive.md), [home services](home-services.md).
+
+<!-- floor-guidelines:start -->
+## Guidelines
+
+Made by the floor-guidelines step, never by hand. The guidelines every page must
+meet, then each sector's own:
+
+- [general](guidelines-general.md)
+- [automotive](guidelines-automotive.md)
+- [beauty-salons](guidelines-beauty-salons.md)
+- [construction](guidelines-construction.md)
+- [consultancy](guidelines-consultancy.md)
+- [consumer](guidelines-consumer.md)
+- [education](guidelines-education.md)
+- [events](guidelines-events.md)
+- [fashion-jewellery](guidelines-fashion-jewellery.md)
+- [finance](guidelines-finance.md)
+- [fitness-wellness](guidelines-fitness-wellness.md)
+- [food-drink](guidelines-food-drink.md)
+- [hardware](guidelines-hardware.md)
+- [health](guidelines-health.md)
+- [home-services](guidelines-home-services.md)
+- [hotels-hospitality](guidelines-hotels-hospitality.md)
+- [industrial](guidelines-industrial.md)
+- [interiors-architecture](guidelines-interiors-architecture.md)
+- [law](guidelines-law.md)
+- [logistics](guidelines-logistics.md)
+- [property](guidelines-property.md)
+- [software](guidelines-software.md)
+- [travel-tourism](guidelines-travel-tourism.md)
+<!-- floor-guidelines:end -->

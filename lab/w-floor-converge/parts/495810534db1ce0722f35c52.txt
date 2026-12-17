@@ -1,0 +1,69 @@
+I've written verdicts for all 52 items: 18 backed, 34 refused. I read all four pages of the client brief, and checked the speed and type numbers against the website guide's minimum bar. Nothing was written or submitted.
+
+How I judged:
+- **Backed:** the site shows the main practice and nothing in its section contradicts the sentence.
+- **Refused:** the main practice is missing or wasn't checked, the section contradicts a clause, the sentence is vague, or it asks for less than the study shows.
+
+The pattern most worth acting on: all four speed items are refused. They allow a 4.5 s load, but most of the software sites load in 0.9 to 3.3 s. The minimum bar (item 20) also wants the first screen within about 2 s.
+
+```json
+{"verdicts":[
+{"id":"ind-first-screen-real@ega.ae","ok":true,"why":"Backed: the first words name the company and its metal, beside a real film still of engineers at the plant; no stock picture. The site does not show 'for whom', but nothing contradicts it."},
+{"id":"ind-product-ground@ega.ae","ok":false,"why":"Only the plant clause is backed (real people at a real plant). The lower picture bands were blank in our capture, so the product pictures, their ground and their ratio were never seen."},
+{"id":"ind-facts-shown@ega.ae","ok":false,"why":"Not checked: scale statements and named UAE projects exist, but the section says the details lower down were not checked; whether each fact has a source was never seen."},
+{"id":"ind-phone-sublists@ega.ae","ok":true,"why":"Backed: on the phone the panel opens accordions for the six entries, has a search field, and an Arabic language link sits beside the logo (one tap)."},
+{"id":"ind-first-screen-real@hilti.com","ok":false,"why":"Not backed: the first screen is a sale ('Save $150') under a consent panel, and its tool photo is cut by red graphic shapes. It does not say what the firm makes or for whom, which is why the section ranks it third."},
+{"id":"ind-colour-system@hilti.com","ok":false,"why":"Contradicted: Hilti's red is a strict system with strong contrast, but it also forms diagonal decorative shapes that cut the pictures, against 'no decoration'. Red labels are not described."},
+{"id":"ind-product-ground@hilti.com","ok":false,"why":"Contradicted: the pictures show tools in use on site with graphic overlays, not on an even plain ground in one ratio."},
+{"id":"ind-facts-shown@hilti.com","ok":false,"why":"Not backed: the proof is Hilti's own statements (years of knowledge, safety and green tiles) with no source shown."},
+{"id":"arch-short-menu@big.dk","ok":false,"why":"Not backed: BIG's menu is Architecture, Interiors, Landscape, Planning, Products and search. It has no Projects, Expertise or Practice, People or Contact entry."},
+{"id":"arch-project-caption@big.dk","ok":true,"why":"Backed: every picture in the feed carries a caption with the project's name and place. Opening a project with one tap is standard behaviour that nothing in the section contradicts."},
+{"id":"arch-slow-motion@big.dk","ok":false,"why":"Vague and below the study: 'slow' has no duration and there is no reduced-motion clause. BIG has very little motion (pictures load on scroll), no fade, slide or parallax was seen, and it has zero reduced-motion rules."},
+{"id":"arch-short-menu@hba.com","ok":false,"why":"Not backed: HBA lists Projects, Expertise, Practice, Studios, Specialists, Contact us and search, which is over six with search counted. It has no People entry."},
+{"id":"arch-phone-panel@hba.com","ok":true,"why":"Backed: a 'Menu' word opens a full dark panel with accordions and a visible Close word."},
+{"id":"arch-project-caption@hba.com","ok":false,"why":"Not checked: each project shows as a full-width hero picture plus two supporting pictures. Captions with name and place, and what a tap does, are not recorded."},
+{"id":"arch-slow-motion@hba.com","ok":false,"why":"Vague: 'slow' has no measure and there is no reduced-motion clause. HBA has a hero slider and scroll reveals with only one reduced-motion rule, so the sentence asks for less than a checkable floor."},
+{"id":"arch-short-menu@gensler.com","ok":false,"why":"Contradicted: Gensler's desktop bar has eight entries plus share and search, well over six."},
+{"id":"arch-phone-panel@gensler.com","ok":false,"why":"Not backed: a three-line icon opens a list. A full panel, large entries and a close mark are not recorded."},
+{"id":"arch-slow-motion@gensler.com","ok":false,"why":"Not backed: a slideshow hero and film with 386 motion rules and no reduced-motion rule. The section calls its weight a warning, not a model."},
+{"id":"law-serif-calm-type@alhlaw.com","ok":true,"why":"Backed: a classic serif for display with a clean sans for text. The 16 px body and 75-character line raise the bar to master guide part 1 (55 to 75 characters a line) and contradict nothing."},
+{"id":"law-call-in-header@alhlaw.com","ok":true,"why":"Backed: the header holds the phone number, and on the phone a call widget stays pinned. The contact-button clause raises the bar and contradicts nothing."},
+{"id":"law-serif-calm-type@podhurst.com","ok":true,"why":"Backed: a display serif (Playfair) for titles and Roboto for text. The 16 px body floor raises its 15 px low end."},
+{"id":"law-call-in-header@podhurst.com","ok":true,"why":"Backed: the phone number is a button in the header and the hero, with a contact button in the hero. The phone panel was not opened, but nothing contradicts the sentence."},
+{"id":"law-serif-calm-type@bicklawllp.com","ok":false,"why":"Not backed: the serif headings come with a condensed sans for labels, the body face is not named, and the body is light at 14 px with thin contrast that the section flags."},
+{"id":"law-call-in-header@bicklawllp.com","ok":false,"why":"Contradicted: the header is thin caps links on the picture with no call or contact button. The phone number appears only in the footer."},
+{"id":"logi-service-plain-words@flexport.com","ok":false,"why":"Contradicted: the section itself calls the opening line abstract ('AI-powered logistics for the real world'). Only the demo screen and the button explain the service."},
+{"id":"logi-phone-menu-pinned-action@flexport.com","ok":false,"why":"Not checked: the burger was never opened and our phone capture returned only the search overlay."},
+{"id":"logi-film-map-controls@flexport.com","ok":false,"why":"Not backed for the map: the service film has a pause control, but the moving map has no recorded control, and there is only one reduced-motion rule, with a still picture not checked."},
+{"id":"logi-service-plain-words@dpworld.com","ok":true,"why":"Backed: ports, logistics and trade appear in the first words, over a real container-port photograph, with one button. The quote, track, demo or contact list raises the bar over its 'Explore'."},
+{"id":"logi-phone-menu-pinned-action@dpworld.com","ok":false,"why":"Contradicted: the cookie panel covered the opened phone menu, and no pinned action button is recorded."},
+{"id":"logi-film-map-controls@dpworld.com","ok":true,"why":"Backed: the map film has play and unmute controls, so it starts muted, and the site has five reduced-motion rules. A still picture under reduced motion follows G52 (poster under reduced motion)."},
+{"id":"logi-service-plain-words@project44.com","ok":false,"why":"Contradicted: the opening is abstract ('Meet Mo, the AI harness...') and the section says it needs a sentence to explain. Two buttons (Login and Demo), not one."},
+{"id":"logi-phone-menu-pinned-action@project44.com","ok":false,"why":"Half contradicted: the menu opens accordions with Login and 'Get a demo' pinned below, but the announcement bar and cookie panel take much of the first phone screen."},
+{"id":"property-listing-card-facts@compass.com","ok":false,"why":"Not backed: the Compass home page has no listing cards. It has a search hero, offer bands and city link lists."},
+{"id":"property-trust-line@compass.com","ok":false,"why":"Not backed: the section calls the proof on top thin. There is no review score or agent portraits; only the licence notices in the footer."},
+{"id":"property-listing-card-facts@agentfrank.ae","ok":true,"why":"Backed: 'selected homes' cards show beds, baths, area and an AED price, and the floor point names exactly these."},
+{"id":"property-trust-line@agentfrank.ae","ok":true,"why":"Backed: a Google 5.0 rating with review count in the first screen, eight team portraits, and an address in 'who we are'."},
+{"id":"property-contact-pinned-phone@agentfrank.ae","ok":true,"why":"Backed: call and WhatsApp stay pinned on the phone, and the menu panel offers call and WhatsApp. The field-count clause raises the bar."},
+{"id":"property-film-controls@agentfrank.ae","ok":false,"why":"Not backed: the ten-slide slideshow has a counter and 26 reduced-motion rules, but no pause control is recorded, and four animations still run with one left under reduced motion."},
+{"id":"property-contact-pinned-phone@bbf.com","ok":false,"why":"Contradicted: the phone shows only a contact pill and a menu word, with no call or WhatsApp button."},
+{"id":"property-film-controls@bbf.com","ok":false,"why":"Not backed: the full-screen hero film has no pause control recorded, and the style sheets have no reduced-motion rules. The videos merely do not play under reduced motion."},
+{"id":"software-named-quotes@glean.com","ok":false,"why":"Not backed: the proof is a logo line and a named customer headline. No quotes with name, role and company are recorded."},
+{"id":"software-closing-band@glean.com","ok":true,"why":"Backed: a closing demo band repeats the first action ('get a demo'), as its floor point 5 says. The FAQ or pricing clause raises the bar."},
+{"id":"software-first-screen-no-wait@glean.com","ok":false,"why":"Below the study: 4.5 s allows more than the set shows (most load in 0.9 to 3.3 s, Glean 3.3 s) and more than minimum bar item 20 (first screen within about 2 s)."},
+{"id":"software-first-screen-no-wait@clay.com","ok":false,"why":"Below the study: Clay loads in 2.9 s with largest paint at 1.0 s, so a 4.5 s line asks less than it shows and less than minimum bar item 20 (about 2 s)."},
+{"id":"software-accent-not-text@linear.app","ok":true,"why":"Backed: the indigo accent is 4.2 on black and only marks, never sets small text. Grey secondary text is 6.1 and the main text 18.7."},
+{"id":"software-named-quotes@decagon.ai","ok":false,"why":"Contradicted on position: the three quotes with name, role and firm sit straight after the logos, before 'the difference' and the build, optimise and scale product sections."},
+{"id":"software-first-screen-no-wait@decagon.ai","ok":false,"why":"Below the study: the late-art lesson is Decagon's floor point 4, but the 4.5 s line is above what most of the set achieves and above minimum bar item 20 (about 2 s)."},
+{"id":"software-named-quotes@dust.tt","ok":true,"why":"Backed: a quote carousel with name, role and company, after the 'context in use' product band. That matches its floor point 2."},
+{"id":"software-first-screen-no-wait@gorgias.com","ok":false,"why":"Below the study, and the line seems set to let Gorgias pass: its load is exactly 4.5 s. Its chat cards animate in sequence (not checked in detail) and the consent panel covers half the first screen."},
+{"id":"software-closing-band@attio.com","ok":true,"why":"Backed: its floor point 5 says the dark closing band repeats the first action. The FAQ or pricing clause raises the bar."},
+{"id":"software-named-quotes@cal.com","ok":true,"why":"Backed: a review wall of short real quotes with names, after the product sections (booking pages, integrations, agent access). Role and company raise the bar."},
+{"id":"software-closing-band@granola.ai","ok":true,"why":"Backed: an FAQ and a free-plan closing action sit before the footer, matching its floor point 6."}
+]}
+```
+
+Files I opened:
+- `website-guide/SKILL.md`
+- `website-guide/minimum-bar.md`
+- the client brief (pages 1 to 4)
