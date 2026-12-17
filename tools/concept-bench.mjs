@@ -1,15 +1,16 @@
 // The blind bench (LEDGER 4lk): our five approved concepts and the owner's
 // five (docs/references/owner-concepts/gemini-five.md), shuffled with the
-// labels removed, scored by Gemini 4 Neon on idea strength, suite fit,
-// distinctness and premium feel. The call is paid, so it goes through the
-// usage gateway (job, step, cap). The record it writes is what the concept
-// step reads before "awaiting owner go".
-//   node --import tsx tools/concept-bench.mjs --doc document.json
+// labels removed, scored by the creative director's seat (Claude Opus,
+// 4na) on idea strength, suite fit, distinctness and premium feel. The
+// call is paid, so it goes through the usage gateway (job, step, cap).
+// The record it writes is what the concept step reads before "awaiting
+// owner go".
+//   node tools/concept-bench.mjs --doc document.json
 //     --job C-0001-J001 --out bench.json [--seed n]
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { benchRecord, benchTask, blindSet, parseScores }
+import { benchRecord, benchTask, blindSet, MODEL, parseScores }
   from './lib/concept-bench.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -45,18 +46,13 @@ async function main(argv) {
   const { items, mapping } = blindSet(ourFive(doc),
     theirFive(fs.readFileSync(THEIRS, 'utf8')), Number(a.seed ?? 1));
   // Loaded here so the pure parts above run without tsx (tests).
-  const { fetchHttp, geminiRelay, geminiReview } = await import(
-    '../packages/media-gen/src/index.ts');
   const { withUsage } = await import('./lib/usage.mjs');
-  const { buildSystem } = await import('./gemini-review.mjs');
+  const { claudeAsk } = await import('./lib/claude-ask.mjs');
+  const { buildSystem } = await import('./media-review.mjs');
   const { text: system } = buildSystem('creative-director');
-  const relay = geminiRelay() ?? 'https://mf-gemini-relay.mubinflow'
-    + '.workers.dev';
   const r = await withUsage({ job: a.job, step: 'concept-bench',
-    role: 'creative-director' }, () => geminiReview({ http: fetchHttp,
-    key: '', relay }, { phase: 'concept-bench', system,
-    task: benchTask(items), files: [] }));
-  if (!r.ok) throw new Error(`refused: ${r.message}`);
+    role: 'creative-director' }, () => claudeAsk({ model: MODEL, system,
+    task: benchTask(items) }));
   const scores = parseScores(r.text, Object.keys(mapping));
   const rec = benchRecord({ mapping, scores, costUsd: r.costUsd });
   fs.writeFileSync(a.out, JSON.stringify(rec, null, 2) + '\n');

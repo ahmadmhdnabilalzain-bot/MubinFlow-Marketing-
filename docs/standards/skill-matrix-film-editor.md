@@ -233,7 +233,6 @@ are new. No row moved up; the gaps of F03, F06 and F07 were corrected.
 - State: partly built
 - Backed by: skills/film-editor/playbooks/hide-generated-faults.md,
   skills/film-editor/checklists/final-film-audit.md,
-  packages/viewer-av/src/viewer.ts,
   packages/viewer-frames/src/viewer.ts
 - Taught in: `generated-faults.md` (the names); `hide-generated-faults.md`
   (hide, expose or send back with frames);
@@ -432,9 +431,9 @@ the audit that runs without a person, and render capacity.
   `docs/standards/automated-review.md`.
 - State: partly built
 - Backed by: skills/film-editor/checklists/final-film-audit.md,
-  packages/viewer-av/src/viewer.ts,
+  packages/viewer-frames/src/viewer.ts,
   packages/viewer-frames/src/questions.ts,
-  packages/viewer-av/tests/both.test.ts,
+  packages/viewer-av/tests/compare.test.ts,
   packages/delivery-profiles/src/captions-check.ts
 - Taught in: `final-film-audit.md`; `rough-cut-check.md`;
   `passes-and-lock-check.md`.

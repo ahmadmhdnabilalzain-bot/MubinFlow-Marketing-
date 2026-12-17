@@ -1,14 +1,8 @@
 // The detail schema, its parser and the live route, on the scripted
-// seam with a recorded reply. No call is made to any provider.
-import { mkdtempSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
-import path from "node:path";
+// model door with a recorded reply. No call is made to any model.
 import { describe, expect, it } from "vitest";
-import {
-  askDetail, depth, DETAIL_SCHEMA, INLINE_MAX_BYTES, parseDetail,
-  type Seams,
-} from "../src";
-import { clip, ok, raw, scripted } from "./kit";
+import { askDetail, depth, DETAIL_SCHEMA, parseDetail } from "../src";
+import { answer, clipFile, scripted } from "./kit";
 
 export const RECORDED = {
   topic: "an oak cot", offer: "free delivery", callToAction: "Order now",
@@ -27,10 +21,6 @@ export const RECORDED = {
       transcript: [{ from: 0.2, to: 1.8, text: "مرحبا" }] },
     effects: [{ at: 1.5, what: "whoosh" }] },
 };
-
-const seams = (http: Seams["http"]): Seams => ({ http,
-  key: async () => "k", sleep: async () => undefined,
-  today: "2026-12-10", random: () => 0 });
 
 describe("the detail schema", () => {
   it("is shallow enough for the provider", () => {
@@ -59,47 +49,29 @@ describe("the detail schema", () => {
 });
 
 describe("asking for the detail of a local file", () => {
-  const file = () => {
-    const f = path.join(mkdtempSync(path.join(tmpdir(), "det-")), "c.mp4");
-    writeFileSync(f, clip());
-    return f;
-  };
-  it("sends the schema and the whole file, and reads the reply", async () => {
-    const h = scripted(ok(JSON.stringify(RECORDED)));
-    const r = await askDetail(file(), seams(h));
+  it("sends frames and the schema, and reads the reply", async () => {
+    const ask = scripted(answer(JSON.stringify(RECORDED)));
+    const r = await askDetail(clipFile(), { ask });
     expect(r.ok && r.detail).toEqual(RECORDED);
-    const body = JSON.parse(h.seen[0]!.body as string);
-    expect(body.response_format.schema).toEqual(DETAIL_SCHEMA);
-    expect(body.input[0].type).toBe("video");
+    const q = ask.seen[0]!;
+    expect(q.parts.some((p) => p.type === "image")).toBe(true);
+    expect(q.prompt).toContain(JSON.stringify(DETAIL_SCHEMA));
+    expect(q.model).toBe("claude-opus-5-5");
   });
   it("says why when the reply is not the shape", async () => {
-    const h = scripted(ok('{"topic":"x"}'));
-    const r = await askDetail(file(), seams(h));
+    const r = await askDetail(clipFile(),
+      { ask: scripted(answer('{"topic":"x"}')) });
     expect(r.ok).toBe(false);
   });
-  it("says why when the provider refuses", async () => {
-    const h = scripted(raw(400, "bad"));
-    const r = await askDetail(file(), seams(h));
-    expect(!r.ok && r.why).toContain("refused (400)");
+  it("says why when the model gives no answer", async () => {
+    const r = await askDetail(clipFile(),
+      { ask: scripted(new Error("claude exited 1")) });
+    expect(!r.ok && r.why).toContain("claude exited 1");
   });
-  it("sends a file over 14 MB through the Files API", async () => {
-    const f = path.join(mkdtempSync(path.join(tmpdir(), "big-")), "b.mp4");
-    writeFileSync(f, new Uint8Array(INLINE_MAX_BYTES + 1));
-    const G = "https://generativelanguage.googleapis.com";
-    const h = scripted((r) => {
-      if (r.method === "DELETE") return raw(200);
-      if (r.method === "GET") return raw(200, '{"state":"ACTIVE"}');
-      if (r.url.endsWith("/upload/v1beta/files")) return raw(200, "{}",
-        { "x-goog-upload-url": `${G}/upload/v1beta/files?upload_id=d1` });
-      if (r.url.includes("upload_id=d1")) return raw(200, JSON.stringify(
-        { file: { uri: `${G}/v1beta/files/d1`, name: "files/d1" } }));
-      return ok(JSON.stringify(RECORDED));
-    });
-    const r = await askDetail(f, seams(h));
-    expect(r.ok && r.detail).toEqual(RECORDED);
-    const ask = h.seen.find((x) => x.url.endsWith("/interactions"))!;
-    expect(JSON.parse(ask.body as string).input[0]).toEqual({
-      type: "video", uri: `${G}/v1beta/files/d1`, mime_type: "video/mp4" });
-    expect(h.seen.at(-1)!.method).toBe("DELETE");
+  it("refuses a file that is no film, before any call", async () => {
+    const ask = scripted(answer("{}"));
+    const r = await askDetail(__filename, { ask });
+    expect(r.ok).toBe(false);
+    expect(ask.seen).toHaveLength(0);
   });
 });

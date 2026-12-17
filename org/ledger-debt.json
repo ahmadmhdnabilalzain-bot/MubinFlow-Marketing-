@@ -2232,20 +2232,6 @@
   "due": "2026-12-18"
  },
  {
-  "id": "4na",
-  "grade": "missing",
-  "unit": "w-claude-testing",
-  "plan": [
-   "org/runtime.json stage testing: every text seat Claude; a",
-   "test fails on any Gemini text seat while testing (4na)."
-  ],
-  "files": [
-   "org/runtime.json",
-   "tools/lib/gemini-role.mjs"
-  ],
-  "due": "2026-12-18"
- },
- {
   "id": "4mw",
   "grade": "missing",
   "unit": "U12",
@@ -2256,36 +2242,5 @@
    "tools/rules-u12.test.mjs"
   ],
   "due": "2026-12-18"
- },
- {
-  "id": "4nb",
-  "grade": "missing",
-  "unit": "w-claude-only",
-  "plan": [
-   "Every reasoning, judging or deciding seat is Claude; a test",
-   "fails on any Google text seat outside ai-visibility (4nb)."
-  ],
-  "files": [
-   "org/runtime.json",
-   "tools/lib/gemini-role.mjs",
-   "tools/claude-only.test.mjs"
-  ],
-  "due": "2026-12-19",
-  "added": "2026-12-17"
- },
- {
-  "id": "4nc",
-  "grade": "missing",
-  "unit": "w-claude-only",
-  "plan": [
-   "Haiku only on seats listed as mechanical; a test fails if",
-   "Haiku sits on a reasoning, judging or deciding seat (4nc)."
-  ],
-  "files": [
-   "org/runtime.json",
-   "tools/claude-only.test.mjs"
-  ],
-  "due": "2026-12-19",
-  "added": "2026-12-17"
  }
 ]

@@ -58,8 +58,8 @@ export const GREQS = [
     'packages/contract/src/marketing-floor.ts', 'marketingFloorFor',
     'packages/contract/tests/marketing-floor.test.ts')] },
   { id: 'floor-guidelines', ledger: '4mj', text: 'the creative ' +
-    'director\'s agent turns the floor studies into guidelines, an agent ' +
-    'of the other family checks them, and the gate marks each met',
+    'director\'s agent turns the floor studies into guidelines, a ' +
+    'different Claude model (Opus) checks them, and the gate marks each met',
   probes: [fn('tools/lib/council-gate.mjs', 'floorProblem',
     'tools/council-gate.test.mjs'), fn('tools/lib/brand-source.mjs',
     'nextStep', 'tools/council-gate.test.mjs')] },

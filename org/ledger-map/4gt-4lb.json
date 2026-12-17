@@ -864,7 +864,7 @@
     "class": "rule",
     "grade": "enforced",
     "evidence": [
-      "tools/gemini-review.mjs",
+      "tools/media-review.mjs",
       "tools/visual-flow.mjs",
       "tools/flow-gates.test.mjs",
       "lab/gaps/U03/proofs.md",
@@ -971,8 +971,8 @@
     "class": "rule",
     "grade": "enforced",
     "evidence": [
-      "tools/gemini-review.test.mjs",
-      "tools/gemini-review.mjs"
+      "tools/media-review.test.mjs",
+      "tools/media-review.mjs"
     ],
     "fix": "Step record: picture steps need a premium verdict"
   },

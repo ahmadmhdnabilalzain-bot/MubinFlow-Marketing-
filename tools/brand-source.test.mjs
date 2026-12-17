@@ -173,7 +173,7 @@ test('the flow refuses a concept and a design that change the brand', () => {
   job: 'client', orderVersion: 1 };
   const rec = { artifact: 'website-design', role: 'creative-director',
     kind: 'sign-off', orderFileVersion: 1, points: [],
-    reviewFile: 'lab/lead-neon/review.md' };
+    reviewFile: 'lab/w-claude-only/fixtures/review.md' };
   const bad = refusals(order, rec, { body: { brand: { logo: 'x.svg',
     colours: ['000000'] } } }, [], 'graphic-designer',
   life['website-design']);

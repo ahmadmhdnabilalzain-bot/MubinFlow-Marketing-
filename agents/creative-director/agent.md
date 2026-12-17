@@ -11,7 +11,7 @@ description: Creative Director. Creative Director knowledge pack for a UAE
   and cultural review for the UAE. Load when producing or judging creative
   direction, brand guidelines, creative briefs or review decisions, or when
   signing off copy, design or video briefs.
-model: gemini-4-neon
+model: claude-opus-5-5
 skills:
   - "../../skills/creative-director"
   - "../../skills/blender"

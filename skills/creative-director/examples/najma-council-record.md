@@ -11,25 +11,25 @@
 ## Members
 | Id | Vendor | Model |
 |----|--------|-------|
-| claude-lead | anthropic | claude-sonnet |
-| gemini-lead | google | gemini-pro |
-| claude-second | anthropic | claude-haiku |
+| claude-lead | anthropic | claude-sonnet-5-5 |
+| claude-opus-lead | anthropic | claude-opus-5-5 |
+| claude-second | anthropic | claude-sonnet-5-5 |
 
 ## Round 1 notes
 | Member | Sector | Attraction | Extra value |
 |--------|--------|------------|-------------|
 | claude-lead | Family dentistry | Calm, clean, trust | Booking in two taps |
-| gemini-lead | Clinics sell trust | Real team photos | Arabic and English |
+| claude-opus-lead | Clinics sell trust | Real team photos | Two tongues |
 | claude-second | Patients fear visits | Show the room | A first-visit guide |
 
 ## Drafts
 | Concept | Drafted by | Backed by | Headline |
 |---------|------------|-----------|----------|
-| calm-room | claude-lead | gemini-lead | A calmer visit starts here |
-| family-first | gemini-lead | claude-lead, claude-second | Care for all |
-| clear-smile | claude-second | gemini-lead | Clear plans, clear prices |
+| calm-room | claude-lead | claude-opus-lead | A calmer visit starts here |
+| family-first | claude-opus-lead | claude-lead, claude-second | Care for all |
+| clear-smile | claude-second | claude-opus-lead | Clear plans, clear prices |
 | doctor-led | claude-lead | claude-second | Meet the doctor first |
-| bright-day | gemini-lead | claude-second | Start the day with a smile |
+| bright-day | claude-opus-lead | claude-second | Start the day with a smile |
 
 ## The five
 calm-room, family-first, clear-smile, doctor-led, bright-day

@@ -99,6 +99,6 @@ export function councilRehearsalMembers(input: MarketingCouncilInput):
     id, vendor, model: `rehearsal-${id}`,
     worstAskUsd: () => 0,
     async ask(a) { return answer(id, a, input); } });
-  return [seat("alpha", "anthropic"), seat("beta", "google"),
+  return [seat("alpha", "anthropic"), seat("beta", "anthropic"),
     seat("gamma", "anthropic")];
 }

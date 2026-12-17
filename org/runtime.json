@@ -1,5 +1,10 @@
 {
-  "note": "Opus: MD, prompt writers (4hg), client agents (4lf).",
+  "note": [
+    "Opus: MD, prompt writers (4hg), client agents (4lf), creative",
+    "director (4na). Every seat that reasons is Claude (4na, 4nb); Haiku",
+    "only on a plainly mechanical step named in mechanicalSeats (4nc)."
+  ],
+  "mechanicalSeats": [],
   "seats": {
     "arabic-second": "claude-opus-5-5"
   },
@@ -11,7 +16,7 @@
     "project-manager": "claude-sonnet-5-5",
     "operations-manager": "claude-sonnet-5-5",
     "costing-analyst": "claude-sonnet-5-5",
-    "creative-director": "gemini-4-neon",
+    "creative-director": "claude-opus-5-5",
     "copywriter": "claude-sonnet-5-5",
     "graphic-designer": "claude-opus-5-5",
     "arabic-editor": "claude-sonnet-5-5",

@@ -1,7 +1,8 @@
 // The floor gate (LEDGER 4mg, 4mw): our picture or page beside live
 // captures of three floor sites of its sector, judged blind by the creative
-// director's seat (the model of org/runtime.json), metered through the
-// usage gateway.
+// director's seat (Claude Opus, the model of org/runtime.json; LEDGER
+// 4na, 4nb), which reads the captures as images (a film as six stills),
+// metered through the usage gateway.
 // The verdict is written for `visual-flow.mjs floor`; the captures live
 // in a temporary folder that is removed, never committed.
 //   node --import tsx tools/floor-gate.mjs --kind pictures --job INT-x
@@ -89,13 +90,10 @@ function finish(a, v) {
 async function main(argv) {
   const a = parseArgs(argv);
   const m = await import('../packages/marketing/src/marketing/index.ts');
-  const { fetchHttp, geminiRelay, geminiReview } = await import(
-    '../packages/media-gen/src/index.ts');
   const { withUsage } = await import('./lib/usage.mjs');
-  const { buildSystem } = await import('./gemini-review.mjs');
+  const { claudeAsk } = await import('./lib/claude-ask.mjs');
+  const { buildSystem } = await import('./media-review.mjs');
   const { text: system } = buildSystem('creative-director');
-  const relay = geminiRelay() ?? 'https://mf-gemini-relay.mubinflow'
-    + '.workers.dev';
   const seat = seatModel();
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'floor-gate-'));
   try {
@@ -116,10 +114,11 @@ async function main(argv) {
     capture: (url) => capturePage(url, path.join(tmp, `site-${n++}`)),
     judge: async ({ task, files }) => {
       const r = await withUsage({ job: a.job, step: 'floor-gate',
-        role: 'creative-director' }, () => geminiReview({ http: fetchHttp,
-        key: '', relay },
-        { phase: 'floor-judge', system, task, files }));
-      if (!r.ok) throw new Error(`refused: ${r.message}`);
+        role: 'creative-director' }, () => claudeAsk({ model: seat,
+        system, task, files }));
+      // Every answer is filed beside the verdict, as the judge said it.
+      fs.appendFileSync(`${a.out}.answers.txt`,
+        `--- ${r.model}, USD ${r.costUsd}\n${r.text}\n`);
       return { text: r.text, costUsd: r.costUsd, model: r.model };
     } };
     d.judge = checkedSeat(d.judge, seat);

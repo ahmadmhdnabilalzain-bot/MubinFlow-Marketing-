@@ -51,7 +51,7 @@ export function patchProblems(rec) {
 }
 
 /** Every start gate of a step record (4kh, 4jz, 4ka, 4it, 4ik); the
- * judgement gate (4kc) is in tools/gemini-review.mjs. [] when it holds.
+ * judgement gate (4kc) is in tools/media-review.mjs. [] when it holds.
  * ctx: { orderVersion, businessRead, businessVersion, agents }. */
 export function gateProblems(rec, ctx) {
   return [...orderFileProblems(rec.artifact, rec, ctx.orderVersion),

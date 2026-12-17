@@ -6,11 +6,11 @@ Verified: 2026-12-16
 
 A website build round comes with films of the page (a scroll, a menu, a
 form, the Arabic edition), and a seeing model judges the English ones
-(the creative director's Gemini 4 Neon review, `LEDGER.md` 4kc, 4mo;
-the quality reviewer does not call Gemini). The Arabic edition's films never
-go to Gemini (`LEDGER.md` 4mn): Claude Opus (the `arabic-second` seat)
-judges them, from frames and the page text. Read [review a
-website](review-a-website.md)
+(the creative director's Claude Opus review, from frames,
+`LEDGER.md` 4kc, 4na; the quality reviewer does not call Gemini). The
+Arabic edition's films never go to Gemini (`LEDGER.md` 4mn): Claude Opus
+(the `arabic-second` seat) judges them, from frames and the page text.
+Read [review a website](review-a-website.md)
 and the [website sheet](../checklists/website-sheet.md) first: they set
 the gates and the lines. This file says what a film can settle, how to
 shoot it, and how to keep a model's reading honest. The flow is in

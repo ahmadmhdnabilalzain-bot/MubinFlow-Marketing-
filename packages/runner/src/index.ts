@@ -1,8 +1,4 @@
 export { createRunner, sessionFor, type RunnerConfig } from "./runner";
-export {
-  geminiRates, geminiTools, geminiUsage, marketingGeminiSession,
-  type GeminiHttp, type GeminiSessionConfig,
-} from "./gemini-session";
 export { readAgentFile, type AgentFile } from "./definition";
 export { buildSystemPrompt, buildTaskMessage, asData } from "./prompt";
 export { PackAccess } from "./packs";

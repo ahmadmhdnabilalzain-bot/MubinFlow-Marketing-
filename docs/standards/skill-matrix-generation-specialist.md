@@ -258,7 +258,7 @@ gaps of G01, G05, G09, G10 and G12 were corrected. G14 to G19 are new.
   skills/generation-specialist/playbooks/talking-head-lip-sync.md,
   packages/media-gen/src/lipsync-plan.ts,
   packages/media-gen/tests/lipsync.test.ts,
-  packages/viewer-av/src/viewer.ts
+  packages/viewer-frames/src/viewer.ts
 - Gap: the plan is built, and `lipsync-check.ts` diffs the clip's
   transcript with the script, takes a mouth rating from the viewer and
   holds an Arabic usage record (tests pass on recorded answers); mouth

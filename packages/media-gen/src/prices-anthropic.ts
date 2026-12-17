@@ -20,5 +20,9 @@ export const ANTHROPIC_USAGE_PRICES: UsageTable = {
     "claude-sonnet-5-5:out": row(10, "output token", "USD 10 per million"),
     "claude-opus-5-5:in": row(4, "input token", "USD 4 per million"),
     "claude-opus-5-5:out": row(20, "output token", "USD 20 per million"),
+    // LEDGER 4nc: Haiku sits on mechanical seats only.
+    "claude-haiku-5-5:in": row(0.1, "input token", "USD 0.10 per million"),
+    "claude-haiku-5-5:out": row(0.5, "output token",
+      "USD 0.50 per million"),
   },
 };

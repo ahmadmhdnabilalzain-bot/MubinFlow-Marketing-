@@ -94,7 +94,7 @@ export const REQS = {
   ],
   council: [
     { id: 'council-mix', ledger: '4lm 3', text: 'a council of at ' +
-      'least three members on two vendors', probes: [
+      'least three members on two models', probes: [
       fn(OW, 'councilProblems', OWT), fn('packages/contract/src/' +
       'marketing-art-council-record.ts', 'MarketingCouncilRecord',
       'packages/contract/tests/marketing-art-council-record.test.ts')] },
@@ -106,8 +106,8 @@ export const REQS = {
       'slots is given its own statement, so the drafts differ by ' +
       'design', probes: [fn(`${MK}council-assign.ts`, 'assignStatements',
       `${MT}council.test.ts`)] },
-    { id: 'council-seats', ledger: '4ly', text: 'the seats are a Gemini ' +
-      'creative director and two Sonnet agents, none cheap',
+    { id: 'council-seats', ledger: '4ly, 4na', text: 'the seats are an Opus ' +
+      'creative director and two Sonnet agents, all Claude, none cheap',
     probes: [fn('packages/runner/src/council-members.ts',
       'marketingCouncilMembers',
       'packages/runner/tests/council-members.test.ts')] },

@@ -13,7 +13,7 @@ import {
   businessReadProblems, ownerQuestionProblems,
 } from './lib/business-read.mjs';
 import { refusals } from './visual-flow.mjs';
-import { judgementProblems, reviewFile } from './gemini-review.mjs';
+import { judgementProblems, reviewFile } from './media-review.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const org = JSON.parse(fs.readFileSync(path.join(root, 'org/org.json')));
@@ -46,24 +46,24 @@ test('4jz: no production artifact without a signed current read', () => {
     /stale/);
 });
 
-test('4kc: a creative judgement needs a gemini-review file', () => {
+test('4kc: a creative judgement needs a media-review file', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gate-'));
   const good = path.join(dir, 'ok.md');
   fs.writeFileSync(good, reviewFile({ text: 'Fine.', inputTokens: 1,
-    outputTokens: 1, thoughtTokens: 0 }, 'gemini-4-neon', '0.0100'));
+    outputTokens: 1, thoughtTokens: 0 }, 'claude-opus-5-5', '0.0100'));
   const wrong = path.join(dir, 'wrong.md');
   fs.writeFileSync(wrong, 'Fine.\nModel: other\n');
   const r = (o) => rec({ role: 'creative-director', kind: 'review',
     ...o });
   const rd = (f) => (fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : null);
   assert.deepEqual(judgementProblems(r({ reviewFile: good }), rd), []);
-  assert.match(judgementProblems(r(), rd)[0], /no gemini-review file/);
+  assert.match(judgementProblems(r(), rd)[0], /no media-review file/);
   assert.match(judgementProblems(r({ reviewFile: path.join(dir, 'no.md') }),
     rd)[0], /does not exist/);
   assert.match(judgementProblems(r({ reviewFile: wrong }), rd)[0],
-    /not a gemini-4-neon/);
+    /not a claude-opus-5-5/);
   assert.match(judgementProblems(rec({ judgement: 'picture' }), rd)[0],
-    /no gemini-review file/);
+    /no media-review file/);
   assert.deepEqual(judgementProblems(rec(), rd), []);
 });
 

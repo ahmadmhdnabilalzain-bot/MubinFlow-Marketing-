@@ -23,8 +23,8 @@ Steps 3, 4 and 5 of LEDGER 4ez: study an Instagram account in depth
 
 Seams (each has a recorded adapter for tests and a live one that is
 off unless switched on): `PostSource`, `MediaFetcher`, `AudioReader`,
-`OcrReader`, `Describer`. The live describer wraps viewer-av's Gemini
-route over a local file (`localFiles` in viewer-av).
+`OcrReader`, `Describer`. The live describer wraps viewer-av's Claude
+route (frames of a local film) (`localFiles` in viewer-av).
 
 Known limits, stated plainly:
 - `judged` is all zeros: it is the judge's work (unit A4), not this

@@ -349,22 +349,48 @@
   {
     "id": "4na",
     "class": "rule",
-    "grade": "missing",
-    "evidence": [],
-    "fix": "being built by w-claude-testing"
+    "grade": "enforced",
+    "evidence": [
+      "tools/claude-only.test.mjs",
+      "tools/lib/claude-only.mjs",
+      "tools/gemini-role.test.mjs",
+      "tools/lib/gemini-role.mjs",
+      "tools/no-gemini-arabic.test.mjs",
+      "tools/lib/no-gemini-arabic.mjs",
+      "tools/runtime-models.test.mjs",
+      "org/runtime.json",
+      "packages/runner/tests/council-members.test.ts",
+      "lab/w-claude-only/README.md"
+    ],
+    "fix": "None needed"
   },
   {
     "id": "4nb",
     "class": "rule",
-    "grade": "missing",
-    "evidence": [],
-    "fix": "being built by w-claude-only with 4na"
+    "grade": "enforced",
+    "evidence": [
+      "tools/claude-only.test.mjs",
+      "tools/lib/claude-only.mjs",
+      "tools/gemini-role.test.mjs",
+      "tools/lib/gemini-role.mjs",
+      "tools/no-gemini-arabic.test.mjs",
+      "tools/lib/no-gemini-arabic.mjs",
+      "tools/runtime-models.test.mjs",
+      "org/runtime.json",
+      "packages/runner/tests/council-members.test.ts",
+      "lab/w-claude-only/README.md"
+    ],
+    "fix": "None needed"
   },
   {
     "id": "4nc",
     "class": "rule",
-    "grade": "missing",
-    "evidence": [],
-    "fix": "being built by w-claude-only with 4nb"
+    "grade": "enforced",
+    "evidence": [
+      "tools/claude-only.test.mjs",
+      "tools/lib/claude-only.mjs",
+      "org/runtime.json"
+    ],
+    "fix": "None needed"
   }
 ]

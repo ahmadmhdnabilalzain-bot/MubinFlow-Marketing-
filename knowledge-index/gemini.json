@@ -2,17 +2,17 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"03b994c69f",
+   "hash":"724f083a13",
    "tags":[
-   "reading","film","gemini","record","calling","limit","generation",
+   "read","gemini","film","calling","record","limit","generation",
    "prompt"
   ],"sections":[
    [17,1,"Gemini"],
    [19,2,"What this pack is for"],
-   [32,2,"Operating principles"],
-   [58,2,"Definition of done"],
-   [65,2,"Acting alone"],
-   [80,2,"Router"]
+   [37,2,"Operating principles"],
+   [63,2,"Definition of done"],
+   [70,2,"Acting alone"],
+   [85,2,"Router"]
   ]},
   {"file":
    "adapters-today.md",

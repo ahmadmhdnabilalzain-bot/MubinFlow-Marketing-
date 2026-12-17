@@ -160,7 +160,7 @@ export const MarketingStepRecord = z.strictObject({
    * (LEDGER 4ka). */
   recommendation: text(1, 400).optional(),
   recommendedBy: text(1, 80).optional(),
-  /** The gemini-review file behind a creative judgement (LEDGER 4kc). */
+  /** The media-review file behind a creative judgement (LEDGER 4kc). */
   judgement: z.enum(["route", "picture", "render", "film", "sound",
     "web"]).optional(),
   reviewFile: text(1, 200).optional(),

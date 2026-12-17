@@ -2,6 +2,16 @@
  "currency": "USD",
  "unit": "micros",
  "rows": {
+  "anthropic/claude-haiku-5-5:in": {
+   "micros": 0.1,
+   "unit": "input token",
+   "readAt": "2026-12-14"
+  },
+  "anthropic/claude-haiku-5-5:out": {
+   "micros": 0.5,
+   "unit": "output token",
+   "readAt": "2026-12-14"
+  },
   "anthropic/claude-opus-5-5:in": {
    "micros": 4,
    "unit": "input token",
