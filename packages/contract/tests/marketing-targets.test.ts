@@ -10,7 +10,7 @@ const rec = loadFixture("agency-recommendation");
 const plan = loadFixture("measurement-plan");
 const row = rec.body.tiers[1].targets[0];
 const record = (edit: (r: any) => void = () => {}) => {
-  const r: any = { client: "rimal-roastery", period: "2026-12",
+  const r: any = { client: "rimal-roastery", period: "2026-12-01-31d",
     version: 1, startsOn: "2026-12-07", chosen: "standard",
     computedAt: "2026-12-06T09:00:00.000Z",
     tiers: rec.body.tiers.map((t: any) => ({ tier: t.tier,

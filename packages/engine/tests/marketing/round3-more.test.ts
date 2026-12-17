@@ -118,7 +118,7 @@ describe("8. the carry across two switches", () => {
     "budget-allocation", "paid-media-plan"].map((artifact) =>
     ({ artifact, version: 1 }));
   const plan = { approval: { id: uid(1), client: "test-client",
-    period: "2026-12", approvedBy: { userId: "u", name: "F",
+    period: "2026-12-01-31d", approvedBy: { userId: "u", name: "F",
       role: "client-owner" }, approvedAt: "2026-12-03T08:00:00Z",
     budgets: { contentCreating: "3000.00", boostingAndOthers: "1500.00" },
     documents: docs, standingReleases: [],
@@ -183,10 +183,10 @@ describe("9. the usage of another period", () => {
       spend: spendFacts() };
     const u = (period: string) => [{ record: "rec-1", client:
       "test-client", period, amountSpent: "50.00", actionsPerDay: [] }];
-    const old = marketingDue({ ...i, usage: u("2026-11") } as never);
+    const old = marketingDue({ ...i, usage: u("2026-11-01-31d") } as never);
     expect(old.ok && old.held[0]).toMatchObject({
       code: "usage-wrong-period" });
-    const cur = marketingDue({ ...i, usage: u("2026-12") } as never);
+    const cur = marketingDue({ ...i, usage: u("2026-12-01-31d") } as never);
     expect(cur.ok && cur.held[0]).toMatchObject({ code: "record-limit" });
   });
 });

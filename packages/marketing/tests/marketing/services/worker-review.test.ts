@@ -92,7 +92,7 @@ describe("review focus: money", () => {
       standing("released-paid-plan", h.client, { level: 2 }));
     if (withUsage) {
       await h.s.create(h.client, "standing-usage", { record: "rec-1",
-        client: h.client, period: "2026-12", amountSpent: "0.00",
+        client: h.client, period: "2026-12-01-31d", amountSpent: "0.00",
         actionsPerDay: [] });
     }
     const a = await boostAction(h, 1, post, "10.00", {
@@ -111,7 +111,7 @@ describe("review focus: money", () => {
       const { h, a } = await standingBoost(true);
       expect(out(await run(h))).toEqual(["done"]);
       const u = await h.s.get(h.client, "standing-usage",
-        "rec-1/2026-12") as any;
+        "rec-1/2026-12-01-31d") as any;
       expect(u.record).toMatchObject({ amountSpent: "10.00",
         actionsPerDay: [{ day: "2026-12-06", count: 1 }] });
       expect((await stored(h, a.id)).state).toBe("done");

@@ -1,6 +1,6 @@
 {
   "client": "sample-cafe",
-  "period": "2026-12",
+  "period": "2026-12-01-31d",
   "label": "estimate",
   "costTableVersion": 1,
   "perKind": [

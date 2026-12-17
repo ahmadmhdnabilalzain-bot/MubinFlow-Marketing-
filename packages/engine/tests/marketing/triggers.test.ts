@@ -30,7 +30,7 @@ const target = triggered.find((id) => inProduct(id)
   && FULL.includes(marketingServiceOf(id) as never)
   && rowOf(id)!.needs.every((n) => selfStarting.includes(n.artifact)))!;
 const everything = (): MarketingHaveDoc[] => ids.filter((id) =>
-  selfStarting.includes(id)).flatMap((id) => [PERIOD, "2026-11"].map(
+  selfStarting.includes(id)).flatMap((id) => [PERIOD, "2026-11-01-31d"].map(
   (period) => docOf(id, { status: "released", version: 9,
     clientApproved: true, period, key: "2026-W51" })));
 const trig = (key: string, over: object = {}) => ({ artifact: target, key,
@@ -68,7 +68,8 @@ describe("a triggered document starts only from a trigger", () => {
     expect(startsOf(askFor([trig("a"), trig("b")])).map((s) => s.key))
       .toEqual(["a", "b"]);
     expect(startsOf(askFor([trig("a"), trig("a")]))).toHaveLength(1);
-    expect(startsOf(askFor([trig("a"), trig("a", { period: "2026-11" })])))
+    expect(startsOf(askFor([trig("a"), trig("a",
+      { period: "2026-11-01-30d" })])))
       .toHaveLength(1);
   });
   it("once made, the trigger is spent; the other still stands", () => {

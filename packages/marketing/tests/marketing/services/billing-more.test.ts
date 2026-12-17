@@ -6,7 +6,7 @@ export async function paid(more: object = {}) {
   const r = await rig(more);
   const cardRef = await r.card();
   const a: any = await r.billing.approvePlan({ session: r.owner,
-    client: r.client, id: uid(1), period: "2026-12", cardRef,
+    client: r.client, id: uid(1), period: "2026-12-01-31d", cardRef,
     documents: [{ artifact: "budget-allocation", version: 1 }],
     standingReleases: [] });
   return { r, charge: a.charge };
@@ -34,7 +34,7 @@ describe("billing: no refund, no credit (LEDGER 4no)", () => {
         notice: "reversed-by-provider" });
       expect((await stored(r, charge)).state).toBe("succeeded");
       const p: any = await r.meter.position({ client: r.client,
-        period: "2026-12" });
+        period: "2026-12-01-31d" });
       expect(p.position.charged).toBe("1500.00");
     });
 });
@@ -121,7 +121,7 @@ describe("billing: renewal", () => {
   it("notices at the stated days, once, and charges nothing", async () => {
     const { r } = await paid();
     const ask = () => r.billing.renewal({ client: r.client,
-      period: "2026-12", daysBefore: 5 });
+      period: "2026-12-01-31d", daysBefore: 5 });
     expect(await ask()).toMatchObject({ ok: true, sent: false });
     r.host.test.clock.set("2026-12-27T09:00:00.000Z");
     expect(await ask()).toMatchObject({ ok: true, sent: true });
@@ -135,7 +135,7 @@ describe("billing: renewal", () => {
   it("has no one to tell before a first approval", async () => {
     const r = await rig();
     r.host.test.clock.set("2026-12-30T09:00:00.000Z");
-    expect(await r.billing.renewal({ client: r.client, period: "2026-12",
+    expect(await r.billing.renewal({ client: r.client, period: "2026-12-01-31d",
       daysBefore: 5 })).toMatchObject({ ok: false, code: "no-owner" });
   });
 });

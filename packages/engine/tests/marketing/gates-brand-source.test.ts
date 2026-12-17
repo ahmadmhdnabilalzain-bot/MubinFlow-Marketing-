@@ -12,9 +12,9 @@ const SCOPE = MarketingServiceId.options.filter((x) => x !== "agency-only"
 const have = (...ids: MarketingArtifactId[]): MarketingHave[] =>
   ids.map((artifact) => ({ artifact, version: 1,
     status: "signed-off" as const, clientApproved: true,
-    period: "2026-12" }));
+    period: "2026-12-01-31d" }));
 const ask = (id: MarketingArtifactId, h: MarketingHave[], c: string[]) =>
-  marketingCanStart(id, h, { scope: SCOPE, period: "2026-12",
+  marketingCanStart(id, h, { scope: SCOPE, period: "2026-12-01-31d",
     conditions: c });
 const facts = (job: Parameters<typeof marketingClientFacts>[2]) =>
   marketingClientFacts([], undefined, job);

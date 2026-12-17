@@ -555,10 +555,14 @@
     "grade": "partial",
     "evidence": [
       "tools/no-monthly.test.mjs",
+      "tools/period-model.test.mjs",
+      "packages/contract/tests/marketing-period-model.test.ts",
+      "packages/signup/tests/order-id.test.ts",
       "packages/engine/tests/marketing/pay-order.test.ts",
-      "lab/w-pay-hold-monthly/part2-run.txt"
+      "lab/w-pay-hold-monthly/part2-run.txt",
+      "lab/claude/w-period-model/live-run.md"
     ],
-    "fix": "Month-keyed sign-up order, orchestrator gate, sizing, packs"
+    "fix": "Pack text outside the sales and costing packs still says month"
   },
   {
     "id": "4ns",

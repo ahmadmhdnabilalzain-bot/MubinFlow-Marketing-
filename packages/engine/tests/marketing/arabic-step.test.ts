@@ -8,7 +8,7 @@ const ED = "arabic-editor";
 const rows = MARKETING_ARTIFACTS.filter((a) => a.signOff !== null
   && a.inProduct && a.reviewers.length > 0);
 const facts = (artifact: string) => ({ client: "demo-bakery",
-  period: "2026-12", today: "2026-12-06", level: 2 as const,
+  period: "2026-12-01-31d", today: "2026-12-06", level: 2 as const,
   scope: [marketingServiceOf(artifact as never)] as never[],
   major: false, conditions: [] as string[],
   paidAdvertising: "allowed" as const,

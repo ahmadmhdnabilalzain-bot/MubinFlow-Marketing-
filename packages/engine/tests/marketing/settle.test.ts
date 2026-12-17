@@ -5,7 +5,7 @@ import { marketingSettle } from "../../src/marketing/attempts";
 import { RATE } from "./e6-kit";
 
 const entry = (piece: string, cost: number, aed: string) =>
-  ({ id: "e", client: "c1", period: "2026-12", piece, provider: "x",
+  ({ id: "e", client: "c1", period: "2026-12-01-31d", piece, provider: "x",
     source: { type: "other" }, cost, rate: RATE, costAed: aed,
     recordedAt: "2026-12-06T09:00:00Z" }) as MarketingCostEntry;
 
@@ -21,7 +21,7 @@ describe("marketingSettle", () => {
         margin: "15.96" } });
     if (r.ok) {
       const parsed = MarketingPieceSettlement.safeParse({ client: "client-1",
-        period: "2026-12", settledAt: "2026-12-06T09:00:00Z",
+        period: "2026-12-01-31d", settledAt: "2026-12-06T09:00:00Z",
         ...r.settlement, piece: crypto.randomUUID() });
       expect(parsed.error?.issues).toBeUndefined();
     }

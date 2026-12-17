@@ -74,7 +74,7 @@ test('every priced service has a full-scope cost list (4hm)', () => {
 test('the pack no longer pins x 20 for campaigns (4gr)', () => {
   const skill = read(`${COST}SKILL.md`);
   assert.doesNotMatch(skill, /campaign work is cost x 20/i);
-  assert.match(skill, /AED 3,000 a month/);
+  assert.match(skill, /AED 3,000 for the period/);
   const t = read('tools/landed-scheduling-bundles.test.mjs');
   assert.doesNotMatch(t, /campaigns are x 20, not x 5/);
 });

@@ -3,14 +3,16 @@ import { redirect } from "next/navigation";
 import { seatForClient } from "../../../server/signup-seat";
 import { signupWorld } from "../../../server/signup";
 
-/** Chooses a tier for this month and goes to its order. */
+/** Chooses a tier for the period the client names (the day it starts
+ * and its days) and goes to its order. */
 export async function chooseTier(form: FormData) {
   const client = String(form.get("client") ?? "");
   await seatForClient(client);
   const w = await signupWorld();
   const service = String(form.get("service") ?? "") || undefined;
   const r = await w.flow.choose(client, String(form.get("tier") ?? ""),
-    service);
+    { start: String(form.get("start") ?? ""),
+      days: Number(form.get("days")) }, service);
   // the pick opens the job and the client lands in its intake chat
   if (r.ok && r.job) redirect("/client/chat");
   redirect(`/checkout/${client}${r.ok ? "" : `?error=${r.code}`}`);

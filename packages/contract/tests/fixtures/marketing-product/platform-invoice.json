@@ -2,7 +2,7 @@
   "client": "sample-cafe",
   "platform": "meta-ads",
   "invoiceIdData": "INV-2026-1234",
-  "period": "2026-11",
+  "period": "2026-11-01-30d",
   "amount": "412.50",
   "currency": "AED",
   "issuedOn": "2026-12-01",

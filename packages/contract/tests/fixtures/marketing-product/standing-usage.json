@@ -1,7 +1,7 @@
 {
   "record": "released-content-calendar-2026-12",
   "client": "sample-cafe",
-  "period": "2026-12",
+  "period": "2026-12-01-31d",
   "amountSpent": "120.00",
   "actionsPerDay": [
     {

@@ -11,9 +11,10 @@ const needs = marketingLifecycleRow("website-build")!.needs;
 const have = (over: Partial<MarketingHave> = {}): MarketingHave[] =>
   needs.map((n) => ({ artifact: n.artifact, version: 9,
     status: "signed-off" as const, clientApproved: true,
-    period: "2026-12", ...(n.artifact === "website-brief" ? over : {}) }));
+    period: "2026-12-01-31d",
+      ...(n.artifact === "website-brief" ? over : {}) }));
 const ask = (h: MarketingHave[]) => marketingCanStart("website-build", h,
-  { scope: SCOPE, period: "2026-12", conditions: [],
+  { scope: SCOPE, period: "2026-12-01-31d", conditions: [],
     order: "acme-job-1",
     orders: [{ id: "acme-job-1", paid: true }] });
 

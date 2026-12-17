@@ -14,10 +14,10 @@ const FILM = new Set(["reel", "motion"]);
 /** Paid, the authorised user, and this exact file approved. */
 async function mayPost(p: Piece, a: Approval | undefined, s: Seams,
   fp: string): Promise<PostResult | undefined> {
-  if (!(await s.monthPaid(p.client, p.month))) {
-    return no("unpaid", `the month ${p.month} is not paid`);
+  if (!(await s.periodPaid(p.client, p.period))) {
+    return no("unpaid", `the period ${p.period} is not paid`);
   }
-  if (!a || a.client !== p.client || a.month !== p.month
+  if (!a || a.client !== p.client || a.period !== p.period
     || a.pieceId !== p.spec.id) {
     return no("not-approved", `no approval for ${p.spec.id}`);
   }
@@ -90,7 +90,7 @@ async function schedule(p: Piece, a: Approval, fp: string,
   const r = await s.connector(p.network).schedule(req);
   if (!r.ok) return no("connector", r.reason);
   const entry = { logId: `pub-${p.spec.id}`.slice(0, 60),
-    client: p.client, month: p.month, pieceId: p.spec.id,
+    client: p.client, period: p.period, pieceId: p.spec.id,
     network: p.network, state: "scheduled" as const,
     planned: req.gulf, published: null, address: null,
     scheduledId: r.scheduledId, fingerprint: fp, approvedBy: a.by,

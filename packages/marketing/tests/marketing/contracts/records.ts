@@ -17,8 +17,8 @@ const act = (n: number, more = {}) => ({ client: C, piece: uid(1),
   pass: "grade-pass", n, act: "grade", engine: "blender", device: "cpu-a",
   machineMs: 3_600_000, file: "files/a/graded.mp4", outcome: "done",
   at: "2026-12-07T10:00:00Z", ...more });
-const price = { client: C, period: "2026-12", service: "content",
-  monthlyPrice: "1500.00", tier: "growth",
+const price = { client: C, period: "2026-12-01-31d", service: "content",
+  priceForPeriod: "1500.00", tier: "growth",
   writtenAt: "2026-12-07T09:00:00Z" };
 
 /** The records of the generated film path, on any Store. */
@@ -78,7 +78,8 @@ export function recordsContract(make: () => Promise<MarketingStore>) {
       expect((await marketingRecordAct(s, act(1))).ok).toBe(false);
       expect(await marketingActsOf(s, C, uid(1))).toHaveLength(1);
       await s.transaction(C, (tx) => marketingWriteServicePrice(tx, price));
-      expect(await marketingServicePrices(s, C, "2026-12")).toHaveLength(1);
+      expect(await marketingServicePrices(s, C,
+        "2026-12-01-31d")).toHaveLength(1);
       const c = await marketingPieceCost(s, C, uid(1), { "cpu-a": 500000 });
       expect(c.total).toBe(2_100_000);
     });

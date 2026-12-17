@@ -3,6 +3,7 @@
 // spend entries. The engine counts; this only gathers.
 import { marketingFilsOf, marketingMoneyFrom }
   from "@payroll/engine/marketing";
+import { marketingPeriodHas } from "@payroll/contract";
 import { marketingGulfDate } from "../ports";
 import type { MarketingWorkerFacts } from "./worker-facts";
 
@@ -20,7 +21,7 @@ export function marketingWorkerSpend(f: MarketingWorkerFacts) {
   const actions = f.actions.filter((a) => a.amount !== undefined
     && open.includes(a.state)
     && (a.state !== "done"
-      || marketingGulfDate(doneAt(a)).slice(0, 7) === f.period))
+      || marketingPeriodHas(f.period, marketingGulfDate(doneAt(a)))))
     .map((a) => ({ id: a.id, amount: a.amount!, state: a.state,
       payload: { type: a.payload.type },
       ...(a.platform ? { platform: a.platform } : {}),

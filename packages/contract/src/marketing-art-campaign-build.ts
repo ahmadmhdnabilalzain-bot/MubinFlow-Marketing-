@@ -56,7 +56,7 @@ const Campaigns = marketingSection({
   promotedProducts: z.array(text(1, 160)).min(1).optional(),
   budgetCheck: z.strictObject({
     dailyTotal: Money,
-    monthlyTotal: Money,
+    totalForPeriod: Money,
     cap: Money,
     remaining: Money,
     note: text(1, 300),

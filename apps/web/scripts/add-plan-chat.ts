@@ -2,7 +2,7 @@
 // choice not yet), the job it opened, a plan with three tiers and a
 // website chat with turns, so the screens are judged full, not empty.
 // Usage: MARKETING_RUN_FOLDER=<folder> tsx scripts/add-plan-chat.ts
-import { marketingMonthOrderId } from "@payroll/contract";
+import { marketingPeriodFrom, marketingPeriodOrderId } from "@payroll/contract";
 import { marketingIntakeChat } from "@payroll/marketing/marketing";
 import { loadFixture } from
   "../../../packages/contract/tests/marketing-fixture";
@@ -39,16 +39,19 @@ async function main() {
     body: fx.body } as never);
   if (!d.ok) throw new Error(`recommendation: ${d.message}`);
   const w = await world(kit);
-  const c = await w.flow.choose(CLIENT, "standard", "website");
+  const start = new Date().toISOString().slice(0, 10);
+  const c = await w.flow.choose(CLIENT, "standard", { start, days: 45 },
+    "website");
   if (!c.ok) throw new Error(c.message);
-  console.log("order", marketingMonthOrderId(CLIENT,
-    new Date().toISOString().slice(0, 7)), "job", c.job);
+  const orderId = marketingPeriodOrderId(CLIENT,
+    marketingPeriodFrom(start, 45)!);
+  console.log("order", orderId, "job", c.job);
   let n = 0;
   const chat = marketingIntakeChat({ ports: kit.ports,
     agent: async () => ({ say: TALK[Math.min(++n * 2 - 2, 4)]! }),
     reviewer: async () => ({ enough: false, gaps: ["photos"] }) });
-  const st = await chat.start({ client: CLIENT, order: marketingMonthOrderId(
-    CLIENT, new Date().toISOString().slice(0, 7)), service: "website" });
+  const st = await chat.start({ client: CLIENT, order: orderId,
+    service: "website" });
   if (!st.ok) throw new Error(st.message);
   for (const t of [TALK[1]!, TALK[3]!]) {
     const r = await chat.reply(CLIENT, t);

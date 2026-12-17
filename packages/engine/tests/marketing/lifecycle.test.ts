@@ -21,7 +21,8 @@ import {
 import type { Entry } from "./helpers";
 
 const F: MarketingNextFacts = { major: false, conditions: [],
-  client: "walk-client", period: "2026-12", today: "2026-12-20", level: 1,
+  client: "walk-client", period: "2026-12-01-31d", today: "2026-12-20",
+    level: 1,
   scope: MarketingServiceId.options.filter((x) => x !== "agency-only") };
 const marketingNextSteps = (have: readonly MarketingHaveDoc[],
   f: MarketingNextFacts) => {
@@ -181,7 +182,7 @@ const row = (id: string) => marketingLifecycleRow(id as MarketingArtifactId)!;
 const has = (artifact: string, status = "signed-off", version = 1,
   clientApproved = false) =>
   ({ artifact, version, status, clientApproved,
-    period: "2026-12" }) as MarketingHaveDoc;
+    period: "2026-12-01-31d" }) as MarketingHaveDoc;
 
 describe("version 2 and the roadmap", () => {
   const id = Object.keys(MARKETING_LIFECYCLE).find((x) =>

@@ -217,6 +217,6 @@ describe("limits and usage", () => {
     const { usage: _u, ...bare } = base;
     expect(codeOf(marketingDecideAction(bare))).toBe("usage-missing");
     expect(go({ record: "other" })).toBe("usage-wrong-record");
-    expect(go({ period: "2026-11" })).toBe("usage-wrong-period");
+    expect(go({ period: "2026-11-01-30d" })).toBe("usage-wrong-period");
   });
 });

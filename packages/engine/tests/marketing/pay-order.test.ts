@@ -19,10 +19,10 @@ const core: MarketingHave[] = ["website-copy", "website-visuals",
   "website-motion-choice"].map((artifact) => ({
   artifact: artifact as MarketingArtifactId, version: 1,
   status: "signed-off" as const, clientApproved: true,
-  period: "2026-12" }));
+  period: "2026-12-01-31d" }));
 const build = (more: Record<string, unknown>) =>
   marketingCanStart("website-build", core,
-    { scope: SCOPE, period: "2026-12", conditions: [], ...more });
+    { scope: SCOPE, period: "2026-12-01-31d", conditions: [], ...more });
 const A = { id: "acme-site", paid: true };
 const B = { id: "bolt-site", paid: false, note: "awaiting-payment" };
 
@@ -67,10 +67,10 @@ describe("a job or a package names its own order (4nr)", () => {
   const needs = marketingLifecycleRow("website-build")!.needs;
   const docs: MarketingHaveDoc[] = needs.map((n) => ({
     artifact: n.artifact, version: 1, status: "signed-off" as const,
-    clientApproved: true, period: "2026-12" }));
+    clientApproved: true, period: "2026-12-01-31d" }));
   const startsBuild = (orders: OrderPayment[], order?: string) => {
     const r = marketingNextSteps(docs, { major: false, conditions: [],
-      client: "walk-client", period: "2026-12", today: "2026-12-20",
+      client: "walk-client", period: "2026-12-01-31d", today: "2026-12-20",
       level: 1, scope: SCOPE, orders, ...(order ? { order } : {}) });
     if (!r.ok) throw new Error(r.message);
     return r.steps.some((s) => s.kind === "start"

@@ -7,6 +7,9 @@ import {
   MarketingArtifactId,
   MarketingClientId,
   MarketingPeriod,
+  marketingPeriodHas,
+  marketingPeriodShift,
+  marketingPeriodsApart,
   MarketingServiceId,
   MarketingStatus,
 } from "@payroll/contract";
@@ -21,7 +24,7 @@ import {
   marketingReadableDate,
   marketingRefuse,
   marketingServiceOf,
-  marketingWeekPeriod,
+  marketingWeekThursday,
 } from "./common";
 import type { MarketingRefusal } from "./common";
 import {
@@ -160,13 +163,7 @@ b: typeof a): number =>
   || (a.version ?? 0) - (b.version ?? 0)
   || (a.trigger ?? 0) - (b.trigger ?? 0);
 
-const months = (p: string) => Number(p.slice(0, 4)) * 12
-  + Number(p.slice(5, 7));
-const before = (p: string) => {
-  const n = months(p) - 1;
-  return `${String(Math.floor((n - 1) / 12)).padStart(4, "0")}-${
-    String(((n - 1) % 12) + 1).padStart(2, "0")}`;
-};
+const before = (p: string) => marketingPeriodShift(p, -1) ?? p;
 
 /** The live document that is this identity's own, for the period. */
 function existing(id: MarketingArtifactId, live: readonly D[], f: F,
@@ -177,8 +174,8 @@ function existing(id: MarketingArtifactId, live: readonly D[], f: F,
   if (word === "weekly") return own.find((h) => h.key === week);
   if (word === "monthly") return own.find((h) => h.period === f.period);
   return own.find((h) => h.period !== undefined
-    && months(f.period) - months(h.period) >= 0
-    && months(f.period) - months(h.period) <= 2);
+    && (marketingPeriodsApart(f.period, h.period) ?? -1) >= 0
+    && (marketingPeriodsApart(f.period, h.period) ?? 3) <= 2);
 }
 
 /** Whether a start may be made now: not while paused, and with no plan
@@ -218,11 +215,14 @@ function startable(id: MarketingArtifactId, live: readonly D[],
 /** The documents that start by themselves. A weekly one is made once for
  * each ISO week, whatever the host's period, and is filed under the
  * period that holds the week's Thursday (the ISO rule that gives a week
- * to one year). */
+ * to one year). A week whose Thursday falls outside this period is
+ * left to the period that holds it. */
 function selfStarts(live: readonly D[], index: MarketingStartIndex, f: F):
   MarketingStep[] {
   const week = marketingIsoWeek(f.today);
-  const filed = marketingWeekPeriod(f.today);
+  const thu = marketingWeekThursday(f.today);
+  const filed = thu !== null && marketingPeriodHas(f.period, thu)
+    ? f.period : null;
   return ORDER.flatMap((id) => {
     const e = marketingCatalogueEntry(id);
     const word = marketingLifecycleRow(id)?.cadence ?? "";

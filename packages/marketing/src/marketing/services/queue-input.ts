@@ -5,6 +5,7 @@
 import {
   Id, MarketingArtifactId, MarketingClientId, MarketingHash,
   marketingData, marketingLooksLikeCardNumber,
+  MarketingPeriod,
 } from "@payroll/contract";
 import { z } from "zod";
 import { MARKETING_CARD_ISSUE } from "./input";
@@ -40,7 +41,7 @@ export const MarketingDocumentIn = z.strictObject({
     { message: MARKETING_CARD_ISSUE }).optional(),
   /** The agency's recommendation only: the tier chosen, or none. */
   tier: z.enum(["lean", "standard", "ambitious", "none"]).optional(),
-  period: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/).optional(),
+  period: MarketingPeriod.optional(),
   key: z.string().regex(/^[A-Za-z0-9][A-Za-z0-9-]{0,79}$/).optional() });
 /** A request the client makes in the app. Its words are data. */
 export const MarketingRequestIn = z.strictObject({

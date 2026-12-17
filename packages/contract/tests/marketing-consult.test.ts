@@ -56,7 +56,7 @@ describe("the catalogue and the records", () => {
   it("lets a task be a consult, and wait on one", () => {
     const t = { id: "11111111-1111-4111-8111-111111111111", client: "c1",
       agent: "copywriter", artifact: "consult", step: "start", todo: "x",
-      builtFrom: [], period: "2026-12", version: 1, state: "blocked",
+      builtFrom: [], period: "2026-12-01-31d", version: 1, state: "blocked",
       blockedReason: "consult", blockedAt: "2026-12-11T08:00:00.000Z",
       blockedNote: "waiting for consult k1",
       createdAt: "2026-12-11T08:00:00.000Z" };

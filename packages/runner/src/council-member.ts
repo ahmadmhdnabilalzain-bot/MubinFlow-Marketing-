@@ -9,7 +9,9 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { query } from "@anthropic-ai/claude-agent-sdk";
-import type { MarketingAgentId, MarketingTask } from "@payroll/contract";
+import {
+  marketingDayPeriodKey, type MarketingAgentId, type MarketingTask,
+} from "@payroll/contract";
 import {
   MARKETING_COUNCIL_PREFACE, MARKETING_COUNCIL_TASK_MAX,
   marketingCouncilQuestionAt, marketingOk, marketingRefuse,
@@ -51,7 +53,6 @@ const askLimitMicros = (c: { maxCostUsd: number; model?: string },
   ? Number.POSITIVE_INFINITY
   : Math.round(askCeilingUsd(c, phase, own) * 1e6);
 
-const PERIOD = /^(\d{4}-\d{2})/;
 
 /** A session that runs the member's model whatever the agent file
  * names: the file is the agent's, the model is the council's seat. */
@@ -187,7 +188,8 @@ export function marketingClaudeCouncilMember(
           maxCostMicros: askLimitMicros(c, a.phase, a.maxCostUsd) } });
       const now = await c.clock.now();
       if (!now.ok) throw new Error(`${c.id}: no clock`);
-      const period = PERIOD.exec(now.instant)?.[1] ?? "";
+      // a council sitting is in no plan's period: it is filed under its day
+      const period = marketingDayPeriodKey(now.instant);
       const tools = host(`${a.system}\n\n${data}`);
       const r = await runner.run(c.client, { tools,
         task: council(c, todo, a, period, now.instant) });

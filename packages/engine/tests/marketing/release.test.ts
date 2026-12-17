@@ -42,7 +42,8 @@ const standingClass = () => cls((c) => c.kind === "paid"
   && c.level2 === "standing");
 const record = (c: Class, over: object = {}) => kitRecord(c as never, over);
 const used = (r?: MarketingStandingRelease) => r === undefined ? {} : {
-  usage: { record: r.id, client: r.client, period: TODAY.slice(0, 7),
+  usage: { record: r.id, client: r.client,
+    period: `${TODAY.slice(0, 7)}-01-31d`,
     amountSpent: "0.00", actionsPerDay: [] } };
 const req = (c: Class, over: Partial<MarketingActionRequest> = {}) => ({
   action: c.id, agent: ag(c), client: CLIENT, level: 2 as const,

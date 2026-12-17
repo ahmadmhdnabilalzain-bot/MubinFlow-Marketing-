@@ -75,7 +75,7 @@ export const spendFacts = (over: Partial<MarketingSpendFacts> = {}):
 /** What was spent and done under a record, with changes. */
 export function usage(r: { id: string }, over: object = {}):
   MarketingStandingUsage {
-  return { record: r.id, client: CLIENT, period: TODAY.slice(0, 7),
+  return { record: r.id, client: CLIENT, period: `${TODAY.slice(0, 7)}-01-31d`,
     amountSpent: "0.00", actionsPerDay: [], ...over };
 }
 

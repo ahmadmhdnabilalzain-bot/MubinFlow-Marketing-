@@ -8,6 +8,7 @@ import {
   MARKETING_STANDING_RELEASES,
   MarketingPlanApproval,
   MarketingStandingRelease,
+  marketingPeriodOf,
   marketingStatedWords,
 } from "@payroll/contract";
 import type {
@@ -99,9 +100,12 @@ export type MarketingPlanStandingAnswer =
 const isPaid = (kind: string) => MARKETING_ACTION_CLASSES
   .some((c) => c.kind === "paid" && c.standing === kind);
 
-function lastDay(period: string): string {
-  const [y, m] = period.split("-").map(Number) as [number, number];
-  return `${period}-${String(new Date(Date.UTC(y, m, 0)).getUTCDate())}`;
+/** The first and last day of a period (its key). A key that is no
+ * period gives an empty span, so nothing is dated into it. */
+function spanOf(period: string): { first: string; last: string } {
+  const p = marketingPeriodOf(period);
+  return p ? { first: p.start, last: p.end }
+    : { first: "9999-12-31", last: "0000-01-01" };
 }
 
 function recordId(i: MarketingPlanStandingInput, kind: string): string {
@@ -173,9 +177,8 @@ export function marketingStandingFromPlan(
   const approval = p.data.approval;
   input = p.data as unknown as MarketingPlanStandingInput;
   const on = input.releasedOn;
-  const first = `${approval.period}-01`;
-  const dates = { start: on > first ? on : first,
-    end: lastDay(approval.period), on };
+  const { first, last } = spanOf(approval.period);
+  const dates = { start: on > first ? on : first, end: last, on };
   const create: MarketingStandingRelease[] = [];
   const skipped: MarketingSkipped[] = [];
   for (const kind of MARKETING_SCREENS.plan.standing) {
@@ -217,9 +220,9 @@ function ended(r: MarketingStandingRelease, to: 0 | 1 | 2): boolean {
 
 function periodPaid(records: readonly MarketingStandingRelease[],
   client: string, period: string): MarketingStandingRelease[] {
-  const first = `${period}-01`;
+  const { first, last } = spanOf(period);
   return records.filter((r) => r.client === client && isPaid(r.kind)
-    && r.start <= lastDay(period) && r.end >= first);
+    && r.start <= last && r.end >= first);
 }
 
 /** The money spent this period under each paid kind, from the usage of

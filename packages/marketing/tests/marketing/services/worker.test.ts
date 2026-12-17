@@ -82,8 +82,8 @@ describe("a missing fact carries out nothing", () => {
     const post = await publicPost(h, 5);
     const a = await boostAction(h, 2, post);
     await release(h, 902, [a]);
-    const g = await h.s.get(h.client, "period-budget", "2026-12") as any;
-    await h.s.remove(h.client, "period-budget", "2026-12", g.version);
+    const g = await h.s.get(h.client, "period-budget", "2026-12-01-31d") as any;
+    await h.s.remove(h.client, "period-budget", "2026-12-01-31d", g.version);
     const r = await h.worker.runClient({ client: h.client }) as any;
     expect(results(r)).toEqual(["held:facts-unreadable"]);
     expect(h.conn.actedCount()).toBe(1); // only the seeding publish

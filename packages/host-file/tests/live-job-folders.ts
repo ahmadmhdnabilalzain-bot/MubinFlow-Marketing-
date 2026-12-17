@@ -90,7 +90,7 @@ async function websiteJob(host: Awaited<ReturnType<typeof openHost>>,
   const refused = await host.ports.store.create(client, "task", { id: uid(2),
     client, agent: "copywriter", artifact: "copy-deliverable",
     step: "draft", todo: "Write the page copy.", builtFrom: [],
-    period: "2026-12", version: 1, state: "queued", createdAt: iso() });
+    period: "2026-12-01-31d", version: 1, state: "queued", createdAt: iso() });
   expect("task with no job is refused", "invalid-record",
     refused.ok ? "ok" : refused.code);
   return { env, job };

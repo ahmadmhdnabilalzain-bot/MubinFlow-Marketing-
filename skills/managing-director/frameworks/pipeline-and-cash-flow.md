@@ -110,7 +110,7 @@ not due.
 6. Media is paid direct to the platform by the client; it is not in the
    agency's cash and never drawn on the facility.
 
-Worked (invented): an Ajman trading client, AED 42,000 a month, net 30.
+Worked (invented): an Ajman trading client, AED 42,000 for the period, net 30.
 On 13 December 2026: A101 (30 September) 44 days overdue, A102
 (31 October) 13 days overdue, A103 (13 November) due today. Overdue
 AED 84,000; not yet overdue AED 42,000. Chase now: day 30 notice for

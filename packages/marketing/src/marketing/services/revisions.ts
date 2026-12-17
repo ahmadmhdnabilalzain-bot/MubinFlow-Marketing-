@@ -1,11 +1,12 @@
 // The client's revisions of a piece (LEDGER 4ez, step 12). A request is
 // sorted by rules, then the classifier, else sent back to the client
 // with the two choices. A minor change is one per piece; a full rework
-// is once per piece and within a quarter of the month's pieces. Past
+// is once per piece and within a quarter of the period's pieces. Past
 // that it is a change order, kept as an order for the operator with the
 // piece and the reason. The kind is a field of the change record, and
-// the package size is the one stored on the month's approved plan, so
+// the package size is the one stored on the period's approved plan, so
 // the count is read from what was kept, never from memory.
+import { marketingPeriodHas } from "@payroll/contract";
 import {
   classifyRequest, decideRevision, revisionsLeft, type Classifier,
   type RevisionDecision, type RevisionKind, type RevisionState,
@@ -13,17 +14,19 @@ import {
 import type { MarketingStore } from "../ports";
 import type { MarketingChanges } from "./changes";
 
-/** The month's revisions as kept: pieces in the package (the size on
- * the approved plan; the posts of the month when the plan has none),
+/** The period's revisions as kept: pieces in the package (the size on
+ * the approved plan; the posts of the period when the plan has none),
  * and the revisions used so far (changes of a piece, by their kind). */
 export async function marketingRevisionState(store: MarketingStore,
-  client: string, month: string): Promise<RevisionState | null> {
+  client: string, period: string): Promise<RevisionState | null> {
   const posts = await store.list(client, "post",
-    (p) => p.dueAt.startsWith(month) && p.state !== "removed");
+    (p) => marketingPeriodHas(period, p.dueAt)
+      && p.state !== "removed");
   const changes = await store.list(client, "client-change",
-    (c) => c.at.startsWith(month) && c.about.type === "piece");
+    (c) => marketingPeriodHas(period, c.at)
+      && c.about.type === "piece");
   const plans = await store.list(client, "plan-approval",
-    (a) => a.period === month);
+    (a) => a.period === period);
   if (!posts.ok || !changes.ok || !plans.ok) return null;
   const used = changes.records.flatMap((r) => {
     const c = r.record;
@@ -37,8 +40,8 @@ export async function marketingRevisionState(store: MarketingStore,
 
 /** What the client's page shows for one piece. */
 export async function marketingRevisionsLeft(store: MarketingStore,
-  client: string, month: string, piece: string) {
-  const s = await marketingRevisionState(store, client, month);
+  client: string, period: string, piece: string) {
+  const s = await marketingRevisionState(store, client, period);
   return s === null ? null : { ...revisionsLeft(s, piece),
     pieces: s.pieces };
 }
@@ -46,7 +49,7 @@ export async function marketingRevisionsLeft(store: MarketingStore,
 type Deps = { store: MarketingStore; changes: MarketingChanges;
   classifier?: Classifier; now?: () => string };
 
-export type RevisionAsk = { client: string; month: string; piece: string;
+export type RevisionAsk = { client: string; period: string; piece: string;
   action: string; words: string; id: string; session: string;
   /** What the client chose, when the page asks for one kind; unset for
    * free text, which is sorted. */
@@ -68,9 +71,9 @@ export async function marketingRequestRevision(
   if (c.kind === "ask-client") return { ok: false, code: "ask-client",
     choices: ["minor", "full"], message: (c as { question: string })
       .question };
-  const s = await marketingRevisionState(d.store, a.client, a.month);
+  const s = await marketingRevisionState(d.store, a.client, a.period);
   if (s === null) return { ok: false, code: "unreadable",
-    message: "the month's revisions cannot be read" };
+    message: "the period's revisions cannot be read" };
   const v = decideRevision(s, a.piece, c.kind as RevisionKind);
   if (!v.ok) return orderFor(d, a, c.kind as RevisionKind, v);
   const r = await d.changes.ask({ client: a.client, id: a.id,
@@ -88,7 +91,7 @@ async function orderFor(d: Deps, a: RevisionAsk,
   kind: RevisionKind, v: Extract<RevisionDecision, { ok: false }>):
   Promise<RevisionAnswer> {
   const w = await d.store.create(a.client, "revision-order", { id: a.id,
-    client: a.client, period: a.month, piece: a.piece, kind,
+    client: a.client, period: a.period, piece: a.piece, kind,
     reason: v.reason, reasonData: v.message.slice(0, 300),
     wordsData: a.words.slice(0, 2000), state: "open",
     at: (d.now ?? (() => new Date().toISOString()))() });

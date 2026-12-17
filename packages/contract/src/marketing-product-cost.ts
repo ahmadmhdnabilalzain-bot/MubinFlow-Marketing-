@@ -4,6 +4,7 @@ import { IsoDate, Money, Timestamp, text } from "./primitives";
 import { MarketingId } from "./marketing-id";
 import { MarketingJobNumber } from "./marketing-product-job";
 import { MarketingPeriod } from "./marketing-fields";
+import { marketingPeriodHas } from "./marketing-period";
 import { MarketingCostKind, MarketingOrderId } from "./marketing-order-id";
 import {
   MarketingAdPlatformId,
@@ -91,7 +92,7 @@ export const MarketingSpendEntry = z.strictObject({
   if (want !== null && Math.abs(cents(Number(s.aed)) - want) > 1) {
     fail(ctx, ["aed"], "the AED amount follows from the amount and rate");
   }
-  if (s.day.slice(0, 7) !== s.period) {
+  if (!marketingPeriodHas(s.period, s.day)) {
     fail(ctx, ["day"], "the day falls in the period");
   }
 });

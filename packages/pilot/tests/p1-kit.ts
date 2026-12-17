@@ -14,7 +14,7 @@ import type { MarketingTask } from "@payroll/contract";
 import { CLIENT } from "./kit";
 
 export const NOW = "2026-12-10T09:00:00.000Z";
-export const PERIOD = "2026-12";
+export const PERIOD = "2026-12-01-31d";
 const enc = (s: string) => new TextEncoder().encode(s);
 export const json = (status: number, v: unknown,
   headers: Record<string, string> = {}): HttpResponse => ({ status,

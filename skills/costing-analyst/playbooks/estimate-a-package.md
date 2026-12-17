@@ -6,17 +6,17 @@ a package costs to make.
 
 ## Inputs
 The package as offered (deliverables, counts, languages, sizes,
-durations, months); the client's plan of post types if one exists; the
+durations, periods); the client's plan of post types if one exists; the
 [rate card](../frameworks/rate-card.md); the run log if any.
 
 ## Steps
 0. Check the plan has post types, counts, languages, durations and
-   months. If not, return it to its producer (the Account Manager or
+   periods. If not, return it to its producer (the Account Manager or
    Strategist who wrote it) with the missing fields named; do not
    fill gaps with a typical client. Done when the plan is whole or
    returned in writing.
 1. Write the mix at the top of the sheet: post types and counts, the
-   languages, platforms, film seconds, months, report. Done when one
+   languages, platforms, film seconds, periods, report. Done when one
    block holds every figure that changes the price.
 2. Map each post type to its calls
    ([map](../frameworks/deliverable-to-service-map.md)). Done when
@@ -31,8 +31,8 @@ durations, months); the client's plan of post types if one exists; the
 6. Add the monthly lines and the shared share
    ([shared](../frameworks/shared-and-fixed-costs.md)); read its
    section "Monthly lines over a project term" first when the project
-   is shorter than a month or crosses months. Done when the share
-   names its basis and each line its kind and month count.
+   is shorter than a period or crosses periods. Done when the share
+   names its basis and each line its kind and period count.
 7. Total and convert ([formula](../frameworks/method-and-formula.md)),
    then show the owner's fixed price, the margin and the half-price
    flag. Done when the sheet shows USD, AED, the price and the margin.
@@ -53,7 +53,7 @@ durations, months); the client's plan of post types if one exists; the
   service's price is its own fixed price; the bundle price is the sum
   of those prices. No bundle discount (LEDGER 4cl, 4ml).
 - **Campaigns are paid ads management** (LEDGER 4hq, 4ml): AED 3,000 a
-  month with the daily replies, never worked from the campaigns
+  period with the daily replies, never worked from the campaigns
   service's cost lines (profile audit, build, launch, optimise,
   report). Those lines are our cost, shown with the margin.
 - Ad spend is the client's own money on its own ad account and never
@@ -92,8 +92,8 @@ About forty minutes for a new package, ten for a mix change.
 - This playbook: a monthly social package with a plan of post types.
   Does not fit: a standalone service (website, logo, kit), which runs
   [estimate from an inquiry](estimate-from-an-inquiry.md); a package
-  over several months with changing mix, which runs
-  [multi-month](cost-a-multi-month-package.md).
+  over several periods with changing mix, which runs
+  [multi-period](cost-a-multi-month-package.md).
 - A client who states a ceiling: [fit to a budget](
   fit-a-package-to-a-budget.md), not a discount here.
 - Near alternative, a rate per post: quick to quote, wrong because a

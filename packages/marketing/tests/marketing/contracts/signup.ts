@@ -6,12 +6,12 @@ import { fx, uid } from "../kit";
 
 const A = "demo-bakery", B = "sample-cafe";
 const order = (client: string, more = {}) => fx("signup-order", client,
-  { id: `${client}-2026-12`, ...more });
+  { id: `${client}-2026-12-01-31d`, ...more });
 const pay = (client: string, id: string, more = {}) =>
-  fx("signup-payment", client, { id, order: `${client}-2026-12`,
+  fx("signup-payment", client, { id, order: `${client}-2026-12-01-31d`,
     ...more });
 const inv = (client: string, number: string) =>
-  fx("signup-invoice", client, { number, order: `${client}-2026-12` });
+  fx("signup-invoice", client, { number, order: `${client}-2026-12-01-31d` });
 
 type Made = { store: MarketingStore;
   billing: MarketingBillingCapability };
@@ -28,7 +28,7 @@ export function signupContract(make: () => Promise<Made>) {
       const bad = await store.create(A, "signup-order",
         order(A, { id: "x", grossFils: 1 }));
       expect(bad).toMatchObject({ ok: false, code: "invalid-record" });
-      const got = await store.get(A, "signup-order", `${A}-2026-12`);
+      const got = await store.get(A, "signup-order", `${A}-2026-12-01-31d`);
       expect(got.ok && got.record.state).toBe("awaiting-payment");
       expect((await store.list(B, "signup-order"))).toMatchObject(
         { ok: true, records: [] });

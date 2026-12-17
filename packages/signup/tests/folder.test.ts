@@ -52,7 +52,7 @@ describe("sign-up makes the client folder", () => {
     const task = { id: "00000000-0000-4000-8000-000000000016",
       client: c.client, agent: "copywriter", artifact: "copy-deliverable",
       step: "draft", todo: "Write captions.", builtFrom: [],
-      period: "2026-12", version: 1, state: "queued",
+      period: "2026-12-01-31d", version: 1, state: "queued",
       createdAt: "2026-12-06T09:00:00Z" };
     const r = await w.host.ports.store.create(c.client, "task", task);
     expect(r).toMatchObject({ ok: false, code: "invalid-record" });

@@ -1,3 +1,4 @@
+import { marketingPeriodShift } from "@payroll/contract";
 import { marketingRefuse } from "./common";
 import type { MarketingRefusal } from "./common";
 
@@ -96,15 +97,14 @@ export function marketingEventEffect(input: {
   return say("reversed-by-provider");
 }
 
-/** The period after one (YYYY-MM). */
+/** The period after one: the same number of days, starting the day
+ * after this one ends. The client approves it; nothing renews by
+ * itself (LEDGER 4nr). */
 export function marketingNextPeriod(period: string):
   { ok: true; period: string } | MarketingRefusal<"bad-period"> {
-  const m = /^(\d{4})-(0[1-9]|1[0-2])$/.exec(period);
-  if (!m) return marketingRefuse("bad-period", "Not a period.");
-  const y = Number(m[1]), mo = Number(m[2]);
-  const next = mo === 12 ? `${y + 1}-01`
-    : `${y}-${String(mo + 1).padStart(2, "0")}`;
-  return { ok: true, period: next };
+  const next = marketingPeriodShift(period, 1);
+  return next === null ? marketingRefuse("bad-period", "Not a period.")
+    : { ok: true, period: next };
 }
 
 /** Whether the renewal notice is due: the stated days have come. */

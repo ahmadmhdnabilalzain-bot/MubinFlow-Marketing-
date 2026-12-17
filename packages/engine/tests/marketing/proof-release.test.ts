@@ -23,7 +23,8 @@ const HARD = ["public", "paid", "sent-to-people", "live-change",
 const ownerOf = (kind: string | null) => MARKETING_STANDING_RELEASES
   .find((k) => k.id === kind)?.owner;
 const usageOf = (spent = "0.00") => ({ record: "r1", client: CLIENT,
-  period: TODAY.slice(0, 7), amountSpent: spent, actionsPerDay: [] });
+  period: `${TODAY.slice(0, 7)}-01-31d`, amountSpent: spent,
+    actionsPerDay: [] });
 const cents = (m: string) => Number(m.replace(".", ""));
 
 const money = fc.integer({ min: 0, max: 5_000_000 }).map((n) =>

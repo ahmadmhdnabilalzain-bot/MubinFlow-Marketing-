@@ -95,8 +95,8 @@ describe("finishing acts and service prices", () => {
   });
   it("writes a price inside a transaction, once", async () => {
     const r = await rig();
-    const p = { client: r.client, period: "2026-12", service: "content",
-      monthlyPrice: "1500.00", tier: "growth",
+    const p = { client: r.client, period: "2026-12-01-31d", service: "content",
+      priceForPeriod: "1500.00", tier: "growth",
       writtenAt: "2026-12-07T09:00:00Z" };
     const w: any = await store(r).transaction(r.client,
       (tx: any) => marketingWriteServicePrice(tx, p));
@@ -104,9 +104,10 @@ describe("finishing acts and service prices", () => {
     const s: any = await marketingWriteServicePrice(store(r), p);
     expect(s.changed).toBe(false);
     await marketingWriteServicePrice(store(r), { ...p, tier: "scale",
-      monthlyPrice: "2500.00" });
-    const l = await marketingServicePrices(store(r), r.client, "2026-12");
-    expect(l).toMatchObject([{ tier: "scale", monthlyPrice: "2500.00" }]);
+      priceForPeriod: "2500.00" });
+    const l = await marketingServicePrices(store(r), r.client,
+      "2026-12-01-31d");
+    expect(l).toMatchObject([{ tier: "scale", priceForPeriod: "2500.00" }]);
   });
 });
 

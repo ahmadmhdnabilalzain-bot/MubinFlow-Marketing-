@@ -26,7 +26,7 @@ const withPlan = ["marketing-strategy", "brand-guidelines",
     version: 1 }) as never));
 
 function fileOf(extra: Partial<Decisions> = {}): Decisions {
-  return { client: CLIENT, period: "2026-12",
+  return { client: CLIENT, period: "2026-12-01-31d",
     people: { owner: OWNER }, platforms: [], only: ONLY,
     costTable: operatorCosts(),
     intake: { by: "owner", at: "2026-12-06T08:00:00+04:00",
@@ -118,9 +118,9 @@ describe("a client with no budget yet", () => {
     if (!o.ok) throw new Error(o.message);
     await drive(o.pilot, fileOf());
     const st = o.pilot.ports.store;
-    const b = await st.get(CLIENT, "period-budget", "2026-12");
+    const b = await st.get(CLIENT, "period-budget", "2026-12-01-31d");
     expect(b.ok).toBe(false);
-    const sc: any = await st.get(CLIENT, "scope", "2026-12");
+    const sc: any = await st.get(CLIENT, "scope", "2026-12-01-31d");
     expect(sc.record.inScope).toEqual(["always"]);
     expect(sc.record.out.every((x: any) => x.reason
       === "No budget is entered yet."
@@ -180,14 +180,14 @@ describe("a client with no budget yet", () => {
       const before = await st.list(CLIENT, "document", (x) =>
         x.envelope.artifact === "measurement-plan");
       expect(before.ok && before.records.length).toBe(0);
-      expect((await st.get(CLIENT, "period-budget", "2026-12")).ok)
+      expect((await st.get(CLIENT, "period-budget", "2026-12-01-31d")).ok)
         .toBe(false);
       d.decisions.push({ kind: "approve-document", id: "c-rec",
         by: "owner", at: at(), artifact: "agency-recommendation",
         version: 1, tier: "standard" } as never, ...withPlan);
       d.only = [...ONLY, "access-checklist", "measurement-plan"];
       const next = await drive(o.pilot, d);
-      const b: any = await st.get(CLIENT, "period-budget", "2026-12");
+      const b: any = await st.get(CLIENT, "period-budget", "2026-12-01-31d");
       expect(b.record.via).toBe("tier-choice");
       // the tier's own totals, not a ceiling
       const rec = await st.list(CLIENT, "document", (x) =>
@@ -195,8 +195,8 @@ describe("a client with no budget yet", () => {
       const std = (rec.ok ? rec.records[0]!.record.body as any : { tiers: [] })
         .tiers.find((t: any) => t.tier === "standard");
       expect(b.record.budgets).toEqual({ contentCreating:
-        std.monthlyContent, boostingAndOthers: std.monthlyBoosting });
-      const sc: any = await st.get(CLIENT, "scope", "2026-12");
+        std.contentForPeriod, boostingAndOthers: std.boostingForPeriod });
+      const sc: any = await st.get(CLIENT, "scope", "2026-12-01-31d");
       expect(JSON.stringify(sc.record.out))
         .not.toContain("No budget is entered yet.");
       // the work after the quote waits for the plan to be approved (the
@@ -226,7 +226,7 @@ describe("a client with no budget yet", () => {
     const s = await drive(o.pilot, d);
     expect(s.lines.join(" ")).toMatch(/chose to buy nothing/);
     expect((await o.pilot.ports.store.get(CLIENT, "period-budget",
-      "2026-12")).ok).toBe(false);
+      "2026-12-01-31d")).ok).toBe(false);
     await o.pilot.close();
   }, 240_000);
 });

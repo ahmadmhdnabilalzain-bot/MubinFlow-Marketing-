@@ -3,7 +3,7 @@ import { IsoDate, Money, text } from "./primitives";
 import {
   MarketingLooseMeasure,
   MarketingMeasure,
-  MarketingPeriod,
+  MarketingCalendarMonth,
   marketingProse,
   marketingSection,
   marketingTable,
@@ -113,7 +113,7 @@ const Pipeline = marketingSection({
 /** The body of the agency scorecard, one key per template section. */
 export const MarketingAgencyScorecardBody = z.strictObject({
   cutOffAndSources: marketingSection({
-    month: MarketingPeriod,
+    month: MarketingCalendarMonth,
     dataCutOff: IsoDate,
     sources: marketingProse(800),
   }),

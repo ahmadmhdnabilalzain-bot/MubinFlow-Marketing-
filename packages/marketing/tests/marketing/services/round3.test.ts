@@ -12,7 +12,7 @@ async function paid() {
   const r = await rig();
   const cardRef = await r.card();
   const a: any = await r.billing.approvePlan({ session: r.owner,
-    client: r.client, id: uid(1), period: "2026-12", cardRef,
+    client: r.client, id: uid(1), period: "2026-12-01-31d", cardRef,
     documents: [{ artifact: "budget-allocation", version: 1 }],
     standingReleases: [] });
   return { r, charge: a.charge, cardRef };
@@ -26,7 +26,7 @@ describe("a card number in text is never stored", () => {
         source: { type: "viewer", id: uid(9) }, provider: bad, cost: 1 });
       expect(cost).toMatchObject({ ok: false });
       const top = await r.billing.topUp({ session: r.owner,
-        client: r.client, id: uid(6), period: "2026-12", cardRef,
+        client: r.client, id: uid(6), period: "2026-12-01-31d", cardRef,
         reason: bad, pieces: [{ id: uid(3), item: "extra-card-name" }] });
       expect(top).toMatchObject({ ok: false, code: "card-number-refused" });
       const dump = JSON.stringify([
@@ -41,7 +41,7 @@ describe("a card number in text is never stored", () => {
     const { r, cardRef } = await paid();
     let n = 0;
     const input = { session: r.owner, client: r.client, id: uid(6),
-      period: "2026-12", cardRef, pieces: [{ id: uid(3),
+      period: "2026-12-01-31d", cardRef, pieces: [{ id: uid(3),
         item: "extra-card-name" }],
       get reason() { return ++n === 1 ? "fine" : CARD; } };
     const a: any = await r.billing.topUp(input);
@@ -57,17 +57,18 @@ describe("a card number in text is never stored", () => {
         "4242 4242 4242 4242", "+4242424242424242"];
       for (const num of forms) {
         expect(await r.billing.renewal({ client: r.client,
-          period: "2026-12", daysBefore: 5, ownerUserId: num }))
+          period: "2026-12-01-31d", daysBefore: 5, ownerUserId: num }))
           .toMatchObject({ ok: false, code: "bad-input" });
         expect(await r.billing.topUp({ session: r.owner,
-          client: r.client, id: uid(6), period: "2026-12", cardRef: num,
+          client: r.client, id: uid(6), period: "2026-12-01-31d", cardRef: num,
           reason: "x", pieces: [{ id: uid(3), item: "extra-card-name" }] }))
           .toMatchObject({ ok: false, code: "bad-input" });
         expect(await r.meter.adviseFunding({ client: r.client,
-          period: "2026-12", balances: [{ provider: num, balance: 1 }] }))
+          period: "2026-12-01-31d", balances: [{ provider: num,
+            balance: 1 }] }))
           .toMatchObject({ ok: false, code: "bad-input" });
         expect(await r.billing.approvePlan({ session: num,
-          client: r.client, id: uid(2), period: "2026-12", cardRef,
+          client: r.client, id: uid(2), period: "2026-12-01-31d", cardRef,
           documents: [], standingReleases: [] })).toMatchObject(
           { ok: false });
       }
@@ -180,7 +181,7 @@ describe("a release is used up by the write that uses it", () => {
 
 describe("invoice numbers", () => {
   const top = (r: any, cardRef: string, n: number) => r.billing.topUp({
-    session: r.owner, client: r.client, id: uid(n), period: "2026-12",
+    session: r.owner, client: r.client, id: uid(n), period: "2026-12-01-31d",
     cardRef, reason: "More",
     pieces: [{ id: uid(3), item: "extra-card-name" }] });
   it("never repeats one, even at once or across clients", async () => {

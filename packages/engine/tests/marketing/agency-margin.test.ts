@@ -3,7 +3,7 @@ import type { MarketingCostEntry } from "@payroll/contract";
 import { marketingMargins } from "../../src/marketing";
 
 const cost = (over: object): MarketingCostEntry => ({ id: "c1",
-  client: "acme", period: "2026-12", piece: "p1", provider: "x",
+  client: "acme", period: "2026-12-01-31d", piece: "p1", provider: "x",
   source: { type: "other" }, cost: 1_000_000,
   rate: { aedPerUsd: "3.6725", date: "2026-12-01", source: "t" },
   costAed: "3.67", recordedAt: "2026-12-02T10:00:00Z", ...over }) as

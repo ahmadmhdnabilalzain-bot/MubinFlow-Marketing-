@@ -7,7 +7,8 @@ import { uid } from "./kit";
 const shown = (names: readonly string[] = PLAN_DOCS) =>
   names.map((artifact) => ({ artifact, version: 1 }));
 const input = async (r: any, over = {}) => ({ session: r.owner,
-  client: r.client, id: uid(1), period: "2026-12", cardRef: await r.card(),
+  client: r.client, id: uid(1), period: "2026-12-01-31d",
+    cardRef: await r.card(),
   documents: shown(), ...over });
 async function fresh(more: object = {}) {
   const r = await peopleRig(more);
@@ -22,7 +23,7 @@ const status = async (r: any, a: string) =>
   (await getDoc(r, a)).record.envelope.status;
 const sw = async (r: any) => ((await r.host.ports.store
   .get(r.client, "switch", r.client)) as any).record;
-const SET = { client: "demo-bakery", period: "2026-12" };
+const SET = { client: "demo-bakery", period: "2026-12-01-31d" };
 
 describe("approving a plan", () => {
   it("charges once and then settles by itself", async () => {
@@ -103,7 +104,8 @@ describe("settling an approved plan", () => {
     const use = await list(r, "standing-usage");
     expect(use).toHaveLength(recs.length);
     expect(use.every((u: any) => u.amountSpent === "0.00"
-      && u.actionsPerDay.length === 0 && u.period === "2026-12")).toBe(true);
+      && u.actionsPerDay.length === 0
+        && u.period === "2026-12-01-31d")).toBe(true);
     expect((await sw(r))).toMatchObject({ planApproved: true, level: 1,
       changed: "plan" });
     const p: any = (await list(r, "plan-approval"))[0];
@@ -178,7 +180,7 @@ describe("settling an approved plan", () => {
     async () => {
       const r = await fresh();
       const b: any = await r.host.ports.store.get(r.client, "period-budget",
-        "2026-12");
+        "2026-12-01-31d");
       await r.host.ports.store.replace(r.client, "period-budget",
         { ...b.record, budgets: { ...b.record.budgets,
           contentCreating: "0.00" } }, b.version);

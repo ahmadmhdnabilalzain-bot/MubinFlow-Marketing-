@@ -6,7 +6,7 @@ import {
 } from "./sync-kit";
 
 const run = (r: SyncRig, more: object = {}) => r.sync.syncSpend(
-  { client: r.client, period: "2026-12", ...more }) as Promise<any>;
+  { client: r.client, period: "2026-12-01-31d", ...more }) as Promise<any>;
 const pauses = async (r: SyncRig) => (await r.actions())
   .filter((a: any) => a.payload.type === "pause");
 
@@ -73,7 +73,8 @@ describe("spend: the pause is a stored action, never a call", () => {
         : () => { throw new Error(`called ${n}`); } });
     const s = marketingSync({ ...r.ports, connector: boom } as any, r.caps,
       r.options);
-    expect(((await s.syncSpend({ client: r.client, period: "2026-12" })) as
+    expect(((await s.syncSpend({ client: r.client,
+      period: "2026-12-01-31d" })) as
       any).ok).toBe(true);
     expect(await pauses(r)).toHaveLength(1);
   });
@@ -112,7 +113,7 @@ describe("spend: the pause is a stored action, never a call", () => {
     spend(r, c.id, 150);
     const b = r.make();
     await Promise.all([run(r), b.syncSpend({ client: r.client,
-      period: "2026-12" })]);
+      period: "2026-12-01-31d" })]);
     expect(await pauses(r)).toHaveLength(1);
     expect(await r.items(OPERATOR)).toHaveLength(1);
   });
@@ -200,7 +201,7 @@ describe("spend: what the product did not make", () => {
       const s = marketingSync({ ...r.ports, connector: bad } as any, r.caps,
         r.options);
       const out = await s.syncSpend({ client: r.client,
-        period: "2026-12" }) as any;
+        period: "2026-12-01-31d" }) as any;
       expect(out.ok).toBe(true);
       expect(await r.entries()).toHaveLength(0);
       expect(r.w.writes).toEqual([]);
@@ -258,7 +259,7 @@ describe("spend: reads that cannot be made", () => {
           : t.list(c, col, ...a) : t[n] });
     const s = marketingSync({ ...r.ports, store } as any, r.caps, r.options);
     const out = await s.syncSpend({ client: r.client,
-      period: "2026-12" }) as any;
+      period: "2026-12-01-31d" }) as any;
     expect(out.read.deferred).toEqual(["meta-ads"]);
   });
   it("replaces a day's entry on a later read, never adds", async () => {
@@ -324,7 +325,7 @@ describe("spend: reads that cannot be made", () => {
     const s = marketingSync({ ...r.ports, connector: usd } as any, r.caps,
       r.options);
     const out = await s.syncSpend({ client: r.client,
-      period: "2026-12" }) as any;
+      period: "2026-12-01-31d" }) as any;
     expect(out.read.unconverted).toBe(1);
     expect((await r.entries()).map((e: any) => e.aed)).toEqual(["36.73"]);
     expect(await r.items(OPERATOR)).toHaveLength(1);
@@ -332,7 +333,8 @@ describe("spend: reads that cannot be made", () => {
   it("refuses a future period and bad input without throwing",
     async () => {
       const r = await syncRig();
-      expect((await run(r, { period: "2027-03" })).code).toBe("bad-input");
+      expect((await run(r,
+        { period: "2027-03-01-31d" })).code).toBe("bad-input");
       expect((await r.sync.syncSpend(null) as any).code).toBe("bad-input");
     });
 });
