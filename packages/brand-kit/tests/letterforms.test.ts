@@ -75,3 +75,28 @@ describe("drawn letterforms", () => {
     expect(kit.files.some((f) => f.path.endsWith(".svg"))).toBe(true);
   }, 120_000);
 });
+
+describe("the Arabic check on words with letters that do not join on", () => {
+  // ر ز و د ذ ا shape to glyphs that name no character; these words
+  // were refused as "first letter not at the right-hand end".
+  for (const word of ["زعفران", "بستان", "وردة", "دار", "ذهب"]) {
+    it(`accepts ${word}`, async () => {
+      const { arabicCheck } = await import("../src/checks");
+      const { layout } = await import("../src/lockups");
+      const { lockupSvg } = await import("../src/svg");
+      const id = { ...sidra, wordmark: { ...sidra.wordmark, arabic: {
+        text: word, font: "noto-sans-arabic-bold", colour: "green" } } };
+      const lk = layout(id, "arabic");
+      const c = arabicCheck(id, lk, lockupSvg(id, lk, "colour"));
+      expect(c.detail.join(), word).not.toMatch(/first letter/);
+      expect(c.ok, c.detail.join()).toBe(true);
+    });
+  }
+  it("still refuses a mirrored line", async () => {
+    const { arabicCheck } = await import("../src/checks");
+    const { layout } = await import("../src/lockups");
+    const lk = layout(sidra, "arabic");
+    const c = arabicCheck(sidra, lk, '<svg transform="scale(-1,1)"></svg>');
+    expect(c.ok).toBe(false);
+  });
+});
