@@ -3797,7 +3797,7 @@
       {
         "id": "floor1",
         "kind": "decision",
-        "label": "Floor gate: ours at least equal?",
+        "label": "Floor gate: clearly above the floor, not a copy?",
         "seats": true,
         "actors": [],
         "artifacts": [],
@@ -3819,10 +3819,13 @@
         "proof": [
           {
             "id": "floor-judge",
-            "ledger": "4mg, 4mi",
+            "ledger": "4mg, 4mi, 4mw",
             "text": [
               "the judge seat compares ours with the sector's",
-              "floor sites, blind, on the named points"
+              "floor sites, blind; ours must be at least the",
+              "best floor score on every point and noticeably",
+              "above the best on aesthetics, usability and",
+              "originality"
             ],
             "proven": true,
             "probes": [
@@ -3856,6 +3859,35 @@
               {
                 "label": "tools/lib/floor-gate.mjs floorSignProblems",
                 "test": "tools/floor-gate.test.mjs",
+                "problems": []
+              }
+            ]
+          },
+          {
+            "id": "no-reskin",
+            "ledger": "4mt",
+            "text": [
+              "a picture or page that is a floor site",
+              "re-skinned goes back: the judge names it and a",
+              "free layout fingerprint compares every floor",
+              "site first"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": [
+                  "packages/marketing/src/marketing/services/",
+                  "floor-reskin.ts marketingFloorReskins"
+                ],
+                "test": [
+                  "packages/marketing/tests/marketing/",
+                  "floor-reskin.test.ts"
+                ],
+                "problems": []
+              },
+              {
+                "label": "tools/lib/reskin-check.mjs layoutCheck",
+                "test": "tools/layout-fingerprint.test.mjs",
                 "problems": []
               }
             ]
@@ -4844,7 +4876,7 @@
       {
         "id": "floor2",
         "kind": "decision",
-        "label": "Floor gate on the built page",
+        "label": "Floor gate: clearly above the floor, not a copy?",
         "seats": true,
         "actors": [],
         "artifacts": [],
@@ -4866,10 +4898,13 @@
         "proof": [
           {
             "id": "floor-judge",
-            "ledger": "4mg, 4mi",
+            "ledger": "4mg, 4mi, 4mw",
             "text": [
               "the judge seat compares ours with the sector's",
-              "floor sites, blind, on the named points"
+              "floor sites, blind; ours must be at least the",
+              "best floor score on every point and noticeably",
+              "above the best on aesthetics, usability and",
+              "originality"
             ],
             "proven": true,
             "probes": [
@@ -4904,6 +4939,35 @@
                   "packages/marketing/tests/marketing/",
                   "floor-gate.test.ts"
                 ],
+                "problems": []
+              }
+            ]
+          },
+          {
+            "id": "no-reskin",
+            "ledger": "4mt",
+            "text": [
+              "a picture or page that is a floor site",
+              "re-skinned goes back: the judge names it and a",
+              "free layout fingerprint compares every floor",
+              "site first"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": [
+                  "packages/marketing/src/marketing/services/",
+                  "floor-reskin.ts marketingFloorReskins"
+                ],
+                "test": [
+                  "packages/marketing/tests/marketing/",
+                  "floor-reskin.test.ts"
+                ],
+                "problems": []
+              },
+              {
+                "label": "tools/lib/reskin-check.mjs layoutCheck",
+                "test": "tools/layout-fingerprint.test.mjs",
                 "problems": []
               }
             ]
@@ -5865,10 +5929,13 @@
         "proof": [
           {
             "id": "floor-judge",
-            "ledger": "4mg, 4mi",
+            "ledger": "4mg, 4mi, 4mw",
             "text": [
               "the judge seat compares ours with the sector's",
-              "floor sites, blind, on the named points"
+              "floor sites, blind; ours must be at least the",
+              "best floor score on every point and noticeably",
+              "above the best on aesthetics, usability and",
+              "originality"
             ],
             "proven": true,
             "probes": [

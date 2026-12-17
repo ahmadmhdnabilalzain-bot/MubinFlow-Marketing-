@@ -1,0 +1,8 @@
+# our current site-v2 page (English home, built and served on this machine)
+threshold 0.76; passes
+  0.5821 https://dust.tt (hero 1/1, text 5/5, text 6/7, text 7/9, footer 9/11)
+  0.5696 https://gorgias.com (hero 1/1, text 4/2, text 5/4, text 7/7, footer 9/8)
+  0.5202 https://nothing.tech (media 2/3, media 3/5, text 4/6, text 6/10, footer 9/12)
+  0.5199 https://relevanceai.com (hero 1/1, text 4/4, text 5/5, text 6/8, text 7/10, footer 9/12)
+  0.5149 https://seasats.com (hero 1/1, text 4/7, text 5/8, text 6/9, text 7/10)
+exit code 0

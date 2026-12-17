@@ -1,14 +1,17 @@
-// The floor gate's verdict (LEDGER 4mg): our picture or page judged blind
-// beside live captures of three floor sites of its sector. Ours must be
-// at least equal to the lowest floor site on every criterion and to
-// their median overall; otherwise the work goes back to its maker, at
-// most twice, and is then held for the operator. Everything here is
-// computed by code from the scores; a stored verdict whose figures do not
-// follow from its scores is refused, never trusted (LEDGER 4lc).
+// The floor gate's verdict (LEDGER 4mg, 4mw): our picture or page judged
+// blind beside live captures of three floor sites of its sector. Ours
+// must be at least the highest floor score on every point and, on
+// aesthetics, usability and originality, at least the best floor site
+// plus the margin (noticeably above it); otherwise the work goes back to
+// its maker, at most twice, and is then held for the operator.
+// Everything here is computed by code from the scores; a stored
+// verdict whose figures do not follow from its scores is refused, never
+// trusted (LEDGER 4lc).
 import { z } from "zod";
 import { Timestamp, text } from "./primitives";
 import { MarketingClientId } from "./marketing-product-ids";
 import { MarketingFloorSector } from "./marketing-floor";
+import margin from "../../../org/floor-margin.json";
 
 /** The ten points of the floor (LEDGER 4mi), in the owner's order:
  * type, colour, layout and grid, navigation and menus (desktop, phone,
@@ -54,52 +57,103 @@ export function marketingFloorSpeed(m: { lcpMs: number | null;
   return Math.round(s * 10) / 10;
 }
 
+/** The three summaries of the owner's "noticeably above" (LEDGER 4mw):
+ * aesthetics is the mean of type, colour, layout, imagery and motion;
+ * usability the mean of navigation, interaction, clarity, speed and
+ * phone; originality is the judge's own score. A picture has only the
+ * points it keeps. */
+export const MARKETING_FLOOR_SUMMARIES = ["aesthetics", "usability",
+  "originality"] as const;
+export type MarketingFloorSummaryId =
+  typeof MARKETING_FLOOR_SUMMARIES[number];
+const AESTHETICS = ["type", "colour", "layout", "imagery",
+  "motion"] as const;
+const USABILITY = ["navigation", "interaction", "clarity", "speed",
+  "phone"] as const;
+
+/** How far above the best floor site each summary must be, one number
+ * for all three, held in org/floor-margin.json (LEDGER 4mw). */
+export const MARKETING_FLOOR_MARGIN: number = margin.margin;
+
+const Summary = z.strictObject({ aesthetics: Score, usability: Score,
+  originality: Score });
+export type MarketingFloorSummary = z.infer<typeof Summary>;
+
 export type MarketingFloorFall = { criterion: MarketingFloorCriterion
-  | "overall"; ours: number; floor: number };
+  | MarketingFloorSummaryId; ours: number; floor: number };
+/** Originality as the judge gave it: ours, and each floor site's. */
+export type MarketingFloorOriginality = { ours: number | null;
+  floor: (number | null)[] };
 export type MarketingFloorComparison = {
-  lowest: MarketingFloorScores; median: number; oursOverall: number;
+  best: MarketingFloorScores; oursOverall: number;
+  summary: { ours: MarketingFloorSummary; best: MarketingFloorSummary };
   falls: MarketingFloorFall[]; skipped: MarketingFloorCriterion[] };
 
 /** The criteria compared: those ours was judged on. */
 const judged = (ours: MarketingFloorScores) =>
   MARKETING_FLOOR_CRITERIA.filter((c) => ours[c] !== null);
 
-const median = (v: number[]) => [...v].sort((a, b) => a - b)[
-  Math.floor(v.length / 2)] ?? 0;
+const meanOf = (s: MarketingFloorScores, of: readonly
+  MarketingFloorCriterion[], used: MarketingFloorCriterion[]) => {
+  const v = of.filter((c) => used.includes(c)).map((c) => s[c])
+    .filter((x): x is number => x !== null);
+  return v.length === 0 ? null : mean(v);
+};
 
-/** Ours against the floor sites' scores: the lowest of the floor on each
- * criterion, the median overall, and what falls short. */
+const summaryOf = (s: MarketingFloorScores, used:
+  MarketingFloorCriterion[], originality: number | null):
+  MarketingFloorSummary => ({ aesthetics: meanOf(s, AESTHETICS, used),
+  usability: meanOf(s, USABILITY, used), originality });
+
+const top = (v: (number | null)[]) => {
+  const n = v.filter((x): x is number => x !== null);
+  return n.length === 0 ? null : Math.max(...n);
+};
+
+/** Ours against the floor sites shown (LEDGER 4mw): on every point at
+ * least the highest floor score, and on each of the three summaries at
+ * least the best floor site's plus the margin. Each fall names the
+ * point, ours and the score to reach. */
 export function marketingFloorCompare(ours: MarketingFloorScores,
-  floor: MarketingFloorScores[]): MarketingFloorComparison {
+  floor: MarketingFloorScores[], originality: MarketingFloorOriginality =
+  { ours: null, floor: [] }): MarketingFloorComparison {
   const used = judged(ours);
-  const lowest = Object.fromEntries(MARKETING_FLOOR_CRITERIA.map(
+  const best = Object.fromEntries(MARKETING_FLOOR_CRITERIA.map(
     (c) => [c, null])) as MarketingFloorScores;
   const falls: MarketingFloorFall[] = [];
   for (const c of used) {
-    const seen = floor.map((f) => f[c]).filter((x): x is number =>
-      x !== null);
-    if (seen.length === 0) continue;
-    lowest[c] = Math.min(...seen);
-    if ((ours[c] as number) < lowest[c]) falls.push({ criterion: c,
-      ours: ours[c] as number, floor: lowest[c] });
+    const hi = top(floor.map((f) => f[c]));
+    if (hi === null) continue;
+    best[c] = hi;
+    if ((ours[c] as number) < hi) falls.push({ criterion: c,
+      ours: ours[c] as number, floor: hi });
   }
-  const over = (s: MarketingFloorScores) => mean(used.map((c) => s[c])
-    .filter((x): x is number => x !== null));
-  const mid = median(floor.map(over));
-  const mine = over(ours);
-  if (mine < mid) falls.push({ criterion: "overall", ours: mine,
-    floor: mid });
-  return { lowest, median: mid, oursOverall: mine, falls,
+  const mine = summaryOf(ours, used, originality.ours);
+  const theirs = floor.map((f, i) => summaryOf(f, used,
+    originality.floor[i] ?? null));
+  const hi = Object.fromEntries(MARKETING_FLOOR_SUMMARIES.map((k) =>
+    [k, top(theirs.map((t) => t[k]))])) as MarketingFloorSummary;
+  for (const k of MARKETING_FLOOR_SUMMARIES) {
+    const need = hi[k] === null ? null : Math.round((hi[k] as number
+      + MARKETING_FLOOR_MARGIN) * 100) / 100;
+    if (mine[k] !== null && need !== null && (mine[k] as number) < need) {
+      falls.push({ criterion: k, ours: mine[k] as number, floor: need });
+    }
+  }
+  return { best, summary: { ours: mine, best: hi }, falls,
+    oursOverall: mean(used.map((c) => ours[c]).filter(
+      (x): x is number => x !== null)),
     skipped: MARKETING_FLOOR_CRITERIA.filter((c) => !used.includes(c)) };
 }
 
 /** What the verdict says to do (a guideline not met counts like a fall
  * short, LEDGER 4mj): pass, send the work back to its maker
  * (a picture to the generation step, a page to the make step), or hold
- * it for the operator once the returns are used. */
+ * it for the operator once the returns are used. A re-skin of a floor
+ * site (LEDGER 4mt) sends it back whatever the scores say. */
 export function marketingFloorOutcome(falls: unknown[], round: number,
-  unmet = 0): "pass" | "back" | "held" {
-  if (falls.length + unmet === 0) return "pass";
+  unmet = 0, reskins = 0): "pass" | "back" | "held" {
+  if (falls.length + unmet + reskins === 0) return "pass";
   return round < MARKETING_FLOOR_ROUNDS_MAX ? "back" : "held";
 }
 
@@ -119,13 +173,21 @@ const shape = {
    * site's address, first to last. */
   shown: z.array(z.union([z.literal("ours"), Url])).length(4),
   ours: MarketingFloorScores,
-  floor: z.array(z.strictObject({ url: Url, scores: MarketingFloorScores }))
-    .length(MARKETING_FLOOR_SITES_SHOWN),
-  lowest: MarketingFloorScores,
-  median: z.number().min(0).max(10),
+  /** Originality is the judge's own score for each candidate (LEDGER
+   * 4mw); null where nothing was judged (the layout fingerprint). */
+  oursOriginality: Score,
+  floor: z.array(z.strictObject({ url: Url, scores: MarketingFloorScores,
+    originality: Score })).length(MARKETING_FLOOR_SITES_SHOWN),
+  /** The highest floor score on each point. */
+  best: MarketingFloorScores,
+  summary: z.strictObject({ ours: Summary, best: Summary }),
   oursOverall: z.number().min(0).max(10),
+  /** What fell short: the point (or summary), ours and the score to
+   * reach (the highest floor score; for a summary, the best plus the
+   * margin). */
   falls: z.array(z.strictObject({
-    criterion: z.enum([...MARKETING_FLOOR_CRITERIA, "overall"]),
+    criterion: z.enum([...MARKETING_FLOOR_CRITERIA,
+      ...MARKETING_FLOOR_SUMMARIES]),
     ours: z.number(), floor: z.number() })),
   skipped: z.array(z.enum(MARKETING_FLOOR_CRITERIA)),
   /** The sector's guidelines, each met or not met (LEDGER 4mj). Empty
@@ -133,6 +195,13 @@ const shape = {
    * like a low score: the outcome follows from the falls and these. */
   guidelines: z.array(z.strictObject({ id: text(1, 40), met: z.boolean(),
     note: text(1, 300).optional() })).max(60),
+  /** The floor sites ours re-skins (LEDGER 4mt): the judge's "yes" on
+   * a site shown, or the layout fingerprint's match with any floor
+   * site. Any one sends the work back whatever the scores; the reason
+   * goes to the makers. */
+  reskin: z.array(z.strictObject({ url: Url,
+    by: z.enum(["judge", "layout"]), reason: text(1, 300) })).max(60)
+    .default([]),
   /** What the judge was not given (a film too large to send). */
   notes: z.array(text(1, 300)).max(12),
   outcome: z.enum(["pass", "back", "held"]),
@@ -142,20 +211,31 @@ type Shape = { [K in keyof typeof shape]: z.infer<typeof shape[K]> };
 
 /** Why a verdict's figures do not follow from its scores; []. */
 export function marketingFloorFigureProblems(v: Shape): string[] {
-  const c = marketingFloorCompare(v.ours, v.floor.map((f) => f.scores));
+  const c = marketingFloorCompare(v.ours, v.floor.map((f) => f.scores),
+    { ours: v.oursOriginality, floor: v.floor.map((f) => f.originality) });
   const same = (a: unknown, b: unknown) =>
     JSON.stringify(a) === JSON.stringify(b);
   const out: string[] = [];
-  if (!same(c.lowest, v.lowest)) out.push("lowest is not the lowest");
-  if (c.median !== v.median) out.push("median is not the median");
+  if (!same(c.best, v.best)) out.push("best is not the highest");
+  if (!same(c.summary, v.summary)) out.push("summary is not what the "
+    + "scores give");
   if (c.oursOverall !== v.oursOverall) out.push("overall is not the mean");
   if (!same(c.falls, v.falls)) out.push("falls are not what falls short");
   if (!same(c.skipped, v.skipped)) out.push("skipped is not what was "
     + "not judged");
   const unmet = v.guidelines.filter((g) => !g.met).length;
-  if (v.outcome !== marketingFloorOutcome(c.falls, v.round, unmet)) {
+  if (v.outcome !== marketingFloorOutcome(c.falls, v.round, unmet,
+    v.reskin.length)) {
     out.push("the outcome does not follow from the falls, the guidelines "
-      + "not met and the round");
+      + "not met, the re-skins and the round");
+  }
+  if (judged(v.ours).length > 0 && [v.oursOriginality,
+    ...v.floor.map((f) => f.originality)].some((o) => o === null)) {
+    out.push("a candidate has no originality score");
+  }
+  if (judged(v.ours).length === 0 && v.reskin.length === 0) {
+    out.push("ours was not judged on any point and no re-skin sends it "
+      + "back");
   }
   if (new Set(v.guidelines.map((g) => g.id)).size !== v.guidelines.length) {
     out.push("a guideline is listed twice");

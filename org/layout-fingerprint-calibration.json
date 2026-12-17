@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-17",
+  "siteCount": 43,
+  "pairs": 903,
+  "largestSimilarity": 0.6555,
+  "largestPair": [
+    "https://awwwards.com/sites/bbf",
+    "https://awwwards.com/sites/offfforum"
+  ],
+  "margin": 0.1,
+  "threshold": 0.76
+}

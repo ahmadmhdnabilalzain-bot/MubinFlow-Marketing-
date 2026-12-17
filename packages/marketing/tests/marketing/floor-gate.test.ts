@@ -94,11 +94,11 @@ describe("a filed verdict is checked against its own scores", () => {
       const r = await marketingFileFloorVerdict(w.env, agent, v);
       expect(why(r)).toContain("outcome");
     });
-  it("refuses a lowest that is not the lowest", async () => {
+  it("refuses a best that is not the highest", async () => {
     const w = await world();
     const v = verdictOf({ job: w.job, subject: "v1", ours: 8 });
-    const bad = { client: C, ...v, lowest: { ...v.lowest, type: 1 } };
+    const bad = { client: C, ...v, best: { ...v.best, type: 1 } };
     expect(why(await marketingFileFloorVerdict(w.env, agent, bad)))
-      .toContain("lowest");
+      .toContain("best");
   });
 });

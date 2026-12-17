@@ -119,6 +119,7 @@ export * from "./job";
 export * from "./job-folder";
 export * from "./council-index";
 export * from "./floor-judge";
+export * from "./floor-reskin";
 export * from "./floor-gate";
 export * from "./job-launch";
 export * from "./job-delivery";
