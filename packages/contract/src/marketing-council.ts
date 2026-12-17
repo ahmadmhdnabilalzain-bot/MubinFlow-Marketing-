@@ -69,7 +69,18 @@ export const MarketingCouncilFloor = z.strictObject({
     url: z.url() })).min(1),
   criteria: z.strictObject({ status: z.enum(["pending", "written"]),
     files: z.array(marketingData(200)) }),
+  /** The guidelines the makers follow and the gate checks (LEDGER 4mj):
+   * the general ones and the sector's own, one plain sentence each. */
+  guidelines: z.strictObject({ status: z.enum(["pending", "written"]),
+    items: z.array(z.strictObject({ id: marketingData(60),
+      sentence: marketingData(260), check: marketingData(20) })).max(200),
+  }).default({ status: "pending", items: [] }),
 }).superRefine((f, ctx) => {
+  if ((f.guidelines.status === "written") !== (f.guidelines.items.length
+    > 0)) {
+    ctx.addIssue({ code: "custom", path: ["guidelines"],
+      message: "guidelines are written exactly when items are given" });
+  }
   if ((f.criteria.status === "written") !== (f.criteria.files.length > 0)) {
     ctx.addIssue({ code: "custom", path: ["criteria"],
       message: "criteria are written exactly when files are named" });

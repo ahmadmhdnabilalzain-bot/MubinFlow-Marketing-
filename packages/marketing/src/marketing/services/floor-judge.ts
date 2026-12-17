@@ -35,6 +35,9 @@ export type MarketingFloorJudgeInput = {
   job: string; kind: "pictures" | "page"; subject: string; round: number;
   /** The business's sector, in a floor sector's name or its own words. */
   sector: string; ours: MarketingFloorCapture;
+  /** The guidelines ours is marked on, met or not met (LEDGER 4mj);
+   * none while none are written. */
+  guidelines?: { id: string; sentence: string; check: string }[];
 };
 
 const LABELS = ["A", "B", "C", "D"] as const;
@@ -105,7 +108,8 @@ const POINTS = "Type: families, scale, rhythm. Colour: the palette and "
   + "null where there is none. ";
 
 /** The judge's task: the four, blind, and the form of the answer. */
-export function marketingFloorTask(order: Entry[], kind: string): string {
+export function marketingFloorTask(order: Entry[], kind: string,
+  guidelines: { id: string; sentence: string }[] = []): string {
   const names = (e: Entry, i: number) => `${LABELS[i]}: ${e.cap.files
     .map((f) => blindName(i, f)).join(", ")}`;
   const form = MARKETING_FLOOR_JUDGED.map((c) => `\"${c}\": n or null`)
@@ -115,7 +119,20 @@ export function marketingFloorTask(order: Entry[], kind: string): string {
   ...order.map(names), "Score each from 0 to 10 on these points, using "
     + `the words: ${MARKETING_FLOOR_JUDGED.join(", ")}. ${POINTS}Judge `
     + "only what you see. Reply with one JSON object only: "
-    + `{"A": {${form}}, ...} for every letter.`].join("\n");
+    + `{"A": {${form}}, ...} for every letter.`,
+  ...marketingFloorGuidelineAsk(order, guidelines)].join("\n");
+}
+
+/** The extra question: each guideline, for the one that is ours. */
+function marketingFloorGuidelineAsk(order: Entry[],
+  guidelines: { id: string; sentence: string }[]): string[] {
+  if (guidelines.length === 0) return [];
+  const at = LABELS[order.findIndex((e) => e.who === "ours")];
+  return [`Then, for candidate ${at} only, say whether each guideline is `
+    + "met, judging only what you see and the measures given. Add to the "
+    + 'same JSON object a key "guidelines": {"<id>": {"met": true or '
+    + 'false, "note": "one short reason"}, ...} for every id:',
+  ...guidelines.map((g) => `- ${g.id}: ${g.sentence}`)];
 }
 
 type Judged = Record<string, Partial<Record<
@@ -164,9 +181,11 @@ export async function marketingFloorJudge(d: MarketingFloorJudgeDeps,
   const { got: caps, sites, notes } = await captureThree(d, i.sector);
   const order = d.shuffle<Entry>([{ who: "ours", cap: i.ours },
     ...caps]);
-  const r = await d.judge({ task: marketingFloorTask(order, i.kind),
+  const want = i.guidelines ?? [];
+  const r = await d.judge({ task: marketingFloorTask(order, i.kind, want),
     files: blindFiles(order) });
   const j = marketingFloorParse(r.text);
+  const marks = marketingFloorMarks(r.text, want);
   const still = i.kind === "pictures";
   const by = (who: string) => {
     const at = order.findIndex((e) => e.who === who);
@@ -185,8 +204,28 @@ export async function marketingFloorJudge(d: MarketingFloorJudgeDeps,
   return MarketingFloorVerdict.parse({ jobNumber: i.job, kind: i.kind,
     subject: i.subject, round: i.round,
     sector: marketingFloorSectorOf(i.sector) ?? "all",
-    judge: r.model, costUsd: r.costUsd, guidelines: [],
+    judge: r.model, costUsd: r.costUsd, guidelines: marks,
     shown: order.map((e) => e.who), ours, floor, ...c,
     notes: [...notes, ...order.flatMap((e) => e.cap.notes ?? [])],
-    outcome: marketingFloorOutcome(c.falls, i.round), at: d.now() });
+    outcome: marketingFloorOutcome(c.falls, i.round,
+      marks.filter((g) => !g.met).length), at: d.now() });
+}
+
+/** The judge's mark on each guideline: every id, once; throws when one
+ * is missing, unknown or not true or false. */
+export function marketingFloorMarks(answer: string,
+  want: { id: string }[]): { id: string; met: boolean; note?: string }[] {
+  if (want.length === 0) return [];
+  const m = /\{[\s\S]*\}/.exec(answer);
+  const got = (JSON.parse(m?.[0] ?? "{}") as { guidelines?: Record<string,
+    { met?: unknown; note?: unknown }> }).guidelines ?? {};
+  return want.map((g) => {
+    const x = got[g.id];
+    if (typeof x?.met !== "boolean") {
+      throw new Error(`floor judge: no met or not met for guideline ${g.id}`);
+    }
+    const note = typeof x.note === "string" ? x.note.trim().slice(0, 300)
+      : "";
+    return { id: g.id, met: x.met, ...(note === "" ? {} : { note }) };
+  });
 }

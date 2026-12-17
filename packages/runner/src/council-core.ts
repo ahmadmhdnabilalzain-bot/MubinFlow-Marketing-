@@ -3,11 +3,13 @@
 // marketing package's; this file only reads the files.
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
-import type {
-  MarketingCouncilCore, MarketingCouncilFloor,
+import {
+  marketingFloorSectorOf, type MarketingCouncilCore,
+  type MarketingCouncilFloor,
 } from "@payroll/contract";
 import {
   marketingBuildCouncilCore, marketingBuildCouncilFloor,
+  marketingFloorGuidelinesInUse,
   type MarketingCoreJob,
 } from "@payroll/marketing/marketing";
 
@@ -30,5 +32,7 @@ export function marketingReadCouncilFloor(root: string, sector: string):
   const dir = path.join(root, "skills", "web-developer", "library",
     "floor");
   const names = existsSync(dir) ? readdirSync(dir) : [];
-  return marketingBuildCouncilFloor(sector, names);
+  return marketingBuildCouncilFloor(sector, names,
+    marketingFloorGuidelinesInUse(marketingFloorSectorOf(sector) ?? "all",
+      "any", root));
 }

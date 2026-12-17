@@ -79,3 +79,32 @@ Tests  2 failed | 28 passed (30)
 Tests  1 failed | 32 passed (33)
 × merges the changes into the last draft by id
 ```
+
+# Goal 2 faults (guidelines used by the packet and the gate)
+
+## G1 the outcome ignores guidelines not met
+
+```
+Tests  2 passed (2)
+Tests  3 failed | 6 passed (9)
+× holds it for the operator on the last round
+× refuses a verdict that passes with a guideline not met
+× sends the work back when one is not met, like a low score
+```
+
+## G2 a guideline the judge left unmarked counts as met
+
+```
+Tests  1 failed | 8 passed (9)
+Tests  2 passed (2)
+× refuses a judge that leaves a guideline unmarked
+```
+
+## G3 the packet leaves the guidelines out
+
+```
+Tests  1 failed | 1 passed (2)
+Tests  9 passed (9)
+× lists every guideline once they are written
+```
+

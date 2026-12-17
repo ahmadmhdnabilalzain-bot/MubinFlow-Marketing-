@@ -145,3 +145,6 @@ export {
   marketingLoadFloorGuidelines, marketingSelectFloorGuidelines,
   marketingWriteFloorGuidelines, type MarketingFloorGuidelineSet,
 } from "./floor-guide-write";
+export {
+  marketingFloorGuidelinesInUse, type MarketingFloorGuidelineItem,
+} from "./floor-guide-use";

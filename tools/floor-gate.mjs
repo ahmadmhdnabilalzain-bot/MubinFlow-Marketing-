@@ -21,6 +21,7 @@ import {
   captureFiles, checkedSeat, seatModel, shuffler, stillFiles,
 } from './lib/floor-run.mjs';
 
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 export function parseArgs(argv) {
   const a = { ours: [] };
@@ -92,7 +93,9 @@ async function main(argv) {
     d.judge = checkedSeat(d.judge, seat);
     const v = await m.marketingFloorJudge(d, { job: a.job, kind: a.kind,
       subject: a.subject, round: Number(a.round ?? 1),
-      sector: a.sector, ours });
+      sector: a.sector, ours, guidelines: m.marketingFloorGuidelinesInUse(
+        (await import('../packages/contract/src/index.ts'))
+          .marketingFloorSectorOf(a.sector) ?? 'all', a.kind, root) });
     fs.writeFileSync(a.out, JSON.stringify(v, null, 2) + '\n');
     console.log(`floor gate ${a.kind} ${a.subject} round ${v.round}: `
       + `${v.outcome}; ours ${v.oursOverall}, floor median ${v.median}; `

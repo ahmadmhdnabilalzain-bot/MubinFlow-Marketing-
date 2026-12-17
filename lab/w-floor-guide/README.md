@@ -25,17 +25,22 @@ Date: 2026-12-17. Branch claude/w-floor-guide.
   tools/floor-guidelines.test.mjs (2). They use three real study files
   from craft/ and scripted seats; nothing is paid in a test.
 
+## Goal 2 (done, unpaid proof)
+
+- The packet: `MarketingCouncilFloor.guidelines` (pending until written);
+  the council packet lists each guideline; a stale set is refused.
+- The gate: the judge marks ours on each guideline of the sector (a
+  picture only on those checked by picture); an unmarked one throws; a
+  verdict lists each, and one not met sends the work back like a low
+  score (`marketingFloorOutcome` takes the count not met).
+- Planted faults G1 to G3 in `planted-faults.md`.
+
 ## Live run
 
-Not yet: the floor study files are not in keen-hawking. When the lead
-says they are, merge keen-hawking and run:
+Waits for the lead's approval and an open relay (cap USD 2.00). The
+earlier attempts on carbon are in `attempts/` (relay HTTP 524 on long
+revisions; the revision is now short). Run, once, on the runtime model:
 
     export NODE_USE_ENV_PROXY=1 MF_JOBS_ROOT=$PWD/lab/w-floor-guide/jobs
     node --import tsx tools/floor-guidelines.mjs \
       --job INT-floor-guidelines --out lab/w-floor-guide/run.json
-
-## Goal 2
-
-Waits for w-floor-gate: the makers' packet carries
-`marketingFloorGuidelinesFor(sector)` and the gate's verdict lists each
-guideline as met or not met.

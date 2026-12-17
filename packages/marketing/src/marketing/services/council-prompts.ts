@@ -90,7 +90,14 @@ export function floorText(i: MarketingCouncilInput): string {
   f.criteria.status === "pending"
     ? "criteria: pending; the study files are not written yet."
     : ["criteria files, read whole with `read`:", ...f.criteria.files
-      .map((x) => `- ${x}`)].join("\n")].join("\n");
+      .map((x) => `- ${x}`)].join("\n"),
+  f.guidelines.status === "pending"
+    ? "guidelines: pending; they are not written yet."
+    : ["guidelines every concept, design and build must meet; the floor "
+      + "gate marks each met or not met, and one not met sends the work "
+      + "back:", ...f.guidelines.items.map((g) =>
+      `- ${g.id}: ${g.sentence} (gate: ${g.check})`)].join("\n")]
+    .join("\n");
 }
 
 /** The fonts and tone of an existing brand, as the intake recorded them. */
