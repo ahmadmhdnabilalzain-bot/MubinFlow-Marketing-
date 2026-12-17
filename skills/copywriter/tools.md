@@ -182,3 +182,7 @@ no logged-in app. For each tool a human senior uses, the route:
   creator, the client's own face, a generated presenter (the
   ElevenLabs pack) or an agency person does, and the agent judges the
   take from a transcript.
+
+Website and landing-page copy: read the
+[website guide](../website-guide/SKILL.md) (copy rules, never list) before
+drafting or judging a page.

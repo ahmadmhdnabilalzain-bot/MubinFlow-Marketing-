@@ -8,10 +8,10 @@ const always = MARKETING_SERVICES.find((s) => s.id === "always")!
   .artifacts as readonly string[];
 
 describe("routes", () => {
-  it("has the nine routes, once each", () => {
+  it("has the ten routes, once each", () => {
     expect(MARKETING_ROUTES.map((r) => r.id).sort()).toEqual([
       "all-in-one", "all-in-one-plus-rework", "campaigns", "content",
-      "logo", "marketing", "profile", "scheduling", "website",
+      "logo", "marketing", "profile", "scheduling", "ugc", "website",
     ]);
   });
   it("the marketing route is open and skips nothing", () => {

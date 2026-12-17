@@ -42,12 +42,12 @@
   {
     "id": "4lh",
     "class": "rule",
-    "grade": "text only",
+    "grade": "enforced",
     "evidence": [
       "tools/rules-u11.test.mjs",
-      "test: 4lh no tool, price row or lifecycle reaches Zernio or Meta spe"
+      "packages/connect-meta/tests/phase.test.ts: spend waits for phase 4"
     ],
-    "fix": "the product packages hold no phase gate; add one there"
+    "fix": "None needed"
   },
   {
     "id": "4li",
@@ -217,12 +217,14 @@
   {
     "id": "4ma",
     "class": "rule",
-    "grade": "text only",
+    "grade": "enforced",
     "evidence": [
       "tools/rules-u11.test.mjs",
-      "test: 4ma the system prompt is byte-stable"
+      "packages/queue/tests/batch.test.ts: the batch path",
+      "packages/runner/tests/batchable.test.ts: a step may be batched",
+      "tools/leftovers.test.mjs: 4ma notLive in the lifecycle"
     ],
-    "fix": "cache half held; no batch path or not-live field yet"
+    "fix": "None needed"
   },
   {
     "id": "4mb",
@@ -287,12 +289,13 @@
   {
     "id": "4mm",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
       "tools/rules-u11.test.mjs",
-      "test: 4mm no price changes until measured costs are recorded"
+      "tools/usage-command.test.mjs: pending line before the command (4mm)",
+      "tools/usage-command.test.mjs: stopped run leaves pending line (4mm)"
     ],
-    "fix": "gatedCommand writes no pending line before a command call"
+    "fix": "None needed"
   },
   {
     "id": "4mr",

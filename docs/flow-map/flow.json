@@ -2703,7 +2703,8 @@
           "needsRecords": [
             "hosting-record",
             "final-approval",
-            "live-check"
+            "live-check",
+            "site-bar"
           ],
           "clientApproval": "always",
           "release": true
@@ -2722,7 +2723,8 @@
       "records": [
         "hosting-record",
         "final-approval",
-        "live-check"
+        "live-check",
+        "site-bar"
       ],
       "roles": [
         "cro-specialist",

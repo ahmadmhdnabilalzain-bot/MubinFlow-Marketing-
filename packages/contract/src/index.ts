@@ -189,6 +189,7 @@ export * from "./marketing-product-result";
 export * from "./marketing-product-review";
 export * from "./marketing-product-service-order";
 export * from "./marketing-product-signup";
+export * from "./marketing-product-sitebar";
 export * from "./marketing-product-stored";
 export * from "./marketing-product-switch";
 export * from "./marketing-promises";
