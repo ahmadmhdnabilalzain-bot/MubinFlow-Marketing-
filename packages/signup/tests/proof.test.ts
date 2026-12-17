@@ -154,3 +154,22 @@ describe("only the operator mark opens the gate without payment", () => {
       .toMatchObject({ ok: false, code: "no-order" });
   });
 });
+
+describe("the provider's invoice", () => {
+  it("is kept on the order after a paid event", async () => {
+    const w = world();
+    const { client, p, ev } = await toPayPage(w);
+    const e = { ...ev("evt-inv", "paid"), invoice: { id: "in_1",
+      url: "https://invoice.stripe.com/i/x" } };
+    await handle(w, e);
+    expect((await w.book.order(client, p.id))?.providerInvoice)
+      .toEqual({ id: "in_1", url: "https://invoice.stripe.com/i/x" });
+  });
+  it("is absent when the event has none", async () => {
+    const w = world();
+    const { client, p, ev } = await toPayPage(w);
+    await handle(w, ev("evt-none", "paid"));
+    expect((await w.book.order(client, p.id))?.providerInvoice)
+      .toBeUndefined();
+  });
+});
