@@ -63,3 +63,12 @@ are on its "Test cards" page; no live call is made by the tests.
 - Telr's own fees are the client's, never added to a charge.
 - Live proof: `MARKETING_TELR_LIVE=1 MARKETING_TELR_STORE=..
   MARKETING_TELR_KEY=..` makes one page in test mode; nothing is paid.
+
+## Holds (LEDGER 4nq)
+
+`pay.hold` can authorise a UGC request's payment without taking it:
+`createHold` asks for `trantype: "auth"`; `capture` and `release` are
+follow-up calls to `remote.xml` (Telr's Remote API, which Telr turns on
+for a store on request). A hold is let go with `release`: Telr's `void`
+cancels a sale or a refund, so it is never used. The pages read give no
+hold window; 7 days is assumed and the acquirer must confirm it.

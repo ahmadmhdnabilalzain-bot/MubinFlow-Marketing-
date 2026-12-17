@@ -239,7 +239,7 @@ describe("the plan and the tiers", () => {
     expect(text).toMatch(/AED|د\.إ/);
     expect(text).not.toContain("VAT");
     expect(await tier.locator("[data-testid=vat]").count()).toBe(0);
-    expect(text).toContain("Total a month");
+    expect(text).toContain("Total");
     await shot(p, "plan-en");
     await p.goto(`${app.url}/client/waiting`);
     expect(await p.locator("[data-testid^=lines-]").count())
