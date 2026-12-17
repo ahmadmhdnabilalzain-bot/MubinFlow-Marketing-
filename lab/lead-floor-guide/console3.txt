@@ -1,1 +1,2 @@
 worst case USD 13.63 in all (writer and checker, one cap; the checker's calls alone, at their ceilings, USD 9.56), 15 planned writer calls
+HELD for the operator: the writer gave no usable answer: Error: the run's failure budget of 2 is used; held (claude-creative-director: the question is 67804 characters, a task holds 2000)
