@@ -1,0 +1,177 @@
+{
+ "version": 1,
+ "subject": "godaddy",
+ "textHash": [
+  "441aa514e80689cfb95953d18dd4b73e8c452998d79508a95aa6",
+  "f45c96759f05"
+ ],
+ "lines": [
+  {
+   "id": "godaddy.provider",
+   "ar": "جودادي (GoDaddy)",
+   "en": "GoDaddy"
+  },
+  {
+   "id": "godaddy.root",
+   "ar": "@",
+   "en": "@"
+  },
+  {
+   "id": "godaddy.sign-in",
+   "ar": [
+    "سجّل الدخول إلى «Domain Portfolio» في حسابك على ",
+    "جودادي."
+   ],
+   "en": "Sign in to your GoDaddy Domain Portfolio."
+  },
+  {
+   "id": "godaddy.pick-domain",
+   "ar": "اختر {domain} لفتح صفحة «Domain Settings».",
+   "en": "Select {domain} to open its Domain Settings page."
+  },
+  {
+   "id": "godaddy.open-dns",
+   "ar": "اختر «DNS» لعرض سجلات DNS.",
+   "en": "Select DNS to see your DNS records."
+  },
+  {
+   "id": "godaddy.add-record",
+   "ar": [
+    "اختر «Add New Record» ثم اختر {type} من القائمة ",
+    "«Type». «Name»: {name}. «Value»: {value}. «TTL»: ",
+    "اترك القيمة الافتراضية (ساعة واحدة). ثم اختر «Save»."
+   ],
+   "en": [
+    "Select Add New Record, then choose {type} from the ",
+    "Type menu. Name: {name}. Value: {value}. TTL: leave ",
+    "the default (1 hour). Select Save."
+   ]
+  },
+  {
+   "id": "godaddy.verify",
+   "ar": [
+    "إذا طلبت جودادي رمز تحقق (بسبب «Domain Protection») ",
+    "فأدخل الرمز الذي ترسله لك ثم احفظ مرة أخرى."
+   ],
+   "en": [
+    "If GoDaddy asks for a code (Domain Protection), ",
+    "enter the code it sends you, then save again."
+   ]
+  },
+  {
+   "id": "godaddy.tell-us",
+   "ar": [
+    "تعمل معظم التغييرات خلال ساعة، وقد تستغرق حتى 48 ",
+    "ساعة. أخبرنا في المحادثة عند حفظ السجلات."
+   ],
+   "en": [
+    "Most changes work within an hour but can take up to ",
+    "48 hours. Tell us in the chat when you have saved."
+   ]
+  }
+ ],
+ "known": "جودادي",
+ "date": "2026-12-17T02:46:01.936Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "1d0a658d5cb089dddc04cbc0f632c5c7b0ce0c5fc868058fe14f",
+    "ead3d9b0b690"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-17T02:45:19.151Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "faults",
+     "faults": [
+      {
+       "line": "godaddy.verify",
+       "fault": [
+        "«Domain Protection» is a name GoDaddy's screen ",
+        "shows, but it is written without « ». This breaks ",
+        "the house rule for screen labels, and other screen ",
+        "names in this set, such as «Domain Portfolio», are ",
+        "quoted."
+       ],
+       "fix": [
+        "إذا طلبت جودادي رمز تحقق (بسبب «Domain Protection») ",
+        "فأدخل الرمز الذي ترسله لك ثم احفظ مرة أخرى."
+       ]
+      }
+     ],
+     "clears": [],
+     "at": "2026-12-17T02:45:31.983Z"
+    }
+   ],
+   "rewrittenBy": {
+    "seat": "writer",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "n": 1,
+   "textHash": [
+    "441aa514e80689cfb95953d18dd4b73e8c452998d79508a95aa6",
+    "f45c96759f05"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-17T02:45:52.532Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-17T02:46:01.936Z"
+    }
+   ]
+  }
+ ]
+}

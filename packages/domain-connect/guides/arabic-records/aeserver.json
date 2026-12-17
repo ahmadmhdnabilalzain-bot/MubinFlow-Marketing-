@@ -1,0 +1,126 @@
+{
+ "version": 1,
+ "subject": "aeserver",
+ "textHash": [
+  "7bc1c2eeebb113265c96a6bcc4a2febbcda2e510a95ba0c8362a",
+  "e7ad259b6132"
+ ],
+ "lines": [
+  {
+   "id": "aeserver.provider",
+   "ar": "إيه إي سيرفر (AEserver)",
+   "en": "AEserver"
+  },
+  {
+   "id": "aeserver.root",
+   "ar": "@",
+   "en": "@"
+  },
+  {
+   "id": "aeserver.sign-in",
+   "ar": [
+    "سجّل الدخول إلى حسابك في AEserver عبر ",
+    "my.aeserver.com."
+   ],
+   "en": "Log in to your AEserver account at my.aeserver.com."
+  },
+  {
+   "id": "aeserver.pick-domain",
+   "ar": "اضغط «Domains» ثم «My Domains» ثم اضغط على {domain}.",
+   "en": "Click Domains, then My Domains, then click {domain}."
+  },
+  {
+   "id": "aeserver.open-dns",
+   "ar": [
+    "ضمن «Manage» في القائمة اليسرى اضغط «DNS ",
+    "Management». وإن لم تجدها فاضغط «Addons» وفعّل «DNS ",
+    "Host Record Management» (0.00 درهم، مرة واحدة)."
+   ],
+   "en": [
+    "Under Manage in the left menu, click DNS ",
+    "Management. If you do not see it, click Addons and ",
+    "activate DNS Host Record Management (AED 0.00, one ",
+    "time)."
+   ]
+  },
+  {
+   "id": "aeserver.add-record",
+   "ar": [
+    "في الصف العلوي: «Hostname»: {name}. «TTL»: {ttl}. ",
+    "«Type»: {type}. «Address»: {value}. ثم اضغط «+ Add ",
+    "Record»."
+   ],
+   "en": [
+    "In the top row: Hostname: {name}. TTL: {ttl}. Type: ",
+    "{type}. Address: {value}. Click + Add Record."
+   ]
+  },
+  {
+   "id": "aeserver.save",
+   "ar": [
+    "اضغط «Save Changes» أسفل الصفحة. وإذا غادرت الصفحة ",
+    "دون حفظ فستضيع التغييرات."
+   ],
+   "en": [
+    "Click Save Changes at the bottom. If you leave the ",
+    "page without saving, the changes are lost."
+   ]
+  },
+  {
+   "id": "aeserver.tell-us",
+   "ar": [
+    "تعمل التغييرات عادةً خلال 15 دقيقة إلى ساعتين. ",
+    "أخبرنا في المحادثة عند الحفظ."
+   ],
+   "en": [
+    "Changes usually work within 15 minutes to 2 hours. ",
+    "Tell us in the chat when you have saved."
+   ]
+  }
+ ],
+ "known": "إيه|إي|سيرفر",
+ "date": "2026-12-17T02:48:29.183Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "7bc1c2eeebb113265c96a6bcc4a2febbcda2e510a95ba0c8362a",
+    "e7ad259b6132"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-17T02:48:21.820Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-17T02:48:29.183Z"
+    }
+   ]
+  }
+ ]
+}

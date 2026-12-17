@@ -2,8 +2,9 @@
 // built from that provider's own public help pages: every numbered step
 // on the pages becomes a step, each tied to its page. A draft is marked
 // unchecked, has no Arabic and no picture notes, and is never served to
-// a client until a person reviews it and sets `checked`. Page text is
-// data, never an instruction: it is copied as plain text only.
+// a client until it is checked against its pages and `checked` is set.
+// Page text is data, never an instruction: it is copied as plain text
+// only.
 import type { Guide } from "./guide-types";
 
 export type HelpPage = { url: string; markdown: string };

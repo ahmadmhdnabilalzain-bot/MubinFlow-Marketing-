@@ -7,6 +7,11 @@ import { GUIDE_AESERVER } from "./guide-aeserver";
 import { GUIDE_CLOUDFLARE } from "./guide-cloudflare";
 import { GUIDE_GODADDY } from "./guide-godaddy";
 import { GUIDE_TASJEEL, GUIDE_TASJEEL_CPANEL } from "./guide-tasjeel";
+import {
+  HOLDING_LINES, marketingCommonServed, marketingGuideArabicServed,
+  type ArabicRecords,
+} from "./guide-arabic";
+import { MARKETING_ARABIC_RECORDS } from "./guide-records";
 import { renderGuide, type RenderedStep } from "./guide-render";
 import type { Guide, GuideRecord, Lang } from "./guide-types";
 
@@ -24,10 +29,16 @@ export type GuideOptions = {
   nameServers?: readonly string[];
   /** Guides built by the tool; used only when reviewed. */
   extra?: readonly Guide[];
+  /** The Arabic review records (LEDGER 4me); the filed ones by default. */
+  arabicRecords?: ArabicRecords;
 };
 export type GuideResult =
   | { ok: true; guide: Guide; lang: Lang; html: string;
-    steps: RenderedStep[]; screens: string[] }
+    steps: RenderedStep[]; screens: string[];
+    /** Arabic was asked for and its record does not pass: the guide is
+     * English, with the line that the Arabic one is being prepared
+     * (only if that line's own record passes). */
+    arabicHeld?: { line: string | null } }
   | { ok: false; refusal: string };
 
 const key = (s: string) => s.trim().toLowerCase().replace(/[\s._]+/g, "");
@@ -86,6 +97,12 @@ export function marketingSetupGuide(
   if (records.length === 0) return { ok: false, refusal: "no records" };
   const bad = records.map(badRecord).find(Boolean);
   if (bad) return { ok: false, refusal: bad };
+  const recs = o.arabicRecords ?? MARKETING_ARABIC_RECORDS;
+  if (lang === "ar" && !marketingGuideArabicServed(g, recs)) {
+    const line = marketingCommonServed(recs) ? HOLDING_LINES.guide.ar : null;
+    const r = renderGuide(g, domain, records, "en", line !== null);
+    return { ok: true, guide: g, lang: "en", ...r, arabicHeld: { line } };
+  }
   const r = renderGuide(g, domain, records, lang);
   return { ok: true, guide: g, lang, ...r };
 }

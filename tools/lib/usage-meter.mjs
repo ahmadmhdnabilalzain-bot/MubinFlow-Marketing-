@@ -26,7 +26,7 @@ export const PAID_HOSTS = {
 /** What a call with no price row is estimated at, in micros. */
 export const FALLBACK_MICROS = {
   google: 50_000, elevenlabs: 500_000, fal: 1_000_000,
-  higgsfield: 500_000, runpod: 10_000 };
+  higgsfield: 500_000, runpod: 10_000, anthropic: 400_000 };
 const GOOGLE_PAID = new RegExp(":(generateContent|streamGenerateContent"
   + "|predict|predictLongRunning|embedContent|batchEmbedContents)$");
 const ELEVEN_PAID = new RegExp("/(text-to-speech|text-to-dialogue|"

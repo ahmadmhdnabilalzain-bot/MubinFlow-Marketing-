@@ -1,0 +1,80 @@
+#!/usr/bin/env node
+// One metered call of Claude, by the Claude command line, for a seat of
+// the agency (LEDGER 4me, 4mn). The call goes through the usage
+// gateway (tools/lib/usage.mjs, `gatedCommand`): it needs a job number
+// and a step, is refused past the job's cap, and adds a line to the
+// job's usage.jsonl with the model and the cost the command reports.
+//   node tools/claude-seat.mjs --model claude-opus-5-5 --system s.md
+//     --task t.md --out answer.md --job INT-w-arabic --step gate-x
+import { spawn } from "node:child_process";
+import fs from "node:fs";
+import { fileURLToPath } from "node:url";
+import { gatedCommand, withUsage } from "./lib/usage.mjs";
+
+/** What one call is held at against the cap, by model: about twice the
+ * cost seen in the first run (Opus 0.065, Sonnet 0.03 a call). */
+export const ESTIMATE_USD = { opus: 0.15, sonnet: 0.06, haiku: 0.02 };
+export const aliasOf = (model) => /opus/.test(model) ? "opus"
+  : /haiku/.test(model) ? "haiku" : "sonnet";
+
+export function parse(argv) {
+  const a = {};
+  for (let i = 0; i < argv.length; i += 2) {
+    if (!argv[i]?.startsWith("--") || argv[i + 1] === undefined) {
+      throw new Error(`bad argument ${argv[i]}`);
+    }
+    a[argv[i].slice(2)] = argv[i + 1];
+  }
+  for (const k of ["model", "task", "out", "job", "step"]) {
+    if (!a[k]) throw new Error(`--${k} is required`);
+  }
+  return a;
+}
+
+function claude(alias, system, task) {
+  return new Promise((resolve, reject) => {
+    const args = ["-p", "--model", alias, "--output-format", "json",
+      "--tools", "", "--no-session-persistence"];
+    if (system) args.push("--system-prompt", system);
+    const p = spawn("claude", args, { stdio: ["pipe", "pipe", "pipe"] });
+    let out = ""; let err = "";
+    p.stdout.on("data", (d) => (out += d));
+    p.stderr.on("data", (d) => (err += d));
+    p.on("error", reject);
+    p.on("close", (c) => c === 0 ? resolve(out)
+      : reject(new Error(`claude exited ${c}: ${(err || out).slice(-300)}`)));
+    p.stdin.end(task);
+  });
+}
+
+export async function main(argv) {
+  const a = parse(argv);
+  const alias = aliasOf(a.model);
+  const system = a.system ? fs.readFileSync(a.system, "utf8") : "";
+  const task = fs.readFileSync(a.task, "utf8");
+  const r = await withUsage({ job: a.job, step: a.step,
+    role: a.role ?? "arabic-seat" }, () => gatedCommand({
+    provider: "anthropic", model: a.model,
+    estimateUsd: ESTIMATE_USD[alias] }, async () => {
+    const j = JSON.parse(await claude(alias, system, task));
+    if (j.is_error) throw new Error(`claude failed: ${j.result}`);
+    const served = Object.keys(j.modelUsage ?? {});
+    if (!served.some((m) => m.startsWith(a.model.replace(/\[.*$/, "")))) {
+      throw new Error(`asked for ${a.model}, served by ${served.join()}`);
+    }
+    return { costUsd: j.total_cost_usd ?? 0, requestId: j.session_id,
+      units: { tokensIn: j.usage?.input_tokens
+        + (j.usage?.cache_creation_input_tokens ?? 0)
+        + (j.usage?.cache_read_input_tokens ?? 0),
+      tokensOut: j.usage?.output_tokens }, text: j.result };
+  }));
+  fs.writeFileSync(a.out, r.text);
+  console.log(`wrote ${a.out}; cost USD ${r.costUsd.toFixed(4)}`);
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  main(process.argv.slice(2)).catch((e) => {
+    console.error(e.message);
+    process.exit(1);
+  });
+}

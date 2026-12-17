@@ -59,6 +59,9 @@ export default async function JobPage({ params, searchParams }: {
         className="mt-3 text-sm">
         <p className="font-medium">{t("connect.title",
           { provider: v.next.provider })}</p>
+        {v.next.guide.ready && v.next.guide.holding
+          ? <p data-testid="guide-holding" lang="ar" dir="rtl">
+            {v.next.guide.holding}</p> : null}
         {v.next.guide.ready ? <ol data-testid="guide" dir="auto"
           className="mt-1 list-decimal ps-5">{v.next.guide.steps.map((x) =>
             <li key={x.n}>{x.text}<span data-testid="picture-slot"

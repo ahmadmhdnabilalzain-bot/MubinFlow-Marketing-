@@ -1,0 +1,194 @@
+## fault: a guide is served in Arabic with no passing record
+  file: packages/domain-connect/src/guide.ts
+  broken: tests fail
+          Tests  7 failed | 6 passed (13)
+    ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+     FAIL  tests/arabic-gate.test.ts > a guide in Arabic needs a passing record > serves English and no Arabic step when the guide has no record
+     FAIL  tests/arabic-gate.test.ts > a guide in Arabic needs a passing record > serves English with no Arabic at all when no record passes
+  restored: tests pass
+          Tests  13 passed (13)
+
+## fault: the plain sentences are served in Arabic with no record
+  file: packages/domain-connect/src/plain.ts
+  broken: tests fail
+          Tests  2 failed | 11 passed (13)
+    ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+     FAIL  tests/arabic-gate.test.ts > the plain sentences in Arabic need a passing record > serves English after the holding line without its record
+     FAIL  tests/arabic-gate.test.ts > the plain sentences in Arabic need a passing record > serves English only when even the shared texts have no record
+  restored: tests pass
+          Tests  13 passed (13)
+
+## fault: the holding line is served though its own record does not pass
+  file: packages/domain-connect/src/plain.ts
+  broken: tests fail
+          Tests  1 failed | 12 passed (13)
+    ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+     FAIL  tests/arabic-gate.test.ts > the plain sentences in Arabic need a passing record > serves English only when even the shared texts have no record
+  restored: tests pass
+          Tests  13 passed (13)
+
+## fault: a record is accepted for a text other than the one reviewed
+  file: packages/arabic-gate/src/record.ts
+  broken: tests fail
+          Tests  1 failed | 11 passed (12)
+    ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+     FAIL  tests/record.test.ts > a record passes only for its own text > does not pass for a text edited after the review
+  restored: tests pass
+          Tests  12 passed (12)
+
+## fault: a record is accepted without the second reviewer
+  file: packages/arabic-gate/src/record.ts
+  broken: tests fail
+          Tests  1 failed | 11 passed (12)
+    ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+     FAIL  tests/record.test.ts > a record passes only for its own text > does not pass without the second reviewer
+  restored: tests pass
+          Tests  12 passed (12)
+
+## fault: both reviews may be of one model
+  file: packages/arabic-gate/src/record.ts
+  broken: tests fail
+          Tests  1 failed | 11 passed (12)
+    ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+     FAIL  tests/record.test.ts > a record passes only for its own text > does not pass when both reviews are of one model
+  restored: tests pass
+          Tests  12 passed (12)
+
+## fault: a held record passes
+  file: packages/arabic-gate/src/record.ts
+  broken: tests fail
+          Tests  1 failed | 11 passed (12)
+    ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+     FAIL  tests/record.test.ts > a record passes only for its own text > does not pass a held record
+  restored: tests pass
+          Tests  12 passed (12)
+
+## fault: a finding no reviewer cleared is left open
+  file: packages/arabic-gate/src/record.ts
+  broken: tests fail
+          Tests  1 failed | 11 passed (12)
+    ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+     FAIL  tests/record.test.ts > a record passes only for its own text > does not pass with a finding no reviewer cleared
+  restored: tests pass
+          Tests  12 passed (12)
+
+## fault: the text hash leaves out the English source
+  file: packages/arabic-gate/src/record.ts
+  broken: tests fail
+          Tests  2 failed | 10 passed (12)
+    ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+     FAIL  tests/record.test.ts > a record passes only for its own text > does not pass when the English source changed
+     FAIL  tests/record.test.ts > a record passes only for its own text > hashes the lines, their order and their English
+  restored: tests pass
+          Tests  12 passed (12)
+
+## fault: a failing second review does not block
+  file: packages/arabic-gate/src/approve.ts
+  broken: tests fail
+          Tests  1 failed | 15 passed (16)
+    ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+     FAIL  tests/approve.test.ts > marketingArabicApproved > blocks when the second check on the stronger model fails
+  restored: tests pass
+          Tests  16 passed (16)
+
+## fault: faults are not sent back to the writer
+  file: packages/arabic-gate/src/approve.ts
+  broken: tests fail
+          Tests  4 failed | 12 passed (16)
+    ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+     FAIL  tests/approve.test.ts > marketingArabicApproved > sends a fault list back to the writer and approves the rewrite
+     FAIL  tests/approve.test.ts > marketingArabicApproved > holds the text after two rewrites that still fail
+  restored: tests pass
+          Tests  16 passed (16)
+
+## fault: more than two rewrites are allowed
+  file: packages/arabic-gate/src/approve.ts
+  broken: tests fail
+          Tests  1 failed | 15 passed (16)
+    ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+     FAIL  tests/approve.test.ts > marketingArabicApproved > holds the text after two rewrites that still fail
+  restored: tests pass
+          Tests  16 passed (16)
+
+## fault: a checker that could not run counts as clean
+  file: packages/arabic-gate/src/approve.ts
+  broken: tests fail
+          Tests  1 failed | 15 passed (16)
+    ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+     FAIL  tests/approve.test.ts > marketingArabicApproved > holds when a required checker could not run
+  restored: tests pass
+          Tests  16 passed (16)
+
+## fault: a seat that is down is passed over
+  file: packages/arabic-gate/src/approve.ts
+  broken: tests fail
+          Tests  1 failed | 15 passed (16)
+    ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+     FAIL  tests/approve.test.ts > what the gate does with a checker's finding and a seat > holds the text, and does not pass it, when a seat is down
+  restored: tests pass
+          Tests  16 passed (16)
+
+## fault: an unreadable answer is taken for a pass
+  file: packages/arabic-gate/src/protocol.ts
+  broken: tests fail
+          Tests  1 failed | 17 passed (18)
+    ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+     FAIL  tests/protocol.test.ts > the seat's answer > is nothing when there is no verdict line
+  restored: tests pass
+          Tests  18 passed (18)
+
+## fault: a writer may change a line no fault named
+  file: packages/arabic-gate/src/protocol.ts
+  broken: tests fail
+          Tests  1 failed | 17 passed (18)
+    ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+     FAIL  tests/protocol.test.ts > the seat's answer > lets a writer change only the lines named, one line each
+  restored: tests pass
+          Tests  18 passed (18)
+
+## fault: a Latin comma in Arabic text is not found
+  file: packages/arabic-gate/src/rules.ts
+  broken: tests fail
+          Tests  1 failed | 17 passed (18)
+    ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+     FAIL  tests/protocol.test.ts > the house rules > finds Latin punctuation and straight quotes round Arabic
+  restored: tests pass
+          Tests  18 passed (18)
+
+## fault: a tool that cannot be reached is taken for clean
+  file: packages/arabic-gate/src/tool-languagetool.ts
+  broken: tests fail
+          Tests  1 failed | 4 passed (5)
+    ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+     FAIL  tests/tools.test.ts > the LanguageTool reader > is not clean when the server is down or answers an error
+  restored: tests pass
+          Tests  5 passed (5)
+
+## fault: the Arabic second check is named as a Gemini model in runtime.json
+  file: org/runtime.json
+  broken: tests fail
+    
+  restored: tests pass
+    
+
+## fault: Arabic code reaches the Gemini relay
+  file: packages/arabic-gate/src/seats-live.ts
+  broken: tests fail
+    
+  restored: tests pass
+    
+
+## fault: the second seat is fixed in code, not read from runtime.json
+  file: packages/arabic-gate/src/seats-live.ts
+  broken: tests fail
+    
+  restored: tests pass
+    
+
+## fault: a command call is run past the job cap
+  file: tools/lib/usage.mjs
+  broken: tests fail
+    
+  restored: tests pass
+    
+

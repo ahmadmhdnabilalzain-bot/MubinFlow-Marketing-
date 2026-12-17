@@ -1,0 +1,79 @@
+{
+ "version": 1,
+ "subject": "messages:ar:signup.hosted",
+ "textHash": [
+  "7d34bfc749eeaab5b99732b4e19587926c3d5c1e2ec898bf7267",
+  "751b94732dcb"
+ ],
+ "lines": [
+  {
+   "id": "signup.hosted.title",
+   "ar": "صفحة الدفع",
+   "en": "Payment page"
+  },
+  {
+   "id": "signup.hosted.lead",
+   "ar": "مزوّد تجريبي: لا تُؤخذ بطاقة هنا.",
+   "en": "Scripted provider: no card is taken here."
+  },
+  {
+   "id": "signup.hosted.amount",
+   "ar": "المبلغ",
+   "en": "Amount"
+  },
+  {
+   "id": "signup.hosted.pay",
+   "ar": "ادفع",
+   "en": "Pay"
+  },
+  {
+   "id": "signup.hosted.fail",
+   "ar": "إفشال الدفع",
+   "en": "Fail the payment"
+  }
+ ],
+ "date": "2026-12-17T03:05:53.480Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "7d34bfc749eeaab5b99732b4e19587926c3d5c1e2ec898bf7267",
+    "751b94732dcb"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-17T03:05:47.530Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-17T03:05:53.480Z"
+    }
+   ]
+  }
+ ]
+}

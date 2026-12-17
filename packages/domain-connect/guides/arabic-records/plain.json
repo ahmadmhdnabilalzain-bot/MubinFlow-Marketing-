@@ -1,0 +1,122 @@
+{
+ "version": 1,
+ "subject": "plain",
+ "textHash": [
+  "791a233ed09b75724bea46fc57f5eeeb7b31b313c394a82c919d",
+  "4a8d0a5789c8"
+ ],
+ "lines": [
+  {
+   "id": "plain.pass",
+   "ar": [
+    "كل شيء سليم: {domain} يشير إلى خادمنا والموقع يعمل ",
+    "عبر HTTPS."
+   ],
+   "en": [
+    "Everything is right: {domain} points at our host ",
+    "and the site answers over HTTPS."
+   ]
+  },
+  {
+   "id": "plain.unread",
+   "ar": [
+    "تعذّرت قراءة سجلات DNS لنطاقك الآن. يُرجى المحاولة ",
+    "بعد دقائق."
+   ],
+   "en": [
+    "We could not read your domain's DNS just now. ",
+    "Please try again in a few minutes."
+   ]
+  },
+  {
+   "id": "plain.none",
+   "ar": [
+    "لا يوجد سجل {type} للنطاق {domain} بعد. أضف السجل ",
+    "من الدليل ثم احفظه."
+   ],
+   "en": [
+    "{domain} has no {type} record yet. Add the record ",
+    "from the guide and save it."
+   ]
+  },
+  {
+   "id": "plain.wrong",
+   "ar": [
+    "سجل {type} للنطاق {domain} ما زال يشير إلى {found}، ",
+    "والمطلوب أن يشير إلى {want}. افتح هذا السجل وغيّر ",
+    "القيمة ثم احفظ."
+   ],
+   "en": [
+    "The {type} record for {domain} still points to ",
+    "{found}. It must point to {want}. Open that record, ",
+    "change the value, and save."
+   ]
+  },
+  {
+   "id": "plain.wait",
+   "ar": [
+    "قد تستغرق التغييرات عدة ساعات لتصل إلى الجميع: ",
+    "يُرجى الانتظار ثم إخبارنا مجددًا."
+   ],
+   "en": [
+    "Changes can take a few hours to reach everyone: ",
+    "please wait and tell us again."
+   ]
+  },
+  {
+   "id": "plain.site",
+   "ar": [
+    "السجلات صحيحة، لكن https://{domain} لا يعمل بعد. ",
+    "سنفحص مرة أخرى قريبًا."
+   ],
+   "en": [
+    "The records are right, but https://{domain} does ",
+    "not answer yet. We will look again shortly."
+   ]
+  }
+ ],
+ "date": "2026-12-17T02:44:07.371Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "791a233ed09b75724bea46fc57f5eeeb7b31b313c394a82c919d",
+    "4a8d0a5789c8"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-17T02:44:00.767Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-17T02:44:07.371Z"
+    }
+   ]
+  }
+ ]
+}

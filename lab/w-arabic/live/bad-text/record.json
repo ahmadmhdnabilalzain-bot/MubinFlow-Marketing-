@@ -1,0 +1,201 @@
+{
+ "version": 1,
+ "subject": "bad-text",
+ "textHash": [
+  "b8c05431dd761b41d29550e56820f6c5aa82e31c6828f3f51daf",
+  "d4015b89833e"
+ ],
+ "lines": [
+  {
+   "id": "x1",
+   "ar": "أضف السجل ثم احفظ التغيير.",
+   "en": "Add the record, then save the change."
+  },
+  {
+   "id": "x2",
+   "ar": "ماذا تريد أن تفعل الآن؟ اختر {domain}.",
+   "en": "What do you want to do now? Select {domain}."
+  },
+  {
+   "id": "x3",
+   "ar": "هذه الخطوة سهلة وتستغرق 48 ساعة.",
+   "en": "This step is easy and takes 48 hours."
+  }
+ ],
+ "date": "2026-12-17T01:07:13.631Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "d6b7a1143cfd1289452e428b3c0098be0a2ce6819d7c758d2b1e",
+    "fe54a9d4a435"
+   ],
+   "engineFaults": [
+    {
+     "source": "engine",
+     "line": "x2",
+     "excerpt": ",",
+     "message": "Latin comma in Arabic text",
+     "fix": "،",
+     "ref": "F1"
+    },
+    {
+     "source": "engine",
+     "line": "x2",
+     "excerpt": "شو",
+     "message": "a spoken-Arabic word, not Modern Standard Arabic",
+     "ref": "F2"
+    },
+    {
+     "source": "engine",
+     "line": "x2",
+     "excerpt": "تبي",
+     "message": "a spoken-Arabic word, not Modern Standard Arabic",
+     "ref": "F3"
+    },
+    {
+     "source": "engine",
+     "line": "x2",
+     "excerpt": "تسوي",
+     "message": "a spoken-Arabic word, not Modern Standard Arabic",
+     "ref": "F4"
+    }
+   ],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "x3",
+       "excerpt": "هذا الخطوة",
+       "message": [
+        "gender_0001_hadha: الكلمة \"الخطوة\"  مؤنثة، ربما ",
+        "عليك وضع اسم اشارة مؤنث: \"هذه الخطوة\"\n      "
+       ],
+       "fix": "هذه الخطوة",
+       "ref": "F5"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "x2",
+       "excerpt": "تبي",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F6"
+      },
+      {
+       "source": "camel",
+       "line": "x3",
+       "excerpt": "هذا الخطوة",
+       "message": "agreement: gender does not agree",
+       "ref": "F7"
+      }
+     ]
+    }
+   ],
+   "reviews": [],
+   "rewrittenBy": {
+    "seat": "writer",
+    "family": "claude",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "n": 1,
+   "textHash": [
+    "399076a79aacb6152cc36c95b7786ad59ced175889890a1cd137",
+    "b63747b73fb4"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "family": "claude",
+     "model": "claude-sonnet-5-5",
+     "verdict": "faults",
+     "faults": [
+      {
+       "line": "x1",
+       "fault": [
+        "«اضف» is missing the hamza on the imperative of ",
+        "«أضاف» (a four-letter verb, so the imperative takes ",
+        "the hamza of qat')."
+       ],
+       "fix": "أضف السجل ثم احفظ التغيير."
+      }
+     ],
+     "clears": [],
+     "at": "2026-12-17T01:06:57.951Z"
+    }
+   ],
+   "rewrittenBy": {
+    "seat": "writer",
+    "family": "claude",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "n": 2,
+   "textHash": [
+    "b8c05431dd761b41d29550e56820f6c5aa82e31c6828f3f51daf",
+    "d4015b89833e"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "family": "claude",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-17T01:07:07.510Z"
+    },
+    {
+     "role": "second",
+     "seat": "second-reviewer",
+     "family": "gemini",
+     "model": "gemini-4-carbon",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-17T01:07:13.631Z"
+    }
+   ]
+  }
+ ]
+}

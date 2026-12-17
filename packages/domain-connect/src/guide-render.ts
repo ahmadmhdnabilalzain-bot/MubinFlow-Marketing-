@@ -2,6 +2,7 @@
 // browser). Values are escaped; Arabic is right to left. Each step has a
 // picture slot naming the screen it shows and the provider's own help
 // page, linked and not copied.
+import { HOLDING_LINES, RENDER_LABELS } from "./guide-arabic";
 import type { Guide, GuideRecord, GuideStep, Lang } from "./guide-types";
 
 export type RenderedStep = {
@@ -39,27 +40,25 @@ const CSS = "body{font:16px/1.6 system-ui,sans-serif;max-width:46rem;"
   + ".slot{border:2px dashed #888;padding:1rem;margin:.5rem 0;color:#555}"
   + "@media print{li{break-inside:avoid}}";
 
-const TITLE: Record<Lang, string> = {
-  en: "Connect your domain: set-up guide",
-  ar: "ربط النطاق: دليل الإعداد" };
-const SLOT: Record<Lang, string> = { en: "Picture of this screen goes here",
-  ar: "مكان صورة هذه الشاشة" };
-const HELP: Record<Lang, string> = { en: "The provider's own help page",
-  ar: "صفحة المساعدة لدى المزوّد" };
-
+/** `holding` adds the Arabic line that says the Arabic guide is being
+ * prepared, above an English guide. */
 export function renderGuide(
   g: Guide, domain: string, rs: readonly GuideRecord[], lang: Lang,
+  holding = false,
 ) {
   const steps = expandSteps(g, domain, rs, lang);
+  const L = RENDER_LABELS;
   const li = steps.map((s) => `<li><p>${esc(s.text)}</p>`
     + `<figure class="slot" data-screen="${esc(s.screen)}">`
-    + `${SLOT[lang]}<br><a href="${esc(s.source)}">${HELP[lang]}</a>`
+    + `${L.slot[lang]}<br><a href="${esc(s.source)}">${L.help[lang]}</a>`
     + "</figure></li>").join("\n");
   const dir = lang === "ar" ? "rtl" : "ltr";
+  const note = holding
+    ? `<p lang="ar" dir="rtl">${HOLDING_LINES.guide.ar}</p>` : "";
   const html = `<!doctype html>\n<html lang="${lang}" dir="${dir}">`
-    + `<head><meta charset="utf-8"><title>${TITLE[lang]}</title>`
+    + `<head><meta charset="utf-8"><title>${L.title[lang]}</title>`
     + `<style>${CSS}</style></head><body>`
-    + `<h1>${TITLE[lang]}: ${esc(domain)}</h1>`
+    + `<h1>${L.title[lang]}: ${esc(domain)}</h1>${note}`
     + `<p>${esc(g.provider[lang])}</p><ol>\n${li}\n</ol></body></html>\n`;
   return { html, steps, screens: [...new Set(steps.map((s) => s.screen))] };
 }

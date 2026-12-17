@@ -4,6 +4,9 @@ import {
   marketingSetupGuide, MARKETING_GUIDES,
 } from "../src/guide";
 import { LANGS, type GuideRecord } from "../src/guide-types";
+import { passingRecords } from "./arabic-kit";
+
+const arabicRecords = await passingRecords();
 
 const RECS: GuideRecord[] = [
   { type: "A", name: "@", value: "192.0.2.10", ttl: 14400 },
@@ -16,10 +19,11 @@ describe("a guide per provider", () => {
     + "every step has a screen slot and a source", (id) => {
     for (const lang of LANGS) {
       const r = marketingSetupGuide(id, D, RECS, lang,
-        { nameServers: MARKETING_GUIDES.find((g) => g.id === id)
-          ?.nameServers ?? [] });
+        { arabicRecords, nameServers: MARKETING_GUIDES
+          .find((g) => g.id === id)?.nameServers ?? [] });
       expect(r.ok).toBe(true);
       if (!r.ok) continue;
+      expect(r.lang).toBe(lang);
       expect(r.steps.length).toBeGreaterThan(2);
       for (const s of r.steps) {
         expect(s.text.trim().length).toBeGreaterThan(5);
@@ -34,14 +38,14 @@ describe("a guide per provider", () => {
   });
   it("no step is left with an unfilled placeholder", () => {
     for (const g of MARKETING_GUIDES) for (const lang of LANGS) {
-      const r = marketingSetupGuide(g.id, D, RECS, lang);
+      const r = marketingSetupGuide(g.id, D, RECS, lang, { arabicRecords });
       expect(r.ok ? r.html : "")
         .not.toMatch(/\{(domain|type|name|value|ttl)\}/);
     }
   });
   it("every record has a step carrying its exact values", () => {
     for (const g of MARKETING_GUIDES) for (const lang of LANGS) {
-      const r = marketingSetupGuide(g.id, D, RECS, lang);
+      const r = marketingSetupGuide(g.id, D, RECS, lang, { arabicRecords });
       if (!r.ok) throw new Error(r.refusal);
       for (const rec of RECS) {
         expect(r.steps.some((s) => s.text.includes(rec.value)

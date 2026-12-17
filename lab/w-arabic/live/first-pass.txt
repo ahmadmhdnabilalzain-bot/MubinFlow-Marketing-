@@ -1,0 +1,24 @@
+plain: HELD, 3 round(s), 4 line(s) changed by the writer; record lab/w-arabic/live/records/plain.json
+  plain.pass
+    was: كل شيء سليم: {domain} يشير إلى خادمنا والموقع يعمل عبر HTTPS.
+    now: كل شيء سليم: {domain} يشير إلى الخادم الخاص بنا، والموقع يستجيب عبر HTTPS.
+  plain.none
+    was: لا يوجد سجل {type} للنطاق {domain} بعد. أضف السجل من الدليل ثم احفظه.
+    now: لا يوجد سجل {type} للنطاق {domain} حتى الآن. أضف السجل كما في الدليل، ثم احفظ التغيير.
+  plain.wrong
+    was: سجل {type} للنطاق {domain} ما زال يشير إلى {found}، والمطلوب أن يشير إلى {want}. افتح هذا السجل وغيّر القيمة ثم احفظ.
+    now: ما زال سجل {type} الخاص بالنطاق {domain} يشير إلى {found}، بينما يجب أن يشير إلى {want}. افتح هذا السجل، ثم غيِّر القيمة، ثم احفظ التغيير.
+  plain.site
+    was: السجلات صحيحة، لكن https://{domain} لا يعمل بعد. سنفحص مرة أخرى قريبًا.
+    now: السجلات صحيحة، لكن الموقع https://{domain} لا يستجيب بعد. سنفحصه مرة أخرى قريبًا. I left plain.none and plain.wrong unchanged. Both read correctly against the English, with the placeholders intact, and the protected-term flags there look like leftovers from the rewrite described in the stray English note. The English note was the only source of the Latin commas and the "not" flags in plain.site, so removing it clears those.
+  held: 6 fault(s) stand after 2 rewrites
+cloudflare: HELD, 1 round(s), 0 line(s) changed by the writer; record lab/w-arabic/live/records/cloudflare.json
+  held: the editor answered in no readable form
+godaddy: HELD, 1 round(s), 0 line(s) changed by the writer; record lab/w-arabic/live/records/godaddy.json
+  held: the editor answered in no readable form
+tasjeel: HELD, 2 round(s), 0 line(s) changed by the writer; record lab/w-arabic/live/records/tasjeel.json
+  held: the editor answered in no readable form
+tasjeel-cpanel: HELD, 1 round(s), 0 line(s) changed by the writer; record lab/w-arabic/live/records/tasjeel-cpanel.json
+  held: the editor answered in no readable form
+aeserver: HELD, 1 round(s), 0 line(s) changed by the writer; record lab/w-arabic/live/records/aeserver.json
+  held: the editor answered in no readable form

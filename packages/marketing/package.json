@@ -16,6 +16,7 @@
     "@payroll/contract": "workspace:*",
     "@payroll/engine": "workspace:*",
     "@payroll/marketing-arabic-check": "workspace:*",
+    "@payroll/marketing-arabic-gate": "workspace:*",
     "@payroll/marketing-delivery-profiles": "workspace:*",
     "@payroll/marketing-reader-panel": "workspace:*",
     "@payroll/marketing-runner": "workspace:*",

@@ -1,0 +1,62 @@
+// The live seats (LEDGER 4me, 4mn). Every seat is one call of Claude
+// by tools/claude-seat.mjs, which goes through the metered gateway
+// (tools/lib/usage.mjs) under an internal job: the writer and the
+// Arabic editor on Sonnet, the second check on Opus. The models come
+// from org/runtime.json, never from a name in this code. No other
+// vendor is called for Arabic.
+import { spawn } from "node:child_process";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import type { MarketingSeat } from "./approve";
+
+export type SeatCall = { seat: string; model: string };
+export type SeatOptions = { repo: string; role: string; step: string;
+  jobsRoot: string; job: string;
+  onCall?: (c: SeatCall) => void };
+
+/** The models of the two review seats, from org/runtime.json: the
+ * arabic-editor's own row and `seats.arabic-second`. */
+export function marketingRuntimeSeats(runtime: { models: Record<string,
+  string>; seats?: Record<string, string> }):
+  { editor: string; second: string } {
+  const editor = runtime.models["arabic-editor"];
+  const second = runtime.seats?.["arabic-second"];
+  if (!editor) throw new Error("org/runtime.json has no arabic-editor row");
+  if (!second) throw new Error("org/runtime.json has no arabic-second "
+    + "seat");
+  if (editor === second) throw new Error("the second check must be on a "
+    + "different model from the editor");
+  return { editor, second };
+}
+
+function run(args: string[], env: NodeJS.ProcessEnv, cwd: string):
+Promise<void> {
+  return new Promise((resolve, reject) => {
+    const p = spawn("node", args, { cwd, env, stdio: ["ignore", "pipe",
+      "pipe"] });
+    let out = "";
+    p.stdout.on("data", (d) => (out += d));
+    p.stderr.on("data", (d) => (out += d));
+    p.on("error", reject);
+    p.on("close", (c) => c === 0 ? resolve()
+      : reject(new Error(`seat exited ${c}: ${out.slice(-400)}`)));
+  });
+}
+
+/** A seat of Claude on `model` (from org/runtime.json), metered. */
+export function marketingClaudeSeat(name: string, o: SeatOptions,
+  model: string): MarketingSeat {
+  let n = 0;
+  return { seat: name, model, ask: async (task) => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "arabic-seat-"));
+    const [t, out] = [path.join(dir, "task.md"), path.join(dir, "out.md")];
+    fs.writeFileSync(t, task);
+    await run(["tools/claude-seat.mjs", "--model", model, "--system",
+      path.join(o.repo, "skills", o.role, "SKILL.md"), "--task", t, "--out",
+      out, "--job", o.job, "--step", `${o.step}-${++n}`, "--role", o.role],
+    { ...process.env, MF_JOBS_ROOT: o.jobsRoot }, o.repo);
+    o.onCall?.({ seat: name, model });
+    return fs.readFileSync(out, "utf8");
+  } };
+}

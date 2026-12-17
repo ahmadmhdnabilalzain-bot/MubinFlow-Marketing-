@@ -271,3 +271,29 @@ export async function gatedHttp(r) {
   return { status: res.status, headers,
     body: new Uint8Array(await res.arrayBuffer()) };
 }
+
+/** A paid call that is not an HTTP request of ours (the Claude command
+ * line, which holds the credential itself): the same gateway as
+ * `gatedFetch`. `spec` is { provider, model, estimateUsd }; `run` makes
+ * the call and returns { costUsd, units?, requestId? }. The cap is
+ * checked on the estimate before `run`; the line is added whether the
+ * call worked or not, a failed one at cost "unknown". */
+export async function gatedCommand(spec, run) {
+  const c = context();
+  const dir = folder(c);
+  const e = { model: spec.model, units: {}, rows: [], basis: "estimate",
+    micros: Math.round(spec.estimateUsd * 1e6) };
+  const r = { provider: spec.provider };
+  checkCap(c, dir, e, r.provider);
+  if (c.order) writeOrderId(dir, c.order);
+  const order = readOrderId(dir);
+  let a;
+  try { a = await run(); } catch (err) {
+    append(dir, toLine(c, r, e, { ...failed(err), order }));
+    throw err;
+  }
+  append(dir, toLine(c, r, e, { micros: Math.round(a.costUsd * 1e6),
+    units: a.units, requestId: a.requestId, basis: "reported", order,
+    outcome: "ok", status: 200 }));
+  return a;
+}

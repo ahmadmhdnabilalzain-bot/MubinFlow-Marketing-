@@ -1,5 +1,8 @@
 {
   "note": "Opus: MD, prompt writers (4hg), client agents (4lf).",
+  "seats": {
+    "arabic-second": "claude-opus-5-5"
+  },
   "models": {
     "managing-director": "claude-opus-5-5",
     "account-manager": "claude-opus-5-5",
