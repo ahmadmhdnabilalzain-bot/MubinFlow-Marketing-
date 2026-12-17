@@ -9,7 +9,7 @@
 // islands so Arabic pages read them in order.
 import { type Identity, lockupSvg }
   from "@payroll/marketing-brand-kit";
-import { coverArt, cutOf, cutSvg } from "./card-art";
+import { bandSvg, coverArt, cutOf, cutSvg } from "./card-art";
 import { cardCss } from "./card-style";
 import { drawn } from "./card-type";
 import { ICONS } from "./card-icons";
@@ -48,16 +48,17 @@ function header(id: Identity, v: View, p: View["people"][number],
   layout: Layout): string {
   const logo = `<div class="logo">${lockupSvg(id, lockupFor(id, v.lang),
     "colour")}</div>`;
-  const cut = cutSvg(cutOf(id));
-  if (layout === "portrait" && p.photo) {
-    return `<header class="hero"><div class="band">${coverArt(id)}${logo}` +
-      `</div>${cutSvg(cutOf(id), "bandcut")}<img class="big" src=` +
-      `"${p.photo}" alt="${esc(p.name)}" width="430" height="440">` +
-      `${cut}</header>`;
+  const rtl = v.dir === "rtl", big = p.photoLarge ?? p.photo;
+  if (layout === "portrait" && big) {
+    return `<header class="hero"><div class="bandw">${bandSvg(id, rtl)}` +
+      `${logo}</div><div class="bigw"><img class="big" src="${big}" ` +
+      `alt="${esc(p.name)}" width="780" height="936"></div>` +
+      `${cutSvg(cutOf(id), "cut big-cut")}</header>`;
   }
   const cover = v.cover ? `<img src="${v.cover}" alt="" width="430" ` +
-    `height="232"><div class="tint"></div>` : coverArt(id);
-  return `<header class="cover">${cover}${cut}${logo}</header>`;
+    `height="232"><div class="tint"></div>` : coverArt(id, rtl);
+  return `<header class="cover">${cover}${cutSvg(cutOf(id))}${logo}` +
+    `</header>`;
 }
 
 export function cardPage(id: Identity, v: View, en: View,
@@ -71,7 +72,7 @@ export function cardPage(id: Identity, v: View, en: View,
   const face = rtl ? FACE_AR : FACE_LATIN;
   const start = ["contracting", "trade", "professional-services"]
     .includes(v.sector);
-  const top = lay === "portrait" && p.photo;
+  const top = lay === "portrait" && !!(p.photoLarge ?? p.photo);
   return `<!doctype html>\n<html lang="${L}" dir="${v.dir}">\n<head>` +
     `<meta charset="utf-8"><meta name="viewport" content=` +
     `"width=device-width,initial-scale=1"><meta name="color-scheme" ` +

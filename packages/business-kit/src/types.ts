@@ -20,6 +20,9 @@ const person = z.object({
   /** Optional portrait for the digital card, as a small data URI. */
   photo: z.string().max(80_000).regex(
     /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/).optional(),
+  /** A large 3:4 portrait for the portrait-led page (2x of 390 wide). */
+  photoLarge: z.string().max(160_000).regex(
+    /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/).optional(),
   status,
 }).strict();
 

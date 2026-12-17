@@ -1,0 +1,28 @@
+== PLANT band art wrapped in a second, smaller clip (device cut flat inside the band)
+FAIL  tests/card-band.test.ts > brand band: the device runs to the band's own edge > cafe ar: one clip, the band's outline, nothing else
+FAIL  tests/card-band.test.ts > brand band: the device runs to the band's own edge > cafe en: one clip, the band's outline, nothing else
+FAIL  tests/card-band.test.ts > brand band: the device runs to the band's own edge > clinic ar: one clip, the band's outline, nothing else
+FAIL  tests/card-band.test.ts > brand band: the device runs to the band's own edge > clinic en: one clip, the band's outline, nothing else
+== PLANT band art in a nested svg box that ends above the band edge
+FAIL  tests/card-band.test.ts > brand band: the device runs to the band's own edge > cafe ar: one clip, the band's outline, nothing else
+FAIL  tests/card-band.test.ts > brand band: the device runs to the band's own edge > cafe en: one clip, the band's outline, nothing else
+FAIL  tests/card-band.test.ts > brand band: the device runs to the band's own edge > clinic ar: one clip, the band's outline, nothing else
+FAIL  tests/card-band.test.ts > brand band: the device runs to the band's own edge > clinic en: one clip, the band's outline, nothing else
+== PLANT step cut with a tiny riser: first try did not change the path (it passed); redone at the end of this file
+== PLANT large portrait served at 1x (small image as photoLarge)
+FAIL  tests/card-band.test.ts > the large portrait is sharp and light > is served at 2x of its display size and under 100 KB
+Tests  1 failed | 70 passed (71)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+== PLANT tabular figures on the whole body again (spaced hyphens)
+FAIL  tests/card-band.test.ts > hyphens keep their natural width > sets tabular figures on numbers only, not on running text
+Tests  1 failed | 70 passed (71)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+== PLANT hero mark no longer crosses the band's flat edge
+FAIL  tests/card-band.test.ts > brand band: the device runs to the band's own edge > cafe ar: one clip, the band's outline, nothing else
+FAIL  tests/card-band.test.ts > brand band: the device runs to the band's own edge > cafe en: one clip, the band's outline, nothing else
+FAIL  tests/card-band.test.ts > brand band: the device runs to the band's own edge > clinic ar: one clip, the band's outline, nothing else
+FAIL  tests/card-band.test.ts > brand band: the device runs to the band's own edge > clinic en: one clip, the band's outline, nothing else
+== PLANT step cut with a tiny riser (a glitch-like notch) [redone: first try did not change the path]
+FAIL  tests/card-band.test.ts > the cut is a clear, deliberate shape > has a step riser of at least 18 px wherever it is used
+Tests  1 failed | 70 passed (71)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯

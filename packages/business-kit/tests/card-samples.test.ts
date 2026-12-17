@@ -42,10 +42,11 @@ describe("two layouts, chosen per client", () => {
   });
   it("draws a large portrait under a brand band, logo in the band", () => {
     const h = cardPage(cid, v, v, undefined, 0, "portrait");
-    expect(h).toContain('<header class="hero"><div class="band">');
+    expect(h).toContain('<header class="hero"><div class="bandw">');
     expect(h).toMatch(
-      /<div class="band"><svg class="art"[\s\S]*?<div class="logo">/);
+      /<div class="bandw"><svg class="band-art"[\s\S]*?<div class="logo">/);
     expect(h).toContain('<img class="big" src="data:image/jpeg');
+    expect(h).toContain(clinicShot.people[0]!.photoLarge);
     expect(h).not.toContain('class="ph"');
     expect(h).toContain('class="cen pl"');
     expect(ok(h)).toBe(true);
@@ -72,7 +73,7 @@ describe("two layouts, chosen per client", () => {
 });
 
 function sheetNoPhoto() {
-  const { photo: _gone, ...rest } = clinicShot.people[0]!;
+  const { photo: _a, photoLarge: _b, ...rest } = clinicShot.people[0]!;
   return { ...clinicShot, people: [rest] };
 }
 
@@ -91,11 +92,16 @@ describe("type: regular for reading, bold for the name", () => {
 });
 
 describe("rtl: the cut under the cover is mirrored", () => {
-  it("flips the cut and the band cut on Arabic pages", () => {
+  it("flips the cut and the band edge on Arabic pages", () => {
     const v = viewOf(contractingShot, "ar"), e = viewOf(contractingShot, "en");
     const h = cardPage(identity, v, e, v, 0);
     expect(h).toContain("[dir=rtl] .cut{transform:scaleX(-1)}");
-    expect(h).toContain("[dir=rtl] .bandcut{transform:scale(-1,-1)}");
+    const p = cardPage(clinicIdentity, viewOf(clinicShot, "ar"),
+      viewOf(clinicShot, "en"), viewOf(clinicShot, "ar"), 0, "portrait");
+    expect(p).toContain('transform="translate(430 168) scale(-4.3 -1.2)"');
+    expect(cardPage(clinicIdentity, viewOf(clinicShot, "en"),
+      viewOf(clinicShot, "en"), undefined, 0, "portrait"))
+      .toContain('transform="translate(0 168) scale(4.3 -1.2)"');
   });
   it("renders mirrored in Chromium, and fills the frame to the bottom",
     async () => {

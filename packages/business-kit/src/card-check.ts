@@ -50,10 +50,12 @@ function designBad(name: string, html: string): string[] {
     .test(html)) bad.push(`${name}: no featured action`);
   if (!/<h1 class="dn" aria-label="[^"]+"><svg[^>]*><path fill=/
     .test(html)) bad.push(`${name}: name not set in the kit's face`);
-  if (!/<(svg class="art"|img (class="big" )?src=)/.test(html)) {
+  if (!/<(svg class="(band-)?art"|img (class="big" )?src=)/.test(html)) {
     bad.push(`${name}: no cover art or picture`);
   }
-  if (!/<svg class="cut"/.test(html)) bad.push(`${name}: no cover cut`);
+  if (!/<svg class="cut( big-cut)?"/.test(html)) {
+    bad.push(`${name}: no cover cut`);
+  }
   const person = (html.match(/class="ph( mono)?"/g) ?? []).length +
     (html.match(/<img class="big"/g) ?? []).length;
   if (person !== 1) bad.push(`${name}: not exactly one portrait, large ` +

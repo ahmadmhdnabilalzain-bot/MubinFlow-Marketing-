@@ -103,3 +103,19 @@ Our own pictures (`shots/`, `side-by-side/three-samples-*.png`) are kept.
   rival's whole phone screenshot (half size, in columns). vowels.ae
   gives only a loader page, so it has no full sheet.
 - Planted faults: `planted/planted-faults-round4.txt`.
+
+## Round 5
+
+- Brand band is one svg whose outline is the only clip: the device runs
+  to the band's real edge. A Chromium test checks one clip, no nested
+  box, the device crossing the old flat edge, in both directions.
+- The device is built from the client's mark: half-drop repeat, one large
+  mark bleeding off the inline-end edge, one ring and a small copy
+  orbiting it. No rotation, no scatter.
+- The cut is bigger and deliberate (step riser at least 18 px); the
+  portrait's own cut is 84 px high.
+- New 3:4, 2K, waist-up portraits of the same made-up people (reference
+  picture given), served at 780 x 1040 (2x of 390), about 55 KB each,
+  only on the portrait-led page (`photoLarge`).
+- Hyphens: tabular figures are set on numbers only, not on running text.
+- Planted faults: `planted/planted-faults-round5.txt`.

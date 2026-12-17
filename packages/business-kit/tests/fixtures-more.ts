@@ -181,6 +181,7 @@ const pic = (n: string): string => "data:image/jpeg;base64," +
 const withPictures = (s: object, c: string) => {
   const r = JSON.parse(JSON.stringify(s));
   r.people[0].photo = pic(`${c}-portrait`);
+  r.people[0].photoLarge = pic(`${c}-portrait-large`);
   r.cover = pic(`${c}-cover`);
   r.work = ["w1", "w2", "w3"].map((k) => pic(`${c}-${k}`));
   return r;
