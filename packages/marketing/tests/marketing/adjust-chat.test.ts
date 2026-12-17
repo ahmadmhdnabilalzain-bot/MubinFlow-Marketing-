@@ -14,6 +14,7 @@ import {
   MARKETING_BUILD_REVIEWER, type MarketingAdjustAgent,
   type MarketingAdjustAgentTurn, type MarketingJobEnv, type MarketingStore,
 } from "../../src/marketing";
+import { passFloor } from "./floor-kit";
 import { loadFixture } from "../../../contract/tests/marketing-fixture";
 
 const OP = "operator-own", C = "rimal-cafe";
@@ -197,6 +198,7 @@ describe("what the chat refuses", () => {
   });
   it("approved already: refused in the chat and in the form", async () => {
     const w = await world();
+    await passFloor(w.env, C, w.job, 40);
     const ap = await marketingFinalApproval(w.env, me, { client: C,
       jobNumber: w.job, version: 40, at: w.now(), approvedBy: { name:
         "Layla", role: "founder" }, proof: "chat" });
