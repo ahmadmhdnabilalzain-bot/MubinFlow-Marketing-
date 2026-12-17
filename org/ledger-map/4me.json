@@ -1,0 +1,25 @@
+[
+  {
+    "id": "4me",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "packages/arabic-gate/tests/approve.test.ts",
+      "packages/arabic-gate/tests/record.test.ts",
+      "packages/arabic-gate/tests/protocol.test.ts",
+      "packages/arabic-gate/tests/tools.test.ts",
+      "packages/arabic-gate/tests/vet-live.test.ts",
+      "packages/domain-connect/tests/arabic-gate.test.ts",
+      "packages/domain-connect/tests/arabic-records.test.ts",
+      "packages/marketing/tests/marketing/services/intake-chat-arabic.test.ts",
+      "tools/arabic-gate.test.mjs",
+      "tools/arabic-apply.test.mjs",
+      "lab/w-arabic/faults.txt",
+      "lab/w-arabic/vet/RESULTS.md",
+      "lab/w-arabic/live/pass-3.txt",
+      "lab/w-arabic/live/bad-text.txt",
+      "lab/w-arabic/setup.md"
+    ],
+    "fix": "None needed; the lead merges the map files"
+  }
+]

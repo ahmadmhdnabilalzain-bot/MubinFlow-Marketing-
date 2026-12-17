@@ -21,7 +21,9 @@ account"; Tasjeel.ae "Add or edit DNS records" and "Where to edit your DNS";
 AEserver "DNS Management Tool". Tasjeel.ae and AEserver are on the .ae
 registry's accredited-registrar list (tdra.gov.ae/en/aeda/accredited-
 registrars). The Arabic text of every guide is ours, written from the
-English steps; it needs a native review before it is relied on.
+English steps. It is served only with a passing review record (LEDGER
+4me): local checkers, the arabic-editor, then a reviewer of the other
+model family; the records are in `guides/arabic-records/`.
 
 No official help page was found for du or e& (Etisalat): their business
 pages are generic, robots-blocked or 404. Those two have no guide: the

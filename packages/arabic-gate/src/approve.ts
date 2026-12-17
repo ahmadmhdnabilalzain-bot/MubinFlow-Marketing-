@@ -127,9 +127,14 @@ async function evaluate(n: number, all: readonly MarketingArabicLine[],
     !runs.some((r) => r.tool === t && r.ran));
   if (down.length > 0) return { round, faults: [],
     unreadable: `the ${down.join(" and ")} checker did not run` };
-  if (engine.length > 0) return { round, faults: engine.map((f) => ({
-    line: f.line, fault: `"${f.excerpt}": ${f.message}`,
-    ...(f.fix ? { fix: f.fix } : {}) })) };
+  if (engine.length > 0) {
+    // The writer gets the checkers' findings too, so one rewrite can
+    // put right what they all found.
+    const all = [...engine, ...tools.flatMap((t) => t.findings)];
+    return { round, faults: all.map((f) => ({
+      line: f.line, fault: `"${f.excerpt}": ${f.message}`,
+      ...(f.fix ? { fix: f.fix } : {}) })) };
+  }
   const found = tools.flatMap((t) => t.findings);
   for (const [role, seat] of [["editor", d.editor],
     ["second", d.second]] as const) {

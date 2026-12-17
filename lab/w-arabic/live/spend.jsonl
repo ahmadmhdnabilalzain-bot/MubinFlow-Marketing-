@@ -31,3 +31,11 @@
 {"at":"2026-12-17T00:58:20.245Z","subject":"tasjeel-cpanel","seat":"second-reviewer","model":"gemini-4-carbon","costUsd":0.2032}
 {"at":"2026-12-17T00:58:37.712Z","subject":"aeserver","seat":"arabic-editor","model":"claude-sonnet-5-5","costUsd":0.014696100000000002,"inTokens":2,"outTokens":1034}
 {"at":"2026-12-17T00:58:42.353Z","subject":"aeserver","seat":"second-reviewer","model":"gemini-4-carbon","costUsd":0.0189}
+{"subject":"bad-text","seat":"writer","model":"claude-sonnet-5-5","costUsd":0.0231111,"inTokens":2,"outTokens":566}
+{"subject":"bad-text","seat":"writer","model":"claude-sonnet-5-5","costUsd":0.0202231,"inTokens":2,"outTokens":312}
+{"subject":"bad-text","seat":"arabic-editor","model":"claude-sonnet-5-5","costUsd":0.026490100000000003,"inTokens":2,"outTokens":872}
+{"subject":"bad-text","seat":"writer","model":"claude-sonnet-5-5","costUsd":0.0250631,"inTokens":2,"outTokens":702}
+{"subject":"bad-text","seat":"arabic-editor","model":"claude-sonnet-5-5","costUsd":0.0212181,"inTokens":2,"outTokens":396}
+{"subject":"bad-text","seat":"writer","model":"claude-sonnet-5-5","costUsd":0.0180791,"inTokens":2,"outTokens":78}
+{"subject":"bad-text","seat":"arabic-editor","model":"claude-sonnet-5-5","costUsd":0.0204781,"inTokens":2,"outTokens":322}
+{"subject":"bad-text","seat":"second-reviewer","model":"gemini-4-carbon","costUsd":0.0175}
