@@ -113,6 +113,13 @@ const faults = [
   { id: "F39-an-extra-key-refuses-a-review", file: `${S}/council-prompts.ts`,
     from: "const Backs = z.object({ backs:",
     to: "const Backs = z.strictObject({ backs:" },
+  { id: "F40-a-draft-off-its-given-statement-is-kept",
+    file: `${S}/council-run.ts`,
+    from: "...(c.statement === given", to: "...(true || c.statement === given" },
+  { id: "F41-one-statement-dealt-to-two-slots",
+    file: `${S}/council-assign.ts`,
+    from: ".slice(0, need);",
+    to: ".map(() => \"S1\").slice(0, need);" },
 ];
 
 const test = (flow = false, vt = "tests/marketing/council.test.ts",

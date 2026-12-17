@@ -36,7 +36,7 @@ export function pricedTiers(rows: unknown): PricedTier[] {
 export type OrderView = { id: string; month: string; tier: string;
   state: string; lines: PricedLine[]; netFils: number; vatFils: number;
   grossFils: number; creditFils: number; invoice?: string;
-  paidAt?: string };
+  paidAt?: string; cardInvoiceUrl?: string };
 export type InvoiceView = { number: string; issuedOn: string;
   grossFils: number; order: string };
 
@@ -52,6 +52,8 @@ Promise<{ orders: OrderView[]; invoices: InvoiceView[] }> {
       grossFils: o.grossFils, creditFils: o.creditFils,
       ...(o.invoice ? { invoice: o.invoice } : {}),
       ...(o.paidAt ? { paidAt: o.paidAt } : {}),
+      ...(o.providerInvoice?.url
+        ? { cardInvoiceUrl: o.providerInvoice.url } : {}),
       lines: o.lines.map((l) => ({ kind: l.kind,
         description: l.description, quantity: l.quantity,
         unitFils: l.unitFils, netFils: l.netFils,

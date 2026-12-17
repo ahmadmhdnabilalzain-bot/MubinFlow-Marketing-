@@ -240,7 +240,7 @@ Templates, examples, checklists, reference:
 - [UAE](uae.md): Arabic, phones, VAT, .ae. [Sources](sources.md): tags [S..].
   [Tools](tools.md), [tool pages](library/tools/index.md),
   [legal pages](library/legal/index.md): standard text, client reviews.
-- [Design foundations](../design-foundations/SKILL.md): type, fonts, UI.
+- [Floor](library/floor/index.md), [design](../design-foundations/SKILL.md).
 - [Engineering](library/f4/index.md), [quality](library/j10/index.md),
   [motion](w2-index.md), [files](library/w2/index.md): scroll, transitions.
 - [Real-time 3D](library/w1/index.md), [teardowns](library/w3/index.md).

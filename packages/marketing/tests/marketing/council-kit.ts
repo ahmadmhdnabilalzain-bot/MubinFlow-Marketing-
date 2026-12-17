@@ -41,7 +41,7 @@ export const input: MarketingCouncilInput = {
   floor: marketingBuildCouncilFloor("software", []),
   job: "INT-council-test", brief: "A UAE software suite for businesses.",
   websiteStudy: "The current site is one long page with one product.",
-  statements: [1, 2, 3, 4, 5].map((n) => ({ id: `S${n}`,
+  statements: [1, 2, 3, 4, 5, 6, 7, 8].map((n) => ({ id: `S${n}`,
     text: `Strategy statement number ${n}.` })),
   screens: SCREENS,
   benchReference: [1, 2, 3, 4, 5].map((n) =>
@@ -60,11 +60,16 @@ export type Script = {
   text?: (phase: string) => string | undefined;
 };
 
+/** The statements dealt to the member, from its prompt. */
+const given = (p: string): string[] =>
+  /in this\s+order: ([S0-9, ]+)\./.exec(p)?.[1]?.split(", ") ?? [];
+
 const IDX: Record<string, number> = { alpha: 0, beta: 1, gamma: 2 };
 
 const slot = (id: string) => IDX[id] ?? id.length;
 
-const concept = (id: string, n: number, s: Script) => ({
+const concept = (id: string, n: number, s: Script,
+  mine: string[] = []) => ({
   headline: s.headline?.(n) ?? `Headline of ${id} ${n}`,
   message: `Message ${id}${n}a ${id}${n}b`,
   leadBelief: `Belief ${id}${n}a ${id}${n}b`,
@@ -79,7 +84,8 @@ const concept = (id: string, n: number, s: Script) => ({
   suite: { live: ["Marketing", "Insurance Brokers"], coming: ["Legal"],
     how: "As a row" },
   productAndWork: "Real screens shown", motion: "Slow scroll",
-  statement: `S${((slot(id) * 2 + n) % 5) + 1}`, shows: "product" as const,
+  statement: mine[n - 1] ?? `S${((slot(id) * 2 + n) % 5) + 1}`,
+  shows: "product" as const,
   screenIds: [SCREENS[(slot(id) * 2 + n) % 6]], sampleLabelled: true,
   pagePicturePrompt: `A whole page ${id} ${n}`,
   cites: s.cites ?? ["L1", "G1"] });
@@ -115,7 +121,7 @@ function answer(id: string, s: Script, a: MarketingCouncilAsk): string {
     extraValue: `value ${id}`,
     core: s.noCore ? "none" : core.hash.slice(0, 16) });
   if (a.phase === "draft") return JSON.stringify({ concepts:
-    [1, 2].map((n) => concept(id, n, s)) });
+    [1, 2].map((n) => concept(id, n, s, given(a.prompt))) });
   if (a.phase === "review") {
     const l = labelsOf(a.prompt);
     return JSON.stringify({ backs: (s.backs ?? ((x) => x.slice(0, 6)))(l),
