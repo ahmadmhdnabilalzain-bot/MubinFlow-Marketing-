@@ -46,8 +46,9 @@ const primaryId = (id: Identity): string =>
   (id.palette.find((c) => c.role === "primary") ?? id.palette[0]!).id;
 
 /** Rectangle [x, y, w, h] in the art's units that the repeat must keep
- * clear of: the logo pill plus 18 px (16 asked, 2 spare), worked out for a phone 340 px
- * wide (the narrowest we design for), where the art is smallest. */
+ * clear of: the logo pill plus 18 px (16 asked, 2 spare), worked out
+ * for a phone 340 px wide (the narrowest we design for), where the art
+ * is smallest. */
 export function quietRect(rtl: boolean, aspect: number,
   kind: "band" | "cover"): [number, number, number, number] {
   const u = kind === "band" ? 340 / 430 : 1, tall = kind === "band" ? 60 : 50;

@@ -55,7 +55,8 @@ function header(id: Identity, v: View, p: View["people"][number],
   const aspect = m ? Number(m[1]) / Number(m[2]) : 3;
   if (layout === "portrait" && big) {
     return `<header class="hero"><div class="bandw">` +
-      `${bandSvg(id, rtl, aspect)}${logo}</div><div class="bigw"><img class="big" src="${big}" ` +
+      `${bandSvg(id, rtl, aspect)}${logo}</div><div class="bigw">` +
+      `<img class="big" src="${big}" ` +
       `style="object-position:50% ${framePosition(p.photoFace)}%" ` +
       `alt="${esc(p.name)}" width="780" height="1040"></div>` +
       `${cutSvg(cutOf(id), "cut big-cut")}</header>`;
