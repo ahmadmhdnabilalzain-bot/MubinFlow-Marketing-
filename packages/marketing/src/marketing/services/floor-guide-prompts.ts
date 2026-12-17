@@ -91,7 +91,9 @@ export const FLOOR_PATCH_SHAPE = `{"general":[${GUIDELINE}],`
   + `"sectors":[{"sector":"law","guidelines":[${GUIDELINE}]}],`
   + '"drop":["ids to remove"]}';
 
-const LIMITS = `At most ${MARKETING_FLOOR_GENERAL_MAX} general and `
+const LIMITS = "Change at most "
+  + `${MARKETING_FLOOR_LIMITS.patchMax} guidelines. At most `
+  + `${MARKETING_FLOOR_GENERAL_MAX} general and `
   + `${MARKETING_FLOOR_SECTOR_MAX} per sector, counted AFTER the changes: `
   + "to add to a full sector, drop as many of its ids.";
 

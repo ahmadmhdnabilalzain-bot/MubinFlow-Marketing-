@@ -11,8 +11,12 @@ export const MARKETING_FLOOR_LIMITS = {
   thinkingTokens: 3_000,
   /** One guideline as JSON, in tokens. */
   tokensPerGuideline: 110,
-  /** A revision changes at most this many guidelines (more is a slip). */
-  patchMax: 12,
+  /** A revision changes at most this many guidelines (more is a slip).
+   * A check refuses a hundred guidelines in the first round and a fix
+   * of twelve a round never caught up (run 8, 17 Dec): this many still
+   * end in time (expected answer 14,000 tokens; the most that ends in
+   * time is 27,000). */
+  patchMax: 100,
   /** Failures the whole run may take, then it is held: any 5xx or
    * timeout, and any repair turn, counts one (LEDGER 4mq). */
   failureBudget: 2,
