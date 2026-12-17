@@ -905,15 +905,19 @@
  },
  {
   "id": "4nm",
-  "grade": "missing",
+  "grade": "partial",
   "unit": "w-social-beat",
   "plan": [
-   "Fourteen social media rivals and a capability matrix in code;",
-   "a test fails on any rival row we neither hold nor list (4nm)."
+   "Rivals, matrix and measured table filed and tested.",
+   "Open gaps (each a row in org/social-matrix.json): stories",
+   "kind, creator rate data, live commerce, price, refund, no-contract,",
+   "white-label, PR, talent. Most need an owner decision."
   ],
   "files": [
    "org/social-rivals.json",
-   "org/social-matrix.json"
+   "org/social-matrix.json",
+   "org/social-measure.json",
+   "tools/social-rivals.test.mjs"
   ],
   "due": "2026-12-19",
   "added": "2026-12-17"

@@ -1,0 +1,483 @@
+{
+ "note": [
+  "One row per capability any rival offers or shows.",
+  "ours: files that hold it. gap: why not, and the unit that closes it."
+ ],
+ "rivals": [
+  "feedbird",
+  "mixbloom",
+  "lyfemarketing",
+  "99dollarsocial",
+  "superside",
+  "vaynermedia",
+  "wearesocial",
+  "jellyfish",
+  "monks",
+  "whalar",
+  "viralnation",
+  "ignitesocialmedia",
+  "ogilvy",
+  "edelman"
+ ],
+ "rows": [
+  {
+   "id": "monthly-post-volume",
+   "what": "A fixed count of posts a month at a set price",
+   "rivals": [
+    "feedbird",
+    "mixbloom",
+    "99dollarsocial",
+    "lyfemarketing",
+    "ignitesocialmedia"
+   ],
+   "ours": [
+    "packages/package-plan/src/mix.ts",
+    "packages/social-chain/src/make.ts",
+    "packages/spec-cost/src/index.ts"
+   ]
+  },
+  {
+   "id": "multi-network-publishing",
+   "what": "Posting to seven or more networks",
+   "rivals": [
+    "feedbird",
+    "mixbloom",
+    "99dollarsocial",
+    "ignitesocialmedia"
+   ],
+   "ours": [
+    "packages/piece-post/src/post.ts",
+    "packages/connect-meta/src/ig-publish.ts",
+    "packages/connect-tiktok/src/publish.ts",
+    "skills/zernio/SKILL.md"
+   ]
+  },
+  {
+   "id": "short-form-video",
+   "what": "Reels, TikToks and Shorts made and posted",
+   "rivals": [
+    "feedbird",
+    "mixbloom",
+    "99dollarsocial",
+    "lyfemarketing",
+    "whalar",
+    "viralnation"
+   ],
+   "ours": [
+    "skills/video-production/SKILL.md",
+    "skills/film-producer/SKILL.md",
+    "packages/package-plan/src/mix.ts"
+   ]
+  },
+  {
+   "id": "carousels",
+   "what": "Multi-slide carousel posts",
+   "rivals": [
+    "feedbird",
+    "mixbloom",
+    "99dollarsocial"
+   ],
+   "ours": [
+    "packages/package-plan/src/mix.ts",
+    "packages/piece-post/src/post.ts"
+   ]
+  },
+  {
+   "id": "stories",
+   "what": "Designed Instagram Stories as a sold piece",
+   "rivals": [
+    "feedbird",
+    "mixbloom",
+    "99dollarsocial"
+   ],
+   "ours": [
+    "packages/connect-meta/src/ig-publish.ts"
+   ],
+   "gap": {
+    "reason": "Stories publish, but the plan and price hold no story kind",
+    "unit": "story kind in package-plan, spec-cost and beat-gate"
+   }
+  },
+  {
+   "id": "written-captions",
+   "what": "Captions written by a person-level copywriter",
+   "rivals": [
+    "mixbloom",
+    "feedbird",
+    "99dollarsocial"
+   ],
+   "ours": [
+    "skills/copywriter/SKILL.md",
+    "packages/copy-lint/src/index.ts"
+   ]
+  },
+  {
+   "id": "approval-and-revisions",
+   "what": "Client approves in one place; revisions",
+   "rivals": [
+    "feedbird",
+    "mixbloom",
+    "99dollarsocial",
+    "superside"
+   ],
+   "ours": [
+    "packages/contract/src/marketing-product-adjust.ts",
+    "packages/piece-post/src/types.ts"
+   ]
+  },
+  {
+   "id": "low-entry-price",
+   "what": "A small plan from about USD 99 a month",
+   "rivals": [
+    "feedbird",
+    "99dollarsocial",
+    "mixbloom"
+   ],
+   "ours": [
+    "packages/spec-cost/src/index.ts"
+   ],
+   "gap": {
+    "reason": "Our price follows the work's cost; entry is far above USD 99",
+    "unit": "owner decision on price; speed and depth are what we sell"
+   }
+  },
+  {
+   "id": "satisfaction-refund",
+   "what": "A refund promise in the first weeks",
+   "rivals": [
+    "feedbird",
+    "99dollarsocial"
+   ],
+   "ours": [],
+   "gap": {
+    "reason": "Spends money; the owner decides whether we promise one",
+    "unit": "owner decision"
+   }
+  },
+  {
+   "id": "monthly-no-contract",
+   "what": "Month to month, cancel any time",
+   "rivals": [
+    "feedbird",
+    "99dollarsocial",
+    "superside"
+   ],
+   "ours": [],
+   "gap": {
+    "reason": "A pricing term; the owner decides it",
+    "unit": "owner decision"
+   }
+  },
+  {
+   "id": "white-label-for-agencies",
+   "what": "Resold under an agency's own name",
+   "rivals": [
+    "mixbloom"
+   ],
+   "ours": [
+    "skills/zernio/connect-flow.md"
+   ],
+   "gap": {
+    "reason": "Connect step can be white-labelled; no agency dashboard",
+    "unit": "owner decision, then a white-label client view"
+   }
+  },
+  {
+   "id": "creator-and-ugc-programme",
+   "what": "Creator and UGC briefs, terms, scoring",
+   "rivals": [
+    "feedbird",
+    "whalar",
+    "viralnation",
+    "vaynermedia",
+    "ignitesocialmedia",
+    "wearesocial"
+   ],
+   "ours": [
+    "skills/social-media-manager/playbooks/creator-and-ugc-programme.md",
+    "skills/social-media-manager/playbooks/creator-collaboration.md",
+    "skills/social-media-manager/frameworks/creator-scoring.md",
+    "skills/community-manager/playbooks/source-and-brief-ugc-creators.md"
+   ]
+  },
+  {
+   "id": "creator-discovery",
+   "what": "Finding creators from public profiles",
+   "rivals": [
+    "viralnation",
+    "ignitesocialmedia",
+    "whalar"
+   ],
+   "ours": [
+    "skills/scrapecreators/SKILL.md",
+    "skills/social-media-manager/frameworks/creator-scoring.md"
+   ]
+  },
+  {
+   "id": "creator-pricing-data",
+   "what": "A database of creator rates and reach",
+   "rivals": [
+    "viralnation",
+    "ignitesocialmedia"
+   ],
+   "ours": [],
+   "gap": {
+    "reason": "Needs a paid creator database; none is signed",
+    "unit": "owner decision on a data provider"
+   }
+  },
+  {
+   "id": "community-management",
+   "what": "Replies, moderation, DMs, reviews",
+   "rivals": [
+    "viralnation",
+    "ignitesocialmedia"
+   ],
+   "ours": [
+    "skills/community-manager/SKILL.md",
+    "packages/connect-meta/src/comments.ts",
+    "packages/connect-meta/src/dm-send.ts"
+   ]
+  },
+  {
+   "id": "social-listening",
+   "what": "Brand and topic listening with sentiment",
+   "rivals": [
+    "ignitesocialmedia",
+    "vaynermedia",
+    "viralnation",
+    "wearesocial",
+    "whalar"
+   ],
+   "ours": [
+    "skills/social-listening/SKILL.md",
+    "packages/listening/src/index.ts"
+   ]
+  },
+  {
+   "id": "paid-social",
+   "what": "Paid social set up, run and read",
+   "rivals": [
+    "lyfemarketing",
+    "99dollarsocial",
+    "ignitesocialmedia",
+    "vaynermedia",
+    "viralnation",
+    "jellyfish"
+   ],
+   "ours": [
+    "packages/connect-meta/src/ads-campaign.ts",
+    "packages/connect-tiktok/src/ads-read.ts",
+    "skills/ppc-specialist/SKILL.md"
+   ]
+  },
+  {
+   "id": "reporting",
+   "what": "A written report of results each month",
+   "rivals": [
+    "ignitesocialmedia",
+    "viralnation",
+    "whalar",
+    "vaynermedia",
+    "jellyfish",
+    "superside",
+    "feedbird"
+   ],
+   "ours": [
+    "packages/ad-report/src/index.ts",
+    "skills/social-media-manager/templates/social-report.md",
+    "skills/marketing-analyst/SKILL.md"
+   ]
+  },
+  {
+   "id": "lift-and-roi",
+   "what": "Measured lift and return, not vanity counts",
+   "rivals": [
+    "whalar",
+    "viralnation",
+    "ignitesocialmedia"
+   ],
+   "ours": [
+    "packages/lift/src/index.ts",
+    "packages/mix-model/src/index.ts",
+    "packages/experiment-stats/src/index.ts"
+   ]
+  },
+  {
+   "id": "crisis-handling",
+   "what": "A plan and team for a comment or brand crisis",
+   "rivals": [
+    "ignitesocialmedia"
+   ],
+   "ours": [
+    "skills/community-manager/playbooks/run-a-comment-crisis.md",
+    "skills/social-media-manager/playbooks/crisis.md"
+   ]
+  },
+  {
+   "id": "strategy-and-consulting",
+   "what": "Strategy, roadmap and advice",
+   "rivals": [
+    "ignitesocialmedia",
+    "vaynermedia",
+    "wearesocial",
+    "ogilvy",
+    "edelman",
+    "jellyfish"
+   ],
+   "ours": [
+    "skills/marketing-strategist/SKILL.md"
+   ]
+  },
+  {
+   "id": "ad-creative-variants",
+   "what": "Many on-brand ad variants",
+   "rivals": [
+    "feedbird",
+    "superside",
+    "jellyfish",
+    "lyfemarketing"
+   ],
+   "ours": [
+    "packages/connect-meta/src/ads-creative.ts",
+    "skills/graphic-designer/SKILL.md",
+    "skills/copywriter/SKILL.md"
+   ]
+  },
+  {
+   "id": "preflight-testing",
+   "what": "Test creative before launch",
+   "rivals": [
+    "jellyfish",
+    "superside"
+   ],
+   "ours": [
+    "packages/beat-gate/src/gate.ts",
+    "packages/reader-panel/src/index.ts"
+   ]
+  },
+  {
+   "id": "competitor-study",
+   "what": "Study rivals' posts and benchmark",
+   "rivals": [
+    "superside",
+    "ignitesocialmedia",
+    "vaynermedia"
+   ],
+   "ours": [
+    "packages/ig-study/src/index.ts",
+    "packages/rival-find/src/index.ts",
+    "skills/social-media-manager/playbooks/competitor-and-benchmark-watch.md"
+   ]
+  },
+  {
+   "id": "email-and-blog-addons",
+   "what": "Email and blog sold beside social",
+   "rivals": [
+    "99dollarsocial",
+    "feedbird",
+    "lyfemarketing"
+   ],
+   "ours": [
+    "skills/crm-email-specialist/SKILL.md",
+    "skills/seo-specialist/SKILL.md",
+    "packages/connect-email/src/index.ts"
+   ]
+  },
+  {
+   "id": "audience-growth-engagement",
+   "what": "Engagement work to grow followers",
+   "rivals": [
+    "99dollarsocial"
+   ],
+   "ours": [
+    "skills/social-media-manager/frameworks/engagement-tactics.md",
+    "skills/social-media-manager/frameworks/rejected-tactics.md"
+   ]
+  },
+  {
+   "id": "social-commerce",
+   "what": "Selling inside social: shop, DMs, live shopping",
+   "rivals": [
+    "vaynermedia",
+    "ogilvy"
+   ],
+   "ours": [
+    "skills/community-manager/playbooks/run-dm-funnels-and-shop-questions.md",
+    "packages/connect-shopify/src/index.ts"
+   ],
+   "gap": {
+    "reason": "Shop and DM selling held; live shopping shows are not",
+    "unit": "live-commerce playbook in social-media-manager"
+   }
+  },
+  {
+   "id": "campaign-ideas",
+   "what": "Big campaign ideas and activations",
+   "rivals": [
+    "wearesocial",
+    "monks",
+    "viralnation",
+    "ogilvy",
+    "edelman",
+    "jellyfish",
+    "vaynermedia"
+   ],
+   "ours": [
+    "skills/social-media-manager/frameworks/campaign-idea.md",
+    "skills/creative-director/SKILL.md"
+   ]
+  },
+  {
+   "id": "earned-media-pr",
+   "what": "Press, earned media and thought leadership",
+   "rivals": [
+    "edelman",
+    "ogilvy"
+   ],
+   "ours": [],
+   "gap": {
+    "reason": "No public relations agent in the 31; a scope decision",
+    "unit": "owner decision"
+   }
+  },
+  {
+   "id": "talent-representation",
+   "what": "Representing creators as talent",
+   "rivals": [
+    "viralnation",
+    "vaynermedia"
+   ],
+   "ours": [],
+   "gap": {
+    "reason": "Represents people; outside what we sell",
+    "unit": "owner decision"
+   }
+  },
+  {
+   "id": "ai-search-visibility",
+   "what": "Being named in AI answers",
+   "rivals": [
+    "viralnation"
+   ],
+   "ours": [
+    "packages/ai-visibility/src/index.ts",
+    "skills/ai-search/SKILL.md"
+   ]
+  },
+  {
+   "id": "culture-and-trend-research",
+   "what": "Read culture and trends for ideas",
+   "rivals": [
+    "whalar",
+    "wearesocial",
+    "vaynermedia",
+    "monks"
+   ],
+   "ours": [
+    "skills/trend-analyst/SKILL.md",
+    "skills/social-media-manager/frameworks/trend-forecasting.md"
+   ]
+  }
+ ]
+}

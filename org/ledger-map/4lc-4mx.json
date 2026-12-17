@@ -483,8 +483,13 @@
   {
     "id": "4nm",
     "class": "rule",
-    "grade": "missing",
-    "evidence": [],
-    "fix": "being built by worker w-social-beat"
+    "grade": "partial",
+    "evidence": [
+      "tools/social-rivals.test.mjs",
+      "test: 4nm: the live files hold",
+      "test: 4nm: a row a rival holds with no holder and no gap fails",
+      "test: 4nm: a measured table older than 30 days fails"
+    ],
+    "fix": "nine gaps open in org/social-matrix.json, each with a unit"
   }
 ]
