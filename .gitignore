@@ -14,3 +14,8 @@ __pycache__/
 .cache/
 .pytest_cache/
 .pytest_cache/
+
+# Pictures of rival sites studied for the beat check are never committed
+# (LEDGER 4mg, 4mt); ours are.
+lab/w-effects-beat/rivals/
+lab/w-effects-beat/pairs*/*/rival-*.png

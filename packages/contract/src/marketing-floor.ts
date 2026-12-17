@@ -13,14 +13,18 @@ export const MARKETING_FLOOR_SECTORS = ["software", "hardware",
 export const MarketingFloorSector = z.enum(MARKETING_FLOOR_SECTORS);
 export type MarketingFloorSector = z.infer<typeof MarketingFloorSector>;
 
+/** A site's sector, or null for a general site: a design-level
+ * reference for every client, in no one sector (LEDGER 4ng). */
 export type MarketingFloorSite = { name: string; url: string;
-  sector: MarketingFloorSector };
+  sector: MarketingFloorSector | null };
 
-const site = (sector: MarketingFloorSector, name: string, host: string):
-  MarketingFloorSite => ({ name, url: `https://${host}`, sector });
+const site = (sector: MarketingFloorSector | null, name: string,
+  host: string): MarketingFloorSite => ({ name, url: `https://${host}`,
+  sector });
 
-/** The 47 sites, as the owner gave them (LEDGER 4mg). A test pins every
- * address so none can be dropped silently. */
+/** The 47 sites, as the owner gave them (LEDGER 4mg), and HorizonX, a
+ * general site the owner added (LEDGER 4ng). A test pins every address
+ * so none can be dropped silently. */
 export const MARKETING_FLOOR_SITES: readonly MarketingFloorSite[] = [
   site("software", "Granola", "granola.ai"),
   site("software", "Baseten", "baseten.co"),
@@ -70,6 +74,7 @@ export const MARKETING_FLOOR_SITES: readonly MarketingFloorSite[] = [
   site("events", "OFFF Forum", "awwwards.com/sites/offfforum"),
   site("events", "Susie Jay",
     "awwwards.com/sites/susie-jay-a-journey-of-love"),
+  site(null, "HorizonX", "horizonx.so"),
 ];
 
 /** What every maker that is handed the floor sites is told (LEDGER 4mt,
@@ -122,12 +127,14 @@ export function marketingFloorSectorOf(sector: string):
 }
 
 /** The floor sites of a sector (a floor sector or a business's own
- * words), or the whole set when the sector has none. */
+ * words) and every general site, or the whole set when the sector has
+ * none. */
 export function marketingFloorFor(sector: string):
   readonly MarketingFloorSite[] {
   const id = marketingFloorSectorOf(sector);
   return id === null ? MARKETING_FLOOR_SITES
-    : MARKETING_FLOOR_SITES.filter((s) => s.sector === id);
+    : MARKETING_FLOOR_SITES.filter((s) => s.sector === id
+      || s.sector === null);
 }
 
 /** The study files of a floor sector, under

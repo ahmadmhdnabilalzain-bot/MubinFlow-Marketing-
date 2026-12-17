@@ -4925,16 +4925,27 @@
   ]},
   {"file":
    "index.md",
-   "hash":"e344ae5fdd",
+   "hash":"b935373d27",
    "tags":[
    "page","await","const","files","path","window","browser","console"
   ],"sections":[
    [1,1,"W1: real-time 3D on the web (index)"],
-   [20,2,"Methods (each: decision rule, default, when to depart, …"],
-   [43,2,"Playbooks (brief to launch, quality gate, worked exampl…"],
-   [48,2,"Tools, libraries, questions"],
-   [56,2,"Reference: the check script that ran"],
-   [123,2,"Known gaps"]
+   [22,2,"Methods (each: decision rule, default, when to depart, …"],
+   [45,2,"Playbooks (brief to launch, quality gate, worked exampl…"],
+   [50,2,"Tools, libraries, questions"],
+   [58,2,"Reference: the check script that ran"],
+   [125,2,"Known gaps"]
+  ]},
+  {"file":
+   "our-effects-library.md",
+   "hash":"939d411ef8",
+   "tags":[
+   "effects","card","still","gallery","client's","tunnel","blob","blur"
+  ],"sections":[
+   [1,1,"Our live effects library"],
+   [9,2,"What is in it"],
+   [17,2,"How to use one"],
+   [28,2,"Rules built in"]
   ]},
   {"file":
    "repos-w1.md",

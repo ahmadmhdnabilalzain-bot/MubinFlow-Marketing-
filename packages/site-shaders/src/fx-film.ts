@@ -1,0 +1,62 @@
+// Film-thumbnail cards: two film strips slide past at a slight tilt;
+// every frame is a drawn "still" (sky, sun, hills) in the brand
+// colours, between sprocket holes. The frame under the pointer lifts,
+// brightens and shows a play button. u_c[0] is the ground.
+import { ART } from "./fx-art";
+
+export const FILM = `${ART}
+float hill(vec2 uv,float id,float k){
+float x=uv.x*2.6+id*7.+k*13.;
+return .56-k*.15+.13*fbm(vec2(x,k*4.))-.05*k;}
+vec3 still(vec2 uv,float id){
+vec3 sky=mix(pal(id+1.)*1.1,pal(id)*.9,smoothstep(.15,1.,uv.y));
+vec2 sp=vec2(.25+.5*h1(id),.55+.16*h1(id+4.));
+float d=length((uv-sp)*vec2(1.5,1.));
+sky=mix(sky,vec3(1.),smoothstep(.15,.135,d)*.95);
+sky+=pal(id+2.)*.5*exp(-d*3.);
+vec3 col=sky;
+for(int i=0;i<3;i++){float k=float(i);
+float y=hill(uv,id,k);
+vec3 hc=mix(pal(id+2.+k)*.9,u_c[0],.2+.22*k);
+hc=mix(hc,sky,.28*(2.-k)*smoothstep(.0,.6,uv.y));
+col=mix(col,hc,smoothstep(.012,.0,uv.y-y));}
+return col;}
+vec4 strip(vec2 p,float yc,float speed,float seed){
+float sh=.7;vec2 q=vec2(p.x,p.y-yc);
+float body=smoothstep(.01,-.01,abs(q.y)-sh*.5);
+float fw=.92,sp=1.02;
+float x=q.x+u_time*speed+u_scroll*sp+seed*3.;
+float id=floor(x/sp);float fx=fract(x/sp)*sp;
+vec2 fq=vec2(fx-sp*.5,q.y);
+vec2 half2=vec2(fw*.5,.255);
+vec2 mp=(u_mouse*2.-1.)*vec2(u_res.x/u_res.y,1.);
+float near=smoothstep(.62,.0,length(vec2(q.x-mp.x,(yc+q.y)-mp.y)*vec2(.55,1.)));
+near*=smoothstep(.5,.0,abs(mp.y-yc));
+vec2 d=abs(fq)-half2*(1.+.07*near)+.03;
+float fm=smoothstep(.006,-.006,length(max(d,0.))-.03
++min(max(d.x,d.y),0.));
+vec2 uv=(fq/(half2*2.*(1.+.07*near)))+.5;
+vec3 film=u_c[0]*.22+vec3(.01);
+vec3 col=film;
+vec3 st=(u_hasTex>.5?face(vec2(uv.x,.3+uv.y*.4),id+seed*5.)
+:still(uv,id+seed*5.))*(.82+.4*near);
+col=mix(col,st,fm);
+float vig=1.-.45*length(uv-.5);col=mix(col,col*vig,fm);
+vec2 hq=vec2(fract(x/.17)-.5,abs(q.y)-sh*.5+.065);
+float hole=smoothstep(.012,.0,length(max(abs(hq)-vec2(.04,.022),0.))-.012);
+col=mix(col,u_c[0]*.9+vec3(.04),hole*step(abs(abs(q.y)-sh*.5+.065),.04));
+vec2 pp=(fq-vec2(0.,0.))*vec2(1.,1.);
+float tri=0.;vec2 c0=pp*5.5;
+float disc=smoothstep(.5,.48,length(c0));
+tri=step(abs(c0.y),.2-(c0.x+.1)*.5)*step(-.1,c0.x)*step(c0.x,.25);
+col=mix(col,mix(col,vec3(1.),.88),disc*near*.9*fm);
+col=mix(col,pal(1.)*.85,tri*near*fm*.9);
+col+=(h(gl_FragCoord.xy+floor(u_time*24.))-.5)*.05;
+return vec4(col,body);}
+void main(){
+vec2 p=(gl_FragCoord.xy*2.-u_res)/u_res.y;
+float ang=-.1;p=mat2(cos(ang),sin(ang),-sin(ang),cos(ang))*p;
+vec3 g=mix(u_c[0],u_c[0]*.8,smoothstep(.0,1.6,length(p)));
+vec4 a=strip(p,.5,.09,.0);vec4 b=strip(p,-.5,-.06,1.);
+vec3 col=g;col=mix(col,a.rgb,a.a);col=mix(col,b.rgb,b.a);
+gl_FragColor=vec4(col,1.);}`;
