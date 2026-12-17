@@ -20,6 +20,7 @@
     "@payroll/marketing-finish": "workspace:*",
     "@payroll/marketing-media-gen": "workspace:*",
     "@payroll/marketing-motion-html": "workspace:*",
+    "@payroll/marketing-social-templates": "workspace:*",
     "@payroll/marketing-spec-cost": "workspace:*"
   },
   "devDependencies": {

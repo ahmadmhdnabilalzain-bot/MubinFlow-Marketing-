@@ -1,0 +1,75 @@
+--- claude-opus-5-5, USD 0.2620116
+```json
+{
+  "A": {
+    "type": 3,
+    "colour": 3,
+    "layout": 2,
+    "navigation": null,
+    "imagery": 3,
+    "motion": 2,
+    "interaction": 3,
+    "clarity": 3,
+    "phone": 1,
+    "originality": 4,
+    "absent": {
+      "navigation": "an age-gate modal covers every capture, so no menu, phone menu or footer is visible"
+    }
+  },
+  "B": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": 7,
+    "imagery": 5,
+    "motion": 4,
+    "interaction": 5,
+    "clarity": 7,
+    "phone": 5,
+    "originality": 3
+  },
+  "C": {
+    "type": 6,
+    "colour": 7,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": 6,
+    "phone": 6,
+    "originality": 4,
+    "absent": {
+      "navigation": "static social slides with no menu, footer or link to an action",
+      "motion": "only still images were supplied, no film",
+      "interaction": "no buttons, links or forms appear on the slides"
+    }
+  },
+  "D": {
+    "type": 8,
+    "colour": 8,
+    "layout": 7,
+    "navigation": 7,
+    "imagery": 9,
+    "motion": 7,
+    "interaction": 6,
+    "clarity": 8,
+    "phone": 7,
+    "originality": 8
+  },
+  "reskin": {
+    "A": {
+      "yes": false,
+      "reason": "a single full-bleed bottle image behind an age-gate modal; it does not share C's arch-framed photo with a curved text panel below"
+    },
+    "B": {
+      "yes": false,
+      "reason": "a long SaaS page of stacked feature rows and an FAQ, unrelated to C's single-image social slide composition"
+    },
+    "D": {
+      "yes": false,
+      "reason": "a video hero with a headline on top, a map section and a photo grid; none of C's arch photo and bottom text-panel structure is kept"
+    }
+  }
+}
+```

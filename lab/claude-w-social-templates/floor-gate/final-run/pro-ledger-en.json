@@ -1,0 +1,159 @@
+{
+  "jobNumber": "INT-social-templates",
+  "kind": "pictures",
+  "subject": "ledger-en",
+  "round": 1,
+  "sector": "health",
+  "judge": "claude-opus-5-5",
+  "costUsd": 0.26370360000000004,
+  "shown": [
+    "https://asktia.com",
+    "https://parsleyhealth.com",
+    "ours",
+    "https://nm.org"
+  ],
+  "ours": {
+    "type": 6,
+    "colour": 7,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": 6,
+    "speed": null,
+    "phone": null
+  },
+  "oursOriginality": 3,
+  "floor": [
+    {
+      "url": "https://nm.org",
+      "scores": {
+        "type": 5,
+        "colour": 4,
+        "layout": 5,
+        "navigation": 5,
+        "imagery": 6,
+        "motion": 3,
+        "interaction": 4,
+        "clarity": 6,
+        "speed": 1.6,
+        "phone": 4
+      },
+      "originality": 4
+    },
+    {
+      "url": "https://asktia.com",
+      "scores": {
+        "type": 7,
+        "colour": 7,
+        "layout": 7,
+        "navigation": 7,
+        "imagery": 7,
+        "motion": 4,
+        "interaction": 5,
+        "clarity": 8,
+        "speed": 10,
+        "phone": 6
+      },
+      "originality": 5
+    },
+    {
+      "url": "https://parsleyhealth.com",
+      "scores": {
+        "type": 8,
+        "colour": 8,
+        "layout": 7,
+        "navigation": 6,
+        "imagery": 7,
+        "motion": 4,
+        "interaction": 4,
+        "clarity": 8,
+        "speed": 10,
+        "phone": 5
+      },
+      "originality": 5
+    }
+  ],
+  "best": {
+    "type": 8,
+    "colour": 8,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": null,
+    "interaction": null,
+    "clarity": 8,
+    "speed": null,
+    "phone": null
+  },
+  "summary": {
+    "ours": {
+      "aesthetics": 5.75,
+      "usability": 6,
+      "originality": 3
+    },
+    "best": {
+      "aesthetics": 7.5,
+      "usability": 8,
+      "originality": 5
+    }
+  },
+  "oursOverall": 5.8,
+  "falls": [
+    {
+      "criterion": "type",
+      "ours": 6,
+      "floor": 8
+    },
+    {
+      "criterion": "colour",
+      "ours": 7,
+      "floor": 8
+    },
+    {
+      "criterion": "layout",
+      "ours": 5,
+      "floor": 7
+    },
+    {
+      "criterion": "imagery",
+      "ours": 5,
+      "floor": 7
+    },
+    {
+      "criterion": "clarity",
+      "ours": 6,
+      "floor": 8
+    },
+    {
+      "criterion": "aesthetics",
+      "ours": 5.75,
+      "floor": 8.5
+    },
+    {
+      "criterion": "usability",
+      "ours": 6,
+      "floor": 9
+    },
+    {
+      "criterion": "originality",
+      "ours": 3,
+      "floor": 6
+    }
+  ],
+  "skipped": [
+    "navigation",
+    "motion",
+    "interaction",
+    "speed",
+    "phone"
+  ],
+  "guidelines": [],
+  "reskin": [],
+  "notes": [
+    "https://horizonx.so was not captured and was replaced: capture of https://horizonx.so: refused: the page is heavier than a look may load"
+  ],
+  "outcome": "back",
+  "at": "2026-12-17T17:02:28.409Z"
+}

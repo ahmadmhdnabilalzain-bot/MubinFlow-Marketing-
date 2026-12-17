@@ -1,0 +1,159 @@
+{
+  "jobNumber": "INT-social-templates",
+  "kind": "pictures",
+  "subject": "blueprint-en",
+  "round": 1,
+  "sector": "property",
+  "judge": "claude-opus-5-5",
+  "costUsd": 0.27074360000000003,
+  "shown": [
+    "https://agentfrank.ae",
+    "https://casamalka.com",
+    "ours",
+    "https://compass.com"
+  ],
+  "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": 5,
+    "speed": null,
+    "phone": null
+  },
+  "oursOriginality": 4,
+  "floor": [
+    {
+      "url": "https://compass.com",
+      "scores": {
+        "type": 6,
+        "colour": 6,
+        "layout": 6,
+        "navigation": 7,
+        "imagery": 6,
+        "motion": 3,
+        "interaction": 5,
+        "clarity": 7,
+        "speed": 10,
+        "phone": 6
+      },
+      "originality": 3
+    },
+    {
+      "url": "https://agentfrank.ae",
+      "scores": {
+        "type": 8,
+        "colour": 8,
+        "layout": 8,
+        "navigation": 8,
+        "imagery": 8,
+        "motion": 7,
+        "interaction": 7,
+        "clarity": 8,
+        "speed": 9,
+        "phone": 7
+      },
+      "originality": 6
+    },
+    {
+      "url": "https://casamalka.com",
+      "scores": {
+        "type": 3,
+        "colour": 4,
+        "layout": 2,
+        "navigation": null,
+        "imagery": 5,
+        "motion": 2,
+        "interaction": 3,
+        "clarity": 3,
+        "speed": 0,
+        "phone": 1
+      },
+      "originality": 3
+    }
+  ],
+  "best": {
+    "type": 8,
+    "colour": 8,
+    "layout": 8,
+    "navigation": null,
+    "imagery": 8,
+    "motion": null,
+    "interaction": null,
+    "clarity": 8,
+    "speed": null,
+    "phone": null
+  },
+  "summary": {
+    "ours": {
+      "aesthetics": 5.75,
+      "usability": 5,
+      "originality": 4
+    },
+    "best": {
+      "aesthetics": 8,
+      "usability": 8,
+      "originality": 6
+    }
+  },
+  "oursOverall": 5.6,
+  "falls": [
+    {
+      "criterion": "type",
+      "ours": 6,
+      "floor": 8
+    },
+    {
+      "criterion": "colour",
+      "ours": 6,
+      "floor": 8
+    },
+    {
+      "criterion": "layout",
+      "ours": 6,
+      "floor": 8
+    },
+    {
+      "criterion": "imagery",
+      "ours": 5,
+      "floor": 8
+    },
+    {
+      "criterion": "clarity",
+      "ours": 5,
+      "floor": 8
+    },
+    {
+      "criterion": "aesthetics",
+      "ours": 5.75,
+      "floor": 9
+    },
+    {
+      "criterion": "usability",
+      "ours": 5,
+      "floor": 9
+    },
+    {
+      "criterion": "originality",
+      "ours": 4,
+      "floor": 7
+    }
+  ],
+  "skipped": [
+    "navigation",
+    "motion",
+    "interaction",
+    "speed",
+    "phone"
+  ],
+  "guidelines": [],
+  "reskin": [],
+  "notes": [
+    "https://horizonx.so was not captured and was replaced: capture of https://horizonx.so: refused: the page is heavier than a look may load"
+  ],
+  "outcome": "back",
+  "at": "2026-12-17T16:28:09.791Z"
+}
