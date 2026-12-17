@@ -213,7 +213,9 @@ async function oneRound(i: MarketingFloorGuidelinesIn,
   }
   return r.refused.length === 0 ? { next: "accepted", draft }
     : { next: "again", back: { draft: JSON.stringify(draft), base: draft,
-      why: r.refused.map((v) => `${v.id}: ${v.why}`) } };
+      why: r.refused.map((v) => `${v.id}: ${v.why} | as it stands: `
+        + JSON.stringify(floorAllGuidelines(draft).find((g) =>
+          g.id === v.id))) } };
 }
 
 /** Runs the step. Throws only for a wrong seat or no study files; a

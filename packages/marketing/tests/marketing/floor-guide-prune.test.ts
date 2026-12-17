@@ -80,6 +80,7 @@ describe("a site that does not back a guideline is pruned", () => {
       expect(back).toContain(`general-speed: ${speed.sites[0]}: nobody `
         + `measured it | sites left: ${speed.sites[1]} (needs 2)`);
       expect(back).toMatch(/drop its id if the study cannot back it/);
+      expect(back).toContain('| as it stands: {"id":"general-speed",');
     });
   it("sends a threshold refusal back even when sites are to spare",
     async () => {

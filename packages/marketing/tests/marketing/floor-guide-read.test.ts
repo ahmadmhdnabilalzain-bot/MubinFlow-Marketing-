@@ -144,10 +144,24 @@ describe("a round back changes few guidelines", () => {
     expect(readFloorPatch(JSON.stringify({ general: many.slice(0, 5) }),
       base).general[0]!.sentence).toMatch(/Changed 0/);
   });
+  it("puts the points sent back and the counts on the first page", () => {
+    const study = studyOf(floorRoot());
+    const base = goodDraft(study.sites);
+    const q = floorWriterPrompt(study, { draft: "{}", base,
+      why: ["general-speed: x.com: not backed | as it stands: {}"] });
+    expect(q.startsWith("SENT BACK:\n- general-speed: x.com")).toBe(true);
+    expect(q.indexOf("COUNTS NOW: general 10;")).toBeLessThan(
+      q.indexOf("SITE IDS:"));
+    expect(q).toContain(`${base.sectors[0]!.sector} 1`);
+    expect(q.indexOf("SENT BACK:")).toBeLessThan(q.indexOf("Round 2:"));
+  });
   it("tells the writer how many it may change", () => {
     const study = studyOf(floorRoot());
     expect(floorWriterPrompt(study, { draft: "{}", why: ["x"],
       base: { general: [], sectors: [] } }))
       .toContain(`Change at most ${MAX} guidelines.`);
+    expect(floorWriterPrompt(study, { draft: "{}", why: ["x"],
+      base: { general: [], sectors: [] } })).toContain(
+      "Change only the guidelines sent back");
   });
 });

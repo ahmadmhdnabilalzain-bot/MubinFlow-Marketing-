@@ -97,8 +97,10 @@ const LIMITS = "Change at most "
   + `${MARKETING_FLOOR_SECTOR_MAX} per sector, counted AFTER the changes: `
   + "to add to a full sector, drop as many of its ids.";
 
-const DROP = "A line with `sites left` was pruned by code: the sites "
-  + "named did not back it. Fix it so enough sites back it (a general "
+const DROP = "Change only the guidelines sent back: a fixed one keeps its "
+  + "own id, so it replaces itself and the counts do not grow. "
+  + "A line with `sites left` was pruned by code: the sites named did "
+  + "not back it. Fix it so enough sites back it (a general "
   + "guideline needs two), or drop its id if the study cannot back it at "
   + "that minimum. A threshold refusal means our rule must meet or "
   + "exceed the numbers the study measured (LEDGER 4mw). ";
@@ -111,17 +113,28 @@ export function floorWriterPrompt(s: MarketingFloorStudy,
   if (back === undefined) return `${head}\n\nRound 1: ${ask}`;
   // The draft and the points sent back are data, so they come before
   // the `Round 2` line: a seat is given only that line as its task.
-  const sent = `LAST DRAFT:\n${back.draft}\nSENT BACK:\n${back.why.map(
-    (w) => `- ${w}`).join("\n")}\n`;
+  const list = `SENT BACK:\n${back.why.map((w) => `- ${w}`).join("\n")}\n`;
   const above = "your last draft and the points sent back are above.";
-  return back.base === undefined
-    ? `${head}\n\n${sent}Round 2: ${above} Fix every point and answer `
-      + `with the whole JSON object again. ${DROP}${LIMITS}\n${ask}`
-    : `${head}\n\n${sent}Round 2: ${above} Answer with only the `
-      + "guidelines you change or add (same id replaces; a new id adds) "
-      + `and the ids to drop, nothing else. ${DROP}${LIMITS}\n${TODO}${KEYS}`
-      + FLOOR_PATCH_SHAPE;
+  if (back.base === undefined) {
+    return `${head}\n\nLAST DRAFT:\n${back.draft}\n${list}\nRound 2: `
+      + `${above} Fix every point and answer with the whole JSON object `
+      + `again. ${DROP}${LIMITS}\n${ask}`;
+  }
+  // A seat reads a long packet page by page and may stop early (run 9
+  // saw one answer that it had been shown no draft): what it must act on
+  // comes first, each refused guideline as it stands, with the counts.
+  return `${list}\n${countsOf(back.base)}\n\n${head}\n\nRound 2: `
+    + "the points sent back are on the first page, each with the "
+    + "guideline as it stands. Answer with only the "
+    + "guidelines you change or add (same id replaces; a new id adds) "
+    + `and the ids to drop, nothing else. ${DROP}${LIMITS}\n${TODO}${KEYS}`
+    + FLOOR_PATCH_SHAPE;
 }
+
+/** How many guidelines the draft holds, so a patch keeps to the limits. */
+const countsOf = (d: MarketingFloorDraft): string => "COUNTS NOW: general "
+  + `${d.general.length}; ${d.sectors.map((s) =>
+    `${s.sector} ${s.guidelines.length}`).join("; ")}.`;
 
 /** The general guidelines alone, from the whole study (a draft in
  * parts, LEDGER 4mj). */
