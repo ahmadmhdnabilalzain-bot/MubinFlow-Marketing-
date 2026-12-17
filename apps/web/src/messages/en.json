@@ -600,6 +600,7 @@
       "invoices": "Invoices",
       "none": "No order yet.",
       "noInvoice": "No invoice yet.",
+      "cardInvoice": "Open the card payment invoice",
       "pay": "Go to payment",
       "pdf": "Invoice (PDF)",
       "month": "{month}",

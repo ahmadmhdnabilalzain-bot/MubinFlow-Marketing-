@@ -1,0 +1,25 @@
+# sessionForm for a website order, AED 1,500, one line
+mode=payment
+success_url=https://example.test/ok
+cancel_url=https://example.test/no
+client_reference_id=C-TEST-2026-12-website
+customer_email=owner@example.test
+metadata[client]=C-TEST
+metadata[order]=C-TEST-2026-12-website
+metadata[period]=C-TEST-2026-12-website
+adaptive_pricing[enabled]=false
+payment_intent_data[statement_descriptor_suffix]=MUBINFLOW
+invoice_creation[enabled]=true
+invoice_creation[invoice_data][custom_fields][0][name]=Seller
+invoice_creation[invoice_data][custom_fields][0][value]=quotesdone technologies
+invoice_creation[invoice_data][custom_fields][1][name]=Licence
+invoice_creation[invoice_data][custom_fields][1][value]=Dubai DET licence 1633275
+invoice_creation[invoice_data][footer]=quotesdone technologies, Dubai DET licence 1633275. Product: MubinFlow.
+invoice_creation[invoice_data][metadata][order]=C-TEST-2026-12-website
+line_items[0][quantity]=1
+line_items[0][price_data][currency]=aed
+line_items[0][price_data][unit_amount]=150000
+line_items[0][price_data][product_data][name]=MubinFlow - Website
+
+# raw body
+mode=payment&success_url=https%3A%2F%2Fexample.test%2Fok&cancel_url=https%3A%2F%2Fexample.test%2Fno&client_reference_id=C-TEST-2026-12-website&customer_email=owner%40example.test&metadata%5Bclient%5D=C-TEST&metadata%5Border%5D=C-TEST-2026-12-website&metadata%5Bperiod%5D=C-TEST-2026-12-website&adaptive_pricing%5Benabled%5D=false&payment_intent_data%5Bstatement_descriptor_suffix%5D=MUBINFLOW&invoice_creation%5Benabled%5D=true&invoice_creation%5Binvoice_data%5D%5Bcustom_fields%5D%5B0%5D%5Bname%5D=Seller&invoice_creation%5Binvoice_data%5D%5Bcustom_fields%5D%5B0%5D%5Bvalue%5D=quotesdone+technologies&invoice_creation%5Binvoice_data%5D%5Bcustom_fields%5D%5B1%5D%5Bname%5D=Licence&invoice_creation%5Binvoice_data%5D%5Bcustom_fields%5D%5B1%5D%5Bvalue%5D=Dubai+DET+licence+1633275&invoice_creation%5Binvoice_data%5D%5Bfooter%5D=quotesdone+technologies%2C+Dubai+DET+licence+1633275.+Product%3A+MubinFlow.&invoice_creation%5Binvoice_data%5D%5Bmetadata%5D%5Border%5D=C-TEST-2026-12-website&line_items%5B0%5D%5Bquantity%5D=1&line_items%5B0%5D%5Bprice_data%5D%5Bcurrency%5D=aed&line_items%5B0%5D%5Bprice_data%5D%5Bunit_amount%5D=150000&line_items%5B0%5D%5Bprice_data%5D%5Bproduct_data%5D%5Bname%5D=MubinFlow+-+Website
