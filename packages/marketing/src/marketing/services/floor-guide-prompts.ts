@@ -95,6 +95,12 @@ const LIMITS = `At most ${MARKETING_FLOOR_GENERAL_MAX} general and `
   + `${MARKETING_FLOOR_SECTOR_MAX} per sector, counted AFTER the changes: `
   + "to add to a full sector, drop as many of its ids.";
 
+const DROP = "A line with `sites left` was pruned by code: the sites "
+  + "named did not back it. Fix it so enough sites back it (a general "
+  + "guideline needs two), or drop its id if the study cannot back it at "
+  + "that minimum. A threshold refusal means our rule must meet or "
+  + "exceed the numbers the study measured (LEDGER 4mw). ";
+
 /** The writer's question; `back` is what the last round refused. */
 export function floorWriterPrompt(s: MarketingFloorStudy,
   back?: FloorBack): string {
@@ -108,10 +114,10 @@ export function floorWriterPrompt(s: MarketingFloorStudy,
   const above = "your last draft and the points sent back are above.";
   return back.base === undefined
     ? `${head}\n\n${sent}Round 2: ${above} Fix every point and answer `
-      + `with the whole JSON object again. ${LIMITS}\n${ask}`
+      + `with the whole JSON object again. ${DROP}${LIMITS}\n${ask}`
     : `${head}\n\n${sent}Round 2: ${above} Answer with only the `
       + "guidelines you change or add (same id replaces; a new id adds) "
-      + `and the ids to drop, nothing else. ${LIMITS}\n${TODO}${KEYS}`
+      + `and the ids to drop, nothing else. ${DROP}${LIMITS}\n${TODO}${KEYS}`
       + FLOOR_PATCH_SHAPE;
 }
 

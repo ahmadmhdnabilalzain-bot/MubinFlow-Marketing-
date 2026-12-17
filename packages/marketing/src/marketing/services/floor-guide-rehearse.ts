@@ -37,11 +37,17 @@ const gl = (id: string, point: string, sites: string[], n: number,
   sentence = `The ${point} point is met the way the study shows, case ${n}.`
 ) => ({ id, point, sentence, sites, check: CHECKS[n % 4] });
 
+/** The third site that `rh-colour-0` cites, and the checker will not
+ * accept: it is pruned from the guideline, which is filed with two. */
+const weak = (sites: Sites): string =>
+  (sites[15 % sites.length] as { id: string }).id;
+
 /** A general set from the sites a question lists. */
 function general(sites: Sites) {
   return POINTS.flatMap((p, k) => [0, 1].map((j) => gl(`rh-${p}-${j}`, p,
     [(sites[(k * 2 + j) % sites.length] as { id: string }).id,
-      (sites[(k * 2 + j + 7) % sites.length] as { id: string }).id],
+      (sites[(k * 2 + j + 7) % sites.length] as { id: string }).id,
+      ...(p === "colour" && j === 0 ? [weak(sites)] : [])],
     k + j)));
 }
 
@@ -154,10 +160,12 @@ export async function marketingFloorRehearse(i: { root: string;
       if (!slipped) { slipped = true; return "Verdicts below, in words."; }
       const refuse = !refused && ids.some((x) => x.startsWith("rh-type-0@"));
       refused ||= refuse;
+      const no = (id: string) => (refuse && id.startsWith("rh-type-0@"))
+        || id === `rh-colour-0@${weak(study.sites)}`;
       return JSON.stringify({ verdicts: ids.map((id) => ({ id,
-        ok: !(refuse && id.startsWith("rh-type-0@")), why: refuse
-          && id.startsWith("rh-type-0@")
-          ? "vague: no number a gate can read" : "backed" })) });
+        ok: !no(id), why: no(id) ? (id.startsWith("rh-type")
+          ? "vague: no number a gate can read"
+          : "its study did not measure this") : "backed" })) });
     }));
     need([...w1.limits, ...w2.limits].every((n) => n !== undefined
       && n <= marketingFloorMaxOut()), "every writer answer is limited "
@@ -182,6 +190,13 @@ export async function marketingFloorRehearse(i: { root: string;
     `${third.status}, ${c3.calls.length} checker and `
       + `${w3.calls.length} writer calls`);
     if (second.status === "accepted") {
+      const colour = second.guidelines.general.find((g) =>
+        g.id === "rh-colour-0");
+      need(second.rounds[0]!.dropped.length === 1 && colour?.sites.length
+        === 2 && !colour.sites.includes(weak(study.sites)), "a site the "
+        + "checker does not accept is pruned and the guideline is filed "
+        + "with the rest", `${second.rounds[0]!.dropped.length} dropped, `
+        + `${colour?.sites.length} sites left`);
       need(second.rounds.length === 2, "one round back was used",
         `${second.rounds.length} rounds`);
       const g = marketingLoadFloorGuidelines(tmp, floor);

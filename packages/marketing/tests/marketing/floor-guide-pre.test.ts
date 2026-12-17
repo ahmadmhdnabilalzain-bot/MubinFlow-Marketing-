@@ -7,6 +7,7 @@ import {
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { MARKETING_FLOOR_ROUNDS_BACK_MAX as BACK } from "@payroll/contract";
 import {
   marketingFloorCheckerCallUsd, marketingFloorCheckerCeilings,
   marketingFloorMaxOut,
@@ -41,7 +42,7 @@ describe("the rehearsal", () => {
         writerModel: WRITER_MODEL, checkerModel: CHECKER_MODEL });
       expect(r.problems).toEqual([]);
       expect(r.ok).toBe(true);
-      expect(r.steps).toHaveLength(10);
+      expect(r.steps).toHaveLength(11);
       expect(r.repairs).toBeGreaterThanOrEqual(2);
       expect(existsSync(path.join(root, FLOOR, "guidelines.json")))
         .toBe(false);
@@ -146,7 +147,7 @@ describe("the worst case and the time of an answer", () => {
       const first = plan.filter((c) => c.kind !== "revision");
       const rev = plan.find((c) => c.kind === "revision")!;
       const want = first.reduce((t, c) => t + cost(c), 0)
-        + 2 * cost(rev) + 2 * Math.max(...plan.map(cost));
+        + BACK * cost(rev) + 2 * Math.max(...plan.map(cost));
       expect(floorWorstCaseUsd(plan, PRICES)).toBeCloseTo(want, 10);
       expect(floorWorstCaseUsd(plan, { inUsdPerToken: 0,
         outUsdPerToken: 0 })).toBe(0);
@@ -168,7 +169,7 @@ describe("the worst case and the time of an answer", () => {
     const first = plan.filter((c) => c.kind !== "revision");
     const rev = plan.find((c) => c.kind === "revision")!;
     const dearest = Math.max(...plan.map(cost), ...checker);
-    const want = first.reduce((t, c) => t + cost(c), 0) + 2 * cost(rev)
+    const want = first.reduce((t, c) => t + cost(c), 0) + BACK * cost(rev)
       + checker.reduce((t, c) => t + c, 0) + 2 * dearest;
     expect(floorWorstCaseUsd(plan, PRICES, new Set(), checker))
       .toBeCloseTo(want, 8);

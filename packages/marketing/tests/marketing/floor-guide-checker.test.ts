@@ -28,7 +28,7 @@ describe("the checker", () => {
         .toEqual(["general-speed"]);
       if (out.status === "accepted") expect(out.guidelines.rounds).toBe(1);
     });
-  it("holds it for the operator after two rounds back, writing nothing",
+  it("holds it for the operator after four rounds back, writing nothing",
     async () => {
       const root = floorRoot();
       const sites = studyOf(root).sites;
@@ -38,10 +38,10 @@ describe("the checker", () => {
       const out = await marketingFloorGuidelines({ root, writer: w,
         checker: c });
       expect(out.status).toBe("held");
-      expect(w.calls).toHaveLength(3);
+      expect(w.calls).toHaveLength(5);
       expect(c.calls.slice(-2).every((k) => k.prompt.includes(
         "each of 2 items"))).toBe(true);
-      expect(out.costUsd).toBeCloseTo((3 + c.calls.length) * 0.5);
+      expect(out.costUsd).toBeCloseTo((5 + c.calls.length) * 0.5);
       expect(existsSync(path.join(root, FLOOR, "guidelines.json")))
         .toBe(false);
       expect(existsSync(path.join(root, FLOOR, "guidelines.md")))

@@ -3,8 +3,10 @@
 // guidelines; a seat of the other model family checks them against the
 // files. Code holds the order and the gates: the schema, the cited
 // sites, the two-site rule, no brand named, a verdict on every
-// guideline, at most two rounds back to the writer, then held for the
-// operator. Only an accepted set is written.
+// guideline, at most four rounds back to the writer, then held for the
+// operator. A site that does not back a guideline is pruned from it
+// (floor-guide-prune.ts); only a guideline left below its minimum, or
+// refused on a threshold, goes back. Only an accepted set is written.
 import {
   MARKETING_FLOOR_GENERAL_MAX, MARKETING_FLOOR_ROUNDS_BACK_MAX,
   MARKETING_FLOOR_SECTOR_MAX, marketingFloorGuidelineProblems,
@@ -31,9 +33,10 @@ import {
   floorDraftInParts, floorKeptPart, floorPartsDir, type PartStore,
   MARKETING_FLOOR_ONE_CALL_CHARS,
 } from "./floor-guide-parts";
+import { floorAllGuidelines, floorCheckBatches } from "./floor-guide-check";
 import {
-  floorAllGuidelines, floorCheckBatches, floorFoldVerdicts,
-} from "./floor-guide-check";
+  floorPrune, type FloorDropped, type FloorPruned,
+} from "./floor-guide-prune";
 import { FloorBudget } from "./floor-guide-guard";
 import {
   floorAnswerLimit, floorExpectOut, MARKETING_FLOOR_LIMITS,
@@ -62,6 +65,8 @@ export type MarketingFloorGuidelinesIn = {
 export type MarketingFloorRound = {
   round: number; problems: string[]; refused: FloorVerdict[];
   costUsd: number; checked: boolean;
+  /** The sites pruned from guidelines this round, with the reason. */
+  dropped: FloorDropped[];
 };
 export type MarketingFloorGuidelinesRun =
   | { status: "accepted"; guidelines: MarketingFloorGuidelines;
@@ -120,9 +125,11 @@ const kept = <T>(q: Seat, prompt: string, limit: number | undefined,
 
 /** The checker's verdicts on a draft: one call for each batch (the
  * study of the cited sites only), each held to its ceiling. A guideline
- * already found good as it stands is not read again. */
+ * already found good as it stands is not read again. The sites that do
+ * not back a guideline are then pruned from it, in code, from the
+ * answers as given, so a resumed run asks nothing again. */
 async function checked(study: MarketingFloorStudy, d: MarketingFloorDraft,
-  c: Seat, known: Map<string, string>): Promise<FloorVerdict[]> {
+  c: Seat, known: Map<string, string>): Promise<FloorPruned> {
   const out: FloorVerdict[] = [];
   for (const b of floorCheckBatches(study, d, known)) {
     const prompt = floorCheckBatchPrompt(b);
@@ -130,13 +137,13 @@ async function checked(study: MarketingFloorStudy, d: MarketingFloorDraft,
     out.push(...await kept(c, prompt, undefined, usd,
       FLOOR_VERDICT_SHAPE, (t) => readFloorVerdicts(t, b.items)));
   }
-  const folded = floorFoldVerdicts(out);
-  for (const g of floorAllGuidelines(d)) {
-    if (folded.find((v) => v.id === g.id)?.ok === true) {
-      known.set(g.id, JSON.stringify(g));
-    }
+  const sectorSites = new Map<string, number>();
+  for (const s of study.sites) {
+    sectorSites.set(s.sector, (sectorSites.get(s.sector) ?? 0) + 1);
   }
-  return folded;
+  const pruned = floorPrune(d, out, sectorSites);
+  for (const g of pruned.good) known.set(g.id, JSON.stringify(g));
+  return pruned;
 }
 
 type Step =
@@ -195,9 +202,11 @@ async function oneRound(i: MarketingFloorGuidelinesIn,
     system: FLOOR_CHECKER_SYSTEM, signal, spend, budget,
     ...keep(i.partsDir, i.checker.model) };
   try {
-    r.refused = (await checked(study, draft, c, known))
-      .filter((v) => !v.ok);
+    const pruned = await checked(study, draft, c, known);
+    r.refused = pruned.refused;
+    r.dropped = pruned.dropped;
     r.checked = true;
+    draft = pruned.draft;
   } catch (e) {
     r.problems.push(`the checker gave no usable verdicts: ${String(e)}`);
     return { next: "held", why: r.problems.at(-1) as string };
@@ -224,7 +233,7 @@ export async function marketingFloorGuidelines(i: MarketingFloorGuidelinesIn):
   const cost = () => rounds.reduce((t, r) => t + r.costUsd, 0);
   for (let n = 0; n <= MARKETING_FLOOR_ROUNDS_BACK_MAX; n += 1) {
     const r: MarketingFloorRound = { round: n, problems: [], refused: [],
-      costUsd: 0, checked: false };
+      costUsd: 0, checked: false, dropped: [] };
     rounds.push(r);
     const s = await oneRound(i, study, r, back, signal, budget,
       known);

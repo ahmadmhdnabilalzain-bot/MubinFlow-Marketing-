@@ -1,0 +1,4 @@
+(node:5512) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+worst case USD 8.60 in all (writer and checker, one cap; the checker's calls alone, at their ceilings, USD 4.79), 15 planned writer calls
+HELD for the operator: the writer gave no usable answer: Error: the run's failure budget of 2 is used; held (the sectors' shape is wrong: 0.guidelines.0.sentence: Invalid input: expected string, received undefined; 0.guidelines.0: Unrecognized key: "text"; 0.guidelines.1.sentence: Invalid input: expected str)

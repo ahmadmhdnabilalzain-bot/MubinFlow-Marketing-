@@ -1,0 +1,3 @@
+{"general":[{"id":"nav-short-menu","point":"navigation","sentence":"The top menu has no more than seven items, named by what the visitor wants, and a footer groups the remaining links.","sites":["ouraring.com","meritbeauty.com","arcteryx.com","eng.polene-paris.com"],"check":"page-capture"}],"sectors":[],"drop":[]}
+
+Files opened: the client-brief packet, pages 1, 3, 14, 15, 16, 17 and 18. I didn't open any pack files.
