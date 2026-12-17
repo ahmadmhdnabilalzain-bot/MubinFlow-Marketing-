@@ -6,18 +6,21 @@ import path from "node:path";
 import {
   marketingAdjustmentAsked, marketingBuildFactsOf, marketingFinalApproval,
   marketingHostingAnswered, marketingMayBuild, marketingOrderFacts,
+  marketingStepAgent,
   MARKETING_BUY_STEPS, MARKETING_HOST_CHOICES,
   type MarketingHostChoice, type MarketingJobEnv,
 } from "@payroll/marketing/marketing";
 import {
   fetchHttp, marketingCheckLiveAndFile, readBuildOf, systemResolver,
-  withTimeout,
+  withTimeout, type Http,
 } from "@payroll/marketing-site-deploy";
 import {
+  marketingCfDeleteAdvice, marketingConnectCloudflare,
   marketingConnectNext, marketingPlainProblems, marketingSiteCheck,
   type HostingDeps, type HostingNext, type Lang, dohLookup,
   marketingLiveHttp,
 } from "@payroll/marketing-domain-connect";
+import type { MarketingHostGrant } from "@payroll/contract";
 import type { HostKit } from "./kit";
 import type { Seat } from "./seat";
 
@@ -55,7 +58,9 @@ Promise<HostingNext | null> {
     : deps && { ...deps, lang };
   return d ? marketingConnectNext(h.domain, provider, d)
     : { kind: "connect", provider, route: null, guide: { ready: false,
-      text: "the site host's records are not set" },
+      text: "the site host's records are not set",
+      servedBy: marketingStepAgent("guide") },
+    preparedBy: marketingStepAgent("connection"),
     note: "the site host's records are not set" };
 }
 
@@ -69,11 +74,12 @@ export async function jobView(k: HostKit, client: string, job: string,
   const gate = await marketingMayBuild(s, client, job,
     await marketingBuildFactsOf(s, client, job, period));
   const pay = await marketingOrderFacts(s, client, job);
-  const [h, rounds, ap, lc] = await Promise.all([
+  const [h, rounds, ap, lc, gr] = await Promise.all([
     s.get(client, "job-hosting", job),
     s.list(client, "job-adjustment", (x) => x.jobNumber === job),
     s.list(client, "job-approval", (x) => x.jobNumber === job),
-    s.list(client, "job-live-check", (x) => x.jobNumber === job)]);
+    s.list(client, "job-live-check", (x) => x.jobNumber === job),
+    s.list(client, "job-grant", (x) => x.jobNumber === job)]);
   const paid = pay.orders.find((o) => o.id === pay.order)?.paid === true;
   const waiting = gate.missing.map((m) => m.artifact);
   return { job: j.record, gate: { ok: gate.ok, code: gate.code ?? null,
@@ -82,8 +88,19 @@ export async function jobView(k: HostKit, client: string, job: string,
   rounds: rounds.ok ? rounds.records.map((r) => r.record) : [],
   approval: ap.ok ? ap.records.map((r) => r.record).at(-1) ?? null : null,
   live: lc.ok ? lc.records.map((r) => r.record).at(-1) ?? null : null,
+  grant: grantView(gr.ok ? gr.records.map((r) => r.record).at(-1) : null),
   steps: MARKETING_BUY_STEPS.map((x) => x.id),
   next: await nextOf(h.ok ? h.record : null, job, deps, lang) };
+}
+
+/** The client's grant as the page shows it: never the token's
+ * reference, and the way to delete the token once we are done. */
+function grantView(g: MarketingHostGrant | null | undefined) {
+  if (!g) return null;
+  return { domain: g.domain, provider: g.provider,
+    state: g.revokedAt ? "ended" as const : "held" as const,
+    openEnded: g.openEnded, expiresAt: g.expiresAt ?? null,
+    advice: g.revokedAt ? marketingCfDeleteAdvice() : null };
 }
 
 const text = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
@@ -172,4 +189,33 @@ export async function checkConnected(k: HostKit, client: string,
   return r.passed ? { ok: true as const }
     : { ok: false as const, code: "not-ready", message:
       marketingPlainProblems(r, e, lang).join(" ").slice(0, 400) };
+}
+
+const CF_API: Http = withTimeout(fetchHttp, 15_000);
+const hoursOf = (f: FormData) => text(f, "hours") === "open" ? undefined
+  : Math.min(24 * 30, Math.max(1, Number(text(f, "hours")) || 24));
+
+/** The client gives the Cloudflare token back, in the secret field of
+ * the job page (never the chat). It is sealed at once, used by the
+ * web developer agent through the grant gate, and destroyed when the
+ * site is connected (LEDGER 4mb). The answer never carries the token. */
+export async function connectCloudflare(k: HostKit, seat: Seat,
+  client: string, job: string, f: FormData, deps?: HostingDeps | null,
+  api: Http = CF_API) {
+  const h = await k.ports.store.get(client, "job-hosting", job);
+  const d = deps === undefined ? hostingDeps(job, "en") : deps;
+  if (!h.ok || !h.record.domain) return { ok: false as const,
+    code: "no-hosting", message: "name the domain first" };
+  if (!d) return { ok: false as const, code: "no-records",
+    message: "the site host's records are not set" };
+  const r = await marketingConnectCloudflare({ env: envOf(k),
+    secrets: k.ports.secrets, adapter: k.capabilities.adapter, api,
+    http: d.http, lookup: d.lookup, records: d.records, now: d.now,
+    lang: d.lang }, { client, job, domain: h.record.domain,
+    token: text(f, "token") || undefined, validForHours: hoursOf(f) });
+  if (!r.ok) return { ok: false as const, code: r.code,
+    message: r.message.slice(0, 300) };
+  return r.done ? { ok: true as const } : { ok: false as const,
+    code: "not-ready", message: [...r.problems, ...r.clientAdvice]
+      .join(" ").slice(0, 400) };
 }

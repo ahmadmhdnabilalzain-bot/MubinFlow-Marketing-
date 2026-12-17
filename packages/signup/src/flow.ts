@@ -5,6 +5,9 @@ import {
   MARKETING_SIGNUP_COMING, MARKETING_SIGNUP_SERVICES,
   marketingMonthOrderId,
 } from "@payroll/contract";
+import {
+  marketingStepAgent, type MarketingStepAgent,
+} from "@payroll/marketing/marketing";
 import type { Book, Order } from "./book";
 import type { EmailProof } from "./email-proof";
 import { ensureInvoice, type Supplier } from "./invoice";
@@ -85,7 +88,8 @@ export function createFlow(d: FlowDeps) {
      * and both texts accepted at their current versions. */
     async complete(i: { email: string; business: string;
       mobile: string; terms: string; privacy: string }):
-    Promise<R<{ client: string; number: string; owner: Owner }>> {
+    Promise<R<{ client: string; number: string; owner: Owner;
+      receivedBy: MarketingStepAgent }>> {
       if (!verified.has(i.email)) {
         return refuse("email-not-proved", "Prove the e-mail first.");
       }
@@ -117,7 +121,7 @@ export function createFlow(d: FlowDeps) {
       verified.delete(i.email);
       return { ok: true, client, number: (await d.book.number(client))!,
         owner: { userId: `owner-${i.email}`.slice(0, 80),
-          name: business } };
+          name: business }, receivedBy: marketingStepAgent("sign-up") };
     },
     /** With a study fee set, the order that asks for it (once). With
      * none, null: the study starts at sign-up. */
@@ -136,7 +140,8 @@ export function createFlow(d: FlowDeps) {
     /** The order of a chosen tier for this month; not once it is
      * paid. A paid study fee is credited to the first order. */
     async choose(client: string, tier: string, service?: string):
-    Promise<R<{ order: Order; job?: string }>> {
+    Promise<R<{ order: Order; job?: string;
+      watchedBy: MarketingStepAgent }>> {
       if ((MARKETING_SIGNUP_COMING as readonly string[])
         .includes(service ?? "")) {
         return refuse("service-coming", "That service is coming soon.");
@@ -179,11 +184,11 @@ export function createFlow(d: FlowDeps) {
       const job = picked ? await d.book.openJob(client, id, picked,
         `Your ${picked}`) : null;
       return { ok: true, order: (await d.book.order(client, id))!,
-        ...(job ? { job } : {}) };
+        ...(job ? { job } : {}), watchedBy: marketingStepAgent("payment") };
     },
     async pay(client: string, id: string,
       urls: { success: string; cancel: string }):
-    Promise<R<{ url: string }>> {
+    Promise<R<{ url: string; watchedBy: MarketingStepAgent }>> {
       const o = await d.book.order(client, id);
       const a = o && await d.book.account(client);
       if (!o || !a) return refuse("no-order", "No such order.");
@@ -202,7 +207,8 @@ export function createFlow(d: FlowDeps) {
       if (!r.ok) return r;
       await d.book.saveOrder({ ...o, session: r.session,
         state: "awaiting-payment" });
-      return { ok: true, url: r.url };
+      return { ok: true, url: r.url,
+        watchedBy: marketingStepAgent("payment") };
     },
     markPaid,
   };

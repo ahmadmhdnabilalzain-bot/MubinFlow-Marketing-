@@ -54,6 +54,7 @@ import {
   MarketingJobTest, MarketingOrderFile, marketingJobEventKey,
   marketingStepRecordKey, MarketingJobHosting, MarketingAdjustmentRound,
   MarketingFinalApproval, MarketingLiveCheck, marketingRoundKey,
+  MarketingHostGrant, MarketingDnsChange,
 } from "@payroll/contract";
 import { MarketingGateRecord } from "../services/gate-record";
 import { MarketingPlanShown } from "../services/plan-shown";
@@ -226,6 +227,11 @@ export const MARKETING_COLLECTIONS = {
     (r) => `${r.jobNumber}/v${r.version}`, true),
   "job-live-check": def(MarketingLiveCheck,
     (r) => `${r.jobNumber}/${r.at}`, true),
+  // The client's grant over their DNS and every change made under it
+  // (LEDGER 4mb); the change log is only ever added to.
+  "job-grant": def(MarketingHostGrant, (r) => r.id),
+  "job-dns-change": def(MarketingDnsChange,
+    (r) => `${r.grant}/${String(r.seq).padStart(4, "0")}`, true),
 } as const;
 
 /** The name of a collection. */

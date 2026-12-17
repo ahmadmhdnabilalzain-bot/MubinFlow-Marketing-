@@ -25,11 +25,21 @@ describe("the route per provider", () => {
     expect(r.url).toMatch(/\/apply\?.*state=[0-9a-f]{32}/);
     expect(r.pending?.zone).toBe("thenationalnews.com");
   });
-  it("falls back to the delegate invite until then (GoDaddy)", async () => {
+  it("GoDaddy: the guide, then \"I have done this\"; no agent", async () => {
     const r = marketingRoute(await input("godaddy"));
-    expect(r.method).toBe("delegate-invite");
+    expect(r.method).toBe("manual-steps");
+    expect(r.agentActs).toBe(false);
+    expect(r.confirm).toBe("I have done this");
     expect(r.url).toBeUndefined();
-    expect(r.steps.join(" ")).toContain("ops@agency.test");
+    expect(r.steps.join(" ")).toContain("I have done this");
+    expect(r.steps.join(" ")).not.toContain("ops@agency.test");
+    expect(r.guide).toBe("godaddy");
+  });
+  it("only a route the agent can use says so", async () => {
+    const cf = marketingRoute(await input("cloudflare"));
+    expect(cf.agentActs).toBe(true);
+    expect(cf.confirm).toBeUndefined();
+    expect(cf.preparedBy).toMatchObject({ id: "web-developer" });
   });
   it("gives Cloudflare a scoped token link, DNS edit only", async () => {
     const r = marketingRoute(await input("cloudflare"));

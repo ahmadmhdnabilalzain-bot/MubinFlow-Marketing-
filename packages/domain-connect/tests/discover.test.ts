@@ -31,8 +31,8 @@ describe("discovery from recorded answers", () => {
   it("says what the chat offers now, and after our template", async () => {
     const g = await run("godaddy");
     expect(g.offer.now.map((o) => o.method))
-      .toEqual(["delegate-invite", "guide"]);
-    expect(g.offer.now[1]?.guide).toBe("godaddy");
+      .toEqual(["guide"]);
+    expect(g.offer.now[0]?.guide).toBe("godaddy");
     expect(g.offer.afterTemplate).toMatch(/Domain Connect: one link/);
     const c = await run("cloudflare");
     expect(c.offer.now.map((o) => o.method))

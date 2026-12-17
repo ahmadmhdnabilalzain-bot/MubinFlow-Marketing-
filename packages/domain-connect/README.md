@@ -9,7 +9,14 @@ the hosting link and the certificate only through a recorded grant.
   a fresh `state`; `marketingCheckReturn` refuses a missing, wrong, late
   or reused state, a provider error, or another return address.
 - `marketingRoute(input)`: our template when onboarded; else Cloudflare's
-  scoped token link; else GoDaddy's delegate invite; else manual steps.
+  scoped token link; else the guide and "I have done this" (GoDaddy's
+  delegate access is a person signing in, so the agent has no route
+  there); else manual steps.
+- `marketingConnectCloudflare`: the client's token (secret field) is
+  sealed; the grant is recorded; the web developer agent writes only A
+  at the apex and CNAME at www, through the gate, each answer logged;
+  the live site is checked; on success the grant ends and our copy of
+  the token is destroyed (the client is told where to delete theirs).
 - `marketingOpenGrant`, `marketingAuthorise`, `marketingRecordChange`,
   `marketingRevoke`: the grant and its gate. Refused: an expired or
   revoked grant, a scope not given, a name outside the domain, mail, and

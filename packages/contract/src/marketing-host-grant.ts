@@ -4,7 +4,7 @@
 // that read this record, and every change it makes is logged.
 import { z } from "zod";
 import { Timestamp, text } from "./primitives";
-import { MarketingClientId } from "./marketing-product-ids";
+import { MarketingClientId, MarketingSecretRef } from "./marketing-product-ids";
 import { MarketingJobNumber } from "./marketing-product-job";
 
 /** The route the client used, simplest first. */
@@ -22,7 +22,9 @@ export type MarketingGrantScope = z.infer<typeof MarketingGrantScope>;
 const later = (a: string, b: string) => Date.parse(a) <= Date.parse(b);
 
 /** One grant. Key: the job and the grant's `id`. It is written when
- * the client approves, and only `revokedAt` is added afterwards. */
+ * the client approves; afterwards only `revokedAt` is added, and
+ * `secretRef` is set when the client's token is sealed: a pointer into
+ * the Secrets port, never the token itself. */
 export const MarketingHostGrant = z.strictObject({
   id: text(1, 80),
   client: MarketingClientId,
@@ -36,6 +38,8 @@ export const MarketingHostGrant = z.strictObject({
   expiresAt: Timestamp.optional(),
   openEnded: z.boolean(),
   revokedAt: Timestamp.optional(),
+  /** Where the client's token is sealed, while the grant is held. */
+  secretRef: MarketingSecretRef.optional(),
   by: z.strictObject({ kind: z.literal("client"), id: text(1, 80) }),
 }).superRefine((g, ctx) => {
   const bad = (path: string, message: string) =>

@@ -6,8 +6,9 @@
 // The marketing package cannot import this one (it sits above it), so
 // the step is composed here from `marketingHostingAnswered`.
 import {
-  marketingHostingAnswered, marketingOk, type MarketingHostingAnswer,
-  type MarketingJobEnv,
+  marketingHostingAnswered, marketingOk, marketingStepAgent,
+  type MarketingHostingAnswer, type MarketingJobEnv,
+  type MarketingStepAgent,
 } from "@payroll/marketing/marketing";
 import type { Http } from "@payroll/marketing-site-deploy";
 import { marketingDiscover } from "./discover";
@@ -32,12 +33,12 @@ export type HostingDeps = {
 /** The provider's set-up guide for this client, or why there is none. */
 export type SetupGuide =
   | { ready: true; id: string; lang: Lang; steps: RenderedStep[];
-    screens: string[] }
-  | { ready: false; text: string };
+    screens: string[]; servedBy: MarketingStepAgent }
+  | { ready: false; text: string; servedBy: MarketingStepAgent };
 export type HostingNext =
   | { kind: "buy" }
   | { kind: "connect"; provider: string; route: Route | null;
-    guide: SetupGuide; note: string };
+    guide: SetupGuide; note: string; preparedBy: MarketingStepAgent };
 
 const TTL = 3600;
 
@@ -56,8 +57,10 @@ export function marketingGuideFor(
     [{ type: "A", name: "@", value: records.ip, ttl: TTL },
       { type: "CNAME", name: "www", value: records.cname, ttl: TTL }],
     lang, { nameServers });
+  const servedBy = marketingStepAgent("guide");
   return r.ok ? { ready: true, id: r.guide.id, lang, steps: r.steps,
-    screens: r.screens } : { ready: false, text: r.refusal };
+    screens: r.screens, servedBy }
+    : { ready: false, text: r.refusal, servedBy };
 }
 
 /** What the client does next to connect `domain` at `provider`. */
@@ -76,11 +79,12 @@ export async function marketingConnectNext(
     const known = discovery.provider.id !== "other";
     const name = known ? discovery.provider.name : provider;
     return { kind: "connect", provider: name, route,
-      guide: guideOf(name, discovery.nameServers), note: route.note };
+      guide: guideOf(name, discovery.nameServers), note: route.note,
+      preparedBy: marketingStepAgent("connection") };
   } catch (e) {
     // never a dead end: the guide, and why the route could not be read
     return { kind: "connect", provider, route: null,
-      guide: guideOf(provider),
+      guide: guideOf(provider), preparedBy: marketingStepAgent("connection"),
       note: `the provider could not be read: ${(e as Error).message}` };
   }
 }
@@ -96,5 +100,6 @@ export async function marketingHostingNext(
   const next: HostingNext = a.host === "none-yet" || !a.domain
     ? { kind: "buy" }
     : await marketingConnectNext(a.domain, a.registrar || a.host, d);
-  return marketingOk({ steps: r.steps, next });
+  return marketingOk({ steps: r.steps, next,
+    receivedBy: r.receivedBy });
 }

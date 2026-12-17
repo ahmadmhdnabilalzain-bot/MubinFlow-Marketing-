@@ -17,7 +17,7 @@ export { marketingCheckReturn, marketingGrantLink } from "./link";
 export type {
   GrantLink, LinkContext, PendingGrant, ReturnCheck,
 } from "./link";
-export { marketingRoute } from "./route";
+export { marketingRoute, MARKETING_DONE_BUTTON } from "./route";
 export type { Route, RouteInput } from "./route";
 export {
   marketingAuthorise, marketingGrantState, marketingOpenGrant,
@@ -49,3 +49,16 @@ export { marketingPlainProblems } from "./plain";
 export {
   marketingDraftFromJson, marketingDraftGuide, marketingDraftToJson,
 } from "./guide-draft";
+export {
+  marketingConnectCloudflare, marketingCfDeleteAdvice,
+  MARKETING_CF_PURPOSE,
+} from "./connect-cloudflare";
+export type {
+  Applied, CloudflareDeps, CloudflareInput, CloudflareOutcome,
+} from "./connect-cloudflare";
+export { marketingCfVerify, marketingCfZone, MARKETING_CF_API }
+  from "./cloudflare";
+export type { Cf, CfAnswer } from "./cloudflare";
+export { marketingSiteChanges, marketingSiteRule } from "./site-rule";
+export type { SiteRecords } from "./site-rule";
+export type { ExtraRule } from "./grant";
