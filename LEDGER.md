@@ -7059,3 +7059,22 @@ The owner's words are in
      its draft to them before hand-off, and rejects its own
      beginner-level work (plain lists, default type, stock layouts,
      no imagery, weak hierarchy).
+
+- **4nu** (2026-12-17) Owner: "once you finish a category i need a
+  confirmation that i has been studied fully from aspects including
+  text, visuals, motion, icons, texture, templates, menus,,,etc and
+  now its fully injected to the code in a way the agents will use it
+  as a reference that they can never go below." Meaning: a category
+  of references (website, SEO, brand and card, social, and any later
+  one) is closed only when every reference in it is studied on every
+  aspect: text and copy, visuals and imagery, type, colour, layout
+  and grid, motion, icons, texture and surface, templates and
+  repeated formats, menus and navigation (desktop, phone, footer),
+  interaction and states, forms, Arabic and right-to-left where
+  shown, speed and the phone experience. Each aspect per reference
+  has evidence (pictures, a recording for motion, notes) or is
+  marked absent from that site with a reason. Then the category is
+  injected: the floor gate and the agents' reference routine read it,
+  a test proves an agent and the gate use it, and a piece below it
+  fails. The lead then sends the owner a confirmation per category,
+  produced by code from those checks, never written by hand.
