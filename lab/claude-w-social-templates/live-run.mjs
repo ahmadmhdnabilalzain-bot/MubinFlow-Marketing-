@@ -11,7 +11,7 @@ import { costPiece } from "../../packages/spec-cost/src/index.ts";
 import { localOcr, makePiece, ocrReady, recordedJudge, recordedRefs,
   recordedSound, recordedTakes, recordedVoice, soundCosts, takeCost }
   from "../../packages/piece-make/src/index.ts";
-import { marketingFamiliesOf } from
+import { MARKETING_FAMILIES } from
   "../../packages/social-templates/src/index.ts";
 import { CLIENTS } from "./clients.mjs";
 
@@ -36,7 +36,10 @@ function specOf(id, kind, rows, lang) {
  * the picture cost is the metered job's (usage.jsonl). */
 const pictures = (client, kind) => ({ async picture(r, dir) {
   const k = kind === "story" ? "916" : "45";
-  const f = path.join(photos, `${client.photo}-${(r.index % 3) + 1}-${k}.jpg`);
+  // a post, a carousel and a story start on different pictures
+  const at = { picture: 0, carousel: 1, story: 2 }[kind] ?? 0;
+  const f = path.join(photos,
+    `${client.photo}-${((r.index + at) % 3) + 1}-${k}.jpg`);
   const to = path.join(dir, `raw-${r.index}.jpg`);
   fs.copyFileSync(f, to);
   return { file: to, costAedMicros: 0 };
@@ -69,7 +72,7 @@ async function one(c, kind, lang, family, before) {
     route: "ffmpeg", work: dir, comparison: recordedRefs(kind === "story"
       ? "picture" : kind, w, h),
     ...(before ? {} : { social: { sector: c.sector, clientKey: c.photo,
-      family, brand: c.brand, slides: rows.map(({ headline, ...r }) => r) } }) };
+      family, proof: true, brand: c.brand, slides: rows.map(({ headline, ...r }) => r) } }) };
   const t0 = Date.now();
   const r = await makePiece(spec, sheet, refs, seams(spec, sheet, c, kind));
   const ms = Date.now() - t0;
@@ -84,7 +87,7 @@ async function one(c, kind, lang, family, before) {
 
 const jobs = [];
 for (const c of Object.values(CLIENTS)) {
-  const fams = marketingFamiliesOf(c.sector).filter((f) => !only
+  const fams = MARKETING_FAMILIES.filter((f) => f.sector === c.sector).filter((f) => !only
     || only === "families" || f.id === only);
   for (const f of only === "before" ? [] : fams) for (const lang of
     ["en", "ar"]) {

@@ -1,3 +1,3 @@
-social floor statement-ar: back; ours {"type":7,"colour":7,"layout":7,"imagery":5,"clarity":8,"originality":4}; best {"type":7,"colour":7,"layout":7,"imagery":8,"clarity":6,"originality":7}
-  falls short: imagery 5 < 8
-  falls short: originality 4 < 7
+social floor statement-ar (median of 3): back; ours {"type":7,"colour":7,"layout":7,"imagery":7,"clarity":8,"originality":5}; best {"type":7,"colour":7,"layout":6,"imagery":8,"clarity":6,"originality":6}
+  falls short: imagery 7 < 8
+  falls short: originality 5 < 6

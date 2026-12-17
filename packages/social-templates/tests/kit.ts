@@ -40,4 +40,4 @@ export function photo(dir: string): string {
 
 export const input = (o: Partial<SlideInput> = {}): SlideInput =>
   ({ role: "post", shape: "4:5", lang: "en", brand: BRAND,
-    family: "hearth", copy: EN, index: 1, total: 3, ...o });
+    family: "hearth", copy: EN, index: 1, total: 3, proof: true, ...o });

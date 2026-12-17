@@ -11,3 +11,6 @@ comparison: the strip shows rival home and work pages, not their posts.
 Social floor: `tools/floor-social.mjs` (verdicts in `floor-social/`).
 Reel screen fix, one frame before and after: `shots/reel-before-after.jpg`
 (made by `reel-screen.mts`).
+
+Round 3: `floor-social/` holds the three-run median verdicts (round 2 single
+runs in `floor-social-r2/`). Pro pictures: `make-photos.mjs` (ONLY=pro).

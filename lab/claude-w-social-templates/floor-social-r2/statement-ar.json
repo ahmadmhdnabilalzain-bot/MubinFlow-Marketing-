@@ -1,0 +1,61 @@
+{
+  "job": "INT-social-templates",
+  "subject": "statement-ar",
+  "judge": "claude-opus-5-5",
+  "costUsd": 0.0886196,
+  "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "imagery": 5,
+    "clarity": 8,
+    "originality": 4
+  },
+  "rivals": [
+    {
+      "type": 7,
+      "colour": 7,
+      "layout": 7,
+      "imagery": 8,
+      "clarity": 6,
+      "originality": 6
+    },
+    {
+      "type": 5,
+      "colour": 5,
+      "layout": 4,
+      "imagery": 5,
+      "clarity": 4,
+      "originality": 3
+    },
+    {
+      "type": 6,
+      "colour": 6,
+      "layout": 6,
+      "imagery": 6,
+      "clarity": 5,
+      "originality": 7
+    }
+  ],
+  "outcome": "back",
+  "best": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "imagery": 8,
+    "clarity": 6,
+    "originality": 7
+  },
+  "falls": [
+    {
+      "criterion": "imagery",
+      "ours": 5,
+      "floor": 8
+    },
+    {
+      "criterion": "originality",
+      "ours": 4,
+      "floor": 7
+    }
+  ]
+}

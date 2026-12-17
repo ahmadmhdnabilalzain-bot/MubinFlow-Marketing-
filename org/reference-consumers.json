@@ -28,6 +28,17 @@
    ]
   },
   {
+   "path": "tools/floor-social.mjs",
+   "export": "main",
+   "needs": [
+    "pack"
+   ],
+   "call": "ensureReferences",
+   "before": [
+    "claudeAsk"
+   ]
+  },
+  {
    "path": "tools/floor-all.mjs",
    "export": "main",
    "needs": [

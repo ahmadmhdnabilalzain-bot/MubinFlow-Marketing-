@@ -6,9 +6,13 @@ const css = `
 .fam-panel{--hw:700;--lh:1.05;--grain:.1}
 .fam-panel .s{background:var(--g);color:var(--i)}
 .fam-panel .pic{position:relative;flex:none;height:56%;
-  clip-path:polygon(0 0,100% 0,100% 100%,0 82%);overflow:hidden}
+  overflow:hidden}
 .fam-panel .pic .ph{position:absolute;inset:0}
-[dir=rtl] .fam-panel .pic{clip-path:polygon(0 0,100% 0,100% 82%,0 100%)}
+.fam-panel .wave{position:absolute;left:0;bottom:-2px;width:100%;
+  height:150px;z-index:2}
+.fam-panel .wave .w1{fill:var(--g)}
+.fam-panel .wave .w2{fill:none;stroke:var(--a);stroke-width:10}
+[dir=rtl] .fam-panel .wave{transform:scaleX(-1)}
 .fam-panel .chip{position:absolute;top:50px;inset-inline-start:56px;
   z-index:2;display:flex;gap:16px;align-items:center;background:var(--g);
   color:var(--i);padding:14px 26px;border-radius:999px}
@@ -26,16 +30,14 @@ const css = `
 .fam-panel .txt::before{content:"";position:absolute;inset:0 0 0 0;
   background:radial-gradient(var(--gs) 3px,transparent 3.5px) 0 0/34px 34px;
   opacity:.9;z-index:-1}
-.fam-panel .stripe{position:absolute;left:0;right:0;height:38px;
-  background:var(--a);z-index:2;transform-origin:left top;
-  transform:skewY(var(--sk))}
-[dir=rtl] .fam-panel .stripe{transform-origin:right top;
-  transform:skewY(calc(var(--sk) * -1))}
+.fam-panel .waveb{position:absolute;left:0;top:-98px;width:100%;
+  height:100px}
+.fam-panel .waveb path{fill:var(--a)}
+[dir=rtl] .fam-panel .waveb{transform:scaleX(-1)}
 .fam-panel .full{position:absolute;inset:0;background-size:cover;
   background-position:center}
 .fam-panel .cv .box{position:relative;margin:auto 0 0;background:var(--a);
-  color:var(--ai);padding:54px 60px 60px;
-  clip-path:polygon(0 12%,100% 0,100% 100%,0 100%)}
+  color:var(--ai);padding:34px 60px 60px}
 .fam-panel .cv h1{color:var(--ai)}
 .fam-panel .nbig{font:800 190px/.8 var(--fd);color:var(--a)}
 .fam-panel .end{background:var(--a);color:var(--ai);justify-content:center;
@@ -49,24 +51,31 @@ const css = `
 .fam-panel .story .txt{padding-bottom:340px}
 `;
 
-const post = `<div class="s"><i class="stripe" style="top:45.9%;--sk:7.2deg">
-</i><div class="pic"><div class="ph" style="{bg}">
-</div></div><span class="chip">{brand}</span><span class="k"
+const wave = `<svg class="wave" viewBox="0 0 1080 150"
+preserveAspectRatio="none">
+<path class="w2" d="M0 70C220 10 380 130 600 78S900 20 1080 74"/>
+<path class="w1" d="M0 96C220 36 380 150 600 104S900 46 1080 100V150H0Z"/>
+</svg>`;
+const waveb = `<svg class="waveb" viewBox="0 0 1080 100"
+preserveAspectRatio="none">
+<path d="M0 60C240 0 420 100 640 50S920 10 1080 50V100H0Z"/></svg>`;
+
+const post = `<div class="s"><div class="pic"><div class="ph" style="{bg}">
+</div>${wave}</div><span class="chip">{brand}</span><span class="k"
 data-if="kicker">{kicker}</span><div class="txt"><h1 data-fit>{headline}
 </h1><p class="b" data-fit data-if="body">{body}</p>
 <span class="btn" data-if="cta">{cta}{icon:arrow}</span></div></div>`;
 
 const cover = `<div class="s cv"><div class="full" style="{bg}"></div>
 <div class="scrim-t"></div><span class="chip">{brand}</span><span class="k"
-data-if="kicker">{kicker}</span><div class="box"><h1 data-fit>{headline}
-</h1><span class="btn" style="background:var(--ai);color:var(--a)">
-{icon:swipe}{pair}</span></div></div>`;
+data-if="kicker">{kicker}</span><div class="box">${waveb}<h1 data-fit>
+{headline}</h1><span class="btn" style="background:var(--ai);
+color:var(--a)">{icon:swipe}{pair}</span></div></div>`;
 
-const inner = `<div class="s"><i class="stripe" style="top:36.1%;--sk:5.7deg">
-</i><div class="pic" style="height:44%"><div
-class="ph" style="{bg}"></div></div><span class="chip">{brand}</span>
-<div class="txt"><span class="nbig">{n}</span><h1 data-fit>{headline}</h1>
-<p class="b" data-fit data-if="body">{body}</p></div></div>`;
+const inner = `<div class="s"><div class="pic" style="height:44%"><div
+class="ph" style="{bg}"></div>${wave}</div><span class="chip">{brand}
+</span><div class="txt"><span class="nbig">{n}</span><h1 data-fit>
+{headline}</h1><p class="b" data-fit data-if="body">{body}</p></div></div>`;
 
 const closing = `<div class="s end grain"><span class="chip">{brand}</span>
 <span class="k" data-if="kicker" style="position:static;background:var(--ai);
@@ -75,16 +84,14 @@ color:var(--a);align-self:flex-start">{kicker}</span><h1 data-fit>
 <span class="btn" data-if="cta">{cta}{icon:arrow}</span>
 <span class="b" data-if="handle">{handle}</span></div>`;
 
-const story = `<div class="s story">
-<i class="stripe" style="top:49.2%;--sk:10.8deg"></i><div class="pic">
-<div class="ph"
-style="{bg}"></div></div><span class="chip">{brand}</span><span class="k"
-data-if="kicker">{kicker}</span><div class="txt"><h1 data-fit>{headline}
-</h1><p class="b" data-fit data-if="body">{body}</p>
+const story = `<div class="s story"><div class="pic"><div class="ph"
+style="{bg}"></div>${wave}</div><span class="chip">{brand}</span><span
+class="k" data-if="kicker">{kicker}</span><div class="txt"><h1 data-fit>
+{headline}</h1><p class="b" data-fit data-if="body">{body}</p>
 <span class="btn" data-if="cta">{cta}{icon:arrow}</span></div></div>`;
 
 export const PANEL: FamilyDef = { id: "panel", sector: "professional",
-  look: "slanted picture over a solid panel",
+  look: "calm wave between picture and panel",
   latin: "bricolage", arabic: "kufi", css,
   boxes: { post: { w: 950, lines: 3, max: 104, min: 50 },
     cover: { w: 900, lines: 3, max: 130, min: 56 },

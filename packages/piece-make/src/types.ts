@@ -65,6 +65,8 @@ export interface SocialRef {
   brand: MarketingSocialBrand;
   /** A family id; without one the client's pick for the sector. */
   family?: string;
+  /** A studio proof of a held family (never set for a client). */
+  proof?: boolean;
   /** Families other clients of the sector already have. */
   taken?: string[];
   /** Kicker, body, call to action and figure of each slide, by index;
