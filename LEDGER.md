@@ -7110,3 +7110,12 @@ The owner's words are in
   judge, check each file against its hash, and push new captures there,
   never here. The owner created the repository; the lead holds 263
   pictures there as of this entry.
+
+- **4ny** (2026-12-17) Owner: "just make sure always the knowledge,
+  references and whatever needed information is accessible and
+  utilized in the way it supposed to be". Meaning: every agent, gate
+  and judge that makes or checks a piece reaches the knowledge packs,
+  the floor guidelines and the reference pictures it needs before it
+  acts, and refuses to act when one is missing; it never runs on a
+  partial set. Rival media is fetched from the private references
+  repository (4nx) by hash, automatically.

@@ -624,5 +624,12 @@
       "tools/rival-pictures.test.mjs",
       "tools/media-proofs.test.mjs"
     ]
+  },
+  {
+    "id": "4ny",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": ["tools/references.test.mjs"],
+    "fix": "w-references-wired: gates and judges fetch or refuse"
   }
 ]
