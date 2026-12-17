@@ -6,7 +6,7 @@ const ev = { entries: [
   { id: 'a', pages: [{ kind: 'home', url: 'https://a.test',
     pictures: ['lab/w-visual-evidence/shots/a/home-desktop-first.webp'] },
   { kind: 'case', url: 'https://a.test/c',
-    pictures: [{ path: 'lab/owner-captures/x.webp', source: 'owner' }] }],
+    pictures: ['lab/owner-captures/x.webp'] }],
   aspects: { motion: { pictures: [], video: 'lab/w-visual-evidence/v.mp4' } } },
   { id: 'b', notSeen: { reason: 'wall' }, pages: [] },
 ] };

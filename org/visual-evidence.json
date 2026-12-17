@@ -14,58 +14,23 @@
   {
    "id": "looka.com",
    "source": "brand",
+   "pictureSource": "owner",
    "category": "brand",
    "date": "2026-12-17",
    "url": "https://looka.com",
    "pictures": [
-    {
-     "path": "lab/owner-captures/looka/home-desktop-first.webp",
-     "source": "owner"
-    },
-    {
-     "path": "lab/owner-captures/looka/home-desktop-full.webp",
-     "source": "owner"
-    },
-    {
-     "path": "lab/owner-captures/looka/home-phone-first.webp",
-     "source": "owner"
-    },
-    {
-     "path": "lab/owner-captures/looka/home-phone-full.webp",
-     "source": "owner"
-    },
-    {
-     "path": "lab/owner-captures/looka/pricing-desktop-first.webp",
-     "source": "owner"
-    },
-    {
-     "path": "lab/owner-captures/looka/pricing-desktop-full.webp",
-     "source": "owner"
-    },
-    {
-     "path": "lab/owner-captures/looka/pricing-phone-first.webp",
-     "source": "owner"
-    },
-    {
-     "path": "lab/owner-captures/looka/pricing-phone-full.webp",
-     "source": "owner"
-    },
-    {
-     "path": "lab/owner-captures/looka/work-desktop-first.webp",
-     "source": "owner"
-    },
-    {
-     "path": "lab/owner-captures/looka/work-desktop-full.webp",
-     "source": "owner"
-    },
-    {
-     "path": "lab/owner-captures/looka/work-phone-first.webp",
-     "source": "owner"
-    },
-    {
-     "path": "lab/owner-captures/looka/work-phone-full.webp",
-     "source": "owner"
-    }
+    "lab/owner-captures/looka/home-desktop-first.webp",
+    "lab/owner-captures/looka/home-desktop-full.webp",
+    "lab/owner-captures/looka/home-phone-first.webp",
+    "lab/owner-captures/looka/home-phone-full.webp",
+    "lab/owner-captures/looka/pricing-desktop-first.webp",
+    "lab/owner-captures/looka/pricing-desktop-full.webp",
+    "lab/owner-captures/looka/pricing-phone-first.webp",
+    "lab/owner-captures/looka/pricing-phone-full.webp",
+    "lab/owner-captures/looka/work-desktop-first.webp",
+    "lab/owner-captures/looka/work-desktop-full.webp",
+    "lab/owner-captures/looka/work-phone-first.webp",
+    "lab/owner-captures/looka/work-phone-full.webp"
    ],
    "mapKinds": {
     "home": 1,
@@ -78,22 +43,10 @@
      "kind": "home",
      "url": "https://looka.com",
      "pictures": [
-      {
-       "path": "lab/owner-captures/looka/home-desktop-first.webp",
-       "source": "owner"
-      },
-      {
-       "path": "lab/owner-captures/looka/home-desktop-full.webp",
-       "source": "owner"
-      },
-      {
-       "path": "lab/owner-captures/looka/home-phone-first.webp",
-       "source": "owner"
-      },
-      {
-       "path": "lab/owner-captures/looka/home-phone-full.webp",
-       "source": "owner"
-      }
+      "lab/owner-captures/looka/home-desktop-first.webp",
+      "lab/owner-captures/looka/home-desktop-full.webp",
+      "lab/owner-captures/looka/home-phone-first.webp",
+      "lab/owner-captures/looka/home-phone-full.webp"
      ]
     },
     {
@@ -101,22 +54,10 @@
      "kind": "pricing",
      "url": "https://looka.com/pricing",
      "pictures": [
-      {
-       "path": "lab/owner-captures/looka/pricing-desktop-first.webp",
-       "source": "owner"
-      },
-      {
-       "path": "lab/owner-captures/looka/pricing-desktop-full.webp",
-       "source": "owner"
-      },
-      {
-       "path": "lab/owner-captures/looka/pricing-phone-first.webp",
-       "source": "owner"
-      },
-      {
-       "path": "lab/owner-captures/looka/pricing-phone-full.webp",
-       "source": "owner"
-      }
+      "lab/owner-captures/looka/pricing-desktop-first.webp",
+      "lab/owner-captures/looka/pricing-desktop-full.webp",
+      "lab/owner-captures/looka/pricing-phone-first.webp",
+      "lab/owner-captures/looka/pricing-phone-full.webp"
      ]
     },
     {
@@ -124,40 +65,19 @@
      "kind": "work",
      "url": "https://looka.com/work",
      "pictures": [
-      {
-       "path": "lab/owner-captures/looka/work-desktop-first.webp",
-       "source": "owner"
-      },
-      {
-       "path": "lab/owner-captures/looka/work-desktop-full.webp",
-       "source": "owner"
-      },
-      {
-       "path": "lab/owner-captures/looka/work-phone-first.webp",
-       "source": "owner"
-      },
-      {
-       "path": "lab/owner-captures/looka/work-phone-full.webp",
-       "source": "owner"
-      }
+      "lab/owner-captures/looka/work-desktop-first.webp",
+      "lab/owner-captures/looka/work-desktop-full.webp",
+      "lab/owner-captures/looka/work-phone-first.webp",
+      "lab/owner-captures/looka/work-phone-full.webp"
      ]
     }
    ],
    "aspects": {
     "copy": {
      "pictures": [
-      {
-       "path": "lab/owner-captures/looka/home-desktop-first.webp",
-       "source": "owner"
-      },
-      {
-       "path": "lab/owner-captures/looka/home-desktop-full.webp",
-       "source": "owner"
-      },
-      {
-       "path": "lab/owner-captures/looka/pricing-desktop-full.webp",
-       "source": "owner"
-      }
+      "lab/owner-captures/looka/home-desktop-first.webp",
+      "lab/owner-captures/looka/home-desktop-full.webp",
+      "lab/owner-captures/looka/pricing-desktop-full.webp"
      ],
      "notes": [
       [
@@ -171,14 +91,8 @@
     },
     "imagery": {
      "pictures": [
-      {
-       "path": "lab/owner-captures/looka/home-desktop-full.webp",
-       "source": "owner"
-      },
-      {
-       "path": "lab/owner-captures/looka/work-desktop-full.webp",
-       "source": "owner"
-      }
+      "lab/owner-captures/looka/home-desktop-full.webp",
+      "lab/owner-captures/looka/work-desktop-full.webp"
      ],
      "notes": [
       [
@@ -192,14 +106,8 @@
     },
     "type": {
      "pictures": [
-      {
-       "path": "lab/owner-captures/looka/home-desktop-first.webp",
-       "source": "owner"
-      },
-      {
-       "path": "lab/owner-captures/looka/home-desktop-full.webp",
-       "source": "owner"
-      }
+      "lab/owner-captures/looka/home-desktop-first.webp",
+      "lab/owner-captures/looka/home-desktop-full.webp"
      ],
      "notes": [
       [
@@ -211,14 +119,8 @@
     },
     "colour": {
      "pictures": [
-      {
-       "path": "lab/owner-captures/looka/home-desktop-first.webp",
-       "source": "owner"
-      },
-      {
-       "path": "lab/owner-captures/looka/home-desktop-full.webp",
-       "source": "owner"
-      }
+      "lab/owner-captures/looka/home-desktop-first.webp",
+      "lab/owner-captures/looka/home-desktop-full.webp"
      ],
      "notes": [
       "A single violet accent for buttons and links on white.",
@@ -228,14 +130,8 @@
     },
     "layout": {
      "pictures": [
-      {
-       "path": "lab/owner-captures/looka/home-desktop-full.webp",
-       "source": "owner"
-      },
-      {
-       "path": "lab/owner-captures/looka/home-phone-full.webp",
-       "source": "owner"
-      }
+      "lab/owner-captures/looka/home-desktop-full.webp",
+      "lab/owner-captures/looka/home-phone-full.webp"
      ],
      "notes": [
       "Centred hero, then alternating text and visual rows.",
@@ -245,10 +141,7 @@
     },
     "motion": {
      "pictures": [
-      {
-       "path": "lab/owner-captures/looka/home-desktop-first.webp",
-       "source": "owner"
-      }
+      "lab/owner-captures/looka/home-desktop-first.webp"
      ],
      "notes": [
       [
@@ -264,10 +157,7 @@
     },
     "icons": {
      "pictures": [
-      {
-       "path": "lab/owner-captures/looka/home-desktop-full.webp",
-       "source": "owner"
-      }
+      "lab/owner-captures/looka/home-desktop-full.webp"
      ],
      "notes": [
       [
@@ -282,10 +172,7 @@
     },
     "templates": {
      "pictures": [
-      {
-       "path": "lab/owner-captures/looka/home-desktop-full.webp",
-       "source": "owner"
-      }
+      "lab/owner-captures/looka/home-desktop-full.webp"
      ],
      "notes": [
       [
@@ -297,14 +184,8 @@
     },
     "menus": {
      "pictures": [
-      {
-       "path": "lab/owner-captures/looka/home-desktop-first.webp",
-       "source": "owner"
-      },
-      {
-       "path": "lab/owner-captures/looka/home-phone-first.webp",
-       "source": "owner"
-      }
+      "lab/owner-captures/looka/home-desktop-first.webp",
+      "lab/owner-captures/looka/home-phone-first.webp"
      ],
      "notes": [
       [
@@ -316,18 +197,9 @@
     },
     "interaction": {
      "pictures": [
-      {
-       "path": "lab/owner-captures/looka/home-desktop-full.webp",
-       "source": "owner"
-      },
-      {
-       "path": "lab/owner-captures/looka/work-desktop-full.webp",
-       "source": "owner"
-      },
-      {
-       "path": "lab/owner-captures/looka/pricing-desktop-full.webp",
-       "source": "owner"
-      }
+      "lab/owner-captures/looka/home-desktop-full.webp",
+      "lab/owner-captures/looka/work-desktop-full.webp",
+      "lab/owner-captures/looka/pricing-desktop-full.webp"
      ],
      "notes": [
       [
@@ -341,14 +213,8 @@
     },
     "forms": {
      "pictures": [
-      {
-       "path": "lab/owner-captures/looka/home-desktop-first.webp",
-       "source": "owner"
-      },
-      {
-       "path": "lab/owner-captures/looka/home-desktop-full.webp",
-       "source": "owner"
-      }
+      "lab/owner-captures/looka/home-desktop-first.webp",
+      "lab/owner-captures/looka/home-desktop-full.webp"
      ],
      "notes": [
       "One field, the company name, beside a Get started button.",
@@ -360,10 +226,7 @@
     },
     "speed": {
      "pictures": [
-      {
-       "path": "lab/owner-captures/looka/home-desktop-first.webp",
-       "source": "owner"
-      }
+      "lab/owner-captures/looka/home-desktop-first.webp"
      ],
      "notes": [
       "In the pane the home page was ready in about 0.7 seconds.",
@@ -372,18 +235,9 @@
     },
     "phone": {
      "pictures": [
-      {
-       "path": "lab/owner-captures/looka/home-phone-first.webp",
-       "source": "owner"
-      },
-      {
-       "path": "lab/owner-captures/looka/home-phone-full.webp",
-       "source": "owner"
-      },
-      {
-       "path": "lab/owner-captures/looka/pricing-phone-full.webp",
-       "source": "owner"
-      }
+      "lab/owner-captures/looka/home-phone-first.webp",
+      "lab/owner-captures/looka/home-phone-full.webp",
+      "lab/owner-captures/looka/pricing-phone-full.webp"
      ],
      "notes": [
       "Single column with a large headline and full-width button.",
@@ -628,10 +482,7 @@
      "absent": "No form on the pages captured; contact is by link."
     },
     "arabic": {
-     "absent": [
-      "No Arabic version offered: page language is unset and no",
-      "alternate-language links."
-     ]
+     "absent": "No Arabic version offered; page language is unset."
     },
     "speed": {
      "pictures": [
@@ -900,11 +751,7 @@
      ]
     },
     "arabic": {
-     "absent": [
-      "No Arabic version offered: page language is en, alternate",
-      "languages: x-default, en, en-US, fr, fr-FR, fr-CA, es, es-ES,",
-      "de, de-DE, pt, pt-PT, pt-BR."
-     ]
+     "absent": "No Arabic version offered; page language is en."
     },
     "speed": {
      "pictures": [
@@ -1232,10 +1079,7 @@
      ]
     },
     "arabic": {
-     "absent": [
-      "No Arabic version offered: page language is en and no",
-      "alternate-language links."
-     ]
+     "absent": "No Arabic version offered; page language is en."
     },
     "speed": {
      "pictures": [
@@ -1570,13 +1414,10 @@
      ]
     },
     "forms": {
-     "absent": "No form found on the home page; see the contact page picture."
+     "absent": "No form on the home page; see the contact page picture."
     },
     "arabic": {
-     "absent": [
-      "No Arabic version offered: page language is en and no",
-      "alternate-language links."
-     ]
+     "absent": "No Arabic version offered; page language is en."
     },
     "speed": {
      "pictures": [
@@ -1830,16 +1671,13 @@
      ]
     },
     "interaction": {
-     "absent": "No plain button was found on the first screen to test a hover."
+     "absent": "No plain button on the first screen to test a hover."
     },
     "forms": {
-     "absent": "No form found on the home page; see the contact page picture."
+     "absent": "No form on the home page; see the contact page picture."
     },
     "arabic": {
-     "absent": [
-      "No Arabic version offered: page language is en and no",
-      "alternate-language links."
-     ]
+     "absent": "No Arabic version offered; page language is en."
     },
     "speed": {
      "pictures": [
@@ -2140,10 +1978,7 @@
      ]
     },
     "arabic": {
-     "absent": [
-      "No Arabic version offered: page language is en-US and no",
-      "alternate-language links."
-     ]
+     "absent": "No Arabic version offered; page language is en-US."
     },
     "speed": {
      "pictures": [
@@ -2467,10 +2302,7 @@
      ]
     },
     "arabic": {
-     "absent": [
-      "No Arabic version offered: page language is en, alternate",
-      "languages: x-default."
-     ]
+     "absent": "No Arabic version offered; page language is en."
     },
     "speed": {
      "pictures": [
@@ -2773,10 +2605,7 @@
      ]
     },
     "arabic": {
-     "absent": [
-      "No Arabic version offered: page language is en and no",
-      "alternate-language links."
-     ]
+     "absent": "No Arabic version offered; page language is en."
     },
     "speed": {
      "pictures": [
@@ -3097,13 +2926,10 @@
      ]
     },
     "forms": {
-     "absent": "No form found on the home page; see the contact page picture."
+     "absent": "No form on the home page; see the contact page picture."
     },
     "arabic": {
-     "absent": [
-      "No Arabic version offered: page language is en and no",
-      "alternate-language links."
-     ]
+     "absent": "No Arabic version offered; page language is en."
     },
     "speed": {
      "pictures": [
@@ -3137,58 +2963,23 @@
   {
    "id": "lyfemarketing",
    "source": "social",
+   "pictureSource": "owner",
    "category": "social",
    "date": "2026-12-17",
    "url": "https://www.lyfemarketing.com",
    "pictures": [
-    {
-     "path": "lab/owner-captures/lyfemarketing/home-desktop-first.webp",
-     "source": "owner"
-    },
-    {
-     "path": "lab/owner-captures/lyfemarketing/home-desktop-full.webp",
-     "source": "owner"
-    },
-    {
-     "path": "lab/owner-captures/lyfemarketing/home-phone-first.webp",
-     "source": "owner"
-    },
-    {
-     "path": "lab/owner-captures/lyfemarketing/home-phone-full.webp",
-     "source": "owner"
-    },
-    {
-     "path": "lab/owner-captures/lyfemarketing/pricing-desktop-first.webp",
-     "source": "owner"
-    },
-    {
-     "path": "lab/owner-captures/lyfemarketing/pricing-desktop-full.webp",
-     "source": "owner"
-    },
-    {
-     "path": "lab/owner-captures/lyfemarketing/pricing-phone-first.webp",
-     "source": "owner"
-    },
-    {
-     "path": "lab/owner-captures/lyfemarketing/pricing-phone-full.webp",
-     "source": "owner"
-    },
-    {
-     "path": "lab/owner-captures/lyfemarketing/work-desktop-first.webp",
-     "source": "owner"
-    },
-    {
-     "path": "lab/owner-captures/lyfemarketing/work-desktop-full.webp",
-     "source": "owner"
-    },
-    {
-     "path": "lab/owner-captures/lyfemarketing/work-phone-first.webp",
-     "source": "owner"
-    },
-    {
-     "path": "lab/owner-captures/lyfemarketing/work-phone-full.webp",
-     "source": "owner"
-    }
+    "lab/owner-captures/lyfemarketing/home-desktop-first.webp",
+    "lab/owner-captures/lyfemarketing/home-desktop-full.webp",
+    "lab/owner-captures/lyfemarketing/home-phone-first.webp",
+    "lab/owner-captures/lyfemarketing/home-phone-full.webp",
+    "lab/owner-captures/lyfemarketing/pricing-desktop-first.webp",
+    "lab/owner-captures/lyfemarketing/pricing-desktop-full.webp",
+    "lab/owner-captures/lyfemarketing/pricing-phone-first.webp",
+    "lab/owner-captures/lyfemarketing/pricing-phone-full.webp",
+    "lab/owner-captures/lyfemarketing/work-desktop-first.webp",
+    "lab/owner-captures/lyfemarketing/work-desktop-full.webp",
+    "lab/owner-captures/lyfemarketing/work-phone-first.webp",
+    "lab/owner-captures/lyfemarketing/work-phone-full.webp"
    ],
    "mapKinds": {
     "home": 1,
@@ -3201,22 +2992,10 @@
      "kind": "home",
      "url": "https://www.lyfemarketing.com",
      "pictures": [
-      {
-       "path": "lab/owner-captures/lyfemarketing/home-desktop-first.webp",
-       "source": "owner"
-      },
-      {
-       "path": "lab/owner-captures/lyfemarketing/home-desktop-full.webp",
-       "source": "owner"
-      },
-      {
-       "path": "lab/owner-captures/lyfemarketing/home-phone-first.webp",
-       "source": "owner"
-      },
-      {
-       "path": "lab/owner-captures/lyfemarketing/home-phone-full.webp",
-       "source": "owner"
-      }
+      "lab/owner-captures/lyfemarketing/home-desktop-first.webp",
+      "lab/owner-captures/lyfemarketing/home-desktop-full.webp",
+      "lab/owner-captures/lyfemarketing/home-phone-first.webp",
+      "lab/owner-captures/lyfemarketing/home-phone-full.webp"
      ]
     },
     {
@@ -3224,22 +3003,10 @@
      "kind": "pricing",
      "url": "https://www.lyfemarketing.com/pricing",
      "pictures": [
-      {
-       "path": "lab/owner-captures/lyfemarketing/pricing-desktop-first.webp",
-       "source": "owner"
-      },
-      {
-       "path": "lab/owner-captures/lyfemarketing/pricing-desktop-full.webp",
-       "source": "owner"
-      },
-      {
-       "path": "lab/owner-captures/lyfemarketing/pricing-phone-first.webp",
-       "source": "owner"
-      },
-      {
-       "path": "lab/owner-captures/lyfemarketing/pricing-phone-full.webp",
-       "source": "owner"
-      }
+      "lab/owner-captures/lyfemarketing/pricing-desktop-first.webp",
+      "lab/owner-captures/lyfemarketing/pricing-desktop-full.webp",
+      "lab/owner-captures/lyfemarketing/pricing-phone-first.webp",
+      "lab/owner-captures/lyfemarketing/pricing-phone-full.webp"
      ]
     },
     {
@@ -3247,40 +3014,19 @@
      "kind": "work",
      "url": "https://www.lyfemarketing.com/work",
      "pictures": [
-      {
-       "path": "lab/owner-captures/lyfemarketing/work-desktop-first.webp",
-       "source": "owner"
-      },
-      {
-       "path": "lab/owner-captures/lyfemarketing/work-desktop-full.webp",
-       "source": "owner"
-      },
-      {
-       "path": "lab/owner-captures/lyfemarketing/work-phone-first.webp",
-       "source": "owner"
-      },
-      {
-       "path": "lab/owner-captures/lyfemarketing/work-phone-full.webp",
-       "source": "owner"
-      }
+      "lab/owner-captures/lyfemarketing/work-desktop-first.webp",
+      "lab/owner-captures/lyfemarketing/work-desktop-full.webp",
+      "lab/owner-captures/lyfemarketing/work-phone-first.webp",
+      "lab/owner-captures/lyfemarketing/work-phone-full.webp"
      ]
     }
    ],
    "aspects": {
     "copy": {
      "pictures": [
-      {
-       "path": "lab/owner-captures/lyfemarketing/home-desktop-first.webp",
-       "source": "owner"
-      },
-      {
-       "path": "lab/owner-captures/lyfemarketing/home-desktop-full.webp",
-       "source": "owner"
-      },
-      {
-       "path": "lab/owner-captures/lyfemarketing/pricing-desktop-first.webp",
-       "source": "owner"
-      }
+      "lab/owner-captures/lyfemarketing/home-desktop-first.webp",
+      "lab/owner-captures/lyfemarketing/home-desktop-full.webp",
+      "lab/owner-captures/lyfemarketing/pricing-desktop-first.webp"
      ],
      "notes": [
       "Hero names the service and the award in two short lines.",
@@ -3297,14 +3043,8 @@
     },
     "imagery": {
      "pictures": [
-      {
-       "path": "lab/owner-captures/lyfemarketing/home-desktop-first.webp",
-       "source": "owner"
-      },
-      {
-       "path": "lab/owner-captures/lyfemarketing/work-desktop-full.webp",
-       "source": "owner"
-      }
+      "lab/owner-captures/lyfemarketing/home-desktop-first.webp",
+      "lab/owner-captures/lyfemarketing/work-desktop-full.webp"
      ],
      "notes": [
       "Real team photo behind the hero gives the agency a human face.",
@@ -3321,14 +3061,8 @@
     },
     "type": {
      "pictures": [
-      {
-       "path": "lab/owner-captures/lyfemarketing/home-desktop-first.webp",
-       "source": "owner"
-      },
-      {
-       "path": "lab/owner-captures/lyfemarketing/pricing-desktop-first.webp",
-       "source": "owner"
-      }
+      "lab/owner-captures/lyfemarketing/home-desktop-first.webp",
+      "lab/owner-captures/lyfemarketing/pricing-desktop-first.webp"
      ],
      "notes": [
       [
@@ -3340,14 +3074,8 @@
     },
     "colour": {
      "pictures": [
-      {
-       "path": "lab/owner-captures/lyfemarketing/home-desktop-first.webp",
-       "source": "owner"
-      },
-      {
-       "path": "lab/owner-captures/lyfemarketing/home-desktop-full.webp",
-       "source": "owner"
-      }
+      "lab/owner-captures/lyfemarketing/home-desktop-first.webp",
+      "lab/owner-captures/lyfemarketing/home-desktop-full.webp"
      ],
      "notes": [
       "One sky-blue accent for buttons, links and the top promo bar.",
@@ -3360,14 +3088,8 @@
     },
     "layout": {
      "pictures": [
-      {
-       "path": "lab/owner-captures/lyfemarketing/home-desktop-full.webp",
-       "source": "owner"
-      },
-      {
-       "path": "lab/owner-captures/lyfemarketing/pricing-desktop-full.webp",
-       "source": "owner"
-      }
+      "lab/owner-captures/lyfemarketing/home-desktop-full.webp",
+      "lab/owner-captures/lyfemarketing/pricing-desktop-full.webp"
      ],
      "notes": [
       [
@@ -3380,10 +3102,7 @@
     },
     "motion": {
      "pictures": [
-      {
-       "path": "lab/owner-captures/lyfemarketing/home-desktop-first.webp",
-       "source": "owner"
-      }
+      "lab/owner-captures/lyfemarketing/home-desktop-first.webp"
      ],
      "notes": [
       [
@@ -3396,10 +3115,7 @@
     },
     "icons": {
      "pictures": [
-      {
-       "path": "lab/owner-captures/lyfemarketing/home-desktop-full.webp",
-       "source": "owner"
-      }
+      "lab/owner-captures/lyfemarketing/home-desktop-full.webp"
      ],
      "notes": [
       [
@@ -3415,10 +3131,7 @@
     },
     "texture": {
      "pictures": [
-      {
-       "path": "lab/owner-captures/lyfemarketing/home-desktop-full.webp",
-       "source": "owner"
-      }
+      "lab/owner-captures/lyfemarketing/home-desktop-full.webp"
      ],
      "notes": [
       "Dark overlay on the hero photo lets white type stay crisp.",
@@ -3433,14 +3146,8 @@
     },
     "menus": {
      "pictures": [
-      {
-       "path": "lab/owner-captures/lyfemarketing/home-desktop-first.webp",
-       "source": "owner"
-      },
-      {
-       "path": "lab/owner-captures/lyfemarketing/home-phone-first.webp",
-       "source": "owner"
-      }
+      "lab/owner-captures/lyfemarketing/home-desktop-first.webp",
+      "lab/owner-captures/lyfemarketing/home-phone-first.webp"
      ],
      "notes": [
       [
@@ -3456,18 +3163,9 @@
     },
     "interaction": {
      "pictures": [
-      {
-       "path": "lab/owner-captures/lyfemarketing/work-desktop-first.webp",
-       "source": "owner"
-      },
-      {
-       "path": "lab/owner-captures/lyfemarketing/work-desktop-full.webp",
-       "source": "owner"
-      },
-      {
-       "path": "lab/owner-captures/lyfemarketing/pricing-desktop-first.webp",
-       "source": "owner"
-      }
+      "lab/owner-captures/lyfemarketing/work-desktop-first.webp",
+      "lab/owner-captures/lyfemarketing/work-desktop-full.webp",
+      "lab/owner-captures/lyfemarketing/pricing-desktop-first.webp"
      ],
      "notes": [
       [
@@ -3480,10 +3178,7 @@
     },
     "forms": {
      "pictures": [
-      {
-       "path": "lab/owner-captures/lyfemarketing/home-desktop-full.webp",
-       "source": "owner"
-      }
+      "lab/owner-captures/lyfemarketing/home-desktop-full.webp"
      ],
      "notes": [
       [
@@ -3505,10 +3200,7 @@
     },
     "speed": {
      "pictures": [
-      {
-       "path": "lab/owner-captures/lyfemarketing/home-desktop-first.webp",
-       "source": "owner"
-      }
+      "lab/owner-captures/lyfemarketing/home-desktop-first.webp"
      ],
      "notes": [
       "Hero text and calls to action appear first, with images below.",
@@ -3517,18 +3209,9 @@
     },
     "phone": {
      "pictures": [
-      {
-       "path": "lab/owner-captures/lyfemarketing/home-phone-first.webp",
-       "source": "owner"
-      },
-      {
-       "path": "lab/owner-captures/lyfemarketing/home-phone-full.webp",
-       "source": "owner"
-      },
-      {
-       "path": "lab/owner-captures/lyfemarketing/pricing-phone-first.webp",
-       "source": "owner"
-      }
+      "lab/owner-captures/lyfemarketing/home-phone-first.webp",
+      "lab/owner-captures/lyfemarketing/home-phone-full.webp",
+      "lab/owner-captures/lyfemarketing/pricing-phone-first.webp"
      ],
      "notes": [
       [
@@ -3819,10 +3502,7 @@
      ]
     },
     "arabic": {
-     "absent": [
-      "No Arabic version offered: page language is en and no",
-      "alternate-language links."
-     ]
+     "absent": "No Arabic version offered; page language is en."
     },
     "speed": {
      "pictures": [
@@ -4137,10 +3817,7 @@
      "absent": "No form on the pages captured; contact is by link."
     },
     "arabic": {
-     "absent": [
-      "No Arabic version offered: page language is en and no",
-      "alternate-language links."
-     ]
+     "absent": "No Arabic version offered; page language is en."
     },
     "speed": {
      "pictures": [
@@ -4409,7 +4086,7 @@
      ]
     },
     "interaction": {
-     "absent": "No plain button was found on the first screen to test a hover."
+     "absent": "No plain button on the first screen to test a hover."
     },
     "forms": {
      "pictures": [
@@ -4424,10 +4101,7 @@
      ]
     },
     "arabic": {
-     "absent": [
-      "No Arabic version offered: page language is en-US and no",
-      "alternate-language links."
-     ]
+     "absent": "No Arabic version offered; page language is en-US."
     },
     "speed": {
      "pictures": [
@@ -4725,7 +4399,7 @@
      ]
     },
     "interaction": {
-     "absent": "No plain button was found on the first screen to test a hover."
+     "absent": "No plain button on the first screen to test a hover."
     },
     "forms": {
      "pictures": [
@@ -5070,13 +4744,10 @@
      ]
     },
     "forms": {
-     "absent": "No form found on the home page; see the contact page picture."
+     "absent": "No form on the home page; see the contact page picture."
     },
     "arabic": {
-     "absent": [
-      "No Arabic version offered: page language is en, alternate",
-      "languages: fr-fr, es-es, en-us, pt-br."
-     ]
+     "absent": "No Arabic version offered; page language is en."
     },
     "speed": {
      "pictures": [
@@ -5375,7 +5046,7 @@
      ]
     },
     "interaction": {
-     "absent": "No plain button was found on the first screen to test a hover."
+     "absent": "No plain button on the first screen to test a hover."
     },
     "forms": {
      "pictures": [
@@ -5390,10 +5061,7 @@
      ]
     },
     "arabic": {
-     "absent": [
-      "No Arabic version offered: page language is en, alternate",
-      "languages: en, es, pt-br, zh-hans, de."
-     ]
+     "absent": "No Arabic version offered; page language is en."
     },
     "speed": {
      "pictures": [
@@ -5710,13 +5378,10 @@
      ]
     },
     "forms": {
-     "absent": "No form found on the home page; see the contact page picture."
+     "absent": "No form on the home page; see the contact page picture."
     },
     "arabic": {
-     "absent": [
-      "No Arabic version offered: page language is en and no",
-      "alternate-language links."
-     ]
+     "absent": "No Arabic version offered; page language is en."
     },
     "speed": {
      "pictures": [
@@ -6044,13 +5709,10 @@
      ]
     },
     "forms": {
-     "absent": "No form found on the home page; see the contact page picture."
+     "absent": "No form on the home page; see the contact page picture."
     },
     "arabic": {
-     "absent": [
-      "No Arabic version offered: page language is en and no",
-      "alternate-language links."
-     ]
+     "absent": "No Arabic version offered; page language is en."
     },
     "speed": {
      "pictures": [
@@ -6364,10 +6026,7 @@
      ]
     },
     "arabic": {
-     "absent": [
-      "No Arabic version offered: page language is en-US and no",
-      "alternate-language links."
-     ]
+     "absent": "No Arabic version offered; page language is en-US."
     },
     "speed": {
      "pictures": [
@@ -6659,7 +6318,7 @@
      ]
     },
     "interaction": {
-     "absent": "No plain button was found on the first screen to test a hover."
+     "absent": "No plain button on the first screen to test a hover."
     },
     "forms": {
      "pictures": [
@@ -6677,10 +6336,7 @@
      ]
     },
     "arabic": {
-     "absent": [
-      "No Arabic version offered: page language is en, alternate",
-      "languages: en."
-     ]
+     "absent": "No Arabic version offered; page language is en."
     },
     "speed": {
      "pictures": [
@@ -7007,10 +6663,7 @@
      ]
     },
     "arabic": {
-     "absent": [
-      "No Arabic version offered: page language is en, alternate",
-      "languages: en."
-     ]
+     "absent": "No Arabic version offered; page language is en."
     },
     "speed": {
      "pictures": [
@@ -7258,10 +6911,7 @@
      ]
     },
     "arabic": {
-     "absent": [
-      "No Arabic version offered: page language is en-US, alternate",
-      "languages: en, ar, en-ae, en-us, en-gb, en-sa, x-default."
-     ]
+     "absent": "No Arabic version offered; page language is en-US."
     },
     "speed": {
      "pictures": [
@@ -7929,10 +7579,7 @@
      ]
     },
     "arabic": {
-     "absent": [
-      "No Arabic version offered: page language is en and no",
-      "alternate-language links."
-     ]
+     "absent": "No Arabic version offered; page language is en."
     },
     "speed": {
      "pictures": [
@@ -8227,13 +7874,10 @@
      ]
     },
     "forms": {
-     "absent": "No form found on the home page; see the contact page picture."
+     "absent": "No form on the home page; see the contact page picture."
     },
     "arabic": {
-     "absent": [
-      "No Arabic version offered: page language is en and no",
-      "alternate-language links."
-     ]
+     "absent": "No Arabic version offered; page language is en."
     },
     "speed": {
      "pictures": [
@@ -8887,10 +8531,7 @@
      ]
     },
     "arabic": {
-     "absent": [
-      "No Arabic version offered: page language is en and no",
-      "alternate-language links."
-     ]
+     "absent": "No Arabic version offered; page language is en."
     },
     "speed": {
      "pictures": [
@@ -9160,10 +8801,7 @@
      ]
     },
     "arabic": {
-     "absent": [
-      "No Arabic version offered: page language is en and no",
-      "alternate-language links."
-     ]
+     "absent": "No Arabic version offered; page language is en."
     },
     "speed": {
      "pictures": [
@@ -9470,10 +9108,7 @@
      ]
     },
     "arabic": {
-     "absent": [
-      "No Arabic version offered: page language is en, alternate",
-      "languages: en, de, x-default."
-     ]
+     "absent": "No Arabic version offered; page language is en."
     },
     "speed": {
      "pictures": [
@@ -9751,10 +9386,7 @@
      ]
     },
     "arabic": {
-     "absent": [
-      "No Arabic version offered: page language is en-US, alternate",
-      "languages: x-default, en-US, ja-JP, fr-FR."
-     ]
+     "absent": "No Arabic version offered; page language is en-US."
     },
     "speed": {
      "pictures": [
@@ -10068,10 +9700,7 @@
      ]
     },
     "arabic": {
-     "absent": [
-      "No Arabic version offered: page language is en, alternate",
-      "languages: x-default, en, fr."
-     ]
+     "absent": "No Arabic version offered; page language is en."
     },
     "speed": {
      "pictures": [
@@ -10331,13 +9960,10 @@
      ]
     },
     "forms": {
-     "absent": "No form found on the home page; see the contact page picture."
+     "absent": "No form on the home page; see the contact page picture."
     },
     "arabic": {
-     "absent": [
-      "No Arabic version offered: page language is en and no",
-      "alternate-language links."
-     ]
+     "absent": "No Arabic version offered; page language is en."
     },
     "speed": {
      "pictures": [
@@ -10612,11 +10238,7 @@
      "absent": "No form on the pages captured; contact is by link."
     },
     "arabic": {
-     "absent": [
-      "No Arabic version offered: page language is en-US, alternate",
-      "languages: en-US, en-GB, es-ES, fr-FR, de-DE, ja-JP, ko-KR,",
-      "x-default."
-     ]
+     "absent": "No Arabic version offered; page language is en-US."
     },
     "speed": {
      "pictures": [
@@ -10913,10 +10535,7 @@
      ]
     },
     "arabic": {
-     "absent": [
-      "No Arabic version offered: page language is en and no",
-      "alternate-language links."
-     ]
+     "absent": "No Arabic version offered; page language is en."
     },
     "speed": {
      "pictures": [
@@ -11208,10 +10827,7 @@
      ]
     },
     "arabic": {
-     "absent": [
-      "No Arabic version offered: page language is en and no",
-      "alternate-language links."
-     ]
+     "absent": "No Arabic version offered; page language is en."
     },
     "speed": {
      "pictures": [
@@ -11405,7 +11021,7 @@
      ]
     },
     "interaction": {
-     "absent": "No plain button was found on the first screen to test a hover."
+     "absent": "No plain button on the first screen to test a hover."
     },
     "forms": {
      "pictures": [
@@ -11420,10 +11036,7 @@
      ]
     },
     "arabic": {
-     "absent": [
-      "No Arabic version offered: page language is unset and no",
-      "alternate-language links."
-     ]
+     "absent": "No Arabic version offered; page language is unset."
     },
     "speed": {
      "pictures": [
@@ -11685,10 +11298,7 @@
      ]
     },
     "arabic": {
-     "absent": [
-      "No Arabic version offered: page language is en and no",
-      "alternate-language links."
-     ]
+     "absent": "No Arabic version offered; page language is en."
     },
     "speed": {
      "pictures": [
@@ -11969,10 +11579,7 @@
      "absent": "No form on the pages captured; contact is by link."
     },
     "arabic": {
-     "absent": [
-      "No Arabic version offered: page language is en-US and no",
-      "alternate-language links."
-     ]
+     "absent": "No Arabic version offered; page language is en-US."
     },
     "speed": {
      "pictures": [
@@ -12267,13 +11874,10 @@
      ]
     },
     "forms": {
-     "absent": "No form found on the home page; see the contact page picture."
+     "absent": "No form on the home page; see the contact page picture."
     },
     "arabic": {
-     "absent": [
-      "No Arabic version offered: page language is en and no",
-      "alternate-language links."
-     ]
+     "absent": "No Arabic version offered; page language is en."
     },
     "speed": {
      "pictures": [
@@ -12573,10 +12177,7 @@
      ]
     },
     "arabic": {
-     "absent": [
-      "No Arabic version offered: page language is en, alternate",
-      "languages: en, de, es, fr, it, nl, pl, pt, pt-BR, x-default."
-     ]
+     "absent": "No Arabic version offered; page language is en."
     },
     "speed": {
      "pictures": [
@@ -12831,16 +12432,7 @@
      ]
     },
     "arabic": {
-     "absent": [
-      "No Arabic version offered: page language is en, alternate",
-      "languages: x-default, en-ae, de-at, en-au, fr-be, en-bg, en-",
-      "bh, en-ca, en-ch, es-cl, es-co, en-cy, en-cz, de-de, en-dk,",
-      "en-ee, es-es, en-fi, fr-fr, en-gr, zh-hk, en-hr, en-hu, en-id,",
-      "en-ie, en-il, en-in, en-iq, it-it, ja-jp, ko-kr, en-kw, en-lk,",
-      "en-lt, fr-lu, en-lv, en-mt, es-mx, en-my, en-nl, en-no, en-np,",
-      "en-om, en-ph, en-pl, en-pt, en-qa, en-ro, ar-sa, en-se, en-sg,",
-      "en-si, en-sk, th-th, tr-tr, zh-tw, en-us, en-gb."
-     ]
+     "absent": "No Arabic version offered; page language is en."
     },
     "speed": {
      "pictures": [
@@ -13064,10 +12656,7 @@
      ]
     },
     "arabic": {
-     "absent": [
-      "No Arabic version offered: page language is en and no",
-      "alternate-language links."
-     ]
+     "absent": "No Arabic version offered; page language is en."
     },
     "speed": {
      "pictures": [
@@ -13337,10 +12926,7 @@
      ]
     },
     "arabic": {
-     "absent": [
-      "No Arabic version offered: page language is en and no",
-      "alternate-language links."
-     ]
+     "absent": "No Arabic version offered; page language is en."
     },
     "speed": {
      "pictures": [
@@ -13550,10 +13136,7 @@
      "absent": "No form on the pages captured; contact is by link."
     },
     "arabic": {
-     "absent": [
-      "No Arabic version offered: page language is en and no",
-      "alternate-language links."
-     ]
+     "absent": "No Arabic version offered; page language is en."
     },
     "speed": {
      "pictures": [
@@ -13819,11 +13402,7 @@
      ]
     },
     "arabic": {
-     "absent": [
-      "No Arabic version offered: page language is en, alternate",
-      "languages: cs, da, de, en, es, fi, fr, it, ja, ko, nb, nl, sv,",
-      "zh-CN, zh-TW, x-default."
-     ]
+     "absent": "No Arabic version offered; page language is en."
     },
     "speed": {
      "pictures": [
@@ -14058,20 +13637,7 @@
      ]
     },
     "arabic": {
-     "absent": [
-      "No Arabic version offered: page language is en, alternate",
-      "languages: ar-ae, bg, bs, ca, cs, da, de, de-at, de-ch, de-lu,",
-      "el, en-ad, en-ae, en-al, en-am, en-at, en-au, en-ba, en-be,",
-      "en-bg, en-ca, en-ch, en-cy, en-cz, en-de, en-dk, en-ee, en-es,",
-      "en-fi, en-fo, en-fr, en-gb, en-gg, en-gi, en-gr, en-hk, en-hr,",
-      "en-hu, en-ie, en-is, en-it, en-je, en-jp, en-kr, en-kw, en-li,",
-      "en-lt, en-lu, en-lv, en-md, en-me, en-mk, en-mt, en-my, en-nl,",
-      "en-no, en-nz, en-pl, en-pt, en-ro, en-rs, en-sa, en-se, en-sg,",
-      "en-si, en-sk, en-sm, en-tw, en-us, en-va, es-es, et, fi, fr,",
-      "fr-be, fr-ca, fr-ch, fr-lu, hr, hu, is, it, it-ch, ja, ko, lb,",
-      "lt, lv, mk, mt, nb, nl-be, nl-nl, no, pl, pt-pt, ro, sk, sl,",
-      "sq, sr, sv, x-default."
-     ]
+     "absent": "No Arabic version offered; page language is en."
     },
     "speed": {
      "pictures": [
@@ -14302,23 +13868,7 @@
      ]
     },
     "arabic": {
-     "absent": [
-      "No Arabic version offered: page language is en-US, alternate",
-      "languages: en-AU, ja-JP, zh-AT, zh-BE, zh-CA, zh-CH, zh-CZ,",
-      "zh-DE, zh-DK, zh-ES, zh-FI, zh-FR, zh-GB, zh-IE, zh-IT, zh-NL,",
-      "zh-NO, zh-PL, zh-SE, zh-US, zh, en-AT, en-BE, en-CA, en-CH,",
-      "en-CZ, en-DE, en-DK, en-ES, en-FI, en-FR, en-GB, en-IE, en-IT,",
-      "en-NL, en-NO, en-PL, en-SE, en-US, fr-AT, fr-BE, fr-CA, fr-CH,",
-      "fr-CZ, fr-DE, fr-DK, fr-ES, fr-FI, fr-FR, fr-GB, fr-IE, fr-IT,",
-      "fr-NL, fr-NO, fr-PL, fr-SE, fr-US, fr, de-AT, de-BE, de-CA,",
-      "de-CH, de-CZ, de-DE, de-DK, de-ES, de-FI, de-FR, de-GB, de-IE,",
-      "de-IT, de-NL, de-NO, de-PL, de-SE, de-US, de, no-AT, no-BE,",
-      "no-CA, no-CH, no-CZ, no-DE, no-DK, no-ES, no-FI, no-FR, no-GB,",
-      "no-IE, no-IT, no-NL, no-NO, no-PL, no-SE, no-US, no, es-AT,",
-      "es-BE, es-CA, es-CH, es-CZ, es-DE, es-DK, es-ES, es-FI, es-FR,",
-      "es-GB, es-IE, es-IT, es-NL, es-NO, es-PL, es-SE, es-US, es,",
-      "x-default."
-     ]
+     "absent": "No Arabic version offered; page language is en-US."
     },
     "speed": {
      "pictures": [
@@ -14528,7 +14078,7 @@
      ]
     },
     "interaction": {
-     "absent": "No plain button was found on the first screen to test a hover."
+     "absent": "No plain button on the first screen to test a hover."
     },
     "forms": {
      "pictures": [
@@ -14543,10 +14093,7 @@
      ]
     },
     "arabic": {
-     "absent": [
-      "No Arabic version offered: page language is en and no",
-      "alternate-language links."
-     ]
+     "absent": "No Arabic version offered; page language is en."
     },
     "speed": {
      "pictures": [
@@ -14740,7 +14287,7 @@
      ]
     },
     "interaction": {
-     "absent": "No plain button was found on the first screen to test a hover."
+     "absent": "No plain button on the first screen to test a hover."
     },
     "forms": {
      "pictures": [
@@ -14752,10 +14299,7 @@
      ]
     },
     "arabic": {
-     "absent": [
-      "No Arabic version offered: page language is en, alternate",
-      "languages: x-default, en, fr-CA."
-     ]
+     "absent": "No Arabic version offered; page language is en."
     },
     "speed": {
      "pictures": [
@@ -14968,7 +14512,7 @@
      ]
     },
     "interaction": {
-     "absent": "No plain button was found on the first screen to test a hover."
+     "absent": "No plain button on the first screen to test a hover."
     },
     "forms": {
      "pictures": [
@@ -14983,12 +14527,7 @@
      ]
     },
     "arabic": {
-     "absent": [
-      "No Arabic version offered: page language is en, alternate",
-      "languages: x-default, en, en-CA, en-GB, en-AU, fr-FR, en-FR,",
-      "en-IE, en-NL, de-DE, en-DE, en-DK, en-SE, es-ES, en-ES, it-IT,",
-      "en-IT."
-     ]
+     "absent": "No Arabic version offered; page language is en."
     },
     "speed": {
      "pictures": [
@@ -15214,10 +14753,7 @@
      ]
     },
     "arabic": {
-     "absent": [
-      "No Arabic version offered: page language is en and no",
-      "alternate-language links."
-     ]
+     "absent": "No Arabic version offered; page language is en."
     },
     "speed": {
      "pictures": [
@@ -15488,7 +15024,7 @@
      ]
     },
     "interaction": {
-     "absent": "No plain button was found on the first screen to test a hover."
+     "absent": "No plain button on the first screen to test a hover."
     },
     "forms": {
      "pictures": [
@@ -15503,10 +15039,7 @@
      ]
     },
     "arabic": {
-     "absent": [
-      "No Arabic version offered: page language is en and no",
-      "alternate-language links."
-     ]
+     "absent": "No Arabic version offered; page language is en."
     },
     "speed": {
      "pictures": [
@@ -15740,13 +15273,10 @@
      ]
     },
     "forms": {
-     "absent": "No form found on the home page; see the contact page picture."
+     "absent": "No form on the home page; see the contact page picture."
     },
     "arabic": {
-     "absent": [
-      "No Arabic version offered: page language is en and no",
-      "alternate-language links."
-     ]
+     "absent": "No Arabic version offered; page language is en."
     },
     "speed": {
      "pictures": [
@@ -15953,10 +15483,7 @@
      "absent": "No form on the pages captured; contact is by link."
     },
     "arabic": {
-     "absent": [
-      "No Arabic version offered: page language is nl, alternate",
-      "languages: nl, en, de, fr, x-default."
-     ]
+     "absent": "No Arabic version offered; page language is nl."
     },
     "speed": {
      "pictures": [
@@ -15981,7 +15508,7 @@
    }
   },
   {
-   "id": "finedinemenu.com-en",
+   "id": "finedinemenu.com/en",
    "source": "floor",
    "category": "website",
    "date": "2026-12-17",
@@ -16222,10 +15749,7 @@
      ]
     },
     "arabic": {
-     "absent": [
-      "No Arabic version offered: page language is en, alternate",
-      "languages: en, tr, ar, pt, es, de, x-default."
-     ]
+     "absent": "No Arabic version offered; page language is en."
     },
     "speed": {
      "pictures": [
@@ -16503,10 +16027,7 @@
      ]
     },
     "arabic": {
-     "absent": [
-      "No Arabic version offered: page language is en and no",
-      "alternate-language links."
-     ]
+     "absent": "No Arabic version offered; page language is en."
     },
     "speed": {
      "pictures": [
@@ -16756,10 +16277,7 @@
      ]
     },
     "arabic": {
-     "absent": [
-      "No Arabic version offered: page language is en-US and no",
-      "alternate-language links."
-     ]
+     "absent": "No Arabic version offered; page language is en-US."
     },
     "speed": {
      "pictures": [
@@ -16965,16 +16483,13 @@
      ]
     },
     "interaction": {
-     "absent": "No plain button was found on the first screen to test a hover."
+     "absent": "No plain button on the first screen to test a hover."
     },
     "forms": {
      "absent": "No form on the pages captured; contact is by link."
     },
     "arabic": {
-     "absent": [
-      "No Arabic version offered: page language is en and no",
-      "alternate-language links."
-     ]
+     "absent": "No Arabic version offered; page language is en."
     },
     "speed": {
      "pictures": [
@@ -17263,10 +16778,7 @@
      ]
     },
     "arabic": {
-     "absent": [
-      "No Arabic version offered: page language is en and no",
-      "alternate-language links."
-     ]
+     "absent": "No Arabic version offered; page language is en."
     },
     "speed": {
      "pictures": [
@@ -17546,10 +17058,7 @@
      ]
     },
     "arabic": {
-     "absent": [
-      "No Arabic version offered: page language is en and no",
-      "alternate-language links."
-     ]
+     "absent": "No Arabic version offered; page language is en."
     },
     "speed": {
      "pictures": [
@@ -17845,11 +17354,7 @@
      ]
     },
     "arabic": {
-     "absent": [
-      "No Arabic version offered: page language is en, alternate",
-      "languages: x-default, en, fr, fr-CA, es, en-GB, zh-CN, hi-IN,",
-      "ja-JP, pt-BR."
-     ]
+     "absent": "No Arabic version offered; page language is en."
     },
     "speed": {
      "pictures": [
@@ -18104,10 +17609,7 @@
      ]
     },
     "arabic": {
-     "absent": [
-      "No Arabic version offered: page language is en-US and no",
-      "alternate-language links."
-     ]
+     "absent": "No Arabic version offered; page language is en-US."
     },
     "speed": {
      "pictures": [
@@ -18341,16 +17843,13 @@
      ]
     },
     "interaction": {
-     "absent": "No plain button was found on the first screen to test a hover."
+     "absent": "No plain button on the first screen to test a hover."
     },
     "forms": {
-     "absent": "No form found on the home page; see the contact page picture."
+     "absent": "No form on the home page; see the contact page picture."
     },
     "arabic": {
-     "absent": [
-      "No Arabic version offered: page language is en and no",
-      "alternate-language links."
-     ]
+     "absent": "No Arabic version offered; page language is en."
     },
     "speed": {
      "pictures": [
@@ -18637,10 +18136,7 @@
      ]
     },
     "arabic": {
-     "absent": [
-      "No Arabic version offered: page language is en and no",
-      "alternate-language links."
-     ]
+     "absent": "No Arabic version offered; page language is en."
     },
     "speed": {
      "pictures": [
@@ -18821,16 +18317,13 @@
      ]
     },
     "interaction": {
-     "absent": "No plain button was found on the first screen to test a hover."
+     "absent": "No plain button on the first screen to test a hover."
     },
     "forms": {
      "absent": "No form on the pages captured; contact is by link."
     },
     "arabic": {
-     "absent": [
-      "No Arabic version offered: page language is en and no",
-      "alternate-language links."
-     ]
+     "absent": "No Arabic version offered; page language is en."
     },
     "speed": {
      "pictures": [
@@ -18854,7 +18347,7 @@
    }
   },
   {
-   "id": "awwwards-bbf",
+   "id": "awwwards.com/sites/bbf",
    "source": "floor",
    "category": "website",
    "date": "2026-12-17",
@@ -19027,7 +18520,7 @@
      ]
     },
     "interaction": {
-     "absent": "No plain button was found on the first screen to test a hover."
+     "absent": "No plain button on the first screen to test a hover."
     },
     "forms": {
      "pictures": [
@@ -19045,10 +18538,7 @@
      ]
     },
     "arabic": {
-     "absent": [
-      "No Arabic version offered: page language is en and no",
-      "alternate-language links."
-     ]
+     "absent": "No Arabic version offered; page language is en."
     },
     "speed": {
      "pictures": [
@@ -19075,7 +18565,7 @@
    }
   },
   {
-   "id": "awwwards-offfforum",
+   "id": "awwwards.com/sites/offfforum",
    "source": "floor",
    "category": "website",
    "date": "2026-12-17",
@@ -19236,7 +18726,7 @@
      ]
     },
     "interaction": {
-     "absent": "No plain button was found on the first screen to test a hover."
+     "absent": "No plain button on the first screen to test a hover."
     },
     "forms": {
      "pictures": [
@@ -19248,10 +18738,7 @@
      ]
     },
     "arabic": {
-     "absent": [
-      "No Arabic version offered: page language is en and no",
-      "alternate-language links."
-     ]
+     "absent": "No Arabic version offered; page language is en."
     },
     "speed": {
      "pictures": [
@@ -19278,7 +18765,7 @@
    }
   },
   {
-   "id": "awwwards-susie-jay",
+   "id": "awwwards.com/sites/susie-jay-a-journey-of-love",
    "source": "floor",
    "category": "website",
    "date": "2026-12-17",
@@ -19439,7 +18926,7 @@
      ]
     },
     "interaction": {
-     "absent": "No plain button was found on the first screen to test a hover."
+     "absent": "No plain button on the first screen to test a hover."
     },
     "forms": {
      "pictures": [
@@ -19451,10 +18938,7 @@
      ]
     },
     "arabic": {
-     "absent": [
-      "No Arabic version offered: page language is en and no",
-      "alternate-language links."
-     ]
+     "absent": "No Arabic version offered; page language is en."
     },
     "speed": {
      "pictures": [
@@ -19851,10 +19335,7 @@
      ]
     },
     "arabic": {
-     "absent": [
-      "No Arabic version offered: page language is en and no",
-      "alternate-language links."
-     ]
+     "absent": "No Arabic version offered; page language is en."
     },
     "speed": {
      "pictures": [

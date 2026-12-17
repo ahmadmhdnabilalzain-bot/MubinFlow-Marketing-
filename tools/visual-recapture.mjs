@@ -18,7 +18,8 @@ export function jobs(ev, only = null) {
   for (const e of ev.entries) {
     if (e.notSeen || (only && e.id !== only)) continue;
     for (const pg of e.pages) {
-      const pics = pg.pictures.filter((p) => typeof p === 'string');
+      const pics = pg.pictures.filter((p) => typeof p === 'string'
+        && !p.startsWith('lab/owner-captures'));
       if (!pics.length) continue;
       out.push({ id: e.id, kind: pg.kind ?? pg.label, url: pg.url, pics });
     }
