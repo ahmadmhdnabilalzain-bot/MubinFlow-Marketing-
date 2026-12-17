@@ -35,6 +35,13 @@ export const MARKETING_FLOOR_SITES_SHOWN = 3;
 /** The first judgement and the two returns the maker is given. */
 export const MARKETING_FLOOR_ROUNDS_MAX = 3;
 
+/** Where ours may be null with a reason that what the point scores is
+ * absent from the piece (no words in a picture, no motion in a still):
+ * at most this many points, a guard against dodging a hard point. */
+export const MARKETING_FLOOR_ABSENT_MAX = 3;
+/** Never absent: every picture and page has a layout and a palette. */
+export const MARKETING_FLOOR_ALWAYS_PRESENT = ["layout", "colour"] as const;
+
 const Score = z.number().min(0).max(10).nullable();
 /** A score from 0 to 10 for each point; null where it was not judged
  * (a still picture has no film, no load time and no phone). */
@@ -176,6 +183,11 @@ const shape = {
   /** Originality is the judge's own score for each candidate (LEDGER
    * 4mw); null where nothing was judged (the layout fingerprint). */
   oursOriginality: Score,
+  /** Why ours has no score on a point the judge could have scored: the
+   * judge's short reason that what it scores is absent from the piece
+   * (LEDGER 4mw). Only for a point that is null in `ours`. */
+  absent: z.partialRecord(z.enum(MARKETING_FLOOR_CRITERIA),
+    text(1, 200)).optional(),
   floor: z.array(z.strictObject({ url: Url, scores: MarketingFloorScores,
     originality: Score })).length(MARKETING_FLOOR_SITES_SHOWN),
   /** The highest floor score on each point. */
@@ -207,7 +219,23 @@ const shape = {
   outcome: z.enum(["pass", "back", "held"]),
   at: Timestamp,
 };
-type Shape = { [K in keyof typeof shape]: z.infer<typeof shape[K]> };
+type Shape = z.infer<z.ZodObject<typeof shape>>;
+
+/** Why the reasons for ours being absent on a point are not allowed. */
+export function marketingFloorAbsentProblems(ours: MarketingFloorScores,
+  absent: Partial<Record<MarketingFloorCriterion, string>>): string[] {
+  const keys = Object.keys(absent) as MarketingFloorCriterion[];
+  const out: string[] = [];
+  if (keys.some((c) => ours[c] !== null)) {
+    out.push("a reason is given for a point ours was scored on");
+  }
+  if (keys.length > MARKETING_FLOOR_ABSENT_MAX) {
+    out.push(`more than ${MARKETING_FLOOR_ABSENT_MAX} points are absent`);
+  }
+  if (keys.some((c) => (MARKETING_FLOOR_ALWAYS_PRESENT as readonly string[])
+    .includes(c))) out.push("layout and colour are never absent");
+  return out;
+}
 
 /** Why a verdict's figures do not follow from its scores; []. */
 export function marketingFloorFigureProblems(v: Shape): string[] {
@@ -237,6 +265,7 @@ export function marketingFloorFigureProblems(v: Shape): string[] {
     out.push("ours was not judged on any point and no re-skin sends it "
       + "back");
   }
+  out.push(...marketingFloorAbsentProblems(v.ours, v.absent ?? {}));
   if (new Set(v.guidelines.map((g) => g.id)).size !== v.guidelines.length) {
     out.push("a guideline is listed twice");
   }

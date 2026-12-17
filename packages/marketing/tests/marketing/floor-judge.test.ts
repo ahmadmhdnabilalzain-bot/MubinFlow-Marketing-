@@ -3,7 +3,8 @@
 // at least the best floor score on every point, and noticeably above the
 // best on aesthetics, usability and originality.
 import { describe, expect, it } from "vitest";
-import { MARKETING_FLOOR_MARGIN } from "@payroll/contract";
+import { MARKETING_FLOOR_ABSENT_MAX, MARKETING_FLOOR_MARGIN,
+  MarketingFloorVerdict } from "@payroll/contract";
 import {
   marketingFloorJudge, marketingFloorPick,
   type MarketingFloorCapture, type MarketingFloorJudgeDeps,
@@ -17,7 +18,7 @@ const cap = (who: string, lcp: number | null = 1000):
   { name: "film.mp4", bytes: enc.encode(who) }],
 measures: lcp === null ? null : { lcpMs: lcp, loadMs: 2000 } });
 
-type Table = Record<string, Record<string, number | null>>;
+type Table = Record<string, Record<string, unknown>>;
 const at = (n: number) => ({ type: n, colour: n, layout: n,
   navigation: n, imagery: n, motion: n, interaction: n, clarity: n,
   phone: n });
@@ -34,7 +35,8 @@ function judgeOf(table: Table, seen: { names: string[]; task: string }[] = [],
     for (const f of files) {
       const who = new TextDecoder().decode(f.bytes);
       const row = table[who] ?? at(5);
-      out[f.name[0] as string] = { ...row, originality: row["type"] ?? 5,
+      out[f.name[0] as string] = { originality:
+        typeof row["type"] === "number" ? row["type"] : 5, ...row,
         ...extra };
       if (who !== "ours") reskin[f.name[0] as string] = { yes: false };
     }
@@ -264,16 +266,15 @@ describe("the ten points (LEDGER 4mi)", () => {
     expect(Object.values(v.ours).every((x) => x !== null)).toBe(true);
     expect(Object.keys(v.ours)).toHaveLength(10);
   });
-  it("refuses a page the judge could not score on the phone", async () => {
+  it("refuses a page whose phone is null with no reason", async () => {
     const d = deps({ ...floorAt(), ours: { ...at(9), phone: null } });
-    d.judge = judgeOf({ ...floorAt(), ours: { ...at(9), phone: null } });
-    await expect(run(d)).rejects.toThrow("no score for phone");
+    await expect(run(d)).rejects.toThrow("null for phone with no reason");
   });
   it("refuses a picture the judge gave no colour", async () => {
-    const t = { ...floorAt(), ours: { ...at(9), colour: null } };
+    const t = { ...floorAt(), ours: { ...at(9), colour: null,
+      absent: { colour: "none" } } };
     await expect(run(deps(t), { kind: "pictures", subject: "c1",
-      ours: { files: [{ name: "page.png", bytes: enc.encode("ours") }] } }))
-      .rejects.toThrow("no score for colour");
+      ours: STILL })).rejects.toThrow("every picture and page has them");
   });
   it("lets a picture with no menu drawn go without navigation", async () => {
     const t = { ...floorAt(), ours: { ...at(9), navigation: null } };
@@ -288,5 +289,74 @@ describe("the ten points (LEDGER 4mi)", () => {
       floor: 8 });
     expect(v.falls.map((f) => f.criterion)).toEqual(["interaction",
       "usability"]);
+  });
+});
+
+const STILL = { files: [{ name: "page.png", bytes: enc.encode("ours") }] };
+const noWords = { ...at(9), type: null, originality: 9,
+  absent: { type: "no words in the picture" } };
+const pic = (t: Table, seen: { names: string[]; task: string }[] = []) =>
+  run(deps(t, keep, seen), { kind: "pictures", subject: "c1",
+    ours: STILL });
+
+describe("a null for ours needs a reason it is absent (LEDGER 4mw)", () => {
+  it("is accepted with a reason, compared and written", async () => {
+    const v = await pic({ ...floorAt(6, 7, 8), ours: noWords });
+    expect(v.ours.type).toBeNull();
+    expect(v.absent).toEqual({ type: "no words in the picture" });
+    expect(v.skipped).toContain("type");
+    expect(v.best.type).toBeNull();
+    expect(v.falls.map((f) => f.criterion)).not.toContain("type");
+    expect(v.outcome).toBe("pass");
+    expect(MarketingFloorVerdict.safeParse(v).success).toBe(true);
+  });
+  it("leaves the null out of the summaries", async () => {
+    const v = await pic({ ...floorAt(6, 7, 8), ours: noWords });
+    // aesthetics of ours: colour, layout, imagery = 9; no type.
+    expect(v.summary.ours.aesthetics).toBe(9);
+  });
+  it("is a slip without a reason: asked again once, then repaired",
+    async () => {
+      const t = { ...floorAt(6, 7, 8), ours: noWords };
+      const bare = { ...t, ours: { ...noWords, absent: undefined } };
+      const calls: string[] = [];
+      const d = deps(t);
+      d.judge = async (x) => {
+        calls.push(x.task);
+        return judgeOf(calls.length === 1 ? bare : t)(x);
+      };
+      const v = await run(d, { kind: "pictures", subject: "c1",
+        ours: STILL });
+      expect(calls).toHaveLength(2);
+      expect(calls[1]).toContain("null for type with no reason");
+      expect(v.absent).toEqual({ type: "no words in the picture" });
+    });
+  it("stops after the one repair when the reason is still missing",
+    async () => {
+      const t = { ...floorAt(), ours: { ...noWords, absent: undefined } };
+      await expect(pic(t)).rejects.toThrow("with no reason");
+    });
+  it("refuses more nulls than the limit", async () => {
+    const many = { ...at(9), type: null, imagery: null, clarity: null,
+      navigation: null, absent: { type: "a", imagery: "b", clarity: "c",
+        navigation: "d" } };
+    await expect(run(deps({ ...floorAt(), ours: many }))).rejects
+      .toThrow(`at most ${MARKETING_FLOOR_ABSENT_MAX} points`);
+  });
+  it("allows as many nulls as the limit", async () => {
+    const three = { ...at(9), type: null, motion: null, phone: null,
+      absent: { type: "a", motion: "b", phone: "c" } };
+    const v = await run(deps({ ...floorAt(), ours: three }));
+    expect(Object.keys(v.absent ?? {})).toHaveLength(3);
+  });
+  it("refuses a null layout even with a reason", async () => {
+    const t = { ...floorAt(), ours: { ...at(9), layout: null,
+      absent: { layout: "no layout" } } };
+    await expect(pic(t)).rejects.toThrow("layout");
+  });
+  it("asks for the reasons in the task", async () => {
+    const seen: { names: string[]; task: string }[] = [];
+    await pic({ ...floorAt(), ours: at(9) }, seen);
+    expect(seen[0]?.task).toContain('"absent"');
   });
 });

@@ -1,7 +1,8 @@
 // The floor of 47 reference sites (LEDGER 4mg), pinned.
 import { describe, expect, it } from "vitest";
 import {
-  MARKETING_FLOOR_CRITERIA, MARKETING_FLOOR_MARGIN,
+  MARKETING_FLOOR_ABSENT_MAX, MARKETING_FLOOR_CRITERIA,
+  MARKETING_FLOOR_MARGIN, marketingFloorAbsentProblems,
   MARKETING_FLOOR_SECTORS, MARKETING_FLOOR_SUMMARIES,
   MARKETING_FLOOR_SITES, MarketingFloorVerdict, type MarketingFloorScores,
   marketingFloorCompare, marketingFloorFileOf, marketingFloorFor,
@@ -159,5 +160,31 @@ describe("the verdict's figures", () => {
     expect(marketingFloorOutcome([], 1, 0, 0)).toBe("pass");
     expect(marketingFloorOutcome([], 1, 0, 1)).toBe("back");
     expect(marketingFloorOutcome([], 3, 0, 1)).toBe("held");
+  });
+});
+
+describe("a null for ours with a reason (LEDGER 4mw)", () => {
+  const nul = (...c: (typeof MARKETING_FLOOR_CRITERIA[number])[]) => ({
+    ...Object.fromEntries(MARKETING_FLOOR_CRITERIA.map((k) => [k, 8])),
+    ...Object.fromEntries(c.map((k) => [k, null])) }) as
+    MarketingFloorScores;
+  it("is allowed for a point ours was not scored on", () => {
+    expect(marketingFloorAbsentProblems(nul("type"),
+      { type: "no words" })).toEqual([]);
+  });
+  it("is refused for a point ours was scored on", () => {
+    expect(marketingFloorAbsentProblems(nul(), { type: "x" })).toHaveLength(1);
+  });
+  it("is refused for layout or colour", () => {
+    expect(marketingFloorAbsentProblems(nul("layout"),
+      { layout: "x" })).toHaveLength(1);
+    expect(marketingFloorAbsentProblems(nul("colour"),
+      { colour: "x" })).toHaveLength(1);
+  });
+  it("is refused beyond the limit", () => {
+    const four = ["type", "motion", "phone", "navigation"] as const;
+    expect(four.length).toBeGreaterThan(MARKETING_FLOOR_ABSENT_MAX);
+    expect(marketingFloorAbsentProblems(nul(...four),
+      Object.fromEntries(four.map((c) => [c, "x"])))).toHaveLength(1);
   });
 });
