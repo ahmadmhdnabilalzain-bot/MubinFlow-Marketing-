@@ -45,7 +45,7 @@ export function fit(head, opts, max = 72) {
   return n < opts.length ? `${s} (+${opts.length - n} more)` : s;
 }
 
-const clip = (s, max = 78) => (s.length > max ? `${s.slice(0, max - 3)}...`
+const clip = (s, max = 66) => (s.length > max ? `${s.slice(0, max - 3)}...`
   : s);
 
 export function controls(d) {
