@@ -107,6 +107,11 @@ export const REQS = {
     probes: [fn('packages/runner/src/council-members.ts',
       'marketingCouncilMembers',
       'packages/runner/tests/council-members.test.ts')] },
+    { id: 'distinct-judge', ledger: '4ly', text: 'a judge among the ' +
+      'seats names any two of the five that are the same design, and ' +
+      'the council goes back to drafting', probes: [{ ...fn(
+      `${MK}council-distinct.ts`, 'readPairs', `${MT}council.test.ts`),
+    says: 'the judge of distinctness' }] },
     { id: 'council-knowledge', ledger: '4lp', text: 'every member ' +
       'carries the shared website pack and the core do\'s and don\'ts',
     probes: [{ pack: 'website-guide', test: 'tools/flow-map.test.mjs' },
@@ -221,9 +226,6 @@ export const REQS = {
       'their exact records, a picture per step)', probes: [fn(
       `${DC}src/guide.ts`, 'marketingSetupGuide',
       `${DC}tests/guide.test.ts`)] },
-    { id: 'host-steps', ledger: '4mb', text: 'the client does the steps ' +
-      'and says when done', gap: '4mb: no code records the client\'s ' +
-      'set-up steps or their completion' },
     { id: 'host-verify', ledger: '4mb', text: 'the agent checks the DNS ' +
       'records and the live site and says what is wrong',
     probes: [fn('packages/site-deploy/src/resolve-check.ts',

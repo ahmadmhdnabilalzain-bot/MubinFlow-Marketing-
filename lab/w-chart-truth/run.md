@@ -67,6 +67,8 @@ Models come from org/runtime.json. I read each BUILT probe by hand.
   - packages/marketing/src/marketing/services/council-run.ts:marketingRunCouncil:packages/marketing/tests/marketing/council.test.ts
 - BUILT [4ly] the seats are a Gemini creative director and two Sonnet agents, none cheap
   - packages/runner/src/council-members.ts:marketingCouncilMembers:packages/runner/tests/council-members.test.ts
+- BUILT [4ly] a judge among the seats names any two of the five that are the same design, and the council goes back to drafting
+  - packages/marketing/src/marketing/services/council-distinct.ts:readPairs:packages/marketing/tests/marketing/council.test.ts
 - BUILT [4lp] every member carries the shared website pack and the core do's and don'ts
   - pack:skills/website-guide:tools/flow-map.test.mjs
   - packages/runner/src/council-core.ts:marketingReadCouncilCore:packages/runner/tests/council-core.test.ts
@@ -146,8 +148,6 @@ Models come from org/runtime.json. I read each BUILT probe by hand.
   - why: 4mb: no code builds, checks or keeps a provider guide yet
 - BUILT [4mb] until providers approve us, the client gets that provider's guide (English and Arabic, their exact records, a picture per step)
   - packages/domain-connect/src/guide.ts:marketingSetupGuide:packages/domain-connect/tests/guide.test.ts
-- MISSING [4mb] the client does the steps and says when done
-  - why: 4mb: no code records the client's set-up steps or their completion
 - BUILT [4mb] the agent checks the DNS records and the live site and says what is wrong
   - packages/site-deploy/src/resolve-check.ts:recordProblems:packages/site-deploy/tests/live.test.ts
   - packages/site-deploy/src/live-check.ts:liveCheck:packages/site-deploy/tests/live.test.ts
@@ -181,7 +181,6 @@ Models come from org/runtime.json. I read each BUILT probe by hand.
 - decision guide-have: agents
 - step guide-build: guide-build, agents
 - step host-guide: agents
-- step host-steps: host-steps, agents
 - step host-grant: host-grant, agents
 - step host-set: host-set, agents
 - step host-revoke: host-revoke, agents

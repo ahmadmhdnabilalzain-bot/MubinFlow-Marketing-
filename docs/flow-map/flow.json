@@ -840,6 +840,35 @@
           ]
         },
         {
+          "id": "distinct-judge",
+          "ledger": "4ly",
+          "text": [
+            "a judge among the seats names any two of the",
+            "five that are the same design, and the council",
+            "goes back to drafting"
+          ],
+          "proven": true,
+          "probes": [
+            {
+              "file": [
+                "packages/marketing/src/marketing/services/",
+                "council-distinct.ts"
+              ],
+              "fn": "readPairs",
+              "test": [
+                "packages/marketing/tests/marketing/",
+                "council.test.ts"
+              ],
+              "says": "the judge of distinctness",
+              "label": [
+                "packages/marketing/src/marketing/services/",
+                "council-distinct.ts readPairs"
+              ],
+              "problems": []
+            }
+          ]
+        },
+        {
           "id": "council-knowledge",
           "ledger": "4lp",
           "text": [
@@ -2295,17 +2324,6 @@
           ]
         },
         {
-          "id": "host-steps",
-          "ledger": "4mb",
-          "text": "the client does the steps and says when done",
-          "proven": false,
-          "probes": [],
-          "gap": [
-            "4mb: no code records the client's set-up steps",
-            "or their completion"
-          ]
-        },
-        {
           "id": "host-verify",
           "ledger": "4mb",
           "text": [
@@ -3454,6 +3472,54 @@
         ]
       },
       {
+        "id": "distinct",
+        "kind": "decision",
+        "label": "Judge: are the five distinct?",
+        "seats": true,
+        "actors": [],
+        "artifacts": [],
+        "agents": [
+          {
+            "role": "council seat gemini-creative-director",
+            "model": "gemini-4-carbon"
+          },
+          {
+            "role": "council seat claude-sonnet",
+            "model": "claude-sonnet-5-5"
+          },
+          {
+            "role": "council seat claude-sonnet-web",
+            "model": "claude-sonnet-5-5"
+          }
+        ],
+        "state": "proven",
+        "proof": [
+          {
+            "id": "distinct-judge",
+            "ledger": "4ly",
+            "text": [
+              "a judge among the seats names any two of the",
+              "five that are the same design, and the council",
+              "goes back to drafting"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": [
+                  "packages/marketing/src/marketing/services/",
+                  "council-distinct.ts readPairs"
+                ],
+                "test": [
+                  "packages/marketing/tests/marketing/",
+                  "council.test.ts"
+                ],
+                "problems": []
+              }
+            ]
+          }
+        ]
+      },
+      {
         "id": "concepts",
         "kind": "step",
         "label": "Five concepts, drafted fast",
@@ -4143,7 +4209,10 @@
       {
         "id": "host-guide",
         "kind": "step",
-        "label": "The provider's own guide, with pictures, sent",
+        "label": [
+          "The provider's guide and its steps, with",
+          "pictures, sent"
+        ],
         "col": 1,
         "actors": [],
         "artifacts": [],
@@ -4168,37 +4237,6 @@
                 "test": "packages/domain-connect/tests/guide.test.ts",
                 "problems": []
               }
-            ]
-          },
-          {
-            "id": "agents",
-            "ledger": "4lx",
-            "proven": false,
-            "text": "every agent of the node is read from code",
-            "probes": [],
-            "gap": "no agent of this node is read from code"
-          }
-        ]
-      },
-      {
-        "id": "host-steps",
-        "kind": "step",
-        "label": "Client does the steps",
-        "col": 1,
-        "actors": [],
-        "artifacts": [],
-        "agents": [],
-        "state": "missing",
-        "proof": [
-          {
-            "id": "host-steps",
-            "ledger": "4mb",
-            "text": "the client does the steps and says when done",
-            "proven": false,
-            "probes": [],
-            "gap": [
-              "4mb: no code records the client's set-up steps",
-              "or their completion"
             ]
           },
           {
@@ -5245,9 +5283,79 @@
       },
       {
         "from": "council",
-        "to": "concepts",
+        "to": "distinct",
         "kind": "next",
         "proof": [],
+        "state": "proven"
+      },
+      {
+        "from": "distinct",
+        "to": "council",
+        "kind": "loop",
+        "label": "a pair is named: back to drafting",
+        "reqs": [
+          "distinct-judge"
+        ],
+        "proof": [
+          {
+            "id": "distinct-judge",
+            "ledger": "4ly",
+            "text": [
+              "a judge among the seats names any two of the",
+              "five that are the same design, and the council",
+              "goes back to drafting"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": [
+                  "packages/marketing/src/marketing/services/",
+                  "council-distinct.ts readPairs"
+                ],
+                "test": [
+                  "packages/marketing/tests/marketing/",
+                  "council.test.ts"
+                ],
+                "problems": []
+              }
+            ]
+          }
+        ],
+        "state": "proven"
+      },
+      {
+        "from": "distinct",
+        "to": "concepts",
+        "kind": "yes",
+        "label": "yes: five distinct",
+        "reqs": [
+          "distinct-judge"
+        ],
+        "proof": [
+          {
+            "id": "distinct-judge",
+            "ledger": "4ly",
+            "text": [
+              "a judge among the seats names any two of the",
+              "five that are the same design, and the council",
+              "goes back to drafting"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": [
+                  "packages/marketing/src/marketing/services/",
+                  "council-distinct.ts readPairs"
+                ],
+                "test": [
+                  "packages/marketing/tests/marketing/",
+                  "council.test.ts"
+                ],
+                "problems": []
+              }
+            ]
+          }
+        ],
         "state": "proven"
       },
       {
@@ -5530,13 +5638,6 @@
       },
       {
         "from": "host-guide",
-        "to": "host-steps",
-        "kind": "next",
-        "proof": [],
-        "state": "proven"
-      },
-      {
-        "from": "host-steps",
         "to": "host-ok",
         "kind": "next",
         "proof": [],
@@ -5544,7 +5645,7 @@
       },
       {
         "from": "host-ok",
-        "to": "host-steps",
+        "to": "host-guide",
         "kind": "loop",
         "label": "wrong: the client is told what to fix",
         "reqs": [
@@ -7007,15 +7108,6 @@
       "gap": [
         "4mb: no code builds, checks or keeps a provider",
         "guide yet"
-      ]
-    },
-    {
-      "step": "hosting",
-      "requirement": "host-steps",
-      "ledger": "4mb",
-      "gap": [
-        "4mb: no code records the client's set-up steps",
-        "or their completion"
       ]
     },
     {

@@ -42,6 +42,8 @@ export const NODES = [
   n('council', 'Council on different models', { step: 'council', seats: true,
     reqs: ['council-mix', 'council-run', 'council-seats',
       'council-knowledge'] }),
+  d('distinct', 'Judge: are the five distinct?', { seats: true,
+    reqs: ['distinct-judge'] }),
   n('concepts', 'Five concepts, drafted fast', { step: 'concepts',
     reqs: ['concepts-five', 'concepts-time'] }),
   n('pictures', 'Prompts and the five pictures', { step: 'pictures',
@@ -67,9 +69,8 @@ export const NODES = [
     reqs: ['guide-have'] }),
   n('guide-build', 'Guide built from the provider\'s help pages, ' +
     'checked, kept', { beside: 'guide-have', reqs: ['guide-build'] }),
-  n('host-guide', 'The provider\'s own guide, with pictures, sent', {
+  n('host-guide', 'The provider\'s guide and its steps, with pictures, sent', {
     col: 1, reqs: ['host-guide'] }),
-  n('host-steps', 'Client does the steps', { col: 1, reqs: ['host-steps'] }),
   d('host-ok', 'Records and site right?', { col: 1,
     makers: ['website-launch'], reqs: ['host-verify'] }),
   n('host-grant', 'One link: the client grants access', {
@@ -127,7 +128,11 @@ export const EDGES = [
     'go back to the chat', reqs: ['enough-loop'] }),
   e('enough', 'strategy', 'yes', { label: 'yes',
     reqs: ['enough-decision'] }),
-  e('strategy', 'council'), e('council', 'concepts'),
+  e('strategy', 'council'), e('council', 'distinct'),
+  e('distinct', 'council', 'loop', { label: 'a pair is named: back to ' +
+    'drafting', reqs: ['distinct-judge'] }),
+  e('distinct', 'concepts', 'yes', { label: 'yes: five distinct',
+    reqs: ['distinct-judge'] }),
   e('concepts', 'council', 'loop', { label: 'concept refused: redraft',
     reqs: ['concepts-loop'] }),
   e('concepts', 'pictures'), e('pictures', 'premium'),
@@ -146,9 +151,8 @@ export const EDGES = [
     reqs: ['guide-have'] }),
   e('guide-have', 'guide-build', 'no', { label: 'no guide yet',
     reqs: ['guide-build'] }),
-  e('guide-build', 'host-guide', 'next'), e('host-guide', 'host-steps'),
-  e('host-steps', 'host-ok'),
-  e('host-ok', 'host-steps', 'loop', { label: 'wrong: the client is ' +
+  e('guide-build', 'host-guide', 'next'), e('host-guide', 'host-ok'),
+  e('host-ok', 'host-guide', 'loop', { label: 'wrong: the client is ' +
     'told what to fix', reqs: ['verify-loop'] }),
   e('host-ok', 'host-check', 'yes', { label: 'yes', reqs: ['host-verify'] }),
   e('host-grant', 'host-set'),

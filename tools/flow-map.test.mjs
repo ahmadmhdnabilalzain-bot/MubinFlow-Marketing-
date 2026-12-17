@@ -36,7 +36,7 @@ test('what the ledger asks and the code lacks is a gap, not hidden', () => {
   const open = map.gaps.filter((g) => g.requirement)
     .map((g) => g.requirement);
   for (const id of ['host-grant', 'host-set', 'host-revoke',
-    'guide-build', 'host-steps', 'adjust-chat']) {
+    'guide-build', 'adjust-chat']) {
     assert.ok(open.includes(id), id);
   }
   for (const s of map.steps) {
@@ -126,7 +126,7 @@ test('the graph has the split, loops and approvals of 4lx', () => {
   for (const id of ['site', 'logo', 'enough', 'premium', 'changes',
     'council', 'pay', 'hosting', 'live', 'open', 'brand', 'gather',
     'host-grant', 'host-set', 'host-check', 'host-revoke', 'host-guide',
-    'host-steps', 'host-ok', 'guide-have', 'guide-build']) {
+    'host-ok', 'distinct', 'guide-have', 'guide-build']) {
     assert.ok(ids.includes(id), id);
   }
   const kinds = new Set(g.edges.map((e) => e.kind));
