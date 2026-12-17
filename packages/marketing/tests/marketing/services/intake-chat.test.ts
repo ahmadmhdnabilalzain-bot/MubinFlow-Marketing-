@@ -3,6 +3,7 @@
 // the reviewer's recorded yes for the brief as it stands, and the
 // client's confirmation each stop the hand-over; a new site needs no
 // survey. The agent's words and headings are its own.
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { MarketingSignedIntake } from "@payroll/contract";
 import {
@@ -408,5 +409,62 @@ describe("the logo the survey found (LEDGER 4lx, 4lz-a)", () => {
     expect(await run([], false)).toBe(false);
     expect(await run([{ address: `${SITE}fav.png`, hint: "icon" }], true))
       .toBe(false);
+  });
+});
+
+const pack = (f: string) => readFileSync(new URL(
+  `../../../../../skills/client-onboarding/library/discovery/${f}.md`,
+  import.meta.url), "utf8");
+
+describe("two scenarios, two sets of questions (LEDGER 4ls)", () => {
+  it("the code asks different things of an upgrade and a new site",
+    async () => {
+      const rig = await chatRig([ask("x"), () => fin]);
+      const st = await ready(rig);
+      const asUpgrade = { ...st, scenario: "upgrade" as const,
+        floor: { ...st.floor, site: { value: SITE,
+          at: st.floor["site"]!.at } } };
+      expect(marketingChatProblems(st)).toEqual([]);
+      expect(marketingChatProblems(asUpgrade).join())
+        .toMatch(/an upgrade needs the survey/);
+      expect(rig.reviews[0]).toMatchObject({ scenario: "new" });
+    });
+  it("the two discovery guides differ, each on its own ground", () => {
+    const up = pack("upgrade");
+    const nu = pack("new-site");
+    expect(up).not.toEqual(nu);
+    expect(up).toMatch(/survey/i);
+    expect(nu).not.toMatch(/upload the original logo file/);
+    expect(nu).toMatch(/domain/i);
+    expect(nu).toMatch(/photo/i);
+    expect(up).toMatch(/current site/i);
+  });
+});
+
+describe("an upgrade asks for the original logo file (4lz-a)", () => {
+  it("the guide asks for the file and records where the logo came from",
+    () => {
+      const up = pack("upgrade");
+      expect(up).toMatch(/upload the original logo file/);
+      expect(up).toMatch(/`client-upload`/);
+      expect(up).toMatch(/`current-site`/);
+    });
+  it("the signed brand says whether the logo is the client's file or "
+    + "the copy from the site", async () => {
+    const give = [NEW_FLOOR[0]!, NEW_FLOOR[1]!, { field: "site",
+      value: SITE }];
+    const own = (from: "client-upload" | "current-site") => ({
+      ...BRAND_OWN, logo: { file: "logo.svg", from } });
+    for (const from of ["client-upload", "current-site"] as const) {
+      const rig = await chatRig([ask("Site?"), () => ({ say: "Looking.",
+        floor: give, brief: BRIEF }), ask("I see the site."),
+      () => ({ ...fin, floor: [], brandSource: own(from) }),
+      ask("Is that your logo?")], [YES]);
+      await rig.chat.start(OPEN);
+      await rig.chat.reply(CLIENT, SITE);
+      const r = await rig.chat.reply(CLIENT, "use my logo");
+      expect(r.ok && r.state.brandSource).toMatchObject({ kind: "existing",
+        logo: { from } });
+    }
   });
 });

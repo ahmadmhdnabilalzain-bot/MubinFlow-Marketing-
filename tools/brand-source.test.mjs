@@ -240,3 +240,50 @@ test('--brand is a cross-check: it cannot contradict the intake', () => {
   run(['init', o2, '--brand', 'existing', '--intake', inEx]);
   assert.deepEqual(JSON.parse(fs.readFileSync(o2, 'utf8')).brand, EXISTING);
 });
+
+// LEDGER 4lu: an existing brand is never changed by any step. It is
+// written once, at intake; no tool assigns it afterwards; and the
+// flow's later verbs leave it as it was.
+const WRITES = new RegExp('\\border\\w*\\.brand\\s*=[^=]|'
+  + '\\{\\s*\\.\\.\\.order\\w*,[^}]*\\bbrand\\s*:|'
+  + '\\bbrand\\s*:\\s*(next|new|other)\\w*', 'm');
+
+/** Tool files that write the order's brand, apart from the intake. */
+export function brandWriters(named) {
+  return Object.entries(named).filter(([f, t]) =>
+    !f.endsWith('visual-flow-init.mjs') && WRITES.test(t)).map(([f]) => f);
+}
+
+test('4lu: only the intake writes the brand of an order', () => {
+  const named = {};
+  for (const d of ['tools', 'tools/lib']) {
+    for (const f of fs.readdirSync(path.join(root, d))) {
+      if (f.endsWith('.mjs') && !/\.test\./.test(f)) {
+        named[`${d}/${f}`] = fs.readFileSync(path.join(root, d, f), 'utf8');
+      }
+    }
+  }
+  assert.deepEqual(brandWriters(named), []);
+  assert.deepEqual(brandWriters({ 'tools/x.mjs': 'order.brand = other;' }),
+    ['tools/x.mjs']);
+  assert.deepEqual(brandWriters({ 'tools/lib/visual-flow-init.mjs':
+    'order.brand = x;' }), []);
+});
+
+test('4lu: later verbs leave an existing brand as it was', () => {
+  const o = path.join(tmp, 'order5.json');
+  const inEx = file('in5.json', signedIntake({ brandSource: EXISTING }));
+  run(['init', o, '--intake', inEx, '--signed',
+    'client-brief,council-record']);
+  const before = fs.readFileSync(o, 'utf8');
+  assert.deepEqual(JSON.parse(before).brand, EXISTING);
+  run(['logo', o, file('l5.json', LOGO)]);
+  run(['paid', o]);
+  run(['step', o, file('r5.json', { artifact: 'website-concept',
+    role: 'creative-director', kind: 'make', orderFileVersion: 1,
+    points: [] })]);
+  assert.deepEqual(JSON.parse(fs.readFileSync(o, 'utf8')).brand, EXISTING);
+  // a concept that would change the brand is refused, not recorded
+  assert.match(conceptBrandProblems({ id: 'z', logo: 'new.svg',
+    palette: ['0B3D91', 'F2A900'] }, kept)[0], /replaces the logo/);
+});

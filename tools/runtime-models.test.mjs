@@ -54,3 +54,21 @@ test('every role names a model the runner can run', () => {
     assert.match(m, /^claude-/, `${id}: ${m}`);
   }
 });
+
+// LEDGER 4lf: the two agents that talk to clients run the top model in
+// their own agent files too, not only in org/runtime.json; and no other
+// runtime row may sit above them (no model outranks Opus here).
+test('4lf: account-manager and client-onboarding agent files run Opus',
+  () => {
+    for (const id of ['account-manager', 'client-onboarding']) {
+      const file = fs.readFileSync(`agents/${id}/agent.md`, 'utf8');
+      assert.match(file, new RegExp(`^model: ${OPUS}$`, 'm'), id);
+      assert.equal(models[id], OPUS);
+    }
+    const rank = (m) => /opus/.test(m) ? 3 : /sonnet/.test(m) ? 2 : 1;
+    for (const id of ['account-manager', 'client-onboarding']) {
+      for (const m of Object.values(models)) {
+        assert.ok(rank(models[id]) >= rank(m), `${id} outranked by ${m}`);
+      }
+    }
+  });
