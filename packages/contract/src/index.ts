@@ -128,6 +128,7 @@ export * from "./marketing-fields-b5";
 export * from "./marketing-fields-b7a";
 export * from "./marketing-fields-b7b";
 export * from "./marketing-figures";
+export * from "./marketing-floor-guidelines";
 export * from "./marketing-hidden-names";
 export * from "./marketing-host-grant";
 export * from "./marketing-id";

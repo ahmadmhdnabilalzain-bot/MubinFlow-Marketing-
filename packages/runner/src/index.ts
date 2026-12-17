@@ -25,3 +25,6 @@ export {
 export {
   marketingCouncilMembers, type MarketingCouncilSeatsConfig,
 } from "./council-members";
+export {
+  marketingFloorSeats, type MarketingFloorSeatsConfig,
+} from "./floor-seats";

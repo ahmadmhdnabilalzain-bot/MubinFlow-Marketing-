@@ -1,0 +1,13 @@
+[
+  {
+    "id": "4mj",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "packages/marketing/tests/marketing/floor-guide.test.ts",
+      "tools/floor-guidelines.test.mjs",
+      "lab/w-floor-guide/planted-faults.md"
+    ],
+    "fix": "Goal 1 is enforced. Goal 2 waits for w-floor-gate: packet and gate"
+  }
+]

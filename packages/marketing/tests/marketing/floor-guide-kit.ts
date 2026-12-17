@@ -1,0 +1,108 @@
+// A small floor for the guidelines tests: three real study files from
+// the craft folder (the sector is the file name), and scripted seats
+// that answer from the prompt the way a model would, with nothing paid.
+import {
+  cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import {
+  MARKETING_FLOOR_POINTS, type MarketingFloorDraft,
+  type MarketingFloorGuideline,
+} from "@payroll/contract";
+import {
+  marketingReadFloorStudy, type MarketingCouncilAsk,
+  type MarketingCouncilMember,
+} from "../../src/marketing";
+
+const CRAFT = path.resolve(__dirname,
+  "../../../../skills/web-developer/library/craft");
+export const FLOOR = "skills/web-developer/library/floor";
+
+/** A root holding the floor: type.md, art.md and added/three-d.md. */
+export function floorRoot(): string {
+  const root = mkdtempSync(path.join(tmpdir(), "floor-guide-"));
+  const dir = path.join(root, FLOOR);
+  mkdirSync(path.join(dir, "added"), { recursive: true });
+  cpSync(path.join(CRAFT, "study-set-type.md"), path.join(dir, "type.md"));
+  cpSync(path.join(CRAFT, "study-set-art.md"), path.join(dir, "art.md"));
+  cpSync(path.join(CRAFT, "study-set-3d.md"),
+    path.join(dir, "added", "three-d.md"));
+  return root;
+}
+
+export const studyOf = (root: string) => marketingReadFloorStudy(root);
+
+const SENTENCES: Record<string, string> = {
+  type: "Body text is at least 16 px with a line length under 75 characters.",
+  colour: "One ground colour, one text colour and one accent carry the page.",
+  layout: "The first screen shows what is offered, to whom, and one action.",
+  navigation: "The phone menu opens in one tap and shows the main action.",
+  imagery: "Every picture is made for the page and none is a stock photo.",
+  motion: "Every moving part has a still version when motion is reduced.",
+  interaction: "Each button and link shows a hover, focus and pressed state.",
+  content: "A stranger can say what is sold and to whom within five seconds.",
+  speed: "The largest paint on a plain phone connection is under 2.5 s.",
+  phone: "Every action on the page works with one thumb at 390 px wide.",
+};
+const CHECKS = ["picture", "page-capture", "film", "measure"] as const;
+
+/** A good draft for these sites: each point has a general guideline on
+ * two sites, each sector one extra on its own sites. */
+export function goodDraft(sites: { id: string; sector: string }[]):
+  MarketingFloorDraft {
+  const g = (n: number): MarketingFloorGuideline => ({
+    id: `general-${MARKETING_FLOOR_POINTS[n]}`,
+    point: MARKETING_FLOOR_POINTS[n] as MarketingFloorGuideline["point"],
+    sentence: SENTENCES[MARKETING_FLOOR_POINTS[n] as string] as string,
+    sites: [(sites[n % sites.length] as { id: string }).id,
+      (sites[(n + 3) % sites.length] as { id: string }).id],
+    check: CHECKS[n % 4] as MarketingFloorGuideline["check"] });
+  const sectors = [...new Set(sites.map((s) => s.sector))];
+  return { general: MARKETING_FLOOR_POINTS.map((_, n) => g(n)),
+    sectors: sectors.map((sector) => ({ sector, guidelines: [{
+      id: `${sector}-first-screen`, point: "layout",
+      sentence: `The ${sector} first screen names the offer in plain words.`,
+      sites: [(sites.find((s) => s.sector === sector) as { id: string }).id],
+      check: "picture" }] })) };
+}
+
+export type Call = { phase: string; system: string; prompt: string };
+export type Seat = MarketingCouncilMember & { calls: Call[] };
+
+/** A seat that answers from `say(n, call)`, n counting its calls. */
+export function seat(vendor: string, model: string,
+  say: (n: number, c: Call) => string | Error, costUsd = 0.5): Seat {
+  const calls: Call[] = [];
+  return { id: `${vendor}-seat`, vendor, model, calls,
+    async ask(a: MarketingCouncilAsk) {
+      const c = { phase: a.phase, system: a.system, prompt: a.prompt };
+      calls.push(c);
+      const r = say(calls.length - 1, c);
+      if (r instanceof Error) throw r;
+      return { text: r, costUsd };
+    } };
+}
+
+export const writerOn = (say: Parameters<typeof seat>[2]) =>
+  seat("google", "gemini-4-carbon", say);
+export const checkerOn = (say: Parameters<typeof seat>[2]) =>
+  seat("anthropic", "claude-sonnet-5-5", say);
+
+/** Verdicts for every id in the guidelines the prompt carries: all ok,
+ * except those named in `refuse` (id to reason). */
+export function verdicts(prompt: string, refuse: Record<string, string> = {}):
+  string {
+  const json = /GUIDELINES:\n(\{.*\})\n/.exec(prompt)?.[1] ?? "{}";
+  const d = JSON.parse(json) as MarketingFloorDraft;
+  const ids = [...d.general, ...d.sectors.flatMap((s) => s.guidelines)]
+    .map((g) => g.id);
+  return JSON.stringify({ verdicts: ids.map((id) => refuse[id] === undefined
+    ? { id, ok: true, why: "backed" }
+    : { id, ok: false, why: refuse[id] }) });
+}
+
+export const edit = (root: string, rel: string, f: (t: string) => string) => {
+  const p = path.join(root, FLOOR, rel);
+  writeFileSync(p, f(readFileSync(p, "utf8")));
+};

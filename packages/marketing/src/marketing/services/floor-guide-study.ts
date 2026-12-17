@@ -1,0 +1,99 @@
+// The floor study files (LEDGER 4mg, 4mh, 4mj): every `.md` under the
+// floor folder, the owner's sectors and `added/`, read in full except
+// the guidelines file itself and notes that name no site. A site is a
+// heading of the form `## Name (https://address)`; its sector is the
+// file's name without a part number (`consumer-2.md` is `consumer`).
+// A hash of the files says which study the guidelines were made from.
+import { createHash } from "node:crypto";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import path from "node:path";
+import type { MarketingFloorSite } from "@payroll/contract";
+
+/** Where the floor lives, from the repository root. */
+export const MARKETING_FLOOR_DIR = "skills/web-developer/library/floor";
+export const MARKETING_FLOOR_GUIDELINES_MD = "guidelines.md";
+export const MARKETING_FLOOR_GUIDELINES_JSON = "guidelines.json";
+
+export type MarketingFloorFile = { path: string; text: string };
+export type MarketingFloorSiteRef = MarketingFloorSite & {
+  name: string; file: string;
+};
+export type MarketingFloorStudy = {
+  files: MarketingFloorFile[]; sites: MarketingFloorSiteRef[];
+  hash: string;
+};
+
+const OUTPUT = new Set([MARKETING_FLOOR_GUIDELINES_MD]);
+const SITE = /^#{2,3} (.+?) \((https?:\/\/[^)\s]+)\)/;
+
+const walk = (dir: string, rel = ""): string[] =>
+  readdirSync(path.join(dir, rel), { withFileTypes: true })
+    .flatMap((e) => e.isDirectory() ? walk(dir, path.posix.join(rel, e.name))
+      : e.name.endsWith(".md") && !OUTPUT.has(path.posix.join(rel, e.name))
+        ? [path.posix.join(rel, e.name)] : [])
+    .sort();
+
+/** The sector a study file speaks of, from its name. */
+export const marketingFloorSectorOf = (file: string): string =>
+  path.posix.basename(file, ".md").replace(/-\d+$/, "").toLowerCase();
+
+/** A site's id from its address: no scheme, no `www.`, no trailing
+ * slash, lower case. */
+export function marketingFloorSiteId(url: string): string {
+  const u = new URL(url);
+  const p = u.pathname.replace(/\/+$/, "");
+  return `${u.hostname.replace(/^www\./, "")}${p}`.toLowerCase();
+}
+
+/** The sites a file studies, in order. */
+export function marketingFloorSitesIn(f: MarketingFloorFile):
+  MarketingFloorSiteRef[] {
+  const sector = marketingFloorSectorOf(f.path);
+  return f.text.split("\n").flatMap((line) => {
+    const m = SITE.exec(line);
+    if (m === null) return [];
+    return [{ id: marketingFloorSiteId(m[2] as string), sector,
+      name: (m[1] as string).trim(), file: f.path }];
+  });
+}
+
+/** The hash of the study files: each path and its text, in order. */
+export function marketingFloorHash(files: readonly MarketingFloorFile[]):
+  string {
+  const h = createHash("sha256");
+  const sorted = [...files].sort((a, b) => a.path.localeCompare(b.path));
+  for (const f of sorted) {
+    h.update(`${f.path}\0${f.text}\0`);
+  }
+  return h.digest("hex");
+}
+
+/** Reads the study files under `<root>/<floor>`: every `.md` with a
+ * site heading. Throws when the folder is missing, a site is named
+ * twice, or fewer than two sites are found: nothing is guessed. */
+export function marketingReadFloorStudy(root: string,
+  floorDir: string = MARKETING_FLOOR_DIR): MarketingFloorStudy {
+  const dir = path.join(root, floorDir);
+  if (!existsSync(dir)) {
+    throw new Error(`floor: no study folder at ${floorDir}`);
+  }
+  const sites: MarketingFloorSiteRef[] = [];
+  const files: MarketingFloorFile[] = [];
+  for (const p of walk(dir)) {
+    const f = { path: p, text: readFileSync(path.join(dir, p), "utf8") };
+    const here = marketingFloorSitesIn(f);
+    // a note with no site heading (a list of sources) is not a study
+    if (here.length === 0) continue;
+    files.push(f);
+    for (const s of here) {
+      const had = sites.find((x) => x.id === s.id);
+      if (had !== undefined) {
+        throw new Error(`floor: ${s.id} is studied in ${had.file} and `
+          + `${f.path}`);
+      }
+      sites.push(s);
+    }
+  }
+  if (sites.length < 2) throw new Error("floor: fewer than two sites");
+  return { files, sites, hash: marketingFloorHash(files) };
+}

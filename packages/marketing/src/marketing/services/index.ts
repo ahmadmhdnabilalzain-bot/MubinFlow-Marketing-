@@ -121,3 +121,21 @@ export * from "./council-index";
 export * from "./job-launch";
 export * from "./job-delivery";
 export * from "./job-launch-gate";
+export { marketingFloorGuidelines } from "./floor-guide";
+export type {
+  MarketingFloorGuidelinesIn, MarketingFloorGuidelinesRun,
+  MarketingFloorRound,
+} from "./floor-guide";
+export {
+  MARKETING_FLOOR_WRITER_MODEL, marketingFloorNamedBrand,
+  marketingFloorSeatsRefusal,
+} from "./floor-guide-seats";
+export {
+  MARKETING_FLOOR_DIR, marketingFloorHash, marketingFloorSectorOf,
+  marketingFloorSiteId, marketingReadFloorStudy,
+} from "./floor-guide-study";
+export {
+  marketingFloorGuidelinesFor, marketingFloorGuidelinesPage,
+  marketingLoadFloorGuidelines, marketingSelectFloorGuidelines,
+  marketingWriteFloorGuidelines, type MarketingFloorGuidelineSet,
+} from "./floor-guide-write";
