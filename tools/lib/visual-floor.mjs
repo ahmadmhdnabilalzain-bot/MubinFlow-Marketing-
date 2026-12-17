@@ -50,19 +50,43 @@ function picturesOf(e) {
 /** org/visual-evidence.json as id to picture paths (a reference with
  * none is left out, so it is not seen). */
 export function evidenceOf(raw) {
-  const refs = raw?.references;
+  const refs = raw?.entries ?? raw?.references;
   const rows = Array.isArray(refs) ? refs.map((r) => [String(r?.id), r])
     : Object.entries(refs ?? {});
-  return Object.fromEntries(rows.map(([id, r]) => [id, picturesOf(r)])
-    .filter(([, p]) => p.length > 0));
+  const flat = (r) => (Array.isArray(r?.pages) ? { ...r, pictures:
+    r.pages.flatMap((p) => list(p?.pictures)) } : r);
+  return Object.fromEntries(rows.map(([id, r]) => [id,
+    picturesOf(flat(r))]).filter(([, p]) => p.length > 0));
+}
+
+/** The aspects the owner's own captures hold, from
+ * lab/owner-captures/<id>/aspects.json, given to the reference whose id
+ * is that id or starts with `<id>.` (looka to looka.com). */
+function ownerAspects(evidence,
+  base = path.join(root, 'lab/owner-captures')) {
+  if (!fs.existsSync(base)) return evidence;
+  for (const d of fs.readdirSync(base)) {
+    const f = path.join(base, d, 'aspects.json');
+    if (!fs.existsSync(f)) continue;
+    const a = JSON.parse(fs.readFileSync(f, 'utf8'));
+    const id = Object.keys(evidence).find((k) => k === a.id
+      || k.startsWith(`${a.id}.`));
+    if (!id) continue;
+    const merged = picturesOf({ pictures: [...evidence[id]],
+      aspects: { ...a.aspects } });
+    evidence[id].aspects = { ...merged.aspects, ...evidence[id].aspects };
+    evidence[id].aspectPictures = merged.aspectPictures.map(
+      (p) => path.join(base, d, p));
+  }
+  return evidence;
 }
 
 /** The evidence on file now; none when the file is missing. */
 export function evidenceNow(env = process.env) {
   const f = env.MF_VISUAL_EVIDENCE
     ?? path.join(root, 'org/visual-evidence.json');
-  return fs.existsSync(f)
-    ? evidenceOf(JSON.parse(fs.readFileSync(f, 'utf8'))) : {};
+  return fs.existsSync(f) ? ownerAspects(evidenceOf(JSON.parse(
+    fs.readFileSync(f, 'utf8')))) : {};
 }
 
 /** A picture's version: what its bytes are, so a swapped file has no

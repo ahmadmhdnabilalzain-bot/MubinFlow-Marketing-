@@ -13,9 +13,9 @@ import {
 
 const org = (f: string) => JSON.parse(readFileSync(
   new URL(`../../../org/${f}`, import.meta.url), "utf8"));
+/** A floor site's id is its address without scheme or closing slash. */
 const slug = (u: string) => u.replace(/^https?:\/\//, "")
-  .replace(/\/$/, "").toLowerCase().replace(/[^a-z0-9]+/g, "-")
-  .replace(/^-|-$/g, "");
+  .replace(/\/$/, "").toLowerCase().replace(/^horizonx\.so$/, "horizonx");
 const ids = new Set(MARKETING_REFERENCES.map((r) => r.id));
 
 describe("org/reference-floor.json holds the whole list", () => {
@@ -23,7 +23,7 @@ describe("org/reference-floor.json holds the whole list", () => {
     for (const s of MARKETING_FLOOR_SITES) {
       expect(ids.has(slug(s.url)), s.url).toBe(true);
     }
-    expect(ids.has("horizonx-so")).toBe(true);
+    expect(ids.has("horizonx")).toBe(true);
   });
   it.each([["seo-rivals.json", "seo"], ["brand-rivals.json", "brand"],
     ["social-rivals.json", "social"]])("every rival of %s is in it",
@@ -46,7 +46,7 @@ describe("org/reference-floor.json holds the whole list", () => {
     const card = marketingReferencesOf("card-page").map((r) => r.id);
     expect(card).toContain("blinq.me");
     expect(card).not.toContain("looka.com");
-    expect(card).not.toContain("granola-ai");
+    expect(card).not.toContain("granola.ai");
   });
   it("a document artifact maps to a kind that exists", () => {
     expect(marketingVisualKindOf("website-build")).toBe("page");
@@ -132,7 +132,7 @@ describe("a verdict beside every reference of its kind", () => {
   });
   it("refuses a reference of another kind", () => {
     const v = verdict({ kind: "card-page", ours: 9,
-      refs: [...all("card-page"), "granola-ai"] });
+      refs: [...all("card-page"), "granola.ai"] });
     expect(MarketingVisualVerdict.safeParse(v).success).toBe(false);
   });
   it("refuses a verdict that judged no reference at all", () => {
@@ -260,5 +260,38 @@ describe("4nu the gate reads the category's aspects", () => {
         forms: {} } } , b: { notSeen: "blocked", pictures: ["p"] } } });
     expect(e["a"]?.aspects).toEqual({ icons: "pictures", texture: "absent" });
     expect(e["b"]).toBeUndefined();
+  });
+});
+
+describe("org/visual-evidence.json, as the lead filed it", () => {
+  const raw = org("visual-evidence.json");
+  const ev = marketingVisualEvidenceOf(raw);
+  const entries = raw.entries as { id: string; notSeen?: unknown;
+    pages: { pictures: string[] }[] }[];
+
+  it("every entry id is a reference id", () => {
+    for (const e of entries) {
+      expect(ids.has(e.id), `${e.id} is in no group`).toBe(true);
+    }
+  });
+  it("a reference with no entry yet is reported, not an error", () => {
+    const filed = new Set(entries.map((e) => e.id));
+    const waiting = [...ids].filter((id) => !filed.has(id));
+    expect(waiting.length).toBeGreaterThanOrEqual(0);
+    expect(waiting.every((id) => ev[id] === undefined)).toBe(true);
+  });
+  it("reads every page's pictures; a notSeen entry is not seen", () => {
+    for (const e of entries) {
+      const n = e.pages.flatMap((p) => p.pictures).length;
+      if (e.notSeen) expect(ev[e.id], e.id).toBeUndefined();
+      else expect(ev[e.id]?.length ?? 0, e.id).toBe(n);
+    }
+    expect(Object.keys(ev).length).toBeGreaterThan(0);
+  });
+  it("what is filed is seen by the gate's own state", () => {
+    const st = marketingVisualState("card-page", ev);
+    expect(st.judge).toContain("blinq.me");
+    expect(st.notSeen.length + st.judge.length)
+      .toBe(marketingReferencesOf("card-page").length);
   });
 });

@@ -21,11 +21,16 @@ Command:
       --ours lab/w-brand-beat/shots/card-en-390.png \
       --out lab/w-floor-all/verdict-card-en-390.json --seed 7
 
-Result: FAIL, as expected. Ours 7 overall beside 6 references (2 judge
-calls, USD 0.13). Falls short on type, colour, layout (7 below 8),
-imagery (4 below 8), aesthetics (6.25 below 9) and originality (3 below
-8). Files: verdict-card-en-390.json, its .answers.txt (the judge's words),
-usage.jsonl, evidence-used.json, owner-show-refusal.txt.
+Result: FAIL, as expected (re-run on the merged tree, with the real
+evidence shape: entries, pages, notSeen; pictures from my own scratch
+captures, since the lead's pictures are held by hash and not on this
+machine). Ours 6.17 overall beside 6 references (USD 0.16 for 3 calls).
+Falls short on type (6 below 9), colour, layout, navigation (below 8),
+imagery (2 below 8), aesthetics (5.5 below 9.25), usability and
+originality (3 below 8). vowels.ae is not seen. The category is also not
+closed for lack of aspects data. Files: verdict-card-en-390.json, its
+.answers.txt, usage.jsonl (both runs), evidence-used.json,
+owner-show-refusal.txt.
 
 The owner's gate on the same verdict:
 

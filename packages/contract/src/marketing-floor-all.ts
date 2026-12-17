@@ -53,18 +53,25 @@ export const marketingVisualKindOf = (artifact: string):
 export type MarketingVisualEvidence = Readonly<Record<string,
   MarketingPictures>>;
 
-/** Reads org/visual-evidence.json as it stands: references as an object
- * by id or a list of rows, each with `pictures`. Rows with no picture
- * are left out, so a reference with none is "not seen". */
+/** Reads org/visual-evidence.json as it stands: `entries`, each with an
+ * `id`, `pages` of `pictures` (all of them count) and, where it was not
+ * seen, `notSeen`; an entry's `aspects` ride along when it has them.
+ * An entry with no picture, or marked notSeen, is left out, so that
+ * reference is "not seen". A plain `references` map is read too. */
 export function marketingVisualEvidenceOf(raw: unknown):
   MarketingVisualEvidence {
-  const refs = (raw as { references?: unknown } | null)?.references;
+  const o = raw as { entries?: unknown; references?: unknown } | null;
+  const refs = o?.entries ?? o?.references;
   const rows: [string, unknown][] = Array.isArray(refs)
     ? refs.map((r) => [String((r as { id?: unknown }).id), r])
     : Object.entries(refs ?? {});
   const out: Record<string, MarketingPictures> = {};
   for (const [id, r] of rows) {
-    const pics = marketingPicturesOf(r as object | null);
+    const e = r as { pages?: { pictures?: unknown }[] } | null;
+    const pages = Array.isArray(e?.pages) ? e.pages.flatMap((p) =>
+      Array.isArray(p.pictures) ? p.pictures : []) : undefined;
+    const pics = marketingPicturesOf({ ...(e as object),
+      ...(pages ? { pictures: pages } : {}) });
     if (pics.length > 0) out[id] = pics;
   }
   return out;

@@ -12,6 +12,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { hashedPictures } from './check-visual-evidence.mjs';
 import { checkedSeat, seatModel, shuffler } from './lib/floor-run.mjs';
 import {
   evidenceNow, pictureVersion, referencesOf,
@@ -54,6 +55,11 @@ export function picturesOf(kind, evidence, base = root) {
       ?? [])].map((p) => path.resolve(base, p))
       .filter((p) => fs.existsSync(p));
     if (ok.length > 0) { out[id] = ok.map(file); seen[id] = ok; }
+    else if ((evidence[id] ?? []).length > 0) {
+      const held = hashedPictures();
+      throw new Error(`${id}: ${held.has(evidence[id][0]) ? 'held by '
+        + 'hash' : 'listed'} but not on this machine; capture again`);
+    }
   }
   return { pictures: out, evidence: seen };
 }

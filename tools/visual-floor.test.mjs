@@ -141,12 +141,15 @@ test('owner-show stages nothing when it refuses', () => {
   assert.ok(!fs.existsSync(out));
 });
 
-test('the judge tool reads only pictures that exist', () => {
+test('the judge tool judges only pictures it can read', () => {
   const f = path.join(dir, 'a.png');
   fs.writeFileSync(f, 'x');
-  const e = { [ids[0]]: [f], [ids[1]]: [path.join(dir, 'gone.png')] };
-  const got = picturesOf(KIND, e, dir);
-  assert.deepEqual(Object.keys(got.pictures), [ids[0]]);
+  const e = { [ids[0]]: [f] };
+  assert.deepEqual(Object.keys(picturesOf(KIND, e, dir).pictures),
+    [ids[0]]);
+  // listed (or held by hash) but not on this machine: no silent skip
+  const gone = { ...e, [ids[1]]: [path.join(dir, 'gone.png')] };
+  assert.throws(() => picturesOf(KIND, gone, dir), /not on this machine/);
   assert.throws(() => parseArgs(['--kind', 'nothing', '--job', 'INT-x',
     '--subject', 's', '--out', 'o', '--ours', 'a.png']), /no reference/);
   assert.throws(() => parseArgs(['--kind', KIND]), /--job is required/);
@@ -192,4 +195,20 @@ test('4nu an aspect nobody judged on ours blocks the pass', () => {
   const thin = passVisualRow(KIND, 'k1', 'v1');
   delete thin.aspects.texture;
   assert.match(show([thin])[0], /texture was not judged on ours/);
+});
+
+test('the real org/visual-evidence.json is read, notSeen is not seen', () => {
+  const raw = JSON.parse(fs.readFileSync(path.join(root,
+    'org/visual-evidence.json'), 'utf8'));
+  const got = evidenceOf(raw);
+  assert.deepEqual(Object.keys(got), Object.keys(
+    c.marketingVisualEvidenceOf(raw)));
+  for (const e of raw.entries) {
+    assert.ok(referencesOf('post').concat(referencesOf('card-page'),
+      referencesOf('report'), referencesOf('page'), referencesOf('logo'))
+      .includes(e.id), `${e.id} is in no kind of the floor`);
+    if (e.notSeen) assert.equal(got[e.id], undefined, e.id);
+    else assert.equal(got[e.id].length,
+      e.pages.flatMap((p) => p.pictures).length, e.id);
+  }
 });
