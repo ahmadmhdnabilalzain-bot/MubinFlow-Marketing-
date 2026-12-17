@@ -146,6 +146,18 @@ describe("steps 9 and 10: spec, cost, the cost beside the price", () => {
       expect(spec.shots).toHaveLength(s.beats.length);
     }
   });
+  it("covers each film with more generated seconds than the film "
+    + "has: the edit gets its extra takes (4ez step 9)", () => {
+    const sum = (n: number[]) => n.reduce((a, b) => a + b, 0);
+    for (const p of rec.spec.pieces.filter((x) => x.takes.length)) {
+      const film = sum(p.takes.map((t) => t.filmS));
+      expect(film, p.id).toBeGreaterThan(0);
+      expect(sum(p.takes.map((t) => t.generatedS)), p.id)
+        .toBeGreaterThan(film);
+      expect(sum(p.takes.map((t) => t.attempts)), p.id)
+        .toBeGreaterThan(p.shots.length);
+    }
+  });
   it("costs the same pieces, at the network's size", () => {
     expect(rec.cost.pieces.map((p) => p.id))
       .toEqual(rec.plan.specs.map((s) => s.id));

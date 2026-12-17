@@ -485,9 +485,10 @@
       "skills/web-developer/library/bar/showcase-study.md",
       "skills/website-guide/minimum-bar.md",
       "tools/site-bar-check.test.mjs",
-      "packages/site-check/src/bar/index.mjs"
+      "packages/site-check/src/bar/index.mjs",
+      "tools/site-bar-check-page.test.mjs: a real run holds every check"
     ],
-    "fix": "Wire buildGateProblems into the website-build gate"
+    "fix": "wire buildGateProblems in the host build gate (not U07's)"
   },
   {
     "id": "4ir",
@@ -750,7 +751,9 @@
     "id": "4jr",
     "class": "rule",
     "grade": "enforced",
-    "evidence": ["tools/lifecycle-order.test.mjs"],
+    "evidence": [
+      "tools/lifecycle-order.test.mjs"
+    ],
     "fix": "None needed for the mock-ups before build"
   },
   {

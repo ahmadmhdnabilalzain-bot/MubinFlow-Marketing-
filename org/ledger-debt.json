@@ -878,18 +878,6 @@
   "due": "2026-12-20"
  },
  {
-  "id": "4ej",
-  "grade": "partial",
-  "unit": "U07",
-  "plan": [
-   "test app wordmark"
-  ],
-  "files": [
-   "packages/vector-kit/tests/wordmark.test.ts"
-  ],
-  "due": "2026-12-20"
- },
- {
   "id": "4ek",
   "grade": "text only",
   "unit": "U07",
@@ -919,7 +907,7 @@
   "grade": "partial",
   "unit": "U07",
   "plan": [
-   "Wire siteCheckProblems into the website-launch gate"
+   "wire siteCheckProblems in host job-launch-gate.ts (not U07's)"
   ],
   "files": [
    "tools/site-bar-check.test.mjs",
@@ -978,18 +966,6 @@
   "due": "2026-12-20"
  },
  {
-  "id": "4eu",
-  "grade": "text only",
-  "unit": "U07",
-  "plan": [
-   "see 4cq"
-  ],
-  "files": [
-   "packages/media-gen/tests/first-shot.test.ts"
-  ],
-  "due": "2026-12-20"
- },
- {
   "id": "4ev",
   "grade": "partial",
   "unit": "U03",
@@ -1007,7 +983,7 @@
   "grade": "text only",
   "unit": "U07",
   "plan": [
-   "test each agent has a paper"
+   "film-producer stretch paper (evals/film-producer, not U07's)"
   ],
   "files": [
    "tools/rules-u07.test.mjs"
@@ -1019,36 +995,12 @@
   "grade": "partial",
   "unit": "U07",
   "plan": [
-   "wire chain into host"
+   "wire chain into host (packages/marketing, not U07's)"
   ],
   "files": [
    "packages/social-chain/tests/chain.test.ts",
    "packages/social-chain/tests/stops.test.ts",
    "packages/e2e-agency/tests/agency.test.ts"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4fc",
-  "grade": "text only",
-  "unit": "U07",
-  "plan": [
-   "none"
-  ],
-  "files": [
-   "tools/rules-u07.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4fd",
-  "grade": "text only",
-  "unit": "U07",
-  "plan": [
-   "none"
-  ],
-  "files": [
-   "tools/rules-u07.test.mjs"
   ],
   "due": "2026-12-20"
  },
@@ -1066,30 +1018,6 @@
  },
  {
   "id": "4fg",
-  "grade": "text only",
-  "unit": "U07",
-  "plan": [
-   "none"
-  ],
-  "files": [
-   "tools/rules-u07.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4fh",
-  "grade": "text only",
-  "unit": "U07",
-  "plan": [
-   "none"
-  ],
-  "files": [
-   "tools/rules-u07.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4fi",
   "grade": "text only",
   "unit": "U07",
   "plan": [
@@ -1285,18 +1213,6 @@
   ],
   "files": [
    "skills/quality-reviewer/scripts/creator-price.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4gd",
-  "grade": "partial",
-  "unit": "U07",
-  "plan": [
-   "test approvals resolve"
-  ],
-  "files": [
-   "packages/e2e-agency/tests/agency.test.ts"
   ],
   "due": "2026-12-20"
  },
@@ -1653,7 +1569,7 @@
   "grade": "partial",
   "unit": "U07",
   "plan": [
-   "Wire buildGateProblems into the website-build gate"
+   "wire buildGateProblems in the host build gate (not U07's)"
   ],
   "files": [
    "tools/site-bar-check.test.mjs",
