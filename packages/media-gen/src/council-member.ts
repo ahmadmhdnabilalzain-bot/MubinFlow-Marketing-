@@ -26,7 +26,7 @@ export function marketingGeminiCouncilMember(
       const call = () => withUsage({ job: c.job, step: "council",
         role: "creative-director" }, () => geminiReview(
         { http: c.http, key: "", relay: c.relay },
-        { system: a.system, task: a.prompt }));
+        { phase: a.phase, system: a.system, task: a.prompt }));
       let r = await call();
       // A gateway timeout (HTTP 5xx) is asked again once, metered like
       // any call: the council cannot sit on a provider's slow minute.

@@ -54,7 +54,8 @@ async function main(argv) {
     + '.workers.dev';
   const r = await withUsage({ job: a.job, step: 'concept-bench',
     role: 'creative-director' }, () => geminiReview({ http: fetchHttp,
-    key: '', relay }, { system, task: benchTask(items), files: [] }));
+    key: '', relay }, { phase: 'concept-bench', system,
+    task: benchTask(items), files: [] }));
   if (!r.ok) throw new Error(`refused: ${r.message}`);
   const scores = parseScores(r.text, Object.keys(mapping));
   const rec = benchRecord({ mapping, scores, costUsd: r.costUsd });

@@ -12,11 +12,12 @@ const ok = json(200, { candidates: [{ content: { parts: [{ text: "ok" }] },
 const body = (r: { body?: string }) => JSON.parse(r.body ?? "{}");
 const block = (tokens: number, salt: string) =>
   `${salt} ${"word ".repeat(Math.ceil(tokens * 4 / 5))}`;
-const pair = async (tokens: number, gapMs: number, salt: string) => {
+const pair = async (tokens: number, gapMs: number, salt: string,
+  phase = "review") => {
   const s = scripted(() => ok);
   let t = 1_000_000;
   const c = { http: s.http, key: "", now: () => t };
-  const task = (q: string) => ({ system: `Role ${salt}.`,
+  const task = (q: string) => ({ phase, system: `Role ${salt}.`,
     task: `${block(tokens, salt)}\nQuestion: ${q}` });
   await geminiReview(c, task("one?"));
   t += gapMs;
@@ -51,4 +52,21 @@ describe("thinking limit or cache, by the prices", () => {
       const [, second] = await pair(3_000, 1000, "small-e");
       expect(second.thinkingConfig.thinkingLevel).toBe("low");
     });
+  it("the creative work never gets the thinking limit, whatever the "
+    + "price says", async () => {
+    for (const phase of ["brainstorm", "draft", "concept-draft"]) {
+      for (const [tokens, gap] of [[11_000, 1000], [78_000, 60_000],
+        [3_000, 1000]] as const) {
+        const got = await pair(tokens, gap, `cr-${phase}-${tokens}`, phase);
+        for (const g of got) {
+          expect(g.thinkingConfig).toBeUndefined();
+          expect(g.maxOutputTokens).toBeGreaterThan(0);
+        }
+      }
+    }
+  });
+  it("a phase in neither list is refused, not guessed", async () => {
+    await expect(pair(100, 1, "x", "mystery")).rejects.toThrow(
+      /neither list/);
+  });
 });

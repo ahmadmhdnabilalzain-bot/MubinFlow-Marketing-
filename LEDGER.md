@@ -6712,3 +6712,13 @@ The owner's words are in
   blind comparison on real SEO tasks shows Neon better than Sonnet,
   filed in the repository; until then it stays on Claude. Arabic SEO
   work never goes to Gemini (4mn).
+
+- **4mq** (2026-12-17) Owner: "Do the runs only when you are 100%
+  sure there wont be any interruptions. This is a rule". No paid run
+  starts until everything that can stop it has been proven first, at
+  no cost: a full rehearsal of the same order with scripted answers
+  passes every gate and the record step; every input check the run
+  would make has passed; the cap covers the worst case of the whole
+  run; and each step can repair a slip and resume from the last
+  finished step, so a fault costs one call, never the run. The code
+  refuses a paid run that lacks any of these.
