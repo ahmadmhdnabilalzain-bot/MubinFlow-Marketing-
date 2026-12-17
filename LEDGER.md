@@ -6817,3 +6817,11 @@ The owner's words are in
   models are used only to make pictures (Nano Banana) and films, and
   as engines measured by ai-visibility work. This supersedes 4mk
   (Neon creative director), 4mo and 4mp (Neon for SEO).
+
+- **4nc** (2026-12-17) Owner: "and i think in some areas we can even
+  use haiku when its a very simple mechanical task". Claude Haiku 5.5
+  may sit on a seat whose work is plainly mechanical (reformatting,
+  extracting fields, counting, filling a fixed template). It never
+  sits on a seat that reasons, judges, writes for the public or
+  decides. The mechanical seats are listed in code, and a test fails
+  when Haiku sits anywhere else.

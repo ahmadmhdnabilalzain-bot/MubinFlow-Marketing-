@@ -86,8 +86,23 @@ export function audit({ ids, records, debt, frozen, today, exists }) {
       e.push(`debt ${d.id}: due must be YYYY-MM-DD`);
     } else if (d.due < today) e.push(`debt ${d.id}: due ${d.due} passed`);
   }
-  if (debtIds.size > frozen) {
-    e.push(`debt has ${debtIds.size} ids, frozen at ${frozen}`);
+  e.push(...newDebtErrors(debt));
+  const old = debt.filter((d) => !d.added).length;
+  if (old > frozen) e.push(`debt has ${old} ids, frozen at ${frozen}`);
+  return e;
+}
+
+/** A rule the owner gives after the freeze may wait on the debt list
+ * only while it is being built: `added` is its date and `due` at most
+ * two days later (LEDGER 4mx). */
+export function newDebtErrors(debt) {
+  const e = [];
+  for (const d of debt.filter((x) => x.added)) {
+    const limit = new Date(`${d.added}T00:00:00Z`);
+    limit.setUTCDate(limit.getUTCDate() + 2);
+    if (!(d.due <= limit.toISOString().slice(0, 10))) {
+      e.push(`debt ${d.id}: a rule added ${d.added} is due by then + 2`);
+    }
   }
   return e;
 }
@@ -181,4 +196,12 @@ test('4mx: both id forms and hyphen ids are read', () => {
   const ids = ledgerIds('### 1a. A\n- **4mh** (x)\n### 4lz-a. B\ntext\n'
     + '### 4ef correction (lead)');
   assert.deepEqual([...ids], ['1a', '4mh', '4lz-a', '4ef-c']);
+});
+
+test('4mx: a rule added after the freeze waits two days at most', () => {
+  const d = { id: '9aa', due: '2026-12-19', added: '2026-12-17' };
+  assert.deepEqual(errs({ debt: [d] }).filter((x) =>
+    !x.startsWith('debt 9aa: not in')), []);
+  assert.match(errs({ debt: [{ ...d, due: '2026-12-20' }] }).join(),
+    /due by then \+ 2/);
 });

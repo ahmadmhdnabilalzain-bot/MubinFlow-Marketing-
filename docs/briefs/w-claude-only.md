@@ -63,6 +63,20 @@ code so a Gemini text seat cannot come back unnoticed.
    job folder under lab/w-claude-only/ with a cap of USD 1 in its
    order-file/cap.json). File the outputs in lab/w-claude-only/.
 
+## Haiku on mechanical seats (LEDGER 4nc)
+The owner added: "and i think in some areas we can even use haiku
+when its a very simple mechanical task". Add to `org/runtime.json` a
+list `mechanicalSeats` naming each step whose work is plainly
+mechanical (reformatting, extracting fields, counting, filling a fixed
+template); put `claude-haiku-5-5` (USD 0.10 in, 0.50 out per million)
+on those only, with its price added where the Claude prices live.
+`tools/claude-only.test.mjs` must fail when Haiku sits on any seat
+not in that list, and when a listed seat reasons, judges, writes copy
+the public sees, or decides. If no step in the code is plainly
+mechanical, leave the list empty and say so in the report. Map 4nc as
+enforced with that test as evidence, and remove the 4na, 4nb and
+4nc entries from `org/ledger-debt.json` once each is enforced.
+
 ## Out of scope
 The floor guidelines step (already Claude: Sonnet writes, Opus
 checks); the two floor-judge files named above; prices.
