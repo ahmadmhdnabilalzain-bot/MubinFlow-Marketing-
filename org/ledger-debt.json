@@ -1613,18 +1613,6 @@
   "due": "2026-12-20"
  },
  {
-  "id": "4hv",
-  "grade": "text only",
-  "unit": "U10",
-  "plan": [
-   "Same fix as 4ht"
-  ],
-  "files": [
-   "tools/rules-u10.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
   "id": "4hw",
   "grade": "text only",
   "unit": "U09",
@@ -1633,18 +1621,6 @@
   ],
   "files": [
    "tools/lib/build-role.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4ic",
-  "grade": "text only",
-  "unit": "U10",
-  "plan": [
-   "None"
-  ],
-  "files": [
-   "tools/rules-u10.test.mjs"
   ],
   "due": "2026-12-20"
  },
@@ -1658,31 +1634,6 @@
   "files": [
    "tools/site-bar-check.test.mjs",
    "packages/site-check/src/bar/index.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4ja",
-  "grade": "partial",
-  "unit": "U10",
-  "plan": [
-   "build-agents test: every item id appears in the agent file"
-  ],
-  "files": [
-   "org/role-notes.json"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4jd",
-  "grade": "partial",
-  "unit": "U10",
-  "plan": [
-   "None"
-  ],
-  "files": [
-   "engines/gpu-studio/test_handler.py",
-   "engines/gpu-studio/test_studio_jobs.py"
   ],
   "due": "2026-12-20"
  },
@@ -1704,10 +1655,13 @@
   "grade": "partial",
   "unit": "U10",
   "plan": [
-   "Link rules from judging packs (outside U25)"
+   "Judging packs (quality-reviewer, creative-director, motion-design,",
+   "seo-specialist, cro-specialist, copywriter) link skills/website-guide;",
+   "test is todo in rules-u10 until U25 edits those packs"
   ],
   "files": [
-   "tools/site-rounds.test.mjs: manual rule to heading"
+   "tools/rules-u10.test.mjs",
+   "tools/site-rounds.test.mjs"
   ],
   "due": "2026-12-20"
  },
@@ -1726,65 +1680,18 @@
   "due": "2026-12-20"
  },
  {
-  "id": "4kg",
-  "grade": "text only",
-  "unit": "U10",
-  "plan": [
-   "Check: each landed-* test names a lab/ run file that exists"
-  ],
-  "files": [
-   "tools/rules-u10.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
   "id": "4kl",
   "grade": "partial",
   "unit": "U10",
   "plan": [
-   "Open: contact, terms, privacy pages (4ky job); todo test"
+   "Three named site tests pass and run from rules-u10; the contact, terms",
+   "and privacy pages are built by the 4ky site job"
   ],
   "files": [
    "site-v2/tests/site.test.mjs",
    "test: 4kl: copy has no AI, in either language",
    "test: 4kl: footer links lead to built pages",
    "test: 4kl: after the build, every internal link has a built file"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4ku",
-  "grade": "missing",
-  "unit": "U10",
-  "plan": [
-   "Add concept-pictures artifact; refuse under five"
-  ],
-  "files": [
-   "tools/rules-u10.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4kv",
-  "grade": "missing",
-  "unit": "U10",
-  "plan": [
-   "Add a preview maker (visible + hidden mark) with tests"
-  ],
-  "files": [
-   "tools/rules-u10.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4kx",
-  "grade": "missing",
-  "unit": "U10",
-  "plan": [
-   "Add a concept fit gate to the flow; test it refuses a misfit"
-  ],
-  "files": [
-   "tools/rules-u10.test.mjs"
   ],
   "due": "2026-12-20"
  },
@@ -1798,30 +1705,6 @@
   "files": [
    "org/lifecycle/production.json",
    "tools/website-flow.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4kz",
-  "grade": "missing",
-  "unit": "U10",
-  "plan": [
-   "Add the five-approved gate to the flow and a test"
-  ],
-  "files": [
-   "tools/rules-u10.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4la",
-  "grade": "missing",
-  "unit": "U10",
-  "plan": [
-   "Build the metered gateway; refuse calls with no job"
-  ],
-  "files": [
-   "tools/rules-u10.test.mjs"
   ],
   "due": "2026-12-20"
  },

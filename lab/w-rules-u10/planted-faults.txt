@@ -1,0 +1,18 @@
+FAILS as planted | 4hv: QR question removed from the card playbook | not ok 1 - 4hv: the card asks face, QR, language, size; stamp in two
+FAILS as planted | 4hv: stamp second version removed | not ok 1 - 4hv: the card asks face, QR, language, size; stamp in two
+FAILS as planted | 4ic: a TikTok data purchase line added to org/services.json | not ok 2 - 4ic: no TikTok data purchase or Meta set-up step in the org
+FAILS as planted | 4ja: item L1 dropped from the web agent file | not ok 3 - 4ja: every never-list item reaches the web agent file
+FAILS as planted | 4kg: a new landed test with no lab/ run file | not ok 5 - 4kg: a new landed test names a lab/ run file that exists
+FAILS as planted | 4ku: the concept count of the picture step set to 4 | not ok 7 - 4ku: five concepts, five pictures; under or over five refused
+FAILS as planted | 4kz: the approved count of the loop set to 4 | not ok 8 - 4kz: fewer than five approved: the flow refuses; comments bind
+FAILS as planted | 4kz: open comments no longer block | not ok 8 - 4kz: fewer than five approved: the flow refuses; comments bind
+FAILS as planted | 4kx: the fit check removed | not ok 9 - 4kx: a concept that does not fit is not approved, however new
+FAILS as planted | 4kv: client sends are not refused | not ok 10 - 4kv: a client gets a marked preview naming the job
+FAILS as planted | 4la: no-job refusal removed | not ok 11 - 4la: no job, no call; failed call recorded; cap holds
+FAILS as planted | 4la: cap refusal removed | not ok 11 - 4la: no job, no call; failed call recorded; cap holds
+FAILS as planted | 4la: failed call no longer recorded as unknown | not ok 11 - 4la: no job, no call; failed call recorded; cap holds
+FAILS as planted | 4kl: a named site test renamed | not ok 6 - 4kl: the site tests hold their three named checks, none skipped
+FAILS as planted | 4jd: a recipe removed | python: FAIL: test_the_gpu_scripts_and_recipes_are_committed (test_handler.TheKitIsInTheRepo.test_the_gpu_scripts_and_recipes_are_committed)
+FAILS as planted | 4jd: a recipe removed | python: FAILED (failures=1)
+FAILS as planted | 4jd: agent no longer tested for media_make (assertion flipped) | python FAILED
+FAILS as planted | 4jd via node: agent assertion flipped | not ok 4 - 4jd: the GPU kit tests are in the repo and pass

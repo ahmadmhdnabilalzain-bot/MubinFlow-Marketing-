@@ -1,0 +1,10 @@
+4kv mark: "preview /tmp/u10-live-jYwscC/preview.jpg: 1600x900, 49 copies, 143144 bytes"
+4kv read: "INT-u10-demo"
+4kz full set: []
+4kz four approved: ["concepts: 4 approved, 5 needed"]
+4kx misfit approved: ["concept c2: approved but not fit"]
+usage refused: a paid call needs a job number (C-0001-J001 or INT-<name>); got none
+4la no job: "usage refused: a paid call needs a job number (C-0001-J001 or INT-<name>); got none"
+usage refused: job INT-u10-demo: this call may cost up to USD 0.0400, USD 0.0000 is spent and the cap is USD 0.0001
+4la over cap: "usage refused: job INT-u10-demo: this call may cost up to USD 0.0400, USD 0.0000 is spent and the cap is USD 0.0001"
+4la usage lines written: 0

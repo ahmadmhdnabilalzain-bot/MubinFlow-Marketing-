@@ -208,3 +208,15 @@ class SiteFilmJobs(unittest.TestCase):
     def test_unknown_field(self):
         with self.assertRaises(JobError):
             self.good(put_urls={})
+
+
+class TheKitServesEveryKind(unittest.TestCase):
+    """LEDGER 4jd: the committed job client takes each kind of job the
+    agent's recipes use (picture, Blender, site film)."""
+
+    def test_each_kind_the_kit_names_is_accepted(self):
+        self.assertEqual(validate(img())["kind"], "image")
+        blender = validate({"kind": "blender", "script": "scene.py"})
+        self.assertEqual(blender["kind"], "blender")
+        with self.assertRaises(JobError):
+            validate({"kind": "lead-made-render"})
