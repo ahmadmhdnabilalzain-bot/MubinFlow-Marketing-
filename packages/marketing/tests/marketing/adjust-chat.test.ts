@@ -8,6 +8,7 @@ import {
   marketingChangeOrderOpen, marketingChangeOrderOrderId,
   marketingChangeOrderPaid, marketingAdjustmentRefusal,
   marketingChangeOrderQuote, marketingChangeOrderRound,
+  marketingChangeOrderSetPrice,
   marketingAdjustChat, marketingAdjustmentAsked, marketingAdjustmentMade,
   marketingAdjustmentReviewed, marketingFinalApproval, marketingMemoryStore,
   marketingOpenJob, MARKETING_ADJUSTMENT_ROUNDS, MARKETING_BUILD_MAKER,
@@ -310,6 +311,24 @@ describe("a change order opens a round only once it is paid (4ea)", () => {
       const co = await w.store.get(C, "job-change-order", `${w.job}/001`);
       expect(co.ok && co.record.state).toBe("awaiting-quote");
     });
+  it("only a person sets the price, once, before the quote", async () => {
+    const { w, k } = await opened();
+    for (const by of [me, op]) {
+      const r = await marketingChangeOrderSetPrice(w.env, k, by, 5000);
+      expect(!r.ok && r.code).toBe("not-the-owner");
+    }
+    const owner = { kind: "person", id: "owner" } as const;
+    for (const bad of [0, -1, 1.5, Number.NaN]) {
+      const r = await marketingChangeOrderSetPrice(w.env, k, owner, bad);
+      expect(!r.ok && r.code).toBe("no-price");
+    }
+    expect((await marketingChangeOrderSetPrice(w.env, k, owner, 5000)).ok)
+      .toBe(true);
+    expect((await marketingChangeOrderQuote(w.env, k, owner, 5000)).ok)
+      .toBe(true);
+    const late = await marketingChangeOrderSetPrice(w.env, k, owner, 1);
+    expect(!late.ok && late.code).toBe("wrong-state");
+  });
   it("unquoted and unpaid: no round opens", async () => {
     const { w, k } = await opened();
     const r = await marketingChangeOrderRound(w.env, k, me);

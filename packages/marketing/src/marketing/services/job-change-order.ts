@@ -67,6 +67,23 @@ async function edit(env: MarketingJobEnv, k: K, by: MarketingJobBy,
   }) as A;
 }
 
+/** The owner sets this change order's price (LEDGER 4mm). Only a
+ * person does, only while the change order waits for its quote, and
+ * the price is a whole number of fils above zero. The quote reads it. */
+export function marketingChangeOrderSetPrice(env: MarketingJobEnv, k: K,
+  by: MarketingJobBy, priceFils: number): A<{ priceFils: number }> {
+  if (by.kind !== "person") return Promise.resolve(marketingRefuse(
+    "not-the-owner", "only the owner sets a change order's price"));
+  if (!Number.isSafeInteger(priceFils) || priceFils < 1) {
+    return Promise.resolve(marketingRefuse("no-price",
+      "a price is a whole number of fils above zero"));
+  }
+  return edit(env, k, by, "awaiting-quote", async () => ({
+    ownerPriceFils: priceFils, priceSetBy: by.id,
+    priceSetAt: env.now() }), `price set to ${priceFils} fils`)
+    .then((r) => r.ok ? marketingOk({ priceFils }) : r);
+}
+
 /** Records the quote. The price in fils comes from the caller, with
  * no default and no formula: it is an open owner decision (LEDGER
  * 4ml). A missing, zero or fractional price is refused. */
